@@ -1,0 +1,12 @@
+[text] n=3 kmax_k=0 K<=0 barrier=1.123@12.3 pocketU=-0.102@5.0
+   box-localized(E,pin)=[(0.913, 0.86)]
+   CAP=[(0.913, 0.0056, 7.7)] (1.91 s)
+[text] n=3 kmax_k=3 K<=6 barrier=1.123@12.3 pocketU=-0.102@5.0
+   box-localized(E,pin)=[(0.442, 0.99)]
+   CAP=[(0.442, 0.0, 6.55)] (42.81 s)
+[text] n=3 kmax_k=6 K<=12 barrier=1.123@12.3 pocketU=-0.102@5.0
+   box-localized(E,pin)=[(0.38, 0.99)]
+   CAP=[(0.38, 0.0, 6.66)] (280.15 s)
+[text] n=3 kmax_k=10 K<=20 barrier=1.123@12.3 pocketU=-0.102@5.0
+   box-localized(E,pin)=[(0.372, 0.98)]
+   CAP=[(0.372, 0.0, 6.71)] (1185.99 s)

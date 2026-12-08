@@ -1,0 +1,9 @@
+# authored fixture — not a host run
+# weighted-01 | weighted recipe | in.txt | one ab | protocol in contract.md
+slot status elapsed_ms stdout
+cold ok 1400 weighted.stdout
+warm1 ok 800 weighted.stdout
+warm2 ok 900 weighted.stdout
+warm3 ok 1000 weighted.stdout
+warm4 ok 1100 weighted.stdout
+warm5 ok 1200 weighted.stdout

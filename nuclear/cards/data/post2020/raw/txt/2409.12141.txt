@@ -1,0 +1,381 @@
+                                              Investigating the effects of precise mass measurements of Ru and Pd isotopes on
+                                                                       machine learning mass modeling
+                                            W. S. Porter,1, ∗ B. Liu,1, 2 D. Ray,2, 3, † A. A. Valverde,2, 3 M. Li,1, 4 M. R. Mumpower,5, 6 M. Brodeur,1 D. P.
+                                           Burdette,2 N. Callahan,2 A. Cannon,1 J. A. Clark,2, 3 D. E. M. Hoff,7 A. M. Houff,1 F. G. Kondev,2 A. E. Lovell,5
+                                           A. T. Mohan,8 G. E. Morgan,2, 9 C. Quick,1 G. Savard,2, 10 K. S. Sharma,3 T. M. Sprouse,5 and L. Varriano2, 10, ‡
+                                                     1
+                                                        Department of Physics and Astronomy, University of Notre Dame, Notre Dame, Indiana 46656, USA
+                                                                    2
+                                                                      Physics Division, Argonne National Laboratory, Lemont, Illinois 60439, USA
+                                                     3
+                                                       Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba R3T 2N2, Canada
+                                                            4
+                                                              Department of Physics, University of California, Berkeley, Berkeley, California, 94720, USA
+                                                           5
+                                                             Theoretical Division, Los Alamos National Laboratory, Los Alamos, New Mexico 87545, USA
+                                                  6
+                                                    Center for Theoretical Astrophysics, Los Alamos National Laboratory, Los Alamos, New Mexico 87545, USA
+                                             7
+                                               Nuclear and Chemical Sciences Division, Lawrence Livermore National Laboratory, Livermore, California, 94550, USA
+                                                         8
+                                                           Computational Division, Los Alamos National Laboratory, Los Alamos, New Mexico 87545, USA
+
+
+
+
+arXiv:2409.12141v1 [nucl-ex] 18 Sep 2024
+                                                    9
+                                                      Department of Physics and Astronomy, Louisiana State University, Baton Rouge, Louisiana 70803, USA
+                                                                    10
+                                                                       Department of Physics, University of Chicago, Chicago, Illinois 60637, USA
+                                                                                             (Dated: September 19, 2024)
+                                                           Atomic masses are a foundational quantity in our understanding of nuclear structure, astrophysics
+                                                         and fundamental symmetries. The long-standing goal of creating a predictive global model for
+                                                         the binding energy of a nucleus remains a significant challenge, however, and prompts the need
+                                                         for precise measurements of atomic masses to serve as anchor points for model developments. We
+                                                         present precise mass measurements of neutron-rich Ru and Pd isotopes performed at the Californium
+                                                         Rare Isotope Breeder Upgrade facility at Argonne National Laboratory using the Canadian Penning
+                                                         Trap mass spectrometer. The masses of 108 Ru, 110 Ru and 116 Pd were measured to a relative mass
+                                                         precision δm/m ≈ 10−8 via the phase-imaging ion-cyclotron-resonance technique, and represent an
+                                                         improvement of approximately an order of magnitude over previous measurements. These mass
+                                                         data were used in conjunction with the physically interpretable machine learning (PIML) model,
+                                                         which uses a mixture density neural network to model mass excesses via a mixture of Gaussian
+                                                         distributions. The effects of our new mass data on a Bayesian-updating of a PIML model are
+                                                         presented.
+
+
+                                                            I.   INTRODUCTION                                  While the need for high-precision mass measurements
+                                                                                                            is well established, future developments and innovations
+                                              The mass of an isotope is a critically important nuclear      are still warranted in the realm of mass models. Given
+                                           observable for our understanding of the structure of a nu-       the impossibility of solving the complex, many-body
+                                           cleus, reactions in stellar environments, and fundamen-          Hamiltonian for all nuclei, models make approximations
+                                           tal interactions [1]. As such, a predictive model of the         to allow for computational feasibility. The result is of-
+                                           atomic mass has been a long-standing aim of the nuclear          ten a fixed model with the focus on the optimization
+                                           physics community, with the ultimate goal of determin-           of specific parameters, which provides a limited search
+                                           ing the masses of exotic nuclei very far from the valley of      into the plethora of potential correlations between nuclei
+                                           stability. Conventional mass models are optimized on all         across the nuclear chart. Recently, a different approach
+                                           available experimental mass measurements [2] to find the         has been taken, where the model itself is no longer fixed
+                                           best set of descriptive parameters, which are used to ex-        but rather optimized by using machine learning (ML)
+                                           trapolate masses of unmeasured nuclei. While most mass           techniques [6–9] with a neural network. This allows for a
+                                           models well-describe experimental data, with deviations          more wide-reaching, robust search of mass correlations,
+                                           commonly on the order of 100 keV [3–5] they diverge              which could potentially shed light on new physical struc-
+                                           (on the order of 1 MeV) from each other quickly outside          ture hidden in the unprobed mass surface. Previous work
+                                           the realm of available data. These deviations motivate           has shown such techniques can well-describe the nuclear
+                                           the need for further mass measurements of nuclei; both           mass, both using solely mass excess data [10] and when
+                                           those which remain unmeasured and those that can be              paired with a chosen physical constraint [11–13]. While
+                                           measured more precisely and accurately.                          these efforts, alongside a wealth of other ML modeling
+                                                                                                            approaches, have been successful, there remains a wide
+                                                                                                            space of mass correlations to explore with much promise.
+                                           ∗ Corresponding author: wporter@nd.edu                           Similarly to their fixed model counterparts, ML mod-
+                                           † Current address: TRIUMF, 4004 Wesbrook Mall, Vancouver,        els require precise experimental measurement of nuclear
+                                             British Columbia V6T 2A3, Canada                               masses to improve their ability to model existing data
+                                           ‡ Current address: Center for Experimental Nuclear Physics and
+                                                                                                            and test their predictive capabilities.
+                                             Astrophysics, University of Washington, Seattle, Washington
+                                             98195, USA                                                        In this paper, we present precision mass measure-
+                                                                                                                         2
+
+ments of 108 Ru, 110 Ru and 116 Pd with the Canadian Pen-      microchannel plate (PS-MCP) detector [23].
+ning Trap (CPT) using radioactive beams from the Cal-             The cyclotron frequency is determined via a reference
+ifornium Rare Isotope Breeder Upgrade (CARIBU) at              phase measurement and a final phase measurement. In
+Argonne National Laboratory (ANL). All masses were             both, the IOI is injected into the Penning trap from the
+measured to a relative mass precision δm/m ≈ 10−8              linear Paul trap, where they are centered via the appli-
+using the Phase-Imaging Ion-Cyclotron-Resonance (PI-           cation of a dipole radiofrequency (RF) pulse of frequency
+ICR) technique, and represent an improvement in preci-         ν− and excited to a radius by the application of a dipole
+sion of approximately an order of magnitude over pre-          RF pulse of frequency ν+ . In a reference phase measure-
+vious results which employed the Time-of-Flight Ion-           ment, a quadrupole RF pulse at νc is applied immediately
+Cyclotron-Resonance (ToF-ICR) technique [1, 14]. These         after the ν+ pulse. In a final phase measurement, the νc
+masses were used in the training of the Physically Inter-      pulse is delayed by a time tacc , such that the ions acquire
+pretable Machine Learning (PIML) model, which uses a           a mass-dependent phase during this so-called accumula-
+Mixture Density Network (MDN) approach to determine            tion time. In both cases, the ions are ejected into a drift
+mass excesses via a admixture of Gaussians.                    tube before detection via a PS-MCP. The cyclotron fre-
+                                                               quency is given by the difference in phases between these
+                                                               measurements, such that:
+                  II.   EXPERIMENT
+
+                                                                                  ∆ϕ      ϕf − ϕi + 2πn(tacc )
+   Ru and Pd mass measurements were performed using                       νc =          =                              (1)
+the CPT housed at ANL [15] and coupled to the CARIBU                             2πtacc         2πtacc
+facility [16]. The radioactive beams of interest were pro-
+                                                               where n(tacc ) is the number of full revolutions under-
+duced by the spontaneous fission of a 252 Cf source of an
+                                                               gone by the ion in time tacc , ϕf and ϕi are the final and
+effective strength of approximately 0.5 Ci. Fission frag-
+                                                               reference phases, respectively. A measurement of a well-
+ments are collected by a large-volume gas catcher [17],
+                                                               known mass of the same A/q at high statistics is used
+where they thermalize via collisions with high-purity He
+                                                               to calibrate the magnetic field strength, and the ratio
+gas. Pd and Ru isotopes exit the gas catcher as ions
+                                                               R = νc,IOI /νc,cal between the IOI and the calibrant was
+with a charge state of q = 1, and are delivered to a high-
+                                                               used to determine the Pd and Ru masses. More informa-
+resolution isobar separator [18], which selects a unique
+                                                               tion on the employed measurement scheme can be found
+A/q, where A is the mass number, via two bending mag-
+                                                               in [24].
+nets.
+   Isobaric beams progress into the radio-frequency
+quadrupole (RFQ) cooler-buncher, which cools beams
+via collisions with a He buffer gas at ≈ 10−4 torr and                             III.   ANALYSIS
+bunches beams via collection in a time-varying poten-
+tial well. Cooled ion bunches, which include the Pd               In order to determine ϕf and ϕi , the positional centers
+and Ru isotopes of interest (IOIs), are ejected and de-        of the spots resulting from ion detection at the PS-MCP
+livered to the multiple-reflection time-of-flight mass sep-    must be obtained. This is accomplished by fitting Gaus-
+arator (MR-ToF-MS) [19], which separates ions via their        sians to all data points assigned to a given spot. Spot
+unique time-of-flight over a given path and kinetic energy     assignment is determined via data clustering using the
+[20]. After undergoing between 580 to 850 isochronous          mean shift algorithm [25], similar to that of [26, 27]. An
+turns between electrostatic mirrors, ions are ejected and      example of a result of the clustering algorithm is shown
+a unique time-of-flight range is selected via a Bradbury-      in Fig. 1. Two one-dimensional (1D) Gaussians are fit
+Nielson gate. The MR-ToF-MS, with a mass resolving             to clusters using a maximum likelihood estimator, and
+power of approximately 105 , delivers highly selective ion     the mean and standard deviation are taken as the spot
+bunches of Pd and Ru isotopes to a linear Paul trap for        center and uncertainty in position space.
+further cooling and accumulation before injection into            A number of systematic effects must be accounted for
+the Penning trap.                                              during the data-taking and analysis process. First, the
+   Masses of ions are determined via their cyclotron fre-      presence of initial magnetron motion of the ions upon in-
+quency (νc ) in a magnetic field. The CPT is a hyperbolic      jection into the Penning trap results in an extra oscilla-
+Penning trap consisting of the standard hyperbolic ring        tory component after excitation to the revolution radius.
+and endcap electrodes, with additional correction ring         This manifests as a sinusoidal dependence of ϕf , and sub-
+and tube electrodes, all housed within a ≈ 6 T magnetic        sequently the cyclotron frequency, on the accumulation
+field. Ionic motion inside a Penning trap can be decom-        time, with a period determined by the trap’s character-
+posed into three eigenmotions with frequencies ν+ , ν−         istic ν− . To fully characterize this motion, data is taken
+and νz . νc , to first approximation given as the sum of the   at various tacc within a ≈ 1 ms window to encompass a
+radial components ν+ and ν− [21], is determined via the        period of magnetron motion, and a three parameter si-
+PI-ICR technique [22], where the motional phases of ions       nusoidal model, described in [24], is fitted to extract the
+within the trap are projected onto a position-sensitive        true cyclotron frequency (νc ). An example of a fitted
+                                                                                                                           3
+
+
+
+
+                                                                FIG. 2. A plot of measured νc values for 110 Ru at various
+FIG. 1. A plot of counts of 110 Ru isotopes detected during a   accumulation times spanning 450.024 and 450.704 ms. Blue
+PI-ICR measurement with accumulation time tacc = 450.432        circles represent νc values, and the red dashes represent the
+ms.                                                             best fit sine curve. νc and the associated 1σ uncertainty are
+                                                                shown by the black line and surrounding grey band.
+
+
+sinusoid and the associated cyclotron frequency data is
+presented in Fig. 2.                                            ≈ 2 mHz uncertainty on relevant cyclotron frequencies.
+   Second, the presence of multiple species in the trap
+results in the reference phase being an amalgamation of
+the slightly different phases acquired by each ionic species                         IV.   RESULTS
+during excitation. To properly determine the phase dif-
+ference for a given isotope, the reference phase is shifted        Table I reports the mass excesses of all isotopes mea-
+to account for the different populations of species present     sured in this work, as well their mass excesses as found
+in a spectrum. This process is described in greater detail      in literature. The suggested literature values from
+in [24].                                                        AME2020 are entirely derived from previous measure-
+   Small imperfections in the alignment of the ejection op-     ments at JYFLTRAP at the University of Jyväskylä [14].
+tics with the solenoidal magnetic field result in an ellipse-   These measurements were made to an uncertainty of just
+shaped orbital projection on the PS-MCP. To minimize            under 10 keV using the ToF-ICR technique [1]. Our data
+the effects of these distortions, all reference and final       are in good agreement with these earlier results, and rep-
+phase measurements are taken within 10◦ of each other.          resent an improvement in uncertainty by approximately
+Any temporal instabilities in the magnetic field are ac-        an order of magnitude, demonstrating the increased pre-
+counted for by measuring calibrant isotopes close in time       cision attainable with the PI-ICR technique.
+to IOI measurements.                                               The measured Ru and Pd mass excesses were used in
+   Additional systematics, such as ion-ion interactions,        the training of the PIML model, which uses a MDN [30]
+magnetic field imperfections and electric field instabili-      to map input data to an admixture of Gaussian distri-
+ties, have been determined to have a resulting uncertainty      butions. This effectively accounts for the probabilistic
+of 4.0 × 10−9 [28]; this has been added in quadrature.          nature of the input experimental data, and results in
+   In total, one Pd mass and two Ru masses were mea-            posterior distributions for the outputs. Previous stud-
+sured with the CPT. At each mass unit, IOIs and other           ies have shown that an expanded feature space provides
+beam species were identified by taking data at a series         for better mass predictions and overall model conver-
+of accumulation times between 5 ms to 100 ms. Once              gence [10]. With this in mind, our chosen physics-based
+species are identified, measurements of the IOI are taken       feature space consists of nine total features as in [12]:
+at a number of accumulation times around ≈ 450 ms,              proton number (Z), neutron number (N ), mass num-
+within a window of ≈ 1 ms. Accumulation times were              ber (A), measures of the odd-even pairing effects due
+carefully chosen such that contaminant species spots did        to protons (Zeo ), neutrons (Neo ) and all nucleons (Aeo ),
+not overlap with the Pd or Ru spot. When necessary,             the number of valence protons (Vp ) and neutrons (Vn ),
+data when more than five ions were present in the trap          and a measure of the proton-neutron isospin asymme-
+                                                                                  −Z
+simultaneously were discarded to minimize effects due to        try (Pasym = NA      ). All features are functions solely
+ion-ion interactions. Sufficient data was taken to achieve      of N and Z. Input training data is a hybrid mixture of
+                                                                                                                                   4
+
+
+TABLE I. Results of the mass measurements performed, compared to the literature values recommended by AME2020 [29].
+Included is the frequency ratio (νc,IOI /νc,ref ) between the ionic masses of the ion of interest (IOI) and the reference ion for all
+measurements. Differences are mnew − mlit . All mass values are in keV.
+                     Nuclide Mass Excess Literature Difference          Reference Ion      Frequency Ratio
+
+                     108
+                         Ru+ -83659.9 (12) -83661(9) 1.1 (88)              108
+                                                                               Pd+      0.999 941 658 355 (403)
+                     110
+                         Ru+ -80072.83(77) -80073(9) 0.17(900)             110
+                                                                               Pd+      0.999 919 342 130 (391)
+                     116
+                         Pd+ -79833.04(81) -79831(7) -2.0 (72)             116
+                                                                               Cd+      0.999 917 762 315 (738)
+
+
+
+
+randomly-selected experimental data from AME2020 [29]
+and theoretical model data from FRDM2012 [5], WS4 [4]
+and DZ33 [2]. We employ a network of six hidden layers
+and ten hidden nodes per layer with an Adam optimizer
+with learning rate 0.0002 [31] and a weight-decay regu-
+larization of 0.01. In line with previous studies [10], net-
+work complexity was minimized while maintaining good
+agreement between training set data and resulting model
+predictions. Training occurs via the minimization of two
+independent log-likelihood loss functions: L1 which con-
+tains information on the input hybrid mass excess data,
+and L2 which help constrain model results to follow the
+Garvey-Kelson (GK) relations, presented in detail in [32].
+This additional physics-based constraint has been shown
+to aid significantly in the improvement of model fitting
+results. The total loss function is given as:                       FIG. 3. A plot comparing two different PIML model mass
+                                                                    results and mass values from AME2020[29] for Ru isotopes
+                                                                    (Z = 44). Blue squares represent the PIML model and red
+                   Ltotal = L1 + λphys L2                   (2)     circles the PIMLCPT model, with the different shaded bands
+                                                                    representing the 1σ, 2σ and 3σ uncertainties. Black triangles
+where λphys is an additional tunable hyperparameter that            and error bars represent mass values and 1σ uncertainties
+controls the constraining power of the GK relations in a            from [29]. Stars indicate masses that were used as part of the
+given model fit. In line with previous findings in [12], we         training dataset.
+use λphys = 1.0. We conclude the training process via
+a cross-validation method with the experimental mass
+values, which halts training when the associated cross-
+validation loss has increased for a long period of time
+without any decrease in Ltotal .
+  Mass excess results for Ru masses from two different              deficient end of the isotope chain. A similar such behav-
+PIML models are presented alongside experimental val-               ior is seen in the Pd masses.
+ues as reported in AME2020 in Fig. 3. Each model is
+trained with the same hybrid set of randomly selected                  An alternative visualization of the results from the two
+masses from AME2020 [29], the masses of 108 Ru, 110 Ru              models is presented in Fig. 4, which shows the difference
+and 116 Pd, and the three employed mass models with                 between each of the models’ results and AME2020 [29]
+one difference; the PIMLCPT model uses the three mass               for the Ru isotopes. Of note, the mass prediction for
+                                                                    108
+values for 108 Ru, 110 Ru, and 116 Pd from this work while              Ru (N = 64) is improved for the PIMLCPT model
+the PIML model uses the mass values from AME2020.                   such that the AME2020 mass and PIMLCPT mass are
+This technique, a Bayesian update of a ML model with                consistent within 1σ. There is no statistically significant
+new information, enables unique studies of the effects of           improvement for 110 Ru (N = 66), as the PIML model
+individual mass results on both local and global model              already well-predicted the AME mass.
+trends. Both models provide an excellent fit globally
+to AME mass data, with σRMS,PIML = 0.380 MeV and                       These calculations highlight the importance of well-
+σRM S,PIML-CPT = 0.324 MeV. A notable difference in                 measured masses and the significance they can have on
+the mass trends is apparent between the two models for              the extrapolative behavior of global ML mass models.
+the Ru masses; while both models do similarly well in               Further mass measurements, both more exotic and pre-
+modeling masses closer to stability, the PIMLCPT model              cise, will enable even further constraint of global nuclear
+appears to match more closely the trends of the neutron-            mass models.
+                                                                                                                              5
+
+                                                                   previously existing techniques. These data were used in
+                                                                   the training of PIML models, which enables mass ex-
+                                                                   cess modeling via a mixture density neural network. The
+                                                                   results demonstrate the significant effect a small num-
+                                                                   ber of precise mass data can have on resulting trends in
+                                                                   the mass surface. Further precise mass measurements,
+                                                                   alongside developments in machine learning approaches,
+                                                                   are ultimately needed to improve our nuclear mass inter-
+                                                                   polative and predictive capabilities.
+
+
+                                                                                  ACKNOWLEDGMENTS
+
+                                                                      This work was performed with the support of US De-
+                                                                   partment of Energy, Office of Nuclear Physics under Con-
+                                                                   tract No. DE-AC02-06CH11357 (ANL), the Natural Sci-
+                                                                   ences and Engineering Research Council of Canada un-
+                                                                   der Grant No. SAPPJ-2018-00028, and the US National
+FIG. 4. A plot showing the difference between two different
+                                                                   Science Foundation under Grant No. PHY-2011890 and
+PIML model mass results and mass values from AME2020[29]
+for the Ru (Z = 44) isotopes. Blue squares represent the           PHY-2310059, and under the auspices of the U.S. Depart-
+PIML model and red circles the PIMLCPT model. Error                ment of Energy by Lawrence Livermore National Labora-
+bars represent the 1σ uncertainties from the respective PIML       tory under Contract No. DE-AC52-07NA27344. This re-
+model.                                                             search used resources of ANL’s ATLAS facility, which is a
+                                                                   DOE Office of Science User Facility. MRM acknowledges
+                                                                   support from the Directed Asymmetric Network Graphs
+                                                                   for Research (DANGR) initiative at Los Alamos National
+                     V.    SUMMARY                                 Laboratory (LANL). LANL is operated by Triad Na-
+                                                                   tional Security, LLC, for the National Nuclear Security
+  Measurements of neutron-rich Ru and Pd isotopes were             Administration of U.S. Department of Energy (Contract
+performed at the CARIBU facility at ANL using the                  No. 89233218CNA000001). ML acknowledges support
+Canadian Penning Trap. All mass measurements rep-                  from NSF Grant No. PHY-2020275 [Network for Neu-
+resent an improvement in precision of approximately an             trinos, Nuclear Astrophysics and Symmetries (N3AS)].
+order of magnitude over earlier results, demonstrating             WSP, DR, AAV, MB and DEMH acknowledge the con-
+the precision capabilities of the PI-ICR technique over            tributions of IOB and BHB.
+
+
+
+
+ [1] J. Dilling, K. Blaum, M. Brodeur, and S. Eliseev,              [7] A. Bobyk and W. A. Kamiński, Deep Neural Networks
+     Penning-Trap Mass Measurements in Atomic and Nu-                   and the Phenomenology of Super-Heavy Nuclei, Physics
+     clear Physics, Annual Review of Nuclear and Particle               of Particles and Nuclei 53, 167 (2022).
+     Science 68, 45 (2018).                                         [8] L. Neufcourt, Y. Cao, S. Giuliani, W. Nazarewicz,
+ [2] J. Duflo and A. P. Zuker, Microscopic mass formulas,               E. Olsen, and O. B. Tarasov, Beyond the proton drip
+     Physical Review C 52, 23 (1995), arXiv:9505011 [nucl-              line: Bayesian analysis of proton-emitting nuclei, Phys.
+     th].                                                               Rev. C 101, 014319 (2020).
+ [3] S. Goriely, N. Chamel, and J. M. Pearson, Further ex-          [9] R. Utama, J. Piekarewicz, and H. B. Prosper, Nuclear
+     plorations of Skyrme-Hartree-Fock-Bogoliubov mass for-             mass predictions for the crustal composition of neutron
+     mulas. XII. Stiffness and stability of neutron-star matter,        stars: A bayesian neural network approach, Phys. Rev.
+     Phys. Rev. C 82, 35804 (2010).                                     C 93, 014311 (2016).
+ [4] N. Wang, M. Liu, X. Wu, and J. Meng, Surface diffuse-         [10] A. E. Lovell, A. T. Mohan, T. M. Sprouse, and M. R.
+     ness correction in global mass formula, Physics Letters B          Mumpower, Nuclear masses learned from a probabilistic
+     734, 215 (2014), arXiv:1405.2616.                                  neural network, Physical Review C 106, 14305 (2022).
+ [5] P. Möller, A. J. Sierk, T. Ichikawa, and H. Sagawa,          [11] M. R. Mumpower, T. M. Sprouse, A. E. Lovell, and A. T.
+     Nuclear ground-state masses and deformations:                      Mohan, Physically interpretable machine learning for nu-
+     FRDM(2012), Atomic Data and Nuclear Data Ta-                       clear masses, Physical Review C 106, L021301 (2022).
+     bles 109-110, 1 (2016), arXiv:1508.06294.                     [12] M. Mumpower, M. Li, T. M. Sprouse, B. S. Meyer,
+ [6] Z. M. Niu and H. Z. Liang, Nuclear mass predictions with           A. E. Lovell, and A. T. Mohan, Bayesian averag-
+     machine learning reaching the accuracy required by r-              ing for ground state masses of atomic nuclei in a
+     process studies, Physical Review C 106, L021303 (2022).            machine learning approach, Frontiers in Physics 11,
+                                                                                                                             6
+
+     10.3389/fphy.2023.1198572 (2023).                          [23] O. Jagutzki, V. Mergel, K. Ullmann-Pfleger, L. Spiel-
+[13] M. Li, T. M. Sprouse, B. S. Meyer, and M. R. Mumpower,          berger, U. Spillmann, R. Doerner, and H. Schmidt-
+     Atomic masses with machine learning for the astrophys-          Boecking, A broad-application microchannel-plate detec-
+     ical r process, Physics Letters B 848, 138385 (2024).           tor system for advanced particle or photon detection
+[14] U. Hager, V.-V. Elomaa, T. Eronen, J. Hakala, A. Joki-          tasks: large area imaging, precise multi-hit timing in-
+     nen, A. Kankainen, S. Rahaman, S. Rinta-Antila,                 formation and high detection rate, Nuclear Instruments
+     A. Saastamoinen, T. Sonoda, and J. Äystö, Precision           and Methods in Physics Research Section A, Acceler-
+     mass measurements of neutron-rich Tc, Ru, Rh, and Pd            ators, Spectrometers, Detectors and Associated Equip-
+     isotopes, Physical Review C 75, 64302 (2007).                   ment 477, 244.
+[15] G. Savard, R. C. Barber, C. Boudreau, F. Buchinger,        [24] R. Orford, J. A. Clark, G. Savard, A. Aprahamian,
+     J. Caggiano, J. Clark, J. E. Crawford, H. Fukutani,             F. Buchinger, M. T. Burkey, D. A. Gorelov, J. W. Klimes,
+     S. Gulick, J. C. Hardy, A. Heinz, J. K. P. Lee, R. B.           G. E. Morgan, A. Nystrom, W. S. Porter, D. Ray, and
+     Moore, K. S. Sharma, J. Schwartz, D. Seweryniak, G. D.          K. S. Sharma, Improving the measurement sensitivity of
+     Sprouse, and J. Vaz, The Canadian Penning Trap Spec-            the Canadian Penning Trap mass spectrometer through
+     trometer at Argonne, Hyperfine Interactions 132, 221            PI-ICR, Nuclear Instruments and Methods in Physics
+     (2001).                                                         Research, Section B: Beam Interactions with Materials
+[16] G. Savard, S. Baker, C. Davids, A. F. Levand, E. F.             and Atoms 463, 491 (2020).
+     Moore, R. C. Pardo, R. Vondrasek, B. J. Zabransky, and     [25] D. Comaniciu and P. Meer, Mean shift: a robust ap-
+     G. Zinkann, Radioactive beams from gas catchers: The            proach toward feature space analysis, IEEE Transactions
+     CARIBU facility, Nuclear Instruments and Methods in             on Pattern Analysis and Machine Intelligence 24, 603
+     Physics Research Section B: Beam Interactions with Ma-          (2002).
+     terials and Atoms 266, 4086 (2008).                        [26] R. Orford, F. G. Kondev, G. Savard, J. A. Clark, W. S.
+[17] G. Savard, J. Clark, C. Boudreau, F. Buchinger, J. E.           Porter, D. Ray, F. Buchinger, M. T. Burkey, D. A.
+     Crawford, H. Geissel, J. P. Greene, S. Gulick, A. Heinz,        Gorelov, D. J. Hartley, J. W. Klimes, K. S. Sharma, A. A.
+     J. K. Lee, A. Levand, M. Maier, G. Münzenberg,                 Valverde, and X. L. Yan, Spin-trap isomers in deformed,
+     C. Scheidenberger, D. Seweryniak, K. S. Sharma,                 odd-odd nuclei in the light rare-earth region near N = 98,
+     G. Sprouse, J. Vaz, J. C. Wang, B. J. Zabransky, and            Physical Review C 102, 11303 (2020).
+     Z. Zhou, Development and operation of gas catchers to      [27] R. Orford, N. Vassh, J. A. Clark, G. C. McLaugh-
+     thermalize fusion–evaporation and fragmentation prod-           lin, M. R. Mumpower, D. Ray, G. Savard, R. Surman,
+     ucts, Nuclear Instruments and Methods in Physics Re-            F. Buchinger, D. P. Burdette, M. T. Burkey, D. A.
+     search Section B: Beam Interactions with Materials and          Gorelov, J. W. Klimes, W. S. Porter, K. S. Sharma, A. A.
+     Atoms 204, 582 (2003).                                          Valverde, L. Varriano, and X. L. Yan, Searching for the
+[18] C. N. Davids and D. Peterson, A compact high-resolution         origin of the rare-earth peak with precision mass mea-
+     isobar separator for the CARIBU project, Nuclear Instru-        surements across Ce–Eu isotopic chains, Physical Review
+     ments and Methods in Physics Research Section B: Beam           C 105, L052802 (2022).
+     Interactions with Materials and Atoms 266, 4449 (2008).    [28] D. Ray, A. A. Valverde, M. Brodeur, F. Buchinger,
+[19] T. Y. Hirsh, N. Paul, M. Burkey, A. Aprahamian,                 J. A. Clark, B. Liu, G. E. Morgan, R. Orford, W. S.
+     F. Buchinger, S. Caldwell, J. A. Clark, A. F. Levand,           Porter, G. Savard, K. S. Sharma, and X. L. Yan,
+     L. L. Ying, S. T. Marley, G. E. Morgan, A. Nystrom,             Phase-imaging ion-cyclotron-resonance mass spectrom-
+     R. Orford, A. P. Galván, J. Rohrer, G. Savard, K. S.           etry with the canadian penning trap at caribu (2024),
+     Sharma, and K. Siegl, First operation and mass separa-          arXiv:2407.13802 [physics.ins-det].
+     tion with the CARIBU MR-TOF, Nuclear Instruments           [29] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     and Methods in Physics Research Section B: Beam In-             The AME 2020 atomic mass evaluation (II). Tables,
+     teractions with Materials and Atoms 376, 229 (2016).            graphs and references*, Chinese Physics C 45, 030003
+[20] M. Yavor, Chapter 8 Time-of-Flight Mass Analyzers               (2021).
+     (2009).                                                    [30] C. M. Bishop, Mixture density networks (1994).
+[21] L. S. Brown and G. Gabrielse, Geonium theory: Physics      [31] D. P. Kingma and J. Ba, Adam: A method for stochastic
+     of a single electron or ion in a Penning trap, Rev. Mod.        optimization, CoRR abs/1412.6980 (2014).
+     Phys. 58, 233 (1986).                                      [32] G. T. GARVEY, W. J. GERACE, R. L. JAFFE,
+[22] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-              I. TALMI, and I. KELSON, Set of Nuclear-Mass Rela-
+     charov, E. Minaya Ramirez, D. A. Nesterenko, Y. N.              tions and a Resultant Mass Table, Reviews of Modern
+     Novikov, and L. Schweikhard, Phase-imaging ion-                 Physics 41, S1 (1969).
+     cyclotron-resonance measurements for short-lived nu-
+     clides, Physical Review Letters 110, 1 (2013).
+

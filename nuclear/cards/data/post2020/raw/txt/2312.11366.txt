@@ -1,0 +1,471 @@
+                                             Precision Mass Measurement of Proton-Dripline Halo Candidate 22 Al
+
+                                                        S. E. Campbell,∗ G. Bollen, B. A. Brown, A. Dockery, C. M. Ireland,
+                                                        K. Minamisono, D. Puentes, B. J. Rickey, R. Ringle, and I. T. Yandow
+                                                              Department of Physics and Astronomy, Michigan State University,
+                                                                          East Lansing, Michigan 48824, USA and
+                                                            Facility for Rare Isotope Beams, East Lansing, Michigan 48824, USA
+
+                                                                                            K. Fossez
+                                                   Department of Physics, Florida State University, Tallahassee, Florida 32306, USA and
+
+
+
+
+arXiv:2312.11366v1 [nucl-ex] 18 Dec 2023
+                                                       Physics Division, Argonne National Laboratory, Lemont, Illinois 60439, USA
+
+                                                       A. Ortiz-Cortes, S. Schwarz, C. S. Sumithrarachchi, and A. C. C. Villari
+                                                            Facility for Rare Isotope Beams, East Lansing, Michigan 48824, USA
+                                                                                  (Dated: December 18, 2023)
+                                                 We report the first mass measurement of the proton-halo candidate 22 Al performed with the
+                                              LEBIT facility’s 9.4 T Penning trap mass spectrometer at FRIB. This measurement completes the
+                                              mass information for the lightest remaining proton-dripline nucleus achievable with Penning traps.
+                                              22
+                                                 Al has been the subject of recent interest regarding a possible halo structure from the observation of
+                                              an exceptionally large isospin asymmetry [Phys. Rev. Lett. 125 192503 (2020)]. The measured mass
+                                              excess value of ME = 18 093.6(7) keV, corresponding to an exceptionally small proton separation
+                                              energy of Sp = 99.2(1.0) keV, is compatible with the suggested halo structure. Our result agrees well
+                                              with predictions from sd -shell USD Hamiltonians. While USD Hamiltonians predict deformation
+                                              in 22 Al ground-state with minimal 1s1/2 occupation in the proton shell, a particle-plus-rotor model
+                                              in the continuum suggests that a proton halo could form at large quadrupole deformation. These
+                                              results emphasize the need for a charge radius measurement to conclusively determine the halo
+                                              nature.
+
+
+                                                         INTRODUCTION                               importance as the proton drip line is sufficiently
+                                                                                                    well known compared to that for neutrons, of-
+                                                                                                    fering a unique probe of nuclear forces.
+                                              Nuclei at, and near, the boundaries of nuclear
+                                           existence serve as excellent probes for evaluat-            22
+                                                                                                         Al was first proposed as a proton-halo can-
+                                           ing nuclear models given their exotic nature [1–         didate resulting from an exceptionally small
+                                           3]. Halo nuclei are one such example; seated             proton separation energy extrapolated from sys-
+                                           at or near the nuclear driplines, their mass dis-        tematic trends in the mass region [7] and from
+                                           tribution extends far beyond the compact core,           calculations of isospin-symmetry breaking ef-
+                                           creating their so-called ‘halo’ structure. Efforts       fects in the sd-shell region [8]. Recent excite-
+                                           to identify, study, and model these nuclei have          ment pointing to a halo structure in the first
+                                           provided critical evaluations of nuclear forces          1+ state of 22 Al stems from an observed isospin
+                                           (see [4–6] for reviews).                                 asymmetry of δβ = 2.09(96) in the Gamow-
+                                              Studies of proton halo structures are often           Teller β + transition from the first excited 1+
+                                           limited, compared to neutron halos, as their for-        state of 22 Si and with its mirror 22 O β − tran-
+                                           mation is suppressed by the confining effect of          sition [9]. This is by far the largest asymme-
+                                           the Coulomb barrier. Additional complications            try reported for low-lying states. Results, how-
+                                           arise from low production cross-sections for nu-         ever, contain significant uncertainties propagat-
+                                           clei approaching the proton dripline. Precision          ing from its unmeasured mass. The presence
+                                           measurements of these nuclei are of particular           of an s-wave halo in 22 Al should favor defor-
+                                                                                                       2
+
+mation by increasing the proton 1s1/2 —0d5/2        were cleaned using the Stored Waveform Inverse
+quadrupole coupling. In fact, relativistic mean-    Fourier Transform (SWIFT) technique [18].
+field calculations [10] and data evaluation [11]      LEBIT uses Penning trap mass spectrometry
+support large quadrupole deformation of about       to determine an ion’s mass relative to a well-
+β2 > 0.2 in 22 Al.                                  known calibrant through measurements of their
+   Due to the role of weak binding in the emer-     cyclotron frequencies, νc :
+gence of halo structures, precise knowledge of
+                                                                νc,calib     qcalib (m − me q)
+the binding energy–and consequentially mass–is             R=            =                        ,   (1)
+paramount [3, 12]. In quantum mechanics, the                      νc       q(mcalib − me qcalib )
+halo can be seen as a leakage of the valence nu-    where m and q are the ion atomic mass and
+cleon wave function, which itself depends expo-     charge state respectively. Electron binding en-
+nentially on the nucleon separation energy. Pre-    ergies are negligible as they are orders of mag-
+cise mass information is also required to extract   nitude smaller than the measurement precision.
+nuclear charge radii from isotope shift measure-       Initial measurements were performed with
+ments [13]. Since the current mass value of 22 Al   the well-established Time-of-flight Ion Cy-
+is based purely on extrapolation of systematic      clotron Resonance (TOF-ICR) technique in use
+trends of mass values of nearby isotopes [7],       at LEBIT [19–21]. The achievable precision
+there is a clear need for a first, precise mass     is determined in part by excitation duration,
+measurement of 22 Al.                               which defines the frequency selectivity and
+                                                    scales linearly with duration. Because of its
+                                                    half-life of ≈ 85 ms [22], excitation times of
+    EXPERIMENTAL METHOD AND                         50 and 75 ms were used for 22 Al. A much
+            ANALYSIS                                longer 500 ms excitation was used for 23 Na. Fig-
+                                                    ure 1(a) shows one TOF-ICR resonance spec-
+   At the Facility for Rare Isotope Beams           trum obtained for 22 Al+ .
+(FRIB), the proton-rich 22 Al isotope was pro-         Additional measurements were performed
+duced by projectile fragmentation: a 36 Ar pri-     with the recently implemented Phase Imaging
+mary beam was sent through the FRIB linear          Ion Cyclotron Resonance (PI-ICR) technique
+accelerator, ultimately impinging upon a 12 C       [23] at LEBIT. A ‘two-phase’ approach is used,
+target of about 8 mm thickness. The cocktail        measuring the magnetron (ν− ) and reduced cy-
+beam was then sent to the Advanced Rare Iso-        clotron (ν+ ) frequencies independently. After
+tope Separator [14] for separation. Two alu-        evolving for a duration tacc , the final phase ϕfinal
+minum degraders of thicknesses 3287 µm and          of the ions relative to a reference location ϕref
+1015 µm, followed by a 1003 µm 2.67 mrad alu-       determines the frequency:
+minum wedge prepared the beam for stopping in                          (ϕfinal,± − ϕref ) + 2πn
+the Advanced Cryogenic Gas Stopper (ACGS)                       ν± =                            .     (2)
+                                                                                2πtacc
+[15]. Following mass separation with a mag-
+netic dipole, the extracted 30-keV energy beam      n is the number of full revolutions undergone by
+showed highest beta activity at A=22 and was        the ions during tacc , and is known sufficiently,
+sent to the Low Energy Beam Ion Trap (LEBIT)        so long as the frequency uncertainty is less than
+facility. There, the continuous beam was deliv-     1/tacc . The ion’s cyclotron frequency is found
+ered to the Cooler-Buncher [16], allowing ions      by νc = ν+ + ν− as described in [24]. Similar
+to cool for 10 ms. Ion bunches were purified        to the restrictions for TOF-ICR, tacc was set to
+with a coarse time-of-flight gate before injec-     50 ms for 22 Al+ , and 150 ms for 23 Na+ . Fig-
+tion into the 9.4 T Penning trap mass spec-         ure 1(b) shows an example of a final phase spot
+trometer [17]. In the trap, nearby contaminants     for 22 Al+ with tacc = 50 ms.
+                                                                                                     3
+
+                                                      poral magnetic field instabilities show a contri-
+                                                      bution to the uncertainty in R̄ by no more than
+                                                      1 × 10−9 [28] over the course of one hour, which
+                                                      is greater than the duration of any of the mea-
+                                                      surements performed.
+     (a)
+
+
+
+                                                        Additional systematic effects were accounted
+                                                      for in the TOF-ICR measurements by perform-
+                                                      ing offline measurements of 23 Na+ with 22 Ne+
+                                                      as an isobaric stand-in for 22 Al+ . Both these
+                                                      ions’ masses are very well known. The ions were
+                                                      produced using an offline plasma ion source op-
+                                                      erated with high-purity neon gas at LEBIT. Ex-
+                                                      perimental conditions were matched as closely
+                                                      as possible to those with 22 Al, and the total
+                                                      trapping times remained unchanged. All system
+      (b)                                             settings were not modified following the exper-
+                                                      iment. The systematic uncertainty was deter-
+                                                      mined to be δ R̄TOF = −1(2) × 10−8 .
+
+FIG. 1. (a) Observed 75 ms 22 Al+ TOF-ICR res-
+onance and fit, containing approximately 350 de-
+tected ions. (b) Observed 50 ms PI-ICR beam spot         With the increased sensitivity of PI-ICR,
+resulting from reduced cyclotron motion, contain-
+                                                      a number of additional systematic effects are
+ing approximately 50 detected ions. The spot is fit
+to a 2D (polar) Gaussian. The black arrow shows       present. Extensive systematic investigations
+the direction of motion.                              performed at other facilities [29–31] show that
+                                                      these are dominated by many of the same as
+                                                      listed above for TOF-ICR. PI-ICR specific ef-
+   A number of systematic uncertainties in R̄         fects are also largely determined by the elec-
+have been shown to scale linearly with the dif-       trostatic trapping field harmonicity, magnetic
+ference in mass of the calibrant ion and the ion      field alignment, and count rate dependent fre-
+of interest. This includes shifts due to mag-         quency shifts [32]. These are mitigated by using
+netic field inhomogeneities, deviations in the        smaller total trapping times, maintaining the
+axial alignment of the Penning trap with the          same spot location on the MCP, and limiting
+magnetic field, and distortions of the electro-       the MCP count rate to ≈ 2 ions per shot re-
+static trapping potential [25]. Mass dependent        spectively. A magnetic field misalignment will
+shifts for TOF-ICR measurements are known             result in an elliptical projection of the ion mo-
+to add an uncertainty of δ R̄ ≈ 2 × 10−10 /u [26],    tion. This was accounted for by imaging this
+which is negligible compared to the statistical       projection and fitting the result to an ellipse.
+uncertainty. Additional contributions, such as        The acquired fit is shown in Fig. 1(b). 23 Na
+those from isobaric contaminants [27] and space       and 22 Ne were also used to calculate a system-
+charge effects [25], were mitigated by in-trap        atic uncertainty for PI-ICR, maintaining the ac-
+beam purification with SWIFT and by limiting          cumulation times and angular locations respec-
+the number of ions in the trap to less than five at   tively. The systematic uncertainty was deter-
+a time. Furthermore, studies of non-linear tem-       mined to be δ R̄PI = 0(2) × 10−8 .
+                                                                                                                   4
+
+                    RESULTS                             composition (SVD) method is then used to con-
+                                                        strain linear-combinations of TBME to obtain
+  A total of four TOF-ICR and three PI-                 lower uncertainties for binding energies and ex-
+ICR measurements were taken over the course             citation energies. The lastest SVD-type fit from
+of approximately 16 hours. The TOF-ICR                  2020 was based on Hamiltonians that included
+measurements resulted in a weighted average             the Coulomb and isospin-dependent strong in-
+of R̄TOF = 1.04406876(6), and for the PI-               teractions treated explicitly [35], and provide
+ICR measurements R̄PI = 1.044068841(14). A              absolute binding energies for all sd shell nuclei
+summary of these measurements is shown in               relative to that of 16 O. This resulted in two
+Fig. 2. Combined, these results yield R̄ =              Hamiltonians: USDC starting with the Bonn-
+1.044068837(14), corresponding to a mass ex-            A [36] interaction, and USDI starting with the
+cess of 18 093.6(7) keV and a proton separation         VS-IMSRG method [37], [38]. The rms devi-
+energy of 99.2(1.0) keV.                                ation between the experimental and calculated
+                                                        energies for both USDC and USDI was 140 keV.
+                                                        The results for Sp (22 Al) are 40 keV (USDC) and
+                                                        30 keV (USDI) which are in reasonable agree-
+                                                        ment with experiment. The calculated spec-
+                                                        trum of the mirror nucleus 22 F is in excellent
+                                                        agreement with experiment (see Fig. 3).
+
+
+
+                                                                    4
+
+
+FIG. 2. Measured frequency ratios of 22 Al+ relative                3
+to 23 Na+ . Blue points and uncertainty region corre-
+                                                          E (MeV)
+spond to TOF-ICR measurements, red points and                       2
+uncertainty region correspond to PI-ICR measure-
+                                                                             5+          5+         5+        5+
+ments. Dashed black lines indicate the combined
+                                                                    1
+TOF-ICR and PI-ICR result. All uncertainties are
+shown to 1σ.
+                                                                    0        4+           4+        4+        4+
+                                                                        22 Al        22 F      22 F      22 F
+
+                                                                        USDI      experiment   USDI      USDC
+
+
+
+
+                 DISCUSSION
+
+    Shell Model with USD Hamiltonians                   FIG. 3. Experimental levels of 22 F up to 5 MeV
+                                                        compared to the results obtained from the USDC
+   The low-lying structure for the nuclei               and USDI Hamiltonians. The calculated levels of
+                                                        22
+around 22 Al can be described within the sd                Al are also shown. The horizontal lines in the
+                                                        figure are proportional to the J value for positive
+(0d5/2 , 0d3/2 , 1s1/2 ) model space. Several “uni-
+                                                        parity states. For the experiment shown on the left-
+versal” sd-shell (USD) Hamiltonians have been           hand side, the levels with unknown J are shown by
+developed over the last 40 years [33], [34], [35].      black dots. Levels with uncertain J are indicated
+They are all obtained by starting with a set            by the red lines ending with a black dot.
+of two-body matrix elements (TBME) obtained
+with nucleon-nucleon potentials renormalized to            As discussed in Sec. V of [35], a special con-
+the sd model space. The singular-valued de-             sideration for proton-rich nuclei is the Thomas-
+                                                                                                         5
+
+Ehrman shift (TES). For example, the 1/2+ ex-                   Particle-plus-Rotor Model
+cited state in 17 F is shifted down by 0.376 MeV
+compared to its energy in the mirror nucleus              Based on the small proton separation energy
+17
+   O. Single-particle states with low-ℓ values        of about 0.1 MeV measured in 22 Al, one can also
+that are loosely bound (in this case ℓ=0 for          investigate the possible presence of a ground-
+the 1s1/2 which is bound by only 0.105 MeV            state halo structure using the particle-plus-rotor
+in 17 F) are lowered in energy relative to those      model (PRM) including couplings to continuum
+with high-ℓ values. The reason is that the low-ℓ      states. The motivation for using this model
+states are extended in size, and the kinetic en-      is to investigate the possible interplay between
+ergy of the extended wavefunctions decreases.         weak binding, which enhances the occupation
+As discussed in [35], the TES depends on the          of s-waves, and deformation via the s1/2 —d5/2
+separation energy of the specific state and the       quadrupole coupling, which lowers the proton
+related spectroscopic factors. It is a many-body      1s1/2 shell. Here, one wants to test how the
+effect that cannot be corrected simply by a mod-      presence of deformation affects the formation
+ification of single-particle energies in the Hamil-   of a halo structure.
+tonian. In the 22 Al mass region there are ex-            We assume that only couplings between the
+cited states that have a significant ℓ=0 spectro-     angular momentum jr associated with the ro-
+scopic factor with a TES as high as −0.75 MeV         tational motion of 21 Mg and the angular mo-
+(see Fig. 12 of [35]).                                mentum j of the weakly-bound valence proton
+                                                      play a role in the particle-plus-rotor dynamic
+                                                      (⃗jr + ⃗j = ⃗jPRM ), while the angular momentum
+   A key feature for all of the USD Hamiltonians      Ji coming from the structure of 21 Mg can be
+is the increase in the 1s1/2 —0d5/2 single-particle   ignored for our purpose. This approximation is
+energy gap from 0.9 MeV at N = 8 to 4.0 MeV at        justified by the fact that, except for one well-
+N = 14 (see Fig. 4 in [39]). This shift has been      bound neutron in 0d5/2 , all nucleons in 21 Mg
+attributed to three-body interactions between         are expected to be paired and coupled to 0+ . It
+the valence neutrons and the core nucleons [40]       follows that in this picture, the low-lying multi-
+and it is contained in VS-IMSRG Hamiltonian           plets (1, 2, 3, 4, 5)+ and (2, 3)+ of 22 Al are asso-
+                                                                      π          +         +
+for the sd shell [41]. Taking into account the        ciated with jPRM      = 5/2 and 1/2 , respectively,
+TES, the proton 1s1/2 − − − 0d5/2 gap changes         and the states within each multiplet are degen-
+from 0.5 MeV at Z=8 to about 3.5 MeV at Z =           erate.
+14. The calculated proton 1s1/2 occupations for           In the PRM [44], the core-nucleon interaction
+the 4+ and 3+ states of 22 Al are 0.29 and 0.38,      is represented by a Woods-Saxon potential with
+respectively.                                         quadrupole deformation controlled by the defor-
+                                                      mation parameter β2 , and the wave function is
+                                                      expanded in terms of channel wave functions de-
+   The 3+ state in the mirror nucleus 22 F is only    fined by the quantum numbers (n, l, j, jr ) where
+0.072 MeV above the 4+ ground-state. The TES          (n, l, j) are the usual shell quantum numbers for
+from the larger 1s1/2 occupation of the 3+ state      the valence particle. Each channel wave func-
+could result in a 3+ ground-state for 22 Al, as       tion is expanded using the Berggren basis to ac-
+suggested by [42, 43]. However, the calculated        count for continuum couplings, and the coupled-
+β + decay properties of 22 Al are more consis-        channel equations obtained are solved exactly
+tent with a 4+ ground-state assignment. It will       by direct diagonalization.
+be important to measure the spin-parity and               The above shell model calculations using the
+the moments of the 22 Al ground-state to better       USD family of interactions, predict a fairly lim-
+characterize the structure.                           ited occupation of the π1s1/2 shell in 22 Al and
+                                                                                                                                           6
+
+are not indicative of any significant deforma-                                                For a small deformation (∣β2 ∣ < 0.1) qual-
+tion. Consequently, we first assume spherical                                              itatively compatible with shell model calcula-
+symmetry for 21 Mg (β2 = 0) and adjust the po-                                             tions, the weight of the channel wave function
+tential to reproduce the experimental binding                                              (jr = 2)1s1/2 remains relatively low compared to
+energy of 22 Al and use the energy spectra of                                              other channels built on the 0d5/2 shell. In this
+21
+   Mg to fix the 1s1/2 shell at about 200 keV                                              scenario, the presence of a s-wave halo would
+above the 0d5/2 shell, respectively, which will be                                         thus be unlikely. However, for a significant pro-
+                                                                                                                                +
+understood as Nilsson orbits for β2 ≠ 0. These                                             late deformation β2 > 0.1, the 1/2 PRM state
+s.p. energies differ from those in magic nuclei to                                         associated with the (2, 3)+ multiplet in 22 Al be-
+account for the absence of residual interaction in                                         comes the ground state. This state is domi-
+the PRM. We obtain a diffuseness d = 0.67 fm,                                              nated by the s-wave channel and shown in Fig. 4
+a radius R0 = 3.2 fm, a depth V0 = 54.8 MeV, a                                             (lower panel) and would likely support a halo
+spin-orbit coupling Vso = 3.62 MeV, and a WS                                               structure. While such large quadrupole defor-
+Coulomb potential radius Rc = 3.0 fm.                                                      mations are not supported by the shell model,
+   The potential is then deformed by varying β2 ,                                          relativistic mean-field calculations [10] and data
+and the ground-state energy of 22 Al together                                              evaluation [11], however, predict deformations
+with the norms of channel wave functions are                                               of β2 = 0.284 and 0.226, respectively. Using
+calculated. Results are shown in Fig. 4. Both                                              the latter estimate as a guess and readjusting
+                                                                                           the core-proton potential to match the experi-
+                                                                                           mental binding energy by lowering the potential
+                0                                                                          depth does not affect the results significantly.
+
+ E(MeV)
+               −1
+                                             21
+                             π           +
+                                                  Mg + p
+                            jPRM = 5/2
+               −2            π           +
+                            jPRM = 1/2
+                                                                                                          CONCLUSIONS
+                       π
+                      jPRM = 5/2+                                            (jr =2)s1/2
+               1.0                                                           (jr =0)d5/2
+                                                                             (jr =2)d5/2      In summary, the first precision mass mea-
+                                                                                           surement of 22 Al is reported. The exception-
+
+
+Channel norm
+               0.5
+                                                                                           ally small proton separation energy observed at
+               0.0
+                                                                                           99.2(1.0) keV agrees with extrapolations by the
+                       π
+                      jPRM = 1/2+                                            (jr =0)s1/2
+               1.0                                                           (jr =2)d3/2   2020 Atomic Mass Evaluation as well as pre-
+                                                                             (jr =2)d5/2   dictions made with the sd -shell USD Hamil-
+               0.5                                                                         tonians. Such a small nucleon separation en-
+               0.0
+                                                                                           ergy is one such benchmark allowing for halo
+                     −0.3      −0.2          −0.1          0.0   0.1   0.2          0.3    formation. The shell model, reproducing the
+                                                           β2                              experimental result within uncertainties, sug-
+                                                                                           gests a very small 1s1/2 orbital occupation. In
+FIG. 4. Energy of the 21 Mg+p system (top panel),                                          the PRM, this small 1s1/2 occupation translates
+and norms of channel wave functions for jPRM =                                             in a small deformation parameter and no halo
+5/2+ (middle panel) and 1/2+ (lower panel) as a                                            structure. Conversely, the observation of a halo
+function of the quadrupole deformation parameter                                           state would indicate strong continuum-induced
+β2 .                                                                                       deformation similar to the suspected situation
+                                                                                           in 29 F [45]. Both models are constrained by a
+prolate (β2 > 0) and oblate (β2 < 0) deforma-                                              4+ ground state assignment for 22 Al, though it
+tions are shown to lower the energy, suggesting                                            remains unmeasured [22, 46]. Ultimately, the
+that a weakly-bound valence proton pushes the                                              charge radius and nuclear spin, which can be
+system to deform.                                                                          determined from the hyperfine structure mea-
+                                                                                                          7
+
+surements by laser spectroscopy, are needed to          [8] K. Kaneko, Y. Sun, T. Mizusaki, S. Tazaki,
+conclusively determine the halo nature of the               and S. Ghorui, Isospin-symmetry breaking in
+22
+   Al ground state and to resolve the confusion             superallowed fermi β-decay due to isospin-
+surrounding its structure.                                  nonconserving forces, Physics Letters B 773,
+                                                            521 (2017).
+   This work was conducted with the support             [9] J. Lee, X. Xu, K. Kaneko, Y. Sun, C. Lin,
+of Michigan State University and the National               L. Sun, P. Liang, Z. Li, J. Li, H. Wu, et al.,
+Science Foundation under Grants No. PHY-                    Large isospin asymmetry in si 22/o 22 mirror
+1102511, PHY-1126282, PHY-2111185, and                      gamow-teller transitions reveals the halo struc-
+PHY-2238752. This material is based upon                    ture of al 22, Physical Review Letters 125,
+                                                            192503 (2020).
+work supported by the U.S. Department of
+                                                       [10] R. Panda, M. Panigrahi, M. K. Sharma, and
+Energy, Office of Science, Office of Nuclear                S. Patra, Evidence of a proton halo in 23 al: A
+Physics and used resources of the Facility for              mean field analysis, Physics of Atomic Nuclei
+Rare Isotope Beams (FRIB) Operations, which                 81, 417 (2018).
+is a DOE Office of Science User Facility un-           [11] P. Möller, A. J. Sierk, T. Ichikawa, and
+der Award Number DE-SC0023633, and under                    H. Sagawa, Nuclear ground-state masses and
+the FRIB Theory Alliance Award No. DE-                      deformations: Frdm (2012), Atomic Data and
+                                                            Nuclear Data Tables 109, 1 (2016).
+SC0013617. Thank you to Witek Nazarewicz
+                                                       [12] D. Lunney, J. M. Pearson, and C. Thibault,
+for his fruitful discussions and input towards the          Recent trends in the determination of nuclear
+presented theoretical work.                                 masses, Rev. Mod. Phys. 75, 1021 (2003).
+                                                       [13] W. H. King, Isotope shifts in atomic spectra
+                                                            (Springer Science & Business Media, 2013).
+                                                       [14] M. Hausmann, A. Aaron, A. Amthor,
+                                                            M. Avilov, L. Bandura, R. Bennett, G. Bollen,
+   ∗
+     campbels@frib.msu.edu                                  T. Borden, T. Burgess, S. Chouhan, et al., De-
+ [1] D. Vretenar, Nuclear structure far from stabil-        sign of the advanced rare isotope separator aris
+     ity, Nuclear Physics A 751, 264 (2005).                at frib, Nuclear Instruments and Methods in
+ [2] T. Otsuka, A. Gade, O. Sorlin, T. Suzuki,              Physics Research Section B: Beam Interactions
+     and Y. Utsuno, Evolution of shell structure in         with Materials and Atoms 317, 349 (2013).
+     exotic nuclei, Reviews of modern physics 92,      [15] K. Lund, G. Bollen, D. Lawton, D. Morrissey,
+     015002 (2020).                                         J. Ottarson, R. Ringle, S. Schwarz, C. Sum-
+ [3] T. Yamaguchi, H. Koura, Y. Litvinov, and               ithrarachchi, A. Villari, and J. Yurkon, On-
+     M. Wang, Masses of exotic nuclei, Progress             line tests of the advanced cryogenic gas stopper
+     in Particle and Nuclear Physics 120, 103882            at nscl, Nuclear Instruments and Methods in
+     (2021).                                                Physics Research Section B: Beam Interactions
+ [4] I. Tanihata, H. Savajols, and R. Kanungo,              with Materials and Atoms 463, 378 (2020).
+     Recent experimental progress in nuclear halo      [16] S. Schwarz, G. Bollen, R. Ringle, J. Savory, and
+     structure studies, Progress in Particle and Nu-        P. Schury, The lebit ion cooler and buncher,
+     clear Physics 68, 215 (2013).                          Nuclear Instruments and Methods in Physics
+ [5] H.-W. Hammer, S. König, and U. Van Kolck,             Research Section A: Accelerators, Spectrome-
+     Nuclear effective field theory: status and per-        ters, Detectors and Associated Equipment 816,
+     spectives, Reviews of Modern Physics 92,               131 (2016).
+     025004 (2020).                                    [17] R. Ringle, G. Bollen, A. Prinke, J. Savory,
+ [6] M. Pfützner and C. Mazzocchi, Nuclei near and         P. Schury, S. Schwarz, and T. Sun, The lebit
+     at the proton dripline, in Handbook of Nuclear         9.4 t penning trap mass spectrometer, Nuclear
+     Physics (Springer, 2022) pp. 1–41.                     Instruments and Methods in Physics Research
+ [7] W. Huang, M. Wang, F. G. Kondev, G. Audi,              Section A: Accelerators, Spectrometers, De-
+     and S. Naimi, The ame 2020 atomic mass eval-           tectors and Associated Equipment 604, 536
+     uation (i). evaluation of input data, and ad-          (2009).
+     justment procedures, Chinese Physics C 45,        [18] A. A. Kwiatkowski, G. Bollen, M. Redshaw,
+     030002 (2021).                                         R. Ringle, and S. Schwarz, Isobaric beam pu-
+                                                                                                            8
+
+     rification for high precision penning trap mass    [28] R. Ringle, T. Sun, G. Bollen, D. Davies,
+     spectrometry of radioactive isotope beams with          M. Facina, J. Huikari, E. Kwan, D. Morrissey,
+     swift, International Journal of Mass Spectrom-          A. Prinke, J. Savory, et al., High-precision pen-
+     etry 379, 9 (2015).                                     ning trap mass measurements of ca 37, 38 and
+[19] G. Bollen, F. Kern, H.-J. Kluge, R. Moore,              their contributions to conserved vector current
+     G. Savard, L. Schweikhard, H. Stolzenberg,              and isobaric mass multiplet equation, Physical
+     I. Collaboration, et al., Mass measurements of          Review C 75, 055503 (2007).
+     very high accuracy by time-of-flight ion cy-       [29] R. Orford, J. Clark, G. Savard, A. Apra-
+     clotron resonance of ions injected into a pen-          hamian, F. Buchinger, M. Burkey, D. Gorelov,
+     ning trap, International Journal of Mass Spec-          J. Klimes, G. Morgan, A. Nystrom, et al.,
+     trometry and Ion Processes 99, 53 (1990).               Improving the measurement sensitivity of the
+[20] M. König, G. Bollen, H.-J. Kluge, T. Otto, and         canadian penning trap mass spectrometer
+     J. Szerypo, Quadrupole excitation of stored ion         through pi-icr, Nuclear Instruments and Meth-
+     motion at the true cyclotron frequency, Inter-          ods in Physics Research Section B: Beam In-
+     national Journal of Mass Spectrometry and Ion           teractions with Materials and Atoms 463, 491
+     Processes 142, 95 (1995).                               (2020).
+[21] R. Ringle, S. Schwarz, and G. Bollen, Penning      [30] J. Karthein, D. Atanasov, K. Blaum, D. Lun-
+     trap mass spectrometry of rare isotopes pro-            ney, V. Manea, and M. Mougeot, Analysis
+     duced via projectile fragmentation at the lebit         methods and code for very high-precision mass
+     facility, International Journal of Mass Spec-           measurements of unstable isotopes, Computer
+     trometry 349, 87 (2013).                                Physics Communications 267, 108070 (2021).
+[22] C. Wu, H. Wu, J. Li, D. Luo, Z. Li, H. Hua,        [31] D. Nesterenko,        T. Eronen,        Z. Ge,
+     X. Xu, C. Lin, J. Lee, L. Sun, et al., β-decay          A. Kankainen, and M. Vilen, Study of
+     spectroscopy of the proton drip-line nucleus al         radial motion phase advance during motion
+     22, Physical Review C 104, 044311 (2021).               excitations in a penning trap and accuracy
+[23] S. Eliseev, K. Blaum, M. Block, C. Droese,              of jyfltrap mass spectrometer, The European
+     M. Goncharov, E. M. Ramirez, D. Nesterenko,             Physical Journal A 57, 302 (2021).
+     Y. N. Novikov, and L. Schweikhard, Phase-          [32] S. Chenmarev, S. Nagy, J. van de Laar,
+     imaging ion-cyclotron-resonance measure-                K. Blaum, M. Block, and C. E. Düllmann, First
+     ments for short-lived nuclides, Physical                application of the phase-imaging ion-cyclotron
+     Review Letters 110, 082501 (2013).                      resonance technique at triga-trap, The Euro-
+[24] G. Gabrielse, Why is sideband mass spectrome-           pean Physical Journal A 59, 29 (2023).
+     try possible with ions in a penning trap?, Phys-   [33] B. Wildenthal, Empirical strengths of spin op-
+     ical review letters 102, 172501 (2009).                 erators in nuclei, Progress in particle and nu-
+[25] G. Bollen, R. B. Moore, G. Savard, and                  clear physics 11, 5 (1984).
+     H. Stolenzberg, The accuracy of heavy-ion          [34] B. A. Brown and W. Richter, New “usd” hamil-
+     mass measurements using time of flight-ion cy-          tonians for the sd shell, Physical Review C 74,
+     clotron resonance in a penning trap, J. Appl.           034315 (2006).
+     Phys. 68:4355 (1990).                              [35] A. Magilligan and B. Brown, New isospin-
+[26] K. Gulyuz, J. Ariche, G. Bollen, S. Bustabad,           breaking “usd” hamiltonians for the sd shell,
+     M. Eibach, C. Izzo, S. Novario, M. Redshaw,             Physical Review C 101, 064312 (2020).
+     R. Ringle, R. Sandler, et al., Determination       [36] R. Machleidt, The meson theory of nuclear
+     of the direct double-β-decay q value of zr 96           forces and nuclear structure, in Advances in nu-
+     and atomic masses of zr 90- 92, 94, 96 and mo           clear physics (Springer, 1989) pp. 189–376.
+     92, 94- 98, 100, Physical Review C 91, 055501      [37] S. Stroberg, A. Calci, H. Hergert, J. Holt,
+     (2015).                                                 S. Bogner, R. Roth, and A. Schwenk, Nucleus-
+[27] G. Bollen, H.-J. Kluge, M. König, T. Otto,             dependent valence-space approach to nuclear
+     G. Savard, H. Stolzenberg, R. Moore,                    structure, Physical Review Letters 118, 032502
+     G. Rouleau, G. Audi, I. Collaboration, et al.,          (2017).
+     Resolution of nuclear ground and isomeric          [38] S. R. Stroberg, H. Hergert, S. K. Bogner, and
+     states by a penning trap mass spectrometer,             J. D. Holt, Nonempirical interactions for the
+     Physical Review C 46, R2140 (1992).                     nuclear shell model: an update, Annual Review
+                                                             of Nuclear and Particle Science 69, 307 (2019).
+                                                                                                           9
+
+[39] B. A. Brown and W. Richter, Magic numbers               2p,-alpha spectroscopy of 22, 23, 24si and 22al,
+     in the neutron-rich oxygen isotopes, Physical           Nuclear Physics A 616, 278 (1997).
+     Review C 72, 057301 (2005).                        [44] K. Fossez, W. Nazarewicz, Y. Jaganathen,
+[40] T. Otsuka, T. Suzuki, J. D. Holt, A. Schwenk,           N. Michel, and M. Ploszajczak, Nuclear ro-
+     and Y. Akaishi, Three-body forces and the               tation in the continuum, Phys. Rev. C 93,
+     limit of oxygen isotopes, Physical review let-          011305(R) (2016).
+     ters 105, 032501 (2010).                           [45] K. Fossez and J. Rotureau, Density matrix
+[41] S. Stroberg, J. Holt, A. Schwenk, and J. Simo-          renormalization group description of the island
+     nis, Ab initio limits of atomic nuclei, Physical        of inversion isotopes 28−33 F, Phys. Rev. C 106,
+     Review Letters 126, 022501 (2021).                      034312 (2022).
+[42] B. Blank, F. Boué, S. Andriamonje, S. Cza-        [46] N. Achouri, F. de Oliveira Santos, M. Lewitow-
+     jkowski, R. Del Moral, J. Dufour, A. Fleury,            icz, B. Blank, J. Äystö, G. Canchel, S. Cza-
+     P. Pourre, M. Pravikoff, N. Orr, et al., The            jkowski, P. Dendooven, A. Emsallem, J. Giov-
+     spectroscopy of 22al: a βp, β2p and βα emit-            inazzo, et al., The β-decay of 22 al, The Euro-
+     ter, Nuclear Physics A 615, 52 (1997).                  pean Physical Journal A-Hadrons and Nuclei
+[43] S. Czajkowski, S. Andriamonje, B. Blank,                27, 287 (2006).
+     F. Boué, R. Del Moral, J. Dufour, A. Fleury,
+     E. Hanelt, N. Orr, P. Pourre, et al., Beta-p,-
+

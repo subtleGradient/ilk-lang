@@ -1,0 +1,476 @@
+                                           Nuclear structure of dripline nuclei elucidated through precision mass measurements
+                                                                         of 23 Si, 26 P, 27,28 S, and 31 Ar
+                                             Y. Yu,1, 2, ∗ Y. M. Xing,1, 2, ∗ Y. H. Zhang,1, 2, † M. Wang,1, 2, ‡ X. H. Zhou,1, 2 J. G. Li,1, 2 H. H. Li,1, 2 Q. Yuan,1
+                                           Y. F. Niu,3 Y. N. Huang,3 J. Geng,3 J. Y. Guo,4 J. W. Chen,5 J. C. Pei,5 F. R. Xu,5 Yu. A. Litvinov,6, § K. Blaum,7
+                                                G. de Angelis,8, 1 I. Tanihata,9, 10 T. Yamaguchi,11 X. Zhou,1, 2 H. S. Xu,1, 2 Z. Y. Chen,1, 2 R. J. Chen,1, 6
+                                               H. Y. Deng,1, 2 C. Y. Fu,1 W. W. Ge,1 W. J. Huang,12, 1 H. Y. Jiao,1, 2 Y. F. Luo,1, 2 H. F. Li,1 T. Liao,1, 2
+                                           J. Y. Shi,1, 2 M. Si,1 M. Z. Sun,1 P. Shuai,1 X. L. Tu,1 Q. Wang,1 X. Xu,1 X. L. Yan,1 Y. J. Yuan,1, 2 and M. Zhang1
+                                                                           1
+                                                                                CAS Key Laboratory of High Precision Nuclear Spectroscopy,
+                                                                   Institute of Modern Physics, Chinese Academy of Sciences, Lanzhou 730000, China
+                                                  2
+                                                    School of Nuclear Science and Technology, University of Chinese Academy of Sciences, Beijing 100049, China
+                                                               3
+                                                                 School of Nuclear Science and Technology, Lanzhou University, Lanzhou 730000, China
+                                                             4
+                                                               School of Physics and Optoelectronic Engineering, Anhui University, Hefei 230601, China
+                                                                                 5
+                                                                                   State Key Laboratory of Nuclear Physics and Technology,
+
+
+
+
+arXiv:2410.17701v1 [nucl-ex] 23 Oct 2024
+                                                                                School of Physics, Peking University, Beijing 100871, China
+                                                          6
+                                                            GSI Helmholtzzentrum für Schwerionenforschung, Planckstraße 1, 64291 Darmstadt, Germany
+                                                                  7
+                                                                    Max-Planck-Institut für Kernphysik, Saupfercheckweg 1, 69117 Heidelberg, Germany
+                                                                      8
+                                                                        INFN Laboratori Nazionali di Legnaro, viale dell’Università 2 Legnaro, Italy
+                                                                              9
+                                                                                School of Physics, Beihang University, Beijing 100191, China
+                                                        10
+                                                           Research Center for Nuclear Physics (RCNP), Osaka University, Ibaraki Osaka 567-0047, Japan
+                                                                         11
+                                                                            Department of Physics, Saitama University, Saitama 338-8570, Japan
+                                                             12
+                                                                Advanced Energy Science and Technology Guangdong Laboratory, Huizhou 516007, China
+                                                                                                  (Dated: October 24, 2024)
+                                                            Using the Bρ-defined isochronous mass spectrometry technique, we report the first determination
+                                                         of the 23 Si, 26 P, 27 S, and 31 Ar masses and improve the precision of the 28 S mass by a factor of
+                                                         11. Our measurements confirm that these isotopes are bound and fix the location of the proton
+                                                         dripline in P, S, and Ar. We find that the mirror energy differences of the mirror-nuclei pairs 26 P-
+                                                         26
+                                                            Na, 27 P-27 Mg, 27 S-27 Na, 28 S-28 Mg, and 31 Ar-31 Al deviate significantly from the values predicted
+                                                         assuming mirror symmetry. In addition, we observe similar anomalies in the excited states, but
+                                                         not in the ground states, of the mirror-nuclei pairs 22 Al-22 F and 23 Al-23 Ne. Using ab initio VS-
+                                                         IMSRG and mean field calculations, we show that such a mirror-symmetry breaking phenomenon
+                                                         can be explained by the extended charge distributions of weakly-bound, proton-rich nuclei. When
+                                                         observed, this phenomenon serves as a unique signature that can be valuable for identifying proton-
+                                                         halo candidates.
+
+
+                                              A nucleus consists of N neutrons and Z protons con-               with exchanged numbers of neutrons and protons, i.e.,
+                                           fined in a finite size of several femtometers by nuclear             the mirror nuclei, should have an identical set of states if
+                                           forces. Integral effects of strong and electromagnetic               the nucleon-nucleon interaction were entirely charge sym-
+                                           interactions determine the binding energy of the nu-                 metric. Clearly, isospin is not a perfect symmetry: Pro-
+                                           cleus, which can be derived directly from the nuclear                tons and neutrons have different electric charges, their
+                                           mass. Nuclear masses are crucial for revealing and ex-               masses are slightly different (0.14%) and their magnetic
+                                           plaining amazing nuclear structure phenomena [1–3], the              moments differ substantially in both magnitude and sign.
+                                           appearance of new magic numbers [4–7] and disappear-                 The emergence of nuclear charge-symmetry breaking is
+                                           ance of the conventional ones [4, 8–10], nucleon corre-              therefore not at all surprising [16]. It is more the ro-
+                                           lations [11, 12], exotic decay modes [13–15], etc. Preci-            bust nature of isospin symmetry that is noteworthy, and
+                                           sion masses of proton-dripline nuclei can also be used               those cases where deviations are found offer a chance to
+                                           to reveal mirror-symmetry breaking phenomena and the                 comprehend better the structure of nuclei. One of them
+                                           emergence of proton halos as will be demonstrated in this            is the Thomas-Ehrman shift (TES) which was initially
+                                           Letter.                                                              observed in the sd-shell mirror nuclei [17, 18]. In such
+                                              Within the framework of isospin symmetry, nuclear                 nuclei the l = 0 and l = 2 states are nearly degenerate.
+                                           states are characterised by a total isospin T and a pro-             Since these orbits have different radial extensions, their
+                                           jection Tz = (N − Z)/2. For an isospin multiplet, nuclei             Coulomb displacement energies (CDEs) are different.
+
+                                                                                                                  Similarly, the formation of proton halos, characterised
+                                                                                                                by the proton radial extensions, shall be reflected in the
+                                           ∗ These authors contributed equally to this work.                    variation of CDEs. In this context, sd-shell nuclei near
+                                           † Corresponding author: yhzhang@impcas.ac.cn                         the proton dripline are weakly bound and an extended
+                                           ‡ Corresponding author: wangm@impcas.ac.cn
+                                                                                                                spatial distribution of the valence protons is expected if
+                                           § Corresponding author:y.litvinov@gsi.de
+                                                                                                                the π2s1/2 single-particle orbit is dominantly occupied.
+                                                                                                                             2
+
+Due to the loose binding and the absence of a centrifugal        digital oscilloscope at a sampling rate of 50 GHz.
+barrier for the proton s1/2 shell, halo structures are more         The measurement duration was 400 µs after an injec-
+easily formed [19–22]. Indeed, enhanced reaction cross           tion trigger, corresponding to ∼ 600 revolutions of the
+sections [23, 24] and narrow momentum distributions [25]         ions in the ring. From the timing signals, two sequences
+were reported as evidence for proton halos in 26,27,28 P.        of time stamps for each stored ion were extracted [38].
+Further, large asymmetries in the Gamow-Teller transi-           Then the revolution time and velocity were determined
+tions of 22 Si/22 O [26] and 26 P/26 Na [27, 28] mirror pairs    simultaneously using the procedure described in [39]. On
+were observed, providing arguments for the existence of          average, about nine ions were stored simultaneouly in
+proton halos in 22 Al and 26 P. Also the TESs were pre-          each injection. Particle identification was made follow-
+dicted to be larger for the ground states than for nearly        ing the procedures described in [40].
+all excited states in 26,27,28 P [29].                              Given the revolution time trev and velocity v, the mag-
+   Prior to this work, there were no experimental mass           netic rigidity Bρ and orbit length C of the stored ions
+values for 23 Si, 26 P, 27 S, and 31 Ar. This had hindered       are determined according to
+the identification of the proton dripline in these elements                              m
+for which nuclear masses with an uncertainty of a few                             Bρ = γv, C = vtrev ,                      (1)
+                                                                                         q
+tens of keV are required. Furthermore, the knowledge of                                               p
+these masses is necessary for constraining astrophysical         where the Lorentz factor γ = 1/ 1 − β 2 with β being
+(p, γ) reaction rates, e.g., 26 P(p,γ)27 S [30], or for under-   the velocity in units of the speed of light in vacuum. All
+standing the Gamow-Teller transition rates of 26 P/26 Na         particles with the same Bρ must have the same mean C.
+mirror pairs [27, 28]. In this Letter, we report the pre-        Hence, the Bρ(C) function characterizes the movement
+cision mass measurements of 23 Si, 26 P, 27,28 S, and 31 Ar      of all stored ions in 
+                                                                                       the ring.
+using the newly developed Bρ-defined isochronous mass               The experimental Bρiexp , Cexp  i
+                                                                                                      , i = 1, 2, ... data were
+spectrometry (Bρ-IMS) [31–33]. Based on the new and              obtained according to Eq. (1) using the nuclei of well-
+available mass data and mirror symmetry in the sd-shell          known masses with uncertainties σ < 5 keV. The Bρ(C)
+nuclei, we suggest a sensitive approach to identify proton-      function was constructed by a least-squares fit. Then, the
+halo candidates.                                                 m/q value of any stored ion, including the unknown-mass
+   The experiment was conducted at the Heavy Ion Re-             nuclei, can be directly obtained via
+search Facility in Lanzhou (HIRFL) [34, 35]. 36 Ar15+                       m i      Bρ(Cexpi
+                                                                                                 )
+ions were accelerated to an energy of E/A ≈ 401 MeV by                              =        i
+                                                                                                   , i = 1, 2, 3 ... .      (2)
+the main Cooler Storage Ring (CSRm). The ion beam                            q exp      (γv)exp
+was fast-extracted and used to bombard a 15-mm thick             Equation (2) is the basic formula of the Bρ-IMS, and the
+beryllium target at the entrance of the fragment separa-         Bρ(C) function is a universal calibration curve to be used
+tor RIBLL2. Exotic nuclei were produced via fragmenta-           for mass determination. The reader is referred to [32] for
+tion of 36 Ar15+ . The reaction fragments emerging from          more details. All individual m/Q values were put into a
+the target were fully stripped of bound electrons, and           histogram forming an integrated m/Q spectrum. Part of
+thus had the charge q = Qe = Ze, with e the elementary           the spectrum is presented in Fig. 1.
+charge and Q the charge number of the fragment. They                An individual m/Q value and its uncertainty were
+were then in-flight separated from the primary beam with         obtained for each event. The weighted-average m/Q
+RIBLL2, and injected into the 128.8-m long experimental          was derived and converted [41] into mass excess (ME),
+Cooler Storage Ring (CSRe).                                      M E = m − Au. In Table I are listed the obtained
+   CSRe was tuned to the isochronous mode with γt =              results and their deviations from recent mass predic-
+1.339, a machine parameter fixed by the ion-optics set-          tions [42, 43] assuming mirror symmetry. The compari-
+ting. The momentum acceptance of CSRe was ±0.33%.                son with AME20 [44, 45] is shown in Fig. 2.
+RIBLL2-CSRe was set to a central magnetic rigidity                  The masses of 23 Si, 26 P, 27 S, and 31 Ar are determined
+Bρ = 4.8417 Tm. In this setting, the isochronous condi-          for the first time in this work, and the mass precision of
+tion was optimal for the nuclei with mass-to-charge ratio        28
+                                                                    S is improved by a factor of 11 compared to the lit-
+m/Q ≈ 1.73 u (u is the atomic mass unit), providing the          erature value [44, 45], reaching the relative precision of
+highest mass resolving power and transmission efficiency         δm/m ≈ 5×10−7 . We note that our mass of 22 Al already
+for 26 P15+ . Every 25 s, a cocktail beam including the          reported in [33] agrees, within 1σ standard deviation,
+nuclides of interest was injected and stored in CSRe.            with the more precise value of ME(22 Al)=18092.5(3) keV
+   Two identical time-of-flight (TOF) detectors were in-         measured using the LEBIT Penning trap mass spectrom-
+stalled 18 m apart in one of the two straight sections of        eter at FRIB [48].
+CSRe [36, 37]. Each detector consists of a thin carbon foil         The new mass values confirm that 22 Al, 26 P, 27 S, and
+(ϕ40 mm, 18 µg/cm2 ) and a set of micro-channel plates           31
+                                                                    Ar are bound against one- and two-proton emission at a
+(MCP). When an ion passed through the carbon foil, sec-          confidence level of more than 8σ (see Table I). Since 21 Al,
+                                                                 25
+ondary electrons were released from the foil surface and            P, 26 S, and 30 Ar are known to be particle unbound [49–
+guided to the MCP by electric and magnetic fields. Fast          52], the location of the proton dripline is therefore fixed
+timing signals from the two MCPs were recorded by a              for these four elements.
+                                                                                                                                     3
+
+
+TABLE I. Mass excesses obtained in this work (MEIMS ). Also listed are the number of events, the mass excesses in AME20
+(MEAME20 ) with ”#” being the extrapolated ones [44, 45], and the mass differences with respect to AME20 (∆ME), to the
+mass predictions in [43] (∆MEth1 ) and to those obtained from improved Garvey-Kelson mass relations [42] (∆MEth2 ). The
+last two columns give, respectively, one- and two-proton separation energies (Sp /S2p ) and the average occupation number of
+valence protons in the 2s1/2 orbit, Np (2s1/2 ), obtained via the ab initio VS-IMSRG calculations [46, 47].
+          Atom     events      MEIMS      MEAME20       ∆ME    ∆MEth1   ∆MEth2                    Sp /S2p        Np (2s1/2 )
+                               (keV)        (keV)       (keV)   (keV)     (keV)                    (keV)
+          22 Ala    296      18103(10)   18200(400)# −97(400)  125(69)   134(16)              90(10)/3325(10)      0.246
+          23 Si      7      23537(119)   23950(500)# −413(514) 297(145) 243(155)           1855(119)/1945(119)     0.575
+          26 P      284      10998(11)   10970(200)#   28(200) −129(69) −205(12)             118(15)/3531(11)      0.722
+          27 S       32      17418(39)   17490(400)# −72(400) −515(104) −516(41)             869(41)/987(40)       1.421
+          28 S      189       4178(14)    4070(160)   108(160) −181(69) −209(15)            2240(14)/3259(14)      1.184
+          31 Ar     188      11290(16)   11330(200)# −40(200)  −277(80) −429(26)             674(29)/194(21)       1.760
+a The mass of 22 Al has been used in   [33] to test ab initio VS-IMSRG calculations
+
+
+
+
+FIG. 1. (Colour online) Part of the m/Q spectrum zoomed                FIG. 2. (Colour online) Differences of mass excesses (MEs)
+in the region of m/Q =1.62 - 1.87 u. Red peaks indicate the            obtained in this work and those from AME20 [44, 45]. The
+nuclei of present interest.                                            new MEs (red diamonds) are achieved by utilizing ten nu-
+                                                                       clides as calibrants (black circles). The MEs of known-mass
+                                                                       nuclides (blue squares) are re-determined in order to check
+  Mirror symmetry breaking effects are reflected in the                the reliability of the analysis, which yield the normalized chi-
+nuclear binding energies, which can be translated into                 square χn showing consistency with AME20. The gray shades
+mirror energy differences (MEDs) defined as [19, 53]                   represent the 1σ uncertainties of AME20 values (not given if
+                                                                       smaller than the size of the symbols).
+                          ′
+   MEDi (A           A              A
+         Z X) = Sin (Z ′ X ) − Sip (Z X)        (i = 1, 2),    (3)
+
+where Sn and S2n (Sp and S2p ) represent one- and two-
+                                                                       is avoided in the extraction of MED. Figure 3 presents
+neutron (one- and two-proton) separation energies of the
+               ′                                                       the MEDs as a function of N − Z of the higher-Z part-
+lower-Z, A                   A
+          Z ′ X , (higher-Z, Z X,) partner of the mirror               ner, which is named in the figure to simplify the dis-
+pair, respectively. The extracted MEDs are assigned to
+                                                                       cussion hereafter. For completeness, MED2 (30 Ar) and
+the higher-Z partners, A  Z X. Given the nuclear charge                MED1 (30 Cl) were derived using the recently reported
+symmetry and the long-range Coulomb force, such a
+                                                                       S2p (30 Ar) [55, 56] and Sp (30 Cl) [57].
+quantity is a pure Coulomb effect and is sensitive to
+the proton spatial distribution which influences the vari-                As expected from the mirror symmetry, Fig. 3 shows
+ations of MEDs. It is expected that the larger spatial                 constant MEDs for Al and Si isotopes. However, there
+distribution in the proton-halo nucleus of the mirror pair             is a gradual decrease of MEDs for P, S, Cl, and Ar iso-
+makes it more bound, leading to a reduced MED.                         topes when moving towards the proton dripline, and the
+  The MEDs were extracted using the MEs in Table I,                    largest decreases are observed for 26 P, 27 S, and 31 Ar. We
+the new mass of 27 P [54], and those in AME20 [44, 45].                emphasize that MEDs for the unbound nuclei 30 Cl and
+                                                                       30
+We used MED1 when Z is odd for the higher-Z partner                       Ar follow the decreasing trends as well.
+and MED2 if Z is even, such that the unbound nucleus                      To understand these different systematic trends, we
+                                                                                                                            4
+
+                                                                 Al and Si isotopes are well reproduced by the simple cal-
+                                                                 culations. However, the gradual decrease of MEDs can
+                                                                 not be reproduced for P, S, Cl, and Ar. The observed
+                                                                 deviations from the general trends of MEDs, especially
+                                                                 the prominent decreasing in 26 P, 27 S, and 31 Ar, are ob-
+                                                                 vious manifestation of mirror-symmetry breaking, which
+                                                                 is most probably induced by forming an exotic structure,
+                                                                 a proton halo, in the weakly bound proton-rich partners.
+                                                                    We take phosphorus isotopes as an example for the
+                                                                 following discussion. The proton halos in 26,27,28 P [23–
+                                                                 25, 27, 28] were attributed to the spatial extension of the
+                                                                 2s1/2 valence-proton wave function [19, 20]. When ap-
+                                                                 proaching the proton dripline, the nucleus becomes less
+                                                                 bound, and the 2s1/2 -proton wave function is more ex-
+                                                                 tended than that of the deeply-bound 2s1/2 neutron in
+                                                                 its neutron-rich partner. This extra extension results in a
+                                                                 reduction of the repulsive Coulomb energy of the nucleus
+                                                                 and causes an energy shift (i.e., TES [17, 18, 29]). Hence,
+                                                                 compared to the mirror-symmetry expectation, the Sp is
+                                                                 larger leading to the reduced MED. The gradual decrease
+                                                                 of MEDs can therefore be regarded as a sensitive probe to
+FIG. 3. (Colour online) Plot of mirror energy differences        identify proton-halo structure in nuclei. From Fig. 3 the
+(MEDs) as a function of N − Z of the proton-rich partners.       observed deviations provide a new indicator for proton-
+MED2 /2 is used for plotting all MEDs in the same figure.        halo structures in 26,27 P.
+The dotted lines are calculations using Eqs. (5) and (6). The       Given that the MEDs for S, Cl, and Ar have similar
+thick solid lines are obtained from ab initio VS-IMSRG cal-      deviations as for P (see Fig. 3) and adopting the crite-
+culations. The filled/open symbols indicate bound/unbound        ria mentioned above, we conclude that a similar structure
+nuclei (or states). Labels correspond to the proton-rich part-   change occurs in S, Cl, and Ar when approaching the pro-
+ners. For 22 Al, the data are shown for the ground and excited
+                                                                 ton dripline. Thus, similar to 26 P, the proton-halo struc-
+states. Our new values are marked by larger dotted circles.
+                                                                 tures are formed in 27,28 S and 31 Ar. Inquisitively, the
+                                                                 extremely small value of S2p (31 Ar)= 194(21) keV sug-
+use the isobaric mass equation [58]                              gests that 31 Ar, similar to 17 Ne [60, 61], has a 2p-proton
+                                                                 halo with 29 S + p + p Borromean structure, where none
+ M (A, T, Tz ) = M0 (A, T ) + Ec (A, T, Tz ) + Tz ∆mnH , (4)     of the two-body subsystems is bound [21, 22].
+                                                                    The proton-halo structures in weakly bound nuclei
+where M0 (A, T ) represents the charge-free nuclear mass,        mentioned above are investigated using the state-of-the-
+Ec (A, T, Tz ) the total charge-dependent energy of a nu-        art ab initio valence-space in-medium similarity renor-
+clear state with isospin T and its projection Tz , and           malization group (VS-IMSRG) calculations based on
+∆mnH = 782 keV the mass difference between a neu-                two- and three-nucleon interactions from chiral effective
+tron and 1 H. From Eqs. (3) and (4) it follows that              field theory [62, 63]. Details of the calculations were de-
+                                                                 scribed in [46, 47]. The results show that not only the
+ MEDcal
+      i   = ∆Ec (A, T ) − ∆Ec (A − i, T − i/2),                  roughly constant MEDs for Al and Si isotopes but also
+ ∆Ec (A, T ) = Ec (A, T, Tz = −T ) − Ec (A, T, Tz = T ),         the gradual decreasing trends for P, S, Cl, and Ar iso-
+                                                       (5)       topes are reproduced, see the solid lines in Fig. 3. This
+with Ec (A, T, Tz ) given by [59]                                indicates that the nuclear structure and its variations
+                                                                 when approaching the proton dripline are well captured
+                                                    e2           by the theory. The extracted average proton occupation
+ Ec = {0.6Z 2 −0.46Z 4/3 −0.15[1−(−1)Z ]}×               , (6)   numbers in the 2s1/2 orbit, Np (2s1/2 ), are listed in Ta-
+                                                 r0 A1/3
+                                                                 ble I. The small proton separation energies and dominant
+where ∆Ec is the Coulomb energy difference between the           π2s1/2 occupations in 26,27 P, 27,28 S, and 31 Ar support the
+Tz = T and Tz = −T mirror nuclei. Here we note that              formation of proton-halo structures.
+MEDcali   should exhibit the trends expected under the              The proton and neutron density distributions in the
+assumptions of mirror symmetry of the nuclear force and          nuclei mentioned above are calculated within the frame-
+identical wave functions of the mirror nuclei.                   work of self-consistent mean field theory using the de-
+  The calculated MEDs are plotted in Fig. 3. To overlay          formed coordinate-space Hartree-Fock-Bogoliubov ap-
+these lines onto the experimental values, r0 was varied          proach including continuum and axial deformations [66].
+within 1.263 ∼ 1.292 to match the N = Z nuclide of               For P and S isotopes, similar features to those reported
+each element. One sees that the experimental MEDs for            in [20, 64, 65] are obtained. We present in Fig. 4 the
+                                                                                                                             5
+
+                                                                  state but not in the 5/2+ ground state [67, 68].
+                                                                     In conclusion, the nuclear masses of 23 Si, 26 P, 27,28 S,
+                                                                  and 31 Ar were precisely measured using the newly de-
+                                                                  veloped Bρ-IMS in CSRe. The high-precision results
+                                                                  allowed us to determine for the first time the proton
+                                                                  dripline for P, S, and Ar elements. We have investi-
+                                                                  gated the MEDs in the sd-shell nuclei by taking the pre-
+                                                                  diction of mirror-symmetry as a reference. It is found
+                                                                  that MEDs are sensitive to structure changes and can be
+                                                                  used as indicators of proton-halo structures in proton-
+                                                                  rich nuclei. The observed significant mirror-symmetry
+                                                                  breaking of MEDs in the 26 P-26 Na, 27 S-27 Na, 31 Ar-31 Al
+                                                                  mirror pairs is explained by proton halos in 26 P, 27 S,
+                                                                  31
+                                                                     Ar. The same methodology is applied to excited states.
+                                                                  The analysis does not support the existence of proton
+FIG. 4. (Colour online) Proton and neutron density distribu-      halos in the ground states of 22−25 Al, but instead, ha-
+tions in proton-rich 31,33 Ar and in the corresponding neutron-   los could be formed in their excited states involving
+rich mirror partners 31 Al and 33 P.                              π1d5/2 → π2s1/2 excitation. Although our interpretation
+                                                                  of the experimental data is supported by dedicated the-
+                                                                  oretical calculations and is overall consistent, precision
+density distributions for 31,33 Ar along with their mirror        nuclear charge radii measurements as e.g. by collinear
+partners 31 Al and 33 P. One sees that the proton den-            laser spectroscopy [60] would be important to reinforce
+sity distribution in 31 Ar is more extended than the cor-         the present interpretation.
+responding neutron density distribution in its mirror nu-
+cleus 31 Al (see the left part of Fig. 4). Such a difference
+is less pronounced in the 33 Ar/33 P mirror pair (see right                      ACKNOWLEDGMENTS
+part of Fig. 4). The observed decreases of MEDs for
+31
+   Ar as well as for the particle-unbound 30 Ar could be             The authors thank the staff of the accelerator division
+induced by the asymmetry of proton and neutron density            of IMP for providing stable beam. Fruitful discussions
+distributions in the mirror pairs.                                with Karlheinz Langanke, Ivan Mukha, Thomas Neff,
+   A peculiar case is 22 Al. The Sp (22 Al) is as low as          Wilfried Nörtershäuser, and Achim Schwenk are greatly
+90(10) keV, but its MED follows the general trend pre-            acknowledged. This work is supported in part by the
+dicted by Eq. (5), see Fig. 3. This can be understood             Strategic Priority Research Program of Chinese Academy
+by the small π2s1/2 occupation as presented in Table I.           of Sciences (Grant No. XDB34000000), the National Key
+Therefore, the ground state of 22 Al is unlikely to be a          R&D Program of China (Grant Nos. 2023YFA1606401,
+proton-halo candidate. To further support this state-             2021YFA1601500), the NSFC (Grants No. 12135017,
+ment, we have extracted MEDs for the excited states               No. 12121005, No. 12335007, No. 11961141004, No.
+involving the π1d5/2 → π2s1/2 excitation in 22,23,24,25 Al,       12035001, No. 12305126, No. 12205340, No. 12175281,
+and the ν1d5/2 → ν2s1/2 excitation in the mirror part-            No. 12347106), the Youth Innovation Promotion As-
+ners of these Al isotopes. An obvious decreasing trend            sociation of Chinese Academy of Sciences (Grants No.
+of MEDs is observed for the excited states, see Fig. 3.           2021419 and No. 2022423), and the Gansu Natu-
+This indicates that the excited states, associated with           ral Science Foundation (Grant No. 22JR5RA123, No.
+predominant filling of the π2s1/2 orbit, form the proton-         23JRRA614). The theoretical ab initio calculations in
+halo structures. This case is similar to 17 F, in which the       this work were done on Hefei advanced computing cen-
+proton-halo structure is formed in the first 1/2+ excited         ter.
+
+
+
+
+ [1] A. Bohr and B. R. Mottelson, Nuclear Structure (World             I. Tanihata, Phys. Rev. Lett. 84, 5493 (2000).
+     Scientific Publishing Company, Singapore, New Jersey,         [6] K. Tshoo, Y. Satou, H. Bhang, S. Choi, T. Naka-
+     London, HongKong, 1998).                                          mura, Y. Kondo, S. Deguchi, Y. Kawada, N. Kobayashi,
+ [2] T. Yamaguchi, H. Koura, Y. Litvinov, and M. Wang,                 Y. Nakayama, K. N. Tanaka, N. Tanaka, N. Aoi, M. Ishi-
+     Progress in Particle and Nuclear Physics 120, 103882              hara, T. Motobayashi, H. Otsu, H. Sakurai, S. Takeuchi,
+     (2021).                                                           Y. Togano, K. Yoneda, Z. H. Li, F. Delaunay, J. Gibelin,
+ [3] K. Blaum, Physics Reports 425, 1 (2006).                          F. M. Marqués, N. A. Orr, T. Honda, M. Matsushita,
+ [4] O. Sorlin and M.-G. Porquet, Progress in Particle and             T. Kobayashi, Y. Miyashita, T. Sumikama, K. Yoshi-
+     Nuclear Physics 61, 602 (2008).                                   naga, S. Shimoura, D. Sohler, T. Zheng, and Z. X. Cao,
+ [5] A. Ozawa, T. Kobayashi, T. Suzuki, K. Yoshida, and                Phys. Rev. Lett. 109, 022501 (2012).
+                                                                                                                               6
+
+ [7] M. Rosenbusch, P. Ascher, D. Atanasov, C. Barbieri,              vais, T. Glasmacher, K. Govaert, P. G. Hansen, M. Hell-
+     D. Beck, K. Blaum, C. Borgmann, M. Breitenfeldt, R. B.           ström, R. W. Ibbotson, V. Maddalena, B. Pritychenko,
+     Cakirli, A. Cipollone, S. George, F. Herfurth, M. Kowal-         H. Scheit, B. M. Sherrill, M. Steiner, J. A. Tostevin, and
+     ska, S. Kreim, D. Lunney, V. Manea, P. Navrátil, D. Nei-        J. Yurkon, Phys. Rev. Lett. 81, 5089 (1998).
+     dherr, L. Schweikhard, V. Somà, J. Stanja, F. Wienholtz,   [26] J. Lee, X. X. Xu, K. Kaneko, Y. Sun, C. J. Lin, L. J. Sun,
+     R. N. Wolf, and K. Zuber, Phys. Rev. Lett. 114, 202501           P. F. Liang, Z. H. Li, J. Li, H. Y. Wu, D. Q. Fang, J. S.
+     (2015).                                                          Wang, Y. Y. Yang, C. X. Yuan, Y. H. Lam, Y. T. Wang,
+ [8] A. Krieger, K. Blaum, M. L. Bissell, N. Frömmgen,               K. Wang, J. G. Wang, J. B. Ma, J. J. Liu, P. J. Li, Q. Q.
+     C. Geppert, M. Hammen, K. Kreim, M. Kowal-                       Zhao, L. Yang, N. R. Ma, D. X. Wang, F. P. Zhong, S. H.
+     ska, J. Krämer, T. Neff, R. Neugart, G. Neyens,                 Zhong, F. Yang, H. M. Jia, P. W. Wen, M. Pan, H. L.
+     W. Nörtershäuser, C. Novotny, R. Sánchez, and D. T.           Zang, X. Wang, C. G. Wu, D. W. Luo, H. W. Wang,
+     Yordanov, Phys. Rev. Lett. 108, 142501 (2012).                   C. Li, C. Z. Shi, M. W. Nie, X. F. Li, H. Li, P. Ma,
+ [9] T. Motobayashi, Y. Ikeda, K. Ieki, M. Inoue, N. Iwasa,           Q. Hu, G. Z. Shi, S. L. Jin, M. R. Huang, Z. Bai, Y. J.
+     T. Kikuchi, M. Kurokawa, S. Moriya, S. Ogawa, H. Mu-             Zhou, W. H. Ma, F. F. Duan, S. Y. Jin, Q. R. Gao, X. H.
+     rakami, S. Shimoura, Y. Yanagisawa, T. Nakamura,                 Zhou, Z. G. Hu, M. Wang, M. L. Liu, R. F. Chen, and
+     Y. Watanabe, M. Ishihara, T. Teranishi, H. Okuno, and            X. W. Ma (RIBLL Collaboration), Phys. Rev. Lett. 125,
+     R. Casten, Physics Letters B 346, 9 (1995).                      192503 (2020).
+[10] B. Bastin, S. Grévy, D. Sohler, O. Sorlin, Z. Dombrádi,   [27] D. Pérez-Loureiro, C. Wrede, M. B. Bennett, S. N. Lid-
+     N. L. Achouri, J. C. Angélique, F. Azaiez, D. Bai-              dick, A. Bowe, B. A. Brown, A. A. Chen, K. A. Chipps,
+     borodin, R. Borcea, C. Bourgeois, A. Buta, A. Bürger,           N. Cooper, D. Irvine, E. McNeice, F. Montes, F. Naqvi,
+     R. Chapman, J. C. Dalouzy, Z. Dlouhy, A. Drouard,                R. Ortez, S. D. Pain, J. Pereira, C. J. Prokop, J. Quaglia,
+     Z. Elekes, S. Franchoo, S. Iacob, B. Laurent, M. Lazar,          S. J. Quinn, J. Sakstrup, M. Santia, S. B. Schwartz,
+     X. Liang, E. Liénard, J. Mrazek, L. Nalpas, F. Negoita,         S. Shanab, A. Simon, A. Spyrou, and E. Thiagalingam,
+     N. A. Orr, Y. Penionzhkevich, Z. Podolyák, F. Pougheon,         Phys. Rev. C 93, 064320 (2016).
+     P. Roussel-Chomaz, M. G. Saint-Laurent, M. Stanoiu,         [28] H. Jian, Y. Gao, F. Dai, J. Liu, X. Xu, C. Yuan,
+     I. Stefan, F. Nowacki, and A. Poves, Phys. Rev. Lett.            K. Kaneko, Y. Sun, P. Liang, G. Shi, L. Sun,
+     99, 022503 (2007).                                               L. Xayavong, C. Lin, J. Lee, Z. Li, Y. Yang, P. Li,
+[11] T. Duguet, P. Bonche, P.-H. Heenen, and J. Meyer, Phys.          R. Fan, S. Zha, H. Zhu, J. Li, Q. Gao, Z. Zhang, R. Chen,
+     Rev. C 65, 014311 (2001).                                        J. Wang, D. Wang, H. Wu, K. Wang, Y. Lam, F. Duan,
+[12] Y. A. Litvinov, T. J. Bürvenich, H. Geissel, Y. N.              P. Ma, Z. Gao, Q. Hu, Z. Bai, J. Ma, J. Wang, F. Zhong,
+     Novikov, Z. Patyk, C. Scheidenberger, F. Attallah,               C. Wu, D. Luo, Y. Jiang, Y. Liu, D. Hou, R. Li, N. Ma,
+     G. Audi, K. Beckert, F. Bosch, M. Falch, B. Franzke,             W. Ma, G. Yu, D. Patel, S. Jin, Y. Wang, Y. Yu,
+     M. Hausmann, T. Kerscher, O. Klepper, H.-J. Kluge,               Q. Zhou, P. Wang, L. Hu, X. Wang, H. Zang, Q. Zhao,
+     C. Kozhuharov, K. E. G. Löbner, D. G. Madland, J. A.            L. Yang, P. Wen, F. Yang, H. Jia, G. Zhang, M. Pan,
+     Maruhn, G. Münzenberg, F. Nolden, T. Radon, M. Steck,           X. Wang, H. Sun, M. Wang, Z. Hu, X. Zhou, Y. Zhang,
+     S. Typel, and H. Wollnik, Phys. Rev. Lett. 95, 042501            H. Xu, M. Liu, H.-J. Ong, and W. Yang, Symmetry 13,
+     (2005).                                                          10.3390/sym13122278 (2021).
+[13] B. Blank and M. Borge, Progress in Particle and Nuclear     [29] B. Longfellow, A. Gade, B. A. Brown, D. Bazin, P. C.
+     Physics 60, 403 (2008).                                          Bender, M. Bowry, P. D. Cottle, B. Elman, E. Lunder-
+[14] Y. A. Litvinov and F. Bosch, Rep. Prog. Phys. 74, 016301         berg, A. Magilligan, M. Spieker, D. Weisshaar, and S. J.
+     (2011).                                                          Williams, Phys. Rev. C 99, 064330 (2019).
+[15] M. Pfützner, M. Karny, L. V. Grigorenko, and K. Riis-      [30] S. Q. Hou, J. B. Liu, T. C. L. Trueman, J. G. Li, M. Pig-
+     ager, Rev. Mod. Phys. 84, 567 (2012).                            natari, C. A. Bertulani, and X. X. Xu, The Astrophysical
+[16] N. A. Smirnova, Physics 5, 352 (2023).                           Journal 950, 133 (2023).
+[17] R. G. Thomas, Phys. Rev. 88, 1109 (1952).                   [31] M. Wang, M. Zhang, X. Zhou, Y. H. Zhang, Y. A. Litvi-
+[18] J. B. Ehrman, Phys. Rev. 81, 412 (1951).                         nov, H. S. Xu, R. J. Chen, H. Y. Deng, C. Y. Fu, W. W.
+[19] B. Brown and P. Hansen, Physics Letters B 381, 391               Ge, H. F. Li, T. Liao, S. A. Litvinov, P. Shuai, J. Y. Shi,
+     (1996).                                                          M. Si, R. S. Sidhu, Y. N. Song, M. Z. Sun, S. Suzuki,
+[20] Z. Ren, B. Chen, Z. Ma, and G. Xu, Phys. Rev. C 53,              Q. Wang, Y. M. Xing, X. Xu, T. Yamaguchi, X. L. Yan,
+     R572 (1996).                                                     J. C. Yang, Y. J. Yuan, Q. Zeng, and X. H. Zhou, Phys.
+[21] A. S. Jensen, K. Riisager, D. V. Fedorov, and E. Garrido,        Rev. C 106, L051301 (2022).
+     Rev. Mod. Phys. 76, 215 (2004).                             [32] M. Zhang, X. Zhou, M. Wang, Y. H. Zhang, Y. A. Litvi-
+[22] I. Tanihata, H. Savajols, and R. Kanungo, Progress in            nov, H. S. Xu, R. J. Chen, H. Y. Deng, C. Y. Fu, W. W.
+     Particle and Nuclear Physics 68, 215 (2013).                     Ge, H. F. Li, T. Liao, S. A. Litvinov, P. Shuai, J. Y. Shi,
+[23] H. Zhang, W. Shen, Z. Ren, Y. Ma, W. Jiang, Z. Zhu,              R. S. Sidhu, Y. N. Song, M. Z. Sun, S. Suzuki, Q. Wang,
+     X. Cai, D. Fang, C. Zhong, L. Yu, Y. Wei, W. Zhan,               Y. M. Xing, X. Xu, T. Yamaguchi, X. L. Yan, J. C. Yang,
+     Z. Guo, G. Xiao, J. Wang, J. Wang, Q. Wang, J. Li,               Y. J. Yuan, Q. Zeng, and X. H. Zhou, Eur. Phys. J. A
+     M. Wang, and Z. Chen, Nuclear Physics A 707, 303                 59, 27 (2023).
+     (2002).                                                     [33] M. Sun, Y. Yu, X. Wang, M. Wang, J. Li, Y. Zhang,
+[24] Z. H. Liu, M. Ruan, Y. L. Zhao, H. Q. Zhang, F. Yang,            K. Blaum, Z. Chen, R. Chen, H. Deng, C. Fu, W. Ge,
+     Z. Y. Ma, C. J. Lin, B. Q. Chen, Y. W. Wu, W. L. Zhan,           W. Huang, H. Jiao, H. Li, H. Li, Y. Luo, T. Liao, Y. Litvi-
+     Z. Y. Guo, G. Q. Xiao, H. S. Xu, Z. Y. Sun, J. X. Li,            nov, M. Si, P. Shuai, J. Shi, Q. Wang, Y. Xing, X. Xu,
+     and Z. J. Chen, Phys. Rev. C 69, 034326 (2004).                  H. Xu, F. Xu, Q. Yuan, T. Yamaguchi, X. Yan, J. Yang,
+[25] A. Navin, D. Bazin, B. A. Brown, B. Davids, G. Ger-              Y. Yuan, X. Zhou, X. Zhou, M. Zhang, and Q. Zeng,
+                                                                                                                                 7
+
+     Chinese Physics C 48, 034002 (2024).                               Phys. Rev. Lett. 132, 152501 (2024).
+[34] J. Xia, W. Zhan, B. Wei, Y. Yuan, M. Song, W. Zhang,          [49] B. J. Cole, Phys. Rev. C 58, 2831 (1998).
+     X. Yang, P. Yuan, D. Gao, H. Zhao, X. Yang, G. Xiao,          [50] B. Fernández-Domı́nguez, X. Pereira-López, N. K. Tim-
+     K. Man, J. Dang, X. Cai, Y. Wang, J. Tang, W. Qiao,                ofeyuk, P. Descouvemont, W. N. Catford, and F. Delau-
+     Y. Rao, Y. He, L. Mao, and Z. Zhou, Nuclear Instruments            nay, Phys. Rev. C 91, 024307 (2015).
+     and Methods in Physics Research Section A: Acceler-           [51] A. S. Fomiccev, I. G. Mukha, S. V. Stepantsov,
+     ators, Spectrometers, Detectors and Associated Equip-              L. V. Grigorenko, E. V. Litvinova, V. Chudoba, I. A.
+     ment 488, 11 (2002).                                               Egorova, M. S. Golovkov, A. V. Gorshkov, V. A.
+[35] W. Zhan, H. Xu, G. Xiao, J. Xia, H. Zhao, and                      Gorshkov, G. Kaminski, S. A. Krupko, Y. L. Par-
+     Y. Yuan, Nuclear Physics A 834, 694c (2010), the 10th              fenova, S. I. Sidorchuk, R. S. Slepnev, G. M. Ter-
+     International Conference on Nucleus-Nucleus Collisions             Akopian, R. Wolski, and M. V. Zhukov, Interna-
+     (NN2009).                                                          tional Journal of Modern Physics E 20, 1491 (2011),
+[36] W. Zhang, X. Tu, M. Wang, Y. Zhang, H. Xu, Y. A.                   https://doi.org/10.1142/S0218301311018216.
+     Litvinov, K. Blaum, R. Chen, X. Chen, C. Fu, Z. Ge,           [52] M. Pfützner, I. Mukha, and S. Wang, Progress in Particle
+     B. Gao, Z. Hu, W. Huang, S. Litvinov, D. Liu, X. Ma,               and Nuclear Physics 132, 104050 (2023).
+     R. Mao, B. Mei, P. Shuai, B. Sun, J. Xia, G. Xiao,            [53] H. T. Fortune, Phys. Rev. C 97, 034301 (2018).
+     Y. Xing, X. Xu, T. Yamaguchi, X. Yan, J. Yang, Y. Yuan,       [54] I. T. Yandow, A. Abdullah-Smoot, G. Bollen,
+     Q. Zeng, X. Zhang, H. Zhao, T. Zhao, and X. Zhou,                  A. Hamaker, C. R. Nicoloff, D. Puentes, M. Redshaw,
+     Nuclear Instruments and Methods in Physics Research                K. Gulyuz, Z. Meisel, W.-J. Ong, R. Ringle, R. Sandler,
+     Section A: Accelerators, Spectrometers, Detectors and              S. Schwarz, C. S. Sumithrarachchi, and A. A. Valverde,
+     Associated Equipment 756, 1 (2014).                                Phys. Rev. C 108, 065802 (2023).
+[37] X.-L. Yan, R.-J. Chen, M. Wang, Y.-J. Yuan, J.-D. Yuan,       [55] I. Mukha, L. V. Grigorenko, X. Xu, L. Acosta, E. Casare-
+     S.-M. Wang, G.-Z. Cai, M. Zhang, Z.-W. Lu, C.-Y. Fu,               jos, A. A. Ciemny, W. Dominik, J. Duénas-Dı́az,
+     et al., Nuclear Instruments and Methods in Physics Re-             V. Dunin, J. M. Espino, A. Estradé, F. Farinon,
+     search Section A: Accelerators, Spectrometers, Detectors           A. Fomichev, H. Geissel, T. A. Golubkova, A. Gorshkov,
+     and Associated Equipment 931, 52 (2019).                           Z. Janas, G. Kamiński, O. Kiselev, R. Knöbel, S. Krupko,
+[38] X. L. Tu, M. Wang, Y. A. Litvinov, Y. H. Zhang,                    M. Kuich, Y. A. Litvinov, G. Marquinez-Durán, I. Mar-
+     H. S. Xu, Z. Y. Sun, G. Audi, K. Blaum, C. M. Du,                  tel, C. Mazzocchi, C. Nociforo, A. K. Ordúz, M. Pfützner,
+     W. X. Huang, et al., Nuclear Instruments and Methods in            S. Pietri, M. Pomorski, A. Prochazka, S. Rymzhanova,
+     Physics Research Section A: Accelerators, Spectrometers,           A. M. Sánchez-Benı́tez, C. Scheidenberger, P. Sharov,
+     Detectors and Associated Equipment 654, 213 (2011).                H. Simon, B. Sitar, R. Slepnev, M. Stanoiu, P. Strmen,
+[39] X. Zhou, M. Zhang, M. Wang, Y. H. Zhang, Y. J. Yuan,               I. Szarka, M. Takechi, Y. K. Tanaka, H. Weick, M. Win-
+     X. L. Yan, X. H. Zhou, H. S. Xu, X. C. Chen, Y. M.                 kler, J. S. Winfield, and M. V. Zhukov, Phys. Rev. Lett.
+     Xing, et al., Phys. Rev. Accel. Beams 24, 042802 (2021).           115, 202501 (2015).
+[40] Y. Xing, Y. Zhang, M. Wang, Y. Litvinov, R. Chen,             [56] X.-D. Xu, I. Mukha, L. V. Grigorenko, C. Scheiden-
+     X. Chen, C. Fu, H. Li, P. Shuai, M. Si, et al., Nuclear In-        berger, L. Acosta, E. Casarejos, V. Chudoba, A. A.
+     struments and Methods in Physics Research Section A:               Ciemny, W. Dominik, J. Duénas-Dı́az, V. Dunin, J. M.
+     Accelerators, Spectrometers, Detectors and Associated              Espino, A. Estradé, F. Farinon, A. Fomichev, H. Geissel,
+     Equipment 941, 162331 (2019).                                      T. A. Golubkova, A. Gorshkov, Z. Janas, G. Kamiński,
+[41] Y. H. Zhang, P. Zhang, X. H. Zhou, M. Wang, Y. A.                  O. Kiselev, R. Knöbel, S. Krupko, M. Kuich, Y. A.
+     Litvinov, H. S. Xu, X. Xu, P. Shuai, Y. H. Lam, R. J.              Litvinov, G. Marquinez-Durán, I. Martel, C. Mazzocchi,
+     Chen, X. L. Yan, T. Bao, X. C. Chen, H. Chen, C. Y. Fu,            C. Nociforo, A. K. Ordúz, M. Pfützner, S. Pietri, M. Po-
+     J. J. He, S. Kubono, D. W. Liu, R. S. Mao, X. W. Ma,               morski, A. Prochazka, S. Rymzhanova, A. M. Sánchez-
+     M. Z. Sun, X. L. Tu, Y. M. Xing, Q. Zeng, X. Zhou, W. L.           Benı́tez, P. Sharov, H. Simon, B. Sitar, R. Slepnev,
+     Zhan, S. Litvinov, K. Blaum, G. Audi, T. Uesaka, Y. Ya-            M. Stanoiu, P. Strmen, I. Szarka, M. Takechi, Y. K.
+     maguchi, T. Yamaguchi, A. Ozawa, B. H. Sun, Y. Sun,                Tanaka, H. Weick, M. Winkler, and J. S. Winfield, Phys.
+     and F. R. Xu, Phys. Rev. C 98, 014319 (2018).                      Rev. C 97, 034305 (2018).
+[42] J. Tian, N. Wang, C. Li, and J. Li, Phys. Rev. C 87,          [57] S. A. Gillespie, K. W. Brown, R. J. Charity, L. G.
+     014313 (2013).                                                     Sobotka, A. K. Anthony, J. Barney, A. Bonaccorso, B. A.
+[43] Y. Y. Zong, C. Ma, M. Q. Lin, and Y. M. Zhao, Phys.                Brown, J. Crosby, D. Dell’Aquila, J. Elson, J. Estee,
+     Rev. C 105, 034321 (2022).                                         A. Gade, M. Ghazali, G. Jhang, Y. Jin, B. Longfellow,
+[44] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,               W. G. Lynch, J. Pereira, M. Spieker, S. Sweany, F. C. E.
+     Chinese Physics C 45, 030003 (2021).                               Teh, A. Thomas, M. B. Tsang, C. Y. Tsang, D. Weis-
+[45] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,               shaar, H. Y. Wu, and K. Zhu, Phys. Rev. C 105, 044321
+     Chinese Physics C 45, 030001 (2021).                               (2022).
+[46] H.-H. Li, J.-G. Li, M.-R. Xie, and W. Zuo, Chinese            [58] J. Jänecke, Phys. Rev. 147, 735 (1966).
+     Physics C 47, 124101 (2023).                                  [59] J. A. Nolen and J. P. Schiffer, Annual Re-
+[47] H. H. Li, Q. Yuan, J. G. Li, M. R. Xie, S. Zhang, Y. H.            view     of   Nuclear     Science    19,    471     (1969),
+     Zhang, X. X. Xu, N. Michel, F. R. Xu, and W. Zuo, Phys.            https://doi.org/10.1146/annurev.ns.19.120169.002351.
+     Rev. C 107, 014302 (2023).                                    [60] W. Geithner, T. Neff, G. Audi, K. Blaum, P. Dela-
+[48] S. E. Campbell, G. Bollen, B. A. Brown, A. Dockery,                haye, H. Feldmeier, S. George, C. Guénaut, F. Herfurth,
+     C. M. Ireland, K. Minamisono, D. Puentes, B. J. Rickey,            A. Herlert, S. Kappertz, M. Keim, A. Kellerbauer, H.-J.
+     R. Ringle, I. T. Yandow, K. Fossez, A. Ortiz-Cortes,               Kluge, M. Kowalska, P. Lievens, D. Lunney, K. Marinova,
+     S. Schwarz, C. S. Sumithrarachchi, and A. C. C. Villari,           R. Neugart, L. Schweikhard, S. Wilbert, and C. Yazid-
+                                                                                                                          8
+
+     jian, Phys. Rev. Lett. 101, 252502 (2008).                     Yu, Chinese Physics B 18, 5267 (2009).
+[61] P. Descouvemont, Phys. Rev. C 99, 064308 (2019).          [66] J. C. Pei, M. V. Stoitsov, G. I. Fann, W. Nazarewicz,
+[62] S. R. Stroberg, A. Calci, H. Hergert, J. D. Holt, S. K.        N. Schunck, and F. R. Xu, Phys. Rev. C 78, 064306
+     Bogner, R. Roth, and A. Schwenk, Phys. Rev. Lett. 118,         (2008).
+     032502 (2017).                                            [67] R. Morlock, R. Kunz, A. Mayer, M. Jaeger, A. Müller,
+[63] S. R. Stroberg, H. Hergert, S. K. Bogner, and J. D.            J. W. Hammer, P. Mohr, H. Oberhummer, G. Staudt,
+     Holt, Annual Review of Nuclear and Particle Science            and V. Kölle, Phys. Rev. Lett. 79, 3837 (1997).
+     69, 307 (2019), https://doi.org/10.1146/annurev-nucl-     [68] K. E. Rehm, H. Esbensen, C. L. Jiang, B. B. Back, F. Bo-
+     101917-021120.                                                 rasi, B. Harss, R. V. F. Janssens, V. Nanal, J. Nolen,
+[64] Z. Ren, W. Mittig, and F. Sarazin, Nuclear Physics A           R. C. Pardo, M. Paul, P. Reiter, R. E. Segel, A. Son-
+     652, 250 (1999).                                               zogni, J. Uusitalo, and A. H. Wuosmaa, Phys. Rev. Lett.
+[65] L. Yu-Jie, L. Yan-Song, Z. Min, L. Zu-Hua, and Z. Hong-        81, 3341 (1998).
+

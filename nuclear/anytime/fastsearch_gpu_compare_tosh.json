@@ -1,0 +1,87 @@
+{
+ "host": "tosh",
+ "device": "NVIDIA GeForce GTX 1080",
+ "cpu_threads": "3",
+ "rows": [
+  {
+   "na": 6,
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "cpu_adjoint_s": 0.460941733996151,
+   "gpu_fd_s": 0.08712030501919799,
+   "gpu_rotations": 1100,
+   "cpu_representatives": 765,
+   "E_error_MeV": 0.0001903236826876764,
+   "max_gradient_error": 0.003737182530608285,
+   "max_gradient": 6.324969529733051,
+   "load": 13.54736328125
+  },
+  {
+   "na": 6,
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "cpu_adjoint_s": 1.0490561460028403,
+   "gpu_fd_s": 0.1806524670100771,
+   "gpu_rotations": 2940,
+   "cpu_representatives": 2046,
+   "E_error_MeV": 0.00030888053476019195,
+   "max_gradient_error": 0.003616254683445952,
+   "max_gradient": 6.468536685714557,
+   "load": 13.82421875
+  },
+  {
+   "na": 8,
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "cpu_adjoint_s": 1.120734314987203,
+   "gpu_fd_s": 0.25142349099041894,
+   "gpu_rotations": 1100,
+   "cpu_representatives": 602,
+   "E_error_MeV": -3.025736441486515e-05,
+   "max_gradient_error": 0.005957267877175099,
+   "max_gradient": 12.890876530357701,
+   "load": 13.91845703125
+  },
+  {
+   "na": 8,
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "cpu_adjoint_s": 2.8139970480115153,
+   "gpu_fd_s": 0.5047741529997438,
+   "gpu_rotations": 2940,
+   "cpu_representatives": 1608,
+   "E_error_MeV": -8.012371262111628e-05,
+   "max_gradient_error": 0.005183435154930471,
+   "max_gradient": 13.194403475501572,
+   "load": 14.08544921875
+  },
+  {
+   "na": 8,
+   "orders": [
+    20,
+    20,
+    20
+   ],
+   "cpu_adjoint_s": 8.36072418600088,
+   "gpu_fd_s": 1.3019903569947928,
+   "gpu_rotations": 8400,
+   "cpu_representatives": 4577,
+   "E_error_MeV": -0.00013065911946341657,
+   "max_gradient_error": 0.003229970404657223,
+   "max_gradient": 13.216896418532913,
+   "load": 14.62939453125
+  }
+ ]
+}

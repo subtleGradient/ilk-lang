@@ -1,0 +1,63 @@
+{
+ "machine": "alpha-gas-0plus-ex",
+ "property": "alpha_condensate_0plus_energy[excitation]",
+ "upstream_rev": "d2bda8d83b861568d0b79c8ab5d3c7d25769c766",
+ "assumptions": [
+  "A1",
+  "A2",
+  "A11",
+  "A27",
+  "A-AG-1",
+  "A-AG-2",
+  "A-AG-3",
+  "A-AG-4",
+  "A-AG-5",
+  "A-AG-6",
+  "A-AG-7"
+ ],
+ "label": "derived",
+ "audit": {
+  "split": "calibration A <= 12 (8Be, 12C Hoyle), held-out A > 12; preregistered in nuclear/theory/results/alpha-gas-prereg.md (commit 990ec1a)",
+  "fitted_parameters": 0,
+  "unc": "sigma = sqrt(Delta_12C^2 + sigma_K^2 + sigma_conv^2) per card",
+  "Delta_12C_MeV": -0.007627300078009047,
+  "selection_rule": "DEVIATION D1 (post hoc, see results/alpha-gas.md): lowest quasi-bound 0+ state. The preregistered rule (largest inner rms below the K=0 barrier, no width cut) picks broad, K-unconverged CAP pseudo-resonances for n >= 4; its values are kept per card as prereg_rule_*."
+ },
+ "values": {
+  "nuc-6-6": {
+   "value": 7646.5,
+   "unc": 187.0,
+   "unit": "keV",
+   "threshold_keV_AME2020": 7274.7,
+   "calibration": true
+  },
+  "nuc-8-8": {
+   "value": 14688.8,
+   "unc": 364.0,
+   "unit": "keV",
+   "threshold_keV_AME2020": 14436.7,
+   "calibration": false
+  },
+  "nuc-10-10": {
+   "value": 19146.6,
+   "unc": 577.0,
+   "unit": "keV",
+   "threshold_keV_AME2020": 19166.5,
+   "calibration": false
+  },
+  "nuc-12-12": {
+   "value": 28086.2,
+   "unc": 820.0,
+   "unit": "keV",
+   "threshold_keV_AME2020": 28483.1,
+   "calibration": false
+  },
+  "nuc-14-14": {
+   "value": 37622.1,
+   "unc": 1089.0,
+   "unit": "keV",
+   "threshold_keV_AME2020": 38467.2,
+   "calibration": false
+  }
+ }
+}

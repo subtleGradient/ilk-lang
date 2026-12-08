@@ -1,0 +1,8 @@
+[
+  {"case":"he3ion","method":"bohr","scale":"3289841960250000"},
+  {"case":"he3ion","method":"reduced","scale":"3289841960250000","q":"5495.88527984"},
+  {"case":"he4ion","method":"bohr","scale":"3289841960250000"},
+  {"case":"he4ion","method":"reduced","scale":"3289841960250000","q":"7294.29954171"},
+  {"case":"he4neutral","method":"screened","scale":"6579683920499900","q":"7294.29954171"},
+  {"case":"he4neutral","method":"sheet","scale":"6579683920499900","q":"7294.29954171"}
+]

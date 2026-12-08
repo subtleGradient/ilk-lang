@@ -1,0 +1,761 @@
+                                                   Direct mass measurements of the high-spin isomers in self-conjugate 94 Ag
+
+                                            Ville Virtanen,1, ∗ Mikael Reponen,1, † Duy Duc Dao,2 Frédéric Nowacki,2 Tommi Eronen,1 Anu Kankainen,1 Olga
+                                             Beliuskina,1 Lucia Caceres,3 Saikumar Chinthakayala,4, 3 Ruben P. de Groote,5 Zhuang Ge,1, 6 Jason D. Holt,7, 8
+                                           Baishan Hu,9 Arthur Jaries,1, 10 Brian Kootte,4 Gabriella Kripkó-Koncz,11, 12 Sonja Kujanpää,1, 13 Gwendal Loaëc,14
+                                           Iain D. Moore,1 Luis Miguel Motilla,1, 2 Maxime Mougeot,1 Stylianos Nikas,1 Ilkka Pohjalainen,1 Andrea Raggio,1, 5
+                                           Wirunchana Rattanasakuldilok,1 Nicolas Richterich,1, 15 Jouni Ruotsalainen,1 Marek Stryjczyk,1, 16 and Juha Äystö1
+                                                                     1
+                                                                          Department of Physics, Accelerator laboratory, University of Jyväskylä,
+                                                                                      P.O. Box 35 (YFL), Jyväskylä, FI-40014, Finland
+                                                       2
+                                                         Université de Strasbourg, CNRS, IPHC UMR 7178, 23 rue du Loess, Strasbourg , F-67000, France
+                                                                                   3
+                                                                                     Grand Accélérateur National d’Ions Lourds (GANIL),
+                                                                          CEA/DRF-CNRS/IN2P3, Bvd Henri Becquerel, Caen, 14076, France
+                                                                        4
+                                                                          Department of Physics, Accelerator laboratory, University of Jyvaskyla,
+                                                                                      P.O. Box 35 (YFL), Jyväskylä, FI-40014, Finland
+
+
+
+
+arXiv:2611.34355v2 [nucl-ex] 26 Nov 2026
+                                                                   5
+                                                                     Instituut voor Kern- en Stralingsfysica, KU Leuven, Leuven, B-3001, Belgium
+                                                              6
+                                                                GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, 64291, Germany
+                                                                          7
+                                                                            TRIUMF, Vancouver, 4004 Wesbrook Mall, BC V6T 2A3, Canada
+                                                                    8
+                                                                      Department of Physics, McGill University, Montréal, QC H3A 2T8, Canada
+                                                                             9
+                                                                               Cyclotron Institute and Department of Physics and Astronomy,
+                                                                                Texas A&M University, College Station, Texas 77843, USA
+                                                             10
+                                                                 European Organization for Nuclear Research (CERN), 1211 Geneva 23 , Switzerland
+                                                             11
+                                                                II Physikalisches Institut, Justus-Liebig-Universität Gießen, Gießen, 35392, Germany
+                                                      12
+                                                         School of Physics and Astronomy, University of Edinburgh, EH9 3FD Edinburgh, United Kingdom
+                                                                             13
+                                                                                Laboratory for Biological Geochemistry, School of Architecture,
+                                                                   Civil & Environmental Engineering, École Polytechnique Fédérale de Lausanne,
+                                                                                     GR C2 505, Station 2, 1015 Lausanne, Switzerland
+                                                                                     14
+                                                                                        ENSICAEN, 6 Bd Maréchal Juin Caen, France
+                                                            15
+                                                               School of Electrical Engineering, Aalto University, Maarintie 8, Espoo, 00076, Finland
+                                                                    16
+                                                                       Institut Laue-Langevin, 71 Avenue des Martyrs, F-38042 Grenoble, France
+                                                                                                     (Dated: October 2026)
+                                                           Two decades ago, two-proton emission from a (21+ ) isomeric state in 94 Ag was reported. This
+                                                        report has remained the sole example of possible two-proton radioactivity in a nucleus with an odd
+                                                        number of protons on the chart of nuclei. A debate regarding the viability of the decay mode has
+                                                        been ongoing due to the unknown mass of the isomer. Here, using state-selective laser ionization in
+                                                        a hot cavity catcher, we present multi-reflection time-of-flight mass spectrometry of the long-lived
+                                                        isomeric states of 94 Ag and its one-proton decay daughter 93 Pd. For the first time, direct mass
+                                                        measurements of the (7+ ) and (21+ ) isomeric states set the stage for an independent discussion
+                                                        of the energetics of these decays. We rule out the two-proton emission from the (21+ ) state as
+                                                        previously reported and reveal the one-proton decay energy to be significantly lower. State-of-the-
+                                                        art shell-model calculations reproduce the energy gap of the (7+ ) and the (21+ ) states as well as
+                                                        the half-life of the (21+ ) state, implying the (21+ ) state is likely near-spherical, contradicting the
+                                                        reported explanation for the two-proton radioactivity. Importantly, the techniques employed are a
+                                                        stepping stone towards the first laser spectroscopic investigation of a proton-emitting state.
+
+
+                                              Two-proton radioactivity [1, 2] was first considered by         that is highly unbound against one- and two-proton de-
+                                           Zel’dovich [3] and Goldansky in 1960 [4]. This type of de-         cay [9]. The reported decay channel [8] would make it the
+                                           cay is generally described as either a sequential two-body         only odd proton-number nuclear state to undergo two-
+                                           process or a three-body process [5], occurring very rarely         proton decay [10]. The possibility of this decay has, how-
+                                           in contrast to the relatively common one-proton radioac-           ever, been questioned by subsequent experiments [11–14]
+                                           tivity [6, 7]. Radioactive decay by two-proton emission            and theoretical efforts [15, 16], leading to a continued
+                                           has so far been reliably observed in a few extremely short-        debate [11, 17, 18] regarding its existence [19].
+                                           lived species as well as in heavier nuclei near the proton
+                                           dripline [2]. Notably, each of these nuclei has an even               Proton radioactivity may occur when the daughter nu-
+                                           number of protons. In 2006, two-proton radioactivity               cleus is more bound than the decaying parent state. This
+                                           was unexpectedly reported from a high-spin (21+ ) iso-             binding energy difference, known as the decay Q value,
+                                           mer of the N = Z = 47 nucleus 94 Ag [8]. The nucleus               can be determined from the masses of the initial and
+                                           has a (0+ ) ground state, and two long-lived isomers, (7+ )        final-state nuclei, and it must be large enough for the
+                                           and (21+ ). The (21+ ) isomer is a unique β-decaying state         proton emission to compete with other decay modes,
+                                                                                                              such as β-decay [20]. To explore if the two-proton de-
+                                                                                                                                                                     2
+
+ 𝐚)                                                                   ToF data                 Indiv. peak                      Sum peak                 ft est.
+                                             200                                                                       50
+                                                                                                                                     94
+      911.500 nm                    𝐛)
+                                                                                              93
+                                                                                                          𝐜)                          Ag(7+)
+                       ~790 nm                                   93            93                  Pd                  40
+                                             150                      Nb            Pd
+                                                     103
+                                                                                                                       30
+                                    Counts                                                                    Counts
+      449.076 nm                                     101                       *
+                       421.214 nm            100       0
+                                                                      2            4                                   20
+                                                                                                                                                         94
+                                              50                                                                                ft                        Ag(21+)
+                                                                                                                       10
+                                                                           *                                                *                        *
+      276.390 nm       328.162 nm              0                                                                        0
+                                                   2.8     3.2          3.6       4.0                   4.4                 7.6              8.0        8.4        8.8
+      𝐏𝐝              𝐀𝐠                                         ToF - 19550 (µs)                                                         ToF - 19810 (µs)
+
+FIG. 1. Isotopes of Pd and Ag were selected by resonantly laser ionizing them, as shown in panel (a). The element-selective
+nature of this process was important for the identification of 93 Pd and the states in 94 Ag measured with the MR-ToF-MS.
+These spectra are shown in (b) and (c). The time-of-flight spectrum of 94 Ag in (c) consists of two different measurements,
+marked by the dotted line at 8.1 µs, where the laser frequencies are tuned to either ionize the (7+ ) or the (21+ ) state. The
+vertical dashed lines mark the expected time-of-flight for the 94 Ag ground state based on the superallowed β-decay f t value.
+The ∗ marks contaminant peaks which show no statistically significant laser response.
+
+
+cay mode is energetically feasible, it is thus crucial to                              target foil. The products were element-selectively laser
+directly measure the masses of 92 Rh and 94 Ag (21+ ).                                 ionized within the hot cavity catcher laser ion source,
+Although the mass of the two-proton decay daughter                                     extracted and accelerated to 30 keV, mass separated,
+92
+   Rh is known precisely [12, 14, 21, 22], the masses of                               and injected into the radiofrequency quadrupole cooler-
+the long-lived states in 94 Ag have remained unmeasured.                               buncher [29, 30]. Finally, the ion masses were determined
+So far, knowledge on the mass excess of the (21+ ) state                               based on their time-of-flights in the MR-ToF-MS using
+has been based on the one-proton decay Q value and                                     the CToF method [31]. Additional identification of 94 Ag
+the mass of 93 Pd [13, 23, 24], whereas the mass of 93 Pd                              and 93 Pd was made via the requirement for all resonant
+has, until a recent direct measurement [14], been based                                steps to be present in the resonant laser ionization pro-
+on an experimental β decay Q value [25, 26]. With                                      cess. The three-step excitation and ionization schemes
+the recent direct mass measurement of 93 Pd, the mass                                  are indicated in Figure 1. The large hyperfine split-
+of 94 Ag (21+ ), deduced from the single proton ener-                                  ting in the atomic states of silver provided an additional
+gies, remains in a 1.090(110) MeV contradiction with                                   means to distinguish between the (7+ ) and (21+ ) nuclear
+the −44.960(100) MeV mass excess determined from the                                   states via partial isomer-selective ionization. The use of
+1.9(1) MeV two-proton decay energy [14]. Therefore, a                                  lasers allowed us to differentiate the mass peaks of the
+direct mass measurement of the 94 Ag (21+ ) state is vital                             isotopes of interest from background peaks. While not
+to resolve the debate on the two-proton decay from the                                 all of the background features were identified, they were
+odd-odd N = Z nucleus 94 Ag.                                                           included in the fitting procedure when they were close
+   In this Letter, we report the first mass measurements                               to the masses of interest. The setup facilitated measure-
+of the isomeric (7+ ) and (21+ ) states of 94 Ag, in addition                          ments with rates as low as three detected 94 Ag (21+ )
+to measuring the mass of 93 Pd, using a novel hot cavity                               ions per hour. Further details are presented in the End
+catcher laser ion source and a Multi-Reflection Time-of-                               Matter.
+Flight Mass Spectrometer (MR-ToF-MS) [27]. We also                                        The 93 Pd, 94 Ag (7+ ) and (21+ ) peaks, clearly shown
+estimate the mass of the (0+ ) ground state from β-decay                               in the time-of-flight spectra of Fig. 1 (b), were the only
+f t values. We have obtained with the measured masses                                  statistically significant features to respond to laser pa-
+the one- (Qp ) and two-proton (Q2p ) decay Q values for                                rameters, allowing us to reliably identify these ion species
+the (21+ ) isomer and pin down the one- and two-proton                                 and to determine their masses. The results are summa-
+decay channels, using state-of-the-art nuclear theory cal-                             rized in Table I where we also demonstrate the reliabil-
+culations to further elucidate the properties of the unique                            ity of the experimental method by comparing measured
+(21+ ) isomer.                                                                         masses of 93 Nb, 94 Zr and 95 Ag to existing high-precision
+   These measurements were performed at the Ion Guide                                  data [32, 33]. Our results match the literature values
+Isotope Separation On-Line (IGISOL) facility [28] of the                               within ≈ 3 × 10−7 on average, i.e., 30 keV – typical for
+University of Jyväskylä Accelerator Laboratory. Both                                 MR-ToF mass measurements [31, 34–36]. This empir-
+94
+   Ag and 93 Pd were produced by impinging an approxi-                                 ically deduced 30 keV accuracy is incorporated to the
+mately 5 MeV per nucleon beam of 40 Ca on a thin 58 Ni                                 error budget. A more detailed breakdown will be pub-
+                                                                                                                              3
+
+
+TABLE I. The mass excesses (ME) of 94 Ag(7+ , 21+ ), 93 Pd, 93 Nb, 94 Zr and 95 Ag nuclei, with their spin-parities given in the
+J π column, were determined via CToF measurements which utilized pairs of reference nuclei given in the Refs. -column. The
+results are compared with AME2020 [26] values or data from recent precision measurements on 93 Pd (a) and 95 Ag (b). We note
+that the measurement of 94 Zr was performed in a separate run and was used as a reliability check of the experimental method.
+A higher statistics measurement of 94 Zr was used as a reference for 93 Pd and 93 Nb. The residual measurement uncertainty was
+estimated from the difference to well-known stable nuclei and found to be approximately 30 keV (in square brackets). It has
+been treated as a common systematic uncertainty. The # marks an AME extrapolated value.
+               Nuclide J π       Refs.        CToF       ME (keV)      MELit. (keV) ME-MELit. (keV)
+               94
+                  Ag   (7+ ) 94 Mo, 96 Mo 0.480616(15) −52 496(28)[30] −51 050(570)#   −1400(600)#
+               94
+                  Ag  (21+ ) 94 Mo, 96 Mo 0.477660(50) −47 010(90)[30] −45 900(370)     −1100(400)
+               93          +  92    94                                            a
+                  Pd   9/2       Zr, Zr −0.016734(7) −59 177(13)[30] −59 127(35)           −50(48)
+               93
+                  Nb   9/2+ 92 Zr, 94 Zr −0.0017074(11) −87 191(2)[30] −87 212.8(15)         22(30)
+               95
+                  Ag   9/2+ 95 Mo, 96 Mo 0.469840(11) −59 722(10)[30] −59 743.3(14)b         21(32)
+               94
+                  Zr    0+ 94 Mo, 96 Mo 0.499360(50) −87 230(90)[30] −87 269.33(16)         40(100)
+a From an experiment performed at the FRS Ion Catcher, GSI [14]
+b From an experiment performed at the JYFLTRAP [32]
+
+
+
+
+lished elsewhere.                                                 ceed. In the relevant energy ranges, determined by the
+   Our mass excess results for 94 Ag show that the (7+ )          measured proton energies and the mass of the (21+ ) state
+and (21+ ) states are 1.4 MeV and 1.1 MeV more bound,             (see Fig. 2), two candidate states in 93 Pd are identified:
+respectively, than literature suggests [23] and that the          a (29/2+ ) state at a 3.8632 MeV excitation energy and a
+measured mass of the (21+ ) state significantly differs           (29/2− , 31/2− ) state at 4.1387 MeV. The (29/2+ ) state
+from the recent estimates [14]. The one-proton decay              could connect to 94 Ag(21+ ) by an lp = 6 ℏ proton and,
+daughter 93 Pd is also found to be 0.2 MeV more bound             likewise, the (29/2− , 31/2− ) state could be connected by
+compared to AME2020 [26] – but still within the un-               an lp = 5 ℏ or 7 ℏ proton, analogous to the 1p decay of
+certainty of the previous experimental value [25] – and in
+                                                                  53
+                                                                     Co(19/2− ) [40].
+close agreement with the recent direct measurement from              Combining the excitation energies of these candidate
+GSI [14]. These results furthermore suggest that 94 Ag            states with the mass of 93 Pd and the single-proton ener-
+(0+ ) should be approximately 1 MeV more bound than               gies gives a −46960(40) keV mass excess for the initial
+the previously estimated value, −52400(400)# keV [26].            state of the 0.79(2) MeV proton branch, whereas the sec-
+   To estimate the mass of the (0+ ) ground state of 94 Ag,       ond, 1.01(3) MeV proton branch corresponds to an ini-
+we utilized its superallowed Fermi β-decay to the ground          tial state with a mass excess of −47010(50) keV. These
+state of 94 Pd. Using a weighted mean of the measured             values are consistent with each other and with the mea-
+half-life values: 27(2) ms [25] and 26(1) ms [37], an es-         sured mass excess of the (21+ ) state in 94 Ag. However,
+timated 98.68 % branching ratio [38], and the superal-            the level scheme of 93 Pd, including the spins and pari-
+lowed β-decay f t value of the nearby 74 Rb, 3082.8(65) s         ties of the candidate states, is somewhat uncertain [41];
+[39], we obtain QEC = 12.670(100) MeV for the β-decay,            therefore, the γ rays associated with the proton decay
+assuming the same transition-dependent radiative and              should be investigated using high-purity ion beams of
+                                                                  94
+nuclear-structure corrections as for 74 Rb [39]. Com-                Ag to reconcile the candidate states with some of the
+bined with the 94 Pd mass [26], the QEC value yields a            γ-ray transitions proposed to coincide with the proton
+ground-state mass excess of −53430(100) keV for 94 Ag in          branches [24].
+agreement with Ref. [14]. We have labeled the expected               With the newly determined mass value for the (21+ )
+time-of-flight range of 94 Ag(0+ ) to Fig. 1 (b) with f t         isomer of 94 Ag, we obtain Q2p = 1.41(10) MeV (see
+-marker. We note that there are counts in the time-of-            Fig. 2). It is therefore energetically impossible that the
+flight region that match with the predicted ground-state          1.9(1) MeV sum-energy peak observed in Ref. [8] would
+mass (see Fig. 1); however, the statistics are insufficient       have been produced by two-proton emission from the
+to declare the ground state identified. We have deter-            (21+ ) isomer of 94 Ag. Although the Q2p value remains
+mined the single-proton and two-proton decay Q values             positive, due to its value, the two-proton decay may feed
+using our new mass values for 93 Pd and 94 Ag (21+ ), and         only the (6+ ), (8+ ), (9+ ) or (10+ ) states in 92 Rh and
+92
+   Rh from AME2020 [26]. The one-proton decay en-                 would involve a spin difference of L = 11 ℏ − 15 ℏ with
+ergy Q1p = 4.878(100) MeV is substantially lower than             respect to the initial (21+ ) state, in agreement with the
+the previously reported Q1p = 5.78(3) MeV [24] value.             conclusions of Ref. [11] and in contrast to conclusions
+This constrains the 93 Pd states to which the observed            in [8], where L = 6 ℏ − 10 ℏ was assumed.
+0.79 MeV and 1.01 MeV proton branches [24] may pro-                  While measurements of the quadrupole moment are
+                                                                                                                                                                   4
+
+𝐚)                                                                                        𝐈                                    𝐈𝐈
+ 1.55, (11+ )                                                                                     5, (33/2+ )
+                                                        6.42(14), (21+ )
+ 1.27, (10+ )                                                                  1                  3.86, (29/2+ )                    4.75, (33/2− , 35/2− )
+   0.60, (9+ )                                                                     E𝑝 = 0.79(2)
+   0.24, (8+ )                     Q2𝑝 = 1.41(10)                                                                                   4.14, (29/2− , 31/2− )
+                                                                                                                                    3.74, (29/2− , 31/2− )
+      0, (6+ )                                                             2
+                                                                               E𝑝 = 1.01(3)                                         3.39, (25/2− , 27/2− )
+    𝟗𝟐                                                                                            2.87, (25/2+ )
+    𝟒𝟓 𝐑𝐡𝟒𝟕 + 𝐩 + 𝐩
+                                                      Q1𝑝 = 4.88(10)                              𝐛)
+                                   Δ𝐸exp = 5.49(10)                                                       7.48, (20+ )
+                                                                                                          6.98, (18+ )
+                                                                                                          6.69, (19+ )
+                                                                                                                               5.15, (21+ )
+                                                                                                          6.67, (21+ )                              4.71, (21+ )
+                                                                                                          6.05, (17+ )
+                                                                    0, (9/2+ )                       5.41 MeV
+                 0.94(11), (7+ )
+                                                                               𝟗𝟑                                              0.77, (7+ )          0.84, (7+ )
+                                                                               𝟒𝟔 𝐏𝐝𝟒𝟕 + 𝐩            1.26, (7+ )
+                        0, (0+ )                                                                      0, (0+ )                 0, (0+ )           0, (0+ )
+                                        𝟗𝟒                                                                                                    𝐍3𝐋𝐎Texas
+                                        𝟒𝟕 𝐀𝐠𝟒𝟕                                                   𝐒𝐃𝐆𝐍                   𝟏.𝟖/𝟐.𝟎(𝐄𝐌)
+
+
+FIG. 2. (a) The (21+ ) isomer in 94 Ag has a positive two-proton decay Q value, Q2p = 1.41(10) MeV, and therefore can
+only populate states with spins less or equal to 10 ℏ in the daughter nucleus 92 Rh. The Q2p determined in [8], 1.9(1) MeV, is
+energetically impossible. Based on the new mass excess value of 93 Pd, the one-proton decay branches (red arrows) from Ref. [24]
+would lead to states in the daughter nucleus 93 Pd marked in blue. The pink boxes indicate the uncertainty in the populated
+levels and it includes the uncertainty of the 94 Ag(21+ ) isomer mass excess and the uncertainties of the proton energies. Here,
+the isomer excitation energies in 94 Ag are based on the estimated (0+ ) ground-state mass. Only relevant states are presented
+for 92 Rh and 93 Pd; I and II indicate the positive and negative parity bands in 93 Pd, respectively. Energy values are given in
+MeV. (b) The experimental energy difference between the (7+ ) and (21+ ) isomers in 94 Ag, marked with orange arrow in (a),
+is reproduced only by the LSSM calculations utilizing the SDGN effective interaction (Dashed red arrow) within experimental
+uncertainties.
+
+
+needed to probe the shape of the (21+ ) isomer, we can                              surface presented in Fig. 3(a) illustrates the sphericity of
+test the reliability of nuclear theory predictions with our                         the (21+ ) isomer with wave function components devel-
+new mass data. State-of-the-art shell-model and ab-                                 oped in the spherical region β ∼ 0 − 0.1 and with no ev-
+initio valence-space in-medium similarity renormaliza-                              idence for an intrinsic deformed structure. This feature
+tion group (VS-IMSRG) [42] methods have been recently                               agrees with other theoretical estimates from Refs. [15, 16]
+applied to calculate the excitation energies of nearby low-                         and contradicts the large deformation claimed in Ref.
+lying, low-spin isomers of silver, indium and rhodium iso-                          [8]. In the present case, the initial (21+ ) state and
+topes around the N =50 shell closure [32, 43–45]. Here,                             the final yrast (20+ ) state in 94 Pd arise from the spin
+we extend the methods to elucidate the properties of the                            cut-off of the single (g 29 )14 configuration. Due to the
+(21+ ) isomer. We have evaluated the binding energy of                              large N=Z=50 shell gap, this configuration represents
+94
+   Ag and the β-decay half-life of its (21+ ) state using                           the dominant component in the full valence space, up to
+the shell-model approach and estimated the shape of the                             72% and 74% in 94 Ag and 94 Pd, respectively. As a con-
+(21+ ) isomer with the Discrete Non-Orthogonal Shell-                               sequence, the decay of the (21+ ) state mainly proceeds
+Model (DNO-SM) formalism [46, 47]. We have performed                                via a single β -decay branch between these states, and
+large-scale shell-model (LSSM) calculations using the                               the half-life is directly sensitive to the Q value. Using
+SDGN effective interaction [48], and VS-IMSRG calcula-                              the newly measured mass excess of the (21+ ) state, we
+tions using 1.8/2.0 (EM) [49] and N3 LOTexas [50] chiral                            find a β-decay half-life of 0.45(3) s following the proce-
+interactions (see End Matter). The shell-model calcula-                             dure described in the End Matter. This matches with the
+tions reproduce the spin-gap isomerism of the (21+ ) state                          measured half-life, 0.40(4) s [52], whereas the 0.23(3) s
+and estimate the studied (7+ ) and (21+ ) isomeric states                           half-life calculated based on the literature mass [23] is
+to differ by 5.41 MeV in energy, excellently agreeing with                          clearly too short.
+the 5.49(10) MeV experimental value (see Fig. 2 (b)).
+                                                                                       Figure 3(b) presents the shell-model evaluated bind-
+The ab-initio calculations do not reproduce the spin-gap
+                                                                                    ing energies of the neighboring palladium, silver and
+isomerism nor estimate the energy difference with the
+                                                                                    cadmium chains between 46 ≤ N ≤ 53. The results
+same accuracy as the LSSM method, giving 4.38 MeV
+                                                                                    closely agree with the combined AME2020 and the data
+with 1.8/2.0 (EM) and 3.87 MeV with N3 LOTexas . We
+                                                                                    from this work (Table I), deviating only 0.251 MeV
+estimate an uncertainty of 1 MeV arising from the de-
+                                                                                    and 0.115 MeV rms for quadratic and cubic master
+coupling of different valence spaces, which underlines the
+                                                                                    terms, respectively. Notably, if the −52400(400)# keV
+need for further improvements [51]. The potential energy
+                                                                                    AME2020 value for 94 Ag mass is used instead of the
+                                                                                                                                   5
+
+
+ 𝐚)                                            𝐛)                1
+
+
+
+                                                    ΔBE (MeV)
+                                                                                                                         2N
+                                                                 0
+
+                                                                −1                                                            Ag
+                                                                     46     47     48    49       50   51    52     53
+                                                                 1                                                            Pd
+
+
+                                                    ΔBE (MeV)
+                                                                                                                         3N
+                                                                 0                                                            Cd
+
+                                                                −1
+                                                                     46     47     48    49       50   51    52     53
+                 𝐃𝐍𝐎-𝐒𝐌                                                                       𝑁
+
+
+FIG. 3. (a) The structure of 94 Ag(21+ ) represented by a (β, γ) potential energy surface calculated with the DNO-SM formalism.
+The orange circles map the contribution of constrained Hartree-Fock basis vectors. (b) Difference between experiment and
+shell model based binding energies ∆BE using two-nucleon (2N) and three-nucleon (3N) master terms for Pd, Ag and Cd. The
+experimental mass data is either from AME2020 except for the data in Table I and the estimated mass of 94 Ag.
+
+
+−53430(100) keV estimate from this work, the rms de-                      life of the (21+ ) state, supporting the shell-model calcu-
+viation increases from 0.115 MeV to 0.385 MeV, and                        lations in N = Z nuclei near 100 Sn. Importantly, the cal-
+the difference of the calculated and experimental value,                  culations predict the near sphericity of the (21+ ) state.
+∆BE, becomes 1.35 MeV for the 94 Ag. Importantly, the                     Moreover, the shell model and the f t estimate clearly
+use of three-nucleon master term (3N) reduces devia-                      point towards a significantly more bound (0+ ) ground
+tion from experimental data compared two-nucleon mas-                     state of 94 Ag compared to AME2020 [26]. This large dif-
+ter term (2N), matching with the findings of ab-initio                    ference to AME2020, coupled with the shell-model eval-
+theory on the need for three-body forces for mass de-                     uated binding energies, calls for a direct measurement of
+scription [53]. The excellent agreement between the the-                  the masses of 94 Ag (0+ ) and the neighboring odd-odd
+oretical and experimental half-life, binding energy, and                  N = Z nuclei. Moreover, the ab-initio VS-IMSRG calcu-
+energy difference of the (21+ ) and (7+ ) states gives con-               lations face challenges in describing the structure of the
+                                                                          94
+fidence to the accuracy of the shell-model picture of the                    Ag states, furthermore stressing the need for new data
+(21+ ) isomer. The partial half-life of the potential two-                from the region.
+proton decay branch can be evaluated using the semi-
+                                                                             Our work brings to conclusion the long-standing de-
+empirical framework of Ref. [54] together with the shell-
+                                                                          bate on the claimed two-proton radioactivity of the
+model quadrupole deformation β ∼ 0.07. The calculated                     94
+                                                                             Ag (21+ ) isomer. The experimental techniques devel-
+partial half-life to the (6+ ) ground state in 92 Rh, with
+                                                                          oped for and applied to this accomplishment are a signif-
+Q2p =1.4 MeV and L=15 ℏ, is approximately 1022 s. For
+                                                                          icant step forward in the study of the properties of N=Z
+the last energetically possible final state, (10+ ) in 92 Rh,
+                                                                          nuclei near 100 Sn. Particularly, they are a precursor for
+with Q2p =0.140 MeV and L=11 ℏ, an approximate par-
+                                                                          a charge radius and magnetic moment measurement of
+tial half-life of 10146 s is obtained. This is similar to the             94
+                                                                             Ag(21+ ) that would mark the first optical probing of a
+decay of 54m Ni [55], where the two-proton decay branch
+                                                                          proton emitting nuclear state.
+is energetically possible but unlikely.
+                                                                             We acknowledge the Research Council of Finland
+  In summary, we have measured the masses of 93 Pd and                    (RCF) funded this work through FIRI roadmap research
+the long-lived excited nuclear states of 94 Ag in one of the              infrastructures and MR’s Project No. 368322 (NUANZ).
+few direct mass measurements of proton-emitting species                   European Union’s Horizon 2020 research and innova-
+to date [56, 57]. With decay Q values derived with these                  tion program grant agreement No. 771036 (ERC CoG
+masses, we show that the 1.9 MeV sum-peak energy re-                      MAIDEN) and No. 861198–LISA–H2020-MSCA-ITN-
+ported in Ref. [8] cannot have been caused by two-proton                  2019 are acknowledged. D.D. Dao and F.N. acknowledge
+emission from the (21+ ) isomer in 94 Ag and that such                    the financial support from CNRS/IN2P3, France, via
+emission is very unlikely to occur at all. We have tested                 ABI-CONFI Master project. D.D.D. acknowledges the
+two theoretical methods against our new mass data to                      financial support from CNRS/IN2P3, France, through
+produce a robust picture of 94 Ag and its (21+ ) isomer.                  the budget for early-career CNRS researcher. G.K.K.
+The LSSM calculations of the energy difference of the                     acknowledges the support from the German Federal Min-
+(7+ ) and (21+ ) states match excellently with the exper-                 istry for Education and Research (BMBF) under Grant
+imental value, and closely agree with the measured half-                  05P21RGFN1 and 05P24RG4, from HGS-HIRe and from
+                                                                                                                                6
+
+the German Academic Exchange Program (DAAD) un-                         Review C 76, 011304 (2007).
+der Grant 57610603 and from the UK Science and Tech-               [12] A. Kankainen, V.-V. Elomaa, L. Batist, S. Eliseev,
+nology Facilities Council under Grant ST/Y000293/1.                     T. Eronen, U. Hager, J. Hakala, A. Jokinen, I. D. Moore,
+A.K. acknowledges the funding from the RCF under the                    Y. N. Novikov, H. Penttilä, A. Popov, S. Rahaman,
+                                                                        S. Rinta-Antila, J. Rissanen, A. Saastamoinen, D. M.
+grants No. 354968 (HENNA), No. 369714 (NUCLEI)                          Seliverstov, T. Sonoda, G. Vorobjev, C. Weber, and
+and No. 374065 (Centre of Excellence in Neutron-Star                    J. Äystö, Physical Review Letters 101, 142503 (2008).
+Physics). Z.G acknowledges RCF grant No. 354589.                   [13] J. Cerny, D. M. Moltz, D. W. Lee, K. Peräjärvi, B. R.
+B.S.H. acknowledges the Cyclotron Institute at Texas                    Barquest, L. E. Grossman, W. Jeong, and C. C. Jewett,
+A&M University. VS-IMSRG computations were per-                         Physical Review Letters 103, 152502 (2009).
+formed with an allocation of computing resources on                [14] G. Kripkó-Koncz, W. R. Plaß, I. Dedes, D. D. Dao,
+Fir at WestGrid and the Digital Research Alliance of                    T. Dickel, C. Hornung, D. Amanbayev, S. A. S. Andrés,
+                                                                        S. Beck, J. Bergmann, A. Blazhev, J. Dudek, H. Geis-
+Canada. V. Virtanen and M. Reponen contributed                          sel, E. Haettner, N. Kalantar-Nayestanaki, I. Mardor,
+equally to this work.                                                   I. Miskun, A. Mollaebrahimi, X. Mougeot, I. Mukha,
+                                                                        F. Nowacki, C. Scheidenberger, J. Äystö, S. Bagchi,
+                                                                        D. L. Balabanski, A. Baran, i. c. v. Brenčič, V. Charvi-
+                                                                        akova, P. Constantin, M. Dehghan, A. Gaamouci, Z. Ge,
+                                                                        M. Górska, L. Gröf, O. Hall, M. N. Harakeh, J.-P. Hucka,
+  ∗
+     ville.a.virtanen@jyu.fi;   These authors contributed               A. Kankainen, R. Knöbel, D. A. Kostyleva, N. Kurkova,
+     equally to this work.                                              N. Kuzminchuk, D. Nichita, Z. Patyk, S. Pietri, S. Pu-
+   †
+     mikael.h.t.reponen@jyu.fi; These authors contributed               rushothaman, M. P. Reiter, M. Reponen, H. Roesch,
+     equally to this work.                                              A. Spătaru, G. Stanic, A. State, Y. K. Tanaka, M. c. v.
+ [1] D. S. Delion and S. A. Ghinescu, Physical Review C 105,            Vencelj, H. Weick, J. Yang, M. I. Yavor, and J. Zhao (for
+     L031301 (2022).                                                    the Super-FRS Experiment Collaboration), Phys. Rev.
+ [2] M. Pfützner, I. Mukha, and S. M. Wang, Progress in                Res. 7, L042022 (2025).
+     Particle and Nuclear Physics 132, 104050 (2023).              [15] K. Kaneko, Y. Sun, M. Hasegawa, and T. Mizusaki, Phys-
+ [3] Y. B. Zel’dovich, Zhur. Eksptl’. i Teoret. Fiz. Vol: 38            ical Review C 77, 064304 (2008).
+     (1960).                                                       [16] M. Aggarwal, Physics Letters B 693, 489 (2010).
+ [4] V. Goldansky, Nuclear Physics 19, 482 (1960).                 [17] I. Mukha, H. Grawe, E. Roeckl, and S. Tabor, Physical
+ [5] B. Blank and M. Ploszajczak, Reports on Progress in                Review C 78, 039803 (2008).
+     Physics 71, 046301 (2008).                                    [18] O. L. Pechenaya, D. G. Sarantites, W. Reviol, C. J.
+ [6] H. Kokkonen, K. Auranen, P. Siwach, P. Arumugam,                   Chiara, R. V. F. Janssens, C. J. Lister, and D. Sewery-
+     A. D. Briscoe, S. Eeckhaudt, L. S. Ferreira, T. Grahn,             niak, Physical Review C 78, 039804 (2008).
+     P. T. Greenlees, P. Jones, R. Julin, S. Juutinen, M. Leino,   [19] D. G. Jenkins, Physical Review C 80, 054303 (2009).
+     A.-P. Leppänen, E. Maglione, M. Nyman, R. D. Page,           [20] M. Pfützner, M. Karny, L. V. Grigorenko, and K. Riis-
+     J. Pakarinen, P. Rahkila, J. Sarén, C. Scholey, J. Sorri,         ager, Reviews of Modern Physics 84, 567 (2012).
+     J. Uusitalo, and M. Venhart, Nature Communications            [21] C. Weber, V.-V. Elomaa, R. Ferrer, C. Fröhlich, D. Ack-
+     16, 4985 (2025).                                                   ermann, J. Äystö, G. Audi, L. Batist, K. Blaum,
+ [7] W. Zhang, B. Cederwall, Ö. Aktas, X. Liu, A. Er-                  M. Block, A. Chaudhuri, M. Dworschak, S. Eliseev,
+     toprak, A. Nyberg, K. Auranen, B. Alayed, H. Bad-                  T. Eronen, U. Hager, J. Hakala, F. Herfurth, F. P.
+     ran, H. Boston, M. Doncel, U. Forsberg, T. Grahn,                  Heßberger, S. Hofmann, A. Jokinen, A. Kankainen,
+     P. T. Greenlees, S. Guo, J. Heery, J. Hilton, D. Jenk-             H.-J. Kluge, K. Langanke, A. Martı́n, G. Martı́nez-
+     ins, R. Julin, S. Juutinen, M. Luoma, O. Neuvo-                    Pinedo, M. Mazzocco, I. D. Moore, J. B. Neumayr,
+     nen, J. Ojala, R. D. Page, J. Pakarinen, J. Partanen,              Y. N. Novikov, H. Penttilä, W. R. Plaß, A. V. Popov,
+     E. S. Paul, C. Petrache, P. Rahkila, P. Ruotsalainen,              S. Rahaman, T. Rauscher, C. Rauth, J. Rissanen,
+     M. Sandzelius, J. Sarén, S. Szwec, H. Tann, J. Uusi-              D. Rodrı́guez, A. Saastamoinen, C. Scheidenberger,
+     talo, and R. Wadsworth, Communications Physics 5, 285              L. Schweikhard, D. M. Seliverstov, T. Sonoda, F.-K.
+     (2022).                                                            Thielemann, P. G. Thirolf, and G. K. Vorobjev, Phys-
+ [8] I. Mukha, E. Roeckl, L. Batist, A. Blazhev, J. Döring,            ical Review C 78, 054310 (2008).
+     H. Grawe, L. Grigorenko, M. Huyse, Z. Janas, R. Kirch-        [22] J. Fallis, J. A. Clark, K. S. Sharma, G. Savard,
+     ner, M. L. Commara, C. Mazzocchi, S. Tabor, and P. V.              F. Buchinger, S. Caldwell, A. Chaudhuri, J. E. Craw-
+     Duppen, Nature 439, 298 (2006).                                    ford, C. M. Deibel, S. Gulick, A. A. Hecht, D. Lascar,
+ [9] I. Mukha, L. Batist, E. Roeckl, H. Grawe, J. Döring,              J. K. P. Lee, A. F. Levand, G. Li, B. F. Lundgren,
+     A. Blazhev, C. R. Hoffman, Z. Janas, R. Kirchner,                  A. Parikh, S. Russell, M. Scholte-van de Vorst, N. D.
+     M. La Commara, S. Dean, C. Mazzocchi, C. Plettner,                 Scielzo, R. E. Segel, H. Sharma, S. Sinha, M. G. Stern-
+     S. L. Tabor, and M. Wiedeking, Physical Review C 70,               berg, T. Sun, I. Tanihata, J. Van Schelt, J. C. Wang,
+     044311 (2004).                                                     Y. Wang, C. Wrede, and Z. Zhou, Physical Review C 84,
+[10] J. Äystö, Nature 439, 279 (2006).                                045807 (2011).
+[11] O. L. Pechenaya, C. J. Chiara, D. G. Sarantites, W. Re-       [23] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,
+     viol, R. J. Charity, M. P. Carpenter, R. V. F. Janssens,           Chinese Physics C 45, 030001 (2021).
+     T. Lauritsen, C. J. Lister, D. Seweryniak, S. Zhu, L.-L.      [24] I. Mukha, E. Roeckl, J. Döring, L. Batist, A. Blazhev,
+     Andersson, E. K. Johansson, and D. Rudolph, Physical               H. Grawe, C. R. Hoffman, M. Huyse, Z. Janas, R. Kirch-
+                                                                                                                                7
+
+     ner, M. La Commara, C. Mazzocchi, C. Plettner, S. L.                rayama, S. Ishizawa, D. Kaji, S. Kimura, H. Koura,
+     Tabor, P. V. Duppen, and M. Wiedeking, Physical Re-                 M. MacCormick, H. Miyatake, J. Y. Moon, K. Morimoto,
+     view Letters 95, 022501 (2005).                                     K. Morita, M. Mukai, I. Murray, T. Niwase, K. Okada,
+[25] J. Park, R. Krücken, D. Lubos, R. Gernhäuser, M. Le-              A. Ozawa, M. Rosenbusch, A. Takamine, T. Tanaka,
+     witowicz, S. Nishimura, D. S. Ahn, H. Baba, B. Blank,               Y. X. Watanabe, H. Wollnik, and S. Yamaki, Phys. Rev.
+     A. Blazhev, P. Boutachkov, F. Browne, I. Čeliković,               Lett. 120, 152501 (2018).
+     G. de France, P. Doornenbal, T. Faestermann, Y. Fang,          [35] M. P. Reiter, S. Ayet San Andrés, E. Dunling, B. Kootte,
+     N. Fukuda, J. Giovinazzo, N. Goel, M. Górska, H. Grawe,            E. Leistenschneider, C. Andreoiu, C. Babcock, B. R.
+     S. Ilieva, N. Inabe, T. Isobe, A. Jungclaus, D. Kameda,             Barquest, J. Bollig, T. Brunner, I. Dillmann, A. Fin-
+     G. D. Kim, Y.-K. Kim, I. Kojouharov, T. Kubo,                       lay, G. Gwinner, L. Graham, J. D. Holt, C. Hornung,
+     N. Kurz, Y. K. Kwon, G. Lorusso, K. Moschner, D. Mu-                C. Jesch, R. Klawitter, Y. Lan, D. Lascar, J. E. McKay,
+     rai, I. Nishizuka, Z. Patel, M. M. Rajabali, S. Rice,               S. F. Paul, R. Steinbrügge, R. Thompson, J. L. Tracy,
+     H. Sakurai, H. Schaffner, Y. Shimizu, L. Sinclair, P.-              M. E. Wieser, C. Will, T. Dickel, W. R. Plaß, C. Schei-
+     A. Söderström, K. Steiger, T. Sumikama, H. Suzuki,                denberger, A. A. Kwiatkowski, and J. Dilling, Phys. Rev.
+     H. Takeda, Z. Wang, H. Watanabe, J. Wu, and Z. Y.                   C 98, 024310 (2018).
+     Xu, Physical Review C 99, 034313 (2019).                       [36] S. Ayet San Andrés, C. Hornung, J. Ebert, W. R. Plaß,
+[26] M. Wang, W. J. Huang, F. G. Kondev, G. Audi, and                    T. Dickel, H. Geissel, C. Scheidenberger, J. Bergmann,
+     S. Naimi, Chinese Physics C 45, 030003 (2021), pub-                 F. Greiner, E. Haettner, C. Jesch, W. Lippert, I. Mar-
+     lisher: Chinese Physical Society and the Institute of High          dor, I. Miskun, Z. Patyk, S. Pietri, A. Pihktelev, S. Pu-
+     Energy Physics of the Chinese Academy of Sciences and               rushothaman, M. P. Reiter, A.-K. Rink, H. Weick, M. I.
+     the Institute of Modern Physics of the Chinese Academy              Yavor, S. Bagchi, V. Charviakova, P. Constantin, M. Di-
+     of Sciences and IOP Publishing Ltd.                                 wisch, A. Finlay, S. Kaur, R. Knöbel, J. Lang, B. Mei,
+[27] V. A. Virtanen, T. Eronen, A. Kankainen, O. Beliuskina,             I. D. Moore, J.-H. Otto, I. Pohjalainen, A. Prochazka,
+     Z. Ge, R. P. de Groote, A. Jokinen, M. Mougeot,                     C. Rappold, M. Takechi, Y. K. Tanaka, J. S. Winfield,
+     A. de Roubin, J. Ruotsalainen, J. Sarén, and A. Takki-             and X. Xu, Phys. Rev. C 99, 064313 (2019).
+     nen, Nuclear Instruments and Methods in Physics Re-            [37] C. J. Appleton, P. J. Woods, A. Algora, J. A. Victoria,
+     search Section A: Accelerators, Spectrometers, Detectors            B. Rubio, D. S. Ahn, J. Agramunt, H. Baba, S. Bae, C. G.
+     and Associated Equipment 1088, 171513 (2026).                       Bruno, M. L. Cortes, T. Davinson, P. Doornenbal, Y. Fu-
+[28] I. D. Moore, P. Dendooven, and J. Ärje, Hyperfine Inter-           jita, N. Fukuda, E. Ganioglu, C. J. Griffin, V. Guadilla,
+     actions 223, 17 (2014).                                             J. Ha, O. Hall, T. Isobe, D. Kahl, M. Kanenko, G. Kiss,
+[29] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Camp-           S. Kubono, I. Kuti, M. Labiche, J. Lee, Y. Litvinov,
+     bell, and E. Cochrane, Nuclear Instruments and Meth-                J. Liu, F. Molina, E. Nacher, D. Nishimura, S. Nishimura,
+     ods in Physics Research Section A: Accelerators, Spec-              S. E. A. Orrigo, Z. Podolyak, K. P. Rykaczewski,
+     trometers, Detectors and Associated Equipment 469, 244              H. Sakurai, H. Shimizu, Y. Shimizu, H. Suzuki, D. Sohler,
+     (2001).                                                             T. Sumikama, J. L. Tain, H. Takeda, A. Tolosa-Delagado,
+[30] V. A. Virtanen, T. Eronen, A. Kankainen, O. Beliuskina,             and M. Wolinska-Cichocka, Phys. Rev. C 112, 034310
+     P. Campbell, R. Delaplanche, Z. Ge, R. P. de Groote,                (2025).
+     M. Hukkanen, A. Jaries, R. Kronholm, I. D. Moore,              [38] A. S. Mare and A. Petrovici, Physical Review C 106,
+     A. Raggio, A. d. Roubin, J. Ruotsalainen, and M. Schuh,             054306 (2022).
+     Nuclear Instruments and Methods in Physics Research            [39] J. C. Hardy and I. S. Towner, Physical Review C 102,
+     Section A: Accelerators, Spectrometers, Detectors and               045501 (2020).
+     Associated Equipment 1072, 170186 (2025).                      [40] L. G. Sarmiento, T. Roger, J. Giovinazzo, B. A. Brown,
+[31] F. Wienholtz, D. Beck, K. Blaum, C. Borgmann,                       B. Blank, D. Rudolph, A. Kankainen, H. Alvarez-
+     M. Breitenfeldt, R. B. Cakirli, S. George, F. Her-                  Pol, A. A. Raj, P. Ascher, M. Block, M. Caamaño-
+     furth, J. D. Holt, M. Kowalska, S. Kreim, D. Lunney,                Fresco, L. Caceres, L. Canete, D. M. Cox, T. Ero-
+     V. Manea, J. Menéndez, D. Neidherr, M. Rosenbusch,                 nen, C. Fahlander, B. Fernández-Domı́nguez, U. Fors-
+     L. Schweikhard, A. Schwenk, J. Simonis, J. Stanja, R. N.            berg, J. Lois-Fuentes, M. Gerbaux, J. Gerl, P. Golubev,
+     Wolf, and K. Zuber, Nature 498, 346 (2013).                         S. Grévy, G. F. Grinyer, T. Habermann, J. Hakala,
+[32] Z. Ge, M. Reponen, T. Eronen, B. Hu, M. Kortelainen,                A. Jokinen, O. Kamalou, I. Kojouharov, V. S. Kol-
+     A. Kankainen, I. Moore, D. Nesterenko, C. Yuan, O. Be-              hinen, J. Koponen, N. Kurz, N. Lalović, C. Lorenz,
+     liuskina, L. Cañete, R. de Groote, C. Delafosse, T. Dickel,        B. Mauss, A. Mentana, I. D. Moore, A. Ortega Moral,
+     A. de Roubin, S. Geldhof, W. Gins, J. D. Holt, M. Hukka-            J. Pancin, P. Papadakis, J. Pibernat, J. Piot, I. Poh-
+     nen, A. Jaries, A. Jokinen, A. Koszorús, G. Kripkó-               jalainen, J. Reinikainen, S. Rinta-Antila, H. Schaffner,
+     Koncz, S. Kujanpää, Y. H. Lam, S. Nikas, A. Ortiz-                O. Sorlin, C. Stodel, J.-C. Thomas, M. Versteegen, and
+     Cortes, H. Penttilä, D. Pitman-Weymouth, W. Plaß,                  A. Voss, Nature Communications 14, 5961 (2023).
+     I. Pohjalainen, A. Raggio, S. Rinta-Antila, J. Romero,         [41] C. M. Baglin, Nuclear Data Sheets 112, 1163 (2011).
+     M. Stryjczyk, M. Vilen, V. Virtanen, and A. Zadvornaya,        [42] S. R. Stroberg, S. K. Bogner, H. Hergert, and J. D. Holt,
+     Physical Review Letters 133, 132503 (2024).                         Ann. Rev. Nucl. Part. Sci. 69, 307 (2019).
+[33] K. Gulyuz, J. Ariche, G. Bollen, S. Bustabad, M. Eibach,       [43] C. Hornung, D. Amanbayev, I. Dedes, G. Kripko-Koncz,
+     C. Izzo, S. J. Novario, M. Redshaw, R. Ringle, R. San-              I. Miskun, N. Shimizu, S. Ayet San Andrés, J. Bergmann,
+     dler, S. Schwarz, and A. A. Valverde, Physical Review C             T. Dickel, J. Dudek, J. Ebert, H. Geissel, M. Górska,
+     91, 055501 (2015).                                                  H. Grawe, F. Greiner, E. Haettner, T. Otsuka, W. R.
+[34] Y. Ito, P. Schury, M. Wada, F. Arai, H. Haba, Y. Hi-                Plaß, S. Purushothaman, A.-K. Rink, C. Scheiden-
+                                                                         berger, H. Weick, S. Bagchi, A. Blazhev, O. Charviakova,
+                                                                                                                                  8
+
+     D. Curien, A. Finlay, S. Kaur, W. Lippert, J.-H. Otto,              jev, and C. Weber, Physical Review Letters 100, 012501
+     Z. Patyk, S. Pietri, Y. K. Tanaka, Y. Tsunoda, and J. S.            (2008).
+     Winfield, Physics Letters B 802, 135200 (2020).                [58] M. Reponen, I. D. Moore, I. Pohjalainen, S. Rothe,
+[44] L. Nies, D. Atanasov, M. Athanasakis-Kaklamanakis,                  M. Savonen, V. Sonnenschein, and A. Voss, Re-
+     M. Au, K. Blaum, J. Dobaczewski, B. Hu, J. Holt,                    view of Scientific Instruments 86, 123501 (2015),
+     J. Karthein, I. Kulikov, Y. A. Litvinov, D. Lunney,                 https://doi.org/10.1063/1.4936569.
+     V. Manea, T. Miyagi, M. Mougeot, L. Schweikhard,               [59] M. Reponen, R. P. de Groote, L. Al Ayoubi, O. Be-
+     A. Schwenk, K. Sieja, and F. Wienholtz, Physical Re-                liuskina, M. L. Bissell, P. Campbell, L. Cañete, B. Cheal,
+     view Letters 131, 022502 (2023).                                    K. Chrysalidis, C. Delafosse, A. de Roubin, C. S. De-
+[45] A. Mollaebrahimi, C. Hornung, T. Dickel, D. Aman-                   vlin, T. Eronen, R. F. Garcia Ruiz, S. Geldhof, W. Gins,
+     bayev, G. Kripko-Koncz, W. R. Plaß, S. Ayet                         M. Hukkanen, P. Imgram, A. Kankainen, M. Korte-
+     San Andrés, S. Beck, A. Blazhev, J. Bergmann, H. Geis-             lainen, A. Koszorús, S. Kujanpää, R. Mathieson, D. A.
+     sel, M. Górska, H. Grawe, F. Greiner, E. Haet-                     Nesterenko, I. Pohjalainen, M. Vilén, A. Zadvornaya, and
+     tner, N. Kalantar-Nayestanaki, I. Miskun, F. Nowacki,               I. D. Moore, Nature Communications 12, 4596 (2021).
+     C. Scheidenberger, S. Bagchi, D. L. Balabanski, Z. Bren-       [60] T. Kron, Y. Liu, S. Richter, F. Schneider, and K. Wendt,
+     cic, O. Charviakova, P. Constantin, M. Dehghan,                     Journal of Physics B: Atomic, Molecular and Optical
+     J. Ebert, L. Gröf, O. Hall, M. N. Harakeh, S. Kaur,                Physics 49, 185003 (2016).
+     A. Kankainen, R. Knöbel, D. A. Kostyleva, N. Kurkova,         [61] E. J. van Duijn, S. Witte, R. Zinkstok, and W. Hoger-
+     N. Kuzminchuk, I. Mardor, D. Nichita, J.-H. Otto,                   vorst, The European Physical Journal D - Atomic, Molec-
+     Z. Patyk, S. Pietri, S. Purushothaman, M. P. Reiter, A.-            ular, Optical and Plasma Physics 19, 25 (2002).
+     K. Rink, H. Roesch, A. Spătaru, G. Stanic, A. State,          [62] M. Honma, T. Otsuka, T. Mizusaki, and M. Hjorth-
+     Y. K. Tanaka, M. Vencelj, H. Weick, J. S. Winfield,                 Jensen, Physical Review C 80, 064323 (2009), publisher:
+     M. I. Yavor, and J. Zhao, Physics Letters B 839, 137833             American Physical Society.
+     (2023).                                                        [63] P. Karvonen, I. D. Moore, T. Sonoda, T. Kessler,
+[46] D. D. Dao and F. Nowacki, Physical Review C 105,                    H. Penttilä, K. Peräjärvi, P. Ronkanen, and J. Äystö,
+     054314 (2022).                                                      Nuclear Instruments and Methods in Physics Research
+[47] D. D. Dao and F. Nowacki, Phys. Rev. C 114, 014327                  Section B: Beam Interactions with Materials and Atoms
+     (2026).                                                             266, 4794 (2008).
+[48] F. Nowacki, Nuclear Physics A RIKEN Symposium Shell            [64] D. Stresau, K. Hunter, W. Sheils, P. Raffin, and Y. Be-
+     Model 2000, 704, 223 (2002).                                        nari, A new class of robust sub-nanosecond tof detectors
+[49] J. Simonis, S. R. Stroberg, K. Hebeler, J. D. Holt, and             with high dynamic range (2006), 54 th ASMS Conference
+     A. Schwenk, Phys. Rev. C 96, 014303 (2017).                         Proceedings.
+[50] B. S. Hu, A. Ekström, C. Forssén, G. Hagen, W. G. Jiang,     [65] R. Barlow, Nuclear Instruments and Methods in Physics
+     T. Miyagi, and T. Papenbrock, arXiv:2512.11723 (2025),              Research Section A: Accelerators, Spectrometers, Detec-
+     arXiv:2512.11723 [nucl-th].                                         tors and Associated Equipment 297, 496 (1990).
+[51] B. C. He and S. R. Stroberg, Phys. Rev. C 110, 044317          [66] A. V. Chudinov, M. Rosenbusch, V. I. Kozlovskiy, V. V.
+     (2024).                                                             Raznikov, P. Schury, M. Wada, and H. Wollnik, Analyst
+[52] D. Abriola and A. Sonzogni, Nucl. Data Sheets 107, 2423             145, 3401 (2020).
+     (2006).                                                        [67] P. A. Bolotskikh, D. E. Grinfeld, A. A. Makarov, and
+[53] T. Otsuka, T. Suzuki, J. D. Holt, A. Schwenk, and                   M. A. Monastyrskiy, Nuclear Instruments and Methods
+     Y. Akaishi, Phys. Rev. Lett. 105, 032501 (2010).                    in Physics Research Section A: Accelerators, Spectrome-
+[54] G. Saxena, M. Aggarwal, D. Singh, A. Jain, P. K.                    ters, Detectors and Associated Equipment The Eighth
+     Sharma, and H. L. Yadav, Journal of Physics G: Nuclear              International Conference on Charged Particle Optics,
+     and Particle Physics 50, 015102 (2022).                             645, 146 (2011).
+[55] J. Giovinazzo, T. Roger, B. Blank, D. Rudolph,                 [68] A. Kellerbauer, K. Blaum, G. Bollen, F. Herfurth, H.-
+     B. A. Brown, H. Alvarez-Pol, A. Arokia Raj, P. As-                  J. Kluge, M. Kuckein, E. Sauvan, C. Scheidenberger,
+     cher, M. Caamaño-Fresco, L. Caceres, D. M. Cox,                    and L. Schweikhard, The European Physical Journal D
+     B. Fernández-Domı́nguez, J. Lois-Fuentes, M. Gerbaux,              - Atomic, Molecular, Optical and Plasma Physics 22, 53
+     S. Grévy, G. F. Grinyer, O. Kamalou, B. Mauss, A. Men-             (2003).
+     tana, J. Pancin, J. Pibernat, J. Piot, O. Sorlin, C. Stodel,   [69] H. Grawe, K. Straub, T. Faestermann, M. Górska,
+     J.-C. Thomas, and M. Versteegen, Nature Communica-                  C. Hinke, R. Krücken, F. Nowacki, M. Böhmer,
+     tions 12, 4805 (2021).                                              P. Boutachkov, H. Geissel, R. Gernhäuser, A. Got-
+[56] A. Kankainen, V.-V. Elomaa, T. Eronen, D. Gorelov,                  tardo, J. Grȩbosz, N. Kurz, Z. Liu, L. Maier, S. Pietri,
+     J. Hakala, A. Jokinen, T. Kessler, V. S. Kolhinen, I. D.            Z. Podolyák, K. Steiger, H. Weick, H. Wollersheim,
+     Moore, S. Rahaman, M. Reponen, J. Rissanen, A. Saas-                P. Woods, N. Al-Dahan, N. Alkhomashi, A. Ataç,
+     tamoinen, C. Weber, and J. Äystö, Physical Review                 A. Blazhev, N. Braun, I. Čeliković, T. Davinson, I. Dill-
+     C - Nuclear Physics 82, 10.1103/PhysRevC.82.034311                  mann, C. Domingo-Pardo, P. Doornenbal, G. Farrelly,
+     (2010).                                                             F. Farinon, G. de France, J. Gerl, N. Goel, T. Haber-
+[57] C. Rauth, D. Ackermann, K. Blaum, M. Block,                         mann, R. Hoischen, R. Janik, M. Karny, A. Kaşkaş,
+     A. Chaudhuri, Z. Di, S. Eliseev, R. Ferrer, D. Habs,                I. Kojouharov, T. Kröll, M. Lewitowicz, Y. Litvinov,
+     F. Herfurth, F. P. Heßberger, S. Hofmann, H.-J. Kluge,              S. Myalski, F. Nebel, S. Nishimura, C. Nociforo, J. Ny-
+     G. Maero, A. Martı́n, G. Marx, M. Mukherjee, J. B. Neu-             berg, A. Parikh, A. Procházka, P. Regan, C. Rigol-
+     mayr, W. R. Plaß, S. Rahaman, D. Rodrı́guez, C. Schei-              let, H. Schaffner, C. Scheidenberger, S. Schwertel, P.-A.
+     denberger, L. Schweikhard, P. G. Thirolf, G. Vorob-
+                                                                                                                              9
+
+     Söderström, S. Steer, A. Stolz, and P. Strmeň, Physics         sev, G. Signorelli, M. Silari, F. Simon, T. Sjöstrand,
+     Letters B 820, 136591 (2021).                                     P. Skands, T. Skwarnicki, G. F. Smoot, A. Soffer,
+[70] X. Liu et al., submitted (2026).                                  M. S. Sozzi, C. Spiering, A. Stahl, Y. Sumino, F. Taka-
+[71] A. P. Zuker, Nuclear Physics A 576, 65 (1994).                    hashi, M. Tanabashi, J. Tanaka, M. Taševský, K. Terao,
+[72] J. Mendoza-Temis, J. G. Hirsch, and A. P. Zuker, Nuclear          K. Terashi, J. Terning, U. Thoma, R. S. Thorne, L. Tia-
+     Physics A 843, 14 (2010).                                         tor, M. Titov, D. R. Tovey, K. Trabelsi, P. Urquijo,
+[73] E. Caurier, G. Martı́nez-Pinedo, F. Nowacki, A. Poves,            G. Valencia, R. Van de Water, N. Varelas, L. Verde,
+     J. Retamosa, and A. P. Zuker, Phys. Rev. C 59, 2033               I. Vivarelli, P. Vogel, W. Vogelsang, V. Vorobyev, S. P.
+     (1999).                                                           Wakely, W. Walkowiak, C. W. Walter, D. Wands, D. H.
+[74] E. Caurier, A. P. Zuker, A. Poves, and G. Martı́nez-              Weinberg, E. J. Weinberg, N. Wermes, M. White, L. R.
+     Pinedo, Phys. Rev. C 50, 225 (1994).                              Wiencke, S. Willocq, C. L. Woody, R. L. Workman, W.-
+[75] E. Caurier, G. Martı́nez-Pinedo, F. Nowacki, A. Poves,            M. Yao, M. Yokoyama, R. Yoshida, G. Zanderighi, G. P.
+     and A. P. Zuker, Rev. Mod. Phys. 77, 427 (2005).                  Zeller, R.-Y. Zhu, S.-L. Zhu, F. Zimmermann, P. A. Zyla,
+[76] D. Wilkinson and B. Macefield, Nuclear Physics A 232,             J. Anderson, M. Kramer, P. Schaffner, and W. Zheng
+     58 (1974).                                                        (Particle Data Group Collaboration), Phys. Rev. D 110,
+[77] W. Bambynek, H. Behrens, M. H. Chen, B. Crase-                    030001 (2024).
+     mann, M. L. Fitzpatrick, K. W. D. Ledingham, H. Genz,        [79] K. Tsukiyama, S. K. Bogner, and A. Schwenk, Phys. Rev.
+     M. Mutterer, and R. L. Intemann, Rev. Mod. Phys. 49,              Lett. 106, 222502 (2011).
+     77 (1977).                                                   [80] H. Hergert, S. Bogner, T. Morris, A. Schwenk, and
+[78] S. Navas, C. Amsler, T. Gutsche, C. Hanhart,                      K. Tsukiyama, Phys. Rep. 621, 165 (2016), memorial
+     J. J. Hernández-Rey, C. Lourenço, A. Masoni,                    Volume in Honor of Gerald E. Brown.
+     M. Mikhasenko, R. E. Mitchell, C. Patrignani,                [81] S. R. Stroberg, A. Calci, H. Hergert, J. D. Holt, S. K.
+     C. Schwanda, S. Spanier, G. Venanzoni, C. Z. Yuan,                Bogner, R. Roth, and A. Schwenk, Phys. Rev. Lett. 118,
+     K. Agashe, G. Aielli, B. C. Allanach, J. Alvarez-Muñiz,          032502 (2017).
+     M. Antonelli, E. C. Aschenauer, D. M. Asner, K. Assam-       [82] B. S. Hu, W. G. Jiang, T. Miyagi, Z. H. Sun, A. Ekström,
+     agan, H. Baer, S. Banerjee, R. M. Barnett, L. Baudis,             C. Forssén, G. Hagen, J. D. Holt, T. Papenbrock, S. R.
+     C. W. Bauer, J. J. Beatty, J. Beringer, A. Bettini,               Stroberg, and I. Vernon, Nat. Phys. 18, 1196 (2022).
+     O. Biebel, K. M. Black, E. Blucher, R. Bonventre,            [83] Y. L. Ye, X. F. Yang, H. Sakurai, and B. S. Hu, Nat.
+     R. A. Briere, A. Buckley, V. D. Burkert, M. A. By-                Rev. Phys. 7, 21 (2025).
+     chkov, R. N. Cahn, Z. Cao, M. Carena, G. Casarosa,           [84] T. Miyagi, S. R. Stroberg, P. Navrátil, K. Hebeler, and
+     A. Ceccucci, A. Cerri, R. S. Chivukula, G. Cowan,                 J. D. Holt, Phys. Rev. C 105, 014302 (2022).
+     K. Cranmer, V. Crede, O. Cremonesi, G. D’Ambrosio,           [85] T. D. Morris, N. M. Parzuchowski, and S. K. Bogner,
+     T. Damour, D. de Florian, A. de Gouvêa, T. DeGrand,              Phys. Rev. C 92, 034331 (2015).
+     S. Demers, Z. Demiragli, B. A. Dobrescu, M. D’Onofrio,       [86] T. Miyagi, S. R. Stroberg, J. D. Holt, and N. Shimizu,
+     M. Doser, H. K. Dreiner, P. Eerola, U. Egede, S. Eidel-           Phys. Rev. C 102, 034320 (2020).
+     man, A. X. El-Khadra, J. Ellis, S. C. Eno, J. Erler, V. V.   [87] N. Shimizu, T. Mizusaki, Y. Utsuno, and Y. Tsunoda,
+     Ezhela, A. Fava, W. Fetscher, B. D. Fields, A. Freitas,           Comput. Phys. Commun. 244, 372 (2019).
+     H. Gallagher, T. Gershon, Y. Gershtein, T. Gherghetta,
+     M. C. Gonzalez-Garcia, M. Goodman, C. Grab, A. V.
+     Gritsan, C. Grojean, D. E. Groom, M. Grünewald,
+     A. Gurtu, H. E. Haber, M. Hamel, S. Hashimoto, Y. Hay-                          Experimental setup
+     ato, A. Hebecker, S. Heinemeyer, K. Hikasa, J. Hisano,
+     A. Höcker, J. Holder, L. Hsu, J. Huston, T. Hyodo,             A 40 Ca beam at 8+ charge state from the K-130
+     A. Ianni, M. Kado, M. Karliner, U. F. Katz, M. Ken-
+                                                                  cyclotron, energy degraded with molybdenum foils to
+     zie, V. A. Khoze, S. R. Klein, F. Krauss, M. Kreps,
+     P. Križan, B. Krusche, Y. Kwon, O. Lahav, L. P. Lel-        match the peak of the production cross section for each
+     louch, J. Lesgourgues, A. R. Liddle, Z. Ligeti, C.-J. Lin,   isotope of interest, was impinged on a ∼ 2.5-µm thick
+     C. Lippmann, T. M. Liss, A. Lister, L. Littenberg, K. S.     enriched 58 Ni target. The target foils were placed in an
+     Lugovsky, S. B. Lugovsky, A. Lusiani, Y. Makida, F. Mal-     external rotating target wheel, located about 30 mm up-
+     toni, A. V. Manohar, W. J. Marciano, J. Matthews, U.-        stream from the hot cavity window. A 4 µm Mo foil stack
+     G. Meißner, I.-A. Melzer-Pellmann, P. Mertsch, D. J.         was used to reduce a 205 MeV front-of-target beam en-
+     Miller, D. Milstead, K. Mönig, P. Molaro, F. Moort-
+                                                                  ergy to ∼ 165 MeV for 95 Ag and a single 1 µm Mo foil was
+     gat, M. Moskovic, N. Nagata, K. Nakamura, M. Narain,
+     P. Nason, A. Nelles, M. Neubert, Y. Nir, H. B. O’Connell,    used to reduce the energy to 195 MeV for 94 Ag. The pro-
+     C. A. J. O’Hare, K. A. Olive, J. A. Peacock, E. Pi-          duction of 93 Pd utilized a 230 MeV primary beam and a
+     anori, A. Pich, A. Piepke, F. Pietropaolo, A. Po-            3 µm Mo degrader to reduce the front-of-target energy to
+     marol, S. Pordes, S. Profumo, A. Quadt, K. Rab-              199 MeV. The reaction products were stopped in a hot
+     bertz, J. Rademacker, G. Raffelt, M. Ramsey-Musolf,          cavity catcher laser ion source [32, 58, 59], from where
+     P. Richardson, A. Ringwald, D. J. Robinson, S. Roesler,      they effused into the graphite transfer tube. There, the
+     S. Rolli, A. Romaniouk, L. J. Rosenberg, J. L. Ros-
+                                                                  atoms were selectively ionized to a single charge state
+     ner, G. Rybka, M. G. Ryskin, R. A. Ryutin, B. Safdi,
+     Y. Sakai, S. Sarkar, F. Sauli, O. Schneider, S. Schönert,   using three-step laser ionization schemes tailored for sil-
+     K. Scholberg, A. J. Schwartz, J. Schwiening, D. Scott,       ver [32, 58, 59] or palladium [60].
+     F. Sefkow, U. Seljak, V. Sharma, S. R. Sharpe, V. Shilt-        For the first resonant atomic transition [60] in palla-
+                                                                                                                            10
+                                            0
+dium, 4d10 1 S0 → 4d9 2 D5/2 5p 2 [3/2]1 (Fig. 1), the          that were seen to be strongly affected by the number
+isotope shifts between the even mass stable isotopes are        of ions per bunch were corrected by a count-rate class
+small, below 100 MHz [61]. The wavelengths of the               analysis [68]. This was done by extrapolating the ion’s
+broadband (4 GHz in the fundamental) Ti:sapphire lasers         time-of-flight to 1 ion per bunch, accounting for the es-
+used to drive the transitions were only optimized on less       timated detector efficiency of 0.7(2). Gradual time-of-
+exotic isotopes. However, in 94 Ag the high nuclear spins       flight drifts were compensated by periodically summing
+and the known large ground-state hyperfine splitting in         blocks of data and fitting the ToF of a single reference
+exotic silver isotopes [59] required matching the first step,   peak with a known mass. The drift-corrected time-of-
+5s 2 S1/2 → 5p 2 P3/2 , laser wavelength to the expected        flights of the ions of interest were then found by linearly
+hyperfine transitions, even if the broadband setup was in-      interpolating between the blocks.
+sensitive to isotope or isomer shifts. As the structure of         In the peak fitting of low count-rate ions of interest,
+the (7+ ) and (21+ ) states are unknown, the estimates          an additional systematic uncertainty related to the se-
+were based on magnetic moments calculated with the              lected data range for the fits and its effect on the fit
+JUN45 shell-model interaction [62]. Although the tran-          result was taken into account. The resulting error terms
+sitions for the tentative (0+ ) state and the (7+ ) state       were added to the respective covariance matrix elements
+fit within the laser bandwidth of more than 15 GHz (fre-        of each dataset. The residual uncertainty reported in
+quency tripled from the fundamental) the laser needed to        the second bracket of Table I was estimated as 30 keV
+be tuned to the calculated resonance to efficiently ionize      based on the measurement results of well-known masses
+the (21+ ) state. Detuning the laser frequency provided         of 95 Ag+ , 94 Zr+ and 93 Nb+ .
+an additional means of verifying that there was no laser-
+independent background within the time-of-flight regions
+corresponding to the isomeric states.                                            Shell-model calculations
+   Ions were extracted into a sextupole ion guide
+(SPIG) [63]. The ions were then electrostatically ac-              The large scale shell-model calculations were per-
+celerated to 30 kV, mass-separated with a dipole mag-           formed using a 80 Zr closed-shell core and πν(gds) model
+net with a typical mass resolving power M/∆M = 400,             space with single-particle orbits 2s1/2 , 1d5/2 , 1d3/2 , 0g7/2
+and guided into the experimental area to determine their        and 0g9/2 for the valence neutrons and protons [48].
+masses via multi-reflection time-of-flight measurements.        The LSSM calculations used the SDGN effective inter-
+The mass-over-charge m/q separated ion beam was accu-           action incorporating core excitations, which has recently
+mulated in the radiofrequency quadrupole cooler buncher         been shown to perform well for nuclei in the vicinity
+[29]. The buncher potential was set to reduce the ion           of 100 Sn [69] and in particular in the reproduction of
+beam energy to approximately 100 eV, before trapping            the recent observation of the 2+ excitation energy in
+and bunching the ions in the 3 MHz, 1 kVpp RF field             100
+                                                                    Sn [70]. Moreover, to evaluate binding energies, we
+of the Mini Buncher [30]. The ion bunches, extracted            added a monopole master term from the Duflo-Zuker
+from the buncher with 2 keV energy and with approx-             microscopic mass formula [71, 72] to the original interac-
+imately 50 ns temporal spread, entered the MR-ToF-              tion. This enables us to extract one subset of two-body
+MS. The number of revolutions within the MR-ToF-                matrix elements responsible for the masses, without al-
+MS[27] was selected to minimize the background rate             tering the spectroscopy. Such a procedure has been used
+at the expected time-of-flight region of interest. A sin-       in Ref. [73].
+gle measurement was run for multiple hours to collect              The most general form would consist of two and
+sufficient statistics on the time-of-flight peak of interest.   two+three body contributions for like particles and
+Upon extraction, ion impacts were registered with a Mag-        proton-neutron interactions:
+neToF detector [64] and the arrival times of these signals
+were recorded using a FAST COMTEC MCS6A time-to-                                    Hm = E0 (N0 , Z0 ) + εν .n + επ .z
+digital converter [27].
+                                                                           2N n(n − 1)       2N z(z − 1)        2N
+   The time-of-flights were determined from drift-                    +Vνν   .          + Vππ   .           + Vνπ   .nz
+                                                                                 2                    2
+corrected time-of-flight spectra by performing an un-                                                                      (1)
+                                                                     3N n(n − 1)(n − 2)          3N z(z − 1)(z − 2)
+binned extended maximum-likelihood fit [65]. The fit               +Vννν .                  + Vπππ  .
+                                                                                 6                            6
+used a peak shape extracted from a clean reference time-                               n(n −  1)              z(z − 1)
+                                                                                  3N                    3N
+of-flight spectrum by using a logarithmic natural cubic                        +Vννπ .           z + Vνππ  .n
+                                                                                           2                      2
+spline method, similar to Ref. [66]. The reference spectra
+were produced with an offline ion source immediately fol-       where n, z are the valence neutron and proton numbers,
+lowing the on-line run under the same experimental con-         respectively. In the present case, due to charge symme-
+                                                                                                2N    3N
+ditions. To reduce the effects of ion-ion interactions [67]     try we keep the neutron εν , Vνν   /Vννν  and proton επ ,
+                                                                  2N    3N
+on the time-of-flight, data containing only four or fewer       Vππ /Vπππ terms identical so that we are left with 3 pa-
+detected ions per bunch were selected. Time-of-flights          rameters for the quadratic form and 3 more parameters
+                                                                                                                          11
+
+for the cubic form. The Coulomb energies are evaluated              Matrix elements are reduced with respect to spin
+using the simple formula EC from [72]:                           only, ± refers to β ± decay, σ = 2S and (gA /gV ) =
+                                                                 −1.2754(13) [78] is the ratio of the weak interaction axial-
+                    Z(Z − 1) + 0.76[Z(Z − 1)2/3 ]                vector and vector coupling constants. For the (21+ )
+               EC =
+                                 rc                              isomer half-life calculation, B(GT ) matrix elements are
+                        "     2 #                       (2)    computed from the initial state to 75 final states for each
+                              T
+        with   rc = A1/3 1 −                                     20+ , 21+ and 22+ spin channel. The total half-life is then
+                              A
+                                                                 determined from the partial half-lives for each final state.
+where Z, T and A are the total proton, isospin and mass
+numbers.
+  Finally, the potential-energy surface for 94 Ag was cal-
+culated with constrained Hartree-Fock minimization in
+the shell-model basis for 94 Ag [46].
+
+
+                   Half-life calculation
+                                                                                 VS-IMSRG calculations
+  Following the procedure from Refs. [74, 75], the partial
+half-life between an initial and a final nuclear state is
+given by
+                                                                    Our valence-space in-medium similarity renormaliza-
+                             (6144.48 ± 3.7) s                   tion group (VS-IMSRG) calculations [79–83] start from
+          (fA + f ϵ )t =                         .        (3)    chiral two-nucleon (NN) and three-nucleon (3N) interac-
+                         (fV /fA )B(F ) + B(GT )
+                                                                 tions expressed in a harmonic-oscillator basis of 15 ma-
+The value (6144.48 ± 3.7) s is obtained from the fifteen         jor shells with frequency ℏω = 16 MeV. An additional
+best-known superallowed β-decays [39], fV and fA are             truncation, e1 + e2 + e3 ≤ (E3max = 24), is imposed for
+the Fermi and Gamow-Teller phase-space factors, respec-          the storage of 3N matrix elements [84]. After transform-
+tively [76]. f ϵ is the phase space for electron capture [77],   ing to the Hartree-Fock basis, we employ the Magnus
+that is only present in β + decays.                              formulation of the IMSRG [80, 81, 85, 86] to construct
+   B(F ) and B(GT ) are defined as                               an approximate unitary transformation that decouples
+                                                                 a 80 Zr core with the sdg valence space. Through en-
+                                    2
+                    ⟨f ∥ k tk± ∥ i⟩
+                        P
+                                                                 semble normal ordering, we effectively capture the 3N
+               B(F ) = √                                 (4a)
+                         2Ji + 1                                 forces between valence nucleons [81]. Finally, the result-
+                                        2                       ing valence-space Hamiltonian is diagonalized using the
+                 gA ⟨f ∥ k σ k tk± ∥ i⟩
+                      P
+      B(GT ) =          √                  .             (4b)    KSHELL code [87], allowing for up to 6p-6h excitations
+                 gV       2Ji + 1                                across the N = Z = 50 shell gap.
+

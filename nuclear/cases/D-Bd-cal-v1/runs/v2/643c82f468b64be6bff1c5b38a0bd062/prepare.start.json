@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/home/tom/ilk-lanes/.venv-ref/bin/python",
+    "-B",
+    "/home/tom/ilk-lanes/dbd-643c82f468b64be6bff1c5b38a0bd062/nuclear/cases/D-Bd-cal-v1/stages.py",
+    "prepare",
+    "P",
+    "/tmp/dbd-3x0cxs1j"
+  ],
+  "cap_s": 120,
+  "time_ns": 1796595547713408215
+}

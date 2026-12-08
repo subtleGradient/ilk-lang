@@ -1,0 +1,69 @@
+#! ilk 0.2
+@ratified no (fidelity port of Binyamin's M05 Stage 2 projection; not a physics result)
+@intent M05's Pauli-safe O(3) 0+ projection kernel su4_proj_alphasq (upstream 03af72a,
+        trefoil_05_supernucleon_periodic_ladder.py) in C: n, H_C3, H_LOCV4 and r^2 accumulators over a rotation
+        quadrature. The physics and the formulas are B. T. Bair-Mosheh's; this package only re-arranges the
+        arithmetic. Passing here is fidelity to that Python, not physical accuracy.
+@uses   common.ilk vexp parfor
+
+== primitives
+-- col svd : out i32 w[n+1,2] · in f32 a[n,n] · int n
+\in     |det a| by LU with partial pivoting, then the singular values of a (one-sided Jacobi), descending, as
+        binary64. These are the screen's det and the Jacobi factors the kernel builds ginv from.
+\law    w.astype(np.int32).view(np.float64)[:, 0] = detsv(a)
+\ev     rand 12: n ∈ {2, 4, 5, 6, 7, 8, 9, 10, 13, 14, 20, 32}; a ~ N(0, 1) · tol abs 1e-12, rel 1e-10
+\cap    2 <= n <= 32. (n+1)*2 writable i32s, 8-byte aligned.
+
+== projection
+-- col proj : ptr job -> int
+\in     job points to the m05_job struct of impl/c99/_proj.h (m05core.py builds it): one bra and one ket
+        configuration (prep_su4_cfg's arrays), the rotations and weights, and the engine bank. It writes
+        out = [n_acc, h_c3_acc, h_locv_acc, r_acc] and eight counters. Rotations are screened and merged into
+        representatives exactly as the Python does; representatives run on nthreads threads and are summed in
+        order, so the result does not depend on the thread count. Returns 0 ok, 1 bad size, 2 out of memory.
+\law    (job.out, job.stats[2]) = upstream su4_proj_alphasq on the same arguments: four accumulators within the
+        evidence tolerance, the representative count exact.
+\ev     golden 20: the nine printed core winners on euler_grid_o3(6,6,6) and (16,16,16), and two bra≠ket pairs (the GCM path) on (6,6,6) · tol abs 0, rel 1e-9
+\cap    2 <= na <= 32, nrot >= 1. All arrays binary64, C-contiguous, readable for the call; out and stats written.
+        Runs on common.ilk's pool of up to 255 pthreads, which stay for the life of the library; allocates about
+        130 bytes per rotation. binary64
+        round-to-nearest ties-to-even, no FP contraction.
+
+== radius
+-- col rproj : ptr job -> int
+\in     job points to the m05_rjob struct of impl/c99/_rproj.h (m05core.py builds it): the pts, width and orbital
+        matrix c of one bra and one ket configuration, the rotations and weights, and the bra's two mean pocket
+        eigenvalues. It writes out = [n_acc, r_acc, sig_m] and eight counters; no Hamiltonian term is formed.
+        sig_m = 0.5 (sig_p + sig_n) is main()'s sig_m (upstream L1210), which only the charge radius uses.
+        dedup = 0 sums every rotation that passes the author's screen, one rotation per vector lane, with
+        gp_e = B^-T (LU of the raw overlaps, no SVD). This differs from the author in arrangement: the Python
+        evaluates one representative per rotation class and weights it. dedup = 1 does that, with column proj's
+        own screen, deduplication and gp_e. Work runs on nthreads threads and is summed in rotation order, so the
+        result does not depend on the thread count; dedup = 0 also gives the same bits at either vector width.
+        Returns 0 ok, 1 bad size, 2 out of memory.
+\law    job.out[2] = 0.5 (cfg_u[11] + cfg_u[12]). With dedup = 1, (job.out[0], job.out[1]) = the first and fourth
+        returns of upstream su4_proj_alphasq on the same arguments, and the representative count is exact. With
+        dedup = 0 they equal that function's screen and formulas summed over every rotation without merging
+        (hooks.py _all_rotations). The two references differ: the Python keys rotation classes on four sums rounded
+        to 7 decimals and so sometimes merges rotations that are not equivalent. In the evidence this moves n_acc and
+        r_acc by up to 1.8e-8 (28Si at 0.6 s) and r_acc/n_acc by up to 2.2e-9; dedup = 0 is bounded to 5e-8 of
+        upstream there. For bra-ket pairs so far apart that n_acc is below about 1e-100 nothing is claimed.
+\ev     golden 33: column proj's 20 projections; eight diagonal ones with a winner's scale times 0.6 or 1.4; four on the identity or a qualifier grid; one far bra-ket pair that takes the screen's SVD fallback; each with dedup 0 and 1 · tol abs 0, rel 1e-12
+\cap    2 <= na <= 32, nrot >= 1; c invertible. All arrays binary64, C-contiguous, readable for the call; out and stats
+        written. Runs on common.ilk's pool of up to 255 pthreads; allocates 16 bytes per rotation (dedup 1: about
+        130) and about 70 KiB of scratch per thread. binary64 round-to-nearest ties-to-even, no FP contraction.
+-- col rprep : ptr job -> int
+\in     job points to the m05_pjob struct of impl/c99/_rprep.h (m05prep.py builds it): na uncentred alpha centres,
+        the packet width, and the engine's al5 and s_pp, s_nn, s_pn. It writes what the radius reads of
+        prep_su4_cfg: the centred pts, an orbital matrix c, and the means sig_p, sig_n of the pocket eigenvalues
+        (fields 11, 12), as traces: no eigendecomposition of the pocket matrices and no 4-index transform.
+        c = V / sqrt(max(ev, 1e-10)) from a one-sided Jacobi of the self overlaps. Its column order, signs and
+        bases within degenerate eigenvalues differ from the Python's, so it must not be mixed with the Python's
+        other matrices. One thread. Returns 0 ok, 1 bad size, 2 out of memory.
+\law    (job.pts, job.c job.c^T, job.sig_p, job.sig_n) = upstream prep_su4_cfg's (pts, c c^T, field 11, field 12).
+        Shown for self-overlap condition numbers up to 150 (where the 1e-10 floor never acts).
+        Column rproj's r_acc/n_acc from either preparation agree to the same tolerance. Its raw n_acc and r_acc go
+        as det(c)^8 on a diagonal pair, which amplifies the rounding of det c on both sides: bounded by 5e-13.
+\ev     golden 22: every bra and ket configuration of column rproj's golden set; pts, c c^T (normwise), |det c|, sig_p, sig_n, and rproj's r_acc/n_acc on euler(6,6,6) (raw accumulators within 5e-13) · tol abs 0, rel 1e-13
+\cap    2 <= na <= 32. All arrays binary64, C-contiguous; pts and c are written. Allocates about 24 U^2 bytes,
+        U = na(na+1)/2 (7 MiB at na = 32). binary64 round-to-nearest ties-to-even, no FP contraction.

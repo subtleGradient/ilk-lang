@@ -1,0 +1,812 @@
+                                                 Charge Radii Measurements of Exotic Tin Isotopes in the Proximity of N = 50 and N = 82
+
+                                           F.P. Gustafsson ,1, 2, ∗ L. V. Rodríguez ,3, 2, 4, † R.F. Garcia Ruiz ,5, 6, 2, ‡ T. Miyagi ,7, 8, 9, 3 S.W. Bai,10 D.L. Balabanski ,11
+                                              C.L. Binnersley,6 M.L. Bissell,6 K. Blaum ,3 B. Cheal ,12 T.E. Cocolios ,1 G.J. Farooq-Smith ,1 K.T. Flanagan,6, 13
+                                               S. Franchoo ,4 A. Galindo-Uribarri ,14, 15 G. Georgiev ,4 W. Gins ,1 C. Gorges,8 R.P. de Groote ,1 H. Heylen ,2
+                                              J.D. Holt ,16, 17 A. Kanellakopoulos ,1 J. Karthein ,5, § S. Kaufmann,8 Á. Koszorús ,1 K. König ,8 V. Lagaki,2, 18 S.
+                                                   Lechner ,2, 19 B. Maass ,8 S. Malbrunot-Ettenauer,2 W. Nazarewicz ,20 R. Neugart,21, 3 G. Neyens ,1, 2 W.
+                                           Nörtershäuser ,8 T. Otsuka ,22, 1, 23, 24, 25 P.-G. Reinhard ,26 N. Rondelez ,1 E. Romero-Romero ,14, 15 C.M. Ricketts,6 S.
+                                                   Sailer,27 R. Sánchez ,28 S. Schmidt,8 A. Schwenk ,8, 9, 3 S.R. Stroberg,16, 29, 30 N. Shimizu,7 Y. Tsunoda ,22
+                                                A.R. Vernon,5 L. Wehner,21 S. G. Wilkins,5 C. Wraith,12 L. Xie,6 Z. Y. Xu,1 X.F. Yang ,10 and D. T. Yordanov 3, 4, 2
+                                                                        1 Instituut voor Kern- en Stralingsfysica, KU Leuven, 3001 Leuven, Belgium
+
+                                                                                           2 CERN, 1211 Geneva 23, Switzerland
+
+                                                                  3 Max-Planck-Institut für Kernphysik, Saupfercheckweg 1, 69117 Heidelberg, Germany
+
+
+
+
+arXiv:2504.17060v2 [nucl-ex] 27 Nov 2025
+                                                                            4 IJCLab, Université Paris-Saclay, CNRS/IN2P3, 91405 Orsay, France
+
+                                                                           5 Massachusetts Institute of Technology, Cambridge, MA 02139, USA
+
+                                                         6 School of Physics and Astronomy, The University of Manchester, Manchester, M13 9PL, United Kingdom
+
+                                                      7 Center for Computational Sciences, University of Tsukuba, 1-1-1 Tennodai, Tsukuba, Ibaraki 305-8577, Japan
+
+                                                                 8 Institut für Kernphysik, Technische Universität Darmstadt, 64289 Darmstadt, Germany
+
+                                                     9 ExtreMe Matter Institute, GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+
+                                                 10 School of Physics and State Key Laboratory of Nuclear Physics and Technology, Peking University, Beijing 100871, China
+
+                                                   11 ELI-NP, Horia Hulubei National Institute for R&D in Physics and Nuclear Engineering, 077125 Magurele, Romania
+
+                                                           12 Oliver Lodge Laboratory, Oxford Street, University of Liverpool, Liverpool L69 7ZE, United Kingdom
+
+                                                  13 Photon Science Institute, Alan Turing Building, The University of Manchester, Manchester, M13 9PY, United Kingdom
+
+                                                                  14 Physics Division, Oak Ridge National Laboratory, Oak Ridge, Tennessee, 37831, USA
+
+                                                            15 Department of Physics and Astronomy, University of Tennessee, Knoxville, Tennessee 37916, USA
+
+                                                                                16 TRIUMF, Vancouver, British Columbia V6T 2A3, Canada
+
+                                                                       17 Department of Physics, McGill University, Montréal, QC H3A 2T8, Canada
+
+                                                                         18 Institut für Physik, Universität Greifswald, 17487 Greifswald, Germany
+
+                                                                            19 Technische Universität Wien, Karlsplatz 13, 1040 Wien, Austria
+
+                                               20 Facility for Rare Isotope Beams & Department of Physics and Astronomy, Michigan State University, East Lansing, MI, USA
+
+                                                                          21 Institut für Kernchemie, Universität Mainz, 55128 Mainz, Germany
+
+                                                                22 Center for Nuclear Study, University of Tokyo, Hongo, Bunkyo-ku, Tokyo 113-0033, Japan
+
+                                                                 23 Department of Physics, University of Tokyo, Hongo, Bunkyo-ku, Tokyo 113-0033, Japan
+
+                                                                         24 RIKEN Nishina Center, 2-1 Hirosawa, Wako, Saitama 351-0198, Japan
+
+                                                    25 National Superconducting Cyclotron Laboratory, Michigan State University, East Lansing, Michigan 48824, USA
+
+                                                             26 Institut für Theoretische Physik, Friedrich-Alexander-Universität, Erlangen/Nürnberg, Germany
+
+                                                                               27 Technische Universität München, 80333 Munich, Germany
+
+                                                                 28 GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+
+                                                                           29 Department of Physics, University of Washington, Seattle WA, USA
+
+                                                                            30 Physics Division, Argonne National Laboratory, Lemont IL, USA
+
+                                                         We report nuclear charge radii for the isotopes 104−134 Sn, measured using two different collinear laser
+                                                       spectroscopy techniques at ISOLDE-CERN. These measurements clarify the arch-like trend in charge radii
+                                                       along the isotopic chain and reveal an odd-even staggering that is more pronounced near the N = 50 and N =
+                                                       82 shell closures. The observed local trends are well described by both nuclear density functional theory and
+                                                       valence space in-medium similarity renormalization group calculations. Both theories predict appreciable
+                                                       contributions from beyond-mean-field correlations to the charge radii of the neutron-deficient tin isotopes.
+                                                       The models, however, fall short of reproducing the magnitude of the known B (E 2) transition probabilities,
+                                                       highlighting the remaining challenges in achieving a unified description of both ground-state properties and
+                                                       collective phenomena.
+                                                                                                                                               2
+
+   Introduction.– The mean-square charge radius is a fun-                ning thirty-one isotopes, serves to reveal intricate changes
+damental property of the atomic nucleus, providing di-                   in the mean-square charge radii towards the neutron shell
+rect insight into its size and the spatial distribution of nu-           closures, which can be explored by nuclear density func-
+clear electric charge. Precise measurements of its evolution             tional theory (DFT) [31, 32] and ab initio valence space in-
+along isotopic chains offer unique insight into nuclear shell            medium similarity renormalization group (VS-IMSRG) cal-
+structure, collective phenomena, and the underlying forces.              culations [33, 34].
+Understanding how single-nucleon and collective motion                      Experiment.– Two CLS methods were employed to mea-
+emerges from microscopic interactions between protons                    sure the charge radii of tin isotopes. Neutron-deficient iso-
+and neutrons is an essential step towards a unified descrip-             topes, from 124 Sn down to 104 Sn, were measured at CRIS
+tion of the atomic nucleus. Collective nuclear properties                using two recently developed ionization schemes for prob-
+are commonly enhanced in open-shell nuclei and signifi-                  ing the two atomic transitions 5s 2 5p 2 3P 1 → 5s 2 5p6s 3P 2
+cantly reduced around closed nuclear shells. In this context,            (284 nm) and 5s 2 5p 2 1S 0 → 5s 2 5p7s 1P 1 (281 nm) [35].
+the tin (Sn) isotopic chain, with its closed proton shell at             Neutron-rich isotopes, from 108 Sn up to 134 Sn were in-
+Z = 50, is of particular importance. Currently, it offers a long         vestigated at COLLAPS using two complementary transi-
+sequence of isotopes available for study, stretching across              tions, 5s 2 5p 2 1S 0 → 5p6s 1P 1 (452.5 nm) and 5s 2 5p 2 3P 0 →
+the major neutron shell closures at N = 50 and N = 82.                   5p6s 3P 1 (286.3 nm). These transitions were chosen to max-
+This unique landscape makes the tin chain a fertile testing              imize sensitivity to nuclear observables. Detailed infor-
+ground for the development of theoretical ab initio mod-                 mation about the ion beam production and experimental
+els [1–7]. Many properties of nuclei in the vicinity of the              technique used in the CRIS experiment, as well as the de-
+doubly magic nuclei are expected to be accurately predicted              duced isotope shifts and mean-square charge radii, can be
+by considering only a few valence nucleons. While the dou-               found in the Supplemental Material. For the COLLAPS mea-
+bly magic nature of 132 Sn has been well-established exper-              surements, all details are described in [10, 11, 36]. The
+imentally [8–12], significantly less data are available to un-           changes in the mean-square nuclear charge radii were ex-
+derstand the evolution of nuclear structure properties in the            tracted from the measured isotope shifts following the rela-
+region from mid-shell down towards 100 Sn. This is due to                tion
+the considerable experimental challenges associated with                           ′             ′         m A − m A′                 ′
+producing and studying these neutron-deficient isotopes.                       δνiA ,A = νiA − νiA = M i              + F i δ〈r c2 〉 A ,A ,   (1)
+                                                                                                            m A m A′
+The study of these isotopes is crucial as contradictory ex-
+perimental evidence has been reported about the evolution                where F i and M i are, respectively, the field-shift factor and
+of single-particle properties approaching 100 Sn [13–15], and            the mass-shift factor of the transition i , while m A ′ and m A
+several questions remain in connection with the robustness               are the atomic masses of different isotopes.
+of the N = Z = 50 shell closures [1, 5, 15–20]. While the                   The atomic factors, F i and M i , were extracted from a
+largest Gamow-Teller strength among all allowed β-decays                 standard King-plot analysis (as described in Ref. [10]) us-
+was found in 100 Sn and supports a dominant single-particle              ing muonic data as well as V2e factors derived from elastic
+behavior [1], the existence of low-lying energy levels and rel-          electron scattering [37]. Only the measured isotope shifts
+atively large B (E 2) values, known down to 104 Sn [16, 17, 21–          of the even stable isotopes were used in the King-plot anal-
+23], are indicative of a collective picture, in contrast with re-        ysis. Changes in charge radii extracted from the four tran-
+cent laser spectroscopy results on 49 In [24] and 47 Ag [18] iso-        sitions agree well with each other. The weighted averages
+topes.                                                                   were used to determine the nuclear charge radii of the tin
+   In this work, we present nuclear charge radii measure-                                                                          1/2
+                                                                         isotopes based on the 124 Sn reference value of 〈r c2 〉       =
+ments for the tin isotopes 104−134 Sn, using two collinear
+                                                                         4.675 (1) fm of [37]. The results are presented in Table I. The
+laser spectroscopy (CLS) techniques [25]. The neutron-
+                                                                         uncertainties in the extraction of charge radii are dominated
+deficient isotopes, down to 104 Sn, were investigated with
+                                                                         by the atomic factor uncertainty.
+the Collinear Resonance Ionization Spectroscopy (CRIS)
+                                                                            Theory.– The measured radii are confronted with pre-
+setup [26], while the neutron-rich isotopes, up to 134 Sn,
+                                                                         dictions utilizing both the VS-IMSRG and DFT methods.
+were measured using the Collinear Laser Spectroscopy
+                                                                         The VS-IMSRG results employ two interactions derived
+(COLLAPS) experiment [10]. Our measurement campaigns
+                                                                         from chiral effective field theory, 1.8/2.0 (EM) [38, 39] and
+thus extend the available data [27–29] by four isotopes on
+                                                                         ∆N2 LOGO (394) [40]. The 1.8/2.0 (EM) interaction was fitted
+the neutron-deficient side 104−107 Sn, while completing the
+                                                                         to data of few-nucleon systems A ≤ 4 and globally repro-
+earlier reported radii in [10] with the odd-even isotopes in-
+                                                                         duces ground-state energies up to A ∼ 100 nuclei [41]. This
+cluding 133 Sn [30]. This exceptionally long dataset, span-
+                                                                         interaction has been shown to provide a reasonably good
+                                                                         description of local variations of nuclear charge radii in the
+                                                                         medium-mass region [42], while underestimating their ab-
+∗ fredrik.parnefjord.gustafsson@cern.ch                                  solute values [43]. In contrast, the ∆N2 LOGO (394) interac-
+† liss.vazquez.rodriguez@cern.ch                                         tion includes the ∆-isobar degree of freedom and was fitted
+‡ rgarciar@mit.edu                                                       to few-body data, selected nuclei, and properties of infinite
+§ Present Address: Texas A&M University, Cyclotron Institute / Dep. of
+                                                                         nuclear matter. This interaction improves the simultaneous
+ Physics & Astronomy, College Station, TX 77840, USA                     reproduction of energies and radii [40]. Further details of
+                                                                                                                                       3
+
+                                                                        of ground-state properties of semi-magic nuclei from [46]
+TABLE I. Spins and differences in mean-square charge radii of tin
+                                                                        augmented by the data on differential charge radii of the
+isotopes derived from four measured transitions. Statistical uncer-
+tainties are indicated in parentheses and systematic contributions
+                                                                        calcium [47], tin [δ〈r c2 〉(124 Sn −132 Sn)] and lead isotopic
+are provided in brackets. Details ­are®presented in the Supplemen-      chains [24]. The calculated charge radii were obtained di-
+tal Material. We note that these δ r c2 values must not be combined     rectly from the charge form factors containing relativistic
+with the ones previously published for the even-even isotopes in        corrections (including spin-orbit term) and contributions
+Ref. [10] since those are also included in the present analysis. Iso-   from nucleonic charge form factors [48]. The calibration of
+topes measured for the first time in this work have been indicated      the functional produces statistical uncertainties from prop-
+with an asterisk.                                                       agation of the uncertainties of the model parameters [46,
+                                                                        49]. Systematic uncertainties come from approximate an-
+                                                        1/2             gular momentum projection and from collective ground-
+              A     Iπ   δ〈r c2 〉124,A (fm2 ) 〈r c2 〉         (fm)
+                                                                        state correlations stemming from low-lying quadrupole ex-
+            104*    0     −1.497 (5) [41]        4.512 (5)              citations [50]. The latter generally increase the radii and so
+            105* 5/2+     −1.408 (4) [38]        4.522 (4)              introduce asymmetric uncertainties.
+            106*    0     −1.257 (3) [25]        4.539 (3)                 Discussion.– In Figure 1, we present a detailed compari-
+            107* 5/2+     −1.180 (3) [24]        4.547 (3)              son between our measured charge radii and predictions us-
+             108    0     −1.072 (3) [16]        4.559 (2)
+                                                                        ing both VS-IMSRG and DFT approaches using the exper-
+                                                                        imentally determined spins. Figure 1(a) reveals that both
+             109 5/2+     −1.002 (1) [16]        4.567 (2)
+                                                                        interactions used in the VS-IMSRG calculations underes-
+             110    0     −0.901 (3) [10]        4.578 (2)              timate the absolute charge radii. This underestimation is
+             111 7/2+     −0.848 (1) [12]        4.583 (2)              primarily attributed to an insufficient description of sat-
+             112    0      −0.747 (1) [6]        4.594 (1)              uration [51, 52]. In the description of saturation in VS-
+             113 1/2+      −0.685 (2) [7]        4.601 (1)              IMSRG, three-nucleon (3N) forces play an important role.
+                                                                        These cannot be fixed by information from     ­ ®NN scattering
+             114    0      −0.606 (1) [9]        4.610 (1)
+                                                                        but largely cancel in the differential radii δ r c2 that can thus
+             115 1/2+      −0.560 (1) [5]        4.615 (1)              serve as a crucial test for VS-IMSRG calculations. Beyond
+             116    0      −0.462 (1) [7]        4.625 (1)              N = 82, the VS-IMSRG calculations were performed with
+             117 1/2+      −0.412 (1) [4]        4.631 (1)              a different valence space only for the 1.8/2.0(EM) interac-
+             118    0      −0.324 (1) [3]        4.640 (1)              tion. As the systematic uncertainties are different in differ-
+                                                                        ent valence-space calculations, it is challenging to discuss
+             119 1/2+      −0.282 (1) [5]        4.645 (1)
+                                                                        the behavior at N = 82 in the VS-ISMRG. Indeed, at N = 82,
+             120    0      −0.206 (1) [2]        4.653 (1)
+                                                                        we observed a 0.12 fm2 difference in the squared radii from
+             121 3/2+      −0.162 (1) [5]        4.658 (1)              the different valence-space calculations.
+             122    0      −0.097 (1) [1]        4.665 (1)                 All modern nuclear DFT models (Skyrme, Fayans, Gogny,
+             123 11/2−     −0.060 (1) [3]        4.669 (1)              relativistic mean field) provide a good description of nuclear
+             124    0             0                                     radii across the chart of isotopes from A = 16 on, typically
+             125 11/2−      0.033 (1) [4]        4.679 (1)
+                                                                        within ±0.02 fm. They differ in their performance concern-
+                                                                        ing isotopic trends and details in a particular region. Fayans
+             126    0       0.089 (1) [4]        4.684 (1)
+                                                                        functionals are designed to be more flexible in tuning ra-
+             127 11/2−      0.120 (1) [8]        4.688 (1)              dius trends than other functionals [10, 53]. For other nu-
+             128    0       0.165 (1) [9]        4.693 (1)              clear properties, their performance is parallel to other well-
+             129 3/2+      0.177 (2) [18]        4.694 (2)              calibrated DFT models, see Ref. [54]. The Fy(IVP) functional
+             130    0      0.240 (1) [15]        4.701 (2)              here provides a further improved description of the radii
+                                                                        trend and the absolute radii compared to its former vari-
+             131 3/2+      0.238 (1) [25]        4.700 (3)
+                                                                        ant Fy(∆r ,HFB) employed in [10] for even-even tin isotopes,
+             132    0      0.307 (1) [21]        4.708 (2)              particularly in the neutron-rich region and across the kink
+            133* 7/2−      0.406 (1) [12]        4.718 (2)              at the N = 82 shell-closure.
+             134    0       0.531 (2) [5]        4.731 (1)                 In Fig. 1(b) differential mean-square charge radii relative
+                                                                        to 124 Sn are shown. They show an archlike trend towards the
+                                                                        known kink at the 132 Sn doubly-magic shell closure. This
+                                                                        general behavior superimposed on a linear increase is over-
+the VS-IMSRG calculations are provided in the Supplemen-                all well described by both the DFT and VS-IMSRG calcula-
+tal Material.                                                           tions. The good agreement with a spherical Hartree-Fock
+   The DFT-Fy(IVP) results were obtained with the HFB                   (HF) calculation using the equal-filling approximation (la-
+solver SkyAx for axially symmetric deformed configura-                  beled by “1.8/2.0 (EM) sph-HF” and discussed below) in-
+tions [44]. The computation of broken-pair states in odd-               dicates that this is primarily driven by the bulk radial in-
+N isotopes involves the breaking of time-reversal symme-                crease, whereas the correlations included in the VS-IMSRG
+try [45]. It has been calibrated using the large dataset                calculations become important below N = 66. The collec-
+                                                                                                                                     4
+
+                                                                       fects [42]. In our data, we observe an increased staggering
+                                                                       as we approach the N = 50 and N = 82 shell closures. In be-
+                                                                       tween these shell closures, we note that the staggering ap-
+                                                                       pears more irregular in comparison to that of neutron sepa-
+                                                                       ration energies, as also seen along the copper chain [42],
+                                                                       which we attribute to the sensitivity of the charge radius
+                                                                       to the occupation of different neutron orbitals with varying
+                                                                       spatial extent and polarizability. In addition, our new mea-
+                                                                       surement of the charge radius of 133 Sn reveals a discontinu-
+                                                                       ity in the odd-even staggering at N = 82, similar to that ob-
+                                                                       served at other major shell closures such as in Ca (N = 28)
+                                                                       and Pb (N = 126) [25]. The radius of 133 Sn suggests that a
+                                                                       kink occurs at N = 82, which was previously identified for
+                                                                       the even-even isotopes [10].
+                                                                           The VS-IMSRG calculations for ∆(3)    R
+                                                                                                                      show improved
+                                                                       agreement near these shell closures, although they tend
+                                                                       to underestimate the staggering in the mid-shell where a
+                                                                       greater collectivity is expected. The Fy(IVP) calculations ac-
+                                                                       curately predict the inversion across N = 82 but system-
+                                                                       atically overestimate the staggering throughout the entire
+                                                                       chain due to a slightly too large proton pairing predicted
+                                                                       in mid-shell tin isotopes. It is to be noted that the esti-
+                                                                       mated uncertainty in the radii below N = 60 in Fy(IVP) is
+                                                                       greater than the staggering magnitude; therefore, the results
+                                                                       for these isotopes are omitted in Fig. 1(c).
+                                                                           To gauge the impact of cross-shell excitation [55] across
+                                                                       N , Z = 50, we extended our 1.8/2.0(EM) VS-IMSRG calcula-
+                                                                       tions to a valence space based on the 80 Zr core. This model
+                                                                       space did, however, not include the h 11/2 orbit, which is
+                                                                       known to be crucial for capturing the nuclear structure ef-
+                                                                       fects for isotopes with N ≳ 64 [56]. Therefore, calculations
+                                                                       with a 80 Zr core were performed from N = 50 up to N = 66
+                                                                       only. The two choices of core should yield identical results
+                                                                       if operators induced during the IMSRG flow were not trun-
+                                                                       cated, so the discrepancy between them is indicative of the
+                                                                       VS-IMSRG truncation error. As shown in Fig. 1, the charge
+                                                                       radii of the light tin isotopes predicted in VS-IMSRG show
+                                                                       relatively low sensitivity to the assumed core. We therefore
+                                                                       conclude the charge radii description can be captured by
+                                                                       using a 100 Sn core, with calculations performed in the range
+                                                                       from N = 50 to N = 82. (As we discuss below, this is not the
+FIG.                                                                   case for E 2 observables).
+   ¡ 1. ¢(a) The absolute root-mean-square radii obtained using
+R c 124 Sn = 4.675 (1) fm [37]. (b) Differential mean-square charge        We now focus on the even-even isotopes, which are sim-
+radii of tin isotopes with respect to 124 Sn. (c) The odd-even stag-   pler to interpret as the odd-neutron polarization is absent.
+gering ∆(3)
+          R
+              = 1/2(R A+1 + R A−1 − 2R A ). Experimental results are   The observed archlike trend in radii between shell closures
+compared to VS-IMSRG and DFT results (for details see text). The       is highlighted by removing the linear trend between the ex-
+statistical uncertainties for Fy(IVP) are indicated by dark yellow     pected closed-shell isotopes 132 Sn and 100 Sn. The charge ra-
+bands and the systematic uncertainties (mainly ground-state cor-       dius of 132 Sn at the N = 82 shell-closure is known. For 100 Sn,
+relations) by light yellow bands.
+                                                                       the charge radius is estimated by fitting a parabolic function
+                                                                       to the even-even radii down to 104 Sn, following the same
+                                                                       procedure described in Ref. [24]. In Fig. 2(a), the resulting
+tive ground-state correlations become sizable in the DFT               archlike trend is shown after subtracting a bulk linear in-
+calculations in the same region, and they move the result              crease intersecting the charge radii at N = 50 and N = 82.
+closer to experiment (as indicated with a light yellow band).              This archlike behavior can be compared to the known
+   Finally, we study the odd-even staggering ∆(3)          R
+                                                               =       data on the reduced transition probabilities B (E 2; 0+    1 →
+1/2(R A+1 + R A−1 − 2R A ) in Fig. 1(c). The addition of individ-      2+1 ) in Fig. 2(b). These  B (E 2) values provide  insight  into
+ual neutrons to the nucleus results in appreciable changes             quadrupole collectivity along the isotopic chain. While the
+to its charge distribution due to pairing and deformation ef-          measured radii reveal a clearly reduced trend towards N =
+                                                                                                                                                    5
+
+
+                  This work (CRIS)                     1.8/2.0(EM)[sph-HF]    among different functionals [50] and carry still rather large
+                  This work (CRIS+COLLAPS)             1.8/2.0(EM)[100Sn]     uncertainties, a feature which gives leeway for further im-
+                  This work (COLLAPS)                  1.8/2.0(EM)[80Zr]      provement. A dedicated optimization to low-energy excita-
+                  B(E2) literature                      N²LOGO(394)[100Sn]    tions is still a task for future development.
+                  NNDC via B(E2)                       Fy(IVP)                    A similar archlike behavior of radii is obtained in the VS-
+
+                 0.4
+                       (a)                                                    IMSRG calculations, see Fig. 2(a). To explore the origin of
+                                                                              this trend, spherical Hartree-Fock calculations were per-
+                                                                              formed in the equal filling approximation [66], in which all
+                 0.3                                                          m-substates are filled equally, following the neutron orbitals
+
+
+r ²res (fm²)
+                                                                              in the order g 7/2 , d 5/2 , s 1/2 , d 3/2 , and h 11/2 . Hence, the ob-
+                 0.2                                                          served trend is consistent with the charge radius following
+®
+
+                                                                              the neutron radius. The latter is mainly given by the sum of
+                 0.1
+­
+                                                                              the single-particle mean-square radii weighted by their or-
+                                                                              bital occupation. The effect of configuration mixing is thus
+                 0.0                                                          visualized by the comparison with the spherical HF and full
+                6000 (b)                                                      VS-IMSRG results. The spherical HF results are not sensitive
+                                                                              to collective effects, yet these calculations predict an overall
+                5000                                                          archlike trend in radii. We conclude that – within the VS-
+                                                                              IMSRG framework – the evolution of charge radii between
+
+
+
+B(E2) (e²fm )
+                4000
+                                                                              the shell closures is dominated by the uniform isotropic
+                3000                                                          growth of the mean field seen by the protons and is not due
+                                                                              to many-body correlations. This result emphasizes that care
+                2000                                                          should be taken when studying the correlations between
+                1000                                                          quadrupole collectivity and nuclear charge radii [67–70], as
+                                                                              it is non-trivial to decouple the origin of different contribu-
+                   0                                                          tions to charge radii.
+                      50 52 54 56 58 60 62 64 66 68 70 72 74 76 78 80 82 84
+                                     Neutron Number N                             Finally, we note that the VS-IMSRG approach signifi-
+                                                                              cantly underestimates the magnitude of the B (E 2) values, as
+                                                               ­ 2 ®          seen in Fig. 2(b). As shown earlier [71, 72] VS-IMSRG calcu-
+FIG. 2. (a) Residual differential mean-square charge radii δ r res
+obtained by the subtraction of a linear trend which intersects at             lations based on spherical reference states typically under-
+the magic numbers N = 50, 82 (see Ref. [24] for details). Experi-             estimate absolute B (E 2) values due to missing particle-hole
+mental results are compared with DFT Fy(IVP) calculations, with               excitations which are needed to capture the full collective
+systematic uncertainties shown as a yellow error band (darker                 strength. The extended valence space using the 80 Zr core
+shade represents the influence of ground-state correlations) and              shows an improvement, with a large increase for the magni-
+VS-IMSRG calculations using different Hamiltonians and different              tude of the predicted B (E 2) values with respect to the results
+valence spaces (for details see text). The experimental and calcu-            using a 100 Sn core, but still significantly underestimates the
+lated B (E 2) values are shown in panel (b). Experimental B (E 2) val-        experimental values. This further highlights the importance
+ues were taken from Refs. [9, 21–23, 57–64], shown with a 1-σ error           of cross-shell excitations for describing the measured B (E 2)
+band from NNDC in Ref. [65].
+                                                                              values of the neutron-deficient tin isotopes, as previously
+                                                                              suggested by large-scale shell model calculations [3]. On
+                                                                              the other hand, the charge radii are not affected by much as
+50, the trend for the B (E 2) values is less evident due to the               shown in panel (a) of Fig. 1. Evidently, the many-body dy-
+large systematic uncertainty of the experimental values for                   namics driving the behavior of the charge radii in Fig. 2(a)
+the neutron-deficient isotopes. The B (E 2) values computed                   is distinct from that driving B (E 2) in Fig. 2(b). This empha-
+with Fy(IVP) were deduced from collective correlations, us-                   sizes the bulk and collective nature of the charge radii and
+ing the same approach as the correlation correction to the                    B (E 2) observables, respectively.
+charge radii whereby the BCS approximation was used for                           Conclusions.– We interpreted the laser spectroscopy mea-
+simplicity [50]. It is to be noted that these values here rep-                surements of charge radii for 104−134 Sn by DFT and VS-
+resent the sum over all B (E 2; 0+ → 2+ ) transitions. Since the              IMSRG approaches. Both are able to describe the general
+lowest E 2 transition usually accounts for ∼90% of the total                  behavior of the radii. While the general features are bet-
+B (E 2) strength, the Fy(IVP) values in Fig. 2(b) serve as up-                ter predicted near the shell closures, improved theory is
+per estimates and should be reduced by 10%. The Fy(IVP)                       needed to reproduce the observed odd-even staggering in
+results generally yield an archlike trend with a pronounced                   the mid-shell, where the significant quadrupole collectivity
+maximum at mid-shell and an only moderate reduction to-                       is expected. Both DFT and VS-IMSRG calculations predict
+ward neutron-deficient isotopes. However, the mid-shell                       appreciable contributions from beyond-mean-field corre-
+peak in B (E 2) is exaggerated in a similar fashion as the                    lations to the charge radii of the neutron-deficient tin iso-
+collective corrections for the radii. In addition, note that                  topes.
+the DFT predictions of B (E 2) rates are still strongly varying                   As previously noted in Refs. [12, 24, 71–74], reproducing
+                                                                                                                                        6
+
+collective effects such as quadrupole moments and B (E 2)        Grid and Compute Canada. JK acknowledges support
+values in VS-IMSRG remains a challenge. While an accurate        from a Feodor-Lynen postdoctoral research fellowship
+reproduction of absolute charge radii in ab initio calcula-      funded by the Alexander-von-Humboldt Foundation. We
+tions is linked to developing improved nuclear forces with       acknowledge the computing resources provided by MIT
+correct saturation, the underestimation of B (E 2) values is     and the Texas A&M high-performance computing cluster.
+related to the lack of collective effects in the spherical VS-   TO, NS, and YT acknowledge the support by “Program
+IMSRG employed in this work.                                     for Promoting Researches on the Supercomputer Fugaku”
+   Within the VS-IMSRG framework, we have shown that             (JPMXP1020200105, hp220174, hp210165). DTY acknowl-
+the observed archlike trend of charge radii between shell        edges support from the Franco-Bulgarian Hubert Curien
+closures is dominated by an expansion of the nucleus due         partnership Rila no. 51315QM and no. KP-06-RILA/4.
+to a gradual filling of neutron shells. This is in contrast      TM and NS acknowledge the support by JST ERATO Grant
+with the conclusions obtained for B (E 2) values and other       No. JPMJER2304, Japan. PGR thanks the regional comput-
+E 2 observables [24], which require the inclusion of higher-     ing center of the university Erlangen (RRZE) for support.
+order many-body correlations and/or non-spherical refer-         This work was performed under the auspices of the U.S.
+ence states. Anticipated charge radii and B (E 2) measure-       Department of Energy, Office of Nuclear Physics (DOE
+ments reaching closer to 100 Sn will be of great interest to     NP) by Oak Ridge National Laboratory under Contract No.
+complete our understanding of this frontier region of the        DE-AC05-00OR22725. DLB is supported in part through
+nuclear chart.                                                   grants from the Romanian Ministry of Research, Innovation
+   The data analysis used NumPy [75], SciPy [76], Pandas         and Digitalization under contracts No. PN 23 21 01 06 and
+[77, 78], iMinuit [79, 80]., and qspec [81]. The figures were    ELI-RO-RDI-2024-007 (ELITE). D. T. Y. acknowledges sup-
+produced using Matplotlib [82].                                  port from the Franco-Bulgarian Hubert Curien partnership
+                                                                 Rila No. 51315QM and No. KP-06-RILA/4.
+
+                   ACKNOWLEDGMENTS
+
+
+   We thank the ISOLDE technical group for their pro-
+fessional assistance.       Useful comments from Ante                            Appendix A: Supplemental Material
+Ravlić are gratefully acknowledged.       This work was
+supported by ERC Consolidator Grant No. 648381
+(FNPMLS); STFC grants ST/L005794/1, ST/L005786/1,                                     1. VS-IMSRG calculations
+(ST/L005670/1, ST/P004423/1, and Ernest Rutherford
+Grant No.       ST/L002868/1; Projects GOA 15/010 and
+                                                                    The VS-IMSRG calculations [33, 34] start from a Hamil-
+C14/22/104 from KU Leuven; the FWO-Vlaanderen project
+                                                                 tonian with two- and three-nucleon interactions repre-
+G080022N, G053221N, I002619N and I001323N (Bel-
+                                                                 sented in a space of 15 harmonic-oscillator shells with
+gium); the U.S. Department of Energy, Office of Science,
+                                                                 frequency ħω = 16 MeV and the sufficiently large trunca-
+Office of Nuclear Physics under grants DE-SC0021176
+                                                                 tion for 3N matrix elements E 3max = 24 [83]. In the cur-
+and DE-SC0013365, DE-SC0018083 and DE-SC0023175
+                                                                 rent study, we employed two chiral interactions, 1.8/2.0
+(Office of Advanced Scientific Computing Research and
+                                                                 (EM) [38, 39] and ∆N2 LOGO (394) [40]. Combined with the
+Office of Nuclear Physics, Scientific Discovery through
+                                                                 ensemble normal ordering method [84] to capture effects
+Advanced Computing); the Max-Planck Society; the
+                                                                 of 3N forces between valence nucleons, we decouple a va-
+Deutsche Forschungsgemeinschaft (DFG, German Re-
+                                                                 lence space Hamiltonian using the Magnus expansion de-
+search Foundation) – Project-ID 279384907 – SFB 1245;
+                                                                 tailed in Ref. [85], where operators are truncated at the two-
+the European Research Council (ERC) under the European
+                                                                 body level, the IMSRG(2) approximation. The radius oper-
+Union’s Horizon 2020 research and innovation programme
+                                                                 ators are consistently transformed, and the charge radii are
+(Grant Agreement No. 101020842); the German Federal
+                                                                 computed as in Ref. [86].
+Ministry for Education and Research under Contract No.
+05P15RDCIA and 05P24RD4; the Helmholtz International                In the current study, three different valence spaces were
+Center for FAIR (HIC for FAIR) within the LOEWE program          adopted: The sd g one-major shell space (above a 80 Zr core),
+by the State of Hesse; the European Union Grant Agreement        the neutron {2s 1/2 , 1d 3/2 , 1d 5/2 , 0g 7/2 , 0h 11/2 } orbits above a
+                                                                 100
+654002 and 262010 (ENSAR); National Key R&D Program of               Sn core, and the neutron {2s 1/2 , 1d 3/2 , 1 f 7/2 , 0h 11/2 } above
+China (Contract No: 2018YFA0404403); the National Nat-           a 114 Sn core. The VS-IMSRG calculations were performed
+ural Science Foundation of China (No:11875073); NSERC            with the imsrg++ code [87], and the effective Hamiltonians
+under grants SAPIN-2018-00027, RGPAS-2018-522453,                for the 100 Sn core space were diagonalized with KSHELL
+SAPIN-2024-0003, and the Arthur B. McDonald Canadian             code [88]. Since the exact diagonalizations of the valence-
+Astroparticle Physics Research Institute. TRIUMF receives        space Hamiltonians within the sd g -shell space are not
+funding via a contribution through the Digital Research          tractable, these calculations required the use of the recently
+Alliance of Canada. Computations were performed with             developed quasi-particle vacua for nuclear shell-model cal-
+an allocation of computing resources on Cedar at West-           culations QVSM [89].
+                                                                                                                                      7
+
+                                                                    104
+   2. Experimental methodology and the determination of                   Sn
+                   nuclear charge radii                             106
+                                                                          Sn
+                                                                    108
+   For the CRIS experiment, beams of stable and radioac-                  Sn
+tive tin isotopes were produced from the bombardment of             110
+                                                                          Sn
+a heated LaCx target (1500-2000 ◦ C) with a 1.4 GeV proton          112
+                                                                          Sn
+beam at the ISOLDE-CERN facility. The nuclear reaction re-
+                                                                     114
+coils escape the target material through diffusion and effu-               Sn
+sion and enter a heated transfer line to an ion source. There,      116
+                                                                          Sn
+the tin atoms were selectively ionized with the resonant ion-        118
+ization laser ion source (RILIS) [90], and electrostatically ac-          Sn
+                                                                    120
+celerated to 40 keV. The ion-beam is steered through the                   Sn
+high-resolution mass separator (HRS) magnets for isotope            122
+                                                                          Sn
+separation (∆m/m ∼ 6000). The separated beam is then                124
+sent into a cooler buncher linear Paul trap (ISCOOL) [91].                Sn
+The ion bunches are released with a bunch length of 5 µs,
+and transported to the CRIS beamline, described in detail                             Frequency offset 112Sn (MHz)
+elsewhere [26]. Subsequently the ions were neutralized with
+sodium vapour at 230-250 ◦ C within a charge-exchange-cell         FIG. 3. Sample spectra of the even-even tin isotopes acquired with
+(CEC). The fraction of neutral atoms within the beam var-          the 5s 2 5p 2 3P 2 → 5s 2 5p6s 3P 2 (284 nm) transition. The spectra
+ied between 10–30 %. Any remaining ions were removed by            are fitted using Lorentzian profiles with free linewidth as indicated
+                                                                   with red lines.
+electrostatic deflectors after the CEC. The atoms entered the
+interaction region held at a high vacuum of 5×10−8 mbar to
+reduce the probability of collisional ionization of the neu-
+tral atom beam. Within the interaction region, each atom           tional drifts were taken into account when determining the
+bunch was collinearly overlapped and synchronized in time          isotope shifts.
+with a series of laser pulses at 100 Hz repetition rate, which        The 3P 2 → 3P 2 (284 nm) transition in tin was predom-
+step-wise excited and non-resonantly ionized the atomic            inantly used throughout the experiment, allowing spec-
+bunch. The two atomic transitions probed for studying              troscopy of 21 tin isotopes ranging from 104 Sn to 124 Sn.
+the isotope shifts are 5s 2 5p 2 3P 2 → 5s 2 5p6s 3P 2 (284 nm)    Complementary measurements were performed using the
+and 5s 2 5p 2 1S 0 → 5s 2 5p7s 1P 1 (281 nm). The two transi-      1
+                                                                    S 0 → 1P 1 (281 nm) transition down to 106 Sn. During the
+tions were studied using the three- and two-step ioniza-           spectroscopy of 114,116 Sn using the 3P 2 → 3P 2 transition,
+tion schemes, as described in Ref. [35, 92]. These transi-         the laser power of the first step was increased by a fac-
+tions were scanned with a speed below 5 MHz/s across the           tor five for enhancing ionization efficiency while increasing
+resonance peak using an injection-seeded single-mode tita-         the linewidth from 230 MHz to 350 MHz FWHM. Reference
+nium sapphire laser, operating at a repetition rate of 1 kHz,      measurements of both 112 Sn and 120 Sn were performed un-
+with a 20 MHz bandwidth in the fundamental output. The             der these identical conditions. Resonances were fitted us-
+resonantly ionized ions are deflected onto an ETP DM291            ing a Lorentz profile with free linewidth, since no Gaus-
+MagneTOFTM detector with a timing resolution of 0.4 ns for         sian contribution was observed, with an average linewidth
+event-per-event ion counting.                                      of 230 MHz for all isotopes except those acquired using a
+   Example spectra of the Doppler-corrected resonances             higher laser power. As an example, the fitted spectra ex-
+observed when probing the 5s 2 5p 2 3 P 2 → 5s 2 5p6s 3P 2 tran-   tracted using the 3P 2 → 3P 2 transition of the even-even iso-
+sition for the even-even (I π = 0+ ) isotopes are presented        topes are presented in Fig. 3.
+                                             ′
+in Fig. 3, revealing the isotopic shift δν A ,A which contains        The determined isotope shifts relative to 124 Sn are pro-
+the information of the changes in the nuclear charge radii         vided   in Table II for both transitions. In order to obtain
+  ­ ® A ′ ,A                                                         ­ ®124,A
+δ r c2       .                                                     δ r c2       from the isotope shifts measured at CRIS rela-
+   Throughout the experiment, the ion beam accelera-               tive to 112 Sn, the following procedure was used. First, the
+tion voltage was measured, allowing accurate Doppler-              isotope shifts relative to 124 Sn were calculated and the sta-
+correction of the spectra. The wavelength of the scanned           tistical uncertainties of the isotope of interest and that of
+step was regularly measured using a WSU-2 HighFinesse              the new reference 124 Sn were added in quadrature. To de-
+wavemeter, which simultaneously recorded a reference               termine the total uncertainty, we combined the statistical
+wavelength from a stabilized laser diode (Toptica DLC DL           uncertainty with the systematic uncertainty specific to each
+PRO 780) locked to the Doppler-free hyperfine transition           isotope. In this particular case, the systematic uncertainty
+5S 1/2 (F = 2) − 5P 3/2 (F ′ = 3) of 87 Rb (TEM CoSy) for cor-     was not derived from a potential voltage offset. Instead, it
+recting drifts of the wavemeter’s interferometer. Further-         stemmed from laser drifts that could occur during the mea-
+more, data taking on the isotopes of interest was interleaved      surement of different isotopes, whether in positive or neg-
+throughout the experiment campaign with measurements               ative directions. For the isotope 112 Sn, we used the sys-
+of the selected reference isotope 112 Sn to ensure any addi-       tematic uncertainty associated with 124 Sn. This total uncer-
+                                                                                                                                              8
+
+
+                             ref,A
+TABLE II. Isotope shifts δνi  = νiA − νref
+                                       i
+                                           measured in the 5p 2 3P 2 → 5p6s 3P 2 (284 nm) and 5p 2 1S 0 → 5p7s 1P 1 (281 nm) transitions
+at CRIS (ref= Sn) and the 5p S 0 → 5p6s 1P 1 (452.5 nm) and 5p 2 3P 0 → 5p6s 3P 1 (286.3 nm) transitions at COLLAPS (ref=124 Sn). The
+             112            2 1
+
+statistical uncertainties are contained within parenthesis while the systematic uncertainties are contained within square brackets. The
+                                            ­ ®124,A
+changes in the mean-square charge radii δ r c2 µe obtained from muonic atom spectroscopy and elastic electron scattering are used for
+the King plots. For details see text.
+
+                                                              CRIS                                                COLLAPS
+                           ­ ®124,A
+             Iπ
+                                            112,A                      112,A                        124,A                    124,A
+ A                        δ r c2 µe       δν284 nm (MHz)             δν281 nm (MHz)               δν286 nm (MHz)         δν453 nm (MHz)
+
+104           0                           −1726.1 (98) [55]
+105         5/2+                          −1523.5 (61) [55]
+106           0                           −1204.1 (44) [55]          −902.4 (77) [56]
+107         5/2+                          −1016.5 (40) [55]          −783.9 (40) [56]
+108           0                            −752.2 (40) [55]          −561.1 (61) [56]             −2416.3 (94) [98]
+109         5/2+                           −591.7 (60) [55]          −449.9 (74) [56]             −2238.6 (19) [92]
+110           0                            −348.4 (34) [55]          −258.1 (56) [56]             −2014.9 (75) [84]
+111         7/2+                           −245.7 (65) [55]          −177.3 (42) [56]             −1910.6 (36) [77]
+112           0          −0.7480 (77)            0                          0                     −1652.1 (56) [71]     −1383.3 (22) [84]
+113         1/2+                           137.6 (124) [55]          106.0 (204) [56]             −1519.3 (63) [65]      −1274.0(53) [37]
+114           0          −0.6016 (77)      314.4 ( 48) [90]                                       −1335.6 (62) [58]     −1115.3 (19) [69]
+115         1/2+                           417.2 ( 22) [55]                                       −1250.4 (28) [52]     −1044.2 (12) [29]
+116           0          −0.4641 (77)      654.7 ( 47) [90]          491.2 (83) [56]              −1007.6 (79) [45]         −841.8 (14) [55]
+117         1/2+                           754.8 ( 43) [55]                                        −909.0 (30) [40]         −759.3 (17) [23]
+118           0          −0.3278 (77)      957.8 ( 30) [55]          754.2 (59) [56]               −695.0 (67) [33]         −585.6 (19) [40]
+119         1/2+                          1048.5 ( 33) [90]                                        −620.4 (25) [28]         −513.1 (16) [16]
+120           0          −0.2022 (80)     1225.3 ( 22) [55]                                        −448.6 (80) [22]         −360.5 (13) [27]
+121         3/2+                          1302.6 (332) [55]                                        −355.1 (37) [17]         −289.9 (40) [09]
+122           0          −0.0930 (77)     1459.8 ( 32) [55]          1126.4 (48) [56]              −206.3 (75) [10]         −167.3 (16) [13]
+123         11/2−                         1533.4 (153) [55]          1178.7 (52) [56]              −135.5 (31) [05]         −114.5 (23) [03]
+124           0             0.0 (0)       1678.3 ( 34) [55]          1276.5 (52) [56]                     0                       0
+125         11/2−                                                                                    61.0 (24) [05]          48.4 (12) [03]
+126           0                                                                                     189.4 (47) [12]         147.2 (13) [13]
+127         11/2−                                                                                   246.2 (32) [16]         190.5 (26) [09]
+128           0                                                                                     337.3 (49) [21]         274.5 (31) [12]
+129         3/2+                                                                                    350.2 (47) [26]         268.2 (41) [15]
+130           0                                                                                     491.2 (30) [31]         395.0 (18) [18]
+131         3/2+                                                                                    466.7 (31) [36]         353.0 (22) [20]
+132           0                                                                                     624.0 (32) [42]         497.7 (11) [50]
+133         7/2−                                                                                    868.5 (29) [46]         705.8 (16) [26]
+134           0                                                                                   1196.5 (74) [51]          981.0 (36) [62]
+
+
+
+tainty was then used to perform the King plot for the indi-              Fricke and Heilig [37]: The Barrett radii determined from
+vidual transitions. For the COLLAPS data, only the statisti-             muonic atom spectroscopy were divided by the isotope-
+                                                                                                                 ­ ®1/2
+cal uncertainty was taken into account, since the systematic             dependent V2e factors (V2e = R kα  e
+                                                                                                               / r c2 e ) obtained from
+uncertainty is dominated by the scaling uncertainty of the               elastic electron scattering­to ®obtain the mean-square charge
+voltage divider that transfers into a mass-shift like behavior           radii. From these, the δ r c2 µe of the stable even isotopes
+in the isotopic chain and is, thus, captured by the King-plot            were obtained. We note that two sets of Barrett radii are
+procedure.                                                               listed in [37], which have been treated identically and the
+                                                                         changes in the mean-square charge radii were finally aver-
+  The charge radii of the stable isotopes for the King plots
+                                                                         aged to arrive at a single set. These are listed in Table II and
+are obtained based on the data provided in the book of
+                                                                                                                                                9
+
+                                                                        of the King-plot results of the four transitions. The final un-
+TABLE III. King-fit parameters in the 5p 2 3P 2 → 5p6s 3P 2 (284 nm),   certainty has been chosen as the smallest uncertainty that
+the 5p 2 1S 0 → 5p7s 1P 1 (281 nm), the 5p 2 1S 0 → 5p6s 1P 1
+                                                                        was obtained from one specific transition, but no further
+(452.5 nm) and the 5p 2 3P 0 → 5p6s 3P 1 (286.3 nm) transitions. M
+                                                                        reduction was considered due to the strong correlations via
+is the physically relevant mass shift constant, and M α is the mass
+shift parameter for the corresponding value α, which has been op-       the respective field shift uncertainty. It was found that the
+timized to remove the correlation between the slope and the offset      size of this uncertainty covers approximately the observed
+term [10].                                                              range of variation of the results in the four transitions.
+     Transition     284 nm      281 nm     286 nm      453 nm             The mass shift and field shift factors obtained      ­ in  the
+                                                                                                                                   ®124,A
+    F (GHz/fm2 ) 2.51 (53)     2.68 (72)   2.42 (47)   2.74 (57)        King plots, which are required to obtain the δ r c2
+                                                                        values in the respective transitions, are summarized in
+     M (GHz u)     -228 (447) -838 (610) -492 (397) -456 (480)
+                                                                        Table III. The differential mean-square charge radii and
+     M α (GHz u) 1888 (17) 1428 (21) 1543 (15) 1850 (17)
+                                                                        their uncertainties for each transition individually can be
+      α ( fm2 u)      843         846        841         842            obtained using the values in Table II and Table III, accord-
+                                                                                ­ ®124,A
+                                                                        ing to δ r c2     = (δν124,A − K α µ)/F + α · µ with the mass
+                                                                        factor µ = (m A − m 124 ) / (m A × m 124 ). In the evaluation of
+                                                                                              ­ ®124,A
+                                                                        the uncertainty on δ r c2         , the optimized M α ensures
+used in the four King plots.                                            that no correlations between F and M α exist in the error
+                           ­ ®124,A
+  The final value for δ r c2         as listed in the main              propagation.
+manuscript in Table I is then obtained as the weighted mean
+
+
+
+
+ [1] C. B. Hinke, M. Böhmer, P. Boutachkov, T. Faestermann,                  K. Blaum, B. Cheal, R. F. Garcia Ruiz, G. Georgiev, W. Gins,
+     H. Geissel, J. Gerl, R. Gernhäuser, M. Górska, A. Gottardo,             H. Heylen, et al., Laser Spectroscopy of Neutron-Rich Tin Iso-
+     H. Grawe, et al., Superallowed Gamow–Teller decay of the                topes: A Discontinuity in Charge Radii across the N = 82 Shell
+     doubly magic nucleus 100 Sn, Nature 486, 341 (2012).                    Closure, Phys. Rev. Lett. 122, 192502 (2019).
+ [2] T. D. Morris, J. Simonis, S. R. Stroberg, C. Stumpf, G. Ha-        [11] L. V. Rodríguez, D. L. Balabanski, M. L. Bissell, K. Blaum,
+     gen, J. D. Holt, G. R. Jansen, T. Papenbrock, R. Roth, and              B. Cheal, G. De Gregorio, J. Ekman, R. F. Garcia Ruiz,
+     A. Schwenk, Structure of the lightest tin isotopes, Phys. Rev.          A. Gargano, G. Georgiev, et al., Doubly-magic character of
+     Lett. 120, 152503 (2018).                                               132 Sn studied via electromagnetic moments of 133 Sn, Phys.
+ [3] T. Togashi, Y. Tsunoda, T. Otsuka, N. Shimizu, and M. Honma,            Rev. C 102, 051301 (2020).
+     Novel shape evolution in Sn isotopes from magic numbers 50         [12] A. R. Vernon, R. F. Garcia Ruiz, T. Miyagi, C. L. Binnersley, J. Bil-
+     to 82, Phys. Rev. Lett. 121, 062501 (2018).                             lowes, M. L. Bissell, J. Bonnard, T. E. Cocolios, J. Dobaczewski,
+ [4] P. Gysbers, G. Hagen, J. D. Holt, G. R. Jansen, T. D. Morris,           G. J. Farooq-Smith, et al., Nuclear moments of indium iso-
+     P. Navrátil, T. Papenbrock, S. Quaglioni, A. Schwenk, S. R.             topes reveal abrupt change at magic number 82, Nature 607,
+     Stroberg, and K. A. Wendt, Discrepancy between experimen-               260 (2022).
+     tal and theoretical β-decay rates resolved from first princi-      [13] D. Seweryniak, M. P. Carpenter, S. Gros, A. A. Hecht, N. Hotel-
+     ples, Nat. Phys. 15, 428 (2019).                                        ing, R. V. F. Janssens, T. L. Khoo, T. Lauritsen, C. J. Lister,
+ [5] M. Mougeot, D. Atanasov, J. Karthein, R. N. Wolf, P. Ascher,            G. Lotay, et al., Single-Neutron States in 101 Sn, Phys. Rev. Lett.
+     K. Blaum, K. Chrysalidis, G. Hagen, J. D. Holt, W. J. Huang,            99, 022504 (2007).
+     et al., Mass measurements of 99−101 In challenge ab initio nu-     [14] I. G. Darby, R. K. Grzywacz, J. C. Batchelder, C. R. Bingham,
+     clear theory of the nuclide 100 Sn, Nat. Phys. 17, 1099 (2021).         L. Cartegni, C. J. Gross, M. Hjorth-Jensen, D. T. Joss, S. N. Lid-
+ [6] A. Tichai, P. Demol, and T. Duguet, Towards heavy-mass ab               dick, W. Nazarewicz, et al., Orbital Dependent Nucleonic Pair-
+     initio nuclear structure: Open-shell Ca, Ni and Sn isotopes             ing in the Lightest Known Isotopes of Tin, Phys. Rev. Lett. 105,
+     from Bogoliubov coupled-cluster theory, Phys. Lett. B 851,              162502 (2010).
+     138571 (2024).                                                     [15] A. Banu, J. Gerl, C. Fahlander, M. Górska, H. Grawe, T. R. Saito,
+ [7] P. Arthuis, K. Hebeler, and A. Schwenk, Neutron-rich nu-                H.-J. Wollersheim, E. Caurier, T. Engeland, A. Gniady, et al.,
+     clei and neutron skins from chiral low-resolution interactions          108 Sn studied with intermediate-energy Coulomb excitation,
+     (2024), arXiv:2401.06675 [nucl-th].                                     Phys. Rev. C 72, 061305 (2005).
+ [8] K. L. Jones, A. S. Adekola, D. W. Bardayan, J. C. Blackmon,        [16] J. Cederkäll, A. Ekström, C. Fahlander, A. M. Hurst, M. Hjorth-
+     K. Y. Chae, K. A. Chipps, J. A. Cizewski, L. Erikson, C. Harlin,        Jensen, F. Ames, A. Banu, P. A. Butler, T. Davinson, U. D.
+     R. Hatarik, et al., The magic nature of 132 Sn explored through         Pramanik, J. Eberth, S. Franchoo, G. Georgiev, M. Górska,
+     the single-particle states of 133 Sn, Nature 465, 454 (2010).           D. Habs, M. Huyse, O. Ivanov, J. Iwanicki, O. Kester, U. Köster,
+ [9] D. Rosiak, M. Seidlitz, P. Reiter, H. Naïdja, Y. Tsunoda,               B. A. Marsh, O. Niedermaier, T. Nilsson, P. Reiter, H. Scheit,
+     T. Togashi, F. Nowacki, T. Otsuka, G. Colò, K. Arnswald,                D. Schwalm, T. Sieber, G. Sletten, I. Stefanescu, J. Van de Walle,
+     et al. (MINIBALL and HIE-ISOLDE Collaborations), Enhanced               P. Van Duppen, N. Warr, D. Weisshaar, and F. Wenander, Sub-
+     quadrupole and octupole strength in doubly magic 132 Sn,                barrier coulomb excitation of 110 Sn and its implications for
+     Phys. Rev. Lett. 121, 252501 (2018).                                    the 100 Sn shell closure, Phys. Rev. Lett. 98, 172501 (2007).
+[10] C. Gorges, L. V. Rodríguez, D. L. Balabanski, M. L. Bissell,       [17] C. Vaman, C. Andreoiu, D. Bazin, A. Becerril, B. A. Brown,
+                                                                                                                                                 10
+
+     C. M. Campbell, A. Chester, J. M. Cook, D. C. Dinca, A. Gade,              121 (2003).
+     et al., Z = 50 Shell Gap near 100 Sn from Intermediate-Energy         [32] N. Schunck, ed., Energy Density Functional Methods for
+     Coulomb Excitations in Even-Mass 106−112 Sn Isotopes, Phys.                Atomic Nuclei, 2053-2563 (IOP Publishing, 2019).
+     Rev. Lett. 99, 162501 (2007).                                         [33] H. Hergert, S. Bogner, T. Morris, A. Schwenk, and
+[18] M. Reponen, R. P. de Groote, L. Al Ayoubi, O. Beliuskina, M. L.            K. Tsukiyama, The In-medium Similarity Renormaliza-
+     Bissell, P. Campbell, L. Cañete, B. Cheal, K. Chrysalidis, C. De-          tion Group: A novel ab initio method for nuclei, Phys. Rep.
+     lafosse, et al., Evidence of a sudden increase in the nuclear              621, 165 (2016), memorial Volume in Honor of Gerald E.
+     size of proton-rich silver-96, Nat. Comm. 12, 4596 (2021).                 Brown.
+[19] L. Nies, D. Atanasov, M. Athanasakis-Kaklamanakis, M. Au,             [34] S. R. Stroberg, H. Hergert, S. K. Bogner, and J. D. Holt, Nonem-
+     K. Blaum, J. Dobaczewski, B. S. Hu, J. D. Holt, J. Karthein, I. Ku-        pirical Interactions for the Nuclear Shell Model: An Update,
+                                                         m
+     likov, et al., Isomeric excitation energy for 99 In from mass              Annu. Rev. Nucl. Part. Sci. 69, 307 (2019).
+     spectrometry reveals constant trend next to doubly magic              [35] F. P. Gustafsson, C. M. Ricketts, M. L. Reitsma, R. F. Gar-
+     100 Sn, Phys. Rev. Lett. 131, 022502 (2023).                               cia Ruiz, S. W. Bai, J. C. Berengut, J. Billowes, C. L. Binnersley,
+[20] Z. Ge, M. Reponen, T. Eronen, B. Hu, M. Kortelainen,                       A. Borschevsky, T. E. Cocolios, et al., Tin resonance-ionization
+     A. Kankainen, I. Moore, D. Nesterenko, C. Yuan, O. Beliuskina,             schemes for atomic- and nuclear-structure studies, Phys. Rev.
+     et al., High-Precision Mass Measurements of Neutron Defi-                  A 102, 052812 (2020).
+     cient Silver Isotopes Probe the Robustness of the N=50 Shell          [36] D. T. Yordanov, L. V. Rodríguez, D. L. Balabanski, J. Bieroń,
+     Closure, Phys. Rev. Lett. 133, 132503 (2024).                              M. L. Bissell, K. Blaum, B. Cheal, J. Ekman, G. Gaigalas, R. F.
+[21] T. Bäck, C. Qi, B. Cederwall, R. Liotta, F. Ghazi Moradi, A. John-         Garcia Ruiz, et al., Structural trends in atomic nuclei from
+     son, R. Wyss, and R. Wadsworth, Transition probabilities near              laser spectroscopy of tin, Comm. Phys. 3, 107 (2020).
+     100 Sn and the stability of the Z , N = 50 shell closure, Phys.       [37] G. Fricke and K. Heilig, Nuclear Charge Radii · 50-Sn Tin:
+     Rev. C 87, 031306 (2013).                                                  Datasheet from Landolt-Börnstein - Group I Elementary Par-
+[22] G. Guastalla, D. D. DiJulio, M. Górska, J. Cederkäll,                      ticles, Nuclei and Atoms · Volume 20: “Nuclear Charge Radii”
+     P. Boutachkov, P. Golubev, S. Pietri, H. Grawe, F. Nowacki,                in Springer Materials (https://doi.org/10.1007/10856314 _52 )
+     K. Sieja, et al., Coulomb excitation of 104 Sn and the strength            (2004), copyright 2004 Springer-Verlag Berlin Heidelberg, Part
+     of the 100 Sn shell closure, Phys. Rev. Lett. 110, 172501 (2013).          of Springer Materials, accessed 2020-04-23.
+[23] P. Doornenbal, S. Takeuchi, N. Aoi, M. Matsushita,                    [38] D. R. Entem and R. Machleidt, Accurate charge-dependent
+     A. Obertelli, D. Steppenbeck, H. Wang, L. Audirac, H. Baba,                nucleon-nucleon potential at fourth order of chiral perturba-
+     P. Bednarczyk, et al., Intermediate-energy coulomb excitation              tion theory, Phys. Rev. C 68, 041001 (2003).
+     of 104 Sn: Moderate E2 strength decrease approaching 100 Sn,          [39] K. Hebeler, S. K. Bogner, R. J. Furnstahl, A. Nogga, and
+     Phys. Rev. C 90, 061302 (2014).                                            A. Schwenk, Improved nuclear matter calculations from chi-
+[24] J. Karthein, C. M. Ricketts, R. F. Garcia Ruiz, J. Billowes, C. L.         ral low-momentum interactions, Phys. Rev. C 83, 031301
+     Binnersley, T. E. Cocolios, J. Dobaczewski, G. J. Farooq-Smith,            (2011).
+     K. T. Flanagan, G. Georgiev, et al., Electromagnetic properties       [40] W. G. Jiang, A. Ekström, C. Forssén, G. Hagen, G. R. Jansen,
+     of indium isotopes illuminate the doubly magic character of                and T. Papenbrock, Accurate bulk properties of nuclei from
+     100 Sn, Nat. Phys. 20, 1719 (2024).                                        A = 2 to ∞ from potentials with ∆ isobars, Phys. Rev. C 102,
+[25] X. Yang, S. Wang, S. Wilkins, and R. G. Ruiz, Laser spec-                  054301 (2020).
+     troscopy for the study of exotic nuclei, Prog. Part. Nucl. Phys.      [41] S. R. Stroberg, J. D. Holt, A. Schwenk, and J. Simonis, Ab initio
+     129, 104005 (2023).                                                        limits of atomic nuclei, Phys. Rev. Lett. 126, 022501 (2021).
+[26] Á. Koszorús, J. Billowes, C. Binnersley, M. Bissell, T. Cocol-        [42] R. P. de Groote, J. Billowes, C. L. Binnersley, M. L. Bissell, T. E.
+     ios, B. Cooper, R. de Groote, G. Farooq-Smith, V. Fedosseev,               Cocolios, T. Day Goodacre, G. J. Farooq-Smith, D. V. Fedorov,
+     K. Flanagan, et al., Resonance ionization schemes for high                 K. T. Flanagan, S. Franchoo, et al., Measurement and micro-
+     resolution and high efficiency studies of exotic nuclei at the             scopic description of odd–even staggering of charge radii of
+     CRIS experiment, Nucl. Instrum. Meth. Phys. Res. B 463, 398                exotic copper isotopes, Nat. Phys. 16, 620 (2020).
+     (2020).                                                               [43] J. Simonis, S. R. Stroberg, K. Hebeler, J. D. Holt, and
+[27] F. L. Blanc, L. Cabaret, E. Cottereau, J. E. Crawford, S. Essabaa,         A. Schwenk, Saturation with chiral interactions and conse-
+     J. Genevey, R. Horn, G. Huber, J. Lassen, J. K. P. Lee, et al.,            quences for finite nuclei, Phys. Rev. C 96, 014303 (2017).
+     Charge-radius change and nuclear moments in the heavy tin             [44] P.-G. Reinhard, B. Schuetrumpf, and J. Maruhn, The axial
+     isotopes from laser spectroscopy: Charge radius of 132 Sn,                 Hartree–Fock + BCS code SkyAx, Comp. Phys. Comm. 258,
+     Phys. Rev. C 72, 034305 (2005).                                            107603 (2021).
+[28] J. Eberz, U. Dinger, G. Huber, H. Lochmann, R. Menges,                [45] K. J. Pototzky, J. Erler, P.-G. Reinhard, and V. O. Nesterenko,
+     G. Ulm, R. Kirchner, O. Klepper, T. U. Kühl, and D. Marx, Nu-              Properties of odd nuclei and the impact of time-odd mean
+     clear spins, moments and charge radii of 108−111 Sn, Zeitschr.             fields: A systematic Skyrme-Hartree-Fock analysis, Eur. Phys.
+     Phys. A 326, 121 (1987).                                                   J. A 46, 299 (2010).
+[29] M. Anselment, K. Bekk, A. Hanser, H. Hoeffgen, G. Meisel,             [46] P. Klüpfel, P.-G. Reinhard, T. J. Bürvenich, and J. A. Maruhn,
+     S. Göring, H. Rebel, and G. Schatz, Charge radii and mo-                   Variations on a theme by Skyrme: A systematic study of
+     ments of tin nuclei by laser spectroscopy, Phys. Rev. C 34, 1052           adjustments of model parameters, Phys. Rev. C 79, 034310
+     (1986).                                                                    (2009).
+[30] We note that Fig. 7 of Ref. [? ] contains a data point for the        [47] A. J. Miller, K. Minamisono, A. Klose, D. Garand, C. Kujawa,
+     charge radius of 133 Sn. This has been a tentative estimate, not           J. D. Lantis, Y. Liu, B. Maaß, P. F. Mantica, W. Nazarewicz, et al.,
+     based on actual measurement, and was unfortunately not re-                 Proton superfluidity and charge radii in proton-rich calcium
+     moved from the final version of the paper.                                 isotopes, Nat. Phys. 15, 432 (2019).
+[31] M. Bender, P.-H. Heenen, and P.-G. Reinhard, Self-consistent          [48] P.-G. Reinhard and W. Nazarewicz, Nuclear charge densities in
+     mean-field models for nuclear structure, Rev. Mod. Phys. 75,               spherical and deformed nuclei: Toward precise calculations
+                                                                                                                                               11
+
+     of charge radii, Phys. Rev. C 103, 054310 (2021).                    [65] B. Pritychenko, M. Birch, B. Singh, and M. Horoi, Tables of E2
+[49] J. Dobaczewski, W. Nazarewicz, and P.-G. Reinhard, Error es-              transition probabilities from the first 2+ states in even–even
+     timates of theoretical models: a guide, J. Phys. G 41, 074001             nuclei, At. Data Nucl. Data Tab. 107, 1 (2016).
+     (2014).                                                              [66] S. R. Stroberg, A. Calci, H. Hergert, J. D. Holt, S. K. Bogner,
+[50] P. Klüpfel, J. Erler, P.-G. Reinhard, and J. A. Maruhn, System-           R. Roth, and A. Schwenk, Nucleus-Dependent Valence-Space
+     atics of collective correlation energies from self-consistent             Approach to Nuclear Structure, Phys. Rev. Lett. 118, 032502
+     mean-field calculations, Eur. Phys. J. A 37, 343 (2008).                  (2017).
+[51] J. Simonis, S. R. Stroberg, K. Hebeler, J. D. Holt, and              [67] B. H. Sun, C. Y. Liu, and H. X. Wang, Correlating double-
+     A. Schwenk, Saturation with chiral interactions and conse-                difference of charge radii with quadrupole deformation and
+     quences for finite nuclei, Phys. Rev. C 96, 014303 (2017).                B(E2) in atomic nuclei, Phys. Rev. C 95, 014307 (2017).
+[52] P.-G. Reinhard and W. Nazarewicz, Nuclear charge and neu-            [68] M. A. Caprio, P. J. Fasano, and P. Maris, Robust ab initio pre-
+     tron radii and nuclear matter: Trend analysis in Skyrme                   diction of nuclear electric quadrupole observables by scaling
+     density-functional-theory approach, Phys. Rev. C 93, 051303               to the charge radius, Phys. Rev. C 105, L061302 (2022).
+     (2016).                                                              [69] T. Otsuka, N. Shimizu, and Y. Tsunoda, Moments and radii of
+[53] P.-G. Reinhard and W. Nazarewicz, Toward a global descrip-                exotic Na and Mg isotopes, Phys. Rev. C 105, 014319 (2022).
+     tion of nuclear charge radii: Exploring the Fayans energy den-       [70] B. A. Brown and K. Minamisono, β2 -Corrections to spherical
+     sity functional, Phys. Rev. C 95, 064328 (2017).                          energy-density functional calculations for root-mean-square
+[54] P.-G. Reinhard, J. O’Neal, S. M. Wild, and W. Nazarewicz, Ex-             charge radii, Phys. Rev. C 106, L011304 (2022).
+     tended Fayans energy density functional: optimization and            [71] J. Henderson, G. Hackman, P. Ruotsalainen, S. Stroberg,
+     analysis, J. Phys. G, 51, 105101 (2024).                                  K. Launey, J. Holt, F. Ali, N. Bernier, M. Bentley, M. Bowry,
+[55] T. Miyagi, S. R. Stroberg, J. D. Holt, and N. Shimizu, Ab initio          et al., Testing microscopically derived descriptions of nuclear
+     multishell valence-space Hamiltonians and the island of in-               collectivity: Coulomb excitation of 22 Mg, Phys. Lett. B 782,
+     version, Phys. Rev. C 102, 034320 (2020).                                 468 (2018).
+[56] C. Qi and Z. X. Xu, Monopole-optimized effective interaction         [72] S. R. Stroberg, J. Henderson, G. Hackman, P. Ruotsalainen,
+     for tin isotopes, Phys. Rev. C 86, 044323 (2012).                         G. Hagen, and J. D. Holt, Systematics of E2 strength in the sd
+[57] D. C. Radford, C. Baktash, J. R. Beene, B. Fuentes, A. Galindo-           shell with the valence-space in-medium similarity renormal-
+     Uribarri, G. J., C. J. Gross, M. L. Halbert, Y. Larochelle, T. A.         ization group, Phys. Rev. C 105, 034333 (2022).
+     Lewis, et al., Nuclear structure studies with heavy neutron-         [73] N. M. Parzuchowski, S. R. Stroberg, P. Navrátil, H. Hergert, and
+     rich RIBS at the HRIBF, Nucl. Phys. A 746, 83 (2004), Proceed-            S. K. Bogner, Ab initio electromagnetic observables with the
+     ings of the Sixth International Conference on Radioactive Nu-             in-medium similarity renormalization group, Phys. Rev. C 96,
+     clear Beams (RNB6).                                                       034324 (2017).
+[58] A. Ekström, J. Cederkäll, C. Fahlander, M. Hjorth-Jensen,            [74] S. Lechner, T. Miyagi, Z. Xu, M. Bissell, K. Blaum, B. Cheal,
+     F. Ames, P. A. Butler, T. Davinson, J. Eberth, F. Fincke, A. Gör-         C. Devlin, R. Garcia Ruiz, J. Ginges, H. Heylen, et al., Elec-
+     gen, et al., 0+       +                         106 Sn and 108 Sn,        tromagnetic moments of the antimony isotopes 112−133 Sn,
+                   gs → 21 Transition Strengths in
+     Phys. Rev. Lett. 101, 012502 (2008).                                      Physics Letters B 847, 138278 (2023).
+[59] J. M. Allmond, D. C. Radford, C. Baktash, J. C. Batchelder,          [75] C. R. Harris, K. J. Millman, S. J. van der Walt, R. Gommers,
+     A. Galindo-Uribarri, C. J. Gross, P. A. Hausladen, K. Lagergren,          P. Virtanen, D. Cournapeau, E. Wieser, J. Taylor, S. Berg, N. J.
+     Y. Larochelle, E. Padilla-Rodal, and C.-H. Yu, Coulomb excita-            Smith, et al., Array programming with NumPy, Nature 585,
+     tion of 124,126,128 Sn, Phys. Rev. C 84, 061303 (2011).                   357 (2020).
+[60] R. L. Varner, J. R. Beene, C. Baktash, A. Galindo-Uribarri, C. J.    [76] P. Virtanen, R. Gommers, T. E. Oliphant, M. Haber-
+     Gross, J. Gomez del Campo, M. L. Halbert, P. A. Hausladen,                land, T. Reddy, D. Cournapeau, E. Burovski, P. Peterson,
+     Y. Larochelle, J. F. Liang, et al., Coulomb excitation measure-           W. Weckesser, J. Bright, et al., SciPy 1.0: fundamental algo-
+     ments of transition strengths in the isotopes 132,134 Sn, Eur.            rithms for scientific computing in Python, Nat. methods 17,
+     Phys. J. A 25, 391 (2005).                                                261 (2020).
+[61] P. H. Stelson, F. K. McGowan, R. L. Robinson, and W. T. Milner,      [77] The pandas development team, pandas-dev/pandas: Pandas
+     Static Quadrupole Moment of the First 2+ States of the Even               (2023).
+     Tin Nuclei, Phys. Rev. C 2, 2015 (1970).                             [78] Wes McKinney, Data Structures for Statistical Computing in
+[62] M. Siciliano, J. Valiente-Dobón, A. Goasduff, F. Nowacki,                 Python, in Proceedings of the 9th Python in Science Confer-
+     A. Zuker, D. Bazzacco, A. Lopez-Martens, E. Clément, G. Ben-              ence, edited by Stéfan van der Walt and Jarrod Millman (2010)
+     zoni, T. Braunroth, et al., Pairing-quadrupole interplay in the           pp. 56 – 61.
+     neutron-deficient tin nuclei: First lifetime measurements of         [79] H. Dembinski et al., scikit-hep/iminuit (2023).
+     low-lying states in 106,108 Sn, Physics Letters B 806, 135474        [80] F. James and M. Roos, Minuit: A System for Function Mini-
+     (2020).                                                                   mization and Analysis of the Parameter Errors and Correla-
+[63] J. Beene, R. Varner, C. Baktash, A. Galindo-Uribarri, C. Gross,           tions, Comput. Phys. Commun. 10, 343 (1975).
+     J. Gomez del Campo, M. Halbert, P. Hausladen, Y. Larochelle,         [81] P. Müller and W. Nörtershäuser, The qspec python package:
+     J. Liang, et al., Coulomb excitation studies of 132,134 Sn, Nucl.         A physics toolbox for laser spectroscopy, Computer Physics
+     Phys. A 746, 471 (2004), Proceedings of the Sixth International           Communications 311, 109550 (2025).
+     Conference on Radioactive Nuclear Beams (RNB6).                      [82] J. D. Hunter, Matplotlib: A 2D Graphics Environment, Com-
+[64] D. Radford, C. Baktash, C. Barton, J. Batchelder, J. Beene,               puting in Science & Engineering 9, 90 (2007).
+     C. Bingham, M. Caprio, M. Danchev, B. Fuentes, A. Galindo-           [83] T. Miyagi, S. R. Stroberg, P. Navrátil, K. Hebeler, and J. D. Holt,
+     Uribarri, et al., Coulomb excitation and transfer reactions               Converged ab initio calculations of heavy nuclei, Phys. Rev. C
+     with rare neutron-rich isotopes, Nucl. Phys. A 752, 264 (2005),           105, 014302 (2022).
+     Proceedings of the 22nd International Nuclear Physics Con-           [84] S. R. Stroberg, A. Calci, H. Hergert, J. D. Holt, S. K. Bogner,
+     ference (Part 2).                                                         R. Roth, and A. Schwenk, Nucleus-Dependent Valence-Space
+                                                                                                                                       12
+
+     Approach to Nuclear Structure, Phys. Rev. Lett. 118, 032502      [89] N. Shimizu, Y. Tsunoda, Y. Utsuno, and T. Otsuka, Varia-
+     (2017).                                                               tional approach with the superposition of the symmetry-
+[85] T. D. Morris, N. M. Parzuchowski, and S. K. Bogner, Magnus            restored quasiparticle vacua for nuclear shell-model calcula-
+     expansion and in-medium similarity renormalization group,             tions, Phys. Rev. C 103, 014312 (2021).
+     Phys. Rev. C 92, 034331 (2015).                                  [90] V. Fedosseev, K. Chrysalidis, T. D. Goodacre, B. Marsh,
+[86] G. Hagen, A. Ekström, C. Forssén, G. R. Jansen, W. Nazarewicz,        S. Rothe, C. Seiffert, and K. Wendt, Ion beam production
+     T. Papenbrock, K. A. Wendt, S. Bacca, N. Barnea, B. Carlsson,         and study of radioactive isotopes with the laser ion source at
+     et al., Neutron and weak-charge distributions of the 48 Ca nu-        ISOLDE*, J. Phys. G 44, 084006 (2017).
+     cleus, Nat. Phys. 12, 186 (2016).                                [91] E. Mané, J. Billowes, K. Blaum, P. Campbell, B. Cheal, P. Dela-
+[87] S.     R.    Stroberg,    Imsrg++,    https://github.com/             haye, K. T. Flanagan, D. H. Forest, H. Franberg, C. Geppert,
+     ragnarstroberg/imsrg (2021).                                          et al., An ion cooler-buncher for high-sensitivity collinear
+[88] N. Shimizu, T. Mizusaki, Y. Utsuno, and Y. Tsunoda, Thick-            laser spectroscopy at ISOLDE, Eur. Phys. J. A 42, 503 (2009).
+     restart block Lanczos method for large-scale shell-model cal-    [92] F. O. A. Parnefjord Gustafsson, The evolution of nuclear mo-
+     culations, Comp. Phys. Comm. 244, 372 (2019).                         ments and charge radii approaching 100 Sn, PhD Thesis, KU
+                                                                           Leuven (2021).
+

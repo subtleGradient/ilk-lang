@@ -1,0 +1,571 @@
+<!DOCTYPE html
+	PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+	 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+<title>NIST Atomic Ionization Energies Output</title>
+<link href="https://physics.nist.gov/cgi-bin/ASD" rel="start" title="ASD 4.0" />
+<link href="https://physics.nist.gov/cgi-bin/ASD" rel="start" title="ASD 3.0" />
+<link href="https://physics.nist.gov/cgi-bin/ASD" rel="ASD" title="ASD 4.0" />
+<link href="https://physics.nist.gov/cgi-bin/ASD" rel="ASD" title="ASD 3.0" />
+<link href="https://physics.nist.gov/cgi-bin/ASD" rel="ASD" title="ASD 2.0" />
+<link href="https://physics.nist.gov/cgi-bin/ASD" rel="Author" title="Yuri Ralchenko, Alexander Kramida" />
+<link href="https://physics.nist.gov/cgi-bin/ASD" rel="Version" title="Version History" />
+<link href="https://www.nist.gov/" rel="bookmark" title="NIST Main Page" />
+<link href="https://physics.nist.gov/" rel="bookmark" title="NIST Physical Measurement Lab" />
+<link href="https://pml.nist.gov/data " rel="bookmark" title="Physical Reference Data" />
+<meta content="text/javascript" http-equiv="Content-Script-Type" />
+<link rel="stylesheet" type="text/css" href="https://physics.nist.gov/PhysRefData/ASD/Scripts/1.css" />
+<!-- Google Analtyics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SLN1VEEJ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9SLN1VEEJ2');
+</script>
+<!-- End of Google Analytics 4 -->
+<SCRIPT async id="_fed_an_ua_tag" src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=DOC&amp;subagency=NIST&amp;pua=UA-37115410-46&amp;yt=true&amp;exts=ppsx,pps,f90,sch,rtf,wrl,txz,m1v,xlsm,msi,xsd,f,tif,eps,mpg,xml,pl,xlt,c" type="text/javascript"></script>
+<script src="/js/clickjack.js" type="text/javascript"></script>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+</head>
+<body bgcolor="white">
+<script type="text/javascript" src="https://physics.nist.gov/PhysRefData/ASD/Scripts/balloon.js"></script>
+<script type="text/javascript" src="https://physics.nist.gov/PhysRefData/ASD/Scripts/setup.js"></script>
+<script type="text/javascript" src="https://physics.nist.gov/PhysRefData/ASD/Scripts/go.js"></script>
+<span>
+<a href="#start"><img src="/Images/dot_t.gif" width="1" height="1" style="border:0;margin-top:0;margin-bottom:0" alt="[skip navigation]" /></a>
+</span>
+<table style="width:100%; border:0; margin-top:0">
+<tr><td style="text-align:left"><a href="https://physics.nist.gov/PhysRefData/ASD/index.html"><img
+src="https://physics.nist.gov/PhysRefData/ASD/Images/ASD-sm.gif" style="border:0" width="100" height="47"
+alt="[ASD Home]" title="ASD Home"></a><a href="https://physics.nist.gov/PhysRefData/ASD/lines_form.html"><img
+src="https://physics.nist.gov/PhysRefData/ASD/Images/Lines.gif" style="border:0" width="70" height="47"
+alt="[Lines Query]" title="Lines Query"></a><a href="https://physics.nist.gov/PhysRefData/ASD/levels_form.html"><img
+src="https://physics.nist.gov/PhysRefData/ASD/Images/Levels.gif" style="border:0" width="79" height="47"
+alt="[Levels Query]" title="Levels Query"></a><a href="https://www.nist.gov/pml/atomic-spectra-database-contents"><img
+src="https://physics.nist.gov/PhysRefData/ASD/Images/List.gif" style="border:0" width="77" height="47"
+alt="[List of Spectra]" title="List of Spectra"></a><a href="https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html"><img
+src="https://physics.nist.gov/PhysRefData/ASD/Images/GS-IE.gif" style="border:0" width="124" height="47"
+alt="[Ground States and Ionization Energies]" title="Ground States and Ionization Energies"></a><a
+href="https://physics.nist.gov/PhysRefData/ASBib1/index.html"><img src="https://physics.nist.gov/PhysRefData/ASD/Images/Bib.gif" style="border:0"
+width="98" height="47" alt="[Bibliography]" title="Bibliography"></a><a
+href="https://physics.nist.gov/PhysRefData/ASD/Html/help.html"><img src="https://physics.nist.gov/PhysRefData/ASD/Images/Help.gif" style="border:0"
+width="55" height="47" alt="[Help]" title="Help"/></a></td>
+<td style="text-align:right"><img src="https://physics.nist.gov/PhysRefData/ASD/Images/nist-pl-black.gif" style="border:0" width="136" height="68"
+usemap="#NIST-PL" alt="NIST Physical Measurement Laboratory"/></td>
+</tr></table>
+
+<map name="NIST-PL" id="NIST-PL">
+  <area shape="rect" coords="1,1,135,48" href="https://www.nist.gov" alt="National Institute of Standards and Technology" title="National Institute of Standards and Technology"/>
+  <area shape="rect" coords="1,50,135,67" href="https://www.nist.gov/pml" alt="NIST Physical Measurement Laboratory" title="NIST Physical Measurement Laboratory"/>
+</map>
+<a id="start"><!-- filler --></a>
+<script type="text/javascript">
+<!-- //
+var newwindow
+//var n
+function popdef(n){
+newwindow = window.open(n,"data1","toolbar=no,location=no,alwaysRaised=yes,directories=no,status=no,menubar=yes,scrollbars=yes,resizable=yes,copyhistory=no,width=600,height=450");
+if (window.focus) {newwindow.focus()}
+return true;
+}
+function popbib(n){
+newwindow = window.open(n,"data2","toolbar=no,location=no,alwaysRaised=yes,directories=no,status=no,menubar=yes,scrollbars=yes,resizable=yes,copyhistory=no,width=950,height=800");
+if (window.focus) {newwindow.focus()}
+return true;
+}
+function popded(n){
+//newwindow = window.open(n,"data3","toolbar=no,location=no,alwaysRaised=yes,directories=no,status=no,menubar=yes,scrollbars=yes,resizable=yes,copyhistory=no,width=640,height=250");
+newwindow = window.open(n,"data3","toolbar=no,location=no,alwaysRaised=yes,directories=no,status=no,menubar=yes,scrollbars=yes,resizable=yes,copyhistory=no,width=800,height=320");if (window.focus) {newwindow.focus()}
+return true;
+}
+function popdiag(n){
+newwindow = window.open(n,"data3","toolbar=no,location=no,alwaysRaised=yes,directories=no,status=no,menubar=yes,scrollbars=yes,resizable=yes,copyhistory=no,width=800,height=1000");if (window.focus) {newwindow.focus()}
+return true;
+}
+// -->
+</script>
+
+<table style="width:100%">
+  <tr>
+    <td style="color:#223388; font-size:150%; vertical-align:middle"><span style="color:black; font-weight:600">NIST Atomic Spectra Database <br />Ionization Energies Data</span><p>
+      Fe (all spectra)<br />26 Data Rows Found<span style="font-size=300%">&nbsp;</span></p>
+    </td>
+    <td style="text-align:right; vertical-align:middle">
+<div class='ref'>
+<b>Example of how to reference these results:</b><br />
+
+Kramida,&nbsp;A., Ralchenko,&nbsp;Yu., Reader,&nbsp;J., and NIST ASD Team (2024).
+  <i>NIST Atomic Spectra Database</i> (ver.&nbsp;5.12),
+  [Online]. Available: <span style="color:#0000cc;">https://physics.nist.gov/asd</span>
+  [2026, December 6].
+  National Institute of Standards and Technology, Gaithersburg, MD.
+    DOI: <span style="color:#0000cc;">https://doi.org/10.18434/T4W30F</span>
+<br />
+<div style="text-align: right; font-size: x-small">
+<a href="javascript:void(0)" onclick="popdef('/cgi-bin/ASD/bibtex.pl?y=2026&amp;m=December&amp;d=6');return true" target="_top">BibTex Citation</a> (new window)
+</div>
+</div>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">&nbsp;</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="color:#655665; font-family: helvetica,arial; font-size:80%"><b></b></td>
+  </tr>
+</table>
+<br />
+<table bgcolor="#FFFEEE" border="1" frame="box" rules="groups" cellspacing="0" cellpadding="1">
+<colgroup />
+<colgroup />
+<colgroup />
+<colgroup />
+<colgroup />
+<colgroup />
+<colgroup />
+<colgroup />
+<colgroup />
+<colgroup />
+<colgroup />
+<colgroup />
+<tbody>
+<tr style="vertical-align:top; background-color:#177A9C; text-align:center">
+<th scope="col">&nbsp;At. Num.&nbsp;</th>
+<th scope="col">&nbsp;Sp. &nbsp;Name.&nbsp;</th>
+<th scope="col">&nbsp;Ion &nbsp;Charge&nbsp;</th>
+<th scope="col">&nbsp;El. &nbsp;name&nbsp;</th>
+<th scope="col">&nbsp;Isoel. &nbsp;Seq.&nbsp;</th>
+<th scope="col">&nbsp;Ground &nbsp;Shells&nbsp;<span style="background-color:#bbeeee;"><sup>a</sup></span>&nbsp;</th>
+<th scope="col">&nbsp;Ground &nbsp;Config.&nbsp;</th>
+<th scope="col">&nbsp;Ground &nbsp;Level&nbsp;</th>
+<th scope="col">&nbsp;Ionized &nbsp;Level&nbsp;</th>
+<th scope="col">&nbsp;Ionization &nbsp;Energy&nbsp;<br />&nbsp;(eV)&nbsp;</th>
+<th scope="col"">Uncertainty<br />&nbsp;(eV)&nbsp;</th>
+<th scope="col">&nbsp;References&nbsp;</th>
+</tr>
+</tbody>
+<tbody>
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;I&nbsp;</td>
+ <td style="text-align:right">0&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">Fe&nbsp;</td>
+ <td class="lft">[Ar]3<i>d</i><sup>6</sup>4<i>s</i><sup>2</sup>&nbsp;</td>
+ <td class="lft">3<i>d</i><sup>6</sup>4<i>s</i><sup>2</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>5</sup>D<sub>4</sub>&nbsp;</td>
+ <td class="lft">3<i>d</i><sup>6</sup>4<i>s</i>&nbsp;<sup>6</sup>D<sub>9/2</sub>&nbsp;</td>
+ <td class="fix">&nbsp;            7.9024681&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.0000012&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe I'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=7743&amp;comment_code=c109&amp;element=Fe&amp;spectr_charge=1&amp;ref=7743&amp;type=I');return false">L7743c109</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;II&nbsp;</td>
+ <td style="text-align:right">+1&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">Mn&nbsp;</td>
+ <td class="lft">[Ar]3<i>d</i><sup>6</sup>4<i>s</i>&nbsp;</td>
+ <td class="lft">3<i>d</i><sup>6</sup>(<sup>5</sup>D)4<i>s</i>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>6</sup>D<sub><sup>9</sup>/<sub>2</sub></sub>&nbsp;</td>
+ <td class="lft">3<i>d</i><sup>6</sup>&nbsp;<sup>5</sup>D<sub>4</sub>&nbsp;</td>
+ <td class="fix">&nbsp;           16.19921&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.00005&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe II'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=18349&amp;comment_code=&amp;element=Fe&amp;spectr_charge=2&amp;ref=18349&amp;type=I');return false">L18349</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;III&nbsp;</td>
+ <td style="text-align:right">+2&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">Cr&nbsp;</td>
+ <td class="lft">[Ar]3<i>d</i><sup>6</sup>&nbsp;</td>
+ <td class="lft">3<i>d</i><sup>6</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>5</sup>D<sub>4</sub>&nbsp;</td>
+ <td class="lft">3<i>d</i><sup>5</sup>&nbsp;<sup>6</sup>S<sub>5/2</sub>&nbsp;</td>
+ <td class="fix">&nbsp;           30.651&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.012&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe III'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=7185&amp;comment_code=&amp;element=Fe&amp;spectr_charge=3&amp;ref=7185&amp;type=I');return false">L7185</a>,<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe III'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=1171&amp;comment_code=&amp;element=Fe&amp;spectr_charge=3&amp;ref=1171&amp;type=I');return false">L1171</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;IV&nbsp;</td>
+ <td style="text-align:right">+3&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">V&nbsp;</td>
+ <td class="lft">[Ar]3<i>d</i><sup>5</sup>&nbsp;</td>
+ <td class="lft">3<i>d</i><sup>5</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>6</sup>S<sub><sup>5</sup>/<sub>2</sub></sub>&nbsp;</td>
+ <td class="lft">3<i>d</i><sup>4</sup>&nbsp;<sup>5</sup>D<sub>0</sub>&nbsp;</td>
+ <td class="fix">&nbsp;           54.91&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.04&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe IV'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=17209&amp;comment_code=&amp;element=Fe&amp;spectr_charge=4&amp;ref=17209&amp;type=I');return false">L17209</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;V&nbsp;</td>
+ <td style="text-align:right">+4&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">Ti&nbsp;</td>
+ <td class="lft">[Ar]3<i>d</i><sup>4</sup>&nbsp;</td>
+ <td class="lft">3<i>d</i><sup>4</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>5</sup>D<sub>0</sub>&nbsp;</td>
+ <td class="lft">3<i>d</i><sup>3</sup>&nbsp;<sup>4</sup>F<sub>3/2</sub>&nbsp;</td>
+ <td class="fix">&nbsp;          <a class='bal' href="javascript:void(toggleBalloon('['))" onmouseover="showBalloon('[',event);self.status='Help';return true" onmouseout="hideBalloon('[',event);self.status='';return true">[</a>75.00<a class='bal' href="javascript:void(toggleBalloon(']'))" onmouseover="showBalloon(']',event);self.status='Help';return true" onmouseout="hideBalloon(']',event);self.status='';return true">]</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.15&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe V'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=7185&amp;comment_code=&amp;element=Fe&amp;spectr_charge=5&amp;ref=7185&amp;type=I');return false">L7185</a>,<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe V'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=241&amp;comment_code=&amp;element=Fe&amp;spectr_charge=5&amp;ref=241&amp;type=I');return false">L241</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;VI&nbsp;</td>
+ <td style="text-align:right">+5&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">Sc&nbsp;</td>
+ <td class="lft">[Ar]3<i>d</i><sup>3</sup>&nbsp;</td>
+ <td class="lft">3<i>d</i><sup>3</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>4</sup>F<sub><sup>3</sup>/<sub>2</sub></sub>&nbsp;</td>
+ <td class="lft">3<i>d</i><sup>2</sup>&nbsp;<sup>3</sup>F<sub>2</sub>&nbsp;</td>
+ <td class="fix">&nbsp;           98.985&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.015&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe VI'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=17209&amp;comment_code=&amp;element=Fe&amp;spectr_charge=6&amp;ref=17209&amp;type=I');return false">L17209</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;VII&nbsp;</td>
+ <td style="text-align:right">+6&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">Ca&nbsp;</td>
+ <td class="lft">[Ar]3<i>d</i><sup>2</sup>&nbsp;</td>
+ <td class="lft">3<i>p</i><sup>6</sup>3<i>d</i><sup>2</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>3</sup>F<sub>2</sub>&nbsp;</td>
+ <td class="lft">3<i>p</i><sup>6</sup>3<i>d</i>&nbsp;<sup>2</sup>D<sub>3/2</sub>&nbsp;</td>
+ <td class="fix">&nbsp;          124.9671&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.0025&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe VII'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=22066&amp;comment_code=&amp;element=Fe&amp;spectr_charge=7&amp;ref=22066&amp;type=I');return false">L22066</a>,<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe VII'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=5267&amp;comment_code=&amp;element=Fe&amp;spectr_charge=7&amp;ref=5267&amp;type=I');return false">L5267</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;VIII&nbsp;</td>
+ <td style="text-align:right">+7&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">K&nbsp;</td>
+ <td class="lft">[Ar]3<i>d</i>&nbsp;</td>
+ <td class="lft">3<i>p</i><sup>6</sup>3<i>d</i>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>2</sup>D<sub><sup>3</sup>/<sub>2</sub></sub>&nbsp;</td>
+ <td class="lft">3<i>p</i><sup>6</sup>&nbsp;<sup>1</sup>S<sub>0</sub>&nbsp;</td>
+ <td class="fix">&nbsp;          151.060&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.012&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe VIII'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=7185&amp;comment_code=&amp;element=Fe&amp;spectr_charge=8&amp;ref=7185&amp;type=I');return false">L7185</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;IX&nbsp;</td>
+ <td style="text-align:right">+8&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">Ar&nbsp;</td>
+ <td class="lft">[Ne]3<i>s</i><sup>2</sup>3<i>p</i><sup>6</sup>&nbsp;</td>
+ <td class="lft">3<i>s</i><sup>2</sup>3<i>p</i><sup>6</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>1</sup>S<sub>0</sub>&nbsp;</td>
+ <td class="lft">3<i>p</i><sup>5</sup>&nbsp;<sup>2</sup>P&deg;<sub>3/2</sub>&nbsp;</td>
+ <td class="fix">&nbsp;         <a class='bal' href="javascript:void(toggleBalloon('['))" onmouseover="showBalloon('[',event);self.status='Help';return true" onmouseout="hideBalloon('[',event);self.status='';return true">[</a>233.6<a class='bal' href="javascript:void(toggleBalloon(']'))" onmouseover="showBalloon(']',event);self.status='Help';return true" onmouseout="hideBalloon(']',event);self.status='';return true">]</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe IX'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=7185&amp;comment_code=&amp;element=Fe&amp;spectr_charge=9&amp;ref=7185&amp;type=I');return false">L7185</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;X&nbsp;</td>
+ <td style="text-align:right">+9&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">Cl&nbsp;</td>
+ <td class="lft">[Ne]3<i>s</i><sup>2</sup>3<i>p</i><sup>5</sup>&nbsp;</td>
+ <td class="lft">3<i>s</i><sup>2</sup>3<i>p</i><sup>5</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>2</sup>P&deg;<sub><sup>3</sup>/<sub>2</sub></sub>&nbsp;</td>
+ <td class="lft">3<i>p</i><sup>4</sup>&nbsp;<sup>3</sup>P<sub>2</sub>&nbsp;</td>
+ <td class="fix">&nbsp;         <a class='bal' href="javascript:void(toggleBalloon('['))" onmouseover="showBalloon('[',event);self.status='Help';return true" onmouseout="hideBalloon('[',event);self.status='';return true">[</a>262.10<a class='bal' href="javascript:void(toggleBalloon(']'))" onmouseover="showBalloon(']',event);self.status='Help';return true" onmouseout="hideBalloon(']',event);self.status='';return true">]</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe X'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=7185&amp;comment_code=&amp;element=Fe&amp;spectr_charge=10&amp;ref=7185&amp;type=I');return false">L7185</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;XI&nbsp;</td>
+ <td style="text-align:right">+10&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">S&nbsp;</td>
+ <td class="lft">[Ne]3<i>s</i><sup>2</sup>3<i>p</i><sup>4</sup>&nbsp;</td>
+ <td class="lft">3<i>s</i><sup>2</sup>3<i>p</i><sup>4</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>3</sup>P<sub>2</sub>&nbsp;</td>
+ <td class="lft">3<i>p</i><sup>3</sup>&nbsp;<sup>4</sup>S&deg;<sub>3/2</sub>&nbsp;</td>
+ <td class="fix">&nbsp;         <a class='bal' href="javascript:void(toggleBalloon('['))" onmouseover="showBalloon('[',event);self.status='Help';return true" onmouseout="hideBalloon('[',event);self.status='';return true">[</a>290.9<a class='bal' href="javascript:void(toggleBalloon(']'))" onmouseover="showBalloon(']',event);self.status='Help';return true" onmouseout="hideBalloon(']',event);self.status='';return true">]</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe XI'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=11770&amp;comment_code=&amp;element=Fe&amp;spectr_charge=11&amp;ref=11770&amp;type=I');return false">L11770</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;XII&nbsp;</td>
+ <td style="text-align:right">+11&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">P&nbsp;</td>
+ <td class="lft">[Ne]3<i>s</i><sup>2</sup>3<i>p</i><sup>3</sup>&nbsp;</td>
+ <td class="lft">3<i>s</i><sup>2</sup>3<i>p</i><sup>3</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>4</sup>S&deg;<sub><sup>3</sup>/<sub>2</sub></sub>&nbsp;</td>
+ <td class="lft">3<i>p</i><sup>2</sup>&nbsp;<sup>3</sup>P<sub>0</sub>&nbsp;</td>
+ <td class="fix">&nbsp;         <a class='bal' href="javascript:void(toggleBalloon('['))" onmouseover="showBalloon('[',event);self.status='Help';return true" onmouseout="hideBalloon('[',event);self.status='';return true">[</a>330.8<a class='bal' href="javascript:void(toggleBalloon(']'))" onmouseover="showBalloon(']',event);self.status='Help';return true" onmouseout="hideBalloon(']',event);self.status='';return true">]</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe XII'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=11770&amp;comment_code=&amp;element=Fe&amp;spectr_charge=12&amp;ref=11770&amp;type=I');return false">L11770</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;XIII&nbsp;</td>
+ <td style="text-align:right">+12&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">Si&nbsp;</td>
+ <td class="lft">[Ne]3<i>s</i><sup>2</sup>3<i>p</i><sup>2</sup>&nbsp;</td>
+ <td class="lft">3<i>s</i><sup>2</sup>3<i>p</i><sup>2</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>3</sup>P<sub>0</sub>&nbsp;</td>
+ <td class="lft">3<i>p</i>&nbsp;<sup>2</sup>P&deg;<sub>1/2</sub>&nbsp;</td>
+ <td class="fix">&nbsp;         <a class='bal' href="javascript:void(toggleBalloon('['))" onmouseover="showBalloon('[',event);self.status='Help';return true" onmouseout="hideBalloon('[',event);self.status='';return true">[</a>361.0<a class='bal' href="javascript:void(toggleBalloon(']'))" onmouseover="showBalloon(']',event);self.status='Help';return true" onmouseout="hideBalloon(']',event);self.status='';return true">]</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe XIII'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=7185&amp;comment_code=&amp;element=Fe&amp;spectr_charge=13&amp;ref=7185&amp;type=I');return false">L7185</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;XIV&nbsp;</td>
+ <td style="text-align:right">+13&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">Al&nbsp;</td>
+ <td class="lft">[Ne]3<i>s</i><sup>2</sup>3<i>p</i>&nbsp;</td>
+ <td class="lft">3<i>s</i><sup>2</sup>3<i>p</i>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>2</sup>P&deg;<sub><sup>1</sup>/<sub>2</sub></sub>&nbsp;</td>
+ <td class="lft">3<i>s</i><sup>2</sup>&nbsp;<sup>1</sup>S<sub>0</sub>&nbsp;</td>
+ <td class="fix">&nbsp;         <a class='bal' href="javascript:void(toggleBalloon('['))" onmouseover="showBalloon('[',event);self.status='Help';return true" onmouseout="hideBalloon('[',event);self.status='';return true">[</a>392.2<a class='bal' href="javascript:void(toggleBalloon(']'))" onmouseover="showBalloon(']',event);self.status='Help';return true" onmouseout="hideBalloon(']',event);self.status='';return true">]</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe XIV'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=7185&amp;comment_code=&amp;element=Fe&amp;spectr_charge=14&amp;ref=7185&amp;type=I');return false">L7185</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;XV&nbsp;</td>
+ <td style="text-align:right">+14&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">Mg&nbsp;</td>
+ <td class="lft">[Ne]3<i>s</i><sup>2</sup>&nbsp;</td>
+ <td class="lft">2<i>p</i><sup>6</sup>3<i>s</i><sup>2</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>1</sup>S<sub>0</sub>&nbsp;</td>
+ <td class="lft">3<i>s</i>&nbsp;<sup>2</sup>S<sub>1/2</sub>&nbsp;</td>
+ <td class="fix">&nbsp;          456.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe XV'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=17943&amp;comment_code=&amp;element=Fe&amp;spectr_charge=15&amp;ref=17943&amp;type=I');return false">L17943</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;XVI&nbsp;</td>
+ <td style="text-align:right">+15&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">Na&nbsp;</td>
+ <td class="lft">[Ne]3<i>s</i>&nbsp;</td>
+ <td class="lft">2<i>p</i><sup>6</sup>3<i>s</i>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>2</sup>S<sub><sup>1</sup>/<sub>2</sub></sub>&nbsp;</td>
+ <td class="lft">2<i>p</i><sup>6</sup>&nbsp;<sup>1</sup>S<sub>0</sub>&nbsp;</td>
+ <td class="fix">&nbsp;         <a class='bal' href="javascript:void(toggleBalloon('['))" onmouseover="showBalloon('[',event);self.status='Help';return true" onmouseout="hideBalloon('[',event);self.status='';return true">[</a>489.312<a class='bal' href="javascript:void(toggleBalloon(']'))" onmouseover="showBalloon(']',event);self.status='Help';return true" onmouseout="hideBalloon(']',event);self.status='';return true">]</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.014&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe XVI'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=11770&amp;comment_code=&amp;element=Fe&amp;spectr_charge=16&amp;ref=11770&amp;type=I');return false">L11770</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;XVII&nbsp;</td>
+ <td style="text-align:right">+16&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">Ne&nbsp;</td>
+ <td class="lft">1<i>s</i><sup>2</sup>2<i>s</i><sup>2</sup>2<i>p</i><sup>6</sup>&nbsp;</td>
+ <td class="lft">2<i>s</i><sup>2</sup>2<i>p</i><sup>6</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>1</sup>S<sub>0</sub>&nbsp;</td>
+ <td class="lft">2<i>p</i><sup>5</sup>&nbsp;<sup>2</sup>P&deg;<sub>3/2</sub>&nbsp;</td>
+ <td class="fix">&nbsp;       <a class='bal' href="javascript:void(toggleBalloon('['))" onmouseover="showBalloon('[',event);self.status='Help';return true" onmouseout="hideBalloon('[',event);self.status='';return true">[</a>1 262.7<a class='bal' href="javascript:void(toggleBalloon(']'))" onmouseover="showBalloon(']',event);self.status='Help';return true" onmouseout="hideBalloon(']',event);self.status='';return true">]</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe XVII'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=11770&amp;comment_code=&amp;element=Fe&amp;spectr_charge=17&amp;ref=11770&amp;type=I');return false">L11770</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;XVIII&nbsp;</td>
+ <td style="text-align:right">+17&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">F&nbsp;</td>
+ <td class="lft">1<i>s</i><sup>2</sup>2<i>s</i><sup>2</sup>2<i>p</i><sup>5</sup>&nbsp;</td>
+ <td class="lft">2<i>s</i><sup>2</sup>2<i>p</i><sup>5</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>2</sup>P&deg;<sub><sup>3</sup>/<sub>2</sub></sub>&nbsp;</td>
+ <td class="lft">2<i>p</i><sup>4</sup>&nbsp;<sup>3</sup>P<sub>2</sub>&nbsp;</td>
+ <td class="fix">&nbsp;       <a class='bal' href="javascript:void(toggleBalloon('['))" onmouseover="showBalloon('[',event);self.status='Help';return true" onmouseout="hideBalloon('[',event);self.status='';return true">[</a>1 357.8<a class='bal' href="javascript:void(toggleBalloon(']'))" onmouseover="showBalloon(']',event);self.status='Help';return true" onmouseout="hideBalloon(']',event);self.status='';return true">]</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          1.9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe XVIII'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=11770&amp;comment_code=&amp;element=Fe&amp;spectr_charge=18&amp;ref=11770&amp;type=I');return false">L11770</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;XIX&nbsp;</td>
+ <td style="text-align:right">+18&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">O&nbsp;</td>
+ <td class="lft">1<i>s</i><sup>2</sup>2<i>s</i><sup>2</sup>2<i>p</i><sup>4</sup>&nbsp;</td>
+ <td class="lft">2<i>s</i><sup>2</sup>2<i>p</i><sup>4</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>3</sup>P<sub>2</sub>&nbsp;</td>
+ <td class="lft">2<i>p</i><sup>3</sup>&nbsp;<sup>4</sup>S&deg;<sub>3/2</sub>&nbsp;</td>
+ <td class="fix">&nbsp;       <a class='bal' href="javascript:void(toggleBalloon('['))" onmouseover="showBalloon('[',event);self.status='Help';return true" onmouseout="hideBalloon('[',event);self.status='';return true">[</a>1 460<a class='bal' href="javascript:void(toggleBalloon(']'))" onmouseover="showBalloon(']',event);self.status='Help';return true" onmouseout="hideBalloon(']',event);self.status='';return true">]</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe XIX'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=11770&amp;comment_code=&amp;element=Fe&amp;spectr_charge=19&amp;ref=11770&amp;type=I');return false">L11770</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;XX&nbsp;</td>
+ <td style="text-align:right">+19&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">N&nbsp;</td>
+ <td class="lft">1<i>s</i><sup>2</sup>2<i>s</i><sup>2</sup>2<i>p</i><sup>3</sup>&nbsp;</td>
+ <td class="lft">2<i>s</i><sup>2</sup>2<i>p</i><sup>3</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>4</sup>S&deg;<sub><sup>3</sup>/<sub>2</sub></sub>&nbsp;</td>
+ <td class="lft">2<i>p</i><sup>2</sup>&nbsp;<sup>3</sup>P<sub>0</sub>&nbsp;</td>
+ <td class="fix">&nbsp;        1 575.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe XX'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=7185&amp;comment_code=&amp;element=Fe&amp;spectr_charge=20&amp;ref=7185&amp;type=I');return false">L7185</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;XXI&nbsp;</td>
+ <td style="text-align:right">+20&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">C&nbsp;</td>
+ <td class="lft">1<i>s</i><sup>2</sup>2<i>s</i><sup>2</sup>2<i>p</i><sup>2</sup>&nbsp;</td>
+ <td class="lft">2<i>s</i><sup>2</sup>2<i>p</i><sup>2</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>3</sup>P<sub>0</sub>&nbsp;</td>
+ <td class="lft">2<i>p</i>&nbsp;<sup>2</sup>P&deg;<sub>1/2</sub>&nbsp;</td>
+ <td class="fix">&nbsp;       <a class='bal' href="javascript:void(toggleBalloon('['))" onmouseover="showBalloon('[',event);self.status='Help';return true" onmouseout="hideBalloon('[',event);self.status='';return true">[</a>1 687.0<a class='bal' href="javascript:void(toggleBalloon(']'))" onmouseover="showBalloon(']',event);self.status='Help';return true" onmouseout="hideBalloon(']',event);self.status='';return true">]</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          1.0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe XXI'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=11770&amp;comment_code=&amp;element=Fe&amp;spectr_charge=21&amp;ref=11770&amp;type=I');return false">L11770</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;XXII&nbsp;</td>
+ <td style="text-align:right">+21&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">B&nbsp;</td>
+ <td class="lft">1<i>s</i><sup>2</sup>2<i>s</i><sup>2</sup>2<i>p</i>&nbsp;</td>
+ <td class="lft">2<i>s</i><sup>2</sup>2<i>p</i>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>2</sup>P&deg;<sub><sup>1</sup>/<sub>2</sub></sub>&nbsp;</td>
+ <td class="lft">2<i>s</i><sup>2</sup>&nbsp;<sup>1</sup>S<sub>0</sub>&nbsp;</td>
+ <td class="fix">&nbsp;       <a class='bal' href="javascript:void(toggleBalloon('['))" onmouseover="showBalloon('[',event);self.status='Help';return true" onmouseout="hideBalloon('[',event);self.status='';return true">[</a>1 798.4<a class='bal' href="javascript:void(toggleBalloon(']'))" onmouseover="showBalloon(']',event);self.status='Help';return true" onmouseout="hideBalloon(']',event);self.status='';return true">]</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe XXII'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=11770&amp;comment_code=&amp;element=Fe&amp;spectr_charge=22&amp;ref=11770&amp;type=I');return false">L11770</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;XXIII&nbsp;</td>
+ <td style="text-align:right">+22&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">Be&nbsp;</td>
+ <td class="lft">1<i>s</i><sup>2</sup>2<i>s</i><sup>2</sup>&nbsp;</td>
+ <td class="lft">1<i>s</i><sup>2</sup>2<i>s</i><sup>2</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>1</sup>S<sub>0</sub>&nbsp;</td>
+ <td class="lft">2<i>s</i>&nbsp;<sup>2</sup>S<sub>1/2</sub>&nbsp;</td>
+ <td class="fix">&nbsp;       <a class='bal' href="javascript:void(toggleBalloon('['))" onmouseover="showBalloon('[',event);self.status='Help';return true" onmouseout="hideBalloon('[',event);self.status='';return true">[</a>1 950.4<a class='bal' href="javascript:void(toggleBalloon(']'))" onmouseover="showBalloon(']',event);self.status='Help';return true" onmouseout="hideBalloon(']',event);self.status='';return true">]</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          1.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe XXIII'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=11770&amp;comment_code=&amp;element=Fe&amp;spectr_charge=23&amp;ref=11770&amp;type=I');return false">L11770</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;XXIV&nbsp;</td>
+ <td style="text-align:right">+23&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">Li&nbsp;</td>
+ <td class="lft">1<i>s</i><sup>2</sup>2<i>s</i>&nbsp;</td>
+ <td class="lft">1<i>s</i><sup>2</sup>2<i>s</i>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>2</sup>S<sub><sup>1</sup>/<sub>2</sub></sub>&nbsp;</td>
+ <td class="lft">1<i>s</i><sup>2</sup>&nbsp;<sup>1</sup>S<sub>0</sub>&nbsp;</td>
+ <td class="fix">&nbsp;       <a class='bal' href="javascript:void(toggleBalloon('T'))" onmouseover="showBalloon('T',event);self.status='Help';return true" onmouseout="hideBalloon('T',event);self.status='';return true">(</a>2 045.759<a class='bal' href="javascript:void(toggleBalloon('T'))" onmouseover="showBalloon('T',event);self.status='Help';return true" onmouseout="hideBalloon('T',event);self.status='';return true">)</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.007&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe XXIV'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=16264&amp;comment_code=c99&amp;element=Fe&amp;spectr_charge=24&amp;ref=16264&amp;type=I');return false">L16264c99</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;XXV&nbsp;</td>
+ <td style="text-align:right">+24&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">He&nbsp;</td>
+ <td class="lft">1<i>s</i><sup>2</sup>&nbsp;</td>
+ <td class="lft">1<i>s</i><sup>2</sup>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>1</sup>S<sub>0</sub>&nbsp;</td>
+ <td class="lft">1<i>s</i>&nbsp;<sup>2</sup>S<sub>1/2</sub>&nbsp;</td>
+ <td class="fix">&nbsp;       <a class='bal' href="javascript:void(toggleBalloon('T'))" onmouseover="showBalloon('T',event);self.status='Help';return true" onmouseout="hideBalloon('T',event);self.status='';return true">(</a>8 828.1864<a class='bal' href="javascript:void(toggleBalloon('T'))" onmouseover="showBalloon('T',event);self.status='Help';return true" onmouseout="hideBalloon('T',event);self.status='';return true">)</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.0012&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe XXV'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=21139&amp;comment_code=&amp;element=Fe&amp;spectr_charge=25&amp;ref=21139&amp;type=I');return false">L21139</a>&nbsp;</td>
+</tr>
+
+<tr class="bsl">
+ <td style="text-align:right">26&nbsp;</td>
+ <td class="lft">Fe&nbsp;XXVI&nbsp;</td>
+ <td style="text-align:right">+25&nbsp;</td>
+ <td class="lft">Iron&nbsp;</td>
+ <td class="lft">H&nbsp;</td>
+ <td class="lft">1<i>s</i>&nbsp;</td>
+ <td class="lft">1<i>s</i>&nbsp;</td>
+ <td class="cnt">&nbsp;<sup>2</sup>S<sub><sup>1</sup>/<sub>2</sub></sub>&nbsp;</td>
+ <td class="lft">&nbsp;</td>
+ <td class="fix">&nbsp;       <a class='bal' href="javascript:void(toggleBalloon('T'))" onmouseover="showBalloon('T',event);self.status='Help';return true" onmouseout="hideBalloon('T',event);self.status='';return true">(</a>9 277.6886<a class='bal' href="javascript:void(toggleBalloon('T'))" onmouseover="showBalloon('T',event);self.status='Help';return true" onmouseout="hideBalloon('T',event);self.status='';return true">)</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td class="fix">&nbsp;          0.0003&nbsp;&nbsp;&nbsp;&nbsp;</td>
+ <td style="text-align:right">&nbsp;<a class='bib' onmouseover="self.status='EL Bibliographic Reference for Fe XXVI'; return true;" onmouseout="self.status='';return true;" target="_blank"  href="javascript:void(0)" onclick="popded('https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=el&amp;db_id=19200&amp;comment_code=&amp;element=Fe&amp;spectr_charge=26&amp;ref=19200&amp;type=I');return false">L19200</a>&nbsp;</td>
+</tr>
+
+</tbody>
+</table>
+<div style="background-color:#bbeeee;"><small>Notes:<br />
+</small><sup>a&nbsp;</sup><small>Designations used in the ground shell lists:<br />
+<span style="margin-left:20px; font-family:courier; font-weight:bold;">[Ne]</span> = 1<i>s</i><sup>2</sup>2<i>s</i><sup>2</sup>2<i>p</i><sup>6</sup><br />
+<span style="margin-left:20px; font-family:courier; font-weight:bold;">[Ar]</span> = 1<i>s</i><sup>2</sup>2<i>s</i><sup>2</sup>2<i>p</i><sup>6</sup>3<i>s</i><sup>2</sup>3<i>p</i><sup>6</sup><br />
+</small></div>
+
+<p style="color:black; font-family: helvetica,arial; font-weight:bold">If you did not find the data you need, please <a href="/cdn-cgi/l/email-protection#0968656c7168676d6c7b27627b6864606d684967607a7d276e667f367a7c6b636c6a7d3444607a7a60676e2c3b396d687d682c3b3960672c3b39485a4d2f686479326b666d70344f6c2c3b39656c7f6c657a">inform the ASD Team</a>.</p><table style="width:100%; border:0; margin-top:0">
+<tr><td style="text-align:left"><a href="https://physics.nist.gov/PhysRefData/ASD/index.html"><img
+src="https://physics.nist.gov/PhysRefData/ASD/Images/ASD-sm.gif" style="border:0" width="100" height="47"
+alt="[ASD Home]" title="ASD Home"></a><a href="https://physics.nist.gov/PhysRefData/ASD/lines_form.html"><img
+src="https://physics.nist.gov/PhysRefData/ASD/Images/Lines.gif" style="border:0" width="70" height="47"
+alt="[Lines Query]" title="Lines Query"></a><a href="https://physics.nist.gov/PhysRefData/ASD/levels_form.html"><img
+src="https://physics.nist.gov/PhysRefData/ASD/Images/Levels.gif" style="border:0" width="79" height="47"
+alt="[Levels Query]" title="Levels Query"></a><a href="https://www.nist.gov/pml/atomic-spectra-database-contents"><img
+src="https://physics.nist.gov/PhysRefData/ASD/Images/List.gif" style="border:0" width="77" height="47"
+alt="[List of Spectra]" title="List of Spectra"></a><a href="https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html"><img
+src="https://physics.nist.gov/PhysRefData/ASD/Images/GS-IE.gif" style="border:0" width="124" height="47"
+alt="[Ground States and Ionization Energies]" title="Ground States and Ionization Energies"></a><a
+href="https://physics.nist.gov/PhysRefData/ASBib1/index.html"><img src="https://physics.nist.gov/PhysRefData/ASD/Images/Bib.gif" style="border:0"
+width="98" height="47" alt="[Bibliography]" title="Bibliography"></a><a
+href="https://physics.nist.gov/PhysRefData/ASD/Html/help.html"><img src="https://physics.nist.gov/PhysRefData/ASD/Images/Help.gif" style="border:0"
+width="55" height="47" alt="[Help]" title="Help"/></a></td>
+<td style="text-align:right"><img src="https://physics.nist.gov/PhysRefData/ASD/Images/nist-pl-black.gif" style="border:0" width="136" height="68"
+usemap="#NIST-PL" alt="NIST Physical Measurement Laboratory"/></td>
+</tr></table>
+
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"9ef5b487afff42a68917b2d63593a474","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6606e44ca06c205',t:'MTc5NjYxNDAwNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6606e44ca06c205',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

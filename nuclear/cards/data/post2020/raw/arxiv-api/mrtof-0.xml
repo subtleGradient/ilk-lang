@@ -1,0 +1,305 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/ni3mEWzdVRTvRzOHMV+doRfOCcE</id>
+  <title>arXiv Query: search_query=abs:MRTOF AND abs:mass AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-12-07T04:03:33Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:MRTOF+AND+(abs:mass+AND+submittedDate:%22202101010000+TO+202612312359%22)&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>4</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2501.04053v7</id>
+    <title>Decay spectroscopy of heavy and superheavy nuclei</title>
+    <updated>2025-11-17T19:14:39Z</updated>
+    <link href="https://arxiv.org/abs/2501.04053v7" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.04053v7" rel="related" type="application/pdf" title="pdf"/>
+    <summary>After more than half a century since the first predictions of the so-called "island of stability of superheavy nuclei", exploring the limits of nuclear stability at highest atomic numbers is still one of the most prominent challenges in low-energy nuclear physics. These exotic nuclear species reveal their character and details of some of their properties through their induced or spontaneous disintegration. The achievements in the field of superheavy nuclei (SHN) research, which involves studying the production and decay of the heaviest nuclear species, have been reported in a number of review papers. In the introduction of this paper, references are provided to review papers, summarizing the many aspects of SHN research in other disciplines, like chemistry, atomic physics, and earlier work on nuclear structure, including in-beam spectroscopy, and superheavy element (SHE) synthesis. This review is an attempt to summarize the experimental progress that has been made in recent years by employing the versatile tool park of Decay Spectroscopy After Separation (DSAS) for the heaviest isotopes from Z=99 (einsteinium) to Z=118 (oganesson). DSAS, with its major instrumentation components heavy-ion accelerator, separator and decay detection, is the only way to access the heaviest nuclei up to oganesson. While in-beam γ-spectroscopy has reached 256Rf in terms of the highest atomic number Z and mass number A, SHE chemistry succeeded to sort flerovium (Z = 114) as the heaviest element into the periodic table. Laser spectroscopy and precise mass measurements are limited basically to the nobelium/fermium region, with high-precision Penning-trap mass-measurements being performed for 256Lr and 257Rf, and with the 257Db mass obtained, using a multi-reflection time-of-flight mass spectrometer (MRToF MS).</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-07T02:51:50Z</published>
+    <arxiv:comment>Review article, 143 pages, 38 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>Dieter Ackermann</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2209.12649v2</id>
+    <title>Design report of the KISS-II facility for exploring the origin of uranium</title>
+    <updated>2022-11-07T09:55:53Z</updated>
+    <link href="https://arxiv.org/abs/2209.12649v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.12649v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>One of the critical longstanding issues in nuclear physics is the origin of the heavy elements such as platinum and uranium. The r-process hypothesis is generally supported as the process through which heavy elements are formed via explosive rapid neutron capture. Many of the nuclei involved in heavy-element synthesis are unidentified, short-lived, neutron-rich nuclei, and experimental data on their masses, half-lives, excited states, decay modes, and reaction rates with neutron etc., are incredibly scarce. The ultimate goal is to understand the origin of uranium. The nuclei along the pathway to uranium in the r-process are in "Terra Incognita". In principle, as many of these nuclides have more neutrons than 238U, this region is inaccessible via the in-flight fragmentation reactions and in-flight fission reactions used at the present major facilities worldwide. Therefore, the multi-nucleon transfer (MNT) reaction, which has been studied at the KEK Isotope Separation System (KISS), is attracting attention. However, in contrast to in-flight fission and fragmentation, the nuclei produced by the MNT reaction have characteristic kinematics with broad angular distribution and relatively low energies which makes them non-amenable to in-flight separation techniques. KISS-II would be the first facility to effectively connect production, separation, and analysis of nuclides along the r-process path leading to uranium. This will be accomplished by the use of a large solenoid to collect MNT products while rejecting the intense primary beam, a large helium gas catcher to thermalize the MNT products, and an MRTOF mass spectrograph to perform mass analysis and isobaric purification of subsequent spectroscopic studies. The facility will finally allow us to explore the neutron-rich nuclides in this Terra Incognita.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-22T05:20:58Z</published>
+    <arxiv:comment>Editors: Yutaka Watanabe and Yoshikazu Hirayama</arxiv:comment>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>Takamichi Aoki</name>
+    </author>
+    <author>
+      <name>Yoshikazu Hirayama</name>
+    </author>
+    <author>
+      <name>Hironobu Ishiyama</name>
+    </author>
+    <author>
+      <name>SunChan Jeong</name>
+    </author>
+    <author>
+      <name>Sota Kimura</name>
+    </author>
+    <author>
+      <name>Yasuhiro Makida</name>
+    </author>
+    <author>
+      <name>Hiroari Miyatake</name>
+    </author>
+    <author>
+      <name>Momo Mukai</name>
+    </author>
+    <author>
+      <name>Shunji Nishimura</name>
+    </author>
+    <author>
+      <name>Katsuhisa Nishio</name>
+    </author>
+    <author>
+      <name>Toshitaka Niwase</name>
+    </author>
+    <author>
+      <name>Tatsuhiko Ogawa</name>
+    </author>
+    <author>
+      <name>Hiroki Okuno</name>
+    </author>
+    <author>
+      <name>Marco Rosenbusch</name>
+    </author>
+    <author>
+      <name>Peter Schury</name>
+    </author>
+    <author>
+      <name>Yutaka Watanabe</name>
+    </author>
+    <author>
+      <name>Michiharu Wada</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2208.06621v3</id>
+    <title>A new study of the $N=32$ and $N=34$ shell gap for Ti and V by the first high-precision MRTOF mass measurements at BigRIPS-SLOWRI</title>
+    <updated>2022-11-08T12:24:35Z</updated>
+    <link href="https://arxiv.org/abs/2208.06621v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2208.06621v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The atomic masses of $^{55}$Sc, $^{56,58}$Ti, and $^{56-59}$V have been determined using the high-precision multi-reflection time-of-flight technique. The radioisotopes have been produced at RIKEN's RIBF facility and delivered to the novel designed gas cell and multi-reflection system (ZD MRTOF), which has been recently commissioned downstream of the ZeroDegree spectrometer following the BigRIPS separator. For $^{56,58}$Ti and $^{56-59}$V the mass uncertainties have been reduced down to the order of $10\,\mathrm{keV}$, shedding new light on the $N=34$ shell effect in Ti and V isotopes by the first high-precision mass measurements of the critical species $^{58}$Ti and $^{59}$V. With the new precision achieved, we reveal the non-existence of the $N=34$ empirical two-neutron shell gaps for Ti and V, and the enhanced energy gap above the occupied $νp_{3/2}$ orbit is identified as a feature unique to Ca. We perform new Monte Carlo shell model calculations including the $νd_{5/2}$ and $νg_{9/2}$ orbits and compare the results with conventional shell model calculations, which exclude the $νg_{9/2}$ and the $νd_{5/2}$ orbits. The comparison indicates that the shell gap reduction in Ti is related to a partial occupation of the higher orbitals for the outer two valence neutrons at $N=34$.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-08-13T10:39:54Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>S. Iimura</name>
+    </author>
+    <author>
+      <name>M. Rosenbusch</name>
+    </author>
+    <author>
+      <name>A. Takamine</name>
+    </author>
+    <author>
+      <name>Y. Tsunoda</name>
+    </author>
+    <author>
+      <name>M. Wada</name>
+    </author>
+    <author>
+      <name>S. Chen</name>
+    </author>
+    <author>
+      <name>D. S. Hou</name>
+    </author>
+    <author>
+      <name>W. Xian</name>
+    </author>
+    <author>
+      <name>H. Ishiyama</name>
+    </author>
+    <author>
+      <name>S. Yan</name>
+    </author>
+    <author>
+      <name>P. Schury</name>
+    </author>
+    <author>
+      <name>H. Crawford</name>
+    </author>
+    <author>
+      <name>P. Doornenbal</name>
+    </author>
+    <author>
+      <name>Y. Hirayama</name>
+    </author>
+    <author>
+      <name>Y. Ito</name>
+    </author>
+    <author>
+      <name>S. Kimura</name>
+    </author>
+    <author>
+      <name>T. Koiwai</name>
+    </author>
+    <author>
+      <name>T. M. Kojima</name>
+    </author>
+    <author>
+      <name>H. Koura</name>
+    </author>
+    <author>
+      <name>J. Lee</name>
+    </author>
+    <author>
+      <name>J. Liu</name>
+    </author>
+    <author>
+      <name>S. Michimasa</name>
+    </author>
+    <author>
+      <name>H. Miyatake</name>
+    </author>
+    <author>
+      <name>J. Y. Moon</name>
+    </author>
+    <author>
+      <name>S. Nishimura</name>
+    </author>
+    <author>
+      <name>S. Naimi</name>
+    </author>
+    <author>
+      <name>T. Niwase</name>
+    </author>
+    <author>
+      <name>A. Odahara</name>
+    </author>
+    <author>
+      <name>T. Otsuka</name>
+    </author>
+    <author>
+      <name>S. Paschalis</name>
+    </author>
+    <author>
+      <name>M. Petri</name>
+    </author>
+    <author>
+      <name>N. Shimizu</name>
+    </author>
+    <author>
+      <name>T. Sonoda</name>
+    </author>
+    <author>
+      <name>D. Suzuki</name>
+    </author>
+    <author>
+      <name>Y. X. Watanabe</name>
+    </author>
+    <author>
+      <name>K. Wimmer</name>
+    </author>
+    <author>
+      <name>H. Wollnik</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.130.012501</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.130.012501" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2110.11507v6</id>
+    <title>The new MRTOF mass spectrograph following the ZeroDegree spectrometer at RIKEN's RIBF facility</title>
+    <updated>2022-11-02T12:09:28Z</updated>
+    <link href="https://arxiv.org/abs/2110.11507v6" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2110.11507v6" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A newly assembled multi-reflection time-of-flight mass spectrograph (MRTOF-MS) at RIKEN's RIBF facility became operational for the first time in spring 2020; further modifications and performance tests using stable ions were completed in early 2021. By using a pulsed-drift-tube technique to modify the ions' kinetic energy in a wide range, we directly characterize the dispersion function of the system for use in a new procedure for optimizing the voltages applied to the electrostatic mirrors. Thus far, a mass resolving power of $R_m &gt; 1\,000\,000$ is reached within a total time-of-flight of only $12.5\,\mathrm{ms}$, making the spectrometer capable of studying short-lived nuclei possessing low-lying isomers. Detailed information about the setup and measurement procedure is reported, and an alternative in-MRTOF ion selection scheme to remove molecular contaminants in the absence of a dedicated deflection device is introduced. The setup underwent an initial on-line commissioning at the BigRIPS facility at the end of 2020, where more than 70 nuclear masses have been measured. A summary of the commissioning experiments and results from a test of mass accuracy will be presented.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-10-22T14:04:42Z</published>
+    <arxiv:comment>13 pages, 11 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>M. Rosenbusch</name>
+    </author>
+    <author>
+      <name>M. Wada</name>
+    </author>
+    <author>
+      <name>S. Chen</name>
+    </author>
+    <author>
+      <name>A. Takamine</name>
+    </author>
+    <author>
+      <name>S. Iimura</name>
+    </author>
+    <author>
+      <name>D. Hou</name>
+    </author>
+    <author>
+      <name>W. Xian</name>
+    </author>
+    <author>
+      <name>S. Yan</name>
+    </author>
+    <author>
+      <name>P. Schury</name>
+    </author>
+    <author>
+      <name>Y. Hirayama</name>
+    </author>
+    <author>
+      <name>Y. Ito</name>
+    </author>
+    <author>
+      <name>H. Ishiyama</name>
+    </author>
+    <author>
+      <name>S. Kimura</name>
+    </author>
+    <author>
+      <name>T. Kojima</name>
+    </author>
+    <author>
+      <name>J. Lee</name>
+    </author>
+    <author>
+      <name>J. Liu</name>
+    </author>
+    <author>
+      <name>S. Michimasa</name>
+    </author>
+    <author>
+      <name>H. Miyatake</name>
+    </author>
+    <author>
+      <name>M. Mukai</name>
+    </author>
+    <author>
+      <name>J. Y. Moon</name>
+    </author>
+    <author>
+      <name>S. Nishimura</name>
+    </author>
+    <author>
+      <name>S. Naimi</name>
+    </author>
+    <author>
+      <name>T. Niwase</name>
+    </author>
+    <author>
+      <name>T. Sonoda</name>
+    </author>
+    <author>
+      <name>Y. X. Watanabe</name>
+    </author>
+    <author>
+      <name>H. Wollnik</name>
+    </author>
+  </entry>
+</feed>

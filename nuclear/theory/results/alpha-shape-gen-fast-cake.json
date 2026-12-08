@@ -1,0 +1,486 @@
+{
+  "qualified": true,
+  "fingerprint": {
+    "library": "170c151c101af03ea14f6be7f78d058dac668df68508d2ac8aea4ec8ca6369fe",
+    "binding": "a5159c562722aaa8da1e1cdbd70f73e15dc78dc99a998b9e86ef695cab8398fb",
+    "symbol": "ilk_proj__c99",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O"
+  },
+  "cases": [
+    {
+      "count": 4,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -131.21669415862945,
+        "E_C3": -130.15255463431137,
+        "rE": 2.6320716057953515,
+        "norm": 0.1067275230987166,
+        "reps": 24,
+        "s": 0.006
+      },
+      "relative_errors": {
+        "E_C3": 9.85762582672578e-11,
+        "E_LOCV4": 8.923572991648143e-11,
+        "norm": 6.106226635438361e-15,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    },
+    {
+      "count": 4,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -103.50506731781022,
+        "E_C3": -102.07677302063394,
+        "rE": 2.724423165805365,
+        "norm": 0.01119926300527305,
+        "reps": 239,
+        "s": 0.012
+      },
+      "relative_errors": {
+        "E_C3": 4.476674586584295e-11,
+        "E_LOCV4": 3.506206436298953e-11,
+        "norm": 1.5543122344752192e-15,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 5,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -163.17641612790206,
+        "E_C3": -161.50943734424686,
+        "rE": 2.8728988050350535,
+        "norm": 0.008154681442697372,
+        "reps": 222,
+        "s": 0.023
+      },
+      "relative_errors": {
+        "E_C3": 1.6618706411009043e-11,
+        "E_LOCV4": 2.169775470406421e-11,
+        "norm": 3.3306690738754696e-15,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 5,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -147.96330327954973,
+        "E_C3": -147.30771381565262,
+        "rE": 3.0805761825403706,
+        "norm": 0.007017925901322981,
+        "reps": 229,
+        "s": 0.025
+      },
+      "relative_errors": {
+        "E_C3": 3.746647436742023e-11,
+        "E_LOCV4": 3.6892044974479177e-11,
+        "norm": 8.215650382226158e-15,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    },
+    {
+      "count": 6,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -191.84692371260655,
+        "E_C3": -189.3979623780728,
+        "rE": 2.995459730632843,
+        "norm": 0.00896461658120609,
+        "reps": 29,
+        "s": 0.011
+      },
+      "relative_errors": {
+        "E_C3": 3.803579673444801e-11,
+        "E_LOCV4": 1.9009349649934393e-11,
+        "norm": 8.881784197001252e-15,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 6,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -188.62704264261046,
+        "E_C3": -186.2497204676178,
+        "rE": 2.9555215613479033,
+        "norm": 0.012881382513778851,
+        "reps": 232,
+        "s": 0.041
+      },
+      "relative_errors": {
+        "E_C3": 6.06363848021374e-11,
+        "E_LOCV4": 5.8149707271581974e-11,
+        "norm": 3.552713678800501e-15,
+        "rE": 1.1102230246251565e-16
+      },
+      "match": true
+    },
+    {
+      "count": 7,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -234.4513738177997,
+        "E_C3": -230.88889904713446,
+        "rE": 3.1048103584726485,
+        "norm": 0.003314321101019066,
+        "reps": 61,
+        "s": 0.019
+      },
+      "relative_errors": {
+        "E_C3": 1.589940401558465e-10,
+        "E_LOCV4": 1.1513090480974597e-10,
+        "norm": 1.3322676295501878e-15,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    },
+    {
+      "count": 7,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -217.84346496165847,
+        "E_C3": -216.1790888891958,
+        "rE": 3.313513171187873,
+        "norm": 0.0012094519754587503,
+        "reps": 179,
+        "s": 0.061
+      },
+      "relative_errors": {
+        "E_C3": 6.867706403568263e-11,
+        "E_LOCV4": 5.6853632912634566e-11,
+        "norm": 3.1086244689504383e-15,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    },
+    {
+      "count": 8,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -277.5776987877414,
+        "E_C3": -272.6329382044728,
+        "rE": 3.1668860004134345,
+        "norm": 0.0015222809654461438,
+        "reps": 61,
+        "s": 0.047
+      },
+      "relative_errors": {
+        "E_C3": 2.3247603841980435e-10,
+        "E_LOCV4": 1.715489972298201e-10,
+        "norm": 2.1538326677728037e-14,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    },
+    {
+      "count": 8,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -250.04942011814853,
+        "E_C3": -245.17665015569773,
+        "rE": 3.2459459301458193,
+        "norm": 0.0005975076390236038,
+        "reps": 133,
+        "s": 0.082
+      },
+      "relative_errors": {
+        "E_C3": 1.4719614416236482e-10,
+        "E_LOCV4": 1.0541745254499801e-10,
+        "norm": 2.55351295663786e-15,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    },
+    {
+      "count": 9,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -311.40817905287713,
+        "E_C3": -305.2148139018943,
+        "rE": 3.3103775660964025,
+        "norm": 0.0004567594064335908,
+        "reps": 32,
+        "s": 0.048
+      },
+      "relative_errors": {
+        "E_C3": 2.18618678715643e-10,
+        "E_LOCV4": 1.6473256092552901e-10,
+        "norm": 1.0658141036401503e-14,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 9,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -294.39480784752055,
+        "E_C3": -286.3024906312519,
+        "rE": 3.3387082384011517,
+        "norm": 0.0003822228255880775,
+        "reps": 145,
+        "s": 0.176
+      },
+      "relative_errors": {
+        "E_C3": 1.9209511759044062e-10,
+        "E_LOCV4": 1.2906931079470496e-10,
+        "norm": 4.218847493575595e-15,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 10,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -351.5288298543351,
+        "E_C3": -343.70858747459914,
+        "rE": 3.396379775489529,
+        "norm": 0.0005269618367105081,
+        "reps": 16,
+        "s": 0.102
+      },
+      "relative_errors": {
+        "E_C3": 1.7777124217133178e-10,
+        "E_LOCV4": 1.383426706524915e-10,
+        "norm": 1.0547118733938987e-14,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 10,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -355.67802194100574,
+        "E_C3": -348.88700348274136,
+        "rE": 3.4220379936818466,
+        "norm": 0.0015602196357817149,
+        "reps": 208,
+        "s": 0.385
+      },
+      "relative_errors": {
+        "E_C3": 3.52980644713341e-10,
+        "E_LOCV4": 2.472643201301139e-10,
+        "norm": 1.6653345369377348e-15,
+        "rE": 1.1102230246251565e-16
+      },
+      "match": true
+    },
+    {
+      "count": 13,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -496.67066607475783,
+        "E_C3": -483.4450596784647,
+        "rE": 3.6078921865073403,
+        "norm": 1.811092008726034e-05,
+        "reps": 65,
+        "s": 0.532
+      },
+      "relative_errors": {
+        "E_C3": 2.415828648238971e-10,
+        "E_LOCV4": 1.7162160581563057e-10,
+        "norm": 2.5979218776228663e-14,
+        "rE": 4.440892098500626e-16
+      },
+      "match": true
+    },
+    {
+      "count": 13,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -459.1113654171807,
+        "E_C3": -442.03108353486505,
+        "rE": 3.605295451426423,
+        "norm": 3.807138274742325e-05,
+        "reps": 47,
+        "s": 0.368
+      },
+      "relative_errors": {
+        "E_C3": 1.587328046781522e-10,
+        "E_LOCV4": 1.1898204643756571e-10,
+        "norm": 1.454392162258955e-14,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 14,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -544.1313903260784,
+        "E_C3": -528.7313682970636,
+        "rE": 3.663034997019986,
+        "norm": 2.2581841750373017e-05,
+        "reps": 15,
+        "s": 0.19
+      },
+      "relative_errors": {
+        "E_C3": 1.9959034425198752e-10,
+        "E_LOCV4": 1.374879099458326e-10,
+        "norm": 1.4876988529977098e-14,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 14,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -487.7206533844788,
+        "E_C3": -459.34269957003124,
+        "rE": 3.469114308422047,
+        "norm": 2.5298426855686377e-05,
+        "reps": 70,
+        "s": 0.767
+      },
+      "relative_errors": {
+        "E_C3": 7.53454409974097e-10,
+        "E_LOCV4": 4.388079899442232e-10,
+        "norm": 6.8833827526759706e-15,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 4,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-oxygen.jsonl",
+      "evaluation": {
+        "E_LOCV4": -132.96317199599056,
+        "E_C3": -131.50369491586522,
+        "rE": 2.572896213506126,
+        "norm": 0.09687744656234473,
+        "reps": 252,
+        "s": 0.012
+      },
+      "relative_errors": {
+        "E_C3": 6.59472476627343e-14,
+        "E_LOCV4": 1.3211653993039363e-13,
+        "norm": 5.551115123125783e-16,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 4,
+      "grid": 10,
+      "restart": 0,
+      "reference": "alpha-shape-gen-oxygen.jsonl",
+      "evaluation": {
+        "E_LOCV4": -132.61384023770597,
+        "E_C3": -131.10402373453735,
+        "rE": 2.5625307674998075,
+        "norm": 0.11333665088578347,
+        "reps": 1100,
+        "s": 0.037
+      },
+      "relative_errors": {
+        "E_C3": 2.531308496145357e-14,
+        "E_LOCV4": 2.580158309228864e-13,
+        "norm": 1.1102230246251565e-16,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    },
+    {
+      "count": 4,
+      "grid": 14,
+      "restart": 0,
+      "reference": "alpha-shape-gen-oxygen.jsonl",
+      "evaluation": {
+        "E_LOCV4": -132.60079722778622,
+        "E_C3": -131.08149429120388,
+        "rE": 2.5609711187533915,
+        "norm": 0.11436785603271517,
+        "reps": 2940,
+        "s": 0.082
+      },
+      "relative_errors": {
+        "E_C3": 1.0058620603103918e-13,
+        "E_LOCV4": 2.0738966099997924e-13,
+        "norm": 2.220446049250313e-16,
+        "rE": 4.440892098500626e-16
+      },
+      "match": true
+    },
+    {
+      "count": 4,
+      "grid": 20,
+      "restart": 0,
+      "reference": "alpha-shape-gen-oxygen.jsonl",
+      "evaluation": {
+        "E_LOCV4": -132.6005638885327,
+        "E_C3": -131.0812625166993,
+        "rE": 2.5609716238691096,
+        "norm": 0.11436816127144221,
+        "reps": 8400,
+        "s": 0.19
+      },
+      "relative_errors": {
+        "E_C3": 1.5309975509580909e-13,
+        "E_LOCV4": 1.4499512701604544e-13,
+        "norm": 4.440892098500626e-16,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    }
+  ],
+  "environment": {
+    "pin": "03af72a",
+    "sha256": "f49585c12193a5d1c3b29949edcc0bf976c6e8d425407f8e97ee23587b0b94ff",
+    "host": "cake",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.10",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "cpu_count": 10,
+    "time_utc": "2026-12-07T17:24:21Z"
+  },
+  "wall_s": 4.824579417007044,
+  "peak_rss_MiB": 102.9375
+}

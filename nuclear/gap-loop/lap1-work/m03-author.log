@@ -1,0 +1,35 @@
+{
+ "run": {
+  "host": "tosh",
+  "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "wall_s": 88.34,
+  "wall_m03_s": 77.44,
+  "wall_m01_s": 1.03,
+  "peak_rss_mb": 164.5
+ },
+ "m03": {
+  "e_d": -2.224569999354572,
+  "e_3h": -8.116577039952478,
+  "e_3he": -7.3458792726557975,
+  "re_3h_m03": 1.8209197986115886,
+  "re_3he_m03": 2.005820917768665
+ },
+ "nucleon": {
+  "re2_p_bare": 0.6715565724186154,
+  "re2_n_bare": -0.11699230090871511,
+  "mu_p": 2.981409208509414,
+  "mu_n": -1.7682641094130818,
+  "hbarc_gev_fm": 0.1973269804
+ }
+}
+3H {'Z': 1, 'N': 2, 'E_m03': -8.116577039952478, 'lambda_m03': 0.06751909191355966, 'norm_cSc': 0.9999999999999992, 'basis': [175, 36], 'F0': 1.0, 'F0_minus_1': 0.0, 'sum_point_q0': 2.999999999999966, 'r2_point_p_m03': 3.0865496955663865, 'r2_point_n_m03': 3.476744850005541, 'r2_point_p_slope': 3.0865496959893157, 'r2_ch_independent': 3.524121666167572, 'r2_ch_slope': 3.52412166642585, 'r_ch_slope': 1.8772644103657454, 'slope_rel_diff': 7.328870843537061e-11, 'check_F0': True, 'check_slope': True}
+3He {'Z': 2, 'N': 1, 'E_m03': -7.3458792726557975, 'lambda_m03': 0.058967249043017096, 'norm_cSc': 0.9999999999999846, 'basis': [175, 36], 'F0': 0.999999999999994, 'F0_minus_1': -5.995204332975845e-15, 'sum_point_q0': 2.999999999999988, 'r2_point_p_m03': 3.623925204186941, 'r2_point_n_m03': 3.1768764062880446, 'r2_point_p_slope': 3.6239252040079495, 'r2_ch_independent': 4.236985626151199, 'r2_ch_slope': 4.2369856254994565, 'r_ch_slope': 2.0583939432235647, 'slope_rel_diff': -1.5382228824023514e-10, 'check_F0': True, 'check_slope': True}
+Traceback (most recent call last):
+  File "/home/tom/ilk-lanes/gap-loop-m03/nuclear/gap-loop/m03_basis.py", line 96, in <module>
+    main()
+  File "/home/tom/ilk-lanes/gap-loop-m03/nuclear/gap-loop/m03_basis.py", line 78, in main
+    assert abs(float(r["Q2_fm2"]) - m["q2_fm2"]) < 1e-9
+                     ~^^^^^^^^^^
+KeyError: 'Q2_fm2'

@@ -1,0 +1,243 @@
+{
+ "host": "cake",
+ "rows": [
+  {
+   "core": "magnesium",
+   "frame": "random",
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "error_MeV": 2.158114421082928,
+   "representatives": 703
+  },
+  {
+   "core": "magnesium",
+   "frame": "random",
+   "orders": [
+    7,
+    14,
+    9
+   ],
+   "error_MeV": -0.18104406899868764,
+   "representatives": 1152
+  },
+  {
+   "core": "magnesium",
+   "frame": "random",
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "error_MeV": 0.17786670084839784,
+   "representatives": 1826
+  },
+  {
+   "core": "magnesium",
+   "frame": "random",
+   "orders": [
+    9,
+    14,
+    16
+   ],
+   "error_MeV": 0.4549887674635045,
+   "representatives": 2539
+  },
+  {
+   "core": "magnesium",
+   "frame": "random",
+   "orders": [
+    20,
+    20,
+    20
+   ],
+   "error_MeV": 0.0013182560996654047,
+   "representatives": 5304
+  },
+  {
+   "core": "magnesium",
+   "frame": "long-axis-z",
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "error_MeV": 0.6155506246339826,
+   "representatives": 857
+  },
+  {
+   "core": "magnesium",
+   "frame": "long-axis-z",
+   "orders": [
+    7,
+    14,
+    9
+   ],
+   "error_MeV": 0.05190667706190766,
+   "representatives": 1366
+  },
+  {
+   "core": "magnesium",
+   "frame": "long-axis-z",
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "error_MeV": 0.025865724065596396,
+   "representatives": 2265
+  },
+  {
+   "core": "magnesium",
+   "frame": "long-axis-z",
+   "orders": [
+    9,
+    14,
+    16
+   ],
+   "error_MeV": -0.000683620142581276,
+   "representatives": 3119
+  },
+  {
+   "core": "magnesium",
+   "frame": "long-axis-z",
+   "orders": [
+    20,
+    20,
+    20
+   ],
+   "error_MeV": 6.571134971977699e-05,
+   "representatives": 6528
+  },
+  {
+   "core": "magnesium",
+   "reference_orders": [
+    32,
+    32,
+    32
+   ],
+   "E_LOCV4": -200.6459931767575
+  },
+  {
+   "core": "sulfur",
+   "frame": "random",
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "error_MeV": 4.735473938043469,
+   "representatives": 764
+  },
+  {
+   "core": "sulfur",
+   "frame": "random",
+   "orders": [
+    7,
+    14,
+    9
+   ],
+   "error_MeV": -0.14792950487662893,
+   "representatives": 1224
+  },
+  {
+   "core": "sulfur",
+   "frame": "random",
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "error_MeV": 1.6201281473181552,
+   "representatives": 2024
+  },
+  {
+   "core": "sulfur",
+   "frame": "random",
+   "orders": [
+    9,
+    14,
+    16
+   ],
+   "error_MeV": -0.047751588997755334,
+   "representatives": 2768
+  },
+  {
+   "core": "sulfur",
+   "frame": "random",
+   "orders": [
+    20,
+    20,
+    20
+   ],
+   "error_MeV": 0.2336660755558455,
+   "representatives": 5762
+  },
+  {
+   "core": "sulfur",
+   "frame": "long-axis-z",
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "error_MeV": 2.0400438156642053,
+   "representatives": 810
+  },
+  {
+   "core": "sulfur",
+   "frame": "long-axis-z",
+   "orders": [
+    7,
+    14,
+    9
+   ],
+   "error_MeV": 0.25779570707970834,
+   "representatives": 1225
+  },
+  {
+   "core": "sulfur",
+   "frame": "long-axis-z",
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "error_MeV": 0.6301341285603712,
+   "representatives": 2076
+  },
+  {
+   "core": "sulfur",
+   "frame": "long-axis-z",
+   "orders": [
+    9,
+    14,
+    16
+   ],
+   "error_MeV": 0.0177698583631809,
+   "representatives": 2813
+  },
+  {
+   "core": "sulfur",
+   "frame": "long-axis-z",
+   "orders": [
+    20,
+    20,
+    20
+   ],
+   "error_MeV": 0.018983405428173228,
+   "representatives": 5994
+  },
+  {
+   "core": "sulfur",
+   "reference_orders": [
+    32,
+    32,
+    32
+   ],
+   "E_LOCV4": -285.3579385263563
+  }
+ ]
+}

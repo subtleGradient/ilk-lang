@@ -1,0 +1,69 @@
+.version 6.0
+.target sm_61
+.address_size 64
+
+// Config-major packed xyz triples (fm). One lane per configuration.
+// Metadata per configuration: point offset, count, packet variance term
+// after COM subtraction, and finite charge shift (fm^2), all binary64.
+.visible .entry intrinsic(.param .u64 points,.param .u64 meta,.param .u64 output,.param .u32 count)
+{
+    .reg .b32 %i<8>;
+    .reg .b64 %p<6>;
+    .reg .f64 %d<19>;
+    .reg .pred %done;
+    mov.u32 %i0,%ctaid.x;
+    mov.u32 %i1,%tid.x;
+    mad.lo.u32 %i0,%i0,64,%i1;
+    ld.param.u32 %i2,[count];
+    setp.ge.u32 %done,%i0,%i2;
+    @%done ret;
+    ld.param.u64 %p0,[meta];
+    mul.wide.u32 %p1,%i0,32;
+    add.u64 %p0,%p0,%p1;
+    ld.global.v2.f64 {%d0,%d1},[%p0];
+    ld.global.v2.f64 {%d2,%d3},[%p0+16];
+    cvt.rzi.u32.f64 %i3,%d0;
+    cvt.rzi.u32.f64 %i4,%d1;
+    ld.param.u64 %p0,[points];
+    mul.wide.u32 %p1,%i3,24;
+    add.u64 %p0,%p0,%p1;
+    ld.global.f64 %d4,[%p0];
+    ld.global.f64 %d5,[%p0+8];
+    ld.global.f64 %d6,[%p0+16];
+    mov.f64 %d7,0d0000000000000000;
+    mov.f64 %d8,%d7;
+    mov.f64 %d9,%d7;
+    mov.f64 %d10,%d7;
+loop:
+    // Accumulate relative to the first point for translation stability.
+    ld.global.f64 %d11,[%p0];
+    ld.global.f64 %d12,[%p0+8];
+    ld.global.f64 %d13,[%p0+16];
+    sub.rn.f64 %d11,%d11,%d4;
+    sub.rn.f64 %d12,%d12,%d5;
+    sub.rn.f64 %d13,%d13,%d6;
+    add.rn.f64 %d7,%d7,%d11;
+    add.rn.f64 %d8,%d8,%d12;
+    add.rn.f64 %d9,%d9,%d13;
+    fma.rn.f64 %d10,%d11,%d11,%d10;
+    fma.rn.f64 %d10,%d12,%d12,%d10;
+    fma.rn.f64 %d10,%d13,%d13,%d10;
+    add.u64 %p0,%p0,24;
+    sub.u32 %i4,%i4,1;
+    setp.ne.u32 %done,%i4,0;
+    @%done bra loop;
+    mul.rn.f64 %d14,%d7,%d7;
+    fma.rn.f64 %d14,%d8,%d8,%d14;
+    fma.rn.f64 %d14,%d9,%d9,%d14;
+    div.rn.f64 %d14,%d14,%d1;
+    sub.rn.f64 %d10,%d10,%d14;
+    div.rn.f64 %d10,%d10,%d1;
+    add.rn.f64 %d10,%d10,%d2;
+    add.rn.f64 %d10,%d10,%d3;
+    sqrt.rn.f64 %d10,%d10;
+    ld.param.u64 %p0,[output];
+    mul.wide.u32 %p1,%i0,8;
+    add.u64 %p0,%p0,%p1;
+    st.global.f64 [%p0],%d10;
+    ret;
+}

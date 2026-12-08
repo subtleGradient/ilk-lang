@@ -1,0 +1,452 @@
+                                           Direct mass measurements of neutron-rich zinc and gallium isotopes: an investigation
+                                                              of the formation of the first r-process peak
+
+                                                  Andrew Jacobs,1, 2, ∗ Stylianos Nikas,3 John Ash,1 Behnam Ashrafkhani,1, 4 Ivana Belosovic,1 Julian
+                                                  Bergmann,5 Callum Brown,6 Jaime Cardona,1, 7 Eleanor Dunling,1 Timo Dickel,5, 8 Luca Egoriti,1, 2
+                                                  Gabriella Gelinas,1, 4 Zach Hockenbery,1, 9 Sakshi Kakkar,1, 7 Brian Kootte,1, 7 Ali Mollaebrahimi,1, 5
+                                                  Eleni Marina Lykiardopoulou,1, 2 Tobias Murböck,1, 5 Stefan Paul,1 Wolfgang R. Plaß,5, 8 William S.
+                                                  Porter,1, 10 Moritz Pascal Reiter,6 Alex Ridley,1 Jon Ringuette,1, 11 Christoph Scheidenberger,5, 8, 12
+                                                    Rane Simpson,1, 2 Coulter Walls,1, 7 Yilin Wang,1, 2 Jens Dilling,13, 14 and Ania Kwiatkowski1, 15
+                                                                        1
+                                                                           TRIUMF, 4004 Wesbrook Mall, Vancouver, BC V6T 2A3, Canada
+                                                                    2
+                                                                        Department of Physics and Astronomy, University of British Columbia,
+                                                                                 6224 Agricultural Rd, Vancouver, BC V6T 1Z1, Canada
+                                                                  3
+                                                                    University of Jyvaskyla, P.O. Box 35, Fl-40014 University of Jyvaskyla, Finland
+                                                                             4
+
+
+
+
+arXiv:2309.11716v2 [nucl-ex] 16 Jan 2025
+                                                                               Department of Physics and Astronomy, University of Calgary,
+                                                                               2500 University Drive NW, Calgary, AB T2N 1N4, Canada
+                                                              5
+                                                                II. Physikalisches Institut, Justus-Liebig-Universität Gießen, 35392 Gießen , Germany
+                                                                         6
+                                                                           Institute for Particle and Nuclear Physics, University of Edinburgh,
+                                                                            Peter Guthrie Tait Road, Edinburgh EH9 3FD, United Kingdom
+                                                                            7
+                                                                              Department of Physics and Astronomy, University of Manitoba,
+                                                                                    30A Sifton Road, Winnipeg, MB R3T 2N2, Canada
+                                                               8
+                                                                 GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                       9
+                                                         Department of Physics, McGill University, 3600 Rue University, Montréal, QC H3A 2T8, Canada
+                                                        10
+                                                           Department of Physics and Astronomy, University of Notre Dame, Notre Dame, IN 46556, USA
+                                                                 11
+                                                                    Department of Physics, Colorado School of Mines, Golden, Colorado 80401, USA
+                                                                                 12
+                                                                                    Helmholtz Research Academy Hesse for FAIR (HFHF),
+                                                             GSI Helmholtz Center for Heavy Ion Research, Campus Gießen, 35392 Gießen, Germany
+                                                               13
+                                                                  Oak Ridge Natonal Laboratory, 1 Bethel Valley Road, Oak Ridge, TN, 37831, USA
+                                                              14
+                                                                  Department of Physics, Duke University, 120 Science Dr, Durham, NC 27708, USA
+                                                                            15
+                                                                               Department of Physics and Astronomy, University of Victoria,
+                                                                                   3800 Finnerty Road, Victoria, BC V8P 5C2, Canada
+                                                                                                 (Dated: January 20, 2025)
+                                                           The prediction of isotopic abundances resulting from the rapid neutron capture process (r-process)
+                                                        requires high-precision mass measurements. Using TITAN’s on-line time-of-flight spectrometer,
+                                                        first time mass measurements are performed for 83 Zn and 86 Ga. These measurements reduced
+                                                        uncertainties, and are used to calculate isotopic abundances near the first r-process abundance peak
+                                                        using astrophysical conditions present during a binary neutron star (BNS) merger. Good agreement
+                                                        in abundance across a range of trajectories is found when comparing to several metal-poor stars
+                                                        while also strongly deviating from the solar r-process pattern. These findings point to a high degree
+                                                        of sensitivity to the electron fraction of a BNS merger on the final elemental abundance pattern for
+                                                        certain elements near the first r-process peak while others display universality. We find that small
+                                                        changes in electron fraction can produce distinct abundance patterns that match those of metal-poor
+                                                        stars with different classifications.
+
+
+                                              The formulation of the synthesis of elements heavier          erate r-process environment where isotope production up
+                                           than Fe identifies two processes corresponding to neu-           to A ≤ 140 occurred. Furthermore, Sr isotopes specifi-
+                                           tron captures [1]. They differentiate between an environ-        cally have been identified in the spectra [13] proving the
+                                           ment with a low neutron density (≈ 106 − 1010 cm−3 )             production of light elements around the first abundance
+                                           resulting in a slow capture process (s-process) [2], and an      peak. The blue emission is followed by a red emission
+                                           environment with a high neutron density (≈ 1020 cm−3 )           which indicates the production of heavy elements up to
+                                           leading to a rapid capture process (r-process) [3]. Since        lanthanides. Due to the path the r-process takes, nu-
+                                           then, both the s- and r-processes have been separated            cleosynthesis modeling often requires the use of nuclear
+                                           into ‘main’ and ‘weak’ components with different astro-          models to provide the necessary nuclear inputs where
+                                           physical sites correlating to each [4–9].                        data is lacking. As such, it is imperative to provide ex-
+                                                                                                            perimental data for key nuclei along the r-process path,
+                                             Significant developments have been achieved regarding
+                                                                                                            particularly mass values [14–18]. Conversely, occurring
+                                           the r-process following the detection of the Binary Neu-
+                                                                                                            close to the ‘valley of beta stability’ where almost all
+                                           tron Star (BNS) merger GW170917 [10] and its subse-
+                                                                                                            needed nuclear data is available, the s-process is compar-
+                                           quent kilonova AT2017gfo [11, 12]. From the electromag-
+                                                                                                            atively well understood [19].
+                                           netic spectrum, an early blue emission indicates a mod-
+                                                                                                                         2
+
+   For elements in the second and third r-process peaks,
+an abundance universality has been found [20]. This uni-
+versality is indicated by a small spread in the relative
+abundance pattern for elements ranging 56 ≤ Z ≤ 79 and
+furthermore matches the solar system’s r-process abun-
+dance pattern. If the same relative abundance pattern
+is applied to elements below the second r-process peak,
+there is a significantly larger scatter indicating a lack of
+universality. Recently, evidence suggest that a degree of
+universality exists for some elements between the first
+and second r-process peaks when normalized to Zr in-
+stead of Eu [21]. This points to a potential decoupling
+of the main and weak r-process. Of the elements that
+do no exhibit a universality in the region, those from         FIG. 1. The spectrum and fit (red) for A/q = 83 at 900 turns
+                                                               after 2.5 hours accumulation. 83 Ga+ has been used as the
+44 ≤ Z ≤ 50 can be explained due to fission of elements
+                                                               calibration species.
+heavier than U in the main r-process [22]. Anomalies in
+the Ge, As, and Se abundances have been detected in
+certain stars which point to an additional intermediate
+(or i-process) neutron capture [23]. Additional studies        The measurements were performed following an estab-
+of Carbon Enhance Metal Poor stars has produced con-           lished procedure [39, 43]. As a preparation step, the po-
+flicting results regarding the need for an exotic i-process    tentials of the MR-TOF-MS mirror closer to the injection
+[24–26]. As such, further investigation of this region is      trap can be lowered, and the ions are dynamically re-
+necessary.                                                     captured in the injection trap. This process, called mass
+   In simulations of potential r-process astrophysical         selective re-trapping [44–46], enables the suppression of
+sites, it has been found that light and heavy r-process el-    isobaric contamination by up to four orders of magnitude
+ements can be produced in distinct ejecta from the same        and has been utilized in several previous experiments at
+site [27–31]. Therefore, this decoupling points to the pos-    TITAN [47–50].
+sibility of investigating the nature of the weak r-process        To extract the masses of the species of interest, a data
+in a BNS merger for elements 32 ≤ Z ≤ 42.                      analysis procedure using the methodologies described in
+   In this Letter we report the first direct mass measure-     [52, 53] was performed. A resulting spectrum in which
+ments of 83 Zn and 86 Ga as well as an improved mass           the mass of 83 Zn was determined can be seen in figure
+uncertainty of 85 Ga. We revisit the formation of ele-         1. To maximize the resolving power of the system, a
+ments from 32 ≤ Z ≤ 42 with state-of-the-art r-process         time-resolved calibration (TRC) is done [52]. For the
+nucleosynthesis calculations in an astrophysical environ-      first time, a newly developed ion manipulation technique
+ment conducive to that of a BNS merger. We show that           referred to as ‘post re-trapping beam merging’ was used
+the blue kilonova can reproduce a robust weak r-process        to ensure that a TRC species was available, regardless of
+pattern for elements which exhibit universality while si-      RIB composition. This technique is performed between
+multaneously replicating the anomalous spread in Ge, As,       the isobar separation and mass measurement steps. Af-
+Se, and Sr.                                                    ter re-trapping, the isobarically purified ion ensemble is
+   High precision mass measurements were performed at          mixed with a controlled amount of calibration ions from
+TRIUMF’s Ion Trap for Atomic and Nuclear science (TI-          an off-line ion source. The now merged groups are then
+TAN) [32] located in the Isotope Separator and ACcel-          injected into the TOF analyzer for a mass measurement
+erator (ISAC) [33] facility at TRIUMF in Vancouver,            cycle.
+Canada. This facility provides access to short-lived ra-          In this particular experiment, post re-trapping beam
+dioactive isotopes involved in these processes. In this Let-   merging was used to achieve a sufficient resolving power
+ter, we report the first science results from the novel tar-   needed to separate 86 Rb+ and 86m Rb+ via a 85 Rb+ TRC.
+get developed at TRIUMF-ISAC utilizing a W-neutron             As such, an isobaric calibration species is provided for
+                                                               86
+converter [34].Resonant laser ionization [35] was used for        Ga+ . This, in turn, made the first high-precision mea-
+Zn, and standard surface ionization was employed for           surement of 86 Ga+ possible. Details on this novel tech-
+other species [36]. The radioactive ion beam (RIB) was         nique are described in [45, 46].
+reduced to a single A/q by a magnetic dipole mass sep-            The emgfit Python package [54] was then used to fit
+arator [37] and delivered to TITAN to perform high pre-        the peak centroids using a hyper-exponentially modified
+cision mass measurements using the MR-TOF-MS.                  Gaussian lineshape [55]. From the centroids, a calibra-
+   The TITAN Multiple-Reflection Time-of-Flight Mass           tion species with a previously precisely measured mass is
+Spectrometer (MR-TOF-MS) [38, 39] is based on the              used to extract the final mass of the species of interest.
+Gießen-GSI design used at the FRS Ion-Catcher [40–42].         Statistical and systematic uncertainties are determined
+                                                                                                                             3
+
+             Species Calibrant     Mass Ratio       METITAN (keV/c2 ) MEAME2020 (keV/c2 ) Difference (keV/c2 )
+               79       79
+                  Zn       Ga    1.000136781 (51)     -53430.0 (79)       -53432.3 (22)           2.3 (8.4)
+              79m
+                   Zn   79
+                           Ga     1.00013678 (16)      -52491 (14)        -52330 (150)∗           161 (151)
+               80       80
+                  Zn       Rb    1.000275561 (48)      -51661 (10)        -51648.6 (26)            -12 (11)
+               81       81
+                  Zn       Ga     1.00015146 (11)      -46209 (12)          -46200 (5)              -9 (13)
+               82       82
+                  Zn       Ga    1.000139116 (91)      -42312 (10)          -42314 (3)               2 (10)
+               83       83
+                  Zn       Ga     1.00016756 (22)      -36311 (18)            ###                    ###
+               85       85
+                  Ga       Rb     1.00053666 (15)      -39720 (14)         -39740 (40)             20 (42)
+               86       86
+                  Ga       Rb     1.00061203 (23)      -33768 (20)            ###                    ###
+
+TABLE I. Ga and Zn mass measurements with their respective calibrants, mass ratios (mspecies /mcal ), and mass excess results
+(METITAN ) compared to the most recent AME2020 mass excess (MEAME2020 ). All species were measured in the singly charged
+(1+) state. Mass Excesses (ME) and mass ratios are reported as atomic masses. Previously unmeasured species are marked as
+### . ∗ The recently published [51] mass excess is reported as -52490 (12) keV/c2 resulting in a difference of -1 (18) keV/c2 .
+
+
+using the procedures described in [52, 53]. Ultimately,          contribution to the final abundance uncertainty, a set of
+a systematic uncertainty of δm/m = 1 · 10−7 has been             100 random variations of the masses within the 1σ un-
+determined for these measurements resulting in absolute          certainty band of known masses and the reported error
+uncertainties of δm < 20 keV/c2 .                                of σth = 0.5595 MeV from FRDM2012 [60] were gener-
+   Table I provides a list of the measured masses for            ated in order to probe the effect of the isotope’s mass
+79−83
+      Zn and 85,86 Ga. The calibration species as well as        uncertainty for each astrophysical trajectory.
+the mass ratios are reported to account for any adjust-             The nuclear reaction network code GSINet was used
+ment in the calibrant masses in the future. The mass             to model the r-process and calculate the elemental abun-
+excess results (METITAN ), previous high precision mea-          dances [65]. We initialized calculations at Nuclear Sta-
+surements (MEAME2020 ) [56], and the difference between          tistical Equilibrium (NSE), setting the initial tempera-
+the two are reported.                                            ture as T0 = 10 GK. Due to the uncertainties in the
+   All results are in good agreement with literature val-        astrophysical conditions that could produce nuclei in the
+ues. The uncertainty of 85 Ga, reported by TITAN in [57],        first r-process peak region (A ≈ 82), we simulated nu-
+has been reduced by a factor ≈ 3 and is in agreement with        cleosynthesis for a set of parameterized r-process tra-
+the previous value. The excitation energy of 79m Zn is in        jectories where we treat initial electron fraction (Ye =
+agreement with the recent ISOLTRAP and JYFLTRAP                  Np /(Np + Nn )) as a free parameter to investigate. This
+measurements [51]. Lastly, first direct measurements of          range is encompased by expected electron fractions found
+83
+   Zn and 86 Ga have been performed.                             in BNS mergers.
+   To interpret the impact of these results, we use the             The expansion time scale was set as τ = 7 ms, and
+statistical model code TALYS-1.8 [58, 59] to calculate           the initial specific entropy as 15 kB / baryon. We assume
+the corresponding (n,γ) reaction rates with the new              that the density evolution of the ejecta initially follows an
+mass values. Two different mass tables were used. The            exponential expansion and at later times a homologous
+first mass table used experimental nuclear masses from           expansion [66].We evolve our abundances assuming NSE
+AME2020 and, where experimental data is unavailable,             for T ≥ 6 GK, before changing to the full nuclear network
+the FRDM2012 mass tables [60] (referred to henceforth            calculations.
+as AME+FRDM). The second mass table used the same                   Previous work near the first r-process peak has shown
+combination of AME2020 and FRDM2012, but included                a good agreement between parts of the solar r-process
+the new and improved TITAN mass values in place of               abundances and predictions from network calculations
+either AME2020 or FRDM2012 values (referred to as                [57]. However, due to its age, the Sun has likely un-
+AME+FRDM+TITAN).                                                 dergone several enrichment events [67]. Additionally, the
+   The transmission coefficients for the formation of            underlying assumptions which subtract only the s- and
+the compound nucleus are calculated from a spheri-               p-processes could be insufficient [68, 69]. As such, metal-
+cal neutron-nucleus optical potential using the Koning-          poor (i.e. old) stars offer additional insights due to expe-
+Delaroche globally fitted parameters [61]. The Back-             riencing fewer enrichment events. In this work we explore
+Shifted Fermi Gas model is used [62, 63] to describe level       the abundances of r-process enriched stars from [21] as
+densities, and the Kopecky-Uhl generalized Lorentzian            well as the r/s-star HD94028 [70] which has been a mo-
+[64] is used for the γ strength functions. The reaction          tivating factor in probing the i-process.
+rates were calculated for each mass table using the cor-            Following the calculation of each elemental abundance,
+responding central mass values to calculate the reaction         the results were normalized for each value of Ye to the
+Q-values. In order to determine the mass uncertainty’s           abundance of Zr (Z = 40). To allow comparison, this
+                                                                                                                         4
+
+
+
+
+                                                                 FIG. 3.     (Top) The difference in abundance between
+                                                                 the AME+FRDM and AME+FRDM+TITAN datasets for
+                                                                 a range of Ye matching that seen in figure 2.    (Bot-
+                                                                 tom) The percent difference between AME+FRDM and
+                                                                 AME+FRDM+TITAN results for Ye = 0.34 and their cor-
+                                                                 responding relative uncertainties to 1σ.
+FIG. 2. (Top) Calculated elemental abundances of the 1st
+r-process peak for a wide range of Ye normalized to Zr using
+AME2020 and new TITAN mass data compared to the abun-
+dance patterns of the stars used in [21], HD94028 [70], and      same Ye values as those seen in Figure 2 (again normal-
+the solar r-process pattern [73]. (Bottom) The difference (in    ized to Zr). The updated TITAN mass values predict a
+dex) between the dispersion of the stellar population and net-   decrease in 32 ≤ Z ≤ 35 with Br having the most signif-
+work calculations using the new TITAN results for the range
+of Ye above.
+                                                                 icant drop. Other elements remain relatively unaffected.
+                                                                 While no Br abundances have been measured outside of
+                                                                 the solar system, this reduction in Ge, As, and Se bring
+procedure was also applied to the measured abundance             the calculations into better general agreement with the
+patterns of all stellar data. In Figure 2, the resulting         metal-poor stars. The agreement for Ge is slightly wors-
+abundances for a selection of Ye is shown from Z = 32−44         ened by ≈ 5%, and the agreement for As and Se is im-
+compared to the observed abundance patterns. It can              proved by 11% and 21% respectively. Furthermore, the
+be seen that the solar r-process pattern strongly devi-          spread in distribution due to varying Ye is reduced by
+ates from the distribution of metal-poor stars for several       ≈ 10%. In the lower panel, the change in abundance is
+elements. By varying Ye in a narrow range (which is              shown for Ye = 0.34 with the respective uncertainties of
+within the range of Ye estimated from a blue kilonova            both datasets calculated from the Monte Carlo methods
+[71, 72]), the resulting TITAN abundance pattern can             described above. The new mass values reduce the abun-
+match the varying abundance patterns of the metal-poor           dance uncertainty due to the nuclear masses by a factor
+stars. However, a strong odd-even effect from Z = 38−40          of 2 for Z < 40.
+is not reproduced for any value of Ye , and abundances              Based on both observational data and simulation work
+for Mo and Ru (Z = 42 and 44 respectively) are slightly          a spread in both Ye in r-process events as well as in fi-
+under-predicted.                                                 nal elemental abundance distributions is to be expected.
+   In the lower plot of figure 2, the dispersion of the          Therefore, model predictions should closely match the
+stellar data and TITAN calculations is shown. The dif-           trends between element pairs near the first r-process
+ference in the mean values between the stellar and TI-           peak. In figure 4, our calculations are compared with
+TAN results are calculated as log(X stellar /Zrstellar ) −       those of the metal-poor stars in figure 2.
+log(X TITAN /ZrTITAN ), while the dispersion is calculated          For the pair Ge/Se and As/Se, a positive linear re-
+as the standard deviation. The dispersions and/or mean           lationship is expected spanning approximately an order
+values match well for many elements with the Z = 38−40           of magnitude for each ratio. The TITAN results match
+region again providing a source of tension.                      this trend exceptionally well. For the pair Ge/Se and
+   In Figure 3, the abundance results are compared be-           Se/Zr, a negative approximately linear relationship is ex-
+tween the two different datasets (AME+FRDM and TI-               pected. Again, our calculations align with expectations.
+TAN). In the upper panel, the differences in abundance           Lastly, for the pair Sr/Zr and Zr/Mo, a flat relationship
+between AME+FRDM and TITAN are shown for the                     is expected (i.e., as the ratio Sr/Zr changes there should
+                                                                                                                               5
+
+                                                                  of this result is the calling to question the explicit need
+                                                                  for an i-process to explain the observed abundances in a
+                                                                  star such as HD94028. To further test these conclusions,
+                                                                  additional abundance observations of the first r-process
+                                                                  peak in metal-poor stars (particularly such as those in
+                                                                  Reticulum II [74]) would prove useful.
+                                                                     We would like to thank the Targets and Ion Source
+                                                                  group at TRIUMF. Particularly, thank J. Lassen for the
+                                                                  Zn laser development as well as A. Gottberg for the
+                                                                  proton-to-neutron converter target development. Ad-
+                                                                  ditionally, we would like to thank N. Vassh for fruit-
+                                                                  ful discussion pertaining to our results. This work
+                                                                  was supported by the Natural Sciences and Engineer-
+                                                                  ing Research Council (NSERC) of Canada under Grants
+                                                                  No. SAPIN-2018-00027, No. RGPAS-2018-522453, and
+                                                                  No. SAPPJ-2018-00028, the National Research Coun-
+                                                                  cil (NRC) of Canada through TRIUMF, the Canada-UK
+                                                                  Foundation, the UK Science and Technology Facilities
+                                                                  Council (STFC) No. ST/V001051/1, German institu-
+FIG. 4. Comparison of logarithmic ratios of key element pairs     tions DFG (grants FR 601/3-1, contract no. 422761894
+between TITAN results (with an additional color scale axis for    and SFB 1245 and through PRISMA Cluster of Excel-
+Ye = 0.33 − 0.36 in steps of 0.002) and observations of various   lence), BMBF (grants 05P21RGFN1 and 05P24RG4),
+metal-poor stars. The trends in ratios from observational         and by the JLU and GSI under the JLU-GSI strategic
+stellar data matches that of the Ye range produced by a blue      Helmholtz partnership agreement.
+kilonova.
+
+
+
+be no change in Zr/Mo). While our absolute value of
+                                                                    ∗
+Zr/Mo is slightly off, our calculations predict a flat re-             Current address: Physics Division, Argonne National
+lationship between the ratios. Thus, not only do our                   Laboratory, Lemont, Illinois, USA; Corresponding au-
+calculations project the correct spreads in abundance for              thor: ajacobs@anl.gov
+non-universal elements near the first r-process peak, they         [1] E. M. Burbidge, G. R. Burbidge, W. A. Fowler, and
+                                                                       F. Hoyle, Synthesis of the elements in stars, Rev. Mod.
+also are capable of recreating key elements that reflect
+                                                                       Phys. 29, 547 (1957).
+universality in this region. As such, we conclude that             [2] F. Käppeler, R. Gallino, S. Bisterzo, and W. Aoki, The
+our weak r-process calculations are capable of explaining              s process: Nuclear physics, stellar models, and observa-
+the general distribution of elemental abundances from                  tions, Rev. Mod. Phys. 83, 157 (2011).
+32 ≤ Z ≤ 42 for a variety of stars.                                [3] C. J. Horowitz et al., r-process nucleosynthesis: connect-
+   In summary, we have performed high precision mass                   ing rare-isotope beam facilities with the cosmos, Journal
+                                                                       of Physics G: Nuclear and Particle Physics 46, 083001
+measurements of neutron rich Zn and Ga isotopes includ-                (2019).
+ing first time measurements of 83 Zn and 86 Ga. These              [4] N. Prantzos, M. Hashimoto, and K. Nomoto, The s-
+measurements were enabled by the development of the                    process in massive stars-yields as a function of stel-
+new ISAC proton-to-neutron converter target as well as                 lar mass and metallicity, Astron. Astrophys. 234, 211
+the MR-TOF-MS beam merging technique. With these                       (1990).
+new mass values, state-of-the-art r-process network cal-           [5] M. Busso, R. Gallino, and G. Wasserburg, Nucleosyn-
+culations were performed for trajectories conducive to the             thesis in asymptotic giant branch stars: Relevance for
+                                                                       galactic enrichment and solar system formation, Annual
+astrophysical environment of a BNS merger’s neutrino                   Review of Astronomy and Astrophysics 37, 239 (1999).
+drive winds which produce a weak r-process. We find                [6] C. Winteler et al., Magnetorotationally driven super-
+that, by varying the initial electron fraction, Ye , we can            novae as the origin of early galaxy r-process elements?,
+reproduce the abundance patterns of a variety of metal-                Astrophys. J. Lett. 750, L22 (2012).
+poor stars. Furthermore, we find that by varying Ye , we           [7] S. Wanajo, The r-process in proto-neutron-star wind re-
+reproduce the correlations between key elemental ratios                visited, Astrophys. J. Lett. 770, L22 (2013).
+                                                                   [8] S. Wanajo, B. Müller, H.-T. Janka, and A. Heger, Nu-
+of these metal-poor stars which show both universality
+                                                                       cleosynthesis in the innermost ejecta of neutrino-driven
+and variations. Ultimately, our results point to small                 supernova explosions in two dimensions, Astrophys. J.
+differences in Ye at a given astrophysical site produc-                852, 40 (2018).
+ing large observed deviations for certain elements and             [9] D. M. Siegel, J. Barnes, and B. D. Metzger, Collapsars
+little to no change for other elements. A consequence                  as a major source of r-process elements, Nature 569, 241
+                                                                                                                                  6
+
+     (2019).                                                       [28] O. Just, A. Bauswein, R. A. Pulpillo, S. Goriely, and
+[10] B. P. Abbott et al., GW170817: observation of gravita-             H.-T. Janka, Comprehensive nucleosynthesis analysis for
+     tional waves from a binary neutron star inspiral, Phys.            ejecta of compact binary mergers, Monthly Notices of the
+     Rev. Lett. 119, 161101 (2017).                                     Royal Astronomical Society 448, 541 (2015).
+[11] B. P. Abbott et al., Gravitational waves and gamma-rays       [29] N. Nishimura, T. Takiwaki, and F.-K. Thielemann, The
+     from a binary neutron star merger: GW170817 and GRB                r-process nucleosynthesis in the various jet-like explo-
+     170817A, Astrophys. J. Lett. 848, L13 (2017).                      sions of magnetorotational core-collapse supernovae, As-
+[12] D. Kasen, B. Metzger, J. Barnes, E. Quataert, and                  trophys. J. 810, 109 (2015).
+     E. Ramirez-Ruiz, Origin of the heavy elements in binary       [30] D. Radice et al., Dynamical mass ejection from binary
+     neutron-star mergers from a gravitational-wave event,              neutron star mergers, Monthly Notices of the Royal As-
+     Nature 551, 80 (2017).                                             tronomical Society 460, 3255 (2016).
+[13] D. Watson et al., Identification of strontium in the merger   [31] S. Fujibayashi et al., Comprehensive study of mass ejec-
+     of two neutron stars, Nature 574, 497 (2019).                      tion and nucleosynthesis in binary neutron star mergers
+[14] S. Brett, I. Bentley, N. Paul, R. Surman, and A. Apra-             leaving short-lived massive neutron stars, The Astrophys-
+     hamian, Sensitivity of the r-process to nuclear masses,            ical Journal 942, 39 (2023).
+     The European Physical Journal A 48, 1 (2012).                 [32] J. Dilling, P. Bricault, M. Smith, and H. J. Kluge, The
+[15] A. Aprahamian, I. Bentley, M. Mumpower, and                        proposed TITAN facility at ISAC for very precise mass
+     R. Surman, Sensitivity studies for the main r pro-                 measurements on highly charged short-lived isotopes,
+     cess: nuclear masses, AIP Advances 4, 041101 (2014),               Nuclear Instruments and Methods in Physics Research
+     https://doi.org/10.1063/1.4867193.                                 Section B: Beam Interactions with Materials and Atoms
+[16] M. R. Mumpower et al., Impact of individual nuclear                204, 492 (2003).
+     masses on r-process abundances, Phys. Rev. C 92,              [33] G. C. Ball et al., Physics with reaccelerated radioactive
+     035807 (2015).                                                     beams at TRIUMF-ISAC, J. Phys. G Nuc. Part. Phys.
+[17] M. Mumpower, R. Surman, D. L. Fang, M. Beard, and                  38, 10.1088/0954-3899/38/2/024003 (2011).
+     A. Aprahamian, The impact of uncertain nuclear masses         [34] L. Egoriti et al., Development of a proton-to-neutron
+     near closed shells on the r-process abundance pattern, J.          converter for radioisotope production at ISAC-TRIUMF,
+     Phys. G Nucl. Part. Phys. 42, 034027 (2015).                       Journal of Physics: Conference Series 1067, 082022
+[18] X. F. Jiang, X. H. Wu, and P. W. Zhao, Sensitivity study           (2018).
+     of r-process abundances to nuclear masses, Astrophys. J.      [35] J. Lassen et al., Current developments with TRIUMF’s
+     915, 29 (2021).                                                    titanium-sapphire laser based resonance ionization laser
+[19] R. Reifarth, C. Lederer, and F. Käppeler, Neutron reac-           ion source, Hyperfine Interact. 238, 33 (2017).
+     tions in astrophysics, Journal of Physics G: Nuclear and      [36] M. Dombsky et al., Commissioning and initial op-
+     Particle Physics 41, 053101 (2014).                                eration of a radioactive beam ion source at isac,
+[20] J. J. Cowan et al., Origin of the heaviest elements:               Review of Scientific Instruments 71, 978 (2000),
+     The rapid neutron-capture process, Reviews of Modern               https://doi.org/10.1063/1.1150364.
+     Physics 93, 015002 (2021).                                    [37] P. Bricault, R. Baartman, M. Dombsky, A. Hurst,
+[21] I. U. Roederer et al., The r-process alliance: Abundance           C. Mark, G. Stanford, and P. Schmor, TRIUMF-ISAC
+     universality among some elements at and between the                target station and mass separator commissioning, Nu-
+     first and second r-process peaks, The Astrophysical Jour-          clear Physics A 701, 49 (2002).
+     nal 936, 84 (2022).                                           [38] C. Jesch et al., The MR-TOF-MS isobar separator for the
+[22] I. U. Roederer et al., Element abundance patterns in stars         TITAN facility at TRIUMF, Hyperfine Interact. 235, 97
+     indicate fission of nuclei heavier than uranium, Science           (2015).
+     382, 1177 (2023).                                             [39] M. Reiter et al., Commissioning and performance of ti-
+[23] I. U. Roederer, A. I. Karakas, M. Pignatari, and F. Her-           tan’s multiple-reflection time-of-flight mass-spectrometer
+     wig, The diverse origins of neutron-capture elements in            and isobar separator, Nucl. Instruments Methods Phys.
+     the metal-poor star hd 94028: possible detection of prod-          Res. Sect. A Accel.Spectrometers, Detect. Assoc. Equip.
+     ucts of i-process nucleosynthesis, The Astrophysical Jour-         1018, 165823 (2021).
+     nal 821, 37 (2016).                                           [40] W. R. Plaß, T. Dickel, and C. Scheidenberger, Multiple-
+[24] Karinkuzhi, D. et al., Low-mass low-metallicity AGB                reflection time-of-flight mass spectrometry, Int. J. Mass
+     stars as an efficient i-process site explaining cemp-rs            Spectrom. 349-350, 134 (2013), 100 years of Mass Spec-
+     stars, A&A 645, A61 (2021).                                        trometry.
+[25] Hansen, T. T. et al., Evidence for multiple nucleosyn-        [41] T. Dickel et al., A high-performance multiple-reflection
+     thetic processes from carbon-enhanced metal-poor stars             time-of-flight mass spectrometer and isobar separator for
+     in the Carina dwarf spheroidal galaxy, A&A 674, A180               the research with exotic nuclei, Nucl. Instruments Meth-
+     (2023).                                                            ods Phys. Res. Sect. A Accel.Spectrometers, Detect. As-
+[26] L. Mashonkina et al., The Pristine Inner Galaxy                    soc. Equip. 777, 172 (2015).
+     Survey (PIGS) VII: a discovery of the first in-               [42] T. Dickel et al., Dynamical time focus shift in multiple-
+     ner Galaxy CEMP-r/s star, Monthly Notices                          reflection time-of-flight mass spectrometers, Int. J. Mass
+     of the Royal Astronomical Society 523, 2111                        Spectrom. 412, 1 (2017).
+     (2023),         https://academic.oup.com/mnras/article-       [43] E. Leistenschneider et al., Dawning of the N = 32 shell
+     pdf/523/2/2111/50503400/stad1536.pdf.                              closure seen through precision mass measurements of
+[27] S. Wanajo et al., Production of all the r-process nuclides         neutron-rich titanium isotopes, Phys. Rev. Lett. 120,
+     in the dynamical ejecta of neutron star mergers, The As-           062503 (2018).
+     trophysical Journal Letters 789, L39 (2014).                  [44] T. Dickel et al., Isobar separation in a multiple-reflection
+                                                                                                                                 7
+
+     time-of-flight mass spectrometer by mass-selective re-             113, 2841 (2012), special Issue on Nuclear Reaction
+     trapping, Journal of The American Society for Mass                 Data.
+     Spectrometry 28, 1079 (2017).                                 [60] P. Möller, A. Sierk, T. Ichikawa, and H. Sagawa, Nuclear
+[45] A. Jacobs, Refinement of the First r-process Abundance             ground-state masses and deformations: FRDM(2012),
+     Peak Via High-Precision Mass Measurements, Ph.D. the-              Atomic Data and Nuclear Data Tables 109-110, 1
+     sis, University of British Columbia (2023).                        (2016).
+[46] A. Jacobs et al., Nucl. Instruments Methods Phys.             [61] A. Koning and J. Delaroche, Local and global nucleon
+     Res. Sect. A Accel.Spectrometers, Detect. Assoc. Equip.            optical models from 1 keV to 200 MeV, Nuclear Physics
+     (2023, in prepartaion).                                            A 713, 231–310 (2003).
+[47] S. Beck et al., Mass measurements of neutron-deficient        [62] W. Dilg, W. Schantl, H. Vonach, and M. Uhl, Level den-
+     Yb isotopes and nuclear structure at the extreme proton-           sity parameters for the back-shifted fermi gas model in
+     rich side of the N = 82 shell, Phys. Rev. Lett. 127,               the mass range 40< A < 250, Nuclear Physics A 217,
+     112501 (2021).                                                     269–298 (1973).
+[48] I. Mukul et al., Examining the nuclear mass surface of        [63] A. Gilbert and A. G. W. Cameron, A composite
+     Rb and Sr isotopes in the A ≈ 104 region via precision             nuclear-level density formula with shell corrections,
+     mass measurements, Phys. Rev. C 103, 044320 (2021).                Canadian Journal of Physics 43, 1446–1496 (1965),
+[49] C. Izzo et al., Mass measurements of neutron-rich indium           http://dx.doi.org/10.1139/p65-139.
+     isotopes for r-process studies, Phys. Rev. C 103, 025811      [64] J. Kopecky and M.Uhl, Test of gamma-ray strength func-
+     (2021).                                                            tions in nuclear reaction model calculations, Phys. Rev.
+[50] W. S. Porter et al., Mapping the N = 40 island of inver-           C 41, 1941 (1990).
+     sion: Precision mass measurements of neutron-rich Fe          [65] J. d. J. Mendoza-Temis et al., Nuclear robustness of the r
+     isotopes, Phys. Rev. C 105, L041301 (2022).                        process in neutron-star mergers, Phys. Rev. C 92, 055805
+[51] L. Nies et al., Further evidence for shape coexistence in          (2015).
+     79   m
+        Zn near doubly magic 78 Ni, Phys. Rev. Lett. 131,          [66] J. Lippuner and L. F. Roberts, r-process lanthanide pro-
+     222503 (2023).                                                     duction and heating rates in kilonovae, Astrophys. J.
+[52] S. Ayet San Andrés et al., High-resolution, accurate              815, 82 (2015).
+     multiple-reflection time-of-flight mass spectrometry for      [67] S. Goriely, Uncertainties in the solar system r-abundance
+     short-lived, exotic nuclei of a few events in their                distribution, Astron. Astrophys. 342, 881 (1999).
+     ground and low-lying isomeric states, Phys. Rev. C 99,        [68] S. Bisterzo, C. Travaglio, M. Wiescher, F. Käppeler, and
+     10.1103/PhysRevC.99.064313 (2019).                                 R. Gallino, Galactic chemical evolution: The impact of
+[53] S. F. Paul et al., Mass measurements of 60−63 Ga reduce x-         the 13c-pocket structure on the s-process distribution,
+     ray burst model uncertainties and extend the evaluated             The Astrophysical Journal 835, 97 (2017).
+     T = 1 isobaric multiplet mass equation, Phys. Rev. C          [69] B. Côté et al., i-process contribution of rapidly ac-
+     104, 065803 (2021).                                                creting white dwarfs to the solar composition of first-
+[54] S. F. Paul, emgfit - Fitting of time-of-flight mass spectra        peak neutron-capture elements, The Astrophysical Jour-
+     with hyper-EMG models (2020).                                      nal 854, 105 (2018).
+[55] S. Purushothaman and thers, Hyper-EMG: A new prob-            [70] I. U. Roederer et al., Detailed chemical abundances in
+     ability distribution function composed of exponentially            the r-process-rich ultra-faint dwarf galaxy reticulum 2,
+     modified gaussian distributions to analyze asymmetric              Astron. J. 151, 82 (2016).
+     peak shapes in high-resolution time-of-flight mass spec-      [71] S. Wanajo, Physical conditions for the r-process. I. ra-
+     trometry, Int. J. Mass Spectrom. 421, 245 (2017).                  dioactive energy sources of kilonovae, Astrophys. J. 868,
+[56] M. Wang, W. J. Huang, F. G. Kondev, G. Audi, and                   65 (2018).
+     S. Naimi, The AME 2020 atomic mass evaluation (II).           [72] M.-R. Wu, J. Barnes, G. Martı́nez-Pinedo, and B. D.
+     Tables, graphs and references, Chinese Physics C 45,               Metzger, Fingerprints of heavy-element nucleosynthesis
+     10.1088/1674-1137/abddaf (2021).                                   in the late-time lightcurves of kilonovae, Phys. Rev. Lett.
+[57] M. Reiter et al., Mass measurements of neutron-rich gal-           122, 062701 (2019).
+     lium isotopes refine production of nuclei of the first r-     [73] N. Prantzos, C. Abia, S. Cristallo, M. Limongi, and
+     process abundance peak in neutron-star merger calcula-             A. Chieffi, Chemical evolution with rotating massive star
+     tions, Phys. Rev. C 101, 025803 (2020).                            yields II. a new assessment of the solar s-and r-process
+[58] A. J. Koning, S. Hilaire, and M. C. Duijvestijn, Talys-1.0,        components, Monthly Notices of the Royal Astronomical
+     Proceedings of the International Conference on Nuclear             Society 491, 1832 (2020).
+     Data for Science and Technology, (2008).                      [74] A. P. Ji, A. Frebel, A. Chiti, and J. D. Simon, R-
+[59] A. Koning and D. Rochman, Modern nuclear data evalu-               process enrichment from a single event in an ancient
+     ation with the talys code system, Nuclear Data Sheets              dwarf galaxy, Nature 531, 610 (2016).
+

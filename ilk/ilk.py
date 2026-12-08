@@ -584,8 +584,10 @@ def device_sys_libs(T: Tier) -> list:
 
 
 def device_tiers(prog: Program) -> list:
-    """Device tiers used here: buildable, and their runtime finds a device for them (device_probe)."""
-    return [t for t in buildable_device_tiers(prog) if device_probe(prog, t)[0]]
+    """Device tiers used here: buildable, holding a cell of some column, and their runtime finds a device for them
+    (device_probe). A shared package's (@uses) device tier whose kernels this package does not import is not used."""
+    return [t for t in buildable_device_tiers(prog)
+            if any(c.impl(t) for c in prog.columns) and device_probe(prog, t)[0]]
 
 
 def device_probe(prog: Program, tier: str) -> tuple:

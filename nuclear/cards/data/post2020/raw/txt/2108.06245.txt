@@ -1,0 +1,664 @@
+                                              Alpha-decay-correlated mass measurement of 206,207g,m Ra using an α-TOF detector
+                                                     equipped multi-reflection time-of-flight mass spectrograph system
+                                                   T. Niwase,1, 2, 3, ∗ M. Wada,1 P Schury,1 P. Brionnet,2 S. D. Chen,4, 1 T. Hashimoto,5 H. Haba,2
+                                                    Y. Hirayama,1 D. S. Hou,6, 7, 8 S. Iimura,9, 2, 1 H. Ishiyama,2 S. Ishizawa,10, 2 Y. Ito,11 D. Kaji,3
+                                                    S. Kimura,2 J. Liu,4, 1 H. Miyatake,1 J. Y. Moon,5 K. Morimoto,2 K. Morita,3, 12 D. Nagae,3, 12
+                                               M. Rosenbusch,1 A. Takamine,3 T. Tanaka,13 Y. X. Watanabe,1 H. Wollnik,14 W. Xian,4, 1 and S. X. Yan15
+                                                                     1
+                                                                          KEK Wako Nuclear Science Center, Wako, Saitama 351-0198, Japan
+                                                             2
+                                                               RIKEN Nishina Center for Accelerator-Based Science, Wako, Saitama 351-0198, Japan
+                                                                    3
+                                                                      Department of Physics, Kyushu University, Nishi-ku, Fukuoka 819-0395, Japan
+                                                                          4
+                                                                            Department of Physics, The University of Hong Kong, Hong Kong
+                                                                5
+                                                                  Institute for Basic Science, 70, Yuseong-daero 1689-gil, Yusung-gu, Daejeon, Korea
+                                                                 6
+                                                                   Institute of Modern Physics, Chinese Academy of Science, Lanzhou 730000, China
+                                                                           7
+                                                                             University of Chinese Academy of Science, Beijing 100049, China
+
+
+
+
+arXiv:2108.06245v2 [nucl-ex] 19 Oct 2021
+                                                             8
+                                                               School of Nuclear Science and Technology, Lanzhou University, Lanzhou, 730000, China
+                                                                                 9
+                                                                                   Department of Physics, Osaka University, Osaka, Japan
+                                                               10
+                                                                  Graduate School of Science and Engineering, Yamagata University, Yamagata, Japan
+                                                                              11
+                                                                                 Japan Atomic Energy Agency(JAEA), Tokai, Ibaraki, Japan
+                                                       12
+                                                          Research Center for SuperHeavy Elements, Kyushu University, Nishi-ku, Fukuoka 819-0395, Japan
+                                                                              13
+                                                                                 Department of Nuclear Physics, Research School of Physics,
+                                                            The Australian National University, Canberra, Australian Capital Territory 2601, Australia
+                                                                              14
+                                                                                 New Mexico State University, Las Cruces, NM 88001, USA
+                                                  15
+                                                     Institute of Mass Spectrometer and Atmospheric Environment, Jinan University,Guangzhou, 510632, China
+                                                                                                 (Dated: October 20, 2021)
+                                                           The atomic masses of the isotopes 206,207 Ra have been measured via decay-correlated mass spec-
+                                                        troscopy using a multi-reflection time-of-flight mass spectrograph equipped with an α-TOF detector.
+                                                        The Ra isotopes were produced as fusion-evaporation products in the 51 V+159 Tb reaction system
+                                                        and delivered by the gas-filled recoil ion separator GARIS-II at RIKEN. The α-TOF detector pro-
+                                                        vides for high-accuracy mass measurements by correlating time-of-flight signals with subsequent
+                                                        α-decay events. The masses of 206 Ra and 207g,m Ra were directly measured using a multi-reflection
+                                                        time-of-flight mass spectrograph equipped with an α-TOF detector. The mass excesses of 206,207g Ra
+                                                        and the excitation energy of 207m Ra were determined to be ME=3540(50) keV/c2 , 3538(15) keV/c2 ,
+                                                        and Eex = 552(42) keV, respectively. The α-decay branching ratio of 207m Ra, bα = 0.26(20), was
+                                                        directly determined from decay-correlated time-of-flight signals, and the reduced alpha width of
+                                                        207m
+                                                             Ra was calculated to be δ 2 = 43+68
+                                                                                               −34 keV from the branching ratio. The spin-parity of
+                                                                                                                                                    207m
+                                                                                                                                                         Ra
+                                                        was confirmed to be J π = 13/2− from decay correlated mass measurement results.
+
+
+                                                            I.     INTRODUCTION                            states [1, 2].
+
+                                              The structure of heavy and superheavy nuclides are              The structure of γ-transitioning isomers has been stud-
+                                           strongly influenced by shell effects, and investigations of     ied with high precision based on γ-ray spectroscopy.
+                                           the ground and excited state properties provide us im-          However, there are still many nuclides in which the iso-
+                                           portant information for the understanding of these nu-          meric states undergo direct α- or β-decay, precluding the
+                                           clides. The binding energy of the ground state nuclide,         application of γ-ray spectroscopy. Separately, there have
+                                           as a direct mapping of the shell structure, is best deter-      been a number of decay spectroscopy measurements as-
+                                           mined by atomic mass measurements. However, for many            sisted by mass separation, utilizing both Penning traps
+                                           nuclides the atomic masses have only been indirectly de-        and multi-reflection time-of-flight mass spectrographs
+                                           termined through decay and reaction Q-values. To pre-           (MRTOF-MS). The first experiment where such trap-
+                                           clude possible errors, which can compound in long de-           assisted decay spectroscopy was performed with REX-
+                                           cay chains, requires direct measurements. An exemplary          TRAP at CERN/ISOLDE for conversion electron stud-
+                                           case of such was the direct mass measurement of 150 Ho          ies [3]. Since then, several experiments have been per-
+                                           by Penning-trap mass spectrometry at CERN/ISOLDE,               formed using high-resolution mass separators coupled
+                                           wherein they found that the indirect measurements, from         with a decay station [4–8]. Apart from an effort to mea-
+                                           by β-decay spectroscopy, had an 800 keV discrepancy             sure half-lives using variable storage time in an ion trap
+                                           due to a misidentification of the excited and ground            connected to an MRTOF [9], until now when perform-
+                                                                                                           ing trap-assisted decay spectroscopy the mass determi-
+                                                                                                           nations and decay measurements were performed inde-
+                                                                                                           pendently; the mass spectrometers have always been em-
+                                           ∗ tniwase@post.kek.jp
+                                                                                                           ployed as high-resolution mass separators.
+                                                                                                                                                            2
+
+                                                                                            TOF signal
+   Recently, we have developed a novel detector, which                                                                 α-TOF
+                                                                                                                       detector
+we refer to as an α-TOF [10], that can simultaneously                                                            α-decay                 Ejection
+measure ion implantation (to deduce time-of-flight) and                                                          signal                   mirror
+
+
+
+
+                                                                                                                                                     MRTOF-MS
+subsequent α-decay events from implanted ions. From
+these correlated signals, we can perform mass and decay
+spectroscopy for multiple nuclides simultaneously. We                                   Secondary electron
+                                                                                                                Incoming ions
+                                                                                            trajectory
+                                                                   Primary beam
+have previously described the use of this decay-correlated         Evaporation residues
+                                                                   He Gas-filled region                                                  Injection
+mass spectroscopy to suppress background. Other nu-                Ta beam dump
+                                                                                              0.5μm Mylar windows
+                                                                                                                                           mirror
+clear properties can be inferred using the detector; the                    GARIS-II                 Rotatable
+                                                                                                     energy    Cryogenic
+life-time of each nuclide, for instance, can be determined                                           degraders helium gas cell
+                                                                                                                                        Steerers
+                                                                                                                                         Flat trap
+from the time intervals between the time-of-flight sig-       Rotation
+                                                              Target
+                                                                                                                       QPIG
+nal and the decay signal. In this paper, we report on         wheel
+                                                                                                                            Analyte     Reference
+the decay-correlated mass spectroscopy of 206,207 Ra us-                                        D2
+                                                                                                                          linear trap   linear trap
+                                                                                                                      RF carpet
+ing an MRTOF-MS equipped with an α-TOF detector,                                                                                                Thermal
+                                                                         Q1 D1     Q2     Q3 Insertable Si-detector array                      ion source
+demonstrating several capabilities beyond atomic mass
+determination.
+                                                              FIG. 1.       Sketch of the experimental setup. Fusion-
+                                                              evaporation product ions are separated from the primary
+                                                              beam (projectile) using the gas-filled recoil ion separator
+                 II.   EXPERIMENTS                            GARIS-II. The ions are stopped and thermalized in the high-
+                                                              purity helium gas cell and subsequently transported and
+   Decay-correlated mass measurements were performed          stored in the multiple radio-frequency ion traps before being
+at the SHE-Mass-II facility, jointly operated under the       sent to an MRTOF-MS for mass analysis. The ion detector at
+auspices of RIKEN Nishina Center and KEK Wako Nu-             the end of the MRTOF-MS can detect both ion implantation
+                                                              and subsequent α-decay.
+clear Science Center, within the RIKEN RI Beam Fac-
+tory. The experimental setup is shown in Fig. 1. A pri-
+mary beam of 51 V13+ was prepared [11], pre-accelerated
+by the RILAC-II linear accelerator, and injected into the     MRTOF-MS. In this experiment, the MRTOF-MS was
+RIKEN Ring Cyclotron (RRC) where it was accelerated           optimized to produce a time focus after 266 laps.
+to 306.0 MeV and impinged upon targets in front of the           If the mean time between ion implantations is too short
+gas-filled recoil ion separator GARIS-II [12].                compared to the α-decay half-life, subsequent ion implan-
+   Sixteen targets of 159 Tb, produced by sputtering onto     tation may occur prior to α-decay. Such events can im-
+3.0-µm thick Ti backing foils and having an average           pede decay-correlation and decay spectroscopy. There-
+thickness of 460-µg/cm2 , were mounted on a 16-sector         fore, for the α-decay correlated measurements of 207m Ra
+rotating target wheel [13], which rotated at 2000 revolu-     (T1/2 =59 ms), the incoming rate of total ion of 207 Ra2+
+tions per minute during the beam irradiation. While the       at the MRTOF-MS was limited to about 0.2 cps by reduc-
+peak cross-section for the desired reactions occurs well-     ing the primary beam current to approximately 100 pnA,
+below 306.0 MeV, the RRC could not deliver a lower            corresponding to an impinging beam of 6.2 × 1012 parti-
+energy beam. As such, 12.5-µm Al foil energy degraders        cles per second.
+were also mounted on the target wheel [14], upstream             Two measurement runs were performed. The first was
+of the targets. By using the energy degraders, the pri-       six hours in duration, while the second was an hour-
+mary beam energy at target center was 219.1 MeV. To           long measurement wherein ions made an extra lap in
+pass 207 Ra the magnetic rigidity of GARIS-II was set to      the MRTOF to confirm identifications. Making measure-
+1.66 T·m; the He-gas pressure was set to 71 Pa. Under         ments at two different numbers of laps ensures that we do
+this setting, the evaporation residues (ERs) produced in      not erroneously misattribute TOF peaks from e.g. stable
+the 159 Tb(51 V, X) reaction were efficiently transported     molecular ions making an arbitrary number of laps and
+while the unreacted primary beam and other background         coincidentally having a TOF similar to our analyte. In
+products were suppressed by GARIS-II.                         principle, by making correlations between TOF and sub-
+   A secondary beam degrader made from 9.6-µm-thick           sequent α-decay, this precaution is not necessary, how-
+Mylar foil was installed in the focal plane chamber of        ever it does provide an added layer of confirmation.
+GARIS-II. The energy-degraded ERs were then stopped
+and thermalized in a cryogenic helium gas cell, pres-
+surized to 100 mbar room-temperature-equivalent and                         III.     ANALYSIS AND RESULTS
+cooled to 50 K. The thermalized ions were extracted from
+the gas cell using a traveling wave radio frequency (RF)        Figure 2 shows the full-range TOF singles spectra
+carpet [15], transferred to an RF ion guide and trans-        for the two runs. In Run #1, the MRTOF-MS tim-
+ported to an RF ion trap suite. After a final cooling         ing was configured such that A/q = 103.5 ions would
+process in the “flat trap” [16] (see Fig. 1), the ions were   make 266 laps in the MRTOF and A/q = 103 ions would
+orthogonally ejected from the trap and injected into the      make 267 laps; care was taken to ensure ions of both
+                                                                                                                                                3
+
+A/q were not effected by the ejection-side mirror switch-                          200   Run #1             n= 266                        (a)
+ing [17]. Among the A/q = 103.5 ions, 207 Ra2+ and
+                                                                                                            207
+                                                                                                               Fr 2+
+                                                                                                                                n=267
+
+
+
+
+                                                                 Counts / 3.2 ns
+                                                                                                            207g,m
+207 2+                                                                                                             Ra2+
+    Fr were identified, while 206 Ra2+ and 206 Fr2+ were                           100
+                                                                                                                                   2+
+                                                                                                                                    206
+                                                                                                                                      Fr
+                                                                                                                                    206
+identified among the A/q = 103 ions. To exclude misiden-                                                                              Ra2+
+tification of these ions, in Run #2 the ejection mirror
+timing was adjusted such that A/q = 103.5 ions made                                 9400      9405   9410            9415    9420
+                                                                                   35
+265 laps and A/q = 103 ions made 266 laps. As the same                                   Run #2             n= 265                        (b)
+identifications were made in this hourlong cross-check                             25
+
+measurement, we can be confident of the identifications.                           15
+                                                                                                                                n=266
+The lack of particularly mass selective elements between
+the gas cell and MRTOF automatically allows for the si-                             5
+
+multaneous study of multiple A/q chains. The tune of the                             9365     9370   9375             9380   9385
+
+MRTOF used in this work resulted in A/q = 103, 103.5                                                 ToF [μs]
+chains having flight lengths differing by one lap, and their
+relative separation changes only slightly with small varia-     FIG. 2. The full-range time-of-flight singles spectra for two
+tions in the lap number. Other isobaric chains, however,        setting of the MRTOF-MS. (a) The upper panel shows the
+will generally exhibit larger changes in their relative posi-   result of the six hour measurement wherein A/q = 103.5 ions
+tion in the time-of-flight spectrum under small variations      made 267 laps; (b) the lower panel shows the result of the one
+                                                                hour measurement wherein A/q = 103.5 ions made 265 laps.
+in the lap number.
+                                                                The dashed blue lines indicate the positions of the Fr and
+   The times-of-flight were determined from TOF spectral        Ra isotopes, demonstrating that their relative positions were
+peaks by fitting using an asymmetric Gaussian-hybrid            largely constant under change of lap number between the two
+function [18]:                                                  runs. Several peaks, presumed to be stable molecular ions
+                                      2                         extracted from the gas cell were observed but did not correlate
+               AeδL (2t−2tc +δL )/2σ
+              
+                                           (t ≤ tL ),           with α-decay signals.
+                           2     2
+       f (t) = Ae−(t−tc ) /2σ              (tL <t <tR ), (1)
+                    δR (−2t+2tc +δR )/2σ 2
+              
+                Ae                         (t ≥ tR ),
+                                                                206
+                                                                    Fr, and 206 Ra were observed, along with their Rn, Po,
+where A is the Gaussian peak height, tc is the Gaussian         and At isotope decay products. Figures. 3 (b) and (c)
+centroid (i.e. the time-of-flight) and σ is the standard        show the TOF-correlated α-decay spectra for 207 Ra2+
+deviation. The fit function smoothly transitions from           and 206 Ra2+ , respectively.
+Gaussian to exponential on both sides of the peak, with
+                                                                   The probability of an accidental coincidence is calcu-
+the transition point defined to be tL = tc − δL on the left
+                                                                lated from the ratio of the total coincidence time gate
+side and tR = tc + δR on the right side.
+                                                                to the total measurement time. In the analysis of 207 Ra
+   The data in Fig. 2 has been drift-corrected using 85 Rb+
+                                                                shown in Fig. 3 (b), we selected 180 ms as the coinci-
+ions from a thermal ion source. These reference ions were
+                                                                dence time (Tc ), which corresponds to three half-lives
+measured concomitantly [19] with the analyte ions shown
+                                                                of 207m Ra. According to this coincidence time and the
+in Fig. 2. The time-of-flight spectra were divided into
+                                                                counting of time-of-flight signals, we estimated that 1.8%
+subsets of 7.5 s duration, each was fitted using Eq. (1),
+                                                                of the 207g Ra produced accidental coincidences. Con-
+and then the times-of-flight of every ion (reference and
+                                                                sequently, the decay-coincidence gated ToF spectrum is
+analyte) in each subset were adjusted to compensate for
+                                                                contaminated with 8.6% of the counts being 207g Ra2+ .
+drift.
+                                                                Nonetheless, it can be seen that the isomeric component
+   The masses m of ions with charge q were determined
+                                                                is greatly enhanced compared to singles spectrum.
+using the single-reference method [20, 21]
+                                                                   In the analysis of 206 Ra, shown in Fig. 3 (c), we se-
+               q 2           q
+                                
+                                    t − t0
+                                           2                   lected a coincidence time of Tc = 960 ms. The accidental
+        m=         ρ mref =                   mref ,     (2)    coincidence rate induced by 207g Ra, 206,207 Fr, etc. was
+              qref          qref tref − t0
+                                                                calculated to be 1.5%. In this case there are no isomeric
+where ρ is the time-of-flight ratio between the analyte and     states to hinder the correlation analysis.
+reference, and t0 is the delay between the time-to-digital         The decay energies of 207m Ra and 206 Ra were deter-
+converter start signal and the ejection from the prepara-       mined to be 7.354(28) MeV, and 7.294(23) MeV, respec-
+tion ion trap which sends ions to the MRTOF-MS. When            tively, by application of least-square fitting of the TOF-
+analyte and reference ions are isobaric, the contribution       correlated α-decay spectra. To provide a calibration in
+of t0 becomes negligible and can be ignored. The analyte        the determination of absolute decay energy, the alpha-
+ions were identified from their time-of-flight ratios with      decay energy of 207g Ra was fixed to the literature value
+the 85 Rb+ ions, using Eq. (2) with t0 = 40(4) ns. In this      of 7.131 MeV [22]. The intensity of 207g Ra used in the
+work 206,207 Fr2+ ions were used as isobaric references in      fitting process was fixed by the calculated number from
+the precise determination of the masses of 206,207g,m Ra.       the α-decay singles spectrum. These results are in agree-
+   The α-singles spectrum measured during Run#1 is              ment with literature values derived from precise α-decay
+shown in Fig 3 (a). Directly transported 207 Fr, 207g/m Ra,     measurements [22, 23].
+                                                                                                                                                                                                  4
+
+                                                                                                                  2
+                       (a) Singles                                       207g Ra
+                                                                                                            10
+                                                                                                                      (a)                                                               n = 267
+                  80                           202,203Rn                                                                                 206Fr 2+                                      χ ν2 = 1.01
+                                                           206,207Fr                                                                                                     206Ra2+
+                                     198,199Po
+                  40                 202,203At
+                                                                                                                 10
+                                                                             206,207mRa
+
+                  0                                                                                                                               Intruder
+
+
+
+
+Counts / 10 keV
+                       (b) 207Ra correlated                    207g Ra
+
+                           Tc = 180 ms                           Eα=7131 (Fixed)
+
+
+                                                                                                 Counts / 3 ns
+                  8
+                                                                                                                  1
+                                                                               207mRa
+                  4                                                                                                   9423.05        9423.1       9423.15       9423.2       9423.25        9423.3
+                                                                               Eα=7354(28)
+                                                                                                                      (b)                                                               n = 266
+                                                                                                                 10
+                  0                                                                                                                                                                    χ ν2 = 0.99
+                       (c) 206Ra correlated                                                                                               206Fr 2+                        206Ra2+
+                  8        Tc = 960 ms
+                                                               207g Ra
+                                                                               206Ra
+                  4
+                                                                              Eα=7294(23)
+
+                  0                                                                                               1
+                  5000                  6000                      7000                    8000
+                                                 Energy [keV]
+                                                                                                                            9387.9      9387.95       9388         9388.05      9388.1
+                                                                                                                                                  Time-of-flight [μs]
+FIG. 3.     The alpha spectra obtained by α-TOF detector
+during the six hour measurement. (a) Alpha singles spectrum.                                     FIG. 4. Time-of-flight spectra from the two runs: (a) Run
+(b) The TOF-correlated α-decay spectrum gated on 207 Ra2+ .                                      #1 with 267 laps, (b) Run #2 with 266 laps. The TOF singles
+(c) The TOF-correlated α-decay spectrum gated on 206 Ra2+ .                                      spectra are drawn in black, while the 206 Ra α-decay correlated
+                                                                                                 spectra are drawn in blue filled. The coincidence period of the
+                                                                                                 gate was 1 s, corresponding to approximately four half-lives.
+                                                   206                                           The reduced χ2 -value (χ2ν ) for each of the fits are indicated
+                                           A.            Ra                                      in below the number of laps.
+
+   Figure 4 shows the time-of-flight spectra measured in
+the two runs, centered on the ions 206 Fr2+ and 206 Ra2+ .                                       is dominated by either the ground state or first isomer.
+The TOF singles spectra are shown in black, while the                                            In an experiment conducted at ISOLDE, the population
+206
+    Ra α-decay correlated TOF spectra are shown in blue.                                         of 206g Fr produced by the spallation reaction of UCx was
+A spurious ion species, presumably a stable molecular                                            about two times larger than that of 206m1 Fr [26], so we
+ion, can be seen in the tail of the 206 Ra2+ case of 267 laps,                                   presume 206g Fr2+ to be the highly dominant state in our
+but it is suppressed by the decay correlation.                                                   analysis.
+   Within a region of ±50 ns of the center of the 206 Ra2+                                          Table I summarizes the mass analysis results for
+                                                                                                 206
+spectral peaks there were 162 decay-correlated TOF                                                   Ra2+ .     The weighted average mass excess of
+                                                                                                 206
+events using Tc = 960 ms, out of 327 TOF singles events.                                             Ra determined from the TOF singles spectra was
+The fraction of correlated events, 49(5)%, agrees well                                           ME = 3548(50) keV/c2 , while the decay-correlated data
+with the previously reported α-TOF efficiency [10].                                              yielded ME = 3460(92) keV/c2 . Both of these values are
+   The isobaric molecular ions should all have the same                                          in agreement with the MELit = 3566(18) keV/c2 litera-
+peak shape, and therefore we simultaneously fit the two                                          ture value [25], confirming the device performance.
+spectra (singles and α-decay correlated) for each run                                               In addition to mass measurements, the α-TOF detec-
+with the width and exponential tail parameters conserved                                         tor allows for determination of half-lives. Figure 5 pro-
+across all peaks. While the spurious intruder ion may ex-                                        vides a histogram of the time between ion implantation
+hibit a slightly different shape, its low intensity precludes                                    and subsequent α-decay, gated on the 7250±250 keV
+any minor shape difference resulting in significant biasing                                      alpha-decay energy characteristic of 206 Ra in Run#1.
+of the fit parameters.                                                                           By fitting the histogram data to an exponential de-
+   A more pressing issue, if we wish to use isobaric refer-                                      cay with constant background a half-life for 206 Ra of
+encing, is the isomerism of 206 Fr. Were all three states                                        T1/2 = 260(55) ms was determined. From Run#2, to-
+delivered, the second isomer (Eex = 730 keV) would be                                            tally 21 decay correlated events were obtained. These
+resolvable in the TOF spectra with the mass resolving                                            half-lives were determined to be T1/2 = 360(100) ms from
+power of this experimental conditions (Rm ≈178,000) but                                          the mean value, as the maximum likelihood value [27].
+the first isomer (Eex = 190 keV) would be unresolvable.                                          The weighted average of Run #1 and Run #2 was cal-
+However, were 206 Fr to be delivered as an admixture of                                          culated and the half-life of 206 Ra was determined to be
+ground state and first isomer with comparable intensi-                                           T1/2 = 283(48) ms, which is in good agreement with the
+ties, the peak width would be noticeably broadened. As                                           T1/2 = 240(20) ms literature value [24]. From the experi-
+the 206 Fr2+ and 206 Ra2+ peaks are well-reproduced with                                         mental results and literature values, a new global half-life
+a shared peak width, we can presume the 206 Fr2+ peak                                            of 206 Ra, T1/2 = 248(18) ms, is obtained.
+                                                                                                                                                                                 5
+
+                         (a) 206Ra
+                10
+                                                                  (b) T1/2 = 260(55) ms                                                                                   n = 266
+                                         10                                                                                   207Fr2+
+                                                                                                                                                              207Ra2+
+                                                                                                            10
+                                                                                                              2                                                         χν2 = 1.11
+                 8
+                                                                                                                                            Ground
+
+
+
+
+                                                                                            Counts / 3 ns
+Counts / 40ms
+                                                                                                                                                                   Isomer
+                 6
+                                            1                                                               10
+
+                 4                          0               400            800       1200
+
+
+                 2                                                                                           1
+
+
+                 0
+                     0    500        1500            2500           3500         4500
+                                                                                                            9410.5   9410.6        9410.7            9410.8             9410.9
+                                                Decay time [ms]
+                                                                                                                                Time-of-flight [μs]
+FIG. 5. Decay time spectrum as a histogram of the time in-
+terval between the ion implantation signal used to determine                                FIG. 6.     The time-of-flight spectrum around 207 Ra2+ re-
+the time-of-flight and the subsequent α-decay signal of appro-                              gion along with the fitting results. The black and blue filled
+priate energy: (a) full range up to 5 s, (b) the first 1.2 s. The                           histograms are the singles and decay-correlated TOF events,
+half-life of 206 Ra was determined to be 260(55) ms by fitting                              respectively. The solid lines indicate the fitting curves of
+this data as an exponential decay with constant background                                  the singles histogram for ground state (green), isomeric state
+(solid red curve).                                                                          (blue), and summing of both states (red). The dashed lines
+                                                                                            similarly represent the fitting curves for the decay-correlated
+                                                                                            TOF spectrum.
+TABLE I. The measured time-of-flight ratio ρ between
+206
+   Ra2+ ion and the reference ion (206 Fr2+ ), mass excess
+(ME) and half-life of of 206 Ra from TOF singles and decay-                                 gles time-of-flight spectrum alone; the fitting of the two
+correlated TOF data. The mass deviations (∆ME) are com-                                     components did not converge, although the peak width
+parisons with the literature value MELit from AME2020 [25].                                 indicated multiple components were present.
+                                                                                               Similar to the case of 206 Ra, the spectral peaks were fit
+                                                                                            such that the TOF singles spectral peaks of 207g,m Ra2+
+            laps              ρ         MEEXP [keV] ∆ME [keV] T1/2 [ms]                     and 207 Fr2+ , the decay-correlated TOF spectral peak of
+          Singles                                                                           207m
+            267        1.000012462(142)  3540(54)    −26(57)                                     Ra2+ , and the incidentally correlated 207g Ra2+ had
+            266        1.000012604(340) 3594(130)     28(131)                               mutually-fixed values for the peak-width and exponential
+        Correlated                                                                          tail parameters; the fraction of 207g Ra2+ ions in the fit of
+            267        1.000012256(270) 3461(103)   −105(104) 260(55)
+            266        1.000012249(556) 3458(213)   −107(214) 360(100)                      the decay-correlated spectrum was fixed to 14%. Using
+     Weighted Averages                                                                      the position of the isomeric state determined from decay-
+          Singles      1.000012483(131)  3548(50)     -18(53)                               correlated events as a fixed parameter when fitting the
+        Correlated     1.000012255(243)  3460(93)    -103(95)  283(48)
+                                                                                            TOF singles spectrum, the two-component fit reliably
+                                                                                            converged and the times-of-flight for the two states could
+                                                                                            be ascertained.
+                                                    207
+                                            B.            Ra                                   The masses of 207g,m Ra2+ were determined from the
+                                                                                            ratio of their times-of-flight with that of 207 Fr2+ using
+   A similar set of analyses was performed for 207 Ra. Fig-                                 Eq. 2. Decay-correlated spectra were produced using
+ure 6 shows the time-of-flight spectra accumulated in Run                                   a coincidence time of 180 ms, as previously discussed.
+#1, with the TOF singles histogram in black and the                                         From these measurements, the time-of-flight ratio of
+                                                                                            207g,m
+207m
+     Ra α-decay correlated TOF histogram in blue; due                                              Ra2+ were measured ρg = 1.000016550(38) and
+to the incoming rate of 207g Ra2+ (T1/2 =1.38 s) higher                                     ρm = 1.000017983(109) with reference species 207 Fr2+ .
+than the decay rate, it was not possible to perform de-                                     The mass excess of 207g Ra and excitation energy of
+                                                                                            207m
+cay correlations for the ground state. To minimize in-                                           Ra are determined to be ME = 3538(15) keV/c2
+cidental correlations between 207g Ra2+ TOF and 207g Ra                                     and Eex = 552(42) keV respectively, which con-
+α-decay, the energy gate had a lower limit of 7.32 MeV                                      sistent with previous indirectly determined values,
+(2σE from the 207g Ra α-decay energy) resulting in slight                                   MELit = 3510(60) keV/c2 and Eex,Lit = 554(15) keV,
+reduction in the efficiency. A coincidence time gate of                                     based on α-decay spectroscopy [22, 25].
+Tc < 180 ms, corresponding to approximately three half-                                        Additionally, the half-life of 207m Ra was determined
+lives of 207m Ra, was used. This is shorter than the typi-                                  using the decay-correlated TOF events. The decay
+cal four half-lives, again to suppress the amount inciden-                                  time distribution, determined with an energy gate of
+tal coincidence with 207g Ra decays. Despite these efforts                                  Eα ≥ 7.32 MeV applied to the data of Run #1, is shown
+we find that 14% of the counts in the decay-correlated                                      in Fig. 7. The fitting results show that the half-life of
+                                                                                            207m
+ToF spectra (blue histogram in Fig. 6) are derived from                                          Ra is 55(9) ms in agreement with the literature value
+207g
+     Ra2+ as noted by the dashed green curve in Fig. 6.                                     of 59(4) ms. From Run #2, we obtained only one decay-
+The two states of 207 Ra could not be resolved in the sin-                                  correlated event of 207m Ra. While these are low statis-
+                                                                                                                                                                  6
+
+                 20    (a) 207mRa            (b)                  T1/2 = 55(9) ms
+                                                                                                              (a) Rn isotopes
+                 16                 10                                                                                          13/2 +
+
+
+
+
+Counts / 40 ms
+                                                                                                                                                  3/2 -
+                 12
+
+
+
+
+                                                                                         Level energy [keV]
+                  8                  1                                                                                                             5/2 -
+
+                  4
+                                         0         200      400          600      800
+                                                                                                              (b) Ra isotopes            13/2 +
+
+                  0
+                   0     500         1500            2500         3500         4500
+                                             Decay time [ms]                                                                                         3/2 -
+
+
+FIG. 7.      The decay time distribution of 207m Ra, deter-
+mined with an energy gate of Eα ≥ 7.32 MeV. The solid
+red lines indicate the fitted decay curve of 207m Ra, while the                                                                                           5/2 -
+dashed green lines indicate the constant background level and
+the long dashed dotted blue line represents the background-
+subtracted decay curve. (a) Full range spectrum up to 5 sec-
+onds, linear scale. (b) Focus on the first 500 ms, logarithmic
+scale.
+
+                                                                                                                        Number of neutron
+tics, it is consistent with the number assumed from the
+production and alpha branching ratios (discussed later).                                FIG. 8. The single particle level diagram for odd Ra and Rn
+There are 317 TOF singles events of 207m Ra, and the ex-                                nuclei. The closed circle indicates the data from this experi-
+pected correlated events based on energy gate width and                                 ment.
+detection efficiency would be 2.6 events. When consid-
+ering the Poisson distribution, the probability of getting
+less than one event when 2.6 events are expected is 27%,                                tector can be determined from the TOF singles spec-
+which is statistically reasonable. Unfortunately, however,                              tra (Fig. 6). The two-component fit of the 207g,m Ra2+
+a similar analysis to that of Run #1 data is not possible.                              spectral peak indicated a ratio of 0.60(2)/0.40(2) for the
+Therefore, the data obtained from Run #2 were used                                      ground state to isomer yield, similar to the yield ratio ob-
+primarily to confirm the identify of 207 Fr2+ and 207 Ra2+                              served in the 58 Fe+154 Sm reaction system. After correct-
+based on their unchanging relative times-of-flight.                                     ing for the TOF detector efficiency, we determined that
+                                                                                        945 207g,m Ra2+ ions implanted upon the detector during
+   The first study of 207m Ra was reported in Heßberger
+                                                                                        the measurement. Thus, the α-decay branching ratio of
+et al. [28]. They estimated the production ratio of                                     207m
+207g                                                                                         Ra could be determined to be 26(20)%, in agreement
+      Ra/207m Ra to be 0.75/0.25 in the reaction system of
+58                                                                                      with the value of 25% previously reported from α-decay
+   Fe+154 Sm, and that the α-branching ratio of 207m Ra
+                                                                                        spectroscopy [28, 29].
+was bα < 0.25. Subsequent experiments by Leino et
+al. [29], have also supported this α-decay branching ratio.
+   Since we can unambiguously determine the ratio of
+ground state to isomer from the TOF singles spectrum, it                                                          IV.   DISCUSSION
+is also possible to derive the alpha-decay branching ratio
+and partial half-life of 207m Ra using the α-TOF detec-                                    The spin-parity of 207m Ra has tentatively assigned to
+tor. To determine the α-decay branching ratio we must                                   J = 13/2+ , based on the systematics of the neighbor-
+                                                                                         π
+
+determine the number of α-decays from 207m Ra which                                     ing nuclei [22]. The single particle level diagrams for
+occurred at the detector and the total number 207m Ra                                   odd Ra and Rn nuclides are shown in Fig. 8. The solid
+atoms deposited on the detector during the experiment.                                  red circle in Fig. 8 is the excitation energy of 207m Ra
+   While we cannot fully resolve the spectral peaks from                                obtained from our decay-correlated mass analysis. It
+206
+     Ra and 207m Ra in the alpha singles spectra of Fig. 3                              agrees with the prior study from α-decay spectroscopy.
+(a), the fitting results indicate the total number of                                   The systematics continue to suggest that spin-parity is
+α-decays Nsum = N206Ra + N207mRa = 305 ± 21.4                                           J π = 13/2+ . The spin-parity of 207g Ra is assigned to
+from 206 Ra and 207m Ra were detected. The TOF-                                         either J π = 3/2− or 5/2− based on systematics. If
+correlated α-decay spectrum gated on 206 Ra2+ con-                                      Jπ = 3/2− then the configuration is ((πh9/2 )+6
+                                                                                                                                     0+ (νp3/2 )
+                                                                                                                                                −1
+                                                                                                                                                   )
+                                                                                                              −
+sisted of N206Ra = 162 ± 12.7. Thus, after cor-                                         while if Jπ = 5/2 then the configuration would be
+recting Nsum for detector efficiency, we conclude that                                  ((πh9/2 )+6
+                                                                                                 0+ (νf5/2 )
+                                                                                                            −1
+                                                                                                               ) [22]. However, the spin-parity of
+   0
+N207mRa     = 245 ± 49.5 α-decays from 207m Ra occurred                                 207g
+                                                                                             Ra cannot be determined from this experiment.
+on the α-TOF detector in the course of the measurement.                                    From our results, the reduced alpha width of 207m Ra
+   The total number of 207m Ra deposited on the de-                                     can be evaluated to be δ 2 = 40+68
+                                                                                                                         −34 keV. according to the
+                                                                                                                                7
+
+Rasmussen prescription [30]. Table II describes the re-        MS equipped with the α-TOF detector, proving that not
+duced alpha width of 13/2+ and 3/2− state in the neigh-        only the unique determination of the excitation energy of
+boring nuclei 203 Ra and 205 Ra. Prior to our study, the       an isomeric state, but also its branching ratio and partial
+reduced alpha width of 203 Ra and 205 Ra were reported         half-life can be derived simultaneously. The results are
+to be around 60 keV for both states [31]. 207m Ra is sug-      in agreement with the historical α-spectroscopy measure-
+gested to be 13/2+ not only in terms of single particle        ments, and successfully demonstrated the value of simul-
+level systematics, but also from the reduced alpha width       taneous mass and decay spectroscopy with MRTOF-MS
+systematics. The reduced width is consistent with that         equipped with the α-TOF detector. In particular, the
+of the neighboring nuclides, indicating that the α-decay       mass of 207g Ra and the excitation energy of 207m Ra were
+of 207m Ra is not forbidden.                                   directly measured for the first time. The nuclear struc-
+                                                               ture could be discussed based on analyses of the decay-
+                                                               correlated time-of-flight spectrum. The exploration of
+TABLE II. Summary of the spin-parity, decay properties and
+                       2        203−207                        this technique is expected to contribute to further inves-
+reduced alpha width (δ ) of odd         Ra isotopes. bα is the
+branching ratio of α-decay.                                    tigations the nuclear structure of heavy and superheavy
+                                                               nuclides.
+                                                                  Recently, we have achieved a mass resolving power
+ Isotope J π Eα [keV] T1/2 [ms]       bα     δ 2 [keV]    Ref. Rm ≈ 700,000 for our MRTOF system. Additionally,
+ 203g
+      Ra 3/2− 7575(10) 50+40          1.0      45+37      [31]
+                                                               the improvement of the energy resolution of the α-TOF
+                              −15                 −14
+ 203m        +
+      Ra 13/2 7607(8)         +37
+                            37−12     1.0         +48
+                                               48−16      [31] detector   is currently underway. The combination of the
+ 205g
+      Ra 3/2− 7340(20) 210+60         1.0      50 +24
+                                                          [24] MRTOF-MS and the α-TOF detector, especially as mass
+                              −40                 −17
+ 205m
+      Ra 13/2+ 7370(20) 170+60        1.0      48+27      [24] and energy resolutions improve, will make a significant
+                              −40                 −18
+ 207g
+      Ra 3/2−a                +220
+                7131(5) 1380−110 0.86             +5
+                                                37−6      [24] contribution to the investigation of the level structure of
+ 207m
+      Ra 13/2 7354(28) 55(9) 0.26(20) 43−34 this work nuclides even for rare event cases such as the superheavy
+             +                                    +68
+
+                                                               nuclides.
+a tentatively assigned 3/2− or 5/2− .
+                                                                                   ACKNOWLEDGMENTS
+
+                                                                     We express our gratitude to the RIKEN Nishina Center
+                                                                   for Accelerator-based Science and the Center for Nuclear
+                                                                   Science at University of Tokyo for their support of online
+                      V.    SUMMARY                                measurements. Additionally, T. N. wishes to thank the
+                                                                   RIKEN Junior Research Associate Program. This work
+ This work has shown that the correlation measure-                 was financially supported by the Japan Society for the
+ments of mass and decay properties by use of an MRTOF-             Promotion of Science KAKENHI (Grant No. 17H06090).
+
+
+
+
+ [1] D. Lunney, J. M. Pearson, and C. Thibault, Rev. Mod.               Phys. Rev. C 96(3) (2017) 849–12.
+     Phys. 75, 1021 (2003).                                         [6] T. Dickel, W. Plaß, S.A.S. Andres, J. Ebert, H. Geis-
+ [2] D. Beck, F. Ames, G. Audi, G. Bollen, F. Herfurth, H. J.           sel, E. Haettner, C. Hornung, I. Miskun, S. Pietri, S.
+     Kluge, A. Kohl, M. Konig, D. Lunney, I. Martel, R. B.              Purushothaman, M.P. Reiter, A.K. Rink, C. Scheiden-
+     Moore, H. Raimbault-Hartmann, E. Schark, S. Schwarz,               berger, H. Weick, P. Dendooven, M. Diwisch, F. Greiner,
+     M. de Saint Simon, and J. Szerypo, Eur. Phys. J. A 8,              F. Heiße, R. Knobel, W. Lippert, I.D. Moore, I. Po-
+     307 (2000).                                                        hjalainen, A. Prochazka, M. Ranjan, M. Takechi, J.S.
+ [3] L. Weissman, F. Ames, J. Aysto, O. Forstner, K.                    Winfield, X. Xu, Phys. Lett. B 744(C) (2015) 137–141.
+     Reisinger, and S. Rinta-Antila, Nucl. Instrum. Methods         [7] N. A. Althubiti, D. Atanasov, K. Blaum, T. E. Cocolios,
+     Phys. Res., Sect. A 492, 451 (2002).                               T. Day Goodacre, G. J. Farooq-Smith, D. V. Fedorov,
+ [4] M. Kowalska, S. Naimi, J. Agramunt, A. Algora, D. Beck,            V. N. Fedosseev, S. George, F. Herfurth, K. Heyde, S.
+     B. Blank, K. Blaum, C. Bohm, C. Borgmann, M. Breiten-              Kreim, D. Lunney, K. M. Lynch, V. Manea, B. A. Marsh,
+     feldt, L. M. Fraile, S. George, F. Herfurth, A. Herlert, S.        D. Neidherr, M. Rosenbusch, R. E. Rossel, S. Rothe, L.
+     Kreim, D. Lunney, E. Minaya Ramirez, D. Neidherr, M.               Schweikhard, M. D. Seliverstov, A. Welker, F. Wienholtz,
+     Rosenbusch, B. Rubio, L. Schweikhard, J. Stanja, K. Zu-            R. N. Wolf, K. Zuber Phys. Rev. C 96, 044325 (2017).
+     ber, Nucl. Instrum. Methods Phys. Res., Sect. A , 689(C)       [8] S. Rinta-Antila, T. Eronen, V. V. Elomaa, U. Hager,
+     (2012) 102–107.                                                    J. Hakala, A. Jokinen, P. Karvonen, H. Penttilä,J. Rissa-
+ [5] C. Lorenz, L. G. Sarmiento, D. Rudolph, D. E. Ward,                nen, T. Sonoda, A. Saastamoinen, J. Äystö, Eur. Phys.
+     M. Block, F. P. Heßberger, D. Ackermann, L. L. An-                 J. A 31, 1-7(2007).
+     dersson, M.L. Cortes, C. Droese, M. Dworschak, M.              [9] R. N. Wolf, D. Atanasov, K. Blaum, S. Kreim, D. Lunney,
+     Eibach, U. Forsberg, P. Golubev, R. Hoischen, I. Ko-               V. Manea, M. Rosenbusch, L. Schweikhar, A. Welker,
+     jouharov, J. Khuyagbaatar, D. Nesterenko, I. Ragnars-              F. Wienholtz, K. Zuber, Nucl. Instrum. Methods Phys.
+     son, H. Schaffner, L. Schweikhard, S. Stolze, J. Wenzl,            Res., Sect. B, 376, 275-280 (2016).
+                                                                                                                           8
+
+[10] T. Niwase, M. Wada, P. Schury, H. Haba, S. Ishizawa,           T. Tanaka, Y. X. Watanabe, H. Wollnik, Int. J. Mass
+     Y. Ito, D. Kaji, S. Kimura, H. Miyatake, K. Morimoto,          Spectrum. 430(2018) 134.
+     K. Morita, M. Rosenbusch, H. Wollnik, T. Shanley, Y.      [21] Y. Ito, P. Schury, M. Wada, S. Naimi, T. Sonoda, H.
+     Benari, Nucl. Instrum. Methods Phys. Res., Sect. A,            Mita, F. Arai, A. Takamine, K. Okada, A. Ozawa, and
+     953 (2019) 163198.                                             H. Wollnik, Phys. Rev. C 88(2013) 011306(R).
+[11] Y. Higurashi, J. Ohnishi, T. Nakagawa, RIKEN Accel.       [22] F. G. Kondev and S. Lalkovski, Nuclear Data Sheets
+     Rep. 51 (2018) 17.                                             112(2011) 707-853.
+[12] D. Kaji, K. Morimoto, N. Sato, A. Yoneda, and K.          [23] F. G. Kondev , Nuclear Data Sheets 109(2008)
+     Morita, Nucl. Instrum. Meth. B 317, 311 (2013).                1527–1654.
+[13] D. Kaji, K. Morimoto, A. Yoneda, H. Hasebe, A.            [24] Data extracted using the NNDC On-Line Data Service
+     Yoshida, H. Haba, S. Goto, H. Kudo, and K. Morita,             from the ENSDF database, file revised as of 2014-01-
+     Nucl. Instrum. Meth. A 590, 198 (2008).                        08. M. R. Bhat, Evaluated Nuclear Structure Data File
+[14] D. Kaji , K. Morimoto. Nucl. Instrum. Meth. A 792(C),          (ENSDF), Nuclear Data for Science and Technology,
+     11 (2015).                                                     www.nndc.bnl.gov.
+[15] M. Wada, Y. Ishida, T. Nakamura, Y. Yamazaki, T.          [25] M. Wang, W. J. Huang , F. G. Kondev, G. Audi, S.
+     Kambara, H. Ohyama, Y. Kanai, T. M. Kojima, Y.                 Naimi, Chinese Physics C 45(2021) 030003.
+     Nakai, N. Ohshima, A. Yoshida, T. Kubo, Y. Matsuo, Y.     [26] K. M. Lynch, J. Billowes, M. L. Bissell, I. Budincevi,
+     Fukuyama, K. Okada, T. Sonoda, S. Ohtani, K. Noda,             T. E. Cocolios, R. P. De Groote, S. De Schepper, V. N.
+     H. Kawakami, and I. Katayama, Nucl. Instrum. Methods           Fedosseev, K. T. Flanagan, S. Franchoo, R. F. Garcia
+     Phys. Res., Sect. B 204, 570 (2003).                           Ruiz, H. Heylen, B. A. Marsh, G. Neyens, T. J. Procter,
+[16] Y. Ito, P. Schury, M. Wada, S. Naimi, C. Smorra, T.            R. E. Rossel, S. Rothe, I. Strashnov, H. H. Stroke, K. D.
+     Sonoda, H. Mita, A. Takamine, K. Okada, A. Ozawa, H.           A. Wendt. Phys. Rev. X 4, 011055 (2014).
+     Wollnik, Nucl. Instrum. Meth. B 317(2013) 544–549.        [27] K. H. Schmidt, C. C. Sahm, K. Pielenz, H.G. Clerc. Z.
+[17] P. Schury, Y. Ito, M. Rosenbusch, H. Miyatake, M. Wada,        Phys. A 316(1) (1984) 19–26
+     H. Wollnik, Int. J. Mass Spectrum. 433(2018) 40–46.       [28] F. P. Heßberger, S. Hofmann, G. Münzenberg, A. B.
+[18] M. Rosenbusch, Y. Ito, P. Schury, M. Wada, D. Kaji,            Quint, K. Sümmerer and P. Armbruster, Europhys. Lett.,
+     K. Morimoto, H. Haba, S. Kimura, H. Koura, M. Mac-             3(8), pp. 895-899 (1987).
+     Cormick, H. Miyatake, J. Y. Moon, K. Morita, I. Mur-      [29] M. Leino, J. Uusitalo, R. G. Allatt, P. Armbruster, T.
+     ray, T. Niwase, A. Ozawa, M. Reponen, A. Takamine,             Enqvist1, K. Eskola, S. Hofmann, S. Hurskanen, A. Joki-
+     T. Tanaka, and H. Wollnik, Physical Review C 97 (2018)         nen, V. Ninov, R. D. Page, W. H. Trzaska1, Z. Phys. A
+     064306.                                                        355, 157–164 (1996).
+[19] P. Schury, Y. Ito, M. Rosenbusch, H. Miyatake, M. Wada,   [30] J. O. Rasmussen, Phys. Rev. 113, 1593 (1959).
+     H. Wollnik, Int. J. Mass Spectrum. 433(2018) 40.          [31] Z. Kalaninova, S. Antalic, A. N. Andreyev, F. P.
+[20] S. Kimura, Y. Ito, D. Kaji, P. Schury, M. Wada, H.             Heßberger, D. Ackermann, B. Andel,1 L. Bianco, S. Hof-
+     Haba, T. Hashimoto, Y. Hirayama, M. MacCormick, H.             mann, M. Huyse, B. Kindler, B. Lommel, R. Mann, R.
+     Miyatake, J.Y. Moon, K. Morimoto, M. Mukai, I. Mur-            D. Page, P. J. Sapple, J. Thomson, P. Van Duppen, and
+     ray, A. Ozawa, M. Rosenbusch, H. Schatz, A. Takamine,          M. Venhart, Phys.Rev. C 89, 054312 (2014).
+

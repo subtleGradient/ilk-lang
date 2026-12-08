@@ -1,0 +1,685 @@
+                                               High-precision mass measurements of the ground and isomeric states in 124,125 Ag
+
+                                              J. Ruotsalainen,1, ∗ D. A. Nesterenko,1 M. Stryjczyk,1, † A. Kankainen,1, ‡ L. Al Ayoubi,1, 2 O. Beliuskina,1
+                                           L. Canete,1, § P. Chauveau,3 R. P. de Groote,1, ¶ P. Delahaye,4 T. Eronen,1 M. Flayol,5 Z. Ge,6, 1 S. Geldhof,1, ∗∗
+                                                W. Gins,1 M. Hukkanen,1, 5 A. Jaries,1 D. Kahl,7, †† D. Kumar,6 I. D. Moore,1 S. Nikas,1 H. Penttilä,1
+                                          D. Pitman-Weymouth,8 A. Raggio,1 S. Rinta-Antila,1 A. de Roubin,1, ‡‡ M. Vilen,1 V. A. Virtanen,1 and M. Winter1
+                                                                       1
+                                                                        University of Jyvaskyla, Department of Physics, Accelerator laboratory,
+                                                                            P.O. Box 35(YFL) FI-40014 University of Jyvaskyla, Finland
+                                                                       2
+                                                                         Université Paris Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+                                                                 3
+                                                                   CSNSM, bat. 101, Domaine de l’Université de Paris Sud, 91400 Orsay, France
+                                                               4
+                                                                 GANIL, CEA/DSM-CNRS/IN2P3, Boulevard Henri Becquerel, 14000 Caen, France
+                                                         5
+                                                           Université de Bordeaux, CNRS/IN2P3, LP2I Bordeaux, UMR 5797, F-33170 Gradignan, France
+                                                                   6
+                                                                     GSI Helmholtzzentrum für Schwerionenforschung, 64291 Darmstadt, Germany
+                                                                                   7
+                                                                                     Extreme Light Infrastructure – Nuclear Physics,
+                                                                          Horia Hulubei National Institute for R&D in Physics and Nuclear
+
+
+
+
+arXiv:2408.14181v2 [nucl-ex] 4 Feb 2025
+                                                                           Engineering (IFIN-HH), 077125 Bucharest-Măgurele, Romania
+                                                    8
+                                                      Department of Physics and Astronomy, University of Manchester, Manchester M13 9PL, United Kingdom
+                                                           The masses of the ground and isomeric states in 124,125 Ag have been measured using the phase-
+                                                         imaging ion-cyclotron-resonance technique at the JYFLTRAP double Penning trap mass spectrom-
+                                                         eter. The ground states of 124 Ag and 125 Ag were found to be 30(250) keV and 250(430) keV less
+                                                         bound but 36 and 110 times more precise than in the Atomic Mass Evaluation 2020, respectively.
+                                                         The excitation energy of 124 Agm , Ex = 188.2(25) keV, was determined for the first time. The new
+                                                         precise mass values have been utilised to study the evolution of nuclear structure via two-neutron
+                                                         separation energies. The impact on the astrophysical rapid neutron capture process has been in-
+                                                         vestigated via neutron-capture reaction rate calculations. The precision measurements indicate a
+                                                         more linear trend in two-neutron separation energies and reduce the mass-related uncertainties for
+                                                         the neutron-capture rate of 124 Ag(n, γ)125 Ag by a factor of around 100. The new mass values also
+                                                         improve the mass of 123 Pd, previously measured using 124 Ag as a reference.
+
+
+                                                             I.    INTRODUCTION                                 of metastable states are also relevant for astrophysical
+                                                                                                                calculations [9, 10]. However, the isomerism results in
+                                             The region of the doubly-magic 132 Sn isotope is inter-            an additional difficulty in measuring nuclear properties
+                                          esting from the point of view of nuclear structure and                such as masses, half-lives and beta-delayed neutron emis-
+                                          nuclear astrophysics studies. The rapid neutron capture               sion probabilities Pxn , crucial from the r-process point
+                                          process (r process) [1], which is responsible for the pro-            of view, as they are often challenging to identify and re-
+                                          duction of about 50% of the elemental abundances above                solve from the ground state. Consequently, the extracted
+                                          iron [2], leads to a strong production of isotopes around             results can often be averages of the values of each long-
+                                          A ∼ 130, creating a so-called second r-process peak. Sen-             lived state, mixed in an unknown proportion. This phe-
+                                          sitivity studies have shown that the nuclear properties               nomenon has been observed in the extraction of, for ex-
+                                          close to 132 Sn have the highest impact on the r-process              ample, the P1n values and half-lives of the states in 131 In
+                                          abundances for different astrophysical scenarios [3, 4].              [11–13] or masses of the states in the odd-N rhodium and
+                                             Several low-lying isomers in the region of 132 Sn, espe-           ruthenium isotopes [14–16].
+                                          cially for neutron numbers N < 82, have been observed                    One of the isotopic chains known to host several iso-
+                                          [5]. Their presence allows for studies of shell evolu-                mers is silver (Z = 47). While the masses of these iso-
+                                          tion [6] or isomeric yield ratios [7, 8]. The properties              topes were measured up to 126 Ag [17, 18], the utilised
+                                                                                                                techniques did not provide enough resolving power to
+                                                                                                                separate ground states from the long-lived isomers. As
+                                          ∗ jouni.k.a.ruotsalainen@jyu.fi                                       a result, the isomer excitation energies of 120,124 Ag are
+                                          † marek.m.stryjczyk@jyu.fi
+                                                                                                                currently not known [5] while in the case of 122 Ag one of
+                                          ‡ anu.kankainen@jyu.fi
+                                          § Present address: Northeastern University London, Devon House,
+                                                                                                                the proposed isomers was determined to be non-existent
+                                                                                                                [19]. In addition, the uncertainty of the mass value of
+                                            58 St Katharine’s Way, E1W 1LP, London, United Kingdom              125
+                                          ¶ Present address: KU Leuven, Instituut voor Kern- en Stralings-          Ag was increased by the Atomic Mass Evaluation 2020
+                                            fysica, B-3001 Leuven, Belgium                                      (AME20) evaluators by a factor 2.5 while the result for
+                                          ∗∗ Present address: GANIL, CEA/DRF-CNRS/IN2P3, B.P. 55027,            126
+                                                                                                                    Ag was rejected as it was deemed unreliable [20].
+                                            14076 Caen, France
+                                          †† Present address: Facility for Rare Isotope Beams, Michigan State     With the advent of the phase-imaging ion-cyclotron-
+                                             University, East Lansing, MI, USA                                  resonance (PI-ICR) technique [21, 22] implemented at
+                                          ‡‡ Present address: LPC Caen, Normandie Univ., 14000 Caen,
+                                                                                                                Penning traps, it has become possible to resolve isomeric
+                                             France                                                             states separated as little as 10 keV [20, 23]. This method
+                                                                                                                                 2
+
+has been already successfully applied to other silver iso-   tacc = 116 ms for 125 Ag. With these accumulation times
+topes [19, 24, 25]. Extraction of pure ground-state masses   the ground and isomeric states could be resolved from
+allowed for comparison with different theoretical models     each other (see Fig. 1).
+which resulted in a better understanding of the underly-        For 124 Ag, an ion entering the cooler-buncher at the
+ing nuclear structure.                                       start of the measurement cycle reached the 2D-MCP after
+   In this work, we report the first high-precision mass     482 ms. However, ion bunches were extracted from the
+measurements of the long-living states in 124,125 Ag using   measurement trap every 292 ms, as the cooler-buncher
+the PI-ICR technique at the JYFLTRAP double Pen-             and the preparation and measurement traps could be op-
+ning trap [26]. We also report the first measurement         erated simultaneously. Similarly, a 125 Ag ion entering the
+of the 124 Agm excitation energy. The results are com-       cooler at the start of the cycle took 334 ms to reach the
+pared with six density-functional-theory-based theoret-      detector, but the measurement cycle length was 226 ms.
+ical models, commonly used in predictions of nuclear
+structure and astrophysical calculations. Additionally,                                                                  8
+the impact of the measurements on the mass of 123 Pd                       124Ag +
+and the astrophysical reaction rates are discussed.                   15                                    a)
+                                                                      10    g.s.                            m
+         II.   EXPERIMENTAL METHODS                                    5
+   The experiment was performed at the Ion Guide Iso-        Y (mm)    0
+tope Separator On-Line (IGISOL) facility in Jyväskylä,                 5
+Finland [27, 28]. The radioactive ion beam was produced
+in proton-induced fission by impinging a 25-MeV proton                10
+beam into a 15 mg/cm2 -thick nat U target. The fission
+products were stopped in a helium-filled gas cell oper-
+                                                                      15                                 Cyclotron
+                                                                                                          motion
+ated at about 300 mbar. Then, the ions were guided
+                                                                             15 10        5 0      5   10 15 Number1of
+out by the gas flow into a sextupole ion guide, acceler-
+ated by a 30 kV potential difference and purified with re-
+                                                                                          X (mm)                 detected ions
+spect to their mass-over-charge ratio m/q by a 55◦ dipole                                                                2
+magnet. Subsequently, the beam was injected into a                         125Ag +                            b)
+helium-filled radio-frequency quadrupole cooler-buncher               15
+[29]. From there, the bunched beam was delivered to                   10           g.s.                 m
+the JYFLTRAP double Penning trap mass spectrometer
+[26].                                                                  5
+
+                                                             Y (mm)
+   At JYFLTRAP, the ions were first cooled, purified and
+centered in the first (preparation) trap by using a mass-              0
+selective buffer-gas cooling technique [30]. The singly-               5
+charged ions of interest were sent to the second (mea-
+surement) trap and back to the first trap for an ad-                  10
+ditional cooling stage before their cyclotron frequency
+νc = qB/(2πm) in the magnetic field B was determined
+                                                                      15                                 Cyclotron
+                                                                                                          motion
+                                                                                                       10 15 Number1of
+using the PI-ICR technique [21, 22, 31, 32].
+                                                                             15 10        5 0      5
+   In the PI-ICR method, the phases of the radial eigen-
+motions after an accumulation time tacc are determined
+                                                                                          X (mm)                 detected ions
+by projecting the trapped ions onto a position-sensitive
+microchannel-plate detector (2D MCP). Using the po-          Figure 1. Projections of the ions’ cyclotron motions onto the
+lar angles of the magnetron (α− ) and reduced cyclotron      2D MCP detector obtained with the PI-ICR technique for a)
+                                                             124
+(α+ ) phase spots with respect to the trap center on the         Ag+ ions with the accumulation time tacc = 130 ms and
+2D MCP, the cyclotron frequency is obtained as:              b) 125 Ag+ ions with the accumulation time of tacc = 116 ms.
+                                                             The position of the center spots are indicated with the +
+                           αc + 2πnc                         symbol.
+                    νc =             ,                (1)
+                             2πtacc
+                                                                The magnetic field strength B was determined using
+where nc denotes the number of revolutions the ion would     133
+                                                                 Cs+ ions (∆lit. = −88070.943(8) keV [33]) produced
+perform in magnetic field during tacc , while αc = α+ −α−    in an offline surface ion source [34]. The atomic mass
+is the difference between polar angles of the phase spots.   M is determined from the cyclotron frequency ratio r =
+   Typical PI-ICR images obtained in this work for 124 Ag    νc,ref /νc between the reference ion and the ion of interest:
+and 125 Ag are shown on Fig. 1. A phase accumula-
+tion time of tacc = 130 ms was applied for 124 Ag and                              M = (Mref − me )r + me ,                  (2)
+                                                                                                                          3
+
+where Mref and me are the atomic mass of the reference          reversed order, the ratio would become about 1 : 1. The
+ion and the electron mass, respectively. The 124 Ag isomer      facts that fission favors the production of high-spin states
+excitation energy Ex was extracted using the mass of            [7, 8, 39] and that in less exotic odd-odd Ag isotopes
+124
+    Aggs as a reference:                                        isomers are the high-spin states [5, 19] suggests the order
+                                                                proposed in the literature [5] is correct.
+               Ex = (r − 1)[Mref − me ]c2 ,              (3)       The measured mass of 125 Ag, ∆ = −64270.4(40) keV,
+                                                                agrees with the AME20 value of ∆lit. = −64520(430) keV
+with c being the speed of light in vacuum.
+                                                                [33], however, it is 110 times more precise. It should be
+   To account for the temporal fluctuations of the mag-
+                                                                noted that the AME20 value originates from an Exper-
+netic field, which results in a standard uncertainty of
+                                                                imental Storage Ring (ESR) measurement at GSI [18]
+δB/(Bδt) = 2.01 × 10−12 min−1 [32], the measurements
+                                                                and the uncertainties were inflated by the evaluators by
+of the ion of interest and the reference ion were alter-
+                                                                a factor 2.5, from 173 to 430 keV [20]. In this work,
+nated. For the 124 Ag measurement, the ion of interest
+                                                                the low-lying isomer was resolved from the ground state
+was collected for about seven minutes, followed by about
+                                                                for the first time, see Fig. 1b. Its excitation energy,
+two minutes of the reference ion. In case of the 124 Agm
+                                                                Ex = 109.0(89) keV, is 11.9(89) keV (1.3σ) larger than
+excitation energy both species were alternated every two
+                                                                the precise value known from the β-decay study [40]. The
+minutes. For both states in 125 Ag, the silver ions were
+                                                                observed ground-state-to-isomer ratio of the number of
+measured for about 25 minutes, followed by three min-
+                                                                ions at the 2D MCP after the phase accumulation time
+utes of 133 Cs. The electron binding energies in these
+                                                                (about 19 : 1) supports the literature assignment of the
+cases are negligible and were therefore not taken into ac-
+                                                                ground state as the high-spin state [5].
+count in the calculations. A mass dependent systematic
+uncertainty of 2.3 × 10−10 /u × ∆m, where ∆m is the
+mass difference of the reference and the ion of interest,                         IV.    DISCUSSION
+and residual uncertainty of 5.3 × 10−9 , as reported in
+Ref. [32], were included to the cyclotron frequency ratios
+r in the measurements using 133 Cs as a reference. In the          Differences in the mass trends are associated with
+case of 124 Ag, the count-rate class analysis [35] with up      changes of the ground-state nuclear structure, such as
+to three ions per bunch was also performed to take into         shell closures or an onset of deformation [41–43]. The
+account ion-ion interactions in the measurement trap.           effect of the mass values reported in this work on these
+                                                                mass trends in the neutron-rich silver isotopes was stud-
+                                                                ied by analyzing the two-neutron separation energies S2n
+                     III.   RESULTS                             defined as:
+                                                                      S2n (Z, N ) = ∆(Z, N − 2) − ∆(Z, N ) + 2∆n ,      (4)
+   The results of this work are summarized in Table I
+and compared to the literature values given in the Atomic       where ∆(Z, N ) is the mass excess of a nucleus with given
+Mass Evaluation 2020 (AME20) [33] for the ground states         proton (Z) and neutron (N ) numbers and ∆n is the mass
+and NUBASE20 for the isomers [5]. All mass-excess val-          excess of a free neutron. In addition, the two-neutron
+ues ∆ = (M −Au)c2 , where A is the atomic mass number           shell-gap energies δ2n :
+and u is the atomic mass unit, were determined with a                   δ2n (Z, N ) = S2n (Z, N ) − S2n (Z, N + 2),     (5)
+precision better than 8 keV.
+   The measured mass-excess value of 124 Ag,                    were also determined.
+∆ = −66199.6(69) keV, agrees with the ISOLTRAP                     Figure 2 shows the two-neutron separation energies
+result (∆lit. = −66200(250) keV [17]), however, it is           and shell-gap energies for Pd (Z=46) and Ag (Z=47) iso-
+36 times more precise. It should be noted that the              topic chains based on this work and recent JYFLTRAP
+AME20 value (∆lit. = −66230(250) keV [33]) is shifted           publications [19, 24]. For comparison, AME20 values are
+by 30 keV with respect to the ISOLTRAP value to                 also plotted.
+correct for the presence of the isomeric state which was           While the refined S2n values from this work agree with
+estimated at 50(50)# keV [20]. The isomer excitation            the AME20 evaluation [33] within one standard devia-
+energy, Ex = 188.2(25) keV, was measured for the first          tion, the new precise mass values verify the linearity of
+time and it is 138(50)# keV larger than the NUBASE20            the S2n values in the region and reduce the probability
+extrapolation [5].                                              for deviations, see Fig. 2a. This is more visible in the
+   It is not well established in literature [5, 38], which of   δ2n values, which remain almost constant at around 530-
+the two long-lived states of 124 Ag is the ground state. To     590 keV for 73 ≤ N ≤ 76 (see Fig. 2b). We note that
+identify the states, the measured isomeric yield ratio was      our mass values shift the S2n trend away from the point
+studied. The ratio of the number of measured ions of the        based on the mass of 126 Ag reported in Ref. [18], which
+isomer to the ground state is about 1.5 : 1. If the ground      provides an additional support for the AME20 evaluators
+state is assumed to be the low-spin longer-lived state and      decision to exclude them.
+the isomer high-spin and shorter lived, this ratio would be        The experimental S2n values were compared to six
+about 2.5 : 1 at the moment of production, while for the        mass models commonly used for interpreting nuclear
+                                                                                                                                4
+
+
+Table I. The mass measurement results of the nuclides studied in this work together with their spin-parities J π and half-lives
+T1/2 from literature [36, 37]. Columns Ref. and r = νc,ref /νc show the reference ions and the measured cyclotron frequency
+ratios, respectively. Corresponding mass-excess values ∆ and isomer excitation energies Ex are tabulated and compared to the
+literature values ∆lit. and Ex,lit. from Refs. [5, 33]. The differences between this work and the literature Diff. = ∆ − ∆lit. are
+also added. # indicates an extrapolated value.
+Nuclide   Jπ        T1/2 (ms) Ref.     r = νc,ref /νc      ∆ (keV)          ∆lit. (keV)   Ex (keV) Ex,lit. (keV)      Diff. (keV)
+124
+    Ag    (2− )     191(28)   133
+                                  Cs   0.932 459 075(56)   −66 199.6(69)    −66 230(250)                              30(250)
+124
+    Agm   (8− )     144(20)   124
+                                  Ag   1.000 001 631(22)   −66 011.4(73)    −66 180(260)# 188.2(25) 50(50)#           169(260)#
+125
+    Ag    (9/2+ )   176(3)    133
+                                  Cs   0.939 998 835(33)   −64 270.4(40)    −64 520(430)                              250(430)
+125
+    Agm   (1/2− )   159(21)   133
+                                  Cs   0.939 999 716(64)   −64 161.4(79)    −64 420(430)  109.0(89) 97.1(5)           259(430)
+
+
+
+structure and for astrophysical applications, see e.g.
+                                                                   Table II. Mass excesses of the N = 77 isotones from Ref. [44]
+Refs. [4, 45, 46]. Five of them are Density Functional
+                                                                   compared to the values from AME20/NUBASE20 [5, 33] and
+Theory based: UNEDF0 [47], UNEDF1 [48], BSkG1 [46],                the redetermined values based on the new mass of 124 Aggs
+BSkG2 [49] and BSkG3 [50] while the last one is the                from this work. # indicates an extrapolated value.
+FRDM12 model which is based on the combination of
+a finite-range liquid-drop model with a folded-Yukawa              Isotope J π        AME20 [33]      Ref. [44]     This work
+single-particle potential [51]. The results of this compar-                           (keV)           (keV)         (keV)
+                                                                   126
+ison are presented in Fig. 3. To make the differences be-                In   3+      −77809(4)
+                                                                                                      −77707(266) −77677(90)
+tween the experimental values and the models more vis-
+                                                                   126
+                                                                         In m
+                                                                              8−      −77719(5)
+                                                                   125
+ible, we have plotted them as compared to the FRDM12                     Cd 3/2+      −73348.1(29)
+                                                                                                      −73237(318) −73207(196)
+in Fig. 3.b.
+                                                                   125
+                                                                         Cdm 11/2−    −73162(3)
+                                                                   123
+   While all the models from the BSkG* family overesti-                  Pd 3/2+ # −60430(790)
+                                                                                                  −60282(267) −60253(95)
+mate the S2n values for N ≥ 73 by about 200-300 keV,
+                                                                   123
+                                                                         Pdm 11/2− # −60330(790)#
+they very well reproduce the slope of the curve. Simi-
+larly, the UNEDF0 model overestimates the S2n values
+but the slope follows the experimental trend rather well.             In the case of 126 In and 125 Cd, the updated mass values
+The slope predicted by the FRDM12 and UNEDF1 mod-                  from Ref. [44] agree with AME20. However, the large un-
+els in the N ≤ 80 region is less steep than predicted by           certainties do not allow for unambiguous determination
+the other models. All the used models work relatively              which long-lived state was measured. For 126 In, the rede-
+well within the experimentally known region but start to           termined value agrees with the isomeric-state mass and
+deviate when approaching the shell closure at N = 82,              shows a 1.5σ deviation to the ground-state value, sug-
+with deviations up to 1 MeV observed at N = 82. This               gesting that the isomeric state has been more produced
+highlights the need for new experimental values of exotic          in Ref. [44]. The refined mass value of 123 Pd together
+silver isotopes.                                                   with the new mass of 119 Pd reported in Ref. [19] lead to
+   We note that the UNEDF1 model failed to reproduce               a more linear trend in the S2n values for the Pd isotopes,
+the excitation energies of the low-lying isomers in the            see Fig. 2. We note that also the δ2n curves for both
+even-N 103−123 Ag isotopes [24], but the discrepancy was           isotopic chains, silver and palladium, are now following a
+significantly reduced by using a modified UNEDF1SO                 similar trend. We also note that the updated mass value
+functional with an increased spin-orbit strength [52].             of 123 Pd shifts the S2n trend even further away from the
+Also for the S2n values, the UNEDF1SO model fol-                   point based on the 124 Pd mass reported in Ref. [18] which
+lows the experimental trend better than UNEDF1 (see                supports its rejection from AME20 [20].
+Fig. 3), however, the discrepancy to the experimental                 The new mass values reported in this work result in a
+mass-excess values increases with UNEDF1SO . This fur-             two orders of magnitude more precise neutron-capture Q-
+ther supports the need for improvements in the models.             value for 124 Ag, Qn,γ = 6142(8) keV, with respect to the
+   With the new precise mass value of 124 Ag, the mass             AME20 value of Qn,γ = 6360(500) keV [33]. Its impact
+of 123 Pd reported in Ref. [44] can be re-evaluated. Both          on the astrophysical neutron-capture reaction rate of
+124
+    Ag and 123 Pd are known to have two long-lived states          124
+                                                                       Ag(n, γ)125 Ag was studied using the talys 1.96 code
+[5, 40] and it is unclear which ones were measured in              [54]. A comparison between the results obtained with
+Ref. [44], see Tab. II. Since the production method of             both mass values from either this work (JYFLTRAP) or
+124
+    Ag from Ref. [53] is identical to Ref. [44] and the re-        AME20 [33], as well as the 124 Ag value from AME20 com-
+ported half-life of 124 Ag, T1/2 = 205(17) ms [53], is con-        bined with the mass of 125 Ag from the ESR measurement
+sistent with the ground state (T1/2 = 191(28) ms [37])             with the original 173 keV uncertainty [18], is presented
+and not with the isomer (T1/2 = 144(20) ms [37]), the              in Fig. 4. The results are presented for T ≤ 10 GK which
+123
+    Pd mass was redetermined using the mass-excess value           is relevant for neutron captures in the r process, see e.g.
+of the 124 Ag ground state.                                        Refs. [2, 55]. While the reaction rate calculated with the
+                                                                                                                                                      5
+
+
+            14 (a)     Ag AME20           Pd AME20                                                                   Mass number A
+                       Ag JYFLTRAP        Pd JYFLTRAP+RIKEN                                         117 119 121 123 125 127 129 131
+                       Ag ESR             Pd ESR                                              14
+            13                                                                                                                                 (a)
+
+                                                                                              12
+            12
+
+S2n (MeV)                                                                                     10
+                                                                    S2n (MeV)
+            11
+
+            10                                                                                 8          UNEDF0             BSkG3
+                                                                                                          UNEDF1             FRDM12
+             9                                                                                            UNEDF1SO           JYFLTRAP
+                                                                                               6          BSkG1              AME20
+                                                                                                          BSkG2
+            1.0
+
+
+
+
+                                                                    S2n - S2n, FRDM12 (MeV)
+2n (MeV)
+                                                                                              1.0                                              (b)
+            0.5
+                                                                                              0.5
+            0.0 (b)                                                                           0.0
+                                                                                              0.5        Z = 47 (Ag)
+                  71    73           75        77          79
+                          Neutron number N                                                    1.0
+                                                                                                    70    72    74     76    78      80   82     84
+                                                                                                                 Neutron number N
+ Figure 2. Two-neutron separation energies S2n (panel a) and
+ two-neutron shell-gap energies δ2n (panel b) for the neutron-
+ rich Ag and Pd isotopes. The black squares and diamonds            Figure 3. Comparison of the experimental results for the Ag
+ are calculated using the AME20 values [33], the red circles        (Z = 47) isotopes to mass models UNEDF0 [47], UNEDF1
+ are taken from this work for 124,125 Ag, from Ref. [24] for        [48], UNEDF1SO [52], BSkG1 [46], BSkG2 [49], BSkG3 [50],
+ 117,119,121,123
+                 Ag and from Ref. [19] for 122 Ag, while the blue   and FRDM12 [51]. (a) Two-neutron separation energies S2n
+ triangles are obtained using the redetermined mass of 123 Pd       and (b) differences between two-neutron separation energies
+ [44] based on the mass of 124 Ag from this work and the mass of    from this work and other JYFLTRAP measurements [19, 24],
+ 119                                                                AME20, and the theoretical models from the values given by
+     Pd from Ref. [19]. The green square and diamond indicates
+ the S2n values calculated using the ESR mass values of 126 Ag      the model FRDM12 (S2n,F RDM 12 ).
+ and 124 Pd, respectively, reported in Ref. [18] and rejected
+ by the AME20 evaluators [20]. Empty squares indicate the
+ values based on the AME20 extrapolations [33].                     tainties are also not negligible in this mass region [2, 60].
+                                                                      Since the astrophysical conditions and their individ-
+                                                                    ual contributions to the observed solar-system r-process
+ masses from this work agree with both AME20 and ESR                abundances in this mass region are not well defined,
+ values, it is about 20% lower and 100 times more pre-              comparisons of the solar abundances to the abundances
+ cise. We have almost entirely removed the mass-related             or abundance ratios YA (125)/YA (124) calculated with
+ uncertainties in this reaction rate.                               the newly determined reaction rates are not meaningful.
+                                                                    Nevertheless, the new masses will help to pin down the
+    The A ≈ 120 region shows very large variations in
+                                                                    abundances for cases where the astrophysical conditions
+ the calculated r-process abundances depending on the
+                                                                    are well constrained, or if the abundances or abundance
+ selected astrophysical conditions [56, 57]. Moreover,
+                                                                    ratios can be measured from an astrophysical site.
+ the weak r process in neutrino-driven winds of core-
+ collapse supernovae can produce lighter r-process ele-
+ ments (A ≤ 130) [58], whereas the main r process in dy-
+ namic ejecta of neutron-star mergers create dominantly                                             V.   SUMMARY AND OUTLOOK
+ heavier elements (A ≥ 120) [59]. Thus, both weak and
+ main r processes contribute to the abundances in the                 The ground-state masses of neutron-rich silver isotopes
+                                                                    124
+ A ≈ 120 region and, therefore, the astrophysical condi-              Ag and 125 Ag were measured with high precision, re-
+ tions producing these nuclei vary significantly [59]. We           ducing their mass uncertainties by a factor of 36 and
+ note that the solar-system r-process abundance uncer-              110, respectively, as compared to AME20. The isomeric
+                                                                                                                                              6
+
+
+                                      (a)                          AME20
+                                                                                   data, indicated about 20% decrease of reaction rate with
+
+
+
+
+Reaction rate (mol 1cm3s 1)
+                                                                                   two orders of magnitude reduction in mass-related uncer-
+                              107                                  ESR             tainties.
+                                                                   JYFLTRAP           With the precise mass value of 124 Ag from this work,
+                                                                                   the mass of 123 Pd obtained using 124 Ag as a reference in
+                                                                                   Ref. [44], was redetermined. The new, more precise value
+                              106                                                  for 123 Pd, together with the recent mass measurements
+                                                                                   of less-exotic palladium isotopes [19], resulted in a more
+                                                                                   linear S2n trend for the these isotopes, similar to the one
+                              105                                                  observed in silver isotopes.
+                                                                                      A comparison of two-neutron separation energies with
+                                                                                   six commonly used mass models showed an overall good
+                                                                                   agreement between the experiment and theory. Although
+                               104
+                                   (b)                                             the S2n values predicted by the mass models agree rather
+                              2.00                                                 well within the known region, they show a larger scatter
+                                                                                   toward the shell closure at N = 82. To better understand
+                              1.75                                                 the evolution of nuclear structure and the strength of the
+
+
+
+
+Rate/RateAME20
+                                                                                   shell closure, studies of more exotic silver isotopes up to
+                              1.50                                                 and crossing the N = 82 magic number are needed. This
+                              1.25                                                 is an experimental challenge as the half-lives approach
+                                                                                   the limits of Penning-trap measurements. While multi-
+                              1.00                                                 reflection time-of-flight mass spectrometers have demon-
+                                                                                   strated their utility for mass measurements of exotic nu-
+                              0.75                                                 clei and their isomers (see e.g. Refs. [61–63]), the mass re-
+                                                                                   solving power may not be sufficient to separate long-lived
+                              0.50                                                 isomeric states in the more neutron-rich silver isotopes.
+                                  0         2      4       6        8         10   For example, the first isomeric state both in 127 Ag and
+                                                Temperature (GK)                   129
+                                                                                       Ag is predicted to have an excitation energy of around
+                                                                                   20(20) keV and a half-life on the order of 10-20 ms, and in
+  Figure 4. (a) Astrophysical reaction rates calculated with the                   more exotic silver isotopes the existence of isomeric states
+  talys 1.96 code [54] for the reaction 124 Ag(n, γ)125 Ag using                   is unknown [5]. While the evolution of the N = 82 shell
+  the mass values from this work (JYFLTRAP, red), AME20                            gap can be studied even with a rather modest precision of
+  (black) [33] and the 125 Ag mass value from ESR (blue) [18].                     around hundred keV, detailed understanding of nuclear
+  (b) Reaction rate ratios with respect to the AME20 rate.                         structure and isomeric states around N = 82 and beyond
+                                                                                   will require developments in experimental techniques.
+
+
+  states were resolved and their excitation energies deter-                                       ACKNOWLEDGMENTS
+  mined via mass measurements. The excitation energy of
+  the 124 Ag isomer, Ex = 188.2(25) keV, was reported for                            This project has received funding from the Euro-
+  the first time in this work. The observed production ra-                         pean Union’s Horizon 2020 research and innovation pro-
+  tios of long-lived states in both isotopes support the state                     gramme under grant agreements No. 771036 (ERC CoG
+  ordering proposed in the literature.                                             MAIDEN) and No. 861198–LISA–H2020-MSCA-ITN-
+    The updated masses, while in agreement with the pre-                           2019, and from the Research Council of Finland projects
+  vious AME20 values [33], resulted in more linear trends in                       No. 295207, 306980, 327629, 354589 and 354968. J.R.
+  two-neutron separation energies. The 124 Ag(n, γ)125 Ag                          acknowledges financial support from the Vilho, Yrjö and
+  reaction-rate calculations performed using the talys 1.96                        Kalle Väisälä Foundation. D.Ku. acknowledges the sup-
+  code [54], while within 1σ of the results with pre-existing                      port from DAAD grant number 57610603.
+
+
+
+
+         [1] E. M. Burbidge, G. R. Burbidge, W. A. Fowler, and                          015002 (2021).
+             F. Hoyle, Synthesis of the Elements in Stars, Rev. Mod.                [3] M. R. Mumpower, R. Surman, D.-L. Fang, M. Beard,
+             Phys. 29, 547 (1957).                                                      P. Möller, T. Kawano, and A. Aprahamian, Impact of
+         [2] J. J. Cowan, C. Sneden, J. E. Lawler, A. Aprahamian,                       individual nuclear masses on r-process abundances, Phys.
+             M. Wiescher, K. Langanke, G. Martínez-Pinedo, and F.-                      Rev. C 92, 035807 (2015).
+             K. Thielemann, Origin of the heaviest elements: The                    [4] M. Mumpower, R. Surman, G. McLaughlin, and A. Apra-
+             rapid neutron-capture process, Rev. Mod. Phys. 93,                         hamian, The impact of individual nuclear properties on
+                                                                                                                               7
+
+     r-process nucleosynthesis, Progress in Particle and Nu-           H. Fynbo, D. Galaviz, P. Galve, M. García-Díez, Z. Ge,
+     clear Physics 86, 86 (2016).                                      P. T. Greenlees, R. Grzywacz, C. Henrich, M. Huyse,
+ [5] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,              P. Ibáñez, A. Illana, Z. Janas, J. Jolie, D. S. Judson,
+     The NUBASE2020 evaluation of nuclear physics proper-              A. Kankainen, V. Karayonchev, M. Kici ńska Habior,
+     ties, Chinese Physics C 45, 030001 (2021).                        J. Konki, J. Kurcewicz, I. Lazarus, R. Lică, A. López-
+ [6] H. Watanabe, Isomers as a probe of shell evolution in ex-         Montes, M. Lund, H. Mach, M. Madurga, N. Mărginean,
+     otic nuclei, The European Physical Journal Special Top-           R. Mărginean, I. Marroquín, B. A. Marsh, M. C.
+     ics 10.1140/epjs/s11734-024-01152-z (2024).                       Martínez, C. Mazzocchi, K. Miernik, C. Mihai, R. E. Mi-
+ [7] V. Rakopoulos, M. Lantz, S. Pomp, A. Solders, A. Al-              hai, M. Mougeot, J. R. Murias, E. Nácher, A. Negret,
+     Adili, L. Canete, T. Eronen, A. Jokinen, A. Kankainen,            B. Olaizola, R. D. Page, S. V. Paulauskas, S. Pascu,
+     A. Mattera, I. D. Moore, D. A. Nesterenko, M. Reponen,            A. Perea, V. Pucknell, A. Raggio, P. Rahkila, C. Rai-
+     S. Rinta-Antila, A. de Roubin, M. Vilén, M. Österlund,            son, E. Rapisarda, J.-M. Régis, K. Rezynkina, F. Ro-
+     and H. Penttilä, Isomeric fission yield ratios for odd-           taru, S. Rothe, J. Ruotsalainen, D. Sánchez-Parcerisa,
+     mass Cd and In isotopes using the phase-imaging ion-              V. Sánchez-Tembleque, K. Schomacker, G. S. Simpson,
+     cyclotron-resonance technique, Phys. Rev. C 99, 014617            C. Sotty, L. Stan, M. Stănoiu, O. Tengblad, A. Turturica,
+     (2019).                                                           J. M. Udías, P. Van Duppen, V. Vedia, A. Villa-Abaunza,
+ [8] Z. Gao, A. Solders, A. Al-Adili, S. Cannarozzo, M. Lantz,         S. Viñals, R. Wadsworth, W. B. Walters, and N. Warr
+     S. Pomp, O. Beliuskina, T. Eronen, S. Geldhof,                    (IDS and IGISOL Collaboration), Detailed structure of
+                                                                       131
+     A. Kankainen, I. D. Moore, D. Nesterenko, and H. Pent-                Sn populated in the β decay of isomerically purified
+                                                                       131
+     tilä (IGISOL Collaboration), Isomeric yield ratios in                 In states, Phys. Rev. C 110, 014328 (2024).
+     proton-induced fission of 238 U, Phys. Rev. C 108, 054613    [14] U. Hager, V.-V. Elomaa, T. Eronen, J. Hakala, A. Joki-
+     (2023).                                                           nen, A. Kankainen, S. Rahaman, S. Rinta-Antila,
+ [9] G. W. Misch, T. M. Sprouse, and M. R. Mumpower, As-               A. Saastamoinen, T. Sonoda, and J. Äystö, Precision
+     tromers in the Radioactive Decay of r-process Nuclei, The         mass measurements of neutron-rich Tc, Ru, Rh, and Pd
+     Astrophysical Journal Letters 913, L2 (2021).                     isotopes, Phys. Rev. C 75, 064302 (2007).
+[10] G. W. Misch and M. R. Mumpower, Astromers: status            [15] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender, T. Ero-
+     and prospects, The European Physical Journal Special              nen, S. Grévy, A. Kankainen, M. Stryjczyk, L. Al Ayoubi,
+     Topics 10.1140/epjs/s11734-024-01136-z (2024).                    S. Ayet, O. Beliuskina, C. Delafosse, W. Gins, M. Ger-
+[11] V. H. Phong, S. Nishimura, G. Lorusso, T. Davinson,               baux, A. Husson, A. Jokinen, D. A. Nesterenko, I. Po-
+     A. Estrade, O. Hall, T. Kawano, J. Liu, F. Montes,                hjalainen, M. Reponen, S. Rinta-Antila, A. de Roubin,
+     N. Nishimura, R. Grzywacz, K. P. Rykaczewski, J. Agra-            and A. P. Weaver, Odd-odd neutron-rich rhodium iso-
+     munt, D. S. Ahn, A. Algora, J. M. Allmond, H. Baba,               topes studied with the double Penning trap JYFLTRAP,
+     S. Bae, N. T. Brewer, C. G. Bruno, R. Caballero-Folch,            Phys. Rev. C 107, 014306 (2023).
+     F. Calviño, P. J. Coleman-Smith, G. Cortes, I. Dill-         [16] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender, T. Ero-
+     mann, C. Domingo-Pardo, A. Fijalkowska, N. Fukuda,                nen, S. Grévy, A. Kankainen, M. Stryjczyk, L. Al Ayoubi,
+     S. Go, C. J. Griffin, J. Ha, L. J. Harkness-Brennan,              S. Ayet, O. Beliuskina, C. Delafosse, Z. Ge, M. Gerbaux,
+     T. Isobe, D. Kahl, L. H. Khiem, G. G. Kiss, A. Ko-                W. Gins, A. Husson, A. Jaries, S. Kujanpää, M. Mougeot,
+     rgul, S. Kubono, M. Labiche, I. Lazarus, J. Liang, Z. Liu,        D. A. Nesterenko, S. Nikas, H. Penttilä, I. Pohjalainen,
+     K. Matsui, K. Miernik, B. Moon, A. I. Morales, P. Mor-            A. Raggio, M. Reponen, S. Rinta-Antila, A. de Roubin,
+     rall, N. Nepal, R. D. Page, M. Piersa-Siłkowska, V. F. E.         J. Ruotsalainen, V. Virtanen, and A. P. Weaver, Bind-
+     Pucknell, B. C. Rasco, B. Rubio, H. Sakurai, Y. Shimizu,          ing energies of ground and isomeric states in neutron-rich
+     D. W. Stracener, T. Sumikama, H. Suzuki, J. L. Tain,              ruthenium isotopes: Measurements at JYFLTRAP and
+     H. Takeda, A. Tarifeño Saldivia, A. Tolosa-Delgado,               comparison to theory, Phys. Rev. C 108, 064315 (2023).
+     M. Woli ńska Cichocka, P. J. Woods, and R. Yokoyama,         [17] M. Breitenfeldt, C. Borgmann, G. Audi, S. Baruah,
+     β-Delayed One and Two Neutron Emission Probabili-                 D. Beck, K. Blaum, C. Böhm, R. B. Cakirli, R. F. Cas-
+     ties Southeast of 132 Sn and the Odd-Even Systematics             ten, P. Delahaye, M. Dworschak, S. George, F. Herfurth,
+     in r-Process Nuclide Abundances, Phys. Rev. Lett. 129,            A. Herlert, A. Kellerbauer, M. Kowalska, D. Lunney,
+     172701 (2022).                                                    E. Minaya-Ramirez, S. Naimi, D. Neidherr, M. Rosen-
+[12] R. Dunlop, C. E. Svensson, C. Andreoiu, G. C. Ball,               busch, R. Savreux, S. Schwarz, L. Schweikhard, and
+     N. Bernier, H. Bidaman, V. Bildstein, M. Bowry, D. S.             C. Yazidjian, Approaching the N = 82 shell closure with
+     Cross, I. Dillmann, M. R. Dunlop, F. H. Garcia, A. B.             mass measurements of Ag and Cd isotopes, Phys. Rev.
+     Garnsworthy, P. E. Garrett, G. Hackman, J. Henderson,             C 81, 034313 (2010).
+     J. Measures, D. Mücher, B. Olaizola, K. Ortner, J. Park,     [18] R. Knöbel, M. Diwisch, H. Geissel, Y. A. Litvinov,
+     C. M. Petrache, J. L. Pore, J. K. Smith, D. Southall,             Z. Patyk, W. R. Plaß, C. Scheidenberger, B. Sun, H. We-
+     M. Ticu, J. Turko, K. Whitmore, and T. Zidar, β de-               ick, F. Bosch, D. Boutin, L. Chen, C. Dimopoulou,
+     cay and β-delayed neutron decay of the N = 82 nucleus             A. Dolinskii, B. Franczak, B. Franzke, M. Hausmann,
+     131
+     49 In82 , Phys. Rev. C 99, 045805 (2019).                         C. Kozhuharov, J. Kurcewicz, S. A. Litvinov, M. Matoš,
+[13] J. Benito, L. M. Fraile, A. Korgul, M. Piersa-Siłkowska,          M. Mazzocco, G. Münzenberg, S. Nakajima, C. Nocif-
+     A. Jaries, M. Stryjczyk, E. Adamska, R. Álvarez-                  oro, F. Nolden, T. Ohtsubo, A. Ozawa, J. Stadlmann,
+     Rodríguez, A. N. Andreyev, A. E. Barzakh, G. Ben-                 M. Steck, T. Suzuki, P. M. Walker, M. Winkler, and
+     zoni, T. Berry, M. J. G. Borge, M. Carmona, K. Chrysa-            T. Yamaguchi, New results from isochronous mass mea-
+     lidis, C. Costache, J. G. Cubiss, T. Day Goodacre,                surements of neutron-rich uranium fission fragments with
+     H. De Witte, T. Eronen, D. V. Fedorov, V. N. Fe-                  the FRS-ESR-facility at GSI, The European Physical
+     dosseev, G. Fernández-Martínez, A. Fijałkowska, M. Fila,          Journal A 52, 138 (2016).
+                                                                                                                                8
+
+[19] A. Jaries, M. Stryjczyk, A. Kankainen, L. Al Ayoubi,               moinen, S. Rinta-Antila, V. Sonnenschein, and J. Äystö,
+     O. Beliuskina, L. Canete, R. P. de Groote, C. Delafosse,           Towards commissioning the new IGISOL-4 facility, Nu-
+     P. Delahaye, T. Eronen, M. Flayol, Z. Ge, S. Geldhof,              clear Instruments and Methods in Physics Research Sec-
+     W. Gins, M. Hukkanen, P. Imgram, D. Kahl, J. Kosten-               tion B: Beam Interactions with Materials and Atoms
+     salo, S. Kujanpää, D. Kumar, I. D. Moore, M. Mougeot,              317, 208 (2013).
+     D. A. Nesterenko, S. Nikas, D. Patel, H. Penttilä,            [28] H. Penttilä, O. Beliuskina, L. Canete, A. de Roubin,
+     D. Pitman-Weymouth, I. Pohjalainen, A. Raggio, M. Ra-              T. Eronen, M. Hukkanen, A. Kankainen, I. Moore,
+     malho, M. Reponen, S. Rinta-Antila, A. de Roubin,                  D. Nesterenko, P. Papadakis, I. Pohjalainen, M. Repo-
+     J. Ruotsalainen, P. C. Srivastava, J. Suhonen, M. Vilen,           nen, S. Rinta-Antila, J. Sarén, J. Uusitalo, M. Vilén, and
+     V. Virtanen, and A. Zadvornaya, Isomeric states of fission         V. Virtanen, Radioactive ion beam manipulation at the
+     fragments explored via Penning trap mass spectrometry              IGISOL-4 facility, EPJ Web Conf. 239, 17002 (2020).
+     at IGISOL, Phys. Rev. C 110, 034326 (2024).                   [29] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Camp-
+[20] W. Huang, M. Wang, F. Kondev, G. Audi, and S. Naimi,               bell, and E. Cochrane, Beam cooler for low-energy ra-
+     The AME 2020 atomic mass evaluation (I). Evaluation of             dioactive ions, Nuclear Instruments and Methods in
+     input data, and adjustment procedures, Chinese Physics             Physics Research Section A: Accelerators, Spectrometers,
+     C 45, 030002 (2021).                                               Detectors and Associated Equipment 469, 244 (2001).
+[21] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,           [30] G. Savard, S. Becker, G. Bollen, H.-J. Kluge, R. Moore,
+     T. Eronen, M. Goncharov, M. Höcker, J. Ketter,                     T. Otto, L. Schweikhard, H. Stolzenberg, and U. Wiess,
+     E. M. Ramirez, D. A. Nesterenko, Y. N. Novikov,                    A new cooling technique for heavy ions in a Penning trap,
+     and L. Schweikhard, A phase-imaging technique for                  Physics Letters A 158, 247 (1991).
+     cyclotron-frequency measurements, Applied Physics B           [31] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-
+     114, 107 (2014).                                                   charov, E. Minaya Ramirez, D. A. Nesterenko, Y. N.
+[22] D. A. Nesterenko, T. Eronen, A. Kankainen, L. Canete,              Novikov, and L. Schweikhard, Phase-Imaging Ion-
+     A. Jokinen, I. D. Moore, H. Penttilä, S. Rinta-Antila,             Cyclotron-Resonance Measurements for Short-Lived Nu-
+     A. de Roubin, and M. Vilen, Phase-Imaging Ion-                     clides, Phys. Rev. Lett. 110, 082501 (2013).
+     Cyclotron-Resonance technique at the JYFLTRAP dou-            [32] D. A. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, and
+     ble Penning trap mass spectrometer, The European                   M. Vilen, Study of radial motion phase advance during
+     Physical Journal A 54, 154 (2018).                                 motion excitations in a Penning trap and accuracy of
+[23] R. Orford, A phase-imaging technique for precision mass            JYFLTRAP mass spectrometer, The European Physical
+     measurements of neutron-rich nuclei with the Canadian              Journal A 57, 302 (2021).
+     Penning Trap mass spectrometer, Ph.D. thesis, McGill          [33] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     University (2018).                                                 The AME 2020 atomic mass evaluation (II). Tables,
+[24] R. de Groote, D. Nesterenko, A. Kankainen, M. Bis-                 graphs and references, Chinese Physics C 45, 030003
+     sell, O. Beliuskina, J. Bonnard, P. Campbell, L. Canete,           (2021).
+     B. Cheal, C. Delafosse, A. de Roubin, C. Devlin,              [34] M. Vilén, L. Canete, B. Cheal, A. Giatzoglou, R. de
+     J. Dobaczewski, T. Eronen, R. Garcia Ruiz, S. Geldhof,             Groote, A. de Roubin, T. Eronen, S. Geldhof, A. Joki-
+     W. Gins, M. Hukkanen, P. Imgram, R. Mathieson, Á.                  nen, A. Kankainen, I. Moore, D. Nesterenko, H. Pent-
+     Koszorús, I. Moore, I. Pohjalainen, M. Reponen, B. van             tilä, I. Pohjalainen, M. Reponen, and S. Rinta-Antila, A
+     den Borne, M. Vilén, and S. Zadvornaya, Measurements               new off-line ion source facility at IGISOL, Nuclear In-
+     of binding energies and electromagnetic moments of sil-            struments and Methods in Physics Research Section B:
+     ver isotopes – A complementary benchmark of density                Beam Interactions with Materials and Atoms 463, 382
+     functional theory, Physics Letters B 848, 138352 (2024).           (2020).
+[25] Z. Ge, M. Reponen, T. Eronen, B. Hu, M. Kortelainen,          [35] C. Roux, K. Blaum, M. Block, C. Droese, S. Eliseev,
+     A. Kankainen, I. Moore, D. Nesterenko, C. Yuan, O. Be-             M. Goncharov, F. Herfurth, E. M. Ramirez, D. A.
+     liuskina, L. Cañete, R. de Groote, C. Delafosse, T. Dickel,        Nesterenko, Y. N. Novikov, and L. Schweikhard, Data
+     A. de Roubin, S. Geldhof, W. Gins, J. D. Holt, M. Hukka-           analysis of Q-value measurements for double-electron
+     nen, A. Jaries, A. Jokinen, A. Koszorús, G. Kripkó-                capture with SHIPTRAP, The European Physical Jour-
+     Koncz, S. Kujanpää, Y. H. Lam, S. Nikas, A. Ortiz-                 nal D 67, 146 (2013).
+     Cortes, H. Penttilä, D. Pitman-Weymouth, W. Plaß,             [36] J. C. Batchelder, N. T. Brewer, C. J. Gross, R. Grzywacz,
+     I. Pohjalainen, A. Raggio, S. Rinta-Antila, J. Romero,             J. H. Hamilton, M. Karny, A. Fijalkowska, S. H. Liu,
+     M. Stryjczyk, M. Vilen, V. Virtanen, and A. Zadvornaya,            K. Miernik, S. W. Padgett, S. V. Paulaskas, K. P.
+     High-Precision Mass Measurements of Neutron Deficient              Rykaczewski, A. V. Ramayya, D. W. Stracener, and
+     Silver Isotopes Probe the Robustness of the N = 50 Shell           M. Wolinska-Cichocka, Structure of low-lying states in
+                                                                        124,126
+     Closure, Phys. Rev. Lett. 133, 132503 (2024).                              Cd populated by β decay of 124,126 Ag, Phys. Rev.
+[26] T. Eronen, V. S. Kolhinen, V. V. Elomaa, D. Gorelov,               C 89, 054321 (2014).
+     U. Hager, J. Hakala, A. Jokinen, A. Kankainen, P. Kar-        [37] J. C. Batchelder, C. Apgar, N. T. Brewer, C. J. Gross,
+     vonen, S. Kopecky, I. D. Moore, H. Penttilä, S. Rahaman,           R. K. Grzywacz, S. Ilyushkin, M. Madurga, K. Miernik,
+     S. Rinta-Antila, J. Rissanen, A. Saastamoinen, J. Sz-              S. W. Padgett, S. V. Paulauskas, W. A. Peters, B. C.
+     erypo, C. Weber, and J. Äystö, JYFLTRAP: a Penning                 Rasco, K. P. Rykaczewski, D. W. Stracener, J. A.
+     trap for precision mass spectroscopy and isobaric purifi-          Winger, M. Woli ńska Cichocka, E. F. Zganjar, D. W.
+     cation, The European Physical Journal A 48, 46 (2012).             Bardayan, M. E. Howard, B. Manning, M. Matos, A. J.
+[27] I. Moore, T. Eronen, D. Gorelov, J. Hakala, A. Joki-               Mendez, D. Miller, A. Ratkiewicz, and E. H. Wang, Lev-
+     nen, A. Kankainen, V. Kolhinen, J. Koponen, H. Pent-               els in 125 Cd populated by the β decay of 125m Ag and
+                                                                        125
+     tilä, I. Pohjalainen, M. Reponen, J. Rissanen, A. Saasta-              Ag, Phys. Rev. C 104, 024308 (2021).
+                                                                                                                              9
+
+[38] From ENSDF database as of 28.1.2025. Version available     [48] M. Kortelainen, J. McDonnell, W. Nazarewicz, P.-G.
+     at, http://www.nndc.bnl.gov/ensarchivals/.                      Reinhard, J. Sarich, N. Schunck, M. V. Stoitsov, and
+[39] D. A. Nesterenko, J. Ruotsalainen, M. Stryjczyk,                S. M. Wild, Nuclear energy density optimization: Large
+     A. Kankainen, L. Al Ayoubi, O. Beliuskina, P. Dela-             deformations, Phys. Rev. C 85, 024304 (2012).
+     haye, T. Eronen, M. Flayol, Z. Ge, W. Gins, M. Hukka-      [49] W. Ryssens, G. Scamps, S. Goriely, and M. Bender,
+     nen, A. Jaries, D. Kahl, D. Kumar, S. Nikas, A. Ortiz-          Skyrme–Hartree–Fock–Bogoliubov mass models on a 3D
+     Cortes, H. Penttilä, D. Pitman-Weymouth, A. Raggio,             mesh: II. Time-reversal symmetry breaking, The Euro-
+     M. Ramalho, M. Reponen, S. Rinta-Antila, J. Romero,             pean Physical Journal A 58, 246 (2022).
+     A. de Roubin, P. C. Srivastava, J. Suhonen, V. Virtanen,   [50] G. Grams, W. Ryssens, G. Scamps, S. Goriely, and
+     and A. Zadvornaya, High-precision measurements of low-          N. Chamel, Skyrme-Hartree-Fock-Bogoliubov mass mod-
+     lying isomeric states in 120−124 In with the JYFLTRAP           els on a 3D mesh: III. From atomic nuclei to neutron
+     double Penning trap, Phys. Rev. C 108, 054301 (2023).           stars, The European Physical Journal A 59, 270 (2023).
+[40] Z. Q. Chen, Z. H. Li, H. Hua, H. Watanabe, C. X.           [51] P. Möller, A. Sierk, T. Ichikawa, and H. Sagawa, Nuclear
+     Yuan, S. Q. Zhang, G. Lorusso, S. Nishimura, H. Baba,           ground-state masses and deformations: FRDM(2012),
+     F. Browne, G. Benzoni, K. Y. Chae, F. C. L. Crespi,             Atomic Data and Nuclear Data Tables 109-110, 1
+     P. Doornenbal, N. Fukuda, G. Gey, R. Gernhäuser, N. In-         (2016).
+     abe, T. Isobe, D. X. Jiang, A. Jungclaus, H. S. Jung,      [52] Y. Shi, J. Dobaczewski, and P. T. Greenlees, Rotational
+     Y. Jin, D. Kameda, G. D. Kim, Y. K. Kim, I. Ko-                 properties of nuclei around 254 No investigated using a
+     jouharov, F. G. Kondev, T. Kubo, N. Kurz, Y. K. Kwon,           spectroscopic-quality Skyrme energy density functional,
+     X. Q. Li, J. L. Lou, G. J. Lane, C. G. Li, D. W. Luo,           Phys. Rev. C 89, 034309 (2014).
+     A. Montaner-Pizá, K. Moschner, C. Y. Niu, F. Naqvi,        [53] O. Hall, T. Davinson, A. Estrade, J. Liu, G. Lorusso,
+     M. Niikura, H. Nishibata, A. Odahara, R. Orlandi,               F. Montes, S. Nishimura, V. Phong, P. Woods, J. Agra-
+     Z. Patel, Z. Podolyák, T. Sumikama, P.-A. Söderström,           munt, D. Ahn, A. Algora, J. Allmond, H. Baba, S. Bae,
+     H. Sakurai, H. Schaffner, G. S. Simpson, K. Steiger,            N. Brewer, C. Bruno, R. Caballero-Folch, F. Calviño,
+     H. Suzuki, J. Taprogge, H. Takeda, Z. Vajta, H. K. Wang,        P. Coleman-Smith, G. Cortes, I. Dillmann, C. Domingo-
+     J. Wu, A. Wendt, C. G. Wang, H. Y. Wu, X. Wang, C. G.           Pardo, A. Fijalkowska, N. Fukuda, S. Go, C. Griffin,
+     Wu, C. Xu, Z. Y. Xu, A. Yagi, Y. L. Ye, and K. Yoshi-           R. Grzywacz, J. Ha, L. Harkness-Brennan, T. Isobe,
+     naga, Proton Shell Evolution below 132 Sn: First Mea-           D. Kahl, L. Khiem, G. Kiss, A. Korgul, S. Kubono,
+     surement of Low-Lying β-Emitting Isomers in 123,125 Ag,         M. Labiche, I. Lazarus, J. Liang, Z. Liu, K. Mat-
+     Phys. Rev. Lett. 122, 212502 (2019).                            sui, K. Miernik, B. Moon, A. Morales, P. Morrall,
+[41] D. Lunney, J. M. Pearson, and C. Thibault, Recent               M. Mumpower, N. Nepal, R. Page, M. Piersa, V. Puck-
+     trends in the determination of nuclear masses, Rev. Mod.        nell, B. Rasco, B. Rubio, K. Rykaczewski, H. Saku-
+     Phys. 75, 1021 (2003).                                          rai, Y. Shimizu, D. Stracener, T. Sumikama, H. Suzuki,
+[42] T. Eronen, A. Kankainen, and J. Äystö, Ion traps in nu-         J. Tain, H. Takeda, A. Tarifeño-Saldivia, A. Tolosa-
+     clear physics—Recent results and achievements, Progress         Delgado, M. Wolińska-Cichocka, and R. Yokoyama, β-
+     in Particle and Nuclear Physics 91, 259 (2016).                 delayed neutron emission of r-process nuclei at the N =
+[43] P. E. Garrett, M. Zielińska, and E. Clément, An exper-          82 shell closure, Physics Letters B 816, 136266 (2021).
+     imental view on shape coexistence in nuclei, Progress in   [54] A. Koning, S. Hilaire, and S. Goriely, TALYS: modeling
+     Particle and Nuclear Physics 124, 103931 (2022).                of nuclear reactions, The European Physical Journal A
+[44] H. F. Li, S. Naimi, T. M. Sprouse, M. R. Mumpower,              59, 131 (2023).
+     Y. Abe, Y. Yamaguchi, D. Nagae, F. Suzaki, M. Waka-        [55] M. Arnould and S. Goriely, Astronuclear Physics: A tale
+     sugi, H. Arakawa, W. B. Dou, D. Hamakawa, S. Hosoi,             of the atomic nuclei in the skies, Progr. Part. Nucl. Phys.
+     Y. Inada, D. Kajiki, T. Kobayashi, M. Sakaue,                   112, 103766 (2020).
+     Y. Yokoda, T. Yamaguchi, R. Kagesawa, D. Kamioka,          [56] T. Kajino and G. J. Mathews, Impact of new data for
+     T. Moriguchi, M. Mukai, A. Ozawa, S. Ota, N. Kita-              neutron-rich heavy nuclei on theoretical models for r-
+     mura, S. Masuoka, S. Michimasa, H. Baba, N. Fukuda,             process nucleosynthesis, Reports on Progress in Physics
+     Y. Shimizu, H. Suzuki, H. Takeda, D. S. Ahn, M. Wang,           80, 084901 (2017).
+     C. Y. Fu, Q. Wang, S. Suzuki, Z. Ge, Y. A. Litvinov,       [57] J. d. J. Mendoza-Temis, M.-R. Wu, K. Langanke,
+     G. Lorusso, P. M. Walker, Z. Podolyak, and T. Uesaka,           G. Martínez-Pinedo, A. Bauswein, and H.-T. Janka, Nu-
+     First Application of Mass Measurements with the Rare-           clear robustness of the r process in neutron-star mergers,
+     RI Ring Reveals the Solar r-Process Abundance Trend             Phys. Rev. C 92, 055805 (2015).
+     at A = 122 and A = 123, Phys. Rev. Lett. 128, 152701       [58] A. Arcones and J. Bliss, Nucleosynthesis of elements be-
+     (2022).                                                         tween Sr and Ag in neutron- and proton-rich neutrino-
+[45] D. Martin, A. Arcones, W. Nazarewicz, and E. Olsen,             driven winds, Journal of Physics G: Nuclear and Particle
+     Impact of Nuclear Mass Uncertainties on the r Process,          Physics 41, 044005 (2014).
+     Phys. Rev. Lett. 116, 121101 (2016).                       [59] D. Martin, A. Perego, A. Arcones, F.-K. Thielemann,
+[46] G. Scamps, S. Goriely, E. Olsen, M. Bender, and                 O. Korobkin, and S. Rosswog, Neutrino-Driven Winds
+     W. Ryssens, Skyrme-Hartree-Fock-Bogoliubov mass                 In The Aftermath Of A Neutron Star Merger: Nucle-
+     models on a 3D mesh: effect of triaxial shape, The Eu-          osynthesis And Electromagnetic Transients, The Astro-
+     ropean Physical Journal A 57, 333 (2021).                       physical Journal 813, 2 (2015).
+[47] M. Kortelainen, T. Lesinski, J. Moré, W. Nazarewicz,       [60] S. Goriely, Uncertainties in the solar system r-abundance
+     J. Sarich, N. Schunck, M. V. Stoitsov, and S. Wild,             distribution, Astron. Astrophys. 342, 881 (1999).
+     Nuclear energy density optimization, Phys. Rev. C 82,      [61] C. Hornung, D. Amanbayev, I. Dedes, G. Kripko-Koncz,
+     024313 (2010).                                                  I. Miskun, N. Shimizu, S. Ayet San Andrés, J. Bergmann,
+                                                                                                                          10
+
+     T. Dickel, J. Dudek, J. Ebert, H. Geissel, M. Górska,           dreoiu, T. Brunner, T. Dickel, J. Dilling, I. Dillmann,
+     H. Grawe, F. Greiner, E. Haettner, T. Otsuka, W. R.             G. Gwinner, D. Lascar, K. G. Leach, W. R. Plaß,
+     Plaß, S. Purushothaman, A.-K. Rink, C. Scheiden-                C. Scheidenberger, M. E. Wieser, and A. A. Kwiatkowski,
+     berger, H. Weick, S. Bagchi, A. Blazhev, O. Charviakova,        Mass measurements of neutron-rich indium isotopes for
+     D. Curien, A. Finlay, S. Kaur, W. Lippert, J.-H. Otto,          r-process studies, Phys. Rev. C 103, 025811 (2021).
+     Z. Patyk, S. Pietri, Y. K. Tanaka, Y. Tsunoda, and J. S.   [63] L. Nies, D. Atanasov, M. Athanasakis-Kaklamanakis,
+     Winfield, Isomer studies in the vicinity of the doubly-         M. Au, K. Blaum, J. Dobaczewski, B. S. Hu, J. D.
+     magic nucleus 100 Sn: Observation of a new low-lying            Holt, J. Karthein, I. Kulikov, Y. A. Litvinov, D. Lun-
+     isomeric state in 97 Ag, Physics Letters B 802, 135200          ney, V. Manea, T. Miyagi, M. Mougeot, L. Schweikhard,
+     (2020).                                                         A. Schwenk, K. Sieja, and F. Wienholtz, Isomeric Excita-
+                                                                                          m
+[62] C. Izzo, J. Bergmann, K. A. Dietrich, E. Dunling,               tion Energy for 99 In from Mass Spectrometry Reveals
+     D. Fusco, A. Jacobs, B. Kootte, G. Kripkó-Koncz,                Constant Trend Next to Doubly Magic 100 Sn, Phys. Rev.
+     Y. Lan, E. Leistenschneider, E. M. Lykiardopoulou,              Lett. 131, 022502 (2023).
+     I. Mukul, S. F. Paul, M. P. Reiter, J. L. Tracy, C. An-
+

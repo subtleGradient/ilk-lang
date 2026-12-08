@@ -1,0 +1,8 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261228 --n 1 --strata existence --boost-holes 4 --focus exotic_atom:200
+# boost-holes: counts come from draws-<seed>.csv logs with seed < 20261228 only, so this file replays exactly; see coverage.py
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,exotic-muonium,existence,exotic_atom,muonium (mu+ e-),5,0.722,exotic_hyper,observed

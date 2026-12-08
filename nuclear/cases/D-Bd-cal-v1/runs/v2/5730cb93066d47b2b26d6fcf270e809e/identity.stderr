@@ -1,0 +1,11 @@
+["/usr/bin/g++", "-std=c++17", "-O2", "-fno-fast-math", "-ffp-contract=off", "/home/tom/ilk-lanes/dbd-5730cb93066d47b2b26d6fcf270e809e/nuclear/cases/D-Bd-cal-v1/verify.cpp", "-lmpfr", "-lgmp", "-o", "verify"]
++ set -eu -o pipefail
++ [[ 1 == 1 ]]
++++ dirname /home/tom/ilk-lanes/dbd-5730cb93066d47b2b26d6fcf270e809e/nuclear/cases/D-Bd-cal-v1/strict-forward/build.sh
+++ cd /home/tom/ilk-lanes/dbd-5730cb93066d47b2b26d6fcf270e809e/nuclear/cases/D-Bd-cal-v1/strict-forward
+++ pwd
++ src=/home/tom/ilk-lanes/dbd-5730cb93066d47b2b26d6fcf270e809e/nuclear/cases/D-Bd-cal-v1/strict-forward/primary.cpp
++ flags=(-std=c++17 -O2 -fPIC -fno-fast-math -fno-math-errno -ffp-contract=off)
++ case "$(uname -sm)" in
+++ uname -sm
++ /usr/bin/g++ -std=c++17 -O2 -fPIC -fno-fast-math -fno-math-errno -ffp-contract=off -fno-tree-vectorize -march=x86-64 -mfpmath=sse -shared /home/tom/ilk-lanes/dbd-5730cb93066d47b2b26d6fcf270e809e/nuclear/cases/D-Bd-cal-v1/strict-forward/primary.cpp -lmpfr -lgmp -o primary.so

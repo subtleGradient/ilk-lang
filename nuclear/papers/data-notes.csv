@@ -1,0 +1,3925 @@
+card_id,kind,detail
+nuc-0-1,half_life_gt3sigma,4.8 sigma; NUBASE2020 609.8 s 0.6; ENSDF 613.9 s 6 (31-Oct-2005)
+nuc-1-3,no_ground_state_radiation,n=100
+nuc-1-4,no_ground_state_radiation,2n=100
+nuc-1-5,no_ground_state_radiation,n ?;3n ?
+nuc-1-6,no_ground_state_radiation,2n ?
+nuc-2-3,half_life_gt3sigma,4.6 sigma; NUBASE2020 602 ys 22; ENSDF 0.648 MeV (23-AUG-2001)
+nuc-2-3,no_ground_state_radiation,n=100
+nuc-2-5,half_life_1to3sigma,1.3 sigma; NUBASE2020 2.51 zs 0.07; ENSDF 150 keV 20 (23-Aug-2001)
+nuc-2-5,no_ground_state_radiation,n=100
+nuc-2-7,no_ground_state_radiation,n=100
+nuc-2-8,half_life_1to3sigma,1.2 sigma; NUBASE2020 260 ys 40; ENSDF 300 keV 200 (31-Mar-2004)
+nuc-2-8,no_ground_state_radiation,2n=100
+nuc-3-1,no_ground_state_radiation,p=100
+nuc-3-2,no_ground_state_radiation,p=100
+nuc-3-5,half_life_1to3sigma,1.3 sigma; NUBASE2020 838.7 ms 0.3; ENSDF 839.9 ms 9 (31-Mar-2004)
+nuc-3-7,jp_differs,"NUBASE2020 (1-,2-); ENSDF (1- 2-) (31-Mar-2004)"
+nuc-3-7,no_ground_state_radiation,n=100
+nuc-3-9,jp_differs,"NUBASE2020 (1-,2-); ENSDF (1- 2-) (1-Jan-2017)"
+nuc-3-9,api_branch_operator_lost,N=100
+nuc-3-9,no_ground_state_radiation,n ?
+nuc-3-10,no_ground_state_radiation,2n=100
+nuc-4-2,api_branch_operator_lost,A=100 2P=100
+nuc-4-2,no_ground_state_radiation,2p=100
+nuc-4-4,no_ground_state_radiation,A=100
+nuc-4-4,gamma_no_final_level,5
+nuc-4-5,gamma_no_final_level,1
+nuc-4-6,half_life_1to3sigma,2.9 sigma; NUBASE2020 1.387 My 0.012; ENSDF 1.51E+6 Y 4 (31-Mar-2004)
+nuc-4-9,api_branch_operator_lost,N=100
+nuc-4-9,no_ground_state_radiation,n ?
+nuc-4-11,no_ground_state_radiation,n=100
+nuc-4-12,no_ground_state_radiation,2n=100
+nuc-5-2,no_ground_state_radiation,p=100
+nuc-5-4,no_ground_state_radiation,p=100
+nuc-5-10,no_ground_state_radiation,B-=100;B-n=98.7 10;B-2n<1.5
+nuc-5-11,api_branch_operator_lost,N=100
+nuc-5-11,no_ground_state_radiation,n ?
+nuc-5-13,no_ground_state_radiation,n=100
+nuc-5-15,jp_differs,"NUBASE2020 (1-,2-); ENSDF (1- 2-) (01-Jan-2019)"
+nuc-5-15,no_ground_state_radiation,n=100;B-n ?;B-2n ?
+nuc-5-16,no_ground_state_radiation,2n=100
+nuc-6-2,no_ground_state_radiation,2p=100
+nuc-6-5,half_life_1to3sigma,1.6 sigma; NUBASE2020 20.3402 m 0.0053; ENSDF 20.364 m 14 (1-Jan-2011)
+nuc-6-5,gamma_no_final_level,9
+nuc-6-7,gamma_no_final_level,1
+nuc-6-14,api_branch_operator_lost,B-=100 B-N=65(18) B-2N=18.6
+nuc-6-16,api_branch_operator_lost,B-=100 B-N=61 B-2N=37
+nuc-6-16,no_ground_state_radiation,B-=100;B-n=61 14;B-2n<37
+nuc-7-3,jp_differs,"NUBASE2020 1-,2-; ENSDF (1-) (20-July-2017)"
+nuc-7-3,api_branch_operator_lost,P=100
+nuc-7-3,no_ground_state_radiation,p ?
+nuc-7-4,half_life_1to3sigma,1.7 sigma; NUBASE2020 585 ys 7; ENSDF 830 keV 30 (1-Jan-2011)
+nuc-7-4,no_ground_state_radiation,p=100
+nuc-7-6,half_life_1to3sigma,1.2 sigma; NUBASE2020 9.965 m 0.004; ENSDF 9.9584 m 36 (1-Aug-2024)
+nuc-7-6,gamma_no_final_level,1
+nuc-7-12,gamma_no_final_level,3
+nuc-7-14,gamma_no_final_level,4
+nuc-7-16,no_ground_state_radiation,B-=100;B-n=42 6;B-2n=8 4;B-3n<3.4
+nuc-8-3,half_life_gt3sigma,12.7 sigma; NUBASE2020 198 ys 12; ENSDF 1.30 MeV (29-April-2019)
+nuc-8-3,no_ground_state_radiation,2p=100
+nuc-8-4,no_ground_state_radiation,2p=100
+nuc-8-7,gamma_no_final_level,2
+nuc-8-8,gamma_no_final_level,1
+nuc-8-9,gamma_no_final_level,5
+nuc-8-10,gamma_no_final_level,2
+nuc-8-11,half_life_gt3sigma,8.1 sigma; NUBASE2020 26.470 s 0.006; ENSDF 26.88 s 5 (31-OCT-1994)
+nuc-8-13,gamma_no_final_level,1
+nuc-8-14,api_branch_operator_lost,B-=100 B-N=22
+nuc-8-14,gamma_no_final_level,1
+nuc-8-17,no_ground_state_radiation,n=100
+nuc-8-18,no_ground_state_radiation,2n=100
+nuc-9-4,api_branch_operator_lost,P=100
+nuc-9-5,no_ground_state_radiation,p ?
+nuc-9-6,half_life_1to3sigma,1.4 sigma; NUBASE2020 1.1 zs 0.3; ENSDF 660 keV 20 (17-JULY-2016)
+nuc-9-6,no_ground_state_radiation,p=100
+nuc-9-7,half_life_1to3sigma,1.3 sigma; NUBASE2020 21 zs 5; ENSDF 40 keV 20 (31-DEC-1992)
+nuc-9-7,no_ground_state_radiation,p=100
+nuc-9-11,half_life_1to3sigma,1.1 sigma; NUBASE2020 11.0062 s 0.0080; ENSDF 11.07 s 6 (21-APR-1997)
+nuc-9-11,xray_lines_in_gamma_response,2
+nuc-9-12,xray_lines_in_gamma_response,2
+nuc-9-13,api_branch_operator_lost,B-=100 B-N=11
+nuc-9-14,api_branch_operator_lost,B-=100 B-N=14
+nuc-9-14,gamma_no_final_level,4
+nuc-9-15,api_branch_operator_lost,B-=100 B-N=5.9
+nuc-9-16,half_life_gt3sigma,6.9 sigma; NUBASE2020 80 ms 9; ENSDF 142.6 ms 12 (31-May-2025)
+nuc-9-16,radiation_parent_halflife_mismatch,decay_rads 0.1426 s; NUBASE2020 0.08 s
+nuc-9-16,gamma_no_final_level,2
+nuc-9-17,isomer_rows_dropped,7
+nuc-9-17,xray_lines_in_gamma_response,2
+nuc-9-18,no_ground_state_radiation,B-=100;B-n=77 21;B-2n ?
+nuc-9-19,no_ground_state_radiation,n=100
+nuc-9-20,no_ground_state_radiation,B-=100;B-n=60 40;B-2n ?
+nuc-9-22,api_branch_operator_lost,B-=100 B-7N B-6N
+nuc-9-22,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-10-5,no_ground_state_radiation,2p=100
+nuc-10-6,no_ground_state_radiation,2p=100
+nuc-10-9,half_life_1to3sigma,1.8 sigma; NUBASE2020 17.2569 s 0.0019; ENSDF 17.22 s 2 (31-OCT-1994)
+nuc-10-10,gamma_no_final_level,3
+nuc-10-11,gamma_no_final_level,6
+nuc-10-12,gamma_no_final_level,1
+nuc-10-13,xray_lines_in_gamma_response,2
+nuc-10-14,xray_lines_in_gamma_response,2
+nuc-10-14,gamma_no_final_level,1
+nuc-10-15,xray_lines_in_gamma_response,2
+nuc-10-15,gamma_no_final_level,1
+nuc-10-17,xray_lines_in_gamma_response,2
+nuc-10-18,half_life_1to3sigma,1.2 sigma; NUBASE2020 18.8 ms 0.2; ENSDF 20 ms 1 (1-Apr-2013)
+nuc-10-19,jp_differs,NUBASE2020 (3/2-); ENSDF (3/2+) (1-Jan-2012)
+nuc-10-20,xray_lines_in_gamma_response,2
+nuc-10-20,gamma_no_final_level,1
+nuc-10-21,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-10-22,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-10-24,no_ground_state_radiation,B- ?;B-2n ?;B-n ?
+nuc-11-6,no_ground_state_radiation,p=100
+nuc-11-7,no_ground_state_radiation,p=?
+nuc-11-8,no_ground_state_radiation,p=100
+nuc-11-9,xray_lines_in_gamma_response,2
+nuc-11-10,xray_lines_in_gamma_response,2
+nuc-11-11,xray_lines_in_gamma_response,2
+nuc-11-11,gamma_no_final_level,3
+nuc-11-12,gamma_no_final_level,2
+nuc-11-13,isomer_rows_dropped,14
+nuc-11-13,xray_lines_in_gamma_response,3
+nuc-11-14,xray_lines_in_gamma_response,3
+nuc-11-14,gamma_no_final_level,3
+nuc-11-15,xray_lines_in_gamma_response,3
+nuc-11-15,gamma_no_final_level,1
+nuc-11-16,xray_lines_in_gamma_response,3
+nuc-11-17,half_life_1to3sigma,1.9 sigma; NUBASE2020 33.1 ms 1.3; ENSDF 30.5 ms 4 (1-Apr-2013)
+nuc-11-19,xray_lines_in_gamma_response,3
+nuc-11-20,xray_lines_in_gamma_response,3
+nuc-11-21,xray_lines_in_gamma_response,3
+nuc-11-22,xray_lines_in_gamma_response,3
+nuc-11-24,api_branch_operator_lost,B-=100 B-N=0 B-3N
+nuc-11-26,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-11-28,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-12-7,no_ground_state_radiation,2p=100
+nuc-12-9,xray_lines_in_gamma_response,2
+nuc-12-9,gamma_no_final_level,2
+nuc-12-10,xray_lines_in_gamma_response,2
+nuc-12-10,gamma_no_final_level,1
+nuc-12-11,xray_lines_in_gamma_response,2
+nuc-12-12,gamma_no_final_level,2
+nuc-12-16,xray_lines_in_gamma_response,5
+nuc-12-18,xray_lines_in_gamma_response,5
+nuc-12-21,half_life_1to3sigma,1.1 sigma; NUBASE2020 92.0 ms 1.2; ENSDF 90.3 ms 10 (30-Sep-2024)
+nuc-12-22,half_life_1to3sigma,2.5 sigma; NUBASE2020 44.9 ms 0.4; ENSDF 20 ms 10 (28-May-2012)
+nuc-12-22,radiation_parent_halflife_mismatch,decay_rads 0.02 s; NUBASE2020 0.0449 s
+nuc-12-23,jp_differs,"NUBASE2020 (3/2-,5/2-); ENSDF (3/2- 5/2-) (30-Sep-2025)"
+nuc-12-23,no_ground_state_radiation,B-=100;B-n=52 46;B-2n ?
+nuc-12-24,half_life_1to3sigma,2.4 sigma; NUBASE2020 3.9 ms 1.3; ENSDF 7.6 ms +5-8 (21-MAY-2021)
+nuc-12-24,radiation_parent_halflife_mismatch,decay_rads 0.0076 s; NUBASE2020 0.0039 s
+nuc-12-25,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-12-26,no_ground_state_radiation,B-=100#;B-n ?;B-2n ?
+nuc-12-28,api_branch_operator_lost,B-=100 B-6N B-7N
+nuc-12-28,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-13-9,xray_lines_in_gamma_response,3
+nuc-13-10,xray_lines_in_gamma_response,3
+nuc-13-11,isomer_rows_dropped,60
+nuc-13-11,xray_lines_in_gamma_response,3
+nuc-13-12,xray_lines_in_gamma_response,3
+nuc-13-13,isomer_rows_dropped,13
+nuc-13-13,xray_lines_in_gamma_response,3
+nuc-13-15,xray_lines_in_gamma_response,5
+nuc-13-17,xray_lines_in_gamma_response,5
+nuc-13-18,api_branch_operator_lost,B-=100 B-N=1.6
+nuc-13-18,xray_lines_in_gamma_response,5
+nuc-13-19,xray_lines_in_gamma_response,5
+nuc-13-20,gamma_no_final_level,2
+nuc-13-21,half_life_gt3sigma,5.0 sigma; NUBASE2020 53.73 ms 0.13; ENSDF 56.3 ms 5 (28-May-2012)
+nuc-13-21,xray_lines_in_gamma_response,5
+nuc-13-22,jp_differs,"NUBASE2020 (5/2+,3/2+); ENSDF (5/2)+ (30-Sep-2025)"
+nuc-13-22,xray_lines_in_gamma_response,10
+nuc-13-22,gamma_no_final_level,1
+nuc-13-23,api_branch_operator_lost,B-=100 B-N=31
+nuc-13-24,xray_lines_in_gamma_response,5
+nuc-13-26,no_ground_state_radiation,B-=100;B-n=97 22;B-2n ?
+nuc-13-27,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-13-27,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-13-28,api_branch_operator_lost,B-=100 B-N
+nuc-13-28,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-13-29,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-13-30,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-14-10,xray_lines_in_gamma_response,5
+nuc-14-11,half_life_1to3sigma,1.1 sigma; NUBASE2020 220.6 ms 1.0; ENSDF 218.7 ms +10-14 (31-May-2025)
+nuc-14-11,xray_lines_in_gamma_response,5
+nuc-14-12,xray_lines_in_gamma_response,5
+nuc-14-13,xray_lines_in_gamma_response,5
+nuc-14-13,gamma_no_final_level,2
+nuc-14-14,gamma_no_final_level,1
+nuc-14-15,gamma_no_final_level,2
+nuc-14-16,gamma_no_final_level,1
+nuc-14-17,xray_lines_in_gamma_response,5
+nuc-14-17,gamma_no_final_level,2
+nuc-14-20,gamma_no_final_level,1
+nuc-14-21,api_branch_operator_lost,B-=100 B-N=5
+nuc-14-21,xray_lines_in_gamma_response,5
+nuc-14-23,no_ground_state_radiation,B-=100;B-n=17 13;B-2n ?
+nuc-14-23,gamma_no_final_level,2
+nuc-14-24,gamma_no_final_level,1
+nuc-14-25,half_life_1to3sigma,1.4 sigma; NUBASE2020 41.2 ms 4.1; ENSDF 47.5 ms 20 (1-Jan-2018)
+nuc-14-25,no_ground_state_radiation,B-=100;B-n=33 3;B-2n ?
+nuc-14-25,gamma_no_final_level,1
+nuc-14-27,api_branch_operator_lost,B-=100 B-N=0
+nuc-14-27,no_ground_state_radiation,B-=100;B-n>55;B-2n ?
+nuc-14-28,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-14-29,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-14-30,api_branch_operator_lost,B-=100 B-4N B-5N
+nuc-14-30,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-15-10,api_branch_operator_lost,P=100
+nuc-15-11,xray_lines_in_gamma_response,5
+nuc-15-13,xray_lines_in_gamma_response,5
+nuc-15-14,half_life_1to3sigma,2.6 sigma; NUBASE2020 4.102 s 0.004; ENSDF 4.142 s 15 (1-Jan-2012)
+nuc-15-14,xray_lines_in_gamma_response,5
+nuc-15-15,xray_lines_in_gamma_response,5
+nuc-15-15,gamma_no_final_level,4
+nuc-15-16,gamma_no_final_level,12
+nuc-15-18,gamma_no_final_level,1
+nuc-15-19,xray_lines_in_gamma_response,5
+nuc-15-20,xray_lines_in_gamma_response,5
+nuc-15-20,gamma_no_final_level,1
+nuc-15-21,xray_lines_in_gamma_response,5
+nuc-15-23,xray_lines_in_gamma_response,5
+nuc-15-24,gamma_no_final_level,1
+nuc-15-25,jp_differs,"NUBASE2020 (2-,3-); ENSDF (2- 3-) (30-Sep-2015)"
+nuc-15-26,gamma_no_final_level,3
+nuc-15-27,no_ground_state_radiation,B-=100;B-n=50 20;B-2n ?
+nuc-15-28,no_ground_state_radiation,B-=100;B-n=100;B-2n ?
+nuc-15-29,api_branch_operator_lost,B-=100 B-N=75(8) B-4N
+nuc-15-30,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-15-31,api_branch_operator_lost,B-=100
+nuc-15-31,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-15-32,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-16-12,no_ground_state_radiation,B+=100;B+p=20.7 19
+nuc-16-13,xray_lines_in_gamma_response,10
+nuc-16-14,xray_lines_in_gamma_response,5
+nuc-16-15,xray_lines_in_gamma_response,5
+nuc-16-15,gamma_no_final_level,3
+nuc-16-16,gamma_no_final_level,2
+nuc-16-18,gamma_no_final_level,5
+nuc-16-20,gamma_no_final_level,2
+nuc-16-26,api_branch_operator_lost,B-=100 B-N=4
+nuc-16-26,xray_lines_in_gamma_response,5
+nuc-16-27,isomer_rows_dropped,1
+nuc-16-27,no_ground_state_radiation,B-=100;B-n=40 10
+nuc-16-27,gamma_no_final_level,2
+nuc-16-28,half_life_1to3sigma,2.8 sigma; NUBASE2020 100 ms 1; ENSDF 117 ms 6 (20-Jun-2023)
+nuc-16-29,no_ground_state_radiation,B-=100;B-n~54;B-2n ?
+nuc-16-30,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-16-31,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-16-32,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-16-33,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-17-11,no_ground_state_radiation,p=100
+nuc-17-12,no_ground_state_radiation,p=100
+nuc-17-13,no_ground_state_radiation,p=100
+nuc-17-14,xray_lines_in_gamma_response,5
+nuc-17-15,xray_lines_in_gamma_response,5
+nuc-17-16,xray_lines_in_gamma_response,5
+nuc-17-17,isomer_rows_dropped,72
+nuc-17-17,xray_lines_in_gamma_response,5
+nuc-17-17,gamma_no_final_level,7
+nuc-17-18,gamma_no_final_level,1
+nuc-17-19,xray_lines_in_gamma_response,5
+nuc-17-20,gamma_no_final_level,100
+nuc-17-21,isomer_rows_dropped,19
+nuc-17-21,xray_lines_in_gamma_response,5
+nuc-17-22,xray_lines_in_gamma_response,5
+nuc-17-22,gamma_no_final_level,1
+nuc-17-23,xray_lines_in_gamma_response,5
+nuc-17-23,gamma_no_final_level,1
+nuc-17-26,jp_differs,NUBASE2020 (3/2+); ENSDF (1/2+) (31-Mar-2015)
+nuc-17-27,api_branch_operator_lost,B-=100 B-N=8
+nuc-17-28,jp_differs,NUBASE2020 (3/2+); ENSDF (1/2+) (30-Oct-2007)
+nuc-17-29,gamma_no_final_level,2
+nuc-17-30,api_branch_operator_lost,B-=100 B-N=3
+nuc-17-30,no_ground_state_radiation,B-=100;B-n<3;B-2n ?
+nuc-17-31,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-17-32,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-17-33,api_branch_operator_lost,B-=100 B-3N B-2N
+nuc-17-33,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-17-34,api_branch_operator_lost,B-=100
+nuc-17-34,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-17-35,api_branch_operator_lost,B-=100 B-6N B-4N
+nuc-17-35,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-18-11,no_ground_state_radiation,2p=100
+nuc-18-12,no_ground_state_radiation,2p=100
+nuc-18-13,xray_lines_in_gamma_response,5
+nuc-18-14,xray_lines_in_gamma_response,10
+nuc-18-15,xray_lines_in_gamma_response,5
+nuc-18-15,gamma_no_final_level,4
+nuc-18-16,half_life_gt3sigma,5.0 sigma; NUBASE2020 846.46 ms 0.35; ENSDF 843.8 ms 4 (28-May-2012)
+nuc-18-16,xray_lines_in_gamma_response,5
+nuc-18-17,xray_lines_in_gamma_response,5
+nuc-18-18,gamma_no_final_level,5
+nuc-18-19,xray_lines_in_gamma_response,5
+nuc-18-19,gamma_no_final_level,5
+nuc-18-20,gamma_no_final_level,73
+nuc-18-22,gamma_no_final_level,3
+nuc-18-23,xray_lines_in_gamma_response,5
+nuc-18-25,xray_lines_in_gamma_response,5
+nuc-18-26,xray_lines_in_gamma_response,5
+nuc-18-27,jp_differs,"NUBASE2020 (5/2-,7/2-); ENSDF 5/2- 7/2- (30-Oct-2007)"
+nuc-18-27,xray_lines_in_gamma_response,5
+nuc-18-29,api_branch_operator_lost,B-=100 B-N=0.2
+nuc-18-29,xray_lines_in_gamma_response,5
+nuc-18-30,no_ground_state_radiation,B-=100;B-n=38 6
+nuc-18-31,half_life_1to3sigma,1.3 sigma; NUBASE2020 236 ms 8; ENSDF 170 ms 50 (14-Jul-2008)
+nuc-18-31,no_ground_state_radiation,B-=100;B-n=29 6;B-2n ?
+nuc-18-32,no_ground_state_radiation,B-=100;B-n=37 7;B-2n ?
+nuc-18-33,api_branch_operator_lost,B-=100
+nuc-18-33,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-18-34,api_branch_operator_lost,B-=100 B-3N B-N
+nuc-18-34,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-18-35,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-18-36,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-19-12,no_ground_state_radiation,3p=100
+nuc-19-16,xray_lines_in_gamma_response,5
+nuc-19-17,xray_lines_in_gamma_response,5
+nuc-19-18,half_life_1to3sigma,1.6 sigma; NUBASE2020 1.23651 s 0.00094; ENSDF 1.225 s 7 (15-Jan-2012)
+nuc-19-18,xray_lines_in_gamma_response,5
+nuc-19-19,isomer_rows_dropped,38
+nuc-19-19,xray_lines_in_gamma_response,5
+nuc-19-19,gamma_no_final_level,1
+nuc-19-20,gamma_no_final_level,1
+nuc-19-21,xray_lines_in_gamma_response,5
+nuc-19-23,xray_lines_in_gamma_response,5
+nuc-19-24,xray_lines_in_gamma_response,5
+nuc-19-25,xray_lines_in_gamma_response,5
+nuc-19-26,xray_lines_in_gamma_response,5
+nuc-19-26,gamma_no_final_level,1
+nuc-19-28,xray_lines_in_gamma_response,5
+nuc-19-29,xray_lines_in_gamma_response,5
+nuc-19-30,jp_differs,NUBASE2020 1/2+; ENSDF (1/2+ 3/2+) (28-FEB-2011)
+nuc-19-30,xray_lines_in_gamma_response,5
+nuc-19-31,isomer_rows_dropped,28
+nuc-19-31,xray_lines_in_gamma_response,5
+nuc-19-35,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-19-36,api_branch_operator_lost,B-=100 B-3N B-4N
+nuc-19-36,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-19-37,api_branch_operator_lost,B-=100 B-5N B-4N
+nuc-19-37,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-19-38,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-19-39,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-19-40,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-20-15,xray_lines_in_gamma_response,5
+nuc-20-16,xray_lines_in_gamma_response,5
+nuc-20-17,gamma_no_final_level,1
+nuc-20-18,xray_lines_in_gamma_response,5
+nuc-20-19,xray_lines_in_gamma_response,5
+nuc-20-20,gamma_no_final_level,2
+nuc-20-21,xray_lines_in_gamma_response,5
+nuc-20-23,gamma_no_final_level,1
+nuc-20-25,xray_lines_in_gamma_response,5
+nuc-20-26,gamma_no_final_level,1
+nuc-20-27,xray_lines_in_gamma_response,5
+nuc-20-28,api_branch_operator_lost,2B-=78 B-=22
+nuc-20-28,radiation_parent_halflife_mismatch,decay_rads 9.152e+26 s; NUBASE2020 1.767e+27 s
+nuc-20-29,xray_lines_in_gamma_response,5
+nuc-20-29,gamma_no_final_level,1
+nuc-20-30,xray_lines_in_gamma_response,5
+nuc-20-34,half_life_1to3sigma,1.1 sigma; NUBASE2020 90 ms 6; ENSDF 107 ms 14 (20-Jun-2014)
+nuc-20-34,xray_lines_in_gamma_response,5
+nuc-20-35,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-20-36,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-20-37,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-20-38,api_branch_operator_lost,B-=100 B-4N B-2N
+nuc-20-38,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-20-39,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-20-40,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-21-18,no_ground_state_radiation,p=100
+nuc-21-19,xray_lines_in_gamma_response,5
+nuc-21-20,xray_lines_in_gamma_response,5
+nuc-21-20,gamma_no_final_level,4
+nuc-21-21,isomer_rows_dropped,23
+nuc-21-21,xray_lines_in_gamma_response,5
+nuc-21-22,xray_lines_in_gamma_response,5
+nuc-21-23,isomer_rows_dropped,51
+nuc-21-23,xray_lines_in_gamma_response,5
+nuc-21-23,gamma_no_final_level,1
+nuc-21-24,gamma_no_final_level,8
+nuc-21-25,isomer_rows_dropped,20
+nuc-21-25,xray_lines_in_gamma_response,5
+nuc-21-25,gamma_no_final_level,3
+nuc-21-26,xray_lines_in_gamma_response,5
+nuc-21-26,gamma_no_final_level,96
+nuc-21-27,xray_lines_in_gamma_response,5
+nuc-21-27,gamma_no_final_level,1
+nuc-21-28,gamma_no_final_level,2
+nuc-21-29,isomer_rows_dropped,22
+nuc-21-29,xray_lines_in_gamma_response,5
+nuc-21-30,xray_lines_in_gamma_response,5
+nuc-21-32,no_ground_state_radiation,B-=100;B-n ?
+nuc-21-32,gamma_no_final_level,1
+nuc-21-33,isomer_rows_dropped,1
+nuc-21-34,gamma_no_final_level,2
+nuc-21-35,isomer_rows_dropped,40
+nuc-21-35,radiation_parent_at_unknown_offset,11
+nuc-21-36,half_life_1to3sigma,2.0 sigma; NUBASE2020 22 ms 2; ENSDF 13 ms 4 (12-APR-2010)
+nuc-21-36,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-21-37,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-21-38,api_branch_operator_lost,B-=100 B-N
+nuc-21-38,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-21-39,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-21-40,api_branch_operator_lost,B-=100 B-4N B-2N
+nuc-21-40,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-21-41,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-22-17,xray_lines_in_gamma_response,5
+nuc-22-18,xray_lines_in_gamma_response,5
+nuc-22-19,xray_lines_in_gamma_response,5
+nuc-22-20,xray_lines_in_gamma_response,5
+nuc-22-20,gamma_no_final_level,1
+nuc-22-21,xray_lines_in_gamma_response,5
+nuc-22-22,xray_lines_in_gamma_response,5
+nuc-22-22,gamma_no_final_level,8
+nuc-22-23,xray_lines_in_gamma_response,5
+nuc-22-24,gamma_no_final_level,7
+nuc-22-25,gamma_no_final_level,7
+nuc-22-27,gamma_no_final_level,7
+nuc-22-29,xray_lines_in_gamma_response,5
+nuc-22-29,gamma_no_final_level,1
+nuc-22-30,xray_lines_in_gamma_response,5
+nuc-22-31,xray_lines_in_gamma_response,5
+nuc-22-37,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-22-38,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-22-39,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-22-40,api_branch_operator_lost,B-=100 B-3N B-2N
+nuc-22-40,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-22-41,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-22-42,api_branch_operator_lost,B-=100 B-3N B-2N
+nuc-22-42,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-23-20,no_ground_state_radiation,B+=100;B+p<2.5
+nuc-23-21,isomer_rows_dropped,36
+nuc-23-21,xray_lines_in_gamma_response,5
+nuc-23-21,gamma_no_final_level,1
+nuc-23-22,xray_lines_in_gamma_response,5
+nuc-23-23,isomer_rows_dropped,20
+nuc-23-23,xray_lines_in_gamma_response,5
+nuc-23-24,xray_lines_in_gamma_response,5
+nuc-23-24,gamma_no_final_level,2
+nuc-23-25,xray_lines_in_gamma_response,5
+nuc-23-25,gamma_no_final_level,10
+nuc-23-26,xray_lines_in_gamma_response,5
+nuc-23-26,gamma_no_final_level,9
+nuc-23-27,api_branch_operator_lost,EC+B+=99.3(0.7) B-=0.7(0.7)
+nuc-23-27,xray_lines_in_gamma_response,5
+nuc-23-27,gamma_no_final_level,2
+nuc-23-29,xray_lines_in_gamma_response,5
+nuc-23-31,isomer_rows_dropped,1
+nuc-23-36,jp_differs,NUBASE2020 (5/2-); ENSDF (5/2- 3/2-) (1-Apr-2018)
+nuc-23-36,api_branch_operator_lost,B-=100 B-N=0.03
+nuc-23-37,radiation_parent_at_unknown_offset,5
+nuc-23-37,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-23-38,jp_differs,NUBASE2020 (3/2-); ENSDF (3/2- 5/2-) (25-Mar-2019)
+nuc-23-40,jp_differs,"NUBASE2020 (3/2-,5/2-); ENSDF (3/2- 5/2-) (30-Sep-2023)"
+nuc-23-40,api_branch_operator_lost,B-=100 B-N=29
+nuc-23-41,jp_differs,"NUBASE2020 (1,2); ENSDF (0 1 2) (12-Nov-2021)"
+nuc-23-42,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-23-43,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-23-44,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-24-20,xray_lines_in_gamma_response,5
+nuc-24-21,xray_lines_in_gamma_response,10
+nuc-24-22,xray_lines_in_gamma_response,5
+nuc-24-23,xray_lines_in_gamma_response,5
+nuc-24-24,xray_lines_in_gamma_response,5
+nuc-24-25,xray_lines_in_gamma_response,5
+nuc-24-25,gamma_no_final_level,4
+nuc-24-26,stability_differs,NUBASE2020 stbl >1.3Ey; ENSDF GT 1.3E+18 Y
+nuc-24-27,xray_lines_in_gamma_response,5
+nuc-24-28,gamma_no_final_level,2
+nuc-24-32,xray_lines_in_gamma_response,5
+nuc-24-32,gamma_no_final_level,3
+nuc-24-33,xray_lines_in_gamma_response,5
+nuc-24-33,gamma_no_final_level,1
+nuc-24-35,half_life_1to3sigma,1.1 sigma; NUBASE2020 1050 ms 90; ENSDF 0.74 s 28 (1-Apr-2018)
+nuc-24-35,isomer_rows_dropped,3
+nuc-24-37,xray_lines_in_gamma_response,5
+nuc-24-42,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-24-43,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-24-44,api_branch_operator_lost,B-=100 B-N=0
+nuc-24-44,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-24-45,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-24-46,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-25-21,xray_lines_in_gamma_response,5
+nuc-25-22,api_branch_operator_lost,EC+B+=100 ECP=1.7
+nuc-25-23,xray_lines_in_gamma_response,10
+nuc-25-24,xray_lines_in_gamma_response,5
+nuc-25-25,isomer_rows_dropped,50
+nuc-25-25,xray_lines_in_gamma_response,5
+nuc-25-26,half_life_1to3sigma,1.7 sigma; NUBASE2020 45.81 m 0.21; ENSDF 46.2 m 1 (1-Mar-2016)
+nuc-25-26,xray_lines_in_gamma_response,5
+nuc-25-26,gamma_no_final_level,7
+nuc-25-27,isomer_rows_dropped,101
+nuc-25-27,xray_lines_in_gamma_response,5
+nuc-25-28,xray_lines_in_gamma_response,5
+nuc-25-28,gamma_no_final_level,5
+nuc-25-29,xray_lines_in_gamma_response,5
+nuc-25-30,gamma_no_final_level,2
+nuc-25-31,xray_lines_in_gamma_response,5
+nuc-25-32,xray_lines_in_gamma_response,5
+nuc-25-33,isomer_rows_dropped,119
+nuc-25-34,xray_lines_in_gamma_response,5
+nuc-25-35,isomer_rows_dropped,109
+nuc-25-36,api_branch_operator_lost,B-=100 B-N=0.2
+nuc-25-36,xray_lines_in_gamma_response,5
+nuc-25-39,isomer_rows_dropped,25
+nuc-25-40,xray_lines_in_gamma_response,10
+nuc-25-42,no_ground_state_radiation,B-=100;B-n=10 5;B-2n ?
+nuc-25-43,half_life_1to3sigma,1.7 sigma; NUBASE2020 33.7 ms 1.5; ENSDF 28 ms 3 (1-Mar-2012)
+nuc-25-43,jp_differs,NUBASE2020 (3); ENSDF >3 (1-Mar-2012)
+nuc-25-44,half_life_1to3sigma,1.1 sigma; NUBASE2020 22.1 ms 1.6; ENSDF 25.8 ms 28 (1-Apr-2023)
+nuc-25-45,api_branch_operator_lost,B-=100 B-N=50(20)
+nuc-25-46,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-25-47,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-25-48,api_branch_operator_lost,B-=100 B-2N B-3N
+nuc-25-48,no_ground_state_radiation,B- ?
+nuc-26-19,half_life_1to3sigma,1.2 sigma; NUBASE2020 2.5 ms 0.2; ENSDF 1.89 ms +49-21 (30-Oct-2007)
+nuc-26-19,no_ground_state_radiation,2p=70 4;B+=30 4;B+p=18.9 35;B+2p=7.8 23
+nuc-26-20,xray_lines_in_gamma_response,5
+nuc-26-22,xray_lines_in_gamma_response,5
+nuc-26-23,xray_lines_in_gamma_response,10
+nuc-26-24,xray_lines_in_gamma_response,5
+nuc-26-25,xray_lines_in_gamma_response,5
+nuc-26-26,isomer_rows_dropped,23
+nuc-26-26,xray_lines_in_gamma_response,5
+nuc-26-26,gamma_no_final_level,1
+nuc-26-27,isomer_rows_dropped,29
+nuc-26-27,xray_lines_in_gamma_response,5
+nuc-26-28,gamma_no_final_level,2
+nuc-26-29,half_life_1to3sigma,1.4 sigma; NUBASE2020 2.7562 y 0.0004; ENSDF 2.744 Y 9 (30-Apr-2007)
+nuc-26-29,xray_lines_in_gamma_response,5
+nuc-26-29,gamma_no_final_level,1
+nuc-26-30,gamma_no_final_level,4
+nuc-26-32,gamma_no_final_level,2
+nuc-26-33,xray_lines_in_gamma_response,5
+nuc-26-34,xray_lines_in_gamma_response,5
+nuc-26-35,xray_lines_in_gamma_response,5
+nuc-26-39,isomer_rows_dropped,40
+nuc-26-39,xray_lines_in_gamma_response,5
+nuc-26-40,no_ground_state_radiation,B-=100;B-n ?
+nuc-26-41,half_life_1to3sigma,1.0 sigma; NUBASE2020 394 ms 9; ENSDF 0.6 s +2-1 (1-Apr-2005)
+nuc-26-41,jp_differs,NUBASE2020 (1/2-); ENSDF (5/2+) (1-Apr-2005)
+nuc-26-41,isomer_rows_dropped,3
+nuc-26-41,no_ground_state_radiation,B-=100;B-n ?
+nuc-26-42,api_branch_operator_lost,B-=100 B-N=0
+nuc-26-45,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-26-46,api_branch_operator_lost,B-=100 B-N=27.6
+nuc-26-46,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-26-47,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-26-48,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-26-49,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-26-50,api_branch_operator_lost,B-=100 B-3N B-2N
+nuc-26-50,no_ground_state_radiation,B- ?
+nuc-27-23,xray_lines_in_gamma_response,5
+nuc-27-24,api_branch_operator_lost,EC+B+=100 ECP=3.8
+nuc-27-24,no_ground_state_radiation,B+=100;B+p<3.8
+nuc-27-25,half_life_1to3sigma,1.1 sigma; NUBASE2020 111.7 ms 2.1; ENSDF 104 ms 7 (10-Jul-2015)
+nuc-27-26,isomer_rows_dropped,17
+nuc-27-26,xray_lines_in_gamma_response,5
+nuc-27-27,isomer_rows_dropped,32
+nuc-27-27,xray_lines_in_gamma_response,5
+nuc-27-28,xray_lines_in_gamma_response,5
+nuc-27-28,gamma_no_final_level,1
+nuc-27-29,xray_lines_in_gamma_response,5
+nuc-27-29,gamma_no_final_level,1
+nuc-27-30,half_life_1to3sigma,1.0 sigma; NUBASE2020 271.811 d 0.032; ENSDF 271.74 d 6 (24-Sep-1998)
+nuc-27-30,xray_lines_in_gamma_response,5
+nuc-27-31,isomer_rows_dropped,21
+nuc-27-31,xray_lines_in_gamma_response,5
+nuc-27-31,gamma_no_final_level,13
+nuc-27-32,gamma_no_final_level,2
+nuc-27-33,isomer_rows_dropped,26
+nuc-27-33,xray_lines_in_gamma_response,5
+nuc-27-34,xray_lines_in_gamma_response,5
+nuc-27-35,isomer_rows_dropped,60
+nuc-27-35,xray_lines_in_gamma_response,5
+nuc-27-36,xray_lines_in_gamma_response,5
+nuc-27-37,xray_lines_in_gamma_response,5
+nuc-27-38,xray_lines_in_gamma_response,5
+nuc-27-39,jp_differs,NUBASE2020 (1+); ENSDF (3+) (3-Mar-2009)
+nuc-27-40,half_life_1to3sigma,2.8 sigma; NUBASE2020 329 ms 28; ENSDF 0.425 s 20 (1-Apr-2005)
+nuc-27-40,xray_lines_in_gamma_response,5
+nuc-27-41,radiation_parent_at_unknown_offset,15
+nuc-27-41,xray_lines_in_gamma_response,5
+nuc-27-43,half_life_gt3sigma,40.0 sigma; NUBASE2020 508 ms 7; ENSDF 112 ms 7 (1-Jul-2016)
+nuc-27-43,jp_differs,NUBASE2020 (1+); ENSDF (6- 7-) (1-Jul-2016)
+nuc-27-43,radiation_parent_at_unknown_offset,7
+nuc-27-43,radiation_parent_halflife_mismatch,decay_rads 0.112 s; NUBASE2020 0.508 s
+nuc-27-45,half_life_gt3sigma,4.9 sigma; NUBASE2020 51.5 ms 0.3; ENSDF 59.9 ms 17 (1-May-2009)
+nuc-27-45,jp_differs,"NUBASE2020 (6-,7-); ENSDF [6- 7-] (1-May-2009)"
+nuc-27-45,api_branch_operator_lost,B-=100 B-N=6
+nuc-27-48,api_branch_operator_lost,B-=100 B-N=16 B-2N
+nuc-27-48,no_ground_state_radiation,B-=100;B-n<16;B-2n ?
+nuc-27-49,jp_differs,NUBASE2020 (8-); ENSDF (1-) (8-Jan-2024)
+nuc-27-49,isomer_rows_dropped,2
+nuc-27-49,radiation_parent_at_unknown_offset,35
+nuc-27-50,no_ground_state_radiation,B-=100;B-n ?;B-2n ?;B-3n ?
+nuc-27-51,api_branch_operator_lost,B-=100 B-4N B-N
+nuc-27-51,no_ground_state_radiation,B- ?
+nuc-28-20,api_branch_operator_lost,2P=70(20) B+P=30(20)
+nuc-28-20,no_ground_state_radiation,2p=70 20;B+=30 20;B+p ?
+nuc-28-22,xray_lines_in_gamma_response,5
+nuc-28-25,xray_lines_in_gamma_response,5
+nuc-28-26,isomer_rows_dropped,29
+nuc-28-26,xray_lines_in_gamma_response,5
+nuc-28-27,xray_lines_in_gamma_response,5
+nuc-28-28,xray_lines_in_gamma_response,5
+nuc-28-28,gamma_no_final_level,1
+nuc-28-29,xray_lines_in_gamma_response,5
+nuc-28-30,isomer_rows_dropped,3
+nuc-28-30,gamma_no_final_level,3
+nuc-28-31,xray_lines_in_gamma_response,5
+nuc-28-31,gamma_no_final_level,1
+nuc-28-32,gamma_no_final_level,1
+nuc-28-34,gamma_no_final_level,3
+nuc-28-37,xray_lines_in_gamma_response,5
+nuc-28-37,gamma_no_final_level,8
+nuc-28-40,isomer_rows_dropped,27
+nuc-28-41,isomer_rows_dropped,11
+nuc-28-41,xray_lines_in_gamma_response,5
+nuc-28-42,xray_lines_in_gamma_response,5
+nuc-28-43,isomer_rows_dropped,1
+nuc-28-44,xray_lines_in_gamma_response,5
+nuc-28-45,xray_lines_in_gamma_response,5
+nuc-28-47,no_ground_state_radiation,B-=100;B-n=10.0 28
+nuc-28-48,isomer_rows_dropped,23
+nuc-28-48,no_ground_state_radiation,B-=100;B-n=14.0 36
+nuc-28-50,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-28-51,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-28-52,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-28-53,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-28-53,no_ground_state_radiation,B- ?
+nuc-28-54,no_ground_state_radiation,B- ?
+nuc-29-26,xray_lines_in_gamma_response,5
+nuc-29-27,xray_lines_in_gamma_response,5
+nuc-29-28,xray_lines_in_gamma_response,5
+nuc-29-29,xray_lines_in_gamma_response,5
+nuc-29-30,xray_lines_in_gamma_response,5
+nuc-29-30,gamma_no_final_level,1
+nuc-29-31,xray_lines_in_gamma_response,5
+nuc-29-32,xray_lines_in_gamma_response,5
+nuc-29-32,gamma_no_final_level,13
+nuc-29-33,xray_lines_in_gamma_response,5
+nuc-29-33,gamma_no_final_level,3
+nuc-29-34,gamma_no_final_level,1
+nuc-29-35,xray_lines_in_gamma_response,5
+nuc-29-35,gamma_no_final_level,5
+nuc-29-37,xray_lines_in_gamma_response,5
+nuc-29-38,isomer_rows_dropped,55
+nuc-29-38,xray_lines_in_gamma_response,5
+nuc-29-39,isomer_rows_dropped,112
+nuc-29-39,xray_lines_in_gamma_response,5
+nuc-29-40,xray_lines_in_gamma_response,5
+nuc-29-41,isomer_rows_dropped,179
+nuc-29-41,xray_lines_in_gamma_response,5
+nuc-29-43,jp_differs,NUBASE2020 2-; ENSDF (2) (1-May-2009)
+nuc-29-47,xray_lines_in_gamma_response,5
+nuc-29-48,xray_lines_in_gamma_response,5
+nuc-29-49,jp_differs,NUBASE2020 (6-); ENSDF (4- 5- 6-) (30-Jun-2009)
+nuc-29-51,no_ground_state_radiation,B-=100;B-n=58 9;B-2n ?
+nuc-29-52,no_ground_state_radiation,B-=100;B-n=81 20;B-2n ?
+nuc-29-53,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-29-54,api_branch_operator_lost,B-=100 B-3N B-4N
+nuc-29-54,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-30-24,no_ground_state_radiation,2p=87 7
+nuc-30-25,no_ground_state_radiation,B+=100;B+p=91.0 51
+nuc-30-26,xray_lines_in_gamma_response,5
+nuc-30-28,xray_lines_in_gamma_response,5
+nuc-30-29,xray_lines_in_gamma_response,5
+nuc-30-30,xray_lines_in_gamma_response,5
+nuc-30-31,xray_lines_in_gamma_response,5
+nuc-30-31,gamma_no_final_level,1
+nuc-30-32,xray_lines_in_gamma_response,5
+nuc-30-33,xray_lines_in_gamma_response,5
+nuc-30-34,gamma_no_final_level,15
+nuc-30-35,xray_lines_in_gamma_response,5
+nuc-30-35,gamma_no_final_level,8
+nuc-30-38,gamma_no_final_level,4
+nuc-30-39,isomer_rows_dropped,43
+nuc-30-39,xray_lines_in_gamma_response,6
+nuc-30-40,stability_differs,NUBASE2020 stbl >3.8Ey; ENSDF GE 3.8E18 Y
+nuc-30-41,isomer_rows_dropped,253
+nuc-30-41,xray_lines_in_gamma_response,6
+nuc-30-42,xray_lines_in_gamma_response,6
+nuc-30-44,xray_lines_in_gamma_response,6
+nuc-30-45,xray_lines_in_gamma_response,6
+nuc-30-46,xray_lines_in_gamma_response,6
+nuc-30-47,isomer_rows_dropped,20
+nuc-30-47,xray_lines_in_gamma_response,6
+nuc-30-48,isomer_rows_dropped,24
+nuc-30-50,xray_lines_in_gamma_response,6
+nuc-30-51,jp_differs,"NUBASE2020 (1/2+,5/2+); ENSDF (1/2+ 5/2+) (1-Sep-2024)"
+nuc-30-52,half_life_1to3sigma,1.1 sigma; NUBASE2020 177.9 ms 2.5; ENSDF 166 ms 11 (1-Mar-2019)
+nuc-30-52,xray_lines_in_gamma_response,6
+nuc-30-54,no_ground_state_radiation,B-=100;B-n=73 26;B-2n ?
+nuc-30-55,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-31-29,api_branch_operator_lost,EC+B+=100 B+P=1.6(0.7) B+A=0.023(0.02)
+nuc-31-29,xray_lines_in_gamma_response,5
+nuc-31-30,api_branch_operator_lost,EC+B+=100 ECP=0.25
+nuc-31-30,xray_lines_in_gamma_response,5
+nuc-31-31,xray_lines_in_gamma_response,5
+nuc-31-32,xray_lines_in_gamma_response,5
+nuc-31-33,xray_lines_in_gamma_response,5
+nuc-31-34,xray_lines_in_gamma_response,5
+nuc-31-35,half_life_gt3sigma,6.0 sigma; NUBASE2020 9.304 h 0.008; ENSDF 9.49 h 3 (3-Mar-2009)
+nuc-31-35,xray_lines_in_gamma_response,5
+nuc-31-36,xray_lines_in_gamma_response,5
+nuc-31-37,half_life_1to3sigma,1.6 sigma; NUBASE2020 67.842 m 0.016; ENSDF 67.71 m 8 (1-Mar-2012)
+nuc-31-37,xray_lines_in_gamma_response,5
+nuc-31-38,gamma_no_final_level,1
+nuc-31-39,xray_lines_in_gamma_response,11
+nuc-31-41,half_life_gt3sigma,3.4 sigma; NUBASE2020 14.025 h 0.010; ENSDF 14.10 h 2 (1-May-2009)
+nuc-31-41,xray_lines_in_gamma_response,6
+nuc-31-42,xray_lines_in_gamma_response,6
+nuc-31-43,isomer_rows_dropped,31
+nuc-31-45,xray_lines_in_gamma_response,6
+nuc-31-47,jp_differs,NUBASE2020 2-; ENSDF (3+) (30-Jun-2009)
+nuc-31-47,isomer_rows_dropped,4
+nuc-31-47,xray_lines_in_gamma_response,6
+nuc-31-48,xray_lines_in_gamma_response,6
+nuc-31-50,xray_lines_in_gamma_response,6
+nuc-31-52,half_life_1to3sigma,1.6 sigma; NUBASE2020 310.0 ms 0.7; ENSDF 308.1 ms 10 (31-Dec-2014)
+nuc-31-56,radiation_parent_halflife_mismatch,decay_rads 6.34e-07 s; NUBASE2020 0.029 s
+nuc-32-27,api_branch_operator_lost,2P=0.2 EC+B+
+nuc-32-27,no_ground_state_radiation,B+~100;B+p=93 7;2p<0.2
+nuc-32-28,no_ground_state_radiation,B+=100;B+p~100;B+2p<14
+nuc-32-29,xray_lines_in_gamma_response,6
+nuc-32-30,half_life_gt3sigma,6.4 sigma; NUBASE2020 82.5 ms 1.4; ENSDF 73.5 ms 1 (30-Jun-2023)
+nuc-32-30,xray_lines_in_gamma_response,6
+nuc-32-32,xray_lines_in_gamma_response,6
+nuc-32-33,xray_lines_in_gamma_response,6
+nuc-32-34,xray_lines_in_gamma_response,6
+nuc-32-35,xray_lines_in_gamma_response,6
+nuc-32-36,xray_lines_in_gamma_response,6
+nuc-32-37,isomer_rows_dropped,44
+nuc-32-37,xray_lines_in_gamma_response,6
+nuc-32-39,isomer_rows_dropped,27
+nuc-32-39,xray_lines_in_gamma_response,6
+nuc-32-42,gamma_no_final_level,3
+nuc-32-43,isomer_rows_dropped,68
+nuc-32-43,xray_lines_in_gamma_response,6
+nuc-32-44,no_ground_state_radiation,IS=7.75 12;2B-=100
+nuc-32-45,isomer_rows_dropped,77
+nuc-32-45,xray_lines_in_gamma_response,6
+nuc-32-47,isomer_rows_dropped,98
+nuc-32-47,xray_lines_in_gamma_response,6
+nuc-32-49,half_life_1to3sigma,1.3 sigma; NUBASE2020 9 s 2; ENSDF 6.4 s 2 (1-Sep-2024)
+nuc-32-49,isomer_rows_dropped,86
+nuc-32-49,xray_lines_in_gamma_response,6
+nuc-32-50,xray_lines_in_gamma_response,6
+nuc-32-54,gamma_no_final_level,3
+nuc-32-55,half_life_gt3sigma,9.3 sigma; NUBASE2020 103 ms 4; ENSDF AP 0.14 s (27-Jul-2015)
+nuc-32-55,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-32-56,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-32-57,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-32-57,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-32-58,api_branch_operator_lost,B-=100 B-N B-2N
+nuc-32-58,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-33-32,no_ground_state_radiation,B+=100;B+p ?
+nuc-33-34,xray_lines_in_gamma_response,6
+nuc-33-35,xray_lines_in_gamma_response,6
+nuc-33-36,xray_lines_in_gamma_response,6
+nuc-33-36,gamma_no_final_level,1
+nuc-33-37,xray_lines_in_gamma_response,6
+nuc-33-38,xray_lines_in_gamma_response,6
+nuc-33-38,gamma_no_final_level,5
+nuc-33-39,xray_lines_in_gamma_response,6
+nuc-33-40,xray_lines_in_gamma_response,6
+nuc-33-41,xray_lines_in_gamma_response,12
+nuc-33-42,gamma_no_final_level,12
+nuc-33-43,xray_lines_in_gamma_response,12
+nuc-33-43,gamma_no_final_level,1
+nuc-33-44,isomer_rows_dropped,32
+nuc-33-44,xray_lines_in_gamma_response,6
+nuc-33-46,isomer_rows_dropped,2
+nuc-33-48,xray_lines_in_gamma_response,6
+nuc-33-49,isomer_rows_dropped,17
+nuc-33-51,half_life_1to3sigma,1.4 sigma; NUBASE2020 3.16 s 0.58; ENSDF 4.2 s 5 (30-Sep-2009)
+nuc-33-51,jp_differs,NUBASE2020 (2-); ENSDF (3-) (30-Sep-2009)
+nuc-33-52,jp_differs,NUBASE2020 (5/2-); ENSDF (3/2-) (31-Dec-2013)
+nuc-33-53,jp_differs,"NUBASE2020 (1-,2-); ENSDF (1- 2-) (20-Jan-2025)"
+nuc-33-53,xray_lines_in_gamma_response,6
+nuc-33-54,jp_differs,"NUBASE2020 (5/2-,3/2-); ENSDF (3/2-) (27-Jul-2015)"
+nuc-33-55,no_ground_state_radiation,B-=100;B-n ?
+nuc-33-56,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-33-56,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-33-57,api_branch_operator_lost,B-=100 B-N
+nuc-33-57,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-33-58,api_branch_operator_lost,B-=100 B-N
+nuc-33-58,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-33-59,api_branch_operator_lost,B-=100
+nuc-33-59,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-34-29,api_branch_operator_lost,EC+B+=100 ECP=89(11) 2P=0.5
+nuc-34-29,no_ground_state_radiation,B+=100;B+p=89 11;2p<0.5
+nuc-34-30,api_branch_operator_lost,EC+B+=100 ECP
+nuc-34-31,xray_lines_in_gamma_response,6
+nuc-34-32,no_ground_state_radiation,B+=100;B+p ?
+nuc-34-34,xray_lines_in_gamma_response,6
+nuc-34-35,xray_lines_in_gamma_response,6
+nuc-34-36,xray_lines_in_gamma_response,6
+nuc-34-37,xray_lines_in_gamma_response,6
+nuc-34-38,xray_lines_in_gamma_response,6
+nuc-34-39,isomer_rows_dropped,187
+nuc-34-39,xray_lines_in_gamma_response,6
+nuc-34-41,xray_lines_in_gamma_response,6
+nuc-34-45,isomer_rows_dropped,22
+nuc-34-47,isomer_rows_dropped,64
+nuc-34-47,xray_lines_in_gamma_response,6
+nuc-34-48,isomer_rows_dropped,4
+nuc-34-48,no_ground_state_radiation,IS=8.82 15;2B-=100
+nuc-34-49,isomer_rows_dropped,71
+nuc-34-49,xray_lines_in_gamma_response,6
+nuc-34-50,gamma_no_final_level,1
+nuc-34-51,xray_lines_in_gamma_response,6
+nuc-34-52,xray_lines_in_gamma_response,6
+nuc-34-54,xray_lines_in_gamma_response,6
+nuc-34-56,no_ground_state_radiation,B-=100;B-n ?
+nuc-34-56,gamma_no_final_level,2
+nuc-34-57,no_ground_state_radiation,B-=100;B-n=21 10;B-2n ?
+nuc-34-58,api_branch_operator_lost,B-=100
+nuc-34-58,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-34-59,api_branch_operator_lost,B-=100
+nuc-34-59,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-34-60,api_branch_operator_lost,B-=100
+nuc-34-60,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-34-61,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-35-33,no_ground_state_radiation,p ?
+nuc-35-34,no_ground_state_radiation,p=100
+nuc-35-35,isomer_rows_dropped,35
+nuc-35-35,no_ground_state_radiation,B+=100;B+p ?
+nuc-35-36,xray_lines_in_gamma_response,6
+nuc-35-37,isomer_rows_dropped,22
+nuc-35-37,xray_lines_in_gamma_response,6
+nuc-35-38,xray_lines_in_gamma_response,6
+nuc-35-39,isomer_rows_dropped,187
+nuc-35-39,xray_lines_in_gamma_response,6
+nuc-35-40,xray_lines_in_gamma_response,6
+nuc-35-41,isomer_rows_dropped,36
+nuc-35-41,xray_lines_in_gamma_response,6
+nuc-35-42,isomer_rows_dropped,22
+nuc-35-42,xray_lines_in_gamma_response,6
+nuc-35-43,api_branch_operator_lost,EC+B+=99.99 B-=0.01
+nuc-35-43,isomer_rows_dropped,29
+nuc-35-43,xray_lines_in_gamma_response,6
+nuc-35-45,isomer_rows_dropped,27
+nuc-35-45,xray_lines_in_gamma_response,12
+nuc-35-47,isomer_rows_dropped,53
+nuc-35-47,xray_lines_in_gamma_response,6
+nuc-35-48,xray_lines_in_gamma_response,6
+nuc-35-49,isomer_rows_dropped,39
+nuc-35-49,xray_lines_in_gamma_response,6
+nuc-35-51,xray_lines_in_gamma_response,6
+nuc-35-52,xray_lines_in_gamma_response,6
+nuc-35-53,jp_differs,NUBASE2020 (1-); ENSDF (2-) (1-Nov-2013)
+nuc-35-53,isomer_rows_dropped,27
+nuc-35-53,xray_lines_in_gamma_response,6
+nuc-35-54,jp_differs,"NUBASE2020 (3/2-,5/2-); ENSDF (5/2-) (30-Nov-2021)"
+nuc-35-54,xray_lines_in_gamma_response,6
+nuc-35-55,xray_lines_in_gamma_response,6
+nuc-35-57,radiation_parent_at_unknown_offset,11
+nuc-35-57,xray_lines_in_gamma_response,12
+nuc-35-58,half_life_gt3sigma,3.9 sigma; NUBASE2020 152 ms 8; ENSDF 102 ms 10 (15-Dec-2010)
+nuc-35-58,xray_lines_in_gamma_response,6
+nuc-35-59,no_ground_state_radiation,B-=100;B-n=68 16;B-2n ?
+nuc-35-60,api_branch_operator_lost,B-=100 B-N=34
+nuc-35-60,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-35-61,api_branch_operator_lost,B-=100 B-N=27.6
+nuc-35-61,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-35-62,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-35-62,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-35-63,api_branch_operator_lost,B-=100 B-2N B-3N
+nuc-35-63,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-36-31,api_branch_operator_lost,EC+B+=63(14) 2P=37(14)
+nuc-36-31,no_ground_state_radiation,2p=37 14;B+ ?
+nuc-36-32,no_ground_state_radiation,B+= ?;B+p=90 11;p ?
+nuc-36-33,xray_lines_in_gamma_response,6
+nuc-36-34,api_branch_operator_lost,EC+B+=100 ECP=1.3
+nuc-36-34,xray_lines_in_gamma_response,6
+nuc-36-35,half_life_gt3sigma,7.8 sigma; NUBASE2020 98.8 ms 0.3; ENSDF 94.9 ms 4 (17-Jan-2023)
+nuc-36-35,xray_lines_in_gamma_response,6
+nuc-36-36,xray_lines_in_gamma_response,6
+nuc-36-37,isomer_rows_dropped,53
+nuc-36-37,xray_lines_in_gamma_response,6
+nuc-36-38,xray_lines_in_gamma_response,6
+nuc-36-39,xray_lines_in_gamma_response,6
+nuc-36-40,xray_lines_in_gamma_response,6
+nuc-36-41,half_life_1to3sigma,1.4 sigma; NUBASE2020 72.6 m 0.9; ENSDF 71.25 m 42 (30-SEP-2020)
+nuc-36-41,xray_lines_in_gamma_response,6
+nuc-36-43,isomer_rows_dropped,22
+nuc-36-43,xray_lines_in_gamma_response,6
+nuc-36-45,isomer_rows_dropped,40
+nuc-36-45,xray_lines_in_gamma_response,6
+nuc-36-49,isomer_rows_dropped,63
+nuc-36-49,xray_lines_in_gamma_response,6
+nuc-36-51,xray_lines_in_gamma_response,6
+nuc-36-52,xray_lines_in_gamma_response,6
+nuc-36-53,xray_lines_in_gamma_response,6
+nuc-36-54,xray_lines_in_gamma_response,6
+nuc-36-55,xray_lines_in_gamma_response,6
+nuc-36-56,xray_lines_in_gamma_response,6
+nuc-36-57,xray_lines_in_gamma_response,6
+nuc-36-59,isomer_rows_dropped,29
+nuc-36-59,no_ground_state_radiation,B-=100;B-n=2.87 18;B-2n ?
+nuc-36-60,no_ground_state_radiation,B-=100;B-n=3.7 4
+nuc-36-61,no_ground_state_radiation,B-=100;B-n=6.7 6;B-2n ?
+nuc-36-62,no_ground_state_radiation,B-=100;B-n=7.0 10;B-2n ?
+nuc-36-63,no_ground_state_radiation,B-=100;B-n=11 7;B-2n ?
+nuc-36-64,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-36-65,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-37-35,no_ground_state_radiation,p ?
+nuc-37-36,no_ground_state_radiation,B+ ?; p~100
+nuc-37-37,xray_lines_in_gamma_response,6
+nuc-37-38,xray_lines_in_gamma_response,6
+nuc-37-39,isomer_rows_dropped,41
+nuc-37-39,xray_lines_in_gamma_response,6
+nuc-37-40,xray_lines_in_gamma_response,6
+nuc-37-41,isomer_rows_dropped,355
+nuc-37-41,xray_lines_in_gamma_response,6
+nuc-37-42,xray_lines_in_gamma_response,6
+nuc-37-43,xray_lines_in_gamma_response,6
+nuc-37-44,isomer_rows_dropped,160
+nuc-37-44,xray_lines_in_gamma_response,6
+nuc-37-45,isomer_rows_dropped,130
+nuc-37-45,xray_lines_in_gamma_response,6
+nuc-37-46,xray_lines_in_gamma_response,6
+nuc-37-46,gamma_no_final_level,1
+nuc-37-47,isomer_rows_dropped,38
+nuc-37-47,xray_lines_in_gamma_response,6
+nuc-37-49,half_life_1to3sigma,2.0 sigma; NUBASE2020 18.645 d 0.008; ENSDF 18.671 d 10 (20-Jan-2025)
+nuc-37-49,isomer_rows_dropped,24
+nuc-37-49,xray_lines_in_gamma_response,12
+nuc-37-51,isomer_rows_dropped,40
+nuc-37-51,xray_lines_in_gamma_response,6
+nuc-37-53,isomer_rows_dropped,228
+nuc-37-53,xray_lines_in_gamma_response,6
+nuc-37-54,xray_lines_in_gamma_response,6
+nuc-37-55,xray_lines_in_gamma_response,6
+nuc-37-56,xray_lines_in_gamma_response,12
+nuc-37-57,xray_lines_in_gamma_response,12
+nuc-37-58,isomer_rows_dropped,5
+nuc-37-58,xray_lines_in_gamma_response,6
+nuc-37-59,isomer_rows_dropped,87
+nuc-37-59,xray_lines_in_gamma_response,6
+nuc-37-60,isomer_rows_dropped,1
+nuc-37-60,xray_lines_in_gamma_response,6
+nuc-37-61,isomer_rows_dropped,135
+nuc-37-61,xray_lines_in_gamma_response,12
+nuc-37-62,xray_lines_in_gamma_response,6
+nuc-37-63,xray_lines_in_gamma_response,6
+nuc-37-64,xray_lines_in_gamma_response,6
+nuc-37-66,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-37-67,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-37-67,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-38-36,no_ground_state_radiation,B+=100;B+p ?
+nuc-38-37,xray_lines_in_gamma_response,6
+nuc-38-38,xray_lines_in_gamma_response,6
+nuc-38-39,xray_lines_in_gamma_response,6
+nuc-38-41,xray_lines_in_gamma_response,6
+nuc-38-42,xray_lines_in_gamma_response,6
+nuc-38-43,xray_lines_in_gamma_response,6
+nuc-38-44,xray_lines_in_gamma_response,6
+nuc-38-45,isomer_rows_dropped,23
+nuc-38-45,xray_lines_in_gamma_response,6
+nuc-38-47,isomer_rows_dropped,78
+nuc-38-47,xray_lines_in_gamma_response,6
+nuc-38-49,gamma_no_final_level,1
+nuc-38-51,xray_lines_in_gamma_response,6
+nuc-38-53,xray_lines_in_gamma_response,6
+nuc-38-55,xray_lines_in_gamma_response,6
+nuc-38-57,xray_lines_in_gamma_response,6
+nuc-38-58,xray_lines_in_gamma_response,6
+nuc-38-59,xray_lines_in_gamma_response,6
+nuc-38-60,xray_lines_in_gamma_response,6
+nuc-38-61,xray_lines_in_gamma_response,6
+nuc-38-62,xray_lines_in_gamma_response,6
+nuc-38-63,half_life_1to3sigma,1.2 sigma; NUBASE2020 113.7 ms 1.7; ENSDF 118 ms 3 (1-Jul-2006)
+nuc-38-63,xray_lines_in_gamma_response,6
+nuc-38-64,xray_lines_in_gamma_response,6
+nuc-38-65,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-38-66,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-38-67,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-38-68,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-38-69,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-39-37,no_ground_state_radiation,B+ ?;p ?;B+p ?
+nuc-39-38,no_ground_state_radiation,B+~100;B+p ?;p ?
+nuc-39-39,radiation_parent_at_unknown_offset,5
+nuc-39-40,xray_lines_in_gamma_response,6
+nuc-39-41,isomer_rows_dropped,31
+nuc-39-41,xray_lines_in_gamma_response,6
+nuc-39-42,xray_lines_in_gamma_response,6
+nuc-39-43,xray_lines_in_gamma_response,6
+nuc-39-44,isomer_rows_dropped,52
+nuc-39-44,xray_lines_in_gamma_response,6
+nuc-39-44,gamma_no_final_level,1
+nuc-39-45,isomer_rows_dropped,32
+nuc-39-45,xray_lines_in_gamma_response,6
+nuc-39-46,isomer_rows_dropped,218
+nuc-39-46,xray_lines_in_gamma_response,6
+nuc-39-47,isomer_rows_dropped,71
+nuc-39-47,xray_lines_in_gamma_response,6
+nuc-39-48,isomer_rows_dropped,42
+nuc-39-48,xray_lines_in_gamma_response,6
+nuc-39-49,isomer_rows_dropped,52
+nuc-39-49,xray_lines_in_gamma_response,6
+nuc-39-51,isomer_rows_dropped,59
+nuc-39-51,xray_lines_in_gamma_response,6
+nuc-39-52,isomer_rows_dropped,24
+nuc-39-52,xray_lines_in_gamma_response,6
+nuc-39-53,radiation_parent_at_unknown_offset,2
+nuc-39-53,xray_lines_in_gamma_response,6
+nuc-39-54,isomer_rows_dropped,31
+nuc-39-54,xray_lines_in_gamma_response,6
+nuc-39-55,isomer_rows_dropped,30
+nuc-39-55,xray_lines_in_gamma_response,6
+nuc-39-57,isomer_rows_dropped,223
+nuc-39-57,xray_lines_in_gamma_response,6
+nuc-39-58,isomer_rows_dropped,242
+nuc-39-58,xray_lines_in_gamma_response,6
+nuc-39-59,isomer_rows_dropped,149
+nuc-39-59,xray_lines_in_gamma_response,6
+nuc-39-60,isomer_rows_dropped,108
+nuc-39-60,xray_lines_in_gamma_response,6
+nuc-39-61,half_life_gt3sigma,6.8 sigma; NUBASE2020 940 ms 30; ENSDF 732 ms 5 (31-Jan-2021)
+nuc-39-61,jp_differs,NUBASE2020 4+; ENSDF (1)- (31-Jan-2021)
+nuc-39-61,api_branch_operator_lost,B-=100 B-N=1.02(0.06)
+nuc-39-61,isomer_rows_dropped,108
+nuc-39-61,xray_lines_in_gamma_response,6
+nuc-39-62,xray_lines_in_gamma_response,6
+nuc-39-63,jp_differs,NUBASE2020 (5-); ENSDF HIGH J (31-Dec-2008)
+nuc-39-63,api_branch_operator_lost,B-=100 B-N=4.9(1.2)
+nuc-39-63,radiation_parent_at_unknown_offset,14
+nuc-39-63,no_ground_state_radiation,B-=100;B-n<2.6
+nuc-39-64,xray_lines_in_gamma_response,6
+nuc-39-65,no_ground_state_radiation,B-=100;B-n=34 10;B-2n ?
+nuc-39-66,api_branch_operator_lost,B-=100 B-N=82
+nuc-39-68,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-39-70,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-40-37,no_ground_state_radiation,B+ ?;B+p ?;p ?
+nuc-40-38,no_ground_state_radiation,B+ ?;B+p ?
+nuc-40-39,no_ground_state_radiation,B+=100;B+p ?
+nuc-40-43,xray_lines_in_gamma_response,6
+nuc-40-43,gamma_no_final_level,1
+nuc-40-44,gamma_no_final_level,1
+nuc-40-45,isomer_rows_dropped,2
+nuc-40-45,xray_lines_in_gamma_response,6
+nuc-40-46,xray_lines_in_gamma_response,6
+nuc-40-47,isomer_rows_dropped,29
+nuc-40-47,xray_lines_in_gamma_response,6
+nuc-40-48,isomer_rows_dropped,53
+nuc-40-48,xray_lines_in_gamma_response,6
+nuc-40-49,isomer_rows_dropped,44
+nuc-40-49,xray_lines_in_gamma_response,6
+nuc-40-50,gamma_no_final_level,6
+nuc-40-53,xray_lines_in_gamma_response,6
+nuc-40-55,xray_lines_in_gamma_response,6
+nuc-40-56,no_ground_state_radiation,IS=2.80 2;2B-=100
+nuc-40-57,xray_lines_in_gamma_response,6
+nuc-40-58,isomer_rows_dropped,69
+nuc-40-59,xray_lines_in_gamma_response,6
+nuc-40-60,xray_lines_in_gamma_response,6
+nuc-40-61,xray_lines_in_gamma_response,6
+nuc-40-62,half_life_gt3sigma,4.1 sigma; NUBASE2020 2.01 s 0.08; ENSDF 2.9 s 2 (31-Dec-2008)
+nuc-40-62,xray_lines_in_gamma_response,6
+nuc-40-65,api_branch_operator_lost,B-=100 B-N=2
+nuc-40-65,no_ground_state_radiation,B-=100;B-n<2
+nuc-40-66,api_branch_operator_lost,B-=100 B-N=7
+nuc-40-66,no_ground_state_radiation,B-=100;B-n<7
+nuc-40-67,api_branch_operator_lost,B-=100 B-N=23
+nuc-40-67,no_ground_state_radiation,B-=100;B-n<23
+nuc-40-68,no_ground_state_radiation,B-=100;B-n ?
+nuc-40-70,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-40-71,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-40-72,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-40-73,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-40-73,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-41-41,xray_lines_in_gamma_response,6
+nuc-41-43,jp_differs,NUBASE2020 (1+); ENSDF (1+ 2+ 3+) (30-Sep-2009)
+nuc-41-43,isomer_rows_dropped,60
+nuc-41-43,xray_lines_in_gamma_response,6
+nuc-41-44,radiation_parent_at_unknown_offset,2
+nuc-41-46,isomer_rows_dropped,61
+nuc-41-46,xray_lines_in_gamma_response,6
+nuc-41-46,gamma_no_final_level,5
+nuc-41-47,radiation_parent_at_unknown_offset,195
+nuc-41-47,xray_lines_in_gamma_response,6
+nuc-41-48,isomer_rows_dropped,32
+nuc-41-48,xray_lines_in_gamma_response,6
+nuc-41-49,xray_lines_in_gamma_response,6
+nuc-41-50,isomer_rows_dropped,105
+nuc-41-50,xray_lines_in_gamma_response,6
+nuc-41-51,isomer_rows_dropped,66
+nuc-41-51,xray_lines_in_gamma_response,6
+nuc-41-53,isomer_rows_dropped,61
+nuc-41-53,xray_lines_in_gamma_response,6
+nuc-41-54,isomer_rows_dropped,60
+nuc-41-54,xray_lines_in_gamma_response,6
+nuc-41-55,xray_lines_in_gamma_response,6
+nuc-41-56,isomer_rows_dropped,23
+nuc-41-56,xray_lines_in_gamma_response,6
+nuc-41-57,isomer_rows_dropped,625
+nuc-41-57,xray_lines_in_gamma_response,6
+nuc-41-58,isomer_rows_dropped,285
+nuc-41-58,xray_lines_in_gamma_response,6
+nuc-41-59,isomer_rows_dropped,238
+nuc-41-59,xray_lines_in_gamma_response,6
+nuc-41-60,xray_lines_in_gamma_response,6
+nuc-41-61,radiation_parent_at_unknown_offset,6
+nuc-41-61,xray_lines_in_gamma_response,6
+nuc-41-61,gamma_no_final_level,1
+nuc-41-63,half_life_gt3sigma,12.9 sigma; NUBASE2020 0.98 s 0.05; ENSDF 4.9 s 3 (30-Mar-2007)
+nuc-41-63,jp_differs,NUBASE2020 (5-); ENSDF (1+) (30-Mar-2007)
+nuc-41-63,radiation_parent_halflife_mismatch,decay_rads 4.9 s; NUBASE2020 0.98 s
+nuc-41-65,half_life_1to3sigma,2.2 sigma; NUBASE2020 900 ms 20; ENSDF 1.02 s 5 (20-JUL-2015)
+nuc-41-65,isomer_rows_dropped,43
+nuc-41-66,half_life_1to3sigma,1.2 sigma; NUBASE2020 286 ms 8; ENSDF 300 ms 9 (1-Mar-2008)
+nuc-41-66,no_ground_state_radiation,B-=100;B-n=7.4 8
+nuc-41-67,isomer_rows_dropped,5
+nuc-41-67,xray_lines_in_gamma_response,6
+nuc-41-68,no_ground_state_radiation,B-=100;B-n=31 5
+nuc-41-69,half_life_1to3sigma,1.7 sigma; NUBASE2020 75 ms 1; ENSDF 82 ms 4 (1-Aug-2011)
+nuc-41-69,xray_lines_in_gamma_response,6
+nuc-41-70,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-41-71,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-41-72,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-41-73,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-41-74,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-41-75,api_branch_operator_lost,B-=100 B-3N B-2N
+nuc-41-75,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-42-39,no_ground_state_radiation,B+ ?;B+p ?
+nuc-42-40,api_branch_operator_lost,EC+B+=100 ECP
+nuc-42-40,no_ground_state_radiation,B+ ?;B+p ?
+nuc-42-41,no_ground_state_radiation,B+=100;B+p ?
+nuc-42-42,no_ground_state_radiation,B+=100;B+p ?
+nuc-42-43,jp_differs,NUBASE2020 (1/2+); ENSDF (1/2-) (31-Dec-2013)
+nuc-42-45,xray_lines_in_gamma_response,6
+nuc-42-47,isomer_rows_dropped,29
+nuc-42-47,xray_lines_in_gamma_response,6
+nuc-42-48,xray_lines_in_gamma_response,6
+nuc-42-49,isomer_rows_dropped,68
+nuc-42-49,xray_lines_in_gamma_response,6
+nuc-42-51,isomer_rows_dropped,113
+nuc-42-51,xray_lines_in_gamma_response,6
+nuc-42-53,gamma_no_final_level,1
+nuc-42-57,half_life_1to3sigma,1.0 sigma; NUBASE2020 65.932 h 0.005; ENSDF 65.924 h 6 (1-Jul-2017)
+nuc-42-57,xray_lines_in_gamma_response,6
+nuc-42-58,gamma_no_final_level,2
+nuc-42-59,xray_lines_in_gamma_response,6
+nuc-42-60,xray_lines_in_gamma_response,6
+nuc-42-62,xray_lines_in_gamma_response,6
+nuc-42-63,xray_lines_in_gamma_response,6
+nuc-42-65,jp_differs,NUBASE2020 (1/2+); ENSDF (5/2+) (1-Mar-2008)
+nuc-42-66,xray_lines_in_gamma_response,6
+nuc-42-67,half_life_1to3sigma,2.1 sigma; NUBASE2020 700 ms 14; ENSDF 0.61 s +3-4 (31-May-2016)
+nuc-42-67,jp_differs,NUBASE2020 (1/2+); ENSDF (5/2+) (31-May-2016)
+nuc-42-67,xray_lines_in_gamma_response,6
+nuc-42-68,xray_lines_in_gamma_response,6
+nuc-42-69,api_branch_operator_lost,B-=100 B-N=12
+nuc-42-69,no_ground_state_radiation,B-=100;B-n<12
+nuc-42-70,no_ground_state_radiation,B-=100;B-n ?
+nuc-42-71,no_ground_state_radiation,B-=100;B-n ?
+nuc-42-72,no_ground_state_radiation,B-=100;B-n ?
+nuc-42-73,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-42-74,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-42-75,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-42-76,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-42-77,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-42-77,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-43-43,isomer_rows_dropped,5
+nuc-43-43,xray_lines_in_gamma_response,6
+nuc-43-44,no_ground_state_radiation,B+=100;B+p<0.7
+nuc-43-45,jp_differs,NUBASE2020 (2+); ENSDF (5+ 6+ 7+) (1-Nov-2013)
+nuc-43-45,radiation_parent_at_unknown_offset,74
+nuc-43-45,no_ground_state_radiation,B+=100;B+p ?
+nuc-43-46,isomer_rows_dropped,2
+nuc-43-47,isomer_rows_dropped,26
+nuc-43-47,xray_lines_in_gamma_response,6
+nuc-43-48,isomer_rows_dropped,38
+nuc-43-48,xray_lines_in_gamma_response,6
+nuc-43-49,xray_lines_in_gamma_response,6
+nuc-43-50,isomer_rows_dropped,94
+nuc-43-50,xray_lines_in_gamma_response,6
+nuc-43-51,isomer_rows_dropped,103
+nuc-43-51,xray_lines_in_gamma_response,6
+nuc-43-52,half_life_gt3sigma,7.2 sigma; NUBASE2020 19.258 h 0.026; ENSDF 20.0 h 1 (30-Jun-2009)
+nuc-43-52,isomer_rows_dropped,126
+nuc-43-52,xray_lines_in_gamma_response,6
+nuc-43-53,isomer_rows_dropped,240
+nuc-43-53,xray_lines_in_gamma_response,6
+nuc-43-54,isomer_rows_dropped,42
+nuc-43-54,xray_lines_in_gamma_response,6
+nuc-43-55,xray_lines_in_gamma_response,6
+nuc-43-56,isomer_rows_dropped,71
+nuc-43-56,xray_lines_in_gamma_response,6
+nuc-43-57,xray_lines_in_gamma_response,12
+nuc-43-58,xray_lines_in_gamma_response,6
+nuc-43-59,radiation_parent_at_unknown_offset,48
+nuc-43-60,xray_lines_in_gamma_response,6
+nuc-43-61,jp_differs,NUBASE2020 (3-); ENSDF (3+) (30-Mar-2007)
+nuc-43-61,xray_lines_in_gamma_response,6
+nuc-43-62,xray_lines_in_gamma_response,6
+nuc-43-63,xray_lines_in_gamma_response,6
+nuc-43-64,xray_lines_in_gamma_response,6
+nuc-43-65,xray_lines_in_gamma_response,6
+nuc-43-66,xray_lines_in_gamma_response,6
+nuc-43-67,jp_differs,"NUBASE2020 (2+,3+); ENSDF (2 3+) (1-Aug-2011)"
+nuc-43-67,xray_lines_in_gamma_response,6
+nuc-43-68,half_life_1to3sigma,2.6 sigma; NUBASE2020 350 ms 11; ENSDF 290 ms 20 (1-Feb-2008)
+nuc-43-68,xray_lines_in_gamma_response,6
+nuc-43-69,half_life_gt3sigma,3.2 sigma; NUBASE2020 323 ms 6; ENSDF 271 ms 15 (1-Aug-2014)
+nuc-43-69,isomer_rows_dropped,2
+nuc-43-69,xray_lines_in_gamma_response,6
+nuc-43-70,isomer_rows_dropped,1
+nuc-43-70,xray_lines_in_gamma_response,6
+nuc-43-71,radiation_parent_at_unknown_offset,113
+nuc-43-71,no_ground_state_radiation,B-=100;B-n=1.3 4
+nuc-43-72,no_ground_state_radiation,B-=100;B-n ?
+nuc-43-74,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-43-76,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-43-77,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-43-78,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-43-79,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-43-79,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-44-41,no_ground_state_radiation,B+ ?;B+p ?;p ?
+nuc-44-42,no_ground_state_radiation,B+ ?;B+p ?
+nuc-44-43,no_ground_state_radiation,B+ ?;B+p ?
+nuc-44-44,no_ground_state_radiation,B+=100;B+p<3.6
+nuc-44-45,xray_lines_in_gamma_response,6
+nuc-44-46,xray_lines_in_gamma_response,6
+nuc-44-47,xray_lines_in_gamma_response,6
+nuc-44-48,xray_lines_in_gamma_response,6
+nuc-44-49,isomer_rows_dropped,61
+nuc-44-49,xray_lines_in_gamma_response,6
+nuc-44-50,xray_lines_in_gamma_response,6
+nuc-44-51,half_life_1to3sigma,2.6 sigma; NUBASE2020 1.607 h 0.004; ENSDF 1.643 h 13 (30-Jun-2009)
+nuc-44-51,xray_lines_in_gamma_response,6
+nuc-44-53,xray_lines_in_gamma_response,6
+nuc-44-56,gamma_no_final_level,2
+nuc-44-59,isomer_rows_dropped,39
+nuc-44-59,xray_lines_in_gamma_response,6
+nuc-44-61,xray_lines_in_gamma_response,6
+nuc-44-63,xray_lines_in_gamma_response,6
+nuc-44-64,xray_lines_in_gamma_response,6
+nuc-44-65,xray_lines_in_gamma_response,6
+nuc-44-66,xray_lines_in_gamma_response,6
+nuc-44-67,xray_lines_in_gamma_response,6
+nuc-44-68,xray_lines_in_gamma_response,6
+nuc-44-69,radiation_parent_at_unknown_offset,100
+nuc-44-69,xray_lines_in_gamma_response,6
+nuc-44-70,xray_lines_in_gamma_response,6
+nuc-44-71,jp_differs,NUBASE2020 (1/2+); ENSDF (3/2+) (1-Sep-2012)
+nuc-44-71,xray_lines_in_gamma_response,6
+nuc-44-72,no_ground_state_radiation,B-=100;B-n ?
+nuc-44-73,isomer_rows_dropped,32
+nuc-44-73,no_ground_state_radiation,B-=100;B-n ?
+nuc-44-74,api_branch_operator_lost,B-=100 B-N=4.6
+nuc-44-74,no_ground_state_radiation,B-=100;B-n ?
+nuc-44-75,isomer_rows_dropped,2
+nuc-44-75,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-44-76,no_ground_state_radiation,B-=100;B-n ?
+nuc-44-77,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-44-78,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-44-79,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-44-80,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-44-81,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-44-81,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-45-45,api_branch_operator_lost,EC+B+=100 ECP=0.7
+nuc-45-45,radiation_parent_at_unknown_offset,52
+nuc-45-45,xray_lines_in_gamma_response,6
+nuc-45-46,xray_lines_in_gamma_response,6
+nuc-45-47,half_life_gt3sigma,3.6 sigma; NUBASE2020 5.61 s 0.08; ENSDF 4.66 s 25 (15-Sep-2012)
+nuc-45-47,jp_differs,NUBASE2020 (6+); ENSDF (GE6+) (15-Sep-2012)
+nuc-45-47,radiation_parent_at_unknown_offset,1
+nuc-45-47,xray_lines_in_gamma_response,6
+nuc-45-48,xray_lines_in_gamma_response,6
+nuc-45-49,radiation_parent_at_unknown_offset,73
+nuc-45-49,xray_lines_in_gamma_response,6
+nuc-45-50,isomer_rows_dropped,90
+nuc-45-50,xray_lines_in_gamma_response,6
+nuc-45-51,isomer_rows_dropped,123
+nuc-45-51,xray_lines_in_gamma_response,6
+nuc-45-52,isomer_rows_dropped,153
+nuc-45-52,xray_lines_in_gamma_response,6
+nuc-45-53,isomer_rows_dropped,95
+nuc-45-53,xray_lines_in_gamma_response,6
+nuc-45-54,isomer_rows_dropped,127
+nuc-45-54,xray_lines_in_gamma_response,6
+nuc-45-55,isomer_rows_dropped,141
+nuc-45-55,xray_lines_in_gamma_response,6
+nuc-45-56,half_life_1to3sigma,2.5 sigma; NUBASE2020 4.07 y 0.05; ENSDF 3.3 Y 3 (1-Jul-2006)
+nuc-45-56,isomer_rows_dropped,99
+nuc-45-56,xray_lines_in_gamma_response,6
+nuc-45-57,jp_differs,NUBASE2020 2-; ENSDF (1- 2-) (31-Dec-2008)
+nuc-45-57,isomer_rows_dropped,97
+nuc-45-57,xray_lines_in_gamma_response,6
+nuc-45-59,isomer_rows_dropped,72
+nuc-45-59,xray_lines_in_gamma_response,12
+nuc-45-60,isomer_rows_dropped,24
+nuc-45-60,xray_lines_in_gamma_response,6
+nuc-45-61,isomer_rows_dropped,196
+nuc-45-61,xray_lines_in_gamma_response,6
+nuc-45-62,xray_lines_in_gamma_response,6
+nuc-45-63,radiation_parent_at_unknown_offset,17
+nuc-45-63,xray_lines_in_gamma_response,6
+nuc-45-64,xray_lines_in_gamma_response,6
+nuc-45-65,radiation_parent_at_unknown_offset,204
+nuc-45-65,xray_lines_in_gamma_response,6
+nuc-45-67,radiation_parent_at_unknown_offset,293
+nuc-45-67,xray_lines_in_gamma_response,6
+nuc-45-68,xray_lines_in_gamma_response,6
+nuc-45-69,radiation_parent_at_unknown_offset,161
+nuc-45-69,xray_lines_in_gamma_response,6
+nuc-45-71,isomer_rows_dropped,66
+nuc-45-71,xray_lines_in_gamma_response,6
+nuc-45-72,xray_lines_in_gamma_response,6
+nuc-45-74,half_life_1to3sigma,1.0 sigma; NUBASE2020 190 ms 6; ENSDF 171 ms 18 (1-Dec-2008)
+nuc-45-74,no_ground_state_radiation,B-=100;B-n=6.4 16
+nuc-45-75,api_branch_operator_lost,B-=100 B-N=5.4 B-2N
+nuc-45-75,isomer_rows_dropped,2
+nuc-45-76,half_life_1to3sigma,1.1 sigma; NUBASE2020 74 ms 4; ENSDF 151 ms +67-58 (20-Jan-2009)
+nuc-45-76,no_ground_state_radiation,B-=100;B-n>11
+nuc-45-77,isomer_rows_dropped,2
+nuc-45-77,no_ground_state_radiation,B-=100;B-n<3.9;B-2n ?
+nuc-45-78,api_branch_operator_lost,B-=100 B-N=24.2(1.4) B-2N
+nuc-45-78,no_ground_state_radiation,B-=100;B-n>24;B-2n ?
+nuc-45-79,no_ground_state_radiation,B-=100;B-n<31;B-2n ?
+nuc-45-80,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-45-82,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-45-83,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-45-83,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-46-44,api_branch_operator_lost,EC+B+=100 ECP 2P
+nuc-46-44,no_ground_state_radiation,B+ ?; B+p ? 2p ?
+nuc-46-45,no_ground_state_radiation,B+=100;B+p=3.1 10
+nuc-46-46,no_ground_state_radiation,B+=100;B+p=1.6 2
+nuc-46-47,half_life_1to3sigma,1.8 sigma; NUBASE2020 1.17 s 0.02; ENSDF 1.00 s 9 (15-Dec-2010)
+nuc-46-49,isomer_rows_dropped,151
+nuc-46-49,no_ground_state_radiation,B+=100;B+p=0.23 5
+nuc-46-50,xray_lines_in_gamma_response,6
+nuc-46-51,xray_lines_in_gamma_response,6
+nuc-46-52,xray_lines_in_gamma_response,6
+nuc-46-53,xray_lines_in_gamma_response,6
+nuc-46-54,xray_lines_in_gamma_response,6
+nuc-46-55,xray_lines_in_gamma_response,6
+nuc-46-57,xray_lines_in_gamma_response,6
+nuc-46-61,isomer_rows_dropped,23
+nuc-46-63,isomer_rows_dropped,22
+nuc-46-63,xray_lines_in_gamma_response,6
+nuc-46-64,gamma_no_final_level,1
+nuc-46-65,isomer_rows_dropped,221
+nuc-46-65,xray_lines_in_gamma_response,6
+nuc-46-66,xray_lines_in_gamma_response,1
+nuc-46-67,isomer_rows_dropped,23
+nuc-46-67,xray_lines_in_gamma_response,6
+nuc-46-67,gamma_no_final_level,2
+nuc-46-68,xray_lines_in_gamma_response,6
+nuc-46-69,isomer_rows_dropped,25
+nuc-46-69,xray_lines_in_gamma_response,6
+nuc-46-70,xray_lines_in_gamma_response,6
+nuc-46-71,jp_differs,NUBASE2020 (3/2+); ENSDF (5/2+) (1-Mar-2009)
+nuc-46-71,isomer_rows_dropped,47
+nuc-46-72,xray_lines_in_gamma_response,6
+nuc-46-74,api_branch_operator_lost,B-=100 B-N=0.7
+nuc-46-75,api_branch_operator_lost,B-=100 B-N=0.8
+nuc-46-75,isomer_rows_dropped,1
+nuc-46-75,no_ground_state_radiation,B-=100;B-n<0.8
+nuc-46-76,half_life_1to3sigma,1.1 sigma; NUBASE2020 193 ms 5; ENSDF 175 ms 16 (15-JAN-2014)
+nuc-46-76,api_branch_operator_lost,B-=100 B-N=2.5
+nuc-46-76,no_ground_state_radiation,B-=100;B-n<2.5
+nuc-46-78,half_life_1to3sigma,1.2 sigma; NUBASE2020 88 ms 15; ENSDF 38 ms +38-19 (15-JAN-2014)
+nuc-46-78,radiation_parent_at_unknown_offset,1
+nuc-46-78,no_ground_state_radiation,B-=100;B-n=17 5
+nuc-46-79,no_ground_state_radiation,B-=100;B-n=12 4
+nuc-46-80,isomer_rows_dropped,41
+nuc-46-81,no_ground_state_radiation,B-=100;B-n<19;B-2n ?
+nuc-46-82,isomer_rows_dropped,29
+nuc-46-82,no_ground_state_radiation,B-=100;B-n ?
+nuc-46-83,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-46-84,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-46-84,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-46-85,api_branch_operator_lost,B-=100 B-3N B-N
+nuc-46-85,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-47-45,no_ground_state_radiation,B+ ?; p ?
+nuc-47-46,no_ground_state_radiation,p=?; B+ ?;B+p ?
+nuc-47-47,isomer_rows_dropped,40
+nuc-47-47,xray_lines_in_gamma_response,6
+nuc-47-48,isomer_rows_dropped,140
+nuc-47-48,xray_lines_in_gamma_response,6
+nuc-47-49,radiation_parent_at_unknown_offset,112
+nuc-47-49,no_ground_state_radiation,B+=100;B+p=4.2 4
+nuc-47-50,xray_lines_in_gamma_response,6
+nuc-47-51,xray_lines_in_gamma_response,6
+nuc-47-52,isomer_rows_dropped,29
+nuc-47-52,xray_lines_in_gamma_response,6
+nuc-47-53,isomer_rows_dropped,60
+nuc-47-53,xray_lines_in_gamma_response,6
+nuc-47-54,isomer_rows_dropped,31
+nuc-47-54,xray_lines_in_gamma_response,6
+nuc-47-55,isomer_rows_dropped,72
+nuc-47-56,isomer_rows_dropped,23
+nuc-47-56,xray_lines_in_gamma_response,6
+nuc-47-57,isomer_rows_dropped,140
+nuc-47-57,xray_lines_in_gamma_response,6
+nuc-47-58,isomer_rows_dropped,138
+nuc-47-58,xray_lines_in_gamma_response,6
+nuc-47-59,api_branch_operator_lost,EC+B+=99.5(0.5) B-=1
+nuc-47-59,isomer_rows_dropped,243
+nuc-47-59,xray_lines_in_gamma_response,6
+nuc-47-61,isomer_rows_dropped,64
+nuc-47-61,xray_lines_in_gamma_response,6
+nuc-47-63,isomer_rows_dropped,500
+nuc-47-63,xray_lines_in_gamma_response,12
+nuc-47-64,half_life_1to3sigma,1.2 sigma; NUBASE2020 7.433 d 0.010; ENSDF 7.45 d 1 (1-Feb-2008)
+nuc-47-64,isomer_rows_dropped,92
+nuc-47-64,xray_lines_in_gamma_response,6
+nuc-47-65,xray_lines_in_gamma_response,6
+nuc-47-66,isomer_rows_dropped,92
+nuc-47-66,xray_lines_in_gamma_response,6
+nuc-47-67,isomer_rows_dropped,4
+nuc-47-68,isomer_rows_dropped,34
+nuc-47-68,xray_lines_in_gamma_response,6
+nuc-47-69,isomer_rows_dropped,446
+nuc-47-70,isomer_rows_dropped,180
+nuc-47-70,xray_lines_in_gamma_response,6
+nuc-47-71,jp_differs,NUBASE2020 (2-); ENSDF 1(-) (1-Feb-1993)
+nuc-47-71,isomer_rows_dropped,85
+nuc-47-71,xray_lines_in_gamma_response,6
+nuc-47-72,half_life_gt3sigma,7.6 sigma; NUBASE2020 6.0 s 0.5; ENSDF 2.1 s 1 (1-Dec-2008)
+nuc-47-72,radiation_parent_at_unknown_offset,231
+nuc-47-72,no_ground_state_radiation,B-=100
+nuc-47-73,half_life_gt3sigma,3.6 sigma; NUBASE2020 1.52 s 0.07; ENSDF 1.23 s 4 (1-Dec-2001)
+nuc-47-73,jp_differs,NUBASE2020 4(+); ENSDF 3(+) (1-Dec-2001)
+nuc-47-73,api_branch_operator_lost,B-=100 B-N=0.003
+nuc-47-73,isomer_rows_dropped,30
+nuc-47-74,xray_lines_in_gamma_response,6
+nuc-47-76,isomer_rows_dropped,42
+nuc-47-76,radiation_parent_at_unknown_offset,3
+nuc-47-76,xray_lines_in_gamma_response,6
+nuc-47-77,jp_differs,NUBASE2020 (2-); ENSDF (3+) (20-AUG-2015)
+nuc-47-77,radiation_parent_at_unknown_offset,107
+nuc-47-77,no_ground_state_radiation,B-=100;B-n=1.3 9
+nuc-47-78,isomer_rows_dropped,34
+nuc-47-78,radiation_parent_at_unknown_offset,7
+nuc-47-78,no_ground_state_radiation,B-=100;B-n=11.8 10
+nuc-47-79,radiation_parent_at_unknown_offset,75
+nuc-47-79,no_ground_state_radiation,B-=100;B-n=13.7 11
+nuc-47-80,no_ground_state_radiation,B-=100;B-n=14.6 15
+nuc-47-82,api_branch_operator_lost,B-=100 B-N=0
+nuc-47-82,no_ground_state_radiation,B-=100;B-n<20
+nuc-47-84,no_ground_state_radiation,B-=100;B-n ?;B-2n=10
+nuc-47-85,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-48-46,no_ground_state_radiation,B+ ?; B+p ?
+nuc-48-47,no_ground_state_radiation,B+=100;B+p=4.6 11
+nuc-48-48,no_ground_state_radiation,B+=100;B+p=1.6 3
+nuc-48-49,half_life_1to3sigma,2.7 sigma; NUBASE2020 1.16 s 0.05; ENSDF 2.8 s 6 (19-Nov-2009)
+nuc-48-49,radiation_parent_halflife_mismatch,decay_rads 2.8 s; NUBASE2020 1.16 s
+nuc-48-50,api_branch_operator_lost,EC+B+=100 ECP=0.029
+nuc-48-50,xray_lines_in_gamma_response,6
+nuc-48-51,api_branch_operator_lost,EC+B+=100 B+P=0.17 B+A=0.0001
+nuc-48-52,xray_lines_in_gamma_response,6
+nuc-48-53,xray_lines_in_gamma_response,6
+nuc-48-54,xray_lines_in_gamma_response,6
+nuc-48-54,gamma_no_final_level,2
+nuc-48-55,xray_lines_in_gamma_response,6
+nuc-48-56,xray_lines_in_gamma_response,6
+nuc-48-57,isomer_rows_dropped,11
+nuc-48-57,xray_lines_in_gamma_response,6
+nuc-48-59,xray_lines_in_gamma_response,6
+nuc-48-61,isomer_rows_dropped,52
+nuc-48-61,xray_lines_in_gamma_response,6
+nuc-48-62,gamma_no_final_level,1
+nuc-48-64,gamma_no_final_level,2
+nuc-48-65,isomer_rows_dropped,25
+nuc-48-67,isomer_rows_dropped,127
+nuc-48-67,xray_lines_in_gamma_response,6
+nuc-48-68,half_life_1to3sigma,1.5 sigma; NUBASE2020 26.9 Ey 0.9; ENSDF 3.3E+19 Y 4 (1-Dec-2009)
+nuc-48-68,no_ground_state_radiation,IS=7.512 54;2B-=100
+nuc-48-68,gamma_no_final_level,1
+nuc-48-69,isomer_rows_dropped,101
+nuc-48-69,xray_lines_in_gamma_response,6
+nuc-48-71,isomer_rows_dropped,145
+nuc-48-71,xray_lines_in_gamma_response,6
+nuc-48-73,isomer_rows_dropped,130
+nuc-48-73,xray_lines_in_gamma_response,6
+nuc-48-75,isomer_rows_dropped,121
+nuc-48-75,xray_lines_in_gamma_response,6
+nuc-48-75,gamma_no_final_level,2
+nuc-48-76,xray_lines_in_gamma_response,6
+nuc-48-77,radiation_parent_at_unknown_offset,97
+nuc-48-80,xray_lines_in_gamma_response,6
+nuc-48-81,half_life_1to3sigma,1.9 sigma; NUBASE2020 147 ms 3; ENSDF 154 ms 2 (31-JUL-2015)
+nuc-48-81,no_ground_state_radiation,B-=100;B-n=?
+nuc-48-82,half_life_gt3sigma,4.9 sigma; NUBASE2020 126.8 ms 1.8; ENSDF 162 ms 7 (31-MAY-2008)
+nuc-48-82,isomer_rows_dropped,33
+nuc-48-83,half_life_gt3sigma,8.3 sigma; NUBASE2020 98 ms 2; ENSDF 68 ms 3 (17-Jul-2006)
+nuc-48-86,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-49-47,no_ground_state_radiation,B+ ?; p ?
+nuc-49-48,no_ground_state_radiation,B+=100;B+p=2.3 13;p ?
+nuc-49-49,api_branch_operator_lost,EC+B+=100 ECP=0.13
+nuc-49-49,isomer_rows_dropped,45
+nuc-49-49,xray_lines_in_gamma_response,6
+nuc-49-50,no_ground_state_radiation,B+=100;B+p=0.29 3
+nuc-49-51,xray_lines_in_gamma_response,6
+nuc-49-54,isomer_rows_dropped,1
+nuc-49-54,xray_lines_in_gamma_response,6
+nuc-49-55,jp_differs,NUBASE2020 (5+); ENSDF (6+) (30-Mar-2007)
+nuc-49-55,isomer_rows_dropped,24
+nuc-49-55,xray_lines_in_gamma_response,6
+nuc-49-56,isomer_rows_dropped,24
+nuc-49-56,xray_lines_in_gamma_response,6
+nuc-49-57,isomer_rows_dropped,194
+nuc-49-57,xray_lines_in_gamma_response,6
+nuc-49-58,isomer_rows_dropped,23
+nuc-49-58,xray_lines_in_gamma_response,6
+nuc-49-59,isomer_rows_dropped,105
+nuc-49-60,isomer_rows_dropped,66
+nuc-49-60,xray_lines_in_gamma_response,6
+nuc-49-61,isomer_rows_dropped,535
+nuc-49-61,xray_lines_in_gamma_response,6
+nuc-49-62,isomer_rows_dropped,23
+nuc-49-62,xray_lines_in_gamma_response,6
+nuc-49-63,isomer_rows_dropped,24
+nuc-49-63,xray_lines_in_gamma_response,6
+nuc-49-65,isomer_rows_dropped,83
+nuc-49-65,xray_lines_in_gamma_response,12
+nuc-49-66,isomer_rows_dropped,49
+nuc-49-66,gamma_no_final_level,1
+nuc-49-67,isomer_rows_dropped,158
+nuc-49-67,xray_lines_in_gamma_response,12
+nuc-49-68,isomer_rows_dropped,56
+nuc-49-68,xray_lines_in_gamma_response,6
+nuc-49-69,isomer_rows_dropped,200
+nuc-49-70,isomer_rows_dropped,135
+nuc-49-70,xray_lines_in_gamma_response,6
+nuc-49-71,isomer_rows_dropped,178
+nuc-49-71,radiation_parent_at_unknown_offset,67
+nuc-49-72,isomer_rows_dropped,66
+nuc-49-72,xray_lines_in_gamma_response,6
+nuc-49-73,isomer_rows_dropped,284
+nuc-49-73,xray_lines_in_gamma_response,6
+nuc-49-74,isomer_rows_dropped,62
+nuc-49-74,xray_lines_in_gamma_response,6
+nuc-49-75,jp_differs,NUBASE2020 3+; ENSDF (1)+ (1-Apr-2008)
+nuc-49-75,isomer_rows_dropped,101
+nuc-49-75,xray_lines_in_gamma_response,6
+nuc-49-76,isomer_rows_dropped,33
+nuc-49-76,xray_lines_in_gamma_response,6
+nuc-49-77,isomer_rows_dropped,109
+nuc-49-78,api_branch_operator_lost,B-=100 B-N=0.03
+nuc-49-78,isomer_rows_dropped,249
+nuc-49-78,xray_lines_in_gamma_response,6
+nuc-49-79,isomer_rows_dropped,92
+nuc-49-80,half_life_gt3sigma,3.7 sigma; NUBASE2020 570 ms 10; ENSDF 611 ms 5 (31-May-2014)
+nuc-49-80,isomer_rows_dropped,141
+nuc-49-80,xray_lines_in_gamma_response,6
+nuc-49-81,isomer_rows_dropped,117
+nuc-49-81,xray_lines_in_gamma_response,6
+nuc-49-82,isomer_rows_dropped,91
+nuc-49-83,half_life_1to3sigma,1.1 sigma; NUBASE2020 202.2 ms 0.2; ENSDF 0.200 s 2 (28-FEB-2018)
+nuc-49-83,xray_lines_in_gamma_response,6
+nuc-49-86,no_ground_state_radiation,B-=100;B-n= ?;B-2n ?
+nuc-49-87,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-49-88,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-50-49,no_ground_state_radiation,B+=100;B+p=5 3
+nuc-50-50,api_branch_operator_lost,EC+B+=100 ECP=17
+nuc-50-50,xray_lines_in_gamma_response,6
+nuc-50-51,half_life_1to3sigma,1.7 sigma; NUBASE2020 2.22 s 0.05; ENSDF 1.7 s 3 (15-OCT-2007)
+nuc-50-51,jp_differs,NUBASE2020 (7/2+); ENSDF (5/2+) (15-OCT-2007)
+nuc-50-52,xray_lines_in_gamma_response,6
+nuc-50-53,xray_lines_in_gamma_response,6
+nuc-50-54,xray_lines_in_gamma_response,6
+nuc-50-55,xray_lines_in_gamma_response,6
+nuc-50-56,xray_lines_in_gamma_response,6
+nuc-50-56,gamma_no_final_level,1
+nuc-50-58,xray_lines_in_gamma_response,6
+nuc-50-58,gamma_no_final_level,1
+nuc-50-59,xray_lines_in_gamma_response,6
+nuc-50-60,xray_lines_in_gamma_response,6
+nuc-50-61,xray_lines_in_gamma_response,6
+nuc-50-63,isomer_rows_dropped,42
+nuc-50-63,xray_lines_in_gamma_response,6
+nuc-50-66,gamma_no_final_level,2
+nuc-50-68,gamma_no_final_level,1
+nuc-50-70,gamma_no_final_level,5
+nuc-50-71,isomer_rows_dropped,34
+nuc-50-73,isomer_rows_dropped,35
+nuc-50-73,xray_lines_in_gamma_response,6
+nuc-50-73,gamma_no_final_level,1
+nuc-50-74,isomer_rows_dropped,5
+nuc-50-75,isomer_rows_dropped,84
+nuc-50-75,xray_lines_in_gamma_response,6
+nuc-50-76,xray_lines_in_gamma_response,6
+nuc-50-77,isomer_rows_dropped,69
+nuc-50-77,xray_lines_in_gamma_response,6
+nuc-50-78,isomer_rows_dropped,31
+nuc-50-78,xray_lines_in_gamma_response,6
+nuc-50-79,isomer_rows_dropped,304
+nuc-50-80,isomer_rows_dropped,189
+nuc-50-80,xray_lines_in_gamma_response,6
+nuc-50-82,isomer_rows_dropped,42
+nuc-50-82,xray_lines_in_gamma_response,6
+nuc-50-83,half_life_1to3sigma,1.2 sigma; NUBASE2020 1.37 s 0.07; ENSDF 1.46 s 3 (31-Oct-2010)
+nuc-50-83,xray_lines_in_gamma_response,6
+nuc-50-84,half_life_1to3sigma,1.5 sigma; NUBASE2020 0.93 s 0.08; ENSDF 1.050 s 11 (31-Jul-2004)
+nuc-50-84,xray_lines_in_gamma_response,6
+nuc-50-85,xray_lines_in_gamma_response,6
+nuc-50-87,no_ground_state_radiation,B-=100;B-n=48 6;B-2n ?
+nuc-50-88,isomer_rows_dropped,3
+nuc-50-88,no_ground_state_radiation,B-=100;B-n=36 12;B-2n ?
+nuc-50-89,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-50-90,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-50-90,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-51-52,no_ground_state_radiation,p ?
+nuc-51-53,api_branch_operator_lost,EC+B+=100 ECP=7 P=1
+nuc-51-53,no_ground_state_radiation,B+=?;B+p<7;p<7;A ?
+nuc-51-54,no_ground_state_radiation,B+=100;p<0.1;B+p ?
+nuc-51-55,no_ground_state_radiation,B+=100
+nuc-51-56,xray_lines_in_gamma_response,6
+nuc-51-58,xray_lines_in_gamma_response,6
+nuc-51-59,xray_lines_in_gamma_response,6
+nuc-51-60,xray_lines_in_gamma_response,6
+nuc-51-60,gamma_no_final_level,2
+nuc-51-61,isomer_rows_dropped,5
+nuc-51-61,xray_lines_in_gamma_response,6
+nuc-51-62,xray_lines_in_gamma_response,6
+nuc-51-63,isomer_rows_dropped,4
+nuc-51-63,xray_lines_in_gamma_response,6
+nuc-51-64,isomer_rows_dropped,98
+nuc-51-64,xray_lines_in_gamma_response,6
+nuc-51-65,isomer_rows_dropped,85
+nuc-51-65,xray_lines_in_gamma_response,6
+nuc-51-66,half_life_gt3sigma,7.6 sigma; NUBASE2020 2.97 h 0.02; ENSDF 2.80 h 1 (1-Mar-2009)
+nuc-51-66,isomer_rows_dropped,183
+nuc-51-66,xray_lines_in_gamma_response,6
+nuc-51-67,isomer_rows_dropped,60
+nuc-51-67,xray_lines_in_gamma_response,6
+nuc-51-68,xray_lines_in_gamma_response,6
+nuc-51-69,radiation_parent_at_unknown_offset,45
+nuc-51-69,xray_lines_in_gamma_response,6
+nuc-51-71,isomer_rows_dropped,36
+nuc-51-71,xray_lines_in_gamma_response,12
+nuc-51-73,isomer_rows_dropped,65
+nuc-51-73,xray_lines_in_gamma_response,6
+nuc-51-74,radiation_parent_at_unknown_offset,4
+nuc-51-74,xray_lines_in_gamma_response,6
+nuc-51-75,isomer_rows_dropped,72
+nuc-51-75,xray_lines_in_gamma_response,6
+nuc-51-76,xray_lines_in_gamma_response,6
+nuc-51-77,radiation_parent_at_unknown_offset,54
+nuc-51-77,xray_lines_in_gamma_response,6
+nuc-51-78,isomer_rows_dropped,70
+nuc-51-78,xray_lines_in_gamma_response,6
+nuc-51-79,isomer_rows_dropped,117
+nuc-51-79,xray_lines_in_gamma_response,6
+nuc-51-80,xray_lines_in_gamma_response,6
+nuc-51-81,radiation_parent_at_unknown_offset,62
+nuc-51-83,half_life_1to3sigma,1.8 sigma; NUBASE2020 674 ms 4; ENSDF 0.78 s 6 (31-Jan-2011)
+nuc-51-83,isomer_rows_dropped,51
+nuc-51-83,xray_lines_in_gamma_response,6
+nuc-51-84,xray_lines_in_gamma_response,6
+nuc-51-85,xray_lines_in_gamma_response,6
+nuc-51-86,no_ground_state_radiation,B-=100;B-n=49 6;B-2n ?
+nuc-51-88,half_life_gt3sigma,5.6 sigma; NUBASE2020 182 ms 9; ENSDF 93 ms 13 (15-Oct-2016)
+nuc-51-88,radiation_parent_halflife_mismatch,decay_rads 0.093 s; NUBASE2020 0.182 s
+nuc-51-89,jp_differs,NUBASE2020 (3-); ENSDF (3- 4-) (20-Nov-2018)
+nuc-51-89,radiation_parent_at_unknown_offset,2
+nuc-51-89,xray_lines_in_gamma_response,6
+nuc-51-90,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-51-91,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-52-52,radiation_parent_halflife_mismatch,decay_rads 1.8e-08 s; NUBASE2020 4e-09 s
+nuc-52-53,jp_differs,NUBASE2020 (7/2+); ENSDF [5/2+] (1-Apr-2019)
+nuc-52-55,api_branch_operator_lost,A=70(30) EC+B+=30(30)
+nuc-52-57,gamma_no_final_level,1
+nuc-52-59,half_life_gt3sigma,9.6 sigma; NUBASE2020 26.2 s 0.6; ENSDF 19.3 s 4 (1-Feb-2008)
+nuc-52-61,xray_lines_in_gamma_response,6
+nuc-52-62,xray_lines_in_gamma_response,6
+nuc-52-63,isomer_rows_dropped,81
+nuc-52-63,xray_lines_in_gamma_response,6
+nuc-52-64,xray_lines_in_gamma_response,6
+nuc-52-65,isomer_rows_dropped,29
+nuc-52-65,xray_lines_in_gamma_response,6
+nuc-52-66,xray_lines_in_gamma_response,6
+nuc-52-67,isomer_rows_dropped,228
+nuc-52-67,xray_lines_in_gamma_response,6
+nuc-52-69,half_life_1to3sigma,1.7 sigma; NUBASE2020 19.31 d 0.07; ENSDF 19.17 d 4 (20-Jan-2009)
+nuc-52-69,isomer_rows_dropped,77
+nuc-52-69,xray_lines_in_gamma_response,6
+nuc-52-71,stability_differs,NUBASE2020 stbl >2Py; ENSDF GT 9.2E+16 Y
+nuc-52-71,isomer_rows_dropped,35
+nuc-52-71,xray_lines_in_gamma_response,6
+nuc-52-75,isomer_rows_dropped,62
+nuc-52-75,xray_lines_in_gamma_response,6
+nuc-52-76,half_life_gt3sigma,13.3 sigma; NUBASE2020 2.25 Yy 0.09; ENSDF 7.7E+24 Y 4 (28-Feb-2015)
+nuc-52-76,no_ground_state_radiation,IS=31.74 8;2B-=100
+nuc-52-77,isomer_rows_dropped,173
+nuc-52-77,xray_lines_in_gamma_response,6
+nuc-52-78,no_ground_state_radiation,IS=34.08 62;2B-=100
+nuc-52-78,gamma_no_final_level,2
+nuc-52-79,isomer_rows_dropped,352
+nuc-52-79,xray_lines_in_gamma_response,6
+nuc-52-79,gamma_no_final_level,1
+nuc-52-80,isomer_rows_dropped,45
+nuc-52-80,xray_lines_in_gamma_response,6
+nuc-52-81,isomer_rows_dropped,673
+nuc-52-81,xray_lines_in_gamma_response,6
+nuc-52-82,isomer_rows_dropped,37
+nuc-52-82,xray_lines_in_gamma_response,6
+nuc-52-83,isomer_rows_dropped,30
+nuc-52-84,xray_lines_in_gamma_response,6
+nuc-52-86,no_ground_state_radiation,B-=100;B-n=4.80 23
+nuc-52-87,half_life_1to3sigma,2.8 sigma; NUBASE2020 724 ms 81; ENSDF 1.6 s 3 (15-Oct-2016)
+nuc-52-87,no_ground_state_radiation,B-=100;B-n ?
+nuc-52-88,xray_lines_in_gamma_response,6
+nuc-52-89,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-52-90,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-52-91,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-52-92,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-52-93,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-52-93,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-53-55,half_life_1to3sigma,1.6 sigma; NUBASE2020 26.4 ms 0.8; ENSDF 36 ms 6 (1-Jul-2008)
+nuc-53-55,api_branch_operator_lost,A=91(15) EC+B+=9 P=1
+nuc-53-55,no_ground_state_radiation,A~99.50 21;p=0.50 21;B+ ?;B+p ?
+nuc-53-56,jp_differs,"NUBASE2020 (1/2+,3/2+); ENSDF (1/2+ 3/2+) (31-May-2016)"
+nuc-53-61,isomer_rows_dropped,43
+nuc-53-62,isomer_rows_dropped,52
+nuc-53-63,isomer_rows_dropped,5
+nuc-53-63,xray_lines_in_gamma_response,6
+nuc-53-64,xray_lines_in_gamma_response,6
+nuc-53-65,radiation_parent_at_unknown_offset,100
+nuc-53-65,xray_lines_in_gamma_response,6
+nuc-53-66,xray_lines_in_gamma_response,6
+nuc-53-67,isomer_rows_dropped,100
+nuc-53-67,xray_lines_in_gamma_response,6
+nuc-53-68,xray_lines_in_gamma_response,6
+nuc-53-69,xray_lines_in_gamma_response,6
+nuc-53-70,xray_lines_in_gamma_response,6
+nuc-53-71,xray_lines_in_gamma_response,6
+nuc-53-72,half_life_1to3sigma,1.2 sigma; NUBASE2020 59.392 d 0.008; ENSDF 59.407 d 10 (1-Jan-2010)
+nuc-53-72,xray_lines_in_gamma_response,6
+nuc-53-73,xray_lines_in_gamma_response,12
+nuc-53-75,xray_lines_in_gamma_response,12
+nuc-53-76,half_life_1to3sigma,1.1 sigma; NUBASE2020 16.14 My 0.12; ENSDF 1.57E+7 Y 4 (31-May-2014)
+nuc-53-76,xray_lines_in_gamma_response,6
+nuc-53-77,isomer_rows_dropped,72
+nuc-53-77,xray_lines_in_gamma_response,6
+nuc-53-78,xray_lines_in_gamma_response,6
+nuc-53-79,isomer_rows_dropped,74
+nuc-53-79,xray_lines_in_gamma_response,6
+nuc-53-80,isomer_rows_dropped,39
+nuc-53-80,xray_lines_in_gamma_response,6
+nuc-53-81,isomer_rows_dropped,74
+nuc-53-81,xray_lines_in_gamma_response,6
+nuc-53-82,xray_lines_in_gamma_response,6
+nuc-53-83,isomer_rows_dropped,81
+nuc-53-84,half_life_1to3sigma,1.6 sigma; NUBASE2020 24.13 s 0.12; ENSDF 24.5 s 2 (1-Oct-2006)
+nuc-53-85,xray_lines_in_gamma_response,6
+nuc-53-86,xray_lines_in_gamma_response,6
+nuc-53-87,half_life_gt3sigma,6.6 sigma; NUBASE2020 588 ms 10; ENSDF 0.86 s 4 (20-Nov-2018)
+nuc-53-87,jp_differs,NUBASE2020 (2-); ENSDF (4-) (20-Nov-2018)
+nuc-53-87,xray_lines_in_gamma_response,6
+nuc-53-88,no_ground_state_radiation,B-=100;B-n=21.2 30
+nuc-53-89,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-53-90,half_life_1to3sigma,1.1 sigma; NUBASE2020 182 ms 8; ENSDF 130 ms 45 (31-May-2011)
+nuc-53-90,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-53-91,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-53-92,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-53-93,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-53-94,api_branch_operator_lost,B-=100 B-2N B-3N
+nuc-53-94,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-54-55,xray_lines_in_gamma_response,6
+nuc-54-61,no_ground_state_radiation,B+=100;B+p=0.34 6
+nuc-54-63,xray_lines_in_gamma_response,6
+nuc-54-66,half_life_gt3sigma,5.1 sigma; NUBASE2020 46.0 m 0.6; ENSDF 40 m 1 (1-Dec-2001)
+nuc-54-66,xray_lines_in_gamma_response,6
+nuc-54-67,xray_lines_in_gamma_response,6
+nuc-54-68,xray_lines_in_gamma_response,6
+nuc-54-69,half_life_1to3sigma,1.2 sigma; NUBASE2020 2.08 h 0.02; ENSDF 2.050 h 14 (15-Apr-2021)
+nuc-54-69,xray_lines_in_gamma_response,6
+nuc-54-70,stability_differs,NUBASE2020 stbl >200Ty; ENSDF GE 1.6E+14 Y
+nuc-54-71,isomer_rows_dropped,31
+nuc-54-71,xray_lines_in_gamma_response,6
+nuc-54-73,isomer_rows_dropped,31
+nuc-54-73,xray_lines_in_gamma_response,6
+nuc-54-79,isomer_rows_dropped,24
+nuc-54-79,xray_lines_in_gamma_response,6
+nuc-54-80,stability_differs,NUBASE2020 stbl >11Py; ENSDF GT 5.8E+22 Y
+nuc-54-80,api_branch_operator_lost,2B-=0
+nuc-54-80,isomer_rows_dropped,41
+nuc-54-81,isomer_rows_dropped,33
+nuc-54-81,xray_lines_in_gamma_response,6
+nuc-54-82,no_ground_state_radiation,IS=8.857 72;2B-=100
+nuc-54-83,xray_lines_in_gamma_response,6
+nuc-54-84,xray_lines_in_gamma_response,6
+nuc-54-85,xray_lines_in_gamma_response,6
+nuc-54-86,xray_lines_in_gamma_response,6
+nuc-54-87,xray_lines_in_gamma_response,6
+nuc-54-90,half_life_gt3sigma,3.8 sigma; NUBASE2020 388 ms 7; ENSDF 1.15 s 20 (1-Dec-2000)
+nuc-54-90,no_ground_state_radiation,B-=100;B-n=3.0 3
+nuc-54-91,no_ground_state_radiation,B-=100;B-n=5.0 6;B-2n ?
+nuc-54-92,no_ground_state_radiation,B-=100;B-n=6.9 15
+nuc-54-93,api_branch_operator_lost,B-=100 B-N=8
+nuc-54-93,no_ground_state_radiation,B-=100;B-n<8;B-2n ?
+nuc-54-94,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-54-95,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-54-95,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-54-96,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-54-96,no_ground_state_radiation,B- ?;B-n ?;B-2n ?
+nuc-55-57,api_branch_operator_lost,P=100 A=0.26
+nuc-55-57,no_ground_state_radiation,p~100;A<0.26
+nuc-55-58,half_life_1to3sigma,1.9 sigma; NUBASE2020 16.94 us 0.09; ENSDF 17.7 us 4 (21-JAN-2015)
+nuc-55-58,no_ground_state_radiation,p=100
+nuc-55-60,no_ground_state_radiation,B+=100;B+p~0.07
+nuc-55-61,isomer_rows_dropped,79
+nuc-55-62,xray_lines_in_gamma_response,6
+nuc-55-63,jp_differs,NUBASE2020 2+; ENSDF 2(-) (07-Jan-2022)
+nuc-55-64,radiation_parent_at_unknown_offset,27
+nuc-55-64,xray_lines_in_gamma_response,6
+nuc-55-65,api_branch_operator_lost,EC+B+=100 B+A=0.00002(0.000004) B+P=0.000007(0.000003)
+nuc-55-66,isomer_rows_dropped,317
+nuc-55-66,xray_lines_in_gamma_response,6
+nuc-55-67,isomer_rows_dropped,208
+nuc-55-67,xray_lines_in_gamma_response,6
+nuc-55-67,gamma_no_final_level,2
+nuc-55-68,isomer_rows_dropped,36
+nuc-55-68,xray_lines_in_gamma_response,6
+nuc-55-69,isomer_rows_dropped,87
+nuc-55-69,xray_lines_in_gamma_response,6
+nuc-55-70,half_life_gt3sigma,7.7 sigma; NUBASE2020 44.35 m 0.29; ENSDF 46.7 m 1 (1-Jan-2010)
+nuc-55-70,isomer_rows_dropped,5
+nuc-55-70,xray_lines_in_gamma_response,6
+nuc-55-71,xray_lines_in_gamma_response,6
+nuc-55-72,isomer_rows_dropped,66
+nuc-55-72,xray_lines_in_gamma_response,6
+nuc-55-73,xray_lines_in_gamma_response,6
+nuc-55-74,isomer_rows_dropped,78
+nuc-55-74,xray_lines_in_gamma_response,6
+nuc-55-74,gamma_no_final_level,1
+nuc-55-75,isomer_rows_dropped,92
+nuc-55-75,xray_lines_in_gamma_response,6
+nuc-55-76,xray_lines_in_gamma_response,6
+nuc-55-77,xray_lines_in_gamma_response,12
+nuc-55-79,isomer_rows_dropped,34
+nuc-55-79,xray_lines_in_gamma_response,12
+nuc-55-80,half_life_1to3sigma,2.7 sigma; NUBASE2020 1.33 My 0.19; ENSDF 2.3E+6 Y 3 (22-Jan-2008)
+nuc-55-80,isomer_rows_dropped,31
+nuc-55-80,radiation_parent_halflife_mismatch,decay_rads 7.258e+13 s; NUBASE2020 4.197e+13 s
+nuc-55-81,isomer_rows_dropped,3
+nuc-55-81,xray_lines_in_gamma_response,6
+nuc-55-82,xray_lines_in_gamma_response,6
+nuc-55-83,half_life_gt3sigma,3.5 sigma; NUBASE2020 33.5 m 0.2; ENSDF 32.5 m 2 (30-Sep-2017)
+nuc-55-83,isomer_rows_dropped,93
+nuc-55-83,xray_lines_in_gamma_response,6
+nuc-55-84,xray_lines_in_gamma_response,6
+nuc-55-85,xray_lines_in_gamma_response,6
+nuc-55-86,xray_lines_in_gamma_response,6
+nuc-55-87,xray_lines_in_gamma_response,6
+nuc-55-88,half_life_1to3sigma,1.0 sigma; NUBASE2020 1.802 s 0.008; ENSDF 1.791 s 7 (31-May-2011)
+nuc-55-88,xray_lines_in_gamma_response,6
+nuc-55-90,xray_lines_in_gamma_response,6
+nuc-55-91,xray_lines_in_gamma_response,6
+nuc-55-93,xray_lines_in_gamma_response,6
+nuc-55-94,xray_lines_in_gamma_response,6
+nuc-55-96,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-55-97,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-55-97,no_ground_state_radiation,B- ?;B-n ?
+nuc-56-59,api_branch_operator_lost,EC+B+=100 B+P=15
+nuc-56-59,no_ground_state_radiation,B+=100;B+p>15
+nuc-56-60,no_ground_state_radiation,B+=100;B+p=3 1
+nuc-56-61,jp_differs,NUBASE2020 (3/2+); ENSDF (3/2) (1-Mar-2009)
+nuc-56-62,half_life_1to3sigma,1.1 sigma; NUBASE2020 5.2 s 0.2; ENSDF 5.5 s 2 (07-Jan-2022)
+nuc-56-62,no_ground_state_radiation,B+=100
+nuc-56-63,no_ground_state_radiation,B+=100;B+p=25 2
+nuc-56-64,xray_lines_in_gamma_response,6
+nuc-56-68,xray_lines_in_gamma_response,6
+nuc-56-68,gamma_no_final_level,1
+nuc-56-70,xray_lines_in_gamma_response,6
+nuc-56-71,isomer_rows_dropped,37
+nuc-56-71,xray_lines_in_gamma_response,6
+nuc-56-72,xray_lines_in_gamma_response,6
+nuc-56-73,isomer_rows_dropped,210
+nuc-56-73,xray_lines_in_gamma_response,6
+nuc-56-74,isomer_rows_dropped,64
+nuc-56-75,isomer_rows_dropped,31
+nuc-56-75,xray_lines_in_gamma_response,6
+nuc-56-76,stability_differs,NUBASE2020 stbl >300Ey; ENSDF GT 3.0E+21 Y
+nuc-56-77,half_life_1to3sigma,1.2 sigma; NUBASE2020 10.5379 y 0.0016; ENSDF 10.551 Y 11 (31-Oct-2010)
+nuc-56-77,isomer_rows_dropped,61
+nuc-56-77,xray_lines_in_gamma_response,6
+nuc-56-83,xray_lines_in_gamma_response,6
+nuc-56-84,xray_lines_in_gamma_response,6
+nuc-56-84,gamma_no_final_level,1
+nuc-56-85,xray_lines_in_gamma_response,6
+nuc-56-86,xray_lines_in_gamma_response,6
+nuc-56-87,xray_lines_in_gamma_response,6
+nuc-56-88,half_life_1to3sigma,1.1 sigma; NUBASE2020 11.73 s 0.08; ENSDF 11.5 s 2 (1-Dec-2000)
+nuc-56-88,xray_lines_in_gamma_response,6
+nuc-56-89,xray_lines_in_gamma_response,6
+nuc-56-90,xray_lines_in_gamma_response,6
+nuc-56-91,xray_lines_in_gamma_response,6
+nuc-56-92,xray_lines_in_gamma_response,6
+nuc-56-94,no_ground_state_radiation,B-=100;B-n=1.0 5
+nuc-56-95,no_ground_state_radiation,B-=100;B-n ?
+nuc-56-96,no_ground_state_radiation,B-=100;B-n ?
+nuc-56-97,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-56-98,no_ground_state_radiation,B-=100
+nuc-57-60,jp_differs,NUBASE2020 (3/2+); ENSDF (3/2+ 3/2-) (1-Mar-2009)
+nuc-57-60,api_branch_operator_lost,P=93.9(0.7) EC+B+=6.1(0.7)
+nuc-57-60,no_ground_state_radiation,p~100;B+ ?;B+p ?
+nuc-57-63,no_ground_state_radiation,B+=100;B+p=?
+nuc-57-67,half_life_1to3sigma,2.1 sigma; NUBASE2020 29.21 s 0.17; ENSDF 21 s 4 (1-Apr-2008)
+nuc-57-67,radiation_parent_at_unknown_offset,42
+nuc-57-67,no_ground_state_radiation,B+=100
+nuc-57-69,radiation_parent_at_unknown_offset,173
+nuc-57-69,no_ground_state_radiation,B+=100
+nuc-57-70,isomer_rows_dropped,2
+nuc-57-71,radiation_parent_at_unknown_offset,39
+nuc-57-71,xray_lines_in_gamma_response,6
+nuc-57-72,isomer_rows_dropped,29
+nuc-57-72,xray_lines_in_gamma_response,6
+nuc-57-73,xray_lines_in_gamma_response,6
+nuc-57-74,isomer_rows_dropped,44
+nuc-57-74,xray_lines_in_gamma_response,6
+nuc-57-75,half_life_1to3sigma,1.0 sigma; NUBASE2020 4.59 h 0.04; ENSDF 4.8 h 2 (10-Feb-2005)
+nuc-57-75,isomer_rows_dropped,192
+nuc-57-76,xray_lines_in_gamma_response,6
+nuc-57-77,radiation_parent_at_unknown_offset,15
+nuc-57-77,xray_lines_in_gamma_response,6
+nuc-57-78,half_life_1to3sigma,2.9 sigma; NUBASE2020 18.91 h 0.02; ENSDF 19.5 h 2 (22-Jan-2008)
+nuc-57-78,xray_lines_in_gamma_response,6
+nuc-57-79,isomer_rows_dropped,5
+nuc-57-79,xray_lines_in_gamma_response,6
+nuc-57-79,gamma_no_final_level,1
+nuc-57-80,xray_lines_in_gamma_response,6
+nuc-57-81,xray_lines_in_gamma_response,12
+nuc-57-82,gamma_no_final_level,3
+nuc-57-83,xray_lines_in_gamma_response,6
+nuc-57-83,gamma_no_final_level,4
+nuc-57-84,xray_lines_in_gamma_response,6
+nuc-57-85,xray_lines_in_gamma_response,6
+nuc-57-86,xray_lines_in_gamma_response,6
+nuc-57-87,half_life_gt3sigma,4.0 sigma; NUBASE2020 44.0 s 0.7; ENSDF 40.8 s 4 (1-Dec-2000)
+nuc-57-87,xray_lines_in_gamma_response,6
+nuc-57-88,xray_lines_in_gamma_response,6
+nuc-57-89,half_life_gt3sigma,12.0 sigma; NUBASE2020 9.9 s 0.1; ENSDF 6.1 s 3 (14-Jul-2016)
+nuc-57-89,jp_differs,NUBASE2020 (5-); ENSDF (2-) (14-Jul-2016)
+nuc-57-89,radiation_parent_at_unknown_offset,372
+nuc-57-89,xray_lines_in_gamma_response,6
+nuc-57-89,radiation_parent_halflife_mismatch,decay_rads 6.1 s; NUBASE2020 9.9 s
+nuc-57-90,xray_lines_in_gamma_response,6
+nuc-57-91,xray_lines_in_gamma_response,6
+nuc-57-92,jp_differs,NUBASE2020 (3/2-); ENSDF (3/2) (23-Aug-2022)
+nuc-57-92,xray_lines_in_gamma_response,6
+nuc-57-93,xray_lines_in_gamma_response,6
+nuc-57-94,no_ground_state_radiation,B-=100;B-n ?
+nuc-57-95,no_ground_state_radiation,B-=100;B-n ?
+nuc-57-96,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-57-97,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-57-98,no_ground_state_radiation,B-=100;B-n ?;B-2n ?
+nuc-57-99,no_ground_state_radiation,B-=100;B-n ?
+nuc-57-100,api_branch_operator_lost,B-=100 B-2N B-N
+nuc-57-100,no_ground_state_radiation,B- ?;B-n ?
+nuc-58-64,no_ground_state_radiation,B+ ?;B+p ?
+nuc-58-66,half_life_1to3sigma,1.3 sigma; NUBASE2020 9.1 s 1.2; ENSDF 6 s 2 (1-Apr-2008)
+nuc-58-66,radiation_parent_halflife_mismatch,decay_rads 6 s; NUBASE2020 9.1 s
+nuc-58-67,radiation_parent_at_unknown_offset,3
+nuc-58-69,isomer_rows_dropped,95
+nuc-58-71,xray_lines_in_gamma_response,6
+nuc-58-72,xray_lines_in_gamma_response,6
+nuc-58-73,isomer_rows_dropped,20
+nuc-58-73,gamma_no_final_level,1
+nuc-58-74,isomer_rows_dropped,53
+nuc-58-74,xray_lines_in_gamma_response,6
+nuc-58-75,isomer_rows_dropped,1157
+nuc-58-75,xray_lines_in_gamma_response,6
+nuc-58-76,xray_lines_in_gamma_response,6
+nuc-58-77,isomer_rows_dropped,45
+nuc-58-77,xray_lines_in_gamma_response,6
+nuc-58-78,isomer_rows_dropped,77
+nuc-58-78,gamma_no_final_level,1
+nuc-58-79,isomer_rows_dropped,85
+nuc-58-79,xray_lines_in_gamma_response,6
+nuc-58-80,stability_differs,NUBASE2020 stbl >44Py; ENSDF GT 4.4E+16 Y
+nuc-58-80,isomer_rows_dropped,35
+nuc-58-81,isomer_rows_dropped,24
+nuc-58-81,xray_lines_in_gamma_response,6
+nuc-58-83,xray_lines_in_gamma_response,6
+nuc-58-83,gamma_no_final_level,4
+nuc-58-84,stability_differs,NUBASE2020 stbl >2.9Ey; ENSDF GT 5E+16 Y
+nuc-58-85,xray_lines_in_gamma_response,6
+nuc-58-85,gamma_no_final_level,1
+nuc-58-86,xray_lines_in_gamma_response,6
+nuc-58-86,gamma_no_final_level,1
+nuc-58-87,xray_lines_in_gamma_response,6
+nuc-58-88,xray_lines_in_gamma_response,6
+nuc-58-89,xray_lines_in_gamma_response,6
+nuc-58-89,gamma_no_final_level,1
+nuc-58-90,xray_lines_in_gamma_response,6
+nuc-58-92,half_life_gt3sigma,3.4 sigma; NUBASE2020 6.05 s 0.07; ENSDF 4.0 s 6 (1-Apr-2013)
+nuc-58-92,xray_lines_in_gamma_response,6
+nuc-58-92,radiation_parent_halflife_mismatch,decay_rads 4 s; NUBASE2020 6.05 s
+nuc-58-93,jp_differs,NUBASE2020 (3/2-); ENSDF (5/2+) (20-Nov-2008)
+nuc-58-93,radiation_parent_at_unknown_offset,3
+nuc-58-95,no_ground_state_radiation,B-=100;B-n ?
+nuc-58-96,no_ground_state_radiation,B-=100;B-n ?
+nuc-58-97,no_ground_state_radiation,B-=100;B-n ?
+nuc-58-98,no_ground_state_radiation,B-=100;B-n ?
+nuc-58-99,no_ground_state_radiation,B-=100;B-n ?
+nuc-58-100,no_ground_state_radiation,B-=100;B-n ?
+nuc-59-62,no_ground_state_radiation,p~100
+nuc-59-67,jp_differs,"NUBASE2020 (4,5); ENSDF GE 4 (1-Oct-2021)"
+nuc-59-67,xray_lines_in_gamma_response,6
+nuc-59-69,jp_differs,NUBASE2020 (3+); ENSDF 4 5 6 (28-Feb-2015)
+nuc-59-69,xray_lines_in_gamma_response,6
+nuc-59-71,radiation_parent_at_unknown_offset,29
+nuc-59-71,no_ground_state_radiation,B+=100
+nuc-59-72,isomer_rows_dropped,51
+nuc-59-74,jp_differs,NUBASE2020 5/2+; ENSDF (3/2+) (31-Oct-2010)
+nuc-59-74,isomer_rows_dropped,29
+nuc-59-75,radiation_parent_at_unknown_offset,219
+nuc-59-75,no_ground_state_radiation,B+=100
+nuc-59-76,isomer_rows_dropped,51
+nuc-59-77,xray_lines_in_gamma_response,6
+nuc-59-78,xray_lines_in_gamma_response,6
+nuc-59-79,isomer_rows_dropped,139
+nuc-59-79,xray_lines_in_gamma_response,6
+nuc-59-80,xray_lines_in_gamma_response,6
+nuc-59-81,isomer_rows_dropped,2
+nuc-59-81,xray_lines_in_gamma_response,6
+nuc-59-82,gamma_no_final_level,2
+nuc-59-83,isomer_rows_dropped,4
+nuc-59-83,xray_lines_in_gamma_response,6
+nuc-59-84,xray_lines_in_gamma_response,6
+nuc-59-85,isomer_rows_dropped,33
+nuc-59-85,xray_lines_in_gamma_response,6
+nuc-59-86,xray_lines_in_gamma_response,6
+nuc-59-87,xray_lines_in_gamma_response,6
+nuc-59-88,xray_lines_in_gamma_response,6
+nuc-59-89,isomer_rows_dropped,73
+nuc-59-89,xray_lines_in_gamma_response,6
+nuc-59-90,xray_lines_in_gamma_response,6
+nuc-59-91,xray_lines_in_gamma_response,6
+nuc-59-92,xray_lines_in_gamma_response,6
+nuc-59-93,xray_lines_in_gamma_response,6
+nuc-59-95,xray_lines_in_gamma_response,6
+nuc-59-96,no_ground_state_radiation,B-=100;B-n ?
+nuc-59-97,no_ground_state_radiation,B-=100;B-n ?
+nuc-59-98,no_ground_state_radiation,B-=100;B-n ?
+nuc-59-99,no_ground_state_radiation,B-=100;B-n ?
+nuc-59-100,no_ground_state_radiation,B-=100;B-n ?
+nuc-59-101,no_ground_state_radiation,B-=100;B-n ?
+nuc-59-102,api_branch_operator_lost,B-=100 B-N
+nuc-59-102,no_ground_state_radiation,B- ?;B-n ?
+nuc-60-65,api_branch_operator_lost,EC+B+=100 ECP=0
+nuc-60-66,no_ground_state_radiation,B+ ?;B+p ?
+nuc-60-67,no_ground_state_radiation,B+=100;B+p=?
+nuc-60-68,api_branch_operator_lost,EC+B+=100 ECP
+nuc-60-68,no_ground_state_radiation,B+ ?
+nuc-60-68,gamma_no_final_level,1
+nuc-60-70,half_life_1to3sigma,1.9 sigma; NUBASE2020 21 s 3; ENSDF 13 s 3 (11-May-2001)
+nuc-60-70,radiation_parent_halflife_mismatch,decay_rads 13 s; NUBASE2020 21 s
+nuc-60-71,xray_lines_in_gamma_response,6
+nuc-60-72,xray_lines_in_gamma_response,6
+nuc-60-73,isomer_rows_dropped,26
+nuc-60-73,xray_lines_in_gamma_response,6
+nuc-60-74,isomer_rows_dropped,54
+nuc-60-74,xray_lines_in_gamma_response,6
+nuc-60-75,xray_lines_in_gamma_response,6
+nuc-60-76,xray_lines_in_gamma_response,6
+nuc-60-77,isomer_rows_dropped,45
+nuc-60-77,xray_lines_in_gamma_response,6
+nuc-60-78,xray_lines_in_gamma_response,6
+nuc-60-79,isomer_rows_dropped,312
+nuc-60-79,xray_lines_in_gamma_response,6
+nuc-60-79,gamma_no_final_level,1
+nuc-60-80,isomer_rows_dropped,35
+nuc-60-80,xray_lines_in_gamma_response,6
+nuc-60-81,isomer_rows_dropped,52
+nuc-60-81,xray_lines_in_gamma_response,6
+nuc-60-81,gamma_no_final_level,1
+nuc-60-86,gamma_no_final_level,4
+nuc-60-87,half_life_1to3sigma,1.6 sigma; NUBASE2020 10.98 d 0.01; ENSDF 11.03 d 3 (9-Mar-2022)
+nuc-60-87,xray_lines_in_gamma_response,6
+nuc-60-89,xray_lines_in_gamma_response,6
+nuc-60-90,no_ground_state_radiation,IS=5.638 28;2B-=100
+nuc-60-91,xray_lines_in_gamma_response,6
+nuc-60-92,xray_lines_in_gamma_response,6
+nuc-60-93,xray_lines_in_gamma_response,6
+nuc-60-94,xray_lines_in_gamma_response,6
+nuc-60-95,xray_lines_in_gamma_response,6
+nuc-60-97,no_ground_state_radiation,B-=100
+nuc-60-98,isomer_rows_dropped,4
+nuc-60-98,no_ground_state_radiation,B-=100
+nuc-60-99,no_ground_state_radiation,B-=100;B-n ?
+nuc-60-100,isomer_rows_dropped,3
+nuc-60-100,no_ground_state_radiation,B-=100;B-n ?
+nuc-60-101,no_ground_state_radiation,B-=100;B-n ?
+nuc-60-102,no_ground_state_radiation,B-=100
+nuc-60-103,api_branch_operator_lost,B-=100 B-N
+nuc-60-103,no_ground_state_radiation,B- ?;B-n ?
+nuc-61-67,no_ground_state_radiation,B+~100;B+p= ?;p=0
+nuc-61-69,jp_differs,"NUBASE2020 (5+,6+,4+); ENSDF (4 5 6) (11-May-2001)"
+nuc-61-69,xray_lines_in_gamma_response,6
+nuc-61-71,xray_lines_in_gamma_response,6
+nuc-61-73,half_life_gt3sigma,17.0 sigma; NUBASE2020 22 s 1; ENSDF AP 5 s (31-Jul-2004)
+nuc-61-73,jp_differs,NUBASE2020 (5+); ENSDF (2+) (31-Jul-2004)
+nuc-61-73,radiation_parent_at_unknown_offset,61
+nuc-61-73,xray_lines_in_gamma_response,6
+nuc-61-73,radiation_parent_halflife_mismatch,decay_rads 5 s; NUBASE2020 22 s
+nuc-61-74,jp_differs,"NUBASE2020 (3/2+,5/2+); ENSDF (3/2+ 5/2+) (22-Jan-2008)"
+nuc-61-74,radiation_parent_at_unknown_offset,56
+nuc-61-74,no_ground_state_radiation,B+=100
+nuc-61-75,half_life_gt3sigma,3.8 sigma; NUBASE2020 107 s 6; ENSDF 300 s 50 (1-Apr-2018)
+nuc-61-75,radiation_parent_at_unknown_offset,114
+nuc-61-75,no_ground_state_radiation,B+=100
+nuc-61-76,api_branch_operator_lost,EC+B+=100
+nuc-61-76,xray_lines_in_gamma_response,6
+nuc-61-77,half_life_gt3sigma,51.1 sigma; NUBASE2020 3.24 m 0.05; ENSDF 10 s 2 (30-Sep-2017)
+nuc-61-77,radiation_parent_at_unknown_offset,70
+nuc-61-77,no_ground_state_radiation,B+=100
+nuc-61-78,isomer_rows_dropped,23
+nuc-61-78,xray_lines_in_gamma_response,6
+nuc-61-79,radiation_parent_at_unknown_offset,118
+nuc-61-79,xray_lines_in_gamma_response,6
+nuc-61-80,xray_lines_in_gamma_response,6
+nuc-61-81,isomer_rows_dropped,8
+nuc-61-81,xray_lines_in_gamma_response,6
+nuc-61-82,xray_lines_in_gamma_response,6
+nuc-61-82,gamma_no_final_level,1
+nuc-61-83,xray_lines_in_gamma_response,6
+nuc-61-84,xray_lines_in_gamma_response,6
+nuc-61-85,xray_lines_in_gamma_response,12
+nuc-61-86,xray_lines_in_gamma_response,6
+nuc-61-87,isomer_rows_dropped,161
+nuc-61-87,xray_lines_in_gamma_response,6
+nuc-61-88,xray_lines_in_gamma_response,6
+nuc-61-89,xray_lines_in_gamma_response,6
+nuc-61-90,xray_lines_in_gamma_response,6
+nuc-61-91,isomer_rows_dropped,237
+nuc-61-91,radiation_parent_at_unknown_offset,14
+nuc-61-91,xray_lines_in_gamma_response,6
+nuc-61-92,xray_lines_in_gamma_response,6
+nuc-61-93,radiation_parent_at_unknown_offset,236
+nuc-61-93,xray_lines_in_gamma_response,6
+nuc-61-94,xray_lines_in_gamma_response,6
+nuc-61-95,half_life_1to3sigma,1.4 sigma; NUBASE2020 27.4 s 0.5; ENSDF 26.70 s 10 (1-Mar-2012)
+nuc-61-95,isomer_rows_dropped,29
+nuc-61-95,xray_lines_in_gamma_response,6
+nuc-61-96,xray_lines_in_gamma_response,6
+nuc-61-97,radiation_parent_at_unknown_offset,1
+nuc-61-98,half_life_1to3sigma,1.1 sigma; NUBASE2020 1.49 s 0.13; ENSDF 1.634 s 42 (07-June-2023)
+nuc-61-98,isomer_rows_dropped,149
+nuc-61-99,no_ground_state_radiation,B-=100;B-n ?
+nuc-61-100,isomer_rows_dropped,7
+nuc-61-100,no_ground_state_radiation,B-=100;B-n ?
+nuc-61-101,api_branch_operator_lost,B-=100 B-N=1.79(0.19)
+nuc-61-101,no_ground_state_radiation,B-=100;B-n ?
+nuc-61-102,no_ground_state_radiation,B-=100;B-n ?
+nuc-61-103,api_branch_operator_lost,B-=100 B-N
+nuc-61-103,no_ground_state_radiation,B- ?;B-n ?
+nuc-61-104,api_branch_operator_lost,B-=100 B-N=13.3(6.2)
+nuc-61-104,no_ground_state_radiation,B- ?;B-n ?
+nuc-62-67,jp_differs,"NUBASE2020 (1/2+,3/2+); ENSDF (1/2+ 3/2+) (31-May-2014)"
+nuc-62-67,no_ground_state_radiation,B+=100;B+p=?
+nuc-62-68,no_ground_state_radiation,B+ ?
+nuc-62-70,no_ground_state_radiation,B+=100;B+p ?
+nuc-62-71,radiation_parent_at_unknown_offset,4
+nuc-62-72,xray_lines_in_gamma_response,6
+nuc-62-73,jp_differs,NUBASE2020 (7/2+); ENSDF (3/2+ 5/2+) (1-JUL-2022)
+nuc-62-77,isomer_rows_dropped,85
+nuc-62-77,xray_lines_in_gamma_response,6
+nuc-62-78,xray_lines_in_gamma_response,6
+nuc-62-79,isomer_rows_dropped,168
+nuc-62-79,xray_lines_in_gamma_response,6
+nuc-62-80,xray_lines_in_gamma_response,6
+nuc-62-81,isomer_rows_dropped,99
+nuc-62-81,xray_lines_in_gamma_response,6
+nuc-62-83,xray_lines_in_gamma_response,6
+nuc-62-88,gamma_no_final_level,1
+nuc-62-89,xray_lines_in_gamma_response,1
+nuc-62-91,isomer_rows_dropped,48
+nuc-62-91,xray_lines_in_gamma_response,6
+nuc-62-93,xray_lines_in_gamma_response,6
+nuc-62-94,xray_lines_in_gamma_response,6
+nuc-62-95,xray_lines_in_gamma_response,6
+nuc-62-97,isomer_rows_dropped,30
+nuc-62-97,xray_lines_in_gamma_response,6
+nuc-62-98,isomer_rows_dropped,20
+nuc-62-98,no_ground_state_radiation,B-=100
+nuc-62-100,half_life_1to3sigma,1.1 sigma; NUBASE2020 2.7 s 0.3; ENSDF 3.15 s +26-30 (19-Sep-2023)
+nuc-62-100,isomer_rows_dropped,35
+nuc-62-101,no_ground_state_radiation,B-=100
+nuc-62-102,isomer_rows_dropped,44
+nuc-62-102,no_ground_state_radiation,B-=100;B-n ?
+nuc-62-103,no_ground_state_radiation,B-=100;B-n ?
+nuc-62-104,no_ground_state_radiation,B-=100
+nuc-62-105,api_branch_operator_lost,B-=100 B-N=16
+nuc-62-105,no_ground_state_radiation,B- ?;B-n ?
+nuc-62-106,api_branch_operator_lost,B-=100 B-N
+nuc-62-106,no_ground_state_radiation,B- ?;B-n ?
+nuc-63-67,no_ground_state_radiation,p~100;B+ ?;B+p ?
+nuc-63-68,api_branch_operator_lost,P=89(9) EC+B+=11(9)
+nuc-63-71,no_ground_state_radiation,B+=100;B+p=?
+nuc-63-73,no_ground_state_radiation,B+=100;B+p~0.09
+nuc-63-74,half_life_1to3sigma,1.3 sigma; NUBASE2020 8.4 s 0.5; ENSDF 11 s 2 (1-Oct-2006)
+nuc-63-74,no_ground_state_radiation,B+=100
+nuc-63-75,api_branch_operator_lost,EC+B+=100
+nuc-63-76,xray_lines_in_gamma_response,6
+nuc-63-77,radiation_parent_at_unknown_offset,34
+nuc-63-77,xray_lines_in_gamma_response,6
+nuc-63-78,isomer_rows_dropped,61
+nuc-63-78,xray_lines_in_gamma_response,6
+nuc-63-79,radiation_parent_at_unknown_offset,123
+nuc-63-79,xray_lines_in_gamma_response,6
+nuc-63-80,xray_lines_in_gamma_response,6
+nuc-63-81,xray_lines_in_gamma_response,6
+nuc-63-82,xray_lines_in_gamma_response,6
+nuc-63-82,gamma_no_final_level,2
+nuc-63-83,xray_lines_in_gamma_response,6
+nuc-63-84,xray_lines_in_gamma_response,6
+nuc-63-85,isomer_rows_dropped,66
+nuc-63-85,xray_lines_in_gamma_response,6
+nuc-63-86,xray_lines_in_gamma_response,6
+nuc-63-87,isomer_rows_dropped,89
+nuc-63-87,xray_lines_in_gamma_response,6
+nuc-63-88,radiation_parent_halflife_mismatch,decay_rads 5.365e+25 s; NUBASE2020 1.452e+26 s
+nuc-63-89,isomer_rows_dropped,310
+nuc-63-89,xray_lines_in_gamma_response,12
+nuc-63-91,isomer_rows_dropped,62
+nuc-63-91,xray_lines_in_gamma_response,12
+nuc-63-92,xray_lines_in_gamma_response,6
+nuc-63-92,gamma_no_final_level,1
+nuc-63-93,xray_lines_in_gamma_response,6
+nuc-63-94,xray_lines_in_gamma_response,6
+nuc-63-95,xray_lines_in_gamma_response,6
+nuc-63-96,xray_lines_in_gamma_response,6
+nuc-63-97,isomer_rows_dropped,104
+nuc-63-97,xray_lines_in_gamma_response,6
+nuc-63-102,half_life_1to3sigma,1.0 sigma; NUBASE2020 2.53 s 0.25; ENSDF 2.24 s 14 (31-Oct-2022)
+nuc-63-102,api_branch_operator_lost,B-=100 B-N=0.4
+nuc-63-102,no_ground_state_radiation,B-=100;B-n ?
+nuc-63-103,half_life_1to3sigma,1.4 sigma; NUBASE2020 1.24 s 0.12; ENSDF 1.7 s 3 (23-DEC-2014)
+nuc-63-104,api_branch_operator_lost,B-=100 B-N=1.95(0.38)
+nuc-63-104,no_ground_state_radiation,B-=100;B-n ?
+nuc-63-105,no_ground_state_radiation,B-=100;B-n ?
+nuc-63-106,api_branch_operator_lost,B-=100 B-N=14.6
+nuc-63-106,no_ground_state_radiation,B- ?
+nuc-64-72,no_ground_state_radiation,B+ ?;B+p ?
+nuc-64-73,no_ground_state_radiation,B+=100;B+p=?
+nuc-64-75,radiation_parent_at_unknown_offset,11
+nuc-64-76,xray_lines_in_gamma_response,6
+nuc-64-77,isomer_rows_dropped,157
+nuc-64-77,xray_lines_in_gamma_response,6
+nuc-64-78,xray_lines_in_gamma_response,6
+nuc-64-79,isomer_rows_dropped,202
+nuc-64-79,xray_lines_in_gamma_response,6
+nuc-64-80,xray_lines_in_gamma_response,6
+nuc-64-81,isomer_rows_dropped,70
+nuc-64-81,xray_lines_in_gamma_response,6
+nuc-64-82,xray_lines_in_gamma_response,6
+nuc-64-83,isomer_rows_dropped,2409
+nuc-64-83,xray_lines_in_gamma_response,6
+nuc-64-85,xray_lines_in_gamma_response,6
+nuc-64-87,xray_lines_in_gamma_response,6
+nuc-64-89,isomer_rows_dropped,101
+nuc-64-89,xray_lines_in_gamma_response,6
+nuc-64-94,gamma_no_final_level,2
+nuc-64-95,isomer_rows_dropped,37
+nuc-64-95,xray_lines_in_gamma_response,6
+nuc-64-97,xray_lines_in_gamma_response,6
+nuc-64-98,xray_lines_in_gamma_response,6
+nuc-64-99,jp_differs,NUBASE2020 7/2+; ENSDF (5/2- 7/2+) (12-Apr-2010)
+nuc-64-100,isomer_rows_dropped,48
+nuc-64-100,no_ground_state_radiation,B-=100
+nuc-64-101,no_ground_state_radiation,B-=100
+nuc-64-102,isomer_rows_dropped,93
+nuc-64-103,no_ground_state_radiation,B-=100
+nuc-64-104,no_ground_state_radiation,B-=100
+nuc-64-105,api_branch_operator_lost,B-=100 B-N=0.7
+nuc-64-105,no_ground_state_radiation,B-=100;B-n ?
+nuc-64-106,no_ground_state_radiation,B-=100;B-n ?
+nuc-64-107,api_branch_operator_lost,B-=100 B-N
+nuc-64-107,no_ground_state_radiation,B- ?;B-n ?
+nuc-64-108,api_branch_operator_lost,B-=100 B-N
+nuc-64-108,no_ground_state_radiation,B- ?;B-n ?
+nuc-65-70,no_ground_state_radiation,p~100;B+ ?
+nuc-65-73,api_branch_operator_lost,EC+B+=100
+nuc-65-73,no_ground_state_radiation,B+ ?;B+p ?;p=0
+nuc-65-75,api_branch_operator_lost,EC+B+=100 ECP=0.26(0.13)
+nuc-65-75,xray_lines_in_gamma_response,6
+nuc-65-76,xray_lines_in_gamma_response,6
+nuc-65-77,isomer_rows_dropped,148
+nuc-65-77,xray_lines_in_gamma_response,6
+nuc-65-79,isomer_rows_dropped,58
+nuc-65-80,jp_differs,NUBASE2020 (11/2-); ENSDF (3/2+) (1-Oct-2008)
+nuc-65-80,radiation_parent_at_unknown_offset,46
+nuc-65-80,no_ground_state_radiation,B+=100
+nuc-65-81,radiation_parent_at_unknown_offset,132
+nuc-65-81,xray_lines_in_gamma_response,6
+nuc-65-82,isomer_rows_dropped,99
+nuc-65-82,xray_lines_in_gamma_response,6
+nuc-65-83,isomer_rows_dropped,217
+nuc-65-83,xray_lines_in_gamma_response,6
+nuc-65-84,isomer_rows_dropped,44
+nuc-65-84,xray_lines_in_gamma_response,6
+nuc-65-85,api_branch_operator_lost,EC+B+=100 A=0.05
+nuc-65-85,isomer_rows_dropped,160
+nuc-65-85,xray_lines_in_gamma_response,6
+nuc-65-86,isomer_rows_dropped,74
+nuc-65-86,xray_lines_in_gamma_response,12
+nuc-65-86,gamma_no_final_level,1
+nuc-65-87,api_branch_operator_lost,EC+B+=100 A=0.0000007
+nuc-65-87,isomer_rows_dropped,359
+nuc-65-87,xray_lines_in_gamma_response,6
+nuc-65-88,isomer_rows_dropped,29
+nuc-65-88,xray_lines_in_gamma_response,6
+nuc-65-88,gamma_no_final_level,1
+nuc-65-89,half_life_gt3sigma,28.6 sigma; NUBASE2020 9.994 h 0.039; ENSDF 21.5 h 4 (22-Aug-2022)
+nuc-65-89,jp_differs,NUBASE2020 3-; ENSDF 0 (22-Aug-2022)
+nuc-65-89,radiation_parent_at_unknown_offset,1037
+nuc-65-89,radiation_parent_halflife_mismatch,decay_rads 7.74e+04 s; NUBASE2020 3.598e+04 s
+nuc-65-90,xray_lines_in_gamma_response,6
+nuc-65-91,isomer_rows_dropped,25
+nuc-65-91,radiation_parent_at_unknown_offset,9
+nuc-65-91,xray_lines_in_gamma_response,6
+nuc-65-92,xray_lines_in_gamma_response,6
+nuc-65-93,isomer_rows_dropped,89
+nuc-65-93,xray_lines_in_gamma_response,12
+nuc-65-95,xray_lines_in_gamma_response,6
+nuc-65-96,half_life_1to3sigma,2.8 sigma; NUBASE2020 6.948 d 0.005; ENSDF 6.89 d 2 (1-Jun-2011)
+nuc-65-96,xray_lines_in_gamma_response,6
+nuc-65-97,xray_lines_in_gamma_response,6
+nuc-65-98,xray_lines_in_gamma_response,6
+nuc-65-99,xray_lines_in_gamma_response,6
+nuc-65-101,jp_differs,NUBASE2020 (1-); ENSDF (2-) (1-Mar-2008)
+nuc-65-101,xray_lines_in_gamma_response,6
+nuc-65-102,isomer_rows_dropped,4
+nuc-65-104,no_ground_state_radiation,B-=100;B-n ?
+nuc-65-105,xray_lines_in_gamma_response,6
+nuc-65-106,no_ground_state_radiation,B-=100;B-n ?
+nuc-65-107,no_ground_state_radiation,B-=100;B-n ?
+nuc-65-108,api_branch_operator_lost,B-=100 B-N
+nuc-65-108,no_ground_state_radiation,B- ?;B-n ?
+nuc-65-109,api_branch_operator_lost,B-=100 B-N
+nuc-65-109,no_ground_state_radiation,B- ?;B-n ?
+nuc-66-73,no_ground_state_radiation,B+=100;B+p~11
+nuc-66-74,isomer_rows_dropped,5
+nuc-66-74,no_ground_state_radiation,B+ ?;B+p ?
+nuc-66-76,xray_lines_in_gamma_response,6
+nuc-66-77,isomer_rows_dropped,9
+nuc-66-79,half_life_1to3sigma,1.6 sigma; NUBASE2020 9.5 s 1.0; ENSDF 6 s 2 (1-Oct-2008)
+nuc-66-79,isomer_rows_dropped,26
+nuc-66-79,radiation_parent_halflife_mismatch,decay_rads 6 s; NUBASE2020 9.5 s
+nuc-66-80,isomer_rows_dropped,51
+nuc-66-80,xray_lines_in_gamma_response,6
+nuc-66-81,isomer_rows_dropped,100
+nuc-66-82,xray_lines_in_gamma_response,6
+nuc-66-83,isomer_rows_dropped,90
+nuc-66-83,xray_lines_in_gamma_response,6
+nuc-66-84,xray_lines_in_gamma_response,6
+nuc-66-85,xray_lines_in_gamma_response,6
+nuc-66-86,xray_lines_in_gamma_response,6
+nuc-66-87,xray_lines_in_gamma_response,6
+nuc-66-89,isomer_rows_dropped,78
+nuc-66-89,xray_lines_in_gamma_response,6
+nuc-66-89,gamma_no_final_level,1
+nuc-66-91,isomer_rows_dropped,50
+nuc-66-91,xray_lines_in_gamma_response,6
+nuc-66-93,isomer_rows_dropped,133
+nuc-66-93,xray_lines_in_gamma_response,6
+nuc-66-98,gamma_no_final_level,2
+nuc-66-99,isomer_rows_dropped,121
+nuc-66-99,xray_lines_in_gamma_response,6
+nuc-66-100,xray_lines_in_gamma_response,6
+nuc-66-101,xray_lines_in_gamma_response,6
+nuc-66-102,xray_lines_in_gamma_response,6
+nuc-66-103,xray_lines_in_gamma_response,6
+nuc-66-104,isomer_rows_dropped,113
+nuc-66-104,no_ground_state_radiation,B-=100
+nuc-66-105,no_ground_state_radiation,B-=100
+nuc-66-106,no_ground_state_radiation,B-=100
+nuc-66-107,no_ground_state_radiation,B-=100;B-n ?
+nuc-66-108,no_ground_state_radiation,B- ?;B-n ?
+nuc-66-109,api_branch_operator_lost,B-=100 B-N
+nuc-66-109,no_ground_state_radiation,B- ?;B-n ?
+nuc-66-110,api_branch_operator_lost,B-=100 B-N
+nuc-66-110,no_ground_state_radiation,B- ?;B-n ?
+nuc-67-73,no_ground_state_radiation,p=?;B+ ?;B+p ?
+nuc-67-74,no_ground_state_radiation,p~100;B+ ?;B+p ?
+nuc-67-75,jp_differs,"NUBASE2020 (7-,8+); ENSDF (7- 8+) (1-Jun-2010)"
+nuc-67-76,no_ground_state_radiation,B+ ?;B+p ?
+nuc-67-77,isomer_rows_dropped,44
+nuc-67-77,no_ground_state_radiation,B+=100;B+p=?
+nuc-67-78,xray_lines_in_gamma_response,6
+nuc-67-79,radiation_parent_at_unknown_offset,13
+nuc-67-79,no_ground_state_radiation,B+=100;B+p=?
+nuc-67-80,xray_lines_in_gamma_response,6
+nuc-67-81,radiation_parent_at_unknown_offset,221
+nuc-67-81,xray_lines_in_gamma_response,6
+nuc-67-82,isomer_rows_dropped,63
+nuc-67-82,xray_lines_in_gamma_response,6
+nuc-67-83,half_life_1to3sigma,1.1 sigma; NUBASE2020 76.8 s 1.8; ENSDF 72 s 4 (1-Apr-2013)
+nuc-67-83,radiation_parent_at_unknown_offset,67
+nuc-67-83,xray_lines_in_gamma_response,6
+nuc-67-84,isomer_rows_dropped,62
+nuc-67-85,isomer_rows_dropped,317
+nuc-67-85,xray_lines_in_gamma_response,6
+nuc-67-86,isomer_rows_dropped,32
+nuc-67-86,xray_lines_in_gamma_response,6
+nuc-67-87,radiation_parent_at_unknown_offset,223
+nuc-67-87,xray_lines_in_gamma_response,6
+nuc-67-88,xray_lines_in_gamma_response,6
+nuc-67-89,isomer_rows_dropped,9
+nuc-67-89,radiation_parent_at_unknown_offset,57
+nuc-67-89,xray_lines_in_gamma_response,6
+nuc-67-90,xray_lines_in_gamma_response,6
+nuc-67-91,isomer_rows_dropped,65
+nuc-67-92,isomer_rows_dropped,37
+nuc-67-92,xray_lines_in_gamma_response,6
+nuc-67-93,isomer_rows_dropped,23
+nuc-67-93,radiation_parent_at_unknown_offset,39
+nuc-67-94,isomer_rows_dropped,24
+nuc-67-94,xray_lines_in_gamma_response,6
+nuc-67-95,isomer_rows_dropped,315
+nuc-67-95,xray_lines_in_gamma_response,6
+nuc-67-96,isomer_rows_dropped,24
+nuc-67-97,isomer_rows_dropped,39
+nuc-67-97,xray_lines_in_gamma_response,12
+nuc-67-99,isomer_rows_dropped,452
+nuc-67-99,xray_lines_in_gamma_response,6
+nuc-67-99,gamma_no_final_level,6
+nuc-67-100,half_life_1to3sigma,1.1 sigma; NUBASE2020 3.1 h 0.1; ENSDF 2.98 h 3 (22-Aug-2023)
+nuc-67-100,xray_lines_in_gamma_response,6
+nuc-67-101,isomer_rows_dropped,24
+nuc-67-101,xray_lines_in_gamma_response,6
+nuc-67-102,xray_lines_in_gamma_response,6
+nuc-67-103,isomer_rows_dropped,51
+nuc-67-103,xray_lines_in_gamma_response,6
+nuc-67-105,xray_lines_in_gamma_response,6
+nuc-67-106,no_ground_state_radiation,B-=100
+nuc-67-107,no_ground_state_radiation,B-=100
+nuc-67-108,no_ground_state_radiation,B-=100;B-n ?
+nuc-67-109,no_ground_state_radiation,B- ?;B-n ?
+nuc-67-110,no_ground_state_radiation,B-=100;n ?
+nuc-67-111,api_branch_operator_lost,B-=100 B-N
+nuc-67-111,no_ground_state_radiation,B- ?;B-n ?
+nuc-68-75,no_ground_state_radiation,B+ ?;B+p ?
+nuc-68-76,api_branch_operator_lost,EC+B+=100
+nuc-68-76,no_ground_state_radiation,B+ ?
+nuc-68-77,no_ground_state_radiation,B+=100;B+p=?
+nuc-68-78,no_ground_state_radiation,B+=100;B+p=?
+nuc-68-81,isomer_rows_dropped,339
+nuc-68-81,xray_lines_in_gamma_response,6
+nuc-68-82,xray_lines_in_gamma_response,6
+nuc-68-83,isomer_rows_dropped,208
+nuc-68-83,xray_lines_in_gamma_response,6
+nuc-68-84,xray_lines_in_gamma_response,6
+nuc-68-85,xray_lines_in_gamma_response,6
+nuc-68-86,xray_lines_in_gamma_response,6
+nuc-68-88,xray_lines_in_gamma_response,6
+nuc-68-89,xray_lines_in_gamma_response,6
+nuc-68-90,xray_lines_in_gamma_response,6
+nuc-68-90,gamma_no_final_level,3
+nuc-68-91,xray_lines_in_gamma_response,6
+nuc-68-91,gamma_no_final_level,1
+nuc-68-92,xray_lines_in_gamma_response,6
+nuc-68-93,isomer_rows_dropped,146
+nuc-68-93,xray_lines_in_gamma_response,6
+nuc-68-95,xray_lines_in_gamma_response,6
+nuc-68-97,xray_lines_in_gamma_response,6
+nuc-68-101,xray_lines_in_gamma_response,6
+nuc-68-102,gamma_no_final_level,2
+nuc-68-103,xray_lines_in_gamma_response,6
+nuc-68-104,xray_lines_in_gamma_response,6
+nuc-68-105,xray_lines_in_gamma_response,6
+nuc-68-106,xray_lines_in_gamma_response,6
+nuc-68-108,no_ground_state_radiation,B- ?
+nuc-68-109,api_branch_operator_lost,B-=100
+nuc-68-109,no_ground_state_radiation,B- ?
+nuc-68-110,no_ground_state_radiation,B- ?
+nuc-68-111,api_branch_operator_lost,B-=100
+nuc-68-111,no_ground_state_radiation,B- ?;B-n ?
+nuc-68-112,api_branch_operator_lost,B-=100 B-N
+nuc-68-112,no_ground_state_radiation,B- ?;B-n ?
+nuc-69-75,no_ground_state_radiation,p=?;B+ ?
+nuc-69-77,half_life_gt3sigma,4.3 sigma; NUBASE2020 155 ms 20; ENSDF 68 ms 3 (14-Jul-2016)
+nuc-69-77,jp_differs,NUBASE2020 (1+); ENSDF (5-) (14-Jul-2016)
+nuc-69-77,no_ground_state_radiation,p~100;B+ ?;B+p ?
+nuc-69-79,radiation_parent_at_unknown_offset,8
+nuc-69-79,no_ground_state_radiation,B+=100;B+p ?
+nuc-69-81,jp_differs,NUBASE2020 (1+); ENSDF (6-) (1-Apr-2013)
+nuc-69-81,xray_lines_in_gamma_response,6
+nuc-69-82,isomer_rows_dropped,73
+nuc-69-82,radiation_parent_at_unknown_offset,36
+nuc-69-82,xray_lines_in_gamma_response,6
+nuc-69-83,radiation_parent_at_unknown_offset,191
+nuc-69-83,xray_lines_in_gamma_response,6
+nuc-69-84,isomer_rows_dropped,6
+nuc-69-84,xray_lines_in_gamma_response,6
+nuc-69-85,isomer_rows_dropped,3
+nuc-69-85,radiation_parent_at_unknown_offset,8
+nuc-69-86,isomer_rows_dropped,12
+nuc-69-86,xray_lines_in_gamma_response,6
+nuc-69-87,xray_lines_in_gamma_response,6
+nuc-69-88,xray_lines_in_gamma_response,6
+nuc-69-89,xray_lines_in_gamma_response,6
+nuc-69-90,xray_lines_in_gamma_response,6
+nuc-69-91,isomer_rows_dropped,33
+nuc-69-92,xray_lines_in_gamma_response,6
+nuc-69-92,gamma_no_final_level,1
+nuc-69-93,radiation_parent_at_unknown_offset,48
+nuc-69-93,xray_lines_in_gamma_response,6
+nuc-69-94,xray_lines_in_gamma_response,6
+nuc-69-95,radiation_parent_at_unknown_offset,216
+nuc-69-95,xray_lines_in_gamma_response,6
+nuc-69-96,xray_lines_in_gamma_response,6
+nuc-69-97,xray_lines_in_gamma_response,6
+nuc-69-98,xray_lines_in_gamma_response,6
+nuc-69-99,xray_lines_in_gamma_response,12
+nuc-69-101,xray_lines_in_gamma_response,12
+nuc-69-101,gamma_no_final_level,12
+nuc-69-102,xray_lines_in_gamma_response,6
+nuc-69-103,xray_lines_in_gamma_response,6
+nuc-69-104,xray_lines_in_gamma_response,6
+nuc-69-105,xray_lines_in_gamma_response,6
+nuc-69-106,xray_lines_in_gamma_response,6
+nuc-69-106,radiation_parent_halflife_mismatch,decay_rads 15.2 s; NUBASE2020 912 s
+nuc-69-107,xray_lines_in_gamma_response,6
+nuc-69-109,no_ground_state_radiation,B- ?;B-n ?
+nuc-69-110,no_ground_state_radiation,B- ?;B-n ?
+nuc-69-111,api_branch_operator_lost,B-=100
+nuc-69-111,no_ground_state_radiation,B- ?;B-n ?
+nuc-69-112,no_ground_state_radiation,B- ?;B-n ?
+nuc-70-80,no_ground_state_radiation,B+ ?
+nuc-70-81,radiation_parent_at_unknown_offset,32
+nuc-70-82,isomer_rows_dropped,53
+nuc-70-82,xray_lines_in_gamma_response,6
+nuc-70-83,api_branch_operator_lost,EC+B+=90 A=10
+nuc-70-83,radiation_parent_at_unknown_offset,155
+nuc-70-84,xray_lines_in_gamma_response,6
+nuc-70-86,xray_lines_in_gamma_response,6
+nuc-70-88,xray_lines_in_gamma_response,6
+nuc-70-90,xray_lines_in_gamma_response,6
+nuc-70-92,xray_lines_in_gamma_response,6
+nuc-70-93,xray_lines_in_gamma_response,6
+nuc-70-94,xray_lines_in_gamma_response,6
+nuc-70-95,xray_lines_in_gamma_response,6
+nuc-70-96,xray_lines_in_gamma_response,6
+nuc-70-97,xray_lines_in_gamma_response,6
+nuc-70-99,isomer_rows_dropped,8
+nuc-70-99,xray_lines_in_gamma_response,6
+nuc-70-103,gamma_no_final_level,2
+nuc-70-104,gamma_no_final_level,1
+nuc-70-105,half_life_gt3sigma,7.4 sigma; NUBASE2020 4.185 d 0.001; ENSDF 4.1615 d 30 (29-Oct-2024)
+nuc-70-105,xray_lines_in_gamma_response,6
+nuc-70-105,gamma_no_final_level,1
+nuc-70-106,isomer_rows_dropped,51
+nuc-70-107,isomer_rows_dropped,29
+nuc-70-107,xray_lines_in_gamma_response,6
+nuc-70-109,xray_lines_in_gamma_response,6
+nuc-70-110,xray_lines_in_gamma_response,6
+nuc-70-111,no_ground_state_radiation,B- ?
+nuc-70-112,no_ground_state_radiation,B- ?
+nuc-70-113,api_branch_operator_lost,B-=100
+nuc-70-113,no_ground_state_radiation,B- ?
+nuc-70-114,no_ground_state_radiation,B- ?
+nuc-70-115,no_ground_state_radiation,B- ?
+nuc-71-79,jp_differs,NUBASE2020 (5-); ENSDF (2+) (1-Apr-2013)
+nuc-71-79,api_branch_operator_lost,P=70.9(1.9) EC+B+=29.1(1.9)
+nuc-71-79,no_ground_state_radiation,p~100;B+ ?
+nuc-71-80,half_life_1to3sigma,1.0 sigma; NUBASE2020 78.4 ms 0.9; ENSDF 80.6 ms 20 (20-Nov-2008)
+nuc-71-80,no_ground_state_radiation,p=?;B+=?
+nuc-71-81,jp_differs,"NUBASE2020 (4-,5-,6-); ENSDF (4- 5- 6-) (3-JAN-2020)"
+nuc-71-81,xray_lines_in_gamma_response,6
+nuc-71-82,isomer_rows_dropped,94
+nuc-71-83,api_branch_operator_lost,EC+B+=100 A=0
+nuc-71-83,isomer_rows_dropped,43
+nuc-71-83,radiation_parent_at_unknown_offset,49
+nuc-71-83,no_ground_state_radiation,B+ ?; A ?
+nuc-71-83,gamma_no_final_level,3
+nuc-71-84,isomer_rows_dropped,2
+nuc-71-85,api_branch_operator_lost,A=95 EC+B+=5
+nuc-71-85,radiation_parent_at_unknown_offset,1
+nuc-71-86,jp_differs,NUBASE2020 (1/2+); ENSDF (1/2+ 3/2+) (4-Dec-2015)
+nuc-71-86,isomer_rows_dropped,26
+nuc-71-86,no_ground_state_radiation,B+ ?;A=?
+nuc-71-89,api_branch_operator_lost,EC+B+=100 A=0.0001
+nuc-71-90,radiation_parent_at_unknown_offset,25
+nuc-71-90,gamma_no_final_level,1
+nuc-71-94,xray_lines_in_gamma_response,6
+nuc-71-95,isomer_rows_dropped,169
+nuc-71-95,xray_lines_in_gamma_response,6
+nuc-71-96,xray_lines_in_gamma_response,6
+nuc-71-97,isomer_rows_dropped,562
+nuc-71-98,isomer_rows_dropped,8
+nuc-71-98,xray_lines_in_gamma_response,6
+nuc-71-99,isomer_rows_dropped,15
+nuc-71-99,xray_lines_in_gamma_response,6
+nuc-71-100,isomer_rows_dropped,24
+nuc-71-100,xray_lines_in_gamma_response,6
+nuc-71-101,isomer_rows_dropped,37
+nuc-71-101,xray_lines_in_gamma_response,6
+nuc-71-102,xray_lines_in_gamma_response,6
+nuc-71-103,isomer_rows_dropped,117
+nuc-71-103,xray_lines_in_gamma_response,6
+nuc-71-105,isomer_rows_dropped,103
+nuc-71-105,xray_lines_in_gamma_response,6
+nuc-71-106,isomer_rows_dropped,365
+nuc-71-106,xray_lines_in_gamma_response,6
+nuc-71-107,isomer_rows_dropped,69
+nuc-71-107,xray_lines_in_gamma_response,6
+nuc-71-108,xray_lines_in_gamma_response,6
+nuc-71-109,xray_lines_in_gamma_response,6
+nuc-71-110,xray_lines_in_gamma_response,6
+nuc-71-111,xray_lines_in_gamma_response,6
+nuc-71-112,xray_lines_in_gamma_response,6
+nuc-71-113,xray_lines_in_gamma_response,6
+nuc-71-114,no_ground_state_radiation,B- ?
+nuc-71-115,api_branch_operator_lost,B-=100
+nuc-71-115,no_ground_state_radiation,B- ?; B-n ?
+nuc-71-116,api_branch_operator_lost,B-=100 B-N
+nuc-71-116,no_ground_state_radiation,B- ?
+nuc-71-117,api_branch_operator_lost,B-=100
+nuc-71-117,no_ground_state_radiation,B- ?;B-n ?
+nuc-72-81,no_ground_state_radiation,B+ ?
+nuc-72-82,isomer_rows_dropped,6
+nuc-72-82,no_ground_state_radiation,B+~100;A~0
+nuc-72-83,no_ground_state_radiation,B+~100;A ?
+nuc-72-84,isomer_rows_dropped,1
+nuc-72-91,api_branch_operator_lost,EC+B+=100 A=0.0001
+nuc-72-94,xray_lines_in_gamma_response,6
+nuc-72-94,gamma_no_final_level,5
+nuc-72-96,xray_lines_in_gamma_response,6
+nuc-72-97,xray_lines_in_gamma_response,6
+nuc-72-98,xray_lines_in_gamma_response,6
+nuc-72-99,isomer_rows_dropped,9
+nuc-72-100,isomer_rows_dropped,29
+nuc-72-100,xray_lines_in_gamma_response,6
+nuc-72-101,xray_lines_in_gamma_response,6
+nuc-72-103,xray_lines_in_gamma_response,6
+nuc-72-105,isomer_rows_dropped,328
+nuc-72-109,xray_lines_in_gamma_response,6
+nuc-72-109,gamma_no_final_level,2
+nuc-72-110,isomer_rows_dropped,210
+nuc-72-110,xray_lines_in_gamma_response,6
+nuc-72-111,xray_lines_in_gamma_response,6
+nuc-72-112,isomer_rows_dropped,59
+nuc-72-112,xray_lines_in_gamma_response,6
+nuc-72-114,no_ground_state_radiation,B-=100
+nuc-72-115,api_branch_operator_lost,B-=100
+nuc-72-115,no_ground_state_radiation,B- ?
+nuc-72-116,api_branch_operator_lost,B-=100
+nuc-72-116,no_ground_state_radiation,B- ?
+nuc-72-117,no_ground_state_radiation,B-=100
+nuc-72-118,api_branch_operator_lost,B-=100
+nuc-72-118,no_ground_state_radiation,B- ?
+nuc-73-82,no_ground_state_radiation,p=100
+nuc-73-83,isomer_rows_dropped,2
+nuc-73-83,no_ground_state_radiation,p=71 3;B+=29 3
+nuc-73-84,isomer_rows_dropped,2
+nuc-73-85,api_branch_operator_lost,A=91 EC+B+=9
+nuc-73-85,isomer_rows_dropped,93
+nuc-73-86,half_life_1to3sigma,1.0 sigma; NUBASE2020 1.04 s 0.09; ENSDF 0.83 s 18 (31-Dec-2010)
+nuc-73-86,isomer_rows_dropped,1
+nuc-73-87,radiation_parent_at_unknown_offset,1
+nuc-73-88,radiation_parent_at_unknown_offset,1
+nuc-73-88,no_ground_state_radiation,B+ ?;A ?
+nuc-73-90,api_branch_operator_lost,EC+B+=99.8 A=0.2
+nuc-73-91,xray_lines_in_gamma_response,6
+nuc-73-92,jp_differs,"NUBASE2020 (1/2+,3/2+); ENSDF (9/2-) (31-Oct-2022)"
+nuc-73-93,xray_lines_in_gamma_response,6
+nuc-73-95,jp_differs,NUBASE2020 (3+); ENSDF (2- 3+) (15-Jun-2010)
+nuc-73-95,xray_lines_in_gamma_response,6
+nuc-73-95,gamma_no_final_level,1
+nuc-73-97,xray_lines_in_gamma_response,6
+nuc-73-99,xray_lines_in_gamma_response,6
+nuc-73-100,xray_lines_in_gamma_response,6
+nuc-73-101,xray_lines_in_gamma_response,6
+nuc-73-101,gamma_no_final_level,3
+nuc-73-102,xray_lines_in_gamma_response,6
+nuc-73-102,gamma_no_final_level,3
+nuc-73-103,xray_lines_in_gamma_response,6
+nuc-73-104,xray_lines_in_gamma_response,6
+nuc-73-105,radiation_parent_at_unknown_offset,230
+nuc-73-105,no_ground_state_radiation,B+=100
+nuc-73-106,xray_lines_in_gamma_response,6
+nuc-73-107,xray_lines_in_gamma_response,12
+nuc-73-107,gamma_no_final_level,2
+nuc-73-109,isomer_rows_dropped,62
+nuc-73-109,xray_lines_in_gamma_response,6
+nuc-73-110,xray_lines_in_gamma_response,6
+nuc-73-111,xray_lines_in_gamma_response,6
+nuc-73-112,xray_lines_in_gamma_response,6
+nuc-73-113,isomer_rows_dropped,2
+nuc-73-113,xray_lines_in_gamma_response,6
+nuc-73-114,isomer_rows_dropped,16
+nuc-73-114,xray_lines_in_gamma_response,6
+nuc-73-114,radiation_parent_halflife_mismatch,decay_rads 283 s; NUBASE2020 138 s
+nuc-73-116,radiation_parent_at_unknown_offset,11
+nuc-73-116,no_ground_state_radiation,B-=100
+nuc-73-117,xray_lines_in_gamma_response,6
+nuc-73-118,api_branch_operator_lost,B-=100
+nuc-73-118,no_ground_state_radiation,B- ?
+nuc-73-119,jp_differs,NUBASE2020 (2); ENSDF (1 2) (15-Jun-2012)
+nuc-73-120,api_branch_operator_lost,B-=100 B-N
+nuc-73-120,no_ground_state_radiation,B- ?;B-n ?
+nuc-73-121,api_branch_operator_lost,B-=100 B-N
+nuc-73-121,no_ground_state_radiation,B- ?;B-n ?
+nuc-74-83,no_ground_state_radiation,B+=100;A=0
+nuc-74-84,isomer_rows_dropped,1
+nuc-74-85,api_branch_operator_lost,A=99.9 EC+B+=0.1
+nuc-74-86,api_branch_operator_lost,A=87(8) EC+B+=13(8)
+nuc-74-88,api_branch_operator_lost,EC+B+=54.8(1.6) A=45.2(1.6)
+nuc-74-89,api_branch_operator_lost,EC+B+=86(2) A=14(2)
+nuc-74-91,api_branch_operator_lost,EC+B+=99.8 A=0.2
+nuc-74-92,xray_lines_in_gamma_response,6
+nuc-74-94,xray_lines_in_gamma_response,6
+nuc-74-99,xray_lines_in_gamma_response,6
+nuc-74-101,xray_lines_in_gamma_response,6
+nuc-74-103,xray_lines_in_gamma_response,6
+nuc-74-104,xray_lines_in_gamma_response,6
+nuc-74-105,isomer_rows_dropped,85
+nuc-74-105,xray_lines_in_gamma_response,6
+nuc-74-106,isomer_rows_dropped,47
+nuc-74-106,no_ground_state_radiation,IS=0.12 1;A~100;2B+ ?
+nuc-74-107,half_life_1to3sigma,1.2 sigma; NUBASE2020 120.956 d 0.019; ENSDF 121.2 d 2 (31-Aug-2005)
+nuc-74-107,xray_lines_in_gamma_response,6
+nuc-74-109,stability_differs,NUBASE2020 stbl >670Ey; ENSDF GE 6.7E+20 Y
+nuc-74-109,isomer_rows_dropped,51
+nuc-74-111,isomer_rows_dropped,96
+nuc-74-111,xray_lines_in_gamma_response,6
+nuc-74-112,gamma_no_final_level,1
+nuc-74-113,xray_lines_in_gamma_response,6
+nuc-74-114,xray_lines_in_gamma_response,6
+nuc-74-116,isomer_rows_dropped,112
+nuc-74-116,xray_lines_in_gamma_response,6
+nuc-74-117,api_branch_operator_lost,B-=100
+nuc-74-117,no_ground_state_radiation,B- ?
+nuc-74-118,api_branch_operator_lost,B-=100
+nuc-74-118,no_ground_state_radiation,B- ?
+nuc-74-119,api_branch_operator_lost,B-=100
+nuc-74-119,no_ground_state_radiation,B- ?
+nuc-74-120,api_branch_operator_lost,B-=100
+nuc-74-120,no_ground_state_radiation,B- ?
+nuc-74-121,no_ground_state_radiation,B- ?
+nuc-74-122,no_ground_state_radiation,B- ?
+nuc-74-123,no_ground_state_radiation,B- ?
+nuc-75-84,radiation_parent_at_unknown_offset,1
+nuc-75-84,no_ground_state_radiation,p ?;A ?
+nuc-75-85,isomer_rows_dropped,3
+nuc-75-86,api_branch_operator_lost,P=100 A=1.4
+nuc-75-86,isomer_rows_dropped,1
+nuc-75-86,no_ground_state_radiation,p~100;A ?
+nuc-75-87,api_branch_operator_lost,A=94(6) EC+B+=6(6)
+nuc-75-87,isomer_rows_dropped,3
+nuc-75-88,api_branch_operator_lost,EC+B+=68(3) A=32(3)
+nuc-75-88,isomer_rows_dropped,1
+nuc-75-89,api_branch_operator_lost,A=58 EC+B+=42
+nuc-75-89,radiation_parent_at_unknown_offset,2
+nuc-75-89,no_ground_state_radiation,A=?;B+ ?
+nuc-75-90,isomer_rows_dropped,1
+nuc-75-90,no_ground_state_radiation,B+=86 8;A=14 8
+nuc-75-92,jp_differs,NUBASE2020 9/2-; ENSDF (1/2+) (22-Aug-2023)
+nuc-75-92,radiation_parent_at_unknown_offset,4
+nuc-75-92,no_ground_state_radiation,A~100;B+=?
+nuc-75-93,xray_lines_in_gamma_response,6
+nuc-75-94,isomer_rows_dropped,1
+nuc-75-95,xray_lines_in_gamma_response,6
+nuc-75-96,xray_lines_in_gamma_response,6
+nuc-75-97,half_life_gt3sigma,6.9 sigma; NUBASE2020 55 s 5; ENSDF 15 s 3 (31-DEC-2015)
+nuc-75-97,jp_differs,NUBASE2020 (2+); ENSDF (5+) (31-DEC-2015)
+nuc-75-97,radiation_parent_at_unknown_offset,8
+nuc-75-97,no_ground_state_radiation,B+=100
+nuc-75-99,xray_lines_in_gamma_response,6
+nuc-75-101,xray_lines_in_gamma_response,6
+nuc-75-102,xray_lines_in_gamma_response,6
+nuc-75-103,xray_lines_in_gamma_response,6
+nuc-75-104,xray_lines_in_gamma_response,6
+nuc-75-105,xray_lines_in_gamma_response,6
+nuc-75-106,xray_lines_in_gamma_response,6
+nuc-75-107,radiation_parent_at_unknown_offset,370
+nuc-75-107,xray_lines_in_gamma_response,6
+nuc-75-107,gamma_no_final_level,1
+nuc-75-108,isomer_rows_dropped,113
+nuc-75-108,xray_lines_in_gamma_response,6
+nuc-75-109,isomer_rows_dropped,285
+nuc-75-109,xray_lines_in_gamma_response,6
+nuc-75-111,isomer_rows_dropped,38
+nuc-75-111,xray_lines_in_gamma_response,12
+nuc-75-112,half_life_1to3sigma,2.4 sigma; NUBASE2020 41.6 Gy 0.02; ENSDF 4.33E+10 Y 7 (1-Nov-2008)
+nuc-75-113,isomer_rows_dropped,55
+nuc-75-113,xray_lines_in_gamma_response,6
+nuc-75-114,xray_lines_in_gamma_response,6
+nuc-75-115,isomer_rows_dropped,373
+nuc-75-115,xray_lines_in_gamma_response,6
+nuc-75-116,jp_differs,NUBASE2020 (3/2+); ENSDF (3/2+ 1/2+) (1-Dec-2023)
+nuc-75-116,xray_lines_in_gamma_response,6
+nuc-75-117,isomer_rows_dropped,1
+nuc-75-117,radiation_parent_at_unknown_offset,1
+nuc-75-118,no_ground_state_radiation,B- ?
+nuc-75-119,no_ground_state_radiation,B-=100
+nuc-75-120,no_ground_state_radiation,B-=100
+nuc-75-121,api_branch_operator_lost,B-=100
+nuc-75-121,no_ground_state_radiation,B- ?
+nuc-75-122,no_ground_state_radiation,B- ?
+nuc-75-123,no_ground_state_radiation,B- ?;B-n ?
+nuc-75-124,no_ground_state_radiation,B- ?
+nuc-76-88,api_branch_operator_lost,A=96 EC+B+=4
+nuc-76-91,api_branch_operator_lost,A=51(5) EC+B+=49(5)
+nuc-76-91,isomer_rows_dropped,29
+nuc-76-93,jp_differs,NUBASE2020 (5/2-); ENSDF (7/2-) (1-Oct-2025)
+nuc-76-95,api_branch_operator_lost,EC+B+=98.2(0.21) A=1.8(0.21)
+nuc-76-95,isomer_rows_dropped,1
+nuc-76-95,xray_lines_in_gamma_response,12
+nuc-76-104,xray_lines_in_gamma_response,6
+nuc-76-105,isomer_rows_dropped,41
+nuc-76-105,xray_lines_in_gamma_response,6
+nuc-76-106,xray_lines_in_gamma_response,6
+nuc-76-107,isomer_rows_dropped,233
+nuc-76-107,radiation_parent_at_unknown_offset,144
+nuc-76-107,xray_lines_in_gamma_response,6
+nuc-76-108,isomer_rows_dropped,49
+nuc-76-108,no_ground_state_radiation,IS=0.02 2;A ?;2B+ ?
+nuc-76-109,half_life_1to3sigma,1.3 sigma; NUBASE2020 92.95 d 0.09; ENSDF 93.6 d 5 (1-Nov-2005)
+nuc-76-109,xray_lines_in_gamma_response,6
+nuc-76-112,gamma_no_final_level,5
+nuc-76-113,isomer_rows_dropped,8
+nuc-76-114,isomer_rows_dropped,46
+nuc-76-114,gamma_no_final_level,109
+nuc-76-115,isomer_rows_dropped,8
+nuc-76-115,xray_lines_in_gamma_response,6
+nuc-76-116,isomer_rows_dropped,234
+nuc-76-117,xray_lines_in_gamma_response,6
+nuc-76-118,xray_lines_in_gamma_response,6
+nuc-76-119,no_ground_state_radiation,B-=100
+nuc-76-121,half_life_1to3sigma,2.0 sigma; NUBASE2020 93 s 7; ENSDF 2.8 m 6 (14-MAY-2009)
+nuc-76-121,no_ground_state_radiation,B-=100
+nuc-76-122,no_ground_state_radiation,B-=100
+nuc-76-123,no_ground_state_radiation,B-=100
+nuc-76-124,no_ground_state_radiation,B-=100
+nuc-76-125,api_branch_operator_lost,B-=100
+nuc-76-125,no_ground_state_radiation,B- ?
+nuc-76-126,api_branch_operator_lost,B-=100
+nuc-76-126,no_ground_state_radiation,B- ?
+nuc-76-127,api_branch_operator_lost,B-=100 B-N
+nuc-76-127,no_ground_state_radiation,B- ?;B-n ?
+nuc-77-87,radiation_parent_at_unknown_offset,4
+nuc-77-88,radiation_parent_at_unknown_offset,1
+nuc-77-89,isomer_rows_dropped,1
+nuc-77-90,api_branch_operator_lost,A=43.5(2) P=39(1.5) EC+B+=17.5(2.5)
+nuc-77-90,isomer_rows_dropped,1
+nuc-77-91,radiation_parent_at_unknown_offset,3
+nuc-77-92,half_life_gt3sigma,7.2 sigma; NUBASE2020 353 ms 4; ENSDF 0.570 s 30 (1-Oct-2025)
+nuc-77-92,isomer_rows_dropped,1
+nuc-77-92,radiation_parent_halflife_mismatch,decay_rads 0.57 s; NUBASE2020 0.353 s
+nuc-77-93,api_branch_operator_lost,EC+B+=94.8(1.7) A=5.2(1.7)
+nuc-77-93,radiation_parent_at_unknown_offset,13
+nuc-77-94,api_branch_operator_lost,EC+B+=85(2) A=15(2)
+nuc-77-95,jp_differs,"NUBASE2020 (3-,4-); ENSDF (3- 4-) (31-DEC-2015)"
+nuc-77-95,radiation_parent_at_unknown_offset,57
+nuc-77-95,no_ground_state_radiation,B+~98;A~2
+nuc-77-96,jp_differs,"NUBASE2020 (1/2+,3/2+); ENSDF (3/2+ 5/2+) (15-AUG-2015)"
+nuc-77-96,isomer_rows_dropped,32
+nuc-77-97,jp_differs,"NUBASE2020 (2+,3-); ENSDF (3+) (1-Nov-1998)"
+nuc-77-97,isomer_rows_dropped,53
+nuc-77-97,xray_lines_in_gamma_response,6
+nuc-77-102,xray_lines_in_gamma_response,6
+nuc-77-103,xray_lines_in_gamma_response,6
+nuc-77-105,xray_lines_in_gamma_response,6
+nuc-77-106,xray_lines_in_gamma_response,6
+nuc-77-107,xray_lines_in_gamma_response,6
+nuc-77-108,xray_lines_in_gamma_response,6
+nuc-77-109,radiation_parent_at_unknown_offset,160
+nuc-77-109,xray_lines_in_gamma_response,6
+nuc-77-110,xray_lines_in_gamma_response,6
+nuc-77-111,xray_lines_in_gamma_response,6
+nuc-77-112,isomer_rows_dropped,284
+nuc-77-112,xray_lines_in_gamma_response,6
+nuc-77-113,isomer_rows_dropped,109
+nuc-77-113,xray_lines_in_gamma_response,6
+nuc-77-115,isomer_rows_dropped,78
+nuc-77-115,xray_lines_in_gamma_response,12
+nuc-77-115,gamma_no_final_level,2
+nuc-77-117,half_life_1to3sigma,2.2 sigma; NUBASE2020 19.35 h 0.07; ENSDF 19.18 h 3 (3-Sep-2021)
+nuc-77-117,isomer_rows_dropped,70
+nuc-77-117,radiation_parent_at_unknown_offset,76
+nuc-77-117,xray_lines_in_gamma_response,6
+nuc-77-118,isomer_rows_dropped,470
+nuc-77-118,xray_lines_in_gamma_response,6
+nuc-77-119,jp_differs,"NUBASE2020 (1,2-); ENSDF (0-) (1-Jan-2006)"
+nuc-77-119,isomer_rows_dropped,103
+nuc-77-119,xray_lines_in_gamma_response,6
+nuc-77-122,no_ground_state_radiation,B-=100
+nuc-77-123,jp_differs,"NUBASE2020 (2-,3-); ENSDF (2- 3-) (1-Aug-2023)"
+nuc-77-125,jp_differs,NUBASE2020 (2-); ENSDF (1- 2-) (1-Sep-2023)
+nuc-77-126,api_branch_operator_lost,B-=100
+nuc-77-126,no_ground_state_radiation,B- ?
+nuc-77-127,no_ground_state_radiation,B- ?;B-n ?
+nuc-77-128,api_branch_operator_lost,B-=100 B-N
+nuc-77-128,no_ground_state_radiation,B- ?;B-n ?
+nuc-78-87,no_ground_state_radiation,A=100
+nuc-78-92,api_branch_operator_lost,A=98(2) EC+B+=2
+nuc-78-93,api_branch_operator_lost,A=90(7) EC+B+=10(7)
+nuc-78-93,isomer_rows_dropped,31
+nuc-78-94,api_branch_operator_lost,A=94(6) EC+B+=6(6)
+nuc-78-95,api_branch_operator_lost,A=86(4) EC+B+=16(6)
+nuc-78-96,half_life_1to3sigma,1.4 sigma; NUBASE2020 862 ms 8; ENSDF 0.889 s 17 (1-Nov-1998)
+nuc-78-96,api_branch_operator_lost,A=76(8) EC+B+=24(8)
+nuc-78-97,api_branch_operator_lost,A=64(5) EC+B+=36(5)
+nuc-78-98,api_branch_operator_lost,EC+B+=60(2) A=40(2)
+nuc-78-99,xray_lines_in_gamma_response,6
+nuc-78-101,xray_lines_in_gamma_response,6
+nuc-78-104,xray_lines_in_gamma_response,6
+nuc-78-105,isomer_rows_dropped,64
+nuc-78-106,isomer_rows_dropped,155
+nuc-78-106,xray_lines_in_gamma_response,6
+nuc-78-107,isomer_rows_dropped,1
+nuc-78-109,xray_lines_in_gamma_response,6
+nuc-78-110,xray_lines_in_gamma_response,6
+nuc-78-111,xray_lines_in_gamma_response,6
+nuc-78-113,isomer_rows_dropped,29
+nuc-78-113,xray_lines_in_gamma_response,6
+nuc-78-115,isomer_rows_dropped,30
+nuc-78-115,xray_lines_in_gamma_response,1
+nuc-78-117,isomer_rows_dropped,77
+nuc-78-119,isomer_rows_dropped,82
+nuc-78-119,xray_lines_in_gamma_response,6
+nuc-78-121,isomer_rows_dropped,29
+nuc-78-121,xray_lines_in_gamma_response,6
+nuc-78-124,no_ground_state_radiation,B-=100
+nuc-78-125,xray_lines_in_gamma_response,6
+nuc-78-127,api_branch_operator_lost,B-=100 B-N
+nuc-78-127,no_ground_state_radiation,B- ?
+nuc-78-128,api_branch_operator_lost,B-=100 B-N
+nuc-78-128,no_ground_state_radiation,B- ?;B-n ?
+nuc-78-129,api_branch_operator_lost,B-=100 B-N
+nuc-78-129,no_ground_state_radiation,B- ?;B-n ?
+nuc-78-130,api_branch_operator_lost,B-=100 B-N
+nuc-78-130,no_ground_state_radiation,B- ?;B-n ?
+nuc-79-91,isomer_rows_dropped,1
+nuc-79-92,isomer_rows_dropped,1
+nuc-79-92,no_ground_state_radiation,p~100;A ?
+nuc-79-92,gamma_no_final_level,1
+nuc-79-93,radiation_parent_at_unknown_offset,3
+nuc-79-94,isomer_rows_dropped,1
+nuc-79-96,api_branch_operator_lost,A=90(7) EC+B+=10(7)
+nuc-79-96,radiation_parent_at_unknown_offset,1
+nuc-79-97,radiation_parent_at_unknown_offset,14
+nuc-79-97,no_ground_state_radiation,A=75 8;B+ ?
+nuc-79-98,isomer_rows_dropped,1
+nuc-79-99,half_life_1to3sigma,1.1 sigma; NUBASE2020 3.4 s 0.5; ENSDF 2.6 s 5 (31-May-2008)
+nuc-79-100,jp_differs,NUBASE2020 1/2+; ENSDF (1/2+ 3/2+) (15-Nov-2008)
+nuc-79-102,jp_differs,NUBASE2020 (5/2-); ENSDF (3/2-) (31-Aug-2005)
+nuc-79-103,xray_lines_in_gamma_response,6
+nuc-79-104,xray_lines_in_gamma_response,6
+nuc-79-105,isomer_rows_dropped,25
+nuc-79-107,xray_lines_in_gamma_response,6
+nuc-79-108,api_branch_operator_lost,EC+B+=100 A=0.003
+nuc-79-108,isomer_rows_dropped,25
+nuc-79-108,xray_lines_in_gamma_response,6
+nuc-79-110,api_branch_operator_lost,EC+B+=100 A=0.00003
+nuc-79-110,isomer_rows_dropped,34
+nuc-79-111,api_branch_operator_lost,EC+B+=100 A=0.000001
+nuc-79-111,radiation_parent_at_unknown_offset,4
+nuc-79-111,xray_lines_in_gamma_response,6
+nuc-79-112,isomer_rows_dropped,34
+nuc-79-112,xray_lines_in_gamma_response,6
+nuc-79-113,isomer_rows_dropped,23
+nuc-79-113,xray_lines_in_gamma_response,6
+nuc-79-114,isomer_rows_dropped,76
+nuc-79-114,xray_lines_in_gamma_response,6
+nuc-79-115,isomer_rows_dropped,72
+nuc-79-115,xray_lines_in_gamma_response,6
+nuc-79-116,isomer_rows_dropped,50
+nuc-79-116,xray_lines_in_gamma_response,6
+nuc-79-116,gamma_no_final_level,1
+nuc-79-117,isomer_rows_dropped,116
+nuc-79-117,xray_lines_in_gamma_response,12
+nuc-79-119,half_life_1to3sigma,2.2 sigma; NUBASE2020 2.69464 d 0.00014; ENSDF 2.6941 d 2 (1-Dec-2015)
+nuc-79-119,isomer_rows_dropped,60
+nuc-79-119,xray_lines_in_gamma_response,6
+nuc-79-120,isomer_rows_dropped,30
+nuc-79-120,xray_lines_in_gamma_response,6
+nuc-79-121,isomer_rows_dropped,77
+nuc-79-121,xray_lines_in_gamma_response,6
+nuc-79-122,xray_lines_in_gamma_response,6
+nuc-79-123,xray_lines_in_gamma_response,6
+nuc-79-124,xray_lines_in_gamma_response,6
+nuc-79-125,xray_lines_in_gamma_response,6
+nuc-79-127,xray_lines_in_gamma_response,6
+nuc-79-128,api_branch_operator_lost,B-=100 B-N
+nuc-79-128,no_ground_state_radiation,B- ?;B-n ?
+nuc-79-129,api_branch_operator_lost,B-=100 B-N
+nuc-79-129,no_ground_state_radiation,B- ?;B-n ?
+nuc-79-130,api_branch_operator_lost,B-=100
+nuc-79-130,no_ground_state_radiation,B- ?;B-n ?
+nuc-79-131,no_ground_state_radiation,B- ?;B-n ?
+nuc-80-90,no_ground_state_radiation,A=100
+nuc-80-91,no_ground_state_radiation,A~100;B+ ?
+nuc-80-98,api_branch_operator_lost,A=70 EC+B+=30
+nuc-80-102,xray_lines_in_gamma_response,6
+nuc-80-102,gamma_no_final_level,1
+nuc-80-103,xray_lines_in_gamma_response,6
+nuc-80-103,gamma_no_final_level,1
+nuc-80-104,xray_lines_in_gamma_response,6
+nuc-80-105,isomer_rows_dropped,22
+nuc-80-106,xray_lines_in_gamma_response,6
+nuc-80-107,api_branch_operator_lost,EC+B+=100 A=0.00037
+nuc-80-107,radiation_parent_at_unknown_offset,406
+nuc-80-108,xray_lines_in_gamma_response,6
+nuc-80-109,api_branch_operator_lost,EC+B+=100 A=0.00003
+nuc-80-109,radiation_parent_at_unknown_offset,1339
+nuc-80-110,api_branch_operator_lost,EC+B+=100 A=0.00000034
+nuc-80-110,xray_lines_in_gamma_response,6
+nuc-80-111,isomer_rows_dropped,211
+nuc-80-112,xray_lines_in_gamma_response,6
+nuc-80-113,isomer_rows_dropped,277
+nuc-80-113,xray_lines_in_gamma_response,6
+nuc-80-114,xray_lines_in_gamma_response,1
+nuc-80-115,isomer_rows_dropped,359
+nuc-80-115,xray_lines_in_gamma_response,6
+nuc-80-117,half_life_gt3sigma,9.2 sigma; NUBASE2020 64.93 h 0.07; ENSDF 64.14 h 5 (1-Jan-2002)
+nuc-80-117,isomer_rows_dropped,83
+nuc-80-117,xray_lines_in_gamma_response,6
+nuc-80-122,gamma_no_final_level,1
+nuc-80-123,isomer_rows_dropped,29
+nuc-80-123,xray_lines_in_gamma_response,6
+nuc-80-125,isomer_rows_dropped,64
+nuc-80-125,xray_lines_in_gamma_response,6
+nuc-80-126,xray_lines_in_gamma_response,6
+nuc-80-128,half_life_gt3sigma,7.7 sigma; NUBASE2020 135 s 10; ENSDF 41 m +5-4 (12-APR-2010)
+nuc-80-128,radiation_parent_halflife_mismatch,decay_rads 2460 s; NUBASE2020 135 s
+nuc-80-129,half_life_gt3sigma,4.2 sigma; NUBASE2020 6.3 s 1.1; ENSDF 36 s +7-4 (30-Sep-2013)
+nuc-80-129,radiation_parent_halflife_mismatch,decay_rads 36 s; NUBASE2020 6.3 s
+nuc-80-130,isomer_rows_dropped,3
+nuc-80-130,radiation_parent_at_unknown_offset,3
+nuc-80-130,no_ground_state_radiation,B-=100;B-n=2.2 22
+nuc-80-131,no_ground_state_radiation,B-=100;B-n=6.3 63
+nuc-80-132,api_branch_operator_lost,B-=100 B-N
+nuc-80-132,no_ground_state_radiation,B- ?;B-n ?
+nuc-80-133,api_branch_operator_lost,B-=100 B-N
+nuc-80-133,no_ground_state_radiation,B- ?;B-n ?
+nuc-80-134,api_branch_operator_lost,B-=100 B-N
+nuc-80-134,no_ground_state_radiation,B- ?;B-n ?
+nuc-80-135,api_branch_operator_lost,B-=100 B-N
+nuc-80-135,no_ground_state_radiation,B- ?;B-n ?
+nuc-80-136,api_branch_operator_lost,B-=100 B-N
+nuc-80-136,no_ground_state_radiation,B- ?;B-n ?
+nuc-81-95,jp_differs,"NUBASE2020 (3-,4-); ENSDF (3- 4- 5-) (08-SEP-2009)"
+nuc-81-95,no_ground_state_radiation,p~100;A ?;B+ ?
+nuc-81-96,api_branch_operator_lost,A=73(13) P=27(13)
+nuc-81-96,isomer_rows_dropped,1
+nuc-81-97,no_ground_state_radiation,A=62 2;B+=38 2;B+SF=0.15 6
+nuc-81-98,half_life_gt3sigma,5.0 sigma; NUBASE2020 437 ms 9; ENSDF 0.23 s 4 (15-Nov-2008)
+nuc-81-98,radiation_parent_at_unknown_offset,2
+nuc-81-98,radiation_parent_halflife_mismatch,decay_rads 0.23 s; NUBASE2020 0.437 s
+nuc-81-99,jp_differs,NUBASE2020 (4-); ENSDF (5-) (1-Feb-2015)
+nuc-81-99,xray_lines_in_gamma_response,6
+nuc-81-100,isomer_rows_dropped,28
+nuc-81-101,half_life_1to3sigma,1.2 sigma; NUBASE2020 1.9 s 0.1; ENSDF 3.1 s 10 (15-Jul-2015)
+nuc-81-101,jp_differs,NUBASE2020 (4-); ENSDF (7+) (15-Jul-2015)
+nuc-81-101,api_branch_operator_lost,EC+B+=97.5(2.5) A=5
+nuc-81-101,radiation_parent_halflife_mismatch,decay_rads 3.1 s; NUBASE2020 1.9 s
+nuc-81-102,isomer_rows_dropped,39
+nuc-81-102,no_ground_state_radiation,B+=?;A ?
+nuc-81-103,half_life_1to3sigma,1.1 sigma; NUBASE2020 9.5 s 0.2; ENSDF 10.1 s 5 (1-Oct-2009)
+nuc-81-103,radiation_parent_at_unknown_offset,3
+nuc-81-104,isomer_rows_dropped,4
+nuc-81-104,no_ground_state_radiation,B+~100;A ?
+nuc-81-105,isomer_rows_dropped,87
+nuc-81-105,no_ground_state_radiation,B+ ?; A=?
+nuc-81-106,api_branch_operator_lost,EC+B+=100 A=0.03
+nuc-81-106,isomer_rows_dropped,5
+nuc-81-108,isomer_rows_dropped,5
+nuc-81-109,isomer_rows_dropped,262
+nuc-81-109,xray_lines_in_gamma_response,6
+nuc-81-110,isomer_rows_dropped,168
+nuc-81-110,no_ground_state_radiation,B+ ?
+nuc-81-112,radiation_parent_at_unknown_offset,24
+nuc-81-113,api_branch_operator_lost,EC+B+=100 A=0.0000001
+nuc-81-113,isomer_rows_dropped,203
+nuc-81-113,xray_lines_in_gamma_response,6
+nuc-81-114,isomer_rows_dropped,29
+nuc-81-114,xray_lines_in_gamma_response,6
+nuc-81-115,isomer_rows_dropped,98
+nuc-81-115,xray_lines_in_gamma_response,6
+nuc-81-116,isomer_rows_dropped,31
+nuc-81-116,xray_lines_in_gamma_response,6
+nuc-81-117,isomer_rows_dropped,207
+nuc-81-117,xray_lines_in_gamma_response,6
+nuc-81-118,isomer_rows_dropped,45
+nuc-81-118,xray_lines_in_gamma_response,6
+nuc-81-119,isomer_rows_dropped,41
+nuc-81-119,xray_lines_in_gamma_response,6
+nuc-81-120,isomer_rows_dropped,29
+nuc-81-120,xray_lines_in_gamma_response,6
+nuc-81-121,half_life_1to3sigma,2.0 sigma; NUBASE2020 12.31 d 0.08; ENSDF 12.4706 d 55 (1-Sep-2023)
+nuc-81-121,isomer_rows_dropped,177
+nuc-81-121,xray_lines_in_gamma_response,6
+nuc-81-123,isomer_rows_dropped,31
+nuc-81-123,xray_lines_in_gamma_response,6
+nuc-81-124,gamma_no_final_level,2
+nuc-81-125,isomer_rows_dropped,119
+nuc-81-125,xray_lines_in_gamma_response,6
+nuc-81-126,isomer_rows_dropped,2
+nuc-81-126,xray_lines_in_gamma_response,6
+nuc-81-127,xray_lines_in_gamma_response,6
+nuc-81-128,xray_lines_in_gamma_response,6
+nuc-81-129,xray_lines_in_gamma_response,6
+nuc-81-130,no_ground_state_radiation,B-=100;B-n=2.2 22
+nuc-81-131,xray_lines_in_gamma_response,6
+nuc-81-133,no_ground_state_radiation,B-=100;B-n=34 12
+nuc-81-134,no_ground_state_radiation,B-=100;B-n=4.6 46
+nuc-81-135,api_branch_operator_lost,B-=100 B-N=11.5
+nuc-81-135,no_ground_state_radiation,B-=100;B-n<11.5
+nuc-81-136,api_branch_operator_lost,B-=100 B-N
+nuc-81-136,no_ground_state_radiation,B- ?;B-n ?
+nuc-82-96,no_ground_state_radiation,A~100;B+ ?
+nuc-82-99,jp_differs,NUBASE2020 (9/2-); ENSDF (13/2+) (31-Aug-2005)
+nuc-82-99,radiation_parent_at_unknown_offset,4
+nuc-82-99,no_ground_state_radiation,A~100;B+ ?
+nuc-82-100,api_branch_operator_lost,A=98 EC+B+=2
+nuc-82-101,isomer_rows_dropped,4
+nuc-82-102,api_branch_operator_lost,A=80(15) EC+B+=20(15)
+nuc-82-103,radiation_parent_at_unknown_offset,1
+nuc-82-104,api_branch_operator_lost,EC+B+=60(8) A=40(8)
+nuc-82-105,isomer_rows_dropped,13
+nuc-82-106,half_life_1to3sigma,2.8 sigma; NUBASE2020 25.1 s 0.1; ENSDF 25.5 s 1 (1-Feb-2018)
+nuc-82-107,isomer_rows_dropped,494
+nuc-82-108,xray_lines_in_gamma_response,6
+nuc-82-109,isomer_rows_dropped,16
+nuc-82-110,xray_lines_in_gamma_response,6
+nuc-82-111,radiation_parent_at_unknown_offset,73
+nuc-82-111,no_ground_state_radiation,B+= ?
+nuc-82-112,xray_lines_in_gamma_response,6
+nuc-82-113,isomer_rows_dropped,273
+nuc-82-114,api_branch_operator_lost,EC+B+=100 A=0.00003
+nuc-82-114,xray_lines_in_gamma_response,6
+nuc-82-115,isomer_rows_dropped,393
+nuc-82-115,xray_lines_in_gamma_response,6
+nuc-82-116,xray_lines_in_gamma_response,6
+nuc-82-117,radiation_parent_at_unknown_offset,45
+nuc-82-117,xray_lines_in_gamma_response,6
+nuc-82-118,xray_lines_in_gamma_response,6
+nuc-82-119,xray_lines_in_gamma_response,6
+nuc-82-120,isomer_rows_dropped,170
+nuc-82-120,xray_lines_in_gamma_response,1
+nuc-82-121,isomer_rows_dropped,151
+nuc-82-121,xray_lines_in_gamma_response,6
+nuc-82-122,stability_differs,NUBASE2020 stbl >140Py; ENSDF GE 1.4E+17 Y
+nuc-82-122,isomer_rows_dropped,66
+nuc-82-123,isomer_rows_dropped,52
+nuc-82-123,xray_lines_in_gamma_response,1
+nuc-82-124,isomer_rows_dropped,94
+nuc-82-124,gamma_no_final_level,3
+nuc-82-125,isomer_rows_dropped,29
+nuc-82-127,gamma_no_final_level,2
+nuc-82-128,xray_lines_in_gamma_response,1
+nuc-82-129,xray_lines_in_gamma_response,6
+nuc-82-130,xray_lines_in_gamma_response,6
+nuc-82-131,xray_lines_in_gamma_response,6
+nuc-82-132,xray_lines_in_gamma_response,6
+nuc-82-133,xray_lines_in_gamma_response,6
+nuc-82-134,no_ground_state_radiation,B-=100
+nuc-82-135,no_ground_state_radiation,B-=100
+nuc-82-136,no_ground_state_radiation,B-=100
+nuc-82-137,api_branch_operator_lost,B-=100
+nuc-82-137,no_ground_state_radiation,B- ?
+nuc-82-138,no_ground_state_radiation,B- ?
+nuc-83-101,half_life_1to3sigma,2.6 sigma; NUBASE2020 6.6 ms 1.5; ENSDF 13 ms 2 (1-Oct-2009)
+nuc-83-101,radiation_parent_at_unknown_offset,7
+nuc-83-101,no_ground_state_radiation,A=100
+nuc-83-102,api_branch_operator_lost,P=90(2) A=10(2)
+nuc-83-103,radiation_parent_at_unknown_offset,3
+nuc-83-104,isomer_rows_dropped,1
+nuc-83-105,radiation_parent_at_unknown_offset,7
+nuc-83-106,isomer_rows_dropped,4
+nuc-83-107,isomer_rows_dropped,15
+nuc-83-108,api_branch_operator_lost,A=51(10) EC+B+=49(10)
+nuc-83-108,isomer_rows_dropped,1
+nuc-83-109,isomer_rows_dropped,38
+nuc-83-109,xray_lines_in_gamma_response,6
+nuc-83-110,isomer_rows_dropped,1
+nuc-83-111,isomer_rows_dropped,46
+nuc-83-112,isomer_rows_dropped,2
+nuc-83-113,isomer_rows_dropped,179
+nuc-83-113,xray_lines_in_gamma_response,6
+nuc-83-114,api_branch_operator_lost,EC+B+=100 A=0.0001
+nuc-83-114,isomer_rows_dropped,4
+nuc-83-115,jp_differs,NUBASE2020 3+; ENSDF (2+ 3+) (1-Dec-2015)
+nuc-83-115,radiation_parent_at_unknown_offset,46
+nuc-83-115,no_ground_state_radiation,B+=100
+nuc-83-116,radiation_parent_at_unknown_offset,45
+nuc-83-117,radiation_parent_at_unknown_offset,78
+nuc-83-117,xray_lines_in_gamma_response,6
+nuc-83-118,xray_lines_in_gamma_response,6
+nuc-83-119,xray_lines_in_gamma_response,6
+nuc-83-120,isomer_rows_dropped,47
+nuc-83-120,xray_lines_in_gamma_response,6
+nuc-83-121,isomer_rows_dropped,78
+nuc-83-121,xray_lines_in_gamma_response,6
+nuc-83-122,xray_lines_in_gamma_response,6
+nuc-83-123,xray_lines_in_gamma_response,6
+nuc-83-124,half_life_1to3sigma,1.9 sigma; NUBASE2020 31.22 y 0.17; ENSDF 31.55 Y 4 (1-Aug-2010)
+nuc-83-124,isomer_rows_dropped,115
+nuc-83-124,xray_lines_in_gamma_response,6
+nuc-83-125,isomer_rows_dropped,58
+nuc-83-125,xray_lines_in_gamma_response,6
+nuc-83-127,isomer_rows_dropped,98
+nuc-83-128,xray_lines_in_gamma_response,6
+nuc-83-129,isomer_rows_dropped,10
+nuc-83-129,xray_lines_in_gamma_response,12
+nuc-83-130,xray_lines_in_gamma_response,12
+nuc-83-131,xray_lines_in_gamma_response,6
+nuc-83-132,radiation_parent_at_unknown_offset,108
+nuc-83-132,xray_lines_in_gamma_response,6
+nuc-83-133,jp_differs,"NUBASE2020 (6-,7-); ENSDF (8-) (5-Aug-2025)"
+nuc-83-133,isomer_rows_dropped,146
+nuc-83-133,xray_lines_in_gamma_response,6
+nuc-83-135,xray_lines_in_gamma_response,6
+nuc-83-136,half_life_1to3sigma,1.8 sigma; NUBASE2020 8.7 s 2.9; ENSDF 22 s 7 (19-May-2021)
+nuc-83-136,radiation_parent_halflife_mismatch,decay_rads 22 s; NUBASE2020 8.7 s
+nuc-83-137,no_ground_state_radiation,B-=100;B-n ?
+nuc-83-138,no_ground_state_radiation,B- ?;B-n ?
+nuc-83-139,api_branch_operator_lost,B-=100 B-N
+nuc-83-139,no_ground_state_radiation,B- ?;B-n ?
+nuc-83-140,no_ground_state_radiation,B- ?;B-n ?
+nuc-83-141,api_branch_operator_lost,B-=100 B-N
+nuc-83-141,no_ground_state_radiation,B- ?;B-n ?
+nuc-84-103,jp_differs,"NUBASE2020 1/2-,5/2-; ENSDF (1/2- 5/2-) (1-Nov-2008)"
+nuc-84-103,xray_lines_in_gamma_response,6
+nuc-84-107,isomer_rows_dropped,9
+nuc-84-108,api_branch_operator_lost,A=99.5 EC+B+=0.5
+nuc-84-108,isomer_rows_dropped,33
+nuc-84-109,isomer_rows_dropped,3
+nuc-84-110,api_branch_operator_lost,A=93(7) EC+B+=7(7)
+nuc-84-110,isomer_rows_dropped,126
+nuc-84-111,api_branch_operator_lost,A=94(4) EC+B+=6(4)
+nuc-84-111,isomer_rows_dropped,5
+nuc-84-112,api_branch_operator_lost,A=98 EC+B+=2
+nuc-84-112,isomer_rows_dropped,23
+nuc-84-112,gamma_no_final_level,1
+nuc-84-113,half_life_1to3sigma,1.9 sigma; NUBASE2020 53.6 s 0.9; ENSDF 84 s 16 (1-Jan-2002)
+nuc-84-113,api_branch_operator_lost,EC+B+=56(7) A=44(7)
+nuc-84-113,isomer_rows_dropped,3
+nuc-84-113,radiation_parent_halflife_mismatch,decay_rads 84 s; NUBASE2020 53.6 s
+nuc-84-115,isomer_rows_dropped,29
+nuc-84-117,isomer_rows_dropped,121
+nuc-84-117,xray_lines_in_gamma_response,6
+nuc-84-118,xray_lines_in_gamma_response,1
+nuc-84-119,isomer_rows_dropped,43
+nuc-84-119,xray_lines_in_gamma_response,6
+nuc-84-120,xray_lines_in_gamma_response,6
+nuc-84-121,isomer_rows_dropped,35
+nuc-84-121,xray_lines_in_gamma_response,6
+nuc-84-122,xray_lines_in_gamma_response,6
+nuc-84-123,isomer_rows_dropped,45
+nuc-84-123,xray_lines_in_gamma_response,6
+nuc-84-124,xray_lines_in_gamma_response,6
+nuc-84-125,xray_lines_in_gamma_response,12
+nuc-84-126,xray_lines_in_gamma_response,6
+nuc-84-127,isomer_rows_dropped,53
+nuc-84-127,xray_lines_in_gamma_response,6
+nuc-84-128,isomer_rows_dropped,4
+nuc-84-129,xray_lines_in_gamma_response,6
+nuc-84-130,xray_lines_in_gamma_response,6
+nuc-84-132,xray_lines_in_gamma_response,6
+nuc-84-135,no_ground_state_radiation,B-=71.8 20;A=28.2 20
+nuc-84-136,no_ground_state_radiation,B- ?
+nuc-84-137,no_ground_state_radiation,B-=100
+nuc-84-138,no_ground_state_radiation,B-=100
+nuc-84-139,no_ground_state_radiation,B- ?
+nuc-84-140,api_branch_operator_lost,B-=100
+nuc-84-140,no_ground_state_radiation,B- ?
+nuc-84-141,no_ground_state_radiation,B- ?
+nuc-84-142,no_ground_state_radiation,B- ?
+nuc-84-143,no_ground_state_radiation,B- ?
+nuc-85-106,isomer_rows_dropped,3
+nuc-85-107,half_life_gt3sigma,12.7 sigma; NUBASE2020 11.5 ms 0.6; ENSDF 88 ms 6 (15-Jun-2012)
+nuc-85-107,radiation_parent_at_unknown_offset,17
+nuc-85-107,no_ground_state_radiation,A=100;B+ ?;B+SF<0.51
+nuc-85-108,isomer_rows_dropped,49
+nuc-85-108,xray_lines_in_gamma_response,1
+nuc-85-109,jp_differs,NUBASE2020 (5-); ENSDF (4- 5-) (3-Sep-2021)
+nuc-85-109,radiation_parent_at_unknown_offset,34
+nuc-85-109,no_ground_state_radiation,A~100;B+=8.3#;B+SF=0.032#
+nuc-85-110,isomer_rows_dropped,3
+nuc-85-111,half_life_1to3sigma,1.4 sigma; NUBASE2020 377 ms 4; ENSDF 0.388 s 7 (1-Jan-2006)
+nuc-85-111,api_branch_operator_lost,A=95.1 EC+B+=4.9
+nuc-85-112,isomer_rows_dropped,1
+nuc-85-113,half_life_1to3sigma,1.3 sigma; NUBASE2020 4.47 s 0.05; ENSDF 4.2 s 2 (1-Dec-2015)
+nuc-85-113,api_branch_operator_lost,A=90(10) EC+B+=10(10)
+nuc-85-113,radiation_parent_at_unknown_offset,10
+nuc-85-114,api_branch_operator_lost,A=90(5) EC+B+=10(5)
+nuc-85-115,isomer_rows_dropped,68
+nuc-85-116,half_life_1to3sigma,1.2 sigma; NUBASE2020 85.2 s 1.6; ENSDF 87.6 s 13 (20-Sep-2022)
+nuc-85-116,xray_lines_in_gamma_response,6
+nuc-85-117,isomer_rows_dropped,3
+nuc-85-118,xray_lines_in_gamma_response,6
+nuc-85-119,isomer_rows_dropped,24
+nuc-85-119,xray_lines_in_gamma_response,6
+nuc-85-120,xray_lines_in_gamma_response,6
+nuc-85-121,xray_lines_in_gamma_response,6
+nuc-85-122,xray_lines_in_gamma_response,6
+nuc-85-123,xray_lines_in_gamma_response,6
+nuc-85-124,xray_lines_in_gamma_response,6
+nuc-85-125,xray_lines_in_gamma_response,12
+nuc-85-126,isomer_rows_dropped,71
+nuc-85-126,xray_lines_in_gamma_response,12
+nuc-85-127,isomer_rows_dropped,188
+nuc-85-129,isomer_rows_dropped,5
+nuc-85-130,half_life_gt3sigma,3.1 sigma; NUBASE2020 37 us 3; ENSDF 0.10 ms 2 (23-SEP-2013)
+nuc-85-130,radiation_parent_halflife_mismatch,decay_rads 0.0001 s; NUBASE2020 3.7e-05 s
+nuc-85-131,isomer_rows_dropped,4
+nuc-85-131,xray_lines_in_gamma_response,6
+nuc-85-132,xray_lines_in_gamma_response,6
+nuc-85-133,jp_differs,"NUBASE2020 (2-,3-); ENSDF (3- 2-) (30-Oct-2019)"
+nuc-85-133,api_branch_operator_lost,A=99.95(0.05) B-=0.05(0.05)
+nuc-85-135,xray_lines_in_gamma_response,6
+nuc-85-136,no_ground_state_radiation,B-=100
+nuc-85-137,no_ground_state_radiation,B-=100
+nuc-85-138,no_ground_state_radiation,B-~100;A ?
+nuc-85-139,no_ground_state_radiation,B-=100
+nuc-85-140,no_ground_state_radiation,B- ?;B-n ?
+nuc-85-141,no_ground_state_radiation,B- ?;B-n ?
+nuc-85-142,no_ground_state_radiation,B- ?;B-n ?
+nuc-85-143,no_ground_state_radiation,B- ?;B-n ?
+nuc-85-144,api_branch_operator_lost,B-=100 B-N
+nuc-85-144,no_ground_state_radiation,B- ?;B-n ?
+nuc-86-107,xray_lines_in_gamma_response,6
+nuc-86-109,isomer_rows_dropped,1
+nuc-86-110,api_branch_operator_lost,A=99.9(0.2) EC+B+=0.06
+nuc-86-113,api_branch_operator_lost,A=94 EC+B+=6
+nuc-86-113,isomer_rows_dropped,1
+nuc-86-114,api_branch_operator_lost,A=86 EC+B+=14
+nuc-86-115,isomer_rows_dropped,1
+nuc-86-116,api_branch_operator_lost,A=78(8) EC+B+=22(8)
+nuc-86-117,isomer_rows_dropped,1
+nuc-86-118,api_branch_operator_lost,A=72.4(0.9) EC+B+=27.6(0.9)
+nuc-86-121,isomer_rows_dropped,31
+nuc-86-121,xray_lines_in_gamma_response,6
+nuc-86-122,xray_lines_in_gamma_response,6
+nuc-86-123,xray_lines_in_gamma_response,6
+nuc-86-124,api_branch_operator_lost,A=96(1) EC+B+=4(1)
+nuc-86-124,xray_lines_in_gamma_response,6
+nuc-86-125,xray_lines_in_gamma_response,12
+nuc-86-128,isomer_rows_dropped,3
+nuc-86-130,half_life_1to3sigma,2.8 sigma; NUBASE2020 29 us 4; ENSDF 45 us 4 (5-Aug-2025)
+nuc-86-130,radiation_parent_halflife_mismatch,decay_rads 4.5e-05 s; NUBASE2020 2.9e-05 s
+nuc-86-132,xray_lines_in_gamma_response,6
+nuc-86-133,xray_lines_in_gamma_response,6
+nuc-86-134,xray_lines_in_gamma_response,6
+nuc-86-135,xray_lines_in_gamma_response,12
+nuc-86-136,xray_lines_in_gamma_response,6
+nuc-86-137,jp_differs,NUBASE2020 7/2+; ENSDF 7/2 (1-May-2001)
+nuc-86-137,xray_lines_in_gamma_response,6
+nuc-86-139,xray_lines_in_gamma_response,6
+nuc-86-140,no_ground_state_radiation,B-=100
+nuc-86-141,jp_differs,NUBASE2020 (3/2+); ENSDF (5/2) (15-Jan-2016)
+nuc-86-143,no_ground_state_radiation,B-=100
+nuc-86-144,no_ground_state_radiation,B- ?
+nuc-86-145,api_branch_operator_lost,B-=100
+nuc-86-145,no_ground_state_radiation,B- ?
+nuc-87-110,no_ground_state_radiation,A~100
+nuc-87-111,no_ground_state_radiation,A~100
+nuc-87-112,radiation_parent_halflife_mismatch,decay_rads 0.012 s; NUBASE2020 0.0066 s
+nuc-87-113,api_branch_operator_lost,A=97.5 EC+B+=2.5
+nuc-87-115,isomer_rows_dropped,1
+nuc-87-116,gamma_no_final_level,2
+nuc-87-117,api_branch_operator_lost,A=92(2) EC+B+=8(2)
+nuc-87-117,isomer_rows_dropped,4
+nuc-87-118,xray_lines_in_gamma_response,6
+nuc-87-119,radiation_parent_at_unknown_offset,3
+nuc-87-120,api_branch_operator_lost,A=95(2) EC+B+=5(2)
+nuc-87-121,xray_lines_in_gamma_response,6
+nuc-87-123,api_branch_operator_lost,A=60(30) EC+B+=40(30)
+nuc-87-125,xray_lines_in_gamma_response,12
+nuc-87-127,isomer_rows_dropped,22
+nuc-87-128,isomer_rows_dropped,4
+nuc-87-129,isomer_rows_dropped,31
+nuc-87-129,xray_lines_in_gamma_response,6
+nuc-87-131,isomer_rows_dropped,31
+nuc-87-132,xray_lines_in_gamma_response,6
+nuc-87-133,xray_lines_in_gamma_response,12
+nuc-87-134,xray_lines_in_gamma_response,6
+nuc-87-135,xray_lines_in_gamma_response,6
+nuc-87-136,xray_lines_in_gamma_response,12
+nuc-87-137,xray_lines_in_gamma_response,6
+nuc-87-139,xray_lines_in_gamma_response,6
+nuc-87-140,xray_lines_in_gamma_response,6
+nuc-87-141,xray_lines_in_gamma_response,6
+nuc-87-142,xray_lines_in_gamma_response,6
+nuc-87-144,xray_lines_in_gamma_response,6
+nuc-87-145,xray_lines_in_gamma_response,6
+nuc-87-146,no_ground_state_radiation,B-=100;B-n ?
+nuc-88-113,no_ground_state_radiation,A=100
+nuc-88-115,isomer_rows_dropped,1
+nuc-88-117,isomer_rows_dropped,1
+nuc-88-119,api_branch_operator_lost,A=86 EC+B+=14
+nuc-88-119,isomer_rows_dropped,1
+nuc-88-120,api_branch_operator_lost,A=95 EC+B+=5
+nuc-88-120,isomer_rows_dropped,8
+nuc-88-122,half_life_1to3sigma,1.3 sigma; NUBASE2020 4.0 s 0.1; ENSDF 3.7 s 2 (31-Mar-2014)
+nuc-88-122,api_branch_operator_lost,A=96 EC+B+=4
+nuc-88-123,api_branch_operator_lost,A=93 EC+B+=7
+nuc-88-123,isomer_rows_dropped,29
+nuc-88-123,xray_lines_in_gamma_response,6
+nuc-88-124,api_branch_operator_lost,A=85 EC+B+=15
+nuc-88-124,xray_lines_in_gamma_response,6
+nuc-88-125,isomer_rows_dropped,74
+nuc-88-125,xray_lines_in_gamma_response,6
+nuc-88-126,isomer_rows_dropped,11
+nuc-88-126,xray_lines_in_gamma_response,6
+nuc-88-129,half_life_1to3sigma,1.5 sigma; NUBASE2020 1.95 us 0.12; ENSDF 1.6 us 2 (1-DEC-2017)
+nuc-88-130,xray_lines_in_gamma_response,6
+nuc-88-131,xray_lines_in_gamma_response,6
+nuc-88-132,xray_lines_in_gamma_response,6
+nuc-88-133,xray_lines_in_gamma_response,6
+nuc-88-134,xray_lines_in_gamma_response,6
+nuc-88-135,xray_lines_in_gamma_response,6
+nuc-88-136,xray_lines_in_gamma_response,6
+nuc-88-137,xray_lines_in_gamma_response,1
+nuc-88-138,xray_lines_in_gamma_response,6
+nuc-88-139,xray_lines_in_gamma_response,6
+nuc-88-140,xray_lines_in_gamma_response,1
+nuc-88-142,xray_lines_in_gamma_response,6
+nuc-88-145,no_ground_state_radiation,B-=100
+nuc-88-146,no_ground_state_radiation,B-=100;B-SF ?
+nuc-89-116,radiation_parent_halflife_mismatch,decay_rads 0.02 s; NUBASE2020 0.08 s
+nuc-89-117,isomer_rows_dropped,1
+nuc-89-119,api_branch_operator_lost,A=99 EC=1
+nuc-89-119,isomer_rows_dropped,1
+nuc-89-122,api_branch_operator_lost,A=100 EC+B+=0.2
+nuc-89-123,api_branch_operator_lost,A=95 EC+B+=5
+nuc-89-126,xray_lines_in_gamma_response,6
+nuc-89-127,half_life_1to3sigma,2.4 sigma; NUBASE2020 440 us 16; ENSDF 0.374 ms 22 (5-Aug-2025)
+nuc-89-128,api_branch_operator_lost,A=100 EC+B+=2
+nuc-89-128,isomer_rows_dropped,106
+nuc-89-130,half_life_1to3sigma,1.3 sigma; NUBASE2020 9.4 us 1.0; ENSDF 11.8 us 15 (19-May-2021)
+nuc-89-131,api_branch_operator_lost,A=100 EC=0.0005
+nuc-89-131,xray_lines_in_gamma_response,6
+nuc-89-133,radiation_parent_at_unknown_offset,8
+nuc-89-134,api_branch_operator_lost,A=99 EC=1
+nuc-89-134,xray_lines_in_gamma_response,6
+nuc-89-135,xray_lines_in_gamma_response,12
+nuc-89-136,xray_lines_in_gamma_response,6
+nuc-89-137,jp_differs,NUBASE2020 (1-); ENSDF (1) (1-Feb-1996)
+nuc-89-137,xray_lines_in_gamma_response,12
+nuc-89-138,xray_lines_in_gamma_response,7
+nuc-89-139,xray_lines_in_gamma_response,6
+nuc-89-140,xray_lines_in_gamma_response,6
+nuc-89-141,xray_lines_in_gamma_response,6
+nuc-89-142,xray_lines_in_gamma_response,6
+nuc-89-143,xray_lines_in_gamma_response,6
+nuc-89-144,xray_lines_in_gamma_response,6
+nuc-89-146,no_ground_state_radiation,B-=100
+nuc-89-147,no_ground_state_radiation,B-=100
+nuc-90-118,no_ground_state_radiation,A~100
+nuc-90-119,api_branch_operator_lost,A=100
+nuc-90-119,radiation_parent_at_unknown_offset,1
+nuc-90-125,xray_lines_in_gamma_response,6
+nuc-90-126,isomer_rows_dropped,58
+nuc-90-126,xray_lines_in_gamma_response,6
+nuc-90-127,isomer_rows_dropped,23
+nuc-90-127,radiation_parent_at_unknown_offset,35
+nuc-90-130,api_branch_operator_lost,A=100 EC=0.0000002
+nuc-90-132,half_life_gt3sigma,9.2 sigma; NUBASE2020 2.24 ms 0.03; ENSDF 1.964 ms 2 (25-Sep-2023)
+nuc-90-133,xray_lines_in_gamma_response,6
+nuc-90-134,xray_lines_in_gamma_response,6
+nuc-90-134,gamma_no_final_level,1
+nuc-90-135,api_branch_operator_lost,A=90 EC=10
+nuc-90-135,xray_lines_in_gamma_response,6
+nuc-90-136,half_life_1to3sigma,1.2 sigma; NUBASE2020 30.70 m 0.03; ENSDF 30.57 m 10 (1-Feb-1996)
+nuc-90-136,xray_lines_in_gamma_response,6
+nuc-90-137,xray_lines_in_gamma_response,6
+nuc-90-138,xray_lines_in_gamma_response,6
+nuc-90-139,isomer_rows_dropped,1
+nuc-90-139,xray_lines_in_gamma_response,6
+nuc-90-140,api_branch_operator_lost,A=100 24NE=0.000000000058(0.000000000013) SF=0.000000000004
+nuc-90-140,xray_lines_in_gamma_response,6
+nuc-90-141,xray_lines_in_gamma_response,6
+nuc-90-142,xray_lines_in_gamma_response,6
+nuc-90-143,xray_lines_in_gamma_response,6
+nuc-90-144,xray_lines_in_gamma_response,6
+nuc-90-146,xray_lines_in_gamma_response,6
+nuc-90-147,no_ground_state_radiation,B-=100
+nuc-91-120,no_ground_state_radiation,A~100;B+ ?;p ?
+nuc-91-125,half_life_1to3sigma,1.7 sigma; NUBASE2020 105 ms 12; ENSDF 143 ms 19 (5-Aug-2025)
+nuc-91-126,isomer_rows_dropped,10
+nuc-91-127,isomer_rows_dropped,3
+nuc-91-129,api_branch_operator_lost,A=100 EC+B+=0.0000003
+nuc-91-129,radiation_parent_at_unknown_offset,1
+nuc-91-129,no_ground_state_radiation,A=100;B+ ?
+nuc-91-133,xray_lines_in_gamma_response,6
+nuc-91-136,xray_lines_in_gamma_response,6
+nuc-91-137,xray_lines_in_gamma_response,12
+nuc-91-138,xray_lines_in_gamma_response,12
+nuc-91-139,xray_lines_in_gamma_response,12
+nuc-91-140,api_branch_operator_lost,A=100 SF=0.0000000003
+nuc-91-140,xray_lines_in_gamma_response,6
+nuc-91-141,xray_lines_in_gamma_response,12
+nuc-91-142,xray_lines_in_gamma_response,6
+nuc-91-143,isomer_rows_dropped,543
+nuc-91-143,xray_lines_in_gamma_response,6
+nuc-91-145,jp_differs,NUBASE2020 1(-); ENSDF 1(+) (1-Apr-2022)
+nuc-91-145,xray_lines_in_gamma_response,6
+nuc-91-146,xray_lines_in_gamma_response,6
+nuc-92-123,no_ground_state_radiation,A=?;B+ ?
+nuc-92-124,half_life_1to3sigma,1.9 sigma; NUBASE2020 6.9 ms 2.9; ENSDF 1.37 ms +48-26 (5-Aug-2025)
+nuc-92-124,isomer_rows_dropped,1
+nuc-92-124,radiation_parent_halflife_mismatch,decay_rads 0.00137 s; NUBASE2020 0.0069 s
+nuc-92-125,radiation_parent_halflife_mismatch,decay_rads 0.016 s; NUBASE2020 0.00085 s
+nuc-92-126,half_life_1to3sigma,2.4 sigma; NUBASE2020 354 us 91; ENSDF 0.65 ms +8-7 (10-Jun-2021)
+nuc-92-126,isomer_rows_dropped,2
+nuc-92-126,radiation_parent_halflife_mismatch,decay_rads 0.00065 s; NUBASE2020 0.000354 s
+nuc-92-131,half_life_gt3sigma,3.0 sigma; NUBASE2020 65 us 12; ENSDF 18 us +10-5 (1-May-2001)
+nuc-92-131,api_branch_operator_lost,A=100 EC+B+=0.2
+nuc-92-131,radiation_parent_halflife_mismatch,decay_rads 1.8e-05 s; NUBASE2020 6.5e-05 s
+nuc-92-135,xray_lines_in_gamma_response,6
+nuc-92-136,xray_lines_in_gamma_response,6
+nuc-92-137,xray_lines_in_gamma_response,6
+nuc-92-138,xray_lines_in_gamma_response,6
+nuc-92-139,xray_lines_in_gamma_response,12
+nuc-92-140,xray_lines_in_gamma_response,6
+nuc-92-141,api_branch_operator_lost,A=100 24NE=0.000000000072(0.000000000009) SF=0.00000000006
+nuc-92-141,xray_lines_in_gamma_response,6
+nuc-92-142,xray_lines_in_gamma_response,6
+nuc-92-143,xray_lines_in_gamma_response,6
+nuc-92-144,xray_lines_in_gamma_response,6
+nuc-92-145,xray_lines_in_gamma_response,6
+nuc-92-146,isomer_rows_dropped,33
+nuc-92-146,xray_lines_in_gamma_response,6
+nuc-92-146,gamma_no_final_level,1
+nuc-92-147,xray_lines_in_gamma_response,6
+nuc-92-148,xray_lines_in_gamma_response,1
+nuc-92-149,api_branch_operator_lost,B-=100
+nuc-92-150,xray_lines_in_gamma_response,1
+nuc-93-126,no_ground_state_radiation,A=100
+nuc-93-127,half_life_1to3sigma,1.8 sigma; NUBASE2020 29 ns 11; ENSDF 25 us +14-7 (07-JUN-2019)
+nuc-93-127,radiation_parent_halflife_mismatch,decay_rads 2.5e-05 s; NUBASE2020 2.9e-08 s
+nuc-93-129,no_ground_state_radiation,A=100
+nuc-93-131,no_ground_state_radiation,A=100
+nuc-93-132,no_ground_state_radiation,A=100;B+ ?
+nuc-93-136,api_branch_operator_lost,A=68(11) EC+B+=32(11)
+nuc-93-137,api_branch_operator_lost,EC+B+=97 A=3
+nuc-93-139,jp_differs,NUBASE2020 (5-); ENSDF (4+) (1-Nov-2004)
+nuc-93-139,api_branch_operator_lost,EC+B+=100 A=0.0002
+nuc-93-139,xray_lines_in_gamma_response,6
+nuc-93-140,xray_lines_in_gamma_response,6
+nuc-93-141,xray_lines_in_gamma_response,6
+nuc-93-142,xray_lines_in_gamma_response,12
+nuc-93-143,isomer_rows_dropped,35
+nuc-93-143,xray_lines_in_gamma_response,12
+nuc-93-144,api_branch_operator_lost,A=100 SF=0.0000000002
+nuc-93-144,xray_lines_in_gamma_response,6
+nuc-93-145,xray_lines_in_gamma_response,6
+nuc-93-146,xray_lines_in_gamma_response,6
+nuc-93-147,radiation_parent_at_unknown_offset,230
+nuc-93-147,xray_lines_in_gamma_response,6
+nuc-93-148,xray_lines_in_gamma_response,6
+nuc-93-149,radiation_parent_at_unknown_offset,49
+nuc-93-149,xray_lines_in_gamma_response,6
+nuc-93-151,xray_lines_in_gamma_response,6
+nuc-94-134,radiation_parent_halflife_mismatch,decay_rads 1.1 s; NUBASE2020 2.1 s
+nuc-94-135,api_branch_operator_lost,EC+B+=50(20) A=50(20) SF=7
+nuc-94-135,no_ground_state_radiation,A~50 20;B+~50 20;SF<7
+nuc-94-137,api_branch_operator_lost,EC+B+=90 A=10
+nuc-94-138,api_branch_operator_lost,EC=90 A=10
+nuc-94-138,xray_lines_in_gamma_response,6
+nuc-94-141,xray_lines_in_gamma_response,6
+nuc-94-142,xray_lines_in_gamma_response,6
+nuc-94-143,isomer_rows_dropped,24
+nuc-94-143,xray_lines_in_gamma_response,12
+nuc-94-144,xray_lines_in_gamma_response,6
+nuc-94-145,xray_lines_in_gamma_response,6
+nuc-94-146,xray_lines_in_gamma_response,6
+nuc-94-146,gamma_no_final_level,1
+nuc-94-147,api_branch_operator_lost,B-=99.998 A=0.00247 SF=0.000000000000024
+nuc-94-147,xray_lines_in_gamma_response,6
+nuc-94-148,xray_lines_in_gamma_response,6
+nuc-94-149,xray_lines_in_gamma_response,6
+nuc-94-151,xray_lines_in_gamma_response,6
+nuc-94-152,xray_lines_in_gamma_response,6
+nuc-94-153,no_ground_state_radiation,B-=100
+nuc-95-128,no_ground_state_radiation,A~100;B+ ?
+nuc-95-134,no_ground_state_radiation,A~100;B+ ?
+nuc-95-135,api_branch_operator_lost,EC+B+=100 ECSF=30
+nuc-95-135,no_ground_state_radiation,B+~100;B+SF>30
+nuc-95-137,api_branch_operator_lost,EC=97 A=3 ECSF=0.069(0.01)
+nuc-95-137,no_ground_state_radiation,B+~97;A ?;B+SF=0.069 10
+nuc-95-138,api_branch_operator_lost,EC+B+=95.5(1.5) A=4.5(1.5)
+nuc-95-140,xray_lines_in_gamma_response,6
+nuc-95-141,radiation_parent_at_unknown_offset,52
+nuc-95-141,xray_lines_in_gamma_response,6
+nuc-95-142,xray_lines_in_gamma_response,6
+nuc-95-143,xray_lines_in_gamma_response,6
+nuc-95-144,xray_lines_in_gamma_response,7
+nuc-95-145,xray_lines_in_gamma_response,6
+nuc-95-146,xray_lines_in_gamma_response,6
+nuc-95-147,isomer_rows_dropped,180
+nuc-95-147,xray_lines_in_gamma_response,7
+nuc-95-148,xray_lines_in_gamma_response,6
+nuc-95-149,isomer_rows_dropped,45
+nuc-95-149,xray_lines_in_gamma_response,6
+nuc-95-150,xray_lines_in_gamma_response,6
+nuc-95-151,radiation_parent_at_unknown_offset,1102
+nuc-95-151,xray_lines_in_gamma_response,6
+nuc-95-152,xray_lines_in_gamma_response,6
+nuc-96-138,radiation_parent_at_unknown_offset,2
+nuc-96-138,no_ground_state_radiation,B+~71;A~27;SF~2
+nuc-96-140,no_ground_state_radiation,B+=82 2;A=18 2;SF ?
+nuc-96-142,api_branch_operator_lost,EC=96.16(0.18) A=3.84(0.18) SF=0.048(0.002)
+nuc-96-143,xray_lines_in_gamma_response,6
+nuc-96-144,api_branch_operator_lost,A=99.5 EC=0.5 SF=0.000004(0.000001)
+nuc-96-145,xray_lines_in_gamma_response,6
+nuc-96-146,xray_lines_in_gamma_response,6
+nuc-96-147,xray_lines_in_gamma_response,6
+nuc-96-148,xray_lines_in_gamma_response,6
+nuc-96-149,half_life_1to3sigma,1.7 sigma; NUBASE2020 8.25 ky 0.07; ENSDF 8423 Y 74 (14-Feb-2023)
+nuc-96-149,xray_lines_in_gamma_response,6
+nuc-96-150,xray_lines_in_gamma_response,1
+nuc-96-151,xray_lines_in_gamma_response,6
+nuc-96-153,xray_lines_in_gamma_response,6
+nuc-96-154,api_branch_operator_lost,SF=74 A=18 B-=8
+nuc-96-154,no_ground_state_radiation,SF~74;A ?;B- ?
+nuc-96-155,jp_differs,NUBASE2020 (3/2+); ENSDF (1/2+) (23-Sep-2022)
+nuc-96-155,xray_lines_in_gamma_response,6
+nuc-97-136,radiation_parent_halflife_mismatch,decay_rads 21 s; NUBASE2020 40 s
+nuc-97-137,radiation_parent_at_unknown_offset,4
+nuc-97-137,no_ground_state_radiation,A>80;B+<20
+nuc-97-139,api_branch_operator_lost,EC+B+=83 A=17 SF+EC+B+=4(2)
+nuc-97-139,no_ground_state_radiation,B+~100;A ?;B+SF=0.04 2
+nuc-97-141,no_ground_state_radiation,B+~100;A ?;B+SF=0.048 2
+nuc-97-142,jp_differs,NUBASE2020 (7/2+); ENSDF (3/2- 7/2+) (30-Jun-2013)
+nuc-97-142,api_branch_operator_lost,EC=99 SF=1 A=1
+nuc-97-142,no_ground_state_radiation,B+~100;A<0.01;SF<0.01
+nuc-97-143,no_ground_state_radiation,B+ ?;A ?;B+SF=0.0020 13
+nuc-97-145,api_branch_operator_lost,EC+B+=99.5(0.5) A=0.5(0.5)
+nuc-97-145,no_ground_state_radiation,B+~100;B+SF<3e-5;A ?
+nuc-97-146,xray_lines_in_gamma_response,6
+nuc-97-147,api_branch_operator_lost,EC=99.994(0.003) A=0.006(0.003)
+nuc-97-148,xray_lines_in_gamma_response,12
+nuc-97-149,radiation_parent_at_unknown_offset,114
+nuc-97-149,no_ground_state_radiation,B+~100;A ?
+nuc-97-150,xray_lines_in_gamma_response,6
+nuc-97-151,radiation_parent_at_unknown_offset,48
+nuc-97-151,no_ground_state_radiation,A ?; EC ?
+nuc-97-152,xray_lines_in_gamma_response,6
+nuc-97-153,xray_lines_in_gamma_response,6
+nuc-97-153,gamma_no_final_level,1
+nuc-97-154,xray_lines_in_gamma_response,6
+nuc-97-155,no_ground_state_radiation,B-=?;A ?
+nuc-97-156,no_ground_state_radiation,B- ?
+nuc-98-139,half_life_gt3sigma,3.6 sigma; NUBASE2020 0.8 s 0.2; ENSDF 2.1 s 3 (15-Mar-2006)
+nuc-98-139,radiation_parent_halflife_mismatch,decay_rads 2.1 s; NUBASE2020 0.8 s
+nuc-98-140,no_ground_state_radiation,SF=97.5 14;A=2.5 14
+nuc-98-142,half_life_1to3sigma,2.7 sigma; NUBASE2020 40.3 s 0.9; ENSDF 1.00 m 12 (27-Sep-2024)
+nuc-98-143,half_life_1to3sigma,2.0 sigma; NUBASE2020 2.35 m 0.18; ENSDF 3.78 m 70 (30-Sep-2015)
+nuc-98-143,api_branch_operator_lost,EC+B+=75 A=25
+nuc-98-143,radiation_parent_halflife_mismatch,decay_rads 226.8 s; NUBASE2020 141 s
+nuc-98-144,api_branch_operator_lost,A=61(3) EC+B+=39(3) SF=0.014
+nuc-98-148,xray_lines_in_gamma_response,6
+nuc-98-149,xray_lines_in_gamma_response,6
+nuc-98-150,xray_lines_in_gamma_response,1
+nuc-98-151,xray_lines_in_gamma_response,6
+nuc-98-152,xray_lines_in_gamma_response,1
+nuc-98-153,xray_lines_in_gamma_response,6
+nuc-98-154,xray_lines_in_gamma_response,6
+nuc-98-158,api_branch_operator_lost,SF=100 A=0.000001
+nuc-98-158,no_ground_state_radiation,SF=100;A ?;2B- ?
+nuc-99-142,no_ground_state_radiation,A~100;B+ ?
+nuc-99-144,api_branch_operator_lost,A=61(6) EC+B+=39(6) SF=1
+nuc-99-144,radiation_parent_at_unknown_offset,4
+nuc-99-144,no_ground_state_radiation,A=61 6;B+ ?;SF<1
+nuc-99-147,radiation_parent_at_unknown_offset,1
+nuc-99-147,no_ground_state_radiation,B+=90.1 18;A=9.9 18;B+SF~0.003
+nuc-99-148,jp_differs,NUBASE2020 (7/2+); ENSDF (3/2-) (31-Mar-2014)
+nuc-99-148,radiation_parent_at_unknown_offset,3
+nuc-99-148,no_ground_state_radiation,B+~93;A~7;SF ?
+nuc-99-150,xray_lines_in_gamma_response,6
+nuc-99-151,api_branch_operator_lost,EC=97 A=3
+nuc-99-151,radiation_parent_at_unknown_offset,243
+nuc-99-151,xray_lines_in_gamma_response,6
+nuc-99-152,xray_lines_in_gamma_response,6
+nuc-99-153,jp_differs,NUBASE2020 (4+); ENSDF (5-) (1-Jan-2021)
+nuc-99-153,xray_lines_in_gamma_response,12
+nuc-99-154,xray_lines_in_gamma_response,6
+nuc-99-155,api_branch_operator_lost,A=100 B-=0.000174(0.000008) SF=0.000003
+nuc-99-155,isomer_rows_dropped,183
+nuc-99-155,xray_lines_in_gamma_response,6
+nuc-99-157,half_life_gt3sigma,179.4 sigma; NUBASE2020 7.6 h; ENSDF 25.4 m 24 (22-Mar-2017)
+nuc-99-157,radiation_parent_at_unknown_offset,210
+nuc-99-157,no_ground_state_radiation,B-~100;B-SF=0.002
+nuc-100-141,api_branch_operator_lost,SF=78 A=14 EC=12
+nuc-100-141,no_ground_state_radiation,SF=?;A<14;B+<12
+nuc-100-142,no_ground_state_radiation,SF~100;A ?
+nuc-100-143,api_branch_operator_lost,A=91(3) EC+B+=10 SF=9(1)
+nuc-100-144,api_branch_operator_lost,SF=97 EC=2 A=1
+nuc-100-144,no_ground_state_radiation,SF>97;B+<2;A<1
+nuc-100-145,api_branch_operator_lost,A=100 EC+B+=11.5 SF=0.3
+nuc-100-146,api_branch_operator_lost,A=93.2(0.6) SF=6.4(0.5) EC+B+=1.3
+nuc-100-147,api_branch_operator_lost,A=64 EC+B+=36
+nuc-100-147,isomer_rows_dropped,1
+nuc-100-148,api_branch_operator_lost,A=100 EC=7 SF=0.1(0.05)
+nuc-100-149,half_life_1to3sigma,1.7 sigma; NUBASE2020 1.6 m 0.1; ENSDF 2.05 m 25 (12-Oct-2023)
+nuc-100-149,api_branch_operator_lost,EC+B+=84(1) A=16(1)
+nuc-100-150,api_branch_operator_lost,A=90 EC=10 SF=0.0069(0.001)
+nuc-100-151,xray_lines_in_gamma_response,12
+nuc-100-152,xray_lines_in_gamma_response,1
+nuc-100-153,xray_lines_in_gamma_response,6
+nuc-100-154,xray_lines_in_gamma_response,6
+nuc-100-155,xray_lines_in_gamma_response,6
+nuc-100-157,xray_lines_in_gamma_response,6
+nuc-100-158,no_ground_state_radiation,SF~100;A ?
+nuc-100-159,no_ground_state_radiation,SF=100
+nuc-101-143,api_branch_operator_lost,A=100 EC+B+=14
+nuc-101-143,no_ground_state_radiation,A~100;B+ ?;B+SF<14
+nuc-101-145,radiation_parent_at_unknown_offset,8
+nuc-101-145,no_ground_state_radiation,A=100
+nuc-101-146,api_branch_operator_lost,A=99.9 SF=0.1
+nuc-101-146,radiation_parent_at_unknown_offset,2
+nuc-101-148,api_branch_operator_lost,A=75(5) EC+B+=25 SF
+nuc-101-150,api_branch_operator_lost,EC+B+=90(1) A=10(1)
+nuc-101-150,isomer_rows_dropped,16
+nuc-101-151,no_ground_state_radiation,B+~100;A ?
+nuc-101-152,xray_lines_in_gamma_response,6
+nuc-101-152,radiation_parent_halflife_mismatch,decay_rads 360 s; NUBASE2020 720 s
+nuc-101-153,no_ground_state_radiation,B+~100;A ?
+nuc-101-154,xray_lines_in_gamma_response,6
+nuc-101-155,api_branch_operator_lost,EC=90.8(0.7) A=9.2(0.7) SF=3
+nuc-101-155,xray_lines_in_gamma_response,6
+nuc-101-156,api_branch_operator_lost,EC=85(3) A=15(3) SF=1
+nuc-101-156,xray_lines_in_gamma_response,12
+nuc-101-157,xray_lines_in_gamma_response,6
+nuc-101-158,api_branch_operator_lost,SF=100 A=1.3
+nuc-101-158,no_ground_state_radiation,SF~100;A ?
+nuc-101-159,half_life_gt3sigma,4.2 sigma; NUBASE2020 27.8 d 0.8; ENSDF 31.8 d 5 (1-Oct-1998)
+nuc-101-159,api_branch_operator_lost,SF=42 A=25 EC=23
+nuc-101-159,no_ground_state_radiation,SF~100;A<5;EC<5;B-<3.5
+nuc-102-146,no_ground_state_radiation,SF ?
+nuc-102-147,half_life_gt3sigma,13.6 sigma; NUBASE2020 57 us 12; ENSDF 38.1 ms 28 (12-Oct-2023)
+nuc-102-147,api_branch_operator_lost,A=100 SF=0.23 ECP
+nuc-102-147,radiation_parent_halflife_mismatch,decay_rads 0.0381 s; NUBASE2020 5.7e-05 s
+nuc-102-148,api_branch_operator_lost,SF=100 A=2
+nuc-102-148,no_ground_state_radiation,SF~100;A ?;B+ ?
+nuc-102-149,api_branch_operator_lost,A=91 SF=0.0014 EC+B+=0
+nuc-102-149,isomer_rows_dropped,2
+nuc-102-150,isomer_rows_dropped,19
+nuc-102-151,api_branch_operator_lost,A=55(3) EC+B+=45(3)
+nuc-102-151,radiation_parent_at_unknown_offset,47
+nuc-102-151,xray_lines_in_gamma_response,6
+nuc-102-152,isomer_rows_dropped,19
+nuc-102-152,radiation_parent_at_unknown_offset,32
+nuc-102-153,xray_lines_in_gamma_response,6
+nuc-102-155,api_branch_operator_lost,A=85(15) EC=30 SF=1.5
+nuc-102-155,xray_lines_in_gamma_response,1
+nuc-102-156,no_ground_state_radiation,SF~100;A ?
+nuc-102-157,api_branch_operator_lost,A=75(4) EC+B+=25(4) SF=10
+nuc-102-158,no_ground_state_radiation,SF=100
+nuc-102-160,no_ground_state_radiation,SF=100;A ?
+nuc-103-149,api_branch_operator_lost,EC+B+=60 A=40 SF=2
+nuc-103-150,radiation_parent_at_unknown_offset,1
+nuc-103-151,half_life_gt3sigma,3.0 sigma; NUBASE2020 12.0 s 0.9; ENSDF 18.1 s 18 (31-Jan-2019)
+nuc-103-151,api_branch_operator_lost,A=71.7(1.9) EC+B+=28.3(1.9) SF=0.1
+nuc-103-151,radiation_parent_halflife_mismatch,decay_rads 18.1 s; NUBASE2020 12 s
+nuc-103-152,api_branch_operator_lost,A=99.7(0.1) EC=0.3(0.1) SF=0.1
+nuc-103-152,isomer_rows_dropped,2
+nuc-103-152,radiation_parent_at_unknown_offset,5
+nuc-103-152,gamma_no_final_level,3
+nuc-103-153,api_branch_operator_lost,A=85(10) EC=15(10) SF=0.03
+nuc-103-154,half_life_gt3sigma,5.0 sigma; NUBASE2020 6.0 s 0.4; ENSDF AP 4 s (1-Mar-2012)
+nuc-103-154,api_branch_operator_lost,A=100 EC=15 SF=0.033
+nuc-103-154,radiation_parent_halflife_mismatch,decay_rads 4 s; NUBASE2020 6 s
+nuc-103-158,no_ground_state_radiation,SF~100;A ?
+nuc-103-159,api_branch_operator_lost,SF=10 A EC+B+
+nuc-103-159,no_ground_state_radiation,B+=?;SF<10;A ?
+nuc-103-161,api_branch_operator_lost,SF=100
+nuc-103-163,no_ground_state_radiation,SF=100
+nuc-104-149,api_branch_operator_lost,SF=83(6) A=17(6)
+nuc-104-150,api_branch_operator_lost,SF=100 A=1.5
+nuc-104-150,no_ground_state_radiation,SF~100;A<1.5
+nuc-104-151,api_branch_operator_lost,SF=58(9) A=42(9) EC+B+=1
+nuc-104-153,isomer_rows_dropped,2
+nuc-104-155,api_branch_operator_lost,A=92(2) SF=8(2)
+nuc-104-156,no_ground_state_radiation,SF~100;A ?;B+ ?
+nuc-104-157,half_life_gt3sigma,21.9 sigma; NUBASE2020 2.1 s 0.2; ENSDF 68 s 3 (1-Jan-2018)
+nuc-104-157,radiation_parent_at_unknown_offset,2
+nuc-104-157,no_ground_state_radiation,SF=82 4;A=18 4
+nuc-104-158,half_life_gt3sigma,5.0 sigma; NUBASE2020 250 ms 100; ENSDF 2.3 s 4 (1-Aug-2001)
+nuc-104-158,no_ground_state_radiation,SF~100
+nuc-104-159,api_branch_operator_lost,A=30 SF
+nuc-104-159,no_ground_state_radiation,SF~100;A ?
+nuc-104-161,api_branch_operator_lost,SF=100 A=0.2
+nuc-104-161,no_ground_state_radiation,SF~100;A ?
+nuc-104-163,api_branch_operator_lost,SF=100 A=33.3
+nuc-104-163,no_ground_state_radiation,SF=100
+nuc-105-150,half_life_1to3sigma,2.6 sigma; NUBASE2020 54 ms; ENSDF 1.6 s +6-4 (1-Nov-2011)
+nuc-105-150,api_branch_operator_lost,A=80 SF=20
+nuc-105-150,no_ground_state_radiation,SF~67;A ?
+nuc-105-152,api_branch_operator_lost,A=94 SF=6
+nuc-105-152,isomer_rows_dropped,1
+nuc-105-153,half_life_gt3sigma,3.5 sigma; NUBASE2020 2.17 s 0.36; ENSDF 4.3 s 5 (25-Aug-2017)
+nuc-105-153,radiation_parent_at_unknown_offset,1
+nuc-105-153,radiation_parent_halflife_mismatch,decay_rads 4.3 s; NUBASE2020 2.17 s
+nuc-105-155,api_branch_operator_lost,A=90.4(0.6) SF=9.6(0.6) EC=2.5
+nuc-105-156,half_life_1to3sigma,2.7 sigma; NUBASE2020 4.7 s 1.0; ENSDF 1.8 s +4-3 (1-Jan-2018)
+nuc-105-156,radiation_parent_halflife_mismatch,decay_rads 1.8 s; NUBASE2020 4.7 s
+nuc-105-161,no_ground_state_radiation,A ?;SF=?;B+ ?
+nuc-105-162,api_branch_operator_lost,SF=100 A=25
+nuc-105-162,no_ground_state_radiation,SF=100
+nuc-105-165,half_life_1to3sigma,1.3 sigma; NUBASE2020 1.7 h 1.0; ENSDF 15 h +10-4 (31-Jan-2019)
+nuc-105-165,radiation_parent_halflife_mismatch,decay_rads 5.4e+04 s; NUBASE2020 6120 s
+nuc-106-152,api_branch_operator_lost,SF=90(10) A=20
+nuc-106-152,no_ground_state_radiation,SF~100;A ?
+nuc-106-153,half_life_1to3sigma,1.5 sigma; NUBASE2020 402 ms 56; ENSDF 0.29 s 5 (1-Aug-2011)
+nuc-106-153,api_branch_operator_lost,A=90(10) SF=20 EC=13
+nuc-106-154,half_life_1to3sigma,1.4 sigma; NUBASE2020 4.95 ms 0.33; ENSDF 3.6 ms 9 (1-Oct-1998)
+nuc-106-156,api_branch_operator_lost,SF=78 A=22
+nuc-106-156,no_ground_state_radiation,SF=94 6;A ?
+nuc-106-158,half_life_1to3sigma,1.1 sigma; NUBASE2020 78 ms 25; ENSDF 37 ms +27-11 (25-Nov-2006)
+nuc-106-158,api_branch_operator_lost,SF=100 A=36
+nuc-106-158,no_ground_state_radiation,SF>80;A ?
+nuc-106-159,half_life_1to3sigma,1.3 sigma; NUBASE2020 9.2 s 1.6; ENSDF 14.4 s +37-25 (1-Jan-2018)
+nuc-106-159,api_branch_operator_lost,A=50 SF=50
+nuc-106-159,radiation_parent_at_unknown_offset,4
+nuc-106-159,no_ground_state_radiation,A>50;SF ?
+nuc-106-160,api_branch_operator_lost,SF=100
+nuc-106-160,no_ground_state_radiation,SF>90
+nuc-106-161,no_ground_state_radiation,SF=83;A=17
+nuc-106-163,half_life_1to3sigma,1.1 sigma; NUBASE2020 5 m 2; ENSDF 1.3E2 s +10-4 (14-Sep-2021)
+nuc-106-163,api_branch_operator_lost,A=100 SF=15
+nuc-106-163,radiation_parent_halflife_mismatch,decay_rads 130 s; NUBASE2020 300 s
+nuc-107-153,api_branch_operator_lost,A=100 EC=18 SF=18
+nuc-107-155,radiation_parent_at_unknown_offset,4
+nuc-107-155,no_ground_state_radiation,A~100;SF<20
+nuc-107-157,radiation_parent_halflife_mismatch,decay_rads 0.44 s; NUBASE2020 1.07 s
+nuc-107-158,no_ground_state_radiation,A=?
+nuc-107-159,half_life_1to3sigma,2.3 sigma; NUBASE2020 10.6 s 2.2; ENSDF 2.1 s +29-8 (31-Jan-2019)
+nuc-107-159,radiation_parent_halflife_mismatch,decay_rads 2.1 s; NUBASE2020 10.6 s
+nuc-107-160,api_branch_operator_lost,A=100 SF=8
+nuc-107-160,no_ground_state_radiation,A=100
+nuc-107-163,radiation_parent_halflife_mismatch,decay_rads 60 s; NUBASE2020 228 s
+nuc-107-164,api_branch_operator_lost,A=100 SF=25
+nuc-107-164,radiation_parent_halflife_mismatch,decay_rads 1.5 s; NUBASE2020 2.9 s
+nuc-107-171,api_branch_operator_lost,SF=100 A=50
+nuc-107-171,no_ground_state_radiation,SF~100; A ?
+nuc-108-156,half_life_1to3sigma,2.3 sigma; NUBASE2020 0.7 s 0.3; ENSDF AP 0.8 ms (1-Nov-1998)
+nuc-108-156,radiation_parent_halflife_mismatch,decay_rads 0.0008 s; NUBASE2020 0.7 s
+nuc-108-157,radiation_parent_at_unknown_offset,2
+nuc-108-157,no_ground_state_radiation,A~100;SF ?
+nuc-108-159,api_branch_operator_lost,A=100
+nuc-108-160,no_ground_state_radiation,A~100
+nuc-108-161,api_branch_operator_lost,A=100 SF=5
+nuc-108-162,api_branch_operator_lost,SF=50 A=50
+nuc-108-163,api_branch_operator_lost,A=100 SF=15
+nuc-108-165,api_branch_operator_lost,A=100 SF=12.5
+nuc-108-165,radiation_parent_halflife_mismatch,decay_rads 0.51 s; NUBASE2020 1.06 s
+nuc-108-167,api_branch_operator_lost,A=100 SF=20
+nuc-108-169,api_branch_operator_lost,SF=100 A=50
+nuc-108-169,no_ground_state_radiation,SF~100; A ?
+nuc-108-170,api_branch_operator_lost,SF=100 A=50
+nuc-108-170,no_ground_state_radiation,SF~100; A ?
+nuc-109-157,api_branch_operator_lost,A=75 SF=25
+nuc-109-157,no_ground_state_radiation,A~100;SF ?
+nuc-109-161,radiation_parent_halflife_mismatch,decay_rads 0.48 s; NUBASE2020 0.8 s
+nuc-109-165,radiation_parent_halflife_mismatch,decay_rads 0.44 s; NUBASE2020 0.85 s
+nuc-109-166,api_branch_operator_lost,A=100 SF=25
+nuc-109-166,radiation_parent_halflife_mismatch,decay_rads 0.02 s; NUBASE2020 0.031 s
+nuc-109-168,half_life_1to3sigma,1.5 sigma; NUBASE2020 9 s 6; ENSDF 4 ms +4-1 (14-Sep-2021)
+nuc-109-168,api_branch_operator_lost,SF=100 A=20
+nuc-109-168,no_ground_state_radiation,SF=100;A ?
+nuc-109-173,api_branch_operator_lost,A=100 SF=50
+nuc-109-173,no_ground_state_radiation,A~100; SF ?
+nuc-110-157,no_ground_state_radiation,A=100
+nuc-110-159,api_branch_operator_lost,A=100 SF=25
+nuc-110-160,isomer_rows_dropped,4
+nuc-110-161,half_life_1to3sigma,2.7 sigma; NUBASE2020 144 ms 53; ENSDF 1.6 ms +4-3 (14-Sep-2021)
+nuc-110-161,radiation_parent_halflife_mismatch,decay_rads 0.0016 s; NUBASE2020 0.144 s
+nuc-110-163,api_branch_operator_lost,A=100 SF=17
+nuc-110-167,api_branch_operator_lost,A=100 SF=12.5
+nuc-110-167,radiation_parent_halflife_mismatch,decay_rads 0.0035 s; NUBASE2020 0.006 s
+nuc-110-169,api_branch_operator_lost,SF=88.5 A=12.5
+nuc-110-170,no_ground_state_radiation,SF=100
+nuc-110-172,api_branch_operator_lost,A=100 SF=50
+nuc-110-172,no_ground_state_radiation,A~100; SF ?
+nuc-111-163,radiation_parent_halflife_mismatch,decay_rads 0.012 s; NUBASE2020 0.02 s
+nuc-111-167,radiation_parent_halflife_mismatch,decay_rads 0.0042 s; NUBASE2020 0.008 s
+nuc-111-168,api_branch_operator_lost,A=100 SF=25
+nuc-111-168,radiation_parent_halflife_mismatch,decay_rads 0.09 s; NUBASE2020 0.17 s
+nuc-111-175,api_branch_operator_lost,A=100 SF=54
+nuc-111-175,no_ground_state_radiation,A~100;SF ?
+nuc-112-165,api_branch_operator_lost,A=100 SF=17
+nuc-112-169,api_branch_operator_lost,A=100 SF=12.5
+nuc-112-170,api_branch_operator_lost,SF=100 A=7
+nuc-112-170,no_ground_state_radiation,SF~100; A ?
+nuc-112-172,api_branch_operator_lost,SF=100 A=3
+nuc-112-172,no_ground_state_radiation,SF=100
+nuc-112-173,api_branch_operator_lost,A=100 SF=6
+nuc-112-174,api_branch_operator_lost,A=100 SF=50
+nuc-112-174,no_ground_state_radiation,A~100;SF ?
+nuc-113-165,radiation_parent_halflife_mismatch,decay_rads 0.0014 s; NUBASE2020 0.0023 s
+nuc-113-169,radiation_parent_halflife_mismatch,decay_rads 0.07 s; NUBASE2020 0.14 s
+nuc-113-170,api_branch_operator_lost,A=100 SF=25
+nuc-113-170,radiation_parent_halflife_mismatch,decay_rads 0.07 s; NUBASE2020 0.14 s
+nuc-113-172,half_life_gt3sigma,3.1 sigma; NUBASE2020 4.6 s 1.1; ENSDF 0.93 s +45-23 (14-Sep-2021)
+nuc-113-172,api_branch_operator_lost,A=100 SF=5
+nuc-113-172,radiation_parent_halflife_mismatch,decay_rads 0.93 s; NUBASE2020 4.6 s
+nuc-113-177,api_branch_operator_lost,A=100 SF=50
+nuc-113-177,no_ground_state_radiation,A~100; SF<50
+nuc-114-170,api_branch_operator_lost,SF=100 A=25
+nuc-114-170,no_ground_state_radiation,SF~100;A ?
+nuc-114-171,api_branch_operator_lost,A=100 SF=12.5
+nuc-114-171,radiation_parent_halflife_mismatch,decay_rads 0.101 s; NUBASE2020 0.21 s
+nuc-114-173,api_branch_operator_lost,A=100 SF=5
+nuc-114-174,api_branch_operator_lost,A=100 SF=3
+nuc-114-175,api_branch_operator_lost,A=100 SF=6
+nuc-114-176,api_branch_operator_lost,EC+B+=100 SF=50 A=50
+nuc-114-176,no_ground_state_radiation,A~100; SF ?; B+<50
+nuc-115-172,api_branch_operator_lost,A=100 SF=25
+nuc-115-172,radiation_parent_halflife_mismatch,decay_rads 0.037 s; NUBASE2020 0.06 s
+nuc-115-174,api_branch_operator_lost,A=100 SF=5
+nuc-116-174,api_branch_operator_lost,A=100 SF=8
+nuc-116-175,api_branch_operator_lost,A=100 SF=20
+nuc-116-176,api_branch_operator_lost,A=100 SF=9
+nuc-116-177,api_branch_operator_lost,A=100 SF=12.5
+nuc-117-176,api_branch_operator_lost,A=100 SF=6
+nuc-118-175,no_ground_state_radiation,A ?
+nuc-118-176,api_branch_operator_lost,A=100 SF=20
+nuc-118-177,no_ground_state_radiation,A~100

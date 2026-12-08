@@ -1,0 +1,714 @@
+                                              Isomeric excitation energy for 99 Inm from mass spectrometry
+                                                   reveals constant trend next to doubly magic 100 Sn
+                                                     L. Nies,1, 2, ∗ D. Atanasov,1, † M. Athanasakis-Kaklamanakis,1, 3 M. Au,1, 4
+                                                       K. Blaum,5 J. Dobaczewski,6, 7 B. S. Hu,8 J. D. Holt,8, 9 J. Karthein,10
+                                                  I. Kulikov,11 Yu. A. Litvinov,11, 12 D. Lunney,13 V. Manea,13 T. Miyagi,14, 12, 5
+                                              M. Mougeot,1, 5, ‡ L. Schweikhard,2 A. Schwenk,14, 12, 5 K. Sieja,15 and F. Wienholtz14
+                                             1
+                                               European Organization for Nuclear Research (CERN), 1211 Geneva 23, Switzerland
+                                                     2
+                                                       Institut für Physik, Universität Greifswald, 17487 Greifswald, Germany
+                                                  3
+                                                    KU Leuven, Instituut voor Kern- en Stralingsfysica, B-3001 Leuven, Belgium
+
+
+
+
+arXiv:2306.02033v1 [nucl-ex] 3 Jun 2023
+                                                           4
+                                                             Johannes Gutenberg-Universität Mainz, 55128 Mainz, Germany
+                                                           5
+                                                             Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany
+                                                                      6
+                                                                        School of Physics, Engineering and Technology,
+                                                                          University of York, Heslington, York, UK
+                                                                  7
+                                                                    Institute of Theoretical Physics, Faculty of Physics,
+                                                                           University of Warsaw, Warsaw, Poland
+                                                                     8
+                                                                       TRIUMF, Vancouver, British Columbia, Canada
+                                                      9
+                                                        Department of Physics, McGill University, Montreal, Quebec, Canada
+                                                        10
+                                                           Massachusetts Institute of Technology, Cambridge, MA-02139, USA
+                                                11
+                                                   GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany
+                                                             12
+                                                                ExtreMe Matter Institute EMMI, GSI Helmholtzzentrum für
+                                                                Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                      13
+                                                         Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+                                          14
+                                             Institut für Kernphysik, Technische Universität Darmstadt, 64289 Darmstadt, Germany
+                                                 15
+                                                    IPHC, CNRS/IN2P3 et Université de Strasbourg, F-67037 Strasbourg, France
+                                                                                (Dated: June 6, 2023)
+                                                                                      Abstract
+                                             The excitation energy of the 1/2− isomer in 99In at N = 50 is measured to be 671(37) keV and
+                                          the mass uncertainty of the 9/2+ ground state is significantly reduced using the ISOLTRAP mass
+                                          spectrometer at ISOLDE/CERN. The measurements exploit a major improvement in the resolution
+                                          of the multi-reflection time-of-flight mass spectrometer. The results reveal an intriguing constancy
+                                          of the 1/2− isomer excitation energies in neutron-deficient indium that persists down to the N = 50
+                                          shell closure, even when all neutrons are removed from the valence shell. This trend is used to
+                                          test large-scale shell model, ab initio, and density functional theory calculations. The models
+                                          have difficulties describing both the isomer excitation energies and ground-state electromagnetic
+                                          moments along the indium chain.
+
+
+                                             Considerable experimental and theo-              cupy are expected to enhance the effect of
+                                          retical efforts have concentrated on the            proton-neutron pairing, while the proxim-
+                                          region around 100Sn [1], the heaviest               ity of the double shell closure and proton
+                                          known self-conjugate and doubly magic nu-           drip line make it a unique laboratory to test
+                                          cleus (N = Z = 50), including decay spec-           our understanding of the strong interaction.
+                                          troscopy [2–9], laser spectroscopy [10–12],         However, core-excitation effects, i.e. the pro-
+                                          Coulomb excitation studies [13–15], and mass        motion of nucleons across shell gaps, can
+                                          measurements [16–19]. The similar valence           complicate the single- or few-particle picture
+                                          orbitals that the protons and neutrons oc-          even near shell closures, making accurate the-
+
+                                                                                          1
+oretical predictions difficult.                  to ab initio calculations using the valence-
+    Theoretical approaches to calculate the      space in-medium similarity renormalization
+properties of neutron-deficient nuclei near      group (VS-ISMRG) [29, 30] and the CCSM
+100
+   Sn are computationally costly due to the      method [31]. Advances in these methods are
+large configuration space required. Neverthe-    not only of interest for nuclear shell structure
+less, the large-scale shell model (LSSM), the    investigations but are also frequently used
+Monte Carlo Shell Model, and ab initio ap-       in metrology, atomic physics, and quantum
+proaches have been successfully used in the      chemistry [32–34].
+tin region to describe, e.g., β-decay rates,         The neutron-deficient indium isotopes
+quadrupole collectivity, and the enhanced        were produced at the ISOLDE radioactive
+magicity in 132Sn [4, 20–24].                    ion beam facility at CERN [35, 36] by im-
+    In the indium isotopic chain, the single     pinging a 1.4 GeV proton beam onto a thick
+proton hole below the Z = 50 shell closure       lanthanum carbide target. Elements pro-
+provides insight into the effective proton-      duced by fission, spallation, and fragmenta-
+neutron interaction. Mass measurements of        tion diffused out of the heated target into
+the ground states in 99In and 100In were         a hot tantalum tube, where they were ion-
+recently used to test ab initio calculations     ized by the hot surface and through an
+extended to a medium-mass odd-Z isotopic         element-selective two-step laser scheme pro-
+chain [18], thus providing valuable input for    vided by ISOLDE-RILIS [37].             The ra-
+shell-model coupled-cluster (CCSM) calcu-        dioactive ion beam was then extracted at
+lations [25]. Moreover, recent results from      30 keV, mass separated, and delivered to
+laser spectroscopy revealed the emergence        the ISOLTRAP experiment [38].             There
+of nuclear collectivity in neutron-rich in-      it was cooled and bunched in a linear
+dium isotopes, with the 9/2+ ground state        radio-frequency quadrupole cooler/buncher
+abruptly departing the single-particle limit     (RFQ-cb) [39]. The bunched beam was then
+below N = 82 [10].                               sent at 3.2 keV to the multi-reflection time-of-
+    Nuclear isomers are particularly impor-      flight mass spectrometer (MR-ToF MS) [40].
+tant for nuclear-structure studies [26] and      After capturing the bunches using the in-trap
+their long lifetimes allow access to a broader   lift technique and storage of a few tens of mil-
+range of experimental techniques. Measure-       liseconds, the beam was ejected [41] and an-
+ments on the N = 50 isomer are an important      alyzed by single-ion counting with a time-of-
+milestone because they will reveal the effects   flight detector. For calibration and optimiza-
+of completely removing neutron excitations       tion, 85Rb+ and 133Cs+ ions from an offline
+from the valence space, especially compared      source were used.
+to N = 82. Its excitation energy will provide        The mass m of the ion of interest is
+direct access to the energy difference between   extracted from its measured time of flight
+the configurations in which the proton hole      t, compared to two reference masses m1
+occupies the πg9/2 orbital (ground state) and    and m2 with √ flight times t1 and t2 , respec-
+πp1/2 orbital (isomer).                          tively:       m = CToF ∆Ref + ΣRef /2, where
+                                                          √       √                 √       √
+    In this Letter, we present measurements of   ∆Ref = m1 − m2 ,           ΣRef = m1 + m2
+the isomeric excitation energies in neutron-     and CToF = (2t − t1 − t2 )/ [2(t1 − t2 )] [42].
+deficient indium isotopes, including the first   The excitation energy of an isomeric state
+determination of the excitation energy of        E = [(∆t/t0 )2 + 2∆t/t0 ] m0 c2 can be directly
+99 m
+  In at the N = 50 shell closure. The            related to the ToF difference ∆t with respect
+experimental results are compared to state-      to its ground state of mass m0 and ToF t0 ,
+of-the-art LSSM [27] and density functional      with c being the speed of light.
+theory (DFT) [28] calculations, as well as           To achieve the resolving power
+
+                                             2
+TABLE I. Mass-measurement results for the indium isotopes given as CToF values (with mass excess calculated) for the
+ground states and as ToF difference ∆t to the reference mass (with excitation energy calculated) for the isomeric states.
+Spin assignments J π , half-lifes, and reference masses are taken from the AME2020 [43] while the literature values marked
+with an asterisk are taken from Mougeot et al. [18]. Values marked with # are extrapolated or assigned from systematics.
+The uncertainties given for the mass excesses and the excitation energies correspond to statistical, followed by systematic
+uncertainties.
+                                                                                                  Mass excess or exc. energy (keV)
+ A        Jπ       Half-life        Ref. ions       CToF or ∆t (ns)                           This Letter               Literature
+ 99     9/2+ #     3.11(6) s   80Sr 19F+ , 133Cs+   0.499646429(355)stat (270)syst            −61431(12)stat (8)syst    −61429(77)∗
+        1/2− #       1 s#             99gsIn+       174(9)stat (4)syst                         671(33)stat (16)syst       400#(150#)
+ 100     6+ #      5.62(6) s   81Sr 19F+ , 85Rb+    0.499690777(350)stat (156)syst            −64191(11)stat (5)syst    −64 178.1(22)∗
+ 101    9/2+ #    15.1(11) s   82Sr 19F+ , 133Cs+   0.499677661(69)stat (99)syst              −68552.6(93)stat (28)syst −68545.4(47)∗
+        1/2− #      10 s#            101gsIn+       169.3(35)stat (17)syst                     658(14)stat (7)syst        668.0(108)∗
+
+
+
+R = t0 /(2∆tFWHM ) necessary to sepa-                                       104                    Data Set 2018
+rate the indium isomers, the capabilities of                                103
+the MR-ToF MS were greatly enhanced.                                        102
+An extended active and passive multi-                                       101
+
+
+
+                                                                Counts per bin
+mirror voltage stabilization system based                                   100
+on Refs. [44, 45] was implemented, which                                    104                    Data Set 2021
+reduced ∆tFWHM . This not only allowed                                      103
+stable continuous operation of the device                                   102
+for more than 70 hours but also a much                                      101
+higher number of revolutions, between 1500                                  100
+and 3000, increasing t0 . Furthermore, the                                        98.9225 98.9250 98.9275 98.9300 98.9325 98.9350
+initial ion-bunch emittance was optimized                                                       Atomic mass (u)
+by synchronizing the experimental cycle to
+                                                                     FIG. 1. Time-of-flight spectrum for the m/q =
+the 50 Hz AC power line and by fine-tuning
+                                                                     99 beam in the MR-ToF MS with a hyperEMG
+the RFQ-cb ejection with respect to its
+                                                                     fit [46] (red) to the data (see text for explana-
+radio-frequency field.
+                                                                     tion). The top panel shows the 2018 data set
+    Figure 1 shows the ToF spectrum for                              before the device improvements, and the lower
+the ISOLDE beam with mass-to-charge ra-
+                                                                     panel shows the data set from this paper. The
+tio m/q = 99 compared with the data set
+                                                                     black (dash-dotted) line highlights the ToF for
+from Ref. [18] to highlight the performance
+                                                                     the strontium fluoride molecule. The vertical red
+improvement. Surface-ionized contamination
+                                                                     lines show the ground state ToF (solid) and iso-
+(here 80Sr 19F+ ) was identified by calculating
+                                                                     meric state ToF (dashed) of 99In. The bin size
+its mass m from its observed flight time t and
+comparing it to the known values of potential                        is ∼ 73 µu.
+isotopes and molecules in the mass region.
+Indium was identified by its ToF and RILIS                           SrF+ molecule, thus quantifying the drifts
+laser on-off tests. With an average proton                           and allowing to correct the ToF spectrum
+current of 2.0 µA and about 3×1013 protons                           during the experiment, similar to Ref. [47].
+per pulse, roughly four 99In+ ions per second                        For the ToF of 50 ms thus obtained for
+were extracted from the target on average.                           the indium ions, the resulting ToF widths
+The ground-state-to-isomer ratio was deter-                          of ∆tFWHM ≈ 50 ns allowed a mass resolv-
+mined to be 13:1, resulting in less than 0.3                         ing power of 5 × 105 , an improvement fac-
+isomers per second delivered to the spectrom-                        tor of 2.5 compared to our previous experi-
+eter.                                                                ment [18]. The improvement helps not only
+    ToF drifts were eliminated by calculat-                          the direct measurement of nuclear isomers
+ing time-rolling averages of the reference                           and the isobaric purification for Penning-trap
+
+                                                            3
+                                                   Proton binding energy (MeV)
+measurements but also increases long-term
+operation stability.                                                             0.0
+    To extract the ground-state CToF value                                       -2.0
+and the excitation energy of the isomeric                                        -4.0      Z = 50 gap
+state, a simultaneous fit of 80Sr 19F+ and
+both 99In+ states was performed. Due to
+                                                                                 -6.0 5/2+
+the asymmetric nature of the ToF distribu-                                    -8.0    9/2+
+                                                                                      1/2
+tion, a multi-component exponentially mod-                                   -10.0    ISOLTRAP
+ified Gaussian probability density function
+                                                                                   50 52 54 56    58    60   62   64
+(“hyperEMG”) [46] was used. This approach                                               Neutron number N
+captures most of the tailing towards longer
+ToF, while small deviations from the model            FIG. 2.     Proton binding energies for nuclear
+in the tail showed no influence on the mean           states of the indium (Z = 49, green and purple)
+of the Gaussian contribution to the fit, i.e.         and antimony (Z = 51, blue) isotopic chains.
+the extracted absolute ToF values.                    Data taken from Ref. [43] (solid symbols) and
+    To study systematic effects on the data           this work (open symbols, red). The vertical
+evaluation method, radioactive ion beams              dashed lines indicate the spherical shell closure
+were taken for 99 ≤ m/q ≤ 101. The re-                at N = 50 and the sub-shell closure at N = 64.
+sults are listed in Table I. The contaminant
+SrF+ served as the first reference to deter-
+mine the CToF values, while 133Cs+ from an            states in indium and the 5/2+ states in anti-
+offline ion source was used as the second refer-      mony, also shown in Fig. 2. The present mea-
+ence. The relative production rates of the two        surements extend the data down to N = 50.
+indium states were similar along the investi-         Although the experimental binding energies
+gated chain, suggesting, in combination with          of the two states are not linear with neutron
+laser spectroscopy data [48], a 9/2+ and 1/2−         number, the splitting between the two states
+spin assignment to the ground and isomeric            is almost constant (including that of 99 In, de-
+states, respectively. This is furthermore sup-        termined in this work to be about 670 keV),
+ported by a recent gamma-spectroscopy ex-             only changing at the N = 64 sub-shell clo-
+periment of 99 In [9], which assigns spin 9/2+        sure. This is intriguing, considering the large
+to the dominantly produced state. The mass            variation in neutron number between N = 50
+measurement results are in excellent agree-           and N = 64.
+ment with previous studies [16–19], improv-              To investigate the origin of this constant
+ing the precision of our former 99 In ground-         trend, we performed LSSM calculations with
+state mass measurement by a factor of five.           the effective interaction above a 88Sr core
+Notably, the enhanced MR-ToF MS now                   employed previously to obtain β-decay half-
+achieved a similar precision as the Penning           lives around N = 82 [49, 50]. To study
+trap experiment from [18].                            neutron-deficient indium isotopes, the single-
+    In the simplest shell-model picture the           particle energies were adjusted to reproduce
+ground and isomeric states are formed by a            the spectrum of 91 Zr, while the Vg9/2 −g7/2
+proton hole in the πg9/2 and the πp1/2 shells,        T = 0 proton-neutron monopole interac-
+respectively, determining the spins and pari-         tion was made more attractive (by −600 keV)
+ties of the two states. The evolution of their        to match the observed shell evolution be-
+binding energies with neutron number, pre-            tween 91 Zr and 101 Sn. The calculations were
+sented in Fig. 2, is influenced by the filling        performed using the Strasbourg shell-model
+of the νd5/2 and νg7/2 neutron shells. The            codes Antoine and NATHAN [27, 51], max-
+Z = 50 shell gap is formed between the 9/2+           imally allowing for 4-particle–4-hole excita-
+
+                                               4
+                          Experiment                 LSSM                       excitation energy of the 1/2− isomeric state
+                          ISOLTRAP                   VS-IMSRG NNLOGO            an interesting benchmark for ab initio meth-
+                          CCSM NNLOGO                VS-IMSRG 1.8/2.0(EM)
+                          CCSM 1.8/2.0(EM)                                      ods, which have only recently been applied to
+                                       Neutron number N                         this region [18, 22, 25].
+                           50        52        54          56         58
+                                                                                    Thus, we present ab initio calculations
+                    2.0                                                         using the VS-IMSRG and also compare to
+                                                                                the CCSM results of Ref. [25], using the
+
+
+
+
+Exc. energy (MeV)
+                    1.5                                                         1.8/2.0(EM) [52, 53] and ∆NNLOGO inter-
+                    1.0                                                         actions [54]. The VS-IMSRG calculations are
+                                                                                performed in a 15 major-shell harmonic oscil-
+                    0.5                                                         lator (HO) space. For the three-nucleon ma-
+                                                                                trix elements, an additional E3max truncation
+                    0.0
+                                                                                is required, defined as the sum of three-body
+                -0.5                                                            HO principal quantum numbers. Here we use
+                           99       101        103         105       107        E3max = 24 which is sufficiently large in the
+                                          Mass number A                         A ∼ 100 region [55] to achieve converged re-
+                                                                                sults. To explicitly capture the effect of ex-
+FIG. 3. Excitation energies for the 1/2− states in                              citations across the N = Z = 50 gap, both
+odd-even neutron-deficient indium isotopes com-                                 the proton and neutron 1p1/2 , 1p3/2 , 1d5/2 ,
+pared to large-scale shell model and ab initio                                  0g7/2 , and 0g9/2 spaces were decoupled above
+calculations.   The CCSM results are taken                                      a 88 Se core using the multi-shell approach of
+from [25].                                                                      Ref. [56]. While the full valence-space diag-
+                                                                                onalization is impossible, up to 5-particle–5-
+                                                                                hole excitations across the N = Z = 50 gap
+tions for both neutrons and protons across                                      were included. We observed that the excita-
+the N = Z = 50 gap (3-particle–3-hole for                                       tion energies are converged to ≈70 keV with
+A = 105, 107). The excitation energies are                                      respect to the particle-hole truncation.
+converged within 50 keV in all nuclei. The                                          As shown in Fig. 3, the two employed in-
+resulting energy splitting, shown in blue in                                    teractions result in similar energy-splitting
+Fig. 3, is very close to the experimental re-                                   trends for both the VS-IMSRG and CCSM
+sults.                                                                          methods. The ∆NNLOGO interaction tends
+   The LSSM predicts states with very simi-                                     to be more accurate at the expense of a linear
+lar proton orbital occupation across the in-                                    decrease of excitation energy with N leading
+dium chain. The neutrons above N = 50                                           to an inversion, which is at odds with the
+are located predominantly in the νd5/2 and                                      data. On the other hand, the 1.8/2.0(EM)
+νg7/2 orbitals, having little effect on the pro-                                interaction reproduces the rather flat trend
+ton occupancy. The results indicate that the                                    of the splitting better and does not result in
+attractive monopole interaction between the                                     any state inversion, but overpredicts the mag-
+πg9/2 and the νg7/2 nucleons is roughly com-                                    nitude of the splitting.
+pensated by the sum of the likewise attrac-                                         The state crossing in 107 In from the calcu-
+tive T = 0 πp1/2 − νd5/2 and πp1/2 − νg7/2                                      lations with ∆NNLOGO can be understood
+monopoles, which is likely the reason for the                                   by comparing the diagonal monopole matrix
+similar energy splittings of the two states.                                    elements of the ∆NNLOGO and 1.8/2.0 (EM)
+The slight variations of the 1/2− energy may                                    valence-space interactions. Similar to what
+further relate to modifications of the relative                                 is found in the LSSM calculations, the flat-
+population of neutron orbitals along the iso-                                   ness of the excitation energies for the 1.8/2.0
+topic chain. This complex picture makes the                                     (EM) interaction results from the relevant
+
+                                                                            5
+                     Experiment         DFT-HF UNEDF1              chain with recent nuclear moment measure-
+                     ISOLTRAP           VS-IMSRG NNLOGO            ments from Ref. [10], compared to theoreti-
+                     LSSM               VS-IMSRG 1.8/2.0(EM)       cal calculations. (Note that for Ref. [10], the
+                              Neutron number N
+                      50 54 58 62 66 70 74 78 82                   VS-IMSRG calculations were performed in a
+
+
+
+
+Exc. energy (MeV)
+                 3.0 (a)                                           different valence space than the results shown
+                                                                   in Fig. 3, leading to a slightly different en-
+                 2.0                                               ergy splitting for A ≤ 107.) In addition, we
+                 1.0                                               extend the DFT calculations of Ref. [10] to
+                 0.0                                               N = 50. Those were performed within the
+                       100 105+ 110 115 120 Schmidt
+                                               125 limit
+                                                     130           Hartree-Fock approximation for both pro-
+                 6.5 (b) J = 9/2                                   tons and neutrons and thus they stagger
+ ( N)            6.0                                               with N owing to occupying consecutive in-
+                 5.5                                               dividual single-particle deformed neutron or-
+                 5.0                                               bitals. The complementary data shows an-
+                100 (c)
+                      99 103 107 111 115 119 123 127 131           other remarkable constancy: that of the mag-
+                  75 J = 9/2 +                                     netic dipole moments of the 9/2+ ground
+
+ Q (efm2)
+                                                                   state which are significantly lower than those
+                  50
+                                                                   expected in the single-particle configuration
+                  25                                               (the so-called Schmidt limit [59]), except for
+                   0 99 103 107 111 115 119 123 127 131            the value at the N = 82 closed shell. The ex-
+                                  Mass number A                    citation energy at N = 82, similar to N = 50,
+                                                                   stays rather constant. From the VS-IMSRG
+ FIG. 4. Isomer excitation energies (a) and                        calculations, this can be explained by the
+ ground-state electromagnetic moments (b and c)                    monopole strengths, which are almost the
+ of odd-even indium isotopes, compared to theo-                    same at N = 50 and N = 82, and are only
+ retical calculations. The experimental data are                   weakly dependent on the number of neutrons.
+ from [58] (black) and this work (red) for the ex-                    While the differences between the excita-
+ citation energies and from [10] for the moments.                  tion energy measurements and the DFT cal-
+ Both DFT-HF and VS-ISMRG calculations are                         culations are quite large for the density func-
+ from [10] and are extended in this work to reach                  tional UNEDF1 [60] used here, a rather con-
+ N = 50.                                                           stant trend remains at the same level as the
+                                                                   ab initio results (see Fig. 4a). We note that in
+ monopole matrix elements and the balanced                         the DFT calculations, the isomer excitation
+ occupancy of νg7/2 and νd5/2 . This simi-                         energy is directly related to the strength of
+ larity is reinforced by the observation that                      the spin-orbit interaction (see the discussion
+ both interactions reproduce the energy split-                     of the analogous excitation energy in silver
+ ting νg7/2 − νd5/2 of the single-neutron state                    isotopes [12]). Therefore, the measurements
+ in 101 Sn [57] within 100 keV. Although the                       presented in this Letter provide an important
+ relevant matrix elements are almost the same                      anchor point for future global readjustments
+ for 1.8/2.0 (EM) and ∆NNLOGO , the weaker                         of nuclear density functionals.
+ νp3/2 − νg7/2 monopole repulsion of the latter                       By including time-odd fields, the DFT ap-
+ reduces the mixing between νg7/2 and νd5/2 ,                      proach accurately reproduces the 9/2+ dipole
+ leading to a larger νg7/2 − νd5/2 splitting. In                   moments µ. In contrast, the LSSM and
+ this case, the filled νg7/2 configuration leads                   VS-IMSRG calculations underestimate the
+ to a linear decrease.                                             absolute value but reproduce the general
+    For a broader view, in Fig. 4 we show                          trend well (see Fig. 4b). The sudden in-
+ the energy splitting across the full indium                       crease of the magnetic moment at N = 82
+
+                                                               6
+is well described by the DFT calculations,       German Max Planck Society, the French
+which predict a similar occurrence at N = 50.    Institut National de Physique Nucléaire et
+Intriguingly, the LSSM and ab initio calcu-      de Physique des Particules (IN2P3), the
+lations show a much smoother evolution to-       European Research Council (ERC) under
+wards N = 50. While the excitation energy is     the European Union’s Horizon 2020 re-
+flat at N = 82 due to the cancellation of the    search and innovation programme (Grant
+monopoles in the VS-IMSRG calculations,          Agreements No. 682841 ‘ASTRUm’, 654002
+the 9/2+ dipole moments are much more sen-       ‘ENSAR2’, 101020842 ‘EUSTRONG’, and
+sitive to the neutron configuration.             861198 ‘LISA’), as well as the German
+    The DFT and LSSM calculations repro-         Federal Ministry of Education and Re-
+duce the quadrupole moments Q reasonably         search (BMBF; Grants No. 05P18HGCIA,
+well, while the VS-IMSRG describes nei-          05P21HGCI1, and 05P21RDFNB). L.N.
+ther the absolute values nor the trend (see      acknowledges support from the Wolfgang
+Fig. 4c). This is most likely due to collec-     Gentner Programme of the German Fed-
+tive effects that are not fully captured when    eral Ministry of Education and Research
+calculating the E2 matrix elements at the        (Grant No. 13E18CHA). This work was
+IMSRG(2) level [61].                             partially supported by the STFC Grant
+                                                 Nos. ST/P003885/1 and ST/V001035/1, by
+    In summary, the excitation energy of
+                                                 the Polish National Science Centre under
+the 1/2− isomer in 99In has been measured
+                                                 Contract No. 2018/31/B/ST2/02220, and by
+for the first time, thanks to significant up-
+                                                 a Leverhulme Trust Research Project Grant.
+grades of the ISOLTRAP MR-ToF MS at
+                                                 The VS-IMSRG computations were in part
+ISOLDE/CERN. The systematics of the iso-
+                                                 performed with an allocation of comput-
+mer excitation energy now reach the cru-
+                                                 ing resources at the Jülich Supercomput-
+cial N = 50 shell closure, confirming its con-
+                                                 ing Center and with an allocation of com-
+stancy - even with no neutrons left in the va-
+                                                 puting resources on Cedar at WestGrid and
+lence shell. The shell model and the ab initio
+                                                 Compute Canada using imsrg++ [62] and
+calculations using the 1.8/2.0(EM) interac-
+                                                 KSHELL [63] codes. We acknowledge the
+tion describe the constancy with the com-
+                                                 CSC-IT Center for Science Ltd., Finland,
+pensation of the monopole proton-neutron in-
+                                                 for allocating computational resources. This
+teractions, via a balanced occupation of the
+                                                 project was partly undertaken on the Viking
+valence neutron orbitals. The ∆NNLOGO
+                                                 Cluster, which is a high-performance com-
+interaction results in a different occupation
+                                                 puting facility provided by the University of
+and leads to a linear decrease with neutron
+                                                 York. We are grateful for computational sup-
+number, at odds with the experiment. Ex-
+                                                 port from the University of York High Perfor-
+amining the electromagnetic moments of the
+                                                 mance Computing service, Viking, and the
+9/2+ ground states and including DFT cal-
+                                                 Research Computing team.
+culations in the comparisons, we find that
+all models struggle to describe both energy
+and electromagnetic observables consistently.
+Measurements of nuclear moments of the
+1/2− and 9/2+ states down to N = 50 are             The experiment was conducted by M.A.-
+needed to further benchmark the trends pre-      K., M.Au, D.A., K.B., I.K., Yu.A.L., D.L.,
+dicted by the calculations, as well as future    V.M., M.M., L.N., and F.W. The theoret-
+theoretical developments.                        ical calculations were performed by J.D.,
+    We thank the ISOLDE technical group          B.S.H, J.D.H, T.M., A.S, and K.S. All au-
+and the ISOLDE Collaboration for their sup-      thors contributed to the preparation of the
+port. We acknowledge the support of the          manuscript.
+
+                                             7
+                                                         G. de France, G. F. Farrelly, F. Farinon,
+                                                         N. Goel, T. C. Habermann, R. Hoischen,
+ ∗  Lukas.Nies@cern.ch                                   R. Janik, M. Karny, A. Kaşkaş, I. M. Ko-
+ †  Present address:           LP2i Bordeaux,            jouharov, T. Kröll, Y. Litvinov, S. Myalski,
+    UMR5797,        Université de Bordeaux,             F. Nebel, S. Nishimura, C. Nociforo, J. Ny-
+    CNRS, France                                         berg, A. R. Parikh, A. Procházka, P. H.
+  ‡ University of Jyväskylä, Department of             Regan, C. Rigollet, H. Schaffner, C. Schei-
+    Physics, Accelerator laboratory, P.O. Box            denberger, S. Schwertel, P.-A. Söderström,
+    35(YFL) FI-40014 University of Jyväskylä,          S. J. Steer, A. Stolz, and P. Strmeň, Su-
+    Finland                                              perallowed Gamow–Teller decay of the dou-
+[1] T. Faestermann, M. Górska, and H. Grawe,            bly magic nucleus 100 Sn, Nature 486, 341
+    The structure of 100 Sn and neighbouring             (2012).
+    nuclei, Prog. Part. Nucl. Phys. 69, 85           [5] J. Park, R. Krücken, D. Lubos,
+    (2013).                                              R.      Gernhäuser,      M.     Lewitowicz,
+[2] I. G. Darby, R. K. Grzywacz, J. C.                   S. Nishimura, D. S. Ahn, H. Baba,
+    Batchelder, C. R. Bingham, L. Cartegni,              B. Blank, A. Blazhev, P. Boutachkov,
+    C. J. Gross, M. Hjorth-Jensen, D. T. Joss,           F. Browne, I. Čeliković, G. de France,
+    S. N. Liddick, W. Nazarewicz, S. Padgett,            P. Doornenbal, T. Faestermann, Y. Fang,
+    R. D. Page, T. Papenbrock, M. M. Raja-               N. Fukuda, J. Giovinazzo, N. Goel,
+    bali, J. Rotureau, and K. P. Rykaczewski,            M. Górska, H. Grawe, S. Ilieva, N. Inabe,
+    Orbital Dependent Nucleonic Pairing in the           T. Isobe, A. Jungclaus, D. Kameda, G. D.
+    Lightest Known Isotopes of Tin, Phys. Rev.           Kim, Y.-K. Kim, I. Kojouharov, T. Kubo,
+    Lett. 105, 162502 (2010).                            N. Kurz, G. Lorusso, K. Moschner,
+[3] G. Lorusso, A. Becerril, A. Amthor,                  D. Murai, I. Nishizuka, Z. Patel, M. M.
+    T. Baumann, D. Bazin, J. S. Berryman,                Rajabali, S. Rice, H. Sakurai, H. Schaffner,
+    B. A. Brown, R. H. Cyburt, H. L. Craw-               Y. Shimizu, L. Sinclair, P.-A. Söderström,
+    ford, A. Estrade, A. Gade, T. Ginter,                K. Steiger, T. Sumikama, H. Suzuki,
+    C. J. Guess, M. Hausmann, G. W. Hitt,                H. Takeda, Z. Wang, H. Watanabe, J. Wu,
+    P. F. Mantica, M. Matos, R. Meharchand,              and Z. Y. Xu, β decays of the heaviest
+    K. Minamisono, F. Montes, G. Perdikakis,             N = Z − 1 nuclei and proton instability of
+                                                         97 In, Phys. Rev. C 97, 051301 (2018).
+    J. Pereira, M. Portillo, H. Schatz, K. Smith,
+    J. Stoker, A. Stolz, and R. G. T. Zegers, β-     [6] K. Auranen, D. Seweryniak, M. Albers,
+    delayed proton emission in the 100 Sn region,        A. D. Ayangeakaa, S. Bottoni, M. P. Car-
+    Phys. Rev. C 86, 014313 (2012).                      penter, C. J. Chiara, P. Copp, H. M. David,
+[4] C. B. Hinke, M. Böhmer, P. Boutachkov,              D. T. Doherty, J. Harker, C. R. Hoffman,
+    T. Faestermann, H. Geissel, J. Gerl,                 R. V. F. Janssens, T. L. Khoo, S. A. Ku-
+    R. Gernhäuser, M. Górska, A. Gottardo,             vin, T. Lauritsen, G. Lotay, A. M. Rogers,
+    H. Grawe, J. L. Grebosz, R. Krücken,                J. Sethi, C. Scholey, R. Talwar, W. B. Wal-
+    N. Kurz, Z. Liu, L. Maier, F. Nowacki,               ters, P. J. Woods, and S. Zhu, Superallowed
+    S. Pietri, Z. Podolyák, K. Sieja, K. Steiger,       α decay to doubly magic 100 Sn, Phys. Rev.
+    K. Straub, H. Weick, H.-J. Wollersheim,              Lett. 121, 182501 (2018).
+    P. J. Woods, N. Al-Dahan, N. Alkhomashi,         [7] D. Lubos, J. Park, T. Faestermann,
+    A. Ataç, A. Blazhev, N. F. Braun,                   R. Gernhäuser, R. Krücken, M. Lewitow-
+    I. T. Čeliković, T. Davinson, I. Dillmann,         icz, S. Nishimura, H. Sakurai, D. S.
+    C. Domingo-Pardo, P. C. Doornenbal,                  Ahn, H. Baba, B. Blank, A. Blazhev,
+                                                         P. Boutachkov, F. Browne, I. Čeliković,
+
+
+                                                 8
+    G. de France, P. Doornenbal, Y. Fang,               Rajabali, S. Rice, H. Sakurai, H. Schaffner,
+    N. Fukuda, J. Giovinazzo, N. Goel,                  Y. Shimizu, L. Sinclair, P.-A. Söderström,
+    M. Górska, S. Ilieva, N. Inabe, T. Isobe,          K. Steiger, T. Sumikama, H. Suzuki,
+    A. Jungclaus, D. Kameda, Y. K. Kim,                 H. Takeda, Z. Wang, H. Watanabe, J. Wu,
+    I. Kojouharov, T. Kubo, N. Kurz, Y. K.              and Z. Y. Xu, Spectroscopy of 99 Cd and
+    Kwon, G. Lorusso, K. Moschner, D. Mu-               101 In from β decays of 99 In and 101 Sn, Phys.
+
+    rai, I. Nishizuka, Z. Patel, M. M. Raja-            Rev. C 102, 014304 (2020).
+    bali, S. Rice, H. Schaffner, Y. Shimizu,       [10] A. R. Vernon, R. F. Garcia Ruiz, T. Miyagi,
+    L. Sinclair, P.-A. Söderström, K. Steiger,        C. L. Binnersley, J. Billowes, M. L. Bissell,
+    T. Sumikama, H. Suzuki, H. Takeda,                  J. Bonnard, T. E. Cocolios, J. Dobaczewski,
+    Z. Wang, N. Warr, H. Watanabe, J. Wu,               G. J. Farooq-Smith, K. T. Flanagan,
+    and Z. Xu, Improved Value for the Gamow-            G. Georgiev, W. Gins, R. P. de Groote,
+    Teller Strength of the 100 Sn Beta Decay,           R. Heinke, J. D. Holt, J. Hustings,
+    Phys. Rev. Lett. 122, 222502 (2019).                A. Koszorús, D. Leimbach, K. M. Lynch,
+[8] J. Park, R. Krücken, D. Lubos,                     G. Neyens, S. R. Stroberg, S. G. Wilkins,
+    R.      Gernhäuser,     M.     Lewitowicz,         X. F. Yang, and D. T. Yordanov, Nuclear
+    S. Nishimura, D. S. Ahn, H. Baba,                   moments of indium isotopes reveal abrupt
+    B. Blank, A. Blazhev, P. Boutachkov,                change at magic number 82, Nature 607,
+    F. Browne, I. Čeliković, G. de France,            260 (2022).
+    P. Doornenbal, T. Faestermann, Y. Fang,        [11] X. Yang, S. Wang, S. Wilkins, and R. G.
+    N. Fukuda, J. Giovinazzo, N. Goel,                  Ruiz, Laser spectroscopy for the study of
+    M. Górska, H. Grawe, S. Ilieva, N. In-             exotic nuclei, Prog. Part. Nucl. Phys. 129,
+    abe, T. Isobe, A. Jungclaus, D. Kameda,             104005 (2023).
+    G. D. Kim, Y.-K. Kim, I. Kojouharov,           [12] R. de Groote, D. Nesterenko, A. Kankainen,
+    T. Kubo, N. Kurz, Y. K. Kwon, G. Lorusso,           M. Bissel, O. Beliuskina, J. Bonnard,
+    K. Moschner, D. Murai, I. Nishizuka, Z. Pa-         P. Campbell, L. Canete, B. Cheal,
+    tel, M. M. Rajabali, S. Rice, H. Sakurai,           C. Delafosse, A. de Roubin, C. Devlin,
+    H. Schaffner, Y. Shimizu, L. Sinclair, P.-A.        J. Dobaczewski, T. Eronen, R. Garcia Ruiz,
+    Söderström, K. Steiger, T. Sumikama,              S. Geldhof, W. Gins, M. Hukkanen, P. Im-
+    H. Suzuki, H. Takeda, Z. Wang, H. Watan-            gram, R. Mathieson, A. Koszorús, I. Moore,
+    abe, J. Wu, and Z. Y. Xu, New and                   I. Pohjalainen, M. Reponen, B. van den
+    comprehensive β- and βp-decay spec-                 Borne, M. Vilén, and S. Zadvornaya, Mea-
+    troscopy results in the vicinity of 100 Sn,         surements of binding energies and electro-
+    Phys. Rev. C 99, 034313 (2019).                     magnetic moments of silver isotopes – a
+[9] J. Park, R. Krücken, A. Blazhev, D. Lu-            complementary benchmark of density func-
+    bos, R. Gernhäuser, M. Lewitowicz,                 tional theory, Phys. Rev. Lett. (2023), sub-
+    S. Nishimura, D. S. Ahn, H. Baba,                   mitted.
+    B. Blank, P. Boutachkov, F. Browne,            [13] C. Vaman, C. Andreoiu, D. Bazin, A. Be-
+    I. Čeliković, G. de France, P. Doornen-           cerril, B. A. Brown, C. M. Campbell,
+    bal, T. Faestermann, Y. Fang, N. Fukuda,            A. Chester, J. M. Cook, D. C. Dinca,
+    J. Giovinazzo, N. Goel, M. Górska,                 A. Gade, D. Galaviz, T. Glasmacher,
+    H. Grawe, S. Ilieva, N. Inabe, T. Isobe,            M. Hjorth-Jensen, M. Horoi, D. Miller,
+    A. Jungclaus, D. Kameda, G. D. Kim, Y.-             V. Moeller, W. F. Mueller, A. Schiller,
+    K. Kim, I. Kojouharov, T. Kubo, N. Kurz,            K. Starosta, A. Stolz, J. R. Terry, A. Volya,
+    Y. K. Kwon, G. Lorusso, K. Moschner,                V. Zelevinsky, and H. Zwahlen, Z = 50
+    D. Murai, I. Nishizuka, Z. Patel, M. M.             Shell Gap near 100 Sn from Intermediate-
+
+
+                                               9
+     Energy Coulomb Excitations in Even-Mass             B. H. Sun, K. Kaneko, Y. Sun, and F. R.
+     106−112 Sn Isotopes, Phys. Rev. Lett. 99,           Xu, Masses of ground and isomeric states
+     162501 (2007).                                      of 101 In and configuration-dependent shell
+[14] V. M. Bader, A. Gade, D. Weisshaar,                 evolution in odd-A indium isotopes, Phys.
+     B. A. Brown, T. Baugher, D. Bazin, J. S.            Rev. C 100, 051303(R) (2019).
+     Berryman, A. Ekström, M. Hjorth-Jensen,       [17] C. Hornung, D. Amanbayev, I. Dedes,
+     S. R. Stroberg, W. B. Walters, K. Wimmer,           G. Kripko-Koncz, I. Miskun, N. Shimizu,
+     and R. Winkler, Quadrupole collectivity in          S. Ayet San Andrés, J. Bergmann,
+     neutron-deficient Sn nuclei: 104 Sn and the         T. Dickel, J. Dudek, J. Ebert, H. Geis-
+     role of proton excitations, Phys. Rev. C 88,        sel, M. Górska, H. Grawe, F. Greiner,
+     051301(R) (2013).                                   E. Haettner, T. Otsuka, W. R. Plaß, S. Pu-
+[15] G. Guastalla, D. D. DiJulio, M. Górska,            rushothaman, A.-K. Rink, C. Scheiden-
+     J. Cederkäll, P. Boutachkov, P. Gol-               berger, H. Weick, S. Bagchi, A. Blazhev,
+     ubev, S. Pietri, H. Grawe, F. Nowacki,              O. Charviakova, D. Curien, A. Finlay,
+     K. Sieja, A. Algora, F. Ameil, T. Arici,            S. Kaur, W. Lippert, J.-H. Otto, Z. Patyk,
+     A. Atac, M. A. Bentley, A. Blazhev,                 S. Pietri, Y. K. Tanaka, Y. Tsunoda, and
+     D. Bloor, S. Brambilla, N. Braun, F. Cam-           J. S. Winfield, Isomer studies in the vicinity
+     era, Z. Dombrádi, C. Domingo Pardo,                of the doubly-magic nucleus 100 Sn: Obser-
+     A. Estrade, F. Farinon, J. Gerl, N. Goel,           vation of a new low-lying isomeric state in
+     J. Grȩbosz, T. Habermann, R. Hois-                 97 Ag, Phys. Lett. B 802, 135200 (2020).
+
+     chen, K. Jansson, J. Jolie, A. Jungclaus,      [18] M. Mougeot, D. Atanasov, J. Karthein,
+     I. Kojouharov, R. Knoebel, R. Kumar,                R. N. Wolf, P. Ascher, K. Blaum,
+     J. Kurcewicz, N. Kurz, N. Lalović, E. Mer-         K. Chrysalidis, G. Hagen, J. D. Holt,
+     chan, K. Moschner, F. Naqvi, B. S.                  W. J. Huang, G. R. Jansen, I. Kulikov,
+     Nara Singh, J. Nyberg, C. Nociforo,                 Y. A. Litvinov, D. Lunney, V. Manea,
+     A. Obertelli, M. Pfützner, N. Pietralla,           T. Miyagi, T. Papenbrock, L. Schweikhard,
+     Z. Podolyák, A. Prochazka, D. Ralet, P. Re-        A. Schwenk, T. Steinsberger, S. R.
+     iter, D. Rudolph, H. Schaffner, F. Schirru,         Stroberg, Z. H. Sun, A. Welker, F. Wien-
+     L. Scruton, D. Sohler, T. Swaleh,                   holtz, S. G. Wilkins, and K. Zuber, Mass
+     J. Taprogge, Z. Vajta, R. Wadsworth,                measurements of 99−101 In challenge ab ini-
+     N. Warr, H. Weick, A. Wendt, O. Wieland,            tio nuclear theory of the nuclide 100 Sn, Na-
+     J. S. Winfield, and H. J. Wollersheim,              ture Physics 17, 1099 (2021).
+     Coulomb excitation of 104 Sn and the           [19] Y. M. Xing, C. X. Yuan, M. Wang,
+     strength of the 100 Sn shell closure, Phys.         Y. H. Zhang, X. H. Zhou, Y. A. Litvinov,
+     Rev. Lett. 110, 172501 (2013).                      K. Blaum, H. S. Xu, T. Bao, R. J. Chen,
+[16] X. Xu, J. H. Liu, C. X. Yuan, Y. M.                 C. Y. Fu, B. S. Gao, W. W. Ge, J. J. He,
+     Xing, M. Wang, Y. H. Zhang, X. H. Zhou,             W. J. Huang, T. Liao, J. G. Li, H. F. Li,
+     Y. A. Litvinov, K. Blaum, R. J. Chen,               S. Litvinov, S. Naimi, P. Shuai, M. Z. Sun,
+     X. C. Chen, C. Y. Fu, B. S. Gao, J. J.              Q. Wang, X. Xu, F. R. Xu, T. Yamaguchi,
+     He, S. Kubono, Y. H. Lam, H. F. Li,                 X. L. Yan, J. C. Yang, Y. J. Yuan, Q. Zeng,
+     M. L. Liu, X. W. Ma, P. Shuai, M. Si,               M. Zhang, and X. Zhou, Isochronous mass
+     M. Z. Sun, X. L. Tu, Q. Wang, H. S.                 measurements of neutron-deficient nuclei
+     Xu, X. L. Yan, J. C. Yang, Y. J. Yuan,              from 112 Sn projectile fragmentation, Phys.
+     Q. Zeng, P. Zhang, X. Zhou, W. L. Zhan,             Rev. C 107, 014304 (2023).
+     S. Litvinov, G. Audi, S. Naimi, T. Uesaka,     [20] L. Coraggio, A. Covello, A. Gargano,
+     Y. Yamaguchi, T. Yamaguchi, A. Ozawa,               N. Itaco, and T. T. S. Kuo, Shell-model
+
+
+                                               10
+     study of quadrupole collectivity in light             Annu. Rev. Nucl. Part. Sci. 69, 307 (2019).
+     tin isotopes, Phys. Rev. C 91, 041301(R)         [31] Z. H. Sun, T. D. Morris, G. Hagen, G. R.
+     (2015).                                               Jansen, and T. Papenbrock, Shell-model
+[21] T. Togashi, Y. Tsunoda, T. Otsuka,                    coupled-cluster method for open-shell nu-
+     N. Shimizu, and M. Honma, Novel Shape                 clei, Phys. Rev. C 98, 054320 (2018).
+     Evolution in Sn Isotopes from Magic Num-         [32] S. Patra, M. Germann, J.-P. Karr,
+     bers 50 to 82, Phys. Rev. Lett. 121, 062501           M. Haidar, L. Hilico, V. I. Korobov,
+     (2018).                                               F. M. J. Cozijn, K. S. E. Eikema,
+[22] T. D. Morris, J. Simonis, S. R. Stroberg,             W. Ubachs, and J. C. J. Koelemeij, Proton-
+     C. Stumpf, G. Hagen, J. D. Holt, G. R.                electron mass ratio from laser spectroscopy
+     Jansen, T. Papenbrock, R. Roth, and                   of HD+ at the part-per-trillion level, Sci-
+     A. Schwenk, Structure of the Lightest Tin             ence 369, 1238 (2020).
+     Isotopes, Phys. Rev. Lett. 120, 152503           [33] R. X. Schüssler, H. Bekker, M. Braß,
+     (2018).                                               H. Cakir, J. R. Crespo López-Urrutia,
+[23] P. Gysbers, G. Hagen, J. D. Holt, G. R.               M. Door, P. Filianin, Z. Harman, M. W.
+     Jansen, T. D. Morris, P. Navrátil, T. Pa-            Haverkort, W. J. Huang, P. Indelicato,
+     penbrock, S. Quaglioni, A. Schwenk, S. R.             C. H. Keitel, C. M. König, K. Kromer,
+     Stroberg, and K. A. Wendt, Discrepancy                M. Müller, Y. N. Novikov, A. Rischka,
+     between experimental and theoretical β-               C. Schweiger, S. Sturm, S. Ulmer,
+     decay rates resolved from first principles,           S. Eliseev, and K. Blaum, Detection of
+     Nature Physics 15, 428 (2019).                        metastable electronic states by penning
+[24] A. P. Zuker, Quadrupole dominance in the              trap mass spectrometry, Nature 581, 42
+     light Sn and in the Cd isotopes, Phys. Rev.           (2020).
+     C 103, 024322 (2021).                            [34] R. J. Bartlett and M. Musial, Coupled-
+[25] Z. H. Sun, G. Hagen, G. R. Jansen, and                cluster theory in quantum chemistry, Rev.
+     T. Papenbrock, Effective shell-model inter-           Mod. Phys. 79, 291 (2007).
+     action for nuclei “southeast” of 100 Sn, Phys.   [35] M. J. G. Borge and K. Blaum, Focus on ex-
+     Rev. C 104, 064310 (2021).                            otic beams at ISOLDE: A laboratory por-
+[26] A. Jain, B. Maheshwari, and A. Goel, Nu-              trait, J. Phys. G: Nucl. Part. Phys. 45,
+     clear Isomers: A Primer (Springer Interna-            010301 (2017).
+     tional Publishing, 2021).                        [36] R. Catherall, W. Andreazza, M. Breiten-
+[27] E.     Caurier,      G.    Martı́nez-Pinedo,          feldt, A. Dorsival, G. J. Focker, T. P.
+     F. Nowacki, A. Poves, and A. P. Zuker,                Gharsa, G. T. J, J.-L. Grenard, F. Locci,
+     The shell model as a unified view of nuclear          P. Martins, S. Marzari, J. Schipper,
+     structure, Rev. Mod. Phys. 77, 427 (2005).            A. Shornikov, and T. Stora, The ISOLDE
+[28] N. Schunck, ed., Energy Density Func-                 facility, J. Phys. G: Nucl. Part. Phys. 44,
+     tional Methods for Atomic Nuclei , 2053-              094002 (2017).
+     2563 (IOP Publishing, 2019).                     [37] V. Fedosseev, K. Chrysalidis, T. D.
+[29] S. R. Stroberg, A. Calci, H. Hergert,                 Goodacre, B. Marsh, S. Rothe, C. Seiffert,
+     J. D. Holt, S. K. Bogner, R. Roth, and                and K. Wendt, Ion beam production and
+     A. Schwenk, A nucleus-dependent valence-              study of radioactive isotopes with the laser
+     space approach to nuclear structure, Phys.            ion source at ISOLDE, J. Phys. G: Nucl.
+     Rev. Lett. 118, 032502 (2017).                        Part. Phys. 44, 084006 (2017).
+[30] S. R. Stroberg, H. Hergert, S. K. Bogner,        [38] M. Mukherjee, D. Beck, K. Blaum,
+     and J. D. Holt, Nonempirical Interactions             G. Bollen, J. Dilling, S. George, F. Her-
+     for the Nuclear Shell Model: An Update,               furth, A. Herlert, A. Kellerbauer, H.-J.
+
+
+                                                 11
+     Kluge, S. Schwarz, L. Schweikhard, and               mass spectrometers through passive and
+     C. Yazidjian, ISOLTRAP: An on-line Pen-              active voltage stabilization, NIM B 463,
+     ning trap for mass spectrometry on short-            348 (2020).
+     lived nuclides, Eur. Phys. J. A 35, 1 (2008).   [45] P. Fischer and L. Schweikhard, Multi-
+[39] F. Herfurth, J. Dilling, A. Kellerbauer,             ple active voltage stabilizations for multi-
+     G. Bollen, S. Henry, H.-J. Kluge, E. Lam-            reflection time-of-flight mass spectrometry,
+     our, D. Lunney, R. Moore, C. Scheiden-               Rev. Sci. Instrum. 92, 063203 (2021).
+     berger, S. Schwarz, G. Sikler, and J. Sz-       [46] S. Purushothaman, S. Ayet San Andrés,
+     erypo, A linear radiofrequency ion trap for          J. Bergmann, T. Dickel, J. Ebert, H. Geis-
+     accumulation, bunching, and emittance im-            sel, C. Hornung, W. Plaß, C. Rappold,
+     provement of radioactive ion beams, NIM A            C. Scheidenberger, Y. Tanaka, and M. Ya-
+     469, 254 (2001).                                     vor, Hyper-EMG: A new probability dis-
+[40] R. Wolf, F. Wienholtz, D. Atanasov,                  tribution function composed of Exponen-
+     D. Beck, K. Blaum, C. Borgmann, F. Her-              tially Modified Gaussian distributions to
+     furth, M. Kowalska, S. Kreim, Y. A.                  analyze asymmetric peak shapes in high-
+     Litvinov, D. Lunney, V. Manea, D. Nei-               resolution time-of-flight mass spectrometry,
+     dherr, M. Rosenbusch, L. Schweikhard,                Int. J. Mass. Spectrom. 421, 245 (2017).
+     J. Stanja, and K. Zuber, ISOLTRAP’s             [47] P. Fischer, S. Knauer, G. Marx, and
+     multi-reflection time-of-flight mass separa-         L. Schweikhard, Non-isobaric time-of-flight
+     tor/spectrometer, Int. J. Mass Spectrom.             correction for isobar resolving in MR-ToF
+     349-350, 123 (2013), 100 years of Mass               mass spectrometry, Int. J. Mass Spectrom.
+     Spectrometry.                                        432, 44 (2018).
+[41] F. Wienholtz, S. Kreim, M. Rosenbusch,          [48] J. Eberz,       U. Dinger,      G. Huber,
+     L. Schweikhard, and R. Wolf, Mass-                   H. Lochmann, R. Menges, R. Neugart,
+     selective ion ejection from multi-reflection         R. Kirchner, O. Klepper, T. Kühl, D. Marx,
+     time-of-flight devices via a pulsed in-trap          G. Ulm, and K. Wendt, Spins, moments
+     lift, Int. J. Mass Spectrom. 421, 285 (2017).        and mean square charge radii of 104–127In
+[42] F. Wienholtz, D. Beck, K. Blaum,                     determined by laser spectroscopy, Nucl.
+     C. Borgmann, M. Breitenfeldt, R. B.                  Phys. A 464, 9 (1987).
+     Cakirli, S. George, F. Herfurth, J. D.          [49] F. Naqvi, M. Górska, L. Cáceres, A. Jung-
+     Holt, M. Kowalska, S. Kreim, D. Lun-                 claus, M. Pfützner, H. Grawe, F. Nowacki,
+     ney, V. Manea, J. Menéndez, D. Nei-                 K. Sieja, S. Pietri, E. Werner-Malento,
+     dherr, M. Rosenbusch, L. Schweikhard,                P. H. Regan, D. Rudolf, Z. Podolyák,
+     A. Schwenk, J. Simonis, J. Stanja, R. N.             J. Jolie, K. Andgren, T. Beck, P. Bednar-
+     Wolf, and K. Zuber, Masses of exotic cal-            czyk, J. Benlliure, G. Benzoni, A. M. Bruce,
+     cium isotopes pin down nuclear forces, Na-           E. Casarejos, B. Cederwall, F. C. L. Crespi,
+     ture 498, 346 (2013).                                P. Detistov, Z. Dombrádi, P. Doornenbal,
+[43] M. Wang, W. Huang, F. Kondev, G. Audi,               H. Geissel, J. Gerl, J. Grebosz, B. Ha-
+     and S. Naimi, The AME 2020 atomic mass               dinia, M. Hellström, R. Hoischen, G. Ilie,
+     evaluation (II). Tables, graphs and refer-           A. Khaplanov, I. Kojouharov, M. Kmiecik,
+     ences, Chinese Physics C 45, 030003 (2021).          N. Kurz, S. Lalkovski, A. Maj, S. Man-
+[44] F. Wienholtz, K. Blaum, J. Karthein,                 dal, V. Modamio, F. Montes, S. Myalski,
+     D. Lunney, S. Malbrunot-Ettenauer,                   W. Prokopowicz, P. Reiter, H. Schaffner,
+     V. Manea, M. Mougeot, L. Schweikhard,                G. Simpson, D. Sohler, S. J. Steer,
+     T. Steinsberger, and R. Wolf, Improved               S. Tashenov, J. Walker, O. Wieland, and
+     stability of multi-reflection time-of-flight         H. J. Wollersheim, Isomer spectroscopy of
+
+
+                                                12
+     127 Cd, Phys. Rev. C 82, 034323 (2010).              A. A. Hecht, N. Hoteling, R. V. F. Janssens,
+[50] Q. Zhi, E. Caurier, J. J. Cuenca-Garcı́a,            T. L. Khoo, T. Lauritsen, C. J. Lister,
+     K. Langanke, G. Martı́nez-Pinedo, and                G. Lotay, D. Peterson, A. P. Robinson,
+     K. Sieja, Shell-model half-lives including           W. B. Walters, X. Wang, P. J. Woods,
+     first-forbidden contributions for r-process          and S. Zhu, Single-Neutron States in 101 Sn,
+     waiting-point nuclei, Phys. Rev. C 87,               Phys. Rev. Lett. 99, 022504 (2007).
+     025803 (2013).                                  [58] From ENSDF database as of January 26th,
+[51] E. Caurier and F. Nowacki, Present Status            2022. Version available at http://www.
+     of Shell Model Techniques, Acta Phys. Pol.           nndc.bnl.gov/ensarchivals/, (2022).
+     B30, 705 (1999).                                [59] G. Neyens, Nuclear magnetic and
+[52] K. Hebeler, S. K. Bogner, R. J. Furnstahl,           quadrupole moments for nuclear structure
+     A. Nogga, and A. Schwenk, Improved nu-               research on exotic nuclei, Rep. Prog. Phys.
+     clear matter calculations from chiral low-           66, 633 (2003).
+     momentum interactions, Phys. Rev. C 83,         [60] M.      Kortelainen,      J.    McDonnell,
+     031301(R) (2011).                                    W. Nazarewicz, P.-G. Reinhard, J. Sarich,
+[53] J. Simonis, S. R. Stroberg, K. Hebeler, J. D.        N. Schunck, M. V. Stoitsov, and S. M.
+     Holt, and A. Schwenk, Saturation with chi-           Wild, Nuclear energy density optimization:
+     ral interactions and consequences for finite         Large deformations, Phys. Rev. C 85,
+     nuclei, Phys. Rev. C 96, 014303 (2017).              024304 (2012).
+[54] W. G. Jiang, A. Ekström, C. Forssén,          [61] S. R. Stroberg, J. Henderson, G. Hackman,
+     G. Hagen, G. R. Jansen, and T. Papen-                P. Ruotsalainen, G. Hagen, and J. D. Holt,
+     brock, Accurate bulk properties of nuclei            Systematics of E2 strength in the sd shell
+     from A = 2 to ∞ from potentials with ∆               with the valence-space in-medium similar-
+     isobars, Phys. Rev. C 102, 054301 (2020).            ity renormalization group, Phys. Rev. C
+[55] T. Miyagi, S. R. Stroberg, P. Navrátil,             105, 034333 (2022).
+     K. Hebeler, and J. D. Holt, Converged ab        [62] S.               R.                Stroberg,
+     initio calculations of heavy nuclei, Phys.           https://github.com/ragnarstroberg/imsrg.
+     Rev. C 105, 014302 (2022).                      [63] N. Shimizu, T. Mizusaki, Y. Utsuno, and
+[56] T. Miyagi, S. R. Stroberg, J. D. Holt, and           Y. Tsunoda, Thick-restart block Lanczos
+     N. Shimizu, Ab initio multishell valence-            method for large-scale shell-model calcula-
+     space Hamiltonians and the island of inver-          tions, Comput. Phys. Commun. 244, 372
+     sion, Phys. Rev. C 102, 034320 (2020).               (2019).
+[57] D. Seweryniak, M. P. Carpenter, S. Gros,
+
+
+
+
+                                                13
+

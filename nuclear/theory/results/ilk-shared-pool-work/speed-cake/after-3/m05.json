@@ -1,0 +1,775 @@
+{
+ "env": {
+  "host": "cake",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "cpus": 10,
+  "python": "3.14.10",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "cc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "upstream": "03af72a",
+  "thread_env": {
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "started_utc": "2026-12-08T00:01:36Z"
+ },
+ "runs": [
+  {
+   "kind": "call",
+   "core": "16O",
+   "set": "printed",
+   "na": 4,
+   "arch": "T_d Tetrahedron",
+   "scale_fm": 1.6,
+   "N": 48,
+   "wall_s": 0.04603654201491736,
+   "cpu_s": 0.35904999999999987,
+   "peak_rss_MiB": 161.5,
+   "load_before": [
+    5.1,
+    6.3,
+    7.1
+   ],
+   "load_after": [
+    5.1,
+    6.3,
+    7.1
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 221184,
+    "representatives": 2040,
+    "centres": 204000,
+    "rows": 522240,
+    "centre_lanes": 3264000,
+    "vector_width": 2,
+    "threads": 10,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.13981621488514867,
+    -18.308897066394774,
+    -18.515811472328753,
+    0.8374781684256151
+   ],
+   "E_C3": -130.9497405678914,
+   "E_LOCV4": -132.42964335387333,
+   "r_E": 2.558406686050436
+  },
+  {
+   "kind": "call",
+   "core": "20Ne",
+   "set": "printed",
+   "na": 5,
+   "arch": "C_3v Stretched Pin (4a+a)",
+   "scale_fm": 1.7,
+   "N": 48,
+   "wall_s": 0.10428283299552277,
+   "cpu_s": 0.841779,
+   "peak_rss_MiB": 161.5,
+   "load_before": [
+    5.1,
+    6.3,
+    7.1
+   ],
+   "load_after": [
+    5.1,
+    6.3,
+    7.1
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 205974,
+    "representatives": 3249,
+    "centres": 731025,
+    "rows": 2030625,
+    "centre_lanes": 21930750,
+    "vector_width": 2,
+    "threads": 10,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.014295780508746136,
+    -2.222403613640902,
+    -2.2374983892269857,
+    0.12253617852927379
+   ],
+   "E_C3": -155.45871121071275,
+   "E_LOCV4": -156.51460148384956,
+   "r_E": 3.0210952839349563
+  },
+  {
+   "kind": "call",
+   "core": "24Mg",
+   "set": "printed",
+   "na": 6,
+   "arch": "D_2h Prolate Bitetrahedron",
+   "scale_fm": 1.98,
+   "N": 48,
+   "wall_s": 0.17468187501071952,
+   "cpu_s": 1.4011209999999998,
+   "peak_rss_MiB": 161.9,
+   "load_before": [
+    5.1,
+    6.3,
+    7.1
+   ],
+   "load_after": [
+    5.1,
+    6.3,
+    7.1
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 191968,
+    "representatives": 3279,
+    "centres": 1446039,
+    "rows": 4249584,
+    "centre_lanes": 52057404,
+    "vector_width": 2,
+    "threads": 10,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.021268062545918866,
+    -3.926896440280374,
+    -3.9783394432323194,
+    0.17357112256927842
+   ],
+   "E_C3": -184.63818374626265,
+   "E_LOCV4": -187.05697496623753,
+   "r_E": 2.9524143891614307
+  },
+  {
+   "kind": "call",
+   "core": "28Si",
+   "set": "printed",
+   "na": 7,
+   "arch": "D_5h Pentagonal Bipyramid",
+   "scale_fm": 2.35,
+   "N": 48,
+   "wall_s": 0.6040275419945829,
+   "cpu_s": 4.951411,
+   "peak_rss_MiB": 162.0,
+   "load_before": [
+    5.1,
+    6.3,
+    7.1
+   ],
+   "load_after": [
+    5.1,
+    6.3,
+    7.1
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 204136,
+    "representatives": 5371,
+    "centres": 4210864,
+    "rows": 12895771,
+    "centre_lanes": 235808384,
+    "vector_width": 2,
+    "threads": 10,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.01052238484507733,
+    -2.2044599310209505,
+    -2.2216291046565213,
+    0.1039916181661386
+   ],
+   "E_C3": -209.50192978849842,
+   "E_LOCV4": -211.13361061830602,
+   "r_E": 3.2308601189338386
+  },
+  {
+   "kind": "call",
+   "core": "32S",
+   "set": "printed",
+   "na": 8,
+   "arch": "D_2d Bisdisphenoid",
+   "scale_fm": 2.05,
+   "N": 48,
+   "wall_s": 0.4479205420066137,
+   "cpu_s": 3.663338,
+   "peak_rss_MiB": 161.3,
+   "load_before": [
+    4.9,
+    6.2,
+    7.0
+   ],
+   "load_after": [
+    4.9,
+    6.2,
+    7.0
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 203680,
+    "representatives": 1886,
+    "centres": 2444256,
+    "rows": 7725056,
+    "centre_lanes": 156432384,
+    "vector_width": 2,
+    "threads": 10,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.006469553745858509,
+    -1.7205740974548411,
+    -1.7531329781174065,
+    0.0596356213839517
+   ],
+   "E_C3": -265.94942480480483,
+   "E_LOCV4": -270.9820564114915,
+   "r_E": 3.126278177456702
+  },
+  {
+   "kind": "call",
+   "core": "36Ar",
+   "set": "printed",
+   "na": 9,
+   "arch": "D_3h Tricapped Prism",
+   "scale_fm": 2.18,
+   "N": 48,
+   "wall_s": 0.50411000000895,
+   "cpu_s": 4.137272,
+   "peak_rss_MiB": 159.5,
+   "load_before": [
+    4.9,
+    6.2,
+    7.0
+   ],
+   "load_after": [
+    4.9,
+    6.2,
+    7.0
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 211968,
+    "representatives": 921,
+    "centres": 1865025,
+    "rows": 6042681,
+    "centre_lanes": 167852250,
+    "vector_width": 2,
+    "threads": 10,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.006275252918817228,
+    -1.8899549177989226,
+    -1.9141964321105693,
+    0.06637951544398835
+   ],
+   "E_C3": -301.1758955773124,
+   "E_LOCV4": -305.03892940642794,
+   "r_E": 3.336712261348959
+  },
+  {
+   "kind": "call",
+   "core": "40Ca",
+   "set": "printed",
+   "na": 10,
+   "arch": "D_4d Bicapped Antiprism",
+   "scale_fm": 2.32,
+   "N": 48,
+   "wall_s": 0.549583584011998,
+   "cpu_s": 4.480047000000001,
+   "peak_rss_MiB": 162.0,
+   "load_before": [
+    4.9,
+    6.2,
+    7.0
+   ],
+   "load_after": [
+    4.9,
+    6.2,
+    7.0
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 204800,
+    "representatives": 520,
+    "centres": 1573000,
+    "rows": 5200000,
+    "centre_lanes": 157300000,
+    "vector_width": 2,
+    "threads": 10,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.0044256567411786255,
+    -1.463204939879479,
+    -1.4884508066923137,
+    0.04809567780166463
+   ],
+   "E_C3": -330.6187138882812,
+   "E_LOCV4": -336.32314789418456,
+   "r_E": 3.3798210632121175
+  },
+  {
+   "kind": "call",
+   "core": "52Fe",
+   "set": "printed",
+   "na": 13,
+   "arch": "I_h Icosahedral 1a+12a",
+   "scale_fm": 2.55,
+   "N": 48,
+   "wall_s": 4.679353624989744,
+   "cpu_s": 38.27695000000001,
+   "peak_rss_MiB": 160.6,
+   "load_before": [
+    4.9,
+    6.2,
+    7.0
+   ],
+   "load_after": [
+    5.8,
+    6.4,
+    7.1
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 102432,
+    "representatives": 1768,
+    "centres": 14640808,
+    "rows": 50495848,
+    "centre_lanes": 2664627056,
+    "vector_width": 2,
+    "threads": 10,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.015076256858359663,
+    -7.104254006985361,
+    -7.225650773405317,
+    0.19374612644442019
+   ],
+   "E_C3": -471.2213431841412,
+   "E_LOCV4": -479.2735253378727,
+   "r_E": 3.661531371905742
+  },
+  {
+   "kind": "call",
+   "core": "56Ni",
+   "set": "printed",
+   "na": 14,
+   "arch": "O_h FCC Cage (6a+8a)",
+   "scale_fm": 2.68,
+   "N": 48,
+   "wall_s": 1.1721975830150768,
+   "cpu_s": 9.541985,
+   "peak_rss_MiB": 162.8,
+   "load_before": [
+    5.8,
+    6.4,
+    7.1
+   ],
+   "load_after": [
+    6.5,
+    6.5,
+    7.1
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 53888,
+    "representatives": 269,
+    "centres": 2963355,
+    "rows": 10313368,
+    "centre_lanes": 580817580,
+    "vector_width": 2,
+    "threads": 10,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.005143654214344764,
+    -2.56158265390493,
+    -2.624768105956142,
+    0.06904580337721743
+   ],
+   "E_C3": -498.0083316567272,
+   "E_LOCV4": -510.2924879040501,
+   "r_E": 3.7388877466932544
+  },
+  {
+   "kind": "c1",
+   "core": "16O",
+   "set": "printed",
+   "na": 4,
+   "arch": "T_d Tetrahedron",
+   "scale_fm": 1.6,
+   "N": 48,
+   "wall_s": 0.2037874160159845,
+   "cpu_s": 0.20379399999999992,
+   "peak_rss_MiB": 161.4,
+   "load_before": [
+    6.5,
+    6.5,
+    7.1
+   ],
+   "load_after": [
+    6.5,
+    6.5,
+    7.1
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 221184,
+    "representatives": 2040,
+    "centres": 204000,
+    "rows": 522240,
+    "centre_lanes": 3264000,
+    "vector_width": 2,
+    "threads": 1,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.13981621488514867,
+    -18.308897066394774,
+    -18.515811472328753,
+    0.8374781684256151
+   ],
+   "E_C3": -130.9497405678914,
+   "E_LOCV4": -132.42964335387333,
+   "r_E": 2.558406686050436
+  },
+  {
+   "kind": "c1",
+   "core": "20Ne",
+   "set": "printed",
+   "na": 5,
+   "arch": "C_3v Stretched Pin (4a+a)",
+   "scale_fm": 1.7,
+   "N": 48,
+   "wall_s": 0.5157083329977468,
+   "cpu_s": 0.515707,
+   "peak_rss_MiB": 161.4,
+   "load_before": [
+    6.5,
+    6.5,
+    7.1
+   ],
+   "load_after": [
+    6.5,
+    6.5,
+    7.1
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 205974,
+    "representatives": 3249,
+    "centres": 731025,
+    "rows": 2030625,
+    "centre_lanes": 21930750,
+    "vector_width": 2,
+    "threads": 1,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.014295780508746136,
+    -2.222403613640902,
+    -2.2374983892269857,
+    0.12253617852927379
+   ],
+   "E_C3": -155.45871121071275,
+   "E_LOCV4": -156.51460148384956,
+   "r_E": 3.0210952839349563
+  },
+  {
+   "kind": "c1",
+   "core": "24Mg",
+   "set": "printed",
+   "na": 6,
+   "arch": "D_2h Prolate Bitetrahedron",
+   "scale_fm": 1.98,
+   "N": 48,
+   "wall_s": 0.8510199169977568,
+   "cpu_s": 0.8510209999999999,
+   "peak_rss_MiB": 162.1,
+   "load_before": [
+    6.5,
+    6.5,
+    7.1
+   ],
+   "load_after": [
+    6.5,
+    6.5,
+    7.1
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 191968,
+    "representatives": 3279,
+    "centres": 1446039,
+    "rows": 4249584,
+    "centre_lanes": 52057404,
+    "vector_width": 2,
+    "threads": 1,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.021268062545918866,
+    -3.926896440280374,
+    -3.9783394432323194,
+    0.17357112256927842
+   ],
+   "E_C3": -184.63818374626265,
+   "E_LOCV4": -187.05697496623753,
+   "r_E": 2.9524143891614307
+  },
+  {
+   "kind": "c1",
+   "core": "28Si",
+   "set": "printed",
+   "na": 7,
+   "arch": "D_5h Pentagonal Bipyramid",
+   "scale_fm": 2.35,
+   "N": 48,
+   "wall_s": 3.0972254170046654,
+   "cpu_s": 3.0972120000000003,
+   "peak_rss_MiB": 161.4,
+   "load_before": [
+    6.3,
+    6.5,
+    7.1
+   ],
+   "load_after": [
+    6.3,
+    6.5,
+    7.1
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 204136,
+    "representatives": 5371,
+    "centres": 4210864,
+    "rows": 12895771,
+    "centre_lanes": 235808384,
+    "vector_width": 2,
+    "threads": 1,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.01052238484507733,
+    -2.2044599310209505,
+    -2.2216291046565213,
+    0.1039916181661386
+   ],
+   "E_C3": -209.50192978849842,
+   "E_LOCV4": -211.13361061830602,
+   "r_E": 3.2308601189338386
+  },
+  {
+   "kind": "c1",
+   "core": "32S",
+   "set": "printed",
+   "na": 8,
+   "arch": "D_2d Bisdisphenoid",
+   "scale_fm": 2.05,
+   "N": 48,
+   "wall_s": 2.280476832995191,
+   "cpu_s": 2.280469,
+   "peak_rss_MiB": 161.4,
+   "load_before": [
+    6.3,
+    6.5,
+    7.1
+   ],
+   "load_after": [
+    6.1,
+    6.5,
+    7.1
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 203680,
+    "representatives": 1886,
+    "centres": 2444256,
+    "rows": 7725056,
+    "centre_lanes": 156432384,
+    "vector_width": 2,
+    "threads": 1,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.006469553745858509,
+    -1.7205740974548411,
+    -1.7531329781174065,
+    0.0596356213839517
+   ],
+   "E_C3": -265.94942480480483,
+   "E_LOCV4": -270.9820564114915,
+   "r_E": 3.126278177456702
+  },
+  {
+   "kind": "c1",
+   "core": "36Ar",
+   "set": "printed",
+   "na": 9,
+   "arch": "D_3h Tricapped Prism",
+   "scale_fm": 2.18,
+   "N": 48,
+   "wall_s": 2.606259750027675,
+   "cpu_s": 2.606254,
+   "peak_rss_MiB": 159.6,
+   "load_before": [
+    6.1,
+    6.5,
+    7.1
+   ],
+   "load_after": [
+    6.1,
+    6.5,
+    7.1
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 211968,
+    "representatives": 921,
+    "centres": 1865025,
+    "rows": 6042681,
+    "centre_lanes": 167852250,
+    "vector_width": 2,
+    "threads": 1,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.006275252918817228,
+    -1.8899549177989226,
+    -1.9141964321105693,
+    0.06637951544398835
+   ],
+   "E_C3": -301.1758955773124,
+   "E_LOCV4": -305.03892940642794,
+   "r_E": 3.336712261348959
+  },
+  {
+   "kind": "c1",
+   "core": "40Ca",
+   "set": "printed",
+   "na": 10,
+   "arch": "D_4d Bicapped Antiprism",
+   "scale_fm": 2.32,
+   "N": 48,
+   "wall_s": 2.9280665410042275,
+   "cpu_s": 2.928052,
+   "peak_rss_MiB": 162.0,
+   "load_before": [
+    6.0,
+    6.4,
+    7.1
+   ],
+   "load_after": [
+    6.0,
+    6.4,
+    7.1
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 204800,
+    "representatives": 520,
+    "centres": 1573000,
+    "rows": 5200000,
+    "centre_lanes": 157300000,
+    "vector_width": 2,
+    "threads": 1,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.0044256567411786255,
+    -1.463204939879479,
+    -1.4884508066923137,
+    0.04809567780166463
+   ],
+   "E_C3": -330.6187138882812,
+   "E_LOCV4": -336.32314789418456,
+   "r_E": 3.3798210632121175
+  },
+  {
+   "kind": "c1",
+   "core": "52Fe",
+   "set": "printed",
+   "na": 13,
+   "arch": "I_h Icosahedral 1a+12a",
+   "scale_fm": 2.55,
+   "N": 48,
+   "wall_s": 23.414914374996442,
+   "cpu_s": 23.414742,
+   "peak_rss_MiB": 160.4,
+   "load_before": [
+    6.0,
+    6.4,
+    7.1
+   ],
+   "load_after": [
+    5.2,
+    6.2,
+    7.0
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 102432,
+    "representatives": 1768,
+    "centres": 14640808,
+    "rows": 50495848,
+    "centre_lanes": 2664627056,
+    "vector_width": 2,
+    "threads": 1,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.015076256858359663,
+    -7.104254006985361,
+    -7.225650773405317,
+    0.19374612644442019
+   ],
+   "E_C3": -471.2213431841412,
+   "E_LOCV4": -479.2735253378727,
+   "r_E": 3.661531371905742
+  },
+  {
+   "kind": "c1",
+   "core": "56Ni",
+   "set": "printed",
+   "na": 14,
+   "arch": "O_h FCC Cage (6a+8a)",
+   "scale_fm": 2.68,
+   "N": 48,
+   "wall_s": 5.915784084005281,
+   "cpu_s": 5.9157530000000005,
+   "peak_rss_MiB": 162.8,
+   "load_before": [
+    5.2,
+    6.2,
+    7.0
+   ],
+   "load_after": [
+    5.0,
+    6.2,
+    7.0
+   ],
+   "stats": {
+    "rotations": 221184,
+    "active": 53888,
+    "representatives": 269,
+    "centres": 2963355,
+    "rows": 10313368,
+    "centre_lanes": 580817580,
+    "vector_width": 2,
+    "threads": 1,
+    "symbol": "ilk_proj__c99"
+   },
+   "acc": [
+    0.005143654214344764,
+    -2.56158265390493,
+    -2.624768105956142,
+    0.06904580337721743
+   ],
+   "E_C3": -498.0083316567272,
+   "E_LOCV4": -510.2924879040501,
+   "r_E": 3.7388877466932544
+  }
+ ]
+}

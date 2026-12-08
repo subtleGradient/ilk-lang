@@ -1,0 +1,30 @@
+                                         203 Ac
+
+
+
+    In the 2024 paper “α-decay properties of new neutron-deficient isotope 203 Ac,”
+Wang et al. reported the first observation of 203 Ac (2024Wa14). The superconducting
+linear accelerator at the China Accelerator Facility for superheavy Elements (CAFE2)
+in Lanzhou, China, was used to bombard a 500 µg/cm2 thick 169 Tm target with a 226
+MeV 40 Ca beam. 203 Ac was then produced in the 169 Tm(40 Ca,6n) fusion-evaporation
+reaction. Residues were separated with the gas-filled recoil separator Spectrometer for
+Heavy Atoms and Nuclear Structure-2 (SHANS2) and implanted in double-sided sili-
+con strip detector. Subsequent α-particles were detected in these and six surrounding
+single silicon strip detectors. “One ER - α1 - α2 - α3 - α4 decay chain has been identi-
+fied for 203 Ac. The α-particle energy and half-life were extracted to be 8217(16) keV
+and 56+269
+       −26 µs, respectively.
+
+
+2024Wa14      J. G. Wang, Z. G. Gan, Z. Y. Zhang, M. H. Huang et al., Phys. Lett. B
+              850, 138503 (2024).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                           1
+

@@ -1,0 +1,14 @@
+{
+  "cake": {
+    "evidence": "cake: v2-primary-review/host-numeric-path.md, v2-library-audit/README.md (d976b3a), runs/v2 preflight (a76e598). Scalar separately rounded arithmetic, host imports and rounding state checked. For C additionally require local pre-call AV18 and NumPy identity checks against 7f75bf7 qualification, not just approval.",
+    "identity_sha256": "0d27d5c56f8a83fc64f0cb0aa0cc05179113da7f9b099f1bb806f6b5b2836640",
+    "method": "T",
+    "strict_binary64": true
+  },
+  "tosh": {
+    "evidence": "tosh: v2-primary-review/host-numeric-path.md, v2-library-audit/README.md (d976b3a), runs/v2 preflight (a76e598). Scalar separately rounded arithmetic, host imports and rounding state checked. For C additionally require local pre-call AV18 and NumPy identity checks against 7f75bf7 qualification, not just approval.",
+    "identity_sha256": "92b900b68887503056473d4c9f294eefc3f0b9e0396ff346fa08d4c3fa833de3",
+    "method": "T",
+    "strict_binary64": true
+  }
+}

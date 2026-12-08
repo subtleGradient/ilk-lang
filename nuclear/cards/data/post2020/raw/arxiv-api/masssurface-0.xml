@@ -1,0 +1,1171 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/w64vX+wQ0Ly4CFOvudSG8QC2Nlo</id>
+  <title>arXiv Query: search_query=abs:"mass surface" AND cat:nucl-ex AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-12-07T04:07:04Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22mass+surface%22+AND+(cat:nucl-ex+AND+submittedDate:%22202101010000+TO+202612312359%22)&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>11</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2410.17995v3</id>
+    <title>Refining the nuclear mass surface with the mass of $^{103}$Sn</title>
+    <updated>2025-01-18T08:22:22Z</updated>
+    <link href="https://arxiv.org/abs/2410.17995v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.17995v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Mass measurements with the ISOLTRAP mass spectrometer at CERN-ISOLDE improve mass uncertainties of neutron-deficient tin isotopes towards doubly-magic $^{100}$Sn. The mass uncertainty of $^{103}$Sn was reduced by a factor of 4, and the new value for the mass excess of -67104(18) keV is compared with nuclear \textit{ab initio} and density functional theory calculations. Based on these results and local trends in the mass surface, the masses of $^{101,103}$Sn, as determined through their $Q_{\textrm{EC}}$ values, were found to be inconsistent with the new results. From our measurement for $^{103}$Sn, we extrapolate the mass excess of $^{101}$Sn to -60005(300) keV, which is significantly more bound than previously suggested. By correcting the mass values for $^{101,103}$Sn, we also adjust the values of $^{104}$Sb, $^{105,107}$Te, $^{108}$I, $^{109,111}$Xe, and $^{112}$Cs near the proton drip line which are connected through their $α$- and proton $Q$-values. The results show an overall smoothening of the mass surface, suggesting the absence of deformation energy above the ${N=50}$ shell closure.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-23T16:11:26Z</published>
+    <arxiv:comment>13 pages, 6 figures, published in Phys. Rev. C 111, 014315 - 9 January, 2025</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>L. Nies</name>
+    </author>
+    <author>
+      <name>D. Atanasov</name>
+    </author>
+    <author>
+      <name>M. Athanasakis-Kaklamanakis</name>
+    </author>
+    <author>
+      <name>M. Au</name>
+    </author>
+    <author>
+      <name>C. Bernerd</name>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+    </author>
+    <author>
+      <name>K. Chrysalidis</name>
+    </author>
+    <author>
+      <name>P. Fischer</name>
+    </author>
+    <author>
+      <name>R. Heinke</name>
+    </author>
+    <author>
+      <name>C. Klink</name>
+    </author>
+    <author>
+      <name>D. Lange</name>
+    </author>
+    <author>
+      <name>D. Lunney</name>
+    </author>
+    <author>
+      <name>V. Manea</name>
+    </author>
+    <author>
+      <name>B. A. Marsh</name>
+    </author>
+    <author>
+      <name>M. Müller</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>S. Naimi</name>
+    </author>
+    <author>
+      <name>Ch. Schweiger</name>
+    </author>
+    <author>
+      <name>L. Schweikhard</name>
+    </author>
+    <author>
+      <name>F. Wienholtz</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.111.014315</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.111.014315" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.10894v1</id>
+    <title>Precision masses of neutron-rich platinum and gold nuclei reveal enhanced $N=126$ shell strength below doubly-magic $^{208}$Pb</title>
+    <updated>2026-07-12T19:49:11Z</updated>
+    <link href="https://arxiv.org/abs/2607.10894v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.10894v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The heaviest stable nuclei in the universe owe their existence to quantum shell structure, the grouping of protons and neutrons into discrete energy levels separated by gaps. The largest known neutron shell gap in stable nuclei, at $N=126$, stabilizes doubly-magic $^{208}$Pb and is responsible for the characteristic abundance peak of heavy elements near gold and platinum produced by the rapid neutron-capture process (r-process). Whether this shell gap persists as protons are removed from lead is a question central to both nuclear structure and the modeling of heavy-element synthesis, yet it has remained unanswered due to the extraordinary difficulty of producing the relevant neutron-rich nuclei. Direct experimental knowledge in this region was essentially absent. Here we report the first precision mass measurements of $^{203,204}$Pt and $^{204,205,206}$Au, performed at GSI using a novel combination of Schottky and isochronous mass spectrometry in a heavy-ion storage ring. The $N=126$ isotones $^{204}$Pt and $^{205}$Au are more strongly bound than the extrapolated trend of the previously known mass surface by 403 and 464~keV, respectively, revealing an unexpectedly enhanced $N=126$ shell strength below doubly-magic $^{208}$Pb. Furthermore, the proton-neutron interaction strength exhibits a hitherto unobserved bifurcation at $N=126$ as protons are removed from $^{208}$Pb. Our results redefine the nuclear mass surface in the neutron-rich heavy-element region and provide direct experimental benchmarks for theoretical models whose extrapolations toward more exotic nuclei are essential for r-process nucleosynthesis calculations.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-12T19:49:11Z</published>
+    <arxiv:comment>35 pages, 5 Figures, and Supplementary information. Submitted to Nature</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>David Freire-Fernández</name>
+    </author>
+    <author>
+      <name>Rui-Jiu Chen</name>
+    </author>
+    <author>
+      <name>Usama Ahmed</name>
+    </author>
+    <author>
+      <name>Helena M. Albers</name>
+    </author>
+    <author>
+      <name>Jelena Bardak</name>
+    </author>
+    <author>
+      <name>Carsten Brandau</name>
+    </author>
+    <author>
+      <name>Jeroen P. Bormans</name>
+    </author>
+    <author>
+      <name>R. Burcu Cakirli</name>
+    </author>
+    <author>
+      <name>Rikel Chakma</name>
+    </author>
+    <author>
+      <name>Maeve Cockshutt</name>
+    </author>
+    <author>
+      <name>Iris Dillmann</name>
+    </author>
+    <author>
+      <name>Dmytro Dmytriiev</name>
+    </author>
+    <author>
+      <name>Siddharth Doshi</name>
+    </author>
+    <author>
+      <name>Carlo Forconi</name>
+    </author>
+    <author>
+      <name>Oliver Forstner</name>
+    </author>
+    <author>
+      <name>Wenwen Ge</name>
+    </author>
+    <author>
+      <name>Jan Glorius</name>
+    </author>
+    <author>
+      <name>Magdalena Gòrska</name>
+    </author>
+    <author>
+      <name>Chris J. Griffin</name>
+    </author>
+    <author>
+      <name>Alexandre Gumberidze</name>
+    </author>
+    <author>
+      <name>Regina Hess</name>
+    </author>
+    <author>
+      <name>Pierre-Michel Hillenbrand</name>
+    </author>
+    <author>
+      <name>Nicolas J. Hubbard</name>
+    </author>
+    <author>
+      <name>Calum Jones</name>
+    </author>
+    <author>
+      <name>Beatriz Jurado</name>
+    </author>
+    <author>
+      <name> Kanika</name>
+    </author>
+    <author>
+      <name>Filip G. Kondev</name>
+    </author>
+    <author>
+      <name>Gregor Kosir</name>
+    </author>
+    <author>
+      <name>Wolfram Korten</name>
+    </author>
+    <author>
+      <name>Christophor Kozhuharov</name>
+    </author>
+    <author>
+      <name>Johan Emil Larsson</name>
+    </author>
+    <author>
+      <name>Guy Leckenby</name>
+    </author>
+    <author>
+      <name>Hongfu Li</name>
+    </author>
+    <author>
+      <name>Menglan Liu</name>
+    </author>
+    <author>
+      <name>Sergey Litvinov</name>
+    </author>
+    <author>
+      <name>Yuri A. Litvinov</name>
+    </author>
+    <author>
+      <name>Zhong Liu</name>
+    </author>
+    <author>
+      <name>Bernd Lorentz</name>
+    </author>
+    <author>
+      <name>Hannes Mayr</name>
+    </author>
+    <author>
+      <name>Esther B. Menz</name>
+    </author>
+    <author>
+      <name>Tetsuaki Moriguchi</name>
+    </author>
+    <author>
+      <name>Clemens M. Nickel</name>
+    </author>
+    <author>
+      <name>Zachary Nunns</name>
+    </author>
+    <author>
+      <name>Fatma Cagla Ozturk</name>
+    </author>
+    <author>
+      <name>Nikolaos Petridis</name>
+    </author>
+    <author>
+      <name>Zsolt Podolyak</name>
+    </author>
+    <author>
+      <name>Shahab Sanjari</name>
+    </author>
+    <author>
+      <name>Ragandeep Singh Sidhu</name>
+    </author>
+    <author>
+      <name>Markus Steck</name>
+    </author>
+    <author>
+      <name>Thomas Stöhlker</name>
+    </author>
+    <author>
+      <name>Jelena Vesic</name>
+    </author>
+    <author>
+      <name>Meng Wang</name>
+    </author>
+    <author>
+      <name>Qian Wang</name>
+    </author>
+    <author>
+      <name>Philip M. Walker</name>
+    </author>
+    <author>
+      <name>Helmut Weick</name>
+    </author>
+    <author>
+      <name>Michael Weinert</name>
+    </author>
+    <author>
+      <name>Kathrin Wimmer</name>
+    </author>
+    <author>
+      <name>Boguslaw Włoch</name>
+    </author>
+    <author>
+      <name>Xing Xu</name>
+    </author>
+    <author>
+      <name>Takayuki Yamaguchi</name>
+    </author>
+    <author>
+      <name>Xinliang Yan</name>
+    </author>
+    <author>
+      <name>Yue Yu</name>
+    </author>
+    <author>
+      <name>Cenxi Yuan</name>
+    </author>
+    <author>
+      <name>Min Zhang</name>
+    </author>
+    <author>
+      <name>Yuhu Zhang</name>
+    </author>
+    <author>
+      <name>Xu Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.05538v1</id>
+    <title>Extending the low-$Z$ "border'' of the $A=100$ region of deformation with precision mass spectrometry of $^{96-98}$Kr</title>
+    <updated>2025-09-05T23:31:34Z</updated>
+    <link href="https://arxiv.org/abs/2509.05538v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.05538v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The onset of collective nuclear behavior in the ${N=60}$, ${A\sim100}$, region is examined through high-precision mass measurements of $^{96-98}$Kr, performed with the ISOLTRAP mass spectrometer at ISOLDE, CERN. Our results for $^{96-97}$Kr agree with previous measurements, with our new $^{97}$Kr Penning-trap mass value three times more precise. The mass value of $^{98}$Kr is measured for the first time. The new mass surface, together with comparisons to beyond-mean-field theoretical predictions, suggests that collectivity persists for the ${Z=36}$ isotopes, blurring the apparent ``low-$Z$ boundary'' of this deformed region.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-05T23:31:34Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 112, 034307 (2025)</arxiv:journal_ref>
+    <author>
+      <name>D. Lunney</name>
+    </author>
+    <author>
+      <name>V. Manea</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>L. Nies</name>
+    </author>
+    <author>
+      <name>N. A. Althubiti</name>
+    </author>
+    <author>
+      <name>D. Atanasov</name>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+    </author>
+    <author>
+      <name>A. Herlert</name>
+    </author>
+    <author>
+      <name>W. -J. Huang</name>
+    </author>
+    <author>
+      <name>J. Karthein</name>
+    </author>
+    <author>
+      <name>I. Kulikov</name>
+    </author>
+    <author>
+      <name>Yu. A. Litvinov</name>
+    </author>
+    <author>
+      <name>D. Neidherr</name>
+    </author>
+    <author>
+      <name>T. R. Rodríguez</name>
+    </author>
+    <author>
+      <name>M. Rosenbusch</name>
+    </author>
+    <author>
+      <name>L. Schweikhard</name>
+    </author>
+    <author>
+      <name>T. Steinsberger</name>
+    </author>
+    <author>
+      <name>A. Welker</name>
+    </author>
+    <author>
+      <name>F. Wienholtz</name>
+    </author>
+    <author>
+      <name>R. N. Wolf</name>
+    </author>
+    <arxiv:doi>10.1103/dhbh-12sc</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/dhbh-12sc" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.18287v1</id>
+    <title>Constraining the trend of the $N = 50$ shell gap towards $^{100}$Sn with the masses of $^{96-98}$Cd</title>
+    <updated>2026-04-20T13:58:45Z</updated>
+    <link href="https://arxiv.org/abs/2604.18287v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.18287v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present the first determination of the $N = 50$ empirical shell gap at $Z = 48$ by precise mass measurements of the neutron-deficient cadmium isotopes $^{96-98}$Cd with the ISOLTRAP mass spectrometer at ISOLDE-CERN, including the first precise determination of the excitation energy of the $25/2^+$ isomer in $^{97}$Cd. Through the systematics of Coulomb Displacement Energies, we further deduce the empirical shell gap in the higher-$Z$ isotopic chains, tightly constraining the $^{100}$Sn mass-surface region. The new experimental data suggest an enhancement of the gap towards $^{100}$Sn, which is discussed in comparison to state-of-the-art calculations using energy-density functional and new ab initio approaches.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-20T13:58:45Z</published>
+    <arxiv:comment>8 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>D. Lange</name>
+    </author>
+    <author>
+      <name>D. Atanasov</name>
+    </author>
+    <author>
+      <name>M. Au</name>
+    </author>
+    <author>
+      <name>A. Belley</name>
+    </author>
+    <author>
+      <name>M. Benhatchi</name>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+    </author>
+    <author>
+      <name>R. B. Cakirli</name>
+    </author>
+    <author>
+      <name>P. F. Giesel</name>
+    </author>
+    <author>
+      <name>A. Herlert</name>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+    </author>
+    <author>
+      <name>B. S. Hu</name>
+    </author>
+    <author>
+      <name>A. Jaries</name>
+    </author>
+    <author>
+      <name>C. Klink</name>
+    </author>
+    <author>
+      <name>Yu. A. Litvinov</name>
+    </author>
+    <author>
+      <name>D. Lunney</name>
+    </author>
+    <author>
+      <name>V. Manea</name>
+    </author>
+    <author>
+      <name>F. Mehlhorn</name>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>S. Naimi</name>
+    </author>
+    <author>
+      <name>L. Nies</name>
+    </author>
+    <author>
+      <name>M. Schlaich</name>
+    </author>
+    <author>
+      <name>Ch. Schweiger</name>
+    </author>
+    <author>
+      <name>L. Schweikhard</name>
+    </author>
+    <author>
+      <name>T. Shickele</name>
+    </author>
+    <author>
+      <name>A. Todd</name>
+    </author>
+    <author>
+      <name>W. Wojtaczka</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2206.15329v2</id>
+    <title>Investigating nuclear structure near $N = 32$ and $N = 34$: Precision mass measurements of neutron-rich Ca, Ti and V isotopes</title>
+    <updated>2022-08-11T19:03:40Z</updated>
+    <link href="https://arxiv.org/abs/2206.15329v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2206.15329v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nuclear mass measurements of isotopes are key to improving our understanding of nuclear structure across the chart of nuclides, in particular for the determination of the appearance or disappearance of nuclear shell closures. We present high-precision mass measurements of neutron-rich Ca, Ti and V isotopes performed at the TITAN and LEBIT facilities. These measurements were made using the TITAN multiple-reflection time-of-flight mass spectrometer (MR-ToF-MS) and the LEBIT 9.4T Penning trap mass spectrometer. In total, 13 masses were measured, eight of which represent increases in precision over previous measurements. These measurements refine trends in the mass surface around $N = 32$ and $N = 34$, and support the disappearance of the $N = 32$ shell closure with increasing proton number. Additionally, our data does not support the presence of a shell closure at $N = 34$.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-06-30T14:59:16Z</published>
+    <arxiv:comment>8 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 106, 024312 (2022)</arxiv:journal_ref>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>E. Dunling</name>
+    </author>
+    <author>
+      <name>E. Leistenschneider</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>G. Bollen</name>
+    </author>
+    <author>
+      <name>T. Dickel</name>
+    </author>
+    <author>
+      <name>K. A. Dietrich</name>
+    </author>
+    <author>
+      <name>A. Hamaker</name>
+    </author>
+    <author>
+      <name>Z. Hockenbery</name>
+    </author>
+    <author>
+      <name>C. Izzo</name>
+    </author>
+    <author>
+      <name>A. Jacobs</name>
+    </author>
+    <author>
+      <name>A. Javaji</name>
+    </author>
+    <author>
+      <name>B. Kootte</name>
+    </author>
+    <author>
+      <name>Y. Lan</name>
+    </author>
+    <author>
+      <name>I. Miskun</name>
+    </author>
+    <author>
+      <name>I. Mukul</name>
+    </author>
+    <author>
+      <name>T. Murböck</name>
+    </author>
+    <author>
+      <name>S. F. Paul</name>
+    </author>
+    <author>
+      <name>W. R. Plaß</name>
+    </author>
+    <author>
+      <name>D. Puentes</name>
+    </author>
+    <author>
+      <name>M. Redshaw</name>
+    </author>
+    <author>
+      <name>M. P. Reiter</name>
+    </author>
+    <author>
+      <name>R. Ringle</name>
+    </author>
+    <author>
+      <name>J. Ringuette</name>
+    </author>
+    <author>
+      <name>R. Sandler</name>
+    </author>
+    <author>
+      <name>C. Scheidenberger</name>
+    </author>
+    <author>
+      <name>R. Silwal</name>
+    </author>
+    <author>
+      <name>R. Simpson</name>
+    </author>
+    <author>
+      <name>C. S. Sumithrarachchi</name>
+    </author>
+    <author>
+      <name>A. Teigelhöfer</name>
+    </author>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>R. Weil</name>
+    </author>
+    <author>
+      <name>I. T. Yandow</name>
+    </author>
+    <author>
+      <name>J. Dilling</name>
+    </author>
+    <author>
+      <name>A. A. Kwiatkowski</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.106.024312</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.106.024312" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.23776v1</id>
+    <title>High-Precision Mass Measurements of Proton-Rich Rh, Pd, Cd isotopes in the vicinity of 100Sn and Impact on X-Ray Burst and Supernova Nucleosynthesis</title>
+    <updated>2026-02-27T08:09:49Z</updated>
+    <link href="https://arxiv.org/abs/2602.23776v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.23776v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Using the ZeroDegree multi-reflection time-of-flight mass spectrograph of the CRISMASS project at RIKEN Radioactive Isotope Beam Factory, we performed high-precision mass measurements of proton-rich nuclei near the doubly magic nucleus 100Sn, achieving uncertainties on the order of 10 keV. The masses of 91Rh, 92Pd, and 96Cd were determined for the first time with high precision, and the accuracy of several additional masses was substantially improved. Incorporating the new data into X-ray burst simulations significantly reduces the abundance uncertainties in the $A$ = 90-100 region, shifting the reaction flow toward $A$ = 90 production and suppressing the synthesis of heavier nuclei. Further investigation of the $νp$-process indicates that 99Rh plays a significant role in the reaction flow within the mass region studied. These high-precision mass measurements refine the mass surface near 100Sn and provide critical constraints on models of proton-rich nucleosynthesis.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.GA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-27T08:09:49Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>D. S. Hou</name>
+    </author>
+    <author>
+      <name>W. D. Xian</name>
+    </author>
+    <author>
+      <name>M. Rosenbusch</name>
+    </author>
+    <author>
+      <name>M. Wada</name>
+    </author>
+    <author>
+      <name>P. Schury</name>
+    </author>
+    <author>
+      <name>A. Takamine</name>
+    </author>
+    <author>
+      <name>Y. Luo</name>
+    </author>
+    <author>
+      <name>J. Lee</name>
+    </author>
+    <author>
+      <name>H. Ishiyama</name>
+    </author>
+    <author>
+      <name>S. Nishimura</name>
+    </author>
+    <author>
+      <name>C. Y. Fu</name>
+    </author>
+    <author>
+      <name>A. Dohi</name>
+    </author>
+    <author>
+      <name>H. Feng</name>
+    </author>
+    <author>
+      <name>Z. He</name>
+    </author>
+    <author>
+      <name>S. Kimura</name>
+    </author>
+    <author>
+      <name>T. Niwase</name>
+    </author>
+    <author>
+      <name>V. H. Phong</name>
+    </author>
+    <author>
+      <name>T. T. Yeung</name>
+    </author>
+    <author>
+      <name>Q. B. Zeng</name>
+    </author>
+    <author>
+      <name>S. X. Zha</name>
+    </author>
+    <author>
+      <name>Y. Hirayama</name>
+    </author>
+    <author>
+      <name>Y. Ito</name>
+    </author>
+    <author>
+      <name>S. Iimura</name>
+    </author>
+    <author>
+      <name>T. Gao</name>
+    </author>
+    <author>
+      <name>J. M. Yap</name>
+    </author>
+    <author>
+      <name>M. Zhang</name>
+    </author>
+    <author>
+      <name>T. Kajino</name>
+    </author>
+    <author>
+      <name>Y. X. Watanabe</name>
+    </author>
+    <author>
+      <name>F. Browne</name>
+    </author>
+    <author>
+      <name>S. D. Chen</name>
+    </author>
+    <author>
+      <name>M. L. Cortes</name>
+    </author>
+    <author>
+      <name>P. Doornenbal</name>
+    </author>
+    <author>
+      <name>N. Fukuda</name>
+    </author>
+    <author>
+      <name>H. Haba</name>
+    </author>
+    <author>
+      <name>K. Kusaka</name>
+    </author>
+    <author>
+      <name>T. M. Kojima</name>
+    </author>
+    <author>
+      <name>S. Kubono</name>
+    </author>
+    <author>
+      <name>X. Y. Liu</name>
+    </author>
+    <author>
+      <name>Z. Liu</name>
+    </author>
+    <author>
+      <name>W. Marshall</name>
+    </author>
+    <author>
+      <name>S. Michimasa</name>
+    </author>
+    <author>
+      <name>J. Y. Moon</name>
+    </author>
+    <author>
+      <name>H. Miyatake</name>
+    </author>
+    <author>
+      <name>M. Mukai</name>
+    </author>
+    <author>
+      <name>M. Ohtake</name>
+    </author>
+    <author>
+      <name>S. Paschalis</name>
+    </author>
+    <author>
+      <name>M. Petri</name>
+    </author>
+    <author>
+      <name>Y. Shimizu</name>
+    </author>
+    <author>
+      <name>T. Sonoda</name>
+    </author>
+    <author>
+      <name>H. Suzuki</name>
+    </author>
+    <author>
+      <name>H. Takeda</name>
+    </author>
+    <author>
+      <name>R. Taniuchi</name>
+    </author>
+    <author>
+      <name>Y. Togano</name>
+    </author>
+    <author>
+      <name>L. Tetly</name>
+    </author>
+    <author>
+      <name>H. Ueno</name>
+    </author>
+    <author>
+      <name>H. Wollnik</name>
+    </author>
+    <author>
+      <name>Y. Yanagisawa</name>
+    </author>
+    <author>
+      <name>M. Yoshimoto</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2204.09566v1</id>
+    <title>Summit of the N=40 Island of Inversion: precision mass measurements and ab initio calculations of neutron-rich chromium isotopes</title>
+    <updated>2022-04-20T16:07:05Z</updated>
+    <link href="https://arxiv.org/abs/2204.09566v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2204.09566v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Mass measurements continue to provide invaluable information for elucidating nuclear structure and scenarios of astrophysical interest. The transition region between the $Z = 20$ and $28$ proton shell closures is particularly interesting due to the onset and evolution of nuclear deformation as nuclei become more neutron rich. This provides a critical testing ground for emerging ab-initio nuclear structure models. Here, we present high-precision mass measurements of neutron-rich chromium isotopes using the sensitive electrostatic Multiple-Reflection Time-Of-Flight Mass Spectrometer (MR-TOF-MS) at TRIUMF's Ion Trap for Atomic and Nuclear Science (TITAN) facility. Our high-precision mass measurements of $^{59, 61-63}$Cr confirm previous results, and the improved precision in measurements of $^{64-65}$Cr refine the mass surface beyond N=40. With the ab initio in-medium similarity renormalization group, we examine the trends in collectivity in chromium isotopes and give a complete picture of the N=40 island of inversion from calcium to nickel.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-04-20T16:07:05Z</published>
+    <arxiv:comment>12 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Lett. B 833, 137288 (2022)</arxiv:journal_ref>
+    <author>
+      <name>R. Silwal</name>
+    </author>
+    <author>
+      <name>C. Andreoiu</name>
+    </author>
+    <author>
+      <name>B. Ashrafkhani</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>T. Brunner</name>
+    </author>
+    <author>
+      <name>J. Cardona</name>
+    </author>
+    <author>
+      <name>K. Dietrich</name>
+    </author>
+    <author>
+      <name>E. Dunling</name>
+    </author>
+    <author>
+      <name>G. Gwinner</name>
+    </author>
+    <author>
+      <name>Z. Hockenbery</name>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+    </author>
+    <author>
+      <name>C. Izzo</name>
+    </author>
+    <author>
+      <name>A. Jacobs</name>
+    </author>
+    <author>
+      <name>A. Javaji</name>
+    </author>
+    <author>
+      <name>B. Kootte</name>
+    </author>
+    <author>
+      <name>Y. Lan</name>
+    </author>
+    <author>
+      <name>D. Lunney</name>
+    </author>
+    <author>
+      <name>E. M. Lykiardopoulou</name>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>I. Mukul</name>
+    </author>
+    <author>
+      <name>T. Murbock</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>M. Reiter</name>
+    </author>
+    <author>
+      <name>J. Ringuette</name>
+    </author>
+    <author>
+      <name>J. Dilling</name>
+    </author>
+    <author>
+      <name>A. A. Kwiatkowski</name>
+    </author>
+    <arxiv:doi>10.1016/j.physletb.2022.137288</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.physletb.2022.137288" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.10754v1</id>
+    <title>Island of Inversion in neutron-rich cobalt isotopes revealed from mass measurements</title>
+    <updated>2026-09-09T18:56:30Z</updated>
+    <link href="https://arxiv.org/abs/2609.10754v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.10754v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Mass measurements of the ground and isomeric states of $^{68-70}$Co have been performed using the JYFLTRAP Penning-trap mass spectrometer at the IGISOL facility. The masses were measured, either for the first time for the isomeric states of $^{68}$Co and $^{70}$Co, or with greatly improved precision for the others, removing ambiguities in the mass surface beyond $N=40$. The ordering of the low and high-spin states in $^{68}$Co and $^{70}$Co has also been established. The results, supported by Large-Scale Shell Model and Discrete Non-Orthogonal Shell-Model calculations, show a gradual lowering of intruder states with increasing neutron number, eventually leading to an inversion in $^{70}$Co. These findings clarify previously proposed contradictory interpretations. Finally, we demonstrate the importance of including induced effective 3N forces for a consistent description of binding energies in the island of inversion near $N=40$.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-09T18:56:30Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>M. Flayol</name>
+    </author>
+    <author>
+      <name>P. Ascher</name>
+    </author>
+    <author>
+      <name>D. D. Dao</name>
+    </author>
+    <author>
+      <name>M. Gerbaux</name>
+    </author>
+    <author>
+      <name>S. Grévy</name>
+    </author>
+    <author>
+      <name>F. Nowacki</name>
+    </author>
+    <author>
+      <name>A. de Roubin</name>
+    </author>
+    <author>
+      <name>D. Atanasov</name>
+    </author>
+    <author>
+      <name>B. Blank</name>
+    </author>
+    <author>
+      <name>L. Canete</name>
+    </author>
+    <author>
+      <name>Q. Délignac</name>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+    </author>
+    <author>
+      <name>M. Hukkanen</name>
+    </author>
+    <author>
+      <name>A. Jaries</name>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+    </author>
+    <author>
+      <name>I. D. Moore</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>A. Raggio</name>
+    </author>
+    <author>
+      <name>J. Ruotsalainen</name>
+    </author>
+    <author>
+      <name>M. Stryjczyk</name>
+    </author>
+    <author>
+      <name>V. Virtanen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2208.04783v1</id>
+    <title>Nuclear mass predictions with machine learning reaching the accuracy required by $r$-process studies</title>
+    <updated>2022-08-09T13:57:06Z</updated>
+    <link href="https://arxiv.org/abs/2208.04783v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2208.04783v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nuclear masses are predicted with the Bayesian neural networks by learning the mass surface of even-even nuclei and the correlation energies to their neighbouring nuclei. By keeping the known physics in various sophisticated mass models and performing the delicate design of neural networks, the proposed Bayesian machine learning (BML) mass model achieves an accuracy of $84$~keV, which crosses the accuracy threshold of the $100$~keV in the experimentally known region. It is also demonstrated the corresponding uncertainties of mass predictions are properly evaluated, while the uncertainties increase by about $50$~keV each step along the isotopic chains towards the unknown region. The shell structures in the known region are well described and several important features in the unknown region are predicted, such as the new magic numbers around $N = 40$, the robustness of $N = 82$ shell, the quenching of $N = 126$ shell, and the smooth separation energies around $N = 104$.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-08-09T13:57:06Z</published>
+    <arxiv:comment>14 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <arxiv:journal_ref>Physical Review C 106, L021303 (2022)</arxiv:journal_ref>
+    <author>
+      <name>Z. M. Niu</name>
+    </author>
+    <author>
+      <name>H. Z. Liang</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.106.L021303</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.106.L021303" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2203.10141v1</id>
+    <title>Mapping the $N = 40$ Island of Inversion: Precision Mass Measurements of Neutron-rich Fe Isotopes</title>
+    <updated>2022-03-18T19:44:30Z</updated>
+    <link href="https://arxiv.org/abs/2203.10141v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2203.10141v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nuclear properties across the chart of nuclides are key to improving and validating our understanding of the strong interaction in nuclear physics. We present high-precision mass measurements of neutron-rich Fe isotopes performed at the TITAN facility. The multiple-reflection time-of-flight mass spectrometer (MR-ToF-MS), achieving a resolving power greater than $600\,000$ for the first time, enabled the measurement of $^{63-70}$Fe, including first-time high-precision direct measurements ($δm/m \sim 10^{-7}$) of $^{68-70}$Fe, as well as the discovery of a long-lived isomeric state in $^{69}$Fe. These measurements are accompanied by both mean-field and ab initio calculations using the most recent realizations which enable theoretical assignment of the spin-parities of the $^{69}$Fe ground and isomeric states. Together with mean-field calculations of quadrupole deformation parameters for the Fe isotope chain, these results benchmark a maximum of deformation in the $N = 40$ island of inversion in Fe, and shed light on trends in level densities indicated in the newly-refined mass surface.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-03-18T19:44:30Z</published>
+    <arxiv:comment>9 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 105, L041301 (2022)</arxiv:journal_ref>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>B. Ashrafkhani</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>C. Brown</name>
+    </author>
+    <author>
+      <name>T. Brunner</name>
+    </author>
+    <author>
+      <name>J. D. Cardona</name>
+    </author>
+    <author>
+      <name>D. Curien</name>
+    </author>
+    <author>
+      <name>I. Dedes</name>
+    </author>
+    <author>
+      <name>T. Dickel</name>
+    </author>
+    <author>
+      <name>J. Dudek</name>
+    </author>
+    <author>
+      <name>E. Dunling</name>
+    </author>
+    <author>
+      <name>G. Gwinner</name>
+    </author>
+    <author>
+      <name>Z. Hockenbery</name>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+    </author>
+    <author>
+      <name>C. Hornung</name>
+    </author>
+    <author>
+      <name>C. Izzo</name>
+    </author>
+    <author>
+      <name>A. Jacobs</name>
+    </author>
+    <author>
+      <name>A. Javaji</name>
+    </author>
+    <author>
+      <name>B. Kootte</name>
+    </author>
+    <author>
+      <name>G. Kripkó-Koncz</name>
+    </author>
+    <author>
+      <name>E. M. Lykiardopoulou</name>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+    </author>
+    <author>
+      <name>I. Mukul</name>
+    </author>
+    <author>
+      <name>T. Murböck</name>
+    </author>
+    <author>
+      <name>W. R. Plaß</name>
+    </author>
+    <author>
+      <name>M. P. Reiter</name>
+    </author>
+    <author>
+      <name>J. Ringuette</name>
+    </author>
+    <author>
+      <name>C. Scheidenberger</name>
+    </author>
+    <author>
+      <name>R. Silwal</name>
+    </author>
+    <author>
+      <name>C. Walls</name>
+    </author>
+    <author>
+      <name>H. L. Wang</name>
+    </author>
+    <author>
+      <name>Y. Wang</name>
+    </author>
+    <author>
+      <name>J. Yang</name>
+    </author>
+    <author>
+      <name>J. Dilling</name>
+    </author>
+    <author>
+      <name>A. A. Kwiatkowski</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.105.L041301</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.105.L041301" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.04650v1</id>
+    <title>High-precision mass measurement of $^{103}$Sn restores smoothness of the mass surface</title>
+    <updated>2024-10-06T23:16:08Z</updated>
+    <link href="https://arxiv.org/abs/2410.04650v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.04650v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As a step towards the ultimate goal of a high-precision mass measurement of doubly-magic $^{100}$Sn, the mass of $^{103}$Sn was measured at the Low Energy Beam and Ion Trap (LEBIT) located at the Facility for Rare Isotope Beams (FRIB). Utilizing the time-of-flight ion cyclotron resonance (ToF-ICR) technique, a mass uncertainty of 3.7~keV was achieved, an improvement by more than an order of magnitude compared to a recent measurement performed in 2023 at the Cooler Storage Ring (CSRe) in Lanzhou. Although the LEBIT and CSRe mass measurements of $^{103}$Sn are in agreement, they diverge from the experimental mass value reported in the 2016 version of the Atomic Mass Evaluation (AME2016), which was derived from the measured $Q_{β^+}$ value and the mass of $^{103}$In. In AME2020, this indirectly measured $^{103}$Sn mass was classified as a `seriously irregular mass' and replaced with an extrapolated value, which aligns with the most recent measured values from CSRe and LEBIT. As such, the smoothness of the mass surface is confidently reestablished for $^{103}$Sn. Furthermore, LEBIT's mass measurement of $^{103}$Sn enabled a significant reduction in the mass uncertainties of five parent isotopes which are now dominated by uncertainties in their respective $Q$-values.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-06T23:16:08Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 111, 014314 (2025)</arxiv:journal_ref>
+    <author>
+      <name>C. M. Ireland</name>
+    </author>
+    <author>
+      <name>F. M. Maier</name>
+    </author>
+    <author>
+      <name>G. Bollen</name>
+    </author>
+    <author>
+      <name>S. E. Campbell</name>
+    </author>
+    <author>
+      <name>X. Chen</name>
+    </author>
+    <author>
+      <name>H. Erington</name>
+    </author>
+    <author>
+      <name>N. D. Gamage</name>
+    </author>
+    <author>
+      <name>M. J. Gutiérrez</name>
+    </author>
+    <author>
+      <name>C. Izzo</name>
+    </author>
+    <author>
+      <name>E. Leistenschneider</name>
+    </author>
+    <author>
+      <name>E. M. Lykiardopoulou</name>
+    </author>
+    <author>
+      <name>R. Orford</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>D. Puentes</name>
+    </author>
+    <author>
+      <name>M. Redshaw</name>
+    </author>
+    <author>
+      <name>R. Ringle</name>
+    </author>
+    <author>
+      <name>S. Rogers</name>
+    </author>
+    <author>
+      <name>S. Schwarz</name>
+    </author>
+    <author>
+      <name>L. Stackable</name>
+    </author>
+    <author>
+      <name>C. S. Sumithrarachchi</name>
+    </author>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>A. C. C. Villari</name>
+    </author>
+    <author>
+      <name>I. T. Yandow</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.111.014314</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.111.014314" title="doi"/>
+  </entry>
+</feed>

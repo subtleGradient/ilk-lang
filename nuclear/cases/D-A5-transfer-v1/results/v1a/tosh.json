@@ -1,0 +1,157 @@
+{
+  "freeze_sha256": "51ff9dd43b76dfee0e2c12562071931eb4dcd9f66e887c7064404b77f1242c69",
+  "revision": "f2cb435ca199da177a4fc3135f714781633d6362",
+  "host": "tosh",
+  "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
+  "machine": "x86_64",
+  "cpu_affinity": [
+    0
+  ],
+  "interpreter": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+  "executable": "/usr/bin/python3",
+  "provenance": {
+    "observation_group": "D 1S-2S conditional on H A6; D and D-H are one group",
+    "normalization": "Parthey 2011 A6",
+    "mass_ratios": "Bare nucleus/electron ratios from CODATA 2022 joint adjustment. A5 enters the level equations; exact cancellation in the ratio is unproved.",
+    "clean_prediction": null,
+    "reason": "no certified target-free mass combination",
+    "clean_solver_cost": "not applicable",
+    "upstream": "d2bda8d, Cheat Sheet - Condensed.tex:4027-4039: fixed-Z energy law has no isotope argument",
+    "isotope_specific_method": null,
+    "physical_accuracy": "not scored"
+  },
+  "deliveries": {
+    "exposed_reduced_mass": {
+      "unmetered": [
+        {
+          "label": "cold",
+          "ns": 17155576,
+          "within_time": true,
+          "returncode": 0,
+          "stdout": "{\"q\": \"0x1.1d511133c7ba6p-12\", \"shift_Hz\": \"0x1.3877046055dbcp+39\", \"frequency_Hz\": \"0x1.186f5cc125c0cp+51\", \"clean_prediction\": null, \"isotope_specific_method\": null}\n",
+          "stderr": ""
+        },
+        {
+          "label": "warm1",
+          "ns": 18203698,
+          "within_time": true,
+          "returncode": 0,
+          "stdout": "{\"q\": \"0x1.1d511133c7ba6p-12\", \"shift_Hz\": \"0x1.3877046055dbcp+39\", \"frequency_Hz\": \"0x1.186f5cc125c0cp+51\", \"clean_prediction\": null, \"isotope_specific_method\": null}\n",
+          "stderr": ""
+        },
+        {
+          "label": "warm2",
+          "ns": 18189658,
+          "within_time": true,
+          "returncode": 0,
+          "stdout": "{\"q\": \"0x1.1d511133c7ba6p-12\", \"shift_Hz\": \"0x1.3877046055dbcp+39\", \"frequency_Hz\": \"0x1.186f5cc125c0cp+51\", \"clean_prediction\": null, \"isotope_specific_method\": null}\n",
+          "stderr": ""
+        },
+        {
+          "label": "warm3",
+          "ns": 19138359,
+          "within_time": true,
+          "returncode": 0,
+          "stdout": "{\"q\": \"0x1.1d511133c7ba6p-12\", \"shift_Hz\": \"0x1.3877046055dbcp+39\", \"frequency_Hz\": \"0x1.186f5cc125c0cp+51\", \"clean_prediction\": null, \"isotope_specific_method\": null}\n",
+          "stderr": ""
+        },
+        {
+          "label": "warm4",
+          "ns": 18347023,
+          "within_time": true,
+          "returncode": 0,
+          "stdout": "{\"q\": \"0x1.1d511133c7ba6p-12\", \"shift_Hz\": \"0x1.3877046055dbcp+39\", \"frequency_Hz\": \"0x1.186f5cc125c0cp+51\", \"clean_prediction\": null, \"isotope_specific_method\": null}\n",
+          "stderr": ""
+        },
+        {
+          "label": "warm5",
+          "ns": 18390416,
+          "within_time": true,
+          "returncode": 0,
+          "stdout": "{\"q\": \"0x1.1d511133c7ba6p-12\", \"shift_Hz\": \"0x1.3877046055dbcp+39\", \"frequency_Hz\": \"0x1.186f5cc125c0cp+51\", \"clean_prediction\": null, \"isotope_specific_method\": null}\n",
+          "stderr": ""
+        }
+      ],
+      "metered": {
+        "ns": 18246285,
+        "within_time": true,
+        "returncode": 0,
+        "stdout": "{\"q\": \"0x1.1d511133c7ba6p-12\", \"shift_Hz\": \"0x1.3877046055dbcp+39\", \"frequency_Hz\": \"0x1.186f5cc125c0cp+51\", \"clean_prediction\": null, \"isotope_specific_method\": null, \"counts\": {\"setup\": {\"cmp\": 12, \"add\": 0, \"sub\": 0, \"mul\": 0, \"div\": 0}, \"solve\": {\"cmp\": 0, \"add\": 2, \"sub\": 1, \"mul\": 2, \"div\": 1}}}\n",
+        "stderr": ""
+      },
+      "independent_checker": {
+        "ns": 21308083,
+        "within_time": true,
+        "returncode": 0,
+        "stdout": "{\"exact_shift_Hz\": \"150785705254605248405270700500000000/224713442216591751201201\", \"exact_frequency_Hz\": \"554307934580025989924763694243429629035/224713442216591751201201\", \"shift_error_Hz\": \"63716289561813184961857/460213129659579906460059648\", \"frequency_error_Hz\": \"15878775796798823603131/224713442216591751201201\", \"arithmetic_ok\": true, \"deliveries_identical\": true, \"nulls_ok\": true, \"counts_verified\": true, \"gas\": {\"setup\": 12, \"solve\": 9}, \"within_gas\": true}\n",
+        "stderr": ""
+      }
+    },
+    "upstream_invariant_leading_law": {
+      "unmetered": [
+        {
+          "label": "cold",
+          "ns": 18415780,
+          "within_time": true,
+          "returncode": 0,
+          "stdout": "{\"q\": \"0x0.0p+0\", \"shift_Hz\": \"0x0.0p+0\", \"frequency_Hz\": \"0x1.185bd550dfbb6p+51\", \"clean_prediction\": null, \"isotope_specific_method\": null, \"leading_shift_Hz\": \"0x0.0p+0\"}\n",
+          "stderr": ""
+        },
+        {
+          "label": "warm1",
+          "ns": 18298626,
+          "within_time": true,
+          "returncode": 0,
+          "stdout": "{\"q\": \"0x0.0p+0\", \"shift_Hz\": \"0x0.0p+0\", \"frequency_Hz\": \"0x1.185bd550dfbb6p+51\", \"clean_prediction\": null, \"isotope_specific_method\": null, \"leading_shift_Hz\": \"0x0.0p+0\"}\n",
+          "stderr": ""
+        },
+        {
+          "label": "warm2",
+          "ns": 18205918,
+          "within_time": true,
+          "returncode": 0,
+          "stdout": "{\"q\": \"0x0.0p+0\", \"shift_Hz\": \"0x0.0p+0\", \"frequency_Hz\": \"0x1.185bd550dfbb6p+51\", \"clean_prediction\": null, \"isotope_specific_method\": null, \"leading_shift_Hz\": \"0x0.0p+0\"}\n",
+          "stderr": ""
+        },
+        {
+          "label": "warm3",
+          "ns": 18148300,
+          "within_time": true,
+          "returncode": 0,
+          "stdout": "{\"q\": \"0x0.0p+0\", \"shift_Hz\": \"0x0.0p+0\", \"frequency_Hz\": \"0x1.185bd550dfbb6p+51\", \"clean_prediction\": null, \"isotope_specific_method\": null, \"leading_shift_Hz\": \"0x0.0p+0\"}\n",
+          "stderr": ""
+        },
+        {
+          "label": "warm4",
+          "ns": 17073703,
+          "within_time": true,
+          "returncode": 0,
+          "stdout": "{\"q\": \"0x0.0p+0\", \"shift_Hz\": \"0x0.0p+0\", \"frequency_Hz\": \"0x1.185bd550dfbb6p+51\", \"clean_prediction\": null, \"isotope_specific_method\": null, \"leading_shift_Hz\": \"0x0.0p+0\"}\n",
+          "stderr": ""
+        },
+        {
+          "label": "warm5",
+          "ns": 18142860,
+          "within_time": true,
+          "returncode": 0,
+          "stdout": "{\"q\": \"0x0.0p+0\", \"shift_Hz\": \"0x0.0p+0\", \"frequency_Hz\": \"0x1.185bd550dfbb6p+51\", \"clean_prediction\": null, \"isotope_specific_method\": null, \"leading_shift_Hz\": \"0x0.0p+0\"}\n",
+          "stderr": ""
+        }
+      ],
+      "metered": {
+        "ns": 18069116,
+        "within_time": true,
+        "returncode": 0,
+        "stdout": "{\"q\": \"0x0.0p+0\", \"shift_Hz\": \"0x0.0p+0\", \"frequency_Hz\": \"0x1.185bd550dfbb6p+51\", \"clean_prediction\": null, \"isotope_specific_method\": null, \"leading_shift_Hz\": \"0x0.0p+0\", \"counts\": {\"setup\": {\"cmp\": 12, \"add\": 0, \"sub\": 0, \"mul\": 0, \"div\": 0}, \"solve\": {\"cmp\": 0, \"add\": 1, \"sub\": 0, \"mul\": 0, \"div\": 0}}}\n",
+        "stderr": ""
+      },
+      "independent_checker": {
+        "ns": 19955053,
+        "within_time": true,
+        "returncode": 0,
+        "stdout": "{\"exact_shift_Hz\": \"0\", \"exact_frequency_Hz\": \"2466061413187035\", \"shift_error_Hz\": \"0\", \"frequency_error_Hz\": \"0\", \"arithmetic_ok\": true, \"deliveries_identical\": true, \"nulls_ok\": true, \"counts_verified\": true, \"gas\": {\"setup\": 12, \"solve\": 1}, \"within_gas\": true}\n",
+        "stderr": ""
+      }
+    }
+  }
+}

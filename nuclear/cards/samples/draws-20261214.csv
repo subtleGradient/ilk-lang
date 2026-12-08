@@ -1,0 +1,17 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261214 --n 10 --strata existence:0.6,expensive:0.4 --boost-holes 4
+# boost-holes: counts come from draws-<seed>.csv logs with seed < 20261214 only, so this file replays exactly; see coverage.py
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-88-133,existence,nuclide_known,221Ra,0.898587,0.000113,abinitio_heavy|heavy_odd,evaluated_finite 25 s; mass evaluated_non_extrapolated
+2,exotic-xi-nuc-7-7,existence,hypernucleus,"Xi- 15C bound (KISO, from Xi- + 14N)",3,0.00545,exotic_hyper,observed 2015
+3,nuc-76-105-m1,existence,isomer,181Os-m1,0.652406,3.2e-05,,isomer E*=49.20 keV T1/2=2.7 m
+4,nuc-67-79,existence,nuclide_known,146Ho,0.493689,6.23e-05,abinitio_heavy|heavy_odd,evaluated_finite 3.32 s; mass evaluated_non_extrapolated
+5,nuc-70-82-m1,expensive,shape_isomer,152Yb-m1,0.0696441,4.06e-05,shape_isomer,isomer E*=2744.5 keV T1/2=30 us
+6,nuc-17-18,existence,nuclide_known,35Cl,5,0.00037,,stable stbl; mass evaluated_non_extrapolated
+7,exotic-sigma-hyperonic-atom,existence,exotic_atom,Sigma-minus hyperonic atom,3,0.00456,exotic_hyper,observed (X-rays)
+8,nuc-106-167,expensive,abinitio_heavy,273Sg,1.0627,0.000449,abinitio_heavy|heavy_odd|fission|superheavy,estimated 5# m; mass estimated
+9,nuc-68-102,existence,nuclide_known,170Er,5,0.000435,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
+10,anti-nuc-2-2,existence,antimatter,antihelium-4 (anti-alpha),3,0.00517,,observed 2011 (18 events)

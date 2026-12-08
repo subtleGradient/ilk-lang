@@ -1,0 +1,112 @@
+{
+ "count": 7,
+ "seed": 1,
+ "host": "cake",
+ "receipt_E": -240.98507861688537,
+ "receipt_grid": 40,
+ "runs": {
+  "v2 point, grid 20": {
+   "E": -240.9775247910715,
+   "max_gradient": 0.021257618005088928
+  },
+  "v2 point, grid 28": {
+   "E": -240.9850744593485,
+   "max_gradient": 0.01569527934750983
+  },
+  "v2 point, grid 40": {
+   "E": -240.98507858095624,
+   "max_gradient": 0.01573146831220141
+  },
+  "BFGS from the v2 point, grid 28": {
+   "success": true,
+   "message": "Optimization terminated successfully.",
+   "engine": "cpu",
+   "evaluations": 1,
+   "iterations": 0,
+   "max_gradient": 0.015695283903115226,
+   "E": -240.9850744593222
+  },
+  "grad": {
+   "E": -240.98504330586198,
+   "levels": [
+    {
+     "orders": [
+      10,
+      10,
+      10
+     ],
+     "iterations": 17,
+     "E": -240.21582744969848
+    },
+    {
+     "orders": [
+      14,
+      14,
+      14
+     ],
+     "iterations": 8,
+     "E": -240.71044611435102
+    },
+    {
+     "orders": [
+      20,
+      20,
+      20
+     ],
+     "iterations": 5,
+     "E": -240.97753972211402
+    },
+    {
+     "orders": [
+      28,
+      28,
+      28
+     ],
+     "iterations": 1,
+     "E": -240.9850392581172
+    }
+   ]
+  },
+  "warm": {
+   "E": -241.17401735386346,
+   "levels": [
+    {
+     "orders": [
+      10,
+      10,
+      10
+     ],
+     "iterations": 17,
+     "E": -240.21582744969848
+    },
+    {
+     "orders": [
+      14,
+      14,
+      14
+     ],
+     "iterations": 37,
+     "E": -241.37012006223117
+    },
+    {
+     "orders": [
+      20,
+      20,
+      20
+     ],
+     "iterations": 5,
+     "E": -241.1563496439477
+    },
+    {
+     "orders": [
+      28,
+      28,
+      28
+     ],
+     "iterations": 2,
+     "E": -241.1739260211185
+    }
+   ]
+  }
+ }
+}

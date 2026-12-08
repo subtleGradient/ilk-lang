@@ -1,0 +1,559 @@
+                                          Mass Measurement of 27 P to Constrain Type-I X-ray Burst Models and Validate the
+                                                            IMME for the A=27, T= 32 Isospin Quartet
+
+                                                        I. T. Yandow,1, 2, ∗ A. Abdullah-Smoot,3 G. Bollen,1 A. Hamaker,1, 2 C. R. Nicoloff,1, 2
+                                                             D. Puentes,1, 2 M. Redshaw,4, 1 K. Gulyuz,2, 1 Z. Meisel,5, 6 W.-J. Ong,7, 2 R.
+                                                          Ringle,1 R. Sandler,4, 1 S. Schwarz,1 C. S. Sumithrarachchi,1 and A. A. Valverde8, 9
+                                                                      1
+                                                                        Facility for Rare Isotope Beams, East Lansing, Michigan, 48824, USA
+                                                  2
+                                                    Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan 48824, USA
+                                                               3
+                                                                 Department of Physics, Texas Southern University, Houston, Texas, 77004, USA
+                                                         4
+                                                           Department of Physics, Central Michigan University, Mount Pleasant, Michigan 48824, USA
+                                                             5
+                                                               Department of Physics and Astronomy, Ohio University, Athens, Ohio, 45701, USA
+                                                                  6
+                                                                    Edwards Accelerator Laboratory, Ohio University, Athens, Ohio, 45701, USA
+
+
+
+
+arXiv:2306.10163v2 [nucl-ex] 1 Nov 2023
+                                                                 7
+                                                                    Lawrence Livermore National Laboratory, Livermore, California, 94550, USA
+                                                                 8
+                                                                   Physics Division, Argonne National Laboratory, Lemont, Illinois, 60439, USA
+                                                 9
+                                                   Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba MB R3T 2N2, Canada
+                                                                                              (Dated: November 3, 2023)
+
+
+                                                      Background: Light curves are the primary observable of type-I x-ray bursts. Computational x-ray burst models
+                                                      must match simulations to observed light curves. Most of the error in simulated curves comes from uncertainties
+                                                      in rp process reaction rates, which can be reduced via precision mass measurements of neutron-deﬁcient isotopes
+                                                      in the rp process path.
+                                                      Purpose: Perform a precise atomic mass measurement of 27 P. Use this new measurement to calculate rp process
+                                                      reaction rates and input these rates into an x-ray burst model to reduce simulated light curve uncertainty. Use the
+                                                      mass measurement of 27 P to validate the Isobaric Multiplet Mass Equation (IMME) for the A=27 T= 23 isospin
+                                                      quartet which 27 P belongs to.
+                                                      Method: High-precision Penning trap mass spectrometry utilizing the ToF-ICR technique was used to determine
+                                                      the atomic mass of 27 P. The MESA code (Modules for Experiments in Stellar Astrophysics) was then used to
+                                                      simulate x-ray bursts using a 1D multi-zone model to produce updated light curves.
+                                                      Results: The mass excess of 27 P was measured to be -670.7(6) keV, a fourteen-fold precision increase over the
+                                                      mass reported in the 2020 Atomic Mass Evaluation (AME2020). The 26 Si(p, γ)27 P–27 P(γ, p)26 Si rate equilibrium
+                                                      has been determined to a higher precision based on the precision mass measurement of 27 P. X-ray burst light
+                                                      curves were produced with the MESA code using the new reaction rates. Changes in the mass of 27 P seem to
+                                                      have minimal eﬀect on light curves, even in burster systems tailored to maximize impact.
+                                                      Conclusion: The mass of 27 P does not play a signiﬁcant role in x-ray burst light curves. It is important to
+                                                      understand that more advanced models do not just provide more precise results, but often qualitatively diﬀerent
+                                                      ones. This result brings us a step closer to being able to extract stellar parameters from individual x-ray burst
+                                                      observations. In addition, the IMME has been validated for the A = 27, T = 3/2 quartet. The normal quadratic
+                                                      form of the IMME using the latest data yields a reduced χ2 of 2.9. The cubic term required to generate an exact
+                                                      ﬁt to the latest data matches theoretical attempts to predict this term.
+
+
+                                                          I. INTRODUCTION                                    The rp process produces neutron-deficient nuclei
+                                                                                                          lighter than A∼106 via a series of proton captures (p, γ),
+                                                         A. Type-I x-ray bursts                           photodisintegrations (γ, p), α induced reactions (α, p),
+                                                                                                          and β + -decays [3]. The initial thermonuclear flash and
+                                                                                                          rp process rapidly and drastically increase the tempera-
+                                             Type-I x-ray bursts (XRB) are astronomical events            ture in the atmosphere of the neutron star, resulting in
+                                          that occur in binary star systems with one neutron star         a sharp increase in x-ray luminosity followed by a slow
+                                          and one companion star which has expanded and filled            drop-off—a type-I x-ray burst [4]. The x-ray luminos-
+                                          its Roche lobe [1], causing hydrogen and helium-rich ma-        ity coming from a burst is called the light curve. It is
+                                          terial to flow from the companion star to the neutron           the primary observable from x-ray bursts and must be
+                                          star. This accreted material builds up on the surface           accurately modeled in order for stellar parameters to be
+                                          of the very dense neutron star and is compacted by the          extracted from observed x-ray burst data.
+                                          extreme gravitational force. The temperature and den-
+                                          sity of the proton-rich neutron star atmosphere increase           Nuclear data for the nuclei along the rp process reac-
+                                          continuously as more material is added until fusion and         tion pathway are critical for modeling x-ray bursts and
+                                          thermonuclear runaway are triggered. This commences             their light curves. For some nuclei, slight changes in mass
+                                          the rapid proton capture (rp) process [2].                      result in a change in the direction of the net (p, γ)-(γ, p)
+                                                                                                                           2
+
+flow due to the exponential dependence of photodisinte-          and c are coefficients determined theoretically, or by fit-
+gration on the Q-value. This flow change can lead to a           ting to mass measurements. Certain nuclear properties—
+significant shift in the energy production and therefore         such as second-order Coulomb effects, three-body inter-
+shape of the light curve.                                        actions, and isospin-mixing—require the addition of the
+   Of particular importance to modeling the energy pro-          terms dTz3 and eTz4 . The d and e coefficients are expected
+duction in an x-ray burst is the determination of the in-        to have comparatively small magnitudes unless there is
+tensities of nuclear reactions at “waiting point nuclei”—        a substantial breakdown of isospin symmetry [10]. At-
+nuclei with relatively long half-lives of at least a few sec-    tempts have been made to theoretically explain and pre-
+onds. 26 Si is an rp process waiting point nucleus with a        dict the cubic d coefficient of the IMME [11–15]. Predic-
+β + -decay halflife of 2.25 s. The uncertainty in the flow       tions have some agreement with experimentally measured
+out of 26 Si was primarily due to the mass uncertainty in        d -coefficients, but there are several outlier masses that
+27                                                               require large, difficult-to-predict d -coefficients to prop-
+   P, which is measured in this work.
+   A sensitivity study by Schatz and Ong [5] identified          erly describe the masses of an isospin multiplet[11]. In
+27
+   P as one of only three nuclei that had a measurable           this work we use the precision mass measurement of 27 P
+effect on the light curve of a typical hydrogen/helium           performed at LEBIT to evaluate the predictive capabil-
+burst. The mass used in the study was the Atomic Mass            ities of the IMME and determine whether the A = 27,
+Evaluation 2016 (AME2016)-reported mass excess of                T = 23 isospin quartet requires a substantial d -coefficient
+-722.5(26.3) keV [6]. The mass of 27 P is necessary to de-       in order to accurately describe the masses of the isobaric
+termine the equilibrium of the 26 Si(p, γ)27 P–27 P(γ, p)26 Si   analog states.
+reaction, which is important to determine the branching
+between proton capture (p, γ) and α capture (α, p) on
+26
+   Si. The reduction of the burst simulation uncertainties       II. EXPERIMENTAL METHOD AND ANALYSIS
+from the mass of 27 P to a negligible level required a
+mass measurement with an uncertainty of ∼1 keV. In                  The LEBIT is the only Penning trap mass spectrome-
+this article we present such a measurement performed             try facility able to perform high-precision measurements
+at the National Superconducting Cyclotron Laboratory             on rare isotopes produced by projectile fragmentation.
+(NSCL) [7] and measured by the Low Energy Beam Ion               In this experiment, short-lived 27 P was generated by im-
+Trap (LEBIT) 9.4 T Penning trap mass spectrometer [8].           pinging 150MeV/u 36 Ar on a 1034mg/cm2 Be target at
+                                                                 the Coupled Cyclotron Facility at the NSCL. The beam
+                                                                 produced was then sent through the A1900 fragment sep-
+                                                                 arator with a 150mg/cm2 99.99% pure aluminum wedge
+          B. Isobaric multiplet mass equation                    [7] to separate the secondary beam.
+                                                                    The beam proceeded to the beam-stopping area [16]
+   The isobaric multiplet mass equation (IMME) formal-           via a momentum compression beamline, where it was de-
+ism treats protons and neutrons as degenerate states of          graded with aluminum degraders of total thickness 2759
+the same hadron which are simply different projections           µm before passing through a 4.1 mrad aluminum wedge
+of the “isospin” quantum number: T . The free neutron            with center thickness 1016 µm. The beam entered the gas
+has isospin projection Tz = +1/2, and the free proton            cell at an energy of less than 1 MeV/u. In the gas cell,
+Tz = −1/2. In a nucleus with A = N + Z nucleons,                 ions were stopped in high-purity helium gas at about 52
+isospin coupling yields T = (N −Z)/2, and allows isospin         torr and a temperature of -7◦ C. During collisions with the
+projections Tz = |T |, |T | + 1, ..., A/2. Nuclei with the       helium gas, the highly charged ions recombined down to
+same number of nucleons, A, (i.e. isobars) can have states       the charge state +1. The ions were transported through
+with the same isospin, T , and similar properties. These         the gas cell by a combination of rf and dc fields and gas
+are called isobaric analog states. Knowledge of isobaric         flow. They were then extracted into a radio frequency
+analog states—some of which are excited states—can be            quadrupole (RFQ) ion guide and separated by a mag-
+used to predict properties of other nuclei in the same           netic dipole mass separator with a resolving power of
+isospin-degenerate multiplets.                                   approximately 1500.
+   Perturbation theory can be used to calculate correc-             The activity of the beam after the dipole mass separa-
+tions to the mass of the isobaric analog states. When            tor was measured with an insertable Si detector. The
+taken to first order this yields the isobaric multiplet mass     highest activity was found at a charge-to-mass ratio
+equation [9]:                                                    of A/Q = 43. This indicated that the majority of
+                                                                 the 27 P was being extracted in the form of singly ion-
+  M E(A, T, Tz ) = a(A, T ) + b(A, T )Tz + c(A, T )Tz2 (1)       ized phosphorus-oxide, 27 PO+ , though there were trace
+                                                                 amounts (∼1%) of 27 PO2 + detected as well.
+where M E is the mass excess, A is the mass number,                 By keeping all ion transport electrodes in both the
+T and Tz are the isospin and its projection, and a, b,           gas stopping facility and the LEBIT laboratory close
+                                                                                                                               3
+
+to 30 kV, but the transport electrodes in between close        technique [21] was used to determine the cyclotron
+to ground, the ions accelerated rapidly to LEBIT but           frequency—and therefore mass—of the 27 PO+ . A 50-,
+were again slowed when they entered LEBIT. Once in             100-, 150-, and 200-ms continuous quadrupolar excita-
+LEBIT, the ions entered a helium gas-filled RFQ ion            tion was used to make initial measurements of 27 PO+ .
+cooler buncher [17]. The ions were accumulated, stopped        The time-of-flight distributions were fit with the theo-
+in room temperature helium, and released to the LEBIT          retical lineshape described in [22]. The measured cy-
+9.4 T Penning trap. A fast kicker in the beam line leading     clotron frequency was checked against all chemically pos-
+from the cooler buncher to the trap was used as a time-of-     sible molecules composed of stable or long-lived atoms.
+flight mass separator. It only allowed 27 PO+ and molec-       It was determined that no potential contaminants were
+ular contaminants with a similar mass-to-charge ratio,         within 3σ of the measured resonance, and therefore the
+A/Q = 43 ± 1, to enter the Penning trap. The isobaric          observed resonances must be 27 PO+ . Once identified, the
+contaminant HCNO+ was used as a calibration ion of             excitation was switched to the pulsed Ramsey resonance
+well-known mass.                                               technique [23], which improved precision by a factor of
+   LEBIT’s 9.4 T Penning trap is made of a high-precision      approximately 4. A sample Ramsey resonance of 27 PO+
+hyperbolic electrode arrangement in an actively shielded       with a total excitation time of 250 ms can be found in Fig-
+magnet [18]. Electrodes leading up to the trap decel-          ure 1. For both the continuous quadrupolar and Ramsey
+erated the ion pulses before they entered. The final sec-      resonances, in between each 27 PO+ cyclotron frequency
+tion of these electrodes is quadrisected radially, with each   measurement, a reference ion measurement of HCNO+
+segment’s voltage independently controllable, to create a      was performed in order to determine the magnetic field
+Lorentz Steerer [19]. The Lorentz Steerer controlled how       strength.
+far off-center the ions entered the trap. Once captured,
+contaminant ions were driven out using dipole cleaning
+[20], which excited the motion of the contaminants using
+azimuthal rf dipole fields at their reduced cyclotron fre-                            40.5
+
+quency (f+ ). Then a mass measurement was performed                s)
+on the—now isolated—ions of interest.
+
+
+
+                                                                   Time of Flight (
+                                                                                      40.0
+   Penning trap mass measurements do not directly yield
+mass as a result. Instead, results are given in terms of
+the frequency ratio                                                                   39.5
+
+
+
+
+                               int
+                              fref
+                        R=         .                    (2)                           39.0
+
+                               fc
+Here fc is the cyclotron frequency of the ion of interest:                            38.5
+
+                                                                                             -10    -5      0       5     10
+the frequency at which an ion of charge q and mass m
+                                                                                                   fRF - 3342681.5 (Hz)
+precesses in a uniform magnetic field B, given by the
+equation
+                                                               FIG. 1. A sample 250 ms total excitation time 27 PO+ time-
+                              qB                               of-ﬂight ion cyclotron Ramsey resonance measurement. The
+                         fc =    .                      (3)
+                              m                                central dip in the interference pattern corresponds to the res-
+                                                               onant cyclotron frequency. The red curve is a ﬁt to the theo-
+  int
+fref  is the time-interpolated cyclotron frequency of a cal-   retical proﬁle [23].
+ibration ion with well-known mass. In this measurement,
+the cyclotron frequency of the calibration ion, HCNO+ ,
+                                                                  Systematic shifts in R̄ (Equation 4) have been found
+was measured before and after each 27 PO+ measurement.
+                                                               to scale linearly with the mass difference between cal-
+The final reported atomic mass M is found by taking the
+                                                               ibrant and target ions. Systematic shifts can result
+average of all of the frequency ratios, R̄, and using
+                                                               from trap misalignment with the magnetic field, magnetic
+                M = R̄[Mref − me ] + me                 (4)    field inhomogeneities, and nonharmonic trapping poten-
+                                                               tial imperfections [21]. These mass-dependent shifts have
+where Mref is the atomic mass of the neutral refer-            been thoroughly investigated at LEBIT and found to be
+ence atom/molecule—in this case HCNO—and me is the             ∆R ∼ 2 × 10−10 /u [24], which is negligible in comparison
+electron mass. Electron binding energy is generally ne-        to statistical uncertainties when the mass of the reference
+glected, as it is on the order of a few eV’s; the dominant     ion is within a few u of the ion of interest. Because an
+statistical uncertainties in this work are two orders of       isobaric reference was used in this measurement, these
+magnitude greater than this.                                   shifts are certainly negligible.
+   Once the 27 PO+ ions were trapped and cleaned of               Further systematic effects include nonlinear temporal
+contaminants, the time-of-flight ion cyclotron resonance       shifts in the magnetic field, relativistic effects on fc , and
+                                                                                                                                                        4
+
+ion-ion interactions in the Penning trap. Nonlinear mag-             Due largely to its astrophysical importance, the mass
+netic field fluctuations have been shown to have an ef-            of 27 P has been measured several times, by Benenson
+fect less than 1 × 10−9 over one hour [25]—which was               et al. using a split-pole spectrograph [27], Janiak et al.
+the approximate duration of each 27 PO+ measurement—               using β delayed proton emission [28], Fu et al. using a
+making this effect less than statistical uncertainty. Rel-         storage ring [29], and Sun et al. using β decay spec-
+ativistic effects were negligible because of the large ion         troscopy of 27 S [30]. In addition, Schatz and Ong used
+masses [25]. Isobaric contaminants in the trap can lead            the IMME to predict the mass of 27 P in order to improve
+to systematic frequency shifts. This effect was minimized          the precision of x-ray burst simulations[5]. The LEBIT
+by performing dipole scans over a broad frequency range            measurement is shown in comparison to past measure-
+in order to detect contaminants. Contaminants were de-             ments and predictions in Figure 3.
+tected by searching for drops in count rate as ions were
+driven out of the trap. When a contaminant was iden-
+tified using this method, its reduced cyclotron frequency                                  -600
+
+was added to a list of “cleaning” frequencies. A dipole                                                                      Fu
+
+
+
+
+                                                                       Mass Excess (keV)
+excitation for each cleaning frequency was applied, driv-                                                                    2018
+                                                                                                                                      AME2020
+                                                                                           -650
+ing out contaminants before the quadrupolar excitation
+of the ion of interest. For both 27 PO+ and HCNO+ ,                                                           Janiak
+                                                                                                                                    Sun    LEBIT 2023
+
+events with six or more detected ions were discarded to                                    -700
+                                                                                                  Benenson     2017
+                                                                                                                                    2020
+                                                                                                    1977
+avoid potential systematic frequency shifts from Coulomb
+interactions in the trap.                                                                                     IMME prediction
+
+                                                                                           -750                       2017
+
+                                                                                                       AME2012/16
+
+
+
+                      III. RESULTS                                                         -800
+
+                                                                                                              Measurements
+   Eleven measurements of 27 PO+ were performed over
+the course of approximately 15 hours. These resulted
+in a weighted average of R̄ = 1.000270250(16), as can              FIG. 3. Mass excess of 27 P as measured by LEBIT (dotted
+be seen in Figure 2. The individual values of R varied             lines) compared with recommended values from AME2012/16
+slightly more than would be expected from a Gaussian               [6, 31] and AME2020 [32] and values measured by Benenson
+distribution of measurements. This variation likely de-            et al. [27], Janiak et al. [28], Fu et al. [29] and Sun et al. [30]
+                                                                   as well as the value predicted by an IMME calculation [5]
+rived from a systematic underestimation of uncertainty,
+resulting in a Birge ratio [26] of 1.23(14). In order to cor-
+rect this potential error underestimation, the uncertainty
+of R̄ was scaled by the Birge ratio. This correlates to a
+27
+   P mass excess of -670.7(6) keV.                                                                           IV. DISCUSSION
+
+                                                                                                           A. IMME predictions
+
+                                                                      Schatz and Ong used the IMME to predict a 27 P mass
+                                                                   excess of -716(7) keV [5]. They utilized a 27 Si T = 3/2
+                                                                   isobaric analog state excitation energy of 6626(3) keV
+                                                                   [33] for this calculation. The LEBIT mass measurement
+                                                                   found an excess of -670.7(6) keV, a difference exceeding
+                                                                   6σ. A recent measurement of the T = 3/2 isobaric ana-
+                                                                   log state of 27 Si performed at Texas A&M by McCleskey
+                                                                   et al. [34] yielded an excitation energy of 6638(1) keV,
+                                                                   12 keV higher than previously measured. Using this
+                                                                   new value, a mass excess of -677(4) keV is predicted for
+                                                                   27
+                                                                      P, less than 2σ from the LEBIT result. Without the
+                                                                   McCleskey measurement, a large cubic term of d=8(1)
+                                                                   keV would be necessary in order for the IMME to
+                                                  f int (HCNO+ )
+                                                                   accurately predict the LEBIT value and would indicate
+FIG. 2. Measured cyclotron frequency ratios R = reffc (27 PO+ )    a substantial breakdown in isospin symmetry. With
+relative to the average value R̄ = 1.000270250(16). The gray       the McCleskey excitation energy, the normal quadratic
+bar represents ±1σ uncertainty in R̄ and has been scaled by        form of the IMME yields an acceptable reduced χ2
+the Birge ratio [26].                                              of 2.9. In order to perfectly match measured data, a
+                                                                                                                              5
+
+             Isobar Tz ME (keV) Ex (keV)                        for proton capture at x-ray burst temperatures (∼ 0.1-
+               27
+                  P -3/2 670.6(6)       0.0                     1.2 GK) is the first excited state 3/2+ resonance, with
+              27 ∗
+                 Si -1/2 12384.5(1) 6638(1)                     contributions from the second excited state 5/2+ res-
+             27
+                 Al∗ 1/2 17196.86(5) 6813.8(7)
+              27                                                onance several orders of magnitude lower for all x-ray
+                 Mg 3/2 14586.59(5)     0.0
+                                                                burst temperatures. While direct capture is the domi-
+TABLE I. Isobaric analog state information for the A =          nant pathway for proton capture on 26 Si at temperatures
+27, T = 3/2 quartet. Tz is the isospin projection, ME the       below 0.08 GK, it quickly drops to a negligible level com-
+mass excess, and Ex the excitation energy. The ground state     pared to the 3/2+ resonance at the high temperatures
+mass of 27 P is the value presented in this work. The other     achieved in an x-ray burst. Often, an improved mass
+ground state masses are from AME2020 [32]. Two isobaric         measurement contributes to a better understanding of a
+analog states are excited states: 27 Si∗ [34] and 27 Al∗ [35]
+                                                                proton capture rate by determining the proton separation
+                                                                energy between parent and daughter nuclei. This proton
+     IMME term Quadratic Fit (keV) Cubic Fit (keV)
+                                                                separation energy combined with a measurement of exci-
+         a         8118.9(6)         8119.3(7)
+        bTz        4638.6(2)           4636(1)
+                                                                tation energy determines the resonance energy. Because
+        cTz2       -217.9(3)          -218.1(3)                 the dominant 3/2+ resonance energy was determined di-
+        dTz3          n/a               1.1(6)                  rectly via beta-delayed proton measurement in [36], the
+                                                                LEBIT mass measurement impacts neither the resonance
+TABLE II. Regular (quadratic) and cubic IMME coeﬃcient          energy nor the 26 Si(p, γ)27 P forward rate. Therefore, the
+values for the A = 27, T = 3/2 quartet. The IMME is de-         effect of the updated 27 P mass lies entirely with the pho-
+ﬁned as M E = a + bTz + cTz2 (+dTz3 ). The reduced χ2 of the    todisintegration rate, 27 P(γ, p)26 Si—which depends ex-
+quadratic ﬁt is 2.9. The cubic ﬁt has the same number of
+                                                                ponentially on the Q-value.
+ﬁtted parameters as data points—four—so reduced χ2 is not
+deﬁned.                                                            The photodisintegration rate was calculated using the
+                                                                methodologies laid out in Section 3.2 of [37]. As can be
+                                                                seen in Figure 4, the LEBIT-based result drastically re-
+small d -coefficient of d=1.1(6) keV must be added, in          duces uncertainty in the photodisintegration rate as com-
+excellent agreement with the theoretical prediction of          pared to that based on AME2016 [6] and AME2020 [32].
+this cubic term made by Dong et al. [11]. While the             The LEBIT rate lies between the rates calculated using
+IMME prediction used in [5] yielded a poor result for           these two atomic mass evaluations and is consistent with
+the mass of 27 P, it was missing the critical updated           each of them within 3σ.
+T = 3/2 isobaric analog state excitation energy of 27 Si.
+On the one hand, this recommends caution when using
+the IMME predictively in astrophysics simulations. On
+the other hand, not only has the IMME been shown
+to make a reasonable prediction for this multiplet, but
+the McCleskey measurement [34] and Dong theoretical
+                                                                                AME2020 Mean
+d -coefficient prediction [11] have been validated. This
+demonstrates that with accurate data on isobaric analog
+states, the IMME can be a powerful predictive tool.
+This result also motivates the revisiting of old excitation
+energy measurements of isobaric analog states. The
+most recent measurement of the T = 3/2 isobaric analog
+state excitation energy of 27 Si before McCleskey et al.
+was performed more than half a century ago in 1971 by
+Barker et al. [33]. The LEBIT 27 P mass measurement
+and the latest A = 27, T = 3/2 isobaric analog state
+information can be found in Table I; the IMME coeffi-
+cients calculated using this data can be found in Table II.     FIG. 4. Photodisintegration rate λ(γ,p) for the reaction
+                                                                27
+                                                                  P(γ, p)26 Si using the mass of 27 P from LEBIT (black),
+                                                                AME2016 [6] (orange), and AME2020 [32] (blue), each var-
+                                                                ied ±3σ (LEBIT: 1.9 keV, AME2016: 72 keV, AME2020: 27
+             B. Astrophysical implications                      keV). AME2016 is included to compare to Schatz and Ong’s
+                                                                sensitivity study [5]. A zoomed inset is included to clarify the
+                                                                λ(γ,p) precision improvement due to the LEBIT measurement.
+  The LEBIT 27 P mass was used to calculate the proton
+capture rate on the 26 Si waiting point using the tech-
+niques and resonance properties described in Sun et al.            Even though this critical rate was much more pre-
+Section F [36]. The dominant narrow resonance relevant          cisely determined in this work, MESA simulations us-
+                                                                                                                             6
+
+ing the techniques laid out by Z. Meisel in [38] yielded
+light curves not substantively different than using the
+AME2016 [6] or AME2020 [32] 27 P mass value. In order
+to determine if the mass of 27 P could have an impact on                                                Single Zone LC
+
+the light curve of any x-ray burst, the mass accretion rate
+of the simulated x-ray burster system was decreased com-
+pared to the GS 1826-24 clock burster typically used in
+simulations (decreased from 2.98 × 10−9 to 1.23 × 10−9
+M⊙ /yr, where M⊙ is the mass of the sun, ∼ 2 × 1030
+kg). This decrease in mass accretion rate increases the
+burst temperature and helium fraction upon ignition, en-
+hancing the highly temperature-dependent (α, p) path-
+way. The increased (α, p)-(p, γ) path competitiveness
+maximizes the change in the simulated light curve due
+to the LEBIT 27 P mass measurement or any variation in
+the 27 P mass. Even in this situation, variations in the
+mass of 27 P had an inconsequential effect on the light
+                                                               FIG. 5. MESA multizone XRB light curve generated using the
+curve.
+                                                               mass of 27 P from LEBIT (blue) and AME2016 [6] (orange),
+   The blue and orange bands and their pink overlapping        each varied ±3σ (1.9 keV for LEBIT, 72 keV for AME2016).
+region in Figure 5 show that the simulated light curve is      Their overlap is a dull pink. Single-zone model results from [5]
+nearly identical regardless of which mass value for 27 P is    (gray) are included to show the qualitative diﬀerence in light
+used and whether it is varied over the small uncertainty       curve tail shape. Burster is “GS 1826-24”-like, with accretion
+attained by LEBIT, or the uncertainty from AME2016             rate decreased from 2.98 × 10−9 to 1.23 × 10−9 M⊙ /yr to
+                                                               enhance the impact of 27 P mass. AME2020 [32] excluded as
+[6], which is over forty times as large. The AME2016
+                                                               it would produce a third curve with near-perfect overlap.
+recommended mass for 27 P was varied by ±3σ to pro-
+duce the orange light curve. This mass variation encom-
+passes both the LEBIT and AME2020 [32] mass values
+of 27 P. It is therefore not surprising that the light curve   waiting point via 26 Si(α, p)29 P probably requires a
+produced using the LEBIT 27 P mass lies mostly within          temperature higher than is reached in physical systems
+the uncertainty band of the light curve produced using         and multi-zone XRB models in order to compete with
+the AME2016 value. It is surprising that the uncertainty       proton capture.
+band of the light curve produced using the LEBIT mass
+is barely reduced. This can be seen by observing that             To test this hypothesis, the flow from the 26 Si waiting
+the blue and orange bands in Figure 5 are of comparable        point via 26 Si(p, γ)27 P and 26 Si(α, p)29 P was calculated
+magnitude throughout the x-ray burst.                          for an array of temperature and density environments
+   This lack of impact on the simulated light curve from       potentially achievable in an XRB. This flow was cal-
+a variation of the mass of 27 P is not what was predicted      culated using a 27 P mass value from AME2016 ±
+by the sensitivity study [5]. The cause of this disparity      3σ. AME2016 was chosen to demonstrate why the
+likely lies in the difference between the simple single-       sensitivity study [5] predicted the mass of 27 P would
+zone XRB model and the complex multi-zone MESA                 impact the rp process path and because AME2016 ± 3σ
+XRB simulation. A single-zone model was used in the            encompasses the LEBIT and AME2020 recommended
+                                                               27
+sensitivity study in order to be able to approximate              P masses. The rate of 26 Si(α, p)29 P is unmeasured, so
+the impact of a wide variety of nuclear masses with an         3× the NON-SMOKER calculated rate—the rate used
+achievable amount of computing power. A multi-zone             by the nuclear astrophysics database JINA Reaclib—was
+MESA simulation is only feasible to run when varying           chosen. The multiplication factor of 3× was chosen
+a small number of parameters such as just the mass of          based on an uncertainty study of reaction rates in
+27
+   P. One can see from the gray band in Figure 5 that          proton-rich nuclei which found that the true reaction
+the impact on a single-zone x-ray burst simulation by          rate is occasionally as much as 3× the NON-SMOKER
+the mass of 27 P lies primarily in the sharp luminosity        rate, and is usually less [40]. As it was our goal to
+drop-off highlighted in the zoomed inset. However, this        find the scenario where the (α, p) path was the most
+sudden luminosity drop-off at the end of a light curve         competitive, the highest plausible rate was chosen.
+does not exist in multi-zone models. As Cyburt et al.          The 27 P mass-independent path of temperatures and
+point out in [39], this region “is mainly the result of the    densities in a single-zone XRB model was calculated.
+absence of radiation transport modeling” in single-zone        Finally, the peak temperature achieved in any MESA
+XRB models and that single-zone models run much                simulated burst using any 27 P mass from AME2016,
+hotter than multi-zone models. Escape from the 26 Si           AME2020, or LEBIT was determined.
+                                                                                                                            7
+
+                                                                ther 27 P mass measurements for astrophysical purposes.
+   The results of these simulations are available in            Its astrophysical impact appears to be less than pre-
+Figure 6. It shows that the (α, p) path only becomes            dicted due to enhanced temperatures reached in single-
+competitive in the single-zone model when the mass of           zone XRB models creating false competition between the
+27
+   P is increased by 3σ based on the AME2016 value              proton and α capture pathways out of the 26 Si rp pro-
+(Figure 6 left). It is an irrelevant path in a single zone      cess waiting point. A measurement of the 26 Si(α, p)29 P
+model with the 27 P mass decreased by 3σ (Figure 6              reaction rate would be necessary in order to fully rule out
+right). Most importantly, it is an irrelevant path in           an α capture bypass for high-temperature bursts. This
+all situations for the multi-zone MESA model (Figure            result highlights the importance of following single-zone
+6 horizontal black line). The horizontal black line             XRB simulations with multi-zone simulations to validate
+labeled “Max T across all MESA XRBs” in Figure                  the impacts predicted by the simpler models. In addi-
+6 shows the maximum temperature reached in any                  tion, after some critical updates[11, 34], the IMME has
+MESA simulated x-ray burst with enhanced (α, p)                 been validated for the A = 27, T = 3/2 quartet, and the
+path properties described above and a mass of 27 P              IMME cubic term d -coefficient is small enough so as not
+from AME2016, AME2020, or LEBIT. This maximum                   to cause concern about isospin symmetry breakdown.
+temperature line (T ≈ 1.1 GK) never approaches the
+contour which indicates that (α, p) would begin to
+compete, even though the 26 Si(α, p)29 P was set to triple
+the calculated rate when generating these contours.                           ACKNOWLEDGEMENTS
+This shows that the mass of 27 P is critically important
+for determining whether alpha capture is an escape                This work was conducted with the support of Michi-
+pathway out of the 26 Si waiting point in single zone           gan State University, the US National Science Foun-
+XRB models, matching the prediction of [5]. Multi-              dation under contracts nos. PHY-1565546 and PHY-
+zone models—and most likely real x-ray bursts—never             2111185, the DOE, Office of Nuclear Physics under con-
+reach a sufficient temperature for the alpha capture            tract no. DE-AC02-06CH11357, DE-SC0015927, and
+pathway to become relevant regardless of the mass of 27 P.      DE-SC0022538, and the Natural Sciences and Engineer-
+                                                                ing Research Council of Canada (NSERC) under Con-
+                                                                tract No. SAPPJ2018-0028. This work was performed
+                                                                under the auspices of the U.S. Department of Energy
+                                                                by Lawrence Livermore National Laboratory under Con-
+                                                                tract DE-AC52-07NA27344. Thank you to L.J. Sun for
+                                                                making the author aware of [34].
+
+
+
+
+                                                                  ∗
+                                                                     yandow@frib.msu.edu
+                                                                 [1] S. L. Morris, Publications of the Astronomical Society of
+FIG. 6.      Contour plots of the fraction of escape from the        the Paciﬁc 106, 154 (1994).
+26
+   Si waiting point via alpha capture—(α, p)/((p, γ)+(α, p))—    [2] R. K. Wallace and S. E. Woosley, The Astrophysical
+during a type-I XRB. Contours generated using a 27 P mass            Journal Supplement 45, 389 (1981).
+value of AME2016 ± 3σ (left: +3σ, right : −3σ). This range       [3] A. Parikh, J. José, G. Sala, and C. Iliadis, Progress in
+is fully inclusive of the LEBIT and AME2020 mass values. T9          Particle and Nuclear Physics 69, 225 (2013).
+is the temperature in GK, ρYp is the proton density.             [4] S. Woosley and R. E. Taam, Nature 263, 101 (1976).
+Arrows show the temperature-density proﬁle of the single-        [5] H. Schatz and W.-J. Ong, The Astrophysical Journal
+zone model over the course of an XRB and are identical in            844, 139 (2017).
+each plot. The horizontal line shows the maximum temper-         [6] M. Wang, G. Audi, F. G. Kondev, W. Huang, S. Naimi,
+ature reached (T ≈ 1.1 GK) in any multi-zone MESA XRB                and X. Xing, Chinese Physics C 41, 030003 (2017).
+simulation using a 27 P mass from AME2016/20, or LEBIT.          [7] D. Morrissey, B. Sherrill, M. Steiner, A. Stolz, and
+                                                                     I. Wiedenhoever, Nuclear Instruments and Methods in
+                                                                     Physics Research Section B: Beam Interactions with Ma-
+                                                                     terials and Atoms 204, 90 (2003), 14th International
+                                                                     Conference on Electromagnetic Isotope Separators and
+                  V. CONCLUSIONS                                     Techniques Related to their Applications.
+                                                                 [8] R. Ringle, S. Schwarz, and G. Bollen, International Jour-
+  27
+                                                                     nal of Mass Spectrometry 349-350, 87 (2013), 100 years
+   P has been measured to over an order of magnitude                 of Mass Spectrometry.
+more precision than prior measurements, with the result          [9] S. Weinberg and S. B. Treiman, Phys. Rev. 116, 465
+ME = -670.7(6) keV. This eliminates the need for fur-                (1959).
+                                                                                                                             8
+
+[10] J. Surbrook, G. Bollen, M. Brodeur, A. Hamaker,                 Fomichev, M. S. Golovkov, A. V. Gorshkov, Z. Janas,
+     D. Pérez-Loureiro, D. Puentes, C. Nicoloﬀ, M. Redshaw,         G. Kamiński, A. G. Knyazev, S. A. Krupko, M. Kuich,
+     R. Ringle, S. Schwarz, C. S. Sumithrarachchi, L. J. Sun,        C. Mazzocchi, M. Mentel, M. Pfützner, P. Pluciński,
+     A. A. Valverde, A. C. C. Villari, C. Wrede, and I. T.           M. Pomorski, R. S. Slepniev, and B. Zalewski, Phys.
+     Yandow, Phys. Rev. C 103, 014323 (2021).                        Rev. C 95, 034315 (2017).
+[11] J. M. Dong, J. Z. Gu, Y. H. Zhang, W. Zuo, L. J. Wang,     [29] C. Y. Fu, Y. H. Zhang, X. H. Zhou, M. Wang, Y. A. Litvi-
+     Y. A. Litvinov, and Y. Sun, Phys. Rev. C 99, 014319             nov, K. Blaum, H. S. Xu, X. Xu, P. Shuai, Y. H. Lam,
+     (2019).                                                         R. J. Chen, X. L. Yan, T. Bao, X. C. Chen, H. Chen, J. J.
+[12] M. Brodeur, T. Brunner, S. Ettenauer, A. Lapierre,              He, S. Kubono, D. W. Liu, R. S. Mao, X. W. Ma, M. Z.
+     R. Ringle, B. A. Brown, D. Lunney, and J. Dilling, Phys.        Sun, X. L. Tu, Y. M. Xing, P. Zhang, Q. Zeng, X. Zhou,
+     Rev. Lett. 108, 212501 (2012).                                  W. L. Zhan, S. Litvinov, G. Audi, T. Uesaka, Y. Yam-
+[13] A. Signoracci and B. A. Brown, Phys. Rev. C 84, 031301          aguchi, T. Yamaguchi, A. Ozawa, B. H. Sun, Y. Sun,
+     (2011).                                                         and F. R. Xu, Phys. Rev. C 98, 014315 (2018).
+[14] E. M. Henley and C. E. Lacy, Phys. Rev. 184, 1228          [30] L. Sun, X. Xu, S. Hou, C. Lin, J. José, J. Lee, J. He,
+     (1969).                                                         Z. Li, J. Wang, C. Yuan, F. Herwig, J. Keegans, T. Bud-
+[15] G. Bertsch and S. Kahana, Physics Letters B 33, 193             ner, D. Wang, H. Wu, P. Liang, Y. Yang, Y. Lam,
+     (1970).                                                         P. Ma, F. Duan, Z. Gao, Q. Hu, Z. Bai, J. Ma, J. Wang,
+[16] C. Sumithrarachchi, D. Morrissey, S. Schwarz, K. Lund,          F. Zhong, C. Wu, D. Luo, Y. Jiang, Y. Liu, D. Hou,
+     G. Bollen, R. Ringle, G. Savard, and A. Villari, Nuclear        R. Li, N. Ma, W. Ma, G. Shi, G. Yu, D. Patel, S. Jin,
+     Instruments and Methods in Physics Research Section B:          Y. Wang, Y. Yu, Q. Zhou, P. Wang, L. Hu, X. Wang,
+     Beam Interactions with Materials and Atoms 463, 305             H. Zang, P. Li, Q. Zhao, H. Jia, L. Yang, P. Wen, F. Yang,
+     (2020).                                                         M. Pan, X. Wang, Z. Hu, R. Chen, M. Liu, W. Yang, and
+[17] S. Schwarz, G. Bollen, R. Ringle, J. Savory, and                Y. Zhao, Physics Letters B 802, 135213 (2020).
+     P. Schury, Nuclear Instruments and Methods in Physics      [31] M. Wang, G. Audi, A. Wapstra, F. Kondev, M. Mac-
+     Research Section A: Accelerators, Spectrometers, Detec-         Cormick, X. Xu, and B. Pfeiﬀer, Chinese Physics C 36,
+     tors and Associated Equipment 816, 131 (2016).                  1603 (2012).
+[18] R. Ringle, G. Bollen, A. Prinke, J. Savory, P. Schury,     [32] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     S. Schwarz, and T. Sun, Nuclear Instruments and Meth-           Chinese Physics C 45, 030003 (2021).
+     ods in Physics Research Section A: Accelerators, Spec-     [33] F. C. Barker, K. W. Carter, D. C. Kean, C. J. Piluso,
+     trometers, Detectors and Associated Equipment 604, 536          and R. H. Spear, Aust.J.Phys. 24, 1 (1971).
+     (2009).                                                    [34] E. McCleskey, A. Banu, M. McCleskey, T. Davinson,
+[19] R. Ringle, G. Bollen, A. Prinke, J. Savory, P. Schury,          D. T. Doherty, G. Lotay, B. T. Roeder, A. Saastamoinen,
+     S. Schwarz, and T. Sun, International Journal of Mass           A. Spiridon, L. Trache, J. P. Wallace, P. J. Woods, and
+     Spectrometry 263, 38 (2007).                                    R. E. Tribble, Phys. Rev. C 94, 065806 (2016).
+[20] K. Blaum, D. Beck, G. Bollen, P. Delahaye, C. Guénaut,    [35] M. S. Basunia, Nucl. Data Sheets 112, 1875 (2010).
+     F. Herfurth, A. Kellerbauer, H.-J. Kluge, D. Lunney,       [36] L. J. Sun, X. X. Xu, C. J. Lin, J. Lee, S. Q. Hou, C. X.
+     S. Schwarz, L. Schweikhard, and C. Yazidjian, Euro-             Yuan, Z. H. Li, J. José , J. J. He, J. S. Wang, D. X.
+     physics Letters 67, 586 (2004).                                 Wang, H. Y. Wu, P. F. Liang, Y. Y. Yang, Y. H. Lam,
+[21] G. Bollen, R. B. Moore, G. Savard, and H. Stolzen-              P. Ma, F. F. Duan, Z. H. Gao, Q. Hu, Z. Bai, J. B.
+     berg, Journal of Applied Physics 68, 4355 (1990),               Ma, J. G. Wang, F. P. Zhong, C. G. Wu, D. W. Luo,
+     https://doi.org/10.1063/1.346185.                               Y. Jiang, Y. Liu, D. S. Hou, R. Li, N. R. Ma, W. H. Ma,
+[22] M. König, G. Bollen, H.-J. Kluge, T. Otto, and J. Sz-          G. Z. Shi, G. M. Yu, D. Patel, S. Y. Jin, Y. F. Wang,
+     erypo, International Journal of Mass Spectrometry and           Y. C. Yu, Q. W. Zhou, P. Wang, L. Y. Hu, X. Wang,
+     Ion Processes 142, 95 (1995).                                   H. L. Zang, P. J. Li, Q. Q. Zhao, L. Yang, P. W. Wen,
+[23] M. Kretzschmar, International Journal of Mass Spec-             F. Yang, H. M. Jia, G. L. Zhang, M. Pan, X. Y. Wang,
+     trometry 264, 122 (2007).                                       H. H. Sun, Z. G. Hu, R. F. Chen, M. L. Liu, W. Q. Yang,
+[24] K. Gulyuz, J. Ariche, G. Bollen, S. Bustabad, M. Eibach,        Y. M. Zhao, and H. Q. Z. and, Physical Review C 99
+     C. Izzo, S. J. Novario, M. Redshaw, R. Ringle, R. San-          (2019), 10.1103/physrevc.99.064312.
+     dler, S. Schwarz, and A. A. Valverde, Phys. Rev. C 91,     [37] H. Schatz, A. Aprahamian, J. Görres, M. Wiescher,
+     055501 (2015).                                                  T. Rauscher, J. Rembges, F.-K. Thielemann, B. Pfeif-
+[25] R. Ringle, T. Sun, G. Bollen, D. Davies, M. Facina,             fer, P. Möller, K.-L. Kratz, H. Herndl, B. Brown, and
+     J. Huikari, E. Kwan, D. J. Morrissey, A. Prinke, J. Sa-         H. Rebel, Physics Reports 294, 167 (1998).
+     vory, P. Schury, S. Schwarz, and C. S. Sumithrarachchi,    [38] Z. Meisel, The Astrophysical Journal 860, 147 (2018).
+     Phys. Rev. C 75, 055503 (2007).                            [39] R. H. Cyburt, A. M. Amthor, A. Heger, E. Johnson,
+[26] R. T. Birge, Phys. Rev. 40, 207 (1932).                         L. Keek, Z. Meisel, H. Schatz, and K. Smith, The As-
+[27] W. Benenson, D. Mueller, E. Kashy, H. Nann, and                 trophysical Journal 830, 55 (2016).
+     L. Robinson, Physical Review C 15, 1187 – 1190 (1977),     [40] T. Rauscher, N. Nishimura, R. Hirschi, G. Cescutti,
+     cited by: 31.                                                   A. S. J. Murphy, and A. Heger, Monthly Notices of the
+[28] L. Janiak, N. Sokolowska, A. A. Bezbakh, A. A. Ciemny,          Royal Astronomical Society 463, 4153 (2016).
+     H. Czyrkowski, R. Dabrowski, W. Dominik, A. S.
+

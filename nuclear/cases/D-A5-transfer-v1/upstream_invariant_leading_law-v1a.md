@@ -1,0 +1,5 @@
+# upstream_invariant_leading_law v1a — UNRATIFIED diagnostic
+
+[Contract](contract.md) 3838e2c, [frozen recipe](attempt-v1a.md) f2cb435, [one-core tosh receipt](results/v1a/tosh.json) at `e97acf2019a7d4f9f25bf43ed693e958359ef3f3`, SHA-256 `f15e96cfe19eac475cc62af6b5e982d6edbd46eb0ee0e1bac919e806da80e222`. Exact command, input rows, ancestry, charged primitives and raw cold/five warm times are linked there. A6 is the measured H normalization. Neither A5 nor a D radius was mounted in the solver.
+
+Returned shift **0.000000 Hz**, D frequency **2466061413187035.0 Hz** (round-trip hex words in receipt). Exact rational arithmetic gates passed. Gas: 12 setup + 1 solve; maximum of six fresh-process times 18.416 ms (2 s cap each). Separate checker within 5 s. D and its shift belong to **one group**. No holdout or physical accuracy credit. Clean conventional prediction null: no certified A5-free mass combination. Written upstream leading isotope shift is zero; a distinct isotope-specific mechanism is absent. Missing-route cost not applicable, not free.

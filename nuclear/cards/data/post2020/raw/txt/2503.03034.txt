@@ -1,0 +1,540 @@
+                                                 Exploring Isospin Symmetry Breaking in Exotic Nuclei: High-Precision Mass
+                                                     Measurement of 23 Si and Shell-Model Calculations of T = 5/2 Nuclei
+
+                                                     F. M. Maier,1, ∗ G. Bollen,1, 2 B. A. Brown,1, 2 S. E. Campbell,1, 2 X. Chen,1 H. Erington,1, 2
+                                               N. D. Gamage,1 C. M. Ireland,1, 2 R. Ringle,1, 2 S. Schwarz,1 C. S. Sumithrarachchi,1 and A. C. C. Villari1
+                                                                      1
+                                                                       Facility for Rare Isotope Beams, East Lansing, Michigan, 48824, USA
+                                                    2
+                                                        Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan 48824, USA
+                                                                                            (Dated: September 10, 2025)
+                                                          We present a high-precision mass measurement of the proton-rich nucleus 23 Si, performed with the
+                                                          LEBIT Penning trap at the Facility for Rare Isotope Beams (FRIB) utilizing the time-of-flight ion
+                                                          cyclotron resonance (TOF-ICR) technique. We determined a mass excess of 23362.9(5.8) keV, which
+                                                          agrees with a recent storage-ring measurement from CSRe but has a factor of 20 improved precision.
+                                                          23
+                                                             Si is hence the nucleus with the most precisely known mass of all nuclei with an isospin projection
+                                                          of Tz = −5/2. We performed shell-model calculations with the USDC and USDCm Hamiltonians to
+
+
+
+
+arXiv:2503.03034v3 [nucl-ex] 26 Jun 2025
+                                                          study binding energy differences and Thomas-Ehrmann shifts in mirror systems with an isospin up
+                                                          to T = 5/2. Our experimental result and other recently reported masses of neutron-deficient sd-shell
+                                                          nuclei agree well with the theoretical predictions, demonstrating that isospin symmetry breaking in
+                                                          sd-shell nuclei — even at high isospin values — is well described by modern shell-model calculations.
+
+
+                                                              I. INTRODUCTION                                  nuclei that are challenging to probe experimentally. This
+                                                                                                               predictive capability is exemplified by the isobaric multi-
+                                                                                                               plet mass equation (IMME), which relates the mass ex-
+                                              Atomic nuclei are fascinating quantum many-body sys-             cess M of the 2T + 1 nuclear states of a given isobaric
+                                           tems composed of two types of fermions: protons and                 multiplet according to
+                                           neutrons. Protons and neutrons have nearly identical
+                                           masses and demonstrate similar behaviors when inter-                   M (α, T, Tz ) = a(α, T ) + b(α, T )Tz + c(α, T )Tz2 ,   (1)
+                                           acting through the strong nuclear force. In the 1930s,
+                                                                                                               where a, b and c are fitting parameters and α describes
+                                           Heisenberg [1] and Wigner [2] introduced the concept of
+                                                                                                               the spin-parity of the state. The 2T + 1 nuclear states
+                                           isospin, which revolutionized the understanding of nu-
+                                                                                                               of a given isobaric multiplet are also often referred to as
+                                           clear forces and has become a cornerstone in the theoreti-
+                                                                                                               isobaric analog states. They have the same isospin T , the
+                                           cal modeling of atomic nuclei. The isospin quantum num-
+                                                                                                               same mass number A and the same spin-parity J π but a
+                                           ber T describes the symmetry of nuclear states under the
+                                                                                                               different isospin projection Tz . The IMME is used to pre-
+                                           strong force. Both protons and neutrons are assigned the
+                                                                                                               dict masses for modeling stellar evolution [5–7], as well as
+                                           same isospin value of T = 1/2, but differ in their isospin
+                                                                                                               to estimate the location of the proton dripline, which is
+                                           projection: protons have Tz = −1/2, while neutrons have
+                                                                                                               essential to understand the limits of nuclear stability [4].
+                                           Tz = 1/2. For a given nucleus with total isospin T , the
+                                                                                                               Moreover, isospin symmetry and its breaking also play
+                                           isospin projection is given by Tz = (N − Z)/2, where
+                                                                                                               a significant role in particle physics, especially in testing
+                                           N is the number of neutrons and Z is the number of
+                                                                                                               the unitarity of the Cabibbo-Kobayashi-Maskawa (CKM)
+                                           protons. Fig. 1 shows the proton-rich side of the nu-
+                                                                                                               matrix [8–11]. In this way, the study of isospin symme-
+                                           clear chart for Z = 13 to Z = 20 with nuclei having
+                                                                                                               try breaking is not only relevant for nuclear physics but
+                                           the same isospin T depicted in the same color. Pairs
+                                                                                                               also deepens our understanding of particle physics and
+                                           of nuclei with the same total number of nucleons but
+                                                                                                               the intricate relationships between the forces that govern
+                                           exchanged proton and neutron number, e.g. 30 Cl and
+                                           30                                                                  both the atomic nucleus and subatomic particles.
+                                              Al, are called mirror nuclei. Assuming perfect isospin
+                                                                                                                  In recent years, advances in experimental techniques
+                                           symmetry, the difference between the binding energies of
+                                                                                                               have provided new data on exotic nuclei far from stabil-
+                                           mirror partners is zero. However, while isospin symme-
+                                                                                                               ity with high isospin values, see Fig. 1. In particular,
+                                           try provides a useful approximation, it is not exact. One
+                                                                                                               the masses of several Tz = −5/2 nuclei have only very
+                                           of the primary sources for this symmetry breaking is the
+                                                                                                               recently been published, such as 35 Ca [12] in 2023 and
+                                           Coulomb interaction between the protons [3, 4] causing a            21
+                                                                                                                  Al [13], 23 Si [14], 27 S [14] and 31 Ar [14] in 2024. These
+                                           small, but measurable, difference in the binding energy of
+                                                                                                               new masses, along with the high-precision mass measure-
+                                           mirror nuclei. Furthermore, other effects, such as those
+                                                                                                               ment of 23 Si presented in this work, provide a rich data
+                                           arising from charge-dependent nucleon-nucleon interac-
+                                                                                                               set to explore isospin symmetry breaking in nuclei with
+                                           tions [3, 4], contribute to further symmetry breaking.
+                                                                                                               high isospin. The mass of 23 Si was measured at the Low
+                                             Taking these symmetry breaking effects into account,              Energy Beam and Ion Trap (LEBIT) at the Facility for
+                                           the concept of isospin remains a powerful tool for predict-         Rare Isotope Beams (FRIB) and improves the previous
+                                           ing excitation energies and ground-state masses of exotic           precision by a factor of 20. By comparing the experi-
+                                                                                                                           2
+
+                                                                 ing [22] was used. After extraction, the ions were passed
+                                                                 through a radiofrequency quadrupole acting as a beam
+                                                                 cooler and differential pumping barrier, accelerated to a
+                                                                 beam energy of 30 keV and mass-separated by a dipole
+                                                                 magnet with a mass resolving power of ≈ 1500. A con-
+                                                                 tinuous beam consisting only of 23 Si+ , 23 Al+ , 23 Mg+ and
+                                                                 23
+                                                                    Na+ was then sent towards LEBIT. At LEBIT, the ions
+                                                                 were injected into a linear Paul-trap cooler-buncher [23]
+                                                                 which contained helium buffer gas to facilitate accumu-
+                                                                 lation, cooling and bunching of the ions. After a cool-
+                                                                 ing time of ≈ 15 ms, the ions were extracted from the
+                                                                 Paul trap as well-defined ion bunches with significantly
+                                                                 reduced longitudinal and transversal emittance. Subse-
+                                                                 quently, they were guided into LEBIT’s 9.4 T hyperbolic
+                                                                 Penning trap for further manipulation and analysis [24].
+                                                                 In the Penning trap, the ions were confined in three di-
+                                                                 mensions by a superposition of a magnetic field B and an
+                                                                 electrostatic quadrupole field. The motion of the ion is
+                                                                 described by three distinct eigenfrequencies: an axial fre-
+FIG. 1. The nuclear landscape in the region of 23 Si. Individ-   quency νz and two radial frequencies, ν− (magnetron fre-
+ual nuclei are colored based on their respective isospin T . A   quency) and ν+ (reduced cyclotron frequency). In ideal
+black dashed border refers to an unmeasured mass, a black        conditions, the cyclotron frequency νc is given by the
+dotted border to a stable nucleus, no border to a mass mea-      sum of the two radial frequencies, νc = ν+ + ν− [25]. It
+surement reported in AME2020 [16] and a red full border to       is related to the ion’s mass-over-charge ratio m/q via
+a recent mass measurement as reported in this work for 23 Si
+and references [12–14, 17, 18].                                                                q B
+                                                                                        νc =        .                    (2)
+                                                                                               m 2π
+mental binding energy differences of mirror nuclei up to         To account for uncertainties and drifts in the magnetic
+T = 5/2 with shell-model calculations [15], we can refine        field, measurements of νc of 23 Si+ were interleaved with
+our understanding of the Coulomb force’s role and other          those of the well-known stable reference 23 Na+ , νc,ref .
+isospin symmetry breaking effects and contribute to the          The cyclotron frequency ratio R is then given by
+broader effort to decode the intricate dynamics of atomic
+nuclei.                                                                                         νc
+                                                                                         R=             .                (3)
+                                                                                               νc,ref
+
+II. EXPERIMENTAL METHOD AND ANALYSIS                             The mass of 23 Si was calculated by combining equations
+                                                                 2 and 3 taking the mass mref of the reference ion 23 Na
+   The ions of interest were produced at FRIB by pro-            into account and accounting for the mass of the missing
+jectile fragmentation. After acceleration to an energy           electron me ,
+of 290 MeV/u in FRIB’s superconducting Linear Accel-                                  1
+erator [19] the primary 28 Si14+ beam impinged upon a                            m=     (mref − me ) + me .              (4)
+                                                                                      R
+17.67 mm thick 12 C target creating a wide variety of dif-
+ferent ion species including 23 Si14+ . The ions of interest       In this study, the time-of-flight ion cyclotron resonance
+were separated by the Advanced Rare Isotope Separator            (ToF-ICR) technique [26–28] was used to measure νc .
+(ARIS) [20] from most of the other reaction products,            After extraction from the Paul-trap cooler-buncher, the
+as well as the primary beam, and sent to the Advanced            ions were directed off center by a Lorentz steerer [29] to
+Cryogenic Gas Stopper (ACGS) [21]. The momentum                  produce an initial magnetron radius once the ions are
+of the purified beam was compressed using a 1004 µm              trapped in the Penning trap. In the Penning trap, the
+thick Al wedge at an opening angle of 5 mrad as well as a        ion sample was first cleaned against the remaining iso-
+7899 µm thick Al degrader at an angle of 41 degrees in the       baric contamination by employing dipolar RF excitation
+last energy-dispersive beamline section leading to ACGS.         for 15 ms near the respective frequencies of the contam-
+These settings were optimized for another experiment, in         inating species. Afterward, a quadrupole RF excitation
+which fully-stripped 23 Si was present as an isotone. Af-        pulse was applied with a frequency near the expected
+terwards the beam was stopped in the gas stopper via             cyclotron frequency of the respective nucleus. An exci-
+collisions with helium buffer gas. To guide the ions to          tation time of 250 ms was chosen for the stable refer-
+the extraction orifice, radio-frequency (RF) carpet surf-        ence 23 Na. Considering 23 Si only has a half-life of 42.3
+                                                                                                                             3
+
+
+                                                                         2 10 6
+                      34
+                                                                         1 10 6
+                                                                   R R
+                                                                              0
+                      33
+
+
+Time-of-Flight ( s)
+                                                                         1 10 6
+                                                                                    1       2      3      4              5
+                                                                                           Measurement Number
+                      32
+                                                                   FIG. 3. Cyclotron frequency ratios R with respect to the
+                                                                   average ratio R̄ = 0.99846634(27). The gray bar shows the
+                      31                                           ±1σ uncertainty in R̄.
+                                Fit
+                      30        Data
+                           75   50   25     0      25    50   75   23
+                                                                     Na+ took approximately 3 minutes. The number of in-
+                                     RF   6238709 (Hz)             jected 23 Na+ ions was capped at 2 ions/s to minimize
+                                                                   Coulomb interaction of the ions stored in the Penning
+FIG. 2. A summed ToF-ICR spectrum of the last two cy-              trap [26].
+clotron frequency measurements (number 4 and 5) taken for
+23 +
+  Si with a quadrupole excitation time of 25 ms. The spec-
+trum is formed by 1598 ions. The full red line shows a χ2 -
+minimization fit to the data points depicted in black as de-
+scribed in [28]. The cyclotron frequency νc is obtained from
+νRF at the minimum time-of-flight of the fit.
+
+                                                                                        III. RESULTS
+
+ms [30], the quadrupole excitation time for 23 Si was re-
+duced to 5 or 25 ms. The quadrupole excitation pulse
+                                                                      The measured frequency ratios R of 23 Si+ and 23 Na+
+converted the slow magnetron motion into a fast reduced
+                                                                   relative to the weighted average cyclotron frequency ra-
+cyclotron motion. The ions were then ejected from the
+                                                                   tio R̄ = 0.99846634(27) are shown in Fig. 3. The mass
+Penning trap toward a microchannel plate (MCP) detec-
+                                                                   excess of 23 Si follows as 23362.9(5.8) keV, see Eq. 4. Sys-
+tor located further downstream. The frequency of the
+                                                                   tematic errors have been studied in great detail in pre-
+quadrupole pulse νRF was scanned resulting in a vari-
+                                                                   vious work and are negligible compared to the statistical
+able conversion of the magnetron motion to cyclotron
+                                                                   error: Mass-dependent shifts of the cyclotron frequency
+motion and the ions’ time-of-flight to the MCP detec-
+                                                                   caused by magnetic field inhomogeneity and imperfec-
+tor was recorded. The relationship between time-of-flight
+                                                                   tions in the trap lead to an uncertainty of approximately
+and the applied quadrupolar frequency νRF is shown in
+                                                                   δR ≈ 2×10−10 /u [31]. Nonlinear time-dependent shifts in
+Fig. 2. As νRF approached the cyclotron frequency νc ,
+                                                                   the magnetic field contribute to an additional uncertainty
+the radial energy of the ions increased, resulting in a
+                                                                   of δR < 10−9 per hour [32]. To mitigate these, regular
+shorter flight time. The minimum flight time occurred
+                                                                   reference measurements were conducted. The cyclotron
+when νRF matched νc , enabling a determination of νc .
+                                                                   frequency ratio R was regularly compared to the expected
+   Five cyclotron frequency measurements of 23 Si+ were            R of possible (molecular) isobars. No such isobars were
+interleaved with measurements of the stable reference              present within the uncertainty limit, thus validating that
+23
+   Na+ within a total measurement time of 5 hours. For             the measured ions were 23 Si+ .
+the first measurement of 23 Si+ , the quadrupole excitation
+time was 5 ms in order to quickly provide an identification          Our measured mass excess value of 23 Si,
+of 23 Si, for the remaining measurements 25 ms excitation          23362.9(5.8) keV, represents a factor 20 improvement in
+time was chosen to improve the precision. The first mea-           precision compared to the previous measurement per-
+surement of 23 Si+ lasted 15 minutes, while the remaining          formed at the Cooler-Storage Ring (CSRe) in Lanzhou,
+measurements lasted 1 hour each. On average 0.2 23 Si+             which was based on only seven total counts [14]. Our
+ions/s were detected on the MCP detector, for the first            measurement shows that 23 Si is 174(120) keV more
+measurement we hence had 119 detected ions and for the             bound than the CSRe and 587(500) keV more bound
+remaining four measurements 720 detected ions on aver-             than the extrapolation in AME2020 [16] (see Fig. 4 and
+age. Each individual measurement of the stable reference           Tab. I).
+                                                                                                                                          4
+
+
+                    24000
+
+
+Mass Excess (keV)
+                    23800
+                    23600
+                    23400
+                            AME2020        CSRe           This work
+
+FIG. 4. Mass excess for 23 Si compared with the extrapolated
+value from AME2020 [16] and the recent measurement by
+CSRe [14].
+
+
+
+TABLE I. Mass excess for 23 Si compared with the extrapo-
+lated value from AME2020 [16] and the recent measurement
+by CSRe [14].
+
+                                                   ME (keV)           FIG. 5. Nuclei with isospin T = 5/2 in the sd shell: The
+                                                                      mass excess values are taken from AME2020 [16] except for
+                      AME2020 (extrapolated)       23950(500)         21
+                                                                         Al [13], 23 Si (this work), 27 S [14], 31 Ar [14] and 35 Ca [12]. A
+                      CSRe                         23537(119)         black dashed border around a nuclide refers to an unmeasured
+                      This work                   23362.9(5.8)        mass, a full red border to a recent mass measurement and no
+                                                                      border to a mass measurement as reported in AME2020 [16].
+
+
+                                IV. DISCUSSION
+                                                                      three SPE associated for the Coulomb interaction were
+   Thanks to our new measurement, Si is the nucleus23                 adjusted to fit the b-coefficients with a resulting rms dif-
+with the most precisely known mass of all the Tz = −5/2               ference between experiment and theory of 65 keV (see
+nuclei. The difference in binding energy between 23 Si and            Fig. 6 in Ref. [15]).
+its mirror partner 23 F is given by subtracting the ground               The experimental and theoretical binding energy dif-
+state binding energy of 23 Si (151324.5(5.8) keV) from the            ferences ∆E for the sd-shell ground states are shown in
+ground state binding energy of 23 F (175314(34) keV) [16]             Fig. 6 for the respective mirror pairs from T = 1/2 to
+amounting to ∆E = 23.984(31) MeV. Together with                       T = 5/2. The present result for the mirror pair 23 Si
+other recent mass measurements of Tz = −5/2 and                       - 23 F and other experimental results obtained after the
+Tz = −2 nuclei, see Figs. 1 and 5, and the mass mea-                  USDC Hamiltonian was established in 2020 are depicted
+surements reported in AME2020 [16], a rich data set                   as red squares.
+of binding energies was compiled and compared with                       When plotting the differences between the theoretical
+shell-model calculations employing the USDC Hamilto-                  and experimental values ∆Eexp − ∆Etheory , see Fig. 7
+nian [15]. This Hamiltonian was derived for sd shell                  (red dots), it can be seen that the largest deviation is
+nuclei that explicitly contained isospin-breaking interac-            typically around neutron number N = 11 − 15, amount-
+tions. It was assumed that a single ‘universal’ set of                ing up to 330 keV. This is associated with mirror pairs
+single-particle energies (SPE) and two-body matrix ele-               where the 1s1/2 orbital becomes occupied in the ground
+ments (TBME) can be used for all nuclei with Z and N                  state. It indicates that the SPE for the 1s1/2 orbital for
+between 8 and 20. The strong interaction TBME were                    these cases is about 100 keV too small, which is related to
+taken to have a smooth mass dependence proportional                   the Thomas-Ehrman (TE) shift [33, 34]. The 1s1/2 SPE
+to (18/A)0.3 . The TBME for the Coulomb interaction                   used for the USDC Hamiltonian is strongly influenced by
+were calculated with harmonic-oscillator radial wavefunc-             the binding energy differences ∆E of excited states be-
+tions for 28 Si with ℏω = 12.1 MeV. These were scaled for             low A = 28 where the 1s1/2 orbital is more loosely bound.
+other nuclei with a smooth mass dependence of the form                The valence proton in the 1s1/2 orbit of the proton-rich
+(28/A)p with p = 1/6 as expected for a potential with                 mirror partner is very weakly bound, leading to an in-
+V (r) = 1/r evaluated with ℏω proportional to A−1/3 .                 creased radial extent of the wave function. Due to the
+The Coulomb interaction could be isolated by the en-                  reduced Coulomb repulsion, the proton-rich mirror part-
+ergy differences of the mirror nuclei, ∆E. These are con-             ner is hence more bound than the neutron-rich counter-
+nected to the b-coefficient of the IMME, see equation 1,              part. This results in a reduced ∆E for loosely bound
+by b = ∆E/(2T ). With the fixed Coulomb TBME, the                     states that contain some 1s1/2 proton occupation as dis-
+                                                                                                                                            5
+
+
+          40                                                                                       T = 1/2                         T=1
+                       USDC Ham.
+
+                                                                     Etheory (MeV)
+          35           exp. (AME2020)      T=5/2                                     0.25
+                       exp.
+          30                                                                         0.00
+                                           T=2
+                                                                                     0.25          USDC Ham.
+          25                                                         Eexp                          USDCm Ham.
+                                           T=3/2
+E (MeV)   20                                                                                       T = 3/2                         T=2
+
+                                                                     Etheory (MeV)
+          15                               T=1                                       0.25
+          10                                                                         0.00
+                                           T=1/2
+           5                                                                         0.25
+                                                                     Eexp
+           0
+               6   8      10      12 14 16           18     20                                     T = 5/2
+
+                                                                     Etheory (MeV)
+                                                                                               23Si - 23F
+                               Neutron Number
+                                                                                     0.25
+FIG. 6. Binding energy differences ∆E as a function of the                           0.00
+neutron number of the mirror pair nucleus with Tz = −T :
+the experimental data points shown as blue dots are calcu-                           0.25
+lated from the mass measurements reported in AME2020 and             Eexp
+the experimental data points shown as red squares are calcu-                                8 10 12 14 16 18
+lated based on AME2020 as well as the recent mass measure-                                  Neutron Number N
+ments of 21 Al [13], 23 Si (this work), 27 S [14], 31 Ar [14] and
+35
+   Ca [12] for T = 5/2 as well as 22 Al [17], 26 P [14], 28 S [14]
+and 34 K [18] for T = 2. The errors are smaller than the dots.       FIG. 7. Deviations of the binding energy differences between
+In black corresponding binding energy differences from shell-        experiment and calculations ∆Eexp − ∆Etheory as a func-
+model calculations employing the USDC Hamiltonian [15] are           tion of the neutron number of the mirror pair nucleus with
+shown.                                                               Tz = −T . The red points show the deviations when employ-
+                                                                     ing the USDC Hamiltonian and the blue squares the ones for
+                                                                     the USDCm Hamiltonian. The error bars are only given by
+cussed in Ref. [15].                                                 the respective experimental errors on the binding energies dif-
+   Fig. 7 also shows the results for ∆Eexp − ∆Etheory                ferences ∆Eexp .
+for another Hamiltonian called USDCm (blue squares).
+This USDCm Hamiltonian results by considering a
+fit to the b-coefficients and by using the single-value-             the 1s1/2 orbital contribution to the TE shift is given by
+decomposition method to obtain a modified set of
+Coulomb TBME [15]. The modifications of nine lin-                                                           X
+ear combinations of Coulomb TBME decreased the b-                                           TEtotal =            TEsp (Sp′ ) C 2 S(Ex ),   (5)
+coefficient root-mean-square deviation from 65 to 45 keV                                                    Ex
+(see Fig. 6 in Ref. [15]). The TBME modification re-
+duces the positive bump in the energy differences around
+N = 11 − 15 for T = 1/2 to T = 2. For T = 5/2 it                       where TEsp is the single-particle TE shift given for
+however results in larger deviations for the mirror pairs            proton number Z = 14 in Fig. 11 of Ref. [15] for a 28 Si
+23
+   Si - 23 F, 27 S - 27 Na and 31 Ar - 31 Al amounting up to         (Z = 14) core, and
+380 keV.
+   The TE shift is a nucleus and state-dependent energy                                     Sp′ = Sp (A Z) + Ex [A−1 (Z − 1)].             (6)
+shift that cannot be obtained from a fixed (universal)
+set of SPE and TBME. It requires one to explicitly take
+the nucleus and state-dependent continuum into account.              Ex [A−1 (Z − 1)] is the excitation energy of the nucleus
+                                                                     A−1
+The main contributing factors to the TE shift is the oc-                 (Z − 1). In general, there are many final states in the
+cupation of the 1s1/2 orbital and the average one-proton             nucleus A−1 (Z − 1) that can be reached by the removal
+separation energy S¯p′ [15]. In the formalism of Ref. [15],          of a 1s1/2 proton. It is useful to consider the average
+                                                                                                                              6
+
+excitation energy of the final state,                               are also up to 250 keV. This could be due to the use of
+                X                                                   the scaled harmonic-oscillator approximation made for
+                     Ex [A−1 (Z − 1)] C 2 S(Ex )                    the Coulomb energy calculation. Our experimental re-
+                    E
+              E¯x = x         X                     ,        (7)    sult for 23 Si - 23 F is consistent with the observed devia-
+                                     C 2 S(Ex )                     tion for other nuclei. The calculated TE shift for 21 Al of
+                                Ex                                  −40 keV is also small compared to the observed differ-
+                                                                    ence of −204(101) keV for the mirror pair 21 Al - 21 O, but
+and the average proton separation energy,                           the experiment has a larger uncertainty in this case. For
+                                                                    27
+                       S¯p′ = Sp (A Z) + E¯x ,               (8)       S and 31 Ar, the 1s1/2 occupations are larger and the
+                                                                    calculated TE shift is about -350 keV. Taking into ac-
+to derive an approximate expression for Eq. 5,                      count the theoretical uncertainty, this is consistent with
+                        X                                           the negative deviations observed for the mirror pairs 27 S
+  TEave            ¯′
+     total = TEsp (Sp )   C 2 S(Ex ) = TEsp (S¯p′ )⟨1s1/2 ⟩,        - 27 Na and 31 Ar - 31 Al in Fig. 7. The largest TE shifts
+                           Ex                                       are obtained for 25 P and 29 Cl, but the masses of these
+                                                   (9)              two nuclei have not yet been measured. Finally, 35 Ca has
+where ⟨1s1/2 ⟩ is the 1s1/2 proton occupation number.               a large 1s1/2 occupation, but a smaller TE shift since this
+The results for the nuclei with Tz = −5/2 are given in              state is more bound. This is consistent with the trends
+TABLE II.                                                           in Fig. 7.
+                                                                       The generally good overall agreement between shell-
+TABLE II. Proton occupation number of the 1s1/2 orbital,            model calculations [15] and experimental values for the
+theoretical separation energies and TE shifts for Tz = −5/2         binding energy differences ∆E demonstrates that the
+nuclei with a neutron number N between 8 and 15.                    largest isospin symmetry breaking effect for isospin val-
+                                                                    ues up to T = 5/2 is the Coulomb interaction.
+N Nucleus ⟨1s1/2 ⟩        Sp   S¯p′ TEsp (S¯p′ ) TEave
+                                                    total TEtotal
+                       (MeV) (MeV) (MeV) (MeV) (MeV)
+     21
+8       Al      0.27    -1.40 4.0    -0.12        -0.03 -0.04                         V. CONCLUSIONS
+     23
+9        Si     0.52     2.09 3.8    -0.13        -0.07 -0.07
+      25
+10       P      1.07    -1.57 1.0    -0.32        -0.34 -0.88
+11    27
+         S      1.52     0.96 1.4    -0.27        -0.41 -0.36          In summary, we presented mass measurements of 23 Si
+     29
+12      Cl      1.75    -2.74 1.0    -0.32        -0.56 -0.70       with a 20-fold increase in precision compared to previ-
+     31
+13      Ar      1.78     0.79 2.2    -0.21        -0.37 -0.34       ous measurements [14], making 23 Si the nucleus with the
+      33
+14       K      1.95    -2.48 2.7    -0.18        -0.35 -0.46       most precisely known mass among all of the Tz = −5/2
+     35
+15      Ca      2.00    1.24  4.4    -0.11        -0.22 -0.26       nuclei. By combining this new data with existing mea-
+                                                                    surements, we investigated isospin symmetry breaking ef-
+   TEtotal and TEavetotal are approximately equivalent ex-          fects in sd-shell nuclei up to an isospin of T = 5/2. The
+cept for 25 P. The reason is that the average proton sep-           favorable comparison with shell-model calculations [15]
+aration energy amounts to −1 MeV, whereas the 1s1/2                 shows that isospin symmetry breaking effects for sd-
+removal, however, is dominated by the ground state of               shell nuclei are theoretically well described, even for high
+24                                                                  isospin values up to T = 5/2.
+   Si with a calculated ground state to ground state pro-
+ton separation energy Sp of -1.57 MeV and a spectro-                   A day prior to the submission of this manuscript, we
+scopic factor of C 2 S = 0.62. From Fig. 11 of Ref. [15],           were made aware of an arXiv preprint [36] reporting an-
+TEsp = −1.4 MeV, and the contribution to the total                  other mass measurement of 23 Si from CSRe. It reports a
+TE shift is −0.84 MeV. Unfortunately, the mass of 25 P              mass excess value of 23365(16) keV, which is in excellent
+is unknown up to today. Due to its short half-life of               agreement with our value of 23362.9(5.8) keV.
+< 30 ns [35] it could only be derived from decay spec-
+troscopy.
+   The masses of various other Tz = −5/2 nuclei were                              ACKNOWLEDGEMENTS
+recently measured and can be compared with theory.
+As already discussed, Fig. 7 depicts the differences be-              This material is based upon work supported by the
+tween the experimental and theoretical binding energy               U.S. Department of Energy, Office of Science, Office of
+differences, ∆Eexp − ∆Etheory (red points for the USDC              Nuclear Physics and used resources of the Facility for
+Hamiltonian and blue squares for the USDCm Hamil-                   Rare Isotope Beams (FRIB) Operations, which is a DOE
+tonian). The calculated TE shift for 23 Si of −70 keV               Office of Science User Facility under Award Number DE-
+in Table II is small compared to the observed differ-               SC0023633. This work was conducted with the support
+ence ∆Eexp − ∆EUSDC of 181(31) keV for the mirror                   of Michigan State University, the US National Science
+pair 23 Si - 23 F . However, the deviations between ex-             Foundation under contract no. PHY-2111185 and PHY-
+periment and theory for T = 3/2 and T = 2 in Fig. 7                 2110365, the DOE, Office of Nuclear Physics under con-
+                                                                                                                                   7
+
+tract no. DE-AC02-06CH11357, DE-AC02-05CH11231,                   [13] D. Kostyleva, X.-D. Xu, I. Mukha, L. Acosta, M. Bajzek,
+DE-SC0022538, and DE-SC0022538. S.E.C. acknowl-                        E. Casarejos, A. A. Ciemny, D. Cortina-Gil, W. Dominik,
+edges support from the DOE NNSA SSGF under DE-                         J. A. Dueñas, J. M. Espino, A. Estradé, F. Farinon,
+NA0003960.                                                             A. Fomichev, H. Geissel, J. Gomez-Camacho, A. Gor-
+                                                                       shkov, L. V. Grigorenko, Z. Janas, G. Kamiski, O. Kise-
+                                                                       lev, R. Knobel, A. A. Korsheninnikov, S. Krupko,
+                                                                       M. Kuich, N. Kurz, Y. A. Litvinov, G. Marquinez-
+                                                                       Durán, I. Martel, C. Mazzocchi, E. Y. Nikolskii, C. Noci-
+   ∗
+                                                                       foro, A. K. Ordúz, M. Pfützner, S. Pietri, M. Pomorski,
+     maierf@frib.msu.edu                                               A. Prochazka, C. Rodrı́guez-Tajes, S. Rymzhanova,
+ [1] W. Heisenberg, Über den Bau der Atomkerne. I,                    A. M. Sánchez-Benı́tez, C. Scheidenberger, H. Si-
+     Zeitschrift für Physik 77, 1 (1932).                             mon, B. Sitar, R. Slepnev, M. Stanoiu, P. Strmen,
+ [2] E. Wigner, On the Consequences of the Symmetry of                 K. Sümmerer, I. Szarka, M. Takechi, Y. K. Tanaka,
+     the Nuclear Hamiltonian on the Spectroscopy of Nuclei,            H. Weick, J. S. Winfield, P. J. Woods, and M. V. Zhukov,
+     Phys. Rev. 51, 106 (1937).                                        Observation and spectroscopy of the proton-unbound nu-
+ [3] N. A. Smirnova, Isospin-Symmetry Breaking within the              cleus 21 Al, Phys. Rev. C 110, L031301 (2024).
+     Nuclear Shell Model: Present Status and Developments,        [14] Y. Yu, Y. M. Xing, Y. H. Zhang, M. Wang, X. H. Zhou,
+     Physics 5, 352 (2023).                                            J. G. Li, H. H. Li, Q. Yuan, Y. F. Niu, Y. N. Huang,
+ [4] J. A. Sheikh, S. P. Rouoof, R. N. Ali, N. Rather,                 J. Geng, J. Y. Guo, J. W. Chen, J. C. Pei, F. R. Xu,
+     C. Sarma, and P. C. Srivastava, Isospin Sym-                      Y. A. Litvinov, K. Blaum, G. de Angelis, I. Tanihata,
+     metry Breaking in Atomic Nuclei, Symmetry 16,                     T. Yamaguchi, X. Zhou, H. S. Xu, Z. Y. Chen, R. J.
+     10.3390/sym16060745 (2024).                                       Chen, H. Y. Deng, C. Y. Fu, W. W. Ge, W. J. Huang,
+ [5] C. Wrede, J. A. Caggiano, J. A. Clark, C. M. Deibel,              H. Y. Jiao, Y. F. Luo, H. F. Li, T. Liao, J. Y. Shi, M. Si,
+     A. Parikh, and P. D. Parker, Thermonuclear 30 S(p, γ)31 Cl        M. Z. Sun, P. Shuai, X. L. Tu, Q. Wang, X. Xu, X. L.
+     reaction in type I x-ray bursts, Phys. Rev. C 79, 045808          Yan, Y. J. Yuan, and M. Zhang, Nuclear Structure of
+     (2009).                                                           Dripline Nuclei Elucidated through Precision Mass Mea-
+ [6] W. A. Richter and B. A. Brown, Shell-model studies of             surements of 23 Si, 26 P, 27,28 S, and 31 Ar, Phys. Rev. Lett.
+     the astrophysical rp reaction 29 P(p, γ)30 S, Phys. Rev. C        133, 222501 (2024).
+     87, 065803 (2013).                                           [15] A. Magilligan and B. A. Brown, New isospin-breaking
+ [7] W.-J. Ong, C. Langer, F. Montes, A. Aprahamian, D. W.             “USD” Hamiltonians for the sd shell, Phys. Rev. C 101,
+     Bardayan, D. Bazin, B. A. Brown, J. Browne, H. Craw-              064312 (2020).
+     ford, R. Cyburt, E. B. Deleeuw, C. Domingo-Pardo,            [16] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     A. Gade, S. George, P. Hosmer, L. Keek, A. Kon-                   The AME 2020 atomic mass evaluation (II). Tables,
+     tos, I.-Y. Lee, A. Lemasson, E. Lunderberg, Y. Maeda,             graphs and references*, Chinese Physics C 45, 030003
+     M. Matos, Z. Meisel, S. Noji, F. M. Nunes, A. Nys-                (2021).
+     trom, G. Perdikakis, J. Pereira, S. J. Quinn, F. Rec-        [17] S. E. Campbell, G. Bollen, B. A. Brown, A. Dockery,
+     chia, H. Schatz, M. Scott, K. Siegl, A. Simon, M. Smith,          C. M. Ireland, K. Minamisono, D. Puentes, B. J. Rickey,
+     A. Spyrou, J. Stevens, S. R. Stroberg, D. Weisshaar,              R. Ringle, I. T. Yandow, K. Fossez, A. Ortiz-Cortes,
+     J. Wheeler, K. Wimmer, and R. G. T. Zegers, Low-lying             S. Schwarz, C. S. Sumithrarachchi, and A. C. C. Villari,
+     level structure of 56 Cu and its implications for the rp          Precision Mass Measurement of the Proton Dripline Halo
+     process, Phys. Rev. C 95, 055806 (2017).                          Candidate 22 Al, Phys. Rev. Lett. 132, 152501 (2024).
+ [8] V. Cirigliano, A. Crivellin, M. Hoferichter, and M. Moul-    [18] N. Dronchi, R. J. Charity, L. G. Sobotka, B. A. Brown,
+     son, Scrutinizing CKM unitarity with a new measure-               D. Weisshaar, A. Gade, K. W. Brown, W. Reviol,
+     ment of the Kµ3/Kµ2 branching fraction, Physics Letters           D. Bazin, P. J. Farris, A. M. Hill, J. Li, B. Longfellow,
+     B 838, 137748 (2023).                                             D. Rhodes, S. N. Paneru, S. A. Gillespie, A. K. Anthony,
+ [9] G. A. Miller and A. Schwenk, Isospin-symmetry-breaking            E. Rubino, and S. Biswas, Evolution of shell gaps in the
+     corrections to superallowed Fermi β decay: Formalism              neutron-poor calcium region from invariant-mass spec-
+     and schematic models, Phys. Rev. C 78, 035501 (2008).             troscopy of 37,38 Sc,35 Ca, and 34 K, Phys. Rev. C 110,
+[10] G. A. Miller and A. Schwenk, Isospin-symmetry-breaking            L031302 (2024).
+     corrections to superallowed Fermi β decay: Radial exci-      [19] R. York, G. Bollen, C. Compton, A. Crawford,
+     tations, Phys. Rev. C 80, 064319 (2009).                          M. Doleans, T. Glasmacher, W. Hartung, F. Marti,
+[11] C.-Y. Seng and M. Gorchtein, Electroweak nuclear radii            J. Popielarski, J. Vincent, et al., FRIB: A new accel-
+     constrain the isospin breaking correction to Vud , Physics        erator facility for the production of rare isotope beams,
+     Letters B 838, 137654 (2023).                                     SRF2009, Berlin, September (2009).
+[12] L. Lalanne, O. Sorlin, A. Poves, M. Assié, F. Ham-          [20] M. Hausmann, A. Aaron, A. Amthor, M. Avilov, L. Ban-
+     mache, S. Koyama, D. Suzuki, F. Flavigny, V. Girard-              dura, R. Bennett, G. Bollen, T. Borden, T. Burgess,
+     Alcindor, A. Lemasson, A. Matta, T. Roger, D. Beaumel,            S. Chouhan, et al., Design of the advanced rare isotope
+     Y. Blumenfeld, B. A. Brown, F. D. O. Santos, F. Delau-            separator ARIS at FRIB, Nuclear Instruments and Meth-
+     nay, N. de Séréville, S. Franchoo, J. Gibelin, J. Guil-         ods in Physics Research Section B: Beam Interactions
+     lot, O. Kamalou, N. Kitamura, V. Lapoux, B. Mauss,                with Materials and Atoms 317, 349 (2013).
+     P. Morfouace, J. Pancin, T. Y. Saito, C. Stodel, and J.-     [21] K. Lund, G. Bollen, D. Lawton, D. Morrissey, J. Ottar-
+     C. Thomas, N = 16 Magicity Revealed at the Proton                 son, R. Ringle, S. Schwarz, C. Sumithrarachchi, A. Vil-
+     Drip Line through the Study of 35 Ca, Phys. Rev. Lett.            lari, and J. Yurkon, Online tests of the advanced cryo-
+     131, 092501 (2023).                                               genic gas stopper at NSCL, Nuclear Instruments and
+                                                                                                                               8
+
+     Methods in Physics Research Section B: Beam Interac-             jection into a Penning trap, International Journal of Mass
+     tions with Materials and Atoms 463, 378 (2020).                  Spectrometry 263, 38 (2007).
+[22] G. Bollen, “Ion surfing” with radiofrequency carpets,       [30] M. Shamsuzzoha Basunia and A. Chakraborty, Nuclear
+     International Journal of Mass Spectrometry 299, 131              Data Sheets for A=23, Nuclear Data Sheets 171, 1
+     (2011).                                                          (2021).
+[23] S. Schwarz, G. Bollen, R. Ringle, J. Savory, and            [31] K. Gulyuz, J. Ariche, G. Bollen, S. Bustabad, M. Eibach,
+     P. Schury, The LEBIT ion cooler and buncher, Nuclear             C. Izzo, S. J. Novario, M. Redshaw, R. Ringle, R. San-
+     Instruments and Methods in Physics Research Section A:           dler, S. Schwarz, and A. A. Valverde, Determination of
+     Accelerators, Spectrometers, Detectors and Associated            the direct double-β-decay Q value of 96 Zr and atomic
+     Equipment 816, 131 (2016).                                       masses of 90−92,94,96 Zr and 92,94−98,100 Mo, Phys. Rev. C
+[24] R. Ringle, G. Bollen, A. Prinke, J. Savory, P. Schury,           91, 055501 (2015).
+     S. Schwarz, and T. Sun, The LEBIT 9.4T Penning trap         [32] R. Ringle, T. Sun, G. Bollen, D. Davies, M. Facina,
+     mass spectrometer, Nuclear Instruments and Methods in            J. Huikari, E. Kwan, D. J. Morrissey, A. Prinke,
+     Physics Research Section A: Accelerators, Spectrometers,         J. Savory, P. Schury, S. Schwarz, and C. S. Sum-
+     Detectors and Associated Equipment 604, 536 (2009).              ithrarachchi, High-precision Penning trap mass measure-
+[25] G. Gabrielse, Why is sideband mass spectrometry possi-           ments of 37,38 Ca and their contributions to conserved vec-
+     ble with ions in a Penning trap?, Phys. Rev. Lett. 102,          tor current and isobaric mass multiplet equation, Phys.
+     172501 (2009).                                                   Rev. C 75, 055503 (2007).
+[26] G. Bollen, R. B. Moore, G. Savard, and H. Stolzen-          [33] J. B. Ehrman, On the Displacement of Corresponding
+     berg, The accuracy of heavy-ion mass measurements                Energy Levels of C13 and N13 , Phys. Rev. 81, 412 (1951).
+     using time of flight-ion cyclotron resonance in a Pen-      [34] R. G. Thomas, An Analysis of the Energy Levels of the
+     ning trap, Journal of Applied Physics 68, 4355 (1990),           Mirror Nuclei, C13 and N13 , Phys. Rev. 88, 1109 (1952).
+     https://doi.org/10.1063/1.346185.                           [35] R. Firestone, Nuclear Data Sheets for A = 25, Nuclear
+[27] S. Becker, G. Bollen, F. Kern, H.-J. Kluge, R. Moore,            Data Sheets 110, 1691 (2009).
+     G. Savard, L. Schweikhard, and H. Stolzenberg, Mass         [36] Y. M. Xing, Y. F. Luo, Y. H. Zhang, M. Wang, X. H.
+     measurements of very high accuracy by time-of-flight ion         Zhou, J. G. Li, K. H. Li, Q. Yuan, Y. F. Niu, J. Y.
+     cyclotron resonance of ions injected into a Penning trap,        Guo, J. C. Pei, F. R. Xu, G. de Angelis, Y. A. Litvinov,
+     International Journal of Mass Spectrometry and Ion Pro-          K. Blaum, I. Tanihata, T. Yamaguchi, Y. Yu, X. Zhou,
+     cesses 99, 53 (1990).                                            H. S. Xu, Z. Y. Chen, R. J. Chen, H. Y. Deng, C. Y. Fu,
+[28] M. König, G. Bollen, H.-J. Kluge, T. Otto, and J. Sz-           W. W. Ge, W. J. Huang, H. Y. Jiao, H. F. Li, T. Liao,
+     erypo, Quadrupole excitation of stored ion motion at the         J. Y. Shi, M. Si, M. Z. Sun, P. Shuai, X. L. Tu, Q. Wang,
+     true cyclotron frequency, International Journal of Mass          X. Xu, X. L. Yan, Y. J. Yuan, and M. Zhang, Z = 14
+     Spectrometry and Ion Processes 142, 95 (1995).                   Magicity Revealed by the Mass of the Proton Dripline
+[29] R. Ringle, G. Bollen, A. Prinke, J. Savory, P. Schury,           Nucleus 22 Si (2025), arXiv:2503.01380 [nucl-ex].
+     S. Schwarz, and T. Sun, A “Lorentz” steerer for ion in-
+

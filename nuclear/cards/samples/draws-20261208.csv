@@ -1,0 +1,16 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261208 --n 10 --strata existence:0.6,expensive:0.4
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-64-91-m1,existence,isomer,155Gd-m1,0.277953,3.07e-05,,isomer E*=121.10 keV T1/2=31.97 ms
+2,nuc-6-13,expensive,halo,19C,0.8,0.00347,halo,halo/Borromean (hand list)
+3,nuc-75-125,existence,nuclide_beyond,200Re,1,0.000183,,neutron-rich +1 past NUBASE2020
+4,nuc-112-169,expensive,superheavy,281Cn,0.152875,0.000225,abinitio_heavy|heavy_odd|fission|superheavy,evaluated_finite 180 ms; mass estimated
+5,nuc-78-80,existence,nuclide_beyond,158Pt,0.0204082,3.74e-06,,proton-rich -7 past NUBASE2020
+6,nuc-33-41,existence,nuclide_known,74As,0.562452,0.000144,abinitio_heavy,evaluated_finite 17.77 d; mass evaluated_non_extrapolated
+7,nuc-85-136,existence,nuclide_known,221At,0.412588,0.000134,abinitio_heavy|heavy_odd,evaluated_finite 2.3 m; mass evaluated_non_extrapolated
+8,ion-60-82-q6,existence,ion,142Nd +6,0.0263794,1.27e-05,,charge state +6 of 60 electrons
+9,nuc-21-39,expensive,abinitio_heavy,60Sc,0.12963,3.31e-05,abinitio_heavy,estimated 10# ms; mass estimated
+10,ion-83-126-q29,existence,ion,209Bi +29,0.0102057,4.91e-06,,charge state +29 of 83 electrons

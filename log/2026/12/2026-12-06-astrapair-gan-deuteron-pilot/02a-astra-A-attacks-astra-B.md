@@ -1,0 +1,21 @@
+<!-- openai/gpt-6.2-astra#high · attack · ses_db2c37a2cffeXMyWD1rPUBUZNR · 97 s -->
+
+**The U–C comparison is ready to freeze as an exposed, fixed-input replay. One part of the contract is not: the fallback still leaves a scoring decision until after the results are known.**
+
+1. **BLOCKING for the fallback — freeze both its trigger and its uncertainty rule.** “If U cannot be reproduced” must distinguish *no usable numerical result* from *a verified result that disagrees with CODATA*. Only the former warrants reporting C plus the mass closure in lieu of U–C. A verified U miss stays in the comparison; a certified nonnegative minimum stays as `no-bound-state`. A missing host receipt is missing evidence for that host, not proof that the model has no route. Keep the U row in every case.
+
+   “Use covariance **or** a conservative joint bound” also permits two margins for identical inputs. `nuclear/policy/score.py:30–50` accepts the caller’s margin; it cannot detect a post-result choice. The correlation at issue is not speculative: [CODATA 2022, §II.B, Eqs. (6)–(7)](https://arxiv.org/html/2409.03787v1) uses the wavelength observation to determine the neutron mass, and `refs.toml:380–394` traces `mn_u` to that observation. A covariance table for the masses alone would not establish their covariance **with the reference**.
+
+   A cheap fix is to freeze one rule now. With \(S=A_r(p)+A_r(n)-A_r(d)\) and \(q=m_uc^2\) in keV, use the conservative first-order margin
+   \[
+   M=2\big[u_{\rm ref}+|q|(u_p+u_n+u_d)+|S|u_q\big]+b_{\rm num}.
+   \]
+   This bounds the linearized standard uncertainty without assuming independence. Evaluate the published decimal strings exactly for the arithmetic check; if scoring a binary64 result, take \(b_{\rm num}\) as its actual absolute difference from that check in keV. Missing required input means unresolved, not substitution of a different edition. This freezes the fallback without computing a residual. The resulting row is evaluated-data closure, never a second theory or measurement.
+
+2. **MINOR — fix the threshold edge in the numerical decision tree.** Certifying that an interval contains the lowest eigenvalue is not necessarily certifying binding. If its upper endpoint is negative, report \(B=-E_0\); if its lower endpoint is nonnegative, report `no-bound-state` for the frozen matrix; if it straddles zero, report `binding-sign-unresolved` absent a separate sign certificate. Also, an upper inertia count greater than one fails the proposed *isolation* test but does not by itself contradict the reported energy: two levels could lie in the bracket. These are verifier edge cases, not evidence that either occurs here.
+
+3. **MINOR — distinguish what cake actually printed from what remains missing.** The archived `nuclear/upstream/replay/cb149d3/cake/trefoil_00_build_step12_bank.out:4–5` contains a labeled **M00** fitted ground-state output at four decimal places in MeV. Its companion receipt records exit 0 and 19 seconds for the **whole builder**. Preserve that as positive evidence, not as a missing energy; leave the isolated M03 timing and full-precision M03 value null for that attempt. The previous attack reports differing decoded hashes for the cake-exported and M03-embedded banks; I checked the receipt and source layout, not those hashes independently. Fit ancestry, exact bank regeneration and replay from the embedded bytes are three distinct claims.
+
+**What survives.** `refs.toml:828–842` supports **2224.56640(38) keV** for total bare binding. M00:396–417 establishes adjustment to the negative fit literal; M03:274–305 establishes the triplet matrix and lowest-index solve. Neither fact depends on agreement with the scorer. [Dumitrescu et al., arXiv:1801.03897v1, Eq. (2), 11 Jan 2018](https://arxiv.org/html/1801.03897v1) supports C’s matrix and constants; calling coefficient-specific fit ancestry unknown is more defensible than inferring it from a future energy. The small classical baseline, fresh remote lanes, independently checked fetches and refusal to rank opaque LAPACK gas resolve my earlier practical objections. I did not verify either host’s runtime. No solve, residual or accuracy label is needed for these decisions.
+
+VERDICT: BLOCKING

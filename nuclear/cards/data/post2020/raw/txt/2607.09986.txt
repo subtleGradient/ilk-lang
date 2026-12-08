@@ -1,0 +1,901 @@
+                                                High-Precision Mass Measurements of 52 Ni and 51 Co Reveal Breakdown of the
+                                                              Isobaric Multiplet Mass Equation in the f p Shell
+
+                                              F. M. Maier,1, ∗ G. Bollen,1, 2 B. A. Brown,1, 2 S. E. Campbell,1, 2 X. Chen,1 H. Erington,1, 2 N. D. Gamage,1
+                                                  K. Godbey,1 C. M. Ireland,1, 2 C. Izzo,1 R. Ringle,1, 2 C. S. Sumithrarachchi,1 and A. C. C. Villari1
+                                                                      1
+                                                                       Facility for Rare Isotope Beams, East Lansing, Michigan, 48824, USA
+                                                    2
+                                                        Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan 48824, USA
+                                                                                              (Dated: October 21, 2026)
+                                                          We performed high-precision mass measurements of the proton-rich nuclei 52 Ni and 51 Co with the
+                                                          LEBIT Penning trap at the Facility for Rare Isotope Beams (FRIB). For 52 Ni, a mass excess of
+                                                          −22474.8(2.2) keV was determined, which is consistent with a recent storage-ring measurement at
+                                                          the Cooler-Storage Ring (CSRe) but has a factor 37 improved precision. For 51 Co, we obtained a
+                                                          mass excess of −27375.1(5.7) keV, agreeing with a recent CSRe result, while reducing the uncertainty
+                                                          by a factor 2. Combining our mass value for 52 Ni with the known two-proton decay energy of 54 Zn,
+
+
+
+
+arXiv:2607.09986v2 [nucl-ex] 20 Oct 2026
+                                                          we determined the mass excess of 54 Zn to be −6463(42) keV. These new mass values reveal a
+                                                          substantial breakdown of the isobaric mass multiplet equation for A = 52 and A = 54, and provide
+                                                          stringent benchmarks for isospin-symmetry-breaking effects in the proton-rich f p-shell, favoring
+                                                          theoretical descriptions that omit the Coulomb-exchange term.
+
+
+                                                              I. INTRODUCTION                                    High-precision mass measurements of proton-rich nu-
+                                                                                                              clei provide critical tests of the validity of the IMME as
+                                              The isobaric multiplet mass equation (IMME) provides            well as of theoretical descriptions of isospin-symmetry-
+                                           a powerful framework for predicting excitation energies            breaking effects, see e.g. recent work [9–12]. In the f p-
+                                           and ground-state masses of exotic nuclei that are chal-            shell, where Coulomb interactions become increasingly
+                                           lenging to measure experimentally. It plays an impor-              significant, deviations between predicted and measured
+                                           tant role in nuclear physics and astrophysics, providing           IMME coefficients may reveal deficiencies in the under-
+                                           mass predictions that support stellar evolution model-             lying treatment of the Coulomb interaction [13].
+                                           ing [1–3] and aides in determining the position of the                In this work, the masses of 52 Ni and 51 Co were
+                                           proton dripline, which is crucial for understanding the            measured at the Low Energy Beam and Ion Trap
+                                           boundaries of nuclear stability [4]. It furthermore pro-           (LEBIT) [14] at the Facility for Rare Isotope Beams
+                                           vides information on the vector and tensor components              (FRIB). The new measurements improve the precision
+                                           of isospin non-conserving forces and is used to test the           of the previously known mass values [15, 16] by a fac-
+                                           conserved vector current hypothesis of the electroweak             tor of 37 and 2, respectively. Our results extend tests
+                                           interaction [5, 6]. The IMME relates the binding ener-             of the IMME further into the proton-rich f p-shell re-
+                                           gies (BE) of the 2T + 1 members of an isobaric multiplet           gion, where discrepancies between calculated and ex-
+                                           through                                                            perimental b-coefficients expose limitations in the treat-
+                                                                                                              ment of Coulomb and other isospin-symmetry-breaking
+                                              BE(α, T, Tz ) = a(α, T ) + b(α, T )Tz + c(α, T )Tz2 ,   (1)     effects. For A = 52, T = 2 and A = 54, T = 3,
+                                                                                                              the cubic correction terms of the IMME, dTz3 , differ by
+                                           where a, b and c are fitting coefficients and α specifies          7σ and 10σ from 0 when taking our new mass values
+                                           the spin-parity of the nuclear state [7]. The 2T + 1 mem-          into account. These represent the largest known devia-
+                                           bers of an isobaric multiplet, commonly known as iso-              tions from the quadratic form of the IMME alongside the
+                                           baric analog states, share the same isospin T , mass num-          A = 8, 9, 22, 32, 35 and 44 multiplets.
+                                           ber A and spin-parity J π , while differing in their isospin
+                                           projection Tz . The b-coefficient can also be calculated
+                                           from the differences in binding energy of mirror nuclei,           II. EXPERIMENTAL METHOD AND ANALYSIS
+
+                                                           BE(T, Tz = T ) − BE(T, Tz = −T )
+                                                    b=                                                (2)       A radioactive beam containing 52 Ni and 51 Co was pro-
+                                                                          2T
+                                                                                                              duced at FRIB via projectile fragmentation of a 58 Ni
+                                           and is sensitive to the isovector component of the nu-             primary beam. The primary beam was accelerated to
+                                           clear Hamiltonian. Consequently, the b-coefficient pro-            an energy of 250 MeV/u using FRIB’s superconduct-
+                                           vides a stringent benchmark for nuclear energy-density             ing linear accelerator [17] and subsequently impinged
+                                           functionals and for their treatment of Coulomb exchange            on a 5 mm thick nat C production target, generating a
+                                           and other isospin-symmetry-breaking effects. Higher or-            broad distribution of reaction products. The ions of in-
+                                           der terms of the IMME, such as the cubic dTz3 and quartic          terest were separated from the unwanted fragments and
+                                           eTz4 terms, are for T > 1 found to be small [8].                   the remaining primary beam by the Advanced Rare Iso-
+                                                                                                                               2
+
+tope Separator (ARIS) [18] and transported to the Ad-
+vanced Cryogenic Gas Stopper (ACGS) [19]. In the final
+energy-dispersive beamline section leading to the ACGS,
+the beam momentum distribution of the purified beam                                   38
+
+
+
+                                                                Time-of-Flight ( s)
+was compressed using a 1514 µm thick Al wedge, and a
+1395 µm thick Al degrader with an inclination angle of
+29 degrees reduced the momentum.                                                      37
+   In the ACGS, the beam was stopped via collisions
+with helium buffer gas and guided towards the extrac-
+tion orifice using radio-frequency (RF) ion-carpet surf-
+                                                                                      36
+ing [20]. Following extraction, the ions passed through                                    Fit
+an RF quadrupole that served as both a beam cooler                                    35   Data
+and differential pumping barrier. The ions were sub-
+sequently accelerated to a beam energy of 30 keV and                                       40          20     0      20   40
+mass-separated using a dipole magnet with a mass re-                                              RF     5635425.8 (Hz)
+solving power of ≈ 1500. The resulting continuous beam
+was transmitted to LEBIT. At LEBIT, the ions were then          FIG. 1. A ToF-ICR spectrum of 51 Co2+ measured with
+delivered to a linear Paul-trap cooler-buncher [21], uti-       a quadrupole excitation time of 50 ms.         The data of
+lizing helium buffer gas to accumulate, cool, and bunch         all performed measurements (measurement numbers 1-3 in
+the beam. After a cooling period of 10 ms, the ions were        Fig. 3(a)) is combined. The spectrum is formed by 6614 de-
+extracted from the cooler-buncher as low-emittance ion          tected ions. The red curve represents a χ2 -minimization fit
+bunches and guided into LEBIT’s 9.4 T hyperbolic Pen-           to the experimental data points shown in black, following the
+                                                                method described in [24]. The cyclotron frequency νc is de-
+ning trap [22].                                                 termined from νRF at the minimum time-of-flight in the fitted
+   In the Penning trap, ions were confined in all three spa-    ToF-ICR spectrum.
+tial dimensions by a superposition of a magnetic field B
+and an electrostatic quadrupole field. The ion motion
+is characterized by three eigenfrequencies: the axial fre-         For the mass measurement of 51 Co2+ , the time-of-
+quency νz and two radial frequencies, the magnetron fre-        flight ion-cyclotron-resonance (ToF-ICR) technique [24–
+quency ν− and the reduced cyclotron frequency ν+ . Un-          26] was employed. The relatively high production rate
+der ideal conditions, the cyclotron frequency νc is given       and high beam purity of 51 Co made the established ToF-
+by the sum of the two radial frequencies, νc = ν+ +ν− [23]      ICR technique well suited for this measurement, without
+and is related to the ion’s mass-to-charge ratio m/q            requiring the additional offline setup time of the phase-
+through                                                         imaging ion-cyclotron-resonance (PI-ICR) method. Af-
+                               q B                              ter extraction from the Paul-trap cooler-buncher, the
+                        νc =        .                    (3)    ions were displaced from the trap axis using a Lorentz
+                               m 2π
+                                                                steerer [27], thereby establishing an initial radial offset of
+To minimize the impact of magnetic-field drifts and sys-        the ions with respect to the trap center. Upon capture
+tematic uncertainties, measurements of νc of the ions of        in the Penning trap, this offset induced a magnetron mo-
+interest were interleaved with measurements of a well-          tion. Subsequently, a quadrupole RF excitation pulse
+known reference species, νc,ref , thereby eliminating the       with a frequency close to the expected cyclotron fre-
+dependence on B. The cyclotron-frequency ratio R is             quency of the ion of interest was applied, which con-
+given by                                                        verted the slow magnetron motion into a fast reduced cy-
+                         νc      q · mref                       clotron motion. An excitation time of 500 ms was used
+                  R=           =          ,              (4)    for the stable reference N+
+                        νc,ref   qref · m                                                    2 ions. Owing to the short
+                                                                half-life of 51 Co (T1/2 = 68.8 ms), the excitation time
+where q and qref are the charges and m and mref are the         for 51 Co2+ was reduced to 50 ms. Following the exci-
+masses of the ion of interest and the reference ion, respec-    tation, the ions were ejected from the Penning trap and
+tively. The mass of 51 Co2+ ions was measured relative to       their time-of-flight to a microchannel-plate (MCP) detec-
+the reference ions N+2 , while the mass of
+                                           52
+                                              Ni2+ was deter-   tor was recorded. The frequency of the quadrupole pulse
+                   +
+mined using C2 H2 as the reference species. The atomic          νRF was scanned, resulting in varying degrees of conver-
+mass values of 51 Co and 52 Ni were then extracted from         sion between the magnetron and cyclotron motions. As
+the measured frequency ratios R accounting for the differ-      νRF approached the cyclotron frequency νc , the radial
+ent charge states and respective electron masses. Binding       kinetic energy of the ions increased, leading to shorter
+energies of the electrons were neglected as their contribu-     flight times, see Fig. 1. The minimum in the time-of-
+tions are significantly smaller compared to the statistical     flight spectrum occurred when νRF equals νc , allowing a
+uncertainty of R.                                               precise determination of νc . Three cyclotron frequency
+                                                                                                                                                  3
+
+                             Background Counts
+                           1 3 5 7 9 11 13
+                                                                                             2.5 × 10 7 51Co2 +
+                                                          7
+                       8                                                               R R            0
+                       4                                                                     2.5 × 10 7
+
+
+     Y-position (mm)                                          Filtered Counts
+                                                          5
+                                                                                                              1           2          3
+                       0                                                                                          Measurement Number
+                       4                                  3
+                                                                                                    0
+                       8                                  1                           R R   2.5 × 10 7
+                                                                                                                                        52Ni2 +
+                             8     4 0 4              8
+                                 X-position (mm)                                                          1           2        3             4
+                                                                                                                  Measurement Number
+FIG. 2. The combined spatial distribution of the final two
+PI-ICR measurements of 52 Ni2+ (measurements 3 and 4 in                               FIG. 3. Cyclotron frequency ratios R relative to the weighted
+Fig. 3(bottom)). The spot containing 71 52 Ni2+ ions is shown                         average value R̄ = 1.09891568(14) for 51 Co2+ (top panel) and
+alongside unidentified background (likely C2 H+
+                                              2 ). A ν+ accu-                         R̄ = 1.001066436(35) for 52 Ni2+ (bottom panel). The gray
+mulation time of 31 ms was used. The black arrow indicates                            shaded band indicates the ±1σ uncertainty in R̄.
+the direction of the motion along the gray elliptical path,
+which center is marked with a large black X. The filtered
+52
+   Ni2+ data is fitted to a two-dimensional Gaussian distribu-
+tion in polar coordinates, which fitted center and 1σ uncer-                          cision of the ν+ measurement of 52 Ni2+ , that only has
+tainty band are marked by a small black x and a dashed black                          a half life of 41.4 ms [32]. A phase accumulation time
+ellipse, respectively.                                                                tacc± of 50 ms was chosen for the reference measurements,
+                                                                                      whereas for the ions of interest it was 5 ms for the first ν+
+                                                                                      measurement, 13.5 ms for the second measurement and
+measurements of 51 Co2+ were interleaved with measure-                                31 ms for the last two measurements. The four ν+ mea-
+ments of the stable reference N+ 2 within a total measure-                            surements of 52 Ni2+ lasted 15, 4.5, 27.5 and 26.5 minutes
+ment time of 1 hour 40 minutes. The rate of detected                                  each with 54, 19, 41 and 30 recorded 52 Ni2+ ions, respec-
+ions was capped at around 2 ions per second to mini-                                  tively. Given the short 41.4 ms half-life of 52 Ni and the
+mize Coulomb interaction of the ions while stored in the                              3-hour constraint for the measurement campaign of 52 Ni,
+Penning trap [25].                                                                    measurements with a higher accumulation time were not
+   For 52 Ni2+ , the phase-imaging ion-cyclotron-resonance                            attempted.
+(PI-ICR) technique [28, 29] was used due to the substan-
+tially lower yield of 52 Ni2+ compared to 51 Co2+ , follow-
+ing the procedure described in [30, 31]. In this technique,                                                   III. RESULTS
+the excited ion evolves for an accumulation time tacc in
+the trap, before it is extracted onto a position-sensitive
+MCP detector. An example of the spatial ion distribu-                                    The measured frequency ratios R of 51 Co2+ and 52 Ni2+
+tion recorded on the MCP detector for a ν+ measurement                                relative to the weighted average cyclotron frequency ra-
+of 52 Ni2+ is shown in Fig. 2 for tacc = 31 ms. The radial                            tios R̄ = 1.09891568(14) and R̄ = 1.001066436(35)
+frequencies ν− and ν+ were measured independently and                                 are shown in Fig. 3. The mass excess values of 51 Co
+are given by                                                                          and 52 Ni are -27375.1(5.7) keV and -22474.8(2.2) keV.
+                                                                                      Systematic errors as discussed in detail in previous
+                                    ∆ϕacc± + 2πn±                                     work [30, 31, 33, 34] are negligible compared to the sta-
+                             ν± =                 ,                             (5)   tistical error. Only measurement cycles with less than 5
+                                       2πtacc±
+                                                                                      ions/bunch were used in the analysis to avoid any space-
+where ∆ϕacc± is the net phase advance during the time                                 charge effects. No difference in the result was obtained
+tacc± . The number of completed revolutions inside the                                when limiting the number of ions to < 2 or < 7 ions per
+trap n± is known when the frequency uncertainty is                                    bunch. For the PI-ICR measurements, we furthermore
+smaller than 1/tacc . Since the ν− motion only very                                   performed an averaging over the expected magnetron pe-
+weakly depends on the mass, the ν− of 52 Ni2+ was lin-                                riod of the ions prior to their excitation to mitigate initial
+early interpolated from that of the isobaric reference                                residual magnetron motion that might originate when the
+C2 H +
+     2 enabling us to obtain higher statistics and pre-                               ions are not injected perfectly onto the central axis of the
+                                                                                                                         4
+
+Penning trap. The PI-ICR spots were fitted with a two-                             IV. DISCUSSION
+dimensional Gaussian distribution in polar coordinates
+(see Fig. 2) as well as with a polar Skew-t distribution [35]
+                                                                   Comparing the experimental and predicted b and d co-
+to account for a slight tail in clockwise direction. Such
+                                                                efficients of the IMME, provides insights into Coulomb
+tails are observed when the trap tuning is not perfect and
+                                                                and other isospin-symmetry-breaking effects. As a first
+may introduce mass-dependent shifts when the ions of in-
+                                                                step, we extract the b-coefficients for the mirror pairs
+terest and the reference ions have different A/q values.        51
+                                                                   Co - 51 Cr, 52 Ni - 52 Cr and 54 Zn - 54 Cr using our
+In the present measurement, however, the A/q values of
+                                                                new experimental mass values together with the mass
+52
+   Ni2+ and the reference C2 H+   2 were identical, making      values from the NUBASE2020 database [32] employing
+any such shift negligible. Consistent with this expecta-
+                                                                Eq. 2. We then compare them with predictions from sev-
+tion, the frequency ratios extracted from the Gaussian
+                                                                eral global models in Fig. 4. Since the b coefficients are
+and Skew-t fits agreed within their statistical uncertain-
+                                                                primarily governed by Coulomb effects and other isospin-
+ties.
+                                                                symmetry-breaking effects, they provide a sensitive probe
+   The measured cyclotron frequency ratios R were com-
+                                                                of how these terms are treated in modern nuclear models.
+pared with the expected R for potential (molecular) iso-
+                                                                For a closed-shell configuration, the Coulomb energy con-
+baric contaminants. No candidate isobars were found, in-
+                                                                tains a direct and an exchange term. Both terms can be
+dicating that the detected ions were 51 Co2+ and 52 Ni2+ .
+                                                                calculated exactly [63]. The exchange term reduces the
+   Our measured mass excess value of 51 Co,                     total Coulomb energy by about 5%. The exact exchange
+−27375.1(5.7) keV, represents a factor 2 improvement            term in Energy Density Functional (EDF) calculations
+in precision compared to the most recent measure-               is complex [63], and for practical purposes one usually
+ment performed at the Cooler-Storage Ring (CSRe)                uses the Slater approximation [64]. The ratio of the ex-
+in Lanzhou [15]. It is also in line with an earlier             act exchange calculation over the Slater approximation
+mass measurement from CSRe [36, 37], while being a              goes from 1.08 for 16 O down to 1.02 for 208 Pb [63]. The
+factor 7 more precise, see Tab. I. The mass excess of           Coulomb energy can be isolated through the difference in
+52
+   Ni, −22474.8(2.2) keV, agrees with a recent CSRe             the binding energies of mirror nuclei, called displacement
+measurement [16], too, but improves the precision by a          energies. These would be zero if the Coulomb interaction
+factor 37.                                                      is turned off and the strong interaction is charge indepen-
+   Based on our mass measurement of 52 Ni and the two-          dent, meaning that the proton-proton interaction is the
+proton decay energy Q2p of 54 Zn, we can determine the          same as the neutron-neutron interaction. The Slater ap-
+mass excess of 54 Zn,                                           proximation with charge independence is used for all of
+                                                                the Skyrme-type [65] EDF functionals shown with green
+       ME(54 Zn) = ME(52 Ni) + 2ME(1 H) + Q2p .          (6)    dots in Fig 4. The displacement energies for these are all
+                                                                lower than in the experiment by about 5%.
+The two proton Q value, Q2p , of 54 Zn was measured
+at GANIL in 2005 with 1480(20) keV [40] and in 2011                During the determination of the SKX EDF functional
+with 1280(210) keV [41]. These values were, however,            parameters [66], it was observed that the calculated dis-
+replaced in the Atomic Mass Evaluation AME2020 [38]             placement energy for the mirror pair 48 Ni - 48 Ca was
+by an extrapolated value of 2280(200) keV since they            in better agreement with experiment when the exchange
+were not in agreement with expected trends of the mass          term is removed, e.g. just the direct Coulomb energy
+surface. A measurement performed in 2026 at RIKEN               term is used. All displacement energies were analyzed
+led to Q2p = 1363(25) keV [42], showing a substantially         in Ref. [67] where it was found that the EDF calculated
+better agreement with the two previous measurements             values were in much better agreement with experiment
+than the extrapolated value. In this work, we adopt the         without the Coulomb-exchange term. Comparable re-
+two-proton decay energy of 54 Zn with 1433(41) keV, rep-        sults can also be obtained if a charge-symmetry breaking
+resenting the weighted average of the two measurements          term is added to the Skyrme functional, but the needed
+at GANIL [40, 41] and the measurement at RIKEN [42].            value is 3-4 times larger than that expected from nucleon-
+The uncertainty is inflated by their Birge ratio [43] of        nucleon interactions [66].
+2.6. Employing Eq. 6, the mass excess of 54 Zn follows             All nuclear wavefunctions contain correlations beyond
+as −6463(42) keV. It differs by 763(224) keV from the           the single Slater determinant (closed-shell) configura-
+extrapolated value in AME2020. A direct mass mea-               tions used for the EDF basis [66]. These correlations
+surement of 54 Zn would resolve this discrepancy. Due           could give corrections to the Coulomb energy that ef-
+to the short half life of 1.59+60
+                              −35 ms and the low produc-        fectively cancels the Coulomb-exchange term [68–70]. At
+tion cross sections, such a mass measurement remains            the phenomenological level, this term is added to a Kohn-
+experimentally challenging. In the near future, a direct        Sham EDF functional [71]. For the HFB24 and BSkG4
+measurement will at FRIB likely only be feasible using          Skyrme-type EDF functionals, the Coulomb-exchange
+the time-of-flight-magnetic-rigidity technique [44, 45].        term is not included [52]. Also, the Coulomb-exchange
+                                                                                                                          5
+
+
+TABLE I. Mass excess for 51 Co, 52 Ni and 54 Zn, compared with the recent values by CSRe. The mass deviation ∆ME is
+calculated by the difference of the mass excess values in this work and CSRe. The symbol # stands for an extrapolated value
+in AME2020 [38].
+
+                             METhis work (keV)       MEAME2020          MECSRe (keV)         ∆ME (keV)
+                  51
+                       Co         −27375.1(5.7)      −27340(50)         −27342(48) [36]        33(49)
+                                                                        −27332(41) [37]        43(42)
+                                                                        −27386(12) [15]        11(14)
+                  52
+                       Ni         −22474.8(2.2)      −22560(80)         −22560(83) [16]        85(84)
+                  54
+                       Zn          −6463(42)        −5700(220)#         −6504(85) [39]         41(95)
+
+
+
+                              (a) 51Co - 51Cr             (b) 52Ni - 52Cr             (c) 54Zn - 54Cr
+                 ME2
+              MEdelta
+                  PC1
+                NL3S
+                 D1M
+               BSkG4
+               HFB24
+              FRDM12
+                BCPM
+                 SLY4
+               SV-min
+                SKMS
+                  SKP
+              UNEDF2
+              UNEDF1
+              UNEDF0                          exp.                   exp.                        exp.
+                            8.4        8.6     8.8 8.4     8.6 8.8 9.0                 8.8 9.0 9.2
+                                    b (MeV)                  b (MeV)                     b (MeV)
+FIG. 4. Comparison of the b coefficients of various theoretical models [46–62] with the experimental values for (a) 51 Co -
+51
+  Cr, (b) 52 Ni - 52 Cr and (c) 54 Zn - 54 Cr. The experimental data is taken from this work and for the Cr isotopes from
+NUBASE2020 [32]. For A = 51, some models do not include calculations for odd-even nuclei. For A = 54, some models do not
+include calculations of 54 Zn. Black squares show model predictions without the Coulomb-exchange term, while green points
+represent predictions that include it.
+
+
+term is not included in any of the Covariant mass mod-          ror pair have different deformations. When assuming the
+els [72]. These models, shown with black squares in             same Emic for both mirror nuclei, so when neglecting
+Fig 4, significantly better reproduce the experimental          the Emic term for the FRDM12 calculations, the agree-
+data. The finite-range droplet model (FRDM12) [73] also         ment with experimental data improves significantly. The
+provides reasonably good agreement.                             corresponding results, labeled FRDM12*, are shown in
+   This behavior is valid across the nuclear chart as illus-    Fig. 6 and the differences between experimental and the-
+trated in Figs. 5 and 7. FRDM12 and BSkG4 generally             oretical b coefficients in Fig. 7(a). The largest deviations
+reproduce the experimental data, shown in green, fairly         between the experimental data and FRDM12* occur due
+well, whereas UNEDF0 predicts significantly smaller b           to shell effects around A = 16 and A = 40, where the va-
+coefficients than observed experimentally. In addition,         lence orbitals change from 0p to 0d1s, and from 0d1s to
+the theoretical results for UNEDF0 exhibit a pronounced         0f 1p, respectively, resulting in larger rms radii and lower
+odd–even staggering for the T = 1/2, 3/2, and 5/2 nuclei,       Coulomb energies. For the T = 1/2 nuclei, one can see
+a feature that is not present in the experimental data.         some small odd-even oscillations for A = 16 − 40, which
+While the overall agreement of FRDM12 with experi-              are reproduced in 0d1s shell-model calculations that con-
+ment is good, a closer examination reveals that part of         tain Coulomb pairing [77].
+the remaining discrepancies originate from the treatment          Another comparison is depicted in Fig. 8, which shows
+of the ground-state microscopic energies, Emic . FRDM12         the b coefficients of various theoretical models alongside
+employs different Emic of the mirror nuclei (see Tab. 1         the experimental data for the Co, Ni and Zn isotopic
+of Ref. [54]), implying that the two members of a mir-          chains. While the BSkG4 model reproduces the general
+                                                                                                                                                6
+
+
+
+               20.0 (a)                                                             (b)                                   2T
+                                                                                                                          6 5 4
+               17.5                      2T                                                                                   3 21
+               15.0                      6                                                                                       all
+                                        4         21
+
+b + 2T (MeV)
+               12.5                      3         all
+                               5
+               10.0
+                7.5
+                5.0                                                                                                  exp. this work
+                                         exp. this work                                                              NUBASE2020*
+                2.5                      NUBASE2020*                                                                 BSkG4
+                                         NUBASE2020*, not shifted by 2T                                              BSkG4, not shifted by 2T
+                0.0
+               20.0 (c)                            2T      6 5 4                    (d)
+                                                                 32                                             2T
+               17.5                                                 1                                                       43
+                                                                    all                                                      2
+               15.0                                                                                    65                      1
+                                                                                                                               all
+
+b + 2T (MeV)
+               12.5
+               10.0
+                7.5
+                5.0                               exp. this work                                                exp. this work
+                                                  NUBASE2020*                                                   NUBASE2020*
+                2.5                               FRDM12                                                        UNEDF0
+                                                  FRDM12, not shifted by 2T                                     UNEDF0, not shifted by 2T
+                0.0
+                      0   20       40    60        80      100      120         0         20   40      60            80      100      120
+                                              A                                                             A
+
+FIG. 5. The b-coefficients, shifted by 2T , as a function of mass number across the nuclear chart. Our results (red points) are
+compared with the data in NUBASE2020 including recent mass measurements as reported in Refs. [9, 74–76] in panel (a), with
+the predictions of the BSKG4 model [51] in panel (b), with FRDM12 [73] in panel (c) and with UNEDF0 [62] in panel (d).
+The experimental data prior to this work is shown in green in all four panels.
+
+
+trend well, it yields substantially lower b values. The                       and A = 54, T = 3 multiplets, the mass excess values
+FRDM12 model describes the data fairly well, except for                       of the IAS of 51 Co, 52 Ni and 54 Zn correspond directly
+noticeable deviation in the Co isotopic chain for A > 51.                     to the measured ground state masses in this work. For
+We also included the regional 0f7/2 shell model predic-                       the A = 51, T = 5/2 multiplet, the IAS excitation en-
+tions [78] for Co and Ni isotopes. Developed in 1979, this                    ergy of 51 Co was determined to be EIAS = 6702(18) keV
+model is based on a fit to displacement energies for nuclei                   using the procedure described in [80] and combining the
+in the 0f7/2 model space and was previously used to pre-                      values reported therein with our measured ground-state
+dict the Q value for di-proton decay of 48 Ni [79]. Among                     mass of 51 Co. For all the other IAS, we adopted the
+the considered models, it provides the best description of                    values listed in NUBASE2020, with the exception of the
+the experimental data.                                                        ground-state masses of 27 P and 22 Al, which were taken
+                                                                              from [31, 81] and the EIAS of 27 Si, for which we used
+  The evaluation of the d-coefficent of the IMME requires                     6638(1) keV [82]. Table II lists all available mass excess
+to know the binding energies of at least 4 members of                         values for the ground state and IAS as well as the excita-
+the isobaric multiplet, such that d can be obtained from                      tion energy EIAS for all members of the A = 51, 52 and
+a least-square minimization fit to the cubic form of the                      54 multiplets.
+IMME. For the A = 51, T = 3/2 and A = 52, T = 2
+                                                                                                                              7
+
+
+TABLE II. Available mass excess values for the ground state MEgs , excitation energy EIAS , mass excess value for the IAS
+MEIAS , and binding energy for the IAS BEIAS for the respective members of the A = 51, 52 and 54 multiplets. The data is
+taken from this work, Ref. [80] and NUBASE2020 [32]. Not available experimental data is indicated with N/A.
+
+                                     Tz          MEgs (keV)           EIAS (keV)         MEIAS (keV)           BEIAS (keV)
+
+                         51
+  A = 51, T = 3/2           Co      -3/2      −27 375.1(57)               –            −27 375.1(57)         417 888.9(57)
+                         51
+                            Fe      -1/2      −40 189.2(14)             N/A                 N/A                   N/A
+                         51
+                            Mn       1/2      −48 243.2(3)            4450.6(15)       −43 792.6(15)         435 871.1(15)
+                         51
+                            Cr       3/2      −51 450.71(17)              –            −51 450.71(17)        444 311.60(17)
+                         51
+  A = 51, T = 5/2           Ni      -5/2           N/A                    –                 N/A                   N/A
+                         51
+                            Co      -3/2      −27 375.1(57)           6702(18)         −20 673(19)           411 187(19)
+                         51
+                            Fe      -1/2      −40 189.2(14)             N/A                 N/A                   N/A
+                         51
+                            Mn       1/2      −48 243.2(3)              N/A                 N/A                   N/A
+                         51
+                            Cr       3/2      −51 450.71(17)          6613(5)          −44 837.7(50)         437 698.6(50)
+                         51
+                            V        5/2      −52 203.11(10)              –            −52 203.11(10)        445 846.35(10)
+                         52
+    A = 52, T = 2           Ni       -2       −22 474.8(22)               –            −22 474.8(22)         420 277.6(22)
+                         52
+                            Co       -1       −34 344(5)              2924(9)          −31 420(8)            430 005(8)
+                         52
+                            Fe        0       −48 332.10(18)          8556(6)          −39 776(6)            439 144(6)
+                         52
+                            Mn        1       −50 711.39(13)          2926(5)          −47 785(5)            447 934.9(50)
+                         52
+                            Cr       2        −55 419.51(11)              –            −55 419.51(11)        456 351.72(11)
+                         54
+    A = 54, T = 3           Zn       -3        −6463(42)                 –              −6463(42)            418 844(42)
+                         54
+                            Cu       -2            N/A                 N/A                  N/A                   N/A
+                         54
+                            Ni       -1       −39 278(5)               N/A                  N/A                   N/A
+                         54
+                            Co        0       −48 010.1(4)             N/A                  N/A                   N/A
+                         54
+                            Fe        1       −56 254.6(3)         14 868(20)          −41 387(20)           456 897(20)
+                         54
+                            Mn        2       −55 558.2(10)         6146.4(30)         −49 411.9(28)         465 704.4(28)
+                         54
+                            Cr       3        −56 935.38(13)             –             −56 935.38(13)        474 010.23(13)
+
+
+   All obtained d coefficients and their deviation from 0                        BE(52 Mn, IAS) − BE(52 Co, IAS)
+                                                                          b′ =                                   ,        (8)
+are shown in Fig. 9 as function of the mass number A.                                           2
+Whereas the deviation from 0 is typically within ±3σ, it
+                                                                and
+is about 5σ for A = 8 and 9, 7σ for A = 54 and between
+8σ and 11σ for A = 22, 32, 35, 44 and 52. The large de-                                       b′ − b
+                                                                                         d=          .                    (9)
+viation for A = 32 might be due to an erroneous ground                                           3
+state mass of 32 Cl, a wrong excitation energy of one of the
+                                                                   For the experimental data we obtain b = 9.0185(6),
+IAS or extremely strong isospin mixing [83]. For A = 35,
+                                                                b′ = 8.9648(47) MeV, and d = −17.9(1.6) keV, in agree-
+the data for the excited 35 Cl levels or the ground state
+                                                                ment with the value obtained from the quartic form of
+mass of 35 Ar is put into question [84]. For A = 44, the
+                                                                the IMME. Conversely, for the f7/2 model b = b′ =
+IAS in 44 V might have been misidentified [16].
+                                                                8.986 MeV and d = 0, indicating no signature of a break-
+   In Ref. [16] the d coefficient for the A = 52, T = 2 quin-
+                                                                down of the IMME.
+tet was in agreement with 0. However, with our substan-
+                                                                   The large deviation of the experimental d coefficient
+tially more precise mass measurement of 52 Ni the d coef-
+                                                                from 0 might originate from a misidentification of one
+ficient is 10.3σ off. This represents the second largest de-
+                                                                of the IAS or a wrongly reported mass or excitation en-
+viation of the experimental d coefficients from 0 amongst
+                                                                ergy EIAS . Mass measurements of 52 Co, performed at
+all multiplets, see Fig. 9. Employing the cubic form of
+                                                                IGISOL [85] and CSRe [86], deviate by 2.8σ. The d coef-
+the IMME, we obtain a d coefficient of −15.4(1.5) keV.
+                                                                ficient in the cubic form of the IMME is −14.0(1.8) keV
+For the quartic form, the d coefficient is −17.9(1.6) keV
+                                                                when taking the CSRe mass value and −11.8(1.8) keV
+and the e coefficient is 11.2(2.2) keV. In addition to the
+                                                                when taking the IGISOL value. Only when neglecting
+fit of the IMME, d can also be evaluated based on
+                                                                the IAS of 52 Co entirely, the d coefficient is −6.7(2.3) keV
+                    BE(52 Cr) − BE(52 Ni)                       and hence within ±3σ from 0. When neglecting the IAS
+               b=                         ,              (7)    of 52 Fe, 52 Mn or 52 Cr, the d value is still larger than 8σ.
+                              4
+                                                                                                                                                        8
+
+
+               20                          2T   6 54                                              (a)                         (b)
+
+
+
+
+                                                                    bexp btheory + 2T (MeV)
+                                                        32                                    6
+                                                             1                                5
+                                                             all
+               15                                                                             4
+
+
+b + 2T (MeV)
+                                                                                              3
+                                                                                              2
+               10                                                                             1
+                                   exp. this work                                                                FRDM12*                       BSkG4
+                5                  NUBASE2020*
+                                   FRDM12*                                                        (c)                         (d)
+
+
+
+
+                                                                    bexp btheory + 2T (MeV)
+                                   FRDM12*, not shifted by 2T                                 6
+                0                                                                             5
+                    0   20   40   60       80   100 120                                       4
+                                       A
+                                                                                              3
+FIG. 6. The b-coefficients, shifted by 2T , as a function of mass
+                                                                                              2
+number across the nuclear chart. Our results (red points) are                                 1
+compared with the predictions of the FRDM12* model [54],                                                              FRDM                    UNEDF0
+that neglects the Emic term present in the FRDM12 model.
+                                                                                                        25       50      75         25       50    75
+The experimental data prior to this work shown in green
+is taken from NUBASE2020 including recent mass measure-
+                                                                                                             A                           A
+ments as reported in Refs. [9, 74–76].
+                                                                    FIG. 7. Deviations between experimental and theoretical b-
+                                                                    coefficients shifted by 2T as a function of mass number for (a)
+A misassignment of the IAS of 52 Co may therefore be                FRDM12*, (b) BSkG4, (c) FRDM and (d) UNEDF0. Data
+the cause of the breakdown of the IMME for A = 52. It               points containing experimental data from NUBASE2020 in-
+                                                                    cluding recent mass measurements as reported in Refs. [9, 74–
+should be noted that the identification of IAS in mea-
+                                                                    76] are depicted in blue while data points containing experi-
+surements of βp decays with low branching ratios has                mental data from this work are shown in red.
+recently been put into question [87].
+   For the A = 54, T = 3 septet, the IAS mass values of
+                                                                    51
+4 members are known. The d coefficient can be obtained                Ni would obtain the d coefficient for A = 51, which will
+from the cubic fit of the IMME with 18.2(2.6) keV, lead-            be within reach at FRIB in the near future.
+ing to a 7σ deviation of d from 0. Excluding the mass of               One must consider the reliability of the experimental
+the ground state of 54 Zn and obtaining a, b and c from the         data that was used to determine the energies of the IAS,
+fit to the quadratic form of the IMME, the IMME predic-             particularly the assignment of IAS, as well as their pos-
+tion of the mass excess of 54 Zn would be -4273(309) keV.           sible mixing with states with lower isospin. Theoretical
+This value deviates by 2190(312) keV from the indirect              models for a non-zero value of d should be considered in
+mass determination of -6463(42) keV based on the ground             future work.
+state mass of 52 Ni and the measured two-proton decay en-
+ergy of 54 Zn, see the Results Section. It also deviates by
+1427(379) keV from the extrapolated mass in AME2020                                                          V. CONCLUSIONS
+given by -5700(220) keV. Here again, a misidentification
+of one of the IAS, presumably 54 Fe, provides the most                 We performed Penning-trap mass measurements of
+plausible explanation for the breakdown of the IMME as              51
+                                                                      Co and 52 Ni, improving the mass precision by factors
+suggested in [39].                                                  of 2 and 37. Using the mass of 52 Ni together with the
+   For the A = 51, T = 3/2 quartet and for the A =                  known two-proton decay energy of 54 Zn, we also deter-
+51, T = 5/2 sextet, the IAS mass values of only three               mined the mass of 54 Zn.
+members are known, such that the d coefficient cannot                  Our new mass values enable stringent tests of the
+be obtained. Using the quadratic form of the IMME,                  IMME and of isospin-symmetry-breaking effects in the
+we extract the corresponding a, b and c coefficients for            proton-rich f p shell. In particular, comparisons of exper-
+the A = 51, T = 5/2 sextet from a least-square fit and              imental b coefficients with global nuclear models demon-
+use them to predict the ground-state mass of 51 Ni. The             strate that models omitting the Coulomb-exchange term
+resulting value of -11928(33) keV is in good agreement              generally reproduce the experimental data better than
+with the extrapolated value of -11650(500) keV reported             conventional Skyrme-type EDF approaches employing
+in the AME2020. A Penning trap mass measurement of                  the Slater approximation. The regional 0f7/2 model pro-
+                                                                                                                                                 9
+
+
+          9.2
+                      Data (NUBASE2020* + This work)                                                 22Al                                 54Zn
+          9.0         NUBASE2020 extrapololated                                20
+                      0f7/2                                                                                            44Cr
+          8.8         FRDM12
+b (MeV)
+                                                                        d
+                      BSkG4                                                     0
+          8.6
+          8.4                                                                       (a)                                                   52Ni
+                                                                               20
+          8.2                                                                         10        20          30         40            50
+                                    (a) Co isotope b-coefficients                                            A
+                 47    48     49          50         51    52      53
+                                          A
+                                                                               10                 22Al       32Ar
+                                                                                                                                          54Zn
+          9.5                                                                        8C                                       44Cr
+                                                                                5         9C
+
+b (MeV)
+          9.0
+                                                                        d/ d    0
+          8.5                           (b) Ni isotope b-coefficients
+                 48         50                 52           54                  5
+                                          A                                                                      35K
+                                                                                                                                      52Ni
+          10.0                                                                 10 (b)
+                                                                                    10          20          30         40            50
+           9.5                                                                                               A
+b (MeV)
+           9.0                                                          FIG. 9. (a) The d-coefficients as a function of mass number A.
+                                        (c) Zn isotope b-coefficients   (b) The d-coefficients divided by their error σd as a function of
+                      52           54               56       58         A. The experimental data used to determine the d coefficients
+                                           A                            is taken from this work, NUBASE2020 and Refs. [31, 80–82].
+                                                                        All data points within the gray shaded band in panel (b)
+                                                                        deviate by less than ±3σ from 0. The text labels indicate the
+FIG. 8. The b-coefficients as a function of mass number for             proton-richest members of some of the multiplets.
+(a) cobalt, (b) nickel and (c) zinc isotopes. The black data
+points are either calculated based on the experimental data
+reported in NUBASE2020 [32] or in this work with the ex-                dard quadratic form. Future high-precision mass mea-
+ception of the mass excess values for 53,54 Ni, which are taken         surements in the f p shell and a reevaluation of IAS will
+from Ref. [15]. The gray data points are the extrapolated val-
+                                                                        be essential to clarify the origin of the observed IMME
+ues in NUBASE2020 [32]. The red-dashed line corresponds
+to a local model based on a fit to displacement energies for            breakdowns.
+nuclei in the 0f7/2 model space developed in 1979 [78], the
+green-dotted line shows the FRDM12 model [73] and the blue
+full line the BSkG4 model [51].                                                           ACKNOWLEDGEMENTS
+
+                                                                          This material is based upon work supported by the
+vides the best overall agreement for the Co and Ni iso-                 U.S. Department of Energy, Office of Science, Office
+topic chains considered in this work.                                   of Nuclear Physics and used resources of the Facility
+   Our improved mass precision for 52 Ni results in a sig-              for Rare Isotope Beams (FRIB) Operations, which is a
+nificant non-zero cubic coefficient for the A = 52, T = 2               DOE Office of Science User Facility under Award Num-
+multiplet. Also the A = 54, T = 3 multiplet exhibits                    ber DE-SC0023633. This work was conducted with the
+a substantial deviation from the quadratic form of the                  support of Michigan State University, the US National
+IMME. These deviations belong to the largest observed                   Science Foundation under contract no. PHY-2111185
+breakdowns of the IMME and strongly suggest either un-                  and PHY-2110365, the DOE, Office of Nuclear Physics
+resolved experimental issues, such as IAS misassignments                under contract no. DE-AC02-06CH11357, DE-AC02-
+or inaccurate binding energies of the IAS, or the need                  05CH11231, DE-SC0022538, and DE-SC0023688. This
+for additional theoretical contributions beyond the stan-               material is based upon work supported by the Depart-
+                                                                                                                                 10
+
+ment of Energy, National Nuclear Security Administra-                    Rev. Lett. 135, 242502 (2025).
+tion under Award Number DE-NA0004252. S.E.C. ac-                    [13] Y. H. Zhang, H. S. Xu, Y. A. Litvinov, X. L. Tu, X. L.
+knowledges support from the DOE NNSA SSGF under                          Yan, S. Typel, K. Blaum, M. Wang, X. H. Zhou, Y. Sun,
+DE-NA0003960.                                                            B. A. Brown, Y. J. Yuan, J. W. Xia, J. C. Yang, G. Audi,
+                                                                         X. C. Chen, G. B. Jia, Z. G. Hu, X. W. Ma, R. S. Mao,
+                                                                         B. Mei, P. Shuai, Z. Y. Sun, S. T. Wang, G. Q. Xiao,
+                                                                         X. Xu, T. Yamaguchi, Y. Yamaguchi, Y. D. Zang, H. W.
+                                                                         Zhao, T. C. Zhao, W. Zhang, and W. L. Zhan, Mass
+   ∗
+                                                                         Measurements of the Neutron-Deficient 41 Ti, 45 Cr, 49 Fe,
+     franziska.m.maier@jyu.fi                                            and 53 Ni Nuclides: First Test of the Isobaric Multiplet
+ [1] C. Wrede, J. A. Caggiano, J. A. Clark, C. M. Deibel,                Mass Equation in f p-Shell Nuclei, Phys. Rev. Lett. 109,
+     A. Parikh, and P. D. Parker, Thermonuclear 30 S(p, γ)31 Cl          102501 (2012).
+     reaction in type I x-ray bursts, Phys. Rev. C 79, 045808       [14] R. Ringle, S. Schwarz, and G. Bollen, Penning trap mass
+     (2009).                                                             spectrometry of rare isotopes produced via projectile
+ [2] B. A. Brown, R. R. C. Clement, H. Schatz, A. Volya, and             fragmentation at the LEBIT facility, International Jour-
+     W. A. Richter, Proton drip-line calculations and the rp             nal of Mass Spectrometry 349-350, 87 (2013), 100 years
+     process, Phys. Rev. C 65, 045802 (2002).                            of Mass Spectrometry.
+ [3] W.-J. Ong, C. Langer, F. Montes, A. Aprahamian, D. W.          [15] M. Zhang, X. Zhou, M. Wang, Y. H. Zhang, Y. A. Litvi-
+     Bardayan, D. Bazin, B. A. Brown, J. Browne, H. Craw-                nov, H. S. Xu, R. J. Chen, H. Y. Deng, C. Y. Fu, W. W.
+     ford, R. Cyburt, E. B. Deleeuw, C. Domingo-Pardo,                   Ge, H. F. Li, T. Liao, S. A. Litvinov, P. Shuai, J. Y. Shi,
+     A. Gade, S. George, P. Hosmer, L. Keek, A. Kon-                     R. S. Sidhu, Y. N. Song, M. Z. Sun, S. Suzuki, Q. Wang,
+     tos, I.-Y. Lee, A. Lemasson, E. Lunderberg, Y. Maeda,               Y. M. Xing, X. Xu, T. Yamaguchi, X. L. Yan, J. C.
+     M. Matos, Z. Meisel, S. Noji, F. M. Nunes, A. Nys-                  Yang, Y. J. Yuan, Q. Zeng, and X. H. Zhou, Bρ-defined
+     trom, G. Perdikakis, J. Pereira, S. J. Quinn, F. Rec-               isochronous mass spectrometry and mass measurements
+     chia, H. Schatz, M. Scott, K. Siegl, A. Simon, M. Smith,            of 58Ni fragments, The European Physical Journal A 59,
+     A. Spyrou, J. Stevens, S. R. Stroberg, D. Weisshaar,                27 (2023).
+     J. Wheeler, K. Wimmer, and R. G. T. Zegers, Low-lying          [16] C. Y. Fu, Y. H. Zhang, M. Wang, X. H. Zhou, Y. A. Litvi-
+     level structure of 56 Cu and its implications for the rp            nov, K. Blaum, H. S. Xu, X. Xu, P. Shuai, Y. H. Lam,
+     process, Phys. Rev. C 95, 055806 (2017).                            R. J. Chen, X. L. Yan, X. C. Chen, J. J. He, S. Kubono,
+ [4] J. A. Sheikh, S. P. Rouoof, R. N. Ali, N. Rather,                   M. Z. Sun, X. L. Tu, Y. M. Xing, Q. Zeng, X. Zhou,
+     C. Sarma, and P. C. Srivastava, Isospin sym-                        W. L. Zhan, S. Litvinov, G. Audi, T. Uesaka, T. Yam-
+     metry breaking in atomic nuclei, Symmetry 16,                       aguchi, A. Ozawa, B. H. Sun, Y. Sun, and F. R. Xu, Mass
+     10.3390/sym16060745 (2024).                                         measurements for the Tz = −2 f p-shell nuclei 40 Ti, 44 Cr,
+ [5] J. C. Hardy and I. S. Towner, New Limits on Funda-                  46
+                                                                            Mn, 48 Fe, 50 Co, and 52 Ni, Phys. Rev. C 102, 054311
+     mental Weak-Interaction Parameters from Superallowed                (2020).
+     β Decay, Phys. Rev. Lett. 94, 092502 (2005).                   [17] J. Wei, H. Ao, B. Arend, S. Beher, G. Bollen, N. Bult-
+ [6] J. C. Hardy and I. S. Towner, Superallowed 0+ → 0+                  man, F. Casagrande, W. Chang, Y. Choi, S. Co-
+     nuclear β decays: 2014 critical survey, with precise results        gan, C. Compton, M. Cortesi, J. Curtin, K. David-
+     for Vud and CKM unitarity, Phys. Rev. C 91, 025501                  son, X. Du, K. Elliott, B. Ewert, A. Facco, A. Fila,
+     (2015).                                                             K. Fukushima, V. Ganni, A. Ganshyn, J. Gao, T. Glas-
+ [7] S. Weinberg and S. B. Treiman, Electromagnetic Correc-              macher, J. Guo, Y. Hao, W. Hartung, N. Hasan,
+     tions to Isotopic Spin Conservation, Phys. Rev. 116, 465            M. Hausmann, K. Holland, H. C. Hseuh, M. Ikegami,
+     (1959).                                                             D. Jager, S. Jones, N. Joseph, T. Kanemura, S.-H. Kim,
+ [8] M. MacCormick and G. Audi, Evaluated experimental                   P. Knudsen, B. Kortum, E. Kwan, T. Larter, R. E.
+     isobaric analogue states from t=1/2 to t=3 and associ-              Laxdal, M. Larmann, K. Laturkar, J. LeTourneau, Z.-
+     ated imme coefficients, Nuclear Physics A 925, 61 (2014).           Y. Li, S. Lidia, G. Machicoane, C. Magsig, P. Man-
+ [9] F. M. Maier, G. Bollen, B. A. Brown, S. E. Camp-                    willer, F. Marti, T. Maruta, A. McCartney, E. Metz-
+     bell, X. Chen, H. Erington, N. D. Gamage, C. M. Ire-                gar, S. Miller, Y. Momozaki, D. Morris, M. Mugerian,
+     land, R. Ringle, S. Schwarz, C. S. Sumithrarachchi, and             I. Nesterenko, C. Nguyen, W. O’Brien, K. Openlander,
+     A. C. C. Villari, Exploring isospin symmetry breaking in            P. N. Ostroumov, M. Patil, A. S. Plastun, J. Popielarski,
+     exotic nuclei: High-precision mass measurement of 23 Si             L. Popielarski, M. Portillo, J. Priller, X. Rao,
+     and shell-model calculations of T = 5/2 nuclei, Phys.               M. Reaume, H. Ren, K. Saito, M. Smith, M. Steiner,
+     Rev. C 112, 014329 (2025).                                          A. Stolz, O. B. Tarasov, B. Tousignant, R. Walker,
+[10] H. H. Li, Q. Yuan, J. G. Li, M. R. Xie, S. Zhang, Y. H.             X. Wang, J. Wenstrom, G. West, K. Witgen, M. Wright,
+     Zhang, X. X. Xu, N. Michel, F. R. Xu, and W. Zuo, Inves-            T. Xu, Y. Xu, Y. Yamazaki, T. Zhang, Q. Zhao,
+     tigation of isospin-symmetry breaking in mirror energy              S. Zhao, K. Dixon, M. Wiseman, M. Kelly, K. Hosoyama,
+     difference and nuclear mass with ab initio calculations,            and S. Prestemon, Accelerator commissioning and rare
+     Phys. Rev. C 107, 014302 (2023).                                    isotope identification at the facility for rare isotope
+[11] N. A. Smirnova, Isospin-symmetry breaking within the                beams, Modern Physics Letters A 37, 2230006 (2022),
+     nuclear shell model: Present status and developments,               https://doi.org/10.1142/S0217732322300063.
+     Physics 5, 352 (2023).                                         [18] M. Portillo, B. Sherrill, Y. Choi, M. Cortesi,
+[12] R. J. Charity, J. Okolowicz, M. Ploszajczak, L. G.                  K. Fukushima, M. Hausmann, E. Kwan, S. Lidia, P. Os-
+     Sobotka, and K. W. Brown, Deviations from the Isobaric              troumov, R. Ringle, M. Smith, M. Steiner, O. Tarasov,
+     Multiplet Mass Equation due to Threshold States, Phys.              A. Villari, and T. Zhang, Commissioning of the Advanced
+                                                                                                                               11
+
+     Rare Isotope Separator ARIS at FRIB, Nuclear Instru-         [31] S. E. Campbell, G. Bollen, B. A. Brown, A. Dockery,
+     ments and Methods in Physics Research Section B: Beam             C. M. Ireland, K. Minamisono, D. Puentes, B. J. Rickey,
+     Interactions with Materials and Atoms 540, 151 (2023).            R. Ringle, I. T. Yandow, K. Fossez, A. Ortiz-Cortes,
+[19] K. Lund, G. Bollen, D. Lawton, D. Morrissey, J. Ottar-            S. Schwarz, C. S. Sumithrarachchi, and A. C. C. Villari,
+     son, R. Ringle, S. Schwarz, C. Sumithrarachchi, A. Vil-           Precision mass measurement of the proton dripline halo
+     lari, and J. Yurkon, Online tests of the advanced cryo-           candidate 22 Al, Phys. Rev. Lett. 132, 152501 (2024).
+     genic gas stopper at NSCL, Nuclear Instruments and           [32] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,
+     Methods in Physics Research Section B: Beam Interac-              The NUBASE2020 evaluation of nuclear physics proper-
+     tions with Materials and Atoms 463, 378 (2020).                   ties, Chinese Physics C 45, 030001 (2021).
+[20] G. Bollen, “Ion surfing” with radiofrequency carpets,        [33] K. Gulyuz, J. Ariche, G. Bollen, S. Bustabad, M. Eibach,
+     International Journal of Mass Spectrometry 299, 131               C. Izzo, S. J. Novario, M. Redshaw, R. Ringle, R. San-
+     (2011).                                                           dler, S. Schwarz, and A. A. Valverde, Determination of
+[21] S. Schwarz, G. Bollen, R. Ringle, J. Savory, and                  the direct double-β-decay Q value of 96 Zr and atomic
+     P. Schury, The LEBIT ion cooler and buncher, Nuclear              masses of 90−92,94,96 Zr and 92,94−98,100 Mo, Phys. Rev. C
+     Instruments and Methods in Physics Research Section A:            91, 055501 (2015).
+     Accelerators, Spectrometers, Detectors and Associated        [34] R. Ringle, T. Sun, G. Bollen, D. Davies, M. Facina,
+     Equipment 816, 131 (2016).                                        J. Huikari, E. Kwan, D. J. Morrissey, A. Prinke,
+[22] R. Ringle, G. Bollen, A. Prinke, J. Savory, P. Schury,            J. Savory, P. Schury, S. Schwarz, and C. S. Sum-
+     S. Schwarz, and T. Sun, The LEBIT 9.4T Penning trap               ithrarachchi, High-precision Penning trap mass measure-
+     mass spectrometer, Nuclear Instruments and Methods in             ments of 37,38 Ca and their contributions to conserved vec-
+     Physics Research Section A: Accelerators, Spectrometers,          tor current and isobaric mass multiplet equation, Phys.
+     Detectors and Associated Equipment 604, 536 (2009).               Rev. C 75, 055503 (2007).
+[23] G. Gabrielse, Why is sideband mass spectrometry possi-       [35] M. D. Branco and D. K. Dey, A general class of multivari-
+     ble with ions in a Penning trap?, Phys. Rev. Lett. 102,           ate skew-elliptical distributions, Journal of Multivariate
+     172501 (2009).                                                    Analysis 79, 99 (2001).
+[24] M. König, G. Bollen, H.-J. Kluge, T. Otto, and J. Sz-       [36] P. Shuai, H. Xu, X. Tu, Y. Zhang, B. Sun, M. Wang,
+     erypo, Quadrupole excitation of stored ion motion at the          Y. Litvinov, K. Blaum, X. Zhou, J. He, Y. Sun,
+     true cyclotron frequency, International Journal of Mass           K. Kaneko, Y. Yuan, J. Xia, J. Yang, G. Audi, X. Yan,
+     Spectrometry and Ion Processes 142, 95 (1995).                    X. Chen, G. Jia, Z. Hu, X. Ma, R. Mao, B. Mei, Z. Sun,
+[25] G. Bollen, R. B. Moore, G. Savard, and H. Stolzen-                S. Wang, G. Xiao, X. Xu, T. Yamaguchi, Y. Yamaguchi,
+     berg, The accuracy of heavy-ion mass measurements                 Y. Zang, H. Zhao, T. Zhao, W. Zhang, and W. Zhan,
+     using time of flight-ion cyclotron resonance in a Pen-            Charge and frequency resolved isochronous mass spec-
+     ning trap, Journal of Applied Physics 68, 4355 (1990),            trometry and the mass of 51Co, Physics Letters B 735,
+     https://doi.org/10.1063/1.346185.                                 327 (2014).
+[26] S. Becker, G. Bollen, F. Kern, H.-J. Kluge, R. Moore,        [37] X. Zhou, M. Wang, Y.-H. Zhang, H.-S. Xu, Y.-J. Yuan,
+     G. Savard, L. Schweikhard, and H. Stolzenberg, Mass               J.-C. Yang, Y. A. Litvinov, S. A. Litvinov, B. Mei,
+     measurements of very high accuracy by time-of-flight ion          X.-L. Yan, X. Xu, P. Shuai, Y.-M. Xing, R.-J. Chen,
+     cyclotron resonance of ions injected into a Penning trap,         X.-C. Chen, C.-Y. Fu, Q. Zeng, M.-Z. Sun, H.-F. Li,
+     International Journal of Mass Spectrometry and Ion Pro-           Q. Wang, T. Bao, M. Zhang, M. Si, H.-Y. Deng, M.-Z.
+     cesses 99, 53 (1990).                                             Liu, T. Liao, J.-Y. Shi, and Y.-N. Song, Charge resolu-
+[27] R. Ringle, G. Bollen, A. Prinke, J. Savory, P. Schury,            tion in the isochronous mass spectrometry and the mass
+     S. Schwarz, and T. Sun, A “Lorentz” steerer for ion in-           of 51Co, Nuclear Science and Techniques 32, 37 (2021).
+     jection into a Penning trap, International Journal of Mass   [38] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     Spectrometry 263, 38 (2007).                                      The AME 2020 atomic mass evaluation (II). Tables,
+[28] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-                graphs and references*, Chinese Physics C 45, 030003
+     charov, E. Minaya Ramirez, D. A. Nesterenko, Y. N.                (2021).
+     Novikov, and L. Schweikhard, Phase-imaging ion-              [39] H.-F. Li, X. Xu, M. Wang, Y.-H. Zhang, C.-Y. Fu, and
+     cyclotron-resonance measurements for short-lived nu-              W.-J. Huang, On the masses of A = 54 isospin septet and
+     clides, Phys. Rev. Lett. 110, 082501 (2013).                      the isobaric multiplet mass equation, Chinese Physics C
+[29] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,              46, 064001 (2022).
+     T. Eronen, M. Goncharov, M. Höcker, J. Ketter,              [40] B. Blank, A. Bey, G. Canchel, C. Dossat, A. Fleury,
+     E. M. Ramirez, D. A. Nesterenko, Y. N. Novikov,                   J. Giovinazzo, I. Matea, N. Adimi, F. De Oliveira, I. Ste-
+     and L. Schweikhard, A phase-imaging technique for                 fan, G. Georgiev, S. Grévy, J. C. Thomas, C. Borcea,
+     cyclotron-frequency measurements, Applied Physics B               D. Cortina, M. Caamano, M. Stanoiu, F. Aksouh, B. A.
+     114, 107 (2014).                                                  Brown, F. C. Barker, and W. A. Richter, First observa-
+[30] C. M. Ireland, G. Bollen, S. E. Campbell, X. Chen,                tion of 54 Zn and its decay by two-proton emission, Phys.
+     H. Erington, N. D. Gamage, K. Godbey, A. M. Houff,                Rev. Lett. 94, 232501 (2005).
+     C. Izzo, B. Knight, S. Lalit, E. Leistenschneider, E. M.     [41] P. Ascher, L. Audirac, N. Adimi, B. Blank, C. Borcea,
+     Lykiardopoulou, F. M. Maier, W. Nazarewicz, R. Orford,            B. A. Brown, I. Companis, F. Delalee, C. E. Demonchy,
+     W. S. Porter, C. Quick, A. Ravlić, M. Redshaw, P.-G.             F. de Oliveira Santos, J. Giovinazzo, S. Grévy, L. V.
+     Reinhard, R. Ringle, S. Schwarz, C. S. Sumithrarachchi,           Grigorenko, T. Kurtukian-Nieto, S. Leblanc, J.-L. Pe-
+     A. A. Valverde, and A. C. C. Villari, Mass of 101 Sn and          droza, L. Perrot, J. Pibernat, L. Serani, P. C. Srivastava,
+     Bayesian extrapolations to the proton drip line, Phys.            and J.-C. Thomas, Direct observation of two protons in
+     Rev. C 113, L021302 (2026).                                       the decay of 54 Zn, Phys. Rev. Lett. 107, 102502 (2011).
+                                                                                                                             12
+
+[42] A. Kubiela, D.-S. Ahn, H. Baba, A. Bezbakh, A. A.           [57] P. Klüpfel, P.-G. Reinhard, T. J. Bürvenich, and J. A.
+     Ciemny, W. Dominik, N. Fukuda, A. Giska, R. Grzywacz,            Maruhn, Variations on a theme by Skyrme: A systematic
+     V. Guadilla, Y. Ichikawa, Z. Janas, L. Janiak,                   study of adjustments of model parameters, Phys. Rev. C
+     G. Kamiński, K. Kawata, T. Kubo, M. Madurga,                    79, 034310 (2009).
+     C. Mazzocchi, H. Nishibata, M. Pomorski, Y. Shimizu,        [58] J. Bartel, P. Quentin, M. Brack, C. Guet, and H.-B.
+     N. Sokolowska, D. Suzuki, H. Suzuki, P. Szymkiewicz,             Håkansson, Towards a better parametrisation of Skyrme-
+     A. Świercz, M. Tajima, A. Takamine, H. Takeda,                  like effective forces: a critical study of the SkM force,
+     Y. Takeuchi, C. R. Thornsberry, H. Ueno, H. Yamazaki,            Nucl. Phys. A 386, 79 (1982).
+     R. Yokoyama, K. Yoshida, and M. Pfützner, Decay study      [59] J. Dobaczewski, H. Flocard, and J. Treiner, Hartree-
+     of the most neutron-deficient Zn isotopes with the War-          Fock-Bogolyubov description of nuclei near the neutron-
+     saw optical-readout TPC detector, Phys. Rev. C 113,              drip line, Nucl. Phys. A 422, 103 (1984).
+     024310 (2026).                                              [60] M. Kortelainen, J. McDonnell, W. Nazarewicz, E. Olsen,
+[43] R. T. Birge, The calculation of errors by the method of          P.-G. Reinhard, J. Sarich, N. Schunck, S. M. Wild,
+     least squares, Phys. Rev. 40, 207 (1932).                        D. Davesne, J. Erler, and A. Pastore, Nuclear energy
+[44] M. Matoš, A. Estradé, H. Schatz, D. Bazin, M. Fami-            density optimization: Shell structure, Phys. Rev. C 89,
+     ano, A. Gade, S. George, W. Lynch, Z. Meisel, M. Por-            054314 (2014).
+     tillo, A. Rogers, D. Shapira, A. Stolz, M. Wallace, and     [61] M. Kortelainen, J. McDonnell, W. Nazarewicz, P.-G.
+     J. Yurkon, Time-of-flight mass measurements of exotic            Reinhard, J. Sarich, N. Schunck, M. V. Stoitsov, and
+     nuclei, Nuclear Instruments and Methods in Physics Re-           S. M. Wild, Nuclear energy density optimization: Large
+     search Section A: Accelerators, Spectrometers, Detectors         deformations, Phys. Rev. C 85, 024304 (2012).
+     and Associated Equipment 696, 171 (2012).                   [62] M. Kortelainen, T. Lesinski, J. Moré, W. Nazarewicz,
+[45] Z. Meisel and S. George, Time-of-flight mass spectrome-          J. Sarich, N. Schunck, M. V. Stoitsov, and S. Wild,
+     try of very exotic systems, International Journal of Mass        Nuclear energy density optimization, Phys. Rev. C 82,
+     Spectrometry 349-350, 145 (2013), 100 years of Mass              024313 (2010).
+     Spectrometry.                                               [63] J. Le Bloas, M.-H. Koh, P. Quentin, L. Bonneau, and
+[46] G. Lalazissis, T. Nikšić, D. Vretenar, and P. Ring,            J. I. A. Ithnin, Exact Coulomb exchange calculations
+     New relativistic mean-field interaction with density-            in the Skyrme-Hartree-Fock-BCS framework and tests
+     dependent meson-nucleon couplings, Phys. Rev. C 71,              of the Slater approximation, Phys. Rev. C 84, 014310
+     024312 (2005).                                                   (2011).
+[47] X. Roca-Maza, X. Vinas, M. Centelles, P. Ring,              [64] J. C. Slater, A Simplification of the Hartree-Fock
+     and P. Schuck, Relativistic mean-field interaction with          Method, Phys. Rev. 81, 385 (1951).
+     density-dependent meson-nucleon vertices based on mi-       [65] D. Vautherin and D. M. Brink, Hartree-Fock Calculations
+     croscopical calculations, Phys. Rev. C 84, 054309 (2011).        with Skyrme’s Interaction. I. Spherical Nuclei, Phys. Rev.
+[48] T. Nikšić, D. Vretenar, and P. Ring, Relativistic nu-          C 5, 626 (1972).
+     clear energy density functionals: Adjusting parameters      [66] B. Alex Brown, New Skyrme interaction for normal and
+     to binding energies, Phys. Rev. C 78, 034318 (2008).             exotic nuclei, Phys. Rev. C 58, 220 (1998).
+[49] G. Lalazissis, S. Karatzikos, R. Fossion, D. P. Arteaga,    [67] B. Brown, W. Richter, and R. Lindsay, Displacement en-
+     A. Afanasjev, and P. Ring, The effective force NL3 revis-        ergies with the Skyrme Hartree–Fock method, Physics
+     ited, Phys. Lett. B 671, 36 (2009).                              Letters B 483, 49 (2000).
+[50] S. Goriely, S. Hilaire, M. Girod, and S. Péru, First       [68] A. Bulgac and V. R. Shaginyan, A systematic surface
+     Gogny-Hartree-Fock-Bogoliubov nuclear mass model,                contribution to the ground-state binding energies, Nu-
+     Phys. Rev. Lett. 102, 242501 (2009).                             clear Physics A 601, 103 (1996).
+[51] G. Grams, N. N. Shchechilin, A. Sánchez-Fernández,        [69] A. Bulgac and V. R. Shaginyan, Proton single-particle
+     W. Ryssens, N. Chamel, and S. Goriely, Skyrme–                   energy shifts due to Coulomb correlations, Physics Let-
+     Hartree–Fock–Bogoliubov mass models on a 3D mesh:                ters B 469, 1 (1999).
+     IV. Improved description of the isospin dependence of       [70] A. Bulgac and V. R. Shaginyan, Influence of Coulomb
+     pairing, The European Physical Journal A 61, 35 (2025).          correlations on the location of drip line, single particle
+[52] S. Goriely, N. Chamel, and J. M. Pearson, Further ex-            spectra and effective mass, The European Physical Jour-
+     plorations of Skyrme-Hartree-Fock-Bogoliubov mass for-           nal A - Hadrons and Nuclei 5, 247 (1999).
+     mulas. XIII. the 2012 atomic mass evaluation and the        [71] W. Kohn and L. J. Sham, Self-Consistent Equations In-
+     symmetry coefficient, Phys. Rev. C 88 (2013).                    cluding Exchange and Correlation Effects, Phys. Rev.
+[53] S. Goriely, N. Chamel, and J. M. Pearson, HFB-                   140, A1133 (1965).
+     24 mass formula (2020), http://www.astro.ulb.ac.be/         [72] A. V. Afanasjev and S. E. Agbemava, Covariant en-
+     bruslib/nucdata/hfb24-dat.                                       ergy density functionals: Nuclear matter constraints and
+[54] P. Möller, A. Sierk, T. Ichikawa, and H. Sagawa, Nuclear        global ground state properties, Phys. Rev. C 93, 054310
+     ground-state masses and deformations: FRDM(2012),                (2016).
+     At. Data Nucl. Data Tables 109-110, 1 (2016).               [73] P. Möller, A. J. Sierk, T. Ichikawa, and H. Sagawa,
+[55] M. Baldo, L. M. Robledo, P. Schuck, and X. Viñas, New           Nuclear ground-state masses and deformations: FRDM
+     Kohn-Sham density functional based on microscopic nu-            (2012), Atomic Data and Nuclear Data Tables 109, 1
+     clear and neutron matter equations of state, Phys. Rev.          (2016).
+     C 87, 064305 (2013).                                        [74] Y. Yu, Y. M. Xing, Y. H. Zhang, M. Wang, X. H. Zhou,
+[56] E. Chabanat, P. Bonche, P. Haensel, J. Meyer, and                J. G. Li, H. H. Li, Q. Yuan, Y. F. Niu, Y. N. Huang,
+     R. Schaeffer, New Skyrme effective forces for supernovae         J. Geng, J. Y. Guo, J. W. Chen, J. C. Pei, F. R. Xu,
+     and neutron rich nuclei, Physica Scr. 1995, 231 (1995).          Y. A. Litvinov, K. Blaum, G. de Angelis, I. Tanihata,
+                                                                                                                                  13
+
+     T. Yamaguchi, X. Zhou, H. S. Xu, Z. Y. Chen, R. J.                    K. Gulyuz, Z. Meisel, W.-J. Ong, R. Ringle, R. Sandler,
+     Chen, H. Y. Deng, C. Y. Fu, W. W. Ge, W. J. Huang,                    S. Schwarz, C. S. Sumithrarachchi, and A. A. Valverde,
+     H. Y. Jiao, Y. F. Luo, H. F. Li, T. Liao, J. Y. Shi, M. Si,           Mass measurement of 27 P to constrain type-I x-ray burst
+     M. Z. Sun, P. Shuai, X. L. Tu, Q. Wang, X. Xu, X. L.                  models and validate the isobaric multiplet mass equation
+     Yan, Y. J. Yuan, and M. Zhang, Nuclear structure of                   for the A = 27, T = 32 isospin quartet, Phys. Rev. C 108,
+     dripline nuclei elucidated through precision mass mea-                065802 (2023).
+     surements of 23 Si, 26 P, 27,28 S, and 31 Ar, Phys. Rev. Lett.   [82] E. McCleskey, A. Banu, M. McCleskey, T. Davinson,
+     133, 222501 (2024).                                                   D. T. Doherty, G. Lotay, B. T. Roeder, A. Saastamoinen,
+[75] D. Kostyleva, X.-D. Xu, I. Mukha, L. Acosta, M. Bajzek,               A. Spiridon, L. Trache, J. P. Wallace, P. J. Woods, and
+     E. Casarejos, A. A. Ciemny, D. Cortina-Gil, W. Dominik,               R. E. Tribble, Simultaneous measurement of β-delayed
+     J. A. Dueñas, J. M. Espino, A. Estradé, F. Farinon,                 proton and γ decay of 27 P, Phys. Rev. C 94, 065806
+     A. Fomichev, H. Geissel, J. Gomez-Camacho, A. Gor-                    (2016).
+     shkov, L. V. Grigorenko, Z. Janas, G. Kamiski, O. Kise-          [83] A. A. Kwiatkowski, B. R. Barquest, G. Bollen, C. M.
+     lev, R. Knobel, A. A. Korsheninnikov, S. Krupko,                      Campbell, D. L. Lincoln, D. J. Morrissey, G. K. Pang,
+     M. Kuich, N. Kurz, Y. A. Litvinov, G. Marquinez-                      A. M. Prinke, J. Savory, S. Schwarz, C. M. Folden,
+     Durán, I. Martel, C. Mazzocchi, E. Y. Nikolskii, C. Noci-            D. Melconian, S. K. L. Sjue, and M. Block, Precision test
+     foro, A. K. Ordúz, M. Pfützner, S. Pietri, M. Pomorski,             of the isobaric multiplet mass equation for the A = 32,
+     A. Prochazka, C. Rodrı́guez-Tajes, S. Rymzhanova,                     T = 2 quintet, Phys. Rev. C 80, 051302(R) (2009).
+     A. M. Sánchez-Benı́tez, C. Scheidenberger, H. Si-               [84] C. Yazidjian, G. Audi, D. Beck, K. Blaum, S. George,
+     mon, B. Sitar, R. Slepnev, M. Stanoiu, P. Strmen,                     C. Guénaut, F. Herfurth, A. Herlert, A. Kellerbauer, H.-
+     K. Sümmerer, I. Szarka, M. Takechi, Y. K. Tanaka,                    J. Kluge, D. Lunney, and L. Schweikhard, Evidence for
+     H. Weick, J. S. Winfield, P. J. Woods, and M. V. Zhukov,              a breakdown of the isobaric multiplet mass equation: A
+     Observation and spectroscopy of the proton-unbound nu-                study of the A = 35, T = 3/2 isospin quartet, Phys. Rev.
+     cleus 21 Al, Phys. Rev. C 110, L031301 (2024).                        C 76, 024308 (2007).
+[76] Y. M. Xing, Y. F. Luo, Y. H. Zhang, M. Wang, X. H.               [85] D. A. Nesterenko, A. Kankainen, L. Canete, M. Block,
+     Zhou, J. G. Li, K. H. Li, Q. Yuan, Y. F. Niu, J. Y.                   D. Cox, T. Eronen, C. Fahlander, U. Forsberg, J. Gerl,
+     Guo, J. C. Pei, F. R. Xu, G. de Angelis, Y. A. Litvinov,              P. Golubev, J. Hakala, A. Jokinen, V. S. Kolhinen,
+     K. Blaum, I. Tanihata, T. Yamaguchi, Y. Yu, X. Zhou,                  J. Koponen, N. Lalović, C. Lorenz, I. D. Moore, P. Pa-
+     H. S. Xu, Z. Y. Chen, R. J. Chen, H. Y. Deng, C. Y. Fu,               padakis, J. Reinikainen, S. Rinta-Antila, D. Rudolph,
+     W. W. Ge, W. J. Huang, H. Y. Jiao, H. F. Li, T. Liao,                 L. G. Sarmiento, A. Voss, and J. Äystö, High-precision
+     J. Y. Shi, M. Si, M. Z. Sun, P. Shuai, X. L. Tu, Q. Wang,             mass measurements for the isobaric multiplet mass equa-
+     X. Xu, X. L. Yan, Y. J. Yuan, and M. Zhang, Z = 14                    tion at a = 52, Journal of Physics G: Nuclear and Particle
+     Magicity Revealed by the Mass of the Proton Dripline                  Physics 44, 065103 (2017).
+     Nucleus 22 Si, Phys. Rev. Lett. 135, 012501 (2025).              [86] X. Xu, P. Zhang, P. Shuai, R. J. Chen, X. L. Yan, Y. H.
+[77] A. Magilligan and B. A. Brown, New isospin-breaking                   Zhang, M. Wang, Y. A. Litvinov, H. S. Xu, T. Bao, X. C.
+     “usd” hamiltonians for the sd shell, Phys. Rev. C 101,                Chen, H. Chen, C. Y. Fu, S. Kubono, Y. H. Lam, D. W.
+     064312 (2020).                                                        Liu, R. S. Mao, X. W. Ma, M. Z. Sun, X. L. Tu, Y. M.
+[78] B. Brown and R. Sherr, Charge-dependent two-body in-                  Xing, J. C. Yang, Y. J. Yuan, Q. Zeng, X. Zhou, X. H.
+     teractions deduced from displacement energies in the                  Zhou, W. L. Zhan, S. Litvinov, K. Blaum, G. Audi,
+     1f7/2 shell, Nuclear Physics A 322, 61 (1979).                        T. Uesaka, Y. Yamaguchi, T. Yamaguchi, A. Ozawa,
+[79] B. A. Brown, Diproton decay of nuclei on the proton drip              B. H. Sun, Y. Sun, A. C. Dai, and F. R. Xu, Identifi-
+     line, Phys. Rev. C 43, R1513(R) (1991).                               cation of the lowest t = 2, J π = 0+ isobaric analog state
+[80] C. Dossat, N. Adimi, F. Aksouh, F. Becker, A. Bey,                    in 52 Co and its impact on the understanding of β-decay
+     B. Blank, C. Borcea, R. Borcea, A. Boston, M. Caa-                    properties of 52 Ni, Phys. Rev. Lett. 117, 182503 (2016).
+     mano, G. Canchel, M. Chartier, D. Cortina, S. Cza-               [87] J. Su, W. Liu, N. Zhang, Y. Shen, Y. Lam, N. Smirnova,
+     jkowski, G. de France, F. de Oliveira Santos, A. Fleury,              M. MacCormick, J. Wang, L. Jing, Z. Li, Y. Wang,
+     G. Georgiev, J. Giovinazzo, S. Grévy, R. Grzywacz,                   B. Guo, S. Yan, Y. Li, S. Zeng, G. Lian, X. Du, L. Gan,
+     M. Hellström, M. Honma, Z. Janas, D. Karamanis,                      X. Bai, Z. Gao, Y. Zhang, X. Zhou, X. Tang, J. He,
+     J. Kurcewicz, M. Lewitowicz, M. López Jiménez, C. Maz-              Y. Yang, S. Jin, P. Ma, J. Ma, M. Huang, Z. Bai, Y. Zhou,
+     zocchi, I. Matea, V. Maslov, P. Mayet, C. Moore,                      W. Ma, J. Hu, S. Xu, S. Ma, S. Chen, L. Zhang, B. Ding,
+     M. Pfützner, M. Pravikoff, M. Stanoiu, I. Stefan, and                Z. Li, and G. Audi, Revalidation of the isobaric multiplet
+     J. Thomas, The decay of proton-rich nuclei in the mass                mass equation at A=53, T=3/2, Physics Letters B 756,
+     A=36–56 region, Nuclear Physics A 792, 18 (2007).                     323 (2016).
+[81] I. T. Yandow, A. Abdullah-Smoot, G. Bollen,
+     A. Hamaker, C. R. Nicoloff, D. Puentes, M. Redshaw,
+

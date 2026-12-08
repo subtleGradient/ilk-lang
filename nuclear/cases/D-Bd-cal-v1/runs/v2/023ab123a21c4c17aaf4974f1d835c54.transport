@@ -1,0 +1,8 @@
+{"start_ns": 1796595805861897158, "cmd": ["tools/ilk-remote", "--no-merge", "--lane", "dbd-023ab123a21c4c17aaf4974f1d835c54", "--fetch", "nuclear/cases/D-Bd-cal-v1/runs/v2/023ab123a21c4c17aaf4974f1d835c54", "tosh", "--", "nuclear/cases/D-Bd-cal-v1/replay.sh", "T", "023ab123a21c4c17aaf4974f1d835c54", "nuclear/cases/D-Bd-cal-v1/runs/v2/023ab123a21c4c17aaf4974f1d835c54"], "lane": "dbd-023ab123a21c4c17aaf4974f1d835c54", "host": "tosh"}
+{"reserved_ns": 1796595806076002414}
+1796595812561818176 == tosh: load average: 0.01, 0.02, 0.60, 8 cpus
+1796595812576695064 == gpu: NVIDIA GeForce GTX 1080, 0 %, 409 MiB, 8192 MiB
+1796595812580343830 == dbd-023ab123a21c4c17aaf4974f1d835c54$ nuclear/cases/D-Bd-cal-v1/replay.sh T 023ab123a21c4c17aaf4974f1d835c54 nuclear/cases/D-Bd-cal-v1/runs/v2/023ab123a21c4c17aaf4974f1d835c54
+1796595815591412673 == ledger unchanged on tosh
+1796595815891222581 == fetched nuclear/cases/D-Bd-cal-v1/runs/v2/023ab123a21c4c17aaf4974f1d835c54
+{"transport_rc": 0, "finished_ns": 1796595815893139273}

@@ -1,8 +1,8 @@
 ---
 id: task-nuclear-solution-standard
 level: low
-status: pending
-blocked_by: ["task-nuclear-define-solved"]
+status: done
+blocked_by: ["task-nuclear-working-rule"]
 ---
 
 # Standardize solution documents
@@ -19,3 +19,7 @@ receipt under the same case ID; report missing or incomparable results.
 
 Done when a filled example and a blank template show how to reproduce a result
 and compare different theories or algorithms under the same question.
+
+## Evidence
+
+Published blank contract/receipt and two filled attempts at `nuclear/solutions/v1/` (972f312). Followed the paired Astra synthesis (`4e8ec39`, FINAL; no DISSENT): authenticate reference identity before comparing methods; keep costs separate from accuracy. On gold, from `examples/toy-centroid`, `sha256sum -c SHA256SUMS` matched all nine artifacts and `python3 -B verify.py` replayed both outputs byte-for-byte. Both same-byte substitution tests denied the affected accuracy claims; swapping a timed output invalidated only wall evidence. Resource numbers in the example are synthetic, not benchmarks. The standard remains UNRATIFIED.

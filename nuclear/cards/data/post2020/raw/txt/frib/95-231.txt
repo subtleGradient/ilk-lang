@@ -1,0 +1,34 @@
+                                        231 Am
+
+
+
+    The discovery of 231 Am was reported by Wang et al. in the 2026 article “Decay
+properties of new isotopes 235 Bk and 231 Am” (2026Wa21). 182.4 MeV and 187.5
+MeV 40 Ar beams were accelerated by the China Accelerator Facility for superheavy
+Elements (CAFE2) at the Institute of Modern Physics in Lanzhou, China and im-
+pinged on a 60µg/cm2 197 Au target. 235 Bk was produced in the evaporation reaction
+197 Au(40 Ar,2n) and 231 Am was measured following its α-decay. Recoil products were
+
+separated and identified with the gas-filled recoil separator SHANS2. “Three correlated
+α-decay chains were attributed to 235 Bk. The α-particle energies were determined to
+be 7632(17) keV for 235 Bk and 7109(18) keV for 231 Am. The half-life of 231 Am was
+measured as 75+137
+                30   s.”
+    Prior to the publication, Khuyagbaatar et al. submitted their independent observa-
+tion of 231 Am
+    (2026Kh06) acknowledging the results by Wang et al.
+
+2026Kh06      J. Khuyagbaatar, P. Mosat, J. Ballof, R. A. Cantemir et al., Phys. Rev. C
+              114, L011302 (2026).
+2026Wa21      J. G. Wang, Z. C. Li, Z. Y. Zhang, Z. G. Gan et al., Phys. Lett. B 875,
+              140365 (2026).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                          1
+

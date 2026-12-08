@@ -1,0 +1,597 @@
+                                           Precise Q value measurements of 112,113 Ag and 115 Cd with the Canadian Penning trap
+                                                          for evaluation of potential ultra-low Q value β-decays
+                                                         N. D. Gamage,1, 2 R. Sandler,1 F. Buchinger,3 J. A. Clark,4, 5 D. Ray,5, 4 R. Orford,3, 4, ∗
+                                                           W. S. Porter,6 M. Redshaw,1, 2 G. Savard,4, 7 K.S. Sharma,5 and A. A. Valverde6, 4
+                                                                1
+                                                              Department of Physics, Central Michigan University, Mount Pleasant, MI 48859, USA
+                                                              National Superconducting Cyclotron Laboratory, East Lansing, Michigan, 48824, USA†
+                                                                2
+                                                                3
+                                                                  Department of Physics, McGill University, Montréal, Québec H3A 2T8, Canada
+                                                                    4
+                                                                      Physics Division, Argonne National Laboratory, Argonne, IL 60439, USA
+                                                     5
+                                                       Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba R3T 2N2, Canada
+                                                               6
+                                                                 Department of Physics, University of Notre Dame, Notre Dame, IN 46556, USA
+                                                                     7
+                                                                       Department of Physics, University of Chicago, Chicago, IL 60637, USA
+                                                                                            (Dated: February 28, 2022)
+                                                        Background: An ultra-low Q value β-decay can occur from a parent nuclide to an excited nuclear state in the
+
+
+
+
+arXiv:2202.12874v1 [nucl-ex] 25 Feb 2022
+                                                        daughter such that QU L . 1 keV. These decay processes are of interest for nuclear β-decay theory and as potential
+                                                        candidates in neutrino mass determination experiments. To date, only one ultra-low Q value β-decay has been
+                                                        observed—that of 115 In with Qβ = 147(10) eV. A number of other potential candidates exist, but improved mass
+                                                        measurements are necessary to determine if these decay channels are energetically allowed and, in fact, ultra-low.
+                                                        Purpose: To perform precise β-decay Q value measurements of 112,113 Ag and 115 Cd and to use them in combi-
+                                                        nation with nuclear energy level data for the daughter isotopes 112,113 Cd and 115 In to determine if the potential
+                                                        ultra-low Q value β-decay branches of 112,113 Ag and 115 Cd are energetically allowed and . 1 keV.
+                                                        Method: The Canadian Penning Trap at Argonne National Laboratory was used to measure the cyclotron
+                                                        frequency ratios of singly-charged 112,113 Ag and 115 Cd ions with respect to their daughters 112,113 Cd and 115 In.
+                                                        From these measurements, the ground-state to ground-state β-decay Q values were obtained.
+                                                        Results: The 112 Ag → 112 Cd, 113 Ag → 113 Cd, and 115 Cd → 115 In β-decay Q values were measured to be
+                                                        Qβ (112 Ag) = 3990.16(22) keV, Qβ (113 Ag) = 2085.7(4.6) keV, and Qβ (115 Cd) = 1451.36(34) keV. These results
+                                                        were compared to energies of excited states in 112 Cd at 3997.75(14) keV, 113 Cd at 2015.6(2.5) and 2080(10) keV,
+                                                        and 115 In at 1448.787(9) keV, resulting in precise QUL values for the potential decay channels of –7.59(26) keV,
+                                                        6(11) keV, and 2.57(34) keV, respectively.
+                                                        Conclusion: The potential ultra-low Q value decays of 112 Ag and 115 Cd have been ruled out. 113 Ag is still
+                                                        a possible candidate until a more precise measurement of the 2080(10) keV, 1/2+ state of 113 Cd is available.
+                                                        In the course of this work we have found the ground state mass of 113 Ag reported in the 2020 Atomic Mass
+                                                        Evaluation [Wang, et al., Chin. Phys. C 45, 030003 (2021)] to be lower than our measurement by 69(17) keV (a
+                                                        4σ discrepancy).
+
+
+                                                            I.      INTRODUCTION                             provide a testing ground for nuclear theory under atypi-
+                                                                                                             cal conditions [9].
+                                              Nuclear β-decays offer insight into the underlying weak          Ground-state to ground-state (gs–gs) β-decays have Q
+                                           interaction processes that govern them, and the in-               values covering a wide energy range from ≈2.5 keV up to
+                                           medium effects that modify them due to their occurrence           ∼10 MeV. However, under special circumstances, such as
+                                           inside the atomic nucleus [1, 2]. The majority of unsta-          a decay from the ground state of the parent nuclide to a
+                                           ble nuclides known to exist decay via allowed β-decay             nearby excited state in the daughter, the Q value can be
+                                           and have relatively large Q values. This results in them          much lower. Such a decay, with QUL . 1 keV, is known
+                                           having typically short lifetimes, and making them fairly          as an ultra-low (UL) Q value β-decay [10].
+                                           straight-forward to observe. However, there are a num-
+                                           ber of isotopes with low β-decay Q values and/or high                To date, the only known UL Q value β-decay is that
+                                           forbiddenness, which results in them having much longer           of the 115 In(9/2+ ) ground state to the 115 Sn(3/2+ ) first
+                                           half-lives. These isotopes are important tools for appli-         excited state. This decay was discovered by Cattadori,
+                                           cations such as direct neutrino mass determination ex-            et al. at the Laboratori Nazionali del Gran Sasso in
+                                           periments e.g. [3–6], and radioactive dating e.g. [7]. It is      2005 [11], and was later confirmed at the HADES un-
+                                           also important to categorize and understand these rare            derground laboratory in 2009 [12, 13]. In these experi-
+                                           decays since they can contribute to backgrounds in other          ments, the 115 In(9/2+ ) → 115 Sn(3/2+ ) β-decay was in-
+                                           rare event experiments, such as neutrinoless double β-            ferred via the detection of the 497.5 keV γ-ray emitted
+                                           decay (0νββ) and dark matter searches [8]. They also              from the t1/2 = 11 ps, 3/2+ state. Precise Penning trap
+                                                                                                             measurements of the 115 In – 115 Sn mass difference by
+                                                                                                             groups at Florida State University [14] and the Univer-
+                                           ∗ Current address: Nuclear Physics Division, Lawrence Berkeley    sity of Jyväskylä [15], combined with the precisely known
+                                             National Laboratory, Berkeley, CA 94720, USA                    energy of the 115 Sn(3/2+ ) state, showed that this de-
+                                           † Corresponding author: redsh1m@cmich.edu
+                                                                                                             cay is energetically allowed with a QUL value of 147(10)
+                                                                                                                                      2
+
+eV 1 . Theoretical descriptions of this UL Q value decay                  112 Ag (2 - )
+showed significant discrepancies between the calculated                                                      3997.75(14)          +
+                                                                                                                            1,2
+and measured partial half-life [10, 18]. The identifica-
+tion of additional UL Q value decays, and measurements                                            3%
+of their partial half-lives are required to aid further theo-                                                  2724          +
+retical developments. Furthermore, UL Q value β-decays                                                                      2
+                                                                                                       3%      2231.1        +
+have the potential to be new candidates for direct neu-                                          6%                         2
+                                                                       Q β = 3991.1(2.4) keV                                  -
+trino mass determination experiments, since the fraction                                                       2005.2       3
+of decays in the energy interval ∆E close to the endpoint,                                            20%
+which is relevant for the determination of the neutrino
+mass, goes as (∆E/Q)3 [19].                                                                     54%             617.5
+                                                                                                                            2
+                                                                                                                             +
+   Potential UL Q value decay branches were identified in
+115
+    Cd [20] and 135 Cs [21] with QUL values of -2.8(4.0) keV
+and 0.5(1.1) keV respectively, limited by the uncertain-                                                    112 Cd (0+)
+ties in the masses of the parent and/or daughter isotopes.
+Since Ref. [20] was published, new atomic mass data in                    113 Ag (1/2 - )                     2080(10)            +
+                                                                                                                            1/2
+the 2016 Atomic Mass Evaluation (AME2016) [16] gave                                                                             +
+                                                                                                             2015.6(2.5)    1/2
+an UL Q value for 115 Cd of 3.1(0.7) keV2 . Although this
+would indicate that this transition is not UL, we note                                            2%
+that in AME2016 and AME2020 the 115 Cd mass is de-
+termined entirely through a (d, p) reaction measurement                                                        1194.6       3/2
+                                                                                                                                  -
+
+linking it to 114 Cd. Since atomic masses obtained via nu-             Q β = 2016.5(16.6) keV         1%
+clear reaction data are not always reliable, and because
+the mass of 114 Cd was determined from an older mass                                                           680.5              +
+                                                                                                                            3/2
+spectrometry technique, a direct Penning trap measure-                                                     2% 316.2               +
+                                                                                                                            5/2
+ment of the 115 Cd Q value is called for. Recently, the                                                                         +
+                                                                                                       9%      298.6        3/2
+ground-state Q value of 135 Cs was measured with the                                            54%
+JYFLTRAP Penning trap and the Q value of the po-                                                            113 Cd (1/2+)
+tential UL decay branch was determined to be QUL =
+0.44(31) keV [23], showing that it is indeed energetically               115 Cd (1/2 + )
+allowed with QUL < 1 keV.                                                                                   1448.787(9)           +
+                                                                                                                            9/2
+   Additional potential UL Q value decay candidates have
+been identified in the literature [24–27]. Again, more pre-
+cise mass data for the parent and/or daughter isotopes
+are required to determine whether these decays are ener-                                               33%
+                                                                                                              864.1               +
+                                                                                                                            1/2
+getically allowed and if their Q values are ultra-low. In                                                                   3/2
+                                                                                                                                +
+                                                                                                       3%     828.6
+collaboration with the LEBIT group at the National Su-                 Q β = 1451.9(7) keV
+                                                                                                       1%     597.1               -
+perconducting Cyclotron Laboratory, we recently investi-                                                                    3/2
+gated and ruled out two candidates identified in Ref. [27]:                                            61% 336.2                  -
+89
+   Sr and 139 Ba [28]. The JYFLTRAP group recently                                                                          1/2
+ruled out potential UL Q value decays in 72 As [29], and
+showed that 159 Dy does have an electron capture decay
+branch to an excited state in the daughter with a QUL                                                       115 In (9/2+)
+value of around 1 keV [30]. They are also investigating
+other candidates [31].
+   In this paper we present the first direct measurement          Figure 1. (color online) Decay schemes for 112,113 Ag and
+                                                                  115
+                                                                      Cd showing the main β-decay branches (solid black ar-
+of the 115 Cd gs–gs Q value (Qgs ) and determination of
+                                                                  rows) and the potential ultra-low Q value decay branches
+the Q value of the potential UL decay branch identified           (dashed blue arrows) investigated in this work. The ground-
+in Ref. [20]. We also investigate two potential UL Q              state to ground-state Q values are obtained using data from
+value candidates identified in Ref. [27]: 112,113 Ag. Decay       the AME2020 [22]. All values are given in units of keV.
+schemes for all three candidates are shown in Fig. 1. For
+112
+    Ag and 115 Cd, potential UL Q value decays are to the
+                                                                  1 or 2+ level at 3997.8 keV in 112 Cd, and to the 9/2+
+                                                                  level at 1448.8 keV in 115 In, respectively. In the case
+1 Here                                                            of 113 Ag, two potential UL Q value branches to 1/2+
+         we use Qβ = 497.489(10) keV from Ref. [16] and
+  E[115 Sn(3/2+ )] = 497.342(3) keV from the recent measurement   states in 113 Cd at 2015.6 keV and 2080 keV are shown.
+  of Ref. [17].                                                   A decay to the lower energy state was identified as a
+2 This Q value remains the same in the most recent 2020 update
+                                                                  potential UL Q value transition based on the gs–gs Q
+  to the Atomic Mass Evaluation (AME2020) [22].                   value obtained using mass data from AME2016 [16], but
+                                                                                                                       3
+
+was ruled out by our measurement presented here. Based       two separate phase measurements known as the reference
+on our new result, a decay to the higher energy state was    spot measurement and the final spot measurement (an
+later identified as a potential UL Q value transition.       additional measurement at the start of the experiment
+                                                             is also required to determine the spot on the MCP that
+                                                             corresponds to the center of the trap). For both the refer-
+      II.   EXPERIMENTAL DESCRIPTION                         ence and final spot measurements, the reduced-cyclotron
+                                                             motion of the ion is first excited to a well-defined radius
+   The 112,113 Ag, and 115 Cd gs–gs Q values were obtained   via a pulsed rf dipole drive at a frequency close to f+ .
+via measurements of the cyclotron frequency ratio of         For the reference spot, a quadrupole rf drive pulse at fre-
+singly-charged ions of the parent and daughter isotopes      quency frf ≈ f+ + f− = fc is immediately applied, which
+using the Canadian Penning Trap (CPT) at Argonne Na-         converts the ion’s reduced-cyclotron motion into mag-
+tional Laboratory (ANL) [32, 33].                            netron motion. The ion is then allowed to accumulate
+   CPT is currently coupled to the Californium Rare          phase in its magnetron motion for a specific time period
+Isotope Breeder Upgrade (CARIBU) facility that pro-          before being ejected from the trap. For the final spot,
+duces neutron-rich rare isotopes via spontaneous fis-        the quadrupole rf drive pulse is applied after a phase
+sion of 252 Cf [34]. Fission products are thermalized in     accumulation period of length tacc , so that the ion accu-
+a gas catcher [35] and extracted as singly- or doubly-       mulates mass-dependent reduced-cyclotron phase before
+charged ions. The ions are then accelerated and go           its reduced-cyclotron motion is converted into magnetron
+through a high-resolution mass separator to select ions      motion. The ion then remains in its magnetron orbit for
+of a particular A/q. The selected ions then enter into       an additional period of time until it is ejected such that
+a radio-frequency quadrupole (RFQ) cooler and buncher        the total time spent in the trap during the reference and
+to prepare low emittance bunches for injection into the      final spot measurements is the same. The cyclotron fre-
+CARIBU multi-reflection time-of-fight mass separator         quency, fc , is determined from the total phase difference
+(MR-TOF-MS) [36] where the next stage of mass se-            ∆φ between the reference and measurement spots during
+lection occurs as ions reflect between electrostatic mir-    the time interval tacc [40]
+rors and separate in time-of-flight with respect to their
+mass, providing typical mass resolving powers of up to
+100,000. A Bradbury-Nielsen Gate (BNG) [37] is then
+used to select a particular isotope. However, depending                            ∆φ      φmeas + 2πN
+                                                                           fc =          =             ,             (2)
+on the mass difference between isobars, more than one                             2πtacc      2πtacc
+species can pass through the BNG. Finally, ion bunches
+are accumulated and further cooled in a linear Paul trap
+before being injected into the Penning trap.
+   The CPT has a hyperbolic geometry with compensa-          where φmeas is the measured angle between the reference
+tion ring and tube electrodes and is immersed in a uni-      and final spot and N is the number of complete revolu-
+form 5.9 T magnetic field produced by a superconduct-        tions for an ion with cyclotron frequency fc during time
+ing solenoidal magnet. Ions confined in the Penning trap     tacc .
+undergo three normal modes of motion: axial, reduced-
+cyclotron, and magnetron, with characteristic frequencies       In order to obtain φmeas , the central coordinates and
+fz , f+ and f− , respectively [38]. By combining mea-        associated uncertainties of the reference spot and final
+surements of the observable normal mode frequencies,         spot need to be determined. This was done using an un-
+one can obtain the free-space cyclotron frequency for an     supervised learning cluster-finding model, the Gaussian
+ion with charge-to-mass ratio q/m in a magnetic field of     mixture model, which has been developed based on an
+strength B:                                                  expectation–maximization algorithm, see e.g. Ref. [41].
+                                                             For the final phase measurement, there can be several
+                              qB                             spots along with the spot corresponding to the ion of in-
+                       fc =       .                   (1)
+                             2πm                             terest depending on contaminants present in the beam.
+At the CPT, fc is measured using the so-called Phase-        In such cases, tacc was carefully chosen so that the spot of
+Imaging Ion Cyclotron Resonance (PI-ICR) technique           interest is well separated from the other spots. Such an
+that was originally developed and implemented by the         example can be seen in Figure 2, which displays the out-
+SHIP-TRAP group [39, 40]. This technique enables a           put of the cluster-finding model and shows the presence
+measurement of the total phase accumulated by an ion         of A = 113 isobars 113 Ag, 113m Ag, 113 Cd, and 113 Pd.
+in its reduced-cyclotron or magnetron motion during a        Typically ∼100 – 500 ions were accumulated in a spot
+precisely defined time interval, that in turn can be used    to enable a determination of fc to a precision of ∼3 –
+to determine the ion’s frequency in the trap. The phase      5 mHz. Such a measurement took ∼2 – 30 mins, de-
+determination is performed by ejecting ions from the trap    pending on the rate at which the isotope of interest was
+onto a position sensitive micro channel plate (MCP) de-      delivered to the Penning trap. If necessary, this rate was
+tector, preserving the ion’s phase information.              limited to allow only a few ions per shot into the trap to
+  In this work, the direct method for determining fc de-     avoid potential systematic frequency shifts due to ion-ion
+scribed in Ref. [40] was used [33]. This method involves     interactions.
+                                                                                                                                               4
+
+
+                                     113
+           8                               Cd + 113 Pd                               0.36
+
+
+
+
+                                                                 f c - 760897 (Hz)
+                                                                                     0.34
+
+           6
+                                                                                     0.32
+
+
+                                                                                     0.30
+
+
+ Y [mm]
+           4
+                     113m
+                            Ag                                                       0.28
+
+           2
+
+
+           0
+                                                                                           3.8
+                                    113
+                                          Ag
+
+
+                                                                           Radius (m m )
+          −2                                                                               3.7
+                −6          −4   −2     0          2      4
+                                 X [mm]                                                    3.6
+
+
+Figure 2. (Color online) An example of a PI-ICR data set                                   3.5
+showing the separation of 113 Ag (green spot) and the 113m Ag
+isomer (blue spot), as well as 113 Cd and 113 Pd (orange spot)                                   348.7 348.8 348.9 349.0 349.1 349.2 349.3 349.4
+isobaric contaminants, as identified with the cluster-finding                                                Accum ulat ion t im e (m s)
+algorithm. The red dot in each spot shows the center of each
+cluster. Grey dots represent counts on the MCP that are          Figure 3. (Color online) Sinusoidal variation of fc and radius
+identified as noise. In this data set, a 550 ms tacc was used.   of the projected orbit of the 115 Cd ion spot observed on the
+                                                                 MCP as a function of accumulation time, tacc , from the 2017
+                                                                 data set.
+                III.    DATA AND ANALYSIS
+
+               A.    Experimental Runs and Data                  fore they are ejected from the trap, with a phase that de-
+                                                                 pends on the phase accumulated during the tacc period.
+                                                                 Hence, the position of the final spot on the MCP is modi-
+   The experimental data were acquired during three sep-         fied slightly resulting in a final radial position and phase,
+arate runs in 2016, 2017 and 2018. During the ini-               φmeas , that depend on tacc . Following this discovery, a
+tial 2016 run, data were taken for the ratios of interest        second experimental run was performed in 2017 with the
+112
+    Ag+ /112 Cd+ , 113 Ag+ /113 Cd+ , and 115 Cd+ /115 In+ ,     A = 115 ion pairs 115 Cd+ /115 In+ and 115 In+ /115 Sn+ ,
+and for test ratios 112 Sn+ /112 Cd+ and 115 In+ /115 Sn+        and a third experimental run was undertaken in 2018 to
+that involve isotopes whose masses have already been             take additional A = 115 data and data for the A = 112
+precisely measured with Penning traps [14, 15, 42]. In           ion pairs 112 Ag+ /112 Cd+ and 112 Sn+ /112 Cd+ .
+this data we observed shifts in the Q values calculated             During the 2017 and 2018 runs, tacc was systematically
+from the test ratio measurements of up to 10 keV com-            varied to map out and account for the sinusoidal variation
+pared to literature values. We also observed variations          of fc versus tacc . A sinusoidal fit to the data of the form
+in the Q values for different tacc times that were found
+to result from variations in fc for different tacc times.                                         fc (t) = fc0 + A0 (t)sin(2πf− t + ψ)        (3)
+   After the 2016 run, it was discovered that these shifts
+were due to a systematic sinusoidal variation of fc as           was then performed. In this fit, A0 (t) is the amplitude
+a function of tacc with a frequency corresponding to the         of the sine fit function, ψ is a phase offset, and fc0 is the
+magnetron frequency of ions in the trap. A corresponding         baseline cyclotron frequency when no systematic shift oc-
+systematic variation was observed in the final radial po-        curs. Hence, fc0 and its associated uncertainty are ex-
+sition of the ions on the MCP with a 90◦ phase shift com-        tracted. In this fit, f− was constrained to the measured
+pared to the fc data, see Figure 3 and Ref. [33]. These          magnetron frequency. We note that, although the mag-
+observations indicate that ions injected into the trap had       nitude of the shift in φmeas does not depend on tacc , A0
+some initial magnetron motion with a reproducible am-            does because fc from Eqn. (2) goes as 1/tacc .
+plitude and phase when they were initially confined in              The procedure to measure fc0 in this way was then
+the trap, before their reduced-cyclotron motion was first        repeated with the other isotope for the parent-daughter
+driven by the pulsed rf dipole drive. This motion is then        pair so that the Q value could be obtained, as discussed
+transferred to the final magnetron motion of the ions be-        in section IV. Depending on the isotope pair, between
+                                                                                                                           5
+
+                                                                  and corresponding ratios that did suffer from systematic
+Table I. Average cyclotron frequency ratios obtained from the
+                                                                  shifts. In the case of 115 Cd+ /115 In+ , we were able to
+measurements performed in this work. Measurements were
+performed in three separate experimental runs in 2016, ’17        use the parameters from the fit of Eqn. (3) to the 2017
+and ’18. ∆Rfin and ∆Rref are corrections (and associated          A = 115 data to correct the 2016 data. The correction,
+uncertainties in parentheses) ×109 applied to the ratio to ac-    ∆Rfin , and the corrected ratio are shown in Table I. Af-
+count for systematic shifts to the final and reference spots,     ter this correction, there is good agreement between the
+respectively (see text for details). σst is the statistical un-   corrected 2016 115 Cd+ /115 In+ data and the data taken
+certainty ×109 , and R̄ is the resulting corrected ratio, with    in 2017 and 2018. As such, we averaged 115 Cd+ /115 In+
+combined statistical and systematic uncertainties in paren-       data from all three runs to obtain the average ratio listed
+theses.                                                           in Table I to be used to determine the 115 Cd gs-gs β-decay
+      Ion Pair    Yr. ∆Rfin ∆Rref σst           R̄                Q value.
+ 112    + 112   +
+     Ag / Cd ‘16 0(48) 48(5) 8 0.999 961 658(49)                     Correcting the 2016 A = 115 data was possible because
+ 112
+     Ag+ /112 Cd+ ‘18 0(0) -1.6(2) 2.1 0.999 961 721 5(21)        the 2017 data was taken within two months of the 2016
+ 112
+     Sn+ /112 Cd+ ‘16 0(48) 18(2) 9 0.999 981 445(49)             data and no significant changes to the CPT apparatus
+ 112                                                              were made. Before the 2018 run, some 18 months after
+     Sn+ /112 Cd+ ‘18 0(0) 2.1(2) 2.4 0.999 981 582 2(24)
+ 113
+                                                                  the 2017 run, a magnet quench had occurred, requiring
+     Ag+ /113 Cd+ ‘16 0(42) 2.3(2) 12 0.999 980 169(44)           the magnet to be re-energized, and a new voltage source
+113
+    Ag+ /113m Ag+ ‘16 0(41) 7.5(8) 15 0.999 999 616(44)           for the Penning trap electrodes had been installed. As
+ 115
+     Cd+ /115 In+ ‘16 -4(9) 15(2) 1.4 0.999 986 451 4(93)         such, the parameters from the fit of Eqn. (3) to the
+ 115
+     Cd+ /115 In+ ‘17 0(0) -19(2) 6.0 0.999 986 435 5(63)         2018 data did not reproduce those from the 2017 data.
+ 115
+     Cd+ /115 In+ ‘18 0(0) -1.4(2) 3.9 0.999 986 440 1(39)        Hence, we were not able to use the 2018 A = 112 data to
+                 Average               0.999 986 440 3(31)        correct the 2016 112 Ag+ /112 Cd+ data. We also did not
+  115 + 115
+     In / Sn+ ‘16 26(13) 5(1) 2.2 0.999 995 361(13)
+                                                                  take additional data at A = 113 in 2018 because the 2016
+  115 + 115                                                       data was sufficient to rule out the potential UL Q value
+     In / Sn+ ‘17 0(0) 14(2) 3.9 0.999 995 351 8(44)
+  115 + 115
+                                                                  decay branch. As such, we do not apply a correction,
+     In / Sn+ ‘18 0(0) 4.9(5) 7.0 0.999 995 332 7(70)             ∆Rfin , to the 2016 112,113 Ag data. Instead, we include
+                                                                  an uncertainty due to this effect that we estimate from
+                                                                  Eqn. (2) and (3) based on the tacc that was used and the
+one and three fc0 measurements were performed for each            variation in the observed orbital radius of the ion spot
+isotope, alternating between the two.                             on the MCP, as seen, for example, in Figure (3). We also
+   After obtaining fc0 for ions of the parent and daughter        applied the ∆Rfin correction to the 2016 115 In+ /115 Sn+
+isotopes, the cyclotron frequency ratio, corresponding to         test ratio data, and included the systematic uncertainty
+the inverse mass ratio of the ions, was obtained:                 due to this effect in the 112 Sn+ /112 Cd+ test ratio, as
+                             p                                    reported in Table II.
+                            fc0   md
+                      R=     d
+                                =    .                     (4)       After the 2018 run, a smaller, additional systematic
+                            fc0   mp
+                                                                  shift to fc data taken using the PI-ICR technique at the
+In the case that more than one fc0 measurement was per-           CPT was discovered [33]. This shift affected the phase
+formed for parent and/or daughter isotope, neighboring            of the reference spot and is due to contaminant ions of
+fc0 measurements for one ion were linearly interpolated           the same nominal A/q in the trap. During the pulsed
+to the time of the fc0 measurement of the other ion to ac-        rf dipole drive at f+ that is used to initially drive the
+count for temporal magnetic field drifts. A weighted av-          ions to their reduced cyclotron orbit, and also during the
+erage of all resulting cyclotron frequency ratio measure-         pulsed rf quadrupole drive at fc that is used to convert
+ments for a given ion pair was then obtained. The average         cyclotron motion into magnetron motion, ions accumu-
+cyclotron frequency ratios, after applying the systematic         late a phase difference that depends on m/q. Because the
+corrections discussed below, are given in Table I.                f+ and fc drive pulses are of short duration (≈500 µs),
+                                                                  the resulting phase difference is typically small (∼5◦ ),
+                                                                  and a separation of different species in the reference spot
+       B.    Systematic Corrections and Checks                    is not observed. However, depending on the proportion
+                                                                  of contaminant ions to the ion of interest entering the
+   During the experimental runs in 2017 and 2018, the             trap, the weighted average phase of the reference spot
+data were obtained by measuring fc as a function of tacc          can be systematically offset from the phase of just the
+and extracting the baseline value, fc0 , from a fit using         ions of interest [33]. This effect can be corrected for by
+Eqn. (3). This procedure enabled us to account for the            determining the percentage of contaminant ions vs ions
+phase dependent shift to fc as a function of tacc so that         of interest and calculating the corresponding weighted
+it did not affect the cyclotron frequency ratio, R. Hence         phase shift. This correction was accounted for in the
+there is no ∆Rfin correction to the 2017 or 2018 data in          data, and has been included in Table I as the correction
+Table I.                                                          ∆Rref .
+   For the 2016 data, measurements were performed for                Our cyclotron frequency ratio measurements of
+                                                                  112
+each ratio at specific tacc times, resulting in frequencies           Sn+ /112 Cd+ and 115 In+ /115 Sn+ were performed to
+                                                                                                                             6
+
+
+Table II. Comparison of test ratio measurements, R̄, given in
+Table I to inverse mass ratios, Rlit , obtained from literature
+values for mass [22] and isomeric energies [43]. ∆R is the dif-
+ference (R̄ – Rlit ) ×109 with total uncertainty in parentheses.
+
+       Ion Pair       Year         Rlit        ∆R (×10−9 )
+ 112                  2016                      -137(49)
+       Sn+ /112 Cd+        0.999 981 582 5(37)
+                      2018                      -0.3(4.4)
+113
+      Ag+ /113m Ag+   2016 0.999 999 586 4(10)   30(44)
+                      2016                        9(13)
+ 115
+       In+ /115 Sn+   2017 0.999 995 351 9(2)   -0.2(4.4)
+                      2018                       -19(7)
+
+                                                                   Figure 4. (Color online) Ground-state to ground-state Q val-
+                                                                   ues measured in this work. The red bands show the AME2020
+serve as an independent check of our measurements by               uncertainty and the red dots are our measured values.
+comparing them to the inverse mass ratios calculated
+with data listed in the AME2020 [22]. We also ob-
+served the 113m Ag isomer, so were able to obtain the
+                                                                   B.    Evaluation of QUL values for 112,113 Ag and 115 Cd
+ratio 113m Ag+ /113 Ag+ , which can be compared to the
+mass ratio of the 113 Ag ground and isomeric state. A
+comparison of these data is shown in Table II.                       Using the new Q values listed in Table III, the potential
+                                                                   UL Q values for decay branches to excited states in the
+                                                                   daughter nuclei can be evaluated via
+
+           IV.    RESULTS AND DISCUSSION                                               QUL = Qgs − E ∗ ,                   (6)
+
+      A.   Qgs values for 112,113 Ag and 115 Cd β-decay
+                                                                   where Qgs is the gs–gs Q value from Table III, and E ∗
+                                                                   is the energy of the final state in the daughter, from Ref.
+  The goal of this work was to obtain gs–gs β-decay Q              [45]. The QUL values that we obtained are listed in Table
+values for 112,113 Ag and 115 Cd. These Q values, defined          IV.
+as the energy equivalent of the mass difference between               Our new QUL values definitively show that the poten-
+parent and daughter atoms, can be determined from the              tial UL Q value decay for 112 Ag identified in Ref. [27] is
+measured cyclotron frequency ratios via                            not energetically allowed, and that the potential UL Q
+                                                                   value decay for 115 Cd identified in Ref. [20] is not < 1
+      Qgs = (Mp − Md )c2 = (Md − me )(R̄−1 − 1)c2 ,         (5)    keV and hence not ultra-low. The fact that our new Qgs
+                                                                   value for 113 Ag deviates from the AME value by 69 keV,
+                                                                   means that the potential UL Q value decay to the 1/2+
+where Mp and Md are the mass of the parent and daugh-              state in 113 Cd at 2015.6 keV is  1 keV and is ruled out.
+ter atoms, respectively, and me is the mass of the elec-           However, there is another 1/2+ state in 113 Cd at 2080(10)
+tron. The conversion factor from atomic mass units to              keV that an UL Q value decay could potentially go to.
+keV, 1 u = 931 494.102 42(28) keV/c2 from Ref. [44] was            Currently, the 10 keV uncertainty in the energy of this
+used. The average cyclotron frequency ratios listed in             state is too large to say anything more definitive.
+Table I were used to obtain these Q values, and the re-
+sults are listed in Table III. Daughter atomic masses were
+taken from the AME2020 [22], and me from the most re-
+cent CODATA recommended values of the fundamental                  Table III. Q values obtained in this work, QCPT , from the
+physical constants [44]. Q values obtained in this work            cyclotron frequency ratio measurements listed in Table I and
+are compared to those from the AME2020 in Table III                using Eqn. (5). Results obtained from the AME2020 [22],
+and in Fig. 4.                                                     QAME , and the differences ∆Q = QCPT – QAME are also
+  Our Q values for 112 Ag and 115 Cd are slightly lower,           listed. All values are in keV.
+but in agreement with the values obtained from the                                                .
+AME2020. Our result for 112 Ag is a factor of 10 more                   Decay            QCPT           QAME            ∆Q
+precise, while that for 115 Cd is about a factor of two more       112
+                                                                       Ag → 112 Cd    3990.16(22)     3991.1(2.4)    -1.0(2.4)
+precise. Our result for 113 Ag shows a significant, 4σ dis-        113
+                                                                       Ag → 113 Cd    2085.7(4.6)    2016.5(16.6)   69.2(17.3)
+crepancy compared to the AME2020, and is a factor of               115
+                                                                       Cd → 115 In    1451.36(34)    1451.88(65)    -0.52(73)
+three more precise.
+                                                                                                                               7
+
+
+Table IV. Q values for potential UL decay branches identified       Table V. Mass excesses for 112 Ag, 113 Ag and 115 Cd obtained
+in Refs. [20, 27]. The QUL values were obtained using the gs–       in this work along with results from the AME2020 [22] and
+gs Q values, QCPT and QAME , from Table III, and excited            the difference ∆ME = MECPT – MEAME
+state energies, E ∗ from Ref. [45]. All values listed are in keV.
+                                                                                 This work          AME2020              ∆ME
+                                                                    Isotope
+                                ∗                 QUL                            (keV/c2 )           (keV/c2 )        (keV/c2 )
+       Decay                E
+                                         CPT            AME          112
+                                                                         Ag    −86 584.70(33)     −86 583.7(2.4)       -1.0(2.4)
+112          112
+      Ag →         Cd   3997.75(14)   -7.59(26)       -6.6(2.4)      113
+                                                                         Ag    −86 957.6(4.6)     −87 026.8(16.6)     69.2(17.2)
+113                     2015.6(2.5)   70.1(5.2)       0.9(16.8)      115
+                                                                         Cd    −88 085.00(42)     −88 084.5(0.7)       -0.5(0.8)
+      Ag → 113 Cd
+                         2080(10)     5.7(11.0)      -63.5(19.4)
+115
+      Cd → 115 In       1448.787(9)    2.57(34)        3.1(0.7)                       V.    CONCLUSION
+
+                                                                       We have performed precise determinations of the gs–gs
+                                                                    β-decay Q values of 112,113 Ag, and 115 Cd by measuring
+                                                                    the cyclotron frequency ratios of singly-charged parent
+        C.     Mass Excesses for 112,113 Ag and 115 Cd              and daughter ions with the Canadian Penning Trap mass
+                                                                    spectrometer. By comparing these Q values with excited
+                                                                    state energy levels in the daughter nuclei, the QUL values
+   The ratios in Table I were used to obtain absolute               for potential UL Q value decays of 112 Ag and 115 Cd were
+atomic masses for the parent nuclides, 112,113 Ag, and              found to be –7.59(26) keV and 2.57(34) keV respectively.
+115
+    Cd, via                                                         The former is not energetically allowed and the latter is
+                                                                    too large (i.e. > 1 keV) to be considered as an UL decay,
+                                                                    ruling both out as potential UL Q value β-decays. Our
+                                                                    Q value measurement of 113 Ag indicated a 69(17) keV
+                    Mp = (Md − me )R̄−1 + me ,               (7)    discrepancy compared to data from the AME2020. This
+                                                                    result ruled out the potential UL Q value decay to the
+                                                                    1/2+ , 2015.6 keV state in 113 Cd, but indicated a new
+with corresponding values for Md taken from Ref. [22].              potential UL Q value branch to the 1/2+ at 2080(10)
+Mass excesses were then obtained and are listed in Ta-              keV. Hence, 113 Ag is still a potential candidate with a
+ble V where they are compared with the values from the              QUL of 6(11) keV, but a more precise determination of
+AME2020 [22].                                                       the 113 Cd(1/2+ , 2080 keV) state energy will be required
+                                                                    to further evaluate this decay branch.
+   The mass excesses for 112 Ag and 115 Cd are in good                 We also report improved atomic masses for 112,113 Ag
+agreement with the AME2020 data, but are factors of                 and 115 Cd. The atomic masses of 112 Ag and 115 Cd are
+approximately seven and two more precise, respectively.             in good agreement with the AME2020 values, and have
+Our result for 113 Ag shows that it is less bound by                had their uncertainties reduced by factors of seven and
+69.2(17.2) keV compared to the AME2020 value, a 4σ                  two, respectively. We observed an ≈70 keV discrepancy
+discrepancy. The mass of 113 Ag in AME2020 is de-                   in the mass of 113 Ag compared to the AME.
+rived almost entirely from three 113 Ag β-decay measure-
+ments [46, 47], the most precise of which is listed as a
+private communication to the Nuclear Data Group from                               ACKNOWLEDGMENTS
+1957 [22]. The 115 Cd mass, on the other hand is derived
+from a (d, p) reaction linking it to 114 Cd, and the 112 Ag            This material is based upon work supported by the US
+mass is from a Penning trap measurement performed by                Department of Energy, Office of Science, Office of Nu-
+the ISOLTRAP group [48]. We note that we did ob-                    clear Physics under contract No. DE-AC02-06CH11357
+serve the 113m Ag isomer in addition to the 113 Ag ground           and Award No. DE-SC0015927, by NSERC (Canada),
+state, as shown in Fig. 2, and determined their mass                Application No. SAPPJ-2015-00034 and SAPPJ-2018-
+difference to be 40.4(4.6) keV/c2 , consistent with the lit-        00028, and by the National Science Foundation under
+erature value of 43.5(1) keV [43] for the energy of the             grant No. PHY-1713857. Support was also provided by
+isomeric state.                                                     Central Michigan University.
+
+
+
+
+ [1] N. Severijns, M. Beck, and O. Naviliat-Cuncic, Rev.             [3] M. Aker, K. Altenmüller, M. Arenz, M. Babutzka, J. Bar-
+     Mod. Phys. 78, 991 (2006).                                          rett, S. Bauer, M. Beck, A. Beglarian, J. Behrens,
+ [2] M. Haaranen, P. C. Srivastava, and J. Suhonen, Phys.                T. Bergmann, et al. (KATRIN Collaboration), Phys.
+     Rev. C 93, 034308 (2016).                                           Rev. Lett. 123, 221802 (2019).
+                                                                                                                              8
+
+ [4] L. Gastaldo et al. (ECHo Collaboration), The European             and A. Jokinen, Phys. Rev. C 103, 065502 (2021).
+     Physical Journal Special Topics 226, 1623 (2017).            [30] Z. Ge, T. Eronen, K. S. Tyrin, J. Kotila, J. Kosten-
+ [5] B. Alpert et al. (HOLMES Collaboration), The European             salo, D. A. Nesterenko, O. Beliuskina, R. de Groote,
+     Physical Journal C 75, 112 (2015).                                A. de Roubin, S. Geldhof, W. Gins, M. Hukka-
+ [6] C. Arnaboldi, C. Brofferio, O. Cremonesi, E. Fiorini,             nen, A. Jokinen, A. Kankainen, A. Koszorús, M. I.
+     C. Lo Bianco, L. Martensson, A. Nucciotti, M. Pavan,              Krivoruchenko, S. Kujanpää, I. D. Moore, A. Raggio,
+     G. Pessina, S. Pirro, E. Previtali, M. Sisti, A. Giuliani,        S. Rinta-Antila, J. Suhonen, V. Virtanen, A. P. Weaver,
+     B. Margesin, and M. Zen, Phys. Rev. Lett. 91, 161802              and A. Zadvornaya, Phys. Rev. Lett. 127, 272301 (2021).
+     (2003).                                                      [31] A. Kankainen, T. Eronen, D. Nesterenko, A. de Roubin,
+ [7] V. P. Chechev, Phy. At. Nucl. 74, 1713 (2011).                    and M. Vilén, Hyperfine Interactions 241, 43 (2020).
+ [8] J. Kostensalo and J. Suhonen, Int. J. Mod. Phys. A 33,       [32] G. Savard, R. Barber, C. Boudreau, F. Buchinger,
+     1843008 (2018).                                                   J. Caggiano, J. Clark, J. Crawford, H. Fukutani,
+ [9] M. T. Mustonen and J. Suhonen, AIP Conference Pro-                S. Gulick, J. Hardy, et al., Hyperfine Interactions 132,
+     ceedings 1304, 401 (2010).                                        223 (2001).
+[10] M. T. Mustonen and J. Suhonen, J. Phys. G: Nucl. Part.       [33] R. Orford, J. Clark, G. Savard, A. Aprahamian,
+     Phys. 37, 064008 (2010).                                          F. Buchinger, M. Burkey, D. Gorelov, J. Klimes, G. Mor-
+[11] C. M. Cattadori, M. D. Deo, M. Laubenstein, L. Pandola,           gan, A. Nystrom, et al., Nuclear Instruments and Meth-
+     and V. I. Tretyak, Nucl. Phys. A 748, 333 (2004).                 ods in Physics Research Section B: Beam Interactions
+[12] J. S. E. Wieslander, J. Suhonen, T. Eronen, M. Hult,              with Materials and Atoms 463, 491 (2020).
+     V.-V. Elomaa, A. Jokinen, G. Marissens, M. Misiaszek,        [34] G. Savard, S. Baker, C. Davids, A. Levand, E. Moore,
+     M. T. Mustonen, S. Rahaman, C. Weber, and J. Äystö,             R. Pardo, R. Vondrasek, B. Zabransky, and G. Zinkann,
+     Phys. Rev. Lett. 103, 122501 (2009).                              Nuclear Instruments and Methods in Physics Research
+[13] E. Andreotti, M. Hult, R. González de Orduña, G. Maris-         Section B: Beam Interactions with Materials and Atoms
+     sens, J. S. E. Wieslander, and M. Misiaszek, Phys. Rev.           266, 4086 (2008).
+     C 84, 044605 (2011).                                         [35] G. Savard, J. Clark, C. Boudreau, F. Buchinger, J. Craw-
+[14] B. J. Mount, M. Redshaw, and E. G. Myers, Phys. Rev.              ford, H. Geissel, J. Greene, S. Gulick, A. Heinz, J. Lee,
+     Lett. 103, 122502 (2009).                                         A. Levand, M. Maier, G. Münzenberg, C. Scheidenberger,
+[15] J. S. E. Wieslander, J. Suhonen, T. Eronen, M. Hult,              D. Seweryniak, K. Sharma, G. Sprouse, J. Vaz, J. Wang,
+     V.-V. Elomaa, A. Jokinen, G. Marissens, M. Misiaszek,             B. Zabransky, and Z. Zhou, Nuclear Instruments and
+     M. T. Mustonen, S. Rahaman, C. Weber, and J. Äystö,             Methods in Physics Research Section B: Beam Interac-
+     Phys. Rev. Lett. 103, 122501 (2009).                              tions with Materials and Atoms 204, 582 (2003).
+[16] M. Wang, G. Audi, F. Kondev, W. Huang, S. Naimi, and         [36] T. Y. Hirsh, N. Paul, M. Burkey, A. Aprahamian,
+     X. Xu, Chin. Phys. C 41, 030003 (2017).                           F. Buchinger, S. Caldwell, J. A. Clark, A. F. Levand,
+[17] V. A. Zheltonozhsky, A. M. Savrasov, N. V. Strilchuk,             L. L. Ying, S. T. Marley, G. E. Morgan, A. Nystrom,
+     and V. I. Tretyak, Europhys. Lett. 121, 12001 (2018).             R. Orford, A. P. Galván, J. Rohrer, G. Savard, K. S.
+[18] J. Suhonen and M. Mustonen, Progress in Particle and              Sharma, and K. Siegl, Nuclear Instruments and Methods
+     Nuclear Physics 64, 235 (2010), neutrinos in Cosmology,           in Physics Research Section B: Beam Interactions with
+     in Astro, Particle and Nuclear Physics.                           Materials and Atoms 376, 229 (2016), proceedings of the
+[19] E. Ferri, D. Bagliani, M. Biasotti, G. Ceruti, D. Corsini,        XVIIth International Conference on Electromagnetic Iso-
+     M. Faverzani, F. Gatti, A. Giachero, C. Gotti, C. Kil-            tope Separators and Related Topics (EMIS2015), Grand
+     bourne, et al., Phys. Procedia 61, 227 (2015).                    Rapids, MI, U.S.A., 11-15 May 2015.
+[20] M. Haaranen and J. Suhonen, The European Physical            [37] N. E. Bradbury and R. A. Nielsen, Phys. Rev. 49, 388
+     Journal A 49, 93 (2013).                                          (1936).
+[21] M. Mustonen and J. Suhonen, Physics Letters B 703,           [38] L. S. Brown and G. Gabrielse, Rev. Mod. Phys. 58, 233
+     370 (2011).                                                       (1986).
+[22] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,         [39] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-
+     Chinese Physics C 45, 030003 (2021).                              charov, E. Minaya Ramirez, D. Nesterenko, Y. N.
+[23] A. de Roubin, J. Kostensalo, T. Eronen, L. Canete, R. P.          Novikov, and L. Schweikhard, Physical Review Letters
+     de Groote, A. Jokinen, A. Kankainen, D. A. Nesterenko,            110, 082501 (2013).
+     I. D. Moore, S. Rinta-Antila, J. Suhonen, and M. Vilén,     [40] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,
+     Phys. Rev. Lett. 124, 222503 (2020).                              T. Eronen, M. Goncharov, M. Höcker, J. Ketter, E. M.
+[24] M. T. Mustonen and J. Suhonen, AIP Conf. Proc. 1304,              Ramirez, et al., Applied Physics B 114, 107 (2014).
+     401 (2010).                                                  [41] C. Weber, D. Ray, A. Valverde, J. Clark, and K. Sharma,
+[25] J. Suhonen, Physica Scripta 89, 054032 (2014).                    Nuclear Instruments and Methods in Physics Research
+[26] J. Kopp and A. Merle, Phys. Rev. C 81, 045501 (2010).             Section A: Accelerators, Spectrometers, Detectors and
+[27] N. D. Gamage, R. Bhandari, M. H. Gamage, R. Sandler,              Associated Equipment 1027, 166299 (2022).
+     and M. Redshaw, Hyp. Int. 240, 43 (2019).                    [42] S. Rahaman, V.-V. Elomaa, T. Eronen, J. Hakala,
+[28] R. Sandler, G. Bollen, N. D. Gamage, A. Hamaker,                  A. Jokinen, A. Kankainen, J. Rissanen, J. Suhonen,
+     C. Izzo, D. Puentes, M. Redshaw, R. Ringle, and                   C. Weber, and J. Äystö, Phys. Rev. Lett. 103, 042501
+     I. Yandow, Phys. Rev. C 100, 024309 (2019).                       (2009).
+[29] Z. Ge, T. Eronen, A. de Roubin, D. A. Nesterenko,            [43] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,
+     M. Hukkanen, O. Beliuskina, R. de Groote, S. Geld-                Chinese Physics C 45, 030001 (2021).
+     hof, W. Gins, A. Kankainen, A. Koszorús, J. Kotila,         [44] E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor,
+     J. Kostensalo, I. D. Moore, A. Raggio, S. Rinta-Antila,           Rev. Mod. Phys. 93, 025010 (2021).
+     J. Suhonen, V. Virtanen, A. P. Weaver, A. Zadvornaya,
+                                                                                                                       9
+
+[45] “National nuclear data center,” https://www.nndc.bnl.   [48] M. Breitenfeldt, C. Borgmann, G. Audi, S. Baruah,
+     gov/.                                                        D. Beck, K. Blaum, C. Böhm, R. B. Cakirli, R. F. Cas-
+[46] Z.-I. Matumoto and T. Tamura, Journal of the Physical        ten, P. Delahaye, M. Dworschak, S. George, F. Herfurth,
+     Society of Japan 29, 1116 (1970).                            A. Herlert, A. Kellerbauer, M. Kowalska, D. Lunney,
+[47] B. Fogelberg, Y. Zongyuan, B. Ekström, E. Lund,             E. Minaya-Ramirez, S. Naimi, D. Neidherr, M. Rosen-
+     K. Aleklett, and L. Sihver, Zeitschrift für Physik A        busch, R. Savreux, S. Schwarz, L. Schweikhard, and
+     Atomic Nuclei 337, 251 (1990).                               C. Yazidjian, Phys. Rev. C 81, 034313 (2010).
+

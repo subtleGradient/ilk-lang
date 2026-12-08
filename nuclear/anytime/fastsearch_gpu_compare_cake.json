@@ -1,0 +1,87 @@
+{
+ "host": "cake",
+ "device": "Apple M4",
+ "cpu_threads": "4",
+ "rows": [
+  {
+   "na": 6,
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "cpu_adjoint_s": 0.11339370798668824,
+   "gpu_fd_s": 0.3334435000142548,
+   "gpu_rotations": 1100,
+   "cpu_representatives": 765,
+   "E_error_MeV": 0.00023685231838044274,
+   "max_gradient_error": 0.002862505437201568,
+   "max_gradient": 6.324969514933722,
+   "load": 23.771484375
+  },
+  {
+   "na": 6,
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "cpu_adjoint_s": 0.3448233329982031,
+   "gpu_fd_s": 0.38828883299720474,
+   "gpu_rotations": 2940,
+   "cpu_representatives": 2046,
+   "E_error_MeV": 0.0002959714649648504,
+   "max_gradient_error": 0.004133716209319793,
+   "max_gradient": 6.468536677251571,
+   "load": 23.771484375
+  },
+  {
+   "na": 8,
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "cpu_adjoint_s": 0.4297017090138979,
+   "gpu_fd_s": 0.4939729170000646,
+   "gpu_rotations": 1100,
+   "cpu_representatives": 602,
+   "E_error_MeV": 2.047365404678203e-05,
+   "max_gradient_error": 0.008287411319070515,
+   "max_gradient": 12.890876530749084,
+   "load": 23.771484375
+  },
+  {
+   "na": 8,
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "cpu_adjoint_s": 1.0988665409968235,
+   "gpu_fd_s": 0.7606598339916673,
+   "gpu_rotations": 2940,
+   "cpu_representatives": 1608,
+   "E_error_MeV": -5.486934526288678e-05,
+   "max_gradient_error": 0.00566848220327465,
+   "max_gradient": 13.19440347650801,
+   "load": 24.10986328125
+  },
+  {
+   "na": 8,
+   "orders": [
+    20,
+    20,
+    20
+   ],
+   "cpu_adjoint_s": 2.992993583990028,
+   "gpu_fd_s": 1.267122917022789,
+   "gpu_rotations": 8400,
+   "cpu_representatives": 4577,
+   "E_error_MeV": -0.00012600222652281445,
+   "max_gradient_error": 0.003890438610216762,
+   "max_gradient": 13.216896419856047,
+   "load": 24.5810546875
+  }
+ ]
+}

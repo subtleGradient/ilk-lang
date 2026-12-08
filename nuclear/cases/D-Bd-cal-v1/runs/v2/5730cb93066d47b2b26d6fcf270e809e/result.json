@@ -1,0 +1,224 @@
+{
+  "attempt": "5730cb93066d47b2b26d6fcf270e809e",
+  "changes_keV": {
+    "box": {
+      "flagged": false,
+      "value": "-30042103375/35184372088832"
+    },
+    "mesh": {
+      "flagged": true,
+      "value": "209290015875/549755813888"
+    }
+  },
+  "complete": false,
+  "gaps": [
+    "local enclosure or independent-energy gate unresolved"
+  ],
+  "gas": {
+    "cap": 100000000,
+    "cap_certified": null,
+    "fit": "historical",
+    "per_completed_evaluation": {
+      "forward/cold": {
+        "av18pw_calls": 9599,
+        "band_words_copied": 57594,
+        "consts_calls": 1,
+        "outer_scalar": {
+          "binary64_add": 28798,
+          "binary64_div": 9603,
+          "binary64_mul": 47999,
+          "integer_add": 19198,
+          "integer_mul": 28799,
+          "integer_sub": 1,
+          "mixing_comparisons": 9599
+        },
+        "spectral_bounds": {
+          "add": 19199,
+          "comparisons": 38396,
+          "sub": 19199
+        }
+      },
+      "forward/warm1": {
+        "av18pw_calls": 9599,
+        "band_words_copied": 57594,
+        "consts_calls": 1,
+        "outer_scalar": {
+          "binary64_add": 28798,
+          "binary64_div": 9603,
+          "binary64_mul": 47999,
+          "integer_add": 19198,
+          "integer_mul": 28799,
+          "integer_sub": 1,
+          "mixing_comparisons": 9599
+        },
+        "spectral_bounds": {
+          "add": 19199,
+          "comparisons": 38396,
+          "sub": 19199
+        }
+      },
+      "forward/warm2": {
+        "av18pw_calls": 9599,
+        "band_words_copied": 57594,
+        "consts_calls": 1,
+        "outer_scalar": {
+          "binary64_add": 28798,
+          "binary64_div": 9603,
+          "binary64_mul": 47999,
+          "integer_add": 19198,
+          "integer_mul": 28799,
+          "integer_sub": 1,
+          "mixing_comparisons": 9599
+        },
+        "spectral_bounds": {
+          "add": 19199,
+          "comparisons": 38396,
+          "sub": 19199
+        }
+      },
+      "forward/warm3": {
+        "av18pw_calls": 9599,
+        "band_words_copied": 57594,
+        "consts_calls": 1,
+        "outer_scalar": {
+          "binary64_add": 28798,
+          "binary64_div": 9603,
+          "binary64_mul": 47999,
+          "integer_add": 19198,
+          "integer_mul": 28799,
+          "integer_sub": 1,
+          "mixing_comparisons": 9599
+        },
+        "spectral_bounds": {
+          "add": 19199,
+          "comparisons": 38396,
+          "sub": 19199
+        }
+      },
+      "grid0/diagnostic": {
+        "av18pw_calls": 1799,
+        "band_words_copied": 10794,
+        "consts_calls": 1,
+        "outer_scalar": {
+          "binary64_add": 5398,
+          "binary64_div": 1803,
+          "binary64_mul": 8999,
+          "integer_add": 3598,
+          "integer_mul": 5399,
+          "integer_sub": 1,
+          "mixing_comparisons": 1799
+        },
+        "spectral_bounds": {
+          "add": 3599,
+          "comparisons": 7196,
+          "sub": 3599
+        }
+      },
+      "grid1/diagnostic": {
+        "av18pw_calls": 2399,
+        "band_words_copied": 14394,
+        "consts_calls": 1,
+        "outer_scalar": {
+          "binary64_add": 7198,
+          "binary64_div": 2403,
+          "binary64_mul": 11999,
+          "integer_add": 4798,
+          "integer_mul": 7199,
+          "integer_sub": 1,
+          "mixing_comparisons": 2399
+        },
+        "spectral_bounds": {
+          "add": 4799,
+          "comparisons": 9596,
+          "sub": 4799
+        }
+      },
+      "grid2/diagnostic": {
+        "av18pw_calls": 4799,
+        "band_words_copied": 28794,
+        "consts_calls": 1,
+        "outer_scalar": {
+          "binary64_add": 14398,
+          "binary64_div": 4803,
+          "binary64_mul": 23999,
+          "integer_add": 9598,
+          "integer_mul": 14399,
+          "integer_sub": 1,
+          "mixing_comparisons": 4799
+        },
+        "spectral_bounds": {
+          "add": 9599,
+          "comparisons": 19196,
+          "sub": 9599
+        }
+      }
+    },
+    "reason": "No full primitive meter for setup, scalar rotations, selection or library internals.",
+    "total": null,
+    "verification": "separate"
+  },
+  "host": "tosh",
+  "identity_ok": true,
+  "local_verification": null,
+  "method": "C",
+  "plan": "2d17aa1b6f45640b4c91f92d407164e495ff3699b97aa87b5883d244de8c6e22",
+  "seal": "58e412c17648272438df1d5d20f907bcb255ab48f14ba200aa438aef2c41c81a",
+  "stages": {
+    "compiler": {
+      "elapsed_s": 1.7706940799980657,
+      "peak_rss_bytes": 188600320,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "forward": {
+      "elapsed_s": 8.177387751988135,
+      "peak_rss_bytes": 36032512,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "grid0": {
+      "elapsed_s": 0.1824936049961252,
+      "peak_rss_bytes": 34508800,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "grid1": {
+      "elapsed_s": 0.2426354060007725,
+      "peak_rss_bytes": 34500608,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "grid2": {
+      "elapsed_s": 0.6444300680013839,
+      "peak_rss_bytes": 34648064,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "identity": {
+      "elapsed_s": 1.931289875996299,
+      "peak_rss_bytes": 167030784,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "prepare": {
+      "elapsed_s": 2.3350738969893428,
+      "peak_rss_bytes": 46784512,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "verify": {
+      "elapsed_s": 2.452025717997458,
+      "peak_rss_bytes": 14622720,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    }
+  }
+}

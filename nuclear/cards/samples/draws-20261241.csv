@@ -1,0 +1,36 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261241 --n 30 --strata existence:0.6,expensive:0.4 --no-repeat
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-90-147,existence,nuclide_known,237Th,0.424422,0.000368,abinitio_heavy|heavy_odd|fission,evaluated_finite 4.8 m; mass evaluated_non_extrapolated
+2,nuc-83-142,existence,nuclide_beyond,225Bi,1,0.000239,,neutron-rich +1 past NUBASE2020
+3,nuc-100-153,existence,nuclide_known,253Fm,0.533838,0.000462,abinitio_heavy|heavy_odd|fission,evaluated_finite 3.00 d; mass evaluated_non_extrapolated
+4,nuc-54-78-m1,expensive,shape_isomer,132Xe-m1,0.0769307,0.000219,shape_isomer,isomer E*=2752.21 keV T1/2=8.39 ms
+5,ion-78-117-q2,existence,ion,195Pt +2,0.0400861,2.36e-05,,charge state +2 of 78 electrons
+6,nuc-8-3,expensive,dripline,11O,0.05,5.14e-05,dripline,evaluated_finite 198 ys; mass evaluated_non_extrapolated
+7,nuc-92-118,existence,nuclide_beyond,210U,0.04,9.55e-06,,proton-rich -5 past NUBASE2020
+8,nuc-36-30,existence,nuclide_beyond,66Kr,1,0.000608,dripline,proton-rich -1 past NUBASE2020
+9,nuc-109-171,expensive,superheavy,280Mt,0.185185,0.000413,abinitio_heavy|heavy_odd|fission|superheavy,estimated 10# s; mass estimated
+10,nuc-70-106,existence,nuclide_known,176Yb,1,0.000338,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
+11,nuc-52-89,expensive,heavy_odd,141Te,0.153436,0.00016,abinitio_heavy|heavy_odd|rprocess,evaluated_finite 193 ms; mass estimated
+12,nuc-68-100,existence,nuclide_known,168Er,1,0.000338,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
+13,ion-42-56-q9,existence,ion,98Mo +9,0.0257239,1.52e-05,,charge state +9 of 42 electrons
+14,nuc-37-53-m1,existence,isomer,90Rb-m1,0.422653,5.82e-05,,isomer E*=106.90 keV T1/2=258 s
+15,nuc-54-70,expensive,abinitio_heavy,124Xe,1,0.000338,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
+16,nuc-81-93,expensive,dripline,174Tl,0.125,0.000152,dripline,proton-rich -2 past NUBASE2020
+17,nuc-25-37-m1,existence,isomer,62Mn-m1,0.326916,4.5e-05,,isomer E*=343 keV T1/2=671 ms
+18,nuc-65-88-m1,existence,isomer,153Tb-m1,0.195167,2.69e-05,,isomer E*=163.175 keV T1/2=186 us
+19,nuc-119-180,existence,nuclide_beyond,299E119,0.195938,0.000314,superheavy,"superheavy, unnamed element"
+20,nuc-35-57,expensive,rprocess,92Br,0.314701,0.000296,abinitio_heavy|rprocess,evaluated_finite 314 ms; mass evaluated_non_extrapolated
+21,nuc-28-24,existence,nuclide_known,52Ni,0.282266,9.55e-05,abinitio_heavy,evaluated_finite 41.8 ms; mass evaluated_non_extrapolated
+22,nuc-18-37,existence,nuclide_beyond,55Ar,1,0.000239,,neutron-rich +1 past NUBASE2020
+23,nuc-90-143,expensive,fission,233Th,0.448785,0.000389,abinitio_heavy|heavy_odd|fission,evaluated_finite 21.83 m; mass evaluated_non_extrapolated
+24,nuc-42-52,existence,nuclide_known,94Mo,1,0.000338,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
+25,nuc-75-98,expensive,abinitio_heavy,173Re,0.41034,0.000182,abinitio_heavy|heavy_odd,evaluated_finite 2.0 m; mass evaluated_non_extrapolated
+26,nuc-97-158,existence,nuclide_beyond,255Bk,1,0.000239,,neutron-rich +1 past NUBASE2020
+27,nuc-30-41-m1,existence,isomer,71Zn-m1,0.487931,6.72e-05,,isomer E*=157.7 keV T1/2=4.148 h
+28,nuc-54-80-m1,existence,isomer,134Xe-m1,0.313422,0.000267,shape_isomer,isomer E*=1965.5 keV T1/2=290 ms
+29,nuc-28-20,expensive,dripline,48Ni,0.119392,0.000129,abinitio_heavy|dripline,evaluated_finite 2.8 ms; mass estimated
+30,nuc-95-130,existence,nuclide_known,225Am,0.0925926,8.02e-05,abinitio_heavy|heavy_odd|fission,estimated 100# us; mass estimated

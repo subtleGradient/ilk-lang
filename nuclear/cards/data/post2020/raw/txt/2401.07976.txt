@@ -1,0 +1,639 @@
+                                                                High-precision mass measurements of neutron deficient silver isotopes
+                                                                           probe the robustness of the N = 50 shell closure
+                                                 Zhuang Ge,1, 2, * Mikael Reponen,1, † Tommi Eronen,1 Baishan Hu,3, 4, 5 Markus Kortelainen,1 Anu Kankainen,1
+                                                    Iain Moore,1 Dmitrii Nesterenko,1 Cenxi Yuan,6 Olga Beliuskina,1 Laetitia Cañete,1, ‡ Ruben de Groote,1, 7
+                                                       Celement Delafosse,1, 8 Pierre Delahaye,9 Timo Dickel,2, 10 Antoine de Roubin,1, § Sarina Geldhof,1, 9
+                                                     Wouter Gins,1 Jason Holt,3, 11 Marjut Hukkanen,1, 12 Arthur Jaries,1 Ari Jokinen,1 Ágota Koszorús,7, 13, 14
+                                            Gabriella Kripkó-Koncz,10 Sonja Kujanpää,1 Yihua Lam,15, 16 Stylianos Nikas,1 Alejandro Ortiz-Cortes,1, 9 Heikki Penttilä,1
+                                                     Daniel Pitman-Weymouth,1 Wolfgang Plaß,2, 10 Ilkka Pohjalainen,1 Andrea Raggio,1 Sami Rinta-Antila,1
+                                                      Jorge Romero,1, 13 Marek Stryjczyk,1 Markus Vilen,1, 14 Ville Virtanen,1 and Alexandra Zadvornaya1, ¶
+                                                                   1 Department of Physics, University of Jyväskylä, P.O. Box 35, FI-40014, Jyväskylä, Finland
+                                                                      2 GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                                                 3 TRIUMF, 4004 Wesbrook Mall, Vancouver, BC V6T 2A3, Canada
+                                                       4 National Center for Computational Sciences, Oak Ridge National Laboratory, Oak Ridge, Tennessee 37831, USA
+
+
+
+
+arXiv:2401.07976v3 [nucl-ex] 14 Jun 2024
+                                                                    5 Physics Division, Oak Ridge National Laboratory, Oak Ridge, Tennessee 37831, USA
+                                                                                   6 Sino-French Institute of Nuclear Engineering and Technology,
+                                                                                    Sun Yat-Sen University, Zhuhai, 519082, Guangdong, China
+                                                                           7 KU Leuven, Instituut voor Kern- en Stralingsfysica, B-3001 Leuven, Belgium
+                                                                               8 Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+                                                                           9 GANIL, CEA/DSM-CNRS/IN2P3, Bd Henri Becquerel, 14000 Caen, France
+                                                                      10 II. Physikalisches Institut, Justus-Liebig-Universität Gießen, 35392 Gießen, Germany
+                                                                          11 Department of Physics, McGill University, Montréal, QC H3A 2T8, Canada
+                                                                12 Université de Bordeaux, CNRS/IN2P3, LP2I Bordeaux, UMR 5797, F-33170 Gradignan, France
+                                                                     13 Department of Physics, University of Liverpool, Liverpool, L69 7ZE, United Kingdom
+                                                                          14 Experimental Physics Department, CERN, CH-1211 Geneva 23, Switzerland
+                                                           15 Institute of Modern Physics, Chinese Academy of Sciences, Lanzhou 730000, People’s Republic of China
+                                              16 School of Nuclear Science and Technology, University of Chinese Academy of Sciences, Beijing 100049, People’s Republic of China
+                                                                                                        (Dated: June 18, 2024)
+                                                             High-precision mass measurements of exotic 95−97 Ag isotopes close to the N = Z line have been conducted
+                                                          with the JYFLTRAP double Penning trap mass spectrometer, with the silver ions produced using the recently
+                                                          commissioned inductively-heated hot cavity catcher laser ion source at the Ion Guide Isotope Separator On-Line
+                                                          facility. The atomic mass of 95 Ag was directly determined for the first time. In addition, the atomic masses of β -
+                                                          decaying 2+ and 8+ states in 96 Ag have been identified and measured for the first time, and the precision of the
+                                                          97 Ag mass has been improved. The newly measured masses, with a precision of ≈ 1 keV/c2 , have been used to
+                                                          investigate the N = 50 neutron shell closure confirming it to be robust. Empirical shell-gap and pairing energies
+                                                          determined with the new ground-state mass data are compared with the state-of-the-art ab initio calculations
+                                                          with various chiral effective field theory Hamiltonians. The precise determination of the excitation energy of
+                                                          the 96m Ag isomer in particular serves as a benchmark for ab initio predictions of nuclear properties beyond the
+                                                          ground state, specifically for odd-odd nuclei situated in proximity to the proton dripline below 100 Sn. In addition,
+                                                          density functional theory (DFT) calculations and configuration-interaction shell-model (CISM) calculations are
+                                                          compared with the experimental results. All theoretical approaches face challenges to reproduce the trend of
+                                                          nuclear ground-state properties in the silver isotopic chain across the N =50 neutron shell and toward the proton
+                                                          drip-line.
+
+
+                                              The nuclear landscape around the heaviest known doubly-                  properties additionally support the investigation of the proton-
+                                           magic self-conjugate nucleus 100 Sn exhibits a rich variety of              neutron interaction on long-lived isomers [3–5], and the prox-
+                                           nuclear structure phenomena [1]. Fundamental nuclear prop-                  imity of the proton drip line [6]. Furthermore, the binding
+                                           erties of nuclei in this region, such as their binding energies,            energies serve as important input for an accurate description
+                                           are essential to probe the robustness of the N = Z = 50 shell               of the rapid proton capture (rp) process occurring in extreme
+                                           closure and the evolution of single-particle energies [2]. These            astrophysical environments [7, 8].
+                                                                                                                          The robustness of the established magic numbers far from
+                                                                                                                       stability can be evaluated both with experimentally measured
+                                                                                                                       and theoretically estimated atomic masses [9–11]. Masses of
+                                           * Corresponding author: zhuang.z.ge@jyu.fi                                  95-97 Ag (N = 48 - 50) provide information on the evolution
+                                           † Corresponding author: mikael.h.t.reponen@jyu.fi
+                                           ‡ Northeastern University London, Devon House, 58 St Katharine’s Way,       of the N = 50 shell gap near the proton dripline. The ques-
+                                             E1W 1LP, London, United Kingdom                                           tion of whether the neutron magic number persists or dimin-
+                                           § LPC Caen, Université de Caen Normandie, 14050 Caen Cedex, France          ishes remains open, and this phenomenon has been investi-
+                                           ¶ Present address: University of Edinburgh, Edinburgh, EH9 3FD, United
+                                                                                                                       gated in other regions [12–14]. The atomic masses near the
+                                             Kingdom                                                                   N = Z line also provide information concerning the proton-
+                                                                                                                                     2
+
+neutron interaction and Wigner energy [15, 16]. Computation-        ing dipolar excitation in the second (precision) trap [37] was
+ally costly theoretical approaches to calculate the properties      used. This was to remove contaminant ions accompanying
+of neutron-deficient nuclei near the N = Z region have been         the 95−97 Ag+ ions allowing for measurements on minutely
+intensively used to predict the binding energy, decay rates,        produced species and reducing ion-ion interaction related fre-
+excitation energies, quadrupole collectivity and the enhanced       quency shifts. In this work, the rate of 95 Ag at JYFLTRAP
+magicity [2, 10, 16–25]. Accurate experimental mass data are        was about one ion per 10 minutes. For the offline-produced
+highly desired to validate the predictions of different theoreti-   reference ions, no additional purification was needed.
+cal approaches.                                                        The masses of the ion of interest, 95,96,96m,97 Ag+ , were di-
+   In this Letter, we present high-precision mass measure-          rectly determined by measuring the ion’s cyclotron frequency
+ments of ground-state 95−97 Ag nuclei as well as the isomeric       νc in the precision trap [26, 31]. This frequency is given by
+                                                                                           1 q
+state of 96 Ag, using the JYFLTRAP double Penning trap mass         the formula: νc = 2π      m B, where B represents the magnetic
+spectrometer [26] located at the Ion Guide Isotope Separator        field strength, q is the charge state and m the mass of the ion.
+On-Line (IGISOL) facility [27], within the Accelerator Lab-         B is calibrated by evaluating the νc of corresponding isobaric
+oratory of the University of Jyväskylä. The new mass values         reference ions, specifically 95,96,97 Mo+ , both before and after
+are used to quantify the robustness of the N = 50 shell clo-        each measurement of the ion of interest.
+sure in the silver isotopic chain, and provide an opportunity          Two methods have been used to measure the νc of the ions
+to benchmark state-of-the-art ab initio methods, density func-      in this work. The first is a time-of-flight ion-cyclotron reso-
+tional theory and shell model calculations close to the N = Z       nance (TOF-ICR) technique [40, 41], which has been conven-
+line.                                                               tionally used to determine νc with either a single quadrupole
+   To access nuclei in this region of the nuclear landscape, ef-    excitation or the so-called Ramsey excitation. In this experi-
+ficient and selective methods must be employed to produce           ment, we used Ramsey-type time-separated oscillatory fields
+exotic ion beams of the isotopes/isomers of interest, combined      for the quadrupolar excitation [42–44]. The quadrupolar ex-
+with sensitive detection techniques. In this work we have           citation was applied as two 25-ms fringes separated by 350
+used a tailor-made approach, combining heavy-ion fusion-            ms for 97 Ag+ and 97 Mo+ . A typical Ramsey-type TOF-ICR
+evaporation reactions with efficient laser resonance ioniza-        spectrum obtained for 97 Ag+ is shown in Fig. 1(a). The sec-
+tion in a hot-cavity catcher [28] and sensitive ion detection       ond method was the phase-imaging ion-cyclotron-resonance
+via the phase-imaging ion-cyclotron resonance (PI-ICR) tech-        (PI-ICR) technique [29–31, 45], which relies on projecting ion
+nique [29–31]. This combination of production and detection         motion within the Penning trap onto a position-sensitive ion
+methods was recently commissioned in a measurement of the           detector (see [30, 31] for details). Measurement scheme num-
+mean-square charge radius of 96 Ag, with a detection rate of        ber 2 described in [29] was applied to measure the cyclotron
+about one ion every five minutes [32].                              frequency νc of the ions. This scheme enables the direct mea-
+   The 95−97 Ag isotopes were produced using three reac-            surements of the angle between the accumulated phases of
+tions: 58 Ni(40 Ca, p2n)95 Ag, 60 Ni(40 Ca, p3n)96,96m Ag and       cyclotron and magnetron motions (α+ and α− ) with respect
+92 Mo(14 N, 4 He5n)97 Ag, and the hot-cavity catcher laser ion      to the center spot: αc = α+ − α− . The cyclotron frequency
+source was employed for efficient stopping and fast extrac-         can be deduced from: νc = (αc + 2πnc )/(2πtacc ), where nc
+tion. The reaction products recoiling out of the target were        is the number of complete revolutions of the ions during the
+implanted into the hot graphite catcher from where they             phase accumulation time tacc . The chosen duration tacc en-
+promptly diffused out into the catcher cavity as atoms. The         sured the separation of the cyclotron spot of the target ion
+silver atoms effused into a transfer tube and were selectively      from any potential isobaric, isomeric, or molecular contam-
+and efficiently ionized with a three-step resonant laser ioniza-    inants. A clear separation between the ground and isomeric
+tion scheme [32]. After guidance through a radiofrequency           states of 96 Ag is illustrated in Fig. 1(b). The accumulation
+sextupole ion guide [33], the ions were accelerated to a po-        time was adjusted to closely align with integer multiples of the
+tential of 30 kV into the mass separator. Reference ions            νc period, thus ensuring that αc remained small to reduce sys-
+of 95−97 Mo+ were separately generated either with an of-           tematic shifts caused by image distortion. In addition, the de-
+fline glow-discharge ion source [34] or via sputtering from         lay of the cyclotron motion excitation was repeatedly scanned
+molybenum-made catcher components. An electrostatic ben-            over one magnetron period and the final extraction delay was
+der was used to select ions either from the hot cavity or the       varied over one cyclotron period to account for any residual
+offline ion source, prior to the first mass separation stage        magnetron and cyclotron motions that could shift the differ-
+which is performed using a dipole magnet with a mass re-            ent spots. An example of PI-ICR data illustrating the phase-
+solving power ≈ 500 (in σ ), sufficient for isobar separa-          imaging spots for the measurement of 95 Ag+ is shown in Fig.
+tion. The selected ions were transported into a helium-             1(c).
+gas filled radiofrequency-quadrupole cooler-buncher (RFQ-              The atomic mass of the ion of interest was derived from
+CB) [35] with a typical pressure of a few mbar. After cooling       the measured cyclotron frequency ratio: Mioi = R(Mre f −
+and bunching in the RFQ-CB, the ions were further directed to       me ) + me + (R · Bre f − Bioi )/c2 , where Mioi and Mre f represent
+the JYFLTRAP double Penning trap, consisting of two cylin-          the masses of the ion of interest and reference ion, respec-
+drical Penning traps inside a 7-T superconducting solenoid. In      tively. R = νc,re f /νc,ioi denotes the cyclotron frequency ratio
+the first (preparation) trap the buffer-gas cleaning method [36]    for singly charged ions. me is the mass of the electron and c
+was applied, and an additional Ramsey cleaning cycle us-            the speed of light in vacuum. Bre f and Bioi are the electron
+                                                                                                                                                     3
+                                                                                           Counts                      Counts
+                                                33                                              3                          22    22
+     (a)8080 AgAg
+            9797 + +         97
+                                Ag+
+                                                  (b) 20           96mAg+                     206 (c) 20
+                                                                                                       20     20           20    20
+                                                                                           95Ag+
+                                                                                                 “Mag”     95Ag+
+                                                                                                                   “Cyc”   18    18
+                                                                               155
+  Mean TOF (µs)
+                         80
+                                                                                      15               15     15           16    16
+
+
+                          Mean TOF (µs)
+                                                2 2 10                           24                                        14    14
+                                                            Y (mm)                          Y (mm)   Y (mm)            Y (mm)   Y (mm)
+                                                                               10    10                10     10
+                                                                     Center                                                12    12
+
+  Mean TOF (µs)
+       7575                                            0                          3
+                         75
+                                                                 ∆"!             5     5                 5      5          10    10
+                                                                                                   !                   !
+                                                11                               12                  −                   + 8     8
+                                                     -10                        0      0                0      0           6     6
+                                                           #!                     1                                        4     4
+       7070              70
+                                                     -20
+                                                                    96Ag +     -5    -5 95Mo+ “Center” -5 95Mo-+5“Center” 2      2
+                                                00
+               -6-6 -3-3 0 0 3 3 6 6                   - 20  - 10  0    10  20   00                                        0     0
+                                 -6     -3         0        3 X (mm) 6          -10 -5-100 -55 010 5 10 -10 -5-10 0 -55 010 5 10
+                 νRF- -1108716.162
+               νRF      1108716.162(Hz)
+                                    (Hz)νRF - 1108716.162 (Hz)                       X (mm)X (mm)            X (mm)X (mm)
+
+FIG. 1. (a) A Ramsey time-of-flight ion-cyclotron resonance (TOF-ICR) spectrum for 97 Ag+ acquired with a 25 ms (On) - 350 ms (Off) -
+25 ms (On) excitation pattern. The black dots with uncertainties are the average TOF, and the solid line in red is the fit of the theoretical line
+shape. The vertical red line demonstrates the central frequency. (b) Well-resolved 96,96m Ag+ ion radial motion (reduced cyclotron) projections
+on the 2-dimensional position-sensitive detector. (c) Ion spots (center, 95 Mo+ , cyclotron phase and magnetron phase of 95 Ag+ ) after a typical
+PI-ICR excitation pattern with an accumulation time of 370 ms. The magnetron phase spot is displayed on the left side and the cyclotron
+phase spot on the right. The angle difference between the two spots relative to the center spot is used to deduce the cyclotron frequency of the
+measured ion species. The number of ions in each pixel is illustrated by color bars.
+
+
+TABLE I. Summary of the mass values obtained in this work. Columns 1-8: isotope of interest, half-life, measurement method, ions of the
+reference nuclides used for the calibration, determined experimental frequency ratio R, the resulting mass excess (ME): M (atomic mass) – A
+(atomic mass number) × u (atomic mass unit) from this work and the literature (AME2020), and their difference (∆ME). Values marked with
+# are extrapolated values from AME2020 [38, 39].
+Isotope           Half-life (s)            Method   Reference                 R             ME (keV) this work    ME (keV) literature    ∆ME (keV)
+ 95 Ag             1.78(6)                 PI-ICR    95 Mo+           1.000 316 374(16)       -59743.3(14)         -59910#(400#)         166#(400#)
+ 96 Ag             4.45(3)                 PI-ICR    96 Mo+          1.000 270 201 2(95)     -64656.69(95)           -64510(90)           -146(90)
+96m Ag              6.9(5)                 PI-ICR    96 Mo+           1.000 271 488(17)       -64541.7(15)
+ 97 Ag             25.5(3)                TOF-ICR    97 Mo+           1.000 184 004(16)       -70935.3(14)            -70904(12)           -31(12)
+
+
+
+binding energies of the atoms of interest and reference atoms,                         As one moves along an isotopic chain, changes in the nu-
+which are a few eV [46] and can be neglected. Temporal fluc-                        clear structure can be probed via irregularities in the gen-
+tuations in the Penning trap magnetic field between consecu-                        erally smooth trends of two-neutron separation energies,
+tive reference measurements of a few minutes are considered                         S2n (N, Z) = [ME(Z, N − 2) + 2MEn − ME(Z, N)] c2 , where
+in the analysis [31]. Since the selected reference ion species                      ME(Z, N) represents the mass excess of an isotope with N
+have the same A/q as the ion of interest, mass-dependent                            neutrons and Z protons and MEn is the neutron mass ex-
+shifts effectively become inferior compared to the statistical                      cess. The changes in the slopes of the two-neutron sep-
+uncertainty achieved in the measurements. The analysis of                           aration energies are emphasized by looking at the deriva-
+both methods revealed no count-rate-related frequency shifts,                       tive of S2n , namely the two-neutron empirical shell gap:
+as the rates of the ions of interest were around 0.02, 0.01,                        ∆S2n (Z, N) = S2n (Z, N) − S2n (Z, N + 2). ∆S2n reflects the dif-
+0.004, and 0.001 counts per bunch for 97 Ag, 96 Ag, 96m Ag,                         ference in the single-particle structure. Figure 2(a) and (b)
+and 95 Ag. The final weighted mean frequency ratio R and the                        present the experimental S2n and ∆S2n values from this work,
+deduced atomic masses are summarised and compared to the                            respectively, comparing to existing AME2020 values. With
+Atomic Mass Evaluation 2020 (AME2020) [38, 39] values in                            our high-precision mass measurement of 95 Ag, we can deter-
+Table I.                                                                            mine the empirical neutron shell gap at N = 50 experimentally
+                                                                                    for the first time. This, combined with the updated 96,97 Ag
+   The mass of 95 Ag was measured for the first time and is                         masses, enables characterization of the ground-state binding
+166(400) keV less bound compared to the AME2020 extrap-                             energy trend across the N = 50 shell in silver. The new S2n
+olation. The mass precision for 96 Ag was improved by almost                        values for 97 Ag and 98 Ag are 194.0 keV higher and 145.1
+two orders of magnitude and it was found to be 146(90) keV                          keV lower than the adopted values in AME2020, resulting in
+(1.6σ ) more bound than in AME2020, where an indirect mea-                          the same magnitude of change of the empirical neutron shell-
+surement was used to evaluate its mass. The excitation energy                       gap energies. The S2n value from this work for 99 Ag is in
+of 96m Ag (2+ ) was determined to be 115.0(17) keV. The new                         good agreement with the value from AME2020. The deter-
+mass value for 97 Ag is a factor of 9 more precise and devi-                        mined empirical shell gap energy at N = 50, ∆S2n (97 Ag) =
+ates from AME2020 [38, 39] by 2.6σ . Our result is in good                          5414.7(67) keV, is more than 200 keV larger than that pre-
+agreement with the reported value in [11] but around 14 times                       dicted by AME2020, and a distinct peak appears at N = 50 as
+more precise.
+                                                                                                                                  4
+
+illustrated in Fig. 2(b), giving evidence for the existence of a       While the ∆NNLOGO interaction works reasonably well for
+robust shell closure.                                               the two-neutron shell-gap energies (see Fig. 2.(b)), it does
+   Another relevant feature related to nuclear structure is pair-   not reproduce the magnitude of odd-even effects so well (see
+ing. One of the most robust signatures of pairing in nu-            Fig. 2.(c)). It clearly overestimates the pairing gap at N =
+clei is the odd–even staggering (OES), the so-called pair-          50 and underestimates pairing effects in all other regions.
+ing gap, which can be derived from neutron separation en-           The N3 LO+3Nlnl interaction agrees very well with the ex-
+ergies, Sn (N, Z) = [ME(Z, N − 1) + MEn − ME(Z, N)] c2 , as         perimental pairing gap at N = 50 but, similar to ∆NNLOGO ,
+    (3)
+∆Sn = (−1)N (Sn (Z, N) − Sn (Z, N + 1))/2 (see Fig. 2(c)).          underestimates it in the other regions. The 1.8/2.0(EM) in-
+   We compare our new experimental data with state-of-the-          teraction shows an excellent agreement with the experimen-
+art nuclear models (see Fig. 2), namely ab initio valence-          tal data above N = 50 but for N ≤ 50 it behaves similar
+space in-medium similarity renormalization group (VS-               to ∆NNLOGO . In conclusion, the IMSRG(2) approximation
+IMSRG) calculations [47–49] using the 1.8/2.0(EM) [50,              used in this work, where all operators are truncated at the
+51], N3 LO+3Nlnl [52], and ∆NNLOGO [53] interactions,               two-body level, systematically overestimates the strength of
+the configuration-interaction shell model (CISM) [54] and           the shell closure feature [65].
+the density functional theory (DFT) approach with the UN-              The CISM [54] calculations were performed using the
+EDF0 [55] Skyrme energy density functional.                         Hamiltonian in combination with jj45pna [66] and VMU [67]
+   The ab initio VS-IMSRG [48] model allows us to test nu-          + LS [68] interactions in the model space of proton f5/2 pg9/2
+clear forces in fully open-shell systems. The calculations          orbitals and neutron f5/2 pgdsh11/2 orbitals. As shown in
+start from several two- (NN) and three-nucleon (3N) inter-          green in Fig. 2(a)-(c), the CISM calculations agrees well with
+actions based on chiral effective field theory [56, 57]. The        the experimental data for N = 50 − 54. The N = 50 shell gap is
+1.8/2.0(EM) and N3 LO+3Nlnl interactions are fit to only A ≤ 4      well reproduced but for N ≤50, the trends are different from
+data, but generally reproduce well ground-state energies up to      the experimental data, including our new values and the ex-
+the medium-mass region [52, 58, 59]. In contrast, ∆NNLOGO           trapolated values from AME2020 [39]. While our work and
+includes explicit ∆-isobar degrees of freedom and optimizes         the ab initio calculations indicate a smooth linear decrease in
+NN and 3N forces simultaneously at the N2 LO level to re-           the S2n values for N = 47 − 50, suggesting the absence of a
+produce few-body data as well as saturation of infinite matter.     sub-shell closure below N = 50, the CISM indicates a change
+Working in an initial harmonic-oscillator basis of 15 major         in nuclear structure at N = 47. To further explore the potential
+shells at oscillator frequency h̄ω = 16 MeV, we impose an ad-       presence of an augmented deformed shell closure and possi-
+ditional cut on 3N matrix elements storage E3max = 24 [60].         bly elevated Wigner energy at N = Z = 47, as exemplified in
+We first transform to the Hartree-Fock basis, then use the VS-      [16], the atomic masses of silver isotopes extending beyond
+IMSRG [47, 48] to construct approximate unitary transforma-         N = 47 are desired.
+tions to decouple a core and multi-shell valence-space Hamil-          The DFT calculations were performed in the same man-
+tonian from the full A-body Hamiltonian [61]. We capture ef-        ner as in Ref. [32]. Namely, we used the computer code
+fects of 3N forces between valence nucleons via the ensemble        HFBTHO [69], which solves Hartree-Fock-Bogoliubov equa-
+normal ordering procedure [47], such that a specific valence-       tions in an axially symmetric harmonic oscillator basis, and
+space Hamiltonian is constructed for each nucleus to be stud-       the UNEDF0 [55] Skyrme EDF. The odd-particle nuclei were
+ied. In this work we employ the 80 Zr core with a proton g9/2       computed with the quasiparticle blocking procedure, by using
+and neutron sdg valence space in order to cross N = 50 for the      the equal filling approximation [70]. To assess the predictive
+silver isotopes. The final exact diagonalization was performed      power of the model, we have computed propagated statistical
+using the KS HELL shell-model code [62]. The theoretical un-        errors by utilizing the covariance matrix of the EDF model pa-
+certainty in the present calculations mainly arises from differ-    rameters [71, 72]. The calculations (brown triangles in Fig. 2)
+ences in the three chiral interactions, in particular differences   agree with the experimental S2n values rather well and pro-
+in the partial wave 1 S0 of the nucleon-nucleon force which         duce an excellent agreement with the two-neutron shell-gap
+plays a central role in setting up pairing correlations in nuclei   energy at N = 50. However, the DFT model systematically
+[63].                                                               underestimates the pairing gap (see Fig. 2.(c)), which may
+   The VS-IMSRG predictions of S2n and ∆S2n follow the              stem from too weak pairing correlations. The magnitude of
+                                                                           (3)
+trend of the experimental values rather well but there are off-     the ∆Sn staggering is, however, well produced by the DFT
+sets of a few MeV, in particular for the 1.8/2.0(EM) interac-       model.
+tion, and also for the N3 LO+3Nlnl and ∆NNLOGO interactions            In this work, we also report the first successful identifi-
+in the regions below N = 50 (see Fig. 2(a) and (b)). The ob-        cation and excitation energy measurement of the β -decaying
+served offsets are not unusual as discrepancies of a few MeV        isomer in 96 Ag. The ground and isomeric states (8+ and 2+ , as
+in the S2n values have also been observed in other medium-          experimentally assigned in [73]) were distinguished through
+mass regions [64], potentially arising from the uncertainty         mass differences employing the PI-ICR technique. The 2+
+associated with nuclear forces. The calculations using the          isomeric state to the 8+ ground state ratio was determined
+∆NNLOGO interaction agree best with the experimental S2n            to be 0.366(25), which is consistent with the observation re-
+data and are closest to the experimental ∆S2n at N = 50. All        ported in [74]. In the used fusion-evaporation reaction, the
+ab initio calculations overpredict the two-neutron shell gap at     cross-section for generating the 8+ state is considerably larger
+N = 50.                                                             than that for the lower-spin 2+ isomeric state, aligning with
+                                                                                                                                                                                                                5
+
+                                                                                                                                                                              3
+                                                       32   (a)                                                      12   (b)               AME2020                                (c)             DFT
+                                                                                                                                             this work                      2.5                   CISM
+                                                       30                                                            10
+
+
+                                                                                                                                                                ∆Sn (MeV)
+                                                                                                                                                                              2
+
+                                       S2n(MeV)                                                          ∆S2n(MeV)
+                                                       28                                                            8
+                                                                                                                                                                            1.5
+                                                       26
+                                                                                                                     6                                         (3)            1
+                                                       24
+                                                                                                                     4                                                      0.5
+                                                       22         1.8/2.0(EM)
+                                                       20         N3LO+3Nlnl                                         2                                                        0
+                                                                   ∆NNLOGO
+                                                       18                                                            0                                                      -0.5
+                                                            46 47 48 49 50 51 52 53 54                                    46 47 48 49 50 51 52 53 54                               46 47 48 49 50 51 52 53 54
+                                                                     Neutron number N                                             Neutron number N                                       Neutron number N
+
+
+                                                                                               (3)
+                          FIG. 2. (a) S2n , (b) ∆S2n and (c) ∆Sn of Ag isotopes as a function of neutron number. Our results (red squares) are compared to the
+                          evaluated values from AME2020 (black circles), and predictions      +
+                                                                                                from    DFT (brown), CISM (green), and ab initio calculations with various
+                          Hamiltonians (cyan: N3 LO+3Nlnl ; blue: 1.8/2.0(EM); pink:  0.536 10.536
+                                                                                         ∆NNLO     1+ ). If data from this work or experimental data from AME2020 include
+                                                                                                   GO
+                          the extrapolated data, the data points are indicated with open squares
+                                                                                              +
+                                                                                                   or+ open circles. The error bars illustrate 1σ uncertainty of the data points.
+                                                                                                                           0.470 90.470 9
+
+
+
+
+Excitation energy (MeV)   Excitation energy (MeV)
+                                                    0.35 0.35            0.304 2+
+                                                                               0.304 2+                                                     calculations to odd-odd nuclei, especially beyond the ground
+                                                     0.3 0.3                                                                                state, is very limited, primarily due to the complex proton-
+                                                    0.25 0.25
+                                                           0.223 2+
+                                                                 0.223 2+                      +
+                                                                                       0.223 20.223 2+
+                                                                                                                                            neutron interaction involving unpaired protons and neutrons.
+                                                     0.2 0.2
+                                                    0.15 0.15                                                                +     +
+                                                                                                                                            The precise measurement of the isomeric excitation energy
+                                                                                                              +
+                                                                                                      0.038 20.038 2+0.115 20.115 2         of 96m Ag is noteworthy, as it matches the results of ab ini-
+                                                     0.1 0.1
+                                                    0.05 0.05     +             +              +              +              +
+                                                                                                                                            tio calculations conducted as benchmark tests on odd-odd nu-
+                                                           0.000 8
+                                                                 0.000 8+0.000 8
+                                                                               0.000 8+0.000 80.000 8+0.000 80.000 8+0.000 80.000 8+
+                                                       0 1.8/2.0(EM)
+                                                            0 1.8/2.0(EM)
+                                                                       N3LO+3NN3LO+3NDNNLODGO  NNLOGO CISM CISM EXP EXP                     clei near the proton dripline in the vicinity of 100 Sn. Sim-
+                                                                                  lnl    lnl
+                                                                                                                                            ilarly, level ordering in odd-odd N = 49 94 Rh was recently
+                          FIG. 3. Partial energy level scheme of 96 Ag. The experimen-                                                      verified through excitation energy measurements of its long-
+                          tal data (EXP) is compared to calculated excited states using the                                                 lived isomeric state in combination with theoretical calcula-
+                          1.8/2.0(EM), N3 LO+3Nlnl and ∆NNLOGO interactions, as well as                                                     tions [11], leading to the determination of an 8+ ground state
+                          CISM.                                                                                                             in 94 Rh. Lastly, we note that 96m Ag may function as an astro-
+                                                                                                                                            physical nuclear isomer, referred to as an "astromer", main-
+                                                                                                                                            taining its metastable nature in relevant astrophysical condi-
+                          the observed rate (Fig. 1(b)) [74–76]. We have performed ab                                                       tions [78, 79]. This marks the first precise measurement of the
+                          initio and CISM calculations, and compare their predictions                                                       excitation energy of the isomer of 96 Ag, enabling the ground
+                          to the excitation energy from this work in Fig. 3. CISM pre-                                                      state and isomer of 96 Ag to be treated as separate species in
+                          dicts the occurrence of 8+ and 2+ states through the coupling                                                     astrophysical modeling.
+                          of three proton πg9/2 holes and one νg9/2 neutron hole, with                                                         We have reported direct mass measurements of exotic sil-
+                          a probability of 90%. All models predict an 8+ ground state                                                       ver isotopes 95−97 Ag close to the proton drip line. The two-
+                          and a 2+ isomer, consistent with experimental findings. No-                                                       neutron empirical shell gap for N = 50 has been determined
+                          tably, the theoretical assessments presented in [73, 77] indi-                                                    as 5414.7(67) keV, signifying the most elevated shell gap en-
+                          cate inverted spins for these two states. The CISM excitation                                                     ergy within the experimentally known range from Z = 42 up
+                          energy for the isomer is lower than the experimental value,                                                       to Z = 50. Our new experimental data have enabled the bench-
+                          whereas the ab initio calculations somewhat overestimate it.                                                      marking of calculations from ab initio theory, configuration-
+                          The 1.8/2.0(EM) and ∆NNLOGO calculations agree with the                                                           interaction shell-model and density functional theory for the
+                          experiment to approximately 100 keV, while N3 LO+3Nlnl pre-                                                       proton-rich silver isotopes. These high-precision measure-
+                          dicts a somewhat higher energy, 304 keV. These minor dis-                                                         ments provide crucial information for the development of nu-
+                          crepancies fall well within expected theoretical uncertain-                                                       clear forces to extend these methods to higher accuracy. Our
+                          ties stemming from interaction differences, many-body and                                                         work highlights the scientific capabilities of the new experi-
+                          model-space truncations, and the normal-ordering approxima-                                                       mental method employed here for the first time. The coupling
+                          tion for 3N forces.                                                                                               of the PI-ICR Penning-trap mass spectrometer technique with
+                             The odd-odd nucleus 96 Ag, with three πg9/2 proton holes                                                       the hot cavity catcher laser ion source provides remarkably
+                          and one νg9/2 neutron hole below N = 50, is particularly im-                                                      high sensitivity that enables the direct mass measurements of
+                          portant for understanding the evolution along the N = 49 iso-                                                     exotic isotopes with a production rate of ≈1 count per 10 min-
+                          tones toward the single proton and neutron hole nucleus 98 In.                                                    utes. Future precision mass data for 94 Ag at the N = Z line
+                          Odd-odd nuclei serve as a complementary and rigorous test-                                                        would provide important constraints to guide the ongoing de-
+                          ing ground for ab initio approaches which are predominantly                                                       velopment of ab initio and other theoretical approaches for
+                          focused on even-even and odd-A nuclei, especially in the con-                                                     nuclear structure and help to understand the increased binding
+                          text of drip-line nuclei. Presently, the application of ab initio                                                 predicted by the CISM for 94 Ag.
+                                                                                                                                             6
+
+   We acknowledge the staff of the Accelerator Laboratory of             cil of Canada under grants SAPIN-2018-00027 and RGPAS-
+University of Jyväskylä (JYFL-ACCLAB) for providing sta-                 2018-522453, as well as the Arthur B. McDonald Canadian
+ble online beam. We express gratitude for the productive re-             Astroparticle Physics Research Institute and were performed
+sults stemming from conversations with X. F. Yang. We thank              with an allocation of computing resources on Cedar at West-
+the support by the Academy of Finland under the Finnish                  Grid and The Digital Research Alliance of Canada. Support
+Centre of Excellence Programme 2012-2017 (Nuclear and                    provided by the National Natural Science Foundation of China
+Accelerator Based Physics Research at JYFL) and projects                 (No. 11775277) is appreciated. We acknowledge the CSC-IT
+No. 306980, No. 312544, No. 275389, No. 284516, No.                      Center for Science Ltd., Finland, for the allocation of compu-
+295207, No. 314733, No. 315179, No. 327629, No. 320062,                  tational resources. This work was supported by the German
+No. 339243, No. 354589, No. 345869 and No. 354968.                       Federal Ministry for Education and Research (BMBF) under
+The support by the European Union’s Horizon 2020 research                contracts no. 05P21RGFN1, by the German Research Foun-
+and innovation program under grant No. 771036 (ERC CoG                   dation (DFG) under contract No. SCHE 1969/2-1, by HGS-
+MAIDEN) and No. 861198–LISA–H2020-MSCA-ITN-2019                          HIRe, and by Justus-Liebig-Universität Gießen and GSI un-
+is acknowledged. The VS-IMSRG calculations were sup-                     der the JLU-GSI strategic Helmholtz partnership agreement.
+ported by the U.S. Department of Energy under No. DE-                    The paper was supported by the DAAD Grant No. 57610603.
+FG02-96ER40963 and SciDAC-5 (NUCLEI collaboration),                      Z. Ge and M. Reponen contributed equally to this work.
+and the Natural Sciences and Engineering Research Coun-
+
+
+
+
+ [1] T. Faestermann, M. Górska, and H. Grawe, “The structure of               H. Weick, H.-J. Wollersheim, P. J. Woods, F. Nowacki, and
+     100sn and neighbouring nuclei,” Progress in Particle and Nu-             K. Sieja, “16+ spin-gap isomer in 96 Cd,” Phys. Rev. Lett. 107,
+     clear Physics 69, 85 (2013).                                             172502 (2011).
+ [2] C. B. Hinke, M. Böhmer, P. Boutachkov, T. Faestermann,               [5] P. Davies, H. Grawe, K. Moschner, A. Blazhev, R. Wadsworth,
+     H. Geissel, J. Gerl, R. Gernhäuser, M. Górska, A. Gottardo,              P. Boutachkov, F. Ameil, A. Yagi, H. Baba, T. Bäck,
+     H. Grawe, J. L. Gr˛ebosz, R. Krücken, N. Kurz, Z. Liu, L. Maier,         M. Dewald, P. Doornenbal, T. Faestermann, A. Gengelbach,
+     F. Nowacki, S. Pietri, Z. Podolyák, K. Sieja, K. Steiger,                J. Gerl, R. Gernhäeuser, S. Go, M. Górska, E. Gregor,
+     K. Straub, H. Weick, H. J. Wollersheim, P. J. Woods, N. Al-              T. Isobe, D. Jenkins, H. Hotaka, J. Jolie, I. Kojouharov,
+     Dahan, N. Alkhomashi, A. Ataç, A. Blazhev, N. F. Braun,                  N. Kurz, M. Lewitowicz, G. Lorusso, L. Maier, E. Mer-
+     I. T. Čeliković, T. Davinson, I. Dillmann, C. Domingo-Pardo,           chan, F. Naqvi, H. Nishibata, D. Nishimura, S. Nishimura,
+     P. C. Doornenbal, G. de France, G. F. Farrelly, F. Farinon,              F. Nowacki, N. Pietralla, H. Schaffner, P.-A. Söderström,
+     N. Goel, T. C. Habermann, R. Hoischen, R. Janik, M. Karny,               H. Jung, K. Steiger, T. Sumikama, J. Taprogge, P. Thöle,
+     A. Kaşkaş, I. M. Kojouharov, T. Kröll, Y. Litvinov, S. Myalski,        N. Warr, H. Watanabe, V. Werner, Z. Xu, K. Yoshinaga, and
+     F. Nebel, S. Nishimura, C. Nociforo, J. Nyberg, A. R. Parikh,            Y. Zhu, “The role of core excitations in the structure and decay
+     A. Procházka, P. H. Regan, C. Rigollet, H. Schaffner, C. Schei-          of the 16+ spin-gap isomer in 96 Cd,” Physics Letters B 767,
+     denberger, S. Schwertel, P. A. Söderström, S. J. Steer, A. Stolz,        474 (2017).
+     and P. Strmeň, “Superallowed gamow–teller decay of the dou-         [6] C. Mazzocchi, R. Grzywacz, S. N. Liddick, K. P. Rykaczewski,
+     bly magic nucleus 100 Sn,” Nature 486, 341 (2012).                       H. Schatz, J. C. Batchelder, C. R. Bingham, C. J. Gross, J. H.
+ [3] P. Boutachkov, M. Górska, H. Grawe, A. Blazhev, N. Braun,                Hamilton, J. K. Hwang, S. Ilyushkin, A. Korgul, W. Królas,
+     T. S. Brock, Z. Liu, B. S. Nara Singh, R. Wadsworth, S. Pietri,          K. Li, R. D. Page, D. Simpson, and J. A. Winger, “α decay of
+     C. Domingo-Pardo, I. Kojouharov, L. Cáceres, T. Engert,                  109 I and its implications for the proton decay of 105 Sb and the
+     F. Farinon, J. Gerl, N. Goel, J. Grbosz, R. Hoischen, N. Kurz,           astrophysical rapid proton-capture process,” Phys. Rev. Lett.
+     C. Nociforo, A. Prochazka, H. Schaffner, S. J. Steer, H. Weick,          98, 212501 (2007).
+     H.-J. Wollersheim, T. Faestermann, Z. Podolyák, D. Rudolph,          [7] H. Schatz and W.-J. Ong, “Dependence of x-ray burst models
+     A. Ataç, L. Bettermann, K. Eppinger, F. Finke, K. Geibel,                on nuclear masses,” Astrophys. J. 844, 139 (2017).
+     A. Gottardo, C. Hinke, G. Ilie, H. Iwasaki, J. Jolie, R. Krücken,    [8] X. Zhou, M. Wang, Y. H. Zhang, Y. A. Litvinov, Z. Meisel,
+     E. Merchán, J. Nyberg, M. Pfützner, P. H. Regan, P. Reiter,              K. Blaum, X. H. Zhou, S. Q. Hou, K. A. Li, H. S. Xu, R. J.
+     S. Rinta-Antila, C. Scholl, P.-A. Söderström, N. Warr, P. J.             Chen, H. Y. Deng, C. Y. Fu, W. W. Ge, J. J. He, W. J. Huang,
+     Woods, F. Nowacki, and K. Sieja, “High-spin isomers in 96 Ag:            H. Y. Jiao, H. F. Li, J. G. Li, T. Liao, S. A. Litvinov, M. L.
+     Excitations across the z = 38 and z = 50, n = 50 closed shells,”         Liu, Y. F. Niu, P. Shuai, J. Y. Shi, Y. N. Song, M. Z. Sun,
+     Phys. Rev. C 84, 044311 (2011).                                          Q. Wang, Y. M. Xing, X. Xu, F. R. Xu, X. L. Yan, J. C. Yang,
+ [4] B. S. Nara Singh, Z. Liu, R. Wadsworth, H. Grawe, T. S. Brock,           Y. Yu, Q. Yuan, Y. J. Yuan, Q. Zeng, M. Zhang, and S. Zhang,
+     P. Boutachkov, N. Braun, A. Blazhev, M. Górska, S. Pietri,               “Mass measurements show slowdown of rapid proton capture
+     D. Rudolph, C. Domingo-Pardo, S. J. Steer, A. Ataç, L. Bet-              process at waiting-point nucleus 64 Ge,” Nature Physics (2023),
+     termann, L. Cáceres, K. Eppinger, T. Engert, T. Faestermann,             10.1038/s41567-023-02034-2.
+     F. Farinon, F. Finke, K. Geibel, J. Gerl, R. Gernhäuser, N. Goel,    [9] J. Erler, N. Birge, M. Kortelainen, W. Nazarewicz, E. Olsen,
+     A. Gottardo, J. Grȩbosz, C. Hinke, R. Hoischen, G. Ilie,                A. M. Perhac, and M. Stoitsov, “The limits of the nuclear land-
+     H. Iwasaki, J. Jolie, A. Kaşkaş, I. Kojouharov, R. Krücken,            scape,” Nature 486, 509 (2012).
+     N. Kurz, E. Merchán, C. Nociforo, J. Nyberg, M. Pfützner,           [10] M. Mougeot, D. Atanasov, J. Karthein, R. N. Wolf, P. As-
+     A. Prochazka, Z. Podolyák, P. H. Regan, P. Reiter, S. Rinta-             cher, K. Blaum, K. Chrysalidis, G. Hagen, J. D. Holt, W. J.
+     Antila, C. Scholl, H. Schaffner, P.-A. Söderström, N. Warr,              Huang, G. R. Jansen, I. Kulikov, Y. A. Litvinov, D. Lun-
+                                                                                                                                               7
+
+     ney, V. Manea, T. Miyagi, T. Papenbrock, L. Schweikhard,                 of As Se, and Br nuclei, and their implication on the proton-
+     A. Schwenk, T. Steinsberger, S. R. Stroberg, Z. H. Sun,                  neutron interaction strength toward the N = Z line,” Phys. Rev.
+     A. Welker, F. Wienholtz, S. G. Wilkins, and K. Zuber, “Mass              C 103, 034319 (2021).
+     measurements of 99−101 In challenge ab initio nuclear theory of     [16] A. Hamaker, E. Leistenschneider, R. Jain, G. Bollen, S. A. Giu-
+     the nuclide 100 Sn,” Nature Physics 17, 1099 (2021).                     liani, K. Lund, W. Nazarewicz, L. Neufcourt, C. R. Nicoloff,
+[11] A. Mollaebrahimi, C. Hornung, T. Dickel, D. Amanbayev,                   D. Puentes, R. Ringle, C. S. Sumithrarachchi, and I. T. Yandow,
+     G. Kripko-Koncz, W. R. Plaß, S. Ayet San Andrés, S. Beck,                “Precision mass measurement of lightweight self-conjugate nu-
+     A. Blazhev, J. Bergmann, H. Geissel, M. Górska, H. Grawe,                cleus 80Zr,” Nature Physics 17, 1408 (2021).
+     F. Greiner, E. Haettner, N. Kalantar-Nayestanaki, I. Miskun,        [17] E. Caurier, G. Martínez-Pinedo, F. Nowacki, A. Poves, and
+     F. Nowacki, C. Scheidenberger, S. Bagchi, D. L. Balaban-                 A. P. Zuker, “The shell model as a unified view of nuclear struc-
+     ski, Z. Brencic, O. Charviakova, P. Constantin, M. De-                   ture,” Rev. Mod. Phys. 77, 427 (2005).
+     hghan, J. Ebert, L. Gröf, O. Hall, M. N. Harakeh, S. Kaur,          [18] G. Lorusso, A. Becerril, A. Amthor, T. Baumann, D. Bazin,
+     A. Kankainen, R. Knöbel, D. A. Kostyleva, N. Kurkova,                    J. S. Berryman, B. A. Brown, R. H. Cyburt, H. L. Crawford,
+     N. Kuzminchuk, I. Mardor, D. Nichita, J.-H. Otto, Z. Patyk,              A. Estrade, A. Gade, T. Ginter, C. J. Guess, M. Hausmann,
+     S. Pietri, S. Purushothaman, M. P. Reiter, A.-K. Rink,                   G. W. Hitt, P. F. Mantica, M. Matos, R. Meharchand, K. Mi-
+     H. Roesch, A. Spătaru, G. Stanic, A. State, Y. K. Tanaka,               namisono, F. Montes, G. Perdikakis, J. Pereira, M. Portillo,
+     M. Vencelj, H. Weick, J. S. Winfield, M. I. Yavor, and J. Zhao,          H. Schatz, K. Smith, J. Stoker, A. Stolz, and R. G. T. Zegers,
+     “Studying gamow-teller transitions and the assignment of iso-            “β -delayed proton emission in the 100 Sn region,” Phys. Rev. C
+     meric and ground states at N=50,” Physics Letters B 839,                 86, 014313 (2012).
+     137833 (2023).                                                      [19] T. Togashi, Y. Tsunoda, T. Otsuka, N. Shimizu, and M. Honma,
+[12] F. Wienholtz, D. Beck, K. Blaum, C. Borgmann, M. Bre-                    “Novel shape evolution in sn isotopes from magic numbers 50
+     itenfeldt, R. B. Cakirli, S. George, F. Herfurth, J. D. Holt,            to 82,” Phys. Rev. Lett. 121, 062501 (2018).
+     M. Kowalska, S. Kreim, D. Lunney, V. Manea, J. Menéndez,            [20] D. Lubos, J. Park, T. Faestermann, R. Gernhäuser, R. Krücken,
+     D. Neidherr, M. Rosenbusch, L. Schweikhard, A. Schwenk,                  M. Lewitowicz, S. Nishimura, H. Sakurai, D. S. Ahn, H. Baba,
+     J. Simonis, J. Stanja, R. N. Wolf, and K. Zuber, “Masses of              B. Blank, A. Blazhev, P. Boutachkov, F. Browne, I. Če-
+     exotic calcium isotopes pin down nuclear forces,” Nature 498,            liković, G. de France, P. Doornenbal, Y. Fang, N. Fukuda,
+     346 (2013).                                                              J. Giovinazzo, N. Goel, M. Górska, S. Ilieva, N. Inabe,
+[13] S. Michimasa, M. Kobayashi, Y. Kiyokawa, S. Ota, D. S. Ahn,              T. Isobe, A. Jungclaus, D. Kameda, Y. K. Kim, I. Kojouharov,
+     H. Baba, G. P. A. Berg, M. Dozono, N. Fukuda, T. Furuno,                 T. Kubo, N. Kurz, Y. K. Kwon, G. Lorusso, K. Moschner,
+     E. Ideguchi, N. Inabe, T. Kawabata, S. Kawase, K. Kisamori,              D. Murai, I. Nishizuka, Z. Patel, M. M. Rajabali, S. Rice,
+     K. Kobayashi, T. Kubo, Y. Kubota, C. S. Lee, M. Mat-                     H. Schaffner, Y. Shimizu, L. Sinclair, P.-A. Söderström,
+     sushita, H. Miya, A. Mizukami, H. Nagakura, D. Nishimura,                K. Steiger, T. Sumikama, H. Suzuki, H. Takeda, Z. Wang,
+     H. Oikawa, H. Sakai, Y. Shimizu, A. Stolz, H. Suzuki,                    N. Warr, H. Watanabe, J. Wu, and Z. Xu, “Improved value
+     M. Takaki, H. Takeda, S. Takeuchi, H. Tokieda, T. Ue-                    for the gamow-teller strength of the 100 Sn beta decay,” Phys.
+     saka, K. Yako, Y. Yamaguchi, Y. Yanagisawa, R. Yokoyama,                 Rev. Lett. 122, 222502 (2019).
+     K. Yoshida, and S. Shimoura, “Magic nature of neutrons in           [21] V. Somà, P. Navrátil, F. Raimondi, C. Barbieri, and T. Duguet,
+     54 Ca: First mass measurements of 55−57 Ca,” Phys. Rev. Lett.            “Novel chiral hamiltonian and observables in light and
+     121, 022506 (2018).                                                      medium-mass nuclei,” Phys. Rev. C 101, 014318 (2020).
+[14] E. Leistenschneider, M. P. Reiter, S. Ayet San Andrés,              [22] J. Park, R. Krücken, A. Blazhev, D. Lubos, R. Gernhäuser,
+     B. Kootte, J. D. Holt, P. Navrátil, C. Babcock, C. Barbieri,             M. Lewitowicz, S. Nishimura, D. S. Ahn, H. Baba, B. Blank,
+     B. R. Barquest, J. Bergmann, J. Bollig, T. Brunner, E. Dun-              P. Boutachkov, F. Browne, I. Čeliković, G. de France, P. Door-
+     ling, A. Finlay, H. Geissel, L. Graham, F. Greiner, H. Herg-             nenbal, T. Faestermann, Y. Fang, N. Fukuda, J. Giovinazzo,
+     ert, C. Hornung, C. Jesch, R. Klawitter, Y. Lan, D. Lascar,              N. Goel, M. Górska, H. Grawe, S. Ilieva, N. Inabe, T. Isobe,
+     K. G. Leach, W. Lippert, J. E. McKay, S. F. Paul, A. Schwenk,            A. Jungclaus, D. Kameda, G. D. Kim, Y.-K. Kim, I. Ko-
+     D. Short, J. Simonis, V. Somà, R. Steinbrügge, S. R. Stroberg,           jouharov, T. Kubo, N. Kurz, Y. K. Kwon, G. Lorusso,
+     R. Thompson, M. E. Wieser, C. Will, M. Yavor, C. Andreoiu,               K. Moschner, D. Murai, I. Nishizuka, Z. Patel, M. M. Rajabali,
+     T. Dickel, I. Dillmann, G. Gwinner, W. R. Plaß, C. Scheiden-             S. Rice, H. Sakurai, H. Schaffner, Y. Shimizu, L. Sinclair, P.-A.
+     berger, A. A. Kwiatkowski, and J. Dilling, “Dawning of the               Söderström, K. Steiger, T. Sumikama, H. Suzuki, H. Takeda,
+     N = 32 shell closure seen through precision mass measure-                Z. Wang, H. Watanabe, J. Wu, and Z. Y. Xu, “Spectroscopy of
+     ments of neutron-rich titanium isotopes,” Phys. Rev. Lett. 120,          99 Cd and 101 In from β decays of 99 In and 101 Sn,” Phys. Rev. C
+     062503 (2018).                                                           102, 014304 (2020).
+[15] I. Mardor, S. A. S. Andrés, T. Dickel, D. Amanbayev, S. Beck,       [23] C. Hornung, D. Amanbayev, I. Dedes, G. Kripko-Koncz,
+     J. Bergmann, H. Geissel, L. Gröf, E. Haettner, C. Hor-                   I. Miskun, N. Shimizu, S. Ayet San Andrés, J. Bergmann,
+     nung, N. Kalantar-Nayestanaki, G. Kripko-Koncz, I. Miskun,               T. Dickel, J. Dudek, J. Ebert, H. Geissel, M. Górska,
+     A. Mollaebrahimi, W. R. Plaß, C. Scheidenberger, H. We-                  H. Grawe, F. Greiner, E. Haettner, T. Otsuka, W. R. Plaß,
+     ick, S. Bagchi, D. L. Balabanski, A. A. Bezbakh, Z. Bren-                S. Purushothaman, A.-K. Rink, C. Scheidenberger, H. Weick,
+     cic, O. Charviakova, V. Chudoba, P. Constantin, M. Dehghan,              S. Bagchi, A. Blazhev, O. Charviakova, D. Curien, A. Finlay,
+     A. S. Fomichev, L. V. Grigorenko, O. Hall, M. N. Harakeh, J.-P.          S. Kaur, W. Lippert, J.-H. Otto, Z. Patyk, S. Pietri, Y. K. Tanaka,
+     Hucka, A. Kankainen, O. Kiselev, R. Knöbel, D. A. Kostyleva,             Y. Tsunoda, and J. S. Winfield, “Isomer studies in the vicinity
+     S. A. Krupko, N. Kurkova, N. Kuzminchuk, I. Mukha, I. A.                 of the doubly-magic nucleus 100 Sn: Observation of a new low-
+     Muzalevskii, D. Nichita, C. Nociforo, Z. Patyk, M. Pfützner,             lying isomeric state in 97 Ag,” Physics Letters B 802, 135200
+     S. Pietri, S. Purushothaman, M. P. Reiter, H. Roesch, F. Schirru,        (2020).
+     P. G. Sharov, A. Spătaru, G. Stanic, A. State, Y. K. Tanaka,       [24] Z. H. Sun, G. Hagen, G. R. Jansen, and T. Papenbrock, “Effec-
+     M. Vencelj, M. I. Yavor, and J. Zhao, “Mass measurements                 tive shell-model interaction for nuclei “southeast” of 100 Sn,”
+                                                                                                                                             8
+
+     Phys. Rev. C 104, 064310 (2021).                                        J. Äystö, “JYFLTRAP: Mass spectrometry and isomerically
+[25] A. P. Zuker, “Quadrupole dominance in the light sn and in the           clean beams,” Acta Physica Polonica B 39, 445 (2008).
+     cd isotopes,” Phys. Rev. C 103, 024322 (2021).                     [38] W. Huang, M. Wang, F. Kondev, G. Audi, and S. Naimi, “The
+[26] T. Eronen, V. S. Kolhinen, V. V. Elomaa, D. Gorelov, U. Hager,          AME 2020 atomic mass evaluation (I). evaluation of input data,
+     J. Hakala, A. Jokinen, A. Kankainen, P. Karvonen, S. Kopecky,           and adjustment procedures∗ ,” Chinese Physics C 45, 030002
+     I. D. Moore, H. Penttilä, S. Rahaman, S. Rinta-Antila, J. Ris-          (2021).
+     sanen, A. Saastamoinen, J. Szerypo, C. Weber, and J. Äystö,        [39] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     “JYFLTRAP: A Penning trap for precision mass spectroscopy               “The AME 2020 atomic mass evaluation (II). tables, graphs
+     and isobaric purification,” European Physical Journal A 48, 1           and references∗ ,” Chinese Physics C 45, 030003 (2021).
+     (2012).                                                            [40] M. König, G. Bollen, H. J. Kluge, T. Otto, and J. Szerypo,
+[27] I. D. Moore, P. Dendooven, and J. Ärje, “The IGISOL tech-               “Quadrupole excitation of stored ion motion at the true cy-
+     nique - three decades of developments,” Hyperfine Interactions          clotron frequency,” International Journal of Mass Spectrometry
+     223, 17 (2014).                                                         and Ion Processes 142, 95 (1995).
+[28] M. Reponen, I. D. Moore, I. Pohjalainen, S. Rothe, M. Savo-        [41] G. Gräff, H. Kalinowsky, and J. Traut, “A direct determina-
+     nen, V. Sonnenschein, and A. Voss, “An inductively heated hot           tion of the proton electron mass ratio,” Zeitschrift für Physik
+     cavity catcher laser ion source,” Review of Scientific Instru-          A: Atoms and Nuclei 297, 35 (1980).
+     ments 86, 123501 (2015), https://pubs.aip.org/aip/rsi/article-     [42] S. George, K. Blaum, F. Herfurth, A. Herlert, M. Kretzschmar,
+     pdf/doi/10.1063/1.4936569/15838837/123501_1_online.pdf.                 S. Nagy, S. Schwarz, L. Schweikhard, and C. Yazidjian,
+[29] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Goncharov,                “The Ramsey method in high-precision mass spectrometry with
+     E. Minaya Ramirez, D. A. Nesterenko, Y. N. Novikov,                     Penning traps: Experimental results,” International Journal of
+     and L. Schweikhard, “Phase-imaging ion-cyclotron-resonance              Mass Spectrometry 264, 110 (2007), arXiv:0701236 [physics].
+     measurements for short-lived nuclides,” Physical Review Let-       [43] S. George, S. Baruah, B. Blank, K. Blaum, M. Breiten-
+     ters 110, 82501 (2013).                                                 feldt, U. Hager, F. Herfurth, A. Herlert, A. Kellerbauer, H. J.
+[30] D. A. Nesterenko, T. Eronen, A. Kankainen, L. Canete, A. Joki-          Kluge, M. Kretzschmar, D. Lunney, R. Savreux, S. Schwarz,
+     nen, I. D. Moore, H. Penttilä, S. Rinta-Antila, A. de Roubin,           L. Schweikhard, and C. Yazidjian, “Ramsey method of sep-
+     and M. Vilen, “Phase-Imaging Ion-Cyclotron-Resonance tech-              arated oscillatory fields for high-precision Penning trap mass
+     nique at the JYFLTRAP double Penning trap mass spectrome-               spectrometry,” Physical Review Letters 98, 162501 (2007).
+     ter,” European Physical Journal A 54, 0 (2018).                    [44] M. Kretzschmar, “The Ramsey method in high-precision mass
+[31] Nesterenko, D. A., Eronen, T., Ge, Z., Kankainen, A., and               spectrometry with Penning traps: Theoretical foundations,” In-
+     Vilen, M., “Study of radial motion phase advance during mo-             ternational Journal of Mass Spectrometry 264, 122 (2007).
+     tion excitations in a Penning trap and accuracy of jyfltrap mass   [45] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese, T. Ero-
+     spectrometer,” Eur. Phys. J. A 57, 302 (2021).                          nen, M. Goncharov, M. Höcker, J. Ketter, E. M. Ramirez, D. A.
+[32] M. Reponen, R. P. de Groote, L. Al Ayoubi, O. Beliuskina,               Nesterenko, Y. N. Novikov, and L. Schweikhard, “A phase-
+     M. L. Bissell, P. Campbell, L. Cañete, B. Cheal, K. Chrysa-             imaging technique for cyclotron-frequency measurements,” Ap-
+     lidis, C. Delafosse, A. de Roubin, C. S. Devlin, T. Eronen,             plied Physics B: Lasers and Optics 114, 107 (2014).
+     R. F. Garcia Ruiz, S. Geldhof, W. Gins, M. Hukkanen, P. Im-        [46] A. Kramida, Yu. Ralchenko, J. Reader, and and NIST ASD
+     gram, A. Kankainen, M. Kortelainen, Á. Koszorús, S. Kujan-              Team, NIST Atomic Spectra Database (ver. 5.8), [Online].
+     pää, R. Mathieson, D. A. Nesterenko, I. Pohjalainen, M. Vilén,          Available: https://physics.nist.gov/asd [2021,
+     A. Zadvornaya, and I. D. Moore, “Evidence of a sudden in-               January 19]. National Institute of Standards and Technology,
+     crease in the nuclear size of proton-rich silver-96,” Nature            Gaithersburg, MD. (2020).
+     Communications 12, 4596 (2021).                                    [47] S. R. Stroberg, A. Calci, H. Hergert, J. D. Holt, S. K. Bogner,
+[33] P. Karvonen, I. D. Moore, T. Sonoda, T. Kessler, H. Penttilä,           R. Roth, and A. Schwenk, “Nucleus-dependent valence-space
+     K. Peräjärvi, P. Ronkanen, and J. Äystö, “A sextupole ion beam          approach to nuclear structure,” Phys. Rev. Lett. 118, 032502
+     guide to improve the efficiency and beam quality at IGISOL,”            (2017).
+     Nuclear Instruments and Methods in Physics Research, Sec-          [48] S. R. Stroberg, S. K. Bogner, H. Hergert, and J. D. Holt, “Non-
+     tion B: Beam Interactions with Materials and Atoms 266, 4794            Empirical Interactions for the Nuclear Shell Model: An Up-
+     (2008).                                                                 date,” Ann. Rev. Nucl. Part. Sci. 69, 307 (2019).
+[34] M. Vilén, L. Canete, B. Cheal, A. Giatzoglou, R. de Groote,        [49] B. Hu, W. Jiang, T. Miyagi, Z. Sun, A. Ekström, C. Forssén,
+     A. de Roubin, T. Eronen, S. Geldhof, A. Jokinen, A. Kankainen,          G. Hagen, J. D. Holt, T. Papenbrock, S. R. Stroberg, and I. Ver-
+     I. Moore, D. Nesterenko, H. Penttilä, I. Pohjalainen, M. Repo-          non, “Ab initio predictions link the neutron skin of 208 Pb to nu-
+     nen, and S. Rinta-Antila, “A new off-line ion source facility           clear forces,” Nature Phys. 18, 1196 (2022).
+     at igisol,” Nucl. Instrum. Meth. Phys. Res. Sect. B 463, 382       [50] K. Hebeler, S. K. Bogner, R. J. Furnstahl, A. Nogga, and
+     (2020).                                                                 A. Schwenk, “Improved nuclear matter calculations from chi-
+[35] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Campbell,             ral low-momentum interactions,” Phys. Rev. C 83, 031301(R)
+     and E. C. Cochrane, “Beam cooler for low-energy radioactive             (2011).
+     ions,” Nuclear Instruments and Methods in Physics Research,        [51] J. Simonis, S. R. Stroberg, K. Hebeler, J. D. Holt, and
+     Section A: Accelerators, Spectrometers, Detectors and Associ-           A. Schwenk, “Saturation with chiral interactions and conse-
+     ated Equipment 469, 244 (2001).                                         quences for finite nuclei,” Phys. Rev. C 96, 014303 (2017).
+[36] G. Savard, S. Becker, G. Bollen, H. J. Kluge, R. B. Moore,         [52] V. Somà, P. Navrátil, F. Raimondi, C. Barbieri, and T. Duguet,
+     T. Otto, L. Schweikhard, H. Stolzenberg, and U. Wiess, “A new           “Novel chiral hamiltonian and observables in light and
+     cooling technique for heavy ions in a Penning trap,” Physics            medium-mass nuclei,” Phys. Rev. C 101, 014318 (2020).
+     Letters A 158, 247 (1991).                                         [53] W. G. Jiang, A. Ekström, C. Forssén, G. Hagen, G. R. Jansen,
+[37] T. Eronen, V. V. Elomaa, U. Hager, J. Hakala, A. Jokinen,               and T. Papenbrock, “Accurate bulk properties of nuclei from
+     A. Kankainen, S. Rahaman, J. Rissanen, C. Weber, and                    A = 2 to ∞ from potentials with ∆ isobars,” Phys. Rev. C 102,
+                                                                                                                                             9
+
+     054301 (2020).                                                           the skyrme-hartree-fock-bogoliubov equations using the trans-
+[54] M. Liu and C. Yuan, “Recent progress in con-                             formed harmonic oscillator basis (ii) hfbtho v2.00d: A new ver-
+     figuration–interaction       shell     model,”      International        sion of the program,” Computer Physics Communications 184,
+     Journal of Modern Physics E 0, 2330003 (2023),                           1592 (2013).
+     https://doi.org/10.1142/S0218301323300035.                          [70] S. Perez-Martin and L. M. Robledo, “Microscopic justifica-
+[55] M. Kortelainen, T. Lesinski, J. Moré, W. Nazarewicz, J. Sarich,          tion of the equal filling approximation,” Physical Review C 78,
+     N. Schunck, M. V. Stoitsov, and S. Wild, “Nuclear energy den-            014304 (2008).
+     sity optimization,” Physical Review C 82, 024313 (2010).            [71] Y. Gao, J. Dobaczewski, M. Kortelainen, J. Toivanen, and
+[56] E. Epelbaum, H.-W. Hammer, and U.-G. Meißner, “Modern                    D. Tarpanov, “Propagation of uncertainties in the skyrme
+     Theory of Nuclear Forces,” Rev. Mod. Phys. 81, 1773 (2009),              energy-density-functional model,” Phys. Rev. C 87, 034324
+     0811.1338.                                                               (2013).
+[57] R. Machleidt and D. R. Entem, “Chiral effective field theory        [72] T. Haverinen and M. Kortelainen, “Uncertainty propagation
+     and nuclear forces,” Phys. Rep. 503, 1 (2011), 1105.2919.                within the unedf models,” Journal of Physics G: Nuclear and
+[58] T. D. Morris, J. Simonis, S. R. Stroberg, C. Stumpf, G. Ha-              Particle Physics 44, 044008 (2017).
+     gen, J. D. Holt, G. R. Jansen, T. Papenbrock, R. Roth, and          [73] J. Park, R. Krücken, D. Lubos, R. Gernhäuser, M. Lewitow-
+     A. Schwenk, “Structure of the lightest tin isotopes,” Phys. Rev.         icz, S. Nishimura, D. S. Ahn, H. Baba, B. Blank, A. Blazhev,
+     Lett. 120, 152503 (2018).                                                P. Boutachkov, F. Browne, I. Čeliković, G. de France, P. Door-
+[59] S. R. Stroberg, J. D. Holt, A. Schwenk, and J. Simonis, “Ab              nenbal, T. Faestermann, Y. Fang, N. Fukuda, J. Giovinazzo,
+     Initio Limits of Atomic Nuclei,” Phys. Rev. Lett. 126, 022501            N. Goel, M. Górska, H. Grawe, S. Ilieva, N. Inabe, T. Isobe,
+     (2021).                                                                  A. Jungclaus, D. Kameda, G. D. Kim, Y.-K. Kim, I. Ko-
+[60] T. Miyagi, S. R. Stroberg, P. Navrátil, K. Hebeler, and J. D.            jouharov, T. Kubo, N. Kurz, Y. K. Kwon, G. Lorusso,
+     Holt, “Converged ab initio calculations of heavy nuclei,” Phys.          K. Moschner, D. Murai, I. Nishizuka, Z. Patel, M. M. Rajabali,
+     Rev. C 105, 014302 (2022).                                               S. Rice, H. Sakurai, H. Schaffner, Y. Shimizu, L. Sinclair, P.-A.
+[61] T. Miyagi, S. R. Stroberg, J. D. Holt, and N. Shimizu, “Ab               Söderström, K. Steiger, T. Sumikama, H. Suzuki, H. Takeda,
+     initio multishell valence-space Hamiltonians and the island of           Z. Wang, H. Watanabe, J. Wu, and Z. Y. Xu, “New and com-
+     inversion,” Phys. Rev. C 102, 034320 (2020).                             prehensive β - and β p-decay spectroscopy results in the vicinity
+[62] N. Shimizu, T. Mizusaki, Y. Utsuno, and Y. Tsunoda, “Thick-              of 100 Sn,” Phys. Rev. C 99, 034313 (2019).
+     restart block Lanczos method for large-scale shell-model cal-       [74] L. Batist, J. Döring, I. Mukha, C. Plettner, C. Bingham,
+     culations,” Comput. Phys. Commun. 244, 372 (2019).                       R. Borcea, M. Gierlik, H. Grawe, K. Hauschild, Z. Janas,
+[63] A. Ekström, C. Forssén, G. Hagen, G. R. Jansen, T. Papenbrock,           I. Johnstone, M. Karny, M. Kavatsyuk, R. Kirchner, M. L.
+     and Z. H. Sun, “How chiral forces shape neutron-rich Ne and              Commara, C. Mazzocchi, F. Moroz, J. Pavan, A. Płochocki,
+     Mg nuclei,” (2023), arXiv:2305.06955 [nucl-th].                          E. Roeckl, B. Salvachúa, K. Schmidt, R. Schwengner, L. Sk-
+[64] V. Somà, P. Navrátil, F. Raimondi, C. Barbieri, and T. Duguet,           ouras, S. Tabor, and M. Wiedeking, “Isomerism in 96ag and
+     “Novel chiral hamiltonian and observables in light and                   non-yrast levels in 96pd and 95rh, studied in beta decay,” Nu-
+     medium-mass nuclei,” Phys. Rev. C 101, 014318 (2020).                    clear Physics A 720, 245 (2003).
+[65] R. Taniuchi, C. Santamaria, P. Doornenbal, A. Obertelli,            [75] C. Weber, V.-V. Elomaa, R. Ferrer, C. Fröhlich, D. Acker-
+     K. Yoneda, G. Authelet, H. Baba, D. Calvet, F. Château,                  mann, J. Äystö, G. Audi, L. Batist, K. Blaum, M. Block,
+     A. Corsi, A. Delbart, J.-M. Gheller, A. Gillibert, J. D.                 A. Chaudhuri, M. Dworschak, S. Eliseev, T. Eronen, U. Hager,
+     Holt, T. Isobe, V. Lapoux, M. Matsushita, J. Menéndez,                   J. Hakala, F. Herfurth, F. P. Heßberger, S. Hofmann, A. Joki-
+     S. Momiyama, T. Motobayashi, M. Niikura, F. Nowacki,                     nen, A. Kankainen, H.-J. Kluge, K. Langanke, A. Martín,
+     K. Ogata, H. Otsu, T. Otsuka, C. Péron, S. Péru, A. Peyaud,              G. Martínez-Pinedo, M. Mazzocco, I. D. Moore, J. B. Neu-
+     E. C. Pollacco, A. Poves, J.-Y. Roussé, H. Sakurai, A. Schwenk,          mayr, Y. N. Novikov, H. Penttilä, W. R. Plaß, A. V. Popov,
+     Y. Shiga, J. Simonis, S. R. Stroberg, S. Takeuchi, Y. Tsun-              S. Rahaman, T. Rauscher, C. Rauth, J. Rissanen, D. Rodríguez,
+     oda, T. Uesaka, H. Wang, F. Browne, L. X. Chung, Z. Dom-                 A. Saastamoinen, C. Scheidenberger, L. Schweikhard, D. M.
+     bradi, S. Franchoo, F. Giacoppo, A. Gottardo, K. Hadyńska-              Seliverstov, T. Sonoda, F.-K. Thielemann, P. G. Thirolf, and
+     Kl˛ek, Z. Korkulu, S. Koyama, Y. Kubota, J. Lee, M. Lettmann,            G. K. Vorobjev, “Mass measurements in the vicinity of the rp-
+     C. Louchart, R. Lozeva, K. Matsui, T. Miyazaki, S. Nishimura,            process and the ν p-process paths with the penning trap facili-
+     L. Olivier, S. Ota, Z. Patel, E. Şahin, C. Shand, P.-A. Söder-          ties jyfltrap and shiptrap,” Phys. Rev. C 78, 054310 (2008).
+     ström, I. Stefan, D. Steppenbeck, T. Sumikama, D. Suzuki,           [76] R. Bass, Nuclear reactions with heavy ions (Springer, Germany,
+     Z. Vajta, V. Werner, J. Wu, and Z. Y. Xu, “78 Ni revealed as             1980).
+     a doubly magic stronghold against nuclear deformation,” Na-         [77] A. D. Becerril, G. Lorusso, A. M. Amthor, T. Baumann,
+     ture 569, 53 (2019).                                                     D. Bazin, J. S. Berryman, B. A. Brown, H. L. Crawford,
+[66] M. Hjorth-Jensen, T. T. Kuo, and E. Osnes, “Realistic effec-             A. Estrade, A. Gade, T. Ginter, C. J. Guess, M. Hausmann,
+     tive interactions for nuclear systems,” Physics Reports 261, 125         G. W. Hitt, P. F. Mantica, M. Matos, R. Meharchand, K. Mi-
+     (1995).                                                                  namisono, F. Montes, G. Perdikakis, J. Pereira, M. Portillo,
+[67] T. Otsuka, T. Suzuki, M. Honma, Y. Utsuno, N. Tsunoda,                   H. Schatz, K. Smith, J. Stoker, A. Stolz, and R. G. T. Zegers,
+     K. Tsukiyama, and M. Hjorth-Jensen, “Novel features of nu-               “High-spin µs isomeric states in 96Ag,” Phys. Rev. C 84,
+     clear forces and shell evolution in exotic nuclei,” Phys. Rev.           041303 (2011).
+     Lett. 104, 012501 (2010).                                           [78] G. W. Misch, S. K. Ghorui, P. Banerjee, Y. Sun, and M. R.
+[68] G. Bertsch, J. Borysowicz, H. McManus, and W. Love, “In-                 Mumpower, “Astromers: Nuclear isomers in astrophysics*,”
+     teractions for inelastic scattering derived from realistic poten-        The Astrophysical Journal Supplement Series 252, 2 (2020).
+     tials,” Nuclear Physics A 284, 399 (1977).                          [79] G. W. Misch and M. R. Mumpower, “Astromers: status and
+[69] M. Stoitsov, N. Schunck, M. Kortelainen, N. Michel, H. Nam,              prospects,” The European Physical Journal Special Topics
+     E. Olsen, J. Sarich, and S. Wild, “Axially deformed solution of          (2024), 10.1140/epjs/s11734-024-01136-z.
+

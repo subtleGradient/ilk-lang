@@ -1,0 +1,61 @@
+=== MODULE 00: FIRST-PRINCIPLES PART II BANK BUILDER ===
+  1. Unfolded Strings : (r_t/L)_n = 0.014954337 | L_p = 8.1195 > L_n = 8.1083 fm | T_rot = 81.68 MeV
+  2. A=1 Virial CSB   : gamma_p = 1.68415, gamma_n = 1.68709 -> eta_CSB = 1.00175
+  3. A=2 Calibration  : G_S = 144.80, C_FB = +41.61, G_M = 15.2 (G_B == 0) | SOG max RMS = 3.8149 MeV
+     2H Bound State   : E_d = -2.2246 MeV, P_D = 0.00%, Q_d = +0.0098 fm^2, r_E = 2.208 fm
+     1S0 & M1 Capture : a_np = -23.74 fm, r_0s = 2.80 fm, E_virt = +66.0 keV | sigma_th = 321.4 mb (Exp 332.6)
+     3P Parity Flip   : 25 MeV: +30.73 -> -0.41 deg | 50 MeV: +51.23 -> -1.32 deg
+
+  4. Derived Radial Channels [MeV] Across r:
+     r[fm] |  VC_pn_ev   VC_pn_od   V0_pn_od |  VT_pn_ev   VT_pn_od |  V0_pn_ev
+      0.00 |  +1026.24   +1400.45   +1448.93 |    -0.000     -0.000 |  +1182.25
+      0.25 |   +975.62   +1324.36   +1179.35 |    -2.107     -2.114 |   +927.98
+      0.40 |   +762.14   +1083.61    +819.98 |    +5.583     +5.460 |   +590.84
+      0.80 |    +59.78    +262.51    +291.67 |    +0.836     +0.829 |   +152.08
+      1.20 |    -65.77     +38.95     +29.81 |    -1.702     -1.614 |    -41.94
+      1.50 |    -56.11      +3.07      +3.78 |    -0.339     -0.367 |    -37.99
+      2.20 |    -13.11      +0.10      -0.28 |    -0.096     -0.096 |     -9.70
+
+  5. Exported 385 float64s (3064 chars) — Elapsed: 16.20 s
+STEP12_BANK_B85 = (
+    "c-p1a`8(8W9|!O$Whl#7a*!pDkfmrmRFeDt9#Po})jS?sWZ#v9$b^U_BH2ogr7VqopPKu7nvjG{LzH"
+    "7sqr}NE8cX5yKluFo`Q>%J-`Dk4mHj<clQ;*sH>5x1$+^R#Lr=Jb-lLF;CEU42*$0#4qRV~j9U*x*D"
+    "D$+HJ=E9D%88w{fSK(sQ&-x5hqtcIO48(v;9bW>?}>e6NU6C=={%zeuLc_!_>`$YkBSdJAKa6LA1J3"
+    "?{#KEIlB;E0;V~i<3Fsa<TSS0nlcvUhX)l86naKEr-E*Mq{(oF~F<ih`(UNUCI|gz$XO63|*`UeAdp"
+    "X9x7ewi>V@&tI0AJ+D6z!y^fD8ge_3tzQKlZ7hl=3R@&bp4;vser^PlytH2l9dX<;uYsw@lz}$uiI0"
+    "bQ6rZ$n3b#9|!iDDtw(Vi~?0EeA(418Q5gmaHQLNGgO-8D9&<b!A#23bR>KS+7#os7S+$eQxDyMvEl"
+    "oSD-T_YRlTPH(?I@B=^-}IsH#^UK2;BrPi#HHGIj$a^y3r}*FuKWa$wqHi)qkbrl~+W!Uk=5wyHFfd"
+    "f@L9o52or0|vg$wc=&*419Q>g=SG4$g&&wS+JK4_IvT4)($p;2!;;zeW4dnd2<PRT~A<eqY5okgA>5"
+    "2<$i;&`fQ*_6gQ6>Z3LvM_h~wLUVw%&erE1SVEjC`=db0YcwkrHKx68$!Akb$F}aaOaEdDLEqLDxER"
+    "sqFcg8j`PNb`!3eFt>Le}KOPHYsUEuDxM*Qf*5dTS=p&KE(Xrr&vwx+X?Z%AjX&-vB5gKUS|iJ_`Iu"
+    "M^EeQs{=-hpY@%bE`pHPnBeoACWa&ZNn>Wi0N6wfzH`KE6x2S{Ij}{$4%|o(6XN~)qdME0j$f{W_5G"
+    "30A4sr}!;XvMu98!5ZVxj(`1S(Y@^FphXiUJqidjlm>=wpfye*7<xJLpL8SFggSS5)MW_R_3a>TK&Y"
+    "k>iqNJQL$*b;4LM8Fz%%qKN`<RfPV_X}DcbMWJ})4}e}TvUAQs3n2^9&!tN6eFg45xA#3xQj=JaNw>"
+    "(Lux5<jn`${5fWihQfSsDH3}kZ@Uql&`10MgP~#`PFU)!XQMLS}W;D1kN26}{i}yUF`M-!)i!JN$$M"
+    "z5*<{Kegl7k8qi4xe&l0$mb3`sm}{>u!fSscsXI>N175yXRrJS`rP30MZ2p$ahh=u_$~`K~>4P=DIG"
+    "3pIQ~FOElCxZgbjLzzY2N5WsDkcosK=G}Jq*GNlgkbeov0u8KGegd?ASbj!k?aYRKx>R!s(qt6U#{9"
+    "pwXQ#n~QnubF4wXP(F_nV~%Khl-J*w{!_z|kQ^eN_Q{ev!wxwi5p7NOok#y!K_6=bN++k8Oy2dwTor"
+    "%p6kLdp5*f-$B%m_EUM>RI^}$xl0HzdShsL%x+Q{^m1?&K+?l_KLrR>rI*geuAxtw#hR0u4gIia<@="
+    "9Xm|_ZVa}I?7yaS3ORU=Rn!_9R1=y%mPe??gZ!(M<_i8fWYW#JR!aaqsxp*#c#q~9k?lQfqy)prfww"
+    "`mgvYbPA7T-?D?c_swACl}?<1&)-9(D{my8@++ZnqTuxrna)^fHg*&%>6En@XbgU(s)B9!8v96YzcK"
+    "nFKMTLG-4d8>2ea1xNQ;?7T45g8F+|gV*g!;XNt8ciL*Vkd;HDxAfn?e9FV-{ZBUTi&GPO`9~=o5)M"
+    "-g7HTKa_r9^l1(h{88*6V<mMe;v3-lY>a-^_B%C;|$Zjr{5-zk+>|LWt7bAtyCs}S&(nGu-$M<=3ac"
+    "HFT(vIviz`Li%}c?s<n+R<?~l?U_ew3qzPPopn&q~v4S9H=tJ?Q_dyA$eiq6;>e=>N+`wOU=}w?*e0"
+    "~wqf~DK7LArA|H(wtSHRF1J-b(zG6W`QZ>CD7B*)0OzfOQ4M`LAQ<POGtsR)K{6z$h7ha?~Uy;JvNU"
+    "G_HbSa!iXAJh-5y$L0=`6`J1RNtNeA9V=qjMf2B4RFl_|I`}Nb}w$6dxTNC@;Z-`Re_txcD^EZ}xBs"
+    "s^LHfldrU$BP{gnMinc_^aWg=O|EfGtw)nGZQ<6L1+d~^cz23y3_5P!M%Ht(*|0A)CZscAjt=kID_C"
+    "<llPEmRFKO6u4RSmc2UcE*;sWbK`A-C-F`VBm5W7zrmvykD84^jD*>6I+9exB{q1BZY^@@pFwTwUOt"
+    "1iN%lF{Y6BFo5&=M$1!!-LnGW$jffrcv&D<y`X~4iuGX>fZCq_mNoSV=%{rD$2U&*$3+pxzFf{?NmM"
+    "-KEsthpAn5@6#oB2sd3}^UEemgCa6k>_dAr-TKy)G`N`V1kH=Qw<sUK^m#>K85lUw9edAIXZ%@6Bv6"
+    "3{NO3UiZ5h7u|eT2KTBm(aJw=c6p4@a?_>22f-e7F#n<Dv_ePz8~Ft$kr0eyHgjA4>j$GJQ_Y2a0px"
+    "EUn!}UX+De)t3c`E=+haDL-E*q8<&Cz1D9_J%q!I|32bQC!@sX{m}r%z>47fyq9&6C@g)K?Z?Cjm@O"
+    "N3FnRV8^2_^d-~28V(%qD5h75d>?eK~cxz!2QAKmIml{|*}zH!ao`m4frv&Y>U#kFwinX+Bk?g3P+N"
+    "1??CbD_z&TbIZO9!g8gT96%Ghk^=h$MfHXaH?mYe!Zdub}jPLceTfoxOc2`9X2YCWtet_osc5p?c@^"
+    "aRTBdC?D9X47GCjDR+O-r;;(&he)U)yqkTd|p%TR%&qiQI#n275=WCSGbSS<zz8xNQ+TE$-T!J)a{%"
+    "F`el>k|qXK(w=ZhRk}x310CPSwIwctG?>&H!@HbS`_@#f3e4No&oI7Lb)@bFx4(0sEE*w9*TN@d9-x"
+    "8!-n7%uKOP+qO*-AJS&hym4`?dMGjb=C~kU5H7Iyk|Y6>CDUp`QuxTpD6#1y?;C7jo)xO}`GlI453>"
+    "$ijlk_WPRy9R9%Q^<CfRkZ75asygu7W4A(bb}<|hk6V0h@`oKc&w4d*wermIl5KE$9!i5m*J3&2lXN"
+    "-uS6--WK<{vta>B}1F5FUqg1Ks4W=#YkgV!2Hbkk)ahkROT1i<S*&~$rF`b@<Fc1IJ+&>XUlom_amg"
+    "J$lnV+EtN6NnDK@5aZ+_>Vj${CN;0W@5CXj$ISq4R7f|&2_M0}8Fj(v7u;d~aj#3u3X=$`whO69=By"
+    "2qbHAhhw>Yqn$*!M4O`v7S"
+)

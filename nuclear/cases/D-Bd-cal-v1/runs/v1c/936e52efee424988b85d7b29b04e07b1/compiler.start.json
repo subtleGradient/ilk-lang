@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/nix/store/i5rmk5565kny01vrhrykdzm68j5pgbyz-python3-3.14.10-env/bin/python3",
+    "-B",
+    "/Users/lila/ilk-lanes/dbd-936e52efee424988b85d7b29b04e07b1/nuclear/cases/D-Bd-cal-v1/stages.py",
+    "compiler",
+    "P",
+    "/var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/dbd-ki9ddigc"
+  ],
+  "cap_s": 120,
+  "time_ns": 1796594662771828000
+}

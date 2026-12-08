@@ -1,0 +1,265 @@
+{
+  "case": "H-A6-replay-v1",
+  "freeze": "567bc3913376330f4faa02ae08ffb55b96aa9bda",
+  "hosts": {
+    "tosh": {
+      "qualify": {
+        "status": "complete",
+        "attempt": "60aee15ca2c4451fb0f4d31d65664a87",
+        "hz": "0x1.185b2a07e1956p+51",
+        "gas": {
+          "setup": 9,
+          "solve": 3
+        },
+        "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
+        "machine": "x86_64",
+        "python": "3.12.16",
+        "compiler": "cc (GCC) 16.2.1 20260810",
+        "cold_ns": 678440,
+        "warm_ns": [
+          59,
+          40,
+          29,
+          27,
+          28
+        ]
+      },
+      "C": {
+        "status": "complete",
+        "attempt": "741db7376e454e47bfee7f3a1f451c34",
+        "hz": "0x1.185b2a07e1956p+51",
+        "gas": {
+          "setup": 9,
+          "solve": 3
+        },
+        "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
+        "machine": "x86_64",
+        "python": "3.12.16",
+        "compiler": "cc (GCC) 16.2.1 20260810",
+        "cold_ns": 650861,
+        "warm_ns": [
+          57,
+          49,
+          21,
+          28,
+          28
+        ]
+      },
+      "F": {
+        "status": "complete",
+        "attempt": "9f9c3b281f1d430bb1c3c28ff7a2e24d",
+        "hz": "0x1.185b29fc6408ep+51",
+        "gas": {
+          "setup": 132645,
+          "solve": 14772617
+        },
+        "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
+        "machine": "x86_64",
+        "python": "3.12.16",
+        "compiler": "cc (GCC) 16.2.1 20260810",
+        "cold_ns": 6677066,
+        "warm_ns": [
+          5931718,
+          5931462,
+          5929711,
+          5935196,
+          5932077
+        ]
+      },
+      "U": {
+        "status": "complete",
+        "attempt": "1ccd7b4db8b04e859376e81fa486e201",
+        "hz": "0x1.18824081c9fd8p+51",
+        "gas": {
+          "setup": 2,
+          "solve": 2
+        },
+        "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
+        "machine": "x86_64",
+        "python": "3.12.16",
+        "compiler": "cc (GCC) 16.2.1 20260810",
+        "cold_ns": 644949,
+        "warm_ns": [
+          67,
+          31,
+          19,
+          22,
+          23
+        ]
+      }
+    },
+    "cake": {
+      "qualify": {
+        "status": "complete",
+        "attempt": "c7fc1911499149f69833936aafd21130",
+        "hz": "0x1.185b2a07e1956p+51",
+        "gas": {
+          "setup": 9,
+          "solve": 3
+        },
+        "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "python": "3.14.10",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+        "cold_ns": 66206959,
+        "warm_ns": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C": {
+        "status": "complete",
+        "attempt": "7672ddde53a0494fb19be2ed30fae9d1",
+        "hz": "0x1.185b2a07e1956p+51",
+        "gas": {
+          "setup": 9,
+          "solve": 3
+        },
+        "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "python": "3.14.10",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+        "cold_ns": 41218834,
+        "warm_ns": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "F": {
+        "status": "complete",
+        "attempt": "2856b6454f854581801c5c7a7bce87d2",
+        "hz": "0x1.185b29fc6408ep+51",
+        "gas": {
+          "setup": 132645,
+          "solve": 14772617
+        },
+        "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "python": "3.14.10",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+        "cold_ns": 42136791,
+        "warm_ns": [
+          4589000,
+          4341000,
+          4304000,
+          4306000,
+          4341000
+        ]
+      },
+      "U": {
+        "status": "complete",
+        "attempt": "844bc228411b457da903e2ffaa5ba9e6",
+        "hz": "0x1.18824081c9fd8p+51",
+        "gas": {
+          "setup": 2,
+          "solve": 2
+        },
+        "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "python": "3.14.10",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+        "cold_ns": 39081917,
+        "warm_ns": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "omnik": {
+      "qualify": {
+        "status": "complete",
+        "attempt": "563a06c4de6d46588ca07bf394a105bb",
+        "hz": "0x1.185b2a07e1956p+51",
+        "gas": {
+          "setup": 9,
+          "solve": 3
+        },
+        "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+        "machine": "x86_64",
+        "python": "3.14.10",
+        "compiler": "cc (GCC) 16.2.1 20260810",
+        "cold_ns": 1443548,
+        "warm_ns": [
+          130,
+          41,
+          40,
+          50,
+          40
+        ]
+      },
+      "C": {
+        "status": "complete",
+        "attempt": "7fed1f6f276b40f0bcb72ff2b49f22ee",
+        "hz": "0x1.185b2a07e1956p+51",
+        "gas": {
+          "setup": 9,
+          "solve": 3
+        },
+        "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+        "machine": "x86_64",
+        "python": "3.14.10",
+        "compiler": "cc (GCC) 16.2.1 20260810",
+        "cold_ns": 1036107,
+        "warm_ns": [
+          300,
+          101,
+          80,
+          80,
+          81
+        ]
+      },
+      "F": {
+        "status": "complete",
+        "attempt": "d0027f3f5dcf4709a27650e004ef351e",
+        "hz": "0x1.185b29fc6408ep+51",
+        "gas": {
+          "setup": 132645,
+          "solve": 14772617
+        },
+        "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+        "machine": "x86_64",
+        "python": "3.14.10",
+        "compiler": "cc (GCC) 16.2.1 20260810",
+        "cold_ns": 9924382,
+        "warm_ns": [
+          8786780,
+          7767365,
+          7738821,
+          7790910,
+          7744932
+        ]
+      },
+      "U": {
+        "status": "complete",
+        "attempt": "b3ef0285f5b8440ab9da9301cc0b48bc",
+        "hz": "0x1.18824081c9fd8p+51",
+        "gas": {
+          "setup": 2,
+          "solve": 2
+        },
+        "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+        "machine": "x86_64",
+        "python": "3.14.10",
+        "compiler": "cc (GCC) 16.2.1 20260810",
+        "cold_ns": 817958,
+        "warm_ns": [
+          311,
+          80,
+          70,
+          70,
+          70
+        ]
+      }
+    }
+  },
+  "missing": []
+}

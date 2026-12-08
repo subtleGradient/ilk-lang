@@ -1,0 +1,95 @@
+=== 11. WEAKEST-LINK TOURNAMENTS: Z=3 RINGS (6Li, 7Li, 7Be, 11Li) & 
+12C ===
+  [Nuclide] Architecture                  |  Static V   | Weakest 1N
+ (Who) | Weakest Cut     |  lam2  |S|
+  ------------------------------------------------------------------
+------------------------------------
+  6Li(1+) [4+2]   Textbook a + d           |    -1203.23 |  344.7 p(
+a)     |  339.1 (1p+1n)|rest | 240.2  2.0
+  6Li(1+) [3+3]   Parallel 3H^ + 3He^      |     -910.30 |  127.2 p(
+he)    |  121.5 (1p+2n)|rest |  47.7  2.0
+  6Li(1+) [2+2+2] Tet-Cone 3d Ring         |    -1463.13 |  450.0 n(
+d0)    |  435.6 (1p+1n)|rest | 318.8  2.0
+  6Li(0+) [2+2+2] Chiral Vortex 3d (3563k) |    -1524.85 |  457.5 n(
+d0)    |  476.7 (1p+1n)|rest | 340.9  0.0
+  6Li(3+) [2+2+2] Axial Parallel 3d(2186k) |    -1046.21 |  309.3 p(
+d1)    |  153.5 (1p+1n)|rest | 121.1  6.0
+  7Li(3/2-) [4+3] Textbook a + 3H          |    -1439.95 |  270.0 n(
+tr)    |  428.7 (1p+1n)|rest | 247.5  1.0
+  7Li(3/2-) [3d+n] Tet-Cone 3d + n(hub)    |    -1620.11 |  180.0 n(
+hub)   |  480.2 (1p+1n)|rest | 207.8  1.0
+  7Li(Chain) Open d---d---d---n Chain      |     -774.23 |    8.9 n(
+nh)    |  -58.3 (1p+2n)|rest |  18.3  1.0
+  7Be(3/2-) [4+3] Textbook a + 3He         |    -1497.69 |  284.6 p(
+tr)    |  475.4 (1p+1n)|rest | 280.9  1.0
+  7Be(3/2-) [3d+p] Mirror Tet-Cone 3d + p  |    -1561.37 |  227.2 p(
+hub)   |  424.7 (1p+1n)|rest | 259.7  1.0
+  11Li(3/2-) [3t+2n] 3x 3H Ring + Polar 2n |    -2201.88 |  234.8 n(
+nS)    |  319.7 (1p+1n)|rest | 157.7  2.8
+  11Li(3/2-) [3t+2n] 3x 3H Ring + Outer 2n |    -1934.75 |  157.7 n(
+2n)    |  186.9 (0p+2n)|rest |  85.8  2.8
+  12C(0+_1) Closed C3 3a Disphenoid Ring   |    -2793.02 |  396.6 n(
+a2)    |  593.2 (1p+1n)|rest | 219.6  0.0
+  12C(0+_2) Hoyle Open Bent-Arm 3a Hinge  |    -2241.24 |  294.5 n(a
+2)    |  208.8 (2p+2n)|rest |  47.3  0.0
+  12C(0+)   [2x6] 6d Hexagonal Ring        |    -3056.01 |  506.6 n(
+d1)    |  478.8 (1p+1n)|rest | 137.4  0.0
+
+=== 12. Z=4..7 RING-TO-ALPHA CROSSOVER (9Be, 10B) & 14C->14N LOCK ==
+=
+  [Nuclide] Architecture                  |  Static V   | Weakest 1N
+ (Who) | Weakest Cut     |  lam2  |S|
+  ------------------------------------------------------------------
+------------------------------------
+  9Be  [4+4+1] 2x 4He + Waist Bridge n     |    -1877.25 |  343.8 n(
+nb)    |  516.3 (2p+2n)|rest | 219.7  1.0
+  9Be  [4+3+2] 4He + 3H^ + dv Triangle     |    -1579.46 |  135.4 n(
+t)     |  132.3 (1p+1n)|rest |  65.6  1.0
+  9Be  [3+3+3] 3He^ + 3H^ + 3Hv Trimer Rng |    -1639.70 |  124.1 n(
+t2)    |  227.9 (1p+1n)|rest |  93.9  1.0
+  9Be  [2x4+1] 4x d Chiral Ring + Hub n    |    -2459.07 |  394.0 n(
+nb)    |  534.5 (1p+1n)|rest | 280.3  1.0
+  9Be  [Chain] Open a --- a --- n Chain    |    -1683.07 |  122.3 n(
+ne)    |  375.8 (2p+2n)|rest | 116.9  1.0
+  10B(3+/1+) [4+4+2] 2x 4He + d(1+) Bridge |    -2356.35 |  380.6 n(
+a2)    |  525.4 (1p+1n)|rest | 239.1  2.0
+  10B(1+) [4+3+3] 4He + 3H^ + 3He^ Triang. |    -1823.79 |  142.3 n(
+t)     |  182.4 (1p+1n)|rest |  74.9  2.0
+  10B(0+) [4+3+3] 4He + 3H^ + 3Hev(1740k)  |    -1789.36 |  135.8 n(
+t)     |  213.2 (2p+1n)|rest |  70.6  0.0
+  10B(3+) [2x5]   5x d Bipyramid (|S|=6)   |    -2423.08 |  344.6 n(
+dS)    |  248.8 (1p+1n)|rest | 140.5  6.0
+  10B(1+) [2x5]   5x d Tet-Cone Bipyramid  |    -2719.18 |  486.9 p(
+dN)    |  456.7 (1p+1n)|rest | 228.4  2.0
+  10B(0+) [2x5]   5x d Vortex Bipyramid    |    -2982.29 |  414.5 n(
+dN)    |  493.2 (1p+1n)|rest | 242.6  0.0
+  14C(0+) [3a+2n] 3a Ring + Polar +-z 2n   |    -3401.95 |  457.3 n(
+a0)    |  681.1 (1p+1n)|rest | 217.3  0.0
+  14C(0+) [3a+2n] 3a Ring + Outer Eq 2n    |    -2679.82 |  151.5 n(
+2n)    |  167.8 (0p+2n)|rest |  82.7  0.0
+  14C(0+) [6d+2n] 6d Hex Ring + Polar 2n   |    -4092.30 |  553.5 n(
+nS)    |  580.3 (1p+1n)|rest | 204.6  0.0
+  14N*(1+) [Trans] Un-Rearranged nN^+pS^   |    -3265.96 |  252.4 p(
+pS)    |  516.1 (1p+1n)|rest | 232.3  2.0
+  14N(1+)  [Cis]   Rearranged 3a+Coax d    |    -3317.68 |  379.7 p(
+a2)    |  546.6 (2p+2n)|rest | 156.1  2.0
+  14N(1+)  [7d]    6d Hex Ring + d(1+) Hub |    -4219.43 |  519.4 p(
+d0)    |  547.6 (1p+1n)|rest | 207.5  2.0
+  >> Fixed Within-3a-Family Audit: 14C(-3401.9) -> 14N*_trans(-3266.
+0) -> 14N_cis(-3317.7 MeV) [Cis Gain = -51.72 MeV; 6d->7d = -127.13 
+MeV]
+
+=== 13. 3D DECAY & SCISSION REARRANGEMENT TRACERS (PATHS 1-3) ===
+  Path 1 (14C->14N Rim Climb) : Saddle dV_mig^‡ = +288.7 MeV | 90-de
+g Notch = +5.6 MeV | Cis Gain = -43.1 MeV
+  Path 2 (10B+n -> a + 7Li*)  : [11B*] min-cut = 396.7 MeV (2p+2n)|r
+est | Cleaved 4He+[a+d+n]=-1756.0 -> Unfold [3d+n] Gain=-458.3 MeV
+  Path 3 (9Be-n -> 8Be->2a)   : V_inter(r_e=2.82 fm) = -43.33 MeV ->
+ Scission Turnover R_aa = 3.85 fm
+
+=== PART 2A ARCHIVE SAVED (`trefoil_part2a_memory.json`, Elapsed: 10
+0.23 s) ===
+
+
+** Process exited - Return Code: 0 **
+

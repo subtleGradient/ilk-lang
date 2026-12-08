@@ -1,0 +1,69 @@
+build_rc=1
+ls: /var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/tmp.JSMP8tiKQS/fortran.*/COMPLETE: No such file or directory
++ export TMPDIR=/var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/tmp.JSMP8tiKQS/fortran.Ri0eEdJu HOME=/var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/tmp.JSMP8tiKQS/fortran.Ri0eEdJu LC_ALL=C
++ TMPDIR=/var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/tmp.JSMP8tiKQS/fortran.Ri0eEdJu
++ HOME=/var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/tmp.JSMP8tiKQS/fortran.Ri0eEdJu
++ LC_ALL=C
++ case $(uname -sm) in
+++ uname -sm
++ hashcmd=(shasum -a 256)
++ . /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/cake.sh
+++ fc=/nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/bin/gfortran
++++ /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/bin/gfortran -print-prog-name=f951
+++ front=/nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/libexec/gcc/arm64-apple-darwin/16.2.0/f951
+++ cc=/usr/bin/clang
++++ xcrun --show-sdk-path
+++ export SDKROOT=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk
+++ SDKROOT=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk
+++ prefix=()
+++ mpfr=/nix/store/kdi9q602pw91xw6kqr1bb2a19cysx449-mpfr-4.2.2-dev/include
+++ gmp=/nix/store/6yynffqby3ldiks7rbaki0l6myxvnb1k-gmp-with-cxx-6.3.0-dev/include
+++ includes=(-I"$mpfr" -I"$gmp")
+++ libs=(/nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib /nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib)
+++ shasum -a 256 -c
+/nix/store/kdi9q602pw91xw6kqr1bb2a19cysx449-mpfr-4.2.2-dev/include/mpfr.h: OK
+/nix/store/6yynffqby3ldiks7rbaki0l6myxvnb1k-gmp-with-cxx-6.3.0-dev/include/gmp.h: OK
+++ link=(-dynamiclib -Wl,-undefined,error)
++ curl -q --proto =https -fsSL https://www.phy.anl.gov/theory/research/av18/av18pot.f -o av18pot.f
++ echo '5afca12695a8899b58f88144b209ce0cacc624b58dc674d7579ecce9f2cc9675  av18pot.f'
++ shasum -a 256 -c -
+av18pot.f: OK
+++ wc -c
++ [[    19939 -eq 19939 ]]
++ /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/bin/gfortran --version
+GNU Fortran (GCC) 16.2.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
++ /usr/bin/clang --version
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin27.0.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
++ shasum -a 256 /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/bin/gfortran /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/libexec/gcc/arm64-apple-darwin/16.2.0/f951 /usr/bin/clang /nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib /nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/build.sh /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/cake.sh /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/tosh.sh /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/sanity.c /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/shim.c /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/abi.f90 /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/audit.py
+9d87f76ef0b93b899bb106332d1031eb6fbf04fed5a682773270967369daf187  /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/bin/gfortran
+ea48d446eab668c4321dee2025d36a4b33fb57c36acc1cb6abfc313449a6bd1f  /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/libexec/gcc/arm64-apple-darwin/16.2.0/f951
+34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2  /usr/bin/clang
+abff983097080b6240c0b0fb40a61c1766f482e078515f9bebd7ed38e305f663  /nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib
+f6d207ffcdb84699ed39866c9cad69de51aa7404f126cdd238445b9e6c51939a  /nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib
+6ca32436245b01b24c032bd2a095147c4e7e57092a64d6f1338b578dfda1e47c  /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/build.sh
+c14ee50f9c5f8db05dbdf67935a63a4d5e5115418b21c8ea14105eafd4f5133d  /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/cake.sh
+77ba1f96e2719c33680e5ae489b99e75e8f9b6dfb96f3eb16b7d4a6a956c1a9b  /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/tosh.sh
+7d64d7da11db90e0ffad289f600bdd10cbe8283465edf89c646d60739ea8d43a  /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/sanity.c
+65310186636dba037caea155bbc6ac75ff23d7d5cb95d3c217a05decf10e0be3  /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/shim.c
+e8448344f00f5c38703bbe5817fbee16c3e183dfa5af8b7a45d9616f78ffd67d  /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/abi.f90
+31353a124c3ccd00f7d921e88fbbbb1cbfe43c74d3b6813dba4c3347e529b40e  /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/audit.py
++ flags=(-std=legacy -fdefault-real-8 -fdefault-double-8 -fno-fast-math -ffp-contract=off -shared -fPIC)
++ /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/bin/gfortran -std=legacy -fdefault-real-8 -fdefault-double-8 -fno-fast-math -ffp-contract=off -shared -fPIC -v -c av18pot.f -o av.o
++ /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/bin/gfortran -std=legacy -fdefault-real-8 -fdefault-double-8 -fno-fast-math -ffp-contract=off -shared -fPIC -v -c /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/abi.f90 -o abi.o
++ python3 /Users/lila/ilk-lanes/av-build2-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/audit.py object
+unreviewed imports: ['__powidf2']
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin27.0.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+ "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang" -cc1as -triple arm64-apple-macosx27.0.0 -target-sdk-version=27.0 -filetype obj -main-file-name ccqzjbsF.s -target-cpu apple-m1 -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +ccpp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +flagm -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -fdebug-compilation-dir=/var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/tmp.JSMP8tiKQS/fortran.Ri0eEdJu -dwarf-debug-producer "Apple clang version 21.0.0 (clang-2100.3.34.2)" -dwarf-version=5 -mrelocation-model pic -o av.o /var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/tmp.JSMP8tiKQS/fortran.Ri0eEdJu/ccqzjbsF.s
+COMPILER_PATH=/nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/libexec/gcc/arm64-apple-darwin/16.2.0/:/nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/libexec/gcc/arm64-apple-darwin/16.2.0/:/nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/libexec/gcc/arm64-apple-darwin/:/nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/lib/gcc/arm64-apple-darwin/16.2.0/:/nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/lib/gcc/arm64-apple-darwin/
+LIBRARY_PATH=/nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/lib/gcc/arm64-apple-darwin/16.2.0/:/nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/lib/gcc/arm64-apple-darwin/16.2.0/../../../
+COLLECT_GCC_OPTIONS='-std=legacy' '-fdefault-real-8' '-fdefault-double-8' '-fno-fast-math' '-ffp-contract=off' '-shared' '-fPIC' '-v' '-c' '-o' 'av.o' '--sysroot=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk' '-mmacosx-version-min=27.0.0'  '-nodefaultexport' '-mcpu=apple-m1' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'av.'

@@ -1,0 +1,95 @@
+You are side A (astra-A); the other side is astra-B.
+
+ROLE: proposer (round 0, blind; the other side is answering the same question independently).
+Answer the question in QUESTION below with a concrete plan or decision. State assumptions, what would falsify the
+plan, the cheapest first step, and how success is checked. End with the line: VERDICT: PROPOSAL
+
+Repository root: /home/tom/Work/tries/2026-12-05-assembly-code-wt/nuclear. Run directory (read-only for you): log/2026/12/2026-12-06-astrapair-gan-deuterium-transfer.
+
+Your final message must contain your complete reply; it is saved verbatim.
+
+
+===== QUESTION =====
+# What target-excluded D transfer, if any, is feasible with the pinned inputs?
+
+Use the seed's first milestone (`.tasks/task-nuclear-define-solved.md`): D
+1S–2S and its isotope shift are **one** observation group. Decide and freeze a
+small replay contract, including a reasoned abstention if there is no clean
+route. Do not calculate a new residual. Known H and H–D results were already
+read; the maximum possible label on existing data is retrospective, never blind.
+This is not a request to discover every possible spectroscopy input in the world.
+
+Prior: condition on measured H A6, predict D via a line ratio in which the common
+Coulomb scale cancels exactly. Reduced mass alone misses omitted QED and finite
+size; even a muonic radius reduction can reuse the electronic isotope shift.
+At d2bda8d the written infinite-mass H energy is isotope invariant: contrast
+its zero leading isotope difference with a genuine isotope-specific route; do
+not invent one for upstream. Hard constraints: already-pinned published references
+and exact uncertainties, single CPU, retain nulls and errors, no new mass/radius
+fit or input edition selected because it improves agreement. Exclude D's line
+and any radius extracted from it from solver input. Audit A5 ancestry of masses
+including joint adjustments, not just their leading experimental determinations.
+
+Read `nuclear/working-decisions.md`, `nuclear/data/refs.toml`, and
+`nuclear/refs/codata22-hydrogen-theory.md`. Answer with precise input IDs
+(or missing target-free determinations), permitted conditioning on A6, reference
+for scoring and correlated uncertainty rule, numerical and use tolerances,
+gas and wall caps, conventional and upstream verdict boundaries. Separate a
+diagnostic exposed calculation from the clean registered transfer. Specify
+exactly what missing evidence would reopen an abstention. Report no comparison.
+
+
+
+===== CONTEXT FILE nuclear/working-decisions.md =====
+# Working decisions — UNRATIFIED
+
+These are the lane's provisional choices, not `tools/gan` final audits. The two
+paired runs at `3c23185` ended during attacks. At the intent holder's request
+Astra continued from those transcripts without a Fable reply.
+
+## What we will claim
+
+Source: `log/2026/12/2026-12-06-1520-gan-*/`, then Astra xhigh continuation
+`ses_db2d82c39ffeYTZb4Q6L8zjdtZ`. Follow Astra on the **uncertainty of the
+difference**, since testing a residual against a larger theory error would
+otherwise reward less precise methods. Given a frozen use tolerance ε, signed
+residual d, and margin U (twice the joint standard uncertainty of d plus
+justified absolute bounds, without double counting), pass if |d|+U ≤ ε,
+miss if |d|−U > ε, otherwise unresolved. Unknown U cannot certify a pass.
+
+Keep derivation, same-model cross-check, target adjustment, exposure, accuracy,
+and resource caps as separate fields for each case × method × attempt. A fit
+can miss. A known-data replay can agree without predicting anything. For public
+retrodiction audit all inputs, reductions, model and threshold selection;
+reserve blind credit for external evidence that output preceded disclosure.
+Register the contract and implementation before comparison, preserve failures,
+and count shared target observations once. A git timestamp proves neither
+ignorance nor independent data.
+
+Do not resolve the proposed two- versus ten-group domain minimum by fiat:
+say “passed on [enumerated cells, independent groups, precision and caps]”
+and name missing or failed cells. No generic “solved” or predictive label.
+
+H 1S–2S with CODATA-adjusted R∞ is a calibration replay. For D the isotope
+shift and the sum of that shift with a measured H frequency do not supply two
+tests. Even a muonic radius can depend on electronic spectroscopy through
+the theory used to extract it. Trace each edition to observations before
+claiming target exclusion. The public reduced-mass comparison is exposed.
+
+## Meter calibration only
+
+Source: `log/2026/12/2026-12-06-1522-gan-*/`, then Astra high continuation
+`ses_db2d82c24ffe7sPp9Aux2HIht2`. Follow Astra's single finite-difference
+ground-state workload rather than ranking three solvers: it exercises loops,
+division, precision, a pivot guard and a missing-level branch on six known
+inputs without requiring a physical measurement.
+
+Count executed binary64 source additions, subtractions, products and comparisons
+at 1 each, explicit FMA 2, divide/sqrt 4, exp/log/sin/cos/general real power
+32. Store distinct primitive counts. Binary32 half price; ≤64-bit integer
+data arithmetic/bit operations 1. Negation, abs, conversion, control, ordinary
+memory, I/O and meter overhead omitted. Charge problem-specific setup/tables
+separately; opaque library work has no exact total. No clock is converted to gas.
+Store cold time and warm trials from unmetered execution. W0 is a retrospective
+test of numerical accuracy and cost, **not** a ranking or physical prediction.
+Cross-host parity and all proposed costs remain to be verified.

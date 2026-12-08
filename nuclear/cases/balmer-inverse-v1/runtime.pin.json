@@ -1,0 +1,22 @@
+{
+  "executable": "/usr/bin/python3",
+  "native": {
+    "/usr/bin/bwrap": "33516b9cd1fa6432307ad71f23765fa30604b0a8d769dac0d2ba054e85aeec83",
+    "/usr/bin/python3": "2f02aa4f93265e0ad19d8ffaaef9703d515921c14474a451b8e2d83c583ca233",
+    "/usr/lib/libc.so.6": "5884f2c5fdfcfca450fe536c1fba8c36d89d84fb0f851522078343b402bbccd9",
+    "/usr/lib/libcap.so.2": "5a9cb7758c22aee29eb8d5ee5ca1e887bceb3fb399272ffb9fbbfd44dc36c6a1",
+    "/usr/lib/libgcc_s.so.1": "e618cb9c90c2eb3a1dad1cfea5b6c1eebcf2e799ad805976f4ae47bdd61c716a",
+    "/usr/lib/libm.so.6": "05ce19136f2bbf9c588abc4a747d09c3adb9a5a1216de344f2609cca50f262e8",
+    "/usr/lib/libpython3.14.so.1.0": "87f2b31aa83823136b8af3a225a04d33af5d0d3a5967d98d7358f0d0f229c98a",
+    "/usr/lib/libseccomp.so.2.6.2": "f179073225617a710e3066c2716c82b9143087c5bd9d33fade60bdf96fd65527",
+    "/usr/lib/python3.14/lib-dynload/_json.cpython-314-x86_64-linux-gnu.so": "abeddd18ae3a15072b07d765c28cfe91c45ea7323c54fbe94fa8d879588a25a9",
+    "/usr/lib/python3.14/lib-dynload/_socket.cpython-314-x86_64-linux-gnu.so": "f393cc9d00c8dcee98911cdab9a8de513ddb676fa6a038f25e7d7d18cc13fa6c",
+    "/usr/lib/python3.14/lib-dynload/math.cpython-314-x86_64-linux-gnu.so": "1404d9c6a57b6ec33e14c84d91cb45d2fe08ef49b457b81870f99a8baef584d8",
+    "/usr/lib/python3.14/lib-dynload/resource.cpython-314-x86_64-linux-gnu.so": "d973a52874621e2957331f84affda247e7489e24e0768e57aebbc4256c9a1afd",
+    "/usr/lib64/ld-linux-x86-64.so.2": "0460a979877b7d7c1524d800b38205b70a7b27b294f933f05cbc92a77890b3ff"
+  },
+  "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+  "stdlib": "/usr/lib/python3.14",
+  "stdlib_files": 2706,
+  "stdlib_sha256": "90f2db37653c631d0d18b3560b14958739415efbe7dec98b39089ffe260fd4f3"
+}

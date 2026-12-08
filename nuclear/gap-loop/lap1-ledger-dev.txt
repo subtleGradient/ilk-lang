@@ -1,0 +1,117 @@
+# split = dev; lockbox cards = 726
+
+## Coverage (cards with a calculator value and a measured comparand)
+
+| calculator | class | dev | holdout | lockbox | total | dropped from dev by lockbox |
+|---|---|---:|---:|---:|---:|---:|
+| block-bond v2 (BB2-0) | binding | 1518 | 394 | 636 | 2548 | 504 |
+| block-bond v2 radius | charge radius | 673 | 178 | 56 | 907 | 42 |
+| odd-block-moment | magnetic moment | 458 | 122 | 66 | 646 | 56 |
+| cluster-rotor | E(2+), B(E2) | 11 | 2 | 10 | 23 | 7 |
+| alpha-gas-0plus | n-alpha 0+ above threshold | 5 | 1 | 0 | 6 | 0 |
+| trinucleon-ff (M03) | elastic charge form factor | 1 | 0 | 1 | 2 | 1 |
+| M05 replay (01ada1f, named scales) | cores, s.p. levels, Fe step, half-lives | 19 | 4 | 3 | 26 | 1 |
+| hydrogenic-1s | H-like 1s ionization | 2804 | 686 | 0 | 3490 | 0 |
+
+Distinct cards dropped from dev by the lockbox across calculators: 506
+
+## Gaps (model - measured)
+
+| class | who | kind | n | rms | median abs | mean | note |
+|---|---|---|---:|---:|---:|---:|---|
+| B total (MeV), all | BB2-0 (k=0) | ours | 1518 | 288.888 | 240.344 | 238.260 |  |
+| B total (MeV), all | block-bond v1 BB-0 (k=0) | ours | 1518 | 44.135 | 24.559 | 16.832 |  |
+| B total (MeV), all | BB2-fit split-H oos (k=5) | ours-fitted | 1518 | 27.871 | 20.693 | -8.858 |  |
+| B total (MeV), all | Geant4 liquid drop (k=0 here) | conventional | 1518 | 14.721 | 12.860 | 12.706 |  |
+| B total (MeV), all | LD-refit split-H oos (k=5) | conventional | 1518 | 3.072 | 1.788 | 0.290 |  |
+| B total (MeV), all | best published: WS4+RBF | conventional | 1475 | 0.179 | 0.105 | 0.00218 | on 1475/1518 same cards |
+| B total (MeV), A 2-19 | BB2-0 (k=0) | ours | 50 | 9.538 | 3.154 | 5.282 |  |
+| B total (MeV), A 2-19 | block-bond v1 BB-0 (k=0) | ours | 50 | 6.507 | 4.190 | -0.986 |  |
+| B total (MeV), A 2-19 | BB2-fit split-H oos (k=5) | ours-fitted | 50 | 5.377 | 3.271 | 2.091 |  |
+| B total (MeV), A 2-19 | Geant4 liquid drop (k=0 here) | conventional | 50 | 5.411 | 1.954 | -2.415 |  |
+| B total (MeV), A 2-19 | LD-refit split-H oos (k=5) | conventional | 50 | 4.192 | 2.099 | -0.300 |  |
+| B total (MeV), A 2-19 | best published: UNEDF2 | conventional | 49 | 7.367 | 6.695 | -7.020 | on 49/50 same cards |
+| B total (MeV), A 20-59 | BB2-0 (k=0) | ours | 175 | 28.781 | 20.633 | 22.980 |  |
+| B total (MeV), A 20-59 | block-bond v1 BB-0 (k=0) | ours | 175 | 14.658 | 11.260 | -12.092 |  |
+| B total (MeV), A 20-59 | BB2-fit split-H oos (k=5) | ours-fitted | 175 | 13.326 | 9.164 | -8.250 |  |
+| B total (MeV), A 20-59 | Geant4 liquid drop (k=0 here) | conventional | 175 | 4.268 | 3.606 | 3.089 |  |
+| B total (MeV), A 20-59 | LD-refit split-H oos (k=5) | conventional | 175 | 3.653 | 3.145 | 2.624 |  |
+| B total (MeV), A 20-59 | best published: WS4+RBF | conventional | 174 | 0.300 | 0.193 | -0.00426 | on 174/175 same cards |
+| B total (MeV), A 60-119 | BB2-0 (k=0) | ours | 368 | 107.567 | 97.957 | 100.074 |  |
+| B total (MeV), A 60-119 | block-bond v1 BB-0 (k=0) | ours | 368 | 23.616 | 19.453 | -16.724 |  |
+| B total (MeV), A 60-119 | BB2-fit split-H oos (k=5) | ours-fitted | 368 | 28.748 | 25.202 | -25.016 |  |
+| B total (MeV), A 60-119 | Geant4 liquid drop (k=0 here) | conventional | 368 | 9.025 | 9.056 | 8.613 |  |
+| B total (MeV), A 60-119 | LD-refit split-H oos (k=5) | conventional | 368 | 2.775 | 2.167 | 1.394 |  |
+| B total (MeV), A 60-119 | best published: WS4+RBF | conventional | 368 | 0.164 | 0.106 | -0.00613 | on 368/368 same cards |
+| B total (MeV), A 120-199 | BB2-0 (k=0) | ours | 645 | 300.067 | 293.560 | 291.271 |  |
+| B total (MeV), A 120-199 | block-bond v1 BB-0 (k=0) | ours | 645 | 39.657 | 26.165 | 19.790 |  |
+| B total (MeV), A 120-199 | BB2-fit split-H oos (k=5) | ours-fitted | 645 | 31.570 | 24.458 | -8.755 |  |
+| B total (MeV), A 120-199 | Geant4 liquid drop (k=0 here) | conventional | 645 | 15.333 | 15.868 | 14.804 |  |
+| B total (MeV), A 120-199 | LD-refit split-H oos (k=5) | conventional | 645 | 2.179 | 0.775 | -0.882 |  |
+| B total (MeV), A 120-199 | best published: WS4+RBF | conventional | 645 | 0.158 | 0.103 | 0.00345 | on 645/645 same cards |
+| B total (MeV), A 200+ | BB2-0 (k=0) | ours | 280 | 478.848 | 468.904 | 473.915 |  |
+| B total (MeV), A 200+ | block-bond v1 BB-0 (k=0) | ours | 280 | 77.864 | 75.929 | 75.380 |  |
+| B total (MeV), A 200+ | BB2-fit split-H oos (k=5) | ours-fitted | 280 | 26.702 | 18.453 | 9.808 |  |
+| B total (MeV), A 200+ | Geant4 liquid drop (k=0 here) | conventional | 280 | 22.573 | 23.305 | 21.961 |  |
+| B total (MeV), A 200+ | LD-refit split-H oos (k=5) | conventional | 280 | 4.315 | 3.553 | 0.183 |  |
+| B total (MeV), A 200+ | best published: WS4+RBF | conventional | 280 | 0.127 | 0.085 | 0.012 | on 280/280 same cards |
+| B: slope of gap vs I^2 A (A>=20) | BB2-0 | ours | 1468 |  |  | 40.566 | mean column holds the slope |
+| B: slope of gap vs I^2 A (A>=20) | Geant4 LD | conventional | 1468 |  |  | 1.383 | mean column holds the slope |
+| B: slope of gap vs I^2 A (A>=20) | LD-refit oos | conventional | 1468 |  |  | -0.124 | mean column holds the slope |
+| B total, alpha-conjugate N=Z | BB2-0 | ours | 11 | 9.629 | 3.451 | 6.849 | cards: nuc-4-4 nuc-6-6 nuc-8-8 nuc-10-10 nuc-12-12 nuc-16-16 nuc-18-18 nuc-22-22 nuc-24-24 nuc-26-26 nuc-30-30 |
+| B total, alpha-conjugate N=Z | best published: SLy4 | conventional | 11 | 1.092 | 1.011 | 0.129 |  |
+| charge radius (fm), all | BB2-0 | ours | 673 | 1.264 | 1.294 | 1.175 |  |
+| charge radius (fm), all | block-bond v1 | ours | 673 | 0.871 | 0.910 | 0.860 |  |
+| charge radius (fm), all | best published: WS*-rch | conventional | 658 | 0.022 | 0.010 | -0.00062 | on 658/673 same cards |
+| charge radius (fm), all | r = 1.2 A^(1/3) (textbook, k=0) | conventional | 673 | 1.267 | 1.324 | 1.222 |  |
+| charge radius (fm), A 2-19 | BB2-0 | ours | 21 | 0.289 | 0.266 | 0.259 |  |
+| charge radius (fm), A 2-19 | block-bond v1 | ours | 21 | 0.417 | 0.426 | 0.387 |  |
+| charge radius (fm), A 2-19 | r = 1.2 A^(1/3) (textbook, k=0) | conventional | 21 | 0.269 | 0.230 | 0.177 |  |
+| charge radius (fm), A 20-59 | BB2-0 | ours | 72 | 0.668 | 0.609 | 0.616 |  |
+| charge radius (fm), A 20-59 | block-bond v1 | ours | 72 | 0.665 | 0.688 | 0.661 |  |
+| charge radius (fm), A 20-59 | best published: WS*-rch | conventional | 72 | 0.024 | 0.015 | 0.0037 | on 72/72 same cards |
+| charge radius (fm), A 20-59 | r = 1.2 A^(1/3) (textbook, k=0) | conventional | 72 | 0.675 | 0.660 | 0.656 |  |
+| charge radius (fm), A 60+ | BB2-0 | ours | 580 | 1.340 | 1.369 | 1.278 |  |
+| charge radius (fm), A 60+ | block-bond v1 | ours | 580 | 0.905 | 0.928 | 0.901 |  |
+| charge radius (fm), A 60+ | best published: WS*-rch | conventional | 580 | 0.021 | 0.010 | -0.00111 | on 580/580 same cards |
+| charge radius (fm), A 60+ | r = 1.2 A^(1/3) (textbook, k=0) | conventional | 580 | 1.342 | 1.342 | 1.330 |  |
+| magnetic moment (mu_N), all | odd-block (hub g_l = Z/A) | ours | 458 | 1.895 | 1.164 | -0.317 |  |
+| magnetic moment (mu_N), all | Schmidt, free g (k=0) | conventional | 458 | 1.425 | 1.173 | -0.087 |  |
+| magnetic moment (mu_N), all | Schmidt, g_s x0.7 (fitted) | conventional | 458 | 0.929 | 0.478 | -0.076 |  |
+| magnetic moment (mu_N), J = l+1/2 | odd-block (hub g_l = Z/A) | ours | 267 | 1.234 | 0.918 | -0.075 |  |
+| magnetic moment (mu_N), J = l+1/2 | Schmidt, free g (k=0) | conventional | 267 | 1.619 | 1.293 | -0.039 |  |
+| magnetic moment (mu_N), J = l+1/2 | Schmidt, g_s x0.7 (fitted) | conventional | 267 | 1.034 | 0.646 | -0.115 |  |
+| magnetic moment (mu_N), J = l-1/2 | odd-block (hub g_l = Z/A) | ours | 191 | 2.547 | 2.012 | -0.655 |  |
+| magnetic moment (mu_N), J = l-1/2 | Schmidt, free g (k=0) | conventional | 191 | 1.096 | 0.605 | -0.155 |  |
+| magnetic moment (mu_N), J = l-1/2 | Schmidt, g_s x0.7 (fitted) | conventional | 191 | 0.757 | 0.285 | -0.022 |  |
+| magnetic moment (mu_N), odd proton (p/t) | odd-block (hub g_l = Z/A) | ours | 222 | 2.236 | 1.346 | -0.845 |  |
+| magnetic moment (mu_N), odd proton (p/t) | Schmidt, free g (k=0) | conventional | 222 | 1.494 | 1.224 | 0.434 |  |
+| magnetic moment (mu_N), odd proton (p/t) | Schmidt, g_s x0.7 (fitted) | conventional | 222 | 0.910 | 0.467 | 0.221 |  |
+| magnetic moment (mu_N), odd neutron (n/h) | odd-block (hub g_l = Z/A) | ours | 236 | 1.506 | 0.992 | 0.179 |  |
+| magnetic moment (mu_N), odd neutron (n/h) | Schmidt, free g (k=0) | conventional | 236 | 1.356 | 1.035 | -0.577 |  |
+| magnetic moment (mu_N), odd neutron (n/h) | Schmidt, g_s x0.7 (fitted) | conventional | 236 | 0.946 | 0.487 | -0.356 |  |
+| E(2+) ln(model/meas) | cluster-rotor raw | ours | 9 | 1.207 | 1.169 | -1.016 | no conventional E(2+) table in repo |
+| B(E2) ln(model/meas) | cluster-rotor raw | ours | 6 | 1.043 | 0.952 | 0.488 | 3 more measured cards where the rotor gives B=0 or no state (absent) |
+| B(E2) ln(model/meas) | beta2 table: FRDM2012 | conventional | 7 | 2.830 | 0.886 | -1.744 | beta2=0 cards excluded |
+| B(E2) ln(model/meas) | beta2 table: BSkG3 | conventional | 8 | 1.100 | 0.858 | -0.916 | beta2=0 cards excluded |
+| B(E2) ln(model/meas) | beta2 table: HFB-24 | conventional | 7 | 1.721 | 0.940 | -1.305 | beta2=0 cards excluded |
+| n-alpha 0+ E - E_thr (MeV) | alpha-gas D1 (pairwise V_BO) | ours | 3 | 3.966 | 4.450 | -3.358 | 16O 0+6 (disputed); 20Ne (tentative); 24Mg (tentative) |
+| n-alpha 0+ E - E_thr (MeV) | Yamada-Schuck point-alpha (cited) | conventional | 3 | 2.174 | 1.690 | -1.853 | same cards |
+| 3H |F| median rel. error (Collard, 10 rows) | M03 model | ours | 10 |  | 0.239 |  | model below data at every row |
+| 3H |F| median rel. error (Collard, 10 rows) | Argonne AV18+UX x Kelly | conventional | 10 |  | 0.029 |  |  |
+| 3H charge radius (fm) | M03 slope radius | ours | 1 | 0.118 | 0.118 | 0.118 |  |
+| M05 Stage 2 core B (MeV) | M05 E_C3 | ours-replay | 6 | 30.953 | 9.849 | 18.785 | cards: nuc-8-8 nuc-10-10 nuc-12-12 nuc-16-16 nuc-18-18 nuc-26-26 (scales named per nucleus: replay, not prediction) |
+| M05 Stage 2 core B (MeV) | M05 E_IE4 | ours-replay | 6 | 38.000 | 14.124 | 25.657 | cards: nuc-8-8 nuc-10-10 nuc-12-12 nuc-16-16 nuc-18-18 nuc-26-26 (scales named per nucleus: replay, not prediction) |
+| M05 Stage 2 core B (MeV) | best published: DZ28+RBF | conventional | 6 | 0.262 | 0.178 | -0.076 |  |
+| M05 Stage 2 core charge radius (fm) | M05 rE | ours-replay | 5 | 0.113 | 0.120 | -0.080 |  |
+| M05 Stage 2 core charge radius (fm) | best published: WS*-rch | conventional | 5 | 0.018 | 0.0051 | -0.00964 | on 5/5 cards |
+| M05 Stage 3A s.p./hole energy, ground states (MeV) | M05 | ours-replay | 5 | 3.339 | 1.588 | -2.067 | 17O 0d_5/2 +0.82; 17F 0d_5/2 +0.65; 15N 0p_1/2^-1 -5.18; 15O 0p_1/2^-1 -5.03; 41Ca 0f_7/2 -1.59 |
+| M05 Stage 3A s.p./hole energy, ground states (MeV) | BSkG3 separation energy | conventional | 3 | 0.714 | 0.637 | 0.239 | same cards; E = -S |
+| M05 Stage 3A excited s.p. levels (MeV) | M05 | ours-replay | 3 | 1.634 | 0.870 | -1.300 | no conventional level table in repo |
+| M05 Stage 3B 54Fe B (MeV) | M05 | ours-replay | 1 | 62.543 | 62.543 | 62.543 | from printed M/A; built on the 56Ni core |
+| M05 Stage 3B 54Fe B (MeV) | best published: WS4 | conventional | 1 | 0.044 | 0.044 | 0.044 |  |
+| M05 Stage 4 half-life log10(model/meas), alpha + n | M05 | ours-replay | 6 | 0.586 | 0.427 | -0.322 | no conventional half-life table for these in repo |
+| M05 Stage 4 half-life log10(model/meas), beta | M05 | ours-replay | 3 | 0.034 | 0.035 | 0.030 |  |
+| H-like IE rel. gap (ppm), Z 1-10 | hydrogenic-1s (Dirac x mu, no QED) | ours | 111 | 97.062 | 73.148 | 76.324 | comparator = NIST ASD, itself bound-state QED; gap is out of scope per #109 |
+| H-like IE rel. gap (ppm), Z 11-50 | hydrogenic-1s (Dirac x mu, no QED) | ours | 1055 | 646.694 | 588.365 | 590.501 | comparator = NIST ASD, itself bound-state QED; gap is out of scope per #109 |
+| H-like IE rel. gap (ppm), Z 51+ | hydrogenic-1s (Dirac x mu, no QED) | ours | 1638 | 3033.552 | 2019.572 | 2546.760 | comparator = NIST ASD, itself bound-state QED; gap is out of scope per #109 |

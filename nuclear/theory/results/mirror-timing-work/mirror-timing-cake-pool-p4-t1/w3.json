@@ -1,0 +1,162 @@
+{
+ "tool": "nuclear/theory/machines/mirror_timing.py",
+ "tag": "cake-p4-t1-w3",
+ "argv": [
+  "--out",
+  "nuclear/theory/results/mirror-timing-cake-pool-p4-t1/w3.json",
+  "--pairs",
+  "6",
+  "--tiles-per-pair",
+  "1",
+  "--nuclei",
+  "13C",
+  "13N",
+  "--tag",
+  "cake-p4-t1-w3"
+ ],
+ "host": {
+  "hostname": "cake",
+  "system": "Darwin",
+  "machine": "arm64",
+  "python": "3.14.10",
+  "cpu_count": 10,
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "cpu": "Apple M4",
+  "mem_gib": 24.0,
+  "loadavg_start": [
+   3.7919921875,
+   4.5888671875,
+   3.103515625
+  ],
+  "threads_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ },
+ "source": {
+  "path": "repos/asymmetric-tensor/Nuclear Geometry/temp.py",
+  "sha256_full": "8fdf34e971ee3151139426e2ce968d6afd85c7cf516a72f19fda614f8936fa29",
+  "lines_full": 2493,
+  "cut_line": 2476,
+  "sha256_cut": "d188b7802d49ffe7dfcb86e4117bad042cf7500b187ccc6b53aef837e7d88964"
+ },
+ "grid": {
+  "n_az": 12,
+  "n_b_half": 8
+ },
+ "flags": {
+  "use_ie4": true,
+  "need_c3": true,
+  "nc_box": 6,
+  "include_tan": true
+ },
+ "wall_s": 65.26076793670654,
+ "nuclei": {
+  "13C": {
+   "n_packets": 5,
+   "n_p": 6,
+   "n_n": 7,
+   "prep_s": 0.014147917012451217,
+   "warmup_tile_s": 5.874598624999635,
+   "diag": [
+    {
+     "u": 0,
+     "v": 0,
+     "s0": 0,
+     "s": 4.403153541992651
+    },
+    {
+     "u": 4,
+     "v": 4,
+     "s0": 0,
+     "s": 5.469840165998903
+    },
+    {
+     "u": 2,
+     "v": 2,
+     "s0": 0,
+     "s": 5.528404333992512
+    }
+   ],
+   "off": [
+    {
+     "u": 0,
+     "v": 1,
+     "s0": 0,
+     "s": 4.539479417013354
+    },
+    {
+     "u": 2,
+     "v": 4,
+     "s0": 0,
+     "s": 4.443002250001882
+    },
+    {
+     "u": 1,
+     "v": 3,
+     "s0": 0,
+     "s": 5.010989624992362
+    }
+   ],
+   "diag_mean_s": 5.133799347328022,
+   "off_mean_s": 4.6644904306692
+  },
+  "13N": {
+   "n_packets": 5,
+   "n_p": 7,
+   "n_n": 6,
+   "prep_s": 0.012977083009900525,
+   "warmup_tile_s": 4.3084527920000255,
+   "diag": [
+    {
+     "u": 0,
+     "v": 0,
+     "s0": 0,
+     "s": 4.581845749999047
+    },
+    {
+     "u": 4,
+     "v": 4,
+     "s0": 0,
+     "s": 4.972081040992634
+    },
+    {
+     "u": 2,
+     "v": 2,
+     "s0": 0,
+     "s": 3.9675328329904005
+    }
+   ],
+   "off": [
+    {
+     "u": 0,
+     "v": 1,
+     "s0": 0,
+     "s": 3.892404708007234
+    },
+    {
+     "u": 2,
+     "v": 4,
+     "s0": 0,
+     "s": 4.112835542007815
+    },
+    {
+     "u": 1,
+     "v": 3,
+     "s0": 0,
+     "s": 3.80932779199793
+    }
+   ],
+   "diag_mean_s": 4.507153207994027,
+   "off_mean_s": 3.93818934733766
+  }
+ },
+ "n_orientations": 4608,
+ "tiles_per_packet_pair": 64,
+ "engine_init_s": 0.0697322920022998,
+ "setup_total_s": 65.01405275000434,
+ "peak_rss_mib": 3115.578125
+}

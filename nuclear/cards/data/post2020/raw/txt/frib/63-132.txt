@@ -1,0 +1,32 @@
+                                           132 Eu
+
+
+
+     In 2026, Suzuki et al. discovered 132 Eu in “Discovery of proton-rich radioactive
+isotopes in the Z = 63-70 region produced by the projectile fragmentation of a 345-
+MeV/nucleon 238 U beam” (2026Su06). The RIKEN RI factory delivered the 238 U
+beam to a 1 mm thick beryllium target. The large-acceptance two-stage separator Big-
+RIPS was used to separate the fragments. A thin tantalum foil at the first dispersive
+focus reduced the fraction of less-exotic contaminants. The fragments were identified
+with the TOF−Bρ − ∆E method. “In total, 14 new isotopes were obtained with the
+135 Tb and 146 Yb settings based on the evaluation shown in the NNDC as of October
+
+2025: 132,133
+        63    Eu, 133,134,136
+                  64          Gd, 136,137,138
+                                  65          Tb, 138    143    143    144        147,148
+                                                  66 Dy, 67 Ho, 68 Er, 69 Tm, and 70      Yb.”
+
+
+2026Su06       H. Suzuki, N. Fukuda, H. Takeda, Y. Shimizu et al., Prog. Theor. Exp.
+               Phys. 2026, 023 (2026).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                              1
+

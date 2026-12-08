@@ -1,8 +1,8 @@
 ---
 id: task-nuclear-define-solved
 level: low
-status: pending
-blocked_by: ["task-needs-attention-2026-12-06"]
+status: done
+blocked_by: []
 ---
 
 # Define what “solved” means for an atomic or nuclear problem
@@ -49,3 +49,15 @@ radius extracted from it, predict it, and report the isotope shift (related evid
 Done when the intent holder ratifies or revises this rule, including whether
 `solved` is a single gate or separate claims for those evidence types. Record
 the decision in the solution-document standard.
+
+## Evidence (partial; UNRATIFIED)
+
+Question at `9f54f93`; `tools/gan nuclear/questions/define-solved.md --context .tasks/task-nuclear-define-solved.md --effort xhigh --rounds 3` ran both proposals and round-one revisions. Round two stopped on the provider quota before synthesis or audit (transcripts `3c23185`, `log/2026/12/2026-12-06-1520-gan-*/`). Neither side won. The checklist proposal takes both sides' separation of calibration from prediction and leaves the disputed domain threshold unset. No empirical receipt or domain has passed.
+
+## Human decision
+
+[GitHub issue #1](https://github.com/subtleGradient/ilk-lang/issues/1) tracks the open decision for this task. Record the resolution here before clearing the human blocker.
+
+## Resolution
+
+Decided by the agent under Tom's delegation (2026-12-06): per-value labels measured / conventional / derived / fitted, leave-out calibration error bars, no blanket "solved". Issue #1 closed. Contract: [card README](../nuclear/cards/README.md).

@@ -1,0 +1,28 @@
+--- a/Nuclear Geometry/trefoil_04_part2_quantum_gcm_z3_to_z7.py
++++ b/Nuclear Geometry/trefoil_04_part2_quantum_gcm_z3_to_z7.py
+@@ -1873,11 +1873,11 @@
+         )
+         v2a[u] = float(np.real(np.sum(w8_0 * (hc3 + dtb + dgs + vl)) /
+                                np.sum(w8_0 * ns))) - 2.0 * e_4he
+-    v2a -= v2a[-1]
++    v2a -= v2a[-1] - e2_4 / r8_h[-1]  # OURS (m04-hoyle-coulomb-k2): Coulomb join as in v_bo8, L1846
+ 
+     xg_h, wg_h = leggauss(40)
+     th_h, dth_w = 0.25 * np.pi * (xg_h + 1.0), 0.25 * np.pi * wg_h
+-    k_modes = (0, 2, 4, 6)
++    k_modes = (0, 4, 6)  # OURS: S3-forbidden K=2 removed for L=0 identical bosons
+     phi_k = np.array([
+         np.sin(2.0 * (km // 2 + 1) * th_h) /
+         np.sqrt(float(np.sum(dth_w * (np.sin(2.0 * (km // 2 + 1) * th_h) ** 2))))
+@@ -1886,8 +1886,9 @@
+     cas_k = np.array([(km + 1.5) * (km + 2.5) for km in k_modes])
+     n_rho, drho = 180, 12.5 / 180.0
+     rho_g = (np.arange(n_rho) + 0.5) * drho
+-    v_pair_g = 3.0 * np.interp(np.sqrt(2.0) * rho_g[:, None] * np.sin(th_h)[None, :],
+-                               r8_h, v2a, left=v2a[0], right=0.0)
++    r_pr = np.sqrt(2.0) * rho_g[:, None] * np.sin(th_h)[None, :]
++    v_pair_g = 3.0 * np.where(r_pr <= r8_h[-1],  # OURS: bare Coulomb tail beyond r8_h[-1], as L1852
++                              np.interp(r_pr, r8_h, v2a, left=v2a[0]), e2_4 / np.maximum(r_pr, 1e-12))
+     v_kk = np.einsum("ai,ri,bi,i->rab", phi_k, v_pair_g, phi_k, dth_w)
+     hb2_2ma = (HBAR_C ** 2) / (2.0 * (2.0 * M_P + 2.0 * M_N + e_4he))
+     nk_h = len(k_modes)

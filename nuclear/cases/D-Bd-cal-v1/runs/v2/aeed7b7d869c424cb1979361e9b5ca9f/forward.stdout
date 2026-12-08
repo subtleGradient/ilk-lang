@@ -1,0 +1,4 @@
+{"trial": "cold", "E_MeV": -1.000000000000349, "E_hex": "-0x1.0000000000624p+0", "matrix_sha256": "18592e6a733c1bdd7afdcdeb67550ff74d4ae711e28ea1a493777b2f3470ecc3", "n": 19198, "elapsed_ns": 5152208}
+{"trial": "warm1", "E_MeV": -1.000000000000349, "E_hex": "-0x1.0000000000624p+0", "matrix_sha256": "18592e6a733c1bdd7afdcdeb67550ff74d4ae711e28ea1a493777b2f3470ecc3", "n": 19198, "elapsed_ns": 5128667}
+{"trial": "warm2", "E_MeV": -1.000000000000349, "E_hex": "-0x1.0000000000624p+0", "matrix_sha256": "18592e6a733c1bdd7afdcdeb67550ff74d4ae711e28ea1a493777b2f3470ecc3", "n": 19198, "elapsed_ns": 5142709}
+{"trial": "warm3", "E_MeV": -1.000000000000349, "E_hex": "-0x1.0000000000624p+0", "matrix_sha256": "18592e6a733c1bdd7afdcdeb67550ff74d4ae711e28ea1a493777b2f3470ecc3", "n": 19198, "elapsed_ns": 5144958}

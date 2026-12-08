@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-worker-pool
 level: low
-status: pending
+status: done
 blocked_by: ["task-nuclear-pilot-atom"]
 ---
 
@@ -26,3 +26,7 @@ Scientific results belong to the case; execution evidence belongs to the platfor
 Done when one request runs the starter batch on cake and tosh, survives one worker being unavailable, and the
 documented onboarding steps would let a new worker join without changing the request (demonstrate on omnik if it
 is reachable; otherwise say so).
+
+## Evidence
+
+Dispatcher `9d6f532`, first three live summaries `c575332`, final `nuclear/workers/evidence/04-with-omnik.json`. `python3 -B nuclear/workers/test_synthetic.py` passed 7 tests. `tools/nuclear-workers starter --batch outage-v1 --offline cake` returned 1 with four tosh entries complete and four cake jobs missing. Without `--offline`, return 0: four unchanged tosh attempts plus four completed cake entries. Repeating it validated all eight from cache. `ssh -oBatchMode=yes -oConnectTimeout=5 omnik 'hostname -s; uname -sm; command -v cc'` returned omnik, Linux x86_64, /usr/bin/cc. Same starter request with `--inventory nuclear/workers/inventory-with-omnik.json --batch outage-v1` retained all eight and added four verified omnik entries (qualification and C/F/U), no missing jobs. Science fields match registered `567bc39` kernel output with exact tolerance on every qualified host; times are host-specific. Inventory concurrency=1, no daemon or gold fallback.

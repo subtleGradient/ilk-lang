@@ -1,0 +1,319 @@
+{
+  "atomic": [
+    {
+      "group": "he3plus.1s2s",
+      "cell": "bohr",
+      "outcome": {
+        "accuracy": {
+          "status": "miss",
+          "absolute_error": "1407498150000"
+        },
+        "provenance": "unknown",
+        "delivery": {
+          "gas": "pass"
+        },
+        "derivation": "supported",
+        "cross_check": "unknown"
+      },
+      "signed_difference": "1407498150000.0000",
+      "margin": "3439613.43301077004894290403385155656108609775648483438651592",
+      "unit": "Hz",
+      "fit": "fixed formula",
+      "empirical_accuracy": "not-applicable",
+      "comparison": "theory only"
+    },
+    {
+      "group": "he3plus.1s2s",
+      "cell": "reduced",
+      "outcome": {
+        "accuracy": {
+          "status": "miss",
+          "absolute_error": "387977902038"
+        },
+        "provenance": "unknown",
+        "delivery": {
+          "gas": "pass"
+        },
+        "derivation": "supported",
+        "cross_check": "unknown"
+      },
+      "signed_difference": "-387977902038.0000",
+      "margin": "3439714.02676677946644166687211395426324288461435255008484530",
+      "unit": "Hz",
+      "fit": "fixed formula",
+      "empirical_accuracy": "not-applicable",
+      "comparison": "theory only"
+    },
+    {
+      "group": "he4plus.1s2s",
+      "cell": "bohr",
+      "outcome": {
+        "accuracy": {
+          "status": "miss",
+          "absolute_error": "964874440000"
+        },
+        "provenance": "unknown",
+        "delivery": {
+          "gas": "pass"
+        },
+        "derivation": "supported",
+        "cross_check": "unknown"
+      },
+      "signed_difference": "964874440000.00000",
+      "margin": "859614.240266040086010022992895411084448668221460925885837500",
+      "unit": "Hz",
+      "fit": "fixed formula",
+      "empirical_accuracy": "not-applicable",
+      "comparison": "theory only"
+    },
+    {
+      "group": "he4plus.1s2s",
+      "cell": "reduced",
+      "outcome": {
+        "accuracy": {
+          "status": "miss",
+          "absolute_error": "387986511674"
+        },
+        "provenance": "unknown",
+        "delivery": {
+          "gas": "pass"
+        },
+        "derivation": "supported",
+        "cross_check": "unknown"
+      },
+      "signed_difference": "-387986511674.00000",
+      "margin": "859674.330015756746146047930729034105223761830241319175083330",
+      "unit": "Hz",
+      "fit": "fixed formula",
+      "empirical_accuracy": "not-applicable",
+      "comparison": "theory only"
+    },
+    {
+      "group": "he4.ie",
+      "cell": "screened",
+      "outcome": {
+        "accuracy": {
+          "status": "invalid",
+          "absolute_error": "193283238723305/524288"
+        },
+        "provenance": "known-data",
+        "delivery": {
+          "gas": "pass"
+        },
+        "derivation": "supported",
+        "cross_check": "unknown"
+      },
+      "signed_difference": "-368658521.1244678497314453125",
+      "margin": "12.0122478363624700921071644903155020769303962226949531832616",
+      "unit": "MHz",
+      "fit": "fixed formula",
+      "empirical_accuracy": "invalid",
+      "comparison": "exposed single threshold"
+    },
+    {
+      "group": "he4.ie",
+      "cell": "sheet",
+      "outcome": {
+        "accuracy": {
+          "status": "invalid",
+          "absolute_error": "732937384343/524288"
+        },
+        "provenance": "known-data",
+        "delivery": {
+          "gas": "pass"
+        },
+        "derivation": "supported",
+        "cross_check": "unknown"
+      },
+      "signed_difference": "1397967.1179637908935546875",
+      "margin": "12.0130600897280844669138078403670333057140649195210777753582",
+      "unit": "MHz",
+      "fit": "fixed formula",
+      "empirical_accuracy": "invalid",
+      "comparison": "exposed single threshold"
+    }
+  ],
+  "observations": {
+    "he3plus.1s2s": {
+      "bohr": {
+        "accuracy": {
+          "status": "miss",
+          "absolute_error": "1407498150000"
+        },
+        "provenance": "unknown",
+        "delivery": {
+          "gas": "pass"
+        },
+        "derivation": "supported",
+        "cross_check": "unknown"
+      },
+      "reduced": {
+        "accuracy": {
+          "status": "miss",
+          "absolute_error": "387977902038"
+        },
+        "provenance": "unknown",
+        "delivery": {
+          "gas": "pass"
+        },
+        "derivation": "supported",
+        "cross_check": "unknown"
+      }
+    },
+    "he4plus.1s2s": {
+      "bohr": {
+        "accuracy": {
+          "status": "miss",
+          "absolute_error": "964874440000"
+        },
+        "provenance": "unknown",
+        "delivery": {
+          "gas": "pass"
+        },
+        "derivation": "supported",
+        "cross_check": "unknown"
+      },
+      "reduced": {
+        "accuracy": {
+          "status": "miss",
+          "absolute_error": "387986511674"
+        },
+        "provenance": "unknown",
+        "delivery": {
+          "gas": "pass"
+        },
+        "derivation": "supported",
+        "cross_check": "unknown"
+      }
+    },
+    "he4.ie": {
+      "screened": {
+        "accuracy": {
+          "status": "invalid",
+          "absolute_error": "193283238723305/524288"
+        },
+        "provenance": "known-data",
+        "delivery": {
+          "gas": "pass"
+        },
+        "derivation": "supported",
+        "cross_check": "unknown"
+      },
+      "sheet": {
+        "accuracy": {
+          "status": "invalid",
+          "absolute_error": "732937384343/524288"
+        },
+        "provenance": "known-data",
+        "delivery": {
+          "gas": "pass"
+        },
+        "derivation": "supported",
+        "cross_check": "unknown"
+      }
+    }
+  },
+  "schema": {
+    "ame20.li6.atomic_mass": {
+      "record": {
+        "kind": "finite",
+        "value": "6015122.88742",
+        "unit": "micro-u",
+        "uncertainty": "0.00155",
+        "direction": null,
+        "confidence": null
+      },
+      "quote": "0 3 3 6 Li 14086.88044 0.00144 5332.3312 0.0003 B- -4288.1534 5.4478 6 015122.88742 0.00155",
+      "scalar_inputs": {
+        "prediction": null,
+        "reference": "6015122.88742",
+        "applicable": false
+      },
+      "scalar_receipt": {
+        "status": "not-applicable",
+        "absolute_error": null
+      }
+    },
+    "levels.6li.e2": {
+      "record": {
+        "kind": "finite",
+        "value": "3562.88",
+        "unit": "keV",
+        "uncertainty": "0.1",
+        "direction": null,
+        "confidence": null
+      },
+      "quote": "3,3,Li,2,,3562.88,0.1,,0+,1,8.2,,2,eV,5.56387457404129e-17,1.3570425790344611e-18,IT,,,,,,,,,1,,,,,23-Aug-2001,HU and TILLEY and KELLEY et al.,2026-12-06",
+      "scalar_inputs": {
+        "prediction": null,
+        "reference": "3562.88",
+        "applicable": false
+      },
+      "scalar_receipt": {
+        "status": "not-applicable",
+        "absolute_error": null
+      }
+    },
+    "nubase20.li6.halflife": {
+      "record": {
+        "kind": "stable",
+        "value": null,
+        "unit": null,
+        "uncertainty": null,
+        "direction": null,
+        "confidence": null
+      },
+      "quote": "006 0030 6Li 14086.8804 0.0014 stbl 1+* 02 1921 IS=4.85 171",
+      "scalar_inputs": {
+        "prediction": null,
+        "reference": null,
+        "applicable": false
+      },
+      "scalar_receipt": {
+        "status": "not-applicable",
+        "absolute_error": null
+      }
+    },
+    "synthetic.limit": {
+      "record": {
+        "kind": "limit",
+        "value": "12",
+        "unit": "ms",
+        "uncertainty": null,
+        "direction": "lower",
+        "confidence": "0.95"
+      },
+      "scalar_inputs": {
+        "prediction": null,
+        "reference": null,
+        "applicable": false
+      },
+      "scalar_receipt": {
+        "status": "not-applicable",
+        "absolute_error": null
+      }
+    },
+    "synthetic.unknown": {
+      "record": {
+        "kind": "unknown",
+        "value": null,
+        "unit": null,
+        "uncertainty": null,
+        "direction": null,
+        "confidence": null
+      },
+      "scalar_inputs": {
+        "prediction": null,
+        "reference": null,
+        "applicable": false
+      },
+      "scalar_receipt": {
+        "status": "not-applicable",
+        "absolute_error": null
+      }
+    }
+  },
+  "he3_radius": "conditional/open",
+  "he4_radius": "conditional/open",
+  "he6_half_life": "unsupported; no forward input or residual"
+}

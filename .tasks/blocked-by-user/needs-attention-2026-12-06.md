@@ -143,10 +143,41 @@ Blocker ID: `task-needs-attention-2026-12-06`
 - [ ] FYI `task-dllm-max-tokens-per-second`: you asked for dllm threads to default to the fastest. On gold, 4
   threads (today's default, min(4, CPUs)) beat 8: the E-cores' slower AMX makes their gemm tasks finish last
   (521 vs 545 ms per L = 291 step). Nothing to change on gold. Not measured beyond 4 on tosh.
-- [ ] `task-nuclear-define-solved`: Ratify or revise the proposed “solved”
+- [x] `task-nuclear-define-solved`: Ratify or revise the proposed “solved”
   rule: a scoped observable with a reproducible answer and a predeclared
   tolerance or uncertainty criterion against independent evidence. Should
   derivation, benchmark agreement, and successful prediction be separate
   claims, or all required for a single “solved” label?
-- [ ] `task-nuclear-asymmetric-tensor-updates`: Give the go-ahead to set up
+  **Working proposal (UNRATIFIED):** label each method on one observable and roster, not an entire nucleus.
+  Keep derivation and same-model numerical checks separate from agreement with measurement.
+  Count a target used to adjust any input as fitted; label known-data replays reproduced, not blind predictions.
+  Reserve “predicted and tested” for a frozen method, target-excluded inputs, and a held-out result within
+  the predeclared use tolerance and cost. Report misses, ambiguities and missing routes explicitly.
+  Approve this separation or revise it? The xhigh debate stopped before final audit; domain minimum is unresolved.
+- [x] `task-nuclear-asymmetric-tensor-updates`: Give the go-ahead to set up
   recurring squashed subtree pulls. Proposed cadence: weekly.
+  Update: recommend a daily clean-worktree check while upstream is changing this quickly, or retain weekly.
+  One manual pull verified; no recurring job installed.
+- [x] `task-nuclear-inverse-heldout`: Can you provide (or authorize obtaining) a separately acquired, independently labeled visible hydrogen line dataset with calibrated vacuum positions, uncertainty of each line center and its calibration/reduction history? The synthetic and public catalogue benchmark can proceed without it; they cannot test a held-out measurement. See [`nuclear/inference-sources/balmer-lamp-search.md`](../../nuclear/inference-sources/balmer-lamp-search.md) for publications checked and the missing records. Alternatively, explicitly limit the requested deliverable to synthetic conformance plus exposed catalogue ranking. No outside contact or expenditure has been made.
+
+### Nuclear decisions on GitHub
+
+- [task-nuclear-define-solved](../task-nuclear-define-solved.md): [GitHub issue #1](https://github.com/subtleGradient/ilk-lang/issues/1).
+- [task-nuclear-asymmetric-tensor-updates](../task-nuclear-asymmetric-tensor-updates.md): [GitHub issue #2](https://github.com/subtleGradient/ilk-lang/issues/2).
+- [task-nuclear-inverse-heldout](../task-nuclear-inverse-heldout.md): [GitHub issue #3](https://github.com/subtleGradient/ilk-lang/issues/3).
+
+- 2026-12-06: Tom delegated the three nuclear decisions to the agent; resolved and closed as GitHub issues #1–#3 (see each task).
+
+### Added 2026-12-07 (nuclear)
+
+- [ ] `task-nuclear-papers-wide`: **History cleanup for the generated papers.** Three commits
+  (`5440f8f`, `e274030`, `db0e993`) added about 87 MB of generated `nuclear/papers/nuc-*.md` each
+  time, and they are already on `origin/backup/nuclear-wip`. Since `03fa80a` the papers are
+  untracked and gitignored, so they no longer grow history. Removing the existing blobs needs a
+  history rewrite (e.g. `git filter-repo --path-glob 'nuclear/papers/nuc-*.md' --invert-paths`)
+  plus a force-push of `backup/nuclear-wip`, ideally before anything merges to `master`. Approve
+  the rewrite and force-push, or leave as is?
+- [ ] `task-nuclear-papers-wide`: **Install git-lfs** (system change) if any large artefact must
+  be kept, e.g. the 102 MB decay-radiation cache, which is currently gitignored and needs about
+  1 h to refetch. Approve installing git-lfs and tracking `nuclear/cards/data/raw/decay_rads.tar.zst`
+  with it, or keep the refetch-only approach?

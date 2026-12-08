@@ -1,0 +1,20 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261231 --n 13 --strata expensive --boost-holes 4 --focus halo,shape_isomer:300 --hand-only
+# boost-holes: counts come from draws-<seed>.csv logs with seed < 20261231 only, so this file replays exactly; see coverage.py
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-72-106-m2,expensive,shape_isomer,178Hf-m2,1.8,0.0732,shape_isomer,shape coexistence / isomer (hand list)
+2,nuc-62-90,expensive,shape_isomer,152Sm,1.08,0.044,abinitio_heavy|shape_isomer,shape coexistence / isomer (hand list)
+3,nuc-2-6,expensive,halo,8He,1.44,0.139,halo,halo/Borromean (hand list)
+4,nuc-82-104,expensive,shape_isomer,186Pb,1.26667,0.0515,abinitio_heavy|shape_isomer,shape coexistence / isomer (hand list)
+5,nuc-4-7,expensive,halo,11Be,1.5,0.145,halo,halo/Borromean (hand list)
+6,nuc-90-139-m1,expensive,shape_isomer,229Th-m1,1.33333,0.0543,shape_isomer,shape coexistence / isomer (hand list)
+7,nuc-12-25,expensive,halo,37Mg,1.08,0.104,halo,halo/Borromean (hand list)
+8,nuc-10-21,expensive,halo,31Ne,1.08,0.104,halo,halo/Borromean (hand list)
+9,nuc-20-20,expensive,shape_isomer,40Ca,1,0.0407,shape_isomer,shape coexistence / isomer (hand list)
+10,nuc-73-107-m1,expensive,shape_isomer,180Ta-m1,1.36364,0.0555,shape_isomer,shape coexistence / isomer (hand list)
+11,nuc-36-36,expensive,shape_isomer,72Kr,1.86667,0.076,abinitio_heavy|shape_isomer,shape coexistence / isomer (hand list)
+12,nuc-80-106,expensive,shape_isomer,186Hg,1.01333,0.0412,abinitio_heavy|shape_isomer,shape coexistence / isomer (hand list)
+13,nuc-28-40,expensive,shape_isomer,68Ni,1.4,0.057,abinitio_heavy|shape_isomer,shape coexistence / isomer (hand list)

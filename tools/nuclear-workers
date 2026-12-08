@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Run or resume a finite spectroscopy batch; see nuclear/workers/README.md."""
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import uuid
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKERS = ROOT / "nuclear/workers"
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(WORKERS))
+import payload
+
+PAYLOAD = WORKERS / "payload.py"
+REFERENCE = payload.SOURCE.parents[1] / "results/v1a/tosh.json"
+REFERENCE_HASH = "e95982345dcc0903201141c55fcf6c39947ba416507ad029dd1945127f83390a"
+FILES = ("hpilot.c", "plain", "meter")
+INVALID = (KeyError, TypeError, ValueError, OSError)
+JOB_ERRORS = INVALID + (subprocess.SubprocessError,)
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+def save(path, value):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(value, indent=2) + "\n")
+    tmp.replace(path)
+
+
+def inventory(path):
+    hosts = load(path)
+    require(type(hosts) is list and hosts, "empty inventory")
+    nodes = set()
+    for h in hosts:
+        node, target = h["node"], h["ssh"]
+        require(re.fullmatch(r"[a-z0-9][a-z0-9-]*", node), "expected short lowercase node name")
+        require(re.fullmatch(r"(?:[A-Za-z0-9_][\w.-]*@)?[A-Za-z0-9][\w.-]*", target),
+                "invalid SSH target")
+        alias = target.split("@")[-1].split(".")[0].lower()
+        require(node != "gold" and alias != "gold", "gold is excluded")
+        require(node not in nodes and type(h["concurrency"]) is int and h["concurrency"] == 1,
+                "duplicate node or unsupported concurrency")
+        require(type(h["command_seconds"]) is int and 1 <= h["command_seconds"] <= 600,
+                "command_seconds must be 1..600")
+        nodes.add(node)
+    return hosts
+
+
+def reference():
+    require(payload.digest(REFERENCE) == REFERENCE_HASH, "registered reference changed")
+    require(payload.digest(payload.SOURCE) == payload.KERNEL, "frozen kernel changed")
+    return load(REFERENCE)["runs"]
+
+
+def science(raw):
+    """Remove only timing, retaining every answer, sample, count and grid field."""
+    out = json.loads(raw)
+    require(type(out) is dict and type(out.get("samples")) is list, "invalid science result")
+    for sample in out["samples"]:
+        require(type(sample) is dict, "invalid sample")
+        ns = sample.pop("wall_ns")
+        require(type(ns) is int and ns >= 0, "invalid sample clock")
+    return json.dumps(out, sort_keys=True)
+
+
+def validate(dest, node, job, method, ref):
+    report = load(dest / "report.json")
+    for k, v in dict(attempt=dest.name, node=node, job=job, method=method, freeze=payload.FREEZE,
+                     payload=payload.digest(PAYLOAD)).items():
+        require(report[k] == v, "unexpected " + k)
+    for k in ("platform", "machine", "python"):
+        require(type(report[k]) is str and report[k], "missing " + k)
+    for name in FILES:
+        path = dest / name
+        require(path.is_file() and not path.is_symlink() and path.stat().st_size > 0
+                and payload.digest(path) == report["hashes"][name], "invalid fetched " + name)
+    require(report["hashes"]["hpilot.c"] == payload.KERNEL, "wrong kernel")
+    for key, cmd in payload.commands(method).items():
+        step = report["commands"][key]
+        require(type(step["rc"]) is int and step["rc"] == 0 and step["argv"] == cmd,
+                "failed or unexpected " + key)
+        require(type(step["elapsed_ns"]) is int and step["elapsed_ns"] > 0, "invalid wall time")
+    for key in ("compiler", "runtime"):
+        stdout = report["commands"][key]["stdout"]
+        require(type(stdout) is str and stdout.strip(), "empty " + key + " probe")
+    for key, kind in (("cold", "cold"), ("warm", "warm"), ("counted", "meter")):
+        require(science(report["commands"][key]["stdout"]) == science(ref[method][kind]["stdout"]),
+                f"{method} {kind} differs from registered replay")
+    meter = json.loads(report["commands"]["counted"]["stdout"])
+    gas = {phase: sum(n * (4 if op == "fdiv" else 1) for op, n in row.items())
+           for phase, row in meter["counts"].items()}
+    return dict(hz=meter["hz"], gas=gas, platform=report["platform"],
+                machine=report["machine"], python=report["python"],
+                compiler=report["commands"]["compiler"]["stdout"].splitlines()[0],
+                cold_ns=report["commands"]["cold"]["elapsed_ns"],
+                warm_ns=[s["wall_ns"] for s in json.loads(report["commands"]["warm"]["stdout"])["samples"]])
+
+
+def identify(h):
+    # Verify the effective SSH destination before ilk-remote bootstraps any runtime.
+    config = subprocess.check_output(["ssh", "-G", h["ssh"]], text=True, timeout=10)
+    fields = dict(line.split(" ", 1) for line in config.splitlines() if " " in line)
+    require(fields["hostname"].split(".")[0].lower() != "gold", "SSH alias resolves to gold")
+    user = fields["user"]
+    require(re.fullmatch(r"[A-Za-z0-9_][\w.-]*", user), "invalid resolved SSH user")
+    # Explicit user@alias gives the identity probe and ilk-remote the same SSH target.
+    target = user + "@" + h["ssh"].split("@")[-1]
+    proc = subprocess.run(["ssh", "-oBatchMode=yes", "-oConnectTimeout=8", target, "hostname -s"],
+                          capture_output=True, text=True, timeout=15)
+    require(proc.returncode == 0, f"SSH identity probe rc={proc.returncode}: {proc.stderr.strip()}")
+    require(proc.stdout.strip().lower() == h["node"], "SSH destination does not match inventory")
+    return target
+
+
+def dispatch(dest, h, job, method):
+    rel = dest.relative_to(ROOT)
+    cmd = [str(ROOT / "tools/ilk-remote"), "--no-merge", "--rm", "--lane", "nw-" + dest.name,
+           "--fetch", str(rel), h["ssh"], "--", "ilk-python", str(PAYLOAD.relative_to(ROOT)),
+           str(rel), h["node"], job, method, str(h["command_seconds"])]
+    log = dest.with_suffix(".log")
+    with log.open("x") as out:
+        return subprocess.run(cmd, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT,
+                              env={k:v for k,v in os.environ.items() if k != "HOST"}).returncode
+
+
+def attempt(base, h, job, method, ref, ready):
+    directory = base / h["node"] / job
+    directory.mkdir(parents=True, exist_ok=True)
+    for transport in sorted(directory.glob("*.transport.json")):
+        dest = directory / transport.name.split(".")[0]
+        marker = dest.with_suffix(".accepted.json")
+        try:
+            require(load(transport)["rc"] == 0, "unsuccessful transport")
+            checksum = payload.digest(dest / "report.json")
+            if marker.exists():
+                require(load(marker)["sha256"] == checksum, "accepted report changed")
+            evidence = validate(dest, h["node"], job, method, ref)
+            if not marker.exists():
+                save(marker, dict(sha256=checksum))
+            return dict(status="complete", attempt=dest.name, **evidence)
+        except INVALID as exc:
+            print(f"Ignoring invalid attempt {dest}: {exc}", file=sys.stderr)
+    target = ready()
+    dest = directory / uuid.uuid4().hex
+    rc = dispatch(dest, dict(h, ssh=target), job, method)
+    save(dest.with_suffix(".transport.json"), dict(rc=rc))
+    require(rc == 0, f"transport rc={rc}; see {dest}.log")
+    evidence = validate(dest, h["node"], job, method, ref)
+    save(dest.with_suffix(".accepted.json"), dict(sha256=payload.digest(dest / "report.json")))
+    return dict(status="complete", attempt=dest.name, **evidence)
+
+
+def batch(base, hosts, request, offline):
+    require(request["case"] == payload.CASE and request["placement"] == "each-qualified-host",
+            "unknown case or placement")
+    jobs = request["jobs"]
+    require(jobs and all(j["method"] in ("C", "F", "U") and type(j["requires"]) is str for j in jobs)
+            and len({j["method"] for j in jobs}) == len(jobs), "invalid workload")
+    ref = reference()
+    summary = dict(case=payload.CASE, freeze=payload.FREEZE, hosts={}, missing=[])
+    for h in hosts:
+        node = h["node"]
+        records = summary["hosts"][node] = {}
+        probed = False
+        unavailable = None
+        target = None
+
+        def ready():
+            nonlocal probed, unavailable, target
+            if node in offline:
+                raise ValueError("offline (injected)")
+            if not probed:
+                try:
+                    target = identify(h)
+                except JOB_ERRORS as exc:
+                    unavailable = str(exc)
+                probed = True
+            require(unavailable is None, unavailable)
+            return target
+
+        tasks = [("qualify", "C", None)] + [(j["method"], j["method"], j["requires"]) for j in jobs]
+        for job, method, tier in tasks:
+            try:
+                if job != "qualify":
+                    require(records["qualify"]["status"] == "complete", "worker unqualified")
+                    require(tier == "c99", f"unsupported tier: {tier}")
+                records[job] = attempt(base, h, job, method, ref, ready)
+            except JOB_ERRORS as exc:
+                records[job] = dict(status="missing", reason=str(exc))
+                summary["missing"].append(f"{node}/{job}")
+    save(base / "summary.json", summary)
+    return summary
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("request", choices=["starter"])
+    cli.add_argument("--inventory", type=Path, default=WORKERS / "inventory.json")
+    cli.add_argument("--batch", default="starter", help="named local resume directory")
+    cli.add_argument("--offline", action="append", default=[], metavar="NODE",
+                     help="simulate unavailable worker without contacting it")
+    args = cli.parse_args()
+    require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.batch), "invalid batch name")
+    hosts = inventory(args.inventory)
+    require(set(args.offline) <= {h["node"] for h in hosts}, "unknown offline node")
+    request = load(WORKERS / (args.request + ".json"))
+    base = ROOT / ".ilk-remote/nuclear-workers" / args.batch
+    base.mkdir(parents=True, exist_ok=True)
+    common = subprocess.check_output(["git", "rev-parse", "--git-common-dir"], cwd=ROOT, text=True).strip()
+    with (ROOT / common / "nuclear-workers.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        summary = batch(base, hosts, request, args.offline)
+    print(base / "summary.json")
+    print("Missing:", ", ".join(summary["missing"]) or "none")
+    return int(bool(summary["missing"]))
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (ValueError, OSError, KeyError, subprocess.SubprocessError) as exc:
+        sys.exit(f"nuclear-workers: {exc}")

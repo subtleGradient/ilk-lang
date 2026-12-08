@@ -1,0 +1,86 @@
+{
+  "all_launches_setup_transfer_teardown_ms": 120.317081,
+  "backend": "CUDA driver PTX sm_61; fp32; one warp/query",
+  "baseline": "sqrt(3/5)*1.2*(Z+N)^(1/3) fm",
+  "baseline_ms": 0.135538,
+  "baseline_scores": {
+    "mae_fm": 0.045771410977717704,
+    "rmse_fm": 0.05128871273397908
+  },
+  "data": "synthetic",
+  "fit_ms": 0.208644,
+  "folds": {
+    "0": 300,
+    "1": 300,
+    "2": 300,
+    "3": 300,
+    "4": 300
+  },
+  "gpu": "NVIDIA GeForce GTX 1080, GPU-32df0f08-b44d-f448-1e30-ae02ea3cae14, 580.196.11",
+  "grid_inference_wall_ms": 64.001047,
+  "grid_launch_sync_ms": 0.431107,
+  "grid_rows": 21830,
+  "host": "tosh",
+  "launches": 21,
+  "per_fold": {
+    "0": {
+      "baseline": {
+        "mae_fm": 0.045576708800323294,
+        "rmse_fm": 0.05096970707563473
+      },
+      "residual": {
+        "mae_fm": 0.006390357137168506,
+        "rmse_fm": 0.008036339457730217
+      }
+    },
+    "1": {
+      "baseline": {
+        "mae_fm": 0.04532279188604488,
+        "rmse_fm": 0.05091489819288809
+      },
+      "residual": {
+        "mae_fm": 0.006970597729411194,
+        "rmse_fm": 0.008631127762803472
+      }
+    },
+    "2": {
+      "baseline": {
+        "mae_fm": 0.0452332028347392,
+        "rmse_fm": 0.050639040168171216
+      },
+      "residual": {
+        "mae_fm": 0.006801725332685337,
+        "rmse_fm": 0.008550299239269012
+      }
+    },
+    "3": {
+      "baseline": {
+        "mae_fm": 0.04677975199382424,
+        "rmse_fm": 0.05238929706482116
+      },
+      "residual": {
+        "mae_fm": 0.006796074837627574,
+        "rmse_fm": 0.008462018890942202
+      }
+    },
+    "4": {
+      "baseline": {
+        "mae_fm": 0.045944599373656934,
+        "rmse_fm": 0.05151185820833135
+      },
+      "residual": {
+        "mae_fm": 0.006326916185679806,
+        "rmse_fm": 0.008113595674269497
+      }
+    }
+  },
+  "reference_checks": 9,
+  "residual_scores": {
+    "mae_fm": 0.006657134244514483,
+    "rmse_fm": 0.0083620922488925
+  },
+  "rows": 1500,
+  "system": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
+  "used_rows_sha256": "b3be14a7d82c6546381674c83b1b799376b20bf92690315e201c15f81a8926f5",
+  "warm_launch_sync_median_ms": 0.0521515
+}

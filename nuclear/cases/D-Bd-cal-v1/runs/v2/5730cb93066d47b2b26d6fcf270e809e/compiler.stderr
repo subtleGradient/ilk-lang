@@ -1,0 +1,1 @@
+["/usr/bin/g++", "-std=c++17", "-O2", "-fno-fast-math", "-ffp-contract=off", "-DWITH_AV18", "-I", "/tmp/dbd-wbq1w9cp", "/home/tom/ilk-lanes/dbd-5730cb93066d47b2b26d6fcf270e809e/nuclear/cases/D-Bd-cal-v1/verify.cpp", "-lmpfr", "-lgmp", "-o", "verify"]

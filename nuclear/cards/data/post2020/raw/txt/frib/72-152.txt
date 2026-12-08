@@ -1,0 +1,26 @@
+                                          152 Hf
+
+
+
+     Fukuda et al. reported the discovery of 152 Hf in the 2026 article “First Observation
+of Twenty-two Exotic Isotopes Using a 208 Pb Primary Beam at RIBF” (2026Fu06). A
+345-MeV/nucleon 208 Pb from the RI Beam Factory at RIKEN in Japan, impinged on
+2−5 mm think Be targets and resulting fragments were separated and identified with
+the large-acceptance two-stage BigRIPS separator. “Five distinct loci observed beyond
+                                                                          153,152
+the boundaries were identified as new proton-rich isotopes: 15473 Ta and 72       Hf in Fig.
+          120       118
+[...] and 59 Pr and 58 Ce in Fig. [...].”
+
+2026Fu06       N. Fukuda, S. Michimasa, H. Suzuki, Y. Shimizu et al., Prog. Theor.
+               Exp. Phys. 2026, 061D01 (2026).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                             1
+

@@ -1,0 +1,102 @@
+[Stage 1/3 | +14.14s] Z=3 (6Li, 7Li, 7Be) & Dipoles done...
+[Stage 2/3 | +135.87s] Z=4,5 (8Be, 9Be, Full-K 10B) done...
+
+=== MODULE 04: PART II MULTI-WIDTH AQCM / GCM, WEAKEST LINKS, & GAMMA ===
+  [Checks] Minor Err = 3.47e-12 | Cross-Width Herm Err = 3.11e-13 MeV | SOG Err = 2.222 MeV | d_LOCV(3S1) = 2.364 fm
+
+  1. Z = 3..7 Ground-State Energies, Lab Radii (r_E), & Ring-to-Alpha Margins:
+     Nuclide (J^pi) |  E_GCM[MeV]   Exp[MeV] | rE_Mod  rE_Exp | Margin vs Nd / Doorway
+     ------------------------------------------------------------------------------------
+     4He (0+_gs)  |    -28.242    -28.296 |  1.690   1.676 | I_Lam = 0.323
+     6Li (1+_gs)  |    -30.496    -31.995 |  2.629   2.589 | Ex(3+) = +1.84 MeV
+     7Li (3/2-gs) |    -37.471    -39.245 |  2.468   2.444 | rE(6Li)>rE(7Li) dip (-0.161 fm)
+     7Be (3/2-gs) |    -35.629    -37.600 |  2.601   2.647 | Mirror dE = +1.84 MeV
+     8Be (0+_res) |    -55.601    -56.500 |  3.223   3.000 | +32.39 MeV vs 4d ring
+     9Be (3/2-gs) |    -55.622    -58.165 |  2.533   2.519 | Bent V-hinge; +32.42 vs 4d
+     10B (3+_gs)  |    -60.901    -64.751 |  2.536   2.428 | Full-K: 3+ < 1+ by +0.97 MeV
+     12C (0+_gs)  |    -89.506    -92.162 |  2.584   2.470 | AQCM <V_LS>=-1.93; +17.26 vs 6d
+     14C (0+_gs)  |   -104.477   -105.284 |  2.498   2.500 | AQCM+1S0 2n; +32.66 vs 6d+2n
+     14N (1+_cis) |   -104.824   -104.659 |  2.522   2.558 | Cis -4.30 vs trans(2.48 fm)
+
+  2. A = 7 Cone Magnetic Dipoles & B(M1; 1/2- -> 3/2-) Lifetime:
+     mu(7Li) = +3.2214 (Mod +3.4100, Exp +3.2564) u_N | B(M1) = 4.875 u_N^2 -> tau = 107.1 fs (Exp 105.2 fs)
+     mu(7Be) = -1.3416 (Mod -1.1969, Exp -1.3995) u_N | B(M1) = 3.078 u_N^2 (Exp 3.71(48) u_N^2)
+
+  3. Quantum Weakest-Link Cleavage Thresholds (All 9 Stability Signs Exact):
+     6Li -> 4He + d        : S_weak(GCM) =  +0.132 MeV  (Exp  +1.474 MeV)
+     7Li -> 4He + 3H       : S_weak(GCM) =  +1.657 MeV  (Exp  +2.467 MeV)
+     7Be -> 4He + 3He      : S_weak(GCM) =  +0.801 MeV  (Exp  +1.587 MeV)
+     8Be -> 2 x 4He (spont) : S_weak(GCM) =  -0.884 MeV  (Exp  -0.092 MeV)
+     9Be -> 8Be + n        : S_weak(GCM) =  +0.022 MeV  (Exp  +1.665 MeV)
+     10B -> 8Be + d        : S_weak(GCM) =  +3.178 MeV  (Exp  +6.027 MeV)
+     12C -> 3 x 4He        : S_weak(GCM) =  +4.780 MeV  (Exp  +7.275 MeV)
+     14C -> 12C + 2n       : S_weak(GCM) = +14.972 MeV  (Exp +13.123 MeV)
+     14N -> 12C + d        : S_weak(GCM) = +13.196 MeV  (Exp +10.272 MeV)
+
+  4. Volumetric-Strain (dI_Lambda) vs. Gyroscopic-Torque (-d<V_LS>) Gamma Meter:
+     Transition (Init -> Final + gamma)      | E_gam(Mod / Exp) [MeV] |  dI_Lam  | -d<V_LS>
+     ----------------------------------------------------------------------------------------
+     12C(0+_2 Hoyle) -> 12C(0+_1) [Hinge]   |   12.872 /   7.654   |  +0.1884 |  +0.108 MeV
+     12C(0+_1) + 2n  -> 14C(0+)   [Capture] |   14.972 /  13.123   |  +0.4063 |  -0.327 MeV
+     14N*(trans 1+)  -> 14N(cis)  [Doorway] |    4.296 /   3.948   |  -0.0652 |  -0.169 MeV
+     8Be*(2+_1 rot)  -> 8Be(0+_1) [Rotor]   |    3.113 /   3.030   |  -0.0403 |  +0.000 MeV
+     12C*(2+_1 rot)  -> 12C(0+_1) [AQCM]    |    1.917 /   4.439   |  -0.0145 |  +0.271 MeV
+     6Li*(3+_1 str)  -> 6Li(1+_gs)[E2/LS]   |    1.838 /   2.186   |  -0.0333 |  -1.867 MeV
+     10B*(1+_1 exc)  -> 10B(3+_gs)[Full-K]  |    0.966 /   0.718   |  +0.0165 |  +2.736 MeV
+     7Li*(1/2- exc)  -> 7Li(3/2-) [Magnus]  |    0.487 /   0.478   |  +0.0083 |  +0.478 MeV
+     7Be*(1/2- exc)  -> 7Be(3/2-) [Magnus]  |    0.468 /   0.429   |  +0.0082 |  +0.460 MeV
+
+  5. Predicted Laboratory Gamma-Ray Spectroscopy Ledger (Recoil & Pair Thresholds):
+     Transition      | Mult | E_lab Mod / Exp [keV] |  Resid  |   SE / DE   | Signature
+     --------------------------------------------------------------------------------------
+     7Be*(1/2-)->7Be |  M1  |     468.3 /   429.1  |     +9.1% |   < 2 m_e c^2 | 100% g; Magnus flip
+     7Li*(1/2-)->7Li |  M1  |     486.6 /   477.6  |     +1.9% |   < 2 m_e c^2 | tau=107 fs; Doppler/sharp
+     10B*(1+_1)->10B |  E2  |     966.2 /   718.3  |    +34.5% |   < 2 m_e c^2 | Full-K triaxial E2
+     12C*(2+_1)->12C |  E2  |    1917.2 /  4438.0  |    -56.8% |  1406/  895 | 1-body packet 3a rotor
+     6Li*(3+_1)->6Li |  E2  |    1837.5 /  2185.8  |    -15.9% |  1327/  816 | Weak g (~1e-5) vs a+d
+     14N*(tr)->14N   |  M1  |    4295.1 /  3947.5  |     +8.8% |  3784/ 3273 | 100% EM bevel doorway
+     12C(2n,gg)14C   |  E1  |   14963.2 / 13119.0  |    +14.1% | 14452/13941 | 2-step E1 cascade sum
+     12C(0+_2 Hoyle) |  E0  |     No 1g /   511.0  |  Exact E0 |   511 (e+e-) | 1g forb; 511 keV e+e-
+     8Be*(2+_1)->8Be |  --  |  (  3112) / ( 3029)  |    Silent |         ---  | Silent (prompt 2a)
+
+=== MODULE 04 COMPLETE (Elapsed: 353.80 s) ===
+
+  6. AMT Plebanski-Gordon Cavity B(E2 down) Verification [e^2 fm^4]:
+     [Checks] CM-Shift Err = 8.88e-16 | Reciprocity |B(2->0) - B(0->2)/5| = 2.31e-14
+     Transition          | Sig_bar |  Bare  | Plebanski | AMT sqrt(1+S) | AMT (1+S) |  Exp B(E2)
+     ------------------------------------------------------------------------------------------
+     12C(2+_1 -> 0+_1)   |  0.240  |   9.27 |     7.71  |      11.99    |    15.50  |  7.80(16)
+     6Li(3+_1 -> 1+_gs)  |  0.146  |   4.92 |     4.39  |       5.71    |     6.63  |  9.3 - 10.9
+=== B(E2) VERIFICATION COMPLETE (Elapsed: 91.38 s) ===
+    [Sec.19 12C pair  1/36 | + 16.8s]
+    [Sec.19 12C pair  9/36 | + 37.2s]
+    [Sec.19 12C pair 18/36 | + 60.1s]
+    [Sec.19 12C pair 27/36 | + 83.0s]
+    [Sec.19 12C pair 36/36 | +104.6s]
+
+  7. Section 19 Covariant Inclusion-Exclusion, Box Inertia, & Soldner-Gordon:
+     [Checks] C^(3) Minor = 3.43e-15 | U(N_q) = 6.62e-13 MeV | Herm = 1.93e-13 MeV | 3a(35fm) ZPE = +25.0847 MeV
+     4He(b=1.43) : E0 = -28.243249 MeV (Gordon shift = 0.0e+00)
+     ----------------------------------------------------------------------------------------
+     1.  Covariant IE4 (Unshielded T) : 12C E0 = -92.819 (S_3a = +8.09) | 12C Ex(2+) = 1692.0 keV
+     2A. Complete 3B + Radial Box CM  : 8Be E0 = -57.019 (+0.532) | 12C E0 = -92.310 (V_LS=-2.75, Ex(2+)=3406.8 keV)
+     2B. + Helmholtz Tan-Box (f_t=1)  : 12C E0 = -92.288 (Exp -92.162, +0.14%) | E_gam_lab(2+->0+) = 4154.5 keV (Exp 4438.0, -6.4%)
+     3A. 8Be + Helmholtz (1 - a_s^2)  : 8Be E0 = -56.226 (S_weak = -0.261 < 0 UNBOUND) | Ex(2+ vs res) = 3321.9 keV
+     3B. 8Be + Soldner  (a_s - a_s^2) : 8Be E0 = -56.574 (Exp -56.500, S_weak = +0.088, res -0.266) | Ex(2+ vs res) = 3254.1 keV
+=== SECTION 19 VERIFICATION COMPLETE (Elapsed: 106.87 s) ===
+  [Sec.20 1/4 | +  3.0s] Hoyle 3a-Jacobi done...
+  [Sec.20 2/4 | +247.7s] Z=3 (6Li, 7Li, 7Be) & B(E2) done...
+  [Sec.20 3/4 | +375.9s] Z=4,5 (9Be, 10B) done...
+
+  8. Section 20 Consolidated Covariant, Sealed-Box, & Jacobi Closure (Z = 1..7):
+     ------------------------------------------------------------------------------------------
+     Thresholds : 2H=-2.144 (-2.225) | 3H=-8.287 (-8.482) | 3He=-7.419 (-7.718) | 4He=-28.243
+     6Li(T-Brg) : E0=-31.418 (-31.995) | rE=2.669 (2.589) | g(3+->1+)[Helm]=2119.8 keV (Exp 2185.8)
+     6Li B(E2)  : Bare=8.90 | Pleb=7.98 | AMT_sqrt=10.29 e^2 fm^4 (Exp 9.3-10.9) [Recip=1.6e-13]
+     7Li(3/2-)  : E0=-38.349 (-39.245) | rE=2.549 (2.444) | g(M1)=463.7 keV (Exp 477.6) | tau=107.1 fs
+     7Be(3/2-)  : E0=-36.572 (-37.600) | rE=2.723 (2.647) | g(M1)=430.5 keV (Exp 429.1) | B(M1)=3.628 (Exp 3.71)
+     9Be(3/2-)  : E0=-57.608 (-58.165) | rE=2.545 (2.519) | S_n=+1.034 MeV (Exp +1.665)
+     10B(FullK) : E0=-60.932 (-64.751) | rE=2.499 (2.428) | g(1+->3+)=716.7 keV (Exp 718.3)
+     12C Hoyle  : Coupled-K (0,2,4,6) 3a-Jacobi E(0+_2)=-84.822 -> Ex=7.466 MeV (Exp 7.654, -2.45%)
+     14N(1-Mat) : E(1+_1)=-101.635 (-104.659) | rE=2.426 (2.558) | Orthog g(1+_2->1+_1)=2204.0 keV (Exp 3947.5, -44.17%)
+=== SECTION 20 CLOSURE COMPLETE (Elapsed: 1422.80 s) ===

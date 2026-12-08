@@ -1,0 +1,22 @@
+tosh, one thread, base tier vs AVX2, two runs each (quick.py, M04CORE_TIER); first line: uptime before
+ 18:07:30 up 1 day, 19:23,  4 users,  load average: 5.40, 7.28, 6.18
+== run 1, tier c99
+slater:2987  p7 n7 E72   py  11.0783 s  C   0.3935 s  x  28.2  rel 2.1e-14 3.5e-13 1.7e-12 2.1e-14  pts 49 pairs 1225
+slater:2897  p6 n8 E72   py  12.4354 s  C   0.7030 s  x  17.7  rel 1.6e-14 1.6e-12 1.2e-12 1.7e-14  pts 64 pairs 1928
+slater:2414  p5 n5 E98   py   1.9571 s  C   0.0283 s  x  69.2  rel 5.2e-15 9.4e-13 1.2e-12 8.2e-15  pts 16 pairs 100
+worst relative difference 1.68e-12; tier c99, threads 1
+== run 1, tier x86_64_v3
+slater:2987  p7 n7 E72   py  11.1040 s  C   0.2355 s  x  47.1  rel 2.1e-14 6.3e-13 6.7e-13 2.1e-14  pts 49 pairs 1225
+slater:2897  p6 n8 E72   py  12.4568 s  C   0.3964 s  x  31.4  rel 1.6e-14 1.2e-12 1.0e-12 1.8e-14  pts 64 pairs 1928
+slater:2414  p5 n5 E98   py   1.9630 s  C   0.0209 s  x  93.7  rel 5.2e-15 1.0e-12 1.2e-12 8.2e-15  pts 16 pairs 100
+worst relative difference 1.24e-12; tier x86_64_v3, threads 1
+== run 2, tier c99
+slater:2987  p7 n7 E72   py  11.0809 s  C   0.3862 s  x  28.7  rel 2.1e-14 3.5e-13 1.7e-12 2.1e-14  pts 49 pairs 1225
+slater:2897  p6 n8 E72   py  12.3856 s  C   0.6916 s  x  17.9  rel 1.6e-14 1.6e-12 1.2e-12 1.7e-14  pts 64 pairs 1928
+slater:2414  p5 n5 E98   py   1.9624 s  C   0.0297 s  x  66.0  rel 5.2e-15 9.4e-13 1.2e-12 8.2e-15  pts 16 pairs 100
+worst relative difference 1.68e-12; tier c99, threads 1
+== run 2, tier x86_64_v3
+slater:2987  p7 n7 E72   py  11.8281 s  C   0.2423 s  x  48.8  rel 2.1e-14 6.3e-13 6.7e-13 2.1e-14  pts 49 pairs 1225
+slater:2897  p6 n8 E72   py  13.7509 s  C   0.3999 s  x  34.4  rel 1.6e-14 1.2e-12 1.0e-12 1.8e-14  pts 64 pairs 1928
+slater:2414  p5 n5 E98   py   2.1536 s  C   0.0216 s  x  99.7  rel 5.2e-15 1.0e-12 1.2e-12 8.2e-15  pts 16 pairs 100
+worst relative difference 1.24e-12; tier x86_64_v3, threads 1

@@ -1,0 +1,16 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261212 --n 10 --strata existence:0.6,expensive:0.4
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-20-33,existence,nuclide_known,53Ca,0.320878,8.19e-05,abinitio_heavy,evaluated_finite 461 ms; mass evaluated_non_extrapolated
+2,nuc-123-187,expensive,superheavy,310E123,0.0672456,7.17e-05,superheavy,"superheavy, unnamed element"
+3,nuc-119-183,expensive,superheavy,302E119,0.146369,0.000156,superheavy,"superheavy, unnamed element"
+4,nuc-55-62,existence,nuclide_known,117Cs,0.367566,0.000119,abinitio_heavy|heavy_odd,evaluated_finite 8.4 s; mass evaluated_non_extrapolated
+5,nuc-105-160,expensive,fission,265Db,0.221375,0.000326,abinitio_heavy|heavy_odd|fission|superheavy,estimated 15# m; mass estimated
+6,nuc-52-82,existence,nuclide_known,134Te,0.459234,0.000117,abinitio_heavy,evaluated_finite 41.8 m; mass evaluated_non_extrapolated
+7,nuc-93-143,expensive,fission,236Np,0.803104,0.000474,abinitio_heavy|heavy_odd|fission,evaluated_finite 153 ky; mass evaluated_non_extrapolated
+8,nuc-13-38,existence,nuclide_beyond,51Al,0.015625,2.87e-06,,neutron-rich +8 past NUBASE2020
+9,nuc-82-108-m2,expensive,shape_isomer,190Pb-m2,0.048729,7.25e-05,shape_isomer,isomer E*=2665# keV T1/2=24.3 us
+10,nuc-52-70,expensive,abinitio_heavy,122Te,1,0.000255,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated

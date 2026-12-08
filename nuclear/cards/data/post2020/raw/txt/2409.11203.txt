@@ -1,0 +1,847 @@
+                                          Ultra-low Qβ value for the allowed decay of 110 Agm confirmed via mass measurements
+
+                                                                    J. Ruotsalainen,1, ∗ M. Stryjczyk,1, † M. Ramalho,1, ‡ T. Eronen,1
+                                                                       Z. Ge,1 A. Kankainen,1 M. Mougeot,1 and J. Suhonen1, 2, §
+                                                                    1
+                                                                      University of Jyvaskyla, Department of Physics, Accelerator laboratory,
+                                                                          P.O. Box 35(YFL) FI-40014 University of Jyvaskyla, Finland
+                                                                2
+                                                                  International Centre for Advanced Training and Research in Physics (CIFRA),
+                                                                             P.O. Box MG12, 077125 Bucharest-Măgurele, Romania
+                                                          The mass of the electron-antineutrino can be determined in dedicated measurements of the β
+                                                       spectral shape near the β endpoint of a β − transition, with a low Q value enhancing the sensitivity
+                                                       of the measurement. One such low-Q-value candidate is the transition between the 6+ isomer
+                                                       of 110 Ag and the 5+2 state in
+                                                                                      110
+                                                                                          Cd (Q∗β,m = −0.12(131) keV). To reduce the uncertainty of the
+                                                       Q value, we have used the phase-imaging ion-cyclotron-resonance technique with the JYFLTRAP
+                                                       double Penning trap and performed a high-precision atomic-mass measurement of 109 Ag with 110 Cd
+
+
+
+
+arXiv:2409.11203v2 [nucl-ex] 4 Feb 2025
+                                                       as a reference. Combined with the known spectroscopic data, we obtain a re-evaluated value Q∗β,m =
+                                                       405(135) eV, for the 110 Ag(6+
+                                                                                    m) →
+                                                                                          110
+                                                                                              Cd(5+
+                                                                                                  2 ) transition. This represents the lowest Qβ value for any
+                                                       allowed transition observed to date. In order to estimate the partial half-life (t1/2 ) and branching
+                                                       ratio (Br) of the transition, nuclear shell-model calculations were performed using the jj45pnb
+                                                       Hamiltonian in combination with state-of-the-art atomic calculations. The computed values t1/2 =
+                                                                                                       −8
+                                                       2.23+5.24                            +4.16
+                                                            −1.28 × 10 years and Br = 3.07−2.15 × 10
+                                                                      7
+                                                                                                          , along with the thermal-neutron capture on stable
+                                                       109
+                                                           Ag as a viable production method, make    110
+                                                                                                         Agm a promising candidate for future antineutrino-
+                                                       mass measurements.
+
+
+                                             The determination of the absolute mass of neutrinos            lowed decay to the excited 9/2+ state. [18]. Additionally,
+                                          remains one of the big unanswered questions in physics.           a promising EC candidate 159 Dy was recently discovered
+                                          Currently, the most stringent limits come from the kine-          [19] with the Q∗EC of 1.18(19) keV for the 159 Dy(3/2− )
+                                          matic experiments: KATRIN [1, 2] and MARE [3, 4] for              → 159 Tb∗ (5/2− ) transition. However, with the excep-
+                                          the electron antineutrino, and ECHo [5, 6] and HOLMES             tion of 115 In, these ultra-low-Q∗ decays are still awaiting
+                                          [7, 8] for the electron neutrino. They are based on the           experimental confirmation.
+                                          model-independent analysis of the end-point spectrum                 While 115 In seems to be an ideal candidate for a new
+                                          of β − decays of 3 H (KATRIN) and 187 Re (MARE) or                generation of neutrino-mass experiments, a small branch-
+                                          163
+                                              Ho electron capture (ECHo and HOLMES). Another                ing ratio (≈ 10−6 ) resulting in a very long partial half-life
+                                          tritium-based experiment, Project 8, is currently being           (≈ 1020 y [14]) is limiting its use. As a result, the search
+                                          planned [9]. These three isotopes have been chosen due            for other cases continues [19–30], with an emphasis on al-
+                                          to the very small ground-state-to-ground-state Qβ values          lowed transitions as they are the fastest and their β shape
+                                          (18 592.071(22) eV for 3 H [10], 2863.2(6) eV for 163 Ho [11]     can be described analytically [31]. However, these studies
+                                          and 2470.9(13) eV for 187 Re [12]). Nevertheless, despite         are focused only on ground-state-to-excited-state decays
+                                          such narrow energy windows, only a very small fraction            [31], disregarding possible isomeric-state-to-excited-state
+                                          of decays ends up near the endpoint, limiting the sen-            (iso-ex) transitions.
+                                          sitivity of these experiments. In neutrino mass exper-
+                                          iments involving β decay and electron capture (EC), a                One isomer that could be of interest for future antineu-
+                                          low Q value enhances sensitivity to (anti)neutrino mass.          trino mass experiments is 110 Agm (Em = 117.59(5) keV,
+                                          Thus, finding such decays with the smallest possible Q            J π = 6+ , T1/2 ≈ 250 d [32, 33]). It decays predominantly
+                                          value is desirable for experiments aimed at determining           (98.67(8)%) via β − to the excited states in stable 110 Cd
+                                          the (anti)neutrino mass.                                          (see Fig. 1), with a minor decay branch (1.33(8)%) via
+                                                                                                            internal transition [32, 33]. Additionally, it can be read-
+                                             An alternative approach has been recently proposed             ily produced in nuclear reactors due to the large cross
+                                          where the decay proceeds to the excited nuclear state in          section (≈ 4.1 b) for thermal-neutron capture on sta-
+                                          the daughter isotope with an ultra-low Q∗ value, usually          ble 109 Ag [34, 35]. The literature Qβ (110 Agm ) ≡ Qβ,m
+                                          < 1 keV [13]. The first promising β − -decay candidate            value is 3008.3(13) keV [32, 36] and the recent stud-
+                                          discovered is 115 In where the second-forbidden unique de-        ies constrained the excitation energy of the non-isomeric
+                                                                                                  +
+                                          cay to the first excited states in 115 Sn (9/2+gs → 3/21 )
+                                                                                                            110
+                                                                                                                Cd(5+2 ) state to Ex = 3008.41(4) keV [37], resulting in
+                                          was experimentally observed [14, 15] and its Qβ value is
+                                                                                            ∗
+                                                                                                            the present energy window for the allowed iso-ex decay
+                                          around 200 eV [14, 16]. Two other β − -decay isotopes of          of Q∗β,m = −0.12(131) keV. Interestingly, hints of the 5+  2
+                                          interest are 135 Cs where Q∗β = 0.44(31) keV for the first-       state being populated in the β − -decay of 110 Agm have
+                                          forbidden unique decay to the excited 11/2− state [17] as         already been observed. The 846 keV γ ray, which is the
+                                          well as 131 I with the Q∗β value of 1.03(23) keV for an al-       strongest transition de-exciting the 5+ 2 state [37] was de-
+                                                                                                                                                                           2
+
+tected in two studies [38, 39]. In addition, a second tran-                                                     while samples of natural cadmium and zirconium were
+sition de-exciting this level, the 1466 keV γ ray, was ob-                                                      placed in the offline discharge ion source station [46].
+served in one of these studies [38]. However, both of them                                                      The extracted ions were accelerated by a 30 kV electro-
+remain unplaced in the β − -decay of 110 Ag [33, 38, 39].                                                       static potential. The ions were transported through a
+All these facts make 110 Agm a perfect candidate for a                                                          55◦ dipole magnet capable of separating the isobars con-
+potential ultra-low-Q∗β transition.                                                                             taining the desired ions, 109 Ag+ , 110 Cd+ and 90−92 Zr+ ,
+                                                                                                                from the ion beam and allowing them to enter the radio-
+                                                   250 d          117.59                          3008.41 5+    frequency quadrupole cooler-buncher [47]. In addition
+                                                6+
+                                                 m
+                                                                            %β − 98.67%         2926.7465 5+
+                                                                                                            2
+                                                                                                                to cooling and bunching the beam for more efficient in-
+
+
+
+
+Qβ,m = 3008.81(13) keV
+                                                1+
+                                                 gs
+                                                    25 s              0.0                        2876.808 61+   jection into the JYFLTRAP, the ZrO+ molecules were
+
+
+
+
+                         Qβ = 2891.22(12) keV
+                                                           110                                             2
+                                                                 Ag         %β − 99.7%                          formed there. Subsequently, the bunches were injected
+                                                                                                                into the helium-filled preparation trap of JYFLTRAP
+                                                                                                 2479.933 6+
+                                                                                                           1
+                                                                                                                [41], where the mass-selective buffer-gas cooling tech-
+                                                                                                                nique [48] was applied to separate the ions of interest
+                                                                                                                from possible isobaric contaminants. The ions of interest
+                                                                                                      0.0 0+    were then sent to the measurement trap of JYFLTRAP.
+                                                                                                           gs
+                                                                                          110
+                                                                                                Cd                 In the measurement trap, the phase-imaging ion-
+                                                                                                                cyclotron-resonance (PI-ICR) technique [49–52] was used
+Figure 1. The β − decay scheme of 110 Ag with the states in                                                     to measure the free space cyclotron frequency νc =
+110
+    Cd relevant for this work, based on Refs. [33, 37]. The Qβ                                                  qB/(2πm) of an ion species, where q and m are the charge
+values are from this work.                                                                                      and mass of the ion and B the magnetic field strength.
+                                                                                                                By measuring the cyclotron frequencies of an ion of in-
+   The masses of 109 Ag and 110 Ag isotopes are connected                                                       terest (νc,ioi ) and a reference ion (νc,ref ), we obtain the
+via a precise single-neutron separation energy value from                                                       ratio of the mass of the ion of interest to the mass of the
+the (n, γ) study (Sn = 6809.19(11) keV [40]) while the                                                          reference from the ratio r of their frequencies, as
+110
+    Agm and 110 Cd(5+   2 ) excitation energies are known
+from γ-ray spectroscopy studies [33]. As a result, Q∗β,m                                                                                 νc,ref   mioi
+                                                                                                                                    r=          =      .                 (1)
+can be expressed as a function of masses of two stable                                                                                   νc,ioi   mref
+isotopes, 109 Ag and 110 Cd, and precise spectroscopic ob-
+servables. Considering that the quadratically-added un-                                                            With the PI-ICR technique, νc is determined by pro-
+certainties of Sn , Em and Ex are equal to 127 eV, the                                                          jecting the ions in the trap onto a position-sensitive mi-
+≈ 1.3 keV uncertainty of Q∗β,m [32, 36] can be reduced                                                          crochannel plate detector (2D-MCP). The cyclotron fre-
+                                                                                                                quency is obtained using the angle between the centers
+if the single-proton separation energy (Sp ) of 110 Cd is
+                                                                                                                of the spots formed on the detector relative to the center
+known with a precision better than 100 eV. In order to
+                                                                                                                spot after magnetron (α− ) and reduced cyclotron (α+ )
+accomplish it, the mass of 109 Ag was determined with
+                                                                                                                eigenmotion accumulation
+110
+    Cd as a reference by utilizing the JYFLTRAP double
+Penning trap mass spectrometer [41] at the Ion Guide                                                                                    (α+ − α− ) + 2πnc
+Isotope Separator On-Line (IGISOL) facility at the Uni-                                                                          νc =                     .              (2)
+                                                                                                                                             2πtacc
+versity of Jyväskylä [42]. This measurement results in the
+most precise determination of the Q∗β,m , which is pre-                                                         where tacc is the accumation time and nc the number of
+sented in this letter. To evaluate the potential of this                                                        revolutions during tacc at frequency νc . Two timing pat-
+transition for neutrino mass detection, we incorporated                                                         terns were used to excite the ions’ radial eigenmotions
+the precise Q∗β,m value into nuclear shell-model calcula-                                                       using radiofrequency electric fields in order to produce
+tions using the KSHELL code with the jj45pnb interac-                                                           the spots. At the start of both patterns, a dipolar pulse
+tion, combined with advanced atomic calculations. Addi-                                                         with frequency ν− was used to reduce the initial mag-
+tionally, to check for possible mass-dependent systematic                                                       netron motion of the ions to bring them to the center
+effects caused by the m(110 Cd) − m(109 Ag) ≈ 1 u mass                                                          of the trap. Then for the magnetron spot, the pattern
+difference, two mass measurements of zirconium oxide                                                            continued with a dipolar radiofrequency pulse with fre-
+molecules, 90 Zr16 O and 92 Zr16 O with 91 Zr16 O as a ref-                                                     quency ν+ exciting the reduced cyclotron motion. This
+erence, were also conducted, see Supplemental Material                                                          was followed by a quadrupolar pulse with frequency νc
+[43]. These molecules are in the same mass region as                                                            converting the motion to magnetron motion. Finally, af-
+109
+    Ag with nuclear masses that are well characterized                                                          ter waiting for an accumulation time tacc , the ions were
+[32, 36, 44, 45].                                                                                               projected onto the 2D-MCP registering their final posi-
+   To produce the ions used in the measurements, a sam-                                                         tions. For the reduced cyclotron spot, the order of the
+ple of natural silver was placed in an electric discharge                                                       converting pulse and the accumulation time was reversed.
+ion source located in the target area of the IGISOL [42],                                                       The position of the center of the trap on the 2D-MCP was
+                                                                                                                                 3
+
+determined by extracting the centered ions without fur-
+                                                                  Table I. The frequency ratios r determined in this work with
+ther excitations. Typical position data obtained in this          respect to the reference ions (Ref.) and the corresponding
+work are shown in Fig. 2a) and b).                                single-nucleon separation energies Sx (proton for 110 Cd, neu-
+   For the mass determination of 109 Ag, a total of 157 fre-      tron for 91,92 Zr) compared to the literature values Sx,lit. from
+quency ratios between 109 Ag+ and the reference 110 Cd+           Refs. [36, 45, 56].
+were measured over 40 hours using three different ac-             Nuclide Ref.        r = νc,ref /νc    Sx (keV)   Sx,lit. (keV)
+cumulation times, 813 ms, 1 s and 1.5 s, see Fig. 2c).            109
+                                                                      Ag 110 Cd 0.99091693576(44) 8918.07(5) 8917.5(13)
+Two different spot positions on the detector were used            92
+                                                                     Zr16 O 91 Zr16 O 1.00934887819(52) 8634.74(5) 8634.75(4)
+to account for distortion in the projected image, but no                                                           7194.36(15)a
+                                                                  90
+                                                                     Zr16 O 91 Zr16 O 0.9906366606(12) 7194.75(12)
+systematic shift in the measured ratio was observed. A                                                             7194.9(4)b
+final ratio r was obtained as a weighted average of all           a From AME20 [36].
+the measurements. Similarly for 92 Zr16 O+ mass deter-            b From the ENSDF evaluation [45] based on the (n, γ) study
+mination, 98 ratios over 25 hours were measured using               from Ref. [44].
+two different spot positions and two accumulation times
+of 813 ms and 1 s, while for 90 Zr16 O+ , 20 ratios with
+tacc = 1 s were collected over five hours, both against the       Table II. A comparison of Qβ values between different states
+91
+   Zr16 O+ reference, see Supplemental Material [43].             in 110 Ag and 110 Cd from AME20 [36] and this work. The
+                                                                  110
+                                                                      Ag(6+
+                                                                          m ) and
+                                                                                  110
+                                                                                      Cd(5+
+                                                                                          2 ) excitation energies are taken from
+   To reduce the effect of residual magnetron and cy-             Refs. [32, 37].
+clotron motion on the ions’ position, the start of the
+conversion pulse was scanned over the cyclotron period            Transition           AME20                     This work
+(∼ 1 µs) and the extraction from the measurement trap             1+      +
+                                                                   gs → 0gs            2890.7(13) keV            2891.22(12) keV
+over the period of the magnetron motion (∼ 600 µs).               6+
+                                                                   m  → 0 +
+                                                                          gs           3008.3(13) keV            3008.81(13) keV
+                                                                          +
+                                                                  6+
+                                                                   m → 52              −0.12(131) keV            405(135) eV
+The effect of the temporal magnetic field fluctuation was
+minimized by alternating the measurements of the ion of
+interest and the reference ion every seven minutes and
+linearly interpolating the frequency νc of the reference at       ion there was only one mass unit of difference, the same as
+the time of the ion of interest measurement. The tem-             between 109 Ag and 110 Cd, and that the ZrO molecules are
+poral fluctuation of the JYFLTRAP magnetic field has              in the same mass region, no additional mass-dependent
+been measured to be δB/(Bδt) = 2.01 × 10−12 min−1                 uncertainties are added to the 109 Ag frequency ratio.
+[52]. By performing count-rate class analysis [52–54] us-           The updated proton separation energy, Sp (110 Cd) =
+ing bunches with up to five detected ions, the effect of          8918.07(5) keV, and the mass excess of 109 Ag (ME =
+ion-ion interactions was determined to be negligible.             −88 718.8(4) keV) are consistent with the values reported
+   The single-nucleon separation energy Sx can be deter-          in AME20 (Sp,lit. (110 Cd) = 8917.5(13) keV, MElit. =
+mined from the frequency ratio r measured between two             −88 719.4(13) keV [36]). These updated values are 26
+neighboring species:                                              and three times more precise, respectively, with the un-
+                                                                  certainty in the latter being dominated by the uncer-
+                                       1−r                      tainty in the mass of 110 Cd. These results allows for
+Sx = −|r−1|×(mref −me )+mx c2 +                 (rBref −Bioi ),   reevaluation of the Qβ,m value:
+                                        |1 − r|
+                                                          (3)                                           
+where mref and me are the atomic mass of the reference                 Qβ,m = m(110 Agm ) − m(110 Cd) c2
+                                                                                                                  
+species and the mass of an electron, respectively, while                     = (r − 1) × (m(110 Cd) − me ) + mn c2        (4)
+Bref and Bioi are the first ionization energies of the refer-                + Em − Sn + (rBCd − BAg ),
+ence ion and the ion of interest, respectively, taken from
+Ref. [55]. For a single-neutron separation energy, mx             where r = 0.990 916 935 76(44) is the frequency ratio be-
+is the atomic mass of a neutron and for a single-proton           tween 110 Cd+ and 109 Ag+ from this work, m(110 Cd) =
+separation energy mx represents the mass of a hydrogen            109 903 007.5(4) µu is the atomic mass of 110 Cd [36],
+atom.                                                             me and mn are the masses of an electron and a neu-
+   The measured frequency ratios and corresponding                tron, respectively, Em = 117.59(5) keV [32] and Sn =
+single-particle separation energies are presented in Ta-          6809.19(11) keV [40] are the 110 Agm excitation en-
+ble I. The 92 Zr single-neutron separation energy perfectly       ergy and the 110 Ag single-neutron separation energy, re-
+agrees with the Atomic Mass Evaluation 2020 (AME20)               spectively, while BCd = 8.993820(16) eV and BAg =
+which is based on the (n, γ) study from Ref. [56]. At             7.576234(25) eV are the first ionization energies of Cd
+the same time, the Sn (91 Zr) value differs by 0.38(19) keV       and Ag, respectively [55].
+from AME20. However, it agrees with a value from the                All the β-decay energies extracted in this work agree
+(n, γ) measurement [44] evaluated at ENSDF [45]. Con-             with AME20 [36] but they are an order of magnitude
+sidering that between the ion of interest and the reference       more precise, see Table II. The updated Q∗β,m value con-
+                                                                                                                                                                     4
+
+
+          5 a)     Center 5 b)                  35        r                             1e 8
+                                    +           30                                      c)                                             This work
+
+
+
+
+                                                          c(110Cd + ) c(109Ag + )
+          0                0                    25                                  2                                                  AME20
+
+                                                                                                                                                        Sp(110Cd) (keV)
+                                                                                                                                                 8920
+Y (mm)
+          5                5                    20
+                                                15                                  0                                                                8918
+         10               10                    10
+         15               15                    5                                   2                                                                8916
+            Mag. motion      Cyc. motion                                                         A      BC   D          E
+                5 0 5             5 0 5 Number0of                                       0            30    60       90      120
+                                                                                                                                           F
+                                                                                                                                               150
+               X (mm)            X (mm) detected ions                                                   Number of measurement
+
+ Figure 2. A PI-ICR measurement of a) magnetron and center spots and b) a cyclotron spot of 109 Ag+ ions collected on the
+ 2D-MCP detector after 2.5 hours with tacc = 1 s. c) Measured frequency ratios ν(110 Cd+ )/ν(109 Ag+ ) with the gray dotted
+ lines indicating breaks in the measurement and the accumulation time change (A: tacc = 1 s, B: tacc = 1 s, C: tacc = 1.5 s, D:
+ tacc = 1 s, E: tacc = 813 ms and F: tacc = 1 s). For the dataset E, the magnetron and reduced cyclotron spots were collected
+ at α− ≈ α+ ≈ 0◦ while for other datasets α− ≈ α+ ≈ 270◦ . The average frequency ratio r = 0.990 916 935 76(44) and the
+ corresponding Sp value for 110 Cd are indicated with the red band while the AME20 value is plotted in blue.
+
+
+ firms that the transition is energetically allowed at a con-                               involved nuclear states are fairly reliable. The computed
+                                                                                                                                      +
+ fidence level (Q/δQ) of 3σ, with Q∗β,m = 405(135) eV. It                                   excitation energies of the 6+  m and 52 states, involved in
+ is the lowest observed Q∗β value for an allowed transition                                 the ultra-low-Qβ transition, correspond rather well to
+ and the second-lowest overall after the second-forbidden                                   their experimental counterparts, thus speaking for their
+ unique decay of 115 In to the first excited state in 115 Sn                                reliability in the half-life and branching estimations.
+ [31].                                                                                         The major known allowed β-decay transitions from
+    To estimate the partial half-lives for the decays of
+                                                                                            110
+                                                                                                Ag to 110 Cd as well as the transition of interest were
+ 110
+     Ag to the excited states in 110 Cd, we utilized the                                    computed and compared with experimental results, see
+ kshell code [57] within the Nuclear Shell Model (NSM)                                      Table III. These calculations included screening, radia-
+ framework, employing the jj45pnb interaction [58], a two-                                  tive, and atomic exchange corrections, originally derived
+ nucleon potential based on a perturbative G-matrix ap-                                     for allowed β decays and shown to have a stronger con-
+ proach. The model space includes the proton orbitals                                       tribution at low electron energies [60]. Additionally, the
+ 0f5/2 , 1p3/2 , 1p1/2 , and 1g9/2 with single-particle ener-                               effective weak axial coupling (gA   eff
+                                                                                                                                    ) was varied between
+ gies of −14.938, −13.437, −12.044, and −8.905 MeV, re-                                     0.5 and 0.8 as suggested in Ref. [61] for this mass region.
+ spectively. For neutrons, the model space comprises the                                       Since the phase-space factor is extremely sensitive to
+                                                                                                                                      +
+ 0g7/2 , 1d5/2 , 1d3/2 , 2s1/2 , and 0h11/2 orbitals, with cor-                             the decay energy, for the 6+    m → 52 transition the ex-
+ responding single-particle energies of 6.230, 2.442, 2.945,                                pected half-lives for the different gA values and for the
+                                                                                                                                     eff
+
+ 2.674, and 4.380 MeV, as specified in the jj45pnb in-                                      Q∗β,m energies ranging from 225 to 600 eV are plotted, see
+ teraction. The computations were performed without                                         Fig. 3. The experimental 1σ uncertainties found in this
+ truncation of the model space. We note that for the                                        work are indicated by a gray shaded region. The partial
+ nuclear mass region around A = 110, only variants of                                       half-life t1/2 ranges from 3.70 × 106 y for the upper Q∗β,m
+ the jj45pnb Hamiltonian are available in the libraries                                     limit (540 eV) with gA   eff
+                                                                                                                         = 0.80 up to 7.47 × 107 y for
+ of the shell-model codes KSHELL and NuShellX@MSU                                           the lower Qβ,m limit (270 eV) with gA
+                                                                                                          ∗                              eff
+                                                                                                                                             = 0.5. For any
+ [59]. All these variants produce similar results so that we                                given gA curve, we mostly observe an order of magni-
+                                                                                                     eff
+
+ consider here the results obtained by using the jj45pnb                                    tude difference in t1/2 whilst considering the gray shaded
+ Hamiltonian as representative of all these Hamiltonians.                                   area. The partial half-lives for two gA  eff
+                                                                                                                                         values, 0.5 and 0.8,
+    To validate the applied interaction, we computed                                        were also computed without incorporating the atomic ex-
+ the excitation energies, magnetic dipole and electric                                      change corrections [60] to assess its impact. As can be
+ quadrupole moments for both 110 Ag and 110 Cd, and com-                                    seen in Fig. 3, the t1/2 values increase by a factor ≈ 1.9,
+ pared them with evaluated data, see Supplemental Ma-                                       and they range between 6.88 × 106 and 1.41 × 108 years.
+ terial [43]. In computations of the electromagnetic mo-                                    This result highlights the importance of this correction
+ ments, we have used standard effective charges epeff = 1.5e                                and emphasizes the importance of high-precision mea-
+ for protons and eneff = 0.5e for neutrons, and the bare                                    surements of the ultra-low Q∗β for the half-life determi-
+ g-factors gl (p) = 1, gl (n) = 0, gs (p) = 5.585, and                                      nation. The observed discrepancies between theoretical
+ gs (n) = −3.826. This choice leads to a reasonable agree-                                  predictions and experimental half-lives can be linked to
+ ment between the computed and measured electromag-                                         limitations of the Nuclear Shell Model. These include
+ netic moments, indicating that the wave functions of the                                   the exclusion of orbitals outside the defined model space,
+                                                                                                                                                                                                          5
+
+
+  Table III. Comparison of experimental (column 2) and computed (columns 3-6) partial half-lives t1/2 for allowed decays of
+  110
+      Ag to 110 Cd calculated with different values of the effective weak-axial coupling (gA
+                                                                                           eff
+                                                                                               ). The NSM-computed Gamow-Teller
+  matrix element (MGT ) and the experimental decay energies (Q∗β ) utilized in the computations are also presented. Experimental
+  data was gathered from Refs. [33, 37] and this work.
+                                                                                                                         t1/2
+    Transition                                                                                                                                                                  MGT           Q∗β (keV)
+                                            Exp.                       0.5                                 0.6                             0.7         0.8         Units
+    6+
+     m                  →    6+
+                              1         808.51+8.06
+                                              −7.90                  561.61                              390.007                        286.536      219.379        d          0.0117         528.88(13)
+    6+
+     m                  →    5+
+                              1         369.02+9.81
+                                              −4.24                  117.627                             81.6857                        60.0139      45.9482        d          -0.4742        82.07(13)
+    6+
+     m                  →    5+
+                              2              −a                      22.309                               15.492                         11.382       8.714         My         0.1542         0.405(135)
+    1+
+     gs                 →    0+
+                              gs         25.88+0.20
+                                              −0.20                   21.85                               15.18                           11.15        8.54          s         0.7271        2891.22(12)
+    a This transition has not been observed experimentally yet.
+
+
+
+
+  the neglect of nuclear deformation effects, and the lack                                                                                ratio of 3.07+4.16
+                                                                                                                                                       −2.15 × 10
+                                                                                                                                                                  −8
+                                                                                                                                                                     for the 110 Ag(6+
+                                                                                                                                                                                     m) →
+                                                                                                                                                                                          110
+                                                                                                                                                                                              Cd(5+
+                                                                                                                                                                                                  2)
+  of fine-tuning of interaction parameters for this isotope.                                                                              decay.
+  While addressing these issues would require significant
+  effort, the results still serve as a valuable benchmark for                                                                                In summary, we have measured with high precision
+  evaluating the current computational framework.                                                                                         the single-proton separation energy of 110 Cd, Sp =
+                                                                                                                                          8918.07(5) keV, resulting in the improved mass-excess
+                                                                                                                                        value of 109 Ag, ME = −88718.8(4) keV. By com-
+                                                                     gAeff                                                           bining our results with the well known single-neutron
+                                                                     gAeff       
+                                                                                                                                          separation energy and the isomer excitation energy of
+                                                                   gAeff       
+                                                                     gAeff       
+                                                                                                                                          110
+                                                                                                                                              Ag, we demonstrated that the 110 Ag (6+     m) →
+                                                                                                                                                                                                  110
+                                                                                                                                                                                                      Cd∗
+                                                                                                                                             +
+                                                                     gAeff          1 R  D W R P L F  H [   F R U U          (52 ) β-decay transition has the ultra-low Qβ value of
+                                                                                                                                                                                              ∗
+
+
+
+
+t1/2    7  \ 
+                                                                   gAeff          1 R  D W R P L F  H [   F R U U          405(135) eV. This is the lowest Q∗β for any allowed tran-
+                                                                      ( [ S  Q *, m  X Q F H U W D L Q W \   7 K L V  Z R U N      sition measured to date and the first low Q∗β case mea-
+                                                                                                                                          sured for a β-decaying isomer. The nuclear shell model
+                        
+                                                                                                                                          combined with the atomic calculations predicted the par-
+                                                                                                                                          tial half-life for this transition to be 2.23+5.24
+                                                                                                                                                                                       −1.28 × 10 years
+                                                                                                                                                                                                  7
+                                                                                                                                         which translates to the branching ratio of 3.07−2.15 ×  +4.16
+
+                                                                                                                                          10−8 . It should be noted that if the 846 keV and 1466
+                                                                                                                                         keV γ rays observed in the decay studies of 110 Ag orig-
+                                                                                                                  inate from the de-excitation of the 5+      2 state in
+                                                                                                                                                                                                   110
+                                                                                                                                                                                                       Cd,
+                                                         Q *, m   H 9                                                                  the partial decay half-life to this state would be in the
+                                                                                                                                          103 − 104 years range, which is orders of magnitude
+  Figure 3. Theoretical estimates of the partial half-life t1/2 of
+                                                                                                                                          shorter than indicated by calculations. All in all, our
+  the allowed 110 Ag(6+            Cd(5+                      ∗                                                                           work indicates that 110 Agm might be a good candidate
+                                       2 ) transition with a Qβ,m
+                               110
+                        m) →
+  value of 405(135) eV for different effective weak-axial coupling                                                                        for the future antineutrino mass measurement experi-
+  values (gAeff
+                ). The gray shaded area represents the 1σ uncer-                                                                          ments, although a new decay study of 110 Agm is required
+  tainty of the Q∗β,m value from this work. The dotted lines                                                                              to confirm the production of the 5+    2 state in
+                                                                                                                                                                                             110
+                                                                                                                                                                                                 Cd. Our
+  represent the computations without the atomic exchange cor-                                                                             work also demonstrates that the future search of low-
+  rection.                                                                                                                                Q∗β transitions should not be limited to the β-decaying
+                                                                                                                                          ground states, with the isomers in 101,102 Rh, 106 Ag,
+     The theoretical half-lives for the strongest β-decay                                                                                 120
+                                                                                                                                              Sb, 121 Te, 184 Re and 194 Ir being the most promising
+  branches are best reproduced when gA  eff
+                                            = 0.5, as shown                                                                               cases to find such transitions.
+  in Table III. Therefore, this value was employed for the
+  calculations concerning the main transition of interest.                                                                                  This project has received funding from the Euro-
+  This choice is motivated entirely by its better overall                                                                                 pean Union’s Horizon 2020 research and innovation pro-
+  agreement with experimental results, although it reflects                                                                               gramme under grant agreement No. 771036 (ERC CoG
+  a broader overreach of the nuclear shell model, suggest-                                                                                MAIDEN), from the European Union’s Horizon Europe
+  ing that the model might not fully capture the quenching                                                                                Research and Innovation Programme under Grant Agree-
+  effects observed in experimental data. To estimate the                                                                                  ment No. 101057511 (EURO-LABS) and the Research
+  influence of the energy window, the experimental Q∗β,m                                                                                  Council of Finland projects No. 295207, 306980, 327629,
+  value was varied by 1σ. The resulting partial half-life is                                                                              354589 and 354968. J.R. acknowledges the financial sup-
+       +5.24
+  2.23−1.28  × 107 years, which corresponds to a branching                                                                                port from the Vilho, Yrjö and Kalle Väisälä Foundation.
+                                                                                                                              6
+
+                                                                 [2] The KATRIN Collaboration, M. Aker, A. Beglarian,
+                                                                     J. Behrens, A. Berlev, U. Besserer, B. Bieringer, F. Block,
+                                                                     S. Bobien, M. Böttcher, B. Bornschein, L. Bornschein,
+ ∗
+    jouni.k.a.ruotsalainen@jyu.fi                                    T. Brunst, T. S. Caldwell, R. M. D. Carney, L. La Cas-
+ †
+    marek.m.stryjczyk@jyu.fi                                         cio, S. Chilingaryan, W. Choi, K. Debowski, M. Deffert,
+  ‡
+    madeoliv@jyu.fi                                                  M. Descher, D. Díaz Barrero, P. J. Doe, O. Dragoun,
+  §
+    jouni.t.suhonen@jyu.fi                                           G. Drexlin, K. Eitel, E. Ellinger, R. Engel, S. Enomoto,
+[1] The KATRIN collaboration, M. Aker, K. Altenmüller,               A. Felden, J. A. Formaggio, F. M. Fränkle, G. B.
+    J.F. Amsbaugh, M. Arenz, M. Babutzka, J. Bast,                   Franklin, F. Friedel, A. Fulst, K. Gauda, W. Gil,
+    S. Bauer, H. Bechtler, M. Beck, A. Beglarian, J. Behrens,        F. Glück, R. Grössle, R. Gumbsheimer, V. Gupta,
+    B. Bender, R. Berendes, A. Berlev, U. Besserer,                  T. Höhn, V. Hannen, N. Haußmann, K. Helbing, S. Hick-
+    C. Bettin, B. Bieringer, K. Blaum, F. Block, S. Bo-              ford, R. Hiller, D. Hillesheimer, D. Hinz, T. Houdy,
+    bien, M. Böttcher, J. Bohn, K. Bokeloh, H. Bolz,                 A. Huber, A. Jansen, C. Karl, F. Kellerer, J. Kellerer,
+    B. Bornschein, L. Bornschein, H. Bouquet, N.M. Boyd,             M. Kleifges, M. Klein, C. Köhler, L. Köllenberger,
+    T. Brunst, T.H. Burritt, T.S. Caldwell, Z. Chaoui,               A. Kopmann, M. Korzeczek, A. Kovalík, B. Krasch,
+    S. Chilingaryan, W. Choi, T.J. Corona, G.A. Cox, K. De-          H. Krause, N. Kunka, T. Lasserre, T. L. Le, O. Lebeda,
+    bowski, M. Deffert, M. Descher, D. Díaz Barrero, P.J.            B. Lehnert, A. Lokhov, M. Machatschek, E. Malcherek,
+    Doe, O. Dragoun, G. Drexlin, J.A. Dunmore, S. Dyba,              M. Mark, A. Marsteller, E. L. Martin, C. Melzer, A. Men-
+    F. Edzards, F. Eichelhardt, K. Eitel, E. Ellinger, R. En-        shikov, S. Mertens, J. Mostafa, K. Müller, H. Neu-
+    gel, S. Enomoto, M. Erhard, D. Eversheim, M. Fed-                mann, S. Niemes, P. Oelpmann, D. S. Parno, A. W. P.
+    kevych, A. Felden, S. Fischer, J.A. Formaggio, F.M.              Poon, J. M. L. Poyato, F. Priester, S. Ramachan-
+    Fränkle, G.B. Franklin, H. Frenzel, F. Friedel, A. Fulst,        dran, R. G. H. Robertson, W. Rodejohann, M. Röl-
+    K. Gauda, R. Gehring, W. Gil, F. Glück, S. Görhardt,             lig, C. Röttele, C. Rodenbeck, M. Ryšavý, R. Sack,
+    J. Grimm, R. Grössle, S. Groh, S. Grohmann, R. Gumb-             A. Saenz, P. Schäfer, A. Schaller née Pollithy, L. Schimpf,
+    sheimer, M. Hackenjos, D. Häßler, V. Hannen, F. Harms,           K. Schlösser, M. Schlösser, L. Schlüter, S. Schnei-
+    G.C. Harper, J. Hartmann, N. Haußmann, F. Heiz-                  dewind, M. Schrank, B. Schulz, A. Schwemmer, M. Še-
+    mann, K. Helbing, M. Held, S. Hickford, D. Hilk,                 fčík, V. Sibille, D. Siegmann, M. Slezák, F. Spanier,
+    B. Hillen, R. Hiller, D. Hillesheimer, D. Hinz, T. Höhn,         M. Steidl, M. Sturm, M. Sun, D. Tcherniakhovski, H. H.
+    M. Hötzel, S. Holzmann, S. Horn, T. Houdy, M.A. Howe,            Telle, L. A. Thorne, T. Thümmler, N. Titov, I. Tkachev,
+    A. Huber, T. James, A. Jansen, M. Kaiser, C. Karl,               K. Urban, K. Valerius, D. Vénos, A. P. Vizcaya Hernán-
+    O. Kazachenko, J. Kellerer, L. Kippenbrock, M. Kleesiek,         dez, C. Weinheimer, S. Welte, J. Wendel, J. F. Wilk-
+    M. Kleifges, J. Kleinfeller, M. Klein, C. Köhler, L. Köl-        erson, J. Wolf, S. Wüstling, J. Wydra, W. Xu, Y.-R.
+    lenberger, A. Kopmann, M. Korzeczek, A. Kosmider,                Yen, S. Zadoroghny, and G. Zeller, Direct neutrino-mass
+    A. Kovalík, B. Krasch, H. Krause, M. Kraus, L. Kuck-             measurement with sub-electronvolt sensitivity, Nature
+    ert, A. Kumb, N. Kunka, T. Lasserre, L. La Cascio,               Physics 18, 160 (2022).
+    O. Lebeda, M.L. Leber, B. Lehnert, B. Leiber, J. Let-        [3] A. Nucciotti, The MARE Project, Journal of Low Tem-
+    nev, R.J. Lewis, T.L. Le, S. Lichter, A. Lokhov, J.M.            perature Physics 151, 597 (2008).
+    Lopez Poyato, M. Machatschek, E. Malcherek, M. Mark,         [4] E. Ferri, D. Bagliani, M. Biasotti, G. Ceruti, D. Corsini,
+    A. Marsteller, E.L. Martin, K. Mehret, M. Meloni,                M. Faverzani, F. Gatti, A. Giachero, C. Gotti, C. Kil-
+    C. Melzer, A. Menshikov, S. Mertens, L.I. Minter (née            bourne, A. Kling, M. Maino, P. Manfrinetti, A. Nucciotti,
+    Bodine), B. Monreal, J. Mostafa, K. Müller, A.W. My-             G. Pessina, G. Pizzigoni, M. Ribeiro Gomes, and M. Sisti,
+    ers, U. Naumann, H. Neumann, S. Niemes, P. Oelp-                 The Status of the MARE Experiment with 187 Re and
+    mann, A. Off, H.-W. Ortjohann, A. Osipowicz, B. Os-              163
+                                                                         Ho Isotopes, Physics Procedia 61, 227 (2015).
+    trick, D.S. Parno, D.A. Peterson, P. Plischke, A.W.P.        [5] L. Gastaldo, K. Blaum, K. Chrysalidis, T. Day Goodacre,
+    Poon, M. Prall, F. Priester, P.C.-O. Ranitzsch, J. Reich,        A. Domula, M. Door, H. Dorrer, C. E. Düllmann,
+    P. Renschler, O. Rest, R. Rinderspacher, R.G.H. Robert-          K. Eberhardt, S. Eliseev, C. Enss, A. Faessler, P. Fil-
+    son, W. Rodejohann, C. Rodenbeck, M. Röllig, C. Röt-             ianin, A. Fleischmann, D. Fonnesu, L. Gamer, R. Haas,
+    tele, P. Rohr, S. Rupp, M. Ryšavý, R. Sack, A. Saenz,            C. Hassel, D. Hengstler, J. Jochum, K. Johnston, U. Keb-
+    M. Sagawe, P. Schäfer, A. Schaller (née Pollithy),               schull, S. Kempf, T. Kieck, U. Köster, S. Lahiri, M. Maiti,
+    L. Schimpf, K. Schlösser, M. Schlösser, L. Schlüter,             F. Mantegazzini, B. Marsh, P. Neroutsos, Y. N. Novikov,
+    S. Schneidewind, H. Schön, K. Schönung, M. Schrank,              P. C. O. Ranitzsch, S. Rothe, A. Rischka, A. Saenz,
+    B. Schulz, J. Schwarz, M. Šefčík, H. Seitz-Moskaliuk,            O. Sander, F. Schneider, S. Scholl, R. X. Schüssler,
+    W. Seller, V. Sibille, D. Siegmann, M. Slezák, F. Spanier,       C. Schweiger, F. Simkovic, T. Stora, Z. Szücs, A. Tür-
+    M. Steidl, M. Sturm, M. Sun, D. Tcherniakhovski, H.H.            ler, M. Veinhard, M. Weber, M. Wegner, K. Wendt, and
+    Telle, L.A. Thorne, T. Thümmler, N. Titov, I. Tkachev,           K. Zuber, The electron capture in 163 Ho experiment –
+    N. Trost, K. Urban, K. Valerius, B.A. VanDevender, T.D.          ECHo, The European Physical Journal Special Topics
+    Van Wechel, D. Vénos, A. Verbeek, R. Vianden, A.P. Viz-          226, 1623 (2017).
+    caya Hernández, K. Vogt, B.L. Wall, N. Wandkowsky,           [6] C. Velte, F. Ahrens, A. Barth, K. Blaum, M. Braß,
+    M. Weber, H. Weingardt, C. Weinheimer, C. Weiss,                 M. Door, H. Dorrer, C. E. Düllmann, S. Eliseev,
+    S. Welte, J. Wendel, K.J. Wierman, J.F. Wilkerson,               C. Enss, P. Filianin, A. Fleischmann, L. Gastaldo,
+    J. Wolf, S. Wüstling, W. Xu, Y.-R. Yen, M. Zacher,               A. Goeggelmann, T. D. Goodacre, M. W. Haverkort,
+    S. Zadoroghny, M. Zboril, and G. Zeller, The design,             D. Hengstler, J. Jochum, K. Johnston, M. Keller,
+    construction, and commissioning of the KATRIN exper-             S. Kempf, T. Kieck, C. M. König, U. Köster, K. Kromer,
+    iment, Journal of Instrumentation 16 (08), T08015.               F. Mantegazzini, B. Marsh, Y. N. Novikov, F. Pique-
+                                                                                                                                7
+
+     mal, C. Riccio, D. Richter, A. Rischka, S. Rothe, R. X.           Decay, Phys. Rev. Lett. 103, 122502 (2009).
+     Schüssler, C. Schweiger, T. Stora, M. Wegner, K. Wendt,      [17] A. de Roubin, J. Kostensalo, T. Eronen, L. Canete, R. P.
+     M. Zampaolo, and K. Zuber, High-resolution and low-               de Groote, A. Jokinen, A. Kankainen, D. A. Nesterenko,
+     background 163 Ho spectrum: interpretation of the reso-           I. D. Moore, S. Rinta-Antila, J. Suhonen, and M. Vilén,
+     nance tails, The European Physical Journal C 79, 1026             High-Precision Q-Value Measurement Confirms the Po-
+     (2019).                                                           tential of 135 Cs for Absolute Antineutrino Mass Scale De-
+ [7] M. Faverzani, B. Alpert, D. Backer, D. Bennet, M. Bi-             termination, Phys. Rev. Lett. 124, 222503 (2020).
+     asotti, C. Brofferio, V. Ceriale, G. Ceruti, D. Corsini,     [18] T. Eronen, Z. Ge, A. de Roubin, M. Ramalho, J. Kosten-
+     P. K. Day, M. De Gerone, R. Dressler, E. Ferri, J. Fowler,        salo, J. Kotila, O. Beliushkina, C. Delafosse, S. Geldhof,
+     E. Fumagalli, J. Gard, F. Gatti, A. Giachero, J. Hays-            W. Gins, M. Hukkanen, A. Jokinen, A. Kankainen, I.D.
+     Wehle, S. Heinitz, G. Hilton, U. Köster, M. Lusig-                Moore, D.A. Nesterenko, M. Stryjczyk, and J. Suhonen,
+     noli, M. Maino, J. Mates, S. Nisi, R. Nizzolo, A. Nuc-            High-precision measurement of a low Q value for allowed
+     ciotti, A. Orlando, L. Parodi, G. Pessina, G. Pizzigoni,          β − -decay of 131 I related to neutrino mass determination,
+     A. Puiu, S. Ragazzi, C. Reintsema, M. Ribeiro-Gomez,              Physics Letters B 830, 137135 (2022).
+     D. Schmidt, D. Schuman, F. Siccardi, M. Sisti, D. Swetz,     [19] Z. Ge, T. Eronen, K. S. Tyrin, J. Kotila, J. Kosten-
+     F. Terranova, J. Ullom, and L. Vale, The HOLMES Ex-               salo, D. A. Nesterenko, O. Beliuskina, R. de Groote,
+     periment, Journal of Low Temperature Physics 184, 922             A. de Roubin, S. Geldhof, W. Gins, M. Hukka-
+     (2016).                                                           nen, A. Jokinen, A. Kankainen, A. Koszorús, M. I.
+ [8] M. De Gerone, B. Alpert, M. Balata, D. T. Becker, D. A.           Krivoruchenko, S. Kujanpää, I. D. Moore, A. Raggio,
+     Bennett, A. Bevilacqua, M. Borghesi, G. Ceruti, G. D. B.          S. Rinta-Antila, J. Suhonen, V. Virtanen, A. P. Weaver,
+     De Galembert, R. Dressler, M. Faverzani, M. Fedkevych,            and A. Zadvornaya, 159 Dy Electron-Capture: A New
+     E. Ferri, J. W. Fowler, G. Gallucci, J. D. Gard, F. Gatti,        Candidate for Neutrino Mass Determination, Phys. Rev.
+     A. Giachero, G. C. Hilton, U. Köster, M. Lusignoli,               Lett. 127, 272301 (2021).
+     P. Manfrinetti, J. A. B. Mates, E. Maugeri, S. Nisi,         [20] R. Sandler, G. Bollen, N. D. Gamage, A. Hamaker,
+     A. Nucciotti, L. Parodi, G. Pessina, S. Ragazzi, C. D.            C. Izzo, D. Puentes, M. Redshaw, R. Ringle, and
+     Reintsema, D. R. Schmidt, D. Schumann, F. Siccardi,               I. Yandow, Investigation of the potential ultralow Q-value
+     D. S. Swetz, J. N. Ullom, and L. R. Vale, Status of               β-decay candidates 89 Sr and 139 Ba using Penning trap
+     the HOLMES Experiment, Journal of Low Temperature                 mass spectrometry, Phys. Rev. C 100, 024309 (2019).
+     Physics 209, 980 (2022).                                     [21] J. Karthein, D. Atanasov, K. Blaum, S. Eliseev, P. Fil-
+ [9] W. C. Pettus and on behalf of theProject 8 Collabora-             ianin, D. Lunney, V. Manea, M. Mougeot, D. Neidherr,
+     tion, Overview of Project 8 and Progress Towards Tri-             Y. Novikov, L. Schweikhard, A. Welker, F. Wienholtz,
+     tium Operation, Journal of Physics: Conference Series             and K. Zuber, Direct decay-energy measurement as a
+     1342, 012040 (2020).                                              route to the neutrino mass, Hyperfine Interactions 240,
+[10] M. Medina Restrepo and E. G. Myers, Mass Difference               61 (2019).
+     of Tritium and Helium-3, Phys. Rev. Lett. 131, 243002        [22] Z. Ge, T. Eronen, A. de Roubin, D. A. Nesterenko,
+     (2023).                                                           M. Hukkanen, O. Beliuskina, R. de Groote, S. Geld-
+[11] C. Schweiger, M. Braß, V. Debierre, M. Door, H. Dor-              hof, W. Gins, A. Kankainen, A. Koszorús, J. Kotila,
+     rer, C. E. Düllmann, C. Enss, P. Filianin, L. Gastaldo,           J. Kostensalo, I. D. Moore, A. Raggio, S. Rinta-Antila,
+     Z. Harman, M. W. Haverkort, J. Herkenhoff, P. Indeli-             J. Suhonen, V. Virtanen, A. P. Weaver, A. Zadvornaya,
+     cato, C. H. Keitel, K. Kromer, D. Lange, Y. N. Novikov,           and A. Jokinen, Direct measurement of the mass differ-
+     D. Renisch, A. Rischka, R. X. Schüssler, S. Eliseev, and          ence of 72 As−72 Ge rules out 72 As as a promising β-decay
+     K. Blaum, Penning-trap measurement of the Q value of              candidate to determine the neutrino mass, Phys. Rev. C
+     electron capture in 163 Ho for the determination of the           103, 065502 (2021).
+     electron neutrino mass, Nature Physics 20, 921 (2024).       [23] M. Ramalho, Z. Ge, T. Eronen, D. A. Nesterenko,
+[12] P. Filianin, C. Lyu, M. Door, K. Blaum, W. J. Huang,              J. Jaatinen, A. Jokinen, A. Kankainen, J. Kostensalo,
+     M. Haverkort, P. Indelicato, C. H. Keitel, K. Kromer,             J. Kotila, M. I. Krivoruchenko, J. Suhonen, K. S. Tyrin,
+     D. Lange, Y. N. Novikov, A. Rischka, R. X. Schüssler,             and V. Virtanen, Observation of an ultralow-Q-value
+     C. Schweiger, S. Sturm, S. Ulmer, Z. Harman, and                  electron-capture channel decaying to 75 As via a high-
+     S. Eliseev, Direct Q-Value Determination of the β − De-           precision mass measurement, Phys. Rev. C 106, 015501
+     cay of 187 Re, Phys. Rev. Lett. 127, 072502 (2021).               (2022).
+[13] J. Kopp and A. Merle, Ultralow Q values for neutrino         [24] Z. Ge, T. Eronen, A. de Roubin, K.S. Tyrin, L. Canete,
+     mass measurements, Phys. Rev. C 81, 045501 (2010).                S. Geldhof, A. Jokinen, A. Kankainen, J. Kosten-
+[14] J. S. E. Wieslander, J. Suhonen, T. Eronen, M. Hult,              salo, J. Kotila, M.I. Krivoruchenko, I.D. Moore, D.A.
+     V.-V. Elomaa, A. Jokinen, G. Marissens, M. Misiaszek,             Nesterenko, J. Suhonen, and M. Vilén, High-precision
+     M. T. Mustonen, S. Rahaman, C. Weber, and J. Äystö,               electron-capture Q value measurement of 111 In for
+     Smallest Known Q Value of Any Nuclear Decay: The                  electron-neutrino mass determination, Physics Letters B
+     Rare β − Decay of 115 In(9/2+ ) → 115 Sn(3/2+ ), Phys.            832, 137226 (2022).
+     Rev. Lett. 103, 122501 (2009).                               [25] Z. Ge, T. Eronen, A. de Roubin, J. Kostensalo, J. Suho-
+[15] E. Andreotti, M. Hult, R. González de Orduña, G. Maris-           nen, D. A. Nesterenko, O. Beliuskina, R. de Groote,
+     sens, J. S. E. Wieslander, and M. Misiaszek, Half-life of         C. Delafosse, S. Geldhof, W. Gins, M. Hukkanen, A. Joki-
+     the β decay 115 In(9/2+ )→115 Sn(3/2+ ), Phys. Rev. C 84,         nen, A. Kankainen, J. Kotila, A. Koszorús, I. D. Moore,
+     044605 (2011).                                                    A. Raggio, S. Rinta-Antila, V. Virtanen, A. P. Weaver,
+[16] B. J. Mount, M. Redshaw, and E. G. Myers, Q Value                 and A. Zadvornaya, Direct determination of the atomic
+     of 115 In → 115 Sn(3/2+ ): The Lowest Known Energy β              mass difference of the pairs 76 As−76 Se and 155 Tb−155 Gd
+                                                                                                                               8
+
+     rules out 76 As and 155 Tb as possible candidates for elec-   [37] B. Singh, Compiled (unevaluated) dataset from Refs.
+     tron (anti)neutrino mass measurements, Phys. Rev. C                [62] and [63], compiled on 15 Jun 2020, from XUNDL
+     106, 015502 (2022).                                                database as of 01 Sep 2024. Version available at https:
+[26] N. D. Gamage, R. Sandler, F. Buchinger, J. A. Clark,               //www.nndc.bnl.gov/xundlarchivals/.
+     D. Ray, R. Orford, W. S. Porter, M. Redshaw, G. Savard,       [38] G. Mallet, Measurement of the Radioactive Decay of
+     K. S. Sharma, and A. A. Valverde, Precise Q-value mea-             110
+                                                                            Agm+g , Journal of the Physical Society of Japan 50,
+     surements of 112,113 Ag and 115 Cd with the Canadian Pen-          384 (1981).
+     ning trap for evaluation of potential ultralow Q-value β      [39] L. Kiang, P. Teng, G. Kiang, W. Chang, and P. Tu,
+     decays, Phys. Rev. C 106, 045503 (2022).                           Study on the Level Structure of 110 Cd Populated by the
+[27] M. Horana Gamage, R. Bhandari, G. Bollen, N. D. Gam-               Beta Decay of 110m Ag, Journal of the Physical Society of
+     age, A. Hamaker, D. Puentes, M. Redshaw, R. Ringle,                Japan 62, 888 (1993).
+     S. Schwarz, C. S. Sumithrarachchi, and I. Yandow, Iden-       [40] M. Bogdanovic, T.D. Mac Mahon, and H. Seyfarth, Low-
+     tification of a potential ultralow-Q-value electron-capture        Lying States in Doubly-Odd 108 Ag and 110 Ag, in Annual
+     decay branch in 75 Se via a precise Penning trap mea-              Report / Kernforschungsanlage Jülich Institut für Kern-
+     surement of the mass of 75 As, Phys. Rev. C 106, 065503            physik : 1980 , JUL-Spez-99,P76 (Kernforschungsanlage
+     (2022).                                                            Jülich GmbH Zentralbibliothek, Verlag, 1981) p. 76.
+[28] Z. Ge, T. Eronen, A. de Roubin, M. Ramalho,                   [41] T. Eronen, V. S. Kolhinen, V. V. Elomaa, D. Gorelov,
+     J. Kostensalo, J. Kotila, J. Suhonen, D. A. Nesterenko,            U. Hager, J. Hakala, A. Jokinen, A. Kankainen, P. Kar-
+     A. Kankainen, P. Ascher, O. Beliuskina, M. Flayol,                 vonen, S. Kopecky, I. D. Moore, H. Penttilä, S. Rahaman,
+     M. Gerbaux, S. Grévy, M. Hukkanen, A. Husson,                      S. Rinta-Antila, J. Rissanen, A. Saastamoinen, J. Sz-
+     A. Jaries, A. Jokinen, I. D. Moore, P. Pirinen, J. Romero,         erypo, C. Weber, and J. Äystö, JYFLTRAP: a Penning
+     M. Stryjczyk, V. Virtanen, and A. Zadvornaya, β − de-              trap for precision mass spectroscopy and isobaric purifi-
+     cay Q-value measurement of 136 Cs and its implications             cation, The European Physical Journal A 48, 46 (2012).
+     for neutrino studies, Phys. Rev. C 108, 045502 (2023).        [42] I.D. Moore, T. Eronen, D. Gorelov, J. Hakala, A. Joki-
+[29] Z. Ge, T. Eronen, M. Ramalho, A. de Roubin, D. A.                  nen, A. Kankainen, V.S. Kolhinen, J. Koponen, H. Pent-
+     Nesterenko, A. Kankainen, O. Beliuskina, R. de Groote,             tilä, I. Pohjalainen, M. Reponen, J. Rissanen, A. Saasta-
+     S. Geldhof, W. Gins, M. Hukkanen, A. Jokinen, Á. Kos-              moinen, S. Rinta-Antila, V. Sonnenschein, and J. Äystö,
+     zorús, J. Kotila, J. Kostensalo, I. D. Moore, P. Pirinen,          Towards commissioning the new IGISOL-4 facility, Nu-
+     A. Raggio, S. Rinta-Antila, V. A. Sevestrean, J. Suhonen,          clear Instruments and Methods in Physics Research Sec-
+     V. Virtanen, and A. Zadvornaya, Direct high-precision              tion B: Beam Interactions with Materials and Atoms
+     measurement of the mass difference of 77 As–77 Se related          317, 208 (2013).
+     to neutrino mass determination, The European Physical         [43] See Supplemental Material at [URL will be inserted by
+     Journal A 60, 104 (2024).                                          publisher] for an additional Figure with the measured
+[30] Z. Ge, T. Eronen, V. A. Sevestrean, O. Niţescu, S. Stoica,         frequency ratios and Tables with the results of Nuclear
+     M. Ramalho, J. Suhonen, A. de Roubin, D. Nesterenko,               Shell Model calculations compared with experimental
+     A. Kankainen, P. Ascher, S. Ayet San Andres, O. Be-                data from Refs. [33, 37, 64–67].
+     liuskina, P. Delahaye, M. Flayol, M. Gerbaux, S. Grévy,       [44] M. A. Lone and G. A. Bartholomew, 90 Zr(n,γ) Studies
+     M. Hukkanen, A. Jaries, A. Jokinen, A. Husson, D. Kahl,            with Thermal Neutrons, in Neutron Capture Gamma-Ray
+     J. Kostensalo, J. Kotila, I. Moore, S. Nikas, M. Stryjczyk,        Spectroscopy, edited by R. E. Chrien and W. R. Kane
+     and V. Virtanen, High-precision measurements of the                (Springer US, Boston, MA, 1979) pp. 675–677.
+     atomic mass and electron-capture decay Q value of 95 Tc,      [45] C. M. Baglin, Nuclear Data Sheets for A = 91, Nuclear
+     Physics Letters B 859, 139094 (2024).                              Data Sheets 114, 1293 (2013).
+[31] D. K. Keblbeck, R. Bhandari, N. D. Gamage, M. Ho-             [46] M. Vilén, L. Canete, B. Cheal, A. Giatzoglou, R. de
+     rana Gamage, K. G. Leach, X. Mougeot, and M. Red-                  Groote, A. de Roubin, T. Eronen, S. Geldhof, A. Jokinen,
+     shaw, Updated evaluation of potential ultralow Q-value             A. Kankainen, I.D. Moore, D.A. Nesterenko, H. Pent-
+     β-decay candidates, Phys. Rev. C 107, 015504 (2023).               tilä, I. Pohjalainen, M. Reponen, and S. Rinta-Antila, A
+[32] F.G. Kondev, M. Wang, W.J. Huang, S. Naimi, and                    new off-line ion source facility at IGISOL, Nuclear In-
+     G. Audi, The NUBASE2020 evaluation of nuclear physics              struments and Methods in Physics Research Section B:
+     properties, Chinese Physics C 45, 030001 (2021).                   Beam Interactions with Materials and Atoms 463, 382
+[33] G. Gürdal and F.G. Kondev, Nuclear Data Sheets for A               (2020).
+     = 110, Nuclear Data Sheets 113, 1315 (2012).                  [47] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Camp-
+[34] S. Nakamura, H. Wada, O. Shcherbakov, K. Furutaka,                 bell, and E.C.A. Cochrane, Beam cooler for low-energy
+     H. Harada, and T. Katoh, Measurement of the Thermal                radioactive ions, Nuclear Instruments and Methods in
+     Neutron Capture Cross Section and the Resonance Inte-              Physics Research Section A: Accelerators, Spectrometers,
+     gral of the 109 Ag(n, γ)110m Ag Reaction, Journal of Nu-           Detectors and Associated Equipment 469, 244 (2001).
+     clear Science and Technology 40, 119 (2003).                  [48] G. Savard, St. Becker, G. Bollen, H.-J. Kluge, R. Moore,
+[35] E. K. Elmaghraby, E. Salem, Z. Yousef, and N. El-Anwar,            T. Otto, L. Schweikhard, H. Stolzenberg, and U. Wiess,
+     Role of isomeric state formation on the measurement                A new cooling technique for heavy ions in a Penning trap,
+     of thermal neutron cross section and resonance integral,           Physics Letters A 158, 247 (1991).
+     Physica Scripta 94, 015301 (2018).                            [49] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-
+[36] Meng Wang, W.J. Huang, F.G. Kondev, G. Audi, and                   charov, E. Minaya Ramirez, D. A. Nesterenko, Y. N.
+     S. Naimi, The AME 2020 atomic mass evaluation (II).                Novikov, and L. Schweikhard, Phase-Imaging Ion-
+     Tables, graphs and references, Chinese Physics C 45,               Cyclotron-Resonance Measurements for Short-Lived Nu-
+     030003 (2021).                                                     clides, Phys. Rev. Lett. 110, 082501 (2013).
+                                                                                                                               9
+
+[50] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,          [59] B. A. Brown and W. D. M. Rae, The Shell-Model Code
+     T. Eronen, M. Goncharov, M. Höcker, J. Ketter,                    NuShellX@MSU, Nuclear Data Sheets 120, 115 (2014).
+     E. M. Ramirez, D. A. Nesterenko, Y. N. Novikov,              [60] O. Niţescu, S. Stoica, and F. Šimkovic, Exchange cor-
+     and L. Schweikhard, A phase-imaging technique for                 rection for allowed β decay, Phys. Rev. C 107, 025501
+     cyclotron-frequency measurements, Applied Physics B               (2023).
+     114, 107 (2014).                                             [61] H. Ejiri, J. Suhonen, and K. Zuber, Neutrino–nuclear re-
+[51] D. A. Nesterenko, T. Eronen, A. Kankainen, L. Canete,             sponses for astro-neutrinos, single beta decays and double
+     A. Jokinen, I. D. Moore, H. Penttilä, S. Rinta-Antila,            beta decays, Physics Reports 797, 1 (2019).
+     A. de Roubin, and M. Vilen, Phase-Imaging Ion-               [62] P. E. Garrett, T. R. Rodríguez, A. D. Varela, K. L.
+     Cyclotron-Resonance technique at the JYFLTRAP dou-                Green, J. Bangay, A. Finlay, R. A. E. Austin, G. C.
+     ble Penning trap mass spectrometer, The European                  Ball, D. S. Bandyopadhyay, V. Bildstein, S. Colosimo,
+     Physical Journal A 54, 154 (2018).                                D. S. Cross, G. A. Demand, P. Finlay, A. B. Garnswor-
+[52] D. A. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, and             thy, G. F. Grinyer, G. Hackman, B. Jigmeddorj, J. Jolie,
+     M. Vilen, Study of radial motion phase advance during             W. D. Kulp, K. G. Leach, A. C. Morton, J. N. Orce,
+     motion excitations in a Penning trap and accuracy of              C. J. Pearson, A. A. Phillips, A. J. Radich, E. T. Rand,
+     JYFLTRAP mass spectrometer, The European Physical                 M. A. Schumaker, C. E. Svensson, C. Sumithrarachchi,
+     Journal A 57, 302 (2021).                                         S. Triambak, N. Warr, J. Wong, J. L. Wood, and S. W.
+[53] A. Kellerbauer, K. Blaum, G. Bollen, F. Herfurth, H.-             Yates, Multiple Shape Coexistence in 110,112 Cd, Phys.
+     J. Kluge, M. Kuckein, E. Sauvan, C. Scheidenberger,               Rev. Lett. 123, 142502 (2019).
+     and L. Schweikhard, From direct to absolute mass mea-        [63] P. E. Garrett, T. R. Rodríguez, A. Diaz Varela, K. L.
+     surements: A study of the accuracy of ISOLTRAP, Eur.              Green, J. Bangay, A. Finlay, R. A. E. Austin, G. C.
+     Phys. J. D 22, 53 (2003).                                         Ball, D. S. Bandyopadhyay, V. Bildstein, S. Colosimo,
+[54] C. Roux, K. Blaum, M. Block, C. Droese, S. Eliseev,               D. S. Cross, G. A. Demand, P. Finlay, A. B. Garnswor-
+     M. Goncharov, F. Herfurth, E. M. Ramirez, D. A.                   thy, G. F. Grinyer, G. Hackman, B. Jigmeddorj, J. Jolie,
+     Nesterenko, Y. N. Novikov, and L. Schweikhard, Data               W. D. Kulp, K. G. Leach, A. C. Morton, J. N. Orce, C. J.
+     analysis of Q-value measurements for double-electron              Pearson, A. A. Phillips, A. J. Radich, E. T. Rand, M. A.
+     capture with SHIPTRAP, The European Physical Jour-                Schumaker, C. E. Svensson, C. Sumithrarachchi, S. Tri-
+     nal D 67, 146 (2013).                                             ambak, N. Warr, J. Wong, J. L. Wood, and S. W. Yates,
+[55] A. Kramida, Y. Ralchenko, J. Reader, and NIST ASD                 Shape coexistence and multiparticle-multihole structures
+     Team, NIST Standard Reference Database 78, Version                in 110,112 Cd, Phys. Rev. C 101, 044302 (2020).
+     5.10 (2022).                                                 [64] N.J. Stone, Table of nuclear electric quadrupole mo-
+[56] T. Rząca-Urban,        W. Urban,       M. Czerwiński,             ments, Atomic Data and Nuclear Data Tables 111-112,
+     J. Wiśniewski, A. Blanc, H. Faust, M. Jentschel,                  1 (2016).
+     P. Mutti, U. Köster, T. Soldner, G. de France, G. S.         [65] N.J. Stone, Table of Recommended Nuclear Magnetic
+     Simpson, and C. A. Ur, Low-spin excitations in 97 Zr,             Dipole Moments: Part I, Long-lived States, Tech. Rep.
+     Phys. Rev. C 98, 064315 (2018).                                   INDC(NDS)-0794 (International Atomic Energy Agency,
+[57] N. Shimizu, T. Mizusaki, Y. Utsuno, and Y. Tsunoda,               2019).
+     Thick-restart block Lanczos method for large-scale shell-    [66] N.J. Stone, Table of Recommended Nuclear Magnetic
+     model calculations, Computer Physics Communications               Dipole Moments: Part II, Short-lived States, Tech. Rep.
+     244, 372 (2019).                                                  INDC(NDS)-0816 (International Atomic Energy Agency,
+[58] A. F. Lisetskiy, B. A. Brown, M. Horoi, and                       2020).
+     H. Grawe, New T = 1 effective interactions for the           [67] H. C. Zhang, K. Y. Ma, J. X. Teng, Z. H. Zhao, H. Wang,
+     f5/2 p3/2 p1/2 g9/2 model space: Implications for valence-        S. Y. Liu, Y. C. Hao, J. B. Lu, Y. J. Ma, D. Yang, X. G.
+     mirror symmetry and seniority isomers, Phys. Rev. C 70,           Wu, Y. Zheng, and C. B. Li, New positive-parity bands
+     044314 (2004).                                                    in 110 Ag and systematic studies in silver isotopes, Phys.
+                                                                       Rev. C 108, 024314 (2023).
+                                                                        Supplemental material for "Ultra-low Qβ value for the allowed decay of 110 Agm
+                                                                                            confirmed via mass measurements"
+
+
+                                          r                                 1e 8
+                                                                                                                                                  Table II. Comparison of the experimental (Exexp ) and theoret-
+                                                                        2                           This work          a)
+
+
+
+
+                                          c(91Zr16O + ) c(92Zr16O + )
+                                                                                                    AME20                    8633                 ical (Exth ) excitation energies of the positive-parity states in
+                                                                                                                                                  110
+                                                                                                                                                      Ag. The experimental values are taken from Refs. [4, 8].
+                                                                        1
+
+                                                                                                                                Sn(92Zr ) (keV)
+                                                                                                                             8634
+                                                                                                                                                  Jπ                    Exexp (keV)                     Exth (keV)
+                                                                        0                                                                         1+                         0                                0
+                                                                                                                             8635                  gs
+                                                                                                                                                  6+                     117.59(5)                          207
+                                                                                                                                                   m
+                                                                        1                                                                         3+                    118.719(10)                          20
+                                                                               A                       B         8636                              1
+                                                                                                                                                  3+                    191.622(12)                         319
+                                                                                                                                                   2
+                                                                          0 10 20 30 40 50 60 70 80 90                                            2+                    198.689(10)                         259
+                                                                                        Number of measurement                                      1
+
+
+
+
+arXiv:2409.11203v2 [nucl-ex] 4 Feb 2025
+                                                                                                                                                  4+
+                                                                                                                                                   1                       266.7a                            72
+                                          r                               1e 8                                                                    5+
+                                                                                                                                                   1                       379.1a                           178
+                                                                                 This work                       7197                             6+                      446.89a                           276
+                                                                        2
+
+
+
+
+                                          c(91Zr16O + ) c(90Zr16O + )
+                                                                                                              b)                                   2
+                                                                                 AME20                                                            4+
+                                                                                                                                                   2                       471.1a                           275
+                                                                                 ENSDF                           7196
+
+                                                                                                                                Sn(91Zr ) (keV)
+                                                                        1                                                                         a Exact uncertainties are not given in the reference but are below
+
+                                                                                                                 7195                               1 keV.
+                                                                        0
+                                                                        1                                                    7194
+                                                                                                                                                  Table III. Comparison of the experimental (Exexp ) and theo-
+                                                                            0                     10                    20                        retical (Exth ) excitation energies of the positive-parity states
+                                                                                          Number of measurement                                   in 110 Cd. The experimental values are taken from Refs. [4, 9].
+
+                                                                                                                                                  Jπ                    Exexp (keV)                     Exth (keV)
+                                          Figure     1.            a)    Measured     frequency    ratios                                         0+
+                                                                                                                                                   gs                        0                               0
+                                          ν(91 Zr16 O+ )/ν(92 Zr16 O+ ) with the gray dotted lines                                                2+                   657.7623(11)                         611
+                                                                                                                                                   1
+                                          indicating breaks in the measurement and an accumulation                                                0+                    1473.07(3)                         1493
+                                                                                                                                                   2
+                                          time change (A: tacc = 1 s, B: tacc = 813 ms). The magnetron                                            2+                   1475.7900(14)                       1546
+                                                                                                                                                   2
+                                          and cyclotron spots for dataset A were collected at an angle                                            4+                   1542.4441(14)                       1583
+                                                                                                                                                   1
+                                          of α+ ≈ α− ≈ 90◦ and for dataset B α+ ≈ α− ≈ 0◦ .
+                                                                                                                                                  0+                    1731.31(3)                         1758
+                                          The average frequency ratio r = 1.009 348 878 19(52) and                                                 3
+                                                                                                                                                  2+                   1783.496(15)                        1926
+                                          the corresponding Sn value for 92 Zr are indicated with the                                              3
+                                                                                                                                                  4+                    1809.48(9)                         2205
+                                          red band while the AME20 value [1] is plotted in blue.                                                   2
+                                                                                                                                                  0+                    2078.80(5)                         2369
+                                          b) Measured frequency ratios ν(91 Zr16 O+ )/ν(90 Zr16 O+ )                                               4
+
+                                          with accumulation time tacc = 1 s with the magnetron and                                                3+
+                                                                                                                                                   1                   2162.8015(15)                       1899
+                                          cyclotron spots at an angle of α+ ≈ α− ≈ 270◦ . The average                                             4+
+                                                                                                                                                   3                   2220.0683(14)                       2331
+                                          frequency ratio r = 0.990 636 660 6(12) and the corresponding                                           4+
+                                                                                                                                                   4                   2250.554(11)                        2526
+                                          Sn value for 91 Zr are indicated with the red band, the AME20                                           2+
+                                                                                                                                                   4                    2287.63(11)                        2027
+                                          value [1] is plotted in blue while the ENSDF value [2] based                                            3+
+                                                                                                                                                   2                   2433.248(25)                        2056
+                                          on Ref. [3] in yellow.                                                                                  6+
+                                                                                                                                                   1                   2479.9339(25)                       2651
+                                                                                                                                                  5+
+                                                                                                                                                   1                   2926.7474(16)                       2556
+                                                                                                                                                  5+
+                                                                                                                                                   2                    3008.41(4)                         2782
+
+
+
+                                          Table I. Comparison of the electric quadrupole (Qs ) and mag-
+                                          netic dipole (µ) moments with those computed by the NSM
+                                          using the jj45pnb Hamiltonian. The experimental values are
+                                          taken from Refs. [4–7].                                                                                  [1] Meng Wang, W.J. Huang, F.G. Kondev, G. Audi, and
+                                                                                                                                                       S. Naimi, The AME 2020 atomic mass evaluation (II).
+                                                                                             Experimental            Computed                          Tables, graphs and references, Chinese Physics C 45,
+                                             Nuclide                               Jπ
+                                                                                         Qs (eb)       µ (µN )    Qs (eb)    µ (µN )                   030003 (2021).
+                                             110
+                                                 Ag                                1+    0.24(12)    2.7225(14)   0.1602     2.6072                [2] C. M. Baglin, Nuclear Data Sheets for A = 91, Nuclear
+                                                                                    gs
+                                             110
+                                                 Ag                                6+    1.44(10)     3.602(4)    0.8785      3.787                    Data Sheets 114, 1293 (2013).
+                                                                                    m
+                                             110
+                                                 Ag                                3+       –          3.77(3)    0.5815     3.8243                [3] M. A. Lone and G. A. Bartholomew, 90 Zr(n,γ) Studies
+                                                                                    1
+                                                                                                                                                       with Thermal Neutrons, in Neutron Capture Gamma-Ray
+                                             110
+                                                 Cd                                2+    −0.40(4)      0.81(6)    −0.32      1.0851
+                                                                                    1
+                                                                                                                                                       Spectroscopy, edited by R. E. Chrien and W. R. Kane
+                                                                                                                                                       (Springer US, Boston, MA, 1979) pp. 675–677.
+                                                                                                                                                   [4] G. Gürdal and F.G. Kondev, Nuclear Data Sheets for A
+                                                                                                                             2
+
+     = 110, Nuclear Data Sheets 113, 1315 (2012).                      Green, J. Bangay, A. Finlay, R. A. E. Austin, G. C.
+ [5] N.J. Stone, Table of nuclear electric quadrupole mo-              Ball, D. S. Bandyopadhyay, V. Bildstein, S. Colosimo,
+     ments, Atomic Data and Nuclear Data Tables 111-112,               D. S. Cross, G. A. Demand, P. Finlay, A. B. Garnswor-
+     1 (2016).                                                         thy, G. F. Grinyer, G. Hackman, B. Jigmeddorj, J. Jolie,
+ [6] N.J. Stone, Table of Recommended Nuclear Magnetic                 W. D. Kulp, K. G. Leach, A. C. Morton, J. N. Orce,
+     Dipole Moments: Part I, Long-lived States, Tech. Rep.             C. J. Pearson, A. A. Phillips, A. J. Radich, E. T. Rand,
+     INDC(NDS)-0794 (International Atomic Energy Agency,               M. A. Schumaker, C. E. Svensson, C. Sumithrarachchi,
+     2019).                                                            S. Triambak, N. Warr, J. Wong, J. L. Wood, and S. W.
+ [7] N.J. Stone, Table of Recommended Nuclear Magnetic                 Yates, Multiple Shape Coexistence in 110,112 Cd, Phys.
+     Dipole Moments: Part II, Short-lived States, Tech. Rep.           Rev. Lett. 123, 142502 (2019).
+     INDC(NDS)-0816 (International Atomic Energy Agency,          [11] P. E. Garrett, T. R. Rodríguez, A. Diaz Varela, K. L.
+     2020).                                                            Green, J. Bangay, A. Finlay, R. A. E. Austin, G. C.
+ [8] H. C. Zhang, K. Y. Ma, J. X. Teng, Z. H. Zhao, H. Wang,           Ball, D. S. Bandyopadhyay, V. Bildstein, S. Colosimo,
+     S. Y. Liu, Y. C. Hao, J. B. Lu, Y. J. Ma, D. Yang, X. G.          D. S. Cross, G. A. Demand, P. Finlay, A. B. Garnswor-
+     Wu, Y. Zheng, and C. B. Li, New positive-parity bands             thy, G. F. Grinyer, G. Hackman, B. Jigmeddorj, J. Jolie,
+     in 110 Ag and systematic studies in silver isotopes, Phys.        W. D. Kulp, K. G. Leach, A. C. Morton, J. N. Orce, C. J.
+     Rev. C 108, 024314 (2023).                                        Pearson, A. A. Phillips, A. J. Radich, E. T. Rand, M. A.
+ [9] B. Singh, Compiled (unevaluated) dataset from Refs.               Schumaker, C. E. Svensson, C. Sumithrarachchi, S. Tri-
+     [10] and [11], compiled on 15 Jun 2020, from XUNDL                ambak, N. Warr, J. Wong, J. L. Wood, and S. W. Yates,
+     database as of 01 Sep 2024. Version available at https:           Shape coexistence and multiparticle-multihole structures
+     //www.nndc.bnl.gov/xundlarchivals/.                               in 110,112 Cd, Phys. Rev. C 101, 044302 (2020).
+[10] P. E. Garrett, T. R. Rodríguez, A. D. Varela, K. L.
+

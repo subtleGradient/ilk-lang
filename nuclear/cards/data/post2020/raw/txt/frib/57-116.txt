@@ -1,0 +1,30 @@
+                                        116 La
+
+
+   116 La was discovered in 2022 by Zhang et al. and reported in the paper “Observa-
+
+tion of the proton emitter 116   59
+                           57 La ” (2022Zh76). The K130 cyclotron at the Accelerator
+Laboratory of the University of Jyväskyä in Finland accelerated a 64 Zn beam to 330
+MeV. 116 La was produced in the p5n reaction on an isotopically enriched 750µg 58 Ni
+target and identified with the vacuum-mode recoil separator MARA where the residues
+were detected in a double sided silicon strip detector. Evaporated charged-particles
+were detected with the JYTube (Jyväskylä-York Tube) array. “The extremely neutron
+deficient isotope 116 La has been observed via its ground-state proton emission (E p =
+718(9) keV, T1/2 = 50(22) ms).”
+
+Adapted from reference (2024Th02)
+
+2022Zh76      W. Zhang, B. Cederwall, O. Aktas, X. Liu et al., Commun. Phys. 5, 285
+              (2022).
+2024Th02      M. Thoennessen, Int. J. Mod. Phys. E 33, 2430001 (2024).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                          1
+

@@ -1,0 +1,27 @@
+                                         45 Si
+
+
+
+    The neutron-rich isotope 45 Si was reported for the first time in 2024 by Yoshimoto
+et al. in “Discovery of Neutron-Rich Silicon Isotopes 45,46 Si” (2024Yo09). A 70 Zn
+beam was accelerated to 345 MeV/nucleon by the accelerator complex of the RI Beam
+Factory (RIBF) and bombarded a 10 mm thick Be target. Projectile fragments were
+separated with the large-acceptance two-stage separator BigRIPS and identified with
+the TOF−∆E − Bρ method. “Six 45 Si candidates were clearly distinguished from the
+other isotopes.” This discovery had been included in an annual report in 2021 by Suzuki
+et al. (2021SuZZ).
+
+2021SuZZ      H. Suzuki, M. Yoshimoto, N. Fukuda, H. Takeda et al., REPT-RIKEN
+              54, p. 2 (2021).
+2024Yo09      M. Yoshimoto, H. Suzuki, N. Fukuda, H. Takeda et al., Prog. Theor.
+              Exp. Phys. 2024, 101 (2024).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                          1
+

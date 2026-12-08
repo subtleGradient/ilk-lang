@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/tmp/dbd-xboq_wt5/verify",
+    "T",
+    "1920",
+    "/tmp/dbd-xboq_wt5/band.bin",
+    "-0x1.1cbeb5b177ecep+1",
+    "/tmp/dbd-xboq_wt5/bank.bin",
+    "production"
+  ],
+  "cap_s": 120,
+  "time_ns": 1796595814949554030
+}

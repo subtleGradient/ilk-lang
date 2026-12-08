@@ -1,0 +1,807 @@
+                                              Extending the low-Z “border” of the A = 100 region of deformation with precision
+                                                                      mass spectrometry of 96−98 Kr
+
+                                                           D. Lunney ,1, ∗ V. Manea ,1, 2, 3, † M. Mougeot ,1, 2, 3 L. Nies ,3, 4 N.A. Althubiti ,5, 6
+                                                       D. Atanasov ,2, ‡ K. Blaum ,2 A. Herlert ,7 W.-J. Huang ,1, § J. Karthein ,2, 3, ¶ I. Kulikov ,8
+                                                            Yu. A. Litvinov ,8, 9 D. Neidherr ,8 T.R. Rodrı́guez ,10, ∗∗ M. Rosenbusch ,4, †† L.
+                                                         Schweikhard ,4 T. Steinsberger ,2 A. Welker ,3, 11 F. Wienholtz ,4, ‡‡ and R.N. Wolf 2, 12
+                                                                           1
+                                                                             Université Paris-Saclay, IN2P3/CNRS, IJCLab, 91405 Orsay, France
+                                                                2
+                                                                    Max-Planck-Institut für Kernphysik, Saupfercheckweg 1, 69117 Heidelberg, Germany
+                                                                                                3
+                                                                                                  CERN, 1211 Geneva, Switzerland
+                                                                          4
+                                                                            Universität Greifswald, Institut für Physik, 17487 Greifswald, Germany
+                                                             5
+                                                               Physics Department, College of Science, Jouf University, Sakaka, Kingdom of Saudi Arabia
+                                                                              6
+                                                                                The University of Manchester, School of Physics and Astronomy,
+                                                                                       Oxford Road, M13 9PL Manchester, United Kingdom
+                                                                                   7
+                                                                                     FAIR GmbH, Planckstraße 1, 64291 Darmstadt, Germany
+                                                        8
+                                                          GSI Helmholtzzentrum für Schwerionenforschung GmbH, Planckstraße 1, 64291 Darmstadt, Germany
+                                                               9
+                                                                 Institut für Kernphysik, Universität zu Köln, Zülpicher Str. 77, D-50937 Köln, Germany
+
+
+
+
+arXiv:2509.05538v1 [nucl-ex] 5 Sep 2025
+                                                              10
+                                                                  Departamento de Estructura de la Materia, Fı́sica Térmica y Electrónica and IPARCOS,
+                                                                                  Universidad Complutense de Madrid, E-28040 Madrid, Spain
+                                                                                   11
+                                                                                      Technische Universität Dresden, 01069 Dresden, Germany
+                                                                                 12
+                                                                                    ARC Centre of Excellence for Engineered Quantum Systems,
+                                                                                         The University of Sydney, NSW 2006, Australia
+                                                                                                    (Dated: September 9, 2025)
+                                                             The onset of collective nuclear behavior in the N = 60, A ∼ 100, region is examined through
+                                                          high-precision mass measurements of 96−98 Kr, performed with the ISOLTRAP mass spectrometer
+                                                          at ISOLDE, CERN. Our results for 96−97 Kr agree with previous measurements, with our new 97 Kr
+                                                          Penning-trap mass value three times more precise. The mass value of 98 Kr is measured for the first
+                                                          time. The new mass surface, together with comparisons to beyond-mean-field theoretical predictions,
+                                                          suggests that collectivity persists for the Z = 36 isotopes, blurring the apparent “low-Z boundary”
+                                                          of this deformed region.
+
+
+                                                                INTRODUCTION                                      the change in structure was linked to the phenomenon of
+                                                                                                                  nuclear deformation. The emerging picture is thus one
+                                             Neutron-rich A = 100 nuclides around Z = 40 exhibit                  of a sudden transition from spherical or weakly deformed
+                                          one of the most dramatic nuclear-structure changes on                   below N = 60, to strongly deformed above.
+                                          the nuclear chart, manifested by a pronounced discon-                      This evolution has stimulated many theoretical devel-
+                                          tinuity at neutron number N = 60 in the trends of                       opments, being a well-known example of the dramatic
+                                          several nuclear properties, including binding energies,                 effect the proton-neutron interaction can have on driving
+                                          mean-square charge radii, and excitation spectra. From                  structural changes. In the case of zirconium isotopes, in
+                                          the first experimental evidence in this region, obtained                which the discontinuity of nuclear properties at N = 60 is
+                                          through the spectroscopy of 252 Cf fission fragments [1],               the most pronounced, early calculations with the configu-
+                                                                                                                  ration interaction method [2] have emphasized the role of
+                                                                                                                  the strong attractive interaction between neutrons filling
+                                           ∗ present  address:    CNRS International Research Labora-             the g7/2 orbital from N = 60 on and protons excited to
+                                             tory for Nuclear Physics, Nuclear Astrophysics and Ac-               the g9/2 orbitals above the Z = 40 gap. This interaction
+                                             celerator Technologies, TRIUMF, Vancouver, BC, Canada
+                                             (david.lunney@cnrs.fr)
+                                                                                                                  leads to a large gain in binding energy, which overcom-
+                                           † vladimir.manea@ijclab.in2p3.fr                                       pensates the energy cost of exciting the protons. The
+                                           ‡ Present Address: Belgian Nuclear Research Centre SCK CEN,            resulting state, which is considerably deformed, thus be-
+                                             Boeretang 200, 2400 Mol, Belgium                                     comes the ground state through this binding energy gain.
+                                           § Present address: Advanced Energy Science and Technology
+                                                                                                                  The echoes of this work can be found in more recent the-
+                                             Guangdong Laboratory, 516007, Huizhou, China
+                                           ¶ Present address: Cyclotron Institute, Department of Physics,         oretical studies such as [3], where the tensor interaction,
+                                             Texas A&M University, TX 77840, USA                                  in addition to the central part of the proton-neutron in-
+                                          ∗∗ Present address: Departamento de Fı́sica Atómica, Molecular y
+                                                                                                                  teraction, was shown to lead to so-called Type II shell
+                                             Nuclear, Universidad de Sevilla, E-41012 Sevilla (Spain)
+                                          †† Present Address: RIKEN Nishina Center for Accelerator-Based          evolution. Other works [4] have also underlined the role
+                                             Science, Wako, Saitama 351-0198, Japan                               of the extruder neutron g9/2 orbital (in addition to that
+                                          ‡‡ Present Address: Institut für Kernphysik, Technische Universität
+                                                                                                                  of the intruder g9/2 proton orbital) in driving the accel-
+                                             Darmstadt, 64289 Darmstadt, Germany                                  erated occupation of g7/2 by valence neutrons.
+                                                                                                                          2
+
+   The early theoretical work concerning the N = 60             beyond-mean-field many-body methods allow recovering
+shape transition had already predicted that removing a          the physical ground and excited states with the appro-
+pair of protons from Z = 40 would empty the p1/2 proton         priate quantum numbers and offer the possibility to link
+shell, significantly increasing the cost of exciting protons    the effect of the intrinsic nuclear shapes to experimental
+to g9/2 from the even deeper p3/2 orbital. It was there-        data [22, 23].
+fore expected that with the reduction of proton num-               For the A ≈ 100 nuclei, in the last decades, there
+ber, the effects leading to the dramatic N = 60 shape           have been different self-consistent mean-field studies ei-
+change would be less prominent for strontium (Z = 38)           ther dedicated to the N = 60 shape transition, or pro-
+and krypton (Z = 36). Nevertheless, as discussed in [5],        ducing global tables that also cover the region in ques-
+a reduction of the p3/2 - p1/2 proton gap with increas-         tion. Systematically, these approaches have predicted
+ing neutron number causes strontium to also experience          that the nuclides around N = 60 possess an oblate in-
+this deformation-driving mechanism. Therefore, krypton          trinsic shape and two prolate shapes, one less deformed
+becomes the first even-Z isotopic chain where the mech-         which is present also below N = 60 and one very de-
+anism might break down.                                         formed which suddenly emerges around N = 60 [24–26].
+   Over the last decades, increasingly precise measure-         The ordering in energy between the oblate and prolate
+ments of the masses of the neutron-rich, A = 100 nuclides       shapes and the accuracy with which these models de-
+have been accomplished. The advent of Penning traps al-         scribe the trends of ground-state observables can vary
+lowed refining the trends of the mass surface in the region,    significantly and they are, as discussed in [9], within the
+starting with measurements of the refractory zirconium          same model, sensitive to details of the nuclear interaction
+isotopes from the IGISOL facility [6], later expanded           such as the pairing strength. Nevertheless, the emerging
+to heavier (technetium, ruthenium, rhodium and palla-           picture is that at N = 60 a transition from the oblate
+dium) [7] and lighter (strontium, rubidium) [8] chains.         to the prolate structure takes place in the ground state,
+These trends were extended significantly beyond N = 60          which corresponds to a sudden increase in mean-square
+in the strontium and rubidium isotopic chains with mass         charge radii and a flattening or increase in two-neutron
+measurements performed using ISOLTRAP [9, 10] and               separation energies.
+TITAN [11], and most recently in yttrium, zirconium,               In this picture, it becomes apparent that the same
+niobium, and molybdenum with JYFLTRAP [12].                     shapes and competition around N = 60 are also present
+   The report of a very low-energy 2+ state in 96 Kr [13]       in the krypton isotopic chain. Thus it remains an open
+spurred the continuation of mass measurements along the         question as to whether krypton would exhibit a smooth
+krypton chain with ISOLTRAP [14], reaching 97 Kr [15],          shape evolution, or a shape transition would occur be-
+crossing the N = 60 isotonic line. However, no disconti-        yond N = 60. Another question is if the mean-field pic-
+nuity in the two-neutron separation energies was found,         ture would be altered by triaxiality, or whether symme-
+in accordance with earlier laser spectroscopy results from      try restoration and beyond-mean-field shape fluctuations
+COLLAPS [16], which had found no discontinuity in the           would significantly impact the trends of nuclear observ-
+charge radii. Coulomb-excitation measurements at REX-           ables.
+ISOLDE confirmed this picture, finding no significant              In this work, we extend the knowledge of ground-state
+lowering in the energy of the first excited 2+ state in 96 Kr   binding energies in the krypton isotopic chain, presenting
+after all [17]. More recently, the excitation energies of the   the first mass value for 98 Kr, as well as an improvement of
+first 2+ states in krypton were measured up to A = 100          the masses of 96 Kr and 97 Kr. We interpret the resulting
+at RIKEN-RIBF [18]. Detailed spectroscopy measure-              trends of two-neutron separation energies with respect to
+ments were performed in 96 Kr by Dudouet et al. [19]            both density-functional [26] and beyond-mean-field [27]
+using the AGATA array at GANIL and in 96,98 Sr with             calculations.
+REX-ISOLDE [20]. All of these results have illustrated
+the markedly different evolution of excited states in the
+krypton isotopic chain with respect to the higher-Z ones,                           EXPERIMENT
+including a lowering of the ratio between the energies of
+the first 4+ and 2+ states in 96 Kr, at apparent odds with        Our measurements were performed at the radioactive
+a picture of increasing deformation.                            ion-beam facility ISOLDE at CERN [31] in July 2015
+   The mean-field or density-functional theoretical ap-         and August 2017. The radioisotopes of interest were pro-
+proaches offer a natural framework to describe the phe-         duced by impinging a primary beam of 1.4 GeV protons
+nomenon of nuclear deformation by allowing the nuclear          delivered by CERN’s PS Booster on a thick UCx target,
+many-body wavefunction to break rotational symmetry.            shown schematically on the top left in Fig. 1. A Ver-
+It is thus possible to identify the so-called intrinsic nu-     satile Arc Discharge Ion Source (VADIS VD7) was used
+clear shapes as variational minima of the nuclear bind-         for ionizing reaction products that diffused out of the
+ing energy as a function of the deformation parame-             heated target container [32]. To inhibit the effusion of
+ters [21]. Subsequently, symmetry restoration and other         the less volatile species into the source, a water-cooled
+                                                                                                                                                        3
+
+      1.4 GeV                                              16
+                                                                                           AME2020 + JYFLTRAP                            Detector
+    Proton beam                                                                            AME2020 + TITAN
+               Front-end                                   14
+                                                                                           AME2020 + ISOLTRAP
+              at 30/50 kV                                                                                                        Measurement
+
+
+                                               S2n (MeV)
+                                                           12
+                                                                                                                                 Penning Trap
+              Ion source                                                                                                          B = 5.9 T
+ Target                                                    10
+                                                                                                            41 Nb
+                                                                                               39 Y 40 Zr           42 Mo
+                                                                                                                                 Preparation
+                                                            8                                                                    Penning Trap
+                                                                     35 Br
+                                                                                  36 Kr                                           B = 4.7 T
+                                                                                           37 Rb       38 Sr
+                                                            6
+                            HRS                                 56   58      60   62      64      66        68      70      72
+                                                                             Neutron Number N                                             Pulsed
+                                                                                                                                                      100
+                                                                                                                                         drift tube    eV
+      Krypton isotopes
+                                                                   RFQ-cb              Pulsed                       MR-ToF MS
+      Isobaric contamination                                     at 30/50 kV          drift tube
+      Non-isobaric
+      contamination                                                                                                 in-trap lift
+                                                                                       3.2 keV                                           Detector
+
+Figure 1. Schematic representation of ISOLDE and the ISOLTRAP on-line mass spectrometer. The typical kinetic energy
+of the ions at various stages of the ISOLTRAP apparatus is shown in green (for details, see [28, 29]). The insert shows the
+two-neutron separation energies (from the AME2020 [30]) versus neutron number (N ) for the A = 100, N = 60 region with
+the new masses presented here highlighted in red. Also shown are more recent mass measurements for neutron-rich Rb, Sr, Y,
+Zr, Nb, and Mo isotopes from [11, 12].
+
+
+tantalum transfer line was employed. The obtained flux                       as detailed below.
+of ions was accelerated to a kinetic energy of 30/50 keV                        The mass measurements were performed using
+in 2015/2017, respectively. The mass-over-charge m/q                         two methods, namely the MR-ToF time-of-flight
+selection of the isobars of interest was performed using                     and Penning-trap time-of-flight ion-cyclotron resonance
+the ISOLDE High-Resolution (magnetic-dipole) Separa-                         (ToF-ICR) mass spectrometry techniques. In the case
+tor (HRS), depicted as the cut circles downstream of the                     of low yield and/or short half-life only the MR-ToF MS
+ion source in Fig. 1.                                                        was used. The fundamental relationship of time-of-flight
+                                                                             mass spectrometry
+   A schematic representation of the ISOLTRAP mass-
+spectrometer [28, 29] is shown on the right-hand side                                                 r
+                                                                                                        mion,x
+of Fig. 1. The quasi-continuous ion beam from HRS                                               tx = a           + b,             (1)
+                                                                                                          qx
+was transported to the ISOLTRAP spectrometer, where
+it was electrostatically decelerated to less than 100 eV                                                                             m
+                                                                             links an ion’s mass-over-charge ratio qion,x
+                                                                                                                      x
+                                                                                                                          to its time-of-
+and injected into a linear radio-frequency cooler-buncher                    flight tx [36]. In Equation 1, a and b are calibration pa-
+trap (RFQ-cb) [33], where the emittance was reduced in                       rameters that can be determined by measuring the flight
+a few milliseconds through collisions with helium buffer                     times t1,2 of two reference ions with well-known masses
+gas. However, as a noble gas, krypton ions are prone                         m1,2 and charges q1,2 , provided they travel the same dis-
+to charge-exchange reactions with the neutral impurities                     tance as the ion of interest, i.e. the same number of
+contained in the helium gas of the RFQ-cb [14]. To miti-                     revolutions inside the device. The mass of an ion is then
+gate losses of the short-lived krypton ions of interest, the                 calculated from the relation [37]:
+helium gas fed to the RFQ-cb was purified using a liquid                                                r                      
+                                                                                     r                                r
+nitrogen-filled cold trap, and the charge-exchange half-                                mion,x               mion,1      mion,2
+                                                                                                = CTOF              −
+life of singly charged 91 Kr was determined to be 62 ms.                                  qx                  q1           q2
+                                                                                                    r            r        
+   Subsequently, ions were extracted in short bunches af-                                         1    mion,1       mion,2
+                                                                                               +               +              ,       (2)
+ter 10 ms of cooling and bunching time, followed by de-                                           2       q1          q2
+celeration by a pulsed drift tube to a kinetic energy of
+≈ 3.2 keV, and injected into a Multi-Reflection Time-                        with :
+of-Flight Mass Separator (MR-ToF MS) [34, 35]. In all                                                                 2tx − t1 − t2
+cases, the short-lived radioactive species were unambigu-                                              CT OF =                      .                 (3)
+                                                                                                                       2(t1 − t2 )
+ously identified by turning the proton beam off and ob-
+serving the effect of on the recorded time-of-flight spec-                     The second technique used in this work is the well-
+tra. Other identification tests were performed for 97,98 Kr,                 established Time-of-Flight Ion-Cyclotron-Resonance of
+                                                                                                                                                                             4
+
+
+
+
+                                                               Counts per 8 ns bin
+ions in a Penning trap [38], which determines an ion’s                               104 a)           32
+                                                                                                           S16O+                                                  m/q = 48
+mass mion,x from the ion’s free cyclotron frequency ac-                              10   3                                96
+                                                                                                                             Kr2+            ?     48
+                                                                                                                                                        Ar+   ?
+                                                                                                                                                                      ?
+cording to:                                                                          102
+                                                                                     101
+                              qx B
+                     νc,x =          ,                  (4)                          100
+                            2πmion,x
+                                                                                                  0                500       1000        1500     2000                    2500
+                                                                                                                Time-of-Flight (ns) - 16686927.7 ns
+where qx is the ion’s charge and B is the strength of the
+
+
+
+
+                                                               Counts per 8 ns bin
+                                                                                     103 b)                                                                       m/q = 97
+                                                                                                                                                 194
+                                                                                                           97                                      Hg2+
+Penning-trap magnetic field.                                                                                Mo+
+                                                                                          2
+                                                                                              ?
+   When the yield and half-life were sufficient, the MR-                             10                                          97
+                                                                                                                                     Kr+                             ?
+ToF MS was used as a mass filter to select the species of                            10   1
+
+interest by optimizing the timing and length of the ex-
+                                                                                     100
+traction pulse from the MR-ToF MS [39] to only extract
+the ion of interest towards the Penning traps. There, fur-                                        0              1000       2000        3000     4000                     5000
+                                                                                                                Time-of-Flight (ns) - 8325087.6 ns
+ther purification was achieved using a well-established,
+
+
+
+
+                                                               Counts per 8 ns bin
+mass-selective, buffer-gas cooling technique [40], trans-                            104 c)           98
+                                                                                                                                      196
+                                                                                                                                             Hg2+                 m/q = 98
+                                                                                                       Mo+
+                                                                                     103                                                                              ?
+ported through a 90 degree bend to ISOLTRAP’s ver-
+tical section and captured in the preparation Penning                                102                             ?          98
+                                                                                                                                    Kr   +
+
+
+trap [41]. The obtained ion bunch was finally trans-                                 101
+                                                                                     100
+ported to ISOLTRAP’s hyperbolic, precision Penning
+trap, where the free cyclotron frequency measurement                                          0             1000    2000      3000     4000     5000                      6000
+                                                                                                             Time-of-Flight (ns) - 9558211.8 ns
+was performed. To avoid systematic shifts in cyclotron
+frequencies due to space charge inside the trap, only one
+                                                               Figure 2. Time-of-flight spectra for the different MR-ToF
+ion on average was allowed to remain in the precision
+                                                               MS measurements. a) m/q = 48 spectrum recorded after
+trap during the measurement.                                   1000 revolutions, b) after 300 for m/q = 97, c) and after 400
+   In Equation 4, the calibration of the magnetic field        revolutions for m/q = 98. The solid red lines represent the
+is performed by measuring the cyclotron frequency νc,ref       hyperEMG fits to the data while the shaded area indicates the
+of a reference species of well-known mass mion,ref shortly     fit range. Identified species are indicated, unidentified species
+before and shortly after the measurement of the species of     are marked with a question mark.
+interest. The cyclotron frequency of the reference species
+is then linearly interpolated to the time at which the
+measurement of the ion of interest was performed. From                                                     Mass measurement of 96 Kr
+the experimentally measured cyclotron-frequency ratio
+                   νc,ref   mion,x · qref                         The atomic mass value of 96 Kr reported here was mea-
+                R=        =               ,             (5)    sured in 2017 using the MR-ToF MS technique. The
+                    νc,x    mion,ref · qx
+                                                               neutron-rich krypton isotopes of interest were measured
+the atomic mass ma,x of the species of interest is calcu-      as doubly-charged ions as a side product of a dedi-
+lated according to the relation from [42]:                     cated 48 Ar+ experiment [45]. Figure 2a) shows a typi-
+                                                               cal m/q = 48 time-of-flight spectrum obtained after 1000
+           qx                                                  revolutions inside the MR-ToF MS. The dominant con-
+ ma,x =        R(ma,ref −qref me +Be,ref )+qx me −Be,x , (6)
+          qref                                                 taminant species in the radioactive ion beam was found
+                                                               to be 32 S16 O+ and was used as an online reference
+where me is the electron mass [43], ma,ref is the atomic       species. ISOLTRAP’s offline surface-ionization source
+mass of the reference species, and Be,ref and Be,x are the     was used to deliver 85 Rb+ reference ions. In total, about
+electron binding energies of the missing electrons of the      2600 96 Kr2+ ions were recorded.
+measured reference ion and ion of interest, respectively.         Exponentially-Modified Gaussian (EMG) probability-
+In most cases only singly-charged ions are measured in         density functions consisting of several different exponen-
+the Penning trap leading to qx = qref = 1. Furthermore,        tial components were used to extract the time-of-flight of
+as the electron binding energy of a singly-charged ion is      the ions of interest by means of the binned maximum like-
+in the order of a few eV and the measurement uncertainty       lihood method, implemented using CERN’s RooFit MI-
+of the online Penning trap spectrometry is in the order        NUIT optimizer [46]. The resulting hyperEMG fit model
+of a few keV, Be,ref and Be,x can be neglected, which          by Purushothaman et al. [47], describes an asymmetric
+simplifies formula (6) to                                      Gaussian distribution with a number of exponential tails
+                                                               on both sides of the distribution. In the present case,
+              ma,x = R(ma,ref − me ) + me .             (7)    the spectra were fitted with models including one nega-
+                                                               tive tail (towards faster times-of-flight) and up to three
+                                                                                                                                                5
+
+
+Table I. Final frequency ratios (R), time-of-flight ratios (CT oF ) and mass excesses of the krypton isotopes measured in this
+work. Values of the mass excesses from the Atomic-Mass Evaluation 2020 (AME2020) [30] are given for comparison. Note the
+# symbol indicates a value derived from systematics. Experimental half-lives are taken from the NUBASE2020 evaluation [44].
+
+                                                                                                                    Mass Excess (keV)
+Species         Half-life         Reference Ions              ratio R or CT oF                                This work        AME2020
+96
+   Kr2+         80(8) ms          32 16 + 85
+                                    S O / Rb+            CT oF = 0.499 857 808(161)                           −53 106(10)      −53 082(19)
+                                       39 +
+ 97                                      K                R = 2.488 208 221(989)                              −47 508(36)
+      Kr+      62.2(3.2) ms        97                                                                                         −47 420(130)
+                                      Mo+ /85 Rb+        CT oF = 0.503 473 38(603)                            −47 452(71)
+ 98        +                       98
+      Kr       42.8(3.6) ms           Mo+ /85 Rb+        CT oF = 0.503 499 09(405)                            −44 249(52)   −44 120#(300#)
+
+
+
+
+positive tails (towards slower times-of-flight) to account                                                                                 4
+for the characteristic tailing of the MR-ToF MS data and
+the almost uniform background observed in some of the                                   450
+
+
+
+
+                                                                 Mean time-of-flight ( s)
+spectra.
+   To quantify space-charge effects in this data set, i.e.                              400                                                3
+the Coulomb interaction of ions stored in the device that
+can lead to time-of-flight shifts [48, 49], the sum data file                                                                              Counts
+                                                                                        350
+was separated into spectra with similar numbers of ions
+in the corresponding measurement cycle. By varying the                                                                                     2
+number of charges allowed inside the trap, their spectra                                300
+were fit and the stability of the resulting mass values was
+examined. As a lower limit for each sub-set, about 10% of                               250
+the total krypton counts of the sum data file was needed                                                                                   1
+                                                                                              50 40 30 20 10 0 10 20 30 40 50
+to guarantee a stable fit. The resulting uncertainty of                                          Excitation frequency - 939344.8643 (Hz)
+the weighted average of the extracted mass excess, deter-
+mined to be 7 keV, was then added in quadrature to the           Figure 3. A typical ToF-ICR resonance of 97 Kr+ using the
+statistical uncertainty of the fit to the sum data. This         Ramsey-type excitation scheme (Ton  RF     RF
+                                                                                                        − Tof      RF
+                                                                                                              f − Ton = 10 ms-
+procedure resulted in a mass excess of −53 106(10) keV.          40 ms -10 ms) [51, 52]. The grey-scale map represents the
+   Two measurements contribute to the Atomic Mass                ion events recorded in each bin. The mean and standard
+Evaluation (AME2020) 96 Kr mass value [30]. The first,           deviation of the time-of-flight distribution recorded in each
+performed at ISOLTRAP in 2010 [15] using the ToF-ICR             frequency bin are shown as black circles while the red line
+                                                                 shows the result of the least-squares adjustment of these data
+technique, contributes 88% to the AME2020 tabulated              points to the theoretical line shape.
+value. A measurement from 2020, performed with the TI-
+TAN MR-ToF MS at TRIUMF [50], accounts for the re-
+maining 12%. The 96 Kr mass excess reported here agrees
+within one standard deviation with these results. As its            The frequency ratio R and derived mass excess are
+uncertainty is two times better than the 2010 ISOLTRAP           listed in Table I. It is noteworthy that this result agrees
+Penning-trap measurement, it now accounts for 81% with           with the mass determined with ISOLTRAP by Naimi et
+the 2010 ISOLTRAP result providing the remaining 19%.            al. [15]. In that work, charge-exchange losses prevented
+                                                                 bringing the 97 Kr ions into the measurement Penning
+                                                                 trap so an improvised measurement was made using so-
+               Mass measurement of 97 Kr                         called “cooling” scans in the gas-filled preparation Pen-
+                                                                 ning trap, involving an empirical fit to the data using a
+   A ToF-ICR spectrum of 97 Kr+ recorded during the              double Wood-Saxon function, described in [54].
+2015 run using the Ramsey-type excitation scheme                    During the 2017 run, the spectrum shown in Figure 2b)
+   RF     RF       RF
+(Ton  − Tof f − Ton = 10 ms - 40 ms - 10 ms) [51, 52]            was recorded for m/q = 97 at 300 revolutions, and about
+is shown in Fig. 3. Additional resonances using a single         600 97 Kr+ ions were identified. The opening of the
+(50 ms) excitation were also recorded. In all cases, 39 K+       ISOLDE beam gate was synchronized to the impact of
+ions were used as reference masses. The established anal-        the proton pulse on the ISOLDE target. Determining
+ysis protocol [53] was used to include a mass-dependent          the 97 Kr+ count rate after the MR-TOF MS for differ-
+systematic error and all spectra were recorded with less         ent delays between the proton impact and the opening
+than three ions in the trap to avoid shifts due to space-        of the beam gate allowed recording a qualitative release
+charge.                                                          curve of 97 Kr from the target. A significant drop of the
+                                                                                                                      6
+
+count rate was observed for delays larger than 100 ms,       All these precautions give confidence that the measured
+consistent with the short half-life of 97 Kr. We note that   mass corresponds to 98 Kr.
+the release curve measured in an identical fashion for          The stable 98 Mo ion was chosen as on-line reference
+91
+   Kr+ showed a rather flat behavior of the count rate       due its well known mass together with 85 Rb supplied by
+up to 400 ms delay to the proton pulse. The abundant         the offline ion source. The Ctof and atomic mass were
+and stable 97 Mo+ ion, contamination from the ISOL tar-      calculated and are listed in Table I. To account for sys-
+get unit, was used as an online reference, in addition to    tematic space-charge effects, different ion loads were fit-
+85
+   Rb+ ions from the offline ion source. The strongest       ted, and the resulting uncertainty was added in quadra-
+radioactive contamination was 194 Hg2+ , which saturated     ture to the fit uncertainty, overall yielding a mass excess
+the data acquisition system and appears to have several      of −44 249(52) keV. This is the first experimental mass
+peaks in its ToF spectrum. Due to this, only a sub-range     determination for 98 Kr and deviates by 100 keV from the
+of the ToF spectra was fitted.                               extrapolated AME2020 value [30], but well within the
+   Using the same analysis procedure described above, we     derived 300 keV uncertainty.
+derive a mass excess value of −47 452(71) keV, includ-
+ing a systematic uncertainty of 14 keV added in quadra-
+ture to account for space charge dependent time-of-flight                         DISCUSSION
+shifts. The Ctof and derived mass values are listed in
+Table I, likewise in excellent agreement with the Ramsey        The new masses were used to calculate two-neutron
+and double-Wood-Saxon values. Combining the two new          separation energies: S2n = BE(Z, N ) − BE(Z, N − 2),
+measurements gives a weighted mean of −47 497(32) keV,       where BE is the binding energy (determined from the
+which accounts for 94% of the new adjusted value. The        measured masses). The krypton S2n values are plotted
+remaining 6% are from the 2010 ISOLTRAP cooler-trap          versus neutron number in the top panel of Fig. 1 with
+measurement [15]. This is the first isotope for which        the new masses highlighted in red. The neighboring iso-
+ISOLTRAP has measured its mass using three different         topic chains (with mass values from [30] and more recent
+ion traps and methods.                                       works [11, 12]) are also shown for comparison. The pre-
+                                                             vious ISOLTRAP measurement of 97 Kr [15] is confirmed
+                                                             and with it the trend indicating krypton as the bound-
+              Mass measurement of 98 Kr                      ary of the shape transition phenomenon at N = 60. The
+                                                             additional data point at N = 62 addresses the question
+   Due to the lower production yields and half-life, the     of whether some sensitivity of the mass surface to the
+mass measurement of 98 Kr was performed only using the       shape evolution would be nevertheless observed at larger
+MR-ToF MS. Data was taken in 2015 for an ion beam            neutron number. The new result for 98 Kr shows a slight,
+with m/q = 98 at 350 revolutions and in 2017 at 350          but definite, reduction of the S2n slope.
+and 400 revolutions. A total of about 1000 98 Kr+ ions          In order to connect this trend to the underlying picture
+were recorded during the three different measurements.       of intrinsic shapes, we resort to energy density functional
+An example spectrum for 400 revolutions data is shown        (EDF) theory. In Fig. 4 (upper) the total energy is repre-
+in Fig. 2c). The abundant (stable) 98 Mo+ was used as a      sented as a function of intrinsic quadrupole deformation
+reference mass while radiogenic, doubly charged mercury      parameter β20 from an axial calculation using the UN-
+196
+    Hg2+ was observed as well. Two other contaminants        EDF0 energy density functional [26]. The calculation is
+could not be identified.                                     performed for the even-even zirconium, strontium and
+   To verify the 98 Kr signal in the spectrum at the ex-     krypton isotopes with 58 ≤ N ≤ 62. The total energy
+pected time of flight, different tests were performed.       surfaces (TES) for the same neutron number are over-
+Firstly, as in the case of 97 Kr, the opening of the beam    lapped, with the mean-field energy of the spherical calcu-
+gate was synchronized to the impact of the proton pulse      lation subtracted to obtain relative depths of the energy
+on the target and a variable delay was included. The         minima. Although the intrinsic nuclear shape is not a
+behavior of the count rate while increasing the delay        nuclear observable, within a certain model it offers a ba-
+was consistent with the isotope half-life. Secondly, for     sis to link the trends of observables to predicted changes
+a given beam-gate duration and minimal delay to the          in nuclear structure. This is nicely illustrated in Fig. 4
+proton pulse, the count rate was determined for different    (upper), where for zirconium isotopes (in red) a spherical
+holding times of the ions in the ISOLTRAP buncher (5,        shape predominates for N < 60, but a strongly deformed
+100 and 200 ms). The drop in the ion count rate with         and deep prolate minimum suddenly develops at N = 60
+increased holding time is consistent with the combined       and beyond, driving the ground-state shape transition.
+charge-exchange and decay half-life of 98 Kr. Finally, the   The strontium isotopes (in orange) have a very simi-
+yield drop between 96 Kr-97 Kr (a factor of 15) and97 Kr-    lar behavior, which is also qualitatively consistent with
+98
+   Kr (a factor of 17) is consistent with what is expected   the experimental data, whereas the krypton isotopes (in
+for these increasingly neutron-rich radiogenic isotopes.     blue) show a markedly different evolution: a rather soft
+                                                                                                                                                                     7
+
+
+                                                                       5                          5                       5
+                                                                                  UNEDF0                    UNEDF0                   UNEDF0
+
+
+
+
+               Total Energy Surface (MeV) Total Energy Surface (MeV)
+                                                                       4                          4                       4
+                                                                                     Kr94                      Kr96                     Kr98
+                                                                       3             Sr96         3            Sr98       3             Sr100
+                                                                       2             Zr98         2            Zr100      2             Zr102
+                                                                       1                          1                       1
+                                                                       0                          0                       0
+                                                                       1          N = 58          1         N = 60        1          N = 62
+                                                                       2                          2                       2
+                                                                       4            D1S           4          D1S          4           D1S
+                                                                       3              Kr94        3            Kr96       3             Kr98
+                                                                       2              Sr96        2            Sr98       2             Sr100
+                                                                       1              Zr98        1            Zr100      1             Zr102
+                                                                       0                          0                       0
+                                                                       1                          1                       1
+                                                                       2                          2                       2
+                                                                       3          N = 58          3         N = 60        3          N = 62
+                                                                           0.4 0.2 0.0 0.2 0.4 0.6 0.4 0.2 0.0 0.2 0.4 0.6 0.4 0.2 0.0 0.2 0.4 0.6
+                                                                                               Quadrupole deformation parameter 20
+
+Figure 4. Upper row: Total energy as a function of quadrupole deformation β20 obtained in a calculation with the UNEDF0
+functional for the krypton (Z = 36), strontium (Z = 38) and zirconium (Z = 40) isotopes with N = 58 (left panel), N = 60
+(center panel) and N = 62 (right panel). The total energy of the spherical solution is subtracted for each case. Negative
+values of β20 correspond to oblate shapes while positive values are prolate. Lower row: same as above but with the Gogny D1S
+interlaction. These calculations were performed using the HFBTHO code version 3.00 [55].
+
+
+
+                                                                                                                                                             [MeV]
+
+
+      86Kr                                                             88Kr           90Kr        92Kr          94Kr          96Kr        98Kr       100Kr
+
+
+
+
+     01+                                                               01+            01+             01+        01+          01+         01+        01+
+
+
+
+
+     02+                                                               02+            02+             02+        02+          02+         02+        02+
+
+
+
+
+     03+                                                               03+            03+             03+        03+          03+         03+        03+
+
+
+
+
+Figure 5. (top row) Total energy surfaces and (bottom rows) collective wavefunctions for the first three excited 0+ states of
+86−100
+       Kr, calculated using the beyond-mean-field SCCM method described in [27].
+                                                                                                                        8
+
+spherical-oblate minimum is present at N = 58, while at       other hand allowing it to mix different shapes on the
+N = 60 and beyond, one oblate and two prolate minima          TES. The amplitudes of the different shapes in the final
+develop, all of much more comparable depth. Although          many-body solution define the so-called collective wave
+the prolate minimum at large deformation also appears,        function. In rows two, three and four of Fig. 5, this
+it is significantly less bound than in the case of stron-     function is represented on the same triaxial deformation
+tium and zirconium, which confirms the more significant       space for the first three 0+ states of the calculated kryp-
+energy cost in krypton of promoting protons to the g9/2       ton isotopes. One can observe that in the 0+      1 ground
+orbital.                                                      states up to N = 62, the collective amplitude shows a
+   To illustrate the model dependence of the intrinsic        predominance of the main mean-field minimum, triaxial
+shape landscape, we present in Fig. 4 (lower) the equiv-      up to N = 56 and smoothly transitioning to oblate-like
+alent TES plots for calculations using the Gogny D1S          in N = 60, 62. The deformed prolate minimum is present
+interaction. This interaction is interesting because it has   in the third 0+ state for N = 58, 60 and in the second one
+been used extensively for calculations in the A ≈ 100         for N = 62. Finally, for N = 64 the first two 0+ states
+region that includes the triaxial degree of freedom and       completely change composition and become a mixture of
+beyond-mean-field (BMF) shape mixing [23–25, 27]. It          the oblate-like and prolate-like triaxial shapes.
+has also been used to calculate the energies of excited          The SCCM calculations thus predict that around N =
+nuclear states in recent experimental work in the region      60 the ground state of the krypton nuclei remains oblate-
+[18–20].                                                      like, with a sudden transition to mixed triaxial at N =
+   First of all, one notices in Fig. 4 (lower) that, unlike   64. Unlike for the isotopic chains above, the ground state
+the UNEDF0 interaction, for D1S the deformed minima           does not transition to prolate-like at N = 60.
+become increasingly deeper as one moves away from the            Finally, we show the predictions of these various meth-
+zirconium isotopic chain. The reason for this behavior is     ods compared to the experimental observables in Fig. 6.
+that the Z = 40 shell closure is significantly larger for     The UNEDF0 functional is shown in green and the Gogny
+D1S (approximately 2.9 MeV, comparable to the Z = 50          D1S interaction, in violet (only even-even nuclei are cal-
+gap) than for UNEDF0 (only 1.1 MeV). Second, one ob-          culated). The upper panel shows the two-neutron sepa-
+serves the same predominance of the oblate minimum            ration energies S2n for the krypton, rubidium and stron-
+before N = 60. The prolate minimum significantly gains        tium isotopes, with the new experimental data from this
+in binding energy from N ≥ 60 and for zirconium and           work highlighted in red. The lower panel shows the dif-
+strontium, it becomes the most bound shape of the TES.        ference in mean-square charge radii to N = 50, δ⟨r2 ⟩N,50 .
+For krypton, however, the oblate shape remains more           The UNEDF0 S2n values agree well with the experimen-
+bound until N = 62, although the difference to the pro-       tal trends around N = 60, describing the change in be-
+late minimum diminishes.                                      havior from strontium to krypton. In the latter, the slight
+   Triaxial BMF calculations with interactions from the       change of slope at N = 60 is also reproduced, but as one
+Gogny family have been performed in several previous          can deduce from Fig. 4, this trend is due to the evo-
+works. This includes a global study of the even-even iso-     lution of the binding energy of the oblate configuration
+topes across the nuclear chart with a five-dimensional col-   and not due to a transition to a prolate one. The cal-
+lective Hamiltonian (5DCH) [23] and a detailed study of       culations of the charge radii show a sudden increase be-
+the even-even krypton isotopes using the Symmetry Con-        tween N = 58 and N = 60, the consequence of passing
+serving Configuration Mixing (SCCM) method [27]. We           from a soft oblate minimum to a rigid and slightly more
+have extended the SCCM calculations of [27] to 100 Kr,        deformed one. This trend is not observed in the experi-
+as illustrated in Fig. 5, where the resulting triaxial de-    mental data, however.
+formation landscape obtained for the even-even krypton           The calculations using the Gogny D1S interaction
+isotopes in this approach is shown. The top row presents      agree less with the experimental data, but do allow ob-
+the TES between N = 50 and N = 64. One can see                serving the relative effect of taking into account beyond-
+that closer to N = 50 the TES has a weakly deformed           mean-field shape mixing by the SCCM method. First,
+triaxial minimum which evolves towards an oblate mini-        the S2n exhibits a systematic drift toward lower values
+mum at N = 58. From N = 60 a prolate minimum also             compared to the experimental data. This discrepancy
+emerges, becoming more pronounced at N = 62. This             arises from the underestimation of binding energy by the
+means that around N = 60 the axial picture from Fig. 4        D1S parametrization in neutron-rich nuclei [56]. More re-
+(lower) remains largely unchanged once the triaxial de-       cent Gogny parametrizations, such as Gogny D1M [57],
+gree of freedom is open. At N = 64, however, a second,        correct this effect. However, deformation properties and
+more deformed and prolate-like triaxial minimum devel-        beyond-mean-field correlations remain largely consistent
+ops near the axial one.                                       across the most widely used Gogny energy density func-
+   The SCCM method allows to go beyond the mean-              tionals [58, 59]. Therefore, apart from the overall shift in
+field picture explored so far, on the one hand restoring      S2n , we do not expect significant differences when using
+the angular momentum of the wave function and on the          alternative parametrizations. For both the S2n and the
+                                                                                                                                                                  9
+
+                                                                                                        trend of charge radii is predicted.
+
+
+
+
+Two-neutron separation energy (MeV)
+                                                                                     Experiment
+                                      14                                                AME2020
+                                                                                        TITAN
+                                                                                                           Interestingly, despite differences characterizing the de-
+                                                                                        ISOLTRAP        formation landscape in the A ≈ 100 region, both the
+                                                                                                        UNEDF0 and the D1S interactions predict that in the
+                                      12                                                                krypton isotopic chain the trends of the ground-state
+                                                                                                        properties at least up to A = 98, are driven by the evolu-
+                                      10                                                                tion of the oblate configuration, at odds with the higher
+                                                                                                        Z isotopic chains. So if the krypton isotopes are not a
+                                                                                                        “boundary” as such, they would appear to reflect a tran-
+                                       8                                                                sitional feature on the nuclear landscape.
+                                                Theory
+                                                 UNEDF0
+                                       6         HFB-D1S
+                                                 SCCM-D1S                                                                    CONCLUSION
+                                       52       54        56    58 60 62 64             66         68
+                                                                Neutron number                             Masses of 96,97,98 Kr were measured with the
+                                       3.0        Experiment                                            ISOLTRAP experiment at ISOLDE, 98 Kr for the first
+                                                                                                        time. This result extends the mass surface along what
+                                       2.5                                                              was proposed to be the lower-Z boundary of the A = 100
+
+
+ r2(50) (fm2)
+                                       2.0                                                              region of deformation. The resulting trend of two-
+                                                                                                        neutron separation energies suggests a gradual onset of
+                                       1.5                                                              collectivity beyond N = 60, consistent with the recent
+                                       1.0                                                              spectroscopy of 98,100 Kr at RIBF. Axial calculations per-
+                                                                                                        formed with the UNEDF0 functional, as well as triax-
+                                       0.5
+ r2(N)                                                                                                  ial and beyond-mean-field calculations performed with
+                                       0.0                                             Theory           the Gogny D1S interaction, predict that the structure
+                                                                                        UNEDF0          of krypton, unlike the isotopic chains with larger proton
+                                       0.5                                              HFB-D1S
+                                                                                        SCCM-D1S        number, is driven by the evolution of the oblate config-
+                                                                                                        uration. With this intrinsic picture, the UNEDF0 func-
+                                           50        52        54     56 58 60          62         64
+                                                                    Neutron number                      tional gives a good description of the measured S2n trend
+                                                                                                        up to N = 62. A transition to a mixed, oblate-prolate
+Figure 6. Experimental two-neutron separation energies of
+                                                                                                        structure is predicted by the beyond-mean-field calcula-
+krypton, rubidium and strontium isotopes (top panel) and dif-                                           tions for 100 Kr.
+ferences in mean-square charged radii of krypton isotopes [16]
+(bottom panel) represented as a function of neutron number
+and compared to calculations (of only even-even nuclides) us-                                                         ACKNOWLEDGEMENTS
+ing the UNEDF0 functional [26] (green) and the Gogny-D1S
+interaction (violet), the latter either in a triaxial HFB calcula-
+                                                                                                           We thank M. Breitenfeldt, S. George and A. de
+tion (dashed line), or using the SCCM approach (continuous
+line).                                                                                                  Roubin for help with the experiment. We thank the
+                                                                                                        ISOLDE technical group and the ISOLDE Collabo-
+                                                                                                        ration for their assistance. We acknowledge support
+                                                                                                        from the Max Planck Society, the German Federal
+δ⟨r2 ⟩N,50 values, the SCCM results (corresponding to the                                               Ministry of Education and Research (BMBF) (Con-
+0+
+ 1 states in Fig. 5) show a smoother evolution with neu-                                                tracts No. 05P12HGCI1, 05P15ODCIA, 05P15HGCIA,
+tron number than the static mean-field solutions (which                                                 05P18HGCIA, 05P21HGCI1 and 05P18RDFN1), the
+correspond in the same figure to the most bound mini-                                                   Deutsche Forschungsgemeinschaft (DFG, German Re-
+mum on the TES). Both types of calculations show a sig-                                                 search Foundation) – Project-ID 279384907 – SFB 1245,
+nificant change of structure at N = 60, where the oblate                                                the French IN2P3 and the European Union’s Hori-
+minimum passes from soft, to rigid and more deformed,                                                   zon 2020 research and innovation programme (Grant
+driving a transition of the collective amplitudes from tri-                                             No. 654002 ”ENSAR” and 682841 ”ASTRUm”). J.K.
+axial to strongly oblate. The predicted flattening of S2n                                               acknowledges a Wolfgang Gentner Ph.D. scholarship
+due to this change of structure and the corresponding                                                   (Grant No. 05E12CHA). T.R.R. acknowledges sup-
+increase in δ⟨r2 ⟩N,50 are not confirmed by the existing                                                port from the Spanish MICINN (Grant No. PID2021-
+experimental data. The fall-off of S2n at N = 62, due to                                                127890NB-I00) and GSI-Darmstadt computing facilities.
+the remarkable binding of N = 60 isotope, makes it diffi-                                               The experiment was conducted by D.L., V.M., M.M.,
+cult to observe the expected effect of the second change                                                N.A.A., D.A., K.B., A.H., W.-J.H., J.K., I.K., Yu.A.L.,
+of structure at N = 64. However, no major change in the                                                 D.N., M.R., T.S., A.W., F.W., and R.W. Resources and
+                                                                                                                                10
+
+supervision were provided by K.B. D.L. and L.S. Data                    nen, and A. Zadvornaya, Physics Letters B 856, 138916
+analysis was performed by I.K., V.M., M.M., and L.N.                    (2024).
+AME calculations were performed by W.-J.H. The SCCM                [13] N. Mărginean, D. Bucurescu, C. A. Ur, C. Mihai,
+calculations were performed by T.R.R. The manuscript                    L. Corradi, E. Farnea, D. Filipescu, E. Fioretto,
+                                                                        D. Ghiţă, B. Guiot, M. Górska, M. Ionescu-Bujor,
+was prepared by D.L., V.M., M.M., and L.N. All authors                  A. Iordăchescu, D. Jelavi ć Malenica, S. M. Lenzi, P. Ma-
+contributed to the editing of the manuscript.                           son, R. Mărginean, D. Mengoni, G. Montagnoli, D. R.
+                                                                        Napoli, S. Pascu, G. Pollarolo, F. Recchia, A. M. Ste-
+                                                                        fanini, R. Silvestri, T. Sava, F. Scarlassara, S. Szilner,
+                 DATA AVAILABILITY                                      and N. V. Zamfir, Phys. Rev. C 80, 021301 (2009).
+                                                                   [14] P. Delahaye, F. Ames, and A. Kellerbauer, Nucl. Phys.
+                                                                        A 746, 604 (2004).
+  The data that support the findings of this article are
+                                                                   [15] S. Naimi, G. Audi, D. Beck, K. Blaum, C. Böhm,
+openly available: https://zenodo.org/records/16778286                   C. Borgmann, M. Breitenfeldt, S. George, F. Herfurth,
+                                                                        A. Herlert, M. Kowalska, S. Kreim, D. Lunney, D. Nei-
+                                                                        dherr, M. Rosenbusch, S. Schwarz, L. Schweikhard, and
+                                                                        K. Zuber, Phys. Rev. Lett. 105, 032502 (2010).
+                                                                   [16] M. Keim, E. Arnold, W. Borchers, U. Georg, A. Klein,
+ [1] S. A. Johansson, Nuclear Physics 64, 147 (1965).                   R. Neugart, L. Vermeeren, R. Silverans, and P. Lievens,
+ [2] P. Federman and S. Pittel, Phys. Rev. C 20, 820 (1979).            Nuclear Physics A 586, 219 (1995).
+ [3] T. Togashi, Y. Tsunoda, T. Otsuka, and N. Shimizu,            [17] M. Albers, N. Warr, K. Nomura, A. Blazhev, J. Jolie,
+     Phys. Rev. Lett. 117, 172502 (2016).                               D. Mücher, B. Bastin, C. Bauer, C. Bernards, L. Bet-
+ [4] W. Urban, K. Sieja, T. Rzaca-Urban, J. Wiśniewski,                termann, V. Bildstein, J. Butterworth, M. Cappel-
+     A. Blanc, M. Jentschel, P. Mutti, U. Köster, T. Soldner,          lazzo, J. Cederkäll, D. Cline, I. Darby, S. Das Gupta,
+     G. de France, G. S. Simpson, C. A. Ur, A. G. Smith, and            J. M. Daugas, T. Davinson, H. De Witte, J. Diriken,
+     J. P. Greene, Phys. Rev. C 104, 064309 (2021).                     D. Filipescu, E. Fiori, C. Fransen, L. P. Gaffney,
+ [5] P. Federman, S. Pittel, and A. Etchegoyen, Phys. Lett.             G. Georgiev, R. Gernhäuser, M. Hackstein, S. Heinze,
+     B 140, 269 (1984).                                                 H. Hess, M. Huyse, D. Jenkins, J. Konki, M. Kowal-
+ [6] S. Rinta-Antila, S. Kopecky, V. S. Kolhinen, J. Hakala,            czyk, T. Kröll, R. Krücken, J. Litzinger, R. Lutter,
+     J. Huikari, A. Jokinen, A. Nieminen, J. Äystö, and J. Sz-        N. Marginean, C. Mihai, K. Moschner, P. Napiorkowski,
+     erypo, Phys. Rev. C 70, 011301 (2004).                             B. S. Nara Singh, K. Nowak, T. Otsuka, J. Pakari-
+ [7] U. Hager, V.-V. Elomaa, T. Eronen, J. Hakala, A. Joki-             nen, M. Pfeiffer, D. Radeck, P. Reiter, S. Rigby, L. M.
+     nen, A. Kankainen, S. Rahaman, S. Rinta-Antila,                    Robledo, R. Rodrı́guez-Guzmán, M. Rudigier, P. Sarrig-
+     A. Saastamoinen, T. Sonoda, and J. Äystö, Phys. Rev.             uren, M. Scheck, M. Seidlitz, B. Siebeck, G. Simpson,
+     C 75, 064302 (2007).                                               P. Thöle, T. Thomas, J. Van de Walle, P. Van Duppen,
+ [8] S. Rahaman, U. Hager, V.-V. Elomaa, T. Eronen,                     M. Vermeulen, D. Voulot, R. Wadsworth, F. Wenander,
+     J. Hakala, A. Jokinen, A. Kankainen, P. Karvonen, I. D.            K. Wimmer, K. O. Zell, and M. Zielinska, Phys. Rev.
+     Moore, H. Penttilä, S. Rinta-Antila, J. Rissanen, A. Saas-        Lett. 108, 062701 (2012).
+     tamoinen, T. Sonoda, and J. Äystö, The European Phys-       [18] F. Flavigny, P. Doornenbal, A. Obertelli, J.-P. Delaroche,
+     ical Journal A 32, 87 (2007).                                      M. Girod, J. Libert, T. R. Rodriguez, G. Authelet,
+ [9] V. Manea, D. Atanasov, D. Beck, K. Blaum,                          H. Baba, D. Calvet, F. Château, S. Chen, A. Corsi,
+     C. Borgmann, R. B. Cakirli, T. Eronen, S. George,                  A. Delbart, J.-M. Gheller, A. Giganon, A. Gillibert,
+     F. Herfurth, A. Herlert, M. Kowalska, S. Kreim, Y. A.              V. Lapoux, T. Motobayashi, M. Niikura, N. Paul, J.-
+     Litvinov, D. Lunney, D. Neidherr, M. Rosenbusch,                   Y. Roussé, H. Sakurai, C. Santamaria, D. Steppen-
+     L. Schweikhard, F. Wienholtz, R. N. Wolf, and K. Zuber,            beck, R. Taniuchi, T. Uesaka, T. Ando, T. Arici,
+     Phys. Rev. C 88, 054322 (2013).                                    A. Blazhev, F. Browne, A. Bruce, R. Carroll, L. X.
+[10] A. de Roubin, D. Atanasov, K. Blaum, S. George, F. Her-            Chung, M. L. Cortés, M. Dewald, B. Ding, S. Fran-
+     furth, D. Kisler, M. Kowalska, S. Kreim, D. Lunney,                choo, M. Górska, A. Gottardo, A. Jungclaus, J. Lee,
+     V. Manea, E. Minaya Ramirez, M. Mougeot, D. Neidherr,              M. Lettmann, B. D. Linh, J. Liu, Z. Liu, C. Lizarazo,
+     M. Rosenbusch, L. Schweikhard, A. Welker, F. Wien-                 S. Momiyama, K. Moschner, S. Nagamine, N. Nakat-
+     holtz, R. N. Wolf, and K. Zuber, Phys. Rev. C 96, 014310           suka, C. Nita, C. R. Nobs, L. Olivier, R. Orlandi, Z. Pa-
+     (2017).                                                            tel, Z. Podolyák, M. Rudigier, T. Saito, C. Shand, P. A.
+[11] I. Mukul, C. Andreoiu, J. Bergmann, M. Brodeur,                    Söderström, I. Stefan, V. Vaquero, V. Werner, K. Wim-
+     T. Brunner, K. A. Dietrich, T. Dickel, I. Dillmann,                mer, and Z. Xu, Phys. Rev. Lett. 118, 242501 (2017).
+     E. Dunling, D. Fusco, G. Gwinner, C. Izzo, A. Ja-             [19] J. Dudouet, A. Lemasson, G. Duchêne, M. Rejmund,
+     cobs, B. Kootte, Y. Lan, E. Leistenschneider, E. M.                E. Clément, C. Michelagnoli, F. Didierjean, A. Ko-
+     Lykiardopoulou, S. F. Paul, M. P. Reiter, J. L. Tracy,             richi, G. Maquart, O. Stezowski, C. Lizarazo, R. M.
+     J. Dilling, and A. A. Kwiatkowski, Phys. Rev. C 103,               Pérez-Vidal, C. Andreoiu, G. de Angelis, A. Astier,
+     044320 (2021).                                                     C. Delafosse, I. Deloncle, Z. Dombradi, G. de France,
+[12] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender, T. Ero-             A. Gadea, A. Gottardo, B. Jacquot, P. Jones, T. Kon-
+     nen, S. Grévy, A. Kankainen, M. Stryjczyk, O. Be-                 stantinopoulos, I. Kuti, F. Le Blanc, S. M. Lenzi, G. Li,
+     liuskina, Z. Ge, S. Geldhof, M. Gerbaux, W. Gins,                  R. Lozeva, B. Million, D. R. Napoli, A. Navin, C. M.
+     A. Husson, D. Nesterenko, A. Raggio, M. Reponen,                   Petrache, N. Pietralla, D. Ralet, M. Ramdhane, N. Re-
+     S. Rinta-Antila, J. Romero, A. de Roubin, V. Virta-                don, C. Schmitt, D. Sohler, D. Verney, D. Barrientos,
+                                                                                                                               11
+
+     B. Birkenbach, I. Burrows, L. Charles, J. Collado, D. M.            S. Kreim, Y. A. Litvinov, D. Lunney, V. Manea, D. Nei-
+     Cullen, P. Désesquelles, C. Domingo Pardo, V. González,           dherr, M. Rosenbusch, L. Schweikhard, J. Stanja, and
+     L. Harkness-Brennan, H. Hess, D. S. Judson, M. Karo-                K. Zuber, Intern. Journ. of Mass Spectr. 349-350, 123
+     lak, W. Korten, M. Labiche, J. Ljungvall, R. Menegazzo,             (2013).
+     D. Mengoni, A. Pullia, F. Recchia, P. Reiter, M. D. Sal-       [36] M. Guilhaus, Journal of Mass Spectrometry 30, 1519
+     sac, E. Sanchis, C. Theisen, J. J. Valiente-Dobón, and             (1995).
+     M. Zielińska, Phys. Rev. Lett. 118, 162501 (2017).            [37] F. Wienholtz, D. Beck, K. Blaum, C. Borgmann,
+[20] E. Clément, M. Zielińska, A. Görgen, W. Korten, S. Péru,        M. Breitenfeldt, R. B. Cakirli, S. George, F. Her-
+     J. Libert, H. Goutte, S. Hilaire, B. Bastin, C. Bauer,              furth, J. D. Holt, M. Kowalska, S. Kreim, D. Lunney,
+     A. Blazhev, N. Bree, B. Bruyneel, P. A. Butler, J. Butter-          V. Manea, J. Menéndez, D. Neidherr, M. Rosenbusch,
+     worth, P. Delahaye, A. Dijon, D. T. Doherty, A. Ekström,           L. Schweikhard, A. Schwenk, J. Simonis, J. Stanja, R. N.
+     C. Fitzpatrick, C. Fransen, G. Georgiev, R. Gernhäuser,            Wolf, and K. Zuber, Nature 498, 346 (2013).
+     H. Hess, J. Iwanicki, D. G. Jenkins, A. C. Larsen,             [38] M. König, G. Bollen, H.-J. Kluge, T. Otto, and J. Sz-
+     J. Ljungvall, R. Lutter, P. Marley, K. Moschner, P. J.              erypo, Int. J. Mass Spectrom. 142, 95 (1995).
+     Napiorkowski, J. Pakarinen, A. Petts, P. Reiter, T. Ren-       [39] F. Wienholtz, S. Kreim, M. Rosenbusch, L. Schweikhard,
+     strøm, M. Seidlitz, B. Siebeck, S. Siem, C. Sotty,                  and R. Wolf, Int. J. of Mass Spectrom. 421, 285 (2017).
+     J. Srebrny, I. Stefanescu, G. M. Tveten, J. Van de             [40] G. Savard, S. Becker, G. Bollen, H.-J. Kluge, R. Moore,
+     Walle, M. Vermeulen, D. Voulot, N. Warr, F. Wenan-                  T. Otto, L. Schweikhard, H. Stolzenberg, and U. Wiess,
+     der, A. Wiens, H. De Witte, and K. Wrzosek-Lipska,                  Phys. Lett. A 158, 247 (1991).
+     Phys. Rev. Lett. 116, 022701 (2016).                           [41] H. Raimbault-Hartmann, D. Beck, G. Bollen, M. König,
+[21] P. Ring and P. Schuck, The Nuclear Many-body Problem,               H.-J. Kluge, E. Schark, J. Stein, S. Schwarz, and J. Sz-
+     Texts and monographs in physics (Springer, 2000).                   erypo, Nucl. Instr. Meth. B 126, 378 (1997).
+[22] M. Bender et al., Phys. Rev. C 73, 034322 (2006).              [42] A. T. Gallant, M. Brodeur, T. Brunner, U. Chowdhury,
+[23] J. P. Delaroche et al., Phys. Rev. C 81, 014303 (2010).             S. Ettenauer, V. V. Simon, E. Mané, M. C. Simon, C. An-
+[24] R. Rodrı́guez-Guzmán, P. Sarriguren, and L. M. Rob-                dreoiu, P. Delheij, G. Gwinner, M. R. Pearson, R. Ringle,
+     ledo, Phys. Rev. C 82, 061302 (2010).                               and J. Dilling, Phys. Rev. C 85, 044311 (2012).
+[25] R. Rodrı́guez-Guzmán, P. Sarriguren, L. Robledo, and          [43] S. Sturm, F. Köhler, J. Zatorski, A. Wagner, Z. Harman,
+     S. Perez-Martin, Phys. Lett. B 691, 202 (2010).                     G. Werth, W. Quint, C. H. Keitel, and K. Blaum, Nature
+[26] M. Kortelainen, T. Lesinski, J. Moré, W. Nazarewicz,               506, 467 (2014).
+     J. Sarich, N. Schunck, M. V. Stoitsov, and S. Wild,            [44] F. G. Kondev, M. Wang, W. J. Huang, S. Naimi, and
+     Phys. Rev. C 82, 024313 (2010).                                     G. Audi, Chinese Physics C 45, 30001 (2021).
+[27] T. R. Rodrı́guez, Phys. Rev. C 90, 034306 (2014).              [45] M. Mougeot, D. Atanasov, C. Barbieri, K. Blaum,
+[28] M. Mukherjee, D. Beck, K. Blaum, G. Bollen, J. Dilling,             M. Breitenfeld, A. de Roubin, T. Duguet, S. George,
+     S. George, F. Herfurth, A. Herlert, A. Kellerbauer, H. J.           F. Herfurth, A. Herlert, J. D. Holt, J. Karthein, D. Lun-
+     Kluge, S. Schwarz, L. Schweikhard, and C. Yazidjian,                ney, V. Manea, P. Navrátil, D. Neidherr, M. Rosen-
+     Euro. Phys. J. A 35, 1 (2008).                                      busch, L. Schweikhard, A. Schwenk, V. Somà, A. Welker,
+[29] S. Kreim, D. Atanasov, D. Beck, K. Blaum, C. Böhm,                 F. Wienholtz, R. N. Wolf, and K. Zuber, Phys. Rev. C
+     C. Borgmann, M. Breitenfeldt, T. E. Cocolios, D. Fink,              102, 014301 (2020).
+     S. George, A. Herlert, A. Kellerbauer, U. Köster,             [46] F. James, MINUIT: Function Minimization and Error
+     M. Kowalska, D. Lunney, V. Manea, E. Minaya Ramirez,                Analysis Reference Manual , Tech. Rep. (1998) CERN
+     S. Naimi, D. Neidherr, T. Nicol, R. E. Rossel, M. Rosen-            Program Library Long Writeups.
+     busch, L. Schweikhard, J. Stanja, F. Wienholtz, R. N.          [47] S. Purushothaman, S. Ayet San Andrés, J. Bergmann,
+     Wolf, and K. Zuber, Nucl. Instr. Meth. B 317, 492                   T. Dickel, J. Ebert, H. Geissel, C. Hornung, W. Plaß,
+     (2013).                                                             C. Rappold, C. Scheidenberger, Y. Tanaka, and M. Ya-
+[30] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,                vor, Int. J. Mass. Spectrom. 421, 245 (2017).
+     Chinese Physics C 45, 030003 (2021).                           [48] M. Rosenbusch,         S. Kemnitz,       R. Schneider,
+[31] R. Catherall, W. Andreazza, M. Breitenfeldt, A. Dor-                L. Schweikhard, R. Tschiersch,         and R. N. Wolf,
+     sival, G. J. Focker, T. P. Gharsa, G. T. J, J.-L.                   AIP Conference Proceedings 1521, 53 (2013).
+     Grenard, F. Locci, P. Martins, S. Marzari, J. Schipper,        [49] F. Maier, F. Buchinger, L. Croquette, P. Fischer,
+     A. Shornikov, and T. Stora, Journ. Phys. G 44, 094002               H. Heylen, F. Hummer, C. Kanitz, A. Kwiatkowski,
+     (2017).                                                             V. Lagaki,       S. Lechner,        E. Leistenschneider,
+[32] L. Penescu, R. Catherall, J. Lettry, and T. Stora, Review           G. Neyens, P. Plattner, A. Roitman, M. Rosen-
+     of Scientific Instruments 81, 02A906 (2010).                        busch, L. Schweikhard, S. Sels, M. Vilen, F. Wienholtz,
+[33] F. Herfurth, J. Dilling, A. Kellerbauer, G. Bollen,                 and S. Malbrunot-Ettenauer, Nucl. Instrum. Methods
+     S. Henry, H.-J. Kluge, E. Lamour, D. Lunney, R. Moore,              Phys. Res. A 1056, 168545 (2023).
+     C. Scheidenberger, S. Schwarz, G. Sikler, and J. Szerypo,      [50] M. B. Smith, T. Murböck, E. Dunling, A. Jacobs,
+     Nucl. Instr. Meth. A 469, 254 (2001).                               B. Kootte, Y. Lan, E. Leistenschneider, D. Lunney, E. M.
+[34] R. Wolf, D. Beck, K. Blaum, C. Böhm, C. Borgmann,                  Lykiardopoulou, I. Mukul, S. F. Paul, M. P. Reiter,
+     M. Breitenfeldt, F. Herfurth, A. Herlert, M. Kowalska,              C. Will, J. Dilling, and A. A. Kwiatkowski, Hyperfine
+     S. Kreim, D. Lunney, S. Naimi, D. Neidherr, M. Rosen-               Interactions 241, 59 (2020).
+     busch, L. Schweikhard, J. Stanja, F. Wienholtz, and            [51] S. George, K. Blaum, F. Herfurth, A. Herlert, M. Kret-
+     K. Zuber, Nucl. Instr. Meth. A 686, 82 (2012).                      zschmar, S. Nagy, S. Schwarz, L. Schweikhard, and
+[35] R. Wolf, F. Wienholtz, D. Atanasov, D.and Beck,                     C. Yazidjian, Int. J. Mass Spectrom. 264, 110 (2007).
+     K. Blaum, C. Borgmann, F. Herfurth, M. Kowalska,
+                                                                                                                             12
+
+[52] S. George, S. Baruah, B. Blank, K. Blaum, M. Breiten-            M. Wang, Hyperfine Interactions 199, 231 (2011).
+     feldt, U. Hager, F. Herfurth, A. Herlert, A. Kellerbauer,   [55] R. N. Perez, N. Schunck, R.-D. Lasseri, C. Zhang, and
+     H.-J. Kluge, M. Kretzschmar, D. Lunney, R. Savreux,              J. Sarich, Computer Physics Communications 220, 363
+     S. Schwarz, L. Schweikhard, and C. Yazidjian, Phys.              (2017).
+     Rev. Lett. 98, 162501 (2007).                               [56] F. Chappert, M. Girod, and S. Hilaire, Physics Letters
+[53] A. Kellerbauer, K. Blaum, G. Bollen, F. Herfurth, H.-J.          B 668, 420 (2008).
+     Kluge, M. Kuckein, E. Sauvan, C. Scheidenberger, and        [57] S. Goriely, S. Hilaire, M. Girod, and S. Péru, Phys. Rev.
+     L. Schweikhard, Eur. Phys. J. D 22, 53 (2003).                   Lett. 102, 242501 (2009).
+[54] S. Naimi, M. Rosenbusch, G. Audi, K. Blaum, C. Böhm,       [58] L. M. Robledo and G. F. Bertsch, Phys. Rev. C 84,
+     C. Borgmann, M. Breitenfeldt, S. George, F. Her-                 054302 (2011).
+     furth, A. Herlert, M. Kowalska, S. Kreim, D. Lunney,        [59] T. R. Rodrı́guez, A. Arzhanov, and G. Martı́nez-Pinedo,
+     E. Minaya-Ramirez, D. Neidherr, L. Schweikhard, and              Phys. Rev. C 91, 044315 (2015).
+

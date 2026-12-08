@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1008" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="white"/>
+<line x1="915.0" y1="76" x2="915.0" y2="998" stroke="#ccc"/>
+<line x1="734.3541815215456" y1="76" x2="734.3541815215456" y2="998" stroke="#ccc"/>
+<line x1="345.0" y1="76" x2="345.0" y2="998" stroke="#ccc"/>
+<text x="20" y="26" fill="#222">Matched light identities · all 30 printed variants and 13 law marks</text>
+<text x="20" y="50" fill="#222">Signed error (output − evaluated rms), fm; positive means too large</text>
+<line x1="20" y1="82" x2="940" y2="82" stroke="#ccc"/>
+<text x="20" y="94" fill="#222">1H</text>
+<text x="72" y="94" fill="#555">fixed law</text>
+<circle cx="754.8912665323078" cy="90" r="3" fill="#555"><title>fixed law</title></circle>
+<text x="72" y="112" fill="#156585">Bessel</text>
+<circle cx="711.0967842479598" cy="108" r="3" fill="#156585"><title>Bessel</title></circle>
+<text x="72" y="130" fill="#156585">metric induced bare</text>
+<circle cx="710.7759925614278" cy="126" r="3" fill="#156585"><title>metric induced bare</title></circle>
+<text x="72" y="148" fill="#156585">metric induced dressed</text>
+<circle cx="746.6645624922194" cy="144" r="3" fill="#156585"><title>metric induced dressed</title></circle>
+<text x="72" y="166" fill="#156585">uniform dressed</text>
+<circle cx="710.7759925614278" cy="162" r="3" fill="#156585"><title>uniform dressed</title></circle>
+<text x="72" y="184" fill="#156585">uniform bare</text>
+<circle cx="670.4364379800014" cy="180" r="3" fill="#156585"><title>uniform bare</title></circle>
+<text x="72" y="202" fill="#a14309">inverse boundary (fit target)</text>
+<circle cx="719.3170712153479" cy="198" r="3" fill="#a14309"><title>inverse boundary (fit target)</title></circle>
+<line x1="20" y1="218" x2="940" y2="218" stroke="#ccc"/>
+<text x="20" y="230" fill="#222">2H</text>
+<text x="72" y="230" fill="#555">fixed law</text>
+<circle cx="345.0" cy="226" r="3" fill="#555"><title>fixed law</title></circle>
+<text x="72" y="248" fill="#156585">bank check</text>
+<circle cx="760.7793966996369" cy="244" r="3" fill="#156585"><title>bank check</title></circle>
+<text x="72" y="266" fill="#a14309">radius fit (fit target)</text>
+<circle cx="728.7002280464153" cy="262" r="3" fill="#a14309"><title>radius fit (fit target)</title></circle>
+<text x="72" y="284" fill="#156585">folded charge</text>
+<circle cx="760.7793966996369" cy="280" r="3" fill="#156585"><title>folded charge</title></circle>
+<line x1="20" y1="300" x2="940" y2="300" stroke="#ccc"/>
+<text x="20" y="312" fill="#222">3H</text>
+<text x="72" y="312" fill="#555">fixed law</text>
+<circle cx="566.5376470422365" cy="308" r="3" fill="#555"><title>fixed law</title></circle>
+<text x="72" y="330" fill="#156585">pure 2N CG</text>
+<circle cx="866.6406532552684" cy="326" r="3" fill="#156585"><title>pure 2N CG</title></circle>
+<text x="72" y="348" fill="#156585">depletion-pocket CG</text>
+<circle cx="759.1754382669758" cy="344" r="3" fill="#156585"><title>depletion-pocket CG</title></circle>
+<line x1="20" y1="364" x2="940" y2="364" stroke="#ccc"/>
+<text x="20" y="376" fill="#222">3He</text>
+<text x="72" y="376" fill="#555">fixed law</text>
+<circle cx="483.5327981520254" cy="372" r="3" fill="#555"><title>fixed law</title></circle>
+<text x="72" y="394" fill="#156585">pure 2N CG</text>
+<circle cx="886.6901336635319" cy="390" r="3" fill="#156585"><title>pure 2N CG</title></circle>
+<text x="72" y="412" fill="#156585">depletion-pocket CG</text>
+<circle cx="750.3536668873398" cy="408" r="3" fill="#156585"><title>depletion-pocket CG</title></circle>
+<line x1="20" y1="428" x2="940" y2="428" stroke="#ccc"/>
+<text x="20" y="440" fill="#222">4He</text>
+<text x="72" y="440" fill="#555">fixed law</text>
+<circle cx="654.1621468674508" cy="436" r="3" fill="#555"><title>fixed law</title></circle>
+<text x="72" y="458" fill="#156585">pure 2N CG</text>
+<circle cx="915.0" cy="454" r="3" fill="#156585"><title>pure 2N CG</title></circle>
+<text x="72" y="476" fill="#156585">depletion-pocket CG</text>
+<circle cx="722.5249880806701" cy="472" r="3" fill="#156585"><title>depletion-pocket CG</title></circle>
+<text x="72" y="494" fill="#156585">0+_gs</text>
+<circle cx="740.1685308399419" cy="490" r="3" fill="#156585"><title>0+_gs</title></circle>
+<line x1="20" y1="510" x2="940" y2="510" stroke="#ccc"/>
+<text x="20" y="522" fill="#222">6Li</text>
+<text x="72" y="522" fill="#555">fixed law</text>
+<circle cx="373.48064463254264" cy="518" r="3" fill="#555"><title>fixed law</title></circle>
+<text x="72" y="540" fill="#156585">1+_gs</text>
+<circle cx="750.3937658481564" cy="536" r="3" fill="#156585"><title>1+_gs</title></circle>
+<text x="72" y="558" fill="#156585">T-bridge</text>
+<circle cx="766.4333501747672" cy="554" r="3" fill="#156585"><title>T-bridge</title></circle>
+<line x1="20" y1="574" x2="940" y2="574" stroke="#ccc"/>
+<text x="20" y="586" fill="#222">7Li</text>
+<text x="72" y="586" fill="#555">fixed law</text>
+<circle cx="467.3352604685173" cy="582" r="3" fill="#555"><title>fixed law</title></circle>
+<text x="72" y="604" fill="#156585">3/2-gs</text>
+<circle cx="743.9779321175122" cy="600" r="3" fill="#156585"><title>3/2-gs</title></circle>
+<text x="72" y="622" fill="#156585">breathing cluster</text>
+<circle cx="776.458090378899" cy="618" r="3" fill="#156585"><title>breathing cluster</title></circle>
+<line x1="20" y1="638" x2="940" y2="638" stroke="#ccc"/>
+<text x="20" y="650" fill="#222">7Be</text>
+<text x="72" y="650" fill="#555">fixed law</text>
+<circle cx="386.3353596191326" cy="646" r="3" fill="#555"><title>fixed law</title></circle>
+<text x="72" y="668" fill="#156585">3/2-gs</text>
+<circle cx="716.3096491541085" cy="664" r="3" fill="#156585"><title>3/2-gs</title></circle>
+<text x="72" y="686" fill="#156585">breathing cluster</text>
+<circle cx="765.2303813502715" cy="682" r="3" fill="#156585"><title>breathing cluster</title></circle>
+<line x1="20" y1="702" x2="940" y2="702" stroke="#ccc"/>
+<text x="20" y="714" fill="#222">9Be</text>
+<text x="72" y="714" fill="#555">fixed law</text>
+<circle cx="499.563217959312" cy="710" r="3" fill="#555"><title>fixed law</title></circle>
+<text x="72" y="732" fill="#156585">3/2-gs</text>
+<circle cx="739.9680360358593" cy="728" r="3" fill="#156585"><title>3/2-gs</title></circle>
+<text x="72" y="750" fill="#156585">covariant</text>
+<circle cx="744.7799113338426" cy="746" r="3" fill="#156585"><title>covariant</title></circle>
+<line x1="20" y1="766" x2="940" y2="766" stroke="#ccc"/>
+<text x="20" y="778" fill="#222">10B</text>
+<text x="72" y="778" fill="#555">fixed law</text>
+<circle cx="563.8860896030681" cy="774" r="3" fill="#555"><title>fixed law</title></circle>
+<text x="72" y="796" fill="#156585">3+_gs</text>
+<circle cx="777.7813560858444" cy="792" r="3" fill="#156585"><title>3+_gs</title></circle>
+<text x="72" y="814" fill="#156585">full K; 4B</text>
+<circle cx="762.9447405837294" cy="810" r="3" fill="#156585"><title>full K; 4B</title></circle>
+<line x1="20" y1="830" x2="940" y2="830" stroke="#ccc"/>
+<text x="20" y="842" fill="#222">12C</text>
+<text x="72" y="842" fill="#555">fixed law</text>
+<circle cx="597.1597633288997" cy="838" r="3" fill="#555"><title>fixed law</title></circle>
+<text x="72" y="860" fill="#156585">0+_gs</text>
+<circle cx="779.9867989307534" cy="856" r="3" fill="#156585"><title>0+_gs</title></circle>
+<line x1="20" y1="876" x2="940" y2="876" stroke="#ccc"/>
+<text x="20" y="888" fill="#222">14C</text>
+<text x="72" y="888" fill="#555">fixed law</text>
+<circle cx="629.200994129807" cy="884" r="3" fill="#555"><title>fixed law</title></circle>
+<text x="72" y="906" fill="#156585">0+_gs</text>
+<circle cx="732.5497282848019" cy="902" r="3" fill="#156585"><title>0+_gs</title></circle>
+<line x1="20" y1="922" x2="940" y2="922" stroke="#ccc"/>
+<text x="20" y="934" fill="#222">14N</text>
+<text x="72" y="934" fill="#555">fixed law</text>
+<circle cx="606.8658729550014" cy="930" r="3" fill="#555"><title>fixed law</title></circle>
+<text x="72" y="952" fill="#156585">1+_cis</text>
+<circle cx="719.8383577059628" cy="948" r="3" fill="#156585"><title>1+_cis</title></circle>
+<text x="72" y="970" fill="#156585">one matrix</text>
+<circle cx="681.3433553220968" cy="966" r="3" fill="#156585"><title>one matrix</title></circle>
+<text x="333.0" y="73" fill="#222">-0.971</text>
+<text x="722.3541815215456" y="73" fill="#222">0.000</text>
+<text x="903.0" y="73" fill="#222">0.451</text>
+</svg>

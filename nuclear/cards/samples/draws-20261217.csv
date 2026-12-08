@@ -1,0 +1,17 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261217 --n 10 --strata existence:0.6,expensive:0.4 --boost-holes 4 --focus ion,cluster_state,exotic_atom,exotic_hyper:3
+# boost-holes: counts come from draws-<seed>.csv logs with seed < 20261217 only, so this file replays exactly; see coverage.py
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-117-173,existence,nuclide_beyond,290Ts,3,0.000186,,proton-rich -1 past NUBASE2020
+2,nuc-9-8,existence,nuclide_known,17F,1.20096,8.34e-05,,evaluated_finite 64.370 s; mass evaluated_non_extrapolated
+3,anti-hydrogen-molecular-ion,existence,antimatter,antihydrogen molecular ion Hbar2-,1.5,0.0022,,proposed
+4,ion-43-54-q1,existence,ion,97Tc +1,0.38137,0.000156,,charge state +1 of 43 electrons
+5,exotic-protonium,existence,exotic_atom,protonium (p pbar),3,0.00925,exotic_hyper,observed (formed in traps/LEAR)
+6,exotic-lambda-nuc-2-2,existence,hypernucleus,Lambda 5He,5,0.0108,exotic_hyper,observed
+7,nuc-27-30,existence,nuclide_known,57Co,0.952797,7.52e-05,abinitio_heavy,evaluated_finite 271.811 d; mass evaluated_non_extrapolated
+8,anti-hydrogen,existence,antimatter,antihydrogen (pbar e+),5,0.00735,,"observed, trapped"
+9,nuc-74-110,existence,nuclide_known,184W,2.33333,0.000184,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
+10,exotic-muonic-nuc-82-126,existence,exotic_atom,muonic lead-208,5,0.0154,exotic_hyper,observed

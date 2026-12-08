@@ -1,0 +1,363 @@
+{
+  "split": "dev",
+  "utc": "2026-12-07T22:32:06.300958+00:00",
+  "lockbox_digest": "60332998bfeaf87b4706a33265288cb3449c3564fcd5967cca38ea5680dbef05",
+  "prediction_sha256": {
+    "lap2-dev-cake.json": "a1e702daa5ce7f2c97d17e1ffdba95d7dd9f45f09c271f94bb51ef567dd5a7e3",
+    "lap2-dev-tosh.json": "ea655e0402c12c35105e4d3b9b127e47ca58ab247bd4205a25b7fcf539bb3bcd"
+  },
+  "phasr_wheel_sha256": "d94ac8ef70d7bcdb48bde10669f38d89f5a87647edc2a326b2a49ec0d0b65f8b",
+  "panels": {
+    "B": {
+      "rows": {
+        "nuc-14-16": {
+          "reference": {
+            "value": 255.619647,
+            "source": "ame2020-mass",
+            "unc": 2.4e-05
+          },
+          "endpoints": [
+            "nuc-14-16"
+          ],
+          "values": {
+            "primary": 258.44472274832776,
+            "secant": 234.8849456408565,
+            "bounded": 305.7046577071,
+            "WS4+RBF": 256.08399,
+            "DZ28+RBF": 255.74301,
+            "UNEDF0": 257.96301,
+            "BSkG3": 254.95668
+          },
+          "residuals": {
+            "primary": 2.8250757483277766,
+            "secant": -20.734701359143486,
+            "bounded": 50.085010707100025,
+            "WS4+RBF": 0.4643429999999853,
+            "DZ28+RBF": 0.12336300000001188,
+            "UNEDF0": 2.3433630000000107,
+            "BSkG3": -0.6629669999999805
+          },
+          "converged": {
+            "primary": true,
+            "secant": true,
+            "bounded": true
+          }
+        },
+        "nuc-14-20": {
+          "reference": {
+            "value": 283.4636406,
+            "source": "ame2020-mass",
+            "unc": 0.0008024
+          },
+          "endpoints": [
+            "nuc-14-20"
+          ],
+          "values": {
+            "primary": 318.1051872674081,
+            "secant": 287.5578605783483,
+            "bounded": 377.67603475013027,
+            "WS4+RBF": 283.501146,
+            "DZ28+RBF": 283.43199000000004,
+            "UNEDF0": 286.41518400000007,
+            "BSkG3": 282.661958
+          },
+          "residuals": {
+            "primary": 34.64154666740808,
+            "secant": 4.094219978348292,
+            "bounded": 94.21239415013025,
+            "WS4+RBF": 0.037505399999986366,
+            "DZ28+RBF": -0.03165059999997766,
+            "UNEDF0": 2.9515434000000482,
+            "BSkG3": -0.8016825999999924
+          },
+          "converged": {
+            "primary": true,
+            "secant": true,
+            "bounded": true
+          }
+        },
+        "nuc-16-14": {
+          "reference": {
+            "value": 243.681243,
+            "source": "ame2020-mass",
+            "unc": 0.000207
+          },
+          "endpoints": [
+            "nuc-16-14"
+          ],
+          "values": {
+            "primary": 241.93929891842433,
+            "secant": 220.0911007070811,
+            "bounded": 286.7102834352505,
+            "WS4+RBF": 244.2954,
+            "DZ28+RBF": 243.83799,
+            "UNEDF0": 246.75956999999997,
+            "BSkG3": 243.25199999999998
+          },
+          "residuals": {
+            "primary": -1.7419440815756673,
+            "secant": -23.590142292918898,
+            "bounded": 43.02904043525052,
+            "WS4+RBF": 0.6141570000000058,
+            "DZ28+RBF": 0.15674699999999575,
+            "UNEDF0": 3.078326999999973,
+            "BSkG3": -0.4292430000000138
+          },
+          "converged": {
+            "primary": true,
+            "secant": true,
+            "bounded": true
+          }
+        },
+        "nuc-16-16": {
+          "reference": {
+            "value": 271.7801632,
+            "source": "ame2020-mass",
+            "unc": 6.4000000000000006e-06
+          },
+          "endpoints": [
+            "nuc-16-16"
+          ],
+          "values": {
+            "primary": 282.3230865838285,
+            "secant": 255.26876634825288,
+            "bounded": 335.90844875961255,
+            "WS4+RBF": 272.39632,
+            "DZ28+RBF": 272.03299200000004,
+            "UNEDF0": 273.64252799999997,
+            "BSkG3": 271.614624
+          },
+          "residuals": {
+            "primary": 10.542923383828509,
+            "secant": -16.511396851747122,
+            "bounded": 64.12828555961255,
+            "WS4+RBF": 0.6161567999999988,
+            "DZ28+RBF": 0.2528288000000316,
+            "UNEDF0": 1.8623647999999662,
+            "BSkG3": -0.165539200000012
+          },
+          "converged": {
+            "primary": true,
+            "secant": true,
+            "bounded": true
+          }
+        },
+        "nuc-16-20": {
+          "reference": {
+            "value": 308.71403999999995,
+            "source": "ame2020-mass",
+            "unc": 0.00018719999999999997
+          },
+          "endpoints": [
+            "nuc-16-20"
+          ],
+          "values": {
+            "primary": 353.88153940568407,
+            "secant": 317.6136005985183,
+            "bounded": 422.87956930851317,
+            "WS4+RBF": 308.917404,
+            "DZ28+RBF": 308.631996,
+            "UNEDF0": 310.93102799999997,
+            "BSkG3": 307.569888
+          },
+          "residuals": {
+            "primary": 45.16749940568411,
+            "secant": 8.899560598518349,
+            "bounded": 114.16552930851321,
+            "WS4+RBF": 0.20336400000002186,
+            "DZ28+RBF": -0.08204399999993939,
+            "UNEDF0": 2.216988000000015,
+            "BSkG3": -1.1441519999999628
+          },
+          "converged": {
+            "primary": true,
+            "secant": true,
+            "bounded": true
+          }
+        },
+        "nuc-38-56": {
+          "reference": {
+            "value": 807.8204336,
+            "source": "ame2020-mass",
+            "unc": 0.0016638
+          },
+          "endpoints": [
+            "nuc-38-56"
+          ],
+          "values": {
+            "primary": 1134.6838967216645,
+            "secant": 926.9339318459355,
+            "bounded": 1462.281653948469,
+            "WS4+RBF": 808.0514479999999,
+            "DZ28+RBF": 807.96196,
+            "UNEDF0": 807.0237460000001,
+            "BSkG3": 806.944692
+          },
+          "residuals": {
+            "primary": 326.8634631216645,
+            "secant": 119.11349824593549,
+            "bounded": 654.461220348469,
+            "WS4+RBF": 0.23101439999993545,
+            "DZ28+RBF": 0.14152639999997518,
+            "UNEDF0": -0.7966875999999274,
+            "BSkG3": -0.8757415999999694
+          },
+          "converged": {
+            "primary": true,
+            "secant": true,
+            "bounded": true
+          }
+        }
+      },
+      "rms": {
+        "primary": 135.5249250984266,
+        "secant": 50.89701883920641,
+        "bounded": 276.49643634259365,
+        "WS4+RBF": 0.4220157321350177,
+        "DZ28+RBF": 0.14802767432744865,
+        "UNEDF0": 2.3344237434250004,
+        "BSkG3": 0.7494309133259938
+      },
+      "best_control": "DZ28+RBF",
+      "complete_numerics": true
+    },
+    "rE": {
+      "rows": {
+        "nuc-14-16": {
+          "reference": {
+            "value": 3.1336,
+            "source": "radii-angeli-marinova-2013",
+            "unc": 0.004
+          },
+          "endpoints": [
+            "nuc-14-16"
+          ],
+          "values": {
+            "primary": 2.9150114792308837,
+            "secant": 3.090157532033052,
+            "bounded": 2.725258847064532,
+            "UNEDF0": 3.160585,
+            "BSkG3": 3.184,
+            "WS*-rch": 3.131
+          },
+          "residuals": {
+            "primary": -0.21858852076911628,
+            "secant": -0.04344246796694806,
+            "bounded": -0.4083411529354679,
+            "UNEDF0": 0.02698500000000026,
+            "BSkG3": 0.05040000000000022,
+            "WS*-rch": -0.0026000000000001577
+          },
+          "converged": {
+            "primary": true,
+            "secant": true,
+            "bounded": true
+          }
+        },
+        "nuc-16-16": {
+          "reference": {
+            "value": 3.2611,
+            "source": "radii-angeli-marinova-2013",
+            "unc": 0.0018
+          },
+          "endpoints": [
+            "nuc-16-16"
+          ],
+          "values": {
+            "primary": 3.0206252342769986,
+            "secant": 3.212633811030592,
+            "bounded": 2.818797205440411,
+            "UNEDF0": 3.267952,
+            "BSkG3": 3.286,
+            "WS*-rch": 3.248
+          },
+          "residuals": {
+            "primary": -0.2404747657230013,
+            "secant": -0.04846618896940802,
+            "bounded": -0.442302794559589,
+            "UNEDF0": 0.006852000000000302,
+            "BSkG3": 0.024900000000000144,
+            "WS*-rch": -0.013099999999999667
+          },
+          "converged": {
+            "primary": true,
+            "secant": true,
+            "bounded": true
+          }
+        },
+        "nuc-16-20": {
+          "reference": {
+            "value": 3.2985,
+            "source": "radii-angeli-marinova-2013",
+            "unc": 0.0024
+          },
+          "endpoints": [
+            "nuc-16-20"
+          ],
+          "values": {
+            "primary": 3.012617866398013,
+            "secant": 3.22770272830801,
+            "bounded": 2.8068553560739398,
+            "UNEDF0": 3.315146,
+            "BSkG3": 3.312,
+            "WS*-rch": 3.291
+          },
+          "residuals": {
+            "primary": -0.2858821336019872,
+            "secant": -0.07079727169199002,
+            "bounded": -0.49164464392606044,
+            "UNEDF0": 0.016645999999999717,
+            "BSkG3": 0.013499999999999623,
+            "WS*-rch": -0.007500000000000284
+          },
+          "converged": {
+            "primary": true,
+            "secant": true,
+            "bounded": true
+          }
+        },
+        "nuc-38-56": {
+          "reference": {
+            "value": 4.3191,
+            "source": "radii-angeli-marinova-2013",
+            "unc": 0.0091
+          },
+          "endpoints": [
+            "nuc-38-56"
+          ],
+          "values": {
+            "primary": 3.6591832268129476,
+            "secant": 4.167825047643988,
+            "bounded": 3.381330112256312,
+            "UNEDF0": 4.270921,
+            "BSkG3": 4.314,
+            "WS*-rch": 4.308
+          },
+          "residuals": {
+            "primary": -0.6599167731870521,
+            "secant": -0.15127495235601174,
+            "bounded": -0.9377698877436877,
+            "UNEDF0": -0.048178999999999306,
+            "BSkG3": -0.00509999999999966,
+            "WS*-rch": -0.011099999999999888
+          },
+          "converged": {
+            "primary": true,
+            "secant": true,
+            "bounded": true
+          }
+        }
+      },
+      "rms": {
+        "primary": 0.39459719848473274,
+        "secant": 0.08962781987979618,
+        "bounded": 0.6089952950384512,
+        "UNEDF0": 0.029040684762931906,
+        "BSkG3": 0.02901908854530073,
+        "WS*-rch": 0.009458197502695663
+      },
+      "best_control": "WS*-rch",
+      "complete_numerics": true
+    }
+  }
+}

@@ -1,0 +1,136 @@
++ export TMPDIR=/tmp/tmpbtfucxlh/1/fortran.6xQCzt4z HOME=/tmp/tmpbtfucxlh/1/fortran.6xQCzt4z LC_ALL=C SOURCE_DATE_EPOCH=1 ZERO_AR_DATE=1
++ TMPDIR=/tmp/tmpbtfucxlh/1/fortran.6xQCzt4z
++ HOME=/tmp/tmpbtfucxlh/1/fortran.6xQCzt4z
++ LC_ALL=C
++ SOURCE_DATE_EPOCH=1
++ ZERO_AR_DATE=1
++ case $(uname -sm) in
+++ uname -sm
++ hashcmd=(sha256sum)
++ . /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/tosh.sh
+++ version=16.2.1+r23+gd564253eb6c8-1
+++ pkg=gcc-fortran-16.2.1+r23+gd564253eb6c8-1-x86_64.pkg.tar.zst
+++ hash=008443629461abc92ff3ea6d363a5d951e2b314998a4165b4d6f0f7dc5a97007
+++ signer=05C7775A9E8B977407FE08E69D4C5AA15426DA0A
+++ ring=/usr/share/pacman/keyrings/archlinux.gpg
+++ for p in gcc gcc-libs
++++ pacman -Q gcc
+++ [[ gcc 16.2.1+r23+gd564253eb6c8-1 == gcc 16\.2\.1+r23+gd564253eb6c8\-1 ]]
+++ for p in gcc gcc-libs
++++ pacman -Q gcc-libs
+++ [[ gcc-libs 16.2.1+r23+gd564253eb6c8-1 == gcc\-libs 16\.2\.1+r23+gd564253eb6c8\-1 ]]
++++ pacman -Sp --print-format '%v %h' gcc-fortran
+++ [[ 16.2.1+r23+gd564253eb6c8-1 008443629461abc92ff3ea6d363a5d951e2b314998a4165b4d6f0f7dc5a97007 == 16\.2\.1+r23+gd564253eb6c8\-1 008443629461abc92ff3ea6d363a5d951e2b314998a4165b4d6f0f7dc5a97007 ]]
+++ echo '6e5e9373e4684d646f2274e2df54d7fea5f79bc0df981ad8cd7851d1d2454ba3  /usr/share/pacman/keyrings/archlinux.gpg'
+++ sha256sum -c -
+/usr/share/pacman/keyrings/archlinux.gpg: OK
+++ grep -iq 05C7775A9E8B977407FE08E69D4C5AA15426DA0A /usr/share/pacman/keyrings/archlinux-revoked
+++ curl -q --proto =https -fsSL https://stable-mirror.omarchy.org/core/os/x86_64/gcc-fortran-16.2.1+r23+gd564253eb6c8-1-x86_64.pkg.tar.zst -o gcc-fortran-16.2.1+r23+gd564253eb6c8-1-x86_64.pkg.tar.zst
+++ echo '008443629461abc92ff3ea6d363a5d951e2b314998a4165b4d6f0f7dc5a97007  gcc-fortran-16.2.1+r23+gd564253eb6c8-1-x86_64.pkg.tar.zst'
+++ sha256sum -c -
+gcc-fortran-16.2.1+r23+gd564253eb6c8-1-x86_64.pkg.tar.zst: OK
+++ pacman -Sp --print-format %g gcc-fortran
+++ base64 -d
+++ mkdir -m 700 gnupg
+++ gpg --no-options --batch --homedir /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/gnupg --dearmor -o archive-keyring.gpg /usr/share/pacman/keyrings/archlinux.gpg
+++ gpgv --homedir /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/gnupg --keyring /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/archive-keyring.gpg --status-fd 1 package.sig gcc-fortran-16.2.1+r23+gd564253eb6c8-1-x86_64.pkg.tar.zst
+gpgv: Signature made Mon Aug 10 17:27:57 2026 EDT
+gpgv:                using EDDSA key 05C7775A9E8B977407FE08E69D4C5AA15426DA0A
+gpgv: Good signature from "Frederik Schwan <frederik@tty42.de>"
+gpgv:                 aka "Frederik Schwan <frederik.schwan@linux.com>"
+gpgv:                 aka "Frederik Schwan <frederik.schwan@mailbox.org>"
+gpgv:                 aka "Frederik Schwan <frederik@schw4n.de>"
+gpgv:                 aka "Frederik Schwan <frederik@schwan.it>"
+gpgv:                 aka "Frederik Schwan <freswa@archlinux.org>"
+++ awk -v f=05C7775A9E8B977407FE08E69D4C5AA15426DA0A $'$2=="VALIDSIG" && $3==f && $NF==f {ok=1}\n    $2~/^(EXPKEYSIG|EXPSIG|REVKEYSIG)$/ {bad=1} END {exit !(ok && !bad)}' signature.status
+++ mkdir root
+++ bsdtar -xf gcc-fortran-16.2.1+r23+gd564253eb6c8-1-x86_64.pkg.tar.zst -C root
+++ fc=/tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/bin/gfortran
++++ find /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr -type f -name f951
+++ front=/tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/f951
+++ [[ -x /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/f951 ]]
+++ prefix=(-B"$(dirname "$front")/" -B"$(dirname "$(gcc -print-libgcc-file-name)")/")
++++ dirname /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/f951
+++++ gcc -print-libgcc-file-name
++++ dirname /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a
+++++ gcc -print-libgcc-file-name
++++ dirname /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a
+++ finclude=/tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/finclude
+++ [[ -d /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/finclude ]]
+++ prefix+=(-fintrinsic-modules-path "$finclude")
++++ /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/bin/gfortran -B/tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/ -B/usr/lib/gcc/x86_64-pc-linux-gnu/16/ -fintrinsic-modules-path /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/finclude -print-prog-name=f951
+++ [[ /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/f951 -ef /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/f951 ]]
++++ /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/bin/gfortran -B/tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/ -B/usr/lib/gcc/x86_64-pc-linux-gnu/16/ -fintrinsic-modules-path /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/finclude -print-libgcc-file-name
++++ gcc -print-libgcc-file-name
+++ [[ /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a -ef /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a ]]
+++ cc=/usr/bin/gcc
+++ includes=()
+++ libs=(/usr/lib/libmpfr.so /usr/lib/libgmp.so)
+++ link=(-shared -Wl,-z,defs)
++ curl -q --proto =https -fsSL https://www.phy.anl.gov/theory/research/av18/av18pot.f -o av18pot.f
++ echo '5afca12695a8899b58f88144b209ce0cacc624b58dc674d7579ecce9f2cc9675  av18pot.f'
++ sha256sum -c -
+av18pot.f: OK
+++ wc -c
++ [[ 19939 -eq 19939 ]]
++ /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/bin/gfortran --version
+GNU Fortran (GCC) 16.2.1 20260810
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
++ /usr/bin/gcc --version
+gcc (GCC) 16.2.1 20260810
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
++ sha256sum /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/bin/gfortran /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/f951 /usr/bin/gcc /usr/lib/libmpfr.so /usr/lib/libgmp.so /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/build.sh /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/cake.sh /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/tosh.sh /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/sanity.c /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/shim.c /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/abi.f90 /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/audit.py
+3dc12fc3837e13accfa1ba1ce84527ed49ebb6af65772179737dc4405391cb5d  /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/bin/gfortran
+7822fd88c919401946e4e2cca1784de2b991e59378d0b40b212b322a673233bb  /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/f951
+8aac907d6fbf40394b424b5fa4a2ad1aa291dac7d3a0315c5b415c1f5ace1287  /usr/bin/gcc
+90043d803c6c205aa842f3e79a54f7c6151ef98ea4964729915d2f9fc584ea25  /usr/lib/libmpfr.so
+0e263305fd34434c80b9af2ea34fc6131887418d8301e913b3220953dc9a6e49  /usr/lib/libgmp.so
+118ae14b8baf61e161fb6c6ef8606ef566e0c82bbbd2947f215021448eec492f  /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/build.sh
+c14ee50f9c5f8db05dbdf67935a63a4d5e5115418b21c8ea14105eafd4f5133d  /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/cake.sh
+77ba1f96e2719c33680e5ae489b99e75e8f9b6dfb96f3eb16b7d4a6a956c1a9b  /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/tosh.sh
+575f34ead3b7b50461313473c5bad86bfbd8c6988dd77089e68f53a09cbc7584  /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/sanity.c
+cafd31acdc6d88fb9b0c21f31b64c8ee274e3ab6b952610074b21b9317cc9630  /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/shim.c
+e8448344f00f5c38703bbe5817fbee16c3e183dfa5af8b7a45d9616f78ffd67d  /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/abi.f90
+0dc3f866099f6d97fdbb1cb4706e1af07fc3bbf970a00dfebba3afceebf777e8  /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/audit.py
++ flags=(-std=legacy -fdefault-real-8 -fdefault-double-8 -fno-fast-math -ffp-contract=off -shared -fPIC)
++ /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/bin/gfortran -B/tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/ -B/usr/lib/gcc/x86_64-pc-linux-gnu/16/ -fintrinsic-modules-path /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/finclude -std=legacy -fdefault-real-8 -fdefault-double-8 -fno-fast-math -ffp-contract=off -shared -fPIC -v -c av18pot.f -o av.o
++ /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/bin/gfortran -B/tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/ -B/usr/lib/gcc/x86_64-pc-linux-gnu/16/ -fintrinsic-modules-path /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/finclude -std=legacy -fdefault-real-8 -fdefault-double-8 -fno-fast-math -ffp-contract=off -shared -fPIC -v -c /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/abi.f90 -o abi.o
++ python3 /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/audit.py object
++ wrappers=()
++ IFS=
++ read -r flag
++ wrappers+=("$flag")
++ IFS=
++ read -r flag
++ wrappers+=("$flag")
++ IFS=
++ read -r flag
++ wrappers+=("$flag")
++ IFS=
++ read -r flag
++ /usr/bin/gcc -std=c11 -fPIC -fno-builtin -fno-fast-math -ffp-contract=off -DWRAP___powidf2 -DWRAP_exp -DWRAP_log -c /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/shim.c -o shim.o
++ /usr/bin/gcc -v -shared -Wl,-z,defs av.o abi.o shim.o /usr/lib/libmpfr.so /usr/lib/libgmp.so -o av18.so
+++ uname
++ [[ Linux == Darwin ]]
++++ /usr/bin/gcc -print-prog-name=ld
+++ command -v ld
++ linker=/usr/bin/ld
+++ /usr/bin/gcc -print-prog-name=cc1
++ ccbin=/usr/lib/gcc/x86_64-pc-linux-gnu/16/cc1
++ sha256sum /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/bin/gfortran /tmp/tmpbtfucxlh/1/fortran.6xQCzt4z/root/usr/lib/gcc/x86_64-pc-linux-gnu/16/f951 /usr/bin/gcc /usr/lib/gcc/x86_64-pc-linux-gnu/16/cc1 /usr/bin/ld /usr/lib/libmpfr.so /usr/lib/libgmp.so
++ python3 /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/audit.py linked /usr/lib/libmpfr.so /usr/lib/libgmp.so
++ sha256sum av.o abi.o shim.o av18.so
+bf8dbed13d2f0536f53edd5c03b2a15a9d4505374d9a15a7f5eaa766348733b8  av.o
+962fd9900c90ca0712738da75f79d1f49ea7e1d5b71fe3e3844ed67c4b959c43  abi.o
+373659b1f9ae25584ea5093c5f65300192bb7b81dfa4870521bcff630f24c601  shim.o
+c247d12eaaad02eb93c138d25405e154d5585174f4e2410fb603e97429669a70  av18.so
++ /usr/bin/gcc -std=c11 -fno-builtin /home/tom/ilk-lanes/av-pow-90d4-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/sanity.c shim.o /usr/lib/libmpfr.so /usr/lib/libgmp.so -o sanity
++ ./sanity
++ python3 -c 'import ctypes, sys; sys.exit(ctypes.CDLL("./av18.so").dbd_abi_ok() != 1)'
++ touch COMPLETE

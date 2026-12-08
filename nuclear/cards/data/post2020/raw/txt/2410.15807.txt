@@ -1,0 +1,1071 @@
+                                                 Binding energies, charge radii, spins and moments: odd-odd Ag isotopes and
+                                                                          discovery of a new isomer
+                                              B. van den Borne,1, ∗ M. Stryjczyk,2 R. P. de Groote,1, 2 A. Kankainen,2 D.A. Nesterenko,2 L. Al Ayoubi,2, 3
+                                           P. Ascher,4 O. Beliuskina,2 M.L. Bissell,5 J. Bonnard,6, 7 P. Campbell,5 L. Canete,2, † B. Cheal,8 C. Delafosse,2, ‡
+                                          A. de Roubin,2, 4, § C. S. Devlin,8 T. Eronen,2 R.F. Garcia Ruiz,9 S. Geldhof,2, ¶ M. Gerbaux,4 W. Gins,2 S. Grévy,4
+                                               M. Hukkanen,2, 4 A. Husson,4 P. Imgram,10, ∗∗ Á. Koszorús,8, ∗∗ R. Mathieson,8 I.D. Moore,2 G. Neyens,1
+                                          I. Pohjalainen,2 M. Reponen,2 S. Rinta-Antila,2 M. Vilen,2 V. Virtanen,2 A.P. Weaver,11, †† and A. Zadvornaya2, ‡‡
+                                                       1
+                                                       KU Leuven, Instituut voor Kern- en Stralingsfysica, Celestijnenlaan 200D, B-3001 Leuven, Belgium
+                                                                       2
+                                                                         University of Jyvaskyla, Department of Physics, Accelerator laboratory,
+                                                                             P.O. Box 35(YFL) FI-40014 University of Jyvaskyla, Finland
+                                                                        3
+                                                                          Université Paris Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+                                                            4
+                                                              Université de Bordeaux, CNRS, LP2I Bordeaux, UMR 5797, F-33170 Gradignan, France
+                                                   5
+                                                     Department of Physics and Astronomy, University of Manchester, Manchester M13 9PL, United Kingdom
+
+
+
+
+arXiv:2410.15807v2 [nucl-ex] 5 Dec 2024
+                                                           6
+                                                             Department of Physics, University of York, Heslington, York YO10 5DD, United Kingdom
+                                                                           7
+                                                                             Université de Lyon, Institut de Physique des 2 Infinis de Lyon,
+                                                                        IN2P3-CNRS-UCBL, 4 rue Enrico Fermi, 69622 Villeurbanne, France
+                                                               8
+                                                                 Department of Physics, University of Liverpool, Liverpool L69 7ZE, United Kingdom
+                                                                   9
+                                                                     Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA
+                                                           10
+                                                              Institut für Kernphysik, Technische Universität Darmstadt, D-64289 Darmstadt, Germany
+                                                                                 11
+                                                                                    School of Computing, Engineering and Mathematics,
+                                                                              University of Brighton, Brighton BN2 4GJ, United Kingdom
+                                                              We report on the masses and hyperfine structure of ground and isomeric states in 114,116,118,120 Ag
+                                                           isotopes, measured with the phase-imaging ion-cyclotron-resonance technique (PI-ICR) with the
+                                                           JYFLTRAP mass spectrometer and the collinear laser spectroscopy beamline at the Ion Guide
+                                                           Isotope Separator On-Line (IGISOL) facility, Jyväskylä, Finland. We measured the masses and
+                                                           excitation energies, electromagnetic moments, and charge radii, and firmly established the nuclear
+                                                           spins of the long-lived states. A new isomer was discovered in 118 Ag and the half-lives of 118 Ag
+                                                           long-lived states were reevaluated. We unambiguously pinned down the level ordering of all long-
+                                                           lived states, placing the inversion of the I = 0− and I = 4+ states at A = 118 (N = 71). Lastly,
+                                                           we compared the electromagnetic moments of each state to empirical single-particle moments to
+                                                           identify the dominant configuration where possible.
+
+
+                                                                I.   INTRODUCTION                               Together, they give insight into the nuclear configuration
+                                                                                                                while also probing its collective behavior and therefore
+                                             Hyperfine structure data and mass measurements on                  the degree of configuration mixing. These observables al-
+                                          the ground and long-lived isomeric states provide in-                 low identification and investigation of structural changes,
+                                          formation on their single-particle and collective nuclear             e.g. (sub)shell closures or shape changes throughout an
+                                          properties [1, 2]. The former is sensitive to the electro-            isotopic chain [5].
+                                          magnetic properties of the nucleus, i.e. magnetic dipole                 The region below tin (Z = 50) is of high interest as it
+                                          and electric quadrupole moments, charge radii, and nu-                allows for probing shell evolution below the closed proton
+                                          clear spins [3]. The latter can provide excitation energies           shell at Z = 50 and between the neutron shell closures
+                                          and masses, and thus the level ordering of the isotope [4].           at N = 50, 82. While radioactive isotopes between pal-
+                                                                                                                ladium (Z = 46) and tin (Z = 50) have been studied be-
+                                                                                                                fore via mass measurements [6–21] and laser spectroscopy
+                                           ∗ bram.vandenborne@kuleuven.be                                       [22–31], data on neutron-rich odd-odd Ag isotopes is ab-
+                                           † Present address: Northeastern University London, Devon House,      sent or incomplete.
+                                            58 St Katharine’s Way, E1W 1LP, London, United Kingdom                 The masses of neutron-rich silver isotopes have previ-
+                                           ‡ Present address: Université Paris Saclay, CNRS/IN2P3, IJCLab,
+                                                                                                                ously been studied using the time-of-flight ion-cyclotron-
+                                             91405 Orsay, France
+                                           § Present address:                                                   resonance (ToF-ICR) technique at ISOLTRAP, CERN [7]
+                                                               Université de Caen Normandie, ENSICAEN,
+                                             CNRS/IN2P3, LPC Caen UMR6534, F-14000 Caen, France                 but the long-lived states could not be separated due to
+                                           ¶ Present address: GANIL, CEA/DRF-CNRS/IN2P3, B.P. 55027,            the limited resolving power of the ToF-ICR method. The
+                                             14076 Caen, France                                                 phase-imaging ion-cyclotron-resonance (PI-ICR) [32–34]
+                                          ∗∗ Present address: KU Leuven, Instituut voor Kern- en Stralings-
+                                                                                                                technique has a much higher resolving power enabling
+                                             fysica, B-3001 Leuven, Belgium
+                                          †† Present address: TRIUMF, 4004 Wesbrook Mall, Vancouver,            the measurements of the long-lived states as has already
+                                             British Columbia V6T 2T3, Canada                                   been demonstrated with the even-A silver isotopes in Ref.
+                                          ‡‡ Present address: University of Edinburgh, Edinburgh EH9 3FD,       [31].
+                                             United Kingdom                                                        Multiple decay spectroscopy studies have been per-
+                                                                                                                         2
+
+formed on neutron-rich odd-odd Ag isotopes identify-            JYFLTRAP double Penning trap mass spectrometer [43]
+ing energies and multipolarities of the internal isomeric       or the collinear laser spectroscopy beamline [44]. The
+transitions [35–37]. However, they were conducted us-           storage time of the ions in the RFQ varied depending on
+ing beams without isomeric or even isobaric purification.       the measurement cycle in the mass measurements and
+As a result, spin assignments, which are based on logft-        was fixed at 100 ms for the laser spectroscopy measure-
+values and branching ratios [36–39], are often tentative,       ments.
+sometimes causing conflicting conclusions between differ-          At JYFLTRAP, the ions were first cooled and cen-
+ent publications [35, 38–40].                                   tered on the trap axis by using a mass-selective buffer-
+   The combination of mass and laser spectroscopy mea-          gas cooling technique [45] in the preparation trap, and
+surements at the same facility with the same produc-            then transferred to the measurement trap through a 1.5-
+tion method can remedy this situation by providing a            mm diaphragm. After a few ms, the ions of interest were
+complementary insight into the studied isotope, as these        transferred back to the preparation trap for an additional
+techniques are sensitive to different observables. Fur-         step of cooling. Two steps were needed for effective cool-
+thermore, states and excitation energies can be assigned        ing and centering of the ions of interest due to the large
+to their spin-parities unambiguously by comparing the           amount of contaminant ions. For 114 Ag+ ions, a Ramsey-
+yields between the two experiments as demonstrated ear-         cleaning method [46] with an excitation pattern 5-30-5 ms
+lier in Ref. [31].                                              was additionally applied to remove neighboring isobars.
+   Recent mass spectrometry and collinear laser spec-           Finally, the ions of interest with charge-to-mass ratio q/m
+troscopy results [31] have been reported on neutron-rich        were sent to the measurement trap, where their cyclotron
+odd-even 113−121 Ag, unambiguously pinning down the             frequency νc = qB/(2πm) in the magnetic field B was
+spins and excitation energies and showing the continu-          determined using the PI-ICR technique [32–34].
+ation of the I = 7/2+ and I = 1/2− spins for these iso-            The phase accumulation time (tacc ) in the PI-ICR
+topes. Notably, the g-factors of the I = 7/2+ states show       method was chosen in such a way as to separate the
+little variation for varying neutron numbers, indicating a      isomeric states in the silver isotopes and to ensure that
+relatively pure three-hole (πg−39/2 )7/2 configuration, while
+                                                                the projection of the cyclotron motion onto the detector
+for the I = 1/2− states they show a clear decreasing            does not overlap with any possible isobaric or molecu-
+trend indicating a varying degree of configuration mix-         lar contamination. The tacc was 400 ms for 114,118,120 Ag
+ing between different isotopes.                                 and their respective isomeric states while for 116 Ag it
+   This work presents mass and collinear laser spec-            was 600 ms. The measurements were performed for
+troscopy measurements performed in parallel on                  singly-charged ions. The magnetic field strength was
+114,116,118,120
+                Ag. The results are combined with the cur-      determined using either 133 Cs (mass excess ∆lit. =
+rent decay data to firmly establish spin and parity as-         −88070.943(8) keV [47]) produced in the offline surface
+signments as well as the level ordering for three long-lived    ion source [48] or the isobaric species produced in fission
+states observed in 116,118,120 Ag. The electromagnetic mo-      as the reference. The atomic mass M was determined
+ments are compared to empirical single-particle moments         from the cyclotron frequency ratio r = νc,ref /νc of the
+and a dominant configuration is attributed where possi-         reference ion to the ion of interest as
+ble. We already reported on the mean-squared charge
+                                                                               M = (Mref − me )r + me ,                (1)
+radii of the lowest-spin states of 114−120 Ag in a previous
+publication [27]. Here, we re-investigated these radii re-      where Mref and me are the atomic mass of the reference
+sulting in larger uncertainties and we provide the electro-     ion and the electron mass, respectively. The binding en-
+magnetic moments, masses and excitation energies, and           ergy of the missing electron was neglected. The system-
+the nuclear mean-squared charge radii for all long-lived        atic uncertainties were included in the final uncertainty
+states in this mass range.                                      of the cyclotron frequency ratios r [49]. The count-rate
+                                                                class analysis [50] was performed for the frequency ratios
+                                                                to take into account ion-ion interactions in the measure-
+         II.   EXPERIMENTAL METHODS                             ment trap.
+                                                                   In the laser spectroscopy line, the ions were first neu-
+  Radioactive silver isotopes were produced at the              tralized using a charge exchange cell filled with potas-
+IGISOL facility by impinging a 25 MeV proton beam onto          sium. This cell was heated to about 130 degrees Celsius
+a thin uranium foil, where the protons induced the ura-         using a NiCr heating wire wrapped around the center,
+nium nuclei to fission. Reaction products were stopped          while the ends were kept at 70 degrees Celsius using a liq-
+in a helium-filled gas cell, operated at 300 mbar of gas        uid cooling loop filled with GALDEN heat transfer liquid.
+pressure. The gas flow guided these ions into a sex-            By changing an acceleration potential applied to the cell,
+tupole ion guide [41], after which they were accelerated        the atoms were Doppler-shifted into resonance with the
+to 30 kV. The ions were then mass-separated using a 55-         counter-propagating continuous-wave 328 nm laser beam
+degree dipole magnet and injected into a helium-filled ra-      to probe the 5s2 S1/2 → 5p2 P3/2 transition. The laser
+diofrequency quadrupole (RFQ) [42]. Here, the ions were         wavelength was changed in order to keep the scanning
+buffer-gas cooled, bunched, and transported to either the       voltage between 0 and 2 kV. Measurements were spread
+                                                                                                                                  3
+
+over three different experimental periods. For the first               for the contribution due to the difference in nuclear mass
+experimental run, the laser light was produced using                   between isotopes A and A′ .
+an intra-cavity frequency-doubled Spectra Physics 380                     In the case that the HF structure of multiple nuclear
+dye laser which was pumped by a 5 W Verdi 532 nm                       states was overlapped, the highest peak in the HF spec-
+laser. The other measurements used a Matisse Dye laser                 trum was associated with the highest spin nuclear state,
+pumped by a 10 W Millennia 532 nm laser. Instead of                    as this is the most produced in this experiment [52].
+intra-cavity doubling, an external WaveTrain frequency-                Moreover, as the number of peaks in the HF structure is
+doubler was used. By recording the number of photon                    larger than the number of free variables (Alower , Aupper ,
+counts observed by the photo-multipliers as a function of              Bupper and isotope shift δν) in 116,118,120 Ag, there is no
+the wavelength in the rest frame of the atoms, the hy-                 ambiguity in assigning resonances to the difference nu-
+perfine structures of the Ag isotopes could be recorded.               clear states.
+To reduce the background from scattered laser light, the                  In this work, the statistical uncertainties originate from
+recorded number of photons was time-gated such that                    the uncertainty from the fit and the scan-to-scan varia-
+only the photons measured when the atom bunch was                      tion of each fit parameter. The isotope shifts from the
+in front of the photo-multiplier were used in the hyper-               lowest spin states, reported in Ref. [27], are reported
+fine spectra. Regular reference measurements were per-                 here again, including the scan-to-scan variation. This re-
+formed on 109 Ag by injecting stable beams produced by                 sulted in consistent values, but larger uncertainties. The
+a dedicated offline spark-discharge ion source [48] into               systematic uncertainties on the nuclear observables origi-
+the cooler-buncher. Repeated measurements of the same                  nate from the reference moments and hyperfine A- or B-
+isotopes were performed across all three experiments as                constants for the dipole and quadrupole moments, and
+an additional systematic check; all three datasets were                the field- and mass-shift factor and nuclear masses for
+found to be in mutual agreement. The hyperfine (HF)                    the changes in mean-squared charge radii. While the
+spectra were fitted with the SATLAS analysis suite [51].               hyperfine anomaly in silver can go up to a few percent
+   The magnetic dipole moment µ and spectroscopic elec-                [53], we decided to neglect this contribution as it is not
+tric quadrupole moment Q were determined with Eqs. 2                   known for the studied isotopes and requires further de-
+and 3.                                                                 velopment. The dipole moment µ is calculated with a
+                                                                       reference AS1/2 ,109 = −1976.932075(17) MHz [54], µ109
+                            I   A                                      = −0.1306906(2) µN [55, 56] assuming a zero hyperfine
+                       µ=           µref                         (2)   anomaly, and the quadrupole moment with BP3/2 ,110m
+                          Iref Aref
+                                                                       = 425(18) MHz [57] and Q110m = 1.44(10) b [58]. The
+                                B                                      changes in mean-squared charge radii are extracted with
+                          Q=        Qref                         (3)
+                              Bref                                     newly-calculated atomic field- and mass-shift factors, F
+                                                                       = −3557(49) MHz/fm2 and M = 1479(14) GHz u [59],
+                                                                       different from the ones reported in Ref. [27] based on
+   Here, I is the nuclear spin and A and B are the hy-                 empirical estimates.
+perfine A- and B-constants. The µref and Qref denote
+a non-optical reference measurement of the dipole and
+quadrupole moment from literature, and the Aref and                             III.   RESULTS AND DISCUSSION
+Bref denote high-precision measurements of the hyper-
+fine A- and B-constants from literature.                                  All the results are summarized in Tables I and II.
+                                                   ′
+   The changes in mean-squared charge radii δ⟨r2 ⟩A ,A                 The masses, spins, and state ordering are discussed in
+are calculated using Eq. 4.                                            Sec. III A, the dipole moments and configurations in Sec.
+                                                                       III B, and the quadrupole moments and charge radii in
+                                            
+                                                1    1
+                                                                      Sec. III C.
+             A′ ,A           2 A′ ,A
+        δν           = F Kδ⟨r ⟩        +M          −         .   (4)
+                                                m′   m
+                 ′
+   Here, δ⟨ν⟩A ,A is the isotope shift between isotopes A                    A.    Level ordering and spin assignments
+and A′′ which is extracted from the hyperfine spectra,
+δ⟨r2 ⟩A ,A is the change in mean-squared charge radius                   The following section discusses the studied silver iso-
+between these isotopes, m and m′ are their masses, F                   topes’ spin assignments and level ordering. Often, spin
+and M are the field- and mass-shift atomic factors com-                assignments can be made using laser spectroscopy data
+ing from atomic or empirical calculations and K (=0.976)               based on the ratio of A- or B-constants of the atomic
+is a correction factor to the field-shift factor for higher-           ground and excited states. However, in this case, the
+order radial moments as used in Ref. [27, 28]. As seen in              A(P3/2 )/A(S1/2 ) ratio is rather small (∼1/53.5), which
+Eq. 4, the F factor is the scaling constant for the con-               when combined with the size of the experimental uncer-
+tribution due to the difference in nuclear volume to the               tainties, prevents such assignments. Furthermore, the
+isotope shift, while the M factor is the scaling constant              S1/2 atomic ground state is known to exhibit a large
+                                                                                                                               4
+
+
+
+
+            114
+                  Ag
+
+
+
+            116
+                  Ag
+
+
+
+            118
+                  Ag
+
+
+
+            120
+                  Ag
+
+
+
+
+Figure 1. Example hyperfine spectrum of 114,116,118,120 Ag with fitted low-, medium- and high-spin structures (in green, blue,
+and red respectively), with insets on the high-frequency side. The centroid values are indicated with the dotted line. The
+differences in background between the separated multiplets are due to the difference in experimental conditions. The x-axis is
+the measured frequency relative to the transition frequency (5s2 S1/2 to 5p2 P3/2 ). Note that the scale in the middle is smaller
+than in the outer parts.
+
+
+hyperfine anomaly [53], further complicating these as-            squared charge radius. Our data therefore firmly con-
+signments based on this ratio. We opted to determine              firms the spin of the ground state of 114 Ag to be I = 1.
+the spins in this work for each state separately based on
+trends in the nuclear observables (e.g. changes in mean-
+squared charge radii), combined with existing decay spec-                                        116
+                                                                                            2.         Ag
+troscopy data.
+                                                                     Three long-lived states in 116 Ag are known in litera-
+                               114
+                                                                  ture [61]. Spins I = (0− ), (3+ ) and (6− ) were assigned
+                          1.         Ag                           from β-decay spectroscopy [36]. All three states were ob-
+                                                                  served and resolved in the mass and laser spectroscopy
+   One long-lived nuclear state, the I = 1+ ground state          measurements.
+is known in 114 Ag. This state is observed in the mass and           The mass-excess value of the 116 Ag ground state deter-
+laser spectroscopy measurement, the latter indicated in           mined at JYFLTRAP differs by 2.4 σ from the AME2020
+Fig. 1. We note that the known I ≤ 6+ isomer [60] has a           value [47], which is based on the ISOLTRAP measure-
+half-life of 1.50(5) ms [61] which is much shorter than our       ment [7]. The measured excitation energy of 116 Agm1 is
+measurement cycles thus it was not present in the beam.           in a good agreement with the NUBASE2020 value while
+The mass excess measured in this work differs from the            the 116 Agm2 excitation energy differs by 2.8 σ [61]. It
+AME2020 value [47], which is based on the ISOLTRAP                should be noted that by using the mass excess of 116 Agm2
+measurement [7], by 1.6 σ and it is 4 times more precise.         from this work and the excitation energy from the
+   The observed hyperfine structure is consistent with the        NUBASE2020 evaluation [61], the calculated mass-excess
+literature assignment of I = 1 [35] as only two resonances        value of the 116 Ag ground state (−82550.6(51) keV) is in
+could be observed on the high-frequency side. A nuclear           an agreement with AME2020 value.
+spin I > 1 would involve three resonances with approxi-              Fig. 1 shows the hyperfine structures measured for
+                                                                  116
+mately equal intensities. Furthermore, analysis assuming              Ag in this work. Two states exhibit rather large hy-
+I = 2 resulted in a large isotope shift (932 MHz), which          perfine splitting, while the third is smaller. Crucially,
+would in turn result in an unphysical change in mean-             none of them show only one peak, as would be expected
+                                                                                                                                   5
+
+
+Table I. Results of the mass measurement of the nuclides studied in this work, together with their spins and parities I π obtained
+in this work, and half-lives T1/2 from literature [61]. Columns Ref. and r = νc,ref /νc show the reference ions and the measured
+cyclotron frequency ratios, respectively. Corresponding mass-excess values ∆ and excitation energies of the isomers E ∗ are
+                                                              ∗
+tabulated and compared to the literature values ∆lit. and Elit.  from Refs. [47, 61]. The # denotes an extrapolated value from
+                      118
+literature [61]. The      Ag represents an unresolved mixture of two isomeric states in 118 Ag, see text for details. The state
+                            x
+
+ordering of 118 Ag is based on this work while the re-evaluation of the 118 Ag half-lives is explained in detail in section III A 3.
+  Nuclide I π T1/2       Ref.      r = νc,ref /νc    ∆ (keV)      ∆lit. (keV)  (∆ − ∆lit. ) (keV) E ∗ (keV) Elit.
+                                                                                                              ∗
+                                                                                                                  (keV)
+  114        +           133
+      Ag   1 4.6(1) s        Cs    0.857 066 064(10) −84923.4(12) −84930.8(46)      +7(5)
+  116
+      Ag   1− 3.83(8) m 116 Agm2 0.999 998 740(38) −82550.6(51) −82542.7(33)        −8(6)
+  116   m1   +           116    m2
+      Ag   4 20(1) s         Ag    0.999 999 198(27) −82501.1(43) −82494.8(33)      −6(5)         49.5(51)    47.9(1)
+  116
+      Agm2 7− 9.3(3) s   133
+                             Cs    0.872 134 683(25) −82414.5(31) −82412.9(33)      −2(5)         136.0(41) 129.80(22)
+  118
+      Ag   4+ 1.92(9)1 s 118 Agx 0.999 998 876(11) −79541.9(30) −79426.2(25)       −116(4)            0     127.63(10)
+             −      1
+  118      0   ∼ 5-6  s                                                                                           0
+      Agx                133
+                             Cs    0.887 207 238(22) −79418.4(27) −79553.8(25)     +135(4)        123.5(12)
+           7− 1.92(9)1 s                                                                              –
+  120
+      Ag   4+ 1.52(7) s  133
+                             Cs    0.902 285 837(22) −75674.1(27) −75651.5(45)     −23(5)
+  120   m1   −
+      Ag   0 0.94(10) s 120 Ag     1.000 001 030(31) −75559.0(44) −75650(50)#      +91(50)        115.1(35) 0(50)#
+  120
+      Agm2 7− 384(22) ms 120 Ag    1.000 001 817(36) −75471.1(49) −75448.5(45)     −23(7)         203.0(40) 203.0(2)
+    (1)
+          This work
+
+
+Table II. Results of the laser spectroscopy of the nuclides studied in this work together with their spins and parities I π . Columns
+A, B and δν show the hyperfine A- and B-constants and isotope shifts of the hyperfine spectra. µ, Q and δ⟨r2 ⟩109,A show the
+magnetic dipole moments, the spectroscopic electric quadrupole moments, and the changes in mean-squared radii, calculated
+using 109 Ag as a reference. Statistical and systematic errors are given in parentheses and square brackets, respectively. The
+isotope shifts for the lowest spin state agree with those in [27], but are reported with a larger uncertainty here, following an
+investigation of the scan-to-scan variation in the fitted centroids which was not performed in [27].
+                Nuclide I π A(S1/2 )  µ          A(P3/2 ) B(P3/2 ) Q              δν        δ⟨r2 ⟩109,A
+                            (MHz)     (µN )      (MHz)     (MHz) (b)              (MHz)     (fm2 )
+                114       +
+                    Ag   1 19215(22) +2.541(14) 352(4)     59(3)   +0.201(11)[16] −853(19) 0.404(5)[6]
+                116       −                             1
+                    Ag   1 805(43)    +0.107(6) 15.1(8) −11(38) −0.037(129)[3] −1048(10) 0.522(3)[8]
+                116
+                    Agm1 4+ 5329(5)   +2.819(15) 96.6(10) 234(38) +0.79(13)[6] −946(29) 0.494(8)[7]
+                116
+                    Agm2 7− 3304.0(5) +3.059(16) 60.10(12) 293(7) +0.99(3)[8]     −932(31) 0.490(9)[7]
+                118
+                    Ag   4+ 5911(2)   +3.127(16) 106.0(12) 297(13) +1.00(4)[8]    −1173(20) 0.618(6)[9]
+                118
+                    Agm1 0− 0         0          0         0       0              −1222(14) 0.632(4)[9]
+                118   m2  −
+                    Ag   7 3812.9(10) +3.53(2) 68.8(4) 408(6) +1.38(2)[11] −1152(15) 0.612(4)[9]
+                120
+                    Ag   4+ 6045(4)   +3.20(2) 107.9(16) 299(17) +1.01(6)[8]      −1278(4) 0.7067(12)[103]
+                120
+                    Agm1
+                         0− 0         0          0         0       0              −1367(6) 0.7317(17)[106]
+                120
+                    Agm2 7− 3651(3)   +3.38(2) 65.5(9) 371(7) +1.25(3)[10] −1298(8) 0.712(2)[10]
+                 (1)
+                       The A(S1/2 )/A(P3/2 ) was fixed to the ratio of 109 Ag as the 5p 2 P3/2 hyperfine structure was
+                      unresolved in our data.
+
+
+for an I = 0− state. We can thus rule out this spin as-               due to the presence of the E3 transitions, but in Refs.
+signment for the ground state. Therefore, knowing that                [36, 62] feeding to neither 8+ nor (9− ) states in 116 Cd
+the long-lived states are connected via E3 transitions [36],          was observed. This firmly fixes the spins to 1− , 4+ , and
+we can infer that the I = (3+ ) and (6− ) assignments are             7− for the ground and two isomeric states respectively.
+also incorrect.                                                       We note that these assignments resolve the problem of
+                                                                      two missing transitions between proposed (8− ) and (5+ )
+   While our data does not provide a clear preference for             states, as reported in Refs. [63, 64].
+either spin 1− or 2− for the ground state, the decay spec-
+troscopy strongly favors the I = 1− assignment. In the
+case of I = 2− , a substantial feeding via allowed β-decays                                          118
+to the 3− states in the daughter 116 Cd isotope can be ex-                                      3.         Ag
+pected, however, it has not been observed in the decay
+spectroscopy study of 116 Ag [62]. In addition, a I = 2−                Two long-lived states in 118 Ag are known in literature
+would imply that the second isomeric state is I = 8−                  [61] and this was also observed by the mass measurement,
+                                                                                                                                                  6
+
+as shown in Fig. 2. However, three states were unam-                                      From the laser spectroscopy data, we can firmly con-
+biguously identified in the collinear laser spectroscopy ex-                           clude that the low-spin state is a I = 0− state, as only a
+periment. The phase-accumulation time in the PI-ICR                                    single peak is observed in the hyperfine structure, shown
+measurement was varied from 50 ms to 800 ms, and the                                   in Fig. 1. The parity is inferred from the only possible
+final measurements were performed with tacc = 400 ms.                                  configuration which can yield a spin zero in this region
+Most likely the third state, not observed in the PI-ICR                                of the chart, coupling a proton in the p1/2 and a neu-
+measurement, lies close to one of the observed states with                             tron in the s1/2 orbital. Additionally, we conclude that
+a mass difference ≤ 25 keV (based on the accumulation                                  the medium-spin state is an I = 4 state, as a spin 3 or
+time). The excitation energy of 118 Agx determined at                                  5 would yield ⟨r2 ⟩109,A of 0.7069(55) or 0.5291(51) fm2
+JYFLTRAP deviates by −4.1(12) keV from the precisely-                                  respectively, which are very far from the trend shown in
+known NUBASE2020 value of 127.63(10) keV [61], based                                   Fig. 3. Consequently, the E3 transition observed in liter-
+on the E3 γ-decay observed in Refs. [35, 40, 65]. As this                              ature must be between this state and the high-spin state,
+difference is negative, the third state must be lower in                               as an E3 γ-transition cannot connect the I = 4 and the
+energy than 127.63(10) keV, thus we conclude that the                                  I = 0 states. This fixes the high-spin state to I = 7− ,
+127.63(10) keV E3 transition connects the ground state                                 where the parity is inferred as this can only be repro-
+and the second isomeric state.                                                         duced by coupling a proton in the g9/2 and a neutron in
+                                                                                       the h11/2 orbital. Thus, the I = 4 state must be positive
+                                                         14                            parity.
+             Cyclotron                    118        +                                    Based on the combined collinear laser spectroscopy and
+                                                Ag
+     20      motion
+                                   g.s.                  12                            mass measurements, we firmly assign the ground state as
+
+
+
+
+                                                             Number of detected ions
+                                                                                       I = 4+ , the first isomer as I = 0− , and the second iso-
+                                                                                       mer as I = 7− . Using the precisely determined γ-ray
+     10                                                  10                            energy from [61], the I = 7− state is at 127.63(10) keV,
+                                                                                       while the excitation energy of the I = 0− isomer can be
+
+
+y (mm)
+                                                         8                             estimated to be between 103-123 keV. The lower limit is
+         0                                                                             determined by the excitation energy of the second iso-
+                                                         6                             mer and the resolution of the PI-ICR measurement, i.e.
+                                                                                       127.63 − 25 ≈ 103 keV, while the upper limit is the exci-
+     10                                                  4
+                                                                                       tation energy of 118 Agx from the PI-ICR measurement,
+                                                                                       123.5(12) keV. Similarly to 116 Ag, the observation of the
+                               m1+m2                                                   I = 7− isomeric state allows for the removal of two sug-
+     20                                                  2                             gested but unobserved transitions from the excited states
+                                                                                       scheme in 118 Ag [64, 66].
+              20         10      0   10         20       0
+                              x (mm)
+
+Figure 2. Projection of the cyclotron motion of 118 Ag+ ions
+onto a position-sensitive detector, obtained with the PI-ICR
+technique using a phase accumulation time tacc = 400 ms.
+
+
+   To determine which two states are unresolved in the
+PI-ICR spectra, we compare the production of each iso-
+mer between the mass and laser spectroscopy measure-
+ments. In the former, the ion ratio between the ground
+state and the isomeric spot is about 0.46. The decay
+losses in the trap were neglected as the phase accumula-
+tion time is much shorter than the half-lives of the long-
+lived states in 118 Ag. In the latter, we calculated the
+integral of hyperfine peaks of a specific isomer to esti-
+mate its relative production rate. Eight different com-
+binations of peaks were considered to verify the con-                                  Figure 3. Changes in mean-squared radii for 114−121 Ag with
+sistency of these rates, see Supplementary Material VI.                                their respective spins. I = 1/2− data reevaluated from Ref.
+The extracted rate of the low-, medium-, and high-spin                                 [27], while the I = 7/2+ is from this work, see Supplementary
+states is 10.2(4)%, 30.7(11)%, and 59.1(13)%, respec-                                  Material V. The diamonds show the unphysical charge radii
+tively. These two results are compatible with each other                               for different spins in 118,120 Ag.
+only when the medium-spin state is the ground state and
+the low- and high-spin states are the excited states, since                              In addition to the hyperfine structure scans of the
+30.7(11)/(10.2(4) + 59.1(13)) = 0.443(18).                                             I = 4+ and I = 7− states, multiple collinear laser spec-
+                                                                                                                                       7
+
+     troscopy measurements on these states have been per-                    [38] where only two long-lived states in 118 Ag with dif-
+     formed with cooler-buncher cooling times, ranging from                  ferent spins and a different level order were proposed. In
+     100 ms up to 1 s. This should, in principle, allow for half-            both of these publications, the production method was
+     life extraction. However, changes in experimental con-                  the same as in this work and the beam contained the
+     ditions, such as primary beam current, and transmission                 entire isobar, thus, all three long-lived states of 118 Ag
+     losses also influence the number of atoms, so we opted for              were present. As a result, these decay schemes should be
+     a relative measurement to cancel out these changes. The                 reevaluated. In particular, as the half-lives of the I = 4+
+     ratio of relative yields Y7 /Y4 , normalized for acquisition            and the I = 7− states determined in this work are iden-
+     time, is proportional to the activity ratio A7 /A4 . By an-             tical, the decays of these two states could not be sep-
+     alyzing the change of these ratios as a function of cooling             arated in Ref. [39]. Additionally, in Ref. [38], there
+     time, as is done in Fig. 4, one can extract the difference              was no sensitivity to distinguish between the β decay of
+     ∆λ between decay constants of the I = 7− (λ7 ) and the                  118
+                                                                                 Pd and the internal transition decay of 118 Agm2 as the
+     I = 4+ (λ4 ) state:                                                     half-lives of 118 Pd (T1/2 = 1.9(1) s) and 118 Ag(I = 4, 7)
+                                                                             (T1/2 = 1.92(9) s) are identical within experimental un-
+                                                                             certainties. Consequently, the population of the I = 7−
+                                     Y7
+                                        (t) = N × e−∆λt ,              (5)   127.63(10) keV state in the β-decay of 118 Pd remains
+                                     Y4                                      doubtful.
+       where N is a normalization constant and ∆λ = λ7 −λ4 .
+     The fitted difference ∆λ is 4(4)×10−6 /s, i.e. consistent                                             120
+     with the two states having the same half-life within our                                         4.         Ag
+     experimental uncertainties.
+                                                                                Three long-lived states in 120 Ag are known in literature
+                                                                             [61], all of which are observed in the mass and laser spec-
+                                                                   Fit
+                        2.0                                        Y7/Y4     troscopy measurements, see Figs. 1 and 5. Spin-parities
+
+
+
+
+Integrated spectra (a.u.)
+                                                                             I = (0, 1− ), 4(+ ) and 7(− ) were previously assigned based
+                                                                             on the β-feeding to the states in Cd and systematics in
+                        1.8                                                  Ref. [37]. However, the relative order of the low- and the
+                                                                             medium-spin states remained unknown.
+                                                                                The energy difference between 120 Aggs and 120 Agm2
+                        1.6                                                  measured in this work, 203.0(40) keV, matches the known
+                                                                             energy difference between the I = 4(+ ) and I = 7(− )
+                                                                             state of 203.0(2) keV [61]. Therefore, we conclude that
+                        1.4                                                  the observed isomer at 115.1(35) keV is the low-spin state
+                                                                             and its excitation energy was determined for the first
+                                                                             time. The mass-excess value of 120 Ag determined at
+                        1.2                                                  JYFLTRAP differs from the AME2020 value [47] by 5 σ.
+                           0   200       400      600       800   1000       However, it is exclusively based on the ISOLTRAP value
+                                Cooler bunching times (ms)                   [7] where the three long-lived states were not resolved.
+                                                                                Our hyperfine spectra feature only a single peak for the
+     Figure 4. Ratio of integrated hyperfine structure spectra nor-          low-spin isomer of 120 Ag, as is the case with 118 Ag. This
+     malised over acquisition time of I = 7− over I = 4+ with                means that there is no hyperfine splitting present which
+     exponential fit for 118 Ag.                                             is only possible for a I = 0 state or a I > 0 state with a
+                                                                             near-zero dipole and quadrupole moment. However, for a
+       While the existence of the I = 7− state was unknown                   I > 0 state, conversion electrons at 110-115 keV would be
+     prior to this work, its half-life can be extracted based on             expected in Ref. [37], but none are seen in their spectra.
+     the previous measurements of the 127.63(10) keV γ-ray.                  Thus, we firmly assign a I = 0− to this state, where the
+     Two values have been reported in the literature, 1.9(1) s               parity is inferred as this spin can only be reproduced by
+     in Ref. [35] and 2.0(2) s in Ref. [67]. We take their                   coupling a proton in the p1/2 and a neutron in the s1/2
+     weighted average, 1.92(9) s as the half-life of the I = 7−              orbital.
+     state. Based on these results and our measurement, we                      In Ref. [37], the absence of β-feeding to the I = 9−
+     extracted the half-life of the I = 4+ state to be 1.92(9) s.            state and the observation of β-feeding to I = 8+ in the
+     The I = 0− state will likely have a half-life of the order of           daughter 120 Cd led to the I = 7(− ) assignment for the
+     ∼5-6 s as reported in Refs. [68, 69], rather than the more              high-spin state. This state decays with an E3 γ-transition
+     recently reported 3.7(2) s and 3.76(15) s [35, 67] which                to the medium-spin state which is then an I = 4(+ ) state.
+     were measured for isomeric mixtures.                                    The changes in the mean-squared charge radii determined
+       The discovery of a new isomer and the new order of the                in this work support this assignment. Analysis assum-
+     long-lived states imply a different interpretation of the               ing an I = 3 or I = 5 yield δ⟨r2 ⟩109,A of 0.7939(12) or
+     two decay spectroscopy studies of 118 Ag [39] and 118 Pd                0.6112(10) fm2 respectively, which are very far from the
+                                                                                                                                                    8
+
+                                                          12                                                   1.   106−114
+                                                                                                                              Ag
+             Cyclotron                     120        +
+                                                 Ag
+     20      motion
+                                                                                           The g-factors of the I = 1+ states follow a relatively
+                                                          10
+
+
+
+
+                                                              Number of detected ions
+                         m1                                                             constant trend across the isotopic chain, slightly decreas-
+                                                                                        ing at 114 Ag as seen in Fig. 6. The g-factors of the
+     10                                                   8                             I = 1+ states are in reasonable agreement with the
+                                                                                                                                           1+
+                                                                                        calculated moments using [Ag(7/2) ⊗ Cd(5/2)]            and
+
+y (mm)
+                                                                                                            1+
+                                             m2                                         [In(9/2) ⊗ Sn(7/2)] - which can be interpreted as the
+         0                                                6                                               1+
+                                                                                                                                          1+
+                                                                                             −3
+                                                                                                                          
+                                                                                           πg9/2     ⊗ νd5/2     and the πg9/2 ⊗ νg7/2         con-
+                                                                                                  7/2
+
+     10                                                   4                             figuration. While the magnitude and trend of the em-
+                                                                                        pirical single-particle moments are similar for both con-
+                                                                                        figurations, previous literature suggests a dominating
+                    g.s.                                  2                                                   1+
+     20
+                                                                                               
+                                                                                              −3
+                                                                                           πg9/2      ⊗ νd5/2     configuration [57, 71, 72]. In
+                                                                                                  7/2
+
+               20        10      0   10          20       0                             Ref. [23] an evolution from a single-proton hole in the
+                              x (mm)                                                    g9/2 orbital to a three-proton hole in the g9/2 orbital from
+                                                                                        N = 53 − 59 is reported for the high-spin states of these
+                                                                                        isotopes.
+Figure 5. Projection of the cyclotron motion of 120 Ag+ ions
+onto a position-sensitive detector, obtained with the PI-ICR
+technique using a phase accumulation time tacc = 400 ms.
+
+
+
+trend shown in Fig. 3. Therefore we conclude that the
+I = 4+ and I = 7− are the spins for these two states.
+The parities are assigned with certainty as the I = 7 can
+only be reproduced by coupling a proton in the g9/2 and
+a neutron in the h11/2 orbital. We note that the ordering
+in 120 Ag is the same as in 118 Ag thus our measurement
+firmly places the state order change at N = 71.
+
+
+
+
+    B.       Magnetic dipole moments and configuration
+
+                                                                                        Figure   6.      Overview of experimental g-factors of
+  The following section discusses the magnetic dipole                                   106−114
+                                                                                               Ag(I = 1+ ) states with possible empirical single-
+moments and configuration of the different silver iso-                                  particle moments shown as solid lines. Open (full) black dots
+topes measured in this work. Empirical single-particle                                  show literature (experimental) results from Refs. [71, 73].
+moments are calculated with the addition rule from Ref.                                 The g-factors used for the empirical single-particle moment
+[70], given by:                                                                         calculation are for Ag(I = 7/2+ ) from Refs. [31, 74, 75], for
+                                                                                        Cd(I = 5/2+ ) from Ref. [76], for In(I = 9/2+ ) from Ref. [77]
+                                                                                        and for Sn(I = 7/2+ ) from Ref. [78].
+                       "                         
+                     I µπ      µν       µπ    µν
+                 µ=         +     +        −
+                     2 Iπ      Iν       Iπ     Iν
+                                               #                (6)                                                116−120
+                   
+                     Iπ (Iπ + 1) − Iν (Iν + 1)                                                                 2.             Ag
+                 ×                                 .
+                             I(I + 1)
+                                                                                           The small g-factor of 0.107(6) for the I = 1− state of
+                                                                                        116
+                                                                                           Ag shows an indication that the πg9/2 and νh11/2 or-
+   In this formula, we take the dipole moment of a neigh-                               bitals are unlikely to play a role in this state as its empir-
+                                                                                                                                                1−
+boring odd-Z, even-N isotope for µπ , and of a neighbor-                                ical single-particle moment In(πg9/2 )⊗Cd(νh11/2 )           =
+ing even-Z, odd-N isotope for µν to calculate the empir-                                −3.35 and single-particle moment (= −4.53) dif-
+ical single-particle dipole moment of the odd-Z, odd-N                                  fers strongly from the experimental g-factor.              The
+configuration.                                                                          best-matching empirical single-particle moment is the
+                                                                                                                               9
+
+                                1−
+ Ag(I = 1/2)⊗Cd(I = 1/2)              = −0.82, which is
+also not in good agreement with the experimental g-
+factor. The configurations for which the single-particle
+                                              1−
+moments agree best are πp1/2 ⊗ ν(d3/2 )1/2         = 0.12
+                        1−
+and πp1/2 ⊗ ν(g7/2 )1/2      = −0.05. We conclude that
+the configuration of this state is very mixed.
+  Fig. 7 compares the I = 4+ states with the results
+of the additivity rule using several empirical moments.
+A proton in the (g−3 9/2 )7/2 (Ag(7/2)) configuration cou-
+pled with a neutron in the single-particle g7/2 (Sn(7/2),
+a neutron in the mixed Sn(I = 1/2+ ), or a neutron in
+the mixed Cd(I = 1/2+ ) configuration result in similar
+agreement with the experimental g-factors as seen in Fig.
+7). Likely, there is a high amount of mixing in the neu-
+tron configurations, which is expected due to the high
+density of positive parity orbitals between N = 50 and            Figure   8.      Overview of experimental g-factors of
+N = 82.
+                                                                  116−120
+                                                                         Ag(I = 7− ) states shown as black circles, with possible
+                                                                  empirical single-particle moments shown with solid lines. The
+                                                                  g-factors used in the empirical single-particle moment calcu-
+                                                                  lations are for Ag(I = 7/2) from Ref. [31], for Cd(I = 11/2)
+                                                                  from Ref. [22], for In(I = 9/2) from Ref. [77] and for
+                                                                  Pd(I = 7/2) from Ref. [81].
+
+
+                                                                  C.    Charge radii and electric quadrupole moments
+
+                                                                    The following section discusses the charge radii and
+                                                                  spectroscopic quadrupole moments of the different sil-
+                                                                  ver isotopes measured in this work. The charge radii
+                                                                  are compared to neighboring chains and the quadrupole
+                                                                  moments to empirical single-particle moments. The em-
+                                                                  pirical single-particle moments are calculated with the
+                                                                  addition rule from Ref. [70], given by:
+
+                                                                                               !
+                                                                                       I 2 I
+                                                                            Q(I) =                 (−1)Iπ +Iν +I (2I + 1)
+Figure   7.       Overview of experimental g-factors of                               −I 0 I
+116−120
+        Ag(I = 4+ ) states shown as black dots, with possible                          
+empirical single-particle moments shown with solid lines. The
+                                                                                      (        )
+g-factors used in the empirical single-particle moment calcula-                        Iπ I Iν              Q(Iπ )
+tion are for Ag(I = 7/2) from Ref. [31], for Cd(I = 1/2, 3/2)                        ×
+                                                                                       I I 2                       !
+from Refs. [22, 76, 79], for In(I = 9/2) from Ref. [77] and for                           π                Iπ 2 Iπ
+                                                                                                                             (7)
+Sn(I = 1/2, 7/2) from Ref. [78, 80].                                                                       −Iπ 0 Iπ
+                                                                                                                   
+                                                                                       (         )                 
+                     −                                                                  I ν I Iπ           Q(Iν )  
+   Lastly, the I = 7 isomers shown in Fig. 8 are in rela-                            +                             .
+                                                                                                                  !
+tively good agreement with the empirical single-particle                                 I Iν 2           Iν 2 Iν 
+moments, as expected since fewer orbitals can couple to                                                  −Iν 0 Iν
+a I = 7− state and thus less configuration mixing is pos-
+sible. The closest-matching empirical moments are the               In this formula, we take the quadrupole moment of
+                      7−                               7−
+[Ag(9/2) ⊗ Cd(11/2)] and the [Ag(7/2) ⊗ Pd(7/2)] ,                a neighboring odd-Z, even-N isotope for Qπ , and of a
+                                         −3
+interpreted as the πg9/2 ⊗ νh11/2 and (πg9/2 )7/2 ⊗Pd(I =         neighboring even-Z, odd-N isotope for Qν to calculate
+7/2) configurations, both of which yield similar agree-           the empirical single-particle quadrupole moment of the
+ment with the data. However, no dominating configura-             odd-Z, odd-N configuration, similar to Eq. 6. The ()
+tion for either proton or neutron can be deduced from             and {} indicate the Wigner 3-j and Wigner 6-j symbols
+the g-factors.                                                    respectively.
+                                                                                                                               10
+
+   Fig. 9 shows the absolute charge radii of Pd (Z = 46)
+up to Sn (Z = 50) with two different sets of F and M
+factors for the Ag isotopic chain. The empirical F and
+M factors [27] are F = −4300(300) MHz/fm2 and M =
+1956(360) GHz u, and the analytical-response relativis-
+tic coupled-cluster (AR-RCC) F and M factors from [59]
+are F = −3557(49) MHz/fm2 and M = 1479(14) GHz u.
+There is a 3 σ difference in the field shift and a 2 σ dif-
+ference in mass shift factors between the empirical and
+ab-initio calculation. In Fig. 9, only a small difference
+can be seen between the two trends on the neutron-rich
+side. Note that in Ref. [27] the charge radii of the lowest-
+spin states were reported, while here in Fig. 9 the charge
+radii for the ground states are shown.
+
+
+
+                                                                   Figure 10. Spectroscopic quadrupole moments for odd-odd
+                                                                   I = 4+ (black diamonds) and I = 7− (black dots) states in
+                                                                   silver with possible empirical single-particle moments. The
+                                                                   quadrupole moments for Pd(I=7/2) are taken from Ref. [81],
+                                                                   for Ag(I=7/2) from Ref. [31], for Cd(I=3/2,11/2) from Ref.
+                                                                   [22], for In(I=9/2) from Ref. [77], and for Sn(3/2,11/2) from
+                                                                   Refs. [82, 84, 85]. The error bars only contain the statistical
+                                                                   experimental errors.
+
+
+                                                                   imentally measured moments. However, there seems to
+                                                                   be no preference for a single- or three-hole proton config-
+                                                                   uration in the g9/2 orbital, similar to the I = 7− state.
+                                                                   A more detailed interpretation of these moments would
+                                                                   require e.g. large-scale shell model calculations.
+Figure 9. Charge radii for Pd, Ag, Cd, In, and Sn isotopic
+chains up to N = 82. The uncertainties only denote the
+                                                                                     IV.    CONCLUSION
+experimental statistical uncertainty. The blue line indicates
+the Fayans DFT Hartree-Fock-Bogliubov (HFB) calculations
+for Ag [27], the black circles are Ag charge radii using F and        The odd-odd isotopes 114−120 Ag have been studied
+M factors from Ref. [59], the blue circles Ag charge radii using   with collinear laser spectroscopy and PI-ICR mass spec-
+F and M factors from Ref. [27], the red circles Sn charge radii    trometry at IGISOL in Jyväskylä, Finland. All spins,
+from Refs. [82, 83], the pink circles In charge radii from Refs.   parities, electromagnetic moments, and level ordering of
+[30, 77], the grey circles Cd charge radii from Ref. [24], and     the long-lived states for 114−120 Ag are determined un-
+the orange circles Pd charge radii from Ref. [28].                 ambiguously. Specifically, the spins of 116 Ag have been
+                                                                   reassigned. Furthermore, a new isomer has been iden-
+   The spectroscopic quadrupole moments for odd-odd                tified in 118 Ag, whose presence reinterprets the level or-
+silver are shown in Fig. 10. The I = 4+ and I = 7−                 dering, half-lives, and spins previously suggested in the
+states show a positive spectroscopic quadrupole moment             literature. The existing decay scheme of 118 Ag has been
+similar to the indium [29, 30] and odd-A silver [31] iso-          shown to be incorrect. We thus identify a need to per-
+topes. The I = 7− states do not agree very well with               form decay spectroscopy of isomerically purified beams in
+the empirical quadrupole moments calculated with the               a future experiment. Lastly, the previously unknown ex-
+unpaired neutron in Cd or Sn, which show a linear in-              citation energy of the low-spin isomer in 120 Ag has been
+crease with increasing N as in odd-A Cd isotopes [22].             measured.
+However, there is an excellent agreement with the empir-              The charge radii were found to vary smoothly with N,
+                                      7−
+ical moment for [Ag(9/2) ⊗ Pd(7/2)] , interpreted as               similar to the neighboring elements. From the magnetic
+                               −
+the [Ag(πg9/2 )⊗Pd(I = 7/2)]7 configuration. This is in            dipole and quadrupole moments, it can be concluded that
+contrast with the trend for the g-factors in Fig. 8 which          these isotopes have a rather mixed neutron configura-
+shows a relatively good agreement for both configura-              tion, in line with the more collective properties of Pd.
+tions.                                                             This illustrates that silver sits at the transition between
+   The empirically calculated quadrupole moments for               the spherical Sn isotopes, and the well-deformed isotopic
+the I = 4+ states agree relatively well with the exper-            chains Z < 47.
+                                                                                                                             11
+
+   Multiple campaigns are ongoing to understand this              from Ref. [55].
+region further. A decay spectroscopy experiment has                  This work provides a step towards understanding the
+been performed at IGISOL, Jyväskylä to reassign the               nuclear structure in the largely unexplored region moving
+γ-transitions in the decay of 118 Pd. An experimental             away from the spherical Sn isotopes.
+campaign at CRIS at ISOLDE/CERN is ongoing to per-
+form laser spectroscopy on neutron-rich silver, approach-
+ing the N = 82 magic shell closure [86]. Moreover, a                             ACKNOWLEDGMENTS
+muonic X-ray experiment on 107,108m,109 Ag at PSI is be-
+ing prepared to establish high-precision field and mass              RPDG received funding from the European Union’s
+shift factors [87].                                               Horizon 2020 research and innovation programme under
+   More work is also being done from the theoretical per-         the Marie Skłodowska-Curie grant agreement No 844829.
+spective. Atomic ab initio calculations are ongoing to            The funding from the European Union’s Horizon 2020
+calculate the hyperfine A and B constants in the 5s 2 S1/2 ,      research and innovation program under grant agreement
+5p 2 P1/2 and 5p 2 P3/2 atomic levels and the field and           No. 771036 (ERC CoG MAIDEN) and Research Council
+mass shift factors in the 4d10 5s 2 S1/2 → 4d10 5p 2 P1/2 and     of Finland (Grant Nos. 314733, 320062, 318043, 295207,
+4d10 5s 2 S1/2 → 4d10 5p 2 P3/2 transitions. This is calcu-       327629 and 354968) are gratefully acknowledged. This
+lated in parallel with new state-of-the-art DFT calcu-            work was supported by the UK Science and Technology
+lations for the diamagnetic and paramagnetic shielding            Facilities Council (STFC). We acknowledge W. Nörter-
+constants to revise the reference magnetic dipole moment          shäuser for the use of the charge-exchange cell.
+
+
+
+
+ [1] X. Yang, S. Wang, S. Wilkins, and R. G. Ruiz, Progress            car, B. R. Barquest, A. Finlay, M. Foster, A. T. Gallant,
+     in Particle and Nuclear Physics 129, 104005 (2023).               P. Hunt, B. Kootte, Y. Lan, S. F. Paul, M. L. Phan, M. P.
+ [2] T. Yamaguchi, H. Koura, Y. A. Litvinov, and M. Wang,              Reiter, B. Schultz, D. Short, C. Andreoiu, M. Brodeur,
+     Progress in Particle and Nuclear Physics 120, 103882              I. Dillmann, G. Gwinner, A. A. Kwiatkowski, K. G.
+     (2021).                                                           Leach, and J. Dilling, Phys. Rev. C 97, 024312 (2018).
+ [3] P. Campbell, I. Moore, and M. Pearson, Progress in           [12] D. Nesterenko, A. Kankainen, J. Kostensalo, C. Nobs,
+     Particle and Nuclear Physics 86, 127 (2016).                      A. Bruce, O. Beliuskina, L. Canete, T. Eronen,
+ [4] J. Dilling, K. Blaum, M. Brodeur, and S. Eliseev, Annual          E. Gamba, S. Geldhof, R. de Groote, A. Jokinen,
+     Review of Nuclear and Particle Science 68, 45 (2018).             J. Kurpeta, I. Moore, L. Morrison, Z. Podolyák, I. Po-
+ [5] T. Otsuka, A. Gade, O. Sorlin, T. Suzuki, and Y. Ut-              hjalainen, S. Rinta-Antila, A. de Roubin, M. Rudigier,
+     suno, Rev. Mod. Phys. 92, 015002 (2020).                          J. Suhonen, M. Vilén, V. Virtanen, and J. Äystö, Physics
+ [6] U. Hager, V.-V. Elomaa, T. Eronen, J. Hakala, A. Joki-            Letters B 808, 135642 (2020).
+     nen, A. Kankainen, S. Rahaman, S. Rinta-Antila,              [13] V. Manea, J. Karthein, D. Atanasov, M. Bender,
+     A. Saastamoinen, T. Sonoda, and J. Äystö, Phys. Rev.              K. Blaum, T. E. Cocolios, S. Eliseev, A. Herlert,
+     C 75, 064302 (2007).                                              J. D. Holt, W. J. Huang, Y. A. Litvinov, D. Lunney,
+ [7] M. Breitenfeldt, C. Borgmann, G. Audi, S. Baruah,                 J. Menéndez, M. Mougeot, D. Neidherr, L. Schweikhard,
+     D. Beck, K. Blaum, C. Böhm, R. B. Cakirli, R. F. Cas-             A. Schwenk, J. Simonis, A. Welker, F. Wienholtz, and
+     ten, P. Delahaye, M. Dworschak, S. George, F. Herfurth,           K. Zuber, Phys. Rev. Lett. 124, 092502 (2020).
+     A. Herlert, A. Kellerbauer, M. Kowalska, D. Lunney,          [14] C. Izzo, J. Bergmann, K. A. Dietrich, E. Dunling,
+     E. Minaya-Ramirez, S. Naimi, D. Neidherr, M. Rosen-               D. Fusco, A. Jacobs, B. Kootte, G. Kripkó-Koncz,
+     busch, R. Savreux, S. Schwarz, L. Schweikhard, and                Y. Lan, E. Leistenschneider, E. M. Lykiardopoulou,
+     C. Yazidjian, Phys. Rev. C 81, 034313 (2010).                     I. Mukul, S. F. Paul, M. P. Reiter, J. L. Tracy,
+ [8] J. Hakala, J. Dobaczewski, D. Gorelov, T. Eronen,                 C. Andreoiu, T. Brunner, T. Dickel, J. Dilling, I. Dill-
+     A. Jokinen, A. Kankainen, V. S. Kolhinen, M. Korte-               mann, G. Gwinner, D. Lascar, K. G. Leach, W. R.
+     lainen, I. D. Moore, H. Penttilä, S. Rinta-Antila, J. Ris-        Plaß, C. Scheidenberger, M. E. Wieser, and A. A.
+     sanen, A. Saastamoinen, V. Sonnenschein, and J. Äystö,            Kwiatkowski, Phys. Rev. C 103, 025811 (2021).
+     Phys. Rev. Lett. 109, 032501 (2012).                         [15] M. Mougeot, D. Atanasov, J. Karthein, R. N. Wolf,
+ [9] A. Kankainen, J. Hakala, T. Eronen, D. Gorelov, A. Joki-          P. Ascher, K. Blaum, K. Chrysalidis, G. Hagen, J. D.
+     nen, V. S. Kolhinen, I. D. Moore, H. Penttilä, S. Rinta-          Holt, W. J. Huang, G. R. Jansen, I. Kulikov, Y. A.
+     Antila, J. Rissanen, A. Saastamoinen, V. Sonnenschein,            Litvinov, D. Lunney, V. Manea, T. Miyagi, T. Papen-
+     and J. Äystö, Phys. Rev. C 87, 024307 (2013).                     brock, L. Schweikhard, A. Schwenk, T. Steinsberger,
+[10] D. Atanasov, P. Ascher, K. Blaum, R. B. Cakirli, T. E.            S. R. Stroberg, Z. H. Sun, A. Welker, F. Wienholtz, S. G.
+     Cocolios, S. George, S. Goriely, F. Herfurth, H.-T. Janka,        Wilkins, and K. Zuber, Nature Physics 17, 1099 (2021).
+     O. Just, M. Kowalska, S. Kreim, D. Kisler, Y. A. Litvi-      [16] D. A. Nesterenko, J. Ruotsalainen, M. Stryjczyk,
+     nov, D. Lunney, V. Manea, D. Neidherr, M. Rosenbusch,             A. Kankainen, L. Al Ayoubi, O. Beliuskina, P. Dela-
+     L. Schweikhard, A. Welker, F. Wienholtz, R. N. Wolf,              haye, T. Eronen, M. Flayol, Z. Ge, W. Gins, M. Hukka-
+     and K. Zuber, Phys. Rev. Lett. 115, 232501 (2015).                nen, A. Jaries, D. Kahl, D. Kumar, S. Nikas, A. Ortiz-
+[11] C. Babcock, R. Klawitter, E. Leistenschneider, D. Las-            Cortes, H. Penttilä, D. Pitman-Weymouth, A. Raggio,
+                                                                                                                               12
+
+     M. Ramalho, M. Reponen, S. Rinta-Antila, J. Romero,                S. Schmidt, and D. T. Yordanov, Phys. Rev. Lett. 121,
+     A. de Roubin, P. C. Srivastava, J. Suhonen, V. Virtanen,           102501 (2018).
+     and A. Zadvornaya, Phys. Rev. C 108, 054301 (2023).           [25] C. Gorges, L. V. Rodríguez, D. L. Balabanski, M. L. Bis-
+[17] L. Nies, D. Atanasov, M. Athanasakis-Kaklamanakis,                 sell, K. Blaum, B. Cheal, R. F. Garcia Ruiz, G. Georgiev,
+     M. Au, K. Blaum, J. Dobaczewski, B. S. Hu, J. D.                   W. Gins, H. Heylen, A. Kanellakopoulos, S. Kauf-
+     Holt, J. Karthein, I. Kulikov, Y. A. Litvinov, D. Lun-             mann, M. Kowalska, V. Lagaki, S. Lechner, B. Maaß,
+     ney, V. Manea, T. Miyagi, M. Mougeot, L. Schweikhard,              S. Malbrunot-Ettenauer, W. Nazarewicz, R. Neugart,
+     A. Schwenk, K. Sieja, and F. Wienholtz, Phys. Rev. Lett.           G. Neyens, W. Nörtershäuser, P.-G. Reinhard, S. Sailer,
+     131, 022502 (2023).                                                R. Sánchez, S. Schmidt, L. Wehner, C. Wraith, L. Xie,
+[18] A. Jaries, M. Stryjczyk, A. Kankainen, L. Al Ayoubi,               Z. Y. Xu, X. F. Yang, and D. T. Yordanov, Phys. Rev.
+     O. Beliuskina, P. Delahaye, T. Eronen, M. Flayol,                  Lett. 122, 192502 (2019).
+     Z. Ge, W. Gins, M. Hukkanen, D. Kahl, S. Kujan-               [26] D. T. Yordanov, L. V. Rodríguez, D. L. Balabanski,
+     pää, D. Kumar, I. D. Moore, M. Mougeot, D. A.                      J. Bieroń, M. L. Bissell, K. Blaum, B. Cheal, J. Ek-
+     Nesterenko, S. Nikas, H. Penttilä, D. Pitman-Weymouth,             man, G. Gaigalas, R. F. Garcia Ruiz, G. Georgiev,
+     I. Pohjalainen, A. Raggio, W. Rattanasakuldilok,                   W. Gins, M. R. Godefroid, C. Gorges, Z. Harman,
+     A. de Roubin, J. Ruotsalainen, and V. Virtanen, Phys.              H. Heylen, P. Jönsson, A. Kanellakopoulos, S. Kauf-
+     Rev. C 108, 064302 (2023).                                         mann, C. H. Keitel, V. Lagaki, S. Lechner, B. Maaß,
+[19] Z. Ge, M. Reponen, T. Eronen, B. Hu, M. Kortelainen,               S. Malbrunot-Ettenauer, W. Nazarewicz, R. Neugart,
+     A. Kankainen, I. Moore, D. Nesterenko, C. Yuan, O. Be-             G. Neyens, W. Nörtershäuser, N. S. Oreshkina, A. Pa-
+     liuskina, L. Cañete, R. de Groote, C. Delafosse, T. Dickel,        poulia, P. Pyykkö, P.-G. Reinhard, S. Sailer, R. Sánchez,
+     A. de Roubin, S. Geldhof, W. Gins, J. D. Holt, M. Hukka-           S. Schiffmann, S. Schmidt, L. Wehner, C. Wraith, L. Xie,
+     nen, A. Jaries, A. Jokinen, A. Koszorús, G. Kripkó-                Z. Xu, and X. Yang, Communications Physics 3, 107
+     Koncz, S. Kujanpää, Y. H. Lam, S. Nikas, A. Ortiz-                 (2020).
+     Cortes, H. Penttilä, D. Pitman-Weymouth, W. Plaß,             [27] M. Reponen, R. P. de Groote, L. Al Ayoubi, O. Be-
+     I. Pohjalainen, A. Raggio, S. Rinta-Antila, J. Romero,             liuskina, M. L. Bissell, P. Campbell, L. Cañete, B. Cheal,
+     M. Stryjczyk, M. Vilen, V. Virtanen, and A. Zadvor-                K. Chrysalidis, C. Delafosse, A. de Roubin, C. S. De-
+     naya, Phys. Rev. Lett. 133, 132503 (2024).                         vlin, T. Eronen, R. F. Garcia Ruiz, S. Geldhof, W. Gins,
+[20] A. Jaries, M. Stryjczyk, A. Kankainen, L. Al Ayoubi,               M. Hukkanen, P. Imgram, A. Kankainen, M. Korte-
+     O. Beliuskina, L. Canete, R. P. de Groote, C. Delafosse,           lainen, Á. Koszorús, S. Kujanpää, R. Mathieson, D. A.
+     P. Delahaye, T. Eronen, M. Flayol, Z. Ge, S. Geldhof,              Nesterenko, I. Pohjalainen, M. Vilén, A. Zadvornaya,
+     W. Gins, M. Hukkanen, P. Imgram, D. Kahl, J. Kosten-               and I. D. Moore, Nature Communications 12, 4596
+     salo, S. Kujanpää, D. Kumar, I. D. Moore, M. Mougeot,              (2021).
+     D. A. Nesterenko, S. Nikas, D. Patel, H. Penttilä,            [28] S. Geldhof, M. Kortelainen, O. Beliuskina, P. Campbell,
+     D. Pitman-Weymouth, I. Pohjalainen, A. Raggio, M. Ra-              L. Caceres, L. Cañete, B. Cheal, K. Chrysalidis, C. S. De-
+     malho, M. Reponen, S. Rinta-Antila, A. de Roubin,                  vlin, R. P. de Groote, A. de Roubin, T. Eronen, Z. Ge,
+     J. Ruotsalainen, P. C. Srivastava, J. Suhonen, M. Vilen,           W. Gins, A. Koszorus, S. Kujanpää, D. Nesterenko,
+     V. Virtanen, and A. Zadvornaya, Phys. Rev. C 110,                  A. Ortiz-Cortes, I. Pohjalainen, I. D. Moore, A. Raggio,
+     034326 (2024).                                                     M. Reponen, J. Romero, and F. Sommer, Phys. Rev.
+[21] J. Ruotsalainen, D. A. Nesterenko, M. Stryjczyk,                   Lett. 128, 152501 (2022).
+     A. Kankainen, L. A. Ayoubi, O. Beliuskina, L. Canete,         [29] A. R. Vernon, R. F. Garcia Ruiz, T. Miyagi, C. L. Bin-
+     P. Chauveau, R. P. de Groote, P. Delahaye, T. Ero-                 nersley, J. Billowes, M. L. Bissell, J. Bonnard, T. E. Co-
+     nen, M. Flayol, Z. Ge, S. Geldhof, W. Gins, M. Hukka-              colios, J. Dobaczewski, G. J. Farooq-Smith, K. T. Flana-
+     nen, A. Jaries, D. Kahl, D. Kumar, I. D. Moore,                    gan, G. Georgiev, W. Gins, R. P. de Groote, R. Heinke,
+     S. Nikas, H. Penttilä, D. Pitman-Weymouth, A. Raggio,              J. D. Holt, J. Hustings, Á. Koszorús, D. Leimbach, K. M.
+     S. Rinta-Antila, A. de Roubin, M. Vilen, V. Virtanen,              Lynch, G. Neyens, S. R. Stroberg, S. G. Wilkins, X. F.
+     and M. Winter, “High-precision mass measurements of                Yang, and D. T. Yordanov, Nature 607, 260 (2022).
+     the ground and isomeric states in 124,125 Ag,” (2024),        [30] J. Karthein, C. M. Ricketts, R. F. Garcia Ruiz, J. Bil-
+     arXiv:2408.14181 [nucl-ex].                                        lowes, C. L. Binnersley, T. E. Cocolios, J. Dobaczewski,
+[22] D. T. Yordanov, D. L. Balabanski, J. Bieroń, M. L. Bis-            G. J. Farooq-Smith, K. T. Flanagan, G. Georgiev,
+     sell, K. Blaum, I. Budinčević, S. Fritzsche, N. Frömm-             W. Gins, R. P. de Groote, F. P. Gustafsson, J. D. Holt,
+     gen, G. Georgiev, C. Geppert, M. Hammen, M. Kowal-                 A. Kanellakopoulos, Á. Koszorús, D. Leimbach, K. M.
+     ska, K. Kreim, A. Krieger, R. Neugart, W. Nörtershäuser,           Lynch, T. Miyagi, W. Nazarewicz, G. Neyens, P.-G.
+     J. Papuga, and S. Schmidt, Phys. Rev. Lett. 110, 192501            Reinhard, B. K. Sahoo, A. R. Vernon, S. G. Wilkins,
+     (2013).                                                            X. F. Yang, and D. T. Yordanov, Nature Physics (2024),
+[23] R. Ferrer, N. Bree, T. Cocolios, I. Darby, H. De                   10.1038/s41567-024-02612-y.
+     Witte, W. Dexters, J. Diriken, J. Elseviers, S. Franchoo,     [31] R. de Groote, D. Nesterenko, A. Kankainen, M. Bis-
+     M. Huyse, N. Kesteloot, Y. Kudryavtsev, D. Pauwels,                sell, O. Beliuskina, J. Bonnard, P. Campbell, L. Canete,
+     D. Radulov, T. Roger, H. Savajols, P. Van Duppen, and              B. Cheal, C. Delafosse, A. de Roubin, C. Devlin,
+     M. Venhart, Physics Letters B 728, 191 (2014).                     J. Dobaczewski, T. Eronen, R. Garcia Ruiz, S. Geld-
+[24] M. Hammen, W. Nörtershäuser, D. L. Balabanski, M. L.               hof, W. Gins, M. Hukkanen, P. Imgram, R. Mathieson,
+     Bissell, K. Blaum, I. Budinčević, B. Cheal, K. T. Flana-           A. Koszorús, I. Moore, I. Pohjalainen, M. Reponen,
+     gan, N. Frömmgen, G. Georgiev, C. Geppert, M. Kowal-               B. van den Borne, M. Vilén, and S. Zadvornaya, Physics
+     ska, K. Kreim, A. Krieger, W. Nazarewicz, R. Neugart,              Letters B 848, 138352 (2024).
+     G. Neyens, J. Papuga, P.-G. Reinhard, M. M. Rajabali,         [32] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-
+                                                                                                                                13
+
+     charov, E. Minaya Ramirez, D. A. Nesterenko, Y. N.                 Chinese Physics C 45, 030003 (2021).
+     Novikov, and L. Schweikhard, Phys. Rev. Lett. 110,            [48] M. Vilén, L. Canete, B. Cheal, A. Giatzoglou, R. de
+     082501 (2013).                                                     Groote, A. de Roubin, T. Eronen, S. Geldhof, A. Joki-
+[33] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,                nen, A. Kankainen, I. Moore, D. Nesterenko, H. Pent-
+     T. Eronen, M. Goncharov, M. Höcker, J. Ketter, E. M.               tilä, I. Pohjalainen, M. Reponen, and S. Rinta-Antila,
+     Ramirez, D. A. Nesterenko, Y. N. Novikov,              and         Nuclear Instruments and Methods in Physics Research
+     L. Schweikhard, Applied Physics B 114, 107 (2014).                 Section B: Beam Interactions with Materials and Atoms
+[34] D. A. Nesterenko, T. Eronen, A. Kankainen, L. Canete,              463, 382 (2020).
+     A. Jokinen, I. D. Moore, H. Penttilä, S. Rinta-Antila,        [49] D. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, and
+     A. de Roubin, and M. Vilen, The European Physical                  M. Vilen, The European Physical Journal A 57, 302
+     Journal A 54, 154 (2018).                                          (2021).
+[35] V. Koponen, J. Äystö, J. Honkanen, P. Jauho, H. Pent-         [50] C. Roux, K. Blaum, M. Block, C. Droese, S. Eliseev,
+     tilä, J. Suhonen, P. Taskinen, K. Rykaczewski, J. Żylicz,          M. Goncharov, F. Herfurth, E. M. Ramirez, D. A.
+     and C. N. Davids, Zeitschrift fur Physik A Hadrons and             Nesterenko, Y. N. Novikov, and L. Schweikhard, The
+     Nuclei 333, 339 (1989).                                            European Physical Journal D 67, 146 (2013).
+[36] J. C. Batchelder, J.-C. Bilheux, C. R. Bingham, H. K.         [51] W. Gins, R. P. de Groote, M. L. Bissell, C. G. Buitrago,
+     Carter, D. Fong, P. E. Garrett, R. Grzywacz, J. H. Hamil-          R. Ferrer, K. M. Lynch, G. Neyens, and S. Sels, Com-
+     ton, D. J. Hartley, J. K. Hwang, W. Krolas, W. D. Kulp,            puter Physics Communications 222, 286 (2018).
+     Y. Larochelle, A. Piechaczek, A. V. Ramayya, K. P.            [52] S. Cannarozzo, S. Pomp, A. Solders, A. Al-Adili,
+     Rykaczewski, E. H. Spejewski, D. W. Stracener, M. N.               A. Göök, and A. Koning, The European Physical Jour-
+     Tantawy, J. A. Winger, J. L. Wood, and E. F. Zganjar,              nal A 59, 295 (2023).
+     Phys. Rev. C 72, 044306 (2005).                               [53] J. Persson, Atomic Data and Nuclear Data Tables 99, 62
+[37] J. C. Batchelder, N. T. Brewer, R. E. Goans,                       (2013).
+     R. Grzywacz, B. O. Griffith, C. Jost, A. Korgul, S. H. Liu,   [54] H. Dahmen and S. Penselin, Zeitschrift für Physik 200,
+     S. V. Paulauskas, E. H. Spejewski, and D. W. Stracener,            456 (1967).
+     Phys. Rev. C 86, 064311 (2012).                               [55] W. Sahm and A. Schwenk, Zeitschrift für Naturforschung
+[38] Z. Janas, J. Äystö, K. Eskola, P. Jauho, A. Jokinen,               A 29, 1763 (1974).
+     J. Kownacki, M. Leino, J. Parmonen, H. Penttilä, J. Sz-       [56] T. Mertzimekis, K. Stamou, and A. Psaltis, Nuclear In-
+     erypo, and J. Żylicz, Nuclear Physics A 552, 340 (1993).           struments and Methods in Physics Research Section A:
+[39] Y. Wang, S. Rinta-Antila, P. Dendooven, J. Huikari,                Accelerators, Spectrometers, Detectors and Associated
+     A. Jokinen, V. S. Kolhinen, G. Lhersonneau, A. Niemi-              Equipment 807, 56 (2016).
+     nen, S. Nummela, H. Penttilä, K. Peräjärvi, J. Szerypo,       [57] W. Fischer, H. Hühnermann, and T. Meier, Zeitschrift
+     J. C. Wang, and J. Äystö, Phys. Rev. C 67, 064303                  für Physik A Atoms and Nuclei 274, 79 (1975).
+     (2003).                                                       [58] I. Berkes, B. Hlimi, G. Marest, E. Sayouty, R. Cousse-
+[40] J. Rissanen, V. V. Elomaa, T. Eronen, J. Hakala, A. Joki-          ment, F. Hardeman, P. Put, and G. Scheveneels, Physi-
+     nen, S. Rahaman, S. Rinta-Antila, and J. Äystö, The                cal Review C 30, 2026 (1984).
+     European Physical Journal A 34, 113 (2007).                   [59] B. Ohayon, J. E. Padilla-Castillo, S. C. Wright, G. Mei-
+[41] P. Karvonen, I. Moore, T. Sonoda, T. Kessler, H. Pent-             jer, and B. K. Sahoo, Phys. Rev. Res. 6, 033040 (2024).
+     tilä, K. Peräjärvi, P. Ronkanen, and J. Äystö, Nuclear        [60] H. Penttilä, J. Äystö, P. Jauho, A. Jokinen, J. M. Par-
+     Instruments and Methods in Physics Research Section B:             monen, P. Taskinen, K. Eskola, M. Leino, P. Dendooven,
+     Beam Interactions with Materials and Atoms 266, 4794               and C. N. Davids, Physica Scripta T32, 38 (1990).
+     (2008).                                                       [61] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,
+[42] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Camp-            Chinese Physics C 45, 030001 (2021).
+     bell, and E. Cochrane, Nucl. Instrum. Meth. Phys. Res.        [62] J. C. Batchelder, J. L. Wood, P. E. Garrett, K. L.
+     A 469, 244 (2001).                                                 Green, K. P. Rykaczewski, J. C. Bilheux, C. R. Bing-
+[43] T. Eronen, V. S. Kolhinen, V. V. Elomaa, D. Gorelov,               ham, H. K. Carter, D. Fong, R. Grzywacz, J. H. Hamil-
+     U. Hager, J. Hakala, A. Jokinen, A. Kankainen, P. Kar-             ton, D. J. Hartley, J. K. Hwang, W. Krolas, W. D. Kulp,
+     vonen, S. Kopecky, I. D. Moore, H. Penttilä, S. Rahaman,           Y. Larochelle, A. Piechaczek, A. V. Ramayya, E. H. Spe-
+     S. Rinta-Antila, J. Rissanen, A. Saastamoinen, J. Sz-              jewski, D. W. Stracener, M. N. Tantawy, J. A. Winger,
+     erypo, C. Weber, and J. Äystö, The European Physical               and E. F. Zganjar, Phys. Rev. C 80, 054318 (2009).
+     Journal A 48, 46 (2012).                                      [63] M.-G. Porquet, T. Venkova, A. Astier, A. Bauchet, I. De-
+[44] R. de Groote, A. de Roubin, P. Campbell, B. Cheal,                 loncle, N. Buforn, L. Donadille, O. Dorvaux, B. J. P. Gall,
+     C. Devlin, T. Eronen, S. Geldhof, I. Moore, M. Reponen,            S. Lalkovski, R. L. as, M. Meyer, A. Minkova, A. Prévost,
+     S. Rinta-Antila, and M. Schuh, Nuclear Instruments and             N. Redon, N. Schulz, and O. Stézowski, The European
+     Methods in Physics Research Section B: Beam Interac-               Physical Journal A - Hadrons and Nuclei 18, 25 (2003).
+     tions with Materials and Atoms 463, 437 (2020).               [64] Y. Kim, S. Biswas, M. Rejmund, A. Navin, A. Lemas-
+[45] G. Savard, S. Becker, G. Bollen, H. J. Kluge, R. B.                son, S. Bhattacharyya, M. Caamaño, E. Clément, G. de
+     Moore, T. Otto, L. Schweikhard, H. Stolzenberg, and                France, and B. Jacquot, Physics Letters B 772, 403
+     U. Wiess, Phys. Lett. A 158, 247 (1991).                           (2017).
+[46] T. Eronen, V.-V. Elomaa, U. Hager, J. Hakala, A. Joki-        [65] B. Fogelberg, A. Bäcklin, and T. Nagarajan, Physics
+     nen, A. Kankainen, S. Rahaman, J. Rissanen, C. Weber,              Letters B 36, 334 (1971).
+     and J. Äystö, Nucl. Instrum. Meth. Phys. Res. B 266,          [66] E. H. Wang, J. H. Hamilton, A. V. Ramayya, Y. X. Liu,
+     4527 (2008).                                                       H. J. Li, A. C. Dai, W. Y. Liang, F. R. Xu, J. K. Hwang,
+[47] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,               S. H. Liu, N. T. Brewer, Y. X. Luo, J. O. Rasmussen,
+     Y. Sun, S. J. Zhu, G. M. Ter-Akopian, and Y. T. Oganes-           Zeitschrift für Physik A Atomic Nuclei 326, 121 (1987).
+     sian, Phys. Rev. C 95, 064311 (2017).                        [79] R. Chaney and M. McDermott, Physics Letters A 29,
+[67] J. C. Hill, BNL-50847; CONF-771078- , 169 (1978).                 103 (1969).
+[68] K. Fritzs and K. Griffiths, Radiochimica Acta 7, 59          [80] W. G. Proctor, Phys. Rev. 79, 35 (1950).
+     (1967).                                                      [81] A. Ortiz Cortes, Palladium: a Study of Nuclear Deforma-
+[69] H. V. Weiss, J. M. Fresco, and W. L. Reichert, Phys.              tion of a Refractory Element. Laser Spectroscopy at the
+     Rev. 172, 1266 (1968).                                            IGISOL, Ph.D. thesis, University of Jyväskylä (2023),
+[70] K. L. G. Heyde, “The nuclear shell model,” in The Nu-             http://urn.fi/URN:ISBN:978-951-39-9287-3.
+     clear Shell Model: Study Edition (Springer Berlin Hei-       [82] M. Anselment, K. Bekk, A. Hanser, H. Hoeffgen,
+     delberg, Berlin, Heidelberg, 1994) pp. 58–154.                    G. Meisel, S. Göring, H. Rebel, and G. Schatz, Phys-
+[71] A. Winnacker, H. Ackermann, D. Dubbers, M. Grupp,                 ical Review C 34, 1052 (1986).
+     P. Heitjans, and H.-J. Stöck-Mann, Nuclear Physics A         [83] C. Piller, C. Gugler, R. Jacot-Guillarmod, L. Schaller,
+     261, 261 (1976).                                                  L. Schellenberg, H. Schneuwly, G. Fricke, T. Hennemann,
+[72] V. V. Golovko, I. S. Kraev, T. Phalet, B. Delauré,                and J. Herberz, Physical Review C 42, 182 (1990).
+     M. Beck, V. Y. Kozlov, S. Coeck, F. Wauters, P. Her-         [84] F. Dimmling, D. Riegel, K.-G. Rensfelt, and C.-J. Her-
+     zog, C. Tramm, D. Zákoucký, D. Vénos, D. Srnka,                   rlander, Physics Letters B 55, 293 (1975).
+     M. Honusek, U. Köster, and N. Severijns, Phys. Rev.          [85] F. Le Blanc, L. Cabaret, E. Cottereau, J. Crawford,
+     C 81, 054323 (2010).                                              S. Essabaa, J. Genevey, R. Horn, G. Huber, J. Lassen,
+[73] B. Greenebaum and E. A. Phillips, Phys. Rev. C 9, 2028            J. Lee, G. Le Scornet, J. Obert, J. Oms, A. Ouchrif,
+     (1974).                                                           J. Pinard, B. Roussie‘re, J. Sauvage, and D. Verney,
+[74] R. Eder, E. Hagn, and E. Zech, Phys. Rev. C 31, 190               Nuclear Physics A 734, 437 (2004).
+     (1985).                                                      [86] R. P. de Groote, M. L. Bissel, T. E. Cocolios, B. S.
+[75] U. Dinger, J. Eberz, G. Huber, R. Menges, R. Kirchner,            Cooper, K. Flanagan, S. Franchoo, R. F. G. Ruiz,
+     O. Klepper, T. Kühl, and D. Marx, Nuclear Physics A               R. Heinke, J. Johnson, A. Koszorús, Y. C. Liu,
+     503, 331 (1989).                                                  G. Neyens, F. P. Gustafsson, C. M. Ricketts, M. Re-
+[76] P. Spence and M. McDermott, Physics Letters A 42, 273             ponen, S. W. Bai, A. R. Vernon, S. G. Wilkins, and
+     (1972).                                                           X. F. Yang, Collinear resonance ionization spectroscopy
+[77] J. Eberz, U. Dinger, G. Huber, H. Lochmann, R. Menges,            of silver between N=50 and N=82 , Tech. Rep. (CERN,
+     R. Neugart, R. Kirchner, O. Klepper, T. Kühl, D. Marx,            Geneva, 2020).
+     G. Ulm, and K. Wendt, Nuclear Physics A 464, 9 (1987).       [87] T. E. Cocolios, Absolute charge radii of radioactive iso-
+[78] J. Eberz, U. Dinger, G. Huber, H. Lochmann, R. Menges,            topes measured by muonic x ray spectroscopy at PSI ,
+     G. Ulm, R. Kirchner, O. Klepper, T. Kühl, and D. Marx,            Tech. Rep. (CERN, Geneva, 2020).
+Supplementary Material: Binding energies, charge radii, spins and moments: odd-odd
+                   Ag isotopes and discovery of a new isomer
+    B. van den Borne,1, ∗ M. Stryjczyk,2 R. P. de Groote,1, 2 A. Kankainen,2 D.A. Nesterenko,2 L. Al Ayoubi,2, 3
+ P. Ascher,4 O. Beliuskina,2 M.L. Bissell,5 J. Bonnard,6, 7 P. Campbell,5 L. Canete,2, † B. Cheal,8 C. Delafosse,2, ‡
+A. de Roubin,2, 4, § C. S. Devlin,8 T. Eronen,2 R.F. Garcia Ruiz,9 S. Geldhof,2, ¶ M. Gerbaux,4 W. Gins,2 S. Grévy,4
+     M. Hukkanen,2, 4 A. Husson,4 P. Imgram,10, ∗∗ Á. Koszorús,8, ∗∗ R. Mathieson,8 I.D. Moore,2 G. Neyens,1
+I. Pohjalainen,2 M. Reponen,2 S. Rinta-Antila,2 M. Vilen,2 V. Virtanen,2 A.P. Weaver,11, †† and A. Zadvornaya2, ‡‡
+           1
+            KU Leuven, Instituut voor Kern- en Stralingsfysica, Celestijnenlaan 200D, B-3001 Leuven, Belgium
+                            2
+                              University of Jyvaskyla, Department of Physics, Accelerator laboratory,
+                                  P.O. Box 35(YFL) FI-40014 University of Jyvaskyla, Finland
+                             3
+                               Université Paris Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+                 4
+                   Université de Bordeaux, CNRS, LP2I Bordeaux, UMR 5797, F-33170 Gradignan, France
+        5
+          Department of Physics and Astronomy, University of Manchester, Manchester M13 9PL, United Kingdom
+                6
+                  Department of Physics, University of York, Heslington, York YO10 5DD, United Kingdom
+                                7
+                                  Université de Lyon, Institut de Physique des 2 Infinis de Lyon,
+                             IN2P3-CNRS-UCBL, 4 rue Enrico Fermi, 69622 Villeurbanne, France
+                    8
+                      Department of Physics, University of Liverpool, Liverpool L69 7ZE, United Kingdom
+                        9
+                          Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA
+                10
+                   Institut für Kernphysik, Technische Universität Darmstadt, D-64289 Darmstadt, Germany
+                                      11
+                                         School of Computing, Engineering and Mathematics,
+                                   University of Brighton, Brighton BN2 4GJ, United Kingdom
+
+
+
+
+∗ bram.vandenborne@kuleuven.be
+† Present address: Northeastern University London, Devon House,     58 St Katharine’s Way, E1W 1LP, London, United Kingdom
+                                                                                                                                15
+
+V.    ADDITIONAL RESULTS ON ODD-EVEN AG                           the sum of the integrals of all hyperfine transitions for all
+                                                                  hyperfine spectra of a nuclear state j, is calculated with
+   Results obtained from the same experimental cam-               Eq. 8. Mj is corrected for the acquisition time and for
+paign as this work on odd-even 113−121 Ag have been par-          Racah intensity via the NRacahh factor defined in Eq.
+tially published before in Refs. [27, 31]. Here we provide        9. The idea behind Eq. 8 is that nuclear states with the
+the A-parameters, isotope shifts, and changes in mean-            same production rate will result in the same Mj insen-
+squared radii not published before (see Table III).               sitive to the nuclear spin I, the chosen transition h, and
+                                                                  the acquisition time i. The relative yield was calculated
+                                                                  using Eq. 10.
+Table III. Complementary results of the laser spectroscopy
+study from Ref. [27, 31] with their spins and parities I π .                   m=#transitions            Ns
+Columns A and δν show the hyperfine A-constants and iso-                          X                1     X  integralhi
+tope shifts of the hyperfine spectra. δ⟨r2 ⟩109,A shows the            Mj =                            ×                       (8)
+                                                                                                NRacahh i=0 timei
+change in mean-squared radii, calculated using 109 Ag as a                          h=0
+reference. Statistical and systematic errors are given in nor-                                           Racahh
+mal and square brackets, respectively.
+                                                                                  NRacahh = P                                  (9)
+                                                                                                   k=all transitions Racahk
+      Nuclide I π  A(P3/2 ) δν        δ⟨r2 ⟩109,A                                                                MI
+                                                                                       Relative yieldI = P                    (10)
+                   (MHz)     (MHz)    (fm2 )                                                                  j=0,4,7 Mj
+      113
+          Agm 7/2+ 173.7(13) −650(5) 0.3147(14)[45]
+      115
+          Agm 7/2+ 173.5(7) −888(8) 0.446(2)[6]                   The integralhi is the integral of the transition h in the
+      117
+          Agm 7/2+ 172.5(4) −1077(18) 0.561(5)[8]                 spectrum i, Ns is the total number of scans of a nuclear
+      119
+          Agm 7/2+ 177.2(5) −1249(26) 0.669(7)[10]                state j, NRacahh is the normalized Racah intensity of
+      121
+          Ag 7/2+ 172.5(16) −1355(5) 0.7570(14)[110]              the transition h and timei is the acquisition time of the
+                                                                  spectrum i. Then to retrieve the relative yield of a nu-
+                                                                  clear state I Eq. 10 was used, where the sum is over the
+                                                                  spins of all measured nuclear states. In total, there were
+                                                                  four hyperfine spectra measured and eight different sets
+        VI. EXTRACTION OF RELATIVE                                of transitions were evaluated. The statistical error on
+     PRODUCTION YIELDS FROM HYPERFINE                             each set is derived by calculating the standard deviation
+                 SPECTRA                                          between integral  hi
+                                                                                       for the different spectra i.
+                                                                              timei
+                                                                     These results are shown in Table IV together with the
+   The relative production yields were approximated by            ratio for the assigned level order. We note there is some
+comparing the integration of hyperfine peaks, i.e. transi-        spread on the obtained results in Table IV, likely due to
+tions, for different nuclear states. First, the background        the Racah intensity approximation used in the calcula-
+was subtracted from every spectrum. Then, Mj which is             tion.
+
+
+
+
+‡ Present address: Université Paris Saclay, CNRS/IN2P3, IJCLab,
+                                                                  ∗∗ Present address: KU Leuven, Instituut voor Kern- en Stralings-
+  91405 Orsay, France                                                fysica, B-3001 Leuven, Belgium
+§ Present address: Université de Caen Normandie, ENSICAEN,
+                                                                  †† Present  address: TRIUMF, 4004 Wesbrook Mall, Vancouver,
+  CNRS/IN2P3, LPC Caen UMR6534, F-14000 Caen, France                 British Columbia V6T 2T3, Canada
+¶ Present address: GANIL, CEA/DRF-CNRS/IN2P3, B.P. 55027,
+                                                                  ‡‡ Present address: University of Edinburgh, Edinburgh EH9 3FD,
+  14076 Caen, France                                                 United Kingdom
+                                                                                                                         16
+
+
+Table IV. Results of the relative production yields with the first column showing the chosen transitions for each state, the
+second column showing the relative production yields, and the last column the ratio of the assigned level order.
+                 Chosen hyperfine transitions to integrate   Relative production yield (%)     Ratio
+                         +                          −              −        +          −
+                    I=4                        I=7            I=0      I=4       I=7       Spin 4/(1 + 7)
+            9/2 → 11/2 + 7/2 → 5/2 15/2 → 17/2 + 13/2 → 11/2 8.9(10) 30.8(35)     60(4)       0.45(6)
+            9/2 → 11/2 + 7/2 → 5/2 15/2 → 15/2 + 13/2 → 11/2 10.6(10) 36.5(35)    53(4)       0.57(7)
+            9/2 → 11/2 + 7/2 → 5/2 15/2 → 17/2 + 13/2 → 13/2 9.3(10) 32.1(35)     59(4)       0.47(6)
+            9/2 → 11/2 + 7/2 → 5/2 15/2 → 15/2 + 13/2 → 13/2 11.1(10) 38.3(33) 50.6(33)       0.62(6)
+            9/2 → 9/2 + 7/2 → 5/2 15/2 → 17/2 + 13/2 → 11/2 9.5(11) 26.4(29) 64.0(35)         0.36(4)
+            9/2 → 11/2 + 7/2 → 7/2 15/2 → 17/2 + 13/2 → 11/2 9.3(10) 28.1(34)     63(4)       0.39(5)
+            9/2 → 9/2 + 7/2 → 7/2 15/2 → 17/2 + 13/2 → 11/2 9.9(11) 23.5(26) 66.6(34)         0.31(4)
+            9/2 → 9/2 + 7/2 → 7/2 15/2 → 15/2 + 13/2 → 13/2 12.6(11) 30.0(24) 57.4(29)        0.42(4)
+                                Average                      10.2(4) 30.7(11) 59.1(13) 0.443(18)
+

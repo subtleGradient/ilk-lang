@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/private/var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/tmp.bbANFHjEFz/temp.py", line 2474, in <module>
+    main()
+    ~~~~^^
+  File "/private/var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/tmp.bbANFHjEFz/temp.py", line 2295, in main
+    (np.vstack([zq_b, [[0.0, 0.0, 1.30]]]), b7_b, sp7_b,
+                                                  ^^^^^
+NameError: name 'sp7_b' is not defined. Did you mean: 'sp7_a'?

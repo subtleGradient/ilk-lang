@@ -1,0 +1,71 @@
+== cake job d20261207-181833-dea5f7, lane pool-cake: exited rc=0
+== cake 2026-12-07 18:18:38: pool-cake$ bash nuclear/theory/results/ilk-shared-pool-work/hosts.sh nuclear/theory/results/ilk-shared-pool-work/cake 
+threads before and after load/unload: -1 -1
+pooltest: ok
+{"host": "cake", "machine": "arm64", "tiers": ["c99"], "m05_projections": {"compared": 40, "differ": 0}, "m04_arrays": {"compared": 382, "differ": 0}, "vexp_values": {"compared": 4100000, "differ": 0}}
+PASS common:vexp/c99@darwin-arm64          16 cases  worst excess over tol -2.66e-320  (0.0s)
+PASS m05core:vexp/c99@darwin-arm64         16 cases  worst excess over tol -2.66e-320  (0.0s)
+PASS m05core:parfor/c99@darwin-arm64       60 cases  worst excess over tol +0.00e+00  (0.0s)
+PASS m05core:svd/c99@darwin-arm64          12 cases  worst excess over tol -7.67e-12  (0.0s)
+     golden: 20 projections · max relative difference 4.66e-12 vs upstream Python · failures 0
+PASS m05core:proj/c99@darwin-arm64         20 cases  worst excess over tol -9.96e-13  (97.6s)
+PASS m04core:vexp/c99@darwin-arm64         16 cases  worst excess over tol -2.66e-320  (0.0s)
+PASS m04core:parfor/c99@darwin-arm64       60 cases  worst excess over tol +0.00e+00  (0.0s)
+PASS m04core:vsincos/c99@darwin-arm64      18 cases  worst excess over tol -1.19e-16  (0.0s)
+PASS m04core:csvd/c99@darwin-arm64         21 cases  worst excess over tol -4.54e-14  (0.0s)
+     golden: 19 calls · max relative difference 1.34e-11 vs upstream Python · failures 0
+PASS m04core:slater/c99@darwin-arm64       19 cases  worst excess over tol -2.82e-14  (36.0s)
+     golden: 12 calls · max relative difference 2.27e-14 vs upstream Python · failures 0
+PASS m04core:box/c99@darwin-arm64          12 cases  worst excess over tol -2.73e-10  (0.3s)
+     golden: 8 calls · max relative difference 3.53e-15 vs upstream Python · failures 0
+PASS m04core:gordon/c99@darwin-arm64        8 cases  worst excess over tol +0.00e+00  (0.3s)
+     golden: 13 calls · max relative difference 1.99e-14 vs upstream Python · failures 0
+PASS m04core:r2/c99@darwin-arm64           13 cases  worst excess over tol -4.94e-11  (0.5s)
+     golden: 6 calls · max relative difference 2.22e-13 vs upstream Python · failures 0
+PASS m04core:q2/c99@darwin-arm64            6 cases  worst excess over tol -3.96e-12  (2.6s)
+== 2026-12-07 18:21:25: exit 0
+== files written by the job (first 40; --fetch brings them back):
+     proto/build/m05core/scratch/binding.json
+     proto/build/m05core/scratch/gen/ilk.h
+     proto/build/m05core/scratch/libm05core.dylib
+     proto/build/m05core/scratch/m05core.c
+     proto/build/m04core/scratch/binding.json
+     proto/build/m04core/scratch/gen/ilk.h
+     proto/build/m04core/scratch/m04core.c
+     proto/build/m04core/scratch/libm04core.dylib
+     proto/build/common/scratch/common.c
+     proto/build/common/scratch/binding.json
+     proto/build/common/scratch/metal/metalcheck
+     proto/build/common/scratch/metal/gelu.metal
+     proto/build/common/scratch/metal/colscale.metal
+     proto/build/common/scratch/metal/metalcheck.c
+     proto/build/common/scratch/metal/gemm.metal
+     proto/build/common/scratch/metal/expneg.metal
+     proto/build/common/scratch/metal/softmax.metal
+     proto/build/common/scratch/common_metal.c
+     proto/build/common/scratch/gen/metal/ilk_gemm.h
+     proto/build/common/scratch/gen/metal/ilk_gelu.h
+     proto/build/common/scratch/gen/metal/ilk_colscale.h
+     proto/build/common/scratch/gen/metal/ilk_softmax.h
+     proto/build/common/scratch/gen/metal/ilk_expneg.h
+     proto/build/common/scratch/gen/ilk_metal.h
+     proto/build/common/scratch/gen/ilk.h
+     proto/build/common/scratch/libcommon.dylib
+     proto/build/common/scratch/common.s
+     proto/build/common/scratch/libcommon_metal.dylib
+     proto/ledger.json
+     nuclear/theory/results/ilk-shared-pool-work/cake/pooltest
+     nuclear/theory/results/ilk-shared-pool-work/cake/bits.json
+     nuclear/theory/results/ilk-shared-pool-work/cake/pooltest.txt
+     nuclear/theory/results/ilk-shared-pool-work/cake/parfor.so
+merged 30 records for darwin-arm64 (common), darwin-arm64 (m04core), darwin-arm64 (m05core)
+skipped linux-x86_64 (common): theirs checked 2026-12-06 03:25, ours 2026-12-06 03:25 (theirs is not newer: a copy, or already merged)
+skipped darwin-arm64 (dllm): theirs checked 2026-12-06 09:12, ours 2026-12-06 09:12 (theirs is not newer: a copy, or already merged)
+skipped linux-x86_64 (dllm): theirs checked 2026-12-06 10:12, ours 2026-12-06 10:12 (theirs is not newer: a copy, or already merged)
+skipped darwin-arm64 (hlike): theirs checked 2026-12-07 03:44, ours 2026-12-07 03:44 (theirs is not newer: a copy, or already merged)
+skipped linux-x86_64 (hlike): theirs checked 2026-12-07 03:44, ours 2026-12-07 03:44 (theirs is not newer: a copy, or already merged)
+skipped linux-x86_64 (m04core): theirs checked 2026-12-07 18:11, ours 2026-12-07 18:11 (theirs is not newer: a copy, or already merged)
+skipped linux-x86_64 (m05core): theirs checked 2026-12-07 15:10, ours 2026-12-07 15:10 (theirs is not newer: a copy, or already merged)
+skipped darwin-arm64 (mayaz): theirs checked 2026-12-06 03:23, ours 2026-12-06 03:23 (theirs is not newer: a copy, or already merged)
+skipped linux-x86_64 (mayaz): theirs checked 2026-12-06 03:33, ours 2026-12-06 03:33 (theirs is not newer: a copy, or already merged)
+== fetched nuclear/theory/results/ilk-shared-pool-work/cake

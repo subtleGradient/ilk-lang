@@ -1,0 +1,10 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261226 --n 3 --strata existence --boost-holes 4 --focus exotic_atom,hypernucleus:40
+# boost-holes: counts come from draws-<seed>.csv logs with seed < 20261226 only, so this file replays exactly; see coverage.py
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,exotic-sigma-nuc-2-1,existence,hypernucleus,Sigma 4He (3 nucleons + Sigma),3,0.13,exotic_hyper,observed
+2,exotic-dtmu,existence,exotic_atom,muonic molecular ion d t mu (muon-catalysed fusion),5,0.145,exotic_hyper,observed
+3,exotic-lambda-nuc-1-1,existence,hypernucleus,hypertriton (Lambda 3H),5,0.216,exotic_hyper,observed 1950s

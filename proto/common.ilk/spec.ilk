@@ -89,3 +89,26 @@
 \law    x[:, :L] = rope_heads_rows(x[:, :L], cs[:, :L], sn[:, :L], H, hd)
 \ev     rand 24: H ∈ {1, 2, 8, 16}; hd ∈ {2, 64, 128}; L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6
 \cap    leaf · reads cs sn · rewrites x in place · no syscalls, no globals · pre: hd even
+
+== vectors and threads
+\in     What a compiled kernel needs that is not the model: a vector exponential and a pool of threads.
+        vexp moved here from m05core.ilk unchanged (2026-12-07); parfor is the check of the thread pool,
+        impl/c99/_par.h, which moved here with it and now keeps its threads. UNRATIFIED.
+
+-- col vexp : out i32 w[n,2] · in f32 x[n] · int n
+\in     exp of n inputs (widened to binary64) by a vector polynomial; w holds the n binary64 results.
+        Below -708 the result is 0 (no subnormals).
+\law    w.astype(np.int32).view(np.float64)[:, 0] = np.exp(x)
+\ev     rand 8: n ∈ {1, 2, 3, 5, 64, 1000, 4096, 65537}; x ~ U(-700, 0) · tol abs 0, rel 4.5e-16
+        rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-745, -700) · tol abs 4e-304, rel 4.5e-16
+        rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-1, 1) · tol abs 0, rel 4.5e-16
+\cap    x finite and at most 709. n*2 writable i32s, 8-byte aligned.
+
+-- col parfor : out i32 w[n] · int n · int grain · int nthreads · int rounds
+\in     `rounds` successive calls of the thread pool over n items, on varying thread counts; item i of round r turns
+        its own slot w[i] into 3 w[i] + i + r (mod 2^32), starting from 0. A skipped, repeated or late item, or a
+        call that returns early, changes the result. INT32_MIN in w[0] reports a failed call.
+\law    w[:n] = (((np.arange(n)[:, None] + np.arange(rounds)) * 3 ** np.arange(rounds)[::-1]).sum(1)).astype(np.int32)
+\ev     rand 60: n ∈ {1, 2, 7, 64, 1000, 4096}; grain ∈ {1, 3, 64}; nthreads ∈ {0, 1, 2, 5, 16, 300}; rounds ∈ {1, 2, 5, 16} · tol abs 0, rel 0
+\cap    n >= 1, grain >= 1, rounds >= 0. Writes w[:n] only. Starts up to 255 pthreads, which stay for the life of the
+        library; keeps the pool's state in globals; allocates 64 bytes of scratch per working thread and call.

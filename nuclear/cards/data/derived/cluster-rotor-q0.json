@@ -1,0 +1,196 @@
+{
+ "machine": "cluster-rotor-q0",
+ "property": "intrinsic_quadrupole_moment",
+ "upstream_rev": "d2bda8d83b861568d0b79c8ab5d3c7d25769c766",
+ "assumptions": [
+  "A1",
+  "A8",
+  "A11",
+  "A13",
+  "A27",
+  "A28",
+  "A29",
+  "A-CR-1",
+  "A-CR-2",
+  "A-CR-3",
+  "A-CR-4",
+  "A-CR-5",
+  "A-CR-6"
+ ],
+ "label": "derived",
+ "inputs": {
+  "alpha_bond_geometry_sha256": "d8eeadfb3c49e196f010098e5913da66807ead81b0ba2f73b255680dedc22bad",
+  "variant": "raw geometry, Plebanski Sigma_bar=0.240, lowest symmetry-allowed J=2 rotor state",
+  "prereg": "nuclear/theory/results/cluster-rotor-prereg.md"
+ },
+ "values": {
+  "nuc-4-4": {
+   "value": 0.35279,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-6-6": {
+   "value": -0.35279,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-8-8": {
+   "value": 0.0,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-10-10": {
+   "value": 0.77617,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-12-12": {
+   "value": 0.93343,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-14-14": {
+   "value": -1.00797,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-16-16": {
+   "value": -1.29928,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-18-18": {
+   "value": -1.33276,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-20-20": {
+   "value": -1.18068,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-22-22": {
+   "value": -1.11703,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-24-24": {
+   "value": -0.76434,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-26-26": {
+   "value": 0.0,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-28-28": {
+   "value": 1.31048,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-30-30": {
+   "value": -1.32725,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-32-32": {
+   "value": -0.26456,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-34-34": {
+   "value": 1.50103,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-36-36": {
+   "value": -1.48952,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-38-38": {
+   "value": 0.0,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-40-40": {
+   "value": 2.01097,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-42-42": {
+   "value": 3.34877,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-44-44": {
+   "value": 4.5223,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-46-46": {
+   "value": 4.33217,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-48-48": {
+   "value": 4.44249,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-50-50": {
+   "value": -4.6352,
+   "unc": null,
+   "unit": "b",
+   "in_fit": false,
+   "unc_calibrated": false
+  }
+ }
+}

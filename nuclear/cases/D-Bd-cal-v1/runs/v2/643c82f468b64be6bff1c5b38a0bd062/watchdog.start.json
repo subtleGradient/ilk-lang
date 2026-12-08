@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "/home/tom/ilk-lanes/.venv-ref/bin/python",
+    "-c",
+    "import time; time.sleep(10)"
+  ],
+  "cap_s": 0.15,
+  "time_ns": 1796595547550044804
+}

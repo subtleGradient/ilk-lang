@@ -1,0 +1,608 @@
+                                                 TITAN mass measurements of neutron-rich Cs, Ba and r-process lanthanide
+                                                                             abundances
+                                          T.-H. Yeh,1 J.D. Cardona,1, 2 Y. Wang,1, 3 J. Ash,1 B. Ashrafkhani,1, 4 I. Belosovic,1 J. Bergmann,5 E. Dunling,1 L.
+                                          Egoriti,1, 3 G. Gelinas,1, 4 G. Gwinner,2 Z. Hockenbery,1 C. Izzo,1 A. Jacobs,1, 3 S. Kakkar,1, 2 B. Kootte,1, 2 E. M.
+                                          Lykiardopoulou,1, 3 T. Murböck,1 A. Mollaebrahimi,1, 5, 6 A. Ridley,1, 7 S. F. Paul,1 W. S. Porter,1, 3 M. P. Reiter,8
+                                             J. Ringuette,1, 9 R. Simpson,1, 3 C. Walls,1, 2 M. R. Mumpower,10, 11 N. Vassh,1, ∗ and A.A. Kwiatkowski1, 12
+                                                                   1
+                                                                   TRIUMF, 4004 Wesbrook Mall, Vancouver, British Columbia V6T 2A3, Canada
+                                                          2
+                                                             Dept. of Physics & Astronomy, University of Manitoba, Winnipeg, MB R3T 2N2, Canada
+                                                                      3
+                                                                        Department of Physics and Astronomy, University of British Columbia,
+                                                                                    Vancouver, British Columbia, V6T 1Z1, Canada
+                                                         4
+                                                           Department of Physics and Astronomy, University of Calgary, Calgary, AB, T2N 1N4, Canada
+                                                                 5
+                                                                   Physikalisches Institut, Justus-Liebig-Universität Gießen, 35392 Gießen, Germany
+                                                               6
+                                                                 GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                                                 7
+                                                                                   Dept. of Physics, University of Surrey, Surrey, UK
+                                                       8
+                                                         School of Physics and Astronomy,University of Edinburgh, Edinburgh, EH9 3FD, United Kingdom
+                                                                              9
+                                                                                Dept. of Physics and Astronomy, Golden, Colorado, USA
+                                                              10
+                                                                 Department of Physics, University of Notre Dame, Notre Dame, Indiana 46556, USA
+                                                 11
+                                                    Center for Theoretical Astrophysics, Los Alamos National Laboratory, Los Alamos, New Mexico 87545, USA
+                                                            12
+                                                               Dept. of Physics & Astronomy, University of Victoria, Victoria, BC V8P 5C2, Canada
+                                                                                                 (Dated: August 7, 2026)
+
+
+
+
+arXiv:2608.05476v1 [nucl-th] 5 Aug 2026
+                                                         We present measurements for the masses of five neutron-rich isotopes, 149−151 Cs and 151,152 Ba,
+                                                       probed for the first time by TITAN at TRIUMF with time-of-flight measurement techniques. We
+                                                       propagate these masses to the nuclear reaction and decay data required for the simulation of the rapid
+                                                       neutron capture process (r-process) nucleosynthesis in neutron star mergers. We show that these
+                                                       neutron-rich masses affect the abundance predictions near mass number A ∼ 148−152 corresponding
+                                                       to lanthanide element abundances at Z = 60, 62 and 63. We demonstrate that these new TITAN
+                                                       masses smooth out the odd-even effect in isotopic abundance predictions near A ∼ 150 in both fission
+                                                       cycling astrophysical conditions and conditions that do not reach actinides. We further show that
+                                                       these new masses adjust how fission fragments settle into place when forming the final abundances,
+                                                       and consider the effect on comparisons with stellar abundance ratios such as [Ag/Eu], [Sm/Eu], and
+                                                       [Nd/Eu].
+
+
+                                                              I.   INTRODUCTION                             key lanthanide species such as Eu and Nd are final-
+                                                                                                            ized. Although many distinct types of ejecta are possible
+                                             Abundance patterns of elements and isotopes in stars           from neutron star mergers, one defining characteristic is
+                                          and our Sun have been used to decipher the ultimate               whether the conditions present in the ejecta host fission.
+                                          origin of elements for decades [1–6]. In particular, lan-         If the ejecta conditions support production of actinides
+                                          thanide elements display interesting stellar abundance            (e.g. conditions are neutron rich enough for neutron cap-
+                                          trends that have been argued to point to fission cycling          tures to reach nuclei with Z > 88), then fission fragments
+                                          as a source of the so-called ‘robustness’ of lanthanide           can be populated. These fission fragments then have an
+                                          abundances [7–12]. Additionally, correlations between             imprint on the final abundance pattern of the ejecta from
+                                          lanthanides like Eu and Ag provide hints that the two             an r-process event, which can then be observed later on
+                                          elements can be co-produced [13, 14]. Lanthanide prop-            the surface of stars that bear the mark of events that
+                                          erties and abundances also play a key role in conclusions         enriched their gasses. If actinide elements cannot be pro-
+                                          that the electromagnetic counterpart of the GW170817              duced (e.g. conditions are insufficiently neutron rich),
+                                          neutron star merger pointed to the production of heavy            then the relative abundances of the lanthanides are in-
+                                          elements in this astrophysical event [15–19]. Thus, lan-          fluenced by mass trends that are more local (i.e. near
+                                          thanide abundances and abundance ratios serve an illu-            similar mass numbers), as well as the properties of lighter
+                                          minating role, and they have notable ties to traces of            species such as near N =82 that are the seeds that can
+                                          fission in astrophysical scenarios.                               ultimately go on to populate the lanthanides. There-
+                                             With the prospect of refining our interpretation of            fore, experimental measurements can impact the inter-
+                                          lanthanide abundances, we consider rapid neutron cap-             pretation of Solar and stellar abundances by refining the
+                                          ture (r-process) nucleosynthesis in neutron star merg-            nuclear data impacting lanthanide production in the r
+                                          ers and explore the details of how the abundances of              process.
+                                                                                                              To provide such constraints on lanthanide abundances,
+                                                                                                            we use the multiple-reflection time-of-flight mass spec-
+                                          ∗ Contact author: nvassh@triumf.ca
+                                                                                                            trometer (MR-TOF-MS) at TITAN at TRIUMF to per-
+                                                                                                                           2
+
+form mass measurements of 149−151 Cs (Z = 55, N =             ing.
+94, 95, 96) and 151,152 Ba (Z = 56, N = 95, 96) isotopes.
+These measurements push the bounds of experimentally
+probed species into a presently desolate region of the nu-
+clear chart where isotopes with N > 95 have previously
+not been reached below element number Z < 58.
+   We present the mass values of these newly probed
+species as well as the experimental method used to de-
+termine these masses in Sec. II. In Sec. III we consider
+the nuclear structure implications and propagate these
+new mass measurements to the neutron capture, β-decay
+and neutron separation energies that enter r-process cal-
+culations. In Sec. IV, we show results for r-process abun-
+dance calculations both in cases that host fission and in
+cases that do not in order to evaluate how Cs and Ba
+nuclear properties influence the freshly deposited fission
+fragments when forming the final r-process abundances.
+We conclude in Sec. V.
+
+
+   II.   MASS MEASUREMENTS WITH TITAN
+                                                              FIG. 1. TOF spectrum for A=151, with the TOF converted
+   The cesium and barium isotopes measured during this        into mass m. So-called re-trapping [27] reduced the lan-
+experiment were produced at the TRIUMF Isotope Sep-           thanide contamination to reveal fully resolved Cs and Ba
+arator and Accelerator facility (ISAC) [20] during the        peaks. With the hyper-EMG fit [31] to the data in red.
+initial use of the new proton to neutron converter target
+[21]. An 80 µA proton beam at an energy of 480 MeV
+impinged onto a p-to-n target to produce rare nuclei via      Nuclide Mass Calibrant    TITAN      AME2020        TITAN−AME
+neutron-induced fission on natural uranium. Through            149 Cs     149 Sm       -43406(21) -43300#(400#)    -105(401)
+surface ionization Cs and Ba were produced. After the          149 Ba     149 Sm       -52809(42)   -52831(2.5)      22(42)
+neutron-induced fission products leave the target, the ra-     150 Cs     150 Sm       -38255(23) -38170#(400#)     -85(401)
+dioactive ion beam (RIB) is filtered to a single mass unit     150 Ba     150 Sm       -49893(29)    -49890(6)       -3(30)
+by the ISAC magnetic mass separator with a resolving           151 Cs    151 Pm        -34460(26) -34280#(500#)    -180(501)
+power of m/∆m ≈ 2000 [20].                                     151 Ba    151 Pm        -44982(22) -44940#(400#)     -42(401)
+   The 20 keV beam was transported to TITAN’s helium-          152 Ba     152 Sm       -41717(38) -41610#(400#)    -107(402)
+gas-filled radiofrequency quadrupole (RFQ) cooler-
+buncher [22]. Bunched ions are then pulsed down to an         TABLE I. Atomic Mass Excess Values (keV) obtained in this
+energy of 1.3 keV at a rate of 50 Hz and guided to the        work compared to extrapolated (#) and known values from
+MR-TOF-MS [23, 24] for the mass measurement. The              AME2020 [32]. Calibrants listed in the table were measured
+MR-TOF-MS includes an injection trap, where ions are          simultaneous to the Cs and Ba.
+re-cooled, and the time-of-flight (TOF) analyzer: a pair
+of opposing ion mirrors separated by a drift tube. This          Masses were then determined through data analysis
+measurement was performed using the mass-selective re-        process laid out in [33, 34]. A time-resolved calibra-
+trapping mode [25, 26] to enhance the relative abundance      tion (TRC) [33] is performed for each TOF spectrum to
+of the ion of interest. In this re-trapping mode the beam     correct for drifts in the peaks caused by temperature-
+is stored between the mirrors, for a defined number of        induced shifts in the mirror power supplies increasing
+isochronous turns (IT) until there is enough separation       the resolving power up to 300000 for a 33 ms measure-
+between the ions of interest (IOI) and isobaric contam-       ment cycle time. Using the emgfit Python package [35]
+inants in time-of-flight. For this work ions performed        the spectra were fitted with hyper-exponentially modi-
+N = 650-680 IT. From there the IOI is re-trapped and          fied Gaussian (hyper-EMG) line shapes [31]. Fig. 1 is an
+cooled in the MR-TOF RFQ, and the contaminants are            example of mass A = 151 after the data analysis pro-
+deflected out of the analyzer by the deflecting electrodes.   cess; similar spectra were obtained for the masses listed
+This re-trapping mode enables the suppression of isobaric     in Table I. All ions measured in 1+ . Statistical and sys-
+contamination by up to 4 orders of magnitude as seen in       tematic uncertainties were determined using procedures
+previous TITAN experiments[27–30]. Finally, the beam          also described in [33, 34], with a systematic uncertainty
+is re-injected into the analyzer for the mass measurement.    of δm/m = 1 × 10−7 used for these measurements. With
+The beam undergoes more IT and is passed to the Mag-          the addition of the statistical and systematic uncertain-
+neTOF detector (ETP MagneTOFTM ) for TOF record-              ties resulting in absolute uncertainties δm < 50 keV.
+                                                                                                                         3
+
+                              15
+                                                                           FRDM2012        Z=58
+                              14                                           AME2020         Z=57
+                                                                           TITAN           Z=56
+                                                                                           Z=55
+                              13                                                           Z=54
+                                                                                           Z=53
+                              12
+
+                              11
+
+                  S2n [MeV]   10
+
+                               9
+
+                               8
+
+                               7
+
+                               6
+                               80   82   84   86      88      90     92        94     96    98      100
+                                                      N (Neutron Number)
+
+FIG. 2. Trends in the two-neutron separation energies (S2n ) of Z = 53 (I), 54 (Xe), 55 (Cs), 56 (Ba), 57 (La), and 58 (Ce)
+isotopic chains. FRDM2012 predictions are shown by color-coded solid lines with different markers for each Z. AME2020
+experimental S2n are marked by dashed lines with black symbols, while the red ones indicate the TITAN S2n extension beyond
+AME2020.
+
+
+    III. IMPLICATIONS FOR NUCLEAR                              abundances are affected by local structure (trends in sep-
+STRUCTURE AND REACTION / DECAY RATES                           aration energy) determined by masses along the r-process
+                                                               path.
+  We examine how these masses inform the picture of               Another manner in which masses influence the nuclear
+local nuclear structure via the two-neutron separation         data of relevance for the r-process is through the depen-
+energy (S2n ) trends for Z=53-58 which includes the            dence of neutron capture rates on separation energies.
+Z=55,56 isotopic chains of Cs, Ba respectively. Here,          In order to update also neutron-capture rates to reflect
+                                                               consistently the TITAN masses utilized for Sn , we uti-
+        S2n = M (Z, N − 2) − M (Z, N ) + 2M (n)         (1)    lize TALYS-2.0 [37]. As an example of TITAN’s impact
+                                                               shown in Fig. 4, adding TITAN masses into TALYS cal-
+Fig. 2 shows that along these chains the FRDM2012 [36]         culations lowers the predicted neutron capture rate of
+                                                               149
+and AME2020 [32] predictions have some significant dif-            Cs (even N ), but increases the predicted capture rate
+ferences. However, the most neutron-rich AME points            of 150 Cs (odd N ) ( both by ∼ 25%).
+at N = 93, 94 approach FRDM2012 predictions. TITAN                In addition to neutron capture rates, β-decay rates also
+measurements reaching into N =95,96 also move exper-           play an important role in shaping final lanthanide abun-
+imentally determined separation energy trends towards          dances. For the 149−151 Cs and 151,152 Ba isotopes consid-
+FRDM predictions for Cs, Ba chains. Nevertheless, over-        ered in this work, all β-decay half-lives have been mea-
+all the experimental data, including the latest TITAN          sured and are reported in NUBASE2020 decay data [38].
+measurements, show smoother trends than predicted by           So, the new masses will not enter the decay rate con-
+the FRDM2012 model. This can also be seen by examin-           sidered in nucleosynthesis calculations. However, Pn val-
+ing the contours of constant one-neutron separation en-        ues (neutron emission probabilities) have yet to be deter-
+ergy (Sn ) as in Fig. 3 (here determined by odd Z, even N      mined for all these species. Here we use the BeOH code
+isotopes in order to highlight TITAN Cs measurements).         from Los Alamos National Laboratory [39] to consider
+These contours are of significance to nucleosynthesis cal-     theoretical Pn values determined using TITAN masses.
+culations, since during (n,γ) ↔ (γ, n) equilibrium the r-      Given AME2020 masses along with those presented in
+process path lies along contours of constant one-neutron       this work, only theoretical Pn value updates for 150,151 Cs
+separation energy. This is one way in which relative           and 151 Ba are possible since experimental Pn values for
+                                                                                                                                                              4
+
+                    60                                                                                       108
+                                    6.50
+                                                                                                                                           TALYS baseline
+                                                                                                                                           + TITAN masses
+                    55              5.50
+
+
+
+
+                                                                                      Rate (cm3 mol 1 t 1)
+                                        4.50                                                                 107
+
+
+
+Z (Proton Number)
+                                                 3.50
+                    50
+                                                        2.50
+                                                                                                             106
+                    45                                              1.50
+                                                                                                                       150Cs(n, )
+                                                                                                                       149Cs(n, )
+                                                                                                             105
+                    40
+
+
+
+
+                                                                                         Ratio to baseline
+                                                                                                             1.5
+
+                         82   84   86          88 90 92 94             96   98 100                           1.0
+                                               N (Neutron Number)
+                                                                                                             0.510 4                      10 1              101
+FIG. 3. Contours of constant one-neutron separation en-                                                                10 3   10 2               100
+ergy Sn (determined here for odd Z and even N species) for                                                                           T9
+FRDM2012+AME2020 (black) with the impact of TITAN
+masses on Sn shown by the red contour lines. The spacing
+between contours is 0.25 MeV. Solid black boxes are the sta-                         FIG. 4. Thermonuclear neutron capture rates of 149 Cs (dash-
+ble species, and the purple region indicates nuclei with known                       dotted curves) and 150 Cs (solid curves). The blue curves
+masses. Species probed by TITAN in this work are colored                             represent the baseline rates calculated from TALYS with
+in light blue, and the predicted FRDM2012 dripline is shown                          FRDM2012 theory masses. The red curves are the updated
+by the lower edge of the light grey region.                                          rates with TITAN masses. The bottom panel shows the ratios
+                                                                                     of our new rates to their corresponding baselines.
+
+
+                                                                                           IV.                 IMPACT ON r-PROCESS ABUNDANCE
+                                                                                                                      PREDICTIONS
+
+149                                                                                     For the nucleosynthesis calculations we use the
+    Cs have already been adopted in our NUBASE2020
+decay dataset. Note that although the Pn values for                                  PRISM-1.6.0 network [42], where the underlying theo-
+151                                                                                  retical mass model is taken to be FRDM2012, fission
+    Ba have been recently reported by RIKEN [40], here
+we only consider theoretical updates for the Pn value                                barriers are from FRLDM model predictions and fission
+assumptions in our NUBASE2020 dataset. Our base-                                     yields are that of GEF2016 (as in [43]). The theoretical
+line dataset utilizes the commonly adopted Pn values of                              β-decays and β-delayed fission rates implemented also
+Moller et al. 2003 [41], but replaced with experimen-                                make use of FRLDM fission barriers as in [44]. For ex-
+tally determined Pn when available. For the 150,151 Cs                               perimental decay rates, we use NUBASE2020 half-lives
+nuclei we consider here, the Moller predicted values                                 and branching ratios where available. For neutron cap-
+are P0n = 0.56, 0.206, P1n = 0.44, 0.789, and P2n =                                  ture rates we use TALYS-2.0 first with FRDM2012 and
+0.00, 0.005 respectively, and when BeOH predictions take                             AME2020 masses, then with TITAN masses included in
+TITAN masses into account we get P0n = 0.10, 0.15,                                   the experimental dataset (as in Fig. 4).
+P1n = 0.89, 0.85, and P2n = 0.01, 0.00 respectively. For                                For astrophysical conditions, here we pay special at-
+151
+    Ba, Moller predictions are P0n = 0.957, P1n = 0.043,                             tention to cases where fission deposition contributes to
+and P2n = 0.00 and calculations which consider TITAN                                 setting the lanthanide abundances and cases where the
+masses give P0n = 0.94, P1n = 0.06, and P2n = 0.00.                                  abundances are shaped solely from the relative stability
+And so Pn updates from considering TITAN masses are                                  of local isotopes. To do so, we first consider a tracer from
+modest for 151 Cs and 151 Ba, but in the case of 150 Cs the                          the hydrodynamic simulation of an accretion disk from
+probability of β-delayed neutron emission doubles.                                   Just et al [45] which produces main r-process species (up
+                                                                                                                                        5
+
+
+                      10 3                    (a) Just accretion disk wind                                       TALYS baseline
+                                                                                                                 + TITAN masses
+                                                                                                                Solar
+                      10 4
+
+
+
+    Abundance
+                      10 5
+
+                      10 6                                        4 × 10 55
+                                                                  3 × 10
+                                                                  2 × 10 5
+                      10 7                                        10 5
+                                                              154 6 × 10
+                                                                         6
+                                      146   148   150   152
+                      10 8
+                       1.6
+
+
+
+       Ratio to baseline
+                       1.4
+                       1.2
+                       1.0
+                       0.8
+                          100   120               140               160              180          200            220              240
+                                                                       A (Mass Number)
+
+                      10 3                    (b) Rosswog dynamical ejecta                                       TALYS baseline
+                                                                                                                 + TITAN masses
+                                                                                                                Solar
+                      10 4
+
+
+
+    Abundance
+                      10 5
+
+                      10 6                                        4 × 10 55
+                                                                  3 × 10
+                                                                  2 × 10 5
+                      10 7                                        10 5
+                                                              154 6 × 10
+                                                                         6
+                                      146   148   150   152
+                      10 8
+                       1.6
+
+
+
+       Ratio to baseline
+                       1.4
+                       1.2
+                       1.0
+                       0.8
+                          100   120               140               160              180          200            220              240
+                                                                       A (Mass Number)
+
+FIG. 5. Abundance predictions for (a) neutron star merger ejecta that does not undergo fission cycling (top) [45], as compared
+to (b) very neutron-rich ejecta that does (bottom) [46]. The blue solid line is the prediction of the baseline case using
+TALYS+FRDM2012, while the red dash-dotted line shows the impact of TITAN masses. Abundances have been rescaled
+to Solar abundances (grey) between A = 150 and A = 180 for comparison. The detached lower panels reveal the relative
+abundance change.
+
+
+through the third peak at A ∼195) but does not signifi-                       trends (such as those shown in Fig 3). Additionally this
+cantly populate the actinides (Ye ∼0.18 for the trajectory                    case is a low entropy condition with very high neutron-
+shown here). In contrast, for a fission cycling case where                    richness (Ye ∼ 0.01), permitting robust fission cycling. A
+late-time fission deposition can strongly influence lan-                      comparison of the r-process abundances with and with-
+thanide abundances, we consider a hot, dynamical ejecta                       out TITAN for both these fissioning and non-fissioning
+trajectory from the simulation of Rosswog et al 2014 [46].                    cases are shown in Fig. 5. For the case where actinides
+Note that both astrophysical conditions shown in Fig. 5                       are not significantly populated and thus no fission prod-
+are examples of ‘hot’ dynamics which have an extended                         ucts are introduced, as well as the ejecta case where the
+(n,γ) ↔ (γ, n) equilibrium and so are sensitive to Sn                         actinides are strongly populated, percent changes in the
+                                                                                                                                                                                6
+
+                                                  Flow(Zp,Np) x Fission Yield(Zf,Nf)                                 in the Solar r-process abundance residuals of lanthanide
+                                   0.0004        0.0007             0.001                    0.0013         0.0016   isotopes has long been attributed to β-decay and β-
+                                                                                                                     delayed neutron emission effects [6], as well as possible
+                            60                                                                                       deformation in rare-earth nuclei. Thus these Cs and Ba
+                                                                                                                     mass measurements point towards supporting the claim
+                                                                              Ba 151 152                             that neutron-rich lanthanide nuclear structure introduces
+
+
+
+
+Z (Product Proton Number)
+                            55                                              Cs 149 150 151
+                                                                                                                     a smoothing effect in rare-earth abundances.
+                            50                                                                                          We next explore how these mass updates affect pre-
+                                                                                                                     dictions for stellar abundance trends, particularly since
+                            45                                                                                       the region of the nuclear chart probed by these Cs, Ba
+                                                                                                                     measurements is populated by fission fragments during
+                                                                                                                     crucial times of forming the final lanthanide abundances.
+                            40
+                                                                                    t = 1.258 sec                    Stellar abundance trends have been noted to be espe-
+                                                                                                                     cially revealing for lanthanide abundances, since observed
+                            35
+                              65    70      75    80        85       90           95          100     105    110     ratios of lanthanides amongst themselves brought for-
+                                                   N (Product Neutron Number)                                        ward the idea of the ‘robustness’ or ‘universality’ of r-
+                                                                                                                     process abundances [7–12]: the final abundance pattern
+FIG. 6. Fission fragment deposition shown via fission yield                                                          is largely insensitive to initial astrophysical conditions
+weighted by flow (abundance x rate) for the fission cycling                                                          due to fission cycling. Further works have suggested
+case (b) in Fig. 5 at an instance in time right before frag-                                                         that Ag, Pd abundances look to be correlated with Eu
+ments enter the light blue region probed by TITAN. The de-                                                           (a lanthanide) which can be intuitively explained if Ag
+position strength is coded by the top color bar. The stable                                                          (stable at A = 107 and 109), Pd (stable at A = 105,
+species are shown in black, and the black contour encloses
+                                                                                                                     106, 108, and 110), and Eu (long-lived at A = 151 and
+nuclei with experimentally known masses. The FRDM2012
+neutron dripline is shown in light grey. The dark blue line                                                          stable at A = 153) are co-produced through fission de-
+and boxes indicate the r-process path (most abundant iso-                                                            position [13, 14]. Following these works, the possibility
+topes at each proton number) at this time.                                                                           for such co-production between lighter elements like Ag
+                                                                                                                     and lanthanides has been further explored in additional
+                                                                                                                     observational investigations [47, 48]. Since the current
+abundances near A = 149, 150, 151 can reach up to 40%.                                                               manuscript has probed a region of the nuclear chart that
+In the case which hosts fission this is due to the influ-                                                            primarily impacts abundances of A ∼ 148 − 151, the ele-
+ence of 149−151 Cs and 151,152 Ba properties on how fission                                                          mental abundances that are influenced by TITAN mass
+fragments ultimately settle to form the final abundance                                                              measurements are Nd, Sm, and Eu. Therefore the im-
+pattern. This can be seen even more explicitly in Fig. 6                                                             pact on abundance ratios of relevance for co-production
+where a snapshot of the fission deposition into the lan-                                                             can be explored.
+thanide region is shown for the dynamical ejecta case                                                                   To consider co-production arguments of Ag and Eu in
+by cross referencing fission flows (rate ∗ abundance) and                                                            stellar trends, in Fig. 7 we first explore the abundance
+fission yields. The r-process path also gives a sense of                                                             ratio [Ag/Eu] as a function of logε(Eu) (i.e. the Eu abun-
+what reactions or decays nuclei are dominantly under-                                                                dance) where [A/B]=log10 (YA /YB )-log10 (YA /YB )⊙ .
+going since species to the right of the path primarily                                                               Here we consider the fission cycling trajectories of [46]
+undergo β-decay and those to the left of the path will                                                               (as was considered in Fig. 5). In order to demonstrate
+mostly neutron capture. At the moment in time shown                                                                  that the [Ag/Eu] trend is similar to the standard trend
+in the figure, the r-process abundances have yet to be                                                               reported for lanthanides, [Sm/Eu] is also shown. Note
+finalized are are just beginning to encounter the TITAN                                                              that for lanthanide only ratios such as [Sm/Eu] there is
+Cs, Ba measurement region. The changes in the Sn , neu-                                                              more stellar data to compare to than in the [Ag/Eu] case
+tron capture, and β-decay introduced by TITAN’s new                                                                  due to the greater difficulty of observing Ag in stars.
+masses thus all have an opportunity to influence the fis-                                                            Here both r-I (0.3 ≤ [Eu/Fe] ≤ +1.0 and [Ba/Eu] <
+sion fragments along their journey, either by helping to                                                             0.0) and r-II ([Eu/Fe] > +1.0 and [Ba/Eu] < 0.0) stars
+set the r-process path during equilibrium or by influenc-                                                            [49] are considered as these are the cases which are more
+ing post-equilibrium local neutron captures, photodisso-                                                             solidly connected to r-process enrichment. The flat trend
+ciations, and β-decays. Therefore, these mass measure-                                                               of these ratios points to universality (that is, the ratio of
+ments push the boundaries of understanding structure in                                                              the two is robust across stellar data), and this is visible
+the neutron-rich lanthanide region, and correspondingly                                                              for both [Ag/Eu] and [Sm/Eu] indicating co-production
+influence how fission fragments settle into place when the                                                           of silver and the lanthanides. Thus Fig. 7 demonstrates
+final abundances are forming.                                                                                        that the new TITAN mass measurements are indeed in a
+   Interestingly in both the with and without fission cy-                                                            region which affects the exact ratios predicted, directly
+cling cases, the TITAN masses introduce changes that                                                                 affecting comparisons between theoretical calculations
+move towards smoothing over the odd-even effects in                                                                  and stellar data, but note that the overall flat trend in
+abundances. The relatively smooth isotopic pattern seen                                                              the calculated ratios is preserved. Since TITAN masses
+                                                                                                                       7
+
+                                                               of Nd, the trend in predicted ratios is shifted towards
+                                                               the stars at higher values after the new TITAN mass
+                                                               data is taken into account. Thus the new TITAN mass
+                                                               data influences the nucleosynthesis predictions for these
+                                                               stellar ratios, serving as a testament to the importance
+                                                               of nuclear properties such as masses in interpreting
+                                                               stellar abundance trends.
+
+
+
+                                                                                V.   CONCLUSIONS
+
+                                                                  Lanthanide abundances are of interest to decipher nu-
+                                                               merous high-impact r-process observables such as metal-
+                                                               poor star abundances and kilonova. We have demon-
+                                                               strated that pushing the boundaries of experimentally
+                                                               probed species into the A ∼ 150 region of the nuclear
+                                                               chart for Z = 55, 56 influences abundance predictions in
+                                                               both conditions that host fission and conditions that do
+                                                               not. We have also shown that when fission fragments are
+                                                               deposited into this lanthanide region, the reaction and
+                                                               decay properties of these exotic fragments impacts nucle-
+                                                               osynthesis predictions. Therefore, experimental efforts to
+                                                               push the boundaries of experimentally probed neutron-
+                                                               rich properties such as these TITAN measurements, and
+                                                               future efforts at facilities such as ARIEL at TRIUMF
+                                                               and FRIB, are complementary to upcoming surveys set
+                                                               to gather abundances of more metal-poor stars [50–52].
+                                                               Interdisciplinary efforts such as these, in which experi-
+                                                               mental data is used to directly inform theoretical models
+                                                               and observations, will drive our field towards an under-
+                                                               standing of the ultimate origin of elements.
+
+
+                                                                          VI.   ACKNOWLEDGMENTS
+
+                                                                  The TITAN Collaboration thanks the TRIUMF Tar-
+                                                               gets and Ion Source Department, which is led by A. Got-
+                                                               tberg, for the development of the proton-to-neutron con-
+                                                               verter and their ongoing collaboration.
+                                                                  TITAN is funded by the Natural Sciences and Engi-
+                                                               neering Research Council of Canada (NSERC) and the
+                                                               National Research Council Canada (NRC). T.H.Y. and
+                                                               N.V. acknowledge the support of NSERC and NRC.
+FIG. 7. Predicted abundance ratios for (a) [Ag/Eu], (b)        M.R.M. was supported by the US Department of En-
+[Sm/Eu], and (c) [Nd/Eu] as a function of logε(Eu )for the     ergy through the Los Alamos National Laboratory. Los
+fission cycling cases of [46]. We show in blue the results     Alamos National Laboratory is operated by Triad Na-
+from TALYS calculations, and highlight in red the upward       tional Security, LLC, for the National Nuclear Security
+shift produced by the newly measured TITAN masses. Stel-
+                                                               Administration of U.S. Department of Energy (Contract
+lar abundance ratios are also included for both r-I and r-II
+stars.                                                         No. 89233218CNA000001). J.B. and A.M. were sup-
+                                                               ported by the German Research Foundation (DFG) un-
+                                                               der contract no. 422761894, by the German Federal Min-
+                                                               istry for Education and Research (BMBF) under con-
+                                                               tracts no. 05P19RGFN1 and 05P21RGFN1, by Justus-
+also impacted the overall abundance of Nd, we also             Liebig-Universit¨at Gießen and GSI under the JLU-GSI
+consider abundance predictions of [Nd/Eu]. In the case         strategic Helmholtz partnership agreement.
+                                                                                                                                 8
+
+
+
+
+ [1] E. M. Burbidge, G. R. Burbidge, W. A. Fowler, and            [20] J. Dilling, R. Krücken, and L. Merminga, ISAC and
+     F. Hoyle, Synthesis of the elements in stars, Rev. Mod.           ARIEL: The TRIUMF radioactive beam facilities and the
+     Phys. 29, 547 (1957).                                             scientific program (Springer Dordrecht, 2014) pp. 1–284.
+ [2] A. Arcones et al., White paper on nuclear astrophysics       [21] L. Egoriti, Transport phenomena in radioisotope beam
+     and low energy nuclear physics Part 1: Nuclear astro-             production targets, Ph.D. thesis, University of British
+     physics, Prog. Part. Nucl. Phys. 94, 1 (2017).                    Columbia (2022).
+ [3] H. Schatz et al., Horizons: nuclear astrophysics in the      [22] T. Brunner et al., Nucl. Instrum. Meth. A 676, 32 (2012).
+     2020s and beyond, J. Phys. G 49, 110502 (2022).              [23] M. P. Reiter et al., Nucl. Instrum. Meth. A 1018, 165823
+ [4] C. J. Horowitz et al., r-Process Nucleosynthesis: Con-            (2021).
+     necting Rare-Isotope Beam Facilities with the Cosmos,        [24] C. Jesch, T. Dickel, W. R. Plaß, D. Short, S. Ayet
+     J. Phys. G 46, 083001 (2019).                                     San Andres, J. Dilling, H. Geissel, F. Greiner, J. Lang,
+ [5] T. Kajino, W. Aoki, A. B. Balantekin, R. Diehl, M. A.             K. G. Leach, W. Lippert, C. Scheidenberger, and M. I.
+     Famiano, and G. J. Mathews, Current status of r -process          Yavor, Hyperfine Interact. 235, 97 (2015).
+     nucleosynthesis, Prog. Part. Nucl. Phys. 107, 109 (2019).    [25] T. Dickel, W. R. Plaß, W. Lippert, J. Lang, M. I. Ya-
+ [6] J. J. Cowan, C. Sneden, J. E. Lawler, A. Aprahamian,              vor, H. Geissel, and C. Scheidenberger, Isobar separation
+     M. Wiescher, K. Langanke, G. Martı́nez-Pinedo, and F.-            in a multiple-reflection time-of-flight mass spectrometer
+     K. Thielemann, Origin of the heaviest elements: The               by mass-selective re-trapping, Journal of the American
+     rapid neutron-capture process, Rev. Mod. Phys. 93,                Society for Mass Spectrometry 28, 1079 (2017), pMID:
+     15002 (2021).                                                     28299713, https://doi.org/10.1007/s13361-017-1617-z.
+ [7] J. Beun, G. C. McLaughlin, R. Surman, and W. R. Hix,         [26] A. Jacobs, Collision induced dissociation and mass spec-
+     Fission cycling in a supernova r process, Phys. Rev. C            trometry with the TITAN Multiple-Reflection Time-of-
+     77, 035804 (2008).                                                Flight Mass-Spectrometer, Ph.D. thesis, University of
+ [8] C. Sneden, J. J. Cowan, and R. Gallino, Neutron-capture           British Columbia (2019).
+     elements in the early galaxy, Annual Review of Astron-       [27] S. Beck et al., Phys. Rev. Lett. 127, 112501 (2022).
+     omy and Astrophysics 46, 241 (2008).                         [28] I. Mukul, C. Andreoiu, J. Bergmann, M. Brodeur,
+ [9] S. Goriely, A. Bauswein, and H. T. Janka, R-Process Nu-           T. Brunner, K. A. Dietrich, T. Dickel, I. Dillmann,
+     cleosynthesis in Dynamically Ejected Matter of Neutron            E. Dunling, D. Fusco, G. Gwinner, C. Izzo, A. Jacobs,
+     Star Mergers, Astrophys. J. Lett. 738, L32 (2011).                B. Kootte, Y. Lan, E. Leistenschneider, E. M. Lykiar-
+[10] O. Korobkin, S. Rosswog, A. Arcones, and C. Winteler,             dopoulou, S. F. Paul, M. P. Reiter, J. L. Tracy, J. Dilling,
+     On the astrophysical robustness of neutron star merger            and A. A. Kwiatkowski, Examining the nuclear mass sur-
+     r-process, Mon. Not. Roy. Astron. Soc. 426, 1940 (2012).          face of rb and sr isotopes in the a ≈ 104 region via pre-
+[11] J. de Jesús Mendoza-Temis, M.-R. Wu, G. Martı́nez-               cision mass measurements, Phys. Rev. C 103, 044320
+     Pinedo, K. Langanke, A. Bauswein, and H.-T. Janka, Nu-            (2021).
+     clear robustness of the r process in neutron-star mergers,   [29] C. Izzo, J. Bergmann, K. A. Dietrich, E. Dunling,
+     Phys. Rev. C 92, 055805 (2015).                                   D. Fusco, A. Jacobs, B. Kootte, G. Kripkó-Koncz,
+[12] S. Goriely, The fundamental role of fission during r-             Y. Lan, E. Leistenschneider, E. M. Lykiardopoulou,
+     process nucleosynthesis in neutron star mergers, Eur.             I. Mukul, S. F. Paul, M. P. Reiter, J. L. Tracy, C. An-
+     Phys. J. A 51, 22 (2015).                                         dreoiu, T. Brunner, T. Dickel, J. Dilling, I. Dillmann,
+[13] N. Vassh, M. R. Mumpower, G. C. McLaughlin, T. M.                 G. Gwinner, D. Lascar, K. G. Leach, W. R. Plaß,
+     Sprouse, and R. Surman, Coproduction of Light and                 C. Scheidenberger, M. E. Wieser, and A. A. Kwiatkowski,
+     Heavy r-process Elements via Fission Deposition, Astro-           Mass measurements of neutron-rich indium isotopes for
+     phys. J. 896, 28 (2020).                                          r-process studies, Phys. Rev. C 103, 025811 (2021).
+[14] I. U. Roederer et al., Element abundance patterns in stars   [30] W. S. Porter, B. Ashrafkhani, J. Bergmann, C. Brown,
+     indicate fission of nuclei heavier than uranium, Science          T. Brunner, J. D. Cardona, D. Curien, I. Dedes,
+     382, adf1341 (2023).                                              T. Dickel, J. Dudek, E. Dunling, G. Gwinner, Z. Hock-
+[15] B. D. Metzger, Kilonovae, Living Rev. Rel. 23, 1 (2020).          enbery, J. D. Holt, C. Hornung, C. Izzo, A. Jacobs,
+[16] D. Radice, S. Bernuzzi, and A. Perego, The Dynamics of            A. Javaji, B. Kootte, G. Kripkó-Koncz, E. M. Lykiar-
+     Binary Neutron Star Mergers and GW170817, Ann. Rev.               dopoulou, T. Miyagi, I. Mukul, T. Murböck, W. R. Plaß,
+     Nucl. Part. Sci. 70, 95 (2020).                                   M. P. Reiter, J. Ringuette, C. Scheidenberger, R. Silwal,
+[17] R. Margutti and R. Chornock, First Multimessenger Ob-             C. Walls, H. L. Wang, Y. Wang, J. Yang, J. Dilling, and
+     servations of a Neutron Star Merger, Ann. Rev. Astron.            A. A. Kwiatkowski, Mapping the n = 40 island of in-
+     Astrophys. 59, 155 (2021).                                        version: Precision mass measurements of neutron-rich fe
+[18] Y. L. Zhu, K. Lund, J. Barnes, T. M. Sprouse, N. Vassh,           isotopes, Phys. Rev. C 105, L041301 (2022).
+     G. C. McLaughlin, M. R. Mumpower, and R. Surman,             [31] S. Purushothaman, S. Ayet San Andrés, J. Bergmann,
+     Modeling Kilonova Light Curves: Dependence on Nu-                 T. Dickel, J. Ebert, H. Geissel, C. Hornung, W. Plaß,
+     clear Inputs, Astrophys. J. 906, 94 (2021).                       C. Rappold, C. Scheidenberger, Y. Tanaka, and M. Ya-
+[19] J. Barnes, Y. L. Zhu, K. A. Lund, T. M. Sprouse,                  vor, Hyper-emg: A new probability distribution func-
+     N. Vassh, G. C. McLaughlin, M. R. Mumpower, and                   tion composed of exponentially modified gaussian dis-
+     R. Surman, Kilonovae Across the Nuclear Physics Land-             tributions to analyze asymmetric peak shapes in high-
+     scape: The Impact of Nuclear Physics Uncertainties on r-          resolution time-of-flight mass spectrometry, International
+     process-powered Emission, Astrophys. J. 918, 44 (2021).           Journal of Mass Spectrometry 421, 245 (2017).
+                                                                                                                                9
+
+[32] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,               tracing technique, Phys. Rev. C 104, 015803 (2021),
+     The ame 2020 atomic mass evaluation (ii). tables, graphs           arXiv:2008.06075 [nucl-th].
+     and references*, Chinese Physics C 45, 030003 (2021).         [43] N. Vassh et al., Using excitation-energy dependent fis-
+[33] S. Ayet San Andrés, C. Hornung, J. Ebert, W. R. Plaß,             sion yields to identify key fissioning nuclei in r-process
+     T. Dickel, H. Geissel, C. Scheidenberger, J. Bergmann,             nucleosynthesis, J. Phys. G 46, 065202 (2019).
+     F. Greiner, E. Haettner, C. Jesch, W. Lippert, I. Mar-        [44] M. R. Mumpower, T. Kawano, T. M. Sprouse, N. Vassh,
+     dor, I. Miskun, Z. Patyk, S. Pietri, A. Pihktelev, S. Pu-          E. M. Holmbeck, R. Surman, and P. Moller, β-delayed
+     rushothaman, M. P. Reiter, A.-K. Rink, H. Weick, M. I.             Fission in r-process Nucleosynthesis, Astrophys. J. 869,
+     Yavor, S. Bagchi, V. Charviakova, P. Constantin, M. Di-            14 (2018).
+     wisch, A. Finlay, S. Kaur, R. Knöbel, J. Lang, B. Mei,       [45] O. Just, A. Bauswein, R. A. Pulpillo, S. Goriely, and
+     I. D. Moore, J.-H. Otto, I. Pohjalainen, A. Prochazka,             H.-T. Janka, Comprehensive nucleosynthesis analysis for
+     C. Rappold, M. Takechi, Y. K. Tanaka, J. S. Winfield,              ejecta of compact binary mergers, Monthly Notices of the
+     and X. Xu, High-resolution, accurate multiple-reflection           Royal Astronomical Society 448, 541 (2015).
+     time-of-flight mass spectrometry for short-lived, exotic      [46] S. Rosswog, O. Korobkin, A. Arcones, F.-K. Thielemann,
+     nuclei of a few events in their ground and low-lying iso-          and T. Piran, The long-term evolution of neutron star
+     meric states, Phys. Rev. C 99, 064313 (2019).                      merger remnants – I. The impact of r-process nucleosyn-
+[34] S. F. Paul, J. Bergmann, J. D. Cardona, K. A. Diet-                thesis, Monthly Notices of the Royal Astronomical Soci-
+     rich, E. Dunling, Z. Hockenbery, C. Hornung, C. Izzo,              ety 439, 744 (2014).
+     A. Jacobs, A. Javaji, B. Kootte, Y. Lan, E. Leistenschnei-    [47] S. P. Shah, R. Ezzeddine, I. U. Roederer, T. T. Hansen,
+     der, E. M. Lykiardopoulou, I. Mukul, T. Murböck, W. S.            V. M. Placco, T. C. Beers, A. Frebel, A. P. Ji, E. M.
+     Porter, R. Silwal, M. B. Smith, J. Ringuette, T. Brun-             Holmbeck, J. Marshall, and C. M. Sakari, The R-
+     ner, T. Dickel, I. Dillmann, G. Gwinner, M. MacCormick,            Process Alliance: detailed chemical composition of an
+     M. P. Reiter, H. Schatz, N. A. Smirnova, J. Dilling, and           r-process enhanced star with UV and optical spec-
+     A. A. Kwiatkowski, Mass measurements of 60–63 Ga re-               troscopy, Mon. Not. Roy. Astron. Soc. 529, 1917 (2024),
+     duce x-ray burst model uncertainties and extend the eval-          arXiv:2401.12311 [astro-ph.SR].
+     uated t = 1 isobaric multiplet mass equation, Phys. Rev.      [48] T. Xylakis-Dornbusch, T. T. Hansen, T. C. Beers,
+     C 104, 065803 (2021).                                              N. Christlieb, R. Ezzeddine, A. Frebel, E. Holmbeck,
+[35] S. F. Paul, emgfit - fitting of time-of-flight mass spectra        V. M. Placco, I. U. Roederer, C. M. Sakari, and C. Sne-
+     with hyper-emg models (2024).                                      den, The R-Process Alliance: Analysis of limited-r stars,
+[36] P. Möller, A. Sierk, T. Ichikawa, and H. Sagawa, Nuclear          A&A 688, A123 (2024), arXiv:2404.03379 [astro-ph.SR].
+     ground-state masses and deformations: Frdm(2012),             [49] A. Abohalima and A. Frebel, Jinabase—a database for
+     Atomic Data and Nuclear Data Tables 109-110, 1                     chemical abundances of metal-poor stars, The Astrophys-
+     (2016).                                                            ical Journal Supplement Series 238, 36 (2018).
+[37] Koning, Arjan, Hilaire, Stephane, and Goriely, Stephane,      [50] C. M. Sakari, V. M. Placco, E. M. Farrell, I. U. Roederer,
+     Talys: modeling of nuclear reactions, Eur. Phys. J. A 59,          G. Wallerstein, T. C. Beers, R. Ezzeddine, A. Frebel,
+     131 (2023).                                                        T. Hansen, E. M. Holmbeck, C. Sneden, J. J. Cowan,
+[38] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,               K. A. Venn, C. E. Davis, G. Matijevič, R. F. G. Wyse,
+     The nubase2020 evaluation of nuclear physics properties            J. Bland-Hawthorn, C. Chiappini, K. C. Freeman, B. K.
+     *, Chinese Physics C 45, 030001 (2021).                            Gibson, E. K. Grebel, A. Helmi, G. Kordopatis, A. Kun-
+[39] M. R. Mumpower, T. Kawano, and P. Möller, Neutron-γ               der, J. Navarro, W. Reid, G. Seabroke, M. Steinmetz,
+     competition for β-delayed neutron emission, Phys. Rev.             and F. Watson, The R-Process Alliance: First Release
+     C 94, 064317 (2016).                                               from the Northern Search for r-process-enhanced Metal-
+[40] J. Wu, S. Nishimura, P. Möller, M. R. Mumpower,                   poor Stars in the Galactic Halo, Astrophys. J. 868, 110
+     R. Lozeva, C. B. Moon, A. Odahara, H. Baba, F. Browne,             (2018).
+     R. Daido, P. Doornenbal, Y. F. Fang, M. Haroon,               [51] R. Ezzeddine, K. Rasmussen, A. Frebel, A. Chiti, K. Hi-
+     T. Isobe, H. S. Jung, G. Lorusso, B. Moon, Z. Pa-                  nojisa, V. M. Placco, A. P. Ji, T. C. Beers, T. T. Hansen,
+     tel, S. Rice, H. Sakurai, Y. Shimizu, L. Sinclair, P.-             I. U. Roederer, C. M. Sakari, and J. Melendez, The R-
+     A. Söderström, T. Sumikama, H. Watanabe, Z. Y. Xu,               Process Alliance: First Magellan/MIKE Release from
+     A. Yagi, R. Yokoyama, D. S. Ahn, F. L. Bello Gar-                  the Southern Search for R-process-enhanced Stars, As-
+     rote, J. M. Daugas, F. Didierjean, N. Fukuda, N. Inabe,            trophys. J. 898, 150 (2020).
+     T. Ishigaki, D. Kameda, I. Kojouharov, T. Komatsubara,        [52] E. M. Holmbeck, T. T. Hansen, T. C. Beers, V. M.
+     T. Kubo, N. Kurz, K. Y. Kwon, S. Morimoto, D. Murai,               Placco, D. D. Whitten, K. C. Rasmussen, I. U. Roed-
+     H. Nishibata, H. Schaffner, T. M. Sprouse, H. Suzuki,              erer, R. Ezzeddine, C. M. Sakari, A. Frebel, M. R.
+     H. Takeda, M. Tanaka, K. Tshoo, and Y. Wakabayashi,                Drout, J. D. Simon, I. B. Thompson, J. Bland-Hawthorn,
+     β-decay half-lives of 55 neutron-rich isotopes beyond the          B. K. Gibson, E. K. Grebel, G. Kordopatis, A. Kunder,
+     n = 82 shell gap, Phys. Rev. C 101, 042801 (2020).                 J. Meléndez, J. F. Navarro, W. A. Reid, G. Seabroke,
+[41] P. Möller, B. Pfeiffer, and K.-L. Kratz, New calculations         M. Steinmetz, F. Watson, and R. F. G. Wyse, The r-
+     of gross β-decay properties for astrophysical applications:        process alliance: Fourth data release from the search for
+     Speeding-up the classical r process, Phys. Rev. C 67,              r-process-enhanced stars in the galactic halo*, The As-
+     055802 (2003).                                                     trophysical Journal Supplement Series 249, 30 (2020).
+[42] T. M. Sprouse, M. R. Mumpower, and R. Surman,
+     Following nuclei through nucleosynthesis: A novel
+

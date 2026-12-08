@@ -1,0 +1,475 @@
+                                                   Improved Nuclear Physics Near A = 61 Refines Urca Neutrino Luminosities in
+                                                                        Accreted Neutron Star Crusts
+                                                       Z. Meisel,1, ∗ A. Hamaker,2, 3 G. Bollen,3, 4 B.A. Brown,2, 3, 5 M. Eibach,6 K. Gulyuz,2, 7 C. Izzo,2, 3, †
+                                                         C. Langer,8 F. Montes,2, 5 W.-J Ong,9 D. Puentes,2, 3 M. Redshaw,7, 2 R. Ringle,2 R. Sandler,2, 7
+                                                          H. Schatz,2, 3, 5 S. Schwarz,2 C. S. Sumithrarachchi,2 A. A. Valverde,10, ‡ and I. T. Yandow2, 3
+                                            1
+                                                Institute of Nuclear & Particle Physics, Department of Physics & Astronomy, Ohio University, Athens, Ohio 45701, USA
+                                                                   2
+                                                                     National Superconducting Cyclotron Laboratory, East Lansing, Michigan 48824, USA
+                                                         3
+                                                           Department of Physics & Astronomy, Michigan State University, East Lansing, Michigan 48824, USA
+                                                                            4
+                                                                              Facility for Rare Isotope Beams, East Lansing, Michigan 48824, USA
+                                                                   5
+                                                                     Joint Institute for Nuclear Astrophysics – Center for the Evolution of the Elements,
+                                                                                Michigan State University, East Lansing, Michigan 48824, USA
+                                                                  6
+                                                                    GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                                 7
+                                                                   Department of Physics, Central Michigan University, Mount Pleasant, MI 48859, USA
+
+
+
+
+arXiv:2110.14558v1 [nucl-ex] 27 Oct 2021
+                                                   8
+                                                     Department of Energy Technology, University of Applied Science Aachen, Campus Jülich, 52428 Jülich, Germany
+                                                                        9
+                                                                          Lawrence Livermore National Laboratory, Livermore, California 94550, USA
+                                                                     10
+                                                                        Department of Physics, University of Notre Dame, Notre Dame, IN 46556, USA
+                                                                                                    (Dated: October 28, 2021)
+                                                               We performed a Penning trap mass measurement of 61 Zn at the National Superconducting Cy-
+                                                            clotron Laboratory and NuShellX calculations of the 61 Zn and 62 Ga structure using the GXPF1A
+                                                            Hamiltonian to obtain improved estimates of the 61 Zn(p, γ)62 Ga and 60 Cu(p, γ)61 Zn reaction rates.
+                                                            Surveying astrophysical conditions for type-I X-ray bursts with the code MESA, implementing our
+                                                            improved reaction rates, and taking into account updated nuclear masses for 61 V and 61 Cr from
+                                                            the recent literature, we refine the neutrino luminosity from the important mass number A = 61
+                                                            urca cooling source in accreted neutron star crusts. This improves our understanding of the thermal
+                                                            barrier between deep heating in the crust and the shallow depths where extra heat is needed to
+                                                            explain X-ray superbursts, as well as the expected signature of crust urca neutrino emission in light
+                                                            curves of cooling transients.
+
+
+                                                  I.    INTRODUCTION AND MOTIVATION                             such as the impurity of the crust, presence of superfluid
+                                                                                                                neutrons, and neutron star compactness [4–8]. Model-
+                                              Accreting neutron stars provide unique probes of mat-             observation comparisons have identified the need for an
+                                           ter at high density and relatively modest temperature [1].           as-of-yet-unexplained heat source located roughly 100 m
+                                           These dense remnants of stellar explosions siphon matter             below the neutron star surface, commonly referred to as
+                                           into an accretion disk, while viscous interactions in the            “shallow heating” [9–12]. However, model results are sen-
+                                           disk ultimately dump the (often) hydrogen and helium-                sitive to the predicted thermal and compositional struc-
+                                           rich fuel onto the neutron star surface. Fuel build-                 ture of the accreted crust, which is set by the nuclear
+                                           up drives the neutron star outer layers, consisting of a             reactions on and below the neutron star surface.
+                                           gaseous atmosphere on top of a liquid ocean that lays                   Particularly consequential nuclides are known as urca
+                                           above a crystalline crust, out of thermal equilibrium and            pairs, where abundance is cyclically transferred between
+                                           results in a number of astronomical observables. The fre-            two nuclides within a spherical shell due to electron cap-
+                                           quently recurring explosions powered by hydrogen and                 tures (EC) and β − decays. As a result, a substantial
+                                           helium-burning in the atmosphere are known as type-I                 amount of energy is liberated from the crust by way of es-
+                                           X-ray bursts, while the much more powerful, and far less             caping neutrinos [13]. Urca shells create thermal barriers,
+                                           frequent, explosions originating from carbon fusion in the           limiting heat transfer from deep layers of the crust into
+                                           ocean are known as X-ray superbursts [2]. Another class              shallow layers where bursts are ignited, possibly leading
+                                           of X-ray transients, known as cooling transients, result             to observable consequences [14, 15]. Of these, urca cy-
+                                           when a prolonged episode of accretion ceases for some                cling on nuclei with mass number A = 61 produces the
+                                           time and the crust relaxes to thermal equilibrium [3].               fourth largest neutrino luminosity Lν of the roughly one-
+                                              Comparisons between observations of these phenom-                 hundred A present in X-ray burst ashes [16]. Significant
+                                           ena and corresponding astrophysics model calculations                urca pairs include 61 Fe-61 Mn, 61 Mn-61 Cr, and 61 Cr-61 V.
+                                           can shed light on the properties of neutron star matter,                The Lν from an urca pair is [14, 17]
+                                                                                                                                                        g −1
+                                                                                                                                                          14
+                                                                                                                    Lν ≈ L34 × 1034 erg s−1 X(A)T95                  2
+                                                                                                                                                                    R10 ,   (1)
+                                                                                                                                                          2
+                                           ∗ meisel@ohio.edu
+                                           † Current address: Fermilab                                          where X(A) is the mass fraction of the EC parent nu-
+                                           ‡ Current address: Argonne National Laboratory, Lemont, IL           cleus in the composition and T9 is the temperature of
+                                             60439, USA                                                         the urca shell in units of 109 K. R10 ≡ R/(10 km),
+                                                                                                                                                                                  2
+
+where R is the radius of the urca shell from the neu-                           II.                        PENNING TRAP MASS MEASUREMENTS
+tron star center. g14 ≡ g/(1014 cm s−2 ), where g =
+(GM/R2 )(1 − 2GM/Rc2 )−1/2 is the surface gravity of                              The mass measurement of 61 Zn was performed with
+the neutron star with mass M , c is the speed of light in                      the Low Energy Beam and Ion Trap (LEBIT) [27] facility
+vacuum, and G is the gravitational constant. L34 (Z, A)                        at the National Superconducting Cyclotron Laboratory.
+is the intrinsic cooling strength of an urca pair with a                       A beam of 78 Kr was accelerated to 150 MeV/nucleon
+parent nucleus that has Z protons and A nucleons:                              by the Coupled Cyclotron Facility and impinged on a
+                                                  5                          672 mg/cm2 beryllium target to produce a secondary
+                   106 s                                 hF i∗                 beam via projectile fragmentation. 61 Zn ions were se-
+                                                            
+                                56         QEC
+  L34 = 0.87                                                         .   (2)
+                    ft          A         4 MeV           0.5                  lected using the A1900 fragment separator [28] and de-
+                                                                               posited into a linear helium-filled gas-cell in the beam
+The energy-cost for EC is the EC Q-value QEC =                                 stopping facility [29], which was operated at a pressure
+ME(Z, A) − ME(Z − 1, A), where the atomic mass ex-                             ∼ 100 mbar. The ions were extracted through a radiofre-
+cesses ME are corrected by a Coulomb lattice energy                            quency quadrupole ion-guide, accelerated to 30 keV, and
++C` Z 5/3 QEC,0 , QEC,0 is the Q-value without the lat-                        purified through a dipole magnet to provide mass-to-
+tice correction, and C` ≈ 3.407 × 10−3 [18]. The factor                        charge (A/Q) separation. An insertable silicon detector
+hF i∗ ≡ hF i+ hF i− /(hF i+ + hF i− ), where the Coulomb                       was used to measure activity after the separator. Most
+factor hF i± ≈ 2παZ/|1 − exp(∓2παZ)| and α ≈ 1/137                             activity was identified at A/Q = 61 corresponding to
+is the fine-structure constant. The comparative half-life                      singly charged 61 Zn. The 61 Zn+ ions were then sent to
+of the weak transition f t is the average for the β-decay                      the LEBIT facility.
+and EC reactions in the urca cycle, f t = (f tβ + f tEC )/2,                      Within LEBIT, 61 Zn+ ions were cooled and collected
+where the two are related by the spin J degeneracy of                          in the cooler buncher, a two-stage helium-gas filled Paul
+the initial states f tβ /(2Jβ + 1) = f tEC /(2JEC + 1) [19].                   trap [30], before being released as short, low-emittance
+   Neutron stars experiencing repeated X-ray bursts have                       pulses towards LEBIT’s 9.4 T Penning trap mass spec-
+crust compositions set by the burst ashes.            While                    trometer [31]. Before entering the trap, the pulses were
+X(A) can be modified by nuclear reactions in the crust,                        further purified using a time-of-flight filter to only allow
+they largely reflect the surface values at depths rele-                        ions with A/Q = 61 to enter the trap. Ions were injected
+vant for urca cooling [20]. The 61 Zn(p, γ)62 Ga reac-                         off-axis using a Lorentz steerer [32] to prepare them with
+tion rate uncertainty has the most significant impact on                       an initial magnetron orbit. During trapping, additional
+X(61) from X-ray burst model calculations when con-                            purification of isobaric contaminants was achieved us-
+sidering a range of astrophysical conditions, causing up                       ing the targeted dipole radiofrequency (RF) excitation
+to an order of magnitude change in the corresponding                           technique as well as the stored waveform inverse Fourier
+Lν , while 60 Cu(p, γ)61 Zn is also thought to be influen-                     transform (SWIFT) method [33–35].
+tial [21, 22]. Each of these reaction rates are presently
+poorly constrained. Commonly used theoretical esti-
+mates include the shell-model based rate of Ref. [23] and                                                              5 2
+
+the Hauser-Feshbach rates from the codes NonSmoker [24]
+
+
+
+
+                                                                                      T i m e o f F l i g h t [ µs ]
+and Talys [25]. The former employed the code ANTOINE
+                                                                                                                       4 8
+with the KB3 interaction, known to have difficulty re-
+producing data above A ≈ 52 [26], and presented un-
+converged results for levels above 4 MeV excitation en-                                                                4 4
+ergy. The latter two rely on statistical averages of nuclear
+properties and may not accurately describe a particular
+reaction rate of interest.                                                                                             4 0
+   We present high-precision mass measurement results                                                                        -6   -4      -2          0           2       4   6
+for 61 Zn and improved 61 Zn(p, γ) and 60 Cu(p, γ) reaction                                                                            νR F - 2 , 3 5 8 , 6 1 7 [ H z ]
+rates based on these results and state-of-the-art shell-
+model calculations. Implementing this improved nuclear                         FIG. 1.     A 61 Zn+ TOF-ICR resonance performed with a
+physics and other improvements involving neutron-rich                          500 ms excitation time. The red curve is a theoretical fit to
+A = 61 nuclides from the recent literature for a range of                      the data [36]. The minimum of the fit corresponds to the
+astrophysical conditions in multi-zone X-ray burst model                       cyclotron frequency νc .
+calculations, we refine estimates of Lν from A = 61 urca
+nuclei in accreted neutron star crusts. We describe our
+mass measurement in Section II, shell-model calculations                         The mass m of an ion with charge q was determined by
+and reaction rate results in Section III, and astrophysics                     measuring the ion’s cyclotron frequency νc = qB/2πm in
+model calculations in Section IV. Results and implica-                         a magnetic field of strength B. The cyclotron frequency
+tions for astrophysics are discussed in Section V, followed                    was measured using the time-of-flight ion cyolotron res-
+by concluding remarks in Section VI.                                           onance (TOF-ICR) technique [36–38]. In this technique,
+                                                                                                                            3
+
+a quadrupole RF excitation close to the cyclotron fre-            contamination would be expected to decay prior to the
+quency, νRF ≈ νc , is used to convert the initial mag-            TOF measurement. Therefore the measurement results
+netron motion into reduced cyclotron motion resulting             presented here are for the 61 Zn ground state.
+in a large kinetic energy gain. The energy gain leads to             From the ratio R̄,         we find ME(61 Zn)=-
+a reduced time of flight through the magnetic field gra-          56355.5(5.0) keV, which is a factor of three more
+dient after the ions are released from the Penning trap,          precise than the most recent atomic mass evaluation
+which was measured with a microchannel plate (MCP)                (AME) [44]. Electron and molecular binding energies
+detector outside of the magnetic field. The cyclotron fre-        have been ignored as their contributions to the mass
+quency was determined by scanning the excitation fre-             are several orders of magnitude lower than the reported
+quency νRF and recording the TOF, resulting in a reso-            uncertainty. Using the AME results for the 60 Cu and
+nance response as shown in Figure 1. A theoretical fit to         62
+                                                                     Ga masses, our new Q-values for 60 Cu(p, γ) and
+the data [36] provides the minimum in the TOF response            61
+                                                                     Zn(p, γ) are 5299.2(5.3) keV and 2920.5(5.1) keV,
+which corresponds to νc . The magnetic field strength was         respectively. These are to be compared to the AME
+determined by taking TOF-ICR measurements of a ref-               Q-values of 5293(16) keV and 2921(16) keV, as well
+erence ion produced in the gas cell, 12 C5 1 H+ , before and      as the Q-values adopted by Ref. [23]: 5290.7 keV and
+after each measurement of 61 Zn+ . The reference mea-             2278 keV.
+surements were used to linearly interpolate the magnetic
+field strength to the time of the 61 Zn+ measurement.
+   The experimental quantity of interest for Penning trap
+                                                      int
+mass spectrometry is the frequency ratio, R = νref        /νc ,
+          int                                                         III.   REACTION RATE CALCULATIONS
+where νref is the interpolated cyclotron frequency from
+the 12 C5 1 H+ measurements. A series of four measure-
+ments of R were taken over the course of two hours.
+                                                                     In order to calculate astrophysical reaction rates, we
+61
+   Zn+ was measured with a 500 ms excitation time while
+12                                                                estimated the level properties of 61 Zn and 62 Ga using
+   C5 1 H+ was measured with a 1 s excitation time. The
+                                                                  the shell-model code NuShellX [45]. We employed the
+resulting weighted average of these measurements was
+                                                                  GXPF1A Hamiltonian [26], which was specifically tai-
+R̄ = 0.998 880 050(88) with a Birge ratio of 1.19(24) [39].
+                                                                  lored to describe the structure of f p-shell nuclei. For our
+Because the Birge ratio was greater than 1, the reported
+                                                                  calculations, the f p model space has been truncated to
+uncertainty in R̄ has been inflated to account for any
+                                                                  allow up to one proton and one neutron hole in the f7/2
+underestimated uncertainties.
+                                                                  orbital.
+   Our mass measurement uncertainty is primarily statis-
+tical. The majority of the systematic uncertainties in R̄           We calculated the 60 Cu(p, γ) and 61 Zn(p, γ) reaction
+scale linearly with the difference in mass between the ion        rates using the narrow resonance approximation [46].
+of interest and the reference. These systematic effects in-       Here, the astrophysical reaction rate is NA hσvi ∝
+clude spatial magnetic field inhomogeneities, electrostatic       Σi ωγi exp(−Er,i /(kB T9 )), where kB is Boltzmann’s con-
+trapping field imperfections, and a possible misalignment         stant and a resonance energy is Er,i = Ei∗ − Qp,γ , cal-
+between the trap and the magnetic field [40]. Because             culated from the excitation energy Ei∗ of state i and the
+61
+   Zn+ and 12 C5 1 H+ are a mass doublet, these effects           (p, γ) Q-value Qp,γ . The resonance strength of state i is
+are negligible. Remaining systematic uncertainties affect
+the individual measurements of R. These include non-                                    2Jr,i + 1         Γp,i Γγ,i
+linear temporal fluctuations in the magnetic field, rela-                 ωγi =                                        ,
+                                                                                  (2Jp + 1)(2Jtarg + 1) (Γp,i + Γγ,i )
+tivistic effects, and ion-ion interactions. The non-linear
+magnetic field fluctuations on R are less than 1 × 10−9
+over an hour [41]. The total measurement time was two             where Jtarg is the spin of the proton-capture “target”
+hours, making this uncertainty negligible. Relativistic           (60 Cu or 61 Zn) and the resonance spins Jr,i , partial
+effects were also negligible due to the large mass of the         proton-decay widths Γp,i , and partial γ-decay widths Γγ,i
+measured ions. Ion-ion interactions were minimized by             are from the shell-model results.
+removing most of the contamination using SWIFT and                   The resulting reaction rates (see Table I) are compared
+dipole excitations and by limiting the analysis to include        to rates commonly adopted in astrophysics model calcu-
+events with no more than five ions collected on the MCP,          lations in Figure 2. At the ∼0.5 GK temperatures rele-
+corresponding to eight or fewer ions in the trap based            vant for urca nuclide production [47], our 60 Cu(p, γ) reac-
+on the MCP efficiency of 63% [42]. A count-rate class             tion rate is nearly ten times larger than these other rate
+analysis was also performed to extrapolate the cyclotron          estimates. Our 61 Zn(p, γ) rate generally falls between
+frequency to the single ion level [43].                           the Hauser-Feshbach rates and the shell-model rate of
+   There was no evidence of 61 Zn isomers in the TOF              Ref. [23]. At ∼0.5 GK, our rate is roughly four times
+response during the measurements. The ion transport               smaller than the Ref. [23] rate, which is currently recom-
+time to LEBIT and the excitation time within the Pen-             mended in the REACLIB database [48], but is in closer
+ning trap were sufficiently long enough that all isomeric         agreement with Hauser-Feshbach rates.
+                                                                                                                                               4
+
+                                  10
+                                                                                    TABLE I. New astrophysical reaction rates from this work.
+
+
+
+
+      Ratio to New Median Rate
+                                                                    This Work
+                                                                    Fisker
+                                                                                    Rate units are cm3 mol−1 s−1 .
+                                                                                                                60                    61
+                                                                    NonSmoker       Temperature [GK]              Cu(p, γ)              Zn(p, γ)
+                                                                    Talys                 0.10                  7.01E-21              5.85E-22
+                                    1                                                     0.15                  1.21E-16              1.58E-17
+                                                                                          0.20                  6.77E-14              8.96E-15
+                                                                                          0.25                  9.30E-12              1.78E-12
+                                                                                          0.30                  5.32E-10              8.99E-11
+                                                                                          0.35                  1.83E-08              1.81E-09
+                                                                                          0.40                  3.70E-07              2.23E-08
+                                 10− 1    (a) 61Zn(p,γ)
+                                                                                          0.45                  4.42E-06              2.09E-07
+                                                                                          0.50                  3.42E-05              1.52E-06
+                                   10
+                                                                                          0.55                  1.89E-04              8.66E-06
+
+
+
+
+      Ratio to New Median Rate
+                                                                    This Work
+                                          (b) 60Cu(p,γ)                                   0.60                  8.02E-04              3.90E-05
+                                                                    Fisker
+                                                                                          0.65                  2.76E-03              1.43E-04
+                                                                    NonSmoker
+                                                                                          0.70                  8.04E-03              4.44E-04
+                                                                    Talys                 0.75                  2.04E-02              1.20E-03
+                                    1                                                     0.80                  4.64E-02              2.87E-03
+                                                                                          0.85                  9.61E-02              6.24E-03
+                                                                                          0.90                  1.84E-01              1.25E-02
+                                                                                          0.95                  3.30E-01              2.34E-02
+                                                                                          1.00                  5.59E-01              4.14E-02
+                                 10− 1                                                    1.10                  1.39E+00              1.12E-01
+                                                                                          1.20                  2.99E+00              2.58E-01
+                                         0.5              1        1.5          2         1.30                  5.72E+00              5.30E-01
+                                                     Temperature [GK]                     1.40                  9.97E+00              9.92E-01
+                                                                                          1.50                  1.61E+01              1.72E+00
+                                                                                          1.60                  2.46E+01              2.81E+00
+FIG. 2.       Ratio between the new (a) 61 Zn(p, γ) and (b)                               1.70                  3.57E+01              4.35E+00
+60
+   Cu(p, γ) reaction rates and commonly adopted alternatives.                             1.80                  4.96E+01              6.46E+00
+Talys rates were calculated using version 1.8 and a logarith-                             1.90                  6.65E+01              9.24E+00
+mic energy binning for the continuum, with default settings                               2.00                  8.65E+01              1.28E+01
+otherwise. The median rate band reflects the uncertainty                                  2.25                  1.50E+02              2.60E+01
+from the nuclear masses, including the impact on Γp .                                     2.50                  2.33E+02              4.64E+01
+                                                                                          2.75                  3.31E+02              7.53E+01
+                                                                                          3.00                  4.41E+02              1.14E+02
+                                                                                          3.25                  5.60E+02              1.62E+02
+                                                                                          3.50                  6.85E+02              2.19E+02
+IV.                              ASTROPHYSICS MODEL CALCULATIONS                          3.75                  8.13E+02              2.86E+02
+                                                                                          4.00                  9.41E+02              3.61E+02
+                                                                                          4.50                  1.19E+03              5.31E+02
+   We assessed the impact of our newly determined reac-                                   5.00                  1.43E+03              7.21E+02
+tion rates on X(61) in X-ray burst ashes using the code                                   6.00                  1.83E+03              1.12E+03
+MESA [49–51] version 9793, following the calculations de-                                 7.00                  2.13E+03              1.52E+03
+scribed in Ref. [8]. These are multi-zone X-ray burst                                     8.00                  2.35E+03              1.87E+03
+models that consist of an ∼0.01 km thick envelope that                                    9.00                  2.49E+03              2.17E+03
+is heated from below by 0.1 MeV per accreted nucleon                                     10.00                  2.58E+03              2.41E+03
+
+and treated as if it is atop a neutron star with mass
+M = 1.4 M and radius RNS = 11.2 km (≈ R). We used
+nuclear reaction rates from REACLIB [48] version 2.2                                lium mass fraction Y = 1 − XH − Z. For Model B, which
+within the 304 isotope network of Ref. [52], but adopted                            has a rapid proton-capture (rp)-process end-point near
+60
+   Cu(p, γ) and 61 Zn(p, γ) rates from our work, Ref. [23],                         80
+                                                                                       Zr [8], the accretion rate is instead 0.05 M˙ E . Model
+or Ref. [24].                                                                       C is like Model A except XH = 0.75, the upper limit
+   To survey the impact of our results over a range of                              in hydrogen-richness that one would expect due to Big
+astrophysical conditions, we performed calculations for                             Bang nucleosynthesis mass-fractions, in order to result in
+three models, determining the ash composition after 18                              extended hydrogen burning.
+bursts each. For Model A, found to reproduce obser-                                    We computed Lν from the significant A=61 urca pairs
+vations of the year 2007 burst epoch of the source GS                               using X(61) from Models A–C, the rough upper tem-
+1826-24 [53], the accretion rate is Ṁ = 0.17 M˙ E where                            perature limit for an accreted crust at urca shell depths
+M˙ E = 1.75 × 10−8 M yr−1 is the Eddington accretion                                T9 =1 [15], R=11.2 km, and M =1.4 M . We used ME
+rate from Ref. [54], with accreted hydrogen mass fraction                           from Ref. [44] to calculate QEC for the 61 Fe-61 Mn, 61 Mn-
+                                                                                    61
+XH = 0.70, accreted metal mass fraction Z = 0.02 with                                  Cr, and 61 Cr-61 V urca pairs and to update f tβ from
+the solar metal distribution of Ref. [55], and accreted he-                         Refs. [16, 56, 57] using the LOGFT tool from the National
+                                                                                                                          5
+
+Nuclear Data Center. Relative to Ref. [16], ME have been      As our newly calculated 61 Zn(p, γ) reaction rate falls be-
+updated for 61 V [58, 59] and 61 Cr [60]. We calculated f t   tween the predictions of Ref. [23] and Ref. [24], so too
+from f tβ using J from Ref. [61]. Figure 3 compares the       does X(61). As expected, the higher 61 Zn(p, γ) reaction
+sum of Lν from these three urca pairs to the Lν one ob-       rate of Ref. [23] more efficiently destroys X(61), resulting
+tains when using the nuclear physics data and X(61) em-       in the lowest Lν for a given set of astrophysical condi-
+ployed in Ref. [16]. Uncertainty contributions to Lν in-      tions. For the relatively hydrogen-deficient conditions of
+clude error propagation of δQEC , δf t, and δX(61), where     Model B, variations in the 61 Zn(p, γ) reaction rate have
+we take the latter to be 10% based on an analysis of the      less of an impact on X(61). This is likely due to the ab-
+burst-to-burst variability after the ash abundance distri-    sence of hydrogen to burn at late times in the burst when
+bution has converged. We emphasize that Ref. [16] used        cooler burning would result in more of the rp-process flow
+X(61) from Ref. [22], which were calculated for a single-     passing through 61 Zn.
+set of astrophysical conditions (similar but not identi-         In test calculations where we only varied the 60 Cu(p, γ)
+cal to Model A) with the code KEPLER [62, 63]. Tenta-         reaction rate, we found no impact on X(61). This is con-
+tive comparisons between results from X-ray burst cal-        trary to the results of Ref. [21] and the single-zone X-ray
+culations performed with MESA and KEPLER show general         burst calculations of Ref. [22]. A likely explanation is
+agreement [47, 64], but rigorous benchmarking has not         that both the post-processing results of Ref. [21] where
+been performed to date.                                       60
+                                                                 Cu(p, γ) was found to have an impact and the single-
+                                                              zone model calculations of Ref. [22] are designed to mimic
+                     This Work    Fisker   NonSmoker   Ong    burning in the hottest regions of a multi-zone X-ray burst
+                                                              (where most of the X-ray flux originates), whereas high-A
+                                                              urca nuclide production happens at shallower depths [47].
+           40
+                                                              Focusing on only the hottest zone effectively results in a
+                                                              different flow of the rp-process and therefore a different
+
+Lν [/1034 erg s-1]
+           30                                                 reaction rate sensitivity. We note that the multi-zone
+                                                              X-ray burst calculation results of Ref. [22] also demon-
+                                                              strated a negligible impact of 60 Cu(p, γ) rate variations
+           20                                                 on X(61).
+                                                                 Updating the nuclear physics of A = 61 nuclei in the
+           10                                                 neutron star crust slightly reduced Lν , while reducing
+                                                              the uncertainty by a factor of two. Figure 3 shows that
+                                                              the nuclear physics uncertainty contributions from the
+              0                                               crust A = 61 nuclei are now smaller than the uncer-
+                     Model-A Model-B Model-C Cyburt
+                                                              tainty contribution to Lν from unknown X-ray bursting
+                                                              conditions. The largest remaining nuclear physics uncer-
+FIG. 3. Lν from A = 61 for our results compared to the        tainty contributions for A = 61 crust nuclei come from
+results of Ref. [16] (Ong). For the Cyburt column, X(61)      f t for the 61 Mn and 61 Fe EC reactions, where each of
+from Ref. [22] was used.
+                                                              these uncertainties are primarily due to the uncertainty
+                                                              in the ground-state branching of the corresponding β-
+                                                              decay. Additional uncertainty to Lν may be contributed
+                                                              from the unknown 61 Ga(p, γ) reaction rate, as well as
+                                                              uncertainty in the 61 Ga mass [8, 65]. Furthermore, ex-
+                          V.     DISCUSSION                   perimental data on the 61 Zn(p, γ) resonances are needed
+                                                              to improve constraints for this reaction rate.
+   Figure 3 shows the impact on Lν of our updated nu-            The overall importance of A = 61 urca cooling from
+clear physics and X-ray burst calculations. The first         X-ray burst ashes may be impacted by neutron-transfer
+three columns show the impact on Lν of varied astro-          reactions occurring in the crust [66]. The first nuclear re-
+physical conditions (Models A, B, and C) and of differ-       action network calculations exploring the impact of neu-
+ent estimates for the 60 Cu(p, γ) and 61 Zn(p, γ) reaction    tron transfer on urca cooling have shown that cooling can
+rates. The fourth column compares our results when            be reduced or enhanced, depending on the details of the
+using X(61) calculated by Ref. [22] in order to isolate       X(A) redistribution [67]. However, the neutron trans-
+the impact of updating the nuclear physics details for        fer rates are still first-order estimates and sensitivities to
+neutron-rich A = 61 nuclei.                                   nuclear and astrophysics uncertainties have yet to be ex-
+   We find that Lν is generally similar to the results of     plored. As such, no firm conclusions can yet be drawn
+Ref. [16], but can be roughly two times lower or one-         on how neutron transfer reactions would impact the Lν
+third higher, depending on the X-ray burst model con-         reported in this work.
+ditions. Hydrogen-rich conditions reduce X(61). This             Moreover, our results demonstrate that determining
+can be attributed to prolonged hydrogen burning, which        Lν for a given accreting neutron star source depends sen-
+will enable rp-process nucleosynthesis of heavier nuclides.   sitively on the surface burning history. Variations of the
+                                                                                                                                6
+
+accretion rate over time will ultimately create a varying          clides, and calculated the corresponding Lν from urca
+X(61) with depth. As accretion continues, surface burn-            cooling in a hot accreted crust. Our improved estimates
+ing ashes will be buried and X(61) within the urca shells,         for Lν will refine calculations of observable phenomena
+where the electron-Fermi energy is near QEC of the urca            from accreting neutron stars, in particular X-ray super-
+pairs, will vary over time. This demonstrates the need             bursts and cooling transients. The updated 60 Cu(p, γ)
+for consistent modeling of the surface-to-core phenomena           and 61 Zn(p, γ) reaction rates presented in this work may
+of accreting neutron star sources.                                 also impact calculation results for νp-process nucleosyn-
+                                                                   thesis [68].
+
+
+                  VI.    CONCLUSIONS                                               ACKNOWLEDGMENTS
+
+   In summary, we improved the nuclear physics con-                   This work was funded by the U.S. Department of En-
+straints for A = 61 nuclides involved in urca cooling in           ergy through Grants No. DE-FG02-88ER40387, DE-
+the crust of accreting neutron stars. Our Penning trap             NA0003909, DE-SC0019042, and DE-SC0015927. This
+mass measurement of 61 Zn and NuShellX shell-model cal-            work benefited from support by the U.S. National Science
+culations of the 61 Zn and 62 Ga structure result in higher-       Foundation through Grant Nos. PHY-1430152 (Joint In-
+fidelity estimates of the 60 Cu(p, γ) and 61 Zn(p, γ) reac-        stitute for Nuclear Astrophysics – Center for the Evo-
+tion rates. The former rate is around ten times larger at          lution of the Elements), PHY-1565546 (Operation of
+temperatures relevant for urca nuclide production, while           the NSCL as a National User Facility & Research Pro-
+the latter is in between prior theoretical estimates. We           gram), PHY-1713857 (Nuclear Structure and Nuclear As-
+implemented these reaction rates in MESA X-ray burst               trophysics at the University of Notre Dame), and PHY-
+models to calculate X(61), used the recent literature to           2111185 (The Precision Frontier at FRIB: Masses, Radii,
+update nuclear properties of neutron-rich A = 61 nu-               Moments, and Fundamental Interactions).
+
+
+
+
+ [1] Z. Meisel, A. Deibel, L. Keek, P. Shternin, and J. Elfritz,   [21] A. Parikh, J. José, F. Moreno, and C. Iliadis, Astrophys.
+     J. Phys. G 45, 093001 (2018).                                      J. Suppl. Ser. 178, 110 (2008).
+ [2] D. K. Galloway and L. Keek, Astrophys. Space Sc. L.           [22] R. H. Cyburt, A. M. Amthor, A. Heger, E. Johnson,
+     461, 209 (2021).                                                   L. Keek, Z. Meisel, H. Schatz, and K. Smith, Astrophys.
+ [3] R. Wijnands, N. Degenaar, and D. Page, J. Astrophys.               J. 830, 55 (2016).
+     Astron. 38, 49 (2017).                                        [23] J. L. Fisker, V. Barnard, J. Görres, K. Langanke,
+ [4] M. Zamfir, A. Cumming, and D. K. Galloway, Astrophys.              G. Martı́nez-Pinedo, and M. C. Wiescher, Atom. Data.
+     J. 749, 69 (2012).                                                 Nucl. Data 79, 241 (2001).
+ [5] D. Page and S. Reddy, Phys. Rev. Lett. 111, 241102            [24] T. Rauscher and F.-K. Thielemann, Atom. Data. Nucl.
+     (2013).                                                            Data 75, 1 (2000).
+ [6] R. L. Merritt et al., Astrophys. J. 833, 186 (2016).          [25] A. J. Koning, S. Hilaire, and M. C. Duijvestijn, in Pro-
+ [7] A. Deibel, A. Cumming, E. F. Brown, and S. Reddy,                  ceedings of the International Conference on Nuclear Data
+     Astrophys. J. 839, 95 (2017).                                      for Science and Technology (April 22-27, 2007, Nice,
+ [8] Z. Meisel, G. Merz, and S. Medvid, Astrophys. J. 872,              France), edited by O. Bersillon, F. Gunsing, E. Bauge,
+     84 (2019).                                                         R. Jacqmin, and S. Leray (EDP Sciences, 2008) p. 211,
+ [9] R. L. Cooper, A. W. Steiner, and E. F. Brown, Astro-               http://www.talys.eu/.
+     phys. J. 702, 660 (2009).                                     [26] M. Honma, T. Otsuka, B. A. Brown, and T. Mizusaki,
+[10] A. Deibel, A. Cumming, E. F. Brown, and D. Page, As-               Phys. Rev. C 69, 034335 (2004).
+     trophys. J. Lett. 809, L31 (2015).                            [27] R. Ringle, S. Schwarz, and G. Bollen, Int. J. Mass Spec-
+[11] A. S. Parikh et al., Astrophys. J. Lett. 851, L28 (2017).          trom. 349-350, 87 (2013).
+[12] L. Keek and A. Heger, Astrophys. J. 842, 113 (2017).          [28] D. J. Morrissey, B. M. Sherrill, M. Steiner, A. Stolz, and
+[13] H. Schatz et al., Nature 505, 62 (2014).                           I. Wiedenhoever, Nucl. Instrum. Meth. B 204, 90 (2003).
+[14] A. Deibel, Z. Meisel, H. Schatz, E. F. Brown, and             [29] C. S. Sumithrarachchi, D. J. Morrissey, S. Schwarz,
+     A. Cumming, Astrophys. J. 831, 13 (2016).                          K. Lund, G. Bollen, R. Ringle, G. Savard, and A. C. C.
+[15] Z. Meisel and A. Deibel, Astrophys. J. 837, 73 (2017).             Villari, Nucl. Instrum. Meth. B 463, 305 (2020).
+[16] W. J. Ong et al., Phys. Rev. Lett. 125, 262701 (2020).        [30] S. Schwarz, G. Bollen, R. Ringle, J. Savory, and
+[17] S. Tsuruta and A. Cameron, Astrophys. Space Sci. 7, 374            P. Schury, Nucl. Instrum. Meth. A 816, 131 (2016).
+     (1970).                                                       [31] R. Ringle, G. Bollen, A. Prinke, J. Savory, P. Schury,
+[18] X. Roca-Maza and J. Piekarewicz, Phys. Rev. C 78,                  S. Schwarz, and T. Sun, Nucl. Instrum. Meth. A 604,
+     025807 (2008).                                                     536 (2009).
+[19] B. Paxton et al., Astrophys. J. Suppl. Ser. 223, 18 (2016).   [32] R. Ringle, G. Bollen, A. Prinke, J. Savory, P. Schury,
+[20] R. Lau et al., Astrophys. J. 859, 62 (2018).                       S. Schwarz, and T. Sun, Int. J. Mass Spectrom. 263, 38
+                                                                        (2007).
+                                                                                                                             7
+
+[33] A. G. Marshall, T. C. L. Wang, and T. L. Ricca, J. Am.    [49] B. Paxton, L. Bildsten, A. Dotter, F. Herwig, P. Lesaffre,
+     Chem. Soc. 107, 7893 (1985).                                   and F. Timmes, Astrophys. J. Suppl. Ser. 192, 3 (2011).
+[34] K. Blaum et al., Europhys. Lett. 67, 586 (2004).          [50] B. Paxton et al., Astrophys. J. Suppl. Ser. 208, 4 (2013).
+[35] A. A. Kwiatkowski, G. Bollen, M. Redshaw, R. Ringle,      [51] B. Paxton et al., Astrophys. J. Suppl. Ser. 220, 15 (2015).
+     and S. Schwarz, Int. J. Mass Spectrom. 379, 9 (2015).     [52] J. L. Fisker, H. Schatz, and F.-K. Thielemann, Astro-
+[36] M. König, G. Bollen, H. J. Kluge, T. Otto, and J. Sz-         phys. J. Suppl. Ser. 174, 261 (2008).
+     erypo, Int. J. Mass Spectrom. 142, 95 (1995).             [53] Z. Meisel, Astrophys. J. 860, 147 (2018).
+[37] G. Gräff, H. Kalinowsky, and J. Traut, Z. Phys. A 297,   [54] H. Schatz, L. Bildsten, A. Cumming, and M. Wiescher,
+     35 (1980).                                                     Astrophys. J. 524, 1014 (1999).
+[38] J. Dilling, K. Blaum, M. Brodeur, and S. Eliseev, Annu.   [55] N. Grevesse and A. J. Sauval, Space Sci. Rev. 85, 161
+     Rev. Nucl. Part. S. 68, 45 (2018).                             (1998).
+[39] R. T. Birge, Phys. Rev. 40, 207 (1932).                   [56] D. Radulov et al., Phys. Rev. C 88, 014307 (2013).
+[40] G. Bollen, R. B. Moore, G. Savard, and H. Stolzenberg,    [57] H. L. Crawford et al., Phys. Rev. C 79, 054320 (2009).
+     J. Appl. Phys. 68, 4355 (1990).                           [58] Z. Meisel et al., Phys. Rev. C 101, 052801 (2020).
+[41] R. Ringle et al., Phys. Rev. C 75, 055503 (2007).         [59] S. Michimasa et al., Phys. Rev. Lett. 125, 122501 (2020).
+[42] A. A. Valverde et al., Phys. Rev. Lett. 114, 232502       [60] M. Mougeot et al., Phys. Rev. Lett. 120, 232501 (2018).
+     (2015).                                                   [61] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,
+[43] A. Kellerbauer, K. Blaum, G. Bollen, F. Herfurth, H.-J.        Chinese Phys. C 45, 030001 (2021).
+     Kluge, M. Kuckein, E. Sauvan, C. Scheidenberger, and      [62] T. A. Weaver, G. B. Zimmerman, and S. E. Woosley,
+     L. Schweikhard, Euro. Phys. J. D 22, 53 (2003).                Astrophys. J. 225, 1021 (1978).
+[44] W. Huang, M. Wang, F. Kondev, G. Audi, and S. Naimi,      [63] S. E. Woosley et al., Astrophys. J. Suppl. Ser. 151, 75
+     Chinese Phys. C 45, 030002 (2021).                             (2004).
+[45] B. A. Brown and W. D. M. Rae, Nucl. Data Sheets 120,      [64] Z. Johnston, A. Heger, and D. K. Galloway, Mon. Not.
+     115 (2014).                                                    R. Astron. Soc. 494, 4576 (2020).
+[46] C. R. Brune and B. Davids, Annu. Rev. Nucl. Part. S.      [65] H. Schatz and W.-J. Ong, Astrophys. J. 844, 139 (2017).
+     65, 87 (2015).                                            [66] A. I. Chugunov, Mon. Not. R. Astron. Soc. 483, L47
+[47] G. Merz and Z. Meisel, Mon. Not. R. Astron. Soc. 500,          (2019).
+     2958 (2020).                                              [67] H. Schatz et al., The impact of neutron transfer reactions
+[48] R. H. Cyburt et al., Astrophys. J. Suppl. Ser. 189, 240        on heating and cooling of accreted neutron star crusts
+     (2010).                                                        (2021), arXiv.
+                                                               [68] N. Nishimura, T. Rauscher, R. Hirschi, G. Cescutti,
+                                                                    A. S. J. Murphy, and C. Fröhlich, Mon. Not. R. Astron.
+                                                                    Soc. 489, 1379 (2019).
+

@@ -1,0 +1,972 @@
+                                           Comprehensive mass measurement study of 252 Cf fission fragments with MRTOF-MS
+                                                       and detailed study of masses of neutron-rich Ce isotopes
+                                                                     S. Kimura,1, 2, ∗ M. Wada,1 H. Haba,2 H. Ishiyama,2 S. Ishizawa,3, 4
+                                                                    Y. Ito,5, 2 T. Niwase,6 M. Rosenbusch,2 P. Schury,1 and A. Takamine2
+                                                              1
+                                                             Wako Nuclear Science Center (WNSC), Institute of Particle and Nuclear Studies (IPNS),
+                                                                   High Energy Accelerator Research Organization (KEK), Wako 351-0198, Japan
+                                                                   2
+                                                                     RIKEN Nishina Center for Accelerator-Based Science, Wako 351-0198, Japan
+                                                         3
+                                                           Institute for Materials Research (KINKEN, IMR), Tohoku University, Sendai 980-8577, Japan
+                                                         4
+                                                           New Industry Creation Hatchery Center (NICHe), Tohoku University, Sendai 980-8579, Japan.
+                                                      5
+                                                        Advanced Science Research Center, Japan Atomic Energy Agency (JAEA), Tokai, 319-1195, Japan.
+                                                                       6
+                                                                         Department of Physics, Kyushu University, Fukuoka, 819-0395, Japan
+                                                                                              (Dated: August 14, 2024)
+
+
+
+
+arXiv:2402.03873v2 [nucl-ex] 13 Aug 2024
+                                                           We report the mass measurements of neutron-rich isotopes produced via spontaneous fission of
+                                                        252
+                                                           Cf using a multi-reflection time-of-flight mass spectrograph. The mass of 155 Ce is determined
+                                                        experimentally for the first time. A discrepancy between the experimental and literature values
+                                                        was found for the mass of 127 Sb, which was previously deduced through indirect measurements. In
+                                                        comparison with several theoretical predictions, both the values and the trend of the mass excesses of
+                                                        152−155
+                                                                Ce cannot be consistently explained. The wide-range and simultaneous mass measurements
+                                                        of the multi-reflection time-of-flight mass spectrograph enable us to cross-check the existing mass
+                                                        data, and the conflict between the measured time-of-flight ratio and the extracted mass would imply
+                                                        the necessity of reexamining them.
+
+
+                                                              I.   INTRODUCTION
+                                                                                                                              70
+                                              Nuclear mass measurements provide essential data for                                                                                           10−2
+                                           nuclear physics to reveal the underlying nuclear structure
+                                                                                                                              60
+                                           and to understand the nuclear reactions [2, 3]. Particu-                                                                                          10−3
+                                           larly for nuclear astrophysics, a large set of accurate and
+
+                                                                                                              Proton number                                                                         Fission yield
+                                           precise mass data is required to understand the origin of                          50                                                             10−4
+                                           elements. The rapid neutron-capture (r-) process path
+                                           is governed by the balance between the β − -decay rate                                                                                            10−5
+                                           and neutron-capture rate. In the neutron-capture pro-                              40                                   ■: Observed nuclide
+                                           cess, (n, γ) − (γ, n) equilibrium will be established, and                                                              ■: Nuclide mentioned
+                                                                                                                                                                      in this paper          10−6
+                                           the net neutron-capture rate strongly depends on the Q-                                                                 ■: Stable nuclide
+                                                                                                                              30
+                                           value. Nuclear masses are crucial in determining the fi-                                                                                          10−7
+                                           nal isotopic abundance of the r-process. Access to the                                  40   50   60       70     80        90     100      110
+                                           r-process nuclei is difficult because their locations are far                                          Neutron number
+                                           from stability; thus, theoretical predictions are needed
+                                           to obtain the final isotopic abundances. A mass preci-            FIG. 1. Location of the observed nuclides on the nuclear
+                                           sion better than ∼50 keV is required to determine the             chart. The observed nuclides are indicated with orange-
+                                           isotopic abundance ratio to be better than a factor of 2          colored squares. The black squares represent the stable nu-
+                                           [4]. However, in the regions without experimental data            clides. The nuclides mentioned in this paper are marked with
+                                                                                                             red-colored squares. The contour map shows the fission yield
+                                           on nuclear masses, there is a wide variance amongst the
+                                                                                                             of 252 Cf [1].
+                                           masses predicted by various theoretical models [5].
+                                              In the region of neutron-rich lanthanoid isotopes,
+                                           many nuclear masses have been determined with Pen-
+                                           ning trap mass spectrometers (PT-MSs). Amongst                    [11–13].   The seven nuclides and one isomeric state,
+                                                                                                             154,156,158
+                                           these measurements of the neutron-rich isotopes, which                      Nd, 162,163 Sm, 162 Eug,m , and 163 Gd are re-
+                                           can be produced by the spontaneous fission of 252 Cf,             ported in the studies with both JYFLTRAP and CPT.
+                                           there is a significant contribution from the Canadian             Based on the updated result of JYFLTRAP [12, 13], for
+                                           Penning trap (CPT) at the CARIBU facility [6–10].                 the nuclides excluding 156,158 Nd, the extracted mass ex-
+                                           Mass measurement studies focusing on the same region              cesses of both studies are in agreement. Both facilities
+                                           with JYFLTRAP at Jyväskylä have also been reported              measured the excitation energy of 162 Eum , and their re-
+                                                                                                             sults are slightly different, ∆EX,CPT−JYFL (162 Eum ) =
+                                                                                                             4.2(37) keV, while the ground state’s mass excess val-
+                                                                                                             ues are consistent. For the remaining two Nd isotopes,
+                                           ∗ sota.kimura@kek.jp
+                                                                                                             one can find that the differences in their mass excess
+                                                                                                                                                 2
+
+values are ∆MECPT−JYFL (156 Nd) = 7.9(24) keV and                                         In-MRTOF de ector
+
+∆MECPT−JYFL (158 Nd) = 62(37) keV. While the dif-
+ference for 156 Nd is less than 10 keV, the 158 Nd case
+                                                                                                                      Flat trap
+shows more than 50 keV, but its deviation remains at a                                                         (Ejector of the MRTOF)
+                                                                  TOF detector
+level of 1.7σ due to the relatively large uncertainty pro-
+vided by JYFLTRAP. This is significant considering the
+                                                                                 MRTOF
+requirement of the r-process calculation. For most iso-
+topes in the neutron-rich lanthanoid region, the presently
+accepted masses, as determined by the 2020 Atomic Mass
+Evaluation (AME20) [14, 15], are based on single mass
+measurement. Thus, cross-checking the existing results                                                                             Q-mass lter
+with the measurements via other techniques is desired to
+improve the accuracy of the nuclear mass data.                                                                 Gas-cell
+                                                                  252Cf source with Ti degrader
+   Figure 1 shows the observed isotopes in our study of                                               (He 150 mbar at r.t., T ~ 70 K)
+                                                                  (9.25 MBq, SF branch 3.1%)
+252
+    Cf fission fragments with a multi-reflection time-of-
+flight mass spectrograph (MRTOF-MS). More than 250           fi      FIG. 2. Schematic view of the experimental setup.
+                                                                      fl
+
+isotopes covering 29 elements have been extracted from
+the gas cell and observed in the time-of-flight (TOF)
+spectra. We report the results of these measurements,        of A/q values simultaneously, while the MRTOF-MS sim-
+a highlight of which are neutron-rich lanthanoid isotopes    ilarly has a broad acceptance to capture ions spanning a
+extending to 155 Ce.                                         wide A/q range. This can lead to a contaminated TOF
+                                                             spectrum with many unwanted ion species. To avoid this,
+                                                             an in-MRTOF deflector (IMD) [19] has been installed at
+                 II.   EXPERIMENT                            the middle point, the drift part of the MRTOF-MS. The
+                                                             IMD consists of a pair of two planar electrodes and can
+                                                             remove unwanted ions by applying a voltage of 20 V when
+   Figure 2 shows a schematic of the experimental setup
+                                                             the analyte ions are not passing through the IMD. The
+of the present study. The experimental setup comprises
+                                                             operation condition of the IMD is determined with 85 Rb+
+a cryogenic He gas cell (GC), an ion transport suite, and
+                                                             ions from an offline ion source to calibrate the timing of
+the MRTOF-MS. A 9.25 MBq 252 Cf source (spontaneous
+                                                             the IMD pulses and ensure that desired ion species are
+fission branch: 3.1% [16]) with a 6-µm Ti degrader is in-
+                                                             not disturbed.
+stalled in front of the GC. The GC has a 1.5-µm Mylar
+window and is cryogenically cooled to ∼70 K through-
+out all measurements. The He gas pressure is regulated                                     III.    ANALYSIS
+to maintain a density equivalent to 150 mbar at room
+temperature. The emitted fission fragments from the
+252
+    Cf source will be stopped and thermalized inside the       The analysis strategy is similar to the previous work
+GC. The thermalized ions are transported by an RF-           with the MRTOF-MS [20]. The measured TOF value for
+carpet [17] toward the exit of the GC and further to a       an ion, having mass m and charge q, which undergoes n
+planar-geometry radio-frequency quadrupole (RFQ) trap        laps in the MRTOF-MS device, can be represented by
+(flat trap) [18], which works as an ejection device to the                                   p
+                                                                           tobs = (a + b · n) m/q + t0           (1)
+MRTOF-MS, via the ion transport system having two lin-
+ear RFQ traps. The second linear RFQ trap can be used        where a and b are constants related to the non-reflection
+as a quadrupole mass filter and enable the removal of the    flight path and the path between consecutive reflections,
+intense contaminants produced inside the GC via ioniza-      respectively, and t0 represents an electronic delay be-
+tion with the α-particles emitted by the 252 Cf source.      tween the TDC start signal and the ion’s actual ejec-
+   The transported analyte ions are perpendicularly          tion from the flat trap. The single reference method [21],
+ejected from the flat trap to the MRTOF-MS. The ejec-        which needs only one reference mass, is adopted to deter-
+tion trigger signals are also used as the start signal of    mine the mass of analyte ions. In this method mX , the
+a time-to-digital converter (TDC) start trigger. The         ionic mass of nuclide X, is given by Eq. 2:
+ejected ions are captured by temporarily lowering the
+                                                                                                     2
+entrance mirror potential of the MRTOF-MS and raising
+                                                                                         
+                                                                                 2          tX − t0
+it before the ions return to the entrance mirror. After                  mX = ρ mref =                  mref ,      (2)
+                                                                                           tref − t0
+the ions make a certain number of reflections, making
+the time focus condition, their TOFs are measured by         where ρ is the TOF ratio, tX and tref are the TOF of
+lowering the exit mirror potential and allowing the ions     nuclide X and the reference ion, respectively, mref is the
+to fly to the TOF detector.                                  mass of the reference ion, t0 is the constant time offset
+   The flat trap has a wide mass acceptance, making it       within the measurement system mentioned above. As
+capable of accumulating and storing across a wide range      the mass reference, we select the nuclide, which has no
+                                                                                                                                                                                                                                                                                             3
+
+known long-lived isomeric states and shows the highest                                                              604 laps
+intensity spectral peak.
+                                                                                                                                                                                                                                     155Pm2+   155Nd2+
+                                                                                                                                                                               155Ce2+
+                                                                                                                     4
+
+                                                                                        104                         3.5
+
+   Collecting sufficient numbers of the more exotic nu-                                                              3
+
+
+
+
+                                                                                              Counts / 2.0 ns bin
+                                                                                                                    2.5
+
+clides in an isobar chain, the required measurement time                                                                                                                                                                                                 155Pr2+
+                                                                                                                                                                                                                               155Sm2+
+                                                                                                                     2
+
+                                                                                                                    1.5
+                                                                                          3
+was over twelve hours for each. During this time, the
+                                                                                                                                                                                                                 127Sn14N22+
+                                                                                        10                           1
+
+
+
+
+                                                                  Counts / 2.0 ns bin
+                                                                                                                    0.5
+
+TOF could vary considerably due to the thermal expan-                                                                0
+                                                                                                                                 15313700 15313700
+                                                                                                                                                                             15313800
+                                                                                                                                                                               15313800
+
+
+
+
+                                                                                                                                                                                                                                                                   154Pr1H2+
+                                                                                                                                                             TOF ( ns )
+
+
+
+
+                                                                                                                                                                                                                                                                                154Ce1H2+
+sion of the MRTOF-MS device and minor instabilities
+                                                                                                                                                                                                       127Sb14N22+
+                                                                                                                                              115Pdm40Ar2+
+                                                                                        102
+in the high-voltage power supply system for the mirror
+                                                                                                                           115Cdm40Ar2+
+                                                                                                                                                               115Rh40Ar2+
+electrodes [22]. In all measurements of the present study,
+                                                                                                                                                                                                                                                                           155Ce2+
+the fission fragment and the 85 Rb ions provided from an                                10
+
+offline ion source were alternately measured in 25-ms cy-
+cles. Then, these TOF drifts can be compensated by the                                   1
+use of 85 Rb ions. The TOF corrections were performed                                                                     15310000                                                                 15312000                                                                    15314000
+                                                                                                                                                                                                 TOF ( ns )
+within each subset, obtained by dividing the raw data
+set into N parts. For ions in each subset i the corrected                                                           602 laps
+                                                                                        104                          3
+                                                                                                                                                                               155Ce2+
+TOF tcorr,i is calculated using the following relation:                                                             2.5
+
+
+
+
+                                                                                              Counts / 2.0 ns bin
+                                                                                                                     2
+
+                                           
+                                     t85Rb                                              103
+                                                                                                                    1.5
+
+
+
+                 tcorr,i = traw,i             ,         (3)                                                          1
+
+
+
+                                    t85Rb,i
+
+                                                                  Counts / 2.0 ns bin
+                                                                                                                    0.5
+
+
+                                                                                                                     0
+                                                                                                                                          1526310015263100
+                                                                                                                                                         TOF ( ns )            15263200
+                                                                                                                                                                                      15263200
+
+
+
+                                                                                        102
+where traw,i is the uncorrected TOF of each ion in subset
+i, while t85Rb and t85Rb,i are the standard TOF of 85 Rb
+and the fitted TOF center of the ith spectral subset, re-                               10
+spectively. This correction method was applied to all the
+data presented here.
+                                                                                         1
+   To fully preclude accidental misattribution in identify-
+ing the ions in the TOF spectra, the measurements were                                                                                                 15260000                                                                15262000
+                                                                                                                                                                                                 TOF ( ns )
+performed at two different numbers of laps, 602 and 604,
+for each A/q series. The final results of two measure-
+                                                                FIG. 3. TOF spectra of A/q = 77.5 series. Red lines show
+ments belonging to the same A/q series were obtained as         the fit results with the phenomenological fitting function. The
+their weighted average,                                         enlarged spectra around the predicted positions of 155 Ce are
+                        2                                       indicated in the top-left panels.
+                       w602 ρ2602 + w604
+                                      2
+                                          ρ2604
+                 ρ2 =         2       2         ,        (4)
+                           w602 + w604
+                               1                                where tsi denotes the range of each sub-function. The
+              δ(ρ2 ) = p 2          2
+                                        ,                (5)
+                         w602 + w604                            variable τ is defined as τ ≡ t − µ, where µ is the peak
+                                                                center used in the mass determinations.
+where wi is a weight of each measurement and is defined
+                                                                   Herein, we set an assumption about the peak shape:
+by wi ≡ 1/δ(ρ2i ).
+                                                                the peaks of the ions belonging to the same A/q series
+  The atomic mass of nuclide X, MX , observed as the
+                                                                have an identical shape. Based on this assumption, the
+qX + ions, is given by
+                                                                only free parameters for each peak in the fitting function
+                 MX = qX (mref ρ2 + me ),                (6)    are the peak center µ and the peak height κ for the species
+                                                                of interest. In the fitting algorithm, to improve the mass
+where mref and me are the ionic masses of the references        precision, the τ parameter was treated as a function of t,
+and the electron rest mass, respectively.                       tref , and ρ, where ρ is the TOF ratio from Eq. 2. Then,
+                                                                the fitting function F for N peaks was described by
+  A phenomenological fitting function, based on an
+exponential-Gaussian hybrid function [21–23], was used                                                                              F (t, tref , ρ1 , · · · , ρN , , κ1 , · · · , κN ) =
+to fit non-Gaussian-shape peaks accurately. In the                                                                                                                           N
+                                                                                                                                                                             X
+present study, we employed the function:                                                                                                                                              f (t, tref , ρi , κi , σ, ts1 , ts2 ).                                                                (8)
+                      h                i                                                                                                                                     i=1
+                              s1 −2τ )
+             (κ/σ) exp ts1 (t2σ
+           
+                                2       (for τ < ts1 ) ,
+                                                                The ROOT package [24] was used for peak fitting. There
+           
+           
+           
+           
+           
+                     h         i                               is an ambiguity in the degree of freedom in the binning
+                           τ2
+   f (τ ) = (κ/σ) exp − 2σ    2    (for ts1 ≤ τ < ts2 )   (7)   process to fit: the width and offset of the center. To
+                                                                take their influence into account, the systematic error
+           
+           
+           
+           
+                                                                of δρsys,bin = 10−8 [20] was added to the error of each
+                     h                i
+            (κ/σ) exp ts2 (ts2 −2τ ) (for τ ≥ t ) ,
+           
+                               2σ 2                 s2
+                                                                measured ρ as an additional error.
+                                                                                                                                                                                                                                                                                                                                                                                                                                       4
+
+
+
+
+                                          A/q = 75.5, 604 laps                                                                                                                                                                                            A/q = 76.0, 604 laps
+                                                                                                                                                                                                                                                    104
+                                                                                                                                             151Nd2+           151Pr2+                                                                                                                                                                                                   152Nd2+     152Pr2+
+                                                                                                                                                                         151Ce2+
+                                                                                                                                                                                   150Ce1H2+
+
+
+                                                                                                                                                                                                                                                                                                            58Ni16O1H21+
+                                                                                                                                                                                                                                                                                                                                                                                               152Ce2+
+                                                                                                                                                                                                                                                                                                                                                                                                             151Ce1H2+
+                                    103
+                                                                                                                                                                                                                                                    103
+                                                                                                                                                                                                                                                                                                                                                               152Pm2+
+                                                                                                                                                                                                                                                                                             12C32S21+
+                                                                                                                                                                                                  150La1H2+                                                112Rh40Ar2+
+
+
+
+              Counts / 1.2 ns bin                                                                                                                                                                                             Counts / 2.0 ns bin
+                                                                       111Rh40Ar2+   111Ru40Ar2+                                                                                                                                                                          112Ru40Ar2+
+                                                                                                                                                                                                                                                                                                                           148Ce40Ar23+
+                                                                                                                                      151Pm2+
+                                    102
+                                                                                                                                                                                                                                                    102
+
+                                                                                                                                                                                                                                                                                                                                                                                                                           151La1H2+
+                                                         111Pd40Ar2+
+                                                                                                                                                                                      151La2+
+
+                                    10                                                                                                                                                                                                              10
+
+
+
+                                     1                                                                                                                                                                                                               1
+
+                                                                                                    15112000                                                  15114000                                                                                                                           15162000                                                                          15164000
+                                                                                                                TOF ( ns )                                                                                                                                                                                                                TOF ( ns )
+
+                                          A/q = 75.5, 602 laps                                                                                                                                                                                            A/q = 76.0, 602 laps
+                                                                                                                                                                                                                                                    104
+
+
+
+                                    103                                                                                                                                                                                                             103
+
+
+
+
+              Counts / 1.6 ns bin                                                                                                                                                                                             Counts / 2.0 ns bin
+                                    102                                                                                                                                                                                                             102
+
+
+
+                                    10                                                                                                                                                                                                              10
+
+
+
+                                     1                                                                                                                                                                                                               1
+
+                                                                                                    15062000                                             15064000                                                                                                                                           15112000                                                                15114000
+                                                                                                                TOF ( ns )                                                                                                                                                                                                                TOF ( ns )
+
+
+
+
+                                          A/q = 76.5, 604 laps                                                                                                                                                                                            A/q = 77.0, 604 laps
+                                                                                                                                                                     153Nd2+                                                                                                                                                                         154Pm2+       154Nd2+
+                                    104                                                                                                                                                                                                             104
+                                                                                                                                                                                   153Pr2+
+                                                                                                                                                        153Pm2+
+                                                                                                                                                                                                                                                                                                                                                                                     154Pr2+
+
+                                    103                                                                                                                                                                                                             103
+                                                                                                                                                                                                                                                                                                                                           154Sm2+
+                                                                                                                                                                                                                  152Ce1H2+
+
+
+
+
+              Counts / 2.0 ns bin                                                                                                                                                                                             Counts / 2.0 ns bin
+                                                            113Rh40Ar2+
+                                                                                                                                                                                                                                                                                  151Pr40Ar23+
+
+                                                                                                                                                                                                                                                                                             151Ce40Ar23+
+                                                                                                                                                                                                152Pr1H2+                                                                                                                                                                                                                153Ce1H2+
+                                           113Pd40Ar2+
+                                                                                                                                         125In14N22+                                                                                                           151Nd40Ar23+                                                126Sn14N22+
+                                    102
+                                                                                                                                                                                                                                                                                                                                                                                                153Pr1H2+
+                                                                                                                                                                                                                                                    102
+                                                                                                                                                                                                                                                                              1H12C32S21+                                                                                                                   154Ce2+
+                                                                                      113Ru40Ar2+                       125Sn14N22+
+                                                                                                                                                                                                        152Ce2+
+
+                                                                                                                                                    153Sm2+
+                                    10                                                                                                                                                                                                              10
+
+
+
+                                     1                                                                                                                                                                                                               1
+                                           15211000                                                  15212000          15213000                                                15214000                                                                                  15262000                                                         15263000                                             15264000
+                                                                                                                TOF ( ns )                                                                                                                                                                                                                TOF ( ns )
+
+                                          A/q = 76.5, 602 laps                                                                                                                                                                                            A/q = 77.0, 602 laps
+                                    104                                                                                                                                                                                                             104
+
+
+
+                                    103                                                                                                                                                                                                             103
+
+
+
+
+              Counts / 2.0 ns bin                                                                                                                                                                                             Counts / 2.0 ns bin
+                                    102                                                                                                                                                                                                             102
+
+
+
+                                    10                                                                                                                                                                                                              10
+
+
+
+                                     1                                                                                                                                                                                                               1
+                                                               15161000                                  15162000                       15163000                                                15164000                                                                                                           15212000                                     15213000
+                                                                                                             TOF ( ns )                                                                                                                                                                                                                   TOF ( ns )
+
+
+
+
+FIG. 4. TOF spectra of A/q = 75.5 − 77.0 series. Red lines show the fit results with the phenomenological fitting function.
+                                                                                                                         5
+
+         IV.   RESULTS AND DISCUSSION                          ions because no chemical element has a 4th ionization
+                                                               potential below the helium 1st ionization potential of 25
+   In the present paper, we focus on the five A/q series:      eV. In addition to atomic ions, the ions with adducts of
+                                                               40
+A/q = 75.5, 76.0, 76.5, 77.0, and 77.5. The TOF spec-             Ar and 1 H were identified.
+tra of A/q = 77.5 series at 602 and 604 laps are shown            For 111 Pd, we determine a mass excess of ME(111 Pd) =
+in Fig. 3. Other A/q series’ TOF spectra are given in          −85866(30) keV, which deviates from the AME value by
+Fig. 4. If the relative positions and intensities of a given   120(30) keV, consistent with an admixture of the ground
+set of peaks remain constant at different numbers of laps,     and the isomeric state of EX = 172 keV. 151 Ce also
+we can infer that they are isobaric with each other. In        has a long-lived isomeric state, but its energy is still not
+the TOF spectra, we observed not only atomic but also          determined. Any candidate of the isomeric state’s peak
+molecular adduct ions with the same/different charge           cannot be found, and the peaks of 151 Ce are treated as a
+states, e.g., 14 N2 -attached 2+ ions and 40 Ar2 -attached     single component in the fit process; the measured value
+3+ ions, and stable molecular ions. Thus, many ions            includes the ambiguity that comes from this issue.
+with different mass numbers A can be included in the              The uncertainty of the extracted mass excess value of
+same TOF spectrum. This allows us to confirm a mass            151
+                                                                   La is 26 keV, while the literature value’s uncertainty
+correlation between not only two ion species but also all      is 435 keV; we improved it by more than 15 times.
+mass correlations with all other observed species simulta-
+neously. This is an excellent advantage of the MRTOF-
+MS for achieving accurate measurements.
+   In the present measurements, the mass resolving power                              A/q = 76.0
+was Rm ∼ 500, 000. Some observed isotopes have low-
+lying isomeric states with an excitation energy of EX ≲
+                                                                  In this A/q series, 40 Ar2 -attached 3+ ions were ob-
+100 keV. They cannot be resolved based on the present
+                                                               served in addition to the previous, A/q = 75.5 case.
+mass resolving power; we treated them as one peak with
+                                                               The long-lived isomeric state of EX = 38.5(26) keV ex-
+a single component.
+                                                               ists in 112 Rh [27]. Two long-lived isomeric states of
+   The accuracy of mass determination by the MRTOF-
+                                                               EX = 150 keV and unknown excitation energy have
+MS is at the 3.5×10−8 level when an accurate isobaric ref-
+                                                               been reported for 152 Pm. The measured mass excess of
+erence is used, as in the previous study [20]. The system-     152
+                                                                   Ce is consistent with our previous value, ME(152 Ce) =
+atic mass error resulting from the uncertainty of the con-
+                                                               −58845(61) keV [28].
+stant time offset δt0 is estimated to be δ(ρ2 )/ρ2 ≲ 10−9
+when employing isobaric references [25, 26] and is negli-
+gible in the present study. The most intense peak of the
+fission products, i.e., a nuclide previously measured with
+                                                                                      A/q = 76.5
+PT-MS, was used as the reference for each A/q. Specif-
+ically, 151 Pr (δmref = 12 keV), 152 Pr (9.8 keV), 153 Nd
+(2.7 keV), 154 Nd (1.0 keV), and 155 Pm (4.7 keV) were            Three nuclides of 113 Ru, 125 Sn, and 125 In have long-
+used as the mass references. We found that if the un-          lived isomeric states in this A/q series. Their exci-
+certainty of a reference is smaller than a few keV, it can     tation energies are EX (113 Rum ) = 100.0(11) keV [29],
+cause as much as a 3σ discrepancy for the mass value           EX (125 Snm ) = 27.5 keV, and EX (125 Inm ) = 360 keV, re-
+of another previously measured isobar. The MRTOF-              spectively. The peak of 125 Inm should be resolved from
+MS’s high linearity of TOF regarding ion mass suggests         the ground state’s one by considering the mass resolv-
+a problem with the error evaluation in, at least, one of the   ing power, but we cannot find it owing to the tail of the
+existing mass data. However, at this point, it is unclear      neighboring peak of 153 Sm. Thus, 113 Ru and 125 Sn are
+which one is correct. Thus, to extract reasonable mass         not taken into consideration for the modification of the
+excess while maintaining the consistency of the measured       mass reference error.
+TOF ratio, which is equivalent to the ion mass ratio, we
+modified the uncertainties of the mass references. They
+are specifically 153 Nd (δmref = 2.7 keV→16 keV), 154 Nd
+(1.0 keV→13 keV), and 155 Pr (4.7 keV→7.1 keV).                                       A/q = 77.0
+   The results are summarized in Table I and II. In the
+following parts, we will discuss the details of the results       The 40 Ar-attached 2+ ions were not observed in this
+of each A/q series.                                            A/q series because there was an intense contaminant
+                                                               peak close to their predicted positions, and the IMD elim-
+                                                               inated both. The isomeric state is reported for 154 Pm,
+                       A/q = 75.5                              but the excitation energy is unknown yet. The measured
+                                                               mass excess value shows lighter mass compared with the
+  All observed peaks in the half-integer A/q series belong     literature value evaluated based on the β-endpoint mea-
+to the 2+ ions. We can reject the possibility of the 4+        surement of 154 Nd(β − )154 Pm [30].
+                                                                                                                               6
+
+
+TABLE I. Measured values of the squares of time-of-flight ratio ρ2 and the mass excess values ME. The nuclides used as atomic
+mass references are shown in column “Ref.”. MElit indicates the literature’s mass excess values, and ∆ME represents the
+differences between MElit and the mass excess values of the present study: ∆ME ≡ ME − MElit . The reference of MElit is
+indicated in column “Ref. of lit.”; AME20 [14, 15] and CPT [10]. The δm/m column provides relative mass precisions of the
+present measurements. The mass reference’s modified uncertainty is presented with an arrow connected to the original value.
+
+       Species                     ρ2           δ(ρ2 )/ρ2         ME (keV)      MElit. (keV)        Ref. of lit.   ∆ME (keV)
+ A/q = 75.5
+111
+      Pd40 Ar2+a             0.99961500(13)    1.3 × 10−7      −120 906(30)   −121 025.79(73)        AME20          120(30)
+ 111
+       Rh40 Ar2+             0.999640390(47)   4.7 × 10−8      −117 336(24)   −117 343.7(69)         AME20            7(25)
+ 111        40          2+                                −8
+       Ru Ar                 0.999679667(46)   4.6 × 10        −111 815(24)   −111 825.2(97)         AME20           11(26)
+     151           2+                                     −8
+           Pm                0.999953012(47)   4.7 × 10         −73 386(24)    −73 386.3(46)         AME20            1(25)
+      151          2+                                     −8
+            Nd               0.999970367(18)   1.8 × 10         −70 946(23)    −70 943.2(11)         AME20           −3(24)
+      151          2+
+            Pr               1                                                 −66 780(12)           AME20
+     151           2+a                                    −8
+           Ce                1.000039526(19)   1.9 × 10         −61 223(24)    −61 225(18)           AME20            2(29)
+  150          1       2+                                 −8
+          Ce H               1.000065422(20)   2.0 × 10         −57 582(24)    −57 558(12)           AME20          −24(26)
+      151          2+                                     −8
+            La               1.000094199(89)   8.9 × 10         −53 537(26)    −53 310(435)          AME20         −226(436)
+  150          1       2+                                 −8
+          La H               1.000126206(35)   3.5 × 10         −49 037(24)    −49 022.1(25)         AME20          −15(24)
+ A/q = 76.0
+112
+      Rh40 Ar2+a             0.999640920(55)   5.5 × 10−8      −114 600(21)   −114 771(44)           AME20          171(49)
+ 112        40          2+                                −8
+       Ru Ar                 0.999668761(51)   5.1 × 10        −110 660(21)   −110 670.7(96)         AME20           11(23)
+                                                          −8
+     12
+          C32 S1+
+               2             0.999715477(32)   3.3 × 10         −52 024(10)    −52 031.0743(26)      AME20            7(10)
+                                                          −8
+58
+     Ni   16
+               O H1+
+                  2
+                   1
+                             0.999738692(29)   2.9 × 10         −50 382(10)    −50 387.93(35)        AME20            6(10)
+ 148
+       Ce40 Ar3+
+              2              0.99978904(12)    1.2 × 10−7      −140 456(39)   −140 478(11)           AME20           22(41)
+  152
+          Pm2+a              0.999947464(25)   2.5 × 10−8       −71 217(20)    −71 254(26)           AME20           37(33)
+      152          2+                                     −8
+            Nd               0.999955016(17)   1.7 × 10         −70 148(20)    −70 150(25)           AME20            1(31)
+      152          2+
+            Pr               1                                                 −63 782.2(98)           CPT
+      152          2+                                     −8
+            Ce               1.000034560(18)   1.8 × 10         −58 891(20)    −58 878.3(23)           CPT          −13(20)
+ 151           1       2+a                                −8
+       Ce H                  1.000069506(20)   2.0 × 10         −53 945(20)    −53 936(18)           AME20           −9(27)
+  151          1       2+                                 −8
+          La H               1.000123838(62)   6.2 × 10         −46 256(22)    −46 021(435)          AME20         −235(436)
+ A/q = 76.5
+ 113
+       Pd40 Ar2+             0.99963982(15)    1.5 × 10−7      −118 639(39)   −118 630.4(70)         AME20           −8(40)
+ 113        40          2+                                −8
+       Rh Ar                 0.999673917(48)   4.8 × 10        −113 781(34)   −113 806.8(71)         AME20           26(34)
+113         40         2+a                                −7
+      Ru Ar                  0.99972269(20)    2.0 × 10        −106 833(44)   −106 908(38)           AME20           75(58)
+                                                          −7
+125
+      Sn   m14
+                   N2+
+                    2
+                       a
+                             0.99991043(16)    1.6 × 10         −80 089(40)    −80 139.3(13)         AME20           23(40)
+                                                          −7
+  125
+          In14
+                   N2+
+                    2        0.99994834(18)    1.8 × 10         −74 690(42)    −74 685.5(18)         AME20           −5(42)
+      153          2+                                     −8
+            Sm               0.999963232(36)   3.6 × 10         −72 568(33)    −72 560.1(10)         AME20           −8(33)
+     153           2+                                     −8
+           Pm                0.999976473(18)   1.8 × 10         −70 682(33)    −70 648.0(91)         AME20          −34(34)
+      153
+            Nd2+             1                                                −67 330.4(27 → 160)    AME20
+      153
+            Pr2+             1.000040537(15)   1.5 × 10−8       −61 556(33)    −61 547.5(24)         AME20           −8(33)
+  152          1       2+                                 −7
+          Pr H               1.00007585(15)    1.5 × 10         −56 526(39)    −56 493.2(98)           CPT          −33(40)
+      153          2+                                     −8
+            Ce               1.000088541(34)   3.4 × 10         −54 718(33)    −54 711.5(24)           CPT           −6(33)
+  152          1       2+                                 −8
+          Ce H               1.000110410(36)   3.6 × 10         −51 602(33)    −51 589.3(23)           CPT          −13(33)
+
+a Admixture of the ground state and the isomeric state(s)
+                                                                                                                                         7
+
+
+                        TABLE II. Continue of Table I. The extrapolation value of AME20 is indicated with the # symbol.
+
+       Species                      ρ2           δ(ρ2 )/ρ2      ME (keV)                MElit. (keV)          Ref. of lit.   ∆ME (keV)
+  A/q = 77.0
+ 151
+       Nd40 Ar3+
+              2               0.999801672(55)   5.5 × 10−8   −141 025(42)            −141 023.0(11)            AME20           −2(42)
+                                                        −8
+  151
+        Pr   40
+                   Ar3+
+                     2        0.999821116(45)   4.5 × 10     −136 843(41)            −136 860(12)              AME20           17(43)
+                                                        −7
+  1
+      H 12
+             C32 S1+
+                  2           0.99983314(13)    1.3 × 10      −44 752(16)             −44 742.1032(26)         AME20          −10(16)
+                                                        −8
+ 151
+        Ce   40
+                   Ar3+
+                     2        0.999846972(52)   5.2 × 10     −131 282(41)            −131 305(18)              AME20           23(45)
+  126
+          Sn14 N2+
+                2             0.999897482(56)   5.6 × 10−8    −80 279(28)             −80 288(11)              AME20            9(30)
+       154         2+                                   −8
+             Sm               0.999952088(25)   2.5 × 10      −72 449(27)             −72 455.6(13)            AME20            6(27)
+      154          2+                                   −8
+            Pm                0.999981007(15)   1.5 × 10      −68 303(27)             −68 267(25)              AME20          −36(37)
+       154         2+
+             Nd               1                                                       −65 579.6(10 → 130)      AME20
+       154         2+                                   −8
+             Pr               1.000052825(16)   1.6 × 10      −58 005(27)             −58 000.7(25)              CPT           −5(27)
+   153         1    2+                                  −8
+          Pr H                1.000078794(75)   7.5 × 10      −54 282(29)             −54 258.5(24)              CPT          −23(29)
+       154         2+                                   −8
+             Ce               1.000094033(58)   5.8 × 10      −52 097(28)             −52 068.9(24)              CPT          −28(28)
+  153          1    2+                                  −8
+          Ce H                1.000126684(44)   4.4 × 10      −47 415(27)             −47 422.5(24)              CPT            7(27)
+  A/q = 77.5
+115
+      Cdm40 Ar2+a             0.999611874(70)   7.0 × 10−8   −122 952(17)            −123 124.38(65)           AME20           −9(17)
+115       m40           2+a                             −8
+      Pd           Ar         0.999664409(26)   2.6 × 10     −115 370(15)            −115 466(14)              AME20            6(20)
+ 115         40         2+                              −8
+       Rh Ar                  0.999706804(50)   5.0 × 10     −109 252(16)            −109 269.1(73)            AME20           17(18)
+                                                        −8
+  127
+          Sb 14
+                   N2+
+                    2         0.999902999(83)   8.3 × 10      −80 939(19)             −80 971.5(51)            AME20           33(19)
+                                                        −8
+ 127
+       Sn  m14
+                   N2+
+                    2
+                       a
+                              0.999925199(31)   3.1 × 10      −77 735(15)             −77 742.7(92)            AME20            3(18)
+       155
+             Sm2+             0.999977444(16)   1.6 × 10−8    −70 195(14)             −70 191.2(13)            AME20           −4(14)
+      155
+            Pm2+              1                                                       −66 940.0(47 → 71)       AME20
+       155         2+                                   −8
+             Nd               1.000032340(15)   1.5 × 10      −62 273(14)             −62 283.8(92)            AME20           11(17)
+       155         2+                                   −8
+             Pr               1.000079748(18)   1.8 × 10      −55 431(14)             −55 415(17)              AME20          −16(22)
+   154         1    2+                                  −8
+          Pr H                1.000112383(71)   7.1 × 10      −50 722(18)             −50 711.7(25)              CPT          −10(18)
+       155         2+                                   −7
+             Ce               1.00013418(19)    1.9 × 10      −47 576(31)             −47 780(300)#            AME20          204(302)#
+  154          1    2+                                  −8
+          Ce H                1.000153507(80)   8.0 × 10      −44 787(18)             −44 779.9(24)              CPT           −7(19)
+
+a Admixture of the ground state and the isomeric state(s)
+
+
+
+
+                                   A/q = 77.5                               direct measurement for the first time. We find the small
+                                                                            peaks close to the predicted positions of 155 Ce. The fit re-
+                                                                            sults presented in Fig. 3 show a similar intensity ratio to
+   The long-lived isomeric states of EX = 181 keV and
+                                                                            the others and also return similar values; the observed
+EX = 41 keV are known for 115 Cd and 115 Pd, respec-
+                                                                            chi-square value of two measurements, ρ2602 (155 Ce) =
+tively. Therefore, they are not included in the mass cor-
+                                                                            1.00013423(28) and ρ2604 (155 Ce) = 1.00013413(26), is
+relation, but their measured mass values indicate that
+                                                                            χ2 (155 Ce) = 0.061 and is sufficiently small to the 95%
+the contribution from the isomeric states is dominant in
+                                                                            confidence level of χ295% = 3.84. Thus, we conclude these
+their peaks. 127 Sn also has a long-lived isomeric state.
+However, its energy is as low as 5 keV, and 127 Sn is not                   peaks are 155 Ce and experimentally determine its mass
+removed from the mass correlation for the reexamination                     for the first time; ME(155 Ce) = −47576(31) keV.
+of δmref (155 Pm). 127 Sb is not included in the mass cor-                     For several isotopes, two chemical forms were measured
+relation due to the reason discussed below.                                 independently. The results are summarized in Table III.
+   The mass of 127 Sb has been evaluated by using the                       For 152−154 Pr, 1 H-attached 2+ ions are observed, but
+mass of 127 Te via the β-endpoint measurement [31] and                      150,151
+                                                                                    Pr1 H2+ ions are not and should exist in the TOF
+is determined to be ME(127 Sb) = −86665(19) keV by the                      spectra of A/q = 75.5 and 76.5, respectively, by con-
+                                                                                                                                            8
+
+
+TABLE III. Weighted average of the measured mass excess. The observed chi-square values of the weighted averages are
+indicated in column “χ2 .” The literature mass excess values are shown in column “MElit ” and their reference are indicated in
+the next column; AME20 [14, 15] and CPT [10]. The differences between mass excess values, ∆ME ≡ MEWeight. Ave. − MElit ,
+are given in the last column.
+
+Species                            Weight. Ave. (keV)         χ2              MElit (keV)          Reference of MElit         ∆ME (keV)
+ 151
+       La                              −53 542(17)           0.07           −53 310(435)                 AME20                −231(436)
+151
+      Cea                              −61 230(15)           0.14           −61 225(18)                  AME20                  −5(23)
+ 152
+       Ce                              −58 891(17)           0.00           −58 878.3(23)                 CPT                  −13(17)
+ 153
+       Ce                              −54 710(21)           0.10           −54 711.5(24)                 CPT                       2(21)
+ 154
+       Ce                              −52 082(15)           0.40           −52 068.9(24)                 CPT                  −13(15)
+ 153
+       Pr                              −61 564(22)           0.12           −61 547.5(24)                 CPT                  −17(22)
+ 154
+       Pr                              −58 009(15)           0.03           −58 000.7(25)                 CPT                   −8(15)
+ 151
+       Nd                              −70 945(20)           0.00           −70 943.2(11)                AME20                  −2(20)
+
+a Admixture of the ground state and the isomeric state
+
+
+
+                                                  EXP              KTUY05                   WS4           This work
+                                                FRDM                HFB24                   BML
+                               1000
+
+
+                                500
+
+
+
+
+            ME-MEEXP ( keV )
+                                  0
+
+
+                                -500
+
+
+                               -1000
+
+
+                               -1500
+                                       84        86     88            90          92          94        96            98      100
+                                                                            Neutron number
+
+
+FIG. 5. Neutron-number dependence of Ce-isotope mass excess. Each line indicates a theoretical prediction. See the text for
+their details. For N ≥ 98, the 0 line corresponds to the extrapolation of AME20.
+
+
+sidering their expected yield at 252 Cf spontaneous fis-                         drop model (FRDM12) [32], the model of Koura-
+sion. The predicted positions of 150,151 Pr1 H2+ are close                       Tachibana-Uno-Yamada (KTUY05) [33], the Skyrme-
+to 151,152 Ce’s ones and are overlapped with them. Based                         Hartree-Fock-Bogoliubov mass formula with BSk24 pa-
+on the evaluated fission yields [1] and the intensity ra-                        rameter set (HFB24) [34], the macroscopic-microscopic
+tios of 152 Pr1 H2+ /153 Pr2+ and 153 Ce/153 Pr, the ratio                       model with surface diffuseness correction (WS4) [35], and
+of 150 Pr1 H2+ /151 Ce2+ (150 Pr1 H2+ /151 Ce2+ ) can be esti-                   the Bayesian machine learning mass model (BML) [36].
+mated to be 9.1 × 10−3 (2.4 × 10−2 ) and would not affect                        The variance of the predictions becomes more expan-
+the fit results. As shown in Table III, both results for                         sive in the region of N > 90, and the mass excesses of
+                                                                                 152−155
+atomic ions and molecules, which have no contaminants                                    Ce locate the edge of this variance. No model
+from 1 H-attached Pr, are consistent with each other.                            can reproduce both values and trend of the 152−155 Ce
+   The measured mass excesses of 151−155 Ce are plot-                            mass excesses, but FRDM12 and BML seem to be consis-
+ted in Fig. 5 as a function of neutron number with                               tent with the result by considering only the trend. Two-
+several theoretical predictions: the finite-range liquid-                        neutron separation energies (S2n ) are plotted in Fig 6,
+                                                                                                                                         9
+
+               18                                                                of the β-strength function would be dominant in the drop
+                                                                Exp
+                                                          FRDM12                 in the Nd case compared with the contribution of the Qβ -
+               16
+                                                          This work              value: T1/2 ∝ Q−5
+                                                                                                 β . To see the evolution of the β-strength
+                                                                                 function, we introduce the ratio, R2n , defined by
+                                                Sm
+
+
+ S2n ( MeV )
+               14                                                                                                Q5β (N )T1/2 (N )
+                                                Pm                                             R2n (N ) ≡                           .   (9)
+                                                                                                            Q5β (N − 2)T1/2 (N − 2)
+                                                     Nd
+               12
+                                                Pr
+                                                                                 The obtained R2n of both isotope chains are also shown in
+                                                     Ce
+                                                                                 Fig. 7, and, for the Nd case, its trend changes at N = 97.
+               10                                                                The drops of the half-lives of Ce isotopes are observed
+                                                La
+                                                                                 at N = 93 and 97. The drop at N = 93 would be ex-
+                8                                                                plained by the Qβ -value systematic because there is no
+                    80         85         90                   95          100   remarkable behavior in the R2n trend. In contrast, the
+                                    Neutron number                               new mass value of 155 Ce97 leads the change of R2n trend
+                                                                                 at N = 97, and we conclude the half-life drop at this
+                                                                                 point would be explained via the same way as the Nd
+FIG. 6. Two neutron separation energy S2n . The prediction                       case.
+of FRDM12, the dotted line, is given for Ce isotopes.
+
+                                                                                       V.      SUMMARY AND CONCLUSIONS
+
+               101
+                                         58Ce                            60Nd       The masses of neutron-rich isotopes produced via
+                                                                                 spontaneous fission of 252 Cf were measured using
+T1/2 (sec)     10
+                    0                                                            MRTOF-MS. For 155 Ce, the mass was experimen-
+                                                                                 tally determined for the first time with an error of
+                                                                                 δm = 31 keV. A discrepancy between the experimental
+                 -1
+               10                                                                and literature values was found for the mass of 127 Sb,
+                                                                                 which was previously deduced through indirect mea-
+                                                                                 surements, and we propose new mass excess values for
+               1.0                                                               them. The mass excess value of 151 La was determined
+     R2n
+                                                                                 with an error of δm = 17 keV, which is approximately
+                                                                                 25 times more precise than the literature value. When
+                                                                                 comparing with the theoretical predictions, there is no
+               0.0
+                         92   94    96                    96        98   100     theoretical prediction that can explain both the values
+                                     Neutron number
+                                                                                 and trend of the 152−155 Ce’s mass excesses consistently.
+                                                                                 The MRTOF-MS’s wide-range and simultaneous mass
+                                                                                 measurement facilitates check the consistency of the
+FIG. 7. Hafl-lives and R2n -values (see Eq. 9) of the Ce and                     existing mass data. Without any correction, the part
+Nd isotopes. The red point is the calculated value based on                      of the mass excess values extracted from the measured
+the 155 Ce mass in the present measurement.                                      TOF ratios has inconsistency. The MRTOF-MS’s high
+                                                                                 linearity suggests the possibility of a problem with
+                                                                                 either accuracy or precision or both evaluations in the
+and the FRDM12 can reproduce the trend of Ce isotopes                            existing mass data. This would mean the necessity of
+at N ≥ 94. This means that the predicted neutron-                                reexamining them.
+capture reaction Q-values of several models agree with
+the new data, and the influence on the r-process calcula-
+tions themselves is minor importance.
+   The half-lives of neutron-rich lanthanoid isotopes were                                        ACKNOWLEDGMENTS
+measured at RIKEN RIBF [37]. The measured half-lives
+of the Ce and Nd isotopes are plotted in Fig. 7, and the                           This study was supported by the Japan Society for
+drops of the half-life trends at N = 97 are observed for                         the Promotion of Science KAKENHI, Grant Number
+both elements. The authors conclude that the influence                           17H06090 and 19K14750.
+
+
+
+
+  [1] J. Katakura, Jendl fp decay data file 2011 and fis-                            (2012).
+      sion yields data file 2011, in JAEA-Data/Code 2011-025
+                                                                                                                             10
+
+ [2] D. Lunney, J. M. Pearson, and C. Thibault, Rev. Mod.              and Atoms 317, 544 (2013), xVIth International Con-
+     Phys. 75, 1021 (2003).                                            ference on ElectroMagnetic Isotope Separators and Tech-
+ [3] J. Dilling, K. Blaum, M. Brodeur, and S. Eliseev, Annual          niques Related to their Applications, December 2-7, 2012
+     Review of Nuclear and Particle Science 68, 45 (2018).             at Matsue, Japan.
+ [4] H. Schatz, International Journal of Mass Spectroscopy        [19] M. Rosenbusch, M. Wada, S. Chen, A. Takamine,
+     349–350, 181 (2013).                                              S. Iimura, D. Hou, W. Xian, S. Yan, P. Schury, Y. Hi-
+ [5] M. Mumpower, R. Surman, G. McLaughlin, and A. Apra-               rayama, Y. Ito, H. Ishiyama, S. Kimura, T. Kojima,
+     hamian, Progress in Particle and Nuclear Physics 86, 86           J. Lee, J. Liu, S. Michimasa, H. Miyatake, J. Moon,
+     (2016).                                                           M. Mukai, S. Naimi, S. Nishimura, T. Niwase, T. Son-
+ [6] G. Savard, J. Wang, K. Sharma, H. Sharma, J. Clark,               oda, Y. Watanabe, and H. Wollnik, Nuclear Instruments
+     C. Boudreau, F. Buchinger, J. Crawford, J. Greene,                and Methods in Physics Research Section A: Acceler-
+     S. Gulick, A. Hecht, J. Lee, A. Levand, N. Scielzo,               ators, Spectrometers, Detectors and Associated Equip-
+     W. Trimble, J. Vaz, and B. Zabransky, International               ment 1047, 167824 (2023).
+     Journal of Mass Spectrometry 251, 252 (2006).                [20] S. Kimura, Y. Ito, D. Kaji, P. Schury, M. Wada, H. Haba,
+ [7] J. Van Schelt, D. Lascar, G. Savard, J. A. Clark, S. Cald-        T. Hashimoto, Y. Hirayama, M. MacCormick, H. Miy-
+     well, A. Chaudhuri, J. Fallis, J. P. Greene, A. F. Levand,        atake, J. Moon, K. Morimoto, M. Mukai, I. Murray,
+     G. Li, K. S. Sharma, M. G. Sternberg, T. Sun, and B. J.           A. Ozawa, M. Rosenbusch, H. Schatz, A. Takamine,
+     Zabransky, Phys. Rev. C 85, 045805 (2012).                        T. Tanaka, Y. Watanabe, and H. Wollnik, International
+ [8] R. Orford, N. Vassh, J. A. Clark, G. C. McLaughlin,               Journal of Mass Spectrometry 430, 134 (2018).
+     M. R. Mumpower, G. Savard, R. Surman, A. Apra-               [21] Y. Ito, P. Schury, M. Wada, S. Naimi, T. Sonoda,
+     hamian, F. Buchinger, M. T. Burkey, D. A. Gorelov,                H. Mita, F. Arai, A. Takamine, K. Okada, A. Ozawa,
+     T. Y. Hirsh, J. W. Klimes, G. E. Morgan, A. Nystrom,              and H. Wollnik, Phys. Rev. C 88, 011306 (2013).
+     and K. S. Sharma, Phys. Rev. Lett. 120, 262702 (2018).       [22] P. Schury, M. Wada, Y. Ito, F. Arai, S. Naimi, T. Sonoda,
+ [9] R. Orford, F. G. Kondev, G. Savard, J. A. Clark, W. S.            H. Wollnik, V. Shchepunov, C. Smorra, and C. Yuan,
+     Porter, D. Ray, F. Buchinger, M. T. Burkey, D. A.                 Nuclear Instruments and Methods in Physics Research
+     Gorelov, D. J. Hartley, J. W. Klimes, K. S. Sharma,               Section B: Beam Interactions with Materials and Atoms
+     A. A. Valverde, and X. L. Yan, Phys. Rev. C 102, 011303           335, 39 (2014).
+     (2020).                                                      [23] K. Lan and J. W. Jorgenson, Journal of Chromatography
+[10] R. Orford, N. Vassh, J. A. Clark, G. C. McLaugh-                  A 915, 1 (2001).
+     lin, M. R. Mumpower, D. Ray, G. Savard, R. Surman,           [24] R. Brun and F. Rademakers, Nuclear Instruments and
+     F. Buchinger, D. P. Burdette, M. T. Burkey, D. A.                 Methods in Physics Research Section A: Accelerators,
+     Gorelov, J. W. Klimes, W. S. Porter, K. S. Sharma, A. A.          Spectrometers, Detectors and Associated Equipment
+     Valverde, L. Varriano, and X. L. Yan, Phys. Rev. C 105,           389, 81 (1997).
+     L052802 (2022).                                              [25] Y. Ito, Ph.D. thesis, University of Tsukuba (2013).
+[11] M. Vilen, J. M. Kelly, A. Kankainen, M. Brodeur,             [26] S. Kimura, Y. Ito, D. Kaji, P. Schury, M. Wada, H. Haba,
+     A. Aprahamian, L. Canete, T. Eronen, A. Jokinen,                  T. Hashimoto, Y. Hirayama, M. MacCormick, H. Miy-
+     T. Kuta, I. D. Moore, M. R. Mumpower, D. A.                       atake, J. Y. Moon, K. Morimoto, M. Mukai, I. Mur-
+     Nesterenko, H. Penttilä, I. Pohjalainen, W. S. Porter,           ray, A. Ozawa, M. Rosenbusch, H. Schatz, A. Takamine,
+     S. Rinta-Antila, R. Surman, A. Voss, and J. Äystö, Phys.        T. Tanaka, Y. X. Watanabe, and H. Wollnik, High pre-
+     Rev. Lett. 120, 262701 (2018).                                    cision mass measurements of intermediate-mass neutron-
+[12] M. Vilen, J. M. Kelly, A. Kankainen, M. Brodeur,                  deficient nuclei via mrtof-ms, in Proceedings of 10th In-
+     A. Aprahamian, L. Canete, T. Eronen, A. Jokinen,                  ternational Conference on Nuclear Physics at Storage
+     T. Kuta, I. D. Moore, M. R. Mumpower, D. A.                       Rings (STORI’17), Vol. 35 (2021) p. 011005.
+     Nesterenko, H. Penttilä, I. Pohjalainen, W. S. Porter,      [27] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender, T. Ero-
+     S. Rinta-Antila, R. Surman, A. Voss, and J. Äystö, Phys.        nen, S. Grévy, A. Kankainen, M. Stryjczyk, L. Al Ayoubi,
+     Rev. Lett. 124, 129901 (2020).                                    S. Ayet, O. Beliuskina, C. Delafosse, W. Gins, M. Ger-
+[13] M. Vilen, J. M. Kelly, A. Kankainen, M. Brodeur,                  baux, A. Husson, A. Jokinen, D. A. Nesterenko, I. Po-
+     A. Aprahamian, L. Canete, R. P. de Groote,                        hjalainen, M. Reponen, S. Rinta-Antila, A. de Roubin,
+     A. de Roubin, T. Eronen, A. Jokinen, I. D. Moore, M. R.           and A. P. Weaver, Phys. Rev. C 107, 014306 (2023).
+     Mumpower, D. A. Nesterenko, J. O’Brien, A. P. Per-           [28] S. Kimura, M. Wada, H. Haba, S. Ishizawa, T. Niwase,
+     domo, H. Penttilä, M. Reponen, S. Rinta-Antila, and              M. Rosenbusch, and P. Schury, RIKEN Accel. Prog. Rep.
+     R. Surman, Phys. Rev. C 101, 034312 (2020).                       53, 52 (2019).
+[14] W. Huang, M. Wang, F. Kondev, G. Audi, and S. Naimi,         [29] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender, T. Ero-
+     Chinese Physics C 45, 030002 (2021).                              nen, S. Grévy, A. Kankainen, M. Stryjczyk, L. Al Ayoubi,
+[15] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,              S. Ayet, O. Beliuskina, C. Delafosse, Z. Ge, M. Gerbaux,
+     Chinese Physics C 45, 030003 (2021).                              W. Gins, A. Husson, A. Jaries, S. Kujanpää, M. Mougeot,
+[16] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,              D. A. Nesterenko, S. Nikas, H. Penttilä, I. Pohjalainen,
+     Chinese Physics C 45, 030001 (2021).                              A. Raggio, M. Reponen, S. Rinta-Antila, A. de Roubin,
+[17] F. Arai, Y. Ito, M. Wada, P. Schury, T. Sonoda, and               J. Ruotsalainen, V. Virtanen, and A. P. Weaver, Phys.
+     H. Mita, Int. J. Mass Spectrom. 362, 56 (2014).                   Rev. C 108, 064315 (2023).
+[18] Y. Ito, P. Schury, M. Wada, S. Naimi, C. Smorra, T. Son-     [30] R. Greenwood and M. Putnam, Nuclear Instruments
+     oda, H. Mita, A. Takamine, K. Okada, A. Ozawa, and                and Methods in Physics Research Section A: Acceler-
+     H. Wollnik, Nuclear Instruments and Methods in Physics            ators, Spectrometers, Detectors and Associated Equip-
+     Research Section B: Beam Interactions with Materials              ment 337, 106 (1993).
+                                                                                                                      11
+
+[31] R. Ragaini, G. Gordon, and W. Walters, Nuclear Physics      Walker, H. Watanabe, Z. Y. Xu, H. Baba, F. Browne,
+     A 99, 547 (1967).                                           R. Daido, P. Doornenbal, Y. F. Fang, N. Fukuda,
+[32] P. Möller, A. Sierk, T. Ichikawa, and H. Sagawa, Atomic    G. Gey, T. Isobe, Z. Korkulu, P. S. Lee, J. J. Liu,
+     Data and Nuclear Data Tables 109-110, 1 (2016).             Z. Li, Z. Patel, V. Phong, S. Rice, H. Sakurai, L. Sin-
+[33] H. Koura, T. Tachibana, M. Uno, and M. Ya-                  clair, T. Sumikama, M. Tanaka, A. Yagi, Y. L. Ye,
+     mada, Progress of Theoretical Physics 113, 305              R. Yokoyama, G. X. Zhang, D. S. Ahn, T. Alharbi,
+     (2005),            https://academic.oup.com/ptp/article-    N. Aoi, F. L. Bello Garrote, G. Benzoni, A. M. Bruce,
+     pdf/113/2/305/5192381/113-2-305.pdf.                        R. J. Carroll, K. Y. Chae, Z. Dombradi, A. Estrade,
+[34] S. Goriely, N. Chamel, and J. M. Pearson, Phys. Rev. C      A. Gottardo, C. J. Griffin, N. Inabe, D. Kameda,
+     88, 024308 (2013).                                          H. Kanaoka, I. Kojouharov, F. G. Kondev, T. Kubo,
+[35] N. Wang, M. Liu, X. Wu, and J. Meng, Physics Letters        S. Kubono, N. Kurz, I. Kuti, S. Lalkovski, G. J. Lane,
+     B 734, 215 (2014).                                          E. J. Lee, T. Lokotko, G. Lotay, C.-B. Moon, D. Mu-
+[36] Z. M. Niu and H. Z. Liang, Phys. Rev. C 106, L021303        rai, H. Nishibata, I. Nishizuka, C. R. Nita, A. Odahara,
+     (2022).                                                     Z. Podolyák, O. J. Roberts, H. Schaffner, C. Shand,
+[37] J. Wu, S. Nishimura, G. Lorusso, P. Möller, E. Ideguchi,   Y. Shimizu, H. Suzuki, H. Takeda, J. Taprogge,
+     P.-H. Regan, G. S. Simpson, P.-A. Söderström, P. M.       S. Terashima, Z. Vajta, and S. Yoshida, Phys. Rev. Lett.
+                                                                 118, 072701 (2017).
+

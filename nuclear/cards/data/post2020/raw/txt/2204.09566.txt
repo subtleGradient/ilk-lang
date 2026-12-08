@@ -1,0 +1,826 @@
+                                           Summit of the N=40 Island of Inversion: precision mass measurements and
+                                                   ab initio calculations of neutron-rich chromium isotopes
+                                           R. Silwala,b , C. Andreoiuc , B. Ashrafkhanid , J. Bergmanne , T. Brunnerf , J. Cardonaa,g , K. Dietricha, h ,
+                                             E. Dunling a,i , G. Gwinnerg , Z. Hockenberya,f , J. D. Holta,f , C. Izzoa , A. Jacobsa,j , A.Javajia,j , B.
+                                           Koottea,g , Y. Lana,j , D. Lunneyk , E. M. Lykiardopoulou a,j , T. Miyagia,l,m , M. Mougeotn,o , I. Mukula ,
+                                              T. Murböcka , W. S. Portera,j , M. Reiterp , J. Ringuettea,q , J.Dillinga,j , and A.A. Kwiatkowskia,r
+                                                                                                          a
+                                                                                                              TRIUMF, Vancouver BC V6T2A3 Canada
+                                                             b
+                                                                 Department of Physics and Astronomy, Appalachian State University, Boone NC 28608 USA
+                                                                           c
+                                                                               Department of Chemistry, Simon Fraser University, Burnaby BC V5A1S6 Canada
+
+
+
+
+arXiv:2204.09566v1 [nucl-ex] 20 Apr 2022
+                                                             d
+                                                                 Department of Physics and Astronomy, University of Calgary, Calgary AB T2N 1N4 Canada
+                                                                                 e
+                                                                                     Physikalisches Institut, Justus-Liebig-Universiteät, Gießen 35392 Germany
+                                                                                  f
+                                                                                      Department of Physics, Mcgill University, Montreal QC H3A0G4 Canada
+                                                         g
+                                                             Department of Physics and Astronomy, University of Manitoba, Winnipeg MB R3T 2N2 Canada
+                                                                                     h
+                                                                                         University of Heidelberg, Philosophenweg 12, Heidelberg 69120 Germany
+                                                                                           i
+                                                                                               Department of Physics, University of York, York YO10 5DD UK
+                                                   j
+                                                       Department of Physics and Astronomy, University of British Columbia, Vancouver BC V6T 1Z4 Canada
+                                                                                                   k
+                                                                                                       Université Paris-Saclay, IJCLab-IN2P3/CNRS France
+                                                                   l
+                                                                       Technische Universität Darmstadt, Department of Physics, Darmstadt 64289 Germany
+                                               m
+                                                   ExtreMe Matter Institute EMMI, GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt 64291
+                                                                                                Germany
+                                                                                                               n
+                                                                                                                   CERN, 1211 Geneva 23 Switzerland
+                                                                                           o
+                                                                                                Max-Planck-Institut für Kernphysik, Heidelberg 69117 Germany
+                                                                       p
+                                                                           School of Physics and Astronomy, University of Edinburgh, Edinburgh EH8 9YL UK
+                                                                                 q
+                                                                                     Department of Physics, Colorado School of Mines, Golden CO 80401 USA
+                                                             r
+                                                                 Department of Physics and Astronomy, University of Victoria, Victoria BC V8P 5C2 Canada
+
+
+
+
+                                           Abstract
+                                           Mass measurements continue to provide invaluable information for elucidating nuclear structure and
+                                           scenarios of astrophysical interest. The transition region between the Z = 20 and 28 proton shell clo-
+                                           sures is particularly interesting due to the onset and evolution of nuclear deformation as nuclei become
+                                           more neutron rich. This provides a critical testing ground for emerging ab-initio nuclear structure
+                                           models. Here, we present high-precision mass measurements of neutron-rich chromium isotopes us-
+                                           ing the sensitive electrostatic Multiple-Reflection Time-Of-Flight Mass Spectrometer (MR-TOF-MS)
+                                           at TRIUMF’s Ion Trap for Atomic and Nuclear Science (TITAN) facility. Our high-precision mass
+                                           measurements of 59,61−63 Cr confirm previous results, and the improved precision in measurements of
+                                           64−65
+                                                 Cr refine the mass surface beyond N=40. With the ab initio in-medium similarity renormalization
+                                           group, we examine the trends in collectivity in chromium isotopes and give a complete picture of the
+                                           N=40 island of inversion from calcium to nickel.
+                                           Preprint submitted to Physical Letters B                                                                               April 21, 2022
+                                           Keywords: mass measurement, MR-TOF-MS, nuclear structure, two neutron separation
+                                           energies, island of inversion, intruder configuration
+1. Introduction                                              Ni (Z=28) region is particularly interesting given
+                                                             its extreme proton-neutron ratios. When protons
+    Mass measurements are essential to derive the            are added to the 1f7/2 orbital, the relative energies
+binding energy of the nucleus needed to under-               of the neutron 2p1/2,3/2 and 1f5/2 orbitals change
+stand the nuclear forces that hold the nucleons              due to the strong attractive spin-flip interaction
+together [1], and constrain nuclear reaction rates.          between the proton and neutron orbitals. The
+Such measurements for radioactive nuclei play an             change in the energy gap between the pf orbitals
+important role to enhance our knowledge of nu-               leads to rapid changes in collectivity for nuclides
+clear structure, for instance, via the study of evo-         along the N = 40 isotones. Intruder states in such
+lution of magicity in the nuclear chart. New                 cases can even become ground states due to strong
+contenders of nuclei with magic behavior (typi-              quadrupole deformation, hence implying an IOI
+cally associated with shell gaps in the mass sur-            around N = 40 for Fe and Cr isotopes [18, 23],
+face, large 2+ excitation energies, reduced tran-            similar to the N = 20 IOI in Mg [24].
+sition probabilities, among others) were discov-                 A recent precision mass measurement [15]
+ered from measurements of nuclei far from sta-               shows a gradual enhancement of collective behav-
+bility [2, 3]. Magic behavior has also been re-              ior in Cr isotopes indicated by the flattening of
+ported for 52,54 Ca (Z = 20, N = 32, 34) [4, 5]              the two-neutron separation energies up to N=39.
+and 68 Ni (Z=28, N=40) [6] with relatively weak              However, calculations with the Universal nuclear
+sub-shell closures. Complementing new areas of               energy-density functional (UNEDF0) interaction
+magicity are regions where expected magic be-                [25] performed for comparison predict a spherical
+havior breaks down [2, 3]. One example is the                64
+                                                                Cr (N=40) ground state with an onset of defor-
+N=20 islands of inversion (IOI), originally dis-             mation beginning only at 68 Cr (N = 44). San-
+covered through mass measurements [3, 7], fol-               tamaria et al.[18] presents a similar flat behavior
+lowed by the N=28 IOI [8, 9]. Beyond N=28, the               of the E2+ energies from N=38 to N=42 for Cr
+N=40 region has gathered much interest in the                isotopes. Their work suggests the maximum col-
+last decade as a possible IOI site with signs of             lectivity has not been reached at 66 Cr and shows
+strong collective behavior and shape deformation             the need for further measurements to elucidate
+[10, 11, 12, 13, 14, 15, 16, 17]. Some measure-              the extension from N=40 IOI to N = 50 isotones.
+ments suggest the collective behavior to persist             A new calculated level scheme for 62,64 Cr beyond
+even past N=40 isotones [18, 19], and with large-            the (4+ 1 ) state with γ-ray spectroscopy was re-
+scale shell-model calculations predicting even an            cently proposed [10]. Their work predicts collec-
+extension to a fifth IOI [20, 21]. Since such an IOI         tive structures for these isotopes and argues 62 Cr
+is currently beyond reach of experiment, this pre-           to be a transitional system to the path to maximal
+diction should be checked by other theoretical ap-           collectivity of the N=40 IOI.
+proaches. Therefore, further refining the current                Here, we present results from precise mea-
+ab-initio theories is essential to better describe the       surements of 59,61−65 Cr with a Multiple-Reflection
+changing shell structure.                                    Time-of-Flight Mass Spectrometer (MR-TOF-
+    For exotic nuclei with a large asymmetry in              MS), including the first high-precision direct mass
+their proton-neutron ratios, the existing mean-              measurements of 64,65 Cr. Our mass measurement
+field picture deviate drastically when extrapo-              of 64,65 Cr extends the mass trend of chromium
+lated to unmeasured isotopes. These are some-                isotopes and sheds light on how the collectivity
+times attributed to the tensor forces arising from           evolves in this mass region with their compari-
+the nucleon-nucleon interactions that shift the              son to new results from state-of-the-art ab-initio
+single-particle energies in the proton/neutron or-           valence-space in-medium similarity renormaliza-
+bitals [22] creating an IOI. The neutron-rich Cr             tion group (VS-IMSRG) calculations [26], with
+(Z=24, N=40) isotopic chain that lies midway be-             which we explore the entire N=40 island of in-
+tween the proton shell closures Ca (Z=20) and                version region from calcium to nickel.
+                                                         2
+                                                               tube electrode) [35]. The ion bunches underwent
+                                                               around 600 turns between the electrostatic mir-
+                                                               rors to increase the flight path, which increased
+                                                               the mass resolution to nearly 300 000 FWHM. Af-
+                                                               ter a predetermined number of turns, the poten-
+                                                               tial of the second mirror was lowered and the ions
+                                                               were impinged on a MagneTOF detector to record
+                                                               the time-of-flight spectrum. A mass range selector
+                                                               (MRS) [36] in the MR-TOF-MS analyzer, com-
+Figure 1: A schematic diagram of TITAN showing various         prised of two pairs of deflecting electrodes at the
+ion traps. The MR-TOF-MS was used during the mea-              center of the central drift tube, was employed to
+surements and the traps that were not used are shaded in       ensure an unambiguous mass spectrum.
+gray.
+                                                                   The Cr yield at the MR-TOF-MS dropped
+                                                               with increasing neutron number from ≈ 103 pps
+2. Experiment                                                  for 59,61 Cr to < 1 pps for 64−65 Cr, and is shown in
+                                                               Table 1. Sufficient statistics for each mass allowed
+    The mass measurements for 59,61−65 Cr were
+                                                               for the peak identification, where lower yield iso-
+performed with the MR-TOF-MS [27], part of
+                                                               topes were collected for longer time. The beam
+the TITAN facility shown in Fig. 1. A 480
+                                                               contained 27 Co+ , 28 Ni+ and 31 Ga+ and doubly
+MeV, 15 µA proton beam was impinged upon a
+                                                               charged 50 Sn2+ , 51 Sb2+ , 54 Xe2+ and 56 Ba2+ atoms.
+UCX target at the Isotope Separator and Accel-
+                                                               Dominant diatomic oxides and fluorides present
+erator (ISAC) facility [28]. The element of in-
+                                                               were TiO+ , CaF+ , and ScO+ as seen in Fig. 2.
+terest 24 Cr along with few contaminant atomic
+                                                               Verification of the 59,61−65 Cr mass peaks was per-
+species and diatomic oxide and fluoride molecules
+                                                               formed by blocking one step of the resonant ioni-
+were surface ionized by a heated Re surface ion
+                                                               sation laser. In this situation, the Cr intensity re-
+source. The ionization of 24 Cr was enhanced us-
+                                                               duced by a factor of 2-7 for the 59,61−65 Cr isotopes.
+ing a two-step resonant ionization laser scheme
+                                                               Fig. 2 shows the drop in intensity of the 64 Cr peak
+by the TRIUMF Resonant Ionization Laser Ion
+                                                               with blocked lasers, while the intensity of other
+Source (TRILIS) [29, 30].
+                                                               peaks remained constant. For 65 Cr, further inves-
+    The resulting beam was then reduced to a sin-
+                                                               tigation was required for the mass identification
+gle mass unit using the ISAC dipole magnetic
+                                                               due to the lower statistics and a smaller change
+separator [31] and was transported to the Radio-
+                                                               in the signal intensity with and without the res-
+Frequency Quadrupole (RFQ) cooler & buncher
+                                                               onant laser ionization. A reduction in laser en-
+[32] at the TITAN facility. Here, it was bunched
+                                                               hancement has commonly been observed at ISAC
+and cooled for 20 ms by collisions with He buffer
+                                                               for the most short-lived isotopes.
+gas. The cooled radioactive beam was then sent
+                                                                   To validate the presence of 65 Cr, we performed
+to the TITAN MR-TOF-MS [27] for mass mea-
+                                                               a storage analysis measurement where the ion
+surements.
+                                                               bunches were stored for varying times in the in-
+    Details of the operation and performance of
+                                                               ternal RFQ beam line of the MR-TOF-MS be-
+the TITAN MR-TOF-MS are summarised in [33].
+                                                               fore transporting them to the mass analyzer [37].
+The device is based on the MR-TOF-MS in oper-
+                                                               These storage times were chosen with respect to
+ation at the FRS Ion Catcher [34]. Inside the MR-              65
+                                                                  Cr’s half-life of 28 ms. From Fig. 3, it can
+TOF-MS, the ion bunches were transported to a
+                                                               be seen that the intensities of 65 Cr dropped while
+dedicated injection trap, from which they were
+                                                               the intensities of long-lived 65 Co and 65 Ga stayed
+injected into a time-of-flight mass analyzer, con-
+                                                               constant. A half-life of 23(12) ms could be deter-
+sisting of nine electrodes (four electrostatic mir-
+                                                               mined for 65 Cr which is consistent with the litera-
+ror electrodes on each side of a grounded drift
+                                                               ture value of 27.5 (2.1) ms, further validating our
+                                                           3
+                            45     19 +
+                                                                                                    Laser ON                                                  5 0
+                                            45        19 +
+                        4        Sc F            Ca F                                               Laser BLOCKED
+                   10
+
+
+
+
+ Counts/21.8 µu
+                                                                                                    40      12   +
+                                                                                                         Ca C2
+                            128    2+                                                                                                                         4 0
+                                  Te        128        2+
+                                                             36 27    1   +
+                   10
+                        3                         Sn          S Al H
+
+                        2
+                                                                              1 23
+                                                                              H Na Ca
+                                                                                          40        +                                                         3 0
+                   10
+
+
+                                                                                                                                                 C o u n ts
+                                                                                                                 64        +
+                                                                                                                      Cr
+                        1                                                                                                                                     2 0
+                   10
+                                                                                                                                                                         6 5
+                        63.952          63.954        63.956         63.958          63.960             63.962        63.964                                                  C r+
+                                                       Mass-to-charge (m/q)                                                                                   1 0        6 5                            t 1 /2 ( 6 5 C r ) ~ 2 3 ( 1 2 ) m s
+                                                                                                                                                                               G a +
+                                                                                                                                                                          6 5
+                        4                                                                                                                                        0
+                                                                                                                                                                                C o +
+                   10
+                                                                                     40        12       +                                                            0                  1 0               2 0              3 0                 4 0
+                                                                                          Ca C2
+                                                                                                                                                                                              S to r a g e T im e ( m s )
+
+
+
+  Counts/21.8 µu
+                        3
+                   10
+
+                                            1    23     40     +
+                        2                       H Na Ca
+                   10
+                                                                                                                 64        +
+                                                                                                                      Cr                    Figure 3: Number of ions as a function of storage time in
+                   10
+                        1                                                                                                                   the MRTOF RFQ trap for 65 Cr+ , 65 Ga+ , and 65 Co+ . A
+                                                                                                                                            half-life of 23 ± 12 ms was obtained for 65 Cr compared
+                    63.958              63.959         63.960         63.961          63.962                63.963             63.964
+                                                                                                                                            to the reported NUBASE value of 27.5 ± 2.1 ms. The
+                                                                                                                                            65
+                                                        Mass-to-charge (m/q)                                                                   Cr+ counts drops nearly exponentially while the 65 Ga+
+                                                                                                                                            and 65 Co+ counts are constant.
+
+Figure 2: (Top) Laser on (black dashed) versus blocked                                                                                      ibration species for the TRC of 59 Cr+ , 61 Cr+ and
+(red solid) spectra for 64 Cr+ shows a clear drop in ion                                                                                    62
+counts when the laser was blocked and (Bottom) A zoomed                                                                                        Cr+ – 64 Cr+ masses, respectively. For 65 Cr+ ,
+                                                                                                                                            65
+spectra with error bars added shows the hyper-EMG fit-                                                                                         Cu+ was used as a reference for TRC. To deter-
+ting for 64 Cr+ .                                                                                                                           mine the peak centroids, a hyper-EMG function
+                                                                                                                                            [40] was fitted using the emgfit Python wrapper
+assignment of 65 Cr.                                                                                                                        [41]. The hyper-EMG function particularly ex-
+    The recorded TOF spectra were converted to                                                                                              cels in fitting overlapping peaks such as the case
+the mass spectra using a calibration function                                                                                               of 64 Cr+ as can be seen in Fig. 2 [42]. The uncer-
+                                                                                                                                            tainty in the determined mass values is a combina-
+                                                  m/q = c(t − t0 )2 .                                                             (1)       tion of the fitting uncertainty, AME uncertainty
+                                                                                                                                            of the reference/calibrant ion, and a systematic
+    Here, m/q is the mass-to-charge ratio, c and t0                                                                                         uncertainty δm/m of 1 × 10−7 [43, 44]. On av-
+are the calibration parameters, and t is the time                                                                                           erage, there is less than one ion per cycle in the
+of flight between injection into the analyzer and                                                                                           MR-TOF. Therefore, the systematic shifts due to
+detection. The parameter t0 is a small offset in                                                                                            ion-ion interaction during this beam time were
+timing caused by electronic delays and was de-                                                                                              negligible. The weighted mean of the deviation of
+termined from the time of flight of 39,41 K peaks                                                                                           all identified species in the spectra, both atomic
+undergoing only a time-focus shift turn [33]. It                                                                                            and molecular, from AME2020 masses was at the
+amounted to 209.2(5) ns. Parameter c was de-                                                                                                keV level, validating our assigned uncertainty.
+rived for each mass peak from a well-known refer-
+ence ion. A time-resolved calibration (TRC) [38]                                                                                            3. Results and Discussions
+was performed to correct for any time-dependent
+drifts arising from power supply instabilities and                                                                                             Table 1 lists the mass excess values evalu-
+temperature fluctuations using the mass data ac-                                                                                            ated in this work as well as comparisons with
+quisition (MAc) software package [39]. The domi-                                                                                            the previous measurements [15, 45, 46]. The re-
+nant CaF+ and TiO+ ions were chosen as the cal-                                                                                             cent AME2020[47] evaluation include the mea-
+                                                                                                                                            surements from [15]. The TOF-Bρ measurements
+                                                                                                                                        4
+Table 1: Mass excess values (in keV) determined in this work in comparison to previous works is shown for 59,61−65 Cr
+masses. Values from the ISOLTRAP [15] and the NSCL TOF-Bρ measurements [45, 46] were taken for comparison with
+our results as well as for the reference/calibrant ions. We also list the approximate yield at the ISAC yield station and
+the total counts in MR-TOF for this measurement.
+                   Isotopes                 Yield(pps)                Counts          Mass Calibrant                                                Mass Excess (keV)
+                                                                                                                                         This work      Ref [15]    Ref. [45, 46]
+                        59                                                                      59
+                           Cr                 17000                   39000                    Co                                        -48113(7) -48115.9(0.7) -48540(440)
+                        61                                                                 45
+                           Cr                    -                     300                    Sc16 O                                     -42497(14) -42496.5(1.8) -43080(510)
+                        62                                                                  30 32
+                           Cr                  850                     170                    Si S                                       -40855(19) -40852.6(3.5) -40890(490)
+                        63                                                                 44
+                           Cr                   50                     190                    Ca19 F                                     -36204(18) -36178(73)      -35940(430)
+                        64                                                                 48
+                           Cr                    1                     170                    Sc16 O                                     -33573(26)                 -33640(300)
+                        65                                                                 46
+                           Cr                  0.3                     140                    Ca19 F                                     -28208(45)                 -27280(780)
+
+
+                 3 2                                                                                                                          2 .0 0
+                        N i
+                 3 0                                                           A M E 2 0 2 0                                                                                                                   C r
+                                                                                                                                                                                                               M n
+                 2 8    C o                                                     T IT A N _ F e
+                                                                                                                                              1 .7 5                                                            F e
+                 2 6                                                             T IT A N _ M n                                                                                                                  C o
+                 2 4    F e                                                       T h is w o r k                                                                                                                  N i
+
+
+
+
+                                                                                                                P a ir in g G a p ( M e V )
+                          M n
+                 2 2                                                                                                                          1 .5 0
+
+  S 2n(M e V )
+                         C r
+                 2 0
+                 1 8
+                                                                                                                                              1 .2 5
+                 1 6
+                 1 4
+                 1 2                                                                                                                          1 .0 0
+
+                 1 0
+                    8
+                                                                                                                                              0 .7 5
+                                2 8   3 0     3 2       3 4     3 6      3 8    4 0       4 2        4 4
+                                                                                                                                                       3 4   3 5   3 6     3 7     3 8      3 9    4 0   4 1            4 2
+                                                    N e u tro n n u m b e r
+                                                                                                                                                                         N e u tro n N u m b e r
+
+
+
+Figure 4: Two-neutron separation energy (in MeV) for Ni                                                        Figure 5: Pairing gap energies along the N=40 IOI for Cr
+(Z=28) through Cr (Z=24) is shown including the compar-                                                        (Z=24) through Ni (Z=28) chain.
+isons with AME2020 [47]. For Fe and Mn, recent TITAN
+measurements are also shown [48, 23].
+                                                                                                               in Fig. 4, defined by Eqn. 2 for Cr (Z=24) to Ni
+for 65 Cr reported in [45, 46] was replaced in the                                                             (Z = 28). Here M E(N, Z) is the mass excess of
+AME2020 evaluation by an extrapolated value                                                                    an isotope with N neutrons and Z protons, Mn is
+judged to be more accurate. This highlights the                                                                the neutron mass excess.
+need for not only precise, but also accurate mea-
+                                                                                                               S2n (N, Z) = M E(N − 2, Z) − M E(N, Z) + 2Mn
+surements. Here, mass excess (ME) is defined
+                                                                                                                                                              (2)
+as, ME(N, Z) = ma (N, Z) - Amu , where ma
+                                                                                                               The S2n trend near the well-known shell-closure at
+is the measured atomic mass and mu = 1 u =
+                                                                                                               N=28 is shown for comparison to the signatures
+9.314940954(57) × 108 eV/c2 . The reference ions
+                                                                                                               at the N=40 region.
+strongest in statistics were chosen as calibrants
+                                                                                                                   Our results agree with and extend beyond
+for the mass determination and are listed for each
+                                                                                                               Mougeot et al.’s precise measurements of 59−63 Cr
+chromium mass in Tab. 1.
+                                                                                                               [15]. Their S2n trend shows that unlike a sudden
+    Based on the new mass values we calculate
+                                                                                                               onset of deformation towards N=40 [45, 49, 50],
+the two-neutron separation energies S2n , shown
+
+                                                                                                           5
+an upward curvature in S2n exists for the Cr chain         quite well with the LNPS’ calculations, a modified
+up to N=39, which is interpreted as a gradual on-          version of LNPS [45] with 30 keV more attrac-
+set of collectivity in the ground-state of neutron-        tive global monopole term [15]. Previous results
+rich Cr isotopes similar to the neighboring Mn and         from LNPS calculations [15, 45, 51] that include
+Fe chains. Our extended measurements for 64,65 Cr          a valence space based on a 48 Ca core, a full pf-
+isotopes show that the S2n values do not follow            shell for protons and the neutron pf5/2 g9/2 d5/2 or-
+this upward trend when approaching N=40. This              bitals, have shown a significant improvement over
+also contradicts the similarity in the S2n of Cr and       the GXPF1A phenomenological calculations, and
+Mn chain past 63 Cr (N=39).                                highlights the need to include the g9/2 and d5/2
+    In order to better understand the nature of            neutron states to properly address the shell struc-
+the deformation in the Cr isotopes across N=40,            ture.
+Fig. 5 shows the pairing gap energies for Cr                   Fig. 6 also shows comparisons with a re-
+(Z=24) through Ni (Z=28), defined as                       cently developed ab initio approach based on the
+                                                           VS-IMSRG, but which extends the calculations
+              (−1)N +1                                     of the chromium chain with a mixed-parity va-
+Pn (N, Z) =            (Sn (Z, N + 1)            (3)
+                 4                                         lence space [26]. In this theory, an A-body uni-
+                     − 2Sn (Z, N ) + Sn (Z, N − 1)).       tary transformation is constructed to decouple
+                                                           the excitations involving the outside of a valence
+    The pairing-gap energies in Cr shows a nearly
+                                                           space [52, 53, 54, 55]. From the computational
+constant behavior until N=37, but then drops
+                                                           point of view, the actual unitary transformation
+rapidly approaching N=39, which further points
+                                                           is constructed with the truncation to two-body
+towards a more rapid change in correlation effects
+                                                           level and induced many-body terms are neglected
+in Cr towards N=40. Interestingly, the Cr chain
+                                                           [referred to as the VS-IMSRG(2) approximation].
+seems to tail the behavior seen in the Ni chain,
+                                                           Following the framework outlined in Ref. [56],
+whereas the in-between Mn chain shows a maxi-
+                                                           the energies of Cr isotopes are calculated start-
+mum paring-gap energy at N=39. In Fe the con-
+                                                           ing from the 1.8/2.0 (EM) interaction [57], which
+stant paring-gap energy region expands beyond
+                                                           provides the accurate ground-state energies com-
+N=39, but drops to the energy observed near the
+                                                           pared to experiment up to at least the 132 Sn re-
+minimum in Ni only at N=42, and in Co a reduc-
+                                                           gion [58, 59], and in particular separation energies
+tion already occurs already past N=35. Similar
+                                                           and shell gaps in this region [60, 15, 61, 62, 23].
+discussions have been made by [18] and have in-
+                                                               In this work, starting from the h̄ω = 16 MeV
+dicated the delicate interplay between quadrupole
+                                                           harmonic oscillator basis, our calculations are per-
+deformation and pairing correlations.
+                                                           formed in the 15 major shell space to derive the
+    To shine more light on the behavior observed
+                                                           effective Hamiltonian in the proton pf and neu-
+in the Cr chain, we performed theoretical calcu-
+                                                           tron pf5/2 g9/2 d5/2 valence space above 48 Ca core.
+lations using different approaches, as shown in
+                                                           Note that the neutron d5/2 orbital is added to the
+Fig. 6. In addition to S2n we shows the two-
+                                ∗                          valence space here, in contrast to the calculations
+neutron shell gap parameter, δ2n   in MeV defined
+                                                           in Ref. [15]. The three-body interaction matrix
+by
+                                                           elements are restricted up to E3max = 16, where
+    ∗
+   δ2n (N, Z) = S2n (N − 2, Z) − S2n (N, Z).    (4)        E3max is defined as the sum of the three-body os-
+                                                           cillator quanta. The center-of-mass Hamiltonian
+As seen in the figure, the decrease in the magni-          coefficient β = 3 is used in the following discus-
+tude of S2n agrees with the results from the mean-         sion and we observed that the β-dependence is
+field calculations of the odd-even and even-even           negligibly small. For N>35, the calculated S2n are
+Cr isotopes from the UNEDF0 theory [25]. How-              lower than the experiment, which was already ob-
+            ∗
+ever, the δ2n  trend does not agree with the UN-           served in Ref. [15]. The discrepancy is attributed
+EDF0 theory. Both our S2n and δ2n  ∗
+                                      trends match         to the many-body correlations beyond the VS-
+                                                       6
+                               3 4   3 6             3 8             4 0                         4 2
+
+                     1 4                                                   T IT A N + A M E 2 0 2 0
+                                                                            U N E D F 0
+
+
+     S 2N (M e V )
+                     1 2                                                     L N P S '
+                                                                              V S -IM S R G
+                     1 0
+
+                           8
+
+                           6
+                       3
+
+
+  δ* 2 N ( M e V )
+                       2
+
+                       1
+
+                               3 4   3 6             3 8             4 0                         4 2
+                                           N e u tro n N u m b e r
+
+
+Figure 6: Comparison of S2n values (top) and δS2n val-
+ues (bottom) from VS-IMSRG(pf5/2 g9/2 d5/2 ), LNPS’ and
+UNEDF0 theories with the TITAN results is shown.
+                                                                                                           Figure 7: The intruder contribution of the calculated
+                                                                                                           ground-state wave function for the elements Ca (Z=20)
+IMSRG(2) approximation, implying the enhance-                                                              through Ni(Z=28), computed by the VS-IMSRG(2) within
+ment of the collectivity in N>35.                                                                          the proton pf neutron pf5/2 g9/2 valence space.
+    It should be noted that the VS-IMSRG results
+systematically overestimate the excitation ener-
+                                                                                                           the number of neutrons across the gap is maxi-
+gies, while the trend of the experiment is well
+                                                                                                           mized at N=40, consistent with the LNPS calcu-
+reproduced as shown in earlier works [26, 63].
+                                                ∗
+                                                                                                           lations [51].
+While too strong for N<38, the VS-IMSRG δ2n
+                                                                                                               This is similar to the trend in the f7/2 and p3/2
+results follow the experimental trends in the IOI
+                                                                                                           orbitals for 32 Mg [13, 26]. Additionally, it is seen
+region well, as shown in Fig. 6, and thus we ex-
+                                                                                                           that the intruder state configuration is strongest
+pect that the underlying physics is mostly cap-
+                                                                                                           for Cr compared to the neighboring nuclei, such
+tured through the VS-IMSRG(2) approximation.
+                                                                                                           as Mn, Fe and Co, shown in Fig. 7, implying
+Nevertheless, since collectivity is an inherently
+                                                                                                           that 64 Cr is the pinnacle of the N=40 IOI. The
+many-body effect, we expect further improvement
+                                                                                                           next strong contribution is seen for Mn and Fe,
+when advancing to the IMSRG(3) truncation for
+                                                                                                           with a similar trend where the intruder contribu-
+such calculations. Indeed implementation of IM-
+                                                                                                           tion is the strongest at N=40 followed by N=42.
+SRG(3) has already been carried out in the single-
+                                                                                                           For Fe, this result is in agreement with the max-
+reference formulation of the IMSRG for closed-
+                                                                                                           imum observed quadrupole deformation between
+shell systems [64], and first results for the VS-                                                          66
+                                                                                                              Fe and 68 Fe (i.e. N = 40 and N = 42) from the
+IMSRG are currently in preparation.
+                                                                                                           mean-field calculations [23]. Another recent work
+    To further examine the extend of the N=40
+                                                                                                           on Mn have shown a high pairing gap approach-
+IOI in the neighboring elements, we expand the
+                                                                                                           ing N=40 attributed to neutron occupying higher
+VS-IMSRG calculations to cover the full region
+                                                                                                           lying orbitals [48]. These results are in line with
+between Ca and Ni. In Fig. 7, the contributions of
+                                                                                                           the results from LNPS calculations [51] that show
+intruder configuration for Cr and neighboring ele-
+                                                                                                           the onset of deformation at N=40 in the Fe chain
+ments are visualized using the calculated ground-
+                                                                                                           and at N=38 in Cr isotopes.
+state wave function from the VS-IMSRG within
+the proton pf and neutron pf5/2 g9/2 valence space
+above 48 Ca. As seen in Fig. 7, towards N=40, the                                                          4. Conclusion and Discussion
+intruder configuration increases in the Cr ground                                                            Our results reduce the uncertainties of the
+states, a sign of IOI behavior at N=40 [51]. Also,                                                         mass measurements for 63−65 Cr masses. More-
+                                                                                                       7
+over, this presents the first high-precision direct         References
+mass measurements of 64,65 Cr. Our results pro-
+                                                             [1] J. Dilling, K. Blaum, M. Brodeur, S. Eliseev,
+vide compelling evidence for maximal collectiv-                  Penning-trap mass measurements in atomic and
+ity at 64 Cr centering it in an island of inversion              nuclear physics, Annual Review of Nuclear and
+around N=40. Comparison of our results with                      Particle Science 68 (2018) 45–74. doi:10.1146/
+global mass-models and the ab-initio VS-IMSRG                    annurev-nucl-102711-094939.
+                                                             [2] D. Warner, Not-so-magic numbers, Nature 430 (2004)
+calculations indicates the dominance of the in-
+                                                                 517–519. doi:10.1038/430517a.
+truder configurations for 64 Cr, and shows the over-         [3] O. Sorlin, M.-G. Porquet, Nuclear magic numbers:
+all trend of collectivity in the region. The precise             New features far from stability, Progress in Particle
+data provides important constraints to guide the                 and Nuclear Physics 61 (2) (2008) 602 – 673. doi:
+ongoing development of ab-initio approaches to                   10.1016/j.ppnp.2008.05.001.
+                                                             [4] D. Steppenbeck, S. Takeuchi, N. Aoi, P. Doornen-
+nuclear structure. High precision mass measure-                  bal, M. Matsushita, H. Wang, H. Baba, N. Fukuda,
+ments beyond N=41 would be required to more                      S. Go, M. Honma, J. Lee, K. Matsui, S. Michi-
+fully probe the N=40 island of inversion. Ad-                    masa, T. Motobayashi, D. Nishimura, T. Otsuka,
+vancement in the ab initio theory in this region                 H. Sakurai, Y. Shiga, P. Söderström, T. Sumikama,
+will be significant in illuminating the nuclear shell            H. Suzuki, R. Taniuchi, Y. Utsuno, J. J. Valiente-
+                                                                 Dobón, K. Yoneda, Evidence for a new nuclear
+structure for the Z = 24 nuclei.                                 ’magic number’ from the level structure of 54 Ca,
+                                                                 Nature 502 (7470) (2013) 207–10. doi:10.1038/
+5. Acknowledgement                                               nature12522.
+                                                             [5] F. Wienholtz, D. Beck, K. Blaum, C. Borgmann,
+    The authors would like to thank M. Good                      M. Breitenfeldt, R. B. Cakirli, S. George, F. Her-
+                                                                 furth, J. D. Holt, M. Kowalska, S. Kreim, D. Lunney,
+for his continual support, J. Lassen and the
+                                                                 V. Manea, J. Menéndez, D. Neidherr, M. Rosenbusch,
+TRILIS group for their help with setting up the                  L. Schweikhard, A. Schwenk, J. Simonis, J. Stanja,
+Cr lasers scheme for signal optimization, and S.                 R. N. Wolf, K. Zuber, Masses of exotic calcium iso-
+R. Stroberg for the imsrg++ code [65] used to                    topes pin down nuclear forces, Nature 498 (7454)
+perform these calculations. The shell-model diag-                (2013) 346–9. doi:10.1038/nature12226.
+                                                             [6] M. Bernas, P. Dessagne, M. Langevin, J. Payet,
+onalization of VS-IMSRG calculations were done
+                                                                 F. Pougheon, P. Roussel, Magic features of 68 Ni,
+with the KSHELL code [66]. This work was sup-                    Physics Letters B 113 (4) (1982) 279 – 282. doi:
+ported by the Natural Sciences and Engineer-                     10.1016/0370-2693(82)90039-9.
+ing Research Council (NSERC) of Canada un-                   [7] C. Thibault, R. Klapisch, C. Rigaud, A. M.
+der grants SAPIN-2018-00027 and RGPAS-2018-                      Poskanzer, R. Prieels, L. Lessard, W. Reisdorf, Di-
+                                                                 rect measurement of the masses of 11 Li and 26−32 Na
+522453, by the National Research Council (NRC)                   with an on-line mass spectrometer, Phys. Rev. C 12
+of Canada through TRIUMF, by the UK Sci-                         (1975) 644–657. doi:10.1103/PhysRevC.12.644.
+ence and Technology Facilities Council STFC                  [8] F. Sarazin, H. Savajols, W. Mittig, F. Nowacki, N. A.
+Grant No: ST/V001051/1, and by the Deutsche                      Orr, Z. Ren, P. Roussel-Chomaz, G. Auger, D. Bai-
+Forschungsgemeinschaft (DFG, German Research                     borodin, A. V. Belozyorov, C. Borcea, E. Caurier,
+                                                                 Z. Dlouhý, A. Gillibert, A. S. Lalleman, M. Le-
+Foundation) – Project-ID 279384907 – SFB 1245.                   witowicz, S. M. Lukyanov, F. de Oliveira, Y. E. Pe-
+Computations were performed with an allocation                   nionzhkevich, D. Ridikas, H. Sakuraı̈, O. Tarasov,
+of computing resources on Cedar at WestGrid                      A. de Vismes, Shape coexistence and the N = 28 shell
+and Compute Canada, and on the Oak Clus-                         closure far from stability, Phys. Rev. Lett. 84 (2000)
+ter at TRIUMF managed by the University of                       5062–5065. doi:10.1103/PhysRevLett.84.5062.
+                                                             [9] O. Sorlin, M.-G. Porquet, Evolution of then= 28
+British Columbia department of Advanced Re-                      shell closure: a test bench for nuclear forces, Phys-
+search Computing (ARC). We also thank K. Sieja                   ica Scripta T152 (2013) 014003. doi:10.1088/
+for providing the LNPS’ results.                                 0031-8949/2013/t152/014003.
+                                                            [10] A. Gade, R. V. F. Janssens, D. Bazin, P. Farris, A. M.
+                                                                 Hill, S. M. Lenzi, J. Li, D. Little, B. Longfellow,
+                                                                 F. Nowacki, A. Poves, D. Rhodes, J. A. Tostevin,
+                                                                 D. Weisshaar, In-beam γ-ray spectroscopy of 62,64 Cr,
+                                                        8
+     Phys. Rev. C 103 (2021) 014314. doi:10.1103/                       Berryman, D. L. Bleuel, C. M. Campbell, M. Cromaz,
+     PhysRevC.103.014314.                                               G. de Angelis, A. Gade, R. O. Hughes, I. Y. Lee, S. M.
+[11] A. Gade, R. V. F. Janssens, T. Baugher, D. Bazin,                  Lenzi, F. Nowacki, S. Paschalis, M. Petri, A. Poves,
+     B. A. Brown, M. P. Carpenter, C. J. Chiara, S. J.                  A. Ratkiewicz, T. J. Ross, E. Sahin, D. Weisshaar,
+     Deacon, A. N.and Freeman, G. F. Grinyer, C. R.                     K. Wimmer, R. Winkler, Quadrupole collectivity in
+     Hoffman, B. P. Kay, F. G. Kondev, T. Lauritsen,                    neutron-rich fe and cr isotopes, Phys. Rev. Lett.
+     S. McDaniel, K. Meierbachtol, A. Ratkiewicz, S. R.                 110 (2013) 242701. doi:10.1103/PhysRevLett.110.
+     Stroberg, K. A. Walsh, D. Weisshaar, R. Winkler,                   242701.
+     S. Zhu, Collectivity at n = 40 in neutron-rich 64 Cr,         [17] T. Braunroth, A. Dewald, H. Iwasaki, S. M. Lenzi,
+     Phys. Rev. C 81 (2010) 051304. doi:10.1103/                        M. Albers, V. M. Bader, T. Baugher, T. Baumann,
+     PhysRevC.81.051304.                                                D. Bazin, J. S. Berryman, C. Fransen, A. Gade,
+[12] S. Michimasa, M. Kobayashi, Y. Kiyokawa, S. Ota,                   T. Ginter, A. Gottardo, M. Hackstein, J. Jolie,
+     R. Yokoyama, D. Nishimura, D. S. Ahn, H. Baba,                     A. Lemasson, J. Litzinger, S. Lunardi, T. Marchi,
+     G. P. A. Berg, M. Dozono, N. Fukuda, T. Furuno,                    V. Modamio, C. Morse, D. R. Napoli, A. Nichols,
+     E. Ideguchi, N. Inabe, T. Kawabata, S. Kawase,                     F. Recchia, S. R. Stroberg, R. Wadsworth, D. Weis-
+     K. Kisamori, K. Kobayashi, T. Kubo, Y. Kubota,                     shaar, K. Whitmore, K. Wimmer, Reduced transition
+     C. S. Lee, M. Matsushita, H. Miya, A. Mizukami,                    strengths of low-lying yrast states in chromium iso-
+     H. Nagakura, H. Oikawa, H. Sakai, Y. Shimizu,                      topes in the vicinity of n = 40, Phys. Rev. C 92 (2015)
+     A. Stolz, H. Suzuki, M. Takaki, H. Takeda,                         034306. doi:10.1103/PhysRevC.92.034306.
+     S. Takeuchi, H. Tokieda, T. Uesaka, K. Yako, Y. Ya-           [18] C. Santamaria, C. Louchart, A. Obertelli, V. Werner,
+     maguchi, Y. Yanagisawa, K. Yoshida, S. Shimoura,                   P. Doornenbal, F. Nowacki, G. Authelet, H. Baba,
+     Mapping of a new deformation region around 62 Ti,                  D. Calvet, F. Château, A. Corsi, A. Delbart, J.-M.
+     Phys. Rev. Lett. 125 (2020) 122501. doi:10.1103/                   Gheller, A. Gillibert, T. Isobe, V. Lapoux, M. Mat-
+     PhysRevLett.125.122501.                                            sushita, S. Momiyama, T. Motobayashi, M. Ni-
+[13] J. Ljungvall, A. Görgen, A. Obertelli, W. Ko-                     ikura, H. Otsu, C. Péron, A. Peyaud, E. C. Pol-
+     rten, E. Clément, G. de France, A. Bürger, J.-                   lacco, J.-Y. Roussé, H. Sakurai, M. Sasano, Y. Shiga,
+     P. Delaroche, A. Dewald, A. Gadea, L. Gaudefroy,                   Y. S. Takeuchi, R. Taniuchi, T. Uesaka, H. Wang,
+     M. Girod, M. Hackstein, J. Libert, D. Mengoni,                     K. Yoneda, F. Browne, L. X. Chung, Z. Dom-
+     F. Nowacki, T. Pissulla, A. Poves, F. Recchia, M. Re-              bradi, S. Franchoo, F. Giacoppo, A. Gottardo,
+     jmund, W. Rother, E. Sahin, C. Schmitt, A. Shri-                   K. Hadynska-Klek, Z. Korkulu, S. Koyama, Y. Kub-
+     vastava, K. Sieja, J. J. Valiente-Dobón, K. O. Zell,              ota, J. Lee, M. Lettmann, R. Lozeva, K. Mat-
+     M. Zielińska, Onset of collectivity in neutron-rich fe            sui, T. Miyazaki, S. Nishimura, L. Olivier, S. Ota,
+     isotopes: Toward a new island of inversion?, Phys.                 Z. Patel, N. Pietralla, E. Sahin, C. Shand, P.-A.
+     Rev. C 81 (2010) 061301. doi:10.1103/PhysRevC.                     Söderström, I. Stefan, D. Steppenbeck, T. Sumikama,
+     81.061301.                                                         D. Suzuki, Z. Vajta, J. Wu, Z. Xu, Extension of the
+[14] T. Baugher, A. Gade, R. V. F. Janssens, S. M. Lenzi,               n = 40 island of inversion towards n = 50: Spec-
+     D. Bazin, B. A. Brown, M. P. Carpenter, A. N. Dea-                 troscopy of 66 Cr, 70,72 Fe, Phys. Rev. Lett. 115 (2015)
+     con, S. J. Freeman, T. Glasmacher, G. F. Grinyer,                  192501. doi:10.1103/PhysRevLett.115.192501.
+     F. G. Kondev, S. McDaniel, A. Poves, A. Ratkiewicz,           [19] F. Nowacki, A. Obertelli, A. Poves, The neutron-rich
+     E. A. McCutchan, D. K. Sharp, I. Stefanescu, K. A.                 edge of the nuclear landscape: Experiment and the-
+     Walsh, D. Weisshaar, S. Zhu, Intermediate-energy                   ory., Progress in Particle and Nuclear Physics 120
+     coulomb excitation of 58,60,62 cr: The onset of collec-            (2021) 103866. doi:10.1016/j.ppnp.2021.103866.
+     tivity toward n = 40, Phys. Rev. C 86 (2012) 011305.          [20] F. Nowacki, A. Poves, E. Caurier, B. Bounthong,
+     doi:10.1103/PhysRevC.86.011305.                                    Shape coexistence in 78 Ni as the portal to the fifth is-
+[15] M. Mougeot, D. Atanasov, K. Blaum, K. Chrysalidis,                 land of inversion, Phys. Rev. Lett. 117 (2016) 272501.
+     T. D. Goodacre, D. Fedorov, V. Fedosseev, S. George,               doi:10.1103/PhysRevLett.117.272501.
+     F. Herfurth, J. D. Holt, D. Lunney, V. Manea,                 [21] A. A. Kwiatkowski, C. Andreoiu, J. C. Bale,
+     B. Marsh, D. Neidherr, M. Rosenbusch, S. Rothe,                    A. Chaudhuri, U. Chowdhury, S. Malbrunot-
+     L. Schweikhard, A. Schwenk, C. Seiffert, J. Simonis,               Ettenauer, A. T. Gallant, A. Grossheim, G. Gwin-
+     S. R. Stroberg, A. Welker, F. Wienholtz, R. N. Wolf,               ner, A. Lennarz, T. D. Macdonald, T. J. M. Rauch,
+     K. Zuber, Precision mass measurements of 58−−63 Cr:                B. E. Schultz, S. Seeraji, M. C. Simon, V. V. Si-
+     Nuclear collectivity towards the n = 40 island of in-              mon, D. Lunney, A. Poves, J. Dilling, Observation
+     version, Phys. Rev. Lett. 120 (2018) 232501. doi:                  of a crossover of S2n in the island of inversion from
+     10.1103/PhysRevLett.120.232501.                                    precision mass spectrometry, Phys. Rev. C 92 (2015)
+[16] H. L. Crawford, R. M. Clark, P. Fallon, A. O. Macchi-              061301. doi:10.1103/PhysRevC.92.061301.
+     avelli, T. Baugher, D. Bazin, C. W. Beausang, J. S.           [22] T. Otsuka, T. Suzuki, R. Fujimoto, H. Grawe,
+
+                                                               9
+     Y. Akaishi, Evolution of nuclear shells due to the ten-              A. Gallant, V. Simon, A. Chaudhuri, A. Lapierre,
+     sor force, Phys. Rev. Lett. 95 (2005) 232502. doi:                   E. Mané, R. Ringle, M. Simon, J. Vaz, P. Delheij,
+     10.1103/PhysRevLett.95.232502.                                       M. Good, M. Pearson, J. Dilling, Titan’s digital rfq
+[23] W. S. Porter, B. Ashrafkhani, J. Bergmann,                           ion beam cooler and buncher, operation and perfor-
+     C. Brown, T. Brunner, J. D. Cardona, D. Curien,                      mance, Nuclear Instruments and Methods in Physics
+     I. Dedes, T. Dickel, J. Dudek, E. Dunling,                           Research, Section A: Accelerators, Spectrometers,
+     G. Gwinner, Z. Hockenbery, J. D. Holt, C. Hor-                       Detectors and Associated Equipment 676 (2012) 32–
+     nung, C. Izzo, A. Jacobs, A. Javaji, B. Kootte,                      43. doi:10.1016/j.nima.2012.02.004.
+     G. Kripkó-Koncz, E. M. Lykiardopoulou, T. Miyagi,              [33] M. Reiter, S. A. S. Andrés, J. Bergmann, T. Dickel,
+     I. Mukul, T. Murboeck, W. R. Plaśs, M. P. Reiter,                   J. Dilling, A. Jacobs, A. Kwiatkowski, W. Plaß,
+     J. Ringuette, C. Scheidenberger, R. Silwal, H. L.                    C. Scheidenberger, D. Short, C. Will, C. Bab-
+     Walls, C.and Wang, Y. Wang, J. Yang, J. Dilling,                     cock, E. Dunling, A. Finlay, C. Hornung, C. Jesch,
+     A. A. Kwiatkowski, Mapping the northern shore of                     R. Klawitter, B. Kootte, D. Lascar, E. Leistenschnei-
+     the n = 40 island of inversion: Precision mass mea-                  der, T. Murböck, S. Paul, M. Yavor, Commission-
+     surements of neutron-rich fe isotopes, Phys. Rev. C                  ing and performance of titan’s multiple-reflection
+     (2022).                                                              time-of-flight mass-spectrometer and isobar separa-
+[24] A. Poves, J. Retamosa, Onset of deformation at the                   tor, Nuclear Instruments and Methods in Physics Re-
+     n=20 neutron shell closure far from stability, Phys.                 search Section A: Accelerators, Spectrometers, Detec-
+     Lett. B; (Netherlands) 184:4 (Feb 1987).                             tors and Associated Equipment 1018 (2021) 165823.
+[25] M. Kortelainen, T. Lesinski, J. Moré, W. Nazarewicz,                doi:10.1016/j.nima.2021.165823.
+     J. Sarich, N. Schunck, M. V. Stoitsov, S. Wild, Nu-             [34] W. R. Plaß, T. Dickel, C. Scheidenberger, Multiple-
+     clear energy density optimization, Phys. Rev. C 82                   reflection time-of-flight mass spectrometry, Interna-
+     (2010) 024313. doi:10.1103/PhysRevC.82.024313.                       tional Journal of Mass Spectrometry 349-350 (2013)
+[26] T. Miyagi, S. R. Stroberg, J. D. Holt, N. Shimizu, Ab                134–144. doi:10.1016/j.ijms.2013.06.005.
+     initio multishell valence-space hamiltonians and the            [35] M. I. Yavor, W. R. Plaß, T. Dickel, H. Geis-
+     island of inversion, Phys. Rev. C 102 (2020) 034320.                 sel, C. Scheidenberger, Ion-optical design of a high-
+     doi:10.1103/PhysRevC.102.034320.                                     performance multiple-reflection time-of-flight mass
+[27] C. Jesch, T. Dickel, W. R. Plaß, D. Short, S. Ayet                   spectrometer and isobar separator, International
+     San Andres, J. Dilling, H. Geissel, F. Greiner,                      Journal of Mass Spectrometry 381-382 (2015) 1–
+     J. Lang, K. G. Leach, W. Lippert, C. Scheidenberger,                 9. doi:https://doi.org/10.1016/j.ijms.2015.
+     M. I. Yavor, The mr-tof-ms isobar separator for the                  01.002.
+     titan facility at triumf, Hyperfine Interact. 235 (2015)             URL https://www.sciencedirect.com/science/
+     97–106. doi:10.1007/s10751-015-1184-2.                               article/pii/S1387380615000202
+[28] G. C. Ball, G. Hackman, R. Krücken, The triumf isac            [36] T. Dickel, W. P. A. Becker, U. Czok, H. Geis-
+     facility: two decades of discovery with rare isotope                 sel, E. Haettner, C. Jesch, W. Kinsel, M. Petrick,
+     beams, Physica Scripta 91 (2016) 93002. doi:10.                      C. Scheidenberger, A. Simon, M. Yavor, A high-
+     1088/0031-8949/91/9/093002.                                          performance multiple-reflection time-of-flight mass
+[29] J. Lassen, R. Li, S. Raeder, X. Zhao, T. Dekker,                     spectrometer and isobar separator for the research
+     H. Heggen, P. Kunz, P. C. D. Levy, M. Mostanmand,                    with exotic nuclei, Nuclear Instruments and Meth-
+     A. Teigelhöfer, F. Ames, Current developments with                  ods in Physics Research Section A: Accelerators,
+     triumf’s titanium-sapphire laser based resonance ion-                Spectrometers, Detectors and Associated Equipment
+     ization laser ion source, Hyperfine Interact. 238 (33).              777 (2015) 172–188. doi:10.1016/j.nima.2014.12.
+     doi:10.1007/s10751-017-1407-9.                                       094.
+[30] Y. Kudryavtsev, R. Ferrer, M. Huyse, P. Van den                 [37] I. Mukul, C. Andreoiu, M. Brodeur, T. Brunner,
+     Bergh, P. Van Duppen, L. Vermeeren, Two-step                         K. Dietrich, T. Dickel, I. Dillmann, E. Dunling,
+     laser ionization schemes for in-gas laser ionization                 D. Fusco, G. Gwinner, C. Izzo, A. Jacobs, B. Kootte,
+     and spectroscopy of radioactive isotopes, Review of                  Y. Lan, E. Leistenschneider, M. Lykiardopoulou,
+     Scientific Instruments 85 (2) (2014) 02B915. doi:                    S. Paul, M. Reiter, J. Tracy, A. Kwiatkowski, Measur-
+     10.1063/1.4850695.                                                   ing the half-life of n-rich 100 rb with the titan mr-tof-
+[31] P. Bricault, R. Baartman, M. Dombsky, A. Hurst,                      ms, Journal of Physics: Conference Series 1643 (2020)
+     C. Mark, G. Stanford, P. Schmor, Triumf-isac tar-                    012057. doi:10.1088/1742-6596/1643/1/012057.
+     get station and mass separator commissioning, Nu-               [38] J. Ebert, Mass measurements of 238 u-projectile
+     clear Physics A, 5th International Conference on Ra-                 fragments for the first time with a multiple-
+     dioactive Nuclear Beams 701 (2002) 49–53. doi:                       reflection time-of-flight mass spectrometer, Ph.D.
+     10.1016/S0375-9474(01)01546-9.                                       thesis, Justus-Liebig-Universitat Giessen (2016).
+[32] T. Brunner, M. Smith, M. Brodeur, S. Ettenauer,                 [39] T. Dickel, W. Plaß, W. Lippert, Wayne, J. Lang,
+
+                                                                10
+     I. Mikhail, H. Geissel, C. Scheidenberger, Iso-                     K. Sieja, K. Smith, J. Stevens, W. Tan, O. Tarasov,
+     bar separation in a multiple-reflection time-of-flight              S. Towers, K. Wimmer, J. R. Winkelbauer, J. Yurkon,
+     mass spectrometer by mass-selective re-trapping,                    R. G. T. Zegers, Time-of-flight mass measurements of
+     Journal of The American Society for Mass Spec-                      neutron-rich chromium isotopes up to n = 40 and im-
+     trometry 28 (2017) 1079–1090.           doi:10.1007/                plications for the accreted neutron star crust, Phys.
+     s13361-017-1617-z.                                                  Rev. C 93 (2016) 035805. doi:10.1103/PhysRevC.
+[40] S. Purushothaman,           S. Ayet San Andrés,                    93.035805.
+     J. Bergmann, T. Dickel, J. Ebert, H. Geissel,                  [46] Z. Meisel, S. George, S. Ahn, D. Bazin, B. A. Brown,
+     C. Hornung, W. R. Plaß, C. Rappold, C. Schei-                       J. Browne, J. F. Carpino, H. Chung, R. H. Cy-
+     denberger, Y. K. Tanaka, M. I. Yavor, Hyper-emg:                    burt, A. Estradé, M. Famiano, A. Gade, C. Langer,
+     A new probability distribution function composed                    M. Matoš, W. Mittig, F. Montes, D. J. Morrissey,
+     of exponentially modified gaussian distributions to                 J. Pereira, H. Schatz, J. Schatz, M. Scott, D. Shapira,
+     analyze asymmetric peak shapes in high-resolution                   K. Smith, J. Stevens, W. Tan, O. Tarasov, S. Tow-
+     time-of-flight mass spectrometry, International                     ers, K. Wimmer, J. R. Winkelbauer, J. Yurkon,
+     Journal of Mass Spectrometry 421 (2017) 245–254.                    R. G. T. Zegers, Nuclear mass measurements map
+     doi:10.1016/j.ijms.2017.07.014.                                     the structure of atomic nuclei and accreting neu-
+[41] S. F. Paul, https://pypi.org/project/emgfit/. doi:                  tron stars, Phys. Rev. C 101 (2020) 052801. doi:
+     https://pypi.org/project/emgfit/.                                   10.1103/PhysRevC.101.052801.
+[42] S. Ayet San Andrés, C. Hornung, J. Ebert, W. R.               [47] W. Huang, M. Wang, F. G. Kondev, G. Audi,
+     Plaß, T. Dickel, H. Geissel, C. Scheidenberger,                     S. Naimi, The ame 2020 atomic mass evaluation
+     J. Bergmann, F. Greiner, E. Haettner, C. Jesch,                     (i). evaluation of input data, and adjustment pro-
+     W. Lippert, I. Mardor, I. Miskun, Z. Patyk, S. Pietri,              cedures, Chinese Physics C 45 (3) (2021) 030002.
+     A. Pihktelev, S. Purushothaman, M. P. Reiter, A.-K.                 doi:10.1088/1674-1137/45/3/030002.
+     Rink, H. Weick, M. I. Yavor, S. Bagchi, V. Charvi-             [48] A. T. Gallant, M. P. Reiter, C. Babcock, T. Dickel,
+     akova, P. Constantin, M. Diwisch, A. Finlay, S. Kaur,               E. Dunling, Z. Hockenbery, J. D. Holt, B. Kootte,
+     R. Knöbel, J. Lang, B. Mei, I. D. Moore, J.-H.                     R. Klawitter, Y. Lan, J. Lassen, E. Leistenschneider,
+     Otto, I. Pohjalainen, A. Prochazka, C. Rappold,                     J. Menéndez, M. Vansteenkiste, M. Yavor, C. An-
+     M. Takechi, Y. K. Tanaka, J. S. Winfield, X. Xu,                    dreoiu, I. Dillmann, G. Gwinner, R. Thompson, M. E.
+     High-resolution, accurate multiple-reflection time-of-              Wieser, A. A. Kwiatkowski, J. Dilling, Probing the n
+     flight mass spectrometry for short-lived, exotic nu-                = 40 island of inversion through manganese masses,
+     clei of a few events in their ground and low-lying iso-             submitted to American Physical Society (2021).
+     meric states, Phys. Rev. C 99 (2019) 064313. doi:              [49] S. Naimi, G. Audi, D. Beck, K. Blaum, C. Böhm,
+     10.1103/PhysRevC.99.064313.                                         C. Borgmann, M. Breitenfeldt, S. George, F. Her-
+[43] A. Jacobs, Collision induced dissociation and                       furth, A. Herlert, A. Kellerbauer, M. Kowalska,
+     mass spectrometry with the titan multiple-                          D. Lunney, E. Minaya Ramirez, D. Neidherr,
+     reflection      time-of-flight     mass-spectrometer,               M. Rosenbusch, L. Schweikhard, R. N. Wolf, K. Zu-
+     M.Sc. thesis, University of British Columbia                        ber, Surveying the n = 40 island of inversion with new
+     (2019).         doi:https://open.library.ubc.ca/                    manganese masses, Phys. Rev. C 86 (2012) 014325.
+     collections/ubctheses/24/items/1.0380561.                           doi:10.1103/PhysRevC.86.014325.
+[44] S. F. Paul, J. Bergmann, J. D. Cardona, K. A.                  [50] C. Babcock, H. Heylen, M. Bissell, K. Blaum,
+     Dietrich, E. Dunling, Z. Hockenbery, C. Hornung,                    P. Campbell, B. Cheal, D. Fedorov, R. Garcia Ruiz,
+     C. Izzo, A. Jacobs, A. Javaji, B. Kootte, Y. Lan,                   W. Geithner, W. Gins, T. Day Goodacre, L. Grob,
+     E. Leistenschneider, E. M. Lykiardopoulou, I. Mukul,                M. Kowalska, S. Lenzi, B. Maass, S. Malbrunot-
+     T. Murbock, W. S. Porter, R. Silwal, M. B.                          Ettenauer, B. Marsh, R. Neugart, G. Neyens,
+     Smith, J. Ringuette, T. Brunner, T. Dickel, I. Dill-                W. Nörtershäuser, T. Otsuka, R. Rossel, S. Rothe,
+     mann, G. Gwinner, M. MacCormick, M. P. Re-                          R. S ’anchez, Y. Tsunoda, C. Wraith, L. Xie, X. Yang,
+     iter, H. Schatz, N. A. Smirnova, J. Dilling, A. A.                  Quadrupole moments of odd-a 5363mn: Onset of col-
+     Kwiatkowski, Mass measurements of 63ga reduce x-                    lectivity towards n=40, Physics Letters B 760 (2016)
+     ray burst model uncertainties and extend the evalu-                 387–392. doi:10.1016/j.physletb.2016.07.016.
+     ated t = 1 isobaric multiplet mass equation, Phys.             [51] S. M. Lenzi, F. Nowacki, A. Poves, K. Sieja, Island
+     Rev. C (in print) (2021).                                           of inversion around 64 cr, Phys. Rev. C 82 (5) (2010)
+[45] Z. Meisel, S. George, S. Ahn, D. Bazin, B. A. Brown,                054301. doi:10.1103/PhysRevC.82.054301.
+     J. Browne, J. F. Carpino, H. Chung, R. H. Cy-                  [52] H. Hergert, S. K. Bogner, T. D. Morris, A. Schwenk,
+     burt, A. Estradé, M. Famiano, A. Gade, C. Langer,                  K. Tsukiyama, The In-Medium Similarity Renormal-
+     M. Matoš, W. Mittig, F. Montes, D. J. Morrissey,                   ization Group: A Novel Ab Initio Method for Nu-
+     J. Pereira, H. Schatz, J. Schatz, M. Scott, D. Shapira,             clei, Phys. Rept. 621 (2016) 165. doi:10.1016/j.
+
+                                                               11
+     physrep.2015.12.007.                                              103 (4) (2021) 044318. doi:10.1103/PhysRevC.103.
+[53] T. D. Morris, N. M. Parzuchowski, S. K. Bogner,                   044318.
+     Magnus expansion and in-medium similarity renor-             [65] S. R. Stroberg, https://github.com/ragnarstroberg/imsrg.
+     malization group, Phys. Rev. C 92 (2015) 034331.                  URL https://github.com/ragnarstroberg/imsrg
+     doi:10.1103/PhysRevC.92.034331.                              [66] N. Shimizu, T. Mizusaki, Y. Utsuno, Y. Tsun-
+[54] S. K. Bogner, H. Hergert, J. D. Holt, A. Schwenk,                 oda,     Thick-restart    block   Lanczos    method
+     S. Binder, A. Calci, J. Langhammer, R. Roth, Non-                 for large-scale shell-model calculations, Com-
+     perturbative shell-model interactions from the in-                put. Phys. Commun. 244 (2019) 372–384.
+     medium similarity renormalization group, Phys. Rev.               doi:10.1016/j.cpc.2019.06.011.
+     Lett. 113 (14) (2014) 142501. arXiv:1402.1407,                    URL        https://doi.org/10.1016/j.cpc.2019.
+     doi:10.1103/PhysRevLett.113.142501.                               06.011https://linkinghub.elsevier.com/
+[55] S. R. Stroberg, H. Hergert, S. K. Bogner, J. D.                   retrieve/pii/S0010465519301985
+     Holt, Nonempirical Interactions for the Nuclear Shell
+     Model: An Update, Annu. Rev. Nucl. Part. Sci.
+     69 (1) (2019) 307–362. arXiv:1902.06154, doi:
+     10.1146/annurev-nucl-101917-021120.
+[56] S. R. Stroberg, A. Calci, H. Hergert, J. D. Holt,
+     S. K. Bogner, R. Roth, A. Schwenk, Nucleus-
+     dependent valence-space approach to nuclear struc-
+     ture, Phys. Rev. Lett. 118 (2017) 032502. doi:
+     10.1103/PhysRevLett.118.032502.
+[57] K. Hebeler, S. K. Bogner, R. J. Furnstahl, A. Nogga,
+     A. Schwenk, Improved nuclear matter calculations
+     from chiral low-momentum interactions, Phys. Rev.
+     C 83 (3) (2011) 031301. arXiv:1012.3381, doi:
+     10.1103/PhysRevC.83.031301.
+[58] S. R. Stroberg, J. D. Holt, A. Schwenk, J. Simonis,
+     Ab Initio Limits of Atomic Nuclei, Phys. Rev. Lett.
+     126 (2) (2021) 022501. arXiv:1905.10475, doi:10.
+     1103/PhysRevLett.126.022501.
+[59] T. Miyagi, S. R. Stroberg, P. Navrátil, K. Hebeler,
+     J. D. Holt, Converged ab initio calculations of heavy
+     nuclei, Phys. Rev. C 105 (1) (2022) 014302. doi:
+     10.1103/PhysRevC.105.014302.
+[60] E. Leistenschneider, et al., Dawning of the N =
+     32 Shell Closure Seen through Precision Mass Mea-
+     surements of Neutron-Rich Titanium Isotopes, Phys.
+     Rev. Lett. 120 (6) (2018) 062503. doi:10.1103/
+     PhysRevLett.120.062503.
+[61] X. Xu, et al., Masses of neutron-rich 52-54 Sc and
+     54,56
+           Ti nuclides: The N = 32 subshell closure in
+     scandium, Phys. Rev. C 99 (6) (2019) 064303. doi:
+     10.1103/PhysRevC.99.064303.
+[62] E. Leistenschneider, et al., Precision mass measure-
+     ments of neutron-rich scandium isotopes refine the
+     evolution of N = 32 and N = 34 shell closures,
+     Phys. Rev. Lett. 126 (4) (2021) 042501. doi:10.
+     1103/PhysRevLett.126.042501.
+[63] J. Simonis, S. R. Stroberg, K. Hebeler, J. D. Holt,
+     A. Schwenk, Saturation with chiral interactions and
+     consequences for finite nuclei, Phys. Rev. C 96 (1)
+     (2017) 014303. arXiv:1704.02915, doi:10.1103/
+     PhysRevC.96.014303.
+[64] M. Heinz, A. Tichai, J. Hoppe, K. Hebeler,
+     A. Schwenk, In-medium similarity renormalization
+     group with three-body operators, Phys. Rev. C
+
+                                                             12
+

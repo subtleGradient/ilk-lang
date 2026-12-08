@@ -1,0 +1,761 @@
+                                            Charge radii of 55,56 Ni reveal a surprisingly similar behavior at N = 28 in Ca and Ni
+                                                                                     isotopes
+
+                                                    Felix Sommer ,1, ∗ Kristian König ,2 Dominic M. Rossi ,1, 3 Nathan Everett,2, 4 David Garand,2
+                                                   Ruben P. de Groote,5 Jason D. Holt ,6, 7 Phillip Imgram,1 Anthony Incorvati,2, 4 Colton Kalman,2, 8
+                                                      Andrew Klose,9 Jeremy Lantis ,2, 8 Yuan Liu,10 Andrew J. Miller,2, 4 Kei Minamisono ,2, 4, †
+                                                        Takayuki Miyagi ,1, 11, 6 Witold Nazarewicz ,12, 4 Wilfried Nörtershäuser ,1, 13, ‡ Skyy V.
+                                                    Pineda ,2, 8 Robert Powel,2, 4 Paul-Gerhard Reinhard,14 Laura Renth,1 Elisa Romero-Romero,10, 15
+                                                     Robert Roth,1, 13 Achim Schwenk ,1, 11, 16 Chandana Sumithrarachchi,2 and Andrea Teigelhöfer6
+                                                            1
+                                                                  Institut für Kernphysik, Technische Universität Darmstadt, 64289 Darmstadt, Germany
+                                               2
+                                                 National Superconducting Cyclotron Laboratory, Michigan State University, East Lansing, Michigan 48824, USA
+                                                        3
+                                                          GSI Helmholtzzentrum für Schwerionenforschung GmbH, Planckstr. 1, 64291 Darmstadt, Germany
+                                                     4
+                                                       Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan 48824, USA
+                                                              5
+                                                                Department of Physics, University of Jyväskylä, Survontie 9, Jyväskylä, FI-40014, Finland
+
+
+
+
+arXiv:2210.01924v1 [nucl-ex] 4 Oct 2022
+                                                                             6
+                                                                               TRIUMF 4004 Wesbrook Mall, Vancouver BC V6T 2A3, Canada
+                                                                       7
+                                                                         Department of Physics, McGill University, Montréal, QC H3A 2T8, Canada
+                                                              8
+                                                                Department of Chemistry, Michigan State University, East Lansing, Michigan 48824, USA
+                                                                9
+                                                                  Department of Chemistry, Augustana University, Sioux Falls, South Dakota 57197, USA
+                                                                  10
+                                                                     Physics Division, Oak Ridge National Laboratory, Oak Ridge, Tennessee 37831, USA
+                                          11
+                                             ExtreMe Matter Institute EMMI, GSI Helmholtzzentrum für Schwerionenforschung GmbH, D-64291 Darmstadt, Germany
+                                                         12
+                                                            Facility for Rare Isotope Beams, Michigan State University, East Lansing, Michigan 48824, USA
+                                                          13
+                                                             Helmholtz Research Academy Hesse for FAIR, Campus Darmstadt, 64289 Darmstadt, Germany
+                                                           14
+                                                              Institut für Theoretische Physik II, Universität Erlangen-Nürnberg, 91058 Erlangen, Germany
+                                                 15
+                                                    Department of Physics and Astronomy, University of Tennessee, Knoxville, Knoxville, Tennessee 37996, USA
+                                                                            16
+                                                                               Max-Planck-Institut für Kernphysik, D-69117 Heidelberg, Germany
+                                                                                                   (Dated: October 6, 2022)
+                                                           Nuclear charge radii of 55,56 Ni were measured by collinear laser spectroscopy. The obtained
+                                                        information completes the behavior of the charge radii at the shell closure of the doubly magic
+                                                        nucleus 56 Ni. The trend of charge radii across the shell closures in calcium and nickel is surprisingly
+                                                        similar despite the fact that the 56 Ni core is supposed to be much softer than the 48 Ca core. The
+                                                        very low magnetic moment µ(55 Ni) = −1.108(20) µN indicates the impact of M1 excitations between
+                                                        spin-orbit partners across the N, Z = 28 shell gaps. Our charge-radii results are compared to ab
+                                                        initio and nuclear density functional theory calculations, showing good agreement within theoretical
+                                                        uncertainties.
+
+
+                                             Introduction. — After seventy years, the concept of              it has been studied so far only for Ar, K and Ca [9–11].
+                                          closed nuclear shells of protons and neutrons at so-called          While N = 32 in the Ca region has been proposed to
+                                          magic numbers is still a backbone of nuclear structure              become a magic number based on the observations of a
+                                          theory. The traditional magic numbers are based on                  sudden decrease in their binding energy beyond N = 32
+                                          properties of nuclei at or close to the valley of β-stability.      [12, 13] and the high excitation energy of the first excited
+                                          With excursions into the exotic regions of the nuclear              state in 52 Ca [14], this is not supported by the behavior
+                                          landscape, a modern understanding of magic numbers                  of the charge radii in K across N = 32 and binding ener-
+                                          has been established. The evolution of shell gap sizes              gies [15]. Indeed, N = 32 seems to be consistent with a
+                                          can lead to dramatic modifications of magic numbers in              local neutron sub-shell closure.
+                                          isotopes with extreme neutron-to-proton ratios [1–3].
+                                                                                                                 A comparison of the change in mean-square charge ra-
+                                             One of the fingerprints of a shell closure is a character-
+                                                                                                              dius, δ rc2 , across a neutron shell closure for several iso-
+                                          istic kink in the trend of charge radii along an isotopic
+                                                                                                              tones reveals a remarkable similarity for the neutron shell
+                                          chain. The origin of this kink and its relation to the
+                                                                                                              closures at N = 28, 50, 82, and 126. [8, 16]. The evolu-
+                                          strength of a shell closure is, however, still under debate
+                                                                                                              tion of δ rc2 above N = 28 is already established for
+                                          [4–8]. Kinks in charge radii have been observed at all
+                                                                                                              K, Ca, Mn and Fe isotopes [15, 17–19] and are indeed
+                                          neutron shell closures for which data are available with
+                                                                                                              very similar [20]. A measurement of the charge radius of
+                                          the exception of the N = 20 neutron shell closure, where            56
+                                                                                                                 Ni provides essential data to study trends in δ rc2 for
+                                                                                                              two doubly magic nuclei with the same neutron magic
+                                                                                                              gap, of which the neutron-rich 48 Ca is known to have
+                                          ∗ fsommer@ikp.tu-darmstadt.de                                       a fairly strong N = 28 shell closure [21]. In contrast,
+                                          † minamisono@nscl.msu.edu
+                                                                                                              the neutron-deficient 56 Ni is believed to be a rather soft
+                                          ‡ wnoertershaeuser@ikp.tu-darmstadt.de
+                                                                                                              core because of its high B(E2) value [21–23] and the nu-
+                                                                                                                         2
+
+clear magnetic moments of neighboring isotopes [24–30]         the central acceleration voltage almost identical. Fluo-
+which are inconsistent with single-particle estimates. In      rescence photons were detected with three consecutive
+fact, the measured B(E2; 2+          +
+                              1 → 01 ) value in
+                                                  48
+                                                     Ca (1.7   photo-multiplier tubes mounted on chambers with differ-
+                                      56
+W.u.) is significantly below that in Ni (7.1 W.u.) [31].       ent mirror geometries [48, 49]. The laser light of 352 nm
+The different nature of the proton shell-closure in Ca (the    was generated in a frequency-doubling cavity (Wave-
+lower πf spin-orbit partner is occupied; spin-unsaturated      train, Spectra Physics) from the output of a continuous-
+regime) and Ni (both πf spin-orbit partners are occupied;      wave titanium-sapphire (Ti:Sa) laser (Matisse TS, Sirah
+spin-saturated regime), as well as different dynamics of       Lasertechnik) operated at 704 nm. The Ti:Sa output was
+the neutron single-particle energies caused by the tensor      measured and stabilized by a wavemeter (WSU30, High-
+interaction [32] when filling the πf7/2 orbits between Ca      Finesse), which in turn was calibrated to a frequency
+and Ni [3] make the comparison between the charge radii        stabilized helium-neon laser (SL 03, SIOS Messtechnik)
+and magnetic moments in these isotopic chains particu-         once every minute.
+larly interesting.                                                A pair of reference measurements of 58,60 Ni isotopes
+   Here, we report the determination of the nuclear charge     from the off-line PIG source was conducted typically once
+radii of 54,55,56 Ni and the magnetic moment of 55 Ni. In      every 6–12 hours. These reference measurements were
+combination with previously published data [33–35], this       used to determine the isotope shifts of the short-lived
+                                                               54−56
+establishes the behavior of δ rc2 at and across the N =               Ni isotopes with respect to 60 Ni and also allowed to
+28 shell closure. The measured magnetic moment of 55 Ni        calibrate the ion energy to the known absolute transition
+corrects the previous β-NMR measurement [24].                  frequency of 60 Ni [50].
+   Similar to the doubly magic 40,48 Ca (see, e.g., Ref.          Results. — The resonance spectra of the measured
+[36]), the nuclear charge radius of 56 Ni is also an ex-       nickel isotopes are shown in Fig. 1, together with a Voigt
+cellent benchmark for ab initio nuclear structure theory.      lineshape fitted to each dataset. Energy losses from in-
+Different approaches have predicted the size of this nu-       elastic collisions in the charge-exchange cell lead to an
+cleus [37–39] and this Letter contributes new results for      asymmetric lineshape that was modelled by including one
+this important observable.                                     additional, smaller Voigt profile into the fit function at
+   Experiment. — Ions of 54,55,56 Ni were produced at the      a phenomenologically determined lower ion energy [46].
+National Superconducting Cyclotron Laboratory (NSCL)           The spectra of stable 56,58,60 Ni isotopes were fitted sep-
+at Michigan State University (MSU) and collinear laser         arately for each measurement, whereas the events of all
+                                                               54,55
+spectroscopy (CLS) was performed at the BECOLA fa-                   Ni data sets were summed up before the fitting pro-
+cility [40]. The radioactive nickel isotopes were pro-         cedure due to lower production yields. Details regarding
+duced through fragmentation of a 160 MeV/u primary             the fitting of the 55 Ni spectrum are given in the Supple-
+58
+   Ni beam impinging on a Be target and separated              mental Material (Suppl. Mat.) [43].
+from other reaction products in the A1900 fragment                The isotope shift δν A,60 = ν A − ν 60 for each isotope
+                                                               A
+separator [41]. The particles were stopped and ther-             Ni relative to 60 Ni was calculated from the extracted
+malized in a gas-stopper cell [42]. The extracted Ni+          centroid frequencies. For the low-production isotopes
+                                                               54
+ions were then accelerated to a kinetic beam energy of            Ni and 55 Ni, the uncertainties of the isotope shifts are
+30 keV and transported to the BECOLA facility with             dominated by the fit uncertainty of their centroid posi-
+rates of approximately 4.5 × 103 and 6 × 103 ions/s for        tions. For 56 Ni and the stable 58 Ni, uncertainties of the
+56
+   Ni and 55 Ni, respectively [43]. Here, a radio-frequency    frequency measurements [50] and an observed deviation
+quadrupole cooler and buncher (RFQ) [44] was used to           between bunched-beam and continuous-beam measure-
+trap and cool either the radioactive beam or, for ref-         ments [51] are the prevailing contributions to the isotope-
+erence measurements, the stable nickel isotopes from a         shift uncertainties.
+local penning ionization gauge (PIG) ion source [45].             The differential mean-square (ms) charge radii δ rc2
+Bunches of ions were released from the RFQ into the            were determined as
+CLS beamline with an efficiency of 70% at ion ener-                                        0            0
+                                                                           A,A0       δν A,A − Kα · µA,A           0
+gies of Eion ≈ 29 850 eV and were collinearly superim-             δ rc2          =                      + α · µA,A ,   (1)
+posed with the spectroscopy laser light and guided into                                       F
+the charge-exchange cell [46, 47] loaded with sodium and       where Kα and F are the so called mass- and field-shift
+                                                                                              0
+heated to 420 °C. Under these conditions, a neutraliza-        factors, respectively, and µA,A = (mA − mA0 )/(mA +
+tion efficiency of typically 50 % was achieved of which        me )(mA0 + me ) is the mass-scaling factor. A constant
+an estimated fraction of 15% populates the lower level of      factor α = 388 GHz u shifts the abscissa to remove the
+the atomic 3d9 4s 3D3 → 3d9 4p 3P2 transition at 352 nm.       correlation between K and F [52]. The factors Kα =
+Resonance spectra were recorded by changing a small            954(4) GHz u and F = −805(66) MHz/fm2 were deter-
+voltage applied to the charge-exchange cell to Doppler-        mined in a King plot procedure by comparing the iso-
+tune the laser frequency in the rest-frame of the atoms.       tope shifts of stable nickel isotopes, measured off-line
+The laser frequency was adjusted for each isotope to keep      at BECOLA, with their known differential charge radii
+                                                                                                                                           3
+
+
+                                                                    TABLE I. Isotope shifts, differential ms charge radii, and ab-
+                                                                    solute rms charge radii for all nickel isotopes investigated at
+                                                                    BECOLA. Uncertainties in parentheses denote combined un-
+                                                                    correlated uncertainties of statistical and systematic nature,
+                                                                    whereas those in square brackets are correlated through the
+                                                                    uncertainty of the King-plot parameters, which are taken from
+                                                                    [51] and given in the text.
+                                                                                                         A,60
+                                                                              δν A,60 /MHz       δ rc2          /fm2     Rc (A Ni)/fm
+                                                                    54
+                                                                         Ni   −1919.7(7.9)       −0.522(9)[19]           3.7366(13)[31]
+                                                                    55
+                                                                         Ni   −1426.9(19.1)      −0.607(23)[09]          3.7252(32)[21]
+                                                                    56
+                                                                         Ni   −1002.7(3.8)       −0.626(02)[16]          3.7226(03)[27]
+                                                                    58
+                                                                         Ni    −506.3(2.5)       −0.276(01)[06]          3.7695(02)[19]
+                                                                    60
+                                                                         Ni         0                     0                  3.8059[17]
+
+
+
+                                                                    tion of the fitting procedure for 55 Ni and a discussion of
+                                                                    the magnetic moment, which includes Refs. [24, 28, 56–
+                                                                    59]. Our magnetic moment deviates significantly from
+                                                                    the previously reported β-NMR value [24], which has
+                                                                    been based on a single resonance point deviating 3σ from
+                                                                    the baseline. The very low magnetic moment being only
+                                                                    55% of the single-particle νf7/2 value indicates the im-
+                                                                    pact of M1 excitations between the νf spin-orbit part-
+                                                                    ners across the N, Z = 28 shell gap. Our value is in good
+                                                                    agreement with shell-model calculations with the GXPF1
+FIG. 1. Sum spectra of proton-rich, radioactive nickel iso-
+                                                                    interaction [24], which suggest a soft 56 Ni core. This is in
+topes 54,55,56 Ni and of the reference isotopes 58,60 Ni measured
+at BECOLA. The solid red lines show the fits to the data            contrast with 47 Ca, which has a magnetic moment very
+and the centers of gravity (c.o.g.) for each spectrum are de-       close to the effective g-value established in this region
+picted as dashed blue lines. While the displayed counts are         [60].
+close to the actually observed numbers, deviations occur due           Theory. — The Ni chain and all medium-mass nuclei
+to the normalization procedure used to combine all data of          can be accessed by the ab initio valence-space in-medium
+the beamtime in these spectra. Only the measured part of
+                                                                    similarity renormalization group (VS-IMSRG) [62–64],
+the 55 Ni hyperfine spectrum is shown. For more details, see
+Suppl. Mat. [43].                                                   which generates an approximate unitary transformation
+                                                                    to decouple both a valence space and associated core
+                                                                    from particle or hole excitations to outside configura-
+                                                                    tions. The VS-IMSRG many-body calculations use the
+from literature [53]. This King fit analysis is detailed in         IMSRG code from [65] and follow those of Ref. [35], ex-
+[51]. The total root-mean-square (rms) charge radii Rc              cept that for three-nucleon (3N) matrix elements we use
+were then determined with respect to the reference value            a sufficiently large truncation [66], so that energies and
+Rc (60 Ni) [53]. The isotope shifts, differential ms charge         radii are converged with respect to the 3N basis size.
+radii, and rms charge radii are summarized in Tab. I.               Our calculations are based on two-nucleon (NN) and
+   The values of charge radii along the 54 Ni – 58 Ni iso-          3N interactions from chiral effective field theory (EFT).
+topes establish the behavior of nickel charge radii across
+the N = Z = 28 doubly-magic shell closure, and the
+value of 55 Ni provides information on odd-even stagger-
+                                                                    TABLE II. A-parameters of the hyperfine structure that was
+ing in the neutron f7/2 shell. The charge radius of 57 Ni,          fitted to the 55 Ni spectrum. The nuclear magnetic dipole
+which could yield further insight to the odd-even stagger-          moment µ is the weighted average of the extraction using the
+ing, has so far neither been obtained in literature nor has         upper and the lower A-factor based on the nuclear magnetic
+it been measured at BECOLA. Our result for 58 Ni agrees             moment of µ(61 Ni) = −0.749 65(5) µN [61].
+well with the previous measurements from Refs. [33] and
+[54]. Furthermore, the nuclear magnetic dipole moment                                   This work                              Lit. [24]
+of the I = 27 [55] isotope 55 Ni was determined from the             Alo /MHz     Aup /MHz      A-Ratio           µ/µN           µ/µN
+upper and lower hyperfine A-factors as listed in Tab. II.           -288.4(5.6)   -112.1(4.9)   0.389(19)       -1.108(20)    -0.976(26)
+The Suppl. Mat. [43] contains a more detailed descrip-
+                                                                                                                            4
+
+To assess the Hamiltonian dependence, the newly devel-
+oped ∆N2LOGO (394) [67] interaction from delta-full chi-
+ral EFT is employed, in addition to the N2LOsat interac-
+tion that reproduces well the charge radii of neutron-rich
+Ni and Cu isotopes [35, 68]. In this work, we decouple
+the pf -shell valence space which enables full diagonaliza-
+tions of the nuclei in consideration. The assessment of
+statistical and systematic uncertainties (along the lines
+of, e.g., [69, 70]) as well as the inclusion of three-body
+contributions in the VS-IMSRG [71] are ongoing areas
+of theoretical development, not included in the results.
+Therefore, the VS-IMSRG uncertainties reported in the
+following stem from the model-space truncation and are
+extracted from the basis frequency dependence (as in [35],
+but in a converged E3max space).
+   In addition, we employ a variant of the in-medium
+no-core shell model [72] with a recent family of chiral
+NN+3N interactions up to N4LO in the NN interaction           FIG. 2. Charge radii of nickel isotopes across the N = 28
+and N3LO in the 3N force [39]. For the description of         shell closure. Left panel: measured δ rc2 from BECOLA
+                                                              (this work) and COLLAPS [35] compared to representative
+nickel isotopes, the conventional Nmax -truncation, which
+                                                              DFT, IM-CI, and VS-IMSRG results. The dashed line be-
+derives from the harmonic oscillator basis, is not ade-       tween 56,58 Ni indicates that the charge radius of 57 Ni has not
+quate anymore. Therefore, we employ a configuration-          been measured. Right panel: summary of all theoretical re-
+interaction-type (CI) active space with a particle-hole-      sults for the nuclear charge radius of the doubly magic nucleus
+                                                              56
+type Tmax truncation [73]. The underlying single-particle        Ni.
+basis is constructed from perturbative natural orbitals
+[74] and we consider the pf -shell valence space. The ref-
+erence space for the multi-reference IMSRG decoupling is      data which introduces statistical uncertainties, see [78]
+defined with a Tmax = 4 truncation and the final CI calcu-    for details. In addition, we consider a systematic er-
+lation is performed for Tmax = 6 (4 for 58 Ni), lower Tmax    ror from collective quadrupole correlations which extends
+are used to assess convergence and many-body uncertain-       asymmetrically toward enhanced radii. In contrast to
+ties. We also quantify the uncertainties resulting from       DFT, VS-IMSRG and IM-CI do not include these statis-
+the truncation of the chiral expansion of the interaction     tical uncertainties, but assess the systematic theoretical
+using a sequence of calculation from LO to N3LO and           uncertainties from the truncation of the many-body ex-
+N4LO0 using a pointwise Bayesian model [69]. The error        pansion and, in the case of IM-CI, also the expansion
+bars reported in the following are the sum of many-body       of the interactions. Moreover, the proton-rich Ni iso-
+and interaction uncertainties. All interactions use a cut-    topes have considerable zero-point quadrupole fluctua-
+off Λ = 500 MeV and free-space SRG-evolution with flow-       tions which have been estimated as in [20, 79]; they pro-
+parameter α = 0.04 fm4 . For the calculation of radii, the    vide an estimate of the systematic error for DFT.
+translationally invariant radius operator is transformed         Discussion. — The spread of predictions for the abso-
+consistently in the free-space and in-medium SRG. In the      lute charge radius of 56 Ni for all models explored in this
+following, these calculations are referred to as in-medium    Letter is shown in the right panel of Fig. 2 and compared
+configuration interaction (IM-CI).                            to the experimental value (gray line). In DFT, the Fayans
+   Our nuclear density functional theory (DFT) calcula-       functional provides a better description than SV-min,
+tions follow the methodology of Refs. [20, 35]. We use        similar to the quite accurate description of charge radii at
+two non-relativistic energy density functionals (EDF),        this shell closure in K [15], Ca [17], and Fe [19]. Charge
+namely a Skyrme functional SV-min(HFB), a variant of          radii from IM-CI with N2LO, N3LO, and N4LO0 interac-
+SV-min [75], and a Fayans functional Fy(∆r, HFB) [76].        tions scatter slightly but are compatible with the experi-
+Both have the same basic structure and both are cali-         ment within the error bars. For VS-IMSRG, the N2LOsat
+brated to the same large body of nuclear ground-state         interaction provides the best description and is in very
+data as described in Ref. [75]. In addition, for Fy(∆r,       good agreement with the experimental radius, while re-
+HFB) differential charge radii in the calcium chain were      sults using the ∆N2LOGO interaction are somewhat too
+added to the optimization dataset. We emphasize that in       small. The left panel of Fig. 2 shows δ rc2 determined for
+                                                              54-60
+both EDF pairing correlations are treated within the full           Ni compared to DFT and VS-IMSRG results using
+Hartree-Fock-Bogoliubov (HFB) framework to properly           the best-performing interaction or functional and to IM-
+handle proton continuum in the proton-rich Ni isotopes        CI for the highest-order chiral interaction. The charge
+[76, 77]. Both parametrizations are fitted to empirical       radii obtained with Fy(∆r, HFB) describe the general
+                                                                                                                                 5
+
+trend quite well but are getting systematically too small
+particularly above 56 Ni, which is in accordance with [35],
+where it was found that SV-min outperforms the Fayans
+functional along the chain of neutron-rich Ni isotopes.
+This is most likely caused by isovector components that
+are not yet included in the current Fayans functional but
+might become important with additional neutrons. The
+δ rc2 results magnify the local trend and exhibit that
+the slope of the charge radii from IM-CI is overestimated
+below and underestimated above 56 Ni. For VS-IMSRG,
+the differential ms radii are reasonably reproduced in the
+complete range 54−58 Ni, consistent with [35]. To facili-
+tate further discussion of the kink in Rc seen in Fig. 2,
+we introduce the two-neutron three-point indicator for a
+kink in the charge radius along an isotopic chain:
+
+                                                                 FIG. 3. The three-point-indicator quantifies the strength the
+   (3)         1                                                 ’kink’ at the N = 28 shell closure. Experimental values are
+  ∆2n Rc (N ) ≡ [Rc (N + 2) − 2Rc (N ) + Rc (N − 2)] .
+                 2                                               shown in the left part of the figure and their differential charge
+                                                          (2)    radii relative to the neutron-magic nucleus are detailed in
+                (3)
+Figure 3 shows ∆2n Rc along the N = 28 isotonic chain            the insert. Representative theory calculations for Ni (black)
+for all elements for which the charge radii have been mea-       and Ca (green) are shown in the right part using DFT, VS-
+                                                                 IMSRG, and IM-CI (only for Ni). Since the charge radii cal-
+sured for N = 26, 28, 30, together with the theoretical
+                                                                 culated for different isotopes are strongly correlated, the esti-
+predictions for Ni and Ca. The uncertainty of the DFT                                                (3)
+                                                                 mated theoretical error bars of ∆2n Rc are smaller than those
+calculation, both statistical and systematic, have been          of Rc in Fig. 2.
+evaluated directly for the kink thus eliminating a com-
+mon background error of the three involved nuclei. The
+                  (3)
+experimental ∆2n Rc (28) are almost identical for K, Ca,
+and Ni and slightly larger for Mn and Fe. This is also
+                                                                   Acknowledgement — This work was supported in part
+clearly visible in the inset of Fig. 3 that shows δ rc2 with
+                                                                 by the Deutsche Forschungsgemeinschaft (DFG, German
+respect to the neutron-magic nucleus in the chain. The
+                                                                 Research Foundation) – Project-ID 279384907 – SFB
+larger values for Mn and Fe below N = 28 can be ex-
+                                                                 1245, by the U.S. Department of Energy, Office of Sci-
+plained by contributions of ground-state quadrupole cor-
+                                                                 ence, Office of Nuclear Physics under award numbers
+relations in these open-proton-shell nuclei [19]. With the
+                                                                 DE-SC0013365 and DE-SC0018083 (NUCLEI SciDAC-4
+determination of the charge radius of 56 Ni, we established
+                                                                 collaboration), by the National Science Foundation un-
+the kink at N = 28 in the nickel chain and can compare
+                                                                 der grants PHY 19-13509, PHY-15-65546, and PHY-21-
+for the first time the 3-point charge radii differences for
+                                                                 11185, and by NSERC under grants SAPIN-2018-00027
+two doubly magic isotones, 48 Ca and 56 Ni. The equal size
+      (3)                                                        and RGPAS-2018-522453. TRIUMF receives funding via
+of ∆2n Rc (28) at Z = 20 and Z = 28, despite the quite
+                                                                 a contribution through the National Research Council of
+different size of the neutron shell gap, different charges,
+                                                                 Canada. Computations of VS-IMSRG were performed
+and different types of shell closures, i.e., different proton-
+                                                                 with an allocation of computing resources on Cedar at
+spin saturation in 48 Ca and 56 Ni, has been unanticipated.
+                                                                 WestGrid and Compute Canada. We also thank the
+Still, the kink is reasonably reproduced by our DFT and
+                                                                 RRZE computing center of the Friedrich-Alexander Uni-
+VS-IMSRG calculations.
+                                                                 versity Erlangen/Nürnberg for supplying resources for
+   Summary. — We have determined the nuclear charge              this work.
+radii of 54,55,56 Ni and find the δ rc2 from 54 Ni to 58 Ni
+to be within uncertainties identical to those of their Ca
+isotones. This is the first case where nuclear charge radii
+are available across two doubly-magic nuclei at the same
+neutron shell closure. The observed behavior is well              [1] J. Dobaczewski,      N. Michel,        W. Nazarewicz,
+reproduced by ab initio and DFT calculations based                    M. Ploszajczak, and J. Rotureau, Shell structure of
+on realistic input. Interestingly, the striking similarity            exotic nuclei, Prog. Part. Nucl. Phys. 59, 432–445
+      (3)                                                             (2007).
+of ∆2n Rc (N =28) and fairly different B(E2; 2+             +
+                                                     1 → 01 )     [2] O. Sorlin and M.-G. Porquet, Nuclear magic numbers:
+values [31] for Ca and Ni, suggest that the kink in charge            New features far from stability, Prog. Part. Nucl. Phys.
+radii does not directly reflect the strength of a shell               61, 602–673 (2008).
+closure.                                                          [3] T. Otsuka, A. Gade, O. Sorlin, T. Suzuki, and Y. Utsuno,
+                                                                                                                               6
+
+     Evolution of shell structure in exotic nuclei, Rev. Mod.           W. Nazarewicz, W. Nörtershäuser, S. V. Pineda, P.-G.
+     Phys. 92, 015002 (2020).                                           Reinhard, D. M. Rossi, F. Sommer, C. Sumithrarachchi,
+ [4] C. Gorges, L. V. Rodrı́guez, D. L. Balabanski, M. L. Bis-          A. Teigelhöfer, and J. Watkins, Proton superfluidity and
+     sell, K. Blaum, B. Cheal, R. F. Garcia Ruiz, G. Georgiev,          charge radii in proton-rich calcium isotopes, Nat. Phys.
+     W. Gins, H. Heylen, A. Kanellakopoulos, S. Kauf-                   15, 432–436 (2019).
+     mann, M. Kowalska, V. Lagaki, S. Lechner, B. Maaß,            [12] F. Wienholtz, D. Beck, K. Blaum, C. Borgmann,
+     S. Malbrunot-Ettenauer, W. Nazarewicz, R. Neugart,                 M. Breitenfeldt, R. B. Cakirli, S. George, F. Her-
+     G. Neyens, W. Nörtershäuser, P.-G. Reinhard, S. Sailer,          furth, J. D. Holt, M. Kowalska, S. Kreim, D. Lunney,
+     R. Sánchez, S. Schmidt, L. Wehner, C. Wraith, L. Xie,             V. Manea, J. Menendez, D. Neidherr, M. Rosenbusch,
+     Z. Y. Xu, X. F. Yang, and D. T. Yordanov, Laser Spec-              L. Schweikhard, A. Schwenk, J. Simonis, J. Stanja, R. N.
+     troscopy of Neutron-Rich Tin Isotopes: A Discontinuity             Wolf, and K. Zuber, Masses of exotic calcium isotopes
+     in Charge Radii across the N =82 Shell Closure, Phys.              pin down nuclear forces, Nature 498, 346–349 (2013).
+     Rev. Lett. 122, 192502 (2019).                                [13] M. Rosenbusch, P. Ascher, D. Atanasov, C. Barbieri,
+ [5] T. Day Goodacre, A. V. Afanasjev, A. E. Barzakh, B. A.             D. Beck, K. Blaum, C. Borgmann, M. Breitenfeldt, R. B.
+     Marsh, S. Sels, P. Ring, H. Nakada, A. N. Andreyev,                Cakirli, A. Cipollone, S. George, F. Herfurth, M. Kowal-
+     P. van Duppen, N. A. Althubiti, B. Andel, D. Atanasov,             ska, S. Kreim, D. Lunney, V. Manea, P. Navrátil, D. Nei-
+     J. Billowes, K. Blaum, T. E. Cocolios, J. G. Cubiss, G. J.         dherr, L. Schweikhard, V. Somà, J. Stanja, F. Wienholtz,
+     Farooq-Smith, D. V. Fedorov, V. N. Fedosseev, K. T.                R. N. Wolf, and K. Zuber, Probing the N = 32 Shell
+     Flanagan, L. P. Gaffney, L. Ghys, M. Huyse, S. Kreim,              Closure below the Magic Proton Number Z = 20: Mass
+     D. Lunney, K. M. Lynch, V. Manea, Y. Martinez Palen-               Measurements of the Exotic Isotopes 52,53 K, Phys. Rev.
+     zuela, P. L. Molkanov, M. Rosenbusch, R. E. Rossel,                Lett. 114, 202501 (2015).
+     S. Rothe, L. Schweikhard, M. D. Seliverstov, P. Spag-         [14] A. Gade, R. V. F. Janssens, D. Bazin, R. Broda, B. A.
+     noletti, C. van Beveren, M. Veinhard, E. Verstraelen,              Brown, C. M. Campbell, M. P. Carpenter, J. M. Cook,
+     A. Welker, K. Wendt, F. Wienholtz, R. N. Wolf, A. Zad-             A. N. Deacon, D.-C. Dinca, B. Fornal, S. J. Freeman,
+     vornaya, and K. Zuber, Laser Spectroscopy of Neutron-              T. Glasmacher, P. G. Hansen, B. P. Kay, P. F. Mantica,
+     Rich 207,208 Hg Isotopes: Illuminating the Kink and Odd-           W. F. Mueller, J. R. Terry, J. A. Tostevin, and S. Zhu,
+     Even Staggering in Charge Radii across the N = 126                 Cross-shell excitation in two-proton knockout: Structure
+     Shell Closure, Phys. Rev. Lett. 126, 032502 (2021).                of 52 Ca, Phys. Rev. C 74, 021302 (2006).
+ [6] T. Day Goodacre, A. V. Afanasjev, A. E. Barzakh,              [15] Á. Koszorús, X. F. Yang, W. G. Jiang, S. J. Novario,
+     L. Nies, B. A. Marsh, S. Sels, U. C. Perera, P. Ring,              S. W. Bai, J. Billowes, C. L. Binnersley, M. L. Bis-
+     F. Wienholtz, A. N. Andreyev, P. Van Duppen, N. A.                 sell, T. E. Cocolios, B. S. Cooper, R. P. de Groote,
+     Althubiti, B. Andel, D. Atanasov, R. S. Augusto,                   A. Ekström, K. T. Flanagan, C. Forssén, S. Franchoo,
+     J. Billowes, K. Blaum, T. E. Cocolios, J. G. Cubiss,               R. F. G. Ruiz, F. P. Gustafsson, G. Hagen, G. R. Jansen,
+     G. J. Farooq-Smith, D. V. Fedorov, V. N. Fedosseev,                A. Kanellakopoulos, M. Kortelainen, W. Nazarewicz,
+     K. T. Flanagan, L. P. Gaffney, L. Ghys, A. Gottberg,               G. Neyens, T. Papenbrock, P.-G. Reinhard, C. M. Rick-
+     M. Huyse, S. Kreim, P. Kunz, D. Lunney, K. M. Lynch,               etts, B. K. Sahoo, A. R. Vernon, and S. G. Wilkins,
+     V. Manea, Y. M. Palenzuela, T. M. Medonca, P. L.                   Charge radii of exotic potassium isotopes challenge nu-
+     Molkanov, M. Mougeot, J. P. Ramos, M. Rosenbusch,                  clear theory and the magic character of N = 32, Nat.
+     R. E. Rossel, S. Rothe, L. Schweikhard, M. D. Seliv-               Phys. 17, 439–443 (2021).
+     erstov, P. Spagnoletti, C. Van Beveren, M. Veinhard,          [16] R. F. Garcia Ruiz and A. R. Vernon, Emergence of sim-
+     E. Verstraelen, A. Welker, K. Wendt, R. N. Wolf, A. Zad-           ple patterns in many-body systems: from macroscopic
+     vornaya, and K. Zuber, Charge radii, moments, and                  objects to the atomic nucleus, Eur. Phys. J. A 56, 136
+     masses of mercury isotopes across the N = 126 shell clo-           (2020).
+     sure, Phys. Rev. C 104, 054322 (2021).                        [17] R. F. Garcia Ruiz, M. L. Bissell, K. Blaum,
+ [7] P.-G. Reinhard and W. Nazarewicz, Nuclear charge den-              A. Ekström, N. Frömmgen, G. Hagen, M. Ham-
+     sities in spherical and deformed nuclei: Toward precise            men, K. Hebeler, J. D. Holt, G. R. Jansen,
+     calculations of charge radii, Phys. Rev. C 103, 054310             M. Kowalska, K. Kreim, W. Nazarewicz, R. Neugart,
+     (2021).                                                            G. Neyens, W. Nörtershäuser, T. Papenbrock, J. Papuga,
+ [8] U. C. Perera, A. V. Afanasjev, and P. Ring, Charge                 A. Schwenk, J. Simonis, K. A. Wendt, and D. T. Yor-
+     radii in covariant density functional theory:A global view,        danov, Unexpectedly large charge radii of neutron-rich
+     Phys. Rev. C 104, 064313 (2021).                                   calcium isotopes, Nat. Phys. 12, 594–598 (2016).
+ [9] A. Klein, B. A. Brown, U. Georg, M. Keim, P. Lievens,         [18] H. Heylen, C. Babcock, R. Beerwerth, J. Billowes, M. L.
+     R. Neugart, M. Neuroth, R. E. Silverans, L. Vermeeren,             Bissell, K. Blaum, J. Bonnard, P. Campbell, B. Cheal,
+     and I. Collaboration, Moments and mean square charge               T. Day Goodacre, D. Fedorov, S. Fritzsche, R. F. Gar-
+     radii of short-lived argon isotopes, Nucl. Phys. A 607,            cia Ruiz, W. Geithner, C. Geppert, W. Gins, L. K.
+     1–22 (1996).                                                       Grob, M. Kowalska, K. Kreim, S. M. Lenzi, I. D.
+[10] D. M. Rossi, K. Minamisono, H. B. Asberry, G. Bollen,              Moore, B. Maass, S. Malbrunot-Ettenauer, B. Marsh,
+     B. A. Brown, K. Cooper, B. Isherwood, P. F. Man-                   R. Neugart, G. Neyens, W. Nörtershäuser, T. Otsuka,
+     tica, A. Miller, D. J. Morrissey, R. Ringle, J. A. Ro-             J. Papuga, R. Rossel, S. Rothe, R. Sánchez, Y. Tsun-
+     driguez, C. A. Ryder, A. Smith, R. Strum, and C. Sum-              oda, C. Wraith, L. Xie, X. F. Yang, and D. T. Yordanov,
+     ithrarachchi, Charge radii of neutron-deficient 36 K and           Changes in nuclear structure along the Mn isotopic chain
+     37
+        K, Phys. Rev. C 92, 014305 (2015).                              studied via charge radii, Phys. Rev. C 94, 054321 (2016).
+[11] A. J. Miller, K. Minamisono, A. Klose, D. Garand,             [19] K. Minamisono, D. M. Rossi, R. Beerwerth, S. Fritzsche,
+     C. Kujawa, J. D. Lantis, Y. Liu, B. Maaß, P. F. Mantica,
+                                                                                                                                  7
+
+     D. Garand, A. Klose, Y. Liu, B. Maaß, P. F.                          H. H. Stroke, and D. T. Yordanov, Magnetic and
+     Mantica, A. J. Miller, P. Müller, W. Nazarewicz,                    quadrupole moments of neutron deficient 58−62 Cu iso-
+     W. Nörtershäuser, E. Olsen, M. R. Pearson, P.-G. Rein-             topes, Phys. Lett. B 703, 34 (2011).
+     hard, E. E. Saperstein, C. Sumithrarachchi, and S. V.           [31] B. Pritychenko, M. Birch, B. Singh, and M. Horoi, Tables
+     Tolokonnikov, Charge Radii of Neutron Deficient 52,53 Fe             of E2 transition probabilities from the first 2+ states in
+     Produced by Projectile Fragmentation, Phys. Rev. Lett.               even–even nuclei, At. Data Nucl. Data Tables 107, 1–139
+     117, 252501 (2016).                                                  (2016).
+[20] M. Kortelainen, Z. Sun, G. Hagen, W. Nazarewicz, T. Pa-         [32] T. Otsuka, T. Suzuki, R. Fujimoto, H. Grawe, and
+     penbrock, and P.-G. Reinhard, Universal trend of charge              Y. Akaishi, Evolution of nuclear shells due to the ten-
+     radii of even-even Ca–Zn nuclei, Phys. Rev. C 105,                   sor force, Phys. Rev. Lett. 95, 232502 (2005).
+     L021303 (2022).                                                 [33] S. Kaufmann, J. Simonis, S. Bacca, J. Billowes, M. L.
+[21] T. Otsuka, M. Honma, and T. Mizusaki, Structure of                   Bissell, K. Blaum, B. Cheal, R. F. G. Ruiz, W. Gins,
+     the N = Z = 28 Closed Shell Studied by Monte Carlo                   C. Gorges, G. Hagen, H. Heylen, A. Kanellakopou-
+     Shell Model Calculation, Phys. Rev. Lett. 81, 1588–1591              los, S. Malbrunot-Ettenauer, M. Miorelli, R. Neugart,
+     (1998).                                                              G. Neyens, W. Nörtershäuser, R. Sánchez, S. Sailer,
+[22] G. Kraus, P. Egelhof, C. Fischer, H. Geissel, A. Himm-               A. Schwenk, T. Ratajczyk, L. V. Rodrı́guez, L. Wehner,
+     ler, F. Nickel, G. Münzenberg, W. Schwab, A. Weiss,                 C. Wraith, L. Xie, Z. Y. Xu, X. F. Yang, and D. T. Yor-
+     J. Friese, A. Gillitzer, H. J. Körner, M. Peter, W. F. Hen-         danov, Charge Radius of the Short-Lived 68 Ni and Cor-
+     ning, J. P. Schiffer, J. V. Kratz, L. Chulkov, M. Golovkov,          relation with the Dipole Polarizability, Phys. Rev. Lett.
+     A. Ogloblin, and B. A. Brown, Proton Inelastic Scatter-              124, 132502 (2020).
+     ing on 56 Ni in Inverse Kinematics, Phys. Rev. Lett. 73,        [34] S. V. Pineda, K. König, D. M. Rossi, B. A. Brown, A. In-
+     1773 (1994).                                                         corvati, J. Lantis, K. Minamisono, W. Nörtershäuser,
+[23] K. Arnswald, A. Blazhev, F. Nowacki, P. Petkov, P. Re-               J. Piekarewicz, R. Powel, and F. Sommer, Charge Ra-
+     iter, T. Braunroth, A. Dewald, M. Droste, C. Fransen,                dius of Neutron-Deficient 54 Ni and Symmetry Energy
+     R. Hirsch, V. Karayonchev, L. Kaya, L. Lewandowski,                  Constraints Using the Difference in Mirror Pair Charge
+     C. Müller-Gatermann, M. Seidlitz, B. Siebeck, A. Vogt,              Radii, Phys. Rev. Lett. 127, 182503 (2021).
+     D. Werner, and K. Zell, Enhanced quadrupole collectiv-          [35] S. Malbrunot-Ettenauer, S. Kaufmann, S. Bacca, C. Bar-
+     ity in doubly-magic 56 Ni: Lifetime measurements of the              bieri, J. Billowes, M. L. Bissell, K. Blaum, B. Cheal,
+     4+        +
+       1 and 61 states, Phys. Lett. B 820, 136592 (2021).                 T. Duguet, R. F. G. Ruiz, W. Gins, C. Gorges, G. Hagen,
+[24] J. S. Berryman, K. Minamisono, W. F. Rogers, B. A.                   H. Heylen, J. D. Holt, G. R. Jansen, A. Kanellakopoulos,
+     Brown, H. L. Crawford, G. F. Grinyer, P. F. Mantica,                 M. Kortelainen, T. Miyagi, P. Navrátil, W. Nazarewicz,
+     J. B. Stoker, and I. S. Towner, Doubly-magic nature of               R. Neugart, G. Neyens, W. Nörtershäuser, S. J. Novario,
+     56
+        Ni : Measurement of the ground state nuclear magnetic             T. Papenbrock, T. Ratajczyk, P.-G. Reinhard, L. V.
+     dipole moment of 55 Ni, Phys. Rev. C 79, 064305 (2009).              Rodrı́guez, R. Sánchez, S. Sailer, A. Schwenk, J. Simo-
+[25] P. T. Callaghan, M. Kaplan, and N. J. Stone, The mag-                nis, V. Somà, S. R. Stroberg, L. Wehner, C. Wraith,
+     netic dipole moment of 55 Co, Nucl. Phys. A 201, 561–569             L. Xie, Z. Y. Xu, X. F. Yang, and D. T. Yordanov,
+     (1973).                                                              Nuclear Charge Radii of the Nickel Isotopes 58−68,70 Ni,
+[26] T. E. Cocolios, A. N. Andreyev, B. Bastin, N. Bree,                  Phys. Rev. Lett. 128, 022502 (2022).
+     J. Büscher, J. Elseviers, J. Gentens, M. Huyse,                [36] G. Hagen, A. Ekström, C. Forssén, G. R. Jansen,
+     Y. Kudryavtsev, D. Pauwels, T. Sonoda, P. van den                    W. Nazarewicz, T. Papenbrock, K. A. Wendt, S. Bacca,
+     Bergh, and P. van Duppen, Magnetic dipole moment of                  N. Barnea, B. Carlsson, C. Drischler, K. Hebeler,
+     57,59
+           Cu measured by in-gas-cell laser spectroscopy, Phys.           M. Hjorth-Jensen, M. Miorelli, G. Orlandini, A. Schwenk,
+     Rev. Lett. 103, 102501 (2009).                                       and J. Simonis, Neutron and weak-charge distributions of
+[27] Ohtsubo, Cho, Yanagihashi, Ohya, and Muto, Measure-                  the 48 Ca nucleus, Nat. Phys. 12, 186–190 (2016).
+     ment of the nuclear magnetic moments of 57 Ni and 59 Fe,        [37] G. Hagen, M. Hjorth-Jensen, G. R. Jansen, and T. Pa-
+     Phys. Rev. C 54, 554–558 (1996).                                     penbrock, Emergent properties of nuclei from ab ini-
+[28] M. Honma, T. Otsuka, B. A. Brown, and T. Mizusaki,                   tio coupled-cluster calculations, Phys. Scr. 91, 063006
+     New effective interaction for pf -shell nuclei and its impli-        (2016).
+     cations for the stability of the N = Z = 28 closed core,        [38] J. Hoppe, C. Drischler, K. Hebeler, A. Schwenk, and
+     Phys. Rev. C 69, 034335 (2004).                                      J. Simonis, Probing chiral interactions up to next-to-
+[29] P. Vingerhoets, K. T. Flanagan, M. Avgoulea, J. Bil-                 next-to-next-to-leading order in medium-mass nuclei,
+     lowes, M. L. Bissell, K. Blaum, B. A. Brown, B. Cheal,               Phys. Rev. C 100, 024318 (2019).
+     M. de Rydt, D. H. Forest, C. Geppert, M. Honma,                 [39] T. Hüther, K. Vobig, K. Hebeler, R. Machleidt, and
+     M. Kowalska, J. Krämer, A. Krieger, E. Mané, R. Neu-               R. Roth, Family of chiral two- plus three-nucleon interac-
+     gart, G. Neyens, W. Nörtershäuser, T. Otsuka, M. Schug,            tions for accurate nuclear structure studies, Phys. Lett.
+     H. H. Stroke, G. Tungate, and D. T. Yordanov, Nuclear                B 808, 135651 (2020).
+     spins, magnetic moments, and quadrupole moments of              [40] K. Minamisono, P. F. Mantica, A. Klose, S. Vinnikova,
+     Cu isotopes from N =28 to N =46: Probes for core polar-              A. Schneider, B. Johnson, and B. R. Barquest, Commis-
+     ization effects, Phys. Rev. C 82, 064311 (2010).                     sioning of the collinear laser spectroscopy system in the
+[30] P. Vingerhoets, K. T. Flanagan, J. Billowes, M. L. Bissell,          BECOLA facility at NSCL, Nucl. Instr. Meth. Phys. Res.
+     K. Blaum, B. Cheal, M. de Rydt, D. H. Forest, C. Gep-                A 709, 85 (2013).
+     pert, M. Honma, M. Kowalska, J. Krämer, K. Kreim,              [41] D. J. Morrissey, B. M. Sherrill, M. Steiner, A. Stolz,
+     A. Krieger, R. Neugart, G. Neyens, W. Nörtershäuser,               and I. Wiedenhoever, Commissioning the A1900 projec-
+     J. Papuga, T. J. Procter, M. M. Rajabali, R. Sánchez,               tile fragment separator, Nucl. Instr. Meth. Phys. Res. B
+                                                                                                                               8
+
+     204, 90 (2003).                                                    A. Hautojärvi, and K. Vierinen, Beta decay of nuclides
+                                                                        51
+[42] C. Sumithrarachchi, D. Morrissey, S. Schwarz, K. Lund,                Fe and 55 Ni: A new approach to on-line isotope sepa-
+     G. Bollen, R. Ringle, G. Savard, and A. Villari, Beam              ration, Phys. Lett. B 138, 369–372 (1984).
+     thermalization in a large gas catcher, Nucl. Instr. Meth.     [56] S. Kaufmann, Laser Spectroscopy of Nickel Isotopes with
+     Phys. Res. B 463, 305 (2020).                                      a new Data Acquisition System at ISOLDE, Dissertation,
+[43] See Supplemental Material at (link) for supplementary              Technische Universität Darmstadt, Darmstadt (2019).
+     information about the nuclear magnetic moment of 55 Ni.       [57] N. J. Stone, Table of Recommended Nuclear Magnetic
+[44] B. R. Barquest, G. Bollen, P. F. Mantica, K. Mi-                   Dipole Moments: Part I, Long-Lived States, IAEA Nu-
+     namisono, R. Ringle, and S. Schwarz, RFQ beam cooler               clear Data Section, INDC(NDS)-0794 (2019).
+     and buncher for collinear laser spectroscopy of rare iso-     [58] N. J. Stone, Table of Recommended Nuclear Magnetic
+     topes, Nucl. Instrum. Meth. Phys. Res. A 866, 18 (2017).           Dipole Moments - Part II, Short-lived States, IAEA Nu-
+[45] Z. Nouri, R. Li, R. A. Holt, and S. D. Rosner, A penning           clear Data Section, INDC(NDS)-0816 (2020).
+     sputter ion source with very low energy spread, Nucl.         [59] G. Georgiev, G. Neyens, M. Hass, D. L. Balabanski,
+     Instr. Meth. Phys. Res. A 614, 174–178 (2010).                     C. Bingham, C. Borcea, N. Coulier, R. Coussement, J. M.
+[46] A. Klose, K. Minamisono, C. Geppert, N. Frömmgen,                 Daugas, G. D. France, F. de Oliveira Santos, M. G.
+     M. Hammen, J. Krämer, A. Krieger, C. Levy, P. F. Man-             rska, H. Grawe, R. Grzywacz, M. Lewitowicz, H. Mach,
+     tica, W. Nörtershäuser, and S. Vinnikova, Tests of atomic        I. Matea, R. D. Page, M. P. tzner, Y. E. Penionzhkevich,
+     charge-exchange cells for collinear laser spectroscopy,            Z. P. k, P. H. Regan, K. Rykaczewski, M. Sawicka, N. A.
+     Nucl. Instr. Meth. Phys. Res. A 678, 114–121 (2012).               Smirnova, Y. G. Sobolev, M. Stanoiu, S. Teughels, and
+[47] C. A. Ryder, K. Minamisono, H. B. Asberry, B. Ish-                 K. Vyvey, g-factor measurements of µs isomeric states in
+     erwood, P. F. Mantica, A. Miller, D. M. Rossi, and                 neutron-rich nuclei around 68 Ni produced in projectile-
+     R. Strum, Population distribution subsequent to charge             fragmentation reactions, J. Phys. G 28, 2993 (2002).
+     exchange of 29.85 keV Ni+ on sodium vapor, Spec-              [60] R. F. Garcia Ruiz, M. L. Bissell, K. Blaum,
+     trochim. Acta B 113, 16–21 (2015).                                 N. Frömmgen, M. Hammen, J. D. Holt, M. Kowal-
+[48] K. Minamisono, B. R. Barquest, G. Bollen, K. Cooper,               ska, K. Kreim, J. Menéndez, R. Neugart, G. Neyens,
+     K. Hammerton, M. Hughes, P. F. Mantica, D. J. Mor-                 W. Nörtershäuser, F. Nowacki, J. Papuga, A. Poves,
+     rissey, R. Ringle, J. A. Rodriguez, C. A. Ryder, D. M.             A. Schwenk, J. Simonis, and D. T. Yordanov, Ground-
+     Rossi, S. Schwarz, R. Strum, C. Sumithrarachchi, and               state electromagnetic moments of calcium isotopes, Phys.
+     D. Tarazona, Commissioning of the collinear laser spec-            Rev. C 91, 041304 (2015).
+     troscopy facility BECOLA at NSCL/MSU, Hyperf. Int.            [61] N. J. Stone, Table of nuclear magnetic dipole and elec-
+     230, 57–63 (2015).                                                 tric quadrupole moments, IAEA Nuclear Data Section,
+[49] B. Maaß, K. König, J. Krämer, A. J. Miller, K. Mi-               INDC(NDS)-0658 (2014).
+     namisono, W. Nörtershäuser, and F. Sommer, A 4π fluo-       [62] S. R. Stroberg, A. Calci, H. Hergert, J. D. Holt, S. K.
+     rescence detection region for collinear laser spectroscopy         Bogner, R. Roth, and A. Schwenk, A nucleus-dependent
+     (2020), to be published, arXiv:2007.02658 [physics.ins-            valence-space approach to nuclear structure, Phys. Rev.
+     det].                                                              Lett. 118, 032502 (2017).
+[50] K. König, K. Minamisono, J. Lantis, S. Pineda, and           [63] S. R. Stroberg, J. D. Holt, A. Schwenk, and J. Simonis,
+     R. Powel, Beam energy determination via collinear laser            Ab Initio Limits of Atomic Nuclei, Phys. Rev. Lett. 126,
+     spectroscopy, Phys. Rev A 103, 032806 (2021).                      022501 (2021).
+[51] K. König, F. Sommer, J. Lantis, K. Minamisono,               [64] S. R. Stroberg, S. K. Bogner, H. Hergert, and J. D.
+     W. Nörtershäuser, S. Pineda, and R. Powel, Isotope-shift         Holt, Nonempirical Interactions for the Nuclear Shell
+     measurements and King-fit analysis in nickel isotopes,             Model: An Update, Ann. Rev. Nucl. Part. Sci. 69, 307–
+     Phys. Rev. C 103, 054305 (2021).                                   362 (2019).
+[52] M. Hammen, W. Nörtershäuser, D. L. Balabanski, M. L.        [65] S. R. Stroberg, https://github.com/ragnarstroberg/imsrg.
+     Bissell, K. Blaum, I. Budinčević, B. Cheal, K. T. Flana-    [66] T. Miyagi, S. R. Stroberg, P. Navrátil, K. Hebeler, and
+     gan, N. Frömmgen, G. Georgiev, C. Geppert, M. Kowal-              J. D. Holt, Converged ab initio calculations of heavy nu-
+     ska, K. Kreim, A. Krieger, W. Nazarewicz, R. Neugart,              clei, Phys. Rev. C 105, 014302 (2022).
+     G. Neyens, J. Papuga, P.-G. Reinhard, M. M. Rajabali,         [67] W. G. Jiang, A. Ekström, C. Forssén, G. Hagen, G. R.
+     S. Schmidt, and D. T. Yordanov, From Calcium to Cad-               Jansen, and T. Papenbrock, Accurate bulk properties of
+     mium: Testing the Pairing Functional through Charge                nuclei from A = 2 to ∞ from potentials with ∆ isobars,
+     Radii Measurements of 100-130 Cd, Phys. Rev. Lett. 121,            Phys. Rev. C 102, 054301 (2020).
+     102501 (2018).                                                [68] R. P. de Groote, J. Billowes, C. L. Binnersley, M. L.
+[53] G. Fricke and K. Heilig, Nuclear Charge Radii · 28-Ni              Bissell, T. E. Cocolios, T. Day Goodacre, G. J. Farooq-
+     Nickel, in Nuclear Charge Radii: New Series, Landolt-              Smith, D. V. Fedorov, K. T. Flanagan, S. Franchoo,
+     Börnstein - Numerical data and functional relationships           R. F. Garcia Ruiz, W. Gins, J. D. Holt, Á. Koszorús,
+     in science and technology, Vol. 20, edited by G. Fricke,           K. M. Lynch, T. Miyagi, W. Nazarewicz, G. Neyens,
+     K. Heilig, H. Schopper, H. Landolt, R. Börnstein, and             P.-G. Reinhard, S. Rothe, H. H. Stroke, A. R. Vernon,
+     W. Martienssen (Springer, Berlin, 2004).                           K. D. A. Wendt, S. G. Wilkins, Z. Y. Xu, and X. F.
+[54] A. Steudel, U. Triebe, and D. Wendlandt, Isotope shift             Yang, Measurement and microscopic description of odd–
+     in Ni I and changes in mean-square nuclear charge radii            even staggering of charge radii of exotic copper isotopes,
+     of the stable Ni isotopes, Zeitschr. f. Phys. A 296, 189           Nat. Phys. 16, 620–624 (2020).
+     (1980).                                                       [69] J. A. Melendez, R. J. Furnstahl, D. R. Phillips, M. T.
+[55] J. Äystö, J. Ärje, V. Koponen, P. Taskinen, H. Hyvönen,        Pratola, and S. Wesolowski, Quantifying Correlated
+                                                                        Truncation Errors in Effective Field Theory, Phys. Rev.
+                                                                    9
+
+     C 100, 044001 (2019).
+[70] B. Hu, W. Jiang, T. Miyagi, Z. Sun, A. Ekström,
+     C. Forssén, G. Hagen, J. D. Holt, T. Papenbrock, S. R.
+     Stroberg, and I. Vernon, Ab initio predictions link the
+     neutron skin of 208 Pb to nuclear forces, arXiv:2112.01125
+     [nucl-th].
+[71] M. Heinz, A. Tichai, J. Hoppe, K. Hebeler, and
+     A. Schwenk, In-medium similarity renormalization group
+     with three-body operators, Phys. Rev. C 103, 044318
+     (2021).
+[72] E. Gebrerufael, K. Vobig, H. Hergert, and R. Roth, Ab
+     Initio Description of Open-Shell Nuclei: Merging No-
+     Core Shell Model and In-Medium Similarity Renormal-
+     ization Group, Phys. Rev. Lett. 118, 152503 (2017).
+[73] C. Stumpf, J. Braun, and R. Roth, Importance-
+     Truncated Large-Scale Shell Model, Phys. Rev. C 93,
+     021301 (2016).
+[74] A. Tichai, J. Müller, K. Vobig, and R. Roth, Natural or-
+     bitals for ab initio no-core shell model calculations, Phys.
+     Rev. C 99, 034321 (2019).
+[75] P. Klüpfel, P.-G. Reinhard, T. J. Bürvenich, and J. A.
+     Maruhn, Variations on a theme by Skyrme: A systematic
+     study of adjustments of model parameters, Phys. Rev. C
+     79, 034310 (2009).
+[76] A. J. Miller, K. Minamisono, A. Klose, et al., Proton
+     superfluidity and charge radii in proton-rich calcium iso-
+     topes, Nat. Phys. 15, 432 (2019).
+[77] P.-G. Reinhard and W. Nazarewicz, Information content
+     of the differences in the charge radii of mirror nuclei,
+     Phys. Rev. C 105, L021301 (2022).
+[78] J. Dobaczewski, W. Nazarewicz, and P.-G. Reinhard, Er-
+     ror estimates of theoretical models: a guide, J. Phys. G
+     41, 074001 (2014).
+[79] P. Klüpfel, J. Erler, P.-G. Reinhard, and J. A. Maruhn,
+     Systematics of collective correlation energies from self-
+     consistent mean-field calculations, Eur. Phys. J A 37,
+     343 (2008).
+                                            Charge radii of 55,56 Ni reveal a surprisingly similar behavior at N = 28 in Ca and Ni
+                                                                                     isotopes
+
+                                                    Felix Sommer ,1, ∗ Kristian König ,2 Dominic M. Rossi ,1, 3 Nathan Everett,2, 4 David Garand,2
+                                                   Ruben P. de Groote,5 Jason D. Holt ,6, 7 Phillip Imgram,1 Anthony Incorvati,2, 4 Colton Kalman,2, 8
+                                                   Andrew Klose,9 Jeremy Lantis,2, 8 Yuan Liu,10 Andrew J. Miller,2, 4 Kei Minamisono ,2, 4, † Takayuki
+                                                      Miyagi ,1, 11, 6 Witold Nazarewicz ,12, 4 Wilfried Nörtershäuser ,1, 13, ‡ Skyy V. Pineda ,2, 8
+                                                      Robert Powel,2, 4 Paul-Gerhard Reinhard,14 Laura Renth,1 Elisa Romero-Romero,10, 15 Robert
+                                                         Roth,1, 13 Achim Schwenk ,1, 11, 16 Chandana Sumithrarachchi,2 and Andrea Teigelhöfer6
+                                                            1
+                                                                  Institut für Kernphysik, Technische Universität Darmstadt, 64289 Darmstadt, Germany
+                                               2
+                                                 National Superconducting Cyclotron Laboratory, Michigan State University, East Lansing, Michigan 48824, USA
+                                                        3
+                                                          GSI Helmholtzzentrum für Schwerionenforschung GmbH, Planckstr. 1, 64291 Darmstadt, Germany
+                                                     4
+                                                       Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan 48824, USA
+                                                              5
+                                                                Department of Physics, University of Jyväskylä, Survontie 9, Jyväskylä, FI-40014, Finland
+
+
+
+
+arXiv:2210.01924v1 [nucl-ex] 4 Oct 2022
+                                                                             6
+                                                                               TRIUMF 4004 Wesbrook Mall, Vancouver BC V6T 2A3, Canada
+                                                                       7
+                                                                         Department of Physics, McGill University, Montréal, QC H3A 2T8, Canada
+                                                              8
+                                                                Department of Chemistry, Michigan State University, East Lansing, Michigan 48824, USA
+                                                                9
+                                                                  Department of Chemistry, Augustana University, Sioux Falls, South Dakota 57197, USA
+                                                                  10
+                                                                     Physics Division, Oak Ridge National Laboratory, Oak Ridge, Tennessee 37831, USA
+                                          11
+                                             ExtreMe Matter Institute EMMI, GSI Helmholtzzentrum für Schwerionenforschung GmbH, D-64291 Darmstadt, Germany
+                                                         12
+                                                            Facility for Rare Isotope Beams, Michigan State University, East Lansing, Michigan 48824, USA
+                                                          13
+                                                             Helmholtz Research Academy Hesse for FAIR, Campus Darmstadt, 64289 Darmstadt, Germany
+                                                           14
+                                                              Institut für Theoretische Physik II, Universität Erlangen-Nürnberg, 91058 Erlangen, Germany
+                                                 15
+                                                    Department of Physics and Astronomy, University of Tennessee, Knoxville, Knoxville, Tennessee 37996, USA
+                                                                            16
+                                                                               Max-Planck-Institut für Kernphysik, D-69117 Heidelberg, Germany
+                                                                                                   (Dated: October 6, 2022)
+                                                         This supplemental material provides additional information about the extraction of the nuclear
+                                                        magnetic moment from the spectrum of 55 Ni.
+
+
+                                            The hyperfine spectrum of 55 Ni was measured during          fit result for the lower B-value Blo = −47(89) MHz has
+                                          7 days of the experiment with a beam rate of ap-               a large uncertainty and cannot be used to extract a
+                                          proximately 6 × 103 ions/s. The number of ions was             reliable electric quadrupole moment. The upper and
+                                          further reduced by a transmission efficiency of 70 %, the      lower A-factors are listed in Tab. II in the main text
+                                          neutralization efficiency of 50 %, as well as a simulated      and were used to determine the nuclear magnetic dipole
+                                          population of 15 % in the spectroscopy level. This left        moment of 55 Ni through comparison with the literature
+                                          ∼ 300 ions/s available to be addressed by the laser. Due       values of 61 Ni [1, 2]
+                                          to this low rate, only five fluorescence peaks of 55 Ni
+                                          were identified out of 15 allowed hyperfine transitions.                                        A55 I 55
+                                                                                                                            µ55 = µ61 ·            .           (1)
+                                          The spectrum was fitted with fitting parameters of the                                          A61 I 61
+                                          hyperfine coupling factors Alo , Aup , and Blo , Bup as well                                                        55
+                                                                                                         The resulting values of µ55lo = −1.108(22) µN and µup =
+                                          as the center-of-gravity frequency ν 55 . While both A
+                                                                                                         −1.106(49) µN for the upper and lower A-factors, respec-
+                                          factors were fitted independently, the ratio of the B
+                                                                                                         tively, agree well within uncertainties. The weighted av-
+                                          factors was fixed to Bup /Blo = 0.49(2), which is the
+                                                                                                         erage of both values is reported as µ55 = −1.108(20) µN
+                                          weighted average of the ratios observed in measurements
+                                                                                                         in Tab. II in the main text. This value for the magnetic
+                                          of 59,61,65 Ni using the same transition at ISOLDE [1].
+                                                                                                         moment of 55 Ni deviates significantly from the previous
+                                          The intensities of all measured peaks were left free, while
+                                                                                                         literature value of µ55 = −0.976(26) µN , which was mea-
+                                          the non-measured peak heights were fixed to the theo-
+                                                                                                         sured using the β-NMR technique [3]. This previous re-
+                                          retically expected intensities relative to the highest peak.
+                                                                                                         sult is based on a single point at resonance with barely
+                                                                                                         3-σ deviation from the base line. Figure 1 shows that this
+                                              The resulting hyperfine spectrum is shown in
+                                                                                                         literature value for the magnetic moment of 55 Ni is not
+                                          Fig. 1. Due to the incomplete hyperfine spectrum, the
+                                                                                                         compatible with the spectrum measured in this work.
+                                                                                                         In contrast, the uncertainty of our new value is solely
+                                                                                                         governed by the low uncertainty of the A parameters ex-
+                                          ∗ fsommer@ikp.tu-darmstadt.de                                  tracted from the hyperfine spectrum of 55 Ni. The peaks
+                                          † minamisono@nscl.msu.edu
+                                                                                                         of the spectrum are well resolved and the A ratio Aup /Alo
+                                          ‡ wnoertershaeuser@ikp.tu-darmstadt.de
+                                                                                                         is in excellent agreement with the ratios determined for
+                                                                                                                             2
+
+
+
+
+FIG. 1. The full fit of the 55 Ni hyperfine structure, including the region where no experimental data were collected. The
+observed part of the spectrum is well reproduced and the resulting A-ratio is in excellent agreement with the ratios determined
+for the same transition in other nickel isotopes [1]. In a second attempt, the previous literature value of the magnetic moment
+was used to determine the A-factors, which were then fixed in the analysis. The resulting fit is displayed with a dashed-
+dotted line in green and slightly offset in y-direction. It is obvious that the result is not compatible with the experimental
+data. Additionally, the resulting B-factor of Blo = −1101(44) MHz is very large and would result in an improbable electric
+quadrupole moment of Q55 = 172(17) e fm2 .
+
+
+the same transition in other nickel isotopes [1]. Therefore      shell-model calculations based on the GXPF1 interaction
+we consider our new value to be reliable and it appears          [6] resulted in a strongly fragmented wave function with
+that the systematic uncertainty was underestimated in            a pure 56 Ni configuration contribution of only ≈ 60% [3].
+the previous value measured by β-NMR.
+   The magnetic moment of 55 Ni provides additional in-
+formation on the strength of the shell closure. One par-
+ticle and one hole states at strong shell-closures typically
+                                                                 [1] S. Kaufmann, Laser Spectroscopy of Nickel Isotopes with
+have values that are close to the (effective) Schmidt val-
+                                                                     a new Data Acquisition System at ISOLDE, Dissertation,
+ues. This is not the case for 55 Ni, which has a magnetic            Technische Universität Darmstadt, Darmstadt (2019).
+moment that is only 56% of the free g-factor and still 20%       [2] N. J. Stone, Table of Recommended Nuclear Magnetic
+less than the typical geff = 0.7 gfree in this region. Sim-          Dipole Moments: Part I, Long-Lived States, IAEA Nu-
+ilarly small magnetic moments are obtained above the                 clear Data Section, INDC(NDS)-0794 (2019).
+shell closure in 59−65 Ni [2, 4], only 67 Ni, just below the     [3] J. S. Berryman, K. Minamisono, W. F. Rogers, B. A.
+N = 40 subshell closure, has a magnetic moment very                  Brown, H. L. Crawford, G. F. Grinyer, P. F. Mantica,
+                                                                     J. B. Stoker, and I. S. Towner, Doubly-magic nature of
+close to the (free) Schmidt value. This can be related               56
+                                                                        Ni : Measurement of the ground state nuclear magnetic
+to the opposite parity of the g9/2 orbital above N = 40,             dipole moment of 55 Ni, Phys. Rev. C 79, 064305 (2009).
+which does not allow for M 1 excitations from the normal-        [4] N. J. Stone, Table of Recommended Nuclear Magnetic
+parity orbitals. Taking the magnetic moment of 55 Co into            Dipole Moments - Part II, Short-lived States, IAEA Nu-
+account, the spin expectation value of the mirror pair is            clear Data Section, INDC(NDS)-0816 (2020).
+0.56(5), which is far away from the single-particle expec-       [5] G. Georgiev, G. Neyens, M. Hass, D. L. Balabanski,
+tation value of 1. This also hints at a weak shell closure           C. Bingham, C. Borcea, N. Coulier, R. Coussement, J. M.
+                                                                     Daugas, G. D. France, F. de Oliveira Santos, M. G.
+that allows for considerable M 1 excitation of neutrons
+                                                                     rska, H. Grawe, R. Grzywacz, M. Lewitowicz, H. Mach,
+from the f7/2 into its spin-orbit partner. It has previ-             I. Matea, R. D. Page, M. P. tzner, Y. E. Penionzhkevich,
+ously been shown for isomeric states in 67 Ni that even              Z. P. k, P. H. Regan, K. Rykaczewski, M. Sawicka, N. A.
+small admixtures of such configurations can lead to sig-             Smirnova, Y. G. Sobolev, M. Stanoiu, S. Teughels, and
+nificant reductions of the magnetic moment [5]. For 55 Ni,           K. Vyvey, g-factor measurements of µs isomeric states in
+                                                                      3
+
+    neutron-rich nuclei around 68 Ni produced in projectile-
+    fragmentation reactions, J. Phys. G 28, 2993 (2002).
+[6] M. Honma, T. Otsuka, B. A. Brown, and T. Mizusaki, New
+    effective interaction for pf -shell nuclei and its implications
+    for the stability of the N = Z = 28 closed core, Phys. Rev.
+    C 69, 034335 (2004).
+

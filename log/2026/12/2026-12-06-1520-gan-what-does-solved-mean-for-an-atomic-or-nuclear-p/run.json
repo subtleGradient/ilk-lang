@@ -1,0 +1,132 @@
+{
+ "question": "nuclear/questions/define-solved.md",
+ "sides": {
+  "A": "claude-agent/fable",
+  "B": "openai/gpt-6.2-astra"
+ },
+ "effort": "xhigh",
+ "rounds": [
+  {
+   "round": 1,
+   "verdict_on": {
+    "A": "BLOCKING",
+    "B": "BLOCKING"
+   }
+  }
+ ],
+ "calls": [
+  {
+   "name": "00-gpt-6.2-astra-proposal",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#xhigh",
+   "role": "propose",
+   "session": "ses_db2fbe11effeTiNOJiatuhG523",
+   "seconds": 146,
+   "tokens": {
+    "input": 67851,
+    "output": 3555,
+    "reasoning": 244
+   },
+   "rc": 0
+  },
+  {
+   "name": "00-fable-proposal",
+   "side": "A",
+   "model": "claude-agent/fable#xhigh",
+   "role": "propose",
+   "session": "ses_db2fbe13affe3BEpm9mcAGQiBg",
+   "seconds": 581,
+   "tokens": {
+    "input": 24,
+    "output": 13836,
+    "reasoning": 41783
+   },
+   "rc": 0
+  },
+  {
+   "name": "01a-gpt-6.2-astra-attacks-fable",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#xhigh",
+   "role": "attack",
+   "session": "ses_db2f30475ffdZ2J5ZQ7abF867f",
+   "seconds": 249,
+   "tokens": {
+    "input": 90073,
+    "output": 5332,
+    "reasoning": 1151
+   },
+   "rc": 0
+  },
+  {
+   "name": "01a-fable-attacks-gpt-6.2-astra",
+   "side": "A",
+   "model": "claude-agent/fable#xhigh",
+   "role": "attack",
+   "session": "ses_db2f30475ffezYMl1YYovrrbGb",
+   "seconds": 444,
+   "tokens": {
+    "input": 16,
+    "output": 8359,
+    "reasoning": 34619
+   },
+   "rc": 0
+  },
+  {
+   "name": "01b-gpt-6.2-astra-revision",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#xhigh",
+   "role": "revise",
+   "session": "ses_db2ec3cf3ffeqjgiRWiRp7jpl1",
+   "seconds": 200,
+   "tokens": {
+    "input": 88830,
+    "output": 4541,
+    "reasoning": 1315
+   },
+   "rc": 0
+  },
+  {
+   "name": "01b-fable-revision",
+   "side": "A",
+   "model": "claude-agent/fable#xhigh",
+   "role": "revise",
+   "session": "ses_db2ec3cf3ffd5f4gi9sY2We6s3",
+   "seconds": 440,
+   "tokens": {
+    "input": 20,
+    "output": 12592,
+    "reasoning": 31582
+   },
+   "rc": 0
+  },
+  {
+   "name": "02a-gpt-6.2-astra-attacks-fable",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#xhigh",
+   "role": "attack",
+   "session": "ses_db2e587b1ffemdjjZbetCptJz7",
+   "seconds": 198,
+   "tokens": {
+    "input": 170045,
+    "output": 4689,
+    "reasoning": 1089
+   },
+   "rc": 0
+  },
+  {
+   "name": "02a-fable-attacks-gpt-6.2-astra",
+   "side": "A",
+   "model": "claude-agent/fable#xhigh",
+   "role": "attack",
+   "session": "ses_db2e1e833ffe7OmCt2MfTthSuj",
+   "seconds": 238,
+   "tokens": {
+    "input": 8,
+    "output": 1608,
+    "reasoning": 21027
+   },
+   "rc": 1
+  }
+ ],
+ "started": "2026-12-06T15:20:45"
+}

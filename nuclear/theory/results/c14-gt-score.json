@@ -1,0 +1,40 @@
+{
+  "B_GT": 4.051139739517699,
+  "implied_log_ft": 2.9717302702594983,
+  "ENSDF_log_ft": 9.04,
+  "ENSDF_log_ft_uncertainty": 0.003,
+  "ft_implied_B_GT": 3.4618440055719873e-06,
+  "ft_implied_B_GT_interval": [
+    3.438012839063349e-06,
+    3.4858403618352155e-06
+  ],
+  "ratio_to_ft_implied_B_GT": 1170225.9642540838,
+  "quantitative_pass": false,
+  "unit_strength_hindrance_pass": false,
+  "stage4b": {
+    "typed_14C": null,
+    "rates": {
+      "zero": {
+        "sigma": 0.0,
+        "half_life_s": 157913.68528061925,
+        "half_life_y": 0.005003982726209193,
+        "ratio_to_NUBASE2020": 8.7789170635249e-07
+      },
+      "transferred_15O": {
+        "sigma": 0.3,
+        "half_life_s": 205287.79086480502,
+        "half_life_y": 0.0065051775440719516,
+        "ratio_to_NUBASE2020": 1.1412592182582371e-06
+      }
+    },
+    "phase_space": 0.006070340027454591
+  },
+  "Maris_Nmax8_B_GT": {
+    "NN": 0.07562500000000001,
+    "NN_3N_cD_m0p2": 0.003969,
+    "NN_3N_cD_m2": 0.000169
+  },
+  "host": "cake",
+  "wall_s": 0.03240462500252761,
+  "peak_rss_MiB": 88.1875
+}

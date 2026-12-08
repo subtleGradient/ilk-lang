@@ -1,0 +1,465 @@
+{
+  "reference_zeros": {
+    "Sick-compilation": {
+      "zero": 1.8490449618439495,
+      "q_bracket": [
+        1.8151,
+        1.8723
+      ],
+      "endpoint_error_envelope": [
+        1.8474569199425845,
+        1.8506620047462636
+      ]
+    },
+    "AV18-IL7-GFMC-1b": {
+      "zero": 1.8820972616539975,
+      "q_bracket": [
+        1.8,
+        1.9
+      ],
+      "endpoint_error_envelope": [
+        1.8752236185547957,
+        1.8888498547567174
+      ]
+    },
+    "AV18-IL7-GFMC-1b+2b": {
+      "zero": 1.8856247427230406,
+      "q_bracket": [
+        1.75,
+        2.0
+      ],
+      "endpoint_error_envelope": [
+        1.87690969093047,
+        1.8941481994459834
+      ]
+    }
+  },
+  "reference_moments": {
+    "magnetic_moment": {
+      "value": 0.822043,
+      "error": 3e-06
+    },
+    "quadrupole_moment": {
+      "value": -0.08059999999999999,
+      "error": 0.0006000000000000001
+    }
+  },
+  "comparators": {
+    "Q": {
+      "SA-NCSM": -0.08,
+      "NCSM": -0.064,
+      "VMC": -0.33,
+      "GFMC": -0.2
+    },
+    "mu": {
+      "GFMC IA": 0.817,
+      "GFMC SNPA": 0.807,
+      "GFMC chiral": 0.837,
+      "SA-NCSM": 0.839,
+      "NCSM": 0.838,
+      "VMC": 0.828
+    },
+    "zero": {
+      "AV18-IL7-GFMC-1b": 1.8820972616539975,
+      "AV18-IL7-GFMC-1b+2b": 1.8856247427230406
+    }
+  },
+  "states": {
+    "6Li": {
+      "identity": {
+        "norm": 3.071245455163659,
+        "norm_se": 0.03699076872464324,
+        "issues": [],
+        "rows": {
+          "Q": {
+            "estimate": 0.14346102248221884,
+            "se": 0.013517066591032936,
+            "abs_residual": 0.22406102248221882,
+            "upper_error": 0.2560288849700117,
+            "closest_error_including_identity": 0.0005999999999999894,
+            "passed": false
+          },
+          "mu": {
+            "estimate": 0.8771208441341258,
+            "se": 0.005032397082328324,
+            "abs_residual": 0.055077844134125864,
+            "upper_error": 0.06697946323383235,
+            "closest_error_including_identity": 0.00504300000000002,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "V-local": {
+        "norm": 3.1145832184422875,
+        "norm_se": 0.039749121633197854,
+        "issues": [],
+        "rows": {
+          "Q": {
+            "estimate": 0.15567028661485294,
+            "se": 0.01610343791157688,
+            "abs_residual": 0.23627028661485294,
+            "upper_error": 0.27435491727573225,
+            "closest_error_including_identity": 0.0005999999999999894,
+            "passed": false
+          },
+          "mu": {
+            "estimate": 0.8675734475145449,
+            "se": 0.004894889466884073,
+            "abs_residual": 0.045530447514544936,
+            "upper_error": 0.05710686110372577,
+            "closest_error_including_identity": 0.00504300000000002,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "state-load": {
+        "norm": 2.601255717845425,
+        "norm_se": 0.030800904282550383,
+        "issues": [],
+        "rows": {
+          "Q": {
+            "estimate": 0.1560821423208686,
+            "se": 0.017268460907398024,
+            "abs_residual": 0.2366821423208686,
+            "upper_error": 0.27752205236686495,
+            "closest_error_including_identity": 0.0005999999999999894,
+            "passed": false
+          },
+          "mu": {
+            "estimate": 0.8696184469725036,
+            "se": 0.0039272171290242915,
+            "abs_residual": 0.0475754469725036,
+            "upper_error": 0.056863315482646046,
+            "closest_error_including_identity": 0.00504300000000002,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "packet-load": {
+        "norm": 2.5939127546984264,
+        "norm_se": 0.03215007518310015,
+        "issues": [],
+        "rows": {
+          "Q": {
+            "estimate": 0.15755211875812247,
+            "se": 0.017594879603292975,
+            "abs_residual": 0.23815211875812248,
+            "upper_error": 0.2797640090199104,
+            "closest_error_including_identity": 0.0005999999999999894,
+            "passed": false
+          },
+          "mu": {
+            "estimate": 0.8689806433209006,
+            "se": 0.004061162787096377,
+            "abs_residual": 0.04693764332090067,
+            "upper_error": 0.0565422933123836,
+            "closest_error_including_identity": 0.00504300000000002,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "coordinate-load": {
+        "norm": 2.6980778433261925,
+        "norm_se": 0.03145205060363499,
+        "issues": [],
+        "rows": {
+          "Q": {
+            "estimate": 0.15693617553533065,
+            "se": 0.01907377631499189,
+            "abs_residual": 0.23753617553533063,
+            "upper_error": 0.28264565652028645,
+            "closest_error_including_identity": 0.0005999999999999894,
+            "passed": false
+          },
+          "mu": {
+            "estimate": 0.8693940049948399,
+            "se": 0.004791852201482088,
+            "abs_residual": 0.04735100499483991,
+            "upper_error": 0.058683735451345045,
+            "closest_error_including_identity": 0.00504300000000002,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "J1-local": {
+        "norm": 3.0788659719871343,
+        "norm_se": 0.061471849008319306,
+        "issues": [],
+        "rows": {
+          "Q": {
+            "estimate": 0.16653163374482055,
+            "se": 0.028247296688489132,
+            "abs_residual": 0.24713163374482056,
+            "upper_error": 0.31393649041309735,
+            "closest_error_including_identity": 0.0005999999999999894,
+            "passed": false
+          },
+          "mu": {
+            "estimate": 0.889852992042075,
+            "se": 0.026265166321301468,
+            "abs_residual": 0.06780999204207505,
+            "upper_error": 0.12992711039195304,
+            "closest_error_including_identity": 0.00504300000000002,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "D-identity": {
+        "norm": 3.1219126947503675,
+        "norm_se": 0.061437931014043184,
+        "issues": [],
+        "rows": {
+          "Q": {
+            "estimate": 0.187442594397414,
+            "se": 0.021830398970458194,
+            "abs_residual": 0.268042594397414,
+            "upper_error": 0.31967148796254763,
+            "closest_error_including_identity": 0.0005999999999999894,
+            "passed": false
+          },
+          "mu": {
+            "estimate": 0.8971199402799293,
+            "se": 0.02300009172290488,
+            "abs_residual": 0.07507694027992928,
+            "upper_error": 0.12947215720459931,
+            "closest_error_including_identity": 0.00504300000000002,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "S-column": {
+        "norm": 3.1021834276894573,
+        "norm_se": 0.08373080398511086,
+        "issues": [],
+        "rows": {
+          "Q": {
+            "estimate": 0.1524084075455467,
+            "se": 0.02058042616006051,
+            "abs_residual": 0.2330084075455467,
+            "upper_error": 0.2816811154140898,
+            "closest_error_including_identity": 0.0005999999999999894,
+            "passed": false
+          },
+          "mu": {
+            "estimate": 0.9132239969702273,
+            "se": 0.029202517083634676,
+            "abs_residual": 0.0911809969702273,
+            "upper_error": 0.16024494987302332,
+            "closest_error_including_identity": 0.00504300000000002,
+            "passed": false
+          }
+        },
+        "pass": false
+      }
+    },
+    "12C": {
+      "identity": {
+        "norm": 0.9898011680046561,
+        "norm_se": 0.005998984267949792,
+        "issues": [],
+        "rows": {
+          "zero": {
+            "estimate": 1.727349112566394,
+            "se": 0.007797693631553398,
+            "leave_one_out": [
+              1.7273001567465056,
+              1.7213489061365135,
+              1.7275567242917171,
+              1.7254933141032804,
+              1.7324403179785568,
+              1.728025091471384,
+              1.7291975180343608,
+              1.7278219154310117
+            ],
+            "abs_residual": 0.1216958492775555,
+            "upper_error": 0.14013739471617928,
+            "closest_error_including_identity": 0.03305229981004798,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "V-local": {
+        "norm": 0.9846295015051665,
+        "norm_se": 0.023462895891048465,
+        "issues": [],
+        "rows": {
+          "zero": {
+            "estimate": 1.7035010724590056,
+            "se": 0.019034956098266703,
+            "leave_one_out": [
+              1.7103360507432952,
+              1.6972610053533763,
+              1.7188204313199613,
+              1.7018116073485228,
+              1.7043362332375516,
+              1.6958243710006522,
+              1.702380071357568,
+              1.6980158114052508
+            ],
+            "abs_residual": 0.1455438893849439,
+            "upper_error": 0.19056156055734463,
+            "closest_error_including_identity": 0.03305229981004798,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "state-load": {
+        "norm": 0.3747828025393136,
+        "norm_se": 0.010730885323371811,
+        "issues": [],
+        "rows": {
+          "zero": {
+            "estimate": 1.669369105619897,
+            "se": 0.01765192006428316,
+            "leave_one_out": [
+              1.6737887308419896,
+              1.6627222864863078,
+              1.6806305535419301,
+              1.6633030769828105,
+              1.6747231830018192,
+              1.6642135970000158,
+              1.6738074365771844,
+              1.6620316852453778
+            ],
+            "abs_residual": 0.17967585622405258,
+            "upper_error": 0.22142264717608226,
+            "closest_error_including_identity": 0.03305229981004798,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "packet-load": {
+        "norm": 0.3268507792935914,
+        "norm_se": 0.007924230270731067,
+        "issues": [],
+        "rows": {
+          "zero": {
+            "estimate": 1.6581869863357248,
+            "se": 0.018789504527693044,
+            "leave_one_out": [
+              1.6658697062208605,
+              1.6489177582998369,
+              1.6620157826283883,
+              1.6548604895944348,
+              1.6640135495989128,
+              1.662250528402045,
+              1.6624260897099252,
+              1.6453656153312692
+            ],
+            "abs_residual": 0.1908579755082247,
+            "upper_error": 0.23529515371621876,
+            "closest_error_including_identity": 0.03305229981004798,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "coordinate-load": {
+        "norm": 0.4806321869661324,
+        "norm_se": 0.009954572337073883,
+        "issues": [],
+        "rows": {
+          "zero": {
+            "estimate": 1.6355341740877758,
+            "se": 0.011908597834804158,
+            "leave_one_out": [
+              1.638568945408269,
+              1.6277889205408784,
+              1.6391378598877142,
+              1.6344704921590045,
+              1.63846986222926,
+              1.632150969657736,
+              1.6420900414004456,
+              1.6315701435941625
+            ],
+            "abs_residual": 0.21351078775617371,
+            "upper_error": 0.24167462163548556,
+            "closest_error_including_identity": 0.03305229981004798,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "J1-local": {
+        "norm": -68.58740676779024,
+        "norm_se": 68.29346859460472,
+        "issues": [
+          "model norm unresolved",
+          "nonpositive central or leave-one-out norm"
+        ],
+        "rows": {},
+        "pass": false
+      },
+      "D-identity": {
+        "norm": 1.0760024810239845,
+        "norm_se": 0.2078015963423657,
+        "issues": [],
+        "rows": {
+          "zero": {
+            "estimate": 1.5343064857631048,
+            "se": 0.08578711165696684,
+            "leave_one_out": [
+              1.5352483066264575,
+              1.5208749209185597,
+              1.5472301906459354,
+              1.5708477958659446,
+              1.525611862060274,
+              1.5260459405975528,
+              1.5767276503179315,
+              1.4651000945852393
+            ],
+            "abs_residual": 0.3147384760808447,
+            "upper_error": 0.5176249951495713,
+            "closest_error_including_identity": 0.03305229981004798,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "S-column": {
+        "norm": 0.36299157604346627,
+        "norm_se": 0.4427812028320738,
+        "issues": [
+          "model norm unresolved",
+          "opposite sides of first node not resolved",
+          "leave-one-out node unstable"
+        ],
+        "rows": {
+          "zero": {
+            "estimate": 1.0250618685266575,
+            "se": 0.44133112672684943,
+            "leave_one_out": [
+              1.3641036227011147,
+              0.9799960818134311,
+              0.9540624013582754,
+              1.004066012424535,
+              0.8575829462982267,
+              1.1039889678956964,
+              0.8578837415605806,
+              0.8081086635582468
+            ],
+            "abs_residual": 0.823983093317292,
+            "upper_error": 1.8677312080262911,
+            "closest_error_including_identity": 0.03305229981004798,
+            "passed": false
+          }
+        },
+        "pass": false
+      }
+    }
+  },
+  "primary_pass": false,
+  "host": "cake",
+  "wall_s": 0.011807125003542751,
+  "peak_rss_MiB": 102.328125
+}

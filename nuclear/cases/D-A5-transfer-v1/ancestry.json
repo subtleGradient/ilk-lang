@@ -1,0 +1,11 @@
+{
+  "observation_group": "D 1S-2S conditional on H A6; D and D-H are one group",
+  "normalization": "Parthey 2011 A6",
+  "mass_ratios": "Bare nucleus/electron ratios from CODATA 2022 joint adjustment. A5 enters the level equations; exact cancellation in the ratio is unproved.",
+  "clean_prediction": null,
+  "reason": "no certified target-free mass combination",
+  "clean_solver_cost": "not applicable",
+  "upstream": "d2bda8d, Cheat Sheet - Condensed.tex:4027-4039: fixed-Z energy law has no isotope argument",
+  "isotope_specific_method": null,
+  "physical_accuracy": "not scored"
+}

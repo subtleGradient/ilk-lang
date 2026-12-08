@@ -1,0 +1,5 @@
+# authored fixture — not a host run
+# midpoint-01 | midpoint recipe | in.txt | one ab | midpoint.stdout
+phase precision operation count
+kernel binary64 add 1
+kernel binary64 divide 1

@@ -1,0 +1,8 @@
+"""Presentation only. No fitting, scoring, or selection among variants."""
+from pathlib import Path
+from html import escape
+import csv
+p=Path(__file__).resolve().parent
+with (p/'replay/variants.csv').open() as f: rows=[r for r in csv.DictReader(f) if r['r']]; assert len(rows)==31
+cells=''.join('<tr><th>'+escape(r['nuclide'])+'</th><td>'+escape(r['method'])+'</td><td>'+format(float(r['r']),'+.4f')+'</td><td>'+format(float(r['control_r']),'+.4f')+'</td></tr>' for r in rows)
+(p/'index.html').write_text('''<!doctype html><meta charset="utf-8"><title>Binding-energy residuals | Nuclide atlas</title><style>body{max-width:70rem;margin:2rem auto;font:1rem system-ui}th,td{text-align:left;padding:.25rem .7rem}tbody tr:nth-child(odd){background:#eff3f5}td:nth-last-child(-n+2){text-align:right;font-variant-numeric:tabular-nums}img{max-width:100%}</style><h1>Binding-energy residuals</h1><p><strong>2,548 control keys; 12 scored upstream keys.</strong> Descriptive, not blind. Positive means overbinding. <a href="control/results/chart.csv">All 3,558 identities</a> · <a href="replay/variants.csv">All admitted and excluded variants</a>.</p><img src="control/results/chart.svg" alt="Chart-wide Geant4 analytic baseline residuals versus AME2020"><h2>Upstream results: the full scored layer</h2><p>MeV per nucleon. The right column is the control on precisely the same nuclide, not a chart-wide average. Multiple methods on one nuclide are not independent observations.</p><table><thead><tr><th>Nuclide</th><th>Calculation</th><th>Upstream residual</th><th>Control residual</th></tr></thead><tbody>'''+cells+'</tbody></table>\n')

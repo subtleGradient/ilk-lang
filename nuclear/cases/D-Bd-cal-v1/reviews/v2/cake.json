@@ -1,0 +1,7 @@
+{
+  "images": {
+    "/nix/store/wif23rlqwqvwan8dqpzlqff7mgjf9z84-python3.14-numpy-2.5.4/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-darwin.so": "a55ea07a81a63e92333ec332639e37ec41e99ae6472f5d8c6eb9aa073dd2fbda",
+    "/nix/store/wif23rlqwqvwan8dqpzlqff7mgjf9z84-python3.14-numpy-2.5.4/lib/python3.14/site-packages/numpy/linalg/_umath_linalg.cpython-314-darwin.so": "79db527fda6fd24826e021b36d1c8bba79bc4bf2f6469715c3d230d5ad4d32f6"
+  },
+  "version": "2.5.4"
+}

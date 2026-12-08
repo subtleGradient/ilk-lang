@@ -1,0 +1,499 @@
+                                                                       Charge radii of neutron-rich scandium isotopes
+                                                                        and the seniority symmetry in the 0f7/2 shell
+
+                                                      S. W. Bai ,1 X. F. Yang ,1, ∗ Á. Koszorús ,2 J. C. Berengut,3, 4 J. Billowes,5 M. L. Bissell,5
+                                                     K. Blaum ,6 A. Borschevsky ,7 P. Campbell,5 B. Cheal ,8 C. S. Devlin ,8 K. T. Flanagan,5, 9
+                                                   R. F. Garcia Ruiz ,10, 11 H. Heylen ,11 J. D. Holt ,12, 13 B. S. Hu ,12, 14, 15 A. Kanellakopoulos ,2
+                                                  J. Krämer,16 V. Lagaki,11 B. Maaß ,16 S. Malbrunot-Ettenauer,17, 11 T. Miyagi,18, 16, 19, 6 K. König,16
+                                                    M. Kortelainen ,20 W. Nazarewicz ,21, 22 R. Neugart,6, 23 G. Neyens ,2, 11 W. Nörtershäuser ,16
+                                                      P.-G. Reinhard ,24 M. L. Reitsma ,7 L. V. Rodrı́guez ,6, 11, 25 F. Sommer,16 and Z. Y. Xu2
+                                            1
+                                             School of Physics and State Key Laboratory of Nuclear Physics and Technology, Peking University, Beijing 100871, China
+                                                                         2
+                                                                           KU Leuven, Instituut voor Kern-en Stralingsfysica, B-3001 Leuven, Belgium
+                                                                      3
+                                                                        School of Physics, University of New South Wales, Sydney, NSW 2052, Australia
+                                                                   4
+                                                                     UNSW Nuclear Innovation Centre, UNSW Sydney, Kensington, NSW 2052, Australia
+
+
+
+
+arXiv:2504.12001v1 [nucl-ex] 16 Apr 2025
+                                                  5
+                                                    Department of Physics and Astronomy, The University of Manchester, Manchester, M13 9PL, United Kingdom
+                                                                                 6
+                                                                                   Max-Planck-Institut für Kernphysik, D-69117 Heidelberg, Germany
+                                                             7
+                                                               Faculty of Science and Engineering, Van Swinderen Institute for Particle Physics and Gravity,
+                                                                                    University of Groningen, 9747 AG Groningen, The Netherlands
+                                                        8
+                                                          Oliver Lodge Laboratory, Oxford Street, University of Liverpool, Liverpool, L69 7ZE, United Kingdom
+                                                                                            9
+                                                                                              Photon Science Institute, Alan Turing Building,
+                                                                                  University of Manchester, Manchester M13 9PY, United Kingdom
+                                                                                    10
+                                                                                       Massachusetts Institute of Technology, Cambridge, MA, USA
+                                                                         11
+                                                                            Experimental Physics Department, CERN, CH-1211 Geneva 23, Switzerland
+                                                                               12
+                                                                                   TRIUMF, 4004 Wesbrook Mall, Vancouver, BC V6T 2A3, Canada
+                                                          13
+                                                             Department of Physics, McGill University, 3600 Rue University, Montréal, QC H3A 2T8, Canada
+                                                                                14
+                                                                                   National Center for Computational Sciences and Physics Division,
+                                                                                 Oak Ridge National Laboratory, Oak Ridge, Tennessee 37831, USA
+                                                                                   15
+                                                                                      Cyclotron Institute and Department of Physics and Astronomy,
+                                                                                      Texas A& M University, College Station, Texas 77843, USA
+                                                                16
+                                                                   Institut für Kernphysik, Technische Universität Darmstadt, D-64289 Darmstadt, Germany
+                                                                                     17
+                                                                                        TRIUMF, Vancouver, British Columbia, V6T 2A3, Canada
+                                                       18
+                                                           Center for Computational Sciences, University of Tsukuba, 1-1-1 Tennodai, Tsukuba 305-8577, Japan
+                                             19
+                                                ExtreMe Matter Institute EMMI, GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                              20
+                                                                 Department of Physics, University of Jyväskylä, PB 35(YFL) FIN-40351 Jyväskylä, Finland
+                                                           21
+                                                              Facility for Rare Isotope Beams, Michigan State University, East Lansing, Michigan 48824, USA
+                                                      22
+                                                         Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan 48824, USA
+                                                                             23
+                                                                                Institut für Kernchemie, Universität Mainz, D-55128 Mainz, Germany
+                                                                          24
+                                                                             Institut für Theoretische Physik, Universität Erlangen, Erlangen, Germany
+                                                25
+                                                   Institut de Physique Nucléaire, CNRS-IN2P3, Université Paris-Sud, Université Paris-Saclay, 91406 Orsay, France
+                                                                                                          (Dated: April 17, 2025)
+                                                          Nuclear charge radii of neutron-rich 47−49 Sc isotopes were measured using collinear laser
+                                                        spectroscopy at CERN-ISOLDE. The new data reveal that the charge radii of scandium isotopes
+                                                        exhibit a distinct trend between N = 20 and N = 28, with 41 Sc and 49 Sc isotopes having similar
+                                                        values, mirroring the closeness of the charge radii of 40 Ca and 48 Ca. Theoretical models that
+                                                        successfully interpret the radii of calcium isotopes could not account for the observed behavior in
+                                                        scandium radii, in particular the reduced odd-even staggering. Remarkably, the inclusion of the
+                                                        new 49 Sc radius data has unveiled a similar trend in the charge radii of N = 28 isotones and
+                                                        Z = 20 isotopes when adding the neutrons atop the 40 Ca core and the protons atop the 48 Ca core,
+                                                        respectively. We demonstrate that this trend is consistent with the prediction of the seniority model.
+
+
+                                             Nuclear charge radii have provided important infor-             coexistence [3, 4, 11].
+                                           mation on nuclear structure and nuclear models [1–5].
+                                           In particular, high-precision charge radii data across              The nuclear charge radii evolution in the Z = 20 region
+                                           long isotopic chains are essential for understanding inter-       has long been of interest due to its complex and unique
+                                           nucleon forces and the nuclear many-body problem [6–8].           characteristics. A key feature is the arch-like charge radii
+                                           Local variations of the charge radii seen in exotic nuclei        trend in calcium isotopes at 20 ≤ N ≤ 28, with almost
+                                           with large neutron-to-proton asymmetry often indicate             identical radii for 40 Ca and 48 Ca and pronounced odd-
+                                           specific structure effects, such as halo structure [1],           even staggering (OES) [2, 6, 12, 13]. Since its observation
+                                           shell closures [6, 9, 10], nuclear shape evolution and            in 1984 [12], explaining this radii pattern between 40 Ca
+                                                                                                             and 48 Ca has posed a long-standing challenge for nuclear
+                                                                                                                                                                             2
+
+theory, see Refs. [14, 15] for its current interpretation.                    1 6 0 0
+                                                                                                  4 5
+                                                                                                        S c
+Another puzzle is the absence of the expected radii                            1 2 0 0
+kink at the N = 20 shell closure, observed in argon                               8 0 0
+(Z = 18), potassium (Z = 19) and calcium (Z = 20)                                  4 0 0
+chains [2, 6, 12, 14, 16]. This kink, however, emerged                        2 4 0 0             4 7
+                                                                                                        S c
+in scandium (Z = 21) radii at N = 20, with one
+                                                                              1 8 0 0
+proton above the Z = 20 shell closure [17], prompting
+                                                                              1 2 0 0
+further theoretical developments. Why do scandium radii
+at N = 20 differ so from their neighbors? Do these                               6 0 0
+
+differences present across the scandium isotopic chain           C o u n ts   1 6 0 0             4 8
+                                                                                                        S c
+from N = 20 to N = 28? How do the radii of N = 28                             1 2 0 0
+
+isotones with protons in 0f7/2 orbit compared to Z = 20                          8 0 0
+isotopes with neutrons in 0f7/2 orbit, well-isolated from                        4 0 0
+its neighboring orbitals by magic numbers 20 and 28? To                          3 0 0            4 9
+                                                                                                        S c
+answer these questions, new charge radii measurements
+                                                                                 2 0 0
+for scandium isotopes near the N = 28 shell closure are
+required.                                                                        1 0 0
+
+   In this letter, we report the charge radii measurement                               0
+                                                                                               -4 0 0 0       -2 0 0 0         0          2 0 0 0       4 0 0 0   6 0 0 0
+of neutron-rich scandium isotopes up to N = 28 using
+                                                                                                                   R e la tiv e F re q u e n c y (M H z )
+collinear laser spectroscopy (COLLAPS) at ISOLDE-
+                                                               FIG. 1. Hyperfine structure spectra of 45,47−49 Sc isotopes fitted
+CERN. Combined with previous data around N =                   with a Voigt line profile (red solid line).
+20 [17–19], our measurements complete the charge radius
+evolution of scandium isotopes between N = 20 and              All isotopes were measured alternately with the reference
+N = 28. The data reveal a distinct pattern with nearly-        isotope 45 Sc to compensate for remaining velocity or
+identical sizes for 41 Sc and 49 Sc. Additionally, new 49 Sc   frequency excursions.
+radius provide a key datum for N = 28 isotones, where             Figure 1 shows typical hfs spectra for 45,47−49 Sc
+protons occupy the 0f7/2 orbit. Our results show that          isotopes, fitted using a Voigt profile in SATLAS pack-
+the radii of N = 28 isotones exhibit a similar arch-           age [25]. The extracted hfs parameters of odd-A scan-
+like proton number dependence, mirroring the neutrons-         dium isotopes were reported in Ref. [20], while those for
+dependent trend in calcium. The experimental data are          even-A scandium isotopes will be detailed in a future
+confronted with nuclear density functional theory (DFT)        publication. Isotope shifts δν A,45 = ν A - ν 45 of 44−49 Sc
+and valence-space in-medium similarity renormalization         isotopes extracted from center-of-gravity (COG) ν A with
+group (VS-IMSRG) calculations.                                 respect to ν 45 of the reference isotope 45 Sc, are presented
+   Details of the experiment have been described previ-        in Table I. The changes in mean-square charge radii
+ously in Ref. [20]. In brief, radioactive Sc isotopes were     δ⟨r2 ⟩A,45 could then be deduced via
+produced by impinging 1.4-GeV protons onto a thick                                                                       MA − M45
+Ta-foil target at ISOLDE-CERN and selectively ionized                                       δν A,45 = KMS                         + F δ⟨r2 ⟩A,45 .                          (1)
+                                                                                                                          MA M45
+using the resonance ionization laser ion source [21].
+The ions were extracted, accelerated to 40 keV, and            Here, KMS and F are the mass-shift and field-shift
+mass-separated with a high-resolution mass separator.          factors, respectively. And M45 and MA are the atomic
+They were then cooled and bunched in a gas-filled              masses of 45 Sc and A Sc, respectively.
+radio-frequency quadrupole Paul trap [22], providing ion         To calculate δ⟨r2 ⟩A,45 , the atomic factors KMS and
+bunches with a ∼5 µs temporal width after 100-ms               F must be determined from atomic theory as only one
+accumulation. The bunched ions delivered to COLLAPS            stable isotope 45 Sc is available. In this work, F was
+setup were resonantly excited via 3d4s 3D1 → 3d4p 3F2          calculated with the relativistic Fock-space coupled cluster
+transition using a cw frequency-doubled Ti:Sapphire            method (FSCC) [23, 26] in the DIRAC program [27],
+laser at 364.3 nm. Long-term laser-frequency stabiliza-        while KMS was predicted using configuration interaction
+tion was achieved with a high-accuracy wavemeter kept          with many-body perturbation theory (CI+MBPT) [24]
+at a constant environmental temperature. The waveme-           within the AMBIT program [28]. The closed-shell
+ter is calibrated in real time by a diode laser locked to      Sc3+ [Ar] electron configuration was used for the Dirac-
+a hyperfine transition of 87 Rb. The ion velocity was          Hartree-Fock reference state for both methods. The two-
+tuned to match the Doppler-shifted laser frequency for         particle FSCC sector was employed in the F calculations
+the studied Sc+ transition. Fluorescence photons emitted       where two electrons were added to the reference state
+from the laser-excited scandium ions were detected by          to reach the [Ar]3d4s states of Sc+ . The intermediate
+photomultipliers and counted as a function of the tuning       Hamiltonian (IH) technique [29] was used to aid conver-
+velocity to obtain the hyperfine structure (hfs) spectra.      gence, and the two electrons could occupy orbits in a
+                                                                                                                                            3
+
+
+TABLE I. Isotope shifts δν A,45 , changes in mean-squared charge radii δ⟨r2 ⟩A,45 , and charge radii Rch of 44−49 Sc obtained in this work (in
+bold). Statistical errors are in parentheses, while systematic errors in curly brackets account for the uncertainty in atomic factors KMS
+and F calculated by atomic theory [23, 24]. Value for δν A,45 in the 3d4s 3D2 → 3d4p 3F3 transition and δ⟨r2 ⟩A,45 for 40–46 Sc are from
+Refs. [17–19]. For compatibility, the values in column 5 and 6 are recalculated from the reported δν A,45 in literature and atomic F and
+KMS factors calculated in this work. Note that the spin and parity of the ground and isomeric states of 40−49 Sc are known from NNDC
+and confirmed through the hfs spectra measurements.
+
+                                               3d4s 3D2 → 3d4p 3F3                              3d4s 3D1 → 3d4p 3F2
+ A      Iπ    δν A,45          δ⟨r2 ⟩A,45 [17]                Recalculated              δν A,45          δ⟨r2 ⟩A,45          Rch
+              (MHz)            (fm2 )              δ⟨r2 ⟩A,45 (fm2 )   Rch (fm)         (MHz)            (fm2 )              (fm)
+ 40    4−     −1594 (8) [17]   −0.226 (22) {175} −0.197 (21) {371} 3.518 (3) {53}
+ 41   7/2−    −1199 (4) [17]   −0.305 (10) {137} −0.279 (11) {290} 3.506 (2) {41}
+ 42    0+     −985 (11) [18]   +0.076 (31) {100} +0.082 (29) {212} 3.558 (4) {30}
+42m    7+     −911 (5) [19]    −0.134 (34) {100} −0.115 (13) {212} 3.530 (2) {30}
+ 43   7/2−    −631 (5) [18]    +0.019 (14) {65} +0.025 (13) {138} 3.549 (2) {20}
+ 44    2+     −287 (4) [18]    −0.051 (11) {32} −0.044 (11) {68} 3.540 (2) {10}         –289.3 (13)     –0.029 (3) {68}      3.542 (1) {10}
+44m    6+     −262 (6) [18]    −0.122 (16) {32} −0.111 (16) {68} 3.530 (2) {10}         –260.0 (7)      –0.107 (2) {68}      3.531 (1) {10}
+45m   3/2+    −66 (2) [18]     +0.187 (6) {6}      +0.177 (5) {6}      3.571 (1) {3}
+ 46    4+     +336 (3) [18]    −0.124 (9) {31}     −0.120 (8) {65}     3.529 (1) {10}   +308.8 (6)      –0.056 (2) {65}      3.538 (1) {10}
+ 47   7/2−                                                                              +614.1 (6)      –0.137 (2) {127}     3.526 (1) {18}
+ 48    6+                                                                               +916.2 (6)      –0.239 (2) {186}     3.512 (1) {27}
+ 49   7/2−                                                                              +1186.6 (11)    –0.286 (3) {243}     3.505 (1) {35}
+
+
+
+model space consisting of the 3d4s4p(4d5s5p4f 5d6s6p)                    using multiconfiguration Dirac-Hartree-Fock (MCDHF)
+orbits, with the IH space in parentheses. Dyall’s 4z basis               method [17–19]. To obtain a self-consistent set of scan-
+set [30] consisting of 31s21p13d8f 6g3h basis functions                  dium charge radii combing the δν A,45 measured in this
+was used, including core correlating functions and a layer               work and those in the literature [17–19], we performed
+of diffuse functions. All electrons were correlated and                  calculations using FSCC and CI+MBPT for both ionic
+the virtual space was cut off at 200 a.u. A Gaussian                     transitions. The results are shown in Table II, together
+nuclear charge distribution [31, 32] was used and F                      with those used in Ref. [17]. Using the newly-calculated
+was computed from the numerical derivative of energy                     KMS and F factors, we obtained δ⟨r2 ⟩A,45 and Rch for
+calculations at different r2 values. For the CI+MBPT                     44−49
+                                                                               Sc isotopes (this work) and reevaluated those for
+                                                                         40−46
+calculations, a B-spline basis was used, and CI included                       Sc [17–19], as summarized in Table I. The Rch of
+single and double excitations from the 3d4s, 3d2 , 4s2 ,                 radioactive isotopes was calculated using the reference
+3d4p, 4s4p, 3d5s, 3d4d configurations up to 20spdf g,                    value Rch (45 Sc) = 3.5459(25) fm [35]. The uncertainty
+while the MBPT basis consisting of 40spdf gh was used to                 in the reference value was taken into account in the
+treat core-valence correlations and included up to three-                systematic error of the derived Rch values (Table I).
+body MBPT diagrams. KMS was calculated using the                         Charge radii Rch and δ⟨r2 ⟩A,49 = δ⟨r2 ⟩A,45 − δ⟨r2 ⟩49,45
+finite field method, where either the normal or specific                 of 40−49 Sc are shown in Fig. 2. A notable discrepancy
+mass shift operator is added to the Hamiltonian. The                     is observed between the 46 Sc radius calculated from
+uncertainty was estimated by analyzing contributions                     δν A,45 [18, 36] and that obtained in this work. This is
+from different computational parameters [32–34], such as                 likely due to the low statistics of the not-fully-resolved
+the limited size of the basis set, higher-order correlation              and incomplete hfs spectrum of 46 Sc in Ref. [36].
+effects and the relativistic Gaunt term. Further details
+                                                                            With these new results, we can now investigate the
+are in Ref. [32] and references therein.
+                                                                         overall charge radii behavior of isotopes with Z = 20 ± 1
+                                                                         and N = 20 − 28, where valence neutrons occupy the
+TABLE II. Calculated F and KMS factors for two scandium                  0f7/2 shell-model orbit. Figure 2(a) compares the exper-
+ion transitions using FSCC and CI+MBPT. For comparison, the              imental Rch of 40−49 Sc, 39−48 Ca [6, 14] and 38−47 K [2].
+atomic factors calculated with MCDHF method [17] are also                Several new features emerge in addition to the puzzling
+included.                                                                radii kink at N = 20 in scandium [17] which is not seen in
+Transition                     F (MHz/fm2 )         KMS (GHz·u)          potassium and calcium. Most remarkably, the radii trend
+3d4s 3D2 → 3d4p 3F3            −373 (12)            602 (50)             of even-N scandium isotopes resembles the one seen in
+                               −352 (12) [17]       604 (22) [17]        calcium above N = 20. This characteristic trend between
+3d4s 3D1 → 3d4p 3F2            −373 (12)            595 (50)             N = 20 and N = 28 is not observed in the potassium
+                                                                         chain. Another notable feature is that the considerable
+                                                                         OES seen in calcium charge radii is much less pronounced
+   The δν A,45 of 3d4s 3D2 → 3d4p 3F3 ionic transi-
+                                                                         in both scandium and potassium.
+tion are available in the literature for 40−46 Sc isotopes,
+with the corresponding KMS and F factors calculated                         To get a better understanding on the observed trend
+                                                                                                                                                                           4
+
+                                    (a )                                                                         underestimates both OES and differential radii.
+                      3 .5 7
+                                                                                                                    The      VS-IMSRG          calculations       use     the
+                                                                                                                 ∆NNLOGO (394) [42] chiral interaction, which has
+                      3 .5 4
+                                                                                                                 reasonably reproduced the differential charge radii of
+                                                                                                                 potassium [2] and the semi-magic nickel isotopes [8].
+    R ch (fm )
+                      3 .5 1
+                                                                                                                 Following the same methodology and parameters as
+                                                                                                                 Ref. [17], we decoupled a 1s1/2 0d3/2 0f7/2 1p3/2 valence-
+                      3 .4 8
+                                                                                                                 space Hamiltonian above a 28 Si core to capture the
+                      3 .4 5
+                                                                                                                 influence of cross-shell excitation from Z = N = 20
+                                                                                                                 magic shell gap. As seen in Fig. 2(b), VS-IMSRG
+                                                                  S c ( lit.)              S c (th is w o rk )
+                      3 .4 2                                     C a (Z = 2 0 )             K (Z = 1 9 )
+                                                                                                                 predicts almost constant radii for scandium between
+                                    (b )                        F y ( ∆r , H F B )           F y (IV P )         N = 20 and N = 28.
+                                                                 ∆N N L O G O                                       Summarizing the results in Fig. 2(b), we conclude that
+                            0 .4                                                                                 the current nuclear models used to describe neighboring
+                                                                                                                 isotopic chains with a considerable success [2], fail in
+                                                                                                                 reproducing the observed differential radii trend for
+         )
+      2
+                            0 .2
+
+
+    δ〈r 2 〉A , 4 9 ( f m
+                                                                                                                 scandium isotopes with 19 ≤ N ≤ 28.
+                            0 .0                                                                                    Motivated by the characteristic trend of calcium radii
+                                                                                                                 in Fig. 2(a) with neutrons filling the 0f7/2 orbit, it is
+                           - 0 .2                                                                                interesting to investigate the charge radii of the semi-
+                                                                                                                 magic N = 28 isotones with protons filling the 0f7/2
+                                                                                                                 orbit. To gain more insights into the underlying coupling
+                           - 0 .4
+                                           2 0   2 2               2 4               2 6                 2 8
+                                                                                                                 scheme, we show in Fig. 3(a,b) the single-particle energy
+                                                   N e u tro n n u m b e r N                                     splitting at the Fermi level ∆e [43, 44] deduced from
+FIG. 2. (a) Charge radii Rch of 40−49 Sc, 39−48 Ca [6, 14], and                                                  experimental one-nucleon separation energies [45] for
+38−47 K [2].  The grey and red shaded bands represent systematic                                                 Z = 20 isotopes and N = 28 isotones. Since ∆e
+uncertainties in the scandium radii calculated from δν A,45 of                                                   around 40 Ca and 56 Ni can be affected by the Wigner
+3d4s 3D1 → 3d4p 3F2 and 3d4s 3D2 → 3d4p 3F3 transitions,                                                         energy, we show the results with and without the Wigner-
+respectively. These uncertainties arise from the KMS and F factors
+shown in Tab. II, as well as from the uncertainty in reference value                                             energy correction [43]. As expected, ∆e is large at the
+Rch (45 Sc). For potassium and calcium radii, only statistical errors                                            magic numbers 20 and 28, and is fairly constant and
+are included. (b) δ⟨r2 ⟩A,49 of 40−49 Sc compared to theoretical                                                 reduced within the 0f7/2 shell. Figure 3(c,d) shows
+predictions from Fy(∆r, HFB), Fy(IVP), and VS-IMSRG using
+                                                                                                                 the experimental transition probabilities B(E2 ↑) and
+using ∆NNLOGO . The uncertainties for Fy(IVP) results are
+shown with a green shaded band, with the darker green indicating                                                 spectroscopic quadrupole moments Qs . The similarity of
+statistical uncertainties only.                                                                                  the trends reflects the gradual filling of 0f7/2 neutron and
+                                                                                                                 proton orbitals. It is seen that the quadrupole transition
+in scandium radii, we performed calculations using DFT                                                           probability nicely follow the behavior expected from the
+and VS-IMSRG method.                                                                                             seniority scheme. Namely, at mid-shell (N = 24) the
+   The DFT calculations were performed using two                                                                 B(E2 ↑) values reach a maximum and the Qs are close
+Fayans energy density functional parametrizations                                                                to zero [20, 46, 47].
+Fy(∆r, HFB) [37] and Fy(IVP) [38]. The Fy(∆r,                                                                       According to the seniority picture, differential radii
+HFB) [37] has been successful in understanding the                                                               for a given semi-magic isotopic chain follow a simple
+charge radii of nearly-closed shell nuclei (e.g. K [2],                                                          parabolic pattern [49, 50]:
+Ca [14], Ni (Z = 28) [8, 9], Cu (Z = 29) [7],
+Cd (Z = 48) [39], Sn (Z = 50) [10]) and the open-shell                                                                                            1
+                                                                                                                        2 Am ,Am +n
+                                                                                                                     δ⟨rch ⟩        = an + bn2 + c [(−1)n − 1] ,         (2)
+nuclei (e.g. Ge (Z = 32) [40] and Pd (Z = 46) [41]).                                                                                              2
+The Fy(IVP) is a new functional aiming to capture the                                                            where n is the nucleon number above the shell closure
+isovector pairing correlations [38]. The calculations were                                                       at N = Nm in the magic nucleus Am , and a, b, and
+performed with an axially deformed DFT solver, which                                                             c are constants. The parameter c describes the OES.
+allowed nuclear deformations and time-odd polarization                                                           Recently, the adequacy of the seniority or generalized-
+for odd-Z and odd-N nuclei. For more details on                                                                  seniority expression (2) was successfully tested in this
+Fayans DFT methodology and calculations, see Ref. [17].                                                          region [51]. With the 49 Sc radius measured in this work,
+As shown in Fig. 2(b), the Fy(∆r, HFB) calculations                                                              testing the seniority scheme for charge radii of Z = 20
+                             N,28
+partially capture the δ r2        trend of scandium when                                                         isotopes and N = 28 isotones now becomes possible.
+approaching N = 28, although it overestimates the OES                                                               To better visualize the local variations in the radius
+                                                                                                                                                  2
+and underestimates the differential radii around N = 20,                                                         trend, relative charge radii ∆rch  was proposed [52] by
+as already noted in Ref. [17]. The functional Fy(IVP)                                                            subtracting a value obtained from linear interpolation
+                                                                                                                                                                                                                                    5
+
+                                        5
+                                                                                 (a ) (b )                                                                                  fm2 ) are: a = 0.132(7), b = −0.017(1), and c = 0.112(10)
+                                                                                                                                                                            for Z = 20 isotopes, and a = 0.148(9), b = −0.018(1),
+                                        4
+                                                                                                                                                                            and c = 0.127(11) for N = 28 isotones. For both chains,
+
+                         ∆e ( M e V )
+                                        3                                                                                                                                   the seniority model provides an excellent description of
+                                                                                                                                                                            experimental charge radii, consistent with ∆e, B(E2 ↑)
+                                        2
+                                                                                                                                                                            and Qs data. Interestingly, the parameters a, b, c for
+                                        1
+                                                                                                                                   A M E 2 0 2 0                            protons and neutrons in the 0f7/2 shell agree within
+                                        0
+                                                                                                                                    A M E 2 0 2 0 - E w
+                                                                                                                                                                            the uncertainties, suggesting the proton and neutron
+                            0 .0 6                                               (c ) (d )                                                                0 .2              monopole polarization effects are very similar.
+                                                                                                                                                                                                    2
+                            0 .0 4                                                                                                                        0 .1
+                                                                                                                                                                               The behavior of ∆rch     for Z = 20 isotopes and
+                                                                                                                                                                            N = 28 isotones is nicely captured by Fy(∆r, HFB)
+
+B ( E 2 ↑) ( e 2 b 2 )
+                            0 .0 2                                                                                                                                 (e b )   and Fy(IVP) models, consistent with Ref. [51], but
+                                                                                                                                                          0 .0        s
+                                                                                                                                            B ( E 2 ↑)
+                                                                                                                                                                   Q
+                                                                                                                                                                            is largely underestimated by the ab initio VS-IMSRG
+                            0 .0 0                                                                                                          Q   s
+                                                                                                                                                          - 0 .1            calculations with ∆NNLOGO interaction. This suggests
+                         - 0 .0 2                                                                                                                                           that the valence pairing and quadrupole interactions in
+                                                   Z = 2 0 is o to p e s                                       N = 2 8 is o to n e s                      - 0 .2            our Fayans DFT models align well with the seniority
+                                                                                 (e ) (f)
+                               0 .3                                                  F y ( ∆r , H F B )
+                                                                                                                                                                            scheme. Despite years of development, current ab initio
+                                                                                      F y (IV P )                                                                           calculations have made only slight improvements in
+                                                                                       ∆N N L O G O
+         2
+            )
+                               0 .2                                                    S e n io rity lim it                                                                 reproducing the distinct radii trends of calcium and
+      ∆r 2c h ( f m
+                                                                                                 E x p .                                                                    scandium isotopes as well as the N = 28 isotones, as
+                               0 .1
+                                                                                                                                                                            shown in Fig. 2, Fig. 3 and Refs. [17, 51]. We also
+                               0 .0                                                                                                                                         note that all the non-implausible chiral interactions from
+                                                                                                              th is w o rk                                                  Ref. [54] with the same VS-IMSRG calculations failed
+                         - 0 .1 5
+                                            2 0   2 2        2 4         2 6   2 8               2 0           2 2           2 4     2 6            2 8
+                                                                                                                                                                            to reproduce the calcium radii trend. Thus further
+                                                  N e u tro n n u m b e r N                                    P ro to n n u m b e r Z                                      advancements in many-body methods and additional
+                                                                                                                                                                            experimental measurements remain essential.
+FIG. 3.       (a-b) Single-particle energy-splitting at the Fermi
+                                                                                                                                                                               Charge radii of 44−49 Sc isotopes were determined
+level ∆e [43] calculated from experimental one-particle separation
+energy [45] with and without the Wigner-energy correction along                                                                                                             using collinear laser spectroscopy. Together with the
+the Z = 20 isotopic and N = 28 isotonic chains. (c-d) Experimental                                                                                                          data of 40−46 Sc isotopes [17–19], the scandium radii
+B(E2 ↑) and Qs , taken from NNDC and Refs. [20, 46], respectively.                                                                                                          trend reveals several intricate features: an unexplained
+(e-f) Relative charge radii ∆rch2 for Z = 20 isotopes and N = 28
+
+isotones, compared with theoretical calculations. The seniority
+                                                                                                                                                                            behavior around N = 20 − 22, nearly equal charge radii
+limit results obtained by fitting the experimental data using Eq. 2                                                                                                         for 41 Sc and 49 Sc, and the suppressed OES compared
+are marked by stars. Experimental radii of 40−48 Ca, 50 Ti, 51 V,                                                                                                           to calcium. Current state-of-the-art nuclear theories,
+52 Cr, 53 Mn, 54 Fe and 56 Ni are taken from Refs. [6, 9, 35, 48]. See
+                                                                                                                                                                            including Fayans DFT and VS-IMSRG, are unable to
+text for details.
+                                                                                                                                                                            fully reproduce this trend, highlighting the need for
+between the two doubly-magic nuclei (40 Ca, 48 Ca for Z =                                                                                                                   further theoretical improvements. To study the effect of
+20 isotopes, and 48 Ca, 56 Ni for N = 28 isotones). For the                                                                                                                 the 0f7/2 shell occupation in semi-magic Z = 20 isotopes
+                       2     2    2
+                               −r40                                                                                                                                         and N = 28 isotones, we analyzed the relative charge
+Z = 20 isotopes, ∆rch     = rA      Ca as r40 Ca ≈ r48 Ca . The                                                                                                                      2
+similarity in charge radii of Ca and 48 Ca comes from
+                                40                                                                                                                                          radii ∆rch . Remarkably, the radii of N = 28 isotones
+the neutron charge distribution and the neutron spin-                                                                                                                       exhibit a seniority-limit pattern almost identical to that
+orbit density, which produce a negative contribution to                                                                                                                     of the calcium chain. This feature, nicely captured by
+the charge density in 48 Ca [15, 53]. For the N = 28                                                                                                                        the DFT calculation using Fy(∆r, HFB) and Fy(IVP),
+isotones, r56 Ni > r48 Ca due to the larger mass of 56 Ni and                                                                                                               strongly supports the validity of the seniority coupling
+the rapid rise of the spin-orbit charge radius correction                                                                                                                   scheme in this region.
+between 48 Ca and 56 Ni [15]. Consequently, we normalize
+   2
+∆rch  so that it vanishes for 56 Ni:
+                                    2        2                                                                                                                                We acknowledge the support of the ISOLDE collab-
+                                       Ni − r48 Ca
+                                                      
+      2       2            2       r56
+   ∆rch  = rA=48+n     − r48 Ca +                  × n   . (3)                                                                                                              oration and technical teams. This work was supported
+                                          8
+                                                                                                                                                                            in part by the National Key R&D Program of China
+                                      2
+Figures 3(e,f) show the resulting ∆rch   trends. Like in the                                                                                                                (Contract Nos. 2023YFA1606403, 2022YFA1605100), the
+                                                          2
+case of the quadrupole E2 operator, the behavior of ∆rch                                                                                                                    National Natural Science Foundation of China (Nos:
+is very similar for protons and neutrons occupying the                                                                                                                      12027809, 12305122), New Cornerstone Science Foun-
+0f7/2 shell. To further illustrate this point, we optimized                                                                                                                 dation through the XPLORER PRIZE; the Max-Planck
+the parameters of the seniority-limit expression (2) to ex-                                                                                                                 Society, the BMBF under Contracts No. 05P18RDCIA,
+                2
+perimental ∆rch   . The resulting parameters a, b, c (all in                                                                                                                and 05P21RDCI1; the BriX Research Program No.
+                                                                                                                                  6
+
+P7/12, FWO-Vlaanderen (Belgium) No. G080022N,                            Lett. 129, 132501 (2022).
+GOA 15/010 and C1/22/104 from KU Leuven; the                        [10] C. Gorges, L. V. Rodrı́guez, D. L. Balabanski, et al.,
+UK Science and Technology Facilities Council grants                      Phys. Rev. Lett. 122, 192502 (2019).
+ST/L005794/1 and ST/P004598/1; ERC Consolidator                     [11] J. G. Cubiss, A. N. Andreyev, A. E. Barzakh, et al., Phys.
+                                                                         Rev. Lett. 131, 202501 (2023).
+Grant No. 648381 (FNPMLS); the NSF grant PHY-                       [12] C. W. P. Palmer, P. E. G. Baird, S. A. Blundell, et al.,
+1068217; the U.S. Department of Energy, Office of                        J. Phys. B: Atom. Mol. Phys. 17, 2197 (1984).
+Science, Office of Nuclear Physics under grants DE-                 [13] K. Blaum, W. Geithner, J. Lassen, et al., Nucl. Phys. A
+SC0013365, DE-SC0023175, DE-SC0021176 (Office of                         799, 30 (2008).
+Advanced Scientific Computing Research and Office of                [14] A. J. Miller, K. Minamisono, A. Klose, et al., Nat. Phys.
+Nuclear Physics, Scientific Discovery through Advanced                   15, 432 (2019).
+Computing), SciDAC-5 (NUCLEI collaboration) and                     [15] P.-G. Reinhard and W. Nazarewicz, Phys. Rev. C 103,
+                                                                         054310 (2021).
+DE-AC05-00OR22725; the Deutsche Forschungsgemein-                   [16] D. M. Rossi, K. Minamisono, H. B. Asberry, et al., Phys.
+schaft (DFG, German Research Foundation) – Project-                      Rev. C 92, 014305 (2015).
+ID 279384907 – SFB 1245, the Helmholtz International                [17] K. König, S. Fritzsche, G. Hagen, et al., Phys. Rev. Lett.
+Center for FAIR (HIC for FAIR); Dutch Research Coun-                     131, 102501 (2023).
+cil (NWO) project number Vi.Vidi.192.088 and LISA:                  [18] M. Avgoulea, Y. P. Gangrsky, K. P. Marinova, et al., J.
+European Union’s H2020 Framework Programme under                         Phys. G: Nucl. Part. Phys. 38, 025104 (2011).
+grant agreement no. 861198; Academy of Finland under                [19] Á. Koszorús, L. Vormawah, R. Beerwerth, et al., Phys.
+                                                                         Lett. B 819, 136439 (2021).
+the Academy Project No. 339243; the EU Horizon2020
+                                                                    [20] S. W. Bai, Á. Koszorús, B. S. Hu, et al., Phys. Lett. B
+research and innovation programme through ENSAR2
+                                                                         829, 137064 (2022).
+(No. 654002), NSERC under grants SAPIN-2018-00027                   [21] V. N. Fedosseev, L.-E. Berg, D. V. Fedorov, et al., Rev.
+and RGPAS-2018-522453, the Arthur B. McDonald                            Sci. Instrum. 83, 02A903 (2012).
+Canadian Astroparticle Physics Research Institute, and              [22] E. Mané, J. Billowes, P. Campbell, et al., Eur. Phys. J.
+JST ERATO Grant No. JPMJER2304, Japan. VS-                               A 42, 503 (2009).
+IMSRG computations were performed with an allocation                [23] L. Visscher, E. Eliav, and U. Kaldor, J. Chem. Phys.
+of computing resources on Cedar at WestGrid and Com-                     115, 9720 (2001).
+                                                                    [24] V. A. Dzuba, V. V. Flambaum, and M. G. Kozlov, Phys.
+pute Canada and on Cygnus and Pegasus provided by
+                                                                         Rev. A 54, 3948 (1996).
+Multidisciplinary Cooperative Research Program in Cen-              [25] W. Gins, R. de Groote, M. Bissell, et al., Comput. Phys.
+ter for Computational Sciences, University of Tsukuba.                   Commun. 222, 286 (2018).
+For the FSCC and CI+MBPT calculations we thank the                  [26] U. Kaldor and E. Eliav, Adv. Quantum Chem., 31, 313
+Center for Information Technology of the University of                   (1998).
+Groningen for their support and for providing access to             [27] A. S. P. Gomes, T. Saue, L. Visscher, et al., “DIRAC19,”
+the Peregrine and Hábrók high performance computing                     (2019).
+                                                                    [28] E. Kahl and J. Berengut, Comput. Phys. Commun. 238,
+clusters. we acknowledge the CSC-IT Center for Sci-
+                                                                         232 (2019).
+ence Ltd., Finland, for the allocation of computational             [29] A. Landau, E. Eliav, and U. Kaldor, Adv. Quantum
+resources for DFT calculations.                                          Chem. 39, 171 (2001).
+                                                                    [30] K. Dyall and A. Gomes, manuscript in preparation.
+                                                                    [31] L. Visscher and K. Dyall, At. Data Nucl. Data Tables
+                                                                         67, 207 (1997).
+                                                                    [32] F. P. Gustafsson, C. M. Ricketts, M. L. Reitsma, et al.,
+  ∗
+     xiaofei.yang@pku.edu.cn                                             Phys. Rev. A 102, 052812 (2020).
+ [1] R. Sánchez, W. Nörtershäuser, G. Ewald, et al., Phys.       [33] A. Kanellakopoulos, X. F. Yang, M. L. Bissell, et al.,
+     Rev. Lett. 96, 033002 (2006).                                       Phys. Rev. C 102, 054331 (2020).
+ [2] A. Koszorús, X. F. Yang, W. G. Jiang, et al., Nat. Phys.      [34] S. M. Udrescu, A. J. Brinson, R. F. Garcia Ruiz, et al.,
+     17, 439 (2021).                                                     Phys. Rev. Lett. 127, 033001 (2021).
+ [3] X. F. Yang, C. Wraith, L. Xie, et al., Phys. Rev. Lett.        [35] I. Angeli and K. Marinova, At. Data Nucl. Data Tables
+     116, 182502 (2016).                                                 99, 69 (2013).
+ [4] B. A. Marsh, T. D. Goodacre, S. Sels, et al., Nat. Phys.       [36] Y. Gangrsky, K. Marinova, S. Zemlyanoi, et al., Hyper-
+     14, 1163 (2018).                                                    fine Interact. 171, 209 (2006).
+ [5] Y. Ye, X. Yang, H. Sakurai, and B. Hu, Nat. Rev. Phys.         [37] P.-G. Reinhard and W. Nazarewicz, Phys. Rev. C 95,
+     7, 21 (2025).                                                       064328 (2017).
+ [6] R. F. Garcia Ruiz, M. L. Bissell, K. Blaum, et al., Nat.       [38] J. Karthein, C. M. Ricketts, R. F. G. Ruiz, et al., Nat.
+     Phys. 12, 594 (2016).                                               Phys. 20, 1719 (2024).
+ [7] R. P. de Groote, J. Billowes, C. L. Binnersley, et al., Nat.   [39] M. Hammen, W. Nörtershäuser, D. L. Balabanski, et al.,
+     Phys. 16, 620 (2020).                                               Phys. Rev. Lett. 121, 102501 (2018).
+ [8] S. Malbrunot-Ettenauer, S. Kaufmann, S. Bacca, et al.,         [40] S. Wang, A. Kanellakopoulos, X. Yang, et al., Phys. Lett.
+     Phys. Rev. Lett. 128, 022502 (2022).                                B 856, 138867 (2024).
+ [9] F. Sommer, K. König, D. M. Rossi, et al., Phys. Rev.          [41] S. Geldhof, M. Kortelainen, O. Beliuskina, et al., Phys.
+                                                                                                                             7
+
+     Rev. Lett. 128, 152501 (2022).                               [48] H. Heylen, C. Babcock, R. Beerwerth, et al., Phys. Rev.
+[42] W. G. Jiang, A. Ekström, C. Forssén, et al., Phys. Rev.         C 94, 054321 (2016).
+     C 102, 054301 (2020).                                        [49] L. Zamick, Ann. Phys. 66, 784 (1971).
+[43] L. Buskirk, K. Godbey, W. Nazarewicz, and W. Satula,         [50] I. Talmi, Nucl. Phys. A 423, 189 (1984).
+     Phys. Rev. C 109, 044311 (2024).                             [51] M. Kortelainen, Z. Sun, G. Hagen, et al., Phys. Rev. C
+[44] J. Dobaczewski, P. Magierski, W. Nazarewicz, W. Satula,           105, L021303 (2022).
+     and Z. Szymański, Phys. Rev. C 63, 024308 (2001).           [52] B. A. Brown and K. Minamisono, Phys. Rev. C 106,
+[45] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,              L011304 (2022).
+     Chin. Phys. C 45, 030003 (2021).                             [53] H. Emrich, G. Fricke, G. Mallot, H. Miska, H.-G.
+[46] R. F. Garcia Ruiz, M. L. Bissell, K. Blaum, et al., Phys.         Sieberling, J. Cavedon, B. Frois, and D. Goutte, Nucl.
+     Rev. C 91, 041304(R) (2015).                                      Phys. A 396, 401 (1983).
+[47] X. F. Yang, S. J. Wang, S. G. Wilkins, et al., Prog. Part.   [54] B. S. Hu, W. G. Jiang, T. Miyagi, et al., Nat. Phys. 18,
+     Nucl. Phys. 129, 104005 (2023).                                   1196 (2022).
+

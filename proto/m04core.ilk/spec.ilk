@@ -1,0 +1,75 @@
+#! ilk 0.2
+@ratified no (fidelity port of Binyamin's M04 Full-K GCM kernels; not a physics result)
+@intent M04's five U(N_q)-covariant GCM kernels (upstream 03af72a, trefoil_04_part2_quantum_gcm_z3_to_z7.py):
+        slater_ie_covariant, delta_t_box_unified, delta_t_gordon_perp, r2_ilam_cov and q2_slater_batch, in C. The physics and the
+        formulas are B. T. Bair-Mosheh's; this package only re-arranges the arithmetic. Passing here is fidelity to
+        that Python, not physical accuracy.
+@uses   common.ilk vexp parfor
+
+== primitives
+-- col vsincos : out i32 w[2*n,2] · in f32 x[n] · int n
+\in     sin and cos of n inputs (widened to binary64) by the kernel's own vector polynomials; w holds the n
+        binary64 sines, then the n cosines. The vector exp these kernels also use is column vexp, from common.ilk.
+\law    w.astype(np.int32).view(np.float64)[:, 0] = sincos64(x)
+\ev     rand 8: n ∈ {1, 2, 3, 5, 64, 1000, 4096, 65537}; x ~ U(-1, 1) · tol abs 2.3e-16, rel 0
+        rand 6: n ∈ {5, 64, 1000, 4096, 4097, 65537}; x ~ U(-1000, 1000) · tol abs 2.3e-16, rel 0
+        rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-3000000, 3000000) · tol abs 2.3e-16, rel 0
+\cap    x finite. n*4 writable i32s, 8-byte aligned.
+
+-- col csvd : out i32 w[n+3,2] · in f32 a[n,2*n] · int n · int rank
+\in     the complex singular value decomposition the minors are built on: rows >= rank of a (re, im pairs) are
+        zeroed first. w holds the n singular values descending, then max|U S V^H - a|, max|U^H U - 1| and
+        max|V^H V - 1|, all binary64.
+\law    w.astype(np.int32).view(np.float64)[:, 0] = svcheck(a, rank)
+\ev     rand 12: n ∈ {1, 2, 3, 4, 5, 6, 7, 8}; rank = n; a ~ N(0, 1) · tol abs 5e-14, rel 1e-13
+        rand 12: n ∈ {2, 3, 4, 5, 6, 7, 8}; rank = n - 1; a ~ N(0, 1) · tol abs 5e-14, rel 1e-13
+        rand 8: n ∈ {3, 4, 6, 8}; rank = n // 2; a ~ N(0, 1) · tol abs 5e-14, rel 1e-13
+        rand 2: n ∈ {4, 8}; rank = 0; a ~ N(0, 1) · tol abs 5e-14, rel 0
+\cap    1 <= n <= 8. (n+3)*2 writable i32s, 8-byte aligned.
+
+== kernels
+-- col slater : ptr job -> int
+\in     job points to the m04_job struct of impl/c99/_m04.h (m04core.py builds it): one bra and one ket
+        configuration, nrot rotations and the engine bank. It writes, per rotation, the norm, H with the complete
+        three-body term, H with the four-body inclusion-exclusion form, and V_LS. Rotations run on nthreads threads
+        and each writes only its own slot, so the result does not depend on the thread count. Returns 0 ok, 1 bad
+        size, 2 out of memory.
+\law    (n_uv, h_c3, h_ie4, v_ls) = upstream slater_ie_covariant on the same arguments, each array within the
+        evidence tolerance times the largest magnitude in that array, that magnitude floored at 1e-6 of the call's
+        Hamiltonian (V_LS vanishes identically in spin-saturated calls, where both return rounding noise).
+\ev     golden 19: calls of the upstream main(): the 4He checks, 2H, 6Li, 7Li, 7Be, 8Be (32 and 576 rotations), 9Be, 10B, 12C, 13C, 14C and both 14N bases · tol abs 0, rel 1e-9
+\cap    1 <= protons, neutrons <= 8, nrot >= 1. All arrays binary64 or complex128, C-contiguous, readable for the
+        call; out and stats written. Runs on common.ilk's pool of up to 255 pthreads, which stay for the life of the
+        library; allocates the tables and, per thread, up
+        to a few tens of MB of scratch. binary64 round-to-nearest ties-to-even, no FP contraction.
+
+-- col box : ptr job -> int
+\in     the sealed-box inertia per rotation, radial or radial plus tangential (flags), with the nc gated packets
+        and the admittance differences the caller computed.
+\law    out = upstream delta_t_box_unified on the same arguments, within the evidence tolerance times the array's
+        largest magnitude.
+\ev     golden 12: calls of the upstream main() on both the radial and the tangential path · tol abs 0, rel 1e-9
+\cap    as slater; protons + neutrons > 4 is the caller's to check (the binding returns zeros otherwise).
+
+-- col gordon : ptr job -> int
+\in     the unscaled four-centre transverse Gordon sum per rotation, full or rotational only (flags), over the
+        caller's quadrature nodes and weights.
+\law    scaled by the binding's f_bar factors, out = upstream delta_t_gordon_perp on the same arguments, within
+        the evidence tolerance times the array's largest magnitude.
+\ev     golden 8: calls of the upstream main() on both paths · tol abs 0, rel 1e-9
+\cap    as slater; 1 <= quadrature nodes <= 64.
+
+-- col r2 : ptr job -> int
+\in     the centre-of-mass subtracted proton radius squared and I_Lambda per rotation.
+\law    (rp2, ilam) = upstream r2_ilam_cov on the same arguments, within the evidence tolerance times each array's
+        largest magnitude.
+\ev     golden 13: calls of the upstream main() across the nuclei · tol abs 0, rel 1e-9
+\cap    as slater.
+
+-- col q2 : ptr job -> int
+\in     the centre-of-mass subtracted quadrupole transition amplitudes Q_2,nu per rotation, bare and with the two
+        cavity weights, for up to five nu.
+\law    out = upstream q2_slater_batch on the same arguments, each array within the evidence tolerance times its
+        largest magnitude, floored at 1e-6 of the call's largest amplitude (components that vanish by symmetry).
+\ev     golden 6: 12C and 6Li configuration pairs on B(E2) rotation grids of main()'s kind, one and five nu · tol abs 0, rel 1e-9
+\cap    as slater; 1 <= nu <= 5.

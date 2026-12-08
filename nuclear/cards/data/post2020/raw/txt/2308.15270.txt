@@ -1,0 +1,532 @@
+                                           High-precision Penning-trap mass measurements of Cd and In isotopes at JYFLTRAP
+                                                       remove the fluctuations in the two-neutron separation energies
+                                                     A. Jaries,1, ∗ M. Stryjczyk,1, † A. Kankainen,1, ‡ L. Al Ayoubi,1, 2 O. Beliuskina,1 P. Delahaye,3
+                                                   T. Eronen,1 M. Flayol,4 Z. Ge,5, 1 W. Gins,1 M. Hukkanen,1, 4 D. Kahl,6 S. Kujanpää,1 D. Kumar,5
+                                                     I.D. Moore,1 M. Mougeot,1 D.A. Nesterenko,1 S. Nikas,1 H. Penttilä,1 D. Pitman-Weymouth,7
+                                                I. Pohjalainen,1 A. Raggio,1 W. Rattanasakuldilok,1 A. de Roubin,4, § J. Ruotsalainen,1 and V. Virtanen1
+                                                                        1
+                                                                        University of Jyvaskyla, Department of Physics, Accelerator laboratory,
+                                                                            P.O. Box 35(YFL) FI-40014 University of Jyvaskyla, Finland
+                                                                       2
+                                                                         Université Paris Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+                                                               3
+                                                                 GANIL, CEA/DSM-CNRS/IN2P3, Boulevard Henri Becquerel, 14000 Caen, France
+                                                         4
+                                                           Université de Bordeaux, CNRS/IN2P3, LP2I Bordeaux, UMR 5797, F-33170 Gradignan, France
+                                                                  5
+                                                                    GSI Helmholtzzentrum für Schwerionenforschung, 64291 Darmstadt, Germany
+                                                                                   6
+
+
+
+
+arXiv:2308.15270v3 [nucl-ex] 16 Aug 2024
+                                                                                     Extreme Light Infrastructure – Nuclear Physics,
+                                                                          Horia Hulubei National Institute for R&D in Physics and Nuclear
+                                                                           Engineering (IFIN-HH), 077125 Bucharest-Măgurele, Romania
+                                                    7
+                                                      Department of Physics and Astronomy, University of Manchester, Manchester M13 9PL, United Kingdom
+                                                                                               (Dated: August 19, 2024)
+                                                            We report on the first direct mass measurements of the 118,119 Cd and 117−119 In isotopes performed
+                                                          at the Ion Guide Isotope Separator On-Line facility using the JYFLTRAP double Penning trap
+                                                          mass spectrometer. The masses of 117 In and 118 Cd isotopes are in agreement with the literature,
+                                                          while 118,119 In and 119 Cd differ from literature by 49, 13 and 85 keV (6.1, 1.9 and 2.1 standard
+                                                          deviations), respectively. The excitation energy of the 118 In first isomeric state, Ex = 40.3(25) keV,
+                                                          was determined for the first time. The updated mass values removed the fluctuations observed in the
+                                                          two-neutron separation energies and lead to a smoother linear decrease of both isotopic chains. The
+                                                          log(f t) value for the 118 Cd decay is also found to increase from 3.93(6) to 4.089(8). The reported
+                                                          results indicate an absence of significant structural changes around N = 70.
+
+
+                                                              I.      INTRODUCTION                             more precise and accurate methods, such as Penning-
+                                                                                                               Trap Mass Spectrometry (PTMS), are used. PTMS stud-
+                                              One of the most fundamental properties of a nucleus is           ies performed on nuclei away from stability indicated that
+                                           its mass or in other words its binding energy. It contains          many β-decay measurements had underestimated Qβ val-
+                                           a sum of all interactions between constituent protons and           ues [7]. This problem was associated with complex decay
+                                           neutrons. An analysis of mass trends throughout isotopic            schemes and the pandemonium effect [7]. The problem
+                                           chains, e.g. two-neutron separation energies, provides              with the β-decay reliability was also observed around the
+                                           key information regarding changes in nuclear structure of           valley of stability, with a striking example of a pair of sta-
+                                           the ground state. For example, shell closures appear as a           ble nuclei, 102 Pd and 102 Ru. Their Qββ value differs by
+                                           steep decrease in the two-neutron separation energies af-           10 standard deviations (10σ) between the SHIPTRAP
+                                           ter a magic neutron number has been crossed while onset             PTMS study [8] and the decay and reaction studies [7].
+                                           of deformation manifest themselves as kinks in the oth-             An independent JYFLTRAP PTMS measurement [9], in
+                                           erwise smooth, linear decrease of the two-neutron sepa-             agreement with SHIPTRAP, proves the reliability of the
+                                           ration energies (see e.g. Refs. [1–3]). Cadmium (Z = 48)            Penning trap measurements.
+                                           and indium (Z = 49) isotopic chains exhibit small devi-                The masses of neutron-rich isotopes of 120−132 Cd and
+                                           ations to the otherwise linear trend in two-neutron sepa-           120−134
+                                                                                                                        In have been studied with ISOLTRAP at CERN
+                                           ration energies [4]. Atomic masses are also important for           [10–12], JYFLTRAP at the Ion Guide Isotope Separa-
+                                           decay spectroscopy studies. The β-decay energy window               tor On-Line (IGISOL) facility [13–16], Canadian Penning
+                                           Qβ , which is a mass difference between the parent and              Trap (CPT) at Argonne National Laboratory [17, 18] and
+                                           daughter nuclides, is a key ingredient to calculate log(f t)        TITAN at TRIUMF [19–21]. Nonetheless, the masses
+                                           values [5].                                                         of the less exotic species are only known from transfer-
+                                              While decay-energy measurements used to be impor-                reaction [22–24] and β-decay [25, 26] studies. Thus, high-
+                                           tant in the determination of atomic masses [6], nowadays            precision mass measurements are required to determine
+                                                                                                               whether the deviations in mass trends are real effects aris-
+                                                                                                               ing from nuclear structure effects or due to potentially
+                                           ∗ arthur.a.jaries@jyu.fi                                            inaccurate mass values in literature. It should be also
+                                           † marek.m.stryjczyk@jyu.fi                                          noted that the excitation energies of the isomeric states
+                                           ‡ anu.kankainen@jyu.fi                                              in 118 In are currently unknown as the available data were
+                                           § Present address: KU Leuven, Instituut voor Kern- en Stralings-
+                                                                                                               deemed unreliable by the evaluators of the Atomic Mass
+                                             fysica, B-3001 Leuven, Belgium                                    Evaluation 2020 (AME20) [6].
+                                                                                                                                             2
+
+   In this work we report on the first mass measurements                                                              8
+of the neutron-rich 118,119 Cd and 117−119 In isotopes per-
+                                                                        20                                            7
+formed using the JYFLTRAP double Penning trap. The                               118
+                                                                                       Cd+, 118Sn+
+
+
+
+
+                                                                                                                       Number of detected ions
+influence of the newly obtained mass values on binding-
+                                                                                                                      6
+energy trends and log(f t) values is discussed.
+                                                                        10
+                                                                                                                      5
+                                                                                                        118m2
+                                                                                                                In+
+                                                               y (mm)    0                                            4
+          II.   EXPERIMENTAL METHOD
+
+                                                                                                                      3
+   The radioactive species were measured in three inde-
+                                                                        10       In
+                                                                             118m1 +
+pendent experiments performed at the IGISOL facility
+at the University of Jyväskylä. The 118,119 Cd and 119 In
+                                                                                                                      2
+isotopes were produced in proton-induced fission using a                                   In
+                                                                                         118 +
+                                                                                                        Cyclotron     1
+25-MeV proton beam, delivered by the K130 cyclotron,                    20                              Motion
+with a 15-mg/cm2 -thick nat U target for the cadmium iso-
+                                                                              20         10      0 10           20    0
+topes and a 15-mg/cm2 -thick 232 Th target for 119 In. The
+117,118
+        In isotopes were produced in a fusion-evaporation                                     x (mm)
+reaction of a 50-MeV α beam with a 2.2 mg/cm2 -thick
+nat
+    Cd target. In all three experiments the reaction prod-     Figure 1. Projection of the cyclotron motion of 118 In+ ,
+ucts were stopped in a helium-filled gas cell operating        118m1
+                                                                     In+ , 118m2 In+ states and the isobaric contaminants
+                                                               118
+at about 300 mbar during the fission runs and about                Cd+ and 118 Sn+ ions onto the position-sensitive detector
+250 mbar during the fusion-evaporation run. From the           obtained with the PI-ICR technique. The phase accumula-
+gas cell, the ions were extracted, guided through a sex-       tion time was set to tacc = 484 ms and a time-of-flight gate
+tupole ion guide [27], accelerated to 30q kV and separated     of 64-70 µs was used. The position of the center spot is indi-
+with respect to their mass-to-charge ratio A/q by a 55◦        cated with the + symbol.
+dipole magnet. After that, the continuous beam was in-
+jected into the helium buffer gas-filled radio-frequency
+quadrupole cooler-buncher [28]. Finally, from there the        r = νc,ref. /νc between the singly-charged reference ions
+bunched beam was sent into the JYFLTRAP double Pen-            and the ions of interest:
+ning trap mass spectrometer [29].
+                                                                                 M = r(Mref − me ) + me ,                           (1)
+   In the first (purification) trap of JYFLTRAP, the deliv-
+ered ions were cooled, purified and centered using a mass-     where me and Mref are the mass of a free electron and
+selective buffer gas cooling technique [30]. This resulted     the atomic mass of the reference, respectively. For cases
+in the extraction of only the ion of interest while remov-     where the isobaric species were used as a reference, the
+ing the majority of isobaric contaminants. For 118 Cd,         energy difference between them (the Q value) was ex-
+the Ramsey cleaning method [31] with Ramsey excita-            tracted as follows:
+tion patterns (On-Off-On) 5-120-5 ms was used to re-
+move possible contamination of 118 In ions. The purified                         Q = (r − 1)[Mref − me ]c2 ,                        (2)
+ions of interest were sent to the second (measurement)
+trap where their mass-over-charge ratio m/q was deter-         where c is the speed of light in vacuum.
+mined using the phase-imaging ion cyclotron resonance             Contribution from electron binding energies are on
+(PI-ICR) technique [32–35] by measuring their cyclotron        the order of a few eV and have thus been neglected.
+frequency νc = qB/(2πm) in a magnetic field B.                 The measurements of the ion of interest and the ref-
+   In the PI-ICR method, the cyclotron frequency is ex-        erence ion were alternated to account for the tempo-
+tracted based on the phase differences between radial mo-      ral magnetic field fluctuations. To account for possible
+tions of an ion after a phase accumulation time tacc (see      ion-ion interactions, in the case of 117 In+ and 118 Cd+
+Fig. 1). The tacc value was set to 800 and 408 ms for          mass measurements a count-rate class analysis was per-
+118,119
+        Cd and 458, 484 and 363 ms for 117,118,119 In, re-     formed [35, 37, 38], while for the cases with signifi-
+spectively. These times were chosen to avoid an overlap        cantly lower statistics the count rate was limited to one
+between the projections of the ion of interest and possi-      detected ion per bunch. The temporal magnetic field
+ble isobaric contaminants or an isomeric state. The mag-       fluctuation of δB/B = 2.01(25) × 10−12 min−1 ×δt,
+netic field B was determined precisely by measuring a cy-      where δt is the time between the measurements, and sys-
+clotron frequency νc,ref of reference ions, either 133 Cs+ ,   tematic uncertainties due to the magnetron phase ad-
+delivered from the IGISOL offline surface ion source [36]      vancement and the angle error were taken into account
+and whose mass-excess value ∆lit. = −88070.943(8) keV          in the analysis [35]. For cases measured against the
+                                                               133
+[4] is known with high precision, or isobaric species pro-         Cs+ reference ions, a mass-dependent uncertainty of
+duced together with the ion of interest.                       δm r/r = −2.35(81)×10−10 /u×(Mref −M ) and a residual
+   The atomic mass M is connected to the frequency ratio       systematic uncertainty of δres r/r = 9 × 10−9 were also
+                                                                                                                            3
+
+added [35]. A detailed description of systematic effects       5+ states in 118 In, ∆E = 138.29(14) keV1 . Based on this
+in JYFLTRAP can be found in Ref. [35].                         fact, we assign the first and the second isomers as the 5+
+                                                               and the 8− states, respectively, while the 118 In ground
+                                                               state is the 1+ state. This level ordering is in agreement
+                    III.   RESULTS
+                                                               with the one proposed in the NUBASE20 evaluation [39].
+                                                                  The ground state mass excess of 118 In from this work,
+                                                               ∆ = −87277.1(20) keV, is 49(8) keV (6.1σ) lower than
+  The results obtained in this work and their comparison       the literature value (∆lit. = −87228(8) keV [4]) and it
+with the literature values [4, 39] are presented in Table I.   is four times more precise. The Qβ value of the first
+The details are discussed in the following subsections.        isomeric state was known from the β-decay measure-
+                                                               ment (Qβ = 4300(100) keV [48]), however, this result
+                                                               was deemed irregular by the AME20 evaluators and
+                           118,119                             was not used for the mass determination [6]. In this
+                      A.             Cd
+                                                               work, the mass-excess value of the 118 In first isomeric
+   All of the cadmium species reported in this work were       state was determined directly for the first time and it
+measured against the 133 Cs+ reference ions. The mass-         is 107(50) keV lower than the NUBASE20 extrapolation
+excess value of 118 Cd, ∆ = −86690.0(20) keV, is in agree-     [39] while that of the second isomeric state is 108(50)
+ment with the AME20 value (∆lit. = −86702(20) keV              keV lower. It should be noted that the first-isomer
+[4]) based on the Q-value measurement of the                   mass excess, ∆ = −87236.8(16) keV, is in agreement with
+116
+    Cd(t, p)118 Cd reaction [22]. Our new value is 10 times    the literature value for the ground-state mass excess,
+more precise.                                                  ∆lit. = −87228(8) keV [4].
+                                                                  The mass-excess value of 119 In, ∆ = −87712.2(21) keV,
+   At the same time, the 119 Cd ground-state mass ex-
+                                                               was measured against 133 Cs. It differs from AME20
+cess, ∆ = −84064.8(21) keV, is 85 keV (2.1σ) lower than
+                                                               by 13(7) keV (1.9σ) and it is three times more pre-
+the literature value, ∆lit. = −83980(40) keV [4]. A sim-
+                                                               cise. The isomer excitation energy extracted in this work,
+ilar discrepancy of 91 keV was observed for 119 Cdm .
+                                                               Ex = 311.4(35) keV, is in agreement with the more pre-
+The isomer excitation energy extracted in this work,
+                                                               cise NUBASE20 value (Exlit. = 311.37(3) keV [39]).
+Ex = 143.1(31) keV is within 3.4 keV (1.1σ) from the
+precise NUBASE20 value, Exlit. = 146.54(11) keV [39].             The mass of 118 In was determined exclusively from a
+                                                               single transfer reaction study [6] reported in Ref. [24].
+   The mass of 119 Cd in the AME20 evaluation is known
+                                                               The results from this publication have also the biggest
+only from a single β-decay study [26]. This fact can ex-
+                                                               weight (86% [6]) in the 119 In mass determination. The
+plain the discrepancy with our work as this technique
+                                                               remaining 13% is based on the 120 Sn(d,3 He)119 In study
+was shown to be much less accurate compared to the
+                                                               reported in Ref. [23] while the β-decay measurement
+Penning-trap measurements, see e.g. Refs. [40–45].
+                                                               [26] has a weight of about 1%. Our results allow us to
+                                                               conclude that the calibration used in Ref. [24] was most
+                                                               likely not correct. It should be noted that since the mass
+                           117−119
+                      B.             In                        of 119 Cd is partially based on the Qβ (119 In) value [6], our
+                                                               updated 119 In mass value also affects the mass of 119 Cd.
+   The mass of the 117 In ground state was measured
+against the isobaric 117 Snm (∆lit. = −90083.1(5) keV
+[4]) strongly produced in the fusion-evaporation reaction.                         IV.   DISCUSSION
+The extracted Q value of 1140.2(26) keV resulted in the
+mass excess of ∆ = −88942.9(26) keV. It is in agreement          To analyze the influence of the updated mass-excess
+with the AME20 value (∆lit. = −88943(5) keV [4]) based         values, the two-neutron separation energies S2n were cal-
+mostly on the β-decay measurement [25] but it is twice         culated and compared to the AME20 [4] values. They
+more precise.                                                  are defined as:
+   In 118 In all three states known in the litera-
+ture [39] were observed (see Fig.           1) and they                 S2n (Z, N ) = ∆(Z, N − 2) − ∆(Z, N ) + 2∆n ,      (3)
+were measured against the isobaric 118 Sn isotope
+(∆lit. = −91652.8(5) keV [4]). The extracted Q values for      where ∆(Z, N ) is a mass excess of a nucleus with given
+the ground, the first and the second isomeric states are       proton (Z) and neutron (N ) numbers and ∆n is the mass
+4375.7(19), 4416.0(15) and 4554.4(14) keV, respectively,       excess of a free neutron. In addition, the two-neutron
+and they resulted in the mass excesses of −87277.1(20),
+−87236.8(16) and −87098.4(15) keV, respectively.
+   The energy difference between the first and the sec-
+ond isomeric state in 118 In extracted in this work,           1 This  value is a weighted average of 138.2(5) keV from a γ-
+Q(118 Inm2 ) − Q(118 Inm1 ) = 138.4(21) keV, is in a perfect     spectroscopy study [46] and 138.30(15) keV from a conversion-
+agreement with the energy difference between the 8− and          electron study [47].
+                                                                                                                                            4
+
+
+Table I. Nuclides studied in this work together with their half-lives (T1/2 ) and spins and parities (J π ) taken from the literature
+[39]. The frequency ratios r = νc,ref /νc determined using the PI-ICR technique, the reference ions (Ref.), corresponding
+mass-excess values ∆, excitation energies Ex and differences Diff. = ∆ − ∆lit. are tabulated and compared to the literature
+values from Refs. [4, 39]. The # symbol denotes extrapolated mass values based on systematics.
+Nuclide    T1/2         Jπ    Ref.        r = νc,ref /νc       ∆ (keV)                  ∆lit. (keV)    Ex (keV) Ex,lit. (keV) Diff. (keV)
+118
+    Cd     50.3(2) m    0+    133
+                                  Cs      0.887 148 498(16)    −86 690.0(20)            −86 702(20)                           12(20)
+119
+    Cd     2.69(2) m    1/2+ 133 Cs       0.894 693 884(17)    −84 064.8(21)            −83 980(40)                           −85(40)
+119
+    Cdm    2.20(2) m    11/2− 133 Cs      0.894 695 039(18)    −83 921.7(22)            −83 830(40)    143.1(31) 146.54(11)   −91(40)
+117
+    In     43.2(3) m    9/2+ 117 Snm      1.000 010 471(24)    −88 942.9(26)            −88 943(5)                            0(6)
+118
+    In     5.0(5) s     1+    118
+                                  Sn      1.000 039 843(17)    −87 277.1(20)            −87 228(8)                            −49(8)
+118 m1
+    In     4.364(7) m   5+    118
+                                  Sn      1.000 040 210(13)    −87 236.8(16)            −87 130(50)#   40.3(25) 100(50)#      −107(50)#
+118 m2
+    In     8.5(3) s     8−    118
+                                  Sn      1.000 041 470(13)    −87 098.4(15)            −86 990(50)#   178.7(25) 240(50)#a    −108(50)#
+119
+    In     2.4(1) m     9/2+ 133 Cs       0.894 664 421(17)    −87 712.2(21)            −87 699(7)                            −13(7)
+119 m
+    In     18.0(3) m    1/2− 119 In       1.000 002 811(31)    −87 400.9(40)            −87 388(7)     311.4(35) 311.37(3)    −13(8)
+a The energy difference between 118 Inm1 and 118 Inm2 is 138.29(14) keV, see text for details.
+
+
+
+
+shell-gap energies δ2n which show the differences between                                               Mass number A
+the S2n values and are defined as:                                                      114     116       118      120      122     124
+          δ2n (Z, N ) = S2n (Z, N ) − S2n (Z, N + 2),          (4)                16 (a)                        This work         AME20
+are also extracted. For the indium isotopic chain, we have
+also included the recent JYFLTRAP results for 120−124 In
+                                                                                  15
+
+                                                                      S2n (MeV)
+reported by Nesterenko et al. [16] as they were published
+after the AME20 evaluation cut-off date [4].                                      14
+   In the cadmium isotopic chain a significant staggering
+of the S2n values observed around A = 119 (N = 71)
+disappears when the mass-excess values reported in this                           13
+work are used, see Fig. 2a. One can notice that the new
+values are smoothing the trend while removing the small
+                                                                                   12
+deviations at A = 119 (N = 71) and A = 121 (N = 73).                              0.9
+This effect is even more visible when analyzing the δ2n                                 (b)
+values, see Fig. 2b.                                                              0.8
+   In the case of the indium isotopic chain, the biggest
+differences in the S2n chain are observed for A = 118                             0.7
+
+                                                                      2n (MeV)
+(N = 69) and A = 120 (N = 71), where the updated
+mass values are leading to a more linear trend, see Fig. 3a.                      0.6
+The influence of the results from this work is better vis-
+ible in the δ2n plot (see Fig. 3b). In particular, a dip                          0.5
+in the trend at A = 118 (N = 69) almost disappears,
+making the δ2n curve smoother.                                                    0.4
+   Changes in the mass trends can be interpreted as an                                  Z = 48 (Cd)
+indication of a (sub)shell closure or an onset of nuclear                         0.3 66         68        70      72       74       76
+collectivity [1]. However, for isotopic chains considered in
+this work, our new mass measurements result in a clear                                                 Neutron number N
+smoothing of their respective S2n trends. As a result, we
+must come to the conclusion that the previously observed               Figure 2. A comparison of a) two-neutron separation ener-
+irregularities in the S2n trends were not due to a change              gies S2n and b) two-neutron shell-gap energies δ2n for the Cd
+in the structure of the nuclei in the region but rather                isotopic chain between AME20 [4] and the results from this
+arose from imprecise mass excess values extracted from                 work.
+β-decay and reaction studies. This conclusion is consis-
+tent with the laser-spectroscopy studies of charge radii
+and electromagnetic moments [49–51] where no signifi-                  ues between the parents, even-even cadmium isotopes,
+cant deviations were reported around that mass region                  and the daughters, the odd-odd indium isotopes, were
+for neither cadmium nor indium isotopes.                               calculated for 118,120,122 Cd isotopes. These values pro-
+   To further test the hypothesis of an absence of a struc-            vide direct access to the structure of the initial and the
+ture change in the N ≈ 70 mass region, the log(f t) val-               final states as they are linked to the reduced transition
+                                                                                                                                   5
+
+                                 Mass number A                           the log(f t) was also extracted for 120,122 Cd using the new
+               112 114 116 118 120 122 124 126 128                       mass-excess values and a new half-life for 122 Cd reported
+             18 (a)           AME20
+                                                                         in Ref. [16]. These three isotopes are particularly inter-
+                                                                         esting as they are decaying exclusively to the long-lived
+                              Nesterenko et al.
+             17               This work + Nesterenko et al.              1+1 states in the In isotopes [53], allowing, on the one
+                                                                         hand, an extraction of the log(f t) values with high preci-
+             16                                                          sion and, on the other hand, to study pure Gamow-Teller
+
+S2n (MeV)
+                                                                         β decays. The comparison between the results from the
+             15                                                          AME20/NUBASE20 evaluations [4, 39] and JYFLTRAP
+                15.5                                                     (this work and Ref. [16]) is presented in Tab. II.
+             14 15.0                                                        For 120,122 Cd the JYFLTRAP log(f t) values are con-
+             13 14.5                                                     sistent with the AME20/NUBASE20 results, however,
+                                                                         they have a higher precision. It is worth noting that in
+             12      68 70 72                                            the case of 122 Cd, a decrease of the Qβ value by about
+            1.0 (b)                                                      100 keV (≈2σ) was compensated by a significant increase
+                                                                         of the half-life, from 5.24(3) s to 5.98(10) s, as reported
+                                                                         in Ref. [16]. The mass measurements of 118 Cd and 118 In
+            0.8                                                          reported in this work resulted in an increase of Qβ from
+                                                                         527(21) keV [4] to 587.1(28) keV. This has lead to a signif-
+
+2n (MeV)
+                                                                         icant change of the log(f t) value for 118 Cd, from 3.93(6)
+            0.6                                                          to 4.089(8), which is now in line with the 120,122 Cd cases.
+                                                                            Our analysis indicates that with an increasing number
+                                                                         of neutrons the structure of the cadmium and indium iso-
+            0.4                                                          topes is not changing significantly. In addition, it can be
+                  Z = 49 (In)                                            deduced that the main components of the wave functions
+                                                                         in both isotopic chains remain dominant as the extracted
+            0.2 63 65 67 69 71 73 75 77 79                               log(f t) values (≈ 4.05) are relatively low even for the al-
+                                Neutron number N                         lowed 0+ → 1+ decays, see Fig. 9a in Ref. [5].
+
+ Figure 3. A comparison of a) two-neutron separation ener-
+ gies S2n and b) two-neutron shell-gap energies δ2n for the In                            V.    CONCLUSIONS
+ isotopic chain between AME20 [4], the work by Nesterenko et
+ al. [16], where mass values of 120−124 In are reported, and the            The masses of neutron-rich 118,119 Cd and 117−119 In
+ combined results from JYFLTRAP (this work and Nesterenko                isotopes were measured for the first time using the
+ et al. [16]). The close-up of the S2n curve around N = 70 is
+                                                                         JYFLTRAP double Penning trap. The extracted mass-
+ plotted in the inset.
+                                                                         excess values for 118 Cd and 117 In are in agreement with
+                                                                         AME20 [4], however, they are ten and two times more
+                                                                         precise, respectively. In case of 119 Cd and 118,119 In, the
+ Table II. A comparison of the log(f t) values for the
+                                                                         measured masses differ from the evaluation [4] by 85 keV
+ A
+   Cd(0+gs ) −→
+                A
+                  In(1+
+                      1 ) decay calculated with the log(f t) cal-
+ culator [52] using the Qβ and the half-lives T1/2 values from
+                                                                         (6.1σ), 49 keV (1.9σ) and 13 keV (2.1σ), respectively.
+ AME20/NUBASE20 [4, 39] with the results from JYFLTRAP                      The excitation energy of the 119 In isomer is in agree-
+ (this work and Ref. [16]).                                              ment with the more precise NUBASE20 value [39] while
+                                                                         for 119 Cdm it differs by 1.1σ (3.4 keV). All three long-
+           A                      118         120           122          lived states in 118 In were observed and the isomer
+           Qβ (keV)               527(21)     1770(40)      2960(50)     excitation energies were extracted for the first time.
+    AME20  T1/2                   50.3(2) m   50.80(21) s   5.24(3) s
+                                                                         The energy difference between 118 Inm2 and 118 Inm1 ,
+           log(f t)               3.93(6)     4.09(4)       4.02(4)
+           Qβ (keV)               587.1(28)   1752.1(46)    2861.1(25)
+                                                                         ∆E = 138.4(21) keV, extracted in this work is in agree-
+  JYFLTRAP T1/2                   50.3(2) m   50.80(21) s   5.98(10) s   ment with the literature energy difference between the 8−
+           log(f t)               4.089(8)    4.077(5)      4.019(8)     and 5+ states, ∆E = 138.29(14) keV [46, 47]. This fact
+                                                                         was used for the identification of the measured states.
+                                                                            The updated mass values have removed the irregulari-
+                                                                         ties observed earlier in the two-neutron separation ener-
+ probabilities. The log(f t) values can be extracted when                gies and two-neutron shell gap curves for both isotopic
+ the Qβ , half-life and the branching ratio values to a given            chains. In particular, the staggering observed around
+ state are known.                                                        N = 70 has disappeared. The re-evaluated log(f t) value
+   The updated masses of A = 118 isotopes from this                      for the 118 Cd decay increased from 3.93(6) to 4.089(8)
+ work are leading to a new Qβ value for 118 Cd and, con-                 and it is now similar to the two more neutron-rich
+                                                                         120,122
+ sequently, a re-evaluated log(f t) value. For comparison,                       Cd isotopes.
+                                                                                                                            6
+
+  Our results indicate that there are no significant struc-                    ACKNOWLEDGMENTS
+tural changes, such as a subshell closure or a change of
+deformation, in neither cadmium nor indium isotopes at           This project has received funding from the Euro-
+around N = 70. They also show the importance of mea-           pean Union’s Horizon 2020 research and innovation pro-
+suring radioactive species close to stability as the previ-    gramme under grant agreements No. 771036 (ERC CoG
+ously used experimental methods were often lacking the         MAIDEN) and No. 861198–LISA–H2020-MSCA-ITN-
+required accuracy.                                             2019 and from the Academy of Finland projects No.
+                                                               295207, 306980, 327629, 354589 and 354968. J.R. ac-
+                                                               knowledges financial support from the Vilho, Yrjö and
+                                                               Kalle Väisälä Foundation. D.Ku. acknowledges the sup-
+                                                               port from DAAD grant number 57610603.
+
+
+
+
+ [1] D. Lunney, J. M. Pearson, and C. Thibault, Rev. Mod.           K. Blaum, T. E. Cocolios, S. Eliseev, A. Herlert,
+     Phys. 75, 1021 (2003), URL https://link.aps.org/               J. D. Holt, W. J. Huang, et al., Phys. Rev. Lett.
+     doi/10.1103/RevModPhys.75.1021.                                124, 092502 (2020), URL https://link.aps.org/doi/
+ [2] T. Eronen, A. Kankainen, and J. Äystö, Progress in Par-        10.1103/PhysRevLett.124.092502.
+     ticle and Nuclear Physics 91, 259 (2016), ISSN 0146-      [13] J. Hakala, J. Dobaczewski, D. Gorelov, T. Eronen,
+     6410, URL https://www.sciencedirect.com/science/               A. Jokinen, A. Kankainen, V. S. Kolhinen, M. Korte-
+     article/pii/S0146641016300436.                                 lainen, I. D. Moore, H. Penttilä, et al., Phys. Rev. Lett.
+ [3] P. E. Garrett, M. Zielińska, and E. Clément, Progress          109, 032501 (2012), URL https://link.aps.org/doi/
+     in Particle and Nuclear Physics 124, 103931 (2022),            10.1103/PhysRevLett.109.032501.
+     ISSN 0146-6410, URL https://www.sciencedirect.            [14] A. Kankainen, J. Hakala, T. Eronen, D. Gorelov,
+     com/science/article/pii/S0146641021000922.                     A. Jokinen, V. S. Kolhinen, I. D. Moore, H. Pent-
+ [4] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,           tilä, S. Rinta-Antila, J. Rissanen, et al., Phys. Rev. C
+     Chinese Physics C 45, 030003 (2021), URL https://              87, 024307 (2013), URL https://link.aps.org/doi/
+     doi.org/10.1088/1674-1137/abddaf.                              10.1103/PhysRevC.87.024307.
+ [5] S. Turkat, X. Mougeot, B. Singh, and K. Zuber, Atomic     [15] D. Nesterenko, A. Kankainen, J. Kostensalo, C. Nobs,
+     Data and Nuclear Data Tables 152, 101584 (2023),               A. Bruce, O. Beliuskina, L. Canete, T. Eronen,
+     ISSN 0092-640X, URL https://www.sciencedirect.                 E. Gamba, S. Geldhof, et al., Physics Letters
+     com/science/article/pii/S0092640X23000128.                     B 808, 135642 (2020), ISSN 0370-2693, URL
+ [6] W. Huang, M. Wang, F. Kondev, G. Audi, and S. Naimi,           https://www.sciencedirect.com/science/article/
+     Chinese Physics C 45, 030002 (2021), URL https://              pii/S0370269320304457.
+     doi.org/10.1088/1674-1137/abddb0.                         [16] D. A. Nesterenko, J. Ruotsalainen, M. Stryjczyk,
+ [7] G. Audi, M. Wang, A. Wapstra, F. Kondev, M. Mac-               A. Kankainen, L. Al Ayoubi, O. Beliuskina, P. Dela-
+     Cormick, X. Xu, and B. Pfeiffer, Chinese Physics               haye, T. Eronen, M. Flayol, Z. Ge, et al., Phys. Rev. C
+     C 36, 1287 (2012), URL https://doi.org/10.1088/                108, 054301 (2023), URL https://link.aps.org/doi/
+     1674-1137/36/12/002.                                           10.1103/PhysRevC.108.054301.
+ [8] M. Goncharov, K. Blaum, M. Block, C. Droese,              [17] J. Van Schelt, D. Lascar, G. Savard, J. A. Clark, P. F.
+     S. Eliseev, F. Herfurth, E. Minaya Ramirez, Y. N.              Bertone, S. Caldwell, A. Chaudhuri, A. F. Levand,
+     Novikov, L. Schweikhard, and K. Zuber, Phys. Rev. C            G. Li, G. E. Morgan, et al., Phys. Rev. Lett. 111,
+     84, 028501 (2011), URL https://link.aps.org/doi/               061102 (2013), URL https://link.aps.org/doi/10.
+     10.1103/PhysRevC.84.028501.                                    1103/PhysRevLett.111.061102.
+ [9] D. Nesterenko, L. Canete, T. Eronen, A. Joki-             [18] R. Orford, Ph.D. thesis, McGill University (2018), URL
+     nen, A. Kankainen, Y. Novikov, S. Rinta-Antila,                https://escholarship.mcgill.ca/concern/theses/
+     A. de Roubin, and M. Vilen, International Journal              6h440v95x.
+     of Mass Spectrometry 435, 204 (2019), ISSN 1387-          [19] D. Lascar, R. Klawitter, C. Babcock, E. Leistenschnei-
+     3806, URL https://www.sciencedirect.com/science/               der, S. R. Stroberg, B. R. Barquest, A. Finlay, M. Fos-
+     article/pii/S1387380618303257.                                 ter, A. T. Gallant, P. Hunt, et al., Phys. Rev. C
+[10] M. Breitenfeldt, C. Borgmann, G. Audi, S. Baruah,              96, 044323 (2017), URL https://link.aps.org/doi/
+     D. Beck, K. Blaum, C. Böhm, R. B. Cakirli, R. F.               10.1103/PhysRevC.96.044323.
+     Casten, P. Delahaye, et al., Phys. Rev. C 81,             [20] C. Babcock, R. Klawitter, E. Leistenschneider, D. Las-
+     034313 (2010), URL https://link.aps.org/doi/10.                car, B. R. Barquest, A. Finlay, M. Foster, A. T. Gal-
+     1103/PhysRevC.81.034313.                                       lant, P. Hunt, B. Kootte, et al., Phys. Rev. C 97,
+[11] D. Atanasov, P. Ascher, K. Blaum, R. B. Cakirli,               024312 (2018), URL https://link.aps.org/doi/10.
+     T. E. Cocolios, S. George, S. Goriely, F. Herfurth,            1103/PhysRevC.97.024312.
+     H.-T. Janka, O. Just, et al., Phys. Rev. Lett. 115,       [21] C. Izzo, J. Bergmann, K. A. Dietrich, E. Dunling,
+     232501 (2015), URL https://link.aps.org/doi/10.                D. Fusco, A. Jacobs, B. Kootte, G. Kripkó-Koncz,
+     1103/PhysRevLett.115.232501.                                   Y. Lan, E. Leistenschneider, et al., Phys. Rev. C 103,
+[12] V. Manea, J. Karthein, D. Atanasov, M. Bender,                 025811 (2021), URL https://link.aps.org/doi/10.
+                                                                                                                             7
+
+     1103/PhysRevC.103.025811.                                       and M. Vilen, The European Physical Journal A 57,
+[22] S. Hinds, H. Marchant, and R. Middleton, Physics                302 (2021), ISSN 1434-601X, URL https://doi.org/10.
+     Letters B 24, 89 (1967), ISSN 0370-2693, URL                    1140/epja/s10050-021-00608-3.
+     https://www.sciencedirect.com/science/article/             [36] M. Vilén, L. Canete, B. Cheal, A. Giatzoglou, R. de
+     pii/0370269367903528.                                           Groote, A. de Roubin, T. Eronen, S. Geldhof, A. Jokinen,
+[23] C. V. Weiffenbach and R. Tickle, Phys. Rev. C                   A. Kankainen, et al., Nuclear Instruments and Meth-
+     3, 1668 (1971), URL https://link.aps.org/doi/10.                ods in Physics Research Section B: Beam Interactions
+     1103/PhysRevC.3.1668.                                           with Materials and Atoms 463, 382 (2020), ISSN 0168-
+[24] A. A. Pilt, J. A. Cameron, R. B. Schubank, and E. E.            583X, URL https://www.sciencedirect.com/science/
+     Habib, Phys. Rev. C 31, 1032 (1985), URL https://               article/pii/S0168583X19302344.
+     link.aps.org/doi/10.1103/PhysRevC.31.1032.                 [37] A. Kellerbauer, K. Blaum, G. Bollen, F. Herfurth, H.-J.
+[25] C. L. McGinnis, Phys. Rev. 97, 93 (1955), URL https:            Kluge, M. Kuckein, E. Sauvan, C. Scheidenberger, and
+     //link.aps.org/doi/10.1103/PhysRev.97.93.                       L. Schweikhard, Eur. Phys. J. D 22, 53 (2003), URL
+[26] K. Aleklett, P. Hoff, E. Lund, and G. Rudstam, Phys.            https://doi.org/10.1140/epjd/e2002-00222-0.
+     Rev. C 26, 1157 (1982), URL https://link.aps.org/          [38] C. Roux, K. Blaum, M. Block, C. Droese, S. Eliseev,
+     doi/10.1103/PhysRevC.26.1157.                                   M. Goncharov, F. Herfurth, E. M. Ramirez, D. A.
+[27] P. Karvonen, I. Moore, T. Sonoda, T. Kessler,                   Nesterenko, Y. N. Novikov, et al., The European Phys-
+     H. Penttilä, K. Peräjärvi, P. Ronkanen, and J. Äystö,           ical Journal D 67, 146 (2013), ISSN 1434-6079, URL
+     Nuclear Instruments and Methods in Physics Re-                  https://doi.org/10.1140/epjd/e2013-40110-x.
+     search Section B: Beam Interactions with Mate-             [39] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,
+     rials and Atoms 266, 4794 (2008), ISSN 0168-                    Chinese Physics C 45, 030001 (2021), URL https://
+     583X, URL https://www.sciencedirect.com/science/                doi.org/10.1088/1674-1137/abddae.
+     article/pii/S0168583X08009191.                             [40] Z. Ge, T. Eronen, A. de Roubin, D. A. Nesterenko,
+[28] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö,                  M. Hukkanen, O. Beliuskina, R. de Groote, S. Geld-
+     P. Campbell, and E. Cochrane, Nuclear Instru-                   hof, W. Gins, A. Kankainen, et al., Phys. Rev. C
+     ments and Methods in Physics Research Section                   103, 065502 (2021), URL https://link.aps.org/doi/
+     A: Accelerators, Spectrometers, Detectors and As-               10.1103/PhysRevC.103.065502.
+     sociated Equipment 469, 244 (2001), ISSN 0168-             [41] M. Ramalho, Z. Ge, T. Eronen, D. A. Nesterenko,
+     9002, URL https://www.sciencedirect.com/science/                J. Jaatinen, A. Jokinen, A. Kankainen, J. Kostensalo,
+     article/pii/S0168900200007506.                                  J. Kotila, M. I. Krivoruchenko, et al., Phys. Rev. C
+[29] T. Eronen, V. S. Kolhinen, V. V. Elomaa, D. Gorelov,            106, 015501 (2022), URL https://link.aps.org/doi/
+     U. Hager, J. Hakala, A. Jokinen, A. Kankainen, P. Kar-          10.1103/PhysRevC.106.015501.
+     vonen, S. Kopecky, et al., The European Physical Jour-     [42] M. Horana Gamage, R. Bhandari, G. Bollen, N. D. Gam-
+     nal A 48, 46 (2012), ISSN 1434-601X, URL https:                 age, A. Hamaker, D. Puentes, M. Redshaw, R. Ringle,
+     //doi.org/10.1140/epja/i2012-12046-1.                           S. Schwarz, C. S. Sumithrarachchi, et al., Phys. Rev. C
+[30] G. Savard, S. Becker, G. Bollen, H.-J. Kluge, R. Moore,         106, 065503 (2022), URL https://link.aps.org/doi/
+     T. Otto, L. Schweikhard, H. Stolzenberg, and U. Wiess,          10.1103/PhysRevC.106.065503.
+     Physics Letters A 158, 247 (1991), ISSN 0375-              [43] N. D. Gamage, R. Sandler, F. Buchinger, J. A.
+     9601, URL https://www.sciencedirect.com/science/                Clark, D. Ray, R. Orford, W. S. Porter, M. Red-
+     article/pii/0375960191910082.                                   shaw, G. Savard, K. S. Sharma, et al., Phys. Rev. C
+[31] T. Eronen, V.-V. Elomaa, U. Hager, J. Hakala, A. Joki-          106, 045503 (2022), URL https://link.aps.org/doi/
+     nen, A. Kankainen, S. Rahaman, J. Rissanen, C. We-              10.1103/PhysRevC.106.045503.
+     ber, and J. Äystö, Nucl. Instrum. Meth. Phys. Res. B       [44] T. Eronen, Z. Ge, A. de Roubin, M. Ramalho, J. Kosten-
+     266, 4527 (2008), ISSN 0168-583X, Proceedings of the            salo, J. Kotila, O. Beliushkina, C. Delafosse, S. Geldhof,
+     XVth International Conference on Electromagnetic Iso-           W. Gins, et al., Physics Letters B 830, 137135 (2022),
+     tope Separators and Techniques Related to their Applica-        ISSN 0370-2693, URL https://www.sciencedirect.
+     tions, URL http://www.sciencedirect.com/science/                com/science/article/pii/S0370269322002696.
+     article/pii/S0168583X08007696.                             [45] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender,
+[32] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-              T. Eronen, S. Grévy, A. Kankainen, M. Stryjczyk,
+     charov, E. Minaya Ramirez, D. A. Nesterenko, Y. N.              L. Al Ayoubi, S. Ayet, et al., Phys. Rev. C 107,
+     Novikov, and L. Schweikhard, Phys. Rev. Lett. 110,              014306 (2023), URL https://link.aps.org/doi/10.
+     082501 (2013), URL https://link.aps.org/doi/10.                 1103/PhysRevC.107.014306.
+     1103/PhysRevLett.110.082501.                               [46] J. Hattula, E. Liukkonen, and J. Kantele, Nu-
+[33] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,             clear Physics A 125, 477 (1969), ISSN 0375-
+     T. Eronen, M. Goncharov, M. Höcker, J. Ketter,                  9474, URL https://www.sciencedirect.com/science/
+     E. M. Ramirez, et al., Applied Physics B 114, 107               article/pii/0375947469910884.
+     (2014), ISSN 1432-0649, URL https://doi.org/10.            [47] J. Rissanen, V. V. Elomaa, T. Eronen, J. Hakala,
+     1007/s00340-013-5621-0.                                         A. Jokinen, S. Rahaman, S. Rinta-Antila, and
+[34] D. A. Nesterenko, T. Eronen, A. Kankainen, L. Canete,           J. Äystö, The European Physical Journal A 34, 113
+     A. Jokinen, I. D. Moore, H. Penttilä, S. Rinta-Antila,          (2007), ISSN 1434-601X, URL https://doi.org/10.
+     A. de Roubin, and M. Vilen, The European Physi-                 1140/epja/i2007-10495-1.
+     cal Journal A 54, 154 (2018), ISSN 1434-601X, URL          [48] J. Kantele and M. Karras, Phys. Rev. 135, B9 (1964),
+     https://doi.org/10.1140/epja/i2018-12589-y.                     URL      https://link.aps.org/doi/10.1103/PhysRev.
+[35] D. A. Nesterenko, T. Eronen, Z. Ge, A. Kankainen,               135.B9.
+                                                                                                                          8
+
+[49] D. T. Yordanov, D. L. Balabanski, J. Bieroń, M. L. Bis-        Rev. Lett. 116, 032501 (2016), URL https://link.aps.
+     sell, K. Blaum, I. Budinčević, S. Fritzsche, N. Frömm-         org/doi/10.1103/PhysRevLett.116.032501.
+     gen, G. Georgiev, C. Geppert, et al., Phys. Rev. Lett.    [51] A. R. Vernon, Ph.D. thesis, University of Manchester
+     110, 192501 (2013), URL https://link.aps.org/doi/              (2019), URL https://cds.cern.ch/record/2723917.
+     10.1103/PhysRevLett.110.192501.                           [52] National Nuclear Data Center, The logft web application,
+[50] D. T. Yordanov, D. L. Balabanski, M. L. Bissell,               URL https://www.nndc.bnl.gov/logft/.
+     K. Blaum, I. Budinčević, B. Cheal, K. Flanagan,           [53] From ENSDF database as of 12.10.2023. Version avail-
+     N. Frömmgen, G. Georgiev, C. Geppert, et al., Phys.            able at http://www.nndc.bnl.gov/ensarchivals/.
+

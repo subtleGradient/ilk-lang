@@ -1,0 +1,533 @@
+                                                  Z = 14 Magicity Revealed by the Mass of the Proton Dripline Nucleus 22 Si
+
+                                              Y. M. Xing,1, 2, ∗ Y. F. Luo,1, 2, ∗ Y. H. Zhang,1, 2, † M. Wang,1, 2 X. H. Zhou,1, 2 J. G. Li,1, 2, ‡ K. H. Li,1, 3
+                                             Q. Yuan,1 Y. F. Niu,4, 5 J. Y. Guo,6 J. C. Pei,7 F. R. Xu,7 G. de Angelis,8, 1, § Yu. A. Litvinov,9 K. Blaum,10
+                                                 I. Tanihata,11, 12 T. Yamaguchi,13 Y. Yu,1, 2 X. Zhou,1, 2 H. S. Xu,1, 2 Z. Y. Chen,1, 2 R. J. Chen,1, 9
+                                              H. Y. Deng,1, 2 C. Y. Fu,1 W. W. Ge,1 W. J. Huang,14, 1 H. Y. Jiao,1, 2 H. F. Li,1 T. Liao,1, 2 J. Y. Shi,1, 2
+                                               M. Si,1 M. Z. Sun,1 P. Shuai,1 X. L. Tu,1 Q. Wang,1 X. Xu,1 X. L. Yan,1 Y. J. Yuan,1, 2 and M. Zhang1
+                                                                           1
+                                                                               State Key Laboratory of Heavy Ion Science and Technology,
+                                                                  Institute of Modern Physics, Chinese Academy of Sciences, Lanzhou 730000, China
+                                                 2
+                                                   School of Nuclear Science and Technology, University of Chinese Academy of Sciences, Beijing 100049, China
+                                                          3
+                                                            Institute of Particle and Nuclear Physics, Henan Normal University, Xinxiang 453007, China
+                                                               4
+                                                                 School of Nuclear Science and Technology, Lanzhou University, Lanzhou 730000, China
+                                                               5
+                                                                 Frontiers Science Center for Rare Isotope, Lanzhou University, Lanzhou 730000, China
+                                                             6
+                                                               School of Physics and Optoelectronic Engineering, Anhui University, Hefei 230601, China
+
+
+
+
+arXiv:2503.01380v1 [nucl-ex] 3 Mar 2025
+                                                                                7
+                                                                                  State Key Laboratory of Nuclear Physics and Technology,
+                                                                              School of Physics, Peking University, Beijing 100871, China
+                                                                     8
+                                                                       INFN Laboratori Nazionali di Legnaro, viale dell’Università 2 Legnaro, Italy
+                                                         9
+                                                           GSI Helmholtzzentrum für Schwerionenforschung, Planckstraße 1, 64291 Darmstadt, Germany
+                                                                 10
+                                                                    Max-Planck-Institut für Kernphysik, Saupfercheckweg 1, 69117 Heidelberg, Germany
+                                                                            11
+                                                                               School of Physics, Beihang University, Beijing 100191, China
+                                                       12
+                                                          Research Center for Nuclear Physics (RCNP), Osaka University, Ibaraki Osaka 567-0047, Japan
+                                                                        13
+                                                                           Department of Physics, Saitama University, Saitama 338-8570, Japan
+                                                             14
+                                                                Advanced Energy Science and Technology Guangdong Laboratory, Huizhou 516007, China
+                                                                                                  (Dated: March 4, 2025)
+                                                           Using the Bρ-defined isochronous mass spectrometry technique, we conducted the first mass
+                                                        measurement of the proton dripline nucleus 22 Si. We confirm that 22 Si is bound against particle
+                                                        emission with Sp /S2p = +1412(114)/ + 229(54) keV, fixing the proton dripline location for the Si
+                                                        element. By analyzing the mass differences of the neighboring sd-shell nuclei, we find that 22 Si
+                                                        exhibits a doubly-magic character similar to its mirror partner 22 O, and that the mirror energy
+                                                        difference of 22 Si-22 O deviates from the predictions assuming mirror symmetry. Gamow shell-model
+                                                        calculations reveal that the average occupations of valence protons in 22 Si are nearly identical to
+                                                        those of valence neutrons in 22 O, supporting the Z = 14 magicity in 22 Si. The observed mirror-
+                                                        symmetry breaking is attributed to the extended proton distribution in 22 Si arising from a small
+                                                        contribution of the unbound π2s1/2 orbital.
+
+
+                                                                                                            22,24
+                                             Determination of the numbers of protons and neutrons                 O [12–16] and 36,52,54 Ca [17–19]. Most of these new
+                                          that make up magic nuclei has been of paramount impor-            magic numbers have been identified in the neutron-rich
+                                          tance in understanding the single-particle nuclear shell          region of the nuclear chart, and thus the question arises
+                                          structure [1, 2]. Characterized by large gaps between             how the shell closures or magic numbers evolve at the
+                                          single-particle orbitals (shell gaps), single or doubly-          proton dripline where valence protons are either loosely-
+                                          magic nuclei play a major role in nuclear physics [3–6]           bound or unbound.
+                                          and nuclear astrophysics [7, 8]. The robustness of doubly-
+                                                                                                               A fundamental concept in nuclear physics is isospin
+                                          magic nuclei makes them not easily excited, and conse-
+                                                                                                            symmetry, which has been widely used in theoretical
+                                          quently their neighbors can be described in terms of a
+                                                                                                            modeling of atomic nuclei [20]. Based on this concept,
+                                          few extra interacting nucleons, turning a quantum many-
+                                                                                                            nuclei with interchanged protons and neutrons, known as
+                                          body problem into a few-body problem. Recent inves-
+                                                                                                            mirror nuclei, exhibit identical characteristics, and magic
+                                          tigations of nuclei far from stability at radioactive ion-
+                                                                                                            numbers for protons and neutrons are expected to be the
+                                          beam facilities have revealed that magic numbers may
+                                                                                                            same. For instance, 36 Ca has been found to be a doubly-
+                                          change in exotic nuclei [3–6]. For instance, the con-
+                                                                                                            magic nucleus [17] with a large N = 16 neutron shell
+                                          ventional magic numbers N = 8 and N = 20 vanish
+                                                                                                            gap compatible with the Z = 16 proton shell gap in sta-
+                                          in the vicinity of 12 Be and 32 Mg [5, 6, 9–11], while the
+                                                                                                            ble 36 S. Uniquely, among all the aforementioned exotic
+                                          new magic numbers N = 14, 16, 32, and 34 emerge in
+                                                                                                            doubly-magic neutron-rich nuclei, only 22 O has a proton-
+                                                                                                            rich mirror 22 Si located at the proton dripline [21].
+                                                                                                              22
+                                                                                                                Si has long been a focus of both experimental and
+                                          ∗ These authors contributed equally to this work.                 theoretical investigations. In the very early times, 22 Si
+                                          † Corresponding author: yhzhang@impcas.ac.cn                      was predicted to be a promising ground-state two-proton
+                                          ‡ Corresponding author: jianguo li@impcas.ac.cn
+                                                                                                            emitter [22, 23]. However, its discovery at GANIL in 1987
+                                          § Corresponding author: giacomo.deangelis@lnl.infn.it
+                                                                                                            via 36 Ar projectile fragmentation [21] , along with the
+                                                                                                                          2
+
+half-life measurement [24] made it a very marginal can-
+didate for the ground-state 2p decay. Recently, the large
+asymmetry in the Gamow-Teller transitions of 22 Si-22 O
+mirror pairs has been reported and suggested as an evi-
+dence of proton-halo structure in 22 Al [25]. A subsequent
+theoretical investigation [26] pointed out that the mir-
+ror asymmetry between wave functions of 22 Si and 22 O
+can largely explain the observed asymmetry in the mirror
+transitions. The mass measurement of 22 Al and the sys-
+tematic analyses of mirror energy differences (MEDs) do
+not support the proton-halo structure in the ground state
+of 22 Al, but in the first excited state [27]. In the case of
+22
+   Si, the proton-halo structure was foreseen in the frame-
+work of relativistic mean-field theory [28, 29], and state-
+of-the-art ab initio valence-space in-medium similarity         FIG. 1. (Colour online) A part of the revolution time spec-
+renormalization group (VS-IMSRG) calculations showed            trum zoomed in the time range of 590 - 680 ns. The red peaks
+that 22 Si is a doubly-magic nucleus with both N = 8 and        indicate the nuclei of interest.
+Z = 14 shell closures [30]. Up to now, it was uncertain
+whether 22 Si is particle-bound or -unbound because its
+experimental mass value was unknown [29, 31–35].                (MCP). When an ion passed through the carbon foil, sec-
+   In this Letter, we report the first mass measurement         ondary electrons were released from the foil surface and
+of exotic 22 Si utilizing the newly developed Bρ-defined        guided to the MCP by electric and magnetic fields. Fast
+isochronous mass spectrometry (Bρ-IMS) [27, 36–38].             timing signals from the two MCPs were recorded by a
+We find that 22 Si shows a doubly-magic character simi-         digital oscilloscope at a sampling rate of 50 GHz.
+lar to its mirror partner 22 O. A neutron skin of 0.43(8)          The measurement duration was 400 µs after an injec-
+fm has been derived in 22 O [39]. Here we suggest that          tion trigger, corresponding to ∼ 600 revolutions of the
+22
+   Si may have an even more extended proton distribu-           ions in the ring. From the timing signals, two sequences
+tion than the neutron distribution in 22 O.                     of time stamps for each stored ion were extracted [46].
+   The experiment was conducted at the Heavy Ion Re-            Then, the revolution time, T , and velocity, v, were de-
+search Facility in Lanzhou (HIRFL) [40, 41]. 36 Ar15+           termined simultaneously using the procedure described
+ions were accelerated to an energy of E/A ≈ 445 MeV by          in [47]. A part of the revolution time spectrum is dis-
+the main Cooler Storage Ring (CSRm). The ion beam               played in Fig. 1, where particle identification was made
+was fast-extracted and used to bombard a 15-mm thick            following the procedures described in [48].
+beryllium target at the entrance of the fragment separa-           Due to the setting on those extremely rarely-produced
+tor RIBLL2. Exotic nuclei were produced via the pro-            nuclei, only about 3 ions were stored on average in
+jectile fragmentation. The fragments emerging from the          each injection. Therefore, we had to slightly modify
+target were fully stripped of bound electrons. They were        the analysis method described in [37]. In the present
+in-flight separated with RIBLL2, and injected into the          case, when only one reference ion with well-known mass
+128.8-m long experimental Cooler Storage Ring (CSRe).           and the ion of interest were simultaneously stored in
+   CSRe was tuned to the isochronous mode with γt =             an injection, we have determined T0 , v0 , C0 = T0 · v0 ,
+1.381, a machine parameter which connects the relative          (Bρ)0 = (m/q)0 · γ0 · v0 for the reference ion, and Tx ,
+variation of the orbit length, C, to the relative change of     vx , Cx = Tx · vx for the ion of interest. The slight varia-
+the magnetic rigidity, Bρ, of the circulating ions [42, 43]:    tion of γt with orbital length C, γt (C), was derived from
+                                                                the experimental data (see [50] for details). According to
+                    dC          d(Bρ)                           Eq. (1), we have
+                       = γt−2 ·       .                  (1)
+                     C          (Bρ)                                             Z Cx                n
+                                                                        (Bρ)x                  dC   X             ∆Cs
+                                                                     ln        =       γt2 (C)    =     γt2 (Ci )     ,  (2)
+The momentum acceptance of CSRe was ±0.33%.                             (Bρ)0      C0           C                  Ci
+                                                                                                    i=1
+RIBLL2-CSRe was set to a central magnetic rigidity
+Bρ = 4.8277 Tm. In this setting, the isochronous condi-         where Ci = C0 + i∆Cs , n = (Cx − C0 )/∆Cs , and
+tion was optimal for the nuclei with mass-to-charge ratio       ∆Cs = 0.7 mm being the numerical integration step.
+m/q ≈ 1.57 u (u is the atomic mass unit), providing the         The obtained (Bρ)x from Eq. (2) was used to determine
+highest mass resolving power and transmission efficiency        the m/q value of the ion of interest via
+for 22 Si14+ . Every 25 s, a cocktail beam including the                                        s
+nuclides of interest was injected and stored in CSRe.                        m                   1     1
+   Two identical time-of-flight (TOF) detectors were in-                             = (Bρ)x ·      2
+                                                                                                      − 2,        (3)
+                                                                               q x                vx     c
+stalled 18 m apart in one of the two straight sections of
+CSRe [44, 45]. Each detector consists of a thin carbon foil     with c being the speed of light in vacuum. 15 known-
+(ϕ40 mm, 18 µg/cm2 ) and of a set of micro-channel plates       mass nuclei with more than 80 counts were taken as ref-
+                                                                                                                                3
+
+
+TABLE I. Mass excesses (MEs) obtained in this work (MEIMS ). Also listed are the number of events, the literature MEs
+(MELit ), ∆ME = MEIMS − MELit , and the predictions from [31] (MEth1 ), from [32] (MEINC ) using isospin non-conserving
+forces, and from the improved Garvey-Kelson mass relations [33] (MEimpGK ). The last two columns give one- and two-proton
+separation energies Sp and S2p . The recent result of Sp (21 Al) = −1.15(10) MeV [49] is used to derive the Sp (22 Si) value.
+           Atom    events    MEIMS         MELit        ∆ME          MEth1      MEINC   MEimpGK          Sp      S2p
+                              (keV)        (keV)        (keV)        (keV)      (keV)     (keV)        (keV)    (keV)
+           22 Si     17     31827(54)   33640(500)a   −1813(503)   32128(107)   31886   32051(57)    1412(114) 229(54)
+           23 Si    159     23365(16)   23537(119)b   −172(120)    23240(83)    23411   23294(100)   2017(16) 2117(16)
+a The ME value is from the extrapolated one in AME20 [34, 35]
+b The ME value is from [27]
+
+
+
+
+                                                                       Since there are no mass data for 23 P and 24 S, the
+                                                                     conventional mass filters [3, 4] to probe the magicity of
+                                                                     Z = 14 in 22 Si cannot be applied. However, as noted
+                                                                     in [53], in a simplified picture, the differences of nucleon
+                                                                     separation energies, ∆Sn,p , defined as
+
+                                                                                 ∆Sp (Z) = Sp (Z, N ) − Sp (Z − 1, N ),       (4)
+
+                                                                     and
+
+                                                                                ∆Sn (N ) = Sn (Z, N ) − Sn (Z, N − 1),        (5)
+
+                                                                     with even Z and even N , can be interpreted as the energy
+                                                                     needed to break the outermost nucleon pair. This value
+                                                                     is sensitive to the level density, and consequently, to the
+                                                                     degeneracy of the orbitals occupied by the nucleon pair.
+                                                                     The persistency of magic numbers can be investigated
+FIG. 2. (Colour online) Differences of mass excesses (MEs)
+                                                                     by examining the systematics of ∆Sn,p . The building up
+obtained in this work and those from literature values. The
+literature MEs for 22 Al and 23 Si are from [51] and [27], re-       (disappearing) of shell gaps leads to reduced (increased)
+spectively, and the others are from AME20 [34, 35]. The new          pairing correlations reflected by the smaller (larger) value
+MEs (red triangles) are obtained by utilizing 15 nuclides as         of ∆Sn,p [54].
+calibrants (black circles). Each of these 15 ME values is deter-        The ∆Sn (Z) plots deduced from experimental masses
+mined independently using the other 14 nuclides as calibrants        are shown in Fig. 3(a) for N = 20, 32, and 34 isotones,
+and thus demonstrating the reliability of the analysis method.       respectively. The disappearance of the conventional N =
+The normalized chi-square χn is indicated in the figure. The         20 magic number in 32 Mg due to deformation is clearly
+gray shades represent the 1σ uncertainties of the literature         demonstrated by its significant larger ∆Sn compared to
+MEs (not given if smaller than the symbol size).                     that in 40 Ca. For N = 32 and 34 isotones, the ∆Sn values
+                                                                     become minimal in 52 Ca and 54 Ca due to the effects of
+                                                                     tensor forces, which lift significantly the ν1f5/2 orbital
+erences. The obtained mass excesses (MEs) of 22,23 Si and            and thus make N = 32 and 34 the magic numbers [55].
+the comparison with several mass predictions [31–33] are             The different numerical ∆Sn values for 40 Ca, 52 Ca, and
+listed in Table I. The comparison to literature values is            54
+                                                                        Ca are most likely related to the varying occupations
+shown in Fig. 2.                                                     of the ν1d3/2 , ν2p3/2 , and ν2p1/2 single-particle orbitals,
+   The mass of 22 Si is determined for the first time in this        respectively [54].
+work. ME(22 Si) = 31827(54) keV deviates by ∼ 1.8 MeV                   To probe the Z = 14 magicity in 22 Si, the plots
+from the AME20 extrapolation [34, 35], but shows a bet-              of ∆Sp (N ) for Z = 14, 16 isotopes and ∆Sn (Z) for
+ter agreement with the prediction considering the isospin            N = 14, 16 isotones are presented in Fig. 3(b). Sev-
+non-conserving forces [32] (see Table I). The mass of 23 Si          eral features can are evident in this figure. First, the
+is re-determined with a precision improved by a factor               systematic variation of ∆Sp versus N is overall parallel
+of seven. The obtained ME(23 Si) = 23365(16) keV is                  with the variation of ∆Sn versus Z, which demonstrates
+consistent within 1.43 standard deviations (σ) with our              the nearly identical orbital occupations in the mirror nu-
+previous measurement [27]. Our new mass value estab-                 clei [54]. Second, the energy differences between ∆Sn
+lishes that 22 Si is bound against two-proton emission at a          and ∆Sp are around 450 keV primarily due to the re-
+confidence level of 4.2σ (see Table I). Given that 21 Si was         pulsive Coulomb interaction of the two paired protons.
+not observed in various experiments, it can be considered            Third, ∆Sn (∆Sp ) becomes minimum at 22 O and 24 O
+to be particle unbound [32, 52]. Hence, the location of              (22 Si and 36 S), respectively, along the corresponding iso-
+the proton dripline for Si is herewith fixed.                        tonic (isotopic) chains, pointing to the shell closures at
+                                                                                                                                4
+
+
+                                                                  TABLE II. Calculated average orbital occupations of the six
+                                                                  valence nucleons outside the 16 O core for 22 Si and 22 O in the
+                                                                  ground and 2+1 state. The orbital occupations from ab initio
+                                                                  VS-IMSRG calculations [30] are also given for comparison.
+                                                                   Nucleus           d5/2            s1/2            d3/2
+                                                                                GSM/ab initio   GSM/ab initio   GSM/ab initio
+                                                                   22 Si(g.s)    5.598/5.528     0.195/0.323     0.195/0.149
+                                                                   22 O(g.s)     5.648/5.629     0.144/0.226     0.199/0.145
+                                                                   22 Si(2+ )    4.757/4.774     1.155/1.107     0.178/0.119
+                                                                          1
+                                                                   22 O(2+ )     4.757/4.791     1.022/1.084     0.212/0.126
+                                                                          1
+
+
+
+
+                                                                  coupling is inherently included at the basis level [61–65].
+                                                                  This enables the model to treat both continuum coupling
+                                                                  and inter-nucleon correlations simultaneously, making it
+                                                                  particularly suitable for describing the exotic properties
+                                                                  of drip-line nuclei. In the calculations, we take 16 O as
+                                                                  an inert core. The interaction between core and valence
+                                                                  nucleons is modeled using a one-body Woods-Saxon po-
+                                                                  tential, while the nucleon-nucleon interaction among the
+                                                                  valence nucleons is described using effective field theory
+                                                                  forces [66, 67]. The constructed GSM Hamiltonian pro-
+                                                                  vides a good description for the neutron-rich oxygen iso-
+                                                                  topes and their mirror nuclei. Also the excitation energy
+                                                                  of the 2+ 1 state in
+                                                                                        22
+                                                                                           O, Ex (2+
+                                                                                                   1 ) = 3.2 MeV [68], is well
+                                                                  reproduced.
+FIG. 3. (Colour online) (a) Plots of ∆Sn (Z) for N = 20              The GSM calculations reveal that the π2s1/2 orbital is
+(black squares), N = 32 (blue diamonds), and N = 34 (green        unbound in 22 Si while the ν2s1/2 orbital is deeply bound
+stars) isotones. (b) Same as (a) for N = 14, 16 isotones (black   in 22 O. Table II presents the calculated average orbital
+squares), and ∆Sp (N ) for Z = 14, 16 isotopes (red circles).
+                                                                  occupations of the six valence nucleons for the ground
+Note the two vertical scales with different colors.
+                                                                  and 2+ 1 states in
+                                                                                     22
+                                                                                        Si and 22 O. These results align closely
+                                                                  with the predictions from ab initio VS-IMSRG calcula-
+N = 14, 16 (Z = 14, 16). The small ∆Sn value at 26 Ne             tions [30]. The dominant 1d5/2 orbital occupations with-
+indicates that the N = 16 shell closure may also persist          out sizeable mixing with 2s1/2 and 1d3/2 indicate that
+in 26 Ne. Such systematic trends and the identical behav-         both the Z = 14 and the N = 14 shell gaps are enhanced
+ior of ∆Sn,p , especially the minimum values for 22 O and         in 22 Si and in 22 O, leading to reduced pairing correla-
+22
+   Si, indicate that the latter has a similar, doubly magic,      tions demonstrated as the minimum values of ∆Sn,p , see
+structure.                                                        Fig. 3(b). This feature further supports the conclusion
+   The shell evolution at Z = 14 and N = 14 was stud-             that 22 Si and 22 O have similar doubly-magic structure.
+ied via the ab initio VS-IMSRG calculations, and 22 Si               The valence proton (neutron) density distributions in
+                                                                  22
+was suggested to be a doubly-magic nucleus, similar to               Si (22 O) were derived from our GSM calculations and
+its mirror nucleus 22 O, despite bearing a smaller Ex (2+         shown in Fig. 4. For comparison, the proton density dis-
+                                                           1)
+than that of 22 O [30]. The authors pointed out that              tribution for the first 2+1 excited state in
+                                                                                                                22
+                                                                                                                   Si is also pre-
+the smaller Ex (2+              22                                sented. The inset of Fig. 4 displays the plot of MEDs,
+                   1 ) value in    Si is mainly caused by the
+Thomas-Ehrman shift [56, 57] arising from the signifi-            defined [27] as the difference between S2n of the neutron-
+cant occupation of the π2s1/2 orbital. In fact, the low-l         rich nucleus and S2p of the proton-rich partner. The
+orbitals severely affect the structure of loosely bound nu-       labels in the plot correspond to the proton-rich partners.
+clei. For example, it has been shown that even a slight           Here attention is paid to the sudden drop of MED, i.e.,
+s-orbital occupation can lead to the formation of neutron         mirror-symmetry breaking in MED, for the 22 Si-22 O mir-
+halo in very weakly bound neutron-rich nuclei [58, 59].           ror pair, which has been regarded as an indicator of the
+   To explore the shell structure and the effects of s-           structure change between the mirror partners [27].
+orbital occupation in the mirror partners 22 Si-22 O, we             From Fig. 4, it is evident that the proton density dis-
+have performed calculations for 22 Si and 22 O using the          tribution of the 2+ 1 state in
+                                                                                                   22
+                                                                                                      Si has a long tail, which
+Gamow shell model (GSM) which utilizes the one-body               corresponds most probably to the proton-halo structure
+Berggren basis [60] including bound and resonant states           originating from dominant π2s1/2 occupation. For the
+and continuum. Many-body correlations are incorpo-                ground state, the π2s1/2 occupation is much reduced,
+rated through configuration mixing, while continuum               and the proton distribution in 22 Si becomes less extended
+                                                                                                                              5
+
+                                                                   oped Bρ-IMS in CSRe. We confirmed that 22 Si is bound
+                                                                   against direct one- and two-proton emissions, thereby es-
+                                                                   tablishing the location of proton dripline for Si. The
+                                                                   pair-breaking energies, ∆Sp and ∆Sn , were employed
+                                                                   to investigate the shell evolution of mirror nuclei. The
+                                                                   systematic trends and the almost identical behavior of
+                                                                   ∆Sn,p , especially the minimum values for 22 O and 22 Si,
+                                                                   indicate that 22 Si has a similar doubly-magic structure as
+                                                                   its mirror nucleus 22 O. We performed the Gamow shell
+                                                                   model calculations with a full treatment of the contin-
+                                                                   uum effects included. Our calculations revealed that 22 Si
+                                                                   not only has the doubly-magic characters but also has a
+                                                                   more extended proton distribution in respect to the neu-
+                                                                   tron distribution in 22 O; the latter was supported by the
+                                                                   observed mirror-symmetry breaking in MED and was at-
+                                                                   tributed to the small s-wave component in the wave func-
+                                                                   tion of 22 Si. The coupling to the continuum makes 22 Si
+                                                                   a rare example of a doubly-magic nuclear open quan-
+FIG. 4. The ground-state proton (neutron) density distribu-        tum system [71]. Further investigations concerning the
+tion in 22 Si (22 O) and the proton density distribution for the   measurements of nuclear charge radii and the excitation
+2+
+ 1 state in
+              22
+                 Si obtained from the Gamow shell model cal-       energy Ex (2+    22
+                                                                                 1 , Si), although highly challenging, would
+culations. Similar calculations have been done in the case of
+17                                                                 be important to reinforce our conclusions.
+   Ne [69]. The insert shows mirror energy differences (MEDs)
+versus N − Z. The dotted line represents the expected values
+assuming isospin symmetry [27].
+                                                                                  ACKNOWLEDGMENTS
+
+than the 2+ 1 state, but is still more extended than that            The authors thank the staff of the accelerator division
+of valence neutrons in 22 O (see Fig. 4). Such differences         of IMP for providing stable beam. Fruitful discussions
+in proton and neutron density distributions suggest the            with Ivan Mukha are greatly acknowledged.           This
+presence a proton skin in the ground state of 22 Si, larger        work is supported in part by the National Key R&D
+than the neutron skin in the ground state of 22 O. In-             Program of China (Grant Nos. 2023YFA1606401 and
+deed, the neutron-skin thickness in 22 O was determined            2021YFA1601500), the Strategic Priority Research
+to be ∆Rn = 0.43(8) fm [39], and the proton-skin thick-            Program of Chinese Academy of Sciences (Grant
+ness in 22 Si was predicted to be about 30% larger than            No. XDB34000000), the NSFC (Grants No. 12135017,
+that of the neutron skin in 22 O [70]. The slight occupa-          No. 12121005,       No. 12475128,       No. 12335007,
+tion of the unbound π2s1/2 orbital involves the coupling           No. 11961141004, No. 12035001, No. 12305126,
+with higher-lying s1/2 orbitals from the continuum, driv-          No. 12205340, No. 12175281, No. 12347106), the
+ing the nucleus towards a more extended shape. The                 Youth Innovation Promotion Association of Chi-
+more extended proton spatial distribution reduces the              nese Academy of Sciences (Grants No. 2021419 and
+Coulomb repulsion through the effect of Thomas-Ehrman              No. 2022423), and the Gansu Natural Science Foun-
+shift [56, 57] and explains the observed mirror-symmetry           dation (Grant No. 22JR5RA123, No. 23JRRA614,
+breaking of MED in the 22 Si-22 O mirror nuclei (see the           No. 24JRRA036). G.D.A acknowledges the support by
+inset of Fig. 4).                                                  the CAS President’s International Fellowship Initiative
+   In conclusion, the nuclear mass of 22 Si was measured           (Grant No. 2024PVA0006). The theoretical Gamow
+for the first time, and the mass precision of 23 Si was            shell model calculations in this work were done on the
+improved by a factor of seven using the newly devel-               Hefei advanced computing center.
+
+
+
+
+ [1] M. G. Mayer, Phys. Rev. 75, 1969 (1949).                       [6] T. Otsuka, A. Gade, O. Sorlin, T. Suzuki, and Y. Utsuno,
+ [2] O. Haxel, J. H. D. Jensen, and H. E. Suess, Phys. Rev.             Rev. Mod. Phys. 92, 015002 (2020).
+     75, 1766 (1949).                                               [7] J. J. Cowan, C. Sneden, J. E. Lawler, A. Aprahamian,
+ [3] T. Yamaguchi, H. Koura, Y. Litvinov, and M. Wang,                  M. Wiescher, K. Langanke, G. Martı́nez-Pinedo, and F.-
+     Progress in Particle and Nuclear Physics 120, 103882               K. Thielemann, Rev. Mod. Phys. 93, 015002 (2021).
+     (2021).                                                        [8] K.     Maeda,      Stellar     evolution,      sn    ex-
+ [4] K. Blaum, Physics Reports 425, 1 (2006).                           plosion,         and          nucleosynthesis,        in
+ [5] O. Sorlin and M.-G. Porquet, Progress in Particle and              Handbook of X-ray and Gamma-ray Astrophysics
+     Nuclear Physics 61, 602 (2008).                                    (Springer Nature Singapore, 2022) p. 11.
+                                                                                                                                6
+
+ [9] A. Krieger, K. Blaum, M. L. Bissell, N. Frömmgen,                dherr, L. Schweikhard, V. Somà, J. Stanja, F. Wienholtz,
+     C. Geppert, M. Hammen, K. Kreim, M. Kowal-                        R. N. Wolf, and K. Zuber, Phys. Rev. Lett. 114, 202501
+     ska, J. Krämer, T. Neff, R. Neugart, G. Neyens,                  (2015).
+     W. Nörtershäuser, C. Novotny, R. Sánchez, and D. T.       [19] F. Wienholtz, D. Beck, K. Blaum, C. Borgmann,
+     Yordanov, Phys. Rev. Lett. 108, 142501 (2012).                    M. Breitenfeldt, R. B. Cakirli, S. George, F. Her-
+[10] T. Motobayashi, Y. Ikeda, K. Ieki, M. Inoue, N. Iwasa,            furth, J. D. Holt, M. Kowalska, S. Kreim, D. Lunney,
+     T. Kikuchi, M. Kurokawa, S. Moriya, S. Ogawa, H. Mu-              V. Manea, J. Menéndez, D. Neidherr, M. Rosenbusch,
+     rakami, S. Shimoura, Y. Yanagisawa, T. Nakamura,                  L. Schweikhard, A. Schwenk, J. Simonis, J. Stanja, R. N.
+     Y. Watanabe, M. Ishihara, T. Teranishi, H. Okuno, and             Wolf, and K. Zuber, Nature 498, 346 (2013).
+     R. Casten, Physics Letters B 346, 9 (1995).                  [20] D. Warner, Nature 430, 517 (2004).
+[11] B. Bastin, S. Grévy, D. Sohler, O. Sorlin, Z. Dombrádi,    [21] M. G. Saint-Laurent, J. P. Dufour, R. Anne, D. Bazin,
+     N. L. Achouri, J. C. Angélique, F. Azaiez, D. Bai-               V. Borrel, H. Delagrange, C. Détraz, D. Guillemaud-
+     borodin, R. Borcea, C. Bourgeois, A. Buta, A. Bürger,            Mueller, F. Hubert, J. C. Jacmart, A. C. Mueller,
+     R. Chapman, J. C. Dalouzy, Z. Dlouhy, A. Drouard,                 F. Pougheon, M. S. Pravikoff, and E. Roeckl, Phys. Rev.
+     Z. Elekes, S. Franchoo, S. Iacob, B. Laurent, M. Lazar,           Lett. 59, 33 (1987).
+     X. Liang, E. Liénard, J. Mrazek, L. Nalpas, F. Negoita,     [22] V. Goldansky, Nuclear Physics 19, 482 (1960).
+     N. A. Orr, Y. Penionzhkevich, Z. Podolyák, F. Pougheon,     [23] V. Goldansky, Nuclear Physics 27, 648 (1961).
+     P. Roussel-Chomaz, M. G. Saint-Laurent, M. Stanoiu,          [24] B. Blank, S. Andriamonje, F. Boué, S. Czajkowski,
+     I. Stefan, F. Nowacki, and A. Poves, Phys. Rev. Lett.             R. Del Moral, J. P. Dufour, A. Fleury, P. Pourre, M. S.
+     99, 022503 (2007).                                                Pravikoff, K.-H. Schmidt, E. Hanelt, and N. A. Orr, Phys.
+[12] E. Becheva, Y. Blumenfeld, E. Khan, D. Beaumel, J. M.             Rev. C 54, 572 (1996).
+     Daugas, F. Delaunay, C.-E. Demonchy, A. Drouart,             [25] J. Lee, X. X. Xu, K. Kaneko, Y. Sun, C. J. Lin, L. J. Sun,
+     M. Fallot, A. Gillibert, L. Giot, M. Grasso, N. Kee-              P. F. Liang, Z. H. Li, J. Li, H. Y. Wu, D. Q. Fang, J. S.
+     ley, K. W. Kemper, D. T. Khoa, V. Lapoux, V. Lima,                Wang, Y. Y. Yang, C. X. Yuan, Y. H. Lam, Y. T. Wang,
+     A. Musumarra, L. Nalpas, E. C. Pollacco, O. Roig,                 K. Wang, J. G. Wang, J. B. Ma, J. J. Liu, P. J. Li, Q. Q.
+     P. Roussel-Chomaz, J. E. Sauvestre, J. A. Scarpaci,               Zhao, L. Yang, N. R. Ma, D. X. Wang, F. P. Zhong, S. H.
+     F. Skaza, and H. S. Than, Phys. Rev. Lett. 96, 012501             Zhong, F. Yang, H. M. Jia, P. W. Wen, M. Pan, H. L.
+     (2006).                                                           Zang, X. Wang, C. G. Wu, D. W. Luo, H. W. Wang,
+[13] P. Thirolf, B. Pritychenko, B. Brown, P. Cottle,                  C. Li, C. Z. Shi, M. W. Nie, X. F. Li, H. Li, P. Ma,
+     M. Chromik, T. Glasmacher, G. Hackman, R. Ibbotson,               Q. Hu, G. Z. Shi, S. L. Jin, M. R. Huang, Z. Bai, Y. J.
+     K. Kemper, T. Otsuka, L. Riley, and H. Scheit, Physics            Zhou, W. H. Ma, F. F. Duan, S. Y. Jin, Q. R. Gao, X. H.
+     Letters B 485, 16 (2000).                                         Zhou, Z. G. Hu, M. Wang, M. L. Liu, R. F. Chen, and
+[14] A. Ozawa, T. Kobayashi, T. Suzuki, K. Yoshida, and                X. W. Ma (RIBLL Collaboration), Phys. Rev. Lett. 125,
+     I. Tanihata, Phys. Rev. Lett. 84, 5493 (2000).                    192503 (2020).
+[15] R. Kanungo, C. Nociforo, A. Prochazka, T. Aumann,            [26] K. Y. Zhang, C. Pan, and S. Wang, Phys. Rev. C 110,
+     D. Boutin, D. Cortina-Gil, B. Davids, M. Diakaki,                 014320 (2024).
+     F. Farinon, H. Geissel, R. Gernhäuser, J. Gerl, R. Janik,   [27] Y. Yu, Y. M. Xing, Y. H. Zhang, M. Wang, X. H. Zhou,
+     B. Jonson, B. Kindler, R. Knöbel, R. Krücken, M. Lantz,         J. G. Li, H. H. Li, Q. Yuan, Y. F. Niu, Y. N. Huang,
+     H. Lenske, Y. Litvinov, B. Lommel, K. Mahata, P. Maier-           J. Geng, J. Y. Guo, J. W. Chen, J. C. Pei, F. R. Xu,
+     beck, A. Musumarra, T. Nilsson, T. Otsuka, C. Perro,              Y. A. Litvinov, K. Blaum, G. de Angelis, I. Tanihata,
+     C. Scheidenberger, B. Sitar, P. Strmen, B. Sun, I. Szarka,        T. Yamaguchi, X. Zhou, H. S. Xu, Z. Y. Chen, R. J.
+     I. Tanihata, Y. Utsuno, H. Weick, and M. Winkler, Phys.           Chen, H. Y. Deng, C. Y. Fu, W. W. Ge, W. J. Huang,
+     Rev. Lett. 102, 152501 (2009).                                    H. Y. Jiao, Y. F. Luo, H. F. Li, T. Liao, J. Y. Shi, M. Si,
+[16] K. Tshoo, Y. Satou, H. Bhang, S. Choi, T. Naka-                   M. Z. Sun, P. Shuai, X. L. Tu, Q. Wang, X. Xu, X. L.
+     mura, Y. Kondo, S. Deguchi, Y. Kawada, N. Kobayashi,              Yan, Y. J. Yuan, and M. Zhang, Phys. Rev. Lett. 133,
+     Y. Nakayama, K. N. Tanaka, N. Tanaka, N. Aoi, M. Ishi-            222501 (2024).
+     hara, T. Motobayashi, H. Otsu, H. Sakurai, S. Takeuchi,      [28] Z. Ren, W. Mittig, B. Chen, Z. Ma, and G. Auger,
+     Y. Togano, K. Yoneda, Z. H. Li, F. Delaunay, J. Gibelin,          Zeitschrift für Physik A Hadrons and Nuclei 353, 363
+     F. M. Marqués, N. A. Orr, T. Honda, M. Matsushita,               (1996).
+     T. Kobayashi, Y. Miyashita, T. Sumikama, K. Yoshi-           [29] G. Saxena, M. Kumawat, M. Kaushik, S. Jain, and
+     naga, S. Shimoura, D. Sohler, T. Zheng, and Z. X. Cao,            M. Aggarwal, Physics Letters B 775, 126 (2017).
+     Phys. Rev. Lett. 109, 022501 (2012).                         [30] J. Li, H. Li, S. Zhang, Y. Xing, and W. Zuo, Physics
+[17] L. Lalanne, O. Sorlin, A. Poves, M. Assié, F. Ham-               Letters B 846, 138197 (2023).
+     mache, S. Koyama, D. Suzuki, F. Flavigny, V. Girard-         [31] Y. Y. Zong, C. Ma, M. Q. Lin, and Y. M. Zhao, Phys.
+     Alcindor, A. Lemasson, A. Matta, T. Roger, D. Beaumel,            Rev. C 105, 034321 (2022).
+     Y. Blumenfeld, B. A. Brown, F. D. O. Santos, F. Delau-       [32] K. Kaneko, Y. Sun, T. Mizusaki, S. Tazaki, and S. Gho-
+     nay, N. de Séréville, S. Franchoo, J. Gibelin, J. Guil-         rui, Physics Letters B 773, 521 (2017).
+     lot, O. Kamalou, N. Kitamura, V. Lapoux, B. Mauss,           [33] J. Tian, N. Wang, C. Li, and J. Li, Phys. Rev. C 87,
+     P. Morfouace, J. Pancin, T. Y. Saito, C. Stodel, and J.-          014313 (2013).
+     C. Thomas, Phys. Rev. Lett. 131, 092501 (2023).              [34] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+[18] M. Rosenbusch, P. Ascher, D. Atanasov, C. Barbieri,               Chinese Physics C 45, 030003 (2021).
+     D. Beck, K. Blaum, C. Borgmann, M. Breitenfeldt, R. B.       [35] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,
+     Cakirli, A. Cipollone, S. George, F. Herfurth, M. Kowal-          Chinese Physics C 45, 030001 (2021).
+     ska, S. Kreim, D. Lunney, V. Manea, P. Navrátil, D. Nei-    [36] M. Wang, M. Zhang, X. Zhou, Y. H. Zhang, Y. A. Litvi-
+                                                                                                                                 7
+
+     nov, H. S. Xu, R. J. Chen, H. Y. Deng, C. Y. Fu, W. W.             S.-M. Wang, G.-Z. Cai, M. Zhang, Z.-W. Lu, C.-Y. Fu,
+     Ge, H. F. Li, T. Liao, S. A. Litvinov, P. Shuai, J. Y. Shi,        et al., Nuclear Instruments and Methods in Physics Re-
+     M. Si, R. S. Sidhu, Y. N. Song, M. Z. Sun, S. Suzuki,              search Section A: Accelerators, Spectrometers, Detectors
+     Q. Wang, Y. M. Xing, X. Xu, T. Yamaguchi, X. L. Yan,               and Associated Equipment 931, 52 (2019).
+     J. C. Yang, Y. J. Yuan, Q. Zeng, and X. H. Zhou, Phys.        [46] X. L. Tu, M. Wang, Y. A. Litvinov, Y. H. Zhang,
+     Rev. C 106, L051301 (2022).                                        H. S. Xu, Z. Y. Sun, G. Audi, K. Blaum, C. M. Du,
+[37] M. Zhang, X. Zhou, M. Wang, Y. H. Zhang, Y. A. Litvi-              W. X. Huang, et al., Nuclear Instruments and Methods in
+     nov, H. S. Xu, R. J. Chen, H. Y. Deng, C. Y. Fu, W. W.             Physics Research Section A: Accelerators, Spectrometers,
+     Ge, H. F. Li, T. Liao, S. A. Litvinov, P. Shuai, J. Y. Shi,        Detectors and Associated Equipment 654, 213 (2011).
+     R. S. Sidhu, Y. N. Song, M. Z. Sun, S. Suzuki, Q. Wang,       [47] X. Zhou, M. Zhang, M. Wang, Y. H. Zhang, Y. J. Yuan,
+     Y. M. Xing, X. Xu, T. Yamaguchi, X. L. Yan, J. C. Yang,            X. L. Yan, X. H. Zhou, H. S. Xu, X. C. Chen, Y. M.
+     Y. J. Yuan, Q. Zeng, and X. H. Zhou, Eur. Phys. J. A               Xing, et al., Phys. Rev. Accel. Beams 24, 042802 (2021).
+     59, 27 (2023).                                                [48] Y. Xing, Y. Zhang, M. Wang, Y. Litvinov, R. Chen,
+[38] M. Wang, Y. H. Zhang, X. Zhou, X. H. Zhou, H. S. Xu,               X. Chen, C. Fu, H. Li, P. Shuai, M. Si, et al., Nuclear In-
+     M. L. Liu, J. G. Li, Y. F. Niu, W. J. Huang, Q. Yuan,              struments and Methods in Physics Research Section A:
+     S. Zhang, F. R. Xu, Y. A. Litvinov, K. Blaum, Z. Meisel,           Accelerators, Spectrometers, Detectors and Associated
+     R. F. Casten, R. B. Cakirli, R. J. Chen, H. Y. Deng,               Equipment 941, 162331 (2019).
+     C. Y. Fu, W. W. Ge, H. F. Li, T. Liao, S. A. Litvinov,        [49] D. Kostyleva, X.-D. Xu, I. Mukha, L. Acosta, M. Bajzek,
+     P. Shuai, J. Y. Shi, Y. N. Song, M. Z. Sun, Q. Wang,               E. Casarejos, A. A. Ciemny, D. Cortina-Gil, W. Dominik,
+     Y. M. Xing, X. Xu, X. L. Yan, J. C. Yang, Y. J. Yuan,              J. A. Dueñas, J. M. Espino, A. Estradé, F. Farinon,
+     Q. Zeng, and M. Zhang, Phys. Rev. Lett. 130, 192501                A. Fomichev, H. Geissel, J. Gómez-Camacho, A. Gor-
+     (2023).                                                            shkov, L. V. Grigorenko, Z. Janas, G. Kamiński, O. Kise-
+[39] S. Kaur, R. Kanungo, W. Horiuchi, G. Hagen, J. D.                  lev, R. Knöbel, A. A. Korsheninnikov, S. Krupko,
+     Holt, B. S. Hu, T. Miyagi, T. Suzuki, F. Ameil, J. Atkin-          M. Kuich, N. Kurz, Y. A. Litvinov, G. Marquinez-
+     son, Y. Ayyad, S. Bagchi, D. Cortina-Gil, I. Dillmann,             Durán, I. Martel, C. Mazzocchi, E. Y. Nikolskii, C. Noci-
+     A. Estradé, A. Evdokimov, F. Farinon, H. Geissel,                 foro, A. K. Ordúz, M. Pfützner, S. Pietri, M. Pomorski,
+     G. Guastalla, R. Janik, R. Knöbel, J. Kurcewicz, Y. A.            A. Prochazka, C. Rodrı́guez-Tajes, S. Rymzhanova,
+     Litvinov, M. Marta, M. Mostazo, I. Mukha, C. Nociforo,             A. M. Sánchez-Benı́tez, C. Scheidenberger, H. Si-
+     H. J. Ong, T. Otsuka, S. Pietri, A. Prochazka, C. Schei-           mon, B. Sitar, R. Slepnev, M. Stanoiu, P. Strmen,
+     denberger, B. Sitar, P. Strmen, M. Takechi, J. Tanaka,             K. Sümmerer, I. Szarka, M. Takechi, Y. K. Tanaka,
+     I. Tanihata, S. Terashima, J. Vargas, H. Weick, and J. S.          H. Weick, J. S. Winfield, P. J. Woods, and M. V. Zhukov,
+     Winfield, Phys. Rev. Lett. 129, 142502 (2022).                     Phys. Rev. C 110, L031301 (2024).
+[40] J. Xia, W. Zhan, B. Wei, Y. Yuan, M. Song, W. Zhang,          [50] M. Zhang, Y. Zhang, M. Wang, X. Zhou, Y. Yuan,
+     X. Yang, P. Yuan, D. Gao, H. Zhao, X. Yang, G. Xiao,               X. Yan, Y. Xing, C. Fu, R. Chen, X. Xu, P. Shuai,
+     K. Man, J. Dang, X. Cai, Y. Wang, J. Tang, W. Qiao,                Q. Zeng, M. Sun, H. Li, M. Si, Q. Wang, T. Bao, H. Deng,
+     Y. Rao, Y. He, L. Mao, and Z. Zhou, Nuclear Instruments            M. Liu, T. Liao, J. Shi, Y. Song, H. Jiao, X. Zhou,
+     and Methods in Physics Research Section A: Acceler-                H. Xu, J. Yang, W. Ge, Y. Litvinov, S. Litvinov, T. Yam-
+     ators, Spectrometers, Detectors and Associated Equip-              aguchi, and S. Suzuki, Nuclear Instruments and Methods
+     ment 488, 11 (2002).                                               in Physics Research Section A: Accelerators, Spectrome-
+[41] W. Zhan, H. Xu, G. Xiao, J. Xia, H. Zhao, and                      ters, Detectors and Associated Equipment 1027, 166329
+     Y. Yuan, Nuclear Physics A 834, 694c (2010), the 10th              (2022).
+     International Conference on Nucleus-Nucleus Collisions        [51] S. E. Campbell, G. Bollen, B. A. Brown, A. Dockery,
+     (NN2009).                                                          C. M. Ireland, K. Minamisono, D. Puentes, B. J. Rickey,
+[42] M. Hausmann, F. Attallah, K. Beckert, F. Bosch,                    R. Ringle, I. T. Yandow, K. Fossez, A. Ortiz-Cortes,
+     A. Dolinskiy, H. Eickhoff, M. Falch, B. Franczak,                  S. Schwarz, C. S. Sumithrarachchi, and A. C. C. Villari,
+     B. Franzke, H. Geissel, T. Kerscher, O. Klepper, H.-               Phys. Rev. Lett. 132, 152501 (2024).
+     J. Kluge, C. Kozhuharov, K. Löbner, G. Münzenberg,          [52] M. Pfützner, I. Mukha, and S. Wang, Progress in Particle
+     F. Nolden, Y. Novikov, T. Radon, H. Schatz, C. Schei-              and Nuclear Physics 132, 104050 (2023).
+     denberger, J. Stadlmann, M. Steck, T. Winkler, and            [53] W. Satula, J. Dobaczewski, and W. Nazarewicz, Phys.
+     H. Wollnik, Nuclear Instruments and Methods in Physics             Rev. Lett. 81, 3599 (1998).
+     Research Section A: Accelerators, Spectrometers, Detec-       [54] B. A. Brown, Phys. Rev. Lett. 111, 162502 (2013).
+     tors and Associated Equipment 446, 569 (2000).                [55] D. Steppenbeck, S. Takeuchi, N. Aoi, P. Doornenbal,
+[43] B. Franzke, H. Geissel, and G. Münzenberg, Mass Spec-             M. Matsushita, H. Wang, H. Baba, N. Fukuda, S. Go,
+     trometry Reviews 27, 428 (2008).                                   M. Honma, J. Lee, K. Matsui, S. Michimasa, T. Moto-
+[44] W. Zhang, X. Tu, M. Wang, Y. Zhang, H. Xu, Y. A.                   bayashi, D. Nishimura, T. Otsuka, H. Sakurai, Y. Shiga,
+     Litvinov, K. Blaum, R. Chen, X. Chen, C. Fu, Z. Ge,                P. A. Söderström, T. Sumikama, H. Suzuki, R. Taniuchi,
+     B. Gao, Z. Hu, W. Huang, S. Litvinov, D. Liu, X. Ma,               Y. Utsuno, J. J. Valiente-Dobón, and K. Yoneda, Nature
+     R. Mao, B. Mei, P. Shuai, B. Sun, J. Xia, G. Xiao,                 502, 207 (2013).
+     Y. Xing, X. Xu, T. Yamaguchi, X. Yan, J. Yang, Y. Yuan,       [56] R. G. Thomas, Phys. Rev. 88, 1109 (1952).
+     Q. Zeng, X. Zhang, H. Zhao, T. Zhao, and X. Zhou,             [57] J. B. Ehrman, Phys. Rev. 81, 412 (1951).
+     Nuclear Instruments and Methods in Physics Research           [58] D. Hove, E. Garrido, P. Sarriguren, D. V. Fedorov,
+     Section A: Accelerators, Spectrometers, Detectors and              H. O. U. Fynbo, A. S. Jensen, and N. T. Zinner, Phys.
+     Associated Equipment 756, 1 (2014).                                Rev. Lett. 120, 052502 (2018).
+[45] X.-L. Yan, R.-J. Chen, M. Wang, Y.-J. Yuan, J.-D. Yuan,       [59] Z. H. Yang, Y. Kubota, A. Corsi, K. Yoshida, X.-
+                                                                                                                         8
+
+     X. Sun, J. G. Li, M. Kimura, N. Michel, K. Ogata,               (2009).
+     C. X. Yuan, Q. Yuan, G. Authelet, H. Baba, C. Cae-         [64] N.        Michel        and       M.        Ploszajczak,
+     sar, D. Calvet, A. Delbart, M. Dozono, J. Feng, F. Flav-        The Euroschool Lectures on Physics with Exotic Beams, Vol. I
+     igny, J.-M. Gheller, J. Gibelin, A. Giganon, A. Gillib-         (Springer Berlin Heidelberg, Berlin, Heidelberg, 2021).
+     ert, K. Hasegawa, T. Isobe, Y. Kanaya, S. Kawakami,        [65] J. G. Li, Y. Z. Ma, N. Michel, B. S. Hu, Z. H. Sun,
+     D. Kim, Y. Kiyokawa, M. Kobayashi, N. Kobayashi,                W. Zuo, and F. R. Xu, Physics 3, 977 (2021).
+     T. Kobayashi, Y. Kondo, Z. Korkulu, S. Koyama,             [66] R. Machleidt and D. Entem, Phys. Rep. 503, 1 (2011).
+     V. Lapoux, Y. Maeda, F. M. Marqués, T. Motobayashi,       [67] E. Epelbaum, H.-W. Hammer, and U.-G. Meißner, Rev.
+     T. Miyazaki, T. Nakamura, N. Nakatsuka, Y. Nishio,              Mod. Phys. 81, 1773 (2009).
+     A. Obertelli, A. Ohkura, N. A. Orr, S. Ota, H. Otsu,       [68] Brookhaven National Laboratory, Evaluated Nuclear
+     T. Ozaki, V. Panin, S. Paschalis, E. C. Pollacco,               Structure Data File. https://www.nndc.bnl.gov/ensdf/
+     S. Reichert, J.-Y. Roussé, A. T. Saito, S. Sakaguchi,          (2021).
+     M. Sako, C. Santamaria, M. Sasano, H. Sato, M. Shikata,    [69] W. Geithner, T. Neff, G. Audi, K. Blaum, P. Dela-
+     Y. Shimizu, Y. Shindo, L. Stuhl, T. Sumikama, Y. L.             haye, H. Feldmeier, S. George, C. Guénaut, F. Herfurth,
+     Sun, M. Tabata, Y. Togano, J. Tsubota, F. R. Xu, J. Ya-         A. Herlert, S. Kappertz, M. Keim, A. Kellerbauer, H.-J.
+     suda, K. Yoneda, J. Zenihiro, S.-G. Zhou, W. Zuo, and           Kluge, M. Kowalska, P. Lievens, D. Lunney, K. Marinova,
+     T. Uesaka, Phys. Rev. Lett. 126, 082501 (2021).                 R. Neugart, L. Schweikhard, S. Wilbert, and C. Yazid-
+[60] T. Berggren, Nucl. Phys. A 109, 265 (1968).                     jian, Phys. Rev. Lett. 101, 252502 (2008).
+[61] N. Michel, W. Nazarewicz, M. Ploszajczak, and K. Ben-      [70] S. J. Novario, D. Lonardoni, S. Gandolfi, and G. Hagen,
+     naceur, Phys. Rev. Lett. 89, 042502 (2002).                     Phys. Rev. Lett. 130, 032501 (2023).
+[62] R. Id Betan, R. J. Liotta, N. Sandulescu, and T. Vertse,   [71] N. Michel, W. Nazarewicz, J. Okolowicz, and M. Plosza-
+     Phys. Rev. Lett. 89, 042501 (2002).                             jczak, Journal of Physics G: Nuclear and Particle Physics
+[63] N. Michel, W. Nazarewicz, M. Ploszajczak, and                   37, 064042 (2010).
+     T. Vertse, Jour. Phys. G. Nucl. Part. Phys 36, 013101
+

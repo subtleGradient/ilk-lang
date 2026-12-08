@@ -1,0 +1,621 @@
+                                                     Further evidence for shape coexistence in 79 Znm near doubly-magic 78 Ni
+
+                                                    L. Nies,1, 2, ∗ L. Canete,3, 4 D. D. Dao,5 S. Giraud,6, † A. Kankainen,3, ‡ D. Lunney,7 F. Nowacki,5
+                                                 B. Bastin,6 M. Stryjczyk,3 P. Ascher,8 K. Blaum,9 R. B. Cakirli,10 T. Eronen,3 P. Fischer,2 M. Flayol,8
+                                                      V. Girard Alcindor,6 A. Herlert,11 A. Jokinen,3 A. Khanam,3, 12, 13 U. Köster,1, 14 D. Lange,9
+                                                I. D. Moore,3 M. Müller,9 M. Mougeot,3, 9 D.A. Nesterenko,3 H. Penttilä,3 C. Petrone,15 I. Pohjalainen,3
+                                                     A. de Roubin,3, § V. Rubchenya,3, ¶ Ch. Schweiger,9 L. Schweikhard,2 M. Vilen,3 and J. Äystö3
+                                                           1
+                                                            European Organization for Nuclear Research (CERN), Meyrin, 1211 Geneva, Switzerland
+                                                                      2
+                                                                        Institut für Physik, Universität Greifswald, 17487 Greifswald, Germany
+                                                                      3
+                                                                        University of Jyvaskyla, Department of Physics, Accelerator laboratory,
+                                                                              P.O. Box 35(YFL) FI-40014 University of Jyvaskyla, Finland
+                                                              4
+                                                                Department of Physics, University of Surrey, Guildford, GU2 7X5, United Kingdom
+                                                                 5
+                                                                   Université de Strasbourg, CNRS, IPHC UMR 7178, F-67000 Strasbourg, France
+                                                                     6
+
+
+
+
+arXiv:2310.16915v1 [nucl-ex] 25 Oct 2023
+                                                                       GANIL, Bd Henri Becquerel, BP 55027, F-14076 Caen Cedex 5, France
+                                                                       7
+                                                                         Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+                                                                          8
+                                                                            Université de Bordeaux, CNRS/IN2P3—Université, CNRS/IN2P3,
+                                                                                 LP2I Bordeaux, UMR 5797, F-33170 Gradignan, France
+                                                                            9
+                                                                              Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany
+                                                                         10
+                                                                            Department of Physics, Istanbul University, Istanbul 34134, Turkey
+                                                                               11
+                                                                                  FAIR GmbH, Planckstraße 1, 64291 Darmstadt, Germany
+                                                         12
+                                                            Department of Applied Physics, Aalto University, P.O. Box 15100, FI-00076 Aalto, Finland
+                                                           13
+                                                              Department of Physics, University of Helsinki, P.O. Box 43, FI-00014 Helsinki, Finland
+                                                                                     14
+                                                                                        Institut Laue-Langevin, 38000 Grenoble, France
+                                                                          15
+                                                                             IFIN-HH, P.O. Box MG-6, 077125 Bucharest-Magurele, Romania
+                                                                                                  (Dated: October 27, 2023)
+                                                           Isomers close to doubly-magic 7828 Ni50 provide essential information on the shell evolution and
+                                                        shape coexistence near the Z = 28 and N = 50 double shell closure. We report the excitation energy
+                                                        measurement of the 1/2+ isomer in 79 30 Zn49 through independent high-precision mass measurements
+                                                        with the JYFLTRAP double Penning trap and with the ISOLTRAP Multi-Reflection Time-of-Flight
+                                                        Mass Spectrometer. We unambiguously place the 1/2+ isomer at 942(10) keV, slightly below the
+                                                        5/2+ state at 983(3) keV. With the use of state-of-the-art shell-model diagonalizations, comple-
+                                                        mented with Discrete Non Orthogonal shell-model calculations which are used here the first time
+                                                        to interpret shape coexistence, we find low-lying deformed intruder states, similar to other N = 49
+                                                        isotones. The 1/2+ isomer is interpreted as the band-head of a low-lying deformed structure akin
+                                                        to a predicted low-lying deformed band in 80 Zn, and points to shape coexistence in 79,80 Zn similar
+                                                        to the one observed in 78 Ni. The results make a strong case for confirming the claim of shape
+                                                        coexistence in this key region of the nuclear chart.
+
+
+                                              The atomic nucleus, a conglomerate of protons and neutrons, is a complex many-body system with unique fea-
+                                           tures. The nuclear shell model has successfully described various nuclear properties, including the emergence of shell
+                                           closures [1] and magic numbers [2].
+                                              Similar to the atomic shell, nuclei can be excited, resulting in a dense level structure. Ground and excited states
+                                           can show different shapes resulting from the microscopic wave function [3]. Deformed excited states often emerge near
+                                           closed shells, where the excitation of multiple nucleons across the shell gap can be energetically favorable, leading to
+                                           deformation through the increased number of particles found in the valence space [4]. While typically the coexistence
+                                           of ground states and deformed excited states at low energies are observed, shape inversion can appear when the ground
+                                           state becomes deformed in coexistence with a spherical excited state [4–6]
+                                              Research on shape coexistence close to the doubly-magic nucleus 78   28 Ni50 has gained momentum only recently [7].
+                                           Low-lying intruder states, often indicators of shape coexistence, have been studied in N = 49 isotones through transfer-
+                                           reaction experiments [8–11]. First evidence supporting shape coexistence, such as the claimed discovery of a 0+           2
+                                           intruder state in 80
+                                                             32 Ge48 from Ref. [12], could, however, not be confirmed in subsequent experiments [13, 14].
+                                              More recently, the doubly-magic nature of 78 Ni was supported through the measurement of its E(2+      1 ) value [15], as
+                                           well as γ-ray spectroscopy [16] and mass spectrometry of 79  29 Cu50 [17], reinforcing the persistence of the Z = 28 gap.
+                                           The potential appearance of shape coexistence in 78 Ni is furthermore theorized to be a pathway into a new island of
+                                           inversion at N = 50 [18].
+                                              The isomer in 7930 Zn49 , a long-lived nuclear state, provides a unique opportunity to further study the interplay
+                                           between the single-particle and collective degrees of freedom in the close vicinity of 78 Ni. The first spectroscopy of
+                                                                                                                            2
+
+
+TABLE I. Frequency ratio r or time-of-flight difference ∆t, mass-excess values ME, and excitation energy of the isomer E
+determined in this work. The values for J π and T1/2 are from Ref. [20], MElit is deduced from the ground state mass (weighted
+average of the measurements from Refs. [27–29]) in combination with the excitation energy reported in [19]. 84 Kr+ from [34]
+was used as a reference for the ToF-ICR measurements, while 79 Zn+ in its ground state from [27–29] was used for the MR-ToF
+MS measurements.
+Nuclide     Jπ        T1/2        Method              r or ∆t         ME (keV)        MElit (keV)     Diff. (keV)    E (keV)
+79                                ToF-ICR        0.940796186(144)     −52490(12)                      −158(150)      942(12)
+     Znm   1/2+     > 200 ms                                                          −52332(150)
+                                 MR-ToF MS          274.2(40) ns      −52489(14)                      −157(150)      943(14)
+
+
+
+79
+   Zn from (d,p) transfer reactions found evidence for the presence of intruder states and tentatively assigned a spin-
+parity of 1/2+ to the isomeric state with an excitation energy of 1100(150) keV, as well as a close-lying 5/2+ state with
+983(3) keV [19], leaving the exact state ordering uncertain. The spin-parity was confirmed for the 9/2+ ground and
+the 1/2+ isomeric states through magnetic moment measurements from collinear laser spectroscopy [20, 21]. More
+significantly, these works found a large isomer shift in the charge radius but could not connect this increase to a
+deformation unambiguously.
+   Recent studies have shown that shape changes may be linked to multiple particle-hole excitations of both protons
+and neutrons [22–26]. However, a precise and accurate excitation energy measurement of the 1/2+ isomer to confirm
+claims of shape coexistence in 79 Zn is missing from the above-mentioned work. Such measurement will unambiguously
+determine the state ordering, validate the particle-hole excitation character, and benchmark the binding energy
+predictions of the employed shell-model interactions near 78 Ni.
+   While the ground-state mass of 79 Zn is precisely known [27–29] via mass measurements, the uncertainty on the
+excitation energy from the transfer-reaction experiment is rather large. Given the importance of shape coexistence
+in the immediate vicinity of 78 Ni, we present two independent high-precision mass spectrometry experiments of the
+isomer 79 Znm using the JYFLTRAP double Penning trap [30] at the Ion Guide Isotope Separator On-Line (IGISOL)
+facility [31] in Jyväskylä (Finland), and the Multi-Reflection Time-of-Flight Mass Spectrometer (MR-ToF MS) of
+ISOLTRAP [32] at ISOLDE/CERN [33] (Switzerland). The experiments were performed at different facilities and
+with different techniques to ensure the isomer’s production and the accuracy of its excitation energy. The results
+are interpreted by large-scale shell model calculations, utilizing the valence space of interactions used in Refs. [17,
+18, 20, 21]. While offering a more detailed and accurate picture of the nuclear structure in this critical region, the
+calculations highlight the relative fragility of the doubly-magic shell strength.
+   For the Penning-trap measurements, the ions of interest were produced via proton-induced fission using 35-MeV
+protons from the K130 cyclotron impinging onto a 15 mg cm−2 thick nat U target at IGISOL. The reaction products
+were stopped and thermalized in the helium gas cell of the fission ion guide [35], leaving a large fraction of the products
+singly charged. The ions were extracted from the chamber with a sextupole ion guide [36] and accelerated to 30 keV.
+A 55◦ dipole magnet was used to mass-separate the ions based on their mass-to-charge ratio m/q. The mass-separated
+beam was then stopped in a radiofrequency quadrupole cooler and buncher (RFQ-cb) [37] and released as ion bunches
+into the double Penning trap JYFLTRAP [30]. In the first trap, either the ground- or isomeric-state ions of 79 Zn
+were selected using mass-selective buffer-gas cooling [38]. The selected ions were transferred to the second trap, where
+the high-precision mass measurements were performed using the Time-of-Flight Ion Cyclotron Resonance (ToF-ICR)
+method [39]. The cyclotron resonance frequency νc = qB/(2πm) of the 1/2+ state in 79 Zn+ was measured using a
+100 ms pulse of quadrupolar rf excitation. Altogether four ToF-ICR spectra were measured for the 1/2+ state in
+79
+   Zn+ . An example of such a ToF-ICR spectrum is shown in Fig. 1(a).
+   The magnetic field strength B was determined using 84 Kr+ as a mass reference. The mass of the 1/2+ state in 79 Zn
+was obtained from the measured frequency ratio r = νc,ref. /νc between the 84 Kr+ reference ions and the isomeric-
+state ions of 79 Zn+ as m = r(mref − me ) + me , where mref is the mass of the reference ion and me is the electron
+mass. Two sources of systematic uncertainties were taken into account in the analysis, the fluctuation of the magnetic
+field being 8.18 × 10−12 × ∆t min−1 [41], where ∆t represents the time between two reference measurements, and
+mass-dependent uncertainties being 2.2 × 10−10 × (m − mref )/u [42].
+   For the MR-ToF MS measurements, neutron-rich zinc isotopes were produced at the isotope separation online
+facility ISOLDE at CERN [33] by impinging a 1.4-GeV proton beam onto a solid tungsten block to generate an
+intense spallation neutron flux [43]. The zinc isotopes were then produced through neutron-induced fission processes
+in an adjacent thick uranium carbide target. Using the tungsten converter resulted in reduced production of isobaric
+neutron-deficient nuclides. The radioactive fission products then diffused through the target material into a cold quartz
+transfer line [44, 45] which further eliminated contamination of surface-ionized elements, e.g. Ga, Rb, and Sr [46].
+                                                                                                                                    3
+
+                       75
+
+
+
+Mean ToF ( s)
+                       70
+
+                       65
+                          (a)                                                                        TRF=100 ms
+                       60         20                  10                 0                  10                  20
+                                         Frequency (Hz) - 1361246.11 Hz
+
+
+
+Counts per 16 ns bin
+                            (b)                                                                            2000 revs
+                  103
+
+                  101
+
+                                    0                    500                   1000                    1500
+                                      Time-of-Flight (ns) - 42778775.0 ns
+      FIG. 1. (a) A typical ToF-ICR spectrum for the 1/2+ state in 79 Zn+ . Colored bins indicate the number of detected ions.
+      Darker shades correspond to more ions and lighter shades to fewer ions. The solid red line represents the fit to the data points
+      (black) using the model from Ref. [39]. The cyclotron frequencies are indicated with a vertical black dashed line for the ground
+      state (not present in this spectrum) and a vertical blue dash-dotted line for the isomer. (b) Time-of-Flight spectrum for the
+      MR-ToF MS data. The ToF of the ground state is indicated by a vertical black dashed line, and the ToF of the isomer by a
+      vertical blue dash-dotted line. The solid red line represents the fit to the data using the model from Ref. [40].
+
+
+
+      The remaining radioactive species were then ionized by the Resonance Ionization Laser Ion Source (RILIS) [47], using
+      an element-selective three-step ionization scheme for zinc. The ion beam was then mass-separated using the general-
+      purpose mass-separator dipole magnet, removing non-isobaric contamination, before being sent to the ISOLTRAP
+      mass spectrometer [32].
+        The quasi-continuous ion beam was cooled and bunched in a linear RFQ-cb [48] with a storage time of 10 ms before
+      being captured in the MR-ToF MS [49] using the in-trap lift method [50]. After trapping times of up to 43 ms, the
+      ion bunch was ejected onto a single-ion counting detector using the same in-trap lift.
+        The excitation energy of the isomeric state E = (∆t/t0 )2 + 2∆t/t0 m0 c2 is related to the time-of-flight difference
+                                                                             
+
+      ∆t between the ground state with mass m0 and the isomeric state, the absolute flight time of the ground state t0 , and
+      the speed of light in vacuum c. For long flight times, where ∆t ≪ t0 , this reduces to E ≈ 2∆t/t0 × m0 c2 . Figure 1 (b)
+      shows the ToF spectrum for the MR-ToF MS data. Zinc was delivered from ISOLDE as a pure beam, thus only the
+      ground state (black dashed line) and the isomeric state (blue dash-dotted line) of 79 Zn were present in the spectrum.
+      A mass resolving power R = t0 /2∆tFWHM = 300 000 was reached, sufficient to resolve the two states. The asymmetric
+      peak shape was fitted with a multi-component exponentially modified Gaussian (“hyper-EMG”) [40] to extract the
+      absolute ToF t0 = 4 277 871(2) ns of the ground state and the ToF difference ∆t = 274(4) ns between the two states.
+                                                                                                                                      4
+
+
+TABLE II. Occupation of orbitals in the full proton pf and neutron sdg valence space for low-lying states in 79,80 Zn and 78 Ni
+(the latter taken from Ref. [18]). Eexp and Etheo (in MeV) are the experimental and theoretical excitation energies. Ecorr and
+E∗corr (in MeV) are the total correlation energy and the correlation energy difference of an excited state with respect to its
+ground state. n∗ν and n∗π are the total numbers of protons and neutrons above Z=28 and N=50, respectively.
+Nuclide    Jπ    Eexp   Etheo    Ecorr   E∗corr    n∗ν   νg9/2   νd5/2   νs1/2   νg7/2   νd3/2    n∗π   πf 7/2   πf 5/2   πp3/2   πp1/2
+79
+   Zn     9/2+   0.0     0.0    -11.72      -     0.53   8.47    0.27    0.04    0.18    0.04    2.49   7.51     1.79     0.50    0.20
+          1/2+   0.94   0.83    -18.59   -6.87    1.84   7.17    0.81    0.54    0.34    0.15    2.82   7.18     1.45     0.95    0.42
+          5/2+   0.98   0.94    -18.23   -6.51    1.82   7.18    1.06    0.31    0.33    0.12    2.79   7.20     1.51     0.87    0.41
+80
+     Zn    0+
+            1     0.0    0.0    -10.80     -      0.49   9.50    0.23    0.03    0.19    0.04    2.48   7.52     1.90     0.44    0.14
+           0+
+            2      -     2.16   -17.12   -6.32    2.74   7.26    1.20    0.71    0.52    0.31    3.08   6.92     1.33     1.28    0.47
+78
+     Ni    0+
+            1     0.0    0.0     -8.00      -     0.38   9.62    0.12    0.02    0.20    0.04    0.57   7.44     0.38     0.15    0.04
+           0+
+            2      -     2.65   -24.09   -16.09   2.70   7.30    1.11    0.81    0.43    0.35    2.35   5.65     0.98     0.94    0.43
+
+
+
+The excitation energy was then calculated using the ground state mass with MElit = −53 432.1(18) keV, which we
+calculated as the weighted mean of the results from Refs. [27–29]. The excitation energy was measured for different
+ion loads to account for ion-ion interactions during the storage time in the MR-ToF MS [51, 52].
+   The results of the two independent measurements are summarized in Tab. I. The extracted excitation energies of the
+isomer agree very well, resulting in a weighted mean of 942(10) keV. The isomer energy is lower than 1100(150) keV
+as given in the NUBASE 2020 evaluation [53], which is based on the transfer reaction experiment from Ref. [19].
+Our value is significantly more precise and unambiguously sets the isomeric state below the 5/2+ state located at
+983(3) keV. We note that the result agrees with the value 943(3) keV, obtained from the beta-decay spectroscopy of
+79
+   Cu [54]. Here, we confirm the existence of the isomer and provide a direct measure of its excitation energy.
+   To interpret the present experimental data, shell-model calculations with the PFSDG-U interaction [15, 18] were
+performed for 79,80 Zn. The valence space is spanned across the full pf shell for protons and full sdg shell for neutrons,
+with 60 Ca as an inert core. This interaction has been successfully used in the 78 Ni region to describe, among others,
+the two-neutron separation energies S2n along the zinc isotopic chain [17], as well as the magnetic g-factor in 79 Zn [21].
+   The calculated excitation energies for 79 Zn (Tab. II) are in good agreement with the experimental results with
+1/2+ and 5/2+ at 0.83 MeV and 0.94 MeV, respectively. We find that the two low-lying excited states in 79 Zn show a
+one-particle-two-hole configuration, consistent with other N = 49 isotones [8–11]. While the s1/2 and d5/2 orbitals lie
+together at the neutron Fermi surface in the vicinity of 78 Ni, the correlated N = 50 neutron gap SN (81 Zn) − SN (80 Zn),
+calculated from the present theoretical values, remains sizeable at about 4.0 MeV and is in agreement with the effective
+single-particle energies of Ref. [6] and with the experimental value provided in Ref. [34]. These states usually recover
+enough correlation energy (total energy minus the monopole part) to compensate for their energy gap loss. This is
+observed in our calculations shown in Tab. II, where the total correlation energy is extracted. The excited 1/2+ and
+5/2+ states recover correlation energy on the order of ∼ 6.5 MeV − 6.9 MeV compared to the 9/2+ the ground state.
+   The low excitation energy of these two states can be understood as the balance between an average of 1.3 neutrons
+excited across the shell gap with respect to the ground state (∼ 5.5 MeV) and the correlation energies (∼ 6.5 MeV −
+6.9 MeV) which compensate and result in very low-lying excitation energies for these one-particle-two-holes states.
+   An inspection of the partial occupancies of the first two excited states (see Tab. II) reveals strong neutron mixing
+for the orbitals above N = 50, as well as different proton occupancies with respect to the ground state, invalidating
+the spherical single particle-hole nature of these states and rather suggesting a deformed shape. This neutron mixing
+and proton reshuffling is visualized in Fig. 2, where the occupancy differences of the excited states with respect to
+their ground states are plotted.
+   The structure of the excited states can be interpreted within the Discrete Non-Orthogonal shell-model (DNO-SM)
+method, newly developed in Ref. [55] and applied recently in Refs. [56, 57]. This approach expands the shell-model
+wave functions in the deformed Hartree-Fock basis rather than the usual spherical m-scheme basis. This allows the
+extraction of the corresponding deformation amplitudes of a given state in the (β, γ) plane.
+   Figure 3 (top panel) depicts such expansion for the ground state and the first two excited states of 79 Zn. Two clear
+patterns emerge: in the ground state, the main components of the wave function tend towards the low-deformation
+region with a small β value, while for the excited states, the wave functions are more fragmented and have, on average,
+a larger deformation. Also, we find the clustering of the wave-function components consistent with the deformation
+parameters β ≈ 0.15 (ground state) and β ≈ 0.22 (isomeric state), deduced from the nuclear charge radius in Ref. [20].
+Moreover, the DNO-SM calculations reveal that both 1/2+ and 5/2+ states belong to the same rotational structure,
+which is characterized by the K = 1/2 components of 100% and 96%, respectively (see K-component extraction in
+                                                                                                                             5
+
+
+
+
+                        1
+
+
+
+
+Occupancy Differences
+                        0
+
+                        1                                                                                79Zn 1/2 +
+                                                                                                         79Zn 5/2 +
+                                                                                                         80Zn 0 +
+                        2                                                                                       2
+                                                                                                         78Ni 0 +
+                                                                                                               2
+                            0g9/2 1d5/2 2s1/2 0g7/2 2d3/2                    0f7/2       0f5/2 1p3/2 2p1/2
+ FIG. 2. Occupancy differences between excited states in 79,80 Zn, and 78 Ni with their respective ground states. The data for
+ 78
+   Ni is taken from [18].
+
+
+
+ Refs. [55, 57]).
+    To probe further into the deformed character of the low-lying states in 79 Zn, we have complemented the calculations
+ with the investigation of 80 Zn. We find two low-lying 0+ states: the spherical ground-state and an excited deformed
+ state of two-particle-two-hole nature at 2.16 MeV (see Tab. II). Again, a larger correlation energy (∼ 6.3 MeV) is
+ observed for the excited 0+ state on the same order of magnitude as those of the deformed intruder states in 79 Zn,
+ indicating the same deformation nature of these states. Figure 3 shows the wave function expansions for these two
+ 0+ states (bottom panel). There is a clear similarity between the spherical ground states for 79 Zn(9/2+ )/80 Zn(0+         1)
+ and the deformed excited states for 79 Zn(1/2+ , 5/2+ )/80 Zn(0+    2 ), advocating  for the deformed   nature of the observed
+ isomer in 79 Zn, as well as its 5/2+ companion.
+    Finally, the present shape coexistence discussed for 79,80 Zn can be put in perspective with the shape coexistence
+ recently observed and discussed for 78 Ni [15, 18]: the deformed intruder 0+     2 of
+                                                                                       78
+                                                                                          Ni has 2.7 neutron p-h excitations on
+ average, in remarkable agreement with present values quoted in Tab. II for 02 of 80 Zn. Both 0+
+                                                                                     +
+                                                                                                        2 states have ∼ 2.4 − 3
+ protons on average in the f5/2 , p3/2 , p1/2 shells, leading to close collective structures. Therefore, the shape coexistence
+ in 78 Ni and in the presented 79−80 Zn reveal striking similarities.
+    To summarize, we have established the level ordering and determined the excitation energy of the isomer in 79 Zn
+ by means of high-precision mass spectrometry. Two measurements were performed independently, using different
+ production methods and measurement techniques at different radioactive ion beam facilities. We show unambigu-
+ ously that the 1/2+ isomeric state with 942(10) keV lies below the 5/2+ state with 983(3) keV. The new DNO-SM
+ calculations tool provides the theoretical analysis, predicting the occurrence of low-lying deformed intruder states.
+ The 1/2+ isomer is interpreted as the band-head of a low-lying deformed structure of the same nature as a predicted
+ low-lying deformed band in 80 Zn. These findings provide an additional indication for shape coexistence in 79,80 Zn,
+ similar to the one suggested for 78 Ni.
+    We thank the ISOLDE technical group and the ISOLDE Collaboration for their support. We acknowledge the
+ support of the German Max Planck Society, the French Institut National de Physique Nucléaire et de Physique des
+ Particules (IN2P3), the European Research Council (ERC) under the European Union’s Horizon 2020 research and
+ innovation programme (Grant Agreements No. 682841 ‘ASTRUm’, 654002 ‘ENSAR2’, and 101020842 ‘EUSTRONG’),
+ as well as the German Federal Ministry of Education and Research (BMBF; Grants No. 05P18HGCIA, 05P21HGCI1,
+ and 05P21RDFNB). L.N. acknowledges support from the Wolfgang Gentner Programme of the German Federal
+ Ministry of Education and Research (Grant No. 13E18CHA). This work has been supported by the Academy of
+ Finland under the Finnish Centre of Excellence Program (Nuclear and Accelerator Based Physics Research at JYFL
+ 2012-2017), and under Academy of Finland grants No. 275389, 284516, 312544, 295207, and 306980. We acknowledge
+                                                                                                                                                                                                                                 6
+
+
+ 79
+           Zn           0.3 60
+                             4                                                                      0.3 60
+                                                                                                         4                                                                             0.3 60
+                                                                                                                                                                                            4
+
+
+                                     50                                                                          50                                                                                 50
+                 0.2                          40                                             0.2                          40                                                 0.2                             40
+                                                             γ (deg)                                                                     γ (deg)                                                                       γ (deg)
+           2      3
+                                                    30                                 2      3
+                                                                                                                            30                                         2         3
+                                                                                                                                                                                                              30
+          0.1                                               20                        0.1                                               20                       0.1                                                  20
+
+                  +                                          10                               +                                          10                                      +                                     10
+               9/210        1   2         3
+                                                        4
+                                                                                           1/210        1   2         3
+                                                                                                                                    4
+                                                                                                                                                                           5/210           1   2         3
+                                                                                                                                                                                                                  4
+
+
+  0                                                          0β              0                                                           0β              0                                                             0β
+      0               0.1           0.2                     0.3                   0               0.1           0.2                     0.3                  0                       0.1           0.2                0.3
+
+ 80
+           Zn                                                0.3 60                                                                           0.3 60                                                         MeV
+                                                                                                                                                                                                                  6
+                                                                  6    50                                                                          6    50
+                                                     5
+                                                                            40
+                                                                                                                                          5
+                                                                                                                                                             40                                                   5
+                                              4    0.2                                                                          4       0.2
+                                                                                           γ (deg)                                                                               γ (deg)                          4
+                                                                                  306                                                                                      306
+                                                                                                                                                                                                                  3
+                                        0.1                                            20                                 0.1                                                20
+                                                                                       5                                                                                     5
+                                                                                                                                                                                                                  2
+                                                  01+                                   10
+                                                                                                                                    02+
+                                                                                                                                                                                 10                               1
+                                                                  3         456                                                                    3             456
+                                0                                                           0β                    0                                                              0β                               0
+                                    0                   0.1           0.2             0.3                             0                   0.1          0.2                  0.3
+
+
+FIG. 3. DNO-SM expansions in the (β, γ) plane (using the same energy scale) for low-lying states in 79 Zn (9/2+      +
+                                                                                                              1 , 1/21 and
+    +                      80       +        +
+5/21 in upper panel) and Zn (01 and 02 in lower panel). The radius of circles represents the normalized probability of
+finding a deformation of (β, γ) in the corresponding state.
+
+
+
+the support of the European Union’s Horizon 2020 research and innovation program grant agreement No 654002
+(ENSAR2) and No. 771036 (ERC CoG MAIDEN). We thank for the bilateral mobility grant from the Institut Français
+in Finland, the Embassy of France in Finland, the French Ministry of Higher Education and Research, and the Finnish
+Society of Science and Letters. We are grateful for the mobility support from PICS MITICANS (Manipulation of
+Ions in Traps and Ion sourCes for Atomic and Nuclear Spectroscopy). S.G. thanks for the mobility grant from the
+EDPSIME. F. N and D. D. D. acknowledge the financial support of CNRS/IN2P3, France, via ABI-CONFI master
+projet.
+  The JYFLTRAP experiment was conducted by L.C, S.G, A.K, B.B, P.A, T.E, V.G.A., A.J., A.K, I.D.M, D.A.N,
+F.D.O., H.P., C.P., I.P., A.D.R., V.R., M.V., and J.Ä. The ISOLTRAP experiment was conducted by L.N., R.B.C.,
+P.F., M.F., A.H., D.La., M.Mü., M.M., Ch.S., and was conceived by U.K. The theoretical calculations were performed
+by D.D.D. and F.N. Funding and supervision were provided, in parts, by K.B. and L.S. The Manuscript was prepared
+by L.N., D.D.D., A.K., D.Lu., F.N., and M.S. All authors contributed to the editing of the manuscript.
+
+
+
+
+  ∗
+     Lukas.Nies@cern.ch
+  †
+     Present address: Facility for Rare Isotope Beams, Michigan State University, East Lansing, Michigan 48824, USA
+   ‡
+     anu.kankainen@jyu.fi
+   §
+     Present address: KU Leuven, Instituut voor Kern- en Stralingsfysica, B-3001 Leuven, Belgium
+  ¶
+     Deceased.
+ [1] M. G. Mayer, On Closed Shells in Nuclei. II, Phys. Rev. 75, 1969 (1949).
+ [2] O. Haxel, J. H. D. Jensen, and H. E. Suess, On the "Magic Numbers" in Nuclear Structure, Phys. Rev. 75, 1766 (1949).
+ [3] A. Jain, B. Maheshwari, and A. Goel, Nuclear Isomers: A Primer (Springer International Publishing, 2021).
+ [4] K. Heyde and J. L. Wood, Shape coexistence in atomic nuclei, Rev. Mod. Phys. 83, 1467 (2011).
+ [5] T. J. Gray, J. M. Allmond, Z. Xu, T. T. King, R. S. Lubna, H. L. Crawford, V. Tripathi, B. P. Crider, R. Grzywacz, S. N.
+     Liddick, A. O. Macchiavelli, T. Miyagi, A. Poves, A. Andalib, E. Argo, C. Benetti, S. Bhattacharya, C. M. Campbell,
+     M. P. Carpenter, J. Chan, A. Chester, J. Christie, B. R. Clark, I. Cox, A. A. Doetsch, J. Dopfer, J. G. Duarte, P. Fallon,
+                                                                                                                                7
+
+     A. Frotscher, T. Gaballah, J. T. Harke, J. Heideman, H. Huegen, J. D. Holt, R. Jain, N. Kitamura, K. Kolos, F. G.
+     Kondev, A. Laminack, B. Longfellow, S. Luitel, M. Madurga, R. Mahajan, M. J. Mogannam, C. Morse, S. Neupane,
+     A. Nowicki, T. H. Ogunbeku, W.-J. Ong, C. Porzio, C. J. Prokop, B. C. Rasco, E. K. Ronning, E. Rubino, T. J. Ruland,
+     K. P. Rykaczewski, L. Schaedig, D. Seweryniak, K. Siegl, M. Singh, A. E. Stuchbery, S. L. Tabor, T. L. Tang, T. Wheeler,
+     J. A. Winger, and J. L. Wood, Microsecond Isomer at the N=20 Island of Shape Inversion Observed at FRIB, Phys. Rev.
+     Lett. 130, 242501 (2023).
+ [6] F. Nowacki, A. Obertelli, and A. Poves, The neutron-rich edge of the nuclear landscape: Experiment and theory., Prog.
+     Part. Nucl. Phys. 120, 103866 (2021), arXiv:2104.06238 [nucl-th].
+ [7] P. E. Garrett, M. Zielińska, and E. Clément, An experimental view on shape coexistence in nuclei, Prog. in Part. and Nucl.
+     Phys. 124, 103931 (2022).
+ [8] S. Ahn, D. W. Bardayan, K. L. Jones, A. S. Adekola, G. Arbanas, J. C. Blackmon, K. Y. Chae, K. A. Chipps, J. A.
+     Cizewski, S. Hardy, M. E. Howard, R. L. Kozub, B. Manning, M. Matoš, C. D. Nesaraja, P. D. O’Malley, S. D. Pain,
+     W. A. Peters, S. T. Pittman, B. C. Rasco, M. S. Smith, and I. Spassova, Direct neutron capture cross section on 80 Ge and
+     probing shape coexistence in neutron-rich nuclei, Phys. Rev. C 100, 044613 (2019).
+ [9] L. A. Montestruque, M. Cobian-Rozak, G. Szaloky, J. Zumbro, and S. Darden, Study of the 77,79,81,83 Se level structure
+     with the 76,78,80,82 Se(d,p) reaction, Nucl. Phys. A 305, 29 (1978).
+[10] N. A. Detorie, P. L. Jolivette, C. P. Browne, and A. A. Rollefson, Nuclear structure information for states in 85 Kr from
+                             →
+     the 84 Kr(d, p) and 84 Kr( d , p) reactions, Phys. Rev. C 18, 991 (1978).
+[11] B. Burks, R. Anderson, T. Clegg, E. Ludwig, B. Karp, and Y. Aoki, A DWBA analysis of the 86 Sr(d,p)87 Sr reaction and
+     implications for a 87 Rb solar neutrino detector, Nucl. Phys. A 457, 337 (1986).
+[12] A. Gottardo, D. Verney, C. Delafosse, F. Ibrahim, B. Roussière, C. Sotty, S. Roccia, C. Andreoiu, C. Costache, M.-C. De-
+     lattre, I. Deloncle, A. Etilé, S. Franchoo, C. Gaulard, J. Guillot, M. Lebois, M. MacCormick, N. Marginean, R. Marginean,
+     I. Matea, C. Mihai, I. Mitu, L. Olivier, C. Portail, L. Qi, L. Stan, D. Testov, J. Wilson, and D. T. Yordanov, First Evidence
+     of Shape Coexistence in the 78 Ni Region: Intruder 0+    2 State in
+                                                                         80
+                                                                            Ge, Phys. Rev. Lett. 116, 182501 (2016).
+[13] F. H. Garcia, C. Andreoiu, G. C. Ball, A. Bell, A. B. Garnsworthy, F. Nowacki, C. M. Petrache, A. Poves, K. Whitmore,
+     F. A. Ali, N. Bernier, S. S. Bhattacharjee, M. Bowry, R. J. Coleman, I. Dillmann, I. Djianto, A. M. Forney, M. Gascoine,
+     G. Hackman, K. G. Leach, A. N. Murphy, C. R. Natzke, B. Olaizola, K. Ortner, E. E. Peters, M. M. Rajabali, K. Raymond,
+     C. E. Svensson, R. Umashankar, J. Williams, and D. Yates, Absence of Low-Energy Shape Coexistence in 80 Ge: The
+     Nonobservation of a Proposed Excited 0+      2 Level at 639 keV, Phys. Rev. Lett. 125, 172501 (2020).
+[14] S. Sekal, L. M. Fraile, R. Lică, M. J. G. Borge, W. B. Walters, A. Aprahamian, C. Benchouk, C. Bernards, J. A. Briz,
+     B. Bucher, C. J. Chiara, Z. Dlouhý, I. Gheorghe, D. G. Ghiţă, P. Hoff, J. Jolie, U. Köster, W. Kurcewicz, H. Mach,
+     N. Mărginean, R. Mărginean, Z. Meliani, B. Olaizola, V. Paziy, J. M. Régis, M. Rudigier, T. Sava, G. S. Simpson,
+     M. Stănoiu, and L. Stroe, Low-spin states in 80 Ge populated in the β decay of the 80 Ga 3− isomer, Phys. Rev. C 104,
+     024317 (2021).
+[15] R. Taniuchi, C. Santamaria, P. Doornenbal, A. Obertelli, K. Yoneda, G. Authelet, H. Baba, D. Calvet, F. Château, A. Corsi,
+     A. Delbart, J.-M. Gheller, A. Gillibert, J. D. Holt, T. Isobe, V. Lapoux, M. Matsushita, J. Menéndez, S. Momiyama,
+     T. Motobayashi, M. Niikura, F. Nowacki, K. Ogata, H. Otsu, T. Otsuka, C. Péron, S. Péru, A. Peyaud, E. C. Pollacco,
+     A. Poves, J.-Y. Roussé, H. Sakurai, A. Schwenk, Y. Shiga, J. Simonis, S. R. Stroberg, S. Takeuchi, Y. Tsunoda, T. Uesaka,
+     H. Wang, F. Browne, L. X. Chung, Z. Dombradi, S. Franchoo, F. Giacoppo, A. Gottardo, K. Hadyńska-Klęk, Z. Korkulu,
+     S. Koyama, Y. Kubota, J. Lee, M. Lettmann, C. Louchart, R. Lozeva, K. Matsui, T. Miyazaki, S. Nishimura, L. Olivier,
+     S. Ota, Z. Patel, E. Şahin, C. Shand, P.-A. Söderström, I. Stefan, D. Steppenbeck, T. Sumikama, D. Suzuki, Z. Vajta,
+     V. Werner, J. Wu, and Z. Y. Xu, 78 Ni revealed as a doubly magic stronghold against nuclear deformation, Nature 569, 53
+     (2019).
+[16] L. Olivier, S. Franchoo, M. Niikura, Z. Vajta, D. Sohler, P. Doornenbal, A. Obertelli, Y. Tsunoda, T. Otsuka, G. Authelet,
+     H. Baba, D. Calvet, F. Château, A. Corsi, A. Delbart, J.-M. Gheller, A. Gillibert, T. Isobe, V. Lapoux, M. Matsushita,
+     S. Momiyama, T. Motobayashi, H. Otsu, C. Péron, A. Peyaud, E. C. Pollacco, J.-Y. Roussé, H. Sakurai, C. Santamaria,
+     M. Sasano, Y. Shiga, S. Takeuchi, R. Taniuchi, T. Uesaka, H. Wang, K. Yoneda, F. Browne, L. X. Chung, Z. Dombradi,
+     F. Flavigny, F. Giacoppo, A. Gottardo, K. Hadyńska-Klęk, Z. Korkulu, S. Koyama, Y. Kubota, J. Lee, M. Lettmann,
+     C. Louchart, R. Lozeva, K. Matsui, T. Miyazaki, S. Nishimura, K. Ogata, S. Ota, Z. Patel, E. Sahin, C. Shand, P.-A.
+     Söderström, I. Stefan, D. Steppenbeck, T. Sumikama, D. Suzuki, V. Werner, J. Wu, and Z. Xu, Persistence of the Z = 28
+     Shell Gap Around 78 Ni: First Spectroscopy of 79 Cu, Phys. Rev. Lett. 119, 192501 (2017).
+[17] A. Welker, N. A. S. Althubiti, D. Atanasov, K. Blaum, T. E. Cocolios, F. Herfurth, S. Kreim, D. Lunney, V. Manea,
+     M. Mougeot, D. Neidherr, F. Nowacki, A. Poves, M. Rosenbusch, L. Schweikhard, F. Wienholtz, R. N. Wolf, and K. Zuber,
+     Binding Energy of 79 Cu: Probing the Structure of the Doubly Magic 78 Ni from Only One Proton Away, Phys. Rev. Lett.
+     119, 192502 (2017).
+[18] F. Nowacki, A. Poves, E. Caurier, and B. Bounthong, Shape Coexistence in 78 Ni as the Portal to the Fifth Island of
+     Inversion, Phys. Rev. Lett. 117, 272501 (2016).
+[19] R. Orlandi, D. Mücher, R. Raabe, A. Jungclaus, S. D. Pain, V. Bildstein, R. Chapman, G. de Angelis, J. G. Johansen,
+     P. Van Duppen, A. N. Andreyev, S. Bottoni, T. E. Cocolios, H. De Witte, J. Diriken, J. Elseviers, F. Flavigny, L. P.
+     Gaffney, R. Gernhäuser, A. Gottardo, M. Huyse, A. Illana, J. Konki, T. Kröll, R. Krücken, J. F. Lane, V. Liberati,
+     B. Marsh, K. Nowak, F. Nowacki, J. Pakarinen, E. Rapisarda, F. Recchia, P. Reiter, T. Roger, E. Sahin, M. Seidlitz,
+     K. Sieja, J. F. Smith, J. J. Valiente Dobón, M. von Schmid, D. Voulot, N. Warr, F. K. Wenander, and K. Wimmer,
+     Single-neutron orbits near 78 Ni: Spectroscopy of the N=49 isotope 79 Zn, Phys. Lett. B 740, 298 (2015).
+                                                                                                                               8
+
+[20] X. F. Yang, C. Wraith, L. Xie, C. Babcock, J. Billowes, M. L. Bissell, K. Blaum, B. Cheal, K. T. Flanagan, R. F.
+     Garcia Ruiz, W. Gins, C. Gorges, L. K. Grob, H. Heylen, S. Kaufmann, M. Kowalska, J. Kraemer, S. Malbrunot-Ettenauer,
+     R. Neugart, G. Neyens, W. Nörtershäuser, J. Papuga, R. Sánchez, and D. T. Yordanov, Isomer Shift and Magnetic Moment
+     of the Long-Lived 1/2+ Isomer in 7930 Zn49 : Signature of Shape Coexistence near
+                                                                                      78
+                                                                                         Ni, Phys. Rev. Lett. 116, 182502 (2016).
+[21] C. Wraith, X. F. Yang, L. Xie, C. Babcock, J. Bieroń, J. Billowes, M. L. Bissell, K. Blaum, B. Cheal, L. Filippin,
+     R. F. Garcia Ruiz, W. Gins, L. K. Grob, G. Gaigalas, M. Godefroid, C. Gorges, H. Heylen, M. Honma, P. Jönsson,
+     S. Kaufmann, M. Kowalska, J. Krämer, S. Malbrunot-Ettenauer, R. Neugart, G. Neyens, W. Nörtershäuser, F. Nowacki,
+     T. Otsuka, J. Papuga, R. Sánchez, Y. Tsunoda, and D. T. Yordanov, Evolution of nuclear structure in neutron-rich odd-Zn
+     isotopes and isomers, Phys. Lett. B 771, 385 (2017).
+[22] A. Morales, G. Benzoni, H. Watanabe, Y. Tsunoda, T. Otsuka, S. Nishimura, F. Browne, R. Daido, P. Doornenbal,
+     Y. Fang, G. Lorusso, Z. Patel, S. Rice, L. Sinclair, P.-A. Söderström, T. Sumikama, J. Wu, Z. Xu, A. Yagi, R. Yokoyama,
+     H. Baba, R. Avigo, F. Bello Garrote, N. Blasi, A. Bracco, F. Camera, S. Ceruti, F. Crespi, G. de Angelis, M.-C. Delattre,
+     Z. Dombradi, A. Gottardo, T. Isobe, I. Kojouharov, N. Kurz, I. Kuti, K. Matsui, B. Melon, D. Mengoni, T. Miyazaki,
+     V. Modamio-Hoybjor, S. Momiyama, D. Napoli, M. Niikura, R. Orlandi, H. Sakurai, E. Sahin, D. Sohler, H. Schaffner,
+     R. Taniuchi, J. Taprogge, Z. Vajta, J. Valiente-Dobón, O. Wieland, and M. Yalcinkaya, Type II shell evolution in A=70
+     isobars from the N ≥ 40 island of inversion, Phys. Lett. B 765, 328 (2017).
+[23] S. Leoni, B. Fornal, N. Mărginean, M. Sferrazza, Y. Tsunoda, T. Otsuka, G. Bocchi, F. C. L. Crespi, A. Bracco, S. Aydin,
+     M. Boromiza, D. Bucurescu, N. Cieplicka-Oryǹczak, C. Costache, S. Călinescu, N. Florea, D. G. Ghiţă, T. Glodariu,
+     A. Ionescu, L. Iskra, M. Krzysiek, R. Mărginean, C. Mihai, R. E. Mihai, A. Mitu, A. Negreţ, C. R. Niţă, A. Olăcel,
+     A. Oprea, S. Pascu, P. Petkov, C. Petrone, G. Porzio, A. Şerban, C. Sotty, L. Stan, I. Ştiru, L. Stroe, R. Şuvăilă, S. Toma,
+     A. Turturică, S. Ujeniuc, and C. A. Ur, Multifaceted quadruplet of low-lying spin-zero states in 66 Ni: Emergence of shape
+     isomerism in light nuclei, Phys. Rev. Lett. 118, 162502 (2017).
+[24] M. Stryjczyk, Y. Tsunoda, I. G. Darby, H. De Witte, J. Diriken, D. V. Fedorov, V. N. Fedosseev, L. M. Fraile, M. Huyse,
+     U. Köster, B. A. Marsh, T. Otsuka, D. Pauwels, L. Popescu, D. Radulov, M. D. Seliverstov, A. M. Sjödin, P. Van den
+     Bergh, P. Van Duppen, M. Venhart, W. B. Walters, and K. Wimmer, β − decay study of the 66 Mn−66 Fe−66 Co−66 Ni decay
+     chain, Phys. Rev. C 98, 064326 (2018).
+[25] S. Sels, T. Day Goodacre, B. A. Marsh, A. Pastore, W. Ryssens, Y. Tsunoda, N. Althubiti, B. Andel, A. N. Andreyev,
+     D. Atanasov, A. E. Barzakh, M. Bender, J. Billowes, K. Blaum, T. E. Cocolios, J. G. Cubiss, J. Dobaczewski, G. J.
+     Farooq-Smith, D. V. Fedorov, V. N. Fedosseev, K. T. Flanagan, L. P. Gaffney, L. Ghys, P.-H. Heenen, M. Huyse, S. Kreim,
+     D. Lunney, K. M. Lynch, V. Manea, Y. Martinez Palenzuela, T. M. Medonca, P. L. Molkanov, T. Otsuka, J. P. Ramos,
+     R. E. Rossel, S. Rothe, L. Schweikhard, M. D. Seliverstov, P. Spagnoletti, C. Van Beveren, P. Van Duppen, M. Vein-
+     hard, E. Verstraelen, A. Welker, K. Wendt, F. Wienholtz, R. N. Wolf, and A. Zadvornaya, Shape staggering of midshell
+     mercury isotopes from in-source laser spectroscopy compared with density-functional-theory and Monte Carlo shell-model
+     calculations, Phys. Rev. C 99, 044306 (2019).
+[26] B. Olaizola, L. M. Fraile, H. Mach, F. Nowacki, A. Poves, A. Aprahamian, J. A. Briz, J. Cal-González, D. Ghiţa, U. Köster,
+     W. Kurcewicz, S. R. Lesher, D. Pauwels, E. Picado, D. Radulov, G. S. Simpson, and J. M. Udías, Properties of low-lying
+     states in 65 Co from lifetime measurements, Phys. Rev. C 99, 024321 (2019).
+[27] J. Hakala, S. Rahaman, V.-V. Elomaa, T. Eronen, U. Hager, A. Jokinen, A. Kankainen, I. D. Moore, H. Penttilä, S. Rinta-
+     Antila, J. Rissanen, A. Saastamoinen, T. Sonoda, C. Weber, and J. Äystö, Evolution of the N = 50 Shell Gap Energy
+     towards 78 Ni, Phys. Rev. Lett. 101, 052502 (2008).
+[28] S. Baruah, G. Audi, K. Blaum, M. Dworschak, S. George, C. Guénaut, U. Hager, F. Herfurth, A. Herlert, A. Kellerbauer,
+     H.-J. Kluge, D. Lunney, H. Schatz, L. Schweikhard, and C. Yazidjian, Mass Measurements beyond the Major r-Process
+     Waiting Point 80 Zn, Phys. Rev. Lett. 101, 262501 (2008).
+[29] S. Giraud, L. Canete, B. Bastin, A. Kankainen, A. Fantina, F. Gulminelli, P. Ascher, T. Eronen, V. Girard-Alcindor,
+     A. Jokinen, A. Khanam, I. Moore, D. Nesterenko, F. de Oliveira Santos, H. Penttilä, C. Petrone, I. Pohjalainen, A. De
+     Roubin, V. Rubchenya, M. Vilen, and J. Äystö, Mass measurements towards doubly magic 78 Ni: Hydrodynamics versus
+     nuclear mass contribution in core-collapse supernovae, Phys. Lett. B 833, 137309 (2022).
+[30] T. Eronen, V. Kolhinen, V.-V. Elomaa, D. Gorelov, U. Hager, J. Hakala, A. Jokinen, A. Kankainen, P. Karvonen,
+     S. Kopecky, I. D. Moore, H. Penttilä, S. Rahaman, S. Rinta-Antila, J. Rissanen, A. Saastamoinen, J. Szerypo, C. Weber,
+     and J. Äystö, JYFLTRAP: a Penning trap for precision mass spectroscopy and isobaric purification, Eur. Phys. J. A 48,
+     46 (2012).
+[31] I. Moore, T. Eronen, D. Gorelov, J. Hakala, A. Jokinen, A. Kankainen, V. Kolhinen, J. Koponen, H. Penttilä, I. Pohjalainen,
+     M. Reponen, J. Rissanen, A. Saastamoinen, S. Rinta-Antila, V. Sonnenschein, and J. Äystö, Towards commissioning
+     the new IGISOL-4 facility, Nucl. Instrum. Methods. Phys. Res. B 317, 208 (2013), xVIth International Conference on
+     ElectroMagnetic Isotope Separators and Techniques Related to their Applications, December 2–7, 2012 at Matsue, Japan.
+[32] M. Mukherjee, D. Beck, K. Blaum, G. Bollen, J. Dilling, S. George, F. Herfurth, A. Herlert, A. Kellerbauer, H.-J. Kluge,
+     S. Schwarz, L. Schweikhard, and C. Yazidjian, ISOLTRAP: An on-line Penning trap for mass spectrometry on short-lived
+     nuclides, Eur. Phys. J. A 35, 1 (2008).
+[33] R. Catherall, W. Andreazza, M. Breitenfeldt, A. Dorsival, G. J. Focker, T. P. Gharsa, G. T. J, J.-L. Grenard, F. Locci,
+     P. Martins, S. Marzari, J. Schipper, A. Shornikov, and T. Stora, The ISOLDE facility, J. Phys. G Nucl. Part. Phys. 44,
+     094002 (2017).
+[34] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi, The AME 2020 atomic mass evaluation (II). Tables, graphs and
+     references*, Chin. Phys. C 45, 030003 (2021).
+[35] Al-Adili, A., Jansson, K., Lantz, M., Solders, A., Gorelov, D., Gustavsson, C., Mattera, A., Moore, I., Prokofiev, A. V.,
+                                                                                                                                 9
+
+     Rakopoulos, V., Penttilä, H., Tarrío, D., Wiberg, S., Österlund, M., and Pomp, S., Simulations of the fission-product
+     stopping efficiency in IGISOL, Eur. Phys. J. A 51, 59 (2015).
+[36] P. Karvonen, I. Moore, T. Sonoda, T. Kessler, H. Penttilä, K. Peräjärvi, P. Ronkanen, and J. Äystö, A sextupole ion beam
+     guide to improve the efficiency and beam quality at IGISOL, Nucl. Instrum. Methods Phys. Res. B 266, 4794 (2008).
+[37] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Campbell, and E. Cochrane, Beam cooler for low-energy radioactive ions,
+     Nucl. Instrum. Methods Phys. Res. A 469, 244 (2001).
+[38] G. Savard, S. Becker, G. Bollen, H.-J. Kluge, R. Moore, T. Otto, L. Schweikhard, H. Stolzenberg, and U. Wiess, A new
+     cooling technique for heavy ions in a Penning trap, Phys. Lett. A 158, 247 (1991).
+[39] M. König, G. Bollen, H.-J. Kluge, T. Otto, and J. Szerypo, Quadrupole excitation of stored ion motion at the true cyclotron
+     frequency, Int. J. Mass Spectrom. 142, 95 (1995).
+[40] S. Purushothaman, S. Ayet San Andrés, J. Bergmann, T. Dickel, J. Ebert, H. Geissel, C. Hornung, W. Plaß, C. Rap-
+     pold, C. Scheidenberger, Y. Tanaka, and M. Yavor, Hyper-EMG: A new probability distribution function composed of
+     Exponentially Modified Gaussian distributions to analyze asymmetric peak shapes in high-resolution time-of-flight mass
+     spectrometry, Int. J. Mass. Spectrom. 421, 245 (2017).
+[41] L. Canete, A. Kankainen, T. Eronen, D. Gorelov, J. Hakala, A. Jokinen, V. S. Kolhinen, J. Koponen, I. D. Moore,
+     J. Reinikainen, and S. Rinta-Antila, High-precision mass measurements of 25Al and 30P at JYFLTRAP, Eur. Phys. J. A
+     52, 124 (2016).
+[42] L. Canete, High precision mass measurements for nuclear astrophysics, Ph.D. thesis, University of Jyväskylä (2019).
+[43] R. Luis, J. G. Marques, T. Stora, P. Vaz, and L. Zanini, Optimization studies of the CERN-ISOLDE neutron converter
+     and fission target system, Eur. Phys. J. A 48, 90 (2012).
+[44] E. Bouquerel, R. Catherall, M. Eller, J. Lettry, S. Marzari, T. Stora, and ISOLDE Collaboration, Purification of a Zn
+     radioactive ion beam by alkali suppression in a quartz line target prototype, Eur. Phys. J.: Spec. Top. 150, 277 (2007).
+[45] E. Bouquerel, R. Catherall, M. Eller, J. Lettry, S. Marzari, and T. Stora, Beam purification by selective trapping in the
+     transfer line of an ISOL target unit, Nucl. Instrum. Methods Phys. Res. B 266, 4298 (2008), proceedings of the XVth
+     International Conference on Electromagnetic Isotope Separators and Techniques Related to their Applications.
+[46] U. Köster, O. Arndt, E. Bouquerel, V. Fedoseyev, H. Frånberg, A. Joinet, C. Jost, I. Kerkines, R. Kirchner, and T. T.
+     Collaboration, Progress in ISOL target–ion source systems, Nucl. Instrum. Methods Phys. Res. B 266, 4229 (2008),
+     proceedings of the XVth International Conference on Electromagnetic Isotope Separators and Techniques Related to their
+     Applications.
+[47] V. Fedosseev, K. Chrysalidis, T. D. Goodacre, B. Marsh, S. Rothe, C. Seiffert, and K. Wendt, Ion beam production and
+     study of radioactive isotopes with the laser ion source at ISOLDE, J. Phys. G Nucl. Part. Phys. 44, 084006 (2017).
+[48] F. Herfurth et al., A linear radiofrequency ion trap for accumulation, bunching, and emittance improvement of radioactive
+     ion beams, Nucl. Instrum. Methods Phys. Res. A 469, 254 (2001).
+[49] R. Wolf, F. Wienholtz, D. Atanasov, D. Beck, K. Blaum, C. Borgmann, F. Herfurth, M. Kowalska, S. Kreim, Y. A.
+     Litvinov, D. Lunney, V. Manea, D. Neidherr, M. Rosenbusch, L. Schweikhard, J. Stanja, and K. Zuber, ISOLTRAP’s
+     multi-reflection time-of-flight mass separator/spectrometer, Int. J. Mass. Spectrom. 349-350, 123 (2013), 100 years of
+     Mass Spectrometry.
+[50] R. N. Wolf, G. Marx, M. Rosenbusch, and L. Schweikhard, Static-mirror ion capture and time focusing for electrostatic
+     ion-beam traps and multi-reflection time-of-flight mass analyzers by use of an in-trap potential lift, Int. J. Mass. Spectrom.
+     313, 8 (2012).
+[51] M. Rosenbusch, S. Kemnitz, R. Schneider, L. Schweikhard, R. Tschiersch, and R. N. Wolf, Towards systematic investigations
+     of space-charge phenomena in multi-reflection ion traps, AIP Conf. Proc. 1521, 53 (2013).
+[52] F. Maier, F. Buchinger, L. Croquette, P. Fischer, H. Heylen, F. Hummer, C. Kanitz, A. Kwiatkowski, V. Lagaki, S. Lechner,
+     E. Leistenschneider, G. Neyens, P. Plattner, A. Roitman, M. Rosenbusch, L. Schweikhard, S. Sels, M. Vilen, F. Wienholtz,
+     and S. Malbrunot-Ettenauer, Increased beam energy as a pathway towards a highly selective and high-flux MR-ToF mass
+     separator, Nucl. Instrum. Methods Phys. Res. A 1056, 168545 (2023).
+[53] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi, The NUBASE2020 evaluation of nuclear physics properties,
+     Chin. Phys. C 45, 030001 (2021).
+[54] M.-C. Delattre, Étude de la structure à basse énergie de 79 Zn par décroissance β et β-n de 79 Cu et 80 Cu, Ph.D. thesis,
+     Université Paris-Saclay (2016).
+[55] D. D. Dao and F. Nowacki, Nuclear structure within a discrete nonorthogonal shell model approach: New frontiers, Phys.
+     Rev. C 105, 054314 (2022).
+[56] M. Rocchini, P. E. Garrett, M. Zielińska, S. M. Lenzi, D. D. Dao, F. Nowacki, V. Bildstein, A. D. MacLean, B. Olaizola,
+     Z. T. Ahmed, C. Andreoiu, A. Babu, G. C. Ball, S. S. Bhattacharjee, H. Bidaman, C. Cheng, R. Coleman, I. Dillmann,
+     A. B. Garnsworthy, S. Gillespie, C. J. Griffin, G. F. Grinyer, G. Hackman, M. Hanley, A. Illana, S. Jones, A. T. Laffoley,
+     K. G. Leach, R. S. Lubna, J. McAfee, C. Natzke, S. Pannu, C. Paxman, C. Porzio, A. J. Radich, M. M. Rajabali,
+     F. Sarazin, K. Schwarz, S. Shadrick, S. Sharma, J. Suh, C. E. Svensson, D. Yates, and T. Zidar, First Evidence of Axial
+     Shape Asymmetry and Configuration Coexistence in 74 Zn: Suggestion for a Northern Extension of the N = 40 Island of
+     Inversion, Phys. Rev. Lett. 130, 122502 (2023).
+[57] K. Rezynkina, D. D. Dao, G. Duchêne, J. Dudouet, F. Nowacki, E. Clément, A. Lemasson, C. Andreoiu, A. Astier,
+     G. de Angelis, G. de France, C. Delafosse, I. Deloncle, F. Didierjean, Z. Dombradi, C. Ducoin, A. Gadea, A. Gottardo,
+     D. Guinet, B. Jacquot, P. Jones, T. Konstantinopoulos, I. Kuti, A. Korichi, S. M. Lenzi, G. Li, F. Le Blanc, C. Lizarazo,
+     R. Lozeva, G. Maquart, B. Million, C. Michelagnoli, D. R. Napoli, A. Navin, R. M. Pérez-Vidal, C. M. Petrache, N. Pietralla,
+     D. Ralet, M. Ramdhane, M. Rejmund, O. Stezowski, C. Schmitt, D. Sohler, and D. Verney, Structure of 83 As, 85 As, and
+                                                                             10
+
+87
+     As: From semimagicity to γ softness, Phys. Rev. C 106, 014320 (2022).
+

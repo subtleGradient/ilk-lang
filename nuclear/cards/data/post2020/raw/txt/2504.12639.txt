@@ -1,0 +1,467 @@
+                                                    Precision mass measurements around 84 Mo rule out ZrNb cycle formation
+                                                            in the rapid proton-capture process at type I X-ray bursts
+
+                                              S. Kimura,1, ∗ M. Wada,1, † C.Y. Fu,2, 3 N. Fukuda,2 Y. Hirayama,1 D.S. Hou,1, 3 S. Iimura,2, 4 H. Ishiyama,2
+                                               Y. Ito,5, ‡ S. Kubono,2, 6 K. Kusaka,2 S. Michimasa,2 H. Miyatake,1 S. Nishimura,2 T. Niwase,7 V. Phong,2
+                                              M. Rosenbusch,2 H. Schatz,8 P. Schury,1 Y. Shimizu,2 H. Suzuki,2 A. Takamine,2, 7 H. Takeda,2 Y. Togano,2
+                                                     Y.X. Watanabe,1 W.D. Xian,1, 3 Y. Yanagisawa,2 T.T. Yeung,2, 9 M. Yoshimoto,2 and S. Zha2, 3
+                                                                     1
+                                                                       Wako Nuclear Science Center, Institute of Particle and Nuclear Studies,
+                                                                       High Energy Accelerator Research Organization, Wako 351-0198, Japan
+                                                                  2
+                                                                    RIKEN Nishina Center for Accelerator-Based Science, Wako 351-0198, Japan
+                                                              3
+                                                                Department of Physics, The University of Hong Kong, Pokfulam 999077, Hong Kong
+                                                                        4
+                                                                          Department of Physics, Rikkyo University, Toshima 171-8501, Japan
+                                                           5
+                                                             Advanced Science Research Center, Japan Atomic Energy Agency, Tokai, 319-1195, Japan.
+                                                                   6
+                                                                     Center for Nuclear Study, The University of Tokyo, Wako, 351-0198, Japan
+
+
+
+
+arXiv:2504.12639v2 [nucl-ex] 19 Jun 2025
+                                                                       7
+                                                                         Department of Physics, Kyushu University, Fukuoka, 819-0395, Japan
+                                                                   8
+                                                                     Facility for Rare Isotope Beams and Department of Physics and Astronomy,
+                                                                            Michigan State University, East Lansing, Michigan 48824 USA
+                                                                    9
+                                                                      Department of Physics, The University of Tokyo, Bunkyo 113-0033, Japan
+                                                                                                (Dated: June 23, 2025)
+                                                            The rapid proton-capture (rp-) process is one of the primary, explosive thermonuclear burning
+                                                         processes that drive type I X-ray bursts. A possible termination of the rp-process at around 84 Mo was
+                                                         previously suggested by the formation of a ZrNb cycle. We report here precision mass measurements
+                                                         at around 84 Mo, which have concluded the possibility of the cycle. The experiment was conducted
+                                                         using the multi-reflection time-of-flight spectrograph at RIKEN RI Beam Factory, and the masses of
+                                                         79
+                                                            Y, 83 Nb, 84 Mo, 88 Ru, and an isomer in 78 Y were measured. For 84 Mo, and 88 Ru, and the isomeric
+                                                         state of 78 Y, their masses are experimentally determined for the first time with uncertainties of
+                                                         δm ≈ 20 keV/c2 . The mass precision of 79 Y and 83 Nb is improved to 13 keV/c2 and 9.6 keV/c2 ,
+                                                         respectively. The new α-separation energy of 84 Mo, 1.434(83) MeV, unambiguously rules out the
+                                                         possibility of forming the ZrNb cycle. The X-ray burst simulation with the new masses shows that
+                                                         our measurements effectively remove the large final abundance uncertainties in the A = 80 − 90
+                                                         mass region. The new mass values improve the prediction power for the composition of the nuclear
+                                                         ashes in X-ray bursts.
+
+
+                                             Type I X-ray bursts are known as the most frequent                burst models that match observations are also needed to
+                                           explosive astronomical phenomenon in the universe, oc-              predict the composition of the nuclear burst ashes. This
+                                           curring on the surfaces of neutron stars in low-mass X-             is important for the prediction of any observable spectral
+                                           ray binary systems [1–3]. X-ray bursts are explained by             signatures of nucleosynthesis contributions from ejected
+                                           unstable thermonuclear burning of matter accreted from              material [10, 11] and of the composition of the accreted
+                                           a stellar companion. The dominant reaction sequence                 crust. The latter is critical for the interpretation of ob-
+                                           in common with mixed hydrogen and helium bursts is                  servations of crustal cooling in quasi-persistent soft X-ray
+                                           a rapid proton-capture process (rp-process), which will             transients [2]. However, nuclear physics uncertainties, as
+                                           proceed away from the valley of stability and reach the             they are addressed in this work, significantly limit cur-
+                                           proton-drip line in the intermediate mass region on the             rent X-ray burst models and, thus, the interpretation of
+                                           nuclear chart. In the case that the accreted material               observations and predictions of observables [12, 13].
+                                           composition is hydrogen-rich and low-metallicity, the rp-
+                                           process will proceed up to the vicinity of the 100 Sn [4, 5].          One of the nuclear physics effects with a particularly
+                                             The observables of X-ray bursts are light curves and              strong impact on the rp-process is closed reaction cycles,
+                                           recurrence times; comparisons between observations and              which will regulate or stop the rp-process reaction flow.
+                                           theoretical predictions can be used to extract information          In the region above the 56 Ni on the nuclear chart, several
+                                           about the neutron star mass and radius [6, 7], constrain-           cycles, the NiCu, the ZnGa, the GeAs cycles [14], the
+                                           ing the nuclear matter equation of state [8, 9]. X-ray              ZrNb cycle [15], and the SnSbTe cycle [4], have been pre-
+                                                                                                               dicted. These reaction cycles will be established by en-
+                                                                                                               hancing the α-evaporation channel in the proton-capture
+                                                                                                               reaction instead of the deexcitation with γ-ray emission
+                                           ∗ sota.kimura@kek.jp
+                                           † Present address:
+                                                                                                               or by strong (γ, α) photodisintegration at high temper-
+                                                               Institute of Modern Physics, Huizhou branch,
+                                             Chinese Academy of Science, Huizhou 516000, China
+                                                                                                               atures. This enhancement of the α-channel is due to
+                                           ‡ Present address: Wako Nuclear Science Center, Institute of Par-   the small α-separation energies (Sα ) of 60 Zn, 64 Ge, 68 Se,
+                                                                                                               84
+                                             ticle and Nuclear Studies, High Energy Accelerator Research Or-      Mo, and 107,108 Te. For 84 Mo, the prediction is based
+                                             ganization, Wako 351-0198, Japan                                  on theoretical masses. Thus, accurate mass data of these
+                                                                                                                               2
+
+        AZ                            85Ru   86Ru   87Ru   88Ru      the 84 Mo mass is the last piece of information needed
+      δME (keV)                       500#   400#   400#   300#      to conclusively determine whether the ZrNb cycle in the
+                  : ZrNb cycle                                       rp-process forms at X-ray burst conditions.
+                                             85Tc   86Tc   87Tc
+                  : Contribute to            400#   300#    4.2         Typically, mass accuracies of better than 10 keV/c2 are
+                   82Zr-83Nb equilibrium
+                                                                     needed to not affect burst models significantly [28, 29].
+                    81Mo     82Mo    83Mo    84Mo   85Mo   86Mo
+                                                                     In the vicinity of 84 Mo, there are additional mass un-
+                    500#     400#     401#   300#   15.8    2.9
+                                                                     certainties in the N = 42 isotones that prevent the de-
+                             81Nb     82Nb   83Nb   84Nb   85Nb      termination of additional impedances of the rp-process
+                             400#     300#   162     0.4    4.1      reaction flow beyond the A = 40 − 84 mass region.
+                                                                     The proton-separation energy (Sp ) of 83 Nb ranges Sp =
+       78Zr         79Zr     80Zr     81Zr   82Zr   83Zr   84Zr
+       400#         300#      80       10     1.6    6.4    5.5      802 − 1774 keV within ±3σ deviation. The lower-side
+                                                                     value allows 82 Zr to behave like a waiting point, and the
+        77Y          78Y      79Y     80Y    81Y    82Y    83Y       larger side is not. The points in the rp-process path
+       203#         298#     80.1      6.2    5.4    5.5   18.6
+                                                                     where the local (p, γ)-(γ, p) equilibrium is established are
+                                                                     called waiting points, because the reaction flow “waits”
+                                                                     at this point until a slower, alternative reaction such as
+FIG. 1. Nuclear chart in the region of interest. The uncer-          β + -decay allows further progress. Thus, the reaction flow
+tainty of the mass excess is presented below the symbol of a         strongly depends on the presence of the waiting-point nu-
+nuclide; the # symbol is given for the AME20’s extrapolation         clei, and thus on Sp (83 Nb).
+value. The nuclides observed in the present measurements are
+indicated with the grey-colored boxes. The thick lines repre-           In this letter, we present the results of mass measure-
+sent the predicted rp-process path. The blue dotted-line box         ments of the proton-rich nuclei in the vicinity of 84 Mo
+highlights the 82 Zr - 83 Nb pair, which significantly affects the   with a multi-reflection time-of-flight mass spectrograph
+final abundance.                                                     (MRTOF-MS) [30]. The experiment was performed using
+                                                                     the RIKEN-KEK Collaborative RI Stopper and Mrtof-
+                                                                     based Analyzer and Spectroscopy System (CRISMASS),
+key nuclides are needed to clarify the existence and the             which is composed of a radio-frequency carpet-type he-
+strength of these cycles in the rp-process for given envi-           lium gas catcher (RFGC) [31] and the MRTOF-MS (ZD-
+ronmental conditions. Mass measurement studies focus-                MRTOF) [32] in the SLOWRI project [33]. It is located
+ing on these cycles were previously reported in [16–22].             downstream of the ZeroDegree Spectrometer (ZDS) at
+   The ZrNb cycle would be established by a dominant α-              BigRIPS [34, 35] in RIBF [36]. The measured proton-
+emission channel in the proton capture reaction of 83 Nb             rich unstable nuclei were produced via the fragmenta-
+(Fig. 1). It would strongly limit the synthesis of elements          tion reaction of a 345 MeV/nucleon 124 Xe beam. They
+beyond A ∼ 84 in the rp-process, preventing, for exam-               were stopped and converted to extremely low-energy ions
+ple, any significant contribution to the light p-nuclei in           using the RFGC behind the ZDS. The ions extracted
+the A = 92 − 98 mass range. The possible existence                   from the RFGC were transported to a planar-geometry
+of the ZrNb cycle has been postulated based on the very              radiofrequency quadrupole trap [37], an injector for the
+low 84 Mo’s Sα of −0.58 MeV predicted by the finite range            MRTOF-MS. After that, their time-of-flight (TOF) spec-
+liquid drop model, FRDM92 [23], that would make 84 Mo                tra were measured with the MRTOF-MS. A β-TOF de-
+α-unbound [15]. While subsequent updates of the FRDM                 tector [38], which enables the simultaneous measurement
+mass model predict substantially larger values, the exis-            of the TOF signals and the β-decay events, was used as
+tence and formation temperature of the cycle depends                 an ion detector of the MRTOF-MS.
+on the exact masses of 80 Zr, 83 Nb, and 84 Mo. For 83 Nb,              The analysis process was the same as described in [39],
+the mass was measured via isochronous mass spectrom-                 and the single reference method [40] was employed for
+etry in the CSRe of Lanzhou, and its mass excess (ME)                extracting mass values; the ion mass mX is given by
+was determined to be ME = −57613(162) keV [20]. This                 mX = ρ2 mref , where mref is the mass of the reference ion
+value is ≈ 800 keV less bound than the extrapolation                 and ρ is the TOF ratio defined by ρ ≡ (tX −t0 )/(tref −t0 ).
+of the 2012 Atomic Mass Evaluation [24]. The authors                 tX and tref are the TOF of the analyte and the mass
+have concluded that the formation of the ZrNb cycle is               reference, respectively, and t0 is the systematic offset
+unlikely with the extrapolated mass values based on their            depending on the measurement system. In the present
+new masses of 81 Zr and 83 Nb. However, the measurement              measurements, it was determined to be t0 = 220(30) ns
+of the mass of 80 Zr with Penning trap mass spectrome-               form the TOF ratio of 84 Nb2+ /39 K+ pair by using the
+try at the LEBIT facility at MSU shows that its ground               concomitant referencing method [41]. The isobaric mass
+state is unexpectedly more bound than predicted [25].                references with the same A/q were used for mass deter-
+This leads to the possibility that 84 Mo has a lower than            mination. With this, the uncertainty caused by the error
+expected Sα . The prediction of the masses of N = Z nu-              of t0 is δ(ρ2 )sys /ρ2 ≲ 10−9 [42] and is negligible in the
+clei is particularly challenging owing to additional pair-           present study. In addition, another uncertainty originat-
+ing effects [26, 27]. An experimental determination of               ing from the binning process, δρsys,bin = 1 × 10−8 [43],
+                                                                                                                                                                                                                                                                  3
+
+                               (a) A/q = 44                                                                                    (b) A/q = 42                                                                          (c) A/q = 41.5
+                                                                                                                                                                                                                        83Zr2+
+
+                                                                      87Tc2+ (Transit)
+                                                                                                                                  84Nb2+
+                     103                                  12C32S+                                                       101
+
+
+
+ Counts per 1.6 ns                                                                                  Counts per 0.8 ns                                                                     Counts per 0.8 ns
+                                                                                                                                                                                                              101
+                     102
+                                                                                                                                                                                                                                                        83Nb2+
+
+                     101         88Ru2+                                                                                                                            84Mo2+
+
+                                                                                                                        100                                                                                   100
+                     100
+                          -300 -200 -100    0   100 200                                       300                         -200             0       200    400    600                800                         -200             0       200    400    600       800
+                                   TOF - 13229851 (ns)                                                                                         TOF - 12926550 (ns)                                                                   TOF - 12923185 (ns)
+                               (d) A/q = 39.5                                                                                  (e) A/q = 39                                                                       (f) Decay spectrum correlated to 78Y
+                                                                                                                                                                                                              7
+                                  79Sr2+                                                                                102       39K+            78Sr2+                                                      6                                χ2 = 1.04
+
+
+
+
+ Counts per 1.6 ns                                                                                  Counts per 6.4 ns                                                                     Counts per 2.5 s
+                     101                                                                                                                                         38Ar1H+                                      5
+                                                                                                                                                                            78Y2+
+                                                                                                                                                                                                              4
+                                                                      79Y2+                                             101
+                                                                                                                                                                                                              3
+                                                                                                                                                                                                              2
+                     100                                                                                                100                                                                                   1
+                                                                                                                                                                                                              0
+                          -200             0       200    400    600                          800                                0              400    800 1200                1600                            -50       -25         0        25         50
+                                               TOF - 12462784 (ns)                                                                             TOF - 12455402 (ns)                                                      Time after implantation (s)
+
+
+
+FIG. 2. (a) – (e): The observed time-of-flight spectra. The red-colored lines indicate the fit results. The enlarged, partial
+spectra are presented for (b) and (c). (f): β-decay time spectrum correlated to the 78 Y’s TOF events. The red line represents
+the fit result with a decay curve + constant background.
+
+
+TABLE I. Measured square of time-of-flight ratio ρ2 and the extracted mass excess values ME. The nuclides used as atomic
+mass references are shown in column “Reference”. MElit indicates the literature’s mass excess values, and ∆ME represents the
+differences between MElit and the mass excess values of the present study: ∆ME ≡ ME − MElit . The extrapolation value of
+AME20 is indicated with the # symbol.
+
+  Species                                  Reference                                     ρ2                                      δ(ρ2 )/ρ2                      ME (keV)                                            MElit. (keV)                  ∆ME (keV)
+  88                      2+                   12    32 +                                                                                        −7
+                Ru                                  C S             0.99997291(23)                                              2.3 × 10                     −54 250(19)                                        −54 340(300)#                         90(301)#
+ 84                       2+                   84         2+                                                                                     −7
+               Mo                                   Nb              1.00009026(28)                                              2.8 × 10                     −54 137(22)                                        −54 170(298)#                         33(299)#
+    84                    2+                   84         2+                                                                                     −7
+                     Zr                             Nb              0.99986897(37)                                              3.7 × 10                     −71 438(29)                                        −71 421.7(55)                       −16(30)
+  83                      2+                   83         2+                                                                                     −8
+                Nb                                   Zr             1.000107220(92)                                             9.2 × 10                     −57 629.2(96)                                      −57 613(162)                        −16(162)
+83                   m 2+                      83         2+                                                                                     −7
+            Y                                        Zr             0.99991944(16)                                              1.6 × 10                     −72 135(14)                                        −72 144(18)                            9(23)
+      79                 2+                     79    2+                                                                                         −7
+                     Y                               Sr             1.00010196(14)                                              1.4 × 10                     −57 984(13)                                        −57 803(80)                        −181(81)
+78                   m 2+                       39        +                                                                                      −7
+            Y                                        K              1.00021567(20)                                              2.0 × 10                     −51 959(15)
+                                                                                                                              Comparison with the ground state:                                                 −52 173(298)#                        214(298)#
+     78                  2+                     39        +                                                                                      −7
+                     Sr                              K              1.00006126(12)                                              1.2 × 10                     −63 168.0(89)                                      −63 174.0(75)                          6.0(116)
+38
+           Ar1 H+                               39
+                                                     K+             1.00017569(19)                                              1.9 × 10−7                   −27 430.7(70)                                      −27 425.86(20)                       −4.9(70)
+
+
+
+was accounted for in the error evaluation.                                                                                                                    The peak of 78 Y2+ was found in the A/q = 39 series
+   The measurements were done for the doubly charged                                                                                                       (Fig. 2 (e)). The two β-decaying states have been known
+A = 88, 84, 83, 79, and 78 isobar series. The observed                                                                                                     for 78 Y; one is the ground state with the half-life (T1/2 )
+TOF spectra are shown in Fig. 2 (a)-(e), and the fif-                                                                                                      of T1/2 = 54(5) ms, and another is an isomeric state of
+teen ion species, including the molecules of the stable                                                                                                    T1/2 = 5.8(6) s, whose the excitation energy is unknown.
+isotopes, were identified. The peak of 87 Tc2+ was identi-                                                                                                 The β-decay information was used to confirm the state
+fied as a transient contaminant in Fig. 2 (a). No other ion                                                                                                of the observed 78 Y. To get the TOF-correlated β-decay
+with A/q = 43.5 was observed, and the single reference                                                                                                     events, the TOF events were selected by the fit process
+method cannot be applied; therefore, 87 Tc is excluded                                                                                                     with the TOF spectrum first, and then all β-decay events
+from the discussions in this letter.                                                                                                                       that occurred within the time window centered on the
+                                                                                                                                                                         4
+
+
+                        AME20: /
+                                                                                                            10-2
+              14        This Work:
+
+
+
+
+                                                                   Final abundance in burst ash ( mol/g )
+                        FRDM92:                                                                                        10-4
+              12        FRDM12:
+                                               44Ru, +8 MeV                                                 10-3
+              10
+                                                                                                                       10-5
+              8                                                                                             10-4
+
+ Sα ( MeV )
+                                               43Tc, +4 MeV                                                                   80   84   88   92
+              6
+              4                                                                                             10-5
+                                               42Mo
+              2
+                                                                                                            10-6                                    AME20 (3σ)
+              0
+                                                                                                                                                    AME20 (1σ)
+                                                                                                                                                  This Work (3σ)
+              -2                               41Nb, -4 MeV
+                                                                                                            10-7
+                   -2    -1     0    1    2    3      4   5   6                                                    0    20         40        60         80         100
+                                         N-Z                                                                                       Mass number
+
+
+FIG. 3. α-separation energy of the Nb, Mo, Tc, and Ru iso-        FIG. 4. Abundance plot of the simulated X-ray burst ash.
+tope series. The filled circles indicate the experimental val-    The grey and dark-grey bands represent the range of variation
+ues evaluated in AME20 and based on the present measure-          of the abundance pattern by changing the masses of the four
+ments, while the open symbols represent the extrapolated val-     nuclides within 3σ and 1σ of the AME20 data.
+ues. The linear fit results with the known AME20 data are
+given as guides to the eye. For Mo, theoretical predictions of
+FRDM92 and FRDM12 are also plotted.                               cussed above, the excitation energy (EX ) of the 78 Y’s iso-
+                                                                  meric state has been unknown yet, but the EX ≲ 500 keV
+                                                                  is suggested from the decay spectroscopy study [46]. If
+selected TOF events were collected. A fit function con-           this estimation is reasonable, the ground state of 78 Y is
+sisting of a decay curve, including the contribution from         approximately 300 keV more bound than expected. The
+the daughter nuclide, and the constant background was             results for the other ion species are consistent with the
+employed for half-life determination. Figure 2 (f) shows          literature values within 1σ.
+the correlated β-decay events, and the measured half-life            Figure 3 plots the Sα of the Nb, Mo, Tc, and Ru iso-
+is 2.8+2.4
+      −1.3 s. This is consistent with the isomeric state.         tope series. A sudden drop of Sα at 84 Mo from the linear
+Then, we have concluded that the observed peak corre-             trend is observed clearly in the Mo case, in contrast with
+sponds to the isomeric state of 78 Y.                             the other three isotope series showing good linearity in
+   The analysis results are summarized in Table I. All ref-       the experimentally known region, including the present
+erence mass values were adopted from the 2020 Atomic              measurements. This is the first evidence of the exis-
+Mass Evaluation (AME20) [44, 45]. The mass resolving              tence of the pronounced island of low Sα in the neutron-
+power of the present measurement was Rm ≈ 6.5 × 105 ,             deficient Mo isotopes, which was initially claimed to start
+and the masses of the proton-rich, N ≥ Z nuclides are             at 85 Mo [19] while its existence was later rejected [20].
+experimentally determined with uncertainties of δm ≈                 The present study determines the Sα of 84 Mo for the
+10 − 20 keV/c2 . The masses of 88 Ru, 84 Mo, and 78 Ym            first time with experimental data, resulting in Sα =
+are determined for the first time. For 83 Nb, the uncer-          1.434(83) MeV. The FRDM12 [47] reproduces the trend
+tainty of its mass excess value is reduced to 9.6 keV from        of Mo’s Sα well despite the difference in the experimen-
+the literature value of 162 keV: the mass precision is im-        tal and the theoretical mass excess values of Zr and Mo
+proved by a factor of 17. The disagreement with the liter-        isotopes, which reaches around 0.6 MeV at N = Z. The
+ature value is found for 79 Y. The present adopted value is       prediction of the FRDM92, which led to predictions of
+taken from the mass measurement study with the CSRe               the existence of the ZrNb cycle [15], can be excluded ac-
+[20] and is 181 keV heavier than the present result. Due          cording to the present Sα (84 Mo) value. With the present
+to its shorter measurement time of 200 µs [20], this dif-         value, we can conclude that the Zr-Nb cycle does not
+ference could be accounted for if an unknown, short-lived         form in the realistic rp-process scenarios in X-ray bursts.
+isomeric state in 79 Y exists. Thus, we propose the new              An X-ray burst simulation was carried out to confirm
+mass excess value of 79 Y: ME = −57984(13) keV. As dis-           the impact of the new mass values on the rp-process. We
+                                                                                                                              5
+
+used a one-zone model that simulates nuclear processes
+in an extremely hydrogen-rich X-ray burst with a par-
+                                                                  Acknowledgments–We are grateful to the RIKEN
+ticularly extended rp-process. The model is described
+                                                                Nishina Center for Accelerator-based Science and the
+in more detail in [4]. It uses an accreted composition
+                                                                Center for Nuclear Study at the University of Tokyo.
+characterized by solar proportions of hydrogen and hel-
+                                                                This work was supported by the Japan Society for
+lium and a metallicity of 10−3 , and an accretion rate of
+                                                                the Promotion of Science, KAKENHI, Grant Numbers
+8.8×103 g/(cm2 · s). The calculations were performed by
+                                                                17H06090, 20H05648, 22H01257, 22H04946, 25H01273,
+varying the mass values of 79 Y, 83 Nb, 84 Mo, and 88 Ru
+                                                                19K14750, and 21K13951, and also RIKEN programs (r-
+up and down within 3σ in all combinations. The proton
+                                                                EMU and RiNA-Net). HS acknowledges support from
+capture rate and its reverse rates were recalculated using
+                                                                the US National Science Foundation under Grant No.
+TALYS [48] for each calculation according to the change
+                                                                PHY-2209429.
+in mass value.
+   While we do not find any impact on the burst light
+curve because the present focused region corresponds
+to the late stage of the bursts (near the end of light
+curve), the large AME20 mass uncertainties prior to our          [1] A. Parikh, J. José, G. Sala, and C. Iliadis, Progress in
+experiment lead to significant uncertainties in the final            Particle and Nuclear Physics 69, 225 (2013).
+abundances (Fig. 4). At the 3σ level, these reach fac-           [2] Z. Meisel, A. Deibel, L. Keek, P. Shternin, and J. Elfritz,
+                                                                     Journal of Physics G: Nuclear and Particle Physics 45,
+tors of 10 and 5.5 for A = 82 and A = 83, respec-
+                                                                     093001 (2018).
+tively. The reason is that the AME20 masses allow a              [3] D. K. Galloway and L. Keek, Thermonuclear x-ray
+proton separation energy of 83 Nb as low as 800 keV.                 bursts, in Timing Neutron Stars: Pulsations, Oscillations
+This leads to the establishment of (p, γ)-(γ, p) equilib-            and Explosions, edited by T. M. Belloni, M. Méndez,
+rium between 82 Zr and 83 Nb, effectively making 82 Zr               and C. Zhang (Springer Berlin Heidelberg, Berlin, Hei-
+an rp-process waiting point. Unlike other rp-process                 delberg, 2021) pp. 209–262.
+waiting points, it is fed via 81 Zr(p, γ)82 Nb(β + )82 Zr and    [4] H. Schatz, A. Aprahamian, V. Barnard, L. Bildsten,
+81                                                                   A. Cumming, M. Ouellette, T. Rauscher, F.-K. Thiele-
+   Zr(2p, 2γ)83 Mo(β + )83 Nb (Fig. 1). The 84 Mo mass un-
+                                                                     mann, and M. Wiescher, Phys. Rev. Lett. 86, 3471
+certainty also contributes. The AME20 mass uncertain-                (2001).
+ties allow for a significantly reduced Sp (84 Mo), which         [5] J. José, F. Moreno, A. Parikh, and C. Iliadis, The Astro-
+leads to a reduced 83 Nb(p, γ)84 Mo reaction rate, sup-              physical Journal Supplement Series 189, 204 (2010).
+pressing leakage out from the (p, γ)-(γ, p) equilibrium of       [6] M. Zamfir, A. Cumming, and D. K. Galloway, The As-
+82
+   Zr-83 Nb. Then, the AME20 84 Mo mass uncertainty                  trophysical Journal 749, 69 (2012).
+therefore also contributes to the A = 82 abundance un-           [7] Z. Meisel, G. Merz, and S. Medvid, The Astrophysical
+                                                                     Journal 872, 84 (2019).
+certainty prior to our measurement. Our experiment dra-
+                                                                 [8] F. Özel and P. Freire, Annual Review of Astronomy and
+matically reduces mass uncertainties of the N = 42 iso-
+                                                                     Astrophysics 54, 401 (2016).
+tones between Zr and Mo in the rp-process, reducing the          [9] W.-J. Xie, B.-A. Li, and N.-B. Zhang, Phys. Rev. D 110,
+associated A = 82 and A = 83 abundance uncertainties                 043025 (2024).
+at the 3σ level to a negligible 8% each. The final abun-        [10] N. N. Weinberg, L. Bildsten, and H. Schatz, The Astro-
+dances calculated with our work exclude the existence of             physical Journal 639, 1018 (2006).
+an A = 82 abundance peak and thus the existence of a            [11] Herrera, Y., Sala, G., and José, J., A&A 678, A156
+82
+   Zr waiting point.                                                 (2023).
+                                                                [12] A. Parikh, J. José, F. Moreno, and C. Iliadis, The Astro-
+   In summary, we performed mass measurements of                     physical Journal Supplement Series 178, 110 (2008).
+78 m 79
+   Y , Y, 83 Nb, 84 Mo, and 88 Ru. For 78 Ym , 84 Mo,           [13] R. H. Cyburt, A. M. Amthor, A. Heger, E. Johnson,
+and 88 Ru, their masses are experimentally determined                L. Keek, Z. Meisel, H. Schatz, and K. Smith, The Astro-
+for the first time. The mass precisions of 79 Y and 83 Nb            physical Journal 830, 55 (2016).
+are improved to 13 keV/c2 and 9.6 keV/c2 , respectively.        [14] L. van Wormer, J. Görres, C. Iliadis, M. Wiescher,
+The new Sα (84 Mo) value proves the existence of the                 and F.-K. Thielemann, Astrophysical Journal 432, 326
+                                                                     (1994).
+pronounced island of low Sα in the neutron-deficient Mo         [15] H. Schatz, A. Aprahamian, J. Görres, M. Wiescher,
+isotopes. However, the island is not strong enough for               T. Rauscher, J. Rembges, F.-K. Thielemann, B. Pfeif-
+the ZrNb cycle to form in the rp-process. The ZrNb                   fer, P. Möller, K.-L. Kratz, H. Herndl, B. Brown, and
+cycle in the X-ray bursts can, therefore, be ruled out               H. Rebel, Physics Reports 294, 167 (1998).
+unambiguously. An X-ray burst simulation with the new           [16] M. Block, D. Ackermann, K. Blaum, A. Chaudhuri,
+masses shows that our measurements effectively remove                Z. Di, S. Eliseev, R. Ferrer, D. Habs, F. Herfurth,
+the large final abundance uncertainties in the A = 80−90             F. P. Heßberger, S. Hofmann, H.-J. Kluge, G. Maero,
+                                                                     A. Martı́n, G. Marx, M. Mazzocco, M. Mukherjee, J. B.
+mass region caused by the previous mass uncertainties.               Neumayr, W. R. Plaß, W. Quint, S. Rahaman, C. Rauth,
+The new mass values improve the prediction power for                 D. Rodrı́guez, C. Scheidenberger, L. Schweikhard, P. G.
+the composition of the nuclear ashes in X-ray bursts                 Thirolf, G. Vorobjev, and C. Weber, Hyperfine Interac-
+beyond A = 80.                                                       tions 173, 133 (2006).
+                                                                                                                              6
+
+[17] V.-V. Elomaa, G. K. Vorobjev, A. Kankainen, L. Batist,            349–350, 181 (2013).
+     S. Eliseev, T. Eronen, J. Hakala, A. Jokinen, I. D. Moore,   [30] P. Schury, M. Wada, Y. Ito, F. Arai, S. Naimi, T. Sonoda,
+     Y. N. Novikov, H. Penttilä, A. Popov, S. Rahaman,                H. Wollnik, V. Shchepunov, C. Smorra, and C. Yuan,
+     J. Rissanen, A. Saastamoinen, H. Schatz, D. M. Seliv-             Nuclear Instruments and Methods in Physics Research
+     erstov, C. Weber, and J. Äystö, Phys. Rev. Lett. 102,           Section B: Beam Interactions with Materials and Atoms
+     252501 (2009).                                                    335, 39 (2014).
+[18] A. Kankainen, V.-V. Elomaa, T. Eronen, D. Gorelov,           [31] A. Takamine, M. Rosenbusch, M. Wada, P. Schury,
+     J. Hakala, A. Jokinen, T. Kessler, V. S. Kolhinen, I. D.          J. Moon, T. Sonoda, T. M. Kojima, I. Katayama, Y. X.
+     Moore, S. Rahaman, M. Reponen, J. Rissanen, A. Saas-              Watanabe, H. Ueno, and H. Ishiyama, RIKEN Accel.
+     tamoinen, C. Weber, and J. Äystö, Phys. Rev. C 82,              Prog. Rep. 52, 139 (2019).
+     034311 (2010).                                               [32] M. Rosenbusch, M. Wada, S. Chen, A. Takamine,
+[19] E. Haettner, D. Ackermann, G. Audi, K. Blaum,                     S. Iimura, D. Hou, W. Xian, S. Yan, P. Schury, Y. Hi-
+     M. Block, S. Eliseev, T. Fleckenstein, F. Herfurth, F. P.         rayama, Y. Ito, H. Ishiyama, S. Kimura, T. Kojima,
+     Heßberger, S. Hofmann, J. Ketelaer, J. Ketter, H.-J.              J. Lee, J. Liu, S. Michimasa, H. Miyatake, J. Moon,
+     Kluge, G. Marx, M. Mazzocco, Y. N. Novikov, W. R.                 M. Mukai, S. Naimi, S. Nishimura, T. Niwase, T. Son-
+     Plaß, S. Rahaman, T. Rauscher, D. Rodrı́guez, H. Schatz,          oda, Y. Watanabe, and H. Wollnik, Nuclear Instruments
+     C. Scheidenberger, L. Schweikhard, B. Sun, P. G. Thirolf,         and Methods in Physics Research Section A: Acceler-
+     G. Vorobjev, M. Wang, and C. Weber, Phys. Rev. Lett.              ators, Spectrometers, Detectors and Associated Equip-
+     106, 122501 (2011).                                               ment 1047, 167824 (2023).
+[20] Y. Xing, K. Li, Y. Zhang, X. Zhou, M. Wang, Y. Litvi-        [33] S. Iimura, M. Rosenbusch, A. Takamine, Y. Tsunoda,
+     nov, K. Blaum, S. Wanajo, S. Kubono, G. Martı́nez-                M. Wada, S. Chen, D. S. Hou, W. Xian, H. Ishiyama,
+     Pinedo, A. Sieverding, R. Chen, P. Shuai, C. Fu, X. Yan,          S. Yan, P. Schury, H. Crawford, P. Doornenbal, Y. Hi-
+     W. Huang, X. Xu, X. Tang, H. Xu, T. Bao, X. Chen,                 rayama, Y. Ito, S. Kimura, T. Koiwai, T. M. Kojima,
+     B. Gao, J. He, Y. Lam, H. Li, J. Liu, X. Ma, R. Mao,              H. Koura, J. Lee, J. Liu, S. Michimasa, H. Miyatake,
+     M. Si, M. Sun, X. Tu, Q. Wang, J. Yang, Y. Yuan,                  J. Y. Moon, S. Naimi, S. Nishimura, T. Niwase, A. Oda-
+     Q. Zeng, P. Zhang, X. Zhou, W. Zhan, S. Litvinov,                 hara, T. Otsuka, S. Paschalis, M. Petri, N. Shimizu,
+     G. Audi, T. Uesaka, Y. Yamaguchi, T. Yamaguchi,                   T. Sonoda, D. Suzuki, Y. X. Watanabe, K. Wimmer,
+     A. Ozawa, C. Fröhlich, T. Rauscher, F.-K. Thielemann,            and H. Wollnik, Phys. Rev. Lett. 130, 012501 (2023).
+     B. Sun, Y. Sun, A. Dai, and F. Xu, Physics Letters B         [34] T. Kubo, Nuclear Instruments and Methods in Physics
+     781, 358 (2018).                                                  Research Section B: Beam Interactions with Materials
+[21] Y. M. Xing, C. X. Yuan, M. Wang, Y. H. Zhang, X. H.               and Atoms 204, 97 (2003), 14th International Conference
+     Zhou, Y. A. Litvinov, K. Blaum, H. S. Xu, T. Bao,                 on Electromagnetic Isotope Separators and Techniques
+     R. J. Chen, C. Y. Fu, B. S. Gao, W. W. Ge, J. J. He,              Related to their Applications.
+     W. J. Huang, T. Liao, J. G. Li, H. F. Li, S. Litvinov,       [35] T. Kubo, D. Kameda, H. Suzuki, N. Fukuda, H. Takeda,
+     S. Naimi, P. Shuai, M. Z. Sun, Q. Wang, X. Xu, F. R.              Y. Yanagisawa, M. Ohtake, K. Kusaka, K. Yoshida,
+     Xu, T. Yamaguchi, X. L. Yan, J. C. Yang, Y. J. Yuan,              N. Inabe, T. Ohnishi, A. Yoshida, K. Tanaka, and Y. Mi-
+     Q. Zeng, M. Zhang, and X. Zhou, Phys. Rev. C 107,                 zoi, Progress of Theoretical and Experimental Physics
+     014304 (2023).                                                    2012, 03C003 (2012).
+[22] C. M. Ireland, F. M. Maier, G. Bollen, S. E. Camp-           [36] Y. Yano, Nuclear Instruments and Methods in Physics
+     bell, X. Chen, H. Erington, N. D. Gamage, M. J.                   Research Section B: Beam Interactions with Materials
+     Gutiérrez, C. Izzo, E. Leistenschneider, E. M. Lykiar-           and Atoms 261, 1009 (2007), the Application of Accel-
+     dopoulou, R. Orford, W. S. Porter, D. Puentes, M. Red-            erators in Research and Industry.
+     shaw, R. Ringle, S. Rogers, S. Schwarz, L. Stackable,        [37] Y. Ito, P. Schury, M. Wada, S. Naimi, C. Smorra, T. Son-
+     C. S. Sumithrarachchi, A. A. Valverde, A. C. C. Villari,          oda, H. Mita, A. Takamine, K. Okada, A. Ozawa, and
+     and I. T. Yandow, Phys. Rev. C 111, 014314 (2025).                H. Wollnik, Nuclear Instruments and Methods in Physics
+[23] P. Moller, J. Nix, W. Myers, and W. Swiatecki, Atomic             Research Section B: Beam Interactions with Materials
+     Data and Nuclear Data Tables 59, 185 (1995).                      and Atoms 317, 544 (2013), xVIth International Con-
+[24] M. Wang, G. Audi, A. Wapstra, F. Kondev, M. Mac-                  ference on ElectroMagnetic Isotope Separators and Tech-
+     Cormick, X. Xu, and B. Pfeiffer, Chinese Physics C 36,            niques Related to their Applications, December 2-7, 2012
+     1603 (2012).                                                      at Matsue, Japan.
+[25] A. Hamaker et al., Nature Physics 17, 1408 (2021).           [38] T. Niwase, W. Xian, M. Wada, M. Rosenbusch, S. Chen,
+[26] M. Wang, Y. H. Zhang, X. Zhou, X. H. Zhou, H. S. Xu,              A. Takamine, J. Liu, S. Iimura, D. Hou, S. Yan,
+     M. L. Liu, J. G. Li, Y. F. Niu, W. J. Huang, Q. Yuan,             H. Ishiyama, H. Miyatake, S. Nishimura, D. Kaji, K. Mo-
+     S. Zhang, F. R. Xu, Y. A. Litvinov, K. Blaum, Z. Meisel,          rimoto, Y. Hirayama, Y. X. Watanabe, S. Kimura,
+     R. F. Casten, R. B. Cakirli, R. J. Chen, H. Y. Deng,              P. Schury, and H. Wollnik, Progress of Theoretical and
+     C. Y. Fu, W. W. Ge, H. F. Li, T. Liao, S. A. Litvinov,            Experimental Physics 2023, 031H01 (2023).
+     P. Shuai, J. Y. Shi, Y. N. Song, M. Z. Sun, Q. Wang,         [39] S. Kimura, M. Wada, H. Haba, H. Ishiyama, S. Ishizawa,
+     Y. M. Xing, X. Xu, X. L. Yan, J. C. Yang, Y. J. Yuan,             Y. Ito, T. Niwase, M. Rosenbusch, P. Schury, and
+     Q. Zeng, and M. Zhang, Phys. Rev. Lett. 130, 192501               A. Takamine, Phys. Rev. C 110, 045810 (2024).
+     (2023).                                                      [40] Y. Ito, P. Schury, M. Wada, S. Naimi, T. Sonoda,
+[27] Y. P. Wang, Y. K. Wang, F. F. Xu, P. W. Zhao, and                 H. Mita, F. Arai, A. Takamine, K. Okada, A. Ozawa,
+     J. Meng, Phys. Rev. Lett. 132, 232501 (2024).                     and H. Wollnik, Phys. Rev. C 88, 011306 (2013).
+[28] H. Schatz, International Journal of Mass Spectrometry        [41] P. Schury, Y. Ito, M. Rosenbusch, H. Miyatake, M. Wada,
+     251, 293 (2006).                                                  and H. Wollnik, International Journal of Mass Spectrom-
+[29] H. Schatz, International Journal of Mass Spectroscopy             etry 433, 40 (2018).
+                                                                                                                            7
+
+[42] S. Kimura, Y. Ito, D. Kaji, P. Schury, M. Wada, H. Haba,   [44] W. Huang, M. Wang, F. Kondev, G. Audi, and S. Naimi,
+     T. Hashimoto, Y. Hirayama, M. MacCormick, H. Miy-               Chinese Physics C 45, 030002 (2021).
+     atake, J. Y. Moon, K. Morimoto, M. Mukai, I. Mur-          [45] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     ray, A. Ozawa, M. Rosenbusch, H. Schatz, A. Takamine,           Chinese Physics C 45, 030003 (2021).
+     T. Tanaka, Y. X. Watanabe, and H. Wollnik, JPS Conf.       [46] J. Uusitalo, D. Seweryniak, P. F. Mantica, J. Rikovska,
+     Proc. 35, 011005 (2021).                                        D. S. Brenner, M. Huhta, J. Greene, J. J. Ressler,
+[43] S. Kimura, Y. Ito, D. Kaji, P. Schury, M. Wada, H. Haba,        B. Tomlin, C. N. Davids, C. J. Lister, and W. B. Walters,
+     T. Hashimoto, Y. Hirayama, M. MacCormick, H. Miy-               Phys. Rev. C 57, 2259 (1998).
+     atake, J. Moon, K. Morimoto, M. Mukai, I. Murray,          [47] P. Möller, A. Sierk, T. Ichikawa, and H. Sagawa, Atomic
+     A. Ozawa, M. Rosenbusch, H. Schatz, A. Takamine,                Data and Nuclear Data Tables 109-110, 1 (2016).
+     T. Tanaka, Y. Watanabe, and H. Wollnik, International      [48] Koning, Arjan, Hilaire, Stephane, and Goriely, Stephane,
+     Journal of Mass Spectrometry 430, 134 (2018).                   Eur. Phys. J. A 59, 131 (2023).
+

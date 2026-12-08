@@ -1,0 +1,34 @@
+                                            93 As
+
+
+
+    In 2024, Shimizu et al. reported the observation of 93 As in the paper “Production of
+new neutron-rich isotopes near the N=60 isotones 92 Ge and 93 As by in-flight fission of a
+345 MeV/nucleon 238 U beam” (2024Sh17). The beam was provided by the RIBF accel-
+erator complex at RIKEN and the fission fragments were separated and identified with
+the large-acceptance two-stage separator BigRIPS. “In total, we have produced and
+identified the following 15 new neutron-rich isotopes: 84 Cu, 86,87 Zn, 88,89 Ga, 91,92 Ge,
+93,94,95 As, 96,97 Se, 99,100 Br, and 103 Kr.” 543 events for 93 As were recorded. Preliminary
+
+results had been presented earlier in annual reports (2015ShZX,2018ShZZ).
+    While the paper was in review, Ostroumov et al. submitted their independent ob-
+servation of 93 As (2024Os03) acknowledging the discovery by Shimizu et al.
+
+2015ShZX       Y. Shimizu, T. Kubo, N. Inabe, D. S. Ahn et al., RIKEN Accelerator
+               Progress v. 48, p. 71 (2015).
+2018ShZZ       Y. Shimizu, N. Fukuda, K. P. Rykaczewski, R. K. Grzywacz et al.,
+               RIKEN Accelerator Progress v. 51, p. 84 (2018).
+2024Os03       P. N. Ostroumov, O. B. Tarasov, N. Bultman, F. Casagrande et al., Phys.
+               Rev. Accel. Beams 27, 060101 (2024).
+2024Sh17       Y. Shimizu, T. Kubo, T. Sumikama, N. Fukuda et al., Phys. Rev. C 109,
+               044313 (2024).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                              1
+

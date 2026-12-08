@@ -1,0 +1,5 @@
+Z,A,nuclide,state,observable,status,source_directory,source_file,line,reason
+,,,,numeric_summary,run_failed,nuclear/upstream/replay/cb149d3/cake,temp.out,3,Last progress marker; no numeric results before the failure
+,,,,numeric_summary,run_failed,nuclear/upstream/replay/cb149d3/cake,temp.err,8,NameError sp7_b in trimmed temp.py; draft results cannot be joined
+6,12,12C,0+_2,lab_photon_energy,no_single_photon,nuclear/upstream/replay/cb149d3/cake,trefoil_04_part2_quantum_gcm_z3_to_z7.out,59,No 1g; 511.0 is not the Hoyle level spacing or a predicted single-photon line
+4,8,8Be,2+_1,lab_photon_energy,silent_in_upstream_ledger,nuclear/upstream/replay/cb149d3/cake,trefoil_04_part2_quantum_gcm_z3_to_z7.out,60,Parenthesized kinematic energy not admitted as an observed or predicted visible line; spacing retained separately

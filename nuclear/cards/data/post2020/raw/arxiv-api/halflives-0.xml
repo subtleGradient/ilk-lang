@@ -1,0 +1,475 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/xJULhh/pCC13xLcQv1O7/Fn9H4s</id>
+  <title>arXiv Query: search_query=ti:"half-lives" AND cat:nucl-ex AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-12-07T04:05:15Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:%22half-lives%22+AND+(cat:nucl-ex+AND+submittedDate:%22202101010000+TO+202612312359%22)&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>8</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2603.07069v1</id>
+    <title>$β$-Decay Half-Lives Serve as Novel Evidence for the New Magic Number \(N=32\)</title>
+    <updated>2026-03-07T07:01:42Z</updated>
+    <link href="https://arxiv.org/abs/2603.07069v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.07069v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Conventional signatures of nuclear magic number, including low-lying quadrupole collectivity and mass systematics, face significant challenges when probing emergent shell closures near the drip line. However, $β$-decay half-lives are among the first experimental observables measurable following the discovery of neutron-rich isotopes. This letter demonstrates that $β$-decay half-lives provide evidence for the emergent magic number $N=32$. The observed half-life pattern around the $N=32$ can be attributed to the occupation probabilities of orbitals above this shell gap, which directly reflect the gap's magnitude. Our results reveal a pronounced $N=32$ shell gap in Ca isotopes and a weaker yet apparent gap in K isotopes, consistent with mass and electromagnetic transition data. Furthermore, the analysis indicates no prominent closed-shell signature at $N=32$ in Ar and Cl isotopes.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-07T07:01:42Z</published>
+    <arxiv:primary_category term="nucl-th"/>
+    <author>
+      <name>L. Guo</name>
+    </author>
+    <author>
+      <name>Z. H. Wang</name>
+    </author>
+    <author>
+      <name>X. L. Zhi</name>
+    </author>
+    <author>
+      <name>Y. F. Niu</name>
+    </author>
+    <author>
+      <name>W. H. Long</name>
+    </author>
+    <author>
+      <name>Z. M. Niu</name>
+    </author>
+    <author>
+      <name>Q. B. Zeng</name>
+    </author>
+    <author>
+      <name>Z. Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.19757v1</id>
+    <title>Beta-decay Half Lives beyond $^{54}$Ca: A Systematic Survey of Decay Properties approaching the Neutron Dripline</title>
+    <updated>2025-10-22T16:46:36Z</updated>
+    <link href="https://arxiv.org/abs/2510.19757v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.19757v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In an experiment performed at the Facility for Rare Isotope Beams (FRIB) using the FRIB Decay Station initiator (FDSi), 15 new half lives of isotopes near $^{54}$Ca were measured. A new method of extracting lifetimes from experimental data, taking into account the unknown $β$-delayed neutron emission branches of very neutron-rich nuclei, was developed to enable systematic uncertainty analysis. The experiment observed a dramatic change in the half-life systematics for the isotopes with neutron number N =34. Beyond N =34, the decline of nuclear lifetime is much slower, leading to longer than anticipated lifetimes for near-dripline nuclei. State-of-the-art shell-model calculations can explain the experimental results for Z$&gt;$19 nuclei, revealing the imprint of shell effects and the need for modification of single-particle neutron states. The results from a newly developed QRPA model with potential for making global predictions were also tested against the experimental results and good agreement was found.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-22T16:46:36Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>W. -J. Ong</name>
+    </author>
+    <author>
+      <name>Z. Y. Xu</name>
+    </author>
+    <author>
+      <name>R. Grzywacz</name>
+    </author>
+    <author>
+      <name>A. Ravlić</name>
+    </author>
+    <author>
+      <name>I. Cox</name>
+    </author>
+    <author>
+      <name>J. M. Allmond</name>
+    </author>
+    <author>
+      <name>T. T. King</name>
+    </author>
+    <author>
+      <name>B. C. Rasco</name>
+    </author>
+    <author>
+      <name>K. P. Rykaczewski</name>
+    </author>
+    <author>
+      <name>H. Schatz</name>
+    </author>
+    <author>
+      <name>B. M. Sherrill</name>
+    </author>
+    <author>
+      <name>B. Tarasov</name>
+    </author>
+    <author>
+      <name>B. A. Brown</name>
+    </author>
+    <author>
+      <name>S. Ajayi</name>
+    </author>
+    <author>
+      <name>H. Arora</name>
+    </author>
+    <author>
+      <name>A. D. Ayangeakaa</name>
+    </author>
+    <author>
+      <name>H. C. Berg</name>
+    </author>
+    <author>
+      <name>J. M. Berkman</name>
+    </author>
+    <author>
+      <name>D. L. Bleuel</name>
+    </author>
+    <author>
+      <name>K. Bosmpotinis</name>
+    </author>
+    <author>
+      <name>M. P. Carpenter</name>
+    </author>
+    <author>
+      <name>G. Cerizza</name>
+    </author>
+    <author>
+      <name>A. Chester</name>
+    </author>
+    <author>
+      <name>J. M. Christie</name>
+    </author>
+    <author>
+      <name>H. L. Crawford</name>
+    </author>
+    <author>
+      <name>B. P. Crider</name>
+    </author>
+    <author>
+      <name>J. Davis</name>
+    </author>
+    <author>
+      <name>A. A. Doetsch</name>
+    </author>
+    <author>
+      <name>J. G. Duarte</name>
+    </author>
+    <author>
+      <name>A. Estrade</name>
+    </author>
+    <author>
+      <name>A. Fijalkowska</name>
+    </author>
+    <author>
+      <name>C. Frantzis</name>
+    </author>
+    <author>
+      <name>K. Fukushima</name>
+    </author>
+    <author>
+      <name>T. Gaballah</name>
+    </author>
+    <author>
+      <name>T. Gray</name>
+    </author>
+    <author>
+      <name>E. Good</name>
+    </author>
+    <author>
+      <name>K. Haak</name>
+    </author>
+    <author>
+      <name>S. Hanai</name>
+    </author>
+    <author>
+      <name>A. C. Hartley</name>
+    </author>
+    <author>
+      <name>J. T. Harke</name>
+    </author>
+    <author>
+      <name>K. Hermansen</name>
+    </author>
+    <author>
+      <name>C. Harris</name>
+    </author>
+    <author>
+      <name>M. Hausmann</name>
+    </author>
+    <author>
+      <name>D. E. M. Hoff</name>
+    </author>
+    <author>
+      <name>D. Hoskins</name>
+    </author>
+    <author>
+      <name>J. Huffman</name>
+    </author>
+    <author>
+      <name>R. Jain</name>
+    </author>
+    <author>
+      <name>M. Karny</name>
+    </author>
+    <author>
+      <name>N. Kitamura</name>
+    </author>
+    <author>
+      <name>K. Kolos</name>
+    </author>
+    <author>
+      <name>E. Kwan</name>
+    </author>
+    <author>
+      <name>A. Laminack</name>
+    </author>
+    <author>
+      <name>S. N. Liddick</name>
+    </author>
+    <author>
+      <name>B. Longfellow</name>
+    </author>
+    <author>
+      <name>R. S. Lubna</name>
+    </author>
+    <author>
+      <name>S. Lyons</name>
+    </author>
+    <author>
+      <name>M. Madurga</name>
+    </author>
+    <author>
+      <name>M. Mogannam</name>
+    </author>
+    <author>
+      <name>S. Neupane</name>
+    </author>
+    <author>
+      <name>A. Nowicki</name>
+    </author>
+    <author>
+      <name>T. H. Ogunbeku</name>
+    </author>
+    <author>
+      <name>G. Owens-Fryar</name>
+    </author>
+    <author>
+      <name>J. R. Palomino</name>
+    </author>
+    <author>
+      <name>M. Portillo</name>
+    </author>
+    <author>
+      <name>M. M. Rajabali</name>
+    </author>
+    <author>
+      <name>A. L. Richard</name>
+    </author>
+    <author>
+      <name>I. Richardson</name>
+    </author>
+    <author>
+      <name>E. Ronning</name>
+    </author>
+    <author>
+      <name>G. E. Rose</name>
+    </author>
+    <author>
+      <name>T. Ruland</name>
+    </author>
+    <author>
+      <name>N. D. Scielzo</name>
+    </author>
+    <author>
+      <name>D. P. Scriven</name>
+    </author>
+    <author>
+      <name>D. Seweryniak</name>
+    </author>
+    <author>
+      <name>K. Siegl</name>
+    </author>
+    <author>
+      <name>M. Singh</name>
+    </author>
+    <author>
+      <name>M. K. Smith</name>
+    </author>
+    <author>
+      <name>A. Spyrou</name>
+    </author>
+    <author>
+      <name>M. Stepaniuk</name>
+    </author>
+    <author>
+      <name>A. Sweet</name>
+    </author>
+    <author>
+      <name>V. Tripathi</name>
+    </author>
+    <author>
+      <name>A. Tsantiri</name>
+    </author>
+    <author>
+      <name>S. Uthayakumaar</name>
+    </author>
+    <author>
+      <name>W. B. Walters</name>
+    </author>
+    <author>
+      <name>S. Watters</name>
+    </author>
+    <author>
+      <name>M. Wolinska-Cichocka</name>
+    </author>
+    <author>
+      <name>R. Yokoyama</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.06812v2</id>
+    <title>Ab initio calculations of beta-decay half-lives for $N=50$ neutron-rich nuclei</title>
+    <updated>2026-05-07T20:32:37Z</updated>
+    <link href="https://arxiv.org/abs/2509.06812v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.06812v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Beta-decay rates of extreme neutron-rich nuclei remain largely unknown experimentally, while they are critical inputs for $r$-process nucleosynthesis. We present first ab initio calculations of total beta-decay half-lives, with a focus on $N=50$ nuclei. Starting from nuclear forces and currents based on chiral effective field theory, we use the in-medium similarity renormalization group to consistently derive valence-space Hamiltonians and weak operators, from which we calculate the nuclear states involved and the Gamow-Teller transition strengths, without phenomenological adjustments. In addition, we explore effects of first-forbidden contributions. Our results show that the inclusion of two-body currents increases the total half-lives, which then show good agreement with the existing experimental data, thereby validating the predictive capability of our approach.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.HE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-08T15:46:19Z</published>
+    <arxiv:comment>7 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 136, 182501 (2026)</arxiv:journal_ref>
+    <author>
+      <name>Zhen Li</name>
+    </author>
+    <author>
+      <name>Takayuki Miyagi</name>
+    </author>
+    <author>
+      <name>Achim Schwenk</name>
+    </author>
+    <arxiv:doi>10.1103/xjv9-t6sn</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/xjv9-t6sn" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.19130v1</id>
+    <title>Comprehensive Review of 2$β$ Decay Half-Lives</title>
+    <updated>2025-03-24T20:31:50Z</updated>
+    <link href="https://arxiv.org/abs/2503.19130v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.19130v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The double-beta (2$β$)-decay is the rarest nuclear physics process, and its experimental half-lives (T$_{1/2}$) exceed the age of the Universe from nine to fourteen orders of magnitude. Double-beta decay was observed, and its half-life was measured in 14 parent nuclei using direct, radiochemical, and geochemical methods. The decay observables are analyzed using the Evaluated Nuclear Structure Data File (ENSDF) procedures, and the recommended T$_{1/2}$ were deduced. Using the calculated values of phase factors, the effective nuclear matrix elements were extracted and compared with available data. Thousands of theoretical and experimental works have been dedicated to these topics in the last 85 years, and we present two data sets of recommended values to encapsulate the results.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-24T20:31:50Z</published>
+    <arxiv:comment>63 pages, 16 figures, 6 tables</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Atomic Data and Nuclear Data Tables, Volume 161, January 2025, 101694</arxiv:journal_ref>
+    <author>
+      <name>B. Pritychenko</name>
+    </author>
+    <author>
+      <name>V. I. Tretyak</name>
+    </author>
+    <arxiv:doi>10.1016/j.adt.2024.101694</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.adt.2024.101694" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.01116v1</id>
+    <title>Shell-model study of $β^+$/EC-decay half-lives for $Z = 21-30$ nuclei</title>
+    <updated>2023-10-02T11:45:31Z</updated>
+    <link href="https://arxiv.org/abs/2310.01116v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.01116v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In the present work, we have reported $β^+$/EC-decay half-lives for $Z = 21 -30$ nuclei using large-scale shell-model. %and N $\leq$ A recent study shows that some proton-rich nuclei in this region belong to the island of inversion. We have performed calculations for these nuclei using KB3G effective interaction, while for Ni, Cu, and Zn nuclei we have used JUN45 effective interaction in the $f_{5/2}pg_{9/2}$ model space. The calculated quenching factors for $fp$ and $f_{5/2}pg_{9/2}$ space using KB3G and JUN45 effective interactions are also reported. Shell-model results of $β$-decay half-lives, excitation energies, log$ft$ values, and branching fractions are discussed and compared with the available experimental data. We have obtained a reasonable agreement with the available data.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-02T11:45:31Z</published>
+    <arxiv:comment>12 pages, 4 figures, 4 Tables, The European Physical Journal A : Hadrons and Nuclei (2023)</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <arxiv:journal_ref>The European Physical Journal A 59,237 (2023)</arxiv:journal_ref>
+    <author>
+      <name>Vikas Kumar</name>
+    </author>
+    <author>
+      <name>Praveen C. Srivastava</name>
+    </author>
+    <arxiv:doi>10.1140/epja/s10050-023-01142-0</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1140/epja/s10050-023-01142-0" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2307.00817v1</id>
+    <title>$β$-decay half-lives as an indicator of shape-phase transition in neutron-rich Zr isotopes with particle-vibration coupling effect</title>
+    <updated>2023-07-03T07:57:14Z</updated>
+    <link href="https://arxiv.org/abs/2307.00817v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2307.00817v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>[Background] $β$-decay half-life is sensitive to the shell structure near the Fermi levels. Nuclear deformation thus impacts the $β$-decay properties. [Purpose] A first-order shape-phase transition in neutron-rich Zr isotopes is predicted by some models. We investigate the $β$-decay half-lives of neutron-rich nuclei around $^{110}$Zr, where the shape-phase transition is predicted to occur, to see if the $β$-decay half-life can be an indicator of the shape changes. [Method] The proton-neutron quasiparticle random-phase approximation (RPA) is adopted to calculate the Gamow-Teller transitions. In addition, we apply the quasiparticle phonon-vibrational coupling (PVC) to consider the phonon couplings. [Results] The spherical and oblate configurations give similar half-lives but shorter ones than the prolate configuration at the RPA level. The PVC effect further reduces the half-lives in general, but the effect is smaller for the deformed configuration than that for the spherical one. As a result, it makes the shape change from the oblate configuration to the spherical configuration visible. Therefore, a sudden shortening of $β$-decay half-lives is always found at the nuclear shape changes. [Conclusions] $β$-decay half-life is an indicator of the shape-phase transition. The shape mixing and the roles of the triaxial deformation are subject to study in the future.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-07-03T07:57:14Z</published>
+    <arxiv:comment>7 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <author>
+      <name>Kenichi Yoshida</name>
+    </author>
+    <author>
+      <name>Yifei Niu</name>
+    </author>
+    <author>
+      <name>Futoshi Minato</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.108.034305</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.108.034305" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2204.06871v1</id>
+    <title>Calculation of $β$-decay half-lives with Skyrme Hartree-Fock-Bogoliubov+$pn$-QRPA and isoscalar pairing strengths optimized by a Bayesian method</title>
+    <updated>2022-04-14T10:51:05Z</updated>
+    <link href="https://arxiv.org/abs/2204.06871v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2204.06871v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For radioactive nuclear data, $β$ decay is one of the most important information and is applied to various fields. However, some of the $β$-decay data are not available due to experimental difficulties. From this respect, theoretically calculated results have been embedded in the $β$-decay data to compensate the missing information. To calculate the $β$-decay half-lives, a proton-neutron quasi-particle random phase approximation on top of a Skryme energy density functional is applied with an assumption of spherical symmetry. The isoscalar pairing strength is estimated by a Bayesian neutral network (BNN). We verify the predicted isoscalar pairing strengths by preparing the training data and test data. It was confirmed that the finite-range isovector pairing ensures the $β$-decay half-lives insensitive to the model space, while the zero-range one was largely dependent on it. The half-lives calculated with the BNN isoscalar pairing strengths reproduced most of experimental data, although those of highly deformed nuclei were underestimated. We also studied that the predictive performance on new experimental data that were not used for the BNN training and found that they were reproduced well. Our study demonstrates that the isoscalar pairing strengths determined by the BNN can reproduce experimental data in the same accuracy as other theoretical works.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-04-14T10:51:05Z</published>
+    <arxiv:comment>13 page, 15 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <arxiv:journal_ref>Phys. Rev. C 106, 024306 (2022)</arxiv:journal_ref>
+    <author>
+      <name>Futoshi Minato</name>
+    </author>
+    <author>
+      <name>Z. M. Niu</name>
+    </author>
+    <author>
+      <name>Haozhao Liang</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.106.024306</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.106.024306" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2111.11502v1</id>
+    <title>Constraints on partial half-lives of Ce-136 and Ce-138 double electron captures</title>
+    <updated>2021-11-22T19:58:43Z</updated>
+    <link href="https://arxiv.org/abs/2111.11502v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2111.11502v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The gamma-ray emissions from a radiopure cerium-bromide crystal with a mass of 4381 g were measured for a total of 497.4 d by means of high-resolution gamma-ray spectrometry in the HADES underground laboratory at a depth of 500 m.w.e. A search for 0/2nee and 0/2neb+ double beta decay transitions of Ce-136 and Ce-138 was performed using Bayesian analysis techniques. No signals were observed for a total of 35 investigated decay modes. 90% credibility limits were set in the order of 1e18-1e19 a. Existing constraints from a cerium oxide powder measurement were tested with a different cerium compound and half-life limits could be improved for most of the decay modes. The most likely accessible decay mode of the Ce-136 2nee transition into the 0+1 state of Ba-136 results in a new best 90% credibility limit of 5.0e18 a.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-11-22T19:58:43Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>B. Lehnert</name>
+    </author>
+    <author>
+      <name>M. Hult</name>
+    </author>
+    <author>
+      <name>G. Lutter</name>
+    </author>
+    <author>
+      <name>G. Marissens</name>
+    </author>
+    <author>
+      <name>S. Oberstedt</name>
+    </author>
+    <author>
+      <name>H. Stroh</name>
+    </author>
+    <author>
+      <name>J. Kotila</name>
+    </author>
+    <author>
+      <name>A. Oberstedt</name>
+    </author>
+    <author>
+      <name>K. Zuber</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.105.045801</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.105.045801" title="doi"/>
+  </entry>
+</feed>

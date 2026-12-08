@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "/nix/store/i5rmk5565kny01vrhrykdzm68j5pgbyz-python3-3.14.10-env/bin/python3",
+    "-c",
+    "import time; time.sleep(10)"
+  ],
+  "cap_s": 0.15,
+  "time_ns": 1796594662529540000
+}

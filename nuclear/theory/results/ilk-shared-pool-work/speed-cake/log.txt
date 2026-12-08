@@ -1,0 +1,197 @@
+== cake job d20261207-184731-fd003f, lane pool-cake: exited rc=0
+== cake 2026-12-07 18:47:34: pool-cake$ bash nuclear/theory/results/ilk-shared-pool-work/timing.sh nuclear/theory/results/ilk-shared-pool-work/speed-cake 3 
+| threads | work per item (loop turns) | one thread, us | start per call, us | persistent, us |
+|---|---|---|---|---|
+| 2 | 0 | 0.0 | 9.8 | 0.0 |
+| 2 | 10000 | 17.2 | 23.7 | 13.4 |
+| 2 | 100000 | 172.4 | 103.5 | 92.3 |
+| 4 | 0 | 0.0 | 32.2 | 0.1 |
+| 4 | 10000 | 34.4 | 47.5 | 27.1 |
+| 4 | 100000 | 346.4 | 160.7 | 139.3 |
+| 10 | 0 | 0.0 | 61.3 | 10.7 |
+| 10 | 10000 | 86.0 | 70.9 | 55.5 |
+| 10 | 100000 | 864.8 | 229.0 | 208.0 |
+== rep 1 before: load 14.36 8.45 8.18
+total 0.0 s
+[Stage 1/4 | +  0.3s] Checks, 8Be WKB, & Hoyle Jacobi done... rss 100 MiB
+[Stage 2/4 | +  7.0s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done... rss 110 MiB
+[Stage 3/4 | +  9.7s] Z=4,5 (9Be, Full-K 10B) done... rss 112 MiB
+[Stage 4/4 | + 33.2s] Z=6,7 (12C..14N) done... rss 150 MiB
+[Stage 1/4 | +  0.3s] Checks, 8Be WKB, & Hoyle Jacobi done... rss 100 MiB
+[Stage 2/4 | +  7.0s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done... rss 109 MiB
+[Stage 3/4 | + 11.4s] Z=4,5 (9Be, Full-K 10B) done... rss 111 MiB
+[Stage 4/4 | +105.5s] Z=6,7 (12C..14N) done... rss 114 MiB
+== rep 1 after: load 6.11 7.94 8.07
+total 0.0 s
+[Stage 1/4 | +  0.3s] Checks, 8Be WKB, & Hoyle Jacobi done... rss 100 MiB
+[Stage 2/4 | +  7.0s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done... rss 109 MiB
+[Stage 3/4 | +  9.8s] Z=4,5 (9Be, Full-K 10B) done... rss 113 MiB
+[Stage 4/4 | + 33.2s] Z=6,7 (12C..14N) done... rss 150 MiB
+[Stage 1/4 | +  0.3s] Checks, 8Be WKB, & Hoyle Jacobi done... rss 100 MiB
+[Stage 2/4 | +  7.0s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done... rss 109 MiB
+[Stage 3/4 | + 11.4s] Z=4,5 (9Be, Full-K 10B) done... rss 111 MiB
+[Stage 4/4 | +105.3s] Z=6,7 (12C..14N) done... rss 114 MiB
+== rep 1 grain: load 4.42 6.73 7.57
+[Stage 1/4 | +  0.3s] Checks, 8Be WKB, & Hoyle Jacobi done... rss 100 MiB
+[Stage 2/4 | +  5.7s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done... rss 110 MiB
+[Stage 3/4 | +  7.6s] Z=4,5 (9Be, Full-K 10B) done... rss 116 MiB
+[Stage 4/4 | + 29.2s] Z=6,7 (12C..14N) done... rss 154 MiB
+== rep 2 before: load 6.80 7.04 7.65
+total 0.0 s
+[Stage 1/4 | +  0.3s] Checks, 8Be WKB, & Hoyle Jacobi done... rss 100 MiB
+[Stage 2/4 | +  7.0s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done... rss 110 MiB
+[Stage 3/4 | +  9.8s] Z=4,5 (9Be, Full-K 10B) done... rss 113 MiB
+[Stage 4/4 | + 33.2s] Z=6,7 (12C..14N) done... rss 150 MiB
+[Stage 1/4 | +  0.3s] Checks, 8Be WKB, & Hoyle Jacobi done... rss 100 MiB
+[Stage 2/4 | +  7.0s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done... rss 110 MiB
+[Stage 3/4 | + 11.3s] Z=4,5 (9Be, Full-K 10B) done... rss 111 MiB
+[Stage 4/4 | +105.6s] Z=6,7 (12C..14N) done... rss 114 MiB
+== rep 2 after: load 5.34 6.78 7.48
+total 0.0 s
+[Stage 1/4 | +  0.3s] Checks, 8Be WKB, & Hoyle Jacobi done... rss 100 MiB
+[Stage 2/4 | +  7.0s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done... rss 109 MiB
+[Stage 3/4 | +  9.8s] Z=4,5 (9Be, Full-K 10B) done... rss 112 MiB
+[Stage 4/4 | + 33.1s] Z=6,7 (12C..14N) done... rss 150 MiB
+[Stage 1/4 | +  0.3s] Checks, 8Be WKB, & Hoyle Jacobi done... rss 100 MiB
+[Stage 2/4 | +  7.0s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done... rss 109 MiB
+[Stage 3/4 | + 11.4s] Z=4,5 (9Be, Full-K 10B) done... rss 111 MiB
+[Stage 4/4 | +105.5s] Z=6,7 (12C..14N) done... rss 114 MiB
+== rep 2 grain: load 5.23 6.44 7.26
+[Stage 1/4 | +  0.3s] Checks, 8Be WKB, & Hoyle Jacobi done... rss 100 MiB
+[Stage 2/4 | +  5.7s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done... rss 111 MiB
+[Stage 3/4 | +  7.5s] Z=4,5 (9Be, Full-K 10B) done... rss 116 MiB
+[Stage 4/4 | + 29.2s] Z=6,7 (12C..14N) done... rss 154 MiB
+== rep 3 before: load 8.10 7.00 7.43
+call  16O   printed     N=48:      0.05 s wall      0.37 s cpu     161 MiB  E_LOCV4 -132.430  load [7.8, 6.9, 7.4]
+call  20Ne  printed     N=48:      0.11 s wall      0.86 s cpu     162 MiB  E_LOCV4 -156.515  load [7.8, 6.9, 7.4]
+call  24Mg  printed     N=48:      0.17 s wall      1.39 s cpu     161 MiB  E_LOCV4 -187.057  load [7.8, 6.9, 7.4]
+call  28Si  printed     N=48:      0.60 s wall      4.95 s cpu     161 MiB  E_LOCV4 -211.134  load [7.8, 6.9, 7.4]
+call  32S   printed     N=48:      0.45 s wall      3.69 s cpu     161 MiB  E_LOCV4 -270.982  load [7.8, 6.9, 7.4]
+call  36Ar  printed     N=48:      0.50 s wall      4.10 s cpu     159 MiB  E_LOCV4 -305.039  load [7.4, 6.9, 7.4]
+call  40Ca  printed     N=48:      0.55 s wall      4.50 s cpu     162 MiB  E_LOCV4 -336.323  load [7.4, 6.9, 7.4]
+call  52Fe  printed     N=48:      4.68 s wall     38.53 s cpu     161 MiB  E_LOCV4 -479.274  load [7.4, 6.9, 7.4]
+call  56Ni  printed     N=48:      1.17 s wall      9.60 s cpu     163 MiB  E_LOCV4 -510.292  load [8.5, 7.1, 7.5]
+c1    16O   printed     N=48:      0.21 s wall      0.21 s cpu     161 MiB  E_LOCV4 -132.430  load [8.2, 7.1, 7.5]
+c1    20Ne  printed     N=48:      0.52 s wall      0.52 s cpu     162 MiB  E_LOCV4 -156.515  load [8.2, 7.1, 7.5]
+c1    24Mg  printed     N=48:      0.85 s wall      0.85 s cpu     162 MiB  E_LOCV4 -187.057  load [8.2, 7.1, 7.5]
+c1    28Si  printed     N=48:      3.09 s wall      3.09 s cpu     162 MiB  E_LOCV4 -211.134  load [8.2, 7.1, 7.5]
+c1    32S   printed     N=48:      2.30 s wall      2.30 s cpu     161 MiB  E_LOCV4 -270.982  load [7.9, 7.0, 7.4]
+c1    36Ar  printed     N=48:      2.61 s wall      2.61 s cpu     160 MiB  E_LOCV4 -305.039  load [7.6, 7.0, 7.4]
+c1    40Ca  printed     N=48:      2.97 s wall      2.97 s cpu     162 MiB  E_LOCV4 -336.323  load [7.6, 7.0, 7.4]
+c1    52Fe  printed     N=48:     23.50 s wall     23.50 s cpu     161 MiB  E_LOCV4 -479.274  load [7.2, 6.9, 7.4]
+c1    56Ni  printed     N=48:      5.97 s wall      5.97 s cpu     163 MiB  E_LOCV4 -510.292  load [6.4, 6.7, 7.3]
+total 63.6 s
+[Stage 1/4 | +  0.3s] Checks, 8Be WKB, & Hoyle Jacobi done... rss 100 MiB
+[Stage 2/4 | +  7.0s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done... rss 110 MiB
+[Stage 3/4 | +  9.8s] Z=4,5 (9Be, Full-K 10B) done... rss 112 MiB
+[Stage 4/4 | + 33.2s] Z=6,7 (12C..14N) done... rss 150 MiB
+[Stage 1/4 | +  0.3s] Checks, 8Be WKB, & Hoyle Jacobi done... rss 100 MiB
+[Stage 2/4 | +  7.0s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done... rss 109 MiB
+[Stage 3/4 | + 11.4s] Z=4,5 (9Be, Full-K 10B) done... rss 111 MiB
+[Stage 4/4 | +105.6s] Z=6,7 (12C..14N) done... rss 114 MiB
+== rep 3 after: load 5.08 6.30 7.06
+call  16O   printed     N=48:      0.05 s wall      0.36 s cpu     162 MiB  E_LOCV4 -132.430  load [5.1, 6.3, 7.1]
+call  20Ne  printed     N=48:      0.10 s wall      0.84 s cpu     162 MiB  E_LOCV4 -156.515  load [5.1, 6.3, 7.1]
+call  24Mg  printed     N=48:      0.17 s wall      1.40 s cpu     162 MiB  E_LOCV4 -187.057  load [5.1, 6.3, 7.1]
+call  28Si  printed     N=48:      0.60 s wall      4.95 s cpu     162 MiB  E_LOCV4 -211.134  load [5.1, 6.3, 7.1]
+call  32S   printed     N=48:      0.45 s wall      3.66 s cpu     161 MiB  E_LOCV4 -270.982  load [4.9, 6.2, 7.0]
+call  36Ar  printed     N=48:      0.50 s wall      4.14 s cpu     160 MiB  E_LOCV4 -305.039  load [4.9, 6.2, 7.0]
+call  40Ca  printed     N=48:      0.55 s wall      4.48 s cpu     162 MiB  E_LOCV4 -336.323  load [4.9, 6.2, 7.0]
+call  52Fe  printed     N=48:      4.68 s wall     38.28 s cpu     161 MiB  E_LOCV4 -479.274  load [4.9, 6.2, 7.0]
+call  56Ni  printed     N=48:      1.17 s wall      9.54 s cpu     163 MiB  E_LOCV4 -510.292  load [5.8, 6.4, 7.1]
+c1    16O   printed     N=48:      0.20 s wall      0.20 s cpu     161 MiB  E_LOCV4 -132.430  load [6.5, 6.5, 7.1]
+c1    20Ne  printed     N=48:      0.52 s wall      0.52 s cpu     161 MiB  E_LOCV4 -156.515  load [6.5, 6.5, 7.1]
+c1    24Mg  printed     N=48:      0.85 s wall      0.85 s cpu     162 MiB  E_LOCV4 -187.057  load [6.5, 6.5, 7.1]
+c1    28Si  printed     N=48:      3.10 s wall      3.10 s cpu     161 MiB  E_LOCV4 -211.134  load [6.3, 6.5, 7.1]
+c1    32S   printed     N=48:      2.28 s wall      2.28 s cpu     161 MiB  E_LOCV4 -270.982  load [6.3, 6.5, 7.1]
+c1    36Ar  printed     N=48:      2.61 s wall      2.61 s cpu     160 MiB  E_LOCV4 -305.039  load [6.1, 6.5, 7.1]
+c1    40Ca  printed     N=48:      2.93 s wall      2.93 s cpu     162 MiB  E_LOCV4 -336.323  load [6.0, 6.4, 7.1]
+c1    52Fe  printed     N=48:     23.41 s wall     23.41 s cpu     160 MiB  E_LOCV4 -479.274  load [6.0, 6.4, 7.1]
+c1    56Ni  printed     N=48:      5.92 s wall      5.92 s cpu     163 MiB  E_LOCV4 -510.292  load [5.2, 6.2, 7.0]
+total 63.3 s
+[Stage 1/4 | +  0.3s] Checks, 8Be WKB, & Hoyle Jacobi done... rss 100 MiB
+[Stage 2/4 | +  7.0s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done... rss 110 MiB
+[Stage 3/4 | +  9.7s] Z=4,5 (9Be, Full-K 10B) done... rss 112 MiB
+[Stage 4/4 | + 33.1s] Z=6,7 (12C..14N) done... rss 150 MiB
+[Stage 1/4 | +  0.3s] Checks, 8Be WKB, & Hoyle Jacobi done... rss 100 MiB
+[Stage 2/4 | +  7.0s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done... rss 110 MiB
+[Stage 3/4 | + 11.4s] Z=4,5 (9Be, Full-K 10B) done... rss 111 MiB
+[Stage 4/4 | +105.5s] Z=6,7 (12C..14N) done... rss 114 MiB
+== rep 3 grain: load 4.84 6.02 6.81
+[Stage 1/4 | +  0.3s] Checks, 8Be WKB, & Hoyle Jacobi done... rss 100 MiB
+[Stage 2/4 | +  5.7s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done... rss 110 MiB
+[Stage 3/4 | +  7.5s] Z=4,5 (9Be, Full-K 10B) done... rss 115 MiB
+[Stage 4/4 | + 29.2s] Z=6,7 (12C..14N) done... rss 154 MiB
+== M04 full main(): every recorded matrix, spectrum and B(E2) result against before-1/c
+before-1/m04/c vs after-1/m04/c-1t: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs after-1/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs after-2/m04/c-1t: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs after-2/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs after-3/m04/c-1t: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs after-3/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs before-1/m04/c-1t: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs before-1/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs before-2/m04/c-1t: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs before-2/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs before-3/m04/c-1t: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs before-3/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs grain-1/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs grain-2/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs grain-3/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+| run | code | wall s, each repetition | CPU s | peak RSS MiB | load before |
+|---|---|---|---|---|---|
+| M04 full main(), 1 thread | after | 105.3, 105.5, 105.5 | 105, 105, 105 | 114 | 7, 8, 8 |
+| M04 full main(), 1 thread | before | 105.5, 105.6, 105.6 | 106, 106, 106 | 114 | 16, 10, 9 |
+| M04 full main(), all CPUs | after | 33.2, 33.1, 33.1 | 167, 167, 166 | 152 | 6, 5, 5 |
+| M04 full main(), all CPUs | before | 33.2, 33.2, 33.2 | 167, 167, 167 | 152 | 14, 7, 6 |
+| M04 full main(), all CPUs | grain | 29.2, 29.2, 29.2 | 172, 172, 172 | 155 | 4, 5, 5 |
+| M05 N=48, nine cores, 1 thread | after | 60.9, 41.9, 41.8 | 61, 42, 42 | 169 | 11, 8, 6 |
+| M05 N=48, nine cores, 1 thread | before | 60.9, 60.9, 42.0 | 61, 61, 42 | 167 | 20, 13, 8 |
+| M05 N=48, nine cores, all CPUs | after | 12.6, 8.2, 8.3 | 69, 67, 68 | 167 | 10, 8, 6 |
+| M05 N=48, nine cores, all CPUs | before | 12.7, 12.6, 8.3 | 69, 70, 68 | 166 | 19, 12, 8 |
+
+M05 N=48: 9 cores, every run of both codes and both thread counts bit-identical: True
+== 2026-12-07 19:05:30: exit 0
+== files written by the job (first 40; --fetch brings them back):
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/m04-bits.txt
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/tables.md
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/overhead.md
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/grain-2/m04/c.txt
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/grain-2/m04/c.json
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/grain-2/m04/c.npz
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-1/m04/c-1t.json
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-1/m04/c-1t.txt
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-1/m04/c.txt
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-1/m04/c.json
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-1/m04/c-1t.npz
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-1/m04/c.npz
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/grain-3/m04/c.txt
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/grain-3/m04/c.json
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/grain-3/m04/c.npz
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/after-1/m04/c-1t.json
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/after-1/m04/c-1t.txt
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/after-1/m04/c.txt
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/after-1/m04/c.json
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/after-1/m04/c-1t.npz
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/after-1/m04/c.npz
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/grain-1/m04/c.txt
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/grain-1/m04/c.json
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/grain-1/m04/c.npz
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-2/m04/c-1t.json
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-2/m04/c-1t.txt
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-2/m04/c.txt
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-2/m04/c.json
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-2/m04/c-1t.npz
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-2/m04/c.npz
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-3/m05.json
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-3/m04/c-1t.json
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-3/m04/c-1t.txt
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-3/m04/c.txt
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-3/m04/c.json
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-3/m04/c-1t.npz
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/before-3/m04/c.npz
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/after-3/m05.json
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/after-3/m04/c-1t.json
+     nuclear/theory/results/ilk-shared-pool-work/speed-cake/after-3/m04/c-1t.txt
+== ledger unchanged on cake
+== fetched nuclear/theory/results/ilk-shared-pool-work/speed-cake

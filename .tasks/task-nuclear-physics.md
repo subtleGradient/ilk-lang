@@ -2,10 +2,17 @@
 id: task-nuclear-physics
 level: high
 status: pending
-blocked_by: ["task-nuclear-upstream", "task-nuclear-calibration", "task-nuclear-coverage", "task-nuclear-inference"]
+blocked_by: ["task-nuclear-upstream", "task-nuclear-calibration", "task-nuclear-coverage", "task-nuclear-inference", "task-nuclear-exploration", "task-nuclear-cards", "task-nuclear-calculators"]
 ---
 
 # Make atomic and nuclear physics problems solvable on available hardware
+
+The inquiry is which arrangements are possible, which persist under which
+conditions, and how they respond to change. The measured atlas maps evidence;
+it does **not** enumerate the possible arrangements. The upstream software
+is a starting implementation, not an admissibility criterion. Derive or
+implement missing calculations where justified, labeling our extensions
+separately from Binyamin's claims.
 
 Use [asymmetric-tensor](../repos/asymmetric-tensor/) as an upstream research
 source. Compare its applicable predictions with conventional ones on the same

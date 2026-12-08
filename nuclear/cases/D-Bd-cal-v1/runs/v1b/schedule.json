@@ -1,0 +1,36 @@
+{
+  "attempts": {
+    "cake": {
+      "C": "9481dca909c143f3808773dd90a00b04",
+      "M": "21d954ee39ff4c0392bacbfa5ba945ac",
+      "P": "d54e9258199f41a0b224d8f1373610a1",
+      "T": "a9e0f8900a174bfea8e87a797265c627"
+    },
+    "tosh": {
+      "C": "263ad44922c646469656b5977af3e282",
+      "M": "1e06eb8afa5743ba8d6a38a824740479",
+      "P": "6fa4c00b35d842228ea60664d35843d5",
+      "T": "cbfffe56fb0d47b1b70e414e524c850a"
+    }
+  },
+  "implementation": {
+    "log/2026/12/2026-12-06-astrapair-gan-deuteron-pilot/FINAL.md": "81707a6a9df327295f74886dd55266560d35ae2b86b5ca0ddc68b6409b904d3b",
+    "nuclear/cases/D-Bd-cal-v1/README.md": "4f6490eaa0b68dffb262d5889d72bc252c58dbd968757fb9b88616df85e65583",
+    "nuclear/cases/D-Bd-cal-v1/av_interval.py": "77962db6da5e8b6eb058275e4dd2ae270f0a46f1cec2f45737432605ca641a06",
+    "nuclear/cases/D-Bd-cal-v1/contract.md": "ae9fca6e41a5418e77aecd6688d4a69fc14da745ba7d17a65b5e1c7bd1c346bc",
+    "nuclear/cases/D-Bd-cal-v1/control.py": "49950cf9cdda1f1db32196981aa74fc13392e9c7943099453cbffb509c54b291",
+    "nuclear/cases/D-Bd-cal-v1/evidence.py": "a1f41963c8202dc54ba90fb2b628d60e7712d7ab9e02d87a9051dc42f6231ee9",
+    "nuclear/cases/D-Bd-cal-v1/forward.py": "5c7a2ad82fe432eeadafcca88934dbe73ab53c567b52052d6b016b4fe91a9534",
+    "nuclear/cases/D-Bd-cal-v1/grade.py": "298886e5be24680459045573fe9c5562bd47540a6ff8053e7f94cf47fd23d690",
+    "nuclear/cases/D-Bd-cal-v1/interval.hpp": "d30aff9f71c41d303e8258fa47f0249a4de9553dd302c05d87be7f0399f74af7",
+    "nuclear/cases/D-Bd-cal-v1/mass.py": "3df272e616f9f27db99fbed98ed5e3259ec089f6dd321d37172c90c5a07fc06d",
+    "nuclear/cases/D-Bd-cal-v1/replay.sh": "4e673e56e6e3efd2eb7be22ec797aecfca0038e6a78c4535fc5bf71a4f73100e",
+    "nuclear/cases/D-Bd-cal-v1/sources.py": "395420cd9ddaab4bca265f812d01b59938965b7f79000c69d8f24ea3b4ecb5d4",
+    "nuclear/cases/D-Bd-cal-v1/stages.py": "81a72be68fe2cf8a37473c8d29dc986e8cc5eb26084f4b422d8ddf02106dc9b4",
+    "nuclear/cases/D-Bd-cal-v1/test_synthetic.py": "b8a039eeac8c2c3a41f2c8831ffd8a02da1ea713db7391a27ef5feb84b713542",
+    "nuclear/cases/D-Bd-cal-v1/verify.cpp": "a82a61683b01a30774e4b1305f0234ea185acee88e4e3e1bf3a11f87ccede88f",
+    "nuclear/cases/D-Bd-cal-v1/watch.py": "38c597a5086443fa473b04086c1a367888f1f8b3c1857e5d5b903b7c29f8ee18",
+    "nuclear/cases/D-Bd-cal-v1/worker.py": "f83f26c858fe233620381b2805b7d209eab37a8e9f3a7b12843715ee5cd60798",
+    "nuclear/policy/score.py": "e3a7a9ce1ecd58aa655c47041ae7675269d51b20ba93d2a85ea0c6e5c56eb3a6"
+  }
+}

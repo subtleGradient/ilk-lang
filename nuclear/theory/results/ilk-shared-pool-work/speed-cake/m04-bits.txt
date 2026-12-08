@@ -1,0 +1,15 @@
+before-1/m04/c vs after-1/m04/c-1t: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs after-1/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs after-2/m04/c-1t: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs after-2/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs after-3/m04/c-1t: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs after-3/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs before-1/m04/c-1t: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs before-1/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs before-2/m04/c-1t: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs before-2/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs before-3/m04/c-1t: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs before-3/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs grain-1/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs grain-2/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-1/m04/c vs grain-3/m04/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True

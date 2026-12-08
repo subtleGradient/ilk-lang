@@ -1,0 +1,278 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/GrGqjDwnSegdGVrUh8PVBamNNmI</id>
+  <title>arXiv Query: search_query=abs:"Rare-RI Ring" AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-12-07T04:06:26Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22Rare-RI+Ring%22+AND+submittedDate:%22202101010000+TO+202612312359%22&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>3</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2407.05659v1</id>
+    <title>Isochronous mass spectrometry at the RIKEN Rare-RI Ring facility</title>
+    <updated>2024-07-08T06:36:36Z</updated>
+    <link href="https://arxiv.org/abs/2407.05659v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.05659v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A dedicated isochronous storage ring, named the Rare-RI Ring, was constructed at the RI Beam Factory of RIKEN, aiming at precision mass measurements of nuclei located in uncharted territories of the nuclear chart. The Rare-RI Ring employs the isochronous mass spectrometry technique with the goal to achieve a relative mass precision of $10^{-6}$ within a measurement time of less than 1 ms. The performance of the facility was demonstrated through mass measurements of neutron-rich nuclei with well-known masses. Velocity or magnetic rigidity is measured for every particle prior to its injection into the ring, wherein its revolution time is accurately determined. The latter quantity is used to determine the mass of the particle, while the former one is needed for non-isochronicity corrections. Mass precisions on the order of $10^{-5}$ were achieved in the first commissioning, which demonstrates that Rare-RI Ring is a powerful tool for mass spectrometry of short-lived nuclei.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-07-08T06:36:36Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Physical Review C 110, 014310 (2024)</arxiv:journal_ref>
+    <author>
+      <name>D. Nagae</name>
+    </author>
+    <author>
+      <name>S. Omika</name>
+    </author>
+    <author>
+      <name>Y. Abe</name>
+    </author>
+    <author>
+      <name>Y. Yamaguchi</name>
+    </author>
+    <author>
+      <name>F. Suzaki</name>
+    </author>
+    <author>
+      <name>K. Wakayama</name>
+    </author>
+    <author>
+      <name>N. Tadano</name>
+    </author>
+    <author>
+      <name>R. Igosawa</name>
+    </author>
+    <author>
+      <name>K. Inomata</name>
+    </author>
+    <author>
+      <name>H. Arakawa</name>
+    </author>
+    <author>
+      <name>K. Nishimuro</name>
+    </author>
+    <author>
+      <name>T. Fujii</name>
+    </author>
+    <author>
+      <name>T. Mitsui</name>
+    </author>
+    <author>
+      <name>T. Yamaguchi</name>
+    </author>
+    <author>
+      <name>T. Suzuki</name>
+    </author>
+    <author>
+      <name>S. Suzuki</name>
+    </author>
+    <author>
+      <name>T. Moriguchi</name>
+    </author>
+    <author>
+      <name>M. Amano</name>
+    </author>
+    <author>
+      <name>D. Kamioka</name>
+    </author>
+    <author>
+      <name>A. Ozawa</name>
+    </author>
+    <author>
+      <name>S. Naimi</name>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+    </author>
+    <author>
+      <name>Y. Yanagisawa</name>
+    </author>
+    <author>
+      <name>H. Baba</name>
+    </author>
+    <author>
+      <name>S. Michimasa</name>
+    </author>
+    <author>
+      <name>S. Ota</name>
+    </author>
+    <author>
+      <name>G. Lorusso</name>
+    </author>
+    <author>
+      <name>Yu. A. Litvinov</name>
+    </author>
+    <author>
+      <name>M. Wakasugi</name>
+    </author>
+    <author>
+      <name>T. Uesaka</name>
+    </author>
+    <author>
+      <name>Y. Yano</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.110.014310</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.110.014310" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2106.08264v3</id>
+    <title>Development of a large-area timing and position-sensitive foil-MCP detector for mass measurements at the Rare-RI Ring in RIKEN</title>
+    <updated>2024-07-15T17:21:06Z</updated>
+    <link href="https://arxiv.org/abs/2106.08264v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2106.08264v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>To achieve high precision and accuracy for mass measurements of exotic nuclei by Time-of-flight (TOF) methods: high-resolution beam-line magnetic-rigidity time-of-flight (B$ρ$-TOF) and in-ring isochronous mass spectrometry (IMS), a large-area electrostatic detector which possesses high position resolution and good timing resolution at the same time is developed at the Rare-RI Ring in RIBF, RIKEN Nishina Center, Japan. Besides TOF mass measurements, the detector system will also be used for heavy ion beam trajectory monitoring or momentum measurements for both beam-line and in-ring at the Rare-RI Ring. The position and timing measurements of heavy ions are performed by detecting the secondary electrons (SEs) emitted from a conversion foil during the passage of the ion. The SEs are accelerated and bent with an angle of $90^{\circ}$ by electrostatic fields onto a micro-channel-plate (MCP) electron multiplier which is coupled with a position-sensitive delay-line anode. The dependence of the timing and position resolution on applied high voltages of the detector potential plates has been studied systematically via simulation and experimentally. An isochronous condition of secondary electron transmission in the electrostatic field of the detector is chosen to optimize the structure of the detector for high performance. The best achieved timing resolution is less than 50 ps (in $σ$) and position resolution $\sim$ 1 mm (in $σ$) for 2 dimensions, respectively. The overall efficiency is $\sim$ 95$\%$ for heavy ion beam and $\sim$ 75$\%$ for $α$ particle from $^{241}$Am source.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-06-15T16:22:48Z</published>
+    <arxiv:comment>13 pages, 16 figures, part of thesis work of Zhuang Ge</arxiv:comment>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>Zhuang Ge</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2112.05312v2</id>
+    <title>First application of mass measurement with the Rare-RI Ring reveals the solar r-process abundance trend at A=122 and A=123</title>
+    <updated>2022-02-16T09:51:19Z</updated>
+    <link href="https://arxiv.org/abs/2112.05312v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2112.05312v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Rare-RI Ring (R3) is a recently commissioned cyclotron-like storage ring mass spectrometer dedicated to mass measurements of exotic nuclei far from stability at Radioactive Isotope Beam Factory (RIBF) in RIKEN. The first application of mass measurement using the R3 mass spectrometer at RIBF is reported. Rare isotopes produced at RIBF, $^{127}$Sn, $^{126}$In, $^{125}$Cd, $^{124}$Ag, $^{123}$Pd, were injected in R3. Masses of $^{126}$In, $^{125}$Cd, and $^{123}$Pd were measured whereby the mass uncertainty of $^{123}$Pd was improved. This is the first reported measurement with a new storage ring mass spectrometery technique realized at a heavy-ion cyclotron and employing individual injection of the pre-identified rare nuclei. The latter is essential for the future mass measurements of the rarest isotopes produced at RIBF. The impact of the new $^{123}$Pd result on the solar $r$-process abundances in a neutron star merger event is investigated by performing reaction network calculations of 20 trajectories with varying electron fraction $Y_e$. It is found that the neutron capture cross section on $^{123}$Pd increases by a factor of 2.2 and $β$-delayed neutron emission probability, $P_\mathrm{1n}$, of $^{123}$Rh increases by 14\%. The neutron capture cross section on $^{122}$Pd decreases by a factor of 2.6 leading to pileup of material at $A=122$, thus reproducing the trend of the solar $r$-process abundances. The trend of the two-neutron separation energies (S$_\mathrm{2n}$) was investigated for the Pd isotopic chain. The new mass measurement with improved uncertainty excludes large changes of the S$_\mathrm{2n}$ value at $N=77$. Such large increase of the S$_\mathrm{2n}$ values before $N=82$ was proposed as an alternative to the quenching of the $N=82$ shell gap to reproduce $r$-process abundances in the mass region of $A=112-124$.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-12-10T03:14:21Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>H. F. Li</name>
+    </author>
+    <author>
+      <name>S. Naimi</name>
+    </author>
+    <author>
+      <name>T. M. Sprouse</name>
+    </author>
+    <author>
+      <name>M. R. Mumpower</name>
+    </author>
+    <author>
+      <name>Y. Abe</name>
+    </author>
+    <author>
+      <name>Y. Yamaguchi</name>
+    </author>
+    <author>
+      <name>D. Nagae</name>
+    </author>
+    <author>
+      <name>F. Suzaki</name>
+    </author>
+    <author>
+      <name>M. Wakasugi</name>
+    </author>
+    <author>
+      <name>H. Arakawa</name>
+    </author>
+    <author>
+      <name>W. B. Dou</name>
+    </author>
+    <author>
+      <name>D. Hamakawa</name>
+    </author>
+    <author>
+      <name>S. Hosoi</name>
+    </author>
+    <author>
+      <name>Y. Inada</name>
+    </author>
+    <author>
+      <name>D. Kajiki</name>
+    </author>
+    <author>
+      <name>T. Kobayashi</name>
+    </author>
+    <author>
+      <name>M. Sakaue</name>
+    </author>
+    <author>
+      <name>Y. Yokoda</name>
+    </author>
+    <author>
+      <name>T. Yamaguchi</name>
+    </author>
+    <author>
+      <name>R. Kagesawa</name>
+    </author>
+    <author>
+      <name>D. Kamioka</name>
+    </author>
+    <author>
+      <name>T. Moriguchi</name>
+    </author>
+    <author>
+      <name>M. Mukai</name>
+    </author>
+    <author>
+      <name>A. Ozawa</name>
+    </author>
+    <author>
+      <name>S. Ota</name>
+    </author>
+    <author>
+      <name>N. Kitamura</name>
+    </author>
+    <author>
+      <name>S. Masuoka</name>
+    </author>
+    <author>
+      <name>S. Michimasa</name>
+    </author>
+    <author>
+      <name>H. Baba</name>
+    </author>
+    <author>
+      <name>N. Fukuda</name>
+    </author>
+    <author>
+      <name>Y. Shimizu</name>
+    </author>
+    <author>
+      <name>H. Suzuki</name>
+    </author>
+    <author>
+      <name>H. Takeda</name>
+    </author>
+    <author>
+      <name>D. S. Ahn</name>
+    </author>
+    <author>
+      <name>M. Wang</name>
+    </author>
+    <author>
+      <name>C. Y. Fu</name>
+    </author>
+    <author>
+      <name>Q. Wang</name>
+    </author>
+    <author>
+      <name>S. Suzuki</name>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+    </author>
+    <author>
+      <name>Yu. A. Litvinov</name>
+    </author>
+    <author>
+      <name>G. Lorusso</name>
+    </author>
+    <author>
+      <name>P. M. Walker</name>
+    </author>
+    <author>
+      <name>Zs. Podolyak</name>
+    </author>
+    <author>
+      <name>T. Uesaka</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.128.152701</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.128.152701" title="doi"/>
+  </entry>
+</feed>

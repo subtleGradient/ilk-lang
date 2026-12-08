@@ -1,0 +1,46 @@
+== cake: load averages: 32.07 34.00 28.52, 10 cpus
+== also running: alpha-shape
+== also running: anchor-scale
+== also running: m05-fast
+== m05-fast-prof$ bash -c export\ PYTHONDONTWRITEBYTECODE=1\;\ ilk-python\ nuclear/theory/results/m05-fast-kernel-work/profile.py\;\ uptime 
+
+== 16O@16: 0.30 s, 104 representatives
+   21.3%  L738: key = (round(float(np.sum(b ** 2)), 7), round(float(np.sum(b ** 3)), 7),
+   13.7%  L877: k_all5 += (pref3[a5_i] * np.exp(-d2_sp * b_eff3[a5_i]))[:, :, None] * (
+   12.2%  L739: round(float(np.sum(b * m2_all[ie_rot])), 7),
+    8.4%  L728: s_all = np.linalg.svd(b_orb_all, compute_uv=False)
+    7.0%  L740: round(float(np.sum(s_all[ie_rot])), 7))
+    1.6%  L725: d2_all = np.sum((pts_u[None, :, None, :] - pts_v_all[:, None, :, :]) ** 2, axis=-1)
+    1.5%  L735: m2_all = np.sum((0.5 * (pts_u[None, :, None, :] + pts_v_all[:, None, :, :])) ** 2, axis=-1
+    1.5%  L857: j28_s = ov4_s[:, None] * (den28 ** (-1.5)) * np.exp(-dm2_s[:, None] * (eng.betas / den28))
+
+== 28Si@6: 0.24 s, 24 representatives
+   72.2%  L877: k_all5 += (pref3[a5_i] * np.exp(-d2_sp * b_eff3[a5_i]))[:, :, None] * (
+    2.7%  L857: j28_s = ov4_s[:, None] * (den28 ** (-1.5)) * np.exp(-dm2_s[:, None] * (eng.betas / den28))
+    2.1%  L889: u_pp, x_pp_ik, x_pp_jl, x_pp_il, x_pp_jk = ex_sub(1)
+    2.0%  L890: u_nn, x_nn_ik, x_nn_jl, x_nn_il, x_nn_jk = ex_sub(2)
+    1.9%  L898: u_hp, x_hp_ik, _, x_hp_il, _ = ex_sub(3)
+    1.9%  L899: u_hn, _, x_hn_jl, _, x_hn_jk = ex_sub(4)
+    1.4%  L871: d2_sp = (np.sum(m_cm_act ** 2, axis=-1)[:, None] +
+    0.8%  L738: key = (round(float(np.sum(b ** 2)), 7), round(float(np.sum(b ** 3)), 7),
+
+== 40Ca@6: 1.95 s, 24 representatives
+   74.8%  L877: k_all5 += (pref3[a5_i] * np.exp(-d2_sp * b_eff3[a5_i]))[:, :, None] * (
+    3.8%  L889: u_pp, x_pp_ik, x_pp_jl, x_pp_il, x_pp_jk = ex_sub(1)
+    3.8%  L898: u_hp, x_hp_ik, _, x_hp_il, _ = ex_sub(3)
+    3.7%  L890: u_nn, x_nn_ik, x_nn_jl, x_nn_il, x_nn_jk = ex_sub(2)
+    3.7%  L899: u_hn, _, x_hn_jl, _, x_hn_jk = ex_sub(4)
+    1.7%  L871: d2_sp = (np.sum(m_cm_act ** 2, axis=-1)[:, None] +
+    1.4%  L857: j28_s = ov4_s[:, None] * (den28 ** (-1.5)) * np.exp(-dm2_s[:, None] * (eng.betas / den28))
+    1.0%  L888: w_pn_s = k_all5[:, :, 0] @ bg_vec
+
+== 56Ni@6: 2.87 s, 3 representatives
+   65.7%  L877: k_all5 += (pref3[a5_i] * np.exp(-d2_sp * b_eff3[a5_i]))[:, :, None] * (
+    8.9%  L890: u_nn, x_nn_ik, x_nn_jl, x_nn_il, x_nn_jk = ex_sub(2)
+    8.5%  L898: u_hp, x_hp_ik, _, x_hp_il, _ = ex_sub(3)
+    5.3%  L899: u_hn, _, x_hn_jl, _, x_hn_jk = ex_sub(4)
+    4.8%  L889: u_pp, x_pp_ik, x_pp_jl, x_pp_il, x_pp_jk = ex_sub(1)
+    1.2%  L871: d2_sp = (np.sum(m_cm_act ** 2, axis=-1)[:, None] +
+    0.9%  L888: w_pn_s = k_all5[:, :, 0] @ bg_vec
+    0.8%  L872: np.sum(m_flat ** 2, axis=-1)[None, :] - 2.0 * (m_cm_act @ m_flat.T))
+12:51  up 5 days, 11 mins, 2 users, load averages: 31.08 33.73 28.49

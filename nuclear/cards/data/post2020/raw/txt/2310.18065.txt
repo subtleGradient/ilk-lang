@@ -1,0 +1,447 @@
+                                            Reinvestigation of 91 Sr and 95 Y atomic masses using the JYFLTRAP Penning trap
+
+                                               A. Jariesa,∗, M. Stryjczyka,∗, A. Kankainena,∗, T. Eronena , Z. Gea , M. Mougeota , A. Raggioa , J. Ruotsalainena
+                                            a University of Jyvaskyla, Department of Physics, Accelerator laboratory, P.O. Box 35(YFL), FI-40014, University of Jyvaskyla, Finland
+
+
+
+
+                                           Abstract
+                                           We report on the precise mass measurements of the 91 Sr and 95 Y isotopes performed using the JYFLTRAP dou-
+                                           ble Penning trap mass spectrometer. The mass-excess values from this work, ME(91 Sr) = −83645.5(13) keV and
+                                           ME(95 Y) = −81226.4(10) keV, deviate by 6.5(52) keV and −18(7) keV from the Atomic Mass Evaluation 2020 (AME20).
+                                           In the case of 91 Sr the new result disagrees with the ISOLTRAP value, while for 95 Y, it agrees with the older JYFLTRAP
+
+
+
+
+arXiv:2310.18065v2 [nucl-ex] 24 Dec 2023
+                                           value.
+                                           Keywords: Binding energies and masses, Mass spectrometers, Penning trap
+
+
+                                           1. Introduction                                                       measured with Penning traps using the Time-of-Flight
+                                                                                                                 Ion Cyclotron Resonance (TOF-ICR) technique [13, 14]
+                                              The mass is one of the most fundamental properties of              at ISOLTRAP [15] and JYFLTRAP [16], respectively, the
+                                           a nucleus as it is a reflection of all the interactions be-           reported values were rejected from the AME and the re-
+                                           tween the constituent nucleons. In addition, changes in               sults were labeled as ’Well-documented data, or data from
+                                           mass trends along an isotopic or isotonic chain can reveal            regular reviewed journals, which disagree with other well-
+                                           information about the structure of the ground states [1, 2].          documented values.’ [7].
+                                           Masses are necessary for accessing other experimental in-
+                                                                                                                    Currently, the mass of 91 Sr is determined exclusively
+                                           formation, such as the determination of log(f t) values in
+                                                                                                                 from decay measurements [6], mostly the β decay of 91 Sr
+                                           β-decay spectroscopy [3] or differences in charge radii in
+                                                                                                                 to 91 Y (81%) [17–19], with the remaining 12% from the β
+                                           laser spectroscopy [4]. They also have an influence on as-
+                                                                                                                 and β-delayed-neutron studies of 91,92 Rb [18–21]. At the
+                                           trophysical calculations, for instance the r-process abun-
+                                                                                                                 same time, the mass of 95 Y is extracted about 88% from β
+                                           dance predictions [5].
+                                                                                                                 decays [6] (56% from 95 Y →95 Zr [18], 32% from 95 Sr →95 Y
+                                              Because of the influence of masses on nuclear physics,             [22]) and 12% from the 96 Zr(t, α)95 Y transfer reaction [6,
+                                           a review of available data, the Atomic Mass Evaluation                23]. While β-decay studies are known to be unreliable,
+                                           (AME) [6], is prepared periodically, most recently in 2020,           especially for nuclei far from stability where measurements
+                                           where all pieces of information which can be used for mass            can suffer from the pandemonium effect [24, 25], for 91 Sr
+                                           determination are summarized and critically evaluated.                and 95 Y there are several measurements agreeing with each
+                                           The AME also points to discrepancies in the literature                other but differing from the Penning-trap values by 3.0 and
+                                           and, if needed, rejects data points deemed unreliable.                1.8 standard deviations (σ), respectively [7].
+                                              There are several experimental approaches which en-
+                                           able the extraction of atomic masses, see Ref. [7] for an                The neutron-rich nuclei in the A = 90 region are abun-
+                                           overview. The method which provides the best accuracy                 dantly produced in fission and, as a result, they contribute
+                                           and resolving power is the Penning-trap mass spectrome-               to the decay heat generated in nuclear reactors [26]. In ad-
+                                           try [2, 7, 8]. With the recent advent of the phase-imaging            dition, three reactions, 88 Kr(α, n)91 Sr, 91 Sr(α, n)94 Zr and
+                                                                                                                 95
+                                           ion-cyclotron-resonance (PI-ICR) technique [9–11], the im-               Y(α, n)98 Nb, were identified to play an important role in
+                                           provement in resolving power is such that states as close             the production of lighter heavy elements between Sr and
+                                           as 10 keV can now be separated [7, 12].                               Ag in neutrino-driven, neutron-rich ejecta of core-collapse
+                                              Because of its high reliability, the rejection of the              supernovae [27]. Thus, it is important to have reliable
+                                           Penning-trap measurements in favor of results from other              mass values for the nuclei of interest.
+                                           experimental techniques is not common. Nevertheless, it                 To resolve the discrepancy in existing literature, in this
+                                           is the case for 91 Sr and 95 Y [7]. While their masses were           work we report on the results of the 91 Sr and 95 Y PI-ICR
+                                                                                                                 mass measurements performed using the JYFLTRAP dou-
+                                             ∗ Corresponding authors
+                                                                                                                 ble Penning trap mass spectrometer [28] at the Ion Guide
+                                               Email addresses: arthur.a.jaries@jyu.fi (A. Jaries),
+                                                                                                                 Isotope Separator On-Line (IGISOL) facility [29, 30] in
+                                           marek.m.stryjczyk@jyu.fi (M. Stryjczyk), anu.kankainen@jyu.fi         the JYFL Accelerator Laboratory at the University of
+                                           (A. Kankainen)                                                        Jyväskylä, Finland.
+                                           Preprint submitted to The European Physical Journal A                                                                December 27, 2023
+2. Experimental method and results                                          20 Magnetron
+   The radioactive species were produced in a proton-                             phase
+induced fission of a 15 mg/cm2 thick nat U target by im-
+                                                                            10
+pinging a 25-MeV primary proton beam delivered by the                                                 Center
+                                                                                                      spot
+                                                                   y (mm)
+K130 cyclotron. The primary beam current was about
+1 µA to produce 91 Sr and about 5 µA for 95 Y. The fission
+                                                                             0                       7
+products were first stopped in a gas cell filled with he-
+lium gas at a pressure of about 280 mbar from which they                                             6
+
+
+
+
+                                                                                                                               Number of detected ions
+were extracted following gas flow and guided to the high-
+                                                                            10
+vacuum region of the mass separator using a sextupole
+                                                                                           Magnetron 5
+ion guide [31]. Subsequently, the ions were accelerated to
+                                                                                a)         spot
+                                                                            20 20 10 0 10 20 4
+30q kV energy. The beam was separated with respect to
+their mass-over-charge ratio by a 55◦ dipole magnet with
+a mass resolving power of m/∆m ≈ 500 and injected into
+a radio-frequency quadrupole cooler-buncher [32]. From
+there, the cooled and bunched radioactive ion beam was
+                                                                            20 Cyclotron             3
+                                                                                phase
+finally delivered to the JYFLTRAP double Penning trap
+                                                                                                     2
+[28].
+   At JYFLTRAP, the ions were first cooled, purified and
+                                                                            10
+centered in the first (preparation) trap by using a mass-                                +           1
+                                                                   y (mm)    0
+selective buffer-gas cooling technique [33]. A mass resolv-
+ing power of m/∆m > 104 was reached which enabled
+removal of the vast majority of isobaric contaminants.
+                                                                                                     0
+They were subsequently transferred to the second (mea-
+surement) trap through a 1.5-mm diameter diaphragm                          10                            79Br16O+
+and, after about 600 µs, the purified ions of interest were
+                                                                                  b)           95Y+
+                                                                            20 20
+transferred back to the purifying trap for additional cool-
+ing. Finally, the singly-charged ions of interest were sent
+                                                                                         10      0 10                 20
+                                                                                              x (mm)
+to the measurement trap, where their cyclotron frequency
+νc = qB/(2πm) in the magnetic field B was determined
+using the PI-ICR technique [9–11]. In this technique, the
+cyclotron frequency of an ion is obtained from the angular
+difference αc = α+ − α− between the projections of the              Figure 1: Projection of a) the magnetron motion and b) the cy-
+cyclotron (α+ ) and magnetron (α− ) radial in-trap motion           clotron motion of 95 Y+ and the molecular contaminant 79 Br16 O+
+                                                                    ions onto the position-sensitive detector obtained with the PI-ICR
+images, see Fig. 1. They are measured on the position-
+                                                                    technique using a phase accumulation time tacc = 694 ms. The
+sensitive detector with respect to the trap center during a         center spot is shown on panel a). The average excitation radius is
+phase accumulation time tacc . In the present case, tacc was        indicated with the dashed circle on panel b). The center positions
+set to 627.4 ms for 91 Sr while for 95 Y two measurements           of the spots are indicated with the dot symbol. The angular posi-
+                                                                    tions α− and α+ of the respective magnetron and cyclotron phase
+were performed, with 694 and 713 ms accumulation times.             projections are marked with an arc.
+   The magnetic field strength B was deter-
+mined using 85 Rb reference ions (mass excess
+MElit. = −82167.341(5) keV [6]) produced by an offline
+                                                                    analysis [35] was performed for 95 Y, however, no signifi-
+surface ion source [34]. The atomic mass M is determined
+                                                                    cant dependency was observed. For 91 Sr this analysis was
+from the cyclotron frequency ratio r = νc,ref /νc of the
+                                                                    not statistically feasible, thus, the data was limited to one
+reference ion and the ion of interest:
+                                                                    detected ion per bunch. A mass-dependent uncertainty of
+                M = (Mref − me )r + me ,                (1)         δr/r = −2.35(81) × 10−10 /u × (Mref − M ) and a residual
+                                                                    systematic uncertainty of δr/r = 9 × 10−9 were added to
+where Mref and me are the atomic mass of the reference              the cyclotron frequency ratio [36]. In addition, the sys-
+ion the electron mass, respectively. As the binding energy          tematic uncertainties due to the temporal magnetic field
+of the missing electron is of the order of a few eV, its            fluctuation (δB/B = 2.01(25) × 10−12 min−1 × δt, where
+contribution was neglected.                                         δt is the time between the measurements), the magnetron
+   The measurements of the ion of interest and the refer-           phase advancement and the angle error were also included
+ence ion were done alternately to reduce systematic effects         in the uncertainty estimation [36].
+due to magnetic field fluctuations. To assess the ion-ion              A summary of experimental results as well as a compar-
+interactions in the measurement trap, the count-rate class          ison with AME20 [6] and the rejected Penning-trap values
+                                                               2
+Table 1: Frequency ratios r = νc,ref /νc determined in this work using the PI-ICR technique with a given accumulation time tacc and their
+corresponding mass-excess values (ME). In both cases 85 Rb (MElit. = −82167.341(5) keV [6]) was used as a reference ion. For comparison,
+mass-excess values from AME20 (MEAME ) [6] and from the Penning-trap measurements (MEtrap ) [15, 16], which are recalculated using
+reported frequency ratios r and masses of reference isotopes from AME20 [6], are presented. In addition, differences between this work
+and AME20 (Diff AME = ME − MEAME ) and between this work and Penning-trap measurements (Diff trap = ME − MEtrap ) are also listed.
+Half-lives T1/2 and spin-parity assignments J π of the measured species are taken from the literature [37].
+ Nuclide    T1/2          Jπ      tacc        r = νc,ref /νc       ME                MEAME         DiffAME     MEtrap         Difftrap
+                                  (ms)                             (keV)             (keV)         (keV)       (keV)          (keV)
+ 91
+      Sr    9.65(6) h     5/2+    627.4       1.070 643 334(13)    −83 645.5(13)     −83 652(5)    6.5(52)     −83 621(9)     −25(9)
+ 95
+      Y     10.3(1) m     1/2−    694, 713    1.117 781 933(13)    −81 226.4(10)     −81 208(7)    −18(7)      −81 225(6)     −1.4(61)
+
+
+
+[15, 16] is presented in Table 1. We note that the latter              AME20 evaluators from 4 to 10 keV [7] while the result
+were recalculated using the reported frequency ratios r and            from Ref. [39] was rejected.
+the masses of the reference isotopes from AME20 [6]. In                   The mass-excess value of 95 Y from this work,
+addition, a comparison between this work and input data                ME = −81226.4(10) keV differs by −18(7) keV (2.6σ) from
+used in AME20 is shown in Fig. 2.                                      AME20 [6]. However, it is in a perfect agreement with the
+   The mass-excess value of 91 Sr from this work,                      previous JYFLTRAP measurement performed using the
+ME = −83645.5(13) keV differs by 6.5(52) keV (1.3σ) from               TOF-ICR technique and 97 Zr as a reference nucleus [16]
+the AME20 value [6] but it is four times more precise.                 and it is four times more precise. During the measurement
+At the same time it is −25(9) keV (2.7σ) away from the                 a second cyclotron spot was observed, see Fig. 1. The
+ISOLTRAP result [15], indicating that the decision of the              extracted mass-excess value, ME = −80804.9(12) keV, al-
+AME20 evaluators to exclude this data point was correct.               lowed us to identify it as an isobaric molecular contami-
+The exact reason why this value is incorrect remains un-               nation of 79 Br16 O (MElit. = −80805.1(10) keV [6]).
+known. However, we note that Ref. [15] is one of the earlier              The updated Qβ (95 Sr) value, 6109(6) keV, is 27 keV
+publications from ISOLTRAP. At the time, the systematic                (2.3σ) larger than 6082(10) keV reported in Ref. [22].
+effects had not yet been studied in detail but published               By discarding it, the consistency in the region can be re-
+later in Ref. [41]. In addition, the preparation trap con-             stored. This is justified since this result ’should be consid-
+sisted of a 0.7 T electromagnet and its limited resolving              ered preliminary, until the detector response is evaluated
+power could have led to a presence of the 91 Rb contami-               in detail’, as it is stated in Ref. [22]. We note that our
+nation. This hypothesis is supported by the fact that the              Qβ (95 Sr) value differs by more than 2σ from 6052(25) keV
+ISOLTRAP value is shifted towards heavier masses.                      reported in Ref. [40], which was not taken into account
+   The updated Qβn (92 Rb) value from this work,                       in AME20 due to a large uncertainty [7]. The Qβ (95 Y)
+802(6) keV, is closer to 785(15) keV reported in Ref.                  value from Ref. [18] (4445(9) keV) and the Q value of the
+                                                                       96
+[21] compared to 808(8) keV from AME20 [6]. The new                       Zr(t, α) reaction from Ref. [23] (8294(20) keV) agree
+Qβ (91 Rb) value, 5901(8) keV, is larger than the three                relatively well with the updated results from this work
+results from the β-decay studies taken into account in                 (4433.5(13) keV and 8312.4(10) keV, respectively), as can
+AME20: 5857(8) keV from Ref. [18], 5850(20) keV from                   be seen in Fig. 2b.
+Ref. [19] and 5860(10) keV from Ref. [20], see Fig. 2a.
+However, these data points were adjusted by the evalua-
+                                                                       3. Conclusions
+tors [7], as indicated with blue bars in Fig. 2a, to include
+the fact that the 94-keV state in 91 Sr is fed significantly
+                                                                         Masses of 91 Sr and 95 Y were measured using the
+stronger than the ground state in the β decay of 91 Rb
+                                                                       JYFLTRAP double Penning trap. The extracted mass-
+[7, 42]. A deviation between the results from this work
+                                                                       excess value of 91 Sr agrees with AME20 but it does not
+and the AME20-adjusted values might be related to the
+                                                                       match the previous ISOLTRAP measurement. For 95 Y
+fact that the β feedings to the two low-lying states are
+                                                                       the mass-excess value differs by −18(7) keV from AME20
+actually similar, as indicated by the recent total absorp-
+                                                                       but it perfectly agrees with the previous JYFLTRAP mea-
+tion spectroscopy study [43]. We note that the Qβ (91 Rb)
+                                                                       surement. Our study shows an importance of critical mass
+value from Ref. [38], 5760(40) keV, was not included in the
+                                                                       evaluation and cross checks of different experimental re-
+AME20 evaluation due to a large uncertainty.
+                                                                       sults.
+   The updated Qβ (91 Sr) value, 2705.8(22) keV, agrees
+very well with the results of two β-decay studies,
+2705(5) keV reported in Ref. [18] and 2709(15) keV from                Acknowledgments
+Ref. [19]. However, it disagrees with 2684(4) keV and
+2665(10) keV from Refs. [17, 39] by 4.8 and 4.0σ, re-                    This project has received funding from the Euro-
+spectively, see Fig. 2a. We note that the uncertainty                  pean Union’s Horizon 2020 research and innovation pro-
+of the value reported in Ref. [17] was increased by the                gramme under Grant Agreements No. 771036 (ERC
+                                                                   3
+            ME(91Sr)           a)
+ ME(91Sr) ISOLTRAP
+           Q n(92Rb)
+      Q (91Rb) [18]
+          91
+      Q (91Rb) [19]
+      Q (91Rb) [20]
+      Q ( 91Rb) [38]
+      Q (91Sr) [18]
+      Q (91Sr) [19]
+      Q (91Sr) [17]
+      Q ( Sr) [39]
+             ME(95Y)           b)
+  ME(95Y) 95
+           JYFLTRAP
+      Q (95Sr) [22]
+      Q ( Sr) [40]
+              Q (95Y)
+            96Zr(t, )
+                                         40               20               0             20                 40               60                80
+                                                                               Difference (keV)
+
+Figure 2: Differences of mass-related properties between this work (red) and the literature (black) for a) 91 Sr and b) 95 Y, defined as
+Difference = This work − Literature. Mass-excess values of 91 Sr and 95 Y from AME20 [6] [ME(91 Sr), ME(95 Y)] and from the previous
+Penning-trap measurements [ME(91 Sr) ISOLTRAP, ME(95 Y) JYFLTRAP] [15, 16] are presented. The β-delayed-neutron energy of 92 Rb
+[Qβn (92 Rb)] is from Ref. [21], the β-decay energies of 91 Rb [Qβ (91 Rb)], 91 Sr [Qβ (91 Sr)], 95 Sr [Qβ (95 Sr)] and 95 Y [Qβ (95 Y)] are from Refs.
+[17–20, 22, 38–40] and the Q value of the 96 Zr(t, α) reaction [96 Zr(t, α)] is from Ref. [23]. Blue bars for Qβ (91 Rb) indicate values adjusted
+by the AME20 evaluators. Only the adjusted Qβ (91 Rb) value from [38] is shown.
+
+
+
+CoG MAIDEN) and No. 861198–LISA–H2020-MSCA-                                         86–126. doi:10.1016/j.ppnp.2015.09.001.
+ITN-2019, from the European Union’s Horizon Europe Re-                              URL https://www.sciencedirect.com/science/article/pii/
+                                                                                    S0146641015000897
+search and Innovation Programme under Grant Agreement                           [6] M. Wang, W. Huang, F. Kondev, G. Audi, S. Naimi, The
+No. 101057511 (EURO-LABS) and from the Academy                                      AME 2020 atomic mass evaluation (II). Tables, graphs and
+of Finland projects No. 295207, 306980, 327629, 354589                              references, Chinese Physics C 45 (3) (2021) 030003. doi:
+and 354968. J.R. acknowledges financial support from the                            10.1088/1674-1137/abddaf.
+                                                                                    URL https://doi.org/10.1088/1674-1137/abddaf
+Vilho, Yrjö and Kalle Väisälä Foundation.                                   [7] W. Huang, M. Wang, F. Kondev, G. Audi, S. Naimi, The AME
+                                                                                    2020 atomic mass evaluation (I). Evaluation of input data, and
+                                                                                    adjustment procedures, Chinese Physics C 45 (3) (2021) 030002.
+References                                                                          doi:10.1088/1674-1137/abddb0.
+                                                                                    URL https://doi.org/10.1088/1674-1137/abddb0
+ [1] D. Lunney, J. M. Pearson, C. Thibault, Recent trends in the                [8] J. Dilling, K. Blaum, M. Brodeur, S. Eliseev, Penning-Trap
+     determination of nuclear masses, Rev. Mod. Phys. 75 (2003)                     Mass Measurements in Atomic and Nuclear Physics, Annual
+     1021–1082. doi:10.1103/RevModPhys.75.1021.                                     Review of Nuclear and Particle Science 68 (1) (2018) 45–74.
+     URL       https://link.aps.org/doi/10.1103/RevModPhys.75.                      doi:10.1146/annurev-nucl-102711-094939.
+     1021                                                                           URL                                 https://doi.org/10.1146/
+ [2] T. Eronen, A. Kankainen, J. Äystö, Ion traps in nuclear physics              annurev-nucl-102711-094939
+     - Recent results and achievements, Progress in Particle and Nu-            [9] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Goncharov,
+     clear Physics 91 (2016) 259–293. doi:10.1016/j.ppnp.2016.                      E. Minaya Ramirez, D. A. Nesterenko, Y. N. Novikov,
+     08.001.                                                                        L. Schweikhard, Phase-Imaging Ion-Cyclotron-Resonance Mea-
+     URL https://www.sciencedirect.com/science/article/pii/                         surements for Short-Lived Nuclides, Phys. Rev. Lett. 110 (2013)
+     S0146641016300436                                                              082501. doi:10.1103/PhysRevLett.110.082501.
+ [3] S. Turkat, X. Mougeot, B. Singh, K. Zuber, Systematics of logft                URL https://link.aps.org/doi/10.1103/PhysRevLett.110.
+     values for β − , and EC/β + transitions, Atomic Data and Nu-                   082501
+     clear Data Tables 152 (2023) 101584. doi:10.1016/j.adt.2023.              [10] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese, T. Ero-
+     101584.                                                                        nen, M. Goncharov, M. Höcker, J. Ketter, E. M. Ramirez,
+     URL https://www.sciencedirect.com/science/article/pii/                         D. A. Nesterenko, Y. N. Novikov, L. Schweikhard, A phase-
+     S0092640X23000128                                                              imaging technique for cyclotron-frequency measurements, Ap-
+ [4] X. Yang, S. Wang, S. Wilkins, R. G. Ruiz, Laser spectroscopy                   plied Physics B 114 (1) (2014) 107–128.          doi:10.1007/
+     for the study of exotic nuclei, Progress in Particle and Nuclear               s00340-013-5621-0.
+     Physics 129 (2023) 104005. doi:10.1016/j.ppnp.2022.104005.                     URL https://doi.org/10.1007/s00340-013-5621-0
+     URL https://www.sciencedirect.com/science/article/pii/                    [11] D. A. Nesterenko, T. Eronen, A. Kankainen, L. Canete, A. Joki-
+     S0146641022000631                                                              nen, I. D. Moore, H. Penttilä, S. Rinta-Antila, A. de Roubin,
+ [5] M. Mumpower, R. Surman, G. McLaughlin, A. Aprahamian,                          M. Vilen, Phase-Imaging Ion-Cyclotron-Resonance technique
+     The impact of individual nuclear properties on r-process nucle-                at the JYFLTRAP double Penning trap mass spectrometer,
+     osynthesis, Progress in Particle and Nuclear Physics 86 (2016)
+
+                                                                          4
+     The European Physical Journal A 54 (9) (2018) 154. doi:                      URL https://link.aps.org/doi/10.1103/PhysRevC.28.575
+     10.1140/epja/i2018-12589-y.                                             [24] G. Audi, M. Wang, A. Wapstra, F. Kondev, M. MacCormick,
+     URL https://doi.org/10.1140/epja/i2018-12589-y                               X. Xu, B. Pfeiffer, The Ame2012 atomic mass evaluation, Chi-
+[12] R. Orford, A phase-imaging technique for precision mass mea-                 nese Physics C 36 (12) (2012) 1287. doi:10.1088/1674-1137/
+     surements of neutron-rich nuclei with the Canadian Penning                   36/12/002.
+     Trap mass spectrometer, Ph.D. thesis, McGill University                      URL https://doi.org/10.1088/1674-1137/36/12/002
+     (2018).                                                                 [25] J. Hardy, L. Carraz, B. Jonson, P. Hansen, The essential decay
+     URL         https://escholarship.mcgill.ca/concern/theses/                   of pandemonium: A demonstration of errors in complex beta-
+     6h440v95x                                                                    decay schemes, Physics Letters B 71 (2) (1977) 307–310. doi:
+[13] M. König, G. Bollen, H.-J. Kluge, T. Otto, J. Szerypo,                      10.1016/0370-2693(77)90223-4.
+     Quadrupole excitation of stored ion motion at the true cyclotron             URL https://www.sciencedirect.com/science/article/pii/
+     frequency, International Journal of Mass Spectrometry and Ion                0370269377902234
+     Processes 142 (1) (1995) 95–116. doi:10.1016/0168-1176(95)              [26] A. L. Nichols, P. Dimitriou, A. Algora, M. Fallot, L. Giot,
+     04146-C.                                                                     F. G. Kondev, T. Yoshida, M. Karny, G. Mukherjee, B. C.
+     URL https://www.sciencedirect.com/science/article/pii/                       Rasco, K. P. Rykaczewski, A. A. Sonzogni, J. L. Tain, Improv-
+     016811769504146C                                                             ing fission-product decay data for reactor applications: part
+[14] G. Gräff, H. Kalinowsky, J. Traut, A direct determination of                I—decay heat, The European Physical Journal A 59 (4) (2023)
+     the proton electron mass ratio, Zeitschrift für Physik A Atoms              78. doi:10.1140/epja/s10050-023-00969-x.
+     and Nuclei 297 (1) (1980) 35–39. doi:10.1007/BF01414243.                     URL https://doi.org/10.1140/epja/s10050-023-00969-x
+     URL https://doi.org/10.1007/BF01414243                                  [27] J. Bliss, A. Arcones, F. Montes, J. Pereira, Nuclear
+[15] H. Raimbault-Hartmann, G. Audi, D. Beck, G. Bollen, M. de                    physics uncertainties in neutrino-driven,           neutron-rich
+     Saint Simon, H.-J. Kluge, M. König, R. Moore, S. Schwarz,                   supernova ejecta, Phys. Rev. C 101 (2020) 055807.
+     G. Savard, J. Szerypo, High-accuracy mass determination of                   doi:10.1103/PhysRevC.101.055807.
+     neutron-rich rubidium and strontium isotopes, Nuclear Physics                URL        https://link.aps.org/doi/10.1103/PhysRevC.101.
+     A 706 (1) (2002) 3–14. doi:10.1016/S0375-9474(02)00863-1.                    055807
+     URL https://www.sciencedirect.com/science/article/pii/                  [28] T. Eronen, V. S. Kolhinen, V. V. Elomaa, D. Gorelov, U. Hager,
+     S0375947402008631                                                            J. Hakala, A. Jokinen, A. Kankainen, P. Karvonen, S. Kopecky,
+[16] U. Hager, A. Jokinen, V.-V. Elomaa, T. Eronen, J. Hakala,                    I. D. Moore, H. Penttilä, S. Rahaman, S. Rinta-Antila, J. Ris-
+     A. Kankainen, S. Rahaman, J. Rissanen, I. Moore, S. Rinta-                   sanen, A. Saastamoinen, J. Szerypo, C. Weber, J. Äystö,
+     Antila, A. Saastamoinen, T. Sonoda, J. Äystö, Precision mass               JYFLTRAP: a Penning trap for precision mass spectroscopy
+     measurements of neutron-rich yttrium and niobium isotopes,                   and isobaric purification, The European Physical Journal A
+     Nuclear Physics A 793 (1) (2007) 20–39. doi:10.1016/j.                       48 (4) (2012) 46. doi:10.1140/epja/i2012-12046-1.
+     nuclphysa.2007.06.011.                                                       URL https://doi.org/10.1140/epja/i2012-12046-1
+     URL https://www.sciencedirect.com/science/article/pii/                  [29] I. Moore, T. Eronen, D. Gorelov, J. Hakala, A. Jokinen,
+     S0375947407006070                                                            A. Kankainen, V. Kolhinen, J. Koponen, H. Penttilä, I. Poh-
+[17] J. Halbig, F. Wohn, W. Talbert, J. Eitter, J. McConnell, The                 jalainen, M. Reponen, J. Rissanen, A. Saastamoinen, S. Rinta-
+     β-decay of 91Sr, Nuclear Physics A 203 (3) (1973) 532–538.                   Antila, V. Sonnenschein, J. Äystö, Towards commissioning the
+     doi:10.1016/0375-9474(73)90362-X.                                            new IGISOL-4 facility, Nuclear Instruments and Methods in
+     URL https://www.sciencedirect.com/science/article/pii/                       Physics Research Section B: Beam Interactions with Materials
+     037594747390362X                                                             and Atoms 317 (2013) 208–213, XVIth International Conference
+[18] R. Decker, K. D. Wünsch, H. Wollnik, E. Koglin, G. Siegert,                 on ElectroMagnetic Isotope Separators and Techniques Related
+     G. Jung, Präzise Qβ -Wert-Messungen mit einem Intrinsic-                    to their Applications, December 2–7, 2012 at Matsue, Japan.
+     Germanium Detektor an leichten, neutronenreichen Spaltpro-                   doi:10.1016/j.nimb.2013.06.036.
+     dukten, Zeitschrift für Physik A Atoms and Nuclei 294 (1)                   URL https://www.sciencedirect.com/science/article/pii/
+     (1980) 35–49. doi:10.1007/BF01473120.                                        S0168583X13007143
+     URL https://doi.org/10.1007/BF01473120                                  [30] H. Penttilä, O. Beliuskina, L. Canete, A. de Roubin, T. Eronen,
+[19] R. Iafigliola, M. Chatterjee, H. Dautet, J. K. P. Lee, Precise Qβ            M. Hukkanen, A. Kankainen, I. Moore, D. Nesterenko, P. Pa-
+     measurements for A=91 to 93 mass chains, Canadian Journal                    padakis, I. Pohjalainen, M. Reponen, S. Rinta-Antila, J. Sarén,
+     of Chemistry 61 (4) (1983) 694–696. doi:10.1139/v83-128.                     J. Uusitalo, M. Vilén, V. Virtanen, Radioactive ion beam ma-
+     URL https://doi.org/10.1139/v83-128                                          nipulation at the IGISOL-4 facility, EPJ Web Conf. 239 (2020)
+[20] M. Przewloka, A. Przewloka, P. Wächter, H. Wollnik, Measure-                17002. doi:10.1051/epjconf/202023917002.
+     ments of β-endpoint-energies using a magnetic electron separa-               URL https://doi.org/10.1051/epjconf/202023917002
+     tor, Zeitschrift für Physik A Hadrons and Nuclei 342 (1) (1992)        [31] P. Karvonen, I. Moore, T. Sonoda, T. Kessler, H. Penttilä,
+     23–26. doi:10.1007/BF01294483.                                               K. Peräjärvi, P. Ronkanen, J. Äystö, A sextupole ion beam
+     URL https://doi.org/10.1007/BF01294483                                       guide to improve the efficiency and beam quality at IGISOL,
+[21] K. Kratz, A. Schroeder, H. Ohm, H. Gabelmann, W. Ziegert,                    Nuclear Instruments and Methods in Physics Research Section
+     B. Steinmueller, B. Pfeiffer, Determination of Qβ -Bn values of              B: Beam Interactions with Materials and Atoms 266 (21) (2008)
+     neutron-rich A=90 and 140 nuclei, in: Atomic masses and fun-                 4794–4807. doi:10.1016/j.nimb.2008.07.022.
+     damental constants, 1984, pp. 127–133.                                       URL https://www.sciencedirect.com/science/article/pii/
+     URL http://inis.iaea.org/search/search.aspx?orig_q=RN:                       S0168583X08009191
+     16044406                                                                [32] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Campbell,
+[22] F. Bloennigen, B. Pfeiffer, G. Bewersdorf, C. Geisse, W. Lip-                E. Cochrane, Beam cooler for low-energy radioactive ions, Nu-
+     pert, U. Stoehlker, H. Wollnik, Precise Qβ -measurements                     clear Instruments and Methods in Physics Research Section A:
+     for A=95, 96, 97, 98 mass chains with a GE(HP)-detector-                     Accelerators, Spectrometers, Detectors and Associated Equip-
+     telescope, in: Atomic masses and fundamental constants, 1984,                ment 469 (2) (2001) 244–253. doi:10.1016/S0168-9002(00)
+     pp. 134–140.                                                                 00750-6.
+     URL http://inis.iaea.org/search/search.aspx?orig_q=RN:                       URL https://www.sciencedirect.com/science/article/pii/
+     16044423                                                                     S0168900200007506
+[23] E. R. Flynn, R. E. Brown, F. Ajzenberg-Selove, J. A. Cizewski,          [33] G. Savard, S. Becker, G. Bollen, H.-J. Kluge, R. Moore, T. Otto,
+     Proton hole states in 95 Y and 95,97,99 Nb, Phys. Rev. C 28                  L. Schweikhard, H. Stolzenberg, U. Wiess, A new cooling tech-
+     (1983) 575–586. doi:10.1103/PhysRevC.28.575.                                 nique for heavy ions in a Penning trap, Physics Letters A 158 (5)
+
+
+                                                                         5
+     (1991) 247–252. doi:10.1016/0375-9601(91)91008-2.
+     URL https://www.sciencedirect.com/science/article/pii/
+     0375960191910082
+[34] M. Vilén, L. Canete, B. Cheal, A. Giatzoglou, R. de Groote,
+     A. de Roubin, T. Eronen, S. Geldhof, A. Jokinen, A. Kankainen,
+     I. Moore, D. Nesterenko, H. Penttilä, I. Pohjalainen, M. Re-
+     ponen, S. Rinta-Antila, A new off-line ion source facility at
+     IGISOL, Nuclear Instruments and Methods in Physics Research
+     Section B: Beam Interactions with Materials and Atoms 463
+     (2020) 382–383. doi:10.1016/j.nimb.2019.04.051.
+     URL https://www.sciencedirect.com/science/article/pii/
+     S0168583X19302344
+[35] C. Roux, K. Blaum, M. Block, C. Droese, S. Eliseev, M. Gon-
+     charov, F. Herfurth, E. M. Ramirez, D. A. Nesterenko, Y. N.
+     Novikov, L. Schweikhard, Data analysis of Q-value measure-
+     ments for double-electron capture with SHIPTRAP, The Euro-
+     pean Physical Journal D 67 (7) (2013) 146. doi:10.1140/epjd/
+     e2013-40110-x.
+     URL https://doi.org/10.1140/epjd/e2013-40110-x
+[36] D. A. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, M. Vilen,
+     Study of radial motion phase advance during motion excita-
+     tions in a Penning trap and accuracy of JYFLTRAP mass spec-
+     trometer, The European Physical Journal A 57 (11) (2021) 302.
+     doi:10.1140/epja/s10050-021-00608-3.
+     URL https://doi.org/10.1140/epja/s10050-021-00608-3
+[37] F. Kondev, M. Wang, W. Huang, S. Naimi, G. Audi, The
+     NUBASE2020 evaluation of nuclear physics properties, Chi-
+     nese Physics C 45 (3) (2021) 030001. doi:10.1088/1674-1137/
+     abddae.
+     URL https://doi.org/10.1088/1674-1137/abddae
+[38] F. K. Wohn, W. L. Talbert, Decay energies of gaseous fis-
+     sion products and their daughters for A = 88 to 93 and
+     A = 138 to 142, Phys. Rev. C 18 (1978) 2328–2332. doi:
+     10.1103/PhysRevC.18.2328.
+     URL https://link.aps.org/doi/10.1103/PhysRevC.18.2328
+[39] D. P. Ames, M. E. Bunker, L. M. Langer, B. M. Sorenson, The
+     Disintegration of Sr91 and Y91m , Phys. Rev. 91 (1953) 68–74.
+     doi:10.1103/PhysRev.91.68.
+     URL https://link.aps.org/doi/10.1103/PhysRev.91.68
+[40] H. Mach, E. K. Warburton, R. L. Gill, R. F. Casten, J. A.
+     Becker, B. A. Brown, J. A. Winger, Meson-exchange enhance-
+     ment of the first-forbidden 96 Yg (0− )→96 Zrg (0+ ) β transition:
+     β decay of the low-spin isomer of 96 Y, Phys. Rev. C 41 (1990)
+     226–242. doi:10.1103/PhysRevC.41.226.
+     URL https://link.aps.org/doi/10.1103/PhysRevC.41.226
+[41] A. Kellerbauer, K. Blaum, G. Bollen, F. Herfurth, H.-J. Kluge,
+     M. Kuckein, E. Sauvan, C. Scheidenberger, L. Schweikhard,
+     From direct to absolute mass measurements: A study of the ac-
+     curacy of ISOLTRAP, The European Physical Journal D 22 (1)
+     (2003) 53–64. doi:10.1140/epjd/e2002-00222-0.
+     URL https://doi.org/10.1140/epjd/e2002-00222-0
+[42] C. M. Baglin, Nuclear Data Sheets for A = 91, Nuclear Data
+     Sheets 114 (10) (2013) 1293–1495. doi:10.1016/j.nds.2013.
+     10.002.
+     URL https://www.sciencedirect.com/science/article/pii/
+     S0090375213000665
+[43] S. Rice, A. Algora, J. L. Tain, E. Valencia, J. Agramunt,
+     B. Rubio, W. Gelletly, P. H. Regan, A.-A. Zakari-Issoufou,
+     M. Fallot, A. Porta, J. Rissanen, T. Eronen, J. Äystö, L. Batist,
+     M. Bowry, V. M. Bui, R. Caballero-Folch, D. Cano-Ott, V.-V.
+     Elomaa, E. Estevez, G. F. Farrelly, A. R. Garcia, B. Gomez-
+     Hornillos, V. Gorlychev, J. Hakala, M. D. Jordan, A. Jokinen,
+     V. S. Kolhinen, F. G. Kondev, T. Martı́nez, P. Mason,
+     E. Mendoza, I. Moore, H. Penttilä, Z. Podolyák, M. Reponen,
+     V. Sonnenschein, A. A. Sonzogni, P. Sarriguren, Total absorp-
+     tion spectroscopy study of the β decay of 86 Br and 91 Rb, Phys.
+     Rev. C 96 (2017) 014320. doi:10.1103/PhysRevC.96.014320.
+     URL         https://link.aps.org/doi/10.1103/PhysRevC.96.
+     014320
+
+
+
+
+                                                                           6
+

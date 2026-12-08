@@ -1,0 +1,162 @@
+{
+ "tool": "nuclear/theory/machines/mirror_timing.py",
+ "tag": "tosh-p4-t1-w0",
+ "argv": [
+  "--out",
+  "nuclear/theory/results/mirror-timing-tosh-pool-p4-t1/w0.json",
+  "--pairs",
+  "6",
+  "--tiles-per-pair",
+  "1",
+  "--nuclei",
+  "13C",
+  "13N",
+  "--tag",
+  "tosh-p4-t1-w0"
+ ],
+ "host": {
+  "hostname": "tosh",
+  "system": "Linux",
+  "machine": "x86_64",
+  "python": "3.12.16",
+  "cpu_count": 8,
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "cpu": "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz",
+  "mem_gib": 31.283599853515625,
+  "loadavg_start": [
+   9.19287109375,
+   6.65380859375,
+   6.2353515625
+  ],
+  "threads_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ },
+ "source": {
+  "path": "repos/asymmetric-tensor/Nuclear Geometry/temp.py",
+  "sha256_full": "8fdf34e971ee3151139426e2ce968d6afd85c7cf516a72f19fda614f8936fa29",
+  "lines_full": 2493,
+  "cut_line": 2476,
+  "sha256_cut": "d188b7802d49ffe7dfcb86e4117bad042cf7500b187ccc6b53aef837e7d88964"
+ },
+ "grid": {
+  "n_az": 12,
+  "n_b_half": 8
+ },
+ "flags": {
+  "use_ie4": true,
+  "need_c3": true,
+  "nc_box": 6,
+  "include_tan": true
+ },
+ "wall_s": 408.4472510814667,
+ "nuclei": {
+  "13C": {
+   "n_packets": 5,
+   "n_p": 6,
+   "n_n": 7,
+   "prep_s": 0.05407426400051918,
+   "warmup_tile_s": 26.99517005898815,
+   "diag": [
+    {
+     "u": 0,
+     "v": 0,
+     "s0": 0,
+     "s": 23.994423337004264
+    },
+    {
+     "u": 4,
+     "v": 4,
+     "s0": 0,
+     "s": 23.903158497007098
+    },
+    {
+     "u": 2,
+     "v": 2,
+     "s0": 0,
+     "s": 29.96732715399412
+    }
+   ],
+   "off": [
+    {
+     "u": 0,
+     "v": 1,
+     "s0": 0,
+     "s": 33.6712672040012
+    },
+    {
+     "u": 2,
+     "v": 4,
+     "s0": 0,
+     "s": 33.22187912899244
+    },
+    {
+     "u": 1,
+     "v": 3,
+     "s0": 0,
+     "s": 28.43687679800496
+    }
+   ],
+   "diag_mean_s": 25.954969662668493,
+   "off_mean_s": 31.776674376999534
+  },
+  "13N": {
+   "n_packets": 5,
+   "n_p": 7,
+   "n_n": 6,
+   "prep_s": 0.11255039600655437,
+   "warmup_tile_s": 30.331358768991777,
+   "diag": [
+    {
+     "u": 0,
+     "v": 0,
+     "s0": 0,
+     "s": 27.28011810699536
+    },
+    {
+     "u": 4,
+     "v": 4,
+     "s0": 0,
+     "s": 31.379771316991537
+    },
+    {
+     "u": 2,
+     "v": 2,
+     "s0": 0,
+     "s": 28.30129229000886
+    }
+   ],
+   "off": [
+    {
+     "u": 0,
+     "v": 1,
+     "s0": 0,
+     "s": 31.901409544996568
+    },
+    {
+     "u": 2,
+     "v": 4,
+     "s0": 0,
+     "s": 29.560974142994382
+    },
+    {
+     "u": 1,
+     "v": 3,
+     "s0": 0,
+     "s": 28.49079543899279
+    }
+   ],
+   "diag_mean_s": 28.98706057133192,
+   "off_mean_s": 29.984393042327913
+  }
+ },
+ "n_orientations": 4608,
+ "tiles_per_packet_pair": 64,
+ "engine_init_s": 0.21387110899377149,
+ "setup_total_s": 407.829693674008,
+ "peak_rss_mib": 1639.8203125
+}

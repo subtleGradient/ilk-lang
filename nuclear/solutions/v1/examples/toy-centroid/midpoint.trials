@@ -1,0 +1,9 @@
+# authored fixture — not a host run
+# midpoint-01 | midpoint recipe | in.txt | one ab | protocol in contract.md
+slot status elapsed_ms stdout
+cold ok 1100 midpoint.stdout
+warm1 ok 700 midpoint.stdout
+warm2 ok 800 midpoint.stdout
+warm3 ok 900 midpoint.stdout
+warm4 ok 1000 midpoint.stdout
+warm5 missing - -

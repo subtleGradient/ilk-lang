@@ -1,0 +1,959 @@
+                                          Mass measurements of 179–184Yb identify an anomalous proton-neutron
+                                                                      interaction
+
+                                           C. L. Brown1 , J. Ash2 , B. Ashrafkhani3 , J. Bergmann4 , T. Brunner5 , J. D. Cardona2,6 ,
+                                          R. B. Cakirli7,8 , R. F. Casten9 , C. Chambers2 , T. Dickel4,10 , G. Gwinner6 , Z. Hockenbery2,5 ,
+                                           A. Jacobs2,13 , J. Lassen2,6 , R. Li2,14 , D. Lunney11 , S. Kakkar2,6 , F. Maldonado Millán2 ,
+                                           N. Minkov12,7 , A. Mollaebrahimi2,4 , E. M. Lykiardopoulou2,13 , S. Paul2 , W. R. Plaß4,10 ,
+                                           W. S. Porter2 , D. Ray2 , M. P. Reiter1 , A. Ridley2 , C. Scheidenberger4,10,16 , R. Simpson2 ,
+                                                         C. Walls2,6 , Y. Wang2,13 , A. P. Weaver2 , A. A. Kwiatkowski2,15
+                                          1
+                                           School of Physics and Astronomy, University of Edinburgh, Edinburgh, Scotland, EH9 3FD, United
+
+
+
+
+arXiv:2603.08908v1 [nucl-ex] 9 Mar 2026
+                                                                                                Kingdom.
+                                                       2
+                                                         TRIUMF, 4004 Wesbrook Mall, Vancouver, British Columbia, V6T 2A3, Canada.
+                                          3
+                                            Department of Physics and Astronomy, University of Calgary, 2500 University Drive NW, Calgary,
+                                                                                       Alberta, T2N 1N4, Canada.
+                                                         4
+                                                           II. Physikalisches Institut, Justus-Liebig-Universität, 35392, Gießen, Germany.
+                                          5
+                                            Department of Physics and Astronomy, McGill University, 3600 Rue University, Montréal, Quebec,
+                                                                                            H3A 2T8, Canada.
+                                            6
+                                              Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba, R3T 2N2,
+                                                                                                 Canada.
+                                                    7
+                                                      Max-Planck-Institut für Kernphysik, Saupfercheckweg 1, Heidelberg, 69117, Germany.
+                                                8
+                                                  ExtreMe Matter Institute EMMI, GSI Helmholtzzentrum für Schwerionenforschung GmbH,
+                                                                              Planckstraße 1, Darmstadt, 64291, Germany.
+                                                                9
+                                                                  Wright Lab, Yale University, New Haven, Connecticut, 06520, USA.
+                                              10
+                                                  GSI Helmholtzzentrum für Schwerionenforschung GmbH, Planckstraße 1, Darmstadt, 64291,
+                                                                                                Germany.
+                                                               11
+                                                                  Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405, Orsay, France.
+                                             12
+                                                Institute for Nuclear Research and Nuclear Energy, Bulgarian Academy of Sciences, Tzarigrad
+                                                                                    Road 72, BG-1784, Sofia, Bulgaria.
+                                                 13
+                                                    Department of Physics & Astronomy, University of British Columbia, Vancouver, British
+                                                                                      Columbia, V6T 1Z1, Canada.
+                                                    14
+                                                       Department of Physics, University of Windsor, Windsor, Ontario, N9B 3P4, Canada.
+                                          15
+                                             Department of Physics & Astronomy, University of Victoria, 3800 Finnerty Road, Victoria, British
+                                                                                      Columbia, V8P 5C2, Canada.
+                                              16
+                                                 Helmholtz Research Academy Hesse for FAIR (HFHF), GSI Helmholtz Center for Heavy Ion
+                                                                                    Research, Gießen, 35392, Germany.
+
+
+
+                                                                                                  Abstract
+                                              Mass measurements of nuclei can identify structurally-driven trends in binding energy across isotopic chains, and
+                                              can also isolate specific nucleon-nucleon interactions, such as the δVpn interaction of the last two valence protons
+                                              with the last two valence neutrons. Below 208 Pb, investigation of the local binding energy and δVpn systematics
+                                              can facilitate a better understanding of the behaviour of the proton-neutron interaction in the ‘hole-hole’ regime
+                                              (where valence interactions can be modelled in hole-space rather than particle-space) and provide insight on the
+                                              potential onset of a prolate-to-oblate shape transition. However, measurement of the necessary nuclei has been
+                                              exceptionally challenging. Here we present six first-time measurements of neutron-rich ytterbium, using advanced
+                                              rare isotope production and mass spectrometry techniques, leading to the identification of an anomalously strong
+                                              proton-neutron interaction in the ‘hole-hole’ quadrant below 208 Pb. The scale of this interaction, at 186 Hf, is
+                                              comparable to that of similar signals at doubly-magic nuclei and shape transitions. The experimental results are
+                                              compared with contemporary mean-field model predictions, that do not accurately reproduce the anomaly. The
+                                              results are also used to benchmark predictions from several models, to facilitate more accurate descriptions towards
+                                              a key r -process waiting point at N = 126.
+
+
+                                                                                                       1
+1 Main                                                                                indications of a gradual prolate-to-oblate transition [11],
+                                                                                      but for lighter elements similar measurements have only
+The nuclear landscape features sudden structural                                      been obtained up to N = 108 [12]. Without spectroscopy,
+changes, where the addition of only one or two nucle-                                 mass measurements can offer insight, as trends in bind-
+ons results in a sudden macroscopic change in the                                     ing are key markers of underlying structural changes.
+ground-state shape of a nucleus [1, 2]. This occurs                                   Binding energy filters can isolate the strength of specific
+in the rare-earth nuclei above the 132 Sn closed-shell                                interactions, such as the δVpn interaction between the
+configuration, where the increasing number of valence                                 final two protons and final two neutrons [13]. Trends in
+protons and valence neutrons leads to a dominance                                     these observables correlate with shape deformation [14],
+of the deformation-favouring proton-neutron interaction                               and can inform the development of new theoretical
+over the sphericity-favouring pairing interaction [3, 4].                             approaches [15, 16]. However, mass measurements are
+Toward the ‘mid-shell’ region, this leads to the spon-                                difficult for similar reasons. Very few first-time mass mea-
+taneous breaking of spherical symmetry [5], resulting                                 surements have been secured in this region over the past
+in a critical spherical-to-prolate shape transition across                            three decades [17].
+N = 90. At N ∼ 116, a prolate-to-oblate shape transi-                                     Accordingly, this work was enabled by advances in
+tion is anticipated [6, 7]. Such a transition may have a                              the production and separation of neutron-rich rare-earth
+significant impact on the astrophysical r -process, which                             nuclei. Ytterbium isotopes were produced by TRIUMF’s
+produces the heaviest elements in nature [8, 9]. However,                             Isotope Separator and Accelerator (ISAC) [18], an iso-
+the matter has remained indeterminate due to difficul-                                tope separation on-line (ISOL) facility. Protons were
+ties in producing and measuring short-lived neutron-rich                              delivered to ISAC from the TRIUMF main cyclotron
+rare-earth isotopes. With contemporary nuclear models                                 at 480 MeV and 18 µA, as illustrated in Figure 1. Here
+providing different predictions regarding this potential                              protons were impinged on a contemporary uranium
+shape transition [10], this region has long represented                               carbide (UCX ) target structure [19], at a newly acces-
+an opportunity to improve our understanding of the                                    sible beam power of 8.64 kW, producing a variety of
+emergent dynamics of the nuclear force.                                               exotic radioactive species. Following diffusion from the
+    Nuclear spectroscopy has been used to probe the                                   1950 ◦ C target, ytterbium species were selectively ionised
+structure of tungsten isotopes up to N = 118, providing                               with TRIUMF’s Resonant Ionisation Laser Ion Source
+
+
+                  TITAN RFQ
+                                               TITAN Multiple-Reflection Time-of-Flight Mass Spectrometer
+                  Cooler Buncher    Bunched
+                                      RIB
+
+
+
+              Continuous
+                                              Calibrant ions
+                    RIB
+                                        ISAC Mass Separator, Rm ∼ 2500
+                                              TRILIS Lasers
+
+                                                                                104
+                         ISAC                                                             184
+                                                                                                W+                                      184
+                                                                                                                                              Tl+
+                        Target       ISAC
+                       Station       Pre-Separator,                                                                184
+                                                                                                                         Au+
+                                                                                103
+                                     Rm ∼ 600
+
+
+
+                                                               Counts per bin
+                                                                                                                           184
+                                                                                                            184                  Hg+
+                                                                                                                  Yb+
+                                                                                  2
+                                      H+                                        10
+                                                                                                     184
+                                                                                                           Pt+
+
+
+                                                                                101
+
+
+                                                                                100
+                TRIUMF Main Cyclotron                                                    183.95       183.96              183.97       183.98
+                480 MeV, 18 µA H+                                                                           m/q, u e−1
+
+
+Fig. 1: Schematic of TITAN and the upstream ISAC beamline at TRIUMF, not to scale. An intense 480 MeV,
+18 µA H+ beam was provided by the TRIUMF main cyclotron, and impinged onto a thick UCX target to produce an
+array of radioactive species. These species were extracted and ionised to form a cocktail radioactive ion beam (RIB),
+with selective ionisation of ytterbium species achieved through application of TRIUMF’s Resonant Ionisation Laser
+Ion Source (TRILIS). This cocktail RIB was twice mass separated and transported to TITAN’s RFQ Cooler and
+Buncher, which then delivered the beam as radioactive ion bunches to TITAN’s Multiple-Reflection Time-of-Flight
+Mass Spectrometer (MR-ToF-MS). Here narrow ion bunches, with calibrant ions injected from an internal source,
+were reflected for multiple turns between a set of two isochronous ion mirrors, facilitating precise mass measurement
+with a high mass resolving power. A mass spectrum for the reported results at A = 184 is shown. The identified species
+are labelled, including 184 Yb, the most exotic species measured. ‘Mass-selective re-trapping’ centred on 184 Yb was used
+to cut the rates of the major contaminant peaks by four orders of magnitude. See the main text for further details0.
+
+
+                                                                                 2
+                                                                 178
+(TRILIS) [20]. A newly developed two-step resonant                   Yb. For neutron-rich nuclei, mass data for ytterbium
+laser excitation scheme was applied [20], to achieve a           is now available further from stability than for any other
+factor-of-forty increase in the ionisation rate for ytter-       element between Z = 65 and Z = 75, representing a
+bium (compared to residual surface ionisation). This             significant step into the unknown and an unprecedented
+scheme, a variation of [21] that enables future appli-           accomplishment for an MR-ToF system at an ISOL
+cations in ion guide laser ion sources, drives an initial        facility.
+398.911 nm transition and then a 385.752 nm transition               We can investigate trends in binding through the two-
+to an auto-ionising state, with laser powers of 285 mW           neutron separation energies:
+and 330 mW respectively. This step is crucial for ytter-
+bium, as despite its low 1470 ◦ C boiling point (which
+allows for good diffusion and effusion from the target)                   S2n (N, Z ) = EB (N, Z ) − EB (N − 2, Z )
+it has a moderately high 6.3 eV first ionisation energy                                 
+                                                                                      = m(N − 2, Z ) + 2mn
+that lowers surface ionisation efficiency. Following ioni-
+sation, ISAC’s two-stage magnetic dipole mass separator                                − m(N, Z ) · c2 .                  (1)
+selected subsequent mass numbers from A = 178 to
+A = 184, for delivery at 20 keV to TRIUMF’s Ion Trap
+                                                                 Here mn is the neutron mass. The S2n typically trend
+for Atomic and Nuclear Science (TITAN) [22].
+                                                                 downwards as a function of N , as additional neutrons
+    At TITAN ions were accumulated into bunches in
+                                                                 become incrementally less bound, with sharp drops
+the radiofrequency quadrupole (RFQ) cooler buncher,
+                                                                 occurring at ‘shell gaps.’ Shape transitions are an excep-
+and then delivered to TITAN’s Multiple Reflection
+                                                                 tion, as the nuclei can become more bound due to a rapid
+Time-of-Flight Mass Spectrometer (MR-ToF-MS) [23].
+                                                                 increase in deformation energy, leading to a flat or posi-
+Within the MR-ToF-MS ions were re-cooled and trans-
+                                                                 tive S2n gradient. The new data, shown in Figure 2 (top),
+ported through a series of RFQs and finally injected
+                                                                 reveals that the flattening trend in ytterbium towards
+into the time-of-flight analyser. Here they completed a
+                                                                 N = 108 is followed by a drop from N = 108 to N = 110
+pre-determined number of turns between two electro-
+                                                                 that is similarly steep to the drop at the deformed
+static ion mirrors, with a total flight time of around
+                                                                 N = 104 sub-shell gap in ytterbium [27]. This may be
+20 ms, until the downstream mirror was switched open
+                                                                 related to the presence of a deformed N = 108 sub-shell
+to impinge ions onto a time-of-flight detector. This
+                                                                 gap, as in hafnium and tungsten [28, 29]. However, this
+enabled direct mass determination, through calibration
+                                                                 is not clear, as the steep gradient in ytterbium persists to
+with known contaminants in the beam. Contamination
+                                                                 N = 114. It is notable that towards N = 114 the trends
+was suppressed by a factor of 104 through ‘mass-selective
+                                                                 in the hafnium and ytterbium chains diverge. Whereas
+re-trapping’ [24].
+                                                                 S2n falls rapidly from N = 112 to N = 114 in ytterbium,
+    Precision measurements were performed for
+178-184                                                          in hafnium there is a flattening trend. This indicates that
+        Yb, with mass values extracted as described in the
+                                                                 the binding of the final neutrons is significantly higher
+Methods and [25]. Results are presented in Table 1. Rel-
+                                                                 in 186 Hf, in relative terms, than in 184 Yb. In hafnium,
+ative uncertainties of δm/m ≤ 2.2 · 10−7 were assigned
+                                                                 this flattening trend may indicate a change in struc-
+according to the same procedure, providing absolute
+                                                                 ture [30]. The same interpretation has been made of the
+uncertainties of δm ≤ 37 keV/c2 . The 178 Yb measure-
+                                                                 flattening in tungsten towards N = 116, an assessment
+ment is in agreement with the δm = 9.4 keV ISOLTRAP
+                                                                 corroborated by spectroscopic data [11, 31].
+result [26]. All other measurements are first-time. These
+                                                                     The interdependence of the binding energies of the
+measurements extend the available mass data six neu-
+                                                                 protons and neutrons can be investigated through the
+trons further from the nearest stable ytterbium isotope,
+176                                                              δVpn , a double-difference of four binding energies formu-
+    Yb, where previously data was only available up to
+                                                                 lated to isolate the interaction of the final two protons
+
+
+     Species     Calibrant         Mass Ratio        METITAN , keV/c2        MEAME20 , keV/c2        Difference, keV/c2
+      178        140
+          Yb         Ce19 F2    1.000 249 74 (19)       -49663 (31)            -49677.1 (6.6)              14 (32)
+      179        160
+          Yb         Dy19 F     1.000 146 22 (16)       -46791 (26)                 #                        #
+      180        156
+          Yb         Gd12 C2    1.000 165 42 (15)       -44811 (25)                 #                        #
+      181           181
+          Yb            Ta      1.000 041 17 (15)       -41499 (26)                 #                        #
+      182         163
+          Yb          Dy19 F    1.000 170 05 (20)       -39052 (34)                 #                        #
+      182           182
+          Yb            W       1.000 054 21 (25)       -39058 (42)                 #                        #
+      183           183
+          Yb            W       1.000 066 02 (15)       -35116 (26)                 #                        #
+      184           184
+          Yb            W       1.000 078 13 (22)       -32318 (37)                 #                        #
+Table 1: Table of measurements. Calibrants, atomic mass ratios, and atomic mass excess results are given for
+each species and compared to the AME2020 experimental data [17]. Atomic mass ratios and atomic mass excesses
+(METITAN , MEAME20 ) are determined from the ionic values through inclusion of the electron mass, with all species
+measured as singly-charged ions. The atomic mass ratios are taken as the mass ratio of the ion-of-interest to the cal-
+ibrant ion, mIoI /mcal . Previously unmeasured species are denoted with a # symbol.
+
+
+                                                             3
+with the final two neutrons [13]. For even-even nuclei,                    ytterbium measurements unlock three new even-even
+the δVpn are calculable as either of:                                      δVpn values for hafnium, utilising the relevant ytterbium
+                                                                           S2n inputs. From Figure 3 (top) we can identify a max-
+                                                                           imum at N = 114, associated with the divergence of
+                             1n                              o
+                                                                           the ytterbium and hafnium S2n . This new maximum is
+   δVpn (N, Z ) =               S2p (N, Z ) − S2p (N − 2, Z )
+                             4                                             unexpected. Unlike prior elemental maxima above 132 Sn
+                             1n                              o
+                                                                           – including the N = 106 peak in hafnium, which was
+                           =    S2n (N, Z ) − S2n (N, Z − 2) .   (2)
+                             4                                             the highest value in that chain prior to this work – the
+                                                                           relevant nucleus does not have an approximately equal
+   where the S2p are analogous two-proton separation
+                                                                           number of valence protons and valence neutrons [34].
+energies. Higher δVpn values indicate stronger mutual
+                                                                           This previously identified trend, highlighted with a solid
+binding between the last two protons and last two neu-
+                                                                           line in Figure 3 (bottom), has been understood as the
+trons; the final neutron pair is more bound due to the
+                                                                           consequence of the strong alignment of similar, sequen-
+presence of the final proton pair, and vice-versa. Six new
+                                                                           tially populated proton and neutron particle orbits [35];
+                                                                           this mechanism does not explain what appears to be
+                                                                           a new effect at N = 114 in hafnium. Moreover, from
+                             Literature          This work
+                                                                           Figure 3 (top) it can be seen that the only peak of a
+                             HF-BCS-Sk-1         HF-BCS-Sk-2
+                             BSkG03                                        similar scale above 132 Sn is at 152 Nd; this is a known
+                                                                           anomaly, occurring at the N = 90 spherical-to-prolate
+                                                                           transition [36].
+                   16
+                                                                                In Figure 4 (top), δVpn values are shown from 74 Ni
+                                                                               212
+                                                                           to      Pb. In Figure 4 (bottom), R42 = E4+ /E2+ values
+                   14                                                      highlight trends in deformation. This ratio of the lowest
+                                                                           lying 4+ and 2+ excitation energies can provide an indi-
+       S2n , MeV
+                                                                           rect view of trends in deformation, as it tends towards
+                            68 Er
+                   12                                                      R42 = 3.33 for an ideal rigid rotor and R42 = 2.0 for
+                                                          74 W
+                                                  72 Hf                    near-spherical vibrational nuclei. This is due to the J (J +
+                              66 Dy
+
+                   10                                                      1) band structure of low-lying rotational excitations in
+                                                  70 Yb
+                                                                           non-spherical deformed nuclei, and the approximately
+                                                                           equal spacing of the lowest-lying one-phonon and two-
+                    8                                                      phonon excitation modes of near-spherical, vibrational
+                   0.3                                                     nuclei. Accounting for the decreasing macroscopic trend
+                                                                           of the δVpn , one can see from Figure 4 (top) that the
+                                                                           186
+              0.15
+                                                                               Hf maximum is similar in scale to peaks at 100 Sr,
+                                                                           132
+                                                                               Sn, 152 Nd, and 208 Pb. In each of these cases a qualita-
+                                                                           tive structural effect can be associated with the unusually
+  β2                0         Yb, HF-BCS-Sk-1                              strong dependence of the binding of the final two neu-
+                              Hf, HF-BCS-Sk-1                              trons on the presence of the final two protons – either
+                              Yb, BSkG03
+       −0.15                                                               double-magicity, as at 132 Sn and 208 Pb, or the sudden
+                              Hf, BSkG03
+                              Yb, Lit.
+                                                                           onset of deformation, as at 100 Sr and 152 Nd. The effect
+           −0.3               Hf, Lit.                                     at 186 Hf is comparable in magnitude to both exam-
+                                                                           ples, highlighting an urgent need for additional mass
+                     102      106     110       114       118    122       and spectroscopic data to to better understand this new
+                                            N                              effect.
+                                                                                Without spectroscopic data, we can leverage mean-
+Fig. 2: Top: Experimental two-neutron separation ener-                     field nuclear model descriptions to explore our current
+gies for the local even-Z species, with data from the                      understanding. In Figure 2 and Figure 3 respectively
+AME2020 [17], GSI [30], and this work. Theoretical pre-                    we compare the S2n and δVpn to blind predictions
+dictions are overlaid for the 70 Yb and 72 Hf chains, from                 from the Brussels-Skyrme BSkG03 dataset [32] and
+the BSkG03 model [32] and this work. Note that for                         a bespoke Hartree-Fock plus Bardeen-Cooper-Schrieffer
+the ytterbium S2n , after N = 115, the HF-BCS-Sk-1                         (BCS) approach with a Skyrme interaction [38]. The lat-
+and HF-BCS-Sk-2 values are shown only for the even-                        ter utilises the SIII parameterisation of the Skyrme inter-
+N ytterbium species. Red squares are the new ytterbium                     action with time-odd terms and self-consistent blocking
+data. Bottom: Experimental β2 deformations for 70 Yb                       applied to odd-mass nuclei, as detailed in [38–40]. These
+and 72 Hf, with data from the NNDC [33]. Theoretical                       HF-BCS-Sk predictions are ‘blind’ in that they were
+predictions are overlaid, from the BSkG03 [32] model                       tuned to the pre-existing data, incorporating no new
+and this work. Note that for the ytterbium β2 , only the                   information from this work. The BCS pairing constants
+HF-BCS-Sk-1 values are shown, as the two sets of β2                        were determined through smooth variation to approxi-
+predictions are not distinguishable; after N = 115 these                   mately reproduce the E2+ /6 moment of inertia factor
+values are shown for only the even-N ytterbium species.                    of the 2+ states in the ground bands of the even-even
+
+
+                                                                       4
+                                                                                             nuclei, as in [39]. Details on the determination of the
+                                                                                             pairing strengths with respect to the moment of inertia
+                                                                                             for a particular nucleus are given in [40]. An approxi-
+                    AME                     AME (Nd, Hf)               CPT                   mately parabolic trend with N was followed for the 2+
+                    This work               BSkG03                     HF-BCS-Sk-1           states, as in Figure 17 of [41]. This reflects in a cor-
+                                                                                             responding behaviour of the pairing constants with a
+                                 152
+               0.5                     Nd                                                    minimum in the best rotors region. In ytterbium, this
+                                                                   186
+                                                                                             approach is complicated by the distinct β2 maximum
+                                                                         Hf
+                                                                                             and E2+ minimum that exist at N = 102 and N = 104
+
+  δVpn , MeV
+               0.4
+                                                      178
+                                                                                             respectively, and so two corresponding sets of values were
+                                                            Hf
+                                                                                             obtained (‘HF-BCS-Sk-1’ and ‘HF-BCS-Sk-2’) to take
+               0.3
+                                                                                             the two minima into account separately via two sets of
+                                                                                             results. The degree of similarity indicates that the model
+                                                                                             is robust against this choice. For hafnium only one set of
+               0.2                                                                           values was obtained, ‘HF-BCS-Sk-1’.
+                    82          92                  106          114               126           For the S2n , shown in Figure 2, both the HF-BCS-Sk
+                                                N                                            and BSkG03 models perform well. HF-BCS-Sk accu-
+               82
+                                                                                             rately predicts the macroscopic trend from 178 Yb to
+                                                                                             184
+                                                                                                 Yb, to within 200 keV for the most exotic four iso-
+                                                                                             topes. The known flattening towards 178 Yb appears to be
+                                                                       This work             reproduced by HF-BCS-Sk one neutron early, but is not
+                                                                                             captured by BSkG03. The steep descent from 182 Yb to
+                                                                                             184
+  Z 66                                                                                           Yb is captured but underestimated by both models.
+                                                                  δVpn                       As the known flattening towards 186 Hf is well described
+                                                                  < 250 keV                  by HF-BCS-Sk, one can see from Figure 3 that this
+                                                                  250 − 300 keV              results in a high δVpn value at N = 114. However, rather
+                                                                  300 − 400 keV              than an exceptionally sudden increase from N = 112
+                                                                  > 400 keV                  to N = 114, HF-BCS-Sk appears to predict a relatively
+               50                                                                            sudden increase from N = 110 to N = 112, and there-
+                    82          92              104              114               126
+                                                                                             after a gradual increase to a maximum at N = 116. With
+Fig. 3: Experimental δVpn values for the even-even                                           BSkG03 no flattening of the S2n is apparent in hafnium
+species of the region between 132 Sn and 208 Pb, with data                                   until 187 Hf, prior to a dramatic increase in neutron bind-
+from the AME2020 [17], CPT [37], and this work. Top:                                         ing – from Figure 3 one can see that this results in a
+A 2-dimensional plot of δVpn against N for all iso-                                          sudden increase in the δVpn at N = 116, two neutrons
+topic chains in this region. The 60 Nd and 72 Hf chains                                      past N = 114. The previously identified δVpn peak at
+are drawn in black, or red where data are from this                                          N = 106 in 178 Hf is not evident with BSkG03, but is
+work, with species discussed in the text labelled. All other                                 captured by HF-BCS-Sk.
+chains are shown in light grey for reference. Theoret-                                           Within the BSkG03 model, the S2n flattening in
+ical predictions are overlaid for the 72 Hf chain, from                                      hafnium towards N = 115 (Figure 2), and subsequent
+the BSkG03 model [32] and this work. Bottom: A 3-                                            increase in binding for the final two neutrons at N = 116
+dimensional heat-map of δVpn against N and Z. New                                            (relative to N = 114), is associated with a sudden
+values from this work are indicated with a red box. The                                      transition from a prolate N = 114 ground state to an
+solid line corresponds to equal numbers of valence pro-                                      oblate N = 115 ground state. This is evident from the
+tons and valence neutrons; the dashed line corresponds                                       β2 deformation parameter, shown in Figure 2 (bottom).
+to equal numbers of proton holes and neutron holes.                                          This parameter is extracted from observables includ-
+Dotted mid-shell lines at N = 104 and Z = 66 demar-                                          ing the B (E 2) electric quadrupole transition probability
+cate the particle-particle, particle-hole, hole-hole, and                                    and the spectroscopic quadrupole moment. It quanti-
+hole-particle quadrants (from bottom-left clockwise). Ele-                                   fies the quadrupolar component of the nuclear shape
+mental maxima according to the existing literature are                                       deformation, taking a positive or negative sign for a
+marked with white circles from 52 Te to 74 W; this high-                                     prolate or oblate shape respectively. The BSkG03 predic-
+lights the known effect along the line of nuclei with                                        tions suggest that the δVpn peak predicted at N = 116
+approximately equal numbers of valence protons and                                           may be driven by an earlier and more rapid increase
+valence neutrons. The newly identified maximum in the                                        in oblate deformation energy in hafnium, compared to
+hafnium chain, from this work, is marked with a white                                        ytterbium. This highlights one potential explanation
+diamond; this highlights the new effect identified in this                                   for the very high δVpn value observed experimentally.
+work, in a nucleus with approximately equal numbers of                                       However, the HF-BCS-Sk model, which also predicts a
+proton holes and neutron holes.                                                              relatively sudden increase in δVpn in hafnium, predicts a
+                                                                                             much later transition at N = 118-120, with an approx-
+                                                                                             imately 200 keV deeper prolate minimum at N = 118
+                                                                                             and an approximately 700 keV deeper oblate minimum
+
+
+                                                                                         5
+                                                                                                         and Zval = 22) but does have approximately equal num-
+                                AME                             ISOLTRAP                  CPT            bers of proton holes and neutron holes (with Nval = 12
+                              This work
+                                                                                                         and Zval = 10). This is highlighted in Figure 3, where
+                  0.8                                132                                  208
+                                                                                                         the dashed line corresponds to equal numbers of proton
+                                                           Sn                                   Pb
+                               100
+                                     Sr                         152            186
+                                                                                                         holes and neutron holes. This is an unexpected result,
+                                                                      Nd             Hf                  arising from the first direct δVpn measurement within
+                  0.6
+
+
+     δVpn , MeV
+                                                                                                         two neutrons of this line, across the entire major shell.
+                  0.4
+                                                                                                             If this represents the emergence of a symmetric hole
+                                                                                                         valence effect, in a region where the application of
+                                                                                                         particle-hole symmetry is being explored, then further
+                  0.2
+                                                                                                         investigation will be of significant interest to theorists
+                                                                                                         (see the application of contemporary ab initio theory
+                        50      62                    82 N 92                   114         126          to particle valence spaces above closed shells [43], and
+                  82
+                                                                                                         now to very heavy nuclei [44]; this approach may soon
+                                                                                                         be replicated for hole valence spaces below 208 Pb). Con-
+                  72                                                                                     versely, this effect may be idiosyncratic in hafnium,
+                                                                                          208
+                                                                                                Pb       driven by the specific single particle structure. Fur-
+                  60                                                           186                       ther investigation would then present an opportunity to
+    Z                                                                                Hf
+                  50                                                                                     better understand the microscopic nature of the δVpn
+                                                                152                                      interaction, which may be critical to a description of the
+                                                                      Nd
+                  38                                 132
+                                                                                                         anticipated prolate-to-oblate transition. For this point,
+                                          100              Sn                                            see for example the favoured description of the spherical-
+                                                Sr
+                  28
+                                                                                                         to-prolate transition as a consequence of aligned and
+        R42 :                < 1.5              ≥ 1.5                  ≥ 2.5         ≥ 3.2               strongly interacting proton and neutron orbits [3]. Fur-
+                                                                                                         ther mass data can clarify the extent to which there is
+Fig. 4: Experimental δVpn (top) and R42 (bottom)                                                         a correlation of the strength of the δVpn with the line of
+between 76 Ni and 210 Pb. Notable species discussed in                                                   equal numbers of proton holes and neutron holes, along-
+the text are labelled, with the relevant sections of the                                                 side theoretical and spectroscopic studies to investigate
+δVpn chains drawn in black. Data from the AME [17],                                                      the underlying orbits.
+NNDC [33], CPT [37], ISOLTRAP [42], and this work.                                                           As a final aspect of this work, we plot the new exper-
+                                                                                                         imental ground-state mass excesses alongside various
+                                                                                                         predictions in Figure 5, to benchmark the performance
+                                                                                                         of these models towards N = 126, a waiting point for
+                                                                                                         the r -process [8, 9]. More accurate predictions for the
+at N = 120. The effect of this on S2n is apparent in
+                                                                                                         neutron-rich rare-earths towards N = 126 are essential
+Figure 2. This later transition aligns with predictions
+                                                                                                         to improve our understanding of the r -process, to iden-
+from the proxy-SU(3) algebraic model [7]. The discrep-
+                                                                                                         tify where the heaviest elements are created. Certain
+ancy between the HF-BCS-Sk and BSkG03 models, and
+                                                                                                         unexplained patterns in the relevant abundance curves
+their inability to accurately reproduce the experimen-
+                                                                                                         are expected to arise from unknown structural effects in
+tal signal, underscores the need for additional mass and
+                                                                                                         this region. In Figure 5, we include predictions from the
+spectroscopic data.
+                                                                                                         HFB-21, ETFSI-Q, Duflo-Zuker, FRDM, and BSkG03
+    As highlighted in Figure 3 (bottom), the nuclei above
+132                                                                                                      models [32, 45–48], and the new HF-BCS-Sk values. For
+    Sn exhibit a striking ‘mini-valence Wigner’ effect, with
+                                                                                                         HF-BCS-Sk the theoretical values plotted in Figure 5
+elemental δVpn maxima consistently aligned with the
+                                                                                                         are obtained through a systematic correction of −5 MeV
+nuclei with approximately equal numbers of valence pro-
+                                                                                                         to obtain overall agreement with the previously mea-
+tons and valence neutrons [34]. From particle-hole sym-
+                                                                                                         sured AME2020 values. This facilitates a more equivalent
+metry arguments, it seems plausible that a similar effect
+                                                                                                         comparison between the predictive performance of this
+may occur in nuclei with approximately equal numbers
+                                                                                                         model, which has been tuned to describe relative effects
+of proton holes and neutron holes. However, the domi-
+                                                                                                         within isotopic chains, with the other models shown,
+nant explanation for the particle valence effect points to
+                                                                                                         which have already been tuned to the absolute scale of
+the overall similarity of the lower orbit sequences for the
+                                                                                                         the mass surface. This correction does not affect the S2n
+protons and neutrons in the relevant major shells [35]. As
+                                                                                                         and δVpn predictions discussed above, as this offset can-
+the higher orbit sequences for the protons and neutrons
+                                                                                                         cels for these differences of binding energies. The seven
+are dissimilar, with very different quantum numbers,
+                                                                                                         models diverge by over 3 MeV, only five neutrons beyond
+this may preclude any expectation of a symmetric hole
+                                                                                                         the pre-existing data.
+valence effect. The most aligned orbits would be expected
+                                                                                                             Of the existing models, BSkG03 and HFB-21 appear
+to follow a less regular pattern, leading to a less regular
+                                                                                                         to perform best, respectively remaining within 0.62 MeV
+trend in the δVpn .
+                                                                                                         and 0.80 MeV of the experimental data, with respec-
+    This new maximum at N = 114 is at 186 Hf, a nucleus
+                                                                                                         tive standard errors of 0.20 MeV and 0.28 MeV for the
+which does not have approximately equal numbers of
+                                                                                                         new data. BSkG03 displays some underestimation of
+valence protons and valence neutrons (with Nval = 32
+
+
+                                                                                                     6
+                                                                  into interesting physical effects, and opens the door to
+                                AME            This work          investigating the effects of the strong force in a previously
+                                HFB-21         BSkG03             inaccessible region. It thus provides strong motivation
+                                ETFSI-Q        Duflo-Zuker
+                                                                  and underscores the urgent need for further investiga-
+                                FRDM           UNEDF1
+                                HF-BCS-Sk-1    HF-BCS-Sk-2
+                                                                  tions leveraging improved production at next-generation
+                                                                  radioactive ion beam facilities, that can now access this
+                                                                  region [50].
+
+                     1.5
+                                                                  2 Methods
+  ME − MEExp , MeV
+                     0.5                                          2.1 Multiple-Reflection Time-of-flight
+                                                                      Mass-Spectrometry
+                 −0.5
+                                                                  Time-of-flight mass spectrometry determines the mass-
+                                                                  to-charge ratio, m/q , from the time-of-flight ttof of ions
+                 −1.5                                             over a fixed path length l in an electrostatic field U (l):
+
+                 −2.5                                                                   m   2U (l) 2
+                           98   102      106   110     114                                =       t .                      (3)
+                                                                                        q    l2 tof
+                                          N
+                                                                  The parameters in the fraction are typically constant
+Fig. 5: Ytterbium mass excesses from various theoretical
+                                                                  and can thus be combined as a device-specific calibra-
+models [32, 45–48], including blind HF-BCS-Sk predic-
+                                                                  tion parameter a, which then depends on the ion kinetic
+tions from this work, presented as differences from the
+                                                                  energy and path length. However, due to signal propaga-
+experimental values. Experimental values are from the
+                                                                  tion and electronic delays, the measured time texp differs
+AME [17] and first time mass measurements from this
+                                                                  from the real time-of-flight ttof , leading to a calibration
+work. For the HF-BCS-Sk model the theoretical values
+                                                                  equation
+plotted are obtained through a systematic correction of                                m
+−5 MeV; see the text for details.                                                         = a(texp − t0 )2 ,               (4)
+                                                                                       q
+                                                                  where t0 is a setup-specific offset. In order to increase
+                                                                  the resolving power of such a time-of-flight mass spec-
+binding and a staggering effect, the latter character-
+                                                                  trometer, which refers to its ability to distinguish ions
+istic of an overestimated pairing strength. ETFSI-Q
+                                                                  with very similar mass-to-charge ratios, the flight path
+shows similar, accentuated behaviour. HFB-21, FRDM
+                                                                  can be extended by storing ions for multiple reflections
+and Duflo-Zuker progressively overestimate the binding.
+                                                                  between two electrostatic isochronous ion mirrors [51].
+The new HF-BCS-Sk values capture the overall trend
+                                                                  Here ‘isochronous’ means that ions of the same energy
+in binding well, while also showing staggering. This sys-
+                                                                  take equal time to travel, regardless of their path length.
+tematic overestimation of pairing is a recurring challenge
+                                                                  In the limit of a long flight path, as the number of turns
+for models in this region [49]. These results provide an
+                                                                  N goes to infinity, the achievable mass resolving power of
+anchor point for future models, facilitating more accu-
+                                                                  this multiple-reflection time-of-flight mass spectrometer
+rate predictions in a region where new data has been
+                                                                  can be taken as independent of the initial peak width
+scarce. This will facilitate more accurate simulation of
+the r -process, towards clarifying the origin of the heavy                                          tIT
+elements.                                                                              lim Rm =          ,                 (5)
+                                                                                      N →∞         2∆tIT
+    In summary, we have presented six first-time mass
+measurements of neutron-rich ytterbium, facilitated by            where ∆tIT is the peak broadening per turn due to
+advances in the production of exotic rare-earth beams.            ion-optical aberrations. Further details on the opera-
+These measurements identify an anomalously high δVpn              tion and performance of the TITAN MR-ToF-MS can
+proton-neutron interaction in 186 Hf, a nucleus with              be found in [23]. For this work, resolving powers of
+approximately equal numbers of proton holes and neu-              Rm = m/∆m ∼ 4 × 105 were achieved.
+tron holes. This effect, which is comparable in scale to
+similar signals at doubly-magic nuclei and shape transi-
+                                                                  2.2 Data analysis
+tions, is not accurately reproduced by the contemporary
+models applied in this work. This highlights a gap in our         Mass values were obtained from the time-of-flight spec-
+understanding of both the proton-neutron interaction              tra according to the data analysis procedure described
+and the local structural evolution, as we begin to access         in [25, 52]. The time offset t0 was determined from
+this collective hole-hole regime. By reaching much farther        offline measurements using 85,87 Rb+ and 133 Cs+ ions.
+from stability on the neutron-rich side, these measure-           The calibration parameter a was determined via the
+ments provide an important benchmarking exercise and              times-of-flight of known ions present in the cocktail
+key anchor point for contemporary models, towards an              RIB delivered to TITAN, as given in Table 1. A time-
+r -process waiting point. This work provides first insights       resolved calibration (TRC) was performed through the
+
+
+                                                              7
+TOFControl software [53]. Where a suitable TRC cal-              neighbouring isotopic mass values. Although the valence
+ibrant was not available in the cleaned isobaric beam,           proton–neutron interaction is attractive, implying δVpn
+133
+    Cs+ was injected with post re-trapping beam merging.         is physically negative (for most nuclei), we calculate δVpn
+Peak centroids were identified through fitting spectra           as typically positive – from (2) – and plot it accordingly,
+with hyper-exponentially modified exponential Gaussian           following the convention of virtually all previous studies.
+functions [54], using the open-source Python package
+emgfit [55]. Statistical and systematic uncertainties were
+assigned following [25, 52]. For this work, the largest
+
+
+
+
+                                                                   Counts per 20 keV
+contributions to the overall uncertainty arose from sys-                               10
+tematic effects due to the non-ideal mirror switching.
+     The 182 Yb—163 Dy19 F and 184 Yb measurements
+exhibit higher relative uncertainties of δm/m = 2 · 10−7                                5
+and δm/m = 2.2 · 10−7 , respectively, due to lower
+statistics. The repeat 182 Yb—182 W measurement was
+performed to secure additional statistics, with a distinct                              0
+                                                                                            −90     −60   −30   0       30   60   90
+beam composition favouring the differing calibrant. How-
+                                                                                                          ME – MELit , keV
+ever, due to space charge effects, a δm/m = 2 · 10−7 sys-
+tematic uncertainty was incurred for this measurement,
+resulting in a higher relative uncertainty of δm/m =             Fig. 6: Distribution of deviations of well known species
+2.5 · 10−7 . Combination of these two 182 Yb measurements        from literature [17], contemporaneously measured as con-
+according to the procedure described in [25] returns an          taminants in the cocktail RIB. Known masses are repro-
+adjusted value with a reduced relative uncertainty of            duced with a mean deviation of −1.2(13) keV, a spread
+δm/m = 1.8 · 10−7 . All other new Yb measurements were           of σ = 24 keV, and a Birge ratio of 0.98.
+obtained with less than δm/m < 1.7 · 10−7 uncertainty.
+     To further validate the mass accuracy and the anal-
+ysis procedure, the masses of contaminant species with
+                                                                 3 Acknowledgements
+well known literature masses were determined in paral-           We would like to thank the Targets and Ion Source group
+lel. In total the masses of 34 additional isotopes were          at TRIUMF for developing the neutron-rich ytterbium
+obtained. Figure 6 shows the deviation from literature of        secondary beam. This work was supported by the Natu-
+these determinations of those well known masses, com-            ral Sciences and Engineering Research Council (NSERC)
+paring to the Atomic Mass Evaluation [17]. A mean                of Canada under Grants No. SAPIN-2018-00027, No.
+deviation of approximately −1.2(13) keV with a spread            RGPAS-2018-522453, and No. SAPPJ-2018-00028; the
+of σ = 24 keV and a Birge ratio of 0.98 provided confi-          National Research Council (NRC) of Canada through
+dence in the accuracy and precision of the system and            TRIUMF; the Canada-UK Foundation; the UK Sci-
+analysis procedure.                                              ence and Technology Facilities Council (STFC) under
+     For the calculation of second-order observables, such       Grants No. ST/V001051/1 and No. ST/Y000293/1;
+as S2n and δVpn , additional isotopic mass values from           German institutions DFG (grants FR 601/3-1, con-
+the literature were used; uncertainties shown for these          tract no. 422761894 and SFB 1245, and through the
+second-order observables reflect the combined uncertain-         PRISMA Cluster of Excellence) and BMBF (grants
+ties from the underlying data. Literature values were            05P21RGFN1 and 05P24RG4), and by the JLU and
+taken from both the Atomic Mass Evaluation and addi-             GSI under the JLU-GSI strategic Helmholtz partnership
+tional peer-reviewed publications, as indicated by the           agreement. N.M. acknowledges the support by the Bul-
+relevant citations in the main text. Figure 7 illustrates        garian National Science Fund (BNSF) under Contract
+the dependency of both S2n and δVpn on additional,               No. KP-06-N98/2.
+
+
+                                                                                                                  
+                   δVpn 186 Hf             =         S2n 186 Hf                               −           S2n 184 Yb
+
+               184 Hf 185 Hf 186 Hf     96 Lu   184 Hf 185 Hf 186 Hf                        96 Lu   184 Hf 185 Hf 186 Hf
+
+
+
+               183 Lu 184 Lu 185 Lu 95 Yb 183 Lu 184 Lu 185 Lu 95 Yb 183 Lu 184 Lu 185 Lu
+
+
+
+               182 Yb 183 Yb 184 Yb      12 B   182 Yb 183 Yb 184 Yb                        12 B    182 Yb 183 Yb 184 Yb
+
+
+
+
+ Fig. 7: Graphical representation of the four isotopic mass inputs required for calculating the δVpn value for 186 Hf.
+
+
+                                                             8
+References                                                            A., Alhomaidhi, S., Appleton, C., Arıcı, T., Arm-
+                                                                      strong, M., Banerjee, A., Benito, J., Benzoni, G.,
+ [1] Heyde, K., Wood, J.L.: Shape coexistence in atomic               Blazhev, A., Boutachkov, P., Bruce, A.M., Ced-
+     nuclei. Rev. Mod. Phys. 83, 1467–1521 (2011) https:              erwall, B., Chishti, M.M.R., Cortés, M.L., Crespi,
+     //doi.org/10.1103/RevModPhys.83.1467                             F., Das, B., Davinson, T., Dickel, T., Doncel,
+                                                                      M., Ertoprak, A., Esmaylzadeh, A., Fraile, L.M.,
+ [2] Casten, R.F.: Shape phase transitions and critical-
+                                                                      Gamba, E.R., Gerl, J., Górska, M., Ha, J., Haettner,
+     point phenomena in atomic nuclei. Nature Physics
+                                                                      E., Hall, O., Heggen, H., Hornung, C., Hubbard,
+     2(12), 811–820 (2006) https://doi.org/10.1038/
+                                                                      N., Jazrawi, S., John, P.R., Jones, C.E., Karay-
+     nphys451
+                                                                      onchev, V., Kazantseva, E., Kern, R., Knafla, L.,
+ [3] Federman, P., Pittel, S.: Towards a unified micro-               Kojouharov, I., Koseoglou, P., Kosir, G., Kostyleva,
+     scopic description of nuclear deformation. Physics               D., Kurz, N., Kuzminchuk, N., Llanos-Expósito, M.,
+     Letters B 69(4), 385–388 (1977) https://doi.org/10.              Lozeva, R., Mengoni, D., Mertzimekis, T.J., Miko-
+     1016/0370-2693(77)90825-5                                        lajczuk, M., Morales, A.I., Mukha, I., Murias, J.R.,
+                                                                      Nara-Singh, B.S., Orrigo, S.E.A., Pellumaj, J., Pelo-
+ [4] Federman, P., Pittel, S.: Unified shell-model descrip-           nis, S., Pietri, S., Pigliapoco, S., Podolyák, Z., Polet-
+     tion of nuclear deformation. Phys. Rev. C 20,                    tini, M., Rezynkina, K., Rösch, H.A., Schaffner, H.,
+     820–829 (1979) https://doi.org/10.1103/PhysRevC.                 Scheidenberger, C., Sexton, L., Söderström, P.-A.,
+     20.820                                                           Tanaka, Y.K., Valiente-Dobón, J.J., Vasileiou, P.,
+                                                                      Vasiljević, J., Vesic, J., Weick, H., Wiederhold, J.,
+ [5] Iachello, F.: Dynamic symmetries at the critical                 Yaneva, A., Zhang, G., Zhao, J., Zyriliou, A.: Collec-
+     point. Phys. Rev. Lett. 85, 3580–3583 (2000) https:              tivity at the prolate-oblate transition: The 21+ life-
+     //doi.org/10.1103/PhysRevLett.85.3580                            time of 190 W. Physics Letters B 857, 138976 (2024)
+                                                                      https://doi.org/10.1016/j.physletb.2024.138976
+ [6] Sarriguren, P., Rodrı́guez-Guzmán, R., Robledo,
+     L.M.: Shape transitions in neutron-rich Yb, Hf, W,           [12] Pritychenko, B., Birch, M., Singh, B., Horoi, M.:
+     Os, and Pt isotopes within a Skyrme Hartree-Fock                  Tables of E2 transition probabilities from the first
+     + BCS approach. Phys. Rev. C 77, 064322 (2008)                    2+ states in even–even nuclei. Atomic Data and
+     https://doi.org/10.1103/PhysRevC.77.064322                        Nuclear Data Tables 107, 1–139 (2016) https://doi.
+                                                                       org/10.1016/j.adt.2015.10.001
+ [7] Bonatsos, D., Assimakis, I.E., Minkov, N., Marti-
+     nou, A., Sarantopoulou, S., Cakirli, R.B., Casten,           [13] Zhang, J.Y., Casten, R.F., Brenner, D.S.: Empirical
+     R.F., Blaum, K.: Analytic predictions for nuclear                 proton-neutron interaction energies. linearity and
+     shapes, prolate dominance, and the prolate-oblate                 saturation phenomena. Physics Letters B 227(1),
+     shape transition in the proxy-SU(3) model. Phys.                  1–5 (1989) https://doi.org/10.1016/0370-2693(89)
+     Rev. C 95, 064326 (2017) https://doi.org/10.1103/                 91273-2
+     PhysRevC.95.064326
+                                                                  [14] Cakirli, R.B., Casten, R.F.: Direct empirical corre-
+ [8] Mumpower, M.R., Surman, R., McLaughlin, G.C.,                     lation between proton-neutron interaction strengths
+     Aprahamian, A.: The impact of individual nuclear                  and the growth of collectivity in nuclei. Phys. Rev.
+     properties on r-process nucleosynthesis. Progress                 Lett. 96, 132501 (2006) https://doi.org/10.1103/
+     in Particle and Nuclear Physics 86, 86–126 (2016)                 PhysRevLett.96.132501
+     https://doi.org/10.1016/j.ppnp.2015.09.001
+                                                                  [15] Bonatsos, D., Karampagia, S., Cakirli, R.B., Casten,
+ [9] Sun, B., Montes, F., Geng, L.S., Geissel, H., Litvi-              R.F., Blaum, K., Susam, L.A.: Emergent collectivity
+     nov, Y.A., Meng, J.: Application of the relativistic              in nuclei and enhanced proton-neutron interactions.
+     mean-field mass model to the r-process and the                    Phys. Rev. C 88, 054309 (2013) https://doi.org/10.
+     influence of mass uncertainties. Phys. Rev. C 78,                 1103/PhysRevC.88.054309
+     025806 (2008) https://doi.org/10.1103/PhysRevC.
+     78.025806                                                    [16] Bonatsos, D., Assimakis, I.E., Minkov, N., Marti-
+                                                                       nou, A., Cakirli, R.B., Casten, R.F., Blaum, K.:
+[10] Bonatsos, D., Martinou, A., Peroulis, S.K., Mertz-                Proxy-SU(3) symmetry in heavy deformed nuclei.
+     imekis, T.J., Minkov, N.: Prolate-oblate shape tran-              Phys. Rev. C 95, 064325 (2017) https://doi.org/10.
+     sitions and O(6) symmetry in even–even nuclei: a                  1103/PhysRevC.95.064325
+     theoretical overview. Physica Scripta 99(6), 062003
+     (2024) https://doi.org/10.1088/1402-4896/ad4186              [17] Wang, M., Huang, W.J., Kondev, F.G., Audi, G.,
+                                                                       Naimi, S.: The AME 2020 atomic mass evalua-
+[11] Şahin, E., Werner, V., Mistry, A.K., Rudigier, M.,               tion (II). Tables, graphs and references. Chin. Phys.
+     Nomura, K., Jolie, J., Pietralla, N., Regan, P.H.,                C 45(3), 030003 (2021) https://doi.org/10.1088/
+     Ağgez, G., Albers, H.M., Ahmed, U., Aktaş, Algora,              1674-1137/abddaf
+
+
+
+                                                              9
+[18] Dilling, J., Krücken, R., Ball, G.: ISAC overview.              Pietri, S., Pihktelev, A., Purushothaman, S., Reiter,
+     Hyperfine Interactions 225(1), 1–8 (2014) https://               M.P., Rink, A.-K., Weick, H., Yavor, M.I., Bagchi,
+     doi.org/10.1007/s10751-013-0877-7                                S., Charviakova, V., Constantin, P., Diwisch, M.,
+                                                                      Finlay, A., Kaur, S., Knöbel, R., Lang, J., Mei,
+[19] Cervantes, M., Fouquet-Métivier, P., Kunz, P., Lam-             B., Moore, I.D., Otto, J.-H., Pohjalainen, I., Proc-
+     bert, L., Mjos, A., Day Goodacre, T., Wong, J.,                  hazka, A., Rappold, C., Takechi, M., Tanaka, Y.K.,
+     Gottberg, A.: UCX target production at TRIUMF                    Winfield, J.S., Xu, X.: High-resolution, accurate
+     in the ARIEL era. Nuclear Instruments and Meth-                  multiple-reflection time-of-flight mass spectrometry
+     ods in Physics Research Section B: Beam Inter-                   for short-lived, exotic nuclei of a few events in
+     actions with Materials and Atoms 463, 367–370                    their ground and low-lying isomeric states. Phys.
+     (2020) https://doi.org/10.1016/j.nimb.2019.04.058                Rev. C 99(6), 64313 (2019) https://doi.org/10.
+                                                                      1103/PhysRevC.99.064313
+[20] Lassen, J., Li, R., Raeder, S., Zhao, X., Dekker, T.,
+     Heggen, H., Kunz, P., P. Levy, C.D., Mostamand,              [26] Huang, W.J., Atanasov, D., Audi, G., Blaum, K.,
+     M., Teigelhöfer, A., Ames, F.: Current developments              Cakirli, R.B., Herlert, A., Kowalska, M., Kreim, S.,
+     with TRIUMF’s titanium-sapphire laser based res-                  Litvinov, Y.A., Lunney, D., Manea, V., Mougeot,
+     onance ionization laser ion source. Hyperfine Inter-              M., Rosenbusch, M., Schweikhard, L., Welker, A.,
+     actions 238(1), 33 (2017) https://doi.org/10.1007/                Wienholtz, F., Wolf, R.N., Zuber, K.: Evaluation
+     s10751-017-1407-9                                                 of high-precision atomic masses of A ∼ 50–80
+                                                                       and rare-earth nuclides measured with ISOLTRAP.
+[21] Backe, H., Kunz, P., Lauth, W., Dretzke, A., Horn,                The European Physical Journal A 55(6), 96 (2019)
+     R., Kolb, T., Laatiaoui, M., Sewtz, M., Acker-                    https://doi.org/10.1140/epja/i2019-12775-5
+     mann, D., Block, M., Herfurth, F., Heßberger, F.P.,
+     Hofmann, S., Mann, R.: Towards optical spec-                 [27] Bengtsson, R., Möller, P., Nix, J.R., Zhang, J.:
+     troscopy of the element nobelium Z = 102 in a                     Nuclear shapes and shape transitions. Physica
+     buffer gas cell. The European Physical Journal D                  Scripta 29(5), 402 (1984) https://doi.org/10.1088/
+     45(1), 99–106 (2007) https://doi.org/10.1140/epjd/                0031-8949/29/5/002
+     e2007-00198-1
+                                                                  [28] Barber, R.C., Meredith, J.O., Southon, F.C.G.,
+[22] Kwiatkowski, A.A., Dilling, J., Malbrunot-                        Williams, P., Barnard, J.W., Sharma, K., Duck-
+     Ettenauer, S., Reiter, M.P.: 15 years of precision                worth, H.E.: Spacing of nuclear ground-state lev-
+     mass measurements at TITAN. The Euro-                             els in the region 94 < N < 114. Phys. Rev.
+     pean Physical Journal A 60(4), 87 (2024)                          Lett. 31, 728–730 (1973) https://doi.org/10.1103/
+     https://doi.org/10.1140/epja/s10050-024-01241-6                   PhysRevLett.31.728
+[23] Reiter, M.P., Andrés, S.A.S., Bergmann, J., Dickel,         [29] Watanabe, H.: Nuclear decay studies of rare
+     T., Dilling, J., Jacobs, A., Kwiatkowski, A.A.,                   isotopes. The European Physical Journal A
+     Plaß, W.R., Scheidenberger, C., Short, D., Will,                  55(2), 19 (2019) https://doi.org/10.1140/epja/
+     C., Babcock, C., Dunling, E., Finlay, A., Hor-                    i2019-12677-6
+     nung, C., Jesch, C., Klawitter, R., Kootte, B.,
+     Lascar, D., Leistenschneider, E., Murböck, T., Paul,        [30] Shubina, D., Cakirli, R.B., Litvinov, Y.A., Blaum,
+     S.F., Yavor, M.: Commissioning and performance of                 K., Brandau, C., Bosch, F., Carroll, J.J., Cas-
+     TITAN’s Multiple-Reflection Time-of-Flight Mass-                  ten, R.F., Cullen, D.M., Cullen, I.J., Deo, A.Y.,
+     Spectrometer and isobar separator. Nuclear Instru-                Detwiler, B., Dimopoulou, C., Farinon, F., Geis-
+     ments and Methods in Physics Research Section A:                  sel, H., Haettner, E., Heil, M., Kempley, R.S.,
+     Accelerators, Spectrometers, Detectors and Associ-                Kozhuharov, C., Knöbel, R., Kurcewicz, J.,
+     ated Equipment 1018, 165823 (2021) https://doi.                   Kuzminchuk, N., Litvinov, S.A., Liu, Z., Mao, R.,
+     org/10.1016/j.nima.2021.165823                                    Nociforo, C., Nolden, F., Patyk, Z., Plass, W.R.,
+                                                                       Prochazka, A., Reed, M.W., Sanjari, M.S., Schei-
+[24] Dickel, T., Plaß, W.R., Lippert, W., Lang, J., Yavor,             denberger, C., Steck, M., Stöhlker, T., Sun, B.,
+     M.I., Geissel, H., Scheidenberger, C.: Isobar sep-                Swan, T.P.D., Trees, G., Walker, P.M., Weick, H.,
+     aration in a multiple-reflection time-of-flight mass              Winckler, N., Winkler, M., Woods, P.J., Yamaguchi,
+     spectrometer by mass-selective re-trapping. Journal               T., Zhou, C.: Schottky mass measurements of heavy
+     of The American Society for Mass Spectrometry                     neutron-rich nuclides in the element range 70 ≤
+     28(6), 1079–1090 (2017) https://doi.org/10.1007/                  Z ≤ 79 at the GSI experimental storage ring. Phys.
+     s13361-017-1617-z                                                 Rev. C 88, 024310 (2013) https://doi.org/10.1103/
+                                                                       PhysRevC.88.024310
+[25] Ayet San Andrés, S., Hornung, C., Ebert, J., Plaß,
+     W.R., Dickel, T., Geissel, H., Scheidenberger, C.,           [31] Mukai, M., Hirayama, Y., Schury, P., Watanabe,
+     Bergmann, J., Greiner, F., Haettner, E., Jesch, C.,               Y.X., Hashimoto, T., Hinohara, N., Jeong, S.C.,
+     Lippert, W., Mardor, I., Miskun, I., Patyk, Z.,                   Miyatake, H., Moon, J.Y., Niwase, T., Reponen, M.,
+
+
+                                                             10
+    Rosenbusch, M., Ueno, H., Wada, M.: Evidence for              [40] Minkov, N., Pálffy, A., Quentin, P., Bonneau, L.:
+    shape transitions near 189 W through direct mass                   Skyrme-Hartree-Fock-BCS approach to 229m Th and
+    measurements. Phys. Rev. C 111, 014322 (2025)                      neighboring nuclei. Phys. Rev. C 110, 034327 (2024)
+    https://doi.org/10.1103/PhysRevC.111.014322                        https://doi.org/10.1103/PhysRevC.110.034327
+
+[32] Grams, G., Ryssens, W., Scamps, G., Goriely, S.,             [41] Zyriliou, A., Mertzimekis, T.J., Chalil, A., Vasileiou,
+     Chamel, N.: Skyrme-Hartree-Fock-Bogoliubov mass                   P., Mavrommatis, E., Bonatsos, D., Martinou,
+     models on a 3D mesh: III. From atomic nuclei to                   A., Peroulis, S., Minkov, N.: A study of some
+     neutron stars. The European Physical Journal A                    aspects of the nuclear structure in the even–even
+     59(11), 270 (2023) https://doi.org/10.1140/epja/                  Yb isotopes. The European Physical Journal Plus
+     s10050-023-01158-6                                                137(3), 352 (2022) https://doi.org/10.1140/epjp/
+                                                                       s13360-022-02414-2
+[33] NNDC: Evaluated Nuclear Structure Data
+     File    (ENSDF).       https://www.nndc.bnl.gov/             [42] Lunney, D., Manea, V., Mougeot, M., Nies, L.,
+     ensdfarchivals/ (2022)                                            Althubiti, N.A., Atanasov, D., Blaum, K., Her-
+                                                                       lert, A., Huang, W.-J., Karthein, J., Kulikov, I.,
+[34] Cakirli, R.B., Blaum, K., Casten, R.F.: Confirma-                 Litvinov, Y.A., Neidherr, D., Rodrı́guez, T.R.,
+     tion and extension of a mini-valence wigner-like                  Rosenbusch, M., Schweikhard, L., Steinsberger, T.,
+     energy in Sm, Gd, and Dy. Phys. Rev. C 111,                       Welker, A., Wienholtz, F., Wolf, R.N.: Extending
+     014305 (2025) https://doi.org/10.1103/PhysRevC.                   the low-Z “border” of the A = 100 region of
+     111.014305                                                        deformation with precision mass spectrometry of
+                                                                       96−98
+                                                                             Kr. Phys. Rev. C 112, 034307 (2025) https:
+[35] Cakirli, R.B., Blaum, K., Casten, R.F.: Indication of             //doi.org/10.1103/dhbh-12sc
+     a mini-valence Wigner-like energy in heavy nuclei.
+     Phys. Rev. C 82, 061304 (2010) https://doi.org/10.           [43] Stroberg, S.R., Calci, A., Hergert, H., Holt, J.D.,
+     1103/PhysRevC.82.061304                                           Bogner, S.K., Roth, R., Schwenk, A.: Nucleus-
+                                                                       dependent valence-space approach to nuclear struc-
+[36] Brenner, D.S., Cakirli, R.B., Casten, R.F.: Valence               ture. Phys. Rev. Lett. 118, 032502 (2017) https:
+     proton-neutron interactions throughout the mass                   //doi.org/10.1103/PhysRevLett.118.032502
+     surface. Phys. Rev. C 73, 034315 (2006) https://
+     doi.org/10.1103/PhysRevC.73.034315                           [44] Hu, B., Jiang, W., Miyagi, T., Sun, Z., Ekström, A.,
+                                                                       Forssén, C., Hagen, G., Holt, J.D., Papenbrock, T.,
+[37] Orford, R., Vassh, N., Clark, J.A., McLaughlin,                   Stroberg, S.R., Vernon, I.: Ab initio predictions link
+     G.C., Mumpower, M.R., Ray, D., Savard, G., Sur-                   the neutron skin of 208 Pb to nuclear forces. Nature
+     man, R., Buchinger, F., Burdette, D.P., Burkey,                   Physics 18(10), 1196–1200 (2022) https://doi.org/
+     M.T., Gorelov, D.A., Klimes, J.W., Porter, W.S.,                  10.1038/s41567-022-01715-8
+     Sharma, K.S., Valverde, A.A., Varriano, L., Yan,
+     X.L.: Searching for the origin of the rare-earth peak        [45] Duflo, J., Zuker, A.P.: Microscopic mass formulas.
+     with precision mass measurements across Ce–Eu                     Phys. Rev. C 52, 23–27 (1995) https://doi.org/10.
+     isotopic chains. Phys. Rev. C 105, 052802 (2022)                  1103/PhysRevC.52.R23
+     https://doi.org/10.1103/PhysRevC.105.L052802
+                                                                  [46] Pearson, J.M., Nayak, R.C., Goriely, S.: Nuclear
+[38] Bonneau, L., Minkov, N., Duc, D.D., Quentin, P.,                  mass formula with Bogolyubov-enhanced shell-
+     Bartel, J.: Effect of core polarization on magnetic               quenching: application to r-process. Physics Letters
+     dipole moments in deformed odd-mass nuclei. Phys.                 B 387(3), 455–459 (1996) https://doi.org/10.1016/
+     Rev. C 91, 054307 (2015) https://doi.org/10.1103/                 0370-2693(96)01071-4
+     PhysRevC.91.054307
+                                                                  [47] Goriely, S., Chamel, N., Pearson, J.M.: Further
+[39] Spătaru, A., Kripkó-Koncz, G., Dickel, T., Hornung,             explorations of Skyrme-Hartree-Fock-Bogoliubov
+     C., Plaß, W.R., Constantin, P., Amanbayev, D.,                    mass formulas. XII. Stiffness and stability of
+     Ayet San Andrés, S., Balabanski, D.L., Beck, S.,                 neutron-star matter. Phys. Rev. C 82, 035804
+     Bergmann, J., Geissel, H., Kalantar-Nayestanaki,                  (2010)       https://doi.org/10.1103/PhysRevC.82.
+     N., Kehat, J., Mardor, I., Minkov, N., Mollae-                    035804
+     brahimi, A., Scheidenberger, C., Wasserheß, M.,
+     Wilsenach, H., Zhao, J.: Broadband mass measure-             [48] Möller, P., Sierk, A.J., Ichikawa, T., Sagawa, H.:
+     ments with the FRS Ion Catcher facility at GSI                    Nuclear ground-state masses and deformations:
+     and theory developments investigating the shape-                  FRDM(2012). Atomic Data and Nuclear Data
+     phase transition near N = 90. Phys. Rev. C 111,                   Tables 109-110, 1–204 (2016) https://doi.org/10.
+     054307 (2025) https://doi.org/10.1103/PhysRevC.                   1016/j.adt.2015.10.002
+     111.054307
+                                                                  [49] Vilen, M., Kelly, J.M., Kankainen, A., Brodeur,
+
+
+
+                                                             11
+     M., Aprahamian, A., Canete, L., Eronen, T., Joki-              [55] Paul, S.F.: emgfit - Fitting of time-of-flight mass
+     nen, A., Kuta, T., Moore, I.D., Mumpower, M.R.,                     spectra with hyper-EMG models. Zenodo. v0.5.0
+     Nesterenko, D.A., Penttilä, H., Pohjalainen, I.,                   (2024). https://zenodo.org/records/10552901
+     Porter, W.S., Rinta-Antila, S., Surman, R., Voss, A.,
+     Äystö, J.: Precision mass measurements on neutron-
+     rich rare-earth isotopes at JYFLTRAP: Reduced
+     neutron pairing and implications for r-process calcu-
+     lations. Phys. Rev. Lett. 120, 262701 (2018) https:
+     //doi.org/10.1103/PhysRevLett.120.262701
+
+[50] Tarasov, O.B., Gade, A., Fukushima, K., Haus-
+     mann, M., Kwan, E., Portillo, M., Smith, M.,
+     Ahn, D.S., Bazin, D., Chyzh, R., Giraud, S., Haak,
+     K., Kubo, T., Morrissey, D.J., Ostroumov, P.N.,
+     Richardson, I., Sherrill, B.M., Stolz, A., Watters, S.,
+     Weisshaar, D., Zhang, T.: Observation of new iso-
+     topes in the fragmentation of 198 Pt at FRIB. Phys.
+     Rev. Lett. 132, 072501 (2024) https://doi.org/10.
+     1103/PhysRevLett.132.072501
+
+[51] Wollnik, H., Przewloka, M.: Time-of-flight mass
+     spectrometers with multiply reflected ion trajecto-
+     ries. International Journal of Mass Spectrometry
+     and Ion Processes 96(3), 267–274 (1990) https://
+     doi.org/10.1016/0168-1176(90)85127-N
+
+[52] Paul, S.F., Bergmann, J., Cardona, J.D., Dietrich,
+     K.A., Dunling, E., Hockenbery, Z., Hornung, C.,
+     Izzo, C., Jacobs, A., Javaji, A., Kootte, B., Lan,
+     Y., Leistenschneider, E., Lykiardopoulou, E.M.,
+     Mukul, I., Murböck, T., Porter, W.S., Silwal, R.,
+     Smith, M.B., Ringuette, J., Brunner, T., Dickel,
+     T., Dillmann, I., Gwinner, G., MacCormick, M.,
+     Reiter, M.P., Schatz, H., Smirnova, N.A., Dilling, J.,
+     Kwiatkowski, A.A.: Mass measurements of 60–63 Ga
+     reduce x-ray burst model uncertainties and extend
+     the evaluated T = 1 isobaric multiplet mass
+     equation. Phys. Rev. C 104, 065803 (2021) https:
+     //doi.org/10.1103/PhysRevC.104.065803
+
+[53] Dickel, T., Ayet San Andrés, S., Beck, S.,
+     Bergmann, J., Dilling, J., Greiner, F., Hornung,
+     C., Jacobs, A., Kripko-Koncz, G., Kwiatkowski,
+     A.A., Leistenschneider, E., Pikthtelev, A., Plaß,
+     W.R., Reiter, M.P., Scheidenberger, C., Will,
+     C., TITAN Collaboration: Recent upgrades of
+     the multiple-reflection time-of-flight mass spec-
+     trometer at TITAN, TRIUMF. Hyperfine Interac-
+     tions 240(1), 62 (2019) https://doi.org/10.1007/
+     s10751-019-1610-y
+
+[54] Purushothaman, S., Ayet San Andrés, S.,
+     Bergmann, J., Dickel, T., Ebert, J., Geissel, H.,
+     Hornung, C., Plaß, W.R., Rappold, C., Scheiden-
+     berger, C., Tanaka, Y.K., Yavor, M.I.: Hyper-EMG:
+     A new probability distribution function composed
+     of Exponentially Modified Gaussian distributions to
+     analyze asymmetric peak shapes in high-resolution
+     time-of-flight mass spectrometry. International
+     Journal of Mass Spectrometry 421, 245–254 (2017)
+     https://doi.org/10.1016/j.ijms.2017.07.014
+
+
+                                                               12
+

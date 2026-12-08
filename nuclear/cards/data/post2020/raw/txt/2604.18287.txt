@@ -1,0 +1,543 @@
+                                           Constraining the trend of the N = 50 shell gap towards 100 Sn with the masses of 96−98 Cd
+
+                                                    D. Lange,1, ∗ D. Atanasov,2 M. Au,3, 4 A. Belley,5 M. Benhatchi,6 K. Blaum,1 R. B. Cakirli,1 P. F.
+                                                     Giesel,7 A. Herlert,8, 9 J. D. Holt,10, 11 B. S. Hu,12 A. Jaries,1 C. Klink,3, 13 Yu. A. Litvinov,9, 14
+                                                     D. Lunney,15 V. Manea,6 F. Mehlhorn,1 T. Miyagi,16 M. Mougeot,17 S. Naimi,6 L. Nies,3, 7 M.
+                                                    Schlaich,13 Ch. Schweiger,1 L. Schweikhard,7 T. Shickele,10, 18 A. Todd,10, 11 and W. Wojtaczka19
+                                                                          1
+                                                                                Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany
+                                                                          2
+                                                                                 Studiecentrum voor Kernenergie SCK-CEN, 2400 Mol, Belgium
+                                                                3
+                                                                  European Organization for Nuclear Research (CERN), 1211 Geneva 23, Switzerland
+                                                                               4
+                                                                                 Johannes Gutenberg-Universität Mainz, 55099 Mainz, Germany
+
+
+
+
+arXiv:2604.18287v1 [nucl-ex] 20 Apr 2026
+                                                                    5
+                                                                      Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA
+                                                                          6
+                                                                            Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+                                                                         7
+                                                                           Institut für Physik, Universität Greifswald, 17489 Greifswald, Germany
+                                                                                           8
+                                                                                             FAIR GmbH, 64291 Darmstadt, Germany
+                                                               9
+                                                                 GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                                            10
+                                                                               TRIUMF, 4004 Wesbrook Mall, Vancouver, BC V6T 2A3, Canada
+                                                                  11
+                                                                     Department of Physics, McGill University, Montréal, Quebec H3A 2T8, Canada
+                                                                               12
+                                                                                  Cyclotron Institute and Department of Physics and Astronomy,
+                                                                                  Texas A&M University, College Station, Texas 77843, USA
+                                                             13
+                                                                Institut für Kernphysik, Technische Universität Darmstadt, 64289 Darmstadt, Germany
+                                                                           14
+                                                                              Institut für Kernphysik, Universität zu Köln, 50937 Köln, Germany
+                                                                        15
+                                                                           CNRS-TRIUMF International Research Laboratory for Nuclear Physics,
+                                                             Nuclear Astrophysics and Accelerator Technology, CNRS/IN2P3, Vancouver BC, Canada
+                                                      16
+                                                         Center for Computational Sciences, University of Tsukuba, 1-1-1 Tennodai, Tsukuba 305-8577, Japan
+                                                                                       17
+                                                                                          Department of Physics, University of Jyväskylä,
+                                                                                      Accelerator laboratory, FI-40014, Jyväskylä, Finland
+                                                    18
+                                                       Department of Physics & Astronomy, University of British Columbia, Vancouver, BC V6T 1Z1, Canada
+                                                                      19
+                                                                         KU Leuven, Instituut voor Kern- en Stralingsfysica, 3001 Leuven, Belgium
+
+
+                                                           We present the first determination of the N = 50 empirical shell gap at Z = 48 by precise
+                                                         mass measurements of the neutron-deficient cadmium isotopes 96−98 Cd with the ISOLTRAP mass
+                                                         spectrometer at ISOLDE-CERN, including the first precise determination of the excitation energy
+                                                         of the 25/2+ isomer in 97 Cd. Through the systematics of Coulomb Displacement Energies, we
+                                                         further deduce the empirical shell gap in the higher-Z isotopic chains, tightly constraining the 100 Sn
+                                                         mass-surface region. The new experimental data suggest an enhancement of the gap towards 100 Sn,
+                                                         which is discussed in comparison to state-of-the-art calculations using energy-density functional and
+                                                         new ab initio approaches.
+
+
+                                              The region of the nuclear chart around 100 Sn has been           correlations and isospin symmetry [11]. Finally, the nu-
+                                           the object of considerable experimental and theoretical             clei in the region are involved in the rp-process of nu-
+                                           efforts in the last years [1, 2] as it lies at the crossroads of    cleosynthesis [12, 13], making their binding energies im-
+                                           important nuclear-structure features: 100 Sn is the heavi-          portant for defining the reaction flow and description of
+                                           est N = Z doubly magic nucleus, thus nuclear properties             astrophysical observables.
+                                           measured in this region allow constraining the single-                As outlined in [2], despite remarkable progress by a
+                                           particle degrees of freedom of various models, as well as           combination of techniques and advances in sensitivity,
+                                           testing valence-space interactions and ab initio theory             there is still a lack of precise experimental information
+                                           [3–8] without the computational challenges of mid-shell             in the region, especially as one approaches 100 Sn, due
+                                           nuclei. The presence of the 1g9/2 orbit for both protons            to production limitations at RIB facilities. Tin nuclides
+                                           and neutrons leads to the formation of many high-spin               studied closest to 100 Sn are 101 Sn [14] and 103 Sn [15–
+                                           isomers, which offer unique experimental probes [9, 10].            17], while for 100 Sn only half-life and QEC measurements
+                                           Furthermore, the N ≈ Z character of these nuclei makes              have been performed so far, the latter having discrepant
+                                           them an ideal testing ground for proton-neutron pairing             values [18, 19]. Consequently, the 100 Sn mass determined
+                                                                                                                                                                   2
+
+indirectly from its link to 100 In [5], is of limited preci-                             96
+                                                                                              Mo             10    96
+                                                                                                                        Cd
+                                                                                                    96
+sion. This problem is compounded by the locally en-                                103               Tc                                       96
+                                                                                                                                                   Rb
+hanced binding due to the so-called Wigner energy in                                                96
+                                                                                                       Ru     0
+                                                                                                     96
+                                                                                                        Zr        4.3     4.4 4.5       4.6
+self-conjugate nuclei [20] and the crossing of the N = 50
+
+
+
+
+                                                               Counts / 8 ns bin
+                                                                                                                                                         96
+                                                                                                                         96
+                                                                                                                            Sr                                Cd
+closed shell that complicates extrapolations.                                      101
+   Recent mass measurements in the silver isotopic chain
+have reached N = 48 [7], allowing a first determina-                                     97
+                                                                                              Mo,97 Tc
+tion of the two-neutron, N = 50 empirical shell gap for                                       97                                              97n
+                                                                                   102             Ru                                               Cd
+Z = 47. Closer to 100 Sn, however, mass-spectrometry                                                                                    97g
+                                                                                                                                              Cd
+studies have stopped at N = 50 for indium (Z = 49) [9]
+                                                                                   101
+and cadmium (Z = 48) [21], making it impossible to
+probe the evolution of the gap into the N ≈ Z region, or
+                                                                                   100
+to constrain the proton-neutron interaction in the few-
+valence-nucleon systems below N = 50.                                                    0               1              2           3                4
+   In this work, we present first mass measurements of                                                            ToF / µs - t′
+96,97
+      Cd, together with the first determination of the ex-
+citation energy of the J π = 25/2+ isomer 97n Cd. The              Figure 1. ToF spectra of m/q = 96 (top) and 97 (bottom)
+96
+   Cd measurement was possible due to improved sta-                mass-separated beam of a LaCx target at 1000 revolutions
+                                                                   with t′ = 23605.8 µs and 23728.72 µs, respectively. The laser-
+bility of the spectrometer, enabling very long measure-
+                                                                   on data (gray) is modeled using the hyper-EMG PDF [33]
+ments. We thus determine the N = 50 empirical shell                (black line). Cadmium ions are unambiguously identified by
+gap one step closer to 100 Sn and allow, through local ex-         comparison with ToF data obtained while the RILIS-laser
+trapolations, a first constrained view of its evolution up         was blocked (red).
+to 100 Sn. We compare these trends to predictions of self-
+consistent and of new ab-initio calculations within the
+                                                                                  √       √               √      √
+in-medium similarity renormalization group (IMSRG)                 with ∆ref = m1 − m2 , Σref = m1 + m2 and
+framework [22].                                                    CToF = (2t − t1 − t2 )/[2(t1 − t2 )] for singly charged
+   The measurements of neutron-deficient cadmium iso-              ions. For an isomeric state detected in the same ToF
+topes reported in this Letter were conducted over two              spectrum as its ground state of mass m0 at a ToF t0 ,
+campaigns at the ISOLDE radioactive ion-beam facil-                the excitation energy can be directly related to the ToF
+ity at CERN [23, 24] using lanthanum carbide (LaCx )               difference ∆t with E = [(∆t/t0 )2 + 2∆t/t0 ]m0 c2 , where
+targets bombarded by a 1.4-GeV proton beam. Re-                    c is the speed of light.
+action products diffused from the heated target into a                The measurements were performed with the ions
+hot tantalum cavity, where cadmium isotopes were se-               stored in the MR-ToF MS for 1000 revolutions (≈24 ms),
+lectively ionized by the resonance ionization laser ion            ensuring detection of the most abundant isobaric con-
+source (RILIS) [25]. Together with surface-ionized ele-            taminant as an in-spectrum reference. The observed
+ments, the singly charged cadmium ions were extracted              surface-ionized contaminants are identified by their ToF
+at 30 and 40 keV and mass separated through the                    based on the known mass values of expected isotopes
+ISOLDE High Resolution Separator [23]. The beams                   and molecules. Cadmium ions are unambiguously iden-
+were accumulated and bunched in the radio-frequency                tified by their correlation to the RILIS-laser presence
+quadrupole cooler and buncher (RFQ-cb) [26, 27] of                 and wavelength. A total of 40 counts of 96 Cd were de-
+the ISOLTRAP spectrometer [28]. After cooling, the                 tected and used for the mass determination. During the
+ion bunch was ejected and pulsed down to 3.2 keV,                  combined measurement time of 3.5 days, the ionizing
+for injection into the multi-reflection time-of-flight mass        laser was regularly blocked as a background cross-check,
+spectrometer (MR-ToF MS) [29–31], where the dif-                   with no 96 Cd counts being detected during this time (see
+ferent species are mass separated by time of flight                Figure 1, top). The contaminant rate of approximately
+(ToF) before ejection to an electron-multiplier detec-             400 ions per hour at 1000 revolutions for the coldest
+tor. The mass m of the ion of interest (96−98 Cd+ ) is             target conditions was insufficient for precise ToF-drift
+determined by its ToF t, using two reference masses                corrections. However, for this measurement in addition
+m1 and m2 and their flight  √ times t1 and t2 , respec-            to stabilizing the mirror voltages [34], we stabilized
+tively, using the equation m = CToF ∆ref + Σref /2 [32]            the MR-ToF MS against temperature variations [35],
+                                                                                                                        3
+
+which reduced ToF-peak drifts below the width of the         energies Skn = [M (Z, N −k)+kmn −M (Z, N )]c2 , where
+peak ∆tFWHM . With this enhanced stability through-          k is 1 or 2, respectively, M (Z, N ) is the atomic mass of
+out the entire measurement, it was possible to observe       the (Z, N ) isotope and mn is the neutron mass. The
+the temporal yield evolution of very close-lying contam-     drop of the separation energy at the crossing of a magic
+inant peaks by analyzing the global composition of the       number N0 , called the one- or two-neutron empirical
+m/q = 96 − 98 MR-TOF MS spectra. For instance,               shell gap, is determined as ∆kn (Z, N0 ) = Skn (Z, N0 ) −
+the rate of 97 Tc was observed to gradually increase (at-    Skn (Z, N0 + k). The one-neutron variant is less sensitive
+tributed to in-target feeding from 97 Ru) relative to the    to contributions to the binding energy from open-shell
+rate of the overlapping 97 Mo. Without the tempera-          correlations, but involves odd nuclei, which are more dif-
+ture stabilization, the two isobars would not have been      ficult to compute.
+distinguishable with the obtained mass resolving power          We determine for the first time the Sn and S2n values
+R = t/(2∆tFWHM ) ≈ 2 · 105 .                                 down to N = 50 and thus the corresponding empirical
+   As 97n Cd partially overlaps in ToF with 97 Rb, the       shell gap for Z = 48, as shown in Figure 2 (center and
+in-trap-decay technique was applied by increasing the        left, filled red points). The gap is larger than in the lower
+RFQ-cb cooling time to approximately three 97 Rb half-       Z chains, which infers the magic nature of Z = 50, the
+lives, which enabled a background-free measurement of        crossing of which would likely lead to a local maximum,
+97n
+    Cd (see Figure 1, bottom). The prolonged RFQ-            as in the case of the N = 82 shell gap [45].
+cb trapping also reduced 97 Mo, which formed di-oxide           Furthermore, we perform well constrained extrap-
+molecules with contaminants in the buffer gas. There-        olations, by using the Coulomb Displacement En-
+fore, an additional CToF value for 97 Cd was obtained        ergy (CDE) between isobaric analogues, expressed by:
+using 97 Tc as an in-spectrum reference (see Table I).       CDE = QEC + ∆nH , where QEC is the electron-capture
+Where temperature stabilization was not used, the ToF        Q value and ∆nH is the difference between the neutron
+drifts were corrected using a time-rolling average for       and hydrogen mass [53]. For isospin T = 1/2, the iso-
+the most abundant isobaric contaminant [36]. To de-          baric analogues are mirror nuclei. The CDEs show re-
+termine the ground-state CToF values and the excitation      markable linearity with the factor Z/A1/3 , where Z is
+energy of 97n Cd, simultaneous fits of the in-spectrum       the average Z of the pair and A is their mass number.
+reference together with the cadmium isotopes were per-       The trend of all experimental CDE values for T = 1/2
+formed. The asymmetric ToF peaks were modeled us-            isobaric analogues, based on the AME2020 and [54] (for
+ing a multi-component, exponentially modified Gaussian       75
+                                                                Sr) are shown in Figure 2 (right), together with a lin-
+probability density function (hyper-EMG PDF) [33] and        ear fit (red). By using the fit parameters (shown on the
+an unbinned maximum likelihood estimator [37, 38].           plot), the CDE values (and thus QEC ) for unknown nu-
+   The variance-weighted averages of the CToF values         clides can be inferred, allowing to determine their mass.
+based on all measurements are presented in Table I. The      In Table II, we present three new masses (97 In,99 Sn and
+                                                             95
+larger of the internal and external errors [39, 40] were        Cd) extrapolated by this method for T = 1/2 isobars,
+used as their uncertainties. Shifts in CToF values due to    based on the 97 Cd mass from this work and recent mea-
+alterations in fit methodology and ToF-drift correction      surements from ISOLTRAP (99 In) [9] and JYFLTRAP
+were found to be insignificant.                              (95 Ag) [7], respectively. The uncertainties use the 68%
+   Table I presents the new masses of 96−98 Cd compared      prediction interval for the linear regression of the data.
+to the AME2020 values [41] and [42] for the 25/2+ isomer     The new extrapolated values allow to extend ∆2n to
+in 97 Cd. The mass of 98 Cd is in agreement both with        Z = 49 (Figure 2, left). Combining a recent 101 Sn mass
+the AME2020 value and the more recent value from [21].       from LEBIT [14] with the 100 Sn mass determined indi-
+The excitation energy of the 25/2+ isomer in 97 Cd is now    rectly in [5], we can also derive the ∆n value for 100 Sn
+firmly established at 2246(23) keV, following the original   (Figure 2, center).
+prediction of ≈ 2.4 MeV [43]. This confirmation is im-          The values for indium (∆2n ) and tin (∆n ) show a jump
+portant for quantifying the proton-neutron interaction,      with respect to the lower-Z values, marking the effect of
+knowing that 25/2+ is the maximum-spin state obtained        the Z = 50 magic number, but likely also the enhanced
+by coupling the three valence-nucleon holes.                 binding of N = Z nuclei, indicating the presence of the
+   The masses determined in this work allow probing          Wigner effect in 100 Sn.
+the evolution of nuclear structure towards 100 Sn through       In Figure 2 we also present recent model calculations.
+mass filters, such as the one- or two-neutron separation     First, we show literature values obtained using the Gen-
+                                                                                                                                                                                                          4
+
+
+Table I. Time-of-flight ratio (CToF ) or difference (∆tToF ) and their resulting mass excess and excitation energy of the cadmium
+isotopes measured in this work. The reference masses and literature mass excesses for comparison are from AME2020 [41], while
+the literature value for the excitation energy is from Park et al. [42]. The uncertainties correspond to the statistical uncertainty.
+The half-lives and spin assignments J π are from the NUBASE2020 evaluation [44]. The value marked with # is extrapolated
+from systematics. Order-of-magnitude estimations for the observed yields in the ISOLDE central beamline are also given.
+
+                                                                                                                                      Mass excess or excitation energy (keV)
+A                Jπ         Half-life (s)      Yield (ions/s)                Reference ions         CToF or ∆t (ns)                  This Letter            Literature
+98               0+          9.29(10)               100                     98
+                                                                               Mo+ , 100 Cd+        0.48904706(570)                  −67662(11)            −67640(50)
+                                                                            97
+                                                                               Mo+ , 100 Cd+        0.49029510(893)
+97           9/2+               1.16(5)               1                                                                              −60520(24)                            −60730(420)
+                                                                            97
+                                                                               Tc+ , 100 Cd+         0.4904272(119)
+97         25/2+               3.86(6)                1                         97g
+                                                                                    Cd+                  295(3)                       2246(23)                               2620(580)
+96           0+               1.003(47)             0.01                    96
+                                                                               Mo ,
+                                                                                 + 100
+                                                                                         Cd+        0.49105688(815)                  −55682(30)                            −55570(410)#
+
+
+                 10       Theory                                            8       Theory                                                             experimental data   T = 12
+
+
+                                                                                                                         CDE (keV)
+                          EM(1.8/2.0)                                               EM(1.8/2.0)
+                          ∆NNLOGO                                                   ∆NNLOGO                                                10000       fit curve
+
+                  8       N3 LOLNL        N = 50                                    N3 LOLNL      N = 50
+                          GCM SLy4
+                                                                            6       DFT BSkG4                                               5000
+
+
+     ∆2n (MeV)                                                   ∆n (MeV)
+                                                                                                                                                               CDE [keV] = 1407.12 Z/A1/3 - 887.1
+                  6       DFT BSkG4
+                          DFT BSkG5
+                                                                                    DFT BSkG5
+                                                                                                                                               0
+                                                                            4                                                                200
+
+
+
+                                                                                                                         Residuals (keV)
+                  4
+                                                   Experiment                                              Experiment                          0
+                  2                                  AME 2020               2                                AME 2020
+                                                     ISOLTRAP                                                ISOLTRAP                      −200
+                                                     CDE syst.                                               CDE syst.                                                              68% prediction band
+                  0                                                         0
+                      28 30 32 34 36 38 40 42 44 46 48 50                       28 30 32 34 36 38 40 42 44 46 48 50                                1   2   3     4     5 6 7          8    9 10 11
+                                 Proton number                                             Proton number                                                               Z/A1/3
+
+
+Figure 2. N = 50 empirical shell gap in its two-neutron (left) and one-neutron (center) variants, compared to theoretical
+calculations. The experimental data are from the AME2020 (open circles), this work (filled red circles) and extrapolations
+based on the systematics of CDE (open red circles). The theory data are from the Generator Coordinate Method (GCM)
+[46] (green triangles) and Density Functional Theory (DFT) [47, 48] (blue and violet triangles) using Skyrme interactions, as
+well as new ab initio calculations (in diamonds) using different chiral interactions in the valence-space in-medium similarity
+renormalization group (VS-IMSRG): EM(1.8/2.0) [49, 50] (orange), ∆NNLOGO [51] (dark green) and N3 LOLNL [52] (cyan).
+Right panel shows experimental Coulomb Displacement Energies (CDE) [53] for the T = 1/2 isobaric analogues as a function of
+the parameter Z/A1/3 and a linear fit. The data are from the AME2020 [41] and [54] (for 75 Sr). The CDE values extrapolated
+from the linear trend are marked in filled symbols (and listed in Table II).
+
+
+erator Coordinate Method (GCM) [46] with the SLy4                                                    ment despite its more restrained adjustment. All three
+Skyrme interaction [55] and Density Functional The-                                                  models predict the observed enhancement of the empir-
+ory (DFT) calculations using the new BSkG4 [47] and                                                  ical gap towards Z = 50, noting that the BSkG models
+BSkG5 [48] Brussels Skyrme interactions, of which the                                                also include a phenomenological Wigner term.
+G5 variant contains the first expansion of a Skyrme force
+                                                                                                        We also perform new ab initio calculations, us-
+to N2LO. The parameters of the SLy4 interaction are fit-
+                                                                                                     ing interactions derived from chiral effective field the-
+ted using the properties of selected doubly magic nuclei
+                                                                                                     ory [56, 57], constrained by nucleon–nucleon scattering
+[55], while the BSkG models use all AME2020 masses.
+                                                                                                     data and selected nuclear properties in few-body, and
+   The DFT models give a very good qualitative descrip-                                              occasionally heavier, systems, depending on the inter-
+tion of the evolution of ∆n and ∆2n with Z, despite a                                                action utilized. Within the valence-space (VS) formula-
+variance in the overall magnitude of the gap, which re-                                              tion of the IMSRG [58, 59], we specifically utilize the
+flects their difficulty to capture the physics of magic and                                          EM(1.8/2.0) [50, 60], ∆NNLOGO [51], and N3 LOLNL
+near-magic nuclei [47]. The GCM appears better suited                                                [52, 61] chiral interactions. Through approximate uni-
+near closed shells [46] apparent from the similar agree-                                             tary transformations, the VS-IMSRG decouples a chosen
+                                                                                                                          5
+
+
+Table II. Mass-excess values of nuclides (“unknown isobars”) deduced using the systematics of Coulomb Displacement Ener-
+gies (CDE) and the experimental mass values of their isobaric analogues (“reference nuclides”). The used CDE values from the
+systematics are given in the third column. AME2020 extrapolations are shown for comparison.
+
+Reference nuclide      Mass excess (keV)       CDE (keV)       Unknown isobar       Mass excess (keV)      AME2020 (keV)
+      95
+         Ag             -59743.3(1.4)          13761(140)          95
+                                                                      Cd              -46765(140)           -47060(570)#
+      97
+         Cd               -60520(24)           13966(140)           97
+                                                                       In             -47336(142)           -47390(400)#
+      99
+         In               -61431(14)           14169(140)          99
+                                                                      Sn              -48044(141)           -47980(580)#
+
+
+
+valence space, enabling subsequent diagonalization using         and determined for the first time the N = 50 empirical
+KSHELL [62] within the reduced space.                            shell gap for Z = 48. By further exploiting the CDEs
+   Our calculations start with Hamiltonians in a                 of T = 1/2 isobaric analogues, we extended the trend of
+harmonic-oscillator basis with 13 major shells, and we           ∆2n to Z = 49 and ∆n to Z = 50. We find an enhance-
+further restrict three-body matrix elements by imposing          ment of the empirical shell gap towards 100 Sn, consistent
+e1 + e2 + e3 ≤ E3max = 24 [63]. These truncations yield          with its doubly magic and self-conjugate nature and in
+converged binding energies with approximately 2 MeV              agreement with new predictions of self-consistent and ab
+uncertainty. For isotopes N ≤ 50, we choose a 56 Ni              initio models.
+core with 0f5/2 , 1p1/2 , 1p3/2 , 0g9/2 valence orbitals for
+both protons and neutrons. For isotopes N ≥ 50, a 78 Ni
+core with 0f5/2 , 1p1/2 , 1p3/2 , 0g9/2 valence protons and                     ACKNOWLEDGMENTS
+0g7/2 , 1d5/2 , 1d3/2 , 2s1/2 and 0h11/2 valence neutrons is
+used. The standard two-body level approximated IM-
+                                                                   The authors gratefully acknowledge the technical sup-
+SRG (IMSRG(2)) results tend to show a jump when the
+                                                                 port from the ISOLDE operations, target and ion source
+valence space is switched. To mitigate this artifact, we
+                                                                 development and RILIS teams. We also thank the PSB
+employ the recently developed IMSRG(3f2 ) approxima-
+                                                                 and RP team for the exceptional permission and effort
+tion [64], which extends the IMSRG(2) truncation by
+                                                                 to deliver a proton current above the regular limitation.
+incorporating effects of intermediate three-body opera-
+                                                                 We also thank S. Goriely and W. Ryssens for making
+tors that appear during the valence-space decoupling.
+                                                                 the BSkG5 mass table available to us.
+   The ab initio calculations show relatively good agree-          We acknowledge the support of the German Max
+ment with the experimental data, especially ∆n , consid-         Planck Society, the French Centre National de Recherche
+ering the nuclei with N ≤ 50 and N ≥ 50 are computed             Scientifique (CNRS) and Institut National de Physique
+using different valence spaces. These results can be com-        Nucléaire et de Physique des Particules (IN2P3), the
+pared to recent lattice chiral EFT calculations [65] that        European Research Council (ERC) under the Euro-
+predict a much larger ∆n gap of 12.4 MeV for 100 Sn but          pean Union’s Horizon 2020 research and innovation pro-
+with an uncertainty of 10 MeV (only 4 isotopes were cal-         gramme (Grant Agreements No. 861198 ‘LISA’), as well
+culated due to the exascale computing requirements of            as the German Federal Ministry of Education and Re-
+the lattice approach). All calculations predict an en-           search (BMBF; Grant No. 05P21HGCI1). Furthermore,
+hancement of the empirical gap between Z = 48 and                we acknowledge funding from the European Union’s
+Z = 50, in agreement with the new experimental data,             Horizon Europe research and innovation programme un-
+which is remarkable considering that the interactions are        der grant agreement no. 101057511. TRIUMF receives
+not fit to reproduce magic nuclei, or the Wigner effect,         funding via a contribution through the National Re-
+and thus are fully predictive in the region. This offers         search Council of Canada. The IMSRG calculations
+promising perspectives for benchmarking ab initio calcu-         were further supported by NSERC under grants and
+lations of systematic trends of empirical shell gaps, thus       SAPIN-2024-00003, the Arthur B. McDonald Canadian
+linking the nuclear ab initio and mean-field pictures.           Astroparticle Physics Research Institute, the Canadian
+   In summary, by significantly improving the stability          Institute for Nuclear Physics. Computations were per-
+of the ISOLTRAP MR-ToF MS, we have measured the                  formed with an allocation of computing resources on
+masses of 96−98 Cd, including the 25/2+ isomer in 97 Cd          Cedar at WestGrid and The Digital Research Alliance of
+                                                                                                                          6
+
+Canada. A.B. acknowledges the support of the Natural               R. Roth, and A. Schwenk. Structure of the Lightest
+Sciences and Engineering Research Council of Canada                Tin Isotopes. Phys. Rev. Lett., 120:152503, 2018. doi:
+(PDF-587464-2024). K.B., R.B.C. and Yu.A.L. acknowl-               10.1103/PhysRevLett.120.152503.
+edge support from the ExtreMe Matter Institute EMMI            [4] T. Miyagi, S.R. Stroberg, J.D. Holt, and N. Shimizu.
+                                                                   Ab initio multishell valence-space Hamiltonians and the
+at the GSI Helmholtzzentrum für Schwerionenforschung               island of inversion. Phys. Rev. C, 102:034320, Sep 2020.
+GmbH, Darmstadt, Germany. C.K. acknowledges sup-                   doi:10.1103/PhysRevC.102.034320.
+port from the Wolfgang Gentner Programme of the Ger-           [5] M. Mougeot, D. Atanasov, J. Karthein, R.N. Wolf, et al.
+man Federal Ministry of Education and Research (Grant              Mass measurements of 99−101 In challenge ab initio nu-
+No. 13E18CHA). W.W. acknowledges the support from                  clear theory of the nuclide 100 Sn. Nat. Phys., 17(10):
+the Science Research Foundation Flanders (FWO, Bel-                1099–1103, 9 2021. doi:10.1038/s41567-021-01326-9.
+gium), KU Leuven (Grant No. C14/22/104) and FWO                [6] J. Karthein et al. Electromagnetic properties of indium
+                                                                   isotopes illuminate the doubly magic character of 100 Sn.
+Sofina-Boel Fellowship. T.M. acknowledges the support              Nat. Phys., 20(11):1719–1725, 2024. doi:10.1038/s41567-
+from the JST ERATO Grant No. JPMJER2304, Japan,                    024-02612-y.
+and from JSPS KAKENHI Grant Numbers 25K07294,                  [7] Z. Ge, M. Reponen, et al.          High-Precision Mass
+25K00995, and 25K07330.                                            Measurements of Neutron Deficient Silver Isotopes
+The experiment was conceptualized by M.M. and con-                 Probe the Robustness of the N = 50 Shell Clo-
+ducted by D.A., M.Au, M.B., R.B.C., P.F.G., A.H., A.J.,            sure. Phys. Rev. Lett., 133:132503, Sep 2024. doi:
+C.K., D.La., V.M., F.M., L.N., M.S., Ch.S. and W.W.                10.1103/PhysRevLett.133.132503.
+                                                               [8] F.P. Gustafsson et al. Charge Radii Measurements of
+The theoretical calculations were performed by A.B.,               Exotic Tin Isotopes in the Proximity of N = 50 and
+J.D.H., B.S.H., T.M., T.S. and A.T. Resources and su-              N = 82. Phys. Rev. Lett., 135(22):222501, 2025. doi:
+pervision were provided by K.B., Yu.A.L., D.Lu., S.N.              10.1103/wbdx-k3cd.
+                                                                                                                          m
+and L.S. The manuscript was prepared by D.La., D.Lu.           [9] L. Nies et al. Isomeric Excitation Energy for 99 In
+and V.M. All authors contributed to the review and edit-           from Mass Spectrometry Reveals Constant Trend Next
+ing of the manuscript.                                             to Doubly Magic 100 Sn. Phys. Rev. Lett., 131:022502,
+                                                                   Jul 2023. doi:10.1103/PhysRevLett.131.022502.
+                                                              [10] B. Maheshwari, P. Van Isacker, and P.M. Walker. Quan-
+                                                                   tifying neutron-proton interactions in N = 51 isotones:
+                 DATA AVAILABILITY                                 From the NEEC candidate 93 Mo to 99 Cd. Phys. Rev. C,
+                                                                   112:024308, Aug 2025. doi:10.1103/3knl-yywc.
+   The data that support the findings of this article are     [11] B. Cederwall et al. Evidence for a spin-aligned neutron–
+not publicly available upon publication because it is not          proton paired phase from the level structure of 92 Pd.
+                                                                   Nature, 469(7328):68–71, Jan 2011. ISSN 1476-4687. doi:
+technically feasible and/or the cost of preparing, deposit-
+                                                                   10.1038/nature09644.
+ing, and hosting the data would be prohibitive within the     [12] R.H. Cyburt, A.M. Amthor, A. Heger, E. Johnson,
+terms of this research project. The data are available             L. Keek, Z. Meisel, H. Schatz, and K. Smith. De-
+from the authors upon reasonable request.                          pendence of X-Ray Burst Models on Nuclear Reac-
+                                                                   tion Rates. Astrophys. J., 830(2):55, oct 2016. doi:
+                                                                   10.3847/0004-637X/830/2/55.
+                                                              [13] H. Schatz and W.-J. Ong. Dependence of X-Ray Burst
+                                                                   Models on Nuclear Masses. Astrophys. J., 844(2):139,
+  ∗
+      Corresponding author: daniel.lange@mpi-hd.mpg.de;            aug 2017. doi:10.3847/1538-4357/aa7de9.
+      This Letter contains data from the Ph.D. thesis work    [14] C.M. Ireland et al. Mass of 101 Sn and Bayesian ex-
+      of Daniel Lange, enrolled at the Ruprecht-Karls-             trapolations to the proton drip line. Phys. Rev. C, 113:
+      Universität Heidelberg.                                      L021302, Feb 2026. doi:10.1103/vck7-1c4t.
+                                                              [15] Y.M. Xing et al. Isochronous mass measurements of
+ [1] T. Faestermann, M. Górska, and H. Grawe. The struc-           neutron-deficient nuclei from 112 Sn projectile fragmen-
+     ture of 100 Sn and neighbouring nuclei. Prog. Part.           tation. Phys. Rev. C, 107:014304, Jan 2023. doi:
+     Nucl. Phys., 69:85–130, 2013. ISSN 0146-6410. doi:            10.1103/PhysRevC.107.014304.
+     10.1016/j.ppnp.2012.10.002.                              [16] L. Nies et al. Refining the nuclear mass surface with
+ [2] M. Górska. Trends in the Structure of Nuclei near             the mass of 103 Sn. Phys. Rev. C, 111:014315, Jan 2025.
+     100
+         Sn. Physics, 4(1):364–382, 2022. ISSN 2624-8174.          doi:10.1103/PhysRevC.111.014315.
+     doi:10.3390/physics4010024.                              [17] C.M. Ireland, F.M. Maier, et al. High-precision mass
+ [3] T. D. Morris, J. Simonis, S. R. Stroberg, C. Stumpf,          measurement of 103 Sn restores smoothness of the mass
+     G. Hagen, J. D. Holt, G. R. Jansen, T. Papenbrock,            surface. Phys. Rev. C, 111:014314, Jan 2025. doi:
+                                                                                                                                7
+
+     10.1103/PhysRevC.111.014314.                                [29] R.N. Wolf, F. Wienholtz, et al. ISOLTRAP’s multi-
+[18] D. Lubos, J. Park, T. Faestermann, R. Gernhäuser,                reflection time-of-flight mass separator/spectrometer.
+     R. Krücken, M. Lewitowicz, S. Nishimura, H. Sakurai,             Int. J. Mass Spectrom., 349-350:123–133, 2013. ISSN
+     et al. Improved Value for the Gamow-Teller Strength of           1387-3806. doi:10.1016/j.ijms.2013.03.020.
+     the 100 Sn Beta Decay. Phys. Rev. Lett., 122:222502, Jun    [30] R.N. Wolf,       G. Marx,        M. Rosenbusch,        and
+     2019. doi:10.1103/PhysRevLett.122.222502.                        L. Schweikhard.         Static-mirror ion capture and
+[19] C.B. Hinke et al. Superallowed Gamow–Teller de-                  time focusing for electrostatic ion-beam traps and
+     cay of the doubly magic nucleus 100 Sn. Nature, 486              multi-reflection time-of-flight mass analyzers by use of
+     (7403):341–345, Jun 2012.       ISSN 1476-4687.      doi:        an in-trap potential lift. Int. J. Mass Spectrom., 313:
+     10.1038/nature11116.                                             8–14, 3 2012. doi:10.1016/j.ijms.2011.12.006.
+[20] W. Satuła, D.J. Dean, J. Gary, S. Mizutori, and             [31] F. Wienholtz, S. Kreim, M. Rosenbusch, L. Schweikhard,
+     W. Nazarewicz. On the origin of the Wigner energy.               and R.N. Wolf. Mass-selective ion ejection from multi-
+     Phys. Lett. B, 407(2):103–109, 1997. ISSN 0370-2693.             reflection time-of-flight devices via a pulsed in-trap lift.
+     doi:10.1016/S0370-2693(97)00711-9.                               Int. J. Mass Spectrom., 421:285–293, 10 2017. doi:
+[21] A. Mollaebrahimi, Ch. Hornung, T. Dickel, D. Aman-               10.1016/J.IJMS.2017.07.016.
+     bayev, G. Kripko-Koncz, W.R. Plaß, et al. Study-            [32] F. Wienholtz et al. Masses of exotic calcium isotopes
+     ing Gamow-Teller transitions and the assignment of               pin down nuclear forces. Nature, 498:346–349, 2013. doi:
+     isomeric and ground states at N = 50.              Phys.         10.1038/nature12226.
+     Lett. B, 839:137833, 2023. ISSN 0370-2693. doi:             [33] S. Purushothaman, S. Ayet San Andrés, J. Bergmann,
+     10.1016/j.physletb.2023.137833.                                  T. Dickel, J. Ebert, H. Geissel, C. Hornung, W.R. Plaß,
+[22] H. Hergert, S.K. Bogner, T.D. Morris, A. Schwenk, and            C. Rappold, C. Scheidenberger, Y.K. Tanaka, and M.I.
+     K. Tsukiyama. The In-Medium Similarity Renormaliza-              Yavor. Hyper-EMG: A new probability distribution
+     tion Group: A novel ab initio method for nuclei. Phys.           function composed of Exponentially Modified Gaussian
+     Rept., 621:165, 2016. doi:10.1016/j.physrep.2015.12.007.         distributions to analyze asymmetric peak shapes in high-
+[23] R. Catherall, W. Andreazza, M. Breitenfeldt, A. Dor-             resolution time-of-flight mass spectrometry. Int. J. Mass
+     sival, G.J. Focker, T.P. Gharsa, T.J. Giles, J.-L.               Spectrom., 421:245–254, 2017. ISSN 1387-3806. doi:
+     Grenard, F. Locci, P. Martins, S. Marzari, J. Schipper,          10.1016/j.ijms.2017.07.014.
+     A. Shornikov, and T. Stora. The ISOLDE facility. J.         [34] F. Wienholtz, K. Blaum, J. Karthein, D. Lunney,
+     Phys. G: Nucl. and Part. Phys., 44(9):094002, aug 2017.          S. Malbrunot-Ettenauer, V. Manea, M. Mougeot,
+     doi:10.1088/1361-6471/aa7eba.                                    L. Schweikhard, T. Steinsberger, and R.N. Wolf. Im-
+[24] M.J.G. Borge and K. Blaum. Focus on Exotic Beams at              proved stability of multi-reflection time-of-flight mass
+     ISOLDE: A Laboratory Portrait. J. Phys. G: Nucl. and             spectrometers through passive and active voltage sta-
+     Part. Phys., 45(1):010301, nov 2017. doi:10.1088/1361-           bilization. Nucl. Instrum. Methods Phys. Res. B, 463:
+     6471/aa990f.                                                     348–356, 1 2019. doi:10.1016/J.NIMB.2019.04.061.
+[25] V. Fedosseev, K. Chrysalidis, T. Day Goodacre,              [35] Ch. Schweiger et al. in preparation. 2026.
+     B. Marsh, S. Rothe, C. Seiffert, and K. Wendt. Ion          [36] P. Fischer, S. Knauer, G. Marx, and L. Schweikhard.
+     beam production and study of radioactive isotopes with           Non-isobaric time-of-flight correction for isobar resolv-
+     the laser ion source at ISOLDE. J. Phys. G: Nucl. and            ing in MR-ToF mass spectrometry.            Int. J. Mass
+     Part. Phys., 44(8):084006, jul 2017. doi:10.1088/1361-           Spectrom., 432:44–51, 2018. ISSN 1387-3806. doi:
+     6471/aa78e0.                                                     10.1016/j.ijms.2018.07.004.
+[26] F. Herfurth, J. Dilling, A. Kellerbauer, G. Bollen,         [37] H. Dembinski and P. Ongmongkolkul et al. scikit-
+     S. Henry, H.-J. Kluge, E. Lamour, D. Lunney, R.B.                hep/iminuit. Dec 2020. doi:10.5281/zenodo.3949207.
+     Moore, C. Scheidenberger, S. Schwarz, G. Sikler, and        [38] F. James and M. Roos. Minuit - A System for Func-
+     J. Szerypo. A linear radiofrequency ion trap for ac-             tion Minimization and Analysis of the Parameter Errors
+     cumulation, bunching, and emittance improvement of               and Correlations. Comput. Phys. Commun., 10:343–367,
+     radioactive ion beams. Nucl. Instrum. Methods Phys.              1975. doi:10.1016/0010-4655(75)90039-9.
+     Res. A, 469(2):254–275, 2001. ISSN 0168-9002. doi:          [39] S. Nagy, K. Blaum, and R. Schuch. Trapped Charged
+     10.1016/S0168-9002(01)00168-1.                                   Particles and Fundamental Interactions, volume 749 of
+[27] A. Kellerbauer, T. Kim, R.B. Moore, and P. Varfalvy.             Lecture Notes in Physics. Springer, Berlin, Heidelberg,
+     Buffer gas cooling of ion beams. Nucl. Instrum. Methods          2008. ISBN 978-3-540-77816-5 978-3-540-77817-2. doi:
+     Phys. Res. A, 469(2):276–285, 2001. ISSN 0168-9002.              10.1007/978-3-540-77817-2.
+     doi:10.1016/S0168-9002(01)00286-8.                          [40] R.T. Birge. The Calculation of Errors by the Method of
+[28] D. Lunney and (on behalf of the ISOLTRAP Collabora-              Least Squares. Phys. Rev., 40:207–227, Apr 1932. doi:
+     tion). Extending and refining the nuclear mass surface           10.1103/PhysRev.40.207.
+     with ISOLTRAP. J. Phys. G: Nucl. Part. Phys., 44(6):        [41] M. Wang, W.J. Huang, F.G. Kondev, G. Audi, and
+     064008, may 2017. doi:10.1088/1361-6471/aa6752.                  S. Naimi. The AME 2020 atomic mass evaluation (II).
+                                                                      Tables, graphs and references. Chin. Phys. C, 45(3):
+                                                                                                                              8
+
+     030003, mar 2021. doi:10.1088/1674-1137/abddaf.                   At. Data Nucl. Data Tab., 66(1):1–63, 1997. ISSN 0092-
+[42] J. Park, R. Krücken, D. Lubos, R. Gernhäuser, M. Le-              640X. doi:10.1006/adnd.1997.0740.
+     witowicz, S. Nishimura, et al. New and comprehen-            [54] Z. Hockenbery, T. Murböck, et al.              Precision
+     sive β- and βp-decay spectroscopy results in the vicin-           mass measurements of 74−76 Sr using the multiple
+     ity of 100 Sn. Phys. Rev. C, 99:034313, Mar 2019. doi:            reflection time-of-flight mass spectrometer at TI-
+     10.1103/PhysRevC.99.034313.                                       TAN. Phys. Rev. C, 111:014327, Jan 2025. doi:
+[43] K. Ogawa. Shell-model calculations of high-spin isomers           10.1103/PhysRevC.111.014327.
+     in neutron-deficient 1g 9 -shell nuclei. Phys. Rev. C, 28:   [55] E. Chabanat, P. Bonche, P. Haensel, J. Meyer, and
+                             2
+     958–960, Aug 1983. doi:10.1103/PhysRevC.28.958.                   R. Schaeffer. A Skyrme parametrization from subnu-
+[44] F.G. Kondev, M. Wang, W.J. Huang, S. Naimi, and                   clear to neutron star densities Part II. Nuclei far from
+     G. Audi. The NUBASE2020 evaluation of nuclear                     stabilities. Nucl. Phys. A, 635(1):231–256, 1998. ISSN
+     physics properties. Chin. Phys. C, 45(3):030001, mar              0375-9474. doi:10.1016/S0375-9474(98)00180-8.
+     2021. doi:10.1088/1674-1137/abddae.                          [56] E. Epelbaum, H.-W. Hammer, and Ulf-G. Meißner.
+[45] V. Manea, J. Karthein, et al.            First Glimpse of         Modern Theory of Nuclear Forces. Rev. Mod. Phys.,
+     the N = 82 Shell Closure below Z = 50 from                        81:1773, 2009. doi:10.1103/RevModPhys.81.1773.
+     Masses of Neutron-Rich Cadmium Isotopes and Iso-             [57] R. Machleidt and D.R. Entem. Chiral effective field the-
+     mers. Phys. Rev. Lett., 124:092502, Mar 2020. doi:                ory and nuclear forces. Phys. Rep., 503:1–75, 2011. doi:
+     10.1103/PhysRevLett.124.092502.                                   10.1016/j.physrep.2011.02.001.
+[46] M. Bender, G.F. Bertsch, and P.-H. Heenen. Global            [58] S.R. Stroberg, A. Calci, H. Hergert, J.D. Holt,
+     study of quadrupole correlation effects. Phys. Rev. C,            S.K. Bogner, R. Roth, and A. Schwenk. Nucleus-
+     73:034322, 2006. doi:10.1103/PhysRevC.73.034322.                  Dependent Valence-Space Approach to Nuclear Struc-
+[47] G.     Grams,     N.N.     Shchechilin,      A.   Sánchez-        ture. Phys. Rev. Lett., 118:032502, Jan 2017. doi:
+     Fernández, W. Ryssens, N. Chamel, and S. Goriely.                 10.1103/PhysRevLett.118.032502.
+     Skyrme–Hartree–Fock–Bogoliubov mass models on a 3D           [59] S.R. Stroberg, H. Hergert, S.K. Bogner, and J.D.
+     mesh: IV. Improved description of the isospin depen-              Holt. Nonempirical Interactions for the Nuclear Shell
+     dence of pairing. Eur. Phys. J. A, 61(2):35–, feb 2025.           Model: An Update. Annu. Rev. Nucl. Part. Sci., 69
+     ISSN 1434601X. doi:10.1140/epja/s10050-025-01503-x.               (Volume 69, 2019):307–362, 2019. ISSN 1545-4134. doi:
+[48] G. Grams, W. Ryssens, A. Sánchez-Fernández, N.N.                  10.1146/annurev-nucl-101917-021120.
+     Shchechilin, L. González-Miret Zaragoza, P. Demol,           [60] J. Simonis, S.R. Stroberg, K. Hebeler, J.D. Holt, and
+     N. Chamel, S. Goriely, and M. Bender. Skyrme-Hartree-             A. Schwenk. Saturation with chiral interactions and con-
+     Fock-Bogoliubov mass models on a 3D mesh: V. The                  sequences for finite nuclei. Phys. Rev. C, 96(1):014303,
+     N2LO extension of the Skyrme EDF, 2026. URL https:                2017. doi:10.1103/PhysRevC.96.014303.
+     //arxiv.org/abs/2601.05968.                                  [61] E. Leistenschneider et al. Dawning of the N = 32 Shell
+[49] D.R. Entem and R. Machleidt.             Accurate charge-         Closure Seen through Precision Mass Measurements of
+     dependent nucleon-nucleon potential at fourth order of            Neutron-Rich Titanium Isotopes. Phys. Rev. Lett., 120
+     chiral perturbation theory. Phys. Rev. C, 68:041001, Oct          (6):062503, 2018. doi:10.1103/PhysRevLett.120.062503.
+     2003. doi:10.1103/PhysRevC.68.041001.                        [62] N. Shimizu, T. Mizusaki, Y. Utsuno, and Y. Tsun-
+[50] K. Hebeler, S.K. Bogner, R.J. Furnstahl, A. Nogga,                oda. Thick-restart block Lanczos method for large-
+     and A. Schwenk. Improved nuclear matter calcula-                  scale shell-model calculations. Comput. Phys. Com-
+     tions from chiral low-momentum interactions. Phys.                mun., 244:372–384, 2019.        ISSN 0010-4655.      doi:
+     Rev. C, 83(3):031301, mar 2011. ISSN 0556-2813. doi:              10.1016/j.cpc.2019.06.011.
+     10.1103/PhysRevC.83.031301.                                  [63] T. Miyagi, S.R. Stroberg, P. Navrátil, K. Hebeler,
+[51] W.G. Jiang, A. Ekström, C. Forssén, G. Hagen, G.R.                and J. D. Holt. Converged ab initio calculations of
+     Jansen, and T. Papenbrock. Accurate bulk proper-                  heavy nuclei. Phys. Rev. C, 105(1):014302, 2022. doi:
+     ties of nuclei from A = 2 to ∞ from potentials with               10.1103/PhysRevC.105.014302.
+     ∆ isobars. Phys. Rev. C, 102:054301, Nov 2020. doi:          [64] B.C. He and S.R. Stroberg. Factorized approximation
+     10.1103/PhysRevC.102.054301.                                      to the in-medium similarity renormalization group IM-
+[52] V. Somà, P. Navrátil, F. Raimondi, C. Barbieri, and               SRG(3). Phys. Rev. C, 110:044317, Oct 2024. doi:
+     T. Duguet. Novel chiral Hamiltonian and observables               10.1103/PhysRevC.110.044317.
+     in light and medium-mass nuclei. Phys. Rev. C, 101:          [65] F. Hildenbrand, S. Elhatisari, Ulf-G. Meißner, H. Meyer,
+     014318, Jan 2020. doi:10.1103/PhysRevC.101.014318.                Z. Ren, A. Herten, and M. Bode. Lattice Calculation of
+[53] M. S. Antony, A. Pape, and J. Britz. Coulomb displace-            the Sn Isotopes near the Proton Dripline. Phys. Rev.
+     ment energies between analog levels for 3 ≤ A ≤ 239.              Lett., 136:062501, Feb 2026. doi:10.1103/n7nt-s64t.
+

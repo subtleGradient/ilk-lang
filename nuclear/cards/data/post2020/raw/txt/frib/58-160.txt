@@ -1,0 +1,27 @@
+                                         160 Ce
+
+
+
+     The first observation of 160 Ce was reported by Sumikama et al. in 2026 in “Expand-
+ing the Isotopic Frontier: Seven New Neutron-Rich Rare-Earth Isotopes Observed at
+RIKEN RI Beam bombarded a 4 mm thick beryllium target. Factory” (2026Su01). A
+345 MeV/nucleon 238 U beam from the RIBF accelerator complex and the fragments of
+interest were selected with theBigRIPS separator. They were identified by their time-
+of-flight, magnetic rigidity and energy loss. “Seven new isotopes, 152 Cs, 155 Ba, 158 La,
+159 Ce, 160 Ce, 173 Gd, and 175 Tb, were identified based on particle identification, the
+
+systematics of the measured production cross sections, and a significance test using
+p-values.” One event of 160 Ce was observed.
+
+2026Su01      T. Sumikama, N. Fukuda, T. Kubo, H. Suzuki et al., J. Phys. Soc. Jap.
+              95, 024202 (2026).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                            1
+

@@ -1,0 +1,101 @@
+{
+  "report": "full",
+  "readings": [
+    {
+      "y": 580.0,
+      "b": 0.0,
+      "s": 0.01,
+      "bounds": {
+        "residual_calibration": 0.01
+      },
+      "medium": "vacuum",
+      "unit": "nm",
+      "frame": "rest",
+      "feature": "single_family_or_unassigned"
+    },
+    {
+      "y": 410.3035039582776,
+      "b": 0.0,
+      "s": 0.01,
+      "bounds": {
+        "residual_calibration": 0.01
+      },
+      "medium": "vacuum",
+      "unit": "nm",
+      "frame": "rest",
+      "feature": "single_family_or_unassigned"
+    },
+    {
+      "y": 486.2637824690697,
+      "b": 0.0,
+      "s": 0.01,
+      "bounds": {
+        "residual_calibration": 0.01
+      },
+      "medium": "vacuum",
+      "unit": "nm",
+      "frame": "rest",
+      "feature": "single_family_or_unassigned"
+    },
+    {
+      "y": 520.0,
+      "b": 0.0,
+      "s": 0.01,
+      "bounds": {
+        "residual_calibration": 0.01
+      },
+      "medium": "vacuum",
+      "unit": "nm",
+      "frame": "rest",
+      "feature": "single_family_or_unassigned"
+    },
+    {
+      "y": 420.0,
+      "b": 0.0,
+      "s": 0.01,
+      "bounds": {
+        "rounding": 15.0
+      },
+      "medium": "vacuum",
+      "unit": "nm",
+      "frame": "rest",
+      "feature": "single_family_or_unassigned"
+    },
+    {
+      "y": 420.0,
+      "b": 0.0,
+      "s": 0.01,
+      "bounds": {
+        "rounding": 15.0
+      },
+      "medium": "vacuum",
+      "unit": "nm",
+      "frame": "rest",
+      "feature": "single_family_or_unassigned"
+    },
+    {
+      "y": 434.1630200616694,
+      "b": 0.0,
+      "s": 0.01,
+      "bounds": {
+        "residual_calibration": 0.01
+      },
+      "medium": "vacuum",
+      "unit": "nm",
+      "frame": "rest",
+      "feature": "single_family_or_unassigned"
+    },
+    {
+      "y": 656.4596063332441,
+      "b": 0.0,
+      "s": 0.01,
+      "bounds": {
+        "residual_calibration": 0.01
+      },
+      "medium": "vacuum",
+      "unit": "nm",
+      "frame": "rest",
+      "feature": "single_family_or_unassigned"
+    }
+  ]
+}

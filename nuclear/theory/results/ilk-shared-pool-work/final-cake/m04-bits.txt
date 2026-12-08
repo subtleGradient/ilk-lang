@@ -1,0 +1,2 @@
+before-100000-1/c vs after-2000-1/c: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True
+before-100000-1/c vs after-2000-1/c-1t: 165 matrices, 0 differ; solves equal True; B(E2) equal True; printout equal apart from times True

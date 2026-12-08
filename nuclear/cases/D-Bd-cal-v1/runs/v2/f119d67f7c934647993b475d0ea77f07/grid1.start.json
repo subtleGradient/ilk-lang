@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/nix/store/i5rmk5565kny01vrhrykdzm68j5pgbyz-python3-3.14.10-env/bin/python3",
+    "-B",
+    "/Users/lila/ilk-lanes/dbd-f119d67f7c934647993b475d0ea77f07/nuclear/cases/D-Bd-cal-v1/strict-forward/run.py",
+    "C",
+    "/var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/dbd-ui6u7io6",
+    "1",
+    "diagnostic"
+  ],
+  "cap_s": 120,
+  "time_ns": 1796595835295282000
+}

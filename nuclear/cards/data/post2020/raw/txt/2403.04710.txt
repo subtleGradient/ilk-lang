@@ -1,0 +1,987 @@
+                                            Isomeric states of fission fragments explored via Penning trap mass spectrometry at
+                                                                                   IGISOL
+                                                     A. Jaries,1, ∗ M. Stryjczyk,1, † A. Kankainen,1, ‡ L. Al Ayoubi,1, 2 O. Beliuskina,1 L. Canete,1, §
+                                                   R.P. de Groote,1, ¶ C. Delafosse,1, ∗∗ P. Delahaye,3 T. Eronen,1 M. Flayol,4 Z. Ge,5, 1 S. Geldhof,1, ††
+                                                    W. Gins,1 M. Hukkanen,1, 4 P. Imgram,6, ¶ D. Kahl,7, ‡‡ J. Kostensalo,8 S. Kujanpää,1 D. Kumar,5
+                                                I.D. Moore,1 M. Mougeot,1 D.A. Nesterenko,1 S. Nikas,1 D. Patel,9 H. Penttilä,1 D. Pitman-Weymouth,10
+                                                      I. Pohjalainen,1 A. Raggio,1 M. Ramalho,1 M. Reponen,1 S. Rinta-Antila,1 A. de Roubin,1, 4
+                                                    J. Ruotsalainen,1 P.C. Srivastava,9 J. Suhonen,1, 11 M. Vilen,1 V. Virtanen,1 and A. Zadvornaya1
+                                                                        1
+                                                                       University of Jyvaskyla, Department of Physics, Accelerator Laboratory,
+                                                                            P.O. Box 35(YFL) FI-40014 University of Jyvaskyla, Finland
+                                                                       2
+                                                                         Université Paris Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+                                                               3
+                                                                 GANIL, CEA/DSM-CNRS/IN2P3, Boulevard Henri Becquerel, 14000 Caen, France
+                                                        4
+                                                          Université de Bordeaux, CNRS/IN2P3, LP2I Bordeaux, UMR 5797, F-33170 Gradignan, France
+
+
+
+
+arXiv:2403.04710v3 [nucl-ex] 9 Jan 2025
+                                                                  5
+                                                                    GSI Helmholtzzentrum für Schwerionenforschung, 64291 Darmstadt, Germany
+                                                            6
+                                                              Institut für Kernphysik, Technische Universität Darmstadt, 64289 Darmstadt, Germany
+                                                                                   7
+                                                                                     Extreme Light Infrastructure – Nuclear Physics,
+                                                                          Horia Hulubei National Institute for R&D in Physics and Nuclear
+                                                                            Engineering (IFIN-HH), 077125 Bucharest-Măgurele, Romania
+                                                                          8
+                                                                            Natural Resources Institute Finland, FI-80100 Joensuu, Finland
+                                                             9
+                                                               Department of Physics, Indian Institute of Technology Roorkee, Roorkee 247667, India
+                                                   10
+                                                      Department of Physics and Astronomy, University of Manchester, Manchester M13 9PL, United Kingdom
+                                                                 11
+                                                                    International Centre for Advanced Training and Research in Physics (CIFRA),
+                                                                               P.O. Box MG12, 077125 Bucharest-Măgurele, Romania
+                                                                                              (Dated: January 10, 2025)
+                                                            The masses of 84 Br, 105 Mo, 115,119,121 Pd, 122 Ag, 127,129 In, 132 Sb and their respective isomeric
+                                                         states have been measured with the JYFLTRAP Penning trap mass spectrometer using the phase-
+                                                         imaging ion-cyclotron-resonance technique. The excitation energies of the isomeric states in 132 Sb
+                                                         and 119 Pd were experimentally determined for the first time, while for 84 Br, 115 Pd and 127,129 In, the
+                                                         precision of the mass values was substantially improved. In 105 Mo and 121 Pd there were no signs
+                                                         of a long-lived isomeric state. The ground-state measurements of 119 Pd and 122 Ag indicated that
+                                                         both are significantly more bound than the literature values. For 122 Ag, there was no indication of a
+                                                         proposed third long-lived state. The results for the N = 49 nucleus 84 Br and isomers close to doubly
+                                                         magic 132 Sn have been compared to the shell-model and the microscopic quasiparticle-phonon model
+                                                         calculations.
+
+
+                                                             I.      INTRODUCTION                               however, 10- [4] and 100-ns [3] lower limits are currently
+                                                                                                                adopted in the literature. There is also no upper half-
+                                            Nuclear isomers are long-living excited states of nuclei            life limit, with 180 Tam (Ex,lit. = 76.79(55) keV [5]) being
+                                          with half-lives ranging from nanoseconds to billions of               observationally stable [3].
+                                          years [1]. The first isomeric state was experimentally
+                                                                                                                   Properties of isomeric states are important in many
+                                          observed in 1921 in what is currently known as 234 Pa [1]
+                                                                                                                branches of physics. Two N = Z isomers, namely 26 Alm
+                                          by Hahn [2]. Since then, about 2000 isomers have been
+                                                                                                                and 38 Km , are used for the determination of the Vud el-
+                                          discovered [3, 4]. There is no clear cut-off half-life value
+                                                                                                                ement of the Cabibbo–Kobayashi–Maskawa matrix [6].
+                                          above which a given state is considered to be isomeric,
+                                                                                                                As it was demonstrated in Ref. [7], even a single mea-
+                                                                                                                surement of a nuclear structure property of 26 Alm has a
+                                                                                                                significant influence on the corrected Ft value. An ultra-
+                                          ∗ arthur.a.jaries@jyu.fi
+                                           † marek.m.stryjczyk@jyu.fi
+                                                                                                                low-lying 8.338(24)-eV isomer in 229 Th [8] is proposed to
+                                           ‡ anu.kankainen@jyu.fi                                               be used in a nuclear clock [9]. Isomeric yield ratios are
+                                           § Present address: Northeastern University London, Devon House,      important observables which are used to benchmark and
+                                            58 St Katharine’s Way, E1W 1LP, London, United Kingdom              validate theoretical models [10, 11]. Due to differences
+                                          ¶ Present address: KU Leuven, Instituut voor Kern- en Stralings-
+                                                                                                                in spin-parities and half-lives, isomers exhibit different
+                                            fysica, B-3001 Leuven, Belgium                                      decay patterns with respect to the ground state. This
+                                          ∗∗ Present address: Université Paris Saclay, CNRS/IN2P3, IJCLab,
+
+                                            91405 Orsay, France
+                                                                                                                results in an influence on astrophysics models [12–15],
+                                          †† Present address: GANIL, CEA/DRF-CNRS/IN2P3, B.P. 55027,            decay heat [16] as well as reactor antineutrino spectra
+                                            14076 Caen, France                                                  [17, 18]. It also enables studies of a spin dependence
+                                          ‡‡ Present address: Facility for Rare Isotope Beams, Michigan State
+                                                                                                                on an exotic β-delayed fission process [19]. Because of
+                                            University, East Lansing, MI, USA                                   the energy difference, additional decay channels might
+                                                                                                                                             2
+
+be open for isomeric states, for instance a proton decay                                                              4
+of 53 Com [20]. For some cases, the structure of the isomer
+                                                                         20
+                                                                                                         129
+                                                                                                               In +
+and the ground state might differ dramatically, resulting                                 m2.
+
+
+
+
+                                                                                                                       Number of detected ions
+in shape coexistence, as it was observed for 79 Zn [21, 22],
+98
+   Y [23], 185 Hg [24], 178,187 Au [25, 26] and 188 Bi [27].             10                                           3
+   The most accurate method to extract isomer excitation
+                                                                                                        m1.
+                                                                y (mm)
+energies comes from γ spectroscopy studies [3]. How-
+ever, for many isomeric states this method is hindered                    0                                           2
+as not all the isomers decay via an internal transition
+decay. In addition, experimental γ-spectroscopy tech-
+niques might favor production of a single state. For                     10                                           1
+these cases, mass measurements are a good alternative                              g.s.
+to determine excitation energies. There are several mass
+                                                                         20                            Cyclotron
+measurement techniques available for radioactive nuclei                                                Motion
+(see e.g. Refs. [28–30]) but the resolving power and ac-
+                                                                              20     10      0 10              20
+curacy they are able to reach can differ by orders of
+magnitude. To resolve low-lying isomers and to measure
+                                                                                          x (mm)
+reliably the isomer excitation energy, both high resolv-
+ing power and accuracy are necessary. The experimental          Figure 1. Projection of the cyclotron motion of 129 In ions
+technique which fulfils these criteria is Penning trap mass     onto the position-sensitive detector obtained with the PI-ICR
+spectrometry [31]. Thanks to the recent developments            technique using a phase accumulation time tacc = 208 ms.
+of the phase-imaging ion-cyclotron-resonance technique          The average excitation radius is indicated with the dashed
+(PI-ICR) technique [32, 33], the precision is comparable        circle and the position of the center spot with the + symbol.
+with γ spectroscopy. More importantly, this method al-
+lows to resolve states lying as close as 10 keV from each
+other [30, 34].                                                 products were stopped in a helium-filled gas cell oper-
+   Mass measurements of isomeric states have been al-           ating at a pressure of about 300 mbars. From there, they
+ready performed at the Ion Guide Isotope Separator On-          were transported by a gas flow into a sextupole ion guide
+Line (IGISOL) facility [35, 36] using the JYFLTRAP              [56] and accelerated by a 30-kV potential. Later, the
+double Penning trap [37]. The previously used time-             beam was purified with respect to its mass-over-charge
+of-flight ion-cyclotron-resonance technique (TOF-ICR)           ratio by a 55◦ dipole magnet and it was injected into
+[38, 39] enabled studies in Co [40], Cu [41], Zn [22], Y        the buffer gas-filled radio-frequency quadrupole cooler-
+[42, 43], Nb [42] and Cd [44] isotopic chains. However,         buncher [57]. Finally, the cooled and bunched beam was
+the resolving power was too low to measure isomers in           sent to the JYFLTRAP double Penning trap mass spec-
+Ru and Rh [45]. With the commissioning of the PI-ICR            trometer [37].
+method at JYFLTRAP [46, 47], we were able to remea-                In the first trap, the ions were cooled and mass-selected
+sure Rh and Ru isotopic chains [48, 49] as well as to           by means of the buffer-gas cooling technique [58]. In all
+extend our studies to other elements: Ag [50, 51], In [52–      the cases except for the 127 In ground state the purified
+54] and I [55]. Nevertheless, there are still several isomers   beam was transferred to the second trap and, after a
+whose excitation energy remains unknown or its precision        few ms of waiting, it was sent back to the first trap to
+is very low.                                                    undergo a second cooling. This additional step in the
+   In this work we are reporting the mass measure-              process enhances the cooling of the ion of interest, thus,
+ment of the species with isomeric states produced in            allows for a measurement with a better precision. Fi-
+proton-induced fission of 232 Th and nat U by using the         nally, a clean and cooled bunch of singly-charged ions
+JYFLTRAP double Penning trap. The relevance of the              was injected into the second trap. In there, in a homo-
+reported results is discussed from the nuclear structure        geneous magnetic field B = 7 T [37] the ion’s cyclotron
+point of view.                                                  frequency νc = qB/(2πm), which depends on the ion’s
+                                                                charge-over-mass ratio q/m, was determined using the
+                                                                PI-ICR technique [32, 33, 46, 47].
+         II.   EXPERIMENTAL METHODS                                In the PI-ICR method, the cyclotron frequency is ob-
+                                                                tained from phase differences between the ion’s cyclotron
+   The experiments were performed at the IGISOL facil-          and magnetron in-trap motions acquired during a phase
+ity [35, 36] in Jyväskylä, Finland. The radioactive ion         accumulation time tacc (see Fig. 1). The tacc value was
+beam was produced in fission of either 232 Th or nat U          chosen to avoid an overlap between the cyclotron mo-
+targets, both 15 mg/cm2 thick, induced by 25-MeV pro-           tion projections of an ion of interest and possible iso-
+tons. The thorium target was used to produce 84 Br,             baric contaminants, such as isomeric states or molecules.
+105
+    Mo and 119 Pd isotopes while the remaining species          In addition to the accumulation times used for measure-
+were produced using the uranium target. The fission             ments, spectra with few other tacc values were recorded
+                                                                                                                        3
+
+to unambiguously assign the observed states. To deter-          E (keV)
+                                                                   800
+mine precisely the magnetic field strength B, a cyclotron                                     84Br
+frequency of reference ions νc,ref was measured. During                    −
+                                                                          (7 )
+the reported experiments, the reference ions were either           700
+surface-ionized 133 Cs (MElit. = −88070.943(8) keV [59])                                                               3+
+and 85 Rb (MElit. = −82167.341(5) keV [59]), delivered                                                                 2+
+from the IGISOL offline surface ion source [60] as singly-                                                             6−
+                                                                   600                                                 4−
+charged ions, or isobaric species produced together with                                                               3−
+the ion of interest.                                                                                                   1+
+                                                                                                                       5−
+   The atomic mass M is connected to the frequency ratio           500
+                                                                                                                       7−
+r = νc,ref /νc between the singly-charged reference ions                                                               2+
+and the ions of interest:
+                                                                   400     1+                                          3−
+                M = r(Mref − me ) + me ,                 (1)
+
+where Mref and me are the atomic mass of the refer-                300
+ence and the mass of a free electron, respectively. For
+the cases where the reference ion was an isobaric species,
+the energy difference between them, Q, was extracted as            200    (6−)
+follows:
+
+                Q = (r − 1)[Mref − me ]c2 ,              (2)       100
+
+
+with c being the speed of light in vacuum.
+   To account for the temporal fluctuations of the mag-              0     2−                                          2−
+                                                                                   Exp.                  jun45
+netic field, the measurements of the ion of interest and
+the reference ion were alternated. The contribution from
+electron binding energies have been neglected as it is          Figure 2. Comparison experimental and theoretical excited
+                                                                states in 84 Br up to 800 keV. The experimental data is
+of the order of a few eV. To account for the ion-ion
+                                                                adapted from Ref. [69] based on the isomer excitation en-
+interaction, a count-rate class analysis was performed          ergy measured in this work, indicated in red.
+[47, 61, 62]. For cases where it was not statistically feasi-
+ble, namely 105 Mo and 129 In, the count rate was limited
+to one detected ion per bunch. The systematic uncertain-
+                                                                the mass is deduced from a single β-decay measurement
+ties due to the magnetron phase advancement and the
+                                                                of 84 Brm to 84 Kr [68].
+angle error, as well as the temporal magnetic field fluctu-
+                                                                   In this work, the ground-state mass was measured
+ation of δB/B = 2.01(25) × 10−12 min−1 × δt, where δt
+                                                                against 85 Rb with 380 ms accumulation time. The ex-
+is the time between the measurements, were taken into
+                                                                tracted mass-excess value, ME = −77767.1(16) keV, is in
+account [47]. For cases measured against the 133 Cs+ or
+85                                                              agreement with AME20 (MElit. = −77783(40) keV [59])
+   Rb+ reference ions, a mass-dependent uncertainty of
+                                                                but it is 25 times more precise.
+δr/r = −2.35(81) × 10−10 /u × (Mref − M ) and a resid-
+ual systematic uncertainty of δr/r = 9 × 10−9 were also            To determine the isomer excitation energy, three
+added [47].                                                     different accumulation times, 250, 260 and 380 ms
+                                                                were tested and the final measurement was per-
+                                                                formed with tacc = 380 ms. The extracted value,
+                                                                Ex = 193.6(15) keV, is 116(100) keV lower than the liter-
+         III.   RESULTS AND DISCUSSION
+                                                                ature (Ex,lit. = 310(100) keV [3]) and it is 67 times more
+                                                                precise.
+   The summary of the measured states and a comparison             In order to better understand the underlying structure,
+with the literature [3, 59] is presented in Table I. In the     shell model calculations with the jun45 interaction [70]
+following subsections, each case is discussed in detail.        using kshell code [71, 72] were performed. The com-
+                                                                parison between the theoretical and experimental results
+                              84
+                                                                is presented in Fig. 2. The calculated negative-parity
+                         A.        Br                           states do not reproduce the experimental data. While
+                                                                the predicted 2− ground state is in agreement with the
+  All of the N = 49 isotones lying between Z = 28 and           literature [68], the properties of the isomer are not re-
+Z = 50 have at least one isomeric state [3, 66]. In 84 Br,      produced. The theory suggests that it is a 7− state and
+two long-lived states are known. The mass of the ground         its excitation energy is overestimated by about 300 keV.
+state is deduced from two β-decay studies, 84 Se to 84 Br       The energy of the only known low-lying positive-parity
+[67] and 84 Br to 84 Kr [68], while in case of the isomer,      state, the 1+1 state, is reproduced relatively well.
+                                                                                                                                4
+
+
+Table I. The frequency ratios (r = νc,ref /νc ), corresponding mass-excess values (ME) and isomer excitation energies (Ex )
+measured in this work using the listed reference ions (Ref.) and a selected accumulation time (tacc ). The literature mass-excess
+values (MElit. ) and isomer excitation energies (Ex,lit. ) are from AME20/NUBASE20 [3, 59]. The differences Diff. = ME − MElit.
+are provided for comparison. All of the spin-parity assignments J π and half-lives T1/2 are taken from the NUBASE20 evalua-
+tion [3] with an exception of 119 Pdgs,m for which the half-lives are taken from Ref. [63]. The (3+ ) state in 122 Ag is deemed to
+be non-existent, see text for details. Parentheses indicate a tentative spin-parity assignment whilst # denotes values based on
+systematics.
+Nuclide J π         T1/2              tacc r = νc,ref /νc
+                                     Ref.                    ME            MElit.       Ex         Ex,lit.   Diff.
+                                      (ms)                   (keV)         (keV)        (keV)      (keV)     (keV)
+84
+   Br    2−       31.76(8) m 85 Rb    380 0.988 278 629(20) −77 767.1(16) −77 783(40)                        16(40)
+84
+   Brm (6)−       6.0(2) m    84
+                                 Br   380 1.000 002 476(19) −77 573.5(22) −77 470(100) 193.6(15) 310(100) −104(100)
+105           −               133
+    Mo (5/2 ) 36.3(8) s           Cs 500 0.789 409 786(14) −77 332.8(21) −77 331(9)                          −2(9)
+115
+    Pd   (1/2)+ 25(2) s       133
+                                  Cs 782.2 0.864 626 613(14) −80 420.5(18) −80 426(14)                       6(14)
+115
+    Pdm (7/2− ) 50(3) s       133
+                                  Cs 782.2 0.864 627 314(19) −80 333.7(23) −80 337(14)  86.8(29) 89.21(16) 3(14)
+119
+    Pd   3/2+ # 0.88(2) s     119
+                                  Pdm 284 0.999 998 203(27) −71 609.7(42) −71 407(8)                         −203(9)
+119
+    Pdm 11/2− # 0.85(1) s     133
+                                  Cs 284 0.894 796 098(23) −71 410.6(29) −71 110(150)# 199.1(30) 300(150)# −301(150)#
+121
+    Pd   3/2+ # 290(1) ms 133 Cs 329 0.909 886 693(30) −66 181.4(37) −66 182(3)                              1(5)
+122
+    Ag   (3+ )    529(13) ms -        -    -                 non-existent −71 110(40)
+122
+    Agm1 (1− )    550(50) ms 133 Cs 200 0.917 370 167(42) −71 220.2(52) −71 030(60)# 0             80(50)# −190(60)#
+122
+    Agm2 (9− )    200(50) ms 122 Ag 200 1.000 002 674(44) −70 916.5(72) −71 030(60)# 303.7(50) 80(50)# 114(60)#
+127
+    In   9/2+     1.086(7) s  133
+                                  Cs 450 0.954 945 243(10) −76 891.2(13) −76 880(10)                         −11(10)
+127 m1       −
+    In   1/2 # 3.618(21) s 127 In     450 1.000 003 450(42) −76 483.3(52) −76 486(15)   407.9(50) 394(18)a 3(16)
+127 m2
+    In   (21/2− ) 1.04(10) s  127
+                                  In  450 1.000 014 622(10) −75 162.5(18) −75 110(40)b 1728.7(12) 1770(40)c −53(40)
+129 m1       −                129
+    In   1/2      1.23(3) s       In  208 1.000 003 739(50) −72 385.8(63) −72 384.2(20) 449.1(59) 450.73(16) −2(7)
+129 m2
+    In   (23/2− ) 670(100) ms 129 In  208 1.000 013 711(28) −71 188.3(39) −71 180(50)   1646.6(33) 1650(50) −8(50)
+132
+    Sb   (4)+     2.79(7) m   133
+                                  Cs 471 0.992 544 008(21) −79 629.6(27) −79 635.3(25)                       6(4)
+132
+    Sbm (8− )     4.10(5) m   132
+                                  Sb 471 1.000 001 134(16) −79 490.3(33) −79 490(50)# 139.3(20) 150(50)#d 0(50)#
+a Also 408.0(3) keV in Ref. [64] and 406(12) keV in Ref. [65].
+b Also −75 126(36) keV in Ref. [65].
+c Also 1744(9) keV in Ref. [65].
+d Also 153(14) keV in Ref. [44].
+
+
+
+
+   The dominant configuration of the 2− ground state and           used in Ref. [77], it would not have been possible to re-
+the 7− state in the shell model calculations consists of an        solve two states with an energy difference below 400 keV.
+unpaired proton on the f5/2 shell and an unpaired neu-             While only one state was present in the laser spectroscopy
+tron on the g9/2 shell. However, for the 6− state, the main        experiment performed at IGISOL with radioactivity pro-
+configuration is πp3/2 ⊗ νg9/2 . Since the isomeric spin-          duced in 33-MeV proton-induced fission of nat U [78], the
+parity is tentative and based on a single β-decay study            authors claim that the statistics obtained for this case
+[68], further studies, for instance a laser spectroscopy ex-       was limited.
+periment, are needed to determine the nuclear spin and
+the magnetic moment which can validate our calcula-
+tions.                                                                In this work we searched for a possible new isomeric
+                                                                   state using the PI-ICR technique. Only one state was
+                                                                   observed, see Fig. 3, and its mass was measured against
+                                                                   133
+                                   105
+                                                                       Cs with a 500-ms accumulation time. The extracted
+                           B.            Mo                        mass-excess value, ME = −77332.8(21) keV, is in agree-
+                                                                   ment with the AME20 value (MElit. = −77331(9) keV
+   The decay of 105 Mo has been studied in several exper-          [59]) which is based mostly on the previous JYFLTRAP
+iments [73–76] but there are discrepancies in the deter-           measurement [77]. However, our refined result is four
+mined half-lives. In particular, in Ref. [75], where the           times more precise. Considering that the mass of 105 Mo
+105
+    Mo nuclei were produced in thermal neutron-induced             from this work and from Ref. [77] differ by only 2(9) keV
+fission of 235 U, two groups of half-lives, around 30 and          despite different target material used (232 Th in this work,
+                                                                   nat
+50 s, were obtained. A possible explanation might be the               U in Ref. [77]), it is unlikely an isomer exists. At the
+presence of an isomer. However, in the TOF-ICR mass                same time, if it exists and its production rate is at least
+measurement performed at IGISOL, during which the ra-              10% of the one of the ground state, the upper limit for the
+dioactivity was produced with 25-MeV proton-induced                excitation energy can be estimated to be 25 keV based
+fission of nat U, only one state was observed [77]. With           on the experimental conditions and the utilized accumu-
+the limited resolving power of the TOF-ICR technique               lation time.
+                                                                                                                                                                 5
+
+                                                         3                                                                              12
+         20
+                                             105
+                                                   Mo+                                      20
+                                                                                                                           119
+                                                                                                                              Pd+
+                                                                                                             g.s.                       10
+
+
+
+
+                                                         Number of detected ions                                                            Number of detected ions
+         10                                              2                                  10                                          8
+
+y (mm)    0                                                                        y (mm)    0                                          6
+
+         10                                              1                                  10                                          4
+                                                                                                              m.         Cyclotron
+                                                                                                                                        2
+         20                              Cyclotron                                          20                           Motion
+                                         Motion
+                                                                                                 20     10      0 10          20        0
+              20     10      0 10                  20                                                        x (mm)
+                          x (mm)
+Figure 3. Projection of the cyclotron motion of 105 Mo ions                        Figure 4. Projection of the cyclotron motion of 119 Pd ions
+onto the position-sensitive detector obtained with the PI-ICR                      onto the position-sensitive detector obtained with the PI-ICR
+technique using a phase accumulation time tacc = 500 ms.                           technique using a phase accumulation time tacc = 284 ms.
+The average excitation radius is indicated with the dashed                         The average excitation radius is indicated with the dashed
+circle and the position of the center spot with the + symbol.                      circle and the position of the center spot with the + symbol.
+Only one state is present.
+
+
+                          115,119,121
+                                                                                   ergy was determined to be Ex = 199.1(30) keV. It
+                     C.                 Pd                                         is in agreement with the NUBASE20 extrapolation
+                                                                                   (Ex,lit. = 300(150)# keV [3]) but below the lower limit
+   There are two known long-lived states in 115 Pd and                             of 240 keV proposed in Ref. [63].
+the isomer excitation energy, Ex,lit. = 89.21(16) keV,                                Our new result yields a ground-state mass excess
+is known precisely from γ-spectroscopy studies [3, 69].                            of ME = −71609.7(42) keV for 119 Pd.            It is thus
+The masses of both states have been previously mea-                                found to be 203(9) keV more bound than in literature
+sured at JYFLTRAP using the TOF-ICR method [45].                                   (MElit. = −71407(8) keV [59]). We note that the cur-
+However, due to the low excitation energy of the iso-                              rently known ground-state mass of 119 Pd [45, 59] corre-
+mer, which was at the edge of the resolving power,                                 sponds exactly to the mass of the isomeric state reported
+an additional uncertainty was added to the final re-                               in this work. This fact suggests that in the previous study
+sult [45]. In this work, both states were measured us-                             [45] only the isomeric state was measured.
+ing the PI-ICR method against 133 Cs. The extracted
+mass-excess values, ME(115 Pdgs ) = −80420.5(18) keV                                  The mass of 121 Pd was measured previously at
+and ME(115 Pdm ) = −80333.7(23) keV, agree with the                                JYFLTRAP using the TOF-ICR method [79]. How-
+previous measurements but they are eight and six times                             ever, considering the presence of long-lived isomers in
+                                                                                   115,117,119
+more precise, respectively. The extracted isomer exci-                                         Pd [3], as well as the proposed long-lived β-
+tation energy, Ex = 86.8(29) keV, also agrees with the                             decaying isomers in 123,125 Pd [3, 80], we remeasured
+                                                                                   121
+literature [3].                                                                        Pd using the PI-ICR technique as it provides bet-
+   An isomeric state in 119 Pd was observed for the first                          ter resolving power. Only one state was observed
+time in the β-decay study performed at IGISOL [63].                                in this work, see Fig. 5. The measured mass-excess
+In addition to the γ rays associated with the β decay of                           value, ME = −66181.4(37) keV, agrees with the litera-
+two states in 119 Pd, γ-ray transitions uncorrelated with β                        ture (MElit. = −66182(3) keV [3]). If the isomeric state
+particles were observed. Their presence was proposed to                            exists, has a half-life of the same order of magnitude as
+be associated with an internal transition decay of 119 Pdm                         the ground state and a fission yield is at least 40% of
+and it might suggest that the isomer excitation energy is                          the one of the ground-state, its excitation energy would
+at least 240 keV [63].                                                             be below 35 keV. This estimation is made considering
+                                                                                   the experimental conditions and the used accumulation
+   In this work, two states were observed in 119 Pd (see
+                                                                                   time. We note that if the half-life of the hypothetical
+Fig. 4). The isomeric state was measured against
+133                                                                                isomer is shorter, the production yield needs to be larger
+    Cs+ ions with a 284-ms accumulation time. The ex-
+                                                                                   to compensate for the decay losses.
+tracted mass, ME = −71410.6(29) keV, differs from the
+NUBASE20 extrapolation (MElit. = −71110(150)# keV                                   To analyze the influence of the new mass values on the
+[3]) by 301(150)# keV. The isomer excitation en-                                   mass trends in palladium, we calculated the two-neutron
+                                                                                                                                                       6
+
+                                                            2                                                       Mass number A
+         20
+                                             121
+                                                   Pd   +
+                                                                                                        111 113 115 117 119 121 123 125
+                                                                                                  15 (a)
+
+
+
+
+                                                            Number of detected ions
+                                                                                                                    This work                 AME20
+                                                                                                                    This work + RIKEN
+         10                                                                                       14
+                                                                                                  13
+y (mm)
+                                                                                      S2n (MeV)
+          0                                                 1                                     12
+         10                                                                                       11
+                                                                                                  10
+         20                                Cyclotron
+                                           Motion                                                  9
+              20      10      0 10                 20                                             1.0 (b)
+                           x (mm)
+Figure 5. Projection of the cyclotron motion of 121 Pd ions
+                                                                                                  0.8
+
+                                                                                      2n (MeV)
+onto the position-sensitive detector obtained with the PI-ICR
+technique using a phase accumulation time tacc = 329 ms.                                          0.6
+The average excitation radius is indicated with the dashed
+circle and the position of the center spot with the + symbol.
+                                                                                                  0.4
+separation energies S2n :                                                                         0.2 Z = 46 (Pd)
+   S2n (Z, N ) = ME(Z, N − 2) − ME(Z, N ) + 2MEn , (3)                                               65 67 69          71     73        75   77   79
+                                                                                                                 Neutron number N
+and the two-neutron shell-gap energies δ2n :
+          δ2n (Z, N ) = S2n (Z, N ) − S2n (Z, N + 2),                    (4)           Figure 6. A comparison of a) two-neutron separation ener-
+                                                                                       gies S2n and b) two-neutron shell-gap energies δ2n for the Pd
+where ME(Z, N ) is a mass excess of a nucleus with given                               isotopic chain between AME20 [59] and the results from this
+proton (Z) and neutron (N ) numbers and MEn is the                                     work. In addition, a mass value for 123 Pd measured at RIKEN
+mass excess of a free neutron. The mass trends can re-                                 [83] was added for comparison. The empty symbols indicate
+veal information regarding changes in nuclear structure                                that the value is partially or fully based on the AME20 ex-
+of the ground state, such as shell closures or an onset of                             trapolations.
+deformation [28, 81, 82]. The comparison of results from
+this work and AME20 is presented in Fig. 6.
+   A significant staggering of the S2n values around                                   Fig. 7. The phase-accumulation time tacc in the PI-ICR
+N = 73 and N = 75 disappears completely when the                                       measurement was varied from 50 to 200 ms and, for the
+refined 119 Pd ground-state mass value is included, see                                final measurement, tacc = 200 ms was selected.
+Fig. 6a. This effect is better visible when analysing the                                 The ground state was measured against 133 Cs and its
+δ2n curve, see Fig. 6b. With the new mass value the trend                              mass value, ME = −71220.2(52) keV, is 110(40) keV
+becomes more linear and two strong peaks at N = 71 and                                 more bound than in AME20 [59]. The isomer excitation
+N = 73 disappear. These results indicate an absence of                                 energy, Ex = 303.7(50) keV, is 224(50) keV higher than
+significant structural changes around N = 73. We note                                  the NUBASE20 extrapolation (Ex,lit. = 80(50)# keV
+that a peak in the S2n curve at N = 77 and a drop in the                               [3]).
+δ2n curve at N = 75 disappear when the updated mass                                       It should be noted that the AME20 value is based
+value of 123 Pd from Ref. [83] is used.                                                on the ISOLTRAP measurement reported in Ref. [84].
+                                                                                       However, the procedure for unresolved isomeric mix-
+                                                                                       tures [30] has been applied in AME20 and therefore, the
+                                122
+                           D.         Ag                                               AME20 value differs from the original mass-excess value
+                                                                                       of ME = −71066(17) keV [84]. Nevertheless, the litera-
+  Three long-lived states in 122 Ag are reported in the                                ture mass value lies in between the masses of the ground
+NUBASE20 [3] and the ENSDF [69] evaluations. The                                       state and the isomer. This behavior indicates that an un-
+excitation energies of the two isomers are unknown and                                 resolved mixture was measured and it is consistent with
+the order of all three states is uncertain. In our mea-                                other studies of low-lying isomeric states [48, 49].
+surements only two long-lived states were observed, see                                   An apparent absence of the third state can be ex-
+                                                                                                                                                7
+
+                                                                                   the beam contained a mixture of isomers, as explicitly
+         20
+                                        122
+                                           Ag+       10                            stated in Ref. [90].
+                           g.s.
+
+
+
+
+                                                         Number of detected ions
+                                                                                      In this work, the difference between the isomeric state
+
+         10                                          8                             and the ground state decay constants ∆λ = λm − λgs
+                                                                                   was extracted by varying waiting times (from 0 to 0.5
+                                                                                   s) in the cooler before injecting the beam into the Pen-
+                                                     6
+y (mm)    0                                                                        ning traps. The obtained difference, ∆λ = 1.1(3) 1/s, is
+                                                                                   in good agreement with ∆λ = 2.2(9) 1/s extracted from
+                                                     4                             the half-lives reported in Ref. [87] and ∆λ = 1.5(5) 1/s
+         10                                                                        extracted from the values in Ref. [91].
+                              m.                     2                                The isomeric ratio of both spots observed on the PI-
+                                                                                   ICR plot is close to 1. However, the half-life of the high-
+         20                           Cyclotron
+                                      Motion                                       spin state is shorter than the low-spin state [87] and,
+              20     10      0 10          20        0                             in addition, it is shorter than the measurement cycle
+                                                                                   (t ≈ 470 ms). After correcting for the decay losses, the
+                          x (mm)                                                   yield of the high-spin state is higher, in line with Ref. [10].
+                                                                                      Considering the presented facts, we assign the ground-
+Figure 7. Projection of the cyclotron motion of 122 Ag+ ions                       state as a low-spin (1− ) state with T1/2 = 550(50) ms
+onto the position-sensitive detector obtained with the PI-ICR                      and the isomer as the high-spin (9− ) state with
+technique using a phase accumulation time tacc = 200 ms.                           T1/2 = 200(50) ms. We also deem the (3+ ) state with
+The average excitation radius is indicated with the dashed                         T1/2 = 529(13) ms to be non-existent.
+circle and the position of the center spot with the + symbol.
+
+                                                                                                                127,129
+                                                                                                           E.             In
+plained by a small energy difference (≤ 25 keV) between
+either of the two states or a small production cross sec-                            127,129
+                                                                                              In isotopes have very high spin isomeric states,
+tion in fission (≤ 3% of the ground-state yield). However,                         (21/2− ) and (23/2− ), respectively. They were observed
+a more likely explanation, as detailed below, is that there                        for the first time at the OSIRIS facility in Studsvik
+are only two long-lived states present in 122 Ag, a low-spin                       [92] and their excitation energies in the previous edi-
+ground state and a high-spin isomer.                                               tions of AME, Ex,lit. (127 Inm2 ) = 1870(60) keV and
+   According to the NUBASE20 and ENSDF evaluations                                 Ex,lit. (129 Inm2 ) = 1660(50) keV [93], have been estab-
+[3, 69], the three β-decaying states are tentatively as-                           lished by measuring their total decay energies. Two
+signed spins and parities 3+ , 1− and 9− . The 3+ as-                              recent 127 Inm2 excitation energy measurements per-
+signment for the ground state comes from the β-decay                               formed at TITAN in TRIUMF showed significant de-
+study [85] where large β-feedings and low log(f t) values                          viations from the literature and from each other, with
+to the 2+ and 4+ states in 122 Cd were observed. How-                              1697(49) keV reported in Ref. [94] and 1744(9) keV in
+ever, in that work a beam of 122 Ag, which was produced                            Ref. [65]. In addition, in Ref. [65] the excitation en-
+in neutron-induced fission, was not isomerically purified.                         ergy of 129 Inm2 , 1649(82) keV, was measured. While it is
+More recent experimental studies, which have used simi-                            in agreement with the literature, the precision is limited
+lar production mechanisms [86, 87], indicated a presence                           due to a presence of another long-lived state.
+of two long-lived states in the beam. Thus, the 3+ spin                               In this work, the ground-state mass of 127 In was mea-
+assignment based on the log(f t) values is not correct.                            sured against 133 Cs while both isomeric states were mea-
+   The analysis of the half-lives further supports the two-                        sured against the ground state. For all cases, the ac-
+state hypothesis. The 3+ -level half-life of 0.529(13) s                           cumulation time was 450 ms. The extracted ground-
+[69] is an average of two β-delayed neutron measurements                           state mass value, ME = −76891.2(13) keV is 11 keV more
+[88, 89]. However, in the in-source laser spectroscopy                             bound and eight times more precise than in AME20
+study performed at ISOLDE [87], two long-lived states                              [59]. The excitation energy of the first isomeric state,
+in 122 Ag were observed and both of them are β-delayed-                            Ex = 407.9(50) keV, is in agreement with the NUBASE20
+neutron emitters. Therefore, since there was no isomeric                           value (Ex,lit. = 394(18) keV [3]) as well as with the re-
+purification in Refs. [88, 89], the half-life has had two                          sults from TITAN (406(12) keV [65]) and with the more
+components and the ENSDF average is of an unknown                                  precise value from the 127 Cd β-decay spectroscopy study
+mixture.                                                                           performed at IGISOL (408.0(3) keV [64]).
+   There are two more half-life measurements reported in                              The excitation energy of the second isomeric state
+the literature, 0.48(8) s [85] and 0.357(24) s [90]. Both of                       from this work, Ex = 1728.7(12) keV, is 41(40) keV lower
+them are in between 0.20(5) s and 0.55(5) s, reported in                           than the NUBASE20 value [3] which is weighted 58% on
+the laser spectroscopy study [87] for the high- and low-                           the TITAN measurement [94] and 42% on the β-decay
+spin states, respectively, as well as in between 0.29(5) s                         OSIRIS study [30, 92]. It is also 15(9) keV lower than
+and 0.8(2) s, reported in Ref. [91]. This indicates that                           the more recent TITAN value [65].
+                                                                                                                                8
+
+   The excitation energies of the first and the sec-             E (keV)                        127In
+                                                                   2500
+ond isomeric states in 129 In were measured against
+                                                                                                         21/2−
+the ground state with 208 ms accumulation time.
+The extracted values, Ex (129 Inm1 ) = 449.1(59) keV and                                                                 21/2−
+                                                                   2000
+Ex (129 Inm2 ) = 1646.6(33) keV, respectively, are both in
+agreement with NUBASE20 [3] as well as the TITAN                           (21/2−)
+measurement [65]. In addition, in the case of 129 Inm2 ,
+                                                                   1500
+our result is 15 times more precise. It should be noted
+that since the masses of the second and the third iso-
+meric states are connected via a 281-keV γ-ray transi-
+                                                                   1000
+tion [3, 95], our refined mass value of 129 Inm2 leads to
+an improved precision for the 129 Inm3 excitation energy,                                                                1/2−
+Ex (129 Inm3 ) = 1927.6(33) keV.
+                                                                    500
+   The excitation energies of the 1/2− states, the 21/2−                     1/2−
+                                                                                                         1/2−
+state in 127 In and the 23/2− and the 29/2+ states in
+129
+    In were calculated within the shell-model framework               0      9/2+                        9/2+            9/2+
+with the SNET interaction [96, 97] and the kshell code.                                Exp.    SNET              MQPM
+To make the calculations more feasible, the valence space
+was truncated by allowing only up to two protons onto            Figure 8. Comparison of experimental and theoretical iso-
+the πg7/2 shell and by completely restricting neutron ex-        meric states in 127 In. States measured in this work are indi-
+citations across the N = 50 magic number.                        cated in red.
+   In the case of the shell model, the success in predict-
+ing the relative order of states in an odd-mass nucleus is       E (keV)
+based on the original fitting scheme of the adopted single-        3500                         129In
+particle orbitals and the two-body interaction. In the                                                                   29/2+
+case of the SNET interaction, the single-particle energies         3000
+
+(SPE) and two-body matrix elements (TBME) for the                                                        23/2−
+                                                                   2500
+proton-proton interaction below Z = 50 (π0f5/2 , π1p3/2 ,
+π1p1/2 , and π0g9/2 orbitals) were obtained from a least-                                                29/2+           23/2−
+                                                                   2000 (29/2+ )
+squares fit to energy levels of the N = 50 isotones [98].
+The neutron-neutron interaction above N = 50 (ν0g7/2 ,                     (23/2−)
+                                                                   1500
+ν1d5/2 , ν1d3/2 , ν2s1/2 , and ν0h11/2 orbitals) was con-
+structed starting with a set of TBME obtained from a               1000
+similar least-squares fit to the N = 82 isotones with a                                                                  1/2−
+132
+    Sn core [99] in which the protons fill the same set of or-      500      1/2   −
+bitals as do the neutrons outside of the 100 Sn core. Then,                                              1/2−
+a calculated Coulomb interaction was subtracted and the               0      9/2+                        9/2+            9/2+
+resulting TBME was scaled by a factor of (132/100)0.3 .                                Exp.    SNET              MQPM
+   The proton-neutron interaction is basically con-
+structed from a G-matrix interaction and expressed as a          Figure 9. Comparison of experimental and theoretical iso-
+superposition of one-boson-exchange potential (OBEP)             meric states in 129 In. The excitation energy of the (29/2+ )
+type functions, whose oscillator matrix elements fit the         isomer is based on the internal transition energy reported in
+G-matrix elements derived from the Paris potential [100].        Ref. [95]. States measured in this work are indicated in red.
+The G-matrix elements can explain the low-energy prop-
+erties (around the Fermi surface), while the behavior of
+a G-matrix interaction at higher angular momenta fails           in the odd-mass nucleus are relatively well reproduced,
+sometimes, as can be seen in Figs. 8 and 9.                      as in the present case.
+   Additional calculations were performed within the mi-            For 127 In, the MQPM states were created by coupling
+croscopic quasiparticle-phonon model (MQPM) frame-               a proton quasiparticle to 128 Sn, which was used as the
+work [101, 102]. The MQPM is based on the quasi-                 reference nucleus for which the QRPA calculation was
+particle random-phase approximation (QRPA) for even-             carried out, while for 129 In the neighboring 130 Sn served
+even nuclei [103] and an extra proton (neutron) quasi-           as the reference nucleus. In the QRPA calculation for
+particle is coupled to the QRPA excitations using the            128
+                                                                     Sn, the phonon energies were 0.965 MeV (2+     1 ), 1.936
+residual Hamiltonian [101] in order to access proton-odd         MeV (5−                     −                        +
+                                                                          1 ), 1.830 MeV (71 ) and 2.746 MeV (101 ), cor-
+                                                                                                    128
+(neutron-odd) nuclei. MQPM has the advantage that                responding to the experimental         Sn states 1.169 MeV
+when the energy spectrum of the neighboring even-even            (2+ ), 2.121 MeV (5− ), 2.092 MeV (7− ) and 2.434 MeV
+reference nucleus is well reproduced by adjusting the            (10+ ), respectively [69]. For 130 Sn, the phonon energies
+                                                                                                        −                  −
+residual Hamiltonian, then the three-quasiparticle states        were 1.255 MeV (2+  1 ), 2.281 MeV (51 ), 2.047 MeV (71 ),
+                                                                                                                        9
+
+and 3.081 MeV (10+   1 ), corresponding to the experimen-      E (keV)
+                                                                                           132Sb
+tal 130 Sn states 1.221 MeV (2+ ), 2.085 MeV (5− ), 1.947         600
+MeV (7− ) and 2.434 MeV (10+ ), respectively [69]. The                                                             4+
+relatively high energy for the 10+              130                                                                3+
+                                   1 phonon in      Sn may
+partially explain why the isomeric state 29/2+ is notably                (3+)                                      2+
+                                                                  500                                              3−
+above the experimental value, while the other states, also               (3−)
+consistently above the corresponding experimental val-                                                             4−
+ues, are closer to the measured energies.                                (2)+
+                                                                  400    (4−)
+                                                                                                                   5−/7−
+                             132
+                                                                                                                   6−
+                        F.         Sb                             300
+
+                                                                         (6−)                                      5+
+                                                                                                                   8−
+  The 132 Sb isotope lies in the direct vicinity of the
+doubly magic 132 Sn nucleus. Despite the two long-lived           200
+states being known since 1956 [3], the isomer excitation                 (5+)
+energy remains unknown. In this work, both long-lived                    (8−)
+states were measured with 471 ms accumulation time.                                                                3+
+The mass of the ground state, ME = −79629.6(27) keV,              100      +
+                                                                         (3)
+was measured against 133 Cs and it is 6(4) keV less bound
+than the AME20 value [59]. The isomer excitation
+energy, (Ex = 139.3(20) keV), was measured against                  0    (4)+                                      4+
+the ground state. Our result is in agreement with the                            Exp.               sn100pn
+NUBASE20 extrapolation (Ex,lit. = 150(50)# keV [3])
+as well as a preliminary value of 153(14) keV reported in      Figure 10. Comparison experimental and theoretical excited
+Ref. [44].                                                     states in 132 Sb up to 600 keV. The experimental data is
+   The (8− ) isomer lies 115.2(20) keV below the (6− )         adapted from Ref. [69] based on the isomer excitation en-
+                                                               ergy measured in this work, indicated in red.
+254.5(3) keV state. Thus, it can be expected that these
+two levels are connected by an E2 γ-ray transition. A
+dedicated β-decay study to search for this transition
+might be of interest from an astrophysical point of view,                       IV.   CONCLUSIONS
+since the population of the isomer in 132 Sn decay would
+change the release of energy over time [13].
+                                                                  In this work we have reported mass values of eight
+   Excited states in 132 Sb were calculated within the shell   ground states and nine isomeric states. Many of the
+model framework using the sn100pn interaction [104] and        studied nuclei are located near closed neutron shells at
+the kshell code. The experimental results are repro-           N = 50 and N = 82 and therefore provide valuable in-
+duced relatively well by the theory, see Fig. 10. While        puts to benchmark theoretical models. For the N = 49
+the energy differences between the calculated states are       nucleus 84 Br, we have improved the precision of the
+slightly larger compared to the experimental data, the         isomeric-state excitation energy by almost two orders of
+order is maintained and all the low-lying states are re-       magnitude. The shell-model calculations with the jun45
+produced. We note that shell model predicts two states         interaction correctly obtain 2− as the ground-state spin,
+at around 350 keV, 5− and 7− , which were not observed         however, the isomer is predicted to be 7− and not (6− ) as
+experimentally. However, the experimental data for this        evaluated in NUBASE20. Further experiments, to verify
+nucleus is quite limited as it was studied only via β decay    the spin-parity of the isomer would be welcome in future,
+[105] and spontaneous fission [106]. At the same time, the     e.g. via laser spectroscopy.
+fact that the excitation energy of the (8− ) isomer is re-        We have also determined five isomeric states in the
+produced relatively well benchmarks the used interaction       region close to doubly magic 132 Sn and tested the perfor-
+and gives credibility to the location of these 5− and 7−       mance of theoretical models in predicting their energies
+states, not seen experimentally.                               and spin-parities. The excitation energy of the (8− ) iso-
+   The wave function of the lowest-lying positive-parity       mer in 132 Sb, Ex = 139.3(20) keV, was determined for
+states, including 3+ and 4+ have, as the leading com-          the first time, and the excitation energies of the 1/2−
+ponent, the proton 0g7/2 orbital and the neutron 1d3/2         isomers in 127,129 In were measured with a much better
+orbital. In the case of the lowest-lying negative-parity       precision and found to agree with the NUBASE20 values
+states, including 7− and 8− , the shell model has as the       [3]. The excitation energies for the high-spin (21/2− )
+leading component the proton 0g7/2 orbital and the neu-        and (23/2− ) states were measured for the first time with
+tron 0h11/2 orbital.                                           a few-keV precision, and were found to be lower than in
+                                                                                                                          10
+
+literature by 53(40) keV and 8(50) keV, respectively.           with a few keV precision. The high resolving power
+   The shell-model calculations performed with the              enables more accurate ground-state measurements as
+sn100pn or SNET interactions reproduced the experi-             demonstrated in this work for 119 Pd and 122 Ag which
+mental levels reasonably well for the studied nuclei close      were both found to be more bound than the previous
+to 132 Sn. While the 1/2− isomers in 127,129 In are bet-        measurements performed with a mixture of states. More
+ter produced with the shell-model calculations using the        accurate ground-state masses are essential for nuclear
+SNET interaction than with the MQPM calculations, the           structure and astrophysics studies. The Pd isotopes
+MQPM approach performs better for the high-spin iso-            studied in this work indicate that artefacts can appear in
+mers. The order of the states is correctly predicted and        the systematics of binding energies if isomeric states are
+the energies are closer to the experimental values.             not correctly accounted for. The possibility to determine
+   For two measured cases, 105 Mo and 121 Pd, no long-          excitation energies for isomeric states via Penning-trap
+lived isomers were observed. For 119 Pd, the isomer ex-         mass spectrometry has yielded substantial new data
+citation energy, Ex = 199.1(30) keV, was determined             on isomers that can be used to benchmark theoretical
+for the first time. The ground state was found to be            models as shown here for 84 Br, 132 Sb, and 127,129 In in the
+more bound than the AME20 value, which matched with             vicinity of N = 50 and N = 82 shell closures. Isomeric
+the isomeric-state mass determined in this work. With           states can also play a role in astrophysics. The impact
+the new ground-state mass of 119 Pd, the kink in the            of the newly studied isomers on the astrophysical r pro-
+two-neutron separation energies at N = 73 − 75, which           cess can help to further these investigations in the future.
+might have been an indication of a structural change,
+is removed, and the values continue to decrease linearly.                      ACKNOWLEDGMENTS
+Thus, the binding energies do not suggest any drastic
+changes in the ground-state structure for the Pd isotopes
+in this region.                                                    This project has received funding from the Euro-
+   Similarly to 119 Pd, the ground state of 122 Ag was found    pean Union’s Horizon 2020 research and innovation pro-
+to be more bound than in AME20. Only two long-lived             gramme under Grant Agreements No. 771036 (ERC
+states were observed in 122 Ag. The isomeric state was          CoG MAIDEN) and No. 861198–LISA–H2020-MSCA-
+resolved from the ground state and its excitation energy,       ITN-2019, from the European Union’s Horizon Eu-
+Ex = 303.7(50) keV, was determined for the first time.          rope Research and Innovation Programme under Grant
+The analysis of the collected data and the literature point     Agreement No. 101057511 (EURO-LABS) and from
+to only two long-lived states and that the (3+ ) state listed   the Academy of Finland projects No. 295207, 306980,
+in the NUBASE20 and ENSDF evaluations [3, 69] is just           327629, 354589 and 354968. J.R. acknowledges financial
+an artefact.                                                    support from the Vilho, Yrjö and Kalle Väisälä Founda-
+   High-precision mass measurements with the PI-ICR             tion. D.Ku. acknowledges the support from DAAD grant
+technique offer a way to resolve isomers from the ground        number 57610603. P.C.S. acknowledges a research grant
+states and to determine isomeric excitation energies            from SERB (India), No. CRG/2022/005167.
+
+
+
+
+  [1] P. Walker and Z. Podolyák, Physica Scripta 95, 044004           045501 (2020), URL https://link.aps.org/doi/10.
+      (2020), URL https://doi.org/10.1088/1402-4896/                  1103/PhysRevC.102.045501.
+      ab635d.                                                     [7] P. Plattner, E. Wood, L. Al Ayoubi, O. Beliuskina,
+  [2] O. Hahn, Berichte der deutschen chemischen                      M. L. Bissell, K. Blaum, P. Campbell, B. Cheal, R. P.
+      Gesellschaft (A and B Series) 54, 1131 (1921),                  de Groote, C. S. Devlin, et al., Phys. Rev. Lett. 131,
+      URL      https://chemistry-europe.onlinelibrary.                222502 (2023), URL https://link.aps.org/doi/10.
+      wiley.com/doi/abs/10.1002/cber.19210540602.                     1103/PhysRevLett.131.222502.
+  [3] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,        [8] S. Kraemer, J. Moens, M. Athanasakis-Kaklamanakis,
+      Chinese Physics C 45, 030001 (2021), URL https://               S. Bara, K. Beeks, P. Chhetri, K. Chrysalidis,
+      doi.org/10.1088/1674-1137/abddae.                               A. Claessens, T. E. Cocolios, J. G. M. Correia, et al.,
+  [4] S. Garg, B. Maheshwari, B. Singh, Y. Sun,                       Nature 617, 706 (2023), ISSN 1476-4687, URL https:
+      A. Goel, and A. K. Jain, Atomic Data and                        //doi.org/10.1038/s41586-023-05894-z.
+      Nuclear Data Tables 150, 101546 (2023), ISSN                [9] K. Beeks, T. Sikorsky, T. Schumm, J. Thielking, M. V.
+      0092-640X, URL https://www.sciencedirect.com/                   Okhapkin, and E. Peik, Nature Reviews Physics 3,
+      science/article/pii/S0092640X22000468.                          238 (2021), ISSN 2522-5820, URL https://doi.org/
+  [5] D. A. Nesterenko, K. Blaum, P. Delahaye, S. Eliseev,            10.1038/s42254-021-00286-6.
+      T. Eronen, P. Filianin, Z. Ge, M. Hukkanen,                [10] V. Rakopoulos, M. Lantz, S. Pomp, A. Solders, A. Al-
+      A. Kankainen, Y. N. Novikov, et al., Phys. Rev. C               Adili, L. Canete, T. Eronen, A. Jokinen, A. Kankainen,
+      106, 024310 (2022), URL https://link.aps.org/doi/               A. Mattera, et al., Phys. Rev. C 99, 014617 (2019),
+      10.1103/PhysRevC.106.024310.                                    URL https://link.aps.org/doi/10.1103/PhysRevC.
+  [6] J. C. Hardy and I. S. Towner, Phys. Rev. C 102,                 99.014617.
+                                                                                                                           11
+
+[11] Z. Gao, A. Solders, A. Al-Adili, S. Cannarozzo,                  ture Physics 14, 1163 (2018), ISSN 1745-2481, URL
+     M. Lantz, S. Pomp, O. Beliuskina, T. Eronen, S. Geld-            https://doi.org/10.1038/s41567-018-0292-8.
+     hof, A. Kankainen, et al. (IGISOL Collaboration), Phys.     [25] A. E. Barzakh, D. Atanasov, A. N. Andreyev, M. A.
+     Rev. C 108, 054613 (2023), URL https://link.aps.                 Monthery, N. A. Althubiti, B. Andel, S. Antalic,
+     org/doi/10.1103/PhysRevC.108.054613.                             K. Blaum, T. E. Cocolios, J. G. Cubiss, et al., Phys.
+[12] G. W. Misch, S. K. Ghorui, P. Banerjee, Y. Sun, and              Rev. C 101, 064321 (2020), URL https://link.aps.
+     M. R. Mumpower, The Astrophysical Journal Supple-                org/doi/10.1103/PhysRevC.101.064321.
+     ment Series 252, 2 (2020), URL https://doi.org/10.          [26] J. G. Cubiss, A. N. Andreyev, A. E. Barzakh,
+     3847/1538-4365/abc41d.                                           P. Van Duppen, S. Hilaire, S. Péru, S. Goriely,
+[13] G. W. Misch, T. M. Sprouse, M. R. Mumpower, A. J.                M. Al Monthery, N. A. Althubiti, B. Andel, et al., Phys.
+     Couture, C. L. Fryer, B. S. Meyer, and Y. Sun, Sym-              Rev. Lett. 131, 202501 (2023), URL https://link.
+     metry 13 (2021), ISSN 2073-8994, URL https://www.                aps.org/doi/10.1103/PhysRevLett.131.202501.
+     mdpi.com/2073-8994/13/10/1831.                              [27] A. Barzakh, A. N. Andreyev, C. Raison, J. G. Cu-
+[14] G. W. Misch, T. M. Sprouse, and M. R. Mumpower,                  biss, P. Van Duppen, S. Péru, S. Hilaire, S. Goriely,
+     The Astrophysical Journal Letters 913, L2 (2021), URL            B. Andel, S. Antalic, et al., Phys. Rev. Lett. 127,
+     https://doi.org/10.3847/2041-8213/abfb74.                        192501 (2021), URL https://link.aps.org/doi/10.
+[15] D. E. M. Hoff, K. Kolos, G. W. Misch, D. Ray,                    1103/PhysRevLett.127.192501.
+     B. Liu, A. A. Valverde, M. Brodeur, D. P. Burdette,         [28] T. Eronen, A. Kankainen, and J. Äystö, Progress
+     N. Callahan, J. A. Clark, et al., Phys. Rev. Lett. 131,          in Particle and Nuclear Physics 91, 259 (2016),
+     262701 (2023), URL https://link.aps.org/doi/10.                  ISSN 0146-6410, URL https://www.sciencedirect.
+     1103/PhysRevLett.131.262701.                                     com/science/article/pii/S0146641016300436.
+[16] V. Guadilla, A. Algora, J. L. Tain, J. Agramunt,            [29] T. Yamaguchi, H. Koura, Y. Litvinov, and
+     J. Äystö, J. A. Briz, A. Cucoanes, T. Eronen, M. Esti-           M. Wang, Progress in Particle and Nuclear
+     enne, M. Fallot, et al., Phys. Rev. C 100, 024311 (2019),        Physics 120, 103882 (2021), ISSN 0146-6410, URL
+     URL https://link.aps.org/doi/10.1103/PhysRevC.                   https://www.sciencedirect.com/science/article/
+     100.024311.                                                      pii/S0146641021000363.
+[17] V. Guadilla, A. Algora, J. L. Tain, M. Estienne,            [30] W. Huang, M. Wang, F. Kondev, G. Audi, and S. Naimi,
+     M. Fallot, A. A. Sonzogni, J. Agramunt, J. Äystö,                Chinese Physics C 45, 030002 (2021), URL https://
+     J. A. Briz, A. Cucoanes, et al., Phys. Rev. Lett. 122,           doi.org/10.1088/1674-1137/abddb0.
+     042502 (2019), URL https://link.aps.org/doi/10.             [31] J. Dilling, K. Blaum, M. Brodeur, and S. Eliseev,
+     1103/PhysRevLett.122.042502.                                     Annual Review of Nuclear and Particle Science 68,
+[18] V. Guadilla, L. Le Meur, M. Fallot, J. A. Briz, M. Esti-         45    (2018),    https://doi.org/10.1146/annurev-nucl-
+     enne, L. Giot, A. Porta, A. Cucoanes, T. Shiba,                  102711-094939,     URL https://doi.org/10.1146/
+     A.-A. Zakari-Issoufou, et al., Phys. Rev. C 106,                 annurev-nucl-102711-094939.
+     014306 (2022), URL https://link.aps.org/doi/10.             [32] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-
+     1103/PhysRevC.106.014306.                                        charov, E. Minaya Ramirez, D. A. Nesterenko, Y. N.
+[19] B. Andel, A. N. Andreyev, S. Antalic, M. Al Monthery,            Novikov, and L. Schweikhard, Phys. Rev. Lett. 110,
+     A. Barzakh, M. L. Bissell, K. Chrysalidis, T. E. Cocol-          082501 (2013), URL https://link.aps.org/doi/10.
+     ios, J. G. Cubiss, T. Day Goodacre, et al., Phys. Rev. C         1103/PhysRevLett.110.082501.
+     102, 014319 (2020), URL https://link.aps.org/doi/           [33] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,
+     10.1103/PhysRevC.102.014319.                                     T. Eronen, M. Goncharov, M. Höcker, J. Ketter,
+[20] L. G. Sarmiento, T. Roger, J. Giovinazzo, B. A. Brown,           E. M. Ramirez, et al., Applied Physics B 114, 107
+     B. Blank, D. Rudolph, A. Kankainen, H. Alvarez-Pol,              (2014), ISSN 1432-0649, URL https://doi.org/10.
+     A. A. Raj, P. Ascher, et al., Nature Communications              1007/s00340-013-5621-0.
+     14, 5961 (2023), ISSN 2041-1723, URL https://doi.           [34] R. Orford, Ph.D. thesis, McGill University (2018), URL
+     org/10.1038/s41467-023-39389-2.                                  https://escholarship.mcgill.ca/concern/theses/
+[21] X. F. Yang, C. Wraith, L. Xie, C. Babcock, J. Bil-               6h440v95x.
+     lowes, M. L. Bissell, K. Blaum, B. Cheal, K. T. Flana-      [35] I. Moore, T. Eronen, D. Gorelov, J. Hakala, A. Joki-
+     gan, R. F. Garcia Ruiz, et al., Phys. Rev. Lett. 116,            nen, A. Kankainen, V. Kolhinen, J. Koponen, H. Pent-
+     182502 (2016), URL https://link.aps.org/doi/10.                  tilä, I. Pohjalainen, et al., Nuclear Instruments and
+     1103/PhysRevLett.116.182502.                                     Methods in Physics Research Section B: Beam Inter-
+[22] L. Nies, L. Canete, D. D. Dao, S. Giraud, A. Kankainen,          actions with Materials and Atoms 317, 208 (2013),
+     D. Lunney, F. Nowacki, B. Bastin, M. Stryjczyk,                  ISSN 0168-583X, URL https://www.sciencedirect.
+     P. Ascher, et al., Phys. Rev. Lett. 131, 222503                  com/science/article/pii/S0168583X13007143.
+     (2023), URL https://link.aps.org/doi/10.1103/               [36] H. Penttilä, O. Beliuskina, L. Canete, A. de Roubin,
+     PhysRevLett.131.222503.                                          T. Eronen, M. Hukkanen, A. Kankainen, I. Moore,
+[23] B. Cheal, M. Gardner, M. Avgoulea, J. Billowes, M. Bis-          D. Nesterenko, P. Papadakis, et al., EPJ Web Conf.
+     sell, P. Campbell, T. Eronen, K. Flanagan, D. Forest,            239, 17002 (2020), URL https://doi.org/10.1051/
+     J. Huikari, et al., Physics Letters B 645, 133 (2007),           epjconf/202023917002.
+     ISSN 0370-2693, URL https://www.sciencedirect.              [37] T. Eronen, V. S. Kolhinen, V. V. Elomaa, D. Gorelov,
+     com/science/article/pii/S037026930601608X.                       U. Hager, J. Hakala, A. Jokinen, A. Kankainen, P. Kar-
+[24] B. A. Marsh, T. Day Goodacre, S. Sels, Y. Tsun-                  vonen, S. Kopecky, et al., The European Physical Jour-
+     oda, B. Andel, A. N. Andreyev, N. A. Althubiti,                  nal A 48, 46 (2012), ISSN 1434-601X, URL https:
+     D. Atanasov, A. E. Barzakh, J. Billowes, et al., Na-             //doi.org/10.1140/epja/i2012-12046-1.
+                                                                                                                           12
+
+[38] M. König, G. Bollen, H.-J. Kluge, T. Otto, and                   pii/S037026932300686X.
+     J. Szerypo, International Journal of Mass Spec-             [51] Z. Ge, M. Reponen, T. Eronen, B. S. Hu, M. Korte-
+     trometry and Ion Processes 142, 95 (1995), ISSN                  lainen, A. Kankainen, I. D. Moore, D. A. Nesterenko,
+     0168-1176, URL https://www.sciencedirect.com/                    C. X. Yuan, O. Beliuskina, et al., High-precision mass
+     science/article/pii/016811769504146C.                            measurements of neutron deficient silver isotopes probe
+[39] G. Gräff, H. Kalinowsky, and J. Traut, Zeitschrift für           the robustness of the N = 50 shell closure (2024), sub-
+     Physik A Atoms and Nuclei 297, 35 (1980), ISSN 0939-             mitted to Phys. Rev. Lett., 2401.07976, URL https:
+     7922, URL https://doi.org/10.1007/BF01414243.                    //arxiv.org/abs/2401.07976.
+[40] L. Canete, S. Giraud, A. Kankainen, B. Bastin,              [52] D. Nesterenko, A. Kankainen, J. Kostensalo, C. Nobs,
+     F. Nowacki, A. Poves, P. Ascher, T. Eronen, V. Alcin-            A. Bruce, O. Beliuskina, L. Canete, T. Eronen,
+     dor, A. Jokinen, et al., Phys. Rev. C 101, 041304 (2020),        E. Gamba, S. Geldhof, et al., Physics Letters
+     URL https://link.aps.org/doi/10.1103/PhysRevC.                   B 808, 135642 (2020), ISSN 0370-2693, URL
+     101.041304.                                                      https://www.sciencedirect.com/science/article/
+[41] L. Canete, S. Giraud, A. Kankainen, B. Bastin,                   pii/S0370269320304457.
+     F. Nowacki, P. Ascher, T. Eronen, V. Girard Al-             [53] D. A. Nesterenko, J. Ruotsalainen, M. Stryjczyk,
+     cindor, A. Jokinen, A. Khanam, et al., Physics                   A. Kankainen, L. Al Ayoubi, O. Beliuskina, P. Dela-
+     Letters B 853, 138663 (2024), ISSN 0370-2693, URL                haye, T. Eronen, M. Flayol, Z. Ge, et al., Phys. Rev. C
+     https://www.sciencedirect.com/science/article/                   108, 054301 (2023), URL https://link.aps.org/doi/
+     pii/S0370269324002211.                                           10.1103/PhysRevC.108.054301.
+[42] U. Hager, A. Jokinen, V.-V. Elomaa, T. Eronen,              [54] A. Jaries, M. Stryjczyk, A. Kankainen, L. Al Ayoubi,
+     J. Hakala, A. Kankainen, S. Rahaman, J. Ris-                     O. Beliuskina, P. Delahaye, T. Eronen, M. Flayol, Z. Ge,
+     sanen, I. Moore, S. Rinta-Antila, et al., Nuclear                W. Gins, et al., Phys. Rev. C 108, 064302 (2023),
+     Physics A 793, 20 (2007), ISSN 0375-9474, URL                    URL https://link.aps.org/doi/10.1103/PhysRevC.
+     https://www.sciencedirect.com/science/article/                   108.064302.
+     pii/S0375947407006070.                                      [55] O. Beliuskina, D. A. Nesterenko, A. Jaries,
+[43] W. Urban, M. Czerwiński, J. Kurpeta, T. Rząca-                   M. Stryjczyk, A. Kankainen, L. Canete, R. P.
+     Urban, J. Wiśniewski, T. Materna, L. W. Iskra, A. G.             de Groote, C. Delafosse, T. Eronen, Z. Ge, et al.,
+     Smith, I. Ahmad, A. Blanc, et al., Phys. Rev. C 96,              Mass measurements in the 132 Sn region with the
+     044333 (2017), URL https://link.aps.org/doi/10.                  JYFLTRAP double Penning trap mass spectrometer
+     1103/PhysRevC.96.044333.                                         (2024), submitted to Phys. Rev. C, 2401.12807, URL
+[44] A. Kankainen, J. Hakala, T. Eronen, D. Gorelov,                  https://arxiv.org/abs/2401.12807.
+     A. Jokinen, V. S. Kolhinen, I. D. Moore, H. Penttilä,       [56] P. Karvonen, I. Moore, T. Sonoda, T. Kessler,
+     S. Rinta-Antila, J. Rissanen, et al., Phys. Rev. C 87,           H. Penttilä, K. Peräjärvi, P. Ronkanen, and
+     024307 (2013), URL https://link.aps.org/doi/10.                  J. Äystö, Nuclear Instruments and Methods in
+     1103/PhysRevC.87.024307.                                         Physics Research Section B: Beam Interactions with
+[45] U. Hager, V.-V. Elomaa, T. Eronen, J. Hakala, A. Joki-           Materials and Atoms 266, 4794 (2008), ISSN
+     nen, A. Kankainen, S. Rahaman, S. Rinta-Antila,                  0168-583X, URL https://www.sciencedirect.com/
+     A. Saastamoinen, T. Sonoda, et al., Phys. Rev. C 75,             science/article/pii/S0168583X08009191.
+     064302 (2007), URL https://link.aps.org/doi/10.             [57] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö,
+     1103/PhysRevC.75.064302.                                         P. Campbell, and E. Cochrane, Nuclear Instruments
+[46] D. A. Nesterenko, T. Eronen, A. Kankainen, L. Canete,            and Methods in Physics Research Section A: Ac-
+     A. Jokinen, I. D. Moore, H. Penttilä, S. Rinta-Antila,           celerators, Spectrometers, Detectors and Associated
+     A. de Roubin, and M. Vilen, The European Physical                Equipment 469, 244 (2001), ISSN 0168-9002, URL
+     Journal A 54, 154 (2018), ISSN 1434-601X, URL https:             https://www.sciencedirect.com/science/article/
+     //doi.org/10.1140/epja/i2018-12589-y.                            pii/S0168900200007506.
+[47] D. A. Nesterenko, T. Eronen, Z. Ge, A. Kankainen,           [58] G. Savard, S. Becker, G. Bollen, H.-J. Kluge,
+     and M. Vilen, The European Physical Journal A 57,                R. Moore, T. Otto, L. Schweikhard, H. Stolzenberg,
+     302 (2021), ISSN 1434-601X, URL https://doi.org/                 and U. Wiess, Physics Letters A 158, 247 (1991),
+     10.1140/epja/s10050-021-00608-3.                                 ISSN 0375-9601, URL https://www.sciencedirect.
+[48] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender,                   com/science/article/pii/0375960191910082.
+     T. Eronen, S. Grévy, A. Kankainen, M. Stryjczyk,            [59] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     L. Al Ayoubi, S. Ayet, et al., Phys. Rev. C 107,                 Chinese Physics C 45, 030003 (2021), URL https://
+     014306 (2023), URL https://link.aps.org/doi/10.                  doi.org/10.1088/1674-1137/abddaf.
+     1103/PhysRevC.107.014306.                                   [60] M. Vilén, L. Canete, B. Cheal, A. Giatzoglou, R. de
+[49] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender,                   Groote, A. de Roubin, T. Eronen, S. Geldhof, A. Joki-
+     T. Eronen, S. Grévy, A. Kankainen, M. Stryjczyk,                 nen, A. Kankainen, et al., Nuclear Instruments and
+     L. Al Ayoubi, S. Ayet, et al., Phys. Rev. C 108,                 Methods in Physics Research Section B: Beam Inter-
+     064315 (2023), URL https://link.aps.org/doi/10.                  actions with Materials and Atoms 463, 382 (2020),
+     1103/PhysRevC.108.064315.                                        ISSN 0168-583X, URL https://www.sciencedirect.
+[50] R. de Groote, D. Nesterenko, A. Kankainen, M. Bis-               com/science/article/pii/S0168583X19302344.
+     sell, O. Beliuskina, J. Bonnard, P. Campbell,               [61] A. Kellerbauer, K. Blaum, G. Bollen, F. Herfurth, H.-J.
+     L. Canete, B. Cheal, C. Delafosse, et al., Physics               Kluge, M. Kuckein, E. Sauvan, C. Scheidenberger, and
+     Letters B 848, 138352 (2024), ISSN 0370-2693, URL                L. Schweikhard, Eur. Phys. J. D 22, 53 (2003), URL
+     https://www.sciencedirect.com/science/article/                   https://doi.org/10.1140/epjd/e2002-00222-0.
+                                                                                                                           13
+
+[62] C. Roux, K. Blaum, M. Block, C. Droese, S. Eliseev,             96, 042504 (2006), URL https://link.aps.org/doi/
+     M. Goncharov, F. Herfurth, E. M. Ramirez, D. A.                 10.1103/PhysRevLett.96.042504.
+     Nesterenko, Y. N. Novikov, et al., The European Phys-      [78] F. Charlwood, K. Baczynska, J. Billowes, P. Campbell,
+     ical Journal D 67, 146 (2013), ISSN 1434-6079, URL              B. Cheal, T. Eronen, D. Forest, A. Jokinen, T. Kessler,
+     https://doi.org/10.1140/epjd/e2013-40110-x.                     I. Moore, et al., Physics Letters B 674, 23 (2009),
+[63] J. Kurpeta, A. Abramuk, T. Rząca-Urban, W. Ur-                  ISSN 0370-2693, URL https://www.sciencedirect.
+     ban, L. Canete, T. Eronen, S. Geldhof, M. Gierlik,              com/science/article/pii/S0370269309002470.
+     J. P. Greene, A. Jokinen, et al., Phys. Rev. C 105,        [79] J. Hakala, R. Rodríguez-Guzmán, V. V. Elomaa,
+     034316 (2022), URL https://link.aps.org/doi/10.                 T. Eronen, A. Jokinen, V. S. Kolhinen, I. D.
+     1103/PhysRevC.105.034316.                                       Moore, H. Penttilä, M. Reponen, J. Rissanen, et al.,
+[64] C. Lorenz, L. G. Sarmiento, D. Rudolph, P. Golubev,             The European Physical Journal A 47, 129 (2011),
+     T. Eronen, D. A. Nesterenko, A. Kankainen, L. Canete,           ISSN 1434-601X, URL https://doi.org/10.1140/
+     D. M. Cox, A. Fernandez, et al., Phys. Rev. C 99,               epja/i2011-11129-9.
+     044310 (2019), URL https://link.aps.org/doi/10.            [80] Z. Q. Chen, Z. H. Li, H. Hua, H. Watanabe,
+     1103/PhysRevC.99.044310.                                        C. X. Yuan, S. Q. Zhang, G. Lorusso, S. Nishimura,
+[65] C. Izzo, J. Bergmann, K. A. Dietrich, E. Dunling,               H. Baba, F. Browne, et al., Phys. Rev. Lett. 122,
+     D. Fusco, A. Jacobs, B. Kootte, G. Kripkó-Koncz,                212502 (2019), URL https://link.aps.org/doi/10.
+     Y. Lan, E. Leistenschneider, et al., Phys. Rev. C 103,          1103/PhysRevLett.122.212502.
+     025811 (2021), URL https://link.aps.org/doi/10.            [81] D. Lunney, J. M. Pearson, and C. Thibault, Rev. Mod.
+     1103/PhysRevC.103.025811.                                       Phys. 75, 1021 (2003), URL https://link.aps.org/
+[66] L. G. Pedersen, E. Sahin, A. Görgen, F. L. Bello Gar-           doi/10.1103/RevModPhys.75.1021.
+     rote, Y. Tsunoda, T. Otsuka, M. Niikura, S. Nishimura,     [82] P. E. Garrett, M. Zielińska, and E. Clément, Progress
+     Z. Xu, H. Baba, et al., Phys. Rev. C 107, 044301 (2023),        in Particle and Nuclear Physics 124, 103931 (2022),
+     URL https://link.aps.org/doi/10.1103/PhysRevC.                  ISSN 0146-6410, URL https://www.sciencedirect.
+     107.044301.                                                     com/science/article/pii/S0146641021000922.
+[67] K. Rengan and H. C. Griffin, Journal of In-                [83] H. F. Li, S. Naimi, T. M. Sprouse, M. R. Mumpower,
+     organic and Nuclear Chemistry 30, 2887 (1968),                  Y. Abe, Y. Yamaguchi, D. Nagae, F. Suzaki, M. Waka-
+     ISSN 0022-1902, URL https://www.sciencedirect.                  sugi, H. Arakawa, et al., Phys. Rev. Lett. 128,
+     com/science/article/pii/0022190268801472.                       152701 (2022), URL https://link.aps.org/doi/10.
+[68] T. Hattula, S. Andre, F. Schussler, and A. Moussa,              1103/PhysRevLett.128.152701.
+     Nuclear Physics A 158, 625 (1970), ISSN 0375-9474,         [84] M. Breitenfeldt, C. Borgmann, G. Audi, S. Baruah,
+     URL        https://www.sciencedirect.com/science/               D. Beck, K. Blaum, C. Böhm, R. B. Cakirli, R. F. Cas-
+     article/pii/0375947470902113.                                   ten, P. Delahaye, et al., Phys. Rev. C 81, 034313 (2010),
+[69] From ENSDF database as of 12 Feb 2024. Version avail-           URL https://link.aps.org/doi/10.1103/PhysRevC.
+     able at http://www.nndc.bnl.gov/ensarchivals/.                  81.034313.
+[70] M. Honma, T. Otsuka, T. Mizusaki, and M. Hjorth-           [85] L. L. Shih, J. C. Hill, and S. A. Williams, Phys. Rev. C
+     Jensen, Phys. Rev. C 80, 064323 (2009), URL https:              17, 1163 (1978), URL https://link.aps.org/doi/10.
+     //link.aps.org/doi/10.1103/PhysRevC.80.064323.                  1103/PhysRevC.17.1163.
+[71] N. Shimizu, Nuclear shell-model code for massive par-      [86] N. V. Zamfir, R. L. Gill, D. S. Brenner, R. F. Casten,
+     allel computation, "KSHELL" (2013), 1310.5431, URL              and A. Wolf, Phys. Rev. C 51, 98 (1995), URL https:
+     https://arxiv.org/abs/1310.5431.                                //link.aps.org/doi/10.1103/PhysRevC.51.98.
+[72] N. Shimizu, T. Mizusaki, Y. Utsuno, and Y. Tsunoda,        [87] K.-L. Kratz, B. Pfeiffer, F.-K. Thielemann, and
+     Computer Physics Communications 244, 372 (2019),                W. B. Walters, Hyperfine Interactions 129, 185 (2000),
+     ISSN 0010-4655, URL https://www.sciencedirect.                  ISSN 1572-9540, URL https://doi.org/10.1023/A:
+     com/science/article/pii/S0010465519301985.                      1012694723985.
+[73] J. B. Wilhelmy, S. G. Thompson, J. O. Rasmussen, J. T.     [88] P. L. Reeder, R. A. Warner, and R. L. Gill, Phys. Rev.
+     Routti, and J. E. Phillips, Tech. Rep. UCRL-19530,              C 27, 3002 (1983), URL https://link.aps.org/doi/
+     California Univ., Berkeley. Lawrence Radiation Lab.             10.1103/PhysRevC.27.3002.
+     (1970), URL https://www.osti.gov/biblio/4081875.           [89] V. N. Fedoseyev, Y. Jading, O. C. Jonsson, R. Kirchner,
+[74] N. Kaffrell, H. Ahrens, G. Franz, G. Herrmann,                  K. L. Kratz, M. Krieg, E. Kugler, J. Lettry, T. Mehren,
+     G. Klein, K. Sümmerer, G. Tittel, and N. Trautmann              V. I. Mishin, et al., Zeitschrift für Physik A Hadrons
+     (1976), URL http://cds.cern.ch/record/873864.                   and Nuclei 353, 9 (1995), ISSN 0939-7922, URL https:
+[75] Y. Kiso, R. Matsushita, J. Takada, H. Takemi, and               //doi.org/10.1007/BF01297718.
+     T. Tamai, Journal of Nuclear Science and Technology        [90] F. Montes, A. Estrade, P. T. Hosmer, S. N. Liddick,
+     14, 482 (1977), URL https://www.tandfonline.com/                P. F. Mantica, A. C. Morton, W. F. Mueller, M. Ouel-
+     doi/abs/10.1080/18811248.1977.9730791.                          lette, E. Pellegrini, P. Santi, et al., Phys. Rev. C 73,
+[76] G. Tittel, N. Kaffrell, N. Trautmann, and G. Her-               035801 (2006), URL https://link.aps.org/doi/10.
+     rmann, Journal of Inorganic and Nuclear Chem-                   1103/PhysRevC.73.035801.
+     istry 39, 2115 (1977), ISSN 0022-1902, URL                 [91] B. E. Tomlin, Ph.D. thesis, Michigan State Uni-
+     https://www.sciencedirect.com/science/article/                  versity (2006), URL https://groups.nscl.msu.edu/
+     pii/002219027780376X.                                           nscl_library/Thesis/Tomlin,%20Bryan%20Earl.pdf.
+[77] U. Hager, T. Eronen, J. Hakala, A. Jokinen, V. S.          [92] H. Gausemel, B. Fogelberg, T. Engeland, M. Hjorth-
+     Kolhinen, S. Kopecky, I. Moore, A. Nieminen,                    Jensen, P. Hoff, H. Mach, K. A. Mezilev, and J. P.
+     M. Oinonen, S. Rinta-Antila, et al., Phys. Rev. Lett.           Omtvedt, Phys. Rev. C 69, 054307 (2004), URL https:
+                                                                                                                          14
+
+      //link.aps.org/doi/10.1103/PhysRevC.69.054307.                 21, 861 (1980), URL https://link.aps.org/doi/10.
+ [93] G. Audi, F. G. Kondev, M. Wang, W. Huang, and                  1103/PhysRevC.21.861.
+      S. Naimi, Chinese Physics C 41, 030001 (2017), URL       [101] J. Toivanen and J. Suhonen, Phys. Rev. C 57,
+      https://doi.org/10.1088/1674-1137/41/3/030001.                 1237 (1998), URL https://link.aps.org/doi/10.
+ [94] C. Babcock, R. Klawitter, E. Leistenschneider, D. Las-         1103/PhysRevC.57.1237.
+      car, B. R. Barquest, A. Finlay, M. Foster, A. T. Gal-    [102] H. Ejiri, J. Suhonen, and K. Zuber, Physics Reports
+      lant, P. Hunt, B. Kootte, et al., Phys. Rev. C 97,             797, 1 (2019), ISSN 0370-1573, neutrino-nuclear re-
+      024312 (2018), URL https://link.aps.org/doi/10.                sponses for astro-neutrinos, single beta decays and dou-
+      1103/PhysRevC.97.024312.                                       ble beta decays, URL https://www.sciencedirect.
+ [95] F. H. Garcia, C. Andreoiu, G. C. Ball, N. Bernier,             com/science/article/pii/S0370157318303570.
+      H. Bidaman, V. Bildstein, M. Bowry, D. S. Cross,         [103] J. Suhonen, From Nucleons to Nucleus: Concepts
+      M. R. Dunlop, R. Dunlop, et al. (GRIFFIN Collabo-              of Microscopic Nuclear Theory (Springer, Berlin,
+      ration), Phys. Rev. C 103, 024310 (2021), URL https:           2007), ISBN 978-3-540-48859-0, URL https://link.
+      //link.aps.org/doi/10.1103/PhysRevC.103.024310.                springer.com/book/10.1007/978-3-540-48861-3.
+ [96] A. Hosaka, K.-I. Kubo, and H. Toki, Nuclear              [104] B. A. Brown, N. J. Stone, J. R. Stone, I. S. Towner,
+      Physics A 444, 76 (1985), ISSN 0375-9474, URL                  and M. Hjorth-Jensen, Phys. Rev. C 71, 044317 (2005),
+      https://www.sciencedirect.com/science/article/                 URL https://link.aps.org/doi/10.1103/PhysRevC.
+      pii/0375947485902921.                                          71.044317.
+ [97] B. A. Brown and K. Rykaczewski, Phys. Rev. C 50,         [105] C. A. Stone, S. H. Faller, and W. B. Walters, Phys. Rev.
+      R2270 (1994), URL https://link.aps.org/doi/10.                 C 39, 1963 (1989), URL https://link.aps.org/doi/
+      1103/PhysRevC.50.R2270.                                        10.1103/PhysRevC.39.1963.
+ [98] X. Ji and B. H. Wildenthal, Phys. Rev. C 37,             [106] P. Bhattacharyya, P. J. Daly, C. T. Zhang, Z. W.
+      1256 (1988), URL https://link.aps.org/doi/10.                  Grabowski, S. K. Saha, B. Fornal, R. Broda, W. Ur-
+      1103/PhysRevC.37.1256.                                         ban, I. Ahmad, D. Seweryniak, et al., Phys. Rev. C
+ [99] H. G. W. Kruse and B. H. Wildenthal, Bull. Am. Phys.           64, 054312 (2001), URL https://link.aps.org/doi/
+      Soc. 27, 725, EB2 (1982).                                      10.1103/PhysRevC.64.054312.
+[100] M. Lacombe, B. Loiseau, J. M. Richard, R. V. Mau,
+      J. Côté, P. Pirès, and R. de Tourreil, Phys. Rev. C
+

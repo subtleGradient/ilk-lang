@@ -1,0 +1,5 @@
+# H-A6-replay-v1 — UNRATIFIED, public replay only
+
+Adopt the complete frozen contract in [the Astra-pair synthesis](../../../log/2026/12/2026-12-06-astrapair-gan-hydrogen-pilot/FINAL.md), including every grid, threshold, input, exclusion, metering and timing gate. No Fable audit. Follow the shared K normalization and four-grid plan: this separates implementation fidelity from missing physics with identical energy units and checks both rank and box effects. No choice of variant after comparison. Observations and approximate discrepancies were public/exposed before this commit; never claim independent prediction.
+
+Reference only in scorer: Parthey 2011 centroid A6, 2466061413187035 Hz with u=10 Hz. Methods receive printed K=3289841960250000 Hz (u=3600 Hz); methods C/F additionally M=1836.152673426 (u=0.000000032). For provenance and edition see refs.toml, commit 63bcc0c. Method U uses d2bda8d; the historical abstention uses cb149d3. Solver source, flags and checker are to be separately frozen before running the comparison.

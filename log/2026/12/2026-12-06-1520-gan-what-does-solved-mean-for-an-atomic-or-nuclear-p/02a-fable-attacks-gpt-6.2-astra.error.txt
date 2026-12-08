@@ -1,0 +1,4 @@
+{"type":"step_start","timestamp":1796590148304,"sessionID":"ses_db2e1e833ffe7OmCt2MfTthSuj","part":{"id":"prt_24d1e1ad00015TdartYkVpVgQk","sessionID":"ses_db2e1e833ffe7OmCt2MfTthSuj","messageID":"msg_24d1e17ef001oPtqoA241dNBKp","type":"step-start","snapshot":"2b0701bd5884caf9d71b8e87602ea27f7a91cd1a"}}
+{"type":"error","timestamp":1796590148352,"sessionID":"ses_db2e1e833ffe7OmCt2MfTthSuj","error":{"type":"provider.unknown","message":"You've hit your 5-hour limit · resets 7:10pm (America/New_York) Resets at 12/6/2026, 7:10:00 PM EST."}}
+
+--- stderr

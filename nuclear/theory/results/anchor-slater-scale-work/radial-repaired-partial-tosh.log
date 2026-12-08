@@ -1,0 +1,9 @@
+4He   K=0 nmax=0 E=-28.2442 bp=1.4365 bn=1.4306 rE=1.6970 Sig=0.2115 params=2 starts=[-28.2442] wall=5s eval=0.27s
+4He   K=1 nmax=2 E=-28.2809 bp=1.2799 bn=1.2733 rE=1.7278 Sig=0.2130 params=4 starts=[-28.2442, -28.2809] wall=22s eval=0.32s
+4He   K=2 nmax=4 E=-28.2809 bp=1.2799 bn=1.2733 rE=1.7278 Sig=0.2130 params=6 starts=[-28.2809, -28.2809] wall=80s eval=0.54s
+4He   K=3 nmax=6 E=-28.4329 bp=1.2761 bn=1.2713 rE=1.7338 Sig=0.2131 params=8 starts=[-28.4329, -28.4329] wall=311s eval=0.64s
+4He   K=4 nmax=8 E=-28.4329 bp=1.2761 bn=1.2713 rE=1.7338 Sig=0.2131 params=10 starts=[-28.4329, -28.4329] wall=647s eval=1.11s
+16O   K=0 nmax=1 E=-132.5825 bp=1.6621 bn=1.6406 rE=2.5526 Sig=0.3723 params=2 starts=[-132.5825] wall=4s eval=0.16s
+16O   K=1 nmax=3 E=-134.4330 bp=1.4411 bn=1.4250 rE=2.5214 Sig=0.3803 params=8 starts=[-134.433, -134.433] wall=136s eval=0.25s
+16O   K=2 nmax=5 E=-134.7809 bp=1.4574 bn=1.4399 rE=2.5244 Sig=0.3803 params=14 starts=[-134.7809, -134.7809] wall=669s eval=0.49s
+16O   K=3 nmax=7 E=-134.9044 bp=1.6589 bn=1.6464 rE=2.5171 Sig=0.3799 params=20 starts=[-134.9044, -134.9044] wall=1440s eval=0.98s

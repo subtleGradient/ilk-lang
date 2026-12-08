@@ -1,0 +1,497 @@
+                                                               Long-sought isomer turns out to be the ground state of 76 Cu
+
+                                           L. Canetea,b,∗, S. Giraudc,d , A. Kankainena,∗∗, B. Bastinc , F. Nowackie , P. Ascherf , T. Eronena , V. Girard Alcindorc,g ,
+                                           A. Jokinena , A. Khanama,h,i , I.D. Moorea , D. Nesterenkoa , F. De Oliveirac , H. Penttiläa , C. Petronej , I. Pohjalainena ,
+                                                                             A. De Roubina , V. Rubchenyaa,1 , M. Vilena , J. Äystöa
+                                            a University of Jyväskylä, Department of Physics, Accelerator Laboratory, P.O. Box 35(YFL) FI-40014 University of Jyväskylä, Finland
+                                                                      b Department of Physics, University of Surrey, Guildford, GU2 7X5, United Kingdom
+                                                                              c GANIL, Bd Henri Becquerel, BP 55027, F-14076 Caen Cedex 5, France
+                                             d Department of Physics and Astronomy, and the Facility for Rare Isotope Beams, Michigan State University,East Lansing, Michigan
+
+                                                                                                         48824-1321, USA
+                                                                        e Université de Strasbourg, CNRS, IPHC UMR 7178, F-67000 Strasbourg, France
+                                                                         f LP2i, CNRS/IN2P3—Université, Bordeaux 1, 33175 Gradignan Cedex, France
+                                                                               g Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+                                                                  h Department of Applied Physics, Aalto University, P.O. Box 11000, FI-00076 Aalto, Finland
+                                                                    i Department of Physics, University of Helsinki, P.O. Box 43, FI-00014 Helsinki, Finland
+                                                                                j IFIN-HH, P.O. Box MG-6, 077125 Bucharest-Magurele, Romania
+
+
+
+
+arXiv:2401.14018v1 [nucl-ex] 25 Jan 2024
+                                                                            k Experimental Physics Department, CERN, CH-1211 Geneva 23, Switzerland
+
+
+
+
+                                           Abstract
+                                           Isomers close to the doubly magic nucleus 78 Ni (Z = 28, N = 50) provide essential information on the shell evolution
+                                           and shape coexistence far from stability. The existence of a long-lived isomeric state in 76 Cu has been debated for a
+                                           long time. We have performed high-precision mass measurements of 76 Cu with the JYFLTRAP double Penning trap
+                                           mass spectrometer at the Ion Guide Isotope Separator On-Line facility and confirm the existence of such a isomeric
+                                           state with an excitation energy Ex = 64.8(25) keV. Based on the ratio of detected ground- and isomeric-state ions as a
+                                           function of time, we show that the isomer is the shorter-living state previously considered as the ground state of 76 Cu.
+                                           The result can potentially change the conclusions made in previous works related to the spin-parity and charge radius
+                                           of the 76 Cu ground state. Additionally, the new 76 Cu(n, γ) reaction Q-value has an impact on the astrophysical rapid
+                                           neutron-capture process.
+
+
+                                           1. Introduction                                                         of triaxiality in the 5/2+ isomer in 73 Zn [8]. Isomeric
+                                                                                                                   states in the cobalt (Z = 27) isotopes have been shown
+                                                Long-living excited states known as isomers were dis-
+                                                                                                                   to have prolate-deformed intruder configurations coexist-
+                                           covered around 100 years ago [1]. Today around 3340 nu-
+                                                                                                                   ing with the normal near spherical states at low excitation
+                                           clides and 1938 isomers with half-lives T1/2 ≥100 ns are
+                                                                                                                   energies [9, 10]. Spectroscopic studies on the odd-A cop-
+                                           known [2]. Isomerism is common in the region near doubly
+                                                                                                                   per (Z = 29) isotopes have shown that the position of
+                                           magic 78 Ni, in the vicinity of the closed proton Z = 28 and
+                                                                                                                   the π1f5/2 orbital is sharply lowered as the occupancy of
+                                           neutron N = 50 shells. Although the magicity of 78 Ni has
+                                                                                                                   the ν1g9/2 state increases. As a result, the single-particle
+                                           recently been confirmed by experiments [3, 4], the region
+                                                                                                                   5/2− state becomes the ground state at 75 Cu (N = 46)
+                                           still has many intriguing features, such as shape coexis-
+                                                                                                                   [3, 11, 12]. The collective (1/2− ) and (3/2− ) levels be-
+                                           tence predicted via large-scale shell-model calculations [5]
+                                                                                                                   come very low in energy and produce nearly degenerate
+                                           and verified by experiments (see e.g. [6, 7]).
+                                                                                                                   isomeric states in 75 Cu [13–15].
+                                                Isomers can provide information on the shape coexis-
+                                                                                                                       Isomerism is common in odd-odd copper isotopes but
+                                           tence phenomenon close to 78 Ni. Laser spectroscopy on
+                                                                                                                   the evolution of the states has remained somewhat unclear
+                                           neutron-rich zinc (Z = 30) isotopes with an odd mass
+                                                                                                                   as the shell-model predictions and experimental observa-
+                                           number A [6, 8] have revealed an exceptionally large de-
+                                                                                                                   tions have disagreed, see e.g. Refs. [16–18]. The even-A
+                                           formation in the 1/2+ isomer in 79 Zn [6] and indications               64,66,68,72
+                                                                                                                               Cu isotopes have a 6− isomer which is the ground
+                                              ∗ Corresponding author at: Northeastern University London, De-
+                                                                                                                   state in 70 Cu [2, 18–20]. The 6− state is a member of the
+                                           von House, 58 St Katharine’s Way, E1W 1LP, London, United King-
+                                                                                                                   (3, 4, 5, 6)− multiplet stemming from a (π1p3/2 ⊗ ν0g9/2 )
+                                           dom                                                                     coupling, i.e. from a neutron excitation across the N = 40
+                                             ∗∗ Corresponding author at: University of Jyväskylä, P.O. Box 35,
+                                                                                                                   subshell closure. 70 Cu has two long-living isomeric states
+                                           FI-40014 University of Jyväskylä, Finland                             with spin-parities of 3− and 1+ [18, 21]. The 1+ state has
+                                                Email addresses: laetitia.canete@nulondon.ac.uk (L.
+                                           Canete), anu.kankainen@jyu.fi (A. Kankainen)                            a dominant (π1p3/2 ⊗ ν1p1/2 ) configuration, similar to the
+                                              1 Deceased                                                           ground states of 64,66,68 Cu [18]. In 72,74 Cu, the ground
+                                           Preprint submitted to Elsevier                                                                                           January 26, 2024
+state has a spin-parity of 2− , proposed to originate from
+a (π0f5/2 ⊗ ν1p1/2 ) coupling [18, 19].
+    For 76 Cu (N = 47), the existence of an isomeric state
+has been debated for a long time. So far, the only ex-
+periment that has reported two long-living states in 76 Cu
+is a β-decay study of 76 Cu at the TRISTAN online mass
+separator, where thermal neutrons on 235 U and a plasma
+ion source were employed for the production [22]. Winger
+et al . postulated that there has to be a high-spin (J ≈
+3 − 5) and a low-spin (J ≈ 1 − 3) state in 76 Cu, with half-
+                                                                    Figure 1: (Color online) Example of a ToF-ICR spectrum for 76 Cu+
+lives of 0.57(6) s and 1.27(30) s, respectively [22]. The           (TRF =1120 ms). The background shading indicates the total num-
+conclusion was based on the observed difference of half-            ber of ions, with darker shading meaning more ions. The solid red
+lives for the 698-keV 4+          +
+                          1 → 21 and 598-keV 21 → 0
+                                                   +       +        line is a fit of the theoretical curve on the data points. The vertical
+                                76
+beta-delayed γ-transitions in Zn.                                   dashed lines show the resonance frequencies νc of the ground state
+                                                                    (g.s.) and the isomer.
+    The existence of the 1.27(30) s state in 76 Cu was later
+disputed. Since the experiment of Winger et al . [22], all
+further experiments have failed to demonstrate the pres-
+ence of another long-living state in 76 Cu. Two β-decay
+studies of 76 Cu, one performed at the ISOLDE facility at
+CERN [17], and one recently realized at the Holifield Ra-
+dioactive Beam Facility (HRIBF) at Oak Ridge National
+Laboratory [25] observed no difference between the half-
+lives of the 599- and 698-keV transitions. The obtained
+half-lives, T1/2 = 653(24) ms [17] and T1/2 = 637(20) ms
+[25], agree with the high-spin, 0.57(6) s state reported in
+Ref. [22]. Both experiments employed protons impinging
+into a uranium carbide target to produce 76 Cu, combined
+with a laser [17] or hot-plasma ion source [25]. Experi-
+ments performed using fragmentation reactions at the Na-
+tional Superconducting Cyclotron Laboratory [26, 27] also
+report only the shorter-living state in the β-decay of 76 Cu.       Figure 2: (Color online) The trap center and accumulated phase
+In addition, β-delayed neutron measurements at ISOLDE               spots of the ground and isomeric states of 76 Cu+ on the position-
+                                                                    sensitive ion detector after 200 ms of phase accumulation time. The
+yielded a similar half-life of 641(6) ms [28].                      isomeric state is more dominantly produced in the fission reaction.
+    Furthermore, Penning-trap mass measurements using
+the Time-of-Flight Ion Cyclotron Resonance (ToF-ICR)
+technique [29, 30] at ISOLTRAP have not observed any                a sextupole ion guide (SPIG) [36], accelerated to 30 keV
+indication of the possible existence of an isomeric state in        and mass-separated based on their mass-to-charge ratio
+76
+   Cu [31, 32]. The recent Collinear Resonance Ionization           m/q with a 55◦ dipole magnet. The continuous beam was
+Spectroscopy (CRIS) study at ISOLDE reported a single               slowed down in a radiofrequency quadrupole (RFQ) cooler
+state for 76 Cu with a spin-parity I π = 3− [33, 34]. The           and buncher [37], which released the ions as bunches to
+state observed in all experiments has been considered the           the double Penning trap JYFLTRAP [38]. The 76 Cu+
+ground state of 76 Cu and the existence of the 1.27(30)-s           ions were selected via the mass-selective buffer gas cool-
+isomeric state has been questioned [2]. In this Letter, we          ing technique [39] in the first trap and transferred into the
+report on high-precision mass measurements on the ground            second trap, where the high-precision mass measurements
+and isomeric state in 76 Cu and show that it is the ground          took place using the ToF-ICR technique [29, 30].
+state of 76 Cu that has been missed in the previous exper-              A long quadrupolar excitation time of 1120 ms was
+iments.                                                             used to achieve the high resolving power required to dis-
+                                                                    criminate between the two close-lying states in 76 Cu (see
+                                                                    Fig. 1). The masses of the ground state and the iso-
+2. Experimental method
+                                                                    mer were derived from the measured cyclotron resonance
+    The 76 Cu+ ions were produced at the Ion Guide Iso-             frequencies, νc = qB/(2πmion ), where mion is the mass
+tope Separator On-Line (IGISOL) facility [35] via fission           and q the charge of the ion and B is the magnetic field
+induced by 35-MeV protons impinging into a 15 mg/cm2 -              strength determined using 84 Kr+ ions as a reference. Fi-
+thick nat U target. The fission fragments were stopped and          nally, the ground- and isomeric-state masses of 76 Cu were
+thermalized in helium gas (p ≈ 310 mbar), where the ma-             determined as m = r(mref −me )+me , where r = νc,ref /νc
+jority of the products ended up as singly charged ions. The         is the frequency ratio between the reference and the ions of
+ions were extracted out from the gas cell, guided through           interest, mref the atomic mass of the reference (m(84 Kr)=
+                                                                2
+Table 1: The frequency ratios r = νc,ref /νc , mass-excess values M EJY F L determined in this work via ToF-ICR measurements and half-lives
+T1/2 from the literature for 76 Cu. The spin-parities I π from [2, 23] and the ground-state mass-excess value from [24], M EAM E20 , are also
+listed. The excitation energy Ex of the isomer was determined for the first time.
+
+
+ Nuclide         Jπ               T1/2                   r                M EJY F L          M EAM E20            Diff.            Ex
+                                                                            (keV)              (keV)             (keV)           (keV)
+   76
+        Cu   (1,2) [23]     1.27(30) s [2]      0.905062917(26)          −51011.4(20)        −50981.6(9)        −29.8(22)           -
+  76
+       Cum     3− [2]      637.7(55) ms[2]      0.905063746(18)          −50946.6(14)            -                  -           64.8(25)
+
+
+83.911497727(4) u [24]) and me the electron mass. Sys-
+tematic uncertainties related to temporal fluctuations in
+the magnetic field strength, σB (νc,ref )/νc,ref =(8.18(19) ×
+10−12 /min)×∆t [40], and the mass-dependent uncertainty
+σm (r)/r=(2.2(6)×10−10 /u)×∆m [41], were quadratically
+added to the statistical uncertainties. Possible molecular
+contaminants and doubly-charged ions with A/q = 76 were
+excluded as no matches were found for the determined fre-
+quencies.
+
+3. Results
+
+    The results are summarised in Table 1. From the
+ground- and isomeric-state masses, we determine the ex-
+citation energy for the isomer, Ex = 64.8(25) keV, for
+the first time. The new ground-state mass-excess value is
+around 30 keV lower than the literature value [24], which
+is mainly based on the most recent mass measurement at
+ISOLTRAP [32]. There the 76 Cu ions were produced us-
+ing neutron-induced fission on a uranium target and res-
+onant laser ionization. The mass-excess value obtained
+at ISOLTRAP, −50981.55(89) keV [32], is between the
+mass-excess values we determined for the two states at
+JYFLTRAP. This would suggest that a mixture of the
+states was measured at ISOLTRAP. The used quadrupo-
+lar excitation of 600 ms at ISOLTRAP [45] is not sufficient
+to resolve such close-lying states which explains why only
+one state was reported. We also note that the excitation
+energy matches with the γ-ray energies observed in the
+beta decay of 76 Ni produced via in-flight fission of 238 U at
+RIKEN [46]. Three γ-ray peaks were identified as poten-
+tial isomeric transitions in 76 Cu, however, the 62 keV and
+66 keV peaks were interpreted as a contamination from
+75
+   Cu [46].
+    To further elucidate the existence of two long-living
+                                                                          Figure 3: (Color online) (a) The number of ions obtained via PI-
+states in 76 Cu, additional measurements using the phase-                 ICR measurement decreases as a function of time spent in the trap
+imaging ion cyclotron resonance (PI-ICR) technique [47–                   according to the radioactive decay law. The fitted half-life (blue solid
+50] were performed. This technique is based onto the pro-                 line) on the isomeric-state ions (black squares), T1/2 =672(110) ms, is
+jection of the ion motion in the Penning trap on a position-              in agreement with the literature value, T1/2 = 637.7(55) ms [2] (black
+                                                                          dashed line). The exponential decay fit on the ground-state ions
+sensitive microchannel-plate ion detector. The two states                 (red circles) results in a flat trend, agreeing with the result T1/2 =
+are clearly resolved (see Fig. 2). The PI-ICR measure-                    1.27(3) s from [22] (dashed red line) only for the first two data points.
+ments were performed using three different trap cycles                    Confidence bands (68 %) of the fits have also been plotted. (b)
+                                                                          The number of ground-state ions fitted using the literature half-lives
+with total lengths of 389, 489 and 1089 ms. During the
+                                                                          [2, 22] but different initial number of ions in the ground state (N0,g.s. )
+trap cycle, the number of ions decreases according to the                 and internal transition branch (IT ) for the isomer. The data points
+radioactive decay law and this allows for a rough half-life               are compatible with a dominant isomeric-state production ≳ 90 %
+estimation of the states. The number of ions collected                    and an IT branch of around 10 − 17 % for the isomer.
+
+                                                                     3
+Figure 4: Experimental level schemes for 72 Cu, 74 Cu and 76 Cu in comparison with shell-model calculations using the LNPS [42] and PFSDG-
+U [5] interactions. The energy of the levels in red have been measured in this work. The spin-parity assignment is tentative for the ground
+state of 76 Cu. The experimental level energies in 72 Cu are from Refs. [43, 44], and the spin for the isomeric state in 76 Cu is extracted from
+Ref. [33, 34].
+
+
+with the 489-ms and 1089-ms cycles were normalised by                      4. Discussion
+taking into account the slightly different number of injec-
+                                                                               Our measurements show that the dominantly produced
+tions to the trap than in the 389-ms cycle (2479, 2855 and
+                                                                           shorter-living state is the isomer in 76 Cu. The longer-
+1805 injections for the 389-ms, 489-ms and 1089-ms cy-
+                                                                           living ground state has been missed in the previous ex-
+cles, respectively). The fitted half-life for the isomer (see
+                                                                           periments and rejected as non-existent in the NUBASE20
+Fig. 3.a), T1/2 =672(110)ms, is in a very good agreement
+                                                                           evaluation [2]. A recent CRIS study at ISOLDE mea-
+with the literature value, T1/2 =637.7(55)ms, [2].
+                                                                           sured only the shorter-living state and confirmed that it
+    The number of ground-state ions does not change much
+                                                                           is a 3− state [33, 34], however, it is plausible that some
+over time (see Fig. 3.a), but the trend between the 389-
+                                                                           peaks belonging to the ground state have been missed in
+ms and 489-ms points is compatible with the literature
+                                                                           the regions not scanned intensively, in particular if the
+half-life of 1.27(30) s [22]. It is likely that the isomeric
+                                                                           production rate of the ground state was much weaker. We
+state has an internal transition branch feeding the ground
+                                                                           note that the ISOLTRAP measurements employing the
+state, as suggested by the γ-ray peaks observed at 62 keV
+                                                                           same production method at ISOLDE take a longer time,
+and 66 keV in Ref. [46] and the rather small spin dif-
+                                                                           allowing the ground state to be populated via the internal
+ference between the two states (see the discussion later).
+                                                                           transition branch. The information missed on the actual
+The fitting of the ground-state half-life becomes impossi-
+                                                                           ground state of 76 Cu can potentially impact on the inter-
+ble with three data points and three unknown parameters
+                                                                           pretation of the trends in the copper isotopes [19, 32]. The
+(the half-life, the initial number of ground-state ions and
+                                                                           laser-spectroscopy studies have considered the 3− state as
+the internal transition branch of the isomer). Assuming
+                                                                           the ground state, but the charge radius has been actu-
+literature half-lives for the two states, we obtain a range
+                                                                           ally reported for the isomer. The conclusion on the ob-
+of possible solutions matching the observed ground-state
+                                                                           served unexpected reduction in the odd–even staggering
+data points (see Fig. 3.b). Based on the isomeric-state fit,
+                                                                           of charge radii after N = 46 [19] might thus change if the
+the number of isomeric-state ions at time zero was around
+                                                                           ground-state charge radius was significantly different from
+1210(120). Thus, the isomer is much more strongly pro-
+                                                                           the isomer.
+duced (≳ 90 %). The internal transition of the isomer
+                                                                               It is somewhat surprising that the 3− state at 64.8(25)
+has to be around ≈ 10 − 17 % to be compatible with the
+                                                                           keV is an isomer, which has a strong β-decay branch and
+obtained results.
+                                                                           does not immediately decay to the ground state with a
+                                                                           presumed low-spin J = (1 − 3). The spin assignment is
+                                                                       4
+based on the β-decay feeding to the first excited (2+ ) state       mer and tentative (1+ ) for the ground state in 76 Cu. Fur-
+in 76 Zn observed in Ref. [22]. However, isomerism with             ther laser or decay spectroscopy studies are needed to make
+such a small spin difference is not unusual in the even-A           final conclusions on the spin-parity of the 76 Cu ground
+neutron-rich copper isotopes. For example, the 1+ isomer            state.
+at 243-keV in 70 Cu [16, 21] has a half-life of 6.6(2) s and            Although the absolute change in the mass-excess value
+a β-decay branch of 93.2(9)%, with the remaining fraction           of 76 Cu is only 30 keV, it can have an impact on de-
+proceeding via a 141.3-keV M 2 internal transition to the           tailed calculations of nuclear structure as well as for as-
+3− isomer.                                                          trophysical calculations. The impact of the 76 Cu mass
+    Weisskopf radiative transition probability estimates [51]       value from this work on core-collapse supernovae dynam-
+would favor a J = 1+ assignment for the ground state                ics has been recently studied [57]. For the astrophysical
+of 76 Cu. A 65-keV M 2 transition in 76 Cu would have a             rapid neutron capture (r) process [58], sensitivity studies
+≈1-ms half-life whereas M 1 and E1 transitions are too              for the weak r−process scenario [59] have shown that the
+fast with sub-ns half-lives. It should be noted that such           neutron-capture reaction 76 Cu(n, γ) is one of the most in-
+a 65-keV M 2 transition would be highly converted with              fluential reactions with an impact factor on the abundance
+a conversion coefficient which is defined as the ratio of           of F = 25 when the rates were varied by a factor of 100. In
+the electron emission rate to the gamma emission rate               addition, the influence of the presence of isomeric states on
+αtot = 2.69(4) [52]. If the ground-state spin was 1+ , it           nucleosynthesis process in astrophysical environments is a
+would also allow the state to be populated directly via the         fascinating and open question, and recent studies pointed
+beta decay of 76 Ni. Low-spin states are often only weakly          out the importance of taking them into account in simula-
+produced in direct fission [53] but can be populated via            tions [60, 61]. The mass value impacts both the neutron-
+beta decay, such as shown for the (1+ ) ground state of             capture and its inverse reaction, photodissociation, reac-
+112
+    Rh [54]. This could be an explanation why the weakly            tion rates. The latter depends exponentially on the re-
+produced ground state has not been observed in many of              action Q-value: λγ,n ∝ NA < σν > exp[−Q/kT ]. The
+the previous experiments.                                           Q-value determined from this work, Q=5922.7(24) keV is
+    We have performed large-scale shell-model calculations          about 30-keV lower than the Q-value obtained using the
+                                                                    76
+and compared them to our experimental results to further               Cu mass value published in AME2020 [24]. At T=2 GK,
+understand the isomerism in 76 Cu (see Fig. 4). The cal-            the photodissociation rate calculated with the new Q-value
+culations with the LNPS interaction [42] assume a 48 Ca             is about 15% higher than with the rate calculated using
+core, which consists of the negative-parity pf shell for pro-       the AME2020 Q-value.
+tons and 1p3/2 , 1p1/2 , 0f5/2 , 0g9/2 , and 1d5/2 orbits for           In conclusion, we have verified the existence of two
+neutrons. The sdg neutron shell orbits missing from the             long-living states in 76 Cu and determined the excitation
+LNPS calculations have been included in the PFSDG-U                 energy of the isomer for the first time based on the mea-
+interaction [5]. PFSDG-U calculations take 60 Ca as an              sured masses of the ground and isomeric states. We have
+inert core, and block all cross-shell neutron and proton            discovered that the ground state of 76 Cu has been missed
+excitations. As can be seen in Fig. 4, both calculations            in all previous studies, leading to potentially erroneous
+predict almost degenerate 3− and 4− states and there-               conclusions on the evolution of ground-state properties of
+fore, the ground state would be 4− as the isomer has been           the copper isotopes. The key remaining uncertainty is re-
+verified as 3− via laser spectroscopy [19, 34]. Both states         lated to the spin-parity assignment of the ground state of
+have π1p1/2 ⊗(ν0g9/2 )−3 as the leading configuration, with         76
+                                                                       Cu and experimental effort should be addressed in this
+around 30 % contribution to the whole wave function.                direction.
+    Experimental systematics of 72,74 Cu would suggest J =
+  −
+2 for the ground state of 76 Cu (see Fig. 4) while the
+                                                                    Acknowledgments
+Weiskopf estimates and low production would favour J =
+1+ . The shell-model calculations do not agree with the                 This work has been supported by the Academy of Fin-
+proposed spin assignments for the ground state of 76 Cu.            land under the Finnish Centre of Excellence Program (Nu-
+The first low-spin states in 76 Cu are predicted at 960 keV         clear and Accelerator Based Physics Research at JYFL
+(LNPS) and 763 keV (PFSDG-U), however, LNPS calcula-                2012-2017) and by the European Unions Horizon 2020
+tions predict a 1+ ground state for 72,74 Cu. Previous shell-       research and innovation programme grant agreement No
+model calculations using JUN45 [55] and jj44b (see the              654002 (ENSAR2). A.K. acknowledges the support from
+appendix of [56]) interactions have also had challenges to          the Academy of Finland under grant No. 275389 and D.N.
+predict the ground-state spin-parity for 68,70,72,74 Cu [18].       and L.C. under grants No. 284516 and 312544. T.E. ac-
+Interestingly, the ground and isomeric states in the N = 47         knowledges the support from the Academy of Finland un-
+isotone 77 Zn have spin-parities of 7/2+ and 1/2− with              der grant No. 295207 and A.R. under grant No. 306980.
+leading (ν0g9/2 )−3 and ν1p1/2 configurations, respectively         A.K. and L.C. acknowledge the funding from the European
+[8]. Coupling a proton hole in π1p1/2 for 76 Cu with these          Union’s Horizon 2020 research and innovation program un-
+odd neutron configurations yields spin-parities of 3− , 4−          der grant agreement No. 771036 (ERC CoG MAIDEN).
+and 0+ , 1+ , compatible with the 3− assignment of the iso-
+                                                                5
+We thank for the bilateral mobility grant from the Insti-                    [9] L. Canete, S. Giraud, A. Kankainen, B. Bastin, F. Nowacki,
+tut Français in Finland, the Embassy of France in Finland,                      A. Poves, P. Ascher, T. Eronen, V. Alcindor, A. Jokinen,
+                                                                                 A. Khanam, I. D. Moore, D. A. Nesterenko, F. De Oliveira San-
+the French Ministry of Higher Education and Research and                         tos, H. Penttilä, C. Petrone, I. Pohjalainen, A. de Roubin, V. A.
+the Finnish Society of Science and Letters. We are grateful                      Rubchenya, M. Vilen, and J. Äystö, Phys. Rev. C 101, 041304
+for the mobility support from PICS MITICANS (Manip-                              (2020).
+ulation of Ions in Traps and Ion sourCes for Atomic and                     [10] A. Morales, G. Benzoni, H. Watanabe, Y. Tsunoda, T. Otsuka,
+                                                                                 S. Nishimura, F. Browne, R. Daido, P. Doornenbal, Y. Fang,
+Nuclear Spectroscopy). S.G. thanks for the mobility grant                        G. Lorusso, Z. Patel, S. Rice, L. Sinclair, P.-A. Söderström,
+from the EDPSIME.                                                                T. Sumikama, J. Wu, Z. Xu, A. Yagi, R. Yokoyama, H. Baba,
+                                                                                 R. Avigo, F. Bello Garrote, N. Blasi, A. Bracco, F. Camera,
+                                                                                 S. Ceruti, F. Crespi, G. de Angelis, M.-C. Delattre, Z. Dom-
+References                                                                       bradi, A. Gottardo, T. Isobe, I. Kojouharov, N. Kurz, I. Kuti,
+                                                                                 K. Matsui, B. Melon, D. Mengoni, T. Miyazaki, V. Modamio-
+[1] P. Walker and Z. Podolyák, Phys. Scr. 95, 044004 (2020).                    Hoybjor, S. Momiyama, D. Napoli, M. Niikura, R. Orlandi,
+[2] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi, Chin.                   H. Sakurai, E. Sahin, D. Sohler, H. Schaffner, R. Taniuchi,
+    Phys. C 45, 030001 (2021).                                                   J. Taprogge, Z. Vajta, J. Valiente-Dobón, O. Wieland, and
+[3] L. Olivier, S. Franchoo, M. Niikura, Z. Vajta, D. Sohler,                    M. Yalcinkaya, Phys. Lett. B 765, 328 (2017).
+    P. Doornenbal, A. Obertelli, Y. Tsunoda, T. Otsuka, G. Au-              [11] S. Franchoo, M. Huyse, K. Kruglov, Y. Kudryavtsev, W. F.
+    thelet, H. Baba, D. Calvet, F. Château, A. Corsi, A. Delbart,               Mueller, R. Raabe, I. Reusen, P. Van Duppen, J. Van Roos-
+    J.-M. Gheller, A. Gillibert, T. Isobe, V. Lapoux, M. Mat-                    broeck, L. Vermeeren, A. Wöhr, K.-L. Kratz, B. Pfeiffer, and
+    sushita, S. Momiyama, T. Motobayashi, H. Otsu, C. Péron,                    W. B. Walters, Phys. Rev. Lett. 81, 3100 (1998).
+    A. Peyaud, E. C. Pollacco, J.-Y. Roussé, H. Sakurai, C. Santa-         [12] K. T. Flanagan, P. Vingerhoets, M. Avgoulea, J. Billowes, M. L.
+    maria, M. Sasano, Y. Shiga, S. Takeuchi, R. Taniuchi, T. Ue-                 Bissell, K. Blaum, B. Cheal, M. De Rydt, V. N. Fedosseev, D. H.
+    saka, H. Wang, K. Yoneda, F. Browne, L. X. Chung, Z. Dom-                    Forest, C. Geppert, U. Köster, M. Kowalska, J. Krämer, K. L.
+    bradi, F. Flavigny, F. Giacoppo, A. Gottardo, K. Hadynska-                   Kratz, A. Krieger, E. Mané, B. A. Marsh, T. Materna, L. Math-
+    Klek, Z. Korkulu, S. Koyama, Y. Kubota, J. Lee, M. Lettmann,                 ieu, P. L. Molkanov, R. Neugart, G. Neyens, W. Nörtershäuser,
+    C. Louchart, R. Lozeva, K. Matsui, T. Miyazaki, S. Nishimura,                M. D. Seliverstov, O. Serot, M. Schug, M. A. Sjoedin, J. R.
+    K. Ogata, S. Ota, Z. Patel, E. Sahin, C. Shand, P.-A. Söder-                Stone, N. J. Stone, H. H. Stroke, G. Tungate, D. T. Yordanov,
+    ström, I. Stefan, D. Steppenbeck, T. Sumikama, D. Suzuki,                   and Y. M. Volkov, Phys. Rev. Lett. 103, 142501 (2009).
+    V. Werner, J. Wu, and Z. Xu, Phys. Rev. Lett. 119, 192501               [13] J. M. Daugas, T. Faul, H. Grawe, M. Pfützner, R. Grzywacz,
+    (2017).                                                                      M. Lewitowicz, N. L. Achouri, J. C. Angélique, D. Baiborodin,
+[4] R. Taniuchi, C. Santamaria, P. Doornenbal, A. Obertelli,                     R. Bentida, R. Béraud, C. Borcea, C. R. Bingham, W. N. Cat-
+    K. Yoneda, G. Authelet, H. Baba, D. Calvet, F. Château,                     ford, A. Emsallem, G. de France, K. L. Grzywacz, R. C. Lem-
+    A. Corsi, A. Delbart, J.-M. Gheller, A. Gillibert, J. D.                     mon, M. J. Lopez Jimenez, F. de Oliveira Santos, P. H. Re-
+    Holt, T. Isobe, V. Lapoux, M. Matsushita, J. Menéndez,                      gan, K. Rykaczewski, J. E. Sauvestre, M. Sawicka, M. Stanoiu,
+    S. Momiyama, T. Motobayashi, M. Niikura, F. Nowacki,                         K. Sieja, and F. Nowacki, Phys. Rev. C 81, 034304 (2010).
+    K. Ogata, H. Otsu, T. Otsuka, C. Péron, S. Péru, A. Peyaud,           [14] C. Petrone, J. M. Daugas, G. S. Simpson, M. Stanoiu, C. Plaisir,
+    E. C. Pollacco, A. Poves, J.-Y. Roussé, H. Sakurai, A. Schwenk,             T. Faul, C. Borcea, R. Borcea, L. Cáceres, S. Calinescu,
+    Y. Shiga, J. Simonis, S. R. Stroberg, S. Takeuchi, Y. Tsun-                  R. Chevrier, L. Gaudefroy, G. Georgiev, G. Gey, O. Kamalou,
+    oda, T. Uesaka, H. Wang, F. Browne, L. X. Chung, Z. Dom-                     F. Negoita, F. Rotaru, O. Sorlin, and J. C. Thomas, Phys. Rev.
+    bradi, S. Franchoo, F. Giacoppo, A. Gottardo, K. Hadynska-                   C 94, 024319 (2016).
+    Klek, Z. Korkulu, S. Koyama, Y. Kubota, J. Lee, M. Lettmann,            [15] Y. Ichikawa, H. Nishibata, Y. Tsunoda, A. Takamine, K. Ima-
+    C. Louchart, R. Lozeva, K. Matsui, T. Miyazaki, S. Nishimura,                mura, T. Fujita, T. Sato, S. Momiyama, Y. Shimizu, D. S.
+    L. Olivier, S. Ota, Z. Patel, E. Şahin, C. Shand, P.-A. Söder-             Ahn, K. Asahi, H. Baba, D. L. Balabanski, F. Boulay, J. M.
+    ström, I. Stefan, D. Steppenbeck, T. Sumikama, D. Suzuki,                   Daugas, T. Egami, N. Fukuda, C. Funayama, T. Furukawa,
+    Z. Vajta, V. Werner, J. Wu, and Z. Y. Xu, Nature 569, 53                     G. Georgiev, A. Gladkov, N. Inabe, Y. Ishibashi, T. Kawaguchi,
+    (2019).                                                                      T. Kawamura, Y. Kobayashi, S. Kojima, A. Kusoglu, I. Mukul,
+[5] F. Nowacki, A. Poves, E. Caurier, and B. Bounthong, Phys.                    M. Niikura, T. Nishizaka, A. Odahara, Y. Ohtomo, T. Otsuka,
+    Rev. Lett. 117, 272501 (2016).                                               D. Ralet, G. S. Simpson, T. Sumikama, H. Suzuki, H. Takeda,
+[6] X. F. Yang, C. Wraith, L. Xie, C. Babcock, J. Billowes, M. L.                L. C. Tao, Y. Togano, D. Tominaga, H. Ueno, H. Yamazaki,
+    Bissell, K. Blaum, B. Cheal, K. T. Flanagan, R. F. Garcia Ruiz,              and X. F. Yang, Nature Phys. 15, 321 (2019).
+    W. Gins, C. Gorges, L. K. Grob, H. Heylen, S. Kaufmann,                 [16] J. Van Roosbroeck, H. De Witte, M. Gorska, M. Huyse,
+    M. Kowalska, J. Kraemer, S. Malbrunot-Ettenauer, R. Neugart,                 K. Kruglov, K. Van de Vel, P. Van Duppen, S. Franchoo,
+    G. Neyens, W. Nörtershäuser, J. Papuga, R. Sánchez, and D. T.             J. Cederkall, V. N. Fedoseyev, H. Fynbo, U. Georg, O. Jon-
+    Yordanov, Phys. Rev. Lett. 116, 182502 (2016).                               sson, U. Köster, L. Weissman, W. F. Mueller, V. I. Mishin,
+[7] L. Nies, L. Canete, D. D. Dao, S. Giraud, A. Kankainen, D. Lun-              D. Fedorov, W. B. Walters, N. A. Smirnova, A. Van Dyck,
+    ney, F. Nowacki, B. Bastin, M. Stryjczyk, P. Ascher, K. Blaum,               A. De Maesschalck, and K. Heyde (IS365 Collaboration and
+    R. B. Cakirli, T. Eronen, P. Fischer, M. Flayol, V. Girard Alcin-            ISOLDE Collaboration), Phys. Rev. C 69, 034313 (2004).
+    dor, A. Herlert, A. Jokinen, A. Khanam, U. Köster, D. Lange,           [17] J. Van Roosbroeck, H. De Witte, M. Gorska, M. Huyse,
+    I. D. Moore, M. Müller, M. Mougeot, D. A. Nesterenko, H. Pent-              K. Kruglov, D. Pauwels, J.-C. Thomas, K. Van de Vel,
+    tilä, C. Petrone, I. Pohjalainen, A. de Roubin, V. Rubchenya,               P. Van Duppen, S. Franchoo, J. Cederkall, V. N. Fedoseyev,
+    C. Schweiger, L. Schweikhard, M. Vilen, and J. Äystö, Phys.                H. Fynbo, U. Georg, O. Jonsson, U. Köster, L. Weissman, W. F.
+    Rev. Lett. 131, 222503 (2023).                                               Mueller, V. I. Mishin, D. Fedorov, A. De Maesschalck, N. A.
+[8] C. Wraith, X. Yang, L. Xie, C. Babcock, J. Bieroń, J. Bil-                  Smirnova, and K. Heyde, Phys. Rev. C 71, 054307 (2005).
+    lowes, M. Bissell, K. Blaum, B. Cheal, L. Filippin, R. Gar-             [18] P. Vingerhoets, K. T. Flanagan, M. Avgoulea, J. Billowes,
+    cia Ruiz, W. Gins, L. Grob, G. Gaigalas, M. Godefroid,                       M. L. Bissell, K. Blaum, B. A. Brown, B. Cheal, M. De Rydt,
+    C. Gorges, H. Heylen, M. Honma, P. Jönsson, S. Kaufmann,                    D. H. Forest, C. Geppert, M. Honma, M. Kowalska, J. Krämer,
+    M. Kowalska, J. Krämer, S. Malbrunot-Ettenauer, R. Neu-                     A. Krieger, E. Mané, R. Neugart, G. Neyens, W. Nörtershäuser,
+    gart, G. Neyens, W. Nörtershäuser, F. Nowacki, T. Otsuka,                  T. Otsuka, M. Schug, H. H. Stroke, G. Tungate, and D. T. Yor-
+    J. Papuga, R. Sánchez, Y. Tsunoda, and D. Yordanov, Phys.                   danov, Phys. Rev. C 82, 064311 (2010).
+    Lett. B 771, 385 (2017).
+
+                                                                        6
+[19] R. P. de Groote, J. Billowes, C. L. Binnersley, M. L. Bissell,                Antila, V. Sonnenschein, and J. Äystö, Nucl. Instr. Meth. Phys.
+     T. E. Cocolios, T. Day Goodacre, G. J. Farooq-Smith, D. V.                    Res. Sect. B 317, 208 (2013), xVIth International Conference
+     Fedorov, K. T. Flanagan, S. Franchoo, R. F. Garcia Ruiz,                      on ElectroMagnetic Isotope Separators and Techniques Related
+     W. Gins, J. D. Holt, A. Koszorus, K. M. Lynch, T. Miyagi,                     to their Applications, December 2–7, 2012 at Matsue, Japan.
+     W. Nazarewicz, G. Neyens, P.-G. Reinhard, S. Rothe, H. H.                [36] P. Karvonen, I. Moore, T. Sonoda, T. Kessler, H. Penttilä,
+     Stroke, A. R. Vernon, K. D. A. Wendt, S. G. Wilkins, Z. Y. Xu,                K. Peräjärvi, P. Ronkanen, and J. Äystö, Nucl. Instr. Meth.
+     and X. F. Yang, Nature Phys. 16, 620 (2020).                                  Phys. Res. Sect. B 266, 4794 (2008).
+[20] B. Singh and J. Chen, Nucl. Data Sheets 178, 41 (2021).                  [37] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Campbell,
+[21] J. Van Roosbroeck, C. Guénaut, G. Audi, D. Beck, K. Blaum,                   and E. Cochrane, Nucl. Instrum. Meth. Phys. Res. Sect. A 469,
+     G. Bollen, J. Cederkall, P. Delahaye, A. De Maesschalck,                      244 (2001).
+     H. De Witte, D. Fedorov, V. N. Fedoseyev, S. Franchoo,                   [38] T. Eronen et al., Eur. Phys. J. A 48, 46 (2012).
+     H. O. U. Fynbo, M. Górska, F. Herfurth, K. Heyde, M. Huyse,             [39] G. Savard, S. Becker, G. Bollen, H.-J. Kluge, R. B. Moore,
+     A. Kellerbauer, H.-J. Kluge, U. Köster, K. Kruglov, D. Lun-                  T. Otto, L. Schweikhard, H. Stolzenberg, and U. Wiess, Phys.
+     ney, V. I. Mishin, W. F. Mueller, S. Nagy, S. Schwarz,                        Lett. A 158, 247 (1991).
+     L. Schweikhard, N. A. Smirnova, K. Van de Vel, P. Van Duppen,            [40] L. Canete, A. Kankainen, T. Eronen, D. Gorelov, J. Hakala,
+     A. Van Dyck, W. B. Walters, L. Weissman, and C. Yazidjian,                    A. Jokinen, V. S. Kolhinen, J. Koponen, I. D. Moore,
+     Phys. Rev. Lett. 92, 112501 (2004).                                           J. Reinikainen, and S. Rinta-Antila, Eur. Phys. J. A 52, 124
+[22] J. A. Winger, J. C. Hill, F. K. Wohn, E. K. Warburton, R. L.                  (2016).
+     Gill, A. Piotrowski, R. B. Schuhmann, and D. S. Brenner, Phys.           [41] L. Canete, High precision mass measurements for nuclear as-
+     Rev. C 42, 954 (1990).                                                        trophysics, Ph.D. thesis, University of Jyväskylä (2019).
+[23] B. Singh, Nucl. Data Sheets 74, 63 (1995).                               [42] S. M. Lenzi, F. Nowacki, A. Poves, and K. Sieja, Phys. Rev. C
+[24] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi, Chin.                    82, 054301 (2010).
+     Phys. C 45, 030003 (2021).                                               [43] K. T. Flanagan, P. Vingerhoets, M. L. Bissell, K. Blaum, B. A.
+[25] U. Silwal, J. A. Winger, S. V. Ilyushkin, K. P. Rykaczewski,                  Brown, B. Cheal, M. De Rydt, D. H. Forest, C. Geppert,
+     C. J. Gross, J. C. Batchelder, L. Cartegni, I. G. Darby,                      M. Honma, M. Kowalska, J. Krämer, A. Krieger, E. Mané,
+     R. Grzywacz, A. Korgul, W. Królas, S. N. Liddick, C. Mazzoc-                 R. Neugart, G. Neyens, W. Nörtershäuser, M. Schug, H. H.
+     chi, A. J. Mendez, S. Padgett, M. M. Rajabali, D. P. Siwakoti,                Stroke, and D. T. Yordanov, Phys. Rev. C 82, 041302 (2010).
+     D. Shapira, D. W. Stracener, and E. F. Zganjar, Phys. Rev. C             [44] D. Abriola and A. Sonzogni, Nucl. Data Sheets 111, 1 (2010).
+     106, 044311 (2022).                                                      [45] D. Atanasov et al., Private communication.
+[26] P. Hosmer, H. Schatz, A. Aprahamian, O. Arndt, R. R. C.                  [46] L. G. Pedersen, Shell Evolution Towards 78 Ni: Spectroscopy of
+     Clement, A. Estrade, K. Farouqi, K.-L. Kratz, S. N. Lid-                      74 Cu and 76 Cu, Master’s thesis, University of Oslo (2019).
+
+     dick, A. F. Lisetskiy, P. F. Mantica, P. Möller, W. F. Mueller,         [47] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Goncharov,
+     F. Montes, A. C. Morton, M. Ouellette, E. Pellegrini, J. Pereira,             E. Minaya Ramirez, D. A. Nesterenko, Y. N. Novikov, and
+     B. Pfeiffer, P. Reeder, P. Santi, M. Steiner, A. Stolz, B. E. Tom-            L. Schweikhard, Phys. Rev. Lett. 110, 082501 (2013).
+     lin, W. B. Walters, and A. Wöhr, Phys. Rev. C 82, 025806                [48] S. Eliseev et al., Appl. Phys. B 114, 107 (2014).
+     (2010).                                                                  [49] D. A. Nesterenko et al., Eur. Phys. J. A 54, 154 (2018).
+[27] A. Chester, B. A. Brown, S. P. Burcher, M. P. Carpenter, J. J.           [50] D. A. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, and
+     Carroll, C. J. Chiara, P. A. Copp, B. P. Crider, J. T. Harke,                 M. Vilen, Eur. Phys. J. A 57, 302 (2021).
+     D. E. M. Hoff, K. Kolos, S. N. Liddick, B. Longfellow, M. J.             [51] V. F. Weisskopf, Phys. Rev. 83, 1073 (1951).
+     Mogannam, T. H. Ogunbeku, C. J. Prokop, D. Rhodes, A. L.                 [52] T. Kibédi, T. Burrows, M. Trzhaskovskaya, P. Davidson, and
+     Richard, O. A. Shehu, A. S. Tamashiro, R. Unz, and Y. Xiao,                   C. Nestor, Nucl. Instr. Meth. Phys. Res. A 589, 202 (2008).
+     Phys. Rev. C 104, 054314 (2021).                                         [53] C. Sears, A. Mattera, E. McCutchan, A. Sonzogni, D. Brown,
+[28] K. L. Kratz, P. Gabelmann, H.and Möller, B. Pfeiffer, H. L.                  and D. Potemkin, Nucl. Data Sheets 173, 118 (2021), special
+     Ravn, A. Wöhr, and T. I. Collaboration, Z. Phys. A 340, 419                  Issue on Nuclear Reaction Data.
+     (1991).                                                                  [54] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender, T. Eronen,
+[29] G. Gräff, H. Kalinowsky, and J. Traut, Z. Phys. A 297, 35                    S. Grévy, A. Kankainen, M. Stryjczyk, L. A. Ayoubi, S. Ayet,
+     (1980).                                                                       O. Beliuskina, C. Delafosse, W. Gins, M. Gerbaux, A. Hus-
+[30] M. König, G. Bollen, H. J. Kluge, T. Otto, and J. Szerypo, Int.              son, A. Jokinen, D. A. Nesterenko, I. Pohjalainen, M. Reponen,
+     J. Mass Spectrom. Ion Proc. 142, 95 (1995).                                   S. Rinta-Antila, A. de Roubin, and A. P. Weaver, “Odd-odd
+[31] C. Guénaut, G. Audi, D. Beck, K. Blaum, G. Bollen, P. De-                    neutron-rich rhodium isotopes studied with the double Penning
+     lahaye, F. Herfurth, A. Kellerbauer, H.-J. Kluge, J. Libert,                  trap JYFLTRAP,” (2022), accepted for publication in Phys.
+     D. Lunney, S. Schwarz, L. Schweikhard, and C. Yazidjian, Phys.                Rev. C.
+     Rev. C 75, 044303 (2007).                                                [55] M. Honma, T. Otsuka, T. Mizusaki, and M. Hjorth-Jensen,
+[32] A. Welker, N. A. S. Althubiti, D. Atanasov, K. Blaum,                         Phys. Rev. C 80, 064323 (2009).
+     T. E. Cocolios, F. Herfurth, S. Kreim, D. Lunney, V. Manea,              [56] S. Mukhopadhyay, B. P. Crider, B. A. Brown, S. F. Ashley,
+     M. Mougeot, D. Neidherr, F. Nowacki, A. Poves, M. Rosen-                      A. Chakraborty, A. Kumar, M. T. McEllistrem, E. E. Peters,
+     busch, L. Schweikhard, F. Wienholtz, R. N. Wolf, and K. Zu-                   F. M. Prados-Estévez, and S. W. Yates, Phys. Rev. C 95,
+     ber, Phys. Rev. Lett. 119, 192502 (2017).                                     014327 (2017).
+[33] R. De Groote, High resolution collinear resonance ionization             [57] S. Giraud, L. Canete, B. Bastin, A. Kankainen, A. Fantina,
+     spectroscopy of neutron-rich 76,77,78 Cu isotopes, Ph.D. thesis,              F. Gulminelli, P. Ascher, T. Eronen, V. Girard-Alcindor,
+     KU Leuven (2017).                                                             A. Jokinen, A. Khanam, I. Moore, D. Nesterenko, F. de Oliveira
+[34] R. P. de Groote, J. Billowes, C. L. Binnersley, M. L. Bissell,                Santos, H. Penttilä, C. Petrone, I. Pohjalainen, A. De Roubin,
+     T. E. Cocolios, T. Day Goodacre, G. J. Farooq-Smith, D. V.                    V. Rubchenya, M. Vilen, and J. Äystö, Phys. Lett. B 833,
+     Fedorov, K. T. Flanagan, S. Franchoo, R. F. Garcia Ruiz,                      137309 (2022).
+     A. Koszorús, K. M. Lynch, G. Neyens, F. Nowacki, T. Otsuka,             [58] J. J. Cowan, C. Sneden, J. E. Lawler, A. Aprahamian, M. Wi-
+     S. Rothe, H. H. Stroke, Y. Tsunoda, A. R. Vernon, K. D. A.                    escher, K. Langanke, G. Martı́nez-Pinedo, and F.-K. Thiele-
+     Wendt, S. G. Wilkins, Z. Y. Xu, and X. F. Yang, Phys. Rev.                    mann, Rev. Mod. Phys. 93, 015002 (2021).
+     C 96, 041302 (2017).                                                     [59] R. Surman, M. Mumpower, R. Sinclair, K. L. Jones, W. R.
+[35] I. Moore, T. Eronen, D. Gorelov, J. Hakala, A. Jokinen,                       Hix, and G. C. McLaughlin, AIP Advances 4, 041008 (2014),
+     A. Kankainen, V. Kolhinen, J. Koponen, H. Penttil,̈ I. Poh-                   https://doi.org/10.1063/1.4867191 .
+     jalainen, M. Reponen, J. Rissanen, A. Saastamoinen, S. Rinta-            [60] S.-i. Fujimoto and M.-a. Hashimoto, MNRAS 493, L103 (2020),
+
+
+                                                                          7
+     arXiv:2001.10668 [astro-ph.HE] .
+[61] G. W. Misch, T. M. Sprouse, and M. R. Mumpower, Astrophys.
+     J. Lett. 913, L2 (2021).
+
+
+
+
+                                                                  8
+

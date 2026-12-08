@@ -1,0 +1,121 @@
+# Hand-curated non-mass values.  arxiv | nuclide | property | line | value as printed | unc override | unit | flags | note
+# Charge radii are absolute rms charge radii R_ch (fm) as tabulated by the paper (they depend on the
+# paper's reference radius; see note). When a paper prints stat and syst parts separately we give
+# the quadrature sum as `unc override` and say so in flags.
+@ 2106.10378 | BECOLA (NSCL/MSU) | collinear laser spectroscopy | 54Ni
+2106.10378 | 54Ni | charge_radius | 20 | 3.737 | | fm | |
+@ 2210.01924 | BECOLA (NSCL/MSU) + COLLAPS (ISOLDE) | collinear laser spectroscopy | 54-56Ni
+2210.01924 | 54Ni | charge_radius | 173 | 3.7366 | 0.0034 | fm | unc_combined=stat13+sys31 | reference Rc(60Ni)
+2210.01924 | 55Ni | charge_radius | 175 | 3.7252 | 0.0038 | fm | unc_combined=stat32+sys21 |
+2210.01924 | 56Ni | charge_radius | 177 | 3.7226 | 0.0027 | fm | unc_combined=stat03+sys27 |
+@ 2112.03382 | COLLAPS (ISOLDE) + BECOLA | collinear laser spectroscopy | 58-70Ni
+2112.03382 | 59Ni | charge_radius | 245 | 3.782 | | fm | | Rc(60Ni)=3.806(2) fm reference
+2112.03382 | 61Ni | charge_radius | 247 | 3.817 | | fm | |
+2112.03382 | 62Ni | charge_radius | 248 | 3.835 | | fm | |
+2112.03382 | 63Ni | charge_radius | 249 | 3.842 | | fm | |
+2112.03382 | 64Ni | charge_radius | 250 | 3.854 | | fm | |
+2112.03382 | 65Ni | charge_radius | 251 | 3.856 | | fm | |
+2112.03382 | 66Ni | charge_radius | 252 | 3.870 | | fm | |
+2112.03382 | 67Ni | charge_radius | 253 | 3.873 | | fm | |
+2112.03382 | 68Ni | charge_radius | 254 | 3.886 | | fm | |
+2112.03382 | 70Ni | charge_radius | 255 | 3.910 | | fm | |
+@ 2309.02037 | BECOLA (NSCL/MSU) | collinear laser spectroscopy | Si
+2309.02037 | 32Si | charge_radius | 181 | 3.153 | | fm | |
+@ 2309.02839 | BECOLA (NSCL/MSU) | collinear laser spectroscopy | Sc N=20 kink
+2309.02839 | 40Sc | charge_radius | 151 | 3.514 | 0.0252 | fm | unc_combined=stat3+sys25 |
+2309.02839 | 41Sc | charge_radius | 152 | 3.503 | 0.0202 | fm | unc_combined=stat1+sys20 |
+@ 2504.12001 | COLLAPS (ISOLDE) / IGISOL | collinear laser spectroscopy | neutron-rich Sc
+2504.12001 | 47Sc | charge_radius | 186 | 3.526 | 0.018 | fm | unc_combined=stat1+sys18 |
+2504.12001 | 48Sc | charge_radius | 187 | 3.512 | 0.027 | fm | unc_combined=stat1+sys27 |
+2504.12001 | 49Sc | charge_radius | 188 | 3.505 | 0.035 | fm | unc_combined=stat1+sys35 |
+@ 2404.06046 | COLLAPS (ISOLDE) | collinear laser spectroscopy | Ge N=40
+2404.06046 | 68Ge | charge_radius | 142 | 4.036 | 0.0085 | fm | unc_combined=stat3+sys8 |
+2404.06046 | 69Ge | charge_radius | 143 | 4.029 | 0.0082 | fm | unc_combined=stat2+sys8 |
+2404.06046 | 71Ge | charge_radius | 149 | 4.032 | 0.0054 | fm | unc_combined=stat2+sys5 |
+@ 2504.17060 | CRIS (ISOLDE) | collinear resonance ionization spectroscopy | Sn 104-134
+2504.17060 | 104Sn | charge_radius | 176 | 4.512 | | fm | | reference Rc(124Sn)=4.675(1) fm
+2504.17060 | 105Sn | charge_radius | 177 | 4.522 | | fm | |
+2504.17060 | 106Sn | charge_radius | 178 | 4.539 | | fm | |
+2504.17060 | 107Sn | charge_radius | 179 | 4.547 | | fm | |
+2504.17060 | 133Sn | charge_radius | 218 | 4.718 | | fm | |
+2504.17060 | 134Sn | charge_radius | 219 | 4.731 | | fm | |
+@ 2605.09139 | collinear laser spectroscopy (FRIB/BECOLA) | collinear laser spectroscopy | Al proton drip line
+2605.09139 | 25Al | charge_radius | 258 | 3.060 | | fm | | total unc; reference Rch(27Al)=3.0614(29) fm
+2605.09139 | 24Al | charge_radius | 260 | 3.063 | | fm | |
+2605.09139 | 23Al | charge_radius | 264 | 3.083 | | fm | |
+2605.09139 | 22Al | charge_radius | 266 | 3.081 | | fm | |
+@ 2503.07841 | IGISOL collinear laser spectroscopy (Jyväskylä) | collinear laser spectroscopy | neutron-rich Ru
+2503.07841 | 106Ru | charge_radius | 162 | 4.5353 | | fm | | reference <rc2>^1/2(102Ru)=4.481(2) fm
+2503.07841 | 107Ru | charge_radius | 164 | 4.5438 | | fm | |
+2503.07841 | 108Ru | charge_radius | 166 | 4.5569 | | fm | |
+2503.07841 | 109Ru | charge_radius | 168 | 4.5662 | | fm | |
+2503.07841 | 110Ru | charge_radius | 169 | 4.5731 | | fm | |
+2503.07841 | 111Ru | charge_radius | 170 | 4.5803 | | fm | |
+2503.07841 | 112Ru | charge_radius | 171 | 4.5884 | | fm | |
+2503.07841 | 114Ru | charge_radius | 174 | 4.6011 | | fm | |
+@ 2605.08413 | muonic X-ray spectroscopy (PSI) | muonic atom X-ray spectroscopy | stable Cl
+2605.08413 | 35Cl | charge_radius | 54 | 3.3333 | | fm | |
+2605.08413 | 37Cl | charge_radius | 54 | 3.3444 | | fm | |
+@ 2608.17052 | laser spectroscopy (14C) | optical isotope shift | 14C
+2608.17052 | 14C | charge_radius | 210 | 2.4885 | | fm | | relative to Rc(12C)=2.4829(19) fm from muonic spectroscopy
+@ 2210.10674 | JYFLTRAP (IGISOL, Jyväskylä) | Penning trap (decay in trap) | 112Rh half-life
+2210.10674 | 112Rh | half_life | 301 | 2.22 | | s | | half-life determined in this work (table footnote a)
+# --- New-nuclide discoveries (sampler list), transcribed from the FRIB Discovery-of-Nuclides abstracts, which quote the
+# original papers verbatim. Asymmetric uncertainties: larger side in unc, both in unc_plus/unc_minus (converted to s).
+@ frib/92-214 | SHANS (HIRFL Lanzhou) | alpha-decay correlation | Z. Y. Zhang et al., Phys. Rev. Lett. 126, 152502 (2021)
+frib/92-214 | 214U | half_life | 14 | 0.52 | 0.95 | s | raw_unit=ms;unc_plus=0.95;unc_minus=0.21;n_events=2 |
+@ frib/90-207 | SHANS (HIRFL Lanzhou) | alpha-decay correlation | H. B. Yang et al., (2022)
+frib/90-207 | 207Th | half_life | 14 | 9.7 | 46.6 | s | raw_unit=ms;unc_plus=46.6;unc_minus=4.4 |
+@ frib/71-149 | MARA (JYFL Jyväskylä) | proton-decay correlation | K. Auranen et al., (2022)
+frib/71-149 | 149Lu | half_life | 16 | 450 | 170 | s | raw_unit=ns;unc_plus=170;unc_minus=100;ground_state_proton_emitter |
+@ frib/104-252 | TASCA (GSI) | decay correlation | J. Khuyagbaatar et al., (2025)
+frib/104-252 | 252Rf | half_life | 11 | 60 | 90 | s | raw_unit=ns;unc_plus=90;unc_minus=30 | ground-state decay; a 13 us high-K isomer also seen
+@ frib/106-257 | UNILAC/TASCA (GSI) | decay correlation | P. Mosat et al., (2025)
+frib/106-257 | 257Sg | half_life | 12 | 12.6 | 3.7 | s | raw_unit=ms;unc_plus=3.7;unc_minus=2.3 | sampler row nuc-106-151 is labelled 258Sg but its card id and abstract are 257Sg
+@ frib/106-268 | DGFRS-2 (JINR Dubna) | decay correlation | Yu. Ts. Oganessian et al., Phys. Rev. C 108, 024611 (2023)
+frib/106-268 | 268Sg | half_life | 12 | 13 | 17 | s | unc_plus=17;unc_minus=4;spontaneous_fission |
+@ frib/108-272 | DGFRS-2 (JINR Dubna) | decay correlation | Yu. Ts. Oganessian et al., Phys. Rev. C 108, 024611 (2023)
+frib/108-272 | 272Hs | half_life | 13 | 0.16 | 0.19 | s | unc_plus=0.19;unc_minus=0.06 |
+@ frib/110-276 | DGFRS-2 (JINR Dubna) | decay correlation | Yu. Ts. Oganessian et al., Phys. Rev. C 108, 024611 (2023)
+frib/110-276 | 276Ds | half_life | 13 | 0.15 | 0.10 | s | raw_unit=ms;unc_plus=0.10;unc_minus=0.04 |
+@ frib/110-275 | DGFRS-2 (JINR Dubna) | decay correlation | Yu. Ts. Oganessian et al., (2024)
+frib/110-275 | 275Ds | half_life | 12 | 0.43 | 0.29 | s | raw_unit=ms;unc_plus=0.29;unc_minus=0.12 |
+@ frib/115-286 | DGFRS-2 (JINR Dubna) | decay correlation | Yu. Ts. Oganessian et al., (2022)
+frib/115-286 | 286Mc | half_life | 12 | 20 | 98 | s | raw_unit=ms;unc_plus=98;unc_minus=9 |
+@ frib/103-264 | DGFRS-2 (JINR Dubna) | decay correlation | Yu. Ts. Oganessian et al., (2022)
+frib/103-264 | 264Lr | half_life | 16 | 4.9 | 2.1 | s | raw_unit=h;unc_plus=2.1;unc_minus=1.3;spontaneous_fission |
+@ frib/76-160 | SHANS (HIRFL Lanzhou) | alpha-decay correlation | Yang et al., (2024)
+frib/76-160 | 160Os | half_life | 19 | 201 | 58 | s | raw_unit=us;unc_plus=58;unc_minus=37 |
+@ frib/74-156 | SHANS (HIRFL Lanzhou) | alpha-decay correlation | Yang et al., (2024)
+frib/74-156 | 156W | half_life | 22 | 291 | 86 | s | raw_unit=ms;unc_plus=86;unc_minus=61 |
+@ frib/85-188 | RITU (JYFL Jyväskylä) | proton-decay correlation | H. Kokkonen et al., (2023)
+frib/85-188 | 188At | half_life | 15 | 190 | 350 | s | raw_unit=us;unc_plus=350;unc_minus=80;ground_state_proton_emitter;n_events=2 |
+@ frib/85-190 | RITU (JYFL Jyväskylä) | alpha-decay correlation | H. Kokkonen et al., (2023)
+frib/85-190 | 190At | half_life | 13 | 1.0 | 1.4 | s | raw_unit=ms;unc_plus=1.4;unc_minus=0.4 |
+@ frib/89-203 | SHANS2 (CAFE2 Lanzhou) | alpha-decay correlation | J. G. Wang et al., (2024)
+frib/89-203 | 203Ac | half_life | 15 | 56 | 269 | s | raw_unit=us;unc_plus=269;unc_minus=26;n_events=1 |
+@ frib/91-210 | SHANS2 (CAFE2 Lanzhou) | alpha-decay correlation | M. M. Zhang et al., Nat. Commun. (2025)
+frib/91-210 | 210Pa | half_life | 13 | 6.0 | 1.5 | s | raw_unit=ms;unc_plus=1.5;unc_minus=1.1 |
+@ frib/94-227 | SHANS (HIRFL Lanzhou) | alpha-decay correlation | H. B. Yang et al., (2024)
+frib/94-227 | 227Pu | half_life | 13 | 0.78 | 0.39 | s | unc_plus=0.39;unc_minus=0.19 |
+@ frib/95-231 | SHANS2 (CAFE2 Lanzhou) | alpha-decay correlation | J. G. Wang et al., Phys. Lett. B 875, 140365 (2026)
+frib/95-231 | 231Am | half_life | 15 | 75 | 137 | s | unc_plus=137;unc_minus=30 |
+@ frib/57-116 | MARA (JYFL Jyväskylä) | proton-decay correlation | W. Zhang et al., Commun. Phys. 5, 285 (2022)
+frib/57-116 | 116La | half_life | 14 | 50 | | s | raw_unit=ms;ground_state_proton_emitter |
+# Unbound resonances: separation energies = minus the decay energy above the stated threshold (flag negated_decay_energy)
+@ frib/9-30 | SAMURAI (RIKEN RIBF) | invariant mass (29F + n) | J. Kahlbow et al., (2024)
+frib/9-30 | 30F | s_n | 14 | −472 | 66.7 | keV | unc_combined=stat58+sys33;unbound_resonance |
+@ frib/8-27 | SAMURAI (RIKEN RIBF) | invariant mass (24O + 3n) | Y. Kondo et al., Nature (2023)
+frib/8-27 | 27O | s_3n | 13 | 1.09 | 0.045 | keV | raw_unit=MeV;negated_decay_energy;unc_combined=stat0.04+sys0.02;unbound_resonance |
+@ frib/8-28 | SAMURAI (RIKEN RIBF) | invariant mass (24O + 4n) | Y. Kondo et al., Nature (2023)
+frib/8-28 | 28O | s_4n | 14 | 0.46 | 0.054 | keV | raw_unit=MeV;negated_decay_energy;unc_plus=0.045;unc_minus=0.054;unc_combined=stat(+0.05-0.04)+sys0.02;unbound_resonance | decay energy +0.05/-0.04 (stat) +-0.02 (syst) MeV; S = -E so the + and - sides swap
+@ frib/12-18 | S800 (NSCL/MSU) | invariant mass (14O + 4p) | Y. Jin et al., Phys. Rev. Lett. 127, 262502 (2021)
+frib/12-18 | 18Mg | s_4p | 15 | 4.865 | | keV | raw_unit=MeV;negated_decay_energy;unbound_resonance |
+@ frib/13-20 | FRS (GSI) | in-flight decay (17Ne + 3p) | X. D. Xu et al., (2025)
+frib/13-20 | 20Al | s_3p | 12 | 1.93 | 0.12 | keV | raw_unit=MeV;negated_decay_energy;unc_plus=0.10;unc_minus=0.12;unbound_resonance |
+@ frib/13-21 | FRS (GSI) | in-flight decay (20Mg + p) | D. Kostyleva et al., (2024)
+frib/13-21 | 21Al | s_p | 15 | 1.1 | | keV | raw_unit=MeV;negated_decay_energy;presumed_ground_state;unbound_resonance |
+@ frib/19-34 | S800 (NSCL/MSU) | invariant mass (33Ar + p) | N. Dronchi et al., Phys. Rev. C 110, L031302 (2024)
+frib/19-34 | 34K | s_p | 15 | 0.608 | | keV | raw_unit=MeV;negated_decay_energy;presumed_ground_state;unbound_resonance |
+@ frib/21-38 | S800 (NSCL/MSU) | invariant mass (37Ca + p) | N. Dronchi et al., Phys. Rev. C 110, L031302 (2024)
+frib/21-38 | 38Sc | s_p | 15 | 1.191 | | keV | raw_unit=MeV;negated_decay_energy;unbound_resonance |

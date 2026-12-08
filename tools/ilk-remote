@@ -4,6 +4,11 @@
 #
 #   tools/ilk-remote [opts] HOST -- CMD...     sync this worktree to HOST:~/ilk-lanes/LANE, run CMD there from the
 #                                              lane root with `ilk` on PATH, fetch proto/ledger.json, `ilk merge` it
+#   tools/ilk-remote [opts] --detach HOST -- CMD...   sync, start CMD on HOST so it survives SSH drops, print JOB, return
+#   tools/ilk-remote status HOST JOB           running (with its PIDs) / exited (rc) / died, plus the log's tail
+#   tools/ilk-remote ps HOST [LANE]            every process working in a lane dir: finds orphans of dropped runs too
+#   tools/ilk-remote kill HOST JOB             end a detached job (its whole process group); then fetch it
+#   tools/ilk-remote fetch HOST JOB [--fetch PATH ...] [--no-merge]   print the log, bring the evidence home, exit CMD's rc
 #   tools/ilk-remote ls HOST                   lane dirs on HOST, their size and whether a run is live
 #   tools/ilk-remote clean HOST [LANE|--all]   remove a lane dir (default: this worktree's lane)
 #
@@ -13,11 +18,17 @@
 #         --rm          remove the lane dir after the run (default: keep it, so build/ stays warm)
 #
 #   HOST: tosh (x86_64, GTX 1080) | cake (lila@cake, M4 macOS) | any ssh target.
+#   `ilk-python` there: the checker's Python (NumPy, SciPy) for a lane's own scripts, e.g. `-- ilk-python nuclear/x.py`.
 #   `ilk` there: a shared uv venv ~/ilk-lanes/.venv-ref running the lane's ilk/ilk.py (Linux), or the lane's
 #   flake built with Nix (macOS: `nix build path:...#ilk`, the same ilk.py, from the store).
 #
 # Exit codes: CMD's own; 75 when the host is unreachable (try the other host; do not fall back to gold for heavy
 # work without the gold-slot wrapper).
+#
+# Detached jobs live in the lane's .ilk-remote/<job>.{job,sh,pid,log,rc,start,outputs,fetched}. While a lane holds a
+# job that has not been fetched after it ended, syncing into it and cleaning it are refused (exit 73): the sync
+# would change or delete files under the job. Files a job wrote are never deleted by a later sync (`clean` does).
+# `fetch` also exits 76 while the job is still running (copies what is there so far), 70 when it died without an rc.
 set -uo pipefail
 ROOT=$(git rev-parse --show-toplevel) || exit 2
 cd "$ROOT"
@@ -37,47 +48,270 @@ local_python() {   # the checker's Python for `ilk merge` here
   done
   echo python3
 }
+# host-side helpers (bash 3.2 safe), prepended to remote scripts. job_live DIR JOB: DIR is a lane's .ilk-remote.
+JOBLIB='
+job_live() { [ ! -e "$1/$2.rc" ] && [ -s "$1/$2.pid" ] && ps -p "$(cat "$1/$2.pid")" -o command= 2>/dev/null | grep -qF -- "$2.sh"; }
+unfetched() { local f j; for f in "$1"/*.job; do [ -e "$f" ] || continue; j=${f##*/}; j=${j%.job}; [ -e "$1/$j.fetched" ] || echo "$j"; done; }
+job_procs() { ps -ax -o pid=,pgid=,etime=,command= | awk -v g="$(cat "$1/$2.pid")" "\$2 == g"; }
+lane_procs() {   # lane_procs DIR: processes whose working directory is inside DIR
+  local pids p c
+  if [ -d /proc/self ]; then
+    pids=$(for p in /proc/[0-9]*; do c=$(readlink "$p/cwd" 2>/dev/null) || continue; case $c/ in ("$1"/*) echo "${p#/proc/}" ;; esac; done)
+  else
+    pids=$(lsof -a -d cwd -u "$(id -u)" -F pn 2>/dev/null | awk -v d="$1" "/^p/ { p = substr(\$0, 2) } /^n/ { n = substr(\$0, 2); if (n == d || index(n, d \"/\") == 1) print p }")
+  fi
+  [ -z "$pids" ] || ps -o pid=,pgid=,etime=,command= -p "$(echo $pids | tr " " ",")" 2>/dev/null | cut -c1-180
+}
+job_outputs() { find . \( -name .git -o -name ".venv*" -o -path ./.ilk-remote \) -prune -o ! -type d -newer ".ilk-remote/$1.start" -print0 > ".ilk-remote/$1.outputs.tmp" && mv ".ilk-remote/$1.outputs.tmp" ".ilk-remote/$1.outputs"; }
+'
+
+# bring the evidence home: the ledger (merged: only the host's platforms come over, and only when newer) and
+# anything asked for with --fetch. Sets BRING_FAILED when something did not arrive.
+bring_home() {
+  local tmp p src
+  BRING_FAILED=
+  tmp=$(mktemp -d)
+  rsync -az -e "ssh ${SSH_OPTS[*]}" "$H:$REMOTE/proto/ledger.json" "$tmp/ledger.json" 2>/dev/null; src=$?
+  if [ $src = 0 ]; then
+    if cmp -s "$tmp/ledger.json" proto/ledger.json; then echo "== ledger unchanged on $HOST"
+    elif [ -n "$MERGE" ]; then "$(local_python)" ilk/ilk.py merge proto/mayaz.ilk "$tmp/ledger.json" || BRING_FAILED=1
+    else echo "== $HOST's ledger: $tmp/ledger.json (not merged)"; tmp=; fi
+  elif [ $src != 23 ]; then BRING_FAILED=1                      # 23: the lane has no ledger
+  fi
+  for p in ${FETCH[@]+"${FETCH[@]}"}; do
+    p=${p%/}
+    if rsync -az -e "ssh ${SSH_OPTS[*]}" "$H:$REMOTE/$p" "$(dirname "$p")/"; then echo "== fetched $p"; else BRING_FAILED=1; fi
+  done
+  [ -n "$tmp" ] && rm -rf "$tmp"
+}
 
 case ${1:-} in
+  ps)
+    H=$(target "${2:?usage: ilk-remote ps HOST [LANE]}"); reachable "$H"
+    { printf '%s' "$JOBLIB"; printf 'L=%q\n' "${3:-}"; cat <<'SH'; } | ssh "${SSH_OPTS[@]}" "$H" bash -s
+for d in "$HOME"/ilk-lanes/${L:-*}/; do
+  [ -d "$d" ] || continue; d=${d%/}; out=$(lane_procs "$(cd "$d" && pwd -P)")
+  [ -z "$out" ] || printf '== %s   (PID PGID ELAPSED COMMAND)\n%s\n' "${d##*/}" "$out"
+done
+exit 0
+SH
+    exit ;;
+  status|fetch|kill)
+    sub=$1; usage="usage: ilk-remote $sub HOST JOB"; shift
+    HOST=; JOB=; FETCH=(); MERGE=1
+    while [ $# -gt 0 ]; do
+      case $sub:$1 in
+        fetch:--fetch) FETCH+=("${2:?--fetch needs a PATH}"); shift 2 ;;
+        fetch:--no-merge) MERGE=; shift ;;
+        *:-*) echo "ilk-remote: unknown option $1" >&2; exit 2 ;;
+        *) if [ -z "$HOST" ]; then HOST=$1; elif [ -z "$JOB" ]; then JOB=$1; else echo "$usage" >&2; exit 2; fi; shift ;;
+      esac
+    done
+    [ -n "$JOB" ] || { echo "$usage" >&2; exit 2; }
+    case $JOB in *[!A-Za-z0-9-]*) echo "ilk-remote: bad job id $JOB" >&2; exit 2 ;; esac
+    H=$(target "$HOST"); reachable "$H"
+    info=$(ssh "${SSH_OPTS[@]}" "$H" bash -s <<SH
+$JOBLIB
+for f in \$HOME/ilk-lanes/*/.ilk-remote/$JOB.job; do
+  [ -e "\$f" ] || { echo none; exit 0; }
+  d=\${f%/*}; l=\${d%/.ilk-remote}
+  if job_live "\$d" $JOB; then state=running; rc=-
+  elif [ -e "\$d/$JOB.rc" ]; then state=exited; rc=\$(cat "\$d/$JOB.rc")
+  else state=died; rc=-; fi
+  echo "\${l##*/} \$state \$rc \$(cat "\$d/$JOB.pid" 2>/dev/null)"
+  exit 0
+done
+SH
+) || { echo "ilk-remote: querying $H failed" >&2; exit 75; }
+    read -r LANE state rc pid <<<"$info"
+    [ "$LANE" != none ] || { echo "ilk-remote: no job $JOB on $HOST" >&2; exit 2; }
+    REMOTE=ilk-lanes/$LANE
+    echo "== $HOST job $JOB, lane $LANE: $state$([ "$state" = exited ] && echo " rc=$rc")$([ "$state" = running ] && echo " pid=$pid")"
+    if [ "$sub" = kill ]; then
+      [ "$state" = running ] || { echo "ilk-remote: nothing to kill (a process that left the job's group shows in \`ps $HOST $LANE\`)" >&2; exit 0; }
+      { printf '%s' "$JOBLIB"; cat <<SH; } | ssh "${SSH_OPTS[@]}" "$H" bash -s
+d=\$HOME/$REMOTE/.ilk-remote
+job_live "\$d" $JOB || exit 0
+g=\$(cat "\$d/$JOB.pid")
+kill -TERM -- "-\$g"
+for i in 1 2 3 4 5; do [ -n "\$(job_procs "\$d" $JOB)" ] || break; sleep 1; done
+[ -z "\$(job_procs "\$d" $JOB)" ] || kill -KILL -- "-\$g"
+echo "== killed process group \$g; now: tools/ilk-remote fetch $HOST $JOB"
+SH
+      exit
+    fi
+    if [ "$sub" = status ]; then
+      [ "$state" != running ] || { printf '%s' "$JOBLIB"; echo "echo '== processes (PID PGID ELAPSED COMMAND):'; job_procs \"\$HOME/$REMOTE/.ilk-remote\" $JOB | cut -c1-180"; } | ssh "${SSH_OPTS[@]}" "$H" bash -s
+      ssh "${SSH_OPTS[@]}" "$H" "cd ~/$(printf %q "$REMOTE")/.ilk-remote && echo \"== log: \$(wc -l < $JOB.log | tr -d ' ') lines; last 20:\" && tail -n 20 $JOB.log"
+      exit
+    fi
+    ssh "${SSH_OPTS[@]}" "$H" "cat ~/$(printf %q "$REMOTE")/.ilk-remote/$JOB.log" || { echo "ilk-remote: reading the log failed" >&2; exit 75; }
+    if [ "$state" != running ]; then            # a job that died never listed its outputs: do it now
+      ssh "${SSH_OPTS[@]}" "$H" bash -s <<SH || { echo "ilk-remote: listing outputs failed" >&2; exit 1; }
+$JOBLIB
+cd ~/$REMOTE || exit 1
+[ -e .ilk-remote/$JOB.outputs ] || [ ! -e .ilk-remote/$JOB.start ] || job_outputs $JOB
+if [ -s .ilk-remote/$JOB.outputs ]; then
+  echo "== files written by the job (first 40; --fetch brings them back):"
+  tr '\\0' '\\n' < .ilk-remote/$JOB.outputs | grep -v __pycache__ | sed 's|^\./|     |' | head -n 40
+fi
+SH
+    fi
+    bring_home
+    [ "$state" = running ] && { echo "== still running: not marked fetched" >&2; exit 76; }
+    [ -z "$BRING_FAILED" ] || { echo "ilk-remote: fetch incomplete: not marked fetched, run it again" >&2; exit 1; }
+    ssh "${SSH_OPTS[@]}" "$H" "touch ~/$(printf %q "$REMOTE")/.ilk-remote/$JOB.fetched" || exit 75
+    [ "$state" = died ] && { echo "ilk-remote: job died without an exit code (killed, or the host rebooted)" >&2; exit 70; }
+    exit "$rc" ;;
   ls)
     H=$(target "${2:?usage: ilk-remote ls HOST}"); reachable "$H"
-    ssh "${SSH_OPTS[@]}" "$H" bash -s <<'SH'           # bash: cake's login shell is zsh, which errors on empty globs
+    { printf '%s' "$JOBLIB"; cat <<'SH'; } | ssh "${SSH_OPTS[@]}" "$H" bash -s    # bash: cake's login shell is zsh, which errors on empty globs
 cd ~/ilk-lanes 2>/dev/null || { echo "(no ~/ilk-lanes)"; exit; }
 for d in */; do [ -d "$d" ] || continue; d=${d%/}; live=; [ -e "$d/.ilk-remote/running" ] && kill -0 "$(cat "$d/.ilk-remote/running")" 2>/dev/null && live=" RUNNING"
+  for j in $(unfetched "$d/.ilk-remote"); do if job_live "$d/.ilk-remote" "$j"; then live="$live RUNNING $j"; else live="$live UNFETCHED $j"; fi; done
   printf "%-28s %6s%s\n" "$d" "$(du -sh "$d" | cut -f1)" "$live"; done
 SH
     exit ;;
   clean)
     H=$(target "${2:?usage: ilk-remote clean HOST [LANE|--all]}"); L=${3:-$(lane_default)}; reachable "$H"
-    if [ "$L" = --all ]; then ssh "${SSH_OPTS[@]}" "$H" bash -s <<<'rm -rf ~/ilk-lanes/*/ && echo "removed every lane dir (kept the shared .venv-ref)"'
-    else ssh "${SSH_OPTS[@]}" "$H" "rm -rf ~/ilk-lanes/$(printf %q "$L") && echo 'removed ~/ilk-lanes/$L'"; fi
+    if [ "$L" = --all ]; then
+      { printf '%s' "$JOBLIB"; cat <<'SH'; } | ssh "${SSH_OPTS[@]}" "$H" bash -s
+kept=
+for d in ~/ilk-lanes/*/; do
+  [ -d "$d" ] || continue; d=${d%/}; j=$(unfetched "$d/.ilk-remote")
+  if [ -n "$j" ]; then echo "kept ${d##*/}: unfetched job" $j >&2; kept=1; else rm -rf "$d" || exit 1; fi
+done
+if [ -n "$kept" ]; then echo "removed the other lane dirs"; exit 73; fi
+echo "removed every lane dir (kept the shared .venv-ref)"
+SH
+    else
+      { printf '%s' "$JOBLIB"; printf 'L=%q\n' "$L"; cat <<'SH'; } | ssh "${SSH_OPTS[@]}" "$H" bash -s
+j=$(unfetched "$HOME/ilk-lanes/$L/.ilk-remote")
+[ -z "$j" ] || { echo "ilk-remote: not removing $L: unfetched job" $j "(see status/fetch)" >&2; exit 73; }
+rm -rf "$HOME/ilk-lanes/$L" && echo "removed ~/ilk-lanes/$L"
+SH
+    fi
     exit ;;
 esac
 
-LANE=$(lane_default); FETCH=(); MERGE=1; RM=
+LANE=$(lane_default); FETCH=(); MERGE=1; RM=; DETACH=
 while [ $# -gt 0 ]; do
   case $1 in
     --lane) LANE=$2; shift 2 ;;
     --fetch) FETCH+=("$2"); shift 2 ;;
     --no-merge) MERGE=; shift ;;
     --rm) RM=1; shift ;;
+    --detach) DETACH=1; shift ;;
     --) shift; break ;;
     -*) echo "ilk-remote: unknown option $1" >&2; exit 2 ;;
     *) [ -z "${HOST:-}" ] && HOST=$1 && shift || break ;;
   esac
 done
-[ -n "${HOST:-}" ] && [ $# -gt 0 ] || { sed -n '4,9p' "$0" >&2; exit 2; }
+[ -n "${HOST:-}" ] && [ $# -gt 0 ] || { sed -n '4,14p' "$0" >&2; exit 2; }
+if [ -n "$DETACH" ] && { [ -n "$RM" ] || [ ${#FETCH[@]} -gt 0 ] || [ -z "$MERGE" ]; }; then
+  echo "ilk-remote: --detach takes no --rm/--fetch/--no-merge; give --fetch/--no-merge to \`fetch HOST JOB\`" >&2; exit 2
+fi
 H=$(target "$HOST"); reachable "$H"
 CMD=$(printf '%q ' "$@")
 REMOTE=ilk-lanes/$LANE
 
-# 1. sync: the working tree as it is (tracked, modified and untracked files, minus what git ignores), never .git
-#    or venvs. build/ on the host is excluded from --delete, so incremental builds stay warm between runs.
-ssh "${SSH_OPTS[@]}" "$H" "mkdir -p ~/$REMOTE"
-rsync -az --delete -e "ssh ${SSH_OPTS[*]}" --exclude=.git --exclude='.venv*' --exclude=/.ilk-remote/ \
-  --filter=':- .gitignore' ./ "$H:$REMOTE/" || { echo "ilk-remote: rsync to $H failed" >&2; exit 1; }
+# 1. sync: exactly the files git counts as the worktree, by git's own rules (tracked files even when an ignore
+#    rule matches them, `!` negations, info/exclude), plus untracked files that are not ignored; never .git or
+#    venvs. rsync's own .gitignore parsing gets negations and tracked files wrong, so git builds the list.
+#    Stale files are deleted from this lane only: a lane file is removed when it is not in the list and git would
+#    not ignore it here. Ignored files on the host (proto/build/, run outputs) stay, so builds stay incremental.
+syncdir=$(mktemp -d)
+# detached jobs: refuse a lane with an unfetched one; collect what earlier jobs wrote, which is never stale
+{ printf '%s' "$JOBLIB"; cat <<SH; } | ssh "${SSH_OPTS[@]}" "$H" bash -s > "$syncdir/protected"
+d=\$HOME/$REMOTE/.ilk-remote
+j=\$(unfetched "\$d")
+[ -z "\$j" ] || { echo "ilk-remote: lane $LANE holds an unfetched detached job:" \$j "(fetch it, or use another --lane)" >&2; exit 73; }
+for f in "\$d"/*.outputs; do [ ! -e "\$f" ] || cat "\$f"; done
+exit 0
+SH
+grc=$?
+[ $grc = 0 ] || { [ $grc = 73 ] || echo "ilk-remote: checking $H:$REMOTE failed" >&2; rm -rf "$syncdir"; exit $grc; }
+git ls-files -z -co --exclude-standard | while IFS= read -r -d '' f; do
+  case /$f/ in */.git/*|*/.venv*) continue ;; esac
+  { [ -e "$f" ] || [ -L "$f" ]; } && printf '%s\0' "$f"       # skip tracked files deleted in the worktree
+done > "$syncdir/list"
+ssh "${SSH_OPTS[@]}" "$H" "mkdir -p ~/$REMOTE && cd ~/$REMOTE && find . \( -name .git -o -name '.venv*' -o -path ./.ilk-remote \) -prune -o ! -type d -print0" \
+  > "$syncdir/remote" || { echo "ilk-remote: listing $H:$REMOTE failed" >&2; rm -rf "$syncdir"; exit 1; }
+"$(local_python)" - "$syncdir" <<'PY' || { echo "ilk-remote: computing stale files failed" >&2; rm -rf "$syncdir"; exit 1; }
+import os, subprocess, sys
+d = sys.argv[1]
+read = lambda n: [p for p in open(os.path.join(d, n), 'rb').read().split(b'\0') if p]
+keep = set(read('list'))
+extra = [p[2:] if p.startswith(b'./') else p for p in read('remote')]
+extra = [p for p in extra if p not in keep]
+ignored = set()
+if extra:
+    out = subprocess.run(['git', 'check-ignore', '-z', '--stdin'], input=b'\0'.join(extra) + b'\0',
+                         stdout=subprocess.PIPE, check=False).stdout
+    ignored = {p for p in out.split(b'\0') if p}
+protected = {p[2:] if p.startswith(b'./') else p for p in read('protected')}
+stale = [p for p in extra if p not in ignored and p not in protected]
+parents = set()
+for p in stale:
+    q = os.path.dirname(p)
+    while q: parents.add(q); q = os.path.dirname(q)
+with open(os.path.join(d, 'stale'), 'wb') as f: f.write(b''.join(p + b'\0' for p in stale))
+with open(os.path.join(d, 'dirs'), 'wb') as f:
+    f.write(b''.join(p + b'\0' for p in sorted(parents, key=lambda q: (-q.count(b'/'), q))))
+if stale: print(f"== removing {len(stale)} stale file(s) from the lane")
+PY
+if [ -s "$syncdir/stale" ]; then
+  { ssh "${SSH_OPTS[@]}" "$H" "cd ~/$REMOTE && xargs -0 rm -f --" < "$syncdir/stale" &&
+    ssh "${SSH_OPTS[@]}" "$H" "cd ~/$REMOTE && xargs -0 rmdir 2>/dev/null; true" < "$syncdir/dirs"; } ||
+    { echo "ilk-remote: removing stale files on $H failed" >&2; rm -rf "$syncdir"; exit 1; }
+fi
+rsync -az --from0 --files-from="$syncdir/list" -e "ssh ${SSH_OPTS[*]}" ./ "$H:$REMOTE/" ||
+  { echo "ilk-remote: rsync to $H failed" >&2; rm -rf "$syncdir"; exit 1; }
+rm -rf "$syncdir"
 
 # 2. run, under nice, with `ilk` on PATH. The script goes over stdin; CMD reads /dev/null.
+#    With --detach the same setup runs here, then CMD starts in its own session with its output in the lane.
+if [ -n "$DETACH" ]; then
+  JOB=d$(date +%Y%m%d-%H%M%S)-$(od -An -N3 -tx1 /dev/urandom | tr -d ' \n')
+  echo "== job $JOB"                                  # before starting, so a drop during launch cannot lose the id
+  RUN=$(cat <<EOF
+cat > .ilk-remote/$JOB.sh <<'JOBSH'
+$JOBLIB
+cd "\$HOME/$REMOTE" || exit 1
+export PATH="\$PWD/.ilk-remote/bin:\$PATH"
+echo \$\$ > .ilk-remote/$JOB.pid
+echo "== \$(hostname -s) \$(date '+%F %T'): $LANE\\$ "$(printf %q "$CMD")
+nice -n 5 bash -c $(printf %q "$CMD") </dev/null
+rc=\$?
+job_outputs $JOB
+echo "== \$(date '+%F %T'): exit \$rc"
+echo \$rc > .ilk-remote/$JOB.rc.tmp && mv .ilk-remote/$JOB.rc.tmp .ilk-remote/$JOB.rc
+JOBSH
+touch .ilk-remote/$JOB.start
+printf '%s\n' $(printf %q "$CMD") > .ilk-remote/$JOB.job
+# setsid + nohup: no controlling terminal, own session, nothing tied to this SSH connection (macOS has no setsid(1)).
+# Not systemd-run --user: without linger the user manager, and its units, end with the last login.
+if command -v setsid >/dev/null; then
+  setsid nohup bash "\$L/.ilk-remote/$JOB.sh" </dev/null >.ilk-remote/$JOB.log 2>&1 &
+else
+  nohup perl -MPOSIX -e 'POSIX::setsid(); exec @ARGV' bash "\$L/.ilk-remote/$JOB.sh" </dev/null >.ilk-remote/$JOB.log 2>&1 &
+fi
+for i in 1 2 3 4 5 6 7 8 9 10; do [ -s .ilk-remote/$JOB.pid ] && break; sleep 1; done
+[ -s .ilk-remote/$JOB.pid ] || { echo "ilk-remote: job did not start" >&2; exit 1; }
+echo "== started, pid \$(cat .ilk-remote/$JOB.pid)"
+EOF
+)
+else
+  RUN=$(cat <<EOF
+echo \$\$ > .ilk-remote/running
+echo "== $LANE\$ $CMD"
+nice -n 5 bash -c $(printf %q "$CMD") </dev/null
+rc=\$?
+rm -f .ilk-remote/running
+exit \$rc
+EOF
+)
+fi
 ssh "${SSH_OPTS[@]}" "$H" bash -s <<EOF
 set -u
 L=\$HOME/$REMOTE; cd "\$L" || exit 1
@@ -87,11 +321,17 @@ command -v nvidia-smi >/dev/null && nvidia-smi --query-gpu=name,utilization.gpu,
 for r in \$HOME/ilk-lanes/*/.ilk-remote/running; do
   [ -e "\$r" ] && [ "\$r" != "\$L/.ilk-remote/running" ] && kill -0 "\$(cat "\$r")" 2>/dev/null && echo "== also running: \$(basename "\$(dirname "\$(dirname "\$r")")")"
 done
+for r in \$HOME/ilk-lanes/*/.ilk-remote/*.pid; do
+  [ -e "\$r" ] || continue; d=\${r%/*}; j=\${r##*/}; j=\${j%.pid}; l=\${d%/.ilk-remote}
+  [ ! -e "\$d/\$j.rc" ] && ps -p "\$(cat "\$r")" -o command= 2>/dev/null | grep -qF -- "\$j.sh" && echo "== also running: \${l##*/} (detached \$j)"
+done
 NIX=\$(command -v nix || ls /nix/var/nix/profiles/default/bin/nix 2>/dev/null)
 if [ "\$(uname)" = Darwin ] && [ -n "\$NIX" ]; then           # macOS: the flake's ilk (Python from Nix)
   mkdir -p .ilk-remote/flake && rsync -a --delete flake.nix flake.lock ilk .ilk-remote/flake/
   out=\$("\$NIX" --extra-experimental-features 'nix-command flakes' build --no-link --print-out-paths "path:\$L/.ilk-remote/flake#ilk") || exit 1
   printf '#!/bin/sh\nexec %s/bin/ilk "\$@"\n' "\$out" > .ilk-remote/bin/ilk
+  py=\$("\$NIX" --extra-experimental-features 'nix-command flakes' build --no-link --print-out-paths "path:\$L/.ilk-remote/flake#ilk.python") || exit 1
+  printf '#!/bin/sh\nexec %s/bin/python3 "\$@"\n' "\$py" > .ilk-remote/bin/ilk-python
   for c in \$HOME/ilk-lanes/.venv-coreml \$HOME/ilk-mayaz/proto/.venv-coreml; do   # Core ML's Python, beside the package
     [ -e proto/.venv-coreml ] || { [ -x "\$c/bin/python" ] && ln -sfn "\$c" proto/.venv-coreml; }
   done
@@ -103,31 +343,21 @@ else                                                         # Linux: one shared
   fi
   ln -sfn "\$V" proto/.venv-ref
   printf '#!/bin/sh\nexec %s %s/ilk/ilk.py "\$@"\n' "\$V/bin/python" "\$L" > .ilk-remote/bin/ilk
+  printf '#!/bin/sh\nexec %s "\$@"\n' "\$V/bin/python" > .ilk-remote/bin/ilk-python
 fi
-chmod +x .ilk-remote/bin/ilk
+chmod +x .ilk-remote/bin/ilk .ilk-remote/bin/ilk-python
 export PATH=\$L/.ilk-remote/bin:\$PATH
-echo \$\$ > .ilk-remote/running
-echo "== $LANE\$ $CMD"
-nice -n 5 bash -c $(printf %q "$CMD") </dev/null
-rc=\$?
-rm -f .ilk-remote/running
-exit \$rc
+$RUN
 EOF
 rc=$?
-
-# 3. bring the evidence home: the ledger (merged: only the host's platforms come over, and only when newer) and
-#    anything asked for with --fetch.
-tmp=$(mktemp -d)
-if rsync -az -e "ssh ${SSH_OPTS[*]}" "$H:$REMOTE/proto/ledger.json" "$tmp/ledger.json" 2>/dev/null; then
-  if cmp -s "$tmp/ledger.json" proto/ledger.json; then echo "== ledger unchanged on $HOST"
-  elif [ -n "$MERGE" ]; then "$(local_python)" ilk/ilk.py merge proto/mayaz.ilk "$tmp/ledger.json"
-  else echo "== $HOST's ledger: $tmp/ledger.json (not merged)"; tmp=; fi
+if [ -n "$DETACH" ]; then
+  [ $rc = 0 ] && printf '== next: tools/ilk-remote status %s %s ; tools/ilk-remote fetch %s %s [--fetch PATH ...]\n' "$HOST" "$JOB" "$HOST" "$JOB" ||
+    echo "ilk-remote: launch reported rc=$rc; check \`tools/ilk-remote status $HOST $JOB\` before starting it again" >&2
+  exit $rc
 fi
-for p in "${FETCH[@]}"; do
-  p=${p%/}
-  rsync -az -e "ssh ${SSH_OPTS[*]}" "$H:$REMOTE/$p" "$(dirname "$p")/" && echo "== fetched $p"
-done
-[ -n "$tmp" ] && rm -rf "$tmp"
+
+# 3. bring the evidence home
+bring_home
 
 # 4. cleanup
 [ -n "$RM" ] && ssh "${SSH_OPTS[@]}" "$H" "rm -rf ~/$REMOTE" && echo "== removed $HOST:~/$REMOTE"

@@ -1,0 +1,574 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/eJYsacKImkcsPsy4mpt1Y0sNqlg</id>
+  <title>arXiv Query: search_query=abs:"FRS Ion Catcher" AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-12-07T04:03:26Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22FRS+Ion+Catcher%22+AND+submittedDate:%22202101010000+TO+202612312359%22&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>4</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2308.02224v1</id>
+    <title>Increasing the rate capability for the cryogenic stopping cell of the FRS Ion Catcher</title>
+    <updated>2023-08-04T09:41:21Z</updated>
+    <link href="https://arxiv.org/abs/2308.02224v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2308.02224v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>At the FRS Ion Catcher (FRS-IC), projectile and fission fragments are produced at relativistic energies, separated in-flight, energy-bunched, slowed down, and thermalized in the ultra-pure helium gas-filled cryogenic stopping cell (CSC). Thermalized nuclei are extracted from the CSC using a combination of DC and RF electric fields and gas flow. This CSC also serves as the prototype CSC for the Super-FRS, where exotic nuclei will be produced at unprecedented rates making it possible to go towards the extremes of the nuclear chart. Therefore, it is essential to efficiently extract thermalized exotic nuclei from the CSC under high beam rate conditions, in order to use the rare exotic nuclei which come as cocktail beams. The extraction efficiency dependence on the intensity of the impinging beam into the CSC was studied with a primary beam of 238U and its fragments. Tests were done with two different versions of the DC electrode structure inside the cryogenic chamber, the standard 1 m long and a short 0.5 m long DC electrode. In contrast to the rate capability of 10^4 ions/s with the long DC electrode, results show no extraction efficiency loss up to the rate of 2x10^5 ions/s with the new short DC electrode. This order of magnitude increase of the rate capability paves the way for new experiments at the FRS-IC, including exotic nuclei studies with in-cell multi-nucleon transfer reactions. The results further validate the design concept of the CSC for the Super-FRS, which was developed to effectively manage beams of even higher intensities.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-08-04T09:41:21Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>J. W. Zhao</name>
+    </author>
+    <author>
+      <name>D. Amanbayev</name>
+    </author>
+    <author>
+      <name>T. Dickel</name>
+    </author>
+    <author>
+      <name>I. Miskun</name>
+    </author>
+    <author>
+      <name>W. R. Plass</name>
+    </author>
+    <author>
+      <name>N. Tortorelli</name>
+    </author>
+    <author>
+      <name>S. Ayet San Andres</name>
+    </author>
+    <author>
+      <name>Soenke Beck</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>Z. Brencic</name>
+    </author>
+    <author>
+      <name>P. Constantin</name>
+    </author>
+    <author>
+      <name>H. Geissel</name>
+    </author>
+    <author>
+      <name>F. Greiner</name>
+    </author>
+    <author>
+      <name>L. Groef</name>
+    </author>
+    <author>
+      <name>C. Hornung</name>
+    </author>
+    <author>
+      <name>N. Kuzminzuk</name>
+    </author>
+    <author>
+      <name>G. Kripko-Koncz</name>
+    </author>
+    <author>
+      <name>I. Mardor</name>
+    </author>
+    <author>
+      <name>I. Pohjalainen</name>
+    </author>
+    <author>
+      <name>C. Scheidenberger</name>
+    </author>
+    <author>
+      <name>P. G. Thirolf</name>
+    </author>
+    <author>
+      <name>S. Bagchi</name>
+    </author>
+    <author>
+      <name>E. Haettner</name>
+    </author>
+    <author>
+      <name>E. Kazantseva</name>
+    </author>
+    <author>
+      <name>D. Kostyleva</name>
+    </author>
+    <author>
+      <name>A. Oberstedt</name>
+    </author>
+    <author>
+      <name>S. Pietri</name>
+    </author>
+    <author>
+      <name>M. P. Reiter</name>
+    </author>
+    <author>
+      <name>Y. K. Tanaka</name>
+    </author>
+    <author>
+      <name>M. Wada</name>
+    </author>
+    <author>
+      <name>D. L. Balabanski</name>
+    </author>
+    <author>
+      <name>D. Benyaming</name>
+    </author>
+    <author>
+      <name>M. N. Harakeh</name>
+    </author>
+    <author>
+      <name>N. Hubbard</name>
+    </author>
+    <author>
+      <name>N. Kalantar-Nayestanaki</name>
+    </author>
+    <author>
+      <name>A. Mollaebrahimi</name>
+    </author>
+    <author>
+      <name>I. Mukhab</name>
+    </author>
+    <author>
+      <name>M. Narang</name>
+    </author>
+    <author>
+      <name>T. Niwasel</name>
+    </author>
+    <author>
+      <name>Z. Patyk</name>
+    </author>
+    <author>
+      <name>S. Purushothaman</name>
+    </author>
+    <author>
+      <name>A. Rotaru</name>
+    </author>
+    <author>
+      <name>A. Spataruf</name>
+    </author>
+    <author>
+      <name>G. Stanico</name>
+    </author>
+    <author>
+      <name>M. Vencelje</name>
+    </author>
+    <author>
+      <name>H. Weickb</name>
+    </author>
+    <author>
+      <name>J. Yu</name>
+    </author>
+    <author>
+      <name>the Super-FRS Experiment Collaboration</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2307.15080v1</id>
+    <title>Recent Upgrades of the Gas Handling System for the Cryogenic Stopping Cell of the FRS Ion Catcher</title>
+    <updated>2023-07-25T18:50:16Z</updated>
+    <link href="https://arxiv.org/abs/2307.15080v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2307.15080v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, the major upgrades and technical improvements of the buffer gas handling system for the cryogenic stopping cell of the FRS Ion Catcher at GSI/FAIR (in Darmstadt, Germany) are described. The upgrades include implementation of new gas lines and gas purifiers to achieve a higher buffer gas cleanliness for a more efficient extraction of reactive ions as well as suppression of the molecular background ionized in the stopping cell. Furthermore, additional techniques have been implemented for improved monitoring and quantification of the purity of the helium buffer gas.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-07-25T18:50:16Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>A. Mollaebrahimi</name>
+    </author>
+    <author>
+      <name>D. Amanbayev</name>
+    </author>
+    <author>
+      <name>S. Ayet San Andrés</name>
+    </author>
+    <author>
+      <name>S. Beck</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>T. Dickel</name>
+    </author>
+    <author>
+      <name>H. Geissel</name>
+    </author>
+    <author>
+      <name>C. Hornung</name>
+    </author>
+    <author>
+      <name>N. Kalantar-Nayestanaki</name>
+    </author>
+    <author>
+      <name>G. Kripko-Koncz</name>
+    </author>
+    <author>
+      <name>I. Miskun</name>
+    </author>
+    <author>
+      <name>D. Nichita</name>
+    </author>
+    <author>
+      <name>W. R. Plaß</name>
+    </author>
+    <author>
+      <name>I. Pohjalainen</name>
+    </author>
+    <author>
+      <name>C. Scheidenberger</name>
+    </author>
+    <author>
+      <name>G. Stanic</name>
+    </author>
+    <author>
+      <name>A. State</name>
+    </author>
+    <author>
+      <name>J. Zhao</name>
+    </author>
+    <arxiv:doi>10.1016/j.nima.2023.168554</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.nima.2023.168554" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2306.09350v1</id>
+    <title>Mean range bunching of exotic nuclei produced by in-flight fragmentation and fission -- Stopped-beam experiments with increased efficiency</title>
+    <updated>2023-05-30T12:13:30Z</updated>
+    <link href="https://arxiv.org/abs/2306.09350v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2306.09350v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The novel technique of mean range bunching has been developed and applied at the projectile fragment separator FRS at GSI in four experiments of the FAIR phase-0 experimental program. Using a variable degrader system at the final focal plane of the FRS, the ranges of the different nuclides can be aligned, allowing to efficiently implant a large number of different nuclides simultaneously in a gas-filled stopping cell or an implantation detector. Stopping and studying a cocktail beam overcomes the present limitations of stopped-beam experiments. The conceptual idea of mean range bunching is described and illustrated using simulations. In a single setting of the FRS, 37 different nuclides were stopped in the cryogenic stopping cell and were measured in a single setting broadband mass measurement with the multiple-reflection time-of-flight mass spectrometer of the FRS Ion Catcher.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-05-30T12:13:30Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <arxiv:journal_ref>NIM B 541 (2023) 275-278</arxiv:journal_ref>
+    <author>
+      <name>Timo Dickel</name>
+    </author>
+    <author>
+      <name>Christine Hornung</name>
+    </author>
+    <author>
+      <name>Daler Amanbayev</name>
+    </author>
+    <author>
+      <name>Samuel Ayet San Andres</name>
+    </author>
+    <author>
+      <name>Soenke Beck</name>
+    </author>
+    <author>
+      <name>Julian Bergmann</name>
+    </author>
+    <author>
+      <name>Hans Geissel</name>
+    </author>
+    <author>
+      <name>Juergen Gerl</name>
+    </author>
+    <author>
+      <name>Magdalena Gorska</name>
+    </author>
+    <author>
+      <name>Lizzy Groef</name>
+    </author>
+    <author>
+      <name>Emma Haettner</name>
+    </author>
+    <author>
+      <name>Jan-Paul Hucka</name>
+    </author>
+    <author>
+      <name>Daria A. Kostyleva</name>
+    </author>
+    <author>
+      <name>Gabriella Kripko-Koncz</name>
+    </author>
+    <author>
+      <name>Ali Mollaebrahimi</name>
+    </author>
+    <author>
+      <name>Ivan Mukha</name>
+    </author>
+    <author>
+      <name>Stephane Pietri</name>
+    </author>
+    <author>
+      <name>Wolfgang R. Plaß</name>
+    </author>
+    <author>
+      <name>Zsolt Podolyak</name>
+    </author>
+    <author>
+      <name>Sivaji Purushothaman</name>
+    </author>
+    <author>
+      <name>Moritz Pascal Reiter</name>
+    </author>
+    <author>
+      <name>Heidi Roesch</name>
+    </author>
+    <author>
+      <name>Christoph Scheidenberger</name>
+    </author>
+    <author>
+      <name>Yoshiki K. Tanaka</name>
+    </author>
+    <author>
+      <name>Helmut Weick</name>
+    </author>
+    <author>
+      <name>Jianwei Zhao</name>
+    </author>
+    <author>
+      <name>Super-FRS Experiment Collaboration</name>
+    </author>
+    <arxiv:doi>10.1016/j.nimb.2023.05.018</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.nimb.2023.05.018" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2209.13713v1</id>
+    <title>Studying Gamow-Teller transitions and the assignment of isomeric and ground states at $N=50$</title>
+    <updated>2022-09-27T21:53:11Z</updated>
+    <link href="https://arxiv.org/abs/2209.13713v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.13713v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Direct mass measurements of neutron-deficient nuclides around the $N=50$ shell closure below $^{100}$Sn were performed at the FRS Ion Catcher (FRS-IC) at GSI, Germany. The nuclei were produced by projectile fragmentation of $^{124}$Xe, separated in the fragment separator FRS and delivered to the FRS-IC. The masses of 14 ground states and two isomers were measured with relative mass uncertainties down to $1\times 10^{-7}$ using the multiple-reflection time-of-flight mass spectrometer of the FRS-IC, including the first direct mass measurements of $^{98}$Cd and $^{97}$Rh. A new $Q_\mathrm{EC} = 5437\pm67$ keV was obtained for $^{98}$Cd, resulting in a summed Gamow-Teller (GT) strength for the five observed transitions ($0^+\longrightarrow1^+$) as $B(\text{GT})=2.94^{+0.32}_{-0.28}$. Investigation of this result in state-of-the-art shell model approaches sheds light into a better understanding of the GT transitions in even-even isotones at $N=50$. The excitation energy of the long-lived isomeric state in $^{94}$Rh was determined for the first time to be $293\pm 21$ keV. This, together with the shell model calculations, allows the level ordering in $^{94}$Rh to be understood.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-27T21:53:11Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>Ali Mollaebrahimi</name>
+      <arxiv:affiliation>Nuclear Energy Group, ESRIG, University of Groningen, Groningen, The Netherlands</arxiv:affiliation>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Christine Hornung</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Timo Dickel</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Daler Amanbayev</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Gabriella Kripko-Koncz</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Wolfgang R. Plaß</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Samuel Ayet San Andrés</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Sönke Beck</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Andrey Blazhev</name>
+      <arxiv:affiliation>Institut für Kernphysik, Universität zu Köln, Köln, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Julian Bergmann</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Hans Geissel</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Magdalena Górska</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Hubert Grawe</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Florian Greiner</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Emma Haettner</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Nasser Kalantar-Nayestanaki</name>
+      <arxiv:affiliation>Nuclear Energy Group, ESRIG, University of Groningen, Groningen, The Netherlands</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ivan Miskun</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Frédéric Nowacki</name>
+      <arxiv:affiliation>Université de Strasbourg, CNRS, Strasbourg, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Christoph Scheidenberger</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>Helmholtz Research Academy Hesse for FAIR</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Soumya Bagchi</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>Indian Institute of Technology</arxiv:affiliation>
+      <arxiv:affiliation>Saint Mary's University, Halifax, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Dimiter L. Balabanski</name>
+      <arxiv:affiliation>Extreme Light Infrastructure-Nuclear Physics</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ziga Brencic</name>
+      <arxiv:affiliation>Jozef Stefan Institute, Ljubljana, Slovenia</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Olga Charviakova</name>
+      <arxiv:affiliation>National Centre for Nuclear Research, Warszawa, Poland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Paul Constantin</name>
+      <arxiv:affiliation>Extreme Light Infrastructure-Nuclear Physics</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Masoumeh Dehghan</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jens Ebert</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Lizzy Gröf</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Oscar Hall</name>
+      <arxiv:affiliation>University of Edinburgh, Edinburgh, United Kingdom</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Muhsin N. Harakeh</name>
+      <arxiv:affiliation>Nuclear Energy Group, ESRIG, University of Groningen, Groningen, The Netherlands</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Satbir Kaur</name>
+      <arxiv:affiliation>Saint Mary's University, Halifax, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Anu Kankainen</name>
+      <arxiv:affiliation>University of Jyväskylä, Jyväskylä, Finland</arxiv:affiliation>
+      <arxiv:affiliation>Helsinki Institute of Physics, Helsinki, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ronja Knöbel</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Daria A. Kostyleva</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Natalia Kurkova</name>
+      <arxiv:affiliation>Flerov Laboratory of Nuclear Reactions, Dubna, Russia</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Natalia Kuzminchuk</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Israel Mardor</name>
+      <arxiv:affiliation>Tel Aviv University, Tel Aviv, Israel</arxiv:affiliation>
+      <arxiv:affiliation>Soreq Nuclear Research Center, Yavne, Israel</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Dragos Nichita</name>
+      <arxiv:affiliation>Extreme Light Infrastructure-Nuclear Physics</arxiv:affiliation>
+      <arxiv:affiliation>Doctoral School in Engineering and Applications of Lasers and Accelerators, University Polytechnica of Bucharest, Bucharest, Romania</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jan-Hendrik Otto</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Zygmunt Patyk</name>
+      <arxiv:affiliation>National Centre for Nuclear Research, Warszawa, Poland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Stephane Pietri</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Sivaji Purushothaman</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Moritz Pascal Reiter</name>
+      <arxiv:affiliation>University of Edinburgh, Edinburgh, United Kingdom</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ann-Kathrin Rink</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Heidi Roesch</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>Technische Universität Darmstadt, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Anamaria Spătaru</name>
+      <arxiv:affiliation>Extreme Light Infrastructure-Nuclear Physics</arxiv:affiliation>
+      <arxiv:affiliation>Doctoral School in Engineering and Applications of Lasers and Accelerators, University Polytechnica of Bucharest, Bucharest, Romania</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Goran Stanic</name>
+      <arxiv:affiliation>Johannes Gutenberg-Universität Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Alexandru State</name>
+      <arxiv:affiliation>Extreme Light Infrastructure-Nuclear Physics</arxiv:affiliation>
+      <arxiv:affiliation>Doctoral School in Engineering and Applications of Lasers and Accelerators, University Polytechnica of Bucharest, Bucharest, Romania</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Yoshiki K. Tanaka</name>
+      <arxiv:affiliation>High Energy Nuclear Physics Laboratory, RIKEN, Saitama, Japan</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Matjaz Vencelj</name>
+      <arxiv:affiliation>Jozef Stefan Institute, Ljubljana, Slovenia</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Helmut Weick</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>John S. Winfield</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Michael I. Yavor</name>
+      <arxiv:affiliation>Institute for Analytical Instrumentation, RAS, Petersburg, Russia</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jianwei Zhao</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1016/j.physletb.2023.137833</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.physletb.2023.137833" title="doi"/>
+  </entry>
+</feed>

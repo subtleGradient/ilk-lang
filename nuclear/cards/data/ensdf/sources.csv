@@ -1,0 +1,2 @@
+source_id,citation,url,edition,retrieved,sha256,notes
+iaea-livechart-ensdf,"IAEA Nuclear Data Section, LiveChart of Nuclides data download API (relnsd v1): ENSDF adopted levels/gammas; moments from INDC(NDS)-0794, -0816, -0833 (N.J. Stone); abundances as served by the API",https://nds.iaea.org/relnsd/v1/data,API doc: ENSDF April 2022 snapshot; per-nuclide ENSDF cut-off dates in levels.csv; extraction_date column,2026-12-07,see data/ensdf/manifest.csv,see data/ensdf/README.md

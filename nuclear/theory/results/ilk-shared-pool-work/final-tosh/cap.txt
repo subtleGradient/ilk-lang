@@ -1,0 +1,2 @@
+before-100000  wall 69.2 s cpu 222 s load 3.9 | slater 43.3 delta 7.4 gordon 3.3 r2 5.5 q2 3.8
+after-2000     wall 57.7 s cpu 236 s load 6.6 | slater 40.7 delta 3.4 gordon 2.7 r2 2.8 q2 1.5

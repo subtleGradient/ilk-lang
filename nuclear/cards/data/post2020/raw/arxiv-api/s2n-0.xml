@@ -1,0 +1,1630 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/u+AGtRgt2lIv8X1WKz5lMZ8puEg</id>
+  <title>arXiv Query: search_query=abs:"two-neutron separation" AND cat:nucl-ex AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-12-07T04:07:07Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22two-neutron+separation%22+AND+(cat:nucl-ex+AND+submittedDate:%22202101010000+TO+202612312359%22)&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>26</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2408.06221v2</id>
+    <title>Prominent bump in the two-neutron separation energies of neutron-rich lanthanum isotopes revealed by high-precision mass spectrometry</title>
+    <updated>2024-12-18T14:03:41Z</updated>
+    <link href="https://arxiv.org/abs/2408.06221v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2408.06221v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report on high-precision atomic mass measurements of $^{148\text{-}153}$La and $^{151}$Ce performed with the JYFLTRAP double Penning trap using the Phase-Imaging Ion-Cyclotron-Resonance technique. The masses of $^{152,153}$La were experimentally determined for the first time. We confirm the sharp kink in the two-neutron separation energies at the neutron number ${N=93}$ in the cerium (${Z=58}$) isotopic chain. Our precision mass measurements of the most exotic neutron-rich lanthanum (${Z=57}$) isotopes reveal a sudden increase in two-neutron separation energies from ${N=92}$ to ${N=93}$. Unlike in the cerium isotopic chain, the kink is not sharp but extends to ${N=94}$ forming a prominent bump. The gain in energy is about 0.4 MeV, making it one of the strongest changes in two-neutron separation energies over the whole chart of nuclides, away from nuclear shell closures. The results call for further studies to elucidate the structure of neutron-rich lanthanum isotopes.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-08-12T15:21:49Z</published>
+    <arxiv:comment>9 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>A. Jaries</name>
+    </author>
+    <author>
+      <name>M. Stryjczyk</name>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+    </author>
+    <author>
+      <name>O. Beliuskina</name>
+    </author>
+    <author>
+      <name>T. Dickel</name>
+    </author>
+    <author>
+      <name>M. Flayol</name>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+    </author>
+    <author>
+      <name>M. Hukkanen</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>S. Nikas</name>
+    </author>
+    <author>
+      <name>I. Pohjalainen</name>
+    </author>
+    <author>
+      <name>A. Raggio</name>
+    </author>
+    <author>
+      <name>M. Reponen</name>
+    </author>
+    <author>
+      <name>J. Ruotsalainen</name>
+    </author>
+    <author>
+      <name>V. Virtanen</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.134.042501</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.134.042501" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2408.14181v2</id>
+    <title>High-precision mass measurements of the ground and isomeric states in $^{124,125}$Ag</title>
+    <updated>2025-02-04T18:21:39Z</updated>
+    <link href="https://arxiv.org/abs/2408.14181v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2408.14181v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The masses of the ground and isomeric states in $^{124,125}$Ag have been measured using the phase-imaging ion-cyclotron-resonance technique at the JYFLTRAP double Penning trap mass spectrometer. The ground states of $^{124}$Ag and $^{125}$Ag were found to be 30(250) keV and 250(430) keV less bound but 36 and 110 times more precise than in the Atomic Mass Evaluation 2020, respectively. The excitation energy of $^{124}$Ag$^{m}$, ${E_x = 188.2(25)}$ keV, was determined for the first time. The new precise mass values have been utilised to study the evolution of nuclear structure via two-neutron separation energies. The impact on the astrophysical rapid neutron capture process has been investigated via neutron-capture reaction rate calculations. The precision measurements indicate a more linear trend in two-neutron separation energies and reduce the mass-related uncertainties for the neutron-capture rate of $^{124}$Ag$(n,γ)^{125}$Ag by a factor of around 100. The new mass values also improve the mass of $^{123}$Pd, previously measured using $^{124}$Ag as a reference.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-08-26T11:10:02Z</published>
+    <arxiv:comment>10 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 111, 044314 (2025)</arxiv:journal_ref>
+    <author>
+      <name>J. Ruotsalainen</name>
+    </author>
+    <author>
+      <name>D. A. Nesterenko</name>
+    </author>
+    <author>
+      <name>M. Stryjczyk</name>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+    </author>
+    <author>
+      <name>L. Al Ayoubi</name>
+    </author>
+    <author>
+      <name>O. Beliuskina</name>
+    </author>
+    <author>
+      <name>L. Canete</name>
+    </author>
+    <author>
+      <name>P. Chauveau</name>
+    </author>
+    <author>
+      <name>R. P. de Groote</name>
+    </author>
+    <author>
+      <name>P. Delahaye</name>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+    </author>
+    <author>
+      <name>M. Flayol</name>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+    </author>
+    <author>
+      <name>S. Geldhof</name>
+    </author>
+    <author>
+      <name>W. Gins</name>
+    </author>
+    <author>
+      <name>M. Hukkanen</name>
+    </author>
+    <author>
+      <name>A. Jaries</name>
+    </author>
+    <author>
+      <name>D. Kahl</name>
+    </author>
+    <author>
+      <name>D. Kumar</name>
+    </author>
+    <author>
+      <name>I. D. Moore</name>
+    </author>
+    <author>
+      <name>S. Nikas</name>
+    </author>
+    <author>
+      <name>H. Penttilä</name>
+    </author>
+    <author>
+      <name>D. Pitman-Weymouth</name>
+    </author>
+    <author>
+      <name>A. Raggio</name>
+    </author>
+    <author>
+      <name>S. Rinta-Antila</name>
+    </author>
+    <author>
+      <name>A. de Roubin</name>
+    </author>
+    <author>
+      <name>M. Vilen</name>
+    </author>
+    <author>
+      <name>V. Virtanen</name>
+    </author>
+    <author>
+      <name>M. Winter</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.111.044314</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.111.044314" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2402.12107v3</id>
+    <title>Precision mass measurements in the zirconium region pin down the mass surface across the neutron midshell at $N=66$</title>
+    <updated>2024-07-10T08:57:11Z</updated>
+    <link href="https://arxiv.org/abs/2402.12107v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2402.12107v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Precision mass measurements of $^{104}$Y, $^{106}$Zr, $^{104,104m,109}$Nb, and $^{111,112}$Mo have been performed with the JYFLTRAP double Penning trap mass spectrometer at the Ion Guide Isotope Separator On-Line facility. The order of the long-lived states in $^{104}$Nb was unambiguously established. The trend in two-neutron separation energies around the $N=66$ neutron midshell appeared to be steeper with respect to the Atomic Mass Evaluation 2020 extrapolations for the $_{39}$Y and $_{40}$Zr isotopic chains and less steep for the $_{41}$Nb chain, indicating a possible gap opening around $Z=40$. The experimental results were compared to the BSkG2 model calculations performed with and without vibrational and rotational corrections. All of them predict two low-lying minima for $^{106}$Zr. While the unaltered BSkG2 model fails to predict the trend in two-neutron separation energies, selecting the more deformed minima in calculations and removing the vibrational correction, the calculations are more in line with experimental data. The same is also true for the $2^+_1$ excitation energies and differences in charge radii in the Zr isotopes. The results stress the importance of improved treatment of collective corrections in large-scale models and further development of beyond-mean-field techniques.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-02-19T12:55:53Z</published>
+    <arxiv:comment>10 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Physics Letters B 856, 138916 (2024)</arxiv:journal_ref>
+    <author>
+      <name>M. Hukkanen</name>
+    </author>
+    <author>
+      <name>W. Ryssens</name>
+    </author>
+    <author>
+      <name>P. Ascher</name>
+    </author>
+    <author>
+      <name>M. Bender</name>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+    </author>
+    <author>
+      <name>S. Grévy</name>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+    </author>
+    <author>
+      <name>M. Stryjczyk</name>
+    </author>
+    <author>
+      <name>O. Beliuskina</name>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+    </author>
+    <author>
+      <name>S. Geldhof</name>
+    </author>
+    <author>
+      <name>M. Gerbaux</name>
+    </author>
+    <author>
+      <name>W. Gins</name>
+    </author>
+    <author>
+      <name>A. Husson</name>
+    </author>
+    <author>
+      <name>D. A. Nesterenko</name>
+    </author>
+    <author>
+      <name>A. Raggio</name>
+    </author>
+    <author>
+      <name>M. Reponen</name>
+    </author>
+    <author>
+      <name>S. Rinta-Antila</name>
+    </author>
+    <author>
+      <name>J. Romero</name>
+    </author>
+    <author>
+      <name>A. de Roubin</name>
+    </author>
+    <author>
+      <name>V. Virtanen</name>
+    </author>
+    <author>
+      <name>A. Zadvornaya</name>
+    </author>
+    <arxiv:doi>10.1016/j.physletb.2024.138916</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.physletb.2024.138916" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.11033v3</id>
+    <title>New Ground State in ${}^{149}$La Removes Two-Neutron-Separation-Energy Anomaly in Lanthanum Isotopes</title>
+    <updated>2026-04-06T07:57:59Z</updated>
+    <link href="https://arxiv.org/abs/2511.11033v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.11033v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nuclear mass is a key indicator of how the nuclear shell structure evolves. The recent mass measurement study of neutron-rich lanthanum isotopes [A. Jaries, $et~al$., Phys. Rev. Lett. {\bf 134}, 042501(2025)] reveals the presence of a distinct prominence in their two-neutron separation energies. However, its presence has been called into question based on the results of another mass determination [B. Liu, Ph.D. thesis, University of Notre Dame (2025)]. In this letter, we report an effort to clarify these contradictory results through the use of the simultaneous mass-lifetime measurement of the neutron-rich lanthanum isotope ${}^{149}$La using a multi-reflection time-of-flight mass spectrograph combined with a $β$-TOF detector. The peak corresponding to a $β$-decaying state was observed in the time-of-flight spectra at a position of $221(6)~{\rm keV/c^2}$ lighter than the reported ${}^{149}$La mass in A. Jaries, $et~al$., but our measured result is in excellent agreement with the mass value reported in B. Liu. We have concluded that this peak is the ground state of ${}^{149}$La. With this, the previously reported distinct prominence in the two-neutron separation energies disappears, while a new kink structure, similar to that in the cerium isotopes, appears. Comparison with theoretical models suggests that a nuclear shape transition from octupole deformation to another type of deformation occurs around $N=91$ and is likely the cause of this kink structure.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-14T07:37:49Z</published>
+    <arxiv:comment>8 pages, including supplemental materials. 3 figures and 2 tables</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>S. Kimura</name>
+    </author>
+    <author>
+      <name>M. Wada</name>
+    </author>
+    <author>
+      <name>H. Haba</name>
+    </author>
+    <author>
+      <name>Y. Hirayama</name>
+    </author>
+    <author>
+      <name>H. Ishiyama</name>
+    </author>
+    <author>
+      <name>Y. Ito</name>
+    </author>
+    <author>
+      <name>T. Niwase</name>
+    </author>
+    <author>
+      <name>M. Rosenbusch</name>
+    </author>
+    <author>
+      <name>P. Schury</name>
+    </author>
+    <author>
+      <name>H. Ueno</name>
+    </author>
+    <author>
+      <name>Y. X. Watanabe</name>
+    </author>
+    <author>
+      <name>Y. Yamanouchi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.05086v1</id>
+    <title>High-precision ab initio calculations of nuclear binding energies: Tin isotopes from dripline to dripline</title>
+    <updated>2026-07-06T13:49:12Z</updated>
+    <link href="https://arxiv.org/abs/2607.05086v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.05086v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The location of the neutron drip line in tin isotopes has important consequences for our fundamental understanding of nuclear structure and nuclear forces as well as for astrophysical nucleosynthesis. Performing high-precision ab initio calculations of even-even tin isotopes from $N=50$ to $N=126$ based on chiral two- and three-nucleon interactions, the predicted drip-line location is found to be highly sensitive to the employed nuclear interactions and to exhibit tension with recent energy-density-functional predictions. On the neutron-deficient side, results are consistent with extrapolated two-neutron separation energies constrained by recent Penning-trap mass measurements.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-06T13:49:12Z</published>
+    <arxiv:comment>9 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <author>
+      <name>Urban Vernik</name>
+    </author>
+    <author>
+      <name>Pepijn Demol</name>
+    </author>
+    <author>
+      <name>Thomas Duguet</name>
+    </author>
+    <author>
+      <name>Alexander Tichai</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.15625v2</id>
+    <title>Probing the quantum phase transition around $N\approx60$ via mass measurements of technetium isotopes</title>
+    <updated>2025-09-12T11:23:07Z</updated>
+    <link href="https://arxiv.org/abs/2505.15625v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.15625v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The masses of neutron-rich $^{104-106}$Tc isotopes were measured using the JYFLTRAP double Penning trap and found to deviate from the Atomic Mass Evaluation 2020 by $-79(25)$, $40(12)$ and $94(41)$ keV, respectively. In the case of $^{105,106}$Tc, the updated $Q_β$ values are in agreement with a previous JYFLTRAP measurement, disagreeing with the values from the mass evaluation. The new mass values result in a more linear trend in two-neutron separation energies indicating that technetium ($Z=43$) isotopes around $N \approx 60$ are not a part of the island of shape coexistence around $^{100}$Zr$_{60}$.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-21T15:13:32Z</published>
+    <arxiv:comment>8 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 112, 064302 (2025)</arxiv:journal_ref>
+    <author>
+      <name>J. Ruotsalainen</name>
+    </author>
+    <author>
+      <name>A. Jaries</name>
+    </author>
+    <author>
+      <name>M. Stryjczyk</name>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+    </author>
+    <author>
+      <name>B. Andel</name>
+    </author>
+    <author>
+      <name>M. Araszkiewicz</name>
+    </author>
+    <author>
+      <name>O. Beliuskina</name>
+    </author>
+    <author>
+      <name>A. Bruce</name>
+    </author>
+    <author>
+      <name>S. Cannarozzo</name>
+    </author>
+    <author>
+      <name>S. Chinthakayala</name>
+    </author>
+    <author>
+      <name>S. Doshi</name>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+    </author>
+    <author>
+      <name>A. Fijałkowska</name>
+    </author>
+    <author>
+      <name>L. M. Fraile</name>
+    </author>
+    <author>
+      <name>P. Garczyński</name>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+    </author>
+    <author>
+      <name>D. Grigorova</name>
+    </author>
+    <author>
+      <name>G. Jaworski</name>
+    </author>
+    <author>
+      <name>A. Korgul</name>
+    </author>
+    <author>
+      <name>T. Krakowski</name>
+    </author>
+    <author>
+      <name>J. Kurpeta</name>
+    </author>
+    <author>
+      <name>S. Lalkovski</name>
+    </author>
+    <author>
+      <name>M. Llanos Expósito</name>
+    </author>
+    <author>
+      <name>I. D. Moore</name>
+    </author>
+    <author>
+      <name>L. M. Motilla</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>H. Penttilä</name>
+    </author>
+    <author>
+      <name>A. Raggio</name>
+    </author>
+    <author>
+      <name>W. Rattanasakuldilok</name>
+    </author>
+    <author>
+      <name>J. Saren</name>
+    </author>
+    <author>
+      <name>K. Solak</name>
+    </author>
+    <arxiv:doi>10.1103/kksz-prtb</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/kksz-prtb" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2203.05324v1</id>
+    <title>Shape coexistence in Sr isotopes</title>
+    <updated>2022-03-10T12:19:08Z</updated>
+    <link href="https://arxiv.org/abs/2203.05324v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2203.05324v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Sr isotopes are located in the mass region $A\approx 100$, where a very quick onset of nuclear deformation exists, being other notable examples of this area Yb, Zr, and Nb nuclei. The presence of the proton subshell closure $Z=40$ allows the existence of particle-hole excitations that produces low-lying intruder bands.
+  Purpose: The goal of this work is the study of the nuclear structure of the even-even $^{92-102}$Sr isotopes through the accurate description of excitation energies, $B(E2)$ transition rates, nuclear radii and two-neutron separation energies.
+  Method: The interacting boson model with configuration mixing will be the framework to calculate all the observables of the Sr isotopes. Only two types of configurations will be considered, namely, 0particle-0hole and 2particle-2hole excitations. The parameters of the model are determined using a least-squares procedure for the excitation energies and the $B(E2)$ transition rates.
+  Results: For the whole chain of isotopes, the value of excitation energies, $B(E2)$'s, two-neutron separation energies, nuclear radii, and isotope shifts have been obtained, with a good agreement between theory and experiment. Also, a detailed analysis of the wave functions have been performed and, finally, the mean-field energy surfaces and the value of the nuclear deformation, $β$, have been obtained.
+  Conclusions: The presence of low-lying intruder states in even-even Sr isotopes have been confirmed and its connection with the onset of deformation has been clarified. Lightest Sr isotopes present a spherical structure while the heaviest ones are clearly deformed. The rapid onset of deformation at neutron number $60$ is due to the crossing of the regular and intruder configurations and, moreover, both families of states present an increase of deformation with the neutron number.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-03-10T12:19:08Z</published>
+    <arxiv:comment>42 pages, 16 captioned figures. Accepted in PRC</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <author>
+      <name>Esperanza Maya-Barbecho</name>
+    </author>
+    <author>
+      <name>José Enrique García-Ramos</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.105.034341</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.105.034341" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.07157v1</id>
+    <title>Probing the evolution of deformation beyond $N=90$ and the astrophysical $r$-process through high-precision mass measurements of neutron-rich $^{146-151}$Ba</title>
+    <updated>2026-12-04T09:39:47Z</updated>
+    <link href="https://arxiv.org/abs/2612.07157v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.07157v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The atomic masses of neutron-rich isotopes $^{146-151}$Ba ($Z=56$, $N=90$\, - \,$95$) have been measured with the JYFLTRAP double Penning trap mass spectrometer at the IGISOL facility, employing the phase-imaging ion-cyclotron-resonance (PI-ICR) technique. The mass excess of $^{151}$Ba was determined with a Penning trap for the first time. Its value of $-44\,954(16)$\,keV is $14$\,keV lower than the extrapolation of the Atomic Mass Evaluation 2020 (AME20), with a precision improved by a factor of 25, and agrees with a recent independent time-of-flight measurement by the TITAN collaboration. The masses of $^{146-150}$Ba were measured with uncertainties of $\leq 2.5$\,keV. While the results for $^{147}$Ba, $^{149}$Ba and $^{150}$Ba agree with the AME20 values within $2\,σ$, statistically significant deviations of $-20.1(22)$\,keV ($9\,σ$) for $^{146}$Ba and $+9.1(21)$\,keV ($4.4\,σ$) for $^{148}$Ba were found. The new mass values establish the two-neutron separation energies of the barium chain with keV precision up to $N=94$ and extend them to $N=95$, with their evolution being best described by the SV-min parametrization of the Skyrme energy-density functional. The $S_{2n}$ values decrease monotonically, with a slope that steepens from $N=93$ onwards, indicating that the pronounced shape evolution of this region is not reflected in the two-neutron separation energies. The new masses are used to evaluate the $^{150}$Ba$(n,γ)^{151}$Ba reaction rate, which is relevant for modeling the formation of the rare-earth abundance peak and the production of europium in the astrophysical rapid neutron capture process. Its mass-related uncertainty is reduced from a factor of 5 to about $\pm4\%$, well below the spread of the statistical-model predictions.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.HE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-04T09:39:47Z</published>
+    <arxiv:comment>13 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>S. Rausch</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>N. Ambrosio-Macias</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>L. Canete</name>
+      <arxiv:affiliation>Grand Accélérateur National d'Ions Lourds</arxiv:affiliation>
+      <arxiv:affiliation>Université de Caen Normandie, Caen, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. Chinthakayala</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+      <arxiv:affiliation>Grand Accélérateur National d'Ions Lourds</arxiv:affiliation>
+      <arxiv:affiliation>Université de Caen Normandie, Caen, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>I. Moore</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Reponen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Roger</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>P. Shaheen Parvez</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>V. A. Virtanen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+      <arxiv:affiliation>Grand Accélérateur National d'Ions Lourds</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Winter</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.17311v2</id>
+    <title>From closed shells to open shells: Coupled-cluster calculations of atomic nuclei</title>
+    <updated>2026-02-27T07:23:16Z</updated>
+    <link href="https://arxiv.org/abs/2512.17311v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.17311v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Coupled-cluster theory is a powerful tool for first-principles calculations of atomic nuclei, enabling accurate predictions of nuclear observables across the Segrè chart. While coupled-cluster computations are especially efficient at shell closures, extensions have been developed to tackle open-shell nuclei, by exploiting the equation-of-motion method or by expanding the coupled-cluster wave function on top of a symmetry-breaking (either deformed or superfluid) reference state. In this study, we provide a comprehensive comparison of these different formulations applied to the calcium and nickel isotopes using nuclear two- and three-body interactions from chiral effective field theory. Based on ground-state energies, two-neutron separation energies, and two-neutron shell gaps, different coupled-cluster computations - based on symmetry-broken reference states and equation-of-motion techniques - offer consistent descriptions of bulk properties across medium-mass isotopic chains.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-19T07:50:21Z</published>
+    <arxiv:primary_category term="nucl-th"/>
+    <arxiv:journal_ref>Phys. Rev. C 113, 044301 (2026)</arxiv:journal_ref>
+    <author>
+      <name>F. Marino</name>
+    </author>
+    <author>
+      <name>F. Bonaiti</name>
+    </author>
+    <author>
+      <name>P. Demol</name>
+    </author>
+    <author>
+      <name>S. Bacca</name>
+    </author>
+    <author>
+      <name>T. Duguet</name>
+    </author>
+    <author>
+      <name>G. Hagen</name>
+    </author>
+    <author>
+      <name>G. R. Jansen</name>
+    </author>
+    <author>
+      <name>T. Papenbrock</name>
+    </author>
+    <author>
+      <name>A. Tichai</name>
+    </author>
+    <arxiv:doi>10.1103/p297-y8vq</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/p297-y8vq" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2306.04517v2</id>
+    <title>Binding energies of ground and isomeric states in neutron-rich ruthenium isotopes: measurements at JYFLTRAP and comparison to theory</title>
+    <updated>2023-10-09T14:56:09Z</updated>
+    <link href="https://arxiv.org/abs/2306.04517v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2306.04517v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report on precision mass measurements of $^{113,115,117}$Ru performed with the JYFLTRAP double Penning trap mass spectrometer at the Accelerator Laboratory of University of Jyväskylä. The phase-imaging ion-cyclotron-resonance technique was used to resolve the ground and isomeric states in $^{113,115}$Ru and enabled for the first time a measurement of the isomer excitation energies, $E_x(^{113}$Ru$^{m})=100.5(8)$ keV and $E_x(^{115}$Ru$^{m})=129(5)$ keV. The ground state of $^{117}$Ru was measured using the time-of-flight ion-cyclotron-resonance technique. The new mass-excess value for $^{117}$Ru is around 36 keV lower and 7 times more precise than the previous literature value. With the more precise ground-state mass values, the evolution of the two-neutron separation energies is further constrained and a similar trend as predicted by the BSkG1 model is obtained up to the neutron number $N=71$.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-06-07T15:28:25Z</published>
+    <arxiv:comment>12 pages, 9 figures, submitted to Physical Review C</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Physical Review C 108, 064315 (2023)</arxiv:journal_ref>
+    <author>
+      <name>M. Hukkanen</name>
+    </author>
+    <author>
+      <name>W. Ryssens</name>
+    </author>
+    <author>
+      <name>P. Ascher</name>
+    </author>
+    <author>
+      <name>M. Bender</name>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+    </author>
+    <author>
+      <name>S. Grévy</name>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+    </author>
+    <author>
+      <name>M. Stryjczyk</name>
+    </author>
+    <author>
+      <name>L. Al Ayoubi</name>
+    </author>
+    <author>
+      <name>S. Ayet</name>
+    </author>
+    <author>
+      <name>O. Beliuskina</name>
+    </author>
+    <author>
+      <name>C. Delafosse</name>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+    </author>
+    <author>
+      <name>M. Gerbaux</name>
+    </author>
+    <author>
+      <name>W. Gins</name>
+    </author>
+    <author>
+      <name>A. Husson</name>
+    </author>
+    <author>
+      <name>A. Jaries</name>
+    </author>
+    <author>
+      <name>S. Kujanpää</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>D. A. Nesterenko</name>
+    </author>
+    <author>
+      <name>S. Nikas</name>
+    </author>
+    <author>
+      <name>H. Penttilä</name>
+    </author>
+    <author>
+      <name>I. Pohjalainen</name>
+    </author>
+    <author>
+      <name>A. Raggio</name>
+    </author>
+    <author>
+      <name>M. Reponen</name>
+    </author>
+    <author>
+      <name>S. Rinta-Antila</name>
+    </author>
+    <author>
+      <name>A. de Roubin</name>
+    </author>
+    <author>
+      <name>J. Ruotsalainen</name>
+    </author>
+    <author>
+      <name>V. Virtanen</name>
+    </author>
+    <author>
+      <name>A. P. Weaver</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.108.064315</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.108.064315" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2308.15270v3</id>
+    <title>High-precision Penning-trap mass measurements of Cd and In isotopes at JYFLTRAP remove the fluctuations in the two-neutron separation energies</title>
+    <updated>2024-08-16T11:05:52Z</updated>
+    <link href="https://arxiv.org/abs/2308.15270v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2308.15270v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report on the first direct mass measurements of the $^{118,119}$Cd and $^{117-119}$In isotopes performed at the Ion Guide Isotope Separator On-Line facility using the JYFLTRAP double Penning trap mass spectrometer. The masses of $^{117}$In and $^{118}$Cd isotopes are in agreement with the literature, while $^{118,119}$In and $^{119}$Cd differ from literature by 49, 13 and 85 keV (6.1, 1.9 and 2.1 standard deviations), respectively. The excitation energy of the $^{118}$In first isomeric state, $E_x = 40.3(25)$ keV, was determined for the first time. The updated mass values removed the fluctuations observed in the two-neutron separation energies and lead to a smoother linear decrease of both isotopic chains. The $\log(ft)$ value for the $^{118}$Cd decay is also found to increase from 3.93(6) to 4.089(8). The reported results indicate an absence of significant structural changes around $N=70$.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-08-29T13:01:50Z</published>
+    <arxiv:comment>8 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 108, 064302 (2023)</arxiv:journal_ref>
+    <author>
+      <name>A. Jaries</name>
+    </author>
+    <author>
+      <name>M. Stryjczyk</name>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+    </author>
+    <author>
+      <name>L. Al Ayoubi</name>
+    </author>
+    <author>
+      <name>O. Beliuskina</name>
+    </author>
+    <author>
+      <name>P. Delahaye</name>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+    </author>
+    <author>
+      <name>M. Flayol</name>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+    </author>
+    <author>
+      <name>W. Gins</name>
+    </author>
+    <author>
+      <name>M. Hukkanen</name>
+    </author>
+    <author>
+      <name>D. Kahl</name>
+    </author>
+    <author>
+      <name>S. Kujanpää</name>
+    </author>
+    <author>
+      <name>D. Kumar</name>
+    </author>
+    <author>
+      <name>I. D. Moore</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>D. A. Nesterenko</name>
+    </author>
+    <author>
+      <name>S. Nikas</name>
+    </author>
+    <author>
+      <name>H. Penttilä</name>
+    </author>
+    <author>
+      <name>D. Pitman-Weymouth</name>
+    </author>
+    <author>
+      <name>I. Pohjalainen</name>
+    </author>
+    <author>
+      <name>A. Raggio</name>
+    </author>
+    <author>
+      <name>W. Rattanasakuldilok</name>
+    </author>
+    <author>
+      <name>A. de Roubin</name>
+    </author>
+    <author>
+      <name>J. Ruotsalainen</name>
+    </author>
+    <author>
+      <name>V. Virtanen</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.108.064302</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.108.064302" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2208.11604v2</id>
+    <title>Scaling of the $^{19}$B two-neutron halo properties close to unitarity</title>
+    <updated>2022-08-25T19:52:46Z</updated>
+    <link href="https://arxiv.org/abs/2208.11604v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2208.11604v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We explore the description of the bound $^{19}$B isotope in terms of a $^{17}$B+n+n three-body system where the two-body subsystems $^{17}$B+n and neutron-neutron (nn) have virtual states close to the continuum. Dimensionless scaling functions for the root-mean-square (rms) radii are defined and studied for different parameters of the neutron-core potential and considering three different models for neutron-neutron interaction. The scaling functions for the radii are rooted on the universal behavior of three-body systems close to the Efimov limit and depend only on dimensionless quantities formed by the two-neutron separation energies and scattering lengths. Our results show in practice the model independence of these scaling functions close to unitarity. We provide an estimation of the different rms relative separation distances between the constituents, as well as of the proton and matter radii.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-08-24T15:16:39Z</published>
+    <arxiv:comment>9 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <author>
+      <name>Emiko Hiyama</name>
+    </author>
+    <author>
+      <name>Rimantas Lazauskas</name>
+    </author>
+    <author>
+      <name>Jaume Carbonell</name>
+    </author>
+    <author>
+      <name>Tobias Frederico</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.106.064001</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.106.064001" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.09959v1</id>
+    <title>Precise Mass Measurement of the $^{149}$La-$^{149}$Ce-$^{149}$Pr isobaric chain</title>
+    <updated>2026-01-15T00:48:05Z</updated>
+    <link href="https://arxiv.org/abs/2601.09959v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.09959v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Penning trap mass measurements of $^{149}$La, $^{149}$Ce, and $^{149}$Pr were performed with the Canadian Penning Trap (CPT) at the CARIBU facility of Argonne National Laboratory using the phase-imaging ion-cyclotron-resonance technique. The resulting mass excess of $^{149}$La differs by 221 keV from a recent JYFLTRAP measurement, resulting in a significant change in the profile of the two-neutron separation energy for that isotopic chain. The mass excesses of $^{149}$Ce and $^{149}$Pr are determined with an eight-fold improvement in precision compared to previous time-of-flight ion-cyclotron-resonance measurements; the $^{149}$Ce value is consistent with AME2020, while the $^{149}$Pr mass excess is lower by 17.5 keV. The mass excesses of $^{149}$La and $^{149}$Pr reported in this work have been confirmed recently by a measurement with a multi-reflection time-of-flight mass spectrometer coupled to a $β$-time of flight detector at RIKEN, providing further validation of the present results.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-15T00:48:05Z</published>
+    <arxiv:comment>6 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>B. Liu</name>
+    </author>
+    <author>
+      <name>M. Brodeur</name>
+    </author>
+    <author>
+      <name>J. A. Clark</name>
+    </author>
+    <author>
+      <name>D. Ray</name>
+    </author>
+    <author>
+      <name>G. Savard</name>
+    </author>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>D. P. Burdette</name>
+    </author>
+    <author>
+      <name>A. M. Houff</name>
+    </author>
+    <author>
+      <name>A. Mitra</name>
+    </author>
+    <author>
+      <name>G. E. Morgan</name>
+    </author>
+    <author>
+      <name>R. Orford</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>C. Quick</name>
+    </author>
+    <author>
+      <name>F. Rivero</name>
+    </author>
+    <author>
+      <name>K. S. Sharma</name>
+    </author>
+    <author>
+      <name>L. Varriano</name>
+    </author>
+    <arxiv:doi>10.1103/vx4j-hdzg</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/vx4j-hdzg" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2301.07296v1</id>
+    <title>Three-body coupled channel framework for two-neutron halo nuclei</title>
+    <updated>2023-01-18T03:58:43Z</updated>
+    <link href="https://arxiv.org/abs/2301.07296v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2301.07296v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the Borromean nuclei formed by a core nucleus and two neutrons in a nonrelativistic effective field theory formalism considering both neutron-neutron and neutron-core interactions. We provide formulae of the charge and matter radii, and successfully reproduce the universal relation proposed by Hongo and Son based on the approximation of an infinite neutron-neutron scattering length and neglecting the neutron-core scattering. Once the realistic finite neutron-neutron and neutron-core scattering lengths are used, the charge and matter radii are influenced by the neutron-core channel in a growingly relevant manner. We obtain a relation among the binding energy of the three-body Borromean system, the ratio between charge and matter radii, and the ratio between the neutron-neutron and core-neutron scattering lengths. We find that the two-neutron separation energy for $^{22}$C needs to be $\lesssim 2$ keV in order to be consistent with the experimental constraints of the matter radius of $^{22}$C and the $^{20}{\rm C}\,n$ $S$-wave scattering length.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-01-18T03:58:43Z</published>
+    <arxiv:comment>26 pages, 14 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <author>
+      <name>Jin-Yi Pang</name>
+    </author>
+    <author>
+      <name>Li-Tan Li</name>
+    </author>
+    <author>
+      <name>Feng-Kun Guo</name>
+    </author>
+    <author>
+      <name>Jia-Jun Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2307.07077v1</id>
+    <title>Level Structures of $^{56,58}$Ca Cast Doubt on a doubly magic $^{60}$Ca</title>
+    <updated>2023-07-13T22:02:00Z</updated>
+    <link href="https://arxiv.org/abs/2307.07077v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2307.07077v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Gamma decays were observed in $^{56}$Ca and $^{58}$Ca following quasi-free one-proton knockout reactions from $^{57,59}$Sc beams at $\approx 200$ MeV/nucleon. For $^{56}$Ca, a $γ$ ray transition was measured to be 1456(12) keV, while for $^{58}$Ca an indication for a transition was observed at 1115(34) keV. Both transitions were tentatively assigned as the $2^+_1 \rightarrow 0^+_{gs}$ decays, and were compared to results from ab initio and conventional shell-model approaches. A shell-model calculation in a wide model space with a marginally modified effective nucleon-nucleon interaction depicts excellent agreement with experiment for $2^+_1$ level energies, two-neutron separation energies, and reaction cross sections, corroborating the formation of a new nuclear shell above the $N$ = 34 shell. Its constituents, the $0f_{5/2}$ and $0g_{9/2}$ orbitals, are almost degenerate. This degeneracy precludes the possibility for a doubly magic $^{60}$Ca and potentially drives the dripline of Ca isotopes to $^{70}$Ca or even beyond.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-07-13T22:02:00Z</published>
+    <arxiv:comment>8 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Lett. B 843 (2023) 138025</arxiv:journal_ref>
+    <author>
+      <name>S. Chen</name>
+    </author>
+    <author>
+      <name>F. Browne</name>
+    </author>
+    <author>
+      <name>P. Doornenbal</name>
+    </author>
+    <author>
+      <name>J. Lee</name>
+    </author>
+    <author>
+      <name>A. Obertelli</name>
+    </author>
+    <author>
+      <name>Y. Tsunoda</name>
+    </author>
+    <author>
+      <name>T. Otsuka</name>
+    </author>
+    <author>
+      <name>Y. Chazono</name>
+    </author>
+    <author>
+      <name>G. Hagen</name>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+    </author>
+    <author>
+      <name>G. R. Jansen</name>
+    </author>
+    <author>
+      <name>K. Ogata</name>
+    </author>
+    <author>
+      <name>N. Shimizu</name>
+    </author>
+    <author>
+      <name>Y. Utsuno</name>
+    </author>
+    <author>
+      <name>K. Yoshida</name>
+    </author>
+    <author>
+      <name>N. L. Achouri</name>
+    </author>
+    <author>
+      <name>H. Baba</name>
+    </author>
+    <author>
+      <name>D. Calvet</name>
+    </author>
+    <author>
+      <name>F. Château</name>
+    </author>
+    <author>
+      <name>N. Chiga</name>
+    </author>
+    <author>
+      <name>A. Corsi</name>
+    </author>
+    <author>
+      <name>M. L. Cortés</name>
+    </author>
+    <author>
+      <name>A. Delbart</name>
+    </author>
+    <author>
+      <name>J. -M. Gheller</name>
+    </author>
+    <author>
+      <name>A. Giganon</name>
+    </author>
+    <author>
+      <name>A. Gillibert</name>
+    </author>
+    <author>
+      <name>C. Hilaire</name>
+    </author>
+    <author>
+      <name>T. Isobe</name>
+    </author>
+    <author>
+      <name>T. Kobayashi</name>
+    </author>
+    <author>
+      <name>Y. Kubota</name>
+    </author>
+    <author>
+      <name>V. Lapoux</name>
+    </author>
+    <author>
+      <name>H. N. Liu</name>
+    </author>
+    <author>
+      <name>T. Motobayashi</name>
+    </author>
+    <author>
+      <name>I. Murray</name>
+    </author>
+    <author>
+      <name>H. Otsu</name>
+    </author>
+    <author>
+      <name>V. Panin</name>
+    </author>
+    <author>
+      <name>N. Paul</name>
+    </author>
+    <author>
+      <name>W. Rodriguez</name>
+    </author>
+    <author>
+      <name>H. Sakurai</name>
+    </author>
+    <author>
+      <name>M. Sasano</name>
+    </author>
+    <author>
+      <name>D. Steppenbeck</name>
+    </author>
+    <author>
+      <name>L. Stuhl</name>
+    </author>
+    <author>
+      <name>Y. L. Sun</name>
+    </author>
+    <author>
+      <name>Y. Togano</name>
+    </author>
+    <author>
+      <name>T. Uesaka</name>
+    </author>
+    <author>
+      <name>K. Wimmer</name>
+    </author>
+    <author>
+      <name>K. Yoneda</name>
+    </author>
+    <author>
+      <name>O. Aktas</name>
+    </author>
+    <author>
+      <name>T. Aumann</name>
+    </author>
+    <author>
+      <name>L. X. Chung</name>
+    </author>
+    <author>
+      <name>F. Flavigny</name>
+    </author>
+    <author>
+      <name>S. Franchoo</name>
+    </author>
+    <author>
+      <name>I. Gasparic</name>
+    </author>
+    <author>
+      <name>R. -B. Gerst</name>
+    </author>
+    <author>
+      <name>J. Gibelin</name>
+    </author>
+    <author>
+      <name>K. I. Hahn</name>
+    </author>
+    <author>
+      <name>D. Kim</name>
+    </author>
+    <author>
+      <name>T. Koiwai</name>
+    </author>
+    <author>
+      <name>Y. Kondo</name>
+    </author>
+    <author>
+      <name>P. Koseoglou</name>
+    </author>
+    <author>
+      <name>C. Lehr</name>
+    </author>
+    <author>
+      <name>B. D. Linh</name>
+    </author>
+    <author>
+      <name>T. Lokotko</name>
+    </author>
+    <author>
+      <name>M. MacCormick</name>
+    </author>
+    <author>
+      <name>K. Moschner</name>
+    </author>
+    <author>
+      <name>T. Nakamura</name>
+    </author>
+    <author>
+      <name>S. Y. Park</name>
+    </author>
+    <author>
+      <name>D. Rossi</name>
+    </author>
+    <author>
+      <name>E. Sahin</name>
+    </author>
+    <author>
+      <name>P. -A. Söderström</name>
+    </author>
+    <author>
+      <name>D. Sohler</name>
+    </author>
+    <author>
+      <name>S. Takeuchi</name>
+    </author>
+    <author>
+      <name>H. Törnqvist</name>
+    </author>
+    <author>
+      <name>V. Vaquero</name>
+    </author>
+    <author>
+      <name>V. Wagner</name>
+    </author>
+    <author>
+      <name>S. Wang</name>
+    </author>
+    <author>
+      <name>V. Werner</name>
+    </author>
+    <author>
+      <name>X. Xu</name>
+    </author>
+    <author>
+      <name>H. Yamada</name>
+    </author>
+    <author>
+      <name>D. Yan</name>
+    </author>
+    <author>
+      <name>Z. Yang</name>
+    </author>
+    <author>
+      <name>M. Yasuda</name>
+    </author>
+    <author>
+      <name>L. Zanetti</name>
+    </author>
+    <arxiv:doi>10.1016/j.physletb.2023.138025</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.physletb.2023.138025" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.08443v1</id>
+    <title>Evolution of $N=20,28,50$ shell closures in the $ 20 \leqslant Z \leqslant 30$ region in deformed relativistic Hartree-Bogoliubov theory in continuum</title>
+    <updated>2023-09-15T14:44:39Z</updated>
+    <link href="https://arxiv.org/abs/2309.08443v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.08443v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Magicity, or shell closure, plays an important role in our understanding of complex nuclear phenomena. In this work, we employ one of the state-of-the-art density functional theories, the deformed relativistic Hartree-Bogoliubov theory in continuum (DRHBc) with the density functional PC-PK1, to investigate the evolution of the $N=20,28,50$ shell closures in the $ 20 \leqslant Z \leqslant 30$ region. We show how these three conventional shell closures evolve from the proton drip line to the neutron drip line by studying the charge radii, two-neutron separation energies, two-neutron gaps, quadrupole deformations, and single-particle levels. In particular, we find that in the $ 21 \leqslant Z \leqslant 27$ region, the $N=50$ shell closure disappears or becomes quenched, mainly due to the deformation effects. Similarly, both experimental data and theoretical predictions indicate that the $N=28$ shell closure disappears in the Mn isotopic chain, also predominantly due to the deformation effects. The DRHBc theory predicts the existence of the $N=20$ shell closure in the Ca, Sc, and Ti isotopic chains, but the existing data for the Ti isotopes suggests the contrary, and therefore more investigations are needed.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-15T14:44:39Z</published>
+    <arxiv:comment>9 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <author>
+      <name>Ru-You Zheng</name>
+    </author>
+    <author>
+      <name>Xiang-Xiang Sun</name>
+    </author>
+    <author>
+      <name>Guo-fang Shen</name>
+    </author>
+    <author>
+      <name>Li-Sheng Geng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.12565v1</id>
+    <title>Investigation of ground state properties and shape evolution in Hf isotopes using the CDFT approach</title>
+    <updated>2025-09-16T01:38:34Z</updated>
+    <link href="https://arxiv.org/abs/2509.12565v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.12565v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The ground-state properties and shape evolution of even-even hafnium isotopes ranging from $N=80$ to the neutron dripline are thoroughly examined using Covariant Density Functional Theory (CDFT) with density-dependent effective interactions, specifically the parameter sets DD-ME1, DD-ME2, DD-PC1, and DD-PCX. Key nuclear properties, including binding energies, two-neutron separation energies ($S_{2n}$), two-neutron shell gaps ($δS_{2n}$), neutron pairing energies ($E_{pair,n}$), quadrupole deformation parameters ($β_2$), root-mean-square (RMS) charge and matter radii, and neutron skin thickness ($Δr_{np}$), are systematically computed and compared with available experimental results and predictions from various theoretical models. These include the Hartree-Fock-Bogoliubov (HFB) framework employing the Skyrme SLy4 interaction, the Finite Range Droplet Model (FRDM), the deformed relativistic Hartree-Bogoliubov theory in continuum (DRHBc) using the PC-PK1 functional, and the relativistic mean-field (RMF) approach with NL3 parameterization. Shell closures at $N=82$ and $N=126$, subshell effects at $N=108$ and $N=152$, and shape transitions with coexistence in $^{192}$Hf and $^{222-236}$Hf are observed. Neutron skin thickness increases with neutron excess, and potential energy surfaces show consistent trends, validating CDFT's reliability for nuclear structure predictions.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-16T01:38:34Z</published>
+    <arxiv:comment>22 pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <arxiv:journal_ref>International Journal of Modern Physics E, 35 (2025) 2550043</arxiv:journal_ref>
+    <author>
+      <name>Usuf Rahaman</name>
+    </author>
+    <arxiv:doi>10.1142/S0218301325500430</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1142/S0218301325500430" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2403.11547v1</id>
+    <title>Photoneutron cross section measurements on $^{208}$Pb in the Giant Dipole Resonance region</title>
+    <updated>2024-03-18T07:59:42Z</updated>
+    <link href="https://arxiv.org/abs/2403.11547v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2403.11547v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Photoneutron reactions on $^{208}$Pb in the Giant Dipole Resonance energy region have been investigated at the $γ$-ray beam line of the NewSUBARU facility in Japan. The measurements made use of quasi-monochromatic laser Compton backscattering $γ$-ray beams in a broad energy range, from the neutron threshold up to 38 MeV, and of a flat-efficiency moderated $^3$He neutron detection system along with associated neutron-multiplicity sorting methods. We report absolute cross sections and mean photoneutron energies for the $^{208}$Pb$(γ,\,inX)$ reactions with $i$~=~1 to 4. The fine structure present in the $^{208}$Pb$(γ,\,n)$ cross sections at incident energies lower than 13~MeV has been observed. The photoabsorption cross section has been obtained as the sum of the $(γ,\,inX)$ reaction cross sections. By reproducing the measured ring-ratio values at excitation energies below the two neutron separation energy, we were able to extract estimations on the $^{208}$Pb$(γ,\,n)$ photoneutron energy spectra and on the partial photoneutron cross sections for leaving the residual $^{207}$Pb in its ground and first two excited states. The present results are compared with data from the literature and statistical model calculations.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-03-18T07:59:42Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>I. Gheorghe</name>
+    </author>
+    <author>
+      <name>S. Goriely</name>
+    </author>
+    <author>
+      <name>N. Wagner</name>
+    </author>
+    <author>
+      <name>T. Aumann</name>
+    </author>
+    <author>
+      <name>M. Baumann</name>
+    </author>
+    <author>
+      <name>P. van Beek</name>
+    </author>
+    <author>
+      <name>P. Kuchenbrod</name>
+    </author>
+    <author>
+      <name>H. Scheit</name>
+    </author>
+    <author>
+      <name>D. Symochko</name>
+    </author>
+    <author>
+      <name>T. Ari-izumi</name>
+    </author>
+    <author>
+      <name>F. L. Bello Garrote</name>
+    </author>
+    <author>
+      <name>T. Eriksen</name>
+    </author>
+    <author>
+      <name>W. Paulsen</name>
+    </author>
+    <author>
+      <name>L. G. Pedersen</name>
+    </author>
+    <author>
+      <name>F. Reaz</name>
+    </author>
+    <author>
+      <name>V. W. Ingeberg</name>
+    </author>
+    <author>
+      <name>S. Belyshev</name>
+    </author>
+    <author>
+      <name>S. Miyamoto</name>
+    </author>
+    <author>
+      <name>H. Utsunomiya</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.110.014619</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.110.014619" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.08511v2</id>
+    <title>Probing the N=104 midshell region for the r process via precision mass spectrometry of neutron-rich rare-earth isotopes with the JYFLTRAP double Penning trap</title>
+    <updated>2024-10-01T15:16:44Z</updated>
+    <link href="https://arxiv.org/abs/2405.08511v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.08511v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We have performed high-precision mass measurements of neutron-rich rare-earth Tb, Dy and Ho isotopes using the Phase-Imaging Ion-Cyclotron-Resonance technique at the JYFLTRAP double Penning trap. We report on the first experimentally determined mass values for $^{169}$Tb, $^{170}$Dy and $^{171}$Dy, as well as the first high-precision mass measurements of $^{169}$Dy and $^{169\text{-}171}$Ho. For $^{170}$Ho, the two long-lived ground and isomeric states were resolved and their mass measured, yielding an isomer excitation energy of $E_\text{exc}=150.8(54)$~keV. In addition, we have performed independent crosschecks of previous Penning-trap values obtained for $^{167\text{,} 168}$Tb and $^{167\text{,} 168}$Dy. We have extended the systematics of two-neutron separation energies to the neutron midshell at $N=104$ in all of the studied isotopic chains. Our updated and new mass measurements provide better mass-related constraints for the neutron-capture reaction rates relevant to the astrophysical rapid neutron capture (r) process. The r-process abundances calculated with the new mass values seem to produce a steeper minimum at A=170 and differ by around 15-30\% from the abundances computed with the Atomic Mass Evaluation 2020 values.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-14T11:36:30Z</published>
+    <arxiv:comment>10 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>A. Jaries</name>
+    </author>
+    <author>
+      <name>S. Nikas</name>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+    </author>
+    <author>
+      <name>O. Beliuskina</name>
+    </author>
+    <author>
+      <name>T. Dickel</name>
+    </author>
+    <author>
+      <name>M. Flayol</name>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+    </author>
+    <author>
+      <name>M. Hukkanen</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>I. Pohjalainen</name>
+    </author>
+    <author>
+      <name>A. Raggio</name>
+    </author>
+    <author>
+      <name>M. Reponen</name>
+    </author>
+    <author>
+      <name>J. Ruotsalainen</name>
+    </author>
+    <author>
+      <name>M. Stryjczyk</name>
+    </author>
+    <author>
+      <name>V. Virtanen</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.110.045809</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.110.045809" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.10420v2</id>
+    <title>Triaxial relativistic Hartree-Bogoliubov theory in continuum for exotic nuclei</title>
+    <updated>2025-09-26T23:22:08Z</updated>
+    <link href="https://arxiv.org/abs/2508.10420v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.10420v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A triaxial relativistic Hartree-Bogoliubov theory in continuum (TRHBc) has been developed to incorporate triaxial deformation, pairing correlations, and continuum effects in a fully microscopic and self-consistent way, aiming for a reliable description of triaxial exotic nuclei with extreme neutron-to-proton ratios. The TRHBc formalism is presented in detail, and its numerical implementation is benchmarked against the results from the axially deformed relativistic Hartree-Bogoliubov theory in continuum and the TRHB theory in harmonic oscillator expansion. The TRHBc theory is applied to investigate the aluminum isotopes systematically, and the available data are well reproduced for the binding energies, one- and two-neutron separation energies, and charge radii. The nuclei near the one-neutron drip line, $^{40}$Al and $^{42}$Al, are found to be triaxially deformed with one-neutron separation energies below 1 MeV. Possible neutron halos in the triaxial nuclei $^{40}$Al and $^{42}$Al are explored by examining the single-particle levels around the Fermi surface, including their composition and contribution to the total neutron density. The existence of neutron halos in $^{40}$Al and $^{42}$Al is also supported by the halo scale, which is comparable to other halo nuclei well-established previously. More importantly, the mechanism for the halo formation in $^{40}$Al is revealed to be the triaxial deformation, which results in the decoupling of the halo orbitals from those of the core.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-14T07:52:12Z</published>
+    <arxiv:comment>revised according to referee's suggestion, accepted for publication in Phys. Rev. C, 55 pages, 14 figures, 4 tables</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <author>
+      <name>Kaiyuan Zhang</name>
+    </author>
+    <author>
+      <name>Shuangquan Zhang</name>
+    </author>
+    <author>
+      <name>Jie Meng</name>
+    </author>
+    <arxiv:doi>10.1103/gk2w-cblb</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/gk2w-cblb" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2308.12815v1</id>
+    <title>Neutron Scattering off One-Neutron Halo Nuclei in Halo Effective Field Theory</title>
+    <updated>2023-08-24T14:18:42Z</updated>
+    <link href="https://arxiv.org/abs/2308.12815v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2308.12815v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neutron scattering off neutron halos can provide important information about the internal structure of nuclei close to the neutron drip line. In this work, we use halo effective field theory to study the $s$-wave scattering of a neutron and the spin-parity $J^P=\frac{1}{2}^+$ one-neutron halo nuclei $^{11}\rm Be$, $^{15}\rm C$, and $^{19}\rm C$ at leading order. In the $J=1$ channel, the only inputs to the Faddeev equations are their one-neutron separation energies. In the $J=0$ channel, the neutron-neutron scattering length and the two-neutron separation energies of $\rm ^{12}Be$, $\rm ^{16}C$ and $\rm ^{20}C$ enter as well. The numerical results show that the total $s$-wave cross sections in the $J=1$ channel at threshold are of the order of a few barns. In the $J=0$ channel, these cross sections are of the order of a few barns for $n$-$^{11}\rm Be$ and $n$-$^{19}\rm C$ scattering, and about 60 $\rm mb$ for the $n$-$^{15}\rm C$ scattering. The appearance of a pole in $p\cotδ$ close to zero in all three cases indicates the existence of a virtual Efimov state close to threshold in each of the $^{12}\rm Be$, $^{16}\rm C$, and $^{20}\rm C$ systems. Observation of this pole would confirm the presence of Efimov physics in halo nuclei. The dependence of the results on the neutron-core scattering length is also studied.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-08-24T14:18:42Z</published>
+    <arxiv:primary_category term="nucl-th"/>
+    <author>
+      <name>Xu Zhang</name>
+    </author>
+    <author>
+      <name>Hai-Long Fu</name>
+    </author>
+    <author>
+      <name>Feng-Kun Guo</name>
+    </author>
+    <author>
+      <name>Hans-Werner Hammer</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.06371v2</id>
+    <title>Nuclear ground-state properties probed by the relativistic Hartree-Bogoliubov approach</title>
+    <updated>2024-01-18T09:46:20Z</updated>
+    <link href="https://arxiv.org/abs/2309.06371v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.06371v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Using the relativistic Hartree-Bogoliubov framework with separable pairing force coupled with the latest covariant density functionals, i.e., PC-L3R, PC-X, DD-PCX, and DD-MEX, we systematically explore the ground-state properties of all isotopes of Z=8-110. These properties consist of the binding energies, one- and two-neutron separation energies ($S_\mathrm{n}$ and $S_\mathrm{2n}$), root-mean-square radius of matter, of neutron, of proton, and of charge distributions, Fermi surfaces, ground-state spins and parities. We then predict the edges of nuclear landscape and bound nuclei for the isotopic chains from oxygen (Z=8) to darmstadtium (Z=110) based on these latest covariant density functionals. The number of bound nuclei predicted by PC-L3R, PC-X, DD-PCX, and DD-MEX, are 9004, 9162, 6799, and 7112, respectively. The root-mean-square deviations of $S_\mathrm{n}$ ($S_\mathrm{2n}$) yielded from PC-L3R, PCX, DD-PCX, and DD-MEX are 0.962 (1.300) MeV, 0.920 (1.483) MeV, 0.993 (1.753) MeV, and 1.010 (1.544) MeV, respectively. The root-mean-square deviations of charge radius distributions of comparing the available experimental values with the theoretical counterparts resulted from PC-L3R, PC-X, DD-PCX, and DD-MEX are 0.035 fm, 0.037 fm, 0.035 fm, and 0.034 fm, respectively. We notice pronounced differences between the empirical and theoretical root-mean-square radii of neutron at nuclei near the neutron drip line of the Mg, Ca, and Kr isotopic chains, suggesting the possible existence of the halo or giant halo phenomena.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-12T16:36:53Z</published>
+    <arxiv:comment>Finalized version, 472 pages (arXiv version), 11 main figures (75 subfigures, colorblind-friendly colors), 6 tables, accepted on 18 December 2023 and to appear at Atomic Data and Nuclear Data Tables, data availability: https://github.com/lamyihua/nuclear-ground-state-properties</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <arxiv:journal_ref>Atomic Data and Nuclear Data Tables 156 (2024) 101635</arxiv:journal_ref>
+    <author>
+      <name>Zi Xin Liu</name>
+    </author>
+    <author>
+      <name>Yi Hua Lam</name>
+    </author>
+    <author>
+      <name>Ning Lu</name>
+    </author>
+    <author>
+      <name>Peter Ring</name>
+    </author>
+    <arxiv:doi>10.1016/j.adt.2023.101635</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.adt.2023.101635" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.01253v2</id>
+    <title>Shape evolution of krypton isotopes calculated with axially deformed relativistic Hartree-Bogoliubov approach</title>
+    <updated>2026-09-10T15:55:42Z</updated>
+    <link href="https://arxiv.org/abs/2606.01253v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.01253v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We perform a systematic study of the structure and properties of the krypton isotopic chain including both even-even and odd-$A$ nuclei based on the axially deformed relativistic Hartree-Bogoliubov approach. Five effective interactions of three families of covariant density functionals, i.e., PC-L3R, DD-PCX, DD-PC1, DD-MEX, and DD-ME2, are employed to calculate potential energy surfaces of krypton isotopes. $^{74,75}$Kr and $^{90,91,92}$Kr are determined as typical candidates of shape coexistence. The potential surfaces originating from the PC-L3R, DD-PCX, and DD-MEX interactions exhibit an abrupt shape transition from oblate to prolate for $^{73\text{-}74}$Kr, whereas DD-PC1 and DD-ME2 preserve an oblate ground-state shape. Such discrepancies are attributed to the occupations of single-particle levels at the vicinity of the Fermi surface described by these functionals. Moreover, the comparison between spherical and deformed calculations verifies the indispensability of deformation degrees of freedom in this region. The consideration of deformation effects improves the description of two-neutron separation energies, of which its evolution clearly demonstrates the $N=50$ and $82$ shell closures. Interestingly, PC-L3R predicts a more extended two-neutron drip line up to $^{132}$Kr, in agreement with the NL3* and PC-PK1 nonlinear effective interactions, whereas other functionals estimate a rather short isotopic chain up to $^{119}$Kr. This anomalous extension implies a significant softening or even collapse of the traditional $N=82$ shell closure near the neutron-rich drip line, highlighting the need for future studies based on triaxial deformation and beyond-mean-field correlations in this nuclear region.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-31T14:16:27Z</published>
+    <arxiv:comment>Accepted by Physical Review C on 30 Jul 2026 with minor correction, finalized version, 11 pages, 7 main figures (colorblind-friendly colors), 2 tables, data availability: this https URL{https://zenodo.org/records/21388208}</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <arxiv:journal_ref>Mon Not R Astron Soc (2026)</arxiv:journal_ref>
+    <author>
+      <name>Zi Xin Liu</name>
+    </author>
+    <author>
+      <name>Yi Hua Lam</name>
+    </author>
+    <author>
+      <name>Peter Ring</name>
+    </author>
+    <arxiv:doi>10.1093/mnras/stag1767</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1093/mnras/stag1767" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.07426v1</id>
+    <title>At the borderline of shape coexistence: Mo and Ru</title>
+    <updated>2023-09-14T04:47:40Z</updated>
+    <link href="https://arxiv.org/abs/2309.07426v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.07426v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Background
+  Even-even isotopes of Mo ($Z=42$) and Ru ($Z=44$) are nuclei close to the subshell closure at $Z=40$, where shape coexistence plays a significant role. As a result, their spectroscopic properties are expected to resemble those of Sr ($Z=38$) and Zr ($Z=40$). Exploring the evolution of these properties as they move away from the subshell closure is of great interest.
+  Purpose
+  The purpose of this study is to reproduce the spectroscopic properties of even-even $^{96-110}_{\phantom{961-}42}$Mo and $^{98-114}_{\phantom{961-}44}$Ru isotopes and to determine the influence of shape coexistence.
+  Method
+  We have employed the interacting boson model with configuration mixing as the framework to calculate all the observables for Mo and Ru isotopes. We have considered two types of configurations: 0-particle-0-hole and 2-particle-2-hole excitations. The model parameters have been determined using a least-squares fitting to match the excitation energies and the $B(E2)$ transition rates.
+  Results
+  We have obtained the excitation energies, $B(E2)$ values, two-neutron separation energies, nuclear radii, and isotope shifts for the entire chain of isotopes. Our theoretical results have shown good agreement with experimental data. Furthermore, we have conducted a detailed analysis of the wave functions and obtained the mean-field energy surfaces and the nuclear deformation parameter, $β$, for all considered isotopes.
+  Conclusions
+  Our findings reveal that shape coexistence plays a significant role in Mo isotopes, with the crossing of intruder and regular configurations occurring at neutron number $60$ ($A=102$), which induces a quantum phase transition. In contrast, in Ru isotopes, the intruder states have minimal influence, remaining at higher energies. However, at neutron number $60$, also a quantum phase transition occurs in Ru isotopes.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-14T04:47:40Z</published>
+    <arxiv:comment>Accepted for publication in Physical Review C. arXiv admin note: text overlap with arXiv:2203.05324</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <author>
+      <name>E. Maya-Barbecho</name>
+    </author>
+    <author>
+      <name>S. Baid</name>
+    </author>
+    <author>
+      <name>J. M. Arias</name>
+    </author>
+    <author>
+      <name>J. E. García-Ramos</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2112.05312v2</id>
+    <title>First application of mass measurement with the Rare-RI Ring reveals the solar r-process abundance trend at A=122 and A=123</title>
+    <updated>2022-02-16T09:51:19Z</updated>
+    <link href="https://arxiv.org/abs/2112.05312v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2112.05312v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Rare-RI Ring (R3) is a recently commissioned cyclotron-like storage ring mass spectrometer dedicated to mass measurements of exotic nuclei far from stability at Radioactive Isotope Beam Factory (RIBF) in RIKEN. The first application of mass measurement using the R3 mass spectrometer at RIBF is reported. Rare isotopes produced at RIBF, $^{127}$Sn, $^{126}$In, $^{125}$Cd, $^{124}$Ag, $^{123}$Pd, were injected in R3. Masses of $^{126}$In, $^{125}$Cd, and $^{123}$Pd were measured whereby the mass uncertainty of $^{123}$Pd was improved. This is the first reported measurement with a new storage ring mass spectrometery technique realized at a heavy-ion cyclotron and employing individual injection of the pre-identified rare nuclei. The latter is essential for the future mass measurements of the rarest isotopes produced at RIBF. The impact of the new $^{123}$Pd result on the solar $r$-process abundances in a neutron star merger event is investigated by performing reaction network calculations of 20 trajectories with varying electron fraction $Y_e$. It is found that the neutron capture cross section on $^{123}$Pd increases by a factor of 2.2 and $β$-delayed neutron emission probability, $P_\mathrm{1n}$, of $^{123}$Rh increases by 14\%. The neutron capture cross section on $^{122}$Pd decreases by a factor of 2.6 leading to pileup of material at $A=122$, thus reproducing the trend of the solar $r$-process abundances. The trend of the two-neutron separation energies (S$_\mathrm{2n}$) was investigated for the Pd isotopic chain. The new mass measurement with improved uncertainty excludes large changes of the S$_\mathrm{2n}$ value at $N=77$. Such large increase of the S$_\mathrm{2n}$ values before $N=82$ was proposed as an alternative to the quenching of the $N=82$ shell gap to reproduce $r$-process abundances in the mass region of $A=112-124$.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-12-10T03:14:21Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>H. F. Li</name>
+    </author>
+    <author>
+      <name>S. Naimi</name>
+    </author>
+    <author>
+      <name>T. M. Sprouse</name>
+    </author>
+    <author>
+      <name>M. R. Mumpower</name>
+    </author>
+    <author>
+      <name>Y. Abe</name>
+    </author>
+    <author>
+      <name>Y. Yamaguchi</name>
+    </author>
+    <author>
+      <name>D. Nagae</name>
+    </author>
+    <author>
+      <name>F. Suzaki</name>
+    </author>
+    <author>
+      <name>M. Wakasugi</name>
+    </author>
+    <author>
+      <name>H. Arakawa</name>
+    </author>
+    <author>
+      <name>W. B. Dou</name>
+    </author>
+    <author>
+      <name>D. Hamakawa</name>
+    </author>
+    <author>
+      <name>S. Hosoi</name>
+    </author>
+    <author>
+      <name>Y. Inada</name>
+    </author>
+    <author>
+      <name>D. Kajiki</name>
+    </author>
+    <author>
+      <name>T. Kobayashi</name>
+    </author>
+    <author>
+      <name>M. Sakaue</name>
+    </author>
+    <author>
+      <name>Y. Yokoda</name>
+    </author>
+    <author>
+      <name>T. Yamaguchi</name>
+    </author>
+    <author>
+      <name>R. Kagesawa</name>
+    </author>
+    <author>
+      <name>D. Kamioka</name>
+    </author>
+    <author>
+      <name>T. Moriguchi</name>
+    </author>
+    <author>
+      <name>M. Mukai</name>
+    </author>
+    <author>
+      <name>A. Ozawa</name>
+    </author>
+    <author>
+      <name>S. Ota</name>
+    </author>
+    <author>
+      <name>N. Kitamura</name>
+    </author>
+    <author>
+      <name>S. Masuoka</name>
+    </author>
+    <author>
+      <name>S. Michimasa</name>
+    </author>
+    <author>
+      <name>H. Baba</name>
+    </author>
+    <author>
+      <name>N. Fukuda</name>
+    </author>
+    <author>
+      <name>Y. Shimizu</name>
+    </author>
+    <author>
+      <name>H. Suzuki</name>
+    </author>
+    <author>
+      <name>H. Takeda</name>
+    </author>
+    <author>
+      <name>D. S. Ahn</name>
+    </author>
+    <author>
+      <name>M. Wang</name>
+    </author>
+    <author>
+      <name>C. Y. Fu</name>
+    </author>
+    <author>
+      <name>Q. Wang</name>
+    </author>
+    <author>
+      <name>S. Suzuki</name>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+    </author>
+    <author>
+      <name>Yu. A. Litvinov</name>
+    </author>
+    <author>
+      <name>G. Lorusso</name>
+    </author>
+    <author>
+      <name>P. M. Walker</name>
+    </author>
+    <author>
+      <name>Zs. Podolyak</name>
+    </author>
+    <author>
+      <name>T. Uesaka</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.128.152701</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.128.152701" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2110.13988v1</id>
+    <title>First $β$-decay spectroscopy of $^{135}$In and new $β$-decay branches of $^{134}$In</title>
+    <updated>2021-10-26T19:46:29Z</updated>
+    <link href="https://arxiv.org/abs/2110.13988v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2110.13988v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The $β$ decay of the neutron-rich $^{134}$In and $^{135}$In was investigated experimentally in order to provide new insights into the nuclear structure of the tin isotopes with magic proton number $Z=50$ above the $N=82$ shell. The $β$-delayed $γ$-ray spectroscopy measurement was performed at the ISOLDE facility at CERN, where indium isotopes were selectively laser-ionized and on-line mass separated. Three $β$-decay branches of $^{134}$In were established, two of which were observed for the first time. Population of neutron-unbound states decaying via $γ$ rays was identified in the two daughter nuclei of $^{134}$In, $^{134}$Sn and $^{133}$Sn, at excitation energies exceeding the neutron separation energy by 1 MeV. The $β$-delayed one- and two-neutron emission branching ratios of $^{134}$In were determined and compared with theoretical calculations. The $β$-delayed one-neutron decay was observed to be dominant $β$-decay branch of $^{134}$In even though the Gamow-Teller resonance is located substantially above the two-neutron separation energy of $^{134}$Sn. Transitions following the $β$ decay of $^{135}$In are reported for the first time, including $γ$ rays tentatively attributed to $^{135}$Sn. In total, six new levels were identified in $^{134}$Sn on the basis of the $βγγ$ coincidences observed in the $^{134}$In and $^{135}$In $β$ decays. A transition that might be a candidate for deexciting the missing neutron single-particle $13/2^+$ state in $^{133}$Sn was observed in both $β$ decays and its assignment is discussed. Experimental level schemes of $^{134}$Sn and $^{135}$Sn are compared with shell-model predictions. Using the fast timing technique, half-lives of the $2^+$, $4^+$ and $6^+$ levels in $^{134}$Sn were determined.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-10-26T19:46:29Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 104, 044328 (2021)</arxiv:journal_ref>
+    <author>
+      <name> IDS Collaboration</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.104.044328</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.104.044328" title="doi"/>
+  </entry>
+</feed>

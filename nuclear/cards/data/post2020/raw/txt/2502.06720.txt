@@ -1,0 +1,558 @@
+                                                  Refined topology of the N = 20 island of inversion with high precision mass
+                                                                    measurements of 31−33 Na and 31−35 Mg
+                                              E. M. Lykiardopoulou,1, 2 C. Walls,1, 3 J. Bergmann,4 M. Brodeur,5 C. Brown,6 J. Cardona,1, 3 A. Czihaly,1, 7
+                                                   T. Dickel,8, 4 T. Duguet,9, 10 J.-P. Ebran,11, 12 M. Frosini,13 Z. Hockenbery,1, 14 J. D. Holt,1, 14 A.
+                                                Jacobs,1, 2 S. Kakkar,1, 3 B. Kootte,15 T. Miyagi,1, 16 A. Mollaebrahimi,1, 4 T. Murboeck,4 P. Navratil,1, 7
+                                              T. Otsuka,17, 18 W. R. Plaß,4, 8 S. Paul,1, 19 W. S. Porter,5 M. P. Reiter,6 A. Scalesi,9 C. Scheidenberger,8, 4, 20
+                                                    V. Somà,9 N. Shimizu,21 Y. Wang,1, 2 D. Lunney,22 J. Dilling,1, 2, 23, 24 and A.A. Kwiatkowski1, 7
+                                                                        1
+                                                                              TRIUMF, 4004 Wesbrook Mall, Vancouver, BC V6T 2A3, Canada
+                                                                    2
+                                                                          Department of Physics and Astronomy, University of British Columbia,
+                                                                                         Vancouver, British Columbia, V6T 1Z1, Canada
+                                                    3
+                                                      Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba R3T 2N2, Canada
+                                                                4
+                                                                  II. Physikalisches Institut, Justus Liebig University Gießen, 35392 Gießen, Germany
+                                                5
+                                                  Department of Physics and Astronomy, University of Notre Dame, Notre Dame, Indiana, 46556, United States
+
+
+
+
+arXiv:2502.06720v1 [nucl-ex] 10 Feb 2025
+                                                       6
+                                                         School of Physics and Astronomy, University of Edinburgh, Edinburgh, EH9 3FD, United Kingdom
+                                                 7
+                                                   Department of Physics and Astronomy, University of Victoria, Victoria, British Columbia, V8P 5C2, Canada
+                                                                8
+                                                                  GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                                            9
+                                                                              IRFU, CEA, Université Paris-Saclay, 91191 Gif-sur-Yvette, France
+                                                                      10
+                                                                         KU Leuven, Instituut voor Kern- en Stralingsfysica, 3001 Leuven, Belgium
+                                                                                           11
+                                                                                              CEA, DAM, DIF, 91297 Arpajon, France
+                                                12
+                                                   Université Paris-Saclay, CEA, Laboratoire Matière en Conditions Extrêmes, 91680, Bruyères-le-Châtel, France
+                                                                  13
+                                                                     CEA, DES, IRESNE, DER, SPRC, LEPh, 13108 Saint-Paul-lès-Durance, France
+                                                                    14
+                                                                       Physics Department, McGill University, Montréal, Québec, H3A 2T8, Canada
+                                                                           15
+                                                                               Department of Physics, University of Jyväskylä, Jyväskylä, Finland
+                                                              16
+                                                                 Technische Universität Darmstadt, Department of Physics, 64289 Darmstadt, Germany
+                                                         17
+                                                            Department of Physics, The University of Tokyo, 7-3-1 Hongo, Bunkyo, Tokyo 113-0033, Japan
+                                                                        18
+                                                                           RIKEN Nishina Center, 2-1 Hirosawa, Wako, Saitama 351-0198, Japan
+                                                                          19
+                                                                             Ruprecht-Karls-Universität Heidelberg, D-69117, Heidelberg, Germany
+                                                                                    20
+                                                                                       Helmholtz Research Academy Hesse for FAIR (HFHF),
+                                                             GSI Helmholtz Center for Heavy Ion Research, Campus Gießen, 35392 Gießen, Germany
+                                                                                 21
+                                                                                    Center for Computational Sciences, University of Tsukuba,
+                                                                                        1-1-1 Tennodai, Tsukuba, Ibaraki 305-8577, Japan
+                                                                          22
+                                                                             Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+                                                                                          23
+                                                                                             Duke University, Durham, NC 27708, USA
+                                                                                24
+                                                                                   Oak Ridge National Laboratory, Oak Ridge, TN 37830, USA
+                                                          Mass measurements of 31−33 Na and 31−35 Mg using the TITAN MR-TOF-MS at TRIUMF’s ISAC
+                                                        facility are presented, with the uncertainty of the 33 Na mass reduced by over two orders of magnitude.
+                                                        The excellent performance of the MR-TOF-MS has also allowed the discovery of a millisecond isomer
+                                                        in 32 Na. The precision obtained shows that the binding energy of the normally closed N = 20
+                                                        neutron shell reaches a minimum for 32 Mg but increases significantly for 31 Na, hinting at the
+                                                        possibility of enhanced shell strength toward the unbound 28 O. We compare the results with new
+                                                        ab initio predictions that raise intriguing questions of nuclear structure beyond the dripline.
+
+
+                                             The evolution of shell structure in atomic nuclei gives         tence of deformation-driving (so-called intruder) orbitals
+                                           us some of the most important clues for understanding             that the more numerous neutrons preferred to occupy.
+                                           the forces at work binding nuclear quantum systems. The           The phenomenon was found in neighboring isotopes, es-
+                                           early formulation of the nuclear shell model by Goeppert          tablishing what is now termed an island of inversion, as
+                                           Mayer and Jensen [1, 2] was inferred from the so-called           the spherical ground state configuration was supplanted
+                                           “magic” numbers (8, 20, 28, 50, 82, 126) that correspond          by the deformed intruders.
+                                           to the filling of orbitals, inspired by the atomic system.           A plethora of experimental and theoretical work has
+                                           These shell closures are now known to evolve for nuclei           continued with examination of the lighter (for example
+                                           in which the imbalance of neutrons to protons becomes             [4]) and the heavier shell closures (for a review see [5]),
+                                           more extreme.                                                     notably the very recent study of the doubly magic 78 Ni
+                                              The first such illustration came from the pioneering           [6]. While 78 Ni has resisted the erosion of its N = 50
+                                           on-line spectrometry work of Thibault et al. 1975 [3],            shell, theoretical studies of neighboring isotopes (e.g.,
+                                                                                                             79
+                                           who showed that the N = 20 shell-closure fingerprint                 Cu [7]) show signs of deformation, hinting that the phe-
+                                           in 31 Na disappeared, demonstrating the non-universality          nomenon of inversion is more universal with the N = 20
+                                           of this magic number on the mass landscape. Nuclear               island merging with that of N = 28 and N = 40 merging
+                                           theory calculations quickly followed, suggesting the exis-        with N = 50 [8].
+                                                                                                                        2
+
+   In addition to theoretical interpretation, many experi-    the final mass values: i) a TRC calibration that accounts
+mental observables are required to characterize this inter-   for drifts, ii) a peak-shape calibration that determines the
+esting phenomenon. A critical one is the nuclear binding      shape of the time-of-flight peaks and iii) a mass calibra-
+energy, obtained from mass measurements. This field           tion that determines the final mass value using a calibrant
+has evolved dramatically since the initial 31 Na measure-     of well-known mass. Mass calibration was performed
+ments (see [9] and literature cited within), now offering     solely using isobaric species while for peak-shape and a
+exquisite precision and sensitivity by combining the use      time-resolved calibration, non-isobaric stable potassium
+of Penning traps [10] and multi-reflection time-of-flight     beam from the MR-TOF-MS ion source was used when
+(MR-TOF) [11–14] devices.                                     the rate of isobaric beam contaminants was low. An ex-
+   The binding energy also defines the limits of the ex-      ample of a spectrum containing non-isobaric calibrants
+istence of bound nuclear systems: the drip lines. The         is shown for A = 32 in Fig. 1. Since, in this case, the
+N = 20 island of inversion is of particular interest be-      rate of the ions of interest was comparable to that of
+cause of its proximity to the neutron drip line, more so      other isobaric ions, 39,41 K+ beam was injected from the
+because of the puzzling trajectory of the oxygen isotopes     MR-TOF-MS ion source. Non-isobaric species perform a
+and the so-called oxygen anomaly [15].                        different number of isochronous turns in the MR-TOF-
+   In this Letter, we present MR-TOF mass measure-            MS and can be removed by switching the Mass Range
+ments performed at TRIUMF’s ISAC facility of 31−33 Na         Selector (MRS) [21]. Fig. 1 shows a comparison of the
+and 31−35 Mg, which cover a large area of the N = 20          mass spectrum when the MRS is off (blue) and on (or-
+island of inversion. The greatly reduced uncertainties of     ange), determining which species are isobaric.
+these mass values reveal a clear sign that the N = 20            The centroids of all peaks in each spectrum were de-
+shell effect re-emerges towards the neutron drip line, just   termined using HyperEMG fit functions [23], an example
+three protons below. In the absence of mass data, we          of which is depicted in Fig. 2. Systematic errors were
+examine this exciting possibility in light of new ab initio   evaluated and, depending on the measurement campaign
+theoretical predictions.                                      and the number of ions stored in the MR-TOF-MS during
+                                                              each mass measurement, amount to a relative uncertainty
+                                                              of 8.4 · 10−8 − 1.1 · 10−7 which has been added quadrati-
+The neutron-rich Mg and Na isotopes were pro-                 cally with the statistical error for each mass number. For
+duced by impinging up to 19 µA of 480 MeV proton              more details about the systematic uncertainty quantifi-
+beam onto a UCx target. The Na isotopes were sur-             cation see: [24]. The mass excess values of the Mg and
+face ionized while the Mg isotopes were laser ionized         Na isotopes that were measured in the present work are
+using the Ion Guide Laser Ion Source (IGLIS) and              shown in Table I, along with their corresponding calibra-
+TRIUMF’s Resonant Laser Ionization Source (TRILIS)            tion masses. The AME2020 [22] mass excess values and
+[16] in two measurement campaigns. These ions were            uncertainties are also given for comparison. A visual rep-
+electrostatically accelerated to 20 keV and separated         resentation of the mass deviation from literature for the
+from other contaminant ions using the high resolution         sodium isotopes is shown in Fig. 3.
+mass separator. As the resolution needed to sepa-                The mass uncertainties of 34,35 Mg and 31−33 Na were
+rate Mg from Na ions (e.g., R = m/∆m = 1880 for               reduced by up to two orders of magnitude. We find that
+31
+   Mg+ -31 Na+ ) is comparable to the resolving power of      both 35 Mg and 33 Na, which are the most exotic isotopes
+the mass separator (R = 2000), the two species were           measured, are more bound by more than 100 keV, despite
+simultaneously delivered through the Isotope Separator        being within 1σ of their previously measured values [22,
+and ACcelerator (ISAC) and delivered to TRIUMF’s              25].
+Ion Trap for Atomic and Nuclear science (TITAN) for              As shown in Fig. 2, a double peak appears in the
+the mass measurements. The beam was continuously ac-          mass vicinity of 32 Na+ . A peak identification procedure
+cumulated and cooled in a Radio-Frequency Quadrupole          was applied where the mass values of all relevant stable
+Cooler/Buncher (RFQCB) [17] that uses helium gas at           and radioactive ions and molecules (singly and doubly
+a pressure of 10−2 mbar for buffer gas cooling. After         charged, with half-lives larger than 1 ms) were compared
+approximately 12 ms of accumulation (80 Hz cycles), the       to the centroids of the two detected peaks. From this
+ions were sent to the MR-TOF-MS [18] where they were          study, we find two species that align with the first peak.
+first further cooled in the MR-ToF RFQ transport sys-         The first is 2 H7 Li23 Na+ which is 35 keV lighter than the
+tem [19] and then injected into the ToF analyzer. In the      detected peak (its expected position is shown in Fig. 2
+analyzer, they were reflected between two electrostatic       with a dashed line). We reject this candidate as it is over
+mirrors for 506-668 isochronous turns, depending on the       4.5σ lighter. The second candidate is the non-isobaric
+mass number, and detected on a MagneToF detector              1 16 +
+                                                               H O3 from the MR-TOF-MS ion source (its expected
+(ETP MagneTOFTM ) upon extraction. This resulted in           position is shown in Fig. 2 with a dotted line, assum-
+a separation corresponding to a mass resolving power of       ing that it undergoes 530 isochronous turns). To test
+350,000 after a Time-Resolved Calibration (TRC) [20] is       whether the peak under discussion corresponds to the
+performed.                                                    non-isobaric 1 H16 O+  3 , spectra with MRS off and on in
+   Three calibration steps were used in the derivation of     Fig. 2 are compared. Although less intense, both peaks
+                                                                                                                             3
+
+
+
+
+FIG. 1. Mass spectrum of the A = 32 beam (blue) highlighting the purification achieved using the Mass Range Selector (MRS)
+kicker (orange). In the MRS off measurement (blue), non-isobaric species that perform a different number of isochronous turns
+are allowed in the trap. Non-isobaric species are marked with parentheses. The MRS-on measurement was shorter and therefore
+contains less statistics. In addition, the high resolution mass separator was fine-tuned to deliver the largest Mg yield during
+the MRS-off measurement, resulting in an increased rate of 32 Mg.
+
+             Species        Mass calibrant    Ionic mass ratio     ME (keV)         MEAM E (keV)      Difference (keV)
+              31             12 16 1 +
+                 Mg             C O H3       0.999298732(115)     -3131.8(3.9)        -3122(3)            -9.8(5.0)
+              32                  32 +
+                 Mg                 S         1.000845711(62)      -829.2(3.0)         -829(3)            -0.2(4.2)
+              33               1 16 +
+                 Mg              H O2        1.000232267(135)      4954.1(3.6)         4963(3)            -8.9(4.7)
+              34               1 16 +
+                 Mg              H2 O2       1.000101321(118)     8315.1(4.6)*         8323(7)            -7.9(8.4)
+              34              10 12 +
+                 Mg              B C2        0.999882252(131)
+              35                 35
+                 Mg                 Cl+      1.000209228(384)     15529.5(7.1)*       15640(270)         -110(270)
+              35               11 12 +
+                 Mg               B C2       1.000210554(324)
+              31             12 16 1 +
+                 Na             C O H3        0.999830942(53)     12245.3(2.6)         12246(14)           -1(14)
+              32                  32 +
+                 Na                 S        1.001496385(167)     18548.7(5.5)         18640(40)          -91(40)
+             32m                  32 +
+                 Na                 S         1.001500334(76)     18666.3(3.3)             –                  –
+              33               1 16 +
+                 Na              H O2        1.000838864(157)     23598.8(4.3)        23780(450)         -180(450)
+
+TABLE I. Mass Excess values of the isotopes measured in this work. The last two columns correspond to the literature values
+from AME2020 [22]. The 32m Na isomer excitation energy is determined to be 117.6(6.4) keV. Mass excess values with asterisk
+are the weighted average of measurements that used different calibration species. Systematic errors have only added to the
+final Mass Excess values.
+
+
+appear in the MRS-on spectrum as well. Due to the low            state of 32 Na (both shown in blue). Due to the short half-
+statistics, hypothesis testing was used to explore whether       life of 32 Na (t1/2 = 13.2(4) ms [28]), the excitation used
+there are one or two peaks. The null hypothesis assumes          in the Penning trap could not exceed 20 ms, limiting the
+one peak in the spectrum (black fit line in Fig. 2) while        resolving power to ≃ 36, 000 (see [27] for the description
+the alternative hypothesis assumes two peaks (red line           of the method and its limitation by the cyclotron fre-
+in Fig. 2). Using the Monte Carlo and the Gross-Vitell           quency excitation period). This resolving power is more
+method [26] to determine the p-value of the distribution,        than six times smaller than the resolving power required
+the alternative hypothesis is confirmed with a 4σ confi-         to separate two species of mass 32u that are only 118 keV
+dence level, confirming both peaks to be isobaric.               apart, explaining why only one species was identified in
+   Therefore, we conclude that both peaks correspond to          [27]. Furthermore, the weighted average of the mass ex-
+32
+   Na+ , with the one on the left side of Fig. 2 being           cess of our measured 32 Na and 32m Na agrees within one
+the ground state and the one on the right side being a           sigma with the measurement from [27], further support-
+previously undiscovered low-lying isomeric state of 32 Na.       ing the hypothesis that the previous measurement is an
+From the mass/energy difference between the two cen-             average of the two states.
+troids, the excitation energy of the 32 Na isomer is deter-         Very recently, Gray et al. [29] reported the presence of
+mined to be 117.6 (6.4) keV.                                     a microsecond isomer in 32 Na - the very first such state
+   The mass of 32 Na was previously measured using the           in the N = 20 island of inversion. Since their gamma-ray
+TITAN Penning trap [27], the result of which (shown in           data were only shown until 150 µs after implantation, a
+Fig. 3 in orange) is closer to 32m Na than to the ground         millisecond isomer would not have been visible. While
+                                                                                                                             4
+
+
+
+
+FIG. 2. Mass spectrum of 32 Na and 32 Nam with the MRS
+off (left) and on (right). Shown in red, orange and green
+                                                                   FIG. 4. Experimental two-neutron separation energies (from
+are the combined fit and the two single-peak fits respectively.
+                                                                   [22]) as a function of neutron number (N ) for the isotopic
+The black line shows the best fit model under the hypothesis
+                                                                   chains oxygen (Z = 8) to argon (Z = 18) with the new results
+that there is only one peak with the MRS on. The purple
+                                                                   (red symbols) and ab initio VS-IMSRG predictions for Z =
+vertical line shows the 32 Na+ literature mass along with its
+                                                                   8 − 14 from [31] (solid lines) superimposed.
+uncertainty (1σ). Vertical dashed and dotted lines show the
+candidate species for the first peak: 2 H7 Li23 Na+ and 1 H16 O+
+                                                               3
+which were rejected during analysis. For more information see
+main text.                                                         N = 20 and N = 22 – can be seen for sulphur (Z = 16
+                                                                   - grey curve). This sharp change smooths out for the
+                                                                   magnesium and sodium isotopes showing how the shell
+                                                                   strength is reduced, with a new shell closure appearing
+                                                                   for oxygen (Z = 8 - purple curve) at N = 16.
+                                                                      The effects are difficult to see at the 10 MeV scale of
+                                                                   Fig. 4 but a derivative of this surface enables closer exam-
+                                                                   ination of the relative shell strength using the empirical
+                                                                   shell gap, defined as the difference of S2n at and two
+                                                                   neutrons beyond the shell closure: ∆2n = S2n (Z, N ) −
+                                                                   S2n (Z, N + 2), shown in Fig. 5 for N = 20 isotones.
+                                                                      The stable isotope 36 S (Z = 16) has a “nominal” shell
+                                                                   strength of 4-5 MeV. Moving towards the dripline at
+                                                                   lower Z, this shell strength is “quenched” due to deforma-
+                                                                   tion in the island of inversion. The question of whether
+FIG. 3. Deviation from literature for 31−33 Na mass values.
+                                                                   this strength is maintained, or disappears at the dripline
+Previous TITAN measurements are shown in orange circles            is an important question for nuclear structure. The new
+while the results of this work are shown in blue cicles. The       results (red points in Fig. 5) clearly establish a minimum
+AME mass uncertainty [22] is represented by a blue band.           for Z = 12 as the empirical shell strength increases for
+                                                                   Z = 11. This significant increase, from 1.1 to 1.8 MeV,
+                                                                   hints at the enticing possibility that the N = 20 shell clo-
+we did not determine the half-life of the new longer lived         sure could recover towards the drip-line oxygen isotopes.
+isomeric state, it is comparable to the ground state with             In the absence of experimental data, we must exam-
+a lower limit of a few milliseconds. Although theoretical          ine theoretical predictions. First we use the multi-shell
+approaches do predict a low-lying isomer for 32 Na [29],           variant [31] of the ab initio VS-IMSRG method (Valence-
+a dedicated spectroscopy experiment or a half-life mea-            Space In-Medium Similarity Renormalization Group, de-
+surement in the MR-ToF MS (such as in [30]) will be                scribed in [35, 36]), which has been applied across the
+required to find out if the isomer that we found is the            medium-mass region [37], including the island of inver-
+same as the one predicted by theory.                               sion between calcium and nickel [38, 39] to compare with
+                                                                   our new results. The S2n predictions obtained using
+                                                                   the EM 1.8/2.0 chiral effective field theory interaction
+We use the new results to obtain two-neutron sep-                  [40, 41], in large three-body spaces [42], are plotted in
+aration energies, S2n = BE(Z, N ) − BE(Z, N − 2),                  Fig. 4 as solid lines, where a generally good agreement
+where BE is the binding energy obtained from the mass,             with experiment can be seen. Despite a slight offset, the
+which are shown in Fig. 4 for Z = 8 − 18. The effect               VS-IMSRG results correctly predict the trends in the is-
+of a shell closure at N = 20 – a change in slope at                land of inversion including the cross-over of Mg and Al
+                                                                                                                            5
+
+                                                                  26
+                                                                     O and 28 O are unbound (as shown in Fig. 4 for VS-
+                                                                  IMSRG).
+                                                                     Also included in Fig. 5 are the shell model results from
+                                                                  Tsunoda et al. [32] using the EEdf1 interaction, likewise
+                                                                  derived from chiral effective field theory. In addition to
+                                                                  correctly predicting the dripline, these results are in ex-
+                                                                  cellent agreement with the new measurements presented
+                                                                  here. However, the predictions are drastically different
+                                                                  for Z = 9, indicating a strong quenching of the N = 20
+                                                                  shell gap. Although there are no mass data, the recent
+                                                                  discovery by Ahn et al. [45] that 31 F is bound, means
+                                                                  that the corresponding shell gap for Z = 9 must be
+                                                                  lower than 1.5 MeV. Considering that the S2n for 29 F
+                                                                  is 1.13(54) MeV [22] and assuming S2n = 0 for 31 F, the
+                                                                  EEdf1 prediction seems quite accurate. The EEdf1 cal-
+                                                                  culations of [32] are extended to 30 O here, so as to derive
+                                                                  a shell gap for Z = 8 in Fig. 5. Although the value also
+                                                                  increases, it still remains relatively low.
+                                                                     Fig. 5 also includes first results achieved using a new
+                                                                  chiral EFT interaction called NN(N4 LO)+3NlnlE7 [33]
+                                                                  using the BMBPT ab initio method. This interaction
+                                                                  combines the chiral NN potential from Ref. [46] with a
+                                                                  3N interaction regulated as discussed in Ref. [47] that
+                                                                  includes a sub-leading contact term enhancing the spin-
+                                                                  orbit strength [48]. The results are striking in their pre-
+                                                                  dictions resembling those of the successful EEdf1 with
+                                                                  the same trend for Z = 8-10.
+                                                                     The ab initio predictions for the oxygen N = 20 gap
+                                                                  range from almost doubly magic (EM 1.8/2.0 interaction)
+                                                                  to quenched (EEdf1) with the new NN(N4 LO)+3NlnlE7
+                                                                  result in between. However, the energy range spans less
+FIG. 5. The empirical shell gap for the N = 20 isotones. The
+                                                                  than 2 MeV, which is a great step forward for these state-
+blue band represents AME2020 values and their 1σ uncertain-
+ties [22] plus estimates, while red squares show the results of
+                                                                  of-the-art approaches.
+this work (uncertainties are smaller than the marker size).          Kondo et al. [49] recently reported the discovery
+Green points depict the results of ab initio calculations using   of 28 O, obtaining crucial neutron binding energy data
+the VS-IMSRG [31] framework (derived from the curves in           that are compared to theoretical predictions (see Fig. 3
+Fig. 4). Purple circles are the EEdf1 calculations published      in [49]), including the EEdf3 interaction (derived from
+in [32]. Orange and black depict ab initio theory calculations    EEdf1, cited above) and the same EM 1.8/2.0-based VS-
+using the 3NLNLE7 interaction [33] and the EM 1.8/2.0 in-         IMSRG results. All approaches correctly predict 28 O
+teraction in the BMBPT [34] framework.                            to be unbound (although they calculate a ground state
+                                                                  energy that is 0.5 MeV - 2.25 MeV larger than what
+                                                                  was measured experimentally), with the exception of the
+at N = 21 [43]. The VS-IMSRG results for the shell                Gamow Shell Model [50], which predicts a (barely) bound
+                                                                  28
+gap are compared with the new TITAN result in Fig. 5.                O. This model includes continuum effects, which can
+They correctly predict the drop in ∆2n correlated with            contribute sizeable binding energy components of 0.5 to
+the island of inversion. Moreover they match the mini-            2.0 MeV. None of the results in Fig. 5 include such effects.
+mum observed for Z = 12 and predict a gradual increase               Kondo et al. [49] also derived a spectroscopic factor for
+of the empirical shell gap that exceeds 3 MeV for the             28
+                                                                     O revealing this unbound nuclide not to be of doubly
+unbound 28 O.                                                     magic character, arguing for the extension of the island
+   Fig. 5 also features the first systematic application of a     of inversion all the way to (unbound) oxygen. However,
+new ab initio method: Bogoliubov Many-Body Perturba-              their value lies between those of closed and open shell
+tion Theory (BMBPT) [44], which now takes into account            nuclides, indicating that other effects come into play.
+deformation, in addition to pairing [34]. For compari-               Spectroscopy of 27,29 F by Doornenbal et al. [51] con-
+son, the same chiral interaction is used. Although the            firmed an extension of the “low-Z shore” of the island
+results deviate more than VS-IMSRG, similar behavior              of inversion to Z = 9, suggesting a “persistent reduced
+is observed for fluorine and oxygen showing a significant         neutron gap for 28 O.” While our shell gap for 31 Na starts
+empirical shell gap rising to more than 3 MeV. Both VS-           to increase towards the low-Z shore, it could still be con-
+IMSRG and BMBPT approaches correctly predict that                 sidered as “reduced” since it is still small. Spectroscopy
+                                                                                                                                6
+
+of the unbound isotopes 28 F by Revel et al. [52] and 30 F       sibility of the existence of strengthened shell behavior in
+by Kahlbow et al. [53] confirmed the island’s extension          the unbound oxygen isotopes. Ab initio results using new
+to Z = 9, arguing against a doubly magic 28 O.                   interactions and many body methods published here for
+   The question of shell strength beyond the proton              the first time, show possible shell stabilization but do not
+dripline was recently addressed by Lalanne et al. [54],          yet agree on its extent. Precision masses are now clearly
+who established 36 Ca (Z = 20) as a doubly magic nu-             necessary to help ab initio theory untangle the interplay
+cleus from an enhanced N = 16 shell gap, determined by           of the various effects that define the limits of nuclear sta-
+a two-neutron transfer reaction Q-value. Their shell gap         bility.
+(determined using Sn values) is comparable to that of
+the doubly magic 24 O, which is remarkable in that these
+nuclides lie at each end of the N = 16 isotonic chain.                        I.   ACKNOWLEDGEMENTS
+Moreover, the shell model calculations in [54] predict a
+N = 14 shell closure for 34 Ca, which is unbound. It is            This work was supported by the Natural Sciences
+therefore not out of the question for unbound nuclides to        and Engineering Research Council of Canada (NSERC),
+reflect shell effects.                                           the National Research Council of Canada (NRC), by
+   Clearly, future theoretical developments will have to         the French IN2P3, by the German Federal Ministry for
+address the interplay of three-body and continuum ef-            Education and Research (BMBF) under contracts no.
+fects, which unfortunately require enormous valence              05P19RGFN1 and 05P21RGFN1, the German Research
+spaces.                                                          Foundation (DFG) under contract no. 422761894, and
+                                                                 by Justus-Liebig-Universität Gießen and GSI under the
+   Despite the new data on the unbound oxygen isotopes,
+                                                                 JLU-GSI strategic Helmholtz partnership agreement.
+the mass of 24 O still has a relatively large uncertainty
+                                                                 A.S. is supported by the European Union’s Horizon 2020
+(160 keV). This, as well as the more neutron-rich neon
+                                                                 research and innovation program under grant agreement
+(Z = 10) isotopes, will be the aim of the TITAN mass
+                                                                 No 800945 - NUMERICS - H2020-MSCA-COFUND-
+measurement program in the near future.
+                                                                 2017. W.S.P. and M.B. acknowledge support from
+                                                                 the US National Science Foundation under Grant No.
+                                                                 PHY-2011890 and PHY-2310059. BMBPT calculations
+                                                                 were performed using HPC resources from GENCI-
+   In summary, we have performed the first precision mass        TGCC (Contract No. A0150513012). T.O. and N.S.
+measurements of 33 Na and 35 Mg and we have improved             acknowledge the support of the “Program for promoting
+the precision of 31,32 Na and 34 Mg. Following the recent        research on the supercomputer Fugaku”, MEXT, Japan
+discovery of a microsecond isomer in 32 Na at FRIB, we           (JPMXP1020230411, hp230207, hp240213). In accor-
+believe we have discovered a millisecond isomer in the           dance with UKRI guidelines, the author has applied a
+same nucleus, only 118 keV above the ground state. (A            Creative Commons Attribution (CC BY) licence to any
+dedicated spectroscopy measurement would be required             Author Accepted Manuscript version arising from this
+for confirmation.) The new mass of 33 Na refines the em-         submission.
+pirical N = 20 shell towards the neutron dripline, and its
+significantly increased value hints at the interesting pos-
+
+
+
+
+ [1] M. G. Mayer, Nuclear Configurations in the Spin-Orbit        [6] R. Taniuchi, C. Santamaria, P. Doornenbal, et al., 78 Ni
+     Coupling Model. I. Empirical Evidence, Phys. Rev. 78,            revealed as a doubly magic stronghold against nuclear
+     16 (1950).                                                       deformation., Nature 569, 53–58 (2019).
+ [2] O. Haxel, J. H. D. Jensen, and H. E. Suess, On the           [7] A. Welker, N. A. S. Althubiti, D. Atanasov, K. Blaum,
+     “Magic Numbers” in Nuclear Structure, Phys. Rev. 75,             T. E. Cocolios, F. Herfurth, S. Kreim, D. Lunney,
+     1766 (1949).                                                     V. Manea, M. Mougeot, D. Neidherr, F. Nowacki,
+ [3] C. Thibault, R. Klapisch, C. Rigaud, A. M. Poskanzer,            A. Poves, M. Rosenbusch, L. Schweikhard, F. Wienholtz,
+     R. Prieels, L. Lessard, and W. Reisdorf, Direct measure-         R. N. Wolf, and K. Zuber, Binding energy of 79 Cu: Prob-
+     ment of the masses of 11 Li and 26−32 Na with an on-line         ing the structure of the doubly magic 78 Ni from only one
+     mass spectrometer, Phys. Rev. C 12, 644 (1975).                  proton away, Phys. Rev. Lett. 119, 192502 (2017).
+ [4] T. Otsuka, R. Fujimoto, Y. Utsuno, B. A. Brown,              [8] F. Nowacki, A. Poves, E. Caurier, and B. Bounthong,
+     M. Honma, and T. Mizusaki, Magic numbers in exotic               Shape coexistence in 78 Ni as the portal to the fifth island
+     nuclei and spin-isospin properties of the NN interaction,        of inversion, Phys. Rev. Lett. 117, 272501 (2016).
+     Phys. Rev. Lett. 87, 082502 (2001).                          [9] D. Lunney, New mass measurements with trapped (ra-
+ [5] T. Otsuka, A. Gade, O. Sorlin, T. Suzuki, and Y. Utsuno,         dioactive) ions and related fundamental physics, Hyper-
+     Evolution of shell structure in exotic nuclei, Rev. Mod.         fine Interactions 240, 48 (2019).
+     Phys. 92, 015002 (2020).                                    [10] K. Blaum, Y. N. Novikov, and G. Werth, Penning traps
+                                                                      as a versatile tool for precise experiments in funda-
+                                                                                                                                7
+
+     mental physics, Contemporary Physics 51, 149 (2010),              time-of-flight mass spectrometry for short-lived, exotic
+     https://doi.org/10.1080/00107510903387652.                        nuclei of a few events in their ground and low-lying iso-
+[11] H. Wollnik, History of mass measurements in time-of-              meric states, Phys. Rev. C 99, 064313 (2019).
+     flight mass analyzers, International Journal of Mass Spec-   [21] T. Dickel, W. Plaß, A. Becker, U. Czok, H. Geissel,
+     trometry 349-350, 38 (2013), 100 years of Mass Spec-              E. Haettner, C. Jesch, W. Kinsel, M. Petrick, C. Schei-
+     trometry.                                                         denberger, A. Simon, and M. Yavor, A high-performance
+[12] W. R. Plaß, T. Dickel, and C. Scheidenberger, Multiple-           multiple-reflection time-of-flight mass spectrometer and
+     reflection time-of-flight mass spectrometry, International        isobar separator for the research with exotic nuclei, Nu-
+     Journal of Mass Spectrometry 349-350, 134 (2013), 100             clear Instruments and Methods in Physics Research Sec-
+     years of Mass Spectrometry.                                       tion A: Accelerators, Spectrometers, Detectors and As-
+[13] R. Wolf, D. Beck, K. Blaum, C. Böhm, C. Borgmann,                sociated Equipment 777, 172 (2015).
+     M. Breitenfeldt, F. Herfurth, A. Herlert, M. Kowalska,       [22] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     S. Kreim, D. Lunney, S. Naimi, D. Neidherr, M. Rosen-             The AME 2020 atomic mass evaluation (II). Tables,
+     busch, L. Schweikhard, J. Stanja, F. Wienholtz, and               graphs and references, Chinese Physics C 45, 030003
+     K. Zuber, On-line separation of short-lived nuclei by             (2021).
+     a multi-reflection time-of-flight device, Nuclear Instru-    [23] S. F. Paul, emgfit - Fitting of time-of-flight mass spectra
+     ments and Methods in Physics Research Section A:                  with hyper-EMG models (2020).
+     Accelerators, Spectrometers, Detectors and Associated        [24] E. M. Lykiardopoulou, Resurrecting the N = 20 shell clo-
+     Equipment 686, 82 (2012).                                         sure and upgrades to the TITAN measurement Penning
+[14] Schury, P., Okada, K., Shchepunov, S., Sonoda, T.,                trap, Ph.D. thesis, University of British Columbia (2023).
+     Takamine, A., Wada, M., Wollnik, H., and Yamazaki,           [25] B. Jurado, H. Savajols, W. Mittig, N. Orr, P. Roussel-
+     Y., Multi-reflection time-of-flight mass spectrograph for         Chomaz, D. Baiborodin, W. Catford, M. Chartier, C. De-
+     short-lived radioactive ions, Eur. Phys. J. A 42, 343             monchy, Z. Dlouhý, A. Gillibert, L. Giot, A. Khouaja,
+     (2009).                                                           A. Lépine-Szily, S. Lukyanov, J. Mrazek, Y. Penionzhke-
+[15] T. Otsuka, T. Suzuki, J. D. Holt, A. Schwenk, and                 vich, S. Pita, M. Rousseau, and A. Villari, Mass mea-
+     Y. Akaishi, Three-body forces and the limit of oxygen             surements of neutron-rich nuclei near the N=20 and 28
+     isotopes, Phys. Rev. Lett. 105, 032501 (2010).                    shell closures, Physics Letters B 649, 43 (2007).
+[16] J. Lassen, R. Li, S. Raeder, et al., Current developments    [26] E. Gross and O. Vitells, Trial factors for the look else-
+     with TRIUMF’s titanium-sapphire laser based resonance             where effect in high energy physics., Eur. Phys. J. C 70,
+     ionization laser ion source., Hyperfine Interactions 238,         525, 530 (2010).
+     33 https://doi.org/10.1007/s10751-017-1407-9 (2017).         [27] A. T. Gallant, M. Alanssari, J. C. Bale, C. Andreoiu,
+[17] T. Brunner, M. Smith, M. Brodeur, S. Ettenauer, A. Gal-           B. R. Barquest, U. Chowdhury, J. Even, A. Finlay,
+     lant, V. Simon, A. Chaudhuri, A. Lapierre, E. Mané,              D. Frekers, G. Gwinner, R. Klawitter, B. Kootte, A. A.
+     R. Ringle, M. Simon, J. Vaz, P. Delheij, M. Good,                 Kwiatkowski, D. Lascar, K. G. Leach, E. Leistenschnei-
+     M. Pearson, and J. Dilling, TITAN’s digital RFQ ion               der, A. Lennarz, A. J. Mayer, D. Short, R. Thompson,
+     beam cooler and buncher, operation and performance,               M. Wieser, D. Lunney, and J. Dilling, Mass determina-
+     Nuclear Instruments and Methods in Physics Research               tion near N = 20 for Al and Na isotopes, Phys. Rev. C
+     Section A: Accelerators, Spectrometers, Detectors and             96, 024325 (2017).
+     Associated Equipment 676, 32 (2012).                         [28] C. Ouellet and B. Singh, Nucl. Data Sheets 112, 2199
+[18] C. Jesch, T. Dickel, W. Plaß, et al., The MR-                     (2011).
+     TOF-MS isobar separator for the TITAN facil-                 [29] T. J. Gray, J. M. Allmond, Z. Xu, T. T. King,
+     ity at TRIUMF, Hyperfine Interact 235, 97–106                     R. S. Lubna, H. L. Crawford, V. Tripathi, B. P.
+     https://doi.org/10.1007/s10751-015-1184-2 (2015).                 Crider, R. Grzywacz, S. N. Liddick, A. O. Macchiavelli,
+[19] M. Reiter, S. A. S. Andrés, J. Bergmann, T. Dickel,              T. Miyagi, A. Poves, A. Andalib, E. Argo, C. Benetti,
+     J. Dilling, A. Jacobs, A. Kwiatkowski, W. Plaß, C. Schei-         S. Bhattacharya, C. M. Campbell, M. P. Carpenter,
+     denberger, D. Short, C. Will, C. Babcock, E. Dun-                 J. Chan, A. Chester, J. Christie, B. R. Clark, I. Cox,
+     ling, A. Finlay, C. Hornung, C. Jesch, R. Klawitter,              A. A. Doetsch, J. Dopfer, J. G. Duarte, P. Fallon,
+     B. Kootte, D. Lascar, E. Leistenschneider, T. Murböck,           A. Frotscher, T. Gaballah, J. T. Harke, J. Heideman,
+     S. Paul, and M. Yavor, Commissioning and performance              H. Huegen, J. D. Holt, R. Jain, N. Kitamura, K. Kolos,
+     of TITAN’s Multiple-Reflection Time-of-Flight Mass-               F. G. Kondev, A. Laminack, B. Longfellow, S. Luitel,
+     Spectrometer and isobar separator, Nuclear Instruments            M. Madurga, R. Mahajan, M. J. Mogannam, C. Morse,
+     and Methods in Physics Research Section A: Acceler-               S. Neupane, A. Nowicki, T. H. Ogunbeku, W.-J. Ong,
+     ators, Spectrometers, Detectors and Associated Equip-             C. Porzio, C. J. Prokop, B. C. Rasco, E. K. Ronning,
+     ment 1018, 165823 (2021).                                         E. Rubino, T. J. Ruland, K. P. Rykaczewski, L. Schaedig,
+[20] S. Ayet San Andrés, C. Hornung, J. Ebert, W. R. Plass,           D. Seweryniak, K. Siegl, M. Singh, A. E. Stuchbery,
+     T. Dickel, H. Geissel, C. Scheidenberger, J. Bergmann,            S. L. Tabor, T. L. Tang, T. Wheeler, J. A. Winger, and
+     F. Greiner, E. Haettner, C. Jesch, W. Lippert, I. Mar-            J. L. Wood, Microsecond Isomer at the N = 20 Island
+     dor, I. Miskun, Z. Patyk, S. Pietri, A. Pihktelev, S. Pu-         of Shape Inversion Observed at FRIB, Phys. Rev. Lett.
+     rushothaman, M. P. Reiter, A.-K. Rink, H. Weick, M. I.            130, 242501 (2023).
+     Yavor, S. Bagchi, V. Charviakova, P. Constantin, M. Di-      [30] I. Mukul, C. Andreoiu, M. Brodeur, T. Brunner, K. Di-
+     wisch, A. Finlay, S. Kaur, R. Knöbel, J. Lang, B. Mei,           etrich, T. Dickel, I. Dillmann, E. Dunling, D. Fusco,
+     I. D. Moore, J.-H. Otto, I. Pohjalainen, A. Prochazka,            G. Gwinner, C. Izzo, A. Jacobs, B. Kootte, Y. Lan,
+     C. Rappold, M. Takechi, Y. K. Tanaka, J. S. Winfield,             E. Leistenschneider, M. Lykiardopoulou, S. F. Paul,
+     and X. Xu, High-resolution, accurate multiple-reflection          M. P. Reiter, J. L. Tracy, J. Dilling, and A. A.
+                                                                                                                                  8
+
+     Kwiatkowski, Measuring the half-life of n-rich 100 Rb with        123, 212501 (2019).
+     the TITAN MR-TOF-MS, Journal of Physics: Confer-             [46] D. R. Entem, R. Machleidt, and Y. Nosyk, High-quality
+     ence Series 1643, 012057 (2020).                                  two-nucleon potentials up to fifth order of the chiral ex-
+[31] T. Miyagi, S. R. Stroberg, J. D. Holt, and N. Shimizu,            pansion, Phys. Rev. C 96, 024004 (2017).
+     Ab initio multishell valence-space hamiltonians and the      [47] V. Somà, P. Navrátil, F. Raimondi, C. Barbieri, and
+     island of inversion, Phys. Rev. C 102, 034320 (2020).             T. Duguet, Novel chiral hamiltonian and observables in
+[32] N. Tsunoda, T. Otsuka, K. Takayanagi, N. Shimizu,                 light and medium-mass nuclei, Phys. Rev. C 101, 014318
+     T. Suzuki, Y. Utsuno, S. Yoshida, and H. Ueno, The                (2020).
+     impact of nuclear shape on the emergence of the neutron      [48] L. Girlanda, A. Kievsky, and M. Viviani, Subleading con-
+     dripline, Nature 587, 66 (2020).                                  tributions to the three-nucleon contact interaction, Phys.
+[33] K. Kravvaris, P. Navrátil, S. Quaglioni, C. Hebborn, and         Rev. C 84, 014001 (2011).
+     G. Hupin, Ab initio informed evaluation of the radiative     [49] Y. Kondo, N. L. Achouri, H. A. Falou, L. Atar, T. Au-
+     capture of protons on 7Be, Physics Letters B 845, 138156          mann, H. Baba, K. Boretzky, C. Caesar, D. Calvet,
+     (2023).                                                           H. Chae, N. Chiga, A. Corsi, F. Delaunay, A. Del-
+[34] M. Frosini, T. Duguet, B. Bally, Y. Beaujeault-Taudière,         bart, Q. Deshayes, Z. Dombrádi, C. A. Douma, A. Ek-
+     J.-P. Ebran, and V. Somà, In-medium k-body reduction             ström, Z. Elekes, C. Forssén, I. Gašparić, J.-M. Gheller,
+     of n-body operators, The European Physical Journal A              J. Gibelin, A. Gillibert, G. Hagen, M. N. Harakeh,
+     57, 151 (2021).                                                   A. Hirayama, C. R. Hoffman, M. Holl, A. Hor-
+[35] S. R. Stroberg, A. Calci, H. Hergert, J. D. Holt, S. K.           vat, Á. Horváth, J. W. Hwang, T. Isobe, W. G.
+     Bogner, R. Roth, and A. Schwenk, Nucleus-dependent                Jiang, J. Kahlbow, N. Kalantar-Nayestanaki, S. Kawase,
+     valence-space approach to nuclear structure, Phys. Rev.           S. Kim, K. Kisamori, T. Kobayashi, D. Körper,
+     Lett. 118, 032502 (2017).                                         S. Koyama, I. Kuti, V. Lapoux, S. Lindberg, F. M.
+[36] S. R. Stroberg, S. K. Bogner, H. Hergert, and J. D. Holt,         Marqués, S. Masuoka, J. Mayer, K. Miki, T. Murakami,
+     Non-Empirical Interactions for the Nuclear Shell Model:           M. Najafi, T. Nakamura, K. Nakano, N. Nakatsuka,
+     An Update, Ann. Rev. Nucl. Part. Sci. 69, 307 (2019).             T. Nilsson, A. Obertelli, K. Ogata, F. de Oliveira Santos,
+[37] S. R. Stroberg, J. D. Holt, A. Schwenk, and J. Simonis,           N. A. Orr, H. Otsu, T. Otsuka, T. Ozaki, V. Panin, T. Pa-
+     Ab Initio Limits of Atomic Nuclei, Phys. Rev. Lett. 126,          penbrock, S. Paschalis, A. Revel, D. Rossi, A. T. Saito,
+     022501 (2021).                                                    T. Y. Saito, M. Sasano, H. Sato, Y. Satou, H. Scheit,
+[38] R. Silwal et al., Summit of the N=40 island of inversion:         F. Schindler, P. Schrock, M. Shikata, N. Shimizu,
+     Precision mass measurements and ab initio calculations            Y. Shimizu, H. Simon, D. Sohler, O. Sorlin, L. Stuhl,
+     of neutron-rich chromium isotopes, Phys. Lett. B 833,             Z. H. Sun, S. Takeuchi, M. Tanaka, M. Thoennessen,
+     137288 (2022), arXiv:2204.09566 [nucl-ex].                        H. Törnqvist, Y. Togano, T. Tomai, J. Tscheuschner,
+[39] W. S. Porter et al., Mapping the N=40 island of inversion:        J. Tsubota, N. Tsunoda, T. Uesaka, Y. Utsuno, I. Ver-
+     Precision mass measurements of neutron-rich Fe isotopes,          non, H. Wang, Z. Yang, M. Yasuda, K. Yoneda, and
+     Phys. Rev. C 105, L041301 (2022), arXiv:2203.10141                S. Yoshida, First observation of 28 O, Nature 620, 965
+     [nucl-ex].                                                        (2023).
+[40] K. Hebeler, S. K. Bogner, R. J. Furnstahl, A. Nogga,         [50] K. Fossez, J. Rotureau, N. Michel, and W. Nazarewicz,
+     and A. Schwenk, Improved nuclear matter calculations              Continuum effects in neutron-drip-line oxygen isotopes,
+     from chiral low-momentum interactions, Phys. Rev. C               Phys. Rev. C 96, 024308 (2017).
+     83, 031301 (2011).                                           [51] P. Doornenbal, H. Scheit, S. Takeuchi, Y. Utsuno,
+[41] J. Simonis, S. R. Stroberg, K. Hebeler, J. D. Holt, and           N. Aoi, K. Li, M. Matsushita, D. Steppenbeck, H. Wang,
+     A. Schwenk, Saturation with chiral interactions and con-          H. Baba, E. Ideguchi, N. Kobayashi, Y. Kondo, J. Lee,
+     sequences for finite nuclei, Phys. Rev. C 96, 014303              S. Michimasa, T. Motobayashi, T. Otsuka, H. Sakurai,
+     (2017).                                                           M. Takechi, Y. Togano, and K. Yoneda, Low-Z shore of
+[42] T. Miyagi, S. R. Stroberg, P. Navrátil, K. Hebeler, and          the “island of inversion” and the reduced neutron magic-
+     J. D. Holt, Converged ab initio calculations of heavy nu-         ity toward 28 O, Phys. Rev. C 95, 041301 (2017).
+     clei, Phys. Rev. C 105, 014302 (2022).                       [52] A. Revel, O. Sorlin, F. M. Marqués, Y. Kondo,
+[43] A. A. Kwiatkowski, C. Andreoiu, J. C. Bale, A. Chaud-             J. Kahlbow, T. Nakamura, N. A. Orr, F. Nowacki, J. A.
+     huri, U. Chowdhury, S. Malbrunot-Ettenauer, A. T. Gal-            Tostevin, C. X. Yuan, N. L. Achouri, H. Al Falou,
+     lant, A. Grossheim, G. Gwinner, A. Lennarz, T. D. Mac-            L. Atar, T. Aumann, H. Baba, K. Boretzky, C. Cae-
+     donald, T. J. M. Rauch, B. E. Schultz, S. Seeraji, M. C.          sar, D. Calvet, H. Chae, N. Chiga, A. Corsi, H. L.
+     Simon, V. V. Simon, D. Lunney, A. Poves, and J. Dilling,          Crawford, F. Delaunay, A. Delbart, Q. Deshayes,
+     Observation of a crossover of S2n in the island of inver-         Z. Dombrádi, C. A. Douma, Z. Elekes, P. Fallon,
+     sion from precision mass spectrometry, Phys. Rev. C 92,           I. Gašparić, J.-M. Gheller, J. Gibelin, A. Gillibert,
+     061301 (2015).                                                    M. N. Harakeh, W. He, A. Hirayama, C. R. Hoff-
+[44] A. Tichai, P. Arthuis, T. Duguet, H. Hergert, V. Somà,           man, M. Holl, A. Horvat, A. Horváth, J. W. Hwang,
+     and R. Roth, Bogoliubov many-body perturbation theory             T. Isobe, N. Kalantar-Nayestanaki, S. Kawase, S. Kim,
+     for open-shell nuclei, Physics Letters B 786, 195 (2018).         K. Kisamori, T. Kobayashi, D. Körper, S. Koyama,
+[45] D. S. Ahn, N. Fukuda, H. Geissel, N. Inabe, N. Iwasa,             I. Kuti, V. Lapoux, S. Lindberg, S. Masuoka, J. Mayer,
+     T. Kubo, K. Kusaka, D. J. Morrissey, D. Murai, T. Naka-           K. Miki, T. Murakami, M. Najafi, K. Nakano, N. Nakat-
+     mura, M. Ohtake, H. Otsu, H. Sato, B. M. Sherrill,                suka, T. Nilsson, A. Obertelli, F. de Oliveira Santos,
+     Y. Shimizu, H. Suzuki, H. Takeda, O. B. Tarasov,                  H. Otsu, T. Ozaki, V. Panin, S. Paschalis, D. Rossi, A. T.
+     H. Ueno, Y. Yanagisawa, and K. Yoshida, Location of the           Saito, T. Saito, M. Sasano, H. Sato, Y. Satou, H. Scheit,
+     neutron dripline at fluorine and neon, Phys. Rev. Lett.           F. Schindler, P. Schrock, M. Shikata, Y. Shimizu, H. Si-
+                                                                                                                                 9
+
+     mon, D. Sohler, L. Stuhl, S. Takeuchi, M. Tanaka,                    M. Sasano, H. Sato, Y. Satou, H. Scheit, F. Schindler,
+     M. Thoennessen, H. Törnqvist, Y. Togano, T. Tomai,                  P. Schrock, M. Shikata, K. Shimada, Y. Shimizu, H. Si-
+     J. Tscheuschner, J. Tsubota, T. Uesaka, Z. Yang, M. Ya-              mon, D. Sohler, L. Stuhl, S. Takeuchi, M. Tanaka,
+     suda, and K. Yoneda (SAMURAI21 collaboration), Ex-                   M. Thoennessen, H. Törnqvist, Y. Togano, T. Tomai,
+     tending the southern shore of the island of inversion to             J. Tscheuschner, J. Tsubota, T. Uesaka, H. Wang,
+     28
+        F, Phys. Rev. Lett. 124, 152502 (2020).                           Z. Yang, M. Yasuda, and K. Yoneda (SAMURAI21-
+[53] J. Kahlbow, T. Aumann, O. Sorlin, Y. Kondo, T. Naka-                 NeuLAND Collaboration), Magicity versus superfluidity
+     mura, F. Nowacki, A. Revel, N. L. Achouri, H. Al Falou,              around 28 O viewed from the study of 30 F, Phys. Rev.
+     L. Atar, H. Baba, K. Boretzky, C. Caesar, D. Calvet,                 Lett. 133, 082501 (2024).
+     H. Chae, N. Chiga, A. Corsi, F. Delaunay, A. Delbart,           [54] L. Lalanne, O. Sorlin, A. Poves, M. Assié, F. Ham-
+     Q. Deshayes, Z. Dombrádi, C. A. Douma, Z. Elekes,                   mache, S. Koyama, D. Suzuki, F. Flavigny, V. Girard-
+     I. Gašparić, J.-M. Gheller, J. Gibelin, A. Gillibert, M. N.        Alcindor, A. Lemasson, A. Matta, T. Roger, D. Beaumel,
+     Harakeh, A. Hirayama, M. Holl, A. Horvat, A. Horváth,               Y. Blumenfeld, B. A. Brown, F. D. O. Santos, F. Delau-
+     J. W. Hwang, T. Isobe, N. Kalantar-Nayestanaki,                      nay, N. de Séréville, S. Franchoo, J. Gibelin, J. Guil-
+     S. Kawase, S. Kim, K. Kisamori, T. Kobayashi,                        lot, O. Kamalou, N. Kitamura, V. Lapoux, B. Mauss,
+     D. Körper, S. Koyama, I. Kuti, V. Lapoux, S. Lind-                  P. Morfouace, J. Pancin, T. Y. Saito, C. Stodel, and J.-
+     berg, F. M. Marqués, S. Masuoka, J. Mayer, K. Miki,                 C. Thomas, N = 16 Magicity Revealed at the Proton
+     T. Murakami, M. Najafi, K. Nakano, N. Nakatsuka,                     Drip Line through the Study of 35 Ca, Phys. Rev. Lett.
+     T. Nilsson, A. Obertelli, N. A. Orr, H. Otsu, T. Ozaki,              131, 092501 (2023).
+     V. Panin, S. Paschalis, D. M. Rossi, A. T. Saito, T. Saito,
+

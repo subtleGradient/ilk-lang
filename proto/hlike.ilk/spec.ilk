@@ -1,0 +1,31 @@
+#! ilk 0.2
+@ratified no (fidelity port of property machine #0; a control, not a physics result)
+@intent Hydrogenic-1s binding E(Z,N) in eV, bit for bit as nuclear/theory/machines/hydrogenic_1s.py e_bind_ev.
+        Point-Dirac 1s with the reduced-mass factor; reads no measured value. Passing here is fidelity to that
+        Python, not physical accuracy: finite size, QED and hyperfine terms are absent (assumption A22).
+
+== hydrogenic one-electron binding
+-- col h1s : out i32 w[3] · int z · int n
+\in     One nuclide (Z protons, N neutrons). E = mu m_e c^2 (1 - sqrt(1 - (Z alpha)^2)) in eV, with
+        mu = 1/(1 + m_e/(Z M_p + N M_n)) and the monograph's five constants, in the Python's operation order.
+        w = [status, low binary64 word, high binary64 word]; OK=0; Z alpha >= 1 (law undefined) is [1,0,0].
+\law    w = ref_words(z, n)
+\ev     rand 128: z ∈ {1, 2, 3, 6, 8, 20, 26, 50, 82, 92, 100, 118, 136, 137, 138, 150}; n ∈ {0, 1, 2, 3, 8, 30, 126, 177} · tol abs 0, rel 0
+        rand 256: a ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}; b ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}; z = cz(229*a + 13*b); n = cn(229*a + 13*b) · tol abs 0, rel 0
+\cap    1 <= z, 0 <= n, both below 2^31. binary64 round-to-nearest ties-to-even, no FP contraction, a correctly
+        rounded sqrt (IEEE 754 requires it; the Python reference uses the platform's). Three writable i32 words.
+
+-- col h1s_gas : out i32 w[3] · out i32 g[6] · int z · int n
+\in     Identical algorithm, metered. g: binary64 add/sub, multiply, divide, compare, integer data ops, libm calls.
+\law    w = ref_words(z, n)
+        g = counts(z)
+\ev     rand 128: z ∈ {1, 2, 3, 6, 8, 20, 26, 50, 82, 92, 100, 118, 136, 137, 138, 150}; n ∈ {0, 1, 2, 3, 8, 30, 126, 177} · tol abs 0, rel 0
+\cap    As h1s; six further writable disjoint i32s. Not for timing.
+
+-- col h1s_grid : out i32 w[zm,nm,3] · int zm · int nm
+\in     h1s over every 1 <= Z <= zm, 0 <= N < nm, row-major (Z outer). zm=118, nm=178 covers every card's (Z,N);
+        zm=140 adds Z >= 138, where the law is undefined.
+\law    w = grid_words(zm, nm)
+\ev     rand 6: zm ∈ {1, 118, 140}; nm ∈ {1, 178} · tol abs 0, rel 0
+\bud    zm=118 nm=178
+\cap    As h1s, for each element; zm*nm*3 writable i32s.

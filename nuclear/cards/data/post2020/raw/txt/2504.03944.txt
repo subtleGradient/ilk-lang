@@ -1,0 +1,496 @@
+                                              Astrophysical significance of the isomer 119m Ag demonstrated through direct mass
+                                                                                  measurement
+                                                  F. Rivero,1, ∗ M. Brodeur,1 J.A. Clark,2 B. Liu,1, 2 G.W. Misch,3 M.R. Mumpower,3, 4 W.S. Porter,1
+                                                 D. Ray,5, 2 G. Savard,2, 6 T.M. Sprouse,3 A.A. Valverde,5, 2 D.P. Burdette,2 A. Cannon,7 A.T. Gallant,8
+                                                    A.M. Houff,1 K. Kolos,8 F.G. Kondev,2 R. Orford,9 C. Quick,1 K.S. Sharma,5 and L. Varriano10
+                                                        1
+                                                           Department of Physics and Astronomy, University of Notre Dame, Notre Dame, IN 46556, USA
+                                                                      2
+                                                                        Physics Division, Argonne National Laboratory, Lemont, IL 60439, USA
+                                                               3
+                                                                 Theoretical Division, Los Alamos National Laboratory, Los Alamos, NM, 87545, USA
+                                                      4
+                                                        Center for Theoretical Astrophysics, Los Alamos National Laboratory, Los Alamos, NM, 87545, USA
+                                                        5
+                                                          Department of Physics and Astronomy, University of Manitoba, Winnipeg, MB R3T 2N2, Canada
+                                                                      6
+                                                                        Department of Physics, University of Chicago, Chicago, IL 60637, USA
+                                                          7
+                                                            Department of Physics and astronomy, University of Notre Dame, Notre Dame, IN 46556, USA
+                                                 8
+                                                   Nuclear and Chemical Sciences Division, Lawrence Livermore National Laboratory, Livermore, CA 94550, USA
+
+
+
+
+arXiv:2504.03944v3 [nucl-ex] 13 Nov 2025
+                                                       9
+                                                         Nuclear Science Division, Lawrence Berkeley National Laboratory, Berkeley, California 94720, USA
+                                                                             10
+                                                                                Center for Experimental Nuclear Physics and Astrophysics,
+                                                                                  University of Washington, Seattle, WA 98195, USA
+                                                           The abundance of elements heavier than iron produced via the astrophysical rapid-neutron capture
+                                                        process depends sensitively on the atomic mass of the involved nuclei as well as the behavior of
+                                                        a few special types of nuclear isomers called “astromers”. High-precision mass measurements of
+                                                        119
+                                                            Cd, 119 Ag and their respective isomeric states have been performed with the Phase Imaging-Ion
+                                                        Cyclotron Resonance (PI-ICR) method with a precision of δm/m ≈ 10−8 using the Canadian
+                                                        Penning Trap (CPT). The ground state mass excess, as well as the excitation energy, agrees
+                                                        with recent Penning Trap measurements from JYFLTRAP. Network calculations using these new
+                                                        measurements revealed that, contrary to previous expectations, 119m Ag behaves as an astromer
+                                                        which significantly affects the population of 119 Ag.
+
+
+                                              Introduction - Determining the exact astrophysical           substantial changes in the calculated abundances [12, 13].
+                                           environment(s) responsible for the synthesis of about half      Recently, the role of nuclear isomers has also begun to be
+                                           of all isotopes heavier than iron remains a significant         explored [14, 15].
+                                           open question in physics [1] that requires efforts from            These excited states can sometimes be very long-
+                                           observational astronomy [2], galactic chemical evolution        lived because of their angular momentum difference
+                                           modeling [3], as well as experimental and theoretical           with the ground state, which suppresses electromagnetic
+                                           nuclear physics [4]. This large number of isotopes is           transitions. However, in high-temperature astrophysical
+                                           believed to be produced by the rapid neutron capture            environments, such as during a neutron star merger,
+                                           process (r process) [1, 5–7], which consists of a series        these isomeric states can couple to the ground state via
+                                           of neutron captures and β-decays forming a path                 intermediate states through processes such as thermal
+                                           through the neutron-rich region of the chart of the             excitations, beta decay, neutron capture, and fission. As
+                                           nuclides. The observation of the neutron star merger            a result, the effective lifetime of an isotope can be altered
+                                           GW170817, through its gravitational wave emission [8]           by several orders of magnitude [16, 17]. Isomers which
+                                           and its electromagnetic spectra [9], strongly supports the      exhibit a strong impact on the abundances of nuclear
+                                           hypothesis of this astrophysical event as a location for the    species, denoted as “astromers” in [18], can have a large
+                                           r process [10]. The confirmation of this astrophysical          influence on the r process path and abundance pattern.
+                                           site increased the need for reliable data for nuclear              Silver is known to have several neutron-rich isotopes
+                                           physics observables to better understand how elements           that present one or even multiple isomeric states
+                                           are formed and ejected during a merger event, as well as        [19]. One such isotope of interest is 119 Ag, whose
+                                           to determine if the r process occurs in other environments      isomeric state has an unknown excitation energy [19].
+                                           [4].                                                            Similarly to the mass excess of the ground state, precise
+                                              Detailed studies have revealed that, among the various       and accurate knowledge of excitation energies is an
+                                           nuclear physics observables of the nuclei involved, the         essential ingredient for astrophysical r process network
+                                           calculated abundance produced by the r process is most          calculations. Consequently, the atomic masses of both
+                                           sensitive to atomic masses [11]. This sensitivity has           states of 119 Ag as well as its daughter nucleus, 119 Cd,
+                                           been confirmed by several recent mass measurements              which are both part of the β-decay chain that populates
+                                           in various regions of the nuclear chart, resulting in           the Z = 50 proton shell closure at 119 Sn, were measured
+                                                                                                           using the Canadian Penning Trap mass spectrometer
+                                                                                                           (CPT) at the CAlifornium Rare Isotope Breeder Upgrade
+                                                                                                           (CARIBU) facility [20] at Argonne National Laboratory
+                                           ∗ frivero@nd.edu
+                                                                                                           (ANL).
+                                                                                                                                2
+
+   Experimental Facility - Studies of exotic nuclei                                                                       4.0
+with the CPT begin with a radioactive ion beam
+(RIB) produced by CARIBU [21], which consists of a
+spontaneously-fissioning ≈1 Ci 252 Cf source. The source                                                                  3.5
+is encased in a large volume gas catcher containing ultra-
+pure helium, with a pressure on the order of 35 torr.                     4
+Fission fragments must first pass through a thin gold
+foil that removes most of their kinetic energy. Upon                                                                      3.0
+entering the gas region, they are thermalized via elastic                 2
+collisions with the helium gas. These low-energy ions
+are extracted with a combination of static and dynamic
+                                                                 Y [mm]   0                                                 Counts
+                                                                                                                          2.5
+electric fields, as well as outward gas flow, through a small
+exit nozzle, into a differentially pumped radio-frequency
+                                                                          2
+quadrupole (RFQ) ion guide. From there, the ions are
+                                                                                                                          2.0
+sent through an isobar separator with a mass resolution                       119mAg +
+of m/∆m ≈ 14, 000 [22], which selects the appropriate                     4
+A/q ratio, 119/1+ in this case. The ions then enter an                                   119gAg +
+RFQ buncher that cools and bunches the beam, changing                                                                     1.5
+it from a continuous stream of ions to a set of discrete                           4     2      0     2    4
+bunches with a well-defined energy.                                                          X [mm]
+   From here the ions enter a multi-reflection time-                                                                      1.0
+of-flight (MR-TOF) mass spectrometer with mass
+resolution on the order of m/∆m ≈ 105 [23] where some             FIG. 1. Typical 2D histogram of ion hits on the PS-MCP after
+of the previously unresolved isobars can be separated by          a final measurement phase. This image is from a measurement
+time-of-flight. Finally, a Bradbury-Nielsen gate (BNG)            of the ground state of 119 Ag with tacc =710.324 ms. During
+[24] is used to select the species of interest. At this point,    this particular run, the PS-MCP would typically record a
+the beam is almost entirely composed of 119 Ag and 119 Cd,        single ion per trap ejection, and the spots shown in this plot
+with minimal contaminants, which are mainly molecular.            are those where fewer than 3 ions hit the PS-MCP in a single
+                                                                  trap ejection. The ground state and isomer states of Ag are
+   After the BNG, the ions enter the CPT system, which            clearly separated.
+consists of a voltage elevator to decrease the beam energy,
+a linear Paul trap to prepare the ions for injection into
+the CPT, and the measurement Penning trap which is
+housed in a 5.7 T superconducting solenoid magnet [25].           to their mass. After the quadrupole excitation, the ion
+In the trap, the ions are subjected to several excitation         remains in the trap for some amount of time such that the
+pulses that are applied during the measurement of                 total amount of time spent in the trap for measurement
+their cyclotron frequency using the phase-imaging ion-            runs and reference runs is equal. With an appropriately
+cyclotron resonance (PI-ICR) technique [26].                      selected accumulation time, the different species present
+                                                                  in the trap (and their isomeric states) can be resolved,
+   Measurement Techniques - The PI-ICR excitation
+                                                                  as shown in Fig. 1. A Gaussian mixture model code was
+scheme used at the CPT [27] consists of two
+                                                                  used to group the spots into clusters and determine their
+modes: reference phase measurement, which defines
+                                                                  centroid, from which a phase value could be obtained
+a starting point for phase accumulation, and final
+                                                                  [28]. The cyclotron frequency of the ion of interest is
+phase measurement, which allows for a larger phase
+                                                                  then calculated from the phase difference between the
+accumulation. When an ion bunch is captured inside
+                                                                  two excitation schemes, the number of revolutions, and
+the trap, hot ions are first removed by adiabatically
+                                                                  the accumulation time.
+raising the potential of the ring electrode. The remaining
+ions are prepared in a reduced cyclotron motion orbit                Despite the robust mass resolving power of the
+using a dipole excitation. For a reference run, the               system as a whole, small amounts of contaminants
+reduced cyclotron motion is then immediately converted            may still make it into the Penning trap. By testing
+to magnetron motion via a broadband quadrupole signal             multiple accumulation times, the cyclotron frequency of
+at the cyclotron frequency of the ion of interest. After          these contaminants can be determined. In doing this,
+a brief time, the bunch is ejected from the trap and              nearby isobaric contaminants can be readily identified.
+its position is recorded on a position-sensitive micro-           However, the use of a large volume gas cell to stop the
+channel plate (PS-MCP) detector. This position is used            decay products of the 252 Cf source generates molecular
+to mark the starting point, or reference spot, of phase           contamination. The veil of ions present in the top
+accumulation. For final phase measurement runs, there             right portion of the excitation ring in Fig. 1 could be
+is a period of time between the dipole and quadrupole             contaminants. Unfortunately it is in an amount too small
+excitations, referred to as tacc , during which the ions          to be unambiguously identified.
+in the trap accumulate some amount of phase according                Finally, from the simple relationship for the cyclotron
+                                                                                                                            3
+
+frequency
+                                1 qB
+                        νc =                                (1)
+                               2π mion
+one can extract the mass, mion , of the ion of interest,
+with a known charge, q, and magnetic field, B.
+   To account for possible variations in the magnetic field,
+it is calibrated by measuring the cyclotron frequency of
+an ion, νc,cal , with a very precisely known mass, shortly
+after the ion of interest. From the frequency ratio R =
+νc,cal /νc , the atomic mass m of the species of interest is
+found using
+                      q
+             m=R          (mcal − qcal me ) + qme           (2)
+                     qcal
+where cal denote the calibrant species, q’s are charge
+states, and me is the electron mass. For all measurements
+in this work, 133 Cs+ was used as the calibrant. The               FIG. 2. Data (in blue) and sinusoidal fit (in red) of the
+electron binding energies, on the order of eVs, are                119
+                                                                       Ag+ ground state measurement, using the model in [27].
+neglected.                                                         The dark gray line represents the true cyclotron frequency,
+   Systematics - There are several types of systematic             and the lighter gray band is the statistical uncertainty.
+effects present that can affect the determination of
+the cyclotron frequency. The first and largest is a
+residual magnetron motion present at the start of the              investigated by calculating the frequency ratio of pairs
+dipole excitation [27]. This effect results in a sinusoidal        of stable isotopes of different mass separation and was
+variation of the measured cyclotron frequency as a                 found to be ∆R/R = 4.1(17) × 10−10 · (m/q − mcal /qcal ).
+function of the accumulation time with a period equal to           The size of this quantity was conservatively added as a
+the inverse of the magnetron frequency ν− . As such, the           systematic uncertainty rather than a correction.
+true cyclotron frequency is determined using the process              Potential systematics arising from temporal
+described in [27], where several measurements of νc are            instabilities in magnetic or electric fields, non-circular
+performed within a period of ν− . These measurements               projection on the MCP, and various other effects have
+are fit using a sinusoidal curve whose mean value is the           been studied in [33], and have been determined to have
+true cyclotron frequency. Figure 2 shows this sine curve           an effect smaller than 4 ppb. This value has also been
+for 119g Ag. The second systematic is the small, but               added in quadrature to the uncertainty.
+nonzero, phase that different isotopes will have within a             Results - Table I lists a summary of the results
+reference spot. To correct for this, an iterative correction       from this work as well as values from the 2020 atomic
+method has been used [27] resulting in changes in the              mass evaluation (AME2020) [34], the recent mass
+cyclotron frequency of less than 10 ppb. The measured              measurements of 119 Cd and 119 Ag performed by the
+cyclotron frequency was also observed to depend on the             JYFLTRAP Penning trap [35, 36], and the calculation
+recorded position of the ions on the PS-MCP. This effect           of the excitation energy of 119 Ag by [37], obtained with
+has been corrected following the method described in [29]          γγ- and βγ-spectroscopy, complemented by a prompt-γ
+and is also on the order of 10 ppb.                                study of levels in 119 Ag. These results are also presented
+   Further systematic effects include distortion of the            graphically in Fig. 3. Previously, the JYFLTRAP group
+trapping potential, misalignment of the trap and                   observed a dramatic shift of ≈80 and ≈90 keV, for the
+magnetic field axis [30], ion-ion interaction [31] and             Cd ground state and isomer respectively, with respect to
+relativistic effects [32]. The relativistic effect is negligible   the value of AME2020, which was obtained from a β-
+at the lower frequencies of the heavy species involved in          endpoint measurement [38]. This shift is now confirmed
+this work. Shifts due to ion-ion interaction are important         by this work. Meanwhile, the excitation energy of
+                                                                   119m
+when different species are present in the trap; however,                Cd, as determined by this work, the AME2020, and
+this effect was minimized in this analysis to less than            JYFLTRAP, maintains a good agreement, as shown in
+1 ppb by limiting the accepted signals to those where              Fig. 4.
+less than 4 ions hit the PS-MCP in a single shot [33].                The 119 Ag measurements, on the other hand, agree
+Systematic effects like magnetic field inhomogeneities,            well with the AME2020 values and provide a significant
+misalignment of the trap and magnetic field axes, and              improvement to their precision, being 1.8 and 7.1 times
+non-harmonic terms in the trap potential all result in a           more precise than the value in the AME2020 for both the
+shift that scales linearly with the frequency ratio of two         ground and isomer states, respectively, making this the
+species of sufficiently different mass, and for that reason        most precise resolution of the isomer state obtained from
+takes the name of “mass-dependent shift”. That effect was          direct mass measurements.
+                                                                                                                                                                                4
+
+
+TABLE I. Cyclotron frequency ratios with respect to 133 Cs+ (R), mass excesses ME, and isomer excitation energies Ex for
+119
+  Cd+ and 119 Ag+ as obtained in this work, the AME2020, and recent publications.
+               Isotope                       R            ME (keV)      MElit. (keV)    MEJYF (keV) Ex (keV) Ex,lit (keV) Ex,JYF (keV) Ex,Kurpeta (keV)
+           119g                                                                     a
+              Cd                     0.894 693 921(33) -84060.1(41) -83980(40)    -84064.8(21)c     -          -           -                                       -
+        119m                                                                   b
+              Cd                     0.894 695 063(32) -83918.8(39) -83830(40)    -83921.7(22)c 141.4(57) 146.54(11)b 143.1(31)c                                   -
+         119g
+              Ag                     0.894 737 606(30) -78652.0(37) -78646(15)a -78648.9(84)d       -          -           -                                       -
+         119m
+              Ag                     0.894 737 883(31) -78617.7(38) -78626#(25#)b -78616.3(35)d 34.3(53) 20#(20#)b 32.6(76)d                                   33.4(1)e
+a From the 2020 Atomic Mass Evaluation [34]
+b From 2020 NUBASE [19]
+c From Jaries et al. [35]
+d From de Groote et al. [36]
+e From Kurpeta et al. [37]
+
+
+
+
+                                    119gCd           119mCd        119gAg         119mAg                                             119mCd         119mAg
+
+                               40             40              15                                                                               40
+                                                                                                                               146             35
+                                                                             20
+                               20             20              10
+
+
+
+
+Mass Excess - AME 2020 (keV)
+                                                                                                                                               30
+
+
+
+
+                                                                                                     Excitation Energy (keV)
+                                                                                                                               144
+                                0                0             5             10                                                                25
+                                                                                                                               142
+                                                                                                                                               20
+                               20             20
+                                                               0              0                                                140             15
+                               40             40                                                                                               10
+                                                               5             10                                                138
+                                              60                                                                                                5
+                               60                                                                                              136
+                                                              10                                                                                0
+                                              80                             20
+                               80                                                                  NUBASE2020                           This Work   JYFLTRAP   Kurpeta et al.
+                                                              15
+                                            100
+                                    AME 2020             This Work          JYFLTRAP         FIG. 4. Isomer excitation energies for 119 Cd and 119 Ag,
+                                                                                             relative to their respective ground states, as determined by
+                                                                                             this work, NUBASE 2020, and recent publications.
+FIG. 3. Mass excesses of the ground state and isomeric states
+of 119 Cd and 119 Ag as compared to the AME2020 value.
+JYFLTRAP measurements for Cd and Ag are from [35] and
+[36], respectively.                                                                          from [36, 37] proved to be more impactful since they
+                                                                                             provided the improved resolution of the ground and
+                                                                                             isomeric states, along with the respective excited states
+   Discussion - The importance of 119m Cd and 119m Ag                                        built on these two levels. We now provide the first
+as possible astromers has been studied by performing                                         estimate of the beta-decay thermalization temperature
+network calculations in the presence and absence of these                                    for this nucleus, roughly 18.7 keV, as shown in Fig.5.
+isotopes using a weighted average of the mass excesses                                       The possible discovery of additional levels in this
+presented in this work and those from the JYFLTRAP                                           nucleus may alter this value. Figure 5 shows the rates
+group [35, 36], and the computational machinery of [14]                                      used in the decay network in terms of thermalization
+and [39].                                                                                    temperature. At temperatures below 18.7 keV, the rate
+   Using the results of the r process abundance pattern                                      of thermal stimulation from the isomer to the ground
+obtained from a simulation of the typical conditions                                         state falls below the beta-decay rate of the isomeric state,
+present in the accretion disc of a binary neutron star                                       breaking the thermal equilibrium with the ground state.
+merger [40], the reaction rates and abundances of the                                        Consequently, 119 Ag can no longer be treated as a single
+measured isotopes were calculated as per the process                                         species in network calculations, and its isomeric state is
+described in [14, 18, 39]. The new excitation energy                                         considered to be an astromer.
+measurement of 119m Cd did not change the isomeric                                              Figure 6 shows the behavior of the abundance of the
+impact of this nucleus, since the energy of the isomeric                                     states of this nucleus as a function of time in the r
+state remained the same with respect to the ground                                           process. Due to the higher spin of the isomer (J π =
+state. The measurements of 119 Ag from this work and                                         7/2+ ), this state is favored by thermal equilibrium at
+                                                                                                                                               5
+
+                                            Temperature (GK)
+                  0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1
+                                                                                      early times. At around 0.6 seconds, the temperature
+                                                                                      drops below 18.7 keV, the thermal equilibrium breaks
+                105           1, 2      2, 1      1        2                          down, and the ground state is no longer populated by
+                                                                                      transitions from the isomer, marking the point at which
+                104                                                                   119m
+                                                                                           Ag becomes an astromer. From this point, the
+                                                                                      population of the ground state follows either the solid
+                103                                                                   red line, which assumes there is no feeding from the beta-
+
+
+Rate (1/s)
+                                                                                      decay of 119 Pd, or the dotted red line, which assumes 50%
+                102                                                                   feeding to the ground state.
+                101                                                                      Currently, there is limited information available about
+                                                                                      119
+                                                                                          Pd. The only known levels are the ground state
+                100                                                                   and an isomeric state, first proposed by [37], and later
+                                                                                      measured directly with a mass-measurement Penning
+            10 1                                                                      trap by [41]. The earlier study proposes a ground state
+                                                                                      of either J π = 1/2+ or 3/2+ , and a 11/2− isomer. The
+            10 20       10      20     30     40     50   60      70   80   90 100    later study then refined the isomeric excitation energy to
+                                        Temperature (keV)                             be 199.1(30) keV. Due to the limited knowledge, about
+                                                                                      119
+                                                                                          Pd, it is difficult to make reliable predictions about
+  FIG. 5. Reaction rates used in the presented calculations as
+                                                                                      the feeding rate of beta decay to the ground state vs the
+  function of thermalization temperature. Shown are the rate                          isomer of silver.
+  of thermal excitation of the ground state Λ1,2 (solid red),                            The study done by [37] also reports a two-band
+  the effective de-excitation rate from the isomeric state Λ2,1                       structure in 119 Ag, corresponding to levels that mainly
+  (dotted green), as well as the respective β-decay rates of the                      γ-decay to the ground state or the isomer. There are,
+  ground state (Λ1β , dashed red), and isomer state (Λ2β , dashed                     however, three levels that can decay to both bands,
+  green). The vertical dashed line at 18.7 keV indicates the                          allowing for the relative positioning of the energy levels.
+  temperature below which thermal equilibrium between the                             Both of these bands contain a number of excited states
+  two states breaks.                                                                  with low to medium spin ranging from 1/2 to 13/2, which
+                                                                                      prevents a precise determination of the feeding rate to
+                                                                                      each of the states in silver. For this reason, the network
+                             119gsAg           119gsAg 50% feed         119gsAg 1     calculations also implemented a feeding rate of 0% to the
+                                                                                2
+                             119mAg            119mAg 50% feed          119gsAg 7 +   ground state.
+                                                                                2
+                                                                                         In the case of a 50% feeding to both the ground
+             10 5
+                                                                                      and isomer bands, the population of the ground state
+                                                                                      begins to dominate almost immediately after thermal
+                                                                                      equilibrium breaks. The abundances stay relatively close
+             10 6                                                                     until the population of 119 Pd is exhausted, at about
+                                                                                      t = 1s, and the two curves begin to diverge more
+
+
+
+Abundance, Yi
+                                                                                      dramatically. In the limiting case of 0% feeding to the
+                                                                                      ground band, the simulation indicates that the isomer
+             10 7                                                                     dominates the population of 119 Ag by about an order of
+                                                                                      magnitude, until about 20 s, when the shorter half-life of
+                                                                                      this state brings its abundance below that of the ground
+                                                                                      state.
+             10 8
+                                                                                         This simulation considered two other limiting cases,
+                                                                                      which are also shown in Fig. 6. These are the treatment of
+                                                                                      119
+                                                                                          Ag as a single state, assuming uncertainty in the spin
+             10 109 1                  100                101                102      assignment, represented by the solid black and dashed
+                                                   Time (s)                           gray curves, respectively. The gray curve may be difficult
+                                                                                      to see, given its overlap with the solid black and dashed
+                                                                                      green curves. The comparison of these two curves to
+  FIG. 6. Abundance of the two states of 119 Ag as a funtion
+                                                                                      the multi-state considerations indicates the effect of the
+  of simulation time. The solid red and dashed green curves
+  assume no feeding from 119 Pd to the ground state. The two                          isomer on the population of 119 Ag. This effect is more
+  dotted curves represent the abundances of the ground and                            pronounced at longer times, where the population of the
+  isomer states assuming a 50% feeding rate to each of those                          silver ground state is exhausted anywhere between 5−25s
+  states from the beta-decay of 119 Pd. Finally, the solid black                      earlier than would otherwise be the case.
+  and dashed gray curves adopt the treatment of 119 Ag as a                              Conclusion - The masses of 119 Cd and 119 Ag as
+  single state with J π = 1/2− or 7/2+ , respectively.                                well as their isomeric states have been measured with
+                                                                                      the Canadian Penning Trap at the CARIBU facility
+                                                                                                                          6
+
+of Argonne National Laboratory. The 119 Cd ground                feeding rate from 119 Pd to both the ground and isomeric
+state mass excess, -84060.1(41) keV, and the excitation          states of 119 Ag, are necessary.
+energy, 141.4(57) keV, are in good agreement with a                 Acknowledgments - This work was supported in part by
+recent measurement from JYFLTRAP. The 119 Ag ground              the National Science Foundation (NSF) Grant No. PHY-
+state mass excess is in agreement with the AME2020               2310059, U.S. Department of Energy by Lawrence
+value based on a measurement of the ISOLTRAP group               Livermore National Laboratory under Contract DE-
+while being a factor of 5.3 times more precise. The              AC52-07NA27344, the US Department of Energy, and
+119
+    Ag isomeric state is clearly resolved and measured as        supported from the Natural Sciences and Engineering
+34.3(53) keV. Both states are also in good agreement             Research Council of Canada: Grant SAPPJ-2018-00028,
+with recent JYFLTRAP measurements. Using these                   as well as by the U.S. Department of Energy, Office
+new measurements, an astrophysical network calculation           of Nuclear Physics, under Contract No. DE-AC02-
+was performed which unambiguously established the                06CH11357 (ANL). L.V. was supported by the National
+astromeric nature of 119m Ag. It is found that around            Science Foundation Graduate Research Fellowship under
+0.6 s after the conditions studied in this work, when the        Grant No. DGE-1746045. This research used resources of
+temperature drops below 18.7 keV, 119m Ag becomes an             ANL’s ATLAS facility, which is a DOE Office of Science
+astromer and must be treated separately from the ground          User Facility. M.R.M. acknowledges support from the
+state. This remains true until approximately 20 s, when          Laboratory Directed Research and Development program
+the ground state abundance overtakes the isomeric state          of LANL project number 20230052ER. G.W.M., M.R.M.,
+due to their differing half-lives.                               and T.M.S. were supported by the US Department of
+   To better refine our understanding of the impact of this      Energy through LANL. LANL is operated by Triad
+isomer and our understanding of the production of 119 Ag         National Security, LLC, for the National Nuclear Security
+in astrophysical environments, spectroscopy of the states        Administration of U.S. Department of Energy (Contract
+above the isomer in 119 Ag, as well as measurements of the       No. 89233218CNA000001).
+
+
+
+
+ [1] M. Arnould, S. Goriely, and K. Takahashi, Physics                D. Dobie, S. W. K. Emery, P. A. Evans, O. D. Fox,
+     Reports 450, 97 (2007).                                          D. A. Frail, C. Frohmaier, A. Goobar, G. Hallinan,
+ [2] D. M. Siegel, Nature Reviews Physics 4, 306 (2022).              F. Harrison, G. Helou, T. Hinderer, A. Y. Q. Ho,
+ [3] B. Côté, M. Lugaro, R. Reifarth, M. Pignatari,                   A. Horesh, W.-H. Ip, R. Itoh, D. Kasen, H. Kim,
+     B. Világos, A. Yagüe, and B. K. Gibson, The                      N. P. M. Kuin, T. Kupfer, C. Lynch, K. Madsen,
+     Astrophysical Journal 878, 156 (2019).                           P. A. Mazzali, A. A. Miller, K. Mooley, T. Murphy,
+ [4] T. Kajino, W. Aoki, A. Balantekin, R. Diehl,                     C.-C. Ngeow, D. Nichols, S. Nissanke, P. Nugent,
+     M. Famiano, and G. Mathews, Progress in Particle and             E. O. Ofek, H. Qi, R. M. Quimby, S. Rosswog,
+     Nuclear Physics 107, 109 (2019).                                 F. Rusu, E. M. Sadler, P. Schmidt, J. Sollerman,
+ [5] Y.-Z. Qian, Progress in Particle and Nuclear Physics 50,         I. Steele, A. R. Williamson, Y. Xu, L. Yan, Y. Yatsu,
+     153 (2003).                                                      C. Zhang, and W. Zhao, Science 358, 1559 (2017),
+ [6] E. M. Burbidge, G. R. Burbidge, W. A. Fowler, and                https://www.science.org/doi/pdf/10.1126/science.aap9455.
+     F. Hoyle, Rev. Mod. Phys. 29, 547 (1957).                   [11] M. Mumpower, R. Surman, G. McLaughlin, and
+ [7] J. J. Cowan, F.-K. Thielemann, and J. W. Truran,                 A. Aprahamian, Progress in Particle and Nuclear Physics
+     Physics Reports 208, 267 (1991).                                 86, 86 (2016).
+ [8] B. P. Abbott, R. Abbott, T. D. Abbott, F. Acernese,         [12] C. Izzo, J. Bergmann, K. A. Dietrich, E. Dunling,
+     K. Ackley, C. Adams, T. Adams, P. Addesso, R. X.                 D. Fusco, A. Jacobs, B. Kootte, G. Kripkó-Koncz,
+     Adhikari, V. B. Adya, C. Affeldt, et al. (LIGO Scientific        Y. Lan, E. Leistenschneider, E. M. Lykiardopoulou,
+     Collaboration and Virgo Collaboration), Phys. Rev. Lett.         I. Mukul, S. F. Paul, M. P. Reiter, J. L. Tracy,
+     119, 161101 (2017).                                              C. Andreoiu, T. Brunner, T. Dickel, J. Dilling,
+ [9] R. Chornock, E. Berger, D. Kasen, P. Cowperthwaite,              I. Dillmann, G. Gwinner, D. Lascar, K. G. Leach,
+     M. Nicholl, V. Villar, K. Alexander, P. Blanchard,               W. R. Plaß, C. Scheidenberger, M. E. Wieser, and A. A.
+     T. Eftekhari, W. Fong, et al., The Astrophysical Journal         Kwiatkowski, Phys. Rev. C 103, 025811 (2021).
+     Letters 848, L19 (2017).                                    [13] R. Orford, N. Vassh, J. A. Clark, G. C. McLaughlin,
+[10] M. M. Kasliwal, E. Nakar, L. P. Singer, D. L.                    M. R. Mumpower, D. Ray, G. Savard, R. Surman,
+     Kaplan, D. O. Cook, A. V. Sistine, R. M. Lau,                    F. Buchinger, D. P. Burdette, M. T. Burkey, D. A.
+     C. Fremling, O. Gottlieb, J. E. Jencson, S. M.                   Gorelov, J. W. Klimes, W. S. Porter, K. S. Sharma, A. A.
+     Adams, U. Feindt, K. Hotokezaka, S. Ghosh, D. A.                 Valverde, L. Varriano, and X. L. Yan, Phys. Rev. C 105,
+     Perley, P.-C. Yu, T. Piran, J. R. Allison, G. C.                 L052802 (2022).
+     Anupama, A. Balasubramanian, K. W. Bannister,               [14] G. W. Misch, T. M. Sprouse, and M. R. Mumpower, The
+     J. Bally, J. Barnes, S. Barway, E. Bellm, V. Bhalerao,           Astrophysical Journal Letters 913, L2 (2021).
+     D. Bhattacharya, N. Blagorodnova, J. S. Bloom,              [15] G. Misch and M. Mumpower, European Physical Journal:
+     P. R. Brady, C. Cannella, D. Chatterjee, S. B. Cenko,            Special Topics 233, 1075 (2024).
+     B. E. Cobb, C. Copperwheat, A. Corsi, K. De,                [16] A. Aprahamian and Y. Sun, Nature Physics 1, 81 (2005).
+                                                                                                                              7
+
+[17] D. E. M. Hoff, K. Kolos, G. W. Misch, D. Ray, B. Liu,             F. Rivero, K. S. Sharma, and L. Varriano, Phys. Rev. C
+     A. A. Valverde, M. Brodeur, D. P. Burdette, N. Callahan,          111, 034308 (2025).
+     J. A. Clark, A. T. Gallant, F. Kondev, G. E. Morgan,         [30] L. S. Brown and G. Gabrielse, Phys. Rev. A 25, 2423
+     M. R. Mumpower, R. Orford, W. S. Porter, F. Rivero,               (1982).
+     G. Savard, N. D. Scielzo, K. S. Sharma, K. Sieja, T. M.      [31] G. Bollen, H.-J. Kluge, M. König, T. Otto, G. Savard,
+     Sprouse, and L. Varriano, Phys. Rev. Lett. 131, 262701            H. Stolzenberg, R. B. Moore, G. Rouleau, G. Audi, and
+     (2023).                                                           I. Collaboration, Phys. Rev. C 46, R2140 (1992).
+[18] G. W. Misch, S. K. Ghorui, P. Banerjee, Y. Sun,              [32] M. Brodeur, T. Brunner, C. Champagne, S. Ettenauer,
+     and M. R. Mumpower, The Astrophysical Journal                     M. Smith, A. Lapierre, R. Ringle, V. L. Ryjkov, G. Audi,
+     Supplement Series 252, 2 (2020).                                  P. Delheij, D. Lunney, and J. Dilling, Phys. Rev. C 80,
+[19] F. G. Kondev, M. Wang, W. J. Huang, S. Naimi, and                 044318 (2009).
+     G. Audi, Chinese Physics C 45, 030001 (2021).                [33] D. Ray, A. A. Valverde, M. Brodeur, F. Buchinger,
+[20] J. Van Schelt, D. Lascar, G. Savard, J. A. Clark, P. F.           J. A. Clark, B. Liu, G. E. Morgan, R. Orford,
+     Bertone, S. Caldwell, A. Chaudhuri, A. F. Levand, G. Li,          W. S. Porter, G. Savard, K. S. Sharma, and
+     G. E. Morgan, R. Orford, R. E. Segel, K. S. Sharma, and           X. L. Yan, Phase-imaging ion-cyclotron-resonance mass
+     M. G. Sternberg, Phys. Rev. Lett. 111, 061102 (2013).             spectrometry with the canadian penning trap at caribu
+[21] G. Savard, S. Baker, C. Davids, A. F. Levand, E. F.               (2024), arXiv:2407.13802 [physics.ins-det].
+     Moore, R. C. Pardo, R. Vondrasek, B. J. Zabransky, and       [34] M. Wang, W. J. Huang, F. G. Kondev, G. Audi, and
+     G. Zinkann, Nuclear Instruments and Methods in Physics            S. Naimi, Chinese Physics C 45, 030003 (2021).
+     Research, Section B: Beam Interactions with Materials        [35] A. Jaries, M. Stryjczyk, A. Kankainen, L. Al Ayoubi,
+     and Atoms 266, 4086 (2008).                                       O. Beliuskina, P. Delahaye, T. Eronen, M. Flayol,
+[22] R. Orford, N. Vassh, J. A. Clark, G. C. McLaughlin,               Z. Ge, W. Gins, M. Hukkanen, D. Kahl, S. Kujanpää,
+     M. R. Mumpower,            G. Savard,       R. Surman,            D. Kumar, I. D. Moore, M. Mougeot, D. A.
+     A. Aprahamian, F. Buchinger, M. T. Burkey, D. A.                  Nesterenko, S. Nikas, H. Penttilä, D. Pitman-Weymouth,
+     Gorelov, T. Y. Hirsh, J. W. Klimes, G. E. Morgan,                 I. Pohjalainen, A. Raggio, W. Rattanasakuldilok,
+     A. Nystrom, and K. S. Sharma, Phys. Rev. Lett. 120,               A. de Roubin, J. Ruotsalainen, and V. Virtanen, Phys.
+     262702 (2018).                                                    Rev. C 108, 064302 (2023).
+[23] T. Y. Hirsh, N. Paul, M. Burkey, A. Aprahamian,              [36] R. de Groote, D. Nesterenko, A. Kankainen, M. Bissell,
+     F. Buchinger, S. Caldwell, J. A. Clark, A. F. Levand,             O. Beliuskina, J. Bonnard, P. Campbell, L. Canete,
+     L. L. Ying, S. T. Marley, G. E. Morgan, A. Nystrom,               B. Cheal, C. Delafosse, A. de Roubin, C. Devlin,
+     R. Orford, A. P. Galván, J. Rohrer, G. Savard, K. S.              J. Dobaczewski, T. Eronen, R. Garcia Ruiz, S. Geldhof,
+     Sharma, and K. Siegl, Nuclear Instruments and Methods             W. Gins, M. Hukkanen, P. Imgram, R. Mathieson,
+     in Physics Research, Section B: Beam Interactions with            A. Koszorús, I. Moore, I. Pohjalainen, M. Reponen,
+     Materials and Atoms 376, 229 (2016).                              B. van den Borne, M. Vilén, and S. Zadvornaya, Physics
+[24] N. E. Bradbury and R. A. Nielsen, Phys. Rev. 49, 388              Letters B 848, 138352 (2024).
+     (1936).                                                      [37] J. Kurpeta, A. Abramuk, T. Rząca-Urban, W. Urban,
+[25] N. D. Gamage, R. Sandler, F. Buchinger, J. A. Clark,              L. Canete, T. Eronen, S. Geldhof, M. Gierlik, J. Greene,
+     D. Ray, R. Orford, W. S. Porter, M. Redshaw, G. Savard,           A. Jokinen, et al., Physical Review C 105, 034316 (2022).
+     K. S. Sharma, and A. A. Valverde, Phys. Rev. C 106,          [38] K. Aleklett, P. Hoff, E. Lund, and G. Rudstam, Phys.
+     045503 (2022).                                                    Rev. C 26, 1157 (1982).
+[26] S. Eliseev, K. Blaum, M. Block, C. Droese,                   [39] T. M. Sprouse, G. W. Misch, and M. R. Mumpower, The
+     M. Goncharov, E. Minaya Ramirez, D. A. Nesterenko,                Astrophysical Journal 929, 22 (2022).
+     Y. N. Novikov, and L. Schweikhard, Phys. Rev. Lett.          [40] T. M. Sprouse, K. A. Lund, J. M. Miller, G. C.
+     110, 082501 (2013).                                               McLaughlin, and M. R. Mumpower, The Astrophysical
+[27] R. Orford, J. Clark, G. Savard, A. Aprahamian,                    Journal 962, 79 (2024).
+     F. Buchinger, M. Burkey, D. Gorelov, J. Klimes,              [41] A. Jaries, M. Stryjczyk, A. Kankainen, L. Al Ayoubi,
+     G. Morgan, A. Nystrom, W. Porter, D. Ray, and                     O. Beliuskina, L. Canete, R. P. de Groote, C. Delafosse,
+     K. Sharma, Nuclear Instruments and Methods in Physics             P. Delahaye, T. Eronen, M. Flayol, Z. Ge, S. Geldhof,
+     Research Section B: Beam Interactions with Materials              W. Gins, M. Hukkanen, P. Imgram, D. Kahl,
+     and Atoms 463, 491 (2020).                                        J. Kostensalo, S. Kujanpää, D. Kumar, I. D. Moore,
+[28] C. Weber, D. Ray, A. Valverde, J. Clark, and K. Sharma,           M. Mougeot, D. A. Nesterenko, S. Nikas, D. Patel,
+     Nuclear Instruments and Methods in Physics Research               H. Penttilä, D. Pitman-Weymouth, I. Pohjalainen,
+     Section A: Accelerators, Spectrometers, Detectors and             A. Raggio, M. Ramalho, M. Reponen, S. Rinta-Antila,
+     Associated Equipment 1027, 166299 (2022).                         A. de Roubin, J. Ruotsalainen, P. C. Srivastava,
+[29] B. Liu, M. Brodeur, J. A. Clark, I. Dedes, J. Dudek, F. G.        J. Suhonen, M. Vilen, V. Virtanen, and A. Zadvornaya,
+     Kondev, D. Ray, G. Savard, A. A. Valverde, A. Baran,              Phys. Rev. C 110, 034326 (2024).
+     D. P. Burdette, A. M. Houff, R. Orford, W. S. Porter,
+

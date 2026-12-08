@@ -1,0 +1,12 @@
+<!-- openai/gpt-6.2-astra#high · audit · ses_db271a62affeNP1Nxmva5b1c2h · 51 s -->
+
+**Advance to the single B IV physical-threshold lookup; do not adopt the sheet correction over PT3.** I checked the [NIST ASD v5.12 Li II and Be III rows](https://physics.nist.gov/cgi-bin/ASD/ie.pl?spectra=Li+II%2CBe+III&units=1&format=1&order=0&at_num_out=on&sp_name_out=on&shells_out=on&level_out=on&e_out=0&unc_out=on&biblio=on) and replayed the equations with `python3 -c`. The sheet errors are −22.206 and −45.578 meV; PT2 gives +80.114 and +56.741 meV; PT3 gives +1.210 and −2.437 meV. Both original gates pass. Both reference rows cite Drake L10054 and are marked theoretical. I did not fetch the B IV ASD row.
+
+Two qualifications are worth retaining:
+
+1. **The 50 meV pass and the PT2 win are not independent hurdles.** PT2 lies 102.320 meV above the sheet at every \(Z\). A target within 50 meV of the sheet must therefore be closer to it than to PT2. The synthesis preserves the equal-spacing objection but drops this implication. For B IV, PT3 supplies a genuinely additional hurdle: the upper end of the guarded reference interval must lie **strictly below 259.322237 eV**, the sheet/PT3 midpoint (use unrounded predictions to grade). The [published fixed-nucleus target, Table 2, right column](https://arxiv.org/html/1309.2707v3#S0.T2) is already above it. A physical-threshold pass would not undo that loss.
+2. **PT3’s coefficient provenance deserves one sentence.** López Vieyra & Turbiner ([v3, 15 Dec 2013, Table 1](https://arxiv.org/html/1309.2707v3#S0.T1)) describe modifying the last digits of several published coefficients to improve agreement with sequence energies. The comparison uses their printed number without adjusting it to ASD; that is not the same as establishing calibration independence. Using \(0.008699031528\) instead changes either Li/Be prediction by less than \(10^{-12}\) eV. The practical ranking does not depend on those digits.
+
+The synthesis fairly represents side B: it retains the stricter gate, labels PT3 post-score for Li/Be, and distinguishes a self-reported pre-lookup choice from a witnessed freeze. Choosing the resolved H I doublet rather than repeating the H/D diagnostic is justified. Neither the reported batch timings nor the threshold agreement is used to claim matched-cost precision. No omitted objection changes the decision.
+
+VERDICT: NO-BLOCKING-OBJECTIONS

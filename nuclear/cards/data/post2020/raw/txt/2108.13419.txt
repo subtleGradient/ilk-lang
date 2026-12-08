@@ -1,0 +1,795 @@
+                                           Lightweight self-conjugate nucleus 80Zr
+                                             A. Hamaker1,2,3∗ , E. Leistenschneider1,2,† , R. Jain1,2,3 , G. Bollen1,2,3 , S.A. Giuliani1,4,5 , K. Lund1,2 , W.
+                                           Nazarewicz1,3 , L. Neufcourt1 , C. Nicoloff1,2,3 , D. Puentes1,2,3 , R. Ringle1,2 , C.S. Sumithrarachchi1,2 , I.T. Yandow1,2,3
+                                                1
+                                                    Facility for Rare Isotope Beams, Michigan State University, East Lansing, Michigan 48824, USA. 2 National Superconducting Cyclotron Laboratory,
+                                           Michigan State University, East Lansing, Michigan 48824, USA. 3 Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan
+
+                                           48824, USA. 4 European Centre for Theoretical Studies in Nuclear Physics and Related Areas (ECT* -FBK), Trento, Italy. 5 Department of Physics, Faculty
+                                           of Engineering and Physical Sciences, University of Surrey, Guildford, Surrey GU2 7XH, United Kingdom. ∗ Corresponding author: hamaker@nscl.msu.edu
+                                           †
+                                               Current address: CERN, Geneva, Switzerland.
+                                              Protons and neutrons in the atomic nucleus                                    the mean-field theory, this has been attributed to the
+                                           move in shells analogous to the electronic shell                                 appearance of the large deformed gap at N = Z = 40 in
+
+
+
+
+arXiv:2108.13419v1 [nucl-ex] 30 Aug 2021
+                                           structures of atoms.            Nuclear shell structure                          the deformed single-particle spectrum5 . Consequently,
+                                           varies across the nuclear landscape due to changes                               the nucleus 80 Zr can be viewed as a deformed doubly-
+                                           of the nuclear mean field with the number of neu-                                magic system.
+                                           trons N and protons Z. These variations can be                                      In addition to shape-coexistence effects, 80 Zr is a great
+                                           probed with mass differences. The N =Z=40 self-                                  laboratory for isospin physics. Having equal number
+                                           conjugate nucleus 80 Zr is of particular interest as                             of protons and neutrons, this nucleus is self-conjugate;
+                                           its proton and neutron shell structures are ex-                                  hence, it offers a unique venue to study proton-neutron
+                                           pected to be very similar, and its ground state                                  pairing, isospin breaking effects, and the Wigner energy
+                                           is highly deformed. In this work, we provide                                     reflecting an additional binding in self-conjugate nuclei
+                                           evidence for the existence of a deformed dou-                                    and their neighbours13,14 .
+                                           ble shell closure in 80 Zr through high precision                                   The mass of an isotope is a sensitive indicator of
+                                           Penning trap mass measurements of 80-83 Zr. Our                                  the underlying shell structure as it reflects the net en-
+                                           new mass values show that 80 Zr is significantly                                 ergy content of a nucleus, including the binding energy.
+                                           lighter, and thus more bound than previously                                     Hence, doubly-magic nuclei are significantly lighter, or
+                                           determined. This can be attributed to the de-                                    more bound, compared to their neighbours. Due to a
+                                           formed shell closure at N =Z=40 and the large                                    lack of precision mass measurement data on 80 Zr and
+                                           Wigner energy. Our statistical Bayesian model                                    its neighbours, it is difficult to characterize the size of
+                                           mixing analysis employing several global nuclear                                 the shell effect responsible for the large deformation of
+                                           mass models demonstrates difficulties with repro-                                80
+                                                                                                                               Zr. To this end, we performed high precision Penning
+                                           ducing the observed mass anomaly using current                                   trap mass spectrometry of four neutron-deficient zirco-
+                                           theory.                                                                          nium isotopes – 80-83 Zr – and analysed the local trends of
+                                              Understanding the mechanisms of structural evolution,                         the binding-energy surface by studying several binding-
+                                           especially for exotic nuclei far from the beta stability line,                   energy indicators. To quantify our findings, experimen-
+                                           is a major challenge in nuclear science1,2 . In this context,                    tal patterns have been interpreted using global nuclear
+                                           a rich territory for studies of basic nuclear concepts is the                    mass models augmented by a Bayesian model averaging
+                                           neutron-deficient region around mass number A = 803 .                            analysis15 .
+                                           The nuclei in this region rapidly change their properties
+                                           with proton and neutron numbers. Indeed, some of these                           Experimental Procedure
+                                           nuclei are among the most deformed in the nuclear chart                             80-83
+                                                                                                                                     Zr are highly neutron-deficient unstable radioiso-
+                                           and exhibit collective behaviour, while others show non-                         topes of zirconium with half-lives ranging between 4.6 s
+                                           collective excitation patterns characteristic of spherical                       and 42 s17 , so they must be produced in specialized fa-
+                                           systems.                                                                         cilities and probed using fast and sensitive instrumenta-
+                                              The appearance of strongly deformed configurations                            tion. A schematic of the experimental setup and proce-
+                                           around 80 Zr has been attributed to the population of                            dure is shown in Figure 1. The Zr isotopes were pro-
+                                           the intruder g9/2 orbitals separated by the spherical                            duced at the National Superconducting Cyclotron Lab-
+                                           N = Z = 40 subshell closure from the upper-pf shell.                             oratory’s Coupled Cyclotron Facility via projectile frag-
+                                           This particular shell structure results in coexisting con-                       mentation of a 140 MeV/u 92 Mo primary beam that was
+                                           figurations of different shapes predicted by theory4–9 .                         impinged on a thin Be target. The produced Zr nuclei
+                                           In particular, for the nucleus 80 Zr, spherical and de-                          were separated from other fragments by the A1900 Frag-
+                                           formed (prolate, oblate, and triaxial) structures are ex-                        ment Separator18 and sent to the Advanced Cryogenic
+                                           pected to coexist at low energies, and their competition                         Gas Stopper19 , where they were stopped as ions. The
+                                           strongly depends on the size of the calculated spherical                         ions were extracted from the gas stopper as a low en-
+                                           N = Z = 40 gap10 . Experimentally, 80 Zr has a very large                        ergy (30 keV/Q) continuous beam and selected by their
+                                           prolate quadrupole deformation β2 ≈ 0.411,12 . Within                            mass-to-charge ratio (A/Q) using a dipole magnet. The
+                                                                                                                                                                                      2
+
+
+                                                                                                                             Fast continuous beam        Primary 92Mo beam
+         Ion source                            Coupled               Production & Selection                                  Slow continuous beam        Species of interest
+                                               cyclotrons
+                                                                                                                             Slow bunched beam           Stable reference ion
+
+
+                                                              A1900 Fragment Separator
+                                                                                                                                                      Dipole magnet
+                                                                                                                                                      mass separator
+
+                                 Be target
+                                                                                                            Advanced Cryogenic
+                                                                                                               Gas Stopper
+                                  νRF - 1497865.7 (Hz)
+                        72
+                             a                   νc
+                             c                                             Measured time of flight
+                                                                                                                                             LEBIT Facility
+
+
+  Time of Flight (µs)
+                        68
+                        64                                                                                                  Time-of-flight
+                                                                                                     νc                     filter
+                        60
+                        56
+                                                                                                                      νRF
+                             80
+                        52        ZrO+                              Detector                                                                      Cooler and Buncher
+                                                                           Magnetic field                                   Radiofrequency
+                         -60 -45 -30 -15         0       15                                 9.4 T Penning Trap              signal generator                            Offline Ion
+                                                                                            Mass Spectrometer                                                              Source
+
+
+
+Figure 1. The experimental procedure. The relevant components of the experimental setup are displayed. Panel a shows
+a sample time-of-flight spectrum of a 80 Zr16 O + molecular ion. The red curve is an analytical fit to the data16 . The error bars
+represent the statistical uncertainty of the time-of-flight measurement, and the light blue band shows the 1σ uncertainty of the
+cyclotron frequency determination. See the main text and Methods for details.
+
+
+ions were then sent to the Low Energy Beam and Ion                                                        (νc,ref ) and the ion of interest:
+Trap (LEBIT) facility20 . 80,82 Zr ions were sent as singly
+                                                                                                                        νc,ref         mion /qion
+charged oxides (A/Q = 96, 98 respectively); 81,83 Zr ions                                                         R=           =                          ,                       (1)
+were sent bare and doubly charged (A/Q = 40.5, 41.5                                                                      νc      (mref − qref · me )/qref
+respectively).                                                                                            where qion is the charge state of the ion of interest, and
+   Upon entering the LEBIT facility, the ions first passed                                                me is the mass of the electron, while mref and qref are
+through the cooler and buncher21 where they were ac-                                                      the atomic mass and charge state of the reference species.
+cumulated, cooled, and released as short bunches to the                                                   The atomic mass m of the Zr isotope of interest is calcu-
+LEBIT 9.4 T Penning trap22 . A series of purification                                                     lated from the mass of the measured ion, accounting for
+techniques described in Methods were employed to en-                                                      removed electrons and molecular counterparts, where ap-
+sure nearly pure samples of the ion of interest were used                                                 plicable. The results of the measurements are displayed
+for the measurement. A schematic of the LEBIT setup                                                       in Table I and compared to the Atomic Mass Evalua-
+is shown in Fig. 1.                                                                                       tion of 2020 (AME20)23 . Further details on the measure-
+                                                                                                          ment, calibration, and uncertainty determination proce-
+   In the Penning trap, the mass mion of an ion with                                                      dures are given in Methods.
+charge q was determined by measuring the cyclotron fre-                                                      Our mass measurement results are in good agreement
+quency νc = q B/(2π mion ) of the ion’s motion about                                                      with the mass values recommended by AME2023 , and
+the trap’s magnetic field, which has a strength B. The                                                    provide an improvement of one order of magnitude or
+cyclotron frequency νc was measured using the time-of-                                                    more to the precision of the 80,81,83 Zr masses. The
+flight ion cyclotron resonance (TOF-ICR) technique16 ,                                                    AME20 values for 81-83 Zr are derived mainly from pre-
+illustrated in Fig. 1 and described in Methods. The the-                                                  vious high precision mass measurements. Penning trap
+oretical line shapes16 for the TOF-ICR spectra were fit to                                                mass measurements of 82,83 Zr form the basis of the
+the data allowing for the determination of the cyclotron                                                  AME20 mass values for these isotopes25,26 , while a re-
+frequency. A sample of a 80 Zr16 O + TOF-ICR spectrum                                                     cent storage ring measurement27 dominates the AME20
+and its theoretical line shape is shown in Fig. 1a.                                                       mass of 81 Zr. Our measurement of 82 Zr has the largest
+   Before and after each measurement of the ion of inter-                                                 discrepancy from AME20 with a value 1.5 σ lower. The
+est, measurements of a reference ion were performed to                                                    mass of 80 Zr listed in AME20 is an extrapolated value
+calibrate the magnetic field. The reference ions (41 K+ ,                                                 calculated from neighbouring known nuclei using smooth
+85,87
+      Rb+ ) were provided by an offline ion source. The                                                   trends of the mass surface. It is worth noting that two
+masses of the ions of interest were obtained from the ra-                                                 previous mass measurements of 80 Zr have not been in-
+tio (R) between cyclotron frequencies of the reference ion                                                cluded in the AME. A measurement with only a single
+                                                                                                                           3
+
+
+Table I. Results from our mass measurements. The mass excesses are relative to the atomic mass of the isotopes of
+interest. The average frequency ratio (R̄) between the ion of interest (Ion) and the reference ion (Ion Ref.) is presented.
+The results are also compared to the mass excesses recommended by the AME2023 . All mass excesses are in keV/c2 . 1σ
+uncertainties are shown in parenthesis.
+                  Isotope      Ion     Ion Ref.         R̄           Mass Excess      AME2023       Difference
+                    80    80    16   + 85    +
+                       Zr    Zr O         Rb    1.129 829 01 (99)     -55 128 (80) -55 517 (1 500)a 389 (1 500)
+                    81      81
+                       Zr      Zr 2+    41
+                                           K+   0.987 971 08 (13)     -57 556 (10)   -57 524 (92)    -32 (93)
+                    82    82    16   + 87
+                       Zr    Zr O         Rb + 1.126 770 338 (31) -63 618.6 (2.5) -63 614.1 (1.6) -4.5 (3.0)
+                    83      83
+                       Zr      Zr 2+    41
+                                           K + 1.012 274 829 7 (85) -65 916.33 (65) -65 911.7 (6.4) -4.7 (6.5)
+                         a Experimental result based on one 80 Zr event24 , not included in the AME20.
+
+
+
+
+event24 yielded a mass uncertainty of 1.5 MeV/c2 . The            with our new masses, the value of δVpn for 82 Zr (which
+second measurement28 , albeit significantly more precise,         is reliant on the mass of 80 Zr) is a clear outlier, being
+has not been included in the AME because other isotopes           185 keV lower than the MMF trend. This anomaly is
+measured in the same experiment were in disagreement              similar to those found in 58 Ni and 102 Sn, associated with
+with more recent high-precision results.                          the increased binding energies of the doubly-magic self-
+                                                                  conjugate nuclei 56 Ni and 100 Sn. The increased binding
+The Anomalous Mass of 80 Zr                                       energy of 80 Zr also impacts the N = Z trends resulting
+   Our mass measurement of 80 Zr reveals that this nu-            in increasing values of δVpn for Zr and Mo.
+cleus is significantly more bound than expected from sys-            Analogous outliers can also be found inspecting other
+tematic trends. Indeed, high-quality extrapolations of            mass filters at 80 Zr, such as the 2-proton shell gap δ2p ,
+the mass surface towards 80 Zr have been produced by              commonly employed in tests of shell closures34,35 . See
+the AME collaboration and others; this has been espe-             Methods Figure 1 for additional discussion.
+cially motivated by the astrophysical significance of this           The results shown in Figure 2 provide compelling em-
+nucleus for X-ray bursts29 . Our mass value is 370 keV/c2         pirical evidence for the existence of a deformed shell clo-
+more bound than the extrapolated value from AME2023 ,             sure in 80 Zr. One needs to bear in mind, however, that
+                                                                  80
+and 950 keV/c2 more bound than the Lanzhou extrapo-                  Zr is a self-conjugate system and some additional con-
+lated value27 .                                                   tribution to its binding energy comes from the Wigner
+   To study the impact of our new masses we employed              energy. Usually, the Wigner term in even-even nuclei
+various binding-energy differences described in Methods.          is parametrized as EW = aW |N − Z|/A. As discussed
+Along the N = Z line, nuclei are known to be exception-           in Ref.13 and Methods, the Wigner-energy coefficient
+ally well bound as neutrons and protons occupy the same           W (A) = aW /A can be empirically extracted from the
+shell model orbitals. Therefore, a useful indicator is the        values of δVpn . Our data, shown in Figure 3, indicates
+double mass difference δVpn 30,31 defined in Methods.             that the value of W (A) at 80 Zr and 56 Ni is locally en-
+   In Figure 2a and 2b, we show δVpn for the N = Z + 2            hanced, contrary to the gradually decreasing trend for
+and N = Z sequences, respectively. For nuclei away                heavier N = Z nuclei that is well captured by the value
+from N = Z, the overall behaviour of δVpn is well de-             of aW = 47 MeV obtained in Ref.13 . A note of caution is
+scribed by the macroscopic mass formula31,32 (MMF):               in order: some contribution to the local increase of the
+δVpn ≈ 2(asym + assym A−1/3 )/A, where asym and assym             empirical value of W in 80 Zr and 56 Ni can be attributed
+are, respectively, symmetry and surface-symmetry en-              to the enhanced binding due to their shell structure. The
+ergy coefficients. In the MMF plotted in Figure 2a, we            strength of the enhancement can be evaluated through
+employed asym = 35 MeV and assym = −59 MeV, which                 another mass filter.
+were determined through a fit to the data neglecting the             Experimental masses offer a way to assess the size of
+outliers at A = 58, 82, 102. Along the N = Z sequence,            the deformed N = 40 single particle gap. This can
+δVpn is strongly impacted by the Wigner energy13 , whose          be done by employing the filter ∆e(N = 2n)36 , which
+behaviour is more convoluted. Moreover, mass data be-             provides an estimate of the single-particle energy gap
+yond N = Z are scarce in the investigated region. Con-            en+1 − en at the Fermi level. Figure 4 shows ∆e for
+sequently, if some masses required for the δVpn deter-            the Zr isotopic chain (cf. Ref.37 for the applications of
+mination were not experimentally available, we used the           ∆e to the K and Ca chains). Some masses of proton-
+recommended values from AME2023 instead.                          rich Zr isotopes needed to determine ∆e are not known
+   Although δVpn is expected to vary smoothly overall,            experimentally; those have been taken from mass rela-
+fluctuations around the average trend carry important             tions of mirror nuclei by Zong et al.38 . It is seen that
+structural information30,31,33 . Binding-energy outliers,         ∆e reaches a maximum for 90 Zr at the spherical magic
+especially those found in magic nuclei along the N = Z            number N = 50 and a local maximum for 80 Zr at the
+line, result in δVpn deviations for both N = Z and N =            deformed magic number N = 40. Since the latter value
+Z + 2 sequences. Considering the N = Z + 2 results                can be affected by the Wigner energy, we removed the
+                                                                                                                                                             4
+
+
+                                       N=Z+2                           a
+                                                                                      3.0
+             0.8
+                                                                                                                             56
+                                                                                                                                  Ni    80
+                                                                                                                                            Zr
+
+                                                                           W (MeV)
+δVpn (MeV)
+             0.6                                                                      1.0
+
+                             58
+                                  Ni                                                                      47 (MeV)
+             0.4                                                                                          A
+                                                                                      0.3
+                        MMF                       82
+                                                       Zr        102                        0         20           40             60        80         100
+             0.2        BMA                                        Sn
+                        HFB-24,FRDM2012                                                                        Mass Number A
+                        DFT models
+             0.0                                                           Figure 3. Wigner energy. The Wigner-energy coefficient
+                                                                           W (A) extracted from δVpn values according to Ref.13 . Black
+                                            N=Z                        b   circles represent the mass data from the AME2023 . Red stars
+             2.0             56
+                              Ni                                           include data from this work. Open symbols (AME20∗ ) in-
+                                                  80                       clude mass extrapolations. The average trend of Ref.13 is
+             1.6
+                                                   Zr                      shown by a thick line.
+
+
+
+δVpn (MeV)
+             1.2
+                                                                           strong shell effect comes from the self-conjugate nature
+                                                                           of 80 Zr as the deformed proton and neutron shell effects
+             0.8                                                           reinforce one another.
+                        AME20
+             0.4        incl. AME20*
+                        LEBIT                                                                                      AME20
+                                                                                       3
+             0.0                                                                                                   LEBIT+Zong
+                   20   24    28       32    36    40       44    48                                               LEBIT+Zong-EW(1)
+                                  Proton Number Z                                                                  LEBIT+Zong-EW(2)
+                                                                                       2
+
+
+                                                                           Δe (MeV)
+Figure 2. Comparison of experimental results with the-
+oretical predictions. The effect of the anomalous mass of
+80
+   Zr on the mass indicator δVpn : a significant decrease from
+the baseline in the N = Z + 2 sequence (a), and a corre-                               1
+sponding rise in the N = Z sequence (b), which mirrors the
+behaviour of other doubly-magic nuclei (e.g. 56 Ni and 100 Sn).                                      80                                      90
+Black circles represent mass data from the AME2023 . Red                                               Zr                                         Zr
+stars include data from this work. Open symbols include                                0
+mass extrapolations (AME20∗ ) from AME2023 . The MMF
+                                                                                                38    40      42        44        46   48        50    52
+prediction is marked by an orange line in (a). The thick
+teal line is the BMA result based on several nuclear models                                                  Neutron Number N
+(thin solid lines: DFT models; thin dashed lines: HFB-24
+and FRDM2012 models that include the Wigner-energy cor-                    Figure 4. Single-particle energy splitting. The empiri-
+rection), and the light teal band represents the uncertainty of            cal single-particle energy gap ∆e(N ) at the Fermi level for
+the BMA approach. See Methods for details on the BMA.                      the chain of even-even Zr isotopes extracted from nuclear
+                                                                           binding energies according to Ref.36 . Black squares repre-
+                                                                           sent the mass data from the AME2023 . Open stars represent
+                                                                           the data from this work augmented by mass extrapolations
+binding-energy contribution from EW by applying two                        from Ref.38 . These values of ∆e were further corrected by
+models: EW (1)39 and EW (2)13 . The resulting correction                   removing contributions from the Wigner energy term EW (1)
+to ∆e practically affects the N = 40 value only. As dis-                   (solid line; Ref.39 ) or EW (2) (dash-dotted line; Ref.13 ), cf.
+                                                                           Methods for definition of EW . Magic shell closures are seen
+cussed in Methods, the expression EW (1) is well localized
+                                                                           at N = 40 and N = 50.
+at N = Z and reduces ∆e by about 300 keV. The expres-
+sion EW (2) decreases linearly with the neutron excess
+and the corresponding reduction of ∆e is about 1.1 MeV.
+Even in this case, the energy gap at N = 40 is a factor                    Bayesian Analysis of Mass Models
+of 2-3 larger than ∆e for 42 ≤ N ≤ 48. While the size of                      To obtain improved theoretical mass predictions in the
+                                                                           80
+this gap is reduced as compared to the spherical N = 50                       Zr region, we conducted a Bayesian statistical analysis
+gap, it is characteristic of a deformed shell closure. The                 combining Gaussian process extrapolation and Bayesian
+                                                                                                                             5
+
+Model Averaging (BMA)40 of eleven theoretical global                Exploring the Heart of Matter (The National
+mass models following the same procedure as in Ref.15 .             Academies       Press,    Washington,        DC,     2013).
+The BMA framework uses the collective wisdom of the                 URL               https://www.nap.edu/catalog/13438/
+models, constrained by data, to make predictions and                nuclear-physics-exploring-the-heart-of-matter.
+                                                                [2] Otsuka, T., Gade, A., Sorlin, O., Suzuki, T. & Utsuno,
+quantify uncertainties. Details on the individual models            Y. Evolution of shell structure in exotic nuclei. Rev. Mod.
+and the BMA methodology can be found in Methods.                    Phys. 92, 015002 (2020). URL https://link.aps.org/
+   The BMA predictions for δVpn are shown in Fig-                   doi/10.1103/RevModPhys.92.015002.
+ure 2a,b. The predictions for N = Z + 2 are well con-           [3] Eberth, J., Meyer, R. A. & Sistemich, K. (eds.). Nuclear
+strained outside the region 38 < Z < 50 due to the wealth           Structure of the Zirconium Region (Springer Berlin Hei-
+of experimental mass data. In the region 38 ≤ Z ≤ 50,               delberg, Berlin, Heidelberg, 1988). URL https://link.
+the BMA results are consistent with the AME20 data and              springer.com/book/10.1007/978-3-642-73958-3.
+                                                                [4] Hamilton, J. H. et al. Effects of reinforcing shell gaps in
+the MMF trend. At Z = 40, the experimental δVpn value,              the competition between spherical and highly deformed
+which includes our new 80,82 Zr mass results, falls just            shapes. J. Phys. G 10, L87–L91 (1984). URL https:
+within the error band. The BMA result for δVpn along                //doi.org/10.1088/0305-4616/10/5/001.
+N = Z line in the region Z > 30 does not agree with ei-         [5] Nazarewicz, W., Dudek, J., Bengtsson, R., Bengtsson,
+ther the AME20 extrapolations or the new experimental               T. & Ragnarsson, I. Microscopic study of the high-spin
+value at Z = 40. Two of the models, FRDM201241 and                  behaviour in selected A ≃ 80 nuclei. Nucl. Phys. A 435,
+HFB-2439 , that include the phenomenological Wigner                 397 – 447 (1985). URL http://www.sciencedirect.
+                                                                    com/science/article/pii/0375947485904713.
+term perform slightly better than the DFT models. How-          [6] Petrovici, A., Schmid, K. & Faessler, A. Shape co-
+ever, they still fall short of the experimental trends, most        existence and shape transition in N ≈ Z nuclei from
+likely due to underestimated Wigner energy. Indeed, the             krypton to molybdenum. Nucl. Phys. A 605, 290–
+value of aW in FRDM201241 is 30 MeV, which is signif-               300 (1996). URL https://www.sciencedirect.com/
+icantly less than aW = 47 MeV representing the average              science/article/pii/0375947496002242.
+trend seen in Figure 3. The Wigner energy EW (1) of             [7] Gaudefroy, L. et al. Collective structure of the N = 40
+                                                                    isotones. Phys. Rev. C 80, 064313 (2009). URL https:
+HFB-24 is even smaller.
+                                                                    //link.aps.org/doi/10.1103/PhysRevC.80.064313.
+                                                                [8] Rodrı́guez, T. R. & Egido, J. L. Multiple shape co-
+Conclusions                                                         existence in the nucleus 80 Zr. Phys. Lett. B 705, 255
+   The high precision mass measurements of 80-83 Zr per-            – 259 (2011). URL http://www.sciencedirect.com/
+formed at the LEBIT facility allow a more detailed in-              science/article/pii/S0370269311012354.
+vestigation of the mass surface in the region of strongly       [9] Kaneko, K., Shimizu, N., Mizusaki, T. & Sun, Y. Triple
+deformed nuclei with N ≈ Z ≈ 40. Our measurement                    enhancement of quasi-SU(3) quadrupole collectivity in
+reveals a significant enhancement in the binding energy             Strontium-Zirconium N ≈ Z isotopes. Phys. Lett. B
+of 80 Zr. By considering binding-energy indicators, we              817, 136286 (2021). URL https://www.sciencedirect.
+                                                                    com/science/article/pii/S0370269321002264.
+attribute this enhancement to a deformed double shell
+                                                               [10] Reinhard, P.-G. et al. Shape coexistence and the ef-
+closure and an increase in the Wigner energy of this ex-            fective nucleon-nucleon interaction. Phys. Rev. C 60,
+otic self-conjugate system. A Bayesian average based on             014316 (1999). URL https://link.aps.org/doi/10.
+eleven global mass models was unable to account for the             1103/PhysRevC.60.014316.
+new mass value of 80 Zr as the Wigner-energy enhance-          [11] Lister, C. J. et al. Gamma radiation from the N =
+ment has not been taken into account microscopically.               Z nucleus 80 40 Zr40 .  Phys. Rev. Lett. 59, 1270–1273
+The comparisons to theory demonstrate the importance                (1987).     URL https://link.aps.org/doi/10.1103/
+                                                                    PhysRevLett.59.1270.
+of accounting for the competition between deformation
+                                                               [12] Llewellyn, R. D. O. et al. Establishing the Maximum
+effects, isospin breaking effects, and proton-neutron pair-         Collectivity in Highly Deformed N = Z Nuclei. Phys.
+ing.                                                                Rev. Lett. 124, 152501 (2020). URL https://link.aps.
+   The interplay between theory and experiment was cru-             org/doi/10.1103/PhysRevLett.124.152501.
+cial in understanding this region of the nuclear chart.        [13] Satula, W., Dean, D., Gary, J., Mizutori, S. &
+While the deformed shell gap at N = Z = 40 was pre-                 Nazarewicz, W. On the origin of the Wigner en-
+dicted over 30 years ago4,5 , a lack of precise experimen-          ergy.    Phys. Lett. B 407, 103–109 (1997).            URL
+                                                                    https://www.sciencedirect.com/science/article/
+tal data prevented a quantitative assessment of the gap’s
+                                                                    pii/S0370269397007119.
+size until now. To further refine the deformed shell clo-      [14] Bentley, I. & Frauendorf, S. Relation between Wigner
+sure, high precision mass measurements in this region are           energy and proton-neutron pairing. Phys. Rev. C 88,
+needed, which will be made possible with next-generation            014322 (2013). URL https://link.aps.org/doi/10.
+radioactive ion beam facilities and mass measurement                1103/PhysRevC.88.014322.
+techniques.                                                    [15] Neufcourt, L. et al. Quantified limits of the nuclear land-
+                                                                    scape. Phys. Rev. C 101, 044307 (2020). URL https:
+                                                                    //link.aps.org/doi/10.1103/PhysRevC.101.044307.
+                                                               [16] König, M., Bollen, G., Kluge, H.-J., Otto, T. & Szerypo,
+                                                                    J. Quadrupole excitation of stored ion motion at the true
+                                                                    cyclotron frequency. Int. J. Mass Spectrom. Ion Process.
+ [1] National   Research   Council.      Nuclear   Physics:
+                                                                                                                          6
+
+     142, 95–116 (1995). URL https://www.sciencedirect.             2Faa7de9.
+     com/science/article/pii/016811769504146C.                 [30] Zhang, J.-Y., Casten, R. & Brenner, D.              Em-
+[17] ENSDF. Evaluated Nuclear Structure Data File (2021).           pirical proton-neutron interaction energies. Linearity
+     URL https://www.nndc.bnl.gov/ensarchivals. Data                and saturation phenomena. Phys. Lett. B 227, 1–
+     extracted using the National Nuclear Data Center On-           5 (1989).      URL https://www.sciencedirect.com/
+     Line Data Service from the ENSDF database, file revised        science/article/pii/0370269389912732.
+     as of 04 Jan 2021.                                        [31] Stoitsov, M., Cakirli, R. B., Casten, R. F., Nazarewicz,
+[18] Morrissey, D., Sherrill, B., Steiner, M., Stolz, A. &          W. & Satula, W. Empirical Proton-Neutron Interac-
+     Wiedenhoever, I.       Commissioning the A1900 pro-            tions and Nuclear Density Functional Theory: Global,
+     jectile fragment separator.      Nucl. Instrum. Meth-          Regional, and Local Comparisons. Phys. Rev. Lett. 98,
+     ods Phys. Res. B 204, 90 – 96 (2003).             URL          132502 (2007). URL https://link.aps.org/doi/10.
+     http://www.sciencedirect.com/science/article/                  1103/PhysRevLett.98.132502.
+     pii/S0168583X02018955. 14th International Conference      [32] Reinhard, P.-G., Bender, M., Nazarewicz, W. & Vertse,
+     on Electromagnetic Isotope Separators and Techniques           T. From finite nuclei to the nuclear liquid drop: Lep-
+     Related to their Applications.                                 todermous expansion based on self-consistent mean-field
+[19] Lund, K. et al. Online tests of the Advanced Cryo-             theory. Phys. Rev. C 73, 014309 (2006). URL https:
+     genic Gas Stopper at NSCL. Nucl. Instrum. Meth-                //link.aps.org/doi/10.1103/PhysRevC.73.014309.
+     ods Phys. Res. B 463, 378 – 381 (2020).           URL     [33] Bender, M. & Heenen, P.-H. What can be learned
+     http://www.sciencedirect.com/science/article/                  from binding energy differences about nuclear struc-
+     pii/S0168583X1930237X.                                         ture: The example of δVpn .          Phys. Rev. C 83,
+[20] Ringle, R., Schwarz, S. & Bollen, G.              Pen-         064319 (2011). URL https://link.aps.org/doi/10.
+     ning trap mass spectrometry of rare isotopes pro-              1103/PhysRevC.83.064319.
+     duced via projectile fragmentation at the LEBIT           [34] Bender, M. et al. The Z = 82 shell closure in neutron-
+     facility.   Int. J. Mass Spectrom. 349-350, 87 –               deficient Pb isotopes. Eur. Phys. J. A 14, 23–28 (2002).
+     93 (2013).       URL http://www.sciencedirect.com/             URL https://doi.org/10.1140/epja/iepja1320.
+     science/article/pii/S1387380613001279. 100 years of       [35] Lunney, D., Pearson, J. M. & Thibault, C. Recent trends
+     Mass Spectrometry.                                             in the determination of nuclear masses. Rev. Mod. Phys.
+[21] Schwarz, S., Bollen, G., Ringle, R., Savory, J. &              75, 1021–1082 (2003). URL https://link.aps.org/
+     Schury, P.       The LEBIT ion cooler and buncher.             doi/10.1103/RevModPhys.75.1021.
+     Nucl. Instrum. Methods Phys. Res. A 816, 131 –            [36] Satula, W., Dobaczewski, J. & Nazarewicz, W.
+     141 (2016).      URL http://www.sciencedirect.com/             Odd-Even Staggering of Nuclear Masses: Pairing or
+     science/article/pii/S0168900216001194.                         Shape Effect?         Phys. Rev. Lett. 81, 3599–3602
+[22] Ringle, R. et al. The LEBIT 9.4T Penning trap mass             (1998).    URL https://link.aps.org/doi/10.1103/
+     spectrometer. Nucl. Instrum. Methods Phys. Res. A 604,         PhysRevLett.81.3599.
+     536 – 547 (2009). URL http://www.sciencedirect.           [37] Koszorús, Á. et al. Charge radii of exotic potassium
+     com/science/article/pii/S0168900209006901.                     isotopes challenge nuclear theory and the magic charac-
+[23] Huang, W., Wang, M., Kondev, F., Audi, G. & Naimi, S.          ter of N = 32. Nat. Phys. 17, 439–443 (2021). URL
+     The AME 2020 atomic mass evaluation (I). Evaluation            https://doi.org/10.1038/s41567-020-01136-5.
+     of input data, and adjustment procedures*. Chin. Phys.    [38] Zong, Y. Y., Ma, C., Zhao, Y. M. & Arima, A.
+     C 45, 030002 (2021). URL https://doi.org/10.1088/              Mass relations of mirror nuclei. Phys. Rev. C 102,
+     1674-1137/abddb0.                                              024302 (2020). URL https://link.aps.org/doi/10.
+[24] Issmer, S. et al. Direct mass measurements of A=80             1103/PhysRevC.102.024302.
+     isobars. Eur. Phys. J. A 2, 173 – 177 (1998). URL         [39] Goriely, S., Chamel, N. & Pearson, J. M.            Fur-
+     https://doi.org/10.1007/s100500050106.                         ther explorations of Skyrme-Hartree-Fock-Bogoliubov
+[25] Kankainen, A. et al. Mass measurements of neutron-             mass formulas. XIII. The 2012 atomic mass evalua-
+     deficient nuclides close to A = 80 with a Penning trap.        tion and the symmetry coefficient. Phys. Rev. C 88,
+     Eur. Phys. J. A 29, 271 – 280 (2006). URL https:               024308 (2013). URL https://link.aps.org/doi/10.
+     //doi.org/10.1140/epja/i2006-10088-6.                          1103/PhysRevC.88.024308.
+[26] Vilén, M. et al. High-precision mass measurements and    [40] Phillips, D. R. et al.     Get on the BAND wagon:
+     production of neutron-deficient isotopes using heavy-          A Bayesian framework for quantifying model uncer-
+     ion beams at IGISOL. Phys. Rev. C 100, 054333                  tainties in nuclear dynamics.      J. Phys. G (2021).
+     (2019).     URL https://link.aps.org/doi/10.1103/              URL http://iopscience.iop.org/article/10.1088/
+     PhysRevC.100.054333.                                           1361-6471/abf1df.
+[27] Xing, Y. et al. Mass measurements of neutron-deficient    [41] Möller, P., Sierk, A., Ichikawa, T. & Sagawa,
+     Y, Zr, and Nb isotopes and their impact on rp and              H. Nuclear ground-state masses and deformations:
+     νp nucleosynthesis processes. Phys. Lett. B 781, 358–          FRDM(2012). Atom. Data Nucl. Data Tables 109-110,
+     363 (2018). URL https://www.sciencedirect.com/                 1 – 204 (2016). URL http://www.sciencedirect.com/
+     science/article/pii/S0370269318302934.                         science/article/pii/S0092640X1600005X.
+[28] Lalleman, A. S. et al. Mass Measurements of Exotic
+     Nuclei around N = Z = 40 with CSS2. Hyp. Interac.
+     132, 313 – 320 (2001). URL https://doi.org/10.1023/
+     A:1011928521373.
+[29] Schatz, H. & Ong, W.-J. Dependence of X-Ray Burst
+     Models on Nuclear Masses. Astrophys. J. 844, 139
+     (2017). URL https://doi.org/10.3847%2F1538-4357%
+                                                                                                                            7
+
+METHODS                                                         masses (mref ) are well known in the literature23 , as well
+   The TOF-ICR technique for cyclotron fre-                     as whose A/Q was close to the ion of interest to avoid
+quency determination                                            large mass-dependent systematic shifts in the calibration
+   In a Penning trap, an ion is confined in space by the        procedure. The frequency ratio (1) for each measurement
+superposition of a weak axially-harmonic electric poten-        of νc was calculated using the time-interpolated cyclotron
+tial and a strong homogeneous magnetic field, oriented          frequency from the reference measurements to the time
+in the axial direction. In the absence of the electric field,   of the measurement of the ion of interest. In total, 3 mea-
+the ion performs a circular motion about the axis of the        surements of R were performed of the 83 Zr2+ – 41 K+ pair,
+magnetic field at the cyclotron frequency νc , whose mea-       6 of the 82 ZrO+ – 87 Rb+ pair, 5 of the 81 Zr2+ – 41 K+ pair,
+surement allows for the determination of the mass of the        and 4 of the 80 ZrO+ – 85 Rb+ pair. The masses of each ion
+particle. The introduction of the electric field disturbs       of interest (mion ) were calculated through Eq.(1) using
+the cyclotron motion, which is split into two indepen-          the average of multiple frequency ratios (R̄), presented
+dent radial components: the reduced cyclotron and the           in Table I.
+much slower magnetron precession (with frequencies ν+              The atomic masses (m) of the Zr isotopes of interest
+and ν− , respectively). The “free” cyclotron frequency          were calculated using m = mion + q · me − mmol , where
+is determined by the measurement of the νc = ν+ + ν−            mmol is the atomic mass of the molecular counterpart
+sideband. This quantity is nearly invariant with respect        (16 O in the case of 80,82 Zr only). The electron bind-
+to fluctuations in the trapping electric field, which grants    ing energies and molecular binding energies of 80,82 ZrO+
+Penning trap mass spectrometry great accuracy42 .               were disregarded as they are on the order of eV, which is
+   In the TOF-ICR technique, the sideband is determined         several orders of magnitude lower than the statistical un-
+by applying an external quadrupole radiofrequency field         certainty of the measurement. Mass excesses, defined as
+(with frequency νRF ) to the ion that converts one eigen-       the difference between the atomic mass and the isotope’s
+motion into the other. The ion is initially prepared in         mass number, are reported in Table I for the measured
+a pure magnetron motion, which, at LEBIT, is done               Zr isotopes.
+through the Lorentz steering technique43 . Upon the                Evaluation of uncertainties
+application of the external field, if the resonant condi-          Uncertainties related to the extraction of cyclotron fre-
+tion νRF = ν+ + ν− is met, the conversion from pure             quencies from the fits dominate the statistical error bud-
+magnetron motion to pure reduced cyclotron motion oc-           get. Most systematic uncertainties in the measured fre-
+curs. The conversion is probed by measuring the ion’s           quency ratio scale linearly with the mass difference be-
+time of flight from the trap to a microchannel plate de-        tween the ion of interest and the reference ion. These
+tector outside of the magnetic field. If the ion in the         systematic effects include magnetic field inhomogeneities,
+trap is in a pure reduced cyclotron motion, which holds         trap misalignment with the magnetic field, and anhar-
+greater kinetic energy, the time of flight is significantly     monic imperfections in the trapping potential45 . The
+shorter. The LEBIT Facility section of Figure 1 provides        mass-dependent shifts in R̄ have been measured at the
+a schematic of the TOF-ICR setup.                               LEBIT facility and found to be ∆R̄ = 2 × 10−10 /u46 .
+   In a typical TOF-ICR procedure, νRF is scanned               This shift has been folded into the ratios and uncertain-
+to characterize the resonant reduction of the time of           ties reported in Table I.
+flight, generating spectra such as the one shown in Fig-           Remaining systematic effects include nonlinear time-
+ure 1a. The width of the resonance, which determines            dependent changes in the magnetic field, relativistic ef-
+the precision of the νc measurement, is inversely pro-          fects on the cyclotron frequency, and ion-ion interactions
+portional to the time which the external excitation field       in the trap. Previous work has shown that the effect of
+is applied. In the measurements described herein, both          nonlinear magnetic field fluctuations on the individual
+continuous16 and Ramsey44 radiofrequency quadrupolar            ratios R are less than 1 × 10−9 over an hour47 . Measure-
+excitation schemes were used with excitation times rang-        ment times ranged from three hours for 80 Zr to fifteen
+ing from 50 ms to 1 s. The cyclotron frequency is de-           minutes for 83 Zr. This uncertainty was also folded into
+termined through an analytical fit to the time of flight        the ratio uncertainties though it had a negligible effect
+spectrum, whose line shapes are described in the litera-        on the final error estimate. The relativistic effects on the
+ture for both excitation schemes employed16,44 .                cyclotron frequency ratio48 were negligible compared to
+   Mass determination from cyclotron frequencies                the statistical uncertainty. Ion-ion interactions were min-
+   Here we describe in greater detail the procedure em-         imized using several methods. Before entering the trap,
+ployed to extract atomic mass values for the isotopes of        the ion bunches from the cooler and buncher were puri-
+interest from the measured cyclotron frequencies. As ex-        fied using a time-of-flight filter to only allow ions with a
+plained in the main text, each measurement of the ion           specific mass-to-charge ratio to enter the trap. Once cap-
+of interest’s cyclotron frequency νc was interleaved by         tured in the trap, ions were further purified against iso-
+measurements of the cyclotron frequency of the refer-           baric contamination using targeted dipole cleaning49 and
+ence ion, νc,ref . Reference ions were chosen as singly ion-    the stored waveform inverse Fourier Transform (SWIFT)
+ized species of widely available stable alkali atoms whose      technique50 . Additional ion-ion interactions were taken
+                                                                                                                             8
+
+into account by performing a count-rate class analy-              one assumes that EW = 0 at N = Z and linearly de-
+sis on each data set whenever possible51 . The count-             creases with the neutron excess. In this work, we adopt
+rate class analysis only led to a shift in the 83 Zr ratio        the value of aW = 47 MeV from Ref.13 .
+(∆R = 9.8(7) × 10−9 ). This shift has been included in               Nuclear models
+the value reported in Table I. Finally, Birge ratios were            In this study we considered 9 models based on nu-
+calculated to determine whether inner or outer uncer-             clear density functional theory (DFT): SkM*55 , SkP56 ,
+tainties were reported for the final mass uncertainties52 .       SLy457 , SV-min58 , UNEDF059 , UNEDF160 , UNEDF261 ,
+   Binding-energy indicators                                      D1M62 , and BCPM63 . Two additional mass models com-
+   To extract quantities of interest for the experimental         monly used in nuclear astrophysics studies were also con-
+mass surface, we employ various binding-energy differ-            sidered: FRDM201241 and HFB-2439 .
+ences (mass filters)53,54 . Those include:                           Three of these models (SkM* , UNEDF0 and
+                                                                  FRDM2012) predict large prolate ground-state deforma-
+The double mass difference δVpn 30,31,33 :
+                                                                  tion for 80 Zr around β2 = 0.39, in agreement with ex-
+                   1                                              periment. HFB-24 predicts an oblate deformed ground
+      δVpn (N, Z) =  [B(N, Z) − B(N − 2, Z)                       state while all the remaining models predict a spherical
+                   4                                        (1)
+                −B(N, Z − 2) + B(N − 2, Z − 2)];                  ground state. Such variations in the predicted ground-
+                                                                  state deformation are manifestations of near-lying coex-
+                                                                  isting configurations with different shapes expected the-
+The Wigner energy coefficient in an even-even nu-
+                                                                  oretically, as discussed in the main text. It is impor-
+    cleus with N = Z = A/213 :
+                                                                  tant to notice that while the relative position between
+ W (A) = δVpn (A/2, A/2)                                          the different minima strongly depends on the underlying
+                                                   (2)            interaction10 and beyond-DFT correlations8 , the energy
+     1
+   − [δVpn (A/2, A/2 − 2) + δVpn (A/2 + 2, A/2)] ;                shifts between the deformed ground-state configuration
+     2                                                            and the spherical minimum is relatively small10 . As a
+                                                                  consequence, the absolute impact of shape coexistence in
+The two-proton shell gap δ2p 34,35 :                              the predicted mass value is expected to be minor and can
+                                                                  be absorbed by the statistical correction.
+ δ2p (N, Z) = 2B(N, Z) − B(N, Z + 2) − B(N, Z − 2); (3)
+                                                                     Bayesian Model Averaging
+                                            (3)
+                                                                     The binding energies B(N, Z) predicted by nuclear
+The three-point mass difference ∆n 36 :                           mass models were used to compute the two-proton sepa-
+                                                                  ration energies:
+                   (−1)N
+    ∆(3)
+     n (N, Z) =          [2B(N, Z)
+                     2                                      (4)            S2p (N, Z) = B(N, Z) − B(N, Z − 2) ,            (8)
+                   − B(N − 1, Z) − B(N + 1, Z)];
+                                                                  which were then used to compute δVpn mass differences.
+The single-particle energy splitting ∆e36 :                         For each model employed, we construct the statistical
+                                                                  emulator δSem
+                                                                              2p
+                                                                                 of separation energy residuals:
+      ∆e(N, Z) =en+1 − en = 2[∆(3)
+                               n (N = 2n, Z)
+                                                            (5)                             exp
+                  −∆(3)
+                    n (N = 2n + 1, Z)].
+                                                                           δSem
+                                                                              2p
+                                                                                 (N, Z) := S2p            th
+                                                                                                (N, Z) − S2p (N, Z) .      (9)
+
+In the above equations, B is the (positive) nuclear bind-         The predicted separation energies are then given by
+                                                                    em               th
+ing energy, obtained from the atomic mass of the nucleus.         S2p   (N, Z) = S2p    (N, Z) + δSem2p
+                                                                                                        . The training datasets
+  Wigner-energy parametrizations                                  were built from experimental masses from AME20 for
+  The Wigner energy contribution to the total binding             even-even nuclei with 20 ≤ Z ≤ 50 and the theoret-
+energy produces an additional binding for nuclei close to         ical mass tables. Seven nuclei (48 Ni, 54 Zn, 84 Zr, 86 Mo,
+                                                                  90
+N = Z. In the HFB-24 mass model39 , the Wigner term                  Ru, 92 Ru, and 94 Pd) placed at the dataset outer bound-
+has been parametrized as:                                         ary were excluded from the training set and used as in-
+                                                                  dependent testing data to compute the BMA evidence
+                                                                  weights. Our dataset consists therefore of 152 points
+                                                    2
+                             2
+                          −Z
+                  −λW ( N A  )      0          − AA
+  EW (1) = VW e                  + VW |N − Z|e     0    ,   (6)   (xi , yi ), where x := (Ni , Zi ) and yi := δSem  (xi ).
+                                                                                                                 2p
+
+                                    0                                Following the Bayesian methodology described in
+where VW = 1.8 MeV, λW = 380, VW       = −0.84 MeV.
+                                                                  Ref.15 , we constructed emulators for separation en-
+and A0 = 26. In this model, EW rapidly decreases with
+                                                                  ergy residuals δ GP (N, Z) using Gaussian Processes (GP)
+|N − Z| when moving away from the N = Z line. In the
+                                                                  δ GP (x) ∼ GP(µ, kη,ρ (x, x0 )) over the bi-dimensional do-
+traditional parametrization of EW ,
+                                                                  main x. The GP is characterized by its mean function
+                                    |N − Z|                       and covariance kernel, taken respectively as a constant µ
+                EW (2) = −aW                ,               (7)   and squared-exponential covariance kernel kη,ρ (x, x0 ) :=
+                                       A
+                                                                                                                                   9
+
+       (Z−Z 0 )2       (N −N 0 )2
+   −
+η2 e    ρZ       ρN−
+                      , where ρZ and ρN are the corre-          mean and standard deviation. The resulting model evi-
+lation ranges along the proton and neutron direction,           dences are:
+respectively. We add to the model a term accounting                                X exp
+                                                                                          (yi − y (k) (xi ))2
+                                                                                                              
+for statistical uncertainties, assumed independent, iden-           p(y|Mk ) ≈ exp −                            , (14)
+                                                                                       i
+                                                                                             2σyk (xi )2
+tically distributed and scaled by a parameter σ. This
+yields
+                                                                where y (k) are the individual model emulators’ predic-
+                              yi = δ GP (xi ) + σi .    (10)   tions, σyk (x) the corresponding uncertainties, and i runs
+                                                                over the retained set of nuclei65 .
+Thus our GP model is parametrized by the 5-dimensional             The model weights (rounded to two decimal digits)
+vector θ := (µ, η, ρZ , ρN , σ).                                are: wk =0.01 (SkM*), 0.04 (SkP), 0.12 (SLy4), 0.16
+  Posterior distributions for the GP parameters are ob-         (SV-min), 0.07 (UNEDF0), 0.11 (UNEDF1), 0.20 (UN-
+tained via Bayes’ equation                                      EDF2), 0.05 (BCPM), 0.21 (D1M), 0.00 (FRDM), and
+                                                                0.00 (HFB-24). The final BMA predictions and uncer-
+                                        p(θ|y)π(θ)              tainties are calculated as
+                          p(y|θ) := R                ,   (11)
+                                        p(θ|y)π(θ)dθ                          X
+                                                                      y(x) =      wk y (k) (x) ;
+where p(θ|y) is the statistical model (10)’s likelihood and                     k
+π(θ) the prior on its parameters. Priors we taken weakly
+                                                                                X                              X
+                                                                    σy2 (x) =       wk (y (k) (x) − y(x))2 +       wk σy2k (x) ,
+informative, as described in Ref.15 . Samples from the                          k                              k
+posterior distributions of the GP parameters were drawn
+from iterations of a Monte Carlo Markov Chain. These            This last equation conveniently splits the uncertainties
+samples of the residuals’ emulators were in turn used to        into the uncertainty on the model choice and the uncer-
+produce samples of two-proton separation energies and           tainty on the individual models’ parameters, and high-
+mass filters, as well as derive statistical predictions: av-    lights what would be lost if a single model were used.
+erages and corresponding correlated uncertainties along            The two-proton shell gap
+with full covariance matrices.                                     Figure 1 displays the two-proton shell gap δ2p (3). For
+   In a second stage of the analysis, we ensemble the emu-      the N = Z + 2 sequence, the BMA prediction agrees
+lators built from each individual nuclear model according       with experiment within the estimated uncertainty. For
+to their BMA weights, namely the posterior probability          N = Z, the anomalous mass of 80 Zr results in an in-
+for each model to be the hypothetical true model, assum-        crease of δ2p above the baseline. Similar to what is seen
+ing it is one of them, given priors on model weights and        in Figure 2b, the HFB-24 and FRDM2012 models that
+data. While the classical BMA literature64 relies on the        include the Wigner-energy correction lie slightly below
+same data y as used for the individual model’s training,        the data points. As discussed earlier, this suggests that
+for this step we prefer to use new “testing” data y ∗ (48 Ni,   the Wigner energy term is underestimated by both mod-
+54
+   Zn, 84 Zr, 86 Mo, 90 Ru, 92 Ru, and 94 Pd) located at the    els.
+outer boundary of the training set and excluded from the
+GP training. This ensures that the weights reflect bet-
+ter the extrapolative power of the models, and reduces
+overfitting. Formally we can write15 these BMA weights          [42] Gabrielse, G. Why Is Sideband Mass Spectrometry Pos-
+as                                                                   sible with Ions in a Penning Trap? Phys. Rev. Lett.
+                           p(y ∗ |Mk )π(Mk )                         102, 172501 (2009). URL https://link.aps.org/doi/
+       wk = p(Mk |y ∗ ) = P11                 ,          (12)        10.1103/PhysRevLett.102.172501.
+                           `=1 p(y|M` )π(M` )                   [43] Ringle, R. et al. A “Lorentz” steerer for ion injec-
+                                                                     tion into a Penning trap. Int. J. Mass Spectrom. 263,
+where π(Mk ) are prior model weights, and p(y|Mk ) are               38–44 (2007). URL https://www.sciencedirect.com/
+the model evidences obtained by integrating the likeli-              science/article/pii/S1387380606005781.
+hood equation over the parameter space. For our GP              [44] George, S. et al.     The Ramsey method in high-
+emulators, this gives                                                precision mass spectrometry with Penning traps: Ex-
+                                                                     perimental results. Int. J. Mass Spectrom. 264, 110–
+                                                                     121 (2007). URL https://www.sciencedirect.com/
+                  Z
+     p(y|Mk ) = p(y|θk , Mk )π(θk , Mk )dθk .     (13)               science/article/pii/S1387380607001662.
+                                                                [45] Bollen, G., Moore, R. B., Savard, G. & Stolzen-
+We assume uniform prior weights, which are from a sta-               berg, H.      The accuracy of heavy-ion mass mea-
+tistical standpoint the unique non-informative prior dis-            surements using time of flight-ion cyclotron resonance
+                                                                     in a Penning trap. J. Appl. Phys. 68, 4355–4374
+tribution in this setup. In order to speed up computa-               (1990).     URL https://doi.org/10.1063/1.346185.
+tions and increase stability65 , the evidence integrals are          https://doi.org/10.1063/1.346185.
+calculated using the Laplace approximation64 , where it         [46] Gulyuz, K. et al.       Determination of the direct
+is assumed that the posterior is Gaussian with the same              double-β-decay Q value of 96 Zr and atomic masses of
+                                                                                                                                     10
+
+                                                                            R. & Schwarz, S. Isobaric beam purification for high
+                               58        N=Z+2                    a         precision Penning trap mass spectrometry of radioactive
+              6                 Ni                                          isotope beams with SWIFT. Int. J. Mass Spectrom. 379,
+                                                                            9 – 15 (2015). URL http://www.sciencedirect.com/
+              5                                                             science/article/pii/S1387380614004011.
+                                                                       [51] Bollen, G. et al. Resolution of nuclear ground and
+
+
+δ2p (MeV)
+                                                        82
+              4                                          Zr                 isomeric states by a Penning trap mass spectrometer.
+                                                                            Phys. Rev. C 46, R2140–R2143 (1992). URL https:
+              3                                                             //link.aps.org/doi/10.1103/PhysRevC.46.R2140.
+                                                                       [52] Birge, R. T. The Calculation of Errors by the Method
+              2                                                             of Least Squares. Phys. Rev. 40, 207–227 (1932). URL
+                                                                            https://link.aps.org/doi/10.1103/PhysRev.40.207.
+                          BMA
+                                                                       [53] Jänecke, J. & Comay, E. Properties of homogeneous and
+              1           HFB-24,FRDM2012                                   inhomogeneous mass relations. Nucl. Phys. A 436, 108–
+                          DFT models                                        124 (1985). URL https://www.sciencedirect.com/
+              0                                                             science/article/pii/0375947485905445.
+            10                 56
+                                    Ni    N=Z                     b    [54] Jensen, A., Hansen, P. & Jonson, B.                     New
+                                                                            mass relations and two- and four-nucleon correla-
+                                                                            tions. Nucl. Phys. A 431, 393–418 (1984). URL
+              8                                    80                       https://www.sciencedirect.com/science/article/
+                                                    Zr                      pii/0375947484901167.
+
+
+δ2p (MeV)
+                                                                       [55] Bartel, J., Quentin, P., Brack, M., Guet, C. &
+              6                                                             Håkansson, H.-B.          Towards a better parametri-
+                                                                            sation of Skyrme-like effective forces:           A critical
+                                                                            study of the SkM force. Nucl. Phys. A 386, 79–
+              4                                                             100 (1982). URL https://www.sciencedirect.com/
+                                                                            science/article/pii/0375947482904031.
+                          AME20
+                                                                       [56] Dobaczewski, J., Flocard, H. & Treiner, J. Hartree-Fock-
+                          incl. AME20*                                      Bogolyubov description of nuclei near the neutron-drip
+              2           LEBIT                                             line.    Nucl. Phys. A 422, 103–139 (1984).             URL
+                                                                            https://www.sciencedirect.com/science/article/
+                  20      24    28       32   36    40       44   48        pii/0375947484904330.
+                                    Proton Number Z                    [57] Chabanat, E., Bonche, P., Haensel, P., Meyer, J. & Scha-
+                                                                            effer, R. New Skyrme effective forces for supernovae and
+METHODS Figure 1. Two-proton shell gap. The effect                          neutron rich nuclei. Phys. Scr. T56, 231–233 (1995).
+of the anomalous mass of 80 Zr on the mass indicator δ2p : a                URL https://doi.org/10.1088/0031-8949/1995/t56/
+decrease from the baseline in the N = Z + 2 sequence (a),                   034.
+and a corresponding rise in the N = Z sequence (b). Black              [58] Klüpfel, P., Reinhard, P.-G., Bürvenich, T. J. & Maruhn,
+circles represent mass data from the AME2023 . Red stars                    J. A. Variations on a theme by Skyrme: A systematic
+include data from this work. Open symbols include mass                      study of adjustments of model parameters. Phys. Rev. C
+extrapolations from AME2023 . The thick teal line is the BMA                79, 034310 (2009). URL https://link.aps.org/doi/
+result based on several nuclear models (thin solid lines: DFT               10.1103/PhysRevC.79.034310.
+models; thin dashed lines: HFB-24 and FRDM2012 models                  [59] Kortelainen, M. et al. Nuclear energy density optimiza-
+that include the Wigner-energy correction), and the light teal              tion. Phys. Rev. C 82, 024313 (2010). URL https:
+band represents the uncertainty of the BMA approach.                        //link.aps.org/doi/10.1103/PhysRevC.82.024313.
+                                                                       [60] Kortelainen, M. et al. Nuclear energy density op-
+                                                                            timization: Large deformations. Phys. Rev. C 85,
+                                                                            024304 (2012). URL https://link.aps.org/doi/10.
+            90−92,94,96                                                     1103/PhysRevC.85.024304.
+                Zr and 92,94−98,100 Mo. Phys. Rev. C 91,
+                                                                       [61] Kortelainen, M. et al. Nuclear energy density opti-
+     055501 (2015). URL https://link.aps.org/doi/10.
+                                                                            mization: Shell structure. Phys. Rev. C 89, 054314
+     1103/PhysRevC.91.055501.
+                                                                            (2014).      URL https://link.aps.org/doi/10.1103/
+[47] Ringle, R. et al. High-precision Penning trap mass mea-
+                                                                            PhysRevC.89.054314.
+     surements of 37,38 Ca and their contributions to con-
+                                                                       [62] Goriely, S., Hilaire, S., Girod, M. & Péru, S. First Gogny-
+     served vector current and isobaric mass multiplet equa-
+                                                                            Hartree-Fock-Bogoliubov Nuclear Mass Model. Phys.
+     tion. Phys. Rev. C 75, 055503 (2007). URL https:
+                                                                            Rev. Lett. 102, 242501 (2009). URL https://link.aps.
+     //link.aps.org/doi/10.1103/PhysRevC.75.055503.
+                                                                            org/doi/10.1103/PhysRevLett.102.242501.
+[48] Brown, L. S. & Gabrielse, G. Geonium theory: Physics
+                                                                       [63] Baldo, M., Robledo, L. M., Schuck, P. & Viñas, X. New
+     of a single electron or ion in a Penning trap. Rev. Mod.
+                                                                            Kohn-Sham density functional based on microscopic nu-
+     Phys. 58, 233–311 (1986). URL https://link.aps.org/
+                                                                            clear and neutron matter equations of state. Phys. Rev.
+     doi/10.1103/RevModPhys.58.233.
+                                                                            C 87, 064305 (2013). URL https://link.aps.org/doi/
+[49] Blaum, K. et al. Population inversion of nuclear states
+                                                                            10.1103/PhysRevC.87.064305.
+     by a Penning trap mass spectrometer. Europhys. Lett.
+                                                                       [64] Kass, R. E. & Raftery, A. E.                Bayes Factors.
+     67, 586–592 (2004). URL https://doi.org/10.1209/
+                                                                            J. Am. Stat. Assoc. 90, 773–795 (1995).                 URL
+     epl/i2004-10089-5.
+                                                                            https://www.tandfonline.com/doi/abs/10.1080/
+[50] Kwiatkowski, A. A., Bollen, G., Redshaw, M., Ringle,
+                                                              11
+
+     01621459.1995.10476572.
+[65] Kejzlar, V., Neufcourt, L., Maiti, T. & Viens, F.
+     Bayesian averaging of computer models with domain dis-
+     crepancies: a nuclear physics perspective (2019). URL
+     https://arxiv.org/abs/1904.04793. 1904.04793.
+   Data availability
+   The data that support the plots within this paper and
+other findings of this study are available from the corre-
+sponding author upon reasonable request.
+   Code availability
+   Our unpublished computer codes used to generate re-
+sults that are reported in the paper and central to its
+main claims will be made available upon request, to edi-
+tors and reviewers.
+   Acknowledgements
+   The authors would like to thank the NSCL staff for
+their technical support as well as Richard F. Casten
+for useful discussions on interpreting the results of the
+experiment. This work was conducted with the sup-
+port of Michigan State University, the U.S. National
+Science Foundation under Contract No. PHY-1565546,
+the U.S. Department of Energy, Office of Science, Office
+of Nuclear Physics under Award Nos. DE-SC0015927,
+DE-SC0013365, and DE-SC0018083 (NUCLEI SciDAC-
+4 collaboration), and by the National Science Foundation
+CSSI program under award number 2004601 (BAND col-
+laboration).
+   Author contributions
+   A.H., E.L., G.B., K.L., C.N., D.P., R.R., C.S.S., and
+I.T.Y. performed the experiment. A.H., E.L., D.P., and
+I.T.Y. performed the data analysis. A.H., E.L., W.N.,
+S.A.G., and L.N. prepared the manuscript. R.J., S.A.G.,
+W.N., and L.N. performed the Bayesian analysis. All
+authors discussed the results and provided comments on
+the manuscript.
+   Competing interests
+   The authors declare that they have no competing fi-
+nancial interests.
+   Correspondence and requests for materials
+   Correspondence and requests for materials should be
+addressed to A.H. (email: hamaker@nscl.msu.edu).
+

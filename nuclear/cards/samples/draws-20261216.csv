@@ -1,0 +1,17 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261216 --n 10 --strata existence:0.6,expensive:0.4 --boost-holes 4
+# boost-holes: counts come from draws-<seed>.csv logs with seed < 20261216 only, so this file replays exactly; see coverage.py
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-62-80,existence,nuclide_known,142Sm,0.702135,7.6e-05,abinitio_heavy,evaluated_finite 72.49 m; mass evaluated_non_extrapolated
+2,exotic-antiprotonic-helium,expensive,exotic_hyper,antiprotonic helium (He++ pbar e-),5,0.00726,exotic_hyper,observed
+3,ion-4-5-q3,existence,ion,9Be +3,1.17344,0.000223,,charge state +3 of 4 electrons
+4,nuc-62-95,expensive,abinitio_heavy,157Sm,0.778858,0.000124,abinitio_heavy|heavy_odd,evaluated_finite 8.03 m; mass evaluated_non_extrapolated
+5,exotic-lambda-nuc-3-3,existence,hypernucleus,Lambda 7Li,5,0.00995,exotic_hyper,observed
+6,nuc-74-86,expensive,abinitio_heavy,160W,0.392802,4.25e-05,abinitio_heavy,evaluated_finite 90 ms; mass evaluated_non_extrapolated
+7,nuc-16-9,existence,nuclide_beyond,25S,3,0.000538,dripline,proton-rich -1 past NUBASE2020
+8,nuc-71-98,expensive,heavy_odd,169Lu,1.56539,0.000249,abinitio_heavy|heavy_odd,evaluated_finite 34.06 h; mass evaluated_non_extrapolated
+9,atom-38-50-e2,existence,excited_atom,strontium-88 in 5s5p 3P0 (clock state; NIST ASD level 2),3,0.00278,,metastable
+10,nuc-2-8,expensive,dripline,10He,0.15,4.2e-05,dripline,evaluated_finite 260 ys; mass evaluated_non_extrapolated

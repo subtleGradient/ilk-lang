@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/8AbZ+gOkpdnEd8s6zQ3vfc5ss1E</id>
+  <title>arXiv Query: search_query=abs:JYFLTRAP AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=200&amp;max_results=200</title>
+  <updated>2026-12-07T04:02:47Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:JYFLTRAP+AND+submittedDate:%22202101010000+TO+202612312359%22&amp;start=200&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>42</opensearch:totalResults>
+  <opensearch:startIndex>200</opensearch:startIndex>
+</feed>

@@ -1,0 +1,34 @@
+<!-- openai/gpt-6.2-astra#high · propose · ses_db1918b02ffeemMFcpLPaCBUSh · 141 s -->
+
+**Start with two coupled transverse displacements of a soft, confined oscillator.** Survey its equilibria under changes of stiffness and static load, then ask which equilibria support bounded small oscillations. Two coordinates are enough for symmetry breaking, isolated saddles, continuous families, and a velocity-dependent coupling. Crucially, every stationary configuration in the proposed family can be enumerated without choosing a starting shape.
+
+The runner-up is a spinless one-electron Coulomb center in a uniform magnetic field. It has a conventional Hamiltonian \((\mathbf p+e\mathbf A)^2/(2m)-k/r\), an analytic zero-field spectrum, and a tunable field. It is the better second survey for spectroscopy. But even after axial symmetry reduction, basis or box convergence is needed to distinguish close levels and to control the continuum threshold. Also, a stationary wavefunction is not evidence of persistence against radiative decay. The oscillator offers a cheaper first result: a complete branch count and a disturbance test for each branch.
+
+**What comes from the pin.** At the [recorded subtree revision `d2bda8d`](https://github.com/lilalittle/asymmetric-tensor/tree/d2bda8d83b861568d0b79c8ab5d3c7d25769c766), the stable v5.9 [`MatrixAlgebra.lean`](repos/asymmetric-tensor/AsymmetricTensor/MatrixAlgebra.lean) defines the Clebsch two-form from a wedge of gradients. In `U_hat`, the spatial entries obey \(U_{12}=-\alpha t_p\Omega_z=-U_{21}\) (lines 222–225). The wedge is standard geometry; its particular dimensionless weighting and placement in this tensor are model-specific. The [preprint](repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex) interprets this spatial sector as magnetic vorticity. That interpretation does **not** by itself specify a force on an oscillator. In [`FieldCalculus.lean`](repos/asymmetric-tensor/AsymmetricTensor/FieldCalculus.lean), `dyn_state.conservation` supplies the divergence condition for the selected field, not a driven material-mode equation.
+
+The missing link for this calculation is a reduction from continuum fields and material boundary conditions to normalized mode inertia, restoring energy, and a signed velocity-force coefficient. **Conditional bridge:** identify physical transverse displacement axes with the tensor's local \(1,2\) plane, freeze the background over the motion, and posit \(b=\kappa U_{12}\) in oscillator units. Neither \(\kappa\) nor a nonzero background is inferred here. Survey \(b\), not \(\kappa\) and \(U_{12}\) as separately measurable quantities. An ordinary gyroscope with the same \(b\) makes exactly the same predictions. No theory-specific frequency shift can be credited to the pin on that basis.
+
+**Freeze the family before solving.** In units of a reference displacement, time and unit modal mass, take \(q=(x,y)\), \(r^2=x^2+y^2\), and
+\[
+ V=\tfrac14r^4+\tfrac12a r^2+\tfrac12d y^2-fx,\qquad
+ \ddot q=-\nabla V+bJ\dot q,\qquad J(x,y)=(-y,x).
+\]
+This is a conventional elastic expansion with isotropic quartic confinement, a tunable common stiffness, a stiffness difference, and a load along one principal axis. It is a model choice, not a derivation from the metric. \(E=|\dot q|^2/2+V\) is conserved because \(\dot q\cdot J\dot q=0\). No walls or periodic images: \(q\in\mathbb R^2\), with compact finite-energy sublevels. Use \(a=i/8,\ i=-8,\ldots,8;\ d\in\{-1/2,-1/4,0,1/4,1/2\};\ f=j/16,\ j=-8,\ldots,8;\ b\in\{-3,-1,0,1,3\}\). These 7,225 control tuples contain no observed input.
+
+**Enumerate, don't seed.** Stationarity requires \(x(r^2+a)=f,\ y(r^2+a+d)=0\).
+
+* On axis, find **all** real roots of \(x^3+ax-f=0\). Bracket on \([-2,2]\), split at the real turning points, explicitly test endpoints for repeated roots, then bisect monotone intervals.
+* Off axis with \(d\ne0\), take \(x=-f/d,\ y=\pm\sqrt{-a-d-x^2}\) when the radicand is positive. Zero denotes merger with an axial root, not another configuration.
+* With \(d=0\), off-axis solutions require \(f=0,\ a<0\): report the entire circle \(r=\sqrt{-a}\) once, in addition to the isolated origin. Count isolated configurations by lab-frame position; record symmetry partners rather than discarding their multiplicity. Neither a ring nor two preferred minima are assumed across the grid.
+
+**Persistence and response.** Compute \(K=(r^2+a)I+2qq^\mathsf T+\mathrm{diag}(0,d)\). Report energy character separately from dynamical character. For arbitrary infinitesimal in-plane position **and velocity** kicks, the growth exponents satisfy
+\[
+ s^4+(\operatorname{tr}K+b^2)s^2+\det K=0 .
+\]
+A simple imaginary pair gives a mode frequency \(|\Im s|\); a positive real part gives a linear e-fold time \(1/\Re s\), not a lifetime. Call motion linearly bounded only if all exponents are imaginary and semisimple; otherwise mark growth or, at unresolved degeneracies, *marginal/unclassified*. Positive-definite \(K\) also gives local energy confinement under sufficiently small finite kicks. Gyroscopic boundedness alone does not. Report the two weak-kick resonance frequencies where defined. A third soft displacement could turn a planar minimum into a saddle; damping could destroy gyroscopic stabilization, and off-axis load could unfold symmetry-protected mergers.
+
+**Cheapest first step and acceptance gate.** Proposed command: `python3 survey_modes.py --controls`, before any full grid. Implement with `math`, `cmath`, `csv` and direct SVG output. At \(a=1,d=f=0\) require frequencies \((\sqrt{b^2+4}\pm|b|)/2\), including the ordinary double unit frequency at \(b=0\). Negative controls: reversing \(b\) must not change frequencies; changing \(b\) must never move an equilibrium; the origin at \(a=-1/4,d=1/2,f=0\) must have a growing mode at **every** \(b\) since \(\det K<0\). These test the proposed law, not empirical validity.
+
+Use dimensionless root bracket width \(10^{-12}\), stationarity residual \(<10^{-9}\), analytic control frequency error \(<10^{-8}\); flag near-zero or coalescing exponents within \(10^{-7}\) rather than resolving them by rounding. Use exact rational grid inputs for merger predicates (including the cubic discriminant). Failure of any control or residual stops publication. Otherwise `python3 survey_modes.py --grid` writes all branches, including failures to classify, and a first SVG of signed equilibrium displacement versus load, colored by growth class at fixed \(d,a\), with \(b=0,3\) side by side. Success is seeing **where the same static map has different disturbance responses**, or documenting where it does not. A later independently specified material reduction inconsistent with the assumed force law rejects the bridge; without one this remains a conditional mechanics atlas. No observational comparisons or simulations were performed here.
+
+VERDICT: PROPOSAL

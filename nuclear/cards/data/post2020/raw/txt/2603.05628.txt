@@ -1,0 +1,504 @@
+                                                Precision Mass Measurements of 130 Te, 130 Sn, and Their Impact on Models for
+                                                                       R-Process Nucleosynthesis
+
+                                                A. Cannona∗† , W.S. Portera , A.A. Valverdeb,c , D.P. Burdetteb , A.M. Houffa , B. Liua,b , A. Mitraa , G.E.
+                                            Morganb,d‡ , C. Quicka§ , D. Rayb,c† , L. Varrianob,e¶ , M. Brodeura , J.A. Clarkb,c , G. Savardb,e , and G.J. Mathewsa
+                                                      a
+                                                        Department of Physics and Astronomy, University of Notre Dame, Notre Dame, Indiana 46656, USA
+                                                                 b
+                                                                   Physics Division, Argonne National Laboratory, Lemont, Illinois 60439, USA
+                                                     c
+                                                       Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba R3T 2N2, Canada
+                                                  d
+                                                    Department of Physics and Astronomy, Louisiana State University, Baton Rouge, Louisiana 70803, USA and
+                                                                  e
+                                                                    Department of Physics, University of Chicago, Chicago, Illinois 60637, USA
+                                                                                           (Dated: November 11, 2026)
+
+                                                             The astrophysical rapid neutron capture nucleosynthesis process (r-process) remains an active
+                                                          area of research due to the fact that it occurs in extreme conditions and involves reactions with
+                                                          exotic nuclei that are difficult to study experimentally. For the first time using the Phase-Imaging
+                                                          Ion Cyclotron Resonance (PI-ICR) technique, we measured the mass excesses of 130 Te, 130 Sn, and
+
+
+
+
+arXiv:2603.05628v2 [nucl-ex] 10 Nov 2026
+                                                          130
+                                                              Snm with the Canadian Penning Trap (CPT). Our results show good agreement with previous
+                                                          Penning trap values obtained using the Time-of-Flight Ion Cyclotron Resonance (TOF-ICR) and
+                                                          the Fourier Transform Ion Cyclotron Resonance (FT-ICR) techniques, while being twice as precise
+                                                          for 130 Sn. These new mass excesses were added to a SkyNet network calculation to determine their
+                                                          impact on r-process abundances and to find the best astrophysical conditions to reproduce the Solar
+                                                          System r-process abundance pattern. Finally, by treating lighter and heavier elements separately, we
+                                                          assess the relative frequency of events producing elements in a cold versus a hot r-process scenario.
+
+
+                                                             I.   INTRODUCTION                                informed by studies on how nuclear inputs affect models
+                                                                                                              of these events [7, 8], many atomic mass measurement
+                                                                                                              campaigns aim towards precisely determining the masses
+                                              The rapid neutron capture process (r-process) is re-
+                                                                                                              of isotopes important for r-process nucleosynthesis [9–16].
+                                           sponsible for producing about half of all isotopes heav-
+                                           ier than iron [1]. This nucleosynthesis process proceeds
+                                           from seed nuclei that undergo successive neutron cap-
+                                           tures on timescales much faster than the timescales of                Using these measured and modeled masses, reaction
+                                           beta decay near stability. The complex network calcula-            networks within r-process models can be used to simulate
+                                           tions from which r-process abundances are extracted re-            final isotopic abundances produced during astrophysical
+                                           quire both astrophysics and nuclear physics inputs. How-           events. One such model is SkyNet [17]. SkyNet gets
+                                           ever, because the nuclei along the r-process path are very         its nuclear input data from the JINA Reaclib dataset
+                                           neutron-rich and unstable, it is currently difficult to pro-       [18] to solve for reaction rates for a given set of initial
+                                           duce them in the laboratory. Therefore, several critical           conditions. It then propagates the network forward in
+                                           nuclear physics inputs, such as atomic masses, need to be          time and updates the abundances as reactions occur.
+                                           obtained from models that require precise and accurate
+                                           data as their anchor points [2]. Hence, precise and ac-
+                                           curate mass measurements of neutron-rich isotopes near                In this paper, we present new measurements of the
+                                           the r-process path are of great importance [3].                    neutron-rich isotopes, 130 Te and 130 Sn, and of the isomer,
+                                             Driven by recent astrophysical observations [4–6] and
+                                                                                                              130
+                                                                                                                  Snm . We then perform SkyNet simulations to deter-
+                                                                                                              mine which initial astrophysical conditions best repro-
+                                                                                                              duce the solar r-process abundance pattern [19]. Next,
+                                                                                                              we update the masses for these nuclei as well as the Q-
+                                             ∗ Contact author: acannon@triumf.ca
+                                             † Current address:
+                                                                                                              values for reactions involving them within SkyNet before
+                                                                 TRIUMF, 4004 Wesbrook Mall, Vancouver,
+                                           British Columbia V6T 2A3, Canada.                                  performing more simulations to determine which astro-
+                                              ‡ Current address: Cyclotron Institute, Texas A&M University,   physical scenarios are affected by the new masses. The
+                                           College Station, TX 77843, USA                                     masses for our isotopes of interest in SkyNet’s base model
+                                              § Current address: Department of Physics and Astronomy, Uni-
+                                                                                                              as well as the measured masses are shown in Table I.
+                                           versity of Tennessee, Knoxville, TN 37996, USA.
+                                              ¶ Current address: Center for Experimental Nuclear Physics      Finally, we provide a quantitative determination of the
+                                           and Astrophysics, University of Washington, Seattle, Washington    relative contributions of various representative scenarios
+                                           98195, USA.                                                        to the solar r-process abundance distributions.
+                                                                                                                             2
+
+                  II.   EXPERIMENT                             quency (ν− ). νz is the frequency of oscillation orthogo-
+                                                               nal to the radial cyclotron motion. ν+ and ν− are the
+   The atomic mass measurements were performed at the          frequencies of the radial eigenmotions of the system. In
+Argonne Tandem Linac Accelerator System (ATLAS) fa-            an ideal Penning trap, νc = ν+ + ν− , and in general,
+cility, using the CAlifornium Rare Isotope Breeder Up-         νc > ν+ > νz > ν− [30].
+grade (CARIBU) [20] facility as the ion source and                Each phase measurement applies three RF excitations
+the Canadian Penning Trap (CPT) mass spectrome-                for each trap cycle. First, a ν− dipole pulse centers the
+ter [21] for measurements. CARIBU produces neutron-            ions in the trap. Second, a ν+ dipole pulse increases the
+rich nuclei from an approximately 0.5 Ci spontaneously-        radius of the corresponding motion to excite the ions to
+fissioning 252 Cf source. A large volume gas catcher [22] is   a desired orbit. The final excitation is a νc quadrupole
+used to thermalize fission fragments from the source that      pulse converting the ions’ fast ν+ motion to the slow ν−
+recombine to a 1+ or 2+ charge state in a high purity he-      motion before they are ejected from the trap to the de-
+lium gas before ions having a particular mass to charge        tector. This happens immediately after the ν+ dipole
+ratio, A/q, are filtered using a magnetic dipole mass sepa-    pulse for reference phase measurements but has a delay
+rator [23]. This continuous ion beam is then injected into     for final phase measurements which is the tacc in Equa-
+a radiofrequency quadrupole (RFQ) cooler and buncher,          tion 2. A detailed explanation of the CPT electronics
+where it is cooled through collisions with a medium-           and measurement scheme is available in [31].
+pressure, high-purity helium gas, and ejected as bunches.         Figure 1 shows an example of a phase measurement
+These ion bunches are injected into a multi-reflection         for each species: 130 Te, 130 Sn, 130 Snm , and 133 Cs. Each
+time of flight (MR-TOF) mass separator that can achieve        cluster of points on these graphs represents a different
+a mass resolution of R = m/∆m > 100000 [24]. A                 ion species. A Gaussian clustering model [32] was used
+Bradbury-Nielsen gate [25] is used to select the isotope of    to find the centers of each cluster for phase measurement.
+interest. The beam is then delivered to the CPT experi-        This data also only represents one measurement for each
+mental setup where it is further cooled using a linear RFQ     species. However, due to residual ν− motion after the
+trap before injection into the CPT for the mass measure-       initial ν+ excitation, see [31], a series of measurements
+ment using the Phase-Imaging Ion Cyclotron Resonance           at several accumulation times sampling approximately
+(PI-ICR) technique. Finally, the ions are ejected from the     1.5 ν− periods must be taken. As shown in Figure 2, we
+CPT onto a position-sensitive multichannel plate (PS-          can fit that data with the model relation [33]:
+MCP) detector to obtain their positions and extract the                                   p1
+phases [26].                                                              νc (tacc ) =        sin (ν− tacc + p2 ) + ν¯c .   (3)
+                                                                                         tacc
+   The PI-ICR technique was first developed at SHIP-
+TRAP [27, 28] and is able to measure atomic mass with a        In Equation 3, p1 , p2 , and ν¯c are allowed to vary to fit the
+relative precision of δm/m ≤ 10−8 [29]. As implemented         data, ν− is measured beforehand, and tacc is the indepen-
+at the CPT, this technique measures the cyclotron fre-         dent variable. After fitting, ν¯c is used in the final mass
+quency,                                                        calculations. Since we have to take multiple measure-
+                                                               ments of the final phase for different accumulation times,
+                                qB                             we also take multiple reference phase measurements to
+                         νc =      ,                    (1)
+                                m                              account for any possible temporal drifts in the system.
+through the measurements of phase differences accumu-          We then linearly interpolate the various reference phase
+lated over a specified time in the trap using the relation:    measurements to find the best reference phase at the time
+                                                               of the final phase measurement.
+                                                                  To extract the mass of the ion of interest, the magnetic
+                           ∆ϕ + 2πN                            field strength must be calibrated. To do this, we measure
+                    νc =            ,                   (2)
+                            2πtacc                             νc for a reference species of well-known mass, mref , giving
+where ∆ϕ is the difference between a reference phase and       νref . For the measurements presented here, we used 133 Cs
+a final phase that the ions accumulate over a period, tacc ,   as the calibrant, and all ions were singly charged. Then,
+after undergoing N complete revolutions.                       we take the ratio of νref /νc , and we can calculate the
+   The CPT is a standard Penning Trap with hyperbolic          atomic mass of our species of interest using
+ring and endcap electrodes. It also has a correction ring                                νref (mref − me )
+and tube electrodes and is located within a 5.7 T mag-                         m=                          + me ,           (4)
+                                                                                                νc
+netic field. The ion motion in an ideal Penning Trap
+consists of three eigenmotions, the axial frequency (νz ),     where me is the electron mass, and the electron binding
+reduced cyclotron frequency (ν+ ), and magnetron fre-          energy is neglected.
+                                                                                                                          3
+
+  TABLE I: Cyclotron frequency ratios and mass excesses (ME) from the present work compared with AME [34],
+                              NUBASE[35], and the default SkyNet masses [17]
+
+Species                R = νref /νc             M ECPT (keV)               M EAME (keV)                   M ESkyNet (keV)
+ 130
+     Te            0.9774332571(171)            −87354.4(2.1)             −87352.960(0.011)                  -87352.9
+ 130
+     Sn            0.9774916287(143)            −80128.0(1.8)              −80132.2(1.9)                     -80137.2
+130
+    Snm            0.9775073638(289)            −78180.0(3.6)              −78185.3(1.9)                       N/A
+
+
+
+
+            (a)                           (b)
+
+
+
+
+                                                                      FIG. 2: Measured νc values for 130 Te from
+                                                                  tacc = 441.900ms to tacc = 442.960ms showing the
+                                                                sinusoidal dependence due to the residual magnetron
+                                                                 motion. The red dashed line represents a fit to the
+                                                                  theoretical model described in [33], and the green
+                                                                 horizontal line and bar represent the true ν¯c and its
+                                                                                     uncertainty.
+
+            (c)                           (d)
+                                                             before calculating the final ∆ϕ. This procedure is then
+                                                             repeated using the new νc until the changes in νc between
+FIG. 1: Histograms of ions detected by the PS-MCP for
+                                                             iterations are smaller than the uncertainty.
+         final phase measurements of a) 130 Sn+ at
+                                                                Another source of systematic uncertainty stems from
+   tacc =442.481ms, b) 130 Snm+ at tacc =441.974ms, c)
+                                                             the noncircular projection of the ions’ phase onto the
+       130
+           Te+ at tacc =442.026ms, and d) 133 Cs+ at
+                                                             PS-MCP that is visible in the 130 Sn and 130 Snm data in
+ tacc =442.021ms. Contaminants for each measurement
+                                                             Figure 1. To minimize this effect, we choose accumu-
+ are labeled, and the trap center is indicated by an X.
+                                                             lation times such that the spot of our ion of interest is
+                                                             within ±10° of the reference ion cluster. We also apply
+   There are several systematic effects we had to consider   the following correction to the calculated ratio, νref /νc :
+in our PI-ICR analysis. These are described fully in [31]                              1 + b cos (θX + ϕ)
+and [33]. First, there is a correction for the presence of                 RC = RUC                         ,         (6)
+                                                                                       1 + b cos (θcal + ϕ)
+contaminant ions in the trap. Contaminants affect the
+position of the measured reference phase according to        where RC and RUC are the corrected and uncorrected
+                             X                               ratios, νref /νc , respectively; θX and θcal are the average
+              ϕcorr = 2πtext     χi (νci − νc ),       (5)   angle of the ion of interest and the calibration ion re-
+                             i                               spectively; and b and ϕ are fitted parameters found to be
+where text is the total excitation time of the ν+ and νc     3.89(32) × 10−8 and −45.7(3.4)°, respectively [31].
+pulses, χi are the population fractions of the contami-        Finally, there are various systematic effects that re-
+nants, νci are the cyclotron frequencies of the contami-     sult in a constant shift in the measured cyclotron fre-
+nants, and νc is the cyclotron frequency for the ion of      quency. Their combined effects result in a shift in the
+interest. This correction, ϕcorr , is then added to ϕref     cyclotron frequency ratio that depends linearly on the
+                                                                                                                          4
+
+mass difference between the species of interest and the       where np is the proton number density, and nn is the
+calibrant. The magnitude of this effect is estimated to       neutron number density. Since we assume the stellar en-
+be 4.1(17) × 10−10 (A/q − Acal /qcal ). This was conserva-    vironments are electrically neutral, Ye is a measure of
+tively added to the systematic uncertainty.                   neutron density. A small Ye therefore means that there
+                                                              are much fewer protons than neutrons in the environ-
+                                                              ment, leading to heavier element production. We scanned
+                                                              initial entropies per baryon between 50 kB and 500 kB .
+                                                              The entropy per baryon represents how homogeneous the
+                                                              system is with higher entropies meaning the environment
+                                                              is more homogeneous. In general, smaller entropies lead
+                                                              to more heavy element production. Finally, we scanned
+                                                              expansion timescales, τ , between 1 ms and 1 s. The ex-
+                                                              pansion timescale is the parameter which characterizes
+                                                              the rate of expansion according to a density evolution of
+                                                              ρ ∝ e−t/τ . A higher timescale means a slower expansion.
+                                                              Therefore, there is a less violent explosion, allowing neu-
+                                                              tron capture seed nuclei to remain in the high neutron
+FIG. 3: Comparison of recent CPT measurements (right
+                                                              flux environment longer, making heavier elements.
+ most purple dots) with previous measurements of the
+same isotopes [9, 36–43] The left and center panels give         However, unlike the calculations in [45], SkyNet per-
+mass excesses while the right panel the excitation energy     mits the entropy to change throughout the expansion,
+  of the isomeric state. 130 Snm excitation energy from       allowing for changes in entropy in accordance with the
+ gamma spectroscopy is indicated by a dashed line [44]        second law of thermodynamics. To determine the set of
+                                                              initial conditions that would best reproduce the solar r-
+                                                              process abundances, we calculated the reduced χ2 of each
+   The results of our measurements are shown in Table         final abundance pattern. To find the uncertainty for each
+I. The results for the 130 Te mass excess were consis-        initial condition, we note that, for a three parameter fit,
+tent with the more precise AME2020 value that comes           a difference of 3.53 of the minimized reduced χ2 in any
+from a highly precise measurement using the FSU trap          direction within the parameter space corresponds to a 1σ
+[36]. It also agrees with the 130 Te → 130 Xe Q-value from    uncertainty [46].
+the CPT [37], JYFLTRAP [38], and SHIPTRAP[39].
+                                                                 After initial scans of the parameter space, the con-
+Figure 3 indicates that the 130 Sn mass excess is con-
+                                                              ditions that most closely reproduce the solar r-process
+sistent with all previous Penning trap measurements
+                                                              abundances were a Ye of 0.3725(25), an expansion
+from ISOLTRAP [40], JYFLTRAP [41, 42], and the
+                                                              timescale of 210(5)ms, and an entropy per baryon of
+CPT[9, 43] while being 2 times more precise. Similarly,
+                                                              435(5)kB . We will call the abundance pattern resulting
+the mass excess of the isomeric state is also consistent
+                                                              from these conditions Y1 . The final reduced χ2 for these
+with past measurements. Finally, the excitation energy is
+                                                              conditions was 135, far from a good fit. As shown in Fig-
+in excellent agreement with the results from ISOLTRAP
+                                                              ure 4, these conditions reproduce the rare-earth section
+and JYFLTRAP while also agreeing with the very precise
+                                                              of the abundance pattern near A = 165 well, but the fit
+value from gamma spectroscopy [44].
+                                                              diverges from the solar abundance pattern for both light
+                                                              and heavy mass numbers.
+                                                                 To diminish the reduced χ2 and create a better fit, we
+          III.   R-PROCESS SIMULATION
+                                                              noted that the abundance pattern can be divided into
+                                                              three sections: the N = 82 peak (A < 135), the rare-
+   To evaluate how the mass measurements from this            earth peak (135 ≤ A ≤ 186), and the N = 126 peak (A >
+work affect final r-process abundances, we first deter-       186). Y1 corresponds to the universality of the abundance
+mined the best conditions to reproduce the solar r-           of the observed r-process of elements in the range of 56 <
+process abundances by scanning the same parameter             Z < 75 described observed in metal-poor stars of the
+space as that explored in Ref. [45] within SkyNet [17].       Galactic halo [47]. However, many models can predict
+Namely, with an initial temperature of 9 GK, we scanned       the same abundances in this region but diverge outside
+initial electron fractions, Ye , between 0.1 and 0.5, where   of it. The results from fitting to this region of universality
+Ye is defined as:                                             supports the conclusion in [47–49] that r-process elements
+                               np                             are not all produced in a single unique environment. The
+                     Ye =            ,                 (7)
+                            np + n n                          lack of any good fit to the whole abundance pattern in
+                                                                                                                      5
+
+                                                                 IV.   IMPACT OF NEW MASSES ON THE
+                                                                              R-PROCESS
+
+                                                               To quantify the effect of our mass measurements, we
+                                                             use the impact parameter,
+                                                                                   X
+                                                                          F = 100      |X(A) − Xb (A)|,         (8)
+                                                                                     A
+
+                                                             where X(A) are the original mass number abundances
+                                                             and Xb (A) are the mass number abundances with the
+                                                             new mass measurements. The updated mass inputs had
+                                                             an impact for these conditions of 0.021 and led to a nearly
+                                                             identical reduced χ2 . The negligible change in the re-
+                                                             duced χ2 and small impact parameter is to be expected
+                                                             due to the small mass changes for species not directly on
+                                                             the r-process path.
+                                                                Further, investigating the impact of the new mass mea-
+  FIG. 4: Final solar r-process abundance patterns of        surements for each of our peak conditions, we found that
+   SkyNet calculations. These are compared to solar          the updated 130 Te and 130 Sn masses had the largest im-
+ abundance data shown by the blue line. The fit to Y3        pact on the light r-process, Y3 . The individual contri-
+  (Z < 56) is given by red line. The Y2 (Z > 75) fit is      butions to the summed impact parameter are shown in
+given by the green line. The fit to the total abundance      Figure 5. From Eq 8, positive values represent decreases
+pattern, Y1 , is shown by the orange line. The model fit     in abundance, and negative values represent increases in
+        parameters are summarized in Table II                abundance. The largest changes for both Y1 and Y3 were
+                                                             not surprisingly around A=130. There were only very
+                                                             small changes in Y2 , leading to the lowest impact param-
+                                                             eter for these conditions, but interestingly. The larger
+our parameter space further supports this conclusion.        observed effect on Y3 signifies that the new masses mainly
+                                                             affect the cold r-process abundance scenario.
+   In an attempt to produce a good fit to the whole so-
+lar abundance pattern, we fitted each pattern from our
+parameter space to the regions of Z < 56 and Z > 75
+individually to find the conditions that best reproduce
+these peaks. These results are shown in Figure 4.
+   While there were no good fits to the Z < 56 region
+in our original parameter space, the conditions that best
+reproduced the region of Z > 75, henceforth Y2 , were τ =
+7(3)ms, Ye = 0.2225(150), and an entropy per baryon
+of 42.5+12.5
+       −7.5 kB . While outside of our original parameter
+space, we found this minimum via a reduced χ2 gradient
+ascent algorithm.
+   Our parameter space, being initially at 9 GK, con-
+sistently underproduced the first region. This suggests
+that this region is best explained by a colder low-entropy
+r-process which produces lighter nuclei. Therefore, we
+looked for light r-process conditions for this region. The
+light r-process is thought to occur at around 5 GK [50],       FIG. 5: Individual changes which contribute to the
+and ideal conditions for this have already been iden-           summed impact parameter, Equation 8. The most
+tified [51]. Considering the three cases presented in          significant impacts happen in Y3 and Y1 abundance
+[51] and performing a gradient ascent to find the min-       pattern near A = 130 while the only significant changes
+imum, we identified the parameters, henceforth Y3 , of                       for Y2 occur near A=200.
+τ = 200+50−30 ms, Ye = 0.25(15), and entropy per baryon of
+55+60
+   −30 k B .                                                   To further increase the quality of the fit to the so-
+                                                                                                                         6
+
+ TABLE II: Summary of peak fit conditions. Y1 has high temperature and high entropy which fits the entire solar
+ r-process abundance pattern the best. Y2 has high temperature and low entropy which best reproduces the heavy
+   peak. Y3 has low temperature and low entropy which best reproduces the light elements in the solar r-process
+                                               abundance pattern
+
+                                             kB
+Fit Temperature (GK)      Ye     Entropy ( baryon ) Expansion Timescale (ms) Relative Frequency Impact Parameter
+Y1         9          0.3725(25)      435(5)                 210(5)               0.408(5)           0.026
+Y2         9         0.2225(150)    42.5+12.5
+                                        −7.5                  7(3)                0.168(4)           0.010
+Y3         5           0.26(15)       55+60
+                                        −30                  200+50
+                                                                −30               0.424(5)           0.222
+
+
+
+lar abundance data, we made a linear combination of                              V.   CONCLUSION
+the abundance patterns resulting from our optimal con-
+ditions. The final fit was 0.4083(47)Y1 + 0.1676(39)Y2 +          The mass excess of 130 Te, 130 Sn, and 130 Snm have
+0.4241(48)Y3 . These coefficients can be thought of as the     been measured for the first time using the PI-ICR tech-
+relative frequency of events with the associated condi-        nique with the CPT. The respective mass excesses of
+tions. The difference in the relative frequencies of each      −87354.4(21) keV, −80128.0(18) keV, and −78180.0(36)
+set of conditions can be explained by the differences in the   keV all agree with previous Penning trap measurements
+mechanisms of heavy-element nucleosynthesis. Y3 , the          from ISOLTRAP [40], SHIPTRAP [39], CPT [9, 37, 43]
+coldest r-process, mainly produces the lighter r-process       and JYFLTRAP [38, 41, 42] that used the TOF-ICR
+isotopes and has the highest relative frequency. Y2 pro-       technique as well as with the FSU TRAP [36] measure-
+duces the heaviest r-process isotopes and has the lowest       ment that used the FT-ICR technique. The new 130 Sn
+relative frequency. Therefore, individual Y2 events hap-       mass excess is also a factor of two more precise than
+pen less frequently and produce more heavy elements per        the previously most precise value from JYFLTRAP [41].
+event than Y1 and Y3 .                                         The extracted excitation energy of 1947.5(34) keV for the
+   A summary of the conditions is shown in Table II, and       measured 130 Snm isomer is also consistent with the value
+the final abundance of the linear combination fit is shown     obtained from gamma spectroscopy [44].
+in Figure 6. This fit achieves an improved reduced χ2 of          The new mass excesses were added to a SkyNet net-
+92.                                                            work calculation to assess their impact on three differ-
+                                                               ent r-process scenarios. These scenarios were chosen to
+                                                               best reproduce the entirety of the solar abundance (Y1 ),
+                                                               heavy nuclei (Z > 75) (Y2 ), or light nuclei (Z < 56) (Y3 ).
+                                                               While scenarios Y1 and Y2 both occur at high tempera-
+                                                               ture (9 GK), the latter presents a much lower entropy.
+                                                               Scenario Y3 is both at low temperature (5 GK) and low
+                                                               entropy. The new mass excesses were found to mainly af-
+                                                               fect scenario Y3 , which corresponds to a low entropy cold
+                                                               r-process that produces primarily light r-process nuclei.
+                                                                  So far, no single astrophysical scenario (and nuclear
+                                                               physics set of inputs) has managed to perfectly repro-
+                                                               duce the solar r-process abundance pattern. The rela-
+                                                               tive contributions from the scenarios Y1−3 , which cover
+                                                               both cold/hot and low/high entropies, to the solar r-
+                                                               process abundance pattern were assessed by a χ2 min-
+                                                               imization process. The main contributors were found
+                                                               to be the high-temperature, high-entropy and the low-
+                                                               temperature, low-entropy scenarios. Furthermore, a bet-
+     FIG. 6: Final abundance pattern of the linear
+                                                               ter representation of the solar abundance data was ob-
+combination of SkyNet calculations with the conditions
+                                                               tained from the linear combination of these three scenar-
+ from Figure 4 compared to solar r-process abundance
+                                                               ios as given by the 30% reduction in the reduced χ2 of
+                       data [19]
+                                                               the fit to solar data.
+                                                                                                                                7
+
+            VI.    ACKNOWLEDGMENTS                                Sciences and Engineering Research Council of Canada,
+                                                                  Canada under Grant No. SAPPJ-2018-00028, and the
+  This work was performed with the support of US De-              US National Science Foundation under Grant No. PHY-
+partment of Energy, Office of Nuclear Physics under               2310059. This research used resources of ANL’s ATLAS
+Contract No. DE-AC02- 06CH11357 (ANL), Nuclear                    facility, which is a DOE Office of Science User Facility.
+Theory Grant No. DE-FG02-95-ER40934, the Natural
+
+
+
+
+ [1] M. Arnould, S. Goriely, and K. Takahashi, Phys. Rep.         [15] S. Kimura, M. Wada, H. Haba, H. Ishiyama, S. Ishizawa,
+     450, 97 (2007).                                                   Y. Ito, T. Niwase, M. Rosenbusch, P. Schury, and
+ [2] W. S. Porter, B. Liu, D. Ray, A. A. Valverde, M. Li,              A. Takamine, Phys. Rev. C 110, 045810 (2024).
+     M. R. Mumpower, M. Brodeur, D. P. Burdette, N. Calla-        [16] D. Ray, N. Vassh, B. Liu, A. A. Valverde, M. Brodeur,
+     han, A. Cannon, et al., Phys. Rev. C 110 (2024), ISSN             J. A. Clark, G. C. McLaughlin, M. R. Mumpower, R. Or-
+     24699993.                                                         ford, W. S. Porter, et al., Mass measurements of neutron-
+ [3] M. R. Mumpower, R. Surman, D. L. Fang, M. Beard,                  rich nuclides using the canadian penning trap to inform
+     P. Möller, T. Kawano, and A. Aprahamian, Phys. Rev.               predictions in the r-process rare-earth peak region (2024),
+     C 92, 035807 (2015).                                              arXiv:2411.06310, URL https://arxiv.org/abs/2411.
+ [4] X. Wang, N. Vassh, T. Sprouse, M. Mumpower, R. Vogt,              06310.
+     J. Randrup, and R. Surman, Astrophys. J. Lett. 903, L3       [17] J. Lippuner and L. F. Roberts, Astrophys. J. Suppl. Ser.
+     (2020).                                                           233, 18 (2017), ISSN 0067-0049.
+ [5] D. Watson, C. J. Hansen, J. Selsing, A. Koch, D. B.          [18] R. H. Cyburt, A. M. Amthor, R. Ferguson, Z. Meisel,
+     Malesani, A. C. Andersen, J. P. U. Fynbo, A. Arcones,             K. Smith, S. Warren, A. Heger, R. D. Hoffman,
+     A. Bauswein, S. Covino, et al., Nature 574, 497 (2019).           T. Rauscher, A. Sakharuk, et al., Astrophys. J. Suppl.
+ [6] B. P. Abbott, R. Abbott, T. D. Abbott, F. Acernese,               Ser. 189, 240 (2010), ISSN 00670049.
+     K. Ackley, C. Adams, T. Adams, P. Addesso, R. X. Ad-         [19] C. Arlandini, F. Käppeler, K. Wisshak, R. Gallino,
+     hikari, V. B. Adya, et al., Phys. Rev. Lett. 119, 161101          M. Lugaro, and M. Busso, Astrophys. J. 525, 886 (1999).
+     (2017).                                                      [20] G. Savard, R. C. Pardo, S. Baker, C. N. Davids,
+ [7] Y. L. Zhu, K. A. Lund, J. Barnes, T. M. Sprouse,                  A. Levand, D. Peterson, D. G. Phillips, T. Sun, R. Von-
+     N. Vassh, G. C. McLaughlin, M. R. Mumpower, and                   drasek, B. J. Zabransky, et al., Hyperfine Interact. 199,
+     R. Surman, Astrophys. J. 906, 94 (2021), ISSN 0004-               301 (2011).
+     637X.                                                        [21] G. Savard, R. C. Barber, C. Boudreau, F. Buchinger,
+ [8] T. Kajino and G. J. Mathews, Rep. Prog. Phys. 80                  J. Caggiano, J. Clark, J. E. Crawford, H. Fukutani,
+     (2017), ISSN 00344885.                                            S. Gulick, J. C. Hardy, et al., Hyperfine Interact. 132,
+ [9] J. V. Schelt, D. Lascar, G. Savard, J. A. Clark, P. F.            223 (2001).
+     Bertone, S. Caldwell, A. Chaudhuri, A. F. Levand, G. Li,     [22] G. Savard, J. Clark, C. Boudreau, F. Buchinger, J. E.
+     G. E. Morgan, et al., Phys. Rev. Lett. 111 (2013), ISSN           Crawford, H. Geissel, J. P. Greene, S. Gulick, A. Heinz,
+     00319007.                                                         J. K. P. Lee, et al., Nucl. Instrum. Methods Phys. Res.
+[10] R. Orford, N. Vassh, J. A. Clark, G. C. McLaughlin,               B 204, 582 (2003).
+     M. R. Mumpower, G. Savard, R. Surman, A. Apra-               [23] C. N. Davids and D. Peterson, Nucl. Instrum. Methods
+     hamian, F. Buchinger, M. T. Burkey, et al., Phys. Rev.            Phys. Res. B 266, 4449 (2008), ISSN 0168-583X.
+     Lett. 120, 262702 (2018).                                    [24] T. Y. Hirsh, N. Paul, M. Burkey, A. Aprahamian,
+[11] M. Vilen, J. M. Kelly, A. Kankainen, M. Brodeur,                  F. Buchinger, S. Caldwell, J. A. Clark, A. F. Levand,
+     A. Aprahamian, L. Canete, T. Eronen, A. Jokinen,                  L. L. Ying, S. T. Marley, et al., Nucl. Instrum. Methods
+     T. Kuta, I. D. Moore, et al., Phys. Rev. Lett. 120, 262701        Phys. Res., Sect. B 376, 229 (2016), ISSN 0168-583X.
+     (2018).                                                      [25] N. E. Bradbury and R. A. Nielsen, Phys. Rev. 49, 388
+[12] M. Vilen, J. M. Kelly, A. Kankainen, M. Brodeur,                  (1936).
+     A. Aprahamian, L. Canete, R. P. de Groote,                   [26] O. Jagutzki, V. Mergel, K. Ullmann-Pfleger, L. Spiel-
+     A. de Roubin, T. Eronen, A. Jokinen, et al., Phys. Rev.           berger, U. Spillmann, R. Dörner, and H. Schmidt-
+     C 101, 034312 (2020).                                             Böcking, Nucl. Instrum. Methods Phys. Res., Sect. A
+[13] R. Orford, N. Vassh, J. A. Clark, G. C. McLaugh-                  477, 244 (2002), ISSN 0168-9002, 5th Int. Conf. on
+     lin, M. R. Mumpower, D. Ray, G. Savard, R. Surman,                Position-Sensitive Detectors.
+     F. Buchinger, D. P. Burdette, et al., Phys. Rev. C 105       [27] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-
+     (2022), ISSN 24699993.                                            charov, E. M. Ramirez, D. A. Nesterenko, Y. N. Novikov,
+[14] A. Jaries, S. Nikas, A. Kankainen, T. Eronen, O. Be-              and L. Schweikhard, Phys. Rev. Lett. 110 (2013), ISSN
+     liuskina, T. Dickel, M. Flayol, Z. Ge, M. Hukkanen,               00319007.
+     M. Mougeot, et al., Phys. Rev. C 110, 045809 (2024).         [28] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,
+                                                                                                                               8
+
+     T. Eronen, M. Goncharov, M. Höcker, J. Ketter, E. M.              (2022).
+     Ramirez, et al., Applied Physics B: Lasers and Optics        [47] K. Otsuki, G. J. Mathews, and T. Kajino, New Astron.
+     114, 107 (2014), ISSN 09462171.                                   8, 767 (2003), ISSN 1384-1076.
+[29] J. Dilling, K. Blaum, M. Brodeur, and S. Eliseev, Annu.      [48] S. Shibagaki, T. Kajino, G. J. Mathews, S. Chiba,
+     Rev. Nucl. Part. Sci. 68, 45 (2018).                              S. Nishimura, and G. Lorusso, Astrophys. J. 816, 79
+[30] L. S. Brown and G. Gabrielse, Rev. Mod. Phys. 58, 233             (2016).
+     (1986).                                                      [49] Y. Yamazaki, Z. He, T. Kajino, G. J. Mathews, M. A.
+[31] D. Ray, A. A. Valverde, M. Brodeur, F. Buchinger, J. A.           Famiano, X. Tang, and J. Shi, Astrophys. J. 933, 112
+     Clark, B. Liu, G. E. Morgan, R. Orford, W. S. Porter,             (2022).
+     G. Savard, et al., Nucl. Instrum. Methods Phys. Res. A       [50] A. Psaltis, A. Arcones, M. L. Avila, M. Jacobi, Z. Meisel,
+     1076, 170433 (2025), ISSN 0168-9002.                              P. Mohr, F. Montes, and W. J. Ong, in 16th Sympo-
+[32] C. M. Weber, D. Ray, A. A. Valverde, J. A. Clark, and             sium on Nuclei in the Cosmos (NIC-XVI 2021) (EDP
+     K. S. Sharma, Nucl. Instrum. Methods Phys. Res. A                 Sciences, 2022).
+     1027, 166299 (2022), ISSN 0168-9002.                         [51] R. Surman, M. R. Mumpower, R. Sinclair, K. L. Jones,
+[33] R. Orford, J. A. Clark, G. Savard, A. Aprahamian,                 W. R. Hix, and G. C. McLaughlin, AIP Adv. 4 (2014),
+     F. Buchinger, M. T. Burkey, D. A. Gorelov, J. W. Klimes,          ISSN 2158-3226.
+     G. E. Morgan, A. Nystrom, et al., Nucl. Instrum. Meth-
+     ods Phys. Res. B 463, 491 (2020), ISSN 0168-583X.
+[34] M. Wang, W. J. Huang, F. G. Kondev, G. Audi, and
+     S. Naimi, Chin. Phys. C 45, 030003 (2021), ISSN 1674-
+     1137.
+[35] F. G. Kondev, M. Wang, W. J. Huang, S. Naimi, and
+     G. Audi, Chin. Phys. C 45, 030001 (2021), ISSN 1674-
+     1137.
+[36] M. Redshaw, B. J. Mount, E. G. Myers, and F. T. Avi-
+     gnone, Phys. Rev. Lett. 102, 212502 (2009).
+[37] N. D. Scielzo, S. Caldwell, G. Savard, J. A. Clark, C. M.
+     Deibel, J. Fallis, S. Gulick, D. Lascar, A. F. Levand,
+     G. Li, et al., Phys. Rev. C 80, 025501 (2009), ISSN 1089-
+     490X.
+[38] S. Rahaman, V. V. Elomaa, T. Eronen, J. Hakala,
+     A. Jokinen, A. Kankainen, J. Rissanen, J. Suhonen,
+     C. Weber, and J. Äystö, Phys. Lett. B 703, 412 (2011),
+     ISSN 0370-2693.
+[39] D. A. Nesterenko, K. Blaum, M. Block, C. Droese,
+     S. Eliseev, F. Herfurth, E. M. Ramirez, Y. N. Novikov,
+     L. Schweikhard, V. M. Shabaev, et al., Phys. Rev. C 86
+     (2012), ISSN 1089490X.
+[40] G. Sikler, G. Audi, D. Beck, K. Blaum, G. Bollen,
+     F. Herfurth, A. Kellerbauer, H.-J. Kluge, D. Lunney,
+     M. Oinonen, et al., Nucl. Phys. A 763, 45 (2005).
+[41] J. Hakala, J. Dobaczewski, D. Gorelov, T. Eronen,
+     A. Jokinen, A. Kankainen, V. S. Kolhinen, M. Korte-
+     lainen, I. D. Moore, H. Penttilä, et al., Phys. Rev. Lett.
+     109, 032501 (2012).
+[42] A. Kankainen, J. Hakala, T. Eronen, D. Gorelov, A. Joki-
+     nen, V. S. Kolhinen, I. D. Moore, H. Penttilä, S. Rinta-
+     Antila, J. Rissanen, et al., Phys. Rev. C 87, 024307
+     (2013).
+[43] J. A. V. Schelt, Ph.D. thesis, University of Chicago
+     (2012).
+[44] B. Fogelberg, K. Heyde, and J. Sau, Nucl. Phys. A 365,
+     530 (1981).
+[45] B. S. Meyer and J. S. Brown, Astrophys. J. Suppl. Ser.
+     112 (1997).
+[46] R. Workman, V. Burkert, V. Crede, E. Klempt,
+     U. Thoma, L. Tiator, K. Agashe, G. Aielli, B. Allanach,
+     C. Amsler, et al., Prog. Theor. Exp. Phys 2022, 83
+

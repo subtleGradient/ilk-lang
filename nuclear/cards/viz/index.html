@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Nuclear geometry atlas</title>
+  <style>
+    :root { color:#e8edf5; background:#0b101a; font:16px/1.55 system-ui,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; }
+    main { width:min(1440px,100%); margin:auto; padding:clamp(16px,4vw,56px); }
+    header { margin-bottom:24px; }
+    .kicker, dt, .tag { color:#9aadc6; font-size:.72rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+    h1 { margin:.12em 0; font-size:clamp(2rem,5vw,3.5rem); letter-spacing:-.055em; font-weight:620; line-height:1.05; }
+    .sub { color:#b0bcd0; margin:.6rem 0 0; max-width:66ch; }
+    .layout { display:grid; grid-template-columns:minmax(0,2.1fr) minmax(265px,1fr); gap:20px; }
+    .view, aside { border:1px solid #2a364a; border-radius:16px; overflow:hidden; }
+    .view { position:relative; min-height:510px; background:radial-gradient(ellipse at 50% 43%,#1d2d46 0%,#0d1422 58%,#080e18 100%); }
+    canvas { position:absolute; inset:0; display:block; width:100%; height:100%; touch-action:none; cursor:grab; }
+    canvas:active { cursor:grabbing; }
+    .hud, .ruler { position:absolute; pointer-events:none; }
+    .hud { inset:20px 22px auto; }
+    .hud h2 { margin:.25rem 0; font-size:clamp(1.05rem,2.1vw,1.6rem); max-width:40ch; font-weight:630; line-height:1.2; }
+    .ruler { inset:auto auto 23px 22px; color:#c4d1e4; font-size:.79rem; }
+    #bar { height:7px; border:1px solid #a0b3ce; border-top:0; margin-bottom:3px; }
+    #legend { position:absolute; bottom:20px; right:20px; color:#b0bcd0; font-size:.77rem; pointer-events:none; }
+    .dot { display:inline-block; width:.58rem; height:.58rem; border-radius:50%; margin:0 .25rem 0 .65rem; }
+    .p { background:#f7aa6d; } .n { background:#76d3f6; }
+    aside { background:#121b2a; padding:20px; }
+    aside label { display:block; margin-bottom:5px; }
+    select, button { color:inherit; border:1px solid #3c4a61; background:#1b2840; border-radius:7px; font:inherit; padding:.45rem .62rem; }
+    select { display:block; width:100%; margin-bottom:12px; }
+    button { cursor:pointer; font-size:.85rem; }
+    button:hover { background:#283957; }
+    button[aria-pressed="true"] { border-color:#8dbad6; }
+    .toolbar { display:flex; gap:8px; flex-wrap:wrap; }
+    .hint { margin:.7rem 0 0; font-size:.78rem; color:#a4b2ca; }
+    dl { margin:1.12rem 0 0; }
+    dt { margin-top:1rem; }
+    dd { margin:.22rem 0 0; color:#dae3f1; font-size:.87rem; overflow-wrap:anywhere; }
+    #source { color:#b6ccec; }
+    #scan { margin:.9rem 0 0; }
+    #scan input { width:100%; accent-color:#76d3f6; }
+    #scan-label { font-size:.86rem; font-variant-numeric:tabular-nums; }
+    #message { position:absolute; inset:30% 12% auto; margin:0; text-align:center; }
+    #inventory { position:absolute; inset:35% 12% auto; text-align:center; }
+    #inventory strong { display:block; font-size:clamp(1.2rem,3vw,2.25rem); line-height:1.2; }
+    #inventory p { color:#a9b9d0; }
+    a { color:#a5d9f7; }
+    [hidden] { display:none !important; }
+    .render main { padding:0; width:auto; }
+    .render header, .render aside { display:none; }
+    .render .layout { display:block; }
+    .render .view { height:100dvh; min-height:0; border:none; border-radius:0; }
+    @media (max-width:770px) {
+      .layout { display:flex; flex-direction:column; }
+      .view { min-height:350px; height:53dvh; }
+    }
+  </style>
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="kicker">B. T. Bair-Mosheh · Model atlas</div>
+      <h1>Nuclear geometry</h1>
+      <p class="sub">An illustrated reading of the continuum-mechanics model. Shapes are model filaments,
+        candidate static arrangements, or basis inputs; these are not measured nuclear surfaces.</p>
+    </header>
+    <div class="layout">
+      <div id="view" class="view">
+        <div id="inventory" hidden><strong id="blocks"></strong><p>Block inventory · no rigid pose specified</p></div>
+        <p id="message" hidden role="alert"></p>
+        <div class="hud"><div id="tag" class="tag"></div><h2 id="title"></h2></div>
+        <div id="ruler" class="ruler"><div id="bar"></div><span id="unit"></span></div>
+        <div id="legend"><i class="dot p"></i>Proton <i class="dot n"></i>Neutron</div>
+      </div>
+      <aside aria-label="Geometry and source">
+        <label for="nuclide">Nucleus / particle</label>
+        <select id="nuclide"></select>
+        <label for="variant">Configuration</label>
+        <select id="variant"></select>
+        <div class="toolbar">
+          <button id="reset" type="button">Reset view</button>
+          <button id="lines" type="button" aria-pressed="false">Centerlines</button>
+        </div>
+        <p class="hint">Drag to orbit · scroll to zoom · arrow keys and +/− on the focused view</p>
+        <div id="scan" hidden>
+          <label id="scan-label" for="step"></label>
+          <input id="step" type="range">
+          <button id="play" type="button">Play scan</button>
+        </div>
+        <dl>
+          <dt>Source</dt><dd id="source"></dd>
+          <dt>Stated</dt><dd id="stated"></dd>
+          <dt>Computed</dt><dd id="computed"></dd>
+          <dt>Guessed / display choices</dt><dd id="guessed"></dd>
+        </dl>
+        <p class="hint"><a href="README.md">Source key and methods</a></p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+ "env": {
+  "host": "tosh",
+  "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "cpu_count": 8,
+  "time_utc": "2026-12-08T14:01:37Z",
+  "m05_sha256": "f49585c12193a5d1c3b29949edcc0bf976c6e8d425407f8e97ee23587b0b94ff",
+  "m04_sha256": "7d8d41dd90788d25c5709f00ed635a2996aa0190c2a3ebb18595f24c7285582f",
+  "m03_sha256": "6cdebff4e825d0caae28c0acb7830b6dbe7b209b3e99e884c962ec2b550fdd6a",
+  "amt_chart_sha256": "d49075fb7eb6612f703c0e3c0b3fba58e96e89426699e626d08684ac0187f1c2",
+  "m04_source": "live m04core replay",
+  "m05core_tier": "auto",
+  "peak_rss_mib": 142.8
+ },
+ "timing": {
+  "m03_s": 17.116459608078003,
+  "m04_s": 51.661529541015625,
+  "m05_engine_s": 0.34,
+  "m05_stage2A_author_grid_s": 1.11,
+  "m05_stage3_s": 0.35,
+  "ladder_author_cores_s": 18.99,
+  "converged_cores_rproj_s": 4.41,
+  "converged_stage3_and_ladder_s": 20.15,
+  "total_s": 114.54
+ },
+ "cells": 3558,
+ "counts": {
+  "E:EMPTY": 3367,
+  "rE:EMPTY": 3367,
+  "E:UPSTREAM-EXACT": 33,
+  "rE:UPSTREAM-EXACT": 23,
+  "E:OURS-ladder-sph": 60,
+  "rE:OURS-ladder-sph": 69,
+  "E:OURS-ladder-def": 92,
+  "rE:OURS-ladder-def": 93,
+  "E:WITHHELD": 6,
+  "rE:WITHHELD": 6
+ },
+ "lockbox_cells_with_value": 52,
+ "route_spread": {
+  "cells_multi_route": 64,
+  "cells_single_route": 88,
+  "median_MeV": 8.925,
+  "q90_MeV": 23.797,
+  "max_MeV": 58.415
+ }
+}

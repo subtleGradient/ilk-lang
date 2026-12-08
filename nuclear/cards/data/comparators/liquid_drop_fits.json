@@ -1,0 +1,62 @@
+{
+  "coefficient_order": [
+    "volume",
+    "surface",
+    "asymmetry",
+    "coulomb",
+    "pairing"
+  ],
+  "fixed_source": "Geant4-11.2.0-analytic",
+  "refit_source": "block-bond-AME2020-refit",
+  "fixed_coefficients_MeV": [
+    15.67,
+    17.23,
+    93.15,
+    0.6984523,
+    12.0
+  ],
+  "refit_coefficients_MeV": {
+    "all": [
+      15.2232112681,
+      15.9500335879,
+      88.9145397937,
+      0.6823273163,
+      10.6729961038
+    ],
+    "H0": [
+      15.2364837599,
+      15.983606233,
+      89.1173691448,
+      0.6833909296,
+      9.5290644243
+    ],
+    "H1": [
+      15.2106790584,
+      15.9196426331,
+      88.7164671463,
+      0.6812886946,
+      12.0024433147
+    ],
+    "R": [
+      13.8117600466,
+      13.6625355161,
+      65.8462138162,
+      0.4738032281,
+      8.0739288556
+    ]
+  },
+  "training_counts": {
+    "all": 2548,
+    "H0": 1299,
+    "H1": 1249,
+    "R": 256
+  },
+  "rms_MeV": {
+    "all_measured_fixed": 14.60982391,
+    "all_measured_refit_H_oof": 3.65327252,
+    "all_measured_refit_in_sample": 3.64591203,
+    "A_le_40_refit_R_in_sample": 2.93196947,
+    "A_gt_40_fixed": 15.15957828,
+    "A_gt_40_refit_R_oos": 54.93932577
+  }
+}

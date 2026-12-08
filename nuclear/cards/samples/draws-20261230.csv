@@ -1,0 +1,14 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261230 --n 7 --strata existence --boost-holes 4 --focus exotic_atom,antimatter,hypernucleus:300
+# boost-holes: counts come from draws-<seed>.csv logs with seed < 20261230 only, so this file replays exactly; see coverage.py
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,exotic-h-dibaryon,existence,hypernucleus,H-dibaryon (uuddss),0.75,0.289,exotic_hyper,"searched, not found"
+2,anti-hydrogen-positive-ion,existence,antimatter,antihydrogen positive ion Hbar+ (pbar e+ e+),1.5,0.0651,,GBAR target
+3,exotic-true-muonium,existence,exotic_atom,true muonium (mu+ mu-),1.5,0.371,exotic_hyper,"predicted, searched"
+4,anti-nuc-6-6,existence,antimatter,anticarbon-12,0.75,0.0325,,never observed
+5,anti-deuterium,existence,antimatter,antideuterium atom,1.5,0.0651,,not yet made
+6,anti-lambda-nuc-1-2,existence,antimatter,antihyperhydrogen-4,3,0.13,,observed 2024
+7,nuc-73-81,existence,nuclide_beyond,154Ta,1.28571,3.87e-06,dripline,proton-rich -1 past NUBASE2020

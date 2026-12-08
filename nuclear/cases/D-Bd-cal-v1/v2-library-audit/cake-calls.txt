@@ -1,0 +1,7 @@
+000000000000ba18	bl	_mpfr_exp_2
+000000000000bd68	bl	_mpfr_exp_3
+000000000001095c	bl	0x59130 ; symbol stub for: ___gmpn_mul_n
+000000000001c4d4	bl	0x59184 ; symbol stub for: ___gmpn_sqrtrem
+0000000000026ee0	bl	0x59130 ; symbol stub for: ___gmpn_mul_n
+000000000003c2e4	bl	0x59130 ; symbol stub for: ___gmpn_mul_n
+000000000003d7dc	bl	0x59130 ; symbol stub for: ___gmpn_mul_n

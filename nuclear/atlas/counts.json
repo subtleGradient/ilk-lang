@@ -1,0 +1,18 @@
+{
+  "ground_state_entries": 3558,
+  "non_ground_state_rows_separate": 2285,
+  "mass": {
+    "evaluated_non_extrapolated": 2550,
+    "estimated": 1008
+  },
+  "lifetime": {
+    "evaluated_finite": 2832,
+    "stable": 253,
+    "particle_unstable_no_lifetime": 3,
+    "no_value": 84,
+    "bound": 11,
+    "estimated": 367,
+    "approximate": 6,
+    "estimated_bound": 2
+  }
+}

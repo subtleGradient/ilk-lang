@@ -1,0 +1,43 @@
+build_rc=2
+ls: cannot access '/tmp/tmp.dGY7lfLKyI/fortran.*/COMPLETE': No such file or directory
++ export TMPDIR=/tmp/tmp.dGY7lfLKyI/fortran.v3Z05SiQ HOME=/tmp/tmp.dGY7lfLKyI/fortran.v3Z05SiQ LC_ALL=C
++ TMPDIR=/tmp/tmp.dGY7lfLKyI/fortran.v3Z05SiQ
++ HOME=/tmp/tmp.dGY7lfLKyI/fortran.v3Z05SiQ
++ LC_ALL=C
++ case $(uname -sm) in
+++ uname -sm
++ hashcmd=(sha256sum)
++ . /home/tom/ilk-lanes/av-build1-tosh/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/tosh.sh
+++ version=16.2.1+r23+gd564253eb6c8-1
+++ pkg=gcc-fortran-16.2.1+r23+gd564253eb6c8-1-x86_64.pkg.tar.zst
+++ hash=008443629461abc92ff3ea6d363a5d951e2b314998a4165b4d6f0f7dc5a97007
+++ signer=05C7775A9E8B977407FE08E69D4C5AA15426DA0A
+++ ring=/usr/share/pacman/keyrings/archlinux.gpg
+++ for p in gcc gcc-libs
++++ pacman -Q gcc
+++ [[ gcc 16.2.1+r23+gd564253eb6c8-1 == gcc 16\.2\.1+r23+gd564253eb6c8\-1 ]]
+++ for p in gcc gcc-libs
++++ pacman -Q gcc-libs
+++ [[ gcc-libs 16.2.1+r23+gd564253eb6c8-1 == gcc\-libs 16\.2\.1+r23+gd564253eb6c8\-1 ]]
++++ pacman -Sp --print-format '%v %h' gcc-fortran
+++ [[ 16.2.1+r23+gd564253eb6c8-1 008443629461abc92ff3ea6d363a5d951e2b314998a4165b4d6f0f7dc5a97007 == 16\.2\.1+r23+gd564253eb6c8\-1 008443629461abc92ff3ea6d363a5d951e2b314998a4165b4d6f0f7dc5a97007 ]]
+++ echo '6e5e9373e4684d646f2274e2df54d7fea5f79bc0df981ad8cd7851d1d2454ba3  /usr/share/pacman/keyrings/archlinux.gpg'
+++ sha256sum -c -
+/usr/share/pacman/keyrings/archlinux.gpg: OK
+++ grep -iq 05C7775A9E8B977407FE08E69D4C5AA15426DA0A /usr/share/pacman/keyrings/archlinux-revoked
+++ curl -q --proto =https -fsSL https://stable-mirror.omarchy.org/core/os/x86_64/gcc-fortran-16.2.1+r23+gd564253eb6c8-1-x86_64.pkg.tar.zst -o gcc-fortran-16.2.1+r23+gd564253eb6c8-1-x86_64.pkg.tar.zst
+++ echo '008443629461abc92ff3ea6d363a5d951e2b314998a4165b4d6f0f7dc5a97007  gcc-fortran-16.2.1+r23+gd564253eb6c8-1-x86_64.pkg.tar.zst'
+++ sha256sum -c -
+gcc-fortran-16.2.1+r23+gd564253eb6c8-1-x86_64.pkg.tar.zst: OK
+++ pacman -Sp --print-format %g gcc-fortran
+++ base64 -d
+++ mkdir -m 700 gnupg
+++ gpgv --homedir /tmp/tmp.dGY7lfLKyI/fortran.v3Z05SiQ/gnupg --keyring /usr/share/pacman/keyrings/archlinux.gpg --status-fd 1 package.sig gcc-fortran-16.2.1+r23+gd564253eb6c8-1-x86_64.pkg.tar.zst
+gpgv: Signature made Mon Aug 10 17:27:57 2026 EDT
+gpgv:                using EDDSA key 05C7775A9E8B977407FE08E69D4C5AA15426DA0A
+gpgv: [don't know]: invalid packet (ctb=2d)
+gpgv: keydb_search failed: Invalid packet
+gpgv: [don't know]: invalid packet (ctb=2d)
+gpgv: keydb_search failed: Invalid packet
+gpgv: Can't check signature: No public key
+tail: cannot open '/tmp/tmp.dGY7lfLKyI/fortran.*/driver.log' for reading: No such file or directory

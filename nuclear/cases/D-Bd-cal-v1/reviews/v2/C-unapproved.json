@@ -1,0 +1,83 @@
+{
+  "cake": {
+    "evidence": "",
+    "identity_sha256": "0d27d5c56f8a83fc64f0cb0aa0cc05179113da7f9b099f1bb806f6b5b2836640",
+    "method": "C",
+    "numpy": {
+      "images": {
+        "/nix/store/wif23rlqwqvwan8dqpzlqff7mgjf9z84-python3.14-numpy-2.5.4/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-darwin.so": "a55ea07a81a63e92333ec332639e37ec41e99ae6472f5d8c6eb9aa073dd2fbda",
+        "/nix/store/wif23rlqwqvwan8dqpzlqff7mgjf9z84-python3.14-numpy-2.5.4/lib/python3.14/site-packages/numpy/linalg/_umath_linalg.cpython-314-darwin.so": "79db527fda6fd24826e021b36d1c8bba79bc4bf2f6469715c3d230d5ad4d32f6"
+      },
+      "version": "2.5.4"
+    },
+    "qualification_sha256": "7d8fab67287d2e84f08f5a45f48a2ba0a66aaa28412ba40f519c54705a45c899",
+    "standalone": {
+      "inputs": {
+        "abi.f90": "e8448344f00f5c38703bbe5817fbee16c3e183dfa5af8b7a45d9616f78ffd67d",
+        "audit.py": "0dc3f866099f6d97fdbb1cb4706e1af07fc3bbf970a00dfebba3afceebf777e8",
+        "build.sh": "118ae14b8baf61e161fb6c6ef8606ef566e0c82bbbd2947f215021448eec492f",
+        "cake.sh": "c14ee50f9c5f8db05dbdf67935a63a4d5e5115418b21c8ea14105eafd4f5133d",
+        "sanity.c": "575f34ead3b7b50461313473c5bad86bfbd8c6988dd77089e68f53a09cbc7584",
+        "shim.c": "cafd31acdc6d88fb9b0c21f31b64c8ee274e3ab6b952610074b21b9317cc9630",
+        "tosh.sh": "77ba1f96e2719c33680e5ae489b99e75e8f9b6dfb96f3eb16b7d4a6a956c1a9b"
+      },
+      "objects": {
+        "abi.o": "8df847ec2b0af37ccfd9f145f080da27cf7a12c1e05df7635d38eb8b55911bef",
+        "av.o": "5c9b36c83b6127cfa8601142c0fef3dbc4d9eb5aad000eb52977e1692622030a",
+        "av18.so": "af1fa1352c5112ab8661f6faa9899cf275c2eeaca82578b74d78859ee952831e",
+        "shim.o": "3f8293c48e2b5900214bedd72a62cb939c99144f661875025ce0c6312ab37d74"
+      },
+      "toolchain": [
+        "9d87f76ef0b93b899bb106332d1031eb6fbf04fed5a682773270967369daf187",
+        "ea48d446eab668c4321dee2025d36a4b33fb57c36acc1cb6abfc313449a6bd1f",
+        "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+        "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+        "374d9f0713bce2c8a9e1e82bde51615d5433516a10d99b63107eb6ee70542e4c",
+        "abff983097080b6240c0b0fb40a61c1766f482e078515f9bebd7ed38e305f663",
+        "f6d207ffcdb84699ed39866c9cad69de51aa7404f126cdd238445b9e6c51939a"
+      ]
+    },
+    "strict_binary64": false
+  },
+  "tosh": {
+    "evidence": "",
+    "identity_sha256": "92b900b68887503056473d4c9f294eefc3f0b9e0396ff346fa08d4c3fa833de3",
+    "method": "C",
+    "numpy": {
+      "images": {
+        "/home/tom/ilk-lanes/.venv-ref/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-4b78795a.so": "ad494a874a8241624183202c0313c67605d648c3b3d6807d899bd6b350347472",
+        "/home/tom/ilk-lanes/.venv-ref/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so": "1650f5b6a42b0022f9821b475725469237dbc77595f1d5c7ae7bbc0288002095",
+        "/home/tom/ilk-lanes/.venv-ref/lib/python3.12/site-packages/numpy/linalg/_umath_linalg.cpython-312-x86_64-linux-gnu.so": "bbb371a2756b95b972eab4127f90f470a0e801bd88879e0555fde7537fb27b1e"
+      },
+      "version": "2.5.5"
+    },
+    "qualification_sha256": "722e4484ed3f29a47a032cc7ceeb1e12acccfa48d6006be8079c6d6642773294",
+    "standalone": {
+      "inputs": {
+        "abi.f90": "e8448344f00f5c38703bbe5817fbee16c3e183dfa5af8b7a45d9616f78ffd67d",
+        "audit.py": "0dc3f866099f6d97fdbb1cb4706e1af07fc3bbf970a00dfebba3afceebf777e8",
+        "build.sh": "118ae14b8baf61e161fb6c6ef8606ef566e0c82bbbd2947f215021448eec492f",
+        "cake.sh": "c14ee50f9c5f8db05dbdf67935a63a4d5e5115418b21c8ea14105eafd4f5133d",
+        "sanity.c": "575f34ead3b7b50461313473c5bad86bfbd8c6988dd77089e68f53a09cbc7584",
+        "shim.c": "cafd31acdc6d88fb9b0c21f31b64c8ee274e3ab6b952610074b21b9317cc9630",
+        "tosh.sh": "77ba1f96e2719c33680e5ae489b99e75e8f9b6dfb96f3eb16b7d4a6a956c1a9b"
+      },
+      "objects": {
+        "abi.o": "962fd9900c90ca0712738da75f79d1f49ea7e1d5b71fe3e3844ed67c4b959c43",
+        "av.o": "bf8dbed13d2f0536f53edd5c03b2a15a9d4505374d9a15a7f5eaa766348733b8",
+        "av18.so": "c247d12eaaad02eb93c138d25405e154d5585174f4e2410fb603e97429669a70",
+        "shim.o": "373659b1f9ae25584ea5093c5f65300192bb7b81dfa4870521bcff630f24c601"
+      },
+      "toolchain": [
+        "3dc12fc3837e13accfa1ba1ce84527ed49ebb6af65772179737dc4405391cb5d",
+        "7822fd88c919401946e4e2cca1784de2b991e59378d0b40b212b322a673233bb",
+        "8aac907d6fbf40394b424b5fa4a2ad1aa291dac7d3a0315c5b415c1f5ace1287",
+        "49a325fc4c6c5aa5a8f9ea8c828e37f3900a757c6be48d997ff4af0b51ee8315",
+        "4d83828f709f0eade25bcae2f4a2508c47db2f01b58daaca5c1c4cefce897847",
+        "90043d803c6c205aa842f3e79a54f7c6151ef98ea4964729915d2f9fc584ea25",
+        "0e263305fd34434c80b9af2ea34fc6131887418d8301e913b3220953dc9a6e49"
+      ]
+    },
+    "strict_binary64": false
+  }
+}

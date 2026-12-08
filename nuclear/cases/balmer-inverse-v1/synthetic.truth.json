@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "absent",
+    "source": 580
+  },
+  {
+    "kind": "fine",
+    "source": 6,
+    "sign": 1
+  },
+  {
+    "kind": "fine",
+    "source": 4,
+    "sign": -1
+  },
+  {
+    "kind": "absent",
+    "source": 520
+  },
+  {
+    "kind": "rounded",
+    "source": 6
+  },
+  {
+    "kind": "rounded",
+    "source": 5
+  },
+  {
+    "kind": "fine",
+    "source": 5,
+    "sign": -1
+  },
+  {
+    "kind": "fine",
+    "source": 3,
+    "sign": -1
+  }
+]

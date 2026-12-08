@@ -1,0 +1,102 @@
+{
+ "reference": "runs/cake/py",
+ "new": "runs/cake/c",
+ "blocks": {
+  "4He": {
+   "solves": 1,
+   "matrix_rel": 5.207699151582498e-14,
+   "energy_rel": 5.207699151582498e-14,
+   "other_rel": 0.0
+  },
+  "8Be": {
+   "solves": 7,
+   "matrix_rel": 6.322081396099407e-12,
+   "energy_rel": 1.3295673793147605e-13,
+   "other_rel": 4.640732242933154e-13
+  },
+  "2H": {
+   "solves": 1,
+   "matrix_rel": 1.1060867190527584e-13,
+   "energy_rel": 1.8558525883955871e-13,
+   "other_rel": 1.7214559277099641e-13
+  },
+  "3H": {
+   "solves": 1,
+   "matrix_rel": 3.412201290382019e-13,
+   "energy_rel": 1.6891494923282617e-13,
+   "other_rel": 3.626237574446128e-14
+  },
+  "3He": {
+   "solves": 1,
+   "matrix_rel": 9.3443967235446e-13,
+   "energy_rel": 1.724027545950358e-14,
+   "other_rel": 3.0456625006899364e-14
+  },
+  "7Li": {
+   "solves": 2,
+   "matrix_rel": 4.796868341257109e-12,
+   "energy_rel": 8.262066761066313e-14,
+   "other_rel": 5.241533528669051e-13
+  },
+  "7Be": {
+   "solves": 2,
+   "matrix_rel": 1.691776178863964e-12,
+   "energy_rel": 3.361823109370341e-14,
+   "other_rel": 2.2842838731662596e-13
+  },
+  "6Li": {
+   "solves": 3,
+   "matrix_rel": 7.715694606175828e-13,
+   "energy_rel": 4.675469556881961e-13,
+   "other_rel": 4.22128998422977e-12
+  },
+  "9Be": {
+   "solves": 1,
+   "matrix_rel": 5.041883650525509e-13,
+   "energy_rel": 3.823562209293503e-14,
+   "other_rel": 1.2004841565271818e-12
+  },
+  "10B": {
+   "solves": 3,
+   "matrix_rel": 9.228998067259806e-13,
+   "energy_rel": 1.461108649211649e-13,
+   "other_rel": 1.2420024756174315e-12
+  },
+  "12C": {
+   "solves": 6,
+   "matrix_rel": 8.731606556223114e-12,
+   "energy_rel": 3.5662516727923053e-12,
+   "other_rel": 4.782630538458952e-11
+  },
+  "13C": {
+   "solves": 1,
+   "matrix_rel": 6.098327918440413e-13,
+   "energy_rel": 1.5867300905697616e-13,
+   "other_rel": 7.980092669838405e-12
+  },
+  "14C": {
+   "solves": 1,
+   "matrix_rel": 4.166864422832253e-13,
+   "energy_rel": 6.286822924427328e-14,
+   "other_rel": 4.819885296351169e-12
+  },
+  "14N": {
+   "solves": 3,
+   "matrix_rel": 2.964338842592694e-13,
+   "energy_rel": 2.095778367396709e-13,
+   "other_rel": 1.3907021057252962e-12
+  }
+ },
+ "be2_max_rel": 7.437779495309067e-11,
+ "printout_lines": 61,
+ "printout_diff": [
+  "--- reference",
+  "+++ new",
+  "@@ -7 +7 @@",
+  "-  [Checks] C^(1,2)=4.18e-13 | C^(3)=4.08e-15 | U(N_q)=2.92e-13 MeV | Herm=1.93e-13 MeV | Q2_CM=2.41e-14",
+  "+  [Checks] C^(1,2)=4.18e-13 | C^(3)=4.08e-15 | U(N_q)=7.74e-13 MeV | Herm=1.11e-12 MeV | Q2_CM=7.99e-15",
+  "@@ -15 +15 @@",
+  "-     6Li B(E2; 3+->1+)  : Bare=8.90 | Plebanski=7.98 | AMT_sqrt=10.29 e^2 fm^4 (Exp 9.3-10.9, Recip=1.08e-13)",
+  "+     6Li B(E2; 3+->1+)  : Bare=8.90 | Plebanski=7.98 | AMT_sqrt=10.29 e^2 fm^4 (Exp 9.3-10.9, Recip=1.95e-14)"
+ ]
+}

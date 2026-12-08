@@ -1,0 +1,5 @@
+{"environment": {"pin": "03af72a", "sha256": "f49585c12193a5d1c3b29949edcc0bf976c6e8d425407f8e97ee23587b0b94ff", "host": "cake", "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O", "python": "3.14.10", "numpy": "2.5.4", "scipy": "1.18.1", "cpu_count": 10, "time_utc": "2026-12-07T17:22:18Z"}, "backend": "upstream-python", "mode": "work", "counts": [14], "grids": [32, 40, 48], "first_restart": 1, "restarts": 1, "iterations": 100, "wall_s": 0.10674570800620131, "rss_MiB": 81.265625}
+{"count": 14, "restart": 1, "grid": 32, "representatives": 2710, "wall_s": 1.376854000001913, "rss_MiB": 915.921875}
+{"count": 14, "restart": 1, "grid": 40, "representatives": 4951, "wall_s": 3.9933196250058245, "rss_MiB": 2314.15625}
+{"count": 14, "restart": 1, "grid": 48, "representatives": 8456, "wall_s": 9.110314041987294, "rss_MiB": 2896.421875}
+{"complete": true, "wall_s": 9.110430625005392, "rss_MiB": 2896.421875}

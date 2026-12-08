@@ -1,0 +1,14 @@
+{
+  "attempt": "aeed7b7d869c424cb1979361e9b5ca9f",
+  "complete": false,
+  "gaps": [],
+  "gas": null,
+  "host": "cake",
+  "identity_ok": false,
+  "local_verification": null,
+  "method": "P",
+  "plan": null,
+  "seal": null,
+  "stages": {},
+  "time_ns": 1796595527548269000
+}

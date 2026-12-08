@@ -1,0 +1,640 @@
+                                                        β − decay Q-value measurement of 136 Cs and its implications to neutrino studies
+
+                                            Z. Ge,1, 2, ∗ T. Eronen,2, † A. de Roubin,3, ‡ M. Ramalho,2 J. Kostensalo,4 J. Kotila,2, 5, 6 J. Suhonen,2, § D. A. Nesterenko,2
+                                                A. Kankainen,2 P. Ascher,3 O. Beliuskina,2 M. Flayol,3 M. Gerbaux,3 S. Grévy,3 M. Hukkanen,2, 3 A. Husson,3
+                                               A. Jaries,2 A. Jokinen,2 I. D. Moore,2 P. Pirinen,2 J. Romero,2, 7 M. Stryjczyk,2 V. Virtanen,2 and A. Zadvornaya2, ¶
+                                                                      1 GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                                   2 Department of Physics, University of Jyväskylä, P.O. Box 35, FI-40014, Jyväskylä, Finland
+                                                                3 Université de Bordeaux, CNRS/IN2P3, LP2I Bordeaux, UMR 5797, F-33170 Gradignan, France
+                                                                       4 Natural Resources Institute Finland, Yliopistokatu 6B, FI-80100, Joensuu, Finland
+                                                        5 Finnish Institute for Educational Research, University of Jyväskylä, P.O. Box 35, FI-40014, Jyväskylä, Finland
+                                                                                   6 Center for Theoretical Physics, Sloane Physics Laboratory,
+                                                                                    Yale University, New Haven, Connecticut 06520-8120, USA
+                                                                      7 Department of Physics, University of Liverpool, Liverpool, L69 7ZE, United Kingdom
+                                                                                                         (Dated: June 9, 2023)
+                                                            The β − decay Q-value of 136 Cs (J π = 5+ , t1/2 ≈ 13 days) was measured with the JYFLTRAP Penning trap
+
+
+
+
+arXiv:2306.04604v2 [nucl-ex] 8 Jun 2023
+                                                          setup at the Ion Guide Isotope Separator On-Line (IGISOL) facility of the University of Jyväskylä, Finland. The
+                                                          mono-isotopic samples required in the measurements were prepared with a new scheme utilised for the cleaning,
+                                                          based on the coupling of dipolar excitation with Ramsey’s method of time-separated oscillatory fields and the
+                                                          phase-imaging ion-cyclotron-resonance (PI-ICR) technique. The Q value is determined to be 2536.83(45) keV,
+                                                          which is ∼4 times more precise and 11.4(20) keV (∼ 6σ ) smaller than the adopted value in the most recent
+                                                          Atomic Mass Evaluation AME2020. The daughter, 136 Ba, has a 4+ state at 2544.481(24) keV and a 3− state at
+                                                          2532.653(23) keV, both of which can potentially be ultralow Q-value end-states for the 136 Cs decay. With our
+                                                          new ground-to-ground state Q value, the decay energies to these two states become -7.65(45) keV and 4.18(45)
+                                                          keV, respectively. The former is confirmed to be negative at the level of ∼ 17σ , which verifies that this transition
+                                                          is not a suitable candidate for neutrino mass determination. On the other hand, the slightly negative Q value
+                                                          makes this transition an interesting candidate for the study of virtual β -γ transitions. The decay to the 3− state
+                                                          is validated to have a positive low Q value which makes it a viable candidate for neutrino mass determination.
+                                                          For this transition, we obtained a shell-model-based half-life estimate of 2.1+1.6          12
+                                                                                                                                            −0.8 × 10 yr. Furthermore, the
+                                                          newly determined low reaction threshold of 79.08(54) keV for the charged-current νe + Xe (0+ )→ 136 Cs∗ +e−
+                                                                                                                                                    136
+                                                          neutrino capture process is used to update the cross sections for a set of neutrino energies relevant to solar 7 Be,
+                                                          pep, and CNO neutrinos. Based on our shell-model calculations, the new lower threshold shows event rates
+                                                          of 2–4 percent higher than the old threshold for several final states reached by the different species of solar
+                                                          neutrinos.
+
+
+                                                                 I.   INTRODUCTION                                     sensitive to the details of the nuclear wave functions describ-
+                                                                                                                       ing the initial, intermediate, and final nuclear states of the pro-
+                                             The standard model (SM) predicts that the neutrino is mass-               cess [6]. Complementary ways to probe the involved wave
+                                          less, and how neutrinos acquire their small masses, verified by              functions have been devised, like the nuclear muon capture,
+                                          the neutrino-oscillation experiments, is consequently a mat-                 charge-exchange and double charge-exchange reactions [6].
+                                          ter of great theoretical interest and may be evidence of new                 Nevertheless, β − -decay or electron-capture (EC) spectrum
+                                          physics beyond the SM [1–3]. Assessing the neutrino mass                     end-point study remains currently the only laboratory method
+                                          scale has been an outstanding task for particle physics, as the              to provide a model-independent measurement of the absolute
+                                          absolute value of the neutrino mass would provide an impor-                  scale of the (anti)neutrino mass. In these experiments the most
+                                          tant parameter to extend the SM of particle physics and to                   sensitive upper limits on the mass of the electron neutrino mνe
+                                          understand the origin of fermion masses beyond the Higgs                     have been achieved by investigating the end point of the β −
+                                          mechanism. The neutrinoless double β decay experiments                       electron spectrum. The most stringent upper limit of 0.8 eV/c2
+                                          aim to probe if neutrinos are of Dirac or Majorana nature and                (90% Confidence Level (C.L.)) for the electron-antineutrino
+                                          to measure the effective Majorana neutrino mass [4–6]. This                  mass is obtained by studying the tritium decay in the KATRIN
+                                          method is however nuclear-model dependent and strongly re-                   (KArlsruhe TRitium Neutrino) experiment [7], and an upper
+                                          lies on the calculation of the involved nuclear matrix elements,             limit of 150 eV/c2 (95% C.L.) is obtained for the electron-
+                                                                                                                       neutrino mass, as achieved by studying the EC of 163 Ho in the
+                                                                                                                       ECHo experiment [8]. In these decay experiments, as small
+                                                                                                                       as possible Q value of the decay is essential to partially bal-
+                                          ∗ Corresponding author: z.ge@gsi.de
+                                                                                                                       ance the limitation on the statistics when looking for the tiny
+                                          † Corresponding author: tommi.eronen@jyu.fi
+                                          ‡ Present address: KU Leuven, Instituut voor Kern- en Stralingsfysica, B-
+                                                                                                                       (anti)neutrino-mass generated distortion close to the end-point
+                                            3001 Leuven, Belgium
+                                                                                                                       energy. The preference for lower Q values is based on the fact
+                                          § Corresponding author: jouni.t.suhonen@jyu.fi                               that the fraction of decays in a given energy interval ∆E below
+                                          ¶ Present address: II. Physikalisches Institut, Justus-Liebig-Universität    the end-point will be increased with a lower Q value [9].
+                                            Gießen, 35392 Gießen, Germany                                                 Up to now, only ground-state-to-ground-state (gs-to-gs) de-
+                                                                                                                                       2
+
+cay cases of 3 H, 187 Re (β − decay) and 163 Ho (electron cap-       strated that Q values derived in indirect methods, such as de-
+ture), having the lowest known gs-to-gs Q values, have been          cay spectroscopy, show large discrepancies with those from
+used for direct neutrino-mass-determination experiments. The         direct mass measurements and can be inaccurate over a wide
+β − decay of tritium, 3 H(1/2+ )→ 3 He(1/2+ ), which is of the       range of mass numbers [17, 31, 32]. The AME2020 Q value
+allowed type (a Fermi and/or Gamow–Teller transition) with           with its large uncertainty of 1.9 keV, and its possible inac-
+a Q value (Q0β − ) of ∼18.6 keV [10], is utilised to measure the     curacy, requires verification to unambiguously identify ener-
+electron antineutrino mass. In an EC transition, like 163            getically allowed or forbidden low-Q transitions. To confirm
+                                                          67 Ho +
+                                                                     whether there are β − -decay transitions from 136 Cs that can
+e− → 163 66 Dy∗ + ν , one can determine the electron neutrino
+                    e
+                                                                     serve as potential candidates for future antineutrino-mass de-
+mass from the upper end of the decay spectrum of the excited
+                                                                     termination experiments or be eligible for studies of RDTs,
+Dy, which is given by the Q value (∼2.8 keV) minus the neu-
+                                                                     the gs-to-gs Q value needs to be measured directly with a sub-
+trino mass.
+                                                                     keV uncertainty.
+   The possibility to utilize transitions to excited final states       Penning trap mass spectrometry (PTMS) is the leading
+has recently attracted a lot of attention, as reviewed in [11].      technique for accurate and precise mass and Q-value deter-
+Intensive search for isotopes featuring β − /EC transitions from     mination. It relies on the determination of the cyclotron fre-
+ground-state-to-excited-states (gs-to-es) with a positive low Q      quency ratio of parent and daughter ions, from which the
+value, preferably ultra-low (< 1 keV), has recently been car-        mass difference can be extracted. In this article, we report on
+ried out [12–23]. In addition to the slightly positive Q values,     the first-time direct determination of the gs-to-gs β − -decay
+the slightly negative Q values can also be of interest in seek-      Q value of 136 Cs with the JYFLTRAP PTMS. A method
+ing for a new type of transition process, like the virtual radia-    based on utilisation of a dipolar RF-excitation of ion mo-
+tive "detour" transitions (RDT). A recent study of this type of      tion with time-separated oscillatory fields in the precision
+transition in 59 Ni was carried out in Ref. [24], where a vir-       trap coupled with the phase-imaging ion-cyclotron-resonance
+tual transition via a state 26 keV higher than allowed by the        (PI-ICR) technique, is used to prepare mono-isotopic ions to
+Q value of the transition was found to contribute about 4% to        ensure a contaminant-free high-precision Q-value determina-
+the experimental gamma spectrum. This result highlights that         tion. The new scheme allows for an efficient isobaric ion sep-
+a slightly energetically forbidden transition will open a door       aration of 136 Cs from the small mass-difference (90 keV/c2 )
+to the possibility to study RDTs. Since the probability of such      contaminant of 136 Xe, and isomeric ion separation of 136 Cs
+a detour transition is proportional to (E ∗ − Eγ )−2 [25], where     from its co-produced low-lying isomeric state at 518 keV.
+Eγ is the energy of the emitted gamma ray, a transition with an
+ultra-low negative Q value would make the RDT a relatively
+strong channel and thus easier to detect.
+                                                                                    II.   EXPERIMENTAL METHOD
+   Special attention is given to possible alterations in neutrino-
+capture cross sections of low-energy neutrinos, for example
+those from the Sun, by the more precise Q-value measure-                The measurement was performed at the Ion Guide Iso-
+ments. Of interest are the charged-current νe +136 Xe (0+ )→         tope Separator On-Line facility (IGISOL) [33] with the
+136 Cs∗ +e− neutrino-capture cross sections for the solar 7 Be,      JYFLTRAP double Penning trap mass spectrometer [34, 35]
+pep, and CNO neutrinos where our improved threshold value            at the University of Jyväskylä, Finland. A schematic view of
+could alter the cross sections and thus the detection potential      the experimental setup is shown in Fig. 1. The two ion species
+of these neutrinos in xenon-based solar-neutrino observatories       of the decay pair, 136 Cs and 136 Ba, were produced by irradiat-
+[26].                                                                ing a natural uranium target foil with a few µA proton beam
+                                                                     at 30 MeV from the the K-130 cyclotron. The produced ions
+   In summary, a precise and accurate determination of the           were stopped and thermalized in a helium-filled gas cell, and
+transition Q value is extremely important to validate the pos-       extracted out with the gas flow and electric fields via a sex-
+sible further usage of low Q-value-decay candidate transitions       tupole ion guide [36]. The extracted ions were accelerated
+in the context of searches for the absolute (anti)neutrino mass      to 30 keV of energy and transported further to the 55◦ dipole
+scale or for radiative “detour” transitions. Also implications       magnet having a mass resolving power of M/∆M ∼ 500. This
+for the low-energy solar-neutrino detection could potentially        allows isobaric separation to select only ions with A/q = 136,
+be of relevance. The allowed transition 136 Cs (5+ , t1/2 ∼ 13       including 136 Cs, 136m Cs, 136 Xe, 136 Ba, 136 Te and 136 I that are
+days) → 136 Ba∗ (4+ , 2544.481(24) keV [27]), is of paramount        all produced in the fission reaction. The ions are then de-
+interest for the antineutrino-mass studies because of its small      livered to a radiofrequency quadrupole cooler-buncher [37],
+gs-to-es Q value Q∗β − (= Q0β − − E ∗ ) of 3.7(19) keV [28]. This    where they are accumulated, cooled and bunched prior to
+transition is proposed to be one of the most promising candi-        sending the bunches to the JYFLTRAP double Penning trap
+dates for neutrino mass determination [23]. The Q∗β − value          mass spectrometer for further purification and the final mass-
+for this transition can be deduced from the sub-keV-precision        difference measurements.
+energy-level E∗ data in [27] and the gs-to-gs Q value of                JYFLTRAP consists of two cylindrical Penning traps in a
+2548.2(19) keV from AME2020 [28]. The gs-to-gs Q value               7 T magnetic field. The first trap (purification trap) is filled
+of 136 Cs in AME2020 is evaluated primarily using data from          with helium buffer gas and is used for isobaric purification
+two 136 Cs(β − )136 Ba-decay experiments performed more than         via the buffer-gas cooling technique [41]. This technique can
+60 years ago [29, 30]. Previous studies have already demon-          provide a mass purification with a resolving power of around
+                                                                                                                                                                          3
+
+                                                                            the A/q = 136 ion species.
+                                                          4                    For the preparation of clean samples of 136 Cs+ decay-
+                         2          3                                       parent ions, higher resolving power is needed. As indicated
+               1                                                            in Fig. 3, the selection frequencies to center ions of 136 Cs,
+                                                                            136m Cs, 136 Xe are too close to completely separate them from
+
+                                                                  5         each other. In this case, the Ramsey cleaning technique [38] is
+                                                                            employed right after the sideband buffer-gas cooling. Due to
+FIG. 1. (Color online). Schematic view of the IGISOL facility. The          the closeness in mass of 136 Cs+ to both 136m Cs+ and 136 Xe+ ,
+136 Cs+ and 136 Ba+ ions were produced with proton-induced fission          it is still challenging by the use of the conventional Ramsey
+reactions on a natural uranium target within the IGISOL target cham-        cleaning technique [38] to completely purify the ion sample
+ber (1). The online beam was selected with an electrostatic kicker          of 136 Cs+ . Here we introduce a new cleaning scheme, which
+(2) and the dipole magnet (3) was used to transport only ions with          relies on scanning the dipolar excitation (so-called cleaning
+A/q = 136. The ion cooling and bunching was carried out in the              excitation) frequency over the ν+ frequency of the ion species
+RFQ cooler-buncher (4) and the final Q-value and mass measure-              present in the precision trap while applying the phase-imaging
+ment was performed with the JYFLTRAP Penning trap setup (5).                ion-cyclotron-resonance (PI-ICR) technique [39, 40] to iden-
+                                                                            tify which ions are ultimately transmitted.
+                   RFQ         PURIFICATION        PRECISION                   The dipolar excitation was applied as two 22-ms fringes in-
+                                   TRAP              TRAP                   terrupted for 762 ms. Depending on the applied frequency,
+              accumulation                           isomeric               the ions are left with different cyclotron motion amplitude. If
+                                  isobaric
+                 cooling                              cleaning
+                                  cleaning                                  this amplitude is high enough, the ions will hit the electrode of
+                bunching                            [if needed]
+                                  re-cooling                                the diaphram between the two traps in the subsequent transfer
+                                 re-centering                               back to the first trap for re-cooling and centering. To assess
+                                                     PI-ICR
+                                                   measurement              the composition of the remaining ion bunch, the ions are trans-
+                                                                            ferred again to the precision trap where the PI-ICR method is
+                                                                            utilized.
+FIG. 2. (Color online). Schematic of the measurement cycle at                  The phase accumulation time in the PI-ICR identification
+JYFLTRAP [34, 38–40]. The purification trap is used for isobaric
+                                                                            was chosen to be 458 ms. This allowed sufficient angular sep-
+cleaning, and it is often sufficient to provide contaminant-free sam-
+ples in most of the cases studied. The precision trap is used for fur-
+                                                                            aration to unambiguously observe all three ion species. Fig. 4
+ther isomeric cleaning when higher resolving power is needed and            shows the dipolar excitation scan while gating on the well-
+final high-precision mass or Q-value measurements.                          resolved spots of different species. Setting the excitation fre-
+                                                                            quency to maximally transmit 136 Cs+ ions, the other two are,
+                                                                            if not completely, at least heavily suppressed. After the ver-
+         60                                                                 ification, the cleaning settings are locked and the final mass
+                     136Te              136I        136Xe      136Ba
+                                                    136Cs                   measurement with the PI-ICR technique commenced. The ac-
+                                                  136mCs
+         40                                                                 tual PI-ICR mass measurement was performed with phase ac-
+
+Counts
+                                                                            cumulation times chosen such that the spots of different ions
+                                                                            did not overlap and thus interfere with spot position fitting.
+         20
+                                                                                       Ramsey cleaning frequency scan            15          PI-ICR identification
+                                                                                     25 (a)                                           (b)
+         0     60        40        20      0      20          40       60
+                                                                                                             136 Cs                                             136Cs
+
+                                                                                     20
+                                                                                                              136Xe              10                             136Xe
+                              Frequency - 790665.0 (Hz)                                                       136Csm                                            136mCs
+                                                                                                                                  5
+                                                                                     15                                                                   Center
+FIG. 3. (Color online). Detected number of ions downstream from             Counts   10                                 Y (mm)    0
+the PTMS as a function of quadrupole excitation frequency in the                                                                  5
+purification trap. The vertical lines in various colors indicate the ex-              5
+citation frequency to be applied for the selection of the corresponding                                                          10
+ion species of singly-charged ions of mass A = 136.                                   0                                          15
+                                                                                          0       1        2        3                       10        0              10
+                                                                                           Frequency -789030.95 (Hz)                               X (mm)
+
+105 . For higher mass resolving power, the Ramsey cleaning                  FIG. 4. (Color online). A Ramsey-type dipole excitation frequency
+method [38] can be employed. Fig. 2 shows the schematic                     scan (a) with a 22 ms (On) - 762 ms (Off) - 22 ms (On) excitation
+diagram of the steps employed prior to the actual mass and                  pattern in the second trap gated by the PI-ICR identification (458
+Q-value measurements in the second trap (precision trap).                   ms phase accumulation time) plot (b). The used angular gates are
+   In this experiment, a purified sample of decay-daughter ions             highlighted. The vertical dashed line shows the optimal frequency to
+136 Ba+ was prepared with the buffer-gas cooling technique,                 transmit 136 Cs ions while suppressing the others.
+which was enough to remove all other ion species. This is
+shown in Fig. 3, where the mass-sensitive quadrupole excita-                 The PI-ICR technique used in this work for the Q value
+tion frequency was scanned over the resonance frequencies of                measurement is the state-of-the-art Penning trap mass mea-
+                                                                                                                                                                    4
+
+surement technique for short-lived ions [39, 42, 43]. This          as it is on the order of a few eV [44] and R is off from unity
+technique allows extraction of the free-space ion-cyclotron         by less than 10−4 . Since both the parent and daughter have
+frequency                                                           the same A/q, mass-dependent shifts effectively become in-
+                                                                    ferior compared to the statistical uncertainty achieved in the
+                                 1 q                                measurements. Moreover, due to the very small relative mass
+                         νc =        B,                      (1)
+                                2π m                                difference of the parent and daughter (∆M/M < 10−4 ), the
+                                                                    contribution of the uncertainty to the Q value from the mass
+where q is the charge of the ion, m the mass and B the mag-
+                                                                    uncertainty of the reference (daughter), 0.24 keV/c2 , can be
+netic field of the trap, through observation of the final mo-
+                                                                    neglected.
+tional phase of the ions. The measurement begins by ini-
+tial excitation of cyclotron motion of the ions with a short                                                                                               counts
+(∼ 1ms) dipolar pulse at the ν+ frequency. This is followed                     20   136Cs+                              20   136Cs+
+                                                                                                                                                               30
+by a cyclotron-to-magnetron motion quadrupolar conversion                                                                                                      28
+                                                                                                                                                               26
+pulse at frequency νc . Finally, ions are extracted from the trap               15                                       15                                    24
+                                                                                                                                                               22
+to be detected with the position-sensitive MCP detector.                                                                                                       20
+                                                                                10                                       10
+                                                                       Y (mm)                                     (mm)
+                                                                                                                Y (mm)
+                                                                                                                                                               18
+   The quadrupolar conversion pulse needs to be applied with                                                                                                   16
+                                                                                 5                     Mag.              5                                     14
+two different delay times while keeping the overall cycle                                              motion                                                  12
+                                                                                                                                                   Cyc.        10
+identical. One short delay is used to record the so-called                                        !−                                       !+     motion       8
+                                                                                 0                                       0                                     6
+magnetron phase and the other, longer, for the cyclotron                                                                            Center spot
+                                                                                                                                                               4
+phase. The delay difference of these settings define the                        -5                                       -5                                    2
+                                                                                              Center                                                           0
+phase-accumulation time tacc . The cycle is described in de-
+                                                                                     -10   -5   0  5                          -10    -5   0   5
+tail in [39, 40]. The phase angle detected between the two cy-                              X (mm)
+                                                                                              (mm)
+                                                                                           X                                          XX(mm)
+                                                                                                                                         (mm)
+cles with respect to the center spot is αc = α+ -α− , where α+
+and α− are the polar angles of the cyclotron and magnetron
+                                                                    FIG. 5. (Color online). 136 Cs+ ion spots of center, cyclotron phase
+motion phases. The cyclotron frequency νc is derived from:          and magnetron phase on the 2-dimensional position-sensitive MCP
+                                                                    detector after a PI-ICR excitation pattern with an accumulation time
+                              αc + 2πnc                             of 458 ms. The magnetron phase spot along with a center spot is
+                       νc =             ,                    (2)
+                                2πtacc                              illustrated on the left and the cyclotron phase spot on the right. The
+                                                                    cyclotron frequency νc is deduced from angle difference between
+where nc is the number of complete revolutions of the mea-          the two spots relative to the center spot. The color bar indicates the
+sured ions during the phase accumulation time tacc . Two dif-       number of detected ions for each pixel.
+ferent accumulation times, 458 ms and 428 ms, were used in
+this measurement. These times were chosen to ensure contam-
+inant ions (especially 136m Cs and 136 Xe for 136 Cs frequency
+determination) do not appear on the same angle with the ion         TABLE I. Mean cyclotron frequency ratio R between the daughter
+of interest in case of leakage from the trap.                       136 Ba (0+ ) and parent 136 Cs (5+ ) nuclei, Q − values (in keV) and
+                                                                                                                  β
+   The excitation time was fine-tuned to be multiple integers       the mass-excess (in keV/c2 ) of parent nuclei determined in this work
+of νc period such that the angle αc did not exceed a few de-        in comparison with the AME2020 values [28].
+grees. This reduces the shift in the νc measurement due to
+the conversion of the cyclotron motion to magnetron motion                                                                                           mass-excess
+                                                                                                       R                            Qβ −
+and the possible distortion of the ion-motion projection onto                                                                                       ( 136 Cs (5+
+                                                                                                                                                               g.s. ))
+the detector to a level well below 10−10 [42]. Additionally,        AME2020                                                    2548.2(19)           -86338.9 (19)
+the start time of the initial cyclotron motion excitation was       This Work              1.000 020 039 1(35)                2536.83(45)           -86350.09(54)
+scanned over one magnetron period and the extraction delay
+was varied over one cyclotron period to account for any resid-
+ual magnetron and cyclotron motion that could shift the dif-
+ferent spots. An example of phase spots collected is shown in
+Fig. 5. In total, ∼ 13 h of data was collected in interleaved νc                           III.    RESULTS AND DISCUSSION
+measurements of 136 Cs+ and 136 Ba+ ions.
+   The Qβ − value can be derived using the cyclotron fre-              In total, 13.5 hours of PI-ICR measurement data with two
+quency ratio of the measured ion pair:                              different accumulation times were recorded. The full se-
+                                                                    quence, consisting of measurement of magnetron phase, cy-
+Qβ − = (M p − Md )c2 = (R − 1)(Md − qme )c2 + (R · Bd − B p ),      clotron phase and center spots required about 3 minutes to
+                                                            (3)     complete. This was sequentially repeated for both ion species
+where M p and Md are the masses of the parent (136 Cs+ ) and        136 Cs+ and 136 Ba+ . In the analysis, the position of each
+daughter (136 Ba+ ) atoms, respectively, and R their cyclotron      spot was fitted with the maximum-likelihood method. A few
+                  νc,d
+frequency ratio ( νc,m ) for singly-charged ions (q = 1). me is     rounds were summed to have a reasonable number of detected
+the mass of an electron. B p and Bd are the electron binding        ions for fitting. The phase angles were calculated accordingly
+energies of the parent and daughter atoms, which is neglected       based on the determined positions of the phases to deduce
+                                                                                                                                                                                              5
+
+                                                                                                                 15                                                         2555
+                                                                                                                                                AME2020
+TABLE II. Potential candidate transitions of initial state of parent nu-                                                                         this work
+
+
+
+
+                                                                                                      -
+cleus 136 Cs (5+ , ground state), to the excited states of daughter 136 Ba                                                                            data
+with ultra-low Q values. The first column gives the spin and parity of                                           10                                                         2550
+excited final state of 136 Ba for the low Q-value transition. The sec-
+
+
+
+
+                                                                              νc(136Ba+)/νc(136Cs+) - R (10-8)
+ond column gives the decay type. The third column gives the derived                                                                                                         2545
+decay Q∗β − value in units of keV from literature (Lit.) [28] and the                                             5
+
+                                                                                                                                                                                    Q (keV)
+fourth column from this work (new). The fifth column gives the ex-                                                                                                          2540
+perimental excitation energy with the experimental uncertainty [27]
+                                                                                                                  0
+in units of keV. The last column shows the confidence (σ ) of the Q                                                                                                         2535
+value being non-zero. A negative value indicates a negative Q value.
+1st FU represents 1st forbidden unique.                                                                           -5                                                        2530
+Final state                  Q∗β −       Q∗β −                    Q/δ Q
+            Decay type                                 E∗
+ of 136 Ba                   (Lit.)     (new)                     (new)                                          -10                                                        2525
+4+             allowed      3.7(19) -7.65(45) 2544.481(24)          -17                                                0                  10                  20
+3−              1st FU     15.5(19) 4.18(45) 2532.653(23)            9                                                             Number of measurement
+
+                                                                             FIG. 6. (Color online). The deviation (left axis) of the individu-
+                                                                             ally measured cyclotron frequency ratios R (νc (136 Ba+ )/νc (136 Cs+ ))
+the νc frequency of each ion species. The νc of the daugh-
+                                                                             from the measured value R and (right axis)) Q values in this work
+ter 136 Ba+ as a reference was linearly interpolated to the time             compared to value adopted from AME2020 [28, 48]. The red points
+of the measurement of the parent 136 Cs+ to deduce the cy-                   with uncertainties are measured individual data collected in 4 differ-
+clotron frequency ratio R. Ion bunches containing no more                    ent time slots, which are separated with vertical brown dashed lines.
+than five detected ions were considered in the data analysis                 The weighted average value from this work R = 1.000 020 039 1(35)
+in order to reduce a possible cyclotron frequency shift due                  is illustrated by the horizontal solid red line with its 1σ uncertainty
+to ion-ion interactions [45, 46]. The count-rate related fre-                band. The dashed blue line is the value in AME2020 with its 1σ un-
+quency shifts were not observed in the analysis. The tem-                    certainty area shaded in blue.
+poral fluctuation of the magnetic field has been measured to
+be δB (νc )/νc = ∆t × 2.01(25) × 10−12 /min [40], where ∆t                                                                 136Cs                              136Ba
+is the time interval between two consecutive reference mea-
+                                                                                                                                                  4+
+surements. Contribution of temporal fluctuations of the mag-
+netic field to the final frequency ratio uncertainty was less than                                                                                      𝟒"
+                                                                                                                                                       𝑸𝜷! (new)
+10−10 . The frequency shifts in the PI-ICR measurement due
+                                                                                                                 5+                (gs)
+to ion image distortions, which were well below the statistical                                                                                          𝟑!           𝟒"
+                                                                                                                              13.01(5) d               𝑸𝜷! (new) 𝑸𝜷!
+uncertainty, were ignored in the calculation of the final un-                                                                              𝜷!
+certainty. The weighted mean ratio R of all single ratios was                                                                                     3-                         4+
+calculated along with the inner and outer errors to deduce the
+                                                                                                                                                                            𝟑!
+Birge rato [47]. The maximum of the inner and outer errors                                                                                                                 𝑸𝜷!
+was taken as the weight to calculate R. The determination of                                                                𝑸𝟎𝜷!
+Qβ − from R depends on the measured cyclotron frequency νc
+via Eq. 3. In Fig. 6, results of the analysis including all data                                                                                                             3-
+with comparison to literature values are demonstrated. The
+final frequency ratio R with its uncertainty as well as the cor-                                                                                       0+                    (gs)
+responding Q value are R = 1.000 020 039 1(35) and Qβ − =                                                                                                                  stable
+2536.83(45) keV, respectively.
+   A comparison of our results with the literature values is                 FIG. 7. (Color online). Partial decay diagram for the 136 Cs ground
+tabulated in Table I. The mass-excess of the parent nucleus                  state to ground state and possible ultra-low Q-value excited states
+136 Cs (5+ ) was deduced to be -86350.09(54) keV. The gs-to-                 of 4+ and 3− in 136 Ba using Q values from AME2020 [28, 48] in
+gs Q value (Q0β − ), determined to be 2536.83(45) keV from                   comparison to this work. The levels drawn with solid lines show
+this work, is ∼4 times more precise than that derived from                   the the excited states with the Q values from AME2020 and dashed
+                                                                             lines from the refined Q values in this work (new). The hatched
+the evaluated masses in AME2020 [28, 48]. The new Q0β −
+                                                                             areas (in blue for the 3− and in red for the 4+ state) illustrate the
+value has a deviation of -11.4(20) keV from the AME2020                      corresponding 1σ uncertainty in the Q values. Table II lists the Q
+value and is ∼6σ smaller. The high-precision β − decay en-                   values in detail.
+ergy from this work, together with the nuclear energy level
+data from [27] of the excited states of 136 Ba as tabulated in
+Table II, was used to determine gs-to-es Q value (Q∗β − ) of                 Table II. Our results confirm that the decay of the ground-state
+these two states, see Fig 7. The calculated Q values of poten-               of 136 Cs to the 4+ excited state in 136 Ba with an excitation en-
+tial candidate transitions of the ground state of parent nuclei              ergy of 2544.481(24) keV is energetically forbidden. The Qβ −
+136 Cs to the excited states of daughter 136 Ba are tabulated in             value is negative with ∼ 17σ confidence. The decay channel
+                                                                                                                                           6
+
+to the 3− excited state at 2532.653(23) keV, having a refined               and a relatively large cross section due to the sizable Gamow-
+Q value of 4.18(45) keV, is energetically allowed and serves                Teller transition strengths connecting the 0+ 136 Xe ground
+as a possible low Q-value transition to be used for neutrino-               state and the lowest-lying 1+ excited states of 136 Cs. The
+mass determination. The unexpectedly large deviation of the                 signal generated in the detector is the combination of the out-
+Q0β − , which lowers the gs-to-es Q value of 15.5(19) keV by                going electron and any γ rays or conversion electrons emit-
+more than 10 keV for the excited state of 2532.653(23) keV,                 ted as the Cs nucleus relaxes to its ground state. Recently,
+makes the decay to this state of considerable interest.                     many new low-lying states in 136 Cs have been identified, sev-
+                                                                            eral of which are isomeric and potentially can be used in
+                                 3.5    4              4.5     5
+                                                                            filtering events [56]. As the reaction threshold Q of 136 Xe
+                             6                                     6
+                                                                            is low enough (lowest among all naturally occurring isotope
+                                                                            of xenon), this reaction can be used to search for neutrinos
+                             5                                     5
+                                                                            from the solar carbon-nitrogen-oxygen (CNO) cycle [57, 58],
+                                                                            and can also provide a unique measurement of 7 Be neutri-
+
+
+
+    Half−life (1012 years)
+                             4                                     4
+                                                                            nos, which may enable novel measurements of temperature of
+                                                                            the solar core [59]. With the mass excess of 136 Cs from our
+                             3                                     3
+                                                                            measurements combined with the precise mass value of 136 Xe
+                             2                                     2
+                                                                            measured at FSU Penning trap [28, 48, 60], we refined the Q
+                                                                            value to be 79.1(5) keV. This value is 11.2(19) keV lower than
+                             1                                     1
+                                                                            the evaluated value from AME2020, which will increase the
+                                                                            solar neutrino capture rates in the CC neutrino capture pro-
+                             0                                     0
+                                                                            cess. The same final state of 136 Cs with a lower Q value will
+                                 3.5    4              4.5     5
+                                       Q−value (keV)
+                                                                            indicate a higher sensitivity to search for CC absorption of
+                                                                            MeV-scale fermionic dark matter on nuclei as well [57, 61].
+FIG. 8. (Color online). Theoretical estimate for the partial half-life of
+                                                                                The νe +136 Xe (0+ )→ 136 Cs∗ +e− neutrino capture process
+the first-forbidden unique transition 136 Cs(5+        136 Ba(3− ) with a   to the two lowest-lying 1+ states of 136 Cs has been studied
+                                              g.s. ) →
+Q-value of 4.18(45) keV. The shaded area represents a 1σ uncertainty        earlier in Ref. [26]. The wave functions of the initial and fi-
+for a given Q value, while the horizontal error bar represents the 1σ       nal states were computed in the nuclear shell model. Here we
+uncertainty of the Q value, and the vertical error bar the 1σ nuclear       update the cross sections with the new Q value for a set of
+structure uncertainty for the best estimate of the Q value.                 neutrino energies relevant to solar 7 Be, pep, and CNO neu-
+                                                                            trinos. The results are shown in Table III. The new lower
+   The partial half-life of the transition, which is of first-              threshold will result in event rates roughly two to four per-
+forbidden unique type, can be estimated with a microscopic                  cent higher than the old threshold for the given final states and
+nuclear model. It depends on the Q value through a phase-                   listed species of solar neutrinos.
+space factor and on nuclear structure through the involved
+nuclear matrix element (NME). The relevant NME was cal-
+culated using the nuclear shell model in the full 0g9/2 −                                        IV.   CONCLUSION
+1d − 2s − 0h11/2 model space using the effective interaction
+SN100PN [49]. The calculation was carried out using the                        A new scheme of preparing mono-isotopic samples of 136 Cs
+shell-model code NUSHELLX@MSU [50]. To account for                          and 136 Ba, based on the coupling of the Ramsey cleaning
+the well-known problem of the shell model, underestimation                  method and the PI-ICR technique to enhance the separation
+of the half-lives of beta-decay transitions [51], we adopt an               capability of JYFLTRAP, has been employed. A direct high-
+effective value of the axial-vector coupling constant geff A =1,            precision ground-state to ground-state β − decay Q-value mea-
+while the 1σ uncertainties related to the shell-model calcula-              surement of 136 Cs (5+ )→136 Ba (0+ ) was performed using the
+tion are estimated by varying geff
+                                 A between 0.8 and 1.2 (see,                PI-ICR technique at the JYFLTRAP double Penning trap mass
+e.g., [51]). The phase-space factor was calculated using ex-                spectrometer. A Q value of 2536.83(45) keV was obtained
+act Dirac electron wave functions with finite nuclear size and              and its precision is improved by a factor of four. A discrep-
+electron screening as was previously done for double β decays               ancy of around 6 standard deviations is found compared to the
+[52] and allowed β decay [20]. The used formalism for cal-                  adopted value in the AME2020. We confirm that one of the
+culating phase-space factors for first-forbidden unique transi-             two potential ultra-low Q-value β − -decay transitions, 136 Cs
+tions was adopted from [53]. The resulting theoretical half-                (5+ )→136 Ba∗ (4+ , 2544.481(24) keV), is energetically forbid-
+life estimate is 2.1+1.6     12
+                    −0.8 × 10 yr. The half-life as a function of            den at the 17σ level. This finding underlines the need to mea-
+Q value is presented in Fig. 8. The best estimate corresponds               sure the Q values to high precision before attempts to detect
+to a branching ratio of about 1.7 × 10−12 %.                                such possible low Q-value decay branches is made with the
+   As an isotope which undergoes double β decay, 136 Xe is                  goal to realize these decays for neutrino mass determination.
+particularly well-suited as a target for study of the charged-              While the negative Q values exclude the use of this transi-
+current (CC) neutrino capture process νe +136 Xe(0+ )→                      tion to study neutrino mass, the small negative Q values could
+136 Cs∗ +e− [54, 55]. It features a low reaction threshold of               make it a candidate for the study of β -γ detour transitions pro-
+Q = 90.3(19) keV (mass difference from AME2020 [28, 48])                    ceeding via virtual states. Moreover, we verify that another
+                                                                                                                                            7
+
+                                                                        transition, 136 Cs (5+ )→136 Ba∗ (3− , 2532.653(23) keV), as a
+TABLE III. Total cross sections of the νe +136 Xe (0+ )→ 136 Cs∗ +e−    first-forbidden unique transition with a simple universal spec-
+neutrino capture process for the two lowest-lying 1+ final states of    tral shape, is positively allowed at a level of 9σ with a small
+136 Cs (column 1) with discrete neutrino energies (column 2) in a
+                                                                        low Q value and thus is a possible candidate for future neu-
+range relevant to solar 7 Be, pep, and CNO neutrinos. Results are
+shown for the new threshold 79.08 keV (column 3) and the old            trino mass determination experiment. The refined mass dif-
+threshold 90 keV as used in Ref. [26] (column 4). The calculations      ference of ground states of 136 Xe and 136 Cs indicates a higher
+were made in the nuclear shell model as described in Ref. [26].         sensitivity of 136 Xe as a target for study of charged-current
+                                                                        (CC) neutrino capture processes.
+   Final          Eν         NEW σtot (cm2 )        OLD σtot (cm2 )
+   state        (MeV)        (Q = 79.08 keV)         (Q = 90 keV)
+   1+
+    1             0.7          1.16 × 10−44          1.12 × 10−44
+(590 keV)         0.8          1.57 × 10−44          1.52 × 10−44
+                  0.9          2.06 × 10−44          2.00 × 10−44                           ACKNOWLEDGMENTS
+                  1.0          2.60 × 10−44          2.54 × 10−44
+                  1.1          3.21 × 10−44          3.14 × 10−44          We acknowledge the staff of the Accelerator Laboratory of
+                  1.2          3.88 × 10−44          3.80 × 10−44       University of Jyväskylä (JYFL-ACCLAB) for providing sta-
+                  1.3          4.60 × 10−44          4.52 × 10−44
+                                                                        ble online beam. We thank the support by the Academy of
+                  1.4          5.38 × 10−44          5.29 × 10−44
+                                                                        Finland under the Finnish Centre of Excellence Programme
+                                                                        2012-2017 (Nuclear and Accelerator Based Physics Research
+   1+
+    2             1.0          7.57 × 10−45          7.32 × 10−45
+(890 keV)         1.1          1.01 × 10−44          9.82 × 10−45
+                                                                        at JYFL) and projects No. 306980, 312544, 275389, 284516,
+                  1.2          1.30 × 10−44          1.27 × 10−44
+                                                                        295207, 314733, 315179, 327629, 320062 and 345869. The
+                  1.3          1.63 × 10−44          1.59 × 10−44       support by the EU Horizon 2020 research and innovation pro-
+                  1.4          1.99 × 10−44          1.95 × 10−44       gram under grant No. 771036 (ERC CoG MAIDEN) is ac-
+                  1.5          2.39 × 10−44          2.34 × 10−44       knowledged. This project has received funding from the Eu-
+                  1.6          2.81 × 10−44          2.76 × 10−44       ropean Union’s Horizon 2020 research and innovation pro-
+                  1.7          3.27 × 10−44          3.22 × 10−44       gramme under grant agreement No. 861198–LISA–H2020-
+                                                                        MSCA-ITN-2019.
+
+
+
+
+ [1] Y. Fukuda, T. Hayakawa, E. Ichihara, K. Inoue, K. Ishi-             [3] M. Gerbino and M. Lattanzi, Frontiers in Physics 5 (2018),
+     hara, H. Ishino, Y. Itow, T. Kajita, J. Kameda, S. Kasuga,              10.3389/fphy.2017.00070.
+     K. Kobayashi, Y. Kobayashi, Y. Koshio, M. Miura, M. Naka-           [4] J. Suhonen and O. Civitarese, Physics Reports 300, 123 (1998).
+     hata, S. Nakayama, A. Okada, K. Okumura, N. Sakurai, M. Sh-         [5] F. T. Avignone, S. R. Elliott, and J. Engel, Reviews of Modern
+     iozawa, Y. Suzuki, Y. Takeuchi, Y. Totsuka, S. Yamada, M. Earl,         Physics 80, 481 (2008), arXiv:0708.1033.
+     A. Habig, E. Kearns, M. D. Messier, K. Scholberg, J. L.             [6] H. Ejiri, J. Suhonen, and K. Zuber, Physics Reports 797, 1
+     Stone, L. R. Sulak, C. W. Walter, M. Goldhaber, T. Barszczxak,          (2019).
+     D. Casper, W. Gajewski, P. G. Halverson, J. Hsu, W. R. Kropp,       [7] M. Aker, A. Beglarian, J. Behrens, A. Berlev, U. Besserer,
+     L. R. Price, F. Reines, M. Smy, H. W. Sobel, M. R. Va-                  B. Bieringer, F. Block, B. Bornschein, L. Bornschein,
+     gins, K. S. Ganezer, W. E. Keig, R. W. Ellsworth, S. Tasaka,            M. Böttcher, T. Brunst, T. S. Caldwell, R. M. D. Carney, L. L.
+     J. W. Flanagan, A. Kibayashi, J. G. Learned, S. Matsuno,                Cascio, S. Chilingaryan, W. Choi, K. Debowski, M. Deffert,
+     V. J. Stenger, D. Takemori, T. Ishii, J. Kanzaki, T. Kobayashi,         M. Descher, D. D. Barrero, P. J. Doe, O. Dragoun, G. Drexlin,
+     S. Mine, K. Nakamura, K. Nishikawa, Y. Oyama, A. Sakai,                 K. Eitel, E. Ellinger, R. Engel, S. Enomoto, A. Felden, J. A.
+     M. Sakuda, O. Sasaki, S. Echigo, M. Kohama, A. T. Suzuki,               Formaggio, F. M. Fränkle, G. B. Franklin, F. Friedel, A. Fulst,
+     T. J. Haines, E. Blaufuss, B. K. Kim, R. Sanford, R. Svo-               K. Gauda, W. Gil, F. Glück, R. Grössle, R. Gumbsheimer,
+     boda, M. L. Chen, Z. Conner, J. A. Goodman, G. W. Sulli-                V. Gupta, T. Höhn, V. Hannen, N. Haußmann, K. Helbing,
+     van, J. Hill, C. K. Jung, K. Martens, C. Mauger, C. Mc Grew,            S. Hickford, R. Hiller, D. Hillesheimer, D. Hinz, T. Houdy,
+     E. Sharkey, B. Viren, C. Yanagisawa, W. Doki, K. Miyano,                A. Huber, A. Jansen, C. Karl, F. Kellerer, J. Kellerer, M. Klein,
+     H. Okazawa, C. Saji, M. Takahata, Y. Nagashima, M. Takita,              C. Köhler, L. Köllenberger, A. Kopmann, M. Korzeczek,
+     T. Yamaguchi, M. Yoshida, S. B. Kim, M. Etoh, K. Fu-                    A. Kovalík, B. Krasch, H. Krause, N. Kunka, T. Lasserre,
+     jita, A. Hasegawa, T. Hasegawa, S. Hatakeyama, T. Iwamoto,              T. L. Le, O. Lebeda, B. Lehnert, A. Lokhov, M. Machatschek,
+     M. Koga, T. Maruyama, H. Ogawa, J. Shirai, A. Suzuki,                   E. Malcherek, M. Mark, A. Marsteller, E. L. Martin, C. Melzer,
+     F. Tsushima, M. Koshiba, M. Nemoto, K. Nishijima, T. Fu-                A. Menshikov, S. Mertens, J. Mostafa, K. Müller, S. Niemes,
+     tagami, Y. Hayato, Y. Kanaya, K. Kaneyuki, Y. Watanabe,                 P. Oelpmann, D. S. Parno, A. W. P. Poon, J. M. L. Poy-
+     D. Kielczewska, R. A. Doyle, J. S. George, A. L. Stachyra, L. L.        ato, F. Priester, M. Röllig, C. Röttele, R. G. H. Robert-
+     Wai, R. J. Wilkes, and K. K. Young, Physical Review Letters             son, W. Rodejohann, C. Rodenbeck, M. Ryšavý, R. Sack,
+     81, 1562 (1998), arXiv:9807003 [hep-ex].                                A. Saenz, P. Schäfer, A. Schaller, L. Schimpf, K. Schlösser,
+ [2] SNO Collaboration, Physical Review Letters 89, 1 (2002),                M. Schlösser, L. Schlüter, S. Schneidewind, M. Schrank,
+     arXiv:0204008 [nucl-ex].                                                B. Schulz, A. Schwemmer, M. Šefĉík, V. Sibille, D. Sieg-
+                                                                             mann, M. Slezák, M. Steidl, M. Sturm, M. Sun, D. Tcherni-
+                                                                                                                                            8
+
+     akhovski, H. H. Telle, L. A. Thorne, T. Thümmler, N. Titov,             V. Virtanen, A. P. Weaver, and A. Zadvornaya, Phys. Rev. C
+     I. Tkachev, K. Urban, K. Valerius, D. Vénos, A. P. V. Hernán-           106, 015502 (2022).
+     dez, C. Weinheimer, S. Welte, J. Wendel, J. F. Wilkerson,          [22] M. Ramalho, Z. Ge, T. Eronen, D. A. Nesterenko, J. Jaati-
+     J. Wolf, S. Wüstling, W. Xu, Y. R. Yen, S. Zadoroghny, and              nen, A. Jokinen, A. Kankainen, J. Kostensalo, J. Kotila, M. I.
+     G. Zeller, Nature Physics 18, 160 (2022).                               Krivoruchenko, J. Suhonen, K. S. Tyrin, and V. Virtanen, Phys.
+ [8] C. Velte, F. Ahrens, A. Barth, K. Blaum, M. Braß, M. Door,              Rev. C 106, 015501 (2022).
+     H. Dorrer, C. E. Düllmann, S. Eliseev, C. Enss, P. Fil-            [23] D. K. Keblbeck, R. Bhandari, N. D. Gamage, M. Horana Gam-
+     ianin, A. Fleischmann, L. Gastaldo, A. Goeggelmann, T. D.               age, K. G. Leach, X. Mougeot, and M. Redshaw, Phys. Rev. C
+     Goodacre, M. W. Haverkort, D. Hengstler, J. Jochum, K. John-            107, 015504 (2023).
+     ston, M. Keller, S. Kempf, T. Kieck, C. M. König, U. Köster,       [24] M. Pfützner, K. Pachucki, and J. Żylicz, Physical Review C 92,
+     K. Kromer, F. Mantegazzini, B. Marsh, Y. N. Novikov, F. Pique-          044305 (2015).
+     mal, C. Riccio, D. Richter, A. Rischka, S. Rothe, R. X.            [25] C. L. Longmire, Phys. Rev. 75, 15 (1949).
+     Schüssler, C. Schweiger, T. Stora, M. Wegner, K. Wendt,            [26] S. Haselschwardt, B. Lenardo, P. Pirinen, and J. Suhonen,
+     M. Zampaolo, and K. Zuber, The European Physical Journal                Phys. Rev. D 102, 072009 (2020).
+     C 79 (2019), 10.1140/epjc/s10052-019-7513-x.                       [27] “National nuclear data center,” Available at https://www.
+ [9] E. Ferri, D. Bagliani, M. Biasotti, G. Ceruti, D. Corsini,              nndc.bnl.gov/ (2020/4/7) (2021).
+     M. Faverzani, F. Gatti, A. Giachero, C. Gotti, C. Kilbourne,       [28] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi, Chi-
+     A. Kling, M. Maino, P. Manfrinetti, A. Nucciotti, G. Pessina,           nese Physics C 45, 030003 (2021).
+     G. Pizzigoni, M. Ribeiro Gomes, and M. Sisti, Physics Proce-       [29] J. L. Olsen and G. D. O’Kelley, Phys. Rev. 95, 1539 (1954).
+     dia 61, 227 (2015).                                                [30] R. Reising and B. Pate, Nuclear Physics 65, 609 (1965).
+[10] E. G. Myers, A. Wagner, H. Kracke, and B. A. Wes-                  [31] D. Fink, J. Barea, D. Beck, K. Blaum, C. Böhm, C. Borgmann,
+     son, Physical Review Letters 114 (2015), 10.1103/Phys-                  M. Breitenfeldt, F. Herfurth, A. Herlert, J. Kotila, M. Kowalska,
+     RevLett.114.013003.                                                     S. Kreim, D. Lunney, S. Naimi, M. Rosenbusch, S. Schwarz,
+[11] M. Redshaw, The European Physical Journal A 59, 18 (2023).              L. Schweikhard, F. Šimkovic, J. Stanja, and K. Zuber, Physical
+[12] M. Haaranen and J. Suhonen, The European Physical Journal A             Review Letters 108, 1 (2012).
+     49, 1 (2013).                                                      [32] D. A. Nesterenko, L. Canete, T. Eronen, A. Jokinen,
+[13] J. Suhonen, Physica Scripta 89, 54032 (2014).                           A. Kankainen, Y. N. Novikov, S. Rinta-Antila, A. de Roubin,
+[14] R. Sandler, G. Bollen, N. D. Gamage, A. Hamaker, C. Izzo,               and M. Vilen, International Journal of Mass Spectrometry 435,
+     D. Puentes, M. Redshaw, R. Ringle, and I. Yandow, Physical              204 (2019).
+     Review C 100, 1 (2019), arXiv:1906.03335.                          [33] I. D. Moore, T. Eronen, D. Gorelov, J. Hakala, A. Jokinen,
+[15] J. Karthein, D. Atanasov, K. Blaum, S. Eliseev, P. Filianin,            A. Kankainen, V. S. Kolhinen, J. Koponen, H. Penttilä, I. Poh-
+     D. Lunney, V. Manea, M. Mougeot, D. Neidherr, Y. Novikov,               jalainen, M. Reponen, J. Rissanen, A. Saastamoinen, S. Rinta-
+     L. Schweikhard, A. Welker, F. Wienholtz, and K. Zuber, Hy-              Antila, V. Sonnenschein, and J. Äystö, Nuclear Instruments
+     perfine Interactions 240, 1 (2019), arXiv:1905.05510.                   and Methods in Physics Research, Section B: Beam Interac-
+[16] A. De Roubin, J. Kostensalo, T. Eronen, L. Canete, R. P. De             tions with Materials and Atoms 317, 208 (2013).
+     Groote, A. Jokinen, A. Kankainen, D. A. Nesterenko, I. D.          [34] T. Eronen and J. C. Hardy, European Physical Journal A 48, 1
+     Moore, S. Rinta-Antila, J. Suhonen, and M. Vilén, Physical              (2012).
+     Review Letters 124, 1 (2020), arXiv:2002.08282.                    [35] V. S. Kolhinen, T. Eronen, D. Gorelov, J. Hakala, A. Joki-
+[17] Z. Ge, T. Eronen, A. de Roubin, D. A. Nesterenko, M. Hukka-             nen, K. Jokiranta, A. Kankainen, M. Koikkalainen, J. Kopo-
+     nen, O. Beliuskina, R. de Groote, S. Geldhof, W. Gins,                  nen, H. Kulmala, M. Lantz, A. Mattera, I. D. Moore, H. Pent-
+     A. Kankainen, A. Koszorús, J. Kotila, J. Kostensalo, I. D.              tilä, T. Pikkarainen, I. Pohjlainen, M. Reponen, S. Rinta-Antila,
+     Moore, A. Raggio, S. Rinta-Antila, J. Suhonen, V. Virtanen,             J. Rissanen, C. Rodríguez Triguero, K. Rytkönen, A. Saasta-
+     A. P. Weaver, A. Zadvornaya, and A. Jokinen, Physical Review            moinen, A. Solders, V. Sonnenschein, and J. Äystö, Nuclear
+     C 103, 065502 (2021).                                                   Instruments and Methods in Physics Research, Section B: Beam
+[18] Z. Ge, T. Eronen, K. S. Tyrin, J. Kotila, J. Kostensalo, D. A.          Interactions with Materials and Atoms 317, 506 (2013).
+     Nesterenko, O. Beliuskina, R. de Groote, A. de Roubin,             [36] P. Karvonen, I. D. Moore, T. Sonoda, T. Kessler, H. Penttilä,
+     S. Geldhof, W. Gins, M. Hukkanen, A. Jokinen, A. Kankainen,             K. Peräjärvi, P. Ronkanen, and J. Äystö, Nuclear Instruments
+     A. Koszorús, M. I. Krivoruchenko, S. Kujanpää, I. D. Moore,             and Methods in Physics Research, Section B: Beam Interactions
+     A. Raggio, S. Rinta-Antila, J. Suhonen, V. Virtanen, A. P.              with Materials and Atoms 266, 4794 (2008).
+     Weaver, and A. Zadvornaya, Phys. Rev. Lett. 127, 272301            [37] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Campbell, and
+     (2021).                                                                 E. C. Cochrane, Nuclear Instruments and Methods in Physics
+[19] Z. Ge, T. Eronen, A. de Roubin, K. Tyrin, L. Canete, S. Geld-           Research, Section A: Accelerators, Spectrometers, Detectors
+     hof, A. Jokinen, A. Kankainen, J. Kostensalo, J. Kotila,                and Associated Equipment 469, 244 (2001).
+     M. Krivoruchenko, I. Moore, D. Nesterenko, J. Suhonen, and         [38] T. Eronen, V. V. Elomaa, U. Hager, J. Hakala, A. Jokinen,
+     M. Vilén, Physics Letters B 832, 137226 (2022).                         A. Kankainen, S. Rahaman, J. Rissanen, C. Weber, and
+[20] T. Eronen, Z. Ge, A. de Roubin, M. Ramalho, J. Kosten-                  J. Äystö, Acta Physica Polonica B 39, 445 (2008).
+     salo, J. Kotila, O. Beliushkina, C. Delafosse, S. Geldhof,         [39] D. A. Nesterenko, T. Eronen, A. Kankainen, L. Canete, A. Joki-
+     W. Gins, M. Hukkanen, A. Jokinen, A. Kankainen, I. Moore,               nen, I. D. Moore, H. Penttilä, S. Rinta-Antila, A. de Roubin,
+     D. Nesterenko, M. Stryjczyk, and J. Suhonen, Physics Letters            and M. Vilen, European Physical Journal A 54, 0 (2018).
+     B 830, 137135 (2022).                                              [40] D. A. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, and
+[21] Z. Ge, T. Eronen, A. de Roubin, J. Kostensalo, J. Suhonen,              M. Vilen, Eur. Phys. J. A 57, 302 (2021).
+     D. A. Nesterenko, O. Beliuskina, R. de Groote, C. Delafosse,       [41] G. Savard, S. Becker, G. Bollen, H. J. Kluge, R. B. Moore,
+     S. Geldhof, W. Gins, M. Hukkanen, A. Jokinen, A. Kankainen,             T. Otto, L. Schweikhard, H. Stolzenberg, and U. Wiess, Physics
+     J. Kotila, A. Koszorús, I. D. Moore, A. Raggio, S. Rinta-Antila,        Letters A 158, 247 (1991).
+                                                                                                                                         9
+
+[42] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese, T. Ero-      [55] R. S. Raghavan, Phys. Rev. Lett. 78, 3618 (1997).
+     nen, M. Goncharov, M. Höcker, J. Ketter, E. M. Ramirez,          [56] S. J. Haselschwardt, B. G. Lenardo, T. Daniels, S. W. Finch,
+     D. A. Nesterenko, Y. N. Novikov, and L. Schweikhard, Ap-              F. Q. L. Friesen, C. R. Howell, C. R. Malone, E. Mancil, and
+     plied Physics B: Lasers and Optics 114, 107 (2014).                   W. Tornow, “Observation of low-lying isomeric states in 136 cs:
+[43] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Goncharov,              a new avenue for dark matter and solar neutrino detection in
+     E. Minaya Ramirez, D. A. Nesterenko, Y. N. Novikov, and               xenon detectors,” (2023), arXiv:2301.11893 [nucl-ex].
+     L. Schweikhard, Physical Review Letters 110, 82501 (2013).       [57] J. L. Newstead, L. E. Strigari, and R. F. Lang, Phys. Rev. D 99,
+[44] A. Kramida, Yu. Ralchenko, J. Reader, and and NIST ASD                043006 (2019).
+     Team, NIST Atomic Spectra Database (ver. 5.8), [Online].         [58] S. Appel, Z. Bagdasarian, D. Basilico, G. Bellini, J. Benziger,
+     Available: https://physics.nist.gov/asd [2021,                        R. Biondi, B. Caccianiga, F. Calaprice, A. Caminata, P. Cav-
+     January 19]. National Institute of Standards and Technology,          alcante, A. Chepurnov, D. D’Angelo, A. Derbin, A. Di Giac-
+     Gaithersburg, MD. (2020).                                             into, V. Di Marcello, X. F. Ding, A. Di Ludovico, L. Di Noto,
+[45] A. Kellerbauer, K. Blaum, G. Bollen, F. Herfurth, H. J.               I. Drachnev, D. Franco, C. Galbiati, C. Ghiano, M. Gi-
+     Kluge, M. Kuckein, E. Sauvan, C. Scheidenberger, and                  ammarchi, A. Goretti, A. S. Göttel, M. Gromov, D. Guffanti,
+     L. Schweikhard, European Physical Journal D 22, 53 (2003).            A. Ianni, A. Ianni, A. Jany, V. Kobychev, G. Korga, S. Ku-
+[46] C. Roux, K. Blaum, M. Block, C. Droese, S. Eliseev, M. Gon-           maran, M. Laubenstein, E. Litvinovich, P. Lombardi, I. Lom-
+     charov, F. Herfurth, E. M. Ramirez, D. A. Nesterenko, Y. N.           skaya, L. Ludhova, G. Lukyanchenko, I. Machulin, J. Martyn,
+     Novikov, and L. Schweikhard, The European Physical Journal            E. Meroni, L. Miramonti, M. Misiaszek, V. Muratova, R. Nug-
+     D 67, 1 (2013).                                                       manov, L. Oberauer, V. Orekhov, F. Ortica, M. Pallavicini,
+[47] R. T. Birge, Physical Review 40, 207 (1932).                          L. Papp, L. Pelicci, O. Penek, L. Pietrofaccia, N. Pilipenko,
+[48] W. Huang, M. Wang, F. Kondev, G. Audi, and S. Naimi, Chi-             A. Pocar, G. Raikov, M. T. Ranalli, G. Ranucci, A. Razeto,
+     nese Physics C 45, 030002 (2021).                                     A. Re, M. Redchuk, N. Rossi, S. Schönert, D. Semenov, G. Set-
+[49] B. A. Brown, N. J. Stone, J. R. Stone, I. S. Towner, and              tanta, M. Skorokhvatov, A. Singhal, O. Smirnov, A. Sotnikov,
+     M. Hjorth-Jensen, Phys. Rev. C 71, 044317 (2005).                     R. Tartaglia, G. Testera, E. Unzhakov, F. L. Villante, A. Vish-
+[50] B. Brown and W. Rae, Nuclear Data Sheets 120, 115 (2014).             neva, R. B. Vogelaar, F. von Feilitzsch, M. Wojcik, M. Wurm,
+[51] J. T. Suhonen, Frontiers in Physics 5 (2017),                         S. Zavatarelli, K. Zuber, and G. Zuzel (Borexino Collabora-
+     10.3389/fphy.2017.00055.                                              tion), Phys. Rev. Lett. 129, 252701 (2022).
+[52] J. Kotila and F. Iachello, Physical Review C - Nuclear Physics   [59] J. N. Bahcall, Phys. Rev. D 49, 3923 (1994).
+     85, 34316 (2012).                                                [60] M. Redshaw, E. Wingfield, J. McDaniel, and E. G. Myers,
+[53] N. Gove and M. Martin, Atomic Data and Nuclear Data Tables            Phys. Rev. Lett. 98, 053003 (2007).
+     10, 205 (1971).                                                  [61] J. A. Dror, G. Elor, and R. McGehee, Phys. Rev. Lett. 124,
+[54] R. Davis, D. S. Harmer, and K. C. Hoffman, Phys. Rev. Lett.           181301 (2020).
+     20, 1205 (1968).
+

@@ -1,0 +1,1175 @@
+                                               Collinear laser spectroscopy on neutron-rich actinium isotopes
+
+                                                         Ruohong Li,1, 2, 3, ∗ Andrea Teigelhöfer,1 Jiguang Li,4, † Jacek Bieroń,5 András
+                                                       Gácsbaranyi,1, ‡ Jake Johnson,6 Per Jönsson,7 Victoria Karner,1 Mingxuan Ma,4
+                                                        Martin Radulov,1 Mathias Roman,1 Monika Stachura,1, § and Jens Lassen1, 8, 9, §
+                                                                         1
+                                                                             TRIUMF Canada’s particle accelerator laboratory,
+                                                                                      Vancouver, BC, Canada, V6T 2A3
+
+
+
+
+arXiv:2503.13732v1 [nucl-ex] 17 Mar 2025
+                                                   2
+                                                       Department of Physics, University of Windsor, Windsor, ON, Canada, N9B 3P4
+                                                                                 3
+                                                                                     Department of Astronomy and Physics,
+                                                                      Saint Mary’s University, Halifax, NS, Canada, B3H 3C3
+                                               4
+                                                   Institute of Applied Physics and Computational Mathematics, Beijing 100088, China
+                                                           5
+                                                               Instytut Fizyki Teoretycznej, Uniwersytet Jagielloński, Kraków, Poland
+                                                                                 6
+                                                                                     Instituut voor Kern- en Stralingsfysica,
+                                                                                      KU Leuven, 3001 Leuven, Belgium
+                                                               7
+                                                                   School of Technology, Malmö University, S-205 06 Malmö, Sweden
+                                                                                 8
+                                                                                     Department of Physics and Astronomy,
+                                                                      University of Manitoba, Winnipeg, MB, Canada, R3T 2N2
+                                                   9
+                                                       Department of Physics, Simon Fraser University, Burnaby, BC, Canada, V5A 1S6
+                                                                                             (Dated: March 19, 2025)
+
+                                                                                                   Abstract
+                                               High-resolution collinear laser spectroscopy of neutron-rich actinium has been performed at
+                                           TRIUMF’s isotope separator and accelerator facility ISAC. By probing the 7s2 1 S0 → 6d7p 1 P1
+                                           ionic transition, the hyperfine structures and optical isotope shifts in 225,226,228,229Ac+ have been
+                                           measured. This allows precise determinations of the changes in mean-square charge radii, magnetic
+                                           dipole moments, and electric quadrupole moments of these actinium isotopes. The improved
+                                           precision of charge radii and magnetic moments clears the ambiguity in the odd-even staggering
+                                           from previous studies. The electric quadrupole moments of 225,226,228,229Ac are determined for the
+                                           first time.
+
+
+                                           ∗
+                                               ruohong@triumf.ca
+                                           †
+                                               li jiguang@iapcm.ac.cn
+                                           ‡
+                                               current address: Van der Waals-Zeeman Institute, University of Amsterdam, Amsterdam, Netherlands
+                                           §
+                                               co-senior author
+
+                                                                                                      1
+I.    INTRODUCTION
+
+
+     Octupole-deformation has been observed in nuclei beyond the N = 126 shell closure
+and around N ≈ 134 and Z ≈ 88 where the Fermi surface lies between single-particle
+states with total angular and orbital momenta, j and l, both differing by three [1]. The
+octupole deformation breaks the reflection symmetry in the intrinsic frame. This enables
+the coexistence of two closely spaced bands with opposite parity in the nuclear structure,
+which are connected by strong dipole transitions. The nuclear octupole deformation and
+closely spaced parity doublets can significantly enhance the Schiff moment, making these
+nuclear systems promising candidates to investigate charge conjugation and parity (CP)
+violation and explore physics beyond the Standard Model [2, 3]. Examples include Ra-EDM
+(electric dipole moment) measurements on the pear-shaped 225 Ra nucleus [4], as well as
+experiments with radioactive molecules such as RaF, AcF, and ThF that benefit from both
+nuclear octupole deformation and strong effective internal electric fields[5–8].
+
+     Also within this region inverse odd-even staggering (OES) of nuclear charge radii along
+the isotopic chain was experimentally observed to coincide with the reflection asymmetry,
+as in 85 At [9], 86 Rn [11], 87 Fr [12–14], 88 Ra [15–17], and 89Ac [18]. In normal/non-inverse
+cases the odd-N isotopes have comparatively smaller charge radii than the average of the
+two neighboring even-N isotopes, which is interpreted in terms of pairing and quadrupole
+correlation [19]. The inverse OES and reflection asymmetry are suspected to be strongly
+correlated, yet the underlying connections remain unclear [18, 20, 21], requiring further
+experimental data for clarification.
+
+     Laser spectroscopy is a powerful tool to study the evolution of nuclear size, shape, and
+structures along an isotopic chain by precisely measuring the corresponding changes in spec-
+troscopic atomic properties caused by the interaction of valence electrons and nucleus, i.e.,
+isotope shift (IS) and hyperfine (HF) splitting [22]. Located right in the center of the afore-
+mentioned octupole deformation region, neutron-rich actinium isotopes have been experi-
+mentally investigated using in-source laser resonance ionization spectroscopy (RIS)[18, 23],
+which allowed the determination of the changes in mean-square charge radii and magnetic
+dipole moments of 225−229Ac. The technique is limited by the GHz Doppler broadening inside
+the hot-cavity source, which precluded electrical quadrupole moments from being extracted.
+Three different energy density functional calculations were compared with the experimen-
+
+                                             2
+tal results, and the need to include forced reflection symmetry in the model is strongly
+hinted. However, due to the large measurement uncertainty in the charge radius of 228Ac,
+the boundary of the inverse OES region could not be definitively confirmed for a conclusive
+comparison with the theoretical model. To resolve the ambiguity in previous works and
+obtain additional information on quadrupole moments, Doppler-free laser spectroscopy is
+needed.
+      In this work, we employed fast-beam collinear laser spectroscopy (CLS) to investigate the
+ISs and HF structures of neutron-rich actinium isotopes. Fast-beam CLS has been used for
+decades to study nuclear structures of exotic isotopes [24]. Through kinematic compression
+in a fast beam, Doppler broadening is essentially eliminated and the spectroscopic resolution
+is significantly enhanced. CLS is one of the few techniques where enhanced selectivity is
+coupled with increased sensitivity. This allowed more precise determinations of the changes
+in mean-square charge radii and the magnetic dipole moments of 225,226,228,229Ac, along with
+additional insights into their electric quadrupole moments.
+
+
+
+II.     EXPERIMENTAL SETUP
+
+
+      The neutron-rich actinium isotopes were produced at TRIUMF’s isotope separator and
+accelerator facility (ISAC), where a 14 µA 480 MeV proton beam impinged on a thick UCx
+target coupled to a Re-lined hot-cavity ionizer[25]. The generated actinium isotopes were
+laser ionized, extracted, and accelerated to 30 keV, mass-filtered by the ISAC high-resolution
+mass separator, and then delivered to the collinear laser spectroscopy beamline for study
+[26, 27]. The hot-cavity ionizer was operated at the typical current 230 A, which provided a
+temperature around 2000 ◦ C at the laser ionization region. The yield of laser ionized 226Ac
+during the experiment was about 4.5×107 s−1 . The isotope beam intensities at ISAC are
+available in the online yield database [28].
+      Inside the polarizer beamline, the Ac+ ion beam overlapped and interacted with a counter-
+propagating laser beam at 342 nm to excite the Ac+ ions from the ground state to the upper
+state 6d7p 1P1 of 29250.366 cm−1 (Fig. 1). The potential of the fluorescent light collection
+region (LCR) was controlled by a scannable high voltage amplifier (Trek 609D-6), which
+allows to post-accelerate/decelerate the ion beam energy by up to ±5 keV. During the data
+acquisition, the ion beam velocity was scanned by varying the voltage applied to the LCR,
+
+                                               3
+FIG. 1. Laser excitation scheme of Ac+ . The level energies, transition wavelengths, and transition
+probabilities are from the NIST database [30], which has been recently updated on Ac. The
+wavelengths used are the observed wavelengths in air.
+
+
+while the laser frequency remained constantly locked. This allowed the ions within the 50
+mm-long LCR to be Doppler-tuned across the resonances. A spherical mirror light-collection
+system was used to efficiently collect fluorescence light from the excited state within 4π solid
+angle. To reject scattered laser light from the excitation laser, a 10-nm bandwidth notch filter
+(Andover 415FS10-50) was used to selectively detect only the 417 nm transition photons
+from the upper level to the metastable state 6d7s 3D2 of 5267.147 cm−1 . The collected
+fluorescence light was detected by a photon-counting photomultiplier (Hamamatsu H10682)
+and the output pulses were recorded using a digital multichannel-scaler data acquisition
+system [27].
+
+   A single-mode ring dye laser (Coherent 899-21) was pumped by an 8.5 W frequency-
+doubled Nd:YAG laser (Spectra-Physics Millennia 10eV) to generate 270 mW fundamental
+laser at 684 nm, which was then frequency doubled into 1 mW 342 nm laser light via a BBO
+crystal in an external build-up cavity (Spectra-Physics WaveTrain). The 342 nm laser was
+transported over ∼17 meters with dielectric mirrors from the laser laboratory to the CLS
+beamline. After passing through the polarizer beamline the exit laser power was 0.4 mW.
+The laser beam was focused to ∼3 mm within the fluorescence LCR, matching the ion beam
+size. The dye laser was locked to a polarization-stabilized HeNe laser (Thorlabs HRS015B,
+
+                                               4
+wavelength accuracy of 10−8 ) via a 300 MHz confocal Fabry-Pérot interferometer using the
+fringe off-set locking technique [29]. The dye laser wavelength was also constantly monitored
+by a wavelength meter (HighFinesse WS7), which was routinely calibrated to the HeNe
+laser. During the experiment, the dye laser wavelength was measured as 14617.3755(1) cm−1
+without running out of lock. The spectra were acquired as photon count rate as a function
+of post-acceleration voltage.
+
+
+III.   RESULTS AND DISCUSSION
+
+
+   The observed high-resolution HF spectra of 225,226,228,229Ac+ are shown in Fig. 2. With an
+electronic angular momentum J = 0 for the ground state, there is no HF splitting for the
+ionic ground state. The upper level, with J = 1, splits into three HF states for any isotopes
+with I > 1/2, which applies to all Ac isotopes investigated in this work. The relative
+amplitudes of HF transitions are constrained by angular momentum coupling coefficients:
+                                                                    2
+                                                             F′ F 1 
+                     Arel (F → F ′ ) ∝ (2F + 1)(2F ′ + 1)                                       (1)
+                                                             J J′ I 
+
+where J, F , and J ′ , F ′ are the electronic and total angular momentum of the lower and
+upper level of the transition, respectively, and I is the nuclear spin. Based on this formula
+three HF transitions for 225,226,228,229Ac+ should all have the relative amplitudes of 3:2:1.
+   The frequency shifts of the HF states relative to the original state prior to HF splitting
+(i.e., the centroid of the HF splittings) arise from the combined contributions of magnetic
+dipole and electric quadrupole interactions.:
+
+                               1    1 3K(K + 1) − 4I(I + 1)J(J + 1)
+                  δνhf s (F ) = AK + B                                                          (2)
+                               2    2     2I(2I − 1)2J(2J − 1)
+
+where K = F (F + 1) − I(I + 1) − J(J + 1). Therefore, the frequency shifts of the HF
+transitions are given by δν F →F ′ = δνhf s (F ) − δνhf s (F ′ ). Fig. 2 shows the HF transition
+spectrum of each isotope, relative to the centroid frequency of the reference isotope 227Ac+ .
+The offset of the resonance centroid for each isotope from zero represents the isotope shift
+δν A,227 = ν A - ν 227 . In Fig. 2 the scan voltage has been converted to frequency shift.
+Since there is no HF splitting in the ground state, no optical pumping between HF states is
+expected. Each HF spectrum was fitted using a χ2 -minimization routine with the constraints
+
+                                              5
+FIG. 2. HF spectra of 225,226,228,229Ac+ , relative to the centroid frequency of the reference isotope
+227Ac+ [30].
+
+
+
+
+of relative amplitudes 3:2:1 and identical linewidth for all peaks. The uncertainty of the
+                                                                √
+photon counting data was assumed to be statistical as σ = N . The fitting used the
+weight of 1/σ 2 . The reduced-χ2 (χ2r ) ranged from 0.86 up to 1.26, which showed reasonable
+uncertainty estimation of the data.
+   Fig. 3 presents typical spectroscopy data and a fit of the HF spectrum of 228Ac+ using
+Lorentz profile. The fit quality was tested with both pseudo-Voigt and Lorentz profiles.
+No significant difference was observed in the extracted resonance centroid when fitting with
+either profile, which implies the transition linewidth is likely determined by the natural
+linewidth of the upper level. The transition rate of the 342 nm transition is reported as
+Aik = 1.11×108 s−1 according to the NIST database [30]. The recently updated transition
+rates for the other four transitions sharing the same upper level (see Fig. 1) contribute an
+additional total decay rate of 1.12×108 s−1 to the upper level. Therefore the upper level
+should have a natural linewidth of 35.4 MHz, which agrees with our observed linewidth of
+spectral peaks of 35-45 MHz. The Doppler linewidth of Ac+ at a beam energy of 30 keV at
+ISAC is estimated to be 12 MHz. And the excitation laser linewidth is below 1 MHz. As
+
+                                                 6
+a result, the observed spectrum linewidth should be dominated by the natural linewidth of
+the upper level as we observed.
+
+
+
+
+FIG. 3. HF spectrum of 228Ac+ , relative to the centroid frequency of the reference isotope 227Ac+
+[30]. Lorentz profile was used and the relative intensity ratio of HF transitions was fixed. The
+resulting χ2r is 1.12 and the fitted linewidth is 41 MHz.
+
+
+   The extracted HF constants A(1P1 ), B(1P1 ) and isotope shift δν A,227 are presented in
+Table I. The fitting uncertainties (one standard deviation) are given in the brackets, which
+                                                p
+have been adjusted by χ2r (by multiplying by χ2r ) when χ2r > 1 to give a conservative
+estimation of the errors, considering potential hidden uncertainties arising from the choice
+of fitting model and the underestimation of data uncertainty. For the isotopes with multiple
+scans/measurements, the weighted averages and their corresponding uncertainties are re-
+ported. The systematic uncertainty of the centroid frequency of the reference isotope 227Ac+ ,
+arising from beam energy and wavelength determination (HighFinesse WS7 wavemeter), is
+estimated to be ±30 MHz. This estimation is based on multiple measurements of the res-
+onance frequencies of 8 Li and 31 Mg+ conducted online from the same target station. The
+level energy of 6d7p 1 P1 for 227Ac+ was listed as 29250.371 cm−1 without clear uncertainty
+claim in NIST database [30], when we briefly reported the preliminary result of this ex-
+periment as a part of our facility updates [31]. Recently the Ac+ data have been updated
+
+                                                7
+with clear level energy uncertainties and new information on transition probabilities. Fig. 1
+presents the updated atomic data. The level energy of 6d7p 1 P1 for 227Ac+ is listed now
+as 29250.366(16) cm−1 . The uncertainty of the 342 nm transition is 0.034 cm−1 by comb-
+ing 0.016 cm−1 in quadrature with the ground-state uncertainty of 0.03 cm−1 . This will
+contribute an additional systematic uncertainty of 1.02 GHz to δν A,227 values. This large
+systematic uncertainty could have been avoided by conducting CLS spectroscopy on 227Ac+ .
+However, 227Ac+ was not included in this experiment due to radiation safety concerns. A
+recently installed alpha monitor within the beamline enables the measurement of internal
+contamination and will aid in obtaining safety approval for conducting CLS experiments on
+227
+      Ac+ and other alpha-emitting species in the future.
+
+
+
+
+FIG. 4. The changes in mean-square charge radii δ⟨r2 ⟩A,227 obtained in this work, along with a
+comparison to the values of the previous work by Verstraelen et al. [18]. The error bars include
+both experimental and theoretical uncertainties.
+
+
+
+
+      A.   Change in mean-square charge radii
+
+                             ′                                                                   ′
+      The isotope shift δν A,A is related to the change in mean-square charge radius δ⟨r2 ⟩A,A
+as:
+                                      ′         A′ − A                 ′
+                                 δν A,A = M (      ′
+                                                       ) + F δ⟨r2 ⟩A,A                      (3)
+                                                 AA
+
+                                                  8
+TABLE I. Summary of the half-lives, spins, and isotope shifts of the 342 nm transition of Ac+
+and the HF constants A and B for the level 6d7p 1P1 for 225,226,228,229 Ac+ . Here the isotope shifts
+δν A,227 are relative to 227Ac+ . The changes in mean-square charge radii δ⟨r2 ⟩A,227 are compared
+with the values measured previously via in-source spectroscopy on the atomic transition of 439 nm
+(in 2014 and 2016 [18]).
+
+                                     this work                                        Verstraelen’s [18]
+
+
+ A      Iπ        δν A,227*       A(1P1 )        B(1P1 )    δ⟨r2 ⟩A,227†                    δ⟨r2 ⟩A,227†
+
+
+                  (MHz)           (MHz)          (MHz)        (fm2 )               (fm2 )             (fm2 )
+
+        3−
+225     2      18012.80(11)    −1864.40(7) 364.41(14) −0.128(8)[13] −0.206(3)[11] −0.216(7)[11]
+
+
+226     (1)b    7783.04(21)    −2412.23(19) 190.32(21) −0.055(8)[6]           −0.093(5)[5]
+
+
+228     3+     −7587.92(39)    −830.30(14) 871.49(74)      0.054(8)[5]                            0.095(27)[5]
+
+         +
+229 ( 23 )b −17302.65(67) −2524.58(47) 428.35(99)          0.123(8)[12]                            0.169(7)[9]
+
+
+ * only presents the statistical uncertainty. For the total uncertainty, 1.05 GHz systematic error should
+
+
+     be added, considering the uncertainty of the 342 nm transition energy of 227Ac+ (1.02 GHz) plus
+     the HV bias and WS7 wavemeter uncertainty (30 MHz).
+ † the experimental uncertainty (including statistical and systematic) and theoretical uncertainty (orig-
+
+
+     inating from the atomic factors), are given in parentheses and brackets, respectively.
+ b spin assignments are tentative.
+
+
+
+where A′ is the mass of the reference isotope. The atomic masses are taken from the
+AME2020 mass evaluation [32]. M and F are the mass and field isotope shift factors, re-
+spectively, specific to an atomic/ionic transition. Along the isotope chain of an element,
+adding more neutrons to the nucleus not only changes its mass - resulting in the mass iso-
+tope shift, but also alters its charge distribution - leading to the field isotope shift. The
+mass shift consists of normal mass shift and specific mass shift: M                  = KNMS + KSMS .
+                                                                           A′ −A
+For heavy elements like Ac, the mass-modification factor gm =              A′ A
+                                                                                   is quite small, result-
+
+                                                  9
+ing in a rather minor contribution from the mass shift. Due to lack of the field and mass
+shift factors of the ionic transition used in this spectroscopic work, we carried out large-
+scale atomic-structure calculations by employing the GRASP package [33, 34] based on the
+multi-configuration Dirac-Hartree-Fock (MCDHF) and the relativistic configuration inter-
+action (RCI) methods [35, 36]. The calculated factors for the ionic transition at 342 nm are
+F342nm = − 138(14) GHz·fm−2 and M342nm = 9579(960) GHz·amu. The details of the
+theoretical calculation are presented in Sect. III B.
+   Using these theoretical values, the change in mean-square charge radii δ⟨r2 ⟩A,227 were
+deduced and are presented in Tab. I and Fig. 4, with comparison to the previous work of
+Verstraelen et al. [18]. Understanding the systematic discrepancy in the comparison needs
+further development on atomic calculations or future independent experimental verification.
+
+
+
+   B.   Theoretical calculations of atomic factors
+
+
+   The atomic-structure calculations consisted of two major phases. The first one was to
+generate a set of orbitals by using the MCDHF method [33, 34, 36]. The orbitals were
+divided into two categories. The first category comprises the occupied (also referred to
+as spectroscopic) orbitals, which are indeed occupied in the configuration(s) of interest.
+Spectroscopic orbitals must meet a number of specific requirements, related to their shapes,
+nodal structures, boundary, and orthonormality conditions. The second category includes
+correlation orbitals. These orbitals represent corrections to the wave function, in the sense
+that they account for various electron correlation effects. The requirements with respect to
+the shapes, nodal structures, and other properties of both orbital sets are described in detail
+in [34] and [37]
+   Here we calculated the ground 7s2 1S0 and the excited 6d7p 1P1o states for Ac+ with
+a common core 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f 14 5s2 5p6 5d10 6s2 6p6 . These two configura-
+tions were defined as the reference configurations for each symmetry. Also, test calcula-
+tions revealed that the 7s7p configuration interacts strongly with the 6d7p configuration for
+J P = 1o symmetry, while 6d2 and 7p2 configurations interact with 7s2 for J P = 0e , so these
+configurations were added to the sets of reference configurations with their respective sym-
+metries. Except for the 6d and 7p subshells in the even-parity reference configurations, all
+occupied orbitals in the reference configurations were treated as spectroscopic ones. Spectro-
+
+                                               10
+scopic orbitals were generated separately for each symmetry, with reference configurations
+described above, to minimize the average energy of the target atomic states (i.e., the EOL
+scheme [38, 39]), using the self-consistent field (SCF) method. For even parity the target
+atomic state was just the ground state, while for odd parity it included the five lowest states
+with J P = 1o symmetry, due to the significant correlation between 7s7p and 6d7p.
+   Following that, correlation orbitals were generated, self-consistently optimized, and
+adapted to a specified multi-configuration expansion. The configuration expansions were
+formed in a single and restricted-double (SrD) approach, based on electron substitutions
+from the n ≥ 4 occupied orbitals to the set of correlation orbitals. The restriction was
+applied to all two-electron (double) substitutions in such a way that only one electron from
+the core shells of the reference configuration (4s2 4p6 4d10 4f 14 5s2 5p6 5d10 6s2 6p6 6d7p for the
+odd parity, and 4s2 4p6 4d10 4f 14 5s2 5p6 5d10 6s2 6p6 7s2 for the even parity) was allowed to be
+substituted for each particular configuration state function (CSF). The set of the correla-
+tion orbitals was augmented in the layer-by-layer approach [34], in which each subsequent
+layer was composed of orbitals with different angular symmetries, up to g. Seven layers
+of correlation orbitals were necessary to saturate the dominant electron correlation effects.
+While adding consecutive layers of correlation orbitals, we successively opened core shells,
+down to n = 4.
+   In the layer-by-layer approach at each step only the last layer of correlation orbitals is
+variationally optimized; all layers generated in earlier steps (as well as all spectroscopic
+orbitals) in the MCDHF phase of our calculations were kept frozen. The correlation orbitals
+obtained with this model penetrated into the n ≥ 4 core region which facilitated capturing
+the correlation effects between electrons in these core shells in the later RCI computations.
+In addition, we adopted the Zero-First (ZF) method [34, 36] in order to speed up the
+SCF procedures. The ZF method is almost equivalent to the second-order perturbation
+theory [40, 41]. It should be emphasized that the orbital sets were generated independently
+for the ground state and for the excited states, in order to accurately describe their different
+electron correlations.
+   In the second phase, we carried out the RCI computations to obtain the energy eigenvalues
+and the corresponding atomic state functions, by solving the eigenvalue equation of the
+atomic Hamiltonian H,
+                                         (H − EI)X = 0.                                         (4)
+
+                                               11
+Here, I is the unit matrix, and the vector X is a set of mixing coefficients, {c1 , c2 , . . . cNCSF },
+corresponding to each CSF in the expansion of an atomic state function. In the atomic
+Hamiltonian, same as that used in the phase of generating the orbital basis, the nuclear
+potential was produced by the charge distribution in the form of two-parameter Fermi
+model [45]
+                                                  ρ0
+                                        ρ(r) =            ,                                 (5)
+                                             1 + e(r−c)/a
+where c is called the half-density radius (since ρ(c) = ρ0 /2), and a is related to the nuclear
+skin thickness t through the equation a = t/4ln3. Here t is defined as a (relatively short)
+distance, in which the charge distribution falls from ≈ 90% to ≈ 10% of its central value.
+   For Ac+ , with its 88 electrons, it is impossible to take into account the correlation effects
+between all electrons. To account for the dominant electron correlation effects, i.e., those in-
+volving the outer electronic shells, we generated the CSFs by employing the SrD substitutions
+from n ≥ 4 occupied orbitals in the reference configurations. The restriction imposed on the
+double substitutions was the same as that employed in the MCDHF phase of the calculations,
+but it was placed only on the n ≤ 5 shells. In other words, the core-core electron correlation
+effects involving all n = 6 shells were captured in the RCI phase of the calculations. Further-
+more, the dominant triple and quadruple substitutions from the n ≥ 6 shells were also partly
+accounted for by employing the multi-reference (MR) approach [42–44]. For this purpose, the
+sets of reference configurations were supplemented with 6s2 6p6 6d5f , 6s2 6p6 7s8p, 6s2 6p6 7p7d,
+6s2 6p6 7p8s, 6s2 6p4 6d3 7p, 6s2 6p6 7d5f , 6s2 6p5 6d2 7s, 6s2 6p5 6d7s2 for the excited state, and
+with 6s2 6p5 6d7s7p, 6s2 6p4 6d7s7d, 6s2 6p4 6d2 7s2 , 6s2 6p6 7s8s, 6s2 6p4 7s2 5f , 6s2 6p5 6d7s5f ,
+6s2 6p5 6d2 7s7p, 6s2 6p5 7s2 5f 7d, 6s2 6p4 7s2 7d2 for the ground state, respectively. To control
+the number of CSFs, only two layers of correlation orbitals were allowed to be active for the
+substitutions from the occupied orbitals with n ≥ 6.
+   The Breit interaction and one-electron quantum electrodynamics, i.e. vacuum polarization
+and self-energy corrections [34, 36], were also considered at the RCI phase. Moreover,
+relativistic mass-shift (RMS) operators [46–51]
+                                                                           
+                            1 X                αZ         (αi · ri )ri
+                   HRMS =            pi · pj −       αi +                · pj                      (6)
+                           2M ij                ri            ri2
+
+were integrated into the RCI code of the grasp2018 package for calculating mass shift
+factors [52]. The mass and field shift factors, M and F , required for extracting the change
+in nuclear mean-square charge radii (see Eq. 3) were obtained with the finite-field method
+
+                                                 12
+from the energy eigenvalues [53, 54]. The resulting factors of the ionic transition at 342 nm
+are F342nm = − 138(14) GHz·fm−2 and M342nm = 9579(960) GHz·amu.
+
+
+   C.   Odd-even staggering
+
+
+   Quantifying the small-percentage odd-even staggering (OES), the staggering parameter,
+γN , is commonly used:
+                                             δ⟨r2 ⟩N −1,N
+                                     γN =                                            (7)
+                                         1 2 N −1,N +1
+                                           δ⟨r ⟩
+                                         2
+   Here N is conventionally set as an odd number. When γN <1, the nuclear chain exhibits
+normal OES; conversely, it displays inverse OES when γN >1. Employing γN to visualize the
+OES trend eliminates the reliance on the atomic factor F , thereby avoiding the significant
+theoretical uncertainty associated with F . In addition, with the mass-modification factor
+        ′
+gm = AA−A
+       ′A ∼ 10−5 for Ac, the uncertainty contribution from the mass shift to γN can be
+neglected here as well.
+
+
+
+
+FIG. 5. Staggering parameter γN of Ac (this work), Fr [12–14], and Ra [15–17]. A clear transition
+back to normal OES occurs at N = 138 for Ac, consistent with the observations for Ra and Fr.
+
+
+   The γN values extracted from this work are shown in Fig. 5. Inverse OES has been
+observed in a variety of isotopes around N = 138 [9, 11–17], including the previous work of
+Vertraelen et al. [18] on actinium. However, the boundary of inverse OES for actinium could
+
+                                              13
+not be clearly defined due to the large uncertainty of δ⟨r2 ⟩228,227 in Vertraelen’s work. In
+this work, with improved precision, a clear boundary returning to normal OES is observed
+at N = 138 for Ac, similar to the cases of Ra and Fr (see Fig. 5).
+
+
+   D.   Magnetic dipole moments and spectroscopic electric quadrupole moments
+
+
+   Based on the experimental values of the HF constants A and B, the nuclear magnetic
+dipole moment µ and the spectroscopic electric quadrupole moment Qs can be extracted
+via:
+                                  µBJ (0)
+                                  A=      , B = eQs ⟨Vzz ⟩,                          (8)
+                                    IJ
+Eq. 8 neglects HF structure anomaly caused by variations of the magnetization and charge
+distribution inside the nucleus of different isotopes, which is less than 1% in this region of
+the nuclear chart [18].
+
+
+
+
+FIG. 6. Magnetic dipole moments µ and spectroscopic electric quadrupole moments Qs with
+comparisons to previous works: Verstraelen et al. (hot-cavity in-source spectroscopy + scaling from
+the g-factor obtained in γ-ray spectroscopy) [18], Ferrer et al. (hot-cavity in-source spectroscopy +
+atomic theory) [23], Leander et al. (nuclear theory) citeLeander, Fred et al. (atomic spectroscopy
++ atomic theory in 1950s) [56].
+
+
+   BJ (0) and ⟨Vzz ⟩ are the magnetic field and the electric field gradient at the site of the
+nucleus, generated by the electrons, therefore they are strongly dependent on the electronic
+configuration and on the quantum numbers of the particular state. All previous HF structure
+
+                                               14
+             TABLE II. Magnetic dipole moments µ(µN ) and quadrupole moments Qs (eb).
+
+                                      this work a                                 µ (other works)
+ A     N          I             A(1P1 )              µ             Verstraelenb         Ferrerc     Leanderd Frede
+                                (MHz)              (µN )              (µN )              (µN )      (µN )     (µN )
+ 225   136       3/2−         −1864.40(7)       1.48203(6)        1.330(19){40}                     1.20
+ 226   137       (1)        −2412.23(19)        1.27834(10)        1.06(4){3}
+ 227   137       3/2−                                             1.220(18){30}         1.07[18]    1.08      1.1[1]
+ 228   139       3+           −830.30(14)       1.32002(22)        1.10(9){30}
+ 229   140 (3/2+ ) −2524.58(47)                 2.00682(38)        1.82(3){7}                       1.73
+
+
+                                              this work a                               Qs (other works)
+  A          N          I           B(1P1 )                 Qs                Ferrerc            Leanderd   Frede
+                                    (MHz)                  (eb)                (eb)                (eb)     (eb)
+ 225       136        3/2−        364.41(14)          2.1089(8)                                    1.21
+ 226       137          (1)       190.32(21)         1.1014(12)
+ 227       137        3/2−                                                1.74[10]                 1.44     1.7[2]
+ 228       139          3+        871.49(74)         5.0434(43)
+ 229       140        3/2+        428.35(99)         2.4789(57)                                    1.56
+
+ a only statistical uncertainty is shown in the parentheses. The extra systematic uncertainty is 10%
+
+
+   from the atomic theoretical calculation.
+ b from Ref. [18]. Statistical and systematic uncertainties (scaling from high-spin isomeric states of
+
+   215Ac g = 0.920(13) [55]) are given in parentheses and braces, respectively.
+
+ c from Ref. [23].       The total uncertainty is given in bracket, which is dominated by the theoretical
+   calculation uncertainty of 17% and 6% for µ and Qs , respectively.
+ d from Ref. [20]. Nuclear theoretical values using octupole-deformed Wood-Saxon shell model cou-
+
+
+   pled to a reflection asymmetric rotor core. No error estimation was provided.
+ e from Ref. [56]. The value was extracted from HF structure measurement and atomic calculations
+
+
+   in the 1950s. The experimental uncertainty was claimed to be 10% (shown in the bracket), but
+   the total uncertainty was hard to estimate.
+
+
+
+measurements of Ac were studied by using the atomic transition at 439 nm from 6d7s2 3D3/2
+
+                                                            15
+to 6d7s7p 4P5/2 [18, 23, 55]. Direct scaling using a known magnetic dipole moment is not
+feasible for analyzing the ionic transition data in this work. BJ (0) and ⟨Vzz ⟩ for the ionic
+state 6d7p 1P1 were calculated by using the same computational model as that employed in
+Sect. III B to determine the field and mass shift factors. However, the influence of the mass
+shift on the HF structure was not considered, meaning the atomic state function was not
+corrected by the mass shift. The obtained values are:
+
+                               BJ (0)342nm = −1890(190) MHz ,
+                                                                                           (9)
+                                  ⟨Vzz ⟩342nm = −173(17) MHz .
+
+The extracted magnetic dipole moments µ and spectroscopic electric quadrupole moments
+Q are presented in Tab. II and Fig. 6 and compared to previous works, both experimental
+and theoretical. Since different atomic systems were used in these works, the total errors
+including the systematic errors from atomic calculation need to be considered for fair com-
+parison. The details of the uncertainties of each work are shown in the caption of Tab. II.
+The majority of the total uncertainty stems from the theoretical calculations of atomic fac-
+tors, which is typically ∼10%. Verstraelen’s results from in-source spectroscopy [18] are
+systematically higher than Leander’s nuclear theory calculation [20] by about 0.1 µN (10%),
+but lower than ours by 0.2 µN (20%).
+      It is noteworthy that Ferrer et al. [23] found a negative systematic offset 13% when
+comparing µ of 212−215Ac (the isotopes close to the magic number N = 126) to shell model
+calculation. A similar shift was found when they compared the g-factor of 215Ac ground
+state with that of all h9/2 based states in the N = 126 isotones and that of high-spin
+isomeric states of the 215Ac extracted from γ-ray spectroscopy. Later Granados et al. [55]
+reanalyzed those data by scaling from the weighted average value g = 0.920(13) of the two
+215
+  Ac isomers. The results then could well match large-scale nuclear shell-model calculations.
+This implied the 13% systematic discrepancy from the shell model arises from the theoretical
+atomic factors used. To avoid this problem, Verstraelen’s µ values [18] were extracted by
+scaling from 215Ac data of Granados. The difference in the µ values of 227 Ac (N = 138 in
+Fig. 6a)) manifests methodological difference: Ferrer et al. used the atomic factors from
+MCDHF calculation, and Verstraelen et al. used the scaling method. This might not be an
+entirely fair statement since the experimental systems of Ferrer and Verstraelen are different,
+which could also introduce systematic uncertainty. Granados used the same experimental
+
+                                             16
+data as Ferrer and extracted µ of 227Ac to be 1.223(18){18} µN , agreeing with Verstraelen’s
+value of 1.220(18){30} µN . It should be noted that, although 13% shows prominently as a
+systematic offset for multiple isotopes, it remains within the 17% error bar of the MCDHF
+calculation [23].
+   The systematic discrepancy between this work and Verstraelen’s is in the opposite di-
+rection. Understanding this requires further investigation, either by improving theoretical
+calculations or through additional independent measurements of these Ac isotopes. Obtain-
+ing the HF spectrum of 227 Ac+ would provide a valuable reference isotope to bridge these
+experimental results, enabling a more meaningful comparison.
+
+
+
+   E.   g-factor for even-N actinium isotopes
+
+
+   The experimental nuclear g-factors have been calculated by g = µ/I (Fig. 7). The g-factors
+of even-N actinium (Z = 89) isotopes are compared with the single-particle g-factor (gsp )
+of the nearby proton orbitals π1h9/2 , π1i13/2 and π2f7/2 . Another close-by orbital π3s1/2
+was ruled out since the spins of even-N actinium isotopes studied here are all 3/2. The
+calculation employed the orbital g-factor (gl ) as 1 for a proton and the effective spin g-factor
+(gseff ) as 0.6 gsfree , which is consistent with the methods in Ref. [14, 18]. Here gsfree is 5.587 [57]
+for a proton in a free particle state. The calculated values of gsp are 0.78 for π1h9/2 , 1.18
+for π1i13/2 , and 1.34 for π2f7/2 , as shown by the dashed lines in Fig. 7.
+   The g-factors of the nearby even-N isotones with odd-Z (83 Bi [58, 59], 85 At [9, 10],
+87 Fr [12, 14]) are also plotted in Fig. 7 for comparison. At the neutron shell closure N = 126,
+
+the g-factor values of these isotones overlap quite well. When N increases, the g-factor
+gradually decreases with a constant slope [9] until N = 134. The slopes are slightly different
+for different elements. From N = 134 to 136, the g-factor of the Fr isotope chain jumps
+up, due to the spin change from 5/2 to 3/2. However, from N = 136 to 138 it returns
+to a decreasing trend with a slope similar to that observed before the jump. Then from
+N = 138 to 140, the g-factor dramatically increases from 0.78 of π1h9/2 to 3.35 of π3s1/2 [14]
+(not shown in Fig. 7, but in Fig. 7 in Ref. [14]), which implies the valence-proton state
+changes from π1h9/2 to π3s1/2 . Namely, from 227 Fr140 upwards the nuclear ground state
+wave function starts to be dominated by a proton-intruder configuration, a proton hole in
+the π3s1/2 orbital. Although this intrusion has not yet appeared in the isotone 229Ac140 , it
+
+                                                 17
+FIG. 7. Experimental g-factors for even-N isotopes of At [9, 10], Fr [12, 14], Bi [58, 59], and
+Ac. Ac data include this and previous works. The previous works on Ac are: Verstraelen et al.
+(hot-cavity in-source spectroscopy + scaling from the g-factor obtained in γ-ray spectroscopy) [18],
+Granados et al. (gas-jet/hot-cavity in-source spectroscopy + scaling from the g-factor obtained in
+γ-ray spectroscopy) [55].
+a) The dashed line marks the gsp calculated using gseff = 0.6 gsfree .
+b) The dashed and solid line mark the g-factors of the Nilsson states calculated via Eq. 10 using gseff
+= 0.6 gsfree and gsfree , respectively. π2f7/2 (3/2− [521]) and π1h9/2 (3/2− [532]) have a same g-factor.
+
+
+
+likely occurs in 231Ac142 , where the assigned spin I π = 1/2+ [60] matches with the intruder
+orbital. Due to the lack of data from N = 128 to 134, it is unknown if there is a similar
+small jump around N = 134 for Ac. In Fig. 7 we can see the dominant ground state for
+  Ac136 and 227Ac138 is still (π1h9/2 )− .
+225
+
+
+
+                                                 18
+   Despite the systematic shift observed in our data compared to previous studies on Ac [18,
+23], the sudden increase in g-factor at N = 140 is consistent, which can be explained by a
+jump to a higher-j proton configuration, such as (π1i13/2 )+ or (π2f7/2 )− , or an admixture
+thereof. The spin of 229Ac140 has been tentatively assigned as 3/2+ [62]. Assuming the
+assigned parity is correct, the proton configuration can only be (π1i13/2 )+ , if reflection-
+symmetry holds. With octupole deformation present, it could be a mixture of two opposite-
+parity orbitals (π1i13/2 )+ and (π2f7/2 )− . As stated in the introduction, the correlation within
+two nearly degenerate single-particle orbitals with ∆l = 3 and ∆j = 3 plays a significant
+role [66] in the origin of ground-state octupole deformations. In this Z region, it implies the
+strong coupling between (π1i13/2 )+ and (π2f7/2 )− orbitals, which are nearly degenerate in
+the realistic nuclear mean field potential.
+   Despite the well-known deformation in the region of N >132 with β2 ≈ 0.16 [65]), the
+single-particle g-factors still can roughly match with the experimental data of Fr, At, and
+Ac, which gives guidance in assigning the ground-state orbital. Due to the deformation, the
+orbital level is no longer degenerate and Nilsson states should be more suitable to interpret
+the data. Using the Nilsson diagram, three possible states nearby are π1h9/2 (3/2− [532]),
+π1i13/2 (3/2+ [651]), and π2f7/2 (3/2− [521]). The g-factor of a deformed odd-A nucleus can
+be calculated using the method outlined in Ref. [18] (and the references therein), along with
+the parameters employed:
+
+
+                                          K2
+               godd-A = gR + (gK − gR )          (1 + δK,1/2 (2I + 1)(−1)I+1/2 b0 )              (10)
+                                        I(I + 1)
+   where
+                                                 1
+                                     gK = gl +     (gs − gl )⟨sz ⟩                               (11)
+                                                 K
+   The collective rotational gyromagnetic ratio gR was taken as 0.4 for the single particle
+proton [63]. The angular momentum projection on the symmetry axis K was assumed to be
+equal to I for well-deformed nuclei. ⟨sz ⟩ were taken from Fig. 10 of Ref. [65], which are the
+values under the constraint of reflection symmetry. The gseff value was set as 0.6 gsfree and gsfree .
+The calculated g-factors of these possible Nilsson states are shown with our experimental
+data in Fig. 7. The g-factor for π2f7/2 (3/2− [521]) is the same as that of π1h9/2 (3/2− [532]).
+   Similar to the analysis in Verstraelen’s work [18], the comparison reveals a mixing
+of Nilsson states with opposite parities π1h9/2 (3/2− [532]) (or π2f7/2 (3/2− [521])) and
+
+                                                 19
+π1i13/2 (3/2+ [651]) at 225Ac136 and 227Ac138 , but a significant reduction in mixing at 229Ac140 .
+It confirms that the ground state of 229Ac140 is dominated by π1i13/2 (3/2+ [651]), implying
+no obvious octupole deformation. The conclusion aligns with the prominent observation of
+the parity doublets in 225,227Ac but not obvious in 229Ac[20]. The boundary of this change is
+consistent with the confirmed boundary of inverse OES at N = 138 in Sect. III C.
+
+
+   F.   g-factor for odd-N actinium isotopes
+
+
+   The odd-N isotopes of actinium (Z = 89) are odd-odd nuclei. Assuming single-particle
+coupling and using the additivity relation to understand the nucleon orbital occupations [61],
+the empirical g-factor can be estimated as:
+
+                          1                         jπ (jπ + 1) − jν (jν + 1)
+                    gemp = [(gπ + gν ) + (gπ − gν )                           ]               (12)
+                          2                                 I(I + 1)
+
+Here I is the nuclear spin; gπ (jπ ) and gν (jν ) are the g-factor (angular momentum number)
+for proton(π) and neutron(ν), respectively. From the even-N isotope analysis, the proton
+orbitals are π1h9/2 , π1i13/2 and π2f7/2 . The nearby neutron orbitals are ν1i11/2 and ν1j15/2 .
+Using the additivity relation, the g-factors of these nuclear configurations with the proton
+and neutron orbitals are shown in Fig. 8a, with the experimental data of odd-N Ra iso-
+topes [17]. The assigned neutron orbital of these Ra isotopes can be used to estimate the
+neutron orbital of the neighboring Ac isotopes.
+   The additivity relation works well for the nuclei of At, Fr, Bi, and Ac near the magic
+number N = 126. But when N reaches 132 and beyond, the deformation starts to become
+significant, although Fr isotopes at N = 135, 137, and 139 still show the rough agreement
+with the additivity value of (π1h−           +
+                                 9/2 ) ⊗ (ν2g9/2 ).
+
+   For even-N Ac isotopes with N >132 the coupling rule for deformed nuclei Eq. 10 was
+used. For odd-odd nuclei, the formula was modified to:
+
+                                   K                           I2 + I − K2
+                   godd-odd =            (gKπ Kπ + gKν Kν + gR             )                  (13)
+                                I(I + 1)                            K
+
+Here gK were calculated via Eq. 11, gR = Z/A ≈ 0.4 was adopted for odd-odd nuclei in
+this region [20], and I =K was assumed. The Ra isotopes at N = 133, 135, and 137 have
+been assigned ground-state spin as 5/2, 3/2, and 1/2, which align with the orbital-filling
+sequence at the β3 = 0.1 in the single-particle plot of Fig. 4 for neutrons in Ref. [20]. The
+
+                                               20
+FIG. 8. Experimental g-factors for odd-N isotopes of Ra [15, 17], At [9, 10], Fr [12, 14], Bi [58, 59],
+and Ac. Ac data include this and previous works. The previous works on Ac are: Verstraelen et al.
+(hot-cavity in-source spectroscopy + scaling from the g-factor obtained in γ-ray spectroscopy) [18],
+Granados et al. (gas-jet/hot-cavity in-source spectroscopy + scaling from the g-factor obtained in
+γ-ray spectroscopy) [55].
+a) even-N Ra isotopes [15, 17]. The data points without labeled I π have the spin and parity of
+9/2− . The gsp values were calculated using gseff = 0.6 gsfree , except for the ν3p−
+                                                                                   1/2 orbital, where
+
+gseff = gsfree was used.
+b) The dashed marks the gemp values calculated using the additivity relation (Eq. 12). At N =
+121 − 125, a g-factor of 0.92 was used for the π1h−
+                                                  9/2 orbital. This value was estimated based on
+
+the average of the experimental data from Ac, Fr, At, and Bi, as shown in Fig. 7.
+
+
+
+corresponding ⟨sz ⟩ values for neutron orbitals on the figure were adopted (listed in Tab. III)
+
+                                                21
+to calculate gKν via Eq. 11. The sequence also matches with that in the ϵ3 = 0.08 plot
+in Fig. 4 of Ref. [65], which used a folded Yukawa single-particle potential instead of the
+Woods-Saxon deformed shell model in Ref. [20]. Similarly, ⟨sz ⟩ for the proton orbitals were
+also obtained from Fig. 3 of Ref. [20] and Fig. 5 of [65]. The ⟨sz ⟩ values from both theoretical
+models were found to be identical.
+      Meanwhile, we can also use the g-factor of the neighboring odd-N Ra isotope and that of
+even-N Ac to estimate the gKν and gKπ , respectively, using Eq. 10. Specifically, g = −1.468
+for 225Ra [17] and g = 0.988 for 225Ac (this work) were used to calculate the gKν and gKπ for
+226
+  Ac; g = −0.269 for 227 Ra [17] and g = 0.813 ofr 227Ac [18] were used to calculate the gKν
+and gKπ for 228Ac. These half theoretical and half empirical results are listed as gth-emp in
+Tab. III. More consideration was put for K = 1/2 (see Eq. 10, extra term with b0 ), which
+applies to the valence neutron orbital of 226Ac (the gKν was assumed to be the same as that
+of the neighboring 225Ra). We adopted b0 = −1.64 as deduced in Ref. [18]. The theoretical
+results are presented in Tab. III and compared with the experimental ones, which show basic
+agreement.
+
+              TABLE III. Comparison of experimental and theoretical values of g-factor
+
+                         (⟨sz ⟩π , ⟨sz ⟩ν )               Theory                      Experiment
+Isotopes         Iπ
+                             [20, 65]             gth a        gth-emp b   This work      Verstraelen [18]
+ 226Ac          (1− )        (0, 0.2)         1.18              0.996      1.28(13)           1.06(7)
+ 228Ac           3+          (0, 0.3)         0.303             0.278      0.440(44)          0.37(13)
+
+  a Extract g                                                             eff      free was applied.
+             Kν and gKπ using Eq. 11 with theoretical ⟨sz ⟩ values. Here gs = 0.6 gs
+
+  b Extract g
+             Kν and gKπ values using the experimental values of g-factors of neighboring isotopes
+
+      from Refs. [17, 18] and this work and Eq. 10.
+
+
+
+
+      G.   Quadrupole moments
+
+
+      Under the strong coupling assumption in this deformation region, the intrinsic quadrupole
+moment Qintr can be deduced from the spectroscopic quadrupole moment Qs in the case of
+axial symmetry, using the relation:
+                                                   (2I + 3)(I + 1)
+                                        Qintr =                    Qs                                    (14)
+                                                   3K 2 − I(I + 1)
+
+                                                          22
+FIG. 9. The intrinsic quadrupole moment Qintr of Ac compared to neighboring At [9, 10], Fr [12,
+14, 68], and Ra [15, 17] isotopes. Several sudden drops of Qintr of Fr isotopes on the neutron-rich
+side are attributed to Coriolis mixing [67, 68]. Ac data include the experimental data of this work,
+previously measured 227Ac by Ferrer et al. [23] and theoretical values calculated by Leander et
+al. [20]. The inlet plot shows the details of data in N = 136-140 region.
+
+      K = I is assumed for well-deformed nuclei [17], except in special cases such as 226 Fr, where
+K = 0 and I = 1 are used, as in Ref. [67]. The calculated intrinsic quadrupole moments
+of Ac isotopes are plotted in Fig. 9, with a comparison with neighboring Ra, Fr, and At
+isotopes. Several transitional Fr isotopes, 219 Fr, 221 Fr, and 226 Fr (mentioned above), exhibit
+K < I due to Coriolis mixing [68], which manifests as a sudden drop in the spectroscopic
+quadrupole moment to a negative value, deviating from the strongly positive trend observed
+in other isotopes at N> 130 in the isotopic chain. It is also evident in the transitional nuclei
+221
+  At and 223At.
+      An excellent agreement between the Qintr values extracted from Qs and that from
+
+                                                23
+the probabilities of electric quadrupole γ-transition, B(E2; 0+    +
+                                                              1 → 21 ), was observed on
+
+neutron-rich 88 Ra, 90 Th, and 92 U (presented in Fig. 8 of Ref. [17]). Similar to these isotopes
+with even Z, the Qintr of Ac (Z=89), both our experimental data and Leander’s theoretical
+result, also show a linear increase with N , with the identical slope (Fig. 9). However, Lean-
+der’s theoretical result [20] aligns well with the experimental data of 88 Ra and 87 Fr (Fig. 9),
+while the data of this work exhibits a systematic positive offset. The experimental data for
+227
+  Ac, experimentally measured by Ferrer et al. [23], also shows a positive offset, though to
+a lesser extent.
+      Unlike the absolute values of Qintr , its slope with N was eliminated from the large theoret-
+ical uncertainty in the atomic factors. The experimental uncertainties of Qintr (see Tab. II)
+are rather small and practically invisible in Fig. 9 in contrast to the ±10% theoretical un-
+certainty. If ignoring the systematic offset, the slope of Qintr of this work matches that of
+Leander’s theoretical result and Ra/Fr data. A subtle change in the slope of Qintr is observed
+to occur at N = 139-140 in this work. This may be physically linked to the restoration of
+reflection symmetry after crossing the OES boundary at N = 138. Further experiments
+on the more neutron-rich isotopes are needed to confirm this observation and gain deeper
+insight.
+      The nuclear quadrupole deformation parameter β2 can be obtained from the Qintr using:
+                                                         r
+                                   5e     2             1 20
+                          Qintr ≈ √ Z⟨r ⟩sphr ⟨β2 ⟩(1 +      ⟨β2 ⟩)                    (15)
+                                    5π                  7 π
+
+Here ⟨r2 ⟩sphr is the mean-square charge radius of the nucleus, assuming spherical shape with
+the same volume, and using the droplet model [69]. The ⟨β2 ⟩ value extracted from Qintr
+using Eq. 15 is denoted as βQ .
+      Meanwhile, the mean-square charge radius can also be expressed as the function of
+quadrupole deformation parameter ⟨β22 ⟩ :
+
+                                                              5 2
+                                    ⟨r2 ⟩ ≈ ⟨r2 ⟩sphr (1 +     ⟨β ⟩)                          (16)
+                                                             4π 2
+   Here higher multipole deformation terms are neglected since the quadrupole term typi-
+                                                          p
+cally dominates the collective shape change. We extracted ⟨β22 ⟩ using Eq. 16 from mea-
+sured mean-square radii, and denoted them as |βDM | to distinguish from βQ obtained from
+quadrupole moments. Both |βDM | and βQ of Ac, Fr, Ra, and At are plotted in Fig. 10. βQ
+indicates the static quadrupole deformation and is sensitive to the sign of the deformation.
+
+                                                 24
+FIG. 10. Comparison of the deformation parameters βQ and |βDM | extracted from experimental
+quadrupole moments and from the changes in mean-square radii of Ac and neighboring Fr [12,
+14, 68], Ra [15–17], and At [9, 10] isotopes. Ac data include previous measurements [18, 23] and
+theoretical values [20]. The top-right inset plot shows the case if we scale our data using the
+theoretical βQ values of Leander et al. [20] at N = 136 and 140.
+
+
+
+
+It is positive for prolate deformation and negative for oblate deformation. |βDM | represents
+the mean-square quadrupole deformation. The difference between them can be attributed
+                                 2
+to a dynamic component given by βdyn = ⟨β22 ⟩ − ⟨β2 ⟩2 = |βDM |2 -βQ
+                                                                   2
+                                                                     . This dynamic contri-
+bution makes the mean-square charge radius larger than what would be expected from the
+static deformation alone. It reveals the level of “β-softness” of the (axial) deformation in
+
+                                              25
+the absence of octupole or triaxial deformation [70].
+   In both the Fr and Ra chains, the dynamic deformation decreases with increasing N ,
+which implies a progressive hardening of the core towards a rigid system, i.e., a gradual
+transformation from transitional nuclei to well-deformed nuclei. In the Ra chain, |βDM | ≃
+βQ is reached at a smaller N than for Fr isotopes. This agrees with the observation in
+Ref. [17] that the slope of Qintr with N decreases from 88 Ra through 90 Th to 92 U. This infers
+the “β-softness” hardens fast with increasing proton number. Following these observed rules,
+the Ac chain should reach the rigidity earlier than the Fr chain, namely before N =141.
+   Since there were no experimental measurements on Qs of Ac before this work, except one
+data point at 227Ac, the tendency of this “β-softness” could not be revealed. If comparing
+|βDM | deduced from Verstraelen’s work [18] and βQ deduced from Leander’s theoretical
+calculation, |βDM | ≃ βQ reaches around 227Ac. The βQ values obtained in this work exhibit
+a systematic positive offset away from previous works, as discussed before. This offset causes
+βQ higher than the |βDM |, with |βDM | either extracted from this work and Verstraelen’s.
+This contradicts the “β-softness” theory and the observations supported it. The lack of 227Ac
+data in this work makes it impossible to scale our data to previous experiments. However,
+If we assume the systematic error originates from this work and scale our data using the
+theoretical βQ values of Leander et al. [20] at N = 136 and 140, a similar asymptotic
+approach of βQ toward |βDM | with increasing N presents, as shown in the top-right inset
+plot in Fig. 10.
+
+
+
+IV.   CONCLUSION
+
+
+   Fast-beam collinear laser spectroscopy on neutron-rich Ac+ was conducted to determine
+the isotope shifts, HF constant A and B of 225,226,228,229Ac+ at the ionic transition 7s2 1 S0
+→ 6d7p 1 P1 . Combined with theoretical atomic factors from multi-configuration Dirac-
+Hartree-Fock (MCDHF) calculations, the changes in mean-square charge radii, magnetic
+dipole and spectroscopic electric quadrupole moments of these Ac isotopes were obtained.
+The improvement in precision allowed us to locate the boundary of the inverse OES in the Ac
+isotope chain in the region of octupole deformation. The measured spectroscopic quadrupole
+moments indicate a smooth, gradual increase in deformation, similar to the trends observed
+in neighboring Fr, Ra, and Th isotopes. A subtle change in the slope of Qintr with N was
+
+                                             26
+observed at N = 139-140. A more comprehensive understanding requires high-resolution
+spectroscopy of Ac isotopes at N > 140. Additionally, to address the systematic discrepancies
+between our data and previous studies, which hinder the determination of the rigidity point
+of dynamic deformation on the Ac chain, CLS spectroscopy of 227Ac is necessary to serve as
+a reference for comparison.
+
+
+
+  ACKNOWLEDGMENTS
+
+
+  The experimental work is funded by TRIUMF which receives federal funding via a con-
+tribution agreement with the National Research Council of Canada and through Natural
+Sciences and Engineering Research Council of Canada (NSERC) and individual Discovery
+Grants RGP-IN-2021-02993 to R. Li, RGP-IN-2024-659 to J. Lassen, and RGP-IN-2018-
+04030 to M. Stachura. The work on the atomic-structure calculations was supported by the
+National Natural Science Foundation of China (Grant Nos. 12474250 and 11874090).
+
+
+
+
+ [1] P. A. Butler, “Octupole Collectivity in Nuclei” J. Phys. G: Nucl. Part. Phys. 43, 7, 073002
+    (2016) https://doi.org/10.1088/0954-3899/43/7/073002.
+ [2] V. Spevak, N. Auerbach, and V. V. Flambaum. “Enhanced T-Odd, P-Odd Electromagnetic
+    Moments in Reflection Asymmetric Nuclei” Phys. Rev. C56, 1357–69 (1997) https://doi.
+    org/10.1103/PhysRevC.56.1357.
+ [3] V. V. Flambaum, and V. A. Dzuba. “Electric Dipole Moments of Atoms and Molecules
+    Produced by Enhanced Nuclear Schiff Moments” Phys. Rev. A 101, 042504 (2020) https:
+    //doi.org/10.1103/PhysRevA.101.042504.
+ [4] R. H. Parker, M. R. Dietrich, M. R. Kalita, N. D. Lemke, K. G. Bailey, M. Bishof, J. P.
+    Greene, et al. “First Measurement of the Atomic Electric Dipole Moment of 225 Ra” Phys.
+    Rev. Lett. 114, 233002 (2015) https://doi.org/10.1103/PhysRevLett.114.233002.
+ [5] R. F. Garcia Ruiz, R. Berger, J. Billowes, et al. ”Spectroscopy of Short-Lived Radioactive
+    Molecules” Nature 581, 396–400 (2020) https://doi.org/10.1038/s41586-020-2299-4.
+ [6] L. V. Skripnikov, N. S. Mosyagin, A. V. Titov, and V. V. Flambaum, “Actinide and
+    Lanthanide Molecules to Search for Strong CP-Violation” Phys. Chem. Chem. Phys.22,
+
+                                             27
+    18374–18380 (2020) https://doi.org/10.1039/D0CP01989E.
+ [7] V. V. Flambaum, “Enhanced Nuclear Schiff Moment and Time-Reversal Violation in
+    229 Th-Containing Molecules” Phys. Rev. C 99, 035501(2019) https://doi.org/10.1103/
+
+
+    PhysRevC.99.035501.
+ [8] K. B. Ng, Y. Zhou, L. Cheng, N. Schlossberger, S. Y. Park, T. S. Roussy, L. Caldwell,
+    Y. Shagam, A. J. Vigil, E. A. Cornell, and J. Ye “Spectroscopy on the Electron-Electric-
+    Dipole-Moment–Sensitive States of ThF+ ” Phys. Rev. A 105 (2), 022823 (2022) https:
+    //doi.org/10.1103/PhysRevA.105.022823.
+ [9] A. E. Barzakh, J. G. Cubiss, A. N. Andreyev, M. D. Seliverstov, B. Andel, S. Antalic, P. As-
+    cher, et al. “Inverse Odd-Even Staggering in Nuclear Charge Radii and Possible Octupole Col-
+    lectivity in 217,218,219 At Revealed by in-Source Laser Spectroscopy” Phys. Rev. C 99, 054317
+    (2019) https://doi.org/10.1103/PhysRevC.99.054317.
+[10] J. G. Cubiss, A. E. Barzakh, M. D. Seliverstov, A. N. Andreyev, B. Andel, S. Antalic, P.
+    Ascher, et al. “Charge Radii and Electromagnetic Moments of 195−211 At” Phys. Rev. C 97,
+    054327 (2018) https://doi.org/10.1103/PhysRevC.97.054327.
+[11] W. Borchers, R. Neugart, E. W. Otten, H. T. Duong, G. Ulm, and K. Wendt. “Hyperfine
+    structure and isotope shift investigation in 202−222 Rn for the study of nuclear structure beyond
+    Z=82,” Hyperfine Interact. 34, 25-29 (1987) https://doi.org/10.1007/BF02072676
+[12] A. Coc, C. Thibault, F. Touchard, H. T. Duong, P. Juncar, S. Liberman, J. Pinard, et al. “Hy-
+    perfine structures and isotope shifts of 207−213 , 220−228 Fr; Possible evidence of octupolar defor-
+    mation” Phys. Lett. 163, 66-70 (1985) https://doi.org/10.1016/0370-2693(85)90193-5
+[13] V. A. Dzuba, W. R. Johnson, and M. S. Safronova. “Calculation of Isotope Shifts for Cesium
+    and Francium” Phys. Rev. A 72, 022503 (2005) https://doi.org/10.1103/PhysRevA.72.
+    022503.
+[14] I. Budinčvić, J. Billowes, M. L. Bissell, T. E. Cocolios, R. P. De Groote, S. De Schepper,
+    V. N. Fedosseev, et al. “Laser Spectroscopy of Francium Isotopes at the Borders of the Re-
+    gion of Reflection Asymmetry” Phys. Rev. C 90, 014317 (2014) https://doi.org/10.1103/
+    PhysRevC.90.014317.
+[15] K. Wendt, S. A. Ahmad, W. Klempt, R. Neugart, E. W. Otten, and H. H. Stroke. “On the
+    Hyperfine Structure and Isotope Shift of Radium” Z. Phys. D: At., Mol. Clusters 4, 227–41
+    (1987) https://doi.org/10.1007/BF01436633.
+
+
+                                                28
+[16] L. W. Wansbeek, S. Schlesser, B. K. Sahoo, A. E. L. Dieperink, C. J. G. Onderwater, and
+    R. G. E. Timmermans. “Charge Radii of Radium Isotopes” Phys. Rev. C 86, 015503 (2012)
+    https://doi.org/10.1103/PhysRevC.86.015503.
+[17] K. M. Lynch, S. G. Wilkins, J. Billowes, C. L. Binnersley, M. L. Bissell, K. Chrysalidis,
+    T. E. Cocolios, et al. “Laser-Spectroscopy Studies of the Nuclear Structure of Neutron-Rich
+    Radium” Phys. Rev. C 97, 024309 (2018) https://doi.org/10.1103/PhysRevC.97.024309.
+[18] E. Verstraelen, A. Teigelhöfer, W. Ryssens, F. Ames, A. Barzakh, M. Bender, R. Ferrer, et al.
+    “Search for Octupole-Deformed Actinium Isotopes Using Resonance Ionization Spectroscopy”
+    Phys. Rev. C 100, 044321 (2019) https://doi.org/10.1103/PhysRevC.100.044321.
+[19] Balbir S. Reehal, and Raymond A. Sorensen. “Odd-Even Staggering of Nuclear Radii” Nucl.
+    Phys. A 161, 385–400 (1971) https://doi.org/10.1016/0375-9474(71)90376-9.
+[20] G. A. Leander, and Y. S. Chen, “Reflection-Asymmetric Rotor Model of Odd A 219-229
+    Nuclei” Phys. Rev. C 37, 2744–2778 (1988) https://doi.org/10.1103/PhysRevC.37.2744.
+[21] H. Iimura, F. Buchinger, “Charge Radii in Macroscopic-Microscopic Mass Models of Reflec-
+    tion Asymmetry” Phys. Rev. C 78, 067301 (2008) https://doi.org/10.1103/PhysRevC.78.
+    067301.
+[22] X. F. Yang, S. J. Wang, S. G. Wilkins, R. F. G. Ruiz, “Laser Spectroscopy for the Study
+    of Exotic Nuclei” Prog. Part. Nucl. Phys. 129, 104005 (2023) https://doi.org/10.1016/j.
+    ppnp.2022.104005.
+[23] R. Ferrer, et al. “Towards High-Resolution Laser Ionization Spectroscopy of the Heaviest
+    Elements in Supersonic Gas Jet Expansion” Nat Commun. 8, 14520 (2017) https://doi.
+    org/10.1038/ncomms14520.
+[24] P. Campbell, I. D. Moore, and M. R. Pearson. “Laser Spectroscopy for Nuclear Structure
+    Physics” Prog. Part. Nucl. Phys. 86, 127–80 (2016) https://doi.org/10.1016/j.ppnp.
+    2015.09.003.
+[25] P. Kunz, P. Bricault, M. Dombsky, N. Erdmann, V. Hanemaayer, J. Wong, and K.
+    Lützenkirchen. “Composite uranium carbide targets at TRIUMF: Development and char-
+    acterization with SEM, XRD, XRF and L-edge densitometry” J. Nucl. Mater. 440, 110-116
+    (2013) https://doi.org/10.1016/j.jnucmat.2013.04.065.
+[26] C. D. P. Levy et al., “A polarized beams project at ISAC”, Nucl. Phys. A 701, 253c-258c
+    (2002) https://doi.org/10.1016/S0375-9474(01)01593-7
+
+
+                                               29
+[27] A. Voss, T. J. Procter, O. Shelbaya, P. Amaudruz, F. Buchinger, J. E. Crawford, S. Daviel,
+    E. Mané, M. R. Pearson, and W. Al Tamimi. “The Collinear Fast Beam Laser Spectroscopy
+    (Cfbs) Experiment at TRIUMF” Nucl. Instrum. Meth. Phys. Res. A 811, 57–69 (2016) https:
+    //doi.org/10.1016/j.nima.2015.11.145.
+[28] P. Kunz, TRIUMF Isotope Database https://yield.targets.triumf.ca/search/yield/
+    data.
+[29] M. Hercher, “The Speherical Mirror Fabry-Perot Interferometer”, Appl. Opt. 7, 951 (1968)
+    https://doi.org/10.1364/AO.7.000951
+[30] A. Kramida, Yu. Ralchenko, J. Reader, and NIST ASD Team (2024). NIST Atomic Spec-
+    tra Database (ver. 5.12), [Online]. Available: https://physics.nist.gov/asd [2025, March 10].
+    National Institute of Standards and Technology, Gaithersburg, MD. https://doi.org/10.
+    18434/T4W30F.
+[31] R. Li, J. Lassen, C.D. P. Levy, M. Roman, A. Teigelhöfer, V. Karner, G. D. Morris, M.
+    Stachura, and A. Gottberg, “Recent upgrades and developments at TRIUMF’s laser nuclear-
+    spin-polarization facility”, Nucl. Instrum. Meth. B 541, 228-231 (2023) https://doi.org/
+    10.1016/j.nimb.2023.05.04
+[32] Meng Wang, W.J. Huang, F.G. Kondev, G. Audi, and S. Naimi. “The AME 2020 Atomic Mass
+    Evaluation (II). Tables, Graphs and References” Chin. Phys. C 45, 030003 (2021) https:
+    //doi.org/10.1088/1674-1137/abddaf.
+[33] C. Froese Fischer, G. Gaigalas, P. Jönsson, and J. Bieroń, “GRASP2018—A Fortran 95 version
+    of the General Relativistic Atomic Structure Package”, Computer Physics Communications
+    237, 184 (2019) http://doi.org/10.1016/j.cpc.2018.10.032.
+[34] P. Jönsson, G. Gaigalas, C. Froese Fischer, J. Bieroń, I. P. Grant, T. Brage, J. Ekman, M.
+    Godefroid, J. Grumer, J. Li, and W. Li, “GRASP Manual for Users”, Atoms 11, 68 (2023)
+    http://doi.org/10.3390/atoms11040068.
+[35] I. P. Grant, Relativistic Quantum Theory of Atoms and Molecules: Theory and Computation
+    (Springer, New York, 2007).
+[36] P. Jönsson, M. Godefroid, G. Gaigalas, J. Ekman, J. Grumer, W. Li, J. Li, T. Brage, I. P.
+    Grant, J. Bieroń and C. Froese Fischer, “An Introduction to Relativistic Theory as Imple-
+    mented in GRASP”, Atoms 11, 7 (2022) http://doi.org/10.3390/atoms11010007.
+
+
+
+
+                                              30
+[37] J. Bieroń, C. Froese Fischer, P. Indelicato, P. Jönsson, and P. Pyykkö, “Complete-active-space
+     multiconfiguration Dirac-Hartree-Fock calculations of hyperfine-structure constants of the gold
+     atom”, Phys. Rev. A 79, 052502 (2009) http://doi.org/10.1103/PhysRevA.79.052502.
+[38] I. P. Grant, B. McKenzie, P. Norrington, D. F. Mayers, and N. C. Pyper, An atomic mul-
+     ticonfigurational DIRAC-FOCK package, Computer Physics Communications 21, 207 (1980)
+     https://doi.org/10.1016/0010-4655(80)90041-7.
+[39] K. G. Dyall, I. P. Grant, C. T. Johnson, F. A. Parpia, and E. P. Plummer, GRASP: A
+     general-purpose relativistic atomic structure program, Computer Physics Communications
+     55, 425 (1989) http://doi.org/10.1016/0010-4655(89)90136-7.
+[40] S. Gustafsson, P. Jönsson, C. Froese Fischer, and I. Grant, “Combining Multiconfigura-
+     tion and Perturbation Methods: Perturbative Estimates of Core–Core Electron Correla-
+     tion Contributions to Excitation Energies in Mg-Like Iron”, Atoms 5, 3 (2017) http:
+     //doi.org/10.3390/atoms5010003.
+[41] V. A. Dzuba, J. C. Berengut, C. Harabati, and V. V. Flambaum, “Combining configuration
+     interaction with perturbation theory for atoms with a large number of valence electrons”,
+     Phys. Rev. A 95, 012503 (2017) http://doi.org/10.1103/PhysRevA.95.012503.
+[42] Jiguang Li, Per Jönsson, Michel Godefroid, Chenzhong Dong, and Gediminas Gaigalas, “Ef-
+     fects of the electron correlation and Breit and hyperfine interactions on the lifetime of the
+     2p5 3s states in neutral neon”, Phys. Rev. A 86, 052523 (2012) http://doi.org/10.1103/
+     PhysRevA.86.052523.
+[43] L. Filippin, J. Bieroń, G. Gaigalas, M. Godefroid, and P. Jönsson, “Multiconfiguration
+     calculations of electronic isotope-shift factors in Zn I”, Phys. Rev. A 96, 042502 (2017)
+     http://doi.org/10.1103/PhysRevA.96.042502.
+[44] A. Papoulia, S. Schiffmann, J. Biero’n, G. Gaigalas, M. Godefroid, Z. Harman, P. Jönsson,
+     N. S. Oreshkina, P. Pyykkö, and I. I. Tupitsyn, “Ab initio electronic factors of the A and B
+     hyperfine structure constants for the 5s2 5p6s 1P1,3
+                                                      o states in Sn I”, Phys. Rev. A 103, 022815
+
+
+     (2021) http://doi.org/10.1103/PhysRevA.103.022815.
+[45] F. A. Parpia and A. K. Mohanty, “Relativistic basis-set calculations for atoms with Fermi
+     nuclei”, Phys. Rev. A 46, 3735 (1992) http://doi.org/10.1103/PhysRevA.46.3735.
+[46] C. W. P. Palmer, “Reformulation of the theory of the mass shift”, J. Phys. B: At. Mol. Phys.
+     20, 5987 (1987) http://doi.org/10.1088/0022-3700/20/22/011.
+
+
+                                                31
+[47] V. M. Shabaev and A. N. Artemyev, “Relativistic nuclear recoil corrections to the energy
+    levels of multicharged ions”, J. Phys. B: At. Mol. Opt. Phys. 27, 1307 (1994) http://doi.
+    org/10.1088/0953-4075/27/7/006.
+[48] I. I. Tupitsyn, V. M. Shabaev, J. R. Crespo López-Urrutia, I. Draganić, R. Soria Orts, and J.
+    Ullrich, “Relativistic calculations of isotope shifts in highly charged ions”, Phys. Rev. A 68,
+    022511 (2003) http://doi.org/10.1103/PhysRevA.68.022511.
+[49] E. Gaidamauskas, C. Nazé, P. Rynkun, G. Gaigalas, P. Jönsson, and M. Godefroid, “Tensorial
+    form and matrix elements of the relativistic nuclear recoil operator”, J. Phys. B: At. Mol. Opt.
+    Phys. 44, 175003 (2011) http://doi.org/10.1088/0953-4075/44/17/175003.
+[50] J. G. Li, C. Nazé, M. Godefroid, G. Gaigalas, and P. Jönsson, “On the breakdown of the Dirac
+    kinetic energy operator for estimating normal mass shifts”, Eur. Phys. J. D 66, 290 (2012)
+    http://doi.org/10.1140/epjd/e2012-30328-5.
+[51] J. Ekman, P. Jönsson, M. Godefroid, C. Nazé, G. Gaigalas, and J. Bieroń, “RIS4: A program
+    for relativistic isotope shift calculations”, Computer Physics Communications 235, 433 (2019)
+    http://doi.org/10.1016/j.cpc.2018.08.017.
+[52] Mingye Yang, Per Jönsson, Jiguang Li, Yong Wu, Jianguo Wang, (in preparation).
+[53] V. A. Korol and M. G. Kozlov, “Relativistic corrections to the isotope shift in light ions”,
+    Phys. Rev. A 76, 022103 (2007) http://doi.org/10.1103/PhysRevA.76.022103.
+[54] N. A. Zubova, A. V. Malyshev, I. I. Tupitsyn, V. M. Shabaev, Y. S. Kozhedub, G. Plunien,
+    C. Brandau, and Th. Stöhlker, “Isotope shifts of the 2p3/2 − 2p1/2 transition in B-like ions”,
+    Phys. Rev. A 93, 052502 (2016) http://doi.org/10.1103/PhysRevA.93.052502.
+[55] C. Granados, P. Creemers, R. Ferrer, L. P. Gaffney, W. Gins, R. De Groote, M. Huyse et
+    al., “In-Gas Laser Ionization and Spectroscopy of Actinium Isotopes near the N = 126 Closed
+    Shell” Phys. Rev. C 96, 5, 054331 (2017) https://doi.org/10.1103/PhysRevC.96.054331.
+[56] M. Fred, F. S. Tomkins, and W. F. Meggers, “Nulcear moments of 227Ac”, Phys. Rev. 98,
+    1514 (1955) https://doi.org/10.1103/PhysRev.98.1514, Erratum 111, 1747(1958) https:
+    //doi.org/10.1103/PhysRev.111.1747
+[57] P. J. Mohr, B. N. Taylor, and D. B. Newell, “CODATA Recommended Values of the Fun-
+    damental Physical Constants: 2014”. Reviews of Modern Physics, 88(3), 035009 (2016)
+    https://doi.org/10.1103/RevModPhys.88.035009.
+
+
+
+
+                                               32
+[58] A. E. Barzakh, D. V. Fedorov, V. S. Ivanov, P. L. Molkanov, F. V. Moroz, S. Yu. Orlov, V.
+    N. Panteleev, M. D. Seliverstov, and Yu. M. Volkov, “Shell Effect in the Mean Square Charge
+    Radii and Magnetic Moments of Bismuth Isotopes near N = 126” Phys. Rev. C 97, 014322
+    (2018) https://doi.org/10.1103/PhysRevC.97.014322.
+[59] M. R. Pearson, P. Campbell, K. Leerungnavarat, J. Billowes, I. S. Grant, M. Keim, J. Kilgal-
+    lon, et al. “Nuclear Moments and Charge Radii of Bismuth Isotopes” J. Phys. G: Nucl. Part.
+    Phys 26, 1829–48 (2000) https://doi.org/10.1088/0954-3899/26/12/307.
+[60] R. C. Thompson, W. Wilcke, J. R. Huizenga, W. K. Hensley, and D. G. Perry, “Levels of
+    Isotopes Pa 233,235,237 and Ac229,231 Studied by the (t, α) Reaction” Phys. Rev. C 15, 2019-27
+    (1977) https://doi.org/10.1103/PhysRevC.15.2019.
+[61] R. J. Blin-Stoyle, “Theories of Nuclear Moments” Rev. Mod. Phys. 28, 75–101 (1956) https:
+    //doi.org/10.1103/RevModPhys.28.75.
+[62] National Nuclear Data Center, “Nuclear Data Sheets”, Nucl. Data Sheets 114, 1497 (2013).
+    Available: https://www.nndc.bnl.gov/ [2025].
+[63] Inger-Lena Lamm, 1969. “Shell-Model Calculations on Deformed Nuclei” Nucl. Phys. A 125,
+    504–30 (1969) https://doi.org/10.1016/0375-9474(69)90745-3.
+[64] P. Möller, A. J. Sierk, T. Ichikawa, and H. Sagawa. “Nuclear Ground-State Masses and
+    Deformations: FRDM(2012)” At. Data Nucl. Data Tables 109–110, 1–204 (2016) https:
+    //doi.org/10.1016/j.adt.2015.10.002.
+[65] G. A. Leander and R. K. Sheline, “Intrinsic reflection asymmetry in odd-A nuclei”, Nucl.
+    Phys. A 413, 375 (1984). https://doi.org/10.1016/0375-9474(84)90417-2.
+[66] Ken-ichiro Arita, “Octupole Deformation of Nuclei near the Spherical Closed-Shell Configura-
+    tions” Phys. Rev. C 108, 014303 (2023) https://doi.org/10.1103/PhysRevC.108.014303.
+[67] C. Ekström, L. Robertsson, and A. Rosén, “Nuclear and Electronic g-Factors of 211 Fr, Nuclear
+    Ground-State Spin of 207 Fr and the Nuclear Single-Particle Structure in the Range 207−228 Fr”
+    Phys. Scr. 34, 624–33 (1986) https://doi.org/10.1088/0031-8949/34/6A/018.
+[68] R. P. de Groote et al. “Use of a Continuous Wave Laser and Pockels Cell for Sensitive High-
+    Resolution Collinear Resonance Ionization Spectroscopy” Phys. Rev. Lett. 115, 132501 (2015).
+    https://doi.org/10.1103/PhysRevLett.115.132501.
+[69] D. Berdichevsky, and F. Tondeur, “Nuclear Core Densities, Isotope Shifts, and the
+    Parametrization of the Droplet Model” Z. Phys. A 322, 141–47 (1985). https://doi.org/
+
+
+                                               33
+    10.1007/BF01412027.
+[70] W. Nörtershäuser, and I. D. Moore, “Nuclear Charge Radii”, in Handbook of Nuclear Physics,
+    edited by Isao Tanihata, Hiroshi Toki, and Toshitaka Kajino, 1-70. Singapore: Springer
+    Nature Singapore (2023) https://doi.org/10.1007/978-981-15-8818-1_41-1.
+
+
+
+
+                                              34
+

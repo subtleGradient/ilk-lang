@@ -1,0 +1,22 @@
+python 3.14.10 numpy 2.5.4 scipy 1.18.1
+[e] n=5 kmax_k=6 lowest=[-888.94  -713.15  -609.324] CAP=[(-47.443, 0.0, 2.37), (-25.526, 0.0, 2.63), (-22.43, -0.0, 1.84), (-21.789, 0.0, 2.36), (-17.105, 0.0, 2.98), (-0.486, 0.0, 3.03), (5.503, 0.0007, 2.34)] (76.0 s)
+[e] n=5 kmax_k=10 lowest=[-888.94  -713.15  -609.324] CAP=[(-47.443, 0.0, 2.37), (-25.526, 0.0, 2.63), (-22.469, -0.0, 1.84), (-21.791, -0.0, 2.36), (-17.105, 0.0, 2.98), (-0.491, 0.0, 3.03), (5.502, 0.0007, 2.34)] (322.6 s)
+wall 411.0 s
+      411.30 real       797.11 user         0.88 sys
+          1044004864  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               76254  page reclaims
+                   6  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+               58120  involuntary context switches
+       7344090569255  instructions retired
+       2710317769320  cycles elapsed
+          1015874880  peak memory footprint

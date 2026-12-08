@@ -1,0 +1,29 @@
+== cake: load averages: 6.73 7.81 8.21, 10 cpus
+== also running: mirror-timing-c2
+== also running: nuclear-m04-worker
+== lane-nuclear$ bash nuclear/theory/results/alpha-gas-3b-work/run.sh -B nuclear/theory/machines/alpha_gas_3b.py fit --out nuclear/theory/results/alpha-gas-3b-work/fit.json 
+python 3.14.10 numpy 2.5.4 scipy 1.18.1
+a3=2.0 W3=-161.374388 eig=[-7.2747  0.3674  0.5018]
+a3=3.0 W3=-103.367984 eig=[-7.2747  0.1758  0.5017]
+a3=4.5 W3=-61.782587 eig=[-7.2747 -1.1273  0.5017]
+wall 211.7 s
+      212.03 real      1763.00 user        52.09 sys
+           214597632  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               19696  page reclaims
+                   7  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+              354152  involuntary context switches
+      15966387108091  instructions retired
+       5922598025262  cycles elapsed
+           188154816  peak memory footprint
+== ledger unchanged on cake
+== fetched nuclear/theory/results/alpha-gas-3b-work/fit.json

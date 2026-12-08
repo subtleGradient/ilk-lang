@@ -1,0 +1,905 @@
+                                              Evolution of nuclear charge radii in copper and indium isotopes
+
+                                                     Rong An,1, 2 Xiang Jiang,3 Li-Gang Cao,2, 1 and Feng-Shou Zhang1, 2, 4, ∗
+                                                          1
+                                                              Key Laboratory of Beam Technology of Ministry of Education,
+                                                                  Institute of Radiation Technology, Beijing Academy
+                                                                   of Science and Technology, Beijing 100875, China
+
+
+
+
+arXiv:2107.05057v4 [nucl-th] 9 May 2022
+                                                          2
+                                                              Key Laboratory of Beam Technology of Ministry of Education,
+                                                                         College of Nuclear Science and Technology,
+                                                                   Beijing Normal University, Beijing 100875, China
+                                                                  3
+                                                                      College of Physics and Optoelectronic Engineering,
+                                                                       Shenzhen University, Shenzhen 518060, China
+                                                                          4
+                                                                              Center of Theoretical Nuclear Physics,
+                                                National Laboratory of Heavy Ion Accelerator of Lanzhou, Lanzhou 730000, China
+
+                                                                                           Abstract
+                                              Systematic trends in nuclear charge radii are of great interest due to universal shell effects and
+                                          odd-even staggering (OES). The modified root mean square (rms) charge radius formula, which
+                                          phenomenologically accounts for the formation of neutron-proton (np) correlations, is here applied
+                                          for the first time to the study of odd-Z copper and indium isotopes. Theoretical results obtained
+                                          by the relativistic mean field (RMF) model with NL3, PK1 and NL3∗ parameter sets are compared
+                                          with experimental data. Our results show that both OES and the abrupt changes across N = 50
+                                          and 82 shell closures are clearly reproduced in nuclear charge radii. The inverted parabolic-like
+                                          behaviors of rms charge radii can also be described remarkably well between two neutron magic
+                                          numbers, namely N = 28 to 50 for copper isotopes and N = 50 to 82 for indium isotopes. This
+                                          implies that the np-correlations play an indispensable role in quantitatively determining the fine
+                                          structures of nuclear charge radii along odd-Z isotopic chains. Also, our conclusions have almost
+                                          no dependence on the effective forces.
+
+
+
+
+                                          ∗
+                                              E-mail: fszhang@bnu.edu.cn
+
+
+                                                                                              1
+I.    INTRODUCTION
+
+
+     The nuclear charge radius Rch is one of the most indispensable parameters in characteriz-
+ing the fundamental properties of finite nuclei over the entire periodic table. The evolution
+of nuclear charge radii along isotopic chains exhibits particular features, such as odd-even
+staggering (OES) and abrupt changes across neutron shell closures [1–4]. Knowledge of these
+local variations gives more insight into the information about charge density distributions
+ρch (r) and Coulomb interactions in nuclei. Especially, various nuclear structure phenomena
+are associated with charge radii, such as halo structures, shape coexistence and onset of
+deformation [5–8]. Also, direct determination of the neutron-skin thickness, which is known
+as one of the most sensitive terrestrial probes of the symmetry energy in the equation of
+state, usually involves the precise measurement of the charge density distributions [9–24].
+Thus, the accurate description of nuclei charge radii plays an essential role in experimental
+and theoretical studies.
+
+     Plenty of methods are employed to derive the nuclear size, such as high-energy elastic
+electron scattering (e− ) [25, 26], muonic atom X-rays (u− ) [27–29], high-resolution laser
+spectroscopy [30], highly-sensitive Collinear Resonance Ionization Spectroscopy (CRIS) [31,
+32], optical isotope shifts (OIS) and Kα X-ray isotope shifts (Kα IS) [33]. Furthermore, the
+values of charge radii can also be extracted indirectly from the experimental observables of
+α-decay properties [34–38] and cluster or proton emission data [39]. With the accumulation
+of detected data far away from the β-stability line, considerable efforts have been undertaken
+in recent years to describe the observed regular and universal behaviors of nuclear charge
+radii along isotopic chains.
+
+     In general, the charge radius is ruled by the A1/3 law along the stability line [40, 41].
+However, pronounced discrepancies between experimental data and theoretical results have
+been gradually found toward neutron- or proton-rich regions [2]. An improved empirical
+formula including isospin and shell corrections has been proposed, with which the root
+mean square (rms) deviation σ in nuclear charge radii falls to 0.022 fm [42]. Also, an
+effective five-parameter formula considering the Casten factor and OES effect provides an
+almost comparable rms deviation, σ = 0.0223 fm [43]. Another set of phenomenological
+formulas, called Garvey-Kelson (GK) relations, produce an rms deviation σ ≈ 0.01 fm [44].
+However, the GK relations rely on the adjacent nuclei of known size [45, 46], which results in
+
+                                              2
+limited extrapolative ability [47, 48]. Another alternative form as a function of Z 1/3 has also
+been proposed, with which the rms deviation decreases to 0.007 fm [49], and corresponding
+improved versions have also been derived [50, 51]. A recent study shows that the considered
+δRin−jp relations (i, j = 1 or 2) also produce a similar rms deviation (σ = 0.0072 fm) in
+nuclear charge radii [52].
+   The mean-field approach, such as the non-relativistic Hartree-Fock-Bogoliubov (HFB)
+model [53, 54] and relativistic mean-field (RMF) theory [55, 56], can describe nuclear charge
+radii in a self-consistent way. Both kinds of models can produce the nuclear binding ener-
+gies well, but quantitatively fail to follow the fine structure of charge radii along isotopic
+chains. Ab initio many-body calculations with chiral effective field theory (EFT) interac-
+tions encounter the same issues [57–60]. Recently developed Bayesian neural networks can
+produce powerful predictions for nuclear charge radii [61–63]. However, the detailed trend
+of local variations, especially OES behaviors, cannot be reproduced well. In Ref. [64], the
+OES in charge radii has been supplemented into a Bayesian neural network. The strong
+OES behaviors of nuclear charge radii are modelled very well for calcium isotopes.
+   Many possible mechanisms are employed to investigate the systematic evolution of nuclear
+charge radii. The intriguing features of OES and inverted parabolic-like behaviors in nuclear
+charge radii are clearly observed along the calcium isotopic chain [2, 59, 65]. A good fit
+result for neutron-proton radii differences can be obtained if the core polarization caused by
+valence neutrons is taken into account theoretically [66, 67]. For regions beyond N = 29, the
+results are not so clear. In Ref. [68], the sophisticated Fayans EDF model which considers a
+novel density-gradient term in pairing interactions can almost reproduce the OES of charge
+radii in calcium isotopes. This means surface pairing interactions play a dominant role in
+reproducing the fine structure of nuclear charge radii. Nevertheless, a large deviation still
+exists beyond N > 30. The latest study on mercury isotopes shows that nuclear charge radii
+can be described predominately at the mean-field level, in which pairing does not need to
+play a crucial role in the origins of OES [69]. This may suggest that many-body correlations
+can be gradually captured by a mean-field approach with increasing mass number.
+   Other possible mechanisms may have an influence on nuclei size, such as quadrupole
+vibrations [70], α-particle cluster [71], three- or four-body interactions [72, 73], higher or-
+der radial moments hr 4 i [74, 75], deformation [76–78], and especially the isospin symmetry
+breaking results in the violation of Coulomb interactions [79]. As argued in Ref. [80], the in-
+
+                                              3
+fluence of isospin symmetry breaking needs to be considered carefully in theoretical studies.
+This reflects that the neutron-proton (np) correlations at low density regions make contri-
+butions to the nuclear charge radii. In fact, the formation of the OES in nuclear charge radii
+due to four-particle correlations suggests that np-correlations play an indispensable role [71].
+A recent study has determined that the role of np-correlations have a non-negligible impact
+on nuclear size [81].
+
+      As mentioned above, changes to nuclear size are determined by many possible mecha-
+nisms. Therefore, a unified approach is necessary to describe the systematic evolution of
+nuclear charge radii. In contrast to Fayans EDF model, a phenomenologically-modified
+charge radius formula associated with Cooper pair condensation has been established in
+RMF theory [82]. This proposed model, namely the RMF(BCS)∗ approach, yields results
+consistent with experimental data not only for calcium isotopes, but also for 10 other even-Z
+isotopic chains. It is necessary to further check our ansatz along odd-Z isotopic chains. In
+this work, charge radii of copper and indium isotopes are studied. Precise knowledge of
+nuclear charge radii is essential for the understanding of the nuclear force [75]. Therefore,
+theoretical results obtained by NL3, PK1 and NL3∗ parameter sets are compared with ex-
+perimental data. The results obtained from a non-relativistic Skyrme Hartree-Fock model
+with the SV-bas force are also shown for comparison [83].
+
+      This paper is organized as follows. In Sec. II, a brief outline of the theory is given. In
+Sec. III, the numerical results and discussions are provided. Finally, a summary is given in
+Sec. IV.
+
+
+
+
+II.     THEORETICAL FRAMEWORK
+
+
+
+      Relativistic mean field (RMF) theory with different parameter sets has made considerable
+success in describing ground or low-excited state properties of finite nuclei [84–102]. In the
+nonlinear self-consistent Lagrangian density, nucleons are described as Dirac particles which
+interact via the exchange of σ, ω and ρ mesons. The electromagnetic field is mediated by
+
+                                               4
+photons. The effective Lagrangian density is defined as follows,
+                                                                           1 − τ3
+                L = ψ̄[iγ µ ∂µ − M − gσ σ − γ µ (gω ωµ + gρ τ~ · ~ρµ + e          Aµ )]ψ
+                                                                             2
+                      1           1         1        1
+                     + ∂ µ σ∂µ σ − m2σ σ 2 − g2 σ 3 − g3 σ 4
+                      2           2         3        4
+                      1 µν        1 2         1
+                     − Ω Ωµν + mω ωµ ω µ + c3 (ω µ ωµ )2
+                      4           2           4
+                      1~            1
+                             ~ + m ρ~ · ~ρµ + 1 d3 (~ρµ ρ~µ )2
+                               µν      2  µ
+                     − Rµν · R
+                      4             2 ρ          4
+                      1 µν
+                     − F Fµν ,                                                              (1)
+                      4
+where M is the mass of nucleon and mσ , mω , and mρ , are the masses of the σ, ω and ρ
+mesons, respectively. Here, gσ , gω , gρ , g2 , g3 , c3 and d3 are the coupling constants for σ,
+ω and ρ mesons. The field tensors for the vector mesons and photon fields are defined as
+                      ~ µν = ∂µ ρ~ν − ∂ν ρ~µ − gρ (~ρµ × ρ~ν ) and Fµν = ∂µ Aν − ∂ν Aµ .
+Ωµν = ∂µ ων − ∂ν ωµ , R
+   The Dirac equations can be deduced from Eq. (1) and expressed as
+
+                               {−iα∇ + V (r) + βM ∗ }ψi = εi ψi ,                           (2)
+
+where M ∗ = M + S(r) is the effective mass of the nucleon, which is significantly smaller and
+space dependent because of the σ-meson field [103]. The fields S(r) and V (r) are connected
+in a self-consistent way to densities. ψi represents the spinor wave function, which yields the
+expectation values of total energies, root-mean-square (rms) radii, etc. The corresponding
+Dirac equations for nucleons and Klein-Gordon equations for mesons and photons are solved
+by the expansion method with the harmonic oscillator basis [55, 104]. In the present work,
+12 shells are used for expanding the fermion fields and 20 shells for the meson fields.
+   In the conventional RMF model, the mean-square charge radius is calculated in the
+following way (in units of fm2 ) [55, 104]:
+                                       R 2
+                                         r ρp (r)d3 r
+                               Rch2
+                                    = R               + 0.64 fm2 ,                          (3)
+                                          ρp (r)d3 r
+where the first term represents the charge density distribution of point-like protons and the
+last term takes into account the finite size effect of the proton [104]. To account for the
+experimentally-observed odd-even staggering of nuclear charge radii, a modified formula has
+been proposed in Ref. [82], which is written as (in units of fm2 )
+                             R 2
+                               r ρp (r)d3 r               a0
+                      Rch = R
+                        2
+                                       3
+                                            + 0.64 fm2 + √ ∆D fm2 .                         (4)
+                                ρp (r)d r                  A
+
+                                                 5
+In this expression, the last term on the right hand is related to the Cooper pairs conden-
+sation [105]. The quantity A is the mass number and a0 is a normalization constant. The
+quantity ∆D = |Dn − Dp | represents the difference in Cooper pairs condensation between
+neutrons and protons. It is calculated self-consistently by solving the state-dependent BCS
+equations [55, 106]. More details are shown in Ref. [82].
+
+
+
+III.    RESULTS AND DISCUSSIONS
+
+
+   A.      Shell effects of charge radii for Cu and In isotopes
+
+
+   In this work, the nuclear charge radii along copper and indium isotopic chains are sys-
+tematically investigated. The pairing strength is generally determined through the empirical
+odd-even mass staggering [107]. The pairing strength V0 = 350 MeV fm3 is employed for
+the NL3 set, but V0 = 380 MeV fm3 is used for the PK1 and NL3∗ forces. The parameter
+a0 involved in Eq. (4) is hereto consistent with Ref. [82], 0.834 for copper isotopes and 0.22
+for indium isotopes. To facilitate the following discussion, the results obtained by Eq. (3)
+are denoted as RMF(BCS), while RMF(BCS)∗ represents the modified results derived from
+Eq. (4).
+   In Fig.1, the rms charge radii of copper and indium isotopes are obtained by the
+RMF(BCS) and RMF(BCS)∗ approaches. It is clearly shown that the RMF(BCS) method
+is unable to give a satisfactory trend of charge radii along copper isotopes, especially the
+rising trend (defined as inverted parabolic-like behavior [110]) in the region between N = 28
+and N = 50. Considering the modified term, the RMF(BCS)∗ approach reproduces the
+experimental data well. However, the odd-even oscillation behavior is slightly overestimated
+in 65−73 Cu isotopes, which may be attributed to the last unpaired proton and neutron
+that violate the time-reversal symmetry [41]. In our calculations, the neutron-proton (np)
+correlations coming from unpaired neutrons and protons are not taken into account. The
+same scenario can also be found in the odd-Z potassium isotopes where the OES is still
+overestimated in charge radii [78]. As a comparison, the results obtained by the HF(BCS)
+approach with SV-bas Skyrme parametrization are also shown. The HF(BCS) model seems
+to reproduce the tiny variations between N = 31 and N = 44 region, but larger deviation
+occurs in neutron (proton)-rich regions, particularly around N = 28 and N = 50. The shell
+
+                                             6
+                                                    4.05
+
+
+
+                                                    4.00        (a)
+
+
+
+                                                    3.95
+
+
+
+                                                    3.90
+
+
+
+                                                    3.85
+
+
+
+
+                        R.m.s. Charge Radius (fm)
+                                                                                    Cu(Z=29), NL3
+                                                    3.80
+
+
+
+                                                    3.75
+
+                                                           28   32         36        40   44        48     52
+
+                                                    4.80
+
+
+                                                                      Exp.
+                                                    4.75
+                                                                      RMF(BCS)
+
+                                                    4.70              RMF(BCS)*
+
+                                                                      HF(BCS)
+                                                    4.65
+
+
+
+                                                    4.60
+
+
+
+                                                    4.55
+
+                                                                                In(Z=49), NL3        (b)
+                                                    4.50
+
+
+
+                                                    4.45
+
+
+                                                           50         60             70        80          90
+
+
+                                                                      Neutron Number (A-Z)
+
+
+
+
+FIG. 1. (color online) Charge radii of copper (a) and indium (b) isotopes with (open diamonds) and
+without (dashed line) modified formula are plotted in the relativistic mean field (RMF) framework
+with the NL3 parameter set. The experimental data (solid circles) stem from Refs. [2, 4, 108, 109].
+The results obtained by Hartree-Fock plus BCS approach with SV-bas Skyrme parametrization,
+labelled HF(BCS) (dotted line), are also shown for comparison [83].
+
+
+effects can be described well due to the rather small isospin dependence of the spin-orbit
+interactions [111]. This means the isospin dependence of the spin-orbit interactions are
+overestimated in the Skyrme Hartree-Fock model for the SV-bas force.
+   As shown in Fig. 1(b), charge radii of indium isotopes obtained by the RMF(BCS) ap-
+proach slightly deviate from the experimental data between A = 104 and A = 122. These
+results are similar to those obtained by HF(BCS) model. As encountered in copper isotopes,
+HF(BCS) still overestimates the rms charge radii across neutron shell closures. The inverted
+
+                                                                                7
+parabolic-like behavior can also be reproduced well by the RMF(BCS)∗ approach. As is well
+known, this inverted parabolic-like behaviors of charge radii between two strong filled-shells
+are observed generally along isotopic chains, such as in calcium [59], cadmium [112], tin [113],
+etc. Ref. [114] points out that the parabolic-like behavior of charge radii is formed due to a
+linear correlation between charge radius and the corresponding quadrupole deformation. In
+our study, the np-correlations associated with Cooper pairs condensation make a dominant
+contribution.
+   These nuclei with N = 50 and N = 82 closed-shells are more difficult to be excited
+than their neighbors, which is evidenced by their relatively high excitation energies and low
+excitation probabilities [115–117]. The other intriguing phenomenon is a sudden increase in
+the slope of the change of charge radius across the magic numbers [2, 3], known as the kink.
+The abrupt change of charge radii beyond the N = 50 neutron shell closure is shown in
+Fig. 1(a). A similar case was also studied earlier in RMF within the NL-SH parametrization
+set [118]. In Fig. 1(b), this rapid increase can still be reproduced by the RMF(BCS)∗
+approach across the magic number N = 82. These characteristic phenomena are found
+dramatically in the latest studies of cadmium [112], tin [113], mercury [69], etc. The shell
+closures have been identified by this discontinuity in the slope of the change of rms charge
+radii as a function of the neutron numbers along isotopic chains. As mentioned in Ref. [113],
+the pronounced kink at the N = 82 shell results from the reduced neutron pairing. This has
+been attributed to the rather small isospin dependence of the spin-orbit term in the RMF
+model [111].
+   Precise knowledge of nuclear charge radii plays an critical role in understanding the
+nuclear force [75]. In Fig. 2, therefore, charge radii of copper and indium isotopes obtained
+by PK1 [119] and NL3∗ [120] forces are presented. From the figure, one can find both
+parameter sets describe the inverted parabolic-like behaviors well for copper and indium
+isotopes if the np-correlations are taken into account. Moreover, the abrupt changes of
+charge radii are matched remarkably well across the N = 50 and N = 82 neutron magic
+shells. However, the odd-even oscillations of nuclear charge radii are overestimated in copper
+isotopes. Also, the modified results with the PK1 force slightly diverge with respect to the
+experimental data for 109−119 In isotopes. Overall, the rms charge radii of nuclei can be
+described well by the NL3, PK1 and NL3∗ parameter sets only if the contributions of np-
+correlations are considered. The independence of the results from the effective forces means
+
+                                              8
+                                              28   32     36   40    44     48   52 50     60     70      80     90
+                                           4.05                                                                       4.80
+
+
+                                                                                                                      4.75
+                                           4.00    Cu(Z=29), PK1                         In(Z=49), PK1
+
+                                                                                                                      4.70
+                                           3.95     (a)
+
+
+
+
+               R.m.s. Charge Radius (fm)
+                                                                                                                      4.65
+                                           3.90
+                                                                                                                      4.60
+
+                                           3.85                     Exp.
+                                                                                                                      4.55
+                                                                    RMF(BCS)
+                                           3.80                                                            (b)
+                                                                                                                      4.50
+                                                                    RMF(BCS)*
+
+                                           3.75                                                                       4.45
+
+                                           4.05                                                                       4.80
+
+
+                                                                                                                      4.75
+                                           4.00    Cu(Z=29), NL3*                        In(Z=49), NL3*
+
+                                                                                                                      4.70
+                                           3.95
+
+                                                                                                                      4.65
+                                           3.90
+                                                                                                                      4.60
+
+                                           3.85
+                                                                                                                      4.55
+
+                                           3.80                            (c)                             (d)
+                                                                                                                      4.50
+
+
+                                           3.75                                                                       4.45
+                                              28   32     36   40    44     48   52 50     60     70      80     90
+
+
+                                                                     Neutron Number (A-Z)
+
+
+
+
+FIG. 2. (color online) Charge radii of copper (a, c) and indium (b, d) isotopes obtained by effective
+forces PK1 [119] and NL3∗ [120]. The labels are the same as for Fig 1. The experimental data
+stem from Refs. [2, 4, 108, 109].
+
+that np-correlations are the essential ingredient in describing the rms charge radii. This is
+in agreement with the conclusion of Ref. [82].
+
+
+     B.   OES in nuclear charge radii for Cu and In isotopes
+
+
+     As is well known, OES of nuclear masses is generally observed throughout the nuclear
+chart [121]. The same situation is encountered in nuclear charge radii [1–3]. This staggering
+describes the fact that the nuclear charge radii of odd-N isotopes are smaller than the
+averages of their even-N neighbours. In order to emphasize these local variations, a three-
+point formula has been employed to extract the odd-even oscillation behaviors of nuclear
+charge radii along a specific isotopic chain [68]. The definition is written as follows,
+                                                      1
+                                           ∆r (N, Z) = [R(N − 1, Z) − 2R(N, Z) + R(N + 1, Z)],                               (5)
+                                                      2
+where R(N, Z) is rms charge radius for a nucleus with neutron number N and proton number
+Z.
+
+                                                                                  9
+                                                 Exp.                RMF(BCS)*
+                              0.04
+                                                 RMF(BCS)            HF(BCS)
+
+
+                              0.02
+
+
+
+                              0.00
+
+
+
+                              -0.02
+
+                                           (a)             Cu(Z=29), NL3
+                              -0.04
+
+
+                      (fm)            28    32        36        40   44        48   52
+                         r   0.008
+
+
+
+
+                             0.004
+
+
+
+
+                             0.000
+
+
+
+
+                             -0.004
+
+
+                                           (b)              In(Z=49), NL3
+                             -0.008
+
+
+                                      50         60             70        80        90
+
+                                                 Neutron Number (A-Z)
+
+
+
+
+FIG. 3. (color online) Odd-even staggering of nuclear charge radii obtained by the RMF(BCS)
+(dashed line) and RMF(BCS)∗ (open diamonds) approaches with the NL3 force along cop-
+per (a) and indium (b) isotopic chains.                 The experimental data (solid circles) stem from
+Refs. [2, 4, 108, 109]. The results obtained by Hartree-Fock plus BCS approach with SV-bas
+Skyrme parametrization, labelled HF(BCS) (dotted line), are also shown for comparison [83].
+
+
+   In Fig. 3, the degree of OES of the nuclear charge radii along the copper and indium
+isotopic chains is plotted as a function of neutron numbers. The results obtained by the
+HF(BCS) method with SV-bas Skyrme parametrization are also shown for comparison [83].
+In this figure, the RMF(BCS)∗ approach is able to reproduce the OES of nuclear charge radii
+along these two isotopic chains. However, this modified expression slightly overestimates the
+results along the copper isotopic chain. The trend of comparison is also evidently shown
+in Fig. 1(a) where the amplitudes of OES in nuclear charge radii are slightly exaggerated.
+
+                                                           10
+The same scenario is reported in Ref. [78], where the OES is also overestimated along
+the potassium isotopic chain. We deem that this discrepancy is associated with unpaired
+nucleons [77, 122, 123]. In the present study, the np-correlations coming from the unpaired
+neutron and proton are excluded. One can also find that both RMF(BCS) and HF(BCS)
+models cannot reproduce the OES well, and even give inverted trends. On the other hand,
+as shown in Fig. 3(b), the RMF(BCS)∗ approach can reproduce the OES of charge radii of
+indium isotopes well. RMF(BCS) fails to reproduce that below N = 60, and even gives an
+inverted sign around N = 73. The HF(BCS) model fails to give a reasonable description of
+these variations.
+   In Fig. 4, the degree of OES of charge radii for copper and indium isotopes is shown
+with effective forces PK1 and NL3∗ . One can find that the RMF(BCS) approach with
+these two parameter sets cannot give the odd-even oscillation behaviors in copper isotopes.
+Toward the neutron-rich region of indium isotopes, the same scenarios are encountered in
+both forces. By contrast, the RMF(BCS)∗ approach with the PK1 and NL3∗ parameter
+sets can reproduce the general OES behaviors along copper and indium isotopic chains, but
+slightly overestimates the amplitudes of OES in copper isotopes. As discussed above, this
+may result from the np-correlations originating from unpaired neutrons and protons.
+   As discussed above, there is a signal that locates the strong shell effects, namely the
+abrupt changes of charge radii across the neutron-rich shell closures [2, 82]. This results in
+the apparently inverted parabolic-like behavior of nuclear charge radii along isotopic chains
+between two strong neutron closed-shells. The exact description of the nuclear charge radius
+is still a long-outstanding and open topic in nuclear physics. As one of the important
+input quantities in astrophysics, reliable predictions of charge radii of finite nuclei play an
+important role in theoretical studies [124]. It is therefore necessary to give a unified approach
+for predicting the nuclear charge radii throughout the whole nuclear chart.
+
+
+
+IV.   SUMMARY AND OUTLOOK
+
+
+   In this work, firstly a modified formula is extended to study charge radii of odd-Z copper
+and indium isotopic chains. The NL3, PK1 and NL3∗ parameter sets are employed to
+investigate the systematic evolution of charge radii with increasing neutron numbers. The
+RMF(BCS)∗ approach with these effective forces can reproduce the trend of changes well
+
+                                              11
+                                                                                                    0.008
+                       0.06
+                                                                         In(Z=49), PK1
+                       0.04                                                                         0.004
+
+                       0.02
+                                                                                                    0.000
+                       0.00
+
+                       -0.02
+                                                                                                    -0.004
+                                    (a)   Cu(Z=29), PK1                  (b)
+                       -0.04
+
+                (fm)           28   32    36   40    44   48   52   50     60     70      80   90
+                   r
+                                                                                                    0.008
+                       0.06
+                                    Cu(Z=29), NL3*                       In(Z=49), NL3*
+                       0.04                                                                         0.004
+
+                       0.02
+                                                                                                    0.000
+                       0.00
+
+                       -0.02
+                                                                                                    -0.004
+                                    (c)                                  (d)
+                       -0.04
+
+                               28   32    36   40    44   48   52   50     60     70      80   90
+
+                                                     Neutron Number (A-Z)
+
+
+
+
+FIG. 4. (color online) Odd-even staggering of nuclear charge radii obtained using the PK1 [119]
+and NL3∗ [120] parameter sets for copper (a, c) and indium (b, d) isotopes. The labels are the
+same as Fig 3. The experimental data stem from Refs. [2, 4, 108, 109].
+
+
+in copper and indium isotopes. Our results show that the abrupt increases of charge radii
+occur naturally in copper and indium isotopes beyond N = 50 and N = 82, respectively.
+This conclusion is consistent with the latest data of nuclear charge radii along cadmium
+and tin isotopic chains, where a discontinuity aspect appears naturally across neutron-rich
+closed-shells [69, 112, 113]. The inverted parabolic-like behaviors between two neutron shell
+closures are also reproduced well. The results obtained by these different parameter sets
+show that our conclusions are almost force-independent.
+   The modified formula can reproduce the odd-even oscillation behaviors (defined as ∆r ),
+whereas RMF(BCS) and HF(BCS) approaches fail to describe these local variations. As
+argued in Ref. [80, 81], the neutron-proton (np) correlations play an important role in
+determining the fine structure of nuclear charge radii. In our recent works [78, 82], the
+modified term associated with Cooper pairs condensation is employed to capture neutron-
+proton interactions phenomenologically. The odd-even oscillation behaviors, however, are
+overestimated in copper isotopes, especially close to the N = 50 shell. This can be attributed
+to the omission of the np-correlations originating from unpaired neutrons and protons in odd-
+
+                                                               12
+Z isotopes. Meanwhile, one should note that the OES is well reproduced in odd-Z indium
+isotopes. This indicates that np-correlations coming from unpaired neutrons and protons
+are reduced with the increasing mass. Further study is urgently required.
+
+
+
+V.    ACKNOWLEDGEMENTS
+
+
+     This work is supported by the Reform and Development Project of Beijing Academy
+of Science and Technology under Grant No. 13001-2110. This work is also supported in
+part by the National Natural Science Foundation of China under Grants No. 12135004, No.
+11635003, No. 11961141004, No. 12047513. X. J. is grateful for the support of the National
+Natural Science Foundation of China under Grants No. 11705118. L.-G. C. is grateful for the
+support of the National Natural Science Foundation of China under Grants No. 11975096
+and the Fundamental Research Funds for the Central Universities (2020NTST06).
+
+
+
+
+  [1] I. Angeli, Y. P. Gangrsky, K. P. Marinova, I. N. Boboshin, S. Y. Komarov, B. S. Ishkhanov,
+       and V. V. Varlamov, J. Phys. G: Nucl. Part. Phys. 36, 085102 (2009).
+  [2] I. Angeli and K. Marinova, At. Data Nucl. Data Tables 99, 69 (2013).
+  [3] R. Garcia Ruiz and A. Vernon, Eur. Phys. J. A 56, 136 (2020).
+  [4] T. Li, Y. Luo, and N. Wang, At. Data Nucl. Data Tables 140, 101440 (2021).
+  [5] W. Nörtershäuser, D. Tiedemann, M. Žáková, Z. Andjelkovic, K. Blaum, M. L. Bissell,
+       R. Cazan, G. W. F. Drake, C. Geppert, M. Kowalska, J. Krämer, A. Krieger, R. Neugart,
+       R. Sánchez, F. Schmidt-Kaler, Z.-C. Yan, D. T. Yordanov, and C. Zimmermann, Phys. Rev.
+       Lett. 102, 062503 (2009).
+  [6] K. T. Flanagan, K. M. Lynch, J. Billowes, M. L. Bissell, I. Budinčević, T. E. Cocolios, R. P.
+       de Groote, S. De Schepper, V. N. Fedosseev, S. Franchoo, R. F. Garcia Ruiz, H. Heylen,
+       B. A. Marsh, G. Neyens, T. J. Procter, R. E. Rossel, S. Rothe, I. Strashnov, H. H. Stroke,
+       and K. D. A. Wendt, Phys. Rev. Lett. 111, 212501 (2013).
+  [7] I. Budinčević, J. Billowes, M. L. Bissell, T. E. Cocolios, R. P. de Groote, S. De Schepper,
+       V. N. Fedosseev, K. T. Flanagan, S. Franchoo, R. F. Garcia Ruiz, H. Heylen, K. M. Lynch,
+       B. A. Marsh, G. Neyens, T. J. Procter, R. E. Rossel, S. Rothe, I. Strashnov, H. H. Stroke,
+
+                                               13
+    and K. D. A. Wendt, Phys. Rev. C 90, 014317 (2014).
+ [8] M. Seliverstov, T. Cocolios, W. Dexters, A. Andreyev, S. Antalic, A. Barzakh, B. Bastin,
+    J. Büscher, I. Darby, D. Fedorov, V. Fedoseyev, K. Flanagan, S. Franchoo, S. Fritzsche,
+    G. Huber, M. Huyse, M. Keupers, U. Köster, Y. Kudryavtsev, B. Marsh, P. Molka-
+    nov, R. Page, A. Sjødin, I. Stefan, J. Van de Walle, P. Van Duppen, M. Venhart, and
+    S. Zemlyanoy, Phys. Lett. B719, 362 (2013).
+ [9] B. Alex Brown, Phys. Rev. Lett. 85, 5296 (2000).
+[10] C. J. Horowitz and J. Piekarewicz, Phys. Rev. Lett. 86, 5647 (2001).
+[11] B. G. Todd-Rutel and J. Piekarewicz, Phys. Rev. Lett. 95, 122501 (2005).
+[12] L.-W. Chen, C. M. Ko, and B.-A. Li, Phys. Rev. C 72, 064309 (2005).
+[13] M. Centelles, X. Roca-Maza, X. Viñas, and M. Warda, Phys. Rev. Lett. 102, 122502 (2009).
+[14] S. Abrahamyan, Z. Ahmed, H. Albataineh, K. Aniol, D. S. Armstrong, W. Armstrong,
+    T. Averett, B. Babineau, A. Barbieri, V. Bellini, R. Beminiwattha, J. Benesch, F. Ben-
+    mokhtar, T. Bielarski, W. Boeglin, A. Camsonne, M. Canan, P. Carter, G. D. Cates, C. Chen,
+    J.-P. Chen, O. Hen, F. Cusanno, M. M. Dalton, R. De Leo, K. de Jager, W. Deconinck, P. De-
+    cowski, X. Deng, A. Deur, D. Dutta, A. Etile, D. Flay, G. B. Franklin, M. Friend, S. Frullani,
+    E. Fuchey, F. Garibaldi, E. Gasser, R. Gilman, A. Giusa, A. Glamazdin, J. Gomez, J. Grames,
+    C. Gu, O. Hansen, J. Hansknecht, D. W. Higinbotham, R. S. Holmes, T. Holmstrom, C. J.
+    Horowitz, J. Hoskins, J. Huang, C. E. Hyde, F. Itard, C.-M. Jen, E. Jensen, G. Jin, S. John-
+    ston, A. Kelleher, K. Kliakhandler, P. M. King, S. Kowalski, K. S. Kumar, J. Leacock,
+    J. Leckey, J. H. Lee, J. J. LeRose, R. Lindgren, N. Liyanage, N. Lubinsky, J. Mammei,
+    F. Mammoliti, D. J. Margaziotis, P. Markowitz, A. McCreary, D. McNulty, L. Mercado, Z.-
+    E. Meziani, R. W. Michaels, M. Mihovilovic, N. Muangma, C. Muñoz Camacho, S. Nanda,
+    V. Nelyubin, N. Nuruzzaman, Y. Oh, A. Palmer, D. Parno, K. D. Paschke, S. K. Phillips,
+    B. Poelker, R. Pomatsalyuk, M. Posik, A. J. R. Puckett, B. Quinn, A. Rakhman, P. E.
+    Reimer, S. Riordan, P. Rogan, G. Ron, G. Russo, K. Saenboonruang, A. Saha, B. Sawatzky,
+    A. Shahinyan, R. Silwal, S. Sirca, K. Slifer, P. Solvignon, P. A. Souder, M. L. Sperduto,
+    R. Subedi, R. Suleiman, V. Sulkosky, C. M. Sutera, W. A. Tobias, W. Troth, G. M. Urci-
+    uoli, B. Waidyawansa, D. Wang, J. Wexler, R. Wilson, B. Wojtsekhowski, X. Yan, H. Yao,
+    Y. Ye, Z. Ye, V. Yim, L. Zana, X. Zhan, J. Zhang, Y. Zhang, X. Zheng, and P. Zhu (PREX
+    Collaboration), Phys. Rev. Lett. 108, 112502 (2012).
+
+
+                                             14
+[15] A. Carbone, G. Colò, A. Bracco, L.-G. Cao, P. F. Bortignon, F. Camera, and O. Wieland,
+    Phys. Rev. C 81, 041301 (2010).
+[16] L.-W. Chen, C. M. Ko, B.-A. Li, and J. Xu, Phys. Rev. C 82, 024321 (2010).
+[17] C. J. Horowitz, Z. Ahmed, C.-M. Jen, A. Rakhman, P. A. Souder, M. M. Dalton, N. Liyanage,
+    K. D. Paschke, K. Saenboonruang, R. Silwal, G. B. Franklin, M. Friend, B. Quinn, K. S.
+    Kumar, D. McNulty, L. Mercado, S. Riordan, J. Wexler, R. W. Michaels, and G. M. Urciuoli,
+    Phys. Rev. C 85, 032501 (2012).
+[18] Z. Zhang and L.-W. Chen, Phys. Lett. B726, 234 (2013).
+[19] J. Xu, W.-J. Xie, and B.-A. Li, Phys. Rev. C 102, 044316 (2020).
+[20] L.-G. Cao, X. Roca-Maza, G. Colò, and H. Sagawa, Phys. Rev. C 92, 034308 (2015).
+[21] X. Roca-Maza, X. Viñas, M. Centelles, B. K. Agrawal, G. Colò, N. Paar, J. Piekarewicz,
+    and D. Vretenar, Phys. Rev. C 92, 064304 (2015).
+[22] D. Behera, S. K. Tripathy, T. R. Routray, and B. Behera, Phys. Scr. 95, 105301 (2020).
+[23] M. Gaidarov, I. Moumene, A. Antonov, D. Kadrev, P. Sarriguren, and E. Moya de Guerra,
+    Nucl. Phys. A 1004, 122061 (2020).
+[24] D. Adhikari, H. Albataineh, D. Androic, K. Aniol, D. S. Armstrong, T. Averett,
+    C. Ayerbe Gayoso, S. Barcus, V. Bellini, R. S. Beminiwattha, J. F. Benesch, H. Bhatt,
+    D. Bhatta Pathak, D. Bhetuwal, B. Blaikie, Q. Campagna, A. Camsonne, G. D. Cates,
+    Y. Chen, C. Clarke, J. C. Cornejo, S. Covrig Dusa, P. Datta, A. Deshpande, D. Dutta,
+    C. Feldman, E. Fuchey, C. Gal, D. Gaskell, T. Gautam, M. Gericke, C. Ghosh, I. Halilovic,
+    J.-O. Hansen, F. Hauenstein, W. Henry, C. J. Horowitz, C. Jantzi, S. Jian, S. Johnston, D. C.
+    Jones, B. Karki, S. Katugampola, C. Keppel, P. M. King, D. E. King, M. Knauss, K. S. Ku-
+    mar, T. Kutz, N. Lashley-Colthirst, G. Leverick, H. Liu, N. Liyange, S. Malace, R. Mammei,
+    J. Mammei, M. McCaughan, D. McNulty, D. Meekins, C. Metts, R. Michaels, M. M. Mondal,
+    J. Napolitano, A. Narayan, D. Nikolaev, M. N. H. Rashad, V. Owen, C. Palatchi, J. Pan,
+    B. Pandey, S. Park, K. D. Paschke, M. Petrusky, M. L. Pitt, S. Premathilake, A. J. R. Puck-
+    ett, B. Quinn, R. Radloff, S. Rahman, A. Rathnayake, B. T. Reed, P. E. Reimer, R. Richards,
+    S. Riordan, Y. Roblin, S. Seeds, A. Shahinyan, P. Souder, L. Tang, M. Thiel, Y. Tian, G. M.
+    Urciuoli, E. W. Wertz, B. Wojtsekhowski, B. Yale, T. Ye, A. Yoon, A. Zec, W. Zhang,
+    J. Zhang, and X. Zheng (PREX Collaboration), Phys. Rev. Lett. 126, 172502 (2021).
+[25] R. Hofstadter, H. R. Fechter, and J. A. McIntyre, Phys. Rev. 92, 978 (1953).
+
+
+                                            15
+[26] R. G. Arnold, C. E. Carlson, and F. Gross, Phys. Rev. C 21, 1426 (1980).
+[27] R. Engfer, H. Schneuwly, J. L. Vuilleumier, H. K. Walter, and A. Zehnder, At. Data Nucl.
+    Data Tables 14, 509 (1974), [Erratum: At. Data Nucl. Data Tables 16, 580–580 (1975)].
+[28] G. Fricke, C. Bernhardt, K. Heilig, L. Schaller, L. Schellenberg, E. Shera, and C. Dejager,
+    At. Data Nucl. Data Tables 60, 177 (1995).
+[29] M. Bazzi, G. Beer, L. Bombelli, A. Bragadireanu, M. Cargnelli, G. Corradi, C. Curceanu
+    (Petrascu), A. d’Uffizi, C. Fiorini, T. Frizzi, F. Ghio, B. Girolami, C. Guaraldo, R. Hayano,
+    M. Iliescu, T. Ishiwatari, M. Iwasaki, P. Kienle, P. Levi Sandri, A. Longoni, J. Mar-
+    ton, S. Okada, D. Pietreanu, T. Ponta, A. Rizzo, A. Romero Vidal, A. Scordo, H. Shi,
+    D. Sirghi, F. Sirghi, H. Tatsuno, A. Tudorache, V. Tudorache, O. Vazquez Doce, E. Wid-
+    mann, B. Wünschek, and J. Zmeskal, Phys. Lett. B697, 199 (2011).
+[30] G. Ewald, W. Nörtershäuser, A. Dax, S. Götte, R. Kirchner, H.-J. Kluge, T. Kühl,
+    R. Sanchez, A. Wojtaszek, B. A. Bushaw, G. W. F. Drake, Z.-C. Yan, and C. Zimmer-
+    mann, Phys. Rev. Lett. 93, 113002 (2004).
+[31] T. E. Cocolios, H. H. Al Suradi, J. Billowes, I. Budinčević, R. P. de Groote, S. De Schepper,
+    V. N. Fedosseev, K. T. Flanagan, S. Franchoo, R. F. Garcia Ruiz, H. Heylen, F. Le Blanc,
+    K. M. Lynch, B. A. Marsh, P. J. R. Mason, G. Neyens, J. Papuga, T. J. Procter, M. M.
+    Rajabali, R. E. Rossel, S. Rothe, G. S. Simpson, A. J. Smith, I. Strashnov, H. H. Stroke,
+    D. Verney, P. M. Walker, K. D. A. Wendt, and R. T. Wood, Nucl. Instrum. Meth. B 317,
+    565 (2013).
+[32] A. R. Vernon, C. M. Ricketts, J. Billowes, T. E. Cocolios, B. S. Cooper, K. T. Flanagan,
+    R. F. Garcia Ruiz, F. P. Gustafsson, G. Neyens, H. A. Perrett, B. K. Sahoo, Q. Wang, F. J.
+    Waso, and X. F. Yang, Sci. Rep. 10, 12306 (2020).
+[33] I. Angeli, At. Data Nucl. Data Tables 87, 185 (2004).
+[34] D. Ni, Z. Ren, T. Dong, and Y. Qian, Phys. Rev. C 87, 024310 (2013).
+[35] Y. Qian, Z. Ren, and D. Ni, Phys. Rev. C 89, 024318 (2014).
+[36] Y. Qian and Z. Ren, Nucl. Phys. A 945, 134 (2016).
+[37] Y. Qian and Z. Ren, J. Phys. G: Nucl. Part. Phys. 45, 085103 (2018).
+[38] H. C. Manjunatha, L. Seenappa, and K. N. Sridhar, Iranian Journal of Science and Tech-
+    nology, Transactions A: Science 44, 527 (2020).
+[39] Y. Qian, Z. Ren, and D. Ni, Phys. Rev. C 87, 054323 (2013).
+
+
+                                              16
+[40] A. Bohr and B. R. Mottelson, Nuclear Structure (World Scientific, Singapore, 1998).
+[41] P. Ring and P. Schuck, The Nuclear Many-Body Problem (Springer-Verlag,New York, 1980).
+[42] N. Wang and T. Li, Phys. Rev. C 88, 011301(R) (2013).
+[43] Z. Sheng, G. Fan, J. Qian, and J. Hu, Eur. Phys. J. A 51, 40 (2015).
+[44] J. Piekarewicz, M. Centelles, X. Roca-Maza, and X. Vinas, Eur. Phys. J. A 46, 379 (2010).
+[45] B. H. Sun, Y. Lu, J. P. Peng, C. Y. Liu, and Y. M. Zhao, Phys. Rev. C 90, 054318 (2014).
+[46] M. Bao, Y. Lu, Y. M. Zhao, and A. Arima, Phys. Rev. C 94, 064315 (2016).
+[47] M. Liu, N. Wang, Y. Deng, and X. Wu, Phys. Rev. C 84, 014333 (2011).
+[48] Y. Y. Cheng, Y. M. Zhao, and A. Arima, Phys. Rev. C 89, 061304 (2014).
+[49] S. Q. Zhang, J. Meng, S. G. Zhou, and J. Y. Zeng, Eur. Phys. J. A 13, 285 (2002).
+[50] S.-Q. Zhang, J. Meng, S.-G. Zhou, and J.-Y. Zeng, Chin. Phys. C 26, 252 (2002).
+[51] Y.-A. Lei and J.-Y. Zeng, Chin. Phys. C 31, 731 (2007).
+[52] M. Bao, Y. Y. Zong, Y. M. Zhao, and A. Arima, Phys. Rev. C 102, 014306 (2020).
+[53] S. Goriely, S. Hilaire, M. Girod, and S. Péru, Phys. Rev. Lett. 102, 242501 (2009).
+[54] S. Goriely, N. Chamel, and J. M. Pearson, Phys. Rev. C 82, 035804 (2010).
+[55] L.-S. Geng, H. Toki, S. Sugimoto, and J. Meng, Prog. Theor. Phys. 110, 921 (2003).
+[56] P. W. Zhao, Z. P. Li, J. M. Yao, and J. Meng, Phys. Rev. C 82, 054319 (2010).
+[57] S. Binder, J. Langhammer, A. Calci, and R. Roth, Phys. Lett. B736, 119 (2014).
+[58] A. Ekström, G. R. Jansen, K. A. Wendt, G. Hagen, T. Papenbrock, B. D. Carlsson,
+    C. Forssén, M. Hjorth-Jensen, P. Navrátil, and W. Nazarewicz, Phys. Rev. C 91, 051301
+    (2015).
+[59] R. F. Garcia Ruiz, M. L. Bissell, K. Blaum, A. Ekström, N. Frömmgen, G. Hagen, M. Ham-
+    men, K. Hebeler, J. D. Holt, G. R. Jansen, M. Kowalska, K. Kreim, W. Nazarewicz, R. Neu-
+    gart, G. Neyens, W. Nörtershäuser, T. Papenbrock, J. Papuga, A. Schwenk, J. Simonis,
+    K. Wendt, and D. T. Yordanov, Nat. Phys. 12, 594 (2016).
+[60] J. Simonis, S. R. Stroberg, K. Hebeler, J. D. Holt, and A. Schwenk, Phys. Rev. C 96, 014303
+    (2017).
+[61] R. Utama, W.-C. Chen, and J. Piekarewicz, J. Phys. G: Nucl. Part. Phys. 43, 114002 (2016).
+[62] Y. Ma, C. Su, J. Liu, Z. Ren, C. Xu, and Y. Gao, Phys. Rev. C 101, 014304 (2020).
+[63] D. Wu, C. L. Bai, H. Sagawa, and H. Q. Zhang, Phys. Rev. C 102, 054323 (2020).
+[64] X.-X. Dong, R. An, J.-X. Lu, and L.-S. Geng, Phys. Rev. C 105, 014308 (2022).
+
+
+                                             17
+[65] A. J. Miller, K. Minamisono, A. Klose, D. Garand, C. Kujawa, J. D. Lantis, Y. Liu, B. Maaß,
+    P. F. Mantica, W. Nazarewicz, W. Nörtershäuser, S. V. Pineda, P.-G. Reinhard, D. M. Rossi,
+    F. Sommer, C. Sumithrarachchi, A. Teigelhöfer, and J. Watkins, Nat. Phys. 15, 432 (2019).
+[66] E. Caurier, A. Poves, and A. Zuker, Phys. Lett. B96, 15 (1980).
+[67] I. Talmi, Nucl. Phys. A 423, 189 (1984).
+[68] P.-G. Reinhard and W. Nazarewicz, Phys. Rev. C 95, 064328 (2017).
+[69] T. Day Goodacre, A. V. Afanasjev, A. E. Barzakh, B. A. Marsh, S. Sels, P. Ring, H. Nakada,
+    A. N. Andreyev, P. Van Duppen, N. A. Althubiti, B. Andel, D. Atanasov, J. Billowes,
+    K. Blaum, T. E. Cocolios, J. G. Cubiss, G. J. Farooq-Smith, D. V. Fedorov, V. N. Fe-
+    dosseev, K. T. Flanagan, L. P. Gaffney, L. Ghys, M. Huyse, S. Kreim, D. Lunney, K. M.
+    Lynch, V. Manea, Y. Martinez Palenzuela, P. L. Molkanov, M. Rosenbusch, R. E. Rossel,
+    S. Rothe, L. Schweikhard, M. D. Seliverstov, P. Spagnoletti, C. Van Beveren, M. Veinhard,
+    E. Verstraelen, A. Welker, K. Wendt, F. Wienholtz, R. N. Wolf, A. Zadvornaya, and K. Zu-
+    ber, Phys. Rev. Lett. 126, 032502 (2021).
+[70] B. S. Reehal and R. A. Sorensen, Nucl. Phys. A 161, 385 (1971).
+[71] D. Zawischa, Phys. Lett. 155B, 309 (1985).
+[72] D. Zawischa, U. Regge, and R. Stapel, Phys. Lett. B185, 299 (1987).
+[73] U. Regge and D. Zawischa, Phys. Rev. Lett. 61, 149 (1988).
+[74] P.-G. Reinhard, W. Nazarewicz, and R. F. Garcia Ruiz, Phys. Rev. C 101, 021301 (2020).
+[75] P.-G. Reinhard and W. Nazarewicz, Phys. Rev. C 103, 054310 (2021).
+[76] M. Girod and P. Reinhard, Phys. Lett. B117, 1 (1982).
+[77] G. Ulm, S. K. Bhattacherjee, P. Dabkiewicz, G. Huber, H.-J. Kluge, T. Kühl, H. Lochmann,
+    E.-W. Otten, and K. Wendt (ISOLDE), Z. Phys. A 325, 247 (1986).
+[78] R. An, S.-S. Zhang, L.-S. Geng, and F.-S. Zhang, Chin. Phys. C 46, 054101 (2022).
+[79] Y. H. Lam, N. A. Smirnova, and E. Caurier, Phys. Rev. C 87, 054304 (2013).
+[80] G. A. Miller, A. Beck, S. May-Tal Beck, L. B. Weinstein, E. Piasetzky, and O. Hen, Phys.
+    Lett. B793, 360 (2019).
+[81] W. Cosyn and J. Ryckebusch, Phys. Lett. B820, 136526 (2021).
+[82] R. An, L.-S. Geng, and S.-S. Zhang, Phys. Rev. C 102, 024307 (2020).
+[83] J. A. Maruhn, P.-G. Reinhard, P. D. Stevenson, and A. S. Umar, Comput. Phys. Commun.
+    185, 2195 (2014).
+
+
+                                             18
+ [84] J. Meng, Nucl. Phys. A 635, 3 (1998).
+ [85] D. Vretenar, A. V. Afanasjev, G. A. Lalazissis, and P. Ring, Phys. Rept. 409, 101 (2005).
+ [86] H. Liang, J. Meng, and S.-G. Zhou, Phys. Rept. 570, 1 (2015).
+ [87] J. Meng, Relativistic density functional for nuclear structure, Vol. 10 (World Scientific,
+     2016).
+ [88] N. Paar, P. Ring, T. Nikšić, and D. Vretenar, Phys. Rev. C 67, 034312 (2003).
+ [89] N. Paar, T. Nikšić, D. Vretenar, and P. Ring, Phys. Rev. C 69, 054303 (2004).
+ [90] S. S. Zhang, W. Zhang, S. G. Zhou, and J. Meng, Eur. Phys. J. A 32, 43 (2007).
+ [91] W.-C. Chen and J. Piekarewicz, Phys. Rev. C 90, 044305 (2014).
+ [92] S.-S. Zhang, X.-D. Xu, and J.-P. Peng, Eur. Phys. J. A 48, 40 (2012).
+ [93] X.-D. Xu, S.-S. Zhang, A. J. Signoracci, M. S. Smith, and Z. P. Li, Phys. Rev. C 92, 024324
+     (2015).
+ [94] L.-G. Cao and Z.-Y. Ma, Eur. Phys. J. A 22, 189 (2004).
+ [95] R. An, G.-F. Shen, S.-S. Zhang, and L.-S. Geng, Chin. Phys. C 44, 074101 (2020).
+ [96] K. Zhang, M.-K. Cheoun, Y.-B. Choi, P. S. Chong, J. Dong, L. Geng, E. Ha, X. He, C. Heo,
+     M. C. Ho, E. J. In, S. Kim, Y. Kim, C.-H. Lee, J. Lee, Z. Li, T. Luo, J. Meng, M.-H. Mun,
+     Z. Niu, C. Pan, P. Papakonstantinou, X. Shang, C. Shen, G. Shen, W. Sun, X.-X. Sun, C. K.
+     Tam, Thaivayongnou, C. Wang, S. H. Wong, X. Xia, Y. Yan, R. W.-Y. Yeung, T. C. Yiu,
+     S. Zhang, W. Zhang, and S.-G. Zhou (DRHBc Mass Table Collaboration), Phys. Rev. C
+     102, 024314 (2020).
+ [97] Z. Wang, T. Naito, H. Liang, and W. H. Long, Chin. Phys. C 45, 064103 (2021).
+ [98] S.-G. Zhou, J. Meng, and P. Ring, Phys. Rev. C 68, 034323 (2003).
+ [99] S.-G. Zhou, J. Meng, P. Ring, and E.-G. Zhao, Phys. Rev. C 82, 011301(R) (2010).
+[100] X.-X. Sun, J. Zhao, and S.-G. Zhou, Phys. Lett. B785, 530 (2018).
+[101] K. Zhang, X. He, J. Meng, C. Pan, C. Shen, C. Wang, and S. Zhang, Phys. Rev. C 104,
+     L021301 (2021).
+[102] X.-Q. Wang, X.-X. Sun, and S.-G. Zhou, Chin. Phys. C 46, 024107 (2022).
+[103] S. K. Patra and C. R. Praharaj, Phys. Rev. C 44, 2552 (1991).
+[104] P. Ring, Y. K. Gambhir, and G. A. Lalazissis, Comput. Phys. Commun. 105, 77 (1997).
+[105] G. G. Dussel, S. Pittel, J. Dukelsky, and P. Sarriguren, Phys. Rev. C 76, 011302 (2007).
+[106] R. An, L. S. Geng, S. S. Zhang, and L. Liu, Chin. Phys. C 42, 114101 (2018).
+
+
+                                              19
+[107] M. Bender, K. Rutz, P. Reinhard, and J. Maruhn, Eur. Phys. J. A 8, 59 (2000).
+[108] R. P. de Groote, J. Billowes, C. L. Binnersley, M. L. Bissell, T. E. Cocolios, T. Day Goodacre,
+      G. J. Farooq-Smith, D. V. Fedorov, K. T. Flanagan, S. Franchoo, R. F. Garcia Ruiz, W. Gins,
+      J. D. Holt, Á. Koszorús, K. M. Lynch, T. Miyagi, W. Nazarewicz, G. Neyens, P.-G. Reinhard,
+      S. Rothe, H. H. Stroke, A. R. Vernon, K. D. A. Wendt, S. G. Wilkins, Z. Y. Xu, and X. F.
+      Yang, Nat. Phys. 16, 620 (2020).
+[109] B. K. Sahoo, A. R. Vernon, R. F. Garcia Ruiz, C. L. Binnersley, J. Billowes, M. L. Bissell,
+      T. E. Cocolios, G. J. Farooq-Smith, K. T. Flanagan, W. Gins, R. P. de Groote, Á. Koszorús,
+      G. Neyens, K. M. Lynch, F. Parnefjord-Gustafsson, C. M. Ricketts, K. D. A. Wendt, S. G.
+      Wilkins, and X. F. Yang, New Journal of Physics 22, 012001 (2020).
+[110] U. C. Perera, A. V. Afanasjev, and P. Ring, Phys. Rev. C 104, 064313 (2021).
+[111] M. M. Sharma, G. Lalazissis, J. König, and P. Ring, Phys. Rev. Lett. 74, 3744 (1995).
+[112] M. Hammen, W. Nörtershäuser, D. L. Balabanski, M. L. Bissell, K. Blaum, I. Budinčević,
+      B. Cheal, K. T. Flanagan, N. Frömmgen, G. Georgiev, C. Geppert, M. Kowalska, K. Kreim,
+      A. Krieger, W. Nazarewicz, R. Neugart, G. Neyens, J. Papuga, P.-G. Reinhard, M. M.
+      Rajabali, S. Schmidt, and D. T. Yordanov, Phys. Rev. Lett. 121, 102501 (2018).
+[113] C. Gorges, L. V. Rodrı́guez, D. L. Balabanski, M. L. Bissell, K. Blaum, B. Cheal, R. F.
+      Garcia Ruiz, G. Georgiev, W. Gins, H. Heylen, A. Kanellakopoulos, S. Kaufmann, M. Kowal-
+      ska, V. Lagaki, S. Lechner, B. Maaß, S. Malbrunot-Ettenauer, W. Nazarewicz, R. Neugart,
+      G. Neyens, W. Nörtershäuser, P.-G. Reinhard, S. Sailer, R. Sánchez, S. Schmidt, L. Wehner,
+      C. Wraith, L. Xie, Z. Y. Xu, X. F. Yang, and D. T. Yordanov, Phys. Rev. Lett. 122, 192502
+      (2019).
+[114] B. H. Sun, C. Y. Liu, and H. X. Wang, Phys. Rev. C 95, 014307 (2017).
+[115] S. Sun, S.-S. Zhang, Z.-H. Zhang, and L.-G. Cao, Chin. Phys. C 45, 094101 (2021).
+[116] M. Cortés, W. Rodriguez, P. Doornenbal, A. Obertelli, J. Holt, S. Lenzi, J. Menéndez,
+      F. Nowacki, K. Ogata, A. Poves, T. Rodrı́guez, A. Schwenk, J. Simonis, S. Stroberg,
+      K. Yoshida, L. Achouri, H. Baba, F. Browne, D. Calvet, F. Château, S. Chen, N. Chiga,
+      A. Corsi, A. Delbart, J.-M. Gheller, A. Giganon, A. Gillibert, C. Hilaire, T. Isobe,
+      T. Kobayashi, Y. Kubota, V. Lapoux, H. Liu, T. Motobayashi, I. Murray, H. Otsu, V. Panin,
+      N. Paul, H. Sakurai, M. Sasano, D. Steppenbeck, L. Stuhl, Y. Sun, Y. Togano, T. Ue-
+      saka, K. Wimmer, K. Yoneda, O. Aktas, T. Aumann, L. Chung, F. Flavigny, S. Franchoo,
+
+
+                                               20
+     I. Gašparić, R.-B. Gerst, J. Gibelin, K. Hahn, D. Kim, T. Koiwai, Y. Kondo, P. Koseoglou,
+     J. Lee, C. Lehr, B. Linh, T. Lokotko, M. MacCormick, K. Moschner, T. Nakamura, S. Park,
+     D. Rossi, E. Sahin, D. Sohler, P.-A. Söderström, S. Takeuchi, H. Toernqvist, V. Vaquero,
+     V. Wagner, S. Wang, V. Werner, X. Xu, H. Yamada, D. Yan, Z. Yang, M. Yasuda, and
+     L. Zanetti, Phys. Lett. B800, 135071 (2020).
+[117] D. Steppenbeck, S. Takeuchi, N. Aoi, P. Doornenbal, M. Matsushita, H. Wang, H. Baba,
+     N. Fukuda, S. Go, M. Honma, J. Lee, K. Matsui, S. Michimasa, T. Motobayashi,
+     D. Nishimura, T. Otsuka, H. Sakurai, Y. Shiga, P.-A. Söderström, T. Sumikama, H. Suzuki,
+     R. Taniuchi, Y. Utsuno, J. J. Valiente-Dobón, and K. Yoneda, Nature 502, 207 (2013).
+[118] G. Lalazissis and M. Sharma, Nucl. Phys. A 586, 201 (1995).
+[119] W. Long, J. Meng, N. V. Giai, and S.-G. Zhou, Phys. Rev. C 69, 034319 (2004).
+[120] G. Lalazissis, S. Karatzikos, R. Fossion, D. P. Arteaga, A. Afanasjev, and P. Ring, Phys.
+     Lett. B671, 36 (2009).
+[121] M. Wang, W. J. Huang, F. G. Kondev, G. Audi, and S. Naimi, Chin. Phys. C 45, 030003
+     (2021).
+[122] P. Lievens, E. Arnold, W. Borchers, U. Georg, M. Keim, A. Klein, R. Neugart, L. Vermeeren,
+     and R. E. Silverans, Europhys. Lett. 33, 11 (1996).
+[123] S. Ahmad, W. Klempt, R. Neugart, E. Otten, P.-G. Reinhard, G. Ulm, and K. Wendt, Nucl.
+     Phys. A 483, 244 (1988).
+[124] M. Arnould and S. Goriely, Prog. Part. Nucl. Phys. 112, 103766 (2020).
+
+
+
+
+                                             21
+

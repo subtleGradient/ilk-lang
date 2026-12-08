@@ -1,0 +1,63 @@
+{
+ "tool": "nuclear/theory/machines/mirror_timing_pool.py",
+ "tag": "cake-p4-t1",
+ "workers": 4,
+ "threads_per_worker": 1,
+ "exit_codes": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "host": {
+  "hostname": "cake",
+  "system": "Darwin",
+  "machine": "arm64",
+  "python": "3.14.10",
+  "cpu_count": 10,
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "cpu": "Apple M4",
+  "mem_gib": 24.0,
+  "loadavg_start": [
+   3.7919921875,
+   4.5888671875,
+   3.103515625
+  ],
+  "threads_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ },
+ "loadavg_start": [
+  3.7919921875,
+  4.5888671875,
+  3.103515625
+ ],
+ "loadavg_end": [
+  11.52392578125,
+  6.6455078125,
+  3.978515625
+ ],
+ "pool_wall_s": 65.67889881134033,
+ "timed_tiles": 48,
+ "mean_worker_tile_s": 4.469920650957647,
+ "min_worker_tile_s": 3.527627040995867,
+ "max_worker_tile_s": 5.760629374999553,
+ "aggregate_s_per_tile": 1.1174801627394118,
+ "worker_peak_rss_mib": [
+  2733.4375,
+  2904.21875,
+  2829.71875,
+  3115.578125
+ ],
+ "sum_peak_rss_mib": 11582.953125,
+ "worker_timed_window_s": [
+  54.979804332964704,
+  51.68590758103528,
+  53.159582331980346,
+  54.730896999986726
+ ]
+}

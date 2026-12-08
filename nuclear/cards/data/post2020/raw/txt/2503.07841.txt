@@ -1,0 +1,888 @@
+                                                     Fingerprints of triaxiality in the charge radii of neutron-rich Ruthenium
+
+                                               Bernhard Maass,1, 2, ∗ Wouter Ryssens,3, 4, † Kristian König,2 Michael Bender,5 Daniel P. Burdette,1 Jason
+                                               Clark,1 Adam Dockery,6, 7 Guilherme Grams,3 Max Horst,2 Phillip Imgram,2 Kei Minamisono,6, 7 Patrick
+                                                  Müller,2 Peter Müller,1 Wilfried Nörtershäuser,2 Skyy V. Pineda,6, 8 Simon Rausch,2 Laura Renth,2
+                                                Brooke J. Rickey,6, 7 Daniel Santiago-Gonzalez,1 Guy Savard,1 Felix Sommer,2 and Adrian A. Valverde1
+                                                                 1
+                                                                    Physics Division, Argonne National Laboratory, Argonne, Illinois 60439, USA
+                                                                         2
+                                                                           Institut für Kernphysik, TU Darmstadt, 64289 Darmstadt, Germany
+                                                                       3
+                                                                         Institut d’Astronomie et d’Astrophysique, Université libre de Bruxelles,
+                                                                                  Campus de la Plaine CP 226, 1050 Brussels, Belgium
+                                                                                     4
+                                                                                       Brussels Laboratory of the Universe - BLU-ULB,
+                                                                                  Campus de la Plaine CP 226, 1050 Brussels, Belgium
+                                                                                    5
+                                                                                      Université Claude Bernard Lyon 1, CNRS/IN2P3,
+                                                                                   IP2I Lyon, UMR 5822, Villeurbanne 69622, France
+
+
+
+
+arXiv:2503.07841v2 [nucl-ex] 18 Nov 2025
+                                                        6
+                                                          Facility for Rare Isotope Beams, Michigan State University, East Lansing, Michigan 48824, USA
+                                                    7
+                                                      Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan 48824, USA
+                                                            8
+                                                              Department of Chemistry, Michigan State University, East Lansing, Michigan 48824, USA
+                                                          We present the first measurements with a new collinear laser spectroscopy setup at the Argonne
+                                                        Tandem Linac Accelerator System utilizing its unique capability to deliver neutron-rich refractory
+                                                        metal isotopes produced by the spontaneous fission of 252 Cf. We measured isotope shifts from
+                                                        optical spectra for nine radioactive ruthenium isotopes 106−114 Ru, reaching deep into the mid-shell
+                                                        region. The extracted charge radii are in excellent agreement with predictions from the Brussels-
+                                                        Skyrme-on-a-Grid models that account for the triaxial deformation of nuclear ground states. We
+                                                        show that triaxial deformation impacts charge radii in models that feature shell effects, in contrast
+                                                        to what could be concluded from a liquid drop analysis. This indicates that this exotic type of
+                                                        deformation should not be neglected in regions where it is known to occur, even if its presence
+                                                        cannot be unambiguously inferred through laser spectroscopy.
+
+
+                                              Introduction Deformation is a fundamental concept             to be characterized by two quadrupole multipole mo-
+                                           when describing nuclear ground and excited states: an            ments: either (β20 , β22 ) or the more widely used (β2 , γ),
+                                           atomic nucleus does not need to be spherically symmet-           see the supplemental material for their definition. The
+                                           ric but can take a range of different shapes in its in-          experimental fingerprint of triaxial deformation is faint:
+                                           trinsic frame. The fingerprint of deformation and its            While the analysis of rotational bands can offer indica-
+                                           variation with neutron number N and proton number Z              tions [9], it can only be probed directly through Coulomb
+                                           can be discerned in numerous nuclear observables, such           excitations [10]. To our knowledge, there has been no ex-
+                                           as masses and radii. A prominent example is the root-            perimental search for the impact of triaxial deformation
+                                           mean-square (rms) nuclear charge radius Rc = ⟨rc2 ⟩1/2 .         on the rms charge radius. What literature exists on the
+                                           Laser spectroscopy techniques of short-lived radioactive         subject is limited to the statement that Rc is largely in-
+                                           isotopes have uncovered numerous cases where this ob-            sensitive to γ; a stance justified by arguments from a
+                                           servable varies rapidly with N along an isotopic chain [1–       simple liquid drop picture [11–13].
+                                           7]. Even if Rc is, in principle, affected by the deformation        In this Letter, we challenge this state of affairs by
+                                           of all multipolarities, this observable does not carry any       presenting the first values for the charge radii of nine
+                                           information on the angular dependence of the nuclear             neutron-rich ruthenium isotopes, 106−114 Ru. The tri-
+                                           density and cannot - at least, by itself - be used to pin        axial deformation of these isotopes - as well as that
+                                           down which multipole moments are relevant to describe a          of the stable 102,104 Ru - is both established experimen-
+                                           given nucleus. The vast majority of experimental data on         tally [14–19] and supported by numerous models of differ-
+                                           Rc is thus interpreted by limiting the nucleus to axially        ent origins [8, 20–24]. However, these refractory metals
+                                           symmetric shapes whose deviation from sphericity can             have never been addressed with high-precision laser spec-
+                                           be measured through a single (dimensionless) multipole           troscopy: their refractory nature makes it challenging to
+                                           moment β20 . This assumption is usually justified: axially       extract them from ISOL-type targets, requiring a buffer-
+                                           symmetric configurations suffice to describe most nuclei,        gas-based extraction technique instead. We present data
+                                           and the higher order moments of nuclear ground states            collected from the first experiment at the new Argonne
+                                           tend to be significantly smaller than their quadrupole de-       Tandem Hall Laser Beamline for Atom and Ion Spec-
+                                           formation [8].                                                   troscopy (ATLANTIS) at Argonne National Laboratory
+                                              Yet there are several regions of the nuclear chart where      (ANL). It was specifically designed to target the neutron-
+                                           triaxial deformation occurs, i.e., where the nuclear den-        rich isotopes of refractory metals produced by the Cali-
+                                           sity does not have any rotational symmetry axis and has          fornium Rare Isotope Breeder Upgrade (CARIBU) 252 Cf
+                                                                                                                                                               2
+
+fission source. We compare the experimental findings to
+the predictions of the Brussels-Skyrme-on-a-Grid (BSkG)                                              Data (1 )                                     102Ru
+model series [8, 25–27]; these state-of-the-art energy-
+                                                                                                     Voigt Fit
+density functional (EDF) models systematically - i.e.                                                                                              106Ru
+across the entire nuclear chart - allow for triaxial defor-
+mation when it is energetically favorable. The four avail-
+                                                                                                                                                   107Ru
+able models reproduce the charge radii data remarkably
+well, as already demonstrated for other observables [28–
+30]. In these models, which include quantum mechanical                                                                                      108Ru
+
+
+
+
+                                                               Number of counted Photons
+shell effects absent in the liquid-drop picture, the triax-
+ial deformation impacts the charge radius Rc . Although                                                                                     109Ru
+the effect is somewhat model-dependent, it cannot be ig-
+nored when studying the charge radii of isotopes that are
+known to exhibit triaxial deformation.                                                                                      110Ru
+
+    Experimental Method We installed ATLANTIS in the
+low-energy experimental area of the Argonne Tandem                                         111Ru
+Linac Accelerator System (ATLAS) that provides ac-                                                                                    3.0
+                                                                                                                                            110Ru
+cess to CARIBU beams. In CARIBU, neutron-rich fis-                                         112Ru
+                                                                                                                                      2.5
+sion products from a 252 Cf source are thermalized in-
+                                                                                                                          time ( s)
+                                                                                                        +
+side a helium-filled large-volume gas catcher [31], ex-                                    113Ru                                      2.0
+tracted as singly-charged ions and transported to the
+end station via radio-frequency (RF) and electrostatic                                                                                1.5
+                                                                                           114Ru
+guides [32, 33]. We performed the first isotope shift mea-
+surements on neutron-rich ruthenium and demonstrated                                          1500                 1000                      500           0
+very high sensitivity for fluorescence-detection laser spec-
+                                                                                                                 Relative Frequency (MHz)
+troscopy, recording the spectrum of the least abundant
+                                                                       FIG. 1. A sample of the recorded data for the stable reference
+isotope 114 Ru despite a production rate of only a few tens            isotope 102 Ru (top row) and all other recorded radioactive
+of ions per second.                                                    isotopes. The solid black lines show a fit to the data. The
+    The ATLAS low-energy area features a new helium-                   inset shows a time–frequency profile of a 110 Ru resonance.
+filled RF quadrupole beam cooler-buncher [34, 35] based
+on the design described in [36, 37] . Accumulation times
+of up to 30 s were used before releasing bunches with a                erated by a continuous-wave, titanium-sapphire laser
+time spread of ≈ 1µs. The high compression ratio sig-                  (Sirah Matisse) with subsequent frequency doubling in
+nificantly improves the signal-to-noise ratio of the laser             a nonlinear crystal placed in an external enhancement
+spectroscopic measurement [38]. The temporal signal dis-               cavity (Spectra Physics Wavetrain). The laser frequency
+tribution shows a homogeneous profile which is shown in                was stabilized to a wavelength meter (High Finesse
+the inset of Fig. 1 for 110 Ru. The high voltage applied to            WS-8) that was referenced to a He:Ne laser with less
+the buncher defines the ion starting potential and is ac-              than 2-MHz frequency drifts within the time frame of
+tively stabilized to 23 750 V via a temperature-stabilized             typical isotope-shift measurements [40, 41].
+high-precision resistor chain voltage divider [39].                       Stable ruthenium ions are obtained from a laser-
+    A charge-exchange cell, placed directly before the flu-            ablation ion source installed upstream of the buncher.
+orescence detection region, neutralizes the ion beam and               Each measurement of a radioactive isotope from
+allows us to access neutral atoms. In contrast to tradi-               CARIBU was bracketed by reference measurements on
+tional approaches that use alkaline elements, we use mag-              stable 102 Ru to account for potential drifts in voltage or
+nesium as the neutralization agent to more closely match               frequency. Care was taken to ensure that online and of-
+the ionization energy of ruthenium. It provided an ex-                 fline bunch properties were comparable to prevent sys-
+traordinarily high charge-exchange efficiency of ∼ 90%                 tematic frequency shifts, particularly those caused by
+and a strong g.s. population at approximately 400 ◦ C.                 overfilling the buncher for the stable beam.
+In addition, we did not observe any noticeable distortion                 Data Analysis The resonances in the recorded spectra
+of the lineshapes of the atomic spectra due to the near-               show the best agreement with a Voigt profile, a convolu-
+resonant charge exchange into the atomic ground state.                 tion of Lorentzian (γ held fixed at 33(1) MHz) and Gaus-
+    With these highly efficient devices in place,                      sian lineshape due to thermal broadening (σ ≈ 15 MHz,
+we performed laser spectroscopy in the 350-nm                          fitted). Figure 1 shows samples of the recorded spectra.
+ground-state transition of neutral ruthenium be-                       Hyperfine structure (hfs) emerges from the interaction of
+tween the atomic levels [Kr] 4d7 5s 5F5 (0 cm−1 ) and                  the electron angular momentum J and the nuclear spin I.
+[Kr] 4d7 5p 5G6 (28 571.89 cm−1 ). The light was gen-                  The nuclear magnetic dipole moment and, in case I > 1/2,
+                                                                                                                                 3
+
+the electric quadrupole moment, relative to the known
+                                                                   TABLE I. The measured isotope shift, differential, and ab-
+values of 99,101 Ru [42, 43], can be extracted from the hfs        solute radii of neutron-rich ruthenium. In angle brackets, all
+via the hyperfine parameters A and B. The ratios of the            uncorrelated statistical and systematic measurement uncer-
+hyperfine parameters for the upper and the lower states            tainties are given. The curly brackets denote the correlated
+were fixed to Au /Al = 0.4229(3) and Bu /Bl = 2.23(2),             uncertainty from the King plot analysis procedure. For the
+obtained from high precision spectra of the stable iso-            absolute radii, the values in parentheses give their total un-
+topes, which are not discussed in this letter but agree            certainty, including that of the reference isotope 102 Ru [47].
+with literature [44]. We can exclude a hyperfine anomaly
+                                                                                                         102,A
+larger than 1 % (2 % for 113 Ru).                                  A             δν 102,A          δ rc2                   Rc
+   We fitted the data using a χ2 optimization package                            (MHz)               (fm2 )               (fm)
+described in [45]. The uncertainties in centroid frequen-
+                                                                   102                                                4.4810 (20)
+cies were scaled with the reduced χ2ν , which was < 2
+                                                                   106       −666.7 ⟨3.5⟩        0.490 ⟨2⟩ {13}       4.5353 (24)
+for all fits. The obtained values for the isotope shift
+                                                                   107       −741.9 ⟨7.8⟩        0.567 ⟨4⟩ {15}       4.5438 (26)
+δν 102,A are listed in Tab. I with total uncertainties be-
+                                                                   108       −905.6 ⟨3.3⟩        0.686 ⟨2⟩ {17}       4.5569 (27)
+tween 3 and 9 MHz,. These are typically dominated by
+statistical uncertainty but include systematic errors from         109      −1001.8 ⟨8.8⟩        0.771 ⟨4⟩ {20}       4.5662 (29)
+the laser wavelength, high-voltage and scan-voltage read-          110      −1053.6 ⟨3.3⟩        0.834 ⟨2⟩ {26}       4.5731 (34)
+out, and A/B-ratios.                                               111      −1112.5 ⟨5.6⟩        0.900 ⟨3⟩ {33}       4.5803 (40)
+   The spectra of 113 Ru show only two peaks, which we             112      −1190.1 ⟨3.5⟩        0.974 ⟨2⟩ {38}       4.5884 (45)
+attribute to the hfs of an I = 1/2 nuclear spin as the             113a     −1245.3 ⟨4.4⟩        1.037 ⟨2⟩ {46}       4.5953 (52)
+most likely solution. However, due to large statistical un-        113b     −1204.4 ⟨4.4⟩        1.018 ⟨2⟩ {49}       4.5932 (55)
+certainty and potential interference from isomeric states,         114      −1282.2 ⟨6.0⟩        1.091 ⟨3⟩ {55}       4.6011 (61)
+we cannot categorically rule out other spin assignments.           a evaluated with positive magnetic moment
+Additionally, we cannot distinguish between a hfs with             b evaluated with negative magnetic moment
+a positive or negative magnetic moment, leading to two
+equally likely solutions for the isotope shift, which differ
+by ≈ 40 MHz. Consequently, both cases for I = 1/2 are
+                                                                   the table, separated from the much smaller measurement
+presented separately in all tables and plots.
+                                                                   uncertainty. The final step is to calculate the absolute
+   The isotope shift
+                                                                   charge radii Rc based on the stable reference isotope
+                                                                   102           1/2
+      ′      ′                MA′ − MA                         ′       Ru, ⟨rc2 ⟩102 = 4.481(2) fm [47].
+δν A,A = ν A −ν A =                              K∞ +F ΛA,A
+                      (MA′ + me )(MA + me )                           Discussion We compare the new data to the predic-
+                                                           (1)     tions of all models in the Brussels-Skyrme-on-a-Grid se-
+originates from the difference in their nuclear masses MA          ries (BSkG1 - BSkG4) that aim to provide nuclear data
+plus electron mass me , scaled with the mass shift pa-             for astrophysical applications [52–54]. The BSkGx are
+rameter K∞ , and their difference in nuclear size, given           models based on an energy density functional (EDF) of
+                                          ′
+by the nuclear radius parameter ΛA,A , scaled with the             the Skyrme type; they can be treated as similar for the
+field shift parameter F [46]. The nuclear radius param-            purposes of this study because (i) they all are based on
+eter to first order can be expressed by the differential           a three-dimensional numerical representation of the nu-
+                                         A,A′
+root-mean-square charge radius δ rc2          by subtracting       cleus that naturally includes the possibility of triaxial
+2.5% higher-order contributions [47] that can not be re-           deformation [55], (ii) their parameter adjustment pro-
+solved from isotope shifts in a single spectral line [48]. For     tocols - involving data on thousands of nuclei - were
+                    ′
+this analysis, ΛA,A is obtained from muonic atom spec-             nearly identical and (iii) they - globally speaking - de-
+troscopy of stable isotopes [47], and the corresponding            scribe all known charge radii and the (scarce) Coulomb
+isotope shifts from a complementary measurement at AT-             excitation data on triaxial deformation about equally
+LANTIS, showing excellent agreement with previous ex-              well [8, 25–27]. For example, all four models predict
+periments [44]. With this dataset, we performed a King-            β2 ∈ [0.264, 0.278] and γ ∈ [19◦ , 23◦ ] for 104 Ru while ex-
+plot procedure [46], yielding F = −2.13 (46) GHz fm−2              periment indicates β2 = 0.272(4), γ = 23(3)◦ [56]. They
+and K∞ = 954 (564) u GHz. Details can be found in the              also perform equally well for other nearby stable nuclei
+supplemental material. The results allow us to interpo-            with available Coulomb excitation data. Nevertheless,
+late and convert the isotope shifts of the newly measured          there are important modeling differences between the dif-
+radioactive isotopes to differential charge radii, which can       ferent BSkGx; this is why we take BSkG4 - the most so-
+be found in Tab. I. The uncertainty analysis treats the            phisticated entry - as a reference point and use the spread
+strongly correlated uncertainties of F and K∞ appropri-            in the calculated charge radii as a proxy for the modeling
+ately. The King plot interpolation introduces a corre-             uncertainty.
+                      102,A
+lated error to δ rc2        , denoted in curly brackets in            In Fig. 2, we compare two sets of calculations to the ex-
+                                                                                                                                           4
+
+                                                                                                                      µ+ µ−
+                           4.7        Existing Data                      New Ruthenium Data                                             4.60
+
+
+
+
+Nuclear Charge Radius Rc
+                                              46 Pd
+                           4.6
+
+                           4.5                44 Ru
+                                      +0.1
+                                                                                                                                        4.55
+
+                           4.4
+                                              42 Mo                                                                       Exp. Data
+                                      −0.1
+                           4.3                                                                                            Axial
+                                                                                                                          Triaxial      4.50
+                                 50          55       60   65   70           62       64             66          68           70
+                                                                     Neutron Number N
+
+  FIG. 2. Comparison between the experimental charge radii for the Ru, Mo [49], and Pd [50, 51] isotopic chains, and BSkGx
+  calculations with the inclusion of triaxial deformation (yellow) and without (blue, see text for details). The colored bands show
+  the spread in predictions between all BSkGx, and the solid lines indicate the calculated BSkG4 values.
+
+
+  perimental data: one set that allows for triaxial deforma-                  radius of a triaxial quadrupole-deformed liquid drop1 is
+  tion (in red) and another set (in blue) that is restricted to               almost entirely determined by the size of the quadrupole
+  axially symmetric configurations with the lowest energy,                    deformation β2 and only marginally sensitive to the tri-
+  i.e., either the prolate or the oblate saddle point for each                axiality angle γ. From this, however, it does not follow
+  nucleus. The uncertainties are derived from the spread                      that triaxial deformation does not play a role for charge
+  of the four models. We emphasize that we compare abso-                      radii. A nucleus’s energetically most favorable shape is
+  lute charge radii; the models require no systematic offset                  primarily determined by quantum mechanical shell ef-
+  to match the experiment. Focusing first on the Ru iso-                      fects [57]. Since these vary strongly with deformation,
+  topes, we see that the triaxial band closely follows the                    changing γ will force a rearrangement of the occupation
+  experimental data points across the whole isotopic chain                    numbers of the filled single-particle levels and their spa-
+  within uncertainties. Only for one of the most exotic iso-                  tial wave functions and thus induce further changes to
+  topes (N = 69) do all models significantly underestimate                    the spatial density distribution. First, the energetically
+  the experimental radii. The axially symmetric configu-                      optimal β2 will usually not remain fixed when varying γ.
+  ration performs similarly well for the lighter Ru isotopes                  The total quadrupole deformation of a triaxial ground
+  but systematically underestimates the charge radii for                      state will typically not match that of the axially sym-
+  N ≥ 66. The axial results also feature a much broader                       metric prolate or oblate configuration; even if γ would
+  model spread between 62 ≤ N ≤ 65: there, the cal-                           not influence Rc much by itself, the change in β2 will.
+  culated charge radii are affected by the transition from                    Second, any change of β2 or γ will induce a change in
+  prolate to oblate saddle point that occurs at different                     higher-order moments of the nucleus. Even if often omit-
+  neutron numbers for each model. The unrestricted, i.e.                      ted from analyses, these do contribute to radii in liquid
+  triaxial, BSkGx predictions are clearly better than those                   drop and EDF-based models alike. For instance, the ef-
+  from axially symmetric calculations. To show that both                      fect of octupole deformation on the charge radii of Ac
+  the level of agreement and the difference between triax-                    isotopes was analyzed in Ref. [58]. Third, in an EDF
+  ial and axial calculations is not limited to one isotopic                   calculation, the features of the diffuse radial profile of
+  chain, we also compare calculated and measured charge                       the charge density also change with β2 and γ; already a
+  radii for the Mo and Pd chains [50]. Most of the literature                 small radial redistribution of nucleons far from the nu-
+  does not consider any possible impact of triaxial defor-                    clear center can then have a sizable effect on the calcu-
+  mation on charge radii, even for nuclei that are known                      lated charge radius. While the global effect of nuclear
+  to have such asymmetric ground states [50]. We presume                      diffuseness is sometimes included in the liquid drop anal-
+  that the (mostly unstated) motivation to neglect this de-                   ysis of charge radii [59, 60], its change with deformation
+  gree of freedom is that of Ref. [13], which states ‘[...]
+  the isotope shift is very insensitive to triaxial shape.’.
+  This argument is based on the observation that the rms
+                                                                              1 We provide the expression for the radius of such a drop and a
+
+                                                                                more in-depth analysis in the supplementary material.
+                                                                                                                                                            5
+
+          8                            60°                                                                              60°
+                                                                                    4.82
+          7                                                                         4.78
+          6                                         40°                                                                              40°
+                                                                                    4.74
+          5                                                      (deg)              4.70                                                          (deg)
+
+          4E (MeV)                                                                     rc2 1/2 (fm)
+                                                                                    4.66
+                                                                20°                                                                              20°
+          3                                                                         4.62
+          2                                                                         4.58
+          1                                                                         4.54
+          0                                                           0°            4.50                                                               0°
+                     0.0   0.1   0.2    0.3   0.4         0.5                                         0.0   0.1   0.2    0.3   0.4         0.5
+                                       2                                                                                2
+
+
+
+FIG. 3. Normalized total energy of 112 Ru obtained with                    FIG. 4. Root-mean-square charge radius Rc = ⟨rc2 ⟩1/2 of
+                                                                           112
+BSkG4 as a function of β2 and gamma. The black line indi-                      Ru across the β − γ plane, as calculated for BSkG4. The
+cates the minimal energy as a function of γ; the global energy             black line and black star are as in Fig. 3.
+minimum is indicated by a black star.
+
+                                                                           the available spectroscopic information for these isotopes.
+cannot be treated in such models.                                          When taken together, all of these considerations paint a
+   We can illustrate the consequences of these effects for                 coherent picture of ground state triaxial deformation; it
+112
+    Ru using BSkG4 2 : Fig. 3 and Fig. 4 show the sys-                     is only by accounting for this deformation that the BSkG
+tem’s total energy and charge radius, respectively, as a                   models arrive at their excellent and simultaneous descrip-
+function of β2 and γ. The black lines indicate the total                   tion of masses [28, 29], spectroscopy [30] and charge radii
+deformation that minimizes the energy as a function of                     in this region of the nuclear chart.
+the triaxiality angle, illustrating that β2 varies in a non-
+                                                                              Conclusions The installation of the new ATLANTIS
+trivial way along this path. In particular, the values of
+                                                                           beamline allowed us to perform isotope shift measure-
+β2 at the lowest prolate and oblate axial configurations
+                                                                           ments of neutron-rich ruthenium produced from 252 Cf
+and at the triaxial minimum are quite different. Even
+                                                                           fission at CARIBU. The highly efficient RFQ cooler and
+more important is that Rc has a visible γ dependence.
+                                                                           buncher and a magnesium-based charge-exchange cell
+At fixed β2 , the calculated Rc increases with γ by more
+                                                                           compensated for the weak fission rate. We extracted the
+than 0.03 fm. This is the opposite of what is expected for
+                                                                           differential rms charge radii of the nine radioactive iso-
+a purely quadrupole-deformed liquid drop: at β2 ≃ 0.3,
+                                                                           topes 106−114 Ru from the isotope shifts.
+this model predicts a decrease by about 0.01 fm when go-
+                                                                              There is significant evidence that these isotopes of Ru
+ing from prolate to oblate shape. Part of the difference
+                                                                           are triaxial, and only the inclusion of triaxial deforma-
+between the two models can be attributed to an increase
+                                                                           tion into the calculations allows us to describe the ex-
+of higher-order deformations with γ in the EDF model
+                                                                           perimental data while being consistent with all known
+and the other part results from effects not captured by
+                                                                           information about the nuclei in question. The deforma-
+the liquid drop model.
+                                                                           tion impacts calculated charge radii through shell effects,
+   The details of shell effects vary from one model to the
+                                                                           contrary to what is expected from liquid drop modeling.
+next, which naturally means that the effect of triaxial de-
+formation on the nuclear charge radius becomes model-                         Earlier studies with the BSkG series already pointed to
+dependent, as demonstrated in the supplemental mate-                       the relevance of triaxial deformation for the behavior of
+rial. Even if this were not the case, a single value for                   binding energies and isomeric states in this region [28–
+the charge radius cannot determine a unique point on                       30]. Here, we show that this combined description ex-
+the (β2 , γ) plane. Measuring Rc will not allow us to de-                  tends to charge radii: the BSkGx describe the new data
+termine whether or not a given nucleus exhibits triaxial                   remarkably well. A consistent picture is emerging: tri-
+deformation. This does not mean the effect is unimpor-                     axial deformation leaves a fingerprint on essentially all
+tant: Fig. 2 shows that calculations that account for this                 properties of nuclei in this region of the nuclear chart;
+degree of freedom perform markedly better than those re-                   our work illustrates how spontaneous symmetry breaking
+stricted to axial symmetry – the latter also disagree with                 in strongly correlated systems not only impacts spectro-
+                                                                           scopic properties but also bulk observables.
+                                                                              Acknowledgments A share of the research work
+                                                                           described herein originates from R&D carried out
+2 We show in the supplementary material that this is a represen-
+                                                                           in the frame of the FAIR Phase-0 program of
+  tative choice.                                                           LASPEC/NUSTAR. W. R. is a Research Associate of the
+                                                             6
+
+F.R.S.-FNRS. This work was supported by the Deutsche
+Forschungsgemeinschaft (DFG, German Research Foun-
+dation) – Project-ID 279384907 – SFB 1245 and NSF
+Grant No. PHY-21-11185, by the U.S. Department of
+Energy, Office of Nuclear Physics, under Contract No.
+DE-AC02-06CH11357, with resources of ANL’s ATLAS
+facility, an Office of Science User Facility, and from the
+German Federal Ministry for Education and Research un-
+der Grants 05P15RDFN9 and 05P21RDFN1.This work
+was supported by the Fonds de la Recherche Scientifique
+(F.R.S.-FNRS) and the Fonds Wetenschappelijk Onder-
+zoek - Vlaanderen (FWO) under the EOS Projects nrs.
+O022818F and O000422F. This research benefited from
+computational resources made available on the Tier-1 su-
+percomputer Lucia of the Fédération Wallonie-Bruxelles,
+infrastructure funded by the Walloon Region under the
+grant agreement nr 1117545. Further computational re-
+sources have been provided by the clusters of the Consor-
+tium des Équipements de Calcul Intensif (CÉCI), funded
+by the F.R.S.-FNRS under Grant No. 2.5020.11 and by
+the Walloon Region.
+                                                                                                                                                  7
+
+           −600                                                                         of the radial moments for 100 Ru were used for all isotopes,
+                                                                  Fit
+                                                                                        and their values
+           −800                 101 - 100                         Existing Data
+                                                                  New Data                                     V2 = 1.2802
+           −1000      99 - 98                                                                                  V4 = 1.1911                      (3)
+
+(u GHz)
+                                                                                                               V6 = 1.1234
+           −1200                                                  114
+                                  113                                                   are given without uncertainty in [47]. The nuclear radius
+0
+                                                                  112                   parameters
+µ δνyA,A
+           −1400                  111
+                                                                  110
+                                                                                                                         µ 2      µ 2 #
+                                                                                                                     "
+                                                 109
+                                                                        100 - 98             A,A′
+                                                                                                        X               Rkα        Rkα
+           −1600                                                  107                      Λµ     =               Ci            −             (4)
+                                  102 - 100      108
+                                                                                                    i=1,2,3; n=2i
+                                                                                                                        Vn  A ′    Vn A
+                                                                        104 - 102
+           −1800                                 106
+                                  98 - 96                                               can be calculated with the help of Seltzer coefficients [61]
+           −2000
+                         800           1000               1200          1400
+                                                                                                        C1 = 1 fm−2
+                                     µ δhr2 iA,A
+                                                 0
+                                                       (u fm2 )                                         C2 = −5.39 · 10−4 fm−4                  (5)
+                                                                                                                         −6        −6
+                                                                                    ′                   C3 = 1.78 · 10        fm        .
+FIG. 5. A King fit of the (modified) nuclear parameter ΛA,Aµ
+and (modified) isotope shifts in stable nuclei, shown in black.                         In contrast to the King fit performed in [47], we in-
+The new Λ102,106−114 , shown in yellow, can be extracted by                             troduced an additional 0.02 % uncertainty on each VnA
+using the isotope shifts presented in this letter.
+                                                                                        to incorporate the possibility of an isotope dependence
+                                                                                        of the radial moments, in the same magnitude as ob-
+                                                                                        served in the neighboring elements molybdenum and pal-
+                   SUPPLEMENTARY MATERIAL                                               ladium. The resulting values and their uncertainty used
+                                                                                        here can be found in Tab. II. With the additional uncer-
+                                                                                        tainty in VnA , the data agrees well with the linear King
+                      Details of the fit procedure                                      fit (χ2ν = 1.0), which yields
+                                                                                                         F = −2.13 (46) GHz fm−2
+   All spectra were fit with a χ2 minimization routine;                                                                                         (6)
+                                                                                                       K∞ = 954 (564) u GHz
+The absolute count rates (including background) for all
+spectra are high enough to follow a Poisson distribution.                               with the covariance matrix
+The peak shape is a symmetric Voigt profile. The peak                                                                   
+                                                                                                     Var (F ) Cov (F, K)
+width is fixed to the average γ = 32.8 (1.3) MHz of a                                      Cov =
+                                                                                                   Cov (K, F ) Var (K)
+series of stable beam measurements, and σ is left free                                                                                 (7)
+                                                                                              318 088 GHz2 fm−4 −256.567 GHz2 u fm−2
+                                                                                           
+for each spectrum, yielding values around 15 MHz. The                                    =
+isotope shift proved to be insensitive to the exact choice                                  −256.567 GHz2 u fm−2      0.20958 GHz2 u2
+of γ, even when a pure Lorentz or Gaussian profile was
+                                                                                        which allows the uncertainties of the King plot to be
+enforced.
+                                                                                        propagated to the nuclear radius parameters of the ra-
+                                                                                        dioactive isotopes. This is visualized with the red data
+                                                                                        points in Fig. 5. We also investigated explicitly adding
+                                                                                        an isotope dependence of Vn , similar to that in molyb-
+                                                                                                                                            ′
+                                                                                        denum and palladium, to the calculation of ΛA,A µ     . The
+                   Details of the King plot procedure
+                                                                                        resulting new charge radii systematically shift within the
+                                                                                        uncertainty given in this Letter. The uncertainty in the
+   The King plot, shown in Fig. 5, was performed using                                  Field shift factor is comparatively large; This could be
+                     ′
+isotope shifts δν A,A of stable isotopes, which were mea-                               resolved by more accurate radii measurements of the sta-
+sured with high precision at ATLANTIS. Their values                                     ble isotopes, or, potentially, with advanced atomic theory
+agree well with previous experiments [44] but have higher                               calculations, which have demonstrated the required ac-
+precision. We used the corresponding nuclear radius pa-                                 curacy, e.g., in indium. [62]
+                ′
+rameters ΛA,A
+            µ     given in [47]; They are calculated from
+                             µ
+Barrett equivalent radii Rkα     found with muonic atom
+                                                                                                   Characterizing the nuclear shape
+spectroscopy. For the calculation, the ratios
+
+                                                                                          The nuclear shape can either be characterized through
+                            µ               1
+                      Vn = Rkα ⟨rn ⟩− n (n = 2, 4, 6)                          (2)      a parameterization of its surface or its (volume) multipole
+                                                                                                                                 8
+
+                                                                      The multipole moments are most transparently dis-
+TABLE II. The input values for the King fit. The isotope shift
+      ′                                                             cussed in terms of dimensionless deformation parameters
+δν A,A was measured with high precision at ATLANTIS. The
+nuclear radius parameter is extracted from [47] and uses Bar-
+                                                                    βℓm defined as
+rett equivalent radii from muonic atom spectroscopy, ratios                                      4π
+of the radial moments, and Seltzer’s coefficients given in the                          βℓm =          ⟨Q̂ℓm ⟩ ,              (10)
+same publication.                                                                               3R0ℓ A
+
+                                    ′                     ′         where we use the convention that R0 = 1.2A1/3 fm for
+  A            A′            δν A,A                 ΛA,A
+                                                      µ
+                                                                    the normalization as done in tabulations of transition
+                             (MHz)                   (fm)
+                                                                    quadrupole moments [63]. Sometimes, the calculated
+ 96            98         −397.9 (0.8)           0.2649 (129)
+                                                                    root-mean-square radius of the same density distribution
+ 98           100         −336.5 (1.8)           0.2639 (131)
+                                                                    is used instead in the literature to discuss deformations
+100           102         −326.8 (0.8)           0.2438 (123)       predicted by models. For atomic nuclei, the dominant
+102           104         −349.6 (0.4)           0.2515 (124)       multipole deformations are the two components of the
+ 98            99         −104.8 (1.3)           0.1013 (130)       quadrupole tensor β20 and β22 in the nucleus’ major axis
+100           101          −78.4 (0.9)           0.0707 (120)       system in which β21 = β2−1 = 0 and β22 = β2−2 is
+                                                                    real. These are often translated to the more intuitive to-
+                                                                    tal quadrupole deformation β2 and the triaxiality angle
+moments. The former of these two concepts is used for               γ
+macroscopic-microscopic models. One possibility, but by                                     q
+                                                                                      β2 = β20  2 + 2β 2 ,
+far not the only one [59], is to expand the surface R(ϑ, φ)                                            22                (11)
+                                                        LD
+into spherical harmonics Yℓm (ϑ, φ) with coefficients βℓm                                        
+                                                                                                   √ β22
+                                                                                                          
+                                                                                       γ = atan     2       .            (12)
+                        "                 #                                                           β20
+                          X
+                  LD         LD
+                      
+   R(ϑ, φ) = Rd {βℓm } 1+   βℓm Yℓm (ϑ, φ) .                  (8)
+                                                                    The latter differentiates between non-axial shapes, γ ∈
+                                 ℓm
+                                                                    (0◦ , 60◦ ), and those with one rotational symmetry axis:
+In such models, the surface of the proton and neutron               prolate (γ = 0◦ ) or oblate (γ = 60◦ ) shapes.
+density distribution is assumed to be the same. To ensure              When calculating the multipole moments (10) of a
+that the nuclear volume remains constant when changing              liquid-drop with a sharp surface defined through Eq. (8),
+the deformation, the reference radius Rd is not exactly             one finds that at small deformation, the values of βℓm
+                                                                            LD
+equal to the radius of the sharp surface of a spherical             and βℓm     are of similar size, but they are not equivalent.
+liquid drop R0LD = r0 A1/3 , but has itself a deformation           In particular, any given βℓm is, in general, a multivariate
+dependence that can be expressed through a multivari-               polynomial in several shape degrees of freedom βℓLD  ′ m′ [59].
+                           LD
+ate polynomial in the βℓm       [59]. Whatever the actual
+parameterization used for the surface, the shape param-
+eters defining R(ϑ, φ) are the variational parameters of                               The BSkGx models
+this kind of approach.
+   The other possibility to characterize nuclear shapes is             The charge radii reported in the main text are cal-
+to calculate the expectation values of the spherical mul-           culated with the microscopic BSkG models [8, 25–27].
+tipole moments Q̂ℓm ≡ r̂ℓ Ŷℓm (ϑ, φ) of a given density            These are global models in the sense that they aim to
+distribution ρ(r)                                                   simultaneously describe the largest possible range of ob-
+                                                                    servables for low-lying states of all nuclei with the same
+                                                                    EDF and within the same approach. One of the ulti-
+                      Z
+            ⟨Q̂ℓm ⟩ =     d3 r rℓ Yℓm (ϑ, φ) ρ(r) ,   (9)           mate goals of this line of research is to have a model
+                                                                    that provides all relevant data for r-process nucleosyn-
+where ϑ and φ are the polar and azimuthal angles of the             thesis simulations [8]. The BSkGx models are based on
+radius vector r and r its radial component.                         self-consistent HFB calculations with Skyrme-type EDFs
+   Such multipole moments are the natural choice to char-           to which some corrections are added, most importantly
+acterize the shapes of nuclei calculated with energy den-           corrections for rotational and vibrational motion.
+sity functional (EDF) methods. With the symmetries                     For the majority of Skyrme parametrizations, the cou-
+chosen for the EDF calculations reported here, all mul-             pling constants are adjusted to properties of nuclear mat-
+tipole moments ⟨Q̂ℓm ⟩ are real and can take finite values          ter and a few selected spherical nuclei. This is different
+only when ℓ and m are both even with ⟨Q̂ℓm ⟩ = ⟨Q̂ℓ−m ⟩.            for the BSkGx, which are adjusted to all nuclei across the
+Note that in EDF models, the individual multipole mo-               nuclear chart, including deformed ones. The MOCCa
+ments of the proton and neutron densities are generally             code [55] that represents the single-particle wave func-
+slightly different.                                                 tions on a three-dimensional mesh in coordinate space
+                                                                                                                              9
+
+has been used for this, allowing all nuclei to take an en-     can be consistently calculated, which for the BSkGx also
+ergetically optimal shape that might be spherical, ax-         includes the Coulomb potential and the electric energy.
+ial, or triaxial during the parameter adjustment. With         Various possibilities exist to define the charge density
+this, the BSkGx models are particularly well suited to         used in the literature. The BSkGx include the contribu-
+study the evolution of shapes in the region of the nuclear     tions from the internal charge density fq (r) of protons
+chart addressed in the main text. However, no informa-         and neutrons
+tion on nuclear shape entered the objective function of                   Z
+                                                                  ρc (r) = d3 r′ fp (r − r′ ) ρp (r′ ) + fn (r − r′ ) ρn (r′ ) .
+                                                                                                                             
+the parameter adjustment, such that all multipole mo-
+ments are predictions of the model. Furthermore, the                                                                       (13)
+energetically optimal configurations we construct might
+have non-vanishing βℓm for any combination of ℓ and m          The charge form factor of protons is modeled with a sin-
+                                                                                                        2
+that is not restricted by symmetries; in particular our cal-   gle normalized Gaussian fp (r) = e−r /µp /(πµp )3/2 whose
+culations that include triaxial deformation are not only       range parameter µp is determined from    p the rms charge
+sensitive to β22 , but also to β42 , β44 , β62 , . . ..        radius of the proton through rp = 3µp /2 = 0.895 fm
+   Even if motivated by astrophysical applications, the        [8]. By contrast, the charge form factor of the neutrons is
+BSkG models are at the forefront of the global modeling        modeled as the sum of two normalized Gaussians of oppo-
+                                                                                        2                      2
+of nuclear structure: aside from other attractive prop-        site sign fn (r) = e−r /µ+ /(πµ+ )3/2 − e−r /µ− /(πµ− )3/2
+erties not relevant to this study, BSkG1-4 feature root-       with range parameters µ+ = r+      2
+                                                                                                     = 0.387 fm2 and µ− =
+                                                                2              2
+mean-square (rms) deviations of less than 750 keV for all      r− = 0.467 fm [8], which corresponds to a neutron with
+                                                               net charge zero, but a ms charge radius of 23 µ+ − µ− =
+                                                                                                                       
+known nuclear masses and less than 0.028 fm for hun-
+dreds of known rms charge radii [8, 25–27].                    −0.12 fm2 . Additional corrections for relativistic effects
+   The BSkG models describe each nucleus with a single         are also sometimes added to the charge density but have
+Bogoliubov quasiparticle vacuum that has a well-defined        been neglected for the BSkGx.
+shape. The ground state is determined variationally for           From this charge density, the mean-square charge ra-
+each nucleus as the Bogoliubov quasiparticle state that        dius of the nucleus is then simply calculated as
+yields the largest binding energy, thereby fixing the nu-                                   Z
+                                                                                          1
+clear shape and radius. All calculations reported here                           ⟨rc2 ⟩ =     d3 r r2 ρc (r) .        (14)
+were performed with the MOCCa code [55] under the                                         Z
+exact numerical conditions of the BSkGx parameter ad-          The advances made in the evolution from BSkG1 to
+justment.                                                      BSkG4 are not directly related to the description of nu-
+   We mention that all results for odd-mass isotopes were      clear charge radii. Thus, we have no prior reason to ex-
+obtained through fully self-consistent calculations that       pect markedly better predictions from any of them for
+minimize the total energy of a blocked quasiparticle min-      this study. We employ all four to have an indication of
+imum. For each odd nucleus, such calculations were             the systematic uncertainties of the model.
+run for a set of suitably selected candidates for blocked
+quasiparticles in order to identify the one-quasiparticle
+configuration with the lowest total energy after conver-              Impact of triaxial shapes on charge radii
+gence is reached. Beginning with BSkG2, these calcu-
+lations include the contributions of so-called time-odd           Assuming that the nuclear surface (8) only has a
+terms [25, 26], whereas for the earlier BSkG1 the simpler                                                    LD       LD
+                                                               quadrupole deformation and transforming β20      and β22
+equal filling approximation that this model was adjusted                       LD        LD
+                                                               of Eq. (8) to β2 and γ        along the lines of Eqs. (11)
+with [8], is used.                                             and (12) [59], the ms charge radius of a triaxial liquid
+                                                               drop is given by
+                                                                                   
+                                                                          3     2       5 LD 2
+                Calculating charge radii                          ⟨rc2 ⟩ = R0LD 1 +        (β )
+                                                                          5             4π 2
+                                                                                      r                          
+   Nucleons are composite objects; therefore, the nuclear                           5    5 10     LD 3
+                                                                                                            LD
+                                                                               +                β      cos(3γ ) , (15)
+charge density has to be calculated, including correc-                             4π 4π 21 2
+tions for the internal charge distribution of the nucle-                     2
+ons. Broadly speaking, two strategies to calculate charge      where 35 R0LD is the ms charge radius of a spherical
+radii coexist in the literature on EDF models. One con-        liquid drop of charge Z and sharp radius R0LD = r0 A1/3 .
+sists of adding corrections to the mean-square radius of       The expression it multiplies contains the correction for
+the point-proton density, and the other is to calculate        volume conservation, i.e. the difference between R0LD and
+all electromagnetic observables from a suitably defined        Rd of Eq. (8), that actually cancels half of the leading-
+local charge density. The BSkGx use the latter, which          order contribution ∼ (β2LD )2 from deformation to the ms
+has the advantage that all electromagnetic observables         radius and therefore cannot be neglected.
+                                                                                                                                                                                                                   10
+
+                                                                                                           BSkG2                                                          BSkG3
+                                                   BSkG1                                                     60°                                                            60°
+            8                                        60°
+
+            7
+                                                                                                                           40°                                                             40°
+            6                                                     40°
+                                                                                                                                        (deg)                                                           (deg)
+            5                                                                  (deg)
+
+            E (MeV)
+            4
+                                                                                                                                       20°                                                             20°
+                                                                              20°
+            3
+            2
+            1
+            0                                                                       0°                                                       0°                                                              0°
+                                 0.0   0.1   0.2      0.3   0.4         0.5              0.0   0.1   0.2      0.3    0.4         0.5              0.0   0.1         0.2      0.3     0.4         0.5
+                                                     2                                                       2                                                              2
+
+
+
+FIG. 6. Normalized total energy of 112 Ru as a function of β2 and γ as obtained with BSkG1 (left), BSkG2 (middle) and BSkG3
+(right). The black lines indicate in each case the minimal energy as a function of γ; a black star indicates the global energy
+minimum.
+
+                                                                                                           BSkG2                                                          BSkG3
+                                                   BSkG1                                                     60°                                                            60°
+                                                     60°
+            4.82
+            4.78                                                                                                           40°                                                             40°
+                                                                  40°
+            4.74
+                                                                                                                                        (deg)                                                           (deg)
+            4.70                                                               (deg)
+
+            4.66  rc2 1/2 (fm)                                                                                                         20°                                                             20°
+                                                                              20°
+            4.62
+            4.58
+            4.54
+            4.50                                                                    0°                                                       0°                                                              0°
+                                 0.0   0.1   0.2      0.3   0.4         0.5              0.0   0.1   0.2      0.3    0.4         0.5              0.0   0.1         0.2      0.3     0.4         0.5
+                                                     2                                                       2                                                              2
+
+
+
+FIG. 7. Root-mean-square charge radius of 112 Ru across the β − γ plane, as calculated for BSkG1 (left), BSkG2 (middle ) and
+BSkG3 (right). The black lines and black stars are as in Fig. 6.
+
+
+   Note that the expression in the original paper on the                                                         order shape deformations not included in Eq. (15). These
+                                                                                                                                                                 2
+possible role of triaxiality
+                          on nuclear radii [11] is incor-                                                      all bring a leading-order correction 5/(4π) βℓLD with
+rect. Using that cos(γ) 1 − 4 sin2 (γ) = cos(3γ), expres-
+sion (15) is equivalent to the first equation in the Erratum                                                                                               2         ℓ
+                                                                                                                                                                      X                    2
+[12] to Ref. [11]. In the Erratum [12], the author also                                                                                             βℓLD        =                   LD
+                                                                                                                                                                                   βℓm                            (16)
+gives a simpler approximate expression that, unfortu-                                                                                                               m=−ℓ
+nately, contains a typographical error. A correct rewrite
+of the approximate expression has later been given in                                                            to the ms charge radius [59] plus numerous additional
+Ref. [13].                                                                                                       multivariate subleading corrections. Even if the higher-
+       q This approximation amounts to replacing the
+          5 10                                                                                                   order deformation parameters remain, in general, smaller
+factor   4π 21 ≃ 0.30037 in the third term on the r.h.s.                                                         than β2LD , their contribution to ⟨rc2 ⟩ can often be as large
+               3
+of Eq. (15) by 10 .                                                                                              or larger than the impact of triaxiality on the subleading
+                                                                                                                 correction in Eq. (15).
+   Assuming β2LD to be fixed and small, varying γ LD will
+                                                                                                                    And indeed, inspection of Fig. 4 in the main text re-
+affect the radius of a liquid drop only at subleading order.
+                                                                                                                 veals a direct γ-dependence of the rms charge radius that
+Going from γ LD = 0 to 60 degrees then actually smoothly
+                                                                                                                 is the opposite of the one expected from Eq. (15): the
+interpolates between the positive subleading correction
+                                                                                                                 BSkG parameterizations predict that at equal β2 the ra-
+found for axial prolate shapes and the negative sublead-
+                                                                                                                 dius grows with increasing γ. This illustrates the limita-
+ing correction found for axial oblate shapes. With this,
+                                                                                                                 tions of interpreting the γ-dependence of ⟨rc2 ⟩ based on
+no distinct quantitative or qualitative signature of tri-
+                                                                                                                 the schematic liquid-drop estimate (15) that is restricted
+axiality affects the evolution of charge radii ⟨rc2 ⟩ in an
+                                                                                                                 to quadrupole deformation.
+obvious manner.
+                                                                                                                    The EDF calculations indicate, for example, that the
+  To complicate matters further, the correction from tri-                                                        hexadecapole moments β40 , β42 and β44 of 112 Ru vary
+axiality is competing with the contributions from higher-                                                        across the β2 -γ plane. Even more importantly, the low-
+                                                                                                                               11
+
+est energy found at different gamma is located at differ-
+ent total quadrupole deformation β2 , which through the                         0.3
+leading-order correction in Eq. (15) affects charge radii
+more than the impact of changing γ in the sub-leading                           0.2
+term.                                                                β2
+                                                                                                        BSkG1         BSkG4
+   The impact of triaxiality on the nuclear charge radius                       0.1                     BSkG2         Exp.
+is not unique to BSkG4. We show in Fig. 6 the poten-
+                                                                                                        BSkG3
+tial energy surfaces obtained with BSkG1-2-3. These are                         0.0
+all qualitatively similar to the potential energy surface                        60 50        55   60       65      70
+obtained with BSkG4 (Fig. 3 in the main text), with
+a rather broad triaxial minimum near β2 ∼ 0.285 and
+
+                                                                      γ (degrees)
+                                                                                    40
+γ ∼ 27◦ . In all cases, this global minimum is more than
+750 keV lower in energy than the oblate and prolate sad-
+dle points. Although the location of the triaxial mini-                             20
+mum is quite consistent across models, the quadrupole
+deformation of the axial saddle points - especially the
+prolate one - is somewhat model-dependent. We point                                  0
+                                                                                         50   55   60       65      70
+out in particular that the triaxial minimum for BSkG1
+has larger β2 than both the prolate and oblate saddle
+                                                                   FIG. 8. Evolution of the quadrupole deformation of Ru
+points. This example proves that the total quadrupole              isotopes as obtained with the BSkGx. Top panel: total
+deformation of a triaxial minimum is not necessarily in            quadrupole deformation β2 . Bottom panel: triaxiality an-
+between that of the axially symmetric saddle points, even          gle γ. The experimental values for β2 and γ are taken from
+if it is the case for the PES of this nucleus for BSkG2,           [64] and [56], respectively.
+BSkG3 and BSkG4. Fig. 7 shows the corresponding rms
+charge radii in the β − γ plane. All surfaces are quali-
+tatively similar to Fig. 4 in the main text, indicating a               C 41, 2883 (1990).
+dependence of Rc on γ that does not match what is ex-               [4] B. Cheal et al., The shape transition in the neutron-rich
+pected from a purely quadrupole-deformed liquid drop.                   yttrium isotopes and isomers, Phys. Lett. B 645, 133
+                                                                        (2007).
+   Finally, we establish that (i) all BSkGx essentially             [5] J. G. Cubiss et al., Charge radii and electromagnetic mo-
+agree on the evolution of quadrupole deformation along                  ments of At195−211 , Phys. Rev. C 97, 054327 (2018).
+the Ru chain and that (ii) our example nucleus 112 Ru               [6] S. Sels et al., Shape staggering of midshell mercury iso-
+is not an outlier. Fig. 8 shows the evolution of β2 (top                topes from in-source laser spectroscopy compared with
+panel) and γ (bottom panel) for the Ru isotopic chain; in               density-functional-theory and Monte Carlo shell-model
+the range N = 56 to 72 all BSkG models predict a nearly                 calculations, Phys. Rev. C 99, 044306 (2019).
+                                                                    [7] A. Barzakh et al., Large shape staggering in neutron-
+constant value of γ and a smoothly evolving β2 roughly                  deficient Bi isotopes, Phys. Rev. Lett. 127, 192501
+between 0.2 (N = 56) and 0.3 (N = 66). The sole exper-                  (2021).
+imental data point concerns the COULEX data on 104 Ru               [8] G. Scamps, S. Goriely, E. Olsen, M. Bender, and
+of Ref. [56] that was already mentioned in the main text.               W. Ryssens, Skyrme-Hartree-Fock-Bogoliubov Mass
+Only for the lightest isotopes we consider here, there is               Models on a 3D Mesh: Effect of Triaxial Shape, Eur.
+a significant model difference: BSkG1 predicts no triaxi-               Phys. J. A 57, 333 (2021).
+ality below N < 55, while the corresponding bounds for              [9] D. J. Rowe and J. L. Wood, Fundamentals of nuclear
+                                                                        models (World Scientific, Singapore, 2010).
+BSkG2, BSkG3 and BSkG4 are N < 52, N < 54 and                      [10] D. Cline, Nuclear Shapes Studied by Coulomb Excita-
+N < 54 respectively.                                                    tion, Ann. Rev. Nucl. Part. Sci. 36, 683 (1986).
+                                                                   [11] D. P. Grechukhin, Some experimental possibilities for
+                                                                        verification of the model of nonaxial nuclei rotational
+                                                                        spectrum, Soviet Physics JETP 11, 1359 (1960).
+                                                                   [12] D. P. Grechukhin, Correction to the article by D. P.
+  ∗
+     maass@anl.gov                                                      Grechukhin ’some experimental possibilities for verifica-
+  †
+     wouter.ryssens@ulb.be                                              tion of the model of nonaxial nuclei rotational spectrum’,
+ [1] J. Bonn, G. Huber, H. J. Kluge, and E. W. Otten, Sudden            Soviet Physics JETP 13, 261 (1960).
+     change in the nuclear charge distribution of very light       [13] T. Hilberath, S. Becker, G. Bollen, H. J. Kluge,
+     mercury isotopes, Phys. Lett. B 38, 308 (1972).                    U. Krönert, G. Passler, J. Rikovska, R. Wyss, and
+ [2] C. Thibault et al., Hyperfine structure and isotope shift          the ISOLDE Collaboration, Ground-state properties of
+     of the D2 line of 76−98 Rb and some of their isomers, Phys.        neutron-deficient platinum isotopes, Z. Phys. A 342, 1
+     Rev. C 23, 2720 (1981).                                            (1992).
+ [3] F. Buchinger et al., Systematics of nuclear ground state      [14] P. E. Garrett et al., Coulomb excitation of 102 Ru with
+     properties in 78−100 Sr by laser spectroscopy, Phys. Rev.          12
+                                                                           C and 16 O, Phys. Rev. C 106, 064307 (2022).
+                                                                                                                                 12
+
+[15] A. Esmaylzadeh et al., Investigation of γ softness: Life-          G. Zinkann, Radioactive beams from gas catchers: The
+     time measurements in 104,106 Ru, Phys. Rev. C 106,                 CARIBU facility, Nucl. Instrum. Methods Phys. Res.,
+     064323 (2022).                                                     Sect. B 266, 4086 (2008).
+[16] K. Sümmerer, N. Kaffrell, E. Stender, N. Trautmann,          [33] G. Savard et al., CARIBU: a new facility for the study
+     K. Brodén, G. Skarnemark, T. Björnstad, I. Haldorsen,            of neutron-rich isotopes, Hyperfine Interactions 199, 301
+     and J. Maruhn, Levels in 106 Ru and 106 Ru, Nucl. Phys.            (2011).
+     A 339, 74 (1980).                                             [34] A. A. Valverde, M. Brodeur, J. A. Clark, D. Lascar, and
+[17] J. Äystö et al., Collective structure of the neutron-rich        G. Savard, A cooler-buncher for the N=126 factory at
+     nuclei, 110 Ru and 112 Ru, Nucl. Phys. A 515, 365 (1990).          Argonne National Laboratory, Nucl. Instrum. Methods
+[18] J. A. Shannon et al., The role of triaxiality in the ground        Phys. Res., Sect. B 463, 330 (2020).
+     states of even-even neutron-rich Ru isotopes, Phys. Lett.     [35] D.P. Burdette et al., Off-line Commissioning of the St.
+     B 336, 136 (1994).                                                 Benedict Radiofrequency Quadrupole Cooler-Buncher,
+[19] D. T. Doherty, J. M. Allmond, R. V. F. Janssens,                   arxiv:2504.08021 (2005).
+     W. Korten, S. Zhu, M. Zielińska, D. C. Radford, A. D.        [36] B. Barquest, G. Bollen, P. Mantica, K. Minamisono,
+     Ayangeakaa, B. Bucher, J. C. Batchelder, et al., Triaxi-           R. Ringle, S. Schwarz, and C. Sumithrarachchi, RFQ
+     ality near the 110Ru ground state from Coulomb excita-             beam cooler and buncher for collinear laser spectroscopy
+     tion, Phys. Lett. B 766, 334 (2017).                               of rare isotopes, Nucl. Instrum. Methods Phys. Res.,
+[20] P. Möller, R. Bengtsson, B. G. Carlsson, P. Olivius, and          Sect. A 866, 18 (2017).
+     T. Ichikawa, Global Calculations of Ground-State Axial        [37] A. Lapierre et al., First two operational years of the
+     Shape Asymmetry of Nuclei, Phys. Rev. Lett. 97, 162502             electron-beam ion trap charge breeder at the National
+     (2006).                                                            Superconducting Cyclotron Laboratory, Phys. Rev. Ac-
+[21] P. Möller, R. Bengtsson, B. Carlsson, P. Olivius,                 cel. Beams 21 (2018).
+     T. Ichikawa, H. Sagawa, and A. Iwamoto, Axial and re-         [38] A. Nieminen et al., On-line ion cooling and bunching for
+     flection asymmetry of the nuclear ground state, At. Data           collinear laser spectroscopy, Phys. Rev. Lett. 88, 094801
+     Nucl. Data Tables 94, 758 (2008).                                  (2002).
+[22] S. Hilaire and M. Girod, The AMEDEE nuclear structure         [39] S. Passon, K. König, F. Schilling, B. Maaß, J. Meisner,
+     database, 10.1051/ndata:07709 (2007).                              and W. Nörtershäuser, Ultra-stable 3D-printed precision
+[23] K. Nomura, R. Rodrı́guez-Guzmán, and L. M. Robledo,               voltage divider for calibrations and experiments, Meas.
+     Structural evolution in A≈100 nuclei within the mapped             Sens. 38, 101818 (2025).
+     interacting boson model based on the Gogny energy den-        [40] K. König, P. Imgram, J. Krämer, B. Maaß, K. Mohr,
+     sity functional, Phys. Rev. C 94, 044314 (2016).                   T. Ratajczyk, F. Sommer, and W. Nörtershäuser, On the
+[24] C. L. Zhang, G. H. Bhat, W. Nazarewicz, J. A. Sheikh,              performance of wavelength meters: Part 2—frequency-
+     and Y. Shi, Theoretical study of triaxial shapes of                comb based characterization for more accurate absolute
+     neutron-rich Mo and Ru nuclei, Phys. Rev. C 92, 034307             wavelength determinations, Appl. Phys. B 126 (2020).
+     (2015).                                                       [41] M. Verlinde et al., On the performance of wave-
+[25] W. Ryssens, G. Scamps, S. Goriely, and M. Bender,                  length meters: Part 1—consequences for medium-to-
+     Skyrme–Hartree–Fock–Bogoliubov mass models on a 3D                 high-resolution laser spectroscopy, Appl. Phys. B 126
+     mesh: II. Time-reversal symmetry breaking, Eur. Phys.              (2020).
+     J. A 58 (2022).                                               [42] N. J. Stone, Table of Recommended Nuclear Magnetic
+[26] G. Grams, W. Ryssens, G. Scamps, S. Goriely, and                   Dipole Moments: Part I, Long-Lived States, INDC In-
+     N. Chamel, Skyrme-Hartree-Fock-Bogoliubov mass mod-                ternational Nuclear Data Committee INDC(NDS)-0794,
+     els on a 3D mesh: III. From atomic nuclei to neutron               IAEA (2019).
+     stars, Eur. Phys. J. A 59, 270 (2023).                        [43] N. J. Stone, Table of Recommended Nuclear Electric
+[27] G. Grams, N. N. Shchechilin, A. Sánchez-Fernández,               Quadrupole Moments: INDC International Nuclear Data
+     W. Ryssens, N. Chamel, and S. Goriely, Skyrme–                     Committee INDC(NDS)-0833, IAEA (2021).
+     Hartree–Fock–Bogoliubov mass models on a 3D mesh:             [44] D. H. Forest, R. A. Powis, E. C. A. Cochrane, J. A. R.
+     IV. Improved description of the isospin dependence of              Griffith, and G. Tungate, High resolution laser spec-
+     pairing, Eur. Phys. J. A 61 (2025).                                troscopy of naturally occurring ruthenium isotopes, J.
+[28] M. Hukkanen et al., Binding energies of ground and iso-            Phys. G 41, 025106 (2014).
+     meric states in neutron-rich ruthenium isotopes: Mea-         [45] P. Müller and W. Nörtershäuser, The qspec python pack-
+     surements at JYFLTRAP and comparison to theory,                    age: A physics toolbox for laser spectroscopy, Comput.
+     Phys. Rev. C 108, 064315 (2023).                                   Phys. Commun. 311, 109550 (2025).
+[29] M. Hukkanen et al., Odd-odd neutron-rich rhodium iso-         [46] W. H. King, Isotope Shifts in Atomic Spectra (Springer,
+     topes studied with the double Penning trap JYFLTRAP,               New York, 1984).
+     Phys. Rev. C 107, 014306 (2023).                              [47] G. Fricke and K. Heilig, Nuclear Charge Radii, in
+[30] M. Stryjczyk et al., Discovery of a new long-lived isomer          Landolt-Börnstein, Numerical Data and Functional Re-
+     in 114 Rh via Penning-trap mass spectrometry, Phys. Lett.          lationships in Science and Technology, Group I: Elemen-
+     B 862, 139359 (2025).                                              tary Particles, Nuclei and Atoms (Springer, Berlin, Hei-
+[31] G. Savard, A. F. Levand, and B. J. Zabransky, The                  delberg, New York 2004).
+     CARIBU gas catcher, Nucl. Instrum. Methods Phys.              [48] A. Papoulia, B. G. Carlsson, and J. Ekman, Effect of
+     Res., Sect. B 376, 246 (2016).                                     realistic nuclear charge distributions on isotope shifts and
+[32] G. Savard, S. Baker, C. Davids, A. F. Levand, E. F.                progress towards the extraction of higher-order nuclear
+     Moore, R. C. Pardo, R. Vondrasek, B. J. Zabransky, and             radial moments, Phys. Rev. A 94, 042502 (2016).
+                                                                   [49] F. C. Charlwood et al., Nuclear charge radii of molybde-
+                                                                                                                              13
+
+     num fission fragments, Phys. Lett. B 674, 23 (2009).             gations of quadrupole collective degrees of freedom in
+                                                                      104
+[50] S. Geldhof et al., Impact of Nuclear Deformation and                 Ru, Nucl. Phys. A 766, 25 (2006).
+     Pairing on the Charge Radii of Palladium Isotopes, Phys.    [57] V. M. Strutinsky, “Shells” in deformed nuclei, Nucl.
+     Rev. Lett. 128, 152501 (2022).                                   Phys. A 122, 1 (1968).
+[51] L. Renth et al, Nuclear moments and radii of palladium      [58] E. Verstraelen et al., Search for octupole-deformed ac-
+     isotopes (to be published).                                      tinium isotopes using resonance ionization spectroscopy,
+[52] I. Kullmann, S. Goriely, O. Just, A. Bauswein, and H.-           Phys. Rev. C 100, 044321 (2019).
+     T. Janka, Impact of systematic nuclear uncertainties on     [59] R. W. Hasse and W. D. Myers, Geometrical Relationships
+     composition and decay heat of dynamical and disk ejecta          of Macroscopic Nuclear Physics, Springer Series in Nu-
+     in compact binary mergers, Mon. Not. R. Astron. Soc.             clear and Particle Physics (Springer, Berlin Heidelberg,
+     523, 2551 (2023).                                                1988).
+[53] S. Martinet and S. Goriely, The impact of mass un-          [60] W. D. Myers and K.-H. Schmidt, An update on droplet-
+     certainties on r-process nucleosynthesis in neutron star         model charge distributions, Nucl. Phys. A 410, 61 (1983).
+     mergers, Astronomy & Astrophysics 694, A180 (2025).         [61] E. C. Seltzer, K X-Ray Isotope Shifts, Phys. Rev. 188,
+[54] J. Deprince, G. Wagle, S. B. Nasr, H. C. Gallego,                1916 (1969).
+     M. Godefroid, S. Goriely, O. Just, P. Palmeri, P. Quinet,   [62] B. K. Sahoo et al., Analytic response relativistic coupled-
+     and S. V. Eck, Kilonova ejecta opacity inferred from new         cluster theory: the first application to indium isotope
+     large-scale HFR atomic calculations in all elements be-          shifts, New J. Phys. 22, 012001 (2020).
+     tween Ca (Z = 20) and Lr (Z = 103), Astron. Astrophys.      [63] S. Raman, C. W. Nestor, and P. Tikkanen, Transition
+     696, A32 (2025).                                                 probability from the ground to the first excited 2+ state
+[55] W. Ryssens, Symmetry breaking in nuclear mean-field              of even-even nuclides, At. Data Nucl. Data 78, 1 (2001).
+     models, Ph.D. thesis, Université Libre de Bruxelles,       [64] National Nuclear Data Center, Information ex-
+     Brussels (2016).                                                 tracted from the NuDat database (accessed 2025),
+[56] J. Srebrny et al., Experimental and theoretical investi-         https://nndc.bnl.gov/nudat3/.
+

@@ -1,0 +1,19 @@
+                                        183 Bi
+
+
+   183 Bi has not been observed. An upper limit of 0.3 µs for the lifetime was measured
+
+in 2024 by Huang et al. (2024Hu14).
+
+2024Hu14      H. Huang, H. Y. Wu, C. Y. Guo, W. Q. Zhang et al., Phys. Rev. C 110,
+              014326 (2024).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                          1
+

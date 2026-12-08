@@ -1,0 +1,14 @@
+{
+  "cake": {
+    "evidence": "",
+    "identity_sha256": "0d27d5c56f8a83fc64f0cb0aa0cc05179113da7f9b099f1bb806f6b5b2836640",
+    "method": "T",
+    "strict_binary64": false
+  },
+  "tosh": {
+    "evidence": "",
+    "identity_sha256": "92b900b68887503056473d4c9f294eefc3f0b9e0396ff346fa08d4c3fa833de3",
+    "method": "T",
+    "strict_binary64": false
+  }
+}

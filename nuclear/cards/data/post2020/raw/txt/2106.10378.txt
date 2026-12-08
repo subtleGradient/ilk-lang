@@ -1,0 +1,448 @@
+                                           Charge Radius of Neutron-deficient 54 Ni and Symmetry Energy Constraints Using the
+                                                                Difference in Mirror Pair Charge Radii
+
+                                             Skyy V. Pineda,1, 2, ∗ Kristian König,1 Dominic M. Rossi,3, 4 B. Alex Brown,1, 5 Anthony Incorvati,1, 5 Jeremy
+                                           Lantis,1, 2 Kei Minamisono,1, 5, † Wilfried Nörtershäuser,3 Jorge Piekarewicz,6 Robert Powel,1, 5 and Felix Sommer3
+                                                1
+                                                    National Superconducting Cyclotron Laboratory, Michigan State University, East Lansing, Michigan 48824, USA
+                                                             2
+                                                               Department of Chemistry, Michigan State University, East Lansing, Michigan 48824, USA
+                                                               3
+                                                                 Institut für Kernphysik, Technische Universität Darmstadt, 64289 Darmstadt, Germany
+                                                         4
+                                                           GSI Helmholtzzentrum für Schwerionenforschung mbH, Planckstr. 1, 64291 Darmstadt, Germany
+                                                      5
+                                                        Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan 48824, USA
+                                                                  6
+                                                                    Department of Physics, Florida State University, Tallahassee, Florida 32306, USA
+                                                                                                  (Dated: June 22, 2021)
+                                                             The nuclear root-mean-square charge radius of 54 Ni was determined with collinear laser spec-
+                                                          troscopy to be R(54 Ni) = 3.737 (3) fm. In conjunction with the known radius of the mirror nucleus
+
+
+
+
+arXiv:2106.10378v1 [nucl-ex] 18 Jun 2021
+                                                          54
+                                                             Fe, the difference of the charge radii was extracted as ∆Rch = 0.049 (4) fm. Based on the cor-
+                                                          relation between ∆Rch and the slope of the symmetry energy at nuclear saturation density (L),
+                                                          we deduced 20 ≤ L ≤ 70 MeV. The present result is consistent with the L from the binary neu-
+                                                          tron star merger GW170817, favoring a soft neutron matter EOS, and barely consistent with the
+                                                          PREX-2 result within 1σ error bands. Our result indicates the neutron-skin thickness of 48 Ca as
+                                                          0.15 - 0.19 fm.
+
+
+                                              Introduction — Knowledge of the slope of the sym-              the tidal polarizability (or deformability) [17]. Various
+                                           metry energy L in the nuclear equation of state (EOS)             studies have aimed to translate the measurements on the
+                                           is critical for the extrapolation to the higher densities         neutron star merger into constraints on the EOS of dense
+                                           [1] that are required to predict the properties of both           neutron matter. However, whether the EOS is soft or
+                                           super-heavy nuclei and neutron stars [2–4]. In the case           stiff—which in turn translates into smaller or larger neu-
+                                           of neutron stars, the “softness” or “stiffness” of the EOS        tron star radii, respectively—is still under debate [17–26].
+                                           has a direct link to the neutron star radius [5]. Note that
+                                                                                                                Another purely electromagnetic method to constrain
+                                           a stiff EOS indicates that the pressure increases rapidly
+                                                                                                             L has been introduced in [6], where the ∆Rnp is de-
+                                           with increasing density. Conceptually, the symmetry en-
+                                                                                                             duced from the difference in charge radii between a mir-
+                                           ergy is closely related to the difference between the en-
+                                                                                                             ror pair. Assuming perfect charge symmetry, the neutron
+                                           ergy per nucleon of pure neutron matter and symmetric
+                                                                                                             radius of a given nucleus should be equal to the proton
+                                           nuclear matter. Given that symmetric nuclear matter
+                                                                                                             radius of the corresponding mirror nucleus. The ∆Rnp
+                                           saturates, L is proportional to the pressure of pure neu-
+                                                                                                             can then be obtained from the difference ∆Rch of the
+                                           tron matter at nuclear saturation density ρ0 [6]. Different
+                                                                                                             root-mean-square (rms) charge radii     Rch of mirror  nu-
+                                           parameterizations of Skyrme energy density functionals                                                            
+                                                                                                             clei [6, 27] as ∆Rnp = Rch A                A
+                                                                                                                                           Z XN − Rch N YZ = ∆Rch ,
+                                           show dramatic variations in the stiffness of the EOS [1],
+                                                                                                             where A = N + Z is the mass number, and N and Z
+                                           therefore making the extrapolations to higher densities
+                                                                                                             are the neutron and proton number, respectively. In re-
+                                           uncertain. The stiffness of the EOS in the vicinity of ρ0
+                                                                                                             ality, however, the charge symmetry is broken by the
+                                           is controlled by L, and although L cannot be directly de-
+                                                                                                             Coulomb interaction that pushes protons out relative to
+                                           termined through experiment, the neutron skin thickness
+                                                                                                             neutrons, leading to a weaker correlation between ∆Rnp
+                                           ∆Rnp of neutron rich nuclei is strongly correlated to L
+                                                                                                             and ∆Rch . It turns out that ∆Rch is strongly correlated
+                                           [7, 8], which may then be used to set boundaries on its
+                                                                                                             with |N − Z| × L even when |N − Z| is small. On the
+                                           value [6].
+                                                                                                             other hand, ∆Rnp depends on both |N − Z| × L and the
+                                              The lead radius experiments PREX-1 [9] and PREX-2              symmetry energy with the L dependence dominating at
+                                           [10] provide a direct probe of neutron densities via parity       large |N − Z| [6]. Such experiments provide a clean and
+                                           violating electron scattering. Given that the weak charge         largely model independent complement to the parity vi-
+                                           of the neutron is much larger than that of the proton, it         olating asymmetry experiments. In the present study,
+                                           paves an electroweak avenue to constrain the density de-          the mirror charge radii formalism is applied to the 54 Ni-
+                                                                                                             54
+                                           pendence of the symmetry energy. Other electromagnetic               Fe pair. The rms charge radius of 54 Ni was determined
+                                           methods involve a correlation between the electric dipole         for the first time and then combined with the known ra-
+                                           polarizability and the ∆Rnp [11, 12]. Such measurements           dius of stable 54 Fe [28]. Although this pair has a smaller
+                                           have been performed in 208 Pb [13, 14], 48 Ca [15], and in        |N − Z| = 2 relative to our previous measurement on
+                                           radioactive 68 Ni [16]. Besides terrestrial experiments, the      the 36 Ca-36 S mirror pair [29], the precise determination
+                                           binary neutron star merger GW170817 has placed im-                of the charge radius of 54 Ni provides a meaningful con-
+                                           portant constraints on the EOS through the analysis of            straint on L, with input from modern nuclear models.
+                                                                                                                                                                           2
+
+                                                                                                               the kinetic beam energy with 10−5 relative accuracy [39].
+              1 7 0 0                                                                                3 0 0 0   When changing between the isotopes, the laser frequency
+                          5 4                                                            6 0
+              1 6 5 0
+                                N i                                                            N i             was adjusted to perform spectroscopy at the same beam
+                                                                                                     2 5 0 0
+                                                                                                               energy. The applied laser frequencies were referenced
+              1 6 0 0                                                                                          against molecular iodine transition lines [40].
+              1 5 5 0
+                                                                                                                  Experimental Results — The observed resonance line
+                                                                                                     2 0 0 0
+ C o u n ts
+                                                                                                               of 54 Ni is shown in Fig. 1 (left). A Voigt function with
+              1 5 0 0                                                                                          an exponential low-energy tail to describe the asymmetry
+                                                                                                     1 5 0 0   caused by inelastic collisions with the sodium vapor [34]
+              1 4 5 0
+                                                                                                               was used to fit the 54 Ni spectrum, and the fit result is
+              1 4 0 0                                                                                          shown as a solid line. The asymmetry parameter and the
+                                                                                                     1 0 0 0
+                                                                                                               Lorentz width of the Voigt function were fixed to those
+              1 3 5 0                                                                                          obtained from the reference measurements on 58 Ni and
+                        -2 2 0 0      -2 0 0 0       -1 8 0 0          -2 0 0        0    2 0 0                60
+                                                                                                                  Ni. A typical spectrum of 60 Ni is shown in Fig. 1 (right)
+                                             R e la tiv e fr e q u e n c y ( M H z )
+                                                                                                               as an example of a stable isotope measurement.
+                                                                                                                                                           0                0
+FIG. 1. Resonance spectra for 54 Ni (left) and 60 Ni (right)                                                      The isotope shifts defined as δν A,A = ν A − ν A
+relative to the rest-frame transition frequency of 60 Ni. The                                                  were extracted and summarized in Table I. The un-
+solid line is the fit to the data.                                                                             certainty is dominated by the statistical uncertainty of
+                                                                                                               the 54 Ni resonance centroid (7.5 MHz). A discussion
+                                                                                                               of the systematic uncertainty contributions is detailed
+   Experiment — This experiment took place at the Na-                                                          in [41]. From the obtained isotope shifts, the differen-
+tional Superconducting Cyclotron Laboratory at Michi-                                                          tial mean square (ms) charge radius was extracted as
+gan State University. A 58 Ni primary beam was impinged                                                                  0          0        0                0
+                                                                                                               δhr2 iA,A = (δν A,A − µA,A Kα )/F + µA,A α [42] with
+upon a beryllium target and the produced 54 Ni(I π = 0+ ,                                                      the offset parameter α, the field-shift factor F , the offset-
+T1/2 = 114 ms) beam was filtered out using the A1900                                                                                                           0
+                                                                                                               dependent mass-shift factor Kα , and µA,A = (mA −
+fragment separator. The isolated 54 Ni beam was then                                                           mA0 )/{(mA + me )(mA0 + me )}, where mA and mA0 are
+thermalized in a gas cell [30], extracted at an energy                                                         the nuclear masses, and me is the electron mass. The F
+of 30 keV and transported to the BECOLA facility                                                               and Kα were separately determined [41] by the King-fit
+[31, 32]. A typical rate of Ni+ ions at the entrance of                                                        analysis [43] using re-measured isotope-shifts of the sta-
+the BECOLA was typically 400/s. At BECOLA the Ni                                                               ble isotopes, and are listed in Tab. I for 58 Ni and 60 Ni
+beam was captured, cooled and bunched in a radio fre-                                                          as reference isotopes. Here, the offset parameter α was
+quency quadrupole (RFQ) ion trap [33]. The ion beam                                                            chosen to remove the correlation between the field- and
+was extracted from the RFQ at an approximate energy                                                            mass-shift parameters in the linear regression. The ob-
+of 29850 eV. Then the beam was neutralized in-flight in                                                        tained differential ms and the rms charge radii are also
+a charge-exchange cell (CEC) [34]. The typical neutral-                                                        listed in Tab. I. The differential ms charge radii were
+ization efficiency was 50%, and the metastable 3d9 4s 3 D3                                                     used together with the known rms charge radii for ref-
+state was populated, which was estimated by a simula-                                                          erence isotopes to determine the rms charge radius of
+tion to be 15% [35] of the total population. A small                                                           54                          0                     0
+                                                                                                                  Ni as R(54 Ni) = {(R(A Ni))2 + δhr2 i54,A }1/2 . The
+scanning potential (typically 50 V) was applied to the                                                         rms charge radii of 58 Ni, 60 Ni and 54 Fe were evaluated
+CEC to change the velocity of the incident ion beam and                                                        by combining tabulated values [28] for the Barrett radii
+thus of the atom beam. This in turn Doppler-shifted                                                            Rkα from muonic spectroscopy and for the ratio of the
+the laser frequency in the rest frame of the atoms, and                                                        radial moments V2 from electron scattering, which yields
+effectively scanned the laser frequency to measure the                                                         the model-independent rms charge radii Rch = Rkα /V2
+hyperfine spectrum. Ions in the metastable state were
+excited with 352-nm laser light to the 3d9 4p 3 P2 state,
+and fluorescence light was recorded as a function of the
+scanning voltage with a mirror-based fluorescence detec-                                                       TABLE I. Isotope shift, atomic parameters, differential ms
+tion system[31, 36]. A background suppression factor of                                                        and rms charge radii of 54 Ni for A0 = 58 and A0 = 60 as the
+2×105 was achieved by performing time-resolved fluores-                                                        reference isotope are summarized.
+cence measurements with the bunched beam [32, 37, 38].                                                                                    A0 = 58             A0 = 60
+                                                                                                                   54,A0
+   A Penning Ionization Gauge (PIG) ion source [35] was                                                         δν       / MHz         -1410.4 (8.2)       -1919.7 (7.9)
+used to generate beams of stable 58,60 Ni isotopes, and                                                         α / u fm2                   417                 388
+spectroscopy was performed every 4-6 hours throughout                                                           Kα / GHz/u              929.8 (2.2)         954.0 (3.5)
+                                                                                                                F / MHz/fm2              -767 (70)           -804 (66)
+the data taking time for 54 Ni. The resonance frequen-                                                               54,A0
+cies of 58,60 Ni were used as the reference for the extrac-                                                    δ r2     / fm2           -0.235 (29)          -0.522 (20)
+                                                                                                                 54
+                                                                                                               R( Ni) / fm               3.738 (4)            3.737 (3)
+tion of the 54 Ni isotope shift as well as to determine
+                                                                                                                         3
+
+as 3.7698 (16) fm, 3.8059 (17) fm and 3.6880 (17) fm, re-      the volume correction, then
+spectively. With the rms charge radii of 54 Fe the dif-                                              
+ference in mirror charge radii was determined to be                       2        2       2α0p   7 2
+                                                                         r p = r 0p 1 + √ +         β
+∆Rch = R(54 Ni) − R(54 Fe) = 0.049 (4) fm.                                                   4π  4π p
+                                                                                                      
+   Theoretical radii — Predictions were made for the                               2        2 2    7 2
+difference in charge radii of 54 Ni and 54 Fe using the 48                    = r 0p 1 −      β +    β .               (4)
+                                                                                           4π m 4π p
+Skryme energy-density functionals (EDF) [6] and the co-
+variant density-functional (CODF) theory where a cor-                                           to the B(E2, ↑)p for 0+ to
+                                                                  For λ = 2, the βp are related p
+relation between ∆Rch and L was also observed [27].            2 (in units of e ) by βp = 4π B(E2, ↑)p /(5aq r2 0p ),
+                                                                +                2
+
+   For the A = 36 mirror pair [29], it was found that          where aq = Z for protons. For βn and βm we have
+the Skyrme results are sensitive to the isoscalar (IS) or      equivalent expressions involving neutrons with aq = N
+the isoscalar plus isovector (IS+IV) forms of the spin-        and matter with aq = A. The calculated B(E2, ↑)p
+orbit potential. However, the present A = 54 pair turns        can be compared to electromagnetic experimental re-
+out to be insensitive to the forms. The IS results is about    sults, whereas B(E2, ↑)n and B(E2, ↑)m are much less
+0.003 fm larger in ∆Rch , which is negligible, and therefore   well known from hadronic scattering experiments. The
+we adapted the standard IS+IV form in this paper.              B(E2, ↑)q was calculated from the full-basis configura-
+   The Skyrme [6] and CODF [44] calculations include           tion interaction calculations in the f p shell-model space
+the relativistic spin-obit (RSO) correction to the charge      with the GFPX1A Hamiltonian [47]. The basic quanti-
+radius [45], and were performed for spherical nuclei. It is    ties calculated are the model-space matrix elements      de-
+known that the quadrupole correlations increase the rms
+                                                                                                              p
+                                                               noted by Aq . The full matrix element Mq = B(E2, ↑)q
+radii when the saturation condition of isoscalar nuclear       was obtained with “effective charges” δcv that arise from
+matter is taken into account [46]. In the present work, the    2~ω admixtures of core nucleons (c) induced by the va-
+quadrupole deformation effects were taken into account         lence (f p) nucleons (v) as Mp = Ap (1 + δpp ) + An δpn and
+as a correction, which is discussed in the following.          Mn = An (1 + δnn ) + Ap δnp . Here Mm = Mp + Mn . We
+   The Bohr Hamiltonian starts with an expansion of the        take the approximation that δpp = δnn and δpn = δnp .
+nuclear surface in terms of of its multipole degrees of        The isoscalar effective charge was evaluated using the
+freedom                                                        data in [48] as δ0 = δpp + δpn ≈ 1.00. Comparing the f p
+                                                             model-space calculations to data for mirror transitions
+                                                               in A = 51 [49] found δ1 ≈ −0.60. Therefore, δpn = 0.80
+                              X
+         R(θ, φ) = R0 1 +       αλ,µ Yλ,µ (θ, φ) ,     (1)
+                             λ,µ
+                                                               and δpp = 0.20 were used. For the Aq the radial matrix
+                                                               elements are calculated with harmonic-oscillator radial
+where R0 is the radius of the nucleus when it has the          wavefunctions with ~ω = 45A−1/3 − 25A−2/3 [50].
+spherical equilibrium shape, and Yλ,µ is the spherical har-       For 54 Fe we obtain B(E2, ↑)p = 619 e2 fm4 compared
+monic. The integrals of Eq. (1) involve β 2 = λ≥2 µ |
+                                               P      P
+                                                               to the experimental value of 640(13) e2 fm4 [51]. The
+αλ,µ |2 . To order β 2√, the volume integral of Eq. (1) is     value for 54 Ni is B(E2, ↑)p = 467 e2 fm4 compared to
+I0 = {R03 (4π + 3α0 4π + 3β 2 )}/3. Proton (q = p),            an experimental value of < 800 e2 fm4 [51]. There is ad-
+neutron (q = n) and matter (q = m) distributions are           ditional E2 strength up to about 4 MeV in excitation
+distinguished by using R0q , α0q and βq . For the matter       energy in the calculations and in experiment [51]. Use
+density, if we impose the condition of saturation (that the    of the collective model for the radius change can be jus-
+average interior density remains constant), then the vol-      tified by treating the lowest 2+ state as a member of
+                                    3                          the ground-state band. The results for (βp , βn , βm ) are
+ume must be conserved, I0 = 4πR0m       /3. This condition
+can be imposed by having                                       (0.185, 0.149, 0.166) for 54 Fe and (0.149, 0.185, 0.166)
+                                                               for 54 Ni. The deformation increase in the rms radius is
+                              β2                               0.026 fm for 54 Fe and 0.014 fm for 54 Ni.
+                      α0m = − √ m .                     (2)
+                               4π                                 Discussion — The resulting quadrupole correction
+                                                     √         factor for ∆Rch is −0.012 fm, which is added to the
+To order β 2 , the r2 integral is I2 = {R05 (4π + 5α0 4π +
+                                                               Skyrme and CODF calculations performed in the spher-
+10β 2 )}/5. With the condition of volume conservation
+                                                               ical basis. If we were to include the higher 2+ states
+from Eq. (2), the matter ms radius is
+                                                               in 54 Ni the quadrupole correction factor would be
+                                                               −0.010 fm. The results are shown in Fig. 2 by the col-
+                                               
+                      I2                  5 2
+            r2 m =       = r2 0m 1 +         βm ,       (3)    ored points. The color indicates the neutron skin of
+                      I0                 4π                    208
+                                                                   Pb: 0.12 fm (red), 0.16 fm (orange), 0.20 fm (green),
+where r2 0m = 3R0m  2
+                      /5 is the ms radius with no defor-       and 0.24 fm (blue) for Skyrme calculations. Also results
+mation. If βp = βn = βm , then we can use Eq. (3) for          of the CODF calculations are shown in crosses. The
+protons. But if βp 6= βn , one must make some assump-          quadrupole correlations are explicitly contained in the
+tions about the α0 term. If we take α0p = α0n = α0m for        CHFB+5DCH calculations using the D1S Hamiltonian
+                                                                                                                                               4
+
+
+                        GW170817                                                         0.065
+                                                             PREX-2
+                          This work
+                                                                                         0.060
+            0.065
+
+
+                                                                             ∆Rch (fm)
+                                                                                         0.055
+            0.060
+
+                                                                                         0.050
+
+
+∆Rch (fm)
+            0.055                                                                                                               54      54
+                                                                                                                                     Ni - Fe
+                                                                                         0.045
+
+            0.050
+
+                                                        54      54                                   0.15               0.20            0.25
+                                                             Ni - Fe
+                                                                                                                   48
+            0.045                                                                                              ∆Rnp( Ca) (fm)
+
+                                                                             FIG. 3.      “Data-to-data” relation between ∆Rch and
+                    0              50             100                  150   ∆Rpn (48 Ca). The same marks and color coding are used as
+                                        L (MeV)                              Fig. 2.
+
+FIG. 2. ∆Rch as a function of L at ρ0 . The experimental
+result is shown as a horizontal gray band. The solid circles                 to the interval of 0.15−0.19 fm. The connection to 48 Ca
+are results of Skyrme EDF and the crosses are for the CODF                   is timely given that the Calcium Radius EXperiment
+calculations. The upper figure shows comparison with the                     (CREX) has been completed [56], where experimental
+GW170817 and the PREX-2.                                                     error of about ± 0.02 fm is expected, which is compara-
+                                                                             ble to the error obtained here. It is of particular interest
+                                                                             whether CREX will confirm the soft EOS or reveal a
+given in [52, 53]. However, their B(E2, ↑)p values of 1310                   larger ∆Rnp as the PREX-2.
+and 1575 e2 fm4 for 54 Fe and 54 Ni, respectively, are very
+                                                                                Summary — The ∆Rch between mirror nuclei 54 Ni-
+different from the f p model-space calculations and ex-                      54
+                                                                                Fe was evaluated, and compared with the Skyrme
+periment.
+                                                                             EDFs and the CODF theories. The ∆Rch and L correla-
+   The Skyrme and CODF calculations show consistent                          tion implies a range of L = 20-70 MeV, and is consistent
+agreement in the correlation between ∆Rch and L. In                          with the L from GW170817 and our previous result in
+comparison to these calculations, the experimental one-                      the 36 Ca-36 S pair, suggesting a soft neutron matter EOS.
+sigma error band shown in Fig. 2 in gray implies a value                     Our result is barely consistent within 1σ error bands with
+of L in the range of 20-70 MeV. In the top panel of Fig. 2                   the PREX-2 that indicates a stiff EOS. The present ∆Rch
+we compare the present result with the range for L of                        also predicts the ∆Rnp (48 Ca) as 0.15−0.19 fm. More data
+11-65 MeV deduced from GW170817 [54], to which our                           on the mirror charge radii in different mass regions is re-
+result is consistent, suggesting a relatively soft neutron                   quired to properly assess the model dependence and to
+matter EOS. The present result is also compared against                      set tighter limits on the L.
+the recent PREX-2 result of ∆Rnp = 0.283 (71) fm [10]
+                                                                                Acknowledgements This work is support in part by
+that implies L = 106 (37) MeV [55]. Our result is barely
+                                                                             the National Science Foundation grant No. PHY-15-
+consistent within 1σ error bands with the PREX-2, which
+                                                                             65546 and by the U.S. Department of Energy Office
+indicates rather stiff EOS. It is noted that our previous
+                                                                             of Science, Office of Nuclear Physics under Award DE-
+results on the mirror pair 36 Ca-36 S indicates the range of
+                                                                             FG02-92ER40750, and by the Deutsche Forschungs-
+L = 5-70 MeV [29], which is consistent with the present
+                                                                             gemeinschaft (DFG, German Research Foundation) -
+results. This implies that the theoretical model depen-
+                                                                             Project-ID 279384907 - SFB 1245. We thank Nathalie
+dence is well under control. However, the A = 36 result
+                                                                             Pillet for providing the CHFB+5DCH calculation results
+does not include the quadrupole correlation. It is ex-
+                                                                             for 54 Ni and 54 Fe.
+pected to be small, and once the experimental B(E2) for
+the A = 36 pair become available, the range from the A
+= 36 will be updated.
+   Finally the correlation between ∆Rch and ∆Rnp (48 Ca)
+is shown in Fig. 3. Our ∆Rch restricts the ∆Rnp (48 Ca)                            ∗
+                                                                                         pineda@frib.msu.edu
+                                                                                                                                    5
+
+  †
+     minamiso@nscl.msu.edu                                                Y. A. Litvinov, K. Mahata, P. Maierbeck, A. Movs-
+ [1] B. Alex Brown, Neutron radii in nuclei and the neu-                  esyan, T. Nilsson, C. Nociforo, R. Palit, S. Paschalis,
+     tron equation of state, Physical Review Letters 85, 5296             R. Plag, R. Reifarth, D. Savran, H. Scheit, H. Simon,
+     (2000).                                                              K. Sümmerer, A. Wagner, W. Waluś, H. Weick, and
+ [2] C. J. Horowitz and J. Piekarewicz, Neutron star structure            M. Winkler, Measurment of the dipole polarizability of
+     and the neutron radius of 208 Pb, Phys. Rev. Lett. 86,               the unstable neutron-rich nucleus 68 Ni, Physical Review
+     5647 (2001).                                                         Letters 111, 242503 (2013).
+ [3] A. W. Steiner, J. M. Lattimer, and E. F. Brown, The neu-        [17] B. P. Abbott et al. (The LIGO Scientific Collabora-
+     tron star mass-radius relation and the equation of state             tion and the Virgo Collaboration), GW170817: Measure-
+     of dense matter, Astrophysics 765, L5 (2013).                        ments of neutron star radii and equation of state, Physi-
+ [4] D. Steppenbeck, S. Takeuchi, N. Aoi, P. Doornenbal,                  cal Review Letters 121, 161101 (2018).
+     M. Matsushita, H. Wang, H. Baba, N. Fukuda, S. Go,              [18] B. P. Abbott et al. (the LIGO Scientific Collaboration
+     M. Honma, J. Lee, K. Matsui, S. Michimasa, T. Moto-                  and Virgo Collaboration), GW170817: Observation of
+     bayashi, D. Nishimura, T. Otsuka, H. Sakurai, Y. Shiga,              gravitational waves from a binary neutron star inspiral,
+     P.-A. Söderström, T. Sumikama, H. Suzuki, R. Taniuchi,             Physical Review Letters 119, 161101 (2017).
+     Y. Utsuno, J. J. Valiente-Dobón, and K. Yoneda, Nature         [19] F. J. Fattoyev, J. Piekarewicz, and C. J. Horowitz, Neu-
+     502, 207 (2013).                                                     tron skins and neutron stars in the multi-messenger era,
+ [5] J. M. Lattimer and M. Prakash, Neutron Star Observa-                 Phys. Rev. Lett. 120, 172702 (2018).
+     tions: Prognosis for Equation of State Constraints, Phys.       [20] I. Tews, J. Margueron, and S. Reddy, Critical examina-
+     Rept. 442, 109 (2007).                                               tion of constraints on the equation of state of dense mat-
+ [6] B. A. Brown, Mirror charge radii and the neutron                     ter obtained from GW170817, Phys. Rev. C98, 045804
+     equation of state, Physical Review Letters 119, 122502               (2018).
+     (2017).                                                         [21] M. Tsang, W. Lynch, P. Danielewicz, and C. Tsang, Sym-
+ [7] X. Roca-Maza, M. Centelles, X. Viñas, and M. Warda,                 metry energy constraints from GW170817 and laboratory
+     Neutron skin of 208 Pb, nuclear symmetry energy, and the             experiments, Physics Letters B 795, 533 (2019).
+     parity radius experiment, Phys. Rev. Lett. 106, 252501          [22] Y. Zhang, M. Liu, C.-J. Xia, Z. Li, and S. K. Biswal,
+     (2011).                                                              Constraints on the symmetry energy and its associated
+ [8] P.-G. Reinhard and W. Nazarewicz, Nuclear charge and                 parameters from nuclei to neutron stars, Physical Review
+     neutron radii and nuclear matter: Trend analysis in                  C 101, 034303 (2020).
+     skyrme density-functional-theory approach, Physical Re-         [23] H. Shen, F. Ji, J. Hu, and K. Sumiyoshi, Effects of sym-
+     view C 93, 051303(R) (2016).                                         metry energy on the equation of state for simulations of
+ [9] S. Abrahamyan et al. (PREX Collaboration), Measure-                  core-collapse supernovae and neutron-star mergers, The
+     ment of the neutron radius of 208 Pb through parity viola-           Astrophysical Journal 891 (2020).
+     tion in electron scattering, Physical Review Letters 108,       [24] J. Hu, S. Bao, Y. Zhang, K. Nakazato, K. Sumiyoshi, and
+     112502 (2012).                                                       H. Shen, .
+[10] D. Adhikari et al., Accurate determination of the neu-          [25] Y. Li, H. Chen, D. Wen, and J. Zhang, Constraining the
+     tron skin thickness of 208 Pb through parity-violation in            nuclear symmetry energy and properties of the neutron
+     electron scattering, Phys. Rev. Lett. 126, 172502 (2021).            star from GW170817 by bayesian analysis, The European
+[11] P.-G. Reinhard and W. Nazarewicz, Information content                Physical Journal A 57, 1 (2021).
+     of a new observable: The case of the nuclear neutron            [26] J. Estee et al. (SπRIT Collaboration), Probing the sym-
+     skin, Phys. Rev. C 81, 051303(R) (2010).                             metry energy with the spectral pion ratio, Phys. Rev.
+[12] J. Piekarewicz, Pygmy resonances and neutron skins,                  Lett. 126, 162701 (2021).
+     Physical Review C 83, 034319 (2011).                            [27] J. Yang and J. Piekarewicz, Difference in proton radii of
+[13] A. Tamii, I. Poltoratska, P. von Neumann-Cosel, Y. Fu-               mirror nuclei as a possible surrogate for the neutron skin,
+     jita, T. Adachi, C. A. Bertulani, J. Carter, M. Dozono,              Phys. Rev. C 97, 014314 (2018).
+     H. Fujita, K. Fujita, et al., Complete electric dipole re-      [28] H. K. Fricke, G., Nuclear Charge Radii (Springer, Berlin
+     sponse and the neutron skin in 208 Pb, Phys. Rev. Lett.              Heidelberg, 2004).
+     107, 062502 (2011).                                             [29] B. A. Brown, K. Minamisono, J. Piekarewicz, H. Herg-
+[14] X. Roca-Maza, M. Brenna, G. Colò, M. Centelles,                     ert, D. Garand, A. Klose, K. König, J. D. Lantis,
+     X. Viñas, B. K. Agrawal, N. Paar, D. Vretenar, and                  Y. Liu, B. Maaß, A. J. Miller, W. Nörtershäuser, S. V.
+     J. Piekarewicz, Electric dipole polarizability in 208 pb: In-        Pineda, R. C. Powel, D. M. Rossi, F. Sommer, C. Sum-
+     sights from the droplet model, Physical Review C 88,                 ithrarachchi, A. Teigelhöfer, J. Watkins, and R. Wirth,
+     024316 (2013).                                                       Implications of the 36 Ca-36 S and 38 Ca-38 Ar difference in
+[15] J. Birkhan et al., Electric dipole polarizability of 48 Ca           mirror charge radii on the neutron matter equation of
+     and implications for the neutron skin, Phys. Rev. Lett.              state, Physical Review Research 2, 022035(R) (2020).
+     118, 252501 (2017).                                             [30] C. Sumithrarachchi, D. Morrissey, S. Schwarz, K. Lund,
+[16] D. M. Rossi, P. Adrich, F. Aksouh, H. Alvarez-Pol,                   G. Bollen, R. Ringle, G. Savard, and A. Villari, Beam
+     T. Aumann, J. Benlliure, M. Böhmer, K. Boretzky,                    thermalization in a large gas catcher, Nuclear Instru-
+     E. Casarejos, M. Chartier, A. Chatillon, D. Cortina-                 ments and Methods in Physics Research Section B: Beam
+     Gil, U. Datta Pramanik, H. Emling, O. Ershova,                       Interactions with Materials and Atoms 463, 305 (2020).
+     B. Fernandez-Dominguez, H. Geissel, M. Gorska,                  [31] K. Minamisono, P. F. Mantica, A. Klose, S. Vinnikova,
+     M. Heil, H. T. Johansson, A. Junghans, A. Kelic-Heil,                A. Schneider, B. Johnson, and B. R. Barquest, Commis-
+     O. Kiselev, A. Klimkiewicz, J. V. Kratz, R. Krücken,                sioning of the collinear laser spectroscopy system in the
+     N. Kurz, M. Labiche, T. Le Bleis, R. Lemmon,                         becola facility at nscl, Nuclear Instruments and Methods
+                                                                                                                                   6
+
+     in Physics Research A 709, 85 (2013).                              radii measurements of 100−130 cd, Physical Review Let-
+[32] D. M. Rossi, K. Minamisono, B. R. Barquest, G. Bollen,             ters 121, 102501 (2018).
+     K. Cooper, M. Davis, K. Hammerton, M. Hughes, P. F.           [43] W. H. King, Isotope Shifts in Atomic Spectra, 1st edn.
+     Mantica, D. J. Morrissey, R. Ringle, J. A. Rodriguez,              (Springer Science+Business Media, New York, 1984).
+     C. A. Ryder, S. Schwarz, R. Strum, C. Sumithrarachchi,        [44] J.-P. Delaroche, M. Girod, J. Libert, H. Goutte, S. Hi-
+     D. Tarazona, and S. Zhao, A field programmable gate                laire, S. Peru, N. Pillet, and G. F. Bertsch, Structure of
+     array-based time-resolved scaler for collinear laser spec-         even-even nuclei using a mapped collective hamiltonian
+     troscopy with bunched radioactive potassium beams, Re-             and the d1s gogny interaction, Phys. Rev. C 81, 014303
+     view of Scientific Instruments 85, 093503 (2014).                  (2010).
+[33] B. R. Barquest, G. Bollen, P. F. Mantica, K. Mi-              [45] C. J. Horowitz and J. Piekarewicz, Impact of spin-orbit
+     namisono, R. Ringle, and S. Schwarz, Rfq beam cooler               currents on the electroweak skin of neutron-rich nuclei,
+     and buncher for collinear laser spectroscopy of rare iso-          Phys. Rev. C 86, 045503 (2012).
+     topes, Nucl. Instrum. Methods Phys. Res. A 866, 18            [46] G. F. Bertsch, 55, 248 (2019).
+     (2017).                                                       [47] M. Honma, T. Otsuka, B. Brown, and T. Mizusaki, Shell-
+[34] A. Klose, Tests of atomic charge-exchange cells for                model description of neutron-rich pf-shell nuclei with a
+     collinear laser spectroscopy, Nuclear Instruments and              new effective interaction gxpf 1, Euro. Phys. J. A 25 (1),
+     Methods in Physics Research Section A: Accelerators,               499 (2005).
+     Spectrometers, Detectors and Associated Equipment             [48] M. Honma, T. Otsuka, B. A. Brown, and T. Mizusaki,
+     678, 114 (2012).                                                   New effective interaction for pf -shell nuclei and its impli-
+[35] C. Ryder, K. Minamisono, H. Asberry, B. Isherwood,                 cations for the stability of the N = Z = 28 closed core,
+     P. Mantica, A. Miller, D. Rossi, and R. Strum, Popula-             Phys. Rev. C 69, 034335 (2004).
+     tion distribution subsequent to charge exchange of 29.85      [49] R. du Rietz, J. Ekman, D. Rudolph, C. Fahlander, A. De-
+     kev ni+ on sodium vapor, Spectrochimica Acta Part B:               wald, O. Möller, B. Saha, M. Axiotis, M. A. Bentley,
+     Atomic Spectroscopy 113, 16 (2015).                                C. Chandler, G. de Angelis, F. DellaVedova, A. Gadea,
+[36] B. Maaß, K. König, J. Krämer, A. J. Miller, K. Mi-               G. Hammond, S. M. Lenzi, N. Marginean, D. R. Napoli,
+     namisono, W. Nörtershäuser, and F. Sommer, A 4π fluo-            M. Nespolo, C. Rusu, and D. Tonev, Effective charges in
+     rescence detection region for collinear laser spectroscopy,        the f p shell, Phys. Rev. Lett. 93, 222501 (2004).
+     arXiv:2007.02658 [physics.ins-det].                           [50] J. Blomqvist and A. Molinari, Collective 0− vibrations
+[37] P. Campbell, H. L. Thayer, J. Billowes, P. Dendooven,              in even spherical nuclei with tensor forces, Nucl. Phys. A
+     K. T. Flanagan, D. H. Forest, J. A. R. Griffith,                   106, 545 (1968).
+     J. Huikari, A. Jokinen, R. Moore, A. Nieminen, G. Tun-        [51] K. L. Yurkewicz, D. Bazin, B. A. Brown, C. M. Camp-
+     gate, S. Zemlyanoi, and J.Äystö, Laser spectroscopy of           bell, J. A. Church, D. C. Dinca, A. Gade, T. Glas-
+     cooled zirconium fission fragments, Phys. Rev. Lett. 89,           macher, M. Honma, T. Mizusaki, W. F. Mueller, H. Ol-
+     082501 (2002).                                                     liver, T. Otsuka, L. A. Riley, and J. R. Terry, Nuclear
+[38] A. Nieminen, P. Campbell, J. Billowes, D. H. Forest,               structure in the vicinity of N = Z = 28 56 Ni, Phys. Rev.
+     J. A. R. Griffith, J. Huikari, A. Jokinen, I. D. Moore,            C 70, 054319 (2004).
+     R. Moore, G. Tungate, and J. Äystö, On-line ion cool-       [52] J. Decharge and D. Gogny, Hartree-fock-bogolyubov cal-
+     ing and bunhing for collinear laser spectroscopy, Physical         culations with the d1 effective interaction on spherical
+     Review Letters 88, 094801 (2002).                                  nuclei, Phys. Rev. C 21, 1568 (1980).
+[39] K. König, K. Minamisono, J. Lantis, S. Pineda, and           [53] J.-F. Berger, M. Girod, and D. Gogny, Time-dependent
+     R. Powel, Beam energy determination via collinear laser            quantum collective dynamics applied to nuclear fission,
+     spectroscopy, Physical Review A 103, 032806 (2021).                Comput. Phys. Commun. 63, 365 (1991).
+[40] R. Powel, Appl. Phys. B in press (2021).                      [54] C. A. Raithel and F. Özel, Measurement of the nu-
+[41] K. König, F. Sommer, J. Lantis, K. Minamisono,                    clear symmetry energy parameters from gravitational-
+     W. Nörtershäuser, S. Pineda, and R. Powel, Isotope-shift         wave events, Astrophys. J. 885, 121 (2019).
+     measurements and king-fit analysis in nickel isotopes,        [55] B. T. Reed, F. J. Fattoyev, C. J. Horowitz, and
+     Physical Review C 103, 054305 (2021).                              J. Piekarewicz, Implications of PREX-II on the equation
+[42] M. Hammen, W. Nörtershäuser, D. L. Balabanski, M. L.             of state of neutron-rich matter, Phys. Rev. Lett. 126,
+     Bissell, K. Blaum, I. Budinčević, B. Cheal, K. T. Flana-         172503 (2021).
+     gan, N. Frömmgen, G. Georgiev, C. Geppert, M. Kowal-         [56] CREX: Parity violating measurement of the weak charge
+     ska, K. Kreim, A. Krieger, W. Nazarewicz, R. Neugart,              distribution of 48 Ca, hallaweb.jlab.org/parity/prex/c-
+     G. Neyens, J. Papuga, P.-G. Reinhard, M. M. Rajabali,              rex2013 v7.pdf.
+     S. Schmidt, and D. T. Yordanov, From calcium to cad-
+     mium: Testing the pairing functional through charge
+

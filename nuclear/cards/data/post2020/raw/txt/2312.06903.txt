@@ -1,0 +1,357 @@
+                                                   Precise Mass Measurements of A = 133 Isobars with the Canadian Penning Trap:
+                                                                       Resolving the Qβ− anomaly at 133 Te
+
+                                             A.A. Valverdea,b,∗, F.G. Kondeva , B. Liua,c , D. Raya,b,1 , M. Brodeurc , D.P. Burdettea , N. Callahana , A. Cannona,c , J.A. Clarka,b ,
+                                                                    D.E.M Hoffd , R. Orforde , W.S. Porterc , G. Savarda,f , K.S. Sharmab , L. Varrianoa,f,2
+                                                                                       a Physics Division, Argonne National Laboratory, Lemont, Illinois, 60439, USA
+                                                                        b Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba, R3T 2N2, Canada
+                                                                            c Department of Physics and Astronomy, University of Notre Dame, Notre Dame, Indiana, 46556, USA
+                                                               d Nuclear and Chemical Sciences Division, Lawrence Livermore National Laboratory, Livermore, California, 94550, USA
+                                                                            e Nuclear Science Division, Lawrence Berkeley National Laboratory, Berkeley, California, 94720, USA
+                                                                                       f Department of Physics, University of Chicago, Chicago, Illinois, 60637, USA
+
+
+
+
+arXiv:2312.06903v4 [nucl-ex] 15 Aug 2024
+                                           Abstract
+                                           We report precision mass measurements of 133 Sb, 133g,m Te, and 133g,m I, produced at CARIBU at Argonne National Laboratory’s
+                                           ATLAS facility and measured using the Canadian Penning Trap mass spectrometer. These masses clarify an anomaly in the 133 Te
+                                           β-decay. The masses reported in the 2020 Atomic Mass Evaluation (M. Wang et al., 2021) produce Qβ− (133 Te)=2920(6) keV;
+                                           however, the highest-lying 133 I level populated in this decay is observed at Ei = 2935.83(15) keV, resulting in an anomalous Qiβ− =
+                                           −16(6) keV. Our new measurements give Qβ− (133 Te) = 2934.8(11) keV, a factor of five more precise, yielding Qiβ = −1.0(12) keV, a
+                                           3σ shift from the previous results. This resolves this anomaly, but indicates further anomalies in our understanding of the structure
+                                           of this isotope.
+
+
+                                           1. Introduction                                                                      either an incorrect decay scheme or from inaccurate mass data
+                                                                                                                                used in the determination of Qβ− .
+                                              Mass is a basic property of the atomic nucleus and can be
+                                           measured with high-precision by various mass-spectrometry                                                         (1/2+, 3/2, 5/2+)
+                                                                                                                                3/2+               0.0                                      2935.83
+                                           techniques [1]. Nuclear masses give direct access to the bind-                                                i
+                                                                                                                                       133g           Q β-=-16(6) keV
+                                           ing energy in a given nucleus and to the energy available for a                                 Te
+                                           given nuclear reaction. Thus, nuclear masses are important for
+                                           understanding many nuclear structure and reaction phenomena,
+                                           including the origin of the elements in the universe.
+                                              In radioactive decay, the masses of the parent and daughter
+                                                                                                                                       Qβ-=2920(6) keV             (1/2+, 3/2-)             1564.125
+                                           nuclei determine the maximum decay energy, the so-called Q
+                                           value, which restricts the energy window available for the decay
+                                           to proceed.
+                                              Often, excited energy levels (Ei ) are populated in the daugh-                                                            (5/2+)              786.922
+                                           ter nuclei and these Ei can be near Q. Conservation of energy                                                                (5/2+)              312.073
+                                           dictates that for populated levels, Ei ≤ Q. This can result                                                                   7/2+               0.0
+                                           in relatively low effective Q values of Qi = Q − Ei . An un-                                                                           133g
+                                                                                                                                                                                     I
+                                           usual case of such decays occurs in the β− decay of the 133g Te
+                                           ground state (Iπ =3/2+ , T1/2 =12.5(3) min [2]). According to                        Figure 1: Schematic diagram of 133g Te β− -decay through the Ei =2935.83-keV
+                                                                                                                                level in 133 I [4, 5]. The quoted Qβ− value is from AME2020 [3], while the
+                                           the 2020 edition of the Atomic Mass Evaluation (AME2020),
+                                                                                                                                spins, parities and excitation energies to the shown levels are from Ref. [4].
+                                           Qβ− (133g Te)=2920(6) keV [3]. However, the highest-lying level
+                                           in the daughter nucleus 133 I populated in this decay is ob-
+                                                                                                                                   The 2935.83(15) keV level is assigned Iπ = (1/2+ , 3/2, 5/2+ )
+                                           served at Ei =2935.83(15) keV [4, 5], which results in anoma-
+                                                                                                                                in Ref. [4] and it is associated with the decay of the low-spin
+                                           lous Qiβ− = −16(6) keV. A schematic diagram of this decay can                        133g
+                                                                                                                                     Te ground state [4, 5]. The known β− -decaying isomer in
+                                           be seen in Fig. 1. Such an nonphysical result must come from                         133m
+                                                                                                                                     Te (Iπ =11/2− , T1/2 =55.4 (5) min, Em =334.26 (4) keV [2])
+                                                                                                                                decays to relatively high-spin (I=9/2, 11/2 or 13/2) levels in 133 I
+                                              ∗ Corresponding author
+                                                                                                                                where the last one is located at 3051.30 (8) keV [4, 6].
+                                               Email address: avalverde@anl.gov (A.A. Valverde )
+                                              1 Present address: TRIUMF, Vancouver, BC V6T 2A3, Canada                             The AME2020 Qβ− value for 133g Te is primarily derived
+                                              2 Present address: Center for Experimental Nuclear Physics and Astro-             from the masses of 133g Te and 133g I measured using Pen-
+                                           physics, University of Washington, Seattle, WA 98195, USA                            ning traps and the time-of-flight ion-cyclotron-resonance (TOF-
+                                           Preprint submitted to Elsevier                                                                                                                    August 16, 2024
+ICR) technique by Hakala et al. [7] (93% significance) and
+Van Schelt et. al. [8] (84% significance), respectively. It should
+be noted, however, that the mass of 133g Te reported by Hakala
+et al. [7] is 38(7) keV smaller than that reported by Van Schelt                                                                                 20.0
+et al. [8]. Given the inconsistency between the decay spec-
+                                                                                    6                                                            17.5
+troscopy and mass spectrometry data, the disagreement be-                                                               133mTe +
+tween the different mass measurements (see Table 1), and the                        4                                                            15.0
+improvement in precision in Penning trap mass spectrometry
+through the rise of the phase imaging ion-cyclotron-resonance                       2                                                            12.5
+                                                                           Y [mm]                                                                      Counts
+(PI-ICR) technique [9] facilitating the separation of isomeric
+states since these mass measurements were taken, new mea-                           0
+surements of both masses are needed to resolve the anomaly.                                                                                      10.0
+                                                                                    2
+                                                                                                                                                 7.5
+2. Experimental Setup and Analysis
+                                                                                    4
+                                                                                    6                              133gTe +                      5.0
+   In this Letter, we report new mass measurements for three
+neutron-rich A = 133 isobars produced at the CAlifornium                                       5             0                  5                2.5
+Rare Isotope Breeder Upgrade (CARIBU) [10, 11] at Argonne                                                 X [mm]
+National Laboratory’s ATLAS facility and then measured us-
+ing the Canadian Penning Trap mass spectrometer (CPT) [12].
+Beam production at CARIBU begins with the spontaneous fis-
+sioning of a ∼ 0.5 Ci 252 Cf source; fission fragments were                  Figure 2: A histogram of detected ion locations for a sample 133g Te+ final phase
+                                                                             measurement with phase accumulation time tacc = 450.493 ms. The locations
+slowed with a thin gold foil and then stopped in a helium-filled
+                                                                             of the two species captured in the trap, which separate due to differing mass-
+large-volume gas catcher. Preliminary separation is accom-                   based phase accumulations, are labeled.
+plished using a high-resolution coupled-magnetic-dipole mass
+separator [13], which for this experiment were tuned for A/q =
+133/1+ , producing a beam with 133 Sb+ , 133g,m Te+ , and 133g,m I +         motion is converted to magnetron motion which then accumu-
+as the primary components. This continuous beam from the gas                 lates for the rest of the time in the trap. The cyclotron frequency
+catcher was injected into a radiofrequency quadrupole (RFQ)                  can then be determined by:
+cooler-buncher where the emittance and energy spread of the                                                  ϕtot    ϕc + 2πN
+ions was reduced through collisions with moderate-pressure                                           νc =          =          ,                           (1)
+                                                                                                            2πtacc     2πtacc
+high-purity helium gas. The ions were then accumulated
+and released in bunches every 50 ms. These bunches were                      where ϕc is the measured difference between the final and refer-
+injected into a multi-reflection time-of-flight mass separator               ence phase, and N is the number of complete revolutions the ion
+(MR-TOF) [14] for approximately 14.5 ms, allowing for the                    undergoes in tacc . After several shorter tacc , from single to hun-
+separation of individual species of the ions of interest from iso-           dreds of ms, are used to identify all beam components, includ-
+baric contaminants with a resolving power ∆m    m
+                                                    > 105 using a            ing isomeric states, a longer tacc measurement is done to pro-
+Bradbury-Nielsen gate after the MR-TOF exit. Stable beams of                 duce a final measurement, following the techniques described
+133
+    Cs+ , which was used as the calibrant for all three isotopes of          by Ref. [15] to minimize potential systematic uncertainties. A
+interest, were produced using the CPT’s Stable Ion Source, a                 sample result for a final phase measurement for tacc = 450.493
+thermal alkali source located upstream of the CPT tower. Both                ms of 133g Te+ with all the visible beam components identified
+of these low-energy beams were delivered to the CPT experi-                  can be seen in Fig. 2; spots were then clustered and analyzed
+mental setup, where they are first captured and further cooled               using a Gaussian mixture model code [16].
+in a linear RFQ trap before being injected into the CPT.                        As the ions of interest and the calibrant were isobaric, this
+   Once captured in the Penning trap, the PI-ICR technique [9]               eliminates most potential sources of systematic uncertainties.
+was used to conduct a direct mass measurement. A detailed de-                One remaining source of error is in the reference phase mea-
+scription of the identification and measurement scheme as im-                surement, from the small but different accumulation of mass-
+plemented at the CPT can be found in Ref. [15], but in brief,                dependent phase during the excitation period for the ground and
+the cyclotron frequency (νc ) of an ion is determined through a              isomeric states. This is corrected by following the method de-
+simultaneous measurement of the reduced cyclotron frequency                  scribed in Ref. [15], following an iterative process where this
+and the magnetron frequency. This is done through two classes                correction is recalculated based on the newly-calculated cy-
+of measurement for a fixed total time in the trap. First, a mea-             clotron frequency until the change in the correction is more
+surement of a reference phase where only magnetron motion is                 than an order of magnitude smaller than the statistical uncer-
+accumulated during the time in the trap. Subsequently, a final               tainty; for these data, this correction was smaller that a part in
+phase measurement is conducted, where reduced cyclotron mo-                  1010 .
+tion is allowed to accumulate for some time tacc and then the                   As discussed in Ref. [15], the most evident systematic effect
+                                                                       2
+ Table 1: Spins and parities (Iπ ), half-lives (T1/2 ), cyclotron frequency ratios (R), and mass excesses (ME) for the ground and isomeric states of nuclides (X)
+ measured in the present work, compared to literature values.
+                                                                            Present work                                     Literature values, [keV]
+                          πa)                                           +            +
+    Nuclide    I         T1/2     R = ν̄c ( Cs )/ν̄c ( X )
+                                             a)                   133
+                                                                       ME [keV]133
+                                                                                           ME                     MEc)a,b)
+                                                                                                                                      MEe)
+    133g          +
+          Sb  (7/2 )  2.34 (5) m         1.000073910 (9)            -78 920.9 (11)       -78 924 (3)        -78 921.3 (76)       -78 921.0 (40)
+     133g
+          Te  3/2+ #  12.5 (3) m         1.000041494 (6)             -82 934.0 (7) -82 937.1 (21)           -82 899.8 (65)       -82 938.2 (22)
+    133m
+          Te (11/2− ) 55.4 (5) m         1.000044209 (6)             -82 597.8 (7) -82 602.8 (21) -82 599.1 (24)d) -82 595.8 (24) f )
+      133g        +
+           I   7/2    20.83 (8) h        1.000017788 (7)             -85 868.7 (9)       -85 857 (6)        -85 858.2 (64)
+      133m
+           I (19/2− )    9 (2) s       1.000031003 (46)             -84 232.8 (57)       -84 223 (6)
+ a)
+    NUBASE2020 [2].; b) AME2020 [3].; c) Van Schelt et al. [8].; d) Van Schelt [17].; e) Hakala et al. [7].; f ) Kankainen et al. [18].
+
+
+
+                                                                                               is presented in Table 1.
+
+         0.02                                             c data
+                                                         Best fit
+                                                          c and 1- band                        3. Results
+         0.01
+                                                                                               3.1. 133 Sb
+c [Hz]   0.00
+ c                                                                                                The result for 133 Sb is in very good agreement with the Pen-
+         0.01                                                                                  ning trap measured masses by Hakala et al. [7] and Van Schelt
+                                                                                               et al. [8], as well as with the recommended AME2020 value,
+         0.02                                                                                  but it is better than a factor of two more precise. Due to its
+                                                                                               shorter half-life, the 16.54(19) µs isomeric state in 133 Sb [2]
+                0.4500     0.4502   0.4504      0.4506   0.4508     0.4510                     could not be seen.
+                                             tacc (s)
+
+ Figure 3: Measured νc values for 133g Te+ at eleven distinct tacc values between              3.2. 133g,m Te
+ 450.013 ms and 451.096 ms. The dashed line represents a fit of the model
+ described in Ref. [15] to the data, and the solid line and bar the true ν̄c .                    The mass excess of 133g Te has a ∼ 2σ tension with the value
+                                                                                               reported by Hakala et al. [7] and it is in a severe disagree-
+                                                                                               ment with the previous CPT result by Van Schelt et al. [8].
+ is a clear tacc -dependence to the measured νc that is described                              The present value for the 133m Te isomer is in good agreement
+ as a sinusoidal oscillation at the magnetron frequency around                                 with the direct mass measurement of this state by Kankainen
+ the true νc ; because of this, measurements of the νc were taken                              et al. [18] and with the previous CPT result by Van Schelt et
+ across approximately one and a half magnetron periods and fit                                 al. [17] but is a factor of three more precise. For production
+ with the model described in Ref. [15] to produce the true ν̄c .                               of 133 Te from a spontaneously-fissioning 252 Cf source, we ob-
+ For the case of low-yield 133m I+ two measurements were taken                                 served that the higher-spin isomeric state was more abundant
+ at a half-magnetron-period of difference and a weighted aver-                                 than the ground state, which could explain why previous results
+ age was calculated instead. A sample plot of the eleven final                                 are in better agreement with each other and with our new result
+ phase measurements of 133g Te+ with tacc between 450.013 ms                                   for the isomer than for the ground state. Overall, the present
+ and 451.096 ms and the fit for the true cyclotron frequency ν̄c                               results for 133g,m Te are factor of 3 more precise than the val-
+ can be seen in Fig. 3. Additional possible systematic uncertain-                              ues recommended in AME2020. From the presently measured
+ ties associated with temporal instabilities in the magnetic field,                            133g,m
+                                                                                                      Te masses, the excitation energy of the 133m Te isomer is
+ the electric field in the Penning trap, ion-ion interactions, and                             determined as Em =336.2(10) keV, which is close to the more
+ the non-circular final projection of the phase have been stud-                                precise NUBASE2020 value of 334.26(4) keV.
+ ied [19] and determined to have a cumulative effect smaller than
+ 4 parts in 109 ; this was added in quadrature.
+    To determine the mass of isotope X, the magnetic field                                     3.3. 133g,m I
+ strength was then calibrated with the well-known mass of
+ 133
+     Cs+ [3], and then the ratio of these two frequencies                                         The mass excess of 133g I is a factor of six more precise and
+ R = ν̄c (133 Cs+ )/ν̄c (133 X+ ) is used,                                                     shows a ∼ 2σ tension with the previously reported CPT re-
+                                                                                               sults by Van Schelt et al. [8], as well as with the AME2020
+                         M(133 X) = [M(133 Cs) − me ]R + me ,                        (2)       recommended data. The value for 133m I has the same preci-
+                                                                                               sion as that in Ref. [2], and the deduced excitation energy of
+ where me is the electron mass. A summary of masses measured                                   Em =1636.0(58) keV is consistent with the recommended high-
+ in this work and a comparison with previously measured values                                 precision excitation energy of 1634.148(10) keV [2].
+                                                                                           3
+4. Discussion                                                              the previous value, and which resolves an anomalous decay to
+                                                                           the Ei = 2935.83(15) keV level of 133 I as Qiβ = −1.0(1.2) keV.
+   The masses of 133g Te and 133g I measured in this present work          Further problems with the nuclear structure are indicated, as
+can be used to determine new Qβ− (133 Te) = 2934.8(11) keV,                anomalously small f t values for this and several other transi-
+which is about 16σ higher and a factor of 6 more precise com-              tions can be calculated, so β− -decay spectroscopy studies are
+pared to the AME2020 value. These new data resolve the Qiβ−                needed. Such studies will further elucidate the potential of the
+anomaly at the Ei =2935.83(15) keV level in 133 I, resulting in            decay to this excited state to be an ultra-low Q-value decay, and
+the revised Qiβ− = −1.0(12) keV.                                           the role of 133m Te as an astromer.
+   This offers the possibility that this state might be an ultralow
+Q-value decay. Such decays, which occur to excited states
+                                                                           Acknowledgments
+where Qiβ < 1 keV, are possible, and are of interest to neu-
+trino physics research and to the study of atomic interference                This work was performed with the support of US Department
+effects in the nuclear decay processes [20, 21]. Promising can-            of Energy, Office of Nuclear Physics under Contract No. DE-
+didates, such as 115 In [22–24], 159 Dy [25], and 131 I [26] have          AC02-06CH11357 (ANL), the Natural Sciences and Engineer-
+been identified. It should be noted that due to its short half-life,       ing Research Council of Canada under Grant No. SAPPJ-2018-
+a neutrino mass measurement using 133 Te would not be able to              00028, and the US National Science Foundation under Grant
+rely on conventional production and supply methods (includ-                No. PHY-2310059. This research used resources of ANL’s AT-
+ing isotope harvesting) [20]. However, such a measurement                  LAS facility, which is a DOE Office of Science User Facility.
+could be done at a radioactive beam facility that providing par-
+asitic beams directly to the experimental setup for sufficiently
+long periods of time to perform the measurement. Such a mea-               References
+surement presents several potential advantages. Unlike many                 [1] T. Yamaguchi, H. Koura, Y. Litvinov, M. Wang, Masses of exotic nu-
+ultralow Q-value decays, 133 Te benefits from a short half-life                 clei, Prog. Part. Phys. 120 (2021) 103882. doi:https://doi.org/10.
+and reasonably large branching ratio, resulting in an enhanced                  1016/j.ppnp.2021.103882.
+                                                                            [2] F. G. Kondev, M. Wang, W. Huang, S. Naimi, G. Audi, The nubase2020
+number of events near the decay end-point energy. Neverthe-                     evaluation of nuclear physics properties, Chin. Phys. C 45 (3) (2021)
+less, prior to considering such an effort, a mass measurement                   030001. doi:10.1088/1674-1137/abddae.
+of 133 Te and 133 I with a precision better than 100 eV would be                URL https://dx.doi.org/10.1088/1674-1137/abddae
+needed to pinpoint the Q-value.                                             [3] M. Wang, W. Huang, F. Kondev, G. Audi, S. Naimi, The ame 2020 atomic
+                                                                                mass evaluation (ii). tables, graphs and references*, Chin. Phys. C 45 (3)
+   It should also be noted that using Qβ− (133 Te) < 2935.9 keV,                (2021) 030003. doi:10.1088/1674-1137/abddaf.
+determined from the present data, and the β− -decay branching                   URL https://dx.doi.org/10.1088/1674-1137/abddaf
+intensity reported in Ref. [4] of 0.129(33)% to the 2935.83(15)             [4] Y. Khazov, A. Rodionov, F. G. Kondev, Nuclear data sheets for A = 133,
+keV level, an anomalously-small f t < 3 × 10−6 value to this                    Nucl. Data Sheets 112 (4) (2011) 855–1113. doi:https://doi.org/
+                                                                                10.1016/j.nds.2011.03.001.
+level can be obtained using the LOGFT code [27]. Similarly,                     URL https://www.sciencedirect.com/science/article/pii/
+unusually small f t values can also be determined for several                   S0090375211000202
+other highly-excited levels in 133 I using the branching intensi-           [5] H. Hicks, J. Landrum, E. Henry, R. Meyer, S. Brant, V. Paar, Population of
+                                                                                133 i from the beta decay of fission product 133g te and the cluster-vibration
+ties of Ref. [4]. These seemingly unphysical β-decay transi-
+                                                                                model, Phys. Rev. C 27 (1983) 2203. doi:10.1103/PhysRevC.27.
+tion strengths indicate flaws in our current understanding of the               2203.
+structure of this nucleus. Thus, future β− -decay spectroscopy                  URL https://link.aps.org/doi/10.1103/PhysRevC.27.2203
+studies of 133g,m Te are necessary in order to confirm their decay          [6] W. B. Walters, E. A. Henry, R. A. Meyer, Gamma-ray cascade population
+                                                                                           −
+schemes and branching intensities.                                              of the 192   isomer in the decay of 133 Tem to levels of 133 I, Phys. Rev. C
+                                                                                29 (1984) 991–1004. doi:10.1103/PhysRevC.29.991.
+   Nuclear isomers in this area are also of interest to the study               URL https://link.aps.org/doi/10.1103/PhysRevC.29.991
+of the astrophysical r-process, particularly those that are ther-           [7] J. Hakala, J. Dobaczewski, D. Gorelov, T. Eronen, A. Jokinen,
+mally populated during the r-process and have a significantly                   A. Kankainen, V. S. Kolhinen, M. Kortelainen, I. D. Moore, H. Penttilä,
+different half-life [28]. 133m Te has been identified as one such               S. Rinta-Antila, J. Rissanen, A. Saastamoinen, V. Sonnenschein, J. Äystö,
+                                                                                Precision mass measurements beyond 132 Sn: Anomalous behavior of
+“astromer”, delaying β decay [28] versus the ground state in                    odd-even staggering of binding energies, Phys. Rev. Lett. 109 (2012)
+the first hour of the r-process and impacting the formation of                  032501. doi:10.1103/PhysRevLett.109.032501.
+the N = 82 abundance peak [29]. However, the impact and                         URL https://link.aps.org/doi/10.1103/PhysRevLett.109.
+                                                                                032501
+population of an astromer depends on transitions through the
+                                                                            [8] J. Van Schelt, D. Lascar, G. Savard, J. A. Clark, P. F. Bertone, S. Cald-
+intermediate nuclear states [29]. Given the anomalies identified                well, A. Chaudhuri, A. F. Levand, G. Li, G. E. Morgan, R. Orford,
+above, future studies of the structure of 133 Te might also impact              R. E. Segel, K. S. Sharma, M. G. Sternberg, First results from the caribu
+its role as an astromer in the r-process.                                       facility: Mass measurements on the r-process path, Phys. Rev. Lett. 111
+                                                                                (2013) 061102. doi:10.1103/PhysRevLett.111.061102.
+                                                                                URL https://link.aps.org/doi/10.1103/PhysRevLett.111.
+Conclusion                                                                      061102
+                                                                            [9] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Goncharov, E. Mi-
+                                                                                naya Ramirez, D. A. Nesterenko, Y. N. Novikov, L. Schweikhard,
+  In summary, high-precision mass measurements of 133 Sb,                       Phase-imaging ion-cyclotron-resonance measurements for short-
+133g,m
+      Te, and 133g,m I are reported, allowing for a calculation of              lived nuclides, Phys. Rev. Lett. 110 (2013) 082501.                      doi:
+     133
+Qβ− ( Te) to a precision of 1.1 keV, a sixfold improvement over                 10.1103/PhysRevLett.110.082501.
+
+                                                                       4
+     URL https://link.aps.org/doi/10.1103/PhysRevLett.110.                                   10.1088/0954-3899/37/6/064008.
+     082501                                                                                  URL https://dx.doi.org/10.1088/0954-3899/37/6/064008
+[10] G. Savard, S. Baker, C. Davids, A. Levand, E. Moore, R. Pardo, R. Von-             [22] C. Cattadori, M. De Deo, M. Laubenstein, L. Pandola, V. Tretyak, Ob-
+     drasek, B. Zabransky, G. Zinkann, Radioactive beams from gas catchers:                  servation of β decay of 115in to the first excited level of 115sn, Nucl.
+     The caribu facility, Nucl. Instrum. Methods. Phys. Res. B 266 (19) (2008)               Phys. A 748 (1) (2005) 333–347. doi:https://doi.org/10.1016/
+     4086–4091, proceedings of the XVth International Conference on Elec-                    j.nuclphysa.2004.10.025.
+     tromagnetic Isotope Separators and Techniques Related to their Applica-                 URL https://www.sciencedirect.com/science/article/pii/
+     tions. doi:https://doi.org/10.1016/j.nimb.2008.05.091.                                  S0375947404011509
+     URL https://www.sciencedirect.com/science/article/pii/                             [23] B. J. Mount, M. Redshaw, E. G. Myers, q value of 115 In →115 Sn(3/2+ ):
+     S0168583X08006848                                                                       The lowest known energy β decay, Phys. Rev. Lett. 103 (2009) 122502.
+[11] G. Savard, R. Pardo, S. Baker, C. Davids, A. Levand, D. Peterson,                       doi:10.1103/PhysRevLett.103.122502.
+     D. Phillips, T. Sun, R. Vondrasek, B. Zabransky, G. Zinkann, CARIBU:                    URL https://link.aps.org/doi/10.1103/PhysRevLett.103.
+     a new facility for the study of neutron-rich isotopes, Hyperfine Interact.              122502
+     199 (1-3) (2011) 301–309. doi:10.1007/s10751-011-0325-5.                           [24] J. S. E. Wieslander, J. Suhonen, T. Eronen, M. Hult, V.-V. Elomaa,
+[12] G. Savard, R. C. Barber, C. Boudreau, F. Buchinger, J. Caggiano, J. Clark,              A. Jokinen, G. Marissens, M. Misiaszek, M. T. Mustonen, S. Rahaman,
+     J. E. Crawford, H. Fukutani, S. Gulick, J. C. Hardy, A. Heinz, J. K. P. Lee,            C. Weber, J. Äystö, Smallest known q value of any nuclear decay: The
+     R. B. Moore, K. S. Sharma, J. Schwartz, D. Seweryniak, G. D. Sprouse,                   rare β− decay of 115 In(9/2+ ) →115 Sn(3/2+ ), Phys. Rev. Lett. 103 (2009)
+     J. Vaz, The canadian penning trap spectrometer at argonne, Hyperfine                    122501. doi:10.1103/PhysRevLett.103.122501.
+     Interact. 132 (1) (2001) 221–228.                                                       URL https://link.aps.org/doi/10.1103/PhysRevLett.103.
+[13] C. N. Davids, D. Peterson, A compact high-resolution isobar separator                   122501
+     for the caribu project, Nucl. Instrum. Meth. B 266 (19) (2008) 4449–               [25] Z. Ge, T. Eronen, K. S. Tyrin, J. Kotila, J. Kostensalo, D. A. Nesterenko,
+     4453, proceedings of the XVth International Conference on Electromag-                   O. Beliuskina, R. de Groote, A. de Roubin, S. Geldhof, W. Gins,
+     netic Isotope Separators and Techniques Related to their Applications.                  M. Hukkanen, A. Jokinen, A. Kankainen, A. Koszorús, M. I.
+     doi:https://doi.org/10.1016/j.nimb.2008.05.148.                                         Krivoruchenko, S. Kujanpää, I. D. Moore, A. Raggio, S. Rinta-Antila,
+     URL https://www.sciencedirect.com/science/article/pii/                                  J. Suhonen, V. Virtanen, A. P. Weaver, A. Zadvornaya, 159 Dy electron-
+     S0168583X08007544                                                                       capture: A new candidate for neutrino mass determination, Phys. Rev.
+[14] T. Y. Hirsh, N. Paul, M. Burkey, A. Aprahamian, F. Buchinger, S. Cald-                  Lett. 127 (2021) 272301. doi:10.1103/PhysRevLett.127.272301.
+     well, J. A. Clark, A. F. Levand, L. L. Ying, S. T. Marley, G. E. Mor-                   URL https://link.aps.org/doi/10.1103/PhysRevLett.127.
+     gan, A. Nystrom, R. Orford, A. P. Galván, J. Rohrer, G. Savard, K. S.                  272301
+     Sharma, K. Siegl, First operation and mass separation with the caribu              [26] T. Eronen, Z. Ge, A. de Roubin, M. Ramalho, J. Kostensalo, J. Kotila,
+     mr-tof, Nucl. Instrum. Meth. B 376 (2016) 229–232, proceedings of the                   O. Beliushkina, C. Delafosse, S. Geldhof, W. Gins, M. Hukkanen,
+     XVIIth International Conference on Electromagnetic Isotope Separators                   A. Jokinen, A. Kankainen, I. Moore, D. Nesterenko, M. Stryjczyk,
+     and Related Topics (EMIS2015), Grand Rapids, MI, U.S.A., 11-15 May                      J. Suhonen, High-precision measurement of a low q value for allowed
+     2015. doi:https://doi.org/10.1016/j.nimb.2015.12.037.                                   β–decay of 131i related to neutrino mass determination, Phys. Lett. B
+     URL https://www.sciencedirect.com/science/article/pii/                                  830 (2022) 137135. doi:https://doi.org/10.1016/j.physletb.
+     S0168583X15012835                                                                       2022.137135.
+[15] R. Orford, J. Clark, G. Savard, A. Aprahamian, F. Buchinger, M. Burkey,                 URL https://www.sciencedirect.com/science/article/pii/
+     D. Gorelov, J. Klimes, G. Morgan, A. Nystrom, W. Porter, D. Ray,                        S0370269322002696
+     K. Sharma, Improving the measurement sensitivity of the canadian pen-              [27] N. Gove, M. Martin, Log-f tables for beta decay, Nucl. Data Tables 10 (3)
+     ning trap mass spectrometer through pi-icr, Nucl. Instrum. Methods.                     (1971) 205.
+     Phys. Res. B 463 (2020) 491–495. doi:https://doi.org/10.1016/                      [28] G. W. Misch, T. M. Sprouse, M. R. Mumpower, Astromers in the ra-
+     j.nimb.2019.04.016.                                                                     dioactive decay of r-process nuclei, Astrophys. J. Lett. 913 (1) (2021) L2.
+     URL https://www.sciencedirect.com/science/article/pii/                                  doi:10.3847/2041-8213/abfb74.
+     S0168583X19302009                                                                       URL https://dx.doi.org/10.3847/2041-8213/abfb74
+[16] C. M. Weber, D. Ray, A. A. Valverde, J. A. Clark, K. S. Sharma, Gaussian           [29] G. W. Misch, T. M. Sprouse, M. R. Mumpower, A. J. Couture, C. L. Fryer,
+     mixture model clustering algorithms for the analysis of high-precision                  B. S. Meyer, Y. Sun, Sensitivity of neutron-rich nuclear isomer behavior
+     mass measurements, Nucl. Instrum. Methods. Phys. Res. A 1027 (2022)                     to uncertainties in direct transitions, Symmetry 13 (10) (2021).
+     166299. doi:https://doi.org/10.1016/j.nima.2021.166299.                                 URL https://www.mdpi.com/2073-8994/13/10/1831
+[17] J. V. Schelt, Precision mass measurements of neutron-rich nuclei and lim-
+     itations on the r-process environment, Ph.D. thesis, The University of
+     Chicago (2012).
+[18] A. Kankainen, J. Hakala, T. Eronen, D. Gorelov, A. Jokinen, V. S.
+     Kolhinen, I. D. Moore, H. Penttilä, S. Rinta-Antila, J. Rissanen, A. Saas-
+     tamoinen, V. Sonnenschein, J. Äystö, Isomeric states close to doubly
+     magic 132 sn studied with the double penning trap jyfltrap, Phys. Rev. C
+     87 (2013) 024307. doi:10.1103/PhysRevC.87.024307.
+     URL            https://link.aps.org/doi/10.1103/PhysRevC.87.
+     024307
+[19] D. Ray, A. A. Valverde, M. Brodeur, F. Buchinger, J. A. Clark, B. Liu,
+     G. E. Morgan, R. Orford, W. S. Porter, G. Savard, K. S. Sharma, X. L.
+     Yan, Phase-imaging ion-cyclotron-resonance mass spectrometry with the
+     canadian penning trap at caribu (2024). arXiv:2407.13802.
+     URL https://arxiv.org/abs/2407.13802
+[20] D. K. Keblbeck, R. Bhandari, N. D. Gamage, M. Horana Gamage,
+     K. G. Leach, X. Mougeot, M. Redshaw, Updated evaluation of potential
+     ultralow q-value β-decay candidates, Phys. Rev. C 107 (2023) 015504.
+     doi:10.1103/PhysRevC.107.015504.
+     URL          https://link.aps.org/doi/10.1103/PhysRevC.107.
+     015504
+[21] M. T. Mustonen, J. Suhonen, Nuclear and atomic contributions to beta
+     decays with ultra-low q values, J. Phys. G 37 (6) (2010) 064008. doi:
+
+
+                                                                                    5
+

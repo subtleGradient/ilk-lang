@@ -1,0 +1,11 @@
+# ¹³C: stop the bound-state forecast at the neutron threshold
+
+**Decision (M04 `03af72a`): stop before preregistration.** The calculation does not establish a bound ¹³C ground state from which to forecast the three bound levels or the 5/2⁺ state's three γ branches. No ¹³C excited-state energy or transition strength was computed, and no branch data were opened for this decision.
+
+The [full M04 replay](m05-final-audit-work/m04/m04-full-cake.txt) gives E(¹²C, 0⁺) = −92.288 MeV and E(¹³C, 1/2⁻) = −90.814 MeV. With a free neutron at zero energy, the model separation energy is **S_n = −1.474 MeV**. For any positive excitation from that reference, the energy relative to ¹²C+n is **E_x − S_n = E_x + 1.474 MeV**. The neutron channel is therefore open even for the reference state.
+
+[Binyamin's Full‑K recommendation](https://github.com/lilalittle/asymmetric-tensor/issues/110#issuecomment-7477591227) concerns bound ¹¹B/¹¹C levels. [M04](../../../repos/asymmetric-tensor/Nuclear%20Geometry/trefoil_04_part2_quantum_gcm_z3_to_z7.py) already uses `run_full_k_cov` for ¹³C: lines 2230–2248 build five localized configurations, project only 1/2⁻, and diagonalize with `solve_hw_spectrum`. Projecting more spins produces discrete eigenvalues even for the neutron continuum. A spacing might survive a common binding-energy error, but a spacing alone cannot identify either eigenvector as a localized state or a resonance. A ratio normalized over γ channels alone would cancel the common total width; it would still require identified initial and final states and their radiative matrix elements. The calculation has not established those states.
+
+## For Binyamin
+
+The negative separation energy is a result for the published basis, not proof that no larger basis can bind ¹³C. To reopen the bound-state test, first show that the 1/2⁻ level lies below a consistently calculated ¹²C+n threshold by more than the changes under basis and projection-grid refinement, without shifting to the measured threshold. Then preregister the excited-state calculation and require each proposed bound level to pass the same threshold check. If ¹³C stays unbound, a search for scattering poles and widths would answer a different question.

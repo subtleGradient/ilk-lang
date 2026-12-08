@@ -1,0 +1,12 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261222 --n 5 --strata existence --boost-holes 4 --focus anion:60 --anion-weight 0.08
+# boost-holes: counts come from draws-<seed>.csv logs with seed < 20261222 only, so this file replays exactly; see coverage.py
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,ion-9-10-qm1,existence,anion,F-,1.8,0.0624,,"bound, EA 3.4011898(24) eV"
+2,ion-20-20-qm1,existence,anion,"Ca- (alkaline-earth anion, 4p-bound)",1.8,0.0624,,"bound, EA 0.02455(10) eV"
+3,ion-78-117-qm1,existence,anion,Pt-,1.8,0.0624,,"bound, EA 2.12510(5) eV"
+4,atom-38-50-ryd52,existence,excited_atom,88Sr Rydberg n=52,0.013247,2.93e-06,,Rydberg
+5,ion-80-122-qm1,existence,anion,Hg- (does not exist),0.54,0.0187,,"unbound, EA est. -0.5(2) eV"

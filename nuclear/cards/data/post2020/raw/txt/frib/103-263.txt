@@ -1,0 +1,22 @@
+                                        263 Lr
+
+
+
+   Although the even more neutron-rich Lawrencium isotopes 264 Lr (2022Og07) and
+266 Lr (2014Kh04) have been observed, 263 Lr, has not yet been identified.
+
+
+2014Kh04      J. Khuyagbaatar, A. Yakushev, C. E. Dullmann, D. Ackermann et al.,
+              Phys. Rev. Lett. 112, 172501 (2014).
+2022Og07      Yu. Ts. Oganessian, V. K. Utyonkov, N. D. Kovrizhnykh, F. Sh. Abdullin
+              et al., Phys. Rev. C 106, L031301 (2022).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+doi:10.11578/frib/2279152”
+
+
+
+
+                                           1
+

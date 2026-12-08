@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/lila/ilk-lanes/dbd-b5cf471abd9d49f6b5bc8859548d4142/nuclear/cases/D-Bd-cal-v1/stages.py", line 114, in <module>
+    result = env_identity()
+  File "/Users/lila/ilk-lanes/dbd-b5cf471abd9d49f6b5bc8859548d4142/nuclear/cases/D-Bd-cal-v1/stages.py", line 62, in env_identity
+    libraries = sorted((Path(p).name, digest_file(p) if Path(p).is_file() else None)
+                       for p in paths if ".so" in p or ".dylib" in p or ".framework/" in p)
+TypeError: '<' not supported between instances of 'NoneType' and 'str'

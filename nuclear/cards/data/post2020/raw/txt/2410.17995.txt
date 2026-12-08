@@ -1,0 +1,887 @@
+                                                                  Refining the nuclear mass surface with the mass of 103 Sn
+
+                                                    L. Nies ,1, 2, ∗ D. Atanasov ,3, † M. Athanasakis-Kaklamanakis ,1, 4, ‡ M. Au ,1, 5 C. Bernerd ,1
+                                                         K. Blaum ,6 K. Chrysalidis ,1 P. Fischer ,2 R. Heinke ,1 C. Klink ,1, 7 D. Lange ,6
+                                                       D. Lunney ,8 V. Manea ,8 B. A. Marsh ,1, § M. Müller ,6 M. Mougeot ,9, 6 S. Naimi ,8
+                                                         Ch. Schweiger ,6 L. Schweikhard ,2 F. Wienholtz ,7 and the ISOLDE Collaboration
+                                                              1
+                                                                European Organization for Nuclear Research (CERN), 1211 Geneva 23, Switzerland
+                                                                      2
+                                                                        Institut für Physik, Universität Greifswald, 17487 Greifswald, Germany
+                                                                         3
+                                                                           LP2i Bordeaux, UMR5797, Université de Bordeaux, CNRS, France
+                                                                  4
+                                                                    KU Leuven, Instituut voor Kern- en Stralingsfysica, B-3001 Leuven, Belgium
+                                                                            5
+                                                                              Johannes Gutenberg-Universität Mainz, 55099 Mainz, Germany
+                                                                           6
+                                                                             Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany
+                                                            7
+                                                              Institut für Kernphysik, Technische Universität Darmstadt, 64289 Darmstadt, Germany
+                                                                       8
+                                                                         Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+                                                                      9
+
+
+
+
+arXiv:2410.17995v3 [nucl-ex] 18 Jan 2025
+                                                                        University of Jyvaskyla, Department of Physics, Accelerator laboratory,
+                                                                              P.O. Box 35(YFL) FI-40014 University of Jyvaskyla, Finland
+                                                                                               (Dated: January 22, 2025)
+                                                           Mass measurements with the ISOLTRAP mass spectrometer at CERN-ISOLDE improve mass
+                                                        uncertainties of neutron-deficient tin isotopes towards doubly-magic 100 Sn. The mass uncertainty
+                                                        of 103 Sn was reduced by a factor of 4, and the new value for the mass excess of −67 104(18) keV is
+                                                        compared with nuclear ab initio and density functional theory calculations. Based on these results
+                                                        and local trends in the mass surface, the masses of 101,103 Sn, as determined through their QEC
+                                                        values, were found to be inconsistent with the new results. From our measurement for 103 Sn, we
+                                                        extrapolate the mass excess of 101 Sn to −60 005(300) keV, which is significantly more bound than
+                                                        previously suggested. By correcting the mass values for 101,103 Sn, we also adjust the values of 104 Sb,
+                                                        105,107
+                                                                Te, 108 I, 109,111 Xe, and 112 Cs near the proton drip line which are connected through their α-
+                                                        and proton Q-values. The results show an overall smoothening of the mass surface, suggesting the
+                                                        absence of deformation energy above the N = 50 shell closure.
+
+
+
+
+                                                                                              I.   INTRODUCTION
+
+                                              The heaviest self-conjugate (N = Z) nucleus bound against proton emission, 100 Sn, is one of the most interesting
+                                           isotopes for nuclear research [1]. Its experimental investigation is important for testing our understanding of nuclear
+                                           forces, especially since it is theorized to be a doubly magic nucleus with N = Z = 50 nucleons. First experimentally
+                                           observed in the 1990s at GANIL, France [2], and at GSI, Germany [3], it has the smallest log(f t) value of any super-
+                                           allowed Gamow-Teller β-decaying nuclei [4], and it marks the endpoint of a secluded island of alpha-emitters [5, 6]
+                                           and of the astrophysical rp-process [7–9].
+                                              Due to its small production cross-section through nuclear reactions [10], experimental knowledge on 100 Sn and its
+                                           direct neighbors is, however, still sparse. Many investigations in this neutron-deficient area of the nuclear chart have
+                                           been performed at facilities such as GSI, Germany, and RIKEN, Japan, using heavy primary beams such as 112 In or
+                                           124
+                                               Xe to produce rare isotopes through fragmentation processes [4, 11–14] or fusion-evaporation reactions using the
+                                           IGISOL technique [15, 16] in Jyvaskyla, Finland. Using the Isotope Separator Online (ISOL) technique with 1.4 GeV
+                                           protons accelerated onto a thick target at CERN-ISOLDE in Switzerland [17], masses of indium isotopes (Z = 49) and
+                                           their long-lived excited states were measured including 99 In, one proton below 100 Sn [18, 19], while laser spectroscopy
+                                           has been performed on tin isotopes down to 104 Sn [20] and Coulomb excitation down to 106 Sn [21].
+                                              High-precision Penning-trap mass measurements on neutron-deficient tin isotopes were performed at IGISOL and
+                                           GSI, reaching down to 104 Sn [8, 22]. More recently, the CSRe storage ring in Lanzhou, China, allowed the direct
+                                           measurement of 103 Sn for the first time [23] followed by a Penning-trap measurement at FRIB, USA [24], and the
+                                           TITAN ToF mass spectrometer at TRIUMF, Canada, measured down to 104 Sn [25].
+                                              Investigations of local trends of the mass surface surrounding 100 Sn have shown several inconsistencies when ex-
+                                           tracting masses from QEC -value measurements combined with masses of their daughter nuclei [18]. The mass for
+
+
+                                           ∗ Lukas.Nies@cern.ch
+                                           † Present address: Belgian Nuclear Research Centre SCK CEN, Boeretang 200, 2400 Mol, Belgium
+                                           ‡ Present address: Centre for Cold Matter, Imperial College London, London SW7 2AZ, United Kingdom
+                                           § deceased
+                                                                                                                                                                       2
+
+        1.4 GeV                                                          AI,                                       b) Example ToF spectrum                   m/q = 106
+                                      Lasers                                                                                                 106
+      Proton beam                                                                                                  87    19 +
+                                                                                                                        Sr F                    In+   106
+                                                                                                                                                        Sn   +
+                                                                                                             103
+                Front-end                                                                                                         Sr19F+
+                                                                                                                                87m
+
+
+
+
+                                                                                       Counts per 8 ns bin
+                at 30 kV
+                                                                                                             102
+              Ion source
+ Target
+                                                                                                             101
+
+                                                                        a) RILIS
+                                                                   ionization scheme                         100
+
+                            HRS
+                                                                               ,
+                                                                                                                   2000        1000         0        1000       2000
+                                                                                                                            Time-of-Flight (ns) - 49550706.6 ns
+        Tin isotopes
+                                                                       RFQ-cb                       Pulsed                            MR-ToF MS             Detector
+        Isobaric contamination                                         at 30 kV                    drift tube
+        Non-isobaric
+        contamination                                                                                                                 in-trap lift
+
+
+FIG. 1. Schematic of the apparatus. Protons with 1.4 GeV produce radioisotopes through nuclear reactions in the target
+material, where tin isotopes are vaporized and then laser-ionized through resonance laser ionization (laser scheme in insert a).
+Here, IP stands for the ionization potential of tin, and AI denotes the energy for auto-ionizing states. Tin isotopes (red circles)
+and parasitically ionized contamination (blue and white circles) are extracted at 30 keV and subsequently mass separated using
+two electromagnets (High-Resolution Separator, HRS). Ions with the selected mass-over-charge ratio m/q are collected in an
+ion cooler and buncher (RFQ-cb). The beam is then released in bunches, reduced in energy through the pulsed-drift tube to
+3.2 keV, and captured in a time-of-flight spectrometer (MR-ToF MS) at 2 keV. After about 50 ms, the ions are released, and
+their flight time to an ion detector is measured. An example ToF spectrum for m/q = 106 showing strontium-fluoride, indium,
+and tin is depicted in insert b).
+
+
+100
+   Sn itself is known only through two inconsistent QEC -value measurements [4, 12] in combination with the mass of
+100
+   In [18]. Furthermore, the mass of 103 Sn, similarly extracted through a QEC -value, was not included in the latest
+Atomic Mass Evaluation (AME2020 [26]) due to its conflicting impact on the mass surface and a value derived from
+systematic trends was recommended instead.
+  In the present work, we report precision mass measurements of 103−106 Sn performed by multi-reflection time-of-flight
+mass spectrometry at CERN-ISOLDE. We compare the results with nuclear ab initio [27, 28] and density functional
+theory calculations [29] and suggest several adjustments of neighboring masses based on this comparison and local
+binding energy trends in the region.
+
+
+                                     II.    EXPERIMENT AND DATA ANALYSIS
+
+                                       A.      Radioactive tin production at ISOLDE
+
+   Neutron-deficient radioactive tin isotopes were produced at CERN-ISOLDE [17] through proton-induced spallation
+of 139 La nuclei,
+                                                 139
+                                                       La(p, 8p(19 + x)n)113−x Sn,                                                                                 (1)
+
+driven by a 1.4 GeV proton beam delivered by the CERN Proton Synchrotron Booster (PSB) accelerator. Figure 1
+shows a schematic of the apparatus for the production, separation, and mass measurement of the radioactive isotopes.
+   The target material in the form of lanthanum carbide with a density of 5 g cm−2 (ISOLDE target unit number
+#774) was bombarded by 1 to 2 µA of protons on average. Each PSB cycle, with a maximum repetition rate of one
+pulse every 1.2 s, contained between 1-3×1013 protons per cycle. Reaction products diffused through and effused out
+of the porous target material into a small tantalum tube, connecting the target container to the hot-cavity resonance
+ionization laser ion source (RILIS) [30]. A three-step resonance ionization scheme was used to selectively ionize tin
+isotopes, shown in insert a) in the center of Fig. 1.
+   Different low-lying electronic states in the tin atom were populated as the radioactive isotopes were produced in the
+target container heated up to 1900 ◦ C. To maximize ionization efficiency, two first excitation steps were used in parallel,
+starting from the 5s2 5p2 3 P0 ground state and the first thermally populated state 5s2 5p2 3 P1 . Both transitions led
+to the 5s2 5p6s 3 P1 state at 34 914.28 cm−1 , and the light used to excite them was generated via frequency-tripling
+                                                                                                                     3
+
+a titanium:sapphire (Ti:Sa) laser to produce 286.4 nm and frequency-doubling a dye laser to produce 301.0 nm. The
+thermal population of the two levels strongly depends on the temperature of the ion source but is almost equal at
+1900 ◦ C. During the experiment, an ionization-efficiency enhancement of roughly 70% could be observed when using
+the transition from the thermally populated state in addition to the excitation of the ground state. A fundamental
+Ti:Sa laser drove the second step at 811.6 nm, exciting the 5s2 5p6s 3 P1o → 5s2 5p6p 3 P2 transition. An autoionizing
+transition at 823.7 nm, driven by a Ti:Sa laser, was used as the final step.
+   The ionized tin isotopes were then extracted from the target and ion source front-end and accelerated as a beam of
+singly-charged radioactive ions at 30 keV. Tin ions of interest were separated from the extracted ion beam based on
+their mass-over-charge ratio m/q using the High Resolution Separator (HRS), which consists of two successive electro-
+magnets depicted in dark grey in Fig. 1. The tin ions were finally delivered to the ISOLTRAP mass spectrometer [31],
+shown at the bottom of Fig. 1.
+
+
+                                          B.   Mass measurement method
+
+  At the mass spectrometer, the ion beam was firstly decelerated and captured in a linear radio-frequency quadrupole
+cooler/buncher (RFQ-cb) [32], using helium buffer-gas cooling to improve beam emittance and to create a bunched
+beam with temporal bunch sizes in the order of several tens of nanoseconds. After a cooling time of 10 ms, the ion
+bunch was released from the trap and re-accelerated to 30 keV. To capture the ion bunch in the multi-reflection
+time-of-flight mass spectrometer (MR-ToF MS) [33], the ion kinetic energy was first reduced from 30 keV to 3.2 keV
+using a pulsed drift tube between the RFQ-cb and the MR-ToF MS, and once more from 3.2 keV to 2 keV using a
+pulsed drift tube in-between the two electrostatic mirrors of the mass spectrometer. Trapped inside the device, the ion
+bunch was reflected between the mirrors for up to 2000 turns before being ejected using the same pulsed drift tube,
+the so-called in-trap lift [34]. The ion ToF was then measured using a MagneTOF™ Mini 14924 electron multiplier
+detector downstream of the device.
+  The atomic mass m of the ions can be extracted using the measured time of flight t with respect to two reference
+masses m1 and m2 and their ToFs t1 and t2 as:
+                                              √
+                                                m = CToF ∆Ref + ΣRef /2,                                            (2)
+               √       √            √      √
+where ∆Ref = m1 − m2 , ΣRef = m1 + m2 and CToF = (2t − t1 − t2 )/ [2(t1 − t2 )] [35]. As reference ions, the
+isobaric indium isotope from the same spectrum and 87 Rb+ from interleaved reference measurements provided by a
+surface-ionization source at ISOLTRAP have been used. The mass-resolving power of the device is defined as
+                                                     m       t
+                                               R=      =         ,                                                  (3)
+                                                    ∆m   2∆tFWHM
+where two different components in the ToF spectrum are considered fully resolved when their separation is at least
+twice the full-width-half-maximum (FWHM) of their ToF distribution.
+  The MR-ToF MS was operated in near-isochronous mode, in which faster ions penetrate the reflecting mirror
+potential deeper than slower ions, leading to longer turn-around times, thus compensating for their higher velocities.
+In such a way, the time focus was retained for long storage times, i.e. up to 50 ms, hence improving resolving power
+and resolution. This mode of operation was achieved by precisely tuning the ion kinetic energy inside the device by
+means of the in-trap lift voltage during pulsing. An example ToF spectrum for m/q = 106 is depicted in insert b) of
+Figure 1.
+
+
+                                     C.   Target and ion source performance
+
+  Using the MR-ToF MS, the yield of the extracted neutron-deficient tin isotopes has been tracked over the period of
+the experiment using 106 Sn as a reference to monitor possible target micro-structure degradation and stability of the
+RILIS. Furthermore, 106 Sn+ served as a test case to optimize target and ion source heating parameters with respect
+to extraction efficiency and beam purity. Figure 2 (left) shows the normalized yield of the extracted 106 Sn+ versus
+time, together with target and ion source heating values. Yields in the order of 105 to 106 ions/s could be achieved
+throughout most of the experiment. However, towards the end, yields dropped on average by almost one order of
+magnitude.
+  At the beginning of the experiment, target and ion source heating were optimized based on the 106 Sn+ signal,
+shown in Fig. 2 (right). Lower ion source temperatures strongly suppressed isobaric contamination, such as indium
+and strontium monofluoride, which are parasitically surface-ionized in the hot environment of the ion source and
+                                                                                                                                                                             4
+
+                   2500                                                                                                          106Sn purity
+                                                                               106
+                                                                                                          7x105                                  60
+
+
+
+
+                                                                                                                                                     Purity of 106Sn + beam (%)
+                                                                                                                                 106Sn yield
+                   2000
+
+
+
+                                                                                 106Sn + yield (ions/s)
+                                                                                                                                                 50
+
+
+
+Temperature ( C)
+                   1700                                                                                   6x105
+                   1500                                                                                                                          40
+                                                                               105                        5x105
+                   1000                                                                                                                          30
+                                                                                                          4x105
+                            Target                                                                                                               20
+                    500     Ion source
+                                                                               104                        3x105                                  10
+                            106Sn yield
+                      0 0                                                                                                                        0
+                               20         40     60      80        100   120                                      1400   1600    1800     2000
+                                          Time in experiment (h)                                                  Ion source temperature ( C)
+ FIG. 2. Left: Normalized yields (in ions per second normalized to 1 µA of protons on target) of the extracted 106 Sn+ beam as
+ measured by ISOLTRAP throughout the experiment with respect to target and ion source temperatures. The temperatures
+ were calibrated using an optical pyrometer for a range of applied heating currents and powers, with measurement uncertainties
+ of about 50 ◦ C (not shown). Shaded areas indicate where protons from the PSB were not available. The grey dashed line
+ indicates the temperature at which the target material starts to undergo sintering. Right: Normalized yield and beam purity
+ (percentage of tin ions in the MR-ToF spectrum) of the extracted 106 Sn+ beam versus ion-source temperature. The target
+ temperature in the shaded area was 1650(50) ◦ C, in the nonshaded area 1730(50) ◦ C.
+
+
+
+ transfer line. The highest yields and lowest contamination levels were observed for increased target heating and lower
+ ion source temperatures. High target temperatures facilitate the diffusion and effusion of reaction products through
+ the target material and into the ion source. In contrast, a lower ion source temperature reduces the degree of parasitic
+ surface ionization, improving the beam purity.
+    Besides the decrease in positive ion density, the thermal emission of electrons from the walls of the ion source
+ decreases with lower temperature, while a surplus of negative charges is detrimental for ion confinement [36, 37].
+ Additionally, a lower heating current implies a smaller ohmic voltage gradient along the ion source, which leads to a
+ slower drift of ions towards the extraction electrode. The increase in yield at lower ion source temperatures in Fig. 2
+ (right) is most likely due to a slightly lower target temperature (1650(50) ◦ C) as compared to the higher temperatures
+ in the shaded areas of the figure (1730(50) ◦ C).
+    Due to the short half-lives of the tin isotopes of interest, the target was operated at or above 1700(50) ◦ C to promote
+ a quick diffusion and effusion from the target material. However, a drop in yield over time was observed, which can
+ be attributed to the operation of the target container at temperatures at which lanthanum carbide undergoes a
+ substantial degree of sintering, which leads to a decrease in the target material’s open porosity [38] and results in a
+ reduction of the effusion rate of the radioactive isotopes. Furthermore, the sublimation temperature of pure LaC2
+ in vacuum is near 1700 ◦ C, at which the target material starts to volatilize, further worsening the target’s release
+ properties. Additionally, the energy deposited by the pulsed proton beam leads to mechanical stress and a local
+ hotspot, accelerating the deterioration of the target microstructure.
+    Figure 3 shows the best yields for observed neutron-deficient tin isotopes. These are compared with previously
+ reported values from the ISOLDE yield database [39, 40], to in-target production simulations (available in the same
+ database) [41–43], and to empirical in-target production cross-section calculations [44]. On average, the yields were
+ significantly lower than previously reported best yields from the same target and ion source combination at ISOLDE
+ (compare red and blue diamonds) [20, 39]. The measured yield for 105 Sn+ is disproportionately lower than the
+ trend would suggest, most likely caused by a low ion source temperature of 1150(50) ◦ C used during that specific
+ measurement, which was also observed to have a negative impact on the extracted yield of 106 Sn (see Fig. 2 (right)).
+    The trends and values of the different production simulations for the tin isotopes closer to stability match the
+ measurements within one order of magnitude on average, as most of the produced isotopes in the target can be
+ extracted and ionized due to their long half-lives. For isotopes with half-lives well below 1 × 104 s, the trend of
+ the extracted ions deviates significantly from the calculated in-target production cross-section, indicating large losses
+ during the extraction process due to target-release characteristics, ionization efficiency, and radioactive decay. These
+ losses become significant below half-lives of 100 s, where the extracted yields differ by more than two orders of
+ magnitude, highlighting the challenges of diffusion of isotopes inside the target material in the ISOL production
+ method [45].
+                                                                                                                         5
+
+                                                                                                        105
+                                               1010
+                                                                                                        104
+                                               108
+
+
+
+
+                              Yield (ions/s)
+                                               106                                                      103
+
+                                               104                                                       Half-life (s)
+                                                                                                        102
+                                               102                                  ISOLDE Yield DB
+                                                                                    Experiment
+                                                                                    FLUKA Simulation   101
+                                               100                                  ABRABLA Simulation
+                                                                                    EPAX V3 Code
+                                                                                    Half-life
+                                                                                                        100
+                                                      100    102       104    106        108      110
+                                                                     Mass Number A
+FIG. 3. Best yields extracted from the target measured with the MR-ToF MS (red) and normalized to a proton current of 1 µA.
+In comparison, previously measured yields of extracted beams reported in the ISOLDE yield database (blue) and in-target
+production simulation codes FLUKA [41, 42] and ABRABLA [43], as well as the empirical fragmentation production cross
+section code EPAX-V3 [44].
+
+
+                                                            D.     ToF spectra and fitting
+
+   Figure 4 shows ToF data of the four different mass measurements presented in this study. In all spectra, the
+surface-ionized strontium-fluoride and indium contaminants are present. While for m/q = 106, this contamination
+could be reduced to less than 40% (shown in Fig. 2 (right)), for smaller m/q values, the contamination gradually
+increased to >99.9% of the isobaric beam.
+   To calculate the atomic masses as shown in Eq. (2), the Tof was extracted by fitting a multi-component exponen-
+tially modified Gaussian distribution (“hyper-EMG”) [46] to the data. Fits with different components were tested to
+determine the necessary number of components for the fit function, and the resulting reduced chi-squared χ2red was
+observed. One negative component and three positive components resulted in χ2red < 10, sufficiently representing
+the data without leading to parameter overfitting. The final fit was performed using unbinned maximum likelihood
+estimation, implemented in CERN’s RooFit MINUIT minimizer [47]. With 2000 revolutions resulting in storage times
+of up to 50 ms in the MR-ToF MS, mass resolving powers R of up to 300 000 were achieved during the experimental
+campaign, which proved sufficient to resolve the isomeric states in the odd-even indium isotopes and in 87 Sr (with
+excitation energies of about 650 keV and 390 keV, respectively).
+   Due to the intense contamination levels on m/q = 104 and m/q = 103, only the ToF range between indium and tin
+was fitted for all masses. This prevented systematic effects resulting from detector and data acquisition saturation
+around the arrival time of the SrF+ ions from being introduced into the shape of the fit function. For the fitted time
+range, the average count rate was well below five ions per experimental cycle, which prevented detector pileup (the
+single-ion detector response of the detector is about 1.5 ns long for a MagneTOF™ Mini 14924) nor to loss of signals
+due to data acquisition deadtime (<100 ps for FAST ComTec MCS6A). Furthermore, the ion load in the MR-ToF
+MS was kept well below 20 ions per cycle to avoid space-charge effects that can lead to systematic ToF shifts [48].
+   In Fig. 4a, an example of the spectra for m/q = 106 is shown, where one can see, from left to right, the contamination
+  Sr F and 106 In+ , as well as the isotope of interest 106 Sn+ . Interestingly, as noticed during the systematic
+87 19 +
+
+measurements of this mass-over-charge ratio throughout the experiment, the shoulder on the 87 Sr19 F+ peak only
+appeared after several tens of hours into the experiment. The observed ToF matches that of a strontium-fluoride
+molecule containing the long-lived I = 1/2 isomeric state with an excitation energy of 389 keV, leading to a slightly
+longer ToF. The involved time scales of the isomer’s appearance suggest that the strontium isomer is not directly
+produced through nuclear reactions but rather through the in-target beta-decay of the I = 1/2 ground state of 87 Y
+with a half-life of almost T = 80 h [49]. A typical measurement for the beam composition on this m/q value took five
+minutes. Figure 4a shows data for about 20 min of measurement time.
+   Figure 4b shows the data taken for m/q = 105, where 105 Ag+ , 86 Sr19 F+ , 105g,m In+ , and 105 Sn+ were present in
+the beam. In this spectrum, the I = 1/2 isomer of 105 In was observed with an abundance of about 1:80 with respect
+                                                                                                                                                                6
+
+
+
+
+                               Counts per 8 ns bin
+                                                              a)    Sr19F+ 87mSr19F+
+                                                                   87                         106
+                                                                                                    In+      106
+                                                                                                                   Sn+                              m/q = 106
+                                                     103
+                                                     102
+                                                     101
+                                                     100
+
+                                                              2000                    1000           0          1000                                 2000
+                                                                                     Time-of-Flight (ns) - 49550706.6 ns
+
+
+
+
+                               Counts per 8 ns bin
+                                                              b)              86
+                                                                                   Sr19F+      105
+                                                                                                     In+                                            m/q = 105
+                                                     103                                                   105m        +
+                                                                                                                  In                   105
+                                                     102 105Ag+                                                                              Sn+
+
+                                                     101
+                                                     100
+
+                                                              2000                    1000           0          1000                                 2000
+                                                                                     Time-of-Flight (ns) - 49316235.1 ns
+
+
+
+
+                               Counts per 8 ns bin
+                                                                             85
+                                                                                  Sr19F+
+                                                     104 c)                                                                                         m/q = 104
+                                                                                               104
+                                                          3                                         In+
+                                                     10                                                                    104
+                                                                                                                                 Sn+
+                                                     102
+                                                     101
+                                                     100
+                                                              2000                    1000           0          1000                                 2000
+                                                                                     Time-of-Flight (ns) - 49082228.1 ns
+
+
+
+
+                               Counts per 8 ns bin
+                                                                        84
+                                                              d)             Sr19F+                                                                 m/q = 103
+                                                     104
+                                                                                               103
+                                                     103                                             In+
+                                                                                                           103m
+                                                     102
+                                                                                                                  In+
+                                                                                                                                              103
+                                                                                                                           ?                       Sn+
+                                                     101
+                                                     100
+                                                              2000                    1000           0          1000                                 2000
+                                                                                     Time-of-Flight (ns) - 48845946.9 ns
+
+
+FIG. 4. Typical ToF spectra for the four tin isotopes investigated in the present study. The grey-shaded area indicates the fit
+range, which excludes the potentially saturated peaks at smaller ToFs. The red line shows the fit to the data. The horizontal
+axis is centered at the indium peak.
+
+
+TABLE I. Mass measurement results in comparison with storage ring measurements from [23], MR-ToF MS measurements
+from [25], and the AME2020, which is based on the Penning trap measurements reported in [8]. Spin assignments J π , half-lives,
+and reference masses (A In for mass m1 , and 87 Rb for mass m2 ) are taken from the AME2020. Values marked with # are
+extrapolated or assigned from systematics.
+                                                                             Mass excess (keV)
+      A     Jπ   Half-life   Ref. ions           CToF         This work AME2020 [51] Lanzhou [23] TITAN [25]
+      103 5/2+ # 7.0(2) s 87Rb+ , 103In+ 0.500 484 342(920) −67 104(18) −67 090(100)# −67 138(68)      /
+      104 0+ #   20.8(5) s 87Rb+ , 104In+ 0.500 275 256(476) −71 629(10) −71 627(6)          /    −71 601(50)
+      105 5/2+ # 32.7(5) s 87Rb+ , 105In+ 0.500 358 319(329) −73 348(13) −73 338(4)          /    −73 349(34)
+      106 0+ # 1.92(8) min 87Rb+ , 106In+ 0.500 175 627(71) −77 346(14) −77 354(5)           /    −77 327(37)
+
+
+to the I = 9/2 ground state, and the spectrum was fitted with three individual peaks. The data for this spectrum
+corresponds to a measurement time of about 800 s.
+   For the ion beam with m/q = 104, 85 Sr19 F+ , 104 In+ , and 104 Sn+ were observed, and the spectrum was fitted with
+only two individual peaks. Interestingly, the I = 1/2 isomeric state in the 85 Sr containing molecule was not observed,
+despite the predominant beta-decay of 85 Y into the isomeric state [50]. The data within this plot was taken in about
+1 h of measurement.
+   On m/q = 103, one can notice the increase of contamination in the beam: the 84 Sr19 F+ peak on the left is saturating
+the discriminator-based data acquisition (note the double-peak structure and the pronounced tailing). Again, both
+isomer and ground state in 103 In+ were resolved. However, one additional peak appears between the two indium states
+and 103 Sn+ on the right-hand side of the spectrum, which is inconsistent with any isobaric mass or previously observed
+                                                                                                                        7
+
+surface-ionized molecule. It can not be ruled out that this species was ejected from the MR-ToF MS on a different
+revolution number than the other isotopes, hence not having traveled the same distance. Such contamination can
+usually be investigated by varying the overall trapping time and observing the relative number of peaks in the spectra.
+This was not attempted due to the limited time available for these m/q settings. As mentioned in Section II C, due
+to the high operation temperature and proton current during long periods of time, which most likely led to target
+material sintering, yields for the more short-lived tin isotopes dropped quickly throughout the experiment. As a
+result, the ratio of 103 Sn+ versus contamination in the beam worsened throughout the experiment, preventing the
+measurement of the lighter neutron-deficient tin isotopes. Effectively, 2.4 h of data from the first day after the start
+of the experiment are included in the plot and the analysis of the final mass value.
+
+
+                                        III.   RESULTS AND DISCUSSION
+
+   Table I shows the results for 103−106 Sn, together with available literature values on mass excesses and half-lives, as
+well as tentative spin assignments. The references for extracting the mass of the ion of interest were consistently taken
+from the isobaric indium ions and from 87 Rb+ provided by the ISOLTRAP offline ion source. All mass excess values
+are in very good agreement with the available literature data of the AME2020 [51], the storage ring measurements from
+Lanzhou [23], and the MR-ToF MS measurements from TITAN at TRIUMF [25]. The experimental uncertainty is
+between 10 keV and 20 keV, reaching a precision of about δm/m ∼ 2 × 10−7 . The reported mass on 103 Sn is a factor
+four more precise than the storage ring measurement (−67 138(68) keV) [23] and, in combination with the other mass
+measurements, allows evaluation of the mass surface in the neutron-deficient tin region. With this new measurement,
+we can deduce the QEC value for the decay of 103 Sn into 103 In to be 7528(20) keV, compared to 7640(70) keV reported
+in [52] which was extracted from total absorption spectroscopy and beta-delayed proton energy measurements.
+   To investigate the impact of the shift and increased precision of the 103 Sn mass measurement on the local mass
+surface, the two-neutron separation energy
+
+                                         S2n (Z, N ) = B(Z, N − 2) − B(Z, N )                                         (4)
+
+and the odd-even staggering estimator
+
+                                           ∆3n = 0.5 · (−1)N · [B(Z, N − 1)
+                                               − 2 · B(Z, N ) + B(Z, N + 1)],                                         (5)
+
+are calculated, where B(Z, N ) = ME (N, Z) − Z · ME (1 H) − N · ME (n) is the total nuclear binding energy which
+consists of the nuclear mass excess ME (N, Z) of the nucleus of interest, and the mass excesses of the hydrogen atom
+1
+  H and the mass excess of the neutron. The S2n filter is regularly used to evaluate shell closures and the sudden
+change of nuclear deformation. Typically, one analyzes the change of slope in S2n values with the addition or removal
+of neutrons, especially at magic numbers. Complementarily, the ∆3n filter quantifies the strength of the odd-even
+staggering along an isotopic chain.
+   The two mass filters are plotted in Fig. 5, comparing mass values extracted based on QEC values for 101−103 Sn
+(grey) and direct mass measurements for 103−108 Sn (red) with nuclear ab initio calculations from [18] and density
+functional theory (DFT) calculations described in Ref. [53] and references therein. In the upper panel, using the
+S2n filter, one can observe a smooth evolution in the binding energy differences above the expected shell closure at
+N = 50. This smooth trend is irregular at N = 53 and at N = 55 when using masses for 101−103 Sn derived using QEC
+links. This irregularity is further highlighted by plotting the odd-even staggering estimator, shown in the lower panel
+of Fig. 5.
+   Extracting masses through β end-point energies requires complete knowledge of the feeding into excited states in
+the daughter nucleus to reliably fit the β-decay spectrum. High-resolution γ-spectroscopy of the decay is needed to
+account for all internal transitions and total absorption spectroscopy, as well as energy measurements of the delayed
+proton emission to draw a full picture of the decay. However, incomplete knowledge of the full decay chain caused
+by internal γ conversion or undetected weak decay branches may lead to significant systematic errors. In the 2020
+Atomic Mass Evaluation of input data [26], the mass of 101 Sn is extracted through a β-delayed proton decay channel
+via 101 In into 100 Cd, with a dominating mass uncertainty of 300 keV assigned from a measurement of the proton
+emission energy and branching ratios, reported in a scientific report at GSI [54]. Similarily, the ground-state mass of
+102
+    Sn is extracted from the 102 In ground-state mass using the QEC value measured in [55], incorporating the 100 keV
+measurement uncertainty. Additionally, 103 Sn was deemed a "seriously irregular mass" determined only from the
+103
+    In ground-state mass through the QEC value measurement from Ref. [52], which led to its rejection from the
+AME2020 [26]. Finally, the precise mass measurement of 100 In from Ref. [18] highlighted another discrepancy, namely
+                                                                                                                          8
+
+                                            AME20 + QEC values       SMCC NNLOGO(394)     SLy4
+                                            ISOLTRAP + adjustments   SMCC 1.8/2.0 (EM)    SV-min
+                                            VS-IMSRG 1.8/2.0 (EM)    SkM *                UNEDF0
+                                            VS-IMSRG NN + 3N(lnl)    SkP                  UNEDF1
+
+                                              24
+
+
+                                              23
+
+
+                                  S2n (MeV)   22
+
+
+                                              21
+
+
+                                              20
+                                            1.8
+
+                                            1.6
+
+
+
+                                 3n (MeV)
+                                            1.4
+
+                                            1.2
+
+                                            1.0
+
+                                            0.8
+
+                                            0.6
+                                                   52   53      54    55     56      57    58
+                                                              Neutron Number N
+
+FIG. 5. Evaluated two-neutron separation energy (top) and odd-even staggering estimator (bottom) from masses reported in
+the AME2020 (grey), the ISOLTRAP measurement with adjustments (red), nuclear ab initio calculations from [18], and DFT
+calculations from [53]. The grey data points include the masses of 101−103 Sn calculated with the QEC value measurements
+from [52, 54, 55]. The red points include this work’s mass measurement of 103 Sn and the extrapolated mass value for 101 Sn.
+
+
+
+the competition between the results of the two direct beta-decay measurements of 100 Sn [4, 12], whose QEC values
+disagree on a 2σ uncertainty level.
+   Based on the present precise mass measurements, we reevaluate the mass values expected from systematic trends
+and from comparing them to theoretical calculations. The present 103 Sn mass excess of −67 104(18) keV makes this
+nucleus about 130 keV less bound compared to the value of −66 970(70) keV extracted from the QEC value. However,
+to fully remove the kink at N = 53, one must also adjust the mass of 101 Sn, which contributes in equal parts to the
+S2n value. By adding 300 keV to the mass excess of 101 Sn, within two standard deviations of the reported beta-
+delayed proton energy measurement [54], one obtains a smooth trend, as highlighted by the red data point in Fig. 5.
+We motivate this adjustment not only by comparing the local trends of the mass surface near the shell closure in
+N = 50 but also based on the predicted trends by the nuclear ab initio and DFT calculations. While not all methods,
+interactions, and functionals predict the correct magnitude of the S2n value, all calculations predict a flat trend.
+   Contrary to extracting masses through beta-decay endpoint energies, nuclear α-decay is an intrinsically accurate
+method as the kinetic energies of the emitted alpha-particle are mono-energetic and relatively easy to measure with
+keV precision. A unique feature of the nuclear landscape is the small island of α-emitters with decay chains ending
+in neutron-deficient tin isotopes. Most of the mass data of those short-lived isotopes are indirectly known based on
+anchoring tin masses through successive α-decays by measuring the α-particles energies, see for example Ref. [5, 6].
+By directly measuring 101−103 Sn, one can significantly reduce the mass uncertainties for antimony, tellurium, iodine,
+xenon, and cesium isotopes, which are otherwise very challenging for ion-trap-based atomic mass measurements.
+Table II shows mass excess values, which are based on our 103 Sn mass measurement combined with the measurement
+of Ref. [23] and the proposed 101 Sn mass adjustment.
+   The masses from Tab. II in combination with the mass tables from the AME2020 can be used to plot the S2n values
+for a large range of isotopes (Z = 41 − 56), shown in Fig. 6. On a more global picture, the trends for the S2n values
+are extremely smooth above the N = 50 shell closure for nuclei below with Z < 50, where all necessary masses for
+                                                                                                                         9
+
+
+                                      30                                 AME2020 + QEC values
+                                                                         ISOLTRAP + adjustments
+                                      28
+                                      26
+
+                              S2n (MeV)
+                                                                                               56Ba
+                                      24                                                       55Cs
+                                                                                               54Xe
+                                      22                                                       53I
+                                                                                               52Te
+                                                                                               51Sb
+                                      20        41Zr
+                                                                                               50Sn
+                                                                                               49In
+                                      18                 42Nb           44Tc
+                                                                               45Rh
+                                                                                       46Pd
+                                                                                               48Cd
+                                                                 43Mo                          47Ag
+                                           50          52       54         56         58      60
+                                                            Neutron Number N
+FIG. 6. Evaluated two-neutron separation energy from masses reported in the AME2020 including the masses of 101−103 Sn
+calculated from QEC value measurements [52, 54, 55] (grey) or readjusted as shown in Tab. II following the ISOLTRAP mass
+measurements from this work (red). Plotted improvements on indium mass uncertainties are taken from [18, 19].
+
+
+the evaluation are known to sufficient precision. This smoothness has now been recovered for the tin chain. Above
+Z = 50, one notices significant changes at N = 55 in the tellurium chain and at N = 57 in the xenon chain, leading
+to overall smoother trends as well.
+
+
+                                                        IV.     CONCLUSION
+
+   Multi-Reflection ToF Mass Spectrometry was performed on 103−106 Sn isotopes produced at the radioactive ion beam
+facility at CERN-ISOLDE. Radioactive tin isotopes were produced through nuclear reactions of high-energy protons
+impinging on a LaCx target and were ionized through a three-step laser ionization scheme. The target and ion source
+performance was tracked based on yields of 106 Sn+ , which dropped with time, likely because of sintering of the target
+material. This study offers a detailed basis for future developments of neutron-deficient tin beams at ISOL facilities
+and strongly motivates further improvements of ISOL target materials and their degradation over time. The highest
+yields of extracted 103−106 Sn+ ions were compared to in-target production simulations and empirical cross-section
+calculations, showing slightly lower values than previously achieved during other experiments at ISOLDE.
+   All cases suffered from surface-ionized contamination and target degradation, preventing mass measurements of
+lighter tin isotopes despite sufficient production rates initially estimated from simulations. Atomic masses for 103−106 Sn
+were obtained, with uncertainties ranging between 10 keV and 20 keV. The mass uncertainty of 103 Sn was improved
+by roughly a factor of four. The measured masses were compared with nuclear ab initio and DFT calculations to
+
+
+
+TABLE II. Mass excess values derived from the extrapolated mass of 101 Sn and present measurements of 103 Sn combined with
+Ref. [23]. The re-evaluated mass excess values are compared to those reported in the AME2020 [51]. Values marked with # are
+extrapolated from the mass surface, and values marked with ∗ are based on the present adjustment of 101 Sn.
+                                                       Mass excess (keV) AME2020 (keV)
+                                            101
+                                                Sn      −60 005(300)∗ −60 305(300)#
+                                            103
+                                                Sn       −67 105(16)     −67 092(100)#
+                                            104
+                                                Sb       −59 307(22)     −59 340(100)#
+                                            105
+                                                Te      −52 510(300)∗ −52 810(300)#
+                                            107
+                                                Te       −60 670(17)     −60 660(100)#
+                                            108
+                                                I        −52 784(21)     −52 770(100)#
+                                            109
+                                                Xe      −45 870(300)∗ −46 170(300)#
+                                            111
+                                                Xe       −54 530(60)     −54 520(120)#
+                                            112
+                                                Cs       −46 430(60)     −46 415(120)#
+                                                                                                                               10
+
+assess the local smoothness of the mass surface near 100 Sn. It was shown that the extracted masses for 101,103 Sn from
+QEC value measurements are very likely inaccurate and lead to discrepant trends. Using the more precise mass value
+of 103 Sn in combination with a mass extrapolation for 101 Sn, this irregularity was removed, recovering smooth trends
+not only in the tin chain but also in the tellurium and xenon chains.
+   The mass uncertainty of five other nuclides near the proton drip line, linked to the tin masses through α-decays,
+was thus improved. This result highlights the necessity for precision mass spectrometry of short-lived radioactive
+nuclei, since inaccurate beta-decay measurements with significant measurement uncertainties — in the order of a few
+hundreds of keV — can produce misleading trends of the mass filters.
+   In the course of submission of this article, we were made aware of a recent preprint [24] reporting a Penning-trap
+mass measurement value for 103 Sn with a measured mass excess of −67 125.9(37) keV. The authors of Ref. [24] draw
+a similar conclusion considering the smoothness of the mass surface in the tin isotopic chain near N = 53.
+
+
+                                              V.   ACKNOWLEDGEMENTS
+
+   The authors gratefully acknowledge technical support from the ISOLDE operations team, the CERN SY-STI-RBS
+team, and fruitful discussions with U. Köster. They further acknowledge the support of the German Max Planck
+Society, the French Institut National de Physique Nucléaire et de Physique des Particules (IN2P3), the European
+Research Council (ERC) under the European Union’s Horizon 2020 research and innovation programme (Grant
+Agreements No. 682841 ‘ASTRUm’, 654002 ‘ENSAR2’, 101020842 ‘EUSTRONG’, and 861198 ‘LISA’), as well as
+the German Federal Ministry of Education and Research (BMBF; Grants No. 05P18HGCIA, 05P21HGCI1, and
+05P21RDFNB). L.N. acknowledges support from the Wolfgang Gentner Programme of the German Federal Ministry
+of Education and Research (Grant No. 13E18CHA).
+   The experiment was conducted by M.A.-K., M.Au, D.A., C.B., K.C., P.F., R.H., C.K., D. Lu., D.La., B.M., M.Mü.,
+M.Mu., S.N., L.N., Ch.S., and F.W. Resources and supervision were provided by K.B. and L.S. The manuscript was
+prepared by L.N., M.A.-K., K.C., and S.N. All authors contributed to the editing of the manuscript.
+
+
+
+
+ [1] T. Faestermann, M. Górska, and H. Grawe, The structure of 100 Sn and neighbouring nuclei, Progress in Particle and
+     Nuclear Physics 69, 85 (2013).
+ [2] M. Lewitowicz, R. Anne, G. Auger, D. Bazin, C. Borcea, V. Borrel, J. Corre, T. Dörfler, A. Fomichov, R. Grzywacz,
+     D. Guillemaud-Mueller, R. Hue, M. Huyse, Z. Janas, H. Keller, S. Lukyanov, A. Mueller, Y. Penionzhkevich, M. Pfützner,
+     F. Pougheon, K. Rykaczewski, M. Saint-Laurent, K. Schmidt, W. Schmidt-Ott, O. Sorlin, J. Szerypo, O. Tarasov,
+     J. Wauters, and J. Zylicz, Identification of the doubly-magic nucleus 100 Sn in the reaction 112 Sn+nat Ni at 63 MeV/nucleon,
+     Physics Letters B 332, 20 (1994).
+ [3] R. Schneider, J. Friese, J. Reinhold, K. Zeitelhack, T. Faestermann, R. Gernhäuser, H. Gilg, F. Heine, J. Homolka,
+     P. Kienle, H. J. Körner, H. Geissel, G. Münzenberg, and K. Sümmerer, Production and identification of 100 Sn, Zeitschrift
+     für Physik A Hadrons and Nuclei 348, 241 (1994).
+ [4] C. B. Hinke, M. Böhmer, P. Boutachkov, T. Faestermann, H. Geissel, J. Gerl, R. Gernhäuser, M. Górska, A. Gottardo,
+     H. Grawe, J. L. Grębosz, R. Krücken, N. Kurz, Z. Liu, L. Maier, F. Nowacki, S. Pietri, Z. Podolyák, K. Sieja, K. Steiger,
+     K. Straub, H. Weick, H.-J. Wollersheim, P. J. Woods, N. Al-Dahan, N. Alkhomashi, A. Ataç, A. Blazhev, N. F. Braun, I. T.
+     Čeliković, T. Davinson, I. Dillmann, C. Domingo-Pardo, P. C. Doornenbal, G. de France, G. F. Farrelly, F. Farinon, N. Goel,
+     T. C. Habermann, R. Hoischen, R. Janik, M. Karny, A. Kaşkaş, I. M. Kojouharov, T. Kröll, Y. Litvinov, S. Myalski,
+     F. Nebel, S. Nishimura, C. Nociforo, J. Nyberg, A. R. Parikh, A. Procházka, P. H. Regan, C. Rigollet, H. Schaffner,
+     C. Scheidenberger, S. Schwertel, P.-A. Söderström, S. J. Steer, A. Stolz, and P. Strmen̆, Superallowed Gamow–Teller decay
+     of the doubly magic nucleus 100 Sn, Nature 486, 341 (2012).
+ [5] K. Auranen, D. Seweryniak, M. Albers, A. D. Ayangeakaa, S. Bottoni, M. P. Carpenter, C. J. Chiara, P. Copp, H. M.
+     David, D. T. Doherty, J. Harker, C. R. Hoffman, R. V. F. Janssens, T. L. Khoo, S. A. Kuvin, T. Lauritsen, G. Lotay,
+     A. M. Rogers, J. Sethi, C. Scholey, R. Talwar, W. B. Walters, P. J. Woods, and S. Zhu, Superallowed α decay to doubly
+     magic 100 Sn, Phys. Rev. Lett. 121, 182501 (2018).
+ [6] I. G. Darby, R. K. Grzywacz, J. C. Batchelder, C. R. Bingham, L. Cartegni, C. J. Gross, M. Hjorth-Jensen, D. T. Joss, S. N.
+     Liddick, W. Nazarewicz, S. Padgett, R. D. Page, T. Papenbrock, M. M. Rajabali, J. Rotureau, and K. P. Rykaczewski,
+     Orbital dependent nucleonic pairing in the lightest known isotopes of tin, Phys. Rev. Lett. 105, 162502 (2010).
+ [7] H. Schatz, A. Aprahamian, V. Barnard, L. Bildsten, A. Cumming, M. Ouellette, T. Rauscher, F.-K. Thielemann, and
+     M. Wiescher, End point of the rp process on accreting neutron stars, Phys. Rev. Lett. 86, 3471 (2001).
+ [8] V.-V. Elomaa, G. K. Vorobjev, A. Kankainen, L. Batist, S. Eliseev, T. Eronen, J. Hakala, A. Jokinen, I. D. Moore, Y. N.
+     Novikov, H. Penttilä, A. Popov, S. Rahaman, J. Rissanen, A. Saastamoinen, H. Schatz, D. M. Seliverstov, C. Weber, and
+     J. Äystö, Quenching of the snsbte cycle in the rp process, Phys. Rev. Lett. 102, 252501 (2009).
+                                                                                                                               11
+
+ [9] X. Zhou, M. Wang, Y. H. Zhang, Y. A. Litvinov, Z. Meisel, K. Blaum, X. H. Zhou, S. Q. Hou, K. A. Li, H. S. Xu, R. J.
+     Chen, H. Y. Deng, C. Y. Fu, W. W. Ge, J. J. He, W. J. Huang, H. Y. Jiao, H. F. Li, J. G. Li, T. Liao, S. A. Litvinov,
+     M. L. Liu, Y. F. Niu, P. Shuai, J. Y. Shi, Y. N. Song, M. Z. Sun, Q. Wang, Y. M. Xing, X. Xu, F. R. Xu, X. L. Yan, J. C.
+     Yang, Y. Yu, Q. Yuan, Y. J. Yuan, Q. Zeng, M. Zhang, and S. Zhang, Mass measurements show slowdown of rapid proton
+     capture process at waiting-point nucleus 64 Ge, Nature Physics 19, 1091 (2023).
+[10] Z. Wu, L. Guo, Z. Liu, and G. Peng, Production of proton-rich nuclei in the vicinity of 100 Sn via multinucleon transfer
+     reactions, Physics Letters B 825, 136886 (2022).
+[11] J. Park, R. Krücken, A. Blazhev, D. Lubos, R. Gernhäuser, M. Lewitowicz, S. Nishimura, D. S. Ahn, H. Baba, B. Blank,
+     P. Boutachkov, F. Browne, I. Čeliković, G. de France, P. Doornenbal, T. Faestermann, Y. Fang, N. Fukuda, J. Giov-
+     inazzo, N. Goel, M. Górska, H. Grawe, S. Ilieva, N. Inabe, T. Isobe, A. Jungclaus, D. Kameda, G. D. Kim, Y.-K. Kim,
+     I. Kojouharov, T. Kubo, N. Kurz, Y. K. Kwon, G. Lorusso, K. Moschner, D. Murai, I. Nishizuka, Z. Patel, M. M. Raja-
+     bali, S. Rice, H. Sakurai, H. Schaffner, Y. Shimizu, L. Sinclair, P.-A. Söderström, K. Steiger, T. Sumikama, H. Suzuki,
+     H. Takeda, Z. Wang, H. Watanabe, J. Wu, and Z. Y. Xu, Spectroscopy of 99 Cd and 101 In from β decays of 99 In and 101 Sn,
+     Phys. Rev. C 102, 014304 (2020).
+[12] D. Lubos, J. Park, T. Faestermann, R. Gernhäuser, R. Krücken, M. Lewitowicz, S. Nishimura, H. Sakurai, D. S. Ahn,
+     H. Baba, B. Blank, A. Blazhev, P. Boutachkov, F. Browne, I. Čeliković, G. de France, P. Doornenbal, Y. Fang, N. Fukuda,
+     J. Giovinazzo, N. Goel, M. Górska, S. Ilieva, N. Inabe, T. Isobe, A. Jungclaus, D. Kameda, Y. K. Kim, I. Kojouharov,
+     T. Kubo, N. Kurz, Y. K. Kwon, G. Lorusso, K. Moschner, D. Murai, I. Nishizuka, Z. Patel, M. M. Rajabali, S. Rice,
+     H. Schaffner, Y. Shimizu, L. Sinclair, P.-A. Söderström, K. Steiger, T. Sumikama, H. Suzuki, H. Takeda, Z. Wang,
+     N. Warr, H. Watanabe, J. Wu, and Z. Xu, Improved value for the gamow-teller strength of the 100 Sn beta decay, Phys.
+     Rev. Lett. 122, 222502 (2019).
+[13] C. Hornung, D. Amanbayev, I. Dedes, G. Kripko-Koncz, I. Miskun, N. Shimizu, S. Ayet San Andrés, J. Bergmann, T. Dickel,
+     J. Dudek, J. Ebert, H. Geissel, M. Górska, H. Grawe, F. Greiner, E. Haettner, T. Otsuka, W. R. Plaß, S. Purushothaman,
+     A.-K. Rink, C. Scheidenberger, H. Weick, S. Bagchi, A. Blazhev, O. Charviakova, D. Curien, A. Finlay, S. Kaur, W. Lippert,
+     J.-H. Otto, Z. Patyk, S. Pietri, Y. K. Tanaka, Y. Tsunoda, and J. S. Winfield, Isomer studies in the vicinity of the doubly-
+     magic nucleus 100 Sn: Observation of a new low-lying isomeric state in 97 Ag, Physics Letters B 802, 135200 (2020).
+[14] A. Mollaebrahimi, C. Hornung, T. Dickel, D. Amanbayev, G. Kripko-Koncz, W. R. Plaß, S. Ayet San Andrés, S. Beck,
+     A. Blazhev, J. Bergmann, H. Geissel, M. Górska, H. Grawe, F. Greiner, E. Haettner, N. Kalantar-Nayestanaki, I. Miskun,
+     F. Nowacki, C. Scheidenberger, S. Bagchi, D. L. Balabanski, Z. Brencic, O. Charviakova, P. Constantin, M. Dehghan,
+     J. Ebert, L. Gröf, O. Hall, M. N. Harakeh, S. Kaur, A. Kankainen, R. Knöbel, D. A. Kostyleva, N. Kurkova, N. Kuzminchuk,
+     I. Mardor, D. Nichita, J.-H. Otto, Z. Patyk, S. Pietri, S. Purushothaman, M. P. Reiter, A.-K. Rink, H. Roesch, A. Spătaru,
+     G. Stanic, A. State, Y. K. Tanaka, M. Vencelj, H. Weick, J. S. Winfield, M. I. Yavor, and J. Zhao, Studying Gamow-Teller
+     transitions and the assignment of isomeric and ground states at N=50, Physics Letters B 839, 137833 (2023).
+[15] A. Kankainen, V.-V. Elomaa, L. Batist, S. Eliseev, T. Eronen, U. Hager, J. Hakala, A. Jokinen, I. D. Moore, Y. N.
+     Novikov, H. Penttilä, A. Popov, S. Rahaman, S. Rinta-Antila, J. Rissanen, A. Saastamoinen, D. M. Seliverstov, T. Sonoda,
+     G. Vorobjev, C. Weber, and J. Äystö, Mass measurements and implications for the energy of the high-spin isomer in 94 Ag,
+     Phys. Rev. Lett. 101, 142503 (2008).
+[16] Z. Ge, M. Reponen, T. Eronen, B. Hu, M. Kortelainen, A. Kankainen, I. Moore, D. Nesterenko, C. Yuan, O. Beliuskina,
+     L. Cañete, R. de Groote, C. Delafosse, T. Dickel, A. de Roubin, S. Geldhof, W. Gins, J. D. Holt, M. Hukkanen, A. Jaries,
+     A. Jokinen, A. Koszorús, G. Kripkó-Koncz, S. Kujanpää, Y. H. Lam, S. Nikas, A. Ortiz-Cortes, H. Penttilä, D. Pitman-
+     Weymouth, W. Plaß, I. Pohjalainen, A. Raggio, S. Rinta-Antila, J. Romero, M. Stryjczyk, M. Vilen, V. Virtanen, and
+     A. Zadvornaya, High-Precision Mass Measurements of Neutron Deficient Silver Isotopes Probe the Robustness of the
+     N = 50 Shell Closure, Phys. Rev. Lett. 133, 132503 (2024).
+[17] R. Catherall, W. Andreazza, M. Breitenfeldt, A. Dorsival, G. J. Focker, T. P. Gharsa, G. T. J, J.-L. Grenard, F. Locci,
+     P. Martins, S. Marzari, J. Schipper, A. Shornikov, and T. Stora, The ISOLDE facility, J. Phys. G Nucl. Part. Phys. 44,
+     094002 (2017).
+[18] M. Mougeot, D. Atanasov, J. Karthein, R. N. Wolf, P. Ascher, K. Blaum, K. Chrysalidis, G. Hagen, J. D. Holt, W. J.
+     Huang, G. R. Jansen, I. Kulikov, Y. A. Litvinov, D. Lunney, V. Manea, T. Miyagi, T. Papenbrock, L. Schweikhard,
+     A. Schwenk, T. Steinsberger, S. R. Stroberg, Z. H. Sun, A. Welker, F. Wienholtz, S. G. Wilkins, and K. Zuber, Mass
+     measurements of 99−101 In challenge ab initio nuclear theory of the nuclide 100 Sn, Nature Physics 17, 1099 (2021).
+[19] L. Nies, D. Atanasov, M. Athanasakis-Kaklamanakis, M. Au, K. Blaum, J. Dobaczewski, B. S. Hu, J. D. Holt, J. Karthein,
+     I. Kulikov, Y. A. Litvinov, D. Lunney, V. Manea, T. Miyagi, M. Mougeot, L. Schweikhard, A. Schwenk, K. Sieja, and
+                                                        m
+     F. Wienholtz, Isomeric excitation energy for 99 In from mass spectrometry reveals constant trend next to doubly magic
+     100
+         Sn, Phys. Rev. Lett. 131, 022502 (2023).
+[20] Private communication with CRIS collaboration.
+[21] A. Ekström, J. Cederkäll, C. Fahlander, M. Hjorth-Jensen, F. Ames, P. A. Butler, T. Davinson, J. Eberth, F. Fincke,
+     A. Görgen, M. Górska, D. Habs, A. M. Hurst, M. Huyse, O. Ivanov, J. Iwanicki, O. Kester, U. Köster, B. A. Marsh,
+     J. Mierzejewski, P. Reiter, H. Scheit, D. Schwalm, S. Siem, G. Sletten, I. Stefanescu, G. M. Tveten, J. Van de Walle,
+     P. Van Duppen, D. Voulot, N. Warr, D. Weisshaar, F. Wenander, and M. Zielińska, 0+    gs → 21 transition strengths in
+                                                                                                 +                          106
+                                                                                                                                Sn
+     and 108 Sn, Phys. Rev. Lett. 101, 012502 (2008).
+[22] A. Martın, D. Ackermann, G. Audi, K. Blaum, M. Block, A. Chaudhuri, Z. Di, S. Eliseev, R. Ferrer, D. Habs, F. Herfurth,
+     F. P. Heßberger, S. Hofmann, H.-J. Kluge, M. Mazzocco, M. Mukherjee, J. B. Neumayr, Y. Novikov, W. Plaß, S. Rahaman,
+     C. Rauth, D. Rodrıguez, C. Scheidenberger, L. Schweikhard, P. G. Thirolf, G. Vorobjev, and C. Weber, Mass measurements
+     of neutron-deficient radionuclides near the end-point of the rp-process with SHIPTRAP, The European Physical Journal
+                                                                                                                            12
+
+     A 34, 341 (2007).
+[23] Y. M. Xing, C. X. Yuan, M. Wang, Y. H. Zhang, X. H. Zhou, Y. A. Litvinov, K. Blaum, H. S. Xu, T. Bao, R. J. Chen,
+     C. Y. Fu, B. S. Gao, W. W. Ge, J. J. He, W. J. Huang, T. Liao, J. G. Li, H. F. Li, S. Litvinov, S. Naimi, P. Shuai, M. Z.
+     Sun, Q. Wang, X. Xu, F. R. Xu, T. Yamaguchi, X. L. Yan, J. C. Yang, Y. J. Yuan, Q. Zeng, M. Zhang, and X. Zhou,
+     Isochronous mass measurements of neutron-deficient nuclei from 112 Sn projectile fragmentation, Phys. Rev. C 107, 014304
+     (2023).
+[24] C. M. Ireland, F. M. Maier, G. Bollen, S. E. Campbell, X. Chen, H. Erington, N. D. Gamage, M. J. Gutiérrez, C. Izzo,
+     E. Leistenschneider, E. M. Lykiardopoulou, R. Orford, W. S. Porter, D. Puentes, M. Redshaw, R. Ringle, S. Rogers,
+     S. Schwarz, L. Stackable, C. S. Sumithrarachchi, A. A. Valverde, A. C. C. Villari, and I. T. Yandow, High-precision mass
+     measurement of 103 Sn restores smoothness of the mass surface (2024), arXiv:2410.04650 [nucl-ex].
+[25] A. Czihaly, S. Beck, J. Bergmann, C. L. Brown, T. Brunner, T. Dickel, J. Dilling, E. Dunling, J. Flowerdew, Z. Hockenbery,
+     A. Jacobs, B. Kootte, S. Malbrunot-Ettenauer, F. M. Millán, A. Mollaebrahimi, E. Leistenschneider, E. M. Lykiardopoulou,
+     I. Mukul, S. F. Paul, W. R. Plaß, M. P. Reiter, C. Scheidenberger, J. James L. Tracy, and A. A. Kwiatkowski, Exploring
+     the Western Shoreline of the Nuclear Chart: What Precision Mass Spectrometry with TITAN-TRIUMF Can Teach Us
+     About Nuclear Existence, Preprints 10.20944/preprints202409.0472.v1 (2024).
+[26] W. Huang, M. Wang, F. Kondev, G. Audi, and S. Naimi, The AME 2020 atomic mass evaluation (I). Evaluation of input
+     data, and adjustment procedures, Chinese Physics C 45, 030002 (2021).
+[27] S. R. Stroberg, A. Calci, H. Hergert, J. D. Holt, S. K. Bogner, R. Roth, and A. Schwenk, A nucleus-dependent valence-space
+     approach to nuclear structure, Phys. Rev. Lett. 118, 032502 (2017).
+[28] S. R. Stroberg, H. Hergert, S. K. Bogner, and J. D. Holt, Nonempirical Interactions for the Nuclear Shell Model: An
+     Update, Annu. Rev. Nucl. Part. Sci. 69, 307 (2019).
+[29] N. Schunck, ed., Energy Density Functional Methods for Atomic Nuclei, 2053-2563 (IOP Publishing, 2019).
+[30] V. Fedosseev, K. Chrysalidis, T. D. Goodacre, B. Marsh, S. Rothe, C. Seiffert, and K. Wendt, Ion beam production and
+     study of radioactive isotopes with the laser ion source at ISOLDE, J. Phys. G Nucl. Part. Phys. 44, 084006 (2017).
+[31] M. Mukherjee, D. Beck, K. Blaum, G. Bollen, J. Dilling, S. George, F. Herfurth, A. Herlert, A. Kellerbauer, H.-J. Kluge,
+     S. Schwarz, L. Schweikhard, and C. Yazidjian, ISOLTRAP: An on-line Penning trap for mass spectrometry on short-lived
+     nuclides, Eur. Phys. J. A 35, 1 (2008).
+[32] F. Herfurth, J. Dilling, A. Kellerbauer, G. Bollen, S. Henry, H.-J. Kluge, E. Lamour, D. Lunney, R. Moore, C. Scheiden-
+     berger, S. Schwarz, G. Sikler, and J. Szerypo, A linear radiofrequency ion trap for accumulation, bunching, and emittance
+     improvement of radioactive ion beams, Nuclear Instruments and Methods in Physics Research Section A: Accelerators,
+     Spectrometers, Detectors and Associated Equipment 469, 254 (2001).
+[33] R. Wolf, F. Wienholtz, D. Atanasov, D. Beck, K. Blaum, C. Borgmann, F. Herfurth, M. Kowalska, S. Kreim, Y. A.
+     Litvinov, D. Lunney, V. Manea, D. Neidherr, M. Rosenbusch, L. Schweikhard, J. Stanja, and K. Zuber, ISOLTRAP’s
+     multi-reflection time-of-flight mass separator/spectrometer, Int. J. Mass. Spectrom. 349-350, 123 (2013), 100 years of
+     Mass Spectrometry.
+[34] F. Wienholtz, S. Kreim, M. Rosenbusch, L. Schweikhard, and R. Wolf, Mass-selective ion ejection from multi-reflection
+     time-of-flight devices via a pulsed in-trap lift, International Journal of Mass Spectrometry 421, 285 (2017).
+[35] F. Wienholtz, D. Beck, K. Blaum, C. Borgmann, M. Breitenfeldt, R. B. Cakirli, S. George, F. Herfurth, J. D. Holt,
+     M. Kowalska, S. Kreim, D. Lunney, V. Manea, J. Menéndez, D. Neidherr, M. Rosenbusch, L. Schweikhard, A. Schwenk,
+     J. Simonis, J. Stanja, R. N. Wolf, and K. Zuber, Masses of exotic calcium isotopes pin down nuclear forces, Nature 498,
+     346 (2013).
+[36] R. Kirchner, Progress in ion source development for on-line separators, Nuclear Instruments and Methods in Physics
+     Research 186, 275 (1981).
+[37] M. Turek, A. Droździel, K. Pyszniak, D. Mączka, and B. Słowiński, Simulations of ionization in a hot cavity surface ion
+     source, Review of Scientific Instruments 83, 023303 (2012).
+[38] L. Biasetto, P. Zanonato, S. Carturan, P. Di Bernardo, P. Colombo, A. Andrighetto, and G. Prete, Lanthanum carbide-
+     based porous materials from carburization of lanthanum oxide and lanthanum oxalate mixtures, Journal of Nuclear Mate-
+     rials 378, 180 (2008).
+[39] ISOLDE yield database, accessed online in August 2024.
+[40] J. Ballof, J. Ramos, A. Molander, K. Johnston, S. Rothe, T. Stora, and C. Düllmann, The upgraded isolde yield database –
+     a new tool to predict beam intensities, Nuclear Instruments and Methods in Physics Research Section B: Beam Interactions
+     with Materials and Atoms 463, 211 (2020).
+[41] T. Böhlen, F. Cerutti, M. Chin, A. Fassò, A. Ferrari, P. Ortega, A. Mairani, P. Sala, G. Smirnov, and V. Vlachoudis, The
+     FLUKA Code: Developments and Challenges for High Energy and Medical Applications, Nuclear Data Sheets 120, 211
+     (2014).
+[42] C. Ahdida, D. Bozzato, D. Calzolari, F. Cerutti, N. Charitonidis, A. Cimmino, A. Coronetti, G. L. D’Alessandro, A. Don-
+     adon Servelle, L. S. Esposito, R. Froeschl, R. García Alía, A. Gerbershagen, S. Gilardoni, D. Horváth, G. Hugo, A. In-
+     fantino, V. Kouskoura, A. Lechner, B. Lefebvre, G. Lerner, M. Magistris, A. Manousos, G. Moryc, F. Ogallar Ruiz, F. Pozzi,
+     D. Prelipcean, S. Roesler, R. Rossi, M. Sabaté Gilarte, F. Salvat Pujol, P. Schoofs, V. Stránský, C. Theis, A. Tsinganis,
+     R. Versaci, V. Vlachoudis, A. Waets, and M. Widorski, New capabilities of the fluka multi-purpose code, Frontiers in
+     Physics 9, 10.3389/fphy.2021.788253 (2022).
+[43] A. Kelic, M. V. Ricciardi, and K.-H. Schmidt, ABLA07 - towards a complete description of the decay channels of a nuclear
+     system from spontaneous fission to multifragmentation (2009), arXiv:0906.4193 [nucl-th].
+[44] K. Sümmerer, Improved empirical parametrization of fragmentation cross sections, Phys. Rev. C 86, 014601 (2012).
+                                                                                                                            13
+
+[45] U. Köster, How to produce intense and pure ISOL beams, Progress in Particle and Nuclear Physics 46, 411 (2001).
+[46] S. Purushothaman, S. Ayet San Andrés, J. Bergmann, T. Dickel, J. Ebert, H. Geissel, C. Hornung, W. Plaß, C. Rap-
+     pold, C. Scheidenberger, Y. Tanaka, and M. Yavor, Hyper-EMG: A new probability distribution function composed of
+     Exponentially Modified Gaussian distributions to analyze asymmetric peak shapes in high-resolution time-of-flight mass
+     spectrometry, Int. J. Mass. Spectrom. 421, 245 (2017).
+[47] F. James, MINUIT: Function Minimization and Error Analysis Reference Manual , Tech. Rep. (1998) CERN Program
+     Library Long Writeups.
+[48] F. Maier, F. Buchinger, L. Croquette, P. Fischer, H. Heylen, F. Hummer, C. Kanitz, A. Kwiatkowski, V. Lagaki, S. Lechner,
+     E. Leistenschneider, G. Neyens, P. Plattner, A. Roitman, M. Rosenbusch, L. Schweikhard, S. Sels, M. Vilen, F. Wienholtz,
+     and S. Malbrunot-Ettenauer, Increased beam energy as a pathway towards a highly selective and high-flux MR-ToF mass
+     separator, Nucl. Instrum. Methods Phys. Res. A 1056, 168545 (2023).
+[49] T. D. Johnson and W. D. Kulp(a), Evaluated Nuclear Structure Data File, NDS 129, 1 (2015).
+[50] B. Singh and J. Chen, Evaluated Nuclear Structure Data File, NDS 116, 1 (2014).
+[51] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi, The AME 2020 atomic mass evaluation (II). Tables, graphs and
+     references*, Chinese Physics C 45, 030003 (2021).
+[52] O. Kavatsyuk, M. Kavatsyuk, L. Batist, A. Banu, F. Becker, A. Blazhev, W. Brüchle, J. Döring, T. Faestermann, M. Górska,
+     H. Grawe, Z. Janas, A. Jungclaus, M. Karny, R. Kirchner, M. La Commara, S. Mandal, C. Mazzocchi, I. Mukha, S. Mu-
+     ralithar, C. Plettner, A. Płochocki, E. Roeckl, M. Romoli, M. Schädel, R. Schwengner, and J. Żylicz, Beta decay of 103 Sn,
+     The European Physical Journal A - Hadrons and Nuclei 25, 211 (2005).
+[53] J. Erler, N. Birge, M. Kortelainen, W. Nazarewicz, E. Olsen, A. M. Perhac, and M. Stoitsov, The limits of the nuclear
+     landscape, Nature 486, 509 (2012).
+[54] K. Straub, GSI SCIENTIFIC REPORT (GSI SCIENTIFIC REPORT, 2010) pp. 151–151.
+[55] T. Faestermann, R. Schneider, A. Stolz, K. Sümmerer, E. Wefers, J. Friese, H. Geissel, M. Hellström, P. Kienle, H.-J.
+     Körner, M. Mineva, M. Münch, G. Münzenberg, C. Schlegel, K. Schmidt, P. Thirolf, H. Weick, and K. Zeitelhack, Decay
+     studies of N≈Z nuclei from 75 Sr to 102 Sn, The European Physical Journal A 15, 185 (2002).
+

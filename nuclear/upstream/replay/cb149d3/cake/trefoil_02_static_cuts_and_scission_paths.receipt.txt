@@ -1,0 +1,11 @@
+script: Nuclear Geometry/trefoil_02_static_cuts_and_scission_paths.py
+upstream_rev: cb149d3
+sha256: bcdfa3e43f26b18a6570c176eb1459db08f6ea0fb656270693d6a9013b0733fe
+host: cake (Darwin arm64)
+cpu: Apple M4
+python: 3.14.10 numpy 2.5.4 scipy 1.18.1
+started_utc: 2026-12-06T20:44:13Z
+wall_seconds: 14
+exit_code: 0
+stdout_lines: 47
+stderr_lines: 0

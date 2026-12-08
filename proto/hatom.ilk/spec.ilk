@@ -1,0 +1,25 @@
+#! ilk 0.2
+@ratified no (W0 meter calibration)
+@intent Infinite-mass, point-Coulomb hydrogen 1s, in Hartree. No measurement data.
+
+== radial
+-- col h_fd : out i32 words[3] · int N · int Rq · int B
+\in     N interior uniform radial points with zero boundary values, R=Rq/1000 bohr.
+        Bisect level 1 in [-1,0] using both Sturm endpoint counts, then B midpoint counts.
+        words = [status, low binary64 word, high binary64 word]; OK=0, NO_LEVEL=[1,0,0].
+\law    words = reference(N, Rq, B)[0]
+\ev     rand 2: N = 2; Rq ∈ {750, 6000}; B = 50 · tol abs 0, rel 0
+        rand 4: N ∈ {1000, 4000, 16000, 64000}; Rq = 30000; B = 50 · tol abs 0, rel 0
+\bud    N=16000 Rq=30000 B=50
+\cap    Only the six evidence tuples; binary64 round-to-nearest ties-to-even, no FP contraction.
+        Caller supplies three writable i32 words and stack space for 8*N bytes plus call frames.
+
+-- col h_fd_gas : out i32 words[3] · out i32 g[2,5] · int N · int Rq · int B
+\in     Identical algorithm. g rows: setup, solve. Columns: binary64 add/sub, multiply,
+        divide, compare, then integer data operations (count additions and count comparisons).
+\law    words = reference(N, Rq, B)[0]
+        g = counts(N, B, reference(N, Rq, B)[0][0])
+\ev     rand 2: N = 2; Rq ∈ {750, 6000}; B = 50 · tol abs 0, rel 0
+        rand 4: N ∈ {1000, 4000, 16000, 64000}; Rq = 30000; B = 50 · tol abs 0, rel 0
+\cap    Same tuples, FP and stack preconditions as h_fd; ten additional writable disjoint i32s.
+        Counters fit signed i32 on this domain. Not for timing.

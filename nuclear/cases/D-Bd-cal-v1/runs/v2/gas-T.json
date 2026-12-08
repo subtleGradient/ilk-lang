@@ -1,0 +1,70 @@
+{
+ "schedule": "W0/v1-UNRATIFIED (nuclear/working-decisions.md#meter-calibration-only)",
+ "prices": {
+  "add": 1,
+  "sub": 1,
+  "mul": 1,
+  "cmp": 1,
+  "div": 4,
+  "sqrt": 4,
+  "exp": 32
+ },
+ "cap": 100000000,
+ "n": 1920,
+ "recorded_counts": {
+  "band_words_copied": 5760,
+  "bank_bytes_decoded": 3080,
+  "gaussian_dot_products": {
+   "add": 72970,
+   "mul": 82575
+  },
+  "gaussian_requests": 36485,
+  "spectral_bounds": {
+   "add": 1921,
+   "comparisons": 3840,
+   "sub": 1921
+  }
+ },
+ "recorded_priced": {
+  "gaussian_dot_products": 155545,
+  "gaussian_requests_as_exp": 1167520,
+  "spectral_bounds": 7682
+ },
+ "recorded_total": 1330747,
+ "reduction_shape": {
+  "steps": 920640,
+  "rotations": 2757125
+ },
+ "unrecorded_upper_bounds": {
+  "assembly_exp_arguments": 46090,
+  "assembly_exp_guards": 72970,
+  "assembly_pocket_tail": 17289,
+  "assembly_nodes": 24000,
+  "assembly_grid_and_constants": 5782,
+  "assembly_finite_check": 5760,
+  "selection_finite_checks": 11520,
+  "reduction_steps": 43270080,
+  "reduction_rotations": 16542750,
+  "selection_bisection": 2457760
+ },
+ "unrecorded_bound_total": 62454001,
+ "bound_per_evaluation": 63784748,
+ "within_cap": true,
+ "sensitivity": {
+  "exp_as_two_directed_mpfr_calls": 64952268,
+  "exp_as_two_calls_at_all_six_precisions": 76627468
+ },
+ "C_partial": {
+  "n": 19198,
+  "recorded_outer_and_bounds_priced": 249600,
+  "av18pw_calls_unpriced": 9599,
+  "reduction_upper_bound": {
+   "steps": 92131202,
+   "rotations": 276345616,
+   "steps_gas": 4330166494,
+   "rotations_gas": 1658073696
+  },
+  "reduction_bound_gas": 5988240190,
+  "reduction_bound_over_cap": 59.9
+ }
+}

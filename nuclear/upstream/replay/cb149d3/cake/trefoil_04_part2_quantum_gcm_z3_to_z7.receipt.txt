@@ -1,0 +1,11 @@
+script: Nuclear Geometry/trefoil_04_part2_quantum_gcm_z3_to_z7.py
+upstream_rev: cb149d3
+sha256: 7ab92882d445889ce1db83bb1d7c76150ce3b5f1567a0c0ede73b90f80543709
+host: cake (Darwin arm64)
+cpu: Apple M4
+python: 3.14.10 numpy 2.5.4 scipy 1.18.1
+started_utc: 2026-12-06T20:44:37Z
+wall_seconds: 1975
+exit_code: 0
+stdout_lines: 102
+stderr_lines: 0

@@ -1,0 +1,607 @@
+                                                     Mapping the N = 40 Island of Inversion: Precision Mass Measurements of
+                                                                            Neutron-rich Fe Isotopes
+
+                                            W. S. Porter,1, 2, ∗ B. Ashrafkhani,3 J. Bergmann,4 C. Brown,5 T. Brunner,1, 6 J. D. Cardona,1, 7 D. Curien,8 I.
+                                           Dedes,9 T. Dickel,4, 10 J. Dudek,8, 11 E. Dunling,1, 12 G. Gwinner,7 Z. Hockenbery,1, 6 J. D. Holt,1, 13 C. Hornung,10
+                                             C. Izzo,1 A. Jacobs,1, 2 A. Javaji,1, 2 B. Kootte,1, 7 G. Kripkó-Koncz,4 E. M. Lykiardopoulou,1, 2 T. Miyagi,1
+                                              I. Mukul,1 T. Murböck,1 W. R. Plaß,4, 10 M. P. Reiter,1, 4, 5 J. Ringuette,1, 14 C. Scheidenberger,4, 10, 15 R.
+                                               Silwal,1, † C. Walls,1, 7 H. L. Wang,16 Y. Wang,1, 2 J. Yang,11, 16 J. Dilling,1, 2 and A. A. Kwiatkowski1, 17
+                                                                1
+                                                                       TRIUMF, 4004 Wesbrook Mall, Vancouver, British Columbia V6T 2A3, Canada
+                                             2
+                                                 Department of Physics & Astronomy, University of British Columbia, Vancouver, British Columbia V6T 1Z1, Canada
+                                                           3
+                                                             Department of Physics & Astronomy, University of Calgary, Calgary, Alberta T2N 1N4, Canada
+                                                                       4
+                                                                         II. Physikalisches Institut, Justus-Liebig-Universität, 35392 Gießen, Germany
+                                                         5
+                                                           School of Physics and Astronomy, University of Edinburgh, Edinburgh, EH9 3FD, United Kingdom
+
+
+
+
+arXiv:2203.10141v1 [nucl-ex] 18 Mar 2022
+                                                         6
+                                                           Department of Physics, McGill University, 3600 Rue University, Montréal, QC H3A 2T8, Canada
+                                                       7
+                                                         Department of Physics & Astronomy, University of Manitoba, Winnipeg, Manitoba R3T 2N2, Canada
+                                                                     8
+                                                                       Université de Strasbourg, CNRS, IPHC UMR 7178, F-67 037 Strasbourg, France
+                                                                 9
+                                                                   Institute of Nuclear Physics, Polish Academy of Sciences, PL-31 342 Kraków, Poland
+                                                       10
+                                                          GSI Helmholtzzentrum für Schwerionenforschung GmbH, Planckstraße 1, 64291 Darmstadt, Germany
+                                                                  11
+                                                                     Institute of Physics, Marie Curie-Sklodowska University, PL-20 031 Lublin, Poland
+                                                                     12
+                                                                        Department of Physics, University of York, York, YO10 5DD, United Kingdom
+                                                                       13
+                                                                          Department of Physics, McGill University, Montréal, QC H3A 2T8, Canada
+                                                                    14
+                                                                       Department of Physics, Colorado School of Mines, Golden, Colorado 80401, USA
+                                                                                 15
+                                                                                    Helmholtz Forschungsakademie Hessen für FAIR (HFHF),
+                                                              GSI Helmholtzzentrum für Schwerionenforschung, Campus Gießen, 35392 Gießen, Germany
+                                                              16
+                                                                 School of Physics and Microelectronics, Zhengzhou University, Zhengzhou 4500001, China
+                                                   17
+                                                      Department of Physics and Astronomy, University of Victoria, Victoria, British Columbia V8P 5C2, Canada
+                                                                                                     (Dated: March 22, 2022)
+                                                            Nuclear properties across the chart of nuclides are key to improving and validating our under-
+                                                         standing of the strong interaction in nuclear physics. We present high-precision mass measurements
+                                                         of neutron-rich Fe isotopes performed at the TITAN facility. The multiple-reflection time-of-flight
+                                                         mass spectrometer (MR-ToF-MS), achieving a resolving power greater than 600 000 for the first
+                                                         time, enabled the measurement of 63−70 Fe, including first-time high-precision direct measurements
+                                                         (δm/m ∼ 10−7 ) of 68−70 Fe, as well as the discovery of a long-lived isomeric state in 69 Fe. These
+                                                         measurements are accompanied by both mean-field and ab initio calculations using the most recent
+                                                         realizations which enable theoretical assignment of the spin-parities of the 69 Fe ground and isomeric
+                                                         states. Together with mean-field calculations of quadrupole deformation parameters for the Fe iso-
+                                                         tope chain, these results benchmark a maximum of deformation in the N = 40 island of inversion
+                                                         in Fe, and shed light on trends in level densities indicated in the newly-refined mass surface.
+
+
+                                              The evolution of nuclear structure away from stability             When filling orbitals in between spherical shell clo-
+                                           is a primary focus of low-energy nuclear physics. This             sures, we enter an increased level-density zone with shell-
+                                           concerns the change in nuclear stability with proton num-          energies privileging non-zero quadrupole deformation, a
+                                           ber, Z, and/or neutron number, N , departing from the              natural degree of freedom in the mean-field approach.
+                                           spherical-shape (‘magic’) shell-closures at 2, 8, 20, 28,          Within the spherical shell-model, one expresses the same
+                                           50, 82 and 126. Among the most powerful theoretical                via an increase of the B(E2), and/or lowering the first
+                                           approaches are the nuclear mean-field and the spherical            excited I π = 2+ energies. Both can be seen as differ-
+                                           shell model. Underlying the magic spherical shell clo-             ing language for the same physics content of mean-field
+                                           sures, we find the single-nucleon energy levels with an            deformation. The region around N = 40 has gained in-
+                                           ordering, as shown e.g. in Fig. 4.4 of [1]. For orbitals           terest due to the presence of such phenomena [3–6] as
+                                           between Z = 20 and Z = 50, we find the following order:            potential indicators of deformation and inversion.
+                                           1f7/2 , 2p3/2 , 1f5/2 , 2p1/2 and 1g9/2 .                             To examine the single-neutron spectrum in the vicin-
+                                              Within this terminology, certain variations in the en-          ity of N = 40, we have calculated single particle energies
+                                           ergies of the above order are called inversions. Groups of         as shown in Fig 1. Here we follow the state of the art
+                                           nuclei for which such a different order applies are referred       phenomenological realization of the universal mean field
+                                           to as Islands of Inversion; they are often signaled by an          approach [7], where one set of parameters is common
+                                           approaching of levels as functions of Z and/or N , per-            for the whole nuclear chart, parametric correlations of
+                                           mitting increased neutron/proton excitations associated            the modeling are analyzed and removed according to the
+                                           with islands of inversion [2].                                     mathematical Inverse Problem Theory. The approach of
+                                                                                                                                                               2
+
+                                                                                                     These results are interpreted in terms of mean-field calcu-
+
+
+
+
+      Neutron Energies [MeV]
+                                                                                             2d3/2   lations employing recent ‘universal’ Woods-Saxon Hamil-
+                                 0   1f5/2                                                   1g7/2
+                                -2   2p1/2                                                   3s1/2   tonian [7] and results from the newly developed multi-
+                                -4                                       50
+                                     2p3/2                                                   2d5/2   shell valence-space in-medium similarity renormalization
+                                -6
+                                -8                                                           1g9/2   group (VS-IMSRG) [18].
+                               -10
+                                     1f7/2                28                                 2p1/2      Fe mass measurements were performed at TRIUMF’s
+                                     1d3/2
+                               -12                                                           1f5/2
+                                                                                                     Ion Trap for Atomic and Nuclear science (TITAN) [19].
+                                     2s1/2
+                               -14                                                           2p3/2
+                                                    ISLAND                                           Fe isotopes were produced at TRIUMF’s Isotope Sepa-
+                                                       of           “ NORMAL ” ZONE
+                                                  INVERSION
+                                                                                                     rator and Accelerator (ISAC) [20], where a 480 MeV, 20
+                                             20     22    24   26   28        30   32   34           µA proton beam was impinged on a UCX target. Reac-
+                                                         Proton Number Z                             tion products were surface ionized by a hot Re ion source.
+                                                                                                     Further ionization of Fe isotopes was achieved via TRI-
+FIG. 1. Neutron energies based on the Universal Woods-                                               UMF’s resonant ionization laser ion source (TRILIS), us-
+Saxon Hamiltonian from [7] along N = 40 for spherical shape                                          ing a two-step resonant laser excitation scheme [21]. This
+nuclei; solid (dashed) lines stand for positive (negative) parity                                    Fe-specific scheme, used here for the first time, allowed
+orbitals. The close approach of orbitals 2p1/2 and 1f5/2 at                                          for increased yields by at least two to three orders of mag-
+Z = 26 defines a zone of nuclei usually referred to as an
+                                                                                                     nitude of Fe ions of interest and confirmed the presence
+“island of inversion”.
+                                                                                                     of Fe species in spectra, as seen in Fig. 2.
+                                                                                                        Ionized beams were sent to a mass separator (R =
+                                                                                                     2000) which removed non-isobaric products. The iso-
+the 2p1/2 and 1f5/2 levels at Z = 26 impacts the ground-                                             baric beam was then transported to the TITAN facility,
+state structures of nuclei in the two zones, ‘inversion’ and                                         where it was cooled and bunched via the TITAN radio-
+‘normal’, in different manners, highlighted by the struc-                                            frequency quadrupole (RFQ) cooler and buncher [22].
+ture differences of the two-body matrix elements of the                                              Cooled ion bunches were sent to the TITAN MR-ToF-
+residual interactions, collective excitation energies and                                            MS [17] for mass measurement.
+decay strengths. This region has been termed N = 40                                                     The MR-ToF-MS determines the masses of ions via
+Island of Inversion in shell-model literature.                                                       their time-of-flight over a given path and kinetic en-
+   Experiments in this neutron-rich Z = 24 − 28 region                                               ergy [23–25]. After cooling and injection in the sys-
+have been challenging, in large part due to elemental pro-                                           tem, bunches underwent between 974 to 1008 isochronous
+duction difficulties. ISOL-type facilities have historically                                         turns between electrostatic mirrors for a total time-of-
+not been considered viable options for the production of                                             flight of ∼ 16 ms before ejection onto a MagneToF detec-
+transition metals [8, 9].                                                                            tor [26] for time-of-flight detection. To measure and de-
+   Despite experimental challenges, many measurements                                                tect masses of very low signal-to-background ratios (< 1
+have played a role in probing the nuclear structure of this                                          to 10−4 ), mass-selective re-trapping was employed [27–
+region [10, 11]. Large B(E2; 0+ → 2+ ) [12], increasing                                              29].
+charge radii [13] and increasing E(4+ )/E(2+ ) ratios [14]                                              Overall, the measurement process ran with a cycle time
+have all been interpreted as stemming from the presence                                              of ∼ 33 ms, yielding mass resolutions of R > 600 000,
+of deformed nuclei due to neutron excitations into intrud-                                           the highest achieved with the TITAN MR-ToF-MS. This
+ing orbitals, indicative of an island of inversion. On the                                           high resolving powers allowed for separation of a ∼ 200
+mass measurement front, previous studies show a flat-                                                keV isomeric state in 69 Fe as shown in Fig. 3.
+tening behavior in the two-neutron separation energies                                                  Time-of-flight spectra were converted to mass spectra
+along the Cr and Mn isotopes [6, 15]. This is often inter-                                           via the relationship: mion /q = C(tion − t0 )2 , where t0
+preted as indicative of increasing deformation. For the                                              is 0.16 µs as determined offline and C is a calibration
+Fe isotopes, though data on masses are available, pre-                                               factor determined from a high-statistics, well-known ref-
+cisions pail in comparison to neighboring isotope chains                                             erence ion in each spectrum as listed in Table I. To ac-
+in the region. Current low resolution experimental data                                              count for time-dependent drifts, a time-resolved calibra-
+suggests maximum collectivity is reached at N = 42 [16],                                             tion (TRC) was performed [30] using the mass data ac-
+but greater precisions are needed to make definitive con-                                            quisition software package [31]. Peak centroids were de-
+clusions.                                                                                            termined by fitting hyper-EMG functions [32] using the
+   In this article, we present precision mass measurements                                           emgfit Python wrapper [33]. Statistical uncertainties
+of 63−70 Fe from the TITAN Multiple-Reflection Time-of-                                              are generated based on techniques described in [30, 33].
+Flight Mass Spectrometer (MR-ToF-MS) [17], including                                                 Systematic uncertainties of the MR-ToF-MS system are
+the first high-precision (δm/m ∼ 10−7 ) direct measure-                                              described in detail in [30, 34], and total to a value of
+ments of 68−70 Fe. This represents the first large scale                                             ∼ 8.6 × 10−8 . This uncertainty is dominated by the un-
+investigation of such neutron-rich Fe at an ISOL facil-                                              certainties due to ion-ion interactions (3.3 × 10−8 per
+ity, supported by resonant laser ion source development.                                             detected ion), TRCs (∼ 3.7 × 10−8 ), and the non-ideal
+                                                                                                                                                                                 3
+
+
+
+
+                                                                   FIG. 4. Experimental quadrupole deformation for Fe isotopes
+                                                                   from [39] in comparison to theoretical calculations.
+
+FIG. 2. A portion of the mass spectra at A = 67 with TRILIS                                       0   d5/2; 5/2                                52
+lasers on and off. A factor 4.5 count increase in the leftmost                                   -1   g9/2; 1/2                                            50        g9/2; 1/2
+
+
+
+
+                                                                       Neutron Energies [MeV]
+peak with lasers unambiguously confirms its identity as 67 Fe.                                   -2   g9/2; 3/2          50
+                                                                                                                                               48                    g9/2; 7/2
+                                                                                                 -3   g9/2; 5/2                                                      f5/2; 5/2
+                                                                                                      g9/2; 7/2                               46                     p1/2; 1/2
+                                                                                                 -4                                                             42
+                                                                                                      f5/2; 1/2                                                      g9/2; 5/2
+                                                                                                 -5                      40                          40
+                                                                                                      g9/2; 9/2                                                      f5/2; 3/2
+                                                                                                                                                                38
+                                                                                                 -6   f5/2; 3/2                                                      g9/2; 3/2
+                                                                                                                                         34
+                                                                                                 -7   p1/2; 1/2          32                                          p3/2; 3/2
+                                                                                                      f5/2; 5/2                                                      g9/2; 1/2
+                                                                                                 -8                                                 30
+                                                                                                      p3/2; 1/2                                                      f5/2; 1/2
+                                                                                                 -9   p3/2; 3/2                                                      p3/2; 1/2
+                                                                                                -10
+                                                                                                                         28                                          f7/2; 7/2
+                                                                                                -11
+                                                                                                                                                          26
+                                                                                                -12
+                                                                                                              -0.10 -0.05 0.00 0.05 0.10 0.15 0.20 0.25 0.30
+                                                                          68
+                                                                          26Fe42                                              Deformation α20
+
+
+
+FIG. 3. A portion of the mass spectra at A = 69. The               FIG. 5. Mean field single-particle neutron energies obtained
+identified mass species are labeled. In the inset, 69 Fe and the   with the Woods-Saxon Hamiltonian from [7], showing neutron
+newly discovered 69m Fe are shown.                                 orbital patterns in 63−69 Fe nuclei. Note that p1/2 and f5/2
+                                                                   orbitals, placed between N = 32 and N = 40 occupations,
+                                                                   are nearly degenerate at α20 ≈ 0.
+
+
+switching of mirrors (7.0 × 10−8 ). For 67 Fe, the presence
+of underlying counts of 48 Sc19 F had to be considered, as
+shown in Fig. 2. Therefore, an uncertainty of 6.7 keV              is unexpected given their presence in the other odd-even
+was added in quadrature, following the prescription in             Fe isotopes. In both experiments, the known 387 keV
+[30] for the treatment of overlapping peaks. In the case           isomeric state in 67 Fe is too short lived (t1/2 = 75µs) to
+of 70 Fe, where a doubly-charged reference ion was used,           have been measured with the used techniques.
+an uncertainty of 3.8 keV was added in quadrature to                  Alongside high-precision ground state mass measure-
+account for differences in peak shape between singly and           ments, a long-lived isomeric state in 69 Fe was discov-
+doubly-charged ions.                                               ered, and evaluated with excitation energy of Ex =
+   Table I reports the masses of all measured Fe isotopes,         222(14) keV, see Fig. 3. This identification is strength-
+as well their mass excesses as found in literature. The            ened by the observation of the well-known isomeric state
+masses of 63−66 Fe have been well-established, and our ex-         in 65m Fe, whose excitation energy was determined to be
+perimental results are in agreement (< 0.6σ) with these            Ex = 397(11) keV, in excellent agreement with literature
+values. 68,69,70 Fe constitute the first direct mass measure-      [37]. This represents another odd-even isomer in the Fe
+ments with precisions of δm/m ∼ 10−7 , with previous               isotope chain. In order to estimate the half-life of the
+measurements done via TOF-Bρ mass spectrometry [16].               new isomeric state, a storage time measurement was per-
+The case of 67 Fe is notable, as our results deviate from a        formed, similar to [38], which suggests a half-life on the
+recent Penning trap mass measurement at JYFLTRAP                   order of 100 − 200 ms. The detected isomer-ground state
+[35] by ∼ 32σ. As seen in Fig. 2, our identification of            pairs for 65 Fe and 69 Fe had isomer-to-ground count ratios
+67
+   Fe is confirmed with the species-specific resonant laser        of 3.31(3) and 1.33(17), respectively. It is not possible to
+excitation scheme via a factor 4.5 count increase of the           deduce the structure of 69 Fe states from our experiment
+Fe peak. The mass value reported by [35] coincides with            since the spin-parity assignments are not known. We pro-
+the 48 Ca19 F peak, which showed no statistically signifi-         pose an interpretation based on mean-field calculations
+cant count change with lasers. Given the expected count            and the properties of the sequence of 63−69 Fe isomers,
+increase of Fe species with lasers, our data does not in-          where experimental spin-parity assignments remain in-
+dicate the presence of a long-lived isomer in 67 Fe, which         conclusive past 65 Fe.
+                                                                                                                               4
+
+
+TABLE I. Results of the mass measurements performed, compared to the values recommended by AME2020 [36] for 63−67 Fe
+and values from [16] for 68−70 Fe. Values with a superscript D are unused in the mass calculation in [36]. We also provide the
+mass ratio (mionic,IOI /mionic,ref ) between the ionic masses of the ion of interest (IOI) and the reference ion. All mass values
+are in keV.
+         p All Fe 2isotopes were measured as singly-charged ions. Uncertainties presented are total uncertainties calculated as
+            2 +σ
+σtotal = σsys      stat
+
+                    Nuclide Mass Excess Literature Difference           Reference Ion     Mass Ratio
+                     63                                                  44
+                        Fe -55635.4(5.4) -55635.6(4.3) -0.3 (6.9)           Ca 19 F + 0.999 792 4940 (931)
+                     64                                                  48
+                        Fe -54970.0(5.3) -54969.6(5.0) 0.5 (7.3)            Ti 16 O + 0.999 979 3643 (887)
+                     65                                                  46
+                        Fe -51218.7(8.4) -51217.9(5.1) 0.8 (9.8)            Ti 19 F + 0.999 915 835 (144)
+                    65m                                                  46
+                         Fe -50821.4(7.7) -50823.9(7.2) -2.5(10.5)          Ti 19 F + 0.999 922 402 (133)
+                     66                                                  50
+                        Fe -50061 (10) -50067.8(4.1) -6.9(11.0)             Ti 16 O + 1.000 107 763 (165)
+                     67                                                  48
+                        Fe -46014.8(8.7) -45708.4(3.8) 306.3(9.5)           Ti 19 F + 1.000 071 788 (140)
+                     68
+                        Fe -44100.9(5.6) -44360(320)D -259 (320)            68
+                                                                               Ga +   1.000 371 3423 (916)
+                     69
+                        Fe -39504 (11) -40270(400)D -767 (400)           50
+                                                                            Ti 19 F + 1.000 216 864 (164)
+                    69m                                                  50
+                         Fe -39281.7(9.1)      –             –              Ti 19 F + 1.000 220 318 (142)
+                     70
+                        Fe -37053 (12) -37710(490)D -657 (490)            140
+                                                                               Ba 2+  1.000 085 987 (213)
+
+
+   Fig 1 shows the transition into the N = 40 Island              could decay via an E2 transition. Given Eγ = 222 keV,
+of Inversion, seen, for example, in the approaching of            our elementary Weisskopf modeling indicates the M 4 de-
+the 2p1/2 and 1f5/2 levels in spherical nuclei. However,          cay is most likely for a long-lived isomer given the Woods-
+known equilibrium shapes across N = 40 [39] are all               Saxon diagram expectations and our measured half-life.
+                                                                                                             π
+non-spherical and manifest systematically prolate shapes,         Thus a tentative spin assignment of Ii.s.     = 9/2+ is fa-
+which will further shift the corresponding energy lev-            vored.
+els. We performed large-scale mean-field calculations,                To confirm our spin-parity assignment methodology,
+employing the ‘universal’ Woods-Saxon Hamiltonian [7],            we checked the N = 41st nucleon configuration in 69 Ni,
+and extracted deformation and single-particle energy lev-         taking into account that, according to our calculations,
+els. Our calculations are in good agreement with known            68
+                                                                     Ni and 70 Ni are almost spherical. At small deformation,
+experimental deformations across N = 40 and predict               α20 < 0.1, the 41st neutron occupies the g9/2 orbital; ex-
+a return to sphericity approaching N = 50, as shown                                π
+                                                                  perimentally, Ig.s.  = 9/2+ is in agreement with our argu-
+in Fig. 4. The trends at N = 40 deviate from FRDM                 ments. The lowest lying excited states have I π = 1/2−
+[40] and HFB [41] calculations. In Fig. 5 we show the             and 5/2− , again compatible with the near degeneracy of
+single-particle neutron energies for different quadrupole         the p1/2 and f5/2 orbitals in Fig. 5.
+deformations α20 .
+                                                                      Fig. 6 shows the two-neutron separation energies (S2n )
+   In 65 Fe, the experimental Ig.s.
+                                  π
+                                      = (1/2− ) [37] corre-       for the Z = 24 − 28 isotopes, defined as: S2n (N, Z) =
+                    th
+sponds to the 39 neutron occupying the p1/2 -orbital              m(N − 2, Z) + 2mn − m(N, Z), with m(N, Z) the mass
+very close to the N = 40 gap at α20 ∼ 0.20, as in Fig. 5.         excess and mn the mass of the neutron. Our results show
+       π
+The Ii.s. = (9/2+ ) isomer at 402 keV corresponds to the          an upward curvature in the S2n trend in the Fe isotope
+                                               π
+first excited orbital, g9/2 , and the nearby Ii.s.  = (5/2− )     chain up until N = 41. Also shown is the (δ2n  ∗
+                                                                                                                    ), given as:
+at 397 keV to f5/2 .                                                ∗
+                                                                  δ2n = S2n (N − 2, Z) − S2n (N, Z). As a pseudo-derivative
+                                                                                 ∗
+   Experimentally, the 41st neutron in 67 Fe has an uncer-        of S2n , low δ2n  values decreasing towards zero indicate a
+tain spin-parity assignment, either 5/2+ or 7/2+ [37], in         flattening in S2n , whereas a sharp peak indicates a steep
+                π
+conflict with Ig.s.  = 1/2− together with 5/2− at 366.4           drop-off in S2n at N − 2. Such sharp peaks, when at
+keV proposed in [42]. The latter assignments are in good          even neutron numbers, are typically indicative of bigger
+qualitative correspondence with the closeness of p1/2 and         energy level gaps [44]. The local maximum at N = 43,
+f5/2 orbitals at α20 ∼ 0.20.                                      as opposed to N = 42, therefore indicates the absence
+   According to our calculations, 68 Fe and 70 Fe are             of a large level gap for Fe at N = 40. The neutron
+strongly quadrupole deformed, in agreement with the ex-           pairing gap (Pn ) is also shown, given as: Pn (N, Z) =
+perimental value α20 = 0.283 for 68 Fe [39]. From the per-        (−1)N [B(N + 1, Z) + B(N − 1, Z) − 2B(N, Z)]/2, where
+spective in Fig. 5, at α20 exceeding 0.20, the 43rd neutron       B(N, Z) is the binding energy for which we use a posi-
+in 69 Fe occupies the p1/2 orbital, with the closely-lying        tive sign convention. Our high-precision results show a
+f5/2 and g9/2 orbitals giving rise to I π = 5/2− and 9/2+         smooth reduction in the odd-even staggering of the pair-
+excited states. Assuming decays are via γ-deexcitations           ing gap as N = 42 is approached, in contrast to previous
+given global isomeric properties [43] and preexisting data        results from [35] and [16].
+                                                  π
+in the Fe chain [37], the isomeric candidate Ii.s.   = 9/2+           To further interpret the refined mass surface around
+would decay via an M 4 transition, whereas the 5/2−               N = 40, we compare the trends with trends in de-
+                                                                                                                          5
+
+                                                                veal the deformation maximum point in the Fe isotope
+                                                                chain. In comparison, here the FRDM [40] and HFB [41]
+                                                                calculations follow the refined S2n trend with only small
+                                                                fluctuations, despite predicting nearly spherical shapes
+                                                                for the Fe nuclei across N = 40.
+                                                                   To examine the results within a different theoretical
+                                                                framework, we present ab initio predictions using VS-
+                                                                IMSRG [46–48] calculations. We use the 1.8/2.0(EM)
+                                                                NN+3N interaction [49, 50], which globally predicts
+                                                                ground-state energies at least to the 132 Sn region [45, 51,
+                                                                52]. In particular, separation energies below and above
+                                                                the N = 40 Island of Inversion region [15, 44, 53, 54]
+                                                                have generally been well reproduced. Following the 0~ω
+                                                                approach in [45], we take a pf and sdg neutron va-
+                                                                lence space below and above N = 40, respectively. This
+                                                                method, however, makes predictions across N = 40 dif-
+                                                                ficult. To obtain a more reliable description across the
+                                                                N = 40 gap, we employ the newly developed multi-shell
+                                                                (MS) approach [18], where we take a neutron p1/2 , p3/2 ,
+                                                                f5/2 , g9/2 space above a 48 Ca core. The resulting valence-
+                                                                space Hamiltonians were diagonalized with the KSHELL
+                                                                code [55]. S2n values from the two prescriptions are
+                                                                shown in Fig. 6.
+                                                                   Both methods show an offset compared to the exper-
+                                                                imental S2n beyond N > 35, also observed in Cr [15].
+                                                                The behavior is a consequence of the negligence of many-
+                                                                body correlations beyond the VS-IMSRG(2) approxima-
+                                                                tion [47] and implies an enhancement in collectivity be-
+                                                                yond N > 35, in agreement with our mean field cal-
+                                                                culations. The discrepant point at N = 40 (N = 41
+                                                                for the 0~ω calculations) is an artifact of continuations
+                                                                due to remaining mismatched pf and sdg neutron va-
+FIG. 6. (Top) A graph of the S2n in the Z = 24 − 28 isotope
+chains based on mass values from [36] and [16], and 63−70 Fe
+                                                                lence spaces. Nonetheless, the MS values display similar
+mass measurements from this work. Of note, the new high-        trends to the experimental mass surface. Though there is
+precision TITAN measurements reach as far as the previous       still a deviation between our experimental results and the
+                                                       ∗
+ToF-Bρ results from [16]. (Middle top) A graph of the δ2n for   MS calculations, significant improvement is shown over
+the Fe isotope chain, showing a minimum at N = 41. (Middle      the previous 0~ω VS-IMSRG calculation method. This
+bottom) A graph of the pairing gap (Pn ) from three-point       paves the way towards a complete ab initio picture of the
+binding-energy differences for the Fe isotopes. (Bottom) A      N = 40 Island of Inversion.
+graph of Fe S2n experimental values compared to theoretical
+calculations for VS-IMSRG results from [45] (0~ω) and this         In conclusion, we have presented the measurements of
+work (MS). The discrepant points at N = 40 (MS) and N =         neutron-rich Fe isotopes performed at the TITAN facility
+41 (0~ω) are shown for completeness, despite the fact they      using its MR-ToF-MS. These results represent a signifi-
+are artifacts of mismatched neutron valence spaces.             cant increase in precision for three first-time direct mass
+                                                                measurements of a precision ∼ 10−7 , and include the dis-
+                                                                covery of a new long-lived odd-even isomer, accomplished
+                                                                with the first-time use of Fe beams at an ISOL facility.
+formations in the Fe isotope chain, shown in Fig. 4.            The pairing of the highly-efficient TITAN MR-ToF-MS
+Our calculations predict the onset of quadrupole equilib-       system with an Fe specific laser ionization scheme en-
+rium deformations beginning at 60 Fe with α20 = 0.20,           abled the reach of exotic Fe isotopes comparable to that
+followed by α20 = 0.20, 0.22, 0.26, 0.26, 0.25 and              of the NSCL ToF-Bρ measurements, paving the way for
+0.21 for 62,64,66,68,70,72 Fe, respectively. The maximum        future high-precision mass campaigns. These measure-
+quadrupole deformation occurs between 66 Fe and 68 Fe           ments, together with the pairing of coherent interpreta-
+(i.e. N = 40 and N = 42). This corresponds with the             tions employing state-of-the-art mean-field and ab initio
+ ∗
+δ2n  minimum at N = 41, indicating the maximum level            calculations, refine our understanding of nuclear struc-
+density, and therefore maximum deformation, is corre-           ture around the N = 40 Island of Inversion, and establish
+lated to the minimum change in S2n . These results re-          a deformation maximum point in the Fe isotope chain.
+                                                                                                                                   6
+
+Further spectroscopic data are needed to experimentally              [3] M. Hannawald, T. Kautzsch, A. Wöhr, W. B. Walters,
+determine the spin of the newly discovered 69 Fe isomer.                 K.-L. Kratz, V. N. Fedoseyev, V. I. Mishin, W. Böhmer,
+Nonetheless, the connection of the mass surface to nu-                   B. Pfeiffer, V. Sebastian, Y. Jading, U. Köster, J. Lettry,
+clear deformation showcases the importance of nuclear                    H. L. Ravn, and the ISOLDE Collaboration, Decay of
+                                                                         Neutron-Rich Mn Nuclides and Deformation of Heavy
+masses in the search for deformation across all regions of               Fe Isotopes, Phys. Rev. Lett. 82, 1391 (1999).
+the nuclear chart. In particular, more neutron-rich pre-             [4] O. Sorlin, C. Donzaud, F. Nowacki, J. C. Angélique,
+cision mass measurements in the Z = 24 − 28 region are                   F. Azaiez, C. Bourgeois, V. Chiste, Z. Dlouhy, S. Grévy,
+needed to resolve nuclear structure effects as N = 50 is                 D. Guillemaud-Mueller, F. Ibrahim, K.-L. Kratz, M. Le-
+approached.                                                              witowicz, S. M. Lukyanov, J. Mrasek, Y.-E. Penionzhke-
+                                                                         vich, F. de Oliveira Santos, B. Pfeiffer, F. Pougheon,
+   The authors would like to thank S. R. Stroberg for the
+                                                                         A. Poves, M. G. Saint-Laurent, and M. Stanoiu, New
+imsrg++ code [56] used to perform VS-IMSRG calcula-                      region of deformation in the neutron-rich 60   24 Cr36 and
+tions and J. Lassen and the laser ion source group at                    62
+                                                                         24 Cr38 , The European Physical Journal A - Hadrons and
+TRIUMF for their development of the Fe laser scheme.                     Nuclei 16, 55 (2003).
+This work was supported by the Natural Sciences and                  [5] A. Gade, R. V. F. Janssens, T. Baugher, D. Bazin, B. A.
+Engineering Research Council (NSERC) of Canada un-                       Brown, M. P. Carpenter, C. J. Chiara, A. N. Deacon,
+der grants SAPIN-2018-00027 and RGPAS-2018-522453,                       S. J. Freeman, G. F. Grinyer, C. R. Hoffman, B. P. Kay,
+                                                                         F. G. Kondev, T. Lauritsen, S. McDaniel, K. Meierbach-
+and by the National Research Council (NRC) of Canada
+                                                                         tol, A. Ratkiewicz, S. R. Stroberg, K. A. Walsh, D. Weis-
+through TRIUMF, the Polish National Science Centre                       shaar, R. Winkler, and S. Zhu, Collectivity at N = 40 in
+under Contract No. 2016/21/B/ST2/01227, the Polish-                      neutron-rich 64 Cr, Phys. Rev. C 81, 51304 (2010).
+French COPIN-IN2P3 collaboration agreement under                     [6] S. Naimi, G. Audi, D. Beck, K. Blaum, C. Böhm,
+project numbers 04-113 and 05-119 and COPIGAL 2020,                      C. Borgmann, M. Breitenfeldt, S. George, F. Her-
+the UKRI Science and Technology Facilities Council                       furth, A. Herlert, A. Kellerbauer, M. Kowalska, D. Lun-
+(STFC) grant No. ST/P004008/1, the U.S. Department                       ney, E. Minaya Ramirez, D. Neidherr, M. Rosenbusch,
+                                                                         L. Schweikhard, R. N. Wolf, and K. Zuber, Surveying the
+of Energy, Office of Science, Office of Nuclear Physics
+                                                                         N = 40 island of inversion with new manganese masses,
+under grant DE-FG02-93ER40789, and the German Re-                        Phys. Rev. C 86, 14325 (2012).
+search Foundation (DFG), grant No. SCHE 1969/2-1, by                 [7] A. Gaamouci, I. Dedes, J. Dudek, A. Baran, N. Ben-
+the German Federal Ministry for Education and Research                   hamouda, D. Curien, H. L. Wang, and J. Yang, Exotic
+(BMBF), grant No. 05P19RGFN1 and 05P21RGFN1,                             toroidal and superdeformed configurations in light atomic
+by the Hessian Ministry for Science and Art through the                  nuclei: Predictions using a mean-field Hamiltonian with-
+LOEWE Center HICforFAIR, by the JLU and GSI un-                          out parametric correlations, Phys. Rev. C 103, 54311
+                                                                         (2021).
+der the JLU-GSI strategic Helmholtz partnership agree-
+                                                                     [8] R. Kirchner, K. Burkard, W. Hüller, and O. Klepper, Ion
+ment. Support from the National Natural Science Foun-                    source development for the on-line isotope separator at
+dation of China, grant No. 11975209, and the Physics                     GSI, Nuclear Inst. and Methods in Physics Research, B
+Research and Development Program of Zhengzhou Uni-                       70, 56 (1992).
+versity, grant No. 32410017 is acknowledged. Compu-                  [9] U. Köster, P. Carbonez, A. Dorsival, J. Dvorak, R. Eich-
+tations were performed with an allocation of computing                   ler, S. Fernandes, H. Frånberg, J. Neuhausen, Z. Novack-
+resources on Cedar at WestGrid and Compute Canada,                       ova, R. Wilfinger, and A. Yakushev, (Im-)possible ISOL
+                                                                         beams, The European Physical Journal Special Topics
+and on the Oak Cluster at TRIUMF managed by the
+                                                                         150, 285 (2007).
+University of British Columbia department of Advanced               [10] M. Block, C. Bachelet, G. Bollen, M. Facina, C. M.
+Research Computing (ARC).                                                Folden, C. Guénaut, A. A. Kwiatkowski, D. J. Morrissey,
+                                                                         G. K. Pang, A. Prinke, R. Ringle, J. Savory, P. Schury,
+                                                                         and S. Schwarz, Discovery of a Nuclear Isomer in 65 Fe
+                                                                         with Penning Trap Mass Spectrometry, Phys. Rev. Lett.
+                                                                         100, 132501 (2008).
+  ∗
+     Corresponding author: wporter@triumf.ca                        [11] R. Ferrer, M. Block, C. Bachelet, B. R. Barquest,
+  †
+     Current address: Department of Physics and Astron-                  G. Bollen, C. M. Campbell, M. Facina, C. M. Folden,
+     omy, Appalachian State University, Boone, North Car-                C. Guénaut, A. A. Kwiatkowski, D. L. Lincoln, D. J.
+     olina 28608, USA                                                    Morrissey, G. K. Pang, A. M. Prinke, R. Ringle, J. Sa-
+ [1] W. Hornyak, Nuclear Structure (Academic Press, 1975).               vory, P. Schury, and S. Schwarz, Penning trap mass
+ [2] J. Ljungvall, A. Görgen, A. Obertelli, W. Korten,                  spectrometry of neutron-rich Fe and Co isotopes around
+     E. Clément, G. de France, A. Bürger, J.-P. Delaroche,             N = 40 with the LEBIT mass spectrometer, Phys. Rev.
+     A. Dewald, A. Gadea, L. Gaudefroy, M. Girod, M. Hack-               C 81, 44318 (2010).
+     stein, J. Libert, D. Mengoni, F. Nowacki, T. Pissulla,         [12] W. Rother, A. Dewald, H. Iwasaki, S. M. Lenzi,
+     A. Poves, F. Recchia, M. Rejmund, W. Rother, E. Sahin,              K. Starosta, D. Bazin, T. Baugher, B. A. Brown,
+     C. Schmitt, A. Shrivastava, K. Sieja, J. J. Valiente-               H. L. Crawford, C. Fransen, A. Gade, T. N. Ginter,
+     Dobón, K. O. Zell, and M. Zielińska, Onset of collectivity        T. Glasmacher, G. F. Grinyer, M. Hackstein, G. Ilie,
+     in neutron-rich Fe isotopes: Toward a new island of in-             J. Jolie, S. McDaniel, D. Miller, P. Petkov, T. Pissulla,
+     version?, Phys. Rev. C 81, 61301 (2010).                            A. Ratkiewicz, C. A. Ur, P. Voss, K. A. Walsh, D. Weis-
+                                                                                                                               7
+
+     shaar, and K.-O. Zell, Enhanced Quadrupole Collectivity           precision with TITAN, International Journal of Mass
+     at N = 40: The Case of Neutron-Rich Fe Isotopes, Phys.            Spectrometry 251, 198 (2006).
+     Rev. Lett. 106, 22502 (2011).                                [20] G. C. Ball, G. Hackman, and R. Krücken, The TRIUMF-
+[13] H. Heylen, C. Babcock, R. Beerwerth, J. Billowes, M. L.           ISAC facility: two decades of discovery with rare isotope
+     Bissell, K. Blaum, J. Bonnard, P. Campbell, B. Cheal,             beams, Physica Scripta 91, 93002 (2016).
+     T. Day Goodacre, D. Fedorov, S. Fritzsche, R. F. Gar-        [21] J. Lassen, R. Li, S. Raeder, X. Zhao, T. Dekker,
+     cia Ruiz, W. Geithner, C. Geppert, W. Gins, L. K.                 H. Heggen, P. Kunz, C. D. P. Levy, M. Mostamand,
+     Grob, M. Kowalska, K. Kreim, S. M. Lenzi, I. D.                   A. Teigelhöfer, and F. Ames, Current developments with
+     Moore, B. Maass, S. Malbrunot-Ettenauer, B. Marsh,                TRIUMF’s titanium-sapphire laser based resonance ion-
+     R. Neugart, G. Neyens, W. Nörtershäuser, T. Otsuka,             ization laser ion source, Hyperfine Interactions 238, 33
+     J. Papuga, R. Rossel, S. Rothe, R. Sánchez, Y. Tsun-             (2017).
+     oda, C. Wraith, L. Xie, X. F. Yang, and D. T. Yordanov,      [22] T. Brunner, M. J. Smith, M. Brodeur, S. Ettenauer,
+     Changes in nuclear structure along the Mn isotopic chain          A. T. Gallant, V. V. Simon, A. Chaudhuri, A. Lapierre,
+     studied via charge radii, Phys. Rev. C 94, 54321 (2016).          E. Mané, R. Ringle, M. C. Simon, J. A. Vaz, P. Delheij,
+[14] C. Santamaria, C. Louchart, A. Obertelli, V. Werner,              M. Good, M. R. Pearson, and J. Dilling, TITAN’s digital
+     P. Doornenbal, F. Nowacki, G. Authelet, H. Baba,                  RFQ ion beam cooler and buncher, operation and per-
+     D. Calvet, F. Château, A. Corsi, A. Delbart, J.-M.               formance, Nuclear Instruments and Methods in Physics
+     Gheller, A. Gillibert, T. Isobe, V. Lapoux, M. Mat-               Research, Section A: Accelerators, Spectrometers, Detec-
+     sushita, S. Momiyama, T. Motobayashi, M. Niikura,                 tors and Associated Equipment 676, 32 (2012).
+     H. Otsu, C. Péron, A. Peyaud, E. C. Pollacco, J.-Y.         [23] H. Wollnik and M. Przewloka, Time-of-flight mass spec-
+     Roussé, H. Sakurai, M. Sasano, Y. Shiga, S. Takeuchi,            trometers with multiply reflected ion trajectories, Inter-
+     R. Taniuchi, T. Uesaka, H. Wang, K. Yoneda, F. Browne,            national Journal of Mass Spectrometry and Ion Processes
+     L. X. Chung, Z. Dombradi, S. Franchoo, F. Giacoppo,               96, 267 (1990).
+     A. Gottardo, K. Hadynska-Klek, Z. Korkulu, S. Koyama,        [24] W. R. Plaß, T. Dickel, and C. Scheidenberger, Multiple-
+     Y. Kubota, J. Lee, M. Lettmann, R. Lozeva, K. Matsui,             reflection time-of-flight mass spectrometry, International
+     T. Miyazaki, S. Nishimura, L. Olivier, S. Ota, Z. Pa-             Journal of Mass Spectrometry 349-350, 134 (2013).
+     tel, N. Pietralla, E. Sahin, C. Shand, P.-A. Söderström,   [25] M. Reiter, S. A. S. Andrés, J. Bergmann, T. Dickel,
+     I. Stefan, D. Steppenbeck, T. Sumikama, D. Suzuki,                J. Dilling, A. Jacobs, A. Kwiatkowski, W. Plaß, C. Schei-
+     Z. Vajta, J. Wu, and Z. Xu, Extension of the N = 40               denberger, D. Short, C. Will, C. Babcock, E. Dunling,
+     Island of Inversion towards N = 50: Spectroscopy of               A. Finlay, C. Hornung, C. Jesch, R. Klawitter, B. Kootte,
+     66
+        Cr, 70,72 Fe, Phys. Rev. Lett. 115, 192501 (2015).             D. Lascar, E. Leistenschneider, T. Murböck, S. Paul,
+[15] M. Mougeot, D. Atanasov, K. Blaum, K. Chrysalidis,                and M. Yavor, Commissioning and performance of ti-
+     T. D. Goodacre, D. Fedorov, V. Fedosseev, S. George,              tan’s multiple-reflection time-of-flight mass-spectrometer
+     F. Herfurth, J. D. Holt, D. Lunney, V. Manea, B. Marsh,           and isobar separator, Nuclear Instruments and Methods
+     D. Neidherr, M. Rosenbusch, S. Rothe, L. Schweikhard,             in Physics Research Section A: Accelerators, Spectrome-
+     A. Schwenk, C. Seiffert, J. Simonis, S. R. Stroberg,              ters, Detectors and Associated Equipment 1018, 165823
+     A. Welker, F. Wienholtz, R. N. Wolf, and K. Zuber, Pre-           (2021).
+     cision Mass Measurements of 58−63 Cr: Nuclear Collectiv-     [26] D. Stresau, K. Hunter, W. Shiels, P. Raffin, and Y. Be-
+     ity Towards the N = 40 Island of Inversion, Phys. Rev.            nari, A New Class of Robust Sub-nanosecond TOF De-
+     Lett. 120, 232501 (2018).                                         tectors with High Dynamic Range, 54th ASMS Confer-
+[16] Z. Meisel, S. George, S. Ahn, D. Bazin, B. A. Brown,              ence on Mass Spectroscopy (2006).
+     J. Browne, J. F. Carpino, H. Chung, R. H. Cyburt,            [27] T. Dickel, M. I. Yavor, J. Lang, W. R. Plaß, W. Lippert,
+     A. Estradé, M. Famiano, A. Gade, C. Langer, M. Matoš,           H. Geissel, and C. Scheidenberger, Dynamical time focus
+     W. Mittig, F. Montes, D. J. Morrissey, J. Pereira,                shift in multiple-reflection time-of-flight mass spectrom-
+     H. Schatz, J. Schatz, M. Scott, D. Shapira, K. Smith,             eters, International Journal of Mass Spectrometry 412,
+     J. Stevens, W. Tan, O. Tarasov, S. Towers, K. Wimmer,             1 (2017).
+     J. R. Winkelbauer, J. Yurkon, and R. G. T. Zegers, Nu-       [28] T. Dickel, W. R. Plaß, W. Lippert, J. Lang, M. I. Yavor,
+     clear mass measurements map the structure of atomic               H. Geissel, and C. Scheidenberger, Isobar Separation in
+     nuclei and accreting neutron stars, Phys. Rev. C 101,             a Multiple-Reflection Time-of-Flight Mass Spectrometer
+     52801 (2020).                                                     by Mass-Selective Re-Trapping, Journal of The American
+[17] C. Jesch, T. Dickel, W. R. Plaß, D. Short, S. Ayet San            Society for Mass Spectrometry 28, 1079 (2017).
+     Andres, J. Dilling, H. Geissel, F. Greiner, J. Lang, K. G.   [29] S. Beck, B. Kootte, I. Dedes, T. Dickel, A. A.
+     Leach, W. Lippert, C. Scheidenberger, and M. I. Yavor,            Kwiatkowski, E. M. Lykiardopoulou, W. R. Plaß,
+     The MR-TOF-MS isobar separator for the TITAN facil-               M. P. Reiter, C. Andreoiu, J. Bergmann, T. Brunner,
+     ity at TRIUMF, Hyperfine Interactions 235, 97 (2015).             D. Curien, J. Dilling, J. Dudek, E. Dunling, J. Flow-
+[18] T. Miyagi, S. R. Stroberg, J. D. Holt, and N. Shimizu,            erdew, A. Gaamouci, L. Graham, G. Gwinner, A. Jacobs,
+     Ab initio multishell valence-space Hamiltonians and the           R. Klawitter, Y. Lan, E. Leistenschneider, N. Minkov,
+     island of inversion, Phys. Rev. C 102, 034320 (2020).             V. Monier, I. Mukul, S. F. Paul, C. Scheidenberger, R. I.
+[19] J. Dilling, R. Baartman, P. Bricault, M. Brodeur,                 Thompson, J. L. Tracy, M. Vansteenkiste, H.-L. Wang,
+     L. Blomeley, F. Buchinger, J. Crawford, J. R. Crespo              M. E. Wieser, C. Will, and J. Yang, Mass measurements
+     López-Urrutia, P. Delheij, M. Froese, G. P. Gwinner,             of neutron-deficient yb isotopes and nuclear structure at
+     Z. Ke, J. K. Lee, R. B. Moore, V. Ryjkov, G. Sikler,              the extreme proton-rich side of the n = 82 shell, Phys.
+     M. Smith, J. Ullrich, and J. Vaz, Mass measurements on            Rev. Lett. 127, 112501 (2021).
+     highly charged radioactive ions, a new approach to high      [30] S. Ayet San Andrés, C. Hornung, J. Ebert, W. R. Plaß,
+                                                                                                                                  8
+
+     T. Dickel, H. Geissel, C. Scheidenberger, J. Bergmann,         [41] S. Goriely, N. Chamel, and J. M. Pearson, Hartree-fock-
+     F. Greiner, E. Haettner, C. Jesch, W. Lippert, I. Mar-              bogoliubov nuclear mass model with 0.50 mev accuracy
+     dor, I. Miskun, Z. Patyk, S. Pietri, A. Pihktelev, S. Pu-           based on standard forms of skyrme and pairing function-
+     rushothaman, M. P. Reiter, A.-K. Rink, H. Weick, M. I.              als, Phys. Rev. C 88, 061302 (2013).
+     Yavor, S. Bagchi, V. Charviakova, P. Constantin, M. Di-        [42] J. M. Daugas, I. Matea, J.-P. Delaroche, M. Pfützner,
+     wisch, A. Finlay, S. Kaur, R. Knöbel, J. Lang, B. Mei,             M. Sawicka, F. Becker, G. Bélier, C. R. Bingham,
+     I. D. Moore, J.-H. Otto, I. Pohjalainen, A. Prochazka,              R. Borcea, E. Bouchez, A. Buta, E. Dragulescu,
+     C. Rappold, M. Takechi, Y. K. Tanaka, J. S. Winfield,               G. Georgiev, J. Giovinazzo, M. Girod, H. Grawe,
+     and X. Xu, High-resolution, accurate multiple-reflection            R. Grzywacz, F. Hammache, F. Ibrahim, M. Lewitowicz,
+     time-of-flight mass spectrometry for short-lived, exotic            J. Libert, P. Mayet, V. Méot, F. Negoita, F. de Oliveira
+     nuclei of a few events in their ground and low-lying iso-           Santos, O. Perru, O. Roig, K. Rykaczewski, M. G. Saint-
+     meric states, Phys. Rev. C 99, 64313 (2019).                        Laurent, J. E. Sauvestre, O. Sorlin, M. Stanoiu, I. Stefan,
+[31] T. Dickel, S. Ayet San Andrés, S. Beck, J. Bergmann,               C. Stodel, C. Theisen, D. Verney, and J. Żylicz, β-decay
+     J. Dilling, F. Greiner, C. Hornung, A. Jacobs, G. Kripko-           measurements for N > 40 Mn nuclei and inference of col-
+     Koncz, A. A. Kwiatkowski, E. Leistenschneider, A. Pik-              lectivity for neutron-rich Fe isotopes, Phys. Rev. C 83,
+     thtelev, W. R. Plaß, M. P. Reiter, C. Scheidenberger,               54312 (2011).
+     C. Will, and the TITAN Collaboration, Recent upgrades          [43] P. Walker and Z. Podolyák, 100 years of nuclear iso-
+     of the multiple-reflection time-of-flight mass spectrome-           mers—then and now, Physica Scripta 95, 044004 (2020).
+     ter at TITAN, TRIUMF, Hyperfine Interactions 240, 62           [44] E. Leistenschneider, M. P. Reiter, S. Ayet San Andrés,
+     (2019).                                                             B. Kootte, J. D. Holt, P. Navrátil, C. Babcock, C. Barbi-
+[32] S. Purushothaman, S. Ayet San Andrés, J. Bergmann,                 eri, B. R. Barquest, J. Bergmann, J. Bollig, T. Brunner,
+     T. Dickel, J. Ebert, H. Geissel, C. Hornung, W. R. Plaß,            E. Dunling, A. Finlay, H. Geissel, L. Graham, F. Greiner,
+     C. Rappold, C. Scheidenberger, Y. K. Tanaka, and M. I.              H. Hergert, C. Hornung, C. Jesch, R. Klawitter, Y. Lan,
+     Yavor, Hyper-EMG: A new probability distribution func-              D. Lascar, K. G. Leach, W. Lippert, J. E. McKay,
+     tion composed of Exponentially Modified Gaussian dis-               S. F. Paul, A. Schwenk, D. Short, J. Simonis, V. Somà,
+     tributions to analyze asymmetric peak shapes in high-               R. Steinbrügge, S. R. Stroberg, R. Thompson, M. E.
+     resolution time-of-flight mass spectrometry, International          Wieser, C. Will, M. Yavor, C. Andreoiu, T. Dickel, I. Dill-
+     Journal of Mass Spectrometry 421, 245 (2017).                       mann, G. Gwinner, W. R. Plaß, C. Scheidenberger, A. A.
+[33] S. F. Paul, emgfit - Fitting of time-of-flight mass spectra         Kwiatkowski, and J. Dilling, Dawning of the N = 32
+     with hyper-EMG models (2021).                                       Shell Closure Seen through Precision Mass Measurements
+[34] A. Jacobs, Collision induced dissociation and mass spec-            of Neutron-Rich Titanium Isotopes, Physical Review Let-
+     trometry with the TITAN Multiple-Reflection Time-of-                ters 120, 62503 (2018).
+     Flight Mass-Spectrometer, Master’s thesis.                     [45] S. R. Stroberg, J. D. Holt, A. Schwenk, and J. Simonis,
+[35] L. Canete, S. Giraud, A. Kankainen, B. Bastin,                      Ab Initio Limits of Atomic Nuclei, Phys. Rev. Lett. 126,
+     F. Nowacki, A. Poves, P. Ascher, T. Eronen, V. Alcindor,            22501 (2021).
+     A. Jokinen, A. Khanam, I. D. Moore, D. A. Nesterenko,          [46] H. Hergert, S. K. Bogner, T. D. Morris, A. Schwenk, and
+     F. De Oliveira Santos, H. Penttilä, C. Petrone, I. Po-             K. Tsukiyama, The In-Medium Similarity Renormaliza-
+     hjalainen, A. de Roubin, V. A. Rubchenya, M. Vilen,                 tion Group: A Novel Ab Initio Method for Nuclei, Phys.
+     and J. Äystö, Precision mass measurements of 67 Fe and            Rept. 621, 165 (2016).
+     69,70
+           Co: Nuclear structure toward N = 40 and impact on        [47] S. R. Stroberg, A. Calci, H. Hergert, J. D. Holt, S. K.
+     r-process reaction rates, Phys. Rev. C 101, 41304 (2020).           Bogner, R. Roth, and A. Schwenk, Nucleus-dependent
+[36] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,                valence-space approach to nuclear structure, Phys. Rev.
+     The AME 2020 atomic mass evaluation (II). Tables,                   Lett. 118, 032502 (2017).
+     graphs and references*, Chin. Phys. C 45, 030003 (2021).       [48] S. R. Stroberg, S. K. Bogner, H. Hergert, and J. D. Holt,
+[37] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,                Non-Empirical Interactions for the Nuclear Shell Model:
+     The NUBASE2020 evaluation of nuclear physics proper-                An Update, Ann. Rev. Nucl. Part. Sci. 69, 307 (2019).
+     ties *, Chin. Phys. C 45, 030001 (2021).                       [49] K. Hebeler, S. K. Bogner, R. J. Furnstahl, A. Nogga,
+[38] I. Mukul, C. Andreoiu, J. Bergmann, M. Brodeur,                     and A. Schwenk, Improved nuclear matter calculations
+     T. Brunner, K. A. Dietrich, T. Dickel, I. Dillmann,                 from chiral low-momentum interactions, Phys. Rev. C
+     E. Dunling, D. Fusco, G. Gwinner, C. Izzo, A. Jacobs,               83, 031301(R) (2011).
+     B. Kootte, Y. Lan, E. Leistenschneider, E. M. Lykiar-          [50] J. Simonis, S. R. Stroberg, K. Hebeler, J. D. Holt, and
+     dopoulou, S. F. Paul, M. P. Reiter, J. L. Tracy, J. Dilling,        A. Schwenk, Saturation with chiral interactions and con-
+     and A. A. Kwiatkowski, Examining the nuclear mass sur-              sequences for finite nuclei, Phys. Rev. C 96, 014303
+     face of Rb and Sr isotopes in the A ≈ 104 region via                (2017).
+     precision mass measurements, Phys. Rev. C 103, 44320           [51] T. D. Morris, J. Simonis, S. R. Stroberg, C. Stumpf,
+     (2021).                                                             G. Hagen, J. D. Holt, G. R. Jansen, T. Papenbrock,
+[39] B. Pritychenko, M. Birch, B. Singh, and M. Horoi, Tables            R. Roth, and A. Schwenk, Structure of the lightest tin
+     of E2 transition probabilities from the first 2+ states in          isotopes, Phys. Rev. Lett. 120, 152503 (2018).
+     even–even nuclei, Atomic Data and Nuclear Data Tables          [52] T. Miyagi, S. R. Stroberg, P. Navrátil, K. Hebeler, and
+     107, 1 (2016).                                                      J. D. Holt, Converged ab initio calculations of heavy nu-
+[40] P. Möller, A. Sierk, T. Ichikawa, and H. Sagawa, Nuclear           clei, (2021), arXiv:2104.04688 [nucl-th].
+     ground-state masses and deformations: Frdm(2012),              [53] X. Xu, M. Wang, K. Blaum, J. D. Holt, Y. A. Litvinov,
+     Atomic Data and Nuclear Data Tables 109-110, 1                      A. Schwenk, J. Simonis, S. R. Stroberg, Y. H. Zhang,
+     (2016).                                                             H. S. Xu, P. Shuai, X. L. Tu, X. H. Zhou, F. R. Xu,
+                                                                                                                           9
+
+     G. Audi, R. J. Chen, X. C. Chen, C. Y. Fu, Z. Ge, W. J.         M. Redshaw, M. P. Reiter, R. Ringle, R. Sandler, C. S.
+     Huang, S. Litvinov, D. W. Liu, Y. H. Lam, X. W. Ma,             Sumithrarachchi, A. A. Valverde, and I. T. Yandow, Pre-
+     R. S. Mao, A. Ozawa, B. H. Sun, Y. Sun, T. Uesaka,              cision Mass Measurements of Neutron-Rich Scandium
+     G. Q. Xiao, Y. M. Xing, T. Yamaguchi, Y. Yamaguchi,             Isotopes Refine the Evolution of N = 32 and N = 34
+     X. L. Yan, Q. Zeng, H. W. Zhao, T. C. Zhao, W. Zhang,           Shell Closures, Phys. Rev. Lett. 126, 42501 (2021).
+     and W. L. Zhan, Masses of neutron-rich 52-54 Sc and        [55] N. Shimizu, T. Mizusaki, Y. Utsuno, and Y. Tsunoda,
+     54,56
+           Ti nuclides: The N = 32 subshell closure in scan-         Thick-restart block Lanczos method for large-scale shell-
+     dium, Phys. Rev. C 99, 064303 (2019).                           model calculations, Comput. Phys. Commun. 244, 372
+[54] E. Leistenschneider, E. Dunling, G. Bollen, B. A. Brown,        (2019).
+     J. Dilling, A. Hamaker, J. D. Holt, A. Jacobs, A. A.       [56] S. R. Stroberg, https://github.com/ragnarstroberg/imsrg.
+     Kwiatkowski, T. Miyagi, W. S. Porter, D. Puentes,
+

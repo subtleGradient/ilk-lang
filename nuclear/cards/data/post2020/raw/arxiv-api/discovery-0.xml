@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/drxTCy7H+3Qjtwc015QiGUYp4v0</id>
+  <title>arXiv Query: search_query=ti:discovery AND ti:isotope AND cat:nucl-ex AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-12-07T04:05:08Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:discovery+AND+(ti:isotope+AND+(cat:nucl-ex+AND+submittedDate:%22202101010000+TO+202612312359%22))&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2410.15807v2</id>
+    <title>Binding energies, charge radii, spins and moments: odd-odd Ag isotopes and discovery of a new isomer</title>
+    <updated>2024-12-05T10:37:16Z</updated>
+    <link href="https://arxiv.org/abs/2410.15807v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.15807v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report on the masses and hyperfine structure of ground and isomeric states in $^{114,116,118,120}$Ag isotopes, measured with the phase-imaging ion-cyclotron-resonance technique (PI-ICR) with the JYFLTRAP mass spectrometer and the collinear laser spectroscopy beamline at the Ion Guide Isotope Separator On-Line (IGISOL) facility, Jyväskylä, Finland. We measured the masses and excitation energies, electromagnetic moments, and charge radii, and firmly established the nuclear spins of the long-lived states. A new isomer was discovered in $^{118}$Ag and the half-lives of $^{118}$Ag long-lived states were reevaluated. We unambiguously pinned down the level ordering of all long-lived states, placing the inversion of the $I = 0^-$ and $I = 4^+$ states at $A = 118$ $(N = 71)$. Lastly, we compared the electromagnetic moments of each state to empirical single-particle moments to identify the dominant configuration where possible.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-21T09:23:43Z</published>
+    <arxiv:comment>11 pages paper (excl. references) + 3 pages of supplementary material</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 111, 014329 (2025)</arxiv:journal_ref>
+    <author>
+      <name>B. van den Borne</name>
+    </author>
+    <author>
+      <name>M. Stryjczyk</name>
+    </author>
+    <author>
+      <name>R. P. de Groote</name>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+    </author>
+    <author>
+      <name>D. A. Nesterenko</name>
+    </author>
+    <author>
+      <name>L. Al Ayoubi</name>
+    </author>
+    <author>
+      <name>P. Ascher</name>
+    </author>
+    <author>
+      <name>O. Beliuskina</name>
+    </author>
+    <author>
+      <name>M. L. Bissell</name>
+    </author>
+    <author>
+      <name>J. Bonnard</name>
+    </author>
+    <author>
+      <name>P. Campbell</name>
+    </author>
+    <author>
+      <name>L. Canete</name>
+    </author>
+    <author>
+      <name>B. Cheal</name>
+    </author>
+    <author>
+      <name>C. Delafosse</name>
+    </author>
+    <author>
+      <name>A. de Roubin</name>
+    </author>
+    <author>
+      <name>C. S. Devlin</name>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+    </author>
+    <author>
+      <name>R. F. Garcia Ruiz</name>
+    </author>
+    <author>
+      <name>S. Geldhof</name>
+    </author>
+    <author>
+      <name>M. Gerbaux</name>
+    </author>
+    <author>
+      <name>W. Gins</name>
+    </author>
+    <author>
+      <name>S. Grévy</name>
+    </author>
+    <author>
+      <name>M. Hukkanen</name>
+    </author>
+    <author>
+      <name>A. Husson</name>
+    </author>
+    <author>
+      <name>P. Imgram</name>
+    </author>
+    <author>
+      <name>Á. Koszorús</name>
+    </author>
+    <author>
+      <name>R. Mathieson</name>
+    </author>
+    <author>
+      <name>I. D. Moore</name>
+    </author>
+    <author>
+      <name>G. Neyens</name>
+    </author>
+    <author>
+      <name>I. Pohjalainen</name>
+    </author>
+    <author>
+      <name>M. Reponen</name>
+    </author>
+    <author>
+      <name>S. Rinta-Antila</name>
+    </author>
+    <author>
+      <name>M. Vilen</name>
+    </author>
+    <author>
+      <name>V. Virtanen</name>
+    </author>
+    <author>
+      <name>A. P. Weaver</name>
+    </author>
+    <author>
+      <name>A. Zadvornaya</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.111.014329</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.111.014329" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2311.17427v1</id>
+    <title>Anticipations and Discoveries of the Heavy Hydrogen Isotopes, 1913-1939</title>
+    <updated>2023-11-29T08:07:40Z</updated>
+    <link href="https://arxiv.org/abs/2311.17427v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2311.17427v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Just as the chemical elements from hydrogen (Z = 1) to oganesson (Z = 118) once were discovered, so were the numerous isotopes. The histories of how the isotopes were discovered are less well known, but in a few cases they are as interesting and instructive as those of the elements figuring in the periodic table. Following an overview of criteria usually associated with the concept of discovery in general, this paper examines in detail the historical developments that led to the discoveries of deuterium and tritium and also, as a by-product, the helium-3 isotope. It also includes a brief section on the neutron, which in the 1920s, when it was still a hypothetical particle, was sometimes discussed together with the mass-2 and mass-3 hydrogen isotopes. The paper concludes with a discussion of priority questions relating to suggestions of the two heavy isotopes as well as to their actual discoveries.</summary>
+    <category term="physics.hist-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-29T08:07:40Z</published>
+    <arxiv:comment>21 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.hist-ph"/>
+    <author>
+      <name>Helge Kragh</name>
+    </author>
+  </entry>
+</feed>
