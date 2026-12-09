@@ -1,0 +1,50 @@
+# The ILK Lean subset, machine-readable (charter: SUBSET.md, ledger: ADMISSIONS.md).
+# The subset gate reads this file and nothing else. Change a list only in the same commit
+# as the ADMISSIONS.md entry that pays for it, and cite the entry id in a comment on the line.
+# Scopes: pkg = package .ilk.lean files (laws, proofs); lib = ILK's own library under ilk/lean/.
+version = 1
+lean = "v4.34.0"                       # pinned; evidence in SUBSET.md was measured on this version
+
+[axioms]                               # checked on every law theorem with Lean.collectAxioms
+allowed = ["propext", "Quot.sound"]    # exact names; any other reported axiom fails the theorem
+# Named so the gate can say why. Rejection does not depend on this list: the allowlist rules.
+forbidden = ["Classical.choice", "sorryAx", "Lean.ofReduceBool", "Lean.ofReduceNat", "Lean.trustCompiler"]
+forbidden_patterns = ["*._native.*"]   # per-theorem axioms that native_decide and bv_decide emit (4.34)
+
+[imports]
+pkg = ["ilk-lib"]                      # "ilk-lib": any module of ILK's own library; Init is implicit
+lib = []                               # Lean core only (implicit Init); no Std, Lean, Mathlib, Batteries
+
+[commands]                             # leading keyword of each top-level command; anything else fails
+pkg = ["import", "namespace", "section", "end", "open", "theorem", "def", "abbrev"]
+lib = ["import", "namespace", "section", "end", "open", "theorem", "def", "abbrev", "structure", "inductive"]
+
+[forbidden]                            # rejected wherever they appear (outside comments and strings), in either scope
+tokens = ["sorry", "admit", "axiom", "unsafe", "partial", "opaque", "noncomputable",
+            "implemented_by", "extern", "csimp", "native_decide", "bv_decide",
+            "ofReduceBool", "ofReduceNat", "trustCompiler", "Classical"]
+commands = ["#*", "run_cmd", "run_tac", "run_elab", "syntax", "macro", "macro_rules", "elab",
+            "elab_rules", "notation", "infix", "infixl", "infixr", "prefix", "postfix",
+            "declare_syntax_cat", "initialize", "builtin_initialize", "attribute", "deriving"]
+attributes = ["*"]                     # no @[...] at all until one is admitted
+
+[options]                              # set_option NAME; only listed names pass
+allowed = []
+never = ["debug.skipKernelTC"]         # not admissible: invisible to the axiom audit (see SUBSET.md)
+
+[tactics]                              # `by` blocks may use only these; empty = term-mode proofs only
+allowed = []
+
+[isa]                                  # AArch64 mnemonics the semantics may model (lib)
+allowed = []
+
+[law_helpers]                          # definitions law files may use beyond Init
+allowed = []
+
+[verdicts]                             # proof verdict kinds ilk may record (L0, L1, L3, L4, ...)
+allowed = []
+
+[authority]                            # who may sign an admission of each kind
+ai = ["tactic", "option", "command", "isa"]
+intent_holder = ["axiom", "import", "unforbid", "law_helper", "verdict", "trusted_base"]
+# unforbid: taking anything out of [forbidden]. [options].never cannot be admitted at all.
