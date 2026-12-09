@@ -837,6 +837,8 @@ def cmd_pauli(specs, out_path=None):
         cands.setdefault((e_["Z"], e_["N"]), []).append((lab, C, F, kind, en))
     rows = []
     for k in sorted(cands, key=lambda t: (t[0] + t[1], t[0])):
+        if len(cands[k]) < 2:
+            continue
         lst = []
         for lab, C, F, kind, en in cands[k]:
             vp = pauli_v(C, F, kind)

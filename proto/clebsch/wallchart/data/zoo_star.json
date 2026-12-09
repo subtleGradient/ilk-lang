@@ -1,6 +1,6 @@
 {
  "about": "His default (star) shapes, kept as a separate reference, against the zoo's best. Energy: Module 02 static V, our exact evaluation (matches his eval_assembly to 1e-11 MeV). 'lower' means the zoo found a more bound static arrangement than his star shape. Module 05 cores are drawn with M02 4He blocks whose tubes cross (contact ratio < 1), so their energies are not those of a valid arrangement.",
- "zoo_state": "data/zoo/state/state-001.npz",
+ "zoo_state": "data/zoo/state/state-003.npz",
  "rows": [
   {
    "label": "1H",
@@ -30,10 +30,10 @@
    "star_V_ours_exact": -269.9236,
    "star_min_contact_ratio": 1.5753,
    "star_valid_contact": true,
-   "zoo_V_exact": -267.1099,
-   "zoo_round": 1,
-   "zoo_how": "from (1,2) + local",
-   "zoo_minus_star": 2.8137,
+   "zoo_V_exact": -269.2751,
+   "zoo_round": 3,
+   "zoo_how": "local",
+   "zoo_minus_star": 0.6485,
    "verdict": "higher"
   },
   {
@@ -47,10 +47,10 @@
    "star_V_ours_exact": -391.9987,
    "star_min_contact_ratio": 1.0,
    "star_valid_contact": true,
-   "zoo_V_exact": -430.5782,
-   "zoo_round": 1,
+   "zoo_V_exact": -505.7597,
+   "zoo_round": 3,
    "zoo_how": "local",
-   "zoo_minus_star": -38.5795,
+   "zoo_minus_star": -113.761,
    "verdict": "lower"
   },
   {
@@ -64,10 +64,10 @@
    "star_V_ours_exact": -396.797,
    "star_min_contact_ratio": 1.0001,
    "star_valid_contact": true,
-   "zoo_V_exact": -546.3617,
-   "zoo_round": 1,
-   "zoo_how": "from (2,2) + local",
-   "zoo_minus_star": -149.5647,
+   "zoo_V_exact": -602.8728,
+   "zoo_round": 3,
+   "zoo_how": "local",
+   "zoo_minus_star": -206.0758,
    "verdict": "lower"
   },
   {
@@ -81,10 +81,10 @@
    "star_V_ours_exact": -594.2187,
    "star_min_contact_ratio": 1.0831,
    "star_valid_contact": true,
-   "zoo_V_exact": -723.5196,
-   "zoo_round": 1,
-   "zoo_how": "from (1,3) + local",
-   "zoo_minus_star": -129.3009,
+   "zoo_V_exact": -872.4462,
+   "zoo_round": 3,
+   "zoo_how": "local",
+   "zoo_minus_star": -278.2275,
    "verdict": "lower"
   },
   {
@@ -98,10 +98,10 @@
    "star_V_ours_exact": -1203.2328,
    "star_min_contact_ratio": 1.0,
    "star_valid_contact": true,
-   "zoo_V_exact": -1308.4218,
-   "zoo_round": 1,
-   "zoo_how": "local",
-   "zoo_minus_star": -105.189,
+   "zoo_V_exact": -1502.4012,
+   "zoo_round": 3,
+   "zoo_how": "flow + local",
+   "zoo_minus_star": -299.1684,
    "verdict": "lower"
   },
   {
@@ -115,11 +115,11 @@
    "star_V_ours_exact": -1439.9535,
    "star_min_contact_ratio": 1.0,
    "star_valid_contact": false,
-   "zoo_V_exact": -1303.874,
-   "zoo_round": 1,
-   "zoo_how": "from (4,4) + local",
-   "zoo_minus_star": 136.0795,
-   "verdict": "higher"
+   "zoo_V_exact": -1716.6057,
+   "zoo_round": 3,
+   "zoo_how": "from (4,3) + local",
+   "zoo_minus_star": -276.6521,
+   "verdict": "lower"
   },
   {
    "label": "11Li",
@@ -132,10 +132,10 @@
    "star_V_ours_exact": -2201.8818,
    "star_min_contact_ratio": 1.0,
    "star_valid_contact": false,
-   "zoo_V_exact": -2601.6271,
-   "zoo_round": 1,
-   "zoo_how": "from (3,9) + local",
-   "zoo_minus_star": -399.7454,
+   "zoo_V_exact": -3002.1513,
+   "zoo_round": 3,
+   "zoo_how": "from (4,8) + local",
+   "zoo_minus_star": -800.2695,
    "verdict": "lower"
   },
   {
@@ -149,11 +149,11 @@
    "star_V_ours_exact": -1497.6937,
    "star_min_contact_ratio": 1.0,
    "star_valid_contact": false,
-   "zoo_V_exact": -1312.6827,
-   "zoo_round": 1,
-   "zoo_how": "from (4,4) + local",
-   "zoo_minus_star": 185.011,
-   "verdict": "higher"
+   "zoo_V_exact": -1910.1856,
+   "zoo_round": 3,
+   "zoo_how": "from (3,3) + local",
+   "zoo_minus_star": -412.4919,
+   "verdict": "lower"
   },
   {
    "label": "8Be",
@@ -166,11 +166,11 @@
    "star_V_ours_exact": -1817.2064,
    "star_min_contact_ratio": 1.0115,
    "star_valid_contact": true,
-   "zoo_V_exact": -1614.1277,
-   "zoo_round": 1,
+   "zoo_V_exact": -2120.3807,
+   "zoo_round": 3,
    "zoo_how": "local",
-   "zoo_minus_star": 203.0787,
-   "verdict": "higher"
+   "zoo_minus_star": -303.1743,
+   "verdict": "lower"
   },
   {
    "label": "9Be",
@@ -183,10 +183,10 @@
    "star_V_ours_exact": -1877.2498,
    "star_min_contact_ratio": 1.0,
    "star_valid_contact": true,
-   "zoo_V_exact": -1981.3497,
-   "zoo_round": 1,
+   "zoo_V_exact": -2399.4151,
+   "zoo_round": 3,
    "zoo_how": "from (4,4) + local",
-   "zoo_minus_star": -104.1,
+   "zoo_minus_star": -522.1653,
    "verdict": "lower"
   },
   {
@@ -200,11 +200,11 @@
    "star_V_ours_exact": -2356.3454,
    "star_min_contact_ratio": 1.0,
    "star_valid_contact": true,
-   "zoo_V_exact": -2121.6707,
-   "zoo_round": 1,
-   "zoo_how": "local",
-   "zoo_minus_star": 234.6747,
-   "verdict": "higher"
+   "zoo_V_exact": -2744.3779,
+   "zoo_round": 3,
+   "zoo_how": "from (6,5) + local",
+   "zoo_minus_star": -388.0325,
+   "verdict": "lower"
   },
   {
    "label": "12C",
@@ -217,10 +217,10 @@
    "star_V_ours_exact": -2793.019,
    "star_min_contact_ratio": 1.0,
    "star_valid_contact": true,
-   "zoo_V_exact": -3053.2531,
-   "zoo_round": 1,
+   "zoo_V_exact": -3504.8539,
+   "zoo_round": 3,
    "zoo_how": "local",
-   "zoo_minus_star": -260.2341,
+   "zoo_minus_star": -711.8349,
    "verdict": "lower"
   },
   {
@@ -234,11 +234,11 @@
    "star_V_ours_exact": -3401.9481,
    "star_min_contact_ratio": 1.0001,
    "star_valid_contact": true,
-   "zoo_V_exact": -3036.0396,
-   "zoo_round": 1,
-   "zoo_how": "from (6,7) + local",
-   "zoo_minus_star": 365.9085,
-   "verdict": "higher"
+   "zoo_V_exact": -3793.6822,
+   "zoo_round": 3,
+   "zoo_how": "flow + local",
+   "zoo_minus_star": -391.7342,
+   "verdict": "lower"
   },
   {
    "label": "14N",
@@ -251,11 +251,11 @@
    "star_V_ours_exact": -3317.6782,
    "star_min_contact_ratio": 1.0,
    "star_valid_contact": true,
-   "zoo_V_exact": -3192.9999,
-   "zoo_round": 1,
-   "zoo_how": "from (8,7) + local",
-   "zoo_minus_star": 124.6783,
-   "verdict": "higher"
+   "zoo_V_exact": -4492.7122,
+   "zoo_round": 3,
+   "zoo_how": "local",
+   "zoo_minus_star": -1175.034,
+   "verdict": "lower"
   },
   {
    "label": "16O",
@@ -268,11 +268,11 @@
    "star_V_ours_exact": -3725.9761,
    "star_min_contact_ratio": 1.0,
    "star_valid_contact": true,
-   "zoo_V_exact": -3428.315,
-   "zoo_round": 1,
-   "zoo_how": "from (8,7) + local",
-   "zoo_minus_star": 297.6611,
-   "verdict": "higher"
+   "zoo_V_exact": -4460.4631,
+   "zoo_round": 3,
+   "zoo_how": "local",
+   "zoo_minus_star": -734.4871,
+   "verdict": "lower"
   },
   {
    "label": "20Ne",
@@ -285,10 +285,10 @@
    "star_V_ours_exact": -3520.9956,
    "star_min_contact_ratio": 0.9263,
    "star_valid_contact": false,
-   "zoo_V_exact": -5080.348,
-   "zoo_round": 1,
-   "zoo_how": "from (10,11) + local",
-   "zoo_minus_star": -1559.3524,
+   "zoo_V_exact": -6110.1416,
+   "zoo_round": 3,
+   "zoo_how": "flow + local",
+   "zoo_minus_star": -2589.146,
    "verdict": "lower"
   },
   {
@@ -302,10 +302,10 @@
    "star_V_ours_exact": -1089.7915,
    "star_min_contact_ratio": 0.1539,
    "star_valid_contact": false,
-   "zoo_V_exact": -5208.5167,
-   "zoo_round": 1,
+   "zoo_V_exact": -6974.9535,
+   "zoo_round": 3,
    "zoo_how": "from (12,13) + local",
-   "zoo_minus_star": -4118.7253,
+   "zoo_minus_star": -5885.162,
    "verdict": "lower"
   },
   {
@@ -319,11 +319,11 @@
    "star_V_ours_exact": -4866.118,
    "star_min_contact_ratio": 0.648,
    "star_valid_contact": false,
-   "zoo_V_exact": -4332.8242,
-   "zoo_round": 1,
-   "zoo_how": "from (15,14) + local",
-   "zoo_minus_star": 533.2938,
-   "verdict": "higher"
+   "zoo_V_exact": -6689.8063,
+   "zoo_round": 3,
+   "zoo_how": "from (13,14) + local",
+   "zoo_minus_star": -1823.6883,
+   "verdict": "lower"
   },
   {
    "label": "32S",
@@ -336,11 +336,11 @@
    "star_V_ours_exact": -6757.7819,
    "star_min_contact_ratio": 0.2965,
    "star_valid_contact": false,
-   "zoo_V_exact": -6123.236,
-   "zoo_round": 1,
-   "zoo_how": "from (17,15) + local",
-   "zoo_minus_star": 634.5459,
-   "verdict": "higher"
+   "zoo_V_exact": -7695.9453,
+   "zoo_round": 3,
+   "zoo_how": "local",
+   "zoo_minus_star": -938.1634,
+   "verdict": "lower"
   },
   {
    "label": "36Ar",
@@ -353,11 +353,11 @@
    "star_V_ours_exact": -6964.7689,
    "star_min_contact_ratio": 1.0831,
    "star_valid_contact": true,
-   "zoo_V_exact": -5938.4459,
-   "zoo_round": 1,
-   "zoo_how": "from (17,19) + local",
-   "zoo_minus_star": 1026.3231,
-   "verdict": "higher"
+   "zoo_V_exact": -8330.8605,
+   "zoo_round": 3,
+   "zoo_how": "from (18,17) + local",
+   "zoo_minus_star": -1366.0916,
+   "verdict": "lower"
   },
   {
    "label": "40Ca",
@@ -370,10 +370,10 @@
    "star_V_ours_exact": -7184.2528,
    "star_min_contact_ratio": 0.2275,
    "star_valid_contact": false,
-   "zoo_V_exact": -7234.8327,
-   "zoo_round": 1,
-   "zoo_how": "local",
-   "zoo_minus_star": -50.58,
+   "zoo_V_exact": -9243.306,
+   "zoo_round": 3,
+   "zoo_how": "from (20,19) + local",
+   "zoo_minus_star": -2059.0533,
    "verdict": "lower"
   },
   {
@@ -387,11 +387,11 @@
    "star_V_ours_exact": -10078.7096,
    "star_min_contact_ratio": 1.0831,
    "star_valid_contact": true,
-   "zoo_V_exact": -6913.6906,
-   "zoo_round": 1,
+   "zoo_V_exact": -10961.5349,
+   "zoo_round": 3,
    "zoo_how": "local",
-   "zoo_minus_star": 3165.019,
-   "verdict": "higher"
+   "zoo_minus_star": -882.8252,
+   "verdict": "lower"
   },
   {
    "label": "56Fe",
@@ -404,10 +404,10 @@
    "star_V_ours_exact": -10435.1876,
    "star_min_contact_ratio": 0.4615,
    "star_valid_contact": false,
-   "zoo_V_exact": -7771.7076,
-   "zoo_round": 1,
-   "zoo_how": "from (25,30) + local",
-   "zoo_minus_star": 2663.48,
+   "zoo_V_exact": -9450.9627,
+   "zoo_round": 3,
+   "zoo_how": "local",
+   "zoo_minus_star": 984.2249,
    "verdict": "higher"
   },
   {
@@ -421,16 +421,16 @@
    "star_V_ours_exact": -6610.2589,
    "star_min_contact_ratio": 0.1104,
    "star_valid_contact": false,
-   "zoo_V_exact": -7222.4,
-   "zoo_round": 1,
-   "zoo_how": "from (28,29) + local",
-   "zoo_minus_star": -612.1411,
+   "zoo_V_exact": -10427.7312,
+   "zoo_round": 3,
+   "zoo_how": "from (28,27) + local",
+   "zoo_minus_star": -3817.4724,
    "verdict": "lower"
   }
  ],
  "counts": {
-  "lower": 11,
+  "lower": 22,
   "equal": 1,
-  "higher": 13
+  "higher": 2
  }
 }
