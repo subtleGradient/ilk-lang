@@ -28,3 +28,11 @@ nothing about the cell. That reads as a claim the evidence doesn't support.
 Done when `ilk prove proto/mayaz.ilk --col bias` no longer prints anything
 that reads as "bias is proved", `ilk status proto/mayaz.ilk` shows today's
 labels honestly, and tests cover a placeholder proof earning nothing.
+
+## Evidence (2026-12-09, from task-lawdd-bias-bounded)
+
+`bias/aarch64` has `bounded` evidence on darwin-arm64 in the committed artifact
+[bias_bounded.result.json](../proto/mayaz.ilk/laws/bias_bounded.result.json) (domain, 513,080,343 cases, cell hash
+`ade5b4c46ffb9b9e`). The ledger has no `bounded` kind yet; define one that takes these fields, and make
+`ilk status` show `bounded` for this cell while its hash matches. See
+[task-lawdd-bias-bounded](task-lawdd-bias-bounded.md).
