@@ -19,6 +19,10 @@ The tool lives in `ilk/` (`ilk/ilk.py` is the CLI and documents the format; `fla
 - Share code by importing it, not by copying it. A package declares what it takes from the shared home with one header in its `spec.ilk`: `@uses common.ilk gemm softmax ...`. To tighten an imported column, add a signature-less `-- col <name>` block. That block may only add `\ev` lines and replace `\bud`. Put shared code in `common.ilk` only when it names no model, and write its sizes as arguments. A package's own data (its executable spec, golden data, binding and weights resolver) is reached only through `NAME.ilk/hooks.py`. The mechanism is UNRATIFIED; see the [ILK sharing design](proto/notes/ilk-sharing-design.md).
 - Treat `proto/ledger.json` as checker output. Records are keyed `<package>:<col>/<tier>@<platform>`. A passing result applies to the implementation and build identity that produced it. Regenerate evidence with `check`; publish platform binaries with `build`.
 
+## Scope
+
+ILK is for writing new programs. Decompiling, lifting or editing existing binaries, programs or other projects' code is a non-goal. Anything we want from elsewhere is rebuilt from scratch in the ILK way.
+
 ## Convention, made explicit; decide it yourself
 
 - Prefer convention over configuration. Layouts, names and extensions are fixed rules, not settings: a `.ilk` folder has one structure, and there is no option to change it.

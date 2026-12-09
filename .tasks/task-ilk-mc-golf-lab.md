@@ -28,7 +28,7 @@ score them mechanically.
 
   Add more as results suggest. Each variant has a syntax card of at most
   about 40 lines: all a packet's agent gets.
-- **Tasks** (`tasks/*.toml`), each with an automatic grader:
+- **Tasks** (`tasks/*.toml`), each with an automatic grader. They are mostly about writing *new* programs. Edits only ever touch listings written in this lab: decompiling or editing existing binaries is a non-goal.
   - mutations: change the greeting, the exit code, the window constant
     `64` in bias, the return value; insert or delete an instruction; add a
     second string and a second write;
