@@ -2,7 +2,7 @@
 id: task-ilk-mc
 level: medium
 status: pending
-blocked_by: ["task-ilk-mc-design", "task-ilk-mc-roundtrip", "task-ilk-mc-track", "task-ilk-mc-viewer"]
+blocked_by: ["task-ilk-mc-design", "task-ilk-mc-roundtrip", "task-ilk-mc-track", "task-ilk-mc-viewer", "task-ilk-mc-source", "task-ilk-mc-author"]
 ---
 
 # Make each cell's machine code the tracked source of truth
