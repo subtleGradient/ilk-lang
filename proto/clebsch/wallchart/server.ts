@@ -2,6 +2,7 @@
 //   bun server.ts                serve and snapshot on change
 //   bun server.ts snap           one snapshot set now (skips the debounce), then exit
 //   bun server.ts export [DIR]   write a static copy of the site (default ./export)
+//   bun server.ts serve          serve only: no snapshots, no zoo pictures (for tests on a spare port)
 //   bun server.ts zoo            picture the zoo now and archive its round, then exit
 import { createHash } from "node:crypto";
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
@@ -11,6 +12,7 @@ import { HERE, drawn, inputsKey, nuclides, paperPath, plateIds } from "./data";
 import { GLYPHS, glyphsStale, MANIFEST, zooStale } from "./glyphs";
 import { ZOO_GLYPHS, zooIndex, zooManifest, zooShapeText } from "./zooData";
 import { available, CLIENT, morphNucleus, morphPage } from "./morph";
+import { LIVE_CLIENT, LIVE_SIM, livePage } from "./live";
 import { canvasPage, helpPage, nuclidePage, resolve } from "./pages";
 import { chart } from "./poster";
 import { assemblies, assemblyId, assemblyPage, trefoilPage, zooPage } from "./viewer3d";
@@ -211,6 +213,9 @@ function reply(req: Request, body: string, type: string, gz?: Uint8Array<ArrayBu
   return new Response(gz ?? Bun.gzipSync(Buffer.from(body)), { headers });
 }
 
+/** The "simulate" link of the 3D pages, added here so that viewer3d.ts stays untouched (another worker owns it). */
+const withSimulate = (html: string, id: string) =>
+  html.replace("</style></head>", ".zoo header>#live{display:inline}</style></head>").replace("</header>", ` <a id="live" href="/live/${id}">▶ simulate</a></header>`);
 const notFound = () => new Response("not found\n", { status: 404 });
 const redirect = (to: string) => new Response(null, { status: 302, headers: { location: to } });
 
@@ -227,7 +232,7 @@ function handle(req: Request): Response {
     if (zooView) {
       if (!zooView[2]) return redirect(`/3d/zoo/${zooView[1]}/${url.search}`);
       const text = zooShapeText(zooView[1]), index = zooIndex();
-      return text && index ? reply(req, zooPage(zooView[1], JSON.parse(text), index.curve), "text/html") : notFound();
+      return text && index ? reply(req, withSimulate(zooPage(zooView[1], JSON.parse(text), index.curve), zooView[1]), "text/html") : notFound();
     }
     if (path === "/zoo" || path === "/zoo/") return reply(req, zooRounds(), "text/html");
     const zooShot = path.match(/^\/zoo\/(round-\d+-colour\.(?:png|svg\.gz))$/);
@@ -238,14 +243,14 @@ function handle(req: Request): Response {
     if (path === "/favicon.ico") return new Response(null, { status: 204 });
     if (path === "/" || path === "/index.html") return reply(req, canvasPage(allChoices()), "text/html");
     if (path === "/help.html") return reply(req, helpPage(), "text/html");
-    if (path === "/3d.html" || path === "/3d") return reply(req, trefoilPage(), "text/html");
+    if (path === "/3d.html" || path === "/3d") return reply(req, trefoilPage().replace("</header>", ` <a href="/live/4He">▶ simulate a nucleus</a></header>`), "text/html");
     if (path === "/3d/") return redirect("/3d");
     const asm = path.match(/^\/3d\/([A-Za-z0-9-]+)(\/(?:index\.html)?)?$/);
     if (asm) {
       const id = assemblyId(asm[1]);
       if (!id) return notFound();
       if (id !== asm[1] || !asm[2]) return redirect(`/3d/${id}/${url.search}`);
-      return reply(req, assemblyPage(id), "text/html");
+      return reply(req, withSimulate(assemblyPage(id), id), "text/html");
     }
 
     if (path === "/morph" || path === "/morph.html") return reply(req, morphPage(), "text/html");
@@ -255,6 +260,20 @@ function handle(req: Request): Response {
     if (morph) {
       const body = morph[1] === "index" ? available() : morphNucleus(morph[1]);
       return body ? reply(req, JSON.stringify(body), "application/json") : notFound();
+    }
+
+    // /live: the real-time simulation (live.ts, live.client.js)
+    if (path === "/live" || path === "/live/") return redirect(`/live/4He${url.search}`);
+    if (path === "/live.js") return reply(req, readFileSync(LIVE_CLIENT, "utf8"), "text/javascript");
+    if (path === "/live.sim.js") return reply(req, readFileSync(LIVE_SIM, "utf8"), "text/javascript");
+    const live = path.match(/^\/live\/([A-Za-z0-9-]+)\/?$/);
+    if (live) {
+      const nuc = morphNucleus(live[1]);
+      return nuc ? reply(req, livePage(nuc), "text/html") : notFound();
+    }
+    if (path === "/live-tour.mp4") {
+      const video = Bun.file(join(SNAPS, "live-tour.mp4"));
+      return existsSync(join(SNAPS, "live-tour.mp4")) ? new Response(video) : notFound();
     }
 
     // the recorded tour (record.ts), if one has been made here
@@ -353,9 +372,11 @@ else {
     const server = Bun.serve({ hostname, port: PORT, fetch: handle });
     console.log(`wallchart on http://${server.hostname}:${server.port}/`);
   }
-  console.log(`checking every ${SNAP_MINUTES} min; at most one snapshot set per ${RENDER_GAP_MINUTES} min`);
-  rendered("colour"); // warm the main edition before the first visitor
-  const tick = async () => { await zooTick(); await snapshot(); };
-  await tick();
-  setInterval(tick, SNAP_MINUTES * 60_000);
+  if (command !== "serve") {
+    console.log(`checking every ${SNAP_MINUTES} min; at most one snapshot set per ${RENDER_GAP_MINUTES} min`);
+    rendered("colour"); // warm the main edition before the first visitor
+    const tick = async () => { await zooTick(); await snapshot(); };
+    await tick();
+    setInterval(tick, SNAP_MINUTES * 60_000);
+  }
 }

@@ -7,7 +7,8 @@ export async function launch(flags: string[]) {
   const profile = mkdtempSync(join(tmpdir(), "wallchart-"));
   const chrome = Bun.spawn([process.env.CHROMIUM ?? "/usr/bin/chromium", "--headless=new", "--remote-debugging-port=0",
     `--user-data-dir=${profile}`, ...flags, "about:blank"], { stdout: "ignore", stderr: "ignore" });
-  const close = async () => { chrome.kill(); await chrome.exited; rmSync(profile, { recursive: true, force: true }); };
+  // /usr/bin/chromium may be a wrapper script: killing it leaves the real browser running, so end by profile too
+  const close = async () => { chrome.kill(); await chrome.exited; Bun.spawnSync(["pkill", "-f", `--user-data-dir=${profile}`]); rmSync(profile, { recursive: true, force: true }); };
   const portFile = join(profile, "DevToolsActivePort");
   for (let i = 0; !existsSync(portFile) || !readFileSync(portFile, "utf8").includes("\n"); i++) {
     if (i > 300 || chrome.exitCode !== null) { await close(); throw new Error("Chromium did not start"); }

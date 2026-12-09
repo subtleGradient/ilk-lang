@@ -185,6 +185,97 @@ try {
   await a.shot("check-morph-phone.png");
   await a.close();
 
+  // ---- /live: the real-time simulation. This browser has no WebGPU adapter, so it runs the CPU fallback
+  const lv = await openTab();
+  await lv.send("Page.bringToFront");
+  await lv.send("Page.navigate", { url: BASE + "live/4He?noise=0&kstr=3" });
+  await lv.until("window.live?.ready && live.relaxing() === 0 && live.stats.steps > 10", "/live to relax and run");
+  check(await lv.js("live.stats.engine") === "CPU", `/live/4He runs the CPU fallback without WebGPU (${await lv.js("live.stats.reason")})`);
+  check(await lv.js("live.sys().A === 4 && live.stats.model === 'spec'"), "/live/4He has 4 trefoils and runs the SPEC.md model");
+  const w = (js: string) => lv.js(`(() => { const ks = live.knots(); return ${js}; })()`);
+  const rest = await w("Math.max(...ks.map((k) => Math.hypot(...k.w)))");
+  check(rest < 0.01, `after the relaxation, with no noise, nothing turns visibly (largest |w| ${rest.toExponential(1)} c/fm)`);
+  const t1 = await lv.js("live.stats.simTime");
+  // a click on a trefoil, with a real mouse event at the knot's place on screen
+  await lv.js("live.camera(0.5, -0.95)");
+  await Bun.sleep(200);
+  const [cx, cy] = await lv.js("live.screenOf(0)");
+  for (const type of ["mousePressed", "mouseReleased"]) await lv.send("Input.dispatchMouseEvent", { type, x: cx, y: cy, button: "left", clickCount: 1 });
+  await lv.until("live.stats.kicks >= 1", "the click to kick");
+  check(true, "a mouse click on a trefoil kicks it");
+  await Bun.sleep(2500);
+  check(await lv.js("live.stats.simTime") > t1, "the simulation advances");
+  const wn = await w("live.sys().pairs.filter(([i, j]) => i === 0 || j === 0).map(([i, j]) => Math.hypot(...ks[i === 0 ? j : i].w))");
+  check(wn.length > 0 && wn.every((x: number) => x > Math.max(4 * rest, 3e-3)), `the kick changes the neighbours' angular velocity (${wn.map((x: number) => x.toFixed(4)).join(", ")} c/fm, from at most ${rest.toExponential(1)})`);
+  // an orbit drag must not kick
+  const kicks = await lv.js("live.stats.kicks");
+  await lv.send("Input.dispatchMouseEvent", { type: "mousePressed", x: cx, y: cy, button: "left", clickCount: 1 });
+  await lv.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: cx + 60, y: cy + 10, button: "left" });
+  await lv.send("Input.dispatchMouseEvent", { type: "mouseReleased", x: cx + 60, y: cy + 10, button: "left", clickCount: 1 });
+  await Bun.sleep(200);
+  check(await lv.js("live.stats.kicks") === kicks, "dragging to orbit does not kick");
+  // noise makes everything move
+  await lv.js("document.querySelector('#reset').click()");
+  await lv.js("document.querySelector('#noise').value = 1");
+  await Bun.sleep(1500);
+  check(await w("ks.every((k) => Math.hypot(...k.w) > 1e-4)"), "the noise slider jiggles every trefoil");
+  await lv.shot("check-live-4He.png");
+  check(lv.errors.length === 0, `no errors on /live (CPU) ${lv.errors.join(" | ")}`);
+  // the placeholder model, a larger nucleus, and the 404
+  await lv.send("Page.navigate", { url: BASE + "live/12C?model=placeholder" });
+  await lv.until("window.live?.ready && live.stats.steps > 20", "12C placeholder");
+  check(await lv.js("live.sys().A === 12 && live.stats.model === 'placeholder'"), "/live/12C?model=placeholder runs the placeholder model");
+  check((await fetch(BASE + "live/NoSuchNuclide")).status === 404, "/live/<unknown> is a 404");
+  check((await (await fetch(BASE + "live/he4")).text()).includes("window.LIVE"), "/live/he4 is accepted too");
+  // phone: a tap kicks, and the browser's own pinch zoom still works
+  await lv.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await lv.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+  await lv.send("Page.navigate", { url: BASE + "live/4He?noise=0" });
+  await lv.until("window.live?.ready && live.relaxing() === 0 && live.stats.steps > 10", "/live on a phone");
+  await lv.js("live.camera(0.5, -0.95)");
+  await Bun.sleep(300);
+  const [tx, ty] = await lv.js("live.screenOf(1).map((v) => v)");
+  const pt = (type: string) => lv.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: tx, y: ty }] });
+  await pt("touchStart"); await Bun.sleep(50); await pt("touchEnd");
+  await lv.until("live.stats.kicks >= 1", "the tap to kick");
+  check(true, "a tap on a trefoil kicks it on a phone");
+  await lv.send("Input.synthesizePinchGesture", { x: 195, y: 400, scaleFactor: 2.5 });
+  await Bun.sleep(900);
+  check(await lv.js("visualViewport.scale > 1.5"), "pinch zooms /live natively");
+  await lv.shot("check-live-phone.png");
+  check(lv.errors.length === 0, `no errors on /live (phone) ${lv.errors.join(" | ")}`);
+  await lv.close();
+  // the links to the simulation
+  const has = async (path: string, needle: string) => (await (await fetch(BASE + path)).text()).includes(needle);
+  check(await has("nuclide/nuc-6-6/", 'href="../../live/12C"'), "the nuclide page links to /live/12C");
+  check(await has("3d/12C/", 'href="/live/12C"'), "the 3D page of 12C links to its simulation");
+  check(await has("3d", 'href="/live/4He"'), "/3d links to a simulation");
+
+  // ---- /live on the GPU, where this machine has WebGPU (software Vulkan or a real GPU); skipped, not failed, where it has none
+  const gbrowser = await launch(["--use-angle=vulkan", "--enable-features=Vulkan", "--enable-unsafe-webgpu", "--ignore-gpu-blocklist", "--window-size=1000,700"]);
+  try {
+    const gt = await gbrowser.openTab();
+    await gt.send("Page.bringToFront");
+    await gt.send("Page.navigate", { url: BASE + "live/12C?replicas=64&noise=0.5" });
+    await gt.until("window.live?.ready", "/live with WebGPU flags");
+    if (await gt.js("live.stats.engine") !== "WebGPU") console.log(`skip /live GPU checks: no WebGPU here (${await gt.js("live.stats.reason")})`);
+    else {
+      await gt.until("live.relaxing() === 0 && live.stats.steps > 50", "the GPU simulation");
+      check(await gt.js("live.stats.replicas") === 64, "/live runs 64 copies on the GPU");
+      await Bun.sleep(2000);
+      check(await gt.js("live.stats.ensembleSd") > 0, `the copies differ with noise (lockstep spread ${(await gt.js("live.stats.ensembleSd")).toFixed(3)})`);
+      for (const model of ["spec", "placeholder"]) {
+        const r = await gt.send("Runtime.evaluate", { expression: `live.selfTest(100, 0.3, '${model}')`, awaitPromise: true, returnByValue: true }).then((x: any) => x.result.value);
+        check(r.gpu && r.maxDiff < 2e-3 * r.scale, `the GPU and CPU steps agree for ${model} (max difference ${r.maxDiff?.toExponential(1)} of ${r.scale?.toFixed(1)} after 100 steps)`);
+      }
+      await gt.js("live.kick(0)");
+      await gt.until("live.stats.kicks >= 1", "a kick on the GPU");
+      await Bun.sleep(800);
+      await gt.shot(join(SHOTS, "check-live-gpu.png"));
+    }
+    check(gt.errors.length === 0, `no errors on /live (GPU) ${gt.errors.join(" | ")}`);
+  } finally { await gbrowser.close(); }
+
   // ---- without WebGL the viewer shows the captured picture
   const bare = await launch(["--disable-gpu", "--disable-3d-apis"]);
   try {

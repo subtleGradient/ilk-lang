@@ -23,6 +23,8 @@ bun run check [URL]      # headless-Chromium test of the interactive page (needs
 | [`cdp.ts`](cdp.ts) | headless Chromium over the DevTools protocol, for `glyphs.ts`, `check.ts` and `record.ts` |
 | [`morph.ts`](morph.ts), [`morph.client.js`](morph.client.js) | the `/morph` animation: page and data, and the WebGL drawing |
 | [`record.ts`](record.ts) | records a morph tour to `snapshots/morph-tour.mp4` |
+| [`live.ts`](live.ts), [`live.sim.js`](live.sim.js), [`live.client.js`](live.client.js) | the `/live` simulation: page and routes; the physics (WGSL compute and its JS twin, two models); drawing, controls and readouts |
+| [`record-live.ts`](record-live.ts) | records a `/live` tour to `snapshots/live-tour.mp4` (gold-slot, GPU; ~2 min) |
 | [`poster.ts`](poster.ts) | the bands, KEY, Parts A–C, inset placement and the hit map |
 | [`pages.ts`](pages.ts) | the canvas page and the nuclide pages |
 | [`server.ts`](server.ts) | routes, snapshots, export |
@@ -54,6 +56,8 @@ The unit holds this worktree's path and bun's path, so edit both if either moves
 | `/3d/<nuclide>/` | that nucleus as several trefoils, e.g. `/3d/4He/`; `?v=<key>` picks an architecture, `?medium=1` the in-medium proton, `?embed=1` is the bare spinning viewer of the nuclide pages. See [Nuclei as trefoils](#nuclei-as-trefoils) |
 | `/morph` | animation between nuclei: `?from=4He&to=6Li`, or `?tour=` `light`, `stable`, `alpha`, `iso-<Z>` or a comma list. See [Morphing](#morphing) |
 | `/morph-tour.mp4` | the recorded tour, if one has been made |
+| `/live/<nuclide>` | a real-time simulation: kick a trefoil, watch the others turn. `/live/4He`, `/live/nuc-26-30`; `?model=spec\|placeholder`, `?replicas=64`, `?cpu=1`, `?noise=…&damp=…&gear=…&kstr=…&speed=…`. See [Live simulation](#live-simulation) |
+| `/live-tour.mp4` | the recorded tour of ⁴He and ¹²C, if one has been made |
 | `/glyphs/<card>.webp`, `/glyphs/<card>-768.webp` | the captured pictures of the paper's shapes |
 | `/glyphs/zoo/<card>.webp`, `…-thumb.webp`, `history/<card>-rNNN.webp` | the zoo's pictures |
 | `/3d/zoo/<card>/` | one zoo shape in the 3D viewer |
@@ -196,6 +200,26 @@ Every other square shows [the zoo search](#the-trefoil-zoo)'s current shape (fre
 - The nuclide pages and `/3d/<nuclide>/` link to "morph to neighbour" (N+1, else Z+1, else the next drawable).
 - The static export carries the paper's nuclei only.
 - Tested in headless Chromium only, at 60 fps on gold up to 208 trefoils (synthetic zoo input). Not tried on a real phone or Safari.
+
+## Live simulation
+
+`/live/<nuclide>` runs the nucleus's trefoils in real time: click or tap a knot to kick it, drag to orbit, pinch to zoom (the browser's own), and turn the noise slider to jiggle everything at once. It is **ours, UNRATIFIED**, and the page says which model is running. The placement is the one `/morph` uses (the paper's default architecture, else the zoo's shape file). `/live` is not in the static export (it needs the server). Nuclide pages, `/3d/<nuclide>/`, `/3d/zoo/<card>/` and `/3d` carry a "▶ simulate" link; the 3D ones are added by [`server.ts`](server.ts) (`withSimulate`), since `viewer3d.ts` belongs to the performance work.
+
+```sh
+bun server.ts serve        # serve only, no snapshots or zoo pictures: for tests on a spare port (PORT=8911)
+bun check.ts BASE_URL      # includes the /live checks (CPU fallback, click, tap, pinch, GPU, ensemble, CPU = GPU)
+GOLD_SLOT_GPU=1 ../../../tools/gold-slot bun record-live.ts [OUT.mp4] [BASE_URL]
+```
+
+- **Engine.** State per trefoil is 80 bytes (centre, quaternion, velocity, slow angular velocity, angular momentum, spin phase). With WebGPU the step is WGSL compute, with all `R` copies in one buffer; without it (no adapter, `?cpu=1`, a shader error) the same step runs in JS. Both use one integer hash for the noise, so the same state gives the same answer to float rounding: the check compares 100 steps (spec: 1.6e-3 of 183 in the state; placeholder: 1.8e-5 of 1.5). The motion is chaotic, so the two drift apart after a few hundred steps. The state stays on the GPU; one small read-back per frame (the displayed copy and the readouts) feeds the drawing. A frame waits for the previous read-back, so a slow GPU slows the simulation and not the page; the page then shows "N % of real time".
+- **Drawing.** WebGL2, one instanced mesh per kind (proton, neutron) with per-instance centre, orientation, tint and spin phase: two draw calls for the whole nucleus, no per-frame allocation. The view follows the centre of the nucleus (a kick gives the assembly momentum). Visible spin: the tube turns with the body; one white mark is fixed on it; six beads slide along the tube at the spin rate (the symmetric tube hides a turn about its own axis); a warm or cool tint shows the sign and size of the slow spin about the knot's own axis. Lines between touching knots are green where they turn the same way and magenta where they counter-rotate. [`trefoilgl.client.js`](trefoilgl.client.js) (the shared renderer of the performance work) is not used yet: `/live` waits for its README entry.
+- **Readouts.** Kinetic energy (the spec model also gives V in MeV), mean |ω|, and the **lockstep indicator** C = Σ ωᵢ·ωⱼ / Σ |ωᵢ||ωⱼ| over touching pairs (centres closer than 1.8 fm), smoothed over about 20 frames: +1 all turn the same way, −1 neighbours counter-rotate (gear-like), 0 no pattern. After a kick the whole assembly also turns, because angular momentum is conserved, so C drifts positive; the counter-rotation is the first moments (the plot shows both).
+- **Ensemble.** "copies" runs 64, 256 or 1024 copies with different noise seeds and the same kicks; copy 0 is drawn. The plot shows the mean ± sd of C over the copies against time and a histogram of C now.
+- **Models** (the "model" menu; the default is spec where it is cheap, else placeholder):
+  - **SPEC draft 1** ([`dynamics/SPEC.md`](dynamics/SPEC.md)) is a port: gyrostat state (x, p, q, L), Module 02's pair potential over 18 stations × 3 spin phases, the soft wall (K_W = 2000), spin-axis torques, Coulomb, the optional gear friction, the Langevin bath, the kick (push Δp = MΔv n̂ and twist ΔL = I₃Δω e₃), and BAOAB with the exact gyrostat drift (h = 0.02 fm/c; the last kick of a step is merged with the first of the next). Units fm, c, MeV. **Checked against `dyn.py`**: V, F and torques of ⁴He and ⁷Li at jittered states, with and without friction, agree to 1e-4 (force) and 1e-3 (torque) MeV/fm; I₁, I₃, S and ω_s agree to 6 digits. **Two differences from SPEC.md draft 1, both from `dyn.py`, the newer text:** the Pauli stand-in κ = 1 in the like-pair coefficient and a friction shell of 2.0 (ρᵢⱼ), not 1.5. At the paper's placements the 90° pairs sit exactly on the kink of the spin-axis term (sign of e₃ᵢ·e₃ⱼ), so the tests start from a jittered copy. The placement is first relaxed to the nearest minimum of V with spin off (60 fm/c, damped, as `dyn.py quench`; ~2 s, longer for heavy nuclei), and that becomes the reset state. The drawn frame is R·R_z(ω_s t): every knot turns at the synchronous rate (H4), ω_s = 0.414 c/fm. One second at speed 1 is 6 fm/c (300 steps). **Ours, not in SPEC.md:** the mapping of the sliders (noise s → T = 5s² MeV, with 2.42 MeV, the pocket bath of tex l.1611, near s = 0.7; damping d → γ = 0.04d c/fm; gears g → γ_gear = 25g; kick Δv = 0.05 c × strength, Δω = 0.05 c/fm × strength, random directions and twist sign), the relaxation at the start, and the stable-looking default of s = 0.35. With the sliders at zero noise and zero γ the model is velocity Verlet.
+  - **placeholder-v0** (artistic, arbitrary units): a spring to the placement, a slip-friction contact (surfaces at the midpoint matched, so touching knots counter-rotate), damping, Langevin noise. `forces()` in [`live.sim.js`](live.sim.js) is the swappable part. It scales to the heaviest nuclei and 1024 copies.
+- **Speed** (headless Chromium on gold, Vulkan, capped at 60 fps; 100% = 300 steps/s for spec, 200 for placeholder). spec, one copy: ⁴He, ¹²C, ¹⁶O, A = 40, 56, 120 all 60 fps at 100% (A = 64: 94%); A = 208: 51%. spec ensembles: ¹²C × 64 96%, × 256 33%; ¹⁶O × 256 21%, so keep ensembles of the spec model to ≤ 64 copies for light nuclei. placeholder: ¹⁶O × 1024 and A = 208 × 256 hold 60 fps at 3× speed. CPU fallback (software WebGL, so the frame rate is the rasteriser's): spec ⁴He, ³He, ²H real time at 60 fps, ¹²C 68% at 26 fps; the page picks spec on the CPU only up to A = 6. Not measured on a phone, Safari or Firefox.
+- **Not done:** HDR; the flow coupling of SPEC §3.5; the in-medium proton; `/live` in the static export.
 
 ## Held-out values
 
