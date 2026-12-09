@@ -526,5 +526,38 @@ class TwoPackagesOneProcess(unittest.TestCase):
         self.assertEqual(b.ilk_g(), 2, "b's ilk_g called a's ilk_f: the libraries interpose")
 
 
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+
+
+class Prove(unittest.TestCase):
+    """`ilk prove` on a passing and a failing *.ilk.lean fixture. Skips when Lean is absent."""
+
+    def setUp(self):
+        import prove
+        self.prove = prove
+        if not prove.find_tool("lake"):
+            self.skipTest("Lean (lake) not installed here")
+
+    def run_prove(self, name):
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            return ilk.main(["ilk.py", "prove", str(FIXTURES / name)])
+
+    def test_good_fixture_passes(self):
+        self.assertEqual(self.run_prove("prove-good.ilk"), 0)
+
+    def test_bad_fixture_fails(self):
+        self.assertEqual(self.run_prove("prove-bad.ilk"), 1)
+
+
+class ProveFiles(unittest.TestCase):
+    def test_col_filter(self):
+        import prove
+        with tempfile.TemporaryDirectory() as d:
+            for n in ("a.ilk.lean", "a.x.ilk.lean", "ab.ilk.lean", "b.ilk.lean", "a.lean"):
+                (Path(d) / n).write_text("")
+            self.assertEqual([f.name for f in prove.proof_files(d, ["a"])], ["a.ilk.lean", "a.x.ilk.lean"])
+            self.assertEqual(len(prove.proof_files(d)), 4)
+
+
 if __name__ == "__main__":
     unittest.main()

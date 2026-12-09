@@ -71,6 +71,7 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
   ilk.py across  PKG SENTENCE         a lens: each column of a sentence with its law, evidence and implementations
   ilk.py check   PKG [--col C] [--fresh] the glossing checker: every implementation against its \\law, over its \\ev
   ilk.py build   PKG                  publish bin/<platform>/ (libraries, demo programs) from checked cells only
+  ilk.py prove   PKG [--col C]        run Lean (ilk/lean, stdlib only) on the package's *.ilk.lean files; no ledger writes
   ilk.py cap     PKG                  static cage lint of every CPU-tier assembly cell (objdump; AArch64, x86-64)
   ilk.py bud     PKG                  measure every \\bud workload warm; compare with the budget
   ilk.py profile PKG ID...            a lens: time every bound cell inside real decisions (golden item ids)
@@ -2566,6 +2567,10 @@ def main(argv):
         print(__doc__)
         return 2
     cmd, path = argv[1], argv[2]
+    if cmd == "prove":   # proof files need no spec.ilk; the package only has to be a folder
+        sys.path.insert(0, str(HERE))
+        import prove
+        return prove.run(path, argv[argv.index("--col") + 1].split(",") if "--col" in argv else None)
     prog = parse(path)
     errs = align(prog)
     errs += [] if errs else routing_lint(prog)

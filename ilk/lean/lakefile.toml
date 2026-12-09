@@ -1,0 +1,5 @@
+name = "IlkLean"
+defaultTargets = ["IlkLean"]
+
+[[lean_lib]]
+name = "IlkLean"
