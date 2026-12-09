@@ -4,7 +4,8 @@ Proofs that a native cell's machine words obey its law are written in a strict s
 v4.34.0). The subset starts at the minimum and grows only through [ADMISSIONS.md](ADMISSIONS.md). The lists
 live in one place, [subset.toml](subset.toml), which the subset gate reads; this page says what they mean.
 
-**Scope.** `pkg`: package `.ilk.lean` files (human-owned laws, AI-written proofs). `lib`: ILK's own library
+**Scope.** `pkg`: package `.ilk.lean` files (agent-written laws trusted through the
+[ratification procedure](RATIFY.md), AI-written proofs). `lib`: ILK's own library
 under `ilk/lean/` (ISA semantics, decoder, shared lemmas). Both share one axiom allowlist and one forbidden list,
 because a package proof is only as sound as the library it imports. `lib` may also declare `structure` and
 `inductive` (machine state, instruction AST); `pkg` may import only the library and defines no new types.
@@ -30,8 +31,8 @@ because a package proof is only as sound as the library it imports. `lib` may al
 - `opaque` constants report no axiom. They are refused statically because they hide meaning.
 
 **The gate.** `ilk prove` runs [subset_gate.py](../subset_gate.py) before Lean: a static pass over every source
-file of each proof (scope `pkg`) and over this library (scope `lib`; the library's own `IlkLean*` imports are
-implicitly fine, everything else follows `[imports].lib`), then `#print axioms` on each law and `<law>_proof`,
+file of each proof (scope `pkg`) and over this library (scope `lib`; `[imports].lib`
+lists `ilk-lib`, so the library imports its own `IlkLean*` modules and nothing else), then `#print axioms` on each law and `<law>_proof`,
 judged against the exact allowlist. Findings print as `file:line:col: rule: message`. The pass is lexical: it
 sees every forbidden word, `#` command, option, attribute and import, and tactic heads at block columns, after
 `;` `<;>` `·`, `=>` of alternatives and combinators; the axiom audit and kernel back the rest.
@@ -41,15 +42,18 @@ verdict kind) enters only with a dated entry in [ADMISSIONS.md](ADMISSIONS.md), 
 `subset.toml` change, giving: **Need** (the real cell or law it blocks; hypothetical cells don't count),
 **Pain** (measured cost without it: proof lines, check seconds, or impossible), **Fear** (what it adds to the
 trusted base and how it could let a false proof pass), **Cheaper alternative tried** (what, with the result),
-**Removal trigger** (when it comes back out). The AI may admit tactics, options, commands and ISA instructions
-(an instruction only with a passing diff test against hardware). Axioms, imports, law helpers, verdict
-kinds, unforbidding anything, and trusted-base changes need the intent holder through
-[.tasks/blocked-by-user/](../../.tasks/blocked-by-user/). `debug.skipKernelTC` is never admissible.
+**Removal trigger** (when it comes back out). No person signs an admission. `subset.toml` `[authority]` assigns
+each kind to a procedure tier, defined in [ADMISSIONS.md](ADMISSIONS.md). **single** covers tactics, options,
+commands, and ISA instructions (an instruction also needs a passing diff test against hardware). **cross_review**
+covers imports, law helpers, and verdict kinds: the single tier plus a review by another model family and a retro
+check. **cross_review_attack** covers axioms, unforbidding anything, and trusted-base changes: cross_review plus a
+replayable attempt to prove `False` with the addition. `debug.skipKernelTC` is never admissible.
 
 **Trusted base.** A `proof` verdict is believed only as far as these: the Lean v4.34.0 kernel and `Init`'s
 definitions (`Nat`, `BitVec`, `UInt64`); the subset gate (static pass and axiom audit); the AArch64
 semantics in `lib`, diff-tested against hardware; the decoder from words to instructions, diff-tested
 against an assembler/disassembler; the extractor that takes the cell's bytes from the built object and hashes
-them; the ratified law statements and law helpers (they define what is proved); the hardware matching
+them; the ratified law statements and law helpers (they define what is proved), and so the
+[ratification procedure](RATIFY.md) and the anchors it checks them against; the hardware matching
 the semantics; and the cell's callers meeting its stated preconditions (ABI, `\cap`). `//@` and `/*@ @*/`
 annotations in C or assembly are **not** trusted: each is an obligation the proof discharges.

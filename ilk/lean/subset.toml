@@ -13,7 +13,7 @@ forbidden_patterns = ["*._native.*"]   # per-theorem axioms that native_decide a
 
 [imports]
 pkg = ["ilk-lib"]                      # "ilk-lib": any module of ILK's own library; Init is implicit
-lib = []                               # Lean core only (implicit Init); no Std, Lean, Mathlib, Batteries
+lib = ["ilk-lib"]                      # its own modules only; Lean core (implicit Init); no Std, Lean, Mathlib, Batteries
 
 [commands]                             # leading keyword of each top-level command; anything else fails
 pkg = ["import", "namespace", "section", "end", "open", "theorem", "def", "abbrev"]
@@ -44,7 +44,8 @@ allowed = []
 [verdicts]                             # proof verdict kinds ilk may record (L0, L1, L3, L4, ...)
 allowed = []
 
-[authority]                            # who may sign an admission of each kind
-ai = ["tactic", "option", "command", "isa"]
-intent_holder = ["axiom", "import", "unforbid", "law_helper", "verdict", "trusted_base"]
+[authority]                            # which procedure tier admits each kind (tiers: ADMISSIONS.md); no person signs
+single = ["tactic", "option", "command", "isa"]               # entry + gate tests (isa: + hardware diff test)
+cross_review = ["import", "law_helper", "verdict"]            # single + review by another model family + retro check
+cross_review_attack = ["axiom", "unforbid", "trusted_base"]   # cross_review + a replayable attempt to prove False
 # unforbid: taking anything out of [forbidden]. [options].never cannot be admitted at all.

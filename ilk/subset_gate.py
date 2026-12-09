@@ -114,8 +114,7 @@ def parts(tok):
 
 
 def import_ok(mod, allowed, scope="pkg"):
-    if scope == "lib" and (mod == "IlkLean" or mod.startswith("IlkLean.")):
-        return True        # the library's own modules are checked in this scope too; [imports].lib bars everything else
+    # Every allowance comes from subset.toml's [imports]; nothing is implicit here (explicit over magic).
     for a in allowed:
         if a == "ilk-lib" and (mod == "IlkLean" or mod.startswith("IlkLean.")):
             return True

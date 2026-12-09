@@ -3,7 +3,8 @@
     ilk.py prove PKG [--col C[,C2]]
 
 Files (design: proto/notes/ilk-multifile-design.md §3):
-    PKG/laws/<col>.ilk.lean         the column's formal law, human-owned and hardware-neutral. Shared definitions are
+    PKG/laws/<col>.ilk.lean         the column's formal law, agent-written, hardware-neutral, trusted through
+                                    lean/RATIFY.md (artifacts in PKG/laws/<col>.ratify/). Shared definitions are
                                     in PKG/laws/_*.ilk.lean. Each law is a parameterless `def NAME : Prop := ...`.
     PKG/impl/<tier>/<col>.ilk.lean  the proof about that tier's cell, AI-owned. For every law NAME it defines
                                     `theorem NAME_proof : NAME`. Lemmas are in PKG/impl/<tier>/_*.ilk.lean.
@@ -20,9 +21,13 @@ generated file, in this order, and runs `lake env lean` on it from ilk/lean/:
     example : <pkg>.<col>.NAME := NAME_proof    one per law, generated here: the proof is checked against the law's
                                             own statement, so a proof that restates a weaker law fails to typecheck.
 
-Lean errors are mapped back to the file:line they came from. A law file's first line is its status,
-`-- status: UNRATIFIED` or `-- status: RATIFIED <date> sha256:<16 hex of the rest of the file>`; a RATIFIED law whose
-text no longer matches its digest is reported as UNRATIFIED. Lean is found on PATH, then in ~/.elan/bin.
+Lean errors are mapped back to the file:line they came from. A law file's first line is its status. lean/RATIFY.md
+defines it: `-- status: UNRATIFIED`, or `-- status: RATIFIED procedure v<N> <date> evidence:<16 hex of sha256(MANIFEST)>`,
+which holds only while the ledger record `<pkg>:<col>/law@ratify` passes with that evidence hash. No person signs a law.
+Until `ilk ratify` lands (.tasks/task-lawdd-ratify-tool.md), this reader still checks only the interim form
+`RATIFIED <date> sha256:<16 hex of the rest of the file>`. It reports every other line as UNRATIFIED, including the
+v1 form, and does the same when a RATIFIED law's text no longer matches its digest. Display only: proofs are checked
+either way. Lean is found on PATH, then in ~/.elan/bin.
 Exit 0: every proof passed (and there was one). 1: a proof failed. 2: usage or toolchain problem (no Lean, none found).
 
 The subset gate (subset_gate.py; lists in lean/subset.toml, charter lean/SUBSET.md) runs first and needs no Lean: every

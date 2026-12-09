@@ -1,0 +1,19 @@
+# Settings of the law ratification procedure (rules: RATIFY.md; history: RATIFY-LOG.md). `ilk ratify` reads this
+# file and nothing else for these values. Change it only in the commit that bumps or amends RATIFY.md.
+version = 1                            # procedure version; status lines say which version a law passed
+
+[families]                             # model family -> model id prefixes (lowercase). Agent gates need different families.
+anthropic = ["claude-"]
+openai = ["gpt-", "o1", "o3", "o4", "codex-"]
+google = ["gemini-", "gemma-"]
+alibaba = ["qwen"]
+deepseek = ["deepseek-"]
+meta = ["llama-"]
+mistral = ["mistral-", "codestral-", "devstral-"]
+# A model distilled from or fine-tuned on another family counts as that family (RATIFY.md); list it there by prefix.
+
+[budgets]
+mutants_min = 20                       # G5: mechanical mutants of the reference, at least
+redteam_attacks_min = 5                # G7: recorded, replayable attacks, at least (an empty report does not pass)
+redteam_minutes = 30                   # G7: wall-clock budget of the red-team session
+scope_literal_margin = 1               # G3: the scope contains c-1, c, c+1 for every numeric literal c in the law
