@@ -419,7 +419,7 @@ const signed = (pct: number | null) => (pct === null ? "—" : `${pct >= 0 ? "�
 function banner(b: Banner): string {
   const lines = b.round === 0 ? ["round 0: random starting shapes, squeezed to contact", `${b.n_nuclides.toLocaleString("en-US")} nuclides`]
     : [`round ${b.round} · ${b.improved.toLocaleString("en-US")} nuclides improved`,
-       `total energy ${signed(b.pct_vs_prev)} on the previous round (more bound)`, `${signed(b.pct_vs_round0)} on round 0`];
+       `total energy ${signed(b.pct_vs_prev)} on the previous round (more bound)`, b.pct_vs_round0 === null ? "" : `now ${(1 + b.pct_vs_round0 / 100).toFixed(2)} × round 0's total`];
   return rect(0, 0, 640, 170, ' fill="#ffcf8a" stroke="#000" stroke-width="2"') + text(24, 42, "OURS zoo search", 32, BOLD) +
     lines.map((s, i) => text(24, 80 + i * 32, s, 24)).join("");
 }

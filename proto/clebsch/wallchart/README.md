@@ -165,7 +165,7 @@ A square whose nuclide has a paper assembly (25 of them) shows a sharp picture o
 
 ### Zoo pictures
 
-Every other square shows [the zoo search](#the-trefoil-zoo)'s current shape (free lane, `data/zoo/`; the blocks lane is not drawn): soft, ⚠, tier `rough`, marked "OURS zoo rN", where N is the round that last improved it. A box by the title gives the round, the count improved and the change in total energy (−21% means the total went down, more bound).
+Every other square shows [the zoo search](#the-trefoil-zoo)'s current shape (free lane, `data/zoo/`; the blocks lane is not drawn): soft, ⚠, tier `rough`, marked "OURS zoo rN", where N is the round that last improved it. A box by the title gives the round, the count improved and the change in total energy (−21% means the total went down, more bound). Against round 0 it gives a ratio, since the percentage passes 100.
 
 - **Capture.** `glyphs.ts zoo` draws shape after shape in one page, reading one file at a time, and redraws only those whose `sha256_16` changed. All 3,340 take about 3 minutes on gold's GPU, in a scope capped at 3 GB. It writes `glyphs/zoo/<card>.webp` (256 px, sharp) and `<card>-thumb.webp` (64 px, blur baked in, alpha squeezed with ImageMagick). The charts inline the thumbnails: about 8 MB more per SVG.
 - **Debounce.** The server checks every `SNAP_MINUTES` and pictures at most once per `ZOO_GAP_MINUTES` (15). Rounds take about 10 minutes, so some rounds are never pictured.
