@@ -593,12 +593,12 @@ def build_ie4_ext(eng):
     return out
 
 
-def euler_grid_o3(n_a=4, n_b=4, n_g=4):
-    """Full 3D O(3) rotation + parity quadrature grid for exact J^pi = 0+ projection."""
+def euler_grid_o3(n_a=4, n_b=4, n_g=4, c_sym=1):
+    """Full or C_n-sector-reduced 3D O(3) rotation + parity grid for exact 0+ projection."""
     xg, wg = leggauss(n_b)
     betas_q, w_b = np.arccos(xg), 0.5 * wg
-    als = np.linspace(0.0, 2.0 * np.pi, n_a, endpoint=False)
-    gms = np.linspace(0.0, 2.0 * np.pi, n_g, endpoint=False)
+    als = np.linspace(0.0, 2.0 * np.pi / c_sym, n_a, endpoint=False)
+    gms = np.linspace(0.0, 2.0 * np.pi / c_sym, n_g, endpoint=False)
     rm_l, w0_l = [], []
     norm = float(n_a * n_g * 2)
     for al in als:
@@ -615,6 +615,21 @@ def euler_grid_o3(n_a=4, n_b=4, n_g=4):
                     rm_l.append(pr * r0)
                     w0_l.append(w_b[ib] / norm)
     return np.array(rm_l), np.array(w0_l)
+
+
+def detect_z_cyclic_order(pts_raw):
+    """Verifies exact discrete C_n rotational symmetry order around the z-axis."""
+    pts = np.asarray(pts_raw, dtype=float)
+    pts = pts - np.mean(pts, axis=0, keepdims=True)
+    for c_ord in (6, 5, 4, 3, 2):
+        ang = 2.0 * np.pi / c_ord
+        ca, sa = np.cos(ang), np.sin(ang)
+        rz = np.array([[ca, -sa, 0.0], [sa, ca, 0.0], [0.0, 0.0, 1.0]])
+        rot = pts @ rz.T
+        dmin = np.min(np.linalg.norm(pts[:, None, :] - rot[None, :, :], axis=-1), axis=1)
+        if float(np.max(dmin)) < 1e-8:
+            return c_ord
+    return 1
 
 
 def isobaric_surface_projector(eng, pts):
@@ -875,12 +890,13 @@ def su4_proj_alphasq(eng, ie, cfg_u, cfg_v, rm_all, w0_all):
             1.0 * (j_ev @ ie["v0_c0"]) + 1.0 * (j_od @ odd_sog["V0_pn_od"])
         )
 
-        m_flat = m_ik.reshape(n2, 3)
+        sp_idx = np.where(b_raw.reshape(-1) > 1e-4)[0]
+        m_flat = m_ik.reshape(n2, 3)[sp_idx]
         d2_sp = (np.sum(m_cm_act ** 2, axis=-1)[:, None] +
                  np.sum(m_flat ** 2, axis=-1)[None, :] - 2.0 * (m_cm_act @ m_flat.T))
-        bg_vec = (b_raw * gp_e).reshape(n2)
-        m_ex_mat = np.einsum("mn,mk,in->mnik", b_raw, gp_e, gp_e).reshape(n2, n2)
-        k_all5 = np.zeros((len(act_p), n2, 5))
+        bg_vec = (b_raw * gp_e).reshape(n2)[sp_idx]
+        m_ex_mat = np.einsum("mn,mk,in->mnik", b_raw, gp_e, gp_e).reshape(n2, n2)[sp_idx]
+        k_all5 = np.zeros((len(act_p), len(sp_idx), 5))
         for a5_i in range(5):
             k_all5 += (pref3[a5_i] * np.exp(-d2_sp * b_eff3[a5_i]))[:, :, None] * (
                 k5_mat[a5_i][None, None, :]
@@ -1045,14 +1061,13 @@ def candidate_architectures(na):
         ]
     if na == 13:
         def icosa_13(s):
-            phi = 0.5 * (1.0 + np.sqrt(5.0))
-            nrm = np.sqrt(1.0 + phi ** 2)
-            c1, c2 = (1.22 * s) / nrm, (1.22 * s * phi) / nrm
-            pts = [[0.0, 0.0, 0.0]]
-            for s1 in (-1.0, 1.0):
-                for s2 in (-1.0, 1.0):
-                    pts.extend([[0.0, s1 * c1, s2 * c2], [s1 * c1, s2 * c2, 0.0],
-                                [s2 * c2, 0.0, s1 * c1]])
+            r_sh = 1.22 * s
+            z_r, rho_r = r_sh / np.sqrt(5.0), 2.0 * r_sh / np.sqrt(5.0)
+            pts = [[0.0, 0.0, 0.0], [0.0, 0.0, +r_sh], [0.0, 0.0, -r_sh]]
+            for k in range(5):
+                a1, a2 = 2.0 * np.pi * k / 5.0, 2.0 * np.pi * k / 5.0 + np.pi / 5.0
+                pts.append([rho_r * np.cos(a1), rho_r * np.sin(a1), +z_r])
+                pts.append([rho_r * np.cos(a2), rho_r * np.sin(a2), -z_r])
             return np.array(pts)
 
         def cubocta_13(s):
@@ -1581,13 +1596,23 @@ def run_stage2c_fe56_architecture_tournament(eng):
     return rows[0]
     
 def run_stage2_macro_cores(eng, use_gcm=False):
-    """Runs Pauli-safe 3D O(3) 0+ Super-Nucleon Architecture Tournament (Z = 8..28)."""
+    """Runs Alias-Free Pauli-Safe 3D O(3) 0+ Super-Nucleon Tournament (Z = 8..28)."""
     full_scan = "--full-scan" in sys.argv
     ie4 = build_ie4_ext(eng)
     rm_q_c3, w0_q_c3 = euler_grid_o3(3, 3, 3)
     rm_q_oh, w0_q_oh = fast_qualifier_grid_oh()
-    rm_f_c3, w0_f_c3 = euler_grid_o3(6, 5, 6)
-    rm_f_c4, w0_f_c4 = euler_grid_o3(6, 6, 6)
+    grid_cache = {}
+
+    def get_alias_free_grid(na, pts):
+        n_az_min = (6 if na <= 5 else (8 if na <= 7 else (10 if na == 8 else
+                    (12 if na in (9, 14) else (15 if na == 10 else 20)))))
+        n_b = 6 if na <= 5 else (8 if na <= 7 else (10 if na in (8, 9, 14) else 12))
+        cs = detect_z_cyclic_order(pts)
+        n_sec = int(np.ceil(n_az_min / float(cs)))
+        key = (n_sec, n_b, cs)
+        if key not in grid_cache:
+            grid_cache[key] = euler_grid_o3(n_sec, n_b, n_sec, cs)
+        return grid_cache[key]
 
     specs = [
         ("16O ",  4, (1.45, 1.60, 1.75), -127.619, 2.699),
@@ -1600,7 +1625,7 @@ def run_stage2_macro_cores(eng, use_gcm=False):
         ("52Fe", 13, (2.55, 2.68, 2.82), -447.698, 3.600),
         ("56Ni", 14, (2.68, 2.75, 2.85), -483.996, 3.750),
     ]
-    t_lbl = "Exhaustive O(3) Tournament" if full_scan else "Symmetry-Matched O(3) Tournament"
+    t_lbl = "Alias-Free Sector-Exact O(3) Tournament"
     if use_gcm:
         t_lbl += " + 2x2 Winner GCM"
     print(f"\n  2A. Stage 2A: Pauli-Safe 3D O(3) 0+ Architecture Tournament [{t_lbl}]:")
@@ -1610,11 +1635,11 @@ def run_stage2_macro_cores(eng, use_gcm=False):
 
     core_out = {}
     for nm, na, sc_grid, ex_e, ex_r in specs:
-        has_c3 = na in (5, 6, 7, 9, 10)
+        has_c3 = na in (5, 6, 7, 9, 10, 13)
         rm_q, w0_q = (rm_q_c3, w0_q_c3) if has_c3 else (rm_q_oh, w0_q_oh)
-        rm_f, w0_f = (rm_f_c3, w0_f_c3) if has_c3 else (rm_f_c4, w0_f_c4)
         board = []
         for arch_lbl, builder_fn in candidate_architectures(na):
+            rm_f, w0_f = get_alias_free_grid(na, builder_fn(sc_grid[1]))
             if full_scan or na <= 5:
                 sc_evals = []
                 for sc in sc_grid:
@@ -1646,6 +1671,7 @@ def run_stage2_macro_cores(eng, use_gcm=False):
         _TOURNAMENT_WINNERS[na] = w_cfg[0].copy()
 
         if use_gcm:
+            rm_f, w0_f = get_alias_free_grid(na, w_fn(w_sc))
             cfgs_g = [prep_su4_cfg(eng, w_fn(0.94 * w_sc)), prep_su4_cfg(eng, w_fn(1.06 * w_sc))]
             nm_m, hc3_m, hlocv_m, rm_m = [np.zeros((2, 2)) for _ in range(4)]
             for u in range(2):
@@ -1835,10 +1861,10 @@ def leg_poly(ell, x):
 
 
 def solve_nonlocal_hf_saito(eng, rc, pts_raw, na_c, e_core, occ_counts,
-                            is_p=False, is_hole=False):
+                            is_p=False, is_hole=False, return_op=False):
     """
-    Zero-parameter nonlocal Hartree-Fock-LOCV4 + Saito core projector for
-    particle (+) and Koopmans vacancy-hole (-) orbitals around 4*N_a cores.
+    Zero-parameter nonlocal Hartree-Fock-LOCV4 + Saito core projector with exact
+    Euler homogeneous variational derivative (k + 2) / 2 and Pauli self-exclusion.
     """
     ng = len(rc)
     dr = rc[1] - rc[0]
@@ -1909,12 +1935,13 @@ def solve_nonlocal_hf_saito(eng, rc, pts_raw, na_c, e_core, occ_counts,
     u2_d = spherical_fold(rc, rc, rho_diag, eng.rf, v2_dir)
     ch_s = "V0_pp_ev" if is_p else "V0_nn_ev"
     r_spn = (eng.s_pp_4 + eng.s_pn_4) / ie["w3_mid"]
-    sloc = np.clip(2.0 * r_spn * sgr, 0.0, 3.6)
+    pauli_spec = 1.0 - (1.0 / na_c if is_hole else 0.5 / na_c)
+    sloc = np.clip(pauli_spec * r_spn * sgr, 0.0, 3.6)
     u_l4 = np.zeros(ng)
     for k in (1, 2, 3, 4):
         pk = eng.gm_f @ (0.5 * poly[ch_s][k] + 0.75 * poly["VC_pn_ev"][k] +
                          0.25 * poly["V0_pn_ev"][k])
-        u_l4 += (sloc ** k) * spherical_fold(rc, rc, rho_diag, eng.rf, pk)
+        u_l4 += 0.5 * (k + 2) * (sloc ** k) * spherical_fold(rc, rc, rho_diag, eng.rf, pk)
 
     vcf = spherical_fold(rc, rc, rho_diag, eng.rf, eng.gm_f @ eng.sog["VCoul_erf"]) / norm_c
     zc = 2.0 * na_c
@@ -1941,7 +1968,8 @@ def solve_nonlocal_hf_saito(eng, rc, pts_raw, na_c, e_core, occ_counts,
         hk[j, j] += wf[j]
         hk[j + 1, j + 1] += wf[j]
         hk[j, j + 1] = hk[j + 1, j] = -wf[j]
-    hk[-1, -1] += hb * fr[-1] * ((ng * dr) ** 2) / dr
+    wf_end = hb * fr[-1] * ((ng * dr) ** 2) / dr
+    hk[-1, -1] += wf_end
     di = 1.0 / np.sqrt(mv)
     hk0 = hk * np.outer(di, di)
 
@@ -1960,15 +1988,44 @@ def solve_nonlocal_hf_saito(eng, rc, pts_raw, na_c, e_core, occ_counts,
             lsv = 0.5 * (jt * (jt + 1.0) - ell * (ell + 1.0) - 0.75)
             vd = (hb * ft * ell * (ell + 1.0) / (rc ** 2) + u2_d + u_l4 +
                   dt_pol + vc_d - 3.0 * HB2_2M0 * (-dldr / rc) * lsv)
-            hp = p_sm @ (hk0 + np.diag(vd) + k_vx) @ p_sm + wall
-            ev, vec = eigh(0.5 * (hp + hp.T))
+            hp = 0.5 * ((p_sm @ (hk0 + np.diag(vd) + k_vx) @ p_sm + wall) +
+                        (p_sm @ (hk0 + np.diag(vd) + k_vx) @ p_sm + wall).T)
+            ev, vec = eigh(hp)
             u = vec[:, 0]
             if u[4] < 0:
                 u = -u
-            out[(ell, jt)] = (float(ev[0]), float(np.sqrt(np.sum((rc ** 2) * (u ** 2)))),
-                              u, sgr)
+            rms = float(np.sqrt(np.sum((rc ** 2) * (u ** 2))))
+            if return_op:
+                out[(ell, jt)] = (float(ev[0]), rms, u, sgr, (hp, wf_end, di, hb))
+            else:
+                out[(ell, jt)] = (float(ev[0]), rms, u, sgr)
     return out
 
+
+def d32_nonlocal_breit_wigner(eng, e_16o):
+    """Box-free (R=inf) nonlocal Hartree-Fock-Saito 17O*(0d_3/2) scattering pole."""
+    rc = (np.arange(112) + 0.5) * (16.0 / 112.0)
+    dr = rc[1] - rc[0]
+    r_ghost = (len(rc) + 0.5) * dr
+    st = solve_nonlocal_hf_saito(
+        eng, rc, polyhedron_alpha(4, 1.60), 4, e_16o, {0: 1, 1: 1},
+        is_p=False, is_hole=False, return_op=True
+    )
+    _, _, _, _, (h_open, wf_end, di, hb) = st[(2, 1.5)]
+    rhs = np.zeros(len(rc))
+    rhs[-1] = wf_end * di[-1]
+    e_scan = np.linspace(0.25, 2.00, 176)
+    phs = []
+    for em in e_scan:
+        u_s = np.linalg.solve(h_open - em * np.eye(len(rc)), rhs)
+        k = np.sqrt(em / hb)
+        mat = [[float(spherical_jn(2, k * rc[-1])), -float(spherical_yn(2, k * rc[-1]))],
+               [float(spherical_jn(2, k * r_ghost)), -float(spherical_yn(2, k * r_ghost))]]
+        a_c, b_c = np.linalg.solve(mat, [float(u_s[-1] * di[-1]), 1.0])
+        phs.append(float(np.arctan2(b_c, a_c)))
+    dph = np.gradient(np.unwrap(phs), e_scan[1] - e_scan[0])
+    idx = int(np.argmax(dph))
+    return float(e_scan[idx]), float(2.0 / dph[idx])
 
 def run_stage3_particle_hole_and_iron_peak(eng, core_out):
     """
@@ -2268,6 +2325,11 @@ def run_stage4_continuum_halflife_mapper(eng, core_out):
     print(f"     [Box-Free BW Pole]   |  E_res = +{eres_17:.3f} MeV (Exp +0.941) | "
           f"Gamma_n = {1e3 * gam_17:.1f} keV (Exp 96.0 keV)")
 
+    en_nl, gn_nl = d32_nonlocal_breit_wigner(eng, core_out["16O"][1])
+    t12_bw_nl = np.log(2.0) * HBAR_MEV_S / gn_nl
+    print(f"     [Nonlocal Saito BW]  |  E_res = +{en_nl:.3f} MeV (Exp +0.941) | "
+          f"Gamma_n = {1e3 * gn_nl:.1f} keV (T_1/2 = {t12_bw_nl:.2e} s)")
+
     alpha_specs = [
         ("212Po -> 208Pb + a", 208, 82, 22, 8.9541, 2.99e-7),
         ("216Rn -> 212Po + a", 212, 84, 22, 8.2000, 4.50e-5),
@@ -2387,13 +2449,17 @@ def run_stage4_continuum_halflife_mapper(eng, core_out):
     o17_nl = solve_nonlocal_hf_saito(
         eng, rc_qp, polyhedron_alpha(4, 1.60), 4, core_out["16O"][1], {0: 1, 1: 1}
     )
+    f17_nl = solve_nonlocal_hf_saito(
+        eng, rc_qp, polyhedron_alpha(4, 1.60), 4, core_out["16O"][1], {0: 1, 1: 1}, True
+    )
     ca41_nl = solve_nonlocal_hf_saito(
-        eng, rc_qp, polyhedron_alpha(10, 2.45), 10, core_out["40Ca"][1], {0: 2, 1: 1, 2: 1}
+        eng, rc_qp, polyhedron_alpha(10, 2.32), 10, core_out["40Ca"][1], {0: 2, 1: 1, 2: 1}
     )
     r2_17o = abs(float(np.sum((rc_qp ** 2) * o17_nl[(2, 2.5)][2] * o17_nl[(0, 0.5)][2])))
+    r2_17f = abs(float(np.sum((rc_qp ** 2) * f17_nl[(2, 2.5)][2] * f17_nl[(0, 0.5)][2])))
     r2_41ca = abs(float(np.sum((rc_qp ** 2) * ca41_nl[(3, 3.5)][2] * ca41_nl[(1, 1.5)][2])))
     eeff_n41 = bernoulli_tidal_eeff(0, 1, 40, 20, core_out["40Ca"][3])
-    be2_41ca = (eeff_n41 ** 2) * (r2_41ca ** 2) / (4.0 * np.pi)
+    be2_41ca = ((18.0 / 7.0) / (4.0 * np.pi)) * (eeff_n41 ** 2) * (r2_41ca ** 2)
     eg_41_mev = ca41_nl[(1, 1.5)][0] - ca41_nl[(3, 3.5)][0]
     t12_g_41ca = 1e12 * np.log(2.0) * HBAR_MEV_S / (
         (4.0 * np.pi * ALPHA / 75.0) * ((eg_41_mev ** 5) / (HBAR_C ** 4)) * be2_41ca
@@ -2401,7 +2467,7 @@ def run_stage4_continuum_halflife_mapper(eng, core_out):
     eeff_n17 = bernoulli_tidal_eeff(0, 1, 16, 8, core_out["16O"][3])
     eeff_p17 = bernoulli_tidal_eeff(1, 1, 16, 8, core_out["16O"][3])
     be2_17o = (3.0 / (4.0 * np.pi)) * (eeff_n17 ** 2) * (r2_17o ** 2)
-    be2_17f = (3.0 / (4.0 * np.pi)) * (eeff_p17 ** 2) * ((1.12 * r2_17o) ** 2)
+    be2_17f = (3.0 / (4.0 * np.pi)) * (eeff_p17 ** 2) * (r2_17f ** 2)
     t12_g_17o = 1e12 * np.log(2.0) * HBAR_MEV_S / (
         (4.0 * np.pi * ALPHA / 75.0) * ((0.8707 ** 5) / (HBAR_C ** 4)) * be2_17o
     )
