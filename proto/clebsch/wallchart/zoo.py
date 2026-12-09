@@ -1122,9 +1122,9 @@ def cmd_star(state_path, out_path):
 
 
 HOSTS_DEFAULT = ("cake=lila@cake:ilk-lanes/zoo:/Users/lila/ilk-lanes/zoo/.ilk-remote/bin/ilk-python:8:1.16,"
-                 "tosh=tosh:ilk-lanes/zoo:/home/tom/ilk-lanes/.venv-ref/bin/python:6:1.0")
+                 "tosh=tosh:ilk-lanes/zoo:/home/tom/ilk-lanes/.venv-ref/bin/python:7:1.0")
 # round 1 timing (cake 18 weight units in 640 s, tosh 8 in 370 s) puts a cake job at ~1.16 tosh jobs; tosh keeps
-# 6 jobs because the flow stage (GPU + 1 core) and the blocks lane (1 core) share it
+# 7 jobs because the blocks lane (1 core) shares it (the flow stage was dropped after round 6, README)
 
 
 def cross_seed(state_path, blocks_state, rnd):
