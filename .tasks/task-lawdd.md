@@ -2,7 +2,7 @@
 id: task-lawdd
 level: high
 status: pending
-blocked_by: ["task-lawdd-subset", "task-ilk-multifile", "task-lawdd-a64", "task-lawdd-bias", "task-lawdd-retro", "task-ilk-mc", "task-lawdd-ratify"]
+blocked_by: ["task-lawdd-subset", "task-ilk-multifile", "task-lawdd-a64", "task-lawdd-bias", "task-lawdd-retro", "task-ilk-mc", "task-lawdd-ratify", "task-ilk-honest-labels"]
 ---
 
 # Law-driven development for AArch64 cells: prove one real cell
