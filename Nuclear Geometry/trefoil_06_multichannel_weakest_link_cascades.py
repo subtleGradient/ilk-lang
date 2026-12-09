@@ -491,12 +491,12 @@ class ContinuumCascadeEngine:
         dldr = np.gradient(self._sfold(rc, rc, rho_diag, l_dir), dr)
         u2_d = self._sfold(rc, rc, rho_diag, v2_dir)
         ch_s = "V0_pp_ev" if is_p else "V0_nn_ev"
-        sloc = np.clip(2.0 * ie["r_spn"] * sgr, 0.0, 3.6)
+        sloc = np.clip((1.0 - 0.5 / na_c) * ie["r_spn"] * sgr, 0.0, 3.6)
         u_l4 = np.zeros(ng)
         for k in (1, 2, 3, 4):
             pk = self.gm_f @ (0.5 * poly[ch_s][k] + 0.75 * poly["VC_pn_ev"][k] +
                               0.25 * poly["V0_pn_ev"][k])
-            u_l4 += (sloc ** k) * self._sfold(rc, rc, rho_diag, pk)
+            u_l4 += 0.5 * (k + 2) * (sloc ** k) * self._sfold(rc, rc, rho_diag, pk)
 
         vcf = self._sfold(rc, rc, rho_diag, self.gm_f @ self.sog["VCoul_erf"]) / norm_c
         zc = 2.0 * na_c
@@ -617,7 +617,7 @@ class ContinuumCascadeEngine:
                    1.24 * s40 * np.sin(2 * np.pi * k / 3 + np.pi / 3), 0.0] for k in range(3)]
         pts_40c = np.array([[0.0, 0.0, 0.0]] + p_caps + p_belt)
 
-        e16, e40 = -130.790, -368.600
+        e16, e40 = -130.790, -342.100
         o17 = self._solve_nonlocal_hf_saito(rc_qp, pts_16, 4, e16, {0: 1, 1: 1}, False)
         ca41 = self._solve_nonlocal_hf_saito(rc_qp, pts_40c, 10, e40, {0: 2, 1: 1, 2: 1}, False)
         sc41 = self._solve_nonlocal_hf_saito(rc_qp, pts_40c, 10, e40, {0: 2, 1: 1, 2: 1}, True)
@@ -640,7 +640,7 @@ class ContinuumCascadeEngine:
         be2_17o = (3.0 / (4.0 * np.pi)) * (en_17 ** 2) * (r2_17 ** 2)
         en_41 = 0.1370  # Module 05 Stage 3A bernoulli_tidal_eeff(0, 1, 40, 20, sig_c)
         r2_41 = abs(float(np.sum((rc_qp ** 2) * u41ca * u41cx)))
-        be2_41 = (en_41 ** 2) * (r2_41 ** 2) / (4.0 * np.pi)
+        be2_41 = ((18.0 / 7.0) / (4.0 * np.pi)) * (en_41 ** 2) * (r2_41 ** 2)
         self.be2_map.update({
             ("6Li*", "6Li"): 8.97, ("10B*", "10B"): 4.20, ("12C*", "12C"): 6.61,
             ("12C_Hoyle", "12C*"): 13.0, ("17O*", "17O"): be2_17o, ("41Ca*", "41Ca"): be2_41,
@@ -677,7 +677,7 @@ class ContinuumCascadeEngine:
             ns("17O", 17, 8, 5, +1, 0.5, e16 + ep_17o, 2.69, sg17, 2, 1, "16O+B_n(0d_5/2)"),
             ns("17O*", 17, 8, 1, +1, 0.5, e16 + ep_17os, r17os, sg17, 0, 1, "16O+B_n(1s_1/2)"),
             ns("17O_res", 17, 8, 3, +1, 0.5, e16 + ep_17or, r17or, sg17, 2, 1, "16O+B_n(d3/2)"),
-            ns("40Ca", 40, 20, 0, +1, 0.0, e40, 3.411, 0.30, 0, 0, "1a+9a D_3h centered"),
+            ns("40Ca", 40, 20, 0, +1, 0.0, e40, 3.427, 0.30, 0, 0, "1a+9a D_3h centered"),
             ns("41Ca", 41, 20, 7, -1, 0.5, e40 + ep_41ca, r41ca, sg41, 3, 1, "40Ca+B_n(0f_7/2)"),
             ns("41Ca*", 41, 20, 3, -1, 0.5, e40 + ep_41cx, r41cx, sg41, 1, 1, "40Ca+B_n(1p_3/2)"),
             ns("41Sc", 41, 21, 7, -1, 0.5, e40 + ep_41sc, r41sc, sg41, 3, 1, "40Ca+B_p(0f_7/2)"),
@@ -920,6 +920,10 @@ def main():
         ("Cascade F: 4-Step Heavy Alpha Chain (224Th -> 220Ra -> 216Rn -> 212Po -> 208Pb)",
          "224Th", 1e-3),
     ]
+    gh_x, vm_x, s2_x = eng.wkb_cluster_width(s["12C_Hoyle"], s["8Be"], s["4He"], 0.2877, 0)
+    th_x = np.log(2.0) * HBAR_MEV_S / gh_x
+    print(f"\n  [Fixed-Q_exp Hoyle WKB Check: Q_a = 287.7 keV -> V_max = {vm_x:.2f} MeV, "
+          f"2S/hb = {s2_x:.2f}, T_1/2 = {th_x:.2e} s (Exp 5.4e-17 s)]")
     print("\n  2. Automated Multi-Channel Step-by-Step Decay Cascade Trees:")
     print("     " + "-" * 94)
     for title, rk, mbr in trees:
