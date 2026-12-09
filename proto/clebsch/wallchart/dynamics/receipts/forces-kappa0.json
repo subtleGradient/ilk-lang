@@ -1,0 +1,22 @@
+{
+ "nuclide": "4He",
+ "V_forces": -359.68669376495643,
+ "V_energy": -359.6866937649564,
+ "max_abs_dF": 4.547473508864641e-13,
+ "max_abs_F": 1361.2068874616714,
+ "max_abs_dtau": 1.6536882867512759e-06,
+ "max_abs_tau": 1019.980563879006,
+ "min_gap_over_rsum": 0.263896476318234,
+ "device": "cuda",
+ "dtype": "torch.float64",
+ "torch": "2.7.1+cu126",
+ "k_wall": 2000.0,
+ "omega_s": 0.4139485541661126,
+ "T_rot_recomputed": 81.68321823454484,
+ "T_rot_paper": 81.68,
+ "when": "2026-12-09 09:51:48",
+ "V_ours_nowall_at_placement": -594.2187259126331,
+ "V_zoo_exact": -594.218725912633,
+ "zoo_min_contact_ratio": 1.083062384046194,
+ "abs_diff_vs_zoo": 1.1368683772161603e-13
+}

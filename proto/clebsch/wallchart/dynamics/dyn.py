@@ -58,6 +58,8 @@ K_WALL = float(os.environ.get("DYN_KWALL", "2000.0"))   # MeV/fm^2 per station p
 H_DEFAULT = 0.02                                         # fm/c
 PAULI = float(os.environ.get("DYN_PAULI", "1.0"))        # OURS Pauli stand-in kappa (SPEC 3.5); 0 = his bare V
 GEAR_RG = 2.0                                            # friction shell, in units of rt_i + rt_j (4.1)
+TETHER_KX, TETHER_KR = 200.0, 50.0                       # OURS 3.7 defaults (artistic "hold the paper's shape")
+TAG = os.environ.get("DYN_TAG", "")                      # receipt suffix, e.g. -kappa0
 D_BIND = 3.0                                             # fm, centre-graph edge for "still bound" (melt)
 
 
@@ -241,6 +243,22 @@ class System:
         self.sig2 = self.rt[self.I] ** 2 + self.rt[self.J] ** 2
         self.rsum = self.rt[self.I] + self.rt[self.J]
         self.kc = kc
+        self.tether = None                     # OURS 3.7: (x0 (A,3), R0 (A,3,3), k_x MeV/fm^2, k_r MeV)
+
+    def set_tether(self, C0, F0, k_x=200.0, k_r=50.0):
+        t = lambda a: torch.tensor(np.asarray(a, float), dtype=self.dt, device=self.dev)
+        self.tether = (t(C0), t(F0), float(k_x), float(k_r))
+
+    def tether_terms(self, x, R):
+        """V = k_x/2 sum |x - x0|^2 + k_r/2 sum (3 - tr(R0^T R)); F = -k_x (x - x0); tau = -k_r/2 vee(M - M^T),
+        M = R R0^T, vee(W) = (W32, W13, W21)."""
+        x0, R0, kx, kr = self.tether
+        dx = x - x0[None]
+        M = R @ R0.transpose(-1, -2)[None]
+        W = M - M.transpose(-1, -2)
+        vee = torch.stack([W[..., 2, 1], W[..., 0, 2], W[..., 1, 0]], -1)
+        V = 0.5 * kx * (dx * dx).sum((1, 2)) + 0.5 * kr * (3 - M.diagonal(dim1=-2, dim2=-1).sum(-1)).sum(1)
+        return V, -kx * dx, -0.5 * kr * vee
 
     def cS(self, s):
         """scalar coefficient per pair: -G_S + C_FB max(0, -s) (HIS) + kappa G_S (1 + s)/2 for like pairs (OURS
@@ -278,6 +296,8 @@ class System:
         dc2 = ((x[:, I] - x[:, J]) ** 2).sum(-1)
         vC = self.pp[None] * ALPHA * HBAR_C / torch.sqrt(dc2 + R2_EP)
         tot = (vS + vM + vB + vW + vC).sum(1)
+        if self.tether is not None:
+            tot = tot + self.tether_terms(x, R)[0]
         if parts:
             return tot, dict(S=vS.sum(1), M=vM.sum(1), B=vB.sum(1), wall=vW.sum(1), C=vC.sum(1))
         return tot
@@ -346,6 +366,9 @@ class System:
         F.index_add_(1, I, fC)
         F.index_add_(1, J, -fC)
         V = v.sum((2, 3, 4)).sum(1) + q.sum(1)
+        if self.tether is not None:
+            Vt, Ft, tt = self.tether_terms(x, R)
+            V, F, tau = V + Vt, F + Ft, tau + tt
         if gamma_gear and w is not None:
             Ff, tf = self.friction(x, R, X, df, r, w[0], w[1], gamma_gear)
             F, tau = F + Ff, tau + tf
@@ -475,11 +498,12 @@ def quench(sys_, C, F, tmax=2000.0, h=0.01, gamma=0.5, tol=1e-6):
     """Nearest minimum of V from the placement (OURS): damped dynamics with spin off (T = 0, gamma = 0.5 c/fm,
     i.e. the gradient flow's basin, not a global search), then an L-BFGS polish. -> C, F, info."""
     key = (tuple(sys_.kinds), np.round(np.asarray(C), 9).tobytes(), np.round(np.asarray(F), 9).tobytes(), sys_.k_wall,
-           sys_.pauli)
+           sys_.pauli, None if sys_.tether is None else sys_.tether[2:])
     if key in _QCACHE:
         return _QCACHE[key]
     t = lambda a: torch.tensor(np.asarray(a, float), dtype=torch.float64, device=sys_.dev)
     s0 = System(sys_.kinds, spin="off", device=sys_.dev, dtype=torch.float64, k_wall=sys_.k_wall, pauli=sys_.pauli)
+    s0.tether = sys_.tether
     x0, R0 = t(C), t(F)
     E0 = float(s0.energy(x0[None], R0[None])[0])
     st = at_rest(s0, C, F)
@@ -681,7 +705,7 @@ def twist_angles(R, Req):
 
 
 def contact_graph(sys_, C, F):
-    pairs = sorted({(i, j) for (i, j, *_r) in touching_pairs(sys_, C, F)})
+    pairs = sorted({(int(i), int(j)) for (i, j, *_r) in touching_pairs(sys_, C, F)})
     return pairs
 
 
@@ -732,6 +756,8 @@ def cmd_forces(argv):
     nid = opt(argv, "--nuc", "4He", str)
     n = load_nuclide(nid)
     s = System(n["kinds"], dtype=torch.float64)
+    if "--tether" in argv:
+        s.set_tether(n["C"], n["F"])
     st = at_rest(s, n["C"], n["F"])
     gen = torch.Generator().manual_seed(3)
     x = st["x"] + 0.05 * torch.randn(st["x"].shape, generator=gen, dtype=torch.float64).to(s.dev)
@@ -760,7 +786,7 @@ def cmd_forces(argv):
     except Exception as ex:  # zoo needs scipy and his module; optional here
         rec["zoo_check"] = f"skipped: {type(ex).__name__}: {ex}"
     print(json.dumps(rec, indent=1))
-    write(RECEIPTS / "forces.json", rec)
+    write(RECEIPTS / f"forces{TAG}.json", rec)
 
 
 def cmd_energy(argv):
@@ -771,16 +797,18 @@ def cmd_energy(argv):
             continue
         s = System(n["kinds"], dtype=torch.float64)
         C, F, qi = quench(s, n["C"], n["F"])
-        for spin in ("sync", "off"):
+        hs = [float(v) for v in opt(argv, "--hs", "0.01,0.02,0.05", str).split(",")]
+        spins = opt(argv, "--spins", "sync,off", str).split(",")
+        for spin in spins:
             s2 = System(n["kinds"], spin=spin, dtype=torch.float64)
-            for h in (0.01, 0.02, 0.05):
+            for h in hs:
                 st = at_rest(s2, C, F)
                 gen = torch.Generator().manual_seed(1)
                 # give it a thermal kick (T = 1 MeV, then NVE)
                 st["p"], st["L"] = s2.ostep(st["p"], st["R"], st["L"], 1.0, 1.0, 50.0, gen)
                 H0 = float(s2.kinetic(st["p"], st["R"], st["L"])[0] + s2.energy(st["x"], st["R"])[0])
                 Es = []
-                tot = 200.0
+                tot = opt(argv, "--t", 100.0)
                 steps = int(tot / h)
 
                 def cb(nn, z):
@@ -797,7 +825,7 @@ def cmd_energy(argv):
                        "wall_s": time.time() - t0}
                 print(json.dumps(rec), flush=True)
                 out.append(rec)
-    write(RECEIPTS / "energy.json", {"about": "NVE energy conservation (T=1 MeV start, then gamma=0, no friction). "
+    write(RECEIPTS / f"energy{TAG}.json", {"about": "NVE energy conservation (T=1 MeV start, then gamma=0, no friction). "
                                               "H = kinetic(slow) + V. OURS.", **meta(), "rows": out})
 
 
@@ -825,7 +853,7 @@ def cmd_modes(argv):
                 print(f"   rigid {m['hbar_omega_MeV']:9.3f} MeV  {m['class']:24s} tr {m['f_trans']:.2f} tw {m['f_twist']:.2f} "
                       f"tl {m['f_tilt']:.2f} br {m['breathing']:.2f} gear {m['gear'] if m['gear'] is None else round(m['gear'], 2)} {m['lockstep']}")
         out.append(rec)
-    write(RECEIPTS / "modes.json", {"about": "Quench to the nearest minimum of V (Module 02 + OURS wall), then "
+    write(RECEIPTS / f"modes{TAG}.json", {"about": "Quench to the nearest minimum of V (Module 02 + OURS wall), then "
                                              "normal modes: rigid (no spin) and gyroscopic (spin sync). OURS.",
                                     **meta(), "rows": out})
 
@@ -878,7 +906,7 @@ def cmd_kick(argv):
                    "ke_share_end": (ke[-1] / ke[-1].sum()).round(3).tolist(), "samples": rows[::4]}
             print(json.dumps({k: v for k, v in rec.items() if k != "samples"}), flush=True)
             out.append(rec)
-    write(RECEIPTS / "kick.json", {"about": "Kick knot 0 (twist about its e3 by 0.05 c/fm, or push 0.05c outward) "
+    write(RECEIPTS / f"kick{TAG}.json", {"about": "Kick knot 0 (twist about its e3 by 0.05 c/fm, or push 0.05c outward) "
                                             "at T=0 from the quench minimum; 50 fm/c, h=0.02. OURS.", **meta(),
                                    "rows": out})
 
@@ -899,59 +927,54 @@ def cmd_melt(argv):
         C, F, qi = quench(s64, n["C"], n["F"])
         touch = contact_graph(s64, C, F)
         s = System(n["kinds"])
-        Tvec = torch.tensor(np.repeat(temps, seeds), dtype=s.dt, device=s.dev)
-        B = len(Tvec)
-        st = at_rest(s, C, F, B)
-        Req = st["R"][0].clone()
-        gen = torch.Generator().manual_seed(11)
-        steps = int(tot / h)
-        rec_t = []
-        slips = torch.zeros(B, len(touch), device=s.dev)
-        prev = torch.zeros(B, len(touch), device=s.dev, dtype=s.dt)
-        unw = torch.zeros(B, A, device=s.dev, dtype=s.dt)
-        last = torch.zeros(B, A, device=s.dev, dtype=s.dt)
-        t0 = time.time()
-        stats = {"lock": [], "bound": []}
-
-        def cb(nn, z):
-            nonlocal last, unw
-            tw = twist_angles(z["R"], Req)
-            dlt = torch.remainder(tw - last + math.pi, 2 * math.pi) - math.pi
-            unw = unw + dlt
-            last = tw
-            if touch:
-                I = torch.tensor([p[0] for p in touch], device=s.dev)
-                J = torch.tensor([p[1] for p in touch], device=s.dev)
-                rel = unw[:, I] - unw[:, J]
-                stats["lock"].append(rel)
-            fr, ok = bound_fraction(z["x"])
-            stats["bound"].append(ok)
-
-        st = s.run(st, steps, h=h, T=Tvec, gamma=gamma, gen=gen, every=50, cb=cb)
-        bound = torch.stack(stats["bound"], 0)               # (K, B)
-        ever_unbound = (~bound).any(0)
         rows = []
-        for q, T in enumerate(temps):
-            sl = slice(q * seeds, (q + 1) * seeds)
-            r = {"T_MeV": T, "frac_unbound": float(ever_unbound[sl].double().mean())}
-            if stats["lock"]:
-                rel = torch.stack(stats["lock"], 0)[:, sl]       # (K, seeds, npairs)
-                half = rel.shape[0] // 2
-                rr = rel[half:]
+        t0 = time.time()
+        for T in temps:
+            st = at_rest(s, C, F, seeds)
+            Req = st["R"][0].clone()
+            gen = torch.Generator().manual_seed(int(11 + 1000 * T))
+            steps = int(tot / h)
+            z0 = dict(last=torch.zeros(seeds, A, device=s.dev, dtype=s.dt),
+                      unw=torch.zeros(seeds, A, device=s.dev, dtype=s.dt), lock=[], bound=[], rg=[])
+            I = torch.tensor([p[0] for p in touch], device=s.dev, dtype=torch.long)
+            J = torch.tensor([p[1] for p in touch], device=s.dev, dtype=torch.long)
+
+            def cb(nn, z):
+                tw = twist_angles(z["R"], Req)
+                dlt = torch.remainder(tw - z0["last"] + math.pi, 2 * math.pi) - math.pi
+                z0["unw"] = z0["unw"] + dlt
+                z0["last"] = tw
+                if touch:
+                    z0["lock"].append(z0["unw"][:, I] - z0["unw"][:, J])
+                z0["bound"].append(bound_fraction(z["x"])[1])
+                xc = z["x"] - z["x"].mean(1, keepdim=True)
+                z0["rg"].append((xc * xc).sum(-1).mean(1).sqrt())
+
+            s.run(st, steps, h=h, T=T, gamma=gamma, gen=gen, every=50, cb=cb)
+            bound = torch.stack(z0["bound"], 0)
+            ever_unbound = (~bound).any(0)
+            first = torch.where((~bound).any(0), (~bound).double().argmax(0).double() * 50 * h,
+                                torch.full((seeds,), float("nan"), dtype=torch.float64, device=bound.device))
+            r = {"T_MeV": T, "frac_unbound": float(ever_unbound.double().mean()),
+                 "median_t_unbind_fm_c": float(torch.nanmedian(first)) if ever_unbound.any() else None,
+                 "rg_fm_mean_2nd_half": float(torch.stack(z0["rg"], 0)[len(z0["rg"]) // 2:].mean())}
+            if touch:
+                rel = torch.stack(z0["lock"], 0)
+                rr = rel[rel.shape[0] // 2:]
                 r["rel_twist_std_deg"] = float(torch.rad2deg(rr.std(0)).mean())
                 r["lock_order_C3"] = float(torch.cos(3 * (rr - rr.mean(0, keepdim=True))).mean())
                 r["slipped_pairs_frac"] = float(((rel.max(0).values - rel.min(0).values) > 2 * math.pi / 3).double().mean())
-                r["abs_twist_std_deg"] = float(torch.rad2deg(unw[sl].std(0)).mean())
-            ok_end = bound[-1, sl]
+                r["abs_twist_std_deg"] = float(torch.rad2deg(z0["unw"].std(0)).mean())
             rows.append(r)
             print(nid, json.dumps(r), flush=True)
         out.append({"nuclide": nid, "A": A, "contact_pairs": touch, "seeds": seeds, "t_total": tot, "gamma": gamma,
-                    "h": h, "wall_s": time.time() - t0, "rows": rows})
-    write(RECEIPTS / "melt.json", {"about": "Langevin noise sweep from the quench minimum. unbound = centre graph "
-                                            f"(edges < {D_BIND} fm) disconnected at any sample. rel_twist = relative "
-                                            "own-axis turn of touching pairs (gear phase), second half of the run. "
-                                            "slipped = relative turn spanned > 120 deg (one C3 tooth). OURS.",
-                                   **meta(), "rows": out})
+                    "h": h, "rg_quench_fm": float(np.sqrt(((C - C.mean(0)) ** 2).sum(1).mean())),
+                    "wall_s": time.time() - t0, "rows": rows})
+        write(RECEIPTS / f"melt{TAG}.json", {"about": "Langevin noise sweep from the quench minimum. unbound = centre "
+                                           f"graph (edges < {D_BIND} fm) disconnected at any sample (every 1 fm/c). "
+                                           "rel_twist = relative own-axis turn of touching pairs (gear phase), second "
+                                           "half of the run. slipped = relative turn spanned > 120 deg (one C3 tooth). "
+                                           "OURS.", **meta(), "rows": out})
 
 
 def cmd_export(argv):
@@ -965,12 +988,30 @@ def cmd_export(argv):
             rigid, gyro, _ = modes(s, C, F)
         else:
             C, F, qi, rigid, gyro = n["C"], n["F"], {}, [], []
+        held = {}
+        st_ = System(n["kinds"], dtype=torch.float64)
+        if A >= 2:
+            st_.set_tether(n["C"], n["F"], TETHER_KX, TETHER_KR)
+            Ch, Fh, qh = quench(st_, n["C"], n["F"])
+            rh, gh, _ = modes(st_, Ch, Fh)
+            held = {"about": f"OURS, artistic: tether to the paper's placement (SPEC 3.7, k_x = {TETHER_KX} MeV/fm^2, "
+                             f"k_r = {TETHER_KR} MeV) holds his shape; modes then mix his V with the tether",
+                    "k_x": TETHER_KX, "k_r": TETHER_KR,
+                    "knots": [{"x": np.round(Ch[i], 6).tolist(), "q": np.round(mat_to_quat(Fh[i]), 7).tolist()}
+                              for i in range(A)], "quench": qh,
+                    "modes_rigid": [m for m in rh if abs(m["omega2"]) > 1e-6],
+                    "modes_gyro": [m for m in gh if abs(m["omega_c_per_fm"]) > 1e-6]}
         d = OUT / nid
         d.mkdir(parents=True, exist_ok=True)
         trajs = []
         for name, T, kick, gg in (("kick-twist", 0.0, "twist", 0.0), ("kick-twist-gear", 0.0, "twist", 200.0),
-                                  ("noise-0.5", 0.5, None, 0.0), ("noise-2.42", 2.42, None, 0.0)):
-            st = at_rest(s, C, F)
+                                  ("noise-0.5", 0.5, None, 0.0), ("noise-2.42", 2.42, None, 0.0),
+                                  ("relax-from-paper", 0.0, "paper", 0.0), ("held-noise-0.5", 0.5, "held", 0.0)):
+            if kick in ("paper", "held") and A < 2:
+                continue
+            sx = st_ if kick == "held" else s
+            st = at_rest(sx, *((n["C"] - n["C"].mean(0), n["F"]) if kick == "paper" else
+                               (Ch, Fh) if kick == "held" else (C, F)))
             if kick == "twist":
                 st["L"][0, 0] += s.I3[0] * 0.05 * st["R"][0, 0, :, 2]
             frames = []
@@ -980,13 +1021,15 @@ def cmd_export(argv):
                 frames.append(np.concatenate([z["x"][0].cpu().numpy(), q], 1))
 
             gen = torch.Generator().manual_seed(5)
-            s.run(st, 5000, h=0.02, T=T, gamma=0.05 if T else 0.0, gamma_gear=gg, gen=gen, every=10, cb=cb)
+            sx.run(st, 5000, h=0.02, T=T, gamma=0.05 if T else 0.0, gamma_gear=gg, gen=gen, every=10, cb=cb)
             arr = np.stack(frames).astype("<f4")
             fn = f"traj-{name}.bin"
             (d / fn).write_bytes(arr.tobytes())
             trajs.append({"name": name, "file": fn, "frames": len(arr), "dt_frame_fm_c": 0.2, "T_MeV": T,
                           "gamma": 0.05 if T else 0.0, "gamma_gear": gg,
-                          "kick": {"knot": 0, "type": kick, "domega": 0.05} if kick else None,
+                          "kick": {"knot": 0, "type": kick, "domega": 0.05} if kick == "twist" else None,
+                          "start": {"paper": "paper placement (relaxes)", "held": "tethered equilibrium (OURS)"}.get(
+                              kick, "equilibrium (quench minimum)"), "tether": kick == "held",
                           "layout": "float32 LE [frame][knot][x,y,z,qw,qx,qy,qz], slow frame; drawn frame = "
                                     "R * Rz(omega_s * t)"})
         kc = kind_consts("sync")
@@ -1008,7 +1051,7 @@ def cmd_export(argv):
                "modes_rigid": [m for m in rigid if abs(m["omega2"]) > 1e-6],
                "modes_gyro": [m for m in gyro if abs(m["omega_c_per_fm"]) > 1e-6],
                "mode_vec_layout": "[knot][dx,dy,dz,dthx,dthy,dthz], mass-normalised; dtheta is a world rotation vector",
-               "trajectories": trajs}
+               "held": held, "trajectories": trajs}
         write(d / "dyn.json", doc)
         print(nid, "->", d, flush=True)
 
