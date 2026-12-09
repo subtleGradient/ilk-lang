@@ -728,6 +728,7 @@ def cmd_merge(out, parts):
                 st[k]["F_flow"], st[k]["flow_round"] = v["F_flow"], v["flow_round"]   # same shape, now scored
     save_state(out, st)
     print(f"merged {len(st)} -> {out}")
+    return st
 
 
 # ------------------------------------------------------------------------------------------------- flow stage
@@ -762,13 +763,23 @@ def cmd_flowstage(inp, out, rnd, seconds, restarts, steps, base):
     order = sorted((k for k in states if k[0] + k[1] >= 2),
                    key=lambda k: (states[k].get("flow_round", -1), k[0] + k[1], k))
     t0 = time.time()
-    res, acc = {}, 0
+    res, acc, ab = {}, 0, []
     for key in order:
         if time.time() - t0 > seconds:
             break
         st = states[key]
         A = key[0] + key[1]
         rng = np.random.default_rng(hash((rnd, key, "flow")) & 0xFFFFFFFF)
+        # matched control (from round 7): a random half gets the same extra local-sweep budget, no flow proposal
+        if np.random.default_rng(hash((rnd, key, "arm")) & 0xFFFFFFFF).random() < 0.5:
+            t1 = time.time()
+            cand, _ = local_sweeps(st, rng, time.time() + budget_for(A, base))
+            win = cand["E"] < st["E"] - 1e-9 and cand["ratio"] >= 1.0 - 1e-9
+            res[key] = dict(cand, how="control + local", round=rnd, F_flow=float("nan")) if win else st
+            ab.append({"Z": key[0], "N": key[1], "A": A, "arm": "control", "E_in": st["E"],
+                       "E_out": cand["E"] if win else st["E"], "improved": bool(win), "s": round(time.time() - t1, 2)})
+            continue
+        t1 = time.time()
         frames, f_best, info = flow.flow_align(assembly_of(st), restarts=restarts, steps=steps, seed=rnd)
         Fn = np.array(frames)
         C = st["C"]
@@ -776,14 +787,18 @@ def cmd_flowstage(inp, out, rnd, seconds, restarts, steps, base):
             C = restore_contact(C, Fn, st["kind"])
         en, ratio = energy(C, Fn, st["kind"])
         cand, _ = local_sweeps(dict(st, C=C, F=Fn, E=en, ratio=ratio), rng, time.time() + budget_for(A, base))
-        if cand["E"] < st["E"] - 1e-9 and cand["ratio"] >= 1.0 - 1e-9:
+        win = cand["E"] < st["E"] - 1e-9 and cand["ratio"] >= 1.0 - 1e-9
+        if win:
             res[key] = dict(cand, how="flow + local", round=rnd, F_flow=flow_score(flow, cand), flow_round=rnd)
             acc += 1
         else:
             res[key] = dict(st, F_flow=info["F_input"], flow_round=rnd)
+        ab.append({"Z": key[0], "N": key[1], "A": A, "arm": "flow", "E_in": st["E"], "E_out": res[key]["E"],
+                   "improved": bool(win), "s": round(time.time() - t1, 2)})
         if len(res) % 25 == 0:
             print(f"  flow {rnd}: {len(res)} visited, {acc} accepted, {time.time() - t0:.0f} s", flush=True)
     save_state(out, res)
+    write_atomic(Path(str(out) + ".ab.json"), json.dumps({"round": rnd, "rows": ab}) + "\n")
     print(f"flow {rnd}: {len(res)} visited (A up to {max((k[0] + k[1] for k in res), default=0)}), {acc} accepted, "
           f"{time.time() - t0:.0f} s -> {out}", flush=True)
 
@@ -896,7 +911,7 @@ def write_atomic(path, text):
     os.replace(tmp, path)
 
 
-def cmd_publish(state_path, rnd, prev_path=None, r0_path=None, seconds=None):
+def cmd_publish(state_path, rnd, prev_path=None, r0_path=None, seconds=None, extra=None):
     """Write data/zoo/best/nuc-Z-N.json for every nuclide whose best changed (all at round 0), then the small index
     data/zoo/best.json (energy, round, content hash per nuclide) and its copy round-RRR.json, each atomically, and
     append one line to progress.jsonl."""
@@ -922,6 +937,10 @@ def cmd_publish(state_path, rnd, prev_path=None, r0_path=None, seconds=None):
             per = [100.0 * (o[k]["E"] - st[k]["E"]) / abs(o[k]["E"]) for k in keys if k in o and o[k]["E"] < 0]
             info[f"median_pct_vs_{tag}"] = float(np.median(per)) if per else 0.0
     info["seconds"] = seconds
+    import collections
+    info["won_by"] = dict(collections.Counter(st[k].get("how", "").split(" +")[0].split(" (")[0]
+                                              for k in keys if st[k]["round"] == rnd))
+    info.update(extra or {})
     index, written = [], 0
     for k in keys:
         s_ = st[k]
@@ -1108,6 +1127,24 @@ HOSTS_DEFAULT = ("cake=lila@cake:ilk-lanes/zoo:/Users/lila/ilk-lanes/zoo/.ilk-re
 # 6 jobs because the flow stage (GPU + 1 core) and the blocks lane (1 core) share it
 
 
+def cross_seed(state_path, blocks_state, rnd):
+    """Seeding move (free lane, from round 7): where the blocks lane's best has a lower static energy, adopt it as an
+    unconstrained free-lane start (block ids dropped; same energy function, so E carries over). Returns the count."""
+    if not Path(blocks_state).exists():
+        return 0
+    st = load_state(state_path)
+    bl = load_state(blocks_state)
+    n = 0
+    for k, b in bl.items():
+        if k in st and b["E"] < st[k]["E"] - 1e-9 and b["ratio"] >= 1.0 - 1e-9:
+            st[k] = dict(Z=k[0], N=k[1], C=b["C"], F=b["F"], kind=b["kind"], E=b["E"], ratio=b["ratio"], round=rnd,
+                         how="seed: blocks lane", F_flow=float("nan"), flow_round=st[k].get("flow_round", -1))
+            n += 1
+    if n:
+        save_state(state_path, st)
+    return n
+
+
 FLOW_PY = ("env FLOW_DEVICE=cuda uv run --no-project --index https://download.pytorch.org/whl/cu126 "
            "--index-strategy unsafe-best-match --with torch==2.7.1 --with numpy --with scipy python")
 
@@ -1195,6 +1232,19 @@ def cmd_drive(rounds, base, hosts_spec, flow_spec=None):
         prev = work / f"state-{rnd - 1:03d}.npz"
         cur = work / f"state-{rnd:03d}.npz"
         tag = f"s{rnd:03d}"
+        extra = {}
+        prev0 = prev            # the published previous round; the stop rule compares against it
+        if LANE == "free":
+            bdir = HERE / "data" / "zoo-blocks" / "state"
+            bst = sorted(bdir.glob("state-*.npz"))
+            if bst:
+                seeded = work / f"seeded-{rnd:03d}.npz"
+                import shutil
+                shutil.copy(prev, seeded)
+                extra["crossseed_adopted"] = cross_seed(seeded, bst[-1], rnd)
+                extra["crossseed_from"] = bst[-1].name
+                if extra["crossseed_adopted"]:
+                    prev = seeded
         for i, h in enumerate(hosts):
             push(h, prev)
             launch(h, i, f"step {rwork}/{prev.name} {rwork}/{tag}-{h['name']}.npz {rnd} --budget {base}", tag)
@@ -1208,12 +1258,26 @@ def cmd_drive(rounds, base, hosts_spec, flow_spec=None):
         if fl and wait_all(tag + "f", [fl["h"]], fatal=False):
             pull(fl["h"], f"{tag}-flow.npz")
             parts.append(work / f"{tag}-flow.npz")
+            try:
+                pull(fl["h"], f"{tag}-flow.npz.ab.json")
+                ab = json.loads((work / f"{tag}-flow.npz.ab.json").read_text())["rows"]
+                (ZOO / "flow_ab").mkdir(exist_ok=True)
+                os.replace(work / f"{tag}-flow.npz.ab.json", ZOO / "flow_ab" / f"round-{rnd:03d}.json")
+                for arm in ("flow", "control"):
+                    r_ = [x for x in ab if x["arm"] == arm]
+                    extra[f"ab_{arm}"] = {"n": len(r_), "improved": sum(x["improved"] for x in r_),
+                                          "dE_sum": round(sum(x["E_out"] - x["E_in"] for x in r_), 3)}
+            except (subprocess.CalledProcessError, OSError, ValueError):
+                pass
         for h in hosts:
-            clean(h, [prev.name, f"{tag}-{h['name']}.npz", f"{tag}.done", f"{tag}-flow.npz", f"{tag}f.done"])
+            clean(h, [prev.name, f"{tag}-{h['name']}.npz", f"{tag}.done", f"{tag}-flow.npz", f"{tag}f.done",
+                      f"{tag}-flow.npz.ab.json"])
         cmd_merge(cur, parts)
         for p in parts:
             p.unlink(missing_ok=True)
-        info = cmd_publish(cur, rnd, prev, r0, round(time.time() - t1, 1))
+        info = cmd_publish(cur, rnd, prev0, r0, round(time.time() - t1, 1), extra)
+        if prev.name.startswith("seeded-"):
+            prev.unlink(missing_ok=True)
         if rnd > 2 and (rnd - 2) % 10:
             (work / f"state-{rnd - 2:03d}.npz").unlink(missing_ok=True)
         small = small + 1 if (info.get("pct_vs_prev") or 0) < 0.5 else 0
