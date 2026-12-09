@@ -7,6 +7,7 @@
     "snap": "bun server.ts snap",
     "export": "bun server.ts export",
     "check": "bun check.ts",
-    "custody": "bun custody.ts"
+    "custody": "bun custody.ts",
+    "glyphs": "GOLD_SLOT_GPU=1 GOLD_SLOT_ETA='~1 min' ../../../tools/gold-slot bun glyphs.ts"
   }
 }

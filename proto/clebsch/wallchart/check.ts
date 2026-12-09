@@ -1,51 +1,20 @@
 // Browser check of the interactive page in headless Chromium over the DevTools protocol.
 //   bun check.ts [BASE_URL] [SHOT_DIR]     (server must be running; default http://127.0.0.1:8793/)
-import { mkdirSync, mkdtempSync, readFileSync, existsSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { launch } from "./cdp";
 import { hitMap } from "./poster";
+import { assemblies } from "./viewer3d";
 
 const BASE = process.argv[2] ?? "http://127.0.0.1:8793/";
 const SHOTS = process.argv[3] ?? join(import.meta.dir, "snapshots");
 mkdirSync(SHOTS, { recursive: true });
-const profile = mkdtempSync(join(tmpdir(), "wallchart-"));
-const chrome = Bun.spawn([process.env.CHROMIUM ?? "/usr/bin/chromium", "--headless=new", "--disable-gpu", "--remote-debugging-port=0",
-  `--user-data-dir=${profile}`, "--window-size=1600,900", "--force-gpu-mem-available-mb=2048", "about:blank"], { stdout: "ignore", stderr: "ignore" });
-
-const portFile = join(profile, "DevToolsActivePort");
-while (!existsSync(portFile)) await Bun.sleep(100);
-const port = readFileSync(portFile, "utf8").split("\n")[0];
-
+// SwiftShader gives the headless browser a WebGL context for the trefoil viewer.
+const browser = await launch(["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--window-size=1600,900", "--force-gpu-mem-available-mb=2048"]);
+const { openTab: tab } = browser;
 async function openTab() {
-  const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
-  const ws = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((ok) => (ws.onopen = ok));
-  let id = 0;
-  const waiting = new Map<number, (v: any) => void>(), errors: string[] = [];
-  ws.onmessage = (m) => {
-    const d = JSON.parse(String(m.data));
-    if (d.method === "Runtime.exceptionThrown") errors.push(d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text);
-    if (d.id) waiting.get(d.id)?.(d);
-  };
-  const send = (method: string, params: object = {}) => new Promise<any>((ok, fail) => {
-    waiting.set(++id, (d) => (d.error ? fail(new Error(`${method}: ${d.error.message}`)) : ok(d.result)));
-    ws.send(JSON.stringify({ id, method, params }));
-  });
-  await send("Runtime.enable");
-  await send("Page.enable");
-  const js = async (expression: string) => (await send("Runtime.evaluate", { expression, returnByValue: true })).result.value;
-  const until = async (expression: string, what: string) => {
-    for (let i = 0; i < 150; i++) { if (await js(expression)) return; await Bun.sleep(100); }
-    throw new Error(`timed out waiting for ${what}`);
-  };
-  const shot = async (name: string) => {
-    await Bun.sleep(1500); // let the big SVG finish rastering
-    const { data } = await send("Page.captureScreenshot", { format: "png" });
-    await Bun.write(join(SHOTS, name), Buffer.from(data, "base64"));
-    console.log(`  shot ${join(SHOTS, name)}`);
-  };
-  const close = async () => { await fetch(`http://127.0.0.1:${port}/json/close/${target.id}`); ws.close(); };
-  return { send, js, until, shot, close, errors };
+  const t = await tab();
+  return { ...t, shot: (name: string) => t.shot(join(SHOTS, name)) };
 }
 
 let failures = 0;
@@ -74,8 +43,10 @@ try {
   const before = await d.js(panel);
   // 200% page zoom of the same window: half the CSS pixels, twice the ratio
   await d.send("Emulation.setDeviceMetricsOverride", { width: 800, height: 450, deviceScaleFactor: 2, mobile: false });
-  await Bun.sleep(500);
-  const zoomed = await d.js("(() => { const r = document.querySelector('#side').getBoundingClientRect(); return { w: r.width * devicePixelRatio, h: r.height * devicePixelRatio }; })()");
+  // polled: in software WebGL the spinning 56Fe viewer can hold back the frame that resizes the panel
+  const width = "(() => { const r = document.querySelector('#side').getBoundingClientRect(); return { w: r.width * devicePixelRatio, h: r.height * devicePixelRatio }; })()";
+  let zoomed = { w: 0, h: 0 };
+  for (let i = 0; i < 50 && Math.abs(zoomed.w - before.w) >= 4; i++) { await Bun.sleep(200); zoomed = await d.js(width); }
   check(Math.abs(zoomed.w - before.w) < 4, `panel keeps its width under 200% page zoom (${before.w.toFixed(0)} → ${zoomed.w.toFixed(0)} screen px)`);
   check(d.errors.length === 0, `no script errors on desktop ${d.errors.join(" | ")}`);
 
@@ -150,10 +121,38 @@ try {
     await m.shot("check-mobile-selected.png");
   }
   check(m.errors.length === 0, `no script errors on mobile ${m.errors.join(" | ")}`);
+
+  // ---- 3D glyphs on the poster, the spinning viewer on a nuclide page
+  await m.close();
+  const g = await openTab();
+  await g.send("Page.bringToFront");
+  const svg = await (await fetch(BASE + "chart-colour.svg")).text();
+  const want = assemblies()!.nuclides.length;
+  const images = svg.match(/<image id="g-nuc-/g)?.length ?? 0, uses = new Set(svg.match(/href="#g-nuc-\d+-\d+"/g)).size;
+  check(images === want && uses === want, `poster embeds and places ${images}/${uses} of ${want} glyphs`);
+  const glyph = await fetch(BASE + "glyphs/nuc-2-2.webp");
+  check(glyph.ok && glyph.headers.get("content-type") === "image/webp", "/glyphs/nuc-2-2.webp is served");
+  await g.send("Page.navigate", { url: BASE + "nuclide/nuc-6-6/" });
+  const inner = "document.querySelector('#viewer')?.contentWindow";
+  await g.until(`${inner}?.document.querySelector('#c')?.width > 0`, "the embedded viewer");
+  const frame = `${inner}.document.querySelector('#c').toDataURL()`;
+  const first = await g.js(frame);
+  await Bun.sleep(800);
+  check(first !== await g.js(frame), "the 12C viewer spins");
+  check(await g.js(`${inner}.document.querySelector('#var').options.length`) > 1, "12C offers its alternative architectures");
+  await g.shot("check-nuclide-3d.png");
+  check(g.errors.length === 0, `no errors on the nuclide page ${g.errors.join(" | ")}`);
+
+  // ---- without WebGL the viewer shows the captured picture
+  const bare = await launch(["--disable-gpu", "--disable-3d-apis"]);
+  try {
+    const n = await bare.openTab();
+    await n.send("Page.navigate", { url: BASE + "3d/12C/?embed=1" });
+    await n.until("document.querySelector('#stage img')?.naturalWidth > 0", "the fallback picture");
+    check(n.errors.length === 0, `without WebGL the WebP is shown, with no errors ${n.errors.join(" | ")}`);
+  } finally { await bare.close(); }
 } finally {
-  chrome.kill();
-  await chrome.exited;
-  rmSync(profile, { recursive: true, force: true });
+  await browser.close();
 }
 console.log(failures ? `${failures} FAILED` : "all passed");
 process.exit(failures ? 1 : 0);

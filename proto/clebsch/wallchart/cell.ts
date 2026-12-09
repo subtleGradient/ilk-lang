@@ -1,5 +1,5 @@
 // One nuclide square and every mark on it. A square is drawn in its own 100×100 space.
-import { gammas, post2020, residuals, shapes, splits, UNKNOWN, type Family, type Line, type Nuclide, type Shape, type Tier } from "./data";
+import { drawn, gammas, glyphImages, post2020, residuals, splits, type Assembly, type Family, type Line, type Nuclide, type Shape, type Tier } from "./data";
 
 export const INKS = ["colour", "halflife", "ba", "residual", "split", "confidence", "gamma"] as const;
 export type Ink = (typeof INKS)[number];
@@ -89,13 +89,13 @@ export function painter(ink: Ink, plate: string): Paint {
     return (q) => SPLIT_FILL.find(([k]) => k === (split[q.id] ?? "none"))![1];
   }
   if (ink === "confidence") {
-    const { map } = shapes();
-    return (q) => TIER_FILL[(map.get(q.id) ?? UNKNOWN).tier];
+    const map = drawn();
+    return (q) => TIER_FILL[map.get(q.id)?.tier ?? "unknown"];
   }
   return (q) => (q.stable ? "#3a3a3a" : mix([[0, "#ffffff"], [1, mode(q)]], 0.45)); // gamma
 }
 
-// ------------------------------------------------------------------ shape glyphs
+// ------------------------------------------------------------------ vortex knots (nuclide pages only)
 
 export const DEFS = `<defs>
 <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>
@@ -165,16 +165,30 @@ export function glyph(s: Shape): string {
   return out;
 }
 
-/** Glyph and confidence badge, glyph centred at (x, y). */
-export function shapeMark(s: Shape, x: number, y: number, color: string): string {
-  if (s.tier === "unknown") return text(x, y + 14, "?", 40, `${MID} ${BOLD} fill="${color}" fill-opacity=".72"`);
-  // a pale disc keeps the tubes legible on every ink
-  const body = `<circle cx="${x}" cy="${y}" r="20.5" fill="#fff" fill-opacity=".9"/>` +
-    `<g transform="translate(${x} ${y})"${s.tier === "rough" ? ' filter="url(#blur)"' : ""}>${glyph(s)}</g>`;
-  // the solution belongs to a mass number, not to this element
-  return body + (s.a ? text(x + 33, y - 9, `A=${s.a}`, 9, `${MID} fill="${color}"`) : "") +
-    `<use href="#${s.tier === "confirmed" ? "b-ok" : "b-warn"}" x="${x + 32}" y="${y + 6}"/>`;
+// ------------------------------------------------------------------ the captured 3D picture
+
+/** The box of a square that holds the picture (its own aspect is kept). */
+export const ART = { x: 11, y: 29, w: 78, h: 55.5 };
+
+/**
+ * Each picture once, to be placed with <use>. They are inlined as data: URIs because the poster is shown as an
+ * <img>, and an SVG image may not fetch other files.
+ */
+export function glyphDefs(): string {
+  return `<defs>${[...glyphImages()].map(([card, uri]) =>
+    `<image id="g-${card}" width="${ART.w}" height="${ART.h}" preserveAspectRatio="xMidYMid meet" href="${uri}"/>`).join("")}</defs>`;
 }
+
+/** Picture (or "…" while it is not yet captured) and confidence badge, in square coordinates. */
+export function shapeMark(card: string, tier: Tier, color: string): string {
+  const mid = ART.y + ART.h / 2;
+  const picture = glyphImages().has(card) ? `<use href="#g-${card}" x="${ART.x}" y="${ART.y}"/>`
+    : text(50, mid + 6, "…", 30, `${MID} ${BOLD} fill="${color}"`);
+  return picture + `<use href="#${tier === "confirmed" ? "b-ok" : "b-warn"}" transform="translate(91.5 78) scale(.68)"/>`;
+}
+
+export const unknownMark = (x: number, y: number, color: string) =>
+  text(x, y + 14, "?", 40, `${MID} ${BOLD} fill="${color}" fill-opacity=".72"`);
 
 // ------------------------------------------------------------------ gamma strip
 
@@ -209,29 +223,30 @@ function label(x: number, y: number, s: string, size: number, color: string, max
   return text(x, y, s, size, `fill="${color}" ${extra}${squeeze}`);
 }
 
-export interface CellData { fill: string; shape: Shape; lines?: Line[]; fresh: boolean; inFit: boolean }
+export interface CellData { fill: string; asm?: Assembly; lines?: Line[]; fresh: boolean; inFit: boolean }
 export function cellData(q: Nuclide, paint: Paint, inFit?: Set<string>): CellData {
-  return { fill: paint(q), shape: shapes().map.get(q.id) ?? UNKNOWN, lines: gammas().get(q.id), fresh: post2020().has(q.id), inFit: !!inFit?.has(q.id) };
+  return { fill: paint(q), asm: drawn().get(q.id), lines: gammas().get(q.id), fresh: post2020().has(q.id), inFit: !!inFit?.has(q.id) };
 }
 
-/** The 100×100 square. */
+/** The 100×100 square. One with a 3D picture sets its text tighter to give the picture the room. */
 export function cell(q: Nuclide, d: CellData, ink: Ink): string {
-  const color = inkOn(d.fill);
+  const color = inkOn(d.fill), art = ink === "gamma" ? undefined : d.asm;
   let out = rect(0, 0, 100, 100, ` fill="${d.fill}" stroke="#000" stroke-width="1.6"`);
   if (q.abundance !== null) out += rect(0, 0, 100, 5.5, ' fill="#fff" stroke="#000" stroke-width="1.4"');
   if (d.fresh) out += `<path d="M0 0H21L0 21Z" fill="#ff00b8" stroke="#fff" stroke-width="1.5"/>`;
-  out += label(52, 23, `${q.sym}${q.a}`, 18, color, 82, `${MID} ${BOLD}`);
+  out += label(52, art ? 18 : 23, `${q.sym}${q.a}`, art ? 15 : 18, color, 82, `${MID} ${BOLD}`);
   const abundance = q.abundance === null ? "" : abundanceText(q.abundance);
-  out += label(50, 35.5, q.stable ? abundance : q.hl, 12, color, 92);
   const modes = q.modes.slice(0, 2).map((m) => MODE[m] ?? m).join(" ");
+  const second = q.stable ? abundance : q.hl;
   const third = q.stable ? "stable" : [abundance, modes].filter(Boolean).join("  ");
-  out += label(50, 46, third, 10, color, 92);
+  if (art) out += label(50, 28, [second, third].filter(Boolean).join("  "), 9.5, color, 92);
+  else out += label(50, 35.5, second, 12, color, 92) + label(50, 46, third, 10, color, 92);
   if (ink === "gamma") {
     out += strip(d.lines, 4, 51, 92, 45);
     if (q.jp) out += label(50, 59, q.jp, 8, "#000", 60);
   } else {
-    if (q.jp) out += label(5.5, 66, q.jp, 10.5, color, 25, "");
-    out += shapeMark(d.shape, 51, 64, color);
+    out += art ? shapeMark(q.id, art.tier, color) : unknownMark(51, 64, color);
+    if (q.jp) out += art ? label(5, 82.5, q.jp, 8.5, color, 17, "") : label(5.5, 66, q.jp, 10.5, color, 25, "");
     out += strip(d.lines, 4, 85, 92, 12);
   }
   if (d.inFit) out += `<circle cx="92" cy="12" r="4.5" fill="#000" stroke="#fff" stroke-width="1.4"/>`;

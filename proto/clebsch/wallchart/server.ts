@@ -3,10 +3,11 @@
 //   bun server.ts snap           one snapshot set now (skips the debounce), then exit
 //   bun server.ts export [DIR]   write a static copy of the site (default ./export)
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve as abs } from "node:path";
 import { INKS, type Ink } from "./cell";
-import { HERE, inputsKey, nuclides, paperPath, plateIds } from "./data";
+import { HERE, drawn, inputsKey, nuclides, paperPath, plateIds } from "./data";
+import { GLYPHS, glyphsStale, MANIFEST } from "./glyphs";
 import { canvasPage, helpPage, nuclidePage, resolve } from "./pages";
 import { chart } from "./poster";
 import { assemblies, assemblyId, assemblyPage, trefoilPage } from "./viewer3d";
@@ -91,6 +92,14 @@ async function renderSet(set: string) {
 }
 
 const lastSetTime = () => Math.max(0, ...readIndex().map((e) => Date.parse(e.time)));
+/** Capture the 3D glyphs anew (glyphs.ts, in gold's GPU slot). */
+let lastCapture = 0;
+async function captureGlyphs() {
+  lastCapture = Date.now(); // a failing capture is retried no more often than sets are written
+  const job = Bun.spawn([GOLD_SLOT, process.execPath, join(HERE, "glyphs.ts")],
+    { cwd: HERE, env: { ...process.env, GOLD_SLOT_GPU: "1", GOLD_SLOT_ETA: "~1 min" }, stdout: "inherit", stderr: "inherit" });
+  if ((await job.exited) !== 0) console.error("glyph capture failed; the poster keeps the pictures it has");
+}
 let checkedKey = "", snapping = false;
 /** Write a new set if any ink has changed, at most one per RENDER_GAP_MINUTES (`force` skips both tests). */
 async function snapshot(force = false): Promise<void> {
@@ -98,6 +107,8 @@ async function snapshot(force = false): Promise<void> {
   snapping = true;
   try {
     mkdirSync(SNAPS, { recursive: true });
+    // New pictures first, so the set shows them. They share the sets' debounce, except when there are none yet.
+    if (glyphsStale() && (force || (!existsSync(MANIFEST) && !lastCapture) || Date.now() - Math.max(lastCapture, lastSetTime()) >= RENDER_GAP_MINUTES * 60_000)) await captureGlyphs();
     const choices = snapChoices();
     const key = choices.map((c) => `${c}=${inputsKey(parseChoice(c)[1])}`).join();
     if (!force && key === checkedKey) return;
@@ -150,6 +161,12 @@ function handle(req: Request): Response {
   try {
     const url = new URL(req.url);
     const path = decodeURIComponent(url.pathname);
+    const glyph = path.match(/^\/glyphs\/(nuc-\d+-\d+(?:-768)?\.webp)$/);
+    if (glyph) {
+      const file = join(GLYPHS, glyph[1]);
+      return existsSync(file) ? new Response(readFileSync(file), { headers: { "content-type": "image/webp", "cache-control": "no-cache" } }) : notFound();
+    }
+    if (path === "/favicon.ico") return new Response(null, { status: 204 });
     if (path === "/" || path === "/index.html") return reply(req, canvasPage(allChoices()), "text/html");
     if (path === "/help.html") return reply(req, helpPage(), "text/html");
     if (path === "/3d.html" || path === "/3d") return reply(req, trefoilPage(), "text/html");
@@ -195,7 +212,8 @@ function handle(req: Request): Response {
 
 // ------------------------------------------------------------------ static export
 
-function exportSite(dir: string) {
+async function exportSite(dir: string) {
+  if (glyphsStale()) await captureGlyphs();
   const put = (path: string, body: string) => {
     mkdirSync(dirname(join(dir, path)), { recursive: true });
     writeFileSync(join(dir, path), body);
@@ -206,13 +224,18 @@ function exportSite(dir: string) {
   put("3d.html", trefoilPage());
   for (const e of assemblies()?.nuclides ?? []) put(`3d/${e.id}/index.html`, assemblyPage(e.id));
   for (const c of choices) put(`chart-${c}.svg`, rendered(c).svg);
+  mkdirSync(join(dir, "glyphs"), { recursive: true });
+  let glyphs = 0;
+  for (const card of drawn().keys())
+    for (const name of [`${card}.webp`, `${card}-768.webp`])
+      if (existsSync(join(GLYPHS, name))) { copyFileSync(join(GLYPHS, name), join(dir, "glyphs", name)); glyphs++; }
   let papers = 0;
   for (const q of nuclides().list) {
     put(`nuclide/${q.id}/index.html`, nuclidePage(q));
     const p = paperPath(q);
     if (p) { put(`paper/${q.id}.txt`, readFileSync(p, "utf8")); papers++; }
   }
-  console.log(`exported ${nuclides().list.length} nuclide pages, ${choices.length} charts, ${papers} papers to ${dir}`);
+  console.log(`exported ${nuclides().list.length} nuclide pages, ${choices.length} charts, ${papers} papers, ${glyphs} glyph images to ${dir}`);
 }
 
 // ------------------------------------------------------------------ main
@@ -221,7 +244,7 @@ const command = process.argv[2];
 if (command === "snap") await snapshot(true);
 else if (command === "render") await renderSet(process.argv[3]); // used by snapshot(), under gold-slot
 else if (command === "prune") prune();
-else if (command === "export") exportSite(abs(process.argv[3] ?? join(HERE, "export")));
+else if (command === "export") await exportSite(abs(process.argv[3] ?? join(HERE, "export")));
 else {
   for (const hostname of HOSTS) {
     const server = Bun.serve({ hostname, port: PORT, fetch: handle });

@@ -2,15 +2,14 @@
 import {
   DEFS, FAMILIES, LEVEL_INK, MID, TIER_NOTE, abundanceText, esc, f, glyph, levelClass, line, painter, rect, text, inkOn, MODE,
 } from "./cell";
-import { GAMMA_LEVELS, UNKNOWN, gammas, nuclides, paperPath, platesFor, post2020, shapes, splits, type Line, type Nuclide, type Shape } from "./data";
+import { GAMMA_LEVELS, UNKNOWN, drawn, gammas, nuclides, paperPath, platesFor, post2020, shapes, splits, type Line, type Nuclide, type Shape } from "./data";
 import { elementName, hitMap } from "./poster";
-import { assemblyFor } from "./viewer3d";
 
 // ------------------------------------------------------------------ the canvas (master)
 
 const INK_LABEL: Record<string, string> = {
   colour: "colour (main edition)", halflife: "greyscale", ba: "binding energy B/A", split: "dev / holdout / lockbox",
-  confidence: "knot confidence", gamma: "γ fingerprints",
+  confidence: "shape confidence", gamma: "γ fingerprints",
 };
 
 /** `charts` maps an ink choice such as "ba" or "residual-semf" to the SVG file beside the page. */
@@ -284,7 +283,8 @@ export function nuclidePage(q: Nuclide): string {
   };
   const paper = paperPath(q);
   const isotopes = list.filter((x) => x.z === q.z).length;
-  const asm = assemblyFor(q.z, q.n);
+  const asm = drawn().get(q.id);
+  const knot = `${bigShape(shape)}\n${why(shape, q.a)}`;
 
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -296,15 +296,20 @@ main{padding:0 16px 24px}h2{font-size:15px;border-bottom:1px solid #999;margin:2
 table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:3px 6px;border-bottom:1px solid #e4e4e4;vertical-align:top;overflow-wrap:anywhere}
 .n{text-align:right;font-variant-numeric:tabular-nums}.res{color:#8a2d7d;font-style:italic}small{color:#666}
 nav{display:flex;flex-wrap:wrap;gap:12px;padding:8px 16px;background:#f2f2f2;font-size:13px}a{color:#0b57d0}
+#viewer{width:100%;height:360px;border:0;border-radius:6px;background:#101216;color-scheme:normal}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f6f6;padding:8px;font-size:11px}
 </style></head><body>
 <header><h1><sup>${q.a}</sup>${esc(q.sym)}</h1><div>${esc(elementName(q.z))} · Z = ${q.z}, N = ${q.n} · one of ${isotopes} observed isotopes · ${esc(family)}</div></header>
 <nav><a href="../../index.html#${q.id}" target="_top">on the poster</a>${nav(0, -1, "← N−1")}${nav(0, 1, "N+1 →")}${nav(1, 0, "↑ Z+1")}${nav(-1, 0, "↓ Z−1")}</nav>
 <main>
-<h2>Vortex knot (continuum solution)</h2>
-${bigShape(shape)}
-${why(shape, q.a)}
-${asm ? `<p><a href="../../3d/${asm}/">this nucleus as trefoils, in 3D</a> <small>(nucleons placed by the paper's own code; not a continuum solution)</small></p>` : ""}
+${asm ? `<h2>The nucleus as trefoils, in 3D</h2>
+<iframe id="viewer" src="../../3d/${asm.id}/index.html?embed=1" title="${asm.id} as trefoils, rotating"></iframe>
+<p><b>⚠ estimate.</b> Nucleons placed by the paper's own code${asm.others ? `; ★ is the default of ${asm.others + 1} architectures` : ""}. Copper: proton. Silver: neutron.
+Drag to rotate. Not a solution we computed or checked. UNRATIFIED. <a href="../../3d/${asm.id}/index.html" target="_top">full 3D page, with sources and checks</a></p>
+${shape.knot ? `<details><summary>vortex knot solved for A = ${q.a} (continuum solution)</summary>${knot}</details>` : ""}`
+    : `<h2>Vortex knot (continuum solution)</h2>
+<p><small>The paper's code places no trefoils for this nuclide, so its square shows "?".</small></p>
+${knot}`}
 <h2>γ spectrum</h2>
 ${lines.length ? `${spectrum(lines)}
 <p><small>ENSDF adopted γ transitions from this nuclide's ${GAMMA_LEVELS} lowest excited levels. This is its level scheme, not the radiation emitted by its decay.

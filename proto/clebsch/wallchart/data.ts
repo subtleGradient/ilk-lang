@@ -2,6 +2,8 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { GLYPHS, MANIFEST } from "./glyphs";
+import { ASSEMBLIES, assemblies } from "./viewer3d";
 
 export const HERE = import.meta.dir;
 const ROOT = resolve(HERE, "../../..");
@@ -186,9 +188,35 @@ export function shapes(): { map: Map<string, Shape>; states: Map<number, Shape>;
   });
 }
 
+// ------------------------------------------------------------------ the drawn shapes: the paper's trefoil assemblies
+
+// The poster draws a nucleus only where data/assemblies.json places its trefoils. The file carries no tier. Every
+// placement is the paper's own proposal, which we have neither solved nor checked: "estimate" (⚠), never "confirmed".
+export interface Assembly { tier: Tier; id: string; label: string; others: number }
+
+/** Keyed by card_id. */
+export function drawn(): Map<string, Assembly> {
+  return cached("drawn", [ASSEMBLIES], () => new Map((assemblies()?.nuclides ?? []).map((e) => {
+    const v = (e.variants.find((x) => x.default) ?? e.variants[0]);
+    return [`nuc-${e.Z}-${e.N}`, { tier: "estimate" as Tier, id: e.id, label: v.label, others: e.variants.length - 1 }];
+  })));
+}
+
+/** The captured pictures (glyphs.ts) as data: URIs, keyed by card_id. Empty until `bun run glyphs` has run. */
+export function glyphImages(): Map<string, string> {
+  return cached("glyphs", [MANIFEST, ASSEMBLIES], () => {
+    const out = new Map<string, string>();
+    for (const card of drawn().keys()) {
+      const p = join(GLYPHS, `${card}.webp`);
+      if (existsSync(p)) out.set(card, `data:image/webp;base64,${readFileSync(p).toString("base64")}`);
+    }
+    return out;
+  });
+}
+
 /** Changes whenever any file a chart is drawn from changes. */
 export function inputsKey(plate = ""): string {
-  return mtimes([GAMMAS, KNOTS, ...SPLIT_INPUTS,
+  return mtimes([GAMMAS, KNOTS, ASSEMBLIES, MANIFEST, ...SPLIT_INPUTS,
     ...(plate ? [join(PLATES, `${plate}.csv`), join(PLATES, `${plate}.json`)] : [])]);
 }
 

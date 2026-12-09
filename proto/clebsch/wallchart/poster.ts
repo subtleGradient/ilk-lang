@@ -1,10 +1,10 @@
 // The poster: three diagonal bands, the insets that fit around them, and the hit map of the squares.
 import {
   BA_STOPS, BOLD, DEFS, END, FAMILIES, G_MAX, G_MIN, GREYS, HL_BINS, LEVEL_INK, MID, RESERVED, SPLIT_FILL, STABLE_FILL,
-  TIER_FILL, TIER_NOTE, cell, cellData, divStops, esc, f, gammaX, hull, line, mix, painter, rect, shapeMark, strip, text,
+  TIER_FILL, TIER_NOTE, cell, cellData, divStops, esc, f, gammaX, glyphDefs, hull, line, mix, painter, rect, shapeMark, strip, text, unknownMark,
   type Ink, type Paint,
 } from "./cell";
-import { GAMMA_LEVELS, TIERS, UNKNOWN, gammas, nuclides, residuals, shapes, splits, type Nuclide, type Tier } from "./data";
+import { GAMMA_LEVELS, TIERS, drawn, gammas, nuclides, residuals, splits, type Nuclide } from "./data";
 
 export const SCALE = 2; // natural CSS pixels per layout unit: a square is 80 px wide
 const C = 40; // square side, layout units
@@ -180,18 +180,19 @@ function overview(w: number, h: number, list: Nuclide[], paint: Paint, ink: Ink)
 function anatomy(ink: Ink, paint: Paint): string {
   const w = 720, h = 560, k = 3.9, ox = 28, oy = 92;
   let out = box(w, h, "PART B:", "how to read a square");
-  const q = nuclides().byId.get("nuc-3-3") ?? nuclides().list[0]; // 6Li: natural, with a computed knot
+  const q = nuclides().byId.get("nuc-3-3") ?? nuclides().list[0]; // 6Li: natural, with an assembly
   const real = cellData(q, paint);
   out += `<g transform="translate(${ox} ${oy}) scale(${k})">${cell(q, { ...real, fresh: true }, ink)}</g>`;
+  const g = ink === "gamma";
   const notes: [number, number, string, string][] = [
     [2.8, 100, "White top bar", "found in nature"],
     [10, 7, "Pink corner", "measured since 2020 (illustration here)"],
-    [18, 78, "Symbol and mass number A", ""],
-    [32, 76, "Half-life or abundance", "# = estimated from systematics"],
-    [43, 76, "Main decays, or “stable”", ""],
-    [62, 28, "Spin and parity Jπ", "(left of the shape)"],
-    ink === "gamma" ? [75, 94, "γ fingerprint", "own lowest levels"] : [64, 66, "Vortex knot", "continuum solution; see KEY"],
-    ...(ink === "gamma" ? [] : [[72, 90, "Confidence badge", "see KEY"], [91, 96, "γ fingerprint", "own lowest levels, see KEY"]] as [number, number, string, string][]),
+    [g ? 18 : 13, g ? 78 : 68, "Symbol and mass number A", ""],
+    [g ? 32 : 25, g ? 76 : 80, "Half-life or abundance", "# = estimated from systematics"],
+    [g ? 43 : 25, g ? 76 : 65, "Main decays, or “stable”", ""],
+    [g ? 56 : 80, g ? 52 : 14, "Spin and parity Jπ", g ? "" : "(left of the picture)"],
+    g ? [75, 94, "γ fingerprint", "own lowest levels"] : [52, 70, "Nucleus as trefoils", "3D capture; see KEY"],
+    ...(g ? [] : [[75, 95, "Confidence badge", "see KEY"], [91, 96, "γ fingerprint", "own lowest levels, see KEY"]] as [number, number, string, string][]),
   ];
   notes.forEach(([cy, cx, title, sub], i) => {
     const ty = 100 + i * 54, tx = 456;
@@ -251,8 +252,8 @@ function key(ink: Ink, plate: string): string {
     SPLIT_FILL.forEach(([, fill, s], i) => (out += swatch(40, 130 + i * 46, fill, s)));
     out += text(40, 340, "Membership only. No held-out value is shown.", 18) + text(40, 366, splits().judge, 16);
   } else if (ink === "confidence") {
-    out += head(24, "COLOUR: confidence in the knot");
-    const { map } = shapes();
+    out += head(24, "COLOUR: confidence in the shape");
+    const map = drawn();
     const count = (t: string) => nuclides().list.filter((q) => (map.get(q.id)?.tier ?? "unknown") === t).length;
     TIERS.forEach((t, i) => (out += swatch(40, 130 + i * 46, TIER_FILL[t], `${TIER_NOTE[t]}: ${count(t)} nuclides`)));
   } else {
@@ -267,37 +268,36 @@ function key(ink: Ink, plate: string): string {
 
   // Column 2: shapes and confidence.
   const x2 = 640;
-  out += line(x2 - 24, 70, x2 - 24, h - 20) + head(x2, "SHAPE and confidence badge");
-  const { map, states, source, status } = shapes();
-  const sample = states.get(3);
-  const demoSwatch = (y: number, tier: Tier) =>
-    rect(x2, y, 100, 78, ' class="c" fill="#c9d6e4"') +
-    `<g transform="translate(${x2} ${y - 25})">${shapeMark(sample ? { ...sample, tier, a: undefined } : UNKNOWN, 51, 64, "#000")}</g>`;
+  out += line(x2 - 24, 70, x2 - 24, h - 20) + head(x2, "SHAPE: the nucleus as trefoils");
+  const map = drawn();
   const count = (t: string) => nuclides().list.filter((q) => (map.get(q.id)?.tier ?? "unknown") === t).length;
-  const notes: Record<Tier, [string, string, string]> = {
-    confirmed: ["✓ green: confirmed", "solution agreeing with", "measurement"],
-    estimate: ["⚠ yellow: estimate", "converged solution,", "not yet checked"],
-    rough: ["soft + ⚠: rough", "solution exists but is far", "from measured binding"],
-    unknown: ["?: unknown", "no continuum solution", "has been computed"],
-  };
-  TIERS.forEach((t, i) => {
-    const y = 116 + i * 90;
-    out += demoSwatch(y, t) + text(x2 + 118, y + 22, `${notes[t][0]} (${count(t)})`, 19, BOLD) +
-      text(x2 + 118, y + 46, notes[t][1], 16.5) + text(x2 + 118, y + 67, notes[t][2], 16.5);
-  });
-  const tube = (y: number, edge: string, body: string, w: number) =>
-    `<path d="M${x2 + 2} ${y}q12 -14 30 0" fill="none" stroke="${edge}" stroke-width="${w + 3}" stroke-linecap="round"/>` +
-    `<path d="M${x2 + 2} ${y}q12 -14 30 0" fill="none" stroke="${body}" stroke-width="${w}" stroke-linecap="round"/>`;
-  out += tube(496, "#101a2e", "#8fa6c9", 9) + text(x2 + 44, 498, "silver: vortex line where n = −e₃ (the core)", 17);
-  out += tube(528, "#3b1b08", "#d98a4e", 5) + text(x2 + 44, 530, "copper: vortex line where n = +e₁", 17);
-  out += text(x2, 562, "The two link Q times; that is the knot's charge.", 17);
-  out += text(x2, 586, "Q = A. The model has no electric charge, so", 17);
-  out += text(x2, 608, "all isobars of one A carry the same knot (“A=4”).", 17);
-  out += text(x2, 640, "Asymmetric-metric-tensor fluid, Lagrangian energy,", 15);
-  out += text(x2, 660, `ζ = 0.04, γ = 0, with our changes T1, T2. UNRATIFIED.`, 15);
-  out += text(x2, 680, "The paper's T₀₀ energy has held no knot. Only A = 1–6 are solved.", 15);
-  out += text(x2, 700, "Drawn from the solved field; fitted to the square, not to scale.", 15);
-  out += text(x2, 730, source ? status : "no knot file", 14);
+  const sample = "nuc-2-2"; // 4He
+  // a piece of a square, enlarged: the picture area and its badge
+  const demo = (y: number, inner: string) => rect(x2, y, 150, 108, ' class="c" fill="#c9d6e4"') + inner;
+  out += demo(112, `<g transform="translate(${x2 - 8} ${112 - 45}) scale(1.62)">${shapeMark(sample, "estimate", "#000")}</g>`);
+  ["⚠ yellow: estimate", "the paper's own placement;", "not solved or checked by us"]
+    .forEach((s, i) => (out += text(x2 + 166, 140 + i * 25, i ? s : `${s} (${count("estimate")})`, i ? 16.5 : 19, i ? "" : BOLD)));
+  out += demo(232, unknownMark(x2 + 75, 282, "#000"));
+  ["?: unknown", "the paper's code places", "no trefoils for it"]
+    .forEach((s, i) => (out += text(x2 + 166, 260 + i * 25, i ? s : `${s} (${count("unknown")})`, i ? 16.5 : 19, i ? "" : BOLD)));
+  const tube = (y: number, body: string) =>
+    `<path d="M${x2 + 2} ${y}q12 -14 30 0" fill="none" stroke="#0b1020" stroke-width="11" stroke-linecap="round"/>` +
+    `<path d="M${x2 + 2} ${y}q12 -14 30 0" fill="none" stroke="${body}" stroke-width="8" stroke-linecap="round"/>`;
+  out += tube(374, "#db8c4d") + text(x2 + 44, 376, "copper: a proton, one (2,3) trefoil", 17);
+  out += tube(406, "#8fa8cc") + text(x2 + 44, 408, "silver: a neutron, one (2,3) trefoil", 17);
+  [
+    "A picture of the 3D model, with the paper's curve and",
+    "its code's nucleon positions and frames, at one",
+    "instant (τ = 0). The ★ default architecture; others",
+    "are on the nuclide's page, which turns in 3D.",
+    "Same camera and light for all. Fitted to the square,",
+    "not to scale. Tubes drawn 1.5× the paper's radius.",
+    "The paper's proposal, not a solution of the fluid",
+    "equations. UNRATIFIED.",
+  ].forEach((s, i) => (out += text(x2, 448 + i * 25, s, 17)));
+  out += text(x2, 668, "Vortex knots we solved (A = 1–6) are on the", 15);
+  out += text(x2, 688, "nuclide pages; they are not drawn here.", 15);
+  out += text(x2, 730, "data/assemblies.json (asymmetric-tensor 22b2b43)", 14);
 
   // Column 3: the γ strip and the marks.
   const x3 = 1140;
@@ -415,11 +415,11 @@ export function chart(ink: Ink, plate: string): string {
   const { bands, width, height } = layout();
   const inFit = ink === "residual" ? residuals(plate).inFit : new Set<string>();
   const subtitle: Record<Ink, string> = {
-    colour: "ground states: decay mode and half-life, continuum vortex knot where solved, γ fingerprint",
+    colour: "ground states: decay mode and half-life, the nucleus as trefoils where the paper places them, γ fingerprint",
     halflife: "greyscale edition, shaded by half-life",
     ba: "inked by measured binding energy per nucleon",
     split: "inked by dev / holdout / lockbox membership",
-    confidence: "inked by confidence in the vortex-knot solution",
+    confidence: "inked by confidence in the drawn shape",
     gamma: "γ fingerprints enlarged",
     residual: ink === "residual" ? `residual ink: ${residuals(plate).label}, minus measurement` : "",
   };
@@ -427,6 +427,7 @@ export function chart(ink: Ink, plate: string): string {
   let out = `<svg xmlns="http://www.w3.org/2000/svg" width="${width * SCALE}" height="${height * SCALE}" viewBox="0 0 ${width} ${height}" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif">
 <title>Chart of the Nuclides (${ink}${ink === "residual" ? " " + esc(plate) : ""})</title>
 ${DEFS}
+${glyphDefs()}
 <style>.c{stroke:#000;stroke-width:.8}.ln{stroke:#000;stroke-width:1.5}.frame{fill:none;stroke:#000;stroke-width:2}.box{fill:#fff;stroke:#000;stroke-width:2}</style>
 <rect width="100%" height="100%" fill="#fff"/>`;
 

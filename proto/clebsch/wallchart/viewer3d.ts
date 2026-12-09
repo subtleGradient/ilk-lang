@@ -10,8 +10,8 @@
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const ASSEMBLIES = join(import.meta.dir, "data", "assemblies.json");
-type Assemblies = { nuclides: { id: string; label: string; Z: number; N: number; A: number; variants: { key: string; label: string; trefoils: unknown[] }[] }[]; [k: string]: unknown };
+export const ASSEMBLIES = join(import.meta.dir, "data", "assemblies.json");
+type Assemblies = { nuclides: { id: string; label: string; Z: number; N: number; A: number; variants: { key: string; label: string; default?: boolean; trefoils: unknown[] }[] }[]; [k: string]: unknown };
 let cache: { mtime: number; data: Assemblies } | undefined;
 export function assemblies(): Assemblies | undefined {
   try {
@@ -53,10 +53,14 @@ header h1{font-size:20px;margin:0}a{color:#8ab4ff}select,button{font:inherit;bac
 #cap{max-height:38vh;overflow:auto;padding:6px 14px 12px;font-size:12.5px;color:#c9c9cc;border-top:1px solid #333}
 #cap h2{font-size:13px;margin:10px 0 2px;color:#fff}#cap ul{margin:2px 0;padding-left:20px}#cap li{margin:1px 0}
 .ours{color:#ffcf8a}.q{color:#9fd3ff}.nav{font-size:12px;color:#aaa}
+/* ?embed=1: the nuclide page's viewer. Only the picker and the spin box; vertical drags still scroll the page. */
+.embed header{padding:4px 8px;gap:8px;font-size:12px}.embed header>:not(#var):not(.keep){display:none}.embed #var{flex:1;min-width:0}
+.embed #cap{display:none}.embed #stage{min-height:0}.embed canvas{touch-action:pan-y}.embed #legend{left:8px;top:4px}
+#stage img{width:100%;height:100%;object-fit:contain}
 </style></head><body>
 <header><h1>${sup(esc(id))}</h1><select id="nuc" aria-label="nuclide"></select><select id="var" aria-label="architecture"></select>
 <span>drag to rotate, wheel or slider to zoom</span>
-<label>spin <input type="checkbox" id="spin"></label>
+<label class="keep">spin <input type="checkbox" id="spin"></label>
 <label title="tube radius as a multiple of the paper's r_t = ħc/(√3 M)">tube × <input type="range" id="tube" min="0.5" max="3" step="0.1" value="1"></label>
 <label>zoom <input type="range" id="zoom" min="0.5" max="3" step="0.05" value="1"></label>
 <label title="tex l.738: inside a nucleus the proton is squeezed onto the neutron's b. The code uses the free proton's b."><input type="checkbox" id="medium"> proton b = √2/3 (tex l.738)</label>
@@ -70,9 +74,11 @@ const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt
 for (const [id, n] of list) $("nuc").add(new Option(id + (n > 1 ? " (" + n + ")" : ""), id, false, id === nuc.id));
 $("nuc").onchange = () => (location.href = "../" + $("nuc").value + "/");
 const params = new URLSearchParams(location.search);
+const embed = params.get("embed") === "1", capture = params.get("capture") === "1";
+if (embed) document.body.classList.add("embed");
 let v = nuc.variants.find((x) => x.key === params.get("v")) || nuc.variants[0];
 for (const x of nuc.variants) $("var").add(new Option((x.default ? "★ " : "") + x.label, x.key, false, x === v));
-$("var").onchange = () => { v = nuc.variants.find((x) => x.key === $("var").value); history.replaceState(null, "", "?v=" + v.key); build(); caption(); draw(); };
+$("var").onchange = () => { v = nuc.variants.find((x) => x.key === $("var").value); history.replaceState(null, "", "?v=" + v.key + (embed ? "&embed=1" : "")); if (gl) { build(); draw(); } caption(); };
 $("medium").checked = params.get("medium") === "1";
 
 const R0 = meta.curve.R0_u, A = meta.curve.a_u;
@@ -106,8 +112,35 @@ function tube(c, radius, S, N = 300, M = 12) {
   }
   return { pos: new Float32Array(pos), nor: new Float32Array(nor), idx: new Uint16Array(idx) };
 }
-const canvas = $("c"), gl = canvas.getContext("webgl", { antialias: true, preserveDrawingBuffer: true });
-if (!gl) $("stage").textContent = "This browser has WebGL turned off, so the 3D view cannot be drawn.";
+const canvas = $("c"), gl = canvas.getContext("webgl", { alpha: true, antialias: true, preserveDrawingBuffer: true });
+function noWebGL() {
+  // the captured picture of the default architecture stands in
+  const img = new Image();
+  img.src = "../../glyphs/nuc-" + nuc.Z + "-" + nuc.N + "-768.webp";
+  img.alt = nuc.id + " as trefoils (still picture)";
+  img.onerror = () => ($("stage").textContent = "This browser has WebGL turned off, so the 3D view cannot be drawn.");
+  $("stage").replaceChildren(img);
+  $("var").disabled = $("spin").disabled = true;
+}
+function caption() {
+  const li = (xs, cls = "") => "<ul>" + xs.map((x) => "<li" + (cls ? ' class="' + cls + '"' : "") + ">" + esc(x) + "</li>").join("") + "</ul>";
+  const s = v.source, c = v.checks, e = v.energy ? Object.entries(v.energy).map(([k, x]) => k + " = " + (+x).toFixed(3)).join(", ") : "";
+  $("cap").innerHTML =
+    "<h2>This architecture: " + esc(v.label) + "</h2>" +
+    "<p>Placed by " + esc(s.module) + ", " + esc(s.function) + " (" + esc(s.lines) + "), " + esc(s.upstream) +
+    (v.tex.length ? "; paper " + esc(meta.paper.split("/").pop()) + " " + esc(v.tex.join("; ")) : "") + (e ? ". " + esc(e) : "") + "." +
+    " Checks at τ = 0: every frame a proper rotation; " + c.linked_pairs + " of " + c.pairs + " pairs linked; " +
+    c.pairs_closer_than_contact + " pairs closer than tube contact (min gap / (r_i + r_j) = " + c.min_gap_over_rsum_tau0 + "); spin-axis angles " +
+    esc(c.spin_axis_angles_deg.join("°, ")) + "°" +
+    (c.deuteron_spin_vs_core_axis_deg !== undefined ? "; deuteron spin to core–d axis " + c.deuteron_spin_vs_core_axis_deg + "° (T-bridge: 90°, tex l.977)" : "") + ".</p>" +
+    "<h2>From the paper and its code</h2>" + li(meta.specified) +
+    "<h2 class=ours>Ours (not from the paper)</h2>" + li([...v.ours, ...meta.ours], "ours") +
+    ($("medium").checked ? li(["Proton drawn with b_u = √2/3 and its own L_p (tex l.738), not the code's √2/6."], "ours") : "") +
+    "<h2 class=q>Questions for Binyamin</h2>" + li([...v.questions, ...meta.questions], "q") +
+    "<p class=nav>Nuclei: " + list.map(([id]) => '<a href="../' + id + '/">' + id + "</a>").join(" ") +
+    ' · <a href="../../nuclide/' + nuc.id + '/">nuclide page</a> · UNRATIFIED: this draws what the paper\\'s code proposes; it is not a solution we computed or checked.</p>';
+}
+function viewer() {
 const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
 const prog = gl.createProgram();
 gl.attachShader(prog, shader(gl.VERTEX_SHADER, "attribute vec3 p, n; uniform mat3 R; uniform vec2 scale; varying vec3 N; varying float z;" +
@@ -133,13 +166,13 @@ function build() {
     return { buffers, count: m.idx.length, colour: COLOUR[t.kind] };
   });
   const z = v.trefoils.filter((t) => t.kind === "p").length;
-  $("count").textContent = z + " p + " + (v.trefoils.length - z) + " n · " + (2 * R).toFixed(2) + " fm across";
+  $("count").textContent = z + " p + " + (v.trefoils.length - z) + " n · " + (2 * R).toFixed(2) + " fm across" + (embed ? " · tubes ×1.5" : "");
 }
 let yaw = 0.5, pitch = -0.95;
 function draw() {
   const w = Math.round(canvas.clientWidth * devicePixelRatio), h = Math.round(canvas.clientHeight * devicePixelRatio);
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-  gl.viewport(0, 0, w, h); gl.clearColor(0.063, 0.071, 0.086, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.viewport(0, 0, w, h); gl.clearColor(0.063, 0.071, 0.086, capture ? 0 : 1); if (capture) gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
   gl.uniformMatrix3fv(gl.getUniformLocation(prog, "R"), false, [cy, cp * sy, sp * sy, -sy, cp * cy, sp * cy, 0, -sp, cp]);
   const fit = Math.min(w, h) / 2 / 1.85 * +$("zoom").value;
@@ -150,36 +183,59 @@ function draw() {
     gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
   }
 }
-function caption() {
-  const li = (xs, cls = "") => "<ul>" + xs.map((x) => "<li" + (cls ? ' class="' + cls + '"' : "") + ">" + esc(x) + "</li>").join("") + "</ul>";
-  const s = v.source, c = v.checks, e = v.energy ? Object.entries(v.energy).map(([k, x]) => k + " = " + (+x).toFixed(3)).join(", ") : "";
-  $("cap").innerHTML =
-    "<h2>This architecture: " + esc(v.label) + "</h2>" +
-    "<p>Placed by " + esc(s.module) + ", " + esc(s.function) + " (" + esc(s.lines) + "), " + esc(s.upstream) +
-    (v.tex.length ? "; paper " + esc(meta.paper.split("/").pop()) + " " + esc(v.tex.join("; ")) : "") + (e ? ". " + esc(e) : "") + "." +
-    " Checks at τ = 0: every frame a proper rotation; " + c.linked_pairs + " of " + c.pairs + " pairs linked; " +
-    c.pairs_closer_than_contact + " pairs closer than tube contact (min gap / (r_i + r_j) = " + c.min_gap_over_rsum_tau0 + "); spin-axis angles " +
-    esc(c.spin_axis_angles_deg.join("°, ")) + "°" +
-    (c.deuteron_spin_vs_core_axis_deg !== undefined ? "; deuteron spin to core–d axis " + c.deuteron_spin_vs_core_axis_deg + "° (T-bridge: 90°, tex l.977)" : "") + ".</p>" +
-    "<h2>From the paper and its code</h2>" + li(meta.specified) +
-    "<h2 class=ours>Ours (not from the paper)</h2>" + li([...v.ours, ...meta.ours], "ours") +
-    ($("medium").checked ? li(["Proton drawn with b_u = √2/3 and its own L_p (tex l.738), not the code's √2/6."], "ours") : "") +
-    "<h2 class=q>Questions for Binyamin</h2>" + li([...v.questions, ...meta.questions], "q") +
-    "<p class=nav>Nuclei: " + list.map(([id]) => '<a href="../' + id + '/">' + id + "</a>").join(" ") +
-    ' · <a href="../../nuclide/' + nuc.id + '/">nuclide page</a> · UNRATIFIED: this draws what the paper\\'s code proposes; it is not a solution we computed or checked.</p>';
-}
 let from = null;
 canvas.onpointerdown = (e) => { from = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); };
 canvas.onpointerup = canvas.onpointercancel = () => (from = null);
 canvas.onpointermove = (e) => { if (!from) return; yaw += (e.clientX - from[0]) * 0.01; pitch += (e.clientY - from[1]) * 0.01; from = [e.clientX, e.clientY]; draw(); };
-canvas.addEventListener("wheel", (e) => { e.preventDefault(); const z = $("zoom"); z.value = +z.value * Math.exp(-e.deltaY * 0.001); draw(); }, { passive: false });
+if (!embed) canvas.addEventListener("wheel", (e) => { e.preventDefault(); const z = $("zoom"); z.value = +z.value * Math.exp(-e.deltaY * 0.001); draw(); }, { passive: false });
 $("tube").oninput = () => { build(); draw(); };
 $("medium").onchange = () => { build(); caption(); draw(); };
 $("zoom").oninput = draw;
 function turn() { if ($("spin").checked) { yaw += 0.012; draw(); requestAnimationFrame(turn); } }
 $("spin").onchange = turn;
 addEventListener("resize", draw);
-build(); caption(); draw();
+build(); draw();
+if (embed) { $("spin").checked = true; $("tube").value = 1.5; build(); turn(); }
+if (capture) window.glyph = (opts) => {
+  [yaw, pitch] = [opts.yaw, opts.pitch];
+  $("zoom").value = 0.9; $("tube").value = opts.tube;
+  document.body.style.background = "transparent";
+  Object.assign(canvas.style, { width: opts.render / devicePixelRatio + "px", height: opts.render / devicePixelRatio + "px" });
+  build(); draw();
+  return crop(canvas, opts);
+};
+}
+// Offscreen capture (glyphs.ts): crop to the drawn pixels, shrink, ring with a thin dark edge so that the tubes
+// read on pale and black squares alike, and encode as WebP with alpha.
+function crop(source, opts) {
+  const sheet = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
+  const full = sheet(source.width, source.height), g = full.getContext("2d", { willReadFrequently: true });
+  g.drawImage(source, 0, 0);
+  const a = g.getImageData(0, 0, full.width, full.height).data;
+  let x0 = full.width, y0 = full.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < full.height; y++) for (let x = 0; x < full.width; x++) if (a[4 * (y * full.width + x) + 3] > 8) {
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  if (x1 < 0) throw new Error("nothing was drawn");
+  return opts.sizes.map((size) => {
+    const edge = Math.max(1, Math.round(size / 170)), w = x1 - x0 + 1, h = y1 - y0 + 1;
+    const k = (size - 2 * edge) / Math.max(w, h), cw = Math.ceil(w * k) + 2 * edge, ch = Math.ceil(h * k) + 2 * edge;
+    // halve in steps: a single large reduction aliases the thin tubes
+    let src = sheet(w, h);
+    src.getContext("2d").drawImage(full, x0, y0, w, h, 0, 0, w, h);
+    while (src.width * 0.5 > w * k) { const half = sheet(Math.ceil(src.width / 2), Math.ceil(src.height / 2)); half.getContext("2d").drawImage(src, 0, 0, half.width, half.height); src = half; }
+    const small = sheet(cw, ch), s = small.getContext("2d");
+    s.imageSmoothingQuality = "high"; s.drawImage(src, edge, edge, w * k, h * k);
+    const dark = sheet(cw, ch), d = dark.getContext("2d");
+    d.drawImage(small, 0, 0); d.globalCompositeOperation = "source-in"; d.fillStyle = "#0b1020"; d.fillRect(0, 0, cw, ch);
+    const out = sheet(cw, ch), o = out.getContext("2d");
+    for (let i = 0; i < 12; i++) o.drawImage(dark, edge * Math.cos(i * Math.PI / 6), edge * Math.sin(i * Math.PI / 6));
+    o.drawImage(small, 0, 0);
+    return out.toDataURL("image/webp", opts.quality);
+  });
+}
+caption();
+if (gl) viewer(); else noWebGL();
 </script></body></html>
 `;
 }

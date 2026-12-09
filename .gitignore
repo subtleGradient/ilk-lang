@@ -22,3 +22,5 @@ __pycache__/
 # Wallchart snapshots (proto/clebsch/wallchart)
 /proto/clebsch/wallchart/snapshots/
 /proto/clebsch/wallchart/export/
+# 3D glyph captures (bun run glyphs); regenerable, never committed
+/proto/clebsch/wallchart/glyphs/

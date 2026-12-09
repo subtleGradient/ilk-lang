@@ -6,6 +6,7 @@ A wall chart of the nuclides, drawn live as SVG from our data, with an interacti
 cd proto/clebsch/wallchart
 bun run start            # http://127.0.0.1:8793/
 bun run snap             # one snapshot of every ink, then exit
+bun run glyphs           # capture the 3D glyphs (gold-slot, GPU; ~10 s)
 bun run export [DIR]     # static copy of the site (default ./export, about 90 MB)
 bun run check [URL]      # headless-Chromium test of the interactive page (needs a running server)
 ```
@@ -13,13 +14,15 @@ bun run check [URL]      # headless-Chromium test of the interactive page (needs
 | File | What |
 |---|---|
 | [`data.ts`](data.ts) | everything that is read, cached by file mtime |
-| [`cell.ts`](cell.ts) | one square: colours, vortex-knot glyphs, badges, γ strip |
+| [`cell.ts`](cell.ts) | one square: colours, 3D glyph, badges, γ strip (and the knot drawing of the nuclide pages) |
+| [`glyphs.ts`](glyphs.ts) | captures the assemblies as WebP pictures into `glyphs/` (gitignored) |
+| [`cdp.ts`](cdp.ts) | headless Chromium over the DevTools protocol, for `glyphs.ts` and `check.ts` |
 | [`poster.ts`](poster.ts) | the bands, KEY, Parts A–C, inset placement and the hit map |
 | [`pages.ts`](pages.ts) | the canvas page and the nuclide pages |
 | [`server.ts`](server.ts) | routes, snapshots, export |
 | [`build_knots.py`](build_knots.py) | traces the vortex lines of the solved knots into `data/knots.json` |
 | [`custody.ts`](custody.ts) | test: no value-showing ink depends on a reserved value (`bun run custody`) |
-| [`check.ts`](check.ts) | browser test: click, permalinks, page zoom, phone pinch, drag and tap |
+| [`check.ts`](check.ts) | browser test: click, permalinks, page zoom, phone pinch, drag and tap, glyphs, spinning viewer, no-WebGL fallback |
 
 ## Service on gold
 
@@ -41,8 +44,9 @@ The unit holds this worktree's path and bun's path, so edit both if either moves
 | `/` | the poster as a canvas, with the side panel. `?ink=` picks the ink; `#nuc-26-30` is the selection |
 | `/nuclide/<id>/` | one nuclide, standalone. `/nuclide/56Fe`, `Fe56` and `Fe-56` redirect to it |
 | `/chart.svg?ink=…` or `/chart-<ink>.svg` | the poster alone (`chart-residual-<plate>.svg`) |
-| `/3d` | the paper's proton and neutron trefoils in WebGL, drag to rotate ([`viewer3d.ts`](viewer3d.ts)). Not yet on the poster |
-| `/3d/<nuclide>/` | that nucleus as several trefoils, e.g. `/3d/4He/`; `?v=<key>` picks an architecture, `?medium=1` the in-medium proton. See [Nuclei as trefoils](#nuclei-as-trefoils) |
+| `/3d` | the paper's proton and neutron trefoils in WebGL, drag to rotate ([`viewer3d.ts`](viewer3d.ts)) |
+| `/3d/<nuclide>/` | that nucleus as several trefoils, e.g. `/3d/4He/`; `?v=<key>` picks an architecture, `?medium=1` the in-medium proton, `?embed=1` is the bare spinning viewer of the nuclide pages. See [Nuclei as trefoils](#nuclei-as-trefoils) |
+| `/glyphs/<card>.webp`, `/glyphs/<card>-768.webp` | the captured pictures |
 | `/paper/<id>.txt` | the paper from [nuclear/papers](../../../nuclear/papers/README.md), if the file exists here |
 
 | `ink` | Colour of a square |
@@ -52,7 +56,7 @@ The unit holds this worktree's path and bun's path, so edit both if either moves
 | `ba` | measured binding energy per nucleon |
 | `residual&plate=<id>` | `<id>` from [the plates](../print/plates/) minus measured B/A |
 | `split` | dev / holdout / lockbox membership |
-| `confidence` | tier of the shape |
+| `confidence` | tier of the drawn shape |
 | `gamma` | pale decay colour, γ strips enlarged in place of shapes |
 
 ## The interactive page
@@ -72,12 +76,12 @@ It behaves like a zoomable PDF. The canvas is the SVG at a fixed natural size (9
 - **Magic numbers:** double rules at 8, 20, 28, 50, 82, 126.
 - **Drip lines:** orange (proton) or purple (neutron) where a square with a negative one- or two-nucleon separation energy meets one without. These are AME2020 values, estimates included, and only between observed squares.
 - **Pink corner:** the card appears in `post2020_masses.csv` or `post2020_other.csv`.
-- **Shapes: continuum solutions only.** See [Vortex knots](#vortex-knots).
+- **Shapes: the paper's trefoil assemblies**, as captured 3D pictures. See [Poster glyphs](#poster-glyphs). Squares with no assembly show "?".
 - **γ fingerprint:** ENSDF *adopted* γ transitions from the nuclide's own 8 lowest excited levels ([`gammas.csv.gz`](../../../nuclear/cards/data/ensdf/gammas.csv.gz)). x is log energy, 20 keV – 8 MeV. Height is log intensity relative to the other γs of the same level. Colour is the level group. This is the level scheme, **not** the radiation of the ground state's decay: that needs the decay-radiation cache, which is not committed. ENSDF intensities compare only within one level, so there is no ranking across levels.
 
 ## Vortex knots
 
-The chart draws one kind of shape: vortex lines of steady solutions of the asymmetric-metric-tensor (Clebsch) fluid. It draws no cluster, deformed-body or other quantum-mechanical picture.
+Vortex lines of steady solutions of the asymmetric-metric-tensor (Clebsch) fluid. Since 2026-12-08 they are drawn on the nuclide pages only (folded away where a nuclide also has an assembly); the poster draws [the assemblies](#poster-glyphs). No cluster, deformed-body or other quantum-mechanical picture is drawn.
 
 ```sh
 uv run --no-project --with numpy python proto/clebsch/wallchart/build_knots.py   # a few seconds
@@ -85,14 +89,14 @@ uv run --no-project --with numpy python proto/clebsch/wallchart/build_knots.py  
 
 - Source: [`../runs/`](../README.md) `20261208-011343`, theory `z0.04-g0` (Lagrangian energy, ζ = 0.04, γ = 0, with our changes T1 and T2). The run's fields are not committed; [`data/knots.json`](data/knots.json) is.
 - In this fluid, a curve of constant n is a vortex line. The silver tube is where n = −e₃, the copper tube where n = +e₁. Traced with marching tetrahedra, the pairs link 1.01, 2.01, 3.01, 4.01, 5.01 and 6.01 times for A = 1–6, which checks the tracing against the charge.
-- **Only A = 1–6 have a solution.** Every other square shows "?".
-- The model has a topological charge Q = A and no electric charge. All isobars of one A therefore carry the same knot, marked "A=n".
-- Every solution is **rough** (drawn slightly soft, with ⚠): one of two seeds keeps its charge, binding energies are far off, and the paper's own T₀₀ energy has held no knot. UNRATIFIED.
+- **Only A = 1–6 have a solution.**
+- The model has a topological charge Q = A and no electric charge. All isobars of one A therefore carry the same knot.
+- Every solution is **rough** (⚠): one of two seeds keeps its charge, binding energies are far off, and the paper's own T₀₀ energy has held no knot. UNRATIFIED.
 - [The shape catalogue](data/README.md) (`shapes.json`: α clusters, measured deformation, spheres) is **no longer read or drawn** (2026-12-08, at the user's direction: those are not continuum-mechanics shapes). The files are left in place.
 
 ## Nuclei as trefoils
 
-`/3d/<nuclide>/` draws a nucleus as (2,3) trefoil nucleons. Each nucleon is placed exactly where the paper's own code puts it. The placements come from [`data/assemblies.json`](data/assemblies.json), which [`build_assemblies.py`](build_assemblies.py) writes. Each nuclide page links to its 3D view when an assembly exists. UNRATIFIED.
+`/3d/<nuclide>/` draws a nucleus as (2,3) trefoil nucleons. Each nucleon is placed exactly where the paper's own code puts it. The placements come from [`data/assemblies.json`](data/assemblies.json), which [`build_assemblies.py`](build_assemblies.py) writes. A nuclide page with an assembly shows it rotating and links to its 3D view. UNRATIFIED.
 
 ```sh
 tools/ilk-remote tosh --lane wallchart-asm --detach -- ilk-python proto/clebsch/wallchart/build_assemblies.py capture  # ~10 min
@@ -109,6 +113,17 @@ uv run --no-project --with numpy python proto/clebsch/wallchart/build_assemblies
 - **Default architecture.** Each nuclide defaults to the partition the text names for its ground state (tex l.1253–1276, ★ in the picker): for example, ⁶Li is α + d, not the deuteron ring that Module 02's static ranking prefers. The other architectures stay selectable.
 - **Checks** (per variant, shown in the caption). Every frame must be a proper rotation, so all trefoils have the same handedness. The page reports the Gauss linking number of each pair, the number of pairs closer than tube contact at τ = 0, and the angles between spin axes.
 - **Questions for Binyamin** are in the JSON (`questions`) and on each page in blue. One example: tex l.738 squeezes the in-nucleus proton onto b = √2/3, but the code builds every assembly with √2/6 protons. The page has a toggle for it; the default follows the code.
+
+## Poster glyphs
+
+A square whose nuclide has an assembly (25 of them) shows a picture of its ★ default architecture. [`glyphs.ts`](glyphs.ts) loads the `/3d` viewer in headless Chromium, renders it on a transparent background and writes `glyphs/<card>.webp` (256 px) and `glyphs/<card>-768.webp`. The images are gitignored and never committed.
+
+- **One camera** (yaw 0.5, pitch −0.95 rad) and one light for all; each picture is cropped to its pixels, so none is to scale. `GLYPH_CAMERA='{"yaw":1}' bun run glyphs` tries another (the server puts the usual one back only when its inputs change).
+- **Ours:** tubes at 1.5 × the paper's r_t so that they read at 44 px, and a thin dark edge for contrast on pale and black squares. The embedded viewer also uses 1.5; the full `/3d` page defaults to 1.
+- **Tier.** `assemblies.json` carries none. All are drawn as **estimate** (⚠): the paper's own placement, not solved or checked by us. None is "confirmed". The tiers of the [shape catalogue](data/README.md) describe other geometries and are not used.
+- **Inlined.** The chart SVGs carry the pictures as `data:` URIs, because the poster is shown as an `<img>`, and an SVG image may not fetch other files. This also makes snapshots, downloads and the static export self-contained.
+- **Regeneration.** `glyphs/manifest.json` holds a hash of `assemblies.json`, `viewer3d.ts` and `glyphs.ts`. At each snapshot check, a mismatch runs the capture in gold's GPU slot, under the same `RENDER_GAP_MINUTES` debounce as snapshot sets; with no manifest at all it runs at once. `export` does the same first.
+- Without WebGL, the viewer shows the 768 px picture of the default architecture.
 
 ## Held-out values
 
@@ -136,7 +151,7 @@ The server looks at the input files every `SNAP_MINUTES`. If any ink's SVG hash 
 | `HOST`, `PORT` | `127.0.0.1` (comma-separated list), `8793` |
 | `SNAP_MINUTES`, `RENDER_GAP_MINUTES`, `KEEP_SETS` | `3`, `10`, `10` |
 | `SNAP_PLATES` | `semf,ws4` (plates snapshotted and exported with the residual ink) |
-| `KNOTS`, `SNAP_DIR` | `data/knots.json`, `snapshots` |
+| `KNOTS`, `SNAP_DIR`, `GLYPH_DIR` | `data/knots.json`, `snapshots`, `glyphs` |
 | `CHROMIUM` | `/usr/bin/chromium` |
 
 ## Nucleus shapes (catalogue, not drawn)
