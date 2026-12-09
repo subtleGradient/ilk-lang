@@ -401,7 +401,8 @@ def read_ledger(pkg):
     return json.loads(f.read_text()) if f.is_file() else {"cells": {}, "history": []}
 
 
-LADDER = ["draft", "cross-checked", "ratified"]   # AGENTS.md "honest labels", laws; task-ilk-honest-labels moves it to data
+import labels  # noqa: E402
+LADDER = labels.law_ladder()   # ilk/labels.toml: the one source of the rungs
 
 
 def law_label(pkg, col, settings=None):
@@ -1049,5 +1050,8 @@ def run(pkg, cols, ilkmod, settings_path=None, gates_path=None):
             print(f"ratify: {label} not ratified: at least one gate refused")
             rc = 1
         lab, note = law_label(c.pkg, col, settings)
-        print(f"ratify: {label} highest label earned: {lab}" + (f" ({note})" if note else ""))
+        missing = [r for r in LADDER if r != lab.split()[0]
+                   and LADDER.index(r) > LADDER.index(lab.split()[0])]
+        print(f"ratify: {label} highest label earned: {lab}" + (f" ({note})" if note else "")
+              + (f" · missing: {', '.join(missing)}" if missing else ""))
     return rc

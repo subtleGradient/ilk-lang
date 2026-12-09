@@ -1,4 +1,6 @@
-"""ilk prove: check a package's formal laws and proofs with Lean. Stdlib only; writes nothing to the ledger.
+"""ilk prove: check a package's formal laws and proofs with Lean. Stdlib only. Lean accepting a proof is not a label: each
+result prints what it earns for the cell (labels.py), and with a ledger beside the package the run is recorded there as
+`<pkg>:<col>/<tier>@proof`. Nothing here says "proved" unless a proof about the cell's words earned it.
 
     ilk.py prove PKG [--col C[,C2]]
 
@@ -28,7 +30,7 @@ which holds only while the ledger record `<pkg>:<col>/law@ratify` passes with th
 `ratified vN` only when they, MANIFEST, the status line and the ledger record agree. Otherwise it shows the highest
 label earned (`cross-checked` when G3 passed for the current inputs, else `draft`) and what is missing or changed;
 an older procedure shows `ratified v<old> (current v<new>)`. The earlier `sha256:` form is a `draft`. Labels:
-ratify.LADDER. Display only: proofs are checked either way. Lean is found on PATH, then in ~/.elan/bin.
+labels.toml (law rungs). Display only: proofs are checked either way. Lean is found on PATH, then in ~/.elan/bin.
 Exit 0: every proof passed (and there was one). 1: a proof failed. 2: usage or toolchain problem (no Lean, none found).
 
 The subset gate (subset_gate.py; lists in lean/subset.toml, charter lean/SUBSET.md) runs first and needs no Lean: every
@@ -79,6 +81,33 @@ def cell_hook(pkg, col, tier):
 def law_check(ns, law):
     """The line that pins a proof to its law. The a64 lane may turn it into `Ilk.Holds cell pre law`."""
     return f"example : {ns}.{law} := {law}_proof"
+
+
+def report(pkg, col, tier, laws, law_lbl, lean_ok):
+    """The claim a Lean run earns, as one line, and the ledger record of it (only when a ledger sits beside the package,
+    the way ratify does). Lean accepting a proof is not a label: only a proof whose law statements mention the cell's
+    words earns `footprint-proved` / `proved` (labels.py); a placeholder earns nothing."""
+    import labels
+    rec = labels.proof_record(pkg, col, tier, law_lbl, lean_ok)
+    if rec is None:
+        return "earns: nothing (the proof could not be assembled)"
+    ledger = Path(pkg).resolve().parent / "ledger.json"
+    if ledger.is_file():
+        import json
+        led = json.loads(ledger.read_text())
+        led.setdefault("cells", {})[labels.proof_key(pkg, col, tier)] = rec
+        tmp = ledger.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(led, indent=1, ensure_ascii=False) + "\n")
+        os.replace(tmp, ledger)
+    if not lean_ok:
+        return "earns: nothing (the proof did not check)"
+    kinds, note = labels.proof_earns(pkg, col, tier, rec)
+    if not kinds:
+        return f"earns: nothing (a proof that proves nothing about the cell: {note}); the cell's label is unchanged"
+    top = "proved" if "proof-functional" in kinds else "footprint-proved"
+    if top == "proved" and law_lbl != "ratified":
+        top = f"proved ({law_lbl} law)"
+    return f"earns: {top}"
 
 
 def law_status(pkg, col):
@@ -224,13 +253,15 @@ def run(pkg, cols=None, subset_path=None):
             ax_bad = subset_gate.audit_axioms(r.stdout + r.stderr, audited, subset) if r.returncode == 0 else []
             gate_t += time.monotonic() - tg
             ok = r.returncode == 0 and not ax_bad and "sorry" not in out   # `sorry` is only a warning to Lean
-            print(f"  {'PASS' if ok else 'FAIL'}  {label}  {dt:.2f}s  laws: {', '.join(laws)}  [law: {status}"
+            earned = report(pkg, col, tier, laws, status, ok)
+            print(f"  {'lean-ok' if ok else 'FAIL'}  {label}  {dt:.2f}s  laws: {', '.join(laws)}  [law: {status}"
                   f"{'; ' + note if note else ''}]")
+            print(f"        {earned}")
             if not ok:
                 bad += 1
                 for n, why in ax_bad:
                     print(f"    axiom audit: {n}: {why}")
                 if out:
                     print("\n".join("    " + ln for ln in out.splitlines()))
-    print(f"prove: {len(proofs) - bad}/{len(proofs)} passed in {time.monotonic() - t0:.2f}s (subset gate {gate_t:.3f}s)")
+    print(f"prove: {len(proofs) - bad}/{len(proofs)} typechecked in {time.monotonic() - t0:.2f}s (subset gate {gate_t:.3f}s)")
     return 1 if bad else 0
