@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Write test/decode_fuzz.txt: words near the cell's words, and what objdump makes of each.
+
+    python3 ilk/lean/test/a64_decode_fuzz.py        (an AArch64 host with binutils: `as`, `objdump`; light)
+
+Words: every word of the cell (test/MayazBiasAarch64.objdump.txt), each with every single bit flipped, 12 seeded
+two-bit flips of each, and 600 seeded random words. Each row is `word<TAB>text`, the text being
+`objdump -d -M no-aliases` with the comment dropped and a branch target written as its distance from the
+instruction (64-bit, hex). test/A64Bias.lean then requires that every word the Lean decoder accepts prints as
+exactly that text: a mask that is too loose would accept a word objdump reads differently.
+"""
+import random
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def main() -> int:
+    cell = [int(ln.split("\t")[1], 16) for ln in (HERE / "MayazBiasAarch64.objdump.txt").read_text().splitlines()
+            if ln and not ln.startswith("#")]
+    rng = random.Random(20261209)
+    words = list(cell)
+    for w in cell:
+        words += [w ^ (1 << b) for b in range(32)]
+        words += [w ^ (1 << a) ^ (1 << b) for a, b in (rng.sample(range(32), 2) for _ in range(12))]
+    words += [rng.getrandbits(32) for _ in range(600)]
+    words = list(dict.fromkeys(words))
+    with tempfile.TemporaryDirectory() as tmp:
+        src, obj = Path(tmp) / "w.s", Path(tmp) / "w.o"
+        src.write_text("".join(f".inst 0x{w:08x}\n" for w in words))
+        subprocess.run(["as", "-o", obj, src], check=True)
+        dis = subprocess.run(["objdump", "-d", "-M", "no-aliases", obj], check=True, capture_output=True, text=True).stdout
+        version = subprocess.run(["objdump", "--version"], capture_output=True, text=True).stdout.splitlines()[0]
+    rows = []
+    for ln in dis.splitlines():
+        m = re.match(r"^\s*([0-9a-f]+):\t([0-9a-f]{8}) \t(.*)$", ln)
+        if not m:
+            continue
+        at, text = int(m.group(1), 16), m.group(3).split("//")[0]
+        text = re.sub(r"\b([0-9a-f]+) <[^>]+>", lambda t: f"{(int(t.group(1), 16) - at) % 2 ** 64:#x}", text)
+        mnemonic, _, operands = text.strip().partition("\t")
+        rows.append((int(m.group(2), 16), f"{mnemonic} {operands.strip()}".strip()))
+    if [w for w, _ in rows] != words:
+        print("a64_decode_fuzz: objdump did not return the words in order", file=sys.stderr)
+        return 2
+    head = f"# objdump -d -M no-aliases ({version}) on {len(words)} words: the cell's, bit flips of them, random. word, text.\n"
+    (HERE / "decode_fuzz.txt").write_text(head + "".join(f"{w:08x}\t{t}\n" for w, t in rows))
+    print(f"wrote test/decode_fuzz.txt: {len(rows)} words")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

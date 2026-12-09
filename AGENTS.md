@@ -26,6 +26,14 @@ The tool lives in `ilk/` (`ilk/ilk.py` is the CLI and documents the format; `fla
 - Make the routine choices yourself. Pick the conventional, least surprising option, write it down with a one-line reason, and move on. Don't end a note with a list of questions you could have answered.
 - Trust the process and its evidence, not a person, the user included (E-Myth style). Agents write the laws. A law becomes RATIFIED only when it passes the [law ratification procedure](ilk/lean/RATIFY.md), never because someone signed it. When a wrong law gets through, fix the procedure so it would have been caught. Escalate to the user through `.tasks/blocked-by-user/` only for access, money, things hard to undo, or a real conflict of intent that no source or evidence can settle. Report trusted-base changes in your summary; don't wait for a signature.
 
+## Progressive refinement, honest labels
+
+- Start with whatever is available now, even a rough draft or random noise of the right shape, and refine it step by step toward a better fit. Accept today's state and keep improving it. Don't hold work back for perfection, and don't make a task all or nothing.
+- Never claim more than the evidence shows. Every claim uses a label from the ladder below, and each label has a minimum standard. Use the highest label actually earned, never round up, and say which labels are missing. Tool output prints the label, never a bare PASS or "done" that a reader could take as more.
+- Cells: `built` (words recorded) → `sampled` (passes its `\ev` rand lines) → `swept` (passes its exhaustive lines) → `golden` (end-to-end driver evidence) → `bounded` (symbolic check for every input up to stated sizes) → `footprint-proved` (proof of the footprint law, L1) → `proved` (proof of the functional law, L4). Proved against an unratified law is `proved (draft law)`.
+- Laws: `draft` (type-checks) → `cross-checked` (agrees with the executable reference) → `ratified vN` (passed every gate of the [ratification procedure](ilk/lean/RATIFY.md) version N).
+- Tasks: `done` means the done-criteria are met. When only part is met, record what was reached, using these labels, in Evidence, and split the rest into its own task. Don't stretch "done".
+
 ## When references disagree
 
 Upstream READMEs, reference code, papers, and earlier task text are evidence, not law. When they conflict with each other or with what actually works, do whatever works and is least dumb and wrong, without waiting for the intent holder. Leave a short note in context, where the next reader will see it (a comment at the code, a line in the README or `spec.ilk`, the task's Evidence), saying where it differs, from which source and revision, and why. Keep the rejected behavior reachable only if it is cheap and useful for comparison.

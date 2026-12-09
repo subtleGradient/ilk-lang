@@ -2,7 +2,7 @@
 id: task-lawdd-bias-footprint
 level: low
 status: pending
-blocked_by: ["task-lawdd-bias-law", "task-lawdd-a64-semantics", "task-lawdd-subset-gate", "task-ilk-mc-design", "task-ilk-mc-roundtrip"]
+blocked_by: ["task-lawdd-bias-law", "task-lawdd-a64-semantics", "task-lawdd-subset-gate", "task-ilk-mc-design"]
 ---
 
 # Prove `bias`'s footprint law for every input (verdict L1)
@@ -15,7 +15,10 @@ the copy loop and the two nested mask loops. Write those invariants as
 annotations where [the listing design](../proto/notes/ilk-mc-listing-design.md)
 says they live (in the committed listing, or in `bias.s` comments), using
 its syntax, so they sit next to the instructions they describe. The proof file treats them as obligations it must
-discharge, never as facts. Admit each tactic or lemma
+discharge, never as facts. Progressive refinement: don't wait for
+[the round-trip tool](task-ilk-mc-roundtrip.md). Start from the hand-made
+sample listing, or keep the invariants in the proof file for now, and move
+them into the generated listing once the tool lands. Admit each tactic or lemma
 through the SOP as you need it, with real pain numbers.
 
 Done when `ilk prove` passes under the gate on tosh and cake, `#print axioms`

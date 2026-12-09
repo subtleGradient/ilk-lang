@@ -1,0 +1,80 @@
+# objdump -d of ilk_bias__aarch64 in ilk's build (GNU assembler (GNU Binutils) 2.46.0; gcc (GCC) 16.1.1 20260430). offset, word, text; targets are cell offsets.
+0	d37ef4cb	lsl x11, x6, #2
+4	d37df0a6	lsl x6, x5, #3
+8	91003cc6	add x6, x6, #0xf
+c	927cecc6	and x6, x6, #0xfffffffffffffff0
+10	cb2663ff	sub sp, sp, x6
+14	910003e7	mov x7, sp
+18	8b0508e8	add x8, x7, x5, lsl #2
+1c	d2800009	mov x9, #0x0
+20	eb04013f	cmp x9, x4
+24	540000ca	b.ge 0x3c
+28	b869784a	ldr w10, [x2, x9, lsl #2]
+2c	b82978ea	str w10, [x7, x9, lsl #2]
+30	b869786a	ldr w10, [x3, x9, lsl #2]
+34	b829790a	str w10, [x8, x9, lsl #2]
+38	14000004	b 0x48
+3c	b82978ff	str wzr, [x7, x9, lsl #2]
+40	1280000a	mov w10, #0xffffffff
+44	b829790a	str w10, [x8, x9, lsl #2]
+48	91000529	add x9, x9, #0x1
+4c	eb05013f	cmp x9, x5
+50	54fffe8b	b.lt 0x20
+54	52bff00a	mov w10, #0xff800000
+58	4e040d5f	dup v31.4s, w10
+5c	4f02041e	movi v30.4s, #0x40
+60	4f00041d	movi v29.4s, #0x0
+64	5280002a	mov w10, #0x1
+68	4e0c1d5d	mov v29.s[1], w10
+6c	5280004a	mov w10, #0x2
+70	4e141d5d	mov v29.s[2], w10
+74	5280006a	mov w10, #0x3
+78	4e1c1d5d	mov v29.s[3], w10
+7c	4f00049c	movi v28.4s, #0x4
+80	d2800009	mov x9, #0x0
+84	b869790a	ldr w10, [x8, x9, lsl #2]
+88	4e040d40	dup v0.4s, w10
+8c	7100015f	cmp w10, #0x0
+90	5a9fb3ec	csetm w12, ge
+94	4e040d90	dup v16.4s, w12
+98	5a9f13ec	csetm w12, eq
+9c	4e040d91	dup v17.4s, w12
+a0	b86978ea	ldr w10, [x7, x9, lsl #2]
+a4	4e040d41	dup v1.4s, w10
+a8	4e040d22	dup v2.4s, w9
+ac	4ebd1fa3	mov v3.16b, v29.16b
+b0	9b0b7d2c	mul x12, x9, x11
+b4	8b0c000d	add x13, x0, x12
+b8	8b0c002e	add x14, x1, x12
+bc	aa0703ef	mov x15, x7
+c0	aa0803f0	mov x16, x8
+c4	d2800011	mov x17, #0x0
+c8	4cdf7a04	ld1 {v4.4s}, [x16], #16
+cc	4cdf79e5	ld1 {v5.4s}, [x15], #16
+d0	4ea09886	cmeq v6.4s, v4.4s, #0
+d4	6ea08c87	cmeq v7.4s, v4.4s, v0.4s
+d8	4ea71cc6	orr v6.16b, v6.16b, v7.16b
+dc	4eb11cc6	orr v6.16b, v6.16b, v17.16b
+e0	6ea08887	cmge v7.4s, v4.4s, #0
+e4	4e271cc6	and v6.16b, v6.16b, v7.16b
+e8	4e301cc6	and v6.16b, v6.16b, v16.16b
+ec	6ea28c67	cmeq v7.4s, v3.4s, v2.4s
+f0	4ea71cc6	orr v6.16b, v6.16b, v7.16b
+f4	6ea184a5	sub v5.4s, v5.4s, v1.4s
+f8	4ea0b8a5	abs v5.4s, v5.4s
+fc	4ea53fc5	cmge v5.4s, v30.4s, v5.4s
+100	4ea71ca5	orr v5.16b, v5.16b, v7.16b
+104	4e261ca5	and v5.16b, v5.16b, v6.16b
+108	4e661fe6	bic v6.16b, v31.16b, v6.16b
+10c	4e651fe5	bic v5.16b, v31.16b, v5.16b
+110	4c9f79a6	st1 {v6.4s}, [x13], #16
+114	4c9f79c5	st1 {v5.4s}, [x14], #16
+118	4ebc8463	add v3.4s, v3.4s, v28.4s
+11c	91001231	add x17, x17, #0x4
+120	eb05023f	cmp x17, x5
+124	54fffd2b	b.lt 0xc8
+128	91000529	add x9, x9, #0x1
+12c	eb05013f	cmp x9, x5
+130	54fffaab	b.lt 0x84
+134	8b2663ff	add sp, sp, x6
+138	d65f03c0	ret

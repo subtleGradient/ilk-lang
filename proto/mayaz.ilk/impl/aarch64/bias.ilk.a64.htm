@@ -1,0 +1,103 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ilk_bias__aarch64</title>
+<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-mc:before{content:'registers a-z A-F = 0-31, fields in Arm operand order, trailing zero fields dropped\A';color:#888}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
+<script defer src="../../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
+<ilk-mc isa="a64" cell="ilk_bias__aarch64">
+<ilk-note>additive masks, 4 columns per step: bg (global) and bl (local, |dpos| &lt;= 64); 0 = may meet, -inf = may not</ilk-note>
+<ilk-note>x0 bg · x1 bl · x2 pos · x3 seg · x4 L · x5 Lq · x6 ld. Padded copies (pos 0, seg -1 beyond L) on the stack.</ilk-note>
+<ilk-note>row bytes</ilk-note>
+ubfm l g 62 61
+ubfm g f 61 60
+add.i g g 15
+and.i g g 1 60 59
+sub.e F F g 3
+<ilk-region name="pad" access="rw">sp .. sp + 8 * Lq</ilk-region>
+add.i h F
+add i h f 0 2
+movz j
+L1:
+<ilk-inv name="copy">sp + x6 = pre.sp ∧ x7 = sp ∧ x8 = sp + 4 * Lq ∧ x9 &lt; Lq</ilk-inv>
+subs F j e
+b.c ge L2
+ldr.wr k c j 3 1
+str.wr k h j 3 1
+ldr.wr k d j 3 1
+str.wr k i j 3 1
+b L3
+L2:
+str.wr F h j 3 1
+movn.w k
+str.wr k i j 3 1
+L3:
+add.i j j 1
+subs F j f
+b.c lt L1
+movz.w k 65408 1
+<ilk-note>-inf</ilk-note>
+dup.128 F k 4
+movi.128 E 64
+movi.128 D
+movz.w k 1
+ins D 12 k
+movz.w k 2
+ins D 20 k
+movz.w k 3
+<ilk-note>v29 = 0 1 2 3</ilk-note>
+ins D 28 k
+movi.128 C 4
+movz j
+L4:
+<ilk-inv name="row">sp + x6 = pre.sp ∧ x7 = sp ∧ x8 = sp + 4 * Lq ∧ x9 &lt; Lq ∧ x11 = 4 * ld</ilk-inv>
+ldr.wr k i j 3 1
+dup.128 a k 4
+subs.iw F k
+csinv.w m F F lt
+dup.128 q m 4
+csinv.w m F F ne
+dup.128 r m 4
+ldr.wr k h j 3 1
+dup.128 b k 4
+dup.128 c j 4
+orr.16b d D D
+madd m j l F
+add n a m
+add o b m
+orr p F h
+orr q F i
+movz r
+L5:
+<ilk-inv name="col">row ∧ x17 &lt; Lq ∧ x17 % 4 = 0 ∧ x15 = x7 + 4 * x17 ∧ x16 = x8 + 4 * x17 ∧ x13 = bg + x9 * 4 * ld + 4 * x17 ∧ x14 = bl + x9 * 4 * ld + 4 * x17</ilk-inv>
+ld1.p.4s 7 e q F
+ld1.p.4s 7 f p F
+cmeq.z.4s g e
+cmeq.4s h e a
+orr.16b g g h
+orr.16b g g r
+cmge.z.4s h e
+and.16b g g h
+and.16b g g q
+<ilk-note>eye</ilk-note>
+cmeq.4s h d c
+<ilk-note>global</ilk-note>
+orr.16b g g h
+sub.4s f f b
+abs.4s f f
+cmge.4s f E f
+orr.16b f f h
+<ilk-note>local</ilk-note>
+and.16b f f g
+bic.16b g F g
+bic.16b f F f
+st1.p.4s 7 g n F
+st1.p.4s 7 f o F
+add.4s d d C
+add.i r r 4
+subs F r f
+b.c lt L5
+add.i j j 1
+subs F j f
+b.c lt L4
+add.e F F g 3
+ret E
+</ilk-mc>
