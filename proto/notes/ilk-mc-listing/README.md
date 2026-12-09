@@ -11,6 +11,8 @@ from the shared table that the design specifies.
 | `extract.py` | assembles the 8 cells and 2 one-instruction mutants the way `ilk` does, and writes `cells.json` | an aarch64 host with binutils (gold is fine: light) |
 | `cells.json` | words, code/data marks (`$x`/`$d`) and `objdump -d` lines | input |
 | `make_sample.py` | writes [bias.ilk.a64.htm](../../mayaz.ilk/impl/aarch64/bias.ilk.a64.htm) with notes and annotations, then parses it back | anywhere (stdlib) |
+| `make_toml.py` | one-off seed of [`ilk/mc/a64.toml`](../../../ilk/mc/a64.toml) from the table above; refuses to overwrite it | anywhere |
+| `shoot.js` | headless Chromium over `file://` with the proxy dead: checkout enhanced, copied folder static; writes `shots/` | tosh (`tools/ilk-remote tosh --fetch proto/notes/ilk-mc-listing/shots/ -- node proto/notes/ilk-mc-listing/shoot.js proto/notes/ilk-mc-listing/shots`) |
 | `measure.py` | the token and diff table | tosh or cake (fetches the public tokenizer files; sends no repo content) |
 
 ```sh
