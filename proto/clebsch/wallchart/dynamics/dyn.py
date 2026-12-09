@@ -56,7 +56,7 @@ T_ROT_PAPER = 81.68
 # ---------------------------------------------------------------- OURS defaults (SPEC.md)
 K_WALL = float(os.environ.get("DYN_KWALL", "2000.0"))   # MeV/fm^2 per station pair (3.3)
 H_DEFAULT = 0.02                                         # fm/c
-PAULI = float(os.environ.get("DYN_PAULI", "1.0"))        # OURS Pauli stand-in kappa (SPEC 3.5); 0 = his bare V
+PAULI = float(os.environ.get("DYN_PAULI", "0.0"))        # OURS Pauli stand-in kappa (SPEC 3.5); draft 2 default 0 = his V
 GEAR_RG = 2.0                                            # friction shell, in units of rt_i + rt_j (4.1)
 TETHER_KX, TETHER_KR = 3000.0, 1000.0                       # OURS 3.7 defaults (artistic "hold the paper's shape")
 TAG = os.environ.get("DYN_TAG", "")                      # receipt suffix, e.g. -kappa0

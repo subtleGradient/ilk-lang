@@ -1,6 +1,13 @@
 # Knot dynamics: results
 
-**UNRATIFIED, OURS** (2026-12-09). The model is [SPEC.md](SPEC.md) and the code is [`dyn.py`](dyn.py). Everything ran on tosh's GTX 1080 (torch 2.7.1+cu126) except where noted. Receipts are in `receipts/`. Default settings: Pauli stand-in κ = 1, wall K_W = 2000 MeV/fm², spin `sync`.
+**UNRATIFIED, OURS** (2026-12-09). The model is [SPEC.md](SPEC.md) and the code is [`dyn.py`](dyn.py).
+
+> **Draft 2 (read first).** Binyamin rejected the relaxed ⁴He. The audit (SPEC §9, `receipts/equil.json`, `receipts/he4_ansatz.json`) finds:
+>
+> - **None of his placements except ²H is an equilibrium of his own Module 02 V under his own contact rule**, for any reading: free knots or his rigid blocks, frictionless or meshing contacts. The unbalanced forces are 40–470 MeV/fm and the torques 15–360 MeV, with only 0–3 touching station pairs to react.
+> - His ⁴He is the optimum of V inside his 4-parameter C₂ᵥ ansatz, which fixes the spin axes (tex l.850, M02 l.224–241). Even there it is unconverged (Nelder–Mead stopped at maxiter 120, gradient ≈ 20 MeV per unit), with u_z on its clip bound. Converging it moves 0.007 fm. In the full space the spin axes carry 20–70 MeV of tilting torque.
+> - The only tether-free mechanics in which ⁴He stays put is motion inside his ansatz. Its modes are ħω = 248, 428 and 506 MeV, all stable (SPEC §10).
+> - Sections 2–6 below were computed under draft 1: the Pauli stand-in κ = 1 at the relaxed minima. They describe his V **without** his constraints. They are not his nuclei. Everything ran on tosh's GTX 1080 (torch 2.7.1+cu126) except where noted. Receipts are in `receipts/`. Default settings: Pauli stand-in κ = 1, wall K_W = 2000 MeV/fm², spin `sync`.
 
 ## Verdict, short
 
@@ -91,7 +98,7 @@ With κ = 2, ³H and ³He land within 5–8° of his angles, and ⁴He becomes t
 - **But not as counter-rotating gears.** Without friction, the neighbours' own-axis turning rates are weakly and mixed correlated with the kicked knot's. ²H's −1.00 is just the relative-twist oscillation exchanging angular momentum. The OURS gear friction (γ_gear = 200) makes them **co-turn** (+0.2 to +0.8), like a clutch rather than meshing gears. The contacts are skew (spin axes at 60–120°), so a no-slip contact couples twist to tilt, and touching knots do not counter-rotate cleanly.
 - The ²H receipt is a check: the push sends all kinetic energy into the relative motion, and angular momentum is exchanged exactly.
 
-## 6. Noise sweep (64 seeds per T, 200 fm/c, γ = 0.05 c/fm; `receipts/melt.json`)
+## 6. Noise sweep (64 seeds per T, 200 fm/c, γ = 0.05 c/fm; `receipts/melt.json`; ¹²C was stopped when draft 2 superseded κ = 1)
 
 | Nucleus | Touching pairs | Gear-phase spread at T = 0.1 / 1 / 2.42 MeV (°) | C₃ lock order at 0.1 / 1 / 2.42 | T where lock < 0.5 (MeV) | T where > 50 % of pairs slipped a tooth | Fraction unbound in 200 fm/c at 8 / 16 MeV |
 |---|---|---|---|---|---|---|
@@ -101,6 +108,7 @@ With κ = 2, ³H and ³He land within 5–8° of his angles, and ⁴He becomes t
 | 4He | 3 | 2 / 7 / 11 | 0.99 / 0.94 / 0.85 | 4.3 | 5 | 0.00 / 0.02 |
 | 6Li | 10 | 6 / 26 / 59 | 0.94 / 0.50 / 0.24 | 1 | 1.2 | 0.00 / 0.00 |
 | 7Li | 13 | 7 / 21 / 51 | 0.90 / 0.55 / 0.28 | 1.2 | 1.4 | 0.00 / 0.00 |
+| 8Be | 18 | 5 / 23 / 49 | 0.95 / 0.55 / 0.28 | 1.2 | 1.6 | 0.00 / 0.00 |
 
 - **Gear phases lock, then slip, long before anything unbinds.** Gear phase is the relative turn of touching knots about their own axes, measured with the C₃ order ⟨cos 3Δψ⟩ over the second half of each run.
   - ²H and the relaxed ⁴He are locked to within ~10° up to about 2.4 MeV (his pocket-bath temperature), and lose lock near 4–5 MeV.

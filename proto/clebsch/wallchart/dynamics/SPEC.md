@@ -1,8 +1,18 @@
 # Knot dynamics: specification
 
-**UNRATIFIED, draft 1 (2026-12-09).** This is the contract for a browser (`/live/<nuclide>`, JS/WGSL) and a GPU batch ([`dyn.py`](dyn.py), torch) to implement the same model. Every choice that is not in Binyamin's paper or code is marked **OURS**. HIS means the paper (`repos/asymmetric-tensor/Nuclear Geometry/Nuclear Geometry.tex`, upstream 22b2b43, cited `tex l.N`) or Module 02 (`trefoil_02_static_cuts_and_scission_paths.py`, cited `M02 l.N`). The results are in [RESULTS.md](RESULTS.md) and the file formats in [README.md](README.md).
+**UNRATIFIED, draft 2 (2026-12-09; changelog below).** This is the contract for a browser (`/live/<nuclide>`, JS/WGSL) and a GPU batch ([`dyn.py`](dyn.py), torch) to implement the same model. Every choice that is not in Binyamin's paper or code is marked **OURS**. HIS means the paper (`repos/asymmetric-tensor/Nuclear Geometry/Nuclear Geometry.tex`, upstream 22b2b43, cited `tex l.N`) or Module 02 (`trefoil_02_static_cuts_and_scission_paths.py`, cited `M02 l.N`). The results are in [RESULTS.md](RESULTS.md) and the file formats in [README.md](README.md).
 
 Units: fm, fm/c and MeV, with c = 1. A mass is in MeV, a momentum in MeV, an angular momentum in MeV·fm, a moment of inertia in MeV·fm², a force in MeV/fm, a torque in MeV and an angular velocity in c/fm. ħc = 197.3269804 MeV·fm.
+
+## Draft 2 changelog (2026-12-09, after Binyamin's "⁴He is wrong")
+
+| Change | Why |
+|---|---|
+| **D2.1** Default potential is **his** V: Module 02, κ = 0. The Pauli stand-in (3.5) becomes an OURS option, off by default | Draft 1's default (κ = 1) relaxed his ⁴He from V = −594.2 to −817.3 MeV. That clump is not his nucleus, and the stand-in is not his |
+| **D2.2** The tether (3.7) is **withdrawn**. It must not be a default or an "interim" | It restrains knots to his placement: memorisation, not derivation, and the tripwire gate fails it |
+| **D2.3** New §9: an equilibrium audit of all his placements, as a hard-contact KKT test | His placements are **not** equilibria of his V under his contact rule, under any reading (receipts/equil.json) |
+| **D2.4** New mode `ansatz`: motion restricted to his own ansatz parameters. Done for ⁴He; the other seeds are planned | This is the only mechanics we found in which his placement stays put without anything of ours (receipts/he4_ansatz.json) |
+| **D2.5** Draft 1's free dynamics stays as the mode `free (his V, no ansatz)`. It shows what his V does to his placement when the ansatz is lifted: it relaxes | It is honest, and it is a finding for Binyamin |
 
 ## 1. What the paper says about motion (the physics we take)
 
@@ -48,7 +58,7 @@ Constants per kind, from the curve with mass M_a spread uniformly over arc lengt
 
 ## 3. Potential
 
-V = V_M02 + V_Pauli (OURS, κ = 1) + V_wall (+ w_flow V_flow, optional and off by default). All of it is a sum over pairs i < j. Single-knot self terms are constant and dropped.
+V = V_M02 (+ V_Pauli, OURS, off by default since draft 2) + V_wall (+ w_flow V_flow, optional and off by default). All of it is a sum over pairs i < j. Single-knot self terms are constant and dropped.
 
 ### 3.1 Station templates (HIS)
 
@@ -106,7 +116,7 @@ Coulomb: F_i −= dV_C/d|x_ij| · x̂_ij ; no torque.
 
 [`dyn.py`](dyn.py) checks every term against torch autograd (receipt `receipts/forces.json`).
 
-### 3.5 Pauli stand-in (OURS, on by default, κ = 1)
+### 3.5 Pauli stand-in (OURS; draft 1 default κ = 1, **off by default since draft 2**)
 
 ```
 cS ← cS + κ · G_S · (1 + e3_i·e3_j)/2     for like pairs (pp, nn) only
@@ -119,7 +129,7 @@ This is zoo.py's `PAULI` re-ranking term, used here as a force. Two identical nu
 
 w_flow · SIGN · E_KE from [flow/flow.py](../flow/flow.py) (regularised Biot–Savart cross kinetic energy, Γ = h/M). Its sign was fitted to ⁴He (flow O3), and its scale is unrelated to V. It is off by default and not required in the browser.
 
-### 3.7 Hold the paper's shape (OURS, artistic, off by default)
+### 3.7 Hold the paper's shape (OURS, artistic). **WITHDRAWN in draft 2 (D2.2): a restraint to his placement; do not use**
 
 ```
 V_tether = k_x/2 Σ |x_i − x_i⁰|² + k_r/2 Σ (3 − tr(R_i⁰ᵀ R_i))
@@ -182,7 +192,7 @@ c = (e3·L)(1/I₃ − 1/I₁) − S/I₃               (scalar, about the body 
 R(h) = Rot(Ω̂, |Ω| h) · R · R_z(c h)          (left: world rotation; right: body rotation)
 ```
 
-Renormalise q after each step. Default h = 0.02 fm/c (RESULTS gives the energy drift at h = 0.01, 0.02 and 0.05). Friction is applied in the B steps with the velocities of that moment. It is first order and dissipative, so a symplectic scheme is not needed for it.
+Renormalise q after each step. Default h = 0.02 fm/c for A ≤ 6 and 0.01 fm/c above (RESULTS §2: |ΔH| ≤ 1e-2 MeV over 100 fm/c at A ≤ 6, h = 0.02; 0.1–0.65 MeV for ⁷Li–¹²C at h = 0.02; error ∝ h²). Friction is applied in the B steps with the velocities of that moment. It is first order and dissipative, so a symplectic scheme is not needed for it.
 
 Energy (the conserved quantity when T = γ = gamma_gear = 0):
 
@@ -211,7 +221,7 @@ Each mode is labelled by:
 - Pairs: all pairs, no cutoff, by default (A ≤ 60 is fine on a GPU: 1540 pairs × 3 × 324 station pairs). zoo.py's far-field point limit (C2) jumps at RC, which spoils energy conservation, so it is not used.
 - Per step a WGSL port needs: one pass over (pair, t, a, b) that accumulates F and τ per knot (atomics or a pair-major reduction), then a per-knot pass for B/A/O. The station templates are uniforms (2 × 3 × 18 × (3 + 3) floats).
 - float32 is enough for display. The batch reference runs float64 for the conservation tests and float32 for the sweeps.
-- What is reproducible: with the same `dyn.json`, h, T = 0 and no friction, a port must keep the energy within the drift quoted in RESULTS over 10⁴ steps.
+- Conformance test for a port: with the same `dyn.json`, h, T = 0 and no friction, starting from `knots` with the kinetic state of your choice, H must stay within the drift quoted in RESULTS §2 over 10⁴ steps, and total P and L must be conserved to round-off.
 
 ## 8. Flow-derived colouring (renderer)
 
@@ -283,3 +293,53 @@ Reference numbers for a port's check (unit contact):
 | 60° (inner throat) | 1.296, −0.2722, −5.518, 0, −0.962 | 4.242, −0.4924, −9.030, 0, −0.870 |
 | 90° | 2.301, 0.7682, −0.821, +0.707, 0 | 1.915, 0.9231, −0.593, +0.707, 0 |
 | integrals | W_B 1.94979, Tw −2.0995 | W_B 2.18482, Tw −2.3553 (tex l.370, l.373: same) |
+
+## 9. Equilibrium audit: the rules his placements obey, and which ones draft 1 broke
+
+| # | Rule | Source | Draft 1 | Draft 2 |
+|---|---|---|---|---|
+| R1 | Curve, b_u, L, r_t per kind | tex l.179–191, l.306; M02 l.36–48 | kept | kept |
+| R2 | Static V: pair kernel, G_S, G_M, G_B, C_FB, synchronous τ average (N_TAU = 3) | M02 l.50–54, l.258–306 | kept (equal to 1e-13) | kept |
+| R3 | Contact is a **hard** non-penetration constraint on station pairs at the sampled τ | M02 l.90–104, l.282–285 | soft wall (OURS) | hard in the audit; the wall stays in dynamics as a numerical guard only |
+| R4 | Seeds are **rigid blocks** inside assemblies; intra-block pairs are excluded from the contact scale | M02 l.253–306 (`inst`, `eval_assembly`) | broken (every nucleon free) | `blocks` reading in the audit |
+| R5 | Seed ansätze: **fixed spin axes** (⁴He ±s_p = ±(−1,1,0)/√2, ±s_n = ±(1,1,0)/√2; ³H/³He ±ẑ; d coaxial), C₂ᵥ / C₁ symmetric positions, phase offsets fixed at π/3 | M02 l.187–241; tex l.850 (prop:c2v_disphenoid) | broken: axes free, so V tilts them by 80–130° | kept in `ansatz` mode |
+| R6 | Parameter clips: e_x, e_z = exp(clip(u, ±2.5)); y_r = 0.5 + exp(clip(u, ±3)) | M02 l.209, l.231 | n/a | kept. In ⁴He the clip on u_z is **active** |
+| R7 | Optimiser: Nelder–Mead with maxiter 110–120 (seeds) and 45 (assemblies). Not converged | M02 l.217–240, l.345–353 | n/a | documented. ⁴He converged in his own parametrisation moves only 0.007 fm |
+| R8 | Assemblies: blocks on rays from the centroid, one uniform scale ξ = ξ_touch + u_ξ², a few block rotations | M02 l.253–306, §11–12 | broken | not yet (next) |
+| R9 | Module 02 is "pre-quantum": no antisymmetrisation, no kinetic ZPE | M02 l.9–19 | added the Pauli stand-in | default κ = 0 |
+| R10 | The ground state and the architecture ranking are quantum (Modules 03/04: Correlated Gaussians on Module 00's **orientation-averaged** magic-cone bank). There are no trefoil frames there | tex l.866–869; M04 header; M00 l.232–300 | absent | absent: the frames are not classical coordinates of his ground state |
+| R11 | Synchronous spin: common τ, with the relative phase δ optimised | M01 l.1423–1530 | kept (gyrostat) | kept |
+| R12 | Equation of motion exists only at field level, ∂_μU^{μν} = 0. There is **no assembly equation of motion and no stability statement** for placements | Lean v6.1 Theorems 25–26 (l.1333–1345); none in tex | gyrostat (OURS) | same, labelled |
+| R13 | ⁴He: vector and anapole moments cancel; d_pp > d_nn > d_pn | tex l.850–861 | broken by the relaxation | kept in `ansatz` mode |
+
+**The KKT test** (`equil.py`, receipts/equil.json). At each of his placements we form the generalised force on each body under his V (κ = 0, no wall). We then ask whether non-negative contact reactions at the station pairs that touch (≤ 1.0005 or 1.02 × (r_ti + r_tj)) can cancel it. We use both a frictionless law and a meshing law (tangential reaction unbounded), and both bodies = nucleons and bodies = his rigid blocks.
+
+- **²H** is an exact equilibrium (F = τ = 0).
+- **Every other placement fails.** The unbalanced forces are 40–470 MeV/fm and the torques 15–360 MeV. His contact scale leaves only 0–3 touching station pairs, which cannot balance 6 × (bodies) generalised forces. The residual stays at 50–100 % of |Q| for the M02 and M01 shapes, even with meshing contacts and rigid blocks. The Module 05 cores overlap (gap 0.04–0.65): they are α centres from Gaussian packets drawn with M02 blocks (OURS drawing).
+- **⁴He** (`he4_ansatz.py`): the reconstruction from the capture is exact (1e-16 fm). His Nelder–Mead stopped at maxiter = 120 with ∂V/∂u_xn ≈ 20 MeV, and u_z sits **at its clip bound −2.5**, so the two ridges are ±0.049 fm apart and the disphenoid is nearly planar. Converged in his own parametrisation, it moves 0.007 fm (V −594.22 → −594.71 MeV), and the clip on u_z stays active. In the full space it still has |F| up to 47 MeV/fm and **spin-axis tilting torques of 20–70 MeV**, against 6–8 MeV about the own axes. His spin axes are held by the ansatz (R5), not by V.
+
+**Verdict.** In his code, his placements are constrained optima of a pre-quantum control energy. The constraints are fixed spin axes, symmetric ansätze, rigid blocks on rays, a contact scale and parameter clips. They are not equilibria of any mechanics built from V and his contact rule alone. A dynamics in which they stay put has to keep his constraints (`ansatz` mode). Lifting the constraints shows his V relaxing them (`free` mode). Neither tells us what holds a nucleus in his theory. That is the first question for him.
+
+## 10. `ansatz` mode: motion inside his own parametrisation (⁴He done)
+
+- **Coordinates:** his (u_xn, dl, u_ξ), with u_z held at its active clip bound −2.5. The map from these to knot centres and frames is his `sp_4he` + `exact_steric_contact_scale` (M02 l.229–241, l.90–104).
+- **Potential:** his V. **Kinetics:** the induced rigid-body motion of the four knots (masses M_a, inertia I₁, I₃ as in §2). The synchronous spin is drawn as in §2.
+- **Equilibrium:** his own optimum, converged in his own parametrisation: max centre shift 0.007 fm from the published placement, gradient ≤ 1e-4 MeV in the free directions.
+- **Modes** (receipts/he4_ansatz.json, `ansatz_modes`): ħω = **248, 428 and 506 MeV**, all stable. `vec[knot] = [dx, dy, dz, dθx, dθy, dθz]`, mass-normalised, in the same layout as `dyn.json`. Global rigid translation and rotation and the synchronous spin come on top.
+- **Next:** ²H (d dimer: u_x, dl), ³H/³He (5 parameters, M02 l.207–222), then the assembly parametrisations of §11–12 (block rays and scale, a few angles). Each needs his ansatz reproduced from his code, not invented.
+
+## 11. What /live should port now (draft 2)
+
+1. **Default scene:** his exact placement (`placement` in `dyn.json` or `assemblies.json`) with the synchronous spin drawn, R·R_z(ω_s t). **No tether.**
+2. **Jiggle, ⁴He:** superpose the three `ansatz_modes`, x = x_eq + Σ_k a_k sin(ω_k t + φ_k) vec_k (rotations likewise, via exp([a dθ]×)). Use a_k = √(T)/ω_k (mass-normalised, classical equipartition) with the noise knob T and random φ_k. Label it "his ansatz (M02), his V".
+3. **Other nuclides:** spin plus static until their ansatz modes exist. **Do not** run free dynamics from his placement and call it his nucleus.
+4. **Optional mode "free: his V without his constraints":** draft 1's integrator with κ = 0 (`DYN_PAULI=0`), started at `placement`. It relaxes away, and the UI must say so. The Pauli stand-in and the tether are OURS toggles, off.
+5. **Colour:** §8's flow-only defaults. σ-hue only as the labelled option.
+
+## 12. Questions for Binyamin (equilibrium)
+
+1. **What defines a nucleus's equilibrium in your theory?** Is it Module 02's static V inside your block and ansatz families, or the quantum ground state of Modules 03/04 (where trefoil orientations are averaged over the magic cone)? Are the Module 02 placements meant to be minima of V in the full configuration space? At present they are not: forces of 40–470 MeV/fm remain.
+2. **⁴He seed.** Nelder–Mead stops at maxiter 120 with ∂V/∂u_xn ≈ 20 MeV, and u_z sits on its clip bound −2.5, which puts the ridges ±0.05 fm apart (almost planar). Is that intended? Without the clip, would the optimum flatten further?
+3. **What holds the spin axes?** The static V puts 20–70 MeV of tilting torque on the disphenoid's fixed axes (tex l.850). Is it the spin state (Pauli and singlet pairing), gyroscopic stiffness, or a continuum term not in V?
+4. **Contact.** Should the contact rule carry load, as a hard wall with reaction forces? If so, should blocks also be in force and torque balance? Your contact scale leaves 0–3 touching station pairs, too few to balance them.
+5. **Module 05 cores.** We draw the α centres with Module 02's ⁴He blocks, and the tubes overlap (gap 0.04–0.65 r_sum). What geometry is meant at the knot level?

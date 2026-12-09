@@ -7,7 +7,7 @@
  "omega_s": 0.4139485541661126,
  "T_rot_recomputed": 81.68321823454484,
  "T_rot_paper": 81.68,
- "when": "2026-12-09 11:30:48",
+ "when": "2026-12-09 13:11:11",
  "rows": [
   {
    "nuclide": "2H",
@@ -762,6 +762,182 @@
      "lock_order_C3": -0.0026877241029992795,
      "slipped_pairs_frac": 1.0,
      "abs_twist_std_deg": 615.552632789946
+    }
+   ]
+  },
+  {
+   "nuclide": "8Be",
+   "A": 8,
+   "contact_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "seeds": 64,
+   "t_total": 200.0,
+   "gamma": 0.05,
+   "h": 0.02,
+   "rg_quench_fm": 1.0278985333723258,
+   "wall_s": 4801.576396226883,
+   "rows": [
+    {
+     "T_MeV": 0.1,
+     "frac_unbound": 0.0,
+     "median_t_unbind_fm_c": null,
+     "rg_fm_mean_2nd_half": 1.0283181599662723,
+     "rel_twist_std_deg": 5.411265566382773,
+     "lock_order_C3": 0.9455895020139651,
+     "slipped_pairs_frac": 0.0,
+     "abs_twist_std_deg": 18.121730197385443
+    },
+    {
+     "T_MeV": 0.25,
+     "frac_unbound": 0.0,
+     "median_t_unbind_fm_c": null,
+     "rg_fm_mean_2nd_half": 1.0291081558783157,
+     "rel_twist_std_deg": 8.270587523028764,
+     "lock_order_C3": 0.8806664949047502,
+     "slipped_pairs_frac": 0.014756944444444444,
+     "abs_twist_std_deg": 28.49991790858871
+    },
+    {
+     "T_MeV": 0.5,
+     "frac_unbound": 0.0,
+     "median_t_unbind_fm_c": null,
+     "rg_fm_mean_2nd_half": 1.0315334294801095,
+     "rel_twist_std_deg": 12.863026434433742,
+     "lock_order_C3": 0.760594655212499,
+     "slipped_pairs_frac": 0.1423611111111111,
+     "abs_twist_std_deg": 46.32171697562241
+    },
+    {
+     "T_MeV": 1.0,
+     "frac_unbound": 0.0,
+     "median_t_unbind_fm_c": null,
+     "rg_fm_mean_2nd_half": 1.0362353723739048,
+     "rel_twist_std_deg": 23.182856003430484,
+     "lock_order_C3": 0.5484333125433518,
+     "slipped_pairs_frac": 0.2977430555555555,
+     "abs_twist_std_deg": 84.35788219635447
+    },
+    {
+     "T_MeV": 2.0,
+     "frac_unbound": 0.0,
+     "median_t_unbind_fm_c": null,
+     "rg_fm_mean_2nd_half": 1.0453025649234124,
+     "rel_twist_std_deg": 39.621676625230066,
+     "lock_order_C3": 0.34015799185787804,
+     "slipped_pairs_frac": 0.59375,
+     "abs_twist_std_deg": 151.19202101012604
+    },
+    {
+     "T_MeV": 2.42,
+     "frac_unbound": 0.0,
+     "median_t_unbind_fm_c": null,
+     "rg_fm_mean_2nd_half": 1.050001722048377,
+     "rel_twist_std_deg": 48.6768199825013,
+     "lock_order_C3": 0.2841432059005994,
+     "slipped_pairs_frac": 0.6623263888888888,
+     "abs_twist_std_deg": 158.78192164294111
+    },
+    {
+     "T_MeV": 4.0,
+     "frac_unbound": 0.0,
+     "median_t_unbind_fm_c": null,
+     "rg_fm_mean_2nd_half": 1.0701720832181396,
+     "rel_twist_std_deg": 61.91397465540362,
+     "lock_order_C3": 0.13273142628684112,
+     "slipped_pairs_frac": 0.8862847222222222,
+     "abs_twist_std_deg": 215.01087005968617
+    },
+    {
+     "T_MeV": 8.0,
+     "frac_unbound": 0.0,
+     "median_t_unbind_fm_c": null,
+     "rg_fm_mean_2nd_half": 1.1010599163320043,
+     "rel_twist_std_deg": 114.34078951211681,
+     "lock_order_C3": 0.014829917648663123,
+     "slipped_pairs_frac": 0.9973958333333333,
+     "abs_twist_std_deg": 366.5772133173922
+    },
+    {
+     "T_MeV": 16.0,
+     "frac_unbound": 0.0,
+     "median_t_unbind_fm_c": null,
+     "rg_fm_mean_2nd_half": 1.1655297824040167,
+     "rel_twist_std_deg": 192.29534236622547,
+     "lock_order_C3": 0.0007297018949726467,
+     "slipped_pairs_frac": 1.0,
+     "abs_twist_std_deg": 562.2334995856061
     }
    ]
   }
