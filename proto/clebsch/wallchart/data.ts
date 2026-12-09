@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { GLYPHS, MANIFEST } from "./glyphs";
+import { ZOO_GLYPHS, ZOO_MANIFEST, zooManifest } from "./zooData";
 import { ASSEMBLIES, assemblies } from "./viewer3d";
 
 export const HERE = import.meta.dir;
@@ -188,26 +189,30 @@ export function shapes(): { map: Map<string, Shape>; states: Map<number, Shape>;
   });
 }
 
-// ------------------------------------------------------------------ the drawn shapes: the paper's trefoil assemblies
+// ------------------------------------------------------------------ the drawn shapes: trefoils
 
-// The poster draws a nucleus only where data/assemblies.json places its trefoils. The file carries no tier. Every
-// placement is the paper's own proposal, which we have neither solved nor checked: "estimate" (⚠), never "confirmed".
-export interface Assembly { tier: Tier; id: string; label: string; others: number }
+// First the paper's placements (data/assemblies.json): its own proposal, which we have neither solved nor checked,
+// so "estimate" (the file carries no tier), never "confirmed". Elsewhere the zoo search's shape (OURS), "rough".
+export interface Assembly { tier: Tier; source: "paper" | "zoo"; id: string; others: number; round: number }
 
 /** Keyed by card_id. */
 export function drawn(): Map<string, Assembly> {
-  return cached("drawn", [ASSEMBLIES], () => new Map((assemblies()?.nuclides ?? []).map((e) => {
-    const v = (e.variants.find((x) => x.default) ?? e.variants[0]);
-    return [`nuc-${e.Z}-${e.N}`, { tier: "estimate" as Tier, id: e.id, label: v.label, others: e.variants.length - 1 }];
-  })));
+  return cached("drawn", [ASSEMBLIES, ZOO_MANIFEST], () => {
+    const out = new Map<string, Assembly>();
+    for (const [card, z] of Object.entries(zooManifest()?.cards ?? {}))
+      out.set(card, { tier: "rough", source: "zoo", id: card, others: 0, round: z.round });
+    for (const e of assemblies()?.nuclides ?? [])
+      out.set(`nuc-${e.Z}-${e.N}`, { tier: "estimate", source: "paper", id: e.id, others: e.variants.length - 1, round: 0 });
+    return out;
+  });
 }
 
-/** The captured pictures (glyphs.ts) as data: URIs, keyed by card_id. Empty until `bun run glyphs` has run. */
+/** The captured pictures (glyphs.ts) as data: URIs, keyed by card_id. */
 export function glyphImages(): Map<string, string> {
-  return cached("glyphs", [MANIFEST, ASSEMBLIES], () => {
+  return cached("glyphs", [MANIFEST, ASSEMBLIES, ZOO_MANIFEST], () => {
     const out = new Map<string, string>();
-    for (const card of drawn().keys()) {
-      const p = join(GLYPHS, `${card}.webp`);
+    for (const [card, d] of drawn()) {
+      const p = d.source === "paper" ? join(GLYPHS, `${card}.webp`) : join(ZOO_GLYPHS, `${card}-thumb.webp`);
       if (existsSync(p)) out.set(card, `data:image/webp;base64,${readFileSync(p).toString("base64")}`);
     }
     return out;
@@ -215,8 +220,8 @@ export function glyphImages(): Map<string, string> {
 }
 
 /** Changes whenever any file a chart is drawn from changes. */
-export function inputsKey(plate = ""): string {
-  return mtimes([GAMMAS, KNOTS, ASSEMBLIES, MANIFEST, ...SPLIT_INPUTS,
+export function inputsKey(plate = "", zoo = true): string {
+  return mtimes([GAMMAS, KNOTS, ASSEMBLIES, MANIFEST, ...(zoo ? [ZOO_MANIFEST] : []), ...SPLIT_INPUTS,
     ...(plate ? [join(PLATES, `${plate}.csv`), join(PLATES, `${plate}.json`)] : [])]);
 }
 

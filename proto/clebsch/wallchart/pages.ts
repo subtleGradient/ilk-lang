@@ -5,6 +5,7 @@ import {
 } from "./cell";
 import { GAMMA_LEVELS, UNKNOWN, drawn, gammas, nuclides, paperPath, platesFor, post2020, shapes, splits, type Line, type Nuclide, type Shape } from "./data";
 import { elementName, hitMap } from "./poster";
+import { historyName, zooManifest } from "./zooData";
 
 // ------------------------------------------------------------------ the canvas (master)
 
@@ -232,7 +233,16 @@ function spectrum(lines: Line[]): string {
 
 const kev = (v: string, unc = "") => (v === "" ? "—" : `${+v} keV${unc ? ` ± ${+unc}` : ""}`);
 
-export function nuclidePage(q: Nuclide): string {
+/** Our search's shape, one picture per round that changed it. */
+function history(card: string): string {
+  const h = zooManifest()?.cards[card]?.history;
+  if (!h?.length) return "";
+  return `<h3>Shape history <small>(OURS zoo search)</small></h3><div class="hist">${h.map(([round, energy]) =>
+    `<figure><img src="../../glyphs/zoo/history/${historyName(card, round)}" alt="round ${round}" loading="lazy"><figcaption>r${round}<br>${energy.toFixed(0)} MeV</figcaption></figure>`).join("")}</div>`;
+}
+
+/** `live` is false in the static export, which has no server to make the zoo's 3D views. */
+export function nuclidePage(q: Nuclide, live = true): string {
   const { byId, list } = nuclides();
   const r = q.row, side = splits().split[q.id] as string | undefined;
   const reserved = side === "holdout" || side === "lockbox";
@@ -298,19 +308,30 @@ main{padding:0 16px 24px}h2{font-size:15px;border-bottom:1px solid #999;margin:2
 table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:3px 6px;border-bottom:1px solid #e4e4e4;vertical-align:top;overflow-wrap:anywhere}
 .n{text-align:right;font-variant-numeric:tabular-nums}.res{color:#8a2d7d;font-style:italic}small{color:#666}
 nav{display:flex;flex-wrap:wrap;gap:12px;padding:8px 16px;background:#f2f2f2;font-size:13px}a{color:#0b57d0}
+.hist{display:flex;gap:6px;overflow-x:auto}.hist figure{margin:0;text-align:center;font-size:11px;flex:none}.hist img{width:72px;height:72px;object-fit:contain;background:#c9d6e4;border-radius:4px;display:block}
+.still{display:block;max-width:100%;margin:0 auto;background:#101216}
 #viewer{width:100%;height:360px;border:0;border-radius:6px;background:#101216;color-scheme:normal}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f6f6;padding:8px;font-size:11px}
 </style></head><body>
 <header><h1><sup>${q.a}</sup>${esc(q.sym)}</h1><div>${esc(elementName(q.z))} · Z = ${q.z}, N = ${q.n} · one of ${isotopes} observed isotopes · ${esc(family)}</div></header>
 <nav><a href="../../index.html#${q.id}" target="_top">on the poster</a>${nav(0, -1, "← N−1")}${nav(0, 1, "N+1 →")}${nav(1, 0, "↑ Z+1")}${nav(-1, 0, "↓ Z−1")}${morphable ? `<a href="../../morph.html?from=${morphable}" target="_top">▶ morph to neighbour</a>` : ""}</nav>
 <main>
-${asm ? `<h2>The nucleus as trefoils, in 3D</h2>
+${asm?.source === "paper" ? `<h2>The nucleus as trefoils, in 3D</h2>
 <iframe id="viewer" src="../../3d/${asm.id}/index.html?embed=1" title="${asm.id} as trefoils, rotating"></iframe>
 <p><b>⚠ estimate.</b> Nucleons placed by the paper's own code${asm.others ? `; ★ is the default of ${asm.others + 1} architectures` : ""}. Copper: proton. Silver: neutron.
 Drag to rotate. Not a solution we computed or checked. UNRATIFIED. <a href="../../3d/${asm.id}/index.html" target="_top">full 3D page, with sources and checks</a></p>
+${history(q.id)}
+${shape.knot ? `<details><summary>vortex knot solved for A = ${q.a} (continuum solution)</summary>${knot}</details>` : ""}`
+    : asm ? `<h2>The nucleus as trefoils: OURS zoo search, round ${asm.round}</h2>
+${live ? `<iframe id="viewer" src="../../3d/zoo/${q.id}/?embed=1" title="zoo shape, rotating"></iframe>`
+    : `<img class="still" src="../../glyphs/zoo/${q.id}.webp" alt="zoo shape">`}
+<p><b>⚠ rough.</b> Not the paper's: the paper's code places no trefoils for this nuclide. This is the lowest static energy (Module 02's V)
+our search has found so far, and it changes from round to round. Copper: proton. Silver: neutron. A lower energy is not a better nucleus. UNRATIFIED.
+${live ? `<a href="../../3d/zoo/${q.id}/" target="_top">full 3D page</a> · <a href="../../zoo" target="_top">the poster round by round</a>` : ""}</p>
+${history(q.id)}
 ${shape.knot ? `<details><summary>vortex knot solved for A = ${q.a} (continuum solution)</summary>${knot}</details>` : ""}`
     : `<h2>Vortex knot (continuum solution)</h2>
-<p><small>The paper's code places no trefoils for this nuclide, so its square shows "?".</small></p>
+<p><small>No trefoil arrangement for this nuclide, so its square shows "?".</small></p>
 ${knot}`}
 <h2>γ spectrum</h2>
 ${lines.length ? `${spectrum(lines)}

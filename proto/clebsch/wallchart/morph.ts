@@ -3,35 +3,18 @@
 //   /morph?from=4He&to=6Li     one transition
 //   /morph?tour=light          a chain (light | stable | iso-<Z> | a comma list such as 1H,4He,12C)
 // A nucleus comes from the paper's placement (data/assemblies.json, default architecture) where there is one,
-// else from the zoo search (data/zoo/best.json, if that file exists).
-import { readFileSync, statSync } from "node:fs";
+// else from the zoo search (data/zoo/, if it exists: the index, and one shape file per nuclide).
 import { join } from "node:path";
 import { assemblies } from "./viewer3d";
+import { zooIndex, zooShapeText } from "./zooData";
 
 export const CLIENT = join(import.meta.dir, "morph.client.js");
-const ZOO = process.env.ZOO_BEST ?? join(import.meta.dir, "data", "zoo", "best.json");
 
 interface Trefoil { kind: "p" | "n"; centre: number[]; frame: number[][]; b_u: number; scale_fm: number; r_t_fm: number }
 export interface Nucleus { id: string; Z: number; N: number; source: "paper" | "zoo"; note: string; trefoils: Trefoil[] }
 
 const slim = (t: Trefoil): Trefoil => ({ kind: t.kind, centre: t.centre, frame: t.frame, b_u: t.b_u, scale_fm: t.scale_fm, r_t_fm: t.r_t_fm });
 const ELEMENTS = "n H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(" ");
-
-// The zoo file is large and rewritten once a round, so it is parsed only when its mtime changes, and kept as one
-// string per nuclide.
-let zoo: { mtime: number; round: number; map: Map<string, string> } | undefined;
-function zooMap() {
-  try {
-    const mtime = statSync(ZOO).mtimeMs;
-    if (zoo?.mtime !== mtime) {
-      const doc = JSON.parse(readFileSync(ZOO, "utf8"));
-      zoo = { mtime, round: doc.round, map: new Map(doc.nuclides.map((e: any) => [`${e.Z}-${e.N}`, JSON.stringify(e.trefoils.map(slim))])) };
-    }
-  } catch (e: any) {
-    if (e?.code !== "ENOENT") console.error(`zoo best.json unreadable: ${e}`);
-  }
-  return zoo;
-}
 
 const idOf = (z: number, n: number) => `${z + n}${ELEMENTS[z] ?? "X"}`;
 
@@ -41,17 +24,17 @@ export function nucleus(z: number, n: number): Nucleus | undefined {
     const v = paper.variants.find((x) => x.default) ?? paper.variants[0];
     return { id: paper.id, Z: z, N: n, source: "paper", note: v.label, trefoils: (v.trefoils as Trefoil[]).map(slim) };
   }
-  const hit = zooMap()?.map.get(`${z}-${n}`);
-  return hit ? { id: idOf(z, n), Z: z, N: n, source: "zoo", note: `zoo search, round ${zoo!.round} (ours, rough)`, trefoils: JSON.parse(hit) } : undefined;
+  // one small file per nuclide; the whole zoo is never loaded
+  const text = zooShapeText(`nuc-${z}-${n}`);
+  if (!text) return undefined;
+  const shape = JSON.parse(text);
+  return { id: idOf(z, n), Z: z, N: n, source: "zoo", note: `zoo search, round ${shape.round} (ours, rough)`, trefoils: shape.trefoils.map(slim) };
 }
 
 /** Every nuclide that can be drawn, as [id, Z, N, from the paper], by A then Z. */
 export function available(paperOnly = false): [string, number, number, number][] {
   const all = new Map<string, [string, number, number, number]>();
-  if (!paperOnly) for (const key of zooMap()?.map.keys() ?? []) {
-    const [z, n] = key.split("-").map(Number);
-    all.set(key, [idOf(z, n), z, n, 0]);
-  }
+  if (!paperOnly) for (const e of zooIndex()?.nuclides ?? []) all.set(`${e.Z}-${e.N}`, [idOf(e.Z, e.N), e.Z, e.N, 0]);
   for (const e of assemblies()?.nuclides ?? []) all.set(`${e.Z}-${e.N}`, [e.id, e.Z, e.N, 1]);
   return [...all.values()].sort((a, b) => a[1] + a[2] - b[1] - b[2] || a[1] - b[1]);
 }

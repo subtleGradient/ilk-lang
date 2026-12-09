@@ -5,6 +5,7 @@ import {
   type Ink, type Paint,
 } from "./cell";
 import { GAMMA_LEVELS, TIERS, drawn, gammas, nuclides, residuals, splits, type Nuclide } from "./data";
+import { zooManifest, type Banner } from "./zooData";
 
 export const SCALE = 2; // natural CSS pixels per layout unit: a square is 80 px wide
 const C = 40; // square side, layout units
@@ -269,35 +270,39 @@ function key(ink: Ink, plate: string): string {
   // Column 2: shapes and confidence.
   const x2 = 640;
   out += line(x2 - 24, 70, x2 - 24, h - 20) + head(x2, "SHAPE: the nucleus as trefoils");
-  const map = drawn();
+  const map = drawn(), zoo = zooManifest();
   const count = (t: string) => nuclides().list.filter((q) => (map.get(q.id)?.tier ?? "unknown") === t).length;
-  const sample = "nuc-2-2"; // 4He
   // a piece of a square, enlarged: the picture area and its badge
-  const demo = (y: number, inner: string) => rect(x2, y, 150, 108, ' class="c" fill="#c9d6e4"') + inner;
-  out += demo(112, `<g transform="translate(${x2 - 8} ${112 - 45}) scale(1.62)">${shapeMark(sample, "estimate", "#000")}</g>`);
-  ["⚠ yellow: estimate", "the paper's own placement;", "not solved or checked by us"]
-    .forEach((s, i) => (out += text(x2 + 166, 140 + i * 25, i ? s : `${s} (${count("estimate")})`, i ? 16.5 : 19, i ? "" : BOLD)));
-  out += demo(232, unknownMark(x2 + 75, 282, "#000"));
-  ["?: unknown", "the paper's code places", "no trefoils for it"]
-    .forEach((s, i) => (out += text(x2 + 166, 260 + i * 25, i ? s : `${s} (${count("unknown")})`, i ? 16.5 : 19, i ? "" : BOLD)));
+  const demo = (y: number, inner: string) => rect(x2, y, 150, 92, ' class="c" fill="#c9d6e4"') + inner;
+  const picture = (y: number, card: string, tier: "estimate" | "rough") =>
+    `<g transform="translate(${x2 + 5} ${y - 34}) scale(1.4)">${shapeMark(card, tier, "#000")}</g>`;
+  const words = (y: number, lines: string[]) =>
+    lines.forEach((s, i) => (out += text(x2 + 164, y + 22 + i * 23, s, i ? 15.5 : 18, i ? "" : BOLD)));
+  const zooCard = [...map].find(([card, d]) => d.source === "zoo" && card === "nuc-26-32") ?? [...map].find(([, d]) => d.source === "zoo");
+  out += demo(110, picture(110, "nuc-2-2", "estimate"));
+  words(110, [`sharp + ⚠: the paper (${count("estimate")})`, "its code's ★ placement;", "an estimate, not solved", "or checked by us"]);
+  out += demo(212, zooCard ? picture(212, zooCard[0], "rough") : "");
+  words(212, [`soft + ⚠: ours, rough (${count("rough")})`, zoo ? `OURS zoo search, round ${zoo.banner.round}` : "OURS zoo search",
+    "lowest static energy found", "so far; a cell's r is its round"]);
+  out += demo(314, unknownMark(x2 + 75, 352, "#000"));
+  words(314, [`?: unknown (${count("unknown")})`, "no shape at all"]);
   const tube = (y: number, body: string) =>
     `<path d="M${x2 + 2} ${y}q12 -14 30 0" fill="none" stroke="#0b1020" stroke-width="11" stroke-linecap="round"/>` +
     `<path d="M${x2 + 2} ${y}q12 -14 30 0" fill="none" stroke="${body}" stroke-width="8" stroke-linecap="round"/>`;
-  out += tube(374, "#db8c4d") + text(x2 + 44, 376, "copper: a proton, one (2,3) trefoil", 17);
-  out += tube(406, "#8fa8cc") + text(x2 + 44, 408, "silver: a neutron, one (2,3) trefoil", 17);
+  out += tube(436, "#db8c4d") + text(x2 + 44, 438, "copper: a proton, one (2,3) trefoil", 17);
+  out += tube(464, "#8fa8cc") + text(x2 + 44, 466, "silver: a neutron, one (2,3) trefoil", 17);
   [
-    "A picture of the 3D model, with the paper's curve and",
-    "its code's nucleon positions and frames, at one",
-    "instant (τ = 0). The ★ default architecture; others",
-    "are on the nuclide's page, which turns in 3D.",
+    "Each picture is the 3D model: the paper's curve, at",
+    "the nucleon positions and frames of the source.",
     "Same camera and light for all. Fitted to the square,",
     "not to scale. Tubes drawn 1.5× the paper's radius.",
-    "The paper's proposal, not a solution of the fluid",
-    "equations. UNRATIFIED.",
-  ].forEach((s, i) => (out += text(x2, 448 + i * 25, s, 17)));
-  out += text(x2, 668, "Vortex knots we solved (A = 1–6) are on the", 15);
-  out += text(x2, 688, "nuclide pages; they are not drawn here.", 15);
-  out += text(x2, 730, "data/assemblies.json (asymmetric-tensor 22b2b43)", 14);
+    "The zoo is our search on Module 02's static energy.",
+    "A lower energy is not a better nucleus. Neither source",
+    "solves the fluid equations. UNRATIFIED.",
+  ].forEach((s, i) => (out += text(x2, 504 + i * 24, s, 16.5)));
+  out += text(x2, 686, "Vortex knots we solved (A = 1–6) are on the", 15);
+  out += text(x2, 706, "nuclide pages; they are not drawn here.", 15);
+  out += text(x2, 736, "data/assemblies.json (22b2b43) · data/zoo/best.json", 14);
 
   // Column 3: the γ strip and the marks.
   const x3 = 1140;
@@ -409,13 +414,23 @@ function findSpot(w: number, h: number, anchor: Pt, taken: Pt[][], width: number
 
 // ------------------------------------------------------------------ the page
 
+const signed = (pct: number | null) => (pct === null ? "—" : `${pct >= 0 ? "−" : "+"}${Math.abs(pct).toFixed(Math.abs(pct) < 1 ? 2 : 1)}%`);
+/** Where the zoo search stands (as pictured). */
+function banner(b: Banner): string {
+  const lines = b.round === 0 ? ["round 0: random starting shapes, squeezed to contact", `${b.n_nuclides.toLocaleString("en-US")} nuclides`]
+    : [`round ${b.round} · ${b.improved.toLocaleString("en-US")} nuclides improved`,
+       `total energy ${signed(b.pct_vs_prev)} on the previous round (more bound)`, `${signed(b.pct_vs_round0)} on round 0`];
+  return rect(0, 0, 640, 170, ' fill="#ffcf8a" stroke="#000" stroke-width="2"') + text(24, 42, "OURS zoo search", 32, BOLD) +
+    lines.map((s, i) => text(24, 80 + i * 32, s, 24)).join("");
+}
+
 export function chart(ink: Ink, plate: string): string {
   const { list } = nuclides();
   const paint = painter(ink, plate);
   const { bands, width, height } = layout();
   const inFit = ink === "residual" ? residuals(plate).inFit : new Set<string>();
   const subtitle: Record<Ink, string> = {
-    colour: "ground states: decay mode and half-life, the nucleus as trefoils where the paper places them, γ fingerprint",
+    colour: "ground states: decay mode and half-life, the nucleus as trefoils (the paper\'s, else our search\'s), γ fingerprint",
     halflife: "greyscale edition, shaded by half-life",
     ba: "inked by measured binding energy per nucleon",
     split: "inked by dev / holdout / lockbox membership",
@@ -427,7 +442,6 @@ export function chart(ink: Ink, plate: string): string {
   let out = `<svg xmlns="http://www.w3.org/2000/svg" width="${width * SCALE}" height="${height * SCALE}" viewBox="0 0 ${width} ${height}" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif">
 <title>Chart of the Nuclides (${ink}${ink === "residual" ? " " + esc(plate) : ""})</title>
 ${DEFS}
-${glyphDefs()}
 <style>.c{stroke:#000;stroke-width:.8}.ln{stroke:#000;stroke-width:1.5}.frame{fill:none;stroke:#000;stroke-width:2}.box{fill:#fff;stroke:#000;stroke-width:2}</style>
 <rect width="100%" height="100%" fill="#fff"/>`;
 
@@ -451,7 +465,9 @@ ${glyphDefs()}
   };
   inset(800, 620, [0, 0], 1.3, () => overview(800, 620, list, paint, ink));
   inset(1640, 760, [1, 0], 1.3, () => key(ink, plate));
+  const zoo = zooManifest();
+  if (zoo) inset(640, 170, [0, 0], 1.3, () => banner(zoo.banner));
   inset(720, 560, [0, 1], 1.5, () => anatomy(ink, paint));
   inset(620, 810, [1, 1], 1.25, () => decays(ink));
-  return out + "\n</svg>\n";
+  return out + glyphDefs(out) + "\n</svg>\n";
 }

@@ -2,16 +2,18 @@
 //   bun server.ts                serve and snapshot on change
 //   bun server.ts snap           one snapshot set now (skips the debounce), then exit
 //   bun server.ts export [DIR]   write a static copy of the site (default ./export)
+//   bun server.ts zoo            picture the zoo now and archive its round, then exit
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve as abs } from "node:path";
 import { INKS, type Ink } from "./cell";
 import { HERE, drawn, inputsKey, nuclides, paperPath, plateIds } from "./data";
-import { GLYPHS, glyphsStale, MANIFEST } from "./glyphs";
+import { GLYPHS, glyphsStale, MANIFEST, zooStale } from "./glyphs";
+import { ZOO_GLYPHS, zooIndex, zooManifest, zooShapeText } from "./zooData";
 import { available, CLIENT, morphNucleus, morphPage } from "./morph";
 import { canvasPage, helpPage, nuclidePage, resolve } from "./pages";
 import { chart } from "./poster";
-import { assemblies, assemblyId, assemblyPage, trefoilPage } from "./viewer3d";
+import { assemblies, assemblyId, assemblyPage, trefoilPage, zooPage } from "./viewer3d";
 
 const HOSTS = (process.env.HOST ?? "127.0.0.1").split(",").filter(Boolean);
 const PORT = Number(process.env.PORT ?? 8793);
@@ -21,6 +23,8 @@ const CHROMIUM = process.env.CHROMIUM ?? "/usr/bin/chromium";
 const RENDER_GAP_MINUTES = Number(process.env.RENDER_GAP_MINUTES ?? 10);
 const KEEP_SETS = Number(process.env.KEEP_SETS ?? 10);
 const SNAPS = process.env.SNAP_DIR ?? join(HERE, "snapshots");
+const ZOO_GAP_MINUTES = Number(process.env.ZOO_GAP_MINUTES ?? 15);
+const ZOO_SNAPS = join(SNAPS, "zoo"); // one colour poster per pictured zoo round; never pruned
 const GOLD_SLOT = join(HERE, "../../../tools/gold-slot");
 
 /** "ba" or "residual-<plate>". */
@@ -35,6 +39,7 @@ const allChoices = (): Choice[] => [...baseChoices(), ...plateIds().map((p) => `
 const snapChoices = (): Choice[] => [...baseChoices(), ...SNAP_PLATES.filter((p) => plateIds().includes(p)).map((p) => `residual-${p}`)];
 
 const charts = new Map<string, { key: string; svg: string; gz: Uint8Array<ArrayBuffer> }>();
+const CHARTS_KEPT = 3; // about 15 MB each with the zoo\'s pictures: gold is short of memory
 function rendered(choice: Choice) {
   const [ink, plate] = parseChoice(choice);
   const key = inputsKey(plate), hit = charts.get(choice);
@@ -43,7 +48,7 @@ function rendered(choice: Choice) {
   const entry = { key, svg, gz: Bun.gzipSync(Buffer.from(svg), { level: 6 }) };
   charts.delete(choice);
   charts.set(choice, entry);
-  while (charts.size > 10) charts.delete(charts.keys().next().value!); // a few MB each
+  while (charts.size > CHARTS_KEPT) charts.delete(charts.keys().next().value!);
   return entry;
 }
 
@@ -78,17 +83,64 @@ function prune() {
   console.log(`pruned ${new Set(dropped.map(setOf)).size} old snapshot set(s)`);
 }
 
+/** Headless Chromium picture of an SVG file. */
+async function shoot(svgPath: string, pngPath: string, scale: number): Promise<boolean> {
+  const head = readFileSync(svgPath).subarray(0, 400).toString();
+  const [, w, h] = head.match(/width="(\d+)" height="(\d+)"/)!;
+  const proc = Bun.spawn([CHROMIUM, "--headless=new", "--disable-gpu", "--force-gpu-mem-available-mb=4096", "--hide-scrollbars",
+    `--force-device-scale-factor=${scale}`, `--window-size=${w},${h}`, `--screenshot=${pngPath}`, `file://${svgPath}`],
+    { stdout: "ignore", stderr: "ignore", timeout: 300_000 });
+  return (await proc.exited) === 0 && existsSync(pngPath);
+}
+
 /** Runs inside gold-slot: PNGs for the SVGs of one set. The main edition is shot at natural size, the rest at half. */
 async function renderSet(set: string) {
   for (const entry of readIndex().filter((e) => e.set === set)) {
     const svgPath = join(SNAPS, entry.svg), pngPath = svgPath.replace(/\.svg$/, ".png");
-    const [, w, h] = readFileSync(svgPath, "utf8").match(/width="(\d+)" height="(\d+)"/)!;
-    const proc = Bun.spawn([CHROMIUM, "--headless=new", "--disable-gpu", "--force-gpu-mem-available-mb=4096", "--hide-scrollbars",
-      `--force-device-scale-factor=${entry.ink === "colour" ? 1 : 0.5}`, `--window-size=${w},${h}`, `--screenshot=${pngPath}`, `file://${svgPath}`],
-      { stdout: "ignore", stderr: "ignore", timeout: 180_000 });
-    const ok = (await proc.exited) === 0 && existsSync(pngPath);
+    const ok = await shoot(svgPath, pngPath, entry.ink === "colour" ? 1 : 0.5);
     writeIndex(readIndex().map((e) => (e.svg === entry.svg ? { ...e, png: ok ? entry.svg.replace(/svg$/, "png") : null } : e)));
     console.log(`snapshot ${svgPath}${ok ? " + png" : " (png FAILED)"}`);
+  }
+}
+
+const roundName = (round: number) => `round-${String(round).padStart(3, "0")}-colour`;
+/** Runs inside gold-slot: the PNG of an archived zoo round. */
+async function renderZoo(name: string) {
+  const svg = join(ZOO_SNAPS, `${name}.svg`);
+  const ok = await shoot(svg, join(ZOO_SNAPS, `${name}.png`), 1);
+  writeFileSync(svg + ".gz", Bun.gzipSync(readFileSync(svg)));
+  rmSync(svg);
+  console.log(`zoo snapshot ${name}${ok ? "" : " (png FAILED)"}`);
+}
+/** Keep the colour poster as it stands for the pictured round, to compare rounds. */
+async function archiveZoo() {
+  const m = zooManifest();
+  if (!m) return;
+  mkdirSync(ZOO_SNAPS, { recursive: true });
+  const name = roundName(m.banner.round);
+  writeFileSync(join(ZOO_SNAPS, `${name}.svg`), rendered("colour").svg);
+  const job = Bun.spawn([GOLD_SLOT, process.execPath, join(HERE, "server.ts"), "zoorender", name],
+    { cwd: HERE, env: { ...process.env, GOLD_SLOT_ETA: "~1 min" }, stdout: "inherit", stderr: "inherit" });
+  if ((await job.exited) !== 0) console.error(`zoo snapshot ${name} failed`);
+}
+let lastZoo = 0, picturing = false;
+/** Picture changed zoo shapes, at most once per ZOO_GAP_MINUTES, then archive the poster for that round. */
+async function zooTick(force = false): Promise<void> {
+  const since = Date.now() - Math.max(lastZoo, Date.parse(zooManifest()?.time ?? "") || 0);
+  if (picturing || !zooStale() || (!force && since < ZOO_GAP_MINUTES * 60_000)) return;
+  picturing = true;
+  lastZoo = Date.now();
+  try {
+    // its own memory-capped scope: gold has been run out of memory before
+    const job = Bun.spawn([GOLD_SLOT, "systemd-run", "--user", "--scope", "-q", `--unit=wallchart-zoo-${Date.now()}`,
+      "-p", "MemoryMax=3G", "-p", "MemorySwapMax=512M", process.execPath, join(HERE, "glyphs.ts"), "zoo"],
+      { cwd: HERE, env: { ...process.env, GOLD_SLOT_GPU: "1", GOLD_SLOT_ETA: "~3 min" }, stdout: "inherit", stderr: "inherit" });
+    if ((await job.exited) !== 0) console.error("zoo capture failed; the poster keeps the pictures it has");
+    else await archiveZoo();
+  } catch (e) {
+    console.error(`zoo: ${e}`);
+  } finally {
+    picturing = false;
   }
 }
 
@@ -111,11 +163,14 @@ async function snapshot(force = false): Promise<void> {
     // New pictures first, so the set shows them. They share the sets' debounce, except when there are none yet.
     if (glyphsStale() && (force || (!existsSync(MANIFEST) && !lastCapture) || Date.now() - Math.max(lastCapture, lastSetTime()) >= RENDER_GAP_MINUTES * 60_000)) await captureGlyphs();
     const choices = snapChoices();
-    const key = choices.map((c) => `${c}=${inputsKey(parseChoice(c)[1])}`).join();
+    // zoo-only changes are archived by zooTick, not as full sets
+    const key = choices.map((c) => `${c}=${inputsKey(parseChoice(c)[1], false)}`).join();
     if (!force && key === checkedKey) return;
+    // draw one at a time into temporary files: all of them at once is a lot of memory
     const svgs = choices.map((ink) => {
       const { svg } = rendered(ink);
-      return { ink, svg, sha256: createHash("sha256").update(svg).digest("hex") };
+      writeFileSync(join(SNAPS, `.next-${ink}.svg`), svg);
+      return { ink, sha256: createHash("sha256").update(svg).digest("hex") };
     });
     const index = readIndex();
     const changed = svgs.some(({ ink, sha256 }) => {
@@ -125,8 +180,8 @@ async function snapshot(force = false): Promise<void> {
     if (!force && !changed) { checkedKey = key; return; }
     if (!force && Date.now() - lastSetTime() < RENDER_GAP_MINUTES * 60_000) return; // a later tick takes it
     const set = stamp(), time = new Date().toISOString();
-    const entries: Entry[] = svgs.map(({ ink, svg, sha256 }) => {
-      writeFileSync(join(SNAPS, `${set}-${ink}.svg`), svg);
+    const entries: Entry[] = svgs.map(({ ink, sha256 }) => {
+      renameSync(join(SNAPS, `.next-${ink}.svg`), join(SNAPS, `${set}-${ink}.svg`));
       return { set, time, ink, sha256, svg: `${set}-${ink}.svg`, png: null };
     });
     writeIndex([...readIndex(), ...entries]);
@@ -139,6 +194,7 @@ async function snapshot(force = false): Promise<void> {
   } catch (e) {
     console.error(`snapshot: ${e}`);
   } finally {
+    for (const c of snapChoices()) rmSync(join(SNAPS, `.next-${c}.svg`), { force: true });
     snapping = false;
   }
 }
@@ -162,10 +218,22 @@ function handle(req: Request): Response {
   try {
     const url = new URL(req.url);
     const path = decodeURIComponent(url.pathname);
-    const glyph = path.match(/^\/glyphs\/(nuc-\d+-\d+(?:-768)?\.webp)$/);
+    const glyph = path.match(/^\/glyphs\/((?:nuc-\d+-\d+(?:-768)?|zoo\/nuc-\d+-\d+(?:-thumb)?|zoo\/history\/nuc-\d+-\d+-r\d+)\.webp)$/);
     if (glyph) {
       const file = join(GLYPHS, glyph[1]);
       return existsSync(file) ? new Response(readFileSync(file), { headers: { "content-type": "image/webp", "cache-control": "no-cache" } }) : notFound();
+    }
+    const zooView = path.match(/^\/3d\/zoo\/(nuc-\d+-\d+)(\/(?:index\.html)?)?$/);
+    if (zooView) {
+      if (!zooView[2]) return redirect(`/3d/zoo/${zooView[1]}/${url.search}`);
+      const text = zooShapeText(zooView[1]), index = zooIndex();
+      return text && index ? reply(req, zooPage(zooView[1], JSON.parse(text), index.curve), "text/html") : notFound();
+    }
+    if (path === "/zoo" || path === "/zoo/") return reply(req, zooRounds(), "text/html");
+    const zooShot = path.match(/^\/zoo\/(round-\d+-colour\.(?:png|svg\.gz))$/);
+    if (zooShot) {
+      const file = join(ZOO_SNAPS, zooShot[1]);
+      return existsSync(file) ? new Response(Bun.file(file)) : notFound();
     }
     if (path === "/favicon.ico") return new Response(null, { status: 204 });
     if (path === "/" || path === "/index.html") return reply(req, canvasPage(allChoices()), "text/html");
@@ -226,10 +294,20 @@ function handle(req: Request): Response {
   }
 }
 
+/** The archived posters, one per pictured zoo round. */
+function zooRounds(): string {
+  const files = existsSync(ZOO_SNAPS) ? readdirSync(ZOO_SNAPS).filter((f) => /^round-\d+-colour\.png$/.test(f)).sort() : [];
+  return `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zoo search rounds</title>
+<style>body{font:15px/1.5 system-ui;margin:20px}img{width:min(100%,900px);border:1px solid #999;display:block}</style>
+<h1>The poster, round by round (OURS zoo search)</h1><p>Open two in separate tabs and flip between them. Each PNG is the whole poster at natural size. <a href="/">live poster</a></p>
+${files.reverse().map((f) => `<h2>${f.slice(0, 9).replace("-", " ")}</h2><p><a href="/zoo/${f}">PNG</a> · <a href="/zoo/${f.replace("png", "svg.gz")}">SVG (gzipped)</a></p>`).join("") || "<p>None yet.</p>"}`;
+}
+
 // ------------------------------------------------------------------ static export
 
 async function exportSite(dir: string) {
   if (glyphsStale()) await captureGlyphs();
+  if (!zooManifest()) await zooTick(true);
   const put = (path: string, body: string) => {
     mkdirSync(dirname(join(dir, path)), { recursive: true });
     writeFileSync(join(dir, path), body);
@@ -250,9 +328,10 @@ async function exportSite(dir: string) {
   for (const card of drawn().keys())
     for (const name of [`${card}.webp`, `${card}-768.webp`])
       if (existsSync(join(GLYPHS, name))) { copyFileSync(join(GLYPHS, name), join(dir, "glyphs", name)); glyphs++; }
+  if (zooManifest()) { cpSync(ZOO_GLYPHS, join(dir, "glyphs", "zoo"), { recursive: true }); }
   let papers = 0;
   for (const q of nuclides().list) {
-    put(`nuclide/${q.id}/index.html`, nuclidePage(q));
+    put(`nuclide/${q.id}/index.html`, nuclidePage(q, false));
     const p = paperPath(q);
     if (p) { put(`paper/${q.id}.txt`, readFileSync(p, "utf8")); papers++; }
   }
@@ -265,6 +344,9 @@ const command = process.argv[2];
 if (command === "snap") await snapshot(true);
 else if (command === "render") await renderSet(process.argv[3]); // used by snapshot(), under gold-slot
 else if (command === "prune") prune();
+else if (command === "zoo") await zooTick(true);
+else if (command === "zooarchive") await archiveZoo();
+else if (command === "zoorender") await renderZoo(process.argv[3]); // used by archiveZoo(), under gold-slot
 else if (command === "export") await exportSite(abs(process.argv[3] ?? join(HERE, "export")));
 else {
   for (const hostname of HOSTS) {
@@ -273,6 +355,7 @@ else {
   }
   console.log(`checking every ${SNAP_MINUTES} min; at most one snapshot set per ${RENDER_GAP_MINUTES} min`);
   rendered("colour"); // warm the main edition before the first visitor
-  await snapshot();
-  setInterval(snapshot, SNAP_MINUTES * 60_000);
+  const tick = async () => { await zooTick(); await snapshot(); };
+  await tick();
+  setInterval(tick, SNAP_MINUTES * 60_000);
 }

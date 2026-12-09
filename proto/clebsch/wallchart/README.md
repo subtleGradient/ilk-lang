@@ -7,7 +7,8 @@ cd proto/clebsch/wallchart
 bun run start            # http://127.0.0.1:8793/
 bun run snap             # one snapshot of every ink, then exit
 bun run record           # video of a morph tour (gold-slot, GPU; ~3 min)
-bun run glyphs           # capture the 3D glyphs (gold-slot, GPU; ~10 s)
+bun run glyphs           # capture the paper's 3D glyphs (gold-slot, GPU; ~10 s)
+bun server.ts zoo        # picture changed zoo shapes now and archive that round (gold-slot, GPU; ~4 min for all)
 bun run export [DIR]     # static copy of the site (default ./export, about 90 MB)
 bun run check [URL]      # headless-Chromium test of the interactive page (needs a running server)
 ```
@@ -17,6 +18,7 @@ bun run check [URL]      # headless-Chromium test of the interactive page (needs
 | [`data.ts`](data.ts) | everything that is read, cached by file mtime |
 | [`cell.ts`](cell.ts) | one square: colours, 3D glyph, badges, γ strip (and the knot drawing of the nuclide pages) |
 | [`glyphs.ts`](glyphs.ts) | captures the assemblies as WebP pictures into `glyphs/` (gitignored) |
+| [`zooData.ts`](zooData.ts) | reads the zoo index, one shape file at a time, and the record of what is pictured |
 | [`cdp.ts`](cdp.ts) | headless Chromium over the DevTools protocol, for `glyphs.ts`, `check.ts` and `record.ts` |
 | [`morph.ts`](morph.ts), [`morph.client.js`](morph.client.js) | the `/morph` animation: page and data, and the WebGL drawing |
 | [`record.ts`](record.ts) | records a morph tour to `snapshots/morph-tour.mp4` |
@@ -51,7 +53,10 @@ The unit holds this worktree's path and bun's path, so edit both if either moves
 | `/3d/<nuclide>/` | that nucleus as several trefoils, e.g. `/3d/4He/`; `?v=<key>` picks an architecture, `?medium=1` the in-medium proton, `?embed=1` is the bare spinning viewer of the nuclide pages. See [Nuclei as trefoils](#nuclei-as-trefoils) |
 | `/morph` | animation between nuclei: `?from=4He&to=6Li`, or `?tour=` `light`, `stable`, `alpha`, `iso-<Z>` or a comma list. See [Morphing](#morphing) |
 | `/morph-tour.mp4` | the recorded tour, if one has been made |
-| `/glyphs/<card>.webp`, `/glyphs/<card>-768.webp` | the captured pictures |
+| `/glyphs/<card>.webp`, `/glyphs/<card>-768.webp` | the captured pictures of the paper's shapes |
+| `/glyphs/zoo/<card>.webp`, `…-thumb.webp`, `history/<card>-rNNN.webp` | the zoo's pictures |
+| `/3d/zoo/<card>/` | one zoo shape in the 3D viewer |
+| `/zoo` | the archived posters, one per pictured zoo round |
 | `/paper/<id>.txt` | the paper from [nuclear/papers](../../../nuclear/papers/README.md), if the file exists here |
 
 | `ink` | Colour of a square |
@@ -81,7 +86,7 @@ It behaves like a zoomable PDF. The canvas is the SVG at a fixed natural size (9
 - **Magic numbers:** double rules at 8, 20, 28, 50, 82, 126.
 - **Drip lines:** orange (proton) or purple (neutron) where a square with a negative one- or two-nucleon separation energy meets one without. These are AME2020 values, estimates included, and only between observed squares.
 - **Pink corner:** the card appears in `post2020_masses.csv` or `post2020_other.csv`.
-- **Shapes: the paper's trefoil assemblies**, as captured 3D pictures. See [Poster glyphs](#poster-glyphs). Squares with no assembly show "?".
+- **Shapes: trefoil assemblies**, as captured 3D pictures: the paper's where it has one (sharp), else our zoo search's (soft). See [Poster glyphs](#poster-glyphs). A square with neither shows "?".
 - **γ fingerprint:** ENSDF *adopted* γ transitions from the nuclide's own 8 lowest excited levels ([`gammas.csv.gz`](../../../nuclear/cards/data/ensdf/gammas.csv.gz)). x is log energy, 20 keV – 8 MeV. Height is log intensity relative to the other γs of the same level. Colour is the level group. This is the level scheme, **not** the radiation of the ground state's decay: that needs the decay-radiation cache, which is not committed. ENSDF intensities compare only within one level, so there is no ranking across levels.
 
 ## Vortex knots
@@ -149,7 +154,7 @@ python3 proto/clebsch/wallchart/zoo.py star STATE.npz   # his 25 default shapes 
 
 ## Poster glyphs
 
-A square whose nuclide has an assembly (25 of them) shows a picture of its ★ default architecture. [`glyphs.ts`](glyphs.ts) loads the `/3d` viewer in headless Chromium, renders it on a transparent background and writes `glyphs/<card>.webp` (256 px) and `glyphs/<card>-768.webp`. The images are gitignored and never committed.
+A square whose nuclide has a paper assembly (25 of them) shows a sharp picture of its ★ default architecture. [`glyphs.ts`](glyphs.ts) loads the `/3d` viewer in headless Chromium, renders it on a transparent background and writes `glyphs/<card>.webp` (256 px) and `glyphs/<card>-768.webp`. The images are gitignored and never committed.
 
 - **One camera** (yaw 0.5, pitch −0.95 rad) and one light for all; each picture is cropped to its pixels, so none is to scale. `GLYPH_CAMERA='{"yaw":1}' bun run glyphs` tries another (the server puts the usual one back only when its inputs change).
 - **Ours:** tubes at 1.5 × the paper's r_t so that they read at 44 px, and a thin dark edge for contrast on pale and black squares. The embedded viewer also uses 1.5; the full `/3d` page defaults to 1.
@@ -158,9 +163,20 @@ A square whose nuclide has an assembly (25 of them) shows a picture of its ★ d
 - **Regeneration.** `glyphs/manifest.json` holds a hash of `assemblies.json`, `viewer3d.ts` and `glyphs.ts`. At each snapshot check, a mismatch runs the capture in gold's GPU slot, under the same `RENDER_GAP_MINUTES` debounce as snapshot sets; with no manifest at all it runs at once. `export` does the same first.
 - Without WebGL, the viewer shows the 768 px picture of the default architecture.
 
+### Zoo pictures
+
+Every other square shows [the zoo search](#the-trefoil-zoo)'s current shape (free lane, `data/zoo/`; the blocks lane is not drawn): soft, ⚠, tier `rough`, marked "OURS zoo rN", where N is the round that last improved it. A box by the title gives the round, the count improved and the change in total energy (−21% means the total went down, more bound).
+
+- **Capture.** `glyphs.ts zoo` draws shape after shape in one page, reading one file at a time, and redraws only those whose `sha256_16` changed. All 3,340 take about 3 minutes on gold's GPU, in a scope capped at 3 GB. It writes `glyphs/zoo/<card>.webp` (256 px, sharp) and `<card>-thumb.webp` (64 px, blur baked in, alpha squeezed with ImageMagick). The charts inline the thumbnails: about 8 MB more per SVG.
+- **Debounce.** The server checks every `SNAP_MINUTES` and pictures at most once per `ZOO_GAP_MINUTES` (15). Rounds take about 10 minutes, so some rounds are never pictured.
+- **Poster follows pictures.** The charts, the box and the labels come from `glyphs/zoo/manifest.json`, written when a capture finishes, not from the live index.
+- **Round archive.** After each capture the colour poster goes to `snapshots/zoo/round-NNN-colour.png` and `.svg.gz` (about 25 MB a round), listed at `/zoo`. It is never pruned, so delete old rounds by hand. Zoo-only changes do not make ordinary snapshot sets.
+- **Round 0** was archived after the fact from a saved copy of the search's `state-000.npz` (the driver deletes old states).
+- **Nuclide pages** embed the zoo shape rotating, with a strip of its pictured shapes and energies. The static export has the 256 px picture instead of the live view, and is about 400 MB.
+
 ## Morphing
 
-`/morph` animates one nucleus into another, or steps along a chain. **It is ours: artistic and approximate, not a simulation.** Only the two end states of a step are placements. The paper's default architecture is used where there is one, else the zoo search's `data/zoo/best.json` (gitignored; `ZOO_BEST` overrides the path); the line under the title says which. UNRATIFIED.
+`/morph` animates one nucleus into another, or steps along a chain. **It is ours: artistic and approximate, not a simulation.** Only the two end states of a step are placements. The paper's default architecture is used where there is one, else the zoo search's `data/zoo/best/<card>.json` (gitignored; `ZOO_DIR` overrides `data/zoo`); the line under the title says which. UNRATIFIED.
 
 - **Matching.** The target is turned as a whole to fit the source, since its orientation carries no meaning. Nucleons are then paired by least total squared distance, same kind preferred. Spare ones fly in or out. Where a kind has to change (3H → 3He) the knot changes colour and shape.
 - **Motion.** Curved centre paths, slerped frames, and a turn of one or two thirds about each knot's own 3-fold axis.
@@ -196,7 +212,8 @@ The server looks at the input files every `SNAP_MINUTES`. If any ink's SVG hash 
 | `HOST`, `PORT` | `127.0.0.1` (comma-separated list), `8793` |
 | `SNAP_MINUTES`, `RENDER_GAP_MINUTES`, `KEEP_SETS` | `3`, `10`, `10` |
 | `SNAP_PLATES` | `semf,ws4` (plates snapshotted and exported with the residual ink) |
-| `KNOTS`, `SNAP_DIR`, `GLYPH_DIR` | `data/knots.json`, `snapshots`, `glyphs` |
+| `KNOTS`, `SNAP_DIR`, `GLYPH_DIR`, `ZOO_DIR` | `data/knots.json`, `snapshots`, `glyphs`, `data/zoo` |
+| `ZOO_GAP_MINUTES` | `15` |
 | `CHROMIUM` | `/usr/bin/chromium` |
 
 ## Nucleus shapes (catalogue, not drawn)

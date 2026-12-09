@@ -39,7 +39,24 @@ export function assemblyPage(id: string): string {
   const all = assemblies()!;
   const nuc = all.nuclides.find((e) => e.id === id)!;
   const { nuclides, ...meta } = all;
-  const payload = JSON.stringify({ nuc, meta, list: nuclides.map((e) => [e.id, e.variants.length]) }).replace(/</g, "\\u003c");
+  return viewerPage(id, { ...nuc, fallback: `../../glyphs/nuc-${nuc.Z}-${nuc.N}-768.webp` }, meta, nuclides.map((e) => [e.id, e.variants.length]));
+}
+
+/** One zoo shape (our search, not the paper) in the same viewer, at /3d/zoo/<card>/. */
+export function zooPage(card: string, shape: { Z: number; N: number; round: number; energy: number; how: string; trefoils: unknown[] }, curve: unknown): string {
+  const nuc = {
+    id: card, Z: shape.Z, N: shape.N, fallback: `../../../glyphs/zoo/${card}.webp`,
+    zoo: `OURS zoo search, round ${shape.round}: ${shape.energy.toFixed(1)} MeV static energy (${shape.how}). Rough, UNRATIFIED; not the paper's placement.`,
+    variants: [{ key: "zoo", label: `OURS zoo search, round ${shape.round}`, trefoils: shape.trefoils }],
+  };
+  return viewerPage(card, nuc, { curve }, []);
+}
+
+/** The page the zoo captures run in: no nucleus of its own; glyphs.ts hands it one shape after another. */
+export const batchPage = (curve: unknown) => viewerPage("batch", { id: "batch", Z: 0, N: 0, fallback: "", zoo: " ", variants: [{ key: "zoo", label: "", trefoils: [] }] }, { curve }, []);
+
+function viewerPage(id: string, nuc: object, meta: object, list: unknown[]): string {
+  const payload = JSON.stringify({ nuc, meta, list }).replace(/</g, "\\u003c");
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(id)} as trefoils · Chart of the Nuclides</title>
@@ -57,6 +74,7 @@ header h1{font-size:20px;margin:0}a{color:#8ab4ff}select,button{font:inherit;bac
 .embed header{padding:4px 8px;gap:8px;font-size:12px}.embed header>:not(#var):not(.keep){display:none}.embed #var{flex:1;min-width:0}
 .embed #cap{display:none}.embed #stage{min-height:0}.embed canvas{touch-action:pan-y}.embed #legend{left:8px;top:4px}
 #stage img{width:100%;height:100%;object-fit:contain}
+.zoo header>:not(#var):not(.keep):not(span):not(h1):not(label){display:none}.zoo #nuc,.zoo header label:has(#medium){display:none}
 </style></head><body>
 <header><h1>${sup(esc(id))}</h1><select id="nuc" aria-label="nuclide"></select><select id="var" aria-label="architecture"></select>
 <span>drag to rotate, wheel or slider to zoom</span>
@@ -76,6 +94,7 @@ $("nuc").onchange = () => (location.href = "../" + $("nuc").value + "/");
 const params = new URLSearchParams(location.search);
 const embed = params.get("embed") === "1", capture = params.get("capture") === "1";
 if (embed) document.body.classList.add("embed");
+if (nuc.zoo) document.body.classList.add("zoo");
 let v = nuc.variants.find((x) => x.key === params.get("v")) || nuc.variants[0];
 for (const x of nuc.variants) $("var").add(new Option((x.default ? "★ " : "") + x.label, x.key, false, x === v));
 $("var").onchange = () => { v = nuc.variants.find((x) => x.key === $("var").value); history.replaceState(null, "", "?v=" + v.key + (embed ? "&embed=1" : "")); if (gl) { build(); draw(); } caption(); };
@@ -94,7 +113,7 @@ function geometry(t) {
     return t.centre.map((c, i) => c + t.frame[i][0] * l[0] + t.frame[i][1] * l[1] + t.frame[i][2] * l[2]);
   };
 }
-function tube(c, radius, S, N = 300, M = 12) {
+function tube(c, radius, S, N, M) {
   const p = [], tg = [], nm = [];
   for (let i = 0; i < N; i++) { const s = 2 * Math.PI * i / N; p.push(c(s).map((x) => x * S)); tg.push(unit(add(c(s + 1e-4), c(s - 1e-4), -1))); }
   let fr = unit(cross(tg[0], Math.abs(tg[0][2]) < 0.9 ? [0, 0, 1] : [1, 0, 0]));
@@ -116,13 +135,14 @@ const canvas = $("c"), gl = canvas.getContext("webgl", { alpha: true, antialias:
 function noWebGL() {
   // the captured picture of the default architecture stands in
   const img = new Image();
-  img.src = "../../glyphs/nuc-" + nuc.Z + "-" + nuc.N + "-768.webp";
+  img.src = nuc.fallback;
   img.alt = nuc.id + " as trefoils (still picture)";
   img.onerror = () => ($("stage").textContent = "This browser has WebGL turned off, so the 3D view cannot be drawn.");
   $("stage").replaceChildren(img);
   $("var").disabled = $("spin").disabled = true;
 }
 function caption() {
+  if (nuc.zoo) { $("cap").textContent = nuc.zoo; return; }
   const li = (xs, cls = "") => "<ul>" + xs.map((x) => "<li" + (cls ? ' class="' + cls + '"' : "") + ">" + esc(x) + "</li>").join("") + "</ul>";
   const s = v.source, c = v.checks, e = v.energy ? Object.entries(v.energy).map(([k, x]) => k + " = " + (+x).toFixed(3)).join(", ") : "";
   $("cap").innerHTML =
@@ -152,14 +172,29 @@ gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, "precision mediump float; unifo
 gl.linkProgram(prog); gl.useProgram(prog); gl.enable(gl.DEPTH_TEST);
 const COLOUR = { p: [0.86, 0.55, 0.3], n: [0.56, 0.66, 0.8] };
 let meshes = [];
+// Every nucleon of a kind is the same tube: mesh it once in its own frame, then rotate and shift copies.
+const templates = new Map();
+const IDENTITY = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+function placed(t, radius, S, N, M) {
+  const key = [t.kind === "p" && $("medium").checked, t.b_u, t.scale_fm, radius, N, M].join();
+  if (!templates.has(key)) templates.set(key, tube(geometry({ ...t, centre: [0, 0, 0], frame: IDENTITY }), radius, 1, N, M));
+  const m = templates.get(key), F = t.frame, c = t.centre, pos = new Float32Array(m.pos.length), nor = new Float32Array(m.nor.length);
+  for (let i = 0; i < pos.length; i += 3) for (let j = 0; j < 3; j++) {
+    pos[i + j] = S * (c[j] + F[j][0] * m.pos[i] + F[j][1] * m.pos[i + 1] + F[j][2] * m.pos[i + 2]);
+    nor[i + j] = F[j][0] * m.nor[i] + F[j][1] * m.nor[i + 1] + F[j][2] * m.nor[i + 2];
+  }
+  return { pos, nor, idx: m.idx };
+}
 function build() {
   for (const m of meshes) m.buffers.forEach((b) => gl.deleteBuffer(b));
   const curves = v.trefoils.map((t) => [t, geometry(t)]);
   let R = 0;
-  for (const [t, c] of curves) for (let i = 0; i < 64; i++) R = Math.max(R, Math.hypot(...c(2 * Math.PI * i / 64)) + t.r_t_fm);
-  const S = 1.6 / R, k = +$("tube").value;
-  meshes = curves.map(([t, c]) => {
-    const m = tube(c, t.r_t_fm * k, S), buffers = [gl.createBuffer(), gl.createBuffer(), gl.createBuffer()];
+  for (const [t, c] of curves) for (let i = 0; i < (window.coarse ? 24 : 64); i++) R = Math.max(R, Math.hypot(...c(2 * Math.PI * i / 64)) + t.r_t_fm);
+  const S = 1.6 / Math.max(R, 1e-9), k = +$("tube").value;
+  meshes = curves.map(([t]) => {
+    // a coarser mesh for the heavy nuclei and for the zoo captures, which draw 3,340 of them
+    const [N, M] = window.coarse ? [96, 6] : v.trefoils.length > 60 ? [140, 8] : [300, 12];
+    const m = placed(t, t.r_t_fm * k, S, N, M), buffers = [gl.createBuffer(), gl.createBuffer(), gl.createBuffer()];
     gl.bindBuffer(gl.ARRAY_BUFFER, buffers[0]); gl.bufferData(gl.ARRAY_BUFFER, m.pos, gl.STATIC_DRAW);
     gl.bindBuffer(gl.ARRAY_BUFFER, buffers[1]); gl.bufferData(gl.ARRAY_BUFFER, m.nor, gl.STATIC_DRAW);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffers[2]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
@@ -194,7 +229,7 @@ $("zoom").oninput = draw;
 function turn() { if ($("spin").checked) { yaw += 0.012; draw(); requestAnimationFrame(turn); } }
 $("spin").onchange = turn;
 addEventListener("resize", draw);
-build(); draw();
+if (v.trefoils.length) { build(); draw(); }
 if (embed) { $("spin").checked = true; $("tube").value = 1.5; build(); turn(); }
 if (capture) window.glyph = (opts) => {
   [yaw, pitch] = [opts.yaw, opts.pitch];
@@ -203,6 +238,12 @@ if (capture) window.glyph = (opts) => {
   Object.assign(canvas.style, { width: opts.render / devicePixelRatio + "px", height: opts.render / devicePixelRatio + "px" });
   build(); draw();
   return crop(canvas, opts);
+};
+// the zoo: one page draws shape after shape
+if (capture) window.glyphOf = (trefoils, opts) => {
+  window.coarse = true;
+  v = { key: "zoo", trefoils };
+  return window.glyph(opts);
 };
 }
 // Offscreen capture (glyphs.ts): crop to the drawn pixels, shrink, ring with a thin dark edge so that the tubes
@@ -231,7 +272,12 @@ function crop(source, opts) {
     const out = sheet(cw, ch), o = out.getContext("2d");
     for (let i = 0; i < 12; i++) o.drawImage(dark, edge * Math.cos(i * Math.PI / 6), edge * Math.sin(i * Math.PI / 6));
     o.drawImage(small, 0, 0);
-    return out.toDataURL("image/webp", opts.quality);
+    const blur = opts.blur?.[size];
+    if (!blur) return out.toDataURL("image/webp", opts.quality);
+    // the blur is baked in: thousands of SVG blur filters would stall the poster
+    const soft = sheet(cw + 4, ch + 4), f = soft.getContext("2d");
+    f.filter = "blur(" + blur + "px)"; f.drawImage(out, 2, 2);
+    return soft.toDataURL("image/webp", opts.softQuality);
   });
 }
 caption();

@@ -4,6 +4,7 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { launch } from "./cdp";
 import { hitMap } from "./poster";
+import { drawn } from "./data";
 import { assemblies } from "./viewer3d";
 
 const BASE = process.argv[2] ?? "http://127.0.0.1:8793/";
@@ -127,7 +128,7 @@ try {
   const g = await openTab();
   await g.send("Page.bringToFront");
   const svg = await (await fetch(BASE + "chart-colour.svg")).text();
-  const want = assemblies()!.nuclides.length;
+  const want = drawn().size;
   const images = svg.match(/<image id="g-nuc-/g)?.length ?? 0, uses = new Set(svg.match(/href="#g-nuc-\d+-\d+"/g)).size;
   check(images === want && uses === want, `poster embeds and places ${images}/${uses} of ${want} glyphs`);
   const glyph = await fetch(BASE + "glyphs/nuc-2-2.webp");

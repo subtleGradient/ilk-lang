@@ -174,9 +174,10 @@ export const ART = { x: 11, y: 29, w: 78, h: 55.5 };
  * Each picture once, to be placed with <use>. They are inlined as data: URIs because the poster is shown as an
  * <img>, and an SVG image may not fetch other files.
  */
-export function glyphDefs(): string {
-  return `<defs>${[...glyphImages()].map(([card, uri]) =>
-    `<image id="g-${card}" width="${ART.w}" height="${ART.h}" preserveAspectRatio="xMidYMid meet" href="${uri}"/>`).join("")}</defs>`;
+export function glyphDefs(used: string): string {
+  const cards = new Set([...used.matchAll(/href="#g-(nuc-\d+-\d+)"/g)].map((m) => m[1])), images = glyphImages();
+  return `<defs>${[...cards].map((card) =>
+    `<image id="g-${card}" width="${ART.w}" height="${ART.h}" preserveAspectRatio="xMidYMid meet" href="${images.get(card)}"/>`).join("")}</defs>`;
 }
 
 /** Picture (or "…" while it is not yet captured) and confidence badge, in square coordinates. */
@@ -246,6 +247,7 @@ export function cell(q: Nuclide, d: CellData, ink: Ink): string {
     if (q.jp) out += label(50, 59, q.jp, 8, "#000", 60);
   } else {
     out += art ? shapeMark(q.id, art.tier, color) : unknownMark(51, 64, color);
+    if (art?.source === "zoo") out += text(97, 36, `OURS zoo r${art.round}`, 6.5, `${END} fill="${color}"`);
     if (q.jp) out += art ? label(5, 82.5, q.jp, 8.5, color, 17, "") : label(5.5, 66, q.jp, 10.5, color, 25, "");
     out += strip(d.lines, 4, 85, 92, 12);
   }
