@@ -19,6 +19,8 @@ ILK is an experimental format and toolchain for interlinear kernel packages. A `
 ```text
 ilk/                      the tool: ilk.py (the CLI; its docstring documents the format and commands),
                           its helpers (bud, lawfast, lawprof, migrate01, routing_test) and tests
+ilk/lean/                 the Lean subset that law proofs are written in: SUBSET.md (charter),
+                          subset.toml (the lists the gate reads), ADMISSIONS.md (what was let in, and why)
 ilk/third_party/          build-time dependencies the tool owns (Vulkan headers for device tiers)
 proto/                    the worked example, Mayaz, and everything ilk reads or writes for it
   mayaz.ilk/              the package: spec.ilk, impl/<tier>/, demo/, web/, bin/ (published binaries)
@@ -32,6 +34,10 @@ flake.nix, flake.lock     `ilk` as a Nix package and app
 ilk takes the package path as an argument and writes only beside it: scratch builds to `PKG/../build/`, evidence to
 `PKG/../ledger.json`, and published binaries to `PKG/bin/` (only `build` writes there). Nothing is written next to
 `ilk.py`, so an installed copy in the Nix store works on any writable checkout.
+
+Proofs that a native cell obeys its law for every input use a strict subset of Lean 4, described in
+[the Lean subset charter](ilk/lean/SUBSET.md). Anything added to it has to be paid for in
+[the admissions ledger](ilk/lean/ADMISSIONS.md).
 
 ## Run the tool
 
