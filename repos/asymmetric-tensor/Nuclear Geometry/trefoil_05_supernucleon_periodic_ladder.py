@@ -2140,12 +2140,13 @@ def isochoric_amt_be2_m05(eng, rc, pts_raw, e_core, occ, li, tji, lf, tjf, is_p=
         cfg = prep_su4_cfg(eng, pts_in)
         nv, _, hl4, _, _ = su4_proj_alphasq(eng, ie4, cfg, cfg, rm1, w01)
         pts = cfg[0]
+        bsp = np.exp(-np.sum((pts[:, None, :] - pts[None, :, :]) ** 2, -1) / (4 * eng.b2))
         gpe = cfg[2] @ cfg[2].T
         mik = 0.5 * (pts[:, None, :] + pts[None, :, :])
         q20 = 2.0 * np.sqrt(5.0 / (16.0 * np.pi)) * float(
-            np.sum(gpe * cfg[1] * (2 * mik[:, :, 2] ** 2 - mik[:, :, 0] ** 2 - mik[:, :, 1] ** 2))
+            np.sum(gpe * bsp * (2 * mik[:, :, 2] ** 2 - mik[:, :, 0] ** 2 - mik[:, :, 1] ** 2))
         )
-        r2p = float(np.sum(gpe * cfg[1] * (np.sum(mik ** 2, -1) + 1.5 * eng.b2))) / na_c
+        r2p = float(np.sum(gpe * bsp * (np.sum(mik ** 2, -1) + 1.5 * eng.b2))) / na_c
         return float(hl4 / nv), q20, r2p, 0.5 * (cfg[11] + cfg[12])
 
     def e_1a_skin(d):
@@ -2225,6 +2226,7 @@ def isochoric_amt_be2_m05(eng, rc, pts_raw, e_core, occ, li, tji, lf, tjf, is_p=
     m_rad = t2_pleb * (erec * r2_mat + amt_m - (z0 * r2p_c) * eff_inv_c * mcoup)
     return float(ang * (m_rad ** 2)), float(eps_i - eps_f)
 
+
 def run_stage3_particle_hole_and_iron_peak(eng, core_out):
     """
     Runs Stage 3: Particle (+) / Vacancy-Hole (-) doublets around 16O & 40Ca,
@@ -2241,7 +2243,7 @@ def run_stage3_particle_hole_and_iron_peak(eng, core_out):
     rc_qp = (np.arange(112) + 0.5) * (16.0 / 112.0)
     doublet_rows = []
     for core_nm, na_c, sc_c, occ in [("16O", 4, 1.60, {0: 1, 1: 1}),
-                                     ("40Ca", 10, 2.45, {0: 2, 1: 1, 2: 1})]:
+                                     ("40Ca", 10, 2.32, {0: 2, 1: 1, 2: 1})]:
         _, e_core, _, sig_c = core_out[core_nm]
         pts_c = polyhedron_alpha(na_c, sc_c)
         pn = solve_nonlocal_hf_saito(eng, rc_qp, pts_c, na_c, e_core, occ, False, False)
@@ -2287,10 +2289,6 @@ def run_stage3_particle_hole_and_iron_peak(eng, core_out):
               f"{rr:4.2f}  | {note}")
 
     # Stage 3B: Iron-Peak Two-Body Closure 56Ni (-B_2p) -> 54Fe (+B_2n) -> 56Fe (Eq. 95).
-    # Self-interaction exclusion: singlet_pair_eos() already includes the internal p-p
-    # (or n-n) compliance s_pp (s_nn) of the 2-nucleon pair microscopically, so the
-    # external spectator core dressing BOTH B_2p (56Ni <-> 54Fe + B_2p) and B_2n
-    # (54Fe + B_2n <-> 56Fe) is the 54Fe residual core (Z_core = 26, N_core = 28).
     e_56ni_mod = core_out["56Ni"][1]
     m_56ni_mod = 28.0 * (M_P + M_N) + e_56ni_mod
     muh_co = (M_P * (m_56ni_mod - M_P)) / m_56ni_mod
@@ -2347,9 +2345,6 @@ def run_stage3_particle_hole_and_iron_peak(eng, core_out):
         ma_x = (z_i * M_P + (a_i - z_i) * M_N + eb_x) / float(a_i)
         print(f"     {lbl} |        {ma_m:9.4f}        |        {ma_x:9.4f}")
     return doublet_rows, (de_step1_2p, de_step2_2n, dm_56fe_vs_56ni)
-
-
-
 
 
 def sargent_fermi_integral(w_0, z_daughter, is_beta_plus=False):
@@ -2426,9 +2421,9 @@ def run_stage4_continuum_halflife_mapper(eng, core_out):
     """
     Runs Stage 4: Three-channel continuum activation & half-life mapper spanning
     38 orders of magnitude (10^-21 s to 10^+17 s) with zero new fitted parameters:
-      - Channel I  : Valley-to-crest WKB tunneling (centrifugal n & Coulomb alpha)
-      - Channel II : Bulk-cavitation weak beta^- / beta^+ (E_act = 2*O_np*M_n/alpha)
-      - Channel III: Bernoulli-tidal / Plebanski E2 gamma lifetimes & parallel sum
+- Channel I  : Valley-to-crest WKB tunneling (centrifugal n & Coulomb alpha)
+- Channel II : Bulk-cavitation weak beta^- / beta^+ (E_act = 2*O_np*M_n/alpha)
+- Channel III: Isochoric core shear + AMT electric-wake E2 gamma lifetimes
     """
     c_fm_s = 2.99792458e23
     e4_0 = eng.alpha_immersion_eos(0.0)[0]
@@ -2455,7 +2450,6 @@ def run_stage4_continuum_halflife_mapper(eng, core_out):
     tin_17o = float(np.sum(1.0 / np.sqrt(2.0 * (qn_17o - ve_n[mp_n]) / mu_17o)) * dr_n) / c_fm_s
     t12_17o_n = np.log(2.0) * (2.0 * tin_17o) * np.exp(s2_17o)
 
-    # Folded A = 2 alpha-core interaction for heavy even-even G >= 22 alpha chain:
     rf, drf = eng.rf, eng.dr_f
     s_a2 = 0.75 * eng.b2
     ker_a = (rf[None, :] / (np.sqrt(np.pi * s_a2) * rf[:, None])) * (
@@ -2610,9 +2604,9 @@ def run_stage4_continuum_halflife_mapper(eng, core_out):
     ov2_3h, sig_3h = solve_3n_mirror_state_sigma()
     ov2_15, sig_15 = mirror_radial_ov_sigma(4, 1.60, True, 1, 0.5)
     ov2_17, sig_17 = mirror_radial_ov_sigma(4, 1.60, False, 2, 2.5)
-    ov2_39, sig_39 = mirror_radial_ov_sigma(10, 2.45, True, 2, 1.5)
-    ov2_41, sig_41 = mirror_radial_ov_sigma(10, 2.45, False, 3, 3.5)
-    
+    ov2_39, sig_39 = mirror_radial_ov_sigma(10, 2.32, True, 2, 1.5)
+    ov2_41, sig_41 = mirror_radial_ov_sigma(10, 2.32, False, 3, 3.5)
+
     e_act_mev = 2.0 * O_NP_MOD * M_N / ALPHA
     gf_cont = 1.0 / (np.sqrt(2.0) * (e_act_mev ** 2))
     k_emp_vud = 6144.5 / (0.97373 ** 2)
@@ -2643,7 +2637,7 @@ def run_stage4_continuum_halflife_mapper(eng, core_out):
         print(f"     {lbl} |   {qk:7.2f}   | {mf2:4.2f}  {mgt2:5.3f}  {sgs:6.4f} | "
               f"{tm:9.3e} s  {tx:9.3e} s  {tm / tx:4.2f}x | {ft_c:6.1f} s")
 
-   # --- 4C. Channel III: Isochoric Core Shear + AMT A^0_i E2 Lifetimes ---
+    # --- 4C. Channel III: Isochoric Core Shear + AMT A^0_i E2 Lifetimes ---
     rc_e2 = (np.arange(84) + 0.5) * (16.0 / 84.0)
     be2_17o, eg_17o_mev = isochoric_amt_be2_m05(
         eng, rc_e2, polyhedron_alpha(4, 1.60), core_out["16O"][1], {0: 1, 1: 1},
