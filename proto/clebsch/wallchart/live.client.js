@@ -55,16 +55,33 @@ function tubeMesh(Pt, N, M, radius) {
 const canvas = $("c");
 let gl = null, GLX = null;
 const TUBE = 1.15, COLOUR = { p: [0.93, 0.55, 0.27], n: [0.5, 0.68, 0.93] };
+// Compiling is started here and checked later: asking for the status at once would make the page wait for the driver
+// (over a second with a software GL), so the programs are polled each frame (KHR_parallel_shader_compile) and the
+// rest of the set-up (locations, meshes) runs when they are done.
+let glReady = false, parallel = null;
 function program(vs, fs) {
   const p = gl.createProgram();
+  p.shaders = [];
   for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
     const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-    gl.attachShader(p, s);
+    gl.attachShader(p, s); p.shaders.push(s);
   }
   gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
   return p;
+}
+function checkProgram(p) {
+  for (const s of p.shaders) if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+}
+function pollGL() {
+  if (glReady) return true;
+  if (parallel && !(gl.getProgramParameter(GLX.tubes, parallel.COMPLETION_STATUS_KHR) && gl.getProgramParameter(GLX.lines, parallel.COMPLETION_STATUS_KHR))) return false;
+  const t = performance.now();
+  checkProgram(GLX.tubes); checkProgram(GLX.lines);
+  finishGL(sys);
+  glReady = true;
+  (stats.startup ??= {}).finishGL = Math.round(performance.now() - t);
+  return true;
 }
 const VIEW = "uniform mat3 R; uniform vec2 scale; uniform float depth; uniform vec3 cen;" +
   "vec4 project(vec3 p){ vec3 q = R * (p - cen); float w = 1.0 - q.z / (depth * 3.0); return vec4(q.xy * scale, -q.z / depth * 0.9 * w, w); }";
@@ -93,8 +110,14 @@ function setupGL(sys) {
       o = vec4(c * clamp(0.86 + z * 0.3, 0.55, 1.15), 1.0); }`);
   const lines = program("#version 300 es\n" + VIEW + "in vec3 aP; in vec3 aC; out vec3 C; void main(){ C = aC; gl_Position = project(aP); }",
     "#version 300 es\nprecision mediump float; in vec3 C; out vec4 o; void main(){ o = vec4(C, 0.0); }");
+  GLX = { tubes, lines };
+  parallel = gl.getExtension("KHR_parallel_shader_compile");
+  return true;
+}
+function finishGL(sys) {
+  const { tubes, lines } = GLX;
   const [N, M] = sys.A <= 16 ? [200, 10] : sys.A <= 64 ? [120, 7] : sys.A <= 150 ? [80, 6] : [60, 5];
-  GLX = { tubes, lines, meshes: {}, u: {}, ul: {}, lbo: gl.createBuffer(), lvao: gl.createVertexArray(), L: new Float32Array(Math.max(1, sys.pairs.length) * 12) };
+  Object.assign(GLX, { meshes: {}, u: {}, ul: {}, lbo: gl.createBuffer(), lvao: gl.createVertexArray(), L: new Float32Array(Math.max(1, sys.pairs.length) * 12) });
   gl.bindVertexArray(GLX.lvao); gl.bindBuffer(gl.ARRAY_BUFFER, GLX.lbo); gl.bufferData(gl.ARRAY_BUFFER, GLX.L.byteLength, gl.DYNAMIC_DRAW);
   for (const [name, off] of [["aP", 0], ["aC", 12]]) { const l = gl.getAttribLocation(lines, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 24, off); }
   gl.bindVertexArray(null);
@@ -229,27 +252,31 @@ function draw(sys) {
 const fastPhase = () => (sys.model.kind === "spec" ? sys.omegaS * simTime : 0);
 
 // ------------------------------------------------------------------ the loop
-let sys = null, engine = null, clock = 0, simTime = 0, playing = true, last = 0, acc = 0, kickCount = 0, pendingKick = null, relax = null;
+// The page draws the latest state the worker sent and handles input; it never computes physics (live.worker.js).
+let sys = null, engine = null, clock = 0, simTime = 0, playing = true, last = 0, kickCount = 0, relaxLeft = 1, worker = null, ready = false;
 let modelId = "spec";
-const stats = { fps: 0, frames: 0, steps: 0, engine: "", reason: "", knots: 0, replicas: 1, frameMs: 0, model: "", realtime: 1 };
+const stats = { fps: 0, frames: 0, steps: 0, engine: "", reason: "", knots: 0, replicas: 1, frameMs: 0, model: "", realtime: 1, kicks: 0, startLabel: "", relaxSource: "" };
 const history = []; // [mean, sd, now] of the lockstep EMA over the replicas (or the one replica's value), per sample
 function spinOf(i, view) { const g = SW4 * i; return view[g + 12] * 2 * (view[g + 5] * view[g + 7] + view[g + 4] * view[g + 6]) + view[g + 13] * 2 * (view[g + 6] * view[g + 7] - view[g + 4] * view[g + 5]) + view[g + 14] * (1 - 2 * (view[g + 5] ** 2 + view[g + 6] ** 2)); }
-function applyControls() {
-  const m = sys.model, s = +$("noise").value, d = +$("damp").value;
-  P.temp = m.temp(s); P.gV = P.gW = m.gamma(d);
-  P.mu = m.gear(+$("gear").value) * Math.min(1, 4 / Math.max(4, sys.nC)); // placeholder, dense nuclei: keep the explicit step stable
-  P.gGear = m.kind === "spec" ? m.gear(+$("gear").value) : 0;
-  P.kickV = m.kickV * +$("kstr").value; P.kickW = m.kickW * +$("kstr").value;
-  P.spinOn = 1;
-  const sp = m.kind === "spec", T = P.temp;
+/** the sliders, sent to the worker when they change, and their meaning in the model's units next to them */
+let sentCtrl = "";
+function controls() {
+  return { noise: +$("noise").value, damp: +$("damp").value, gear: +$("gear").value, kstr: +$("kstr").value, speed: +$("speed").value, playing };
+}
+function syncControls() {
+  const c = controls(), key = JSON.stringify(c), m = sys.model, sp = m.kind === "spec";
+  if (key === sentCtrl) return;
+  sentCtrl = key; worker.postMessage({ type: "ctrl", c });
+  const T = m.temp(c.noise), g = m.gamma(c.damp), gear = m.gear(c.gear);
   $("noise-v").textContent = sp ? "T " + T.toFixed(2) + " MeV" + (Math.abs(T - 2.42) < 0.2 ? " ≈ pocket bath" : "") : "T " + T.toFixed(2);
-  $("damp-v").textContent = sp ? "γ " + P.gV.toFixed(3) + " c/fm" : "γ " + P.gV.toFixed(2);
-  $("gear-v").textContent = P.gGear > 0 || P.mu > 0 ? (sp ? P.gGear.toFixed(0) : P.mu.toFixed(1)) : "off";
-  $("kstr-v").textContent = sp ? "Δv " + P.kickV.toFixed(3) + " c" : "Δv " + P.kickV.toFixed(1);
+  $("damp-v").textContent = sp ? "γ " + g.toFixed(3) + " c/fm" : "γ " + g.toFixed(2);
+  $("gear-v").textContent = gear > 0 ? (sp ? gear.toFixed(0) : gear.toFixed(1)) : "off";
+  $("kstr-v").textContent = sp ? "Δv " + (m.kickV * c.kstr).toFixed(3) + " c" : "Δv " + (m.kickV * c.kstr).toFixed(1);
 }
 function kick(knot) {
-  if (relax) return;
-  pendingKick = { knot, id: ++kickCount }; stats.kicks = kickCount;
+  if (relaxLeft > 0) return;
+  worker.postMessage({ type: "kick", knot });
+  stats.kicks = ++kickCount;
   if (knot >= 0) flash[knot] = 1; else flash.fill(1, 0, sys.A);
   if (!playing) setPlaying(true);
 }
@@ -260,52 +287,55 @@ function loop(now) {
   frame(dtw);
   requestAnimationFrame(loop);
 }
-let P = null;
-/** Start the spec model from the nearest minimum of V: damped dynamics with the spin off, as dyn.py quench() does. */
-function startRelax() {
-  const m = sys.model;
-  relax = m.kind === "spec" ? { left: Math.round(m.relaxTime / m.h) } : null;
-  $("msg").textContent = relax ? "relaxing the placement to the nearest minimum of V …" : "";
-}
 function frame(dtw) {
   const t0 = performance.now();
-  applyControls();
-  const m = sys.model;
-  if (relax) {
-    // gradient-flow-like relaxation: no noise, no spin, strong damping; then the state becomes the new reset state
-    const p = { ...P, temp: 0, gV: m.relaxGamma, gW: m.relaxGamma, gGear: 0, spinOn: 0 };
-    const n = Math.min(relax.left, engine.kind === "CPU" ? 40 : 60);
-    if (n > 0) { if (engine.advance(n, p, null) > 0) relax.left -= n; }
-    else if (!engine.busy) finishRelax();
-  } else if (playing || pendingKick) {
-    acc += dtw * +$("speed").value * m.sps;
-    let n = Math.floor(acc);
-    n = Math.min(n, engine.kind === "CPU" ? 8 : 30);
-    if (pendingKick && n < 1) n = 1;
-    acc -= Math.floor(acc);
-    if (n > 0) {
-      const did = engine.advance(n, P, pendingKick);
-      if (did > 0) { pendingKick = null; simTime += did * P.dt; stats.steps += did; }
-      stats.realtime = stats.realtime * 0.9 + 0.1 * (did / Math.max(1, n));
-    }
-  }
+  syncControls();
+  if (!glReady && !pollGL()) return;
   for (let i = 0; i < sys.A; i++) flash[i] = Math.max(0, flash[i] - dtw * 1.6);
+  const td = performance.now();
   draw(sys);
+  if (stats.frames < 3) (stats.startup ??= {})["draw" + stats.frames] = Math.round(performance.now() - td);
   stats.frames++; stats.frameMs = performance.now() - t0;
   if (stats.frames % 6 === 0) hud();
 }
-function finishRelax() {
-  const v = engine.view, init = new Float32Array(sys.init), A = sys.A, kc = kindConstants();
-  for (let i = 0; i < A; i++) {
-    init.set(v.subarray(SW4 * i, SW4 * i + 3), SW4 * i); init.set(v.subarray(SW4 * i + 4, SW4 * i + 8), SW4 * i + 4);
-    init.fill(0, SW4 * i + 8, SW4 * i + 16);
-    const [w, x, y, z] = [v[SW4 * i + 4], v[SW4 * i + 5], v[SW4 * i + 6], v[SW4 * i + 7]], S = kc.per[sys.consts[4 * (CB + 4 * i + 3) + 2]].S;
-    init.set([S * 2 * (x * z + w * y), S * 2 * (y * z - w * x), S * (1 - 2 * (x * x + y * y))], SW4 * i + 16);
+/** messages of the worker: the state to draw, and how the start went */
+function onWorker(e) {
+  const m = e.data;
+  switch (m.type) {
+    case "ready":
+      engine.kind = m.engine; engine.R = m.replicas; stats.engine = m.engine; stats.reason = m.reason; stats.replicas = m.replicas;
+      for (const r of m.engine === "WebGPU" ? [1, 64, 256, 1024] : [1, 4, 8]) $("reps").add(new Option(r === 1 ? "1" : r + " (ensemble)", String(r)));
+      $("reps").value = String(m.replicas); ready = true;
+      break;
+    case "model": {
+      modelId = m.id; sys.model = MODELS[m.id]; sys.omegaS = m.omegaS; sys.nC = m.nC; sys.pairs = m.pairs;
+      if (glReady) GLX.L = new Float32Array(Math.max(1, m.pairs.length) * 12); if (glReady) gl.bindVertexArray(GLX.lvao); if (glReady) { gl.bindBuffer(gl.ARRAY_BUFFER, GLX.lbo); gl.bufferData(gl.ARRAY_BUFFER, GLX.L.byteLength, gl.DYNAMIC_DRAW); gl.bindVertexArray(null); }
+      engine.kind = m.engine; engine.R = m.replicas; stats.replicas = m.replicas; stats.model = m.id; stats.engine = m.engine; stats.reason = m.reason;
+      $("model-sel").value = m.id; history.length = 0; simTime = 0; sentCtrl = ""; flash.fill(0);
+      if (engine.obs.length !== 8 * m.replicas) engine.obs = new Float32Array(8 * m.replicas);
+      if (MODELS[m.id].kind === "spec") { relaxLeft = 1; stats.startLabel = ""; $("startinfo").textContent = "start: the placement as given; looking for a relaxed one …"; $("relaxbar").style.display = "block"; }
+      caption();
+      break;
+    }
+    case "progress":
+      relaxLeft = m.frac >= 1 ? 0 : 1; $("prog").value = m.frac; $("proglabel").textContent = m.text ? m.text + " (" + Math.round(m.frac * 100) + "%)" : "";
+      $("relaxbar").style.display = m.frac >= 1 || !m.text ? "none" : "block";
+      break;
+    case "relaxed":
+      relaxLeft = 0; stats.startLabel = m.label; stats.relaxSource = m.source; $("startinfo").textContent = m.label; $("relaxbar").style.display = "none";
+      break;
+    case "state":
+      if (m.seq !== undefined && m.seq < stepSeq) break;
+      engine.view = m.view; if (m.obs.length === engine.obs.length || true) engine.obs = m.obs;
+      simTime = m.simTime; stats.steps = m.steps; stats.realtime = m.realtime;
+      if (m.seq !== undefined && stepWaiter) { const w = stepWaiter; stepWaiter = null; w(); }
+      break;
+    case "selfTest": { const w = testWaiters.get(m.id); if (w) { testWaiters.delete(m.id); w(m.result); } break; }
+    case "error": $("msg").textContent = "The simulation stopped: " + m.message.split("\n")[0]; console.warn(m.message); window.liveError = m.message; break;
   }
-  relax = null;
-  engine.reset(init);
-  simTime = 0; history.length = 0; $("msg").textContent = "";
 }
+let stepSeq = 0, stepWaiter = null;
+const testWaiters = new Map();
 // ------------------------------------------------------------------ readout and plot
 function hud() {
   const o = engine.obs, R = engine.R, v = engine.view;
@@ -363,27 +393,17 @@ function caption() {
 }
 
 // ------------------------------------------------------------------ controls
-function setPlaying(on) { playing = on; $("play").textContent = on ? "pause" : "play"; }
-async function setReplicas(R) {
-  if (engine.kind === "WebGPU") engine.setup(R, sys); else { engine.dispose(); engine = new CpuEngine(sys, R); }
-  stats.replicas = engine.R; history.length = 0; simTime = 0; startRelax(); caption();
-  if (engine.R !== R) $("reps").value = String(engine.R);
+function setPlaying(on) { playing = on; $("play").textContent = on ? "pause" : "play"; sentCtrl = ""; }
+function setReplicas(R) {
+  history.length = 0; simTime = 0;
+  worker.postMessage({ type: "setReplicas", R });
 }
-/** a new model changes the pair lists and the constants, so the system and the engine are rebuilt */
-async function setModel(id) {
-  modelId = id; $("model-sel").value = id;
-  sys = buildSystem(NUC, MODELS[id]); P = makeParams(MODELS[id]); P.nA = sys.A;
-  for (const k of ["noise", "damp", "gear", "kstr"]) if (QS.has(k)) $(k).value = QS.get(k);
-  if (engine.kind === "WebGPU") engine.setup(engine.R, sys); else { engine.dispose(); engine = new CpuEngine(sys, engine.R); }
-  flash.fill(0); pendingKick = null; acc = 0; simTime = 0; history.length = 0;
-  startRelax(); caption();
-  history.length = 0;
-}
+function setModel(id) { worker.postMessage({ type: "setModel", id }); }
 function wire() {
   $("play").onclick = () => setPlaying(!playing);
   $("whatis").onclick = (e) => { e.preventDefault(); $("modeltext").style.display = $("modeltext").style.display === "block" ? "none" : "block"; };
   $("kall").onclick = () => kick(-1);
-  $("reset").onclick = () => { engine.reset(); simTime = 0; history.length = 0; flash.fill(0); pendingKick = null; acc = 0; };
+  $("reset").onclick = () => { worker.postMessage({ type: "reset" }); history.length = 0; flash.fill(0); };
   $("reps").onchange = () => setReplicas(+$("reps").value);
   $("model-sel").onchange = () => setModel($("model-sel").value);
   $("nuc").onchange = () => { if ($("nuc").value) location.href = "/live/" + $("nuc").value + location.search; };
@@ -414,83 +434,61 @@ function wire() {
   addEventListener("keydown", (e) => { if (e.code === "Space" && e.target === document.body) { e.preventDefault(); setPlaying(!playing); } });
 }
 
-// compare the two engines on the same start: the largest difference over the first replicas after n steps
-async function selfTest(n = 200, temp = 0.3, id = modelId) {
-  const model = MODELS[id], s = buildSystem(NUC, model), p = { ...makeParams(model), temp, gGear: model.kind === "spec" ? 5 : 0, gV: model.kind === "spec" ? 0.02 : 0.6, nA: s.A, nK: s.nK };
-  p.mu = 6;
-  // the placement has 90-degree pairs, where the spin-axis term jumps with the sign of e3_i.e3_j: start from a jittered copy,
-  // so that float rounding does not decide a branch
-  for (let i = 0; i < s.A; i++) {
-    const g = SW4 * i, v = [gauss(5, i * 8, 1), gauss(5, i * 8 + 1, 1), gauss(5, i * 8 + 2, 1)].map((x) => x * 0.12), a = Math.hypot(...v), h = 0.5 * a, k = a > 0 ? Math.sin(h) / a : 0;
-    for (let c = 0; c < 3; c++) s.init[g + c] += 0.05 * gauss(6, i * 8 + c, 1);
-    const q = [s.init[g + 4], s.init[g + 5], s.init[g + 6], s.init[g + 7]], r = [Math.cos(h), v[0] * k, v[1] * k, v[2] * k], o = [0, 0, 0, 0];
-    qmulJ(r, q, o);
-    const n = Math.hypot(...o); for (let c = 0; c < 4; c++) s.init[g + 4 + c] = o[c] / n;
-    const e = qrotJ(o.map((x) => x / n), [0, 0, 1], [0, 0, 0]), S = s.consts[4 * (CB + 4 * i + 2) + 3];
-    for (let c = 0; c < 3; c++) s.init[g + 16 + c] = S * e[c];
-  }
-  const out = { cpu: true, gpu: false, n, model: id, maxDiff: null, reason: fallbackReason };
-  const a = new CpuEngine(s, 2);
-  a.advance(n, { ...p }, { knot: 0, id: 1 });
-  let g = null;
-  try { g = await GpuEngine.create(s, 2); } catch (e) { out.reason = String(e.message ?? e); }
-  if (g) {
-    for (let done = 0; done < n;) {
-      const k = Math.min(50, n - done);
-      g.advance(k, { ...p }, done === 0 ? { knot: 0, id: 1 } : null); done += k;
-      while (g.busy) await new Promise((r) => setTimeout(r, 2));
-    }
-    out.gpu = true; let d = 0, scale = 0;
-    for (let i = 0; i < a.view.length; i++) { d = Math.max(d, Math.abs(a.view[i] - g.view[i])); scale = Math.max(scale, Math.abs(a.view[i])); }
-    let worst = [0, 0]; for (let i = 0; i < a.view.length; i++) { const dd = Math.abs(a.view[i] - g.view[i]); if (dd > worst[0]) worst = [dd, i]; }
-    out.worst = { knot: Math.floor(worst[1] / SW4), slot: worst[1] % SW4, cpu: a.view[worst[1]], gpu: g.view[worst[1]] };
-    out.maxDiff = d; out.scale = scale; out.cpuC = a.obs[1]; out.gpuC = g.obs[1]; g.dispose();
-  }
-  return out;
+// the engine comparison runs in the worker too
+let testId = 0;
+const selfTest = (n = 200, temp = 0.3, model = modelId) => new Promise((ok) => { const id = ++testId; testWaiters.set(id, ok); worker.postMessage({ type: "selfTest", id, n, temp, model }); });
+
+/** what the page needs of a nucleus before the worker has answered: the placement as given, drawn at once */
+function lightSystem(nuc) {
+  const T = nuc.trefoils, A = T.length;
+  const mean = [0, 1, 2].map((i) => T.reduce((s, t) => s + t.centre[i], 0) / A);
+  const parts = T.map((t) => ({ kind: t.kind, c: t.centre.map((x, i) => x - mean[i]), q: quatOf(t.frame), b: t.b_u, scale: t.scale_fm, rt: t.r_t_fm }));
+  const view = new Float32Array(A * SW4);
+  parts.forEach((p, i) => { view.set(p.c, i * SW4); view.set(p.q, i * SW4 + 4); });
+  return { A, parts, view, pairs: neighbourLists(parts, DCUT, KMAX).pairs, nC: 0, model: MODELS.placeholder, omegaS: 0.4139485541661126, R: Math.max(...parts.map((p) => Math.hypot(...p.c) + p.scale * 1.05)) };
 }
 
 async function main() {
   try {
+    sys = lightSystem(NUC);
     pickLine = {};
-    const first = buildSystem(NUC, MODELS.placeholder);
-    for (const part of first.parts) if (!pickLine[part.kind]) pickLine[part.kind] = trefoilLine(part.b, part.scale, SAMPLE);
+    for (const part of sys.parts) if (!pickLine[part.kind]) pickLine[part.kind] = trefoilLine(part.b, part.scale, SAMPLE);
     for (const id of PAPER) $("nuc").add(new Option(id, id, false, id === NUC.id));
     if (!PAPER.includes(NUC.id)) $("nuc").add(new Option(NUC.id, "", true, true), 0);
     $("nuc").value = PAPER.includes(NUC.id) ? NUC.id : "";
     $("l3d").href = NUC.source === "paper" ? "/3d/" + NUC.id + "/" : "/3d/zoo/nuc-" + NUC.Z + "-" + NUC.N + "/";
     for (const [id, m] of Object.entries(MODELS)) $("model-sel").add(new Option(m.title, id));
-    // default: the spec model where it is cheap enough (A <= 60 on the GPU), else the artistic one
-    sys = first;
-    const want = +(QS.get("replicas") || 1);
-    engine = await makeEngine(first, want);
-    const wantModel = QS.get("model") || (engine.kind === "WebGPU" ? (first.A <= 60 ? "spec" : "placeholder") : first.A <= 6 ? "spec" : "placeholder");
-    if (!setupGL(first)) { $("msg").textContent = "This browser has WebGL turned off, so the simulation cannot be drawn."; return; }
-    for (const r of engine.kind === "WebGPU" ? [1, 64, 256, 1024] : [1, 4, 8]) $("reps").add(new Option(r === 1 ? "1" : r + " (ensemble)", String(r)));
-    $("reps").value = String(engine.R);
-    stats.engine = engine.kind; stats.reason = fallbackReason; stats.knots = first.A; stats.replicas = engine.R;
-    await setModel(MODELS[wantModel] ? wantModel : "placeholder");
-    wire();
+    const tg = performance.now();
+    if (!setupGL(sys)) { $("msg").textContent = "This browser has WebGL turned off, so the simulation cannot be drawn."; return; }
+    // the placement as given is on screen from the first frame; the worker brings the physics when it is ready
+    stats.startup = { setupGL: Math.round(performance.now() - tg) };
+    engine = { kind: "…", R: 1, view: sys.view, obs: new Float32Array(8), busy: false };
+    stats.knots = sys.A;
     for (const k of ["noise", "damp", "gear", "speed", "kstr"]) if (QS.has(k)) $(k).value = QS.get(k);
     if (QS.get("play") === "0") setPlaying(false);
-    if (QS.get("record") === "1") {
+    worker = new Worker("/live.worker.js");
+    worker.onmessage = onWorker;
+    worker.onerror = (e) => { $("msg").textContent = "The simulation worker failed: " + e.message; window.liveError = e.message; };
+    const record = QS.get("record") === "1";
+    worker.postMessage({ type: "init", nuc: NUC, version: window.LIVE.version, qs: Object.fromEntries(QS), ctrl: controls(), manual: record });
+    wire();
+    if (record) {
       document.body.classList.add("clean");
-      // no clock of its own: record-live.ts steps it frame by frame, and waits for the GPU's answer before each picture
-      const idle = async () => { while (engine.busy) await new Promise((r) => setTimeout(r, 1)); };
-      window.step = async (dtw) => { await idle(); clock += dtw; yaw += dtw * 0.12; frame(dtw); await idle(); frame(0); };
+      // no clock of its own: record-live.ts steps it frame by frame, and waits for the worker's answer before each picture
+      window.step = async (dtw) => {
+        clock += dtw; yaw += dtw * 0.12; syncControls();
+        const seq = ++stepSeq;
+        await new Promise((ok) => { stepWaiter = ok; worker.postMessage({ type: "advance", dtw, seq }); });
+        frame(0);
+      };
     } else requestAnimationFrame(loop);
     window.live = {
-      stats, MODELS, selfTest, kick, CpuEngine, GpuEngine, buildSystem, makeParams, setModel, kindConstants, note: (t) => ($("note").textContent = t),
-      screenOf, setPlaying, P: () => P, sys: () => sys, engine: () => engine, relaxing: () => relax ? relax.left : 0, camera: (y, p) => { yaw = y; pitch = p; },
+      stats, MODELS, selfTest, kick, setPlaying, kindConstants: () => null, note: (t) => ($("note").textContent = t),
+      screenOf, P: () => null, sys: () => sys, engine: () => engine, relaxing: () => (ready ? relaxLeft : 1), camera: (y, p) => { yaw = y; pitch = p; },
+      worker: () => worker,
       knots: () => Array.from({ length: sys.A }, (_, i) => { const g = SW4 * i, v = engine.view; return { x: [v[g], v[g + 1], v[g + 2]], q: [...v.subarray(g + 4, g + 8)], w: [v[g + 12], v[g + 13], v[g + 14]], v: [v[g + 8], v[g + 9], v[g + 10]], phase: v[g + 3], spin: spinOf(i, v) }; }),
-      ready: true,
+      get ready() { return ready; },
     };
   } catch (e) { $("msg").textContent = "The simulation could not start: " + e.message; console.warn(e); window.liveError = String(e.stack ?? e); }
-}
-let fallbackReason = "";
-async function makeEngine(sys, R) {
-  if (QS.get("cpu") !== "1") {
-    try { return await GpuEngine.create(sys, R); } catch (e) { fallbackReason = String(e.message ?? e); }
-  } else fallbackReason = "?cpu=1";
-  return new CpuEngine(sys, Math.min(R, 8));
 }
 main();

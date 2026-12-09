@@ -339,6 +339,31 @@ try {
         const r = await gt.send("Runtime.evaluate", { expression: `live.selfTest(100, 0.3, '${model}')`, awaitPromise: true, returnByValue: true }).then((x: any) => x.result.value);
         check(r.gpu && r.maxDiff < 2e-3 * r.scale, `the GPU and CPU steps agree for ${model} (max difference ${r.maxDiff?.toExponential(1)} of ${r.scale?.toFixed(1)} after 100 steps)`);
       }
+      // start-up: the main thread never waits for physics (no long task over 50 ms), with and without a cached relaxed placement
+      const probe = `window.__long = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__long.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: "longtask", buffered: true });`;
+      for (const [what, query] of [["on the GPU, relaxing in the worker", "live/12C?cache=0"], ["on the CPU fallback, relaxing in the worker", "live/4He?cpu=1&cache=0"], ["with the default start", "live/4He"]]) {
+        const st = await gbrowser.openTab();
+        await st.send("Page.addScriptToEvaluateOnNewDocument", { source: probe });
+        await st.send("Page.navigate", { url: BASE + query });
+        await st.until("window.live?.ready", `/live start-up ${what}`);
+        let bar = false;
+        for (let i = 0; i < 150 && !(await st.js("live.relaxing() === 0 && live.stats.steps > 20")); i++) { if (await st.js("document.getElementById('relaxbar').style.display === 'block'")) bar = true; await Bun.sleep(100); }
+        await Bun.sleep(1500);
+        const long = await st.js("window.__long");
+        check(await st.js("live.relaxing() === 0 && live.stats.steps > 20"), `start-up ${what}: the simulation runs`);
+        if (query.includes("cache=0")) check(bar && (await st.js("live.stats.startLabel")).includes("relaxed in your browser"), `start-up ${what}: shows a progress bar, then says it relaxed here`);
+        check(long.every((x: number[]) => x[1] <= 50), `start-up ${what}: no long task over 50 ms on the main thread (${long.length ? long.map((x: number[]) => x[1] + " ms").join(", ") : "none"})`);
+        check(st.errors.length === 0, `start-up ${what}: no errors ${st.errors.join(" | ")}`);
+        await st.close();
+      }
+      const cached = (await fetch(BASE + "live/relaxed/nuc-2-1.json")).ok;
+      if (cached) {
+        const st = await gbrowser.openTab();
+        await st.send("Page.navigate", { url: BASE + "live/3He" });
+        await st.until("window.live?.ready && live.relaxing() === 0", "3He from the cache");
+        check((await st.js("live.stats.startLabel")).includes("relaxed by us"), "a cached relaxed placement is used and labelled (3He)");
+        await st.close();
+      } else console.log("skip the cached-start check: data/live-relaxed has no 3He");
       await gt.js("live.kick(0)");
       await gt.until("live.stats.kicks >= 1", "a kick on the GPU");
       await Bun.sleep(800);

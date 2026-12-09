@@ -28,3 +28,4 @@ __pycache__/
 # Trefoil zoo rounds (zoo.py): ~100 MB per round, regenerable from data/zoo/state/
 /proto/clebsch/wallchart/data/zoo/
 /proto/clebsch/wallchart/data/zoo-blocks/
+/proto/clebsch/wallchart/data/live-relaxed/

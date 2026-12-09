@@ -565,6 +565,76 @@ function jsSpecPair(S, stn, pout, rep, i, k, P, sys) {
   Fx += (vC / dc2) * dcx; Fy += (vC / dc2) * dcy; Fz += (vC / dc2) * dcz;
   pout[o] = Fx; pout[o + 1] = Fy; pout[o + 2] = Fz; pout[o + 3] = 0.5 * (V + vC); pout[o + 4] = tx; pout[o + 5] = ty; pout[o + 6] = tz;
 }
+/** The same as jsSpecPair, for the pair (i, j) once: fills the slot of i and the slot of j (the GPU computes both ordered pairs). */
+const FBX = new Float64Array(18), FBY = new Float64Array(18), FBZ = new Float64Array(18), GBX = new Float64Array(18), GBY = new Float64Array(18), GBZ = new Float64Array(18);
+function jsSpecPairSym(S, stn, pout, rep, i, k, P, sys) {
+  const A = P.nA, ni = (rep * A + i) * P.nK + k, jf = sys.nbr[4 * (i * P.nK + k)];
+  const j = jf, nj = (rep * A + j) * P.nK + sys.rev[i * P.nK + k], oi = 8 * ni, oj = 8 * nj, C = sys.consts;
+  const gi = IDX(rep, i, A), gj = IDX(rep, j, A), si = rep * A + i, sj = rep * A + j;
+  const rti = C[4 * (CB + 4 * i + 3)], dsi = C[4 * (CB + 4 * i + 3) + 1], ki = C[4 * (CB + 4 * i + 3) + 2];
+  const rtj = C[4 * (CB + 4 * j + 3)], dsj = C[4 * (CB + 4 * j + 3) + 1], kj = C[4 * (CB + 4 * j + 3) + 2];
+  const sig2 = rti * rti + rtj * rtj, rsum = rti + rtj, fac = (dsi * dsj) / (4 * Math.PI * 3);
+  const xi = S[gi], yi = S[gi + 1], zi = S[gi + 2], xj = S[gj], yj = S[gj + 1], zj = S[gj + 2];
+  const e3 = (g) => { const qw = S[g + 4], qx = S[g + 5], qy = S[g + 6], qz = S[g + 7]; return [2 * (qx * qz + qw * qy), 2 * (qy * qz - qw * qx), 1 - 2 * (qx * qx + qy * qy)]; };
+  const ei = e3(gi), ej = e3(gj), s = ei[0] * ej[0] + ei[1] * ej[1] + ei[2] * ej[2];
+  const like = ki === kj ? 1 : 0, pp = ki === 1 && kj === 1 ? 1 : 0;
+  const cS = -G_S + C_FB * Math.max(0, -s) + P.pauli * G_S * 0.5 * (1 + s) * like;
+  const kw = P.kw / 3, rg = GEAR_RG * rsum, gg = P.gGear, E2 = R_E * R_E;
+  const vix = S[gi + 8], viy = S[gi + 9], viz = S[gi + 10], wix = S[gi + 12], wiy = S[gi + 13], wiz = S[gi + 14];
+  const vjx = S[gj + 8], vjy = S[gj + 9], vjz = S[gj + 10], wjx = S[gj + 12], wjy = S[gj + 13], wjz = S[gj + 14];
+  let Fx = 0, Fy = 0, Fz = 0, tx = 0, ty = 0, tz = 0, ux = 0, uy = 0, uz = 0, V = 0, sumS = 0;
+  for (let t = 0; t < 3; t++) {
+    FBX.fill(0); FBY.fill(0); FBZ.fill(0); GBX.fill(0); GBY.fill(0); GBZ.fill(0);
+    for (let a = 0; a < 18; a++) {
+      const ia = ((si * 54) + t * 18 + a) * 6, Xax = stn[ia], Xay = stn[ia + 1], Xaz = stn[ia + 2], Tax = stn[ia + 3], Tay = stn[ia + 4], Taz = stn[ia + 5];
+      const armx = Xax - xi, army = Xay - yi, armz = Xaz - zi;
+      const uix = vix + wiy * armz - wiz * army, uiy = viy + wiz * armx - wix * armz, uiz = viz + wix * army - wiy * armx;
+      let Fax = 0, Fay = 0, Faz = 0, Gx = 0, Gy = 0, Gz = 0;
+      for (let b = 0; b < 18; b++) {
+        const ib = ((sj * 54) + t * 18 + b) * 6, dx = Xax - stn[ib], dy = Xay - stn[ib + 1], dz = Xaz - stn[ib + 2];
+        const Tbx = stn[ib + 3], Tby = stn[ib + 4], Tbz = stn[ib + 5];
+        const r2 = dx * dx + dy * dy + dz * dz, u = r2 + sig2, d = Math.sqrt(u), g = E2 / (u + E2);
+        const fS = (g * Math.exp(-d / R_2PI)) / d, fM = (g * Math.exp(-d / R_PI)) / d;
+        const base = -1 / (u + E2) - 0.5 / u, fSp = fS * (base - 0.5 / (d * R_2PI)), fMp = fM * (base - 0.5 / (d * R_PI));
+        const td = Tax * Tbx + Tay * Tby + Taz * Tbz, r = Math.sqrt(Math.max(r2, 1e-30)), pen = Math.max(rsum - r, 0);
+        V += fac * (cS * fS - G_M * td * fM + G_B / (u * u)) + kw * 0.5 * pen * pen;
+        const dvdu = fac * (cS * fSp - G_M * td * fMp - (2 * G_B) / (u * u * u)) - (kw * pen) / (2 * r), m = -2 * dvdu;
+        let fx = m * dx, fy = m * dy, fz = m * dz;
+        if (gg > 0) {
+          const wgt = Math.max(1 - r / rg, 0) / 3;
+          if (wgt > 0) {
+            const ajx = stn[ib] - xj, ajy = stn[ib + 1] - yj, ajz = stn[ib + 2] - zj;
+            const vrx = uix - (vjx + wjy * ajz - wjz * ajy), vry = uiy - (vjy + wjz * ajx - wjx * ajz), vrz = uiz - (vjz + wjx * ajy - wjy * ajx);
+            const dn = (vrx * dx + vry * dy + vrz * dz) / (r * r), kk = -gg * wgt;
+            fx += kk * (vrx - dn * dx); fy += kk * (vry - dn * dy); fz += kk * (vrz - dn * dz);
+          }
+        }
+        Fax += fx; Fay += fy; Faz += fz;
+        FBX[b] -= fx; FBY[b] -= fy; FBZ[b] -= fz;
+        const c = fac * G_M * fM;
+        Gx += c * Tbx; Gy += c * Tby; Gz += c * Tbz;
+        GBX[b] += c * Tax; GBY[b] += c * Tay; GBZ[b] += c * Taz;
+        sumS += fS;
+      }
+      Fx += Fax; Fy += Fay; Fz += Faz;
+      tx += army * Faz - armz * Fay + Tay * Gz - Taz * Gy; ty += armz * Fax - armx * Faz + Taz * Gx - Tax * Gz; tz += armx * Fay - army * Fax + Tax * Gy - Tay * Gx;
+    }
+    for (let b = 0; b < 18; b++) {
+      const ib = ((sj * 54) + t * 18 + b) * 6, armx = stn[ib] - xj, army = stn[ib + 1] - yj, armz = stn[ib + 2] - zj, Tbx = stn[ib + 3], Tby = stn[ib + 4], Tbz = stn[ib + 5];
+      ux += army * FBZ[b] - armz * FBY[b] + Tby * GBZ[b] - Tbz * GBY[b]; uy += armz * FBX[b] - armx * FBZ[b] + Tbz * GBX[b] - Tbx * GBZ[b]; uz += armx * FBY[b] - army * FBX[b] + Tbx * GBY[b] - Tby * GBX[b];
+    }
+  }
+  sumS *= fac;
+  const dcs = -C_FB * (s < 0 ? 1 : 0) + 0.5 * P.pauli * G_S * like;
+  const cx = ei[1] * ej[2] - ei[2] * ej[1], cy = ei[2] * ej[0] - ei[0] * ej[2], cz = ei[0] * ej[1] - ei[1] * ej[0];
+  tx -= dcs * sumS * cx; ty -= dcs * sumS * cy; tz -= dcs * sumS * cz;
+  ux += dcs * sumS * cx; uy += dcs * sumS * cy; uz += dcs * sumS * cz;
+  const dcx = xi - xj, dcy = yi - yj, dcz = zi - zj, dc2 = dcx * dcx + dcy * dcy + dcz * dcz + R2_EP, vC = (pp * ALPHA * HBAR_C) / Math.sqrt(dc2);
+  Fx += (vC / dc2) * dcx; Fy += (vC / dc2) * dcy; Fz += (vC / dc2) * dcz;
+  const ve = 0.5 * (V + vC);
+  pout[oi] = Fx; pout[oi + 1] = Fy; pout[oi + 2] = Fz; pout[oi + 3] = ve; pout[oi + 4] = tx; pout[oi + 5] = ty; pout[oi + 6] = tz; pout[oi + 7] = 0;
+  pout[oj] = -Fx; pout[oj + 1] = -Fy; pout[oj + 2] = -Fz; pout[oj + 3] = ve; pout[oj + 4] = ux; pout[oj + 5] = uy; pout[oj + 6] = uz; pout[oj + 7] = 0;
+}
 const qmulJ = (a, b, o) => {
   const w = a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3], x = a[0] * b[1] + a[1] * b[0] + a[2] * b[3] - a[3] * b[2];
   const y = a[0] * b[2] - a[1] * b[3] + a[2] * b[0] + a[3] * b[1], z = a[0] * b[3] + a[1] * b[2] - a[2] * b[1] + a[3] * b[0];
@@ -676,7 +746,10 @@ function neighbourLists(parts, cut, cap) {
   const nK = Math.max(1, ...deg), idx = new Float32Array(A * nK * 4), cnt = new Int32Array(A * nK).fill(-1);
   for (let n = 0; n < A * nK; n++) idx[4 * n] = -1;
   list.forEach((l, i) => l.forEach(([j, d], k) => { idx[4 * (i * nK + k)] = j; idx[4 * (i * nK + k) + 1] = d; cnt[i * nK + k] = j; }));
-  return { nK, nbr: idx, cnt, pairs: kept };
+  // rev[i * nK + k] = the slot of i in the list of its k-th neighbour (the CPU computes each pair once and fills both slots)
+  const rev = new Int32Array(A * nK).fill(-1);
+  for (let i = 0; i < A; i++) for (let k = 0; k < nK; k++) { const j = cnt[i * nK + k]; if (j >= 0) for (let kk = 0; kk < nK; kk++) if (cnt[j * nK + kk] === i) rev[i * nK + k] = kk; }
+  return { nK, nbr: idx, cnt, pairs: kept, rev };
 }
 /** Everything the engines share: placement, constants, neighbour lists (built once from the placement). */
 function buildSystem(nuc, model) {
@@ -697,7 +770,7 @@ function buildSystem(nuc, model) {
     init.set([S * 2 * (x * z + w * y), S * 2 * (y * z - w * x), S * (1 - 2 * (x * x + y * y))], i * SW * 4 + 16);
   });
   const R = Math.max(...parts.map((p) => Math.hypot(...p.c) + p.scale * 1.05));
-  return { model, A, nK: inter.nK, nbr: inter.nbr, nC: contact.nK, cnb: contact.cnt, parts, consts, init, R, pairs: contact.pairs, maxDeg: Math.max(1, ...contact.cnt.length ? [contact.nK] : [1]), omegaS: kc.omegaS };
+  return { model, A, nK: inter.nK, nbr: inter.nbr, rev: inter.rev, nC: contact.nK, cnb: contact.cnt, parts, consts, init, R, pairs: contact.pairs, maxDeg: Math.max(1, ...contact.cnt.length ? [contact.nK] : [1]), omegaS: kc.omegaS };
 }
 
 // ================================================================== parameters, shared by both engines
@@ -740,7 +813,7 @@ class CpuEngine {
     const A = this.sys.A, sys = this.sys;
     Object.assign(p, { nA: A, nK: sys.nK, nR: this.R, nC: sys.nC });
     for (let i = 0; i < A; i++) jsStations(this.a, this.stn, 0, i, p, sys);
-    for (let i = 0; i < A; i++) for (let k = 0; k < sys.nK; k++) jsSpecPair(this.a, this.stn, this.pout, 0, i, k, p, sys);
+    this.pout.fill(0); for (let i = 0; i < A; i++) for (let k = 0; k < sys.nK; k++) if (sys.nbr[4 * (i * sys.nK + k)] > i) jsSpecPairSym(this.a, this.stn, this.pout, 0, i, k, p, sys);
     return Array.from({ length: A }, (_, i) => { const s = new Float64Array(7); for (let k = 0; k < sys.nK; k++) { const o = 8 * (i * sys.nK + k); for (let c = 0; c < 3; c++) { s[c] += this.pout[o + c]; s[3 + c] += this.pout[o + 4 + c]; } s[6] += this.pout[o + 3]; } return s; });
   }
   advance(n, p, kick) {
@@ -752,7 +825,7 @@ class CpuEngine {
         for (let r = 0; r < R; r++) for (let i = 0; i < A; i++) jsStep(this.a, this.b, r, i, p, sys);
       } else {
         for (let r = 0; r < R; r++) for (let i = 0; i < A; i++) jsStations(this.a, this.stn, r, i, p, sys);
-        for (let r = 0; r < R; r++) for (let i = 0; i < A; i++) for (let k = 0; k < sys.nK; k++) jsSpecPair(this.a, this.stn, this.pout, r, i, k, p, sys);
+        this.pout.fill(0); for (let r = 0; r < R; r++) for (let i = 0; i < A; i++) for (let k = 0; k < sys.nK; k++) if (sys.nbr[4 * (i * sys.nK + k)] > i) jsSpecPairSym(this.a, this.stn, this.pout, r, i, k, p, sys);
         for (let r = 0; r < R; r++) for (let i = 0; i < A; i++) jsSpecIntegrate(this.a, this.b, this.pout, r, i, p, sys);
       }
       [this.a, this.b] = [this.b, this.a];
