@@ -71,7 +71,7 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
   ilk.py across  PKG SENTENCE         a lens: each column of a sentence with its law, evidence and implementations
   ilk.py check   PKG [--col C] [--fresh] the glossing checker: every implementation against its \\law, over its \\ev
   ilk.py build   PKG                  publish bin/<platform>/ (libraries, demo programs) from checked cells only
-  ilk.py prove   PKG [--col C]        run Lean (ilk/lean, stdlib only) on the package's *.ilk.lean files; no ledger writes
+  ilk.py prove   PKG [--col C]        run Lean on laws/<col>.ilk.lean + impl/<tier>/<col>.ilk.lean (ilk/lean library); no ledger
   ilk.py cap     PKG                  static cage lint of every CPU-tier assembly cell (objdump; AArch64, x86-64)
   ilk.py bud     PKG                  measure every \\bud workload warm; compare with the budget
   ilk.py profile PKG ID...            a lens: time every bound cell inside real decisions (golden item ids)
@@ -406,7 +406,8 @@ def discover(prog: Program):
     names = sorted({p.name for p in impl.iterdir() if p.is_dir()} | set(shared))
     for name in names:
         d = impl / name
-        files = sorted(f for f in d.iterdir() if f.is_file() and not f.name.startswith(".")) if d.is_dir() else []
+        files = sorted(f for f in d.iterdir() if f.is_file() and not f.name.startswith(".")
+                       and not f.name.endswith(PROOF_EXT)) if d.is_dir() else []   # proofs are never sources
         support = [f for f in files if f.name.startswith("_")]
         srcs = [f for f in files if not f.name.startswith("_") and f.suffix not in DOC_EXT]
         dirs = ([d] if d.is_dir() else []) + [x for T in shared.get(name, []) for x in T.dirs]
@@ -717,6 +718,7 @@ def across(prog: Program, sentence: str) -> str:
 
 # ----------------------------------------------------------------------------------------------- the generated ABI
 
+PROOF_EXT = ".ilk.lean"                         # formal laws (laws/) and proofs (impl/<tier>/): read only by `ilk prove`
 HERE = Path(__file__).resolve().parent         # the tool: ilk.py, its helpers and the headers it vendors
 VK_INCLUDE = HERE / "third_party" / "vulkan-headers-1.4.363" / "include"
 ROOT: "Path | None" = None                      # the package root parse() last read: build/, ledger.json
@@ -1333,7 +1335,7 @@ def unit_sources(prog) -> list:
     """The files under impl/ a unit's identity holds: every file, except a tier's own docs (impl/<tier>/*.md, *.txt
     not starting with _, which discover ignores) that no hashed file includes. A doc a source does include is an
     input and stays. Files in subfolders are kept: no rule here says what reads them."""
-    every = sorted(p for p in (prog.path / "impl").rglob("*") if p.is_file())
+    every = sorted(p for p in (prog.path / "impl").rglob("*") if p.is_file() and not p.name.endswith(PROOF_EXT))
     docs = {f for f in every if f.suffix in DOC_EXT and not f.name.startswith("_") and f.parent.parent == prog.path / "impl"}
     used = set(closure(prog, [f for f in every if f not in docs]))
     own = [f for f in every if f not in docs or f in used]
