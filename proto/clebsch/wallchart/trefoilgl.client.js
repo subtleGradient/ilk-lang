@@ -539,7 +539,8 @@ void main() { o = vec4(vec3(0.35, 0.75, 1.0) * A * gain, 0.0); }`;
       dirty = false;
       stats.fps += (1000 / Math.max(since, 1) - stats.fps) * 0.1;
       // governor: count late frames (the rung's cadence missed by 40 %); ignore the warm-up, hitches and the first frames after a change
-      if (pinned || drawn < 12 || since > 300) return;
+      // a gap of over 2 s is the tab coming back, not slowness; slower frames than that count as late, or a very slow device would never step down
+      if (pinned || drawn < 12 || since > 2000) return;
       sinceChange++;
       const late = since > interval * 1.4 + 1;
       if (late) lateIn++;
