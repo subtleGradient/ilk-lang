@@ -159,7 +159,7 @@ const quat = TrefoilGL.quatOf;
 const poke = () => (loop ? loop.invalidate() : draw({ res: 1, lod: 1 }));
 function legend() {
   $("key").innerHTML = gfx.colourMode === "flow"
-    ? '<span class="sw" style="background:#ff7519"></span>vorticity along the spin (mostly protons)<span class="sw" style="background:#1fa0ff"></span>against it (mostly neutrons) · lightness = surface speed · stripes run with the flow · colouring OURS (dynamics/SPEC.md §8, unratified) · '
+    ? '<span class="sw" style="background:#ff7519"></span>vorticity along the spin<span class="sw" style="background:#1fa0ff"></span>against it · hue sign set per kind (σ = +1 proton, −1 neutron, taken from the label, not derived from the flow) · lightness = surface speed · stripes run with the flow · colouring OURS, SPEC §8 draft 1, unratified · '
     : '<span class="sw" style="background:#db8c4d"></span>proton<span class="sw" style="background:#8fa8cc"></span>neutron · ';
 }
 function build() {
