@@ -36,7 +36,8 @@ def main() -> int:
         print(r.stdout + r.stderr)
         print("FAIL the bias law's machine-level statement does not type-check against the model")
         return 1
-    print("PASS the bias law's shapes (pre, footprint, functional, returns) instantiate from a run of the model")
+    print("PASS type-check only (law label: draft): the bias law's shapes (pre, footprint, functional, returns) "
+          "instantiate from a run of the model. Nothing is proved.")
     return 0
 
 

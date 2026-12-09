@@ -18,5 +18,5 @@ if [ -z "$out" ] || echo "$out" | grep -qv "depends on axioms: \[propext, Quot.s
   echo "FAIL test/A64Kernel.lean: an error, or an axiom beyond propext and Quot.sound"
   exit 1
 fi
-echo "PASS kernel: $(echo "$out" | wc -l) rfl facts and definitions, axioms propext and Quot.sound only"
+echo "PASS kernel: $(echo "$out" | wc -l) closed rfl facts and definitions, axioms propext and Quot.sound only (no law is proved)"
 python3 test/hook_check.py

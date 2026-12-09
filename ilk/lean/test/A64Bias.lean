@@ -406,4 +406,5 @@ def main (args : List String) : IO UInt32 := do
     let f ← checkFaults c
     IO.println s!"PASS {f} fault cases on {c.name}"
   | none => throw (IO.userError "no case large enough for the fault tests")
+  IO.println s!"What this shows: the model agrees with objdump and with the NumPy reference on {cases.size} inputs of one cell. It is a test of the model, not a proof about the cell, and the model is not yet diff-tested against hardware."
   return 0
