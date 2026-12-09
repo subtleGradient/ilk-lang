@@ -121,7 +121,7 @@ function geometry(t) {
 const canvas = $("c");
 let rebuild = () => {};
 // the shared renderer; none when WebGL2 is off, and then the captured picture stands in
-const gfx = typeof TrefoilGL === "undefined" ? null : TrefoilGL.create(canvas, { preserve: capture, hdr: capture ? "off" : params.get("hdr") || "auto", colour: capture ? "kind" : params.get("colour") || "flow" });
+const gfx = typeof TrefoilGL === "undefined" ? null : TrefoilGL.create(canvas, { preserve: capture, hdr: capture ? "off" : params.get("hdr") || "auto", colour: capture ? "kind" : params.get("colour") || "flow", iconic: !capture });
 function noWebGL() {
   // the captured picture of the default architecture stands in
   const img = new Image();
@@ -159,7 +159,7 @@ const quat = TrefoilGL.quatOf;
 const poke = () => (loop ? loop.invalidate() : draw({ res: 1, lod: 1 }));
 function legend() {
   $("key").innerHTML = gfx.colourMode === "flow"
-    ? '<span class="sw" style="background:#ff7519"></span>vorticity along the spin<span class="sw" style="background:#1fa0ff"></span>against it · hue sign set per kind (σ = +1 proton, −1 neutron, taken from the label, not derived from the flow) · lightness = surface speed · stripes run with the flow · colouring OURS, SPEC §8 draft 1, unratified · '
+    ? '<span class="sw" style="background:#ff7519"></span>vorticity along the spin<span class="sw" style="background:#1fa0ff"></span>against it · hue sign set per kind (σ = +1 proton, −1 neutron, taken from the label, not derived from the flow) · lightness = surface speed · stripes run with the flow · small knots are iconic (one colour by kind, an outline), mid-size ones show 3 chevrons, fine stripes only when large · colouring OURS, SPEC §8 draft 1, unratified · '
     : '<span class="sw" style="background:#db8c4d"></span>proton<span class="sw" style="background:#8fa8cc"></span>neutron · ';
 }
 function build() {

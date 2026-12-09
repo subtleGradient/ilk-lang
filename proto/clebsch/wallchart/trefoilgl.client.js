@@ -40,9 +40,9 @@ layout(location=5) in vec4 i2;         // b, tube radius, deformation envelope, 
 layout(location=6) in vec4 i3;         // kind mix 0 = proton 1 = neutron, glow, speed, spin
 layout(location=7) in vec4 i4;         // shade
 uniform mat3 R; uniform vec2 scale; uniform vec2 zw;       // zw = (depth slope, perspective slope)
-uniform float time, zInv, flatView, ringStep, pullN, usePull;
+uniform float time, zInv, flatView, ringStep, pullN, usePull, cssPx;
 uniform sampler2D pullTex;
-out vec3 vN; out vec3 vU; out float vZ; out vec4 vFlow; out vec3 vK;
+out vec3 vN; out vec3 vU; out float vZ; out vec4 vFlow; out vec3 vK; out float vW;
 const float R0 = ${R0.toFixed(1)}, AA = ${AA.toFixed(1)}, TAU = 6.28318530718, B0 = ${B0};
 vec3 gc; vec4 gq; float gb, glam, genv, gph;
 vec3 qrot(vec4 q, vec3 v) { vec3 t = 2.0 * cross(q.xyz, v); return v + q.w * t + cross(q.xyz, t); }
@@ -124,6 +124,7 @@ void main() {
   vN = R * o; vU = a_u; vZ = q.z * zInv * (1.0 - flatView);
   vFlow = flowOf(a_f, T, o, centre - gc, qrot(gq, vec3(0.0, 0.0, 1.0)), 1.0 - 2.0 * i3.x, i3.z);
   vK = vec3(i3.x, i3.y, i4.x);
+  vW = 2.0 * i2.y * cssPx;                      // the tube's width on screen in CSS pixels: what picks the tier of detail
 }`;
 
   const FS = `#version 300 es
@@ -132,9 +133,16 @@ uniform vec3 colP, colN;
 uniform vec4 sh1;   // diffuse base, diffuse gain, specular gain, specular power
 uniform vec4 sh2;   // depth shade: a, b, lo, hi
 uniform vec4 sh3;   // bands, rim, streak, shade applies to the glint (0/1)
-uniform float time, flowMode, hdr, motion;
-in vec3 vN; in vec3 vU; in float vZ; in vec4 vFlow; in vec3 vK;
+uniform float time, flowMode, hdr, motion, iconic;
+in vec3 vN; in vec3 vU; in float vZ; in vec4 vFlow; in vec3 vK; in float vW;
 out vec4 o;
+// one band-limited sawtooth stripe layer: its edge is one pixel wide and its contrast fades to the mean as it nears one cycle per two pixels
+float layer(float ph, out float hd) {
+  float fw = fwidth(ph), e = clamp(fw * 1.2, 0.02, 0.5), keep = 1.0 - smoothstep(0.18, 0.40, fw), sp = fract(ph);
+  float cut = 1.0 - smoothstep(1.0 - e, 1.0, sp), rise = smoothstep(0.0, max(0.62, 4.0 * e), sp);
+  hd = keep * smoothstep(0.55, 0.88, sp) * cut;
+  return mix(0.45, rise * cut, keep);
+}
 void main() {
   vec3 n = normalize(vN), L = normalize(vec3(-0.5, 0.6, 0.65));
   float diff = max(dot(n, L), 0.0);
@@ -142,31 +150,45 @@ void main() {
   float rr = 1.0 - abs(n.z), rim = rr * rr * sqrt(rr);
   float shade = clamp(sh2.x + vZ * sh2.y, sh2.z, sh2.w) * vK.z;
   vec3 kind = mix(colP, colN, vK.x);
-  vec3 col; float glint = 1.0;
+  vec3 col;
+  // Semantic level of detail, by the tube's width on screen (CSS px): iconic when small, detailed when large, cross-faded, never popping.
+  //   icon     (< ~5 px)  flat colour by kind, a dark outline, no texture, no direction cue
+  //   readable (5 - 12)   simple shading, a few big chevrons for the direction of the flow
+  //   detail   (> ~14)    the full flow colouring: hue along the knot, speed lightness, six stripes per knot
+  float iconMix = iconic * (1.0 - smoothstep(4.0, 7.0, vW));
+  float stripeAmt = mix(1.0, smoothstep(4.5, 8.5, vW), iconic);
+  float detailMix = mix(1.0, smoothstep(10.0, 18.0, vW), iconic);
   vec3 body, extra = vec3(0.0);
+  float sig = 1.0 - 2.0 * vK.x;                       // +1 proton, -1 neutron (the label)
+  float lighting = mix(sh1.x + sh1.y * diff, 0.8, 0.6 * iconMix);
   if (flowMode < 0.5) {
     // copper proton, silver neutron
     float band = 1.0 - sh3.x + sh3.x * (0.86 + 0.14 * smoothstep(-0.3, 0.9, sin(6.2831853 * (vU.y * 2.0 + vU.x * 24.0) - time * 5.0)));
     float streak = pow(0.5 + 0.5 * sin(6.2831853 * (vU.x * 3.0) - time * 2.2), 10.0);
-    body = kind * (sh1.x + sh1.y * diff) * band;
-    extra = kind * rim * sh3.y * (0.45 + vK.y) + kind * streak * sh3.z * (0.18 + 0.5 * vK.y);
+    body = kind * lighting * mix(1.0, band, detailMix);
+    extra = kind * rim * sh3.y * (0.45 + vK.y) + kind * streak * sh3.z * (0.18 + 0.5 * vK.y) * detailMix;
   } else {
     // flow colour (dynamics/SPEC.md section 8): warm / cool = the sign of the vorticity along the spin axis, lightness = surface speed,
-    // stripes that run along +T with a shear between the two sides of the tube
-    float hh = vFlow.x, lit = vFlow.y, kk = vFlow.z, fast = vFlow.w;
+    // stripes that run along +T with a shear between the two sides of the tube. At icon size the hue is the knot's kind sign alone.
+    float hh = mix(vFlow.x, sig * 0.85, iconMix), lit = mix(vFlow.y, 0.95, iconMix), kk = vFlow.z, fast = vFlow.w;
     vec3 warm = vec3(1.0, 0.46, 0.10), cool = vec3(0.12, 0.62, 1.0);
     vec3 hue = mix(vec3(0.80, 0.82, 0.86), hh < 0.0 ? cool : warm, smoothstep(0.0, 0.6, abs(hh)));
     hue = mix(hue, kind, 0.08);                       // a faint cue of the kind remains
-    // stripe phase 2pi [N s/L + theta/2pi - f t] + 2pi c_k k t : N = 6, f = 0.5 /s, c_k = 0.3 (OURS display choices); s/L is the arc length
-    // fraction, theta the tube angle of the mesh (its own frame, not exactly the Frenet N), and one helical handedness for both kinds.
-    // The profile ramps up slowly and is cut off sharply: an arrow head that leads along the flow.
-    float sp = fract(6.0 * vU.z + vU.y - motion * time * (0.5 - 0.3 * kk));
-    float stripe = smoothstep(0.0, 0.62, sp) * (1.0 - smoothstep(0.90, 1.0, sp));
-    float head = smoothstep(0.55, 0.88, sp) * (1.0 - smoothstep(0.90, 1.0, sp));
-    body = hue * (sh1.x + sh1.y * diff) * lit * (0.42 + 0.78 * stripe);
-    extra = hue * (0.25 + 0.32 * hdr) * head * fast * (0.6 + 0.6 * diff) + hue * rim * 0.35 * lit;
+    // stripe phase 2pi [N s/L + theta/2pi - f t] + 2pi c_k k tau : N = 6 (detail) or 3 (readable), f = 0.5 /s, c_k = 0.3 (OURS display choices);
+    // s/L is the arc length fraction, theta the tube angle of the mesh (a parallel-transport frame, continuous round the seam), one helical
+    // handedness for both kinds. SPEC's integral of k dt grows without bound and shears the stripes into a fine maze; tau is the bounded
+    // stand-in 0.8 sin(0.7 t) (OURS). The profile ramps up slowly and is cut off sharply: an arrow head that leads along the flow.
+    float adv = motion * time * 0.5 - 0.3 * kk * 0.8 * sin(0.7 * time) * motion, h6, h3;
+    float st6 = layer(6.0 * vU.z + vU.y - adv, h6), st3 = layer(3.0 * vU.z + vU.y - adv, h3);
+    float stripe = mix(st3, st6, detailMix), head = mix(h3, h6, detailMix);
+    float sf = mix(0.78, 0.55 + 0.5 * stripe, stripeAmt * (0.7 + 0.3 * detailMix));
+    body = hue * lighting * lit * sf;
+    extra = hue * (0.25 + 0.32 * hdr) * head * fast * (0.6 + 0.6 * diff) * stripeAmt * detailMix + hue * rim * 0.35 * lit * (1.0 - iconMix);
   }
-  vec3 g = vec3(sh1.z * spec * mix(1.0, hdr, 0.85));
+  // a dark outline at icon size: the silhouette is what carries a small knot
+  float outline = mix(1.0, smoothstep(0.04, 0.42, abs(n.z)), iconMix);
+  body *= outline; extra *= outline;
+  vec3 g = vec3(sh1.z * spec * mix(1.0, hdr, 0.85) * (1.0 - iconMix) * outline);
   col = (body + extra) * shade + g * mix(1.0, shade, sh3.w);
   if (hdr <= 1.0) col = min(col, vec3(1.0));
   o = vec4(col, 1.0);
@@ -254,7 +276,7 @@ void main() { o = vec4(vec3(0.35, 0.75, 1.0) * A * gain, 0.0); }`;
     if (!gl) return null;
     const r = {
       gl, canvas, STRIDE, F, count: 0, inst: new Float32Array(STRIDE * 64), cap: 64, dirty: true,
-      style: STYLES.viewer, colourMode: opt.colour === "kind" ? "kind" : "flow", motion: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1,
+      iconic: opt.iconic !== false, style: STYLES.viewer, colourMode: opt.colour === "kind" ? "kind" : "flow", motion: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1,
       pullN: 24, pull: new Float32Array(64 * 24 * 4), pullOn: false, pullDirty: false, maxLam: 1,
       hdr: { active: false, wanted: hdrWanted, headroom: 1, how: "" }, lod: 1, stats: { frames: 0, draws: 0, tris: 0, N: 0, M: 0, w: 0, h: 0, res: 1 },
       mesh: null, width: 0, height: 0, lost: false,
@@ -276,7 +298,7 @@ void main() { o = vec4(vec3(0.35, 0.75, 1.0) * A * gain, 0.0); }`;
     const uniforms = (p, names) => Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(p, n)]));
     function init() {
       prog = compile(VS, FS); lprog = compile(LVS, LFS);
-      U = uniforms(prog, ["R", "scale", "zw", "time", "zInv", "flatView", "ringStep", "pullN", "usePull", "pullTex", "colP", "colN", "sh1", "sh2", "sh3", "flowMode", "hdr", "motion"]);
+      U = uniforms(prog, ["R", "scale", "zw", "time", "zInv", "flatView", "ringStep", "pullN", "usePull", "cssPx", "iconic", "pullTex", "colP", "colN", "sh1", "sh2", "sh3", "flowMode", "hdr", "motion"]);
       LU = uniforms(lprog, ["R", "scale", "zw", "gain"]);
       vao = gl.createVertexArray(); mbuf = gl.createBuffer(); ibuf = gl.createBuffer(); instBuf = gl.createBuffer(); lineBuf = gl.createBuffer();
       pullTex = gl.createTexture(); pullW = pullH = 0; instCap = 0; r.mesh = null; r.dirty = r.pullDirty = true; lineCap = 0;
@@ -397,6 +419,7 @@ void main() { o = vec4(vec3(0.35, 0.75, 1.0) * A * gain, 0.0); }`;
       gl.uniform1f(U.ringStep, TAU / r.mesh.N);
       gl.uniform3fv(U.colP, s.p); gl.uniform3fv(U.colN, s.n);
       gl.uniform4fv(U.sh1, s.sh1); gl.uniform4fv(U.sh2, s.sh2); gl.uniform4fv(U.sh3, s.sh3);
+      gl.uniform1f(U.cssPx, (view.pxPerUnit ?? 100) * (canvas.clientWidth > 0 ? canvas.clientWidth / r.width : 1)); gl.uniform1f(U.iconic, r.iconic ? 1 : 0);
       gl.uniform1f(U.flowMode, r.colourMode === "flow" ? 1 : 0); gl.uniform1f(U.hdr, r.hdr.headroom); gl.uniform1f(U.motion, r.motion);
       if (r.dirty) {
         gl.bindBuffer(gl.ARRAY_BUFFER, instBuf);

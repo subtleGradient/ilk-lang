@@ -337,7 +337,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f6f6;padding:8px;f
 <main>
 ${asm?.source === "paper" ? `<h2>The nucleus as trefoils, in 3D</h2>
 <iframe id="viewer" src="../../3d/${asm.id}/index.html?embed=1" title="${asm.id} as trefoils, rotating"></iframe>
-<p><b>⚠ estimate.</b> Nucleons placed by the paper's own code${asm.others ? `; ★ is the default of ${asm.others + 1} architectures` : ""}. Copper: proton. Silver: neutron.
+<p><b>⚠ estimate.</b> Nucleons placed by the paper's own code${asm.others ? `; ★ is the default of ${asm.others + 1} architectures` : ""}. Flow colour (OURS): warm tubes are protons, cool ones neutrons (the hue sign is set per kind from the label for now); the full 3D page switches to copper / silver.
 Drag to rotate. Not a solution we computed or checked. UNRATIFIED. <a href="../../3d/${asm.id}/index.html" target="_top">full 3D page, with sources and checks</a></p>
 ${history(q.id)}
 ${shape.knot ? `<details><summary>vortex knot solved for A = ${q.a} (continuum solution)</summary>${knot}</details>` : ""}`
@@ -345,7 +345,7 @@ ${shape.knot ? `<details><summary>vortex knot solved for A = ${q.a} (continuum s
 ${live ? `<iframe id="viewer" src="../../3d/zoo/${q.id}/?embed=1" title="zoo shape, rotating"></iframe>`
     : `<img class="still" src="../../glyphs/zoo/${q.id}.webp" alt="zoo shape">`}
 <p><b>⚠ rough.</b> Not the paper's: the paper's code places no trefoils for this nuclide. This is the lowest static energy (Module 02's V)
-our search has found so far, and it changes from round to round. Copper: proton. Silver: neutron. A lower energy is not a better nucleus. UNRATIFIED.
+our search has found so far, and it changes from round to round. Flow colour (OURS): warm tubes are protons, cool ones neutrons (the hue sign is set per kind from the label for now); the full 3D page switches to copper / silver. A lower energy is not a better nucleus. UNRATIFIED.
 ${live ? `<a href="../../3d/zoo/${q.id}/" target="_top">full 3D page</a> · <a href="../../zoo" target="_top">the poster round by round</a>` : ""}</p>
 ${history(q.id)}
 ${shape.knot ? `<details><summary>vortex knot solved for A = ${q.a} (continuum solution)</summary>${knot}</details>` : ""}`
