@@ -1,0 +1,60 @@
+---
+id: task-ilk-mc-golf-lab
+level: low
+status: pending
+blocked_by: []
+---
+
+# Build the syntax lab: variants, tasks, graders, packets, scoring
+
+Build `proto/notes/ilk-mc-golf/` so that the orchestrator can launch many
+cheap-model agents at once, each on one (variant, task, trial) packet, and
+score them mechanically.
+
+- **Variants** (`variants/<name>.py`): `render(words, kinds, …) → text` and
+  `parse(text) → words`, sharing one encoding table. Each must round-trip
+  the corpus: the eight non-AMX aarch64 cells plus the hello listings.
+  Start with competing hypotheses:
+  - **H0:** today's syntax (one-letter registers, encoding names, raw
+    fields).
+  - **H1:** H0 with `x8`/`w8`/`v0` register names.
+  - **H2:** close to standard Arm assembly (aliases, commas, `#`).
+    Strongest pretraining prior, more tokens.
+  - **H3:** maximal golf. Spellings chosen so that each concept (op,
+    register, field) is a single token in the common tokenizers, measured
+    with local tokenizers (tiktoken o200k/cl100k and an open BPE).
+  - **H4:** H1 plus named or derived fields (no raw opcode numbers such as
+    `ld1.16b 7`) and a lenient reader whose formatter canonicalises.
+
+  Add more as results suggest. Each variant has a syntax card of at most
+  about 40 lines: all a packet's agent gets.
+- **Tasks** (`tasks/*.toml`), each with an automatic grader:
+  - mutations: change the greeting, the exit code, the window constant
+    `64` in bias, the return value; insert or delete an instruction; add a
+    second string and a second write;
+  - small authoring: from a one-paragraph contract, for example
+    `add1(x0)`, `zero16(buf)`, `sum(a, b)`, `max(a, b)`, `memcpy16`.
+
+  Grade by behaviour, not by exact words, wherever several encodings are
+  valid. Run the cell or program in an emulator (for example Python
+  `unicorn` on tosh, or qemu-user) on test inputs, with guard bytes. Fall
+  back to exact words only where behaviour can't tell.
+- **Packets:**
+  - `mcgolf pack VARIANT TASK TRIAL DIR` writes a self-contained directory
+    with the syntax card, the starting listing, the task text and a
+    `./check` script. `./check` gives instant feedback: parse errors with
+    file:line, then grader results. It must be runnable by a weak model with
+    no other knowledge, and send nothing heavy to gold (the emulator is
+    light, or `./check` ssh's to tosh).
+  - Packets hold no repository context beyond the syntax card and the
+    listing.
+- **Scoring:**
+  - `mcgolf score DIR` records success, `./check` iterations, tokens of
+    the final file, and the diff size;
+  - `mcgolf table` aggregates by variant × model: success rate,
+    iterations, tokens per concept.
+
+Done when every variant round-trips the corpus, every task has a grader
+that passes its reference solution in every variant and fails an
+untouched start, a packet can be completed by hand in under a minute, and
+the README says how the orchestrator launches a wave.
