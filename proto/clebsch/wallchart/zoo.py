@@ -1106,7 +1106,7 @@ HOSTS_DEFAULT = ("cake=lila@cake:ilk-lanes/zoo:/Users/lila/ilk-lanes/zoo/.ilk-re
 # 6 jobs because the flow stage (GPU + 1 core) and the blocks lane (1 core) share it
 
 
-FLOW_PY = ("FLOW_DEVICE=cuda uv run --no-project --index https://download.pytorch.org/whl/cu126 "
+FLOW_PY = ("env FLOW_DEVICE=cuda uv run --no-project --index https://download.pytorch.org/whl/cu126 "
            "--index-strategy unsafe-best-match --with torch==2.7.1 --with numpy --with scipy python")
 
 
@@ -1135,7 +1135,9 @@ def cmd_drive(rounds, base, hosts_spec, flow_spec=None):
         return subprocess.run(ssh + [h["tgt"], cmd], check=check, capture_output=True, text=True)
 
     def launch(h, i, args, tag, py=None):
-        cmd = (f"cd {h['dir']} && mkdir -p {rwork} && rm -f {rwork}/{tag}.done && "
+        # only the redirected subshell may go to the background; '&&' before it would background the whole list
+        # and keep ssh's stdout open until the job ends
+        cmd = (f"cd {h['dir']} && mkdir -p {rwork} && rm -f {rwork}/{tag}.done; "
                f"(env {envs} nohup nice -n 5 {py or h['py']} proto/clebsch/wallchart/zoo.py "
                f"{args} --jobs {h['jobs']} --shard {wspec}:{i} > {rwork}/{tag}.log 2>&1; echo $? > {rwork}/{tag}.done)"
                f" < /dev/null > /dev/null 2>&1 &")
