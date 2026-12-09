@@ -73,7 +73,9 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
   ilk.py across  PKG SENTENCE         a lens: each column of a sentence with its law, evidence and implementations
   ilk.py check   PKG [--col C] [--fresh] the glossing checker: every implementation against its \\law, over its \\ev
   ilk.py build   PKG                  publish bin/<platform>/ (libraries, demo programs) from checked cells only
-  ilk.py prove   PKG [--col C]        run Lean on laws/<col>.ilk.lean + impl/<tier>/<col>.ilk.lean (ilk/lean library); no ledger
+  ilk.py prove   PKG [--col C]        run Lean on laws/<col>.ilk.lean + impl/<tier>/<col>.ilk.lean (ilk/lean library); records the proof in the ledger beside the package
+  ilk.py status  PKG                  the highest label each cell, proof and law has earned, and what is missing; reads only (ilk/labels.toml)
+  ilk.py bounded PKG --col C --tier T --domain TEXT --count N --artifact PATH   record `bounded` evidence (labels.py)
   ilk.py ratify  PKG --col C[,C2]     run the machine gates of lean/RATIFY.md on laws/<col>.ilk.lean, check the agent artifacts in
                                       laws/<col>.ratify/, record <pkg>:<col>/law@ratify; on a pass write MANIFEST and the status line
   ilk.py cap     PKG                  static cage lint of every CPU-tier assembly cell (objdump; AArch64, x86-64)
@@ -2338,9 +2340,15 @@ def cmd_check(prog, only=None, fresh=False):
             if end_to_end(c):                        # end-to-end evidence holds for one unit, per platform
                 prev = led["cells"].get(key, {}).get("units", {})
                 rec["units"] = {**prev, platform_name(prog): unit}
+            if "bounded" in led["cells"].get(key, {}):   # earned by `ilk bounded`; valid while its hash is the cell's
+                rec["bounded"] = led["cells"][key]["bounded"]
             led["cells"][key] = rec
-            print(f"{'PASS' if not fails else 'FAIL'} {key:34s} {cases:5d} cases  worst excess over tol {worst:+.2e}"
-                  f"  ({time.time() - t0:.1f}s)")
+            import labels
+            pk = led["cells"].get(labels.proof_key(prog.path, c.name, tier))
+            top, missing, note = labels.earn_cell(rec if not fails else None, h, labels.proof_earns(prog.path, c.name, tier, pk)[0],
+                                                  (pk or {}).get("law_label", "draft"))
+            print(f"{'FAIL' if fails else top:10s} {key:34s} {cases:5d} cases  worst excess over tol {worst:+.2e}"
+                  f"  ({time.time() - t0:.1f}s)" + ("" if fails else f"  missing: {', '.join(missing)}"))
             for f in fails[:3]:
                 print(f"     {f}")
     if only is None:                          # a full check forgets cells whose implementation no longer exists
@@ -2577,6 +2585,14 @@ def main(argv):
         sys.path.insert(0, str(HERE))
         import prove
         return prove.run(path, argv[argv.index("--col") + 1].split(",") if "--col" in argv else None)
+    if cmd == "status":  # reads the ledger and the files; runs nothing
+        sys.path.insert(0, str(HERE))
+        import labels
+        return labels.run_status(path)
+    if cmd == "bounded":
+        sys.path.insert(0, str(HERE))
+        import labels
+        return labels.run_bounded(path, argv)
     if cmd == "ratify":  # laws need no spec.ilk to be gated; the ledger beside the package is the only state
         sys.path.insert(0, str(HERE))
         import ratify

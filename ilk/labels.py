@@ -1,0 +1,311 @@
+"""labels: the honest-label ladder (data: labels.toml) and what each ilk command prints from it. Stdlib only.
+
+    ilk.py status PKG                  one line per column/tier/platform (cells), per proof and per law: the highest
+                                       label earned and the labels still missing. Reads proto/ledger.json and the
+                                       package files; runs no compiler, no checker, no Lean, no model.
+    ilk.py bounded PKG --col C --tier T --domain TEXT --count N --artifact PATH
+                                       record `bounded` evidence on this platform's passing record of the cell. The
+                                       claim is for the cell's current hash and the stated domain only.
+
+Convention (AGENTS.md, "Progressive refinement, honest labels"; the ladder, minimum standards and evidence kinds are in
+labels.toml, the one source):
+  * A cell's label is the highest rung whose evidence is present for the CURRENT inputs. A record whose hash no longer
+    matches the files earns nothing above `built`. A record from another platform is shown as recorded and marked
+    `unverified here` (the hash depends on the platform's build identity, which this host cannot reproduce).
+  * Proof records live in the ledger as `<pkg>:<col>/<tier>@proof` (written by `ilk prove` when a ledger sits beside
+    the package) and hold: inputs (sha256 of the generated Lean file), per law whether its statement mentions the
+    cell's words, and the law's label then. Only the laws named `footprint` and `functional` can earn
+    `footprint-proved` / `proved`, and only when they mention the cell's words. A proof that restates the reference
+    on a small input (a placeholder) earns nothing.
+  * `proved` against a law that is not ratified prints `proved (<law label> law)`.
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+import sys
+import time
+import tomllib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PATH = HERE / "labels.toml"
+FOOTPRINT_LAW, FUNCTIONAL_LAW = "footprint", "functional"
+
+
+def load(path=None) -> dict:
+    return tomllib.loads(Path(path or PATH).read_text(encoding="utf-8"))
+
+
+def cell_ladder(path=None) -> list:
+    return [r["label"] for r in load(path)["cell"]]
+
+
+def law_ladder(path=None) -> list:
+    return [r["label"] for r in load(path)["law"]]
+
+
+def sha(s) -> str:
+    return hashlib.sha256(s if isinstance(s, bytes) else s.encode()).hexdigest()
+
+
+# ------------------------------------------------------------------------------------------------- evidence kinds
+
+def record_kinds(rec) -> set:
+    """The evidence kinds a ledger record's `evidence` lines ran (rand, exh, golden)."""
+    out = set()
+    for line in (rec or {}).get("evidence", []):
+        kind = re.split(r"[\s:]", line.strip(), maxsplit=1)[0]
+        if kind == "rand":
+            out.add("rand")
+        elif kind == "exh":
+            out.add("exh")
+        elif kind in ("golden", "golden-poisoned", "pairs"):
+            out.add("golden")
+    return out
+
+
+def strip_comments(text: str) -> str:
+    text = re.sub(r"/-.*?-/", "", text, flags=re.S)
+    return re.sub(r"--[^\n]*", "", text)
+
+
+def law_bodies(law_text: str) -> dict:
+    """{law name: statement text without comments} for every `def NAME : Prop` in a law file."""
+    import prove
+    text = strip_comments(law_text)
+    starts = [(m.start(), m.group(1)) for m in prove.LAW_DEF.finditer(text)]
+    stops = sorted(m.start() for m in re.finditer(r"^(def|theorem|namespace|end|lemma|instance|example)\b", text, re.M))
+    out = {}
+    for pos, name in starts:
+        nxt = [s for s in stops if s > pos]
+        out[name] = text[pos:(nxt[0] if nxt else len(text))]
+    return out
+
+
+def about_cell(body: str, check_line: str, words) -> bool:
+    """Does a law's statement (or the generated line that pins the proof to it) mention the cell's words? `words` is
+    the markers: the cell's Lean name and the `words` / `Holds` vocabulary of lean/IlkLean/A64."""
+    return any(re.search(rf"\b{re.escape(w)}\b", body + "\n" + check_line) for w in words)
+
+
+def cell_words(pkg, col, tier) -> list:
+    import a64cell
+    return [a64cell.cell_name(pkg, col, tier), "words", "Holds"]
+
+
+# ------------------------------------------------------------------------------------------------- proofs
+
+def proof_key(pkg, col, tier) -> str:
+    return f"{Path(pkg).name.removesuffix('.ilk')}:{col}/{tier}@proof"
+
+
+def proof_inputs(pkg, col, tier, proof=None):
+    """(sha256 of the generated Lean text, laws mention-map) for the current files, or None when it cannot be built."""
+    import prove
+    pkg = Path(pkg)
+    proof = proof or pkg / "impl" / tier / f"{col}{prove.EXT}"
+    try:
+        text, _segs, laws, _status = prove.assemble(pkg, col, tier, proof)
+    except (ValueError, OSError):
+        return None
+    ns = f"{prove.ident(pkg.name.removesuffix('.ilk'))}.{prove.ident(col)}"
+    bodies = law_bodies((pkg / "laws" / f"{col}{prove.EXT}").read_text())
+    words = cell_words(pkg, col, tier)
+    about = {law: about_cell(bodies.get(law, ""), prove.law_check(ns, law), words) for law in laws}
+    return sha(text), about
+
+
+def proof_record(pkg, col, tier, law_lbl, lean_ok: bool):
+    """The ledger record `ilk prove` writes after a Lean run: what Lean accepted and what it earns for the cell."""
+    cur = proof_inputs(pkg, col, tier)
+    if cur is None:
+        return None
+    inputs, about = cur
+    earns = []
+    if lean_ok:
+        earns = [k for k, law in (("proof-footprint", FOOTPRINT_LAW), ("proof-functional", FUNCTIONAL_LAW)) if about.get(law)]
+    return {"status": "pass" if lean_ok else "fail", "inputs": inputs, "laws": {n: {"about_cell": a} for n, a in about.items()},
+            "law_label": law_lbl, "earns": earns, "checked": time.strftime("%Y-%m-%d %H:%M")}
+
+
+def proof_earns(pkg, col, tier, rec):
+    """(earned kinds, note) from a proof record against the current files."""
+    if not rec:
+        return set(), "no proof run"
+    cur = proof_inputs(pkg, col, tier)
+    if cur is None or cur[0] != rec.get("inputs"):
+        return set(), "proof record is for other files than the current ones: run ilk prove"
+    if rec.get("status") != "pass":
+        return set(), "the last proof run failed"
+    if not rec.get("earns"):
+        about = rec.get("laws", {})
+        why = ("no law statement mentions the cell's words (a placeholder restating the reference)"
+               if not any(v.get("about_cell") for v in about.values()) else
+               f"only laws named {FOOTPRINT_LAW} and {FUNCTIONAL_LAW} can earn a rung, and neither is proved here")
+        return set(), why
+    return set(rec["earns"]), ""
+
+
+# ------------------------------------------------------------------------------------------------- the label
+
+def earn_cell(rec, cur_hash, proof_kinds=(), law_lbl="draft", verified=True, ladder_path=None):
+    """(label text, missing rungs, note) for one cell on one platform.
+    rec: its ledger record or None (never checked); cur_hash: the hash of the current files (None: not recomputable)."""
+    rungs = {r["label"]: r["evidence"] for r in load(ladder_path)["cell"]}
+    order = list(rungs)
+    have = {"impl"}
+    note = ""
+    if rec is None:
+        note = "never checked"
+    elif rec.get("status") != "pass":
+        note = "the last check failed"
+    elif verified and rec.get("hash") != cur_hash:
+        note = "the record is for older files than the current ones: run ilk check"
+    else:
+        have |= record_kinds(rec)
+        if rec.get("bounded", {}).get("status") == "pass" and (rec["bounded"].get("hash") == rec.get("hash")):
+            have.add("bounded")
+        if not verified:
+            note = "unverified here: recorded on another platform"
+    have |= set(proof_kinds)
+    earned = [lab for lab in order if rungs[lab] in have]
+    top = earned[-1] if earned else "none"
+    if top == "proved" and law_lbl != "ratified":
+        top = f"proved ({law_lbl} law)"
+    missing = [lab for lab in order if lab not in earned]
+    return top, missing, note
+
+
+def describe(top, missing, note="") -> str:
+    s = top + (f" · missing: {', '.join(missing)}" if missing else "")
+    return s + (f" · {note}" if note else "")
+
+
+# ------------------------------------------------------------------------------------------------- the ledger
+
+def split_key(key: str):
+    """'<pkg>:<col>/<tier>@<platform>' -> (pkg, col, tier, platform) or None."""
+    m = re.fullmatch(r"([^:/@ ]+):([^/@ ]+)/([^@ ]+)@(.+)", key)
+    return m.groups() if m else None
+
+
+def _current_hash(ilk, prog, c, tier, rec, led):
+    """The cell's hash for the current files, computed under the record's own toolchain and driver so that nothing is
+    probed or run: staleness is then exactly "the files changed since the record". None when it cannot be told."""
+    once = ilk._ONCE
+    saved = {k: once.get(k, ilk) for k in ("tools", ("device", tier))}
+    try:
+        pin = led.get("toolchains", {}).get(rec.get("toolchain"))
+        if pin is None:
+            return None
+        once["tools"] = pin
+        if prog.tiers[tier].kind == "device":
+            if "driver" not in rec:
+                return None
+            once[("device", tier)] = rec["driver"]
+        return ilk.cell_hash(prog, c, tier)
+    except Exception:  # noqa: BLE001 - a hash we cannot recompute earns nothing; say so
+        return None
+    finally:
+        for k, v in saved.items():
+            if v is ilk:
+                once.pop(k, None)
+            else:
+                once[k] = v
+
+
+def cell_lines(ilk, prog, led):
+    """[(key, label text)] for every cell of the package: one per ledger record, plus one for a cell with none."""
+    out = []
+    here = ilk.os_arch()
+    pkg_name = prog.name
+    seen = set()
+    for c in prog.columns:
+        for tier in c.impls:          # not ilk.checked_tiers: that probes the compiler, and status runs nothing
+            if prog.tiers.get(tier) is None or prog.tiers[tier].kind == "empty":
+                continue
+            seen.add((c.name, tier))
+            recs = {k: v for k, v in led["cells"].items()
+                    if (sp := split_key(k)) and sp[0] == c.pkg and sp[1] == c.name and sp[2] == tier and sp[3] != "ratify"
+                    and sp[3] != "proof"}
+            pk = proof_earns(prog.path, c.name, tier, led["cells"].get(proof_key(prog.path, c.name, tier)))
+            law_lbl = (led["cells"].get(proof_key(prog.path, c.name, tier)) or {}).get("law_label", "draft")
+            if not recs:
+                top, missing, note = earn_cell(None, None, pk[0], law_lbl)
+                out.append((f"{c.pkg}:{c.name}/{tier}@-", describe(top, missing, note), c.name, tier))
+                continue
+            for k, rec in sorted(recs.items()):
+                verified = split_key(k)[3] == here
+                h = _current_hash(ilk, prog, c, tier, rec, led) if verified else None
+                top, missing, note = earn_cell(rec, h, pk[0], law_lbl, verified=verified)
+                if verified and h is None:
+                    top, missing, note = earn_cell(None, None, pk[0], law_lbl)
+                    note = "the record's hash cannot be recomputed here"
+                out.append((k, describe(top, missing, note), c.name, tier))
+    return out
+
+
+def run_status(path, out=None) -> int:
+    """`ilk status PKG`: read-only."""
+    out = out or sys.stdout
+    sys.path.insert(0, str(HERE))
+    import ilk
+    import prove
+    prog = ilk.parse(path)
+    led = ilk.load_ledger(prog)
+    pkg = Path(path)
+    print(f"status {prog.name}: labels from the ledger and the files; nothing was run (ladder: labels.toml)", file=out)
+    print("cells:", file=out)
+    for key, text, _c, _t in cell_lines(ilk, prog, led):
+        print(f"  {key:46s} {text}", file=out)
+    proofs = prove.proof_files(pkg)
+    if proofs:
+        print("proofs:", file=out)
+    for col, tier, _f in proofs:
+        rec = led["cells"].get(proof_key(pkg, col, tier))
+        kinds, note = proof_earns(pkg, col, tier, rec)
+        shown = "earns " + ", ".join(sorted(kinds)) if kinds else "earns nothing" + (f" ({note})" if note else "")
+        print(f"  {col}/{tier:10s} {'lean ' + rec.get('status', '?') if rec else 'not run'} · {shown}", file=out)
+    laws = sorted(f for f in (pkg / "laws").glob("*" + prove.EXT) if not f.name.startswith("_")) if (pkg / "laws").is_dir() else []
+    if laws:
+        print("laws:", file=out)
+    for f in laws:
+        col = f.name[:-len(prove.EXT)]
+        lab, note = prove.law_status(pkg, col)
+        print(f"  {col:12s} {lab}" + (f" · {note}" if note else ""), file=out)
+    return 0
+
+
+def run_bounded(path, argv) -> int:
+    """`ilk bounded PKG --col C --tier T --domain TEXT --count N --artifact PATH`."""
+    sys.path.insert(0, str(HERE))
+    import ilk
+
+    def opt(name):
+        return argv[argv.index(name) + 1] if name in argv else None
+    col, tier, domain, count, art = (opt(n) for n in ("--col", "--tier", "--domain", "--count", "--artifact"))
+    if not all((col, tier, domain, count, art)) or not count.isdigit():
+        print("usage: ilk.py bounded PKG --col C --tier T --domain TEXT --count N --artifact PATH", file=sys.stderr)
+        return 2
+    prog = ilk.parse(path)
+    led = ilk.load_ledger(prog)
+    c = next((c for c in prog.columns if c.name == col), None)
+    if c is None or c.impl(tier) is None:
+        print(f"ilk bounded: no cell {col}/{tier} in {prog.name}", file=sys.stderr)
+        return 2
+    key = ilk.lkey(c, tier)
+    rec = led["cells"].get(key)
+    h = ilk.cell_hash(prog, c, tier)
+    if not rec or rec.get("status") != "pass" or rec.get("hash") != h:
+        print(f"ilk bounded: {key} has no passing record for the current files; run ilk check first", file=sys.stderr)
+        return 2
+    if not Path(art).is_file():
+        print(f"ilk bounded: artifact {art} does not exist", file=sys.stderr)
+        return 2
+    rec["bounded"] = {"status": "pass", "hash": h, "domain": domain, "count": int(count), "artifact": art,
+                      "artifact_sha256": sha(Path(art).read_bytes())[:16], "checked": time.strftime("%Y-%m-%d %H:%M")}
+    ilk.save_ledger(prog, led)
+    top, missing, note = earn_cell(rec, h)
+    print(f"bounded: {key} {count} inputs in [{domain}] recorded; highest label earned: {describe(top, missing, note)}")
+    return 0
