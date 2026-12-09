@@ -1,6 +1,8 @@
 # Knot dynamics
 
-Trefoil nucleons as spinning rigid bodies moving on Binyamin's Module 02 static energy. **UNRATIFIED, OURS** (lane/continuum, 2026-12-09).
+Trefoil nucleons as spinning rigid bodies moving on Binyamin's Module 02 static energy. **UNRATIFIED, OURS** (lane/continuum, 2026-12-09). **SPEC draft 2:** his placements are not equilibria of his V (SPEC §9). Port SPEC §11, not the draft-1 exports.
+
+Run everything on tosh or cake (AGENTS.md: no heavy work on gold).
 
 - The model is [SPEC.md](SPEC.md), the contract for the browser (`/live/<nuclide>`) and for this batch code.
 - The findings are in [RESULTS.md](RESULTS.md).
@@ -14,6 +16,8 @@ $PY modes   [--nucs ...]    # quench + rigid and gyroscopic normal modes        
 $PY kick    [--nucs ...]    # twist or push knot 0, watch the others                 -> receipts/kick.json
 $PY melt    [--nucs ...] [--seeds 64] [--temps ...] [--t 200]   # noise sweep        -> receipts/melt.json
 $PY export  [--nucs ...]    # browser files                                          -> out/<nuc>/
+uv run --no-project --with torch --with numpy --with scipy python proto/clebsch/wallchart/dynamics/equil.py --all-variants  # KKT audit -> receipts/equil.json
+uv run --no-project --with torch --with numpy --with scipy python proto/clebsch/wallchart/dynamics/he4_ansatz.py            # 4He ansatz -> receipts/he4_ansatz.json
 # tosh GPU (GTX 1080 = sm_61 needs torch 2.7.1+cu126), detached, as the flow worker does:
 PYG='env DYN_DEVICE=cuda nice -n 10 uv run --no-project --index https://download.pytorch.org/whl/cu126 --index-strategy unsafe-best-match --with torch==2.7.1 --with numpy --with scipy python proto/clebsch/wallchart/dynamics/dyn.py'
 tools/ilk-remote tosh --lane dyn --detach -- sh -c "$PYG all"
@@ -26,7 +30,7 @@ The default nuclides are ¹H, ²H, ³H, ³He, ⁴He, ⁶Li, ⁷Li, ⁸Be and ¹�
 |---|---|---|
 | `DYN_DEVICE` | cuda if present, else cpu | torch device |
 | `DYN_DTYPE` | float64 | dtype of the sweeps (melt). Quench, modes and the energy test always run float64 |
-| `DYN_PAULI` | 1.0 | κ of the OURS Pauli stand-in (SPEC 3.5); 0 = his bare V |
+| `DYN_PAULI` | 0.0 (draft 2; draft 1 used 1.0) | κ of the OURS Pauli stand-in (SPEC 3.5); 0 = his V |
 | `DYN_KWALL` | 2000 | OURS wall stiffness, MeV/fm² per station pair (SPEC 3.3) |
 | `DYN_TAG` | "" | suffix for receipt names, e.g. `-kappa0` |
 
@@ -45,7 +49,7 @@ The default nuclides are ¹H, ²H, ³H, ³He, ⁴He, ⁶Li, ⁷Li, ⁸Be and ¹�
 | `modes_rigid[]` | spin off. `omega2`, `omega_c_per_fm` (negative = unstable), `hbar_omega_MeV`, `period_fm_c`, `class`, `f_trans`, `f_twist`, `f_tilt`, `breathing`, `gear`, `lockstep`, `vec` |
 | `modes_gyro[]` | spin `sync`, the same fields. `vec` is the real part at the phase of the largest component |
 | `mode_vec_layout` | `vec[knot] = [dx, dy, dz, dθx, dθy, dθz]`, mass-normalised; dθ is a world rotation vector. To animate a mode, use x = x_eq + a sin(ωt) dx and R = exp(a sin(ωt) [dθ]×) R_eq |
-| `held` | OURS, artistic (SPEC 3.7): the tethered equilibrium (`knots`, `quench`), its `modes_rigid`, `modes_gyro` and `k_x`, `k_r`. Empty for ¹H |
+| `held` | **withdrawn in draft 2** (a tether to his placement; SPEC D2.2). Exports made before then still carry it. OURS, artistic (SPEC 3.7): the tethered equilibrium (`knots`, `quench`), its `modes_rigid`, `modes_gyro` and `k_x`, `k_r`. Empty for ¹H |
 | `trajectories[]` | `name`, `file`, `frames`, `dt_frame_fm_c`, `T_MeV`, `gamma`, `gamma_gear`, `kick`, `layout` |
 
 ### `traj-<name>.bin`
