@@ -526,5 +526,86 @@ class TwoPackagesOneProcess(unittest.TestCase):
         self.assertEqual(b.ilk_g(), 2, "b's ilk_g called a's ilk_f: the libraries interpose")
 
 
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+
+
+class Prove(unittest.TestCase):
+    """`ilk prove` on a passing and a failing *.ilk.lean fixture. Skips when Lean is absent."""
+
+    def setUp(self):
+        import prove
+        self.prove = prove
+        if not prove.find_tool("lake"):
+            self.skipTest("Lean (lake) not installed here")
+
+    def run_prove(self, name):
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            return ilk.main(["ilk.py", "prove", str(FIXTURES / name)])
+
+    def test_good_fixture_passes(self):
+        self.assertEqual(self.run_prove("prove-good.ilk"), 0)
+
+    def test_bad_fixture_fails(self):
+        self.assertEqual(self.run_prove("prove-bad.ilk"), 1)
+
+    def test_weakened_restatement_fails(self):
+        self.assertEqual(self.run_prove("prove-weak.ilk"), 1)
+
+
+class ProveFiles(unittest.TestCase):
+    """The parts of `ilk prove` that need no Lean."""
+
+    def test_proof_discovery_and_col_filter(self):
+        import prove
+        with tempfile.TemporaryDirectory() as d:
+            for n in ("a.ilk.lean", "ab.ilk.lean", "_h.ilk.lean", "b.lean", "b.s"):
+                f = Path(d) / "impl" / "t" / n
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_text("")
+            self.assertEqual([c for c, _, _ in prove.proof_files(d)], ["a", "ab"])
+            self.assertEqual([c for c, _, _ in prove.proof_files(d, ["a"])], ["a"])
+
+    def test_assembly_order_and_law_checks(self):
+        import prove
+        pkg = FIXTURES / "prove-good.ilk"
+        text, segs, laws, status = prove.assemble(pkg, "add", "aarch64", pkg / "impl/aarch64/add.ilk.lean")
+        self.assertEqual(laws, ["comm"])
+        self.assertEqual(status[0], "UNRATIFIED")
+        order = [text.index(x) for x in ("import IlkLean", "namespace prove_good.add", "end prove_good.add",
+                                         "open prove_good.add", "theorem comm_proof",
+                                         "example : prove_good.add.comm := comm_proof")]
+        self.assertEqual(order, sorted(order))
+        self.assertEqual(text.count("import "), 1)
+
+    def test_missing_law_is_an_error(self):
+        import prove
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "impl" / "t" / "x.ilk.lean"
+            f.parent.mkdir(parents=True)
+            f.write_text("")
+            with self.assertRaises(ValueError):
+                prove.assemble(d, "x", "t", f)
+
+    def test_ratified_digest(self):
+        import hashlib
+        import prove
+        body = "def L : Prop := True\n"
+        good = f"-- status: RATIFIED 2026-12-09 sha256:{hashlib.sha256(body.encode()).hexdigest()[:16]}\n" + body
+        self.assertEqual(prove.law_status(good)[0], "RATIFIED")
+        self.assertEqual(prove.law_status(good.replace("True", "False"))[0], "UNRATIFIED")
+
+    def test_align_ignores_laws_and_proofs(self):
+        t = Pkg()
+        t.write("c99/leaf.ilk.lean", "-- a proof\n")
+        t.write("c99/_lemmas.ilk.lean", "-- lemmas\n")
+        t.write("aarch64/leaf.ilk.lean", "-- a proof in a tier with no cell\n")
+        (t.path / "laws").mkdir()
+        (t.path / "laws" / "leaf.ilk.lean").write_text("-- status: UNRATIFIED\n")
+        base = Pkg()
+        t.prog()
+        base.prog()
+        self.assertEqual(t.errors, base.errors)
+
+
 if __name__ == "__main__":
     unittest.main()
