@@ -5,7 +5,9 @@ import {
 } from "./cell";
 import { GAMMA_LEVELS, UNKNOWN, drawn, gammas, nuclides, paperPath, platesFor, post2020, shapes, splits, type Line, type Nuclide, type Shape } from "./data";
 import { elementName, hitMap } from "./poster";
-import { historyName, zooManifest } from "./zooData";
+import { historyName, zooManifest, type Overall } from "./zooData";
+import { ART, ellipses, shapeText } from "./cell";
+import { HEAVY_A } from "./shape";
 
 // ------------------------------------------------------------------ the canvas (master)
 
@@ -141,6 +143,9 @@ function place() {
 }
 const later = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
 for (const t of [vv, window]) { t.addEventListener("resize", later); t.addEventListener("scroll", later); }
+// page zoom can reach devicePixelRatio after the resize it causes (seen in Chromium's emulation), so look again shortly after
+let settle = 0;
+for (const t of [vv, window]) t.addEventListener("resize", () => { clearTimeout(settle); settle = setTimeout(place, 300); });
 $("fold").onclick = () => { side.classList.toggle("closed"); place(); };
 if (coarse && !current()) side.classList.add("closed");
 place(); apply();
@@ -233,12 +238,23 @@ function spectrum(lines: Line[]): string {
 
 const kev = (v: string, unc = "") => (v === "" ? "—" : `${+v} keV${unc ? ` ± ${+unc}` : ""}`);
 
-/** Our search's shape, one picture per round that changed it. */
+/** Our search's progress on one nuclide, and its shape in each pictured round that changed it. */
 function history(card: string): string {
-  const h = zooManifest()?.cards[card]?.history;
-  if (!h?.length) return "";
-  return `<h3>Shape history <small>(OURS zoo search)</small></h3><div class="hist">${h.map(([round, energy]) =>
-    `<figure><img src="../../glyphs/zoo/history/${historyName(card, round)}" alt="round ${round}" loading="lazy"><figcaption>r${round}<br>${energy.toFixed(0)} MeV</figcaption></figure>`).join("")}</div>`;
+  const z = zooManifest()?.cards[card];
+  if (!z?.history.length) return "";
+  const heavy = z.A >= HEAVY_A, first = z.history[0], mev = (v: number) => v.toFixed(Math.abs(v) < 100 ? 1 : 0);
+  let delta = "";
+  if (z.e0 !== null) {
+    const d = z.energy - z.e0, rms = first[0] === 0 ? ` · rms radius ${first[2].rms.toFixed(2)} → ${z.shape.rms.toFixed(2)} fm` : "";
+    delta = `<p class="delta"><b>Δ since round 0 (as of round ${z.round}, the pictured one): ${d > 0 ? "+" : "−"}${mev(Math.abs(d))} MeV</b>${z.e0 ? ` (${(z.energy / z.e0).toFixed(2)} × round 0's)` : ""}${rms}
+<br><small>static energy ${mev(z.e0)} → ${mev(z.energy)} MeV${z.d1 === null ? "" : ` · latest round: ${z.d1.toFixed(2)} % lower`} · ${shapeText(z.shape)}, our arrangement, not measured</small></p>`;
+  }
+  const picture = (round: number, o: Overall) => {
+    const img = `<image href="../../glyphs/zoo/history/${historyName(card, round)}" x="${ART.x}" y="${ART.y}" width="${ART.w}" height="${ART.h}"/>`;
+    return `<svg viewBox="${ART.x} ${ART.y} ${ART.w} ${ART.h}">${img}${heavy ? ellipses(o, "#000") : ""}</svg>`;
+  };
+  return `${delta}<h3>Shape history <small>(OURS zoo search${heavy ? "; slices, one scale, solid ellipse longest × shortest, dashed longest × middle" : ""})</small></h3><div class="hist">${z.history.map(([round, energy, o]) =>
+    `<figure>${picture(round, o)}<figcaption>r${round}<br>${mev(energy)} MeV</figcaption></figure>`).join("")}</div>`;
 }
 
 /** `live` is false in the static export, which has no server to make the zoo's 3D views. */
@@ -308,7 +324,7 @@ main{padding:0 16px 24px}h2{font-size:15px;border-bottom:1px solid #999;margin:2
 table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:3px 6px;border-bottom:1px solid #e4e4e4;vertical-align:top;overflow-wrap:anywhere}
 .n{text-align:right;font-variant-numeric:tabular-nums}.res{color:#8a2d7d;font-style:italic}small{color:#666}
 nav{display:flex;flex-wrap:wrap;gap:12px;padding:8px 16px;background:#f2f2f2;font-size:13px}a{color:#0b57d0}
-.hist{display:flex;gap:6px;overflow-x:auto}.hist figure{margin:0;text-align:center;font-size:11px;flex:none}.hist img{width:72px;height:72px;object-fit:contain;background:#c9d6e4;border-radius:4px;display:block}
+.hist{display:flex;gap:6px;overflow-x:auto}.hist figure{margin:0;text-align:center;font-size:11px;flex:none}.hist svg{width:112px;background:#c9d6e4;border-radius:4px;display:block}.delta{background:#ffe7c4;padding:6px 8px;border-radius:4px}
 .still{display:block;max-width:100%;margin:0 auto;background:#101216}
 #viewer{width:100%;height:360px;border:0;border-radius:6px;background:#101216;color-scheme:normal}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f6f6;padding:8px;font-size:11px}

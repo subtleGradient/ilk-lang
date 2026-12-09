@@ -7,8 +7,9 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameS
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { launch } from "./cdp";
+import { FIELD, HEAVY_A, fieldScale, shapeOf } from "./shape";
 import { ASSEMBLIES, assemblies, assemblyPage, batchPage } from "./viewer3d";
-import { GLYPHS, ZOO_GLYPHS, ZOO_INDEX, ZOO_MANIFEST, historyName, zooIndex, zooManifest, zooShapeText, type ZooManifest } from "./zooData";
+import { GLYPHS, ZOO_GLYPHS, ZOO_INDEX, ZOO_MANIFEST, historyName, roundEnergies, zooIndex, zooManifest, zooShapeText, type ZooManifest } from "./zooData";
 
 export { GLYPHS };
 export const MANIFEST = join(GLYPHS, "manifest.json");
@@ -19,7 +20,7 @@ const SIZES = [256, 768];
 /** Changes when the assemblies, the renderer or the capture settings do. */
 export function glyphKey(): string {
   const h = createHash("sha256");
-  for (const p of [ASSEMBLIES, join(import.meta.dir, "viewer3d.ts"), import.meta.path]) if (existsSync(p)) h.update(readFileSync(p));
+  for (const p of [ASSEMBLIES, join(import.meta.dir, "viewer3d.ts"), join(import.meta.dir, "shape.ts"), import.meta.path]) if (existsSync(p)) h.update(readFileSync(p));
   return h.digest("hex").slice(0, 16);
 }
 export function glyphsStale(): boolean {
@@ -115,9 +116,20 @@ async function captureZoo() {
       const urls: string[] | undefined = await session!.tab.js(`window.glyphOf(${JSON.stringify(shape.trefoils)}, ${JSON.stringify(ZOO_SHOT)})`);
       if (!urls?.every((u) => u.startsWith("data:image/webp"))) throw new Error(`${e.card_id}: no WebP ${session!.tab.errors.join(" | ")}`);
       save(join(ZOO_GLYPHS, `${e.card_id}.webp`), urls[0]);
-      save(join(ZOO_GLYPHS, `${e.card_id}-thumb.webp`), urls[1]);
-      const past = (cards[e.card_id]?.history ?? []).filter(([r]) => r < shape.round);
-      cards[e.card_id] = { hash, round: shape.round, energy: shape.energy, history: [...past, [shape.round, shape.energy]] };
+      // heavy nuclei read as identical balls from outside: slice them, on a common scale
+      const o = shapeOf(shape.trefoils), A = shape.trefoils.length;
+      let thumb = urls[1];
+      if (A >= HEAVY_A) {
+        const radius = Math.sqrt((5 / 3) * o.rms ** 2);
+        thumb = await session!.tab.js(`window.sliceOf(${JSON.stringify(shape.trefoils)}, ${JSON.stringify({ view: o.view, mean: o.mean, radius, field: FIELD,
+          k: fieldScale(o.axes), px: 384, out: 96, blur: 0.35, quality: 0.92 })})`);
+        if (!thumb?.startsWith("data:image/webp")) throw new Error(`${e.card_id}: no slice ${session!.tab.errors.join(" | ")}`);
+      }
+      save(join(ZOO_GLYPHS, `${e.card_id}-thumb.webp`), thumb);
+      const overall = { axes: o.axes, beta: o.beta, gamma: o.gamma, rms: o.rms };
+      const past = (cards[e.card_id]?.history ?? []).filter(([r, , s]) => r < shape.round && s);
+      cards[e.card_id] = { hash, round: shape.round, energy: shape.energy, A, shape: overall, e0: null, d1: null,
+        history: [...past, [shape.round, shape.energy, overall]] };
       drew.push([e.card_id, shape.round]);
       if (done % 500 === 0) console.log(`zoo glyphs: ${done} of ${todo.length}`);
     }
@@ -130,6 +142,15 @@ async function captureZoo() {
     }
     for (const [card, round] of drew) copyFileSync(join(ZOO_GLYPHS, `${card}-thumb.webp`), join(history, historyName(card, round)));
     const ec = index.energy_change;
+    // progress, for every nuclide, whether or not its picture changed
+    const start = roundEnergies(0), before = roundEnergies(index.round - 1);
+    for (const e of index.nuclides) {
+      const c = cards[e.card_id];
+      if (!c) continue;
+      const was = before.get(e.card_id);
+      c.e0 = start.get(e.card_id) ?? null;
+      c.d1 = was ? (100 * (was - e.energy)) / Math.abs(was) : null;
+    }
     const manifest: ZooManifest = { key, time: new Date().toISOString(), cards, banner: { round: index.round, improved: index.improved_this_round,
       pct_vs_prev: ec.pct_vs_prev, pct_vs_round0: ec.pct_vs_round0, n_nuclides: index.n_nuclides } };
     writeFileSync(ZOO_MANIFEST + ".tmp", JSON.stringify(manifest));

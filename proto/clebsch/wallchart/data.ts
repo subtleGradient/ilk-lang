@@ -3,7 +3,8 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { GLYPHS, MANIFEST } from "./glyphs";
-import { ZOO_GLYPHS, ZOO_MANIFEST, zooManifest } from "./zooData";
+import { ZOO_GLYPHS, ZOO_MANIFEST, zooManifest, type Overall } from "./zooData";
+import { HEAVY_A } from "./shape";
 import { ASSEMBLIES, assemblies } from "./viewer3d";
 
 export const HERE = import.meta.dir;
@@ -193,14 +194,17 @@ export function shapes(): { map: Map<string, Shape>; states: Map<number, Shape>;
 
 // First the paper's placements (data/assemblies.json): its own proposal, which we have neither solved nor checked,
 // so "estimate" (the file carries no tier), never "confirmed". Elsewhere the zoo search's shape (OURS), "rough".
-export interface Assembly { tier: Tier; source: "paper" | "zoo"; id: string; others: number; round: number }
+export interface Assembly {
+  tier: Tier; source: "paper" | "zoo"; id: string; others: number; round: number;
+  heavy?: Overall; d1?: number | null; // zoo only: shape of an A ≥ 40 nucleus, and the latest round's change
+}
 
 /** Keyed by card_id. */
 export function drawn(): Map<string, Assembly> {
   return cached("drawn", [ASSEMBLIES, ZOO_MANIFEST], () => {
     const out = new Map<string, Assembly>();
     for (const [card, z] of Object.entries(zooManifest()?.cards ?? {}))
-      out.set(card, { tier: "rough", source: "zoo", id: card, others: 0, round: z.round });
+      out.set(card, { tier: "rough", source: "zoo", id: card, others: 0, round: z.round, heavy: z.A >= HEAVY_A ? z.shape : undefined, d1: z.d1 });
     for (const e of assemblies()?.nuclides ?? [])
       out.set(`nuc-${e.Z}-${e.N}`, { tier: "estimate", source: "paper", id: e.id, others: e.variants.length - 1, round: 0 });
     return out;

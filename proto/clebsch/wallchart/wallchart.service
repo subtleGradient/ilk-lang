@@ -7,6 +7,8 @@ StartLimitIntervalSec=0
 WorkingDirectory=/home/tom/Work/tries/2026-12-05-assembly-code-wt/continuum/proto/clebsch/wallchart
 # loopback and the tailnet address only: not the LAN, and no tailscale serve or funnel
 Environment=HOST=127.0.0.1,100.102.4.41 PORT=8793
+# picture the zoo search at most every 30 min: each capture takes gold's GPU for a few minutes
+Environment=ZOO_GAP_MINUTES=30
 ExecStart=/home/tom/.local/share/mise/installs/bun/latest/bin/bun server.ts
 Restart=always
 RestartSec=5

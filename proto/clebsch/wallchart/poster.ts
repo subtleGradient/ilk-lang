@@ -1,9 +1,10 @@
 // The poster: three diagonal bands, the insets that fit around them, and the hit map of the squares.
 import {
   BA_STOPS, BOLD, DEFS, END, FAMILIES, G_MAX, G_MIN, GREYS, HL_BINS, LEVEL_INK, MID, RESERVED, SPLIT_FILL, STABLE_FILL,
-  TIER_FILL, TIER_NOTE, cell, cellData, divStops, esc, f, gammaX, glyphDefs, hull, line, mix, painter, rect, shapeMark, strip, text, unknownMark,
+  TIER_FILL, TIER_NOTE, cell, ellipses, progressBar, cellData, divStops, esc, f, gammaX, glyphDefs, hull, line, mix, painter, rect, shapeMark, strip, text, unknownMark,
   type Ink, type Paint,
 } from "./cell";
+import { FIELD, HEAVY_A } from "./shape";
 import { GAMMA_LEVELS, TIERS, drawn, gammas, nuclides, residuals, splits, type Nuclide } from "./data";
 import { zooManifest, type Banner } from "./zooData";
 
@@ -294,8 +295,8 @@ function key(ink: Ink, plate: string): string {
   [
     "Each picture is the 3D model: the paper's curve, at",
     "the nucleon positions and frames of the source.",
-    "Same camera and light for all. Fitted to the square,",
-    "not to scale. Tubes drawn 1.5× the paper's radius.",
+    "Fitted to the square, not to scale, tubes 1.5× thick;",
+    `except our A ≥ ${HEAVY_A} shapes, sliced: see PART D.`,
     "The zoo is our search on Module 02's static energy.",
     "A lower energy is not a better nucleus. Neither source",
     "solves the fluid equations. UNRATIFIED.",
@@ -415,6 +416,45 @@ function findSpot(w: number, h: number, anchor: Pt, taken: Pt[][], width: number
 // ------------------------------------------------------------------ the page
 
 const signed = (pct: number | null) => (pct === null ? "—" : `${pct >= 0 ? "−" : "+"}${Math.abs(pct).toFixed(Math.abs(pct) < 1 ? 2 : 1)}%`);
+/** Part D: how a heavy zoo square is drawn, with the most prolate/oblate examples on hand. */
+function heavyKey(paint: Paint): string {
+  const w = 900, h = 760, map = drawn(), list = nuclides().list;
+  const heavy = list.flatMap((q) => { const d = map.get(q.id); return d?.heavy ? [{ q, d, o: d.heavy }] : []; });
+  if (!heavy.length) return "";
+  let out = box(w, h, "PART D:", `our shapes with A ≥ ${HEAVY_A}`);
+  // a strongly deformed but not extreme one, so that the two ellipses can be told apart
+  const byBeta = [...heavy].sort((a, b) => a.o.beta - b.o.beta), demo = byBeta[Math.floor(0.97 * (byBeta.length - 1))];
+  const k = 3.6, ox = 24, oy = 70;
+  out += `<g transform="translate(${ox} ${oy}) scale(${k})">${cell(demo.q, cellData(demo.q, paint), "colour")}</g>`;
+  out += text(ox, oy + 100 * k + 28, `Shown: ${demo.q.sym}${demo.q.a}.`, 18);
+  const x = 412;
+  const para = (y: number, head: string, lines: string[]) => {
+    out += text(x, y, head, 19, BOLD) + lines.map((s, i) => text(x, y + 23 + i * 22, s, 16.5)).join("");
+  };
+  para(92, "A slice, not the outside", [`Only nucleons within ${FIELD.slab / 2} fm of the middle plane,`, `tubes ${FIELD.tube}× the paper's radius.`]);
+  para(176, "Colour", ["Copper: proton. Silver: neutron.", "Dark near the centre, light further out."]);
+  para(260, "One scale for all of them", [`The picture area is ${FIELD.w} fm wide in every square,`, "so size compares between nuclides and rounds."]);
+  para(344, "Turned to its own axes", ["Longest axis across, shortest up,", "seen along the middle one."]);
+  para(428, "Ellipses: true axis ratios", ["Solid: longest × shortest. Dashed: longest × middle.", "Same size as a uniform body with the same",
+    "second moments (nucleon curves as the mass)."]);
+  para(532, "β₂ and γ", ["β₂: how far from a sphere. γ: 0° prolate (cigar),", "60° oblate (disc), about 30° triaxial.", "γ is left out below β₂ = 0.03."]);
+
+  // the four kinds, drawn at one size, under the enlarged square
+  const examples: [string, [number, number, number]][] = [["sphere", [6, 6, 6]], ["prolate 0°", [8, 5.2, 5.2]], ["oblate 60°", [7, 7, 4.4]], ["triaxial 30°", [7.6, 6, 4.6]]];
+  examples.forEach(([name, axes], i) => {
+    const cx = 66 + i * 90;
+    out += ellipses({ axes, beta: 0, gamma: 0, rms: 0 }, "#000", cx, 526, 4.6) + text(cx, 586, name, 15, MID);
+  });
+
+  const mid = [...heavy].map((e) => e.o.beta).sort((a, b) => a - b);
+  out += text(24, 636, `Most are nearly round: half of the ${heavy.length.toLocaleString("en-US")} have β₂ below ${mid[Math.floor(mid.length / 2)].toFixed(2)},`, 18) +
+    text(24, 660, `one in ten above ${mid[Math.floor(mid.length * 0.9)].toFixed(2)}. These are our arrangements, not measured deformations.`, 18);
+  out += progressBar(5, 28, 682, 56) + text(46, 694, "Bar (every zoo square): how much lower this nuclide's energy got in the latest round.", 17);
+  out += text(46, 716, "Log scale: empty ≤ 0.1 %, half about 1.7 %, full ≥ 30 %. A longer bar is still moving.", 17);
+  out += text(46, 738, "Neither ellipses nor bar compare with experiment. UNRATIFIED.", 17);
+  return out;
+}
+
 /** Where the zoo search stands (as pictured). */
 function banner(b: Banner): string {
   const lines = b.round === 0 ? ["round 0: random starting shapes, squeezed to contact", `${b.n_nuclides.toLocaleString("en-US")} nuclides`]
@@ -467,6 +507,7 @@ ${DEFS}
   inset(1640, 760, [1, 0], 1.3, () => key(ink, plate));
   const zoo = zooManifest();
   if (zoo) inset(640, 170, [0, 0], 1.3, () => banner(zoo.banner));
+  if (zoo && ink !== "gamma") inset(900, 760, [0, 1], 1.5, () => heavyKey(paint));
   inset(720, 560, [0, 1], 1.5, () => anatomy(ink, paint));
   inset(620, 810, [1, 1], 1.25, () => decays(ink));
   return out + glyphDefs(out) + "\n</svg>\n";

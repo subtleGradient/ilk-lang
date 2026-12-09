@@ -15,10 +15,17 @@ export interface ZooIndex {
   round: number; improved_this_round: number; n_nuclides: number; curve: unknown; nuclides: ZooEntry[];
   energy_change: { pct_vs_prev: number | null; pct_vs_round0: number | null; definition: string };
 }
-/** What the pictures show. `history` is one [round, energy] per shape this nuclide has been pictured with. */
+/** Overall shape (shape.ts): semi-axes fm, β₂, γ in degrees, rms radius fm. */
+export interface Overall { axes: [number, number, number]; beta: number; gamma: number; rms: number }
+/** What the pictures show. `history` is one [round, energy, shape] per shape this nuclide has been pictured with. */
 export interface ZooManifest {
   key: string; time: string; banner: Banner;
-  cards: Record<string, { hash: string; round: number; energy: number; history: [number, number][] }>;
+  cards: Record<string, {
+    hash: string; round: number; energy: number; A: number; shape: Overall;
+    e0: number | null;   // energy in round 0
+    d1: number | null;   // % lower in the latest round than in the one before (of the earlier value)
+    history: [number, number, Overall][];
+  }>;
 }
 
 function memoised<T>(path: string, make: (text: string) => T) {
@@ -46,6 +53,14 @@ export function zooShapeText(card: string): string | undefined {
   if (!/^nuc-\d+-\d+$/.test(card)) return undefined;
   const p = join(ZOO_DIR, "best", `${card}.json`);
   return existsSync(p) ? readFileSync(p, "utf8") : undefined;
+}
+
+/** Best energies of one archived round, by card. */
+export function roundEnergies(round: number): Map<string, number> {
+  try {
+    const doc = JSON.parse(readFileSync(join(ZOO_DIR, `round-${String(round).padStart(3, "0")}.json`), "utf8")) as ZooIndex;
+    return new Map(doc.nuclides.map((e) => [e.card_id, e.energy]));
+  } catch { return new Map(); }
 }
 
 export const historyName = (card: string, round: number) => `${card}-r${String(round).padStart(3, "0")}.webp`;

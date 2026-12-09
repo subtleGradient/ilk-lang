@@ -163,8 +163,8 @@ function caption() {
 function viewer() {
 const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
 const prog = gl.createProgram();
-gl.attachShader(prog, shader(gl.VERTEX_SHADER, "attribute vec3 p, n; uniform mat3 R; uniform vec2 scale; varying vec3 N; varying float z;" +
-  "void main(){ vec3 q = R * p; N = R * n; z = q.z; float w = 1.0 - q.z / 9.0; gl_Position = vec4(q.xy * scale, -q.z / 6.0 * w, w); }"));
+gl.attachShader(prog, shader(gl.VERTEX_SHADER, "attribute vec3 p, n; uniform mat3 R; uniform vec2 scale; uniform float flatView; varying vec3 N; varying float z;" +
+  "void main(){ vec3 q = R * p; N = R * n; z = q.z * (1.0 - flatView); float w = 1.0 - z / 9.0; gl_Position = vec4(q.xy * scale, -q.z / 6.0 * w, w); }"));
 gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, "precision mediump float; uniform vec3 colour; varying vec3 N; varying float z;" +
   "void main(){ vec3 n = normalize(N); vec3 L = normalize(vec3(-0.5, 0.6, 0.65)); float diff = max(dot(n, L), 0.0);" +
   "float spec = pow(max(dot(n, normalize(L + vec3(0.0, 0.0, 1.0))), 0.0), 40.0); float depth = clamp(0.82 + z * 0.14, 0.6, 1.05);" +
@@ -238,6 +238,51 @@ if (capture) window.glyph = (opts) => {
   Object.assign(canvas.style, { width: opts.render / devicePixelRatio + "px", height: opts.render / devicePixelRatio + "px" });
   build(); draw();
   return crop(canvas, opts);
+};
+// A heavy zoo nucleus: a slice through the middle, seen flat along the middle principal axis (longest axis
+// across, shortest up), on a field of fixed size in fm. Colour: copper proton, silver neutron; dark near the
+// centre, light at the surface.
+if (capture) window.sliceOf = (trefoils, opts) => {
+  window.coarse = true;
+  const P = opts.view, rot = (x) => P.map((row) => dot(row, x));
+  const turned = trefoils.map((t) => {
+    const cols = [0, 1, 2].map((j) => rot([t.frame[0][j], t.frame[1][j], t.frame[2][j]]));
+    return { ...t, centre: rot(add(t.centre, opts.mean, -1)), frame: [0, 1, 2].map((i) => cols.map((c) => c[i])) };
+  });
+  const w = opts.px, h = Math.round(opts.px * opts.field.h / opts.field.w);
+  canvas.width = w; canvas.height = h;
+  gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix3fv(gl.getUniformLocation(prog, "R"), false, [1, 0, 0, 0, 1, 0, 0, 0, 1]);
+  gl.uniform1f(gl.getUniformLocation(prog, "flatView"), 1);
+  const S = 1 / opts.field.w, k = opts.k;
+  gl.uniform2f(gl.getUniformLocation(prog, "scale"), 2 * k, 2 * k * opts.field.w / opts.field.h);
+  const buffers = [gl.createBuffer(), gl.createBuffer(), gl.createBuffer()];
+  for (const t of turned) {
+    if (Math.abs(t.centre[2]) > opts.field.slab / 2) continue;
+    const m = placed(t, t.r_t_fm * opts.field.tube, S, 80, 6);
+    const shade = 0.35 + 0.9 * Math.min(1, Math.hypot(...t.centre) / opts.radius);
+    ["p", "n"].forEach((name, j) => {
+      const at = gl.getAttribLocation(prog, name);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffers[j]); gl.bufferData(gl.ARRAY_BUFFER, j ? m.nor : m.pos, gl.STREAM_DRAW);
+      gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 0, 0);
+    });
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffers[2]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STREAM_DRAW);
+    gl.uniform3fv(gl.getUniformLocation(prog, "colour"), COLOUR[t.kind].map((c) => c * shade));
+    gl.drawElements(gl.TRIANGLES, m.idx.length, gl.UNSIGNED_SHORT, 0);
+  }
+  buffers.forEach((b) => gl.deleteBuffer(b));
+  gl.uniform1f(gl.getUniformLocation(prog, "flatView"), 0);
+  // shrink the whole field (no cropping: the scale is the point), ringed dark and blurred like the other zoo pictures
+  const sheet = (a, b) => Object.assign(document.createElement("canvas"), { width: a, height: b });
+  const small = sheet(opts.out, Math.round(opts.out * h / w)), s = small.getContext("2d");
+  s.imageSmoothingQuality = "high"; s.drawImage(canvas, 0, 0, small.width, small.height);
+  const dark = sheet(small.width, small.height), d = dark.getContext("2d");
+  d.drawImage(small, 0, 0); d.globalCompositeOperation = "source-in"; d.fillStyle = "#0b1020"; d.fillRect(0, 0, small.width, small.height);
+  const done = sheet(small.width, small.height), o = done.getContext("2d");
+  o.filter = "blur(" + opts.blur + "px)";
+  for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) o.drawImage(dark, 0.7 * x, 0.7 * y);
+  o.drawImage(small, 0, 0);
+  return done.toDataURL("image/webp", opts.quality);
 };
 // the zoo: one page draws shape after shape
 if (capture) window.glyphOf = (trefoils, opts) => {

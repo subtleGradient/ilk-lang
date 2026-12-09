@@ -18,6 +18,7 @@ bun run check [URL]      # headless-Chromium test of the interactive page (needs
 | [`data.ts`](data.ts) | everything that is read, cached by file mtime |
 | [`cell.ts`](cell.ts) | one square: colours, 3D glyph, badges, γ strip (and the knot drawing of the nuclide pages) |
 | [`glyphs.ts`](glyphs.ts) | captures the assemblies as WebP pictures into `glyphs/` (gitignored) |
+| [`shape.ts`](shape.ts) | principal axes, β₂ and γ of an arrangement; the field of the heavy pictures |
 | [`zooData.ts`](zooData.ts) | reads the zoo index, one shape file at a time, and the record of what is pictured |
 | [`cdp.ts`](cdp.ts) | headless Chromium over the DevTools protocol, for `glyphs.ts`, `check.ts` and `record.ts` |
 | [`morph.ts`](morph.ts), [`morph.client.js`](morph.client.js) | the `/morph` animation: page and data, and the WebGL drawing |
@@ -173,6 +174,14 @@ Every other square shows [the zoo search](#the-trefoil-zoo)'s current shape (fre
 - **Debounce.** The server checks every `SNAP_MINUTES` and pictures at most once per `ZOO_GAP_MINUTES` (15). Rounds take about 10 minutes, so some rounds are never pictured.
 - **Poster follows pictures.** The charts, the box and the labels come from `glyphs/zoo/manifest.json`, written when a capture finishes, not from the live index.
 - **Round archive.** After each capture the colour poster goes to `snapshots/zoo/round-NNN-colour.png` and `.svg.gz` (about 25 MB a round), listed at `/zoo`. It is never pruned, so delete old rounds by hand. Zoo-only changes do not make ordinary snapshot sets.
+- **Heavy nuclei (A ≥ 40) are sliced.** Seen from outside, our arrangements are near-identical dense balls, so their poster picture is a slice instead ([`shape.ts`](shape.ts), PART D of the poster):
+  - Turned to the principal axes of the mass distribution (every nucleon's curve, weighted by arc length): longest across, shortest up, seen along the middle one. The rotation is proper, so handedness is kept.
+  - Only nucleons within 1 fm of the middle plane, tubes 2 × the paper's radius. Copper and silver stay proton and neutron; each is darker near the centre and lighter at the surface.
+  - **One scale.** Every picture covers 26 × 18.5 fm, so size compares between nuclides and rounds. The pictures are therefore smaller than the paper's fitted ones. A shape too big for the field would be scaled down (none is).
+  - Thin ellipses at the true ratios of a uniform body with the same second moments (axes √(5λ)): solid longest × shortest, dashed longest × middle. β₂ and γ come from the same axes (R_k = R(1 + √(5/4π) β cos(γ − 2πk/3))). γ is left off below β₂ = 0.03. Our arrangement's own shape, not a measured deformation.
+  - A bar on every zoo square: how much lower its energy got in the latest round (log scale, empty ≤ 0.1 %, full ≥ 30 %). The nuclide page gives Δ since round 0 (energy, ratio, rms radius) and the history strip with the same ellipses.
+  - Most shapes are nearly round (round 5: median β₂ 0.05 for A ≥ 150, 0.08 for 70–150), so most ellipses look like circles. A = 40–70 flatten as the search goes on (β₂ median 0.09 at round 0, 0.35 at round 5). Static V favours compact rings (M02 l.15–19), so this may be the energy's preference and not physics.
+  - Archives and history thumbnails from before 2026-12-08 22:30 (rounds 2 and 3) use the older fitted pictures.
 - **Round 0** was archived after the fact from a saved copy of the search's `state-000.npz` (the driver deletes old states).
 - **Nuclide pages** embed the zoo shape rotating, with a strip of its pictured shapes and energies. The static export has the 256 px picture instead of the live view, and is about 400 MB.
 
@@ -215,7 +224,7 @@ The server looks at the input files every `SNAP_MINUTES`. If any ink's SVG hash 
 | `SNAP_MINUTES`, `RENDER_GAP_MINUTES`, `KEEP_SETS` | `3`, `10`, `10` |
 | `SNAP_PLATES` | `semf,ws4` (plates snapshotted and exported with the residual ink) |
 | `KNOTS`, `SNAP_DIR`, `GLYPH_DIR`, `ZOO_DIR` | `data/knots.json`, `snapshots`, `glyphs`, `data/zoo` |
-| `ZOO_GAP_MINUTES` | `15` |
+| `ZOO_GAP_MINUTES` | `15` (the service unit sets 30) |
 | `CHROMIUM` | `/usr/bin/chromium` |
 
 ## Nucleus shapes (catalogue, not drawn)

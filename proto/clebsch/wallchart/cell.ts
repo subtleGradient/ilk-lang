@@ -1,4 +1,6 @@
 // One nuclide square and every mark on it. A square is drawn in its own 100×100 space.
+import { FIELD, fieldScale } from "./shape";
+import type { Overall } from "./zooData";
 import { drawn, gammas, glyphImages, post2020, residuals, splits, type Assembly, type Family, type Line, type Nuclide, type Shape, type Tier } from "./data";
 
 export const INKS = ["colour", "halflife", "ba", "residual", "split", "confidence", "gamma"] as const;
@@ -188,6 +190,24 @@ export function shapeMark(card: string, tier: Tier, color: string): string {
   return picture + `<use href="#${tier === "confirmed" ? "b-ok" : "b-warn"}" transform="translate(91.5 78) scale(.68)"/>`;
 }
 
+/**
+ * The overall shape of a heavy zoo nucleus over its slice, to the same scale: solid ellipse = longest × shortest
+ * semi-axis (what the view shows), dashed = longest × middle. True ratios; no exaggeration.
+ */
+export function ellipses(o: Overall, color: string, cx = ART.x + ART.w / 2, cy = ART.y + ART.h / 2, perFm = ART.w / FIELD.w): string {
+  const k = fieldScale(o.axes) * perFm, [L, M, S] = o.axes;
+  const ring = (ry: number, extra: string) => `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(L * k)}" ry="${f(ry * k)}" fill="none" stroke="${color}"${extra}/>`;
+  return ring(S, ' stroke-width=".8"') + ring(M, ' stroke-width=".55" stroke-dasharray="2.2 1.8"');
+}
+export const shapeText = (o: Overall) => `β₂ ${o.beta.toFixed(2).replace(/^0/, "")}${o.beta < 0.03 ? "" : ` γ ${Math.round(o.gamma)}°`}`;
+
+/** Bar for how much lower this nuclide's energy got in the latest round: log scale, 0.1 % (empty) to 30 % (full). */
+export const barHeight = (pct: number) => Math.max(0, Math.min(1, Math.log10(Math.max(pct, 1e-9) / 0.1) / Math.log10(300)));
+export function progressBar(pct: number, x = 93.5, y = 41, h = 28): string {
+  const fill = barHeight(pct) * h;
+  return rect(x, y, 3.8, h, ' fill="#fff" stroke="#000" stroke-width=".6"') + (fill ? rect(x, y + h - fill, 3.8, fill, ' fill="#000"') : "");
+}
+
 export const unknownMark = (x: number, y: number, color: string) =>
   text(x, y + 14, "?", 40, `${MID} ${BOLD} fill="${color}" fill-opacity=".72"`);
 
@@ -247,7 +267,11 @@ export function cell(q: Nuclide, d: CellData, ink: Ink): string {
     if (q.jp) out += label(50, 59, q.jp, 8, "#000", 60);
   } else {
     out += art ? shapeMark(q.id, art.tier, color) : unknownMark(51, 64, color);
-    if (art?.source === "zoo") out += text(97, 36, `OURS zoo r${art.round}`, 6.5, `${END} fill="${color}"`);
+    if (art?.source === "zoo") {
+      out += text(97, 36, `OURS zoo r${art.round}`, 6.5, `${END} fill="${color}"`);
+      if (art.heavy) out += ellipses(art.heavy, color) + text(3, 36, shapeText(art.heavy), 6.5, `fill="${color}"`);
+      if (art.d1 != null) out += progressBar(art.d1);
+    }
     if (q.jp) out += art ? label(5, 82.5, q.jp, 8.5, color, 17, "") : label(5.5, 66, q.jp, 10.5, color, 25, "");
     out += strip(d.lines, 4, 85, 92, 12);
   }
