@@ -5,9 +5,8 @@
 1. The table embedded in ilk-mc.js equals what a64.toml generates (mkjs.py --check).
 2. The TOML is a valid table: patterns are 32 bits and pairwise disjoint, every non-fixed bit is read by exactly one
    field, op names are unique once the shape suffix is added.
-3. (needs node) ilk-mc.js, run on the prototype's lines, gives the same words as the prototype assembler: the 8
-   cells' real words and 3 x 5000 random decodable words. Its hover spelling is compared with `objdump` on the cells.
-   The prototype lives in proto/notes/ilk-mc-listing/; the roundtrip task's Python reader replaces it there."""
+3. (needs node) ilk-mc.js, run on the lister's lines (mclist.py), gives the same words as the Python reader: the 8
+   cells' real words and 3 x 5000 random decodable words. Its hover spelling is compared with `objdump` on the cells."""
 import json
 import random
 import shutil
@@ -20,8 +19,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PROTO = ROOT / "proto/notes/ilk-mc-listing"
-sys.path.insert(0, str(PROTO))
+PROTO = ROOT / "proto/notes/ilk-mc-listing"      # cells.json: the 8 cells' words, marks and objdump lines
+sys.path.insert(0, str(HERE))
 
 
 class Table(unittest.TestCase):
@@ -58,25 +57,25 @@ class Table(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("node"), "node not installed")
 class Viewer(unittest.TestCase):
-    def test_js_agrees_with_prototype(self):
-        import a64_proto as a64
-        import mclist_proto as mcl
+    def test_js_agrees_with_python_reader(self):
+        import mclist
+        table = mclist.isa("a64")
         cells = json.loads((PROTO / "cells.json").read_text())["cells"]
         cases = []
         for name, c in cells.items():
             kinds = list(c["kinds"])
-            body = mcl.render(c["words"], [("d" if k == "d" else "x") for k in kinds])
+            body = mclist.render_body(c["words"], [("d" if k == "d" else "x") for k in kinds])
             cases.append({"name": name, "lines": body, "words": c["words"], "objdump": [l.split("\t", 2)[2] for l in c["objdump"]]})
         rnd = random.Random(7)
         for t in range(3):
             lines, words = [], []
             while len(words) < 5000:
                 w = rnd.getrandbits(32)
-                d = a64.decode(w)
-                if d is None or any(k in ("B26", "B19", "ADR") for k, _ in d[1]):
+                d = table.decode(w)
+                if d is None or any(k in ("B26", "B19", "ADR") for k, _ in d[2]):
                     continue                  # branches need their cell; the 8 real cells cover them
                 words.append(w)
-                lines += mcl.render([w], ["x"])
+                lines += mclist.render_body([w], ["x"])
             cases.append({"name": f"random{t}", "lines": lines, "words": words})
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "cases.json"
