@@ -121,6 +121,14 @@ try {
     check(open.h > open.vh * 0.4 && Math.abs(open.w - 390) < 4, `tap on ${id} opens the sheet (${open.w.toFixed(0)}×${open.h.toFixed(0)} of ${open.vw.toFixed(0)}×${open.vh.toFixed(0)})`);
     await m.shot("check-mobile-selected.png");
   }
+  // phone turned sideways: the panel docks on the right instead of the bottom
+  await m.send("Emulation.setDeviceMetricsOverride", { width: 844, height: 390, deviceScaleFactor: 3, mobile: true });
+  await Bun.sleep(600);
+  const side = await m.js(panel);
+  check(side.h > side.vh * 0.9 && side.w <= side.vw * 0.51 && side.w > 150 && Math.abs(side.right - side.vw) < 4,
+    `landscape phone docks the panel on the right (${side.w.toFixed(0)}×${side.h.toFixed(0)} of ${side.vw.toFixed(0)}×${side.vh.toFixed(0)})`);
+  await m.shot("check-mobile-landscape.png");
+  await m.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
   check(m.errors.length === 0, `no script errors on mobile ${m.errors.join(" | ")}`);
 
   // ---- 3D glyphs on the poster, the spinning viewer on a nuclide page

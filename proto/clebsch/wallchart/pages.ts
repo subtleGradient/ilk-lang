@@ -99,7 +99,7 @@ poster.addEventListener("click", (e) => {
 function reveal(id) {
   const at = map.cells[id];
   if (!at) return;
-  const clear = coarse ? [0, vv.height * 0.5] : [side.offsetWidth * k, 0];
+  const sheet = coarse && vv.width < vv.height, clear = sheet ? [0, vv.height * 0.5] : [side.offsetWidth * k, 0];
   // when pinched on a phone only scrollIntoView can move the visual viewport
   if (coarse) sel.scrollIntoView({ block: "center", inline: "center" });
   else window.scrollTo(at[0] + map.side / 2 - (vv.width - clear[0]) / 2, at[1] + map.side / 2 - (vv.height - clear[1]) / 2);
@@ -129,16 +129,19 @@ function place() {
   k = 1 / (vv.scale * zoom); // layout pixels per panel pixel
   const closed = side.classList.contains("closed");
   let w, h, x, y;
-  if (coarse) { // bottom sheet
+  // a phone held upright gets a bottom sheet; held sideways (or any wide screen) it docks on the right.
+  // vv.width / vv.height is the same at every pinch level, so the shape of the screen decides.
+  const sheet = coarse && vv.width < vv.height;
+  if (sheet) { // bottom sheet
     w = vv.width / k; h = closed ? 46 : (vv.height / k) * 0.52;
     x = vv.offsetLeft; y = vv.offsetTop + vv.height - h * k;
   } else {      // right-hand dock
-    w = 430; h = closed ? 46 : vv.height / k;
+    w = Math.min(430, (vv.width / k) * 0.5); h = closed ? 46 : vv.height / k;
     x = vv.offsetLeft + vv.width - w * k; y = vv.offsetTop;
   }
   Object.assign(side.style, { width: w + "px", height: h + "px", transform: "translate(" + x + "px," + y + "px) scale(" + k + ")", visibility: "visible" });
   // desktop only: extra scroll room so the dock never hides the poster's right edge
-  if (!coarse) { $("spacer").style.left = map.width + w / zoom - 1 + "px"; $("spacer").style.top = "0px"; }
+  if (!sheet) { $("spacer").style.left = map.width + w / zoom - 1 + "px"; $("spacer").style.top = "0px"; }
   $("fold").textContent = closed ? "▴" : "▾";
 }
 const later = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };

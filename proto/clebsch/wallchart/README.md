@@ -75,7 +75,7 @@ The unit holds this worktree's path and bun's path, so edit both if either moves
 It behaves like a zoomable PDF. The canvas is the SVG at a fixed natural size (9986 × 6232 CSS px, so a square is 80 px). Panning and zooming are the browser's own: scrollbars, page zoom and pinch. Nothing reflows. A click is looked up in a table of square positions, so the page does not hold the SVG's elements in its DOM.
 
 - The panel keeps one size on screen. It undoes pinch zoom with `visualViewport` and desktop page zoom with `devicePixelRatio`. A zoom already set at load is guessed from the window widths; if the guess is wrong the panel is only a different size.
-- On touch screens the panel is a collapsible bottom sheet.
+- On touch screens held upright the panel is a collapsible bottom sheet; held sideways (landscape) it docks on the right like on desktop, at most half the screen wide.
 - Chrome will not zoom out past 0.1. A phone therefore lays the canvas out at ten screen widths (3900 px on a 390 px phone) so that the whole poster fits. It is the same vector drawing.
 - Tested only in Chromium (headless, with phone emulation). It has not been tried on a real phone, Safari or Firefox.
 
