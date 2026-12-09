@@ -25,7 +25,7 @@ Upstream READMEs, reference code, papers, and earlier task text are evidence, no
 
 ## Where to run heavy work
 
-`gold`, the M1 Air the user works at, is the last stop, not the workbench. Develop, build, and run heavy checks on `tosh` or `cake` with `tools/ilk-remote HOST -- CMD`. It syncs the worktree, runs the command, and brings the ledger back with `ilk merge`. Come to gold only for gold-specific evidence, builds, and demos. Run every model process or CPU/GPU-heavy job on gold through `tools/gold-slot`. It allows at most 2 heavy jobs and 1 GPU job, runs them at low priority, and shows the user a desktop notice while one runs. See the SOP: [tools/README.md](tools/README.md).
+**Do not use `gold` for heavy work.** It is the M1 Air the user is working on, and load there lags their desktop. Run builds, checks, sweeps, Lean proofs, model runs and anything else CPU- or GPU-heavy on `tosh` and/or `cake` instead. Gold is only for light local steps, such as editing, git, running `as`/`objdump` on one cell, and stdlib tests, and for the final work that has to happen there. Develop, build, and run heavy checks on `tosh` or `cake` with `tools/ilk-remote HOST -- CMD`. It syncs the worktree, runs the command, and brings the ledger back with `ilk merge`. Come to gold only for gold-specific evidence, builds, and demos that no other host can produce. Even then, run every model process or CPU/GPU-heavy job on gold through `tools/gold-slot`. It allows at most 2 heavy jobs and 1 GPU job, runs them at low priority, and shows the user a desktop notice while one runs. See the SOP: [tools/README.md](tools/README.md).
 
 ## Validation
 
