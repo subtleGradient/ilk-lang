@@ -230,46 +230,56 @@ The goal is a colour that comes from each knot's flow, computed per tube vertex,
 | Pitch b_u inside a nucleus (A ≥ 2 pocket) | √2/3 | √2/3 | **same** (proton squeezed onto the neutron core) | tex l.738 |
 | Curvature κ along the core (unit contact) | 1.69–4.24, peak 4.24 at the inner throat | 1.27–2.53, throat 1.30 | **differs** (follows b_u) | tex l.263–275 atlas |
 | Torsion, writhe | Tw −2.355, Wr −3.645 | Tw −2.099, Wr −3.901 | **differs** (follows b_u) | tex l.369–371 |
-| **Sign σ_ϑ of the bound surface-vorticity current** K_s = −σ_ϑ κ cos ϑ, magnetisation m = σ_ϑ (r_t/4r_c) κ B | **+1** | **−1** | **differs** | tex l.531–536. The values are read off the ledger, l.559–560: κ_anom(p) = +0.9069·W_B(p) = +1.9814 and κ_anom(n) = −0.9069·W_B(n) = −1.7683, with W_B from l.373. **We found no derivation of σ_ϑ.** It is the sign that makes μ_n negative |
+| **Sign σ_ϑ of the bound surface-vorticity current** (an input per kind in his code, M01 l.599–603) K_s = −σ_ϑ κ cos ϑ, magnetisation m = σ_ϑ (r_t/4r_c) κ B | **+1** | **−1** | **differs** | tex l.531–536. The values are read off the ledger, l.559–560: κ_anom(p) = +0.9069·W_B(p) = +1.9814 and κ_anom(n) = −0.9069·W_B(n) = −1.7683, with W_B from l.373. **We found no derivation of σ_ϑ.** It is the sign that makes μ_n negative |
 | Cross-section ovalization η̄ (normal / binormal semi-axes r_t e^{±η̄}) | −√α (flattened along N) | +√α (stretched along N) | **differs** in sign | tex l.541, l.546 |
 | Charge Q (exterior Gauss flux of the cavity) | +1, equipotential wall, induced flux 34.2× denser at the outer apex than at the throat | 0 (Φ = 0 on the wall) | **differs**. It is a constitutive boundary condition; "deriving \|Q\| = 1 … remains an open PDE problem" | tex l.511, l.520 |
 
 So in the **flow proper** (core flow direction, flux, circulation sense, handedness), p and n are identical. They differ in **geometry**, b_u (and with it κ and torsion), but only in vacuum: in a nucleus, l.738 makes the shapes the same as well. They also differ in **one sign**, σ_ϑ, of the surface vorticity current, and in the ovalization and charge boundary conditions.
 
-### 8.2 Per-vertex quantities
+### 8.2 Where σ_ϑ comes from: a per-kind input, not a flow result
 
-A tube vertex sits at station s (or curve parameter φ) and angle ϑ around the core, measured from the principal normal N towards the binormal B (Frenet frame T, N, B of the centre line, so N points to the centre of curvature). It is at y = X(s) + r_t (cos ϑ N + sin ϑ B). All frames rotate with the **drawn** knot frame R_draw = R · R_z(ω_s t + φ₀) (SPEC 2).
+σ_ϑ is **hard-coded per kind** in his code. Module 01 calls `build_gordon_sachs_evaluator(..., q_ch=1.0, sgn_pol=+1.0)` for the proton and `(..., q_ch=0.0, sgn_pol=-1.0)` for the neutron (M01 l.599–603 and l.2241–2245), and `kap_n0 = -(π/2√3)·W_B(n)` (M01 l.2441). The tex uses σ_ϑ (l.531–543) without defining or deriving it. Its role is to make μ_n negative. **A colour built on σ_ϑ is therefore the kind label in disguise.** It is offered only as an option, called "his magnetic sign".
+
+### 8.3 Per-vertex quantities (flow-derived defaults first)
+
+A tube vertex sits at station s (or curve parameter φ) and angle ϑ around the core, measured from the principal normal N towards the binormal B (Frenet frame T, N, B of the centre line, so N points to the centre of curvature). It is at y = X(s) + r_t (cos ϑ N + sin ϑ B). All frames rotate with the **drawn** knot frame R_draw = R · R_z(ω_s t + φ₀) (SPEC 2). The flow runs along +T in both kinds (tex l.348–354).
 
 Body-frame formulas (unit contact, so a port can evaluate them analytically or by finite differences on its own centre-line samples):
 
 ```
 r(φ) = (ρ sin2φ, −ρ cos2φ, b sin3φ),  ρ = 3/5 + 2/5 cos3φ        (tex l.179–191; world = x + R_draw λ r)
-T = r'/|r'|,  κ = |r' × r''| / |r'|³,  B = (r' × r'') / |r' × r''|,  N = B × T
+T = r′/|r′|,  κ = |r′ × r″| / |r′|³,  B = (r′ × r″)/|r′ × r″|,  N = B × T,  τ = (r′ × r″)·r‴ / |r′ × r″|²
+ρ̂ = (r_x, r_y, 0)/|(r_x, r_y)| (outward from the spin axis), ẑ = spin axis
 ```
 
-1. **Signed vorticity density along the spin axis (HUE):** h(s) = σ_ϑ · κ(s) · (B(s)·ẑ_body), with σ_ϑ = +1 (p) or −1 (n). This is the integrand of his W_B and of the anomalous moment (l.373, l.536), so ∮h ds/2π = σ_ϑ W_B. Map h through a diverging scale with a fixed range ±2.1 (unit-contact κ units): h > 0 is "vorticity along the spin" (warm), h < 0 is "vorticity against the spin" (cool).
-2. **Surface current side (inward vs outward):** k(s, ϑ) = −σ_ϑ κ(s) cos ϑ (l.531). k > 0 is a current running forward (+T) on that side of the tube. For a proton the forward current runs on the **outer** side of every bend (cos ϑ < 0, away from the centre of curvature) and the backward current on the inner side. For a neutron it is the reverse. Draw it as a lightness split, L ← L + 0.15·k/κ_max, and as the direction in which the stripes on that side move (item 4).
-3. **Surface speed (LIGHTNESS):** v(y) = v_i + (ω_i + ω_s e3) × (y − x_i). This is the rigid-body motion: the slow motion of the dynamics plus the synchronous spin. Optionally add u_BS(y), the regularised Biot–Savart velocity of every knot's filament at y (flow.py `velocity`: Γ_k = 2π ħc/M_k, core δ = r_t; OURS O1, and see its 1.7c caveat). Lightness = 0.35 + 0.5·tanh(|v| / v_ref), with v_ref = ω_s R_max(n) = 0.29c. The outer lobes of a spinning knot then light up and its turning becomes visible.
-4. **Moving stripes (direction of motion):** stripe phase Ψ = 2π[N_str·s/L + m·ϑ/2π − f·t] + 2π c_k·∫k dt. The stripes advect along +T (the core flow, l.348) with a helical twist m = +1 for both kinds: the swirl Γ about +T and the axial flux have the same sign in p and n, so the barber pole has the **same handedness for both**. The term c_k·k makes the stripes on the k > 0 side run ahead and the others lag. That shear is the visible "twist inward / twist outward". The rates N_str = 6, f = 0.5 /s and c_k = 0.3 are OURS display choices: in his units the axial speed is not fixed (ρ_τ is not given in our units), and the swirl wall speed Γ/(2π r_t) = 1.7c breaks his own bound of 0.085c (l.472).
-5. **Optional charge glow (off by default; label-like):** for Q = 1 knots only, a halo whose intensity rises from the throat to the outer apex in the ratio 1 : 34.2 (l.520). His BEM gives only that ratio, so the profile between the two points is OURS (linear in |r(φ)|). Neutrons get none (l.511).
+**Default channels (flow only, no kind label anywhere):**
 
-Ovalization (η̄ = ∓√α) changes the tube cross-section by 8.5 %. It is too small to read as colour, so it is drawn as shape, if at all.
+1. **HUE: inward or outward flow.** f_in(s) = T(s)·ρ̂(s) ∈ [−0.77, +0.77]. Negative: the flow plunges towards the spin axis (cool). Positive: it climbs outward (warm). With fixed range ±0.77 this is the user's "one colour twists inward, another twists outward". Both kinds give three inward and three outward bands per turn (±0.707 at φ = 30° and 90°), each covering 50 % of the arc length.
+2. **SATURATION and accent: how tightly the flow path twists.** The local torsion τ(s) (unit contact) is negative almost everywhere in both kinds (left-handed twist, Tw = −2.10 n and −2.36 p; tex l.370). It turns slightly positive only near the outer apex. Saturation = 0.35 + 0.65·min(1, |τ|/9), and a thin bright rim where τ > 0. This is a b-dependent difference, and real in the code's geometry: at the inner throat the proton's flow twists at τ = −9.0 and the neutron's at −5.5, with curvature 4.24 against 1.30.
+3. **LIGHTNESS: surface speed.** v(y) = v_i + (ω_i + ω_s e3) × (y − x_i), plus optionally u_BS(y), the regularised Biot–Savart velocity of every knot's filament at y (flow.py `velocity`; OURS O1, 1.7c caveat). Lightness = 0.35 + 0.5·tanh(|v|/v_ref), with v_ref = ω_s R_max(n) = 0.29c.
+4. **Moving stripes: direction of motion.** Phase Ψ = 2π[N_str·s/L + m·ϑ/2π − f·t]. The stripes advect along +T (the core flow), with helical sense m = +1 for both kinds: Γ about +T and the axial flux Φ₀ have the same sign in p and n (l.314, l.348, l.469), so the barber pole is the same for both. N_str = 6 and f = 0.5 /s are OURS display choices.
 
-### 8.3 What the colouring shows: an honest forecast, computed from the formulas above
+**Optional channels:**
 
-Over arc length, h > 0 on **92 %** of a proton (b_u = √2/6). It is negative only at the three inner throats, where it reaches −2.09 because κ = 4.24 is large there and B·ẑ = −0.49. A neutron (σ_ϑ = −1) is **cool on 88.5 %** of its length and warm only at its three throats, where h reaches +0.35. So:
+5. **"His magnetic sign" (label-equivalent; see 8.2):** h(s) = σ_ϑ κ(s)(B·ẑ), the integrand of his W_B and μ_anom (l.373, l.536), diverging range ±2.1, together with the surface-current split k = −σ_ϑ κ cos ϑ (l.531). This hue flips with σ_ϑ, so protons come out warm and neutrons cool. The UI must say this is his per-kind sign, not a flow result.
+6. **The same quantity without the sign:** h₀(s) = κ(s)(B·ẑ). It is a flow-geometry quantity. It is warm on 92 % of a proton and 88.5 % of a neutron. The proton's three throats are strongly cool (−2.09), the neutron's only faintly (−0.35).
+7. **Charge glow (off by default; a per-kind boundary condition):** for Q = 1 knots only, a halo whose intensity rises from the throat to the outer apex in the ratio 1 : 34.2 (l.520). The profile in between is OURS. Neutrons get none (l.511).
+8. **Kind label:** copper/silver, as a toggle.
 
-- **Yes, p and n come out visibly different, but only through σ_ϑ** (the dominant hue flips). With σ_ϑ removed, both are warm on about 90 % of their length. They then differ only in how sharp the throat spot is (p's curvature peak), and that difference disappears with the in-medium proton (l.738, b_u = √2/3).
-- The core flow stripes and the barber-pole handedness are **identical** for p and n (same Γ sign, same Φ₀, same chirality). Stripes alone will not tell them apart, and that is a finding.
-- The inward/outward split (item 2) flips between p and n, again only through σ_ϑ.
+### 8.4 What the colouring shows: an honest forecast, computed from the formulas above
 
-**Question for Binyamin:** is the sign σ_ϑ of the surface vorticity current (p +1, n −1; l.531–560) a consequence of the flow (for example, of the charge boundary condition, an equipotential wall with Q = 1 against Φ = 0, or of the ovalization sign), or is it assigned to match μ_n < 0? If it follows from the flow, which equation gives it? It is the only flow-level quantity in the paper that tells a proton from a neutron inside a nucleus.
+- **With the flow-only defaults (1–4), protons and neutrons look almost the same.** Both show the same inward/outward banding, the same twist handedness and the same stripe sense. The only visible difference comes from b_u in the code's vacuum geometry: the proton's three inner throats are more tightly twisted (τ −9.0 against −5.5) and more curved (κ 4.24 against 1.30), so they show as saturated spots. The axial plunge at the throat is also slightly shallower in the proton (T·ẑ = −0.87 against −0.96).
+- **Inside a nucleus, with the in-medium proton (l.738, b_u = √2/3), even that difference vanishes.** The two flows are then identical up to the 0.14 % Compton scale. That is a finding: in his theory as written, the proton/neutron difference is not in the flow. It lives in per-kind boundary conditions: charge Q (l.511), the surface-vorticity sign σ_ϑ (hard-coded, M01 l.599–603), and the ovalization sign η̄ = ∓√α (l.546).
+- The σ-signed hue (option 5) separates them clearly, but only because σ_ϑ is set per kind.
 
-Reference numbers for a port's check (unit contact; κ and B·ẑ):
+**Question for Binyamin:** is there a flow quantity that distinguishes a proton from a neutron inside a nucleus, where both share b_u = √2/3 (l.738)? Can σ_ϑ, Q or the ovalization sign be derived from the flow, for example from the circulation's direction relative to the throat, or from the cavitation boundary condition, rather than set per kind?
 
-| φ | n: κ, B·ẑ | p: κ, B·ẑ |
+Reference numbers for a port's check (unit contact):
+
+| φ | n: κ, B·ẑ, τ, T·ρ̂, T·ẑ | p: κ, B·ẑ, τ, T·ρ̂, T·ẑ |
 |---|---|---|
-| 0° (outer apex) | 1.2667, 0.8165 | 1.6889, 0.9428 |
-| 30° | 2.3011, 0.7682 | 1.9151, 0.9231 |
-| 60° (inner throat) | 1.2963, −0.2722 | 4.2424, −0.4924 |
-| W_B = ∮κ B·ẑ ds/2π | 1.94979 | 2.18482 (tex l.373: same) |
+| 0° (outer apex) | 1.267, 0.8165, +0.360, 0, +0.577 | 1.689, 0.9428, +0.240, 0, +0.333 |
+| 30° | 2.301, 0.7682, −0.821, −0.707, 0 | 1.915, 0.9231, −0.593, −0.707, 0 |
+| 60° (inner throat) | 1.296, −0.2722, −5.518, 0, −0.962 | 4.242, −0.4924, −9.030, 0, −0.870 |
+| 90° | 2.301, 0.7682, −0.821, +0.707, 0 | 1.915, 0.9231, −0.593, +0.707, 0 |
+| integrals | W_B 1.94979, Tw −2.0995 | W_B 2.18482, Tw −2.3553 (tex l.370, l.373: same) |
