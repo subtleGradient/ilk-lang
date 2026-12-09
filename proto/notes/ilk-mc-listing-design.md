@@ -1,0 +1,243 @@
+# The machine-code listing (design, 2026-12-09)
+
+Task [task-ilk-mc-design](../../.tasks/task-ilk-mc-design.md), for [task-ilk-mc](../../.tasks/task-ilk-mc.md): each cell's
+machine words become a tracked, canonical, exactly round-tripping text listing. C, assembly or any later language
+is just one way to produce those words. The listing extends [the multi-file layout](ilk-multifile-design.md) and
+takes over its annotation binding (§7). The sample is
+[bias.ilk.a64.htm](../mayaz.ilk/impl/aarch64/bias.ilk.a64.htm). The prototype, the measurements and how to rerun
+them are in [ilk-mc-listing/](ilk-mc-listing/README.md).
+
+## 1. Decisions
+
+| question | decision | one-line reason |
+|---|---|---|
+| file name | `<col>.ilk.<isa>.htm`, e.g. `bias.ilk.a64.htm` | §1 of the multi-file note says `.ilk.<syntax>`; the subset name goes between them; each ISA has its own field table, so it is a subset of its own |
+| where | beside the cell: `impl/<tier>/bias.ilk.a64.htm` | the proof `bias.ilk.lean` and the source `bias.s` already live there |
+| C99 cell built for several ISAs | one listing per ISA: `impl/c99/bias.ilk.a64.htm`, `…ilk.x64.htm` | the ISA is the only thing that changes the subset |
+| a toolchain that makes other words for the same ISA | `<col>.<os>.ilk.<isa>.htm` (e.g. `bias.macos.ilk.a64.htm`), used in preference when present | explicit and rare. Asm cells give the same words on ELF and Mach-O (one source, no relocations), so they never need one |
+| body syntax | encoding-named, one word per line, one-letter registers (§4) | measured: 68% fewer tokens than `objdump -d`, and 21% fewer than `x6`-style registers (§5) |
+| emoji / Unicode op glyphs | not used | measured: 1–3 tokens each, the same as a short ASCII mnemonic. Across whole listings they move between −9% and +7% by tokenizer, against −21% to −25% from one-letter registers (§5) |
+| HTML shape | the body is plain text inside one `<ilk-mc>`; elements only for notes and annotations | one element per line costs +56% tokens (§5) |
+| offset and raw hex | not in the file | both are derivable. The viewer shows them, and leaving them out keeps an insertion to one diff line |
+| annotations | live in the listing. A source `//@` is only an import path into it, and the listing wins | the listing outlives a deleted source; binding becomes "the next word" (§7) |
+| hashes | the listing is in neither the cell hash nor the unit hash; its words and annotations are in the proof identity | the gate makes its words equal to the build's, and notes are not behaviour (§8) |
+| encode/decode | one data table `ilk/mc/a64.toml`; Python and JS interpret it; the Lean decoder is checked against it | the convention is written once, and the trusted base does not grow (§9) |
+
+`ilk/ilk.py` already treats `*.htm` in `impl/<tier>/` as a document (`DOC_EXT`). Without that, the sample breaks
+`align` ("no column bias.ilk.a64").
+
+## 2. Words, as `ilk` builds them
+
+`ilk` assembles every `.s` cell inside one unity translation unit: `gcc -O2 -ffp-contract=off -fno-math-errno
+-shared -fPIC -Wa,-I<tier dirs> …` (`write_build`). `CELL`/`ENDCELL` in `_abi.inc` give each cell a global symbol
+with an ELF `.size`, and `.p2align 6`. A cell's words are the bytes in `[symbol, symbol + size)`. All eight cells
+are position-independent, with no relocations and `adr` only to in-cell tables. Each one assembled on its own
+(`gcc -c -O2 -Wa,-I…`) is byte-identical to its copy in the published `libmayaz.so`/`libdllm.so`. Code and data
+are told apart by the ELF mapping symbols `$x`/`$d`, which survive into the `.so`. Mach-O has no mapping symbols,
+so on macOS the gate compares words only.
+
+## 3. The HTML subset
+
+```html
+<!doctype html>
+<meta charset="utf-8">
+<title>ilk_bias__aarch64</title>
+<style>…one fixed line…</style>
+<script defer src="../../../../ilk/mc/ilk-mc.js" onerror="…append the pinned CDN copy…"></script>
+<ilk-mc isa="a64" cell="ilk_bias__aarch64">
+<ilk-note>row bytes</ilk-note>
+ubfm l g 62 61
+…
+L1:
+<ilk-inv name="copy">sp + x6 = pre.sp ∧ x7 = sp ∧ x8 = sp + 4 * Lq ∧ x9 &lt; Lq</ilk-inv>
+subs F j e
+…
+</ilk-mc>
+```
+
+- **Prologue (lines 1–6).** These lines are fixed. `ilk` computes them for the file's path and requires byte equality.
+  The only variable parts are the relative script path, the title and the `cell` attribute. The HTML parser supplies
+  `<html>`, `<head>` and `<body>`.
+- **Body lines**, in this canonical order around each word: notes, then its label, then its annotations, then the word.
+  - `L<n>:` a label;
+  - an instruction line (§4);
+  - `.f <decimal>` or `.w <8 hex>`: a data word;
+  - `.i <8 hex>`: a code word outside the table;
+  - `<ilk-note>TEXT</ilk-note>`;
+  - `<ilk-inv name="N">TERM</ilk-inv>`;
+  - `<ilk-region name="N" access="r|w|rw">LO .. HI</ilk-region>`.
+
+  Each element sits on one line of its own. The file ends with `</ilk-mc>` and one newline.
+- **Escaping.** Instruction, label and data lines are drawn from `[A-Za-z0-9.:+@\- \[\]]`. They never contain
+  `<` or `&`, so they need no escaping. In element text the writer always escapes `<`, `>` and `&`, and the reader
+  accepts only `&lt;`, `&gt;` and `&amp;`. Attribute values are always double-quoted and come from
+  `[A-Za-z0-9_.-]`. The file is UTF-8 with LF line ends, no blank lines, no indentation and no trailing spaces.
+- **What the CLI parses.** It reads lines against this grammar and does not use an HTML parser. Anything else is
+  rejected with file:line, even when a browser would accept it: other elements, comments, entities or attributes, or
+  a non-canonical spelling (§4). Nothing is silently ignored.
+- **Static view.** The `<style>` line gives `ilk-mc` `white-space: pre` and grey notes, and it prints a one-line
+  register legend through `ilk-mc::before`, so the file reads offline with no script. Headless Chromium on tosh
+  rendered the sample this way with its proxy pointed at a dead port: the local script was missing, the CDN fallback
+  failed, and the text stayed readable.
+- **The viewer script** is `ilk/mc/ilk-mc.js`, one file that defines the custom elements
+  ([task-ilk-mc-viewer](../../.tasks/task-ilk-mc-viewer.md)). It loads as a deferred **classic** script, because
+  Chromium and Firefox refuse module scripts on `file://`. The file is still written so that it would also run as a
+  module. If the local path fails, `onerror` appends
+  `https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@<tag>/ilk/mc/ilk-mc.js`, so a successful local load never
+  contacts the CDN. The sample's `mc-v1` is a placeholder that the viewer task pins. Changing the tag later rewrites
+  one prologue line in every listing. `file://` also blocks `fetch`, so the script carries a generated copy of the
+  encoding table (§9).
+
+## 4. The instruction syntax (A64)
+
+One word per line: `OP FIELD*`, separated by single spaces.
+
+- **OP** is the Arm mnemonic of the word's *encoding*, never an assembler alias. Some examples:
+  - `mov x7, x1` is `orr h F b`;
+  - `cmp x9, x4` is `subs F j e`;
+  - `lsl x11, x6, #2` is `ubfm l g 62 61`;
+  - `csetm w12, ge` is `csinv.w m F F lt`. The encoding stores the inverse condition, which the alias hides.
+
+  When the table holds several encodings with one mnemonic, the table gives each one a `.form` suffix, such as
+  `add.i`, `add.e`, `cmeq.z`, `fmla.x` or `ld1.p`. The vector shape comes last: `.8b`…`.2d` from Q:size, or `.64`
+  or `.128` when Q is the only shape field. Reserved shapes are written out, for example `.q0s1`.
+- **FIELDs** come in Arm operand order and are written by kind:
+  - a register is one letter, `a`–`z` = 0–25 and `A`–`F` = 26–31 (`F` is sp or zr, as the field says);
+  - an immediate is the raw field in decimal, not scaled and not decoded (bitmask immediates show N, immr, imms);
+  - a signed field takes a `-`;
+  - a condition is its Arm two-letter name;
+  - a by-element register is a letter plus its index (`C1`);
+  - a branch or `adr` target is a label `L<n>`, or `@±bytes` when the target is not a word boundary inside the cell.
+- **Trailing zero fields are dropped**, but only numeric ones. The reader puts the zeros back.
+- **Labels** are numbered in address order. A label can stand at the cell's end.
+- **Data** (`$d` words): `.f` is the shortest decimal that reads back as the same float32, for normal floats with
+  no exponent; anything else is `.w` hex. On these cells `.f` costs the same tokens as hex on o200k, cl100k and
+  DeepSeek, and 2% more on Qwen3 (which splits digits). Constants then diff as numbers.
+
+**One to one.** The table's patterns are pairwise disjoint, so a word matches at most one entry. Every bit of an
+entry is either fixed or read by exactly one rendered field. So rendering is injective, and every unmatched word
+becomes `.i`. The reader assembles a line and then re-renders the resulting words, and it rejects the line unless
+the re-render gives the same text. Each word therefore has exactly one accepted spelling. The prototype checks all
+of this at load. All eight cells round-trip, and so do 3 × 20,000 random words; that test found and fixed two
+spelling bugs. Bias parses in 2 ms in plain Python.
+
+## 5. Measurements
+
+The eight non-AMX aarch64 cells (bias, geglu, ln, rope, colscale, expneg, gelu, softmax) hold 671 words: 599 code
+and 72 data. They were tokenized on tosh with tiktoken `o200k_base` and `cl100k_base` and the open Qwen3-0.6B and
+DeepSeek-V3 tokenizers. Only the tokenizer files were downloaded, and no repository content left the host. The last
+column counts `+`/`−` lines in a unified diff after inserting one instruction into bias (in the outer loop) and
+into expneg (before its `adr` setup).
+
+| rendering (8 cells, 671 words) | bytes | lines | o200k | cl100k | Qwen3 | DeepSeek-V3 | o200k vs objdump | diff lines: +1 insn in bias / expneg |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| C0 `objdump -d` text | 26425 | 671 | 18130 | 18128 | 20934 | 17918 | +0% | 69 / 109 |
+| C1 assembler syntax (objdump aliases), labels | 14171 | 704 | 10050 | 10111 | 10827 | 10174 | -45% | 1 / 1 |
+| C2 encoding names, typed regs `x6` | 11556 | 704 | 7603 | 7749 | 8401 | 7811 | -58% | 1 / 1 |
+| C3 encoding names, bare reg numbers | 10057 | 704 | 7612 | 7659 | 8425 | 7721 | -58% | 1 / 1 |
+| C4 Unicode op glyphs, bare regs | 9096 | 704 | 7624 | 7888 | 7915 | 7622 | -58% | 1 / 1 |
+| C5 emoji op glyphs, bare regs | 9721 | 704 | 7405 | 7976 | 7638 | 7408 | -59% | 1 / 1 |
+| C6 Unicode ops, Greek-letter regs | 10083 | 704 | 6678 | 7156 | 6662 | 6355 | -63% | 1 / 1 |
+| G1 chosen op names `fmla.4s`, typed regs, trailing 0 fields dropped | 11203 | 704 | 7234 | 7380 | 8181 | 7444 | -60% | 1 / 1 |
+| G2r G1 with one-letter regs | 9183 | 704 | 5735 | 5782 | 6176 | 5846 | -68% | 1 / 1 |
+| G3 G1 with Unicode op glyphs | 10305 | 704 | 7423 | 7786 | 7699 | 7520 | -59% | 1 / 1 |
+| G4 G1 with emoji op glyphs | 10930 | 704 | 7204 | 7874 | 7422 | 7306 | -60% | 1 / 1 |
+| **G2 chosen: G2r with `.f` float data** | 9251 | 704 | 5725 | 5774 | 6320 | 5832 | -68% | 1 / 1 |
+| W1 G2 as the whole .htm file (prologue, `<ilk-mc>`) | 14851 | 760 | 7465 | 7450 | 8060 | 7694 | -59% | 1 / 1 |
+| W2 G2 with one element per line `<m-i>…</m-i>` | 22595 | 760 | 11632 | 11447 | 12057 | 11892 | -36% | 1 / 1 |
+
+What the numbers say:
+
+- **The cost sits in the fields, not the opcodes.** A space plus one ASCII letter is 1 token in all four tokenizers.
+  ` x6`, ` 6` and ` 15` are 2 tokens each, because a space and a digit split. A Greek letter is 1 token in o200k and
+  DeepSeek but 2 in cl100k and Qwen3. An emoji or a math symbol is 1–3 tokens: 1 in Qwen3 and DeepSeek for some,
+  and 2–3 in the OpenAI encodings. A short ASCII mnemonic is also 1–3.
+- **Glyphs for opcodes don't help.** C3 → C4/C5 and G1 → G3/G4 move between −9% (Qwen3 favours them) and +7%
+  (cl100k penalises them). One-letter registers (G1 → G2r) save 21% to 25% on every tokenizer.
+- **Dropping offsets and hex** (C0 → C1) saves 45% by itself, and it is also what makes the diff one line instead of
+  69 or 109.
+- **The prologue costs about 218 o200k tokens per file** (W1 − G2). It is fixed and never shows up in a diff.
+
+Two costs are accepted. Labels are renumbered when a new branch target is inserted ahead of old ones, so those
+label references change too; most edits add no target. And letters are harder for a human to read than `x6`. The
+user ranked density above human reading, and hover in the viewer and the LSP gives back the conventional view.
+Switching to G1 costs +26% tokens and is a single rule change in the table plus a regeneration.
+
+## 6. Stable diffs
+
+There is one word per line, and label lines are position-independent. Constant tables (`$d`) are data lines, one per
+word, and in-cell alignment padding would appear the same way, as `.w`/`.i` words. The eight cells have none,
+because `.p2align 2` after 4-byte instructions adds nothing. A cell ends at its `.size`, so the `.p2align 6`
+padding between cells is not listed. Notes and annotations sit on lines of their own, so editing one never touches
+an instruction line. A git `diff` driver is not needed. It is worth adding later only if hunk headers matter, and
+that belongs to [task-ilk-mc-track](../../.tasks/task-ilk-mc-track.md).
+
+## 7. Notes and annotations
+
+- **Home.** Notes (`<ilk-note>`) and proof annotations (`<ilk-inv>` and `<ilk-region>`, the multi-file note's only
+  two keywords) live in the listing. Each binds to the next word in the listing, which is how the "trivially bound"
+  in the user's intent is met. `ilk prove` reads annotations only from the listing, so a proof survives the source
+  being regenerated or deleted. The terms are unchanged: Lean terms over `x9`, `sp`, `pre.*` and the signature's
+  names. Register letters are a rendering of the words, not names in the proof.
+- **Source comments are an import path.** `//@` and `/*@ … @*/` in a `.s` or `.c` still work. `ilk list` binds
+  them with the DWARF rule from the multi-file note and inserts each one, unless the listing already has an
+  annotation of that name. When both exist and differ, the listing wins and `ilk list` reports the conflict. Once
+  imported, a `//@` can be deleted from the source.
+- **Carried over when the listing is regenerated.** `ilk list` aligns the old and new instruction lines with a
+  line diff and moves each note or annotation along with its word. If that word changed or was deleted, the note
+  attaches to the next word that survived, and `ilk list` names it. An annotation is an obligation, so a misplaced
+  one makes `prove` fail; it can never make a false law pass.
+
+## 8. Gate and identity
+
+- **Gate.** `check`, `build` and `prove` all do the same thing. They extract each cell's words from the built
+  object, plus its `$x`/`$d` marks where the object has them. They parse the committed listing (milliseconds) and
+  compare. On any difference they refuse, and print a unified diff between the committed listing and the one
+  rendered from the build (with notes carried over), so the drift reads as a listing diff.
+  `ilk list --accept PKG [--col C] [--tier T]` writes the new listing for review in `git diff`. A cell with no
+  listing counts as drift in every ISA that has a table; for now that is only `a64`.
+- **Hashes.** The listing file enters neither the cell hash nor the unit hash (`DOC_EXT`). Under the gate its words
+  are a function of the hashed source and the build identity, and notes are not behaviour. The proof identity takes
+  its words and its annotations, each with the index of the word it binds to, from the listing. This replaces "the
+  annotations with their DWARF-bound addresses" in the multi-file note's §6. The key `@words-<16 hex>` is
+  unchanged.
+- **Cells straight from listings.** This is allowed once the round trip lands. A cell may be only
+  `<col>.ilk.a64.htm`, with no source. The unity build emits its words as `.inst 0x…` (code) and `.word 0x…`
+  (data) lines between `CELL` and `ENDCELL`, which keeps the mapping symbols, and the cell hash then covers the
+  listing's words. This is what "throw away the C and the assembly" needs. Regenerating "the least unfit source"
+  from a listing is a separate tool on top of it.
+
+## 9. Who encodes and decodes
+
+- **One table, `ilk/mc/a64.toml`**, written once like `ilk/lean/subset.toml`. Each entry gives its name, its 32-bit
+  pattern (fixed bits plus field letters), and its fields with kinds in operand order. The prototype
+  `a64_proto.py` has the same shape and 64 entries.
+- **Two interpreters with no per-instruction code.** `ilk`'s Python lister and reader, and the JS viewer, which
+  carries a generated copy between markers. A test fails when that copy drifts from the TOML. Both load-time checks
+  (disjoint entries; each bit fixed or rendered exactly once) run in Python.
+- **The Lean decoder stays the trusted one** ([lawdd-a64](../../.tasks/task-lawdd-a64-semantics.md),
+  `ilk/lean/IlkLean/A64/`). It is hand-written in the subset. A differential test on tosh or cake runs, for every
+  table entry, edge-value and random words through Lean's `decode` (a `#eval` in a test file, outside proof files)
+  and compares the instruction and its operands with the table's fields. The `objdump` check (mnemonic family and
+  registers; 0 mismatches on the 599 code words) runs beside it.
+- **One admission adds the table row, the Lean case and both passing tests together.** It goes through the
+  [admission SOP](../../ilk/lean/SUBSET.md).
+- **Rejected alternatives:**
+  - a hand-written Python mirror: two decoders drift, while a table makes the mirror data;
+  - a compiled Lean executable: it needs the Lean toolchain plus `IO` and `main` outside the subset on every
+    building host, gold included, against "nearly instant";
+  - generating the Lean decoder from the table: that would make the generator trusted.
+- **Trusted base: unchanged.** The words a proof sees are checked equal to the object's words. A wrong table row can
+  mislabel an instruction for a reviewer, which the difftests catch. It cannot change the bytes that are proved. A
+  wrong annotation binding can only make a proof fail.
+
+## 10. Follow-on tasks
+
+- [task-ilk-mc-roundtrip](../../.tasks/task-ilk-mc-roundtrip.md): `ilk/mc/a64.toml`, `ilk list`, the reader, and
+  the 1M-random-word round trip. Start from the prototype.
+- [task-ilk-mc-track](../../.tasks/task-ilk-mc-track.md): the gate, `--accept`, and listings for all eight cells.
+- [task-ilk-mc-viewer](../../.tasks/task-ilk-mc-viewer.md): `ilk/mc/ilk-mc.js` and the pinned tag.
+- [task-ilk-mc-lsp](../../.tasks/task-ilk-mc-lsp.md): later.
+
+Only one step here needs the user: publishing the viewer's release tag to the public repository, because pushing
+is theirs. Everything else above is decided.
