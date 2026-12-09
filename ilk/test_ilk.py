@@ -526,5 +526,224 @@ class TwoPackagesOneProcess(unittest.TestCase):
         self.assertEqual(b.ilk_g(), 2, "b's ilk_g called a's ilk_f: the libraries interpose")
 
 
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+
+
+class Prove(unittest.TestCase):
+    """`ilk prove` on a passing and a failing *.ilk.lean fixture. Skips when Lean is absent."""
+
+    def setUp(self):
+        import prove
+        self.prove = prove
+        if not prove.find_tool("lake"):
+            self.skipTest("Lean (lake) not installed here")
+
+    def run_prove(self, name):
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            return ilk.main(["ilk.py", "prove", str(FIXTURES / name)])
+
+    def test_good_fixture_passes(self):
+        self.assertEqual(self.run_prove("prove-good.ilk"), 0)
+
+    def test_bad_fixture_fails(self):
+        self.assertEqual(self.run_prove("prove-bad.ilk"), 1)
+
+    def test_weakened_restatement_fails(self):
+        self.assertEqual(self.run_prove("prove-weak.ilk"), 1)
+
+
+def _toml(d):
+    """Write a dict of tables of lists/strings/ints as TOML (the stdlib only reads it)."""
+    def val(v):
+        return "[" + ", ".join(val(x) for x in v) + "]" if isinstance(v, list) else json.dumps(v)
+    out = [f"{k} = {val(v)}" for k, v in d.items() if not isinstance(v, dict)]
+    for k, v in d.items():
+        if isinstance(v, dict):
+            out.append(f"[{k}]")
+            out += [f"{a} = {val(b)}" for a, b in v.items()]
+    return "\n".join(out) + "\n"
+
+
+class SubsetGate(unittest.TestCase):
+    """The static pass of the Lean subset gate, on fixtures/subset/*.ilk.lean. Needs no Lean."""
+
+    def setUp(self):
+        import subset_gate
+        self.g = subset_gate
+        self.subset = subset_gate.load_subset()
+
+    def findings(self, name, scope="pkg", subset=None):
+        f = FIXTURES / "subset" / f"{name}.ilk.lean"
+        return self.g.check_source(f.read_text(), scope, subset or self.subset, f"{name}.ilk.lean")
+
+    def assertFinds(self, name, rule, line, scope="pkg"):
+        got = [(f.rule, f.line) for f in self.findings(name, scope)]
+        self.assertIn((rule, line), got, f"{name}: {got}")
+
+    def test_each_forbidden_item_is_rejected_with_its_line(self):
+        self.assertFinds("sorry", "forbidden-token", 1)
+        self.assertFinds("axiom", "forbidden-token", 1)
+        self.assertFinds("native_decide", "forbidden-token", 1)
+        self.assertFinds("skipKernelTC", "option", 1)
+        self.assertFinds("exit", "command", 2)
+        self.assertFinds("exit", "forbidden-token", 3)
+        self.assertFinds("tactic", "tactic", 1)
+        self.assertFinds("import", "import", 1)
+        self.assertFinds("attribute", "attribute", 1)
+        self.assertFinds("macro", "command", 1)
+        self.assertFinds("opaque", "forbidden-token", 1)
+        self.assertFinds("classical", "forbidden-token", 1)
+        self.assertFinds("eval", "command", 1)
+        self.assertFinds("indented_instance", "command", 2)
+
+    def test_comments_and_strings_are_not_code(self):
+        self.assertEqual(self.findings("clean"), [])
+
+    def test_finding_format_is_file_line_col(self):
+        self.assertTrue(str(self.findings("sorry")[0]).startswith("sorry.ilk.lean:1:"))
+
+    def test_lib_scope_allows_structure_and_own_imports_only(self):
+        self.assertEqual(self.g.check_source("structure S where\n  x : Nat\n", "lib", self.subset), [])
+        self.assertTrue(self.g.check_source("structure S where\n  x : Nat\n", "pkg", self.subset))
+        self.assertEqual(self.g.check_source("import IlkLean.Basic\n", "pkg", self.subset), [])
+        self.assertEqual(self.g.check_source("import IlkLean.Basic\n", "lib", self.subset), [])
+        self.assertTrue(self.g.check_source("import Std.Tactic.BVDecide\n", "lib", self.subset))
+
+    def test_set_option_never_is_not_admissible(self):
+        sub = json.loads(json.dumps(self.subset))
+        sub["options"]["allowed"].append("debug.skipKernelTC")
+        self.assertTrue([f for f in self.findings("skipKernelTC", subset=sub) if f.rule == "option"])
+
+    def test_admitted_tactics_pass_and_others_are_named(self):
+        sub = json.loads(json.dumps(self.subset))
+        sub["tactics"]["allowed"] = ["intro", "exact", "constructor"]
+        src = "theorem t : ∀ a : Nat, a = a ∧ a = a := by\n  intro a\n  constructor <;> exact rfl\n"
+        self.assertEqual(self.g.check_source(src, "pkg", sub), [])
+        got = self.g.check_source(src.replace("exact", "simp"), "pkg", sub)
+        self.assertEqual([(f.rule, f.line) for f in got], [("tactic", 3)])
+        self.assertIn("simp", got[0].msg)
+        alt = "theorem t (n : Nat) : n = n := by\n  induction n with\n  | zero => rfl\n  | succ k ih => simp\n"
+        sub["tactics"]["allowed"] = ["induction", "rfl"]
+        self.assertEqual([(f.line, f.msg.split("`")[1]) for f in self.g.check_source(alt, "pkg", sub)], [(4, "simp")])
+
+    def test_the_library_is_inside_its_own_subset(self):
+        import prove
+        self.assertEqual(self.g.check_files(prove.lib_files(), "lib", self.subset), [])
+
+    def test_axiom_judgement(self):
+        out = ("'a' does not depend on any axioms\n'b' depends on axioms: [propext, Quot.sound]\n"
+               "'c' depends on axioms: [propext, Classical.choice]\n"
+               "'d' depends on axioms: [d._native.native_decide.ax_1_1]\n'e' depends on axioms: [sorryAx]\n")
+        bad = self.g.audit_axioms(out, list("abcde") + ["missing"], self.subset)
+        self.assertEqual([n for n, _ in bad], ["c", "d", "e", "missing"])
+        self.assertIn("native", bad[1][1])
+
+
+class ProveGate(unittest.TestCase):
+    """`ilk prove` with the gate in front of Lean. Skips when Lean is absent."""
+
+    def setUp(self):
+        import prove
+        self.prove = prove
+        if not prove.find_tool("lake"):
+            self.skipTest("Lean (lake) not installed here")
+
+    def run_prove(self, name, subset=None):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+            rc = self.prove.run(FIXTURES / name, None, subset)
+        return rc, buf.getvalue()
+
+    def amended(self, d, tactics=(), unforbid=()):
+        import subset_gate
+        sub = subset_gate.load_subset()
+        sub["tactics"]["allowed"] = list(tactics)
+        sub["forbidden"]["tokens"] = [t for t in sub["forbidden"]["tokens"] if t not in unforbid]
+        p = Path(d) / "subset.toml"
+        p.write_text(_toml(sub))
+        return p
+
+    def test_forbidden_proofs_are_rejected_before_lean(self):
+        for name, word in (("prove-sorry", "sorry"), ("prove-native", "native_decide"), ("prove-tactic", "`by`")):
+            rc, out = self.run_prove(name + ".ilk")
+            self.assertEqual(rc, 1, name)
+            self.assertIn("outside the Lean subset", out)
+            self.assertIn(word, out)
+            self.assertRegex(out, r"prove-[a-z]+\.ilk/impl/aarch64/add\.ilk\.lean:\d+:\d+")
+
+    def test_admitted_tactics_pass(self):
+        with tempfile.TemporaryDirectory() as d:
+            sub = self.amended(d, tactics=["intro", "exact"])
+            rc, out = self.run_prove("prove-tactic.ilk", sub)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("subset gate", out)
+
+    def test_axiom_audit_rejects_classical_and_native(self):
+        with tempfile.TemporaryDirectory() as d:
+            sub = self.amended(d, tactics=["by_cases", "exact"])
+            rc, out = self.run_prove("prove-classical.ilk", sub)
+            self.assertEqual(rc, 1, out)
+            self.assertIn("Classical.choice", out)
+            sub = self.amended(d, tactics=["native_decide"], unforbid=["native_decide"])
+            rc, out = self.run_prove("prove-native.ilk", sub)
+            self.assertEqual(rc, 1, out)
+            self.assertIn("native", out)
+
+
+class ProveFiles(unittest.TestCase):
+    """The parts of `ilk prove` that need no Lean."""
+
+    def test_proof_discovery_and_col_filter(self):
+        import prove
+        with tempfile.TemporaryDirectory() as d:
+            for n in ("a.ilk.lean", "ab.ilk.lean", "_h.ilk.lean", "b.lean", "b.s"):
+                f = Path(d) / "impl" / "t" / n
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_text("")
+            self.assertEqual([c for c, _, _ in prove.proof_files(d)], ["a", "ab"])
+            self.assertEqual([c for c, _, _ in prove.proof_files(d, ["a"])], ["a"])
+
+    def test_assembly_order_and_law_checks(self):
+        import prove
+        pkg = FIXTURES / "prove-good.ilk"
+        text, segs, laws, status = prove.assemble(pkg, "add", "aarch64", pkg / "impl/aarch64/add.ilk.lean")
+        self.assertEqual(laws, ["comm"])
+        self.assertEqual(status[0], "UNRATIFIED")
+        order = [text.index(x) for x in ("import IlkLean", "namespace prove_good.add", "end prove_good.add",
+                                         "open prove_good.add", "theorem comm_proof",
+                                         "example : prove_good.add.comm := comm_proof")]
+        self.assertEqual(order, sorted(order))
+        self.assertEqual(text.count("import "), 1)
+
+    def test_missing_law_is_an_error(self):
+        import prove
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "impl" / "t" / "x.ilk.lean"
+            f.parent.mkdir(parents=True)
+            f.write_text("")
+            with self.assertRaises(ValueError):
+                prove.assemble(d, "x", "t", f)
+
+    def test_ratified_digest(self):
+        import hashlib
+        import prove
+        body = "def L : Prop := True\n"
+        good = f"-- status: RATIFIED 2026-12-09 sha256:{hashlib.sha256(body.encode()).hexdigest()[:16]}\n" + body
+        self.assertEqual(prove.law_status(good)[0], "RATIFIED")
+        self.assertEqual(prove.law_status(good.replace("True", "False"))[0], "UNRATIFIED")
+
+    def test_align_ignores_laws_and_proofs(self):
+        t = Pkg()
+        t.write("c99/leaf.ilk.lean", "-- a proof\n")
+        t.write("c99/_lemmas.ilk.lean", "-- lemmas\n")
+        t.write("aarch64/leaf.ilk.lean", "-- a proof in a tier with no cell\n")
+        (t.path / "laws").mkdir()
+        (t.path / "laws" / "leaf.ilk.lean").write_text("-- status: UNRATIFIED\n")
+        base = Pkg()
+        t.prog()
+        base.prog()
+        self.assertEqual(t.errors, base.errors)
+
+
 if __name__ == "__main__":
     unittest.main()

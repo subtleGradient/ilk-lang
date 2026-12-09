@@ -29,6 +29,13 @@ because a package proof is only as sound as the library it imports. `lib` may al
   skips the rest of a file with only a warning. Only the static pass catches these, so it is trusted.
 - `opaque` constants report no axiom. They are refused statically because they hide meaning.
 
+**The gate.** `ilk prove` runs [subset_gate.py](../subset_gate.py) before Lean: a static pass over every source
+file of each proof (scope `pkg`) and over this library (scope `lib`; the library's own `IlkLean*` imports are
+implicitly fine, everything else follows `[imports].lib`), then `#print axioms` on each law and `<law>_proof`,
+judged against the exact allowlist. Findings print as `file:line:col: rule: message`. The pass is lexical: it
+sees every forbidden word, `#` command, option, attribute and import, and tactic heads at block columns, after
+`;` `<;>` `·`, `=>` of alternatives and combinators; the axiom audit and kernel back the rest.
+
 **Admission SOP.** An addition (Lean feature, tactic, import, axiom, option, ISA instruction, law helper,
 verdict kind) enters only with a dated entry in [ADMISSIONS.md](ADMISSIONS.md), committed with its
 `subset.toml` change, giving: **Need** (the real cell or law it blocks; hypothetical cells don't count),
