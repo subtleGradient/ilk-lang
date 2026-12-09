@@ -21,7 +21,8 @@ bun run check [URL]      # headless-Chromium test of the interactive page (needs
 | [`shape.ts`](shape.ts) | principal axes, β₂ and γ of an arrangement; the field of the heavy pictures |
 | [`zooData.ts`](zooData.ts) | reads the zoo index, one shape file at a time, and the record of what is pictured |
 | [`cdp.ts`](cdp.ts) | headless Chromium over the DevTools protocol, for `glyphs.ts`, `check.ts` and `record.ts` |
-| [`morph.ts`](morph.ts), [`morph.client.js`](morph.client.js) | the `/morph` animation: page and data, and the WebGL drawing |
+| [`trefoilgl.client.js`](trefoilgl.client.js) | **the shared instanced trefoil renderer** (WebGL2, one draw call, flow colour, HDR, frame-rate governor). `/3d`, `/morph` and the nuclide pages draw with it; `/live` can import it. See [Fast 3D](#fast-3d-the-shared-renderer) |
+| [`morph.ts`](morph.ts), [`morph.client.js`](morph.client.js) | the `/morph` animation: page and data, and the knots' motion, neighbour pull and tracers (the drawing is the shared renderer) |
 | [`record.ts`](record.ts) | records a morph tour to `snapshots/morph-tour.mp4` |
 | [`live.ts`](live.ts), [`live.sim.js`](live.sim.js), [`live.client.js`](live.client.js) | the `/live` simulation: page and routes; the physics (WGSL compute and its JS twin, two models); drawing, controls and readouts |
 | [`record-live.ts`](record-live.ts) | records a `/live` tour to `snapshots/live-tour.mp4` (gold-slot, GPU; ~2 min) |
@@ -30,7 +31,8 @@ bun run check [URL]      # headless-Chromium test of the interactive page (needs
 | [`server.ts`](server.ts) | routes, snapshots, export |
 | [`build_knots.py`](build_knots.py) | traces the vortex lines of the solved knots into `data/knots.json` |
 | [`custody.ts`](custody.ts) | test: no value-showing ink depends on a reserved value (`bun run custody`) |
-| [`check.ts`](check.ts) | browser test: click, permalinks, page zoom, phone pinch, drag and tap, glyphs, spinning viewer, no-WebGL fallback |
+| [`check.ts`](check.ts) | browser test: click, permalinks, page zoom, phone pinch, drag and tap, glyphs, spinning viewer, flow/kind colour, off-screen pause, HDR pipeline, frame rate per size, no-WebGL fallback |
+| [`bench.ts`](bench.ts) | frame cost per page and size on the real GPU (`GOLD_SLOT_GPU=1 tools/gold-slot bun bench.ts`), or SwiftShader with `--sw` |
 
 ## Service on gold
 
@@ -54,6 +56,7 @@ The unit holds this worktree's path and bun's path, so edit both if either moves
 | `/chart.svg?ink=…` or `/chart-<ink>.svg` | the poster alone (`chart-residual-<plate>.svg`) |
 | `/3d` | the paper's proton and neutron trefoils in WebGL, drag to rotate ([`viewer3d.ts`](viewer3d.ts)) |
 | `/3d/<nuclide>/` | that nucleus as several trefoils, e.g. `/3d/4He/`; `?v=<key>` picks an architecture, `?medium=1` the in-medium proton, `?embed=1` is the bare spinning viewer of the nuclide pages. See [Nuclei as trefoils](#nuclei-as-trefoils) |
+| `/trefoilgl.js` | the shared renderer's source ([Fast 3D](#fast-3d-the-shared-renderer)); `?rung=N&maxfps=1000` on any viewer page pins the governor and lifts the 120 Hz cap (for `bench.ts`), `?colour=kind` picks copper / silver, `?hdr=off|force` |
 | `/morph` | animation between nuclei: `?from=4He&to=6Li`, or `?tour=` `light`, `stable`, `alpha`, `iso-<Z>` or a comma list. See [Morphing](#morphing) |
 | `/morph-tour.mp4` | the recorded tour, if one has been made |
 | `/live/<nuclide>` | a real-time simulation: kick a trefoil, watch the others turn. `/live/4He`, `/live/nuc-26-30`; `?model=spec\|placeholder`, `?replicas=64`, `?cpu=1`, `?noise=…&damp=…&gear=…&kstr=…&speed=…`. See [Live simulation](#live-simulation) |
@@ -159,6 +162,59 @@ python3 proto/clebsch/wallchart/zoo.py star STATE.npz   # his 25 default shapes 
 - **Phase 2, narrowing by data** (design, not run): [zoo-observables.md](zoo-observables.md).
 - [`assemble.py`](assemble.py) is the first, block-based approach: his blocks on core sites, scored with his unchanged functions. It is kept for comparison and has not been run at scale.
 
+## Fast 3D: the shared renderer
+
+[`trefoilgl.client.js`](trefoilgl.client.js) draws every trefoil viewer: `/3d`, `/3d/<nuclide>/`, `/3d/zoo/<card>/` (the pages the nuclide pages embed), `/morph` and the glyph captures. One mesh, one draw call. UNRATIFIED; the look is OURS.
+
+**For `/live` (and anything else that draws knots).** Load it with `<script src="/trefoilgl.js">` (relative `trefoilgl.js` from `/morph`) and:
+
+```js
+const r = TrefoilGL.create(canvas, { preserve: false, hdr: "auto", colour: "flow" });   // null without WebGL2: show your fallback
+r.setStyle("viewer");                        // or "morph" (its look: bands, rim, glow), or pass your own {p, n, sh1, sh2, sh3, zk, wk}
+r.reserve(n);                                // then per knot: r.pack(i, { c: [x, y, z], q: [x, y, z, w], lam, b, rad, kind: 0|1, env, phase, speed, shade })
+r.count = n;                                 // or write r.inst directly (r.STRIDE floats a knot, offsets in TrefoilGL.F): no allocation
+const loop = TrefoilGL.loop({ canvas, animating: () => true, frame(dt, quality) {
+  const [w, h] = r.fit(quality.res); r.lod = quality.lod;           // size the buffer (dpr capped at 2, times the governor's res)
+  r.begin([0, 0, 0, 0]);
+  r.draw({ R: r.rotation(yaw, pitch), scale: [fit / (w / 2), fit / (h / 2)], time, pxPerUnit: fit });
+  r.end();
+} });                                         // loop.invalidate() when something changed and nothing animates
+```
+
+- A knot is the curve `lam * [rho sin2f, -rho cos2f, b sin3f]`, rho = 0.6 + 0.4 cos3f, rotated by the quaternion `q` (x y z w; `TrefoilGL.quatOf(rows)` makes one from a 3x3 whose rows are world coordinates) and moved to `c`. `rad` is the tube radius in the same units. `kind` is 0 proton, 1 neutron (a fraction blends the two palettes). `b` = √2/6 proton, √2/3 neutron in vacuum.
+- **Deformation in the vertex shader.** `env` (0..1) switches on the /morph filament look: helical Kelvin waves, a slow breathing mode and the local-induction push, evaluated at the instant `time` from `phase` (the same formulas as before, now on the GPU, so a heavy nucleus costs the CPU nothing for them). `env = 0` is the exact trefoil. The neighbours' Biot–Savart pull is computed by the page (it needs the other knots) and handed over as `r.pull` (one row per knot, `r.pullN` coarse points of xyz, then `r.pullOn = true; r.touchPull()`); /morph does this for the knots in flight, at 12 to 24 points depending on the count.
+- **Tube.** One template tube mesh per level of detail (rings × sides chosen from the knot count, the size on screen and `r.lod`; at most about 0.5 M triangles a frame), shaped in the vertex shader on a rotation-minimising frame, so the seam closes and nothing is re-meshed per frame.
+- **Colour modes.** `r.setColourMode("flow" | "kind")`; every viewer page has a switch (`?colour=kind`). `kind` is copper proton, silver neutron, exactly the previous look (the poster's glyph captures always use it). `flow` is the default and is **OURS and UNRATIFIED**, computed per tube vertex from [dynamics/SPEC.md section 8](dynamics/SPEC.md), in the vertex shader's `flowOf()` (one function; change it there):
+  - **hue** = the sign of the vorticity density along the spin axis, h = σ κ (B·ẑ), σ = +1 proton, −1 neutron (SPEC 8.2 item 1; range ±2.1; warm h > 0, cool h < 0). The paper gives no derivation of σ (SPEC asks Binyamin); it is the one flow-level thing that tells p from n inside a nucleus, so protons come out mostly warm and neutrons mostly cool.
+  - **lightness** = 0.35 + 0.5 tanh(|v| / v_ref), v the rigid-turn speed of the surface point: the synchronous spin about the knot's own axis (outer lobes lighter), plus the page's own `speed` (`/morph` passes how far a knot is travelling; a still drawing passes 0).
+  - **stripes** = SPEC item 4: phase 2π[6 s/L + ϑ/2π − 0.5 t] + 2π·0.3·k·t, so they advect along +T, with one helical handedness for both kinds, and run ahead on the k > 0 side of the tube (k = −σ κ cos ϑ, SPEC item 2) and lag on the other: that shear is the visible "twist inward / outward". The profile is an asymmetric sawtooth (a slow ramp, then a sharp edge) so the direction reads in a still picture. Deviations, OURS: s/L is the arc length of the template (b = 0.354) and ϑ the mesh's own angle round the tube, not exactly the Frenet N; κ and B are those of the undeformed curve; ∫k dt is taken as k·t; a faint 8 % of the kind colour is mixed in.
+  - Not drawn: SPEC's optional charge glow and the Biot–Savart term of the speed.
+  - Under `prefers-reduced-motion` the stripes stand still.
+- **HDR.** Where the browser has canvas HDR (`canvas.configureHighDynamicRange`) *and* the display reports `(dynamic-range: high)`, the canvas is `rgba16float` in extended range (sRGB primaries, so the colours keep their meaning), drawn into a 4× multisampled float target and resolved. The specular glints (up to about ×2.4), the fast-flow heads (SPEC's fastest surface points) and the tracers (×1.7) then exceed SDR white; elsewhere they clamp at 1. `?hdr=force` takes the rgba16float path without the display test (it is what `check.ts` runs), `?hdr=off` never. **Only checked for the pipeline, not on an HDR display** (none here; Chromium 158 on gold lacks `configureHighDynamicRange`, so there it falls back to SDR on purpose).
+- **Loop and governor.** `TrefoilGL.loop` draws nothing while the tab is hidden, the canvas is off screen (IntersectionObserver, so the iframes of the nuclide pages stop too) or nothing moves (`animating()` false and no `invalidate()`); never faster than 120 Hz; and holds the frame budget by stepping a ladder of (resolution, detail, frame rate) down when 5 of 20 frames are 40 % late, and back up one rung after 150 good frames (a failed probe waits longer): at the refresh rate (up to 120 Hz) with resolution 1 → 0.8 → 0.62, then 60 fps, 30, 24 and last a steady 12 fps at half resolution. A steady slow cadence looks smoother than an erratic fast one. The drawing buffer is the CSS size times min(devicePixelRatio, 2) times the rung's resolution, at most 4.2 megapixels.
+- **No WebGPU.** WebGL2 draws a nucleus in one call, so WebGPU would not remove a bottleneck, and gold's Chromium has no `navigator.gpu` to test it on. The no-WebGL path is unchanged: the 768 px WebP.
+
+**Measured** (gold's M1 GPU through ANGLE/Vulkan, headless Chromium, no frame limiter; `bun bench.ts`; "frame cost" = the page's CPU time plus the wait for the GPU in the frames that drew, so 1000 / cost is the most frames per second it could make). "Old" is the commit before this change, on the same machine:
+
+Frame cost, p50 in ms, **new / old**, on the GPU (`bun bench.ts … --vs OLD --pin`; the old code was served beside it and every case measured on both back to back, because gold is shared and other jobs move the numbers by 10 to 20 %). Each viewer is 1000 px wide; the nuclei are the paper's (⁴He, ¹⁶O, ⁵⁶Fe) and zoo shapes (¹²⁰Sn, ²³⁸U); /morph steps to the next neutron number:
+
+| trefoils | /3d (paper) | zoo viewer | /morph | | /3d (paper) dpr 2 | zoo dpr 2 | /morph dpr 2 |
+|---|---|---|---|---|---|---|---|
+| 4 | 1.7 / 1.5 | 1.9 / 1.5 | 3.2 / 6.1 | | 2.7 / 2.3 | 2.7 / 2.4 | 4.6 / 7.8 |
+| 16 | 1.9 / 2.2 | 2.0 / 2.2 | 4.1 / 6.9 | | 2.9 / 2.7 | 3.0 / 2.8 | 6.8 / 10.4 |
+| 56 | 2.1 / 3.6 | 2.1 / 3.7 | 6.8 / 11.2 | | 3.2 / 4.3 | 3.2 / 4.3 | 9.1 / 13.5 |
+| 120 | | 2.4 / 3.7 | 6.6 / 11.4 | | | 4.1 / 4.3 | 9.5 / 16.3 |
+| 238 | | 2.8 / 5.5 | 3.7 / 17.0 | | | 4.4 / 6.2 | 10.5 / 19.2 |
+
+- On this M1 the old viewers were already cheap (the GPU wait of about 1.5 ms is the floor of the readback this test uses), so the viewers gain little here. What changed is how it scales: the viewer's CPU time is 0.1 ms at every size (the old one's was 0.2 to 0.9 ms and rose with A; a slower CPU multiplies that, which no phone was available to measure), and its cost grows only with the pixels and triangles drawn. /morph's CPU time (state, neighbour pull, tracers) is 15.8 → 4.3 ms at 238 trefoils (the tube meshing and 238 draw calls are gone); the remainder is the pull and the tracers, and at 90 Hz and up both run every other frame. The dpr 2 morph rows at 238 were measured before the last trimming of the triangle budget (the dpr 1 row after it: 3.7 ms).
+- **Software rendering (SwiftShader, `--sw`, the weakest machine)**: the viewers are 1.3 to 5 times cheaper at 16 trefoils or more (⁵⁶Fe viewer 186 → 34 ms, ²³⁸U zoo 254 → 105 ms), but /morph's frame is not cheaper there (¹²C 36 → 44 ms, ²³⁸U 123 → 146 ms: a software GPU pays for the vertex-shader work and the heavier flow-colour shader). Its governor still holds up: in `check.ts` on SwiftShader the ²³⁸U viewer runs at 48 fps (before: 3.2) and the ²³⁸U morph at 30 fps (before: 6.5).
+- **The governor on a slow CPU** (CDP CPU throttling, real GPU, a 60 Hz display, ²³⁸U morph): 60 fps at 1×, 4× and 6×; at 12× it settles at a steady 30 fps (resolution 0.9, tracers at 70 %). The ²³⁸U zoo viewer and the ⁴He morph hold 60 fps even at 12×. A 120 Hz display could not be tried; the loop runs at the refresh rate it measures, up to 120 Hz.
+
+
+**Pages behind the iframe:** the viewer inside the poster page's panel (`/#nuc-26-30`, 1600 × 900, ⁵⁶Fe: a canvas page, an iframe of the nuclide page, an iframe of the viewer) costs 1.9 ms a frame (before: 3.4 ms). Nothing about the 10,000 px SVG behind it showed up in the viewer's frame cost; the page's own top-level frame rate is not a usable number any more, because the loops now pace themselves to the display and stop when the panel is closed, scrolled away or the tab is hidden.
+
+Not measured: a real phone, Safari, Firefox, a 120 Hz display, an HDR display.
+
 ## Poster glyphs
 
 A square whose nuclide has a paper assembly (25 of them) shows a sharp picture of its ★ default architecture. [`glyphs.ts`](glyphs.ts) loads the `/3d` viewer in headless Chromium, renders it on a transparent background and writes `glyphs/<card>.webp` (256 px) and `glyphs/<card>-768.webp`. The images are gitignored and never committed.
@@ -169,6 +225,7 @@ A square whose nuclide has a paper assembly (25 of them) shows a sharp picture o
 - **Inlined.** The chart SVGs carry the pictures as `data:` URIs, because the poster is shown as an `<img>`, and an SVG image may not fetch other files. This also makes snapshots, downloads and the static export self-contained.
 - **Regeneration.** `glyphs/manifest.json` holds a hash of `assemblies.json`, `viewer3d.ts` and `glyphs.ts`. At each snapshot check, a mismatch runs the capture in gold's GPU slot, under the same `RENDER_GAP_MINUTES` debounce as snapshot sets; with no manifest at all it runs at once. `export` does the same first.
 - Without WebGL, the viewer shows the 768 px picture of the default architecture.
+- The captures always draw in copper / silver (`colour: "kind"`, HDR off, an exact buffer size), whatever the pages default to, so the poster and its key are unchanged by the flow colouring. The capture key still hashes `viewer3d.ts`, so editing the viewer recaptures every picture.
 
 ### Zoo pictures
 
@@ -195,11 +252,11 @@ Every other square shows [the zoo search](#the-trefoil-zoo)'s current shape (fre
 
 - **Matching.** The target is turned as a whole to fit the source, since its orientation carries no meaning. Nucleons are then paired by least total squared distance, same kind preferred. Spare ones fly in or out. Where a kind has to change (3H → 3He) the knot changes colour and shape.
 - **Motion.** Curved centre paths, slerped frames, and a turn of one or two thirds about each knot's own 3-fold axis.
-- **Filament look.** Kelvin waves, a local-induction push and the neighbours' Biot–Savart velocity deform the centre lines. They are evaluated at each instant, not integrated (so scrubbing is exact), and vanish at both ends. Tracers drift in a regularised Biot–Savart field whose strength is chosen for looks. Tube radius is 1.15 × r_t.
+- **Filament look.** Kelvin waves, a local-induction push and the neighbours' Biot–Savart velocity deform the centre lines. They are evaluated at each instant, not integrated (so scrubbing is exact), and vanish at both ends. Tracers drift in a regularised Biot–Savart field whose strength is chosen for looks. Tube radius is 1.15 × r_t. The waves and the push run in the vertex shader of the [shared renderer](#fast-3d-the-shared-renderer); the neighbour pull is on the CPU and cheaper for heavy nuclei (12 to 24 coarse points, 4 to 8 neighbours, only for knots in flight). Colour is the renderer's flow colour by default, with a copper / silver switch.
 - **Not used yet:** a sampled flow field from a flow simulator.
 - The nuclide pages and `/3d/<nuclide>/` link to "morph to neighbour" (N+1, else Z+1, else the next drawable).
 - The static export carries the paper's nuclei only.
-- Tested in headless Chromium only, at 60 fps on gold up to 208 trefoils (synthetic zoo input). Not tried on a real phone or Safari.
+- Tested in headless Chromium only (see [Measured](#fast-3d-the-shared-renderer)). Not tried on a real phone or Safari.
 
 ## Live simulation
 

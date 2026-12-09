@@ -75,11 +75,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <datalist id="ids"></datalist>
 <a href="3d.html">3D</a> <a href="index.html">poster</a></header>
 <div id="stage"><canvas id="c"></canvas><div id="title"></div><div id="sub"></div>
-<div id="ours">OURS · artistic, approximate animation · only the end states are placements; the motion is not a nuclear simulation · UNRATIFIED<br><span class="sw" style="background:#e8924a"></span>proton<span class="sw" style="background:#86aee6"></span>neutron</div></div>
+<div id="ours">OURS · artistic, approximate animation · only the end states are placements; the motion is not a nuclear simulation · UNRATIFIED<br><span id="key"></span></div></div>
 <footer><button id="prev" aria-label="previous">⏮</button><button id="play">pause</button><button id="next" aria-label="next">⏭</button>
 <input type="range" id="scrub" min="0" max="1" step="0.0005" value="0" aria-label="scrub">
 <label>speed <input type="range" id="speed" min="0.2" max="3" step="0.1" value="1"></label>
-<label><input type="checkbox" id="flow" checked> flow tracers</label></footer>
+<label><input type="checkbox" id="flow" checked> flow tracers</label>
+<label title="flow (OURS, dynamics/SPEC.md section 8): hue = sign of the vorticity along the spin axis, lightness = surface speed, stripes that run with the flow. copper / silver: proton / neutron">colour <select id="colour"><option value="flow">flow (OURS)</option><option value="kind">copper / silver</option></select></label></footer>
+<script src="trefoilgl.js"></script>
 <script src="morph.js"></script>
 </body></html>
 `;

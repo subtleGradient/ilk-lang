@@ -11,6 +11,8 @@ import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 export const ASSEMBLIES = join(import.meta.dir, "data", "assemblies.json");
+/** The shared instanced renderer (see its header): served at /trefoilgl.js, inlined into the pages the captures load from disk. */
+export const TREFOILGL = join(import.meta.dir, "trefoilgl.client.js");
 type Assemblies = { nuclides: { id: string; label: string; Z: number; N: number; A: number; variants: { key: string; label: string; default?: boolean; trefoils: unknown[] }[] }[]; [k: string]: unknown };
 let cache: { mtime: number; data: Assemblies } | undefined;
 export function assemblies(): Assemblies | undefined {
@@ -35,11 +37,11 @@ const nucLinks = (prefix: string) => (assemblies()?.nuclides ?? []).map((e) => `
 const sup = (id: string) => id.replace(/^(\d+)/, "<sup>$1</sup>");
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
-export function assemblyPage(id: string): string {
+export function assemblyPage(id: string, inline = false): string {
   const all = assemblies()!;
   const nuc = all.nuclides.find((e) => e.id === id)!;
   const { nuclides, ...meta } = all;
-  return viewerPage(id, { ...nuc, fallback: `../../glyphs/nuc-${nuc.Z}-${nuc.N}-768.webp` }, meta, nuclides.map((e) => [e.id, e.variants.length]));
+  return viewerPage(id, { ...nuc, fallback: `../../glyphs/nuc-${nuc.Z}-${nuc.N}-768.webp` }, meta, nuclides.map((e) => [e.id, e.variants.length]), inline ? "inline" : "../../");
 }
 
 /** One zoo shape (our search, not the paper) in the same viewer, at /3d/zoo/<card>/. */
@@ -49,13 +51,14 @@ export function zooPage(card: string, shape: { Z: number; N: number; round: numb
     zoo: `OURS zoo search, round ${shape.round}: ${shape.energy.toFixed(1)} MeV static energy (${shape.how}). Rough, UNRATIFIED; not the paper's placement.`,
     variants: [{ key: "zoo", label: `OURS zoo search, round ${shape.round}`, trefoils: shape.trefoils }],
   };
-  return viewerPage(card, nuc, { curve }, []);
+  return viewerPage(card, nuc, { curve }, [], "../../../");
 }
 
 /** The page the zoo captures run in: no nucleus of its own; glyphs.ts hands it one shape after another. */
-export const batchPage = (curve: unknown) => viewerPage("batch", { id: "batch", Z: 0, N: 0, fallback: "", zoo: " ", variants: [{ key: "zoo", label: "", trefoils: [] }] }, { curve }, []);
+export const batchPage = (curve: unknown) => viewerPage("batch", { id: "batch", Z: 0, N: 0, fallback: "", zoo: " ", variants: [{ key: "zoo", label: "", trefoils: [] }] }, { curve }, [], "inline");
 
-function viewerPage(id: string, nuc: object, meta: object, list: unknown[]): string {
+function viewerPage(id: string, nuc: object, meta: object, list: unknown[], lib: string): string {
+  const library = lib === "inline" ? `<script>${readFileSync(TREFOILGL, "utf8")}</script>` : `<script src="${lib}trefoilgl.js"></script>`;
   const payload = JSON.stringify({ nuc, meta, list }).replace(/</g, "\\u003c");
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -79,12 +82,14 @@ header h1{font-size:20px;margin:0}a{color:#8ab4ff}select,button{font:inherit;bac
 <header><h1>${sup(esc(id))}</h1><select id="nuc" aria-label="nuclide"></select><select id="var" aria-label="architecture"></select>
 <span>drag to rotate, wheel or slider to zoom</span>
 <label class="keep">spin <input type="checkbox" id="spin"></label>
+<label class="keep" title="flow (OURS, dynamics/SPEC.md section 8): hue = sign of the vorticity along the spin axis, lightness = surface speed, stripes that run with the flow. copper / silver: proton / neutron">colour <select id="colour"><option value="flow">flow (OURS)</option><option value="kind">copper / silver</option></select></label>
 <label title="tube radius as a multiple of the paper's r_t = ħc/(√3 M)">tube × <input type="range" id="tube" min="0.5" max="3" step="0.1" value="1"></label>
 <label>zoom <input type="range" id="zoom" min="0.5" max="3" step="0.05" value="1"></label>
 <label title="tex l.738: inside a nucleus the proton is squeezed onto the neutron's b. The code uses the free proton's b."><input type="checkbox" id="medium"> proton b = √2/3 (tex l.738)</label>
 <a href="../">single nucleons</a> <a id="morph" href="../../morph.html?from=${esc(id)}">▶ morph to neighbour</a></header>
-<div id="stage"><canvas id="c"></canvas><div id="legend"><span class="sw" style="background:#db8c4d"></span>proton<span class="sw" style="background:#8fa8cc"></span>neutron · <span id="count"></span></div></div>
+<div id="stage"><canvas id="c"></canvas><div id="legend"><span id="key"></span><span id="count"></span></div></div>
 <div id="cap"></div>
+${library}
 <script>
 const { nuc, meta, list } = ${payload};
 const $ = (id) => document.getElementById(id);
@@ -97,7 +102,7 @@ if (embed) document.body.classList.add("embed");
 if (nuc.zoo) document.body.classList.add("zoo");
 let v = nuc.variants.find((x) => x.key === params.get("v")) || nuc.variants[0];
 for (const x of nuc.variants) $("var").add(new Option((x.default ? "★ " : "") + x.label, x.key, false, x === v));
-$("var").onchange = () => { v = nuc.variants.find((x) => x.key === $("var").value); history.replaceState(null, "", "?v=" + v.key + (embed ? "&embed=1" : "")); if (gl) { build(); draw(); } caption(); };
+$("var").onchange = () => { v = nuc.variants.find((x) => x.key === $("var").value); history.replaceState(null, "", "?v=" + v.key + (embed ? "&embed=1" : "")); rebuild(); caption(); };
 $("medium").checked = params.get("medium") === "1";
 
 const R0 = meta.curve.R0_u, A = meta.curve.a_u;
@@ -113,25 +118,10 @@ function geometry(t) {
     return t.centre.map((c, i) => c + t.frame[i][0] * l[0] + t.frame[i][1] * l[1] + t.frame[i][2] * l[2]);
   };
 }
-function tube(c, radius, S, N, M) {
-  const p = [], tg = [], nm = [];
-  for (let i = 0; i < N; i++) { const s = 2 * Math.PI * i / N; p.push(c(s).map((x) => x * S)); tg.push(unit(add(c(s + 1e-4), c(s - 1e-4), -1))); }
-  let fr = unit(cross(tg[0], Math.abs(tg[0][2]) < 0.9 ? [0, 0, 1] : [1, 0, 0]));
-  for (let i = 0; i < N; i++) { fr = unit(add(fr, tg[i], -dot(fr, tg[i]))); nm.push(fr); }
-  const last = unit(add(fr, tg[0], -dot(fr, tg[0]))), twist = Math.atan2(dot(cross(last, nm[0]), tg[0]), dot(last, nm[0]));
-  const pos = [], nor = [], idx = [];
-  for (let i = 0; i < N; i++) {
-    const side = cross(tg[i], nm[i]);
-    for (let j = 0; j < M; j++) {
-      const q = 2 * Math.PI * j / M + twist * i / N, out = add(nm[i].map((x) => x * Math.cos(q)), side, Math.sin(q));
-      pos.push(...add(p[i], out, radius * S)); nor.push(...out);
-      const a = i * M + j, cc = ((i + 1) % N) * M + j, a1 = i * M + (j + 1) % M, c1 = ((i + 1) % N) * M + (j + 1) % M;
-      idx.push(a, cc, a1, a1, cc, c1);
-    }
-  }
-  return { pos: new Float32Array(pos), nor: new Float32Array(nor), idx: new Uint16Array(idx) };
-}
-const canvas = $("c"), gl = canvas.getContext("webgl", { alpha: true, antialias: true, preserveDrawingBuffer: true });
+const canvas = $("c");
+let rebuild = () => {};
+// the shared renderer; none when WebGL2 is off, and then the captured picture stands in
+const gfx = typeof TrefoilGL === "undefined" ? null : TrefoilGL.create(canvas, { preserve: capture, hdr: capture ? "off" : params.get("hdr") || "auto", colour: capture ? "kind" : params.get("colour") || "flow" });
 function noWebGL() {
   // the captured picture of the default architecture stands in
   const img = new Image();
@@ -161,82 +151,70 @@ function caption() {
     ' · <a href="../../nuclide/' + nuc.id + '/">nuclide page</a> · UNRATIFIED: this draws what the paper\\'s code proposes; it is not a solution we computed or checked.</p>';
 }
 function viewer() {
-const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
-const prog = gl.createProgram();
-gl.attachShader(prog, shader(gl.VERTEX_SHADER, "attribute vec3 p, n; uniform mat3 R; uniform vec2 scale; uniform float flatView; varying vec3 N; varying float z;" +
-  "void main(){ vec3 q = R * p; N = R * n; z = q.z * (1.0 - flatView); float w = 1.0 - z / 9.0; gl_Position = vec4(q.xy * scale, -q.z / 6.0 * w, w); }"));
-gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, "precision mediump float; uniform vec3 colour; varying vec3 N; varying float z;" +
-  "void main(){ vec3 n = normalize(N); vec3 L = normalize(vec3(-0.5, 0.6, 0.65)); float diff = max(dot(n, L), 0.0);" +
-  "float spec = pow(max(dot(n, normalize(L + vec3(0.0, 0.0, 1.0))), 0.0), 40.0); float depth = clamp(0.82 + z * 0.14, 0.6, 1.05);" +
-  "gl_FragColor = vec4(colour * (0.28 + 0.75 * diff) * depth + vec3(0.45 * spec), 1.0); }"));
-gl.linkProgram(prog); gl.useProgram(prog); gl.enable(gl.DEPTH_TEST);
-const COLOUR = { p: [0.86, 0.55, 0.3], n: [0.56, 0.66, 0.8] };
-let meshes = [];
-// Every nucleon of a kind is the same tube: mesh it once in its own frame, then rotate and shift copies.
-const templates = new Map();
-const IDENTITY = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
-function placed(t, radius, S, N, M) {
-  const key = [t.kind === "p" && $("medium").checked, t.b_u, t.scale_fm, radius, N, M].join();
-  if (!templates.has(key)) templates.set(key, tube(geometry({ ...t, centre: [0, 0, 0], frame: IDENTITY }), radius, 1, N, M));
-  const m = templates.get(key), F = t.frame, c = t.centre, pos = new Float32Array(m.pos.length), nor = new Float32Array(m.nor.length);
-  for (let i = 0; i < pos.length; i += 3) for (let j = 0; j < 3; j++) {
-    pos[i + j] = S * (c[j] + F[j][0] * m.pos[i] + F[j][1] * m.pos[i + 1] + F[j][2] * m.pos[i + 2]);
-    nor[i + j] = F[j][0] * m.nor[i] + F[j][1] * m.nor[i + 1] + F[j][2] * m.nor[i + 2];
-  }
-  return { pos, nor, idx: m.idx };
+// The drawing is the shared instanced renderer (trefoilgl.client.js): one mesh, one draw call, the knots as instance data.
+const rot = new Float32Array(9), IDENT = new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
+let yaw = 0.5, pitch = -0.95, S = 1, loop = null;
+gfx.setStyle("viewer");
+const quat = TrefoilGL.quatOf;
+const poke = () => (loop ? loop.invalidate() : draw({ res: 1, lod: 1 }));
+function legend() {
+  $("key").innerHTML = gfx.colourMode === "flow"
+    ? '<span class="sw" style="background:#ff7519"></span>vorticity along the spin (mostly protons)<span class="sw" style="background:#1fa0ff"></span>against it (mostly neutrons) · lightness = surface speed · stripes run with the flow · colouring OURS (dynamics/SPEC.md §8, unratified) · '
+    : '<span class="sw" style="background:#db8c4d"></span>proton<span class="sw" style="background:#8fa8cc"></span>neutron · ';
 }
 function build() {
-  for (const m of meshes) m.buffers.forEach((b) => gl.deleteBuffer(b));
   const curves = v.trefoils.map((t) => [t, geometry(t)]);
-  let R = 0;
-  for (const [t, c] of curves) for (let i = 0; i < (window.coarse ? 24 : 64); i++) R = Math.max(R, Math.hypot(...c(2 * Math.PI * i / 64)) + t.r_t_fm);
-  const S = 1.6 / Math.max(R, 1e-9), k = +$("tube").value;
-  meshes = curves.map(([t]) => {
-    // a coarser mesh for the heavy nuclei and for the zoo captures, which draw 3,340 of them
-    const [N, M] = window.coarse ? [96, 6] : v.trefoils.length > 60 ? [140, 8] : [300, 12];
-    const m = placed(t, t.r_t_fm * k, S, N, M), buffers = [gl.createBuffer(), gl.createBuffer(), gl.createBuffer()];
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffers[0]); gl.bufferData(gl.ARRAY_BUFFER, m.pos, gl.STATIC_DRAW);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffers[1]); gl.bufferData(gl.ARRAY_BUFFER, m.nor, gl.STATIC_DRAW);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffers[2]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
-    return { buffers, count: m.idx.length, colour: COLOUR[t.kind] };
+  let rmax = 0;
+  for (const [t, c] of curves) for (let i = 0; i < (window.coarse ? 24 : 64); i++) rmax = Math.max(rmax, Math.hypot(...c(2 * Math.PI * i / 64)) + t.r_t_fm);
+  S = 1.6 / Math.max(rmax, 1e-9);
+  const k = +$("tube").value, med = $("medium").checked;
+  gfx.reserve(v.trefoils.length);
+  let rad = 0;
+  v.trefoils.forEach((t, i) => {
+    const m = t.kind === "p" && med, b = m ? meta.curve.b_u.n : t.b_u, lam = m ? t.L_fm / ell(b) : t.scale_fm;
+    gfx.pack(i, { c: [t.centre[0] * S, t.centre[1] * S, t.centre[2] * S], q: quat(t.frame), lam: lam * S, b, rad: t.r_t_fm * k * S, kind: t.kind === "n" ? 1 : 0, speed: 0, spin: 1 });
+    rad += t.r_t_fm * k * S;
   });
+  gfx.count = v.trefoils.length; gfx.avgRad = rad / Math.max(1, gfx.count);
   const z = v.trefoils.filter((t) => t.kind === "p").length;
-  $("count").textContent = z + " p + " + (v.trefoils.length - z) + " n · " + (2 * R).toFixed(2) + " fm across" + (embed ? " · tubes ×1.5" : "");
+  $("count").textContent = z + " p + " + (v.trefoils.length - z) + " n · " + (2 * rmax).toFixed(2) + " fm across" + (embed ? " · tubes ×1.5" : "") + (gfx.hdr.active ? " · HDR" : "");
+  legend();
 }
-let yaw = 0.5, pitch = -0.95;
-function draw() {
-  const w = Math.round(canvas.clientWidth * devicePixelRatio), h = Math.round(canvas.clientHeight * devicePixelRatio);
-  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-  gl.viewport(0, 0, w, h); gl.clearColor(0.063, 0.071, 0.086, capture ? 0 : 1); if (capture) gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-  gl.uniformMatrix3fv(gl.getUniformLocation(prog, "R"), false, [cy, cp * sy, sp * sy, -sy, cp * cy, sp * cy, 0, -sp, cp]);
+function draw(q, exact) {
+  const [w, h] = exact ? [gfx.width, gfx.height] : gfx.fit(q.res);
+  gfx.lod = exact ? (window.coarse ? 0.5 : 1) : q.lod;
   const fit = Math.min(w, h) / 2 / 1.85 * +$("zoom").value;
-  gl.uniform2f(gl.getUniformLocation(prog, "scale"), fit / (w / 2), fit / (h / 2));
-  for (const m of meshes) {
-    ["p", "n"].forEach((name, j) => { const at = gl.getAttribLocation(prog, name); gl.bindBuffer(gl.ARRAY_BUFFER, m.buffers[j]); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 0, 0); });
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.buffers[2]); gl.uniform3fv(gl.getUniformLocation(prog, "colour"), m.colour);
-    gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
-  }
+  gfx.begin(capture ? [0, 0, 0, 0] : [0.063, 0.071, 0.086, 1]);
+  gfx.draw({ R: gfx.rotation(yaw, pitch, rot), scale: [fit / (w / 2), fit / (h / 2)], time: performance.now() / 1000, pxPerUnit: fit, zInv: 1 });
+  gfx.end();
 }
+rebuild = () => { build(); poke(); };
 let from = null;
 canvas.onpointerdown = (e) => { from = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); };
 canvas.onpointerup = canvas.onpointercancel = () => (from = null);
-canvas.onpointermove = (e) => { if (!from) return; yaw += (e.clientX - from[0]) * 0.01; pitch += (e.clientY - from[1]) * 0.01; from = [e.clientX, e.clientY]; draw(); };
-if (!embed) canvas.addEventListener("wheel", (e) => { e.preventDefault(); const z = $("zoom"); z.value = +z.value * Math.exp(-e.deltaY * 0.001); draw(); }, { passive: false });
-$("tube").oninput = () => { build(); draw(); };
-$("medium").onchange = () => { build(); caption(); draw(); };
-$("zoom").oninput = draw;
-function turn() { if ($("spin").checked) { yaw += 0.012; draw(); requestAnimationFrame(turn); } }
-$("spin").onchange = turn;
-addEventListener("resize", draw);
-if (v.trefoils.length) { build(); draw(); }
-if (embed) { $("spin").checked = true; $("tube").value = 1.5; build(); turn(); }
+canvas.onpointermove = (e) => { if (!from) return; yaw += (e.clientX - from[0]) * 0.01; pitch += (e.clientY - from[1]) * 0.01; from = [e.clientX, e.clientY]; poke(); };
+if (!embed) canvas.addEventListener("wheel", (e) => { e.preventDefault(); const z = $("zoom"); z.value = +z.value * Math.exp(-e.deltaY * 0.001); poke(); }, { passive: false });
+$("tube").oninput = () => { build(); poke(); };
+$("medium").onchange = () => { build(); caption(); poke(); };
+$("zoom").oninput = poke;
+$("spin").onchange = poke;
+$("colour").value = gfx.colourMode;
+$("colour").onchange = () => { gfx.setColourMode($("colour").value); history.replaceState(null, "", location.search.replace(/[?&]colour=[a-z]*/, "") + (location.search ? "&" : "?") + "colour=" + gfx.colourMode); legend(); poke(); };
+gfx.onrestore = () => { gfx.dirty = true; poke(); };
+if (v.trefoils.length) build();
+if (embed) { $("spin").checked = true; $("tube").value = 1.5; build(); }
+if (!capture) {
+  // draws only while the canvas is on screen and something moves (spin, or the flow stripes), at the display's rate
+  loop = TrefoilGL.loop({ canvas, animating: () => $("spin").checked || (gfx.colourMode === "flow" && gfx.motion > 0), frame(dt, q) { if ($("spin").checked) yaw += dt * 0.72; draw(q); } });
+  window.viewer3d = { gfx, loop, get yaw() { return yaw; } };
+}
 if (capture) window.glyph = (opts) => {
   [yaw, pitch] = [opts.yaw, opts.pitch];
   $("zoom").value = 0.9; $("tube").value = opts.tube;
   document.body.style.background = "transparent";
   Object.assign(canvas.style, { width: opts.render / devicePixelRatio + "px", height: opts.render / devicePixelRatio + "px" });
-  build(); draw();
+  gfx.size(opts.render, opts.render);
+  build(); draw(null, true);
   return crop(canvas, opts);
 };
 // A heavy zoo nucleus: a slice through the middle, seen flat along the middle principal axis (longest axis
@@ -244,34 +222,25 @@ if (capture) window.glyph = (opts) => {
 // centre, light at the surface.
 if (capture) window.sliceOf = (trefoils, opts) => {
   window.coarse = true;
-  const P = opts.view, rot = (x) => P.map((row) => dot(row, x));
-  const turned = trefoils.map((t) => {
-    const cols = [0, 1, 2].map((j) => rot([t.frame[0][j], t.frame[1][j], t.frame[2][j]]));
-    return { ...t, centre: rot(add(t.centre, opts.mean, -1)), frame: [0, 1, 2].map((i) => cols.map((c) => c[i])) };
-  });
+  const P = opts.view, turn = (x) => P.map((row) => dot(row, x));
   const w = opts.px, h = Math.round(opts.px * opts.field.h / opts.field.w);
-  canvas.width = w; canvas.height = h;
-  gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  gl.uniformMatrix3fv(gl.getUniformLocation(prog, "R"), false, [1, 0, 0, 0, 1, 0, 0, 0, 1]);
-  gl.uniform1f(gl.getUniformLocation(prog, "flatView"), 1);
-  const S = 1 / opts.field.w, k = opts.k;
-  gl.uniform2f(gl.getUniformLocation(prog, "scale"), 2 * k, 2 * k * opts.field.w / opts.field.h);
-  const buffers = [gl.createBuffer(), gl.createBuffer(), gl.createBuffer()];
-  for (const t of turned) {
-    if (Math.abs(t.centre[2]) > opts.field.slab / 2) continue;
-    const m = placed(t, t.r_t_fm * opts.field.tube, S, 80, 6);
-    const shade = 0.35 + 0.9 * Math.min(1, Math.hypot(...t.centre) / opts.radius);
-    ["p", "n"].forEach((name, j) => {
-      const at = gl.getAttribLocation(prog, name);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buffers[j]); gl.bufferData(gl.ARRAY_BUFFER, j ? m.nor : m.pos, gl.STREAM_DRAW);
-      gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 0, 0);
-    });
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffers[2]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STREAM_DRAW);
-    gl.uniform3fv(gl.getUniformLocation(prog, "colour"), COLOUR[t.kind].map((c) => c * shade));
-    gl.drawElements(gl.TRIANGLES, m.idx.length, gl.UNSIGNED_SHORT, 0);
+  gfx.size(w, h);
+  const SS = 1 / opts.field.w, k = opts.k;
+  gfx.reserve(trefoils.length);
+  let n = 0, rad = 0;
+  for (const t of trefoils) {
+    const centre = turn(add(t.centre, opts.mean, -1));
+    if (Math.abs(centre[2]) > opts.field.slab / 2) continue;
+    const cols = [0, 1, 2].map((j) => turn([t.frame[0][j], t.frame[1][j], t.frame[2][j]]));
+    const frame = [0, 1, 2].map((i) => cols.map((c) => c[i]));
+    gfx.pack(n++, { c: [centre[0] * SS, centre[1] * SS, centre[2] * SS], q: quat(frame), lam: t.scale_fm * SS, b: t.b_u, rad: t.r_t_fm * opts.field.tube * SS, kind: t.kind === "n" ? 1 : 0,
+      shade: 0.35 + 0.9 * Math.min(1, Math.hypot(...centre) / opts.radius) });
+    rad += t.r_t_fm * opts.field.tube * SS;
   }
-  buffers.forEach((b) => gl.deleteBuffer(b));
-  gl.uniform1f(gl.getUniformLocation(prog, "flatView"), 0);
+  gfx.count = n; gfx.avgRad = rad / Math.max(1, n); gfx.lod = 0.55;
+  gfx.begin([0, 0, 0, 0]);
+  gfx.draw({ R: IDENT, scale: [2 * k, 2 * k * opts.field.w / opts.field.h], flat: true, pxPerUnit: k * w, zInv: 1 });
+  gfx.end();
   // shrink the whole field (no cropping: the scale is the point), ringed dark and blurred like the other zoo pictures
   const sheet = (a, b) => Object.assign(document.createElement("canvas"), { width: a, height: b });
   const small = sheet(opts.out, Math.round(opts.out * h / w)), s = small.getContext("2d");
@@ -326,7 +295,7 @@ function crop(source, opts) {
   });
 }
 caption();
-if (gl) viewer(); else noWebGL();
+if (gfx) viewer(); else noWebGL();
 </script></body></html>
 `;
 }
@@ -345,109 +314,50 @@ button{font:inherit;background:#2c3038;color:#fff;border:1px solid #555;border-r
 <header><b>The paper's (2,3) trefoils</b><span>drag to rotate, wheel or slider to zoom</span>
 <button data-view="axis">down the spin axis</button><button data-view="side">side</button><button data-view="angle">angled</button>
 <label>spin <input type="checkbox" id="spin"></label>
+<label title="flow (OURS, dynamics/SPEC.md section 8): hue = sign of the vorticity along the spin axis, lightness = surface speed, stripes that run with the flow. copper / silver: proton / neutron">colour <select id="colour"><option value="flow">flow (OURS)</option><option value="kind">copper / silver</option></select></label>
 <label>tube <input type="range" id="tube" min="0.04" max="0.32" step="0.01" value="0.16"></label>
 <label>zoom <input type="range" id="zoom" min="0.5" max="2.5" step="0.05" value="1"></label></header>
 <div id="stage"><canvas id="c"></canvas><div class="name" style="left:0">neutron · b = 2/3</div><div class="name" style="left:50%">proton · b = 1/3</div></div>
 <footer>Centre line: eq. “exact_closed_trefoil” of the asymmetric-tensor repository (Cavitation Mechanics), with its R₀, a and b.
-Tube thickness is not from the paper. This shows what the paper proposes; it is not a solution computed or checked by us. UNRATIFIED.
+Colour: flow (OURS, dynamics/SPEC.md section 8, unratified) is warm where the vorticity runs along the knot's spin axis (most of a proton) and cool where it runs against it (most of a neutron), lighter where the surface moves faster, with stripes that run with the flow; or copper proton / silver neutron. Tube thickness is not from the paper. This shows what the paper proposes; it is not a solution computed or checked by us. UNRATIFIED.
 <br>Nuclei built from trefoils, placed by the paper's code: ${nucLinks("3d/")}</footer>
+<script src="trefoilgl.js"></script>
 <script>
-const R0 = 3 * Math.SQRT2 / 5, A = 2 * Math.SQRT2 / 5;
-const unit = (v) => { const n = Math.hypot(...v); return v.map((x) => x / n); };
-const add = (a, b, s = 1) => a.map((x, i) => x + s * b[i]);
-const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const u0 = unit([2, -1, -1]), v0 = unit([0, 1, -1]), d = unit([1, 1, 1]);
-// in the frame (u0, v0, d111) so that z is the spin axis
-function curve(t, b) {
-  const r = [0, 1, 2].map((i) => (R0 + A * Math.cos(3 * t)) * (Math.sin(2 * t) * u0[i] - Math.cos(2 * t) * v0[i]) + b * Math.sin(3 * t) * d[i]);
-  return [dot(r, u0), dot(r, v0), dot(r, d)];
-}
-// closed tube by parallel transport; the leftover twist is spread along the loop so the seam closes
-function tube(b, radius, N = 480, M = 20) {
-  const p = [], t = [], n = [];
-  for (let i = 0; i < N; i++) {
-    const s = 2 * Math.PI * i / N;
-    p.push(curve(s, b));
-    t.push(unit(add(curve(s + 1e-4, b), curve(s - 1e-4, b), -1)));
+const $ = (id) => document.getElementById(id), canvas = $("c"), params = new URLSearchParams(location.search);
+const gfx = typeof TrefoilGL === "undefined" ? null : TrefoilGL.create(canvas, { hdr: params.get("hdr") || "auto", colour: params.get("colour") || "flow" });
+if (!gfx) $("stage").textContent = "This browser has WebGL turned off, so the 3D view cannot be drawn.";
+else {
+  // two knots side by side, drawn by the shared instanced renderer: the view's turn is each knot's own orientation
+  // (the camera stays put), so each one turns about its own centre. The curve is the unit form times sqrt2 (R0 = 3sqrt2/5).
+  gfx.setStyle("viewer");
+  const knots = [{ b: 2 / 3 / Math.SQRT2, kind: 1 }, { b: 1 / 3 / Math.SQRT2, kind: 0 }];
+  const views = { axis: [0, 0], side: [0, -Math.PI / 2], angle: [0.5, -0.95] };
+  let [yaw, pitch] = views[params.get("view")] || views.angle;
+  const rot = new Float32Array(9), IDENT = new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
+  let loop = null;
+  const poke = () => loop.invalidate();
+  function draw(q) {
+    const [w, h] = gfx.fit(q.res);
+    gfx.lod = q.lod;
+    const fit = Math.min(w / 2, h) / 2 / 1.85 * +$("zoom").value, qv = TrefoilGL.quatOf((gfx.rotation(yaw, pitch, rot), [[rot[0], rot[3], rot[6]], [rot[1], rot[4], rot[7]], [rot[2], rot[5], rot[8]]]));
+    knots.forEach((k, i) => gfx.pack(i, { c: [(i ? 1 : -1) * w / (4 * fit), 0, 0], q: qv, lam: Math.SQRT2, b: k.b, rad: +$("tube").value, kind: k.kind, speed: 0, spin: 1 }));
+    gfx.count = 2; gfx.avgRad = +$("tube").value;
+    gfx.begin([0.063, 0.071, 0.086, 1]);
+    gfx.draw({ R: IDENT, scale: [fit / (w / 2), fit / (h / 2)], time: performance.now() / 1000, pxPerUnit: fit, zInv: 1 });
+    gfx.end();
   }
-  let frame = unit(cross(t[0], [0, 0, 1]));
-  for (let i = 0; i < N; i++) { frame = unit(add(frame, t[i], -dot(frame, t[i]))); n.push(frame); }
-  const last = unit(add(frame, t[0], -dot(frame, t[0])));
-  const twist = Math.atan2(dot(cross(last, n[0]), t[0]), dot(last, n[0]));
-  const pos = [], nor = [], idx = [];
-  for (let i = 0; i < N; i++) {
-    const side = cross(t[i], n[i]);
-    for (let j = 0; j < M; j++) {
-      const q = 2 * Math.PI * j / M + twist * i / N;
-      const out = add(n[i].map((x) => x * Math.cos(q)), side, Math.sin(q));
-      pos.push(...add(p[i], out, radius));
-      nor.push(...out);
-      const a = i * M + j, c = ((i + 1) % N) * M + j, a1 = i * M + (j + 1) % M, c1 = ((i + 1) % N) * M + (j + 1) % M;
-      idx.push(a, c, a1, a1, c, c1);
-    }
-  }
-  return { pos: new Float32Array(pos), nor: new Float32Array(nor), idx: new Uint16Array(idx) };
+  let from = null;
+  canvas.onpointerdown = (e) => { from = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); };
+  canvas.onpointerup = canvas.onpointercancel = () => (from = null);
+  canvas.onpointermove = (e) => { if (!from) return; yaw += (e.clientX - from[0]) * 0.01; pitch += (e.clientY - from[1]) * 0.01; from = [e.clientX, e.clientY]; poke(); };
+  canvas.addEventListener("wheel", (e) => { e.preventDefault(); const z = $("zoom"); z.value = +z.value * Math.exp(-e.deltaY * 0.001); poke(); }, { passive: false });
+  for (const button of document.querySelectorAll("[data-view]")) button.onclick = () => { [yaw, pitch] = views[button.dataset.view]; poke(); };
+  $("tube").oninput = $("zoom").oninput = $("spin").onchange = poke;
+  $("colour").value = gfx.colourMode;
+  $("colour").onchange = () => { gfx.setColourMode($("colour").value); poke(); };
+  gfx.onrestore = () => { gfx.dirty = true; poke(); };
+  loop = TrefoilGL.loop({ canvas, animating: () => $("spin").checked || (gfx.colourMode === "flow" && gfx.motion > 0), frame(dt, q) { if ($("spin").checked) yaw += dt * 0.72; draw(q); } });
+  window.viewer3d = { gfx, loop, get yaw() { return yaw; } };
 }
-const canvas = document.getElementById("c"), gl = canvas.getContext("webgl", { antialias: true, preserveDrawingBuffer: true });
-if (!gl) document.getElementById("stage").textContent = "This browser has WebGL turned off, so the 3D view cannot be drawn.";
-const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
-const prog = gl.createProgram();
-gl.attachShader(prog, shader(gl.VERTEX_SHADER, "attribute vec3 p, n; uniform mat3 R; uniform vec2 scale; varying vec3 N; varying float z;" +
-  "void main(){ vec3 q = R * p; N = R * n; z = q.z; float w = 1.0 - q.z / 9.0; gl_Position = vec4(q.xy * scale, -q.z / 6.0 * w, w); }"));
-gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, "precision mediump float; uniform vec3 colour; varying vec3 N; varying float z;" +
-  "void main(){ vec3 n = normalize(N); vec3 L = normalize(vec3(-0.5, 0.6, 0.65)); float diff = max(dot(n, L), 0.0);" +
-  "float spec = pow(max(dot(n, normalize(L + vec3(0.0, 0.0, 1.0))), 0.0), 40.0); float depth = clamp(0.82 + z * 0.14, 0.6, 1.05);" +
-  "gl_FragColor = vec4(colour * (0.28 + 0.75 * diff) * depth + vec3(0.45 * spec), 1.0); }"));
-gl.linkProgram(prog); gl.useProgram(prog); gl.enable(gl.DEPTH_TEST);
-const knots = [{ b: 2 / 3, colour: [0.56, 0.66, 0.8] }, { b: 1 / 3, colour: [0.86, 0.55, 0.3] }];
-for (const k of knots) k.buffers = [gl.createBuffer(), gl.createBuffer(), gl.createBuffer()];
-function build() {
-  const radius = +document.getElementById("tube").value;
-  for (const k of knots) {
-    const m = tube(k.b, radius);
-    gl.bindBuffer(gl.ARRAY_BUFFER, k.buffers[0]); gl.bufferData(gl.ARRAY_BUFFER, m.pos, gl.STATIC_DRAW);
-    gl.bindBuffer(gl.ARRAY_BUFFER, k.buffers[1]); gl.bufferData(gl.ARRAY_BUFFER, m.nor, gl.STATIC_DRAW);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, k.buffers[2]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
-    k.count = m.idx.length;
-  }
-}
-const views = { axis: [0, 0], side: [0, -Math.PI / 2], angle: [0.5, -0.95] };
-let [yaw, pitch] = views[new URLSearchParams(location.search).get("view")] || views.angle;
-function draw() {
-  const w = Math.round(canvas.clientWidth * devicePixelRatio), h = Math.round(canvas.clientHeight * devicePixelRatio);
-  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-  gl.clearColor(0.063, 0.071, 0.086, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  // turn about the spin axis (z), then tip toward the viewer; column-major
-  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-  gl.uniformMatrix3fv(gl.getUniformLocation(prog, "R"), false, [cy, cp * sy, sp * sy, -sy, cp * cy, sp * cy, 0, -sp, cp]);
-  const half = w / 2, fit = Math.min(half, h) / 2 / 1.85 * +document.getElementById("zoom").value;
-  gl.uniform2f(gl.getUniformLocation(prog, "scale"), fit / (half / 2), fit / (h / 2));
-  knots.forEach((k, i) => {
-    gl.viewport(i * half, 0, half, h);
-    ["p", "n"].forEach((name, j) => {
-      const at = gl.getAttribLocation(prog, name);
-      gl.bindBuffer(gl.ARRAY_BUFFER, k.buffers[j]); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 0, 0);
-    });
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, k.buffers[2]); gl.uniform3fv(gl.getUniformLocation(prog, "colour"), k.colour);
-    gl.drawElements(gl.TRIANGLES, k.count, gl.UNSIGNED_SHORT, 0);
-  });
-}
-let from = null;
-canvas.onpointerdown = (e) => { from = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); };
-canvas.onpointerup = canvas.onpointercancel = () => (from = null);
-canvas.onpointermove = (e) => {
-  if (!from) return;
-  yaw += (e.clientX - from[0]) * 0.01; pitch += (e.clientY - from[1]) * 0.01;
-  from = [e.clientX, e.clientY]; draw();
-};
-canvas.addEventListener("wheel", (e) => { e.preventDefault(); const z = document.getElementById("zoom"); z.value = +z.value * Math.exp(-e.deltaY * 0.001); draw(); }, { passive: false });
-for (const button of document.querySelectorAll("[data-view]")) button.onclick = () => { [yaw, pitch] = views[button.dataset.view]; draw(); };
-document.getElementById("tube").oninput = () => { build(); draw(); };
-document.getElementById("zoom").oninput = draw;
-function turn() { if (document.getElementById("spin").checked) { yaw += 0.012; draw(); requestAnimationFrame(turn); } }
-document.getElementById("spin").onchange = turn;
-addEventListener("resize", draw);
-build(); draw();
 </script></body></html>
 `;

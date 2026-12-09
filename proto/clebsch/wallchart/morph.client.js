@@ -1,4 +1,6 @@
-// The /morph animation (page and data: morph.ts). OURS: artistic, approximate. Plain WebGL, no libraries.
+// The /morph animation (page and data: morph.ts). OURS: artistic, approximate. Drawn by the shared instanced
+// renderer (trefoilgl.client.js): the curve, the Kelvin waves and the local-induction push are computed in its vertex
+// shader from one row of per-knot data; this file only moves the knots, fills that buffer and does the neighbour pull.
 //
 // Each nucleon is a (2,3) trefoil: scale * [rho sin2f, -rho cos2f, b sin3f], rho = 0.6 + 0.4 cos3f, turned by its
 // frame and moved to its centre. At the two ends of a step the drawing is exactly that. In between:
@@ -155,6 +157,7 @@ function transition(A, nucB, seed) {
   return { movers, A, B };
 }
 
+
 // ------------------------------------------------------------------ the tour
 let tour = { ids: [], steps: [], name: "" };
 async function setTour(ids, name) {
@@ -172,300 +175,234 @@ async function setTour(ids, name) {
 const total = () => tour.steps.length * STEP + HOLD;
 
 // ------------------------------------------------------------------ the state of every knot at tour time T
-function knotsAt(T) {
+// Written straight into the renderer's instance buffer; nothing is allocated per frame (the scratch quaternions are fixed).
+const sq = [new Float64Array(4), new Float64Array(4), new Float64Array(4)];
+function slerpInto(a, b, u, out) {
+  let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3], s = 1;
+  if (d < 0) { d = -d; s = -1; }
+  let ka = 1 - u, kb = u * s;
+  if (d < 0.9995) { const th = Math.acos(d), st = Math.sin(th); ka = Math.sin((1 - u) * th) / st; kb = s * Math.sin(u * th) / st; }
+  out[0] = ka * a[0] + kb * b[0]; out[1] = ka * a[1] + kb * b[1]; out[2] = ka * a[2] + kb * b[2]; out[3] = ka * a[3] + kb * b[3];
+  const n = Math.hypot(out[0], out[1], out[2], out[3]);
+  out[0] /= n; out[1] /= n; out[2] /= n; out[3] /= n;
+}
+// one knot of the step at progress u: the same motion as ever (curved path, slerped frame, a turn about its own axis)
+function moverState(m, u, o) {
+  const v = clamp((u - m.delay) / (1 - 0.3), 0, 1), s = smooth(v), arc = Math.sin(Math.PI * s), a = m.a, b = m.b;
+  o.cx = lerp(a.c[0], b.c[0], s) + m.bow[0] * arc; o.cy = lerp(a.c[1], b.c[1], s) + m.bow[1] * arc; o.cz = lerp(a.c[2], b.c[2], s) + m.bow[2] * arc;
+  const turn = m.spin * s, h = Math.sin(turn / 2), w = Math.cos(turn / 2), q = sq[0];
+  slerpInto(a.q, m.q1, s, q);
+  // q * (rotation about z by turn), w x y z
+  o.qw = q[0] * w - q[3] * h; o.qx = q[1] * w + q[2] * h; o.qy = q[2] * w - q[1] * h; o.qz = q[3] * w + q[0] * h;
+  o.size = m.flight === "in" ? smooth(clamp(v * 2.2, 0, 1)) : m.flight === "out" ? 1 - smooth(clamp((v - 0.55) / 0.45, 0, 1)) : 1;
+  o.kind = s < 0.5 ? a.kind : b.kind;
+  o.mix = lerp(a.kind === "n" ? 1 : 0, b.kind === "n" ? 1 : 0, smooth(clamp((v - 0.3) / 0.4, 0, 1)));
+  o.env = v <= 0 || v >= 1 ? 0 : Math.sin(Math.PI * v) ** 2 * m.busy;   // wobble envelope: zero (exactly) at both ends
+  o.b = lerp(a.b, b.b, s); o.scale = lerp(a.scale, b.scale, s); o.rt = lerp(a.rt, b.rt, s); o.phase = m.phase;
+  o.speed = 1.3 * Math.sin(Math.PI * v);              // |v| / v_ref of the knot's own motion (SPEC section 8): zero when it rests, the spin alone lights it
+}
+const S0 = {};
+function stepAt(T) {
   const i = clamp(Math.floor(T / STEP), 0, tour.steps.length - 1), st = tour.steps[i];
-  const u = clamp((T - i * STEP - HOLD) / MOVE, 0, 1);
-  const knots = st.movers.map((m) => {
-    const v = clamp((u - m.delay) / (1 - 0.3), 0, 1), s = smooth(v), arc = Math.sin(Math.PI * s);
-    const a = m.a, b = m.b;
-    const c = [0, 1, 2].map((k) => lerp(a.c[k], b.c[k], s) + m.bow[k] * arc);
-    const turn = m.spin * s;
-    const q = qmul(slerp(a.q, m.q1, s), [Math.cos(turn / 2), 0, 0, Math.sin(turn / 2)]);
-    const size = m.flight === "in" ? smooth(clamp(v * 2.2, 0, 1)) : m.flight === "out" ? 1 - smooth(clamp((v - 0.55) / 0.45, 0, 1)) : 1;
-    const kind = s < 0.5 ? a.kind : b.kind;
-    const colour = [0, 1, 2].map((k) => lerp(COLOUR[a.kind][k], COLOUR[b.kind][k], smooth(clamp((v - 0.3) / 0.4, 0, 1))));
-    // wobble envelope: zero (exactly) at both ends
-    const env = v <= 0 || v >= 1 ? 0 : Math.sin(Math.PI * v) ** 2 * m.busy;
-    return { c, M: matOf(q), b: lerp(a.b, b.b, s), scale: lerp(a.scale, b.scale, s), rt: lerp(a.rt, b.rt, s), size, colour, kind, env, phase: m.phase };
-  }).filter((k) => k.size > 0.002);
-  const R = lerp(radiusOf(st.A), radiusOf(st.B), smooth(u));
-  return { i, u, st, knots, R };
+  return { i, st, u: clamp((T - i * STEP - HOLD) / MOVE, 0, 1) };
+}
+const radiusCache = new WeakMap();
+const stepRadius = (st) => { let r = radiusCache.get(st); if (!r) radiusCache.set(st, (r = [radiusOf(st.A), radiusOf(st.B)])); return r; };
+// the same knots as plain objects, for the page's tests (check.ts) and for anyone who wants them; this one allocates
+function knotsAt(T) {
+  const { i, u, st } = stepAt(T), knots = [];
+  for (const m of st.movers) {
+    moverState(m, u, S0);
+    if (S0.size <= 0.002) continue;
+    const pa = COLOUR[m.a.kind], pb = COLOUR[m.b.kind], t = S0.mix;
+    knots.push({ c: [S0.cx, S0.cy, S0.cz], q: [S0.qw, S0.qx, S0.qy, S0.qz], b: S0.b, scale: S0.scale, rt: S0.rt, size: S0.size, kind: S0.kind, env: S0.env, phase: S0.phase,
+      colour: [0, 1, 2].map((k) => lerp(pa[k], pb[k], t)) });
+  }
+  const [ra, rb] = stepRadius(st);
+  return { i, u, st, knots, R: lerp(ra, rb, smooth(u)) };
 }
 
-// ------------------------------------------------------------------ geometry
-const COARSE = 24;
-let LOD = { n: 0, N: 0, M: 0 };
-function lodFor(count) { return count <= 16 ? [240, 12] : count <= 64 ? [160, 8] : count <= 150 ? [110, 6] : [80, 5]; }
-const shapeCache = new Map(); // N -> trig tables
-function trig(N) {
-  if (!shapeCache.has(N)) {
-    const c = [];
-    for (let m = 1; m <= 4; m++) c.push(Float32Array.from({ length: N }, (_, i) => Math.cos((m * TAU * i) / N)), Float32Array.from({ length: N }, (_, i) => Math.sin((m * TAU * i) / N)));
-    shapeCache.set(N, c);
-  }
-  return shapeCache.get(N);
+// ------------------------------------------------------------------ neighbour pull and tracers (CPU; cost bounded by the knot count)
+const QS = new URLSearchParams(location.search), canvas = $("c");
+const gfx = typeof TrefoilGL === "undefined" ? null : TrefoilGL.create(canvas, { preserve: QS.get("record") === "1", hdr: QS.get("hdr") || "auto", colour: QS.get("colour") || "flow" });
+if (gfx) gfx.setStyle("morph");
+let PN = 24, cap = 0, CO, CC, NB, NBN, ENV, SIZE;     // coarse polylines (PN points per knot, world), centres, neighbour lists, envelope, size
+const nd = new Float64Array(8), ni = new Int32Array(8);
+function ensure(n) {
+  if (n <= cap && CO.length >= n * PN * 3) return;
+  cap = Math.max(n, 64);
+  CO = new Float32Array(cap * PN * 3); CC = new Float32Array(cap * 3); NB = new Int32Array(cap * 8); NBN = new Uint8Array(cap); ENV = new Float32Array(cap); SIZE = new Float32Array(cap);
+  gfx.reserve(cap);
 }
 // coarse polyline of the undeformed centre line, world coordinates: the source of the Biot-Savart sums
-function coarse(k) {
-  const out = new Float32Array(COARSE * 3), M = k.M;
-  for (let i = 0; i < COARSE; i++) {
-    const f = (TAU * i) / COARSE, r = (R0 + AA * Math.cos(3 * f)) * k.scale;
-    const x = r * Math.sin(2 * f), y = -r * Math.cos(2 * f), z = k.scale * k.b * Math.sin(3 * f);
-    out[3 * i] = k.c[0] + M[0] * x + M[1] * y + M[2] * z;
-    out[3 * i + 1] = k.c[1] + M[3] * x + M[4] * y + M[5] * z;
-    out[3 * i + 2] = k.c[2] + M[6] * x + M[7] * y + M[8] * z;
+function coarseInto(i, cx, cy, cz, qx, qy, qz, qw, b, lam) {
+  for (let j = 0; j < PN; j++) {
+    const f = (TAU * j) / PN, r = (R0 + AA * Math.cos(3 * f)) * lam;
+    const x = r * Math.sin(2 * f), y = -r * Math.cos(2 * f), z = lam * b * Math.sin(3 * f);
+    const tx = 2 * (qy * z - qz * y), ty = 2 * (qz * x - qx * z), tz = 2 * (qx * y - qy * x);
+    const o = (i * PN + j) * 3;
+    CO[o] = cx + x + qw * tx + qy * tz - qz * ty; CO[o + 1] = cy + y + qw * ty + qz * tx - qx * tz; CO[o + 2] = cz + z + qw * tz + qx * ty - qy * tx;
   }
-  return out;
 }
 // regularised Biot-Savart sum of one coarse loop at (x, y, z), added into out; no 1/4pi
-function induce(P, x, y, z, core2, w, out) {
-  for (let i = 0; i < COARSE; i++) {
-    const a = 3 * i, b = 3 * ((i + 1) % COARSE);
-    const dx = P[b] - P[a], dy = P[b + 1] - P[a + 1], dz = P[b + 2] - P[a + 2];
-    const rx = x - (P[a] + P[b]) / 2, ry = y - (P[a + 1] + P[b + 1]) / 2, rz = z - (P[a + 2] + P[b + 2]) / 2;
+const vb = new Float64Array(3);
+function induce(base, x, y, z, core2, w) {
+  for (let i = 0; i < PN; i++) {
+    const a = base + 3 * i, b = base + 3 * ((i + 1) % PN);
+    const dx = CO[b] - CO[a], dy = CO[b + 1] - CO[a + 1], dz = CO[b + 2] - CO[a + 2];
+    const rx = x - (CO[a] + CO[b]) / 2, ry = y - (CO[a + 1] + CO[b + 1]) / 2, rz = z - (CO[a + 2] + CO[b + 2]) / 2;
     const s = rx * rx + ry * ry + rz * rz + core2, k = w / (s * Math.sqrt(s));
-    out[0] += (dy * rz - dz * ry) * k; out[1] += (dz * rx - dx * rz) * k; out[2] += (dx * ry - dy * rx) * k;
+    vb[0] += (dy * rz - dz * ry) * k; vb[1] += (dz * rx - dx * rz) * k; vb[2] += (dx * ry - dy * rx) * k;
   }
 }
-function neighbours(knots, reach) {
-  return knots.map((a, i) => {
-    const near = [];
-    for (let j = 0; j < knots.length; j++) if (j !== i) { const s = d2(a.c, knots[j].c); if (s < reach * reach) near.push([s, j]); }
-    return near.sort((p, q) => p[0] - q[0]).slice(0, 8).map((p) => p[1]);
-  });
+function findNeighbours(n, K, reach) {
+  const reach2 = reach * reach;
+  for (let i = 0; i < n; i++) {
+    NBN[i] = 0;
+    if (ENV[i] <= 0.02) continue;                      // only a knot that is deforming needs them
+    let m = 0;
+    for (let j = 0; j < n; j++) {
+      if (j === i) continue;
+      const dx = CC[3 * i] - CC[3 * j], dy = CC[3 * i + 1] - CC[3 * j + 1], dz = CC[3 * i + 2] - CC[3 * j + 2], s = dx * dx + dy * dy + dz * dz;
+      if (s >= reach2 || (m === K && s >= nd[K - 1])) continue;
+      let p = m < K ? m++ : K - 1;
+      while (p > 0 && nd[p - 1] > s) { nd[p] = nd[p - 1]; ni[p] = ni[p - 1]; p--; }
+      nd[p] = s; ni[p] = j;
+    }
+    NBN[i] = m;
+    for (let k = 0; k < m; k++) NB[i * 8 + k] = ni[k];
+  }
+}
+// the pull of the neighbouring filaments on this one, per coarse point, into the renderer's texture rows
+function computePull(n) {
+  const pull = gfx.pull;
+  for (let i = 0; i < n; i++) {
+    const e = ENV[i];
+    if (e <= 0.02 || !NBN[i]) { if (e > 0) for (let j = 0; j < PN * 4; j++) pull[i * PN * 4 + j] = 0; continue; }
+    for (let j = 0; j < PN; j++) {
+      const p = (i * PN + j) * 3;
+      vb[0] = vb[1] = vb[2] = 0;
+      for (let k = 0; k < NBN[i]; k++) { const o = NB[i * 8 + k]; induce(o * PN * 3, CO[p], CO[p + 1], CO[p + 2], 0.12, SIZE[o]); }
+      const nn = Math.hypot(vb[0], vb[1], vb[2]), g = nn > 0 ? (0.26 * Math.tanh(nn / 3)) / nn : 0, o4 = (i * PN + j) * 4;
+      pull[o4] = vb[0] * g * e; pull[o4 + 1] = vb[1] * g * e; pull[o4 + 2] = vb[2] * g * e; pull[o4 + 3] = 0;
+    }
+  }
+  gfx.touchPull();
 }
 
-// fills P (N x 3, world): exact trefoil plus the in-flight deformation
-function centreline(k, N, time, P, others) {
-  const T = trig(N), M = k.M, lam = k.scale, b = k.b, e = k.env;
-  let pull = null;
-  if (e > 0 && others.length) {
-    pull = new Float32Array(COARSE * 3);
-    const v = [0, 0, 0], own = k.coarse;
-    for (let i = 0; i < COARSE; i++) {
-      v[0] = v[1] = v[2] = 0;
-      for (const o of others) induce(o.coarse, own[3 * i], own[3 * i + 1], own[3 * i + 2], 0.12, o.size, v);
-      const n = Math.hypot(v[0], v[1], v[2]), g = n > 0 ? (0.26 * Math.tanh(n / 3)) / n : 0;
-      pull[3 * i] = v[0] * g * e; pull[3 * i + 1] = v[1] * g * e; pull[3 * i + 2] = v[2] * g * e;
+// ------------------------------------------------------------------ tracers: particles in the filaments' flow, in ring buffers
+const TRAIL = 11, MAXT = 700;
+const trand = rng(99);
+const tpos = new Float32Array(MAXT * 3), ttrail = new Float32Array(MAXT * TRAIL * 3), thead = new Int32Array(MAXT), tlen = new Int32Array(MAXT);
+const tlife = new Float32Array(MAXT), tspan = new Float32Array(MAXT);
+let tcount = 0;
+for (let i = 0; i < MAXT; i++) tlife[i] = trand() * -1;
+function resetTracers() { tcount = 0; tlen.fill(0); for (let i = 0; i < MAXT; i++) tlife[i] = trand() * -1; }
+function seedTracer(t, n, lam) {
+  const k = Math.floor(trand() * n), j = Math.floor(trand() * PN) * 3 + k * PN * 3, r = lam[k] * (0.1 + 0.3 * trand());
+  tpos[3 * t] = CO[j] + (trand() - 0.5) * 2 * r; tpos[3 * t + 1] = CO[j + 1] + (trand() - 0.5) * 2 * r; tpos[3 * t + 2] = CO[j + 2] + (trand() - 0.5) * 2 * r;
+  tlen[t] = thead[t] = 0;
+  tlife[t] = tspan[t] = 0.8 + trand() * 1.8;
+}
+function stepTracers(n, dt, want, lam) {
+  tcount = want;
+  for (let t = 0; t < tcount; t++) {
+    tlife[t] -= dt;
+    if (tlife[t] <= 0) seedTracer(t, n, lam);
+    const x = tpos[3 * t], y = tpos[3 * t + 1], z = tpos[3 * t + 2];
+    vb[0] = vb[1] = vb[2] = 0;
+    for (let k = 0; k < n; k++) {
+      const dx = x - CC[3 * k], dy = y - CC[3 * k + 1], dz = z - CC[3 * k + 2];
+      if (dx * dx + dy * dy + dz * dz < 4.5) induce(k * PN * 3, x, y, z, 0.03, SIZE[k] * (0.75 + 1.3 * ENV[k]));
     }
-  }
-  for (let i = 0; i < N; i++) {
-    const c1 = T[0][i], s1 = T[1][i], c2 = T[2][i], s2 = T[3][i], c3 = T[4][i], s3 = T[5][i];
-    const r = R0 + AA * c3, rd = -3 * AA * s3, rdd = -9 * AA * c3;
-    let x = r * s2, y = -r * c2, z = b * s3;
-    if (e > 0) {
-      const dx = rd * s2 + 2 * r * c2, dy = -rd * c2 + 2 * r * s2, dz = 3 * b * c3;
-      const ax = rdd * s2 + 4 * rd * c2 - 4 * r * s2, ay = -rdd * c2 + 4 * rd * s2 + 4 * r * c2, az = -9 * b * s3;
-      // continuous normal frame of the curve: n1 = z x t, n2 = t x n1 (t is never along z)
-      const sp = Math.hypot(dx, dy, dz), tx = dx / sp, ty = dy / sp, tz = dz / sp;
-      const h = Math.hypot(tx, ty), ux = -ty / h, uy = tx / h;
-      const wx = -tz * uy, wy = tz * ux, wz = tx * uy - ty * ux;
-      // Kelvin waves: helical, running along the filament, faster for shorter waves
-      let a = 0, bb = 0;
-      const f = (TAU * i) / N;
-      for (const [m, amp, om] of [[5, 0.09, 3.1], [8, 0.05, -7.4], [13, 0.024, 14]]) {
-        const p = m * f - om * time + k.phase * m;
-        a += amp * Math.cos(p); bb += amp * Math.sin(p);
-      }
-      // a slow low mode makes the whole knot breathe and twist
-      a += 0.08 * Math.sin(2 * f - 2.1 * time + k.phase);
-      // local induction: velocity = curvature x binormal = (r' x r'') / |r'|^3
-      const lia = (0.045 * (1 + Math.sin(2.7 * time + k.phase))) / (sp * sp * sp);
-      x += e * (a * ux + bb * wx + lia * (dy * az - dz * ay));
-      y += e * (a * uy + bb * wy + lia * (dz * ax - dx * az));
-      z += e * (bb * wz + lia * (dx * ay - dy * ax));
-    }
-    x *= lam; y *= lam; z *= lam;
-    let px = k.c[0] + M[0] * x + M[1] * y + M[2] * z, py = k.c[1] + M[3] * x + M[4] * y + M[5] * z, pz = k.c[2] + M[6] * x + M[7] * y + M[8] * z;
-    if (pull) {
-      const s = (i * COARSE) / N, j = Math.floor(s), t = s - j, j1 = (j + 1) % COARSE;
-      px += pull[3 * j] * (1 - t) + pull[3 * j1] * t; py += pull[3 * j + 1] * (1 - t) + pull[3 * j1 + 1] * t; pz += pull[3 * j + 2] * (1 - t) + pull[3 * j1 + 2] * t;
-    }
-    P[3 * i] = px; P[3 * i + 1] = py; P[3 * i + 2] = pz;
+    const g = 0.09, nn = Math.hypot(vb[0], vb[1], vb[2]) * g, cap1 = nn > 1.4 ? 1.4 / nn : 1;
+    tpos[3 * t] = x + vb[0] * g * cap1 * dt; tpos[3 * t + 1] = y + vb[1] * g * cap1 * dt; tpos[3 * t + 2] = z + vb[2] * g * cap1 * dt;
+    // push to the ring
+    const len = tlen[t], at = ((thead[t] + len) % TRAIL) * 3 + t * TRAIL * 3;
+    ttrail[at] = tpos[3 * t]; ttrail[at + 1] = tpos[3 * t + 1]; ttrail[at + 2] = tpos[3 * t + 2];
+    if (len < TRAIL) tlen[t] = len + 1; else thead[t] = (thead[t] + 1) % TRAIL;
   }
 }
-
-// a tube round P: vertices are position(3) normal(3) along(1) around(1)
-function tube(P, N, M, radius, V, circle) {
-  let ux = 0, uy = 0, uz = 0, o = 0, first = null;
-  const frames = new Float32Array(N * 6);
-  for (let i = 0; i < N; i++) {
-    const a = 3 * ((i + N - 1) % N), b = 3 * ((i + 1) % N);
-    let tx = P[b] - P[a], ty = P[b + 1] - P[a + 1], tz = P[b + 2] - P[a + 2];
-    let n = Math.hypot(tx, ty, tz); tx /= n; ty /= n; tz /= n;
-    if (i === 0) { if (Math.abs(tz) < 0.9) { ux = ty; uy = -tx; uz = 0; } else { ux = 0; uy = tz; uz = -ty; } }
-    const d = ux * tx + uy * ty + uz * tz;
-    ux -= d * tx; uy -= d * ty; uz -= d * tz;
-    n = Math.hypot(ux, uy, uz); ux /= n; uy /= n; uz /= n;
-    if (!first) first = [ux, uy, uz, tx, ty, tz];
-    frames.set([ux, uy, uz, ty * uz - tz * uy, tz * ux - tx * uz, tx * uy - ty * ux], 6 * i);
-  }
-  // spread the leftover twist of the parallel transport along the loop so the seam closes
-  const [fx, fy, fz, tx, ty, tz] = first;
-  const d = ux * tx + uy * ty + uz * tz;
-  let lx = ux - d * tx, ly = uy - d * ty, lz = uz - d * tz;
-  const n = Math.hypot(lx, ly, lz); lx /= n; ly /= n; lz /= n;
-  const twist = Math.atan2((ly * fz - lz * fy) * tx + (lz * fx - lx * fz) * ty + (lx * fy - ly * fx) * tz, lx * fx + ly * fy + lz * fz);
-  for (let i = 0; i < N; i++) {
-    const ct = Math.cos((twist * i) / N), st = Math.sin((twist * i) / N);
-    for (let j = 0; j <= M; j++) {
-      const c = circle[2 * j] * ct - circle[2 * j + 1] * st, s = circle[2 * j + 1] * ct + circle[2 * j] * st;
-      const nx = frames[6 * i] * c + frames[6 * i + 3] * s, ny = frames[6 * i + 1] * c + frames[6 * i + 4] * s, nz = frames[6 * i + 2] * c + frames[6 * i + 5] * s;
-      V[o] = P[3 * i] + nx * radius; V[o + 1] = P[3 * i + 1] + ny * radius; V[o + 2] = P[3 * i + 2] + nz * radius;
-      V[o + 3] = nx; V[o + 4] = ny; V[o + 5] = nz; V[o + 6] = i / N; V[o + 7] = j / M; o += 8;
-    }
-  }
-  // ring N repeats ring 0 with along = 1, so the bands do not run backwards over the last segment
-  V.copyWithin(o, 0, (M + 1) * 8);
-  for (let j = 0; j <= M; j++) V[o + 8 * j + 6] = 1;
-}
-
-// ------------------------------------------------------------------ WebGL
-const canvas = $("c");
-const gl = canvas.getContext("webgl", { alpha: true, antialias: true, preserveDrawingBuffer: true, premultipliedAlpha: true });
-function program(vs, fs) {
-  const p = gl.createProgram();
-  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-    gl.attachShader(p, s);
-  }
-  gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-  return p;
-}
-let G = null;
-function setup() {
-  const view = "uniform mat3 R; uniform vec2 scale; uniform float depth;" +
-    "vec4 project(vec3 p){ vec3 q = R * p; float w = 1.0 - q.z / (depth * 3.0); return vec4(q.xy * scale, -q.z / depth * 0.9 * w, w); }";
-  const tubes = program(view + "attribute vec3 p, n; attribute vec2 uv; varying vec3 N; varying vec2 U; varying float z;" +
-    "void main(){ N = R * n; U = uv; z = (R * p).z / depth; gl_Position = project(p); }",
-    "precision mediump float; uniform vec3 colour; uniform float time, glow; varying vec3 N; varying vec2 U; varying float z;" +
-    "void main(){ vec3 n = normalize(N); vec3 L = normalize(vec3(-0.5, 0.6, 0.65)); float diff = max(dot(n, L), 0.0);" +
-    "float spec = pow(max(dot(n, normalize(L + vec3(0.0, 0.0, 1.0))), 0.0), 48.0); float rim = pow(1.0 - abs(n.z), 2.5);" +
-    // helical bands that creep along and round the core: the twist of the vortex
-    "float w = sin(6.2831853 * (U.y * 2.0 + U.x * 24.0) - time * 5.0); float band = 0.86 + 0.14 * smoothstep(-0.3, 0.9, w);" +
-    "float streak = pow(0.5 + 0.5 * sin(6.2831853 * (U.x * 3.0) - time * 2.2), 10.0);" +
-    "vec3 c = colour * (0.24 + 0.72 * diff) * band + vec3(0.4 * spec) + colour * rim * (0.45 + glow) + colour * streak * (0.18 + 0.5 * glow);" +
-    "gl_FragColor = vec4(c * clamp(0.86 + z * 0.3, 0.55, 1.15), 1.0); }");
-  const lines = program(view + "attribute vec3 p; attribute float a; varying float A; void main(){ A = a; gl_Position = project(p); }",
-    "precision mediump float; varying float A; void main(){ gl_FragColor = vec4(vec3(0.35, 0.75, 1.0) * A, 0.0); }");
-  G = {
-    tubes, lines,
-    t: { p: gl.getAttribLocation(tubes, "p"), n: gl.getAttribLocation(tubes, "n"), uv: gl.getAttribLocation(tubes, "uv") },
-    l: { p: gl.getAttribLocation(lines, "p"), a: gl.getAttribLocation(lines, "a") },
-    u: Object.fromEntries(["R", "scale", "depth", "colour", "time", "glow"].map((n) => [n, gl.getUniformLocation(tubes, n)])),
-    v: Object.fromEntries(["R", "scale", "depth"].map((n) => [n, gl.getUniformLocation(lines, n)])),
-    vbo: gl.createBuffer(), ibo: gl.createBuffer(), lbo: gl.createBuffer(),
-  };
-}
-function mesh(count) {
-  const [N, M] = lodFor(count);
-  if (LOD.N === N && LOD.M === M) return LOD;
-  const idx = new Uint16Array(N * M * 6);
+const lineData = new Float32Array(MAXT * (TRAIL - 1) * 2 * 4);
+function tracerLines() {
   let o = 0;
-  for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) {
-    const a = i * (M + 1) + j, c = a + M + 1;
-    idx.set([a, c, a + 1, a + 1, c, c + 1], o); o += 6;
-  }
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, G.ibo); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
-  const circle = new Float32Array((M + 1) * 2);
-  for (let j = 0; j <= M; j++) circle.set([Math.cos((TAU * j) / M), Math.sin((TAU * j) / M)], 2 * j);
-  return (LOD = { N, M, count: idx.length, circle, P: new Float32Array(N * 3), V: new Float32Array((N + 1) * (M + 1) * 8) });
-}
-
-// ------------------------------------------------------------------ tracers: particles in the filaments' flow
-const TRAIL = 11;
-let tracers = [];
-const rand = rng(99);
-function seedTracer(t, knots) {
-  const k = knots[Math.floor(rand() * knots.length)], j = Math.floor(rand() * COARSE) * 3;
-  const r = k.scale * (0.1 + 0.3 * rand());
-  const x = k.coarse[j] + (rand() - 0.5) * 2 * r, y = k.coarse[j + 1] + (rand() - 0.5) * 2 * r, z = k.coarse[j + 2] + (rand() - 0.5) * 2 * r;
-  t.x = [x, y, z];
-  t.trail = [];
-  t.life = t.span = 0.8 + rand() * 1.8;
-}
-function stepTracers(knots, dt) {
-  const want = knots.length <= 64 ? 700 : 400;
-  while (tracers.length < want) tracers.push({ life: rand() * -1 });
-  tracers.length = want;
-  const v = [0, 0, 0];
-  for (const t of tracers) {
-    t.life -= dt;
-    if (t.life <= 0) seedTracer(t, knots);
-    const [x, y, z] = t.x;
-    v[0] = v[1] = v[2] = 0;
-    for (const k of knots) {
-      const dx = x - k.c[0], dy = y - k.c[1], dz = z - k.c[2];
-      if (dx * dx + dy * dy + dz * dz < 4.5) induce(k.coarse, x, y, z, 0.03, k.size * (0.75 + 1.3 * k.env), v);
-    }
-    const g = 0.09, n = Math.hypot(v[0], v[1], v[2]) * g, cap = n > 1.4 ? 1.4 / n : 1;
-    t.x = [x + v[0] * g * cap * dt, y + v[1] * g * cap * dt, z + v[2] * g * cap * dt];
-    t.trail.push(t.x);
-    if (t.trail.length > TRAIL) t.trail.shift();
-  }
-}
-const lineData = new Float32Array(700 * (TRAIL - 1) * 2 * 4);
-function drawTracers() {
-  let o = 0;
-  for (const t of tracers) {
-    if (!t.trail) continue;
-    const fade = Math.min(1, t.life * 3, (t.span - t.life) * 3) * 0.85;
-    for (let i = 0; i + 1 < t.trail.length; i++) for (const k of [i, i + 1]) {
-      lineData[o++] = t.trail[k][0]; lineData[o++] = t.trail[k][1]; lineData[o++] = t.trail[k][2]; lineData[o++] = (fade * (k + 1)) / t.trail.length;
+  for (let t = 0; t < tcount; t++) {
+    const len = tlen[t];
+    if (len < 2) continue;
+    const fade = Math.min(1, tlife[t] * 3, (tspan[t] - tlife[t]) * 3) * 0.85, base = t * TRAIL * 3;
+    for (let i = 0; i + 1 < len; i++) for (let k = i; k <= i + 1; k++) {
+      const at = base + ((thead[t] + k) % TRAIL) * 3;
+      lineData[o++] = ttrail[at]; lineData[o++] = ttrail[at + 1]; lineData[o++] = ttrail[at + 2]; lineData[o++] = (fade * (k + 1)) / len;
     }
   }
-  gl.useProgram(G.lines);
-  gl.bindBuffer(gl.ARRAY_BUFFER, G.lbo); gl.bufferData(gl.ARRAY_BUFFER, lineData.subarray(0, o), gl.DYNAMIC_DRAW);
-  gl.enableVertexAttribArray(G.l.p); gl.vertexAttribPointer(G.l.p, 3, gl.FLOAT, false, 16, 0);
-  gl.enableVertexAttribArray(G.l.a); gl.vertexAttribPointer(G.l.a, 1, gl.FLOAT, false, 16, 12);
-  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
-  gl.drawArrays(gl.LINES, 0, o / 4);
-  gl.disable(gl.BLEND); gl.depthMask(true);
+  return o / 4;
 }
 
 // ------------------------------------------------------------------ frame
-let T = 0, clock = 0, playing = true, yaw = 0.5, pitch = -0.95, drift = 0, shownStep = -1;
-const stats = { frames: 0, ms: 0, knots: 0, wobble: 0 };
-function frame(dt) {
+let trAcc = 0, lineCount = 0, T = 0, clock = 0, playing = true, yaw = 0.5, pitch = -0.95, drift = 0, shownStep = -1, frameNo = 0;
+const stats = { frames: 0, ms: 0, knots: 0, wobble: 0, T: 0, parts: [0, 0, 0, 0, 0] };   // parts: knots, neighbours, pull, draw, tracers (ms of the last frame)
+const rotM = new Float32Array(9), FULL = { res: 1, lod: 1, detail: 1 }, lamScratch = new Float32Array(1024);
+let lamArr = lamScratch;
+function frame(dt, quality = FULL) {
   if (!tour.steps.length) return;
-  const started = performance.now();
-  const { i, u, st, knots, R } = knotsAt(T);
+  const started = performance.now(), { i, u, st } = stepAt(T), movers = st.movers, n0 = movers.length;
   caption(i, u, st);
-  const w = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2)), h = Math.round(canvas.clientHeight * Math.min(devicePixelRatio, 2));
-  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-  gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  gl.enable(gl.DEPTH_TEST);
-  const a = yaw + drift, cy = Math.cos(a), sy = Math.sin(a), cp = Math.cos(pitch), sp = Math.sin(pitch);
-  const rot = [cy, cp * sy, sp * sy, -sy, cp * cy, sp * cy, 0, -sp, cp];
-  // keep the title and the notes clear of a small nucleus
-  const fit = Math.min(w, h * 0.8) / 2 / (R + 0.2), scale = [fit / (w / 2), fit / (h / 2)], depth = R * 3 + 4;
-  for (const k of knots) k.coarse = coarse(k);
-  const near = neighbours(knots, 3.2);
-  const lod = mesh(st.movers.length);
-  gl.useProgram(G.tubes);
-  gl.uniformMatrix3fv(G.u.R, false, rot); gl.uniform2f(G.u.scale, ...scale); gl.uniform1f(G.u.depth, depth); gl.uniform1f(G.u.time, clock);
-  gl.bindBuffer(gl.ARRAY_BUFFER, G.vbo); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, G.ibo);
-  for (const [name, size, off] of [["p", 3, 0], ["n", 3, 12], ["uv", 2, 24]]) { gl.enableVertexAttribArray(G.t[name]); gl.vertexAttribPointer(G.t[name], size, gl.FLOAT, false, 32, off); }
-  let wobble = 0;
-  knots.forEach((k, j) => {
-    centreline(k, lod.N, clock, lod.P, near[j].map((n) => knots[n]));
-    tube(lod.P, lod.N, lod.M, k.rt * TUBE * k.size, lod.V, lod.circle);
-    gl.bufferData(gl.ARRAY_BUFFER, lod.V, gl.DYNAMIC_DRAW);
-    gl.uniform3fv(G.u.colour, k.colour); gl.uniform1f(G.u.glow, 0.5 * k.env);
-    gl.drawElements(gl.TRIANGLES, lod.count, gl.UNSIGNED_SHORT, 0);
-    wobble = Math.max(wobble, k.env);
-  });
-  for (const name of ["n", "uv"]) gl.disableVertexAttribArray(G.t[name]);
-  if ($("flow").checked) {
-    if (dt > 0) stepTracers(knots, Math.min(dt, 0.05));
-    gl.useProgram(G.lines);
-    gl.uniformMatrix3fv(G.v.R, false, rot); gl.uniform2f(G.v.scale, ...scale); gl.uniform1f(G.v.depth, depth);
-    drawTracers();
+  const pn = n0 <= 16 ? 24 : n0 <= 64 ? 16 : 12;       // coarse points of the pull
+  if (pn !== PN) { PN = pn; cap = 0; gfx.setPullN(pn); }
+  ensure(n0);
+  if (lamArr.length < cap) lamArr = new Float32Array(cap);
+  // state of every knot, straight into the instance buffer
+  const a = gfx.inst, S = TrefoilGL.STRIDE;
+  let n = 0, wobble = 0, maxLam = 0, radSum = 0, anyEnv = false;
+  for (let k = 0; k < n0; k++) {
+    moverState(movers[k], u, S0);
+    if (S0.size <= 0.002) continue;
+    const o = n * S, rad = S0.rt * TUBE * S0.size;
+    a[o] = S0.cx; a[o + 1] = S0.cy; a[o + 2] = S0.cz; a[o + 3] = S0.scale;
+    a[o + 4] = S0.qx; a[o + 5] = S0.qy; a[o + 6] = S0.qz; a[o + 7] = S0.qw;
+    a[o + 8] = S0.b; a[o + 9] = rad; a[o + 10] = S0.env; a[o + 11] = S0.phase;
+    a[o + 12] = S0.mix; a[o + 13] = 0.5 * S0.env; a[o + 14] = S0.speed; a[o + 15] = 1; a[o + 16] = 1;
+    CC[3 * n] = S0.cx; CC[3 * n + 1] = S0.cy; CC[3 * n + 2] = S0.cz; ENV[n] = S0.env; SIZE[n] = S0.size; lamArr[n] = S0.scale;
+    coarseInto(n, S0.cx, S0.cy, S0.cz, S0.qx, S0.qy, S0.qz, S0.qw, S0.b, S0.scale);
+    if (S0.env > wobble) wobble = S0.env;
+    if (S0.env > 0.02) anyEnv = true;
+    if (S0.scale > maxLam) maxLam = S0.scale;
+    radSum += rad; n++;
   }
-  stats.frames++; stats.ms = performance.now() - started; stats.knots = knots.length; stats.wobble = wobble; stats.T = T;
+  gfx.count = n; gfx.maxLam = maxLam; gfx.avgRad = radSum / Math.max(1, n); gfx.touch();
+  const tA = performance.now();
+  // neighbour pull: cheaper for heavy nuclei and when the governor has stepped down (every other frame, fewer neighbours)
+  if (anyEnv) {
+    gfx.pullOn = true;
+    const K = n <= 16 ? 8 : n <= 64 ? 6 : 4;          // neighbours that pull
+    // at 90 Hz and up, or after the governor has stepped down, the pull is refreshed every other frame (it is smooth in time)
+    if ((quality.fps < 90 && quality.detail >= 0.7) || (frameNo & 1) === 0) { findNeighbours(n, quality.detail < 0.6 ? Math.min(K, 3) : K, 3.2); stats.parts[1] = performance.now() - tA; computePull(n); }
+  } else gfx.pullOn = false;
+  frameNo++;
+  const tB = performance.now();
+  stats.parts[0] = tA - started; stats.parts[2] = tB - tA;
+  // view
+  const [w, h] = gfx.fit(quality.res);
+  const R = lerp(stepRadius(st)[0], stepRadius(st)[1], smooth(u));
+  // keep the title and the notes clear of a small nucleus
+  const fit = Math.min(w, h * 0.8) / 2 / (R + 0.2), depth = R * 3 + 4;
+  gfx.lod = quality.lod;
+  gfx.begin([0, 0, 0, 0]);
+  gfx.draw({ R: gfx.rotation(yaw + drift, pitch, rotM), scale: [fit / (w / 2), fit / (h / 2)], zk: 0.9 / depth, wk: 1 / (3 * depth), zInv: 1 / depth, time: clock, pxPerUnit: fit });
+  const tC = performance.now();
+  if ($("flow").checked) {
+    // the tracers are small and slow: move them at most 60 times a second and rebuild their lines only then
+    trAcc += dt;
+    if (trAcc > 0 && (trAcc >= 1 / 62 || !lineCount)) {
+      stepTracers(n, Math.min(trAcc, 0.05), Math.round((n <= 64 ? 700 : n <= 150 ? 400 : 260) * Math.max(0.4, quality.detail)), lamArr);
+      lineCount = tracerLines(); trAcc = 0;
+    }
+    gfx.lines(lineData, lineCount, { R: gfx.rotation(yaw + drift, pitch, rotM), scale: [fit / (w / 2), fit / (h / 2)], zk: 0.9 / depth, wk: 1 / (3 * depth) });
+  }
+  gfx.end();
+  stats.parts[3] = tC - tB; stats.parts[4] = performance.now() - tC;
+  stats.frames++; stats.ms = performance.now() - started; stats.knots = n; stats.wobble = wobble; stats.T = T;
+  stats.tris = gfx.stats.tris; stats.N = gfx.stats.N; stats.M = gfx.stats.M;
 }
 
 const sup = (id) => id.replace(/^(\d+)/, "<sup>$1</sup>");
@@ -480,29 +417,32 @@ function caption(i, u, st) {
   $("sub").innerHTML = "Z = " + cur.Z + ", N = " + cur.N + " · " + sourceText(cur) + (tour.steps.length > 1 ? " · step " + (i + 1) + "/" + tour.steps.length : "");
   $("from").value = a.id; $("to").value = b.id;
 }
+function legend() {
+  $("key").innerHTML = gfx.colourMode === "flow"
+    ? '<span class="sw" style="background:#ff7519"></span>vorticity along the spin (mostly protons)<span class="sw" style="background:#1fa0ff"></span>against it (mostly neutrons) · lightness = surface speed · stripes run with the flow · colouring OURS (dynamics/SPEC.md §8, unratified)'
+    : '<span class="sw" style="background:#e8924a"></span>proton<span class="sw" style="background:#86aee6"></span>neutron';
+  if (gfx.hdr.active) $("key").innerHTML += " · HDR";
+}
 function seek(t) {
   T = clamp(t, 0, total());
-  tracers = [];
+  resetTracers(); lineCount = 0;
   shownStep = -1;
   $("scrub").value = T / total();
+  loop?.invalidate();
 }
 function advance(dt) {
+  dt = Math.min(dt, 0.06);
   clock += dt;
   drift += dt * 0.16;
   if (playing) {
     T += dt * +$("speed").value;
-    if (T >= total()) { T = 0; tracers = []; }
+    if (T >= total()) { T = 0; resetTracers(); lineCount = 0; }
     $("scrub").value = T / total();
   }
 }
-let last = 0;
-function loop(now) {
-  const dt = last ? Math.min((now - last) / 1000, 0.06) : 0;
-  last = now;
-  advance(dt);
-  frame(dt);
-  requestAnimationFrame(loop);
-}
+let loop = null;
+
+
 
 // ------------------------------------------------------------------ controls
 const PRESETS = {
@@ -576,8 +516,7 @@ function wire() {
 }
 
 async function main() {
-  if (!gl) return say("This browser has WebGL turned off, so the animation cannot be drawn.");
-  setup();
+  if (!gfx) return say("This browser has WebGL turned off, so the animation cannot be drawn.");
   INDEX = await (await fetch("morph/data/index.json")).json();
   for (const e of INDEX) $("ids").append(new Option(e[0]));
   $("tour").add(new Option("(a single step)", ""));
@@ -586,13 +525,16 @@ async function main() {
   for (const e of INDEX) { const s = e[0].replace(/^\d+/, ""); symbols.set(e[1], [s, (symbols.get(e[1])?.[1] ?? 0) + 1]); }
   for (const [z, [s, n]] of [...symbols].sort((a, b) => a[0] - b[0])) if (n > 1) $("tour").add(new Option("isotopes of " + s + " (" + n + ")", "iso-" + z));
   wire();
-  const query = new URLSearchParams(location.search);
+  $("colour").value = gfx.colourMode; legend();
+  $("colour").onchange = () => { gfx.setColourMode($("colour").value); legend(); loop?.invalidate(); };
+  gfx.onrestore = () => { gfx.dirty = true; loop?.invalidate(); };
+  const query = QS;
   await show(query);
   // ?record=1: no controls and no clock of its own; record.ts steps it frame by frame
   if (query.get("record") === "1") {
     document.body.classList.add("clean");
     window.step = (dt) => { advance(dt); frame(dt); };
-  } else requestAnimationFrame(loop);
-  window.morph = { stats, total, seek, tour: () => tour, at: knotsAt, line: centreline };
+  } else loop = TrefoilGL.loop({ canvas, animating: () => true, frame(dt, q) { advance(dt); frame(dt, q); } });
+  window.morph = { stats, total, seek, tour: () => tour, at: knotsAt, gfx, get loop() { return loop; } };
 }
 main();

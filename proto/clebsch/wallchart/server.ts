@@ -15,7 +15,7 @@ import { available, CLIENT, morphNucleus, morphPage } from "./morph";
 import { LIVE_CLIENT, LIVE_SIM, livePage } from "./live";
 import { canvasPage, helpPage, nuclidePage, resolve } from "./pages";
 import { chart } from "./poster";
-import { assemblies, assemblyId, assemblyPage, trefoilPage, zooPage } from "./viewer3d";
+import { assemblies, assemblyId, assemblyPage, TREFOILGL, trefoilPage, zooPage } from "./viewer3d";
 
 const HOSTS = (process.env.HOST ?? "127.0.0.1").split(",").filter(Boolean);
 const PORT = Number(process.env.PORT ?? 8793);
@@ -256,6 +256,7 @@ function handle(req: Request): Response {
     if (path === "/morph" || path === "/morph.html") return reply(req, morphPage(), "text/html");
     if (path === "/morph/") return redirect(`/morph${url.search}`); // the page's own links are relative to /
     if (path === "/morph.js") return reply(req, readFileSync(CLIENT, "utf8"), "text/javascript");
+    if (path === "/trefoilgl.js") return reply(req, readFileSync(TREFOILGL, "utf8"), "text/javascript"); // the shared renderer (/3d, /morph, /live)
     const morph = path.match(/^\/morph\/data\/([A-Za-z0-9-]+)\.json$/);
     if (morph) {
       const body = morph[1] === "index" ? available() : morphNucleus(morph[1]);
@@ -339,6 +340,7 @@ async function exportSite(dir: string) {
   // the animation, with the paper's nuclei only (the zoo's would add a few hundred MB)
   put("morph.html", morphPage());
   put("morph.js", readFileSync(CLIENT, "utf8"));
+  put("trefoilgl.js", readFileSync(TREFOILGL, "utf8"));
   put("morph/data/index.json", JSON.stringify(available(true)));
   for (const [id] of available(true)) put(`morph/data/${id}.json`, JSON.stringify(morphNucleus(id)));
   for (const c of choices) put(`chart-${c}.svg`, rendered(c).svg);

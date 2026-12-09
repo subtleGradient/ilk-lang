@@ -56,7 +56,7 @@ async function capture(camera: typeof CAMERA, out: string) {
     const cards: Record<string, string> = {};
     for (const nuc of all.nuclides) {
       const card = `nuc-${nuc.Z}-${nuc.N}`, page = join(pages, `${card}.html`);
-      writeFileSync(page, assemblyPage(nuc.id));
+      writeFileSync(page, assemblyPage(nuc.id, true)); // the page is read from disk: the renderer is inlined
       const v = (nuc.variants.find((x) => x.default) ?? nuc.variants[0]).key;
       await tab.send("Page.navigate", { url: `file://${page}?capture=1&v=${v}` });
       await tab.until(`document.title.startsWith(${JSON.stringify(nuc.id + " ")}) && typeof window.glyph === "function"`, `the ${nuc.id} viewer`);

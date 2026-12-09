@@ -144,10 +144,28 @@ try {
   await g.send("Page.navigate", { url: BASE + "nuclide/nuc-6-6/" });
   const inner = "document.querySelector('#viewer')?.contentWindow";
   await g.until(`${inner}?.document.querySelector('#c')?.width > 0`, "the embedded viewer");
-  const frame = `${inner}.document.querySelector('#c').toDataURL()`;
-  const first = await g.js(frame);
+  // the canvas is not preserved between frames (that is slow), so the viewer reports its own state
+  const v3 = `${inner}.viewer3d`;
+  await g.until(`${v3}?.gfx.stats.frames > 3`, "the viewer to draw");
+  const yaw0 = await g.js(`${v3}.yaw`);
   await Bun.sleep(800);
-  check(first !== await g.js(frame), "the 12C viewer spins");
+  check(await g.js(`${v3}.yaw`) !== yaw0, "the 12C viewer spins");
+  check(await g.js(`${v3}.gfx.stats.draws === 1 && ${v3}.gfx.count === 12`), "its 12 trefoils are one instanced draw call");
+  check(await g.js(`${v3}.gfx.colourMode === "flow"`), "flow colour is the default");
+  const pick = (mode: string) => g.js(`(() => { const s = document.querySelector('#viewer').contentWindow.document.querySelector('#colour'); s.value = '${mode}'; s.dispatchEvent(new Event('change')); })()`);
+  await pick("kind");
+  check(await g.js(`${v3}.gfx.colourMode === "kind"`), "the colour switch gives copper / silver");
+  await pick("flow");
+  // a viewer that is scrolled out of sight stops drawing, and starts again when it comes back
+  await g.js("window.scrollTo(0, document.documentElement.scrollHeight)");
+  await Bun.sleep(600);
+  check(await g.js("document.querySelector('#viewer').getBoundingClientRect().bottom < 0"), "the page can be scrolled past the viewer");
+  const parked = await g.js(`${v3}.gfx.stats.frames`);
+  await Bun.sleep(700);
+  check(await g.js(`${v3}.gfx.stats.frames`) - parked <= 1, "an off-screen viewer draws no frames");
+  await g.js("window.scrollTo(0, 0)");
+  await Bun.sleep(700);
+  check(await g.js(`${v3}.gfx.stats.frames`) - parked > 5, "it draws again when it is back in view");
   check(await g.js(`${inner}.document.querySelector('#var').options.length`) > 1, "12C offers its alternative architectures");
   await g.shot("check-nuclide-3d.png");
   check(g.errors.length === 0, `no errors on the nuclide page ${g.errors.join(" | ")}`);
@@ -184,6 +202,59 @@ try {
   check(await a.js("visualViewport.scale > 1.5"), "pinch zooms /morph natively");
   await a.shot("check-morph-phone.png");
   await a.close();
+
+  // ---- /3d: the two single nucleons, drawn by the same renderer
+  const one = await openTab();
+  await one.send("Page.bringToFront");
+  await one.send("Page.navigate", { url: BASE + "3d" });
+  await one.until("window.viewer3d?.gfx.stats.frames > 3", "the single-nucleon viewer");
+  check(await one.js("viewer3d.gfx.count === 2 && viewer3d.gfx.colourMode === 'flow'"), "/3d draws the proton and the neutron with the shared renderer, in flow colour");
+  check(one.errors.length === 0, `no errors on /3d ${one.errors.join(" | ")}`);
+  await one.shot("check-3d-single.png");
+  await one.close();
+
+  // ---- HDR: forced on, the rgba16float pipeline must draw (extended range itself only shows on an HDR display)
+  const h = await openTab();
+  await h.send("Page.bringToFront");
+  await h.send("Page.navigate", { url: BASE + "3d/4He/?embed=1&hdr=force" });
+  await h.until("window.viewer3d?.gfx.stats.frames > 3", "the forced-HDR viewer");
+  check(await h.js("viewer3d.gfx.hdr.active === true && viewer3d.gfx.hdr.headroom > 1"), `forced HDR draws in rgba16float (${await h.js("viewer3d.gfx.hdr.how")})`);
+  check(h.errors.length === 0, `no errors with forced HDR ${h.errors.join(" | ")}`);
+  await h.send("Page.navigate", { url: BASE + "3d/4He/?embed=1" });
+  await h.until("window.viewer3d?.gfx.stats.frames > 3", "the viewer");
+  check(await h.js("viewer3d.gfx.hdr.active === false"), "HDR stays off on a display that is not HDR (SDR clamp)");
+  await h.close();
+
+  // ---- frame rate per nucleon count. This browser draws with software (SwiftShader), the weakest machine there is,
+  // so the limits are loose and relative: never below a steady 12 fps (the governor's floor), and a heavy nucleus may
+  // not cost more than FACTOR times a light one. Before the instanced renderer SwiftShader gave 3.2 fps for 238 trefoils.
+  async function rate(url: string, w: number, h: number) {
+    const t = await openTab();
+    await t.send("Page.bringToFront");
+    await t.send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+    await t.send("Page.navigate", { url });
+    await t.until("(window.viewer3d || window.morph)?.gfx.stats.frames > 3", "the viewer to draw");
+    await Bun.sleep(4000); // let the governor settle on a rung
+    const res = await t.send("Runtime.evaluate", { returnByValue: true, awaitPromise: true, expression: `new Promise((done) => { const d = []; let last = 0, t0 = performance.now();
+      const f = (t) => { if (last) d.push(t - last); last = t; if (t - t0 < 4000) requestAnimationFrame(f); else done(d); }; requestAnimationFrame(f); })` });
+    const d: number[] = res.result.value.slice(2).sort((a: number, b: number) => a - b);
+    const level = await t.js("(window.viewer3d || window.morph).loop.stats.level"), px = await t.js("(window.viewer3d || window.morph).gfx.stats.w");
+    await t.close();
+    const q = (p: number) => d[Math.min(d.length - 1, Math.floor(p * d.length))];
+    return { fps: d.length / (d.reduce((a, b) => a + b, 0) / 1000), p50: q(0.5), p95: q(0.95), level, px };
+  }
+  const fmt = (r: Awaited<ReturnType<typeof rate>>) => `${r.fps.toFixed(1)} fps, p50 ${r.p50.toFixed(0)} ms, p95 ${r.p95.toFixed(0)} ms, rung ${r.level}, ${r.px} px wide`;
+  const sizes: [string, string, string, string, string][] = [["4", "3d/4He", "3d/zoo/nuc-2-2", "4He", "5He"], ["56", "3d/56Fe", "3d/zoo/nuc-26-30", "56Fe", "57Fe"], ["238", "", "3d/zoo/nuc-92-146", "238U", "239U"]];
+  const base: Record<string, number> = {};
+  for (const [A, paper, zoo, from, to] of sizes) {
+    for (const [kind, url, w, hh] of [["viewer", `${BASE}${paper || zoo}/?embed=1`, 1000, 360], ["morph", `${BASE}morph?from=${from}&to=${to}`, 1000, 600]] as const) {
+      const r = await rate(url, w, hh);
+      console.log(`     A=${A} ${kind}: ${fmt(r)}`);
+      if (A === "4") base[kind] = r.p50;
+      check(r.p95 <= 1000 / 12 + 30, `A = ${A} ${kind}: no frame slower than a steady 12 fps (p95 ${r.p95.toFixed(0)} ms)`);
+      if (A !== "4") check(r.p50 <= Math.max(base[kind] * 4, 1000 / 24 + 10), `A = ${A} ${kind}: ${A} trefoils cost at most 4x the light nucleus, or a steady 24 fps (p50 ${r.p50.toFixed(0)} ms vs ${base[kind].toFixed(0)} ms)`);
+    }
+  }
 
   // ---- /live: the real-time simulation. This browser has no WebGPU adapter, so it runs the CPU fallback
   const lv = await openTab();
