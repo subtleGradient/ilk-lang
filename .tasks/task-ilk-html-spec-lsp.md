@@ -1,9 +1,11 @@
 ---
 id: task-ilk-html-spec-lsp
 level: low
-status: pending
+status: stale
 blocked_by: ["task-ilk-html-spec-schema"]
 ---
+
+> Stale (2026-12-09): superseded by [the multi-file layout](task-ilk-multifile.md); the user chose several files with their own extensions over one HTML contract.
 
 # Add an ILK language server for contract navigation
 

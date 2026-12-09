@@ -1,9 +1,11 @@
 ---
 id: task-ilk-html-spec
 level: medium
-status: pending
+status: stale
 blocked_by: ["task-ilk-html-spec-schema", "task-ilk-html-spec-viewer", "task-ilk-html-spec-migration"]
 ---
+
+> Stale (2026-12-09): superseded by [the multi-file layout](task-ilk-multifile.md); the user chose several files with their own extensions over one HTML contract.
 
 # Make `spec.ilk.html` the ILK package contract
 

@@ -1,9 +1,11 @@
 ---
 id: task-ilk-html-spec-viewer
 level: low
-status: pending
+status: stale
 blocked_by: ["task-ilk-html-spec-schema"]
 ---
+
+> Stale (2026-12-09): superseded by [the multi-file layout](task-ilk-multifile.md); the user chose several files with their own extensions over one HTML contract.
 
 # Load the HTML spec viewer locally or from a tagged CDN URL
 
