@@ -24,3 +24,6 @@ __pycache__/
 /proto/clebsch/wallchart/export/
 # 3D glyph captures (bun run glyphs); regenerable, never committed
 /proto/clebsch/wallchart/glyphs/
+
+# Trefoil zoo rounds (zoo.py): ~100 MB per round, regenerable from data/zoo/state/
+/proto/clebsch/wallchart/data/zoo/

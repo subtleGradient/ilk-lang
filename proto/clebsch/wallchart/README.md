@@ -119,6 +119,30 @@ uv run --no-project --with numpy python proto/clebsch/wallchart/build_assemblies
 - **Checks** (per variant, shown in the caption). Every frame must be a proper rotation, so all trefoils have the same handedness. The page reports the Gauss linking number of each pair, the number of pairs closer than tube contact at τ = 0, and the angles between spin axes.
 - **Questions for Binyamin** are in the JSON (`questions`) and on each page in blue. One example: tex l.738 squeezes the in-nucleus proton onto b = √2/3, but the code builds every assembly with √2/6 protons. The page has a toggle for it; the default follows the code.
 
+## The trefoil zoo
+
+[`zoo.py`](zoo.py) gives every nuclide on the poster (the 3,340 observed ground states) a trefoil arrangement, and keeps improving them all, breadth-first. Every shape is OURS, UNRATIFIED and tier `rough`.
+
+```sh
+uv run --no-project --with numpy --with scipy python proto/clebsch/wallchart/zoo.py drive    # on gold: light loop over ssh
+tools/ilk-remote tosh --lane zoo -- true; tools/ilk-remote cake --lane zoo -- true            # sync the code first
+python3 proto/clebsch/wallchart/zoo.py fidelity      # our energy against his eval_assembly (minutes; run on tosh)
+python3 proto/clebsch/wallchart/zoo.py star STATE.npz   # his 25 default shapes against the zoo -> data/zoo_star.json
+```
+
+- **Energy.** This is Module 02's static V (`eval_assembly`, M02 l.258–306), re-implemented and vectorised. The constants, tubes, frames and contact rule come from his module. The docstring lists every deviation (OURS-changes C1–C5): free nucleons instead of rigid blocks on rays, a far-field point limit beyond RC = 6 fm, a contact check that skips pairs too far apart to touch, greedy local search, and a round-0 compression that uses his uniform-scale contact rule.
+- **Fidelity** ([`data/zoo_fidelity.json`](data/zoo_fidelity.json)). We checked 61 placements: every Module 02 architecture and seed block of the paper, the Module 01 section-9 shapes, the Module 05 cores, and three random zoo shapes up to A = 120. On all of them our exact energy equals his `eval_assembly` to 4 × 10⁻¹² MeV. The fast energy (RC = 6 fm) is within 2.4 × 10⁻⁴ of it (relative).
+- **Rounds.** Round 0 builds a jittered random FCC cloud with random kinds and orientations, then compresses it to contact with his scale rule. Every later round gives each nuclide a time budget of about 0.4 + (A/100)^1.5 s. Within it, the round seeds from neighbours: add a nucleon to (Z−1, N) or (Z, N−1), remove one from (Z+1, N) or (Z, N+1), or turn a nucleon's kind in (Z±1, N∓1). It then runs greedy single-nucleon moves: jitter, inward drift, turns, spin flips. A result is kept only if the energy drops and contact holds. The search runs on cake and tosh, split by A² cost.
+- **Stop rule** (fixed before round 1): stop when a round lowers the zoo's total energy by less than 0.5 % of the previous total, three rounds in a row.
+- **Files** (gitignored; all regenerable from `data/zoo/state/`):
+  - `data/zoo/best.json` is a small index: round, the improvement this round, the energy change in % (defined inside), and per nuclide `card_id`, Z, N, energy, round, `how`, `file` and `sha256_16`. Constant per-kind fields are under `kinds`.
+  - `data/zoo/best/<card_id>.json` holds one shape: per trefoil `kind`, `centre` (fm, 1e-3), `frame` (3×3, columns e1, e2, e3, 1e-4), `b_u`, `scale_fm`, `r_t_fm`, `L_fm`, with the same names and units as `assemblies.json`. A file is rewritten only when its nuclide improves.
+  - `round-NNN.json` is a copy of each round's index. `progress.jsonl` has one line per round.
+  - Everything is written atomically (temp file, then rename).
+- **His shapes as a reference.** [`data/zoo_star.json`](data/zoo_star.json) scores the 25 default (★) shapes of `assemblies.json` with the same energy, and says whether the zoo's best is lower, equal or higher. A lower static energy does not make a better nucleus. Module 02 notes that static V favours compact rings that its antisymmetrised Module 04 rejects (M02 l.15–19).
+- **Phase 2, narrowing by data** (design, not run): [zoo-observables.md](zoo-observables.md).
+- [`assemble.py`](assemble.py) is the first, block-based approach: his blocks on core sites, scored with his unchanged functions. It is kept for comparison and has not been run at scale.
+
 ## Poster glyphs
 
 A square whose nuclide has an assembly (25 of them) shows a picture of its ★ default architecture. [`glyphs.ts`](glyphs.ts) loads the `/3d` viewer in headless Chromium, renders it on a transparent background and writes `glyphs/<card>.webp` (256 px) and `glyphs/<card>-768.webp`. The images are gitignored and never committed.
