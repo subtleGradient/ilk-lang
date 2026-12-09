@@ -62,7 +62,14 @@ Reached: everything in the task's done-criteria, except that `ilk prove --col bi
   subprocess, AGENTS.md names every rung) and the same in `python3 ilk/test_ilk.py`: 89 tests OK locally and on tosh
   (one earlier tosh run showed 10 failures while tosh was at load 13 with other lanes building Lean; two reruns passed,
   not investigated further).
-- Observed, not mine: on tosh `ilk prove proto/mayaz.ilk --col bias` stops at the subset gate (`laws/bias.ilk.lean:34:37`
+- Observed, not mine (fixed on master by the orchestrator: only `#<name>` is a command): on tosh `ilk prove proto/mayaz.ilk --col bias` stopped at the subset gate (`laws/bias.ilk.lean:34:37`
   and `:35:39`, `#32` literals are forbidden), so Lean never runs on bias. It prints no proof claim at all.
 - Not done: rungs that a column's spec has no evidence line for (e.g. `decide` has no `rand` line) are listed as missing
   rather than not applicable; `cap` still prints `PASS cap` (static lint, not a rung).
+
+## Evidence (2026-12-09, from task-lawdd-bias-bounded)
+
+`bias/aarch64` has `bounded` evidence on darwin-arm64 in the committed artifact
+[bias_bounded.result.json](../proto/mayaz.ilk/laws/bias_bounded.result.json) (domain, 513,080,343 cases, cell hash
+`ade5b4c46ffb9b9e`). The `bounded` kind above takes these fields; recording it in the ledger is a one-line `ilk bounded` on cake (orchestrator, 2026-12-09). See
+[task-lawdd-bias-bounded](task-lawdd-bias-bounded.md).
