@@ -1,0 +1,25 @@
+{
+ "checkout": {
+  "enhanced": true,
+  "rows": 79,
+  "scripts": [
+   "/tom/ilk-lanes/lane-ilk-mc-viewer/ilk/mc/ilk-mc.js"
+  ],
+  "defined": true
+ },
+ "tip": "+0x0000   0xd37ef4cb\nlsl x11, x6, #2\n= ubfm x11, x6, #62, #61",
+ "clicked": "L2",
+ "flash": true,
+ "regs": "+0x0000 d37ef4cbubfm x11 x6 62 61 | +0x0004 d37df0a6ubfm x6 x5 61 60 | +0x0008 91003cc6add.i x6 x6 15",
+ "copied": {
+  "enhanced": false,
+  "rows": 0,
+  "scripts": [
+   "/mc/ilk-mc.js",
+   "/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js"
+  ],
+  "defined": false
+ },
+ "copiedTextLines": 98,
+ "console": []
+}

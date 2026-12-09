@@ -241,3 +241,40 @@ that belongs to [task-ilk-mc-track](../../.tasks/task-ilk-mc-track.md).
 
 Only one step here needs the user: publishing the viewer's release tag to the public repository, because pushing
 is theirs. Everything else above is decided.
+
+## 11. The viewer as built (task-ilk-mc-viewer, 2026-12-09)
+
+[`ilk/mc/ilk-mc.js`](../../ilk/mc/ilk-mc.js) is the viewer: one classic script, no build step, no dependencies, no `fetch`.
+
+- **Table copy.** `file://` cannot `fetch` the TOML, so the script carries a generated JSON copy of
+  [`ilk/mc/a64.toml`](../../ilk/mc/a64.toml) between `ilk-mc:table:begin/end` markers. `python3 ilk/mc/mkjs.py`
+  regenerates it and `--check` fails on drift; [`ilk/mc/test_mc.py`](../../ilk/mc/test_mc.py) runs the check. Decided:
+  a generated copy inside the one script, not a second `.js` twin file, because a copied folder then needs only one
+  file and the CDN fallback has only one URL to serve.
+- **The TOML is seeded.** `a64.toml` did not exist yet (the roundtrip task owns it). It is seeded from the
+  prototype's 64 encodings with three viewer columns the roundtrip task keeps: `class` (colour), `asm` (the conventional
+  spelling) and optional `alias` (`COND => asm`, what `objdump` prints for `mov`/`cmp`/`lsl`/`mul`/`csetm`). A
+  `[kind.K]` table lists which pattern letters a multi-letter kind reads. The format is written at the top of the file.
+- **One interpreter, no per-instruction code.** It reads a listing line (op name, shape suffix, fields, labels as
+  byte offsets, trailing zero fields restored), packs the word from the table, and renders the hover from `asm`.
+  Filters (`{i:tgt}`, `{N:bm}`, `{i:dupT}`…) are per field *kind of computation*, not per instruction.
+- **Checked.** In node, `test_mc.js` gives the same words as the prototype assembler for the 8 cells (671 words)
+  and 3 x 5000 random decodable words; the hover mnemonic matches `objdump` on all 599 code words.
+- **What it shows.** Colour by class with legend chips that focus one class; a branch is a link to its label and a
+  label lights its branches (`back` returns); hover shows offset, hex, the conventional spelling and, for an alias,
+  the encoding's own spelling; notes and `inv`/`region` annotations inline; a registers toggle (`g` / `x6`, also
+  `xzr`, `sp`, `w10`, `v5`, remembered in `localStorage`) and an offset+hex gutter. A line the table cannot
+  spell is drawn with a wavy underline and its error in the hover; a spelling that is not the canonical one gets a
+  warning there.
+- **Load order.** The relative script is tried first. Its `onerror` appends the CDN copy, so a successful local load
+  never touches the network. The page needs no `ilk/` next to it only when the CDN copy resolves.
+- **Offline fallback.** Without the script, or with both loads failing, `<ilk-mc>` stays the static,
+  `white-space: pre` text from the prologue style. Checked in headless Chromium on tosh with its proxy on a dead
+  port: a checkout is enhanced; a copied folder is plain text (evidence in
+  [the task](../../.tasks/task-ilk-mc-viewer.md)).
+- **Pinned tag: `mc-v1`.** The prologue keeps `mc-v1` from the design. It resolves only after the user pushes that
+  tag to the public repository, once this lane is merged:
+  `git tag mc-v1 <commit containing ilk/mc/ilk-mc.js> && git push origin mc-v1`. jsDelivr caches a tag forever,
+  so a later viewer change takes a new tag (`mc-v2`) and one rewritten prologue line per listing.
+- **Not done here:** a hover for a branch target's address, side-by-side diff view, the LSP. A word the table does
+  not know shows as raw hex with no mnemonic until the roundtrip task grows the table.
