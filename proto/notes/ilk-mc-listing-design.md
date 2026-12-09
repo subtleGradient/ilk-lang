@@ -220,6 +220,16 @@ that belongs to [task-ilk-mc-track](../../.tasks/task-ilk-mc-track.md).
   table entry, edge-value and random words through Lean's `decode` (a `#eval` in a test file, outside proof files)
   and compares the instruction and its operands with the table's fields. The `objdump` check (mnemonic family and
   registers; 0 mismatches on the 599 code words) runs beside it.
+- **Implemented (task-ilk-mc-roundtrip, 2026-12-09).** `ilk/mc/mclist.py` is the Python interpreter (and the file-format
+  convention, in its docstring). The table gained three optional keys: `arm` (Arm's encoding id or ids: all 64
+  entries have one, checked against Arm's XML by `ilk/mc/armcheck.py`), `lean` (the Lean constructor and how its
+  arguments map to table fields, for the 34 shared entries) and `where` (values a field may hold, for encodings
+  Arm's diagram leaves open that its ids fix: `ld1`/`st1`'s opcode). `ilk/mc/leancheck.py` is the cross-check: masks
+  and values against `encodings.txt` and `a64_encodings.py`'s RESTRICT, then Lean's `decode` against the table's
+  fields on generated words (`--lean`, on tosh). The prototype's table was wider than Arm's for `movz.w`, `movn.w`,
+  `movk.w` (hw bit 1) and for `ld1`/`st1`/`ld1.p`/`st1.p` (any opcode); both are fixed, so such words now render as raw
+  `.i`. The table still renders words that Arm's decode pseudocode makes UNDEFINED where the encoding diagram admits
+  them (a reserved bitmask immediate, `imm3` above 4, reserved arrangements); Lean's decoder rejects the first two.
 - **One admission adds the table row, the Lean case and both passing tests together.** It goes through the
   [admission SOP](../../ilk/lean/SUBSET.md).
 - **Rejected alternatives:**
