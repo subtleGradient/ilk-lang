@@ -6,6 +6,7 @@ A wall chart of the nuclides, drawn live as SVG from our data, with an interacti
 cd proto/clebsch/wallchart
 bun run start            # http://127.0.0.1:8793/
 bun run snap             # one snapshot of every ink, then exit
+bun run record           # video of a morph tour (gold-slot, GPU; ~3 min)
 bun run glyphs           # capture the 3D glyphs (gold-slot, GPU; ~10 s)
 bun run export [DIR]     # static copy of the site (default ./export, about 90 MB)
 bun run check [URL]      # headless-Chromium test of the interactive page (needs a running server)
@@ -16,7 +17,9 @@ bun run check [URL]      # headless-Chromium test of the interactive page (needs
 | [`data.ts`](data.ts) | everything that is read, cached by file mtime |
 | [`cell.ts`](cell.ts) | one square: colours, 3D glyph, badges, γ strip (and the knot drawing of the nuclide pages) |
 | [`glyphs.ts`](glyphs.ts) | captures the assemblies as WebP pictures into `glyphs/` (gitignored) |
-| [`cdp.ts`](cdp.ts) | headless Chromium over the DevTools protocol, for `glyphs.ts` and `check.ts` |
+| [`cdp.ts`](cdp.ts) | headless Chromium over the DevTools protocol, for `glyphs.ts`, `check.ts` and `record.ts` |
+| [`morph.ts`](morph.ts), [`morph.client.js`](morph.client.js) | the `/morph` animation: page and data, and the WebGL drawing |
+| [`record.ts`](record.ts) | records a morph tour to `snapshots/morph-tour.mp4` |
 | [`poster.ts`](poster.ts) | the bands, KEY, Parts A–C, inset placement and the hit map |
 | [`pages.ts`](pages.ts) | the canvas page and the nuclide pages |
 | [`server.ts`](server.ts) | routes, snapshots, export |
@@ -46,6 +49,8 @@ The unit holds this worktree's path and bun's path, so edit both if either moves
 | `/chart.svg?ink=…` or `/chart-<ink>.svg` | the poster alone (`chart-residual-<plate>.svg`) |
 | `/3d` | the paper's proton and neutron trefoils in WebGL, drag to rotate ([`viewer3d.ts`](viewer3d.ts)) |
 | `/3d/<nuclide>/` | that nucleus as several trefoils, e.g. `/3d/4He/`; `?v=<key>` picks an architecture, `?medium=1` the in-medium proton, `?embed=1` is the bare spinning viewer of the nuclide pages. See [Nuclei as trefoils](#nuclei-as-trefoils) |
+| `/morph` | animation between nuclei: `?from=4He&to=6Li`, or `?tour=` `light`, `stable`, `alpha`, `iso-<Z>` or a comma list. See [Morphing](#morphing) |
+| `/morph-tour.mp4` | the recorded tour, if one has been made |
 | `/glyphs/<card>.webp`, `/glyphs/<card>-768.webp` | the captured pictures |
 | `/paper/<id>.txt` | the paper from [nuclear/papers](../../../nuclear/papers/README.md), if the file exists here |
 
@@ -124,6 +129,18 @@ A square whose nuclide has an assembly (25 of them) shows a picture of its ★ d
 - **Inlined.** The chart SVGs carry the pictures as `data:` URIs, because the poster is shown as an `<img>`, and an SVG image may not fetch other files. This also makes snapshots, downloads and the static export self-contained.
 - **Regeneration.** `glyphs/manifest.json` holds a hash of `assemblies.json`, `viewer3d.ts` and `glyphs.ts`. At each snapshot check, a mismatch runs the capture in gold's GPU slot, under the same `RENDER_GAP_MINUTES` debounce as snapshot sets; with no manifest at all it runs at once. `export` does the same first.
 - Without WebGL, the viewer shows the 768 px picture of the default architecture.
+
+## Morphing
+
+`/morph` animates one nucleus into another, or steps along a chain. **It is ours: artistic and approximate, not a simulation.** Only the two end states of a step are placements. The paper's default architecture is used where there is one, else the zoo search's `data/zoo/best.json` (gitignored; `ZOO_BEST` overrides the path); the line under the title says which. UNRATIFIED.
+
+- **Matching.** The target is turned as a whole to fit the source, since its orientation carries no meaning. Nucleons are then paired by least total squared distance, same kind preferred. Spare ones fly in or out. Where a kind has to change (3H → 3He) the knot changes colour and shape.
+- **Motion.** Curved centre paths, slerped frames, and a turn of one or two thirds about each knot's own 3-fold axis.
+- **Filament look.** Kelvin waves, a local-induction push and the neighbours' Biot–Savart velocity deform the centre lines. They are evaluated at each instant, not integrated (so scrubbing is exact), and vanish at both ends. Tracers drift in a regularised Biot–Savart field whose strength is chosen for looks. Tube radius is 1.15 × r_t.
+- **Not used yet:** a sampled flow field from a flow simulator.
+- The nuclide pages and `/3d/<nuclide>/` link to "morph to neighbour" (N+1, else Z+1, else the next drawable).
+- The static export carries the paper's nuclei only.
+- Tested in headless Chromium only, at 60 fps on gold up to 208 trefoils (synthetic zoo input). Not tried on a real phone or Safari.
 
 ## Held-out values
 

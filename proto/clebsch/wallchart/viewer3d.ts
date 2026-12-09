@@ -64,7 +64,7 @@ header h1{font-size:20px;margin:0}a{color:#8ab4ff}select,button{font:inherit;bac
 <label title="tube radius as a multiple of the paper's r_t = ħc/(√3 M)">tube × <input type="range" id="tube" min="0.5" max="3" step="0.1" value="1"></label>
 <label>zoom <input type="range" id="zoom" min="0.5" max="3" step="0.05" value="1"></label>
 <label title="tex l.738: inside a nucleus the proton is squeezed onto the neutron's b. The code uses the free proton's b."><input type="checkbox" id="medium"> proton b = √2/3 (tex l.738)</label>
-<a href="../">single nucleons</a></header>
+<a href="../">single nucleons</a> <a id="morph" href="../../morph.html?from=${esc(id)}">▶ morph to neighbour</a></header>
 <div id="stage"><canvas id="c"></canvas><div id="legend"><span class="sw" style="background:#db8c4d"></span>proton<span class="sw" style="background:#8fa8cc"></span>neutron · <span id="count"></span></div></div>
 <div id="cap"></div>
 <script>

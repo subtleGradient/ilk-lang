@@ -143,6 +143,39 @@ try {
   await g.shot("check-nuclide-3d.png");
   check(g.errors.length === 0, `no errors on the nuclide page ${g.errors.join(" | ")}`);
 
+  // ---- the morph animation: it runs, and its ends are exactly the placed trefoils
+  const a = await openTab();
+  await a.send("Page.bringToFront");
+  await a.send("Page.navigate", { url: BASE + "morph?from=4He&to=6Li" });
+  await a.until("window.morph?.stats.frames > 5", "the animation");
+  const t0 = await a.js("morph.stats.T");
+  await Bun.sleep(1000);
+  check(await a.js("morph.stats.T") > t0, "/morph plays");
+  check(await a.js("morph.at(0).knots.length === 4 && morph.at(morph.total()).knots.length === 6"), "4He -> 6Li goes from 4 trefoils to 6");
+  check(await a.js("[0, morph.total()].every((t) => morph.at(t).knots.every((k) => k.env === 0 && k.size === 1))"), "no deformation at either end");
+  // every end knot sits on a data trefoil of the same kind, up to the one global turn of the target
+  const radii = (list: string) => `JSON.stringify(${list}.map((k) => k.kind + Math.hypot(...k.c).toFixed(3)).sort())`;
+  const want6 = await (await fetch(BASE + "morph/data/6Li.json")).json();
+  const mean = [0, 1, 2].map((i) => want6.trefoils.reduce((s: number, t: any) => s + t.centre[i], 0) / want6.trefoils.length);
+  const expected = JSON.stringify(want6.trefoils.map((t: any) => t.kind + Math.hypot(...t.centre.map((x: number, i: number) => x - mean[i])).toFixed(3)).sort());
+  check(await a.js(radii("morph.at(morph.total()).knots")) === expected, "the last frame is 6Li's placement");
+  check(a.errors.length === 0, `no errors on /morph ${a.errors.join(" | ")}`);
+  await a.send("Page.navigate", { url: BASE + "nuclide/nuc-2-2/" });
+  await a.until("[...document.querySelectorAll('nav a')].some((x) => x.textContent.includes('morph'))", "the morph link");
+  await a.js("[...document.querySelectorAll('nav a')].find((x) => x.textContent.includes('morph')).click()");
+  await a.until("window.morph?.stats.frames > 2 && morph.tour().steps[0].from.id === '4He'", "morph to neighbour");
+  check(await a.js("morph.tour().steps[0].to.A !== 0"), "'morph to neighbour' on the 4He page starts a morph");
+  // phone: the page fits and a pinch zooms it
+  await a.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
+  await a.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+  await a.send("Page.navigate", { url: BASE + "morph?tour=alpha" });
+  await a.until("window.morph?.stats.frames > 2", "the tour on a phone");
+  await a.send("Input.synthesizePinchGesture", { x: 195, y: 400, scaleFactor: 2.5 });
+  await Bun.sleep(900);
+  check(await a.js("visualViewport.scale > 1.5"), "pinch zooms /morph natively");
+  await a.shot("check-morph-phone.png");
+  await a.close();
+
   // ---- without WebGL the viewer shows the captured picture
   const bare = await launch(["--disable-gpu", "--disable-3d-apis"]);
   try {

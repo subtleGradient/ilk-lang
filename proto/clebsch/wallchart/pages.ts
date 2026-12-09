@@ -1,4 +1,5 @@
 // HTML: the master canvas page and one page per nuclide. All links are relative, so a static export works.
+import { nucleus } from "./morph";
 import {
   DEFS, FAMILIES, LEVEL_INK, MID, TIER_NOTE, abundanceText, esc, f, glyph, levelClass, line, painter, rect, text, inkOn, MODE,
 } from "./cell";
@@ -284,6 +285,7 @@ export function nuclidePage(q: Nuclide): string {
   const paper = paperPath(q);
   const isotopes = list.filter((x) => x.z === q.z).length;
   const asm = drawn().get(q.id);
+  const morphable = nucleus(q.z, q.n)?.id;
   const knot = `${bigShape(shape)}\n${why(shape, q.a)}`;
 
   return `<!doctype html>
@@ -300,7 +302,7 @@ nav{display:flex;flex-wrap:wrap;gap:12px;padding:8px 16px;background:#f2f2f2;fon
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f6f6;padding:8px;font-size:11px}
 </style></head><body>
 <header><h1><sup>${q.a}</sup>${esc(q.sym)}</h1><div>${esc(elementName(q.z))} · Z = ${q.z}, N = ${q.n} · one of ${isotopes} observed isotopes · ${esc(family)}</div></header>
-<nav><a href="../../index.html#${q.id}" target="_top">on the poster</a>${nav(0, -1, "← N−1")}${nav(0, 1, "N+1 →")}${nav(1, 0, "↑ Z+1")}${nav(-1, 0, "↓ Z−1")}</nav>
+<nav><a href="../../index.html#${q.id}" target="_top">on the poster</a>${nav(0, -1, "← N−1")}${nav(0, 1, "N+1 →")}${nav(1, 0, "↑ Z+1")}${nav(-1, 0, "↓ Z−1")}${morphable ? `<a href="../../morph.html?from=${morphable}" target="_top">▶ morph to neighbour</a>` : ""}</nav>
 <main>
 ${asm ? `<h2>The nucleus as trefoils, in 3D</h2>
 <iframe id="viewer" src="../../3d/${asm.id}/index.html?embed=1" title="${asm.id} as trefoils, rotating"></iframe>

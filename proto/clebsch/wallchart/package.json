@@ -8,6 +8,7 @@
     "export": "bun server.ts export",
     "check": "bun check.ts",
     "custody": "bun custody.ts",
+    "record": "GOLD_SLOT_GPU=1 GOLD_SLOT_ETA='~3 min' ../../../tools/gold-slot bun record.ts",
     "glyphs": "GOLD_SLOT_GPU=1 GOLD_SLOT_ETA='~1 min' ../../../tools/gold-slot bun glyphs.ts"
   }
 }

@@ -8,6 +8,7 @@ import { dirname, join, resolve as abs } from "node:path";
 import { INKS, type Ink } from "./cell";
 import { HERE, drawn, inputsKey, nuclides, paperPath, plateIds } from "./data";
 import { GLYPHS, glyphsStale, MANIFEST } from "./glyphs";
+import { available, CLIENT, morphNucleus, morphPage } from "./morph";
 import { canvasPage, helpPage, nuclidePage, resolve } from "./pages";
 import { chart } from "./poster";
 import { assemblies, assemblyId, assemblyPage, trefoilPage } from "./viewer3d";
@@ -179,6 +180,21 @@ function handle(req: Request): Response {
       return reply(req, assemblyPage(id), "text/html");
     }
 
+    if (path === "/morph" || path === "/morph.html") return reply(req, morphPage(), "text/html");
+    if (path === "/morph/") return redirect(`/morph${url.search}`); // the page's own links are relative to /
+    if (path === "/morph.js") return reply(req, readFileSync(CLIENT, "utf8"), "text/javascript");
+    const morph = path.match(/^\/morph\/data\/([A-Za-z0-9-]+)\.json$/);
+    if (morph) {
+      const body = morph[1] === "index" ? available() : morphNucleus(morph[1]);
+      return body ? reply(req, JSON.stringify(body), "application/json") : notFound();
+    }
+
+    // the recorded tour (record.ts), if one has been made here
+    if (path === "/morph-tour.mp4") {
+      const video = Bun.file(join(SNAPS, "morph-tour.mp4"));
+      return existsSync(join(SNAPS, "morph-tour.mp4")) ? new Response(video) : notFound();
+    }
+
     const file = path.match(/^\/chart(?:-([A-Za-z0-9._-]+))?\.svg$/);
     if (file) {
       const ink = url.searchParams.get("ink") || "colour";
@@ -223,6 +239,11 @@ async function exportSite(dir: string) {
   put("help.html", helpPage());
   put("3d.html", trefoilPage());
   for (const e of assemblies()?.nuclides ?? []) put(`3d/${e.id}/index.html`, assemblyPage(e.id));
+  // the animation, with the paper's nuclei only (the zoo's would add a few hundred MB)
+  put("morph.html", morphPage());
+  put("morph.js", readFileSync(CLIENT, "utf8"));
+  put("morph/data/index.json", JSON.stringify(available(true)));
+  for (const [id] of available(true)) put(`morph/data/${id}.json`, JSON.stringify(morphNucleus(id)));
   for (const c of choices) put(`chart-${c}.svg`, rendered(c).svg);
   mkdirSync(join(dir, "glyphs"), { recursive: true });
   let glyphs = 0;
