@@ -13,7 +13,7 @@ forbidden_patterns = ["*._native.*"]   # per-theorem axioms that native_decide a
 
 [imports]
 pkg = ["ilk-lib"]                      # "ilk-lib": any module of ILK's own library; Init is implicit
-lib = []                               # Lean core only (implicit Init); no Std, Lean, Mathlib, Batteries
+lib = ["ilk-lib"]                      # its own modules only; Lean core (implicit Init); no Std, Lean, Mathlib, Batteries
 
 [commands]                             # leading keyword of each top-level command; anything else fails
 pkg = ["import", "namespace", "section", "end", "open", "theorem", "def", "abbrev"]

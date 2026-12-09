@@ -2,7 +2,7 @@
 id: task-lawdd
 level: high
 status: pending
-blocked_by: ["task-lawdd-subset", "task-ilk-multifile", "task-lawdd-a64", "task-lawdd-bias", "task-lawdd-retro", "task-ilk-mc"]
+blocked_by: ["task-lawdd-subset", "task-ilk-multifile", "task-lawdd-a64", "task-lawdd-bias", "task-lawdd-retro", "task-ilk-mc", "task-lawdd-ratify"]
 ---
 
 # Law-driven development for AArch64 cells: prove one real cell
@@ -32,9 +32,15 @@ Principles (decided with the user, 2026-12-09):
   subset use the double extension `.ilk.lean`. Anything beyond the starting
   minimum enters through the [admission SOP](task-lawdd-subset-sop.md), which
   makes it pay in written need, pain and fear.
-- **Bend's ownership split.** The human owns laws (the LAWS role); the AI
-  writes proofs, loop invariants and code (the PROOF role); the checker is
-  the gate. A drafted law is UNRATIFIED until the intent holder signs it.
+- **Laws are trusted by process, not by a person** (user, 2026-12-09,
+  replacing Bend's human-owned LAWS role). Agents draft laws from
+  independent sources, and a law is RATIFIED only by passing the
+  [ratification procedure](task-lawdd-ratify-sop.md): provenance,
+  independent drafts proven equivalent, agreement with the executable
+  reference, back-translation, killing mutants, vacuity checks, a red team.
+  When a wrong law slips through, the procedure is what gets fixed. The
+  user supplies intent in prose and examples, never formal signatures.
+  AI-written proofs and the checker gate stay as before.
 - **Multiple files, one extension per kind.** `spec.ilk`'s single-file
   syntax is being replaced ([task-ilk-multifile](task-ilk-multifile.md)).
 - **Annotations live in comments, not new syntax** (user, 2026-12-09). Any

@@ -30,8 +30,8 @@ because a package proof is only as sound as the library it imports. `lib` may al
 - `opaque` constants report no axiom. They are refused statically because they hide meaning.
 
 **The gate.** `ilk prove` runs [subset_gate.py](../subset_gate.py) before Lean: a static pass over every source
-file of each proof (scope `pkg`) and over this library (scope `lib`; the library's own `IlkLean*` imports are
-implicitly fine, everything else follows `[imports].lib`), then `#print axioms` on each law and `<law>_proof`,
+file of each proof (scope `pkg`) and over this library (scope `lib`; `[imports].lib`
+lists `ilk-lib`, so the library imports its own `IlkLean*` modules and nothing else), then `#print axioms` on each law and `<law>_proof`,
 judged against the exact allowlist. Findings print as `file:line:col: rule: message`. The pass is lexical: it
 sees every forbidden word, `#` command, option, attribute and import, and tactic heads at block columns, after
 `;` `<;>` `·`, `=>` of alternatives and combinators; the axiom audit and kernel back the rest.

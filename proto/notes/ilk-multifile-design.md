@@ -181,12 +181,16 @@ For the law task: writing these showed that both loops are do-while loops. With 
      comments, because that would re-key every cell. Those wait for a separate sweep paired with a fresh `check`.
   3. Remove the `spec.ilk` reader and `MARK`. Update the `ilk.py` docstring and AGENTS.md's package conventions.
 
-## Open questions for the intent holder
+## Decisions (2026-12-09, orchestrator, under AGENTS.md "Convention, made explicit; decide it yourself")
 
-1. Text kinds are **per package** (`ev.ilk.md` with `## col` sections), not per column (`bias.ev.ilk`). Is that what you
-   meant by "each with its own extension"?
-2. The NumPy tier keeps the name `law` (`law.ilk.md`) next to the formal `laws/`. Rename it to `ref` instead?
-3. Should `build` require a passing proof for a column that has a ratified formal law, or stay additive as
-   [task-lawdd-ledger](../../.tasks/task-lawdd-ledger.md) assumes?
-4. Is the digest in the status line enough to guard the human-owned `laws/` and `intent.ilk.md`, or do you also want a
-   commit hook that refuses agent edits there?
+These were the open questions; they are routine conventions, so they are decided here rather than escalated.
+
+1. Text kinds are **per package** (`ev.ilk.md` with `## col` sections). That means the fewest files, every column of a
+   kind in one diff, and a fixed rule with no option.
+2. The NumPy tier is renamed **`ref`** (`ref.ilk.md`), so "law" means only the formal `laws/*.ilk.lean`. The migration
+   applies the rename.
+3. Proofs stay **additional** evidence for `build` until the [first retro](../../.tasks/task-lawdd-retro.md) has data to
+   decide otherwise.
+4. Laws are no longer human-owned. Agents write them and the [ratification procedure](../../ilk/lean/RATIFY.md) makes them
+   trusted (user, 2026-12-09). The status line carries the procedure version and an evidence hash; there is no commit
+   hook. Wherever this note says "human-owned", read "owned by the ratification procedure".

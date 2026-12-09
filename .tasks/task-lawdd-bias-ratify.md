@@ -2,15 +2,21 @@
 id: task-lawdd-bias-ratify
 level: low
 status: pending
-blocked_by: ["task-lawdd-bias-law", "task-needs-attention-2026-12-09"]
+blocked_by: ["task-lawdd-bias-law", "task-lawdd-ratify-tool", "task-lawdd-ratify-redteam"]
 ---
 
-# The intent holder ratifies `bias`'s formal law
+# Ratify `bias`'s formal law by procedure
 
-The human reads the drafted law file (functional law, footprint law,
-preconditions, and the list of preconditions the AI had to add) and signs
-it, or asks for changes. Proof work may go ahead against the draft. A change
-to the law sends the proofs back through `ilk prove`.
+Run [the ratification procedure](../ilk/lean/RATIFY.md) on
+[the drafted law](../proto/mayaz.ilk/laws/bias.ilk.lean). That means
+independent drafts from different model families, proven equivalent or
+settled by anchors, plus every other gate. The drafter's nine added
+preconditions, listed in the [2026-12-09 needs-attention
+item](blocked-by-user/needs-attention-2026-12-09.md), are exactly the
+assumption-only clauses the gates must bear on. Tick that item as
+superseded by this task.
 
-Done when the law file says RATIFIED with a date, and the checklist item is
-ticked.
+Done when `ilk ratify` records the ratification and the law's status line
+says RATIFIED under procedure v1 (or later), or the procedure has produced
+a finding that changed the law. Proof work may go ahead against the draft
+meanwhile.

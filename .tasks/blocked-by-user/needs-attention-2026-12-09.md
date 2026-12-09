@@ -2,9 +2,11 @@
 
 Blocker ID: `task-needs-attention-2026-12-09`
 
-- [ ] `task-lawdd-bias-ratify`: Read and ratify (or amend) the formal law for
+- [x] ~~`task-lawdd-bias-ratify`: Read and ratify (or amend) the formal law for
   `mayaz:bias/aarch64` once `task-lawdd-bias-law` has drafted it. The agent will
-  add the file path and the list of preconditions it had to add here.
+  add the file path and the list of preconditions it had to add here.~~
+  **Superseded (2026-12-09):** the user does not sign laws. [The ratification procedure](../task-lawdd-ratify-sop.md) ratifies them,
+  and the preconditions below are the assumption-only clauses its gates must bear on. Nothing here needs the user.
 
   **Law:** [proto/mayaz.ilk/laws/bias.ilk.lean](../../proto/mayaz.ilk/laws/bias.ilk.lean) (status UNRATIFIED).
   What it claims:
