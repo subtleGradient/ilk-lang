@@ -51,7 +51,7 @@ Principles (decided with the user, 2026-12-09):
   An annotation is untrusted: the proof has to discharge it, so a wrong one
   fails rather than lets a false law pass. The assembler's DWARF line table
   (`-g`) ties each annotation to the instruction address it describes. Laws
-  stay in the human-owned law files.
+  stay in the law files, which the ratification procedure owns.
 - **Proofs are evidence keyed by hash.** A proof holds for the cell bytes,
   the law, the ISA semantics and the Lean toolchain that produced it, and is
   re-checked only when one of them changes.

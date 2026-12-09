@@ -24,13 +24,13 @@ needed per-column files, because the hash is taken over each parsed section (§5
 | `@uses common.ilk gemm softmax` | `package.ilk.toml`: `[uses]` `common = ["gemm", "softmax"]` | TOML | — | through the imported columns |
 | `-- col X : <sig>` | `package.ilk.toml`: `[sig]` `X = "<sig>"`, in column order | TOML string, sig syntax unchanged | — | yes (parsed) |
 | `== S` and its `\in` | `intent.ilk.md`: `# S` and its paragraph | Markdown | human | no |
-| `\in` | `intent.ilk.md`: `## X` body | Markdown | human | no |
-| `\law` (NumPy, executable reference) | `law.ilk.md`: `## X`, one ` ```python ` fence | lines unchanged | AI drafts, human ratifies | yes |
+| `\in` | `intent.ilk.md`: `## X` body | Markdown | the user's intent (a rank-3 anchor of the ratification procedure) | no |
+| `\law` (NumPy, executable reference) | `law.ilk.md`: `## X`, one ` ```python ` fence | lines unchanged | AI; trusted through its `golden` evidence | yes |
 | `\ev` | `ev.ilk.md`: `## X`, one fence | ev DSL unchanged | AI | yes |
 | `\bud` | `bud.ilk.md`: `## X`, one fence | unchanged | AI | no (as today) |
-| `\cap` | `cap.ilk.md`: `## X`, one fence | unchanged | AI drafts, human ratifies | yes |
+| `\cap` | `cap.ilk.md`: `## X`, one fence | unchanged | AI; checked by `ilk cap` and the ratification procedure's G4 | yes |
 | `-- col X` with no signature (tightening an import) | `## X` in `ev.ilk.md` or `bud.ilk.md` only | — | consumer | ev: yes |
-| *(new)* formal law | `laws/X.ilk.lean`, shared defs in `laws/_*.ilk.lean` | Lean subset | **human** (LAWS role) | no, but in the proof identity |
+| *(new)* formal law | `laws/X.ilk.lean`, shared defs in `laws/_*.ilk.lean` | Lean subset | AI; trusted through the [ratification procedure](../../ilk/lean/RATIFY.md) | no, but in the proof identity |
 | *(new)* proof about a tier's bytes | `impl/T/X.ilk.lean` beside `X.s`/`X.c`, lemmas in `impl/T/_*.ilk.lean` | Lean subset | **AI** (PROOF role) | no, but in the proof identity |
 | *(new)* invariants, regions | `//@` / `/*@ … @*/` inside `impl/T/X.{s,S,c}` | comments, Lean terms | AI | stripped before hashing; in the proof identity |
 
@@ -44,11 +44,12 @@ and that covers the stale HTML viewer's reading goal without a JS viewer or a bu
 ## 3. Formal laws and proofs (Bend's split)
 
 - **`laws/<col>.ilk.lean`** is hardware-neutral. It holds the reference function, `pre`, and named laws (`footprint`,
-  `functional`), with no proof machinery. Its first line is the status:
-  `-- status: UNRATIFIED` or `-- status: RATIFIED 2026-12-xx sha256:<16 hex of the rest of the file>`. `ilk prove`
-  treats a RATIFIED law whose body no longer matches its digest as UNRATIFIED. That is the cheap tamper signal for the
-  human-owned file. A tier-only precondition (today's `\cap pre (T): …`) is an optional `pre_<T>` in the same file, so
-  it stays human-owned.
+  `functional`), with no proof machinery. Agents write it. Its first line is the status, defined by the
+  [ratification procedure](../../ilk/lean/RATIFY.md): `-- status: UNRATIFIED`, or
+  `-- status: RATIFIED procedure v<N> <date> evidence:<16 hex>`. The evidence hash covers the law, its anchors and the
+  gate artifacts in `laws/<col>.ratify/`, so any edit voids it. A tier-only precondition (today's `\cap pre (T): …`)
+  is an optional `pre_<T>` in the same file, under the same procedure. Its `tier` anchors may be cited only there, which
+  keeps `pre` hardware-neutral.
 - **`impl/<T>/<col>.ilk.lean`** is the proof about the bytes of the cell in that folder. It is AI-owned and may be
   rewritten freely.
 - **No imports in package files.** A double extension is not a Lake module name. `ilk prove` therefore assembles one
@@ -71,7 +72,7 @@ and that covers the stale HTML viewer's reading goal without a JS viewer or a bu
 
 | what | path |
 |---|---|
-| `mayaz:bias` formal law (human) | `proto/mayaz.ilk/laws/bias.ilk.lean` |
+| `mayaz:bias` formal law (agents, ratified by procedure) | `proto/mayaz.ilk/laws/bias.ilk.lean`, artifacts in `proto/mayaz.ilk/laws/bias.ratify/` |
 | `mayaz:bias/aarch64` proof (AI; footprint L1 and functional L4 in one file) | `proto/mayaz.ilk/impl/aarch64/bias.ilk.lean` |
 | its annotations | inside `proto/mayaz.ilk/impl/aarch64/bias.s` |
 | ILK Lean library, subset charter | `ilk/lean/` (`Ilk/…`, `SUBSET.md`, `ADMISSIONS.md`), as the lawdd tasks say |
@@ -193,4 +194,4 @@ These were the open questions; they are routine conventions, so they are decided
    decide otherwise.
 4. Laws are no longer human-owned. Agents write them and the [ratification procedure](../../ilk/lean/RATIFY.md) makes them
    trusted (user, 2026-12-09). The status line carries the procedure version and an evidence hash; there is no commit
-   hook. Wherever this note says "human-owned", read "owned by the ratification procedure".
+   hook. §2–§4 now say so directly.
