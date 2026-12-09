@@ -1,0 +1,11 @@
+# The model's tests as their own Lake package, so the library's lakefile stays a bare library.
+# It compiles test/A64Bias.lean to native code: the interpreter needs minutes on the larger cases.
+name = "IlkLeanTest"
+
+[[require]]
+name = "IlkLean"
+path = ".."
+
+[[lean_exe]]
+name = "a64bias"
+root = "A64Bias"
