@@ -47,9 +47,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build_assemblies as BA  # noqa: E402
 
-ZOO = HERE / "data" / "zoo"
+LANE = os.environ.get("ZOO_LANE", "free")          # free: every nucleon moves; blocks: rigid M02 blocks
+ZOO = HERE / "data" / ("zoo" if LANE == "free" else "zoo-" + LANE)
 RC = float(os.environ.get("ZOO_RC", "6.0"))   # C2 near/far split (fm, centre distance)
 CHUNK = 768         # pairs per vectorised block
+OBJECTIVE = ("alternation, static V decides: E_static (Module 02 V) is the only acceptance and ranking criterion. "
+             "The flow stage (flow/flow.py flow_align, centres fixed) proposes new orientations; static local "
+             "sweeps follow; the result is kept only if E_static drops. flow_energy (F, MeV, not a binding "
+             "energy) is recorded for every shape the flow stage scored. No weighted sum is used.")
 STOP_RULE = ("stop when a round lowers the zoo's total energy by less than 0.5 % of the previous total, "
              "three rounds in a row")
 
@@ -185,24 +190,37 @@ def contact_ok(C, F, kind, idx=None, X=None, T=None, tol=1e-9):
     return True
 
 
-def contact_scale(C, F, kind):
-    """His exact_steric_contact_scale (M02 l.90-104) with every nucleon its own block and rays u = C - mean:
-    the smallest xi with all station pairs clear. Pairs are visited nearest first; a pair at ray distance |du|
-    cannot need xi > DT / |du|, so the loop stops once that bound is below the running maximum (C5)."""
+def groups_of(st_or_blk, A):
+    blk = st_or_blk.get("blk") if isinstance(st_or_blk, dict) else st_or_blk
+    return np.arange(A) if blk is None else np.asarray(blk)
+
+
+def contact_scale(C, F, kind, blk=None):
+    """His exact_steric_contact_scale (M02 l.90-104): rays u = group centre - mean, each group rigid (a nucleon in
+    the free lane, an M02 block in the blocks lane; his eval_assembly skips intra-block pairs the same way). Returns
+    the smallest xi with all inter-group station pairs clear, for positions xi u_g + (C - centre_g). Pairs are
+    visited nearest first; a pair at ray distance |du| cannot need xi > DT / |du| (C5)."""
     e = eng()
-    u = C - C.mean(0)
     A = len(C)
     if A < 2:
         return 1.0
-    Xl = np.einsum("itsk,ilk->itsl", e.LOC[kind], F)       # stations relative to centres
+    g = groups_of(blk, A)
+    cen = C.mean(0)
+    gc = np.zeros((g.max() + 1, 3))
+    np.add.at(gc, g, C)
+    gc /= np.bincount(g, minlength=len(gc))[:, None]
+    u = gc[g] - cen
+    Xl = np.einsum("itsk,ilk->itsl", e.LOC[kind], F) + (C - gc[g])[:, None, None, :]
     i, j = np.triu_indices(A, 1)
     du = u[i] - u[j]
     a = np.sum(du * du, axis=1)
+    ok = a > 1e-18
+    i, j, du, a = i[ok], j[ok], du[ok], a[ok]
     order = np.argsort(a)
     xi = 0.0
-    for s in range(0, len(order), CHUNK):
-        q = order[s:s + CHUNK]
-        bound = e.DT / np.sqrt(a[q[0]])
+    for s_ in range(0, len(order), CHUNK):
+        q = order[s_:s_ + CHUNK]
+        bound = (e.DT + 2 * np.max(np.linalg.norm(C - gc[g], axis=1))) / np.sqrt(a[q[0]])
         if bound <= xi:
             break
         w = Xl[i[q]][:, :, :, None, :] - Xl[j[q]][:, :, None, :, :]
@@ -215,6 +233,20 @@ def contact_scale(C, F, kind):
             xp = (-b + np.sqrt(np.maximum(disc, 0))) / aa
             xi = max(xi, float(np.max(np.where(msk, np.maximum(0.0, xp), 0.0))))
     return xi * (1 + 1e-9)
+
+
+def apply_scale(C, blk, xi):
+    """Move every group along its ray to scale xi (groups stay rigid)."""
+    g = groups_of(blk, len(C))
+    cen = C.mean(0)
+    gc = np.zeros((g.max() + 1, 3))
+    np.add.at(gc, g, C)
+    gc /= np.bincount(g, minlength=len(gc))[:, None]
+    return cen + xi * (gc[g] - cen) + (C - gc[g])
+
+
+def restore_contact(C, F, kind, blk=None):
+    return apply_scale(C, blk, max(1.0, contact_scale(C, F, kind, blk)))
 
 
 # --------------------------------------------------------------------------------------------- random geometry
@@ -297,96 +329,210 @@ def spread_set(C, rng, mind):
     return np.array(sorted(chosen))
 
 
+def group_centres(C, g):
+    gc = np.zeros((g.max() + 1, 3))
+    np.add.at(gc, g, C)
+    return gc / np.bincount(g, minlength=len(gc))[:, None]
+
+
 def local_sweeps(st, rng, t_end, sig_c=0.08, sig_r=0.15):
-    """Greedy single-nucleon moves until t_end. Each pass moves a spread set at once (row energies only), keeps
-    each move that lowers its row and stays in contact, then rechecks the whole."""
+    """Greedy rigid-group moves until t_end (a group is one nucleon in the free lane, one M02 block in the blocks
+    lane). Each pass moves a spread set of groups at once, scored on their rows only (pairs inside a group are
+    unchanged by a rigid move), keeps each move that lowers its rows and stays in contact, then rechecks the whole."""
     C, F, kind = st["C"].copy(), st["F"].copy(), st["kind"]
     A = len(C)
-    if A < 2:
+    g = groups_of(st, A)
+    ng = g.max() + 1
+    if A < 2 or ng < 2:
         return st, 0
-    acc = 0
-    tries = 0
+    members = [np.nonzero(g == q)[0] for q in range(ng)]
+    ext = float(np.max(np.linalg.norm(C - group_centres(C, g)[g], axis=1)))
+    acc = tries = 0
     while time.time() < t_end:
-        S = spread_set(C, rng, RC + 2 * eng().rmax) if A > 6 else np.array([rng.integers(A)])
+        gc = group_centres(C, g)
+        S = spread_set(gc, rng, RC + 2 * eng().rmax + 2 * ext) if ng > 6 else np.array([rng.integers(ng)])
+        idx = np.sort(np.concatenate([members[q] for q in S]))
+        gpos = np.searchsorted(idx, idx)
+        owner = g[idx]
         X, T = stations(C, F, kind)
-        e0, _ = row_v(S, C, F, kind, X, T)
+        e0, _ = row_v(idx, C, F, kind, X, T)
         C2, F2 = C.copy(), F.copy()
         mode = rng.random()
         cen = C.mean(0)
+        d = np.zeros((ng, 3))
+        R = np.repeat(np.eye(3)[None], ng, 0)
         if mode < 0.55:      # jitter
-            C2[S] += rng.normal(scale=sig_c, size=(len(S), 3))
-            F2[S] = axis_angle(rng.normal(scale=sig_r, size=(len(S), 3))) @ F[S]
+            d[S] = rng.normal(scale=sig_c, size=(len(S), 3))
+            R[S] = axis_angle(rng.normal(scale=sig_r, size=(len(S), 3)))
         elif mode < 0.75:    # inward drift
-            v = cen - C[S]
-            C2[S] += 0.12 * v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-9) \
+            v = cen - gc[S]
+            d[S] = 0.12 * v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-9) \
                 + rng.normal(scale=0.03, size=(len(S), 3))
         elif mode < 0.9:     # rotation only, larger
-            F2[S] = axis_angle(rng.normal(scale=0.6, size=(len(S), 3))) @ F[S]
-        else:                # spin flip about a perpendicular axis
-            ax = F[S][:, :, 0] * math.pi
-            F2[S] = axis_angle(ax) @ F[S]
+            R[S] = axis_angle(rng.normal(scale=0.6, size=(len(S), 3)))
+        else:                # flip: half turn about a perpendicular axis (free) or a random axis (blocks)
+            if ng == A:
+                R[S] = axis_angle(F[S][:, :, 0] * math.pi)
+            else:
+                ax = rng.normal(size=(len(S), 3))
+                R[S] = axis_angle(ax / np.linalg.norm(ax, axis=1, keepdims=True) * math.pi)
+        Rg = R[owner]
+        C2[idx] = gc[owner] + d[owner] + np.einsum("pij,pj->pi", Rg, C[idx] - gc[owner])
+        F2[idx] = Rg @ F[idx]
         X2, T2 = stations(C2, F2, kind)
-        e1, r1 = row_v(S, C2, F2, kind, X2, T2)
-        good = (e1 < e0 - 1e-9) & (r1 >= 1.0)
+        e1, r1 = row_v(idx, C2, F2, kind, X2, T2)
+        de = np.zeros(ng)
+        np.add.at(de, owner, e1 - e0)
+        rmin = np.full(ng, np.inf)
+        np.minimum.at(rmin, owner, r1)
+        good = [q for q in S if de[q] < -1e-9 and rmin[q] >= 1.0]
         tries += len(S)
-        if np.any(good):
-            keep = S[good]
+        _ = gpos
+        if good:
+            keep = np.concatenate([members[q] for q in good])
             C[keep], F[keep] = C2[keep], F2[keep]
-            acc += len(keep)
+            acc += len(good)
     en, ratio = energy(C, F, kind)
     if ratio < 1.0 - 1e-9 or not contact_ok(C, F, kind):
         # moves that were each fine but conflict through far-field neighbours: restore contact by his scale rule
-        C = (C - C.mean(0)) * max(1.0, contact_scale(C, F, kind)) + C.mean(0)
+        C = restore_contact(C, F, kind, st.get("blk"))
         en, ratio = energy(C, F, kind)
     out = dict(st, C=C, F=F, E=en, ratio=ratio)
     return out, acc / max(tries, 1)
 
 
-def surface_point(C, rng):
+def surface_point(C, rng, extra=0.0):
     d = rng.normal(size=3)
     d /= np.linalg.norm(d)
     cen = C.mean(0)
     proj = (C - cen) @ d
-    return cen + d * (proj.max() + 2.2 * eng().rmax)
+    return cen + d * (proj.max() + 2.2 * eng().rmax + extra)
 
 
-def add_nucleon(st, kind_new, rng):
-    """Neighbour seeding: one more nucleon, dropped along a random ray onto the surface (bisect to contact)."""
+# blocks lane: his Module 02 seed blocks (build_seed_blocks, as captured in assemblies_capture.json), rigid
+BLOCK_ZN = {"4He": (2, 2), "3H": (1, 2), "3He": (2, 1), "d": (1, 1), "p": (1, 0), "n": (0, 1)}
+_TEMPL = {}
+
+
+def block_template(key):
+    """(kind (k,), local centres (k, 3) about the block centre, frames (k, 3, 3)) of one M02 seed block."""
+    if key not in _TEMPL:
+        eng()
+        seeds = json.loads(BA.CAPTURE.read_text())["m02"]["seeds"]
+        tr = seeds[key]
+        C = np.array([t["centre"] for t in tr], float)
+        F = np.array([M.frame_from_z_and_ref(np.asarray(t["spin"], float), np.asarray(t["ref_e2"], float),
+                                             float(t["gamma"])) for t in tr])
+        _TEMPL[key] = (np.array([1 if t["kind"] == "p" else 0 for t in tr]), C - C.mean(0), F)
+    return _TEMPL[key]
+
+
+def partition(z, n):
+    """Blocks lane rule (OURS): as many 4He as possible; then one 3H or 3He if the remainder allows (3H first when
+    neutrons are in excess); then d; the rest single p and n (as his 11Li and 14C star shapes keep extra neutrons
+    single)."""
+    na = min(z // 2, n // 2)
+    z, n = z - 2 * na, n - 2 * na
+    out = ["4He"] * na
+    if z >= 1 and n >= 2:
+        out.append("3H")
+        z, n = z - 1, n - 2
+    elif z >= 2 and n >= 1:
+        out.append("3He")
+        z, n = z - 2, n - 1
+    while z >= 1 and n >= 1:
+        out.append("d")
+        z, n = z - 1, n - 1
+    return out + ["p"] * z + ["n"] * n
+
+
+def place_block(key, centre, R):
+    k, c, f = block_template(key)
+    return k, centre[None] + c @ R.T, R[None] @ f
+
+
+def round0_blocks(z, n, seed):
+    """Blocks-lane round 0: the partition's blocks on a jittered random FCC cloud (wider spacing), random rigid
+    turns, compressed to contact with his scale rule (blocks rigid, rays through block centres)."""
+    rng = np.random.default_rng(seed)
+    parts = partition(z, n)
+    rng.shuffle(parts)
+    pts = fcc_cloud(len(parts), rng, spacing=3.2) if len(parts) > 1 else np.zeros((1, 3))
+    Rs = rand_rot(rng, len(parts))
+    K, C, F, G = [], [], [], []
+    for q, (key, p_, R) in enumerate(zip(parts, pts, Rs)):
+        k, c, f = place_block(key, p_, R)
+        K.append(k), C.append(c), F.append(f), G.append(np.full(len(k), q))
+    kind, C, F, blk = np.concatenate(K), np.concatenate(C), np.concatenate(F), np.concatenate(G)
+    C = C - C.mean(0)
+    if len(parts) > 1:
+        C = apply_scale(C, blk, contact_scale(C, F, kind, blk))
+    en, ratio = energy(C, F, kind)
+    return dict(Z=z, N=n, kind=kind, C=C, F=F, E=en, ratio=ratio, round=0, how="round0", blk=blk,
+                bkeys=np.array(parts))
+
+
+def add_group(st, kind_new, rng, key=None):
+    """Neighbour seeding: one more nucleon (free) or block (blocks lane), dropped along a random ray onto the
+    surface and bisected to contact."""
     C, F, kind = st["C"], st["F"], st["kind"]
-    p_out = surface_point(C, rng)
+    blk = st.get("blk")
+    if key is None:
+        k, c, f = np.array([kind_new]), np.zeros((1, 3)), rand_rot(rng, 1)
+    else:
+        k, c, f = place_block(key, np.zeros(3), rand_rot(rng, 1)[0])
+    ext = float(np.max(np.linalg.norm(c, axis=1))) if len(c) else 0.0
+    p_out = surface_point(C, rng, 2 * ext)
     cen = C.mean(0)
-    Fn = rand_rot(rng, 1)
+    K2 = np.concatenate([kind, k])
+    F2 = np.concatenate([F, f])
+    new = np.arange(len(C), len(C) + len(k))
     lo, hi = 0.0, 1.0   # fraction of the way from p_out to the centre
-    K2 = np.append(kind, kind_new)
     for _ in range(14):
         mid = 0.5 * (lo + hi)
-        C2 = np.vstack([C, p_out + mid * (cen - p_out)])
-        if contact_ok(C2, np.concatenate([F, Fn]), K2, idx=np.array([len(C)])):
+        C2 = np.vstack([C, p_out + mid * (cen - p_out) + c])
+        if contact_ok(C2, F2, K2, idx=new):
             lo = mid
         else:
             hi = mid
-    C2 = np.vstack([C, p_out + lo * (cen - p_out)])
-    F2 = np.concatenate([F, Fn])
+    C2 = np.vstack([C, p_out + lo * (cen - p_out) + c])
     en, ratio = energy(C2, F2, K2)
-    return dict(C=C2, F=F2, kind=K2, E=en, ratio=ratio)
+    out = dict(C=C2, F=F2, kind=K2, E=en, ratio=ratio)
+    if blk is not None:
+        out["blk"] = np.concatenate([blk, np.full(len(k), blk.max() + 1)])
+        out["bkeys"] = np.append(st["bkeys"], key)
+    return out
 
 
-def remove_nucleon(st, kind_rm, rng):
-    """Neighbour seeding: drop the least-bound nucleon of that kind."""
+def remove_group(st, kind_rm, rng, key=None):
+    """Neighbour seeding: drop the least-bound nucleon of that kind (free) or block of that type (blocks)."""
     C, F, kind = st["C"], st["F"], st["kind"]
-    idx = np.nonzero(kind == kind_rm)[0]
-    if len(idx) == 0:
+    blk = st.get("blk")
+    if key is None:
+        cand = [np.array([q]) for q in np.nonzero(kind == kind_rm)[0]]
+    else:
+        cand = [np.nonzero(blk == q)[0] for q in range(len(st["bkeys"])) if st["bkeys"][q] == key]
+    if not cand:
         return None
     X, T = stations(C, F, kind)
-    rowe, _ = row_v(idx, C, F, kind, X, T)
-    r = idx[int(np.argmax(rowe))] if rng.random() < 0.7 else rng.choice(idx)
-    keep = np.arange(len(C)) != r
+    allidx = np.sort(np.concatenate(cand))
+    rowe, _ = row_v(allidx, C, F, kind, X, T)
+    tot = [rowe[np.searchsorted(allidx, m)].sum() for m in cand]
+    r = cand[int(np.argmax(tot))] if rng.random() < 0.7 else cand[rng.integers(len(cand))]
+    keep = np.ones(len(C), bool)
+    keep[r] = False
     en, ratio = energy(C[keep], F[keep], kind[keep])
-    return dict(C=C[keep], F=F[keep], kind=kind[keep], E=en, ratio=ratio)
+    out = dict(C=C[keep], F=F[keep], kind=kind[keep], E=en, ratio=ratio)
+    if blk is not None:
+        gone = int(blk[r[0]])
+        nb = blk[keep]
+        out["blk"] = np.where(nb > gone, nb - 1, nb)
+        out["bkeys"] = np.delete(st["bkeys"], gone)
+    return out
 
 
 def swap_kind(st, frm, rng):
-    """Isospin swap from a same-A neighbour: turn one nucleon of kind frm into the other kind, in place."""
+    """Isospin swap from a same-A neighbour (free lane): turn one nucleon of kind frm into the other kind."""
     C, F, kind = st["C"], st["F"], st["kind"].copy()
     idx = np.nonzero(kind == frm)[0]
     if len(idx) == 0:
@@ -394,24 +540,38 @@ def swap_kind(st, frm, rng):
     r = rng.choice(idx)
     kind[r] = 1 - frm
     if not contact_ok(C, F, kind, idx=np.array([r])):
-        C = (C - C.mean(0)) * max(1.0, contact_scale(C, F, kind)) + C.mean(0)
+        C = restore_contact(C, F, kind)
     en, ratio = energy(C, F, kind)
     return dict(C=C, F=F, kind=kind, E=en, ratio=ratio)
 
 
+NBR_FREE = ((-1, 0), (0, -1), (1, 0), (0, 1), (1, -1), (-1, 1))
+NBR_BLOCKS = ((-1, 0), (0, -1), (1, 0), (0, 1), (-1, -1), (1, 1), (-1, -2), (1, 2), (-2, -1), (2, 1), (-2, -2), (2, 2))
+
+
 def improve(st, nbrs, rng, budget):
     """One round for one nuclide: neighbour-seeded candidates, then greedy local sweeps on the best."""
+    import collections
     t0 = time.time()
     z, n = st["Z"], st["N"]
+    blocks = st.get("blk") is not None
     cands = []
     for (dz, dn), nb in nbrs.items():
         if nb is None or time.time() - t0 > 0.35 * budget:
             continue
-        if dz + dn == -1:      # neighbour has one fewer: add one
-            c = add_nucleon(nb, 1 if dz == -1 else 0, rng)
+        c = None
+        if blocks:
+            mine, theirs = collections.Counter(partition(z, n)), collections.Counter(partition(z + dz, n + dn))
+            plus, minus = mine - theirs, theirs - mine
+            if sum(plus.values()) == 1 and not minus:
+                c = add_group(nb, None, rng, key=next(iter(plus)))
+            elif sum(minus.values()) == 1 and not plus:
+                c = remove_group(nb, None, rng, key=next(iter(minus)))
+        elif dz + dn == -1:    # neighbour has one fewer: add one
+            c = add_group(nb, 1 if dz == -1 else 0, rng)
         elif dz + dn == 1:     # one more: remove one
-            c = remove_nucleon(nb, 1 if dz == 1 else 0, rng)
-        else:                  # same A, isospin swap: neighbour (z+1, n-1) has one proton too many
+            c = remove_group(nb, 1 if dz == 1 else 0, rng)
+        elif dz + dn == 0:     # same A, isospin swap: neighbour (z+1, n-1) has one proton too many
             c = swap_kind(nb, 1 if dz == 1 else 0, rng)
         if c is not None and c["ratio"] >= 1.0 - 1e-9:
             c["how"] = f"from ({z + dz},{n + dn})"
@@ -420,12 +580,11 @@ def improve(st, nbrs, rng, budget):
     for c in cands:
         if c["E"] < best["E"] - 1e-9:
             best = dict(st, **c)
-    # local sweeps on the best start (and on the incumbent if a neighbour start won, to keep both moving)
     t_end = t0 + budget
     out, rate = local_sweeps(best, rng, t_end)
     if out["E"] < st["E"] - 1e-9 and out["ratio"] >= 1.0 - 1e-9:
         how = best.get("how", "") if best is not st else ""
-        return dict(out, how=(how + " + local" if how else "local")), True, rate
+        return dict(out, how=(how + " + local" if how else "local"), F_flow=float("nan")), True, rate
     return st, False, rate
 
 
@@ -451,7 +610,13 @@ def save_state(path, states):
         kind=np.concatenate([states[k]["kind"] for k in keys]),
         E=np.array([states[k]["E"] for k in keys]), ratio=np.array([states[k]["ratio"] for k in keys]),
         round=np.array([states[k]["round"] for k in keys]),
-        how=np.array([states[k].get("how", "") for k in keys]))
+        how=np.array([states[k].get("how", "") for k in keys]),
+        F_flow=np.array([states[k].get("F_flow", np.nan) for k in keys], float),
+        flow_round=np.array([states[k].get("flow_round", -1) for k in keys], int),
+        blk=np.concatenate([states[k]["blk"] if states[k].get("blk") is not None
+                            else np.full(len(states[k]["C"]), -1) for k in keys]),
+        bkey=np.concatenate([states[k]["bkeys"][states[k]["blk"]] if states[k].get("blk") is not None
+                             else np.full(len(states[k]["C"]), "") for k in keys]).astype("U4"))
     os.replace(str(path) + ".tmp.npz", path)
 
 
@@ -464,6 +629,15 @@ def load_state(path):
         out[(int(z), int(n))] = dict(Z=int(z), N=int(n), C=d["C"][a:b], F=d["F"][a:b], kind=d["kind"][a:b],
                                      E=float(d["E"][q]), ratio=float(d["ratio"][q]), round=int(d["round"][q]),
                                      how=str(d["how"][q]))
+        st = out[(int(z), int(n))]
+        if "F_flow" in d:
+            st["F_flow"], st["flow_round"] = float(d["F_flow"][q]), int(d["flow_round"][q])
+        if "blk" in d and d["blk"][a] >= 0:
+            blk = d["blk"][a:b]
+            st["blk"] = blk
+            keys = np.empty(blk.max() + 1, dtype="U4")
+            keys[blk] = d["bkey"][a:b]
+            st["bkeys"] = keys
     return out
 
 
@@ -488,7 +662,7 @@ def shard_of(keys, shard):
 def _r0(args):
     z, n, seed = args
     eng()
-    return round0_one(z, n, seed)
+    return round0_one(z, n, seed) if LANE == "free" else round0_blocks(z, n, seed)
 
 
 def cmd_round0(out, jobs, shard):
@@ -528,7 +702,7 @@ def cmd_step(inp, out, rnd, jobs, shard, base):
     work = []
     for key in sorted(mine, key=lambda t: -(t[0] + t[1])):
         z, n = key
-        nbrs = {d: states.get((z + d[0], n + d[1])) for d in ((-1, 0), (0, -1), (1, 0), (0, 1), (1, -1), (-1, 1))}
+        nbrs = {d: states.get((z + d[0], n + d[1])) for d in (NBR_FREE if LANE == "free" else NBR_BLOCKS)}
         work.append((key, states[key], nbrs, hash((rnd, z, n)) & 0xFFFFFFFF, budget_for(z + n, base), rnd))
     t0 = time.time()
     res = {}
@@ -544,11 +718,147 @@ def cmd_step(inp, out, rnd, jobs, shard, base):
 
 
 def cmd_merge(out, parts):
+    """Merge shard and stage outputs; where a nuclide appears twice the lower energy wins (ties: the first)."""
     st = {}
     for p in parts:
-        st.update(load_state(p))
+        for k, v in load_state(p).items():
+            if k not in st or v["E"] < st[k]["E"] - 1e-9:
+                st[k] = v
+            elif abs(v["E"] - st[k]["E"]) <= 1e-9 and np.isfinite(v.get("F_flow", np.nan)):
+                st[k]["F_flow"], st[k]["flow_round"] = v["F_flow"], v["flow_round"]   # same shape, now scored
     save_state(out, st)
     print(f"merged {len(st)} -> {out}")
+
+
+# ------------------------------------------------------------------------------------------------- flow stage
+def assembly_of(st):
+    """A zoo state as a flow/flow.py assembly (full precision, centred)."""
+    e = eng()
+    cen = st["C"].mean(0)
+    tr = []
+    for q in range(len(st["C"])):
+        k = "p" if st["kind"][q] == 1 else "n"
+        tr.append({"kind": k, "centre": (st["C"][q] - cen).tolist(), "frame": st["F"][q].tolist(), "b_u": BA.B_U[k],
+                   "scale_fm": float(e.lam[k]), "r_t_fm": e.scales["r_t" + k], "L_fm": e.scales["L_" + k]})
+    return {"trefoils": tr}
+
+
+def flow_score(flow, st):
+    """F (MeV) of a shape as it stands, exactly as flow_align's F_input."""
+    P = flow.Problem(assembly_of(st))
+    with flow.torch.no_grad():
+        return float(P.energy(P.R0[None], P.c0[None], 0.0, sign=flow.SIGN)[0])
+
+
+def cmd_flowstage(inp, out, rnd, seconds, restarts, steps, base):
+    """Free lane, tosh GPU: for the nuclides flowed least recently (then smallest A), flow_align the orientations
+    (centres fixed), restore contact if a turn created overlap, run static local sweeps for the usual budget, and
+    keep the result only if E_static drops (OBJECTIVE). Every nuclide visited gets F_flow recorded for its kept
+    shape. Stops starting new nuclides after `seconds`."""
+    sys.path.insert(0, str(HERE / "flow"))
+    import flow
+    eng()
+    states = load_state(inp)
+    order = sorted((k for k in states if k[0] + k[1] >= 2),
+                   key=lambda k: (states[k].get("flow_round", -1), k[0] + k[1], k))
+    t0 = time.time()
+    res, acc = {}, 0
+    for key in order:
+        if time.time() - t0 > seconds:
+            break
+        st = states[key]
+        A = key[0] + key[1]
+        rng = np.random.default_rng(hash((rnd, key, "flow")) & 0xFFFFFFFF)
+        frames, f_best, info = flow.flow_align(assembly_of(st), restarts=restarts, steps=steps, seed=rnd)
+        Fn = np.array(frames)
+        C = st["C"]
+        if not contact_ok(C, Fn, st["kind"]):
+            C = restore_contact(C, Fn, st["kind"])
+        en, ratio = energy(C, Fn, st["kind"])
+        cand, _ = local_sweeps(dict(st, C=C, F=Fn, E=en, ratio=ratio), rng, time.time() + budget_for(A, base))
+        if cand["E"] < st["E"] - 1e-9 and cand["ratio"] >= 1.0 - 1e-9:
+            res[key] = dict(cand, how="flow + local", round=rnd, F_flow=flow_score(flow, cand), flow_round=rnd)
+            acc += 1
+        else:
+            res[key] = dict(st, F_flow=info["F_input"], flow_round=rnd)
+        if len(res) % 25 == 0:
+            print(f"  flow {rnd}: {len(res)} visited, {acc} accepted, {time.time() - t0:.0f} s", flush=True)
+    save_state(out, res)
+    print(f"flow {rnd}: {len(res)} visited (A up to {max((k[0] + k[1] for k in res), default=0)}), {acc} accepted, "
+          f"{time.time() - t0:.0f} s -> {out}", flush=True)
+
+
+# --------------------------------------------------------------------------------------------- Pauli stand-in
+PAULI = ("OURS, a re-ranking stand-in only (not his, not used by the search): V_Pauli = kappa sum over like pairs "
+         "(pp, nn) of (1 + s_i.s_j)/2 G_S S2_ij fac_ij, kappa = 1, near pairs (< RC) only. Two identical nucleons "
+         "in spatially symmetric contact must be a spin singlet; this removes Module 02's G_S contact attraction "
+         "for the spin-parallel (triplet-like) share of every like pair, so stacks of aligned like nucleons stop "
+         "paying. It stands in for Module 04's antisymmetrisation, which the static V lacks (M02 l.15-19).")
+
+
+def pauli_v(C, F, kind):
+    e = eng()
+    A = len(C)
+    if A < 2:
+        return 0.0
+    i, j = np.triu_indices(A, 1)
+    D = np.linalg.norm(C[i] - C[j], axis=1)
+    m = (kind[i] == kind[j]) & (D < RC)
+    i, j = i[m], j[m]
+    if not len(i):
+        return 0.0
+    X, T = stations(C, F, kind)
+    s2 = np.zeros(len(i))
+    for a in range(0, len(i), CHUNK):
+        q = slice(a, a + CHUNK)
+        s2[q] = pair_terms(X[i[q]], X[j[q]], T[i[q]], T[j[q]], e.RT[kind[i[q]]], e.RT[kind[j[q]]])[0]
+    fac = e.DS[kind[i]] * e.DS[kind[j]] / (4.0 * np.pi * e.NT)
+    w = 0.5 * (1.0 + np.einsum("pk,pk->p", F[i, :, 2], F[j, :, 2]))
+    return float(np.sum(w * e.k["GS"] * s2 * fac))
+
+
+def cmd_pauli(specs, out_path=None):
+    """Re-rank the candidates we keep per nuclide (LABEL=state.npz for each lane or kept round, plus his star shapes
+    for the 25 paper nuclides) by E_static + V_Pauli. Writes data/zoo_pauli_rerank.json."""
+    eng()
+    cands = {}
+    for sp in specs:
+        lab, path = sp.split("=", 1)
+        for k, st in load_state(path).items():
+            cands.setdefault(k, []).append((lab, st["C"], st["F"], st["kind"], st["E"]))
+    asm = json.loads(BA.OUT.read_text())
+    for e_ in asm["nuclides"]:
+        v = next(x for x in e_["variants"] if x["default"])
+        C = np.array([t["centre"] for t in v["trefoils"]], float)
+        F = np.array([t["frame"] for t in v["trefoils"]], float)
+        kind = np.array([1 if t["kind"] == "p" else 0 for t in v["trefoils"]])
+        en, ratio = energy(C, F, kind)
+        lab = "star " + v["key"] + ("" if ratio >= 1 - 1e-6 else " (tubes cross)")
+        cands.setdefault((e_["Z"], e_["N"]), []).append((lab, C, F, kind, en))
+    rows = []
+    for k in sorted(cands, key=lambda t: (t[0] + t[1], t[0])):
+        lst = []
+        for lab, C, F, kind, en in cands[k]:
+            vp = pauli_v(C, F, kind)
+            lst.append({"candidate": lab, "E_static": round(en, 3), "V_pauli": round(vp, 3),
+                        "E_static_plus_pauli": round(en + vp, 3)})
+        if len(lst) < 2:
+            continue
+        for key, name in (("E_static", "rank_static"), ("E_static_plus_pauli", "rank_pauli")):
+            for r_, x in enumerate(sorted(lst, key=lambda x: x[key])):
+                x[name] = r_ + 1
+        rows.append({"Z": k[0], "N": k[1], "card_id": card_id(*k), "candidates": lst,
+                     "winner_static": min(lst, key=lambda x: x["E_static"])["candidate"],
+                     "winner_pauli": min(lst, key=lambda x: x["E_static_plus_pauli"])["candidate"]})
+    flips = [r for r in rows if r["winner_static"] != r["winner_pauli"]]
+    doc = {"about": "Re-ranking of the candidates the zoo keeps, by an OURS Pauli stand-in. Ranking only; the "
+                    "search still minimises E_static.", "definition": PAULI, "inputs": specs,
+           "n_nuclides": len(rows), "n_winner_changes": len(flips), "rows": rows}
+    p = Path(out_path) if out_path else HERE / "data" / "zoo_pauli_rerank.json"
+    write_atomic(p, json.dumps(doc, indent=1) + "\n")
+    print(f"pauli: {len(rows)} nuclides with >= 2 candidates, winner changes {len(flips)} -> {p}")
+    for r in flips[:30]:
+        print(f"  {r['card_id']}: static {r['winner_static']} -> pauli {r['winner_pauli']}")
 
 
 # ---------------------------------------------------------------------------------------------------- publish
@@ -568,9 +878,13 @@ def nuclide_json(st):
                    "frame": [[round(float(v), 4) for v in row] for row in st["F"][q]],
                    "b_u": round(BA.B_U[k], 6), "scale_fm": round(float(e.lam[k]), 5),
                    "r_t_fm": round(e.scales["r_t" + k], 5), "L_fm": round(e.scales["L_" + k], 5)})
-    return {"card_id": card_id(st["Z"], st["N"]), "Z": st["Z"], "N": st["N"], "A": st["Z"] + st["N"],
+        if st.get("blk") is not None:
+            tr[-1]["block"] = f"{st['bkeys'][st['blk'][q]]}#{int(st['blk'][q])}"
+    ff = st.get("F_flow", np.nan)
+    return {"lane": LANE, "card_id": card_id(st["Z"], st["N"]), "Z": st["Z"], "N": st["N"], "A": st["Z"] + st["N"],
             "energy": round(st["E"], 4), "round": st["round"], "how": st.get("how", ""),
             "min_contact_ratio": round(st["ratio"], 4) if np.isfinite(st["ratio"]) else None,
+            "flow_energy_MeV": round(float(ff), 4) if np.isfinite(ff) else None,
             "provenance": "OURS", "tier": "rough", "trefoils": tr}
 
 
@@ -611,7 +925,10 @@ def cmd_publish(state_path, rnd, prev_path=None, r0_path=None, seconds=None):
         s_ = st[k]
         cid = card_id(*k)
         old = old_index.get(k)
+        ff = s_.get("F_flow", np.nan)
+        ffr = round(float(ff), 4) if np.isfinite(ff) else None
         if old is None or old.get("round") != s_["round"] or abs(old.get("energy", 0) - round(s_["E"], 4)) > 1e-9 \
+                or old.get("flow_energy") != ffr \
                 or not (ZOO / "best" / f"{cid}.json").exists():
             txt = json.dumps(nuclide_json(s_), separators=(",", ":")) + "\n"
             write_atomic(ZOO / "best" / f"{cid}.json", txt)
@@ -620,7 +937,8 @@ def cmd_publish(state_path, rnd, prev_path=None, r0_path=None, seconds=None):
         else:
             h = old["sha256_16"]
         index.append({"card_id": cid, "Z": k[0], "N": k[1], "A": k[0] + k[1], "energy": round(s_["E"], 4),
-                      "round": s_["round"], "how": s_.get("how", ""), "provenance": "OURS", "tier": "rough",
+                      "round": s_["round"], "how": s_.get("how", ""), "flow_energy": ffr,
+                      "flow_round": s_.get("flow_round", -1), "provenance": "OURS", "tier": "rough",
                       "file": f"best/{cid}.json", "sha256_16": h})
     info["files_written"] = written
     e = eng()
@@ -629,7 +947,7 @@ def cmd_publish(state_path, rnd, prev_path=None, r0_path=None, seconds=None):
                  "found by our anytime search on Module 02's static energy. OURS, UNRATIFIED, every shape tier "
                  "'rough'. This index lists every nuclide; each shape is in best/<card_id>.json (sha256_16 = first "
                  "16 hex of the file's sha256).",
-        "provenance": "OURS", "round": rnd, "n_nuclides": len(keys),
+        "provenance": "OURS", "lane": LANE, "objective": OBJECTIVE, "round": rnd, "n_nuclides": len(keys),
         "improved_this_round": info.get("improved_vs_prev", len(keys) if rnd == 0 else 0),
         "energy_change": {
             "definition": "E_total = sum over all nuclides of the best energy (MeV, Module 02 static V; all <= 0). "
@@ -782,11 +1100,17 @@ def cmd_star(state_path, out_path):
     print(doc["counts"])
 
 
-HOSTS_DEFAULT = ("cake=lila@cake:ilk-lanes/zoo:/Users/lila/ilk-lanes/zoo/.ilk-remote/bin/ilk-python:9:2.0,"
-                 "tosh=tosh:ilk-lanes/zoo:/home/tom/ilk-lanes/.venv-ref/bin/python:8:1.0")
+HOSTS_DEFAULT = ("cake=lila@cake:ilk-lanes/zoo:/Users/lila/ilk-lanes/zoo/.ilk-remote/bin/ilk-python:8:1.16,"
+                 "tosh=tosh:ilk-lanes/zoo:/home/tom/ilk-lanes/.venv-ref/bin/python:6:1.0")
+# round 1 timing (cake 18 weight units in 640 s, tosh 8 in 370 s) puts a cake job at ~1.16 tosh jobs; tosh keeps
+# 6 jobs because the flow stage (GPU + 1 core) and the blocks lane (1 core) share it
 
 
-def cmd_drive(rounds, base, hosts_spec):
+FLOW_PY = ("FLOW_DEVICE=cuda uv run --no-project --index https://download.pytorch.org/whl/cu126 "
+           "--index-strategy unsafe-best-match --with torch==2.7.1 --with numpy --with scipy python")
+
+
+def cmd_drive(rounds, base, hosts_spec, flow_spec=None):
     """The loop, run on gold (light: ssh, scp, merge, publish). Each round is split over the hosts by A^2 cost and
     capacity weight; each host runs `zoo.py step` detached (nohup) in its ilk-remote lane dir, which must hold this
     code (tools/ilk-remote HOST --lane zoo -- true). Stops by STOP_RULE or at the round cap."""
@@ -799,30 +1123,39 @@ def cmd_drive(rounds, base, hosts_spec):
     wspec = ",".join(str(h["w"]) for h in hosts)
     work = ZOO / "state"
     work.mkdir(parents=True, exist_ok=True)
-    rwork = "proto/clebsch/wallchart/data/zoo/state"
+    rwork = f"proto/clebsch/wallchart/data/{ZOO.name}/state"
+    envs = f"ZOO_LANE={LANE} ZOO_AMAX={os.environ.get('ZOO_AMAX', '999')} OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1"
+    fl = None
+    if flow_spec and LANE == "free":
+        fh, fsec, fres, fsteps = flow_spec.split(":")
+        fl = dict(h=next(h for h in hosts if h["name"] == fh), sec=float(fsec), res=int(fres), steps=int(fsteps))
     ssh = ["ssh", "-o", "BatchMode=yes", "-o", "ServerAliveInterval=30"]
 
     def sh(h, cmd, check=True):
         return subprocess.run(ssh + [h["tgt"], cmd], check=check, capture_output=True, text=True)
 
-    def launch(h, i, args, tag):
+    def launch(h, i, args, tag, py=None):
         cmd = (f"cd {h['dir']} && mkdir -p {rwork} && rm -f {rwork}/{tag}.done && "
-               f"(OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 nohup nice -n 5 {h['py']} proto/clebsch/wallchart/zoo.py "
+               f"(env {envs} nohup nice -n 5 {py or h['py']} proto/clebsch/wallchart/zoo.py "
                f"{args} --jobs {h['jobs']} --shard {wspec}:{i} > {rwork}/{tag}.log 2>&1; echo $? > {rwork}/{tag}.done)"
                f" < /dev/null > /dev/null 2>&1 &")
         sh(h, cmd)
 
-    def wait_all(tag):
+    def wait_all(tag, hs=None, fatal=True):
+        hs = hs or hosts
         while True:
             st = []
-            for h in hosts:
+            for h in hs:
                 r = sh(h, f"cat {h['dir']}/{rwork}/{tag}.done 2>/dev/null", check=False)
                 st.append(r.stdout.strip())
             if all(st):
                 if any(x != "0" for x in st):
-                    logs = [sh(h, f"tail -5 {h['dir']}/{rwork}/{tag}.log", check=False).stdout for h in hosts]
-                    raise RuntimeError(f"{tag} failed: {st} {logs}")
-                return
+                    logs = [sh(h, f"tail -5 {h['dir']}/{rwork}/{tag}.log", check=False).stdout for h in hs]
+                    if fatal:
+                        raise RuntimeError(f"{tag} failed: {st} {logs}")
+                    print(f"{tag} failed (skipped): {st} {logs}", flush=True)
+                    return False
+                return True
             time.sleep(15)
 
     def push(h, p):
@@ -861,13 +1194,21 @@ def cmd_drive(rounds, base, hosts_spec):
         for i, h in enumerate(hosts):
             push(h, prev)
             launch(h, i, f"step {rwork}/{prev.name} {rwork}/{tag}-{h['name']}.npz {rnd} --budget {base}", tag)
+        if fl:
+            launch(fl["h"], 0, f"flowstage {rwork}/{prev.name} {rwork}/{tag}-flow.npz {rnd} --seconds {fl['sec']} "
+                               f"--restarts {fl['res']} --steps {fl['steps']} --budget {base}", tag + "f", py=FLOW_PY)
         wait_all(tag)
+        parts = [work / f"{tag}-{h['name']}.npz" for h in hosts]
         for h in hosts:
             pull(h, f"{tag}-{h['name']}.npz")
-            clean(h, [prev.name, f"{tag}-{h['name']}.npz", f"{tag}.done"])
-        cmd_merge(cur, [work / f"{tag}-{h['name']}.npz" for h in hosts])
+        if fl and wait_all(tag + "f", [fl["h"]], fatal=False):
+            pull(fl["h"], f"{tag}-flow.npz")
+            parts.append(work / f"{tag}-flow.npz")
         for h in hosts:
-            (work / f"{tag}-{h['name']}.npz").unlink()
+            clean(h, [prev.name, f"{tag}-{h['name']}.npz", f"{tag}.done", f"{tag}-flow.npz", f"{tag}f.done"])
+        cmd_merge(cur, parts)
+        for p in parts:
+            p.unlink(missing_ok=True)
         info = cmd_publish(cur, rnd, prev, r0, round(time.time() - t1, 1))
         if rnd > 2 and (rnd - 2) % 10:
             (work / f"state-{rnd - 2:03d}.npz").unlink(missing_ok=True)
@@ -898,7 +1239,13 @@ def main(argv):
     elif cmd == "publish":
         cmd_publish(args[0], int(args[1]), opt.get("prev"), opt.get("r0"))
     elif cmd == "drive":
-        cmd_drive(int(opt.get("rounds", 200)), float(opt.get("budget", 1.0)), opt.get("hosts", HOSTS_DEFAULT))
+        cmd_drive(int(opt.get("rounds", 200)), float(opt.get("budget", 1.0)), opt.get("hosts", HOSTS_DEFAULT),
+                  opt.get("flow"))
+    elif cmd == "flowstage":
+        cmd_flowstage(args[0], args[1], int(args[2]), float(opt.get("seconds", 400)), int(opt.get("restarts", 4)),
+                      int(opt.get("steps", 150)), float(opt.get("budget", 1.0)))
+    elif cmd == "pauli":
+        cmd_pauli(args, opt.get("out"))
     elif cmd == "star":
         cmd_star(args[0] if args else None, args[1] if len(args) > 1 else HERE / "data" / "zoo_star.json")
     elif cmd == "compare":       # compare two states
