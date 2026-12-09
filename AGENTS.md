@@ -20,6 +20,10 @@ The tool lives in `ilk/` (`ilk/ilk.py` is the CLI and documents the format; `fla
 - `proto/hello.ilk` is an experiment, exempt from the C99 and `spec.ilk` rules (Tom says it's okay): Lean laws, machine-code listings and binaries only. See [the hello experiment](proto/notes/ilk-mc-hello.md).
 - Treat `proto/ledger.json` as checker output. Records are keyed `<package>:<col>/<tier>@<platform>`. A passing result applies to the implementation and build identity that produced it. Regenerate evidence with `check`; publish platform binaries with `build`.
 
+## Scope
+
+ILK is for writing new programs. Decompiling, lifting or editing existing binaries, programs or other projects' code is a non-goal. Anything we want from elsewhere is rebuilt from scratch in the ILK way.
+
 ## Convention, made explicit; decide it yourself
 
 - Prefer convention over configuration. Layouts, names and extensions are fixed rules, not settings: a `.ilk` folder has one structure, and there is no option to change it.

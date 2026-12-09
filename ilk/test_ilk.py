@@ -18,6 +18,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ilk  # noqa: E402
+from test_ratify import FullRun, RefusesWithoutLean, TableAndMachinery  # noqa: E402,F401  (ilk ratify's tests)
 
 SPEC = """\
 @generator   test
@@ -708,7 +709,7 @@ class ProveFiles(unittest.TestCase):
         pkg = FIXTURES / "prove-good.ilk"
         text, segs, laws, status = prove.assemble(pkg, "add", "aarch64", pkg / "impl/aarch64/add.ilk.lean")
         self.assertEqual(laws, ["comm"])
-        self.assertEqual(status[0], "UNRATIFIED")
+        self.assertEqual(status[0], "draft")
         order = [text.index(x) for x in ("import IlkLean", "namespace prove_good.add", "end prove_good.add",
                                          "open prove_good.add", "theorem comm_proof",
                                          "example : prove_good.add.comm := comm_proof")]
@@ -723,14 +724,6 @@ class ProveFiles(unittest.TestCase):
             f.write_text("")
             with self.assertRaises(ValueError):
                 prove.assemble(d, "x", "t", f)
-
-    def test_ratified_digest(self):
-        import hashlib
-        import prove
-        body = "def L : Prop := True\n"
-        good = f"-- status: RATIFIED 2026-12-09 sha256:{hashlib.sha256(body.encode()).hexdigest()[:16]}\n" + body
-        self.assertEqual(prove.law_status(good)[0], "RATIFIED")
-        self.assertEqual(prove.law_status(good.replace("True", "False"))[0], "UNRATIFIED")
 
     def test_align_ignores_laws_and_proofs(self):
         t = Pkg()
