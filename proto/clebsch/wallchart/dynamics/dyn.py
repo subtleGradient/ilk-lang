@@ -58,7 +58,7 @@ K_WALL = float(os.environ.get("DYN_KWALL", "2000.0"))   # MeV/fm^2 per station p
 H_DEFAULT = 0.02                                         # fm/c
 PAULI = float(os.environ.get("DYN_PAULI", "1.0"))        # OURS Pauli stand-in kappa (SPEC 3.5); 0 = his bare V
 GEAR_RG = 2.0                                            # friction shell, in units of rt_i + rt_j (4.1)
-TETHER_KX, TETHER_KR = 200.0, 50.0                       # OURS 3.7 defaults (artistic "hold the paper's shape")
+TETHER_KX, TETHER_KR = 3000.0, 1000.0                       # OURS 3.7 defaults (artistic "hold the paper's shape")
 TAG = os.environ.get("DYN_TAG", "")                      # receipt suffix, e.g. -kappa0
 D_BIND = 3.0                                             # fm, centre-graph edge for "still bound" (melt)
 
@@ -1018,7 +1018,10 @@ def cmd_export(argv):
 
             def cb(nn, z):
                 q = mats_to_quats(z["R"][0])
-                frames.append(np.concatenate([z["x"][0].cpu().numpy(), q], 1))
+                xx = z["x"][0].cpu().numpy()
+                if kick != "held":
+                    xx = xx - xx.mean(0)          # remove the whole nucleus' Brownian drift (the tether pins it anyway)
+                frames.append(np.concatenate([xx, q], 1))
 
             gen = torch.Generator().manual_seed(5)
             sx.run(st, 5000, h=0.02, T=T, gamma=0.05 if T else 0.0, gamma_gear=gg, gen=gen, every=10, cb=cb)
@@ -1031,7 +1034,7 @@ def cmd_export(argv):
                           "start": {"paper": "paper placement (relaxes)", "held": "tethered equilibrium (OURS)"}.get(
                               kick, "equilibrium (quench minimum)"), "tether": kick == "held",
                           "layout": "float32 LE [frame][knot][x,y,z,qw,qx,qy,qz], slow frame; drawn frame = "
-                                    "R * Rz(omega_s * t)"})
+                                    "R * Rz(omega_s * t); centres re-centred on their mean every frame (except held)"})
         kc = kind_consts("sync")
         doc = {"about": "Knot dynamics for the browser (SPEC.md). UNRATIFIED, OURS. Equilibrium = quench minimum of "
                         "Module 02 V + OURS wall from the paper's default placement.",

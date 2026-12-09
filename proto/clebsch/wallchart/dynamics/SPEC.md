@@ -124,7 +124,7 @@ w_flow · SIGN · E_KE from [flow/flow.py](../flow/flow.py) (regularised Biot–
 ```
 V_tether = k_x/2 Σ |x_i − x_i⁰|² + k_r/2 Σ (3 − tr(R_i⁰ᵀ R_i))
 F_i = −k_x (x_i − x_i⁰) ;  τ_i = −k_r/2 · vee(M − Mᵀ),  M = R_i R_i⁰ᵀ,  vee(W) = (W₃₂, W₁₃, W₂₁)
-defaults k_x = 200 MeV/fm², k_r = 50 MeV
+defaults k_x = 3000 MeV/fm², k_r = 1000 MeV (200/50 let ¹²C drift 0.43 fm and turn 79°)
 ```
 
 Free dynamics on V moves ⁴He and the heavier ★ shapes far from his placement (RESULTS). This toggle pins each knot softly to its placement, so his shapes can be watched jiggling and meshing. The tether pins the global position and orientation too. Modes computed with it mix his V with ours (`dyn.json` → `held`). Label it in the UI as OURS/artistic.

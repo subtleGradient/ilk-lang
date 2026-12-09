@@ -50,7 +50,7 @@ The default nuclides are ¹H, ²H, ³H, ³He, ⁴He, ⁶Li, ⁷Li, ⁸Be and ¹�
 
 ### `traj-<name>.bin`
 
-float32 little-endian, `[frame][knot][x, y, z, qw, qx, qy, qz]`. The quaternion is the **slow** frame. Draw each knot with R · R_z(ω_s t), using the same t for every knot (the synchronous spin, SPEC 2). Each file holds 500 frames at 0.2 fm/c, 100 fm/c in all.
+float32 little-endian, `[frame][knot][x, y, z, qw, qx, qy, qz]`. Centres are re-centred on their mean in every frame (except `held-*`, which the tether pins), so the Brownian drift of the whole nucleus is removed; its global rotation is kept. The quaternion is the **slow** frame. Draw each knot with R · R_z(ω_s t), using the same t for every knot (the synchronous spin, SPEC 2). Each file holds 500 frames at 0.2 fm/c, 100 fm/c in all.
 
 | name | What |
 |---|---|
