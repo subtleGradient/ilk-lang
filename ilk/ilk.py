@@ -72,6 +72,8 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
   ilk.py check   PKG [--col C] [--fresh] the glossing checker: every implementation against its \\law, over its \\ev
   ilk.py build   PKG                  publish bin/<platform>/ (libraries, demo programs) from checked cells only
   ilk.py prove   PKG [--col C]        run Lean on laws/<col>.ilk.lean + impl/<tier>/<col>.ilk.lean (ilk/lean library); no ledger
+  ilk.py ratify  PKG --col C[,C2]     run the machine gates of lean/RATIFY.md on laws/<col>.ilk.lean, check the agent artifacts in
+                                      laws/<col>.ratify/, record <pkg>:<col>/law@ratify; on a pass write MANIFEST and the status line
   ilk.py cap     PKG                  static cage lint of every CPU-tier assembly cell (objdump; AArch64, x86-64)
   ilk.py bud     PKG                  measure every \\bud workload warm; compare with the budget
   ilk.py profile PKG ID...            a lens: time every bound cell inside real decisions (golden item ids)
@@ -2573,6 +2575,11 @@ def main(argv):
         sys.path.insert(0, str(HERE))
         import prove
         return prove.run(path, argv[argv.index("--col") + 1].split(",") if "--col" in argv else None)
+    if cmd == "ratify":  # laws need no spec.ilk to be gated; the ledger beside the package is the only state
+        sys.path.insert(0, str(HERE))
+        import ratify
+        cols = argv[argv.index("--col") + 1].split(",") if "--col" in argv else None
+        return ratify.run(path, cols, sys.modules[__name__])
     prog = parse(path)
     errs = align(prog)
     errs += [] if errs else routing_lint(prog)
