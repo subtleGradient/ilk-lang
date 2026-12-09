@@ -2,7 +2,7 @@
 id: task-lawdd-bias-footprint
 level: low
 status: pending
-blocked_by: ["task-lawdd-bias-law", "task-lawdd-a64-semantics", "task-lawdd-subset-gate"]
+blocked_by: ["task-lawdd-bias-law", "task-lawdd-a64-semantics", "task-lawdd-subset-gate", "task-ilk-mc-design", "task-ilk-mc-roundtrip"]
 ---
 
 # Prove `bias`'s footprint law for every input (verdict L1)
@@ -12,9 +12,9 @@ cell, if that is what was decided). Prove the footprint law from
 [task-lawdd-bias-law](task-lawdd-bias-law.md) against the decoded words of
 the built cell under the Lean AArch64 model. That needs loop invariants for
 the copy loop and the two nested mask loops. Write those invariants as
-comment annotations in `bias.s` itself, using the syntax from
-[the design](../proto/notes/ilk-multifile-design.md), so they sit next to
-the loops they describe. The proof file treats them as obligations it must
+annotations where [the listing design](../proto/notes/ilk-mc-listing-design.md)
+says they live (in the committed listing, or in `bias.s` comments), using
+its syntax, so they sit next to the instructions they describe. The proof file treats them as obligations it must
 discharge, never as facts. Admit each tactic or lemma
 through the SOP as you need it, with real pain numbers.
 

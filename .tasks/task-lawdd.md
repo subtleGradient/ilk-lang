@@ -2,7 +2,7 @@
 id: task-lawdd
 level: high
 status: pending
-blocked_by: ["task-lawdd-subset", "task-ilk-multifile", "task-lawdd-a64", "task-lawdd-bias", "task-lawdd-retro"]
+blocked_by: ["task-lawdd-subset", "task-ilk-multifile", "task-lawdd-a64", "task-lawdd-bias", "task-lawdd-retro", "task-ilk-mc"]
 ---
 
 # Law-driven development for AArch64 cells: prove one real cell
@@ -17,6 +17,12 @@ Principles (decided with the user, 2026-12-09):
 - **Verify the bytes, not the source.** The proof is about the machine words
   of the cell that `ilk` built and hashed. C is one way to produce those
   words; there is no "safe C" dialect and no trusted compiler.
+- **The machine code is the source of truth** (user, 2026-12-09). Each
+  cell's words are tracked in git as a canonical, diff-friendly, exactly
+  round-tripping listing ([task-ilk-mc](task-ilk-mc.md)). C, assembly or a
+  language invented later are all just ways to produce those words: none
+  is required and none is forbidden, and any of them can be thrown away and
+  regenerated. Laws and proofs bind to the listing.
 - **AArch64 first, depth first.** Support exactly the instructions, Lean
   features and law shapes that the cells we have written need, one cell at a
   time. First cell: `mayaz:bias/aarch64`
