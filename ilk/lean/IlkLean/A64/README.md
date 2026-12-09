@@ -49,6 +49,8 @@ printers in [test/A64Bias.lean](../../test/A64Bias.lean), and the row in
 - the cell runs in the model on seven inputs and equals NumPy `mask_bias` bit for bit
   ([gen_bias_vectors.py](../../test/gen_bias_vectors.py)), inside the law's footprint, with SP and the callee-saved
   registers restored; five shrunken or broken environments fault;
+- closed facts about the cell hold by `rfl` in the kernel, on the allowed axioms only
+  ([A64Kernel.lean](../../test/A64Kernel.lean));
 - the `bias` law's shapes type-check against the model ([hook_check.py](../../test/hook_check.py)).
 
 On an AArch64 Linux host, `python3 ilk/a64cell.py proto/mayaz.ilk bias aarch64 --check` says whether the committed
