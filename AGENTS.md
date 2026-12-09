@@ -25,7 +25,9 @@ Upstream READMEs, reference code, papers, and earlier task text are evidence, no
 
 ## Where to run heavy work
 
-`gold`, the M1 Air the user works at, is the last stop, not the workbench. Develop, build, and run heavy checks on `tosh` or `cake` with `tools/ilk-remote HOST -- CMD`. It syncs the worktree, runs the command, and brings the ledger back with `ilk merge`. Come to gold only for gold-specific evidence, builds, and demos. Run every model process or CPU/GPU-heavy job on gold through `tools/gold-slot`. It allows at most 2 heavy jobs and 1 GPU job, runs them at low priority, and shows the user a desktop notice while one runs. See the SOP: [tools/README.md](tools/README.md).
+**Do not run heavy work on `gold`.** Gold is the M1 Air the user works at. Run every heavy job on `tosh` and/or `cake`: physics and simulations, torch/numpy batches, searches, relaxations, model processes, builds, `check` runs, benchmarks, headless-browser test suites and video renders. This includes "quick" experiments and scratch scripts. Use `tools/ilk-remote HOST -- CMD`, which syncs the worktree, runs the command, and brings the ledger back with `ilk merge`, or ssh from a detached worktree. Split work across both hosts when it parallelizes, and nice it, since other lanes share them.
+
+Gold is only for light work: editing, git, small reads, and light drivers that dispatch remote jobs (with a memory cap). Run heavy work on gold only when it needs gold itself (gold-specific evidence, builds or demos, or capturing on gold's own GPU or browser), and then only through `tools/gold-slot`. It allows at most 2 heavy jobs and 1 GPU job, runs them at low priority, and shows the user a desktop notice while one runs. Close any browsers, servers and background jobs you start on gold as soon as you're done with them, killing them by pid, not with a broad `pkill`. See the SOP: [tools/README.md](tools/README.md).
 
 ## Validation
 
