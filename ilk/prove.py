@@ -15,7 +15,7 @@ generated file, in this order, and runs `lake env lean` on it from ilk/lean/:
     import IlkLean                          the ilk/lean library prelude (the only import)
     PKG/laws/_*.ilk.lean
     namespace <pkg>.<col> ... end           PKG/laws/<col>.ilk.lean
-    cell_hook(...)                          HOOK: the cell's words and bound annotations (lawdd-a64 lane); empty now
+    cell_hook(...)                          the cell's words (ilk/a64cell.py's generated file), if it has any
     PKG/impl/<tier>/_*.ilk.lean
     open <pkg>.<col>                        then PKG/impl/<tier>/<col>.ilk.lean, the proof
     example : <pkg>.<col>.NAME := NAME_proof    one per law, generated here: the proof is checked against the law's
@@ -67,9 +67,13 @@ def ident(s):
 
 
 def cell_hook(pkg, col, tier):
-    """HOOK for the lawdd-a64 lane: Lean text that binds the cell's words (and each annotation, as a Lean term at its
-    address) for this column and tier, spliced after the law and before the proof. Nothing yet."""
-    return ""
+    """The cell's machine words for this column and tier, as Lean text spliced after the law and before the proof:
+    the file ilk/a64cell.py generated (namespace IlkLean.A64.Cell.<Name>: `words`, `lines`, `sha256`; the naming rule
+    is a64cell.cell_name). Empty when there is none: not an AArch64 assembly cell, or not generated yet. The
+    library's root does not import these files, so the text is declared once. Annotations are not bound yet."""
+    import a64cell
+    f = a64cell.cell_file(pkg, col, tier)
+    return f.read_text() if f.is_file() else ""
 
 
 def law_check(ns, law):
