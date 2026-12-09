@@ -24,7 +24,11 @@ Lean errors are mapped back to the file:line they came from. A law file's first 
 `-- status: UNRATIFIED` or `-- status: RATIFIED <date> sha256:<16 hex of the rest of the file>`; a RATIFIED law whose
 text no longer matches its digest is reported as UNRATIFIED. Lean is found on PATH, then in ~/.elan/bin.
 Exit 0: every proof passed (and there was one). 1: a proof failed. 2: usage or toolchain problem (no Lean, none found).
-The subset gate (task-lawdd-subset-gate) is not here yet: nothing checks that package files stay in the subset."""
+
+The subset gate (subset_gate.py; lists in lean/subset.toml, charter lean/SUBSET.md) runs first and needs no Lean: every
+source file of the proof is checked in scope `pkg`, and the ILK library (lean/*.lean) in scope `lib`; a finding is
+printed as file:line:col and fails the proof (exit 1) without running Lean. After Lean accepts a proof the driver's
+`#print axioms` lines for each law and `<law>_proof` are judged against the exact axiom allowlist."""
 from __future__ import annotations
 
 import hashlib
@@ -36,6 +40,8 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+
+import subset_gate
 
 LEAN_DIR = Path(__file__).resolve().parent / "lean"
 EXT = ".ilk.lean"
@@ -137,7 +143,20 @@ def remap(msg, gen, segs, base):
     return re.sub(rf"({re.escape(str(gen))}):(\d+):(\d+)", sub, msg)
 
 
-def run(pkg, cols=None):
+def lib_files():
+    """ILK's own Lean library: the root module and everything under IlkLean/ (scope `lib`)."""
+    return [LEAN_DIR / "IlkLean.lean"] + sorted((LEAN_DIR / "IlkLean").rglob("*.lean"))
+
+
+def proof_sources(pkg, col, tier, proof):
+    """Every package file that `assemble` splices into the generated file for this proof."""
+    pkg = Path(pkg)
+    return (sorted((pkg / "laws").glob("_*" + EXT)) + [pkg / "laws" / f"{col}{EXT}"]
+            + sorted((pkg / "impl" / tier).glob("_*" + EXT)) + [Path(proof)])
+
+
+def run(pkg, cols=None, subset_path=None):
+    """`subset_path`: another subset.toml, for tests only (there is deliberately no CLI flag)."""
     pkg = Path(pkg)
     lake = find_tool("lake")
     if not lake:
@@ -151,7 +170,15 @@ def run(pkg, cols=None):
         return 2
     env = dict(os.environ)
     env["PATH"] = str(Path(lake).parent) + os.pathsep + env.get("PATH", "")
+    subset = subset_gate.load_subset(subset_path)
     t0 = time.monotonic()
+    lib_bad = subset_gate.check_files(lib_files(), "lib", subset, LEAN_DIR.parent.parent)
+    gate_t = time.monotonic() - t0
+    if lib_bad:
+        print("\n".join(f"  {f}" for f in lib_bad))
+        print(f"prove: the ILK Lean library is outside the subset ({len(lib_bad)} finding(s)); nothing was run")
+        return 1
+    cache = {}
     b = subprocess.run([lake, "build"], cwd=LEAN_DIR, env=env, capture_output=True, text=True)
     if b.returncode:
         print(b.stdout + b.stderr, file=sys.stderr)
@@ -169,17 +196,37 @@ def run(pkg, cols=None):
                 print(f"  FAIL  {label}  {e}")
                 bad += 1
                 continue
+            tg = time.monotonic()
+            bad_src = []
+            for src in proof_sources(pkg, col, tier, f):
+                if src not in cache:
+                    cache[src] = (subset_gate.check_files([src], "pkg", subset, pkg.parent) if src.is_file() else [])
+                bad_src.extend(cache[src])
+            gate_t += time.monotonic() - tg
+            if bad_src:
+                print(f"  FAIL  {label}  outside the Lean subset ({len(bad_src)} finding(s)); Lean not run")
+                print("\n".join(f"    {x}" for x in bad_src))
+                bad += 1
+                continue
+            ns = f"{ident(pkg.name.removesuffix('.ilk'))}.{ident(col)}"
+            audited = [x for law in laws for x in (f"{ns}.{law}", f"{law}_proof")]
+            text += subset_gate.audit_text(audited)
             gen = Path(tmp) / f"{ident(pkg.name)}__{ident(col)}__{ident(tier)}.lean"
             gen.write_text(text)
             r = subprocess.run([lake, "env", "lean", str(gen)], cwd=LEAN_DIR, env=env, capture_output=True, text=True)
             dt = time.monotonic() - t
             out = remap((r.stdout + r.stderr).strip(), gen, segs, pkg)
-            ok = r.returncode == 0 and "sorry" not in out    # `sorry` is only a warning to Lean; it proves nothing
+            tg = time.monotonic()
+            ax_bad = subset_gate.audit_axioms(r.stdout + r.stderr, audited, subset) if r.returncode == 0 else []
+            gate_t += time.monotonic() - tg
+            ok = r.returncode == 0 and not ax_bad and "sorry" not in out   # `sorry` is only a warning to Lean
             print(f"  {'PASS' if ok else 'FAIL'}  {label}  {dt:.2f}s  laws: {', '.join(laws)}  [{status}"
                   f"{': ' + note if note else ''}]")
             if not ok:
                 bad += 1
+                for n, why in ax_bad:
+                    print(f"    axiom audit: {n}: {why}")
                 if out:
                     print("\n".join("    " + ln for ln in out.splitlines()))
-    print(f"prove: {len(proofs) - bad}/{len(proofs)} passed in {time.monotonic() - t0:.2f}s")
+    print(f"prove: {len(proofs) - bad}/{len(proofs)} passed in {time.monotonic() - t0:.2f}s (subset gate {gate_t:.3f}s)")
     return 1 if bad else 0

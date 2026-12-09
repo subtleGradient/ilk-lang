@@ -552,6 +552,144 @@ class Prove(unittest.TestCase):
         self.assertEqual(self.run_prove("prove-weak.ilk"), 1)
 
 
+def _toml(d):
+    """Write a dict of tables of lists/strings/ints as TOML (the stdlib only reads it)."""
+    def val(v):
+        return "[" + ", ".join(val(x) for x in v) + "]" if isinstance(v, list) else json.dumps(v)
+    out = [f"{k} = {val(v)}" for k, v in d.items() if not isinstance(v, dict)]
+    for k, v in d.items():
+        if isinstance(v, dict):
+            out.append(f"[{k}]")
+            out += [f"{a} = {val(b)}" for a, b in v.items()]
+    return "\n".join(out) + "\n"
+
+
+class SubsetGate(unittest.TestCase):
+    """The static pass of the Lean subset gate, on fixtures/subset/*.ilk.lean. Needs no Lean."""
+
+    def setUp(self):
+        import subset_gate
+        self.g = subset_gate
+        self.subset = subset_gate.load_subset()
+
+    def findings(self, name, scope="pkg", subset=None):
+        f = FIXTURES / "subset" / f"{name}.ilk.lean"
+        return self.g.check_source(f.read_text(), scope, subset or self.subset, f"{name}.ilk.lean")
+
+    def assertFinds(self, name, rule, line, scope="pkg"):
+        got = [(f.rule, f.line) for f in self.findings(name, scope)]
+        self.assertIn((rule, line), got, f"{name}: {got}")
+
+    def test_each_forbidden_item_is_rejected_with_its_line(self):
+        self.assertFinds("sorry", "forbidden-token", 1)
+        self.assertFinds("axiom", "forbidden-token", 1)
+        self.assertFinds("native_decide", "forbidden-token", 1)
+        self.assertFinds("skipKernelTC", "option", 1)
+        self.assertFinds("exit", "command", 2)
+        self.assertFinds("exit", "forbidden-token", 3)
+        self.assertFinds("tactic", "tactic", 1)
+        self.assertFinds("import", "import", 1)
+        self.assertFinds("attribute", "attribute", 1)
+        self.assertFinds("macro", "command", 1)
+        self.assertFinds("opaque", "forbidden-token", 1)
+        self.assertFinds("classical", "forbidden-token", 1)
+        self.assertFinds("eval", "command", 1)
+        self.assertFinds("indented_instance", "command", 2)
+
+    def test_comments_and_strings_are_not_code(self):
+        self.assertEqual(self.findings("clean"), [])
+
+    def test_finding_format_is_file_line_col(self):
+        self.assertTrue(str(self.findings("sorry")[0]).startswith("sorry.ilk.lean:1:"))
+
+    def test_lib_scope_allows_structure_and_own_imports_only(self):
+        self.assertEqual(self.g.check_source("structure S where\n  x : Nat\n", "lib", self.subset), [])
+        self.assertTrue(self.g.check_source("structure S where\n  x : Nat\n", "pkg", self.subset))
+        self.assertEqual(self.g.check_source("import IlkLean.Basic\n", "pkg", self.subset), [])
+        self.assertEqual(self.g.check_source("import IlkLean.Basic\n", "lib", self.subset), [])
+        self.assertTrue(self.g.check_source("import Std.Tactic.BVDecide\n", "lib", self.subset))
+
+    def test_set_option_never_is_not_admissible(self):
+        sub = json.loads(json.dumps(self.subset))
+        sub["options"]["allowed"].append("debug.skipKernelTC")
+        self.assertTrue([f for f in self.findings("skipKernelTC", subset=sub) if f.rule == "option"])
+
+    def test_admitted_tactics_pass_and_others_are_named(self):
+        sub = json.loads(json.dumps(self.subset))
+        sub["tactics"]["allowed"] = ["intro", "exact", "constructor"]
+        src = "theorem t : ∀ a : Nat, a = a ∧ a = a := by\n  intro a\n  constructor <;> exact rfl\n"
+        self.assertEqual(self.g.check_source(src, "pkg", sub), [])
+        got = self.g.check_source(src.replace("exact", "simp"), "pkg", sub)
+        self.assertEqual([(f.rule, f.line) for f in got], [("tactic", 3)])
+        self.assertIn("simp", got[0].msg)
+        alt = "theorem t (n : Nat) : n = n := by\n  induction n with\n  | zero => rfl\n  | succ k ih => simp\n"
+        sub["tactics"]["allowed"] = ["induction", "rfl"]
+        self.assertEqual([(f.line, f.msg.split("`")[1]) for f in self.g.check_source(alt, "pkg", sub)], [(4, "simp")])
+
+    def test_the_library_is_inside_its_own_subset(self):
+        import prove
+        self.assertEqual(self.g.check_files(prove.lib_files(), "lib", self.subset), [])
+
+    def test_axiom_judgement(self):
+        out = ("'a' does not depend on any axioms\n'b' depends on axioms: [propext, Quot.sound]\n"
+               "'c' depends on axioms: [propext, Classical.choice]\n"
+               "'d' depends on axioms: [d._native.native_decide.ax_1_1]\n'e' depends on axioms: [sorryAx]\n")
+        bad = self.g.audit_axioms(out, list("abcde") + ["missing"], self.subset)
+        self.assertEqual([n for n, _ in bad], ["c", "d", "e", "missing"])
+        self.assertIn("native", bad[1][1])
+
+
+class ProveGate(unittest.TestCase):
+    """`ilk prove` with the gate in front of Lean. Skips when Lean is absent."""
+
+    def setUp(self):
+        import prove
+        self.prove = prove
+        if not prove.find_tool("lake"):
+            self.skipTest("Lean (lake) not installed here")
+
+    def run_prove(self, name, subset=None):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+            rc = self.prove.run(FIXTURES / name, None, subset)
+        return rc, buf.getvalue()
+
+    def amended(self, d, tactics=(), unforbid=()):
+        import subset_gate
+        sub = subset_gate.load_subset()
+        sub["tactics"]["allowed"] = list(tactics)
+        sub["forbidden"]["tokens"] = [t for t in sub["forbidden"]["tokens"] if t not in unforbid]
+        p = Path(d) / "subset.toml"
+        p.write_text(_toml(sub))
+        return p
+
+    def test_forbidden_proofs_are_rejected_before_lean(self):
+        for name, word in (("prove-sorry", "sorry"), ("prove-native", "native_decide"), ("prove-tactic", "`by`")):
+            rc, out = self.run_prove(name + ".ilk")
+            self.assertEqual(rc, 1, name)
+            self.assertIn("outside the Lean subset", out)
+            self.assertIn(word, out)
+            self.assertRegex(out, r"prove-[a-z]+\.ilk/impl/aarch64/add\.ilk\.lean:\d+:\d+")
+
+    def test_admitted_tactics_pass(self):
+        with tempfile.TemporaryDirectory() as d:
+            sub = self.amended(d, tactics=["intro", "exact"])
+            rc, out = self.run_prove("prove-tactic.ilk", sub)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("subset gate", out)
+
+    def test_axiom_audit_rejects_classical_and_native(self):
+        with tempfile.TemporaryDirectory() as d:
+            sub = self.amended(d, tactics=["by_cases", "exact"])
+            rc, out = self.run_prove("prove-classical.ilk", sub)
+            self.assertEqual(rc, 1, out)
+            self.assertIn("Classical.choice", out)
+            sub = self.amended(d, tactics=["native_decide"], unforbid=["native_decide"])
+            rc, out = self.run_prove("prove-native.ilk", sub)
+            self.assertEqual(rc, 1, out)
+            self.assertIn("native", out)
+
+
 class ProveFiles(unittest.TestCase):
     """The parts of `ilk prove` that need no Lean."""
 
