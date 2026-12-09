@@ -44,6 +44,8 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
                  (the Core ML package, without weights) and OUT/graph.txt in the library, which writes the weights
                  itself at run time. The build checks that file against the one coremltools wrote (OUT/weight.bin).
   impl/<tier>/README.md and other docs are ignored; a tier with no sources is declared but empty (e.g. ane).
+  impl/<tier>/<col>.ilk.<isa>.htm is the cell's machine-code listing (design: proto/notes/ilk-mc-listing-design.md;
+                 not read yet, and in neither hash).
   demo/<name>.c  a native demo program: `ilk build` compiles it against the platform's libraries into
                  bin/<platform>/<name>. demo/<name>.sh and demo/<name>.py are demos the runner starts by name.
   bin/<folder>/  one published build, named <os>-<arch>-<CPU build> for browsing: macos for darwin, then each
@@ -147,7 +149,7 @@ SO = ".dylib" if DARWIN else ".so"
 ORIGIN = "@loader_path" if DARWIN else "$ORIGIN"
 SYM = "_" if DARWIN else ""               # the object format's prefix for C symbol names
 CPU_EXT = {".c": "c", ".s": "asm", ".S": "asm"}
-DOC_EXT = {".md", ".txt"}
+DOC_EXT = {".md", ".txt", ".htm"}   # .htm: machine-code listings <col>.ilk.<isa>.htm (proto/notes/ilk-mc-listing-design.md)
 TARGET: list | None = None                # --target
 
 
