@@ -8,7 +8,6 @@
 -- "A64 Advanced SIMD and floating-point instructions"). Each entry of `encodings` names Arm's encoding id.
 -- Its mask and value are the fixed bits of that encoding's diagram, plus the restriction noted beside it
 -- where bias uses only one form (one extend or shift kind, one vector arrangement).
--- test/a64_encodings.py checks the table against Arm's XML.
 --
 -- A constructor's fields are the encoding's fields, in the diagram's order (high bits first). Register
 -- fields are the 5-bit numbers; whether 31 means SP or the zero register is decided in Sem.lean.
@@ -98,6 +97,7 @@ def fRn (w : BitVec 32) : BitVec 5 := w.extractLsb' 5 5
 def fRm (w : BitVec 32) : BitVec 5 := w.extractLsb' 16 5
 
 -- No two entries overlap (test/A64Bias.lean checks every pair), so the order carries no meaning.
+-- test/encodings.txt is this table as text; test/a64_encodings.py checks it against Arm's XML.
 def encodings : List Enc := [
   -- 31 sf=1 | 30 op=0 | 29 S=0 | 28-23 100010 | 22 sh | 21-10 imm12 | 9-5 Rn | 4-0 Rd
   { id := "ADD_64_addsub_imm", mask := 0xFF800000, value := 0x91000000,
@@ -191,7 +191,8 @@ def encodings : List Enc := [
   { id := "BIC_asimdsame_only", mask := 0xFFE0FC00, value := 0x4E601C00,
     build := fun w => .bicV (fRm w) (fRn w) (fRd w) },
   -- 31 0 | 30 Q | 29-23 0011001 | 22 L=1 | 21 0 | 20-16 Rm=11111 | 15-12 opcode=01x1 | 11-10 size | 9-5 Rn | 4-0 Rt
-  -- Restriction: Q = 1, opcode = 0111 (one register), size = 10 (.4S). The post-index immediate is then 16.
+  -- (with the class's opcode = xx1x that is opcode 0111: one register)
+  -- Restriction: Q = 1 and size = 10 (.4S). The post-index immediate is then 16.
   { id := "LD1_asisdlsep_I1_i1", mask := 0xFFFFFC00, value := 0x4CDF7800,
     build := fun w => .ld1Post4s (fRn w) (fRd w) },
   -- as LD1_asisdlsep_I1_i1 with 22 L=0. Same restriction.

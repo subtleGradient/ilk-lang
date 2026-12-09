@@ -11,8 +11,8 @@
 -- Assumed, not modelled: AArch64 user mode (EL0), little-endian data, Advanced SIMD implemented and
 -- enabled (AArch64_CheckFPAdvSIMDEnabled passes), the SP alignment check on (SCTLR_EL1.SA0 = 1, as Linux
 -- and macOS set it), no memory tagging, no guarded control stack, no branch-target identification, no
--- interrupts or debug events. A data abort is replaced by the model's own rule: a load or store outside
--- the declared regions is a fault.
+-- interrupts or debug events. There is no data abort: every address has a byte, and what a cell may
+-- touch is the policy `Env.allow` (State.lean), applied in `step` to the access each instruction reports.
 import IlkLean.A64.State
 import IlkLean.A64.Decode
 
@@ -50,145 +50,151 @@ def ones32 : BitVec 32 := 0xFFFFFFFF
 def mask32 (b : Bool) : BitVec 32 :=
   if b then ones32 else 0
 
-def exec (env : Env) (i : Inst) (s : State) : Except Fault State :=
+-- A step that touches no memory, and the two that do.
+def pureStep (s : State) : Except Fault (State × Option Access) :=
+  .ok (s, none)
+
+def loadStep (addr : BitVec 64) (bytes : Nat) (s : State) : Except Fault (State × Option Access) :=
+  .ok (s, some { store := false, addr := addr, bytes := bytes })
+
+def storeStep (addr : BitVec 64) (bytes : Nat) (s : State) : Except Fault (State × Option Access) :=
+  .ok (s, some { store := true, addr := addr, bytes := bytes })
+
+-- The instruction's effect on the state, and the data access it makes (none for most). The address a
+-- memory instruction reports is the one it uses: each such case computes `addr` once.
+def exec (i : Inst) (s : State) : Except Fault (State × Option Access) :=
   match i with
   -- ADD (immediate), add_addsub_imm.xml, ADD_64_addsub_imm
   | .addImm sh imm12 rn rd =>
     let imm : BitVec 64 := if sh then imm12.setWidth 64 <<< 12 else imm12.setWidth 64
-    .ok (s.setXSP rd (addWithCarry (s.getXSP rn) imm false).1).next
+    pureStep (s.setXSP rd (addWithCarry (s.getXSP rn) imm false).1).next
   -- SUBS (immediate), subs_addsub_imm.xml, SUBS_32S_addsub_imm (CMP is its alias with Rd = 31)
   | .subsImmW sh imm12 rn rd =>
     let imm : BitVec 32 := if sh then imm12.setWidth 32 <<< 12 else imm12.setWidth 32
     let r := addWithCarry (s.getWSP rn) (~~~imm) true
-    .ok { s.setW rd r.1 with nzcv := r.2 }.next
+    pureStep { s.setW rd r.1 with nzcv := r.2 }.next
   -- UBFM, ubfm.xml, UBFM_64M_bitfield (LSL #n is its alias). With N = 1 the masks are always defined,
   -- so the `none` case is never reached.
   | .ubfm immr imms rn rd =>
     match decodeBitMasks true imms immr false with
-    | some (wmask, tmask) => .ok (s.setX rd (((s.getX rn).rotateRight immr.toNat &&& wmask) &&& tmask)).next
+    | some (wmask, tmask) => pureStep (s.setX rd (((s.getX rn).rotateRight immr.toNat &&& wmask) &&& tmask)).next
     | none => .error (.reserved s.pc)
   -- AND (immediate), and_log_imm.xml, AND_64_log_imm. The decoder refuses a reserved immediate, so the
   -- `none` case is reached only by an instruction that did not come from the decoder.
   | .andImm n immr imms rn rd =>
     match decodeBitMasks n imms immr true with
-    | some (imm, _) => .ok (s.setXSP rd (s.getX rn &&& imm)).next
+    | some (imm, _) => pureStep (s.setXSP rd (s.getX rn &&& imm)).next
     | none => .error (.reserved s.pc)
   -- ADD (extended register), add_addsub_ext.xml, ADD_64_addsub_ext, extend UXTX:
   -- ExtendReg{64}(m, UXTX, shift) = LSL(X(m), shift)
   | .addExt rm imm3 rn rd =>
-    .ok (s.setXSP rd (addWithCarry (s.getXSP rn) (s.getX rm <<< imm3.toNat) false).1).next
+    pureStep (s.setXSP rd (addWithCarry (s.getXSP rn) (s.getX rm <<< imm3.toNat) false).1).next
   -- SUB (extended register), sub_addsub_ext.xml, SUB_64_addsub_ext, extend UXTX
   | .subExt rm imm3 rn rd =>
-    .ok (s.setXSP rd (addWithCarry (s.getXSP rn) (~~~(s.getX rm <<< imm3.toNat)) true).1).next
+    pureStep (s.setXSP rd (addWithCarry (s.getXSP rn) (~~~(s.getX rm <<< imm3.toNat)) true).1).next
   -- ADD (shifted register), add_addsub_shift.xml, ADD_64_addsub_shift, shift LSL
   | .addShift rm imm6 rn rd =>
-    .ok (s.setX rd (addWithCarry (s.getX rn) (s.getX rm <<< imm6.toNat) false).1).next
+    pureStep (s.setX rd (addWithCarry (s.getX rn) (s.getX rm <<< imm6.toNat) false).1).next
   -- SUBS (shifted register), subs_addsub_shift.xml, SUBS_64_addsub_shift, shift LSL (CMP is its alias)
   | .subsShift rm imm6 rn rd =>
     let r := addWithCarry (s.getX rn) (~~~(s.getX rm <<< imm6.toNat)) true
-    .ok { s.setX rd r.1 with nzcv := r.2 }.next
+    pureStep { s.setX rd r.1 with nzcv := r.2 }.next
   -- ORR (shifted register), orr_log_shift.xml, ORR_64_log_shift, shift LSL (MOV Xd, Xm is its alias)
   | .orrShift rm imm6 rn rd =>
-    .ok (s.setX rd (s.getX rn ||| (s.getX rm <<< imm6.toNat))).next
+    pureStep (s.setX rd (s.getX rn ||| (s.getX rm <<< imm6.toNat))).next
   -- MOVZ, movz.xml, MOVZ_32_movewide and MOVZ_64_movewide (MOV Rd, #imm is its alias)
   | .movz sf hw imm16 rd =>
-    if sf then .ok (s.setX rd (imm16.setWidth 64 <<< (16 * hw.toNat))).next
-    else .ok (s.setW rd (imm16.setWidth 32 <<< (16 * hw.toNat))).next
+    if sf then pureStep (s.setX rd (imm16.setWidth 64 <<< (16 * hw.toNat))).next
+    else pureStep (s.setW rd (imm16.setWidth 32 <<< (16 * hw.toNat))).next
   -- MOVN, movn.xml, MOVN_32_movewide
   | .movnW hw imm16 rd =>
-    .ok (s.setW rd (~~~(imm16.setWidth 32 <<< (16 * hw.toNat)))).next
+    pureStep (s.setW rd (~~~(imm16.setWidth 32 <<< (16 * hw.toNat)))).next
   -- MADD, madd.xml, MADD_64A_dp_3src (MUL is its alias with Ra = 31)
   | .madd rm ra rn rd =>
-    .ok (s.setX rd (BitVec.ofNat 64 ((s.getX ra).toNat + (s.getX rn).toNat * (s.getX rm).toNat))).next
+    pureStep (s.setX rd (BitVec.ofNat 64 ((s.getX ra).toNat + (s.getX rn).toNat * (s.getX rm).toNat))).next
   -- CSINV, csinv.xml, CSINV_32_condsel (CSETM is its alias with Rn = Rm = 31)
   | .csinvW rm cond rn rd =>
-    .ok (s.setW rd (if conditionHolds cond s.nzcv then s.getW rn else ~~~(s.getW rm))).next
+    pureStep (s.setW rd (if conditionHolds cond s.nzcv then s.getW rn else ~~~(s.getW rm))).next
   -- B.cond, b_cond.xml, B_only_condbranch
   | .bCond imm19 cond =>
-    if conditionHolds cond s.nzcv then .ok { s with pc := s.pc + (imm19 ++ (0 : BitVec 2)).signExtend 64 }
-    else .ok s.next
+    if conditionHolds cond s.nzcv then pureStep { s with pc := s.pc + (imm19 ++ (0 : BitVec 2)).signExtend 64 }
+    else pureStep s.next
   -- B, b_uncond.xml, B_only_branch_imm
   | .b imm26 =>
-    .ok { s with pc := s.pc + (imm26 ++ (0 : BitVec 2)).signExtend 64 }
+    pureStep { s with pc := s.pc + (imm26 ++ (0 : BitVec 2)).signExtend 64 }
   -- RET, ret.xml, RET_64R_branch_reg
   | .ret rn =>
-    .ok { s with pc := s.getX rn }
+    pureStep { s with pc := s.getX rn }
   -- LDR (register), ldr_reg_gen.xml, LDR_32_ldst_regoff, option LSL:
   -- offset = ExtendReg{64}(m, UXTX, shift) = LSL(X(m), shift), shift = 2 if S else 0
   | .ldrW rm sc rn rt =>
     if spMisaligned s rn then .error (.spAlign s.pc s.sp) else
     let addr := s.getXSP rn + (s.getX rm <<< (if sc then 2 else 0))
-    if canRead env.regions addr 4 then .ok (s.setW rt (read32 s.mem addr)).next
-    else .error (.load s.pc addr 4)
+    loadStep addr 4 (s.setW rt (read32 s.mem addr)).next
   -- STR (register), str_reg_gen.xml, STR_32_ldst_regoff, option LSL
   | .strW rm sc rn rt =>
     if spMisaligned s rn then .error (.spAlign s.pc s.sp) else
     let addr := s.getXSP rn + (s.getX rm <<< (if sc then 2 else 0))
-    if canWrite env.regions addr 4 then .ok { s with mem := write32 s.mem addr (s.getW rt) }.next
-    else .error (.store s.pc addr 4)
+    storeStep addr 4 { s with mem := write32 s.mem addr (s.getW rt) }.next
   -- DUP (general), dup_advsimd_gen.xml, DUP_asimdins_DR_r, .4S
   | .dup4s rn rd =>
-    .ok (s.setV rd (ofLanes (s.getW rn) (s.getW rn) (s.getW rn) (s.getW rn))).next
+    pureStep (s.setV rd (ofLanes (s.getW rn) (s.getW rn) (s.getW rn) (s.getW rn))).next
   -- MOVI, movi_advsimd.xml, MOVI_asimdimm_L_sl, .4S:
   -- AdvSIMDExpandImm('0', '0':shift:'0', imm8) puts imm8 << (8 shift) in every 32-bit lane
   | .movi4s shift imm8 rd =>
     let e : BitVec 32 := imm8.setWidth 32 <<< (8 * shift.toNat)
-    .ok (s.setV rd (ofLanes e e e e)).next
+    pureStep (s.setV rd (ofLanes e e e e)).next
   -- INS (general), ins_advsimd_gen.xml, INS_asimdins_IR_r, a 32-bit element (MOV Vd.S[i], Wn is its alias)
   | .insS index rn rd =>
     let v := s.getV rd
     let e := s.getW rn
-    .ok (s.setV rd (ofLanes (if index = 0 then e else lane v 0) (if index = 1 then e else lane v 1)
+    pureStep (s.setV rd (ofLanes (if index = 0 then e else lane v 0) (if index = 1 then e else lane v 1)
       (if index = 2 then e else lane v 2) (if index = 3 then e else lane v 3))).next
   -- ORR (vector, register), orr_advsimd_reg.xml, ORR_asimdsame_only, Q = 1 (MOV Vd, Vn is its alias)
   | .orrV rm rn rd =>
-    .ok (s.setV rd (s.getV rn ||| s.getV rm)).next
+    pureStep (s.setV rd (s.getV rn ||| s.getV rm)).next
   -- AND (vector), and_advsimd.xml, AND_asimdsame_only, Q = 1
   | .andV rm rn rd =>
-    .ok (s.setV rd (s.getV rn &&& s.getV rm)).next
+    pureStep (s.setV rd (s.getV rn &&& s.getV rm)).next
   -- BIC (vector, register), bic_advsimd_reg.xml, BIC_asimdsame_only, Q = 1
   | .bicV rm rn rd =>
-    .ok (s.setV rd (s.getV rn &&& ~~~(s.getV rm))).next
+    pureStep (s.setV rd (s.getV rn &&& ~~~(s.getV rm))).next
   -- LD1 (multiple structures), ld1_advsimd_mult.xml, LD1_asisdlsep_I1_i1, one register, .4S, post-index 16.
-  -- Arm reads the four elements one by one at address + 0, 4, 8, 12; here the 16 bytes must lie in one region.
+  -- Arm reads the four elements one by one at address + 0, 4, 8, 12; here that is one access of 16 bytes.
   | .ld1Post4s rn rt =>
     if spMisaligned s rn then .error (.spAlign s.pc s.sp) else
     let addr := s.getXSP rn
-    if canRead env.regions addr 16 then
-      .ok ((s.setV rt (ofLanes (read32 s.mem addr) (read32 s.mem (addr + 4)) (read32 s.mem (addr + 8))
-        (read32 s.mem (addr + 12)))).setXSP rn (addr + 16)).next
-    else .error (.load s.pc addr 16)
+    loadStep addr 16 ((s.setV rt (ofLanes (read32 s.mem addr) (read32 s.mem (addr + 4))
+      (read32 s.mem (addr + 8)) (read32 s.mem (addr + 12)))).setXSP rn (addr + 16)).next
   -- ST1 (multiple structures), st1_advsimd_mult.xml, ST1_asisdlsep_I1_i1, one register, .4S, post-index 16
   | .st1Post4s rn rt =>
     if spMisaligned s rn then .error (.spAlign s.pc s.sp) else
     let addr := s.getXSP rn
     let v := s.getV rt
-    if canWrite env.regions addr 16 then
-      .ok ({ s with mem := write32 (write32 (write32 (write32 s.mem addr (lane v 0)) (addr + 4) (lane v 1))
-        (addr + 8) (lane v 2)) (addr + 12) (lane v 3) }.setXSP rn (addr + 16)).next
-    else .error (.store s.pc addr 16)
+    storeStep addr 16 ({ s with mem := write32 (write32 (write32 (write32 s.mem addr (lane v 0))
+      (addr + 4) (lane v 1)) (addr + 8) (lane v 2)) (addr + 12) (lane v 3) }.setXSP rn (addr + 16)).next
   -- CMEQ (zero), cmeq_advsimd_zero.xml, CMEQ_asimdmisc_Z, .4S
   | .cmeqZ4s rn rd =>
-    .ok (s.setV rd (map4 (fun a => mask32 (decide (a.toInt = 0))) (s.getV rn))).next
+    pureStep (s.setV rd (map4 (fun a => mask32 (decide (a.toInt = 0))) (s.getV rn))).next
   -- CMGE (zero), cmge_advsimd_zero.xml, CMGE_asimdmisc_Z, .4S
   | .cmgeZ4s rn rd =>
-    .ok (s.setV rd (map4 (fun a => mask32 (decide (a.toInt ≥ 0))) (s.getV rn))).next
+    pureStep (s.setV rd (map4 (fun a => mask32 (decide (a.toInt ≥ 0))) (s.getV rn))).next
   -- CMEQ (register), cmeq_advsimd_reg.xml, CMEQ_asimdsame_only, .4S
   | .cmeq4s rm rn rd =>
-    .ok (s.setV rd (zip4 (fun a b => mask32 (decide (a = b))) (s.getV rn) (s.getV rm))).next
+    pureStep (s.setV rd (zip4 (fun a b => mask32 (decide (a = b))) (s.getV rn) (s.getV rm))).next
   -- CMGE (register), cmge_advsimd_reg.xml, CMGE_asimdsame_only, .4S: signed
   | .cmge4s rm rn rd =>
-    .ok (s.setV rd (zip4 (fun a b => mask32 (decide (a.toInt ≥ b.toInt))) (s.getV rn) (s.getV rm))).next
+    pureStep (s.setV rd (zip4 (fun a b => mask32 (decide (a.toInt ≥ b.toInt))) (s.getV rn) (s.getV rm))).next
   -- SUB (vector), sub_advsimd.xml, SUB_asimdsame_only, .4S
   | .sub4s rm rn rd =>
-    .ok (s.setV rd (zip4 (fun a b => a - b) (s.getV rn) (s.getV rm))).next
+    pureStep (s.setV rd (zip4 (fun a b => a - b) (s.getV rn) (s.getV rm))).next
   -- ADD (vector), add_advsimd.xml, ADD_asimdsame_only, .4S
   | .add4s rm rn rd =>
-    .ok (s.setV rd (zip4 (fun a b => a + b) (s.getV rn) (s.getV rm))).next
+    pureStep (s.setV rd (zip4 (fun a b => a + b) (s.getV rn) (s.getV rm))).next
   -- ABS, abs_advsimd.xml, ABS_asimdmisc_R, .4S: Abs(SInt(element)) truncated to 32 bits, so the most
   -- negative value stays itself
   | .abs4s rn rd =>
-    .ok (s.setV rd (map4 (fun a => BitVec.ofNat 32 a.toInt.natAbs) (s.getV rn))).next
+    pureStep (s.setV rd (map4 (fun a => BitVec.ofNat 32 a.toInt.natAbs) (s.getV rn))).next
   | .unsupported w =>
     .error (.unsupported s.pc w)
 
@@ -197,27 +203,33 @@ def fetch (env : Env) (pc : BitVec 64) : Option (BitVec 32) :=
   let off := (pc - env.base).toNat
   if off % 4 = 0 then env.code[off / 4]? else none
 
--- One instruction.
-def step (env : Env) (s : State) : Except Fault State :=
+-- One instruction: the new state and the data access it made. An access the policy refuses is a fault.
+def step (env : Env) (s : State) : Except Fault (State × Option Access) :=
   match fetch env s.pc with
-  | some w => exec env (decode w) s
   | none => .error (.fetch s.pc)
+  | some w =>
+    match exec (decode w) s with
+    | .error f => .error f
+    | .ok (s', none) => .ok (s', none)
+    | .ok (s', some acc) => if env.allow acc then .ok (s', some acc) else .error (.access s.pc acc)
 
--- Exactly `n` instructions.
-def run (env : Env) : Nat → State → Except Fault State
-  | 0, s => .ok s
+-- Exactly `n` instructions: the state reached and the data accesses made, in the order they happened.
+def run (env : Env) : Nat → State → Except Fault (State × List Access)
+  | 0, s => .ok (s, [])
   | n + 1, s =>
     match step env s with
-    | .ok s' => run env n s'
-    | .error e => .error e
+    | .error f => .error f
+    | .ok (s', acc) =>
+      match run env n s' with
+      | .error f => .error f
+      | .ok (s'', log) => .ok (s'', match acc with | some a => a :: log | none => log)
 
--- Run until PC is `stop` (a cell's return address), for at most `fuel` instructions.
-def runTo (env : Env) (stop : BitVec 64) : Nat → State → Except Fault State
-  | 0, s => if s.pc = stop then .ok s else .error (.fuel s.pc)
-  | fuel + 1, s =>
-    if s.pc = stop then .ok s else
-    match step env s with
-    | .ok s' => runTo env stop fuel s'
-    | .error e => .error e
+-- A call of the cell: entered at its first word in state `s₀`, the run reaches the return address (X30 at
+-- entry) for the first time after `n` instructions, in state `s₁`, having made the data accesses `log`.
+-- A law about a cell is a statement about every `s₀ n s₁ log` this holds for; `loaded log` and
+-- `stored log` (State.lean) are the bytes the call read and wrote.
+def Returns (env : Env) (s₀ : State) (n : Nat) (s₁ : State) (log : List Access) : Prop :=
+  s₀.pc = env.base ∧ run env n s₀ = .ok (s₁, log) ∧ s₁.pc = s₀.getX 30 ∧
+  ∀ k s l, k < n → run env k s₀ = .ok (s, l) → s.pc ≠ s₀.getX 30
 
 end IlkLean.A64

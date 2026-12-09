@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write test/MayazBias.vectors.txt: inputs for mayaz:bias and the bits its law's NumPy reference gives.
+"""Write test/MayazBiasAarch64.vectors.txt: inputs for mayaz:bias and the bits its law's NumPy reference gives.
 
     ilk-python ilk/lean/test/gen_bias_vectors.py        (needs NumPy: proto/.venv-ref, or ilk-python on a dev host)
 
@@ -51,7 +51,7 @@ def main() -> int:
         assert bg.shape == bl.shape == (Lq, Lq) and set(np.unique(bg)) | set(np.unique(bl)) <= {0, 0xFF800000}
         out += [f"case {name} {L} {Lq} {ld}", "pos " + " ".join(map(str, pos)), "seg " + " ".join(map(str, seg)),
                 "bg " + " ".join(map(str, bg.ravel().tolist())), "bl " + " ".join(map(str, bl.ravel().tolist()))]
-    path = HERE / "MayazBias.vectors.txt"
+    path = HERE / "MayazBiasAarch64.vectors.txt"
     path.write_text("\n".join(out) + "\n")
     print(f"wrote {path.relative_to(REPO)}: {len(cases)} cases, NumPy {np.__version__}")
     return 0

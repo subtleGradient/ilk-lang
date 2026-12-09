@@ -2,9 +2,13 @@
 --
 -- What is modelled: X0-X30, SP, PC, the N Z C V flags, V0-V31 (128 bits each) and a byte-addressed memory.
 -- Memory is a total function from address to byte, so two pointers to the same address always see the same
--- byte, whatever a law says about aliasing. What a cell may touch is a separate list of declared regions:
--- a load or store that is not wholly inside one region stops the run with a fault (Sem.lean). A footprint
--- law is then "no run faults", for every input.
+-- byte, whatever a law says about aliasing.
+--
+-- Footprints. Every instruction reports the data access it makes (`Access`: load or store, address, byte
+-- count), and a run returns the list of them (Sem.lean). A footprint law is a statement about that list.
+-- A run can also be given a policy, `Env.allow`: an access the policy refuses stops the run with a fault,
+-- so "the run does not fault" is the same footprint in a form a test can execute and a proof can carry in
+-- the run itself. `allowRegions` builds the policy from a list of declared regions.
 namespace IlkLean.A64
 
 -- PSTATE.N, PSTATE.Z, PSTATE.C, PSTATE.V
@@ -25,6 +29,24 @@ structure State where
   v    : BitVec 5 → BitVec 128    -- V0-V31
   mem  : Mem
 
+-- One data access by one instruction: `bytes` bytes starting at `addr` (address arithmetic wraps at 2^64).
+structure Access where
+  store : Bool
+  addr  : BitVec 64
+  bytes : Nat
+
+-- Byte address `a` is one of the bytes of the access.
+def Access.touches (acc : Access) (a : BitVec 64) : Prop :=
+  (a - acc.addr).toNat < acc.bytes
+
+-- The bytes a run loaded, and the bytes it stored, given the list of its accesses. Addresses are natural
+-- numbers here, as laws write them; no number from 2^64 up is an address.
+def loaded (log : List Access) (a : Nat) : Prop :=
+  a < 2 ^ 64 ∧ ∃ acc, acc ∈ log ∧ acc.store = false ∧ acc.touches (BitVec.ofNat 64 a)
+
+def stored (log : List Access) (a : Nat) : Prop :=
+  a < 2 ^ 64 ∧ ∃ acc, acc ∈ log ∧ acc.store = true ∧ acc.touches (BitVec.ofNat 64 a)
+
 -- A declared memory region: `size` bytes starting at `base`. Every region can be read; `writable` ones
 -- can also be stored to.
 structure Region where
@@ -38,28 +60,28 @@ def Region.covers (r : Region) (a : BitVec 64) (n : Nat) : Bool :=
   decide (r.base.toNat ≤ a.toNat) && decide (a.toNat + n ≤ r.base.toNat + r.size) &&
     decide (r.base.toNat + r.size ≤ 2 ^ 64)
 
-def canRead (rs : List Region) (a : BitVec 64) (n : Nat) : Bool :=
-  rs.any (fun r => r.covers a n)
+-- The policy of a list of regions: an access must lie wholly inside one region, a writable one for a store.
+def allowRegions (rs : List Region) (acc : Access) : Bool :=
+  rs.any (fun r => (r.writable || !acc.store) && r.covers acc.addr acc.bytes)
 
-def canWrite (rs : List Region) (a : BitVec 64) (n : Nat) : Bool :=
-  rs.any (fun r => r.writable && r.covers a n)
+-- The policy that refuses nothing: the run only reports its accesses.
+def allowAll (_ : Access) : Bool :=
+  true
 
--- What stays fixed during a run: the cell's words (word i is at address base + 4 i) and the regions the
--- cell may touch. Code is not in data memory: a cell cannot load or store its own words.
+-- What stays fixed during a run: the cell's words (word i is at address base + 4 i) and the policy for
+-- data accesses. Code is not in data memory: a cell cannot load or store its own words.
 structure Env where
-  base    : BitVec 64
-  code    : List (BitVec 32)
-  regions : List Region
+  base  : BitVec 64
+  code  : List (BitVec 32)
+  allow : Access → Bool
 
--- Why a run stopped. Only `fuel` is not a property of the machine: `runTo` ran out of steps.
+-- Why a run stopped.
 inductive Fault where
   | fetch       (pc : BitVec 64)                     -- PC misaligned or outside the cell's words
   | unsupported (pc : BitVec 64) (word : BitVec 32)  -- not an admitted encoding
   | reserved    (pc : BitVec 64)                     -- an instruction value the decoder never produces
-  | load        (pc addr : BitVec 64) (bytes : Nat)  -- a load outside every declared region
-  | store       (pc addr : BitVec 64) (bytes : Nat)  -- a store outside every writable region
+  | access      (pc : BitVec 64) (acc : Access)      -- a data access the policy refuses
   | spAlign     (pc sp : BitVec 64)                  -- SP used as a base while not 16-byte aligned
-  | fuel        (pc : BitVec 64)
 
 -- X{64}(r), read: register 31 reads as zero.
 def State.getX (s : State) (r : BitVec 5) : BitVec 64 :=
@@ -126,5 +148,19 @@ def map4 (f : BitVec 32 → BitVec 32) (a : BitVec 128) : BitVec 128 :=
 def zip4 (f : BitVec 32 → BitVec 32 → BitVec 32) (a b : BitVec 128) : BitVec 128 :=
   ofLanes (f (lane a 0) (lane b 0)) (f (lane a 1) (lane b 1)) (f (lane a 2) (lane b 2))
     (f (lane a 3) (lane b 3))
+
+-- Views of a state in the terms a law uses: register numbers and addresses as natural numbers.
+-- No number from 2^64 up is an address: `byteAt` is 0 there, so nothing a run does can change it.
+def State.xn (s : State) (r : Nat) : BitVec 64 :=            -- X<r>, for r = 0..30
+  s.getX (BitVec.ofNat 5 r)
+
+def State.dn (s : State) (r : Nat) : BitVec 64 :=            -- D<r>: the low half of V<r>, for r = 0..31
+  (s.getV (BitVec.ofNat 5 r)).setWidth 64
+
+def State.byteAt (s : State) (a : Nat) : BitVec 8 :=         -- the byte at address a
+  if a < 2 ^ 64 then s.mem (BitVec.ofNat 64 a) else 0
+
+def State.wordAt (s : State) (a : Nat) : BitVec 32 :=        -- the little-endian 32-bit word at a .. a+3
+  s.byteAt (a + 3) ++ s.byteAt (a + 2) ++ s.byteAt (a + 1) ++ s.byteAt a
 
 end IlkLean.A64
