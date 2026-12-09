@@ -1,13 +1,13 @@
 ---
 id: task-ilk-multifile-design
 level: low
-status: pending
+status: done
 blocked_by: []
 ---
 
 # Design the multi-file package layout
 
-Write `proto/notes/ilk-multifile-design.md`, a proposal of about one to two
+Write [`proto/notes/ilk-multifile-design.md`](../proto/notes/ilk-multifile-design.md), a proposal of about one to two
 pages, starting from [ilk/ilk.py's docstring](../ilk/ilk.py), the
 [sharing design](../proto/notes/ilk-sharing-design.md) and the stale
 [HTML spec task](task-ilk-html-spec.md) (its reading and viewer goals are
@@ -42,3 +42,25 @@ the layout specific to it. Done when the note exists and the first formal
 law and proof files have a decided home that
 [task-lawdd-bias-law](task-lawdd-bias-law.md) can use, even if the rest of
 the migration waits.
+
+## Evidence (2026-12-09)
+
+- Wrote [the design note](../proto/notes/ilk-multifile-design.md) (UNRATIFIED). Inputs read: the `ilk.py` docstring
+  and `parse`/`cell_hash`/`unit_hash`/`closure`; the sharing design; the stale HTML tasks; the lawdd task tree; Bend's
+  LAWS/PROOF README; every `proto/*.ilk/spec.ilk`; `impl/aarch64/bias.s` and `_abi.inc`.
+- Layout: `package.ilk.toml` (header, `[uses]`, `[sig]`), plus per-package `intent|law|ev|bud|cap.ilk.md`, with
+  `## <col>` sections and one fence per section that holds the old tier text byte for byte. Cell hashes are therefore
+  unchanged by conversion. Unit hashes get a one-time re-key (`unit 3`).
+- Decided homes: the formal law goes in `proto/mayaz.ilk/laws/bias.ilk.lean` (human) and the proof in
+  `proto/mayaz.ilk/impl/aarch64/bias.ilk.lean` (AI). `ilk prove` assembles them, because `.ilk.lean` files have no
+  imports. Proof ledger key: `<pkg>:<col>/<tier>@words-<16hex>`.
+- Annotations: runs of `//@` lines or `/*@ … @*/` blocks. They have only two keywords, `inv NAME: TERM` (a cut point)
+  and `region NAME: lo .. hi r|w|rw`. They bind through the DWARF line table of a `-g` reassembly, which is checked to
+  have the same `.text` words. They are stripped from the cell hash and included in the proof identity.
+- Writing the `bias.s` example showed that the cell's do-while loops write outside the frame and into row 0 when
+  `Lq = 0`, so `Lq ≥ 4` is an implicit precondition. `\cap` also still says `pre (t8103)`. Both are flagged in the
+  note for [task-lawdd-bias-law](task-lawdd-bias-law.md).
+- The note's migration step 0 needs a change outside it: the `spec.ilk` reader must skip `laws/` and
+  `impl/*/*.ilk.lean`. Today `align` would reject `bias.ilk.lean`.
+- `tools/markdown-links` ran on the note and changed nothing. Every relative link resolves. No code changed, so no
+  `align` or `check` was run.
