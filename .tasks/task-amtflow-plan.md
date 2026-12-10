@@ -14,3 +14,7 @@ Work in `proto/amtflow/` (docs only):
 - `PLAN.md`: the method (standard CFD, cited), the experiment queue, the refinement loop, what the loop may tune and what it must never tune, hardware split and budget.
 
 Done when the four documents exist, PREREG's hash is recorded here, and the builders can start from them.
+
+## Evidence
+
+- [PREREG.md](../proto/amtflow/PREREG.md) frozen 2026-12-10, sha256 `94ca1d6c37fa28021dd3227bcb7df8248ca8ace9ab4d0ec88bfa197583245a55`. The frozen file is not edited; corrections go in [PREREG-AMENDMENTS.md](../proto/amtflow/PREREG-AMENDMENTS.md).
