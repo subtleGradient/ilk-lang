@@ -4043,6 +4043,68 @@ body.wake-view .wake-side{display:block}
       var wakeCanvas=document.getElementById("wake-canvas");
       var wakeLayer=document.getElementById("wake-layer");
       var wakeOff=document.createElement("canvas");
+      /* Motion (2026-12-10). Tracers ride the material swirl u_phi =
+         v_s.r_c/r (S23.4), so near the core they lap fast and far out
+         they crawl (angular speed ~ 1/r^2). Opposite-sense pairs drift
+         together under Bjerknes attraction with Coulomb 1/d^2 (Cav. L8,
+         S37) until W+ + W- = 0 (S31.5). On-screen speeds are scaled for
+         eyes and are ours; tracers are dye, not particles of his. */
+      var WAKE_TRACERS=220, WAKE_TRAIL=9, WAKE_SPEED=2.6; /* r_c per s at the wall */
+      var wakeTracers=[], wakeAnnihT=-1, wakeImgCache=null;
+      function wakeSpawn(tr,W,H,rc,fresh){
+        var srcs=wakeSources(),x,y;
+        if(Math.random()<0.55&&srcs.length){
+          var src=srcs[(Math.random()*srcs.length)|0];
+          var rr=rc*(1.05+Math.pow(Math.random(),1.6)*4.5),th=Math.random()*Math.PI*2;
+          x=src.pos.x*W+Math.cos(th)*rr;y=src.pos.y*H+Math.sin(th)*rr;
+        }else{x=Math.random()*W;y=Math.random()*H;}
+        tr.x=x;tr.y=y;tr.n=0;tr.trail=tr.trail||new Float32Array(WAKE_TRAIL*2);
+        tr.age=fresh?Math.random()*6:0;tr.life=4+Math.random()*6;
+        tr.trail[0]=x;tr.trail[1]=y;tr.n=1;
+      }
+      function wakeVel(x,y,W,H,rc){
+        var f=wakeField(x,y,W,H,rc);
+        if(f.near&&f.near.inside)return null;
+        var k=WAKE_SPEED*rc;
+        return[f.ux*k,f.uy*k];
+      }
+      function wakeStep(dt,W,H,rc){
+        if(wakeTracers.length!==WAKE_TRACERS){
+          wakeTracers=[];for(var i=0;i<WAKE_TRACERS;i++){var t={};wakeSpawn(t,W,H,rc,true);wakeTracers.push(t);}
+        }
+        /* two half steps of midpoint RK2: steady swirl, tight orbits */
+        var h=dt/2;
+        wakeTracers.forEach(function(tr){
+          tr.age+=dt;
+          var ok=tr.age<tr.life;
+          for(var s=0;s<2&&ok;s++){
+            var v1=wakeVel(tr.x,tr.y,W,H,rc);
+            if(!v1){ok=false;break;}
+            var v2=wakeVel(tr.x+v1[0]*h/2,tr.y+v1[1]*h/2,W,H,rc);
+            if(!v2){ok=false;break;}
+            tr.x+=v2[0]*h;tr.y+=v2[1]*h;
+          }
+          if(!ok||tr.x<-20||tr.y<-20||tr.x>W+20||tr.y>H+20){wakeSpawn(tr,W,H,rc,false);return;}
+          var t=tr.trail;
+          if(tr.n<WAKE_TRAIL)tr.n++;
+          for(var k=tr.n-1;k>0;k--){t[2*k]=t[2*k-2];t[2*k+1]=t[2*k-1];}
+          t[0]=tr.x;t[1]=tr.y;
+        });
+        /* Bjerknes pull between a vortex and its anti-vortex (Q != 0) */
+        var p=WAKE_PARTICLES[wakeParticle];
+        if(wakePair&&p.Q!==0&&wakeDrag!=="anti"&&wakeDrag!=="src"){
+          var dx=(wakeSrc.x-wakeAnti.x)*W/rc,dy=(wakeSrc.y-wakeAnti.y)*H/rc;
+          var d=Math.sqrt(dx*dx+dy*dy);
+          if(d>0.15){
+            var v=Math.min(2.5,0.25+4/(d*d))*dt,step=Math.min(v,d);
+            wakeAnti={x:wakeAnti.x+dx/d*step*rc/W,y:wakeAnti.y+dy/d*step*rc/H};
+          }
+          if(d<1.4){
+            if(wakeAnnihT<0)wakeAnnihT=wakeT;
+            else if(wakeT-wakeAnnihT>3.2){wakePair=false;wakeAnnihT=-1;syncWakeControls();}
+          }else wakeAnnihT=-1;
+        }else if(!wakePair)wakeAnnihT=-1;
+      }
       function wakeSources(){
         var p=WAKE_PARTICLES[wakeParticle];
         var list=[{pos:wakeSrc,Q:p.Q,k:p.k,lobes:p.lobes,sym:p.sym,anti:false}];
@@ -4105,32 +4167,65 @@ body.wake-view .wake-side{display:block}
         /* low-res field, scaled up smooth. Outside cores: swirl speed
            (r_c/r), teal clockwise / amber counter-clockwise, pale where
            swirls cancel. Inside cores: psi = j0(kr).cos(wt). */
-        var step=4,fw=Math.ceil(W/step),fh=Math.ceil(H/step);
+        /* coarser while a pair drifts or a source is dragged: the cache misses every frame then */
+        var moving=wakeDrag==="src"||wakeDrag==="anti"||(wakePair&&WAKE_PARTICLES[wakeParticle].Q!==0&&wakePlaying);
+        var step=moving?6:4,fw=Math.ceil(W/step),fh=Math.ceil(H/step);
         if(wakeOff.width!==fw||wakeOff.height!==fh){wakeOff.width=fw;wakeOff.height=fh;}
         var octx=wakeOff.getContext("2d");
-        var img=octx.createImageData(fw,fh),data=img.data,idx=0;
-        for(var j=0;j<fh;j++)for(var i=0;i<fw;i++){
-          var f=wakeField((i+0.5)*step,(j+0.5)*step,W,H,rc),c;
-          if(f.near&&f.near.inside){
-            var ps=f.near.psi;
-            c=mix(bg,ps>=0?P.crystal:P.shattered,Math.min(1,Math.pow(Math.abs(ps),0.6))*0.9);
-          }else{
-            var a=Math.min(1,Math.pow(f.mag,0.5));
-            c=mix(bg,f.sense>=0?cw:ccw,a*0.92);
+        /* The swirl is steady, so its image is cached until a source
+           moves; only the core pixels (psi = j0(kr).cos wt) repaint
+           each frame. */
+        var key=[fw,fh,rc,dark,wakeParticle,wakePair,wakeSrc.x,wakeSrc.y,
+          wakePair?wakeAnti.x:0,wakePair?wakeAnti.y:0].join(",");
+        var C=wakeImgCache;
+        if(!C||C.key!==key){
+          var base=new Uint8ClampedArray(fw*fh*4),core=[],idx=0;
+          var k0=WAKE_PARTICLES[wakeParticle].k;
+          for(var j=0;j<fh;j++)for(var i=0;i<fw;i++){
+            var f=wakeField((i+0.5)*step,(j+0.5)*step,W,H,rc),c;
+            if(f.near&&f.near.inside){core.push(idx,j0(k0*f.near.r));c=bg;}
+            else{
+              var a=Math.min(1,Math.pow(f.mag,0.5));
+              c=mix(bg,f.sense>=0?cw:ccw,a*0.92);
+            }
+            base[idx++]=c[0];base[idx++]=c[1];base[idx++]=c[2];base[idx++]=255;
           }
-          data[idx++]=c[0];data[idx++]=c[1];data[idx++]=c[2];data[idx++]=255;
+          C=wakeImgCache={key:key,base:base,core:core,img:octx.createImageData(fw,fh)};
         }
-        octx.putImageData(img,0,0);
+        var data=C.img.data;data.set(C.base);
+        var wph=Math.cos(WAKE_PARTICLES[wakeParticle].k*0.55*wakeT);
+        for(var q=0;q<C.core.length;q+=2){
+          var ps=C.core[q+1]*wph,o=C.core[q];
+          var cc=mix(bg,ps>=0?P.crystal:P.shattered,Math.min(1,Math.pow(Math.abs(ps),0.6))*0.9);
+          data[o]=cc[0];data[o+1]=cc[1];data[o+2]=cc[2];
+        }
+        octx.putImageData(C.img,0,0);
         ctx.imageSmoothingEnabled=true;
         ctx.drawImage(wakeOff,0,0,W,H);
         var ink=dark?"#eef4f8":"#16222d";
+        /* tracers: dye carried by the swirl, fading tails */
+        ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=1.8;
+        ctx.strokeStyle=dark?"#ffffff":"#0b1620";
+        wakeTracers.forEach(function(tr){
+          if(tr.n<2)return;
+          var fade=Math.min(1,tr.age/0.6,(tr.life-tr.age)/0.8);
+          if(fade<=0)return;
+          ctx.globalAlpha=0.55*fade;
+          ctx.beginPath();ctx.moveTo(tr.trail[0],tr.trail[1]);
+          for(var k=1;k<tr.n;k++)ctx.lineTo(tr.trail[2*k],tr.trail[2*k+1]);
+          ctx.stroke();
+          ctx.globalAlpha=0.9*fade;
+          ctx.beginPath();ctx.arc(tr.trail[0],tr.trail[1],1.7,0,Math.PI*2);
+          ctx.fillStyle=ctx.strokeStyle;ctx.fill();
+        });
+        ctx.globalAlpha=1;
         /* swirl arrows: local wake direction, length by speed */
         ctx.lineWidth=2;ctx.lineCap="round";
-        for(var gy=26;gy<H-14;gy+=44)for(var gx=26;gx<W-14;gx+=44){
+        for(var gy=34;gy<H-14;gy+=66)for(var gx=34;gx<W-14;gx+=66){
           var af=wakeField(gx,gy,W,H,rc);
           if(af.near.inside||af.mag<0.035)continue;
           var len=7+13*Math.min(1,af.mag),ux=af.ux/af.mag,uy=af.uy/af.mag;
-          ctx.strokeStyle=af.sense>=0?"rgba(8,90,76,.85)":"rgba(122,74,0,.85)";
+          ctx.strokeStyle=af.sense>=0?"rgba(8,90,76,.55)":"rgba(122,74,0,.55)";
           ctx.beginPath();
           ctx.moveTo(gx-ux*len/2,gy-uy*len/2);
           ctx.lineTo(gx+ux*len/2,gy+uy*len/2);
@@ -4213,7 +4308,7 @@ body.wake-view .wake-side{display:block}
           (wakePair?"  +  anti-"+p.sym:"");
         document.getElementById("wake-sub").textContent=
           "φ "+p.phi+" · "+p.state+
-          (wakePair?". Drag the anti-vortex onto it: circulations cancel, P_shear → 0, γ out (§30.5, §31.5).":"");
+          (wakePair?". The anti-vortex drifts in (opposite swirls attract). On contact the circulations cancel, P_shear → 0, γ out (§30.5, §31.5), then it resets.":"");
         document.getElementById("wake-r").textContent=near.r.toFixed(2);
         document.getElementById("wake-env").textContent=
           near.inside?"inside core":(1/near.r).toFixed(3);
@@ -4230,7 +4325,7 @@ body.wake-view .wake-side{display:block}
         else if(near.inside&&!neck)verdict="Inside r_c: the cavitated core holds the standing wave ψ ∝ j₀(kr), sealed at kR = π. ψ is 0 on the wall and the stress peaks there, so no power leaks into the wake (Cav. L5; §31.2).";
         else if(near.inside)verdict="Inside r_c: standing wave ψ ∝ j₀(kr) at the quark-neck root kR ≈ 4.4934. The wall has zero stress but ψ ≈ −0.217, so one lobe would leak; three lobes seal it (ΣΦ_leak = 0, Cav. L5; §31.2). Lobe layout ours.";
         else if(p.Q===0)verdict="Net charge 0 (udd): the net swirl cancels, so the far wake vanishes. The ripple near the core is our sketch of the three lobes, not his.";
-        else if(wakePair)verdict="Opposite swirl senses: between the cores both streams run the same way, pressure drops, and the pair attracts (Bjerknes, Cav. L8). Here the net swirl is "+(f.mag*sqa).toFixed(4)+"c.";
+        else if(wakePair)verdict="Opposite swirl senses: between the cores both streams run the same way, pressure drops, and the pair pulls together, faster as it closes (1/d², Cav. L8; §37). Here the net swirl is "+(f.mag*sqa).toFixed(4)+"c. Drift speed on screen is ours.";
         else verdict="Steady swirl wake: u_φ = v_s·r_c/r = "+(f.mag*sqa).toFixed(4)+"c here, falling as 1/r (§23.4). A sealed core radiates nothing, so no wave travels outward (Cav. L5). Reading it as α·u_φ/c on the Shear axis is ours"+(p.lobes?", and so is the lobe ripple in that number.":".");
         document.getElementById("wake-verdict").textContent=verdict;
         var waves;
@@ -4245,8 +4340,11 @@ body.wake-view .wake-side{display:block}
       }
       function wakeFrame(ts){
         if(!wakeActive)return;
-        if(wakePlaying&&wakeLastTs)wakeT+=(ts-wakeLastTs)/1000;
+        var dt=wakePlaying&&wakeLastTs?Math.min(0.05,(ts-wakeLastTs)/1000):0;
+        wakeT+=dt;
         wakeLastTs=ts;
+        if(dt>0){var rr=plot.getBoundingClientRect();
+          if(rr.width>2&&rr.height>2)wakeStep(dt,rr.width,rr.height,wakeRcPx(rr.width,rr.height));}
         drawWake();
         if(ts-wakeReadAt>160){wakeReadAt=ts;updateWakeReadout();}
         if(wakePlaying)wakeRaf=requestAnimationFrame(wakeFrame);
@@ -4254,6 +4352,8 @@ body.wake-view .wake-side{display:block}
       }
       function wakeKick(){
         if(!wakeActive)return;
+        if(!wakeTracers.length){var kr=plot.getBoundingClientRect();
+          if(kr.width>2)wakeStep(0,kr.width,kr.height,wakeRcPx(kr.width,kr.height));}
         drawWake();updateWakeReadout();
         if(wakePlaying&&!wakeRaf){wakeLastTs=0;wakeRaf=requestAnimationFrame(wakeFrame);}
       }
@@ -4273,12 +4373,26 @@ body.wake-view .wake-side{display:block}
       document.querySelectorAll("[data-wake-particle]").forEach(function(b){
         b.addEventListener("click",function(){
           wakeParticle=b.getAttribute("data-wake-particle");
+          wakeTracers=[];wakeAnnihT=-1;wakeImgCache=null;
           syncWakeControls();wakeKick();
         });
       });
       document.getElementById("wake-pair").addEventListener("click",function(){
         wakePair=!wakePair;
-        if(wakePair){wakeAnti={x:Math.min(0.88,wakeSrc.x+0.30),y:wakeSrc.y};}
+        wakeAnnihT=-1;
+        if(wakePair){
+          var pr=plot.getBoundingClientRect(),prc=wakeRcPx(pr.width,pr.height);
+          /* start ~4.5 r_c away, on whichever side has room */
+          var best=null;
+          for(var ai=0;ai<12;ai++){
+            var ang=ai*Math.PI/6,R=4.5*prc;
+            var cx=Math.min(0.94,Math.max(0.06,wakeSrc.x+Math.cos(ang)*R/pr.width));
+            var cy=Math.min(0.90,Math.max(0.14,wakeSrc.y+Math.sin(ang)*R/pr.height));
+            var dd=Math.hypot((cx-wakeSrc.x)*pr.width,(cy-wakeSrc.y)*pr.height);
+            if(!best||dd>best.d+1)best={d:dd,x:cx,y:cy};
+          }
+          wakeAnti={x:best.x,y:best.y};
+        }
         syncWakeControls();wakeKick();
       });
       document.getElementById("wake-play").addEventListener("click",function(){
@@ -4347,7 +4461,7 @@ body.wake-view .wake-side{display:block}
         document.querySelector(".axis-top>span").textContent="Wake · cavitated vortex";
         document.querySelector(".axis-top .home").textContent="swirl u_φ = v_s·r_c/r · core ψ = j₀(kr)";
         document.getElementById("axis-bottom-note").textContent=
-          "drag source · tap = sample · Binyamin vs ours in panel";
+          "dye rides the swirl · drag source · tap = sample";
         document.getElementById("axis-bottom-label").textContent="shear wake →";
         document.getElementById("stage").setAttribute("aria-label",
           "Wake field — swirl wake and core standing wave around a draggable source");

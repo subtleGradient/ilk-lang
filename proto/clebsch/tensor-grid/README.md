@@ -15,7 +15,14 @@ What it draws, from him:
 - Charge sign is the swirl's turning sense. Opposite senses attract (Condensed §37, Cavitation Lecture 8).
 - Overlapping a vortex and its anti-vortex cancels the circulation and sends out S-waves (Condensed §30.5, §31.5).
 
-What is ours, not his: reading the wake on the app's Shear axis as `alpha u_phi / c`, which way e⁻ turns on screen, the proton and neutron lobe ripple, the colors, the core size on screen, and the slowed time.
+What moves:
+
+- Dye tracers ride the swirl. Near the core they lap fast; far out they crawl, because the angular speed falls as 1/r².
+- The core's standing wave breathes as `j0(kr) cos(wt)`.
+- Add the anti-vortex and it drifts toward the source, faster as it closes (Bjerknes attraction, Coulomb 1/d², Cavitation Lecture 8, §37). On contact the swirls cancel, S-wave rings go out, and the pair resets.
+- Pause stops all of it. With reduced motion turned on, the tab starts paused.
+
+What is ours, not his: reading the wake on the app's Shear axis as `alpha u_phi / c`, which way e⁻ turns on screen, the proton and neutron lobe ripple, the colors, the core size on screen, the dye tracers, and all on-screen speeds (the slowed time and the drift rate).
 
 The first version of the tab (commit `bd06ccb`) drew a radial push or pull with a `(r_c/r)^2` envelope and an outgoing wave outside the core. None of that is in his newest sources, so it was replaced on 2026-12-10.
 
