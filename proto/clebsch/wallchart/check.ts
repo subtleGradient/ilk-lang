@@ -1,11 +1,13 @@
 // Browser check of the interactive page in headless Chromium over the DevTools protocol.
 //   bun check.ts [BASE_URL] [SHOT_DIR]     (server must be running; default http://127.0.0.1:8793/)
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
+import { cpus, loadavg } from "node:os";
 import { join } from "node:path";
 import { launch } from "./cdp";
 import { hitMap } from "./poster";
 import { drawn } from "./data";
 import { assemblies } from "./viewer3d";
+import { liveChecks } from "./check-live";
 
 const BASE = process.argv[2] ?? "http://127.0.0.1:8793/";
 const SHOTS = process.argv[3] ?? join(import.meta.dir, "snapshots");
@@ -18,6 +20,20 @@ async function openTab() {
   return { ...t, shot: (name: string) => t.shot(join(SHOTS, name)) };
 }
 
+// How loaded the host is, and whether another process is using the GPU. The frame-rate results mean nothing on a busy host, so they are
+// reported as inconclusive there (the functional checks stay strict).
+function hostState() {
+  const cores = cpus().length;
+  let load = loadavg()[0];
+  try { load = +readFileSync("/proc/loadavg", "utf8").split(" ")[0]; } catch {}
+  let gpu = -1, procs = 0;
+  const q = Bun.spawnSync(["nvidia-smi", "--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"]);
+  if (q.exitCode === 0) gpu = +new TextDecoder().decode(q.stdout).trim().split("\n")[0];
+  const a = Bun.spawnSync(["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader"]);
+  if (a.exitCode === 0) procs = new TextDecoder().decode(a.stdout).trim().split("\n").filter(Boolean).length;
+  return { cores, load, gpu, procs };
+}
+const LOAD_LIMIT = (cores: number) => (1.5 * cores) / 4;   // a load average above this: other work is competing for the CPU
 let failures = 0;
 const check = (ok: boolean, what: string) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}`); if (!ok) failures++; };
 const map = hitMap(), half = map.side / 2;
@@ -123,8 +139,9 @@ try {
   }
   // phone turned sideways: the panel docks on the right instead of the bottom
   await m.send("Emulation.setDeviceMetricsOverride", { width: 844, height: 390, deviceScaleFactor: 3, mobile: true });
-  await Bun.sleep(600);
-  const side = await m.js(panel);
+  // under load the resize takes a while: wait for the dock rather than sleep a fixed time
+  let side = await m.js(panel);
+  for (let i = 0; i < 40 && !(side.h > side.vh * 0.9 && side.w <= side.vw * 0.51); i++) { await Bun.sleep(250); side = await m.js(panel); }
   check(side.h > side.vh * 0.9 && side.w <= side.vw * 0.51 && side.w > 150 && Math.abs(side.right - side.vw) < 4,
     `landscape phone docks the panel on the right (${side.w.toFixed(0)}×${side.h.toFixed(0)} of ${side.vw.toFixed(0)}×${side.vh.toFixed(0)})`);
   await m.shot("check-mobile-landscape.png");
@@ -228,8 +245,17 @@ try {
   // ---- frame rate per nucleon count. This browser draws with software (SwiftShader), the weakest machine there is,
   // so the limits are loose and relative: never below a steady 12 fps (the governor's floor), and a heavy nucleus may
   // not cost more than FACTOR times a light one. Before the instanced renderer SwiftShader gave 3.2 fps for 238 trefoils.
+  // the fps section draws on the real GPU (ANGLE over Vulkan) where there is one, and says which; software only as a fallback
+  const gpuBrowser = await launch(["--use-angle=vulkan", "--enable-features=Vulkan", "--ignore-gpu-blocklist", "--hide-scrollbars", "--window-size=1600,900"]);
+  const probe = await gpuBrowser.openTab();
+  await probe.send("Page.navigate", { url: BASE + "3d" });
+  await probe.until("document.readyState === 'complete'", "gpu probe");
+  const renderer: string = await probe.js(`(() => { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return 'no WebGL2'; const e = g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER); })()`);
+  await probe.close();
+  const software = /swiftshader|llvmpipe|software/i.test(renderer);
+  const hostBefore = hostState();
   async function rate(url: string, w: number, h: number) {
-    const t = await openTab();
+    const t = await gpuBrowser.openTab();
     await t.send("Page.bringToFront");
     await t.send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: false });
     await t.send("Page.navigate", { url });
@@ -246,131 +272,26 @@ try {
   const fmt = (r: Awaited<ReturnType<typeof rate>>) => `${r.fps.toFixed(1)} fps, p50 ${r.p50.toFixed(0)} ms, p95 ${r.p95.toFixed(0)} ms, rung ${r.level}, ${r.px} px wide`;
   const sizes: [string, string, string, string, string][] = [["4", "3d/4He", "3d/zoo/nuc-2-2", "4He", "5He"], ["56", "3d/56Fe", "3d/zoo/nuc-26-30", "56Fe", "57Fe"], ["238", "", "3d/zoo/nuc-92-146", "238U", "239U"]];
   const base: Record<string, number> = {};
+  const results: { A: string; kind: string; r: Awaited<ReturnType<typeof rate>> }[] = [];
   for (const [A, paper, zoo, from, to] of sizes) {
     for (const [kind, url, w, hh] of [["viewer", `${BASE}${paper || zoo}/?embed=1`, 1000, 360], ["morph", `${BASE}morph?from=${from}&to=${to}`, 1000, 600]] as const) {
       const r = await rate(url, w, hh);
       console.log(`     A=${A} ${kind}: ${fmt(r)}`);
-      if (A === "4") base[kind] = r.p50;
-      check(r.p95 <= 1000 / 12 + 30, `A = ${A} ${kind}: no frame slower than a steady 12 fps (p95 ${r.p95.toFixed(0)} ms)`);
-      if (A !== "4") check(r.p50 <= Math.max(base[kind] * 4, 1000 / 24 + 10), `A = ${A} ${kind}: ${A} trefoils cost at most 4x the light nucleus, or a steady 24 fps (p50 ${r.p50.toFixed(0)} ms vs ${base[kind].toFixed(0)} ms)`);
+      results.push({ A, kind, r });
     }
   }
+  await gpuBrowser.close();
+  const hostAfter = hostState();
+  const busy = Math.max(hostBefore.load, hostAfter.load) > LOAD_LIMIT(hostBefore.cores) || hostBefore.gpu > 25 || hostAfter.gpu > 25 || hostBefore.procs > 0 || hostAfter.procs > 0;
+  const where = `${renderer}${software ? " (software)" : ""}; load ${hostBefore.load.toFixed(1)} → ${hostAfter.load.toFixed(1)} on ${hostBefore.cores} cores, GPU ${hostBefore.gpu < 0 ? "n/a" : hostBefore.gpu + "% → " + hostAfter.gpu + "%"}, ${Math.max(hostBefore.procs, hostAfter.procs)} other GPU process(es)`;
+  console.log(`     frame rates from ${where}`);
+  if (busy) console.log(`INCONCLUSIVE: host loaded, so the frame-rate results above are reported and not judged (limit: load ${LOAD_LIMIT(hostBefore.cores).toFixed(1)}, GPU 25 %, no other GPU process)`);
+  else for (const { A, kind, r } of results) {
+    check(r.p95 <= 1000 / 12 + 30, `A = ${A} ${kind}: no frame slower than a steady 12 fps (p95 ${r.p95.toFixed(0)} ms; ${renderer})`);
+    if (A !== "4") { const b0 = results.find((x) => x.A === "4" && x.kind === kind)!.r.p50; check(r.p50 <= Math.max(b0 * 4, 1000 / 24 + 10), `A = ${A} ${kind}: ${A} trefoils cost at most 4x the light nucleus, or a steady 24 fps (p50 ${r.p50.toFixed(0)} ms vs ${b0.toFixed(0)} ms)`); }
+  }
 
-  // ---- /live: the real-time simulation. This browser has no WebGPU adapter, so it runs the CPU fallback
-  const lv = await openTab();
-  await lv.send("Page.bringToFront");
-  await lv.send("Page.navigate", { url: BASE + "live/4He?noise=0&kstr=3" });
-  await lv.until("window.live?.ready && live.relaxing() === 0 && live.stats.steps > 10", "/live to relax and run");
-  check(await lv.js("live.stats.engine") === "CPU", `/live/4He runs the CPU fallback without WebGPU (${await lv.js("live.stats.reason")})`);
-  check(await lv.js("live.sys().A === 4 && live.stats.model === 'spec'"), "/live/4He has 4 trefoils and runs the SPEC.md model");
-  const w = (js: string) => lv.js(`(() => { const ks = live.knots(); return ${js}; })()`);
-  const rest = await w("Math.max(...ks.map((k) => Math.hypot(...k.w)))");
-  check(rest < 0.01, `after the relaxation, with no noise, nothing turns visibly (largest |w| ${rest.toExponential(1)} c/fm)`);
-  const t1 = await lv.js("live.stats.simTime");
-  // a click on a trefoil, with a real mouse event at the knot's place on screen
-  await lv.js("live.camera(0.5, -0.95)");
-  await Bun.sleep(200);
-  const [cx, cy] = await lv.js("live.screenOf(0)");
-  for (const type of ["mousePressed", "mouseReleased"]) await lv.send("Input.dispatchMouseEvent", { type, x: cx, y: cy, button: "left", clickCount: 1 });
-  await lv.until("live.stats.kicks >= 1", "the click to kick");
-  check(true, "a mouse click on a trefoil kicks it");
-  await Bun.sleep(2500);
-  check(await lv.js("live.stats.simTime") > t1, "the simulation advances");
-  const wn = await w("live.sys().pairs.filter(([i, j]) => i === 0 || j === 0).map(([i, j]) => Math.hypot(...ks[i === 0 ? j : i].w))");
-  check(wn.length > 0 && wn.every((x: number) => x > Math.max(4 * rest, 3e-3)), `the kick changes the neighbours' angular velocity (${wn.map((x: number) => x.toFixed(4)).join(", ")} c/fm, from at most ${rest.toExponential(1)})`);
-  // an orbit drag must not kick
-  const kicks = await lv.js("live.stats.kicks");
-  await lv.send("Input.dispatchMouseEvent", { type: "mousePressed", x: cx, y: cy, button: "left", clickCount: 1 });
-  await lv.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: cx + 60, y: cy + 10, button: "left" });
-  await lv.send("Input.dispatchMouseEvent", { type: "mouseReleased", x: cx + 60, y: cy + 10, button: "left", clickCount: 1 });
-  await Bun.sleep(200);
-  check(await lv.js("live.stats.kicks") === kicks, "dragging to orbit does not kick");
-  // noise makes everything move
-  await lv.js("document.querySelector('#reset').click()");
-  await lv.js("document.querySelector('#noise').value = 1");
-  await Bun.sleep(1500);
-  check(await w("ks.every((k) => Math.hypot(...k.w) > 1e-4)"), "the noise slider jiggles every trefoil");
-  await lv.shot("check-live-4He.png");
-  check(lv.errors.length === 0, `no errors on /live (CPU) ${lv.errors.join(" | ")}`);
-  // the placeholder model, a larger nucleus, and the 404
-  await lv.send("Page.navigate", { url: BASE + "live/12C?model=placeholder" });
-  await lv.until("window.live?.ready && live.stats.steps > 20", "12C placeholder");
-  check(await lv.js("live.sys().A === 12 && live.stats.model === 'placeholder'"), "/live/12C?model=placeholder runs the placeholder model");
-  check((await fetch(BASE + "live/NoSuchNuclide")).status === 404, "/live/<unknown> is a 404");
-  check((await (await fetch(BASE + "live/he4")).text()).includes("window.LIVE"), "/live/he4 is accepted too");
-  // phone: a tap kicks, and the browser's own pinch zoom still works
-  await lv.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-  await lv.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
-  await lv.send("Page.navigate", { url: BASE + "live/4He?noise=0" });
-  await lv.until("window.live?.ready && live.relaxing() === 0 && live.stats.steps > 10", "/live on a phone");
-  await lv.js("live.camera(0.5, -0.95)");
-  await Bun.sleep(300);
-  const [tx, ty] = await lv.js("live.screenOf(1).map((v) => v)");
-  const pt = (type: string) => lv.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: tx, y: ty }] });
-  await pt("touchStart"); await Bun.sleep(50); await pt("touchEnd");
-  await lv.until("live.stats.kicks >= 1", "the tap to kick");
-  check(true, "a tap on a trefoil kicks it on a phone");
-  await lv.send("Input.synthesizePinchGesture", { x: 195, y: 400, scaleFactor: 2.5 });
-  await Bun.sleep(900);
-  check(await lv.js("visualViewport.scale > 1.5"), "pinch zooms /live natively");
-  await lv.shot("check-live-phone.png");
-  check(lv.errors.length === 0, `no errors on /live (phone) ${lv.errors.join(" | ")}`);
-  await lv.close();
-  // the links to the simulation
-  const has = async (path: string, needle: string) => (await (await fetch(BASE + path)).text()).includes(needle);
-  check(await has("nuclide/nuc-6-6/", 'href="../../live/12C"'), "the nuclide page links to /live/12C");
-  check(await has("3d/12C/", 'href="/live/12C"'), "the 3D page of 12C links to its simulation");
-  check(await has("3d", 'href="/live/4He"'), "/3d links to a simulation");
-
-  // ---- /live on the GPU, where this machine has WebGPU (software Vulkan or a real GPU); skipped, not failed, where it has none
-  const gbrowser = await launch(["--use-angle=vulkan", "--enable-features=Vulkan", "--enable-unsafe-webgpu", "--ignore-gpu-blocklist", "--window-size=1000,700"]);
-  try {
-    const gt = await gbrowser.openTab();
-    await gt.send("Page.bringToFront");
-    await gt.send("Page.navigate", { url: BASE + "live/12C?replicas=64&noise=0.5" });
-    await gt.until("window.live?.ready", "/live with WebGPU flags");
-    if (await gt.js("live.stats.engine") !== "WebGPU") console.log(`skip /live GPU checks: no WebGPU here (${await gt.js("live.stats.reason")})`);
-    else {
-      await gt.until("live.relaxing() === 0 && live.stats.steps > 50", "the GPU simulation");
-      check(await gt.js("live.stats.replicas") === 64, "/live runs 64 copies on the GPU");
-      await Bun.sleep(2000);
-      check(await gt.js("live.stats.ensembleSd") > 0, `the copies differ with noise (lockstep spread ${(await gt.js("live.stats.ensembleSd")).toFixed(3)})`);
-      for (const model of ["spec", "placeholder"]) {
-        const r = await gt.send("Runtime.evaluate", { expression: `live.selfTest(100, 0.3, '${model}')`, awaitPromise: true, returnByValue: true }).then((x: any) => x.result.value);
-        check(r.gpu && r.maxDiff < 2e-3 * r.scale, `the GPU and CPU steps agree for ${model} (max difference ${r.maxDiff?.toExponential(1)} of ${r.scale?.toFixed(1)} after 100 steps)`);
-      }
-      // start-up: the main thread never waits for physics (no long task over 50 ms), with and without a cached relaxed placement
-      const probe = `window.__long = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__long.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: "longtask", buffered: true });`;
-      for (const [what, query] of [["on the GPU, relaxing in the worker", "live/12C?cache=0"], ["on the CPU fallback, relaxing in the worker", "live/4He?cpu=1&cache=0"], ["with the default start", "live/4He"]]) {
-        const st = await gbrowser.openTab();
-        await st.send("Page.addScriptToEvaluateOnNewDocument", { source: probe });
-        await st.send("Page.navigate", { url: BASE + query });
-        await st.until("window.live?.ready", `/live start-up ${what}`);
-        let bar = false;
-        for (let i = 0; i < 150 && !(await st.js("live.relaxing() === 0 && live.stats.steps > 20")); i++) { if (await st.js("document.getElementById('relaxbar').style.display === 'block'")) bar = true; await Bun.sleep(100); }
-        await Bun.sleep(1500);
-        const long = await st.js("window.__long");
-        check(await st.js("live.relaxing() === 0 && live.stats.steps > 20"), `start-up ${what}: the simulation runs`);
-        if (query.includes("cache=0")) check(bar && (await st.js("live.stats.startLabel")).includes("relaxed in your browser"), `start-up ${what}: shows a progress bar, then says it relaxed here`);
-        check(long.every((x: number[]) => x[1] <= 50), `start-up ${what}: no long task over 50 ms on the main thread (${long.length ? long.map((x: number[]) => x[1] + " ms").join(", ") : "none"})`);
-        check(st.errors.length === 0, `start-up ${what}: no errors ${st.errors.join(" | ")}`);
-        await st.close();
-      }
-      const cached = (await fetch(BASE + "live/relaxed/nuc-2-1.json")).ok;
-      if (cached) {
-        const st = await gbrowser.openTab();
-        await st.send("Page.navigate", { url: BASE + "live/3He" });
-        await st.until("window.live?.ready && live.relaxing() === 0", "3He from the cache");
-        check((await st.js("live.stats.startLabel")).includes("relaxed by us"), "a cached relaxed placement is used and labelled (3He)");
-        await st.close();
-      } else console.log("skip the cached-start check: data/live-relaxed has no 3He");
-      await gt.js("live.kick(0)");
-      await gt.until("live.stats.kicks >= 1", "a kick on the GPU");
-      await Bun.sleep(800);
-      await gt.shot(join(SHOTS, "check-live-gpu.png"));
-    }
-    check(gt.errors.length === 0, `no errors on /live (GPU) ${gt.errors.join(" | ")}`);
-  } finally { await gbrowser.close(); }
+  await liveChecks({ BASE, SHOTS, check, openTab });
 
   // ---- without WebGL the viewer shows the captured picture
   const bare = await launch(["--disable-gpu", "--disable-3d-apis"]);

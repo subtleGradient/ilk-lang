@@ -12,7 +12,7 @@ import { HERE, drawn, inputsKey, nuclides, paperPath, plateIds } from "./data";
 import { GLYPHS, glyphsStale, MANIFEST, zooStale } from "./glyphs";
 import { ZOO_GLYPHS, zooIndex, zooManifest, zooShapeText } from "./zooData";
 import { available, CLIENT, morphNucleus, morphPage } from "./morph";
-import { LIVE_CLIENT, LIVE_SIM, LIVE_WORKER, livePage, relaxedText } from "./live";
+import { ansatzText, LIVE_CLIENT, LIVE_SIM, LIVE_WORKER, livePage, relaxedText } from "./live";
 import { canvasPage, helpPage, nuclidePage, resolve } from "./pages";
 import { chart } from "./poster";
 import { assemblies, assemblyId, assemblyPage, TREFOILGL, trefoilPage, zooPage } from "./viewer3d";
@@ -268,6 +268,8 @@ function handle(req: Request): Response {
     if (path === "/live.js") return reply(req, readFileSync(LIVE_CLIENT, "utf8"), "text/javascript");
     if (path === "/live.sim.js") return reply(req, readFileSync(LIVE_SIM, "utf8"), "text/javascript");
     if (path === "/live.worker.js") return reply(req, readFileSync(LIVE_WORKER, "utf8"), "text/javascript");
+    const ansatz = path.match(/^\/live\/ansatz\/(nuc-\d+-\d+)\.json$/);
+    if (ansatz) { const text = ansatzText(ansatz[1]); return text ? reply(req, text, "application/json") : notFound(); }
     const relaxed = path.match(/^\/live\/relaxed\/(nuc-\d+-\d+)\.json$/);
     if (relaxed) { const text = relaxedText(relaxed[1]); return text ? reply(req, text, "application/json") : notFound(); }
     const live = path.match(/^\/live\/([A-Za-z0-9-]+)\/?$/);

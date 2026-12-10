@@ -36,7 +36,13 @@ export async function launch(flags: string[]) {
     await send("Runtime.enable");
     await send("Log.enable");
     await send("Page.enable");
-    const js = async (expression: string) => (await send("Runtime.evaluate", { expression, returnByValue: true })).result.value;
+    // a page that is in the middle of navigating answers "Inspected target navigated or closed": ask again a moment later
+    const js = async (expression: string) => {
+      for (let i = 0; ; i++) {
+        try { return (await send("Runtime.evaluate", { expression, returnByValue: true })).result.value; }
+        catch (e) { if (i >= 8 || !/navigated or closed|Cannot find context/.test(String(e))) throw e; await Bun.sleep(250); }
+      }
+    };
     const until = async (expression: string, what: string) => {
       for (let i = 0; i < 150; i++) { if (await js(expression)) return; await Bun.sleep(100); }
       throw new Error(`timed out waiting for ${what}${errors.length ? `: ${errors.join(" | ")}` : ""}`);

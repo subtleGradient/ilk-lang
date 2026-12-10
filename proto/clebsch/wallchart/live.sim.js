@@ -18,6 +18,20 @@ const CB = 216;        // `consts`: station templates take vec4 0..215 (LOC then
 const NS = 18, NT = 3; // stations per curve, spin phases averaged (Module 02)
 
 const MODELS = {
+  // SPEC draft 2 (dynamics/SPEC.md section 11): the default scene is his exact placement with the synchronous spin drawn, nothing
+  // else of ours. Where his own ansatz has modes (only 4He so far) the nucleus jiggles in those; elsewhere it stands still.
+  static: {
+    id: "static", kind: "static", h: 0.02, sps: 300, spinFull: 0.08,
+    title: "his placement, static (spin drawn)",
+    label: "His placement exactly (the paper's default architecture) with the synchronous spin R·R_z(ω_s t) drawn, and nothing moving: this nucleus has no ansatz modes yet (SPEC draft 2 §10: only ⁴He so far), and running free dynamics from his placement would not be his nucleus. Kicks and noise do nothing here.",
+    temp: (s) => 5 * s * s, gamma: (d) => 0.04 * d, gear: (g) => 25 * g, kickV: 0.05, kickW: 0.05,
+  },
+  ansatz: {
+    id: "ansatz", kind: "ansatz", h: 0.02, sps: 300, spinFull: 0.08,
+    title: "his ansatz modes, his V (⁴He)",
+    label: "⁴He's motion inside his own parametrisation (Module 02's ⁴He seed, l.224-241): the superposition of the three small-oscillation modes of his V at his optimum, ħω = 248, 428 and 506 MeV (dynamics/receipts/he4_ansatz.json), amplitude √T/ω per mode with the noise knob as T and random phases, the synchronous spin drawn. The displacements are tiny (≈0.004 fm at T = 0.6 MeV) and are drawn enlarged by the 'motion ×' control. A kick adds energy to the modes. OURS: the noise and kick mapping, the damping of kicks; his: V, the ansatz, the modes.",
+    temp: (s) => 5 * s * s, gamma: (d) => 0.04 * d, gear: (g) => 25 * g, kickV: 0.05, kickW: 0.05,
+  },
   placeholder: {
     id: "placeholder", kind: "ph", h: 0.005, sps: 200, spinFull: 1.5,
     title: "placeholder-v0 (OURS, artistic)",
@@ -28,12 +42,13 @@ const MODELS = {
   },
   spec: {
     id: "spec", kind: "spec", h: 0.02, sps: 300, spinFull: 0.08,
-    title: "SPEC draft 1 (dynamics/SPEC.md port)",
+    title: "free: his V without his constraints (relaxes away from his layout)",
     // dyn.py (2026-12-09 09:30) has two choices that SPEC.md draft 1 lacks: the Pauli stand-in kappa = 1 in cS and a gear
     // friction shell of 2.0 (SPEC.md: 1.5). We follow dyn.py, the code the receipts come from, and say so on the page.
-    label: "SPEC draft 1 port: gyrostats on Module 02's pair potential V (18 stations x 3 spin phases), soft wall, BAOAB with exact gyrostat drift, Langevin bath in MeV, units fm, c, MeV. OURS: wall, friction, bath, kicks. Includes dyn.py's Pauli stand-in (kappa = 1) and friction shell 2.0 rt, newer than SPEC.md.",
+    label: "Free dynamics, an opt-in: gyrostats on Module 02's pair potential V (18 stations × 3 spin phases) started from his placement, with none of his constraints. His placements are not equilibria of his V under his contact rule (forces of 40–470 MeV/fm remain, SPEC §9), so this RELAXES AWAY from his layout, toward the compact clump that static V favours and Module 04 rejects. It shows what his V does when his ansatz is lifted; it is not his nucleus. Soft wall, BAOAB with exact gyrostat drift, Langevin bath in MeV, units fm, c, MeV. OURS: wall, friction, bath, kicks. The Pauli stand-in (?pauli=1) and the tether (?tether=1) are OURS debug flags, off.",
     temp: (s) => 5 * s * s, gamma: (d) => 0.04 * d, gear: (g) => 25 * g, kickV: 0.05, kickW: 0.05,
-    kw: 2000, pauli: 1, rcut: 8, relaxTime: 60, relaxGamma: 0.5,
+    kw: 2000, pauli: 0, rcut: 8, relaxTime: 60, relaxGamma: 0.5,
+    tetX: 3000, tetR: 1000,   // SPEC 3.7, the optional hold on the placement (OURS, artistic)
   },
 };
 
@@ -183,7 +198,7 @@ struct Params {
   nA: u32, nK: u32, nR: u32, step: u32,
   kickKnot: i32, kickId: u32, ema: f32, kw: f32,
   kickV: f32, kickW: f32, pauli: f32, gGear: f32,
-  nC: u32, spinOn: f32, pad0: f32, pad1: f32,
+  nC: u32, spinOn: f32, tetX: f32, tetR: f32,
 };
 const SW: u32 = ${SW}u;
 const CB: u32 = ${CB}u;
@@ -389,6 +404,12 @@ fn sIntegrate(@builtin(global_invocation_id) gid: vec3u) {
   var F = vec3f(0.0); var tau = vec3f(0.0);
   for (var k = 0u; k < P.nK; k++) { let n = g * P.nK + k; F += pout[2u * n].xyz; tau += pout[2u * n + 1u].xyz; }
   let s0 = sIn[SW * g]; var q = sIn[SW * g + 1u];
+  if (P.tetX > 0.0 || P.tetR > 0.0) {   // SPEC 3.7: F = -kx (x - x0), tau = -kr/2 vee(M - M^T) = -2 kr w v for M = R R0^T, qe = (w, v)
+    let c0 = consts[CB + 4u * i]; let q0 = consts[CB + 4u * i + 1u];
+    let qe = qmul(q, qconj(q0));
+    F += -P.tetX * (s0.xyz - c0.xyz);
+    tau += -2.0 * P.tetR * qe.x * qe.yzw;
+  }
   var p = M * sIn[SW * g + 2u].xyz; var L = sIn[SW * g + 4u].xyz; var x = s0.xyz;
   let h = P.dt;
   p += h * F; L += h * tau;
@@ -417,7 +438,7 @@ fn sIntegrate(@builtin(global_invocation_id) gid: vec3u) {
 fn observeSpec(@builtin(global_invocation_id) gid: vec3u) {
   let rep = gid.x;
   if (rep >= P.nR) { return; }
-  var ke = 0.0; var pe = 0.0; var num = 0.0; var den = 0.0; var sp = 0.0;
+  var ke = 0.0; var pe = 0.0; var te = 0.0; var num = 0.0; var den = 0.0; var sp = 0.0;
   for (var i = 0u; i < P.nA; i++) {
     let g = rep * P.nA + i;
     let kc = kcon(i); let S = kc.w * P.spinOn;
@@ -434,12 +455,17 @@ fn observeSpec(@builtin(global_invocation_id) gid: vec3u) {
       }
     }
     for (var k = 0u; k < P.nK; k++) { pe += pout[2u * (g * P.nK + k)].w; }
+    if (P.tetX > 0.0 || P.tetR > 0.0) {
+      let c0 = consts[CB + 4u * i]; let q0 = consts[CB + 4u * i + 1u]; let qe = qmul(sIn[SW * g + 1u], qconj(q0)); let dx = sIn[SW * g].xyz - c0.xyz;
+      te += 0.5 * P.tetX * dot(dx, dx) + 2.0 * P.tetR * (1.0 - qe.x * qe.x);
+    }
   }
   let c = select(0.0, num / den, den > 1e-9);
   obs[8u * rep] = ke; obs[8u * rep + 1u] = c;
   obs[8u * rep + 2u] = mix(obs[8u * rep + 2u], c, P.ema);
   obs[8u * rep + 3u] = sp / f32(P.nA);
   obs[8u * rep + 4u] = pe;
+  obs[8u * rep + 5u] = te;
 }
 `;
 
@@ -665,6 +691,13 @@ function jsSpecIntegrate(sIn, sOut, pout, rep, i, P, sys) {
   let Fx = 0, Fy = 0, Fz = 0, tx = 0, ty = 0, tz = 0;
   for (let k = 0; k < P.nK; k++) { const o = 8 * (gi * P.nK + k); Fx += pout[o]; Fy += pout[o + 1]; Fz += pout[o + 2]; tx += pout[o + 4]; ty += pout[o + 5]; tz += pout[o + 6]; }
   qs[0] = sIn[g + 4]; qs[1] = sIn[g + 5]; qs[2] = sIn[g + 6]; qs[3] = sIn[g + 7];
+  if (P.tetX > 0 || P.tetR > 0) {
+    const cb = 4 * (CB + 4 * i), a0 = C[cb + 4], ax = -C[cb + 5], ay = -C[cb + 6], az = -C[cb + 7];       // conj(q0)
+    const ew = qs[0] * a0 - qs[1] * ax - qs[2] * ay - qs[3] * az, ex = qs[0] * ax + qs[1] * a0 + qs[2] * az - qs[3] * ay;
+    const ey = qs[0] * ay - qs[1] * az + qs[2] * a0 + qs[3] * ax, ez = qs[0] * az + qs[1] * ay - qs[2] * ax + qs[3] * a0;
+    Fx -= P.tetX * (sIn[g] - C[cb]); Fy -= P.tetX * (sIn[g + 1] - C[cb + 1]); Fz -= P.tetX * (sIn[g + 2] - C[cb + 2]);
+    tx -= 2 * P.tetR * ew * ex; ty -= 2 * P.tetR * ew * ey; tz -= 2 * P.tetR * ew * ez;
+  }
   ps[0] = M * sIn[g + 8] + h * Fx; ps[1] = M * sIn[g + 9] + h * Fy; ps[2] = M * sIn[g + 10] + h * Fz;
   Ls[0] = sIn[g + 16] + h * tx; Ls[1] = sIn[g + 17] + h * ty; Ls[2] = sIn[g + 18] + h * tz;
   let x = sIn[g], y = sIn[g + 1], z = sIn[g + 2];
@@ -702,7 +735,7 @@ function jsSpecIntegrate(sIn, sOut, pout, rep, i, P, sys) {
   sOut[g + 16] = Ls[0]; sOut[g + 17] = Ls[1]; sOut[g + 18] = Ls[2]; sOut[g + 19] = 0;
 }
 function jsObserveSpec(S, pout, rep, P, sys, obs) {
-  let ke = 0, pe = 0, num = 0, den = 0, sp = 0;
+  let ke = 0, pe = 0, te = 0, num = 0, den = 0, sp = 0;
   const C = sys.consts;
   for (let i = 0; i < P.nA; i++) {
     const g = IDX(rep, i, P.nA), gi = rep * P.nA + i, M = C[4 * (CB + 4 * i + 2)], Sx = C[4 * (CB + 4 * i + 2) + 3] * P.spinOn;
@@ -716,9 +749,14 @@ function jsObserveSpec(S, pout, rep, P, sys, obs) {
       if (j > i) { const gj = IDX(rep, j, P.nA); num += wx * S[gj + 12] + wy * S[gj + 13] + wz * S[gj + 14]; den += wl * Math.hypot(S[gj + 12], S[gj + 13], S[gj + 14]); }
     }
     for (let k = 0; k < P.nK; k++) pe += pout[8 * (gi * P.nK + k) + 3];
+    if (P.tetX > 0 || P.tetR > 0) {
+      const cb = 4 * (CB + 4 * i), a0 = C[cb + 4], ax = -C[cb + 5], ay = -C[cb + 6], az = -C[cb + 7];
+      const ew = qs[0] * a0 - qs[1] * ax - qs[2] * ay - qs[3] * az;
+      te += 0.5 * P.tetX * ((S[g] - C[cb]) ** 2 + (S[g + 1] - C[cb + 1]) ** 2 + (S[g + 2] - C[cb + 2]) ** 2) + 2 * P.tetR * (1 - ew * ew);
+    }
   }
   const c = den > 1e-9 ? num / den : 0, o = 8 * rep;
-  obs[o] = ke; obs[o + 1] = c; obs[o + 2] += P.ema * (c - obs[o + 2]); obs[o + 3] = sp / P.nA; obs[o + 4] = pe;
+  obs[o] = ke; obs[o + 1] = c; obs[o + 2] += P.ema * (c - obs[o + 2]); obs[o + 3] = sp / P.nA; obs[o + 4] = pe; obs[o + 5] = te;
 }
 
 // ================================================================== quaternions and the system
@@ -757,7 +795,7 @@ function buildSystem(nuc, model) {
   const mean = [0, 1, 2].map((i) => T.reduce((s, t) => s + t.centre[i], 0) / A);
   const parts = T.map((t) => ({ kind: t.kind, c: t.centre.map((x, i) => x - mean[i]), q: quatOf(t.frame), b: t.b_u, scale: t.scale_fm, rt: t.r_t_fm }));
   const contact = neighbourLists(parts, DCUT, KMAX);               // touching pairs: the lockstep indicator and the contact lines
-  const inter = model.kind === "ph" ? contact : neighbourLists(parts, model.rcut, 48);
+  const inter = model.kind !== "spec" ? contact : neighbourLists(parts, model.rcut, 48);
   const consts = new Float32Array((CB + 4 * A) * 4);
   kc.loc.forEach((v, n) => consts.set(v, 4 * n)); kc.tan.forEach((v, n) => consts.set(v, 4 * (108 + n)));
   const init = new Float32Array(A * SW * 4);
@@ -778,7 +816,7 @@ function makeParams(model) {
   return {
     dt: model.h, kPos: model.kPos ?? 0, kTilt: model.kTilt ?? 0, kSpin: model.kSpin ?? 0, gV: 0.6, gW: 0.6, mu: 6, kc: model.kc ?? 0, temp: 0.25, inertia: model.inertia ?? 1,
     dcut: DCUT, dfull: DFULL, nA: 0, nK: 0, nR: 1, step: 0, kickKnot: -2, kickId: 0, ema: 0.05, kw: model.kw ?? 0,
-    kickV: model.kickV, kickW: model.kickW, pauli: model.pauli ?? 0, gGear: 0, nC: 0, spinOn: 1,
+    kickV: model.kickV, kickW: model.kickW, pauli: model.pauli ?? 0, gGear: 0, nC: 0, spinOn: 1, tetX: 0, tetR: 0, exag: 1,
   };
 }
 const PSTRIDE = 256, PBYTES = 112;
@@ -788,10 +826,107 @@ function packParams(p, out, at) {
   u[12] = p.nA; u[13] = p.nK; u[14] = p.nR; u[15] = p.step;
   n[16] = p.kickKnot; u[17] = p.kickId; f[18] = p.ema; f[19] = p.kw;
   f[20] = p.kickV; f[21] = p.kickW; f[22] = p.pauli; f[23] = p.gGear;
-  u[24] = p.nC; f[25] = p.spinOn;
+  u[24] = p.nC; f[25] = p.spinOn; f[26] = p.tetX; f[27] = p.tetR;
 }
 
 // ================================================================== engines
+function setConsts(sys, c, q) {
+  for (let i = 0; i < sys.A; i++) {
+    const b = 4 * (CB + 4 * i);
+    sys.consts[b] = c[3 * i]; sys.consts[b + 1] = c[3 * i + 1]; sys.consts[b + 2] = c[3 * i + 2];
+    sys.consts[b + 4] = q[4 * i]; sys.consts[b + 5] = q[4 * i + 1]; sys.consts[b + 6] = q[4 * i + 2]; sys.consts[b + 7] = q[4 * i + 3];
+  }
+}
+
+/** His own ansatz, analytically: x = x_eq + sum_k q_k vec_k, rotations through exp([sum_k q_k dtheta_k]x), q_k = sqrt(T)/w_k sin(w_k t + phi) plus the
+ *  kicked part of each mode (an exactly rotating, damped oscillator). No integration: nothing can drift from his layout. No modes: a static scene. */
+class AnsatzEngine {
+  constructor(sys, R, ansatz) {
+    this.kind = "analytic"; this.sys = sys; this.R = R; this.model = sys.model; this.busy = false;
+    this.modes = (ansatz?.modes ?? []).map((m) => ({ w: Math.sqrt(m.omega2), vec: Float64Array.from(m.vec.flat()), hw: m.hbar_omega_MeV }));
+    const nm = this.modes.length, A = sys.A;
+    this.phi = new Float64Array(R * nm).map((_, n) => TAU * u01(pcg((Math.imul(n + 1, 2654435761) ^ 0x5bd1e995) >>> 0)));
+    this.kickState = new Float64Array(2 * nm);       // per mode: u = q and w = qdot / omega of the kicked part (the same in every copy)
+    this.view = new Float32Array(A * SW * 4); this.obs = new Float32Array(R * 8);
+    this.T = 0.6; this.exag = 1; this.reset();
+  }
+  reset(init) {
+    if (init) this.sys.init = init;
+    this.t = 0; this.kickState.fill(0); this.obs.fill(0); this.view.set(this.sys.init); this.busy = false;
+  }
+  setLayout() {}
+  advance(n, p, kick) {
+    const sys = this.sys, nm = this.modes.length, dt = n * p.dt;
+    this.T = Math.max(0, p.temp); this.exag = p.exag ?? 1;
+    const decay = Math.exp(-p.gV * dt);
+    for (let k = 0; k < nm; k++) {
+      const th = this.modes[k].w * dt, c = Math.cos(th), s = Math.sin(th), u = this.kickState[2 * k], w = this.kickState[2 * k + 1];
+      this.kickState[2 * k] = (u * c + w * s) * decay; this.kickState[2 * k + 1] = (-u * s + w * c) * decay;
+    }
+    this.t += dt;
+    if (kick && nm) this.applyKick(kick, p);
+    this.compute(p);
+    return n;
+  }
+  /** a push (momentum M dv) and a twist (angular momentum I3 dw about the knot's own axis), projected on the modes */
+  applyKick(kick, p) {
+    const C = this.sys.consts, A = this.sys.A, g = [0, 0, 0], init = this.sys.init;
+    for (let i = 0; i < A; i++) {
+      if (kick.knot !== -1 && kick.knot !== i) continue;
+      const M = C[4 * (CB + 4 * i + 2)], I3 = C[4 * (CB + 4 * i + 2) + 2];
+      gvec(0xC1C1, i, 0, kick.id, g);
+      const n = Math.hypot(g[0] + 1e-9, g[1], g[2]), dv = [p.kickV * (g[0] + 1e-9) / n, p.kickV * g[1] / n, p.kickV * g[2] / n];
+      const sg = gauss(0xC1C1, i * 8 + 3, kick.id) >= 0 ? 1 : -1, q = init.subarray(i * SW * 4 + 4, i * SW * 4 + 8);
+      const e3 = [2 * (q[1] * q[3] + q[0] * q[2]), 2 * (q[2] * q[3] - q[0] * q[1]), 1 - 2 * (q[1] * q[1] + q[2] * q[2])];
+      for (let k = 0; k < this.modes.length; k++) {
+        const v = this.modes[k].vec, o = 6 * i;
+        const dq = M * (dv[0] * v[o] + dv[1] * v[o + 1] + dv[2] * v[o + 2]) + I3 * p.kickW * sg * (e3[0] * v[o + 3] + e3[1] * v[o + 4] + e3[2] * v[o + 5]);
+        this.kickState[2 * k + 1] += dq / this.modes[k].w;
+      }
+    }
+  }
+  compute(p) {
+    const sys = this.sys, A = sys.A, nm = this.modes.length, R = this.R, init = sys.init, q = new Float64Array(nm), qd = new Float64Array(nm);
+    for (let r = 0; r < R; r++) {
+      let ke = 0, pe = 0;
+      for (let k = 0; k < nm; k++) {
+        const m = this.modes[k], a = Math.sqrt(this.T) / m.w, ph = m.w * this.t + this.phi[r * nm + k];
+        q[k] = a * Math.sin(ph) + this.kickState[2 * k]; qd[k] = a * m.w * Math.cos(ph) + m.w * this.kickState[2 * k + 1];
+        ke += 0.5 * qd[k] * qd[k]; pe += 0.5 * m.w * m.w * q[k] * q[k];
+      }
+      const om = new Float64Array(3 * A);
+      for (let i = 0; i < A; i++) {
+        let dx = 0, dy = 0, dz = 0, tx = 0, ty = 0, tz = 0, vx = 0, vy = 0, vz = 0, wx = 0, wy = 0, wz = 0;
+        for (let k = 0; k < nm; k++) {
+          const v = this.modes[k].vec, o = 6 * i;
+          dx += q[k] * v[o]; dy += q[k] * v[o + 1]; dz += q[k] * v[o + 2]; tx += q[k] * v[o + 3]; ty += q[k] * v[o + 4]; tz += q[k] * v[o + 5];
+          vx += qd[k] * v[o]; vy += qd[k] * v[o + 1]; vz += qd[k] * v[o + 2]; wx += qd[k] * v[o + 3]; wy += qd[k] * v[o + 4]; wz += qd[k] * v[o + 5];
+        }
+        om[3 * i] = wx; om[3 * i + 1] = wy; om[3 * i + 2] = wz;
+        if (r === 0) {
+          const g = i * SW * 4, e = this.exag, th = Math.hypot(tx, ty, tz) * e, k = th < 1e-9 ? 0.5 : Math.sin(0.5 * th) / th;
+          const rot = [th < 1e-9 ? 1 : Math.cos(0.5 * th), tx * e * k, ty * e * k, tz * e * k], q0 = [init[g + 4], init[g + 5], init[g + 6], init[g + 7]], o2 = [0, 0, 0, 0];
+          qmulJ(rot, q0, o2);
+          this.view[g] = init[g] + e * dx; this.view[g + 1] = init[g + 1] + e * dy; this.view[g + 2] = init[g + 2] + e * dz;
+          this.view[g + 4] = o2[0]; this.view[g + 5] = o2[1]; this.view[g + 6] = o2[2]; this.view[g + 7] = o2[3];
+          this.view[g + 8] = vx; this.view[g + 9] = vy; this.view[g + 10] = vz; this.view[g + 12] = wx; this.view[g + 13] = wy; this.view[g + 14] = wz;
+        }
+      }
+      let num = 0, den = 0, sp = 0;
+      for (let i = 0; i < A; i++) {
+        const wi = Math.hypot(om[3 * i], om[3 * i + 1], om[3 * i + 2]); sp += wi;
+        for (let kk = 0; kk < sys.nC; kk++) {
+          const j = sys.cnb[i * sys.nC + kk];
+          if (j > i) { num += om[3 * i] * om[3 * j] + om[3 * i + 1] * om[3 * j + 1] + om[3 * i + 2] * om[3 * j + 2]; den += wi * Math.hypot(om[3 * j], om[3 * j + 1], om[3 * j + 2]); }
+        }
+      }
+      const c = den > 1e-9 ? num / den : 0, o = 8 * r;
+      this.obs[o] = ke; this.obs[o + 1] = c; this.obs[o + 2] += 0.05 * (c - this.obs[o + 2]); this.obs[o + 3] = sp / A; this.obs[o + 4] = pe; this.obs[o + 5] = 0;
+    }
+  }
+  dispose() {}
+}
+
 class CpuEngine {
   constructor(sys, R) {
     this.kind = "CPU"; this.sys = sys; this.R = R; this.model = sys.model;
@@ -808,6 +943,8 @@ class CpuEngine {
     this.obs.fill(0); this.view.set(this.a.subarray(0, n)); this.stepNo = 0; this.busy = false;
     if (this.pout) this.pout.fill(0);
   }
+  /** the layout the tether (and the placeholder's spring) pulls to: centres c (3 each) and quaternions q (w x y z, 4 each) */
+  setLayout(c, q) { setConsts(this.sys, c, q); }
   /** F, torque and V of every knot of replica 0 at the current state (spec model; used by the tests) */
   forcesNow(p) {
     const A = this.sys.A, sys = this.sys;
@@ -862,6 +999,7 @@ class GpuEngine {
     e.setup(R, sys);
     return e;
   }
+  setLayout(c, q) { setConsts(this.sys, c, q); this.device.queue.writeBuffer(this.consts, 0, this.sys.consts); }
   /** (re)allocate for R copies of `sys` (a new system when the model or the nucleus changed) */
   setup(R, sys = this.sys) {
     const { device } = this;

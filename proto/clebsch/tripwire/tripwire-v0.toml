@@ -1,0 +1,41 @@
+# Tripwire v0: the judge of the continuum lane's dynamics. FROZEN before any contestant was scored.
+# Any change makes a new version (tripwire-v1.toml), and every contestant is re-gated.
+# tripwire.py executes it; catalogue-v0.dev.json holds every item, value, tolerance and source.
+
+version = "tripwire-v0"
+frozen = "2026-12-09"
+task = ".tasks/task-continuum-tripwire-v0.md"
+
+[catalogue]
+builder = "proto/clebsch/tripwire/catalogue.py"
+dev_file = "proto/clebsch/tripwire/catalogue-v0.dev.json"
+states_file = "proto/clebsch/tripwire/catalogue-v0.states.json"   # the dev state items + his templates, for tripwire.js
+# Reserved items live outside the repo (default ~/.local/share/clebsch-tripwire/reserved-v0.json, or
+# $TRIPWIRE_RESERVED), never shown to a contestant and never used in tuning. Only gates read it.
+reserved_default = "~/.local/share/clebsch-tripwire/reserved-v0.json"
+reserve_fraction = 0.3
+# Tolerances are the catalogue's, each from his printed precision (half a unit in the last printed digit) or a
+# stated source; none is set here.
+
+[protocol]
+# Fitness at a placement (tripwire.py gate_fitness). His numbers first, then OURS protocol choices.
+hbar_c_MeV_fm = 197.3269804        # M02 l.30
+pocket_E_ZP_MeV = 15.21            # tex l.1610: pocket zero-point bath; k_B T = E_ZP / 2pi = 2.42 MeV (bath and kick)
+# omega_s = T_rot / hbar c with T_rot = 81.68 MeV (catalogue const:T_rot_MeV, M00 output l.2); period 15.18 fm/c
+hold_periods = 10                  # OURS: hold, bath and free-flight runs last 10 spin periods (151.8 fm/c)
+quench_periods = 10                # OURS: damping time after the bath and after the kick
+checks_per_period = 8              # OURS: deviation checked every period/8 (1.9 fm/c); the hold aborts at once
+gamma_per_omega_s = 1.0            # OURS: bath and damping rate gamma = omega_s (one e-fold per radian of spin)
+noise_seeds = 4                    # OURS: bath copies
+
+[gate]
+# A model passes only if every gate passes: G0 manifest, G1 constants, G2 laws, G3 fitness on every gated
+# placement, G4 rankings, G5 claimed catalogue values. split = "all" (dev + reserved) is a gate; "dev" a rehearsal.
+fail_terms = ["per_nuclide", "restraint", "fitted_to"]
+provenance = ["tex l.N", "M0k l.N", "lean THEOREM", "OURS: why", "numerics: why"]
+
+[freeze]
+# Filled once, at the freeze commit, by the build: sha256 of the catalogue files.
+dev_sha256 = ""
+reserved_sha256 = ""
+states_sha256 = ""

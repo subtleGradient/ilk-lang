@@ -11,7 +11,8 @@
 importScripts("/live.sim.js");
 
 let nuc = null, sys = null, engine = null, P = null, modelId = "spec", version = "", opts = {}, manual = false;
-let ctrl = { noise: 0.35, damp: 0.6, gear: 6, kstr: 1, speed: 1, playing: true };
+let ctrl = { noise: 0.35, damp: 0.6, gear: 6, kstr: 1, speed: 1, playing: true, tether: false, exag: 20 };
+let ansatzData = null, gpuOK = false;
 let relax = null, simTime = 0, steps = 0, acc = 0, kickCount = 0, pendingKick = null, fallbackReason = "";
 let wanted = 0, done = 0, realtime = 1, windowAt = 0, msPerStep = 0.5, lastPost = 0, lastReads = -1, lastProgress = 0, generation = 0;
 const post = (m, transfer) => postMessage(m, transfer);
@@ -30,6 +31,9 @@ function applyCtrl() {
   P.mu = m.gear(ctrl.gear) * Math.min(1, 4 / Math.max(4, sys.nC)); // placeholder, dense nuclei: keep the explicit step stable
   P.gGear = m.kind === "spec" ? m.gear(ctrl.gear) : 0;
   P.kickV = m.kickV * ctrl.kstr; P.kickW = m.kickW * ctrl.kstr; P.spinOn = 1;
+  // the tether (SPEC 3.7) was withdrawn in draft 2: only a debug flag (?tether=1) can turn it on
+  P.tetX = m.kind === "spec" && ctrl.tether ? m.tetX : 0; P.tetR = m.kind === "spec" && ctrl.tether ? m.tetR : 0;
+  P.exag = ctrl.exag;
 }
 
 /** the state of a relaxed placement: knots at rest, the spin at the synchronous value (L = S e3) */
@@ -57,37 +61,61 @@ async function setModel(id) {
   const my = ++generation;
   modelId = id; const m = MODELS[id];
   sys = buildSystem(nuc, m); P = makeParams(m); applyCtrl();
-  if (engine.kind === "WebGPU") engine.setup(engine.R, sys); else { engine.dispose(); engine = new CpuEngine(sys, engine.R); }
+  const R = engine.R;
+  if (m.kind === "static" || m.kind === "ansatz") {
+    // his placement, analytically: nothing is integrated. The ansatz modes (his own, SPEC section 10) exist for 4He only
+    engine.dispose?.(); engine = new AnsatzEngine(sys, R, m.kind === "ansatz" ? ansatzData : null);
+  } else if (gpuOK && opts.cpu !== "1") {
+    if (engine.kind === "WebGPU") engine.setup(R, sys); else { engine.dispose?.(); try { engine = await GpuEngine.create(sys, R); } catch (e) { engine = new CpuEngine(sys, Math.min(R, 8)); } }
+  } else { engine.dispose?.(); engine = new CpuEngine(sys, Math.min(R, 8)); }
   acc = 0; simTime = 0; pendingKick = null; relax = null;
   post(info({ placement: "the paper's placement or the zoo's shape, not relaxed" }));
   sendState();
-  if (m.kind !== "spec") { post({ type: "relaxed", label: "start: the placement as given (the artistic model has no relaxation)", source: "none" }); return; }
-  // a cached relaxed placement (relax_cache.py) is the same for every visitor: load it instead of relaxing here
-  const card = `nuc-${nuc.Z}-${nuc.N}`;
-  try {
-    if (opts.cache === "0") throw new Error("?cache=0"); // a test switch: act as if there were no cached entry
+  sys.placement = sys.init.slice();                       // his placement (or the zoo's shape), exactly: what every start is
+  const his = nuc.source === "paper" ? `his placement exactly (${nuc.note.replace(/\s+/g, " ")})` : "the zoo search's shape (OURS), not his placement";
+  startLabel = `start: ${his}, not relaxed` + (m.kind === "static" ? "; nothing moves in this mode: no ansatz modes for this nucleus yet (SPEC draft 2 §10: only ⁴He so far), the synchronous spin is drawn" :
+    m.kind === "ansatz" ? "; moving in his own three ansatz modes (his V), the synchronous spin drawn" :
+    m.kind === "spec" ? "; free dynamics on his V without his constraints: it relaxes away from his layout" + (P.tetX > 0 ? "; DEBUG: the withdrawn OURS tether is on" : "") + (m.pauli > 0 ? "; DEBUG: the OURS Pauli stand-in is on" : "") : "; artistic stand-in dynamics, not his physics");
+  post({ type: "relaxed", source: "placement", label: startLabel });
+  if (opts.relax === "1" && m.kind === "spec") beginRelax(my);
+}
+
+/** Opt-in: the nearest minimum of V under OURS draft model. It is NOT his layout (static V favours compact clumps, M02 l.15-19). */
+async function beginRelax(my = generation) {
+  if (!sys || sys.model.kind !== "spec" || relax) return;
+  const m = sys.model, card = `nuc-${nuc.Z}-${nuc.N}`;
+  try {   // a relaxed placement from the offline cache, if one made under the current version exists (superseded entries are not served)
+    if (opts.cache === "0") throw new Error("?cache=0");
     const r = await fetch(`/live/relaxed/${card}.json`);
     if (my !== generation) return;
     if (r.ok) {
       const rec = await r.json();
-      const kinds = nuc.trefoils.map((t) => (t.kind === "p" ? "p" : "n")).join("");
-      if (rec.kinds === kinds && rec.c.length === 3 * sys.A) {
-        engine.reset(initFrom(rec.c, rec.q)); simTime = 0;
-        sendState();
-        post({ type: "relaxed", source: "cache", version: rec.version, V: rec.V_quench, residual: rec.max_force,
-          label: `start: relaxed by us (${rec.version}, V = ${rec.V_quench.toFixed(1)} MeV, from ${nuc.source === "paper" ? "the paper's" : "the zoo's"} placement at V = ${rec.V_placement.toFixed(1)} MeV; computed offline, residual force ${rec.max_force.toExponential(0)} MeV/fm)` });
+      if (rec.kinds === nuc.trefoils.map((t) => (t.kind === "p" ? "p" : "n")).join("") && rec.c.length === 3 * sys.A) {
+        engine.reset(initFrom(rec.c, rec.q)); engine.setLayout(rec.c, rec.q); simTime = 0; sendState();
+        post({ type: "relaxed", source: "cache", version: rec.version, V: rec.V_quench,
+          label: `relaxed by us under OURS draft model (${rec.version}, V = ${rec.V_quench.toFixed(1)} MeV from ${rec.V_placement.toFixed(1)} MeV): NOT his layout` });
         return;
       }
     }
-  } catch (e) { /* no cache: relax here */ }
+  } catch (e) { /* none: relax here */ }
   if (my !== generation) return;
-  relax = { left: Math.round(m.relaxTime / m.h), total: Math.round(m.relaxTime / m.h), t0: performance.now() };
-  post({ type: "progress", phase: "relax", frac: 0, text: "no cached relaxed placement: relaxing in the worker" });
+  relax = { left: Math.round(m.relaxTime / m.h), total: Math.round(m.relaxTime / m.h), t0: performance.now(), V0: 0 };
+  post({ type: "progress", phase: "relax", frac: 0, text: "relaxing under OURS draft model (not his layout)" });
 }
+/** back to his placement, exactly */
+function endRelax() {
+  relax = null;
+  const A = sys.A, c = new Float32Array(3 * A), q = new Float32Array(4 * A);
+  for (let i = 0; i < A; i++) { c.set(sys.placement.subarray(SW * 4 * i, SW * 4 * i + 3), 3 * i); q.set(sys.placement.subarray(SW * 4 * i + 4, SW * 4 * i + 8), 4 * i); }
+  engine.reset(sys.placement.slice()); engine.setLayout(c, q); simTime = 0; sendState();
+  post({ type: "progress", phase: "relax", frac: 1, text: "" });
+  post({ type: "relaxed", source: "placement", label: startLabel });
+}
+let startLabel = "";
 
 /** damped dynamics with the spin off, as dyn.py quench() does, in chunks; then the state becomes the reset state */
 function relaxChunk() {
-  const m = sys.model, p = { ...P, temp: 0, gV: m.relaxGamma, gW: m.relaxGamma, gGear: 0, spinOn: 0 };
+  const m = sys.model, p = { ...P, temp: 0, gV: m.relaxGamma, gW: m.relaxGamma, gGear: 0, spinOn: 0, tetX: 0, tetR: 0 };
   const n = Math.min(relax.left, engine.kind === "CPU" ? 30 : 60);
   if (n > 0) {
     if (engine.advance(n, p, null) > 0) relax.left -= n;
@@ -97,9 +125,9 @@ function relaxChunk() {
     for (let i = 0; i < A; i++) { c.set(v.subarray(SW * 4 * i, SW * 4 * i + 3), 3 * i); q.set(v.subarray(SW * 4 * i + 4, SW * 4 * i + 8), 4 * i); }
     const secs = (performance.now() - relax.t0) / 1000;
     relax = null;
-    engine.reset(initFrom(c, q)); simTime = 0; sendState();
+    engine.reset(initFrom(c, q)); engine.setLayout(c, q); simTime = 0; sendState();
     post({ type: "progress", phase: "relax", frac: 1, text: "" });
-    post({ type: "relaxed", source: "worker", label: `start: relaxed in your browser (a worker, ${secs.toFixed(1)} s; no cached entry for this placement)` });
+    post({ type: "relaxed", source: "worker", label: `relaxed in your browser under OURS draft model (a worker, ${secs.toFixed(1)} s): NOT his layout, the tether now holds this one` });
   }
 }
 
@@ -134,7 +162,7 @@ async function loop() {
       if (manual && !relax) continue; // record-live.ts steps it
       tick(dtw);
       if (now - windowAt > 600) { realtime = wanted > 1 ? Math.min(1.2, done / wanted) : 1; wanted = done = 0; windowAt = now; }
-      const fresh = engine.kind === "CPU" ? now - lastPost > 14 && !relax : engine.reads !== lastReads && now - lastPost > 10 && !relax;
+      const fresh = engine.kind !== "WebGPU" ? now - lastPost > 14 && !relax : engine.reads !== lastReads && now - lastPost > 10 && !relax;
       if (fresh) { lastReads = engine.reads; sendState(); }
     } catch (e) { post({ type: "error", message: String(e.stack ?? e) }); }
   }
@@ -181,20 +209,27 @@ onmessage = async (e) => {
         nuc = m.nuc; version = m.version; opts = m.qs; manual = !!m.manual; Object.assign(ctrl, m.ctrl);
         const first = buildSystem(nuc, MODELS.placeholder);
         engine = await makeEngine(first, +(opts.replicas || 1));
-        const A = first.A;
-        const id = opts.model || (engine.kind === "WebGPU" ? (A <= 60 ? "spec" : "placeholder") : A <= 6 ? "spec" : "placeholder");
+        gpuOK = engine.kind === "WebGPU";
+        try { const r = await fetch(`/live/ansatz/nuc-${nuc.Z}-${nuc.N}.json`); if (r.ok) ansatzData = await r.json(); } catch (e) { /* none */ }
+        if (opts.pauli === "1") MODELS.spec.pauli = 1;
+        if (opts.tether === "1") ctrl.tether = true;
+        const want = opts.model === "free" ? "spec" : opts.model;
+        // his placement is the default for every nucleus: with his ansatz modes where there are any (4He), else static
+        const id = MODELS[want] && !(want === "ansatz" && !ansatzData) ? want : ansatzData ? "ansatz" : "static";
         sys = first; P = makeParams(MODELS.placeholder);
         post({ type: "ready", engine: engine.kind, reason: fallbackReason, replicas: engine.R });
         await setModel(MODELS[id] ? id : "placeholder");
         loop();
         break;
       }
-      case "ctrl": Object.assign(ctrl, m.c); break;
+      case "ctrl": { const t = ctrl.tether; Object.assign(ctrl, m.c); if (opts.tether !== "1") ctrl.tether = t; break; }
       case "kick": if (!relax) { pendingKick = { knot: m.knot, id: ++kickCount }; ctrl.playing = true; } break;
-      case "reset": engine.reset(); simTime = 0; acc = 0; pendingKick = null; sendState(); break;
+      case "reset": if (relax) break; engine.reset(); simTime = 0; acc = 0; pendingKick = null; sendState(); break;
+      case "relax": if (m.on) beginRelax(); else endRelax(); break;
       case "setModel": await setModel(m.id); break;
       case "setReplicas": {
-        if (engine.kind === "WebGPU") engine.setup(m.R, sys); else { engine.dispose(); engine = new CpuEngine(sys, Math.min(m.R, 8)); }
+        if (engine.kind === "analytic") { const k = sys.model.kind; engine = new AnsatzEngine(sys, m.R, k === "ansatz" ? ansatzData : null); }
+        else if (engine.kind === "WebGPU") engine.setup(m.R, sys); else { engine.dispose(); engine = new CpuEngine(sys, Math.min(m.R, 8)); }
         simTime = 0; acc = 0; post(info()); sendState(); break;
       }
       case "advance": {
