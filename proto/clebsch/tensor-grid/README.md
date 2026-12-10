@@ -1,0 +1,27 @@
+# Tensor Grid App
+
+Tom's single-file app for Binyamin's asymmetric tensor: the Space, Shear, Spin and Wake tabs. Open [index.html](index.html) in a browser. It needs no build.
+
+## Wake tab
+
+The Wake tab follows Binyamin's newest sources in [lilalittle/asymmetric-tensor](https://github.com/lilalittle/asymmetric-tensor) at `ca6ff98`: "Continuum Mechanics/Cheat Sheet - Condensed.tex" and "Cavitation Mechanics/Cavitation Mechanics.tex" (both last changed 2026-12-06), and `AsymmetricTensor/Asymmetric Tensor v6.1.lean`.
+
+What it draws, from him:
+
+- The wake is a swirl around the core. Outside `r_c` it falls as 1/r: `u_phi = v_s r_c / r`, `v_phi = c r_c / r` (Condensed §23.4, Cavitation Lecture 5).
+- At the wall the swirl reaches `v_s = c sqrt(alpha)` and the core cavitates (Condensed §14, Lean `v_s_shear`).
+- The standing wave is inside the core: `psi ~ j0(kr)`, sealed at the wall. Leptons use `kR = pi`; quark necks use `tan kR = kR`, `kR ~ 4.4934` (Condensed §31.2, Cavitation Lecture 5).
+- A sealed core radiates nothing, so the wake is steady (Cavitation Lecture 5).
+- Charge sign is the swirl's turning sense. Opposite senses attract (Condensed §37, Cavitation Lecture 8).
+- Overlapping a vortex and its anti-vortex cancels the circulation and sends out S-waves (Condensed §30.5, §31.5).
+
+What is ours, not his: reading the wake on the app's Shear axis as `alpha u_phi / c`, which way e⁻ turns on screen, the proton and neutron lobe ripple, the colors, the core size on screen, and the slowed time.
+
+The first version of the tab (commit `bd06ccb`) drew a radial push or pull with a `(r_c/r)^2` envelope and an outgoing wave outside the core. None of that is in his newest sources, so it was replaced on 2026-12-10.
+
+## Open questions for Binyamin
+
+- The core is cavitated. What carries `psi` inside it?
+- Lecture 1's lock `Omega / k = c` with `Omega = c / r_c` gives `kR = 1`, but Lecture 5 and §31.2 use `kR = pi`.
+- If charge is the turning sense, a neutron (Q = 0) has no net swirl. Where does its spin and magnetic moment show in the wake?
+- Which way does an electron turn?

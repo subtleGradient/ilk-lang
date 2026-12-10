@@ -602,15 +602,15 @@ body.wake-view .wake-side{display:block}
               <button type="button" data-wake-particle="neutron" aria-pressed="false" aria-label="Neutron, charge 0, trefoil udd" title="Neutron · Q 0 · trefoil udd">n⁰</button>
             </div>
             <div class="wake-actions">
-              <button type="button" class="wake-btn" id="wake-pair" aria-pressed="false" title="Add the anti-vortex: drag it onto the source and the wakes cancel — annihilation">+ anti-vortex</button>
-              <button type="button" class="wake-btn" id="wake-play" aria-pressed="true" aria-label="Pause the wave animation" title="Pause / play the wave in time">❚❚</button>
+              <button type="button" class="wake-btn" id="wake-pair" aria-pressed="false" title="Add the anti-vortex (reversed swirl): drag it onto the source and the circulations cancel — annihilation">+ anti-vortex</button>
+              <button type="button" class="wake-btn" id="wake-play" aria-pressed="true" aria-label="Pause the wave animation" title="Pause / play the core's standing wave">❚❚</button>
             </div>
           </div>
           <div class="wake-legend" aria-label="Wake legend">
-            <span><i class="sw sw-pull">←</i>pull-in shear</span>
-            <span><i class="sw sw-push">→</i>push-out shear</span>
-            <span><i class="sw sw-node">0</i>node</span>
-            <span><i class="sw sw-core">rc</i>core · shear 0 inside</span>
+            <span><i class="sw sw-pull">↻</i>swirl, e⁻ sense</span>
+            <span><i class="sw sw-push">↺</i>swirl, e⁺ sense</span>
+            <span><i class="sw sw-node">0</i>ψ node</span>
+            <span><i class="sw sw-core">rc</i>core · ψ = j₀(kr)</span>
           </div>
         </div>
       </div>
@@ -727,33 +727,32 @@ body.wake-view .wake-side{display:block}
       <p class="sub" id="wake-sub"></p>
       <div class="wake-read">
         <div><span class="k">Sample r / r<sub>c</sub></span><span class="v" id="wake-r">—</span></div>
-        <div><span class="k">Envelope (r<sub>c</sub>/r)²</span><span class="v" id="wake-env">—</span></div>
-        <div><span class="k">cos(k·r − ωt) here</span><span class="v" id="wake-cos">—</span></div>
-        <div><span class="k">Shear U<sub>0r</sub> · ours</span><span class="v" id="wake-shear">—</span></div>
+        <div><span class="k">Falloff r<sub>c</sub>/r</span><span class="v" id="wake-env">—</span></div>
+        <div><span class="k">Core wave ψ = j₀(kr)</span><span class="v" id="wake-cos">—</span></div>
+        <div><span class="k">Wake shear α·u<sub>φ</sub>/c</span><span class="v" id="wake-shear">—</span></div>
         <div><span class="k">Material wake u<sub>φ</sub> / c</span><span class="v" id="wake-uphi">—</span></div>
         <div><span class="k">Phase wake v<sub>φ</sub> / c</span><span class="v" id="wake-vphi">—</span></div>
       </div>
       <div class="wake-verdict" id="wake-verdict"></div>
       <p class="sub" id="wake-waves" style="margin-top:8px"></p>
       <div class="wake-prov">
-        <h2>Binyamin's — RCCM (newest Condensed)</h2>
+        <h2>Binyamin's — newest Condensed + Cavitation Mechanics</h2>
         <ul>
-          <li>Wave fields <span class="mono">v<sub>∥</sub>, v<sub>⊥</sub>, v<sub>↺</sub></span> all carry <span class="mono">cos(k·r − ωt)</span>; transverse/rotational amplitudes scale <span class="mono">c<sub>a</sub>√α · sinθ · cosφ / sinφ</span>. <span class="ref">§31.1</span></li>
-          <li>Closed boundaries lock into Helmholtz standing waves <span class="mono">ψ ∝ j<sub>0</sub>(kr) = sin(kr)/(kr)</span>; lepton root <span class="mono">x<sub>1</sub> = π</span>, quark-neck root <span class="mono">tan x = x, x<sub>1</sub> ≈ 4.4934</span>. <span class="ref">§31.2</span></li>
-          <li>Quantized φ: <span class="mono">Q = sgn(φ)cos²φ</span>; e⁻ φ −π, e⁺ φ +π, proton trefoil uud Q +1, neutron trefoil udd Q 0. <span class="ref">§31.3, table</span></li>
-          <li>Cavitation boundary <span class="mono">r<sub>c</sub> = ħ/mc</span>: material shear reaches <span class="mono">u<sub>φ</sub>(r<sub>c</sub>) = v<sub>s</sub> = c√α</span>, phase crest <span class="mono">v<sub>φ</sub>(r<sub>c</sub>) = c</span>; outside, both wakes fall <span class="mono">1/r</span>. <span class="ref">§14, §23.4, §24</span></li>
-          <li>Transverse spill dilutes over the sphere, <span class="mono">v<sub>⊥</sub>(r) = Φ<sub>⊥</sub>/4πr²</span>, and the Coulomb force falls <span class="mono">1/r²</span>. <span class="ref">§37.1</span></li>
+          <li>The wake is a swirl around the core, not a radial push or pull: outside <span class="mono">r<sub>c</sub></span> the flow is irrotational and falls <span class="mono">1/r</span>, <span class="mono">u<sub>φ</sub> = v<sub>s</sub>·r<sub>c</sub>/r</span>, <span class="mono">v<sub>φ</sub> = c·r<sub>c</sub>/r</span>, <span class="mono">Γ = 2π r<sub>c</sub> c</span>. <span class="ref">§23.4; Cav. L5</span></li>
+          <li>At the wall the swirl hits the shear limit <span class="mono">v<sub>s</sub> = c√α ≈ 0.085c</span> and the core cavitates. <span class="ref">§14; Lean v_s_shear</span></li>
+          <li>The standing wave sits in the core: <span class="mono">ψ ∝ j<sub>0</sub>(kr)</span>, sealed at the wall. Leptons <span class="mono">kR = π</span> (ψ = 0 on the wall); quark necks <span class="mono">tan kR = kR ≈ 4.4934</span> (ψ ≈ −0.217 on the wall, three lobes needed to seal). <span class="ref">§31.2; Cav. L5</span></li>
+          <li>Sealed at a root, the core radiates nothing (<span class="mono">P<sub>rad</sub> = 0</span>), so the wake is steady. <span class="ref">Cav. L5</span></li>
+          <li>Charge is the swirl's rotation sense, <span class="mono">Q = sgn(φ)cos²φ</span>. Opposite senses attract, same senses repel. <span class="ref">§31.3, §37; Cav. L8</span></li>
           <li>Trefoil geometry: <span class="mono">R<sub>0</sub> = 3/5, a = 2/5</span>; neutron cubic 90° (<span class="mono">b = √2/3</span>), proton tetrahedral 109.5° (<span class="mono">b = √2/6</span>). <span class="ref">§24.4, §31 table</span></li>
-          <li>Annihilation: <span class="mono">W<sub>+</sub> + W<sub>−</sub></span> superposition cancels circulation, <span class="mono">Σλ∇β<sub>Ω</sub> = 0 ⇒ P<sub>shear</sub> → 0</span>, energy out as transverse S-waves (γ). <span class="ref">§30, §31.5</span></li>
+          <li>Annihilation: <span class="mono">W<sub>+</sub> + W<sub>−</sub> = 0</span> cancels circulation, <span class="mono">P<sub>shear</sub> → 0</span>, energy out as transverse S-waves (γ). <span class="ref">§30.5, §31.5</span></li>
         </ul>
       </div>
       <div class="wake-prov">
-        <h2>Ours — inference, not in RCCM</h2>
+        <h2>Ours — not in his sources</h2>
         <ul>
-          <li>The drawn exterior shear profile <span class="mono">U<sub>0r</sub> = Q · α√α · (r<sub>c</sub>/r)² · cos(k(r−r<sub>c</sub>)−ωt)</span> combines his pieces; he gives no point-sample shear value at a tapped point, so every number above is ours. Normalizing the boundary antinode to <span class="mono">α√α ≈ 0.00062</span> (this app's stable shear limit) is our choice.</li>
-          <li>Node/antinode ring placement outside the core, using <span class="mono">k·r<sub>c</sub> = π</span> (e±) or <span class="mono">4.4934</span> (p/n) as the exterior wavenumber, is ours — his roots seal the boundary, he does not draw exterior rings.</li>
-          <li>Shear exactly 0 inside <span class="mono">r<sub>c</sub></span> and max at the boundary is the brief's reading; RCCM saturates shear capacity at the wall and excludes the cavitated core, but does not tabulate interior point samples.</li>
-          <li>Neutron/proton near-field lobe ripple, circulation-arrow direction, colors, core size on screen, and slowed-down ω are ours. Time here is scaled for eyes, not physical.</li>
+          <li>Reading the wake on this app's Shear axis as <span class="mono">α·u<sub>φ</sub>/c</span> (wall value <span class="mono">α√α ≈ 0.00062</span>, the app's stable limit).</li>
+          <li>Which way e⁻ turns (drawn clockwise), the proton/neutron lobe ripple near the core, colors, core size on screen, and the slowed ω.</li>
+          <li>Open for Binyamin: the core is cavitated, so what carries ψ inside it? And Lecture 1's lock <span class="mono">Ω/k = c</span> with <span class="mono">Ω = c/r<sub>c</sub></span> gives <span class="mono">kR = 1</span>, not π.</li>
         </ul>
       </div>
     </section>
@@ -3994,34 +3993,44 @@ body.wake-view .wake-side{display:block}
           ', and past it the point shatters into '+tok("cavitation","cavitation")+'.</p>'
       };
       /* ---------- Wake tab ----------
-         Standing-wave shear wake around a draggable source,
-         from Binyamin's RCCM (newest Condensed cheat sheet in
-         lilalittle/asymmetric-tensor, checked 2026-12-10):
-         wave fields v_parallel / v_perp / v_circ with
-         cos(k.r - wt) and quantized phi (S31), Helmholtz
-         j0(kr) standing-wave roots x1=pi (leptons) and
-         tan x=x, x1=4.4934 (quark necks) (S31.2),
-         cavitation boundary r_c where material shear
-         u_phi=v_s=c.sqrt(alpha) and phase crest v_phi=c,
-         both wakes 1/r outside (S14, S23.4), transverse
-         spill diluting 1/r^2 (S37.1), trefoil uud/udd
-         (S24.4), W+ + W- cancellation -> P_shear -> 0,
-         S-wave gamma out (S30, S31.5).
-         OURS: the exterior point-sample profile
-         U0r = Q.alpha.sqrt(alpha).(r_c/r)^2.cos(k(r-r_c)-wt),
-         node-ring placement, shear 0 inside the core,
-         lobe ripple, colors, and slowed time. He gives no
-         tapped-point shear values; the sidebar says so. */
+         Binyamin's cavitated vortex, from lilalittle/asymmetric-tensor
+         @ ca6ff98 ("Continuum Mechanics/Cheat Sheet - Condensed.tex"
+         and "Cavitation Mechanics/Cavitation Mechanics.tex", both last
+         changed 2026-12-06; AsymmetricTensor v6.1.lean):
+         - Exterior wake = irrotational SWIRL, azimuthal, falling 1/r:
+           u_phi = v_s.r_c/r, v_phi = c.r_c/r, Gamma = 2.pi.r_c.c
+           (Condensed S23.4 eq:kelvin_phase_constraint; Cavitation L5
+           eq:irrotational_vortex_tail). v_s = sqrt(alpha).c (S14;
+           Lean v_s_shear).
+         - Charge sign = the swirl's rotation sense (S37 intro;
+           Cavitation L8 Bjerknes: opposite senses -> co-moving streams
+           between cores -> attract; same senses repel). Antimatter
+           reverses the circulation (S30.5, S31.5).
+         - The standing wave lives in the core: psi ~ j0(kr), sealed at
+           the wall r_c. Leptons kR = n.pi (psi(R) = 0, stress
+           antinode); quark necks tan kR = kR, kR ~ 4.4934 (psi(R) ~
+           -0.217 overhang, sealed only by 3 lobes) (S31.2; Cavitation
+           L5). At a root P_rad = 0, so the exterior wake is steady:
+           nothing travels outward (Cavitation L5).
+         - W+ + W- overlap cancels circulation, P_shear -> 0, energy
+           out as transverse S-waves (S30.5, S31.5).
+         OURS: reading the wake on this app's Shear axis as
+         U = alpha.u_phi/c (wall value alpha.sqrt(alpha)), e- turning
+         clockwise on screen, the trefoil lobe near-field ripple,
+         colors, on-screen core size, and slowed omega.
+         Replaced 2026-12-10 (not in his newest sources): radial
+         pull-in/push-out arrows, an (r_c/r)^2 envelope, an outgoing
+         cos(k(r-r_c)-wt) wave outside the core and zero inside it. */
       var WAKE_PARTICLES={
         electron:{sym:"e⁻",name:"Electron",Q:-1,phi:"−π",phiVal:-Math.PI,k:Math.PI,
-          state:"transverse vortex · j₀ root x₁ = π · pulls shear IN",lobes:null},
+          state:"transverse vortex · core sealed at j₀ root kR = π · swirls clockwise (sense ours)",lobes:null},
         positron:{sym:"e⁺",name:"Positron",Q:1,phi:"+π",phiVal:Math.PI,k:Math.PI,
-          state:"transverse anti-vortex · j₀ root x₁ = π · pushes shear OUT",lobes:null},
+          state:"transverse anti-vortex · same core, reversed swirl",lobes:null},
         proton:{sym:"p⁺",name:"Proton",Q:1,phi:"trefoil uud",phiVal:null,k:4.4934,
-          state:"tetrahedral (2,3) knot · b = √2/6, 109.5° · net push OUT",
+          state:"tetrahedral (2,3) knot · b = √2/6, 109.5° · quark necks at kR ≈ 4.4934 · net swirl as e⁺",
           lobes:[{q:2/3,lab:"u"},{q:2/3,lab:"u"},{q:-1/3,lab:"d"}]},
         neutron:{sym:"n⁰",name:"Neutron",Q:0,phi:"trefoil udd",phiVal:null,k:4.4934,
-          state:"cubic (2,3) knot · b = √2/3, 90° · lobes cancel, net Q 0",
+          state:"cubic (2,3) knot · b = √2/3, 90° · quark necks at kR ≈ 4.4934 · lobes cancel, net Q 0",
           lobes:[{q:2/3,lab:"u"},{q:-1/3,lab:"d"},{q:-1/3,lab:"d"}]}
       };
       var wakeParticle="electron", wakePair=false;
@@ -4044,26 +4053,36 @@ body.wake-view .wake-side{display:block}
         return list;
       }
       function wakeRcPx(W,H){return Math.min(58,Math.max(30,Math.min(W,H)*0.15));}
+      function j0(x){return Math.abs(x)<1e-6?1:Math.sin(x)/x;}
+      /* Net swirl at (x,y), superposed over sources. Units: u_phi/v_s,
+         so 1 at a lone wall and r_c/r outside (S23.4). Inside a core:
+         the standing wave psi = j0(kr).cos(wt) (S31.2), no swirl. */
       function wakeField(x,y,W,H,rc){
-        var s=0,vx=0,vy=0,near=null;
+        var ux=0,uy=0,near=null;
         wakeSources().forEach(function(src){
           var dx=(x-src.pos.x*W)/rc, dy=(y-src.pos.y*H)/rc;
           var r=Math.sqrt(dx*dx+dy*dy);
-          var env=r>=1?1/(r*r):0;
-          var wave=Math.cos(src.k*(r-1)-src.k*0.55*wakeT);
-          if(!near||r<near.r)near={r:r,src:src,env:env,wave:wave,inside:r<1};
-          if(r<1)return;
+          var inside=r<1;
+          if(!near||r<near.r)near={r:r,src:src,dx:dx,dy:dy,inside:inside,
+            psi:inside?j0(src.k*r)*Math.cos(src.k*0.55*wakeT):0};
+          if(inside)return;
           var qeff=src.Q;
           if(src.lobes){
+            /* lobe ripple, ours: dies off one power faster than the swirl */
             var th=Math.atan2(dy,dx),rip=0;
             src.lobes.forEach(function(l,i){
               rip+=(l.q-src.Q/3)*Math.cos(th-(-Math.PI/2+i*2*Math.PI/3));});
             qeff=Math.max(-1.4,Math.min(1.4,src.Q+rip/r));
           }
-          var c=qeff*env*wave;
-          s+=c; vx+=c*dx/r; vy+=c*dy/r;
+          /* (-dy,dx)/r turns clockwise on screen (y down); e- (Q<0)
+             is drawn clockwise, so sense = -Q (which way is ours) */
+          var amp=-qeff/r;
+          ux+=amp*(-dy/r); uy+=amp*(dx/r);
         });
-        return{s:s,vx:vx,vy:vy,near:near};
+        var mag=Math.sqrt(ux*ux+uy*uy);
+        /* local turning sense about the nearest core: +1 clockwise */
+        var sense=near?Math.sign(near.dx*uy-near.dy*ux)||0:0;
+        return{ux:ux,uy:uy,mag:mag,sense:sense,near:near};
       }
       function wakePairDistRc(W,H,rc){
         if(!wakePair)return Infinity;
@@ -4082,41 +4101,36 @@ body.wake-view .wake-side{display:block}
         var P=palette();
         var dark=window.matchMedia("(prefers-color-scheme: dark)").matches;
         var bg=dark?[18,30,42]:[226,235,241];
-        var pull=P.teal,push=P.strained;
-        /* low-res field, scaled up smooth: signed shear,
-           teal pull-in / amber push-out, pale at nodes */
+        var cw=P.teal,ccw=P.strained;
+        /* low-res field, scaled up smooth. Outside cores: swirl speed
+           (r_c/r), teal clockwise / amber counter-clockwise, pale where
+           swirls cancel. Inside cores: psi = j0(kr).cos(wt). */
         var step=4,fw=Math.ceil(W/step),fh=Math.ceil(H/step);
         if(wakeOff.width!==fw||wakeOff.height!==fh){wakeOff.width=fw;wakeOff.height=fh;}
         var octx=wakeOff.getContext("2d");
         var img=octx.createImageData(fw,fh),data=img.data,idx=0;
         for(var j=0;j<fh;j++)for(var i=0;i<fw;i++){
-          var f=wakeField((i+0.5)*step,(j+0.5)*step,W,H,rc);
-          var a=Math.min(1,Math.pow(Math.abs(f.s),0.5));
-          var c=mix(bg,f.s<0?pull:push,a*0.92);
+          var f=wakeField((i+0.5)*step,(j+0.5)*step,W,H,rc),c;
+          if(f.near&&f.near.inside){
+            var ps=f.near.psi;
+            c=mix(bg,ps>=0?P.crystal:P.shattered,Math.min(1,Math.pow(Math.abs(ps),0.6))*0.9);
+          }else{
+            var a=Math.min(1,Math.pow(f.mag,0.5));
+            c=mix(bg,f.sense>=0?cw:ccw,a*0.92);
+          }
           data[idx++]=c[0];data[idx++]=c[1];data[idx++]=c[2];data[idx++]=255;
         }
         octx.putImageData(img,0,0);
         ctx.imageSmoothingEnabled=true;
         ctx.drawImage(wakeOff,0,0,W,H);
         var ink=dark?"#eef4f8":"#16222d";
-        /* first node ring of the primary source (ours) */
-        var p=WAKE_PARTICLES[wakeParticle];
-        var phase=(p.k*0.55*wakeT)%Math.PI;
-        var nodeR=1+((Math.PI/2+phase)%Math.PI)/p.k;
-        ctx.beginPath();
-        ctx.arc(wakeSrc.x*W,wakeSrc.y*H,nodeR*rc,0,Math.PI*2);
-        ctx.strokeStyle=dark?"rgba(238,244,248,.55)":"rgba(22,34,45,.45)";
-        ctx.lineWidth=1.6;ctx.setLineDash([6,6]);ctx.stroke();ctx.setLineDash([]);
-        ctx.fillStyle=ink;ctx.font="800 11px Nunito,sans-serif";
-        ctx.fillText("node · shear 0",wakeSrc.x*W+10,wakeSrc.y*H-nodeR*rc-7);
-        /* radial arrows: instantaneous shear direction */
+        /* swirl arrows: local wake direction, length by speed */
         ctx.lineWidth=2;ctx.lineCap="round";
         for(var gy=26;gy<H-14;gy+=44)for(var gx=26;gx<W-14;gx+=44){
           var af=wakeField(gx,gy,W,H,rc);
-          var mag=Math.sqrt(af.vx*af.vx+af.vy*af.vy);
-          if(mag<0.035||af.near.inside)continue;
-          var len=7+13*Math.min(1,mag),ux=af.vx/mag,uy=af.vy/mag;
-          ctx.strokeStyle=af.s<0?"rgba(8,90,76,.85)":"rgba(122,74,0,.85)";
+          if(af.near.inside||af.mag<0.035)continue;
+          var len=7+13*Math.min(1,af.mag),ux=af.ux/af.mag,uy=af.uy/af.mag;
+          ctx.strokeStyle=af.sense>=0?"rgba(8,90,76,.85)":"rgba(122,74,0,.85)";
           ctx.beginPath();
           ctx.moveTo(gx-ux*len/2,gy-uy*len/2);
           ctx.lineTo(gx+ux*len/2,gy+uy*len/2);
@@ -4125,7 +4139,7 @@ body.wake-view .wake-side{display:block}
           ctx.lineTo(gx+ux*len/2+uy*4-ux*5,gy+uy*len/2-ux*4-uy*5);
           ctx.stroke();
         }
-        /* annihilation gamma S-wave rings */
+        /* annihilation gamma S-wave rings (S30.5, S31.5; drawing ours) */
         var pairD=wakePairDistRc(W,H,rc);
         if(pairD<2.05){
           var mx=(wakeSrc.x+wakeAnti.x)/2*W,my=(wakeSrc.y+wakeAnti.y)/2*H;
@@ -4140,13 +4154,22 @@ body.wake-view .wake-side{display:block}
           ctx.fillText("W₊ + W₋ = 0 · γ S-waves out",mx,Math.max(52,my-rc-14));
           ctx.textAlign="left";
         }
-        /* cores: shear excluded inside r_c, max at the wall */
+        /* cores: the wall r_c, the psi node inside (neck roots only:
+           j0 = 0 at r/r_c = pi/4.4934 ~ 0.70; for leptons the wall
+           itself is the node), lobes, and turning sense */
         wakeSources().forEach(function(src){
           var cx=src.pos.x*W,cy=src.pos.y*H;
           ctx.beginPath();ctx.arc(cx,cy,rc,0,Math.PI*2);
-          ctx.fillStyle=dark?"rgba(30,44,59,.94)":"rgba(255,255,255,.94)";ctx.fill();
           ctx.lineWidth=3.5;ctx.strokeStyle=P.crystalDeepCSS;ctx.stroke();
           ctx.fillStyle=ink;ctx.font="800 11px Nunito,sans-serif";
+          if(src.k>Math.PI+0.01){
+            ctx.beginPath();ctx.arc(cx,cy,rc*Math.PI/src.k,0,Math.PI*2);
+            ctx.strokeStyle=dark?"rgba(238,244,248,.6)":"rgba(22,34,45,.5)";
+            ctx.lineWidth=1.4;ctx.setLineDash([5,5]);ctx.stroke();ctx.setLineDash([]);
+            if(!src.anti)ctx.fillText("ψ node · wall ψ ≈ −0.22",cx+rc+8,cy-rc*0.55);
+          }else if(!src.anti){
+            ctx.fillText("ψ = 0 on the wall",cx+rc+8,cy-rc*0.55);
+          }
           ctx.fillText("r_c",cx+rc*0.62,cy-rc*0.78);
           if(src.lobes){
             src.lobes.forEach(function(l,i){
@@ -4159,7 +4182,7 @@ body.wake-view .wake-side{display:block}
               ctx.textAlign="center";ctx.fillText(l.lab,lx,ly+4.5);ctx.textAlign="left";
             });
           }else{
-            /* circulation sense (arrow direction ours) */
+            /* turning sense, matching the swirl outside (e- clockwise, ours) */
             var dir=src.Q<0?1:-1;
             ctx.beginPath();
             ctx.arc(cx,cy,rc*0.62,dir>0?0.4:Math.PI-0.4,dir>0?Math.PI*1.55:Math.PI*0.45,dir<0);
@@ -4183,42 +4206,40 @@ body.wake-view .wake-side{display:block}
         var W=rect.width,H=rect.height,rc=wakeRcPx(W,H);
         var p=WAKE_PARTICLES[wakeParticle];
         var f=wakeField(wakeProbe.x*W,wakeProbe.y*H,W,H,rc);
-        var near=f.near,shear=f.s*SHEAR_STABLE;
+        var near=f.near,neck=near.src.k>Math.PI+0.01;
+        var sqa=Math.sqrt(ALPHA);
         document.getElementById("wake-title").textContent=
           p.name+" "+p.sym+" · Q "+(p.Q>0?"+1":p.Q<0?"−1":"0")+
           (wakePair?"  +  anti-"+p.sym:"");
         document.getElementById("wake-sub").textContent=
           "φ "+p.phi+" · "+p.state+
-          (wakePair?". Drag the anti-vortex onto it: wakes cancel, P_shear → 0, γ out (§30, §31.5).":"");
+          (wakePair?". Drag the anti-vortex onto it: circulations cancel, P_shear → 0, γ out (§30.5, §31.5).":"");
         document.getElementById("wake-r").textContent=near.r.toFixed(2);
         document.getElementById("wake-env").textContent=
-          near.inside?"inside core":near.env.toFixed(3);
-        document.getElementById("wake-cos").textContent=fmtWake(near.wave,3);
+          near.inside?"inside core":(1/near.r).toFixed(3);
+        document.getElementById("wake-cos").textContent=
+          near.inside?fmtWake(near.psi,3):"0 · wake is steady";
         document.getElementById("wake-shear").textContent=
-          near.inside?"0 · excluded":fmtWake(shear,6);
+          near.inside?"— cavitated core":fmtWake(f.sense*f.mag*ALPHA*sqa,6);
         document.getElementById("wake-uphi").textContent=
-          near.inside?"√α ≈ 0.085 at wall":(Math.sqrt(ALPHA)/near.r).toFixed(4);
+          near.inside?"√α ≈ 0.085 at wall":(f.mag*sqa).toFixed(4);
         document.getElementById("wake-vphi").textContent=
-          near.inside?"1 at wall":(1/near.r).toFixed(3);
+          near.inside?"1 at wall":f.mag.toFixed(3);
         var pairD=wakePairDistRc(W,H,rc),verdict;
-        if(pairD<1.4)verdict="Annihilation: W₊ + W₋ = 0 — circulation cancels, P_shear → 0, stored energy leaves as transverse S-waves (γ). Binyamin §30, §31.5; ring drawing ours.";
-        else if(near.inside)verdict="Inside r_c: cavitated core, shear excluded — sample reads 0. Shear maxes at the boundary wall, where u_φ = v_s = c√α and the phase crest hits c (§14, §23.4). Interior value is our reading, not his table.";
-        else if(Math.abs(near.wave)<0.1)verdict="On a standing-wave node here: cos(k·r − ωt) ≈ 0, so local shear ≈ 0 even near the source. Node placement ours; cos phase his (§31.1).";
-        else verdict=(f.s<0?"Pull-in shear here":"Push-out shear here")+
-          " — U₀r "+fmtWake(shear,6)+", opposite cell U_r0 "+fmtWake(-shear,6)+
-          " (antisymmetric pair, radial-axis convention ours). Envelope (r_c/r)² = "+
-          near.env.toFixed(3)+" modulates the cos wave; point value ours, not Binyamin's.";
+        if(pairD<1.4)verdict="Annihilation: W₊ + W₋ = 0. The circulations cancel, P_shear → 0, and the stored energy leaves as transverse S-waves (γ). Binyamin §30.5, §31.5; ring drawing ours.";
+        else if(near.inside&&!neck)verdict="Inside r_c: the cavitated core holds the standing wave ψ ∝ j₀(kr), sealed at kR = π. ψ is 0 on the wall and the stress peaks there, so no power leaks into the wake (Cav. L5; §31.2).";
+        else if(near.inside)verdict="Inside r_c: standing wave ψ ∝ j₀(kr) at the quark-neck root kR ≈ 4.4934. The wall has zero stress but ψ ≈ −0.217, so one lobe would leak; three lobes seal it (ΣΦ_leak = 0, Cav. L5; §31.2). Lobe layout ours.";
+        else if(p.Q===0)verdict="Net charge 0 (udd): the net swirl cancels, so the far wake vanishes. The ripple near the core is our sketch of the three lobes, not his.";
+        else if(wakePair)verdict="Opposite swirl senses: between the cores both streams run the same way, pressure drops, and the pair attracts (Bjerknes, Cav. L8). Here the net swirl is "+(f.mag*sqa).toFixed(4)+"c.";
+        else verdict="Steady swirl wake: u_φ = v_s·r_c/r = "+(f.mag*sqa).toFixed(4)+"c here, falling as 1/r (§23.4). A sealed core radiates nothing, so no wave travels outward (Cav. L5). Reading it as α·u_φ/c on the Shear axis is ours"+(p.lobes?", and so is the lobe ripple in that number.":".");
         document.getElementById("wake-verdict").textContent=verdict;
         var waves;
         if(p.phiVal!==null){
-          var vperp=Math.sqrt(ALPHA)*Math.cos(p.phiVal)*near.wave;
-          waves="Wave fields at the sample (θ = π/2 equator, §31.1): v∥ = 0 · "+
-            "v⊥/c_a = √α·cosφ·cos(k·r−ωt) = "+fmtWake(vperp,4)+" · v↺ = 0 (sinφ = 0 at φ = ±π). "+
-            "Same v⊥ sign for e⁻ and e⁺ — charge sign lives in sgn(φ), Q = sgn(φ)cos²φ (§31.3).";
+          waves="Charge from the curl angle: Q = sgn(φ)·cos²φ = "+(p.Q<0?"−1":"+1")+" at φ = "+p.phi+
+            " (§31.3). Its sign is the swirl's turning sense (§37; Cav. L8). Which way e⁻ turns on screen is ours.";
         }else{
-          waves="Wave fields (§31.1): no single φ for a trefoil — u lobe φ = +arcsin√(1/3) ≈ +35.3°, "+
-            "d lobe φ = −arcsin√(2/3) ≈ −54.7°, each carrying cos(k·r−ωt); Q = sgn(φ)cos²φ per lobe "+
-            "sums to "+(p.Q>0?"+1":"0")+" (§31.3 table). Lobe ripple on the canvas is ours.";
+          waves="No single φ for a trefoil: u lobe φ = +arcsin√(1/3) ≈ +35.3°, d lobe φ = −arcsin√(2/3) ≈ −54.7°; "+
+            "Q = sgn(φ)cos²φ per lobe sums to "+(p.Q>0?"+1":"0")+" (§31.3 table). The net swirl follows that sum.";
         }
         document.getElementById("wake-waves").textContent=waves;
       }
@@ -4323,15 +4344,15 @@ body.wake-view .wake-side{display:block}
             note:document.getElementById("axis-bottom-note").textContent,
             bottom:document.getElementById("axis-bottom-label").textContent};
         }
-        document.querySelector(".axis-top>span").textContent="Wake · standing-wave shear";
-        document.querySelector(".axis-top .home").textContent="cos(k·r − ωt) · r_c core";
+        document.querySelector(".axis-top>span").textContent="Wake · cavitated vortex";
+        document.querySelector(".axis-top .home").textContent="swirl u_φ = v_s·r_c/r · core ψ = j₀(kr)";
         document.getElementById("axis-bottom-note").textContent=
           "drag source · tap = sample · Binyamin vs ours in panel";
         document.getElementById("axis-bottom-label").textContent="shear wake →";
         document.getElementById("stage").setAttribute("aria-label",
-          "Wake field — standing-wave shear around a draggable source");
+          "Wake field — swirl wake and core standing wave around a draggable source");
         plot.setAttribute("aria-label",
-          "Wake canvas. Pick electron, positron, proton, or neutron above the canvas. Drag the source to move it, tap or drag elsewhere to sample local tensor shear, arrow keys move the sample point. Add the anti-vortex and drag it onto the source to annihilate.");
+          "Wake canvas. Pick electron, positron, proton, or neutron above the canvas. Drag the source to move it, tap or drag elsewhere to sample the local swirl shear or the core wave, arrow keys move the sample point. Add the anti-vortex and drag it onto the source to annihilate.");
         syncWakeControls();
         wakeKick();
       }
