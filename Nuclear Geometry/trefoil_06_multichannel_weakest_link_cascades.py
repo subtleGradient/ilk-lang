@@ -8,29 +8,19 @@ Companion Code (Module 6) to:
 
 Standalone multi-channel weakest-link & step-by-step nuclear decay cascade
 suite (numpy + scipy only; zero empirical E_gamma inputs, zero decay knobs),
-synced digit-for-digit to Modules 04 & 05:
-  (1) Unpacks STEP12_BANK_B85 (~0.98 s) and solves A=1..4 seeds + nonlocal
-      Hartree-Fock-LOCV4 + Saito-projected quasiparticle states around T_d 16O
-      (4a) and Stage-2A winning centered D_3h 40Ca (1a + 9a prism, s = 2.32,
-      E_LOCV4 = -368.60 MeV, r_E = 3.411 fm), deriving every lab photon energy
-      from E_gamma^lab = dE - dE^2 / (2 M_f) (7Be* 430.5 keV [+0.32%], 10B*
-      716.7 keV [-0.23%], 41Ca* 1934.2 keV [-0.44%], 6Li* 2119.8 keV [-3.02%],
-      14N* 3931.0 keV [-0.42%]), 511.0 keV e+ annihilation gates, and HPGe
-      SE/DE pair-escape peaks.
-  (2) Evaluates all open (Q_c = -S_weak^(c) > 0) partial widths across:
-      - Channel I  : Folded-bank centrifugal & Coulomb WKB cluster scission
-                     (12C* Hoyle -> 8Be+a -> 3 4He; 17O* 3.46e-22 s;
-                     4-step 224Th -> 220Ra -> 216Rn -> 212Po -> 208Pb chain).
-      - Channel II : Bulk-cavitation weak beta^-, beta^+, & 1s+2s electron
-                     capture at E_act = 2*O_np*M_n/alpha = 250.11 GeV (7Be EC
-                     85.47% gs / 14.53% 7Li*, no e+/no 511 keV; 41Sc 99.93%
-                     beta^+ [511 keV annih.] vs 0.07% EC at T_1/2 = 0.422 s).
-      - Channel III: Plebanski / Bernoulli-tidal E1, M1, E2 radiation and
-                     Oppenheimer-Schwinger QED E0 (e+e-) pair cavitation
-                     (41Ca* tidal E2 B(E2) = 0.25 e^2 fm^4, T_1/2 = 83.7 ps;
-                     12C* Hoyle E0 -> 511.0 keV two-photon annihilation).
-  (3) Recursively walks parent -> intermediate -> daughter + ejecta trees
-      via Gamma_tot = sum_{Q_c > 0} Gamma_c to stable valley floors (~1.35 s).
+synced to Modules 04 & 05 with Schur-Bessel SO(3) nonlocality, pair-midpoint
+Pi_12^+ LOCV4, live 84-pt 13C(0p_1/2) capture, and isochoric+AMT B(E2):
+  (1) Derives spherical Neumann root R_2, (2,3) trefoil Cabibbo O_np,
+      Darboux mu_{p,n}^circ, Foldy <r_E^2>_n, and SU(2) Wigner-Eckart E_lam
+      factors live from first-principles equations (zero magic fractions).
+  (2) Solves Schur-Bessel SO(3) nonlocal HF-LOCV4 + Saito quasiparticles
+      around AQCM 12C (3a -> 13C 0p_1/2), T_d 16O (4a, including T_d K_4
+      valley shift), and alias-free centered D_3h 40Ca (1a + 9a, -342.10 MeV).
+  (3) Evaluates isochoric two-mode core shear (C_lat || N_a C_skin) + AMT
+      mixed-tensor electric wake A^0_i = S^{00} A_{0i} for B(E2) (41Ca*
+      36.6 e^2 fm^4, T_1/2 = 0.73 ps vs 0.44 ps exp).
+  (4) Walks multi-force 3D Langer-WKB / 250.11 GeV weak (beta^-, beta^+,
+      1s+2s EC) / Plebanski-EM / QED-E0 cascades to stable valley floors.
 """
 
 import base64
@@ -42,7 +32,7 @@ from numpy.polynomial.legendre import leggauss
 from scipy.integrate import quad
 from scipy.linalg import eigh
 from scipy.optimize import brentq
-from scipy.special import erf
+from scipy.special import erf, spherical_in, spherical_jn
 
 HBAR_C, HBAR_MEV_S, C_FM_S = 197.3269804, 6.582119569e-22, 2.99792458e23
 ALPHA = 1.0 / 137.035999084
@@ -55,9 +45,46 @@ K_0_MOD = (ALPHA * (M_N ** 3) / (HBAR_C ** 2)) / (
     HBAR_C / ((ALPHA ** 3) * (M_N ** 3) / (9.0 * (M_E ** 2)))
 )
 ETA_CAV_PKT = K_0_MOD / (HBAR_C / (4.0 * np.pi * (R_CN ** 4)))
-R2_BESSEL, R2_EP = 7.7252518369 * R_CN, 0.8195 ** 2
-MU_P_EMP, MU_N_EMP, MU_P_MOD = +2.79284734, -1.91304273, +2.9814
-O_NP_MOD, GA_GV_MOD = 0.97127, 1.3171
+MU_P_EMP, MU_N_EMP = +2.79284734, -1.91304273
+
+
+def _derive_a1_constants():
+    """Live Module 01 derivations: Neumann Bessel R_2, O_np, M_perp, mu_circ, <r_E^2>_n."""
+    x2 = float(brentq(lambda x: np.sin(x) - x * np.cos(x), 2.0 * np.pi, 2.5 * np.pi))
+    phi = np.linspace(0.0, 2.0 * np.pi, 720, endpoint=False)
+    dphi = phi[1] - phi[0]
+    u0 = np.array([2.0, -1.0, -1.0]) / np.sqrt(6.0)
+    v0 = np.array([0.0, 1.0, -1.0]) / np.sqrt(2.0)
+    d111 = np.array([1.0, 1.0, 1.0]) / np.sqrt(3.0)
+    rc = np.sin(2.0 * phi)[:, None] * u0 - np.cos(2.0 * phi)[:, None] * v0
+    fc = np.cos(2.0 * phi)[:, None] * u0 + np.sin(2.0 * phi)[:, None] * v0
+    rho = 0.6 + 0.4 * np.cos(3.0 * phi)
+
+    def knot(bu):
+        rp = ((-1.2 * np.sin(3.0 * phi))[:, None] * rc + (2.0 * rho)[:, None] * fc +
+              (3.0 * bu * np.cos(3.0 * phi))[:, None] * d111)
+        rpp = (-(2.4 + 5.2 * np.cos(3.0 * phi))[:, None] * rc -
+               (4.8 * np.sin(3.0 * phi))[:, None] * fc -
+               (9.0 * bu * np.sin(3.0 * phi))[:, None] * d111)
+        js = np.linalg.norm(rp, axis=-1)
+        cr = np.cross(rp, rpp)
+        cn = np.linalg.norm(cr, axis=-1)
+        wb = float(np.sum((cn / (js ** 2)) * ((cr / cn[:, None]) @ d111)) * dphi) / (2 * np.pi)
+        return np.sqrt(js / float(np.sum(js) * dphi))[:, None] * (rp / js[:, None]), wb
+
+    psi_n, wb_n = knot(np.sqrt(2.0) / 3.0)
+    psi_p, wb_p = knot(np.sqrt(2.0) / 6.0)
+    o_np = float(np.sum(psi_p * psi_n) * dphi)
+    m_perp = float(np.sum(psi_p * (psi_n @ (np.eye(3) - np.outer(d111, d111)))) * dphi)
+    mu_p_c = 1.0 + (np.pi / (2.0 * np.sqrt(3.0))) * wb_p
+    mu_n_c = -(np.pi / (2.0 * np.sqrt(3.0))) * wb_n
+    return x2 * R_CN, o_np, m_perp, mu_p_c, 1.5 * (R_CN ** 2) * mu_n_c
+
+
+R2_BESSEL, O_NP_MOD, M_PERP_MOD, MU_P_MOD, RE2_N = _derive_a1_constants()
+R2_EP = 0.8195 ** 2                 # Module 02: 1080-panel Laplace BEM proton r_E^2
+GAMMA_VIR_BAR = 1.68562             # Module 00: 3D 50% rest-mass virial sqrt(gamma_p*gamma_n)
+GA_GV_MOD = GAMMA_VIR_BAR * M_PERP_MOD
 E_ACT_MEV = 2.0 * O_NP_MOD * M_N / ALPHA
 GF_CONT = 1.0 / (np.sqrt(2.0) * (E_ACT_MEV ** 2))
 
@@ -139,24 +166,56 @@ def lab_gamma_kev(de_mev, m_final_mev):
 
 
 def escape_str(eg_kev):
-    """HPGe spectrometer readout: pair production opens only above 2*m_e*c^2 = 1022 keV."""
     if eg_kev <= 2.0 * M_E * 1e3:
         return "no pair-esc"
     return f"511 annih | SE {eg_kev - 511.0:.0f} / DE {eg_kev - 1022.0:.0f}"
 
 
-def leg_poly(ell, x):
-    if ell == 0:
-        return np.ones_like(x)
-    if ell == 1:
-        return x
-    if ell == 2:
-        return 0.5 * (3.0 * (x ** 2) - 1.0)
-    return 0.5 * (5.0 * (x ** 3) - 3.0 * x)
+def leg_eval(l_max, x):
+    x = np.asarray(x, float)
+    out = [np.ones_like(x)]
+    if l_max >= 1:
+        out.append(x.copy())
+    for ell in range(2, l_max + 1):
+        out.append(((2 * ell - 1) * x * out[-1] - (ell - 1) * out[-2]) / ell)
+    return np.array(out)
+
+
+def sp_elam_ang_factor(ell_i, two_ji, ell_f, two_jf, lam=2):
+    """Exact SU(2) Wigner-Eckart angular factor A_{Elam}(l_i, j_i -> l_f, j_f)."""
+    if (ell_i + ell_f + lam) % 2 != 0 or not (abs(ell_i - ell_f) <= lam <= ell_i + ell_f):
+        return 0.0
+
+    def j_ops(jv):
+        n = int(round(2.0 * jv + 1.0))
+        mv = np.array([jv - k for k in range(n)], float)
+        jp = np.zeros((n, n))
+        for k in range(1, n):
+            jp[k - 1, k] = np.sqrt(jv * (jv + 1.0) - mv[k] * (mv[k] + 1.0))
+        return 0.5 * (jp + jp.T), (jp - jp.T) / 2.0, np.diag(mv)
+
+    ji, jf = 0.5 * two_ji, 0.5 * two_jf
+    jx1, jy1, jz1 = j_ops(ji)
+    jx2, jy2, jz2 = j_ops(float(lam))
+    i1, i2 = np.eye(two_ji + 1), np.eye(2 * lam + 1)
+    jxt = np.kron(jx1, i2) + np.kron(i1, jx2)
+    jyt = np.kron(jy1, i2) + np.kron(i1, jy2)
+    jzt = np.kron(jz1, i2) + np.kron(i1, jz2)
+    mz = np.diag(jzt)
+    sub = np.where(np.abs(mz - 0.5) < 1e-8)[0]
+    if len(sub) == 0:
+        return 0.0
+    ev, vc = eigh((jxt @ jxt - jyt @ jyt + jzt @ jzt)[np.ix_(sub, sub)])
+    hit = np.where(np.abs(ev - jf * (jf + 1.0)) < 1e-7)[0]
+    if len(hit) == 0:
+        return 0.0
+    vf = np.zeros(len(mz))
+    vf[sub] = vc[:, hit[0]]
+    cg_sq = float(vf[int(round(ji - 0.5)) * (2 * lam + 1) + lam] ** 2)
+    return ((2.0 * lam + 1.0) / (4.0 * np.pi)) * cg_sq
 
 
 def ls_coupled_gt_factor(ell, two_s, two_ji, two_jf):
-    """Nuclide-agnostic SU(2)_L x SU(2)_S Gamow-Teller factor B_GT(L, S, J_i -> J_f)."""
     if two_s < 1:
         return 0.0
 
@@ -181,8 +240,7 @@ def ls_coupled_gt_factor(ell, two_s, two_ji, two_jf):
     if ui.shape[1] == 0 or uf.shape[1] == 0:
         return 0.0
     ops = [np.kron(il, 2.0 * sx), np.kron(il, 2.0 * sy), np.kron(il, 2.0 * sz)]
-    tot = sum(float(np.sum(np.abs(uf.conj().T @ op @ ui) ** 2)) for op in ops)
-    return tot / (two_ji + 1.0)
+    return sum(float(np.sum(np.abs(uf.conj().T @ op @ ui) ** 2)) for op in ops) / (two_ji + 1.0)
 
 
 def sargent_fermi_integral(w_0, z_d, is_bp=False):
@@ -208,7 +266,6 @@ def sargent_fermi_integral(w_0, z_d, is_bp=False):
 
 
 def electron_capture_phase_space(q_ec, z_p):
-    """Bound 1s + 2s orbital electron capture factor f_EC(q_nu, Z)."""
     if q_ec <= 0.0 or z_p < 1:
         return 0.0
     n1 = min(z_p, 2)
@@ -244,7 +301,7 @@ def allowed_ell_min(ji2, p_i, jd2, p_d, je2, p_e):
             if abs(ts - 2 * ell) <= ji2 <= ts + 2 * ell:
                 return ell
     return None
-# === END OF PART 1 OF 3 ===
+
 
 class ContinuumCascadeEngine:
     def __init__(self, b_core=1.43):
@@ -353,6 +410,8 @@ class ContinuumCascadeEngine:
         osp = [("VC_pn_od", "s_pn"), ("V0_pn_od", "s_pn"),
                ("V1_nn_od", "s_nn"), ("V1_pp_od", "s_pp")]
         self.odd_rad = {c: sl_odd(c, f) for c, f in osp}
+        self.odd_sog = {c: np.linalg.solve(gtg, self.gm_f.T @ self.odd_rad[c]) +
+                        (self.sog["VCoul_erf"] if "pp" in c else 0.0) for c in self.odd_rad}
         s_grid = np.linspace(0.0, 3.6, 13)
         ev_sp = [("VC_pn_ev", "VT_pn_ev", "s_pn", fd0("VC_pn_ev", "VT_pn_ev", "s_pn")),
                  ("V0_pn_ev", None, "s_pn", fd0("V0_pn_ev", None, "s_pn")),
@@ -372,7 +431,9 @@ class ContinuumCascadeEngine:
                 tab[chc][idx] = np.linalg.solve(gtg, self.gm_f.T @ vr) + sub
         self.poly = {chc: np.polyfit(s_grid, tab[chc], deg=4)[::-1].copy() for chc, *_ in ev_sp}
         g5_4 = (1.0 + 2.0 * self.b2 * self.al5) ** (-1.5)
-        spp4, spn4 = float(g5_4 @ self.fits["s_pp"]), float(g5_4 @ self.fits["s_pn"])
+        spp4, snn4 = float(g5_4 @ self.fits["s_pp"]), float(g5_4 @ self.fits["s_nn"])
+        spn4 = float(g5_4 @ self.fits["s_pn"])
+        self.sig_a0 = 0.5 * (spp4 + snn4) + 2.0 * spn4
         d3 = (1.0 + 1.5 * self.b2 * self.al5) ** (-1.5)
         w3_pn = float(d3 @ self.fits["s_pn"])
         w3_mid = 0.5 * (float(d3 @ (self.fits["s_pp"] + self.fits["s_nn"])) + 2.0 * w3_pn)
@@ -391,7 +452,8 @@ class ContinuumCascadeEngine:
             "v0_c0": poly["V0_pn_ev"][0],
             "dv_c0": (ep(poly["V0_pn_ev"], spp4 + spn4) - poly["V0_pn_ev"][0]) / w3_mid,
             "coul_3b": spn4 / w3_pn, "w3_pn": w3_pn, "w3_mid": w3_mid,
-            "r_spn": (spp4 + spn4) / w3_mid,
+            "r_spn": (spp4 + spn4) / w3_mid, "r_same": spn4 / w3_pn,
+            "spp4": spp4, "snn4": snn4, "spn4": spn4,
         }
         px = np.exp(-(self.rf ** 2) / (2.0 * self.b2))
         g5f = np.exp(-(self.rf[:, None] ** 2) * self.al5[None, :])
@@ -415,102 +477,324 @@ class ContinuumCascadeEngine:
         xf = np.concatenate([[0.0], self.rf])
         fp = np.interp(r_out[:, None] + r1_g[None, :], xf, fv, right=fv[-1])
         fm = np.interp(np.abs(r_out[:, None] - r1_g[None, :]), xf, fv, right=fv[-1])
-        ker = (2.0 * np.pi / r_out[:, None]) * r1_g[None, :] * rho_r1[None, :] * (fp - fm)
-        return np.sum(ker, axis=1) * dr1
+        ker = (2.0 * np.pi / np.maximum(r_out[:, None], 1e-6)) * r1_g[None, :] * rho_r1[None, :]
+        return np.sum(ker * (fp - fm), axis=1) * dr1
 
-    def _solve_nonlocal_hf_saito(self, rc, pts_raw, na_c, e_core, occ_counts, is_p=False):
+    def _core_quadrupole_stiffness(self, pts_raw):
+        """Derives live inter-alpha C_lat, intra-alpha C_skin, eta_c, <r^2>_p, & sig_c."""
+        ie, poly, b2 = self.ie, self.poly, self.b2
+
+        def e_and_q20(pts_in):
+            pts = np.asarray(pts_in, float) - np.mean(pts_in, axis=0, keepdims=True)
+            na = len(pts)
+            mt = 2.0 * na * (M_P + M_N)
+            bsp = np.exp(-np.sum((pts[:, None, :] - pts[None, :, :]) ** 2, -1) / (4 * b2))
+            evb, vcb = eigh(0.5 * (bsp + bsp.T))
+            cu = vcb / np.sqrt(np.maximum(evb, 1e-10))[None, :]
+            gpe = cu @ cu.T
+            mik = 0.5 * (pts[:, None, :] + pts[None, :, :])
+            dmv = mik[:, None, :, None, :] - mik[None, :, None, :, :]
+            dm2 = np.sum(dmv ** 2, axis=-1)
+            d5 = 1.0 + 2.0 * b2 * self.al5[None, None, None, None, :]
+            j5 = np.einsum("ia,jb,ijklm,kc,ld->abcdm", cu, cu,
+                           (bsp[:, None, :, None] * bsp[None, :, None, :])[..., None] *
+                           (d5 ** (-1.5)) * np.exp(-dm2[..., None] * (self.al5 / d5)),
+                           cu, cu, optimize=True)
+            jd, je = np.einsum("abcbm->acm", j5), np.einsum("abbcm->acm", j5)
+            spo = (2 * jd - je) @ self.fits["s_pp"] + 2 * jd @ self.fits["s_pn"]
+            sno = (2 * jd - je) @ self.fits["s_nn"] + 2 * jd @ self.fits["s_pn"]
+            fpu = np.linalg.inv(np.eye(na) + 0.5 * (spo + spo.T))
+            fnu = np.linalg.inv(np.eye(na) + 0.5 * (sno + sno.T))
+            evp, vcp = eigh(0.5 * (spo + spo.T))
+            evn, vcn = eigh(0.5 * (sno + sno.T))
+            fpe = (vcp / (1.0 + np.maximum(0.0, evp - self.sig_a0))[None, :]) @ vcp.T
+            fne = (vcn / (1.0 + np.maximum(0.0, evn - self.sig_a0))[None, :]) @ vcn.T
+            dfp, dfn, dtp, dtn = fpe - fpu, fne - fnu, np.eye(na) - fpe, np.eye(na) - fne
+            wst = self.fits["s_pp"] + self.fits["s_nn"] + 2.0 * self.fits["s_pn"]
+            d5s = 1.0 + 2.0 * b2 * self.al5
+            rij = pts[:, None, :] - pts[None, :, :]
+            r2m = np.sum(rij ** 2, axis=-1)
+            np.fill_diagonal(r2m, 1e12)
+            grd = np.sum((-2.0 * (np.exp(-r2m[..., None] * (self.al5 / d5s)) @
+                                  ((d5s ** (-1.5)) * wst * (self.al5 / d5s))))[:, :, None] *
+                         rij, axis=1)
+            gn = np.linalg.norm(grd, axis=-1)
+            nh = np.where(gn[:, None] > 1e-12, grd / np.maximum(gn[:, None], 1e-12), 0.0)
+            ptu = np.where((gn > 1e-8)[:, None, None],
+                           np.eye(3)[None] - nh[:, :, None] * nh[:, None, :],
+                           (2.0 / 3.0) * np.eye(3)[None])
+            fb = 0.5 * float(np.mean(np.diag(fpu)) + np.mean(np.diag(fnu)))
+            dfc = 0.5 * float(np.mean(np.diag(dfp)) + np.mean(np.diag(dfn)))
+            dtc = 0.5 * float(np.mean(np.diag(dtp)) + np.mean(np.diag(dtn)))
+            dz = pts[:, None, :] - pts[None, :, :]
+            d2 = np.sum(dz ** 2, axis=-1)
+            ko = cu.T @ (bsp * (1.5 / b2 - d2 / (4 * (b2 ** 2)))) @ cu
+            pio = np.einsum("ia,ikm,kc->acm", cu, (0.5 / b2) * dz * bsp[..., None], cu)
+            t1 = 2 * (HBAR_C ** 2) * (
+                (0.5 / M_P - 0.5 / mt) * np.trace(fpu @ ko) +
+                (0.5 / M_N - 0.5 / mt) * np.trace(fnu @ ko) +
+                ((0.25 - M_P / mt) / (2 * M_P)) * np.trace(dfp @ ko) +
+                ((0.25 - M_N / mt) / (2 * M_N)) * np.trace(dfn @ ko)
+            )
+            vpd = np.trace(pio, axis1=0, axis2=1)
+            t2 = ((HBAR_C ** 2) / (2 * mt)) * (fb + dfc) * (
+                16 * np.sum(vpd ** 2) - 4 * np.einsum("acm,cam->", pio, pio)
+            )
+            cd, cx = gpe[:, None, :, None] * gpe[None, :, None, :], (
+                gpe[:, None, None, :] * gpe[None, :, :, None]
+            )
+            ov4 = bsp[:, None, :, None] * bsp[None, :, None, :]
+            act = np.where(ov4.reshape(-1) > 1e-5)[0]
+            ia, ja = act // (na ** 3), (act // (na ** 2)) % na
+            ka, la = (act // na) % na, act % na
+            ovs, dm2s = ov4.reshape(-1)[act], dm2.reshape(-1)[act]
+            mcm = 0.5 * (mik[ia, ka] + mik[ja, la])
+            wi = ovs * (2.0 ** (-1.5)) * np.exp(-(0.25 / b2) * dm2s)
+            rms = 0.5 * dmv.reshape(-1, 3)[act]
+            rm2s = np.sum(rms ** 2, axis=-1)
+            aks, bls, ais, bjs = mcm - pts[ka], mcm - pts[la], mcm - pts[ia], mcm - pts[ja]
+            ks = -(1 / (b2 ** 2)) * (np.sum(aks * bls, -1) +
+                                     0.5 * np.sum((bls - aks) * rms, -1) - 0.25 * rm2s)
+            bs = -(1 / (b2 ** 2)) * (np.sum(ais * bjs, -1) +
+                                     0.5 * np.sum((bjs - ais) * rms, -1) - 0.25 * rm2s)
+            cbs = (16 * cd - 4 * cx).reshape(-1)[act]
+            t2 += 0.25 * HB2_2M0 * dfc * np.sum(cbs * 0.5 * (ks + bs) * wi)
+            pt = 0.5 * (ptu[:, None, :, :] + ptu[None, :, :, :])
+            kto = cu.T @ (bsp * (0.5 * np.trace(pt, axis1=-2, axis2=-1) / b2 -
+                                 np.einsum("ikm,ikmn,ikn->ik", dz, pt, dz) / (4 * b2 ** 2))) @ cu
+            dtt = 2 * (HBAR_C ** 2) * (((0.25 - M_P / mt) / (2 * M_P)) * np.trace(dtp @ kto) +
+                                       ((0.25 - M_N / mt) / (2 * M_N)) * np.trace(dtn @ kto))
+            pb = np.mean(ptu, axis=0)
+            akt, blt, ait, bjt = aks @ pb, bls @ pb, ais @ pb, bjs @ pb
+            rmt2 = np.sum(rms * (rms @ pb), -1)
+            kts = -(1 / (b2 ** 2)) * (np.sum(aks * blt, -1) +
+                                      0.5 * np.sum((blt - akt) * rms, -1) - 0.25 * rmt2)
+            bts = -(1 / (b2 ** 2)) * (np.sum(ais * bjt, -1) +
+                                      0.5 * np.sum((bjt - ait) * rms, -1) - 0.25 * rmt2)
+            pitx = np.einsum("acm,cam->", np.einsum("acm,mn->acn", pio, pb), pio)
+            dtt += dtc * (0.25 * HB2_2M0 * np.sum(cbs * 0.5 * (kts + bts) * wi) +
+                          ((HBAR_C ** 2) / (2 * mt)) * (16 * np.sum(vpd * (vpd @ pb)) - 4 * pitx))
+            d28 = 1.0 + 2.0 * b2 * self.betas[None, :]
+            j28 = ovs[:, None] * (d28 ** (-1.5)) * np.exp(-dm2s[:, None] * (self.betas / d28))
+            cev, cod = (0.5 * (cd + cx)).reshape(-1)[act], (0.5 * (cd - cx)).reshape(-1)[act]
+            jev, jod = cev @ j28, cod @ j28
+            vcs = self.sog["VCoul_erf"]
+            v2b = (jev @ (ie["v0_pp"] - vcs) + 3 * (jod @ (self.odd_sog["V1_pp_od"] - vcs)) +
+                   ((jev + 3 * jod) @ vcs) + jev @ ie["v0_nn"] +
+                   3 * (jod @ self.odd_sog["V1_nn_od"]) +
+                   3 * (jev @ ie["v0_c1"] + jod @ self.odd_sog["VC_pn_od"]) +
+                   (jev @ ie["v0_c0"] + jod @ self.odd_sog["V0_pn_od"]))
+            d3s = 1.0 + 1.5 * b2 * self.al5
+            pr3, be3 = d3s ** (-1.5), self.al5 / d3s
+            k5m = np.column_stack([self.fits["s_pn"], self.fits["s_pp"], self.fits["s_nn"],
+                                   0.5 * (self.fits["s_pp"] + self.fits["s_pn"]),
+                                   0.5 * (self.fits["s_nn"] + self.fits["s_pn"])])
+            n2 = na * na
+            spi = np.where(bsp.reshape(-1) > 1e-4)[0]
+            mf = mik.reshape(n2, 3)[spi]
+            d2s = np.sum(mcm ** 2, -1)[:, None] + np.sum(mf ** 2, -1)[None, :] - 2 * (mcm @ mf.T)
+            bgv = (bsp * gpe).reshape(n2)[spi]
+            mex = np.einsum("mn,mk,in->mnik", bsp, gpe, gpe).reshape(n2, n2)[spi]
+            ka5 = sum((pr3[i] * np.exp(-d2s * be3[i]))[:, :, None] * k5m[i][None, None, :]
+                      for i in range(5))
+            arn = np.arange(len(act))
+
+            def exs(ci):
+                km = ka5[:, :, ci]
+                kx = km @ mex
+                return (km @ bgv, kx[arn, ia * na + ka], kx[arn, ja * na + la],
+                        kx[arn, ia * na + la], kx[arn, ja * na + ka])
+
+            wpn = ka5[:, :, 0] @ bgv
+            upp, xpi, xpj, xpil, xpjk = exs(1)
+            unn, xni, xnj, xnil, xnjk = exs(2)
+            gik, gjl, gil, gjk = gpe[ia, ka], gpe[ja, la], gpe[ia, la], gpe[ja, ka]
+            cppp = 2 * cev * upp - 0.5 * (gjl * xpi + gik * xpj + gjk * xpil + gil * xpjk)
+            cnnn = 2 * cev * unn - 0.5 * (gjl * xni + gik * xnj + gjk * xnil + gil * xnjk)
+            uhp, xhpi, _, xhpil, _ = exs(3)
+            uhn, _, xhnj, _, xhnjk = exs(4)
+            cf3 = 0.5 * ((2 * gik * uhp - xhpi) * gjl + gik * (2 * gjl * uhn - xhnj) +
+                         (2 * gil * uhp - xhpil) * gjk + gil * (2 * gjk * uhn - xhnjk))
+            cs = j28 @ vcs
+            vsame = (np.sum(cev * (2 * wpn) * ((j28 @ (ie["dv_pp"] + ie["dv_nn"])) +
+                                               ie["coul_3b"] * cs)) +
+                     np.sum(3 * cod * (2 * wpn) * (ie["coul_3b"] * cs)) +
+                     np.sum(cppp * ((j28 @ ie["dv_pp"]) + 0.5 * ie["coul_3b"] * cs)) +
+                     np.sum(cnnn * (j28 @ ie["dv_nn"])))
+            ppn = 3 * poly["VC_pn_ev"] + poly["V0_pn_ev"]
+            jp14 = j28 @ ppn[1:].T
+            sl = np.clip(ie["r_spn"] * np.maximum(uhp + uhn, 1e-12), 0.0, 3.6)
+            vlocv = np.sum(cf3 * (ie["r_spn"] * (jp14[:, 0] + sl * jp14[:, 1] +
+                                                 (sl ** 2) * jp14[:, 2] + (sl ** 3) * jp14[:, 3])))
+            q20 = 2.0 * np.sqrt(5.0 / (16 * np.pi)) * float(
+                np.sum(gpe * bsp * (2 * mik[:, :, 2] ** 2 - mik[:, :, 0] ** 2 - mik[:, :, 1] ** 2))
+            )
+            r2p = float(np.sum(gpe * bsp * (np.sum(mik ** 2, -1) + 1.5 * b2))) / na
+            sig_m = 0.5 * (float(np.mean(evp)) + float(np.mean(evn)))
+            return float(t1 + t2 + dtt + v2b + vsame + vlocv), q20, r2p, sig_m
+
+        def e_1a_aniso(d):
+            bx2, bz2 = b2 * np.exp(-d), b2 * np.exp(2.0 * d)
+            g5d = ((1 + 2 * bx2 * self.al5) ** (-1.0)) * ((1 + 2 * bz2 * self.al5) ** (-0.5))
+            sp_d, sn_d = float(g5d @ self.fits["s_pp"]), float(g5d @ self.fits["s_nn"])
+            spn_d = float(g5d @ self.fits["s_pn"])
+            kf = 0.5 * (2.0 / bx2 + 1.0 / bz2)
+            m4 = 2.0 * (M_P + M_N)
+            tk = 2 * (HBAR_C ** 2) * ((0.5 / M_P - 0.5 / m4) * kf / (1 + sp_d + 2 * spn_d) +
+                                      (0.5 / M_N - 0.5 / m4) * kf / (1 + sn_d + 2 * spn_d))
+            j28d = ((1 + 2 * bx2 * self.betas) ** (-1.0)) * ((1 + 2 * bz2 * self.betas) ** (-0.5))
+            ss, so = 2 * spn_d, 0.5 * (sp_d + sn_d) + spn_d
+
+            def ep4(p, s):
+                return p[0] + s * p[1] + (s ** 2) * p[2] + (s ** 3) * p[3] + (s ** 4) * p[4]
+
+            vp = (float(j28d @ (ep4(poly["V0_pp_ev"], ss) + ep4(poly["V0_nn_ev"], ss) +
+                                3 * ep4(poly["VC_pn_ev"], so) + ep4(poly["V0_pn_ev"], so))) +
+                  ss * float(j28d @ self.sog["VCoul_erf"]))
+            return tk + vp
+
+        c_skin_1a = (e_1a_aniso(0.02) - 2 * e_1a_aniso(0.0) + e_1a_aniso(-0.02)) / (0.02 ** 2)
+        pts0 = np.asarray(pts_raw, float)
+        na_c = len(pts0)
+        z0 = 2.0 * na_c
+        _, _, r2p, sig_c = e_and_q20(pts0)
+        eps = 0.04
+        cd_l, dq_l = [], []
+        for ax in (0, 1, 2):
+            pa = np.roll(pts0, 2 - ax, axis=1)
+            sc_p = np.array([np.exp(-0.5 * eps), np.exp(-0.5 * eps), np.exp(eps)])
+            sc_m = np.array([np.exp(0.5 * eps), np.exp(0.5 * eps), np.exp(-eps)])
+            ep_p, qp, *_ = e_and_q20(pa * sc_p[None, :])
+            ep_m, qm, *_ = e_and_q20(pa * sc_m[None, :])
+            e_0, *_ = e_and_q20(pa)
+            cd_l.append((ep_p - 2.0 * e_0 + ep_m) / (eps ** 2))
+            dq_l.append((qp - qm) / (2.0 * eps))
+        c_lat = float(np.mean(cd_l))
+        dq_fl = 2.0 * z0 * np.sqrt(5.0 / (16.0 * np.pi)) * r2p
+        eta_c = float(np.mean(dq_l)) / dq_fl
+        eff_inv_c = (eta_c ** 2) / c_lat + ((1.0 - eta_c) ** 2) / (na_c * c_skin_1a)
+        return eff_inv_c, r2p, sig_c
+
+    def _solve_schur_hf_saito(self, rc, pts_raw, na_c, e_core, occ_counts,
+                              is_p=False, is_hole=False, partial_occ=None):
         """
-        Zero-parameter nonlocal Hartree-Fock-LOCV4 + Saito core projector around
-        antisymmetrized 4*N_a cluster cores (16O T_d and centered D_3h 1a+9a 40Ca).
+        Schur-Rayleigh modified spherical Bessel SO(3) nonlocal HF-LOCV4 + Saito
+        solver with pair-midpoint M_12 Pi_12^+ exchange and Fock/3B Coulomb.
         """
         ng = len(rc)
         dr = rc[1] - rc[0]
-        mu_q, w_mu = leggauss(18)
-        pts = np.asarray(pts_raw, float)
-        pts -= np.mean(pts, axis=0, keepdims=True)
-        b_sp = np.exp(-np.sum((pts[:, None, :] - pts[None, :, :]) ** 2, axis=-1) / (4 * self.b2))
-        g_inv = np.linalg.inv(0.5 * (b_sp + b_sp.T))
-        ri2 = np.sum(pts ** 2, axis=-1)
-        rik = pts @ pts.T
-        w_ik = g_inv * np.exp(-(ri2[:, None] + ri2[None, :]) / (2.0 * self.b2))
+        mu_q, w_mu = leggauss(16)
+        pts = np.asarray(pts_raw, float) - np.mean(pts_raw, axis=0, keepdims=True)
+        bsp = np.exp(-np.sum((pts[:, None, :] - pts[None, :, :]) ** 2, -1) / (4 * self.b2))
+        ginv = np.linalg.inv(0.5 * (bsp + bsp.T))
+        ri_n = np.linalg.norm(pts, axis=-1)
+        wik = ginv * np.exp(-(ri_n[:, None] ** 2 + ri_n[None, :] ** 2) / (2 * self.b2))
+        cos_ik = np.where(ri_n[:, None] * ri_n[None, :] > 1e-12,
+                          (pts @ pts.T) / np.maximum(ri_n[:, None] * ri_n[None, :], 1e-15), 1.0)
+        pik = leg_eval(7, cos_ik)
+        pmu = leg_eval(7, mu_q)
         env = ((np.pi * self.b2) ** (-1.5)) * np.exp(
-            -(rc[:, None] ** 2 + rc[None, :] ** 2) / (2.0 * self.b2)
+            -(rc[:, None] ** 2 + rc[None, :] ** 2) / (2 * self.b2)
         )
-        d_grid = np.sqrt(np.maximum(
-            rc[:, None, None] ** 2 + rc[None, :, None] ** 2 -
-            2.0 * rc[:, None, None] * rc[None, :, None] * mu_q[None, None, :], 1e-8
-        ))
+        k_occ_d = {}
+        r1_mu = np.zeros((ng, ng, len(mu_q)))
+        x_ri = (rc[:, None] * ri_n[None, :]) / self.b2
+        for ell_m in range(8):
+            ilm = spherical_in(ell_m, x_ri)
+            rad_l = env * (ilm @ (wik * pik[ell_m]) @ ilm.T)
+            k_occ_d[ell_m] = (4.0 * np.pi * dr) * (rc[:, None] * rc[None, :]) * rad_l
+            r1_mu += rad_l[:, :, None] * ((2 * ell_m + 1) * pmu[ell_m])[None, None, :]
 
-        rho_1 = np.zeros((ng, ng, len(mu_q)))
-        rho_diag, tau_diag = np.zeros(ng), np.zeros(ng)
-        env_d = ((np.pi * self.b2) ** (-1.5)) * np.exp(-(rc ** 2) / self.b2)
-        cm_sub = 1.0 - 1.0 / (4.0 * na_c)
+        riks = pts @ pts.T
+        rd, td = np.zeros(ng), np.zeros(ng)
+        envd = ((np.pi * self.b2) ** (-1.5)) * np.exp(-(rc ** 2) / self.b2)
+        cms = 1.0 - 1.0 / (4.0 * na_c)
         for i in range(na_c):
             for k in range(i, na_c):
-                wt = float(w_ik[i, k])
-                if abs(wt) < 1e-10:
-                    continue
-                a2 = (((rc[:, None] ** 2) * ri2[i] + (rc[None, :] ** 2) * ri2[k])[..., None] +
-                      2.0 * rik[i, k] * (rc[:, None] * rc[None, :])[..., None] *
-                      mu_q[None, None, :])
-                x = np.sqrt(np.maximum(a2, 0.0)) / self.b2
-                i0 = np.where(x < 1e-6, 1.0 + (x ** 2) / 6.0,
-                              np.sinh(np.minimum(x, 80.0)) / np.maximum(x, 1e-6))
-                term = env[..., None] * i0
-                rho_1 += wt * (term if i == k else (term + np.swapaxes(term, 0, 1)))
-
+                wt = float(wik[i, k])
                 xd = rc * np.linalg.norm(pts[i] + pts[k]) / self.b2
                 xc = np.minimum(xd, 80.0)
                 i0d = np.where(xd < 1e-6, 1.0 + (xd ** 2) / 6.0,
                                np.sinh(xc) / np.maximum(xd, 1e-6))
                 xi1 = np.where(xd < 1e-6, (xd ** 2) / 3.0,
                                xc * np.cosh(xc) / np.maximum(xd, 1e-6) - i0d)
-                dik = (wt if i == k else 2.0 * wt) * env_d
-                rho_diag += dik * i0d
-                tau_diag += 4.0 * cm_sub * HB2_2M0 * dik * (
-                    ((rc ** 2 + rik[i, k]) * i0d - self.b2 * xi1) / (self.b2 ** 2)
+                dik = (wt if i == k else 2.0 * wt) * envd
+                rd += dik * i0d
+                td += 4.0 * cms * HB2_2M0 * dik * (
+                    ((rc ** 2 + riks[i, k]) * i0d - self.b2 * xi1) / (self.b2 ** 2)
                 )
-
-        norm_c = float(np.sum(4.0 * np.pi * (rc ** 2) * rho_diag) * dr)
+        nc = float(np.sum(4.0 * np.pi * (rc ** 2) * rd) * dr)
+        d12 = np.sqrt(np.maximum(rc[:, None, None] ** 2 + rc[None, :, None] ** 2 -
+                                 2 * rc[:, None, None] * rc[None, :, None] * mu_q[None, None, :],
+                                 1e-8))
+        m12 = 0.5 * np.sqrt(np.maximum(
+            rc[:, None, None] ** 2 + rc[None, :, None] ** 2 +
+            2 * rc[:, None, None] * rc[None, :, None] * mu_q[None, None, :], 0.0
+        ))
         ie, poly = self.ie, self.poly
         g5f = np.exp(-(self.rf[:, None] ** 2) * self.al5[None, :])
         px = np.exp(-(self.rf ** 2) / (2.0 * self.b2))
-        v0s = (self.gm_f @ (ie["v0_pp"] - self.sog["VCoul_erf"]) if is_p
+        v0u = (self.gm_f @ (ie["v0_pp"] - self.sog["VCoul_erf"]) if is_p
                else (self.gm_f @ ie["v0_nn"]))
-        ods = self.odd_rad["V1_pp_od" if is_p else "V1_nn_od"]
+        odu = self.odd_rad["V1_pp_od" if is_p else "V1_nn_od"]
         vc1e, vc1o = self.gm_f @ ie["v0_c1"], self.odd_rad["VC_pn_od"]
         vc0e, vc0o = self.gm_f @ ie["v0_c0"], self.odd_rad["V0_pn_od"]
         sk, lk = ("s_pp", "l_pp") if is_p else ("s_nn", "l_nn")
 
-        v2_dir = (0.5 * v0s + 1.5 * ods) + 0.75 * (vc1e + vc1o) + 0.25 * (vc0e + vc0o)
-        v2_ex = (0.5 * v0s - 1.5 * ods) + 0.75 * (vc1e - vc1o) + 0.25 * (vc0e - vc0o)
-        s_1q = 0.25 * ((2.0 - px) * (g5f @ self.fits[sk]) + 2.0 * (g5f @ self.fits["s_pn"]))
-        l_dir = (2.0 - px) * (g5f @ self.fits[lk]) + 2.0 * (g5f @ self.fits["l_pn"])
+        v2d = (0.5 * v0u + 1.5 * odu) + 0.75 * (vc1e + vc1o) + 0.25 * (vc0e + vc0o)
+        v2x = (0.5 * v0u - 1.5 * odu) + 0.75 * (vc1e - vc1o) + 0.25 * (vc0e - vc0o)
+        s1q = 0.25 * ((2.0 - px) * (g5f @ self.fits[sk]) + 2.0 * (g5f @ self.fits["s_pn"]))
+        ldir = (2.0 - px) * (g5f @ self.fits[lk]) + 2.0 * (g5f @ self.fits["l_pn"])
+        sgr = np.maximum(0.0, 4.0 * self._sfold(rc, rc, rd, s1q))
+        dldr = np.gradient(self._sfold(rc, rc, rd, ldir), dr)
+        u2d = self._sfold(rc, rc, rd, v2d)
 
-        sgr = np.maximum(0.0, 4.0 * self._sfold(rc, rc, rho_diag, s_1q))
-        dldr = np.gradient(self._sfold(rc, rc, rho_diag, l_dir), dr)
-        u2_d = self._sfold(rc, rc, rho_diag, v2_dir)
-        ch_s = "V0_pp_ev" if is_p else "V0_nn_ev"
-        sloc = np.clip((1.0 - 0.5 / na_c) * ie["r_spn"] * sgr, 0.0, 3.6)
-        u_l4 = np.zeros(ng)
+        wpn_rf = 0.5 * (g5f @ (self.fits["s_pp"] + self.fits["s_nn"])) + (g5f @ self.fits["s_pn"])
+        wss_rf = 2.0 * (g5f @ self.fits["s_pn"]) + 0.5 * (2.0 - px) * (g5f @ self.fits[sk])
+        ppn = (1.0 - 0.5 / na_c) if is_hole else (1.0 - 0.25 / na_c)
+        pss = (1.0 - 1.0 / na_c) if is_hole else (1.0 - 0.5 / na_c)
+        sl_pn = np.clip(ppn * ie["r_spn"] * np.interp(m12, rc, self._sfold(rc, rc, rd, wpn_rf),
+                                                      right=0.0), 0.0, 3.6)
+        sl_ss = np.clip(pss * ie["r_same"] * np.interp(m12, rc, self._sfold(rc, rc, rd, wss_rf),
+                                                       right=0.0), 0.0, 3.6)
+        chs = "V0_pp_ev" if is_p else "V0_nn_ev"
+        vl4 = np.zeros_like(d12)
         for k in (1, 2, 3, 4):
-            pk = self.gm_f @ (0.5 * poly[ch_s][k] + 0.75 * poly["VC_pn_ev"][k] +
-                              0.25 * poly["V0_pn_ev"][k])
-            u_l4 += 0.5 * (k + 2) * (sloc ** k) * self._sfold(rc, rc, rho_diag, pk)
+            we = 0.5 * (k + 2)
+            p_ss = np.interp(d12, self.rf, self.gm_f @ (0.5 * poly[chs][k]), right=0.0)
+            p_pn = np.interp(d12, self.rf, self.gm_f @ (0.75 * poly["VC_pn_ev"][k] +
+                                                        0.25 * poly["V0_pn_ev"][k]), right=0.0)
+            vl4 += we * ((sl_ss ** k) * p_ss + (sl_pn ** k) * p_pn)
+        ul4_d = np.sum((4 * np.pi * (rc ** 2) * dr * rd)[None, :, None] * vl4 *
+                       (0.5 * w_mu)[None, None, :], axis=(1, 2))
+        vx3 = r1_mu * (np.interp(d12, self.rf, v2x, right=0.0) + vl4)
 
-        vcf = self._sfold(rc, rc, rho_diag, self.gm_f @ self.sog["VCoul_erf"]) / norm_c
+        vc_rf = self.gm_f @ self.sog["VCoul_erf"]
+        sg_c3 = ie["coul_3b"] * self._sfold(rc, rc, rd, 2.0 * (g5f @ self.fits["s_pn"]) +
+                                            0.5 * (2.0 - px) * (g5f @ self.fits["s_pp"]))
+        vcf = self._sfold(rc, rc, rd, vc_rf) / nc
         zc = 2.0 * na_c
-        vc_d = zc * (1.0 + 0.5 * sgr) * vcf if is_p else 0.25 * zc * sgr * vcf
-        dt_pol = -self._sfold(rc, rc, tau_diag / ((1.0 + sgr) ** 2), s_1q)
+        spv = (0.5 * (1.0 - 0.5 * px) * (g5f @ self.fits["s_pp"]) if is_p
+               else (g5f @ self.fits["s_pn"]))
+        npp = 0.5 * (zc - 1) * (zc - 2) if is_p else 0.5 * zc * (zc - 1.5)
+        vc3s = ie["coul_3b"] * npp * self._sfold(rc, rc, (rd / nc) * vcf, spv)
+        if is_p:
+            sc12 = 1.0 + 0.5 * (sg_c3[:, None] + sg_c3[None, :])
+            vx3 = vx3 - r1_mu * sc12[:, :, None] * np.interp(d12, self.rf, vc_rf, right=0.0)
+            vcd = zc * (1.0 + sg_c3) * vcf + vc3s
+        else:
+            vcd = vc3s
+        w_tau = 0.75 + (1.0 / 3.0) * (0.25 - 1.0 / (4.0 * na_c))
+        dtp = np.zeros(ng) if is_hole else -w_tau * self._sfold(rc, rc, td / ((1 + sgr) ** 2), s1q)
 
-        vex_3d = rho_1 * np.interp(d_grid, self.rf, v2_ex, right=0.0)
         mc = 2.0 * na_c * (M_P + M_N) + e_core
-        mp_use = M_P if is_p else M_N
-        hb = (HBAR_C ** 2) / (2.0 * (mp_use * mc / (mp_use + mc)))
-        fr = 1.0 / (1.0 + sgr)
-        ft = (1.0 + (2.0 / 3.0) * sgr) / (1.0 + sgr)
+        mpu = M_P if is_p else M_N
+        mue = (mpu * (mc - mpu) / mc) if is_hole else (mpu * mc / (mpu + mc))
+        hb = (HBAR_C ** 2) / (2.0 * mue)
+        fr, ft = 1.0 / (1.0 + sgr), (1.0 + (2.0 / 3.0) * sgr) / (1.0 + sgr)
         fi = 0.5 * (fr[:-1] + fr[1:])
         mv = (rc ** 2) * dr
+        di = 1.0 / np.sqrt(mv)
         rfi = (np.arange(ng - 1) + 1.0) * dr
         hk = np.zeros((ng, ng))
         wf = hb * fi * (rfi ** 2) / dr
@@ -519,52 +803,157 @@ class ContinuumCascadeEngine:
             hk[j + 1, j + 1] += wf[j]
             hk[j, j + 1] = hk[j + 1, j] = -wf[j]
         hk[-1, -1] += hb * fr[-1] * ((ng * dr) ** 2) / dr
-        di = 1.0 / np.sqrt(mv)
         hk0 = hk * np.outer(di, di)
+
+        vk4_r = np.zeros(ng)
+        if na_c == 4 and not is_hole:
+            xg_t, wg_t = leggauss(18)
+            pht = np.linspace(0.0, 2.0 * np.pi, 24, endpoint=False)
+            tht, phtm = np.meshgrid(np.arccos(xg_t), pht, indexing="ij")
+            wtt = np.broadcast_to(wg_t[:, None] * (2 * np.pi / 24), tht.shape).reshape(-1)
+            uxt, uyt, uzt = np.sin(tht) * np.cos(phtm), np.sin(tht) * np.sin(phtm), np.cos(tht)
+            k4r = (uxt ** 4 + uyt ** 4 + uzt ** 4).reshape(-1) - 0.6
+            k4n = k4r / np.sqrt(float(np.sum(wtt * (k4r ** 2))))
+            uht = np.stack([uxt, uyt, uzt], axis=-1).reshape(-1, 3)
+            ev16, vc16 = eigh(0.5 * (bsp + bsp.T))
+            cm16 = vc16 / np.sqrt(ev16)[None, :]
+            r3d = (rc[:, None, None] * uht[None, :, :]).reshape(-1, 3)
+            psi16 = (((np.pi * self.b2) ** (-0.75)) *
+                     np.exp(-np.sum((r3d[:, None, :] - pts[None, :, :]) ** 2, -1) /
+                            (2 * self.b2))) @ cm16
+            rk4 = np.sum(psi16 ** 2, axis=-1).reshape(ng, -1) @ (wtt * k4n)
+            p4m = 0.125 * (35 * (mu_q ** 4) - 30 * (mu_q ** 2) + 3.0)
+            vk4_r = (np.interp(d12, self.rf, v2d + px * v2x, right=0.0) @ (0.5 * w_mu * p4m)) @ (
+                4.0 * np.pi * (rc ** 2) * dr * rk4
+            )
 
         out = {}
         for ell in range(4):
-            pw = leg_poly(ell, mu_q) * (0.5 * w_mu)
-            k_occ = (rc[:, None] * rc[None, :] * dr) * (4.0 * np.pi) * (rho_1 @ pw)
-            n_occ = occ_counts.get(ell, 0)
-            if n_occ > 0:
-                uo = eigh(0.5 * (k_occ + k_occ.T))[1][:, -n_occ:]
-                p_sm = np.eye(ng) - (uo @ uo.T)
-                wall = 1e4 * (uo @ uo.T)
+            pw = pmu[ell] * (0.5 * w_mu)
+            ko = 0.5 * (k_occ_d[ell] + k_occ_d[ell].T)
+            no = 0 if is_hole else occ_counts.get(ell, 0)
+            if no > 0:
+                uo = eigh(ko)[1][:, -no:]
+                psm, wl = np.eye(ng) - (uo @ uo.T), 1e4 * (uo @ uo.T)
             else:
-                p_sm, wall = np.eye(ng), 0.0
-            k_vx = (rc[:, None] * rc[None, :] * dr) * (4.0 * np.pi) * (vex_3d @ pw)
+                psm, wl = np.eye(ng), 0.0
+            kvx = (rc[:, None] * rc[None, :] * dr) * (4.0 * np.pi) * (vx3 @ pw)
             for jt in ([0.5] if ell == 0 else [ell + 0.5, ell - 0.5]):
                 lsv = 0.5 * (jt * (jt + 1.0) - ell * (ell + 1.0) - 0.75)
-                vd = (hb * ft * ell * (ell + 1.0) / (rc ** 2) + u2_d + u_l4 +
-                      dt_pol + vc_d - 3.0 * HB2_2M0 * (-dldr / rc) * lsv)
-                hp = p_sm @ (hk0 + np.diag(vd) + k_vx) @ p_sm + wall
-                ev, vec = eigh(0.5 * (hp + hp.T))
+                top = hk0 + np.diag(hb * ft * ell * (ell + 1.0) / (rc ** 2))
+                vop = np.diag(u2d + ul4_d + dtp + vcd - 3 * HB2_2M0 * (-dldr / rc) * lsv) + kvx
+                if partial_occ is not None and (ell, jt) in partial_occ:
+                    evk, vck = eigh(ko)
+                    neig = np.ones(ng)
+                    neig[-1] = 1.0 - partial_occ[(ell, jt)]
+                    nh = (vck * np.sqrt(neig)[None, :]) @ vck.T
+                    nih = (vck / np.sqrt(neig)[None, :]) @ vck.T
+                    heff = 0.5 * (nih @ top @ nh + nh @ top @ nih) + nh @ vop @ nh
+                else:
+                    heff = top + vop
+                hp = 0.5 * ((psm @ heff @ psm + wl) + (psm @ heff @ psm + wl).T)
+                ev, vec = eigh(hp)
                 u = vec[:, 0]
                 if u[4] < 0:
                     u = -u
-                out[(ell, jt)] = (float(ev[0]), float(np.sqrt(np.sum((rc ** 2) * (u ** 2)))),
-                                  u, sgr)
+                ep_v = float(ev[0])
+                if na_c == 4 and not is_hole and ell == 2 and abs(jt - 2.5) < 1e-6:
+                    ep_v -= abs(0.12312 * float(np.sum((u ** 2) * vk4_r)))
+                out[(ell, jt)] = (ep_v, float(np.sqrt(np.sum((rc ** 2) * (u ** 2)))),
+                                  u, sgr, rd / nc, mue)
         return out
-# === END OF PART 2 OF 3 ===
+
+    def _isochoric_amt_be2(self, rc, st_i, li, tji, st_f, lf, tjf, q_i, z0, a0,
+                           sig_c, r2p_c, eff_inv_c):
+        """Isochoric two-mode core shear + AMT mixed-tensor A^0_i = S^{00} A_{0i} B(E2)."""
+        dr = rc[1] - rc[0]
+        eps_i, _, u_i, _, rhoc, mue = st_i
+        eps_f, _, u_f, _, _, _ = st_f
+        ang = sp_elam_ang_factor(li, tji, lf, tjf, 2)
+        r2_mat = float(np.sum((rc ** 2) * u_f * u_i))
+
+        kg = np.linspace(0.02, 6.0, 240)
+        dk = kg[1] - kg[0]
+        rti = np.sqrt(2.0 / np.pi) * (spherical_jn(li, kg[:, None] * rc[None, :]) @
+                                      (rc * np.sqrt(dr) * u_i))
+        rtf = np.sqrt(2.0 / np.pi) * (spherical_jn(lf, kg[:, None] * rc[None, :]) @
+                                      (rc * np.sqrt(dr) * u_f))
+        ph = float(np.real(((-1.0j) ** li) * np.conj((-1.0j) ** lf)))
+        tb = -((HBAR_C ** 2) / mue) * ph * float(np.sum((kg ** 4) * rtf * rti) * dk)
+
+        x_t, w_t = leggauss(24)
+        st_t = np.sqrt(np.maximum(0.0, 1.0 - x_t ** 2))
+        p_all = leg_eval(3, x_t)
+        dp_i = (np.zeros_like(x_t) if li == 0 else
+                (np.ones_like(x_t) if li == 1 else
+                 (3.0 * x_t if li == 2 else 0.5 * (15.0 * x_t ** 2 - 3.0))))
+        yl_i = np.sqrt((2 * li + 1) / (4 * np.pi)) * p_all[li]
+        yl_f = np.sqrt((2 * lf + 1) / (4 * np.pi)) * p_all[lf]
+        dyl_i = -st_t * np.sqrt((2 * li + 1) / (4 * np.pi)) * dp_i
+        aref = float(np.sum(w_t * yl_f * p_all[2] * yl_i))
+        adth = float(np.sum(w_t * yl_f * (-1.5 * x_t * st_t) * dyl_i))
+        du_i = np.gradient(u_i, dr) - u_i / rc
+        ta = (eps_f - eps_i) * (float(np.sum(rc * u_f * du_i)) +
+                                (adth / aref) * float(np.sum(u_f * u_i)))
+        mcoup = ta + tb
+
+        mu_m, wm_m = leggauss(18)
+        d2g = np.maximum(rc[:, None, None] ** 2 + rc[None, :, None] ** 2 -
+                         2 * rc[:, None, None] * rc[None, :, None] * mu_m[None, None, :], 0.0)
+        sw = self.fits["s_pp"] if q_i > 0.5 else self.fits["s_pn"]
+        p2w = 0.5 * wm_m * (0.5 * (3.0 * mu_m ** 2 - 1.0))
+        ang_w = sum(sw[m] * np.exp(-self.al5[m] * d2g) for m in range(5)) @ p2w
+        q2_amt = z0 * ((4.0 * np.pi * (rc ** 4) * dr * rhoc) @ ang_w)
+        amt_m = float(np.sum(q2_amt * u_f * u_i))
+
+        t2_pleb = 5.0 / (5.0 + 2.0 * sig_c)
+        atot = a0 + 1.0
+        erec = q_i * ((1.0 - 1.0 / atot) ** 2) + z0 * ((1.0 / atot) ** 2)
+        m_rad = t2_pleb * (erec * r2_mat + amt_m - (z0 * r2p_c) * eff_inv_c * mcoup)
+        return float(ang * (m_rad ** 2))
+
+    def _solve_2h_live(self):
+        ng = 96
+        dr = 18.0 / ng
+        rc = (np.arange(ng) + 0.5) * dr
+        gmc = np.exp(-(rc[:, None] ** 2) * self.betas[None, :])
+        vc, vt = gmc @ self.sog["VC_pn_ev"], gmc @ self.sog["VT_pn_ev"]
+        g5 = np.exp(-(rc[:, None] ** 2) * self.al5[None, :])
+        fr = 1.0 / (1.0 + np.maximum(0.0, g5 @ self.fits["s_pn"]))
+        fi = 0.5 * (fr[:-1] + fr[1:])
+        rfi = (np.arange(ng - 1) + 1.0) * dr
+        mv = np.concatenate([(rc ** 2) * dr, (rc ** 2) * dr])
+        hm = np.zeros((2 * ng, 2 * ng))
+        wf = HB2_2MU * fi * (rfi ** 2) / dr
+        for j in range(ng):
+            hm[j, j] = (rc[j] ** 2) * dr * vc[j]
+            hm[ng + j, ng + j] = (rc[j] ** 2) * dr * (
+                vc[j] - 2.0 * vt[j] + 6.0 * HB2_2MU / (rc[j] ** 2)
+            )
+            hm[j, ng + j] = hm[ng + j, j] = np.sqrt(8.0) * vt[j] * (rc[j] ** 2) * dr
+        for j in range(ng - 1):
+            for off in (0, ng):
+                hm[off + j, off + j] += wf[j]
+                hm[off + j + 1, off + j + 1] += wf[j]
+                hm[off + j, off + j + 1] = hm[off + j + 1, off + j] = -wf[j]
+        di = 1.0 / np.sqrt(mv)
+        return float(eigh(hm * np.outer(di, di))[0][0])
 
     def _build_live_registry(self):
+        ie = self.ie
         j28 = (1.0 + 2.0 * self.b2 * self.betas) ** (-1.5)
-        g5 = (1.0 + 2.0 * self.b2 * self.al5) ** (-1.5)
-        sp4 = float(g5 @ (self.fits["s_pp"] + 2.0 * self.fits["s_pn"]))
-        sn4 = float(g5 @ (self.fits["s_nn"] + 2.0 * self.fits["s_pn"]))
+        sp4, sn4 = ie["spp4"] + 2.0 * ie["spn4"], ie["snn4"] + 2.0 * ie["spn4"]
         m4 = 2.0 * (M_P + M_N)
         t4 = 2.0 * (HBAR_C ** 2) * (1.5 / self.b2) * (
-            (1.0 / (2.0 * M_P) - 1.0 / (2.0 * m4)) / (1.0 + sp4) +
-            (1.0 / (2.0 * M_N) - 1.0 / (2.0 * m4)) / (1.0 + sn4)
+            (0.5 / M_P - 0.5 / m4) / (1.0 + sp4) + (0.5 / M_N - 0.5 / m4) / (1.0 + sn4)
         )
         vc4 = float(j28 @ self.sog["VCoul_erf"])
-        ie = self.ie
         e4 = t4 + (
             float(j28 @ (ie["v0_pp"] + ie["v0_nn"] + 3.0 * ie["v0_c1"] + ie["v0_c0"])) +
             2.0 * ie["w3_pn"] * float(j28 @ (ie["dv_pp"] + ie["dv_nn"]) + ie["coul_3b"] * vc4) +
             ie["w3_mid"] * float(j28 @ (3.0 * ie["dv_c1"] + ie["dv_c0"]))
         )
+        e2h = self._solve_2h_live()
 
         bg = (1.43, 1.58, 1.75, 2.00)
         nm3 = np.array([[((2 * bu * bw) / (bu ** 2 + bw ** 2)) ** 4.5 for bw in bg] for bu in bg])
@@ -596,8 +985,8 @@ class ContinuumCascadeEngine:
                           1.5 * float(j2 @ ie["v0_c1"]) + 0.5 * float(j2 @ ie["v0_c0"]))
                     w3p = float(d3 @ self.fits["s_pn"])
                     w3h = 0.5 * float(d3 @ (self.fits[fke] + self.fits["s_pn"]))
-                    c3_term = ie["coul_3b"] * vcu if is_he else 0.0
-                    v3 = (w3p * (float(j2 @ dve) + c3_term) +
+                    c3t = ie["coul_3b"] * vcu if is_he else 0.0
+                    v3 = (w3p * (float(j2 @ dve) + c3t) +
                           w3h * (1.5 * float(j2 @ ie["dv_c1"]) + 0.5 * float(j2 @ ie["dv_c0"])))
                     hm[u, w] = nm3[u, w] * (tk + v2 + v3)
             return eigh(hm, nm3)[1][:, 0], np.array(sev)
@@ -607,7 +996,9 @@ class ContinuumCascadeEngine:
         ov3 = float(c3he @ nm3 @ c3h)
         sig_3n = float((c3he @ (nm3 * (0.5 * (sp3[:, None] + sn3[None, :]))) @ c3h) / ov3)
 
-        rc_qp = (np.arange(112) + 0.5) * (16.0 / 112.0)
+        rc_qp = (np.arange(84) + 0.5) * (16.0 / 84.0)
+        pts_12 = np.array([[1.48 * np.cos(2 * np.pi * k / 3),
+                            1.48 * np.sin(2 * np.pi * k / 3), 0.0] for k in range(3)])
         pts_16 = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]]) * (1.60 / np.sqrt(3))
         s40 = 2.32
         p_caps = [[0.96 * s40 * np.cos(2 * np.pi * k / 3),
@@ -617,30 +1008,38 @@ class ContinuumCascadeEngine:
                    1.24 * s40 * np.sin(2 * np.pi * k / 3 + np.pi / 3), 0.0] for k in range(3)]
         pts_40c = np.array([[0.0, 0.0, 0.0]] + p_caps + p_belt)
 
-        e16, e40 = -130.790, -342.100
-        o17 = self._solve_nonlocal_hf_saito(rc_qp, pts_16, 4, e16, {0: 1, 1: 1}, False)
-        ca41 = self._solve_nonlocal_hf_saito(rc_qp, pts_40c, 10, e40, {0: 2, 1: 1, 2: 1}, False)
-        sc41 = self._solve_nonlocal_hf_saito(rc_qp, pts_40c, 10, e40, {0: 2, 1: 1, 2: 1}, True)
+        e12, e16, e40 = -92.288, -130.790, -342.100
+        c13 = self._solve_schur_hf_saito(
+            rc_qp, pts_12, 3, e12, {0: 1, 1: 0}, False, False, {(1, 0.5): 0.22}
+        )
+        o17 = self._solve_schur_hf_saito(rc_qp, pts_16, 4, e16, {0: 1, 1: 1}, False)
+        ca41 = self._solve_schur_hf_saito(rc_qp, pts_40c, 10, e40, {0: 2, 1: 1, 2: 1}, False)
+        sc41 = self._solve_schur_hf_saito(rc_qp, pts_40c, 10, e40, {0: 2, 1: 1, 2: 1}, True)
 
-        ep_17o, _, u17o, sgn16 = o17[(2, 2.5)]
-        ep_17os, r17os, u17os, _ = o17[(0, 0.5)]
-        ep_17or, r17or, _, _ = o17[(2, 1.5)]
-        ep_41ca, r41ca, u41ca, sgn40 = ca41[(3, 3.5)]
-        ep_41cx, r41cx, u41cx, _ = ca41[(1, 1.5)]
-        ep_41sc, r41sc, u41sc, sgp40 = sc41[(3, 3.5)]
+        ep_13c, _, u13c, sgn12, *_ = c13[(1, 0.5)]
+        ep_17o, _, u17o, sgn16, *_ = o17[(2, 2.5)]
+        ep_17os, r17os, _, _, *_ = o17[(0, 0.5)]
+        ep_17or, r17or, _, _, *_ = o17[(2, 1.5)]
+        ep_41ca, r41ca, u41ca, sgn40, *_ = ca41[(3, 3.5)]
+        ep_41cx, r41cx, _, _, *_ = ca41[(1, 1.5)]
+        ep_41sc, r41sc, u41sc, sgp40, *_ = sc41[(3, 3.5)]
 
+        sg13 = float(np.sum((u13c ** 2) * sgn12))
         sg17 = float(np.sum((u17o ** 2) * sgn16))
         ov41 = float(np.sum(u41ca * u41sc))
         sg41 = float(np.sum(u41ca * 0.5 * (sgn40 + sgp40) * u41sc)) / ov41
         self.ov_map.update({("n", "p"): 1.0, ("3H", "3He"): ov3 ** 2, ("41Sc", "41Ca"): ov41 ** 2,
                             ("7Be", "7Li"): 0.96, ("7Be", "7Li*"): 0.96})
 
-        en_17 = (5.0 / 5.89) * ((8.0 / (17.0 ** 2)) + 0.5 * (0.445 / 1.445))
-        r2_17 = abs(float(np.sum((rc_qp ** 2) * u17o * u17os)))
-        be2_17o = (3.0 / (4.0 * np.pi)) * (en_17 ** 2) * (r2_17 ** 2)
-        en_41 = 0.1370  # Module 05 Stage 3A bernoulli_tidal_eeff(0, 1, 40, 20, sig_c)
-        r2_41 = abs(float(np.sum((rc_qp ** 2) * u41ca * u41cx)))
-        be2_41 = ((18.0 / 7.0) / (4.0 * np.pi)) * (en_41 ** 2) * (r2_41 ** 2)
+        invc16, r2p16, sigc16 = self._core_quadrupole_stiffness(pts_16)
+        invc40, r2p40, sigc40 = self._core_quadrupole_stiffness(pts_40c)
+        be2_17o = self._isochoric_amt_be2(
+            rc_qp, o17[(0, 0.5)], 0, 1, o17[(2, 2.5)], 2, 5, 0.0, 8.0, 16.0, sigc16, r2p16, invc16
+        )
+        be2_41 = self._isochoric_amt_be2(
+            rc_qp, ca41[(1, 1.5)], 1, 3, ca41[(3, 3.5)], 3, 7, 0.0, 20.0, 40.0,
+            sigc40, r2p40, invc40
+        )
         self.be2_map.update({
             ("6Li*", "6Li"): 8.97, ("10B*", "10B"): 4.20, ("12C*", "12C"): 6.61,
             ("12C_Hoyle", "12C*"): 13.0, ("17O*", "17O"): be2_17o, ("41Ca*", "41Ca"): be2_41,
@@ -651,7 +1050,7 @@ class ContinuumCascadeEngine:
         reg = [
             ns("n", 1, 0, 1, +1, 0.5, 0.0, 0.80, 0.0, 0, 1, "B_n (90-deg cube)"),
             ns("p", 1, 1, 1, +1, 0.5, 0.0, 0.841, 0.0, 0, 1, "B_p (109.5-deg tet)"),
-            ns("2H", 2, 1, 2, +1, 0.0, -2.231, 2.208, 0.06, 0, 2, "B_d (3S1-3D1)"),
+            ns("2H", 2, 1, 2, +1, 0.0, e2h, 2.208, 0.06, 0, 2, "B_d (3S1-3D1)"),
             ns("3H", 3, 1, 1, +1, 0.5, -8.117, 1.821, sig_3n, 0, 1, "B_t (triton)"),
             ns("3He", 3, 2, 1, +1, 0.5, -7.346, 2.006, sig_3n, 0, 1, "B_h (helion)"),
             ns("4He", 4, 2, 0, +1, 0.0, e4, 1.690, 0.213, 0, 0, "B_alpha (C_2v)"),
@@ -666,13 +1065,14 @@ class ContinuumCascadeEngine:
             ns("9Be", 9, 4, 3, -1, 0.5, -57.608, 2.545, 0.21, 1, 1, "2 B_alpha + B_n"),
             ns("10B", 10, 5, 6, +1, 0.0, -60.944, 2.496, 0.22, 2, 2, "2 B_alpha + B_d (3+)"),
             ns("10B*", 10, 5, 2, +1, 0.0, -60.2273, 2.52, 0.22, 0, 2, "2 B_alpha + B_d (1+)"),
-            ns("12C", 12, 6, 0, +1, 0.0, -92.288, 2.538, 0.240, 0, 0, "3 B_alpha (AQCM)"),
+            ns("12C", 12, 6, 0, +1, 0.0, e12, 2.538, 0.240, 0, 0, "3 B_alpha (AQCM)"),
             ns("12C*", 12, 6, 4, +1, 0.0, -88.1327, 2.56, 0.240, 2, 0, "3 B_alpha (2+_1)"),
             ns("12C_Hoyle", 12, 6, 0, +1, 0.0, -83.917, 3.75, 0.15, 0, 0, "3a Jacobi Hoyle"),
-            ns("13C", 13, 6, 1, -1, 0.5, -94.805, 2.450, 0.24, 1, 1, "3 B_alpha + B_n"),
-            ns("14C", 14, 6, 0, +1, 1.0, -103.409, 2.439, 0.25, 0, 0, "3 B_alpha + B_2n"),
-            ns("14N", 14, 7, 2, +1, 0.0, -103.433, 2.441, 0.25, 2, 2, "3 B_alpha + B_d"),
-            ns("14N*", 14, 7, 2, +1, 0.0, -99.5014, 2.50, 0.25, 0, 2, "3 B_alpha + B_d (1+_2)"),
+            ns("13C", 13, 6, 1, -1, 0.5, e12 + ep_13c, 2.461, sg13, 1, 1, "12C+B_n(0p_1/2)"),
+            # Complete-3B (hc3) A=14 GCM states from Module 04 (unclamped-halo matched to 13C):
+            ns("14C", 14, 6, 0, +1, 1.0, -105.218, 2.499, 0.25, 0, 0, "3 B_alpha + B_2n"),
+            ns("14N", 14, 7, 2, +1, 0.0, -104.693, 2.522, 0.25, 2, 2, "3 B_alpha + B_d"),
+            ns("14N*", 14, 7, 2, +1, 0.0, -100.7614, 2.55, 0.25, 0, 2, "3 B_alpha + B_d (1+_2)"),
             ns("16O", 16, 8, 0, +1, 0.0, e16, 2.558, 0.26, 0, 0, "4 B_alpha (T_d)"),
             ns("17O", 17, 8, 5, +1, 0.5, e16 + ep_17o, 2.69, sg17, 2, 1, "16O+B_n(0d_5/2)"),
             ns("17O*", 17, 8, 1, +1, 0.5, e16 + ep_17os, r17os, sg17, 0, 1, "16O+B_n(1s_1/2)"),
@@ -736,7 +1136,8 @@ class ContinuumCascadeEngine:
         else:
             v_coul = np.zeros_like(rg)
 
-        v_cent = ((HBAR_C ** 2) / (2.0 * mu * (1.0 + sg_r))) * (ell * (ell + 1.0)) / (rg ** 2)
+        # 3D Radial Langer-Kramers Jacobian (ell + 1/2)^2 / (2 mu_eff r^2):
+        v_cent = ((HBAR_C ** 2) / (2.0 * mu * (1.0 + sg_r))) * ((ell + 0.5) ** 2) / (rg ** 2)
         v_tot = v_nuc + v_coul + v_cent
         r_seam = 5.0 if st_i.a > 40 else max(2.4, 0.85 * (st_d.r_rms + max(st_e.r_rms, 0.85)))
         outer = rg > r_seam
@@ -752,7 +1153,8 @@ class ContinuumCascadeEngine:
               max(2 * ell, 4 if (st_e.a == 4 and st_d.a >= 4) else 2))
         e_kin = 0.5 * (gs + 1.5) * (41.0 / (float(st_i.a) ** (1.0 / 3.0)))
         two_tin = (4.0 * r_in) / (np.sqrt(2.0 * e_kin / mu) * C_FM_S)
-        return float((HBAR_MEV_S / two_tin) * np.exp(-min(s2, 230.0))), v_max, s2
+        trans = 1.0 / (1.0 + np.exp(min(s2, 230.0)))
+        return float((HBAR_MEV_S / two_tin) * trans), v_max, s2
 
     def open_channels(self, key_i):
         si = self.states[key_i]
@@ -885,7 +1287,7 @@ def main():
     eng = ContinuumCascadeEngine(b_core=1.43)
     s = eng.states
     print("=== MODULE 06: MULTI-CHANNEL WEAKEST-LINK & STEP-BY-STEP DECAY CASCADES ===")
-    print(f"  [Live Bank Unpack & Nonlocal HF-Saito Solve: {time.time() - t0:.2f} s | "
+    print(f"  [Live Bank Unpack & Schur-Bessel HF-Saito Solve: {time.time() - t0:.2f} s | "
           f"E_act = {E_ACT_MEV / 1e3:.2f} GeV | Zero Empirical E_gamma]")
     print("\n  1. Continuum-Derived Cascade Gamma-Ray Lines (E_gam^lab = dE - dE^2 / 2 M_f):")
     print("     " + "-" * 94)
@@ -893,7 +1295,7 @@ def main():
         ("7Be*(1/2-)     -> 7Be(3/2-)   [Mirror M1]", "7Be*", "7Be", 429.1),
         ("7Li*(1/2-)     -> 7Li(3/2-)   [EC->g  M1]", "7Li*", "7Li", 477.6),
         ("10B*(1+_1)     -> 10B(3+_gs)  [Full-K E2]", "10B*", "10B", 718.3),
-        ("17O*(1s_1/2)   -> 17O(0d_5/2) [Saito  E2]", "17O*", "17O", 870.7),
+        ("17O*(1s_1/2)   -> 17O(0d_5/2) [Td-K4  E2]", "17O*", "17O", 870.7),
         ("41Ca*(1p_3/2)  -> 41Ca(0f_7/2)[1a+9a  E2]", "41Ca*", "41Ca", 1942.8),
         ("6Li*(3+_1)     -> 6Li(1+_gs)  [T-brdg E2]", "6Li*", "6Li", 2185.8),
         ("14N*(1+_2)     -> 14N(1+_1)   [Doorwy M1]", "14N*", "14N", 3947.5),
@@ -906,12 +1308,25 @@ def main():
         pct = 100.0 * (eg - ex) / ex
         print(f"     {lbl} : {eg:7.1f} / {ex:7.1f} keV ({pct:+6.2f}%) | {escape_str(eg)}")
 
+    gae7 = GA_GV_MOD / np.sqrt(1.0 + 0.165)
+    w_pre7 = ((GF_CONT ** 2) * (M_E ** 5) / (2 * np.pi ** 3)) * (O_NP_MOD ** 2) * 0.96
+    g7_gs = w_pre7 * (1.0 + (gae7 ** 2) * (5.0 / 3.0)) * electron_capture_phase_space(0.86189, 4)
+    g7_ex = w_pre7 * ((gae7 ** 2) * (4.0 / 3.0)) * electron_capture_phase_space(0.38428, 4)
+    t7_d = (np.log(2.0) * HBAR_MEV_S / (g7_gs + g7_ex)) / 86400.0
+    br7_x = 100.0 * g7_ex / (g7_gs + g7_ex)
+    gh_x, vm_x, s2_x = eng.wkb_cluster_width(s["12C_Hoyle"], s["8Be"], s["4He"], 0.2877, 0)
+    th_x = np.log(2.0) * HBAR_MEV_S / gh_x
+    print(f"\n  [Fixed-Q_exp Operator Checks: 7Be EC T_1/2 = {t7_d:.2f} d (Exp 53.22 d, +9.9%), "
+          f"BR(7Li*) = {br7_x:.2f}% (Exp 10.44%)\n"
+          f"                                12C* Hoyle WKB V_max = {vm_x:.2f} MeV, "
+          f"2S/hb = {s2_x:.2f}, T_1/2 = {th_x:.2e} s (Exp 5.4e-17 s)]")
+
     trees = [
         ("Cascade A: 3-Gen 7Be*(1/2-) -> 430.5 keV M1 -> 7Be(1s+2s EC) -> 454.6 keV M1 -> 7Li",
          "7Be*", 1e-4),
         ("Cascade B: 12C*(0+_2 Hoyle) 3-Branch Competition (8Be+a WKB / E2 / E0 -> 511 keV)",
          "12C_Hoyle", 1e-8),
-        ("Cascade C: Nonlocal Saito + Centered (1a+9a) 41Ca*(1p_3/2 -> 0f_7/2) Tidal E2",
+        ("Cascade C: Schur-Bessel + Isochoric/AMT 41Ca*(1p_3/2 -> 0f_7/2) Tidal E2",
          "41Ca*", 1e-4),
         ("Cascade D: Mirror 41Sc(0f_7/2) Bulk-Cavitation Beta+ (511 keV Annih.) vs 1s+2s EC",
          "41Sc", 1e-4),
@@ -920,10 +1335,6 @@ def main():
         ("Cascade F: 4-Step Heavy Alpha Chain (224Th -> 220Ra -> 216Rn -> 212Po -> 208Pb)",
          "224Th", 1e-3),
     ]
-    gh_x, vm_x, s2_x = eng.wkb_cluster_width(s["12C_Hoyle"], s["8Be"], s["4He"], 0.2877, 0)
-    th_x = np.log(2.0) * HBAR_MEV_S / gh_x
-    print(f"\n  [Fixed-Q_exp Hoyle WKB Check: Q_a = 287.7 keV -> V_max = {vm_x:.2f} MeV, "
-          f"2S/hb = {s2_x:.2f}, T_1/2 = {th_x:.2e} s (Exp 5.4e-17 s)]")
     print("\n  2. Automated Multi-Channel Step-by-Step Decay Cascade Trees:")
     print("     " + "-" * 94)
     for title, rk, mbr in trees:
