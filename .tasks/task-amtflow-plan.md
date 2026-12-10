@@ -1,7 +1,7 @@
 ---
 id: task-amtflow-plan
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-amtflow-subtree-pull"]
 ---
 
@@ -18,3 +18,8 @@ Done when the four documents exist, PREREG's hash is recorded here, and the buil
 ## Evidence
 
 - [PREREG.md](../proto/amtflow/PREREG.md) frozen 2026-12-10, sha256 `94ca1d6c37fa28021dd3227bcb7df8248ca8ace9ab4d0ec88bfa197583245a55`. The frozen file is not edited; corrections go in [PREREG-AMENDMENTS.md](../proto/amtflow/PREREG-AMENDMENTS.md).
+- [GOVERNING.md](../proto/amtflow/GOVERNING.md): his equations with Lean theorem names and tex lines, five model levels (M0 ours, M1–M3 his), three flow readings, two amplitudes, 16 initial-condition rows, 14 questions for him.
+- [REPORT-SHAPE.md](../proto/amtflow/REPORT-SHAPE.md): stream records, tables, figure data, verdict rows, and the gap list (10 against reality, 11 against the ideal).
+- [PLAN.md](../proto/amtflow/PLAN.md): pseudo-spectral Navier–Stokes with the AMT terms on top; queue Q0–Q10; loop, refinement and stop rules; what may and may not be tuned; tosh and cake; 400 GB and three check-ins.
+- Three amendments (A-001 to A-003) were logged before any run, while GOVERNING was drafted.
+- Not verified: the literature citations in PLAN §1 are from memory; the time and size estimates precede any throughput measurement.
