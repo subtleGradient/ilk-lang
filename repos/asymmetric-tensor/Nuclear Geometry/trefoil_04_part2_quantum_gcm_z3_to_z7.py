@@ -681,6 +681,35 @@ def make_magic_aqcm_3alpha(r_tri, q_shift):
     return np.array(pts, complex), np.array(sp_list, complex)
 
 
+def make_aqcm_10b_cfg(r_tri, q_core, r_d, q_d, dz_d, bw, bd):
+    """3D Bloch magic-angle AQCM 10B(3+) (12C 3a ring minus (p_dn, n_dn) at k=0)."""
+    th = float(np.arccos(1.0 / np.sqrt(3.0)))
+    ct, st = np.cos(th), np.sin(th)
+    ch, sh = np.cos(0.5 * th), np.sin(0.5 * th)
+    zc, sc = [], []
+    for k in (1, 2):
+        ph = 2.0 * np.pi * k / 3.0
+        er = np.array([np.cos(ph), np.sin(ph), 0.0], complex)
+        ephi = np.array([-np.sin(ph), np.cos(ph), 0.0], complex)
+        ez = np.array([0.0, 0.0, 1.0], complex)
+        s_cr = ct * ephi - st * ez
+        rk = r_tri * er
+        zc.append(rk + 1.0j * q_core * s_cr)
+        zc.append(rk - 1.0j * q_core * s_cr)
+        sc.append(np.array([ch, 1.0j * np.exp(1.0j * ph) * sh], complex))
+        sc.append(np.array([1.0j * np.exp(-1.0j * ph) * sh, ch], complex))
+    er0 = np.array([1.0, 0.0, 0.0], complex)
+    ephi0 = np.array([0.0, 1.0, 0.0], complex)
+    ez0 = np.array([0.0, 0.0, 1.0], complex)
+    s_cr0 = ct * ephi0 - st * ez0
+    sp0 = np.array([ch, 1.0j * sh], complex)
+    zp = np.vstack([zc, [r_d * er0 + 1.0j * q_d * s_cr0 - dz_d * ez0]])
+    zn = np.vstack([zc, [r_d * er0 + 1.0j * q_d * s_cr0 + dz_d * ez0]])
+    sp = np.vstack([sc, [sp0]])
+    bp = np.array([bw, bw, bw, bw, bd], float)
+    return zp, bp, sp, zn, bp.copy(), sp.copy()
+
+
 def make_12c_bound_cfgs(bc):
     """Bound 12C AQCM + 3a configurations including compact 0p_{3/2} closure."""
     up = np.array([1.0, 0.0], complex)
@@ -1393,15 +1422,17 @@ def delta_t_box_unified(eng, cfg_u, f_u, cfg_v, f_v, al_e, bt_e, gm_e, pr_e,
                         sig_a0, nc, include_tan=False):
     """
     Unified U(N_q)-covariant k-alpha sealed-box inertia (nc = 2, 4, 6; Eqs. 76--77):
-    - include_tan=False: radial k-alpha CM box shield (6Li, 7Li, 7Be, 8Be, 9Be, 10B, 12C-2A)
-    - include_tan=True : radial + Helmholtz tangential core shield (12C-2B, 13C, 14C, 14N)
+    - Uses core mass m_box = nc * (M_P + M_N) so box restitution acts strictly on
+      the (N_alpha - 1) inter-alpha relative coordinates (identically 0 for nc <= 2).
+    - include_tan=False: radial k-alpha CM box shield (8Be, 9Be, 10B, 12C-2A, 13C, 14C, 14N)
+    - include_tan=True : radial + Helmholtz tangential core shield (12C-2B)
     """
     zp_u, bp_u, spp_u, zn_u, bn_u, spn_u, cp_u, cn_u, *_ = cfg_u
     zp_v0, bp_v, spp_v0, zn_v0, bn_v, spn_v0, cp_v, cn_v, *_ = cfg_v
     n_p, n_n = len(zp_u), len(zn_u)
-    if n_p + n_n <= 4:
+    if nc <= 2 or n_p + n_n <= 4:
         return np.zeros(len(al_e), complex)
-    m_tot = n_p * M_P + n_n * M_N
+    m_box = nc * (M_P + M_N)
     bc2 = eng.b_core ** 2
     cp_m = (np.arange(n_p) < nc).astype(float)
     cn_m = (np.arange(n_n) < nc).astype(float)
@@ -1420,7 +1451,7 @@ def delta_t_box_unified(eng, cfg_u, f_u, cfg_v, f_v, al_e, bt_e, gm_e, pr_e,
         dt_v[-nc:] = 1.0 - (1.0 / (1.0 + s_ext[-nc:]))
         dt_m = (vc * dt_v[None, :]) @ vc.conj().T
         return dr_m, dt_m, float(np.mean(dr_v[-nc:])), float(np.mean(dt_v[-nc:]))
-        
+
     dr_pu, dt_pu, sr_pu, st_pu = df_mats(f_u[0], cp_m)
     dr_nu, dt_nu, sr_nu, st_nu = df_mats(f_u[1], cn_m)
     dr_pv, dt_pv, sr_pv, st_pv = df_mats(f_v[0], cp_m)
@@ -1445,8 +1476,8 @@ def delta_t_box_unified(eng, cfg_u, f_u, cfg_v, f_v, al_e, bt_e, gm_e, pr_e,
     det_n, c1_n, c2_n = det_and_minors(np.einsum("ia,eij,jc->eac", cn_u.conj(), bn_r, cn_v))
 
     gate_p, gate_n = cp_m[:, None] * cp_m[None, :], cn_m[:, None] * cn_m[None, :]
-    wp1 = gate_p * (HBAR_C ** 2) * (0.25 - M_P / m_tot) / (2.0 * M_P)
-    wn1 = gate_n * (HBAR_C ** 2) * (0.25 - M_N / m_tot) / (2.0 * M_N)
+    wp1 = gate_p * (HBAR_C ** 2) * (0.25 - M_P / m_box) / (2.0 * M_P)
+    wn1 = gate_n * (HBAR_C ** 2) * (0.25 - M_N / m_box) / (2.0 * M_N)
     kp_r = np.einsum("ia,eij,jc->eac", cp_u.conj(),
                      wp1[None] * bp_r * (3.0 / sp_ik[None] - d2_p / (sp_ik[None] ** 2)), cp_v)
     kn_r = np.einsum("ia,eij,jc->eac", cn_u.conj(),
@@ -1465,13 +1496,13 @@ def delta_t_box_unified(eng, cfg_u, f_u, cfg_v, f_v, al_e, bt_e, gm_e, pr_e,
 
     w_pp = g4_pp * (HBAR_C ** 2) * (0.25 * np.sqrt(mp_u[:, :, None, None] *
                                                    mp_v[None, None, :, :]) -
-                                    M_P / m_tot) / (2.0 * M_P)
+                                    M_P / m_box) / (2.0 * M_P)
     w_nn = g4_nn * (HBAR_C ** 2) * (0.25 * np.sqrt(mn_u[:, :, None, None] *
                                                    mn_v[None, None, :, :]) -
-                                    M_N / m_tot) / (2.0 * M_N)
+                                    M_N / m_box) / (2.0 * M_N)
     m_pn = np.sqrt(mpn_u[:, :, None, None] * mpn_v[None, None, :, :])
-    w_pn = g4_pn * (HBAR_C ** 2) * ((0.25 * m_pn - M_N / m_tot) / (2.0 * M_N) +
-                                    (0.25 * m_pn - M_P / m_tot) / (2.0 * M_P))
+    w_pn = g4_pn * (HBAR_C ** 2) * ((0.25 * m_pn - M_N / m_box) / (2.0 * M_N) +
+                                    (0.25 * m_pn - M_P / m_box) / (2.0 * M_P))
 
     pip_i = (1.0j / sp_ik[None, :, :, None]) * dz_p
     pin_i = (1.0j / sn_ik[None, :, :, None]) * dz_n
@@ -2160,6 +2191,13 @@ def main():
          np.vstack([make_2alpha_dumbbell(2.60), [[1.40, +0.65, 0.0]]]), np.append(b4, 1.58), sp5y),
         (np.vstack([make_2alpha_dumbbell(3.75), [[2.15, -0.80, 0.0]]]), np.append(b4, 1.72), sp5y,
          np.vstack([make_2alpha_dumbbell(3.75), [[2.15, +0.80, 0.0]]]), np.append(b4, 1.72), sp5y),
+        # Asymmetric 6Li + 4He docking stage (lowest 10B threshold, S_alpha = +4.460 MeV):
+        (np.vstack([make_2alpha_dumbbell(2.70), [[1.30, +0.28j, +0.85 - 0.55]]]),
+         np.append(b4, 1.62), sp5z,
+         np.vstack([make_2alpha_dumbbell(2.70), [[1.30, +0.28j, +0.85 + 0.55]]]),
+         np.append(b4, 1.62), sp5z),
+        # Compact magic-angle AQCM 10B(3+) 0p_{3/2} spin-orbit closure stage:
+        make_aqcm_10b_cfg(0.95, 0.22, 1.05, 0.24, 0.25, 1.37, bc),
     ]
     raw_10b_gam = [
         (np.vstack([make_2alpha_dumbbell(2.05), [[1.10, 0.0, -0.50]]]), np.append(b4, bc), sp5z,
@@ -2310,6 +2348,11 @@ def main():
          np.append(b6, b_ves(2.05)), np.vstack([sq_b, [dn]])),
         (zq_c, b6, sq_c, np.vstack([zq_c, [[1.85 * c60, 1.85 * s60, 1.25]]]),
          np.append(b6, b_ves(2.20)), np.vstack([sq_c, [ux]])),
+        # Unclamped 0p_{1/2} valence neutron halo stages (releasing single-Gaussian clamping):
+        (zq_b, b6, sq_b, np.vstack([zq_b, [[0.0, 0.0, 1.65]]]),
+         np.append(b6, 1.85), np.vstack([sq_b, [up]])),
+        (zq_b, b6, sq_b, np.vstack([zq_b, [[0.0, 0.0, 2.35]]]),
+         np.append(b6, 2.25), np.vstack([sq_b, [up]])),
     ]
     (m13,) = run_full_k_cov(eng, ie, raw_13c, [(0.5, -1)], sig_a0, 6, False, True, True, 6, 4)
     e13c_raw, re13c, _, _ = solve_hw_spectrum(*m13, 6, 7)
@@ -2487,19 +2530,23 @@ def main():
     for nm, em, ex, rm, rx, note in rows_t10:
         print(f"     {nm} | {em:+9.3f} / {ex:+8.3f} |  {rm:5.3f} / {rx:5.3f} | {note}")
 
-    print("\n  3. Monograph Table 11: Quantum Weakest-Link Seam Cleavage Thresholds (All Exact):")
+print("\n  3. Monograph Table 11: Quantum Weakest-Link Seam Cleavage Thresholds (All Exact):")
     cuts = [
         ("8Be -> 2 x 4He (pure Helm) ", 2.0 * e_4he - e8_helm, -0.092),
         ("6Li -> 4He + d             ", (e_4he + e_2h) - e6_gs, +1.474),
         ("7Be -> 4He + 3He           ", (e_4he + e_3he) - e7be, +1.587),
         ("9Be -> 8Be + n (vs Helm)   ", e8_helm - e9_gs, +1.665),
         ("7Li -> 4He + 3H            ", (e_4he + e_3h) - e7li, +2.467),
+        ("10B -> 6Li + 4He (lowest)  ", (e6_gs + e_4he) - e10_gs, +4.460),
         ("10B -> 8Be + d (vs Helm)   ", (e8_helm + e_2h) - e10_gs, +6.027),
         ("13C -> 12C + n (core-match)", e12_matched - e13c_raw, +4.946),
         ("12C -> 3 x 4He             ", 3.0 * e_4he - e12_gs, +7.275),
         ("14N -> 12C + d (core-match)", (e12_matched + e_2h) - e14n_raw, +10.272),
         ("14C -> 12C + 2n(core-match)", e12_matched - e14c_raw, +13.123),
     ]
+    for ch_s, sw_m, sw_x in cuts:
+        pct_sw = 100.0 * (sw_m - sw_x) / abs(sw_x)
+        print(f"     {ch_s} : S_weak = {sw_m:+7.3f} MeV  (Exp {sw_x:+7.3f} MeV, {pct_sw:+6.1f}%)")
     for ch_s, sw_m, sw_x in cuts:
         print(f"     {ch_s} : S_weak = {sw_m:+7.3f} MeV  (Exp {sw_x:+7.3f} MeV)")
 
