@@ -1,7 +1,7 @@
 ---
 id: task-amtflow-stream
 level: low
-status: pending
+status: in-progress
 blocked_by: []
 ---
 

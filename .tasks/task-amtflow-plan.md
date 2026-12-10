@@ -1,7 +1,7 @@
 ---
 id: task-amtflow-plan
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-amtflow-subtree-pull"]
 ---
 
