@@ -1,0 +1,53 @@
+#! ilk 0.2  (interlinear kernel package: spec.ilk is the contract; impl/<tier>/ holds each tier's code)
+# amtstream.ilk: chunked, append-only streams of AMT continuum data (fields, slices, vortex-core polylines, tracers,
+# scalar diagnostics, histograms, events) with per-record metadata and provenance, readable from Python and a browser.
+# Most of this package is a file format, not arithmetic. Its Python reference and readers live in proto/amtstream/
+# (hooks.py reaches them): amtstream.py (writer, reader, CLI; the laws call it `ref`), amtstream.js (fetch reader),
+# README.md (the format, why .npy + JSONL, copy-paste examples). The columns below are the numeric codec a native or
+# GPU host can run before writing: the q16 quantizer, checked here against the Python reference bit for bit.
+# The container's own laws (round trip per record type, crash safety, verify on corruption) are not cell evidence:
+# ilk check runs only cells. They are run by proto/amtstream/test_amtstream.py (Python), test_js.mjs (Bun) and
+# browser_check.sh (headless Chromium), listed under @container-evidence; results are in .tasks/task-amtflow-stream.md.
+# Tier markers fill an 8-character field. Continuation lines start with 8 spaces.
+# EVERYTHING BELOW IS DRAFTED AND UNRATIFIED (2026-12-10, lane/continuum).
+
+@generator   sonnet-5.5 (claude-sonnet-5-5) in OpenCode, a subagent of the amtflow session · drafted 2026-12-10 · no sampling seed
+@intent      (the user, 2026-12-10, via task-amtflow) "Collect AMT field samples at whatever precision the differences
+             need, with confidence levels, provenance and time series good enough to make videos later"
+@ratified    no
+@layout      A field is comp_shape + grid shape, components first, C order, array axis 0 = x. The AMT tensor U is
+             comp_shape [3, 3], U[a, b] row a column b, not assumed symmetric. q16 code: q = rint((x - off) / s) in
+             float64, round half to even, clipped to [-32767, 32767]; decoded x' = q s + off in float64, rounded once to
+             float32. A chunk maps its range [lo, hi] onto the codes: off = (hi + lo) / 2, s = (hi - lo) / 65534 (s = 1 when
+             hi = lo), so |x' - x| <= s / 2 + |x| 2^-24 (the writer states this per component as quant.max_abs_err).
+             ILK has no i16 array type: the cells hold codes in i32; the writer narrows them to int16 on disk.
+             The \ev lines enumerate rep only to draw several random cases per size (ilk runs a small domain once).
+@container-evidence
+             python3 proto/amtstream/test_amtstream.py · bun proto/amtstream/test_js.mjs ·
+             tools/ilk-remote tosh --no-merge -- bash proto/amtstream/browser_check.sh
+
+== q16 codec
+\in     Scaled 16-bit quantization of float32 chunks, with a stated worst error, for fields that do not need float32.
+
+-- col q16enc : out i32 q[n] · in x[n] · in so[2] · int n
+\in     the q16 codes of n floats for a given offset so[0] and scale so[1] (scale > 0): rint((x - off) / s) in float64,
+        ties to even, clipped to +-32767
+\law    q = ref.q16enc(x, so[0], so[1])
+\ev     rand 12: n ∈ {1, 7, 1000, 4097}; rep ∈ {1, 2, 3}; x ~ U(-1, 1); so ~ U(0.0001, 0.001) · tol abs 0
+        rand 6: n ∈ {64, 1000}; rep ∈ {1, 2, 3}; x ~ N(0, 1); so ~ U(0.00001, 0.00003) · tol abs 0
+\cap    leaf · reads x so · writes q · no syscalls, no globals · default rounding mode (to nearest, ties to even)
+        (the second line saturates: |x - off| / s reaches 3e5, beyond the codes)
+
+-- col q16dec : out y[n] · in i32 q[n] · in so[2] · int n
+\in     decode: q s + off in float64, rounded once to float32
+\law    y = ref.q16dec(q, so[0], so[1])
+\ev     rand 12: n ∈ {1, 7, 1000, 4097}; rep ∈ {1, 2, 3}; q ~ ints(-32767, 32767); so ~ U(0.001, 2) · tol abs 0
+\cap    leaf · reads q so · writes y · no syscalls, no globals
+
+-- col q16rt : out y[n] · in x[n] · int n
+\in     the whole round trip of one chunk: its range picks off and s, then encode and decode. The law is the
+        promise itself: y equals x within the stated bound s / 2 + |x| 2^-24 (here, for |x| <= R, R / 65534 + R 2^-24)
+\law    y = x
+\ev     rand 12: n ∈ {2, 7, 1000, 4097}; rep ∈ {1, 2, 3}; x ~ U(-1, 1) · tol abs 1.54e-5
+        rand 6: n ∈ {64, 4097}; rep ∈ {1, 2, 3}; x ~ U(-1000, 1000) · tol abs 1.54e-2
+\cap    leaf · reads x · writes y · no syscalls, no globals · n >= 1, x finite

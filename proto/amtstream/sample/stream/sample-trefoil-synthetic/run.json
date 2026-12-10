@@ -1,0 +1,40 @@
+{
+ "created": "2026-12-10T23:28:59Z",
+ "device": "cpu",
+ "host": "gold",
+ "label": "sample-trefoil",
+ "notes": "SYNTHETIC sample for format tests; the numbers mean nothing",
+ "params": {
+  "L": 4.0,
+  "N": 16,
+  "kind": "synthetic trefoil",
+  "omega": 0.4,
+  "tube_sigma2": 0.5
+ },
+ "params_sha256": "ca28e082c25bab9743bf18b86292855706e90398fd0660b5323d3ddcb9e0e327",
+ "path": "/home/tom/Work/tries/2026-12-05-assembly-code-wt/continuum/proto/amtstream/sample/stream/sample-trefoil-synthetic",
+ "pid": 109944,
+ "provenance": {
+  "branch": "lane/continuum",
+  "git_commit": "90a1a315f5964a3fb76e8a834983ecee1e377aa5",
+  "git_dirty": false,
+  "upstream": {
+   "local_commit": "5edc9cd8e91e3618b22027ab6e0905c5aeb6fe02",
+   "path": "repos/asymmetric-tensor",
+   "revision": "02617fb634d5f106eee3da2daedf8ab296c72378"
+  }
+ },
+ "run": "sample-trefoil-synthetic",
+ "schema": "amtstream/1",
+ "seed": 7,
+ "series": "sample",
+ "solver": "make_sample.py (no solver)",
+ "synthetic": true,
+ "t_units": "fm/c (synthetic)",
+ "units": {
+  "length": "fm",
+  "time": "fm/c",
+  "velocity": "c"
+ },
+ "writer": "amtstream.py 0.1.0"
+}

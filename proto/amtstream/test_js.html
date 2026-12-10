@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>amtstream JS reader: running</title>
+<pre id="out"></pre>
+<script type="module">
+  import { runAll } from "./test_js.mjs";
+  const out = document.getElementById("out");
+  const log = (s) => (out.textContent += s + "\n");
+  runAll(new URL("sample/", location.href).href, log)
+    .then(({ fails }) => { document.title = fails ? `FAIL ${fails}` : "ALL PASS"; log(`RESULT ${document.title}`); })
+    .catch((e) => { document.title = "ERROR"; log(`RESULT ERROR ${e.stack || e}`); });
+</script>

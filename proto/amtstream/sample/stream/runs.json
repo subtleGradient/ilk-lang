@@ -1,0 +1,16 @@
+{
+ "schema": "amtstream/1",
+ "updated": "2026-12-10T23:29:01Z",
+ "runs": [
+  {
+   "run": "sample-trefoil-synthetic",
+   "label": "sample-trefoil",
+   "series": "sample",
+   "synthetic": true,
+   "created": "2026-12-10T23:28:59Z",
+   "host": "gold",
+   "solver": "make_sample.py (no solver)",
+   "params_sha256": "ca28e082c25bab9743bf18b86292855706e90398fd0660b5323d3ddcb9e0e327"
+  }
+ ]
+}
