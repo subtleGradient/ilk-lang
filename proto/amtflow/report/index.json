@@ -1,0 +1,58 @@
+{
+ "header": {
+  "schema": "amtflow-report/1",
+  "units": {},
+  "prereg_sha256": "94ca1d6c37fa28021dd3227bcb7df8248ca8ace9ab4d0ec88bfa197583245a55",
+  "generated": "2026-12-10T23:49:14Z",
+  "synthetic_fraction": 1.0,
+  "sources": {}
+ },
+ "runs": [
+  {
+   "run": "n.M0r2000.R1.A1.N32.s0.SYN",
+   "host": "tosh",
+   "path": "/home/tom/amtflow-data/streams-synthetic/n.M0r2000.R1.A1.N32.s0.SYN",
+   "bytes": 1333918,
+   "sha256_of_records_jsonl": "7e38b7c4dd64f6b6dfb1e375c8e2c06ba433f5b8b314001ea5e37e1a06dd2147",
+   "synthetic": true,
+   "status": "done",
+   "stage": "S0",
+   "tier": "sweep",
+   "usable": false,
+   "problems": [
+    "synthetic"
+   ]
+  },
+  {
+   "run": "p.M0r2000.R1.A1.N32.s0.SYN",
+   "host": "tosh",
+   "path": "/home/tom/amtflow-data/streams-synthetic/p.M0r2000.R1.A1.N32.s0.SYN",
+   "bytes": 8431602,
+   "sha256_of_records_jsonl": "0bd9f9511569148806765a039e504d1962e4cd4cb8418809d1cc515af928e9cd",
+   "synthetic": true,
+   "status": "done",
+   "stage": "S2",
+   "tier": "refine",
+   "usable": false,
+   "problems": [
+    "synthetic"
+   ]
+  },
+  {
+   "run": "p.M0r2000.R1.A1.N32.s1.SYN",
+   "host": "tosh",
+   "path": "/home/tom/amtflow-data/streams-synthetic/p.M0r2000.R1.A1.N32.s1.SYN",
+   "bytes": 29002345,
+   "sha256_of_records_jsonl": "e6696967be40c0bd8142f045df50e65e6b0657cfb3589af82fcad8a92b037a82",
+   "synthetic": true,
+   "status": "aborted",
+   "stage": "S3",
+   "tier": "hero",
+   "usable": false,
+   "problems": [
+    "synthetic",
+    "aborted"
+   ]
+  }
+ ]
+}

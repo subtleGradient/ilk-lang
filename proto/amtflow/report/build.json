@@ -1,0 +1,118 @@
+{
+ "summaries": [
+  "/tmp/claude-1000/-home-tom-Work-tries-2026-12-05-assembly-code-wt-continuum/5ef82ca2-f718-4114-aeaf-87e0fc718480/scratchpad/sum-tosh"
+ ],
+ "runs": 3,
+ "usable_real": 0,
+ "strata_with_evidence": [],
+ "controls": {},
+ "converged": {},
+ "negative_control_pass": {},
+ "products": {
+  "tables/runs": {
+   "real": 0,
+   "synthetic": 81
+  },
+  "tables/ic_check": {
+   "real": 0,
+   "synthetic": 18
+  },
+  "tables/ladder": {
+   "real": 0,
+   "synthetic": 153
+  },
+  "tables/chaos": {
+   "real": 0,
+   "synthetic": 144
+  },
+  "tables/pn": {
+   "real": 0,
+   "synthetic": 153
+  },
+  "tables/swap": {
+   "real": 0,
+   "synthetic": 144
+  },
+  "tables/mirror": {
+   "real": 0,
+   "synthetic": 78
+  },
+  "tables/lifetimes": {
+   "real": 0,
+   "synthetic": 72
+  },
+  "tables/lobes": {
+   "real": 0,
+   "synthetic": 15
+  },
+  "tables/his_numbers": {
+   "real": 0,
+   "synthetic": 21
+  },
+  "tables/budget": {
+   "real": 0,
+   "synthetic": 2
+  },
+  "figdata/F1": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F10": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F11": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F2": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F3": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F4": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F5": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F6": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F7": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F8": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F9": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/V1": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/V2": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/V3": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/V4": {
+   "synthetic_fraction": 1.0
+  },
+  "verdicts": {
+   "real": 0,
+   "synthetic": 12
+  }
+ },
+ "rejected_runs": {
+  "n.M0r2000.R1.A1.N32.s0.SYN": [
+   "synthetic"
+  ],
+  "p.M0r2000.R1.A1.N32.s0.SYN": [
+   "synthetic"
+  ],
+  "p.M0r2000.R1.A1.N32.s1.SYN": [
+   "synthetic",
+   "aborted"
+  ]
+ }
+}
