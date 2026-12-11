@@ -75,8 +75,10 @@ def main (args : List String) : IO UInt32 := do
         let m := (fpMul32 (BitVec.ofNat 32 a) (BitVec.ofNat 32 c)).toNat
         let e := (y >>> 23) % 256
         let f := y % 2 ^ 23
-        if e == 255 then (if f == 0 then inf := inf + 1 else nan := nan + 1)
-        else if e == 0 then (if f == 0 then zero := zero + 1 else sub := sub + 1)
+        if e == 255 && f == 0 then inf := inf + 1
+        else if e == 255 then nan := nan + 1
+        else if e == 0 && f == 0 then zero := zero + 1
+        else if e == 0 then sub := sub + 1
         else normal := normal + 1
         if !(m == y || (nanAny && isNaNWord m && isNaNWord y)) then
           if bad < show_ then IO.eprintln s!"MISMATCH {hex8 a} * {hex8 c}: model {hex8 m}, hardware {hex8 y}"
