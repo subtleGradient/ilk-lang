@@ -1,7 +1,7 @@
 ---
 id: task-tick-renegade
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-tick-a64", "task-tick-baseline"]
 ---
 
