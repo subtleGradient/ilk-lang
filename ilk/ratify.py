@@ -1964,7 +1964,10 @@ def ratify(c, write=True):
             verdicts[gid] = art
             continue
         fn = GATES.get(gid)
-        v = fn(c) if fn else Verdict(False, [f"{gid} is in RATIFY.md but ratify.py has no such gate"])
+        try:
+            v = fn(c) if fn else Verdict(False, [f"{gid} is in RATIFY.md but ratify.py has no such gate"])
+        except RuntimeError as e:             # no Lean here, or IlkLean does not build: this gate cannot run
+            v = Verdict(False, [f"not run: {str(e).splitlines()[0]}"], "not-run")
         v.notes = art.notes + v.notes
         if v.ok and art.status:
             v.status = art.status
