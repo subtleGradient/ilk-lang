@@ -1,4 +1,4 @@
-/-! # Proof: `mayaz:bias/aarch64` obeys `law_aarch64` (it returns; footprint, functional law and return)
+/-! # Proof: `mayaz:bias/aarch64` obeys `law_aarch64` (it returns; footprint, functional law, return, stack)
 
 AI-owned. The statement is `law_aarch64` in `laws/bias.aarch64.ilk.lean`; `ilk prove` pins this proof to it.
 Everything here is checked by Lean's kernel against the model (`ilk/lean/IlkLean/A64`) and the cell's words.
@@ -20,9 +20,12 @@ How it goes (the pattern for the next cell):
 5. A loop lemma is a recursive theorem over the iterations left.
 6. The cell's own arithmetic ends at `gcell` and `lcell`: the stored word as the instructions compute it from one
    lane. `gcell_spec` and `lcell_spec` prove those are the law's `maskWord (sees …)` and `maskWord (near …)`.
-7. `bias_reaches` chains the blocks from entry to the return address; `bias_call` turns "every access is
-   `okAccess`" into the law's `footprint`, the final `RowM` into `functional`, and reads `returns` off the decoded
-   destinations (`keepsX`, `keepsV`). -/
+7. The run is three stretches: words 0–4 make no access (`prologue_a`, `quietEvent`); from word 5 to word 76 SP
+   is at the bottom of the frame before and after every instruction (`bias_frame`, `frameEvent`); words 77–78 make
+   no access (`epilogue`). The library turns that shape into the law's two stack clauses for any cell
+   (`respectsStack_of_phases`, `holdsFrame_of_phases`).
+8. `bias_call` puts the stretches together, turns "every access is `okAccess`" into the law's `footprint`, the
+   final `RowM` into `functional`, and reads `returns` off the decoded destinations (`keepsX`, `keepsV`). -/
 open IlkLean.A64
 
 theorem worked_example_proof : worked_example := ⟨rfl, rfl⟩

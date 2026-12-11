@@ -10,6 +10,7 @@ The mutants (MUTANTS below). Footprint: a store one row past Lq, a stack over-al
 bound, a skipped SP restore. Functional: the local window 64 -> 63, and `cmge` -> `cmgt` at both places the cell
 compares with it. CMGT is not an admitted encoding, so in the model those two cells fault at that word; the window
 mutant is the same function as the first of them (for integers, 64 > x is 63 >= x) with admitted encodings only.
+Stack (.tasks/task-lawdd-aarch64-abi-gaps.md): the scratch used without lowering SP.
 Whether the cell's `\\ev` and bounded evidence also catch them is proto/mayaz.ilk/laws/bias_mutant_evidence.py.
 Each is checked twice, with the generated file built the way `ilk prove` builds it:
 
@@ -81,7 +82,7 @@ MUTANTS = {
         "a stack over-allocation that breaks the bound: 16 bytes more than 8 Lq, so both copies sit 16 bytes lower",
         lambda s: once(s, "add     x6, x6, #15", "add     x6, x6, #31"),
         lambda p, w: once(p, ".addImm false 0x00f#12 0x06#5 0x06#5,", ".addImm false 0x01f#12 0x06#5 0x06#5,"),
-        "prologue"),
+        "prologue_a"),
     "no-sp-restore": (
         "a skipped SP restore: `add sp, sp, x6` is deleted",
         lambda s: once(s, "        add     sp, sp, x6\n", ""),
@@ -102,6 +103,15 @@ MUTANTS = {
         lambda s: once(s, "cmge    v7.4s, v4.4s, #0", "cmgt    v7.4s, v4.4s, #0"),
         unsupported_at(56),
         "col_body"),
+    "no-frame": (
+        "the scratch is used without lowering SP: x7 = sp - 8 Lq, SP untouched (three words). Footprint, values "
+        "and return are as before; only the stack clauses of the law tell it from the real cell",
+        lambda s: once(once(once(s, "sub     sp, sp, x6", "sub     x7, sp, x6"), "mov     x7, sp", "mov     x7, x7"),
+                       "        add     sp, sp, x6\n", "        mov     x6, x6\n"),
+        lambda p, w: once(once(once(p, ".subExt 0x06#5 0x0#3 0x1f#5 0x1f#5,", ".subExt 0x06#5 0x0#3 0x1f#5 0x07#5,"),
+                               ".addImm false 0x000#12 0x1f#5 0x07#5,", ".orrShift 0x07#5 0x00#6 0x1f#5 0x07#5,"),
+                          ".addExt 0x06#5 0x0#3 0x1f#5 0x1f#5,", ".orrShift 0x06#5 0x00#6 0x1f#5 0x06#5,"),
+        "prologue_a"),
     "pos-low-byte": (
         "the column's position cut to its low byte before the window test (two instructions added): wrong only where "
         "some pos >= 256, which neither the `\\ev` cases nor the bounded run reach (bias_mutant_evidence.py)",

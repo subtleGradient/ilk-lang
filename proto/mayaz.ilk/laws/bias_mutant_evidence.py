@@ -32,6 +32,10 @@ MUTANTS = {   # name: [(find, replace), ...], each applied once to bias.s
     "window-63": [("movi    v30.4s, #64", "movi    v30.4s, #63")],
     "cmgt-window": [("cmge    v5.4s, v30.4s, v5.4s", "cmgt    v5.4s, v30.4s, v5.4s")],
     "cmgt-seg": [("cmge    v7.4s, v4.4s, #0", "cmgt    v7.4s, v4.4s, #0")],
+    # The stack mutant of ilk/lean/test/bias_mutants.py: the scratch is used without lowering SP. Its outputs, its
+    # footprint and its registers at return are the real cell's, so no test of those can see it.
+    "no-frame": [("sub     sp, sp, x6", "sub     x7, sp, x6"), ("mov     x7, sp", "mov     x7, x7"),
+                 ("        add     sp, sp, x6\n", "        mov     x6, x6\n")],
     # Not asked for by the task: a mutant built to lie outside what the evidence samples. The column's position is
     # cut to its low byte before the window test, so it is wrong only where some pos >= 256. `\ev rand` draws
     # pos < 140 and the bounded domain stops at 130.
