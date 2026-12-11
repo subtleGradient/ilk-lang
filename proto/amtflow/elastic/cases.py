@@ -23,7 +23,7 @@ def mill():
     for Wi in (0.2, 0.4, 1.0, 2.0):
         T_ = {0.2: 8.0, 0.4: 8.0, 1.0: 3.0, 2.0: 2.0}[Wi]
         s = 2 * Wi - 1; ex = 1 + 2 * Wi * ((math.exp(s * T_) - 1) / s)                     # tr = 1, a = Wi
-        for k, sc in (("ucm", "tau"), ("ucm", "sqrt"), ("alm", "sqrt")):
+        for k, sc in (("ucm", "tau"), ("ucm", "sqrt"), ("ucm", "log")):
             for N in (32, 64, 128) if Wi < 1 else (64, 128, 256):
                 g = Box(2, N); x, y = g.x; u = Wi * torch.stack([torch.sin(x) * torch.cos(y), -torch.cos(x) * torch.sin(y)])
                 f = Flow(g, u, Law(k, 1.0, 1.0, sc), frozen=True); r = dict(Wi=Wi, law=k, scheme=sc, N=N, T=T_, exact_Cmax=ex)
@@ -33,14 +33,14 @@ def mill():
                 except FloatingPointError as e:
                     r["blowup"] = str(e)
                 rows.append(r); print(f"Wi {Wi} {k} {sc:4s} N {N:3d}  C at centre {r.get('C0', math.nan):.5g} (exact {ex:.5g}, err {r.get('err', math.nan):+.1e})  det min {r.get('detC_min', math.nan):+.2e}  area not SPD {r.get('V_not_spd', math.nan):.3f}  det<1 {r.get('V_det_below_1', math.nan):.3f}  tail {r.get('tail_s', math.nan):.1e} {r.get('blowup', '')}", flush=True)
-    save("mill", rows)
+        save("mill", rows)
 
 def tsmill():
     """coupled four-roll mill, as Thomases & Shelley 2007 (here Re = 1 rather than Stokes): forcing that alone drives the mill, polymer/solvent 0.5"""
     rows = []
-    for Wi in (0.5, 2.0, 5.0):
-        for k in ("ucm", "alm", "jau", "mat"):
-            for N in (64, 128, 256):
+    for Wi in (0.5, 5.0):
+        for k in ("ucm", "jau"):
+            for N in (64, 128):
                 g = Box(2, N); x, y = g.x; u = torch.stack([torch.sin(x) * torch.cos(y), -torch.cos(x) * torch.sin(y)])
                 f = Flow(g, 0 * u, Law(k, 0.5 / Wi, Wi), nu=1.0, force=2 * u); r = dict(Wi=Wi, law=k, N=N); ser = []
                 try:
@@ -48,7 +48,7 @@ def tsmill():
                 except FloatingPointError as e:
                     r["blowup"] = str(e); r["series"] = ser
                 rows.append(r); print(f"TS Wi {Wi} {k} N {N:3d}", {a: float(f"{r[a]:.5g}") for a in ("K", "E_el", "trC_max", "smax", "detC_min", "V_det_below_1", "budget", "lost_num", "tail_s") if a in r}, r.get("blowup", ""), flush=True)
-    save("tsmill", rows)
+                save("tsmill", rows)
 
 def gauss(g, pts, sig):
     """velocity of Gaussian vortices (Gamma, x, y)"""

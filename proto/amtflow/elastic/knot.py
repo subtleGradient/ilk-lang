@@ -60,4 +60,5 @@ def main(a):
             lock.close()
         save(f"knot-{tag}", rows, T_tau0=T_, L=L)
 
-main(sys.argv[1:])
+if __name__ == "__main__":
+    main(sys.argv[1:])
