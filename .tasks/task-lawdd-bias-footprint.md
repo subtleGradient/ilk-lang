@@ -1,7 +1,7 @@
 ---
 id: task-lawdd-bias-footprint
 level: low
-status: pending
+status: done
 blocked_by: ["task-lawdd-bias-law", "task-lawdd-a64-semantics", "task-lawdd-subset-gate", "task-ilk-mc-design"]
 ---
 
@@ -28,11 +28,15 @@ over-allocation that breaks the bound, and a skipped SP restore.
 
 ## Evidence (2026-12-10)
 
+**Status `done`:** the four done-criteria are met, as shown below. The body's other request, the invariants written
+in the listing, is not: it is split into [task-lawdd-bias-invariants-listing](task-lawdd-bias-invariants-listing.md).
+
 Lane `lane/bias-footprint`. Lean 4.34.0 on cake (M4, macOS) and tosh (x86_64). Nothing heavy ran on gold: `as` and
 `objcopy` on `bias.s` four times, for the mutants.
 
-**Rung earned: `footprint-proved` for `mayaz:bias/aarch64`, against a `draft` law.** `ilk prove` prints it and
-`ilk status` reads it from the ledger. Missing: `proved` (the functional law, L4:
+**Rung earned: `footprint-proved` for `mayaz:bias/aarch64`, against a `draft` law.** `ilk prove` prints
+`earns: footprint-proved` on both hosts, and `ilk status proto/mayaz.ilk` reads it from the merged ledger record
+`mayaz:bias/aarch64@proof`. Missing: `proved` (the functional law, L4:
 [task-lawdd-bias-functional](task-lawdd-bias-functional.md)), and a ratified law: `law_aarch64` and the shapes it
 binds are `draft` ([task-lawdd-bias-ratify](task-lawdd-bias-ratify.md)). The model is diff-tested against hardware
 ([A-0001](../ilk/lean/ADMISSIONS.md)).
@@ -77,10 +81,15 @@ holds of every run `Returns` describes. The functional law is not a conjunct yet
 **Done criteria.**
 
 - `ilk prove` under the gate, cake: `tools/ilk-remote cake -- ilk-python ilk/ilk.py prove proto/mayaz.ilk --col bias`
-  → `lean-ok bias/aarch64 5.18s laws: worked_example, law_aarch64`, `1/1 typechecked in 5.39s (subset gate 0.048s)`.
-  That is the warm time (library already built). The packaged `ilk` cannot run `prove` on cake
+  → `lean-ok bias/aarch64 5.32s laws: worked_example, law_aarch64 [law: draft; ilk ratify has not run]`,
+  `earns: footprint-proved`, `1/1 typechecked in 5.52s (subset gate 0.047s)`. That is the warm time (second run,
+  library already built; the first was 5.41 s). The packaged `ilk` cannot run `prove` on cake
   ([task-ilk-prove-packaged](task-ilk-prove-packaged.md)); `ilk-python ilk/ilk.py` is the same code.
-- `ilk prove` under the gate, tosh: TOSH_PROVE
+- `ilk prove` under the gate, tosh: `tools/ilk-remote tosh -- python3 ilk/ilk.py prove proto/mayaz.ilk --col bias`
+  → `lean-ok bias/aarch64 31.00s`, `earns: footprint-proved`, `1/1 typechecked in 31.43s (subset gate 0.193s)`,
+  warm; 33.7 s and 33.8 s on two earlier runs. Tosh's load average was 10 to 11.5 on 8 CPUs throughout (other
+  lanes), so this is an upper figure for that machine. Tosh prints `listing gate skipped for bias/aarch64: this host
+  does not build that tier`; cake ran the listing gate.
 - `#print axioms`: `law_aarch64_proof` and `mayaz.bias.law_aarch64` depend on `propext` and `Quot.sound` only, as
   do all 188 theorems of the proof file and the four lemma files (checked one by one on cake).
 - Mutations, `ilk/lean/test/bias_mutants.py` (words assembled on gold, checked on cake in 37 s and on tosh):
@@ -94,12 +103,15 @@ holds of every run `Returns` describes. The functional law is not a conjunct yet
   | stack over-allocation: `add x6, x6, #15` → `#31`, so the copies sit 16 bytes below the bound | `prologue` (x6 is no longer `8·Lq`) |
   | skipped SP restore: `add sp, sp, x6` deleted | `epilogue` (SP is not the entry SP) |
 
-  TOSH_MUTANTS
-- Also: TOSH_TESTS `ilk align proto/mayaz.ilk` aligned (gold).
+  Tosh gave the same six results.
+- Also, on tosh with Lean present: `ilk/test_ilk.py` 94 tests OK (1 skipped), `ilk/test_labels.py` 19 OK,
+  `ilk/lean/test/run.sh` every check passes (model tests, kernel `rfl` facts, hook type-check). The first tosh run of
+  `test_ilk.py` failed two gate tests, because their helper replaced the tactic allowlist and the library now uses
+  tactics; the helper now adds to the live list. `ilk align proto/mayaz.ilk`: aligned (gold).
 
 **Size and time.** Proof file: 628 lines, 36 theorems (79 of the lines are the decoded cell, 6 definitions are the
 invariants). Library lemmas written for it: 1,077 lines, 152 theorems (`Run` 226, `Bits` 160, `Sym` 450, `Frame`
-241). Law: 46 lines. Check: 5.2 s on cake, TOSH_TIME on tosh; the subset gate 0.05 s.
+241). Law: 46 lines. Check: 5.3 s on cake, 31 s on tosh under load; the subset gate 0.05 s and 0.19 s.
 
 **Tactics admitted: nine** ([A-0002 to A-0010](../ilk/lean/ADMISSIONS.md), tier `single`), with the measured pain:
 
