@@ -1,7 +1,7 @@
 ---
 id: task-ems-fit
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -50,3 +50,15 @@ because it was the lowest that filled 16 distinct starts at 7 α. At 7 α, `ems`
 
 Done when both tests are scored, the report says where EMS fits and where it doesn't (with the reason for each area
 considered), and any follow-up worth doing is its own task.
+
+## Evidence (2026-12-11, lane/ems)
+
+Summary: [what fits and what doesn't](../proto/ems/README.md). Reports: [α-centre seeds](../nuclear/anytime/emsseed.md)
+and the [8-Queens control](../proto/ems/queens_control.py).
+
+- **Test 1.** The authors' code reproduces 100/100. The exact minimiser of their matching loss solves 33, simpler
+  written energies 8 and 0, and min-conflicts 100 with no energy at all.
+- **Test 2, frozen verdict: no demonstrated difference.** `ems` 28/29, `screen` 25/32 over 8 and 9 α (16/16 and 16/16;
+  12/13 and 9/16). Deviation from the plan: at 9 α EMS supplied only 13 distinct starts, not 16.
+- **Not run:** nuclear masses, dllm and an ILK package. The reasons are in the summary and are labelled as reasoning.
+- **Follow-up:** [screen the α-centre starts](task-nuclear-alpha-seed-screen.md), which needs no EMS.

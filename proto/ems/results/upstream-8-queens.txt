@@ -1,0 +1,37 @@
+Done training!
+Using normal model.
+Using device: cuda
+Model name: q8s0
+Number of parameters: 396417
+N: 8
+Number of particles: 1
+Number of sampling steps: 20
+Step size: 0.1
+Using sampler: gd
+
+Correct Instances: 5/100
+Size: 6.15, 0.80
+Using normal model.
+Using device: cuda
+Model name: q8s0
+Number of parameters: 396417
+N: 8
+Number of particles: 128
+Number of sampling steps: 20
+Step size: 0.1
+Using sampler: gd
+
+Correct Instances: 100/100
+Size: 8.00, 0.00
+Using normal model.
+Using device: cuda
+Model name: q8s0
+Number of parameters: 396417
+N: 8
+Number of particles: 256
+Number of sampling steps: 20
+Step size: 0.1
+Using sampler: gd
+
+Correct Instances: 100/100
+Size: 8.00, 0.00
