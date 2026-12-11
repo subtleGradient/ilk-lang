@@ -140,6 +140,7 @@ static int feed(Client *c, const char *p, size_t n, int64_t rt) {
 }
 
 static struct sockaddr_in dst;
+static int ports[16] = {8080}, nports = 1;   /* -p 8080,8081: clients go round-robin over several ports (only for generator-ceiling tests) */
 static int per_ip = 20000;
 static int64_t t_start_ms;
 
@@ -157,6 +158,7 @@ static void open_client(long i) {
     if (bind(fd, (void *)&src, sizeof src)) { c->state = S_FREE; close(fd); fail_connect(c, errno); return; }
     c->fd = fd; c->t0 = mono_ms() - t_start_ms; n_open++;
     c->state = S_CONNECTING;
+    dst.sin_port = htons(ports[i % nports]);
     int r = connect(fd, (void *)&dst, sizeof dst);
     if (r && errno != EINPROGRESS) { fail_connect(c, errno); return; }
     struct epoll_event ev = {.events = EPOLLOUT, .data.u32 = i};
@@ -192,9 +194,9 @@ static int64_t pct_us(double q) {
 }
 
 int main(int argc, char **argv) {
-    const char *host = "127.0.0.1"; int port = 8080, window_s = 10, settle_s = 3, cpu = -1, spid = 0; double rate = 2000, p99lim = 100;
+    const char *host = "127.0.0.1"; int window_s = 10, settle_s = 3, cpu = -1, spid = 0; double rate = 2000, p99lim = 100;
     for (int o; (o = getopt(argc, argv, "H:p:n:r:d:w:P:c:i:l:")) != -1;) switch (o) {
-        case 'H': host = optarg; break; case 'p': port = atoi(optarg); break; case 'n': n_target = atol(optarg); break;
+        case 'H': host = optarg; break; case 'p': nports = 0; for (char *t = strtok(optarg, ","); t && nports < 16; t = strtok(0, ",")) ports[nports++] = atoi(t); break; case 'n': n_target = atol(optarg); break;
         case 'r': rate = atof(optarg); break; case 'd': window_s = atoi(optarg); break; case 'w': settle_s = atoi(optarg); break;
         case 'P': spid = atoi(optarg); break; case 'c': cpu = atoi(optarg); break; case 'i': per_ip = atoi(optarg); break;
         case 'l': p99lim = atof(optarg); break;
@@ -204,7 +206,8 @@ int main(int argc, char **argv) {
     struct rlimit rl; getrlimit(RLIMIT_NOFILE, &rl);
     if (rl.rlim_cur < rl.rlim_max) { rl.rlim_cur = rl.rlim_max; setrlimit(RLIMIT_NOFILE, &rl); getrlimit(RLIMIT_NOFILE, &rl); }
     if ((long)rl.rlim_cur < n_target + 64) fprintf(stderr, "warning: RLIMIT_NOFILE=%ld < N+64; expect EMFILE (raise with ulimit -n / prlimit)\n", (long)rl.rlim_cur);
-    dst.sin_family = AF_INET; dst.sin_port = htons(port); inet_pton(AF_INET, host, &dst.sin_addr);
+    if (!nports) { fprintf(stderr, "bad -p\n"); return 64; }
+    dst.sin_family = AF_INET; inet_pton(AF_INET, host, &dst.sin_addr);
     cl = calloc(n_target, sizeof *cl); hist = calloc(HBUCKETS, 4);
     ep = epoll_create1(0);
     static char rb[65536]; struct epoll_event evs[1024];
@@ -289,12 +292,12 @@ int main(int argc, char **argv) {
         srv_cpu, srv_rss1, rss_idle, srv_rss_peak, srv_hwm1, gen_cpu, busy_max / 1e3, held ? "HELD" : "BROKEN");
     printf("RESULT {\"n\":%ld,\"streaming\":%ld,\"failed\":%ld,\"refused\":%ld,\"timeout\":%ld,\"addr\":%ld,\"emfile\":%ld,\"other_err\":%ld,"
         "\"dropped\":%ld,\"short_clients\":%ld,\"badstatus\":%ld,\"window_s\":%d,\"upd_min\":%ld,\"upd_avg\":%.3f,\"upd_max\":%ld,"
-        "\"late_p50_ms\":%.3f,\"late_p90_ms\":%.3f,\"late_p99_ms\":%.3f,\"late_p999_ms\":%.3f,\"late_max_ms\":%.3f,\"late_min_ms\":%.3f,\"updates\":%llu,"
+        "\"late_p50_ms\":%.3f,\"late_p90_ms\":%.3f,\"late_p99_ms\":%.3f,\"late_p999_ms\":%.3f,\"late_max_ms\":%.3f,\"late_min_ms\":%.3f,\"updates\":%llu,\"upd_per_s\":%.0f,"
         "\"srv_clients_max\":%lld,\"srv_cpu_pct\":%.2f,\"srv_rss_kb\":%ld,\"srv_rss_idle_kb\":%ld,\"srv_rss_peak_kb\":%ld,\"srv_hwm_kb\":%ld,"
         "\"gen_cpu_pct\":%.2f,\"gen_busy_max_ms\":%.3f,\"connect_to_headers_max_ms\":%lld,\"held\":%s}\n",
         n_target, n_streaming, n_failed, err_refused, err_timeout, err_addr, err_emfile, err_other, n_dropped, short_clients, n_badstatus,
         window_s, cnt_s ? min_upd : 0, cnt_s ? sum_upd / cnt_s : 0, max_upd, p50 / 1e3, p90 / 1e3, p99 / 1e3, p999 / 1e3,
-        late_max == INT64_MIN ? -1 : late_max / 1e3, late_min == INT64_MAX ? -1 : late_min / 1e3, (unsigned long long)hist_n,
+        late_max == INT64_MIN ? -1 : late_max / 1e3, late_min == INT64_MAX ? -1 : late_min / 1e3, (unsigned long long)hist_n, hist_n / wall,
         srv_clients_max, srv_cpu, srv_rss1, rss_idle, srv_rss_peak, srv_hwm1, gen_cpu, busy_max / 1e3, hdr_wait_max, held ? "true" : "false");
     return held ? 0 : 2;
 }

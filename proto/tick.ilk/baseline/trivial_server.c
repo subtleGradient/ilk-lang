@@ -19,6 +19,7 @@ static const char HEAD[] = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nTransf
                            "28\r\n<!doctype html><title>tick</title><body>\r\n";
 int main(int argc, char **argv) {
     int port = argc > 1 ? atoi(argv[1]) : 8080;
+    int period = argc > 2 ? atoi(argv[2]) : 1000; /* ms; < 1000 only for the generator-ceiling test */
     int ls = socket(AF_INET, SOCK_STREAM | SOCK_NONBLOCK, 0), one = 1;
     setsockopt(ls, SOL_SOCKET, SO_REUSEADDR, &one, sizeof one);
     struct sockaddr_in a = {.sin_family = AF_INET, .sin_port = htons(port)};
@@ -29,7 +30,7 @@ int main(int argc, char **argv) {
     int cap = 1 << 20, *fds = malloc(cap * sizeof *fds), n = 0;
     char *state = calloc(1 << 22, 1); /* by fd: 1 = streaming */
     struct timespec t; clock_gettime(CLOCK_REALTIME, &t);
-    long long next = ((t.tv_sec * 1000LL + t.tv_nsec / 1000000) / 1000 + 1) * 1000;
+    long long next = ((t.tv_sec * 1000LL + t.tv_nsec / 1000000) / period + 1) * period;
     for (;;) {
         clock_gettime(CLOCK_REALTIME, &t);
         long long now = t.tv_sec * 1000LL + t.tv_nsec / 1000000;
@@ -38,7 +39,7 @@ int main(int argc, char **argv) {
             int bl = snprintf(body, sizeof body, "<script>t(%lld,%d)</script>\n", next, n);
             int ml = snprintf(msg, sizeof msg, "%x\r\n%s\r\n", bl, body);
             for (int i = 0; i < n; i++) if (write(fds[i], msg, ml) < 0 && errno != EAGAIN) { state[fds[i]] = 0; close(fds[i]); fds[i--] = fds[--n]; }
-            next += 1000;
+            next += period;
             continue;
         }
         int k = epoll_wait(ep, evs, 512, (int)(next - now));
