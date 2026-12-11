@@ -1,0 +1,104 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ilk_parse__aarch64</title>
+<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
+<script defer src="../../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
+<ilk-mc isa="a64" cell="ilk_parse__aarch64">
+<ilk-note>tick:parse. x0 = st (one u32: k | h &lt;&lt; 8 | n &lt;&lt; 16), x1 = v (u32 out), x2 = the bytes, x3 = how many.</ilk-note>
+<ilk-note>Leaves st = Tick.feed st bytes and v = Tick.verdict st (0 pending, 1 serve, 2 notFound, 3 drop). No system call.</ilk-note>
+<ilk-note>k and h are 8-bit fields and n a 16-bit one: the law's step is defined for any values, and so is this.</ilk-note>
+ldr w4, [x0, xzr]
+and x5, x4, #0xff
+ubfx x6, x4, #8, #8
+lsr x7, x4, #16
+adr x9, L15
+mov x10, #0
+<ilk-note>x10 = bytes done, x5 = k, x6 = h, x7 = n</ilk-note>
+L1:
+cmp x10, x3
+b.cs L12
+ldrb w11, [x2, x10]
+add x10, x10, #1
+cmp w6, #4
+b.ne L2
+<ilk-note>h = 4: the request has ended; one more byte after a request to be served marks it h = 5</ilk-note>
+cmp w5, #16
+b.ne L1
+mov x6, #5
+b L1
+L2:
+cmp w6, #5
+b.eq L1
+cmp w7, #4, lsl #12
+b.cs L1
+<ilk-note>k: how much of the request line has matched; 17 once a byte differs</ilk-note>
+cmp w5, #16
+b.cs L3
+ldrb w12, [x9, x5]
+cmp x12, x11
+b.ne L4
+add x5, x5, #1
+b L5
+L3:
+b.eq L5
+L4:
+mov x5, #17
+<ilk-note>h: Tick.scan h b</ilk-note>
+L5:
+cmp w11, #13
+b.ne L7
+cmp w6, #2
+b.eq L6
+mov x6, #1
+b L11
+L6:
+mov x6, #3
+b L11
+L7:
+cmp w11, #10
+b.ne L8
+cmp w6, #1
+b.eq L9
+cmp w6, #3
+b.eq L10
+L8:
+mov x6, #0
+b L11
+L9:
+mov x6, #2
+b L11
+L10:
+mov x6, #4
+L11:
+add x7, x7, #1
+b L1
+L12:
+orr x4, x5, x6, lsl #8
+orr x4, x4, x7, lsl #16
+str w4, [x0, xzr]
+<ilk-note>Tick.verdict</ilk-note>
+mov x8, #3
+cmp w6, #5
+b.eq L14
+cmp w6, #4
+b.ne L13
+mov x8, #1
+cmp w5, #16
+b.eq L14
+mov x8, #2
+b L14
+L13:
+mov x8, #2
+cmp w7, #4, lsl #12
+b.cs L14
+mov x8, #0
+L14:
+str w8, [x1, xzr]
+ret
+<ilk-note>Tick.reqLine: "GET / HTTP/1.1\r\n"</ilk-note>
+L15:
+.word 0x20544547
+.word 0x5448202f
+.word 0x312f5054
+.word 0x0a0d312e
+</ilk-mc>

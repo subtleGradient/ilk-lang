@@ -7,10 +7,18 @@ const PORTS = (process.env.PORTS || process.env.PORT || '8080').split(',').map(N
 const PERIOD = 1000;
 const clients = new Set();
 
+// The laws' page (../laws/_tick.ilk.lean `page`), sent as the first chunk, and their 404 body.
+const PAGE = '<!doctype html><meta charset="utf-8"><title>tick</title>\n' +
+  '<p>time <b id="t">-</b><br>clients <b id="n">-</b></p>\n' +
+  '<script>function t(s,n){document.getElementById("t").textContent=new Date(s*1000).toLocaleString();' +
+  'document.getElementById("n").textContent=+n;document.currentScript.remove()}</script>\n';
 const handler = (req, res) => {
-  if (req.method !== 'GET' || req.url !== '/') { res.writeHead(404).end(); return; }
-  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }); // chunked by default
-  res.write('<!doctype html><title>tick</title><body>');
+  if (req.method !== 'GET' || req.url !== '/' || req.httpVersion !== '1.1') {
+    res.writeHead(404, { 'Content-Type': 'text/plain', 'Connection': 'close' }).end('not found\n'); return;
+  }
+  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store',
+                       'X-Content-Type-Options': 'nosniff' }); // chunked by default
+  res.write(PAGE);
   clients.add(res);
   req.on('close', () => clients.delete(res));
   res.on('error', () => clients.delete(res));
@@ -19,7 +27,8 @@ for (const port of PORTS) http.createServer(handler).listen(port, '0.0.0.0', 409
 
 let next = Math.ceil(Date.now() / PERIOD) * PERIOD;
 function tick() {
-  const msg = `<script>t(${next},${clients.size})</script>\n`;
+  // protocol.h: the scheduled tick's Unix seconds (10 digits) and the count (5 digits), as strings
+  const msg = `<script>t("${String((next / 1000) % 1e10).padStart(10, '0')}","${String(clients.size % 1e5).padStart(5, '0')}")</script>\n`;
   for (const res of clients) res.write(msg);
   next += PERIOD;
   setTimeout(tick, Math.max(0, next - Date.now()));

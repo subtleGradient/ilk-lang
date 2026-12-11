@@ -1,0 +1,39 @@
+#! ilk 0.2  (interlinear kernel package: spec.ilk is the contract; impl/<tier>/ holds each tier's code)
+# tick.ilk: a law-driven HTTP server in machine code (README.md). A machine-code package: no impl/c99/, every cell a
+# listing (ilk/ilk.py docstring), so the cells are checked on an AArch64 host (cake). The laws proper are the Lean files
+# in laws/; this contract states the same three cells for `ilk check` and `bounded`, with \law from the executable
+# reference ref/tick_ref.py (hooks.py), which ref/xcheck.py shows equal to Lean's definitions. Byte strings travel as i32
+# words (four bytes each, little-endian), because the checker's arrays are f32, i32 or f16.
+# Tier markers fill an 8-character field. Continuation lines start with 8 spaces.
+# DRAFTED AND UNRATIFIED (2026-12-11, lane/tick-a64, Claude Opus 5.5), like the Lean laws it restates.
+
+@generator   opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)
+@intent      (the user, task-tick) a law-driven HTTP server written as machine code, proved to obey its laws
+@ratified    no
+@uses        common.ilk
+
+== cells
+\in     The server's pure parts: no system call, a function of their inputs. The event loop
+        (demo/tick.linux.ilk.a64.htm) embeds these words and calls them with bl.
+
+-- col parse : io i32 st[1] · out i32 v[1] · in i32 b[(n + 3) // 4] · int n
+\in     read n request bytes into the parse state (one u32: k | h << 8 | n << 16) and say the verdict
+\law    st[:1] = feed_word(st, b, n)
+        v[:1] = verdict_word(st, b, n)
+\ev     rand 400: n ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 24, 31, 32, 33, 40, 47, 48, 63, 64, 65, 100, 127, 128, 255, 256, 1000, 2048, 4095, 4096}; st ~ ints(0, 17); b ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0
+        rand 400: n ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 64, 4096}; st ~ ints(-2147483648, 2147483647); b ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0
+\cap    leaf · reads st b and its own 16 bytes of constant data · writes st v · no syscalls, no globals
+        pre: 0 ≤ n < 2^31; b holds n bytes
+
+-- col render : out i32 o[12] · int t · int c
+\in     one tick's chunk: the time and the count in fixed-width decimal, 47 bytes, and one zero byte
+\law    o[:12] = render_words(t, c)
+\ev     rand 64: t ∈ {0, 9, 10, 1765480000, 1797027343, 9999999999, 12345678901, 4294967296, 9223372036854775807}; c ∈ {0, 1, 7, 99999, 65536, 100000, 123456} · tol abs 0, rel 0
+\cap    leaf · reads its own 48 bytes of constant data · writes o · no syscalls, no globals · pre: t ≥ 0, c ≥ 0
+
+-- col slots : in i32 tbl[n, 4] · out i32 cnt[1] · int n
+\in     how many of the first n slots are serving (mode 2); slot i is four u32 words, the mode first
+\law    cnt[:1] = (tbl[:n, :1] == 2).sum(0)
+\ev     rand 40: n ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9, 15, 16, 17, 64, 1000, 65599, 65600}; tbl ~ ints(0, 3) · tol abs 0, rel 0
+        rand 8: n ∈ {3, 100}; tbl ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0
+\cap    leaf · reads tbl · writes cnt · no syscalls, no globals · pre: 0 ≤ n < 2^31

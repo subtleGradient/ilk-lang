@@ -162,7 +162,10 @@ def serve(port: int, cap: int = N, trace_path: str | None = None, host: str = "0
         lsts[lst.fileno()] = lst
     ep = select.epoll()
     tmr = os.timerfd_create(time.CLOCK_MONOTONIC, flags=os.TFD_NONBLOCK | os.TFD_CLOEXEC)
-    os.timerfd_settime(tmr, initial=PERIOD_S, interval=PERIOD_S)
+    # The first expiry on the next whole second of the realtime clock, plus 1 ms so that clock_gettime has passed it:
+    # then a chunk's time is the tick's own second and a load generator reads lateness from it (baseline/protocol.h).
+    # A setup choice; no law fixes the timer's phase.
+    os.timerfd_settime(tmr, initial=(1.0 - time.time() % 1.0) + 0.001, interval=PERIOD_S)
     for fd in lsts:
         ep.register(fd, select.EPOLLIN)
     ep.register(tmr, select.EPOLLIN)

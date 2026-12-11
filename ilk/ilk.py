@@ -43,6 +43,11 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
                  columns are host code only; `ilk build` runs `python _<graph>.py GOLDEN OUT` and embeds OUT/pkg/
                  (the Core ML package, without weights) and OUT/graph.txt in the library, which writes the weights
                  itself at run time. The build checks that file against the one coremltools wrote (OUT/weight.bin).
+  machine-code packages (2026-12-11, for the experiments AGENTS.md exempts from the C99 rule: hello, tick): a package
+                 with no impl/c99/ folder at all, whose every cell is a listing-only cell, aligns without the base tier.
+                 It has no fallback: each column runs only where a CPU tier holding its listing is used, so check,
+                 bounded and build happen on such a host (aarch64: cake). Any .c or .s in the package makes it an
+                 ordinary package again, and then impl/c99/ is required as always.
   impl/<tier>/README.md and other docs are ignored; a tier with no sources is declared but empty (e.g. ane).
   impl/<tier>/<col>.ilk.<isa>.htm is the cell's machine-code listing (design: proto/notes/ilk-mc-listing-design.md;
                  written by `ilk list --accept`, read by `ilk words`). The file format and the A64 table
@@ -117,6 +122,9 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
   ilk.py fmt     [--check] LISTING... write a hand-edited listing (standard Arm assembly) in its canonical form, header included,
                                       or report every error as file:line with the nearest valid line and change nothing.
                                       A folder means every listing in it. Start a new one from `<ilk-mc>` and instructions
+  ilk.py elf     PROGRAM OUT | --check PROGRAM | --sync PROGRAM   a whole program's listing (not a cell; cells it calls are
+                                      embedded and checked against their own listings) -> a static AArch64 Linux ELF, no
+                                      assembler, linker or libc. The convention is ilk/mc/elf.py's docstring
   ilk.py checks  [NAME]               each check's version, or the code under one check's version ("Checks" below)
   ilk.py migrate PKG [--dry-run]      give bin/ folders published before platform.toml their manifest and readable name
 All commands take `--target T`. check, cap, bud and profile build into build/<NAME>/scratch/; only build writes bin/.
@@ -124,7 +132,9 @@ All commands take `--target T`. check, cap, bud and profile build into build/<NA
 Sharing (UNRATIFIED, 2026-12-06; proto/notes/ilk-sharing-design.md). `@uses OTHER.ilk col col ...` in spec.ilk
 imports those columns from the sibling package PKG/../OTHER.ilk (proto/common.ilk: gemm, softmax, colscale, expneg,
 gelu, rope_heads), with the signature and text tiers OTHER declares (its laws see OTHER's law helpers) and its
-cells. A block `-- col <imported>` without a signature may add \\ev lines and replace \\bud; nothing else (a
+cells. `@uses OTHER.ilk` with no columns lends only OTHER's tier folders, for the tiers this package has its own
+folder for, so their _ files can be included (a machine-code package takes common.ilk's _abi.inc this way, 2026-12-11).
+A block `-- col <imported>` without a signature may add \\ev lines and replace \\bud; nothing else (a
 consumer tightens, never loosens). A tier is the union of the package's impl/<tier>/ and OTHER's: the package's own
 file for an imported column overrides OTHER's in that tier, and the chain applies after that; a tier only OTHER has
 (aarch64_amx) serves the imported cells alone. _ files of the two must not share a name. Each consumer checks the
@@ -419,7 +429,7 @@ def imports(prog: Program, uses: list, tighten: list, stack: tuple):
     got = []
     for n, text in uses:
         words = text.split()
-        if len(words) < 2 or not words[0].endswith(".ilk") or "/" in words[0]:
+        if len(words) < 1 or not words[0].endswith(".ilk") or "/" in words[0]:
             prog.errors.append(f"spec.ilk:{n}: @uses OTHER.ilk col col ... (OTHER.ilk is a sibling package folder)")
             continue
         where = prog.path.parent / words[0]
@@ -483,6 +493,8 @@ def discover(prog: Program):
     shared: dict = {}                          # tier -> the shared packages' Tiers of that name
     for other in prog.uses:
         for t, T in other.tiers.items():
+            if not (impl / t).is_dir() and not any(c.origin and c.origin[0] is other for c in prog.columns):
+                continue                       # @uses with no columns: only its tiers' _ files, in tiers this package has
             shared.setdefault(t, []).append(T)
     names = sorted({p.name for p in impl.iterdir() if p.is_dir()} | set(shared))
     for name in names:
@@ -552,7 +564,10 @@ def discover(prog: Program):
                 continue
             by[stem].impls[d.name] = Impl(d.name, [f], "asm", listing=True)
     if BASE not in prog.tiers:
-        prog.errors.append(f"impl/{BASE}: missing (the base tier is required)")
+        if machine_code(prog):         # no impl/c99/, every cell a listing (docstring: machine-code packages)
+            prog.tiers[BASE] = Tier(BASE, impl / BASE, "base", [], "", [])
+        else:
+            prog.errors.append(f"impl/{BASE}: missing (the base tier is required)")
     rank = {"base": 0, "cpu": 1, "device": 2, "empty": 3}
     prog.tiers = dict(sorted(prog.tiers.items(), key=lambda kv: (rank[kv[1].kind], kv[0])))
 
@@ -731,6 +746,13 @@ def checked_tiers(prog: Program) -> list:
     return cpu_chain(prog) + device_tiers(prog)
 
 
+def machine_code(prog: Program) -> bool:
+    """A machine-code package (docstring): no impl/c99/ folder, and every column has cells, all of them listings."""
+    cells = [i for c in prog.columns for i in c.impls.values()]
+    return (not (prog.path / "impl" / BASE).is_dir() and bool(cells) and all(i.listing for i in cells)
+            and all(c.impls for c in prog.columns))
+
+
 def align(prog: Program) -> list[str]:
     errs = list(prog.errors)
     seen = set()
@@ -742,7 +764,7 @@ def align(prog: Program) -> list[str]:
             if t not in c.tiers:
                 errs.append(f"column {c.name} (spec.ilk:{c.line}): missing \\{t}")
         hosted = any(i.kind == "host" for i in c.impls.values())
-        if BASE not in c.impls and not hosted:
+        if BASE not in c.impls and not hosted and not machine_code(prog):
             errs.append(f"column {c.name}: no impl/{BASE}/{c.name}.c (the base tier is complete; only a device "
                         f"tier's host code may stand without it)")
     return errs
@@ -3022,6 +3044,10 @@ def main(argv):
         print(__doc__)
         return 2
     cmd, path = argv[1], argv[2]
+    if cmd == "elf":     # a program listing -> a static Linux ELF (ilk/mc/elf.py documents the convention)
+        sys.path.insert(0, str(HERE / "mc"))
+        import elf
+        return elf.main(argv[2:])
     if cmd == "fmt":     # listings are files, not packages
         return mc().mclist.cmd_fmt([a for a in argv[2:] if a != "--check"], "--check" in argv)
     if cmd == "prove":   # proof files need no spec.ilk; the package only has to be a folder

@@ -1,0 +1,154 @@
+{
+ "addr": "127.0.0.1:8080",
+ "date": "2026-12-11 18:11:00",
+ "checks": [
+  {
+   "check": "page",
+   "laws": [
+    "ex_served",
+    "Wire",
+    "head",
+    "render",
+    "render_length",
+    "tickCount (exact)",
+    "period (tested)"
+   ],
+   "ok": false,
+   "why": "only 0 updates in 5.5 s",
+   "head_ms": null,
+   "gaps": [],
+   "clock_skew_s": null
+  },
+  {
+   "check": "split",
+   "laws": [
+    "split_any_way",
+    "SplitInvariant",
+    "Wire"
+   ],
+   "ok": false,
+   "why": "255B sent split differs from head at byte 9; 255B sent split differs from head at byte 9; 255B sent split differs from head at byte 9",
+   "connections": 293
+  },
+  {
+   "check": "404",
+   "laws": [
+    "ex_other_target",
+    "ex_http10",
+    "ex_lower_method",
+    "ex_query",
+    "ex_empty_lines",
+    "Wire",
+    "mustClose (404 sent)"
+   ],
+   "ok": true,
+   "why": "13 requests: the 404, then close"
+  },
+  {
+   "check": "undecided",
+   "laws": [
+    "ex_unfinished",
+    "ex_bare_lf",
+    "ex_binary",
+    "mustClose (age A)",
+    "Wire"
+   ],
+   "ok": true,
+   "why": "nothing sent; closed at the A-th tick",
+   "closed_after_s": [
+    4.68,
+    4.68,
+    4.68,
+    4.68,
+    4.68
+   ]
+  },
+  {
+   "check": "limit",
+   "laws": [
+    "Limit",
+    "DecidedBy"
+   ],
+   "ok": false,
+   "why": "16384 bytes: differs from head at byte 9; 16383 bytes: 101 bytes sent to a client owed nothing"
+  },
+  {
+   "check": "binary",
+   "laws": [
+    "classify",
+    "Wire",
+    "no echo"
+   ],
+   "ok": true,
+   "why": "200 random requests",
+   "verdicts": {
+    "404": 81,
+    "pending": 107,
+    "serve": 3,
+    "drop": 9
+   }
+  },
+  {
+   "check": "drop",
+   "laws": [
+    "ex_pipelined",
+    "mustClose (drop)",
+    "Wire"
+   ],
+   "ok": false,
+   "why": "late byte: not closed"
+  },
+  {
+   "check": "many",
+   "laws": [
+    "tickCount (exact)",
+    "render once",
+    "Wire",
+    "served",
+    "mustClose (hung up)",
+    "Timely (tested)"
+   ],
+   "ok": false,
+   "why": "no head; no head; no head",
+   "served_in_s": null,
+   "tick_spread_ms": null,
+   "timely_bound_ms": 80.0
+  },
+  {
+   "check": "storm",
+   "laws": [
+    "mustClose",
+    "attended",
+    "never waits for a client",
+    "tickCount (exact)",
+    "never exits"
+   ],
+   "ok": false,
+   "why": "afterwards the count is None, want 1 (leaked slots?)",
+   "max_gap_s": null,
+   "connect_failed": 0
+  },
+  {
+   "check": "slow",
+   "laws": [
+    "mustClose (not taken whole)",
+    "never waits for a client",
+    "Wire"
+   ],
+   "ok": false,
+   "why": "the slow client was not dropped within 200.0 s",
+   "dropped_after_s": null,
+   "updates_seen": 0,
+   "max_gap_s": null,
+   "client_rcvbuf": 2304
+  },
+  {
+   "check": "alive",
+   "laws": [
+    "never exits"
+   ],
+   "ok": false,
+   "why": "a fresh client was not served after the checks"
+  }
+ ]
+}
