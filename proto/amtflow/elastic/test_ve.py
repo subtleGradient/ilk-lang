@@ -40,12 +40,15 @@ def main():
             worst = max(worst, abs(dK + dE) / abs(dK)); print(f"{d}D exchange {k:4s} {sc:5s} dK {dK:+.3e}  residual {abs(dK + dE) / abs(dK):.1e}")
     # the same 3D flow by the three schemes, started from rest: they must agree as the grid allows
     for k in ("ucm", "alm"):
-        out = []
-        for sc in ("tau", "sqrt", "log"):
-            g = Box(3, 32); x, y, z = g.x; o = 0 * (x + y + z)
-            f = Flow(g, torch.stack([torch.sin(x) * torch.cos(y) * torch.cos(z) + o, -torch.cos(x) * torch.sin(y) * torch.cos(z) + o, 0.3 * torch.sin(x + y) + o]), Law(k, 0.2, 1.0, sc), nu=0.02)
-            f.run(0.8); v = f.look(); out.append(v); print(f"3D {k} {sc:5s}", {a: float(f"{v[a]:.8g}") for a in ("K", "E_el", "smax", "detC_min", "budget")})
-        e = max(abs(o[a] / out[0][a] - 1) for o in out for a in ("K", "E_el", "smax")); print("   schemes agree to", f"{e:.1e}"); assert e < 2e-3
+        pk = []
+        for N in (24, 32):
+            out = []
+            for sc in ("tau", "sqrt", "log"):
+                g = Box(3, N); x, y, z = g.x; o = 0 * (x + y + z)
+                f = Flow(g, torch.stack([torch.sin(x) * torch.cos(y) * torch.cos(z) + o, -torch.cos(x) * torch.sin(y) * torch.cos(z) + o, 0.3 * torch.sin(x + y) + o]), Law(k, 0.2, 1.0, sc), nu=0.02)
+                f.run(0.6); out.append(f.look())
+            d = {a: max(abs(o[a] / out[0][a] - 1) for o in out) for a in ("K", "E_el", "smax")}; pk.append(d); print(f"3D {k} N {N}: the three schemes differ by", {a: f"{v:.1e}" for a, v in d.items()}, flush=True)
+        assert pk[1]["K"] < 1e-5 and pk[1]["E_el"] < 1e-5 and pk[1]["smax"] < 0.6 * pk[0]["smax"]        # a peak is a grid-point value: it only converges
     print("worst", worst); assert worst < 1e-8
 
 if __name__ == "__main__":

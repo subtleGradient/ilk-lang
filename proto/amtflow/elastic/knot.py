@@ -35,16 +35,17 @@ def main(a):
         w0 = float(sum((g.ph(1j * g.k[j] * g.sp(u[i]) - 1j * g.k[i] * g.sp(u[j]))) ** 2 for i, j in ((0, 1), (0, 2), (1, 2))).max().sqrt())
         th = (beta * NUV, 1e-3, ALPHA, 0.05 * w0) if "throttle" in a else None
         f = Flow(g, u, Law(kind[0], ALPHA, RE, kind[1]), nu=0.0 if th else beta * NUV, filt="nofilt" not in a, throttle=th); del u
-        ser = []; r = dict(ic=ic_name, amp=amp, law=kind[0], scheme=kind[1], N=N, cells_per_sigma=ic["sigma"] / g.dx, beta=beta, throttle=bool(th), cfl=cfl, dtype=str(dtype))
+        ser = []; r = dict(partial=True, series=ser, ic=ic_name, amp=amp, law=kind[0], scheme=kind[1], N=N, cells_per_sigma=ic["sigma"] / g.dx, beta=beta, throttle=bool(th), cfl=cfl, dtype=str(dtype))
         def on(f):
             v = f.look(); G2 = [f.g.ph(1j * g.k[j] * f.uh[i] - 1j * g.k[i] * f.uh[j]) for i, j in ((0, 1), (0, 2), (1, 2))]
             v["wmax"] = float(sum(q ** 2 for q in G2).max().sqrt()); ser.append(v)
+            save(f"knot-{tag}", rows + [r], T_tau0=T_, L=L)                     # a job may be stopped by its time limit
             print(f"{ic_name} {amp} {a[2]} N {N} t {v['t']/TAU0:5.2f}", {q: float(f"{v[q]:.4g}") for q in ("K", "E_el", "wmax", "umax", "smax", "trC_max", "detC_min", "V_not_spd", "V_det_below_1", "budget", "lost_num", "tail_w", "tail_s") if q in v}, f"{time.time() - t0:.0f} s", flush=True)
         try:
             on(f); f.run(T_ * TAU0, every=every * TAU0, on=on, cfl=cfl); r.update(ser[-1])
         except FloatingPointError as e:
             r["blowup"] = str(e); print(e, flush=True)
-        r.update(series=ser, wall=time.time() - t0); rows.append(r)
+        r.update(partial=False, wall=time.time() - t0); rows.append(r)
         z = g.ph(f.uh) if "blowup" not in r else None
         if z is not None:
             np.savez_compressed(HERE.parent / "out" / f"{tag}-{N}.npz", uh=f.uh.cpu().numpy().astype(np.complex64), Sh=f.Sh.cpu().numpy().astype(np.complex64), t=f.t, L=L)
