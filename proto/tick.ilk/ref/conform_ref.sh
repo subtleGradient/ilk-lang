@@ -6,7 +6,7 @@ set -u
 here=$(cd "$(dirname "$0")" && pwd)
 out=${OUT:-$here/results}
 mkdir -p "$out"
-port=${PORT:-18080}
+port=${PORT:-$((40000 + RANDOM % 20000))}   # not a fixed port: another lane on the host may load-test one
 cport=$((port + 1))
 python3 -I "$here/tick_ref.py" --port "$port" --host 127.0.0.1 >"$out/ref.log" 2>&1 &
 ref=$!
