@@ -2,11 +2,11 @@
  "kind": "bounded",
  "cell": "dllm:gather/aarch64",
  "platform": "darwin-arm64",
- "cell_hash": "bf024d5237553f4a",
+ "cell_hash": "6323bf263e51823d",
  "domain": "R in 0..3, ldy in n..n+9, every cols in [0,ldx)^n, for ldx in 1..6 with n in 0..6 and ldx in {1,2} with n in 7..12 (x holds one fixed, distinct word per cell); and every 32-bit word once as an x value (R=1, n=ldx=ldy=1024, cols = identity). Each case with its arrays against an unmapped page above, then below",
  "cases": 7805344,
- "seconds": 15.4,
- "port_check_cases": 344,
+ "seconds": 14.4,
+ "port_check_cases": 351,
  "mutants": {
   "pad-one-too-many": {
    "why": "plausible slip: the pad loop stops on > instead of >=, so each row gets one zero past ldy",
@@ -16,7 +16,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'R': 64, 'n': 16, 'ldx': 64, 'ldy': 32}: wrote outside y",
-    "seconds": 0.4
+    "seconds": 2.2
    },
    "bounded": {
     "verdict": "caught",
@@ -35,9 +35,9 @@
     "L5: ⏎ ret E ⏎  -> ret E ⏎ "
    ],
    "rand": {
-    "verdict": "slips",
-    "report": "",
-    "seconds": 0.4
+    "verdict": "caught",
+    "report": "case 0 {'R': 0, 'n': 1, 'ldx': 64, 'ldy': 32}: wrote outside y",
+    "seconds": 2.2
    },
    "bounded": {
     "verdict": "caught",
@@ -60,9 +60,9 @@
     "str.wr F j l 3 1 ⏎ add.i l l 1 ⏎  -> str.wr F j t 3 1 ⏎ add.i t t 1 ⏎ "
    ],
    "rand": {
-    "verdict": "slips",
-    "report": "",
-    "seconds": 0.4
+    "verdict": "caught",
+    "report": "case 0 {'R': 64, 'n': 16, 'ldx': 64, 'ldy': 32}: the cell broke the calling convention: a callee-saved register of x19-x29 changed",
+    "seconds": 2.2
    },
    "bounded": {
     "verdict": "caught",
@@ -82,12 +82,12 @@
    "rand": {
     "verdict": "slips",
     "report": "",
-    "seconds": 0.4
+    "seconds": 2.2
    },
    "bounded": {
     "verdict": "slips",
     "report": "",
-    "seconds": 15.0
+    "seconds": 14.5
    },
    "predicted": [
     "slips",
@@ -106,6 +106,6 @@
   "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
   "numpy": "2.5.4",
   "scipy": "1.18.1",
-  "ilk.py": "803a4ded56f3ede0"
+  "ilk.py": "cd0e1c58bc498089"
  }
 }
