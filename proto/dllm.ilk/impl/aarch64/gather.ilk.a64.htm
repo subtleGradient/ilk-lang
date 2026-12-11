@@ -5,32 +5,30 @@
 <script defer src="../../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
 <ilk-mc isa="a64" cell="ilk_gather__aarch64">
 <ilk-note>y[r, t] = x[r, cols[t]] for t &lt; n, then +0.0 up to ldy: 32-bit words are copied, never read as floats</ilk-note>
-<ilk-note>x0 y · x1 x · x2 cols · x3 R · x4 n · x5 ldx · x6 ldy. Leaf, no stack. x7 r · x9 row of y · x10 row of x · x11 t</ilk-note>
+<ilk-note>x0 y · x1 x · x2 cols · x3 R · x4 n · x5 ldx · x6 ldy. Leaf, no stack. x7 r · x11 t. x0 and x1 step down the rows: at L1 they point at row r</ilk-note>
 movz h
 subs F h d
 b.c ge L5
 L1:
-madd i h g F
-add j a i 0 2
-madd i h f F
-add k b i 0 2
 movz l
 L2:
 subs F l e
 b.c ge L3
 <ilk-note>cols[t] is in [0, ldx), so zero extension is its value</ilk-note>
 ldr.wr m c l 3 1
-ldr.wr m k m 3 1
-str.wr m j l 3 1
+ldr.wr m b m 3 1
+str.wr m a l 3 1
 add.i l l 1
 b L2
 L3:
 subs F l g
 b.c ge L4
-str.wr F j l 3 1
+str.wr F a l 3 1
 add.i l l 1
 b L3
 L4:
+add a a g 0 2
+add b b f 0 2
 add.i h h 1
 subs F h d
 b.c lt L1
