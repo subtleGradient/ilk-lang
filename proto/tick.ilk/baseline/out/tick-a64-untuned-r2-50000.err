@@ -1,0 +1,4 @@
+ramp done: 49999 open, 49999 streaming, 1 failed; window opens in 0.51s
+N=50000 streaming=49999 failed=1 (refused 0 timeout 1 [in connect 1, awaiting headers 0] addr 0 emfile 0 other 0) dropped=0 short=0
+updates/client min 10 avg 10.00 max 11 (want 10); lateness ms p50 464.35 p90 832.95 p99 916.55 p99.9 936.85 max 946.88 (min 1.94)
+server cpu -1.0% rss 0 kB (idle 0, peak 0, hwm 0); gen cpu 0.7% busy_max 1.0 ms; verdict BROKEN
