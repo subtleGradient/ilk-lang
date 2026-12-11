@@ -51,8 +51,7 @@ API: render_listing / read_listing (text), parse (lenient, every error), write_c
 """
 from __future__ import annotations
 
-import difflib
-import html
+import functools
 import os
 import re
 import struct
@@ -82,6 +81,12 @@ GEN = re.compile(r'<ilk-gen use="[a-z0-9_]+"(?: [a-z]+="[^"<>&]*")*>')
 OPEN = re.compile(r'<ilk-mc((?:\s+[a-z]+="[^"]*")*)\s*>')
 HEADER = re.compile(r"<!doctype |<meta |<title>|<style>|<script ", re.I)     # what may stand above <ilk-mc>: `fmt` writes it
 MAX_SHOWN = 40
+
+
+def _difflib():
+    """Imported when an error or a rewrite needs it: reading a good listing is the fast path."""
+    import difflib
+    return difflib
 
 
 class ListingError(Exception):
@@ -474,7 +479,7 @@ def _read_to(e, v, l, s, c):
     elif re.fullmatch(r"[-+]?[0-9]\w*", s):
         raise Bad(f"`{s}`: assemblers disagree on a bare number here (an address or a distance); use a label, or `.+8` for 8 bytes on", ".+8")
     else:
-        near = [x for x in c.by_name if x.lower() == s.lower()] or difflib.get_close_matches(s, c.by_name, 1, 0.8) or [""]
+        near = [x for x in c.by_name if x.lower() == s.lower()] or _difflib().get_close_matches(s, c.by_name, 1, 0.8) or [""]
         raise Bad(f"no line `{s}:` in this listing: add it where the jump should land" + (f" (labels now: {', '.join(list(c.by_name)[:8])})" if c.by_name else ""), near[0])
     step, top = (1, 1 << 20) if n == 21 else (4, 1 << n + 1)
     if off % step or not -top <= off < top:
@@ -582,6 +587,11 @@ def _squeeze(s: str) -> str:
     return re.sub(r" ?([,\]}!]) ?|([\[{]) ", r"\1\2", s)
 
 
+def _shape(s: str) -> tuple:
+    """What a line and a template must share before a regex is worth compiling: the commas outside braces, and a final `!`."""
+    return re.sub(r"\{[^{}]*\}", "", s).count(","), s.endswith("!")
+
+
 class Conds:
     """`l=N l!=@m l<@m+N ...`: all must hold."""
 
@@ -612,6 +622,7 @@ class Form:
         parts = self.HOLE.split(self.template)              # literal, letter, filter, literal, ...
         self.lits, self.holes = parts[0::3], [(l, _filter(e, l, f)) for l, f in zip(parts[1::3], parts[2::3])]
         self._rx = None
+        self.shape = _shape(self.template)
 
     @property
     def rx(self):
@@ -751,8 +762,15 @@ class Enc:
                     nxt.append((mm, vv))
             subs = nxt
         self.pats = subs
-        self.undef = [Conds(x) for x in o.get("undef", ())]
-        self.forms = [Form(self, x) for x in o.get("asm", ())]
+        self._undef, self.asm = o.get("undef", ()), o.get("asm", ())
+
+    @functools.cached_property                  # a listing uses a few dozen entries; the others stay text
+    def undef(self):
+        return [Conds(x) for x in self._undef]
+
+    @functools.cached_property
+    def forms(self):
+        return [Form(self, x) for x in self.asm]
 
     def unpack(self, w: int) -> dict:
         """{pattern letter: value}."""
@@ -801,15 +819,26 @@ class Isa:
             for m2, v2, e2 in self.pats[i + 1:]:
                 if e1 is not e2 and v1 & m2 & m1 == v2 & m1 & m2:
                     raise ValueError(f"{path}: {e1.name} and {e2.name} match the same word")
-        self.by_op: dict = {}                   # a spelling's first name -> its forms
+        self.by_mask: dict = {}                 # mask -> {value: entry}: one lookup per distinct mask
+        for m, v, e in self.pats:
+            self.by_mask.setdefault(m, {})[v] = e
+        self._ops_of: dict = {}                 # a spelling's first name -> [(entry, index of the form)]
         for e in self.encs:
-            for f in e.forms:
-                self.by_op.setdefault(f.op, []).append(f)
+            for k, text in enumerate(e.asm):
+                self._ops_of.setdefault(re.match(r"\w+", text.partition("=> ")[2])[0], []).append((e, k))
+
+    @functools.cached_property
+    def by_op(self) -> dict:
+        """Every spelling's first name -> its forms. For explaining errors; `_forms` is enough to read a line."""
+        return {op: self._forms(op) for op in self._ops_of}
+
+    def _forms(self, op) -> list:
+        return [e.forms[k] for e, k in self._ops_of.get(op, ())]
 
     def decode(self, w: int):
         """(entry, {pattern letter: value}) or None for a word outside the table."""
-        for m, v, e in self.pats:
-            if w & m == v:
+        for m, at in self.by_mask.items():
+            if e := at.get(w & m):
                 return e, e.unpack(w)
         return None
 
@@ -821,9 +850,9 @@ class Isa:
     def _tries(self, line: str, c: Ctx):
         """Every spelling of the table against one line: ({word: form}, the forms that fit, [(Bad, form, operand texts)])."""
         s = _squeeze(line)
-        words, fit, errs = {}, [], []
-        for f in self.by_op.get(re.match(r"\w*", s)[0].lower(), ()):
-            m = f.rx.fullmatch(s)
+        words, fit, errs, shape = {}, [], [], _shape(s)
+        for f in self._forms(re.match(r"\w*", s)[0].lower()):
+            m = f.rx.fullmatch(s) if f.shape == shape else None
             if not m:
                 continue
             fit.append(f)
@@ -857,7 +886,7 @@ class Isa:
         forms = self.by_op.get(op, [])
         hint = self.missing.get(op, "")
         if not forms:
-            near = difflib.get_close_matches(s.split(" ")[0].lower(), self._ops(), 3, 0.5)
+            near = _difflib().get_close_matches(s.split(" ")[0].lower(), self._ops(), 3, 0.5)
             return f"no instruction `{line.split()[0]}` in the table. " + (
                 hint if hint else f"Nearest: {', '.join(f'`{x}`' for x in near)}" if near
                 else "If the instruction is right, write its word as `.inst 0x…`")
@@ -879,7 +908,7 @@ class Isa:
             if x and (y := self._canon(x, c)) and y not in lines:
                 lines.append(y)
         if not errs:
-            lines.sort(key=lambda x: -difflib.SequenceMatcher(None, _squeeze(x), s).ratio())
+            lines.sort(key=lambda x: -_difflib().SequenceMatcher(None, _squeeze(x), s).ratio())
         near = " or ".join(f"`{x}`" for x in lines[:1 if errs or hint else 3])
         return ". ".join(x.removesuffix(".") for x in (msg, hint, near and "Nearest: " + near) if x)
 
@@ -977,7 +1006,7 @@ def _labels(table: Isa, words, kinds) -> dict:
 
 def item_line(it) -> str:
     tag, attrs, text = it
-    return f"<{tag}{''.join(f' {k}={chr(34)}{v}{chr(34)}' for k, v in attrs)}>{html.escape(text, quote=False)}</{tag}>"
+    return f"<{tag}{''.join(f' {k}={chr(34)}{v}{chr(34)}' for k, v in attrs)}>{text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')}</{tag}>"
 
 
 def render_body(words, kinds, items=None, isa_name: str = "a64", gens=()) -> list:
@@ -1349,7 +1378,7 @@ def carry(old: Listing, words, kinds):
     diff); an item goes with its word. If its word changed or went away it goes to the next word that survived (or the
     cell's end). Returns (items, [message])."""
     new_of: dict = {}
-    sm = difflib.SequenceMatcher(None, [(w, k) for w, k in zip(old.words, old.kinds)], list(zip(words, kinds)), autojunk=False)
+    sm = _difflib().SequenceMatcher(None, [(w, k) for w, k in zip(old.words, old.kinds)], list(zip(words, kinds)), autojunk=False)
     for a, b, size in sm.get_matching_blocks():
         for j in range(size):
             new_of[a + j] = b + j
