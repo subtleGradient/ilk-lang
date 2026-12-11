@@ -40,6 +40,7 @@ Sources: CM (Cavitation Mechanics), NG (Nuclear Geometry), PP (Preprint), CS (Ch
 | H31 | a defect with built-in mismatch | at cavitation "the continuous strain field becomes incompatible (Inc Û ≠ 0)", "a phase defect" | PP l.518, l.376 | HIS. The solid-mechanics version is a dislocation: a static twist that topology protects |
 | H32 | relaxation by place, not by time | De(r) = r_e/r and the storage fraction r_e²/(d² + r_e²) are applied to **static** fields: solid inside r_e for ever | NG l.316, l.738; CM l.831 | CONTRA with H20, whose equation relaxes any static stress in t_r everywhere |
 | H33 | rest mass as strain | half the rest energy is exterior strain-field energy | NG l.744, l.472 | HIS. Under H20 as an equation this energy would be gone in about t_r |
+| H34 | potential on the wall | Φ\|wall = V₀ + Φ_mot; Φ_mot is not defined anywhere | NG l.650 | SILENT |
 | H27 | tube radius | r_c for a particle; r_t = r_c/√3 for the trefoil's tube | CM l.262; NG l.306 | HIS |
 
 ### Corrections to the plan

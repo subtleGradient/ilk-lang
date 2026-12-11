@@ -1,0 +1,2433 @@
+[
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-plane",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-plane",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-plane",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-plane",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-plane",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-plane",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-plane",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-plane",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-plane",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-plane",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-axis",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-axis",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-axis",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-axis",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-plane",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-axis",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-plane",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-axis",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-axis",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-axis",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-axis",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-axis",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-axis",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "sph-tor",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "sph-tor",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "cyl-axis",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "sph-tor",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "sph-tor",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "sph-tor",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "sph-sph",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "sph-sph",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "sph-sph",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "sph-tor",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "sph-sph",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "sph-sph",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "sph-sph",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "sph-sph",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "cyl-axis",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "sph-sph",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "cyl-axis",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "cyl-axis",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "cyl-axis",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": false,
+"kind": "sph-sph",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "cyl-axis",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "cyl-axis",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "cyl-axis",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "cyl-axis",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "cyl-axis",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "cyl-axis",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "cyl-axis",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "cyl-axis",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.01,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "sph-tor",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "sph-tor",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "sph-tor",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "sph-tor",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "sph-tor",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "const",
+"em": true,
+"kind": "sph-tor",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-plane",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-plane",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-plane",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-plane",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [
+[
+3.1645813912662066,
+-0.48078162884508957,
+3.2910797765588624
+]
+],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-plane",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.5755353882572765,
+-0.4712102169692623,
+4.855089324767066
+],
+[
+4.751941167475999,
+-0.47133834758849263,
+5.040902349435756
+]
+],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-plane",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.222780410456237,
+-0.48175050048792173,
+4.382746261995953
+],
+[
+4.399166840810641,
+-0.48188290821515667,
+4.564559943726464
+],
+[
+4.575560056627071,
+-0.4820119929259257,
+4.746313498189485
+],
+[
+4.7519580428749215,
+-0.48213877881358563,
+4.927998173646411
+]
+],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-plane",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-plane",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-axis",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-plane",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.046626828157386,
+-0.48198240879873205,
+4.197898880005796
+],
+[
+4.22299886592379,
+-0.4821291410771366,
+4.379530820818136
+],
+[
+4.399376674060049,
+-0.4822576301080717,
+4.561230760697523
+],
+[
+4.575761362800889,
+-0.4823831663900064,
+4.74287006846067
+],
+[
+4.752151933514581,
+-0.4825073868905162,
+4.924434384455209
+]
+],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-plane",
+"n": 3,
+"window": "c/r_c",
+"roots": [
+[
+1.049391010158264,
+-0.5265479590183217,
+0.9964818894319837
+]
+],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-plane",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-plane",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.223366252966228,
+-0.48228234252047136,
+4.378520506156577
+],
+[
+4.399727234511554,
+-0.48240479455733737,
+4.560202639101894
+],
+[
+4.576097113679574,
+-0.4825263654380947,
+4.741810439233564
+],
+[
+4.752474997792738,
+-0.4826463156477114,
+4.923351576210538
+]
+],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-axis",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-axis",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-axis",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.045869637024843,
+-0.4828917188960683,
+4.1892100016480365
+],
+[
+4.2222693030267315,
+-0.48304166448474284,
+4.370502187974402
+],
+[
+4.398677260982888,
+-0.48319504021019744,
+4.55165812450123
+],
+[
+4.5750880419691535,
+-0.4833262650474764,
+4.732918912982879
+],
+[
+4.751503122906876,
+-0.48345535704648074,
+4.9141074285893716
+]
+],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-axis",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-axis",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-axis",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.04594463622926,
+-0.4828827835356728,
+4.189365177408905
+],
+[
+4.222341224382636,
+-0.4830335646383912,
+4.370649923203129
+],
+[
+4.39874641696672,
+-0.48318737129346917,
+4.551801928506005
+],
+[
+4.57515456128106,
+-0.48331917237583055,
+4.733057183301023
+],
+[
+4.7515672100414115,
+-0.483448807629001,
+4.914240282590342
+]
+],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-axis",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-axis",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.046169625272079,
+-0.48285597866844526,
+4.189830719741793
+],
+[
+4.222556987543782,
+-0.48300930265436276,
+4.371092817818259
+],
+[
+4.398953882619794,
+-0.4831643581142351,
+4.552233426104398
+],
+[
+4.575354114355842,
+-0.4832978949394257,
+4.733472007910665
+],
+[
+4.751759465778977,
+-0.483429169153802,
+4.914638760934194
+]
+],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-axis",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "sph-tor",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-axis",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "cyl-axis",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.222916686851691,
+-0.4829689844580784,
+4.371830099597461
+],
+[
+4.3992996342226975,
+-0.483126012657872,
+4.55295256202452
+],
+[
+4.575686685685697,
+-0.4832624413409863,
+4.734163359549317
+],
+[
+4.752079878837313,
+-0.4833964697685963,
+4.9153026304806815
+]
+],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "sph-sph",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "sph-tor",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "sph-sph",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "sph-tor",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [
+[
+3.164829654384043,
+-0.4818971972955368,
+3.2837186770803353
+]
+],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "sph-tor",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.222971744871873,
+-0.4829633449032985,
+4.371938149589198
+],
+[
+4.399349493165888,
+-0.4831055472331677,
+4.553197037750604
+],
+[
+4.575732194604088,
+-0.4832605152202512,
+4.734229313684616
+],
+[
+4.752126573555826,
+-0.48340251425314973,
+4.915289467306346
+],
+[
+4.92852603076619,
+-0.4835341437411776,
+5.0963578214285254
+]
+],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "sph-sph",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "sph-tor",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "sph-tor",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.223259483794956,
+-0.48293016654148946,
+4.372536420783032
+],
+[
+4.399625860702847,
+-0.4830751295006474,
+4.5537697886152
+],
+[
+4.575998183829481,
+-0.48323430260132527,
+4.734761335439322
+],
+[
+4.752383102983487,
+-0.4833761235994242,
+4.915823176779213
+]
+],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "sph-sph",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "cyl-axis",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "sph-sph",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [
+[
+3.164843765962476,
+-0.4807714667760079,
+3.2914222085448563
+]
+],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "cyl-axis",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "sph-sph",
+"n": 2,
+"window": "c/r_c",
+"roots": [
+[
+1.049118160913515,
+-0.5153599938901546,
+1.0178498266758431
+]
+],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "cyl-axis",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "sph-sph",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.2229784169641835,
+-0.4818020484443409,
+4.382482837712586
+],
+[
+4.3993546562563255,
+-0.481952148441377,
+4.5640990194604845
+],
+[
+4.5757396843465195,
+-0.48209935027320683,
+4.745639754288652
+],
+[
+4.752130528449951,
+-0.48223186311094557,
+4.927225772466888
+]
+],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "cyl-axis",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "sph-sph",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "cyl-axis",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "cyl-axis",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "cyl-axis",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": false,
+"kind": "sph-sph",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.223271434451814,
+-0.48196730330747534,
+4.381284171633465
+],
+[
+4.399638345596727,
+-0.48210434290693693,
+4.562952408879266
+],
+[
+4.576013437927214,
+-0.482237405597468,
+4.744565005547177
+],
+[
+4.752394492937593,
+-0.4823682465928154,
+4.926106275139273
+]
+],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "cyl-axis",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "cyl-axis",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "cyl-axis",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "cyl-axis",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "sph-tor",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "sph-tor",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "cyl-axis",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "sph-tor",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "sph-tor",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "sph-tor",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r",
+"em": true,
+"kind": "sph-tor",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-plane",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-plane",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-plane",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-plane",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-plane",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-plane",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.074581470950934,
+-0.6524497821199645,
+3.1225249686739485
+],
+[
+4.555461149798547,
+-0.6530111392931687,
+3.4880424511053993
+]
+],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-plane",
+"n": 2,
+"window": "c/r_c",
+"roots": [
+[
+0.9972594861515285,
+-1.1716967427411251,
+0.42556211422867424
+]
+],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-plane",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-axis",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-plane",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-plane",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-plane",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.01,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-plane",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.075687377250969,
+-0.6524337893370876,
+3.12344903334338
+]
+],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-axis",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-axis",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-axis",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-axis",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [
+[
+2.8710824734788187,
+-0.6563713396680297,
+2.1870870191642693
+]
+],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-axis",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-axis",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-axis",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-axis",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-axis",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-axis",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [
+[
+2.872566668347252,
+-0.6560297609913855,
+2.189356976737045
+]
+],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "cyl-axis",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "sph-tor",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "sph-sph",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "sph-tor",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [
+[
+3.353713137770144,
+-0.6568041471601391,
+2.553054173204281
+]
+],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "sph-tor",
+"n": 2,
+"window": "c/r_c",
+"roots": [
+[
+0.94773986679797,
+-0.6521194842813229,
+0.7266612098260179
+]
+],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "sph-tor",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.3153752806946715,
+-0.6581108725547133,
+3.2786081043934616
+]
+],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "sph-sph",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "sph-sph",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "sph-tor",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [
+[
+3.11398633144208,
+-0.6562675638883736,
+2.372497516860171
+],
+[
+3.3543581177540895,
+-0.6566803163937062,
+2.5540266961062814
+]
+],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "sph-tor",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.315884223849185,
+-0.6580320648192342,
+3.2793874756200427
+]
+],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "sph-sph",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.01,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "cyl-axis",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "sph-sph",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "cyl-axis",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "cyl-axis",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "sph-sph",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "cyl-axis",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "sph-sph",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "cyl-axis",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "sph-sph",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "cyl-axis",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": false,
+"kind": "sph-sph",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.3159346092709745,
+-0.6521291482166534,
+3.3091103357928073
+]
+],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "cyl-axis",
+"n": 2,
+"window": "c/r_c",
+"roots": [
+[
+1.0647025719517367,
+-0.37941698256438333,
+1.4030771168381573
+]
+],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "cyl-axis",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "cyl-axis",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "cyl-axis",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "cyl-axis",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "sph-tor",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "cyl-axis",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "sph-tor",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "sph-tor",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "sph-tor",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "sph-tor",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"strip_count": -0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+},
+{
+"profile": "1-1/r^2",
+"em": true,
+"kind": "sph-tor",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"strip_count": 0.0,
+"strip_jump": 0.0,
+"strip_zeros": 0,
+"strip_poles": 0
+}
+]
