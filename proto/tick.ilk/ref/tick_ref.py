@@ -135,7 +135,7 @@ class Trace:
     """The law-level steps, one JSON line each: {"call": [...], "ret": [...]}; bytes as lists of ints."""
 
     def __init__(self, path):
-        self.f = open(path, "w") if path else None
+        self.f = open(path, "w", buffering=1) if path else None   # line-buffered: a stopped server leaves whole lines
 
     def __call__(self, call, ret):
         if self.f:
