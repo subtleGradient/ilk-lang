@@ -73,3 +73,17 @@ Done when G1 passes for bias with `law_aarch64` in place and the law is `cross-c
   checklist's sha256, so the two `sha256` lines in `bias.ratify/anchors.toml` must be updated with it.
 - Left: a review by a family other than anthropic, filled into `[review]` (model, family, session, date); then
   re-run ratify on tosh. Done-criteria (G1 passes, law `cross-checked`) are not met.
+
+## Brief for the outside reviewer
+
+You must not be an Anthropic model ([families](../ilk/lean/ratify.toml)). Work in a fresh lane from master.
+
+1. Download the checklist's two `fetched` sources into a new scratch directory and run
+   `python3 -I ilk/lean/anchors/quotes.py ilk/lean/anchors/aapcs64.toml THAT_DIR`. Judge whether its rendering rule is honest
+   "verbatim".
+2. Read every item against its source: in context, no dropped qualifier, right section, right `beta` flag.
+3. Judge coverage for a leaf cell called from C that touches memory, NEON registers and stack below its entry SP, on Linux
+   and Apple. List any rule it must obey that the checklist lacks.
+4. With problems: write them in Evidence and leave `[review]` empty. Without: add `[review]` (`model`, `family`, `session`,
+   `date`), update the two `sha256` lines of the `std = "aapcs64"` anchors in `proto/mayaz.ilk/laws/bias.ratify/anchors.toml`,
+   and run `tools/ilk-remote tosh -- ilk ratify proto/mayaz.ilk --col bias`.
