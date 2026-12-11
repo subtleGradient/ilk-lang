@@ -28,7 +28,7 @@ def main(a):
     rows = []
     for N in Ns:
         lock = None
-        if dev != "cpu":
+        if dev != "cpu" and os.environ.get("AMTFLOW_GPULOCK") != "held":
             lock = open(os.path.expanduser("~/ilk-lanes/amtflow-env/gpu.lock"), "a"); tw = time.time(); fcntl.flock(lock, fcntl.LOCK_EX); print(f"GPU lock after {time.time() - tw:.0f} s", flush=True)
         t0 = time.time(); ic = NU.build(ic_name, amp=amp, box=L, sigma_ratio=float(o.get("sig", 1)))
         g = Box(3, N, L, dev, dtype); u = velocity(ic, N, L, dev, dtype)
@@ -50,8 +50,10 @@ def main(a):
         if z is not None:
             np.savez_compressed(HERE.parent / "out" / f"{tag}-{N}.npz", uh=f.uh.cpu().numpy().astype(np.complex64), Sh=f.Sh.cpu().numpy().astype(np.complex64), t=f.t, L=L)
         del f, z
+        if dev != "cpu":
+            torch.cuda.empty_cache()
         if lock:
-            torch.cuda.empty_cache(); lock.close()
+            lock.close()
         save(f"knot-{tag}", rows, T_tau0=T_, L=L)
 
 main(sys.argv[1:])
