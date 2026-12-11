@@ -157,7 +157,7 @@ class State:
     def __init__(self, cfg):
         self.cfg = cfg
         self.d = state_dir(cfg)
-        for sub in ("claims", "results", "invalid", "hosts"):
+        for sub in ("claims", "results", "invalid", "hosts", "incomplete"):
             (self.d / sub).mkdir(parents=True, exist_ok=True)
 
     def queue(self):
@@ -306,6 +306,17 @@ class State:
     def beat(self, host, info):
         atomic_json(self.d / "hosts" / f"{host}.json", {**info, "host": host, "t": now()})
 
+    def mark_incomplete(self, run, info):
+        atomic_json(self.d / "incomplete" / f"{run}.json", {**info, "run": run, "t": now(),
+                                                             "note": "partial stream: never read as finished"})
+
+    def repin(self, run, host):
+        q = self.queue()
+        for x in q:
+            if x["run"] == run:
+                x["host"], x["parked"] = host, None
+        atomic_json(self.d / "queue.json", {"generated": now(), "items": q})
+
     def publish_excluded(self):
         ex_ = [{"run": r, "host": x.get("host"), "reason": x.get("reason"), "receipt": x.get("receipt"), "t": x.get("t")}
                for r, x in sorted(self.results().items()) if x.get("state") == "aborted"]
@@ -372,6 +383,12 @@ class Remote:
     def adopt_claim(self, run, host):
         return self.call("adopt_claim", {"run": run, "host": host})
 
+    def mark_incomplete(self, run, info):
+        return self.call("mark_incomplete", {"run": run, "info": info})
+
+    def repin(self, run, host):
+        return self.call("repin", {"run": run, "host": host})
+
 
 def rpc(op):
     cfg = load_config()
@@ -398,6 +415,10 @@ def rpc(op):
         out = sorted(st.results())
     elif op == "adopt_claim":
         out = st.adopt_claim(a["run"], a["host"])
+    elif op == "mark_incomplete":
+        out = st.mark_incomplete(a["run"], a["info"])
+    elif op == "repin":
+        out = st.repin(a["run"], a["host"])
     else:
         raise SystemExit(f"unknown rpc {op}")
     print(json.dumps(out, default=str))
@@ -729,8 +750,13 @@ class Driver:
             self.st.finish(run, {"state": "aborted", "host": self.host, "exit": rc, "attempts": attempt, "reason": "blow-up at half step",
                                  "receipt": s.get("receipt")})
         elif rc == EXIT_UNSUPPORTED:
-            self.log(f"{run}: the runner cannot run it here ({s.get('message')}); released")
+            self.log(f"{run}: the runner cannot run it here ({s.get('message')}); released, marked incomplete")
             self.skip.add(run)
+            self.st.mark_incomplete(run, {"host": self.host, "t_tau0": s.get("t_tau0"), "message": (s.get("message") or "")[:300],
+                                          "commit": os.environ.get("AMTFLOW_COMMIT")})
+            if it.get("fallback_host") and it.get("host") != it["fallback_host"]:
+                self.st.repin(run, it["fallback_host"])
+                self.log(f"{run}: re-pinned to {it['fallback_host']} (fresh start there)")
             self.st.release(run)
         elif rc == EXIT_SPEC:
             self.st.finish(run, {"state": "failed", "host": self.host, "exit": rc, "reason": f"spec refused: {s.get('message')}"})
@@ -990,9 +1016,10 @@ def status_doc(cfg, st):
     rate = sum(x.get("runs_last_hour", 0) for x in hosts.values() if now() - x.get("t", 0) < stale)
     gmin_left = sum(it["est_gpu_min"] for it in left)
     ext = sum(1 for c in cl.values() if str(c.get("host", "")).startswith("external:"))
+    inc = sorted(p.stem for p in (st.d / "incomplete").glob("*.json") if p.stem not in res)
     held = sum(1 for it in q if it.get("hold") and it["run"] not in res)
     left = [it for it in left if not it.get("hold")]
-    return {"t": now(), "counts": {**by, "running": len(cl) - ext, "external": ext, "held": held, "queued": len(left), "total": len(q)}, "hosts": hosts,
+    return {"t": now(), "counts": {**by, "running": len(cl) - ext, "external": ext, "held": held, "incomplete": len(inc), "queued": len(left), "total": len(q)}, "hosts": hosts,
             "alerts": alerts, "ALERT": bool(alerts), "invalid": inv, "rate_runs_per_hour": rate, "est_gpu_min_left": round(gmin_left),
             "stop": (st.d / "STOP").exists()}
 
@@ -1016,7 +1043,8 @@ def print_status(cfg):
         n_drop = sum(1 for it in q_all if ".".join(it["stratum"]) == sid and it["run"] not in res_all)
         inval.append(f"INVALID {sid}: {x.get('reason')} -> {n_drop} queued runs dropped")
     L = inval + [f"amtflow loop {stamp()}  {'ALERT' if d['ALERT'] else 'ok'}{'  STOP requested' if d['stop'] else ''}",
-         f"runs: done {c.get('done', 0)}, aborted {c.get('aborted', 0)}, failed {c.get('failed', 0)}, running {c['running']}, "
+         f"runs: done {c.get('done', 0)}, aborted {c.get('aborted', 0)}, failed {c.get('failed', 0)}, "
+         f"incomplete {c.get('incomplete', 0)} (partial streams, not finished), running {c['running']}, "
          f"queued {c['queued']} of {c['total']}" + (f", held by hand-started blocks {c['external']}" if c.get("external") else "")
          + (f", on hold {c['held']} (X_tw/X_oval: bundle core)" if c.get("held") else "")]
     for h, x in sorted(d["hosts"].items()):
@@ -1049,7 +1077,7 @@ def print_status(cfg):
 
 # ------------------------------------------------------------------------------------------------- plan, start, stop
 
-def park(cfg, run):
+def park(cfg, run, front=False):
     """Move RUN to the end of the queue for scheduling (not its outcome): its claim is released, the item is pinned to
     the host that holds its checkpoint and resumes from it there later. Not an exclusion, not a retry. Then SIGTERM
     its runner on that host (it checkpoints and exits 75)."""
@@ -1058,9 +1086,11 @@ def park(cfg, run):
     c = read_json(st.d / "claims" / f"{run}.json", {})
     it = next(x for x in q if x["run"] == run)
     host = c.get("host") or it.get("host")
-    q = [x for x in q if x["run"] != run] + [dict(it, host=host, prio=max(x["prio"] for x in q) + 1,
-                                                  parked={"host": host, "commit": c.get("commit"), "t": now(),
-                                                          "why": "moved to the end for scheduling, resumes from its checkpoint"})]
+    cm = c.get("commit") or read_json(data(cfg) / "streams" / run / "run.json", {}).get("provenance", {}).get("git_commit")
+    new = dict(it, host=host, prio=(min(x["prio"] for x in q) - 1) if front else max(x["prio"] for x in q) + 1,
+               parked={"host": host, "commit": cm, "t": now(),
+                       "why": "resumes from its checkpoint" + (" (front of the queue)" if front else " (moved to the end for scheduling)")})
+    q = ([new] if front else []) + [x for x in q if x["run"] != run] + ([] if front else [new])
     atomic_json(st.d / "queue.json", {"generated": now(), "items": q})
     st.release(run)
     print(f"parked {run}: end of the queue, pinned to {host}; runner pid there: {c.get('runner_pid')}")
@@ -1126,6 +1156,7 @@ def main(argv=None):
     sub.add_parser("cycle")
     s = sub.add_parser("park")
     s.add_argument("run")
+    s.add_argument("--front", action="store_true")
     s = sub.add_parser("driver")
     s.add_argument("host")
     s = sub.add_parser("rpc")
@@ -1160,7 +1191,7 @@ def main(argv=None):
     elif a.cmd == "cycle":
         cycle(cfg)
     elif a.cmd == "park":
-        park(cfg, a.run)
+        park(cfg, a.run, a.front)
     elif a.cmd == "driver":
         return Driver(cfg, a.host).loop()
     return 0

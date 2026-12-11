@@ -38,7 +38,7 @@
    "caffeinate": true,
    "gpu_lock": "~/ilk-lanes/amtflow-env/gpu.lock",
    "ssh": "lila@cake",
-   "N_max": 256
+   "N_max": 384
   }
  },
  "runner": {
@@ -46,7 +46,9 @@
    "{python}",
    "{code}/proto/amtflow/run.py"
   ],
-  "env": {}
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+  }
  },
  "deadline_hours": 10,
  "cycle_minutes": 15,

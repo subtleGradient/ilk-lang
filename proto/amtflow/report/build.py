@@ -142,8 +142,9 @@ class Pool:
                 s["problems"] = s["problems"] + [f"made by commit {cm or '?'}, not the deployed solver"]
             if s["meta"].get("params", {}).get("smoke_only"):
                 s["problems"] = s["problems"] + ["smoke_only"]
-        self.real = [s for s in summaries if not s["synthetic"] and not s["problems"] and s["status"] in ("done", "running")]
-        self.rejected = {s["run"]: (["synthetic"] if s["synthetic"] else []) + s["problems"] + ([s["status"]] if s["status"] in ("aborted", "excluded") else [])
+        # a stream without its end record (running, or stopped part-way: incomplete) is never read as finished
+        self.real = [s for s in summaries if not s["synthetic"] and not s["problems"] and s["status"] == "done"]
+        self.rejected = {s["run"]: (["synthetic"] if s["synthetic"] else []) + s["problems"] + ([s["status"]] if s["status"] != "done" else [])
                          for s in summaries if s not in self.real}
         self.by = defaultdict(list)
         for s in self.real:

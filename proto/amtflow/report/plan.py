@@ -256,7 +256,13 @@ def queue():
     big, T = take(T, lambda x: x["N"] == 384 and x["ic"] in ("p", "n"))
     pm, T = take(T, lambda x: x["ic"] == "p_med" and (x["N"] == 384 or (x["N"] == 256 and x["block"] == "night2")))
     l256, T = take(T, lambda x: x["block"] == "night5")
-    T = mt_ + first + lob + nuc + big + pm + l256 + T
+    # 2026-12-11 06:30 (orchestrator): n then p at 384 first (they decide whether the lifetime order holds at the
+    # finest grid), lighter recording (refine), resumed from their checkpoints on tosh, else fresh on cake; then the
+    # 1.5x box control for n and p; then p_med at 384. Decided from memory limits and missing controls, not results.
+    big = [dict(x, tier="refine", fallback_host="cake") for x in sorted(big, key=lambda x: x["ic"] != "n")]
+    pm = [dict(x, fallback_host="cake") if x["N"] == 384 else x for x in pm]
+    box, R = take(R, lambda x: x.get("variant") == "box6" and x["ic"] in ("n", "p"))
+    T = big + box + mt_ + first + lob + nuc + pm + l256 + T
     mc_, C = take(C, lambda x: x["block"] == "mtest")
     c144, C = take(C, lambda x: x["block"] == "cake2")
     late, C = take(C, lambda x: x["block"] in ("cake4", "cake5"))
