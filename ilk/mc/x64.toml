@@ -1,0 +1,206 @@
+# ilk/mc/x64.toml: the x86-64 encoding table behind the machine-code listings (.ilk.x64.htm).
+# Design: proto/notes/ilk-mc-listing-design.md, section 15. Interpreted by ilk/mc/x64.py and by the viewer (ilk/mc/ilk-mc.js),
+# with no code for any one instruction. What is in it and why: the integer instructions a small Linux server and everyday
+# code use (proto/notes/ilk-mc-x64-set.md). No SIMD, no x87, no segment or 32-bit addressing, no ah/bh/ch/dh.
+#
+# The spelling is Intel's, as GNU `objdump -M intel` prints it. A line's bytes are the ones GNU `as` makes from it: of the
+# entries that read a line, the shortest encoding, and the earlier entry when two are as short. Any other bytes are `.byte`.
+#
+# op      one row of the Intel manual's instruction tables, in its notation.
+#   name   unique key.
+#   enc    the manual's opcode column without the REX and 66 prefixes: opcode bytes in hex; `+r` a register in the last
+#          byte's low 3 bits; `+cc` a condition in its low 4; `/r` a ModRM byte whose reg field is a register; `/0`..`/7` a
+#          ModRM byte whose reg field is that digit; `ib` an 8-bit number; `iz` 16 bits for a 16-bit operand, else 32
+#          (sign-extended to 64); `iv` as many bits as the operand; `cb`, `cd` an 8- or 32-bit distance to a target.
+#   prefix optional: a byte that stands before everything else (`f3` for rep).
+#   args   the operands as written, destination first:
+#            r     the register in ModRM's reg field            o     the register in the opcode (`+r`)
+#            rm    ModRM's r/m: a register or memory            rm8, rm16, rm32   the same, of that size whatever the others are
+#            m     memory only, of no size (lea)                rr    ModRM's r/m, a register only
+#            a     al, ax, eax or rax                           cl    the register cl
+#            one   the number 1                                 ib    a number as wide as the 8-bit operand
+#            sb    8 bits, sign-extended to the operand         ub    8 bits, 0..255 (a shift count)
+#            iz, iv   as in `enc`                               rel8, rel32   a label, or `.+N` from the instruction's start
+#   sizes  the operand sizes the row covers: 8, 16 (a 66 prefix), 32, 64 (REX.W), or d64: 64 bits with no REX.W, the
+#          instruction's only size (push, call, jmp). Two rows may share an opcode when their sizes differ (cdq, cqo).
+#   class  colouring class (viewer only): alu logic move branch mem.
+#   asm    the name. `{cc}` stands for the condition (`cc` below).
+#   also   optional: other names the reader takes for this row (`mov rax, 0x123456789` is movabs). Written back as `asm`.
+#   use    optional: "program" marks an instruction a whole program may use and a cell may not (a system call).
+# cc       the sixteen conditions by code: the name objdump prints, then the others an author may write.
+# alias    another name for an instruction, read and written back as the standard one.
+# instead  a name from another assembler or another machine for an instruction the table has: the error names ours.
+# missing  instructions an author reaches for that the table lacks, and what to write instead.
+
+cc = ["o", "no", "b c nae", "ae nb nc", "e z", "ne nz", "be na", "a nbe", "s", "ns", "p pe", "np po", "l nge", "ge nl", "le ng", "g nle"]
+
+op = [
+  { name = "mov.mr8", enc = "88 /r", args = "rm r", sizes = "8", class = "move", asm = "mov" },
+  { name = "mov.mr", enc = "89 /r", args = "rm r", sizes = "16 32 64", class = "move", asm = "mov" },
+  { name = "mov.rm8", enc = "8a /r", args = "r rm", sizes = "8", class = "move", asm = "mov" },
+  { name = "mov.rm", enc = "8b /r", args = "r rm", sizes = "16 32 64", class = "move", asm = "mov" },
+  { name = "mov.oi8", enc = "b0+r ib", args = "o ib", sizes = "8", class = "move", asm = "mov" },
+  { name = "mov.oi", enc = "b8+r iv", args = "o iv", sizes = "16 32", class = "move", asm = "mov" },
+  { name = "mov.mi8", enc = "c6 /0 ib", args = "rm ib", sizes = "8", class = "move", asm = "mov" },
+  { name = "mov.mi", enc = "c7 /0 iz", args = "rm iz", sizes = "16 32 64", class = "move", asm = "mov" },
+  { name = "movabs", enc = "b8+r iv", args = "o iv", sizes = "64", class = "move", asm = "movabs", also = "mov" },
+  { name = "movzx.b", enc = "0f b6 /r", args = "r rm8", sizes = "32 64", class = "move", asm = "movzx" },
+  { name = "movzx.w", enc = "0f b7 /r", args = "r rm16", sizes = "32 64", class = "move", asm = "movzx" },
+  { name = "movsx.b", enc = "0f be /r", args = "r rm8", sizes = "32 64", class = "move", asm = "movsx" },
+  { name = "movsx.w", enc = "0f bf /r", args = "r rm16", sizes = "32 64", class = "move", asm = "movsx" },
+  { name = "movsxd", enc = "63 /r", args = "r rm32", sizes = "64", class = "move", asm = "movsxd", also = "movsx" },
+  { name = "lea", enc = "8d /r", args = "r m", sizes = "32 64", class = "alu", asm = "lea" },
+  { name = "add.mr8", enc = "00 /r", args = "rm r", sizes = "8", class = "alu", asm = "add" },
+  { name = "add.mr", enc = "01 /r", args = "rm r", sizes = "16 32 64", class = "alu", asm = "add" },
+  { name = "add.rm8", enc = "02 /r", args = "r rm", sizes = "8", class = "alu", asm = "add" },
+  { name = "add.rm", enc = "03 /r", args = "r rm", sizes = "16 32 64", class = "alu", asm = "add" },
+  { name = "add.ai8", enc = "04 ib", args = "a ib", sizes = "8", class = "alu", asm = "add" },
+  { name = "add.ai", enc = "05 iz", args = "a iz", sizes = "16 32 64", class = "alu", asm = "add" },
+  { name = "add.mi8", enc = "80 /0 ib", args = "rm ib", sizes = "8", class = "alu", asm = "add" },
+  { name = "add.mi", enc = "81 /0 iz", args = "rm iz", sizes = "16 32 64", class = "alu", asm = "add" },
+  { name = "add.ms", enc = "83 /0 ib", args = "rm sb", sizes = "16 32 64", class = "alu", asm = "add" },
+  { name = "or.mr8", enc = "08 /r", args = "rm r", sizes = "8", class = "logic", asm = "or" },
+  { name = "or.mr", enc = "09 /r", args = "rm r", sizes = "16 32 64", class = "logic", asm = "or" },
+  { name = "or.rm8", enc = "0a /r", args = "r rm", sizes = "8", class = "logic", asm = "or" },
+  { name = "or.rm", enc = "0b /r", args = "r rm", sizes = "16 32 64", class = "logic", asm = "or" },
+  { name = "or.ai8", enc = "0c ib", args = "a ib", sizes = "8", class = "logic", asm = "or" },
+  { name = "or.ai", enc = "0d iz", args = "a iz", sizes = "16 32 64", class = "logic", asm = "or" },
+  { name = "or.mi8", enc = "80 /1 ib", args = "rm ib", sizes = "8", class = "logic", asm = "or" },
+  { name = "or.mi", enc = "81 /1 iz", args = "rm iz", sizes = "16 32 64", class = "logic", asm = "or" },
+  { name = "or.ms", enc = "83 /1 ib", args = "rm sb", sizes = "16 32 64", class = "logic", asm = "or" },
+  { name = "and.mr8", enc = "20 /r", args = "rm r", sizes = "8", class = "logic", asm = "and" },
+  { name = "and.mr", enc = "21 /r", args = "rm r", sizes = "16 32 64", class = "logic", asm = "and" },
+  { name = "and.rm8", enc = "22 /r", args = "r rm", sizes = "8", class = "logic", asm = "and" },
+  { name = "and.rm", enc = "23 /r", args = "r rm", sizes = "16 32 64", class = "logic", asm = "and" },
+  { name = "and.ai8", enc = "24 ib", args = "a ib", sizes = "8", class = "logic", asm = "and" },
+  { name = "and.ai", enc = "25 iz", args = "a iz", sizes = "16 32 64", class = "logic", asm = "and" },
+  { name = "and.mi8", enc = "80 /4 ib", args = "rm ib", sizes = "8", class = "logic", asm = "and" },
+  { name = "and.mi", enc = "81 /4 iz", args = "rm iz", sizes = "16 32 64", class = "logic", asm = "and" },
+  { name = "and.ms", enc = "83 /4 ib", args = "rm sb", sizes = "16 32 64", class = "logic", asm = "and" },
+  { name = "sub.mr8", enc = "28 /r", args = "rm r", sizes = "8", class = "alu", asm = "sub" },
+  { name = "sub.mr", enc = "29 /r", args = "rm r", sizes = "16 32 64", class = "alu", asm = "sub" },
+  { name = "sub.rm8", enc = "2a /r", args = "r rm", sizes = "8", class = "alu", asm = "sub" },
+  { name = "sub.rm", enc = "2b /r", args = "r rm", sizes = "16 32 64", class = "alu", asm = "sub" },
+  { name = "sub.ai8", enc = "2c ib", args = "a ib", sizes = "8", class = "alu", asm = "sub" },
+  { name = "sub.ai", enc = "2d iz", args = "a iz", sizes = "16 32 64", class = "alu", asm = "sub" },
+  { name = "sub.mi8", enc = "80 /5 ib", args = "rm ib", sizes = "8", class = "alu", asm = "sub" },
+  { name = "sub.mi", enc = "81 /5 iz", args = "rm iz", sizes = "16 32 64", class = "alu", asm = "sub" },
+  { name = "sub.ms", enc = "83 /5 ib", args = "rm sb", sizes = "16 32 64", class = "alu", asm = "sub" },
+  { name = "xor.mr8", enc = "30 /r", args = "rm r", sizes = "8", class = "logic", asm = "xor" },
+  { name = "xor.mr", enc = "31 /r", args = "rm r", sizes = "16 32 64", class = "logic", asm = "xor" },
+  { name = "xor.rm8", enc = "32 /r", args = "r rm", sizes = "8", class = "logic", asm = "xor" },
+  { name = "xor.rm", enc = "33 /r", args = "r rm", sizes = "16 32 64", class = "logic", asm = "xor" },
+  { name = "xor.ai8", enc = "34 ib", args = "a ib", sizes = "8", class = "logic", asm = "xor" },
+  { name = "xor.ai", enc = "35 iz", args = "a iz", sizes = "16 32 64", class = "logic", asm = "xor" },
+  { name = "xor.mi8", enc = "80 /6 ib", args = "rm ib", sizes = "8", class = "logic", asm = "xor" },
+  { name = "xor.mi", enc = "81 /6 iz", args = "rm iz", sizes = "16 32 64", class = "logic", asm = "xor" },
+  { name = "xor.ms", enc = "83 /6 ib", args = "rm sb", sizes = "16 32 64", class = "logic", asm = "xor" },
+  { name = "cmp.mr8", enc = "38 /r", args = "rm r", sizes = "8", class = "alu", asm = "cmp" },
+  { name = "cmp.mr", enc = "39 /r", args = "rm r", sizes = "16 32 64", class = "alu", asm = "cmp" },
+  { name = "cmp.rm8", enc = "3a /r", args = "r rm", sizes = "8", class = "alu", asm = "cmp" },
+  { name = "cmp.rm", enc = "3b /r", args = "r rm", sizes = "16 32 64", class = "alu", asm = "cmp" },
+  { name = "cmp.ai8", enc = "3c ib", args = "a ib", sizes = "8", class = "alu", asm = "cmp" },
+  { name = "cmp.ai", enc = "3d iz", args = "a iz", sizes = "16 32 64", class = "alu", asm = "cmp" },
+  { name = "cmp.mi8", enc = "80 /7 ib", args = "rm ib", sizes = "8", class = "alu", asm = "cmp" },
+  { name = "cmp.mi", enc = "81 /7 iz", args = "rm iz", sizes = "16 32 64", class = "alu", asm = "cmp" },
+  { name = "cmp.ms", enc = "83 /7 ib", args = "rm sb", sizes = "16 32 64", class = "alu", asm = "cmp" },
+  { name = "test.mr8", enc = "84 /r", args = "rm r", sizes = "8", class = "logic", asm = "test" },
+  { name = "test.mr", enc = "85 /r", args = "rm r", sizes = "16 32 64", class = "logic", asm = "test" },
+  { name = "test.ai8", enc = "a8 ib", args = "a ib", sizes = "8", class = "logic", asm = "test" },
+  { name = "test.ai", enc = "a9 iz", args = "a iz", sizes = "16 32 64", class = "logic", asm = "test" },
+  { name = "test.mi8", enc = "f6 /0 ib", args = "rm ib", sizes = "8", class = "logic", asm = "test" },
+  { name = "test.mi", enc = "f7 /0 iz", args = "rm iz", sizes = "16 32 64", class = "logic", asm = "test" },
+  { name = "not.8", enc = "f6 /2", args = "rm", sizes = "8", class = "logic", asm = "not" },
+  { name = "not", enc = "f7 /2", args = "rm", sizes = "16 32 64", class = "logic", asm = "not" },
+  { name = "neg.8", enc = "f6 /3", args = "rm", sizes = "8", class = "alu", asm = "neg" },
+  { name = "neg", enc = "f7 /3", args = "rm", sizes = "16 32 64", class = "alu", asm = "neg" },
+  { name = "mul", enc = "f7 /4", args = "rm", sizes = "32 64", class = "alu", asm = "mul" },
+  { name = "div", enc = "f7 /6", args = "rm", sizes = "32 64", class = "alu", asm = "div" },
+  { name = "idiv", enc = "f7 /7", args = "rm", sizes = "32 64", class = "alu", asm = "idiv" },
+  { name = "inc.8", enc = "fe /0", args = "rm", sizes = "8", class = "alu", asm = "inc" },
+  { name = "inc", enc = "ff /0", args = "rm", sizes = "16 32 64", class = "alu", asm = "inc" },
+  { name = "dec.8", enc = "fe /1", args = "rm", sizes = "8", class = "alu", asm = "dec" },
+  { name = "dec", enc = "ff /1", args = "rm", sizes = "16 32 64", class = "alu", asm = "dec" },
+  { name = "imul", enc = "0f af /r", args = "r rm", sizes = "16 32 64", class = "alu", asm = "imul" },
+  { name = "imul.s", enc = "6b /r ib", args = "r rm sb", sizes = "16 32 64", class = "alu", asm = "imul" },
+  { name = "imul.i", enc = "69 /r iz", args = "r rm iz", sizes = "16 32 64", class = "alu", asm = "imul" },
+  { name = "cdq", enc = "99", args = "", sizes = "32", class = "alu", asm = "cdq" },
+  { name = "cqo", enc = "99", args = "", sizes = "64", class = "alu", asm = "cqo" },
+  { name = "rol.1", enc = "d1 /0", args = "rm one", sizes = "16 32 64", class = "logic", asm = "rol" },
+  { name = "rol.cl", enc = "d3 /0", args = "rm cl", sizes = "16 32 64", class = "logic", asm = "rol" },
+  { name = "rol.i", enc = "c1 /0 ib", args = "rm ub", sizes = "16 32 64", class = "logic", asm = "rol" },
+  { name = "ror.1", enc = "d1 /1", args = "rm one", sizes = "16 32 64", class = "logic", asm = "ror" },
+  { name = "ror.cl", enc = "d3 /1", args = "rm cl", sizes = "16 32 64", class = "logic", asm = "ror" },
+  { name = "ror.i", enc = "c1 /1 ib", args = "rm ub", sizes = "16 32 64", class = "logic", asm = "ror" },
+  { name = "shl.1", enc = "d1 /4", args = "rm one", sizes = "16 32 64", class = "logic", asm = "shl" },
+  { name = "shl.cl", enc = "d3 /4", args = "rm cl", sizes = "16 32 64", class = "logic", asm = "shl" },
+  { name = "shl.i", enc = "c1 /4 ib", args = "rm ub", sizes = "16 32 64", class = "logic", asm = "shl" },
+  { name = "shr.1", enc = "d1 /5", args = "rm one", sizes = "16 32 64", class = "logic", asm = "shr" },
+  { name = "shr.cl", enc = "d3 /5", args = "rm cl", sizes = "16 32 64", class = "logic", asm = "shr" },
+  { name = "shr.i", enc = "c1 /5 ib", args = "rm ub", sizes = "16 32 64", class = "logic", asm = "shr" },
+  { name = "sar.1", enc = "d1 /7", args = "rm one", sizes = "16 32 64", class = "logic", asm = "sar" },
+  { name = "sar.cl", enc = "d3 /7", args = "rm cl", sizes = "16 32 64", class = "logic", asm = "sar" },
+  { name = "sar.i", enc = "c1 /7 ib", args = "rm ub", sizes = "16 32 64", class = "logic", asm = "sar" },
+  { name = "bswap", enc = "0f c8+r", args = "o", sizes = "32 64", class = "logic", asm = "bswap" },
+  { name = "set", enc = "0f 90+cc /0", args = "rm", sizes = "8", class = "logic", asm = "set{cc}" },
+  { name = "cmov", enc = "0f 40+cc /r", args = "r rm", sizes = "16 32 64", class = "move", asm = "cmov{cc}" },
+  { name = "push", enc = "50+r", args = "o", sizes = "d64", class = "mem", asm = "push" },
+  { name = "pop", enc = "58+r", args = "o", sizes = "d64", class = "mem", asm = "pop" },
+  { name = "push.s", enc = "6a ib", args = "sb", sizes = "d64", class = "mem", asm = "push" },
+  { name = "push.i", enc = "68 iz", args = "iz", sizes = "d64", class = "mem", asm = "push" },
+  { name = "movsb", enc = "a4", args = "", sizes = "8", class = "mem", asm = "movsb" },
+  { name = "stosb", enc = "aa", args = "", sizes = "8", class = "mem", asm = "stosb" },
+  { name = "lodsb", enc = "ac", args = "", sizes = "8", class = "mem", asm = "lodsb" },
+  { name = "rep.movsb", enc = "a4", args = "", sizes = "8", class = "mem", asm = "rep movsb", prefix = "f3" },
+  { name = "rep.stosb", enc = "aa", args = "", sizes = "8", class = "mem", asm = "rep stosb", prefix = "f3" },
+  { name = "jmp.s", enc = "eb cb", args = "rel8", sizes = "d64", class = "branch", asm = "jmp" },
+  { name = "jmp", enc = "e9 cd", args = "rel32", sizes = "d64", class = "branch", asm = "jmp" },
+  { name = "j.s", enc = "70+cc cb", args = "rel8", sizes = "d64", class = "branch", asm = "j{cc}" },
+  { name = "j", enc = "0f 80+cc cd", args = "rel32", sizes = "d64", class = "branch", asm = "j{cc}" },
+  { name = "call", enc = "e8 cd", args = "rel32", sizes = "d64", class = "branch", asm = "call" },
+  { name = "call.r", enc = "ff /2", args = "rr", sizes = "d64", class = "branch", asm = "call" },
+  { name = "jmp.r", enc = "ff /4", args = "rr", sizes = "d64", class = "branch", asm = "jmp" },
+  { name = "ret", enc = "c3", args = "", sizes = "d64", class = "branch", asm = "ret" },
+  { name = "syscall", enc = "0f 05", args = "", sizes = "d64", class = "branch", asm = "syscall", use = "program" },
+  { name = "ud2", enc = "0f 0b", args = "", sizes = "d64", class = "branch", asm = "ud2" },
+  { name = "int3", enc = "cc", args = "", sizes = "d64", class = "branch", asm = "int3" },
+]
+
+[alias]
+sal = "shl"
+
+[instead]
+jmpq = "jmp"
+callq = "call"
+retq = "ret"
+b = "jmp"
+bl = "call"
+orr = "or"
+eor = "xor"
+lsl = "shl"
+lsr = "shr"
+asr = "sar"
+mvn = "not"
+svc = "syscall"
+
+[missing]
+nop = "It does nothing: leave it out"
+xchg = "Use a spare register: `mov rcx, rax`, then `mov rax, rbx`, then `mov rbx, rcx`"
+loop = "Write `dec rcx`, then `jne` and the label"
+int = "`int 0x80` is the 32-bit system call. Write `syscall`, with the call's number in rax"
+leave = "Write `mov rsp, rbp`, then `pop rbp`"
+cdqe = "Write `movsxd rax, eax`"
+cld = "The direction flag is already clear when a program or a function starts: leave it out"
+movsq = "Copy bytes: `rep movsb`, with the count in rcx"
+stosq = "Fill bytes: `rep stosb`, with the count in rcx"
+adc = "Use `add`; for a carry, `jae` over an `inc`"
+db = "Data is `.byte 0x48, 0x69` or `.ascii \"Hi\\n\"`"
+dw = "Data is `.byte 0x48, 0x69` or `.ascii \"Hi\\n\"`"
+dd = "Data is `.byte 0x48, 0x69` or `.ascii \"Hi\\n\"`"
+dq = "Data is `.byte 0x48, 0x69` or `.ascii \"Hi\\n\"`"
+section = "A listing holds only instructions, labels and data: delete this line"
+segment = "A listing holds only instructions, labels and data: delete this line"
+global = "A listing holds only instructions, labels and data: delete this line"
+extern = "A listing holds only instructions, labels and data: delete this line"
+bits = "A listing holds only instructions, labels and data: delete this line"
+default = "A listing holds only instructions, labels and data: delete this line"
