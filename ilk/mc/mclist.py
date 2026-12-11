@@ -65,8 +65,8 @@ COND = "eq ne cs cc mi pl vs vc hi ls ge lt gt le al nv".split()
 ARR = {(0, 0): "8b", (1, 0): "16b", (0, 1): "4h", (1, 1): "8h", (0, 2): "2s", (1, 2): "4s", (0, 3): "1d", (1, 3): "2d"}
 FARR = {(0, 0): "2s", (1, 0): "4s", (1, 1): "2d"}   # (Q, sz); (0, 1) is reserved
 SHAPEK = {"ARR", "FARR", "Q", "QL"}
-TARGETK = {"B26": 26, "B19": 19, "ADR": 21}
-KIND_BITS = {"ARR": "qz", "FARR": "qs", "Q": "q", "QL": "q", "VE": "MmHL", "ADR": "il", "B26": "i", "B19": "i"}
+TARGETK = {"B26": 26, "B19": 19, "B14": 14, "ADR": 21}
+KIND_BITS = {"ARR": "qz", "FARR": "qs", "Q": "q", "QL": "q", "VE": "MmHL", "ADR": "il", "B26": "i", "B19": "i", "B14": "i"}
 CDN_TAG = "mc-v1"                       # placeholder pin; the viewer task fixes the real tag (changing it rewrites one line)
 CDN = f"https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@{CDN_TAG}/ilk/mc/ilk-mc.js"
 STYLE = ("ilk-mc{display:block;white-space:pre;font-family:monospace}"
@@ -150,6 +150,24 @@ def read_reg(kind: str, s: str) -> int:
     raise Bad(f"`{s}` is not a register: this operand is {c}0..{c}{top}" + (f" or {REG31[kind]}" if kind in REG31 else ""), sort=True)
 
 
+def width(e, v) -> int:
+    """The bits of the entry's registers: its field F (0 = w), else the kind of its first register."""
+    return (64 if v["F"] else 32) if "F" in e.pos else 64 if e.kinds[e.fields[0][0]][0] == "X" else 32
+
+
+def _reg(kind):
+    """A register operand. Kinds R and RS take their width from the field F; the first register read decides it."""
+    if kind[0] != "R":
+        return lambda e, v, l, c: reg(kind, v[l]), lambda e, v, l, s, c: {l: read_reg(kind, s)}
+
+    def read(e, v, l, s, c):
+        if "F" in v:
+            return {l: read_reg(("X" if v["F"] else "W") + kind[1:], s)}
+        w = s[:1].lower() == "w"
+        return {"F": 0 if w else (1 << len(e.pos["F"])) - 1, l: read_reg(("W" if w else "X") + kind[1:], s)}
+    return lambda e, v, l, c: reg(("X" if v["F"] else "W") + kind[1:], v[l]), read
+
+
 def mask64(N, r, k):
     """The 64-bit logical immediate N:immr:imms (Arm's DecodeBitMasks), or None when reserved or when immr has bits that
     Arm ignores (several words would share the number)."""
@@ -229,7 +247,8 @@ def _read_imm12(e, v, l, s, c):
     if x > 4095 and x % 4096 == 0 and x >> 12 < 4096:
         return {"i": x >> 12, "h": 1}
     if x < 0:
-        raise Bad(f"`{s}` is below 0, and the table has no subtract of a number. Put it in a register: `mov x2, #{-x}`, `subs x0, x1, x2`", "")
+        other = {"add": "sub", "sub": "add", "cmp": "cmn"}.get(e.name.split(".")[0])
+        raise Bad(f"`{s}` is below 0" + (f". Use `{other}` with {-x}" if other else ""), "")
     return {"i": ranged(s, 0, 4095, also=", or a multiple of 4096 up to 16773120"), "h": 0}
 
 
@@ -239,7 +258,7 @@ def _wide(e, v, l, c):
 
 
 def _read_wide(e, v, l, s, c, invert=False):
-    n = 64 if e.kinds["d"] == "X" else 32
+    n = width(e, v)
     x = number(s)
     if not -(1 << (n - 1)) <= x < 1 << n:
         raise Bad(f"`{s}` does not fit in {n} bits")
@@ -251,26 +270,82 @@ def _read_wide(e, v, l, s, c, invert=False):
             return {"i": x >> 16 * h, "h": h}
     if invert:
         x ^= (1 << n) - 1
-    raise Bad(f"`{s}` needs more than one 16-bit piece" + (f". Write `mov w{v['d']}, #{hex(x & 65535)}`, then `movk w{v['d']}, #{hex(x >> 16)}, lsl #16`"
-              if x >> 32 == 0 else ", and only numbers below 2^32 can be built from two"), "")
+    pieces = [(16 * h, x >> 16 * h & 65535) for h in range(n // 16) if x >> 16 * h & 65535]
+    d = reg("X" if n == 64 else "W", v["d"])
+    raise Bad(f"`{s}` needs more than one 16-bit piece. Write " + ", then ".join(
+        f"`mov{'k' if j else ''} {d}, #{hex(y << sh if not j else y)}{f', lsl #{sh}' if j else ''}`" for j, (sh, y) in enumerate(pieces)), "")
 
 
 def _notwide(e, v, l, c):
-    x = v["i"] << 16 * v["h"] ^ 0xFFFFFFFF
-    return hex(x) if v["h"] else str(_sext(x, 32))
+    n = width(e, v)
+    x = v["i"] << 16 * v["h"] ^ (1 << n) - 1
+    return hex(x) if v["h"] else str(_sext(x, n))
 
 
 def _mask(e, v, l, c):
-    x = mask64(v["N"], v["r"], v["k"])
-    return None if x is None else hex(x)
+    x = mask64(v.get("N", 0), v["r"], v["k"])
+    return None if x is None else hex(x & (1 << width(e, v)) - 1)
 
 
 def _read_mask(e, v, l, s, c):
-    x = number(s)
-    f = mask_fields(x & (1 << 64) - 1) if -(1 << 63) <= x < 1 << 64 else None
+    x, n = number(s), width(e, v)
+    f = None
+    if -(1 << n - 1) <= x < 1 << n:
+        x &= (1 << n) - 1
+        f = mask_fields(x if n == 64 else x << 32 | x)
     if f is None:
-        raise Bad(f"`{s}` is not a mask `and` can hold: one run of ones, possibly repeated or wrapped around, not 0 and not all ones")
-    return dict(zip("Nrk", f))
+        raise Bad(f"`{s}` is not a number this instruction can hold: one run of 1 bits, possibly repeated or wrapped around, "
+                  f"not 0 and not all ones. Put it in a register first: `mov {'x' if n == 64 else 'w'}2, #...`", "")
+    return dict(zip("Nrk", f)) if "N" in e.pos else dict(zip("rk", f[1:]))
+
+
+def _one_piece(x, n):
+    """Can one movz or movn make x? Then that is what `mov` means."""
+    return any(y >> 16 * h << 16 * h == y and y >> 16 * h < 65536 for y in (x, x ^ (1 << n) - 1) for h in range(n // 16))
+
+
+def _maskmov(e, v, l, c):
+    s = _mask(e, v, l, c)
+    return None if s is None or v["d"] != 31 and _one_piece(int(s, 16), width(e, v)) else s       # movz can't write sp
+
+
+def _read_maskmov(e, v, l, s, c):
+    try:
+        f, n = _read_mask(e, v, l, s, c), width(e, v)
+    except Bad as ex:
+        raise Bad(str(ex), sort=True) from None     # the message about a plain `mov` says more
+    if v["d"] != 31 and _one_piece(number(s) & (1 << n) - 1, n):
+        raise Bad(f"`{s}` is a plain `mov`", sort=True)
+    return f
+
+
+def _scale(e, v):
+    return (4 << bool(v["F"])) if "F" in e.pos else {"ldrb": 1, "strb": 1}[e.name[:4]]
+
+
+def _read_scaled(e, v, l, s, c):
+    return _scaled(_scale(e, v), e.kinds[l] == "S")(e, v, l, s, c)
+
+
+def _read_unscaled(e, v, l, s, c):
+    """`ldr x0, [x1, #-8]`: the offsets only the unscaled form holds."""
+    x, k = number(s), _scale(e, v)
+    if x >= 0 and x % k == 0:
+        raise Bad(f"`{s}` is not in 0..{4095 * k} in steps of {k}", str(min(x, 4095 * k)))
+    return {"i": ranged(s, -256, 255) & 511}
+
+
+def _read_bitreg(e, v, l, s, c):
+    if s[:1].lower() == "w":
+        return {l: read_reg("W", s), "low": 1}
+    return {l: read_reg("X", s)}
+
+
+def _read_log2(e, v, l, s, c):
+    k = 3 if v["F"] else 2
+    if number(s) != k:
+        raise Bad(f"`{s}`: the shift must match the size loaded or stored: {k}, or leave it out", str(k))
+    return {}
 
 
 def _imm5(i):
@@ -417,7 +492,7 @@ def _read_fp8(e, v, l, s, c):
 
 
 def _read_width(e, v, l, s, c):
-    return {"k": v["r"] + ranged(s, 1, 64 - v["r"]) - 1}
+    return {"k": v["r"] + ranged(s, 1, max(1, width(e, v) - v["r"])) - 1}
 
 
 _INV = [COND[i ^ 1] for i in range(14)]
@@ -427,12 +502,21 @@ FILTERS = {
     "wide": (SIGNED, _wide, _read_wide, "1"),
     "notwide": (SIGNED, _notwide, lambda *a: _read_wide(*a, invert=True), "-1"),
     "mask": (SIGNED, _mask, _read_mask, "0xff"),
-    "from63": (SIGNED, lambda e, v, l, c: str(63 - v["k"]), lambda e, v, l, s, c: {"k": 63 - ranged(s, 1, 63)}, "2"),
-    "from64": (SIGNED, lambda e, v, l, c: str(64 - v["r"]), lambda e, v, l, s, c: {"r": 64 - ranged(s, 1, 63)}, "4"),
+    "maskmov": (SIGNED, _maskmov, _read_maskmov, "0x1ff00ff"),
+    "left": (SIGNED, lambda e, v, l, c: str(width(e, v) - 1 - v["k"]),
+             lambda e, v, l, s, c: {"k": width(e, v) - 1 - ranged(s, 1, width(e, v) - 1)}, "2"),
+    "lsb": (SIGNED, lambda e, v, l, c: str(width(e, v) - v["r"]), lambda e, v, l, s, c: {"r": width(e, v) - ranged(s, 1, width(e, v) - 1)}, "4"),
     "plus1": (SIGNED, lambda e, v, l, c: str(v["k"] + 1), lambda e, v, l, s, c: {"k": ranged(s, 1, v["r"]) - 1}, "1"),
     "width": (SIGNED, lambda e, v, l, c: str(v["k"] - v["r"] + 1) if v["k"] >= v["r"] else None, _read_width, "1"),
     "x8": (SIGNED, None, None, "8"),                        # signed or not by the field's kind: filled in by Hole
     "x16": (SIGNED, lambda e, v, l, c: str(16 * v[l]), _scaled(16), "16"),
+    "x2": (SIGNED, lambda e, v, l, c: str(2 * v[l]), _scaled(2), "2"),
+    "x4": (SIGNED, lambda e, v, l, c: str(4 * v[l]), _scaled(4), "4"),
+    "scaled": (SIGNED, lambda e, v, l, c: str(_scale(e, v) * (_sext(v[l], len(e.pos[l])) if e.kinds[l] == "S" else v[l])), _read_scaled, "16"),
+    "unscaled": (SIGNED, lambda e, v, l, c: None if _sext(v["i"], 9) % _scale(e, v) == 0 and v["i"] < 256 else str(_sext(v["i"], 9)), _read_unscaled, "-8"),
+    "log2": (SIGNED, lambda e, v, l, c: "3" if v["F"] else "2", _read_log2, "2"),
+    "bitreg": (WORD, lambda e, v, l, c: reg("X" if v["b"] > 31 else "W", v[l]), _read_bitreg, "w0"),
+    "bit": (SIGNED, _dec, lambda e, v, l, s, c: {l: ranged(s, 0, 31 if v.get("low") else 63)}, "0"),
     "fp8": (DOTTED, lambda e, v, l, c: fp8(v["i"]), _read_fp8, "1.0"),
     "shift": (WORD, lambda e, v, l, c: SHIFT[v[l]], lambda e, v, l, s, c: {l: _pick(SHIFT, s, "a shift")}, "lsl"),
     "extx": (WORD, lambda e, v, l, c: EXT[v[l]] if v[l] & 3 == 3 else None,
@@ -473,8 +557,10 @@ def _filter(e, l, name):
         return FILTERS[name]
     if kind in FILTERS:
         return FILTERS[kind]
-    if kind[:1] in "XWVD":
-        return (WORD, lambda e, v, l, c: reg(kind, v[l]), lambda e, v, l, s, c: {l: read_reg(kind, s)}, None)
+    if kind == "S":
+        return (SIGNED, lambda e, v, l, c: str(_sext(v[l], len(e.pos[l]))), _scaled(1, True), "8")
+    if kind[:1] in "XWVDR":
+        return (WORD, *_reg(kind), None)
     return FILTERS["dec"]
 
 
@@ -568,7 +654,7 @@ class Form:
         out, j, n = [], 0, 0
         for l, f in self.holes:
             kind = self.e.kinds.get(l, "")
-            default = next(iter(c.by_name), f[3]) if f is FILTERS["to"] else f[3] or reg(kind, n)
+            default = next(iter(c.by_name), f[3]) if f is FILTERS["to"] else f[3] or reg("X" + kind[1:] if kind[0] == "R" else kind, n)
             if f is FILTERS["list"]:            # `ld1 v0.4s, ...` without its braces
                 texts = re.sub(r"(?<!\S)(v\d+) (\d+[bhsd])(?!\S)", r"{\1.\2}", " ".join(texts)).split(" ")
             n += f[3] is None
@@ -1110,7 +1196,7 @@ def fmt_text(text: str, path, isa_name: str = "a64"):
     cell = path_cell(path)
     lst, errs, notes = parse(text, path, isa_name, cell)
     if cell:
-        errs = sorted(errs + [(n, f"`{op}` is for whole programs; a cell makes no system call") for n, op in program_lines(lst)])
+        errs = sorted(errs + [(n, f"`{op}` is for whole programs; a cell calls nothing, the system included") for n, op in program_lines(lst)])
     if errs:
         raise ListingError(path, errs)
     return render_listing(path, lst.cell, lst.words, lst.kinds, lst.items, isa_name, lst.gens), lst, notes

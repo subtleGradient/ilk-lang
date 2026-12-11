@@ -36,6 +36,15 @@
 #          says so when it meets one. An instruction gets an entry when a real listing uses it, not before.
 # [kind.K] says what a field is. `bits` lists the pattern letters a multi-letter kind reads (default: its letter).
 
+[kind.Z]
+doc = "the registers' width: not 0 = x, 0 = w. It has no text of its own; the registers show it"
+
+[kind.R]
+doc = "x or w register by the field F, 31 = zr"
+
+[kind.RS]
+doc = "x or w register by the field F, 31 = sp"
+
 [kind.X]
 doc = "x register, 31 = zr"
 
@@ -89,19 +98,18 @@ bits = "il"
 doc = "branch target, imm26 words"
 bits = "i"
 
+[kind.B14]
+doc = "branch target, imm14 words"
+bits = "i"
+
 [kind.B19]
 doc = "branch target, imm19 words"
 bits = "i"
 
 [missing]
-sub = "Subtract registers with `subs x0, x1, x2`, which also sets the flags; put a number in a register first"
-csel = "Branch instead: `cmp x0, x1`, `b.ge L1`, `mov x0, x1`, `L1:`"
-cbnz = "Use `cmp x0, #0` and `b.ne L1`"
-ldrb = "Read a word (4 bytes) and keep one byte: `ldr w2, [x1, x3]`, `and x2, x2, #0xff`"
-ldr = "Only `ldr w0, [x1, x2]` and its index forms exist: 32 bits, with a register offset. For no offset write `ldr w0, [x1, xzr]`"
-str = "Only `str w0, [x1, x2]` and its index forms exist: 32 bits, with a register offset. For no offset write `str w0, [x1, xzr]`"
-ldp = "Only `ldp d8, d9, [sp, #16]` and its post-index form exist: pairs of d registers"
-stp = "Only `stp d8, d9, [sp, #16]` and its pre-index form exist: pairs of d registers"
+adds = "Use `add x0, x1, x2`, then `cmp x0, #0` if you need the flags"
+nop = "It does nothing: leave it out"
+blr = "Call a label with `bl L1`, in a whole program"
 
 [[op]]
 name = "add.e"
@@ -143,25 +151,39 @@ asm = [
 
 [[op]]
 name = "add.r"
-pat = "10001011 hh 0 mmmmm iiiiii nnnnn ddddd"
-f = "d:X n:X m:X h:U i:U"
+pat = "F0001011 hh 0 mmmmm iiiiii nnnnn ddddd"
+f = "F:Z d:R n:R m:R h:U i:U"
 class = "alu"
-arm = "ADD_64_addsub_shift"
-lean = "addShift: m i n d"
-undef = ["h=3"]
+arm = "ADD_32_addsub_shift ADD_64_addsub_shift"
+lean = "F=1 => addShift: m i n d"
+undef = ["h=3", "F=0 i>31"]
 asm = [
   "h=0 i=0 => add {d}, {n}, {m}",
   "=> add {d}, {n}, {m}, {h:shift} #{i}",
 ]
 
 [[op]]
-name = "subs.r"
-pat = "11101011 hh 0 mmmmm iiiiii nnnnn ddddd"
-f = "d:X n:X m:X h:U i:U"
+name = "sub.r"
+pat = "F1001011 hh 0 mmmmm iiiiii nnnnn ddddd"
+f = "F:Z d:R n:R m:R h:U i:U"
 class = "alu"
-arm = "SUBS_64_addsub_shift"
-lean = "subsShift: m i n d"
-undef = ["h=3"]
+arm = "SUB_32_addsub_shift SUB_64_addsub_shift"
+undef = ["h=3", "F=0 i>31"]
+asm = [
+  "n=31 h=0 i=0 => neg {d}, {m}",
+  "n=31 => neg {d}, {m}, {h:shift} #{i}",
+  "h=0 i=0 => sub {d}, {n}, {m}",
+  "=> sub {d}, {n}, {m}, {h:shift} #{i}",
+]
+
+[[op]]
+name = "subs.r"
+pat = "F1101011 hh 0 mmmmm iiiiii nnnnn ddddd"
+f = "F:Z d:R n:R m:R h:U i:U"
+class = "alu"
+arm = "SUBS_32_addsub_shift SUBS_64_addsub_shift"
+lean = "F=1 => subsShift: m i n d"
+undef = ["h=3", "F=0 i>31"]
 asm = [
   "d=31 h=0 i=0 => cmp {n}, {m}",
   "d=31 => cmp {n}, {m}, {h:shift} #{i}",
@@ -172,12 +194,39 @@ asm = [
 ]
 
 [[op]]
-name = "orr.r"
-pat = "10101010 hh 0 mmmmm iiiiii nnnnn ddddd"
-f = "d:X n:X m:X h:U i:U"
+name = "and.r"
+pat = "F0001010 hh 0 mmmmm iiiiii nnnnn ddddd"
+f = "F:Z d:R n:R m:R h:U i:U"
 class = "logic"
-arm = "ORR_64_log_shift"
-lean = "orrShift: m i n d"
+arm = "AND_32_log_shift AND_64_log_shift"
+undef = ["F=0 i>31"]
+asm = [
+  "h=0 i=0 => and {d}, {n}, {m}",
+  "=> and {d}, {n}, {m}, {h:shift} #{i}",
+]
+
+[[op]]
+name = "ands.r"
+pat = "F1101010 hh 0 mmmmm iiiiii nnnnn ddddd"
+f = "F:Z d:R n:R m:R h:U i:U"
+class = "logic"
+arm = "ANDS_32_log_shift ANDS_64_log_shift"
+undef = ["F=0 i>31"]
+asm = [
+  "d=31 h=0 i=0 => tst {n}, {m}",
+  "d=31 => tst {n}, {m}, {h:shift} #{i}",
+  "h=0 i=0 => ands {d}, {n}, {m}",
+  "=> ands {d}, {n}, {m}, {h:shift} #{i}",
+]
+
+[[op]]
+name = "orr.r"
+pat = "F0101010 hh 0 mmmmm iiiiii nnnnn ddddd"
+f = "F:Z d:R n:R m:R h:U i:U"
+class = "logic"
+arm = "ORR_32_log_shift ORR_64_log_shift"
+lean = "F=1 => orrShift: m i n d"
+undef = ["F=0 i>31"]
 asm = [
   "n=31 h=0 i=0 => mov {d}, {m}",
   "h=0 i=0 => orr {d}, {n}, {m}",
@@ -185,12 +234,38 @@ asm = [
 ]
 
 [[op]]
+name = "orn.r"
+pat = "F0101010 hh 1 mmmmm iiiiii nnnnn ddddd"
+f = "F:Z d:R n:R m:R h:U i:U"
+class = "logic"
+arm = "ORN_32_log_shift ORN_64_log_shift"
+undef = ["F=0 i>31"]
+asm = [
+  "n=31 h=0 i=0 => mvn {d}, {m}",
+  "n=31 => mvn {d}, {m}, {h:shift} #{i}",
+  "h=0 i=0 => orn {d}, {n}, {m}",
+  "=> orn {d}, {n}, {m}, {h:shift} #{i}",
+]
+
+[[op]]
+name = "eor.r"
+pat = "F1001010 hh 0 mmmmm iiiiii nnnnn ddddd"
+f = "F:Z d:R n:R m:R h:U i:U"
+class = "logic"
+arm = "EOR_32_log_shift EOR_64_log_shift"
+undef = ["F=0 i>31"]
+asm = [
+  "h=0 i=0 => eor {d}, {n}, {m}",
+  "=> eor {d}, {n}, {m}, {h:shift} #{i}",
+]
+
+[[op]]
 name = "add.i"
-pat = "100100010 h iiiiiiiiiiii nnnnn ddddd"
-f = "d:XS n:XS i:U h:U"
+pat = "F00100010 h iiiiiiiiiiii nnnnn ddddd"
+f = "F:Z d:RS n:RS i:U h:U"
 class = "alu"
-arm = "ADD_64_addsub_imm"
-lean = "addImm: h i n d"
+arm = "ADD_32_addsub_imm ADD_64_addsub_imm"
+lean = "F=1 => addImm: h i n d"
 asm = [
   "d=31 i=0 h=0 => mov {d}, {n}",
   "n=31 i=0 h=0 => mov {d}, {n}",
@@ -199,25 +274,23 @@ asm = [
 ]
 
 [[op]]
-name = "subs.i"
-pat = "111100010 h iiiiiiiiiiii nnnnn ddddd"
-f = "d:X n:XS i:U h:U"
+name = "sub.i"
+pat = "F10100010 h iiiiiiiiiiii nnnnn ddddd"
+f = "F:Z d:RS n:RS i:U h:U"
 class = "alu"
-arm = "SUBS_64S_addsub_imm"
+arm = "SUB_32_addsub_imm SUB_64_addsub_imm"
 asm = [
-  "d=31 => cmp {n}, #{i:imm12}",
-  "d=31 h=1 => cmp {n}, #{i}, lsl #12",
-  "=> subs {d}, {n}, #{i:imm12}",
-  "h=1 => subs {d}, {n}, #{i}, lsl #12",
+  "=> sub {d}, {n}, #{i:imm12}",
+  "h=1 => sub {d}, {n}, #{i}, lsl #12",
 ]
 
 [[op]]
-name = "subs.iw"
-pat = "011100010 h iiiiiiiiiiii nnnnn ddddd"
-f = "d:W n:WS i:U h:U"
+name = "subs.i"
+pat = "F11100010 h iiiiiiiiiiii nnnnn ddddd"
+f = "F:Z d:R n:RS i:U h:U"
 class = "alu"
-arm = "SUBS_32S_addsub_imm"
-lean = "subsImmW: h i n d"
+arm = "SUBS_32S_addsub_imm SUBS_64S_addsub_imm"
+lean = "F=0 => subsImmW: h i n d"
 asm = [
   "d=31 => cmp {n}, #{i:imm12}",
   "d=31 h=1 => cmp {n}, #{i}, lsl #12",
@@ -232,21 +305,147 @@ f = "d:XS n:X N:U r:U k:U"
 class = "logic"
 arm = "AND_64_log_imm"
 lean = "andImm: N r k n d"
-asm = ["=> and {d}, {n}, #{N:mask}"]
+asm = ["=> and {d}, {n}, #{r:mask}"]
+
+[[op]]
+name = "and.iw"
+pat = "0001001000 rrrrrr kkkkkk nnnnn ddddd"
+f = "d:WS n:W r:U k:U"
+class = "logic"
+arm = "AND_32_log_imm"
+asm = ["=> and {d}, {n}, #{r:mask}"]
+
+[[op]]
+name = "ands.i"
+pat = "111100100 N rrrrrr kkkkkk nnnnn ddddd"
+f = "d:X n:X N:U r:U k:U"
+class = "logic"
+arm = "ANDS_64S_log_imm"
+asm = [
+  "d=31 => tst {n}, #{r:mask}",
+  "=> ands {d}, {n}, #{r:mask}",
+]
+
+[[op]]
+name = "ands.iw"
+pat = "0111001000 rrrrrr kkkkkk nnnnn ddddd"
+f = "d:W n:W r:U k:U"
+class = "logic"
+arm = "ANDS_32S_log_imm"
+asm = [
+  "d=31 => tst {n}, #{r:mask}",
+  "=> ands {d}, {n}, #{r:mask}",
+]
+
+[[op]]
+name = "orr.i"
+pat = "101100100 N rrrrrr kkkkkk nnnnn ddddd"
+f = "d:XS n:X N:U r:U k:U"
+class = "logic"
+arm = "ORR_64_log_imm"
+asm = [
+  "n=31 => mov {d}, #{r:maskmov}",
+  "=> orr {d}, {n}, #{r:mask}",
+]
+
+[[op]]
+name = "orr.iw"
+pat = "0011001000 rrrrrr kkkkkk nnnnn ddddd"
+f = "d:WS n:W r:U k:U"
+class = "logic"
+arm = "ORR_32_log_imm"
+asm = [
+  "n=31 => mov {d}, #{r:maskmov}",
+  "=> orr {d}, {n}, #{r:mask}",
+]
+
+[[op]]
+name = "eor.i"
+pat = "110100100 N rrrrrr kkkkkk nnnnn ddddd"
+f = "d:XS n:X N:U r:U k:U"
+class = "logic"
+arm = "EOR_64_log_imm"
+asm = ["=> eor {d}, {n}, #{r:mask}"]
+
+[[op]]
+name = "eor.iw"
+pat = "0101001000 rrrrrr kkkkkk nnnnn ddddd"
+f = "d:WS n:W r:U k:U"
+class = "logic"
+arm = "EOR_32_log_imm"
+asm = ["=> eor {d}, {n}, #{r:mask}"]
 
 [[op]]
 name = "ubfm"
-pat = "1101001101 rrrrrr kkkkkk nnnnn ddddd"
-f = "d:X n:X r:U k:U"
+pat = "F10100110F rrrrrr kkkkkk nnnnn ddddd"
+f = "F:Z d:R n:R r:U k:U"
 class = "logic"
-arm = "UBFM_64M_bitfield"
-lean = "ubfm: r k n d"
+arm = "UBFM_32M_bitfield UBFM_64M_bitfield"
+lean = "F=3 => ubfm: r k n d"
+where = "F=0,3"
+undef = ["F=0 r>31", "F=0 k>31"]
 asm = [
-  "k=63 => lsr {d}, {n}, #{r}",
-  "k!=63 r=@k+1 => lsl {d}, {n}, #{k:from63}",
-  "k<@r => ubfiz {d}, {n}, #{r:from64}, #{k:plus1}",
+  "F=3 k=63 => lsr {d}, {n}, #{r}",
+  "F=0 k=31 => lsr {d}, {n}, #{r}",
+  "F=3 k!=63 r=@k+1 => lsl {d}, {n}, #{k:left}",
+  "F=0 k!=31 r=@k+1 => lsl {d}, {n}, #{k:left}",
+  "F=0 r=0 k=7 => uxtb {d}, {n}",
+  "F=0 r=0 k=15 => uxth {d}, {n}",
+  "k<@r => ubfiz {d}, {n}, #{r:lsb}, #{k:plus1}",
   "=> ubfx {d}, {n}, #{r}, #{k:width}",
   "=> ubfm {d}, {n}, #{r}, #{k}",
+]
+
+[[op]]
+name = "sbfm"
+pat = "F00100110F rrrrrr kkkkkk nnnnn ddddd"
+f = "F:Z d:R n:R r:U k:U"
+class = "logic"
+arm = "SBFM_32M_bitfield SBFM_64M_bitfield"
+where = "F=0,3"
+undef = ["F=0 r>31", "F=0 k>31"]
+asm = [
+  "F=3 k=63 => asr {d}, {n}, #{r}",
+  "F=0 k=31 => asr {d}, {n}, #{r}",
+  "r=0 k=7 => sxtb {d}, {n:w}",
+  "r=0 k=15 => sxth {d}, {n:w}",
+  "F=3 r=0 k=31 => sxtw {d}, {n:w}",
+  "k<@r => sbfiz {d}, {n}, #{r:lsb}, #{k:plus1}",
+  "=> sbfx {d}, {n}, #{r}, #{k:width}",
+  "=> sbfm {d}, {n}, #{r}, #{k}",
+]
+
+[[op]]
+name = "lslv"
+pat = "F0011010110 mmmmm 001000 nnnnn ddddd"
+f = "F:Z d:R n:R m:R"
+class = "logic"
+arm = "LSLV_32_dp_2src LSLV_64_dp_2src"
+asm = [
+  "=> lsl {d}, {n}, {m}",
+  "=> lslv {d}, {n}, {m}",
+]
+
+[[op]]
+name = "lsrv"
+pat = "F0011010110 mmmmm 001001 nnnnn ddddd"
+f = "F:Z d:R n:R m:R"
+class = "logic"
+arm = "LSRV_32_dp_2src LSRV_64_dp_2src"
+asm = [
+  "=> lsr {d}, {n}, {m}",
+  "=> lsrv {d}, {n}, {m}",
+]
+
+[[op]]
+name = "asrv"
+pat = "F0011010110 mmmmm 001010 nnnnn ddddd"
+f = "F:Z d:R n:R m:R"
+class = "logic"
+arm = "ASRV_32_dp_2src ASRV_64_dp_2src"
+asm = [
+  "=> asr {d}, {n}, {m}",
+  "=> asrv {d}, {n}, {m}",
 ]
 
 [[op]]
@@ -278,6 +477,19 @@ asm = [
 ]
 
 [[op]]
+name = "movn"
+pat = "100100101 hh iiiiiiiiiiiiiiii ddddd"
+f = "d:X i:U h:U"
+class = "move"
+arm = "MOVN_64_movewide"
+asm = [
+  "i!=0 => mov {d}, #{i:notwide}",
+  "i=0 h=0 => mov {d}, #{i:notwide}",
+  "h=0 => movn {d}, #{i}",
+  "=> movn {d}, #{i}, lsl #{h:x16}",
+]
+
+[[op]]
 name = "movn.w"
 pat = "0001001010 h iiiiiiiiiiiiiiii ddddd"
 f = "d:W i:U h:U"
@@ -289,6 +501,17 @@ asm = [
   "i=0 h=0 => mov {d}, #{i:notwide}",
   "h=0 => movn {d}, #{i}",
   "=> movn {d}, #{i}, lsl #{h:x16}",
+]
+
+[[op]]
+name = "movk"
+pat = "111100101 hh iiiiiiiiiiiiiiii ddddd"
+f = "d:X i:U h:U"
+class = "move"
+arm = "MOVK_64_movewide"
+asm = [
+  "h=0 => movk {d}, #{i}",
+  "=> movk {d}, #{i}, lsl #{h:x16}",
 ]
 
 [[op]]
@@ -304,27 +527,85 @@ asm = [
 
 [[op]]
 name = "madd"
-pat = "10011011000 mmmmm 0 aaaaa nnnnn ddddd"
-f = "d:X n:X m:X a:X"
+pat = "F0011011000 mmmmm 0 aaaaa nnnnn ddddd"
+f = "F:Z d:R n:R m:R a:R"
 class = "alu"
-arm = "MADD_64A_dp_3src"
-lean = "madd: m a n d"
+arm = "MADD_32A_dp_3src MADD_64A_dp_3src"
+lean = "F=1 => madd: m a n d"
 asm = [
   "a=31 => mul {d}, {n}, {m}",
   "=> madd {d}, {n}, {m}, {a}",
 ]
 
 [[op]]
-name = "csinv.w"
-pat = "01011010100 mmmmm cccc 00 nnnnn ddddd"
-f = "d:W n:W m:W c:C"
+name = "msub"
+pat = "F0011011000 mmmmm 1 aaaaa nnnnn ddddd"
+f = "F:Z d:R n:R m:R a:R"
 class = "alu"
-arm = "CSINV_32_condsel"
-lean = "csinvW: m c n d"
+arm = "MSUB_32A_dp_3src MSUB_64A_dp_3src"
+asm = [
+  "a=31 => mneg {d}, {n}, {m}",
+  "=> msub {d}, {n}, {m}, {a}",
+]
+
+[[op]]
+name = "udiv"
+pat = "F0011010110 mmmmm 000010 nnnnn ddddd"
+f = "F:Z d:R n:R m:R"
+class = "alu"
+arm = "UDIV_32_dp_2src UDIV_64_dp_2src"
+asm = ["=> udiv {d}, {n}, {m}"]
+
+[[op]]
+name = "sdiv"
+pat = "F0011010110 mmmmm 000011 nnnnn ddddd"
+f = "F:Z d:R n:R m:R"
+class = "alu"
+arm = "SDIV_32_dp_2src SDIV_64_dp_2src"
+asm = ["=> sdiv {d}, {n}, {m}"]
+
+[[op]]
+name = "csel"
+pat = "F0011010100 mmmmm cccc 00 nnnnn ddddd"
+f = "F:Z d:R n:R m:R c:C"
+class = "alu"
+arm = "CSEL_32_condsel CSEL_64_condsel"
+asm = ["=> csel {d}, {n}, {m}, {c}"]
+
+[[op]]
+name = "csinc"
+pat = "F0011010100 mmmmm cccc 01 nnnnn ddddd"
+f = "F:Z d:R n:R m:R c:C"
+class = "alu"
+arm = "CSINC_32_condsel CSINC_64_condsel"
+asm = [
+  "n=31 m=31 c<14 => cset {d}, {c:inv}",
+  "m=@n c<14 => cinc {d}, {n}, {c:inv}",
+  "=> csinc {d}, {n}, {m}, {c}",
+]
+
+[[op]]
+name = "csinv"
+pat = "F1011010100 mmmmm cccc 00 nnnnn ddddd"
+f = "F:Z d:R n:R m:R c:C"
+class = "alu"
+arm = "CSINV_32_condsel CSINV_64_condsel"
+lean = "F=0 => csinvW: m c n d"
 asm = [
   "n=31 m=31 c<14 => csetm {d}, {c:inv}",
   "m=@n c<14 => cinv {d}, {n}, {c:inv}",
   "=> csinv {d}, {n}, {m}, {c}",
+]
+
+[[op]]
+name = "csneg"
+pat = "F1011010100 mmmmm cccc 01 nnnnn ddddd"
+f = "F:Z d:R n:R m:R c:C"
+class = "alu"
+arm = "CSNEG_32_condsel CSNEG_64_condsel"
+asm = [
+  "m=@n c<14 => cneg {d}, {n}, {c:inv}",
+  "=> csneg {d}, {n}, {m}, {c}",
 ]
 
 [[op]]
@@ -345,6 +626,15 @@ lean = "b: i"
 asm = ["=> b {i:to}"]
 
 [[op]]
+name = "bl"
+pat = "100101 iiiiiiiiiiiiiiiiiiiiiiiiii"
+f = "i:B26"
+class = "branch"
+arm = "BL_only_branch_imm"
+use = "program"
+asm = ["=> bl {i:to}"]
+
+[[op]]
 name = "b.c"
 pat = "01010100 iiiiiiiiiiiiiiiiiii 0 cccc"
 f = "c:C i:B19"
@@ -355,11 +645,35 @@ asm = ["=> b.{c} {i:to}"]
 
 [[op]]
 name = "cbz"
-pat = "10110100 iiiiiiiiiiiiiiiiiii ttttt"
-f = "t:X i:B19"
+pat = "F0110100 iiiiiiiiiiiiiiiiiii ttttt"
+f = "F:Z t:R i:B19"
 class = "branch"
-arm = "CBZ_64_compbranch"
+arm = "CBZ_32_compbranch CBZ_64_compbranch"
 asm = ["=> cbz {t}, {i:to}"]
+
+[[op]]
+name = "cbnz"
+pat = "F0110101 iiiiiiiiiiiiiiiiiii ttttt"
+f = "F:Z t:R i:B19"
+class = "branch"
+arm = "CBNZ_32_compbranch CBNZ_64_compbranch"
+asm = ["=> cbnz {t}, {i:to}"]
+
+[[op]]
+name = "tbz"
+pat = "b0110110 bbbbb iiiiiiiiiiiiii ttttt"
+f = "t:W b:U i:B14"
+class = "branch"
+arm = "TBZ_only_testbranch"
+asm = ["=> tbz {t:bitreg}, #{b:bit}, {i:to}"]
+
+[[op]]
+name = "tbnz"
+pat = "b0110111 bbbbb iiiiiiiiiiiiii ttttt"
+f = "t:W b:U i:B14"
+class = "branch"
+arm = "TBNZ_only_testbranch"
+asm = ["=> tbnz {t:bitreg}, #{b:bit}, {i:to}"]
 
 [[op]]
 name = "ret"
@@ -383,37 +697,234 @@ use = "program"
 asm = ["=> svc #{i}"]
 
 [[op]]
-name = "ldr.wr"
-pat = "10111000011 mmmmm ooo S 10 nnnnn ttttt"
-f = "t:W n:XS m:X o:U S:U"
+name = "ldr.i"
+pat = "1F11100101 iiiiiiiiiiii nnnnn ttttt"
+f = "F:Z t:R n:XS i:U"
 class = "mem"
-arm = "LDR_32_ldst_regoff"
-lean = "ldrW: m S n t"
-undef = ["o=0", "o=1", "o=4", "o=5"]
+arm = "LDR_32_ldst_pos LDR_64_ldst_pos"
 asm = [
-  "o=3 S=0 => ldr {t}, [{n}, {m}]",
-  "o=3 S=1 => ldr {t}, [{n}, {m}, lsl #2]",
-  "o=7 S=0 => ldr {t}, [{n}, {m}, sxtx]",
-  "o=7 S=1 => ldr {t}, [{n}, {m}, sxtx #2]",
-  "S=0 => ldr {t}, [{n}, {m:w}, {o:extw}]",
-  "S=1 => ldr {t}, [{n}, {m:w}, {o:extw} #2]",
+  "i=0 => ldr {t}, [{n}]",
+  "=> ldr {t}, [{n}, #{i:scaled}]",
 ]
 
 [[op]]
-name = "str.wr"
-pat = "10111000001 mmmmm ooo S 10 nnnnn ttttt"
+name = "ldr.x"
+pat = "1F111000010 iiiiiiiii pp nnnnn ttttt"
+f = "F:Z t:R n:XS i:S p:U"
+class = "mem"
+arm = "LDUR_32_ldst_unscaled LDUR_64_ldst_unscaled LDR_32_ldst_immpost LDR_64_ldst_immpost LDR_32_ldst_immpre LDR_64_ldst_immpre"
+where = "p=0,1,3"
+asm = [
+  "p=1 => ldr {t}, [{n}], #{i}",
+  "p=3 => ldr {t}, [{n}, #{i}]!",
+  "p=0 i=0 => ldur {t}, [{n}]",
+  "p=0 => ldur {t}, [{n}, #{i}]",
+  "p=0 => ldr {t}, [{n}, #{i:unscaled}]",
+]
+
+[[op]]
+name = "ldr.r"
+pat = "1F111000011 mmmmm ooo S 10 nnnnn ttttt"
+f = "F:Z t:R n:XS m:X o:U S:U"
+class = "mem"
+arm = "LDR_32_ldst_regoff LDR_64_ldst_regoff"
+lean = "F=0 => ldrW: m S n t"
+undef = ["o=0", "o=1", "o=4", "o=5"]
+asm = [
+  "o=3 S=0 => ldr {t}, [{n}, {m}]",
+  "o=3 S=1 => ldr {t}, [{n}, {m}, lsl #{S:log2}]",
+  "o=7 S=0 => ldr {t}, [{n}, {m}, sxtx]",
+  "o=7 S=1 => ldr {t}, [{n}, {m}, sxtx #{S:log2}]",
+  "S=0 => ldr {t}, [{n}, {m:w}, {o:extw}]",
+  "S=1 => ldr {t}, [{n}, {m:w}, {o:extw} #{S:log2}]",
+]
+
+[[op]]
+name = "ldrb.i"
+pat = "0011100101 iiiiiiiiiiii nnnnn ttttt"
+f = "t:W n:XS i:U"
+class = "mem"
+arm = "LDRB_32_ldst_pos"
+asm = [
+  "i=0 => ldrb {t}, [{n}]",
+  "=> ldrb {t}, [{n}, #{i}]",
+]
+
+[[op]]
+name = "ldrb.x"
+pat = "00111000010 iiiiiiiii pp nnnnn ttttt"
+f = "t:W n:XS i:S p:U"
+class = "mem"
+arm = "LDURB_32_ldst_unscaled LDRB_32_ldst_immpost LDRB_32_ldst_immpre"
+where = "p=0,1,3"
+asm = [
+  "p=1 => ldrb {t}, [{n}], #{i}",
+  "p=3 => ldrb {t}, [{n}, #{i}]!",
+  "p=0 i=0 => ldurb {t}, [{n}]",
+  "p=0 => ldurb {t}, [{n}, #{i}]",
+  "p=0 => ldrb {t}, [{n}, #{i:unscaled}]",
+]
+
+[[op]]
+name = "ldrb.r"
+pat = "00111000011 mmmmm ooo S 10 nnnnn ttttt"
 f = "t:W n:XS m:X o:U S:U"
 class = "mem"
-arm = "STR_32_ldst_regoff"
-lean = "strW: m S n t"
+arm = "LDRB_32B_ldst_regoff LDRB_32BL_ldst_regoff"
+undef = ["o=0", "o=1", "o=4", "o=5"]
+asm = [
+  "o=3 S=0 => ldrb {t}, [{n}, {m}]",
+  "o=3 S=1 => ldrb {t}, [{n}, {m}, lsl #0]",
+  "o=7 S=0 => ldrb {t}, [{n}, {m}, sxtx]",
+  "o=7 S=1 => ldrb {t}, [{n}, {m}, sxtx #0]",
+  "S=0 => ldrb {t}, [{n}, {m:w}, {o:extw}]",
+  "S=1 => ldrb {t}, [{n}, {m:w}, {o:extw} #0]",
+]
+
+[[op]]
+name = "ldrh.i"
+pat = "0111100101 iiiiiiiiiiii nnnnn ttttt"
+f = "t:W n:XS i:U"
+class = "mem"
+arm = "LDRH_32_ldst_pos"
+asm = [
+  "i=0 => ldrh {t}, [{n}]",
+  "=> ldrh {t}, [{n}, #{i:x2}]",
+]
+
+[[op]]
+name = "ldrsw.i"
+pat = "1011100110 iiiiiiiiiiii nnnnn ttttt"
+f = "t:X n:XS i:U"
+class = "mem"
+arm = "LDRSW_64_ldst_pos"
+asm = [
+  "i=0 => ldrsw {t}, [{n}]",
+  "=> ldrsw {t}, [{n}, #{i:x4}]",
+]
+
+[[op]]
+name = "str.i"
+pat = "1F11100100 iiiiiiiiiiii nnnnn ttttt"
+f = "F:Z t:R n:XS i:U"
+class = "mem"
+arm = "STR_32_ldst_pos STR_64_ldst_pos"
+asm = [
+  "i=0 => str {t}, [{n}]",
+  "=> str {t}, [{n}, #{i:scaled}]",
+]
+
+[[op]]
+name = "str.x"
+pat = "1F111000000 iiiiiiiii pp nnnnn ttttt"
+f = "F:Z t:R n:XS i:S p:U"
+class = "mem"
+arm = "STUR_32_ldst_unscaled STUR_64_ldst_unscaled STR_32_ldst_immpost STR_64_ldst_immpost STR_32_ldst_immpre STR_64_ldst_immpre"
+where = "p=0,1,3"
+asm = [
+  "p=1 => str {t}, [{n}], #{i}",
+  "p=3 => str {t}, [{n}, #{i}]!",
+  "p=0 i=0 => stur {t}, [{n}]",
+  "p=0 => stur {t}, [{n}, #{i}]",
+  "p=0 => str {t}, [{n}, #{i:unscaled}]",
+]
+
+[[op]]
+name = "str.r"
+pat = "1F111000001 mmmmm ooo S 10 nnnnn ttttt"
+f = "F:Z t:R n:XS m:X o:U S:U"
+class = "mem"
+arm = "STR_32_ldst_regoff STR_64_ldst_regoff"
+lean = "F=0 => strW: m S n t"
 undef = ["o=0", "o=1", "o=4", "o=5"]
 asm = [
   "o=3 S=0 => str {t}, [{n}, {m}]",
-  "o=3 S=1 => str {t}, [{n}, {m}, lsl #2]",
+  "o=3 S=1 => str {t}, [{n}, {m}, lsl #{S:log2}]",
   "o=7 S=0 => str {t}, [{n}, {m}, sxtx]",
-  "o=7 S=1 => str {t}, [{n}, {m}, sxtx #2]",
+  "o=7 S=1 => str {t}, [{n}, {m}, sxtx #{S:log2}]",
   "S=0 => str {t}, [{n}, {m:w}, {o:extw}]",
-  "S=1 => str {t}, [{n}, {m:w}, {o:extw} #2]",
+  "S=1 => str {t}, [{n}, {m:w}, {o:extw} #{S:log2}]",
+]
+
+[[op]]
+name = "strb.i"
+pat = "0011100100 iiiiiiiiiiii nnnnn ttttt"
+f = "t:W n:XS i:U"
+class = "mem"
+arm = "STRB_32_ldst_pos"
+asm = [
+  "i=0 => strb {t}, [{n}]",
+  "=> strb {t}, [{n}, #{i}]",
+]
+
+[[op]]
+name = "strb.x"
+pat = "00111000000 iiiiiiiii pp nnnnn ttttt"
+f = "t:W n:XS i:S p:U"
+class = "mem"
+arm = "STURB_32_ldst_unscaled STRB_32_ldst_immpost STRB_32_ldst_immpre"
+where = "p=0,1,3"
+asm = [
+  "p=1 => strb {t}, [{n}], #{i}",
+  "p=3 => strb {t}, [{n}, #{i}]!",
+  "p=0 i=0 => sturb {t}, [{n}]",
+  "p=0 => sturb {t}, [{n}, #{i}]",
+  "p=0 => strb {t}, [{n}, #{i:unscaled}]",
+]
+
+[[op]]
+name = "strb.r"
+pat = "00111000001 mmmmm ooo S 10 nnnnn ttttt"
+f = "t:W n:XS m:X o:U S:U"
+class = "mem"
+arm = "STRB_32B_ldst_regoff STRB_32BL_ldst_regoff"
+undef = ["o=0", "o=1", "o=4", "o=5"]
+asm = [
+  "o=3 S=0 => strb {t}, [{n}, {m}]",
+  "o=3 S=1 => strb {t}, [{n}, {m}, lsl #0]",
+  "o=7 S=0 => strb {t}, [{n}, {m}, sxtx]",
+  "o=7 S=1 => strb {t}, [{n}, {m}, sxtx #0]",
+  "S=0 => strb {t}, [{n}, {m:w}, {o:extw}]",
+  "S=1 => strb {t}, [{n}, {m:w}, {o:extw} #0]",
+]
+
+[[op]]
+name = "strh.i"
+pat = "0111100100 iiiiiiiiiiii nnnnn ttttt"
+f = "t:W n:XS i:U"
+class = "mem"
+arm = "STRH_32_ldst_pos"
+asm = [
+  "i=0 => strh {t}, [{n}]",
+  "=> strh {t}, [{n}, #{i:x2}]",
+]
+
+[[op]]
+name = "ldp"
+pat = "F010100pp1 iiiiiii aaaaa nnnnn ttttt"
+f = "F:Z t:R a:R n:XS i:S p:U"
+class = "mem"
+arm = "LDP_32_ldstpair_post LDP_64_ldstpair_post LDP_32_ldstpair_off LDP_64_ldstpair_off LDP_32_ldstpair_pre LDP_64_ldstpair_pre"
+where = "p=1,2,3"
+asm = [
+  "p=2 i=0 => ldp {t}, {a}, [{n}]",
+  "p=2 => ldp {t}, {a}, [{n}, #{i:scaled}]",
+  "p=1 => ldp {t}, {a}, [{n}], #{i:scaled}",
+  "p=3 => ldp {t}, {a}, [{n}, #{i:scaled}]!",
+]
+
+[[op]]
+name = "stp"
+pat = "F010100pp0 iiiiiii aaaaa nnnnn ttttt"
+f = "F:Z t:R a:R n:XS i:S p:U"
+class = "mem"
+arm = "STP_32_ldstpair_post STP_64_ldstpair_post STP_32_ldstpair_off STP_64_ldstpair_off STP_32_ldstpair_pre STP_64_ldstpair_pre"
+where = "p=1,2,3"
+asm = [
+  "p=2 i=0 => stp {t}, {a}, [{n}]",
+  "p=2 => stp {t}, {a}, [{n}, #{i:scaled}]",
+  "p=1 => stp {t}, {a}, [{n}], #{i:scaled}",
+  "p=3 => stp {t}, {a}, [{n}, #{i:scaled}]!",
 ]
 
 [[op]]

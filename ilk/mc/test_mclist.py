@@ -48,7 +48,7 @@ def roundtrip(path, words, kinds, items=None):
 
 class Table(unittest.TestCase):
     def test_loads_and_is_one_to_one(self):
-        self.assertEqual(len(TABLE.encs), 65)                       # the cells' 64, and svc for programs
+        self.assertEqual(len(TABLE.encs), 108)                      # the cells' 64 and svc, and the authors' set
         self.assertEqual([e.name for e in TABLE.encs if not e.forms], [])
 
     def test_no_line_means_two_words(self):
@@ -133,7 +133,7 @@ class Cells(unittest.TestCase):
 def make_chunk(rnd, n):
     """n words and kinds: random, inside the table, one bit off the table, and branch/adr words aimed into the chunk."""
     pats = [(m, v, e) for m, v, e in TABLE.pats]
-    branchy = [p for p in pats if p[2].name in ("b", "b.c", "cbz", "adr")]
+    branchy = [p for p in pats if p[2].name in ("b", "bl", "b.c", "cbz", "cbnz", "tbz", "tbnz", "adr")]
     ws = []
     for i in range(n):
         r = rnd.random()
@@ -150,12 +150,12 @@ def make_chunk(rnd, n):
             w = (rnd.getrandbits(32) & ~m) | v
             tgt = rnd.randrange(-1, n + 1) * 4 + (rnd.choice((0, 0, 0, 1, 2)) if e.name == "adr" else 0)
             off = tgt - 4 * i
-            kind = e.fields[-1][1]
+            kind = next(k for _, k in e.fields if k in mclist.TARGETK)
             if kind == "ADR":
                 u = off & ((1 << 21) - 1)
                 bits = [(u >> 2, e.pos["i"]), (u & 3, e.pos["l"])]
             else:
-                width = 26 if kind == "B26" else 19
+                width = mclist.TARGETK[kind]
                 bits = [((off // 4) & ((1 << width) - 1), e.pos["i"])]
             for val, pos in bits:
                 for j, b in enumerate(pos):
@@ -343,7 +343,7 @@ class Author(unittest.TestCase):
                 self.assertIn(why, es[0][1])
 
     def test_every_error_is_reported_and_the_file_kept(self):
-        text = "<ilk-mc>\nadd x0, x1, #5000\nldrb w2, [x1]\nret\nb nowhere\n"
+        text = "<ilk-mc>\nadd x0, x1, #5000\nfrob w2, [x1]\nret\nb nowhere\n"
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "impl/aarch64/f.ilk.a64.htm"
             p.parent.mkdir(parents=True)

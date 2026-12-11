@@ -96,12 +96,12 @@ def plain(text, at):
     """objdump's text as mclist writes it: no comment, decimal numbers, targets as distances."""
     text = re.sub(r"\s+", " ", re.split(r"//|;", text)[0]).strip()
     text = re.sub(r"\b([0-9a-f]+) <[^>]*>", lambda m: f".{((int(m[1], 16) - at + (1 << 63)) & (1 << 64) - 1) - (1 << 63):+d}", text)
-    if not re.match(r"and |mov [xw]", text):
+    if m := re.match(r"mov ([xw])(?!sp)\w+, #0x([0-9a-f]+)$", text):      # a shifted half or a mask is hex, the rest signed decimal
+        n, x = 64 if m[1] == "x" else 32, int(m[2], 16)
+        small = x if x < 65536 else x - (1 << n) if (1 << n) - 1 - x < (65536 if n == 64 else 65535) else None
+        return text if small is None else re.sub(r"#.*", f"#{small}", text)
+    if not re.match(r"(and|ands|tst|orr|eor) (?:[xw]\w+|sp), .*#0x[0-9a-f]+$|tst |mov w?sp, ", text) or ", ls" in text or ", asr" in text or ", ror" in text:
         text = re.sub(r"#0x([0-9a-f]+)", lambda m: f"#{int(m[1], 16)}", text)
-    elif text.startswith("mov") and (m := re.search(r"#0x([0-9a-f]+)$", text)):
-        x = int(m[1], 16)
-        x = x - (1 << 32) if text[4] == "w" and x >> 16 == 0xFFFF and x & 0xFFFF != 0 else x
-        text = text[:m.start()] + (f"#{x}" if x < 65536 else f"#{hex(x)}")
     return re.sub(r"#(-?[0-9]\.[0-9]+e[-+][0-9]+)", lambda m: f"#{float(m[1])!r}", text)
 
 
