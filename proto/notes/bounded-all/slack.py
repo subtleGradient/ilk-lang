@@ -191,6 +191,26 @@ for pkg, cols in PKGS.items():
         print(f"== {col}: worst error as a share of today's tolerance / of the proposed one")
         for i, b in enumerate(tol):
             print(f"  {b['bin']:38s} " + " · ".join(f"{t} {st[t][i]['used']:.3g} / {st[t][i]['used_tight']:.3g}" for t in tiers if st[t][i]["n"]), flush=True)
+
+
+def dominated():
+    """Outside the bounded domain: one key at 0 and every other at -ln 2^24, whose weight is half an ulp of 1."""
+    print("== softmax, one key at 0 and M - 1 at d = -16.63 or -16.64: r's error as a share of today's tolerance")
+    prog = ilk.parse(ROOT / "proto" / "common.ilk")
+    libs = ilk.bench(prog, ilk.effective(prog, ilk.binding(prog, ilk.load_ledger(prog))), [])
+    c = next(c for c in prog.columns if c.name == "softmax")
+    for M in (50, 54, 96, 300, 576):
+        s = np.full((M, 32), -16.64, np.float32)
+        s[:, ::2] = -16.63
+        s[0] = 0
+        want = 1 / np.exp(s.astype(np.float64)).sum(0)
+        print(f"  M = {M:3d}  " + " · ".join(
+            f"{t} {float((np.abs(call(libs.lib(t), 'softmax', t, [s, (32,), M, 32, 32])[1].a - want) / (1e-7 + 3e-6 * want)).max()):.3g}"
+            for t in ilk.checked_tiers(prog) if c.impl(t) is not None))
+
+
+if not only or "softmax" in only:
+    dominated()
 f = HERE / f"slack-{ilk.os_arch()}.json"
 old = json.loads(f.read_text()) if f.exists() else {}
 f.write_text(json.dumps(old | out, indent=1) + "\n")

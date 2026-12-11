@@ -5,7 +5,7 @@
  "cell_hash": "d367e52bbb573ba4",
  "domain": "n a multiple of 4, x <= 0, y and x apart. Every float32 x from -0 to -inf, and +0; every n in 0..1024 (8 draws each); every pair of an edge pool (zeros, the subnormal border, the clamp and 64 floats either side, every range-reduction boundary and 3 floats either side, -FLT_MAX, -inf) in each of the 4 lanes. Arrays against an unmapped page above and below. Judged at \\ev's tolerances: rel 3e-7 from -87.33654 up, abs 1e-38 + rel 3e-7 below",
  "cases": 36637,
- "seconds": 16.1,
+ "seconds": 18.0,
  "port_check_cases": 7,
  "mutants": {
   "planted:c2-sign": {
@@ -16,7 +16,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 1 {'n': 4}: y[:n]: 2/4 out of tolerance; first at (0,) got np.float64(2.349979659130539e-34) want np.float64(2.240894452668631e-34)",
-    "seconds": 3.9
+    "seconds": 4.3
    },
    "bounded": {
     "verdict": "caught",
@@ -30,7 +30,7 @@
    "exh": {
     "verdict": "caught",
     "report": "FAIL value: got 0.706641495 want 0.70634166 (at -0.34765622): part C n=65536 hi x[0]=-0.345703125",
-    "seconds": 8.1
+    "seconds": 8.6
    }
   },
   "planted:step-too-many": {
@@ -41,7 +41,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 1 {'n': 4}: wrote outside y",
-    "seconds": 3.3
+    "seconds": 4.4
    },
    "bounded": {
     "verdict": "caught",
@@ -55,7 +55,7 @@
    "exh": {
     "verdict": "caught",
     "report": "FAIL write outside an array: part C n=65536 lo x[0]=-0",
-    "seconds": 0.1
+    "seconds": 0.0
    }
   },
   "planted:clamp-87.6": {
@@ -66,12 +66,12 @@
    "rand": {
     "verdict": "slips",
     "report": "",
-    "seconds": 3.9
+    "seconds": 4.1
    },
    "bounded": {
     "verdict": "slips",
     "report": "",
-    "seconds": 16.6
+    "seconds": 17.0
    },
    "predicted": [
     "slips",
@@ -80,7 +80,7 @@
    "exh": {
     "verdict": "slips",
     "report": "",
-    "seconds": 16.5
+    "seconds": 17.2
    },
    "tight": {
     "verdict": "caught",

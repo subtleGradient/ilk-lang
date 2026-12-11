@@ -5,7 +5,7 @@
  "cell_hash": "95b5a0de75a3d6f0",
  "domain": "ld >= c16 = ceil16(L), s and r apart, every column's maximum finite. Every M in 0..40, L in 0..50, ld in c16+{0,1,5,16}; M in {64,100,300,576} with L in 1..80 and {96,571,576}; words N(0,4), 40% masked. Every M in 1..100 with L = ld = 128, the maximum at each row in turn, columns all equal, within a few ulps, with spreads 1e-3 to 1e38, offset to 1e6, or one finite among masks; for M <= 50 also every other key at an edge value of exp. Every float32 difference in [-104, -2^-26], in each of the 4 copies of exp (M = 48). Arrays against an unmapped page above and below. Judged at \\ev's tolerance, abs 1e-7 + rel 3e-6",
  "cases": 36494,
- "seconds": 16.9,
+ "seconds": 14.8,
  "port_check_cases": 89,
  "mutants": {
   "planted:no-empty-guard": {
@@ -16,12 +16,12 @@
    "rand": {
     "verdict": "slips",
     "report": "",
-    "seconds": 5.3
+    "seconds": 4.0
    },
    "bounded": {
     "verdict": "caught",
     "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A M=0 L=1 ld=16 hi",
-    "seconds": 0.3
+    "seconds": 0.1
    },
    "predicted": [
     "slips",
@@ -36,7 +36,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 2 {'M': 1, 'L': 17, 'ld': 32}: s[:M, :L]: 4/17 out of tolerance; first at (0, 8) got np.float64(55.67340850830078) want np.float64(1.0)",
-    "seconds": 6.0
+    "seconds": 3.8
    },
    "bounded": {
     "verdict": "caught",
@@ -56,12 +56,12 @@
    "rand": {
     "verdict": "slips",
     "report": "",
-    "seconds": 5.1
+    "seconds": 3.8
    },
    "bounded": {
     "verdict": "slips",
     "report": "",
-    "seconds": 17.3
+    "seconds": 14.5
    },
    "predicted": [
     "slips",
@@ -70,7 +70,7 @@
    "tight": {
     "verdict": "caught",
     "report": "FAIL value: got 5.67568521e-14 want 1.17549994e-38 (at -inf): part A M=2 L=1 ld=16 hi",
-    "seconds": 0.0
+    "seconds": 0.1
    },
    "damage": [
     {

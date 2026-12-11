@@ -5,7 +5,7 @@
  "cell_hash": "07d6b98c33a91f4d",
  "domain": "L >= 1, ld >= c8 = ceil8(L), x apart from cs and sn. Every L in 1..40, ld in c8+{0..8,24}; every L in 1..600, ld = c8; x ~ N(0,1), cs, sn ~ U(-1,1). 262,144,000 outputs with |x| <= 8, subnormal x and near cancellation included, at drawn angles, at positions 0..511 and 32 wavelengths, and at uniform cs, sn; quarter turns of any finite words. Arrays against an unmapped page above and below. Judged at \\ev's tolerance, abs 2e-6 + rel 1e-6",
  "cases": 2040,
- "seconds": 3.4,
+ "seconds": 3.3,
  "port_check_cases": 20,
  "mutants": {
   "planted:seven-heads": {
@@ -16,7 +16,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'L': 1, 'ld': 8}: x[:, :L]: 64/512 out of tolerance; first at (448, 0) got np.float64(-2.0630252361297607) want np.float64(-0.16795568222313406)",
-    "seconds": 3.6
+    "seconds": 4.0
    },
    "bounded": {
     "verdict": "caught",
@@ -36,7 +36,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 1 {'L': 5, 'ld': 8}: x[:, :L]: 256/2560 out of tolerance; first at (0, 4) got np.float64(2.194471597671509) want np.float64(-1.0235607257729455)",
-    "seconds": 3.9
+    "seconds": 4.2
    },
    "bounded": {
     "verdict": "caught",
@@ -56,7 +56,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 2 {'L': 32, 'ld': 32}: x[:, :L]: 4088/16384 out of tolerance; first at (1, 0) got np.float64(0.42769473791122437) want np.float64(-0.741442586726504)",
-    "seconds": 3.9
+    "seconds": 4.3
    },
    "bounded": {
     "verdict": "caught",
@@ -107,10 +107,10 @@
    "over_tight": 0,
    "tol_abs": 2e-06,
    "tol_rel": 1e-06,
-   "tight_abs": 1e-06,
+   "tight_abs": 1.2e-06,
    "tight_rel": 0,
    "used": 0.11920920964451448,
-   "used_tight": 0.7145189613311231,
+   "used_tight": 0.595432467775936,
    "max_abs": 7.145189613311231e-07,
    "max_rel": 5834739,
    "at_used": 5.27725076675415,

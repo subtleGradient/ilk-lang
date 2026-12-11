@@ -5,7 +5,7 @@
  "cell_hash": "8c5e470a82b0b22a",
  "domain": "L >= 1, ld >= c8 = ceil8(L), y and x apart. Every L in 1..40, ld in c8+{0..8,24}, b given and null; every L in 1..600, ld = c8, also with g up to 10.2; words N(0.5,3). 3,840,000 columns, each of one of 8 shapes (normal, uniform, two values, one outlier, ramp, alternating, cubed normal, sparse), spread 1e-12 to 1e17, |mean| up to 100 std, |x| < 1e18, with |g| <= 1.5 and |b| <= 1; one nonzero word at every row and column of a step, 1e-3 to 1e17; 100,096 constant columns up to 1000.1. Arrays against an unmapped page above and below. Judged at \\ev's tolerances: abs 4e-6 + rel 4e-6; constant columns abs 1e-6",
  "cases": 68940,
- "seconds": 16.2,
+ "seconds": 16.3,
  "port_check_cases": 53,
  "mutants": {
   "planted:eps-high-half": {
@@ -16,12 +16,12 @@
    "rand": {
     "verdict": "slips",
     "report": "",
-    "seconds": 3.5
+    "seconds": 4.2
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL value: got -0.011484568 want -0.0114582802 (at 0.388704862): part C L=64 ld=64 b null hi",
-    "seconds": 2.9
+    "seconds": 2.7
    },
    "predicted": [
     "slips",
@@ -36,12 +36,12 @@
    "rand": {
     "verdict": "caught",
     "report": "case 1 {'L': 8, 'ld': 8}: y[:, :L]: 657/2048 out of tolerance; first at (0, 0) got np.float64(0.7251754403114319) want np.float64(0.7251510957888881)",
-    "seconds": 3.8
+    "seconds": 4.3
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL value: got 0.698439538 want 0.698429552 (at 31.2504346): part C L=64 ld=64 b given hi",
-    "seconds": 2.8
+    "seconds": 2.7
    },
    "predicted": [
     "caught",
@@ -56,7 +56,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'L': 1, 'ld': 8}: y[:, :L]: 1/256 out of tolerance; first at (255, 0) got np.float64(nan) want np.float64(-0.2738136874213748)",
-    "seconds": 3.8
+    "seconds": 4.1
    },
    "bounded": {
     "verdict": "caught",

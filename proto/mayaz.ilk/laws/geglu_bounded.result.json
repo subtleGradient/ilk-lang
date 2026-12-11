@@ -5,7 +5,7 @@
  "cell_hash": "0dcbe7f07ea77888",
  "domain": "L >= 1, ld >= c4 = ceil4(L), g and gu apart, gu finite, |b| <= 128 and |a b| < FLT_MAX for a = gu[j], b = gu[j+384]. Every L in 1..40, ld in c4+{0..5,16,17}; every L in 1..600, ld = c4; words N(0,3), N(0,10) or N(0,30). Every finite float32 once as a, beside a drawn b. Every pair of 512 edge words a and 384 edge words b in each of the 4 lanes. Arrays against an unmapped page above and below. Judged at \\ev's tolerance, abs 3e-6 + rel 3e-6",
  "cases": 22684,
- "seconds": 103.6,
+ "seconds": 107.0,
  "port_check_cases": 20,
  "mutants": {
   "planted:383-rows": {
@@ -16,7 +16,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'L': 1, 'ld': 4}: g[:, :L]: 1/384 out of tolerance; first at (383, 0) got np.float64(nan) want np.float64(5.52412841526255)",
-    "seconds": 3.7
+    "seconds": 4.2
    },
    "bounded": {
     "verdict": "caught",
@@ -37,7 +37,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'L': 1, 'ld': 4}: the cell broke the calling convention: a callee-saved register of d8-d15 (low half of v8-v15) changed",
-    "seconds": 3.9
+    "seconds": 4.1
    },
    "bounded": {
     "verdict": "caught",
@@ -57,12 +57,12 @@
    "rand": {
     "verdict": "slips",
     "report": "",
-    "seconds": 3.5
+    "seconds": 4.2
    },
    "bounded": {
     "verdict": "slips",
     "report": "",
-    "seconds": 108.9
+    "seconds": 106.2
    },
    "predicted": [
     "slips",
@@ -71,13 +71,13 @@
    "tight": {
     "verdict": "caught",
     "report": "FAIL value: got -6.28939045e-18 want -7.99755904e-37 (at -12.8791246): part A L=1 ld=5 hi",
-    "seconds": 0.2
+    "seconds": 0.1
    },
    "damage": [
     {
      "bin": "a >= 0",
      "used": 0.1224833327979066,
-     "used_tight": 0.8369103477141888,
+     "used_tight": 0.8369216737991465,
      "max_abs": 1.0141204801825835e+31,
      "max_rel": 8.913231353578467e-06,
      "at_used": 0.07501517236232758
@@ -85,7 +85,7 @@
     {
      "bin": "a in [-1, 0)",
      "used": 0.15204438642641938,
-     "used_tight": 0.8700746237129633,
+     "used_tight": 0.8700746239944329,
      "max_abs": 9.220334689530318e-06,
      "max_rel": 8.928360750681377e-06,
      "at_used": -0.9982162714004517
@@ -93,7 +93,7 @@
     {
      "bin": "a in [-2, -1)",
      "used": 0.18753235119298092,
-     "used_tight": 0.565192931484799,
+     "used_tight": 0.7314261466274569,
      "max_abs": 9.36615059288215e-06,
      "max_rel": 6.217122246333383e-07,
      "at_used": -1.6501802206039429
@@ -101,7 +101,7 @@
     {
      "bin": "a in [-4, -2)",
      "used": 0.1621841933094314,
-     "used_tight": 0.8293206487359731,
+     "used_tight": 0.8293206488034798,
      "max_abs": 2.9604275955108506e-06,
      "max_rel": 1.7415733624873073e-06,
      "at_used": -2.611085891723633
@@ -109,7 +109,7 @@
     {
      "bin": "a in [-6, -4)",
      "used": 0.008205568245405649,
-     "used_tight": 0.901615625877823,
+     "used_tight": 0.8596803246434753,
      "max_abs": 2.499866848595933e-08,
      "max_rel": 3.6966253959669442e-06,
      "at_used": -4.0052337646484375
@@ -117,7 +117,7 @@
     {
      "bin": "a in [-8, -6)",
      "used": 8.229979793739679e-07,
-     "used_tight": 0.8300210230344754,
+     "used_tight": 0.8706147833500802,
      "max_abs": 2.46899578046193e-12,
      "max_rel": 5.746057570110531e-06,
      "at_used": -6.000289440155029
@@ -125,7 +125,7 @@
     {
      "bin": "a in [-10, -8)",
      "used": 1.2115149391327576e-10,
-     "used_tight": 363.4544409583679,
+     "used_tight": 4142000553.042299,
      "max_abs": 3.634544817398273e-16,
      "max_rel": 37278.00497907025,
      "at_used": -9.985968589782715
@@ -133,7 +133,7 @@
     {
      "bin": "a < -10",
      "used": 3.1075193027125083e-10,
-     "used_tight": 932.2557908137525,
+     "used_tight": 3.1075193027125084e+20,
      "max_abs": 9.322557908137525e-16,
      "max_rel": 3.8526957187564304e+22,
      "at_used": -1.0396116265069278e+28
@@ -162,10 +162,10 @@
    "over_tight": 0,
    "tol_abs": 3e-06,
    "tol_rel": 3e-06,
-   "tight_abs": 1e-18,
+   "tight_abs": 3e-36,
    "tight_rel": 6e-07,
    "used": 0.1224833327979066,
-   "used_tight": 0.8369103477141888,
+   "used_tight": 0.8369216737991465,
    "max_abs": 1.0141204801825835e+31,
    "max_rel": 8.913231353578467e-06,
    "at_used": 0.07501517236232758,
@@ -179,10 +179,10 @@
    "over_tight": 0,
    "tol_abs": 3e-06,
    "tol_rel": 3e-06,
-   "tight_abs": 1e-18,
+   "tight_abs": 3e-36,
    "tight_rel": 6e-07,
    "used": 0.15204438642641938,
-   "used_tight": 0.8700746237129633,
+   "used_tight": 0.8700746239944329,
    "max_abs": 9.220334689530318e-06,
    "max_rel": 8.928360750681377e-06,
    "at_used": -0.9982162714004517,
@@ -196,10 +196,10 @@
    "over_tight": 0,
    "tol_abs": 3e-06,
    "tol_rel": 3e-06,
-   "tight_abs": 1e-18,
-   "tight_rel": 1.1e-06,
+   "tight_abs": 3e-36,
+   "tight_rel": 8.5e-07,
    "used": 0.18753235119298092,
-   "used_tight": 0.565192931484799,
+   "used_tight": 0.7314261466274569,
    "max_abs": 9.36615059288215e-06,
    "max_rel": 6.217122246333383e-07,
    "at_used": -1.6501802206039429,
@@ -213,10 +213,10 @@
    "over_tight": 0,
    "tol_abs": 3e-06,
    "tol_rel": 3e-06,
-   "tight_abs": 1e-18,
+   "tight_abs": 3e-36,
    "tight_rel": 2.1e-06,
    "used": 0.1621841933094314,
-   "used_tight": 0.8293206487359731,
+   "used_tight": 0.8293206488034798,
    "max_abs": 2.9604275955108506e-06,
    "max_rel": 1.7415733624873073e-06,
    "at_used": -2.611085891723633,
@@ -230,10 +230,10 @@
    "over_tight": 0,
    "tol_abs": 3e-06,
    "tol_rel": 3e-06,
-   "tight_abs": 1e-18,
-   "tight_rel": 4.1e-06,
+   "tight_abs": 3e-36,
+   "tight_rel": 4.3e-06,
    "used": 0.008205568245405649,
-   "used_tight": 0.901615625877823,
+   "used_tight": 0.8596803246434753,
    "max_abs": 2.499866848595933e-08,
    "max_rel": 3.6966253959669442e-06,
    "at_used": -4.0052337646484375,
@@ -247,10 +247,10 @@
    "over_tight": 0,
    "tol_abs": 3e-06,
    "tol_rel": 3e-06,
-   "tight_abs": 1e-18,
-   "tight_rel": 6.1e-06,
+   "tight_abs": 3e-36,
+   "tight_rel": 6.6e-06,
    "used": 8.229979793739679e-07,
-   "used_tight": 0.8300210230344754,
+   "used_tight": 0.8706147833500802,
    "max_abs": 2.46899578046193e-12,
    "max_rel": 5.746057570110531e-06,
    "at_used": -6.000289440155029,
@@ -264,10 +264,10 @@
    "over_tight": 0,
    "tol_abs": 3e-06,
    "tol_rel": 3e-06,
-   "tight_abs": 1e-18,
-   "tight_rel": 1e-05,
+   "tight_abs": 3e-36,
+   "tight_rel": 9e-06,
    "used": 1.0653945605022257e-12,
-   "used_tight": 0.4761984597129737,
+   "used_tight": 0.7918185669904623,
    "max_abs": 3.1961836815085615e-18,
    "max_rel": 7.126367107226975e-06,
    "at_used": -8.002473831176758,
@@ -278,13 +278,13 @@
    "bin": "a < -10",
    "outputs": 1059594142,
    "over": 0,
-   "over_tight": 0,
+   "over_tight": 291269,
    "tol_abs": 3e-06,
    "tol_rel": 3e-06,
-   "tight_abs": 1e-18,
-   "tight_rel": 1e-05,
+   "tight_abs": 3e-36,
+   "tight_rel": 1.5e-05,
    "used": 2.1917562696831823e-20,
-   "used_tight": 6.575268173208609e-08,
+   "used_tight": 1.4174830355930355,
    "max_abs": 6.575268809049547e-26,
    "max_rel": 174.75746434717232,
    "at_used": -10.00016975402832,

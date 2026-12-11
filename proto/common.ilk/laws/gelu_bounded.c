@@ -12,10 +12,11 @@ static double law(float x) { return 0.5 * (double)x * erfc(-(double)x / sqrt(2.0
 void ilk_gelu__ref(float *y, const float *x, long n) { for (long i = 0; i < n; i++) y[i] = (float)law(x[i]); }
 
 enum { POS, NEAR0, N1, N2, N3, N4, N5, TAIL };           /* today's tolerance is one for all: abs 1e-20, rel 1e-5 */
-const bin_t bins[] = {                                   /* proposed: clamped tails are up to 1.7e-38, the law's are 0 */
+const bin_t bins[] = {                                   /* proposed: below x = -13.1 the last exp times t is subnormal or
+                                                            flushed, worth up to 7.6e-38 after the product with x / 2 */
   {"x >= 0", 1e-20, 1e-5, 2e-38, 5.5e-7},      {"x in [-1, 0)", 1e-20, 1e-5, 2e-38, 5.5e-7},  {"x in [-2, -1)", 1e-20, 1e-5, 2e-38, 8e-7},
   {"x in [-4, -2)", 1e-20, 1e-5, 2e-38, 2e-6}, {"x in [-6, -4)", 1e-20, 1e-5, 2e-38, 4.2e-6}, {"x in [-8, -6)", 1e-20, 1e-5, 2e-38, 6.5e-6},
-  {"x in [-10, -8)", 1e-20, 1e-5, 2e-38, 9e-6}, {"x < -10", 1e-20, 1e-5, 2e-38, 1.5e-5}};
+  {"x in [-10, -8)", 1e-20, 1e-5, 2e-38, 9e-6}, {"x < -10", 1e-20, 1e-5, 1e-37, 1.5e-5}};
 const int NBINS = 8;
 static inline int bin(float x) {
   return x >= 0 ? POS : x >= -1 ? NEAR0 : x >= -2 ? N1 : x >= -4 ? N2 : x >= -6 ? N3 : x >= -8 ? N4 : x >= -10 ? N5 : TAIL;
