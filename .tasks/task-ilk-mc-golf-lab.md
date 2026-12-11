@@ -1,7 +1,7 @@
 ---
 id: task-ilk-mc-golf-lab
 level: low
-status: pending
+status: done
 blocked_by: []
 ---
 
@@ -58,3 +58,20 @@ Done when every variant round-trips the corpus, every task has a grader
 that passes its reference solution in every variant and fails an
 untouched start, a packet can be completed by hand in under a minute, and
 the README says how the orchestrator launches a wave.
+
+## Evidence (2026-12-09)
+
+Finished 2026-12-10, after a usage-limit pause. The lab is [proto/notes/ilk-mc-golf](../proto/notes/ilk-mc-golf/README.md).
+
+- **Variants h0-h4** round-trip the 10 corpus listings (8 cells, 2 hello listings) and 22,500 random table words
+  each: `mcgolf selftest`, on gold. h0's text equals `ilk/mc/mclist.py`'s on the 8 cells. The variants share the real table
+  `ilk/mc/a64.toml`, not the prototype's as first briefed, plus 11 lab-only rows checked against GNU `as`/`objdump`.
+- **15 tasks** (7 mutations, 8 authoring). In every variant the reference passes and the untouched start fails,
+  in process and through all 75 real packets' `./check` (`selftest --packets`). Grades are `sampled`.
+- **Packets** check locally in 0.12-0.25 s on gold (Unicorn from pip), so nothing goes to tosh. Several were solved by hand
+  in one to three checks. No one timed a person; "under a minute" rests on that check time and solutions of 2 to 10 lines.
+- **Tokens per concept** (o200k, corpus): h3 1.42, h0 2.36, h4 2.92, h1 2.94, h2 3.83.
+- **Wave commands** are in the README. `score` and `table` ran only on a hand-made mini wave of 3 finished packets.
+
+Missing: no model has run a packet yet, so nothing here says which syntax is better. That is
+[task-ilk-mc-golf](task-ilk-mc-golf.md).

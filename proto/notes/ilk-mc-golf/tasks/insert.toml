@@ -1,0 +1,22 @@
+# insert: graded by behaviour (graders.py). start and ref are H2 text; every variant gets them re-rendered.
+kind = "mutate"
+cell = "addk"
+text = """
+This function returns a + b (a in register 0, b in register 1). Make it return a + b + 9.
+
+Arguments arrive in registers 0, 1, 2, ... (64-bit) and the result goes in register 0. You may change registers 0-17 and vector registers 0-7 and 16-31, and nothing else.
+"""
+start = '''
+add x0, x0, x1
+ret
+'''
+ref = '''
+add x0, x0, x1
+add x0, x0, #9
+ret
+'''
+
+[grade]
+kind = "cell"
+fn = "add_k"
+k = 9

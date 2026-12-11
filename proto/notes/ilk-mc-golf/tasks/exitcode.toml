@@ -1,0 +1,43 @@
+# exitcode: graded by behaviour (graders.py). start and ref are H2 text; every variant gets them re-rendered.
+kind = "mutate"
+cell = "hello"
+text = """
+This Linux program calls write(1, message, length), then exit(0): the call number is in register 8 (64 = write, 93 = exit) and the arguments are in registers 0, 1, 2. Make it exit with code 42 instead of 0. It must still print the same message.
+"""
+start = '''
+mov x0, #1
+adr x1, L1
+.gen movzlen reg="x2" ref="msg"
+mov x2, #14
+.endgen
+mov x8, #64
+svc #0
+mov x0, #0
+mov x8, #93
+svc #0
+L1:
+.gen ascii id="msg" text="Hello, world!\n"
+.word 0x0
+.endgen
+'''
+ref = '''
+mov x0, #1
+adr x1, L1
+.gen movzlen reg="x2" ref="msg"
+mov x2, #14
+.endgen
+mov x8, #64
+svc #0
+mov x0, #42
+mov x8, #93
+svc #0
+L1:
+.gen ascii id="msg" text="Hello, world!\n"
+.word 0x0
+.endgen
+'''
+
+[grade]
+kind = "program"
+stdout = "Hello, world!\n"
+exit = 42

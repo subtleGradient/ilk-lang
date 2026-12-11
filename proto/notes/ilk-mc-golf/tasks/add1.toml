@@ -1,0 +1,19 @@
+# add1: graded by behaviour (graders.py). start and ref are H2 text; every variant gets them re-rendered.
+kind = "author"
+cell = "add1"
+text = """
+Write a function that returns its argument plus 1.
+
+Arguments arrive in registers 0, 1, 2, ... (64-bit) and the result goes in register 0. You may change registers 0-17 and vector registers 0-7 and 16-31, and nothing else.
+"""
+start = '''
+ret
+'''
+ref = '''
+add x0, x0, #1
+ret
+'''
+
+[grade]
+kind = "cell"
+fn = "add1"

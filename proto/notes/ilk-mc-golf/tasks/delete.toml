@@ -1,0 +1,23 @@
+# delete: graded by behaviour (graders.py). start and ref are H2 text; every variant gets them re-rendered.
+kind = "mutate"
+cell = "twice"
+text = """
+This function should return 2 * (a + b) (a in register 0, b in register 1), but one instruction too many makes the result wrong. Fix it.
+
+Arguments arrive in registers 0, 1, 2, ... (64-bit) and the result goes in register 0. You may change registers 0-17 and vector registers 0-7 and 16-31, and nothing else.
+"""
+start = '''
+add x0, x0, x1
+add x0, x0, #3
+lsl x0, x0, #1
+ret
+'''
+ref = '''
+add x0, x0, x1
+lsl x0, x0, #1
+ret
+'''
+
+[grade]
+kind = "cell"
+fn = "twice_sum"

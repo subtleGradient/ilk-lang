@@ -1,0 +1,25 @@
+# strlen: graded by behaviour (graders.py). start and ref are H2 text; every variant gets them re-rendered.
+kind = "author"
+cell = "strlen"
+text = """
+Write a function that returns the length in bytes of a zero-terminated string: the number of bytes before the first zero byte. Register 0 holds the string's address. Do not write to memory.
+
+Arguments arrive in registers 0, 1, 2, ... (64-bit) and the result goes in register 0. You may change registers 0-17 and vector registers 0-7 and 16-31, and nothing else.
+"""
+start = '''
+ret
+'''
+ref = '''
+mov x1, x0
+L1:
+ldrb w2, [x1]
+add x1, x1, #1
+cbnz x2, L1
+sub x0, x1, x0
+sub x0, x0, #1
+ret
+'''
+
+[grade]
+kind = "cell"
+fn = "strlen"

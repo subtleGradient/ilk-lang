@@ -1,0 +1,34 @@
+# retval: graded by behaviour (graders.py). start and ref are H2 text; every variant gets them re-rendered.
+kind = "mutate"
+cell = "hello_cell"
+text = """
+This function writes a 16-byte greeting to the buffer whose address is in register 0 and returns 14 in register 0. Make it return 7. The bytes it writes stay the same.
+"""
+start = '''
+adr x9, L1
+ld1 {v0.16b}, [x9]
+st1 {v0.16b}, [x0]
+mov x0, #14
+ret
+L1:
+.gen ascii text="Hello, world!\n"
+.word 0x0
+.endgen
+'''
+ref = '''
+adr x9, L1
+ld1 {v0.16b}, [x9]
+st1 {v0.16b}, [x0]
+mov x0, #7
+ret
+L1:
+.gen ascii text="Hello, world!\n"
+.word 0x0
+.endgen
+'''
+
+[grade]
+kind = "cell"
+fn = "hello"
+ret = 7
+text = "Hello, world!\n"
