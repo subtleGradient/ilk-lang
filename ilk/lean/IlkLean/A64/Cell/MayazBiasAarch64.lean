@@ -2,7 +2,7 @@
 --   cell      mayaz:bias/aarch64, symbol ilk_bias__aarch64, source impl/aarch64/bias.s
 --   words     79 (316 bytes), sha256 34ff558c3cb11ea36b29929ad28e62802073825bb0727e317ef9b714badf7c89
 --   built on  linux-aarch64 with GNU assembler (GNU Binutils) 2.46.0; gcc (GCC) 16.1.1 20260430
---   ilk cell hash at generation: cbb1be5b7e237b78
+--   ilk cell hash at generation: 3925bd42d11ed4cd
 namespace IlkLean.A64.Cell.MayazBiasAarch64
 
 def symbol : String := "ilk_bias__aarch64"

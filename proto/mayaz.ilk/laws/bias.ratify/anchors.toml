@@ -46,7 +46,7 @@ id = "aapcs64"
 rank = 1
 std = "aapcs64"
 sha256 = "348c729d017dc00b0fa94859913e64069b9f49bcbb33fa4e57a161c7e62d330c"
-covers = "what a call must leave as it found it: r19-r29 and SP callee-saved, all 64 bits (items 1, 17); the bottom 64 bits of v8-v15 (25); r18 is the platform's, and Apple reserves x18 (14-16); x29 a frame record, which a leaf may skip (21-23); the return goes to LR's value at the call (19, 20). The law asks more than this: x18 on Linux and x30 unchanged too. Says that FPCR's NEP bit is zero at return and its reserved bits are not modified (27-30), which the law does not state: the A64 model has no FPCR"
+covers = "what a call must leave as it found it: r19-r29 and SP callee-saved, all 64 bits (items 1, 17); the bottom 64 bits of v8-v15 (25); r18 is the platform's, and Apple reserves x18 (14-16); x29 a frame record, which a leaf may skip (21-23); the return goes to LR's value at the call (19, 20). The law asks more than this: x18 on Linux and x30 unchanged too. Says that FPCR's NEP bit is zero at return and its reserved bits are not modified (27-30), which the law cannot state: the A64 model has no FPCR, and anchor a64-fpcr names the assumption"
 
 [[anchor]]
 id = "a64-stack"
@@ -54,7 +54,7 @@ rank = 1
 std = "aapcs64"
 sha256 = "348c729d017dc00b0fa94859913e64069b9f49bcbb33fa4e57a161c7e62d330c"
 tier = "aarch64"
-covers = "SP mod 16 = 0 at a public interface and whenever memory is accessed via SP (items 44, 45, 48): the cell's SP-relative accesses need it. The same section bounds SP by the stack limit and forbids any access to [limit, SP) (39-43); Apple keeps only 128 bytes below SP safe (47). The law states neither: pre_aarch64 asks only 8 * Lq <= sp, and the A64 model has no interrupts, so an access below the current SP is invisible to it"
+covers = "SP mod 16 = 0 at a public interface and whenever memory is accessed via SP (items 44, 45, 48): the cell's SP-relative accesses need it. The same section bounds SP by the stack limit and forbids any access to [limit, SP) (39-43); Apple keeps only 128 bytes below SP safe (47). Since 2026-12-11 law_aarch64 states both: respectsStack (no access to [limit, SP), SP read at the accessing instruction) and holdsFrame (SP at or below each scratch byte from its first access to its last), with stackRoom and outsideStack as preconditions (shapes in ilk/lean/IlkLean/A64/Abi.lean). The A64 model has no interrupts; these clauses are what make a run safe from a signal handler, they are not a model of one"
 
 # --- rank 4: what the drafter assumed
 
@@ -152,5 +152,40 @@ id = "a64-call"
 rank = 4
 assume = true
 tier = "aarch64"
-why = "how a call of the cell maps to the law's names: the seven arguments in x0-x6 as unsigned 64-bit numbers, pos as signed 32-bit words of the entry memory, the return address outside the cell, the run as ilk/lean/IlkLean/A64 models it. The register part follows from checklist aapcs64 items 4-7, 9 and 10 (pointers and LP64 longs in x0-x6, each a whole 64-bit register) and 37 (little-endian), given the prototype ilk.h generates (ilk/ilk.py c_params: void-returning, pointers and long); the reading of that prototype, the return address outside the cell, and the A64 model (EL0, no interrupts, no memory tagging: tagged pointers that alias would break the law's disjointness, items 11 and 36) stay the drafter's"
+why = "how a call of the cell maps to the law's names: the seven arguments in x0-x6 as unsigned 64-bit numbers, pos as signed 32-bit words of the entry memory, the return address outside the cell, the run as ilk/lean/IlkLean/A64 models it. The register part follows from checklist aapcs64 items 4-7, 9 and 10 (pointers and LP64 longs in x0-x6, each a whole 64-bit register) and 37 (little-endian), given the prototype ilk.h generates (ilk/ilk.py c_params: void-returning, pointers and long); the reading of that prototype, the return address outside the cell, and the A64 model (EL0, no interrupts, no memory tagging: see a64-untagged) stay the drafter's"
 bears = ["G4", "G5", "G7"]
+
+# --- rank 4, aarch64 only: what the ABI gaps task added to law_aarch64 (2026-12-11). The first is a number the law
+# takes from outside the machine; the other three are states the A64 model does not have.
+
+[[anchor]]
+id = "a64-stack-limit"
+rank = 4
+assume = true
+tier = "aarch64"
+why = "the thread's stack limit (checklist aapcs64 items 39-42) is not machine state, and the checklist says an application might not be able to determine it. law_aarch64 quantifies over a number `limit` with room for the cell's 8 * Lq bytes above it (stackRoom) and no buffer in [limit, sp) (outsideStack: items 41 and 43 forbid any access to the inactive region, so a caller cannot pass a pointer into it). That the caller's real limit is such a number is assumed"
+bears = ["G4", "G7"]
+
+[[anchor]]
+id = "a64-untagged"
+rank = 4
+assume = true
+tier = "aarch64"
+why = "checklist aapcs64 items 10, 11 and 36: with tagged addressing the top eight bits of an address are ignored, so two different 64-bit numbers name one byte and the law's disjointness would mean nothing. The A64 model has no tags. law_aarch64 asks that every buffer and the scratch end at or below 2^56 (untagged); the proof does not use it"
+bears = ["G4", "G7"]
+
+[[anchor]]
+id = "a64-fpcr"
+rank = 4
+assume = true
+tier = "aarch64"
+why = "checklist aapcs64 items 26-30: FPCR's NEP bit is zero at entry and return, its reserved bits are not modified, FPSR is not preserved. The A64 model has neither register, so law_aarch64 has no conjunct for them. Assumed: none of the 34 admitted encodings (ilk/lean/subset.toml [isa]) reads or writes FPCR or FPSR, so a cell built from them cannot break the rule or depend on the caller's rounding mode"
+bears = ["G7"]
+
+[[anchor]]
+id = "a64-streaming"
+rank = 4
+assume = true
+tier = "aarch64"
+why = "checklist aapcs64 items 33 and 34: every subroutine has one PSTATE.SM interface, and code written without SME has the non-streaming one. The A64 model has no PSTATE.SM and runs the cell with Advanced SIMD enabled. Assumed: the cell is entered with PSTATE.SM = 0; in streaming mode its NEON instructions would trap, and the law says nothing about that call"
+bears = ["G7"]

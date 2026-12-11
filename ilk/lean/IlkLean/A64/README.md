@@ -11,7 +11,8 @@ checked by the kernel against the model; a proof about a cell trusts none of the
 | [State.lean](State.lean) | `State` (X0–X30, SP, PC, NZCV, V0–V31, byte memory), `Access`, `Env`, `Fault`, register and memory accessors, the views a law uses (`xn`, `dn`, `byteAt`, `wordAt`, `loaded`, `stored`) |
 | [Decode.lean](Decode.lean) | `Inst`, the table `encodings` (Arm's encoding id, mask, value, field extraction) and `decode`; any other word is `unsupported` |
 | [Sem.lean](Sem.lean) | `exec` (one case per instruction, citing Arm's page), `step`, `run`, and `Returns` (one call of a cell) |
-| [Run.lean](Run.lean) | lemmas: a run of a + b instructions is two runs; `Runs` and `Reaches` (a block of code runs, every access satisfies a predicate, the end state satisfies another); a run that reaches the return address is a call (`returns_of_run`), and a call is unique (`returns_unique`) |
+| [Abi.lean](Abi.lean) | **definitions, trusted like the model:** the stack shapes every cell's `law_aarch64` states (`Event`, `events`, `respectsStack`, `holdsFrame`, `stackRoom`, `outsideStack`, `untagged`) and the return shape (`returnsAapcs64`), each citing the [AAPCS64 checklist](../../anchors/aapcs64.toml) |
+| [Run.lean](Run.lean) | lemmas: a run of a + b instructions is two runs; `Runs` and `Reaches` (a block of code runs, every access satisfies a predicate, the end state satisfies another); a run that reaches the return address is a call (`returns_of_run`), and a call is unique (`returns_unique`); the one-frame stack discipline (`quietEvent`, `frameEvent`) and the two lemmas that turn it into Abi.lean's clauses |
 | [Bits.lean](Bits.lean) | lemmas: AddWithCarry as `+` and `-`, `cmp` then `b.ge`/`b.lt` as a signed comparison, UBFM as `lsl`, `and #-16`; `toNat_not` without `Classical.choice` |
 | [Sym.lean](Sym.lean) | symbolic execution: setters and what each accessor reads after each, **one `exec_*` lemma per encoding**, `step_eq`, `instAt_base_add`, and the rule sets `runs_rules`, `getX_set`, `sp_set`, `pc_set`, `nzcv_set` for `simp only` |
 | [Frame.lean](Frame.lean) | what a run leaves alone: a byte no reported store touches (`run_mem`), an X or V register no instruction has as a destination (`run_keepsX`, `run_keepsV`, from `Inst.xDest`/`vDest`, which `exec_x`/`exec_v` check) |
@@ -48,6 +49,12 @@ lemmas, then close the arithmetic with `omega`. Loops are recursive theorems ove
 `reaches_runs` and `reaches_trans`. `returns_of_run` turns the result into `Returns`; `run_mem`, `run_keepsX` and
 `run_keepsV` give the footprint and the callee-saved registers without any symbolic execution.
 
+The stack clauses come from the shape of the run, not from each access: prove the stretch before SP is lowered and
+the stretch after it is raised with `quietEvent` (no access), the stretch between with `frameEvent F A` (SP = F
+before and after every instruction, every access satisfies `A`), and apply `respectsStack_of_phases` and
+`holdsFrame_of_phases`. A cell with no frame is one stretch: `respectsStack_of_fixed`. The return clause is
+`returnsAapcs64_of_run`: two closed checks on the decoded cell (`keepsX`, `keepsV`) and the final SP.
+
 For what the cell computes, add `mem_set`, `getV_set` and `vec_rules` to the rule sets, keep each vector as
 `ofLanes`, and state memory as `read32 mem (BitVec.ofNat 64 n) = value` at natural-number addresses. A block that
 stores hands its new memory (`write32 …`, `store4 …`) to a lemma about memory alone ([Mem.lean](Mem.lean)); a
@@ -79,7 +86,7 @@ printers in [test/A64Bias.lean](../../test/A64Bias.lean), and the row in
   ([A64Kernel.lean](../../test/A64Kernel.lean));
 - the `bias` law's shapes type-check against the model ([hook_check.py](../../test/hook_check.py)).
 
-`tools/ilk-remote tosh -- python3 ilk/lean/test/bias_mutants.py` (on cake: `ilk-python`; about 3 minutes): seven hand
+`tools/ilk-remote tosh -- python3 ilk/lean/test/bias_mutants.py` (on cake: `ilk-python`; about 3 minutes): eight hand
 mutations of `bias.s` are rejected by the `bias` proof, each at the block whose invariant it breaks
 ([bias_mutants.py](../../test/bias_mutants.py); `--assemble` on an AArch64 host refreshes their words).
 
@@ -92,7 +99,7 @@ cake and compares full post-states ([difftest/README.md](../../difftest/README.m
 
 ## Trusted, and not
 
-Trusted by a proof: `State.lean`, `Decode.lean`, `Sem.lean` (diff-tested against cake's M4: [difftest/README.md](../../difftest/README.md), admission A-0001), the words in
+Trusted by a proof: `State.lean`, `Decode.lean`, `Sem.lean`, `Abi.lean` (law-facing definitions; not yet reviewed by another model family) (diff-tested against cake's M4: [difftest/README.md](../../difftest/README.md), admission A-0001), the words in
 `Cell/<Name>.lean` (so the ELF reader in `a64cell.py`, steps 1–3 and 5 of its docstring), Lean's kernel and `Init`.
 Not trusted: everything under `test/`, the printers, the DWARF line table (it only places annotations), `objdump`
 (a cross-check), and Arm's XML check (an audit of the table).
