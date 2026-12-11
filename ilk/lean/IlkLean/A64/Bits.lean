@@ -121,6 +121,13 @@ theorem toInt_cases32 (z : BitVec 32) :
     refine Or.inr ⟨by omega, ?_⟩
     omega
 
+-- A 32-bit word that is not negative as a signed number is the same number unsigned: what a law's `0 ≤ index`
+-- gives a cell that zero-extends the index it loaded.
+theorem toNat_toInt_of_nonneg32 (w : BitVec 32) (h : 0 ≤ w.toInt) : w.toInt.toNat = w.toNat := by
+  have c := toInt_cases32 w
+  have hw := w.isLt
+  omega
+
 theorem subs_n_eq_v32 (x y : BitVec 32) :
     ((addWithCarry x (~~~y) true).2.n = (addWithCarry x (~~~y) true).2.v) = (y.toInt ≤ x.toInt) := by
   have hx := x.isLt
