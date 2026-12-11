@@ -2,7 +2,7 @@
 id: task-lawdd-ratify-redteam-xfamily
 level: low
 status: pending
-blocked_by: ["task-lawdd-ratify-redteam"]
+blocked_by: ["task-lawdd-ratify-redteam", "task-needs-attention-2026-12-11"]
 ---
 
 # Red-team the ratification procedure again, from another model family
