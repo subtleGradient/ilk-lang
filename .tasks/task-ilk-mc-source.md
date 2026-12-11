@@ -44,4 +44,4 @@ Work ran on 2026-12-09 and 2026-12-10, together with [task-ilk-mc-track](task-il
   `…/bias.ilk.a64.htm:<line>: no admitted encoding spells \`svc\`` (`ListingOnly.test_outside_table_refused_with_file_line`).
 - **Not done:** a listing-only cell has no source line table, so `a64cell.extract` (the Lean words file) refuses it.
   `prove` for such a cell needs the extractor to take its words from the listing instead. That is left to whoever
-  proves a listing-only cell first.
+  proves a listing-only cell first: [task-ilk-mc-source-prove](task-ilk-mc-source-prove.md).
