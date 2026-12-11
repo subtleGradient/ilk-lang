@@ -15,6 +15,8 @@
  *     Wherever the instruction continues, it traps there. The SIGTRAP handler copies the post-state out of
  *     the signal context (X0-X30, SP, NZCV, V0-V31 and the PC the trap came from, which is the next PC)
  *     and resumes at a64_resume (a64stub.S), which restores the harness's callee-saved registers.
+ *   FPCR is part of the state: written and read back before the case, taken from the signal context after it,
+ *   and read once more in a64_resume (the two readings must agree).
  *   No register or system register is borrowed between the instruction and the capture. (An earlier exit
  *   parked x0 in TPIDR_EL0 for two instructions; macOS does not keep that register across a context switch
  *   there, and 2 of 3,578,224 cases came back with x0 = 0x1008 or 0x1009: a harness fault, not the model's.)

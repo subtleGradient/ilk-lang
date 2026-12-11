@@ -6,7 +6,8 @@
 #     tools/ilk-remote cake -- ilk/lean/difftest/run.sh -n 2000        # a quick pass (the verdict says FAIL: too few cases)
 #     tools/ilk-remote cake -- ilk/lean/difftest/run.sh --only ADD_64_addsub_imm
 #
-# Options (all optional): -n RANDOM_CASES_PER_ENCODING (default 100000), -s SEED, --only ENCODING_ID, --no-edge.
+# Options (all optional): -n RANDOM_CASES_PER_ENCODING (default 100000), -s SEED, --only ENCODING_ID, --no-edge,
+# --fpcr V (every case under FPCR = V: FMUL must then mismatch, because the model faults).
 # A64_JOBS=N sets the number of parallel shards (default 4; each is a native process piped to a Lean process).
 # Exit 0 only when every encoding in the model's table ran its edge set and at least -n random cases with zero
 # mismatches (--only and --no-edge check less, and say PARTIAL instead of PASS). README.md says how it works.
@@ -18,7 +19,7 @@ n=100000; partial=""
 for ((i = 1; i <= $#; i++)); do
   a="${!i}"
   if [ "$a" = "-n" ]; then j=$((i + 1)); n="${!j}"; fi
-  if [ "$a" = "--only" ] || [ "$a" = "--no-edge" ]; then partial="--partial"; fi
+  if [ "$a" = "--only" ] || [ "$a" = "--no-edge" ] || [ "$a" = "--fpcr" ]; then partial="--partial"; fi
 done
 jobs_n="${A64_JOBS:-4}"
 mkdir -p build

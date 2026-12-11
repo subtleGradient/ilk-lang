@@ -84,6 +84,10 @@ allowed = [
   "SUB_asimdsame_only",        # A-0001
   "ADD_asimdsame_only",        # A-0001
   "ABS_asimdmisc_R",           # A-0001
+  "FMUL_asimdsame_only",       # A-0011
+  "LD1_asisdlse_R4_4v",        # A-0011
+  "LD1_asisdlsep_I4_i4",       # A-0011
+  "ST1_asisdlsep_I4_i4",       # A-0011
 ]
 
 [law_helpers]                          # definitions law files may use beyond Init

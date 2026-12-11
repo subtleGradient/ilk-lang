@@ -1,21 +1,23 @@
 # ILK's AArch64 model
 
 The machine that `ilk prove` reasons about: a state, a decoder and a step function for exactly the instruction
-encodings our proven cells use. Today that is the 34 encodings of `mayaz:bias/aarch64`. Core Lean only, and inside
-the [subset](../../SUBSET.md). The model itself (the first three files) is definitions only: no tactics, no
+encodings our proven cells use. Today that is the 34 encodings of `mayaz:bias/aarch64` and the 4 more of
+`common:colscale/aarch64` (FMUL and the four-register LD1 and ST1). Core Lean only, and inside
+the [subset](../../SUBSET.md). The model itself (the first four files) is definitions only: no tactics, no
 instances, no attributes. The lemma files beside it use the nine [admitted tactics](../../ADMISSIONS.md) and are
 checked by the kernel against the model; a proof about a cell trusts none of them.
 
 | file | what it holds |
 |---|---|
-| [State.lean](State.lean) | `State` (X0–X30, SP, PC, NZCV, V0–V31, byte memory), `Access`, `Env`, `Fault`, register and memory accessors, the views a law uses (`xn`, `dn`, `byteAt`, `wordAt`, `loaded`, `stored`) |
+| [State.lean](State.lean) | `State` (X0–X30, SP, PC, NZCV, V0–V31, FPCR, byte memory), `Access`, `Env`, `Fault`, register and memory accessors, the views a law uses (`xn`, `dn`, `byteAt`, `wordAt`, `loaded`, `stored`) |
 | [Decode.lean](Decode.lean) | `Inst`, the table `encodings` (Arm's encoding id, mask, value, field extraction) and `decode`; any other word is `unsupported` |
+| [Float.lean](Float.lean) | single-precision arithmetic in integers, from Arm's `FPMul` and `FPRound` with each line of the pseudocode quoted: `fpMul32`, and the rounding step `fpRound32` kept apart for add, subtract and fused multiply-add. For FPCR = 0 only |
 | [Sem.lean](Sem.lean) | `exec` (one case per instruction, citing Arm's page), `step`, `run`, and `Returns` (one call of a cell) |
 | [Abi.lean](Abi.lean) | **definitions, trusted like the model:** the stack shapes every cell's `law_aarch64` states (`Event`, `events`, `respectsStack`, `holdsFrame`, `stackRoom`, `outsideStack`, `untagged`) and the return shape (`returnsAapcs64`), each citing the [AAPCS64 checklist](../../anchors/aapcs64.toml) |
 | [Run.lean](Run.lean) | lemmas: a run of a + b instructions is two runs; `Runs` and `Reaches` (a block of code runs, every access satisfies a predicate, the end state satisfies another); a run that reaches the return address is a call (`returns_of_run`), and a call is unique (`returns_unique`); the one-frame stack discipline (`quietEvent`, `frameEvent`) and the two lemmas that turn it into Abi.lean's clauses |
 | [Bits.lean](Bits.lean) | lemmas: AddWithCarry as `+` and `-`, `cmp` then `b.ge`/`b.lt` as a signed comparison, UBFM as `lsl`, `and #-16`; `toNat_not` without `Classical.choice`; a 32-bit word that is not negative as a signed number is its zero extension (`toNat_toInt_of_nonneg32`) |
 | [Sym.lean](Sym.lean) | symbolic execution: setters and what each accessor reads after each, **one `exec_*` lemma per encoding**, `step_eq`, `instAt_base_add`, and the rule sets `runs_rules`, `getX_set`, `sp_set`, `pc_set`, `nzcv_set` for `simp only` |
-| [Frame.lean](Frame.lean) | what a run leaves alone: a byte no reported store touches (`run_mem`), an X or V register no instruction has as a destination (`run_keepsX`, `run_keepsV`, from `Inst.xDest`/`vDest`, which `exec_x`/`exec_v` check); an access inside one of the law's buffers (`Access.inside`), as the law's byte range (`touches_inside`) and as the stack clause's bound (`inside_above`) |
+| [Frame.lean](Frame.lean) | what a run leaves alone: a byte no reported store touches (`run_mem`), an X or V register no instruction has as a destination (`run_keepsX`, `run_keepsV`, from `Inst.xDest`/`vDest`, which `exec_x`/`exec_v` check); FPCR, which no admitted instruction writes (`exec_fpcr`, `run_fpcr`); an access inside one of the law's buffers (`Access.inside`), as the law's byte range (`touches_inside`) and as the stack clause's bound (`inside_above`) |
 | [Vec.lean](Vec.lean) | values: the four lanes of a vector (`ofLanes`, with every lane-wise and bitwise operation pushed inside: `vec_rules`), the compare masks as Booleans (`mask32_or`, `mask32_and`, `bic_mask`), W registers as halves of X registers |
 | [Mem.lean](Mem.lean) | reading memory after writing it: a 32-bit load after a store to the same address or a disjoint one, or after a store inside a buffer apart from the load's (`read32_write32_apart`); the same for ST1's sixteen bytes (`store4`); and the law's `wordAt` as `read32` |
 | [Rows.lean](Rows.lean) | row-major matrices as arithmetic on natural numbers: a row ends inside the matrix (`row_fits`) and starts inside it (`row_starts`), and the cells "before (r, t)" that a loop filling in row order has written (`cell_before`, `before_succ`, `before_next_row`) |
@@ -38,6 +40,13 @@ checked by the kernel against the model; a proof about a cell trusts none of the
 - **A call** is `Returns env s₀ n s₁ log`: entered at the cell's first word, PC first equals the entry X30 after `n`
   instructions. Laws quantify over it. [test/MayazBiasAarch64.hook.lean](../../test/MayazBiasAarch64.hook.lean) is the
   `bias` law written this way.
+- **Floating point is defined for FPCR = 0 only.** FPCR is part of `State`, because it changes results: on cake the
+  same 12,000,000 products differ from the model in 3.2 million places under round-toward-zero, 1.8 million under
+  flush-to-zero and 1.0 million under default-NaN. `FMUL` with any other FPCR is the fault `fpcr`, so a law about a
+  float cell has to say `s₀.fpcr = 0`, and `run_fpcr` carries that to every instruction of the call. Requiring
+  the whole register to be 0 is narrower than Arm's text needs (AHP and FZ16 do not touch single precision), and it
+  keeps the trusted claim to what the hardware test ran. FPSR, the cumulative flags, is not modelled, and no
+  admitted instruction reads it.
 - **Assumed, not modelled:** EL0, little-endian data, Advanced SIMD enabled, the SP alignment check on, no MTE, GCS or
   BTI, no interrupts, no data aborts (the policy stands in for them). Listed at the top of [Sem.lean](Sem.lean).
 
@@ -90,7 +99,10 @@ make a second host run Lean. cake has no `timeout` command: put the time limit a
 
 ## Adding an instruction
 
-Admit it through the [SOP](../../SUBSET.md) (`[isa]` in `subset.toml`, with a hardware diff test). Then: add the
+Admit it through the [SOP](../../SUBSET.md) (`[isa]` in `subset.toml`, with a hardware diff test). A float
+instruction's arithmetic goes in [Float.lean](Float.lean), written from Arm's shared pseudocode with each line
+quoted, ending in `fpRound32`; its hardware test is a bulk run like [fmul.sh](../../difftest/fmul.sh) with planted
+bugs ([fmul_mutants.py](../../difftest/fmul_mutants.py)). Then: add the
 `Inst` constructor and the `encodings` entry (bits from Arm's diagram), the `exec` case from Arm's pseudocode, its
 `exec_*` lemma in [Sym.lean](Sym.lean) and its destination fields in [Frame.lean](Frame.lean) (`xDest`, `vDest`), the two
 printers in [test/A64Bias.lean](../../test/A64Bias.lean), and the row in
@@ -126,10 +138,12 @@ cell term still matches the source.
 Against hardware: `tools/ilk-remote cake -- ilk/lean/difftest/run.sh` runs every encoding of the table natively on
 cake and compares full post-states ([difftest/README.md](../../difftest/README.md)). An encoding enters `[isa]` in
 `subset.toml` only after it passes, and `ilk/test_ilk.py` requires the table to equal `[isa]`.
+`tools/ilk-remote cake -- ilk/lean/difftest/fmul.sh` compares 12,000,000 products of cake's FMUL with `fpMul32`
+(about 40 s), and `fmul.sh --numpy` on tosh does the same against NumPy on an Intel chip.
 
 ## Trusted, and not
 
-Trusted by a proof: `State.lean`, `Decode.lean`, `Sem.lean`, `Abi.lean` (law-facing definitions; not yet reviewed by another model family) (diff-tested against cake's M4: [difftest/README.md](../../difftest/README.md), admission A-0001), the words in
+Trusted by a proof: `State.lean`, `Decode.lean`, `Float.lean`, `Sem.lean`, `Abi.lean` (law-facing definitions; not yet reviewed by another model family) (diff-tested against cake's M4: [difftest/README.md](../../difftest/README.md), admissions A-0001 and A-0011), the words in
 `Cell/<Name>.lean` (so the ELF reader in `a64cell.py`, steps 1–3 and 5 of its docstring), Lean's kernel and `Init`.
 Not trusted: everything under `test/`, the printers, the DWARF line table (it only places annotations), `objdump`
 (a cross-check), and Arm's XML check (an audit of the table).

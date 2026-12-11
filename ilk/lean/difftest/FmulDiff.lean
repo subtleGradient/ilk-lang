@@ -56,11 +56,11 @@ def main (args : List String) : IO UInt32 := do
   let mut fpcrSet := 0     -- cases whose FPCR was not 0 before the multiply
   let mut fpcrMoved := 0   -- cases whose FPCR after the multiply was not what it was before
   -- classes of the hardware's results: zero, subnormal, normal, infinite, NaN
-  let mut zero := 0
-  let mut sub := 0
-  let mut normal := 0
-  let mut inf := 0
-  let mut nan := 0
+  let mut nZero := 0
+  let mut nSub := 0
+  let mut nNormal := 0
+  let mut nInf := 0
+  let mut nNaN := 0
   while done < cases do
     let k := min 4096 (cases - done)
     let b ← readExact h (64 * k)
@@ -75,18 +75,18 @@ def main (args : List String) : IO UInt32 := do
         let m := (fpMul32 (BitVec.ofNat 32 a) (BitVec.ofNat 32 c)).toNat
         let e := (y >>> 23) % 256
         let f := y % 2 ^ 23
-        if e == 255 && f == 0 then inf := inf + 1
-        else if e == 255 then nan := nan + 1
-        else if e == 0 && f == 0 then zero := zero + 1
-        else if e == 0 then sub := sub + 1
-        else normal := normal + 1
+        if e == 255 && f == 0 then nInf := nInf + 1
+        else if e == 255 then nNaN := nNaN + 1
+        else if e == 0 && f == 0 then nZero := nZero + 1
+        else if e == 0 then nSub := nSub + 1
+        else nNormal := nNormal + 1
         if !(m == y || (nanAny && isNaNWord m && isNaNWord y)) then
           if bad < show_ then IO.eprintln s!"MISMATCH {hex8 a} * {hex8 c}: model {hex8 m}, hardware {hex8 y}"
           bad := bad + 1
     done := done + k
   let products := 4 * cases
   IO.println s!"FMUL bulk: {products} lane products, {bad} differ from the model{if nanAny then " (any NaN accepted for a NaN)" else ""}"
-  IO.println s!"  hardware results: {zero} zero, {sub} subnormal, {normal} normal, {inf} infinite, {nan} NaN"
+  IO.println s!"  hardware results: {nZero} zero, {nSub} subnormal, {nNormal} normal, {nInf} infinite, {nNaN} NaN"
   IO.println s!"  FPCR: {cases} cases, {fpcrSet} not 0 before the multiply, {fpcrMoved} changed by it"
   let ok := bad == 0 && fpcrSet == 0 && fpcrMoved == 0 && products ≥ minProducts
   if products < minProducts then IO.println s!"  too few: {products} lane products, need {minProducts}"
