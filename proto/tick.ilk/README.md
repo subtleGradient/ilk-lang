@@ -17,7 +17,7 @@ holds Lean laws, machine-code listings and binaries, plus a Python reference and
 | [ilk/lean/IlkLean/Linux.lean](../../ilk/lean/IlkLean/Linux.lean) | the base system-call contract (trusted base) | definitions |
 | [ilk/lean/IlkLean/Linux/Uring.lean](../../ilk/lean/IlkLean/Linux/Uring.lean) | what io_uring would add to it (trusted base, unused) | definitions |
 | [ref/tick_ref.py](ref/tick_ref.py) | the executable reference: one epoll loop, stdlib only | passes conform on tosh |
-| [ref/conform.py](ref/conform.py) | the black-box conformance test | catches 9 of 9 broken servers (see Evidence) |
+| [ref/conform.py](ref/conform.py) | the black-box conformance test | catches 9 of 9 broken servers ([mutants.json](ref/results/mutants.json)) |
 | [ref/xcheck.py](ref/xcheck.py) | Lean's definitions evaluated against the reference and conform | agree |
 | [ref/browser_check.mjs](ref/browser_check.mjs) | headless Chromium opens the page and reads it twice | renders |
 | [ref/mutants.py](ref/mutants.py), [ref/conform_ref.sh](ref/conform_ref.sh) | runners | |

@@ -47,8 +47,8 @@ the system-call contract, the designs, and the wire format.
 - **conform catches broken servers.** `ref/mutants.py` runs 9 one-change mutants of the reference: echo, count + 1,
   serving HTTP/1.0, no age-out, parsing the first read only, leaking a hung-up slot, keeping a slow client, a blocking
   send, and no cap. Round 1 caught 8/9 ([results](../proto/tick.ilk/ref/results/mutants-round1.json)). The leak got
-  past, because conform looked only at the observer's last count; it now checks every count. Round 2: see the
-  [results](../proto/tick.ilk/ref/results/mutants.json).
+  past, because conform looked only at the observer's last count; it now checks every count. Round 2 (tosh, 17:05):
+  **9/9 caught** ([results](../proto/tick.ilk/ref/results/mutants.json)).
 - **Lean against the reference** (`ref/xcheck.py`, tosh, [results](../proto/tick.ilk/ref/results/xcheck.json)): `head`,
   `notFoundResponse` and `render` on 5 samples are byte-identical; `classify` agrees on 421 requests, including the
   16 KiB `Limit` cases. The reference's own 87-step trace (two listeners, a served client, a 404, an aged-out request,
