@@ -1290,10 +1290,19 @@ def cell_hash(prog, c: Column, tier: str) -> str:
         h.update((t + "\0" + (c.cell(t) or "") + "\0").encode())
     h.update(json.dumps([p.__dict__ for p in c.sig]).encode())
     imp = c.impl(tier)
-    if imp.listing:                       # no source: the shared ABI file the generated assembly includes, then the words
+    lst = mc().listing_path(imp, c.name, tier) if imp.kind == "asm" and tier in mc().mclist.TIER_ISA else None
+    if lst is not None and lst.is_file():
+        # a listed assembly cell (listing-only, or a .s under the listing gate): the gate makes the built words the
+        # listing's, so the hash covers those words and their code/data kinds, plus the ABI file every cell is wrapped
+        # in, not the source text. A .s cell and a listing-only cell with the same words get the same hash; a comment
+        # in the .s changes nothing. (Hash rule 2, 2026-12-10; before, a .s cell's hash covered its source closure.)
         abi = [d / "_abi.inc" for d in tier_dirs(prog, [tier]) if (d / "_abi.inc").is_file()]
         files = closure(prog, abi[:1])
-        h.update(b"listing\0" + rel(prog, imp.files[0]).encode() + b"\0" + mc().words_blob(imp.files[0]) + b"\0")
+        try:
+            blob = mc().words_blob(lst)
+        except mc().mclist.ListingError as ex:
+            die(str(ex))
+        h.update(b"listing\0" + rel(prog, lst).encode() + b"\0" + blob + b"\0")
     else:
         files = closure(prog, imp.files)
     if prog.tiers[tier].kind == "device":            # a kernel runs through its tier's runtime and generated code
