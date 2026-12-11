@@ -66,6 +66,10 @@ and that covers the stale HTML viewer's reading goal without a JS viewer or a bu
   `example : Ilk.Holds cell (pre ∧ pre_<T>) L := L`. The AI cannot weaken the statement it proves, because the
   statement is taken from the law file and the AI's file can only fill it. Errors are mapped back to file:line. The subset gate runs on each part. (The exact `Ilk.*` names belong to the
   [a64 semantics task](../../.tasks/task-lawdd-a64-semantics.md).)
+- **Since the ratification procedure v2** the statement a proof proves is `law_<T>` in `laws/<col>.<T>.ilk.lean`, the
+  only law text that names a machine model. `ilk prove` splices it after the cell's words, inside the law's namespace
+  (`prove.tier_law_file`), and checks `example : <pkg>.<col>.law_<T> := law_<T>_proof`. The `Ilk.Holds` line above was
+  never built. First use: [`law_aarch64` for `bias`](../mayaz.ilk/laws/bias.aarch64.ilk.lean).
 - **`ilk align`** checks placement only and never runs Lean:
   - `laws/X.ilk.lean` must name a column this package declares. Imported columns keep their laws with their owner.
   - `impl/T/X.ilk.lean` needs a cell `X.{s,S,c}` in the same folder and a law `laws/X.ilk.lean` in the column's

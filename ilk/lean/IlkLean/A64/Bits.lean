@@ -1,0 +1,160 @@
+-- Arithmetic facts about the model's operations, in the form proofs about cells use: what `AddWithCarry`
+-- computes, what a compare-and-branch decides, and what the logical-immediate masks of the admitted cells do.
+-- Core Lean only. Nothing here is trusted: the kernel checks each statement against Sem.lean and Decode.lean.
+--
+-- Core's own lemmas about `~~~` (`BitVec.toNat_not`, `getLsbD_not`, `neg_eq_not_add`, ...) depend on
+-- `Classical.choice` in Lean 4.34, which the subset refuses. `toNat_not` below is proved without it.
+import IlkLean.A64.Sem
+
+namespace IlkLean.A64
+
+-- The arithmetic of `ones_xor`'s induction step, with x standing for the exclusive-or: bit 0 and the rest.
+theorem ones_xor_step {p q a x : Nat} (hp : q = 2 * p) (hd : x / 2 = p - 1 - a / 2) (h1 : (q - 1) % 2 = 1)
+    (ha : a % 2 = 1) (hx : ¬ (x % 2 = 1)) (h : a < q) : x = q - 1 - a := by omega
+
+theorem ones_xor_step' {p q a x : Nat} (hp : q = 2 * p) (hd : x / 2 = p - 1 - a / 2) (h1 : (q - 1) % 2 = 1)
+    (ha : ¬ (a % 2 = 1)) (hx : x % 2 = 1) (h : a < q) : x = q - 1 - a := by omega
+
+theorem not_iff_of {a b : Prop} [Decidable a] (h1 : a → ¬ b) (h2 : ¬ a → b) : ¬ (a ↔ b) :=
+  fun h ↦ if ha : a then h1 ha (h.mp ha) else ha (h.mpr (h2 ha))
+
+-- All ones, exclusive-or a: the complement, as a subtraction.
+theorem ones_xor : ∀ (n a : Nat), a < 2 ^ n → (2 ^ n - 1) ^^^ a = 2 ^ n - 1 - a
+  | 0, a, h => by
+    have e : a = 0 := by omega
+    cases e
+    refine rfl
+  | n + 1, a, h => by
+    have hp : 2 ^ (n + 1) = 2 * 2 ^ n := by simp only [Nat.pow_succ, Nat.mul_comm]
+    have hpos : 0 < 2 ^ n := Nat.two_pow_pos n
+    have hh : (2 ^ (n + 1) - 1) / 2 = 2 ^ n - 1 := by omega
+    have hd : ((2 ^ (n + 1) - 1) ^^^ a) / 2 = 2 ^ n - 1 - a / 2 := by
+      simp only [Nat.xor_div_two, hh]
+      refine ones_xor n (a / 2) (by omega)
+    have h1 : (2 ^ (n + 1) - 1) % 2 = 1 := by omega
+    have hm := @Nat.xor_mod_two_eq_one (2 ^ (n + 1) - 1) a
+    -- `omega` is not given the ↔: with one in its hypotheses it reaches for Classical.choice (Lean 4.34).
+    refine (Decidable.em (a % 2 = 1)).elim (fun ha ↦ ?_) (fun ha ↦ ?_)
+    · have hx : ¬ ((2 ^ (n + 1) - 1 ^^^ a) % 2 = 1) := fun hx1 ↦ (hm.mp hx1) ⟨fun _ ↦ ha, fun _ ↦ h1⟩
+      refine ones_xor_step hp hd h1 ha hx h
+    · have hx : (2 ^ (n + 1) - 1 ^^^ a) % 2 = 1 := hm.mpr (fun hiff ↦ ha (hiff.mp h1))
+      refine ones_xor_step' hp hd h1 ha hx h
+
+theorem toNat_not {w : Nat} (x : BitVec w) : (~~~x).toNat = 2 ^ w - 1 - x.toNat := by
+  simp only [BitVec.not_def, BitVec.toNat_xor, BitVec.toNat_allOnes]
+  refine ones_xor w x.toNat x.isLt
+
+-- AddWithCarry's result: an addition, and (with the complement and carry in) a subtraction.
+theorem addWithCarry_add (x y : BitVec 64) : (addWithCarry x y false).1 = x + y := by
+  refine BitVec.eq_of_toNat_eq ?_
+  simp only [addWithCarry, BitVec.toNat_ofNat, BitVec.toNat_add, Bool.toNat_false, Nat.add_zero]
+
+theorem addWithCarry_sub (x y : BitVec 64) : (addWithCarry x (~~~y) true).1 = x - y := by
+  refine BitVec.eq_of_toNat_eq ?_
+  have hx := x.isLt
+  have hy := y.isLt
+  simp only [addWithCarry, BitVec.toNat_ofNat, BitVec.toNat_sub, toNat_not, Bool.toNat_true]
+  omega
+
+-- GE and LT (signed) read N and V.
+theorem cond_ge (f : Flags) : conditionHolds 10#4 f = (f.n == f.v) := rfl
+theorem cond_lt (f : Flags) : conditionHolds 11#4 f = !(f.n == f.v) := rfl
+
+-- A 64-bit value read as a signed number: itself, or itself less 2^64.
+theorem toInt_cases (z : BitVec 64) :
+    (2 * z.toNat < 2 ^ 64 ∧ z.toInt = (z.toNat : Int)) ∨ (2 ^ 64 ≤ 2 * z.toNat ∧ z.toInt = (z.toNat : Int) - 2 ^ 64) := by
+  simp only [BitVec.toInt_eq_toNat_cond]
+  refine (Decidable.em (2 * z.toNat < 2 ^ 64)).elim (fun h ↦ ?_) (fun h ↦ ?_)
+  · simp only [h, ↓reduceIte]
+    refine Or.inl ⟨trivial, trivial⟩
+  · simp only [h, ↓reduceIte]
+    refine Or.inr ⟨by omega, ?_⟩
+    omega
+
+-- After `CMP x, y` (SUBS: x + NOT(y) + 1), N = V exactly when x ≥ y as signed numbers.
+theorem subs_n_eq_v (x y : BitVec 64) :
+    ((addWithCarry x (~~~y) true).2.n = (addWithCarry x (~~~y) true).2.v) = (y.toInt ≤ x.toInt) := by
+  have hx := x.isLt
+  have hy := y.isLt
+  have cx := toInt_cases x
+  have cy := toInt_cases y
+  have cn := toInt_cases (~~~y)
+  have cr := toInt_cases (BitVec.ofNat 64 (x.toNat + (~~~y).toNat + true.toNat))
+  simp only [BitVec.toNat_ofNat, toNat_not, Bool.toNat_true] at cn cr
+  simp only [addWithCarry, BitVec.msb_eq_decide, BitVec.toNat_ofNat, toNat_not, Bool.toNat_true, decide_eq_decide,
+    Int.ofNat_eq_natCast]
+  -- No ↔ is ever among `omega`'s hypotheses (see ones_xor).
+  refine (Decidable.em (y.toInt ≤ x.toInt)).elim (fun hle ↦ ?_) (fun hle ↦ ?_)
+  · refine propext ⟨fun _ ↦ hle, fun _ ↦ ⟨fun h1 ↦ ?_, fun h2 ↦ ?_⟩⟩
+    · omega
+    · omega
+  · refine propext ⟨?_, fun h ↦ absurd h hle⟩
+    refine (fun k h ↦ absurd h k) ?_
+    refine not_iff_of (fun h1 ↦ ?_) (fun h2 ↦ ?_)
+    · omega
+    · omega
+
+-- `CMP x, y` then `B.GE` or `B.LT`: the branch is taken exactly when x ≥ y, or x < y, as signed numbers.
+theorem cmp_ge (x y : BitVec 64) :
+    (conditionHolds 10#4 (addWithCarry x (~~~y) true).2 = true) = (y.toInt ≤ x.toInt) := by
+  simp only [cond_ge, ← subs_n_eq_v]
+  simp only [beq_iff_eq]
+
+theorem cmp_lt (x y : BitVec 64) :
+    (conditionHolds 11#4 (addWithCarry x (~~~y) true).2 = true) = (x.toInt < y.toInt) := by
+  have h := subs_n_eq_v x y
+  simp only [cond_lt]
+  simp only [Bool.not_eq_true', beq_eq_false_iff_ne, ne_eq, h]
+  refine propext ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · omega
+  · omega
+
+-- A value below 2^63 is the same number signed and unsigned.
+theorem toInt_of_lt (z : BitVec 64) (h : z.toNat < 2 ^ 63) : z.toInt = (z.toNat : Int) :=
+  BitVec.toInt_eq_toNat_of_lt (by omega)
+
+-- The masks of the logical immediates the admitted cells use, bit by bit.
+theorem bits_ones : ∀ i, i < 64 → (0xffffffffffffffff#64).getLsbD i = true := of_decide_eq_true rfl
+theorem bits_from2 : ∀ i, i < 64 → (0xfffffffffffffffc#64).getLsbD i = decide (2 ≤ i) := of_decide_eq_true rfl
+theorem bits_from3 : ∀ i, i < 64 → (0xfffffffffffffff8#64).getLsbD i = decide (3 ≤ i) := of_decide_eq_true rfl
+theorem bits_from4 : ∀ i, i < 64 → (0xfffffffffffffff0#64).getLsbD i = decide (4 ≤ i) := of_decide_eq_true rfl
+
+-- UBFM as `LSL #k`: rotate right by 64 - k, keep bits k and up.
+theorem ubfm_lsl (x wmask tmask : BitVec 64) (k : Nat) (hk0 : 0 < k) (hk : k < 64)
+    (hw : ∀ i, i < 64 → wmask.getLsbD i = decide (k ≤ i)) (ht : ∀ i, i < 64 → tmask.getLsbD i = true) :
+    x.rotateRight (64 - k) &&& wmask &&& tmask = x <<< k := by
+  refine BitVec.eq_of_getLsbD_eq (fun i hi ↦ ?_)
+  have e : (64 - k) % 64 = 64 - k := by omega
+  have e' : 64 - (64 - k) = k := by omega
+  simp only [BitVec.getLsbD_and, BitVec.getLsbD_rotateRight, BitVec.getLsbD_shiftLeft, hw i hi, ht i hi,
+    Bool.and_true, e, e', hi, decide_true, Bool.true_and]
+  refine (Decidable.em (i < k)).elim (fun h ↦ ?_) (fun h ↦ ?_)
+  · have h' : ¬ k ≤ i := by omega
+    simp only [h, h', ↓reduceIte, decide_false, Bool.and_false, decide_true, Bool.not_true, Bool.false_and]
+  · have h' : k ≤ i := by omega
+    simp only [h, h', ↓reduceIte, decide_false, decide_true, Bool.and_true, Bool.not_false, Bool.true_and]
+
+theorem lsl2 (x : BitVec 64) : x.rotateRight 62 &&& 0xfffffffffffffffc#64 &&& 0xffffffffffffffff#64 = x <<< 2 :=
+  ubfm_lsl x _ _ 2 (by omega) (by omega) bits_from2 bits_ones
+
+theorem lsl3 (x : BitVec 64) : x.rotateRight 61 &&& 0xfffffffffffffff8#64 &&& 0xffffffffffffffff#64 = x <<< 3 :=
+  ubfm_lsl x _ _ 3 (by omega) (by omega) bits_from3 bits_ones
+
+-- `AND x, #-16`: round down to a multiple of 16.
+theorem toNat_and_not15 (y : BitVec 64) : (y &&& 0xfffffffffffffff0#64).toNat = y.toNat / 16 * 16 := by
+  have e : y &&& 0xfffffffffffffff0#64 = y >>> 4 <<< 4 := by
+    refine BitVec.eq_of_getLsbD_eq (fun i hi ↦ ?_)
+    simp only [BitVec.getLsbD_and, BitVec.getLsbD_shiftLeft, BitVec.getLsbD_ushiftRight, bits_from4 i hi, hi,
+      decide_true, Bool.true_and]
+    refine (Decidable.em (i < 4)).elim (fun h ↦ ?_) (fun h ↦ ?_)
+    · have h' : ¬ 4 ≤ i := by omega
+      simp only [h, h', decide_false, Bool.and_false, decide_true, Bool.not_true, Bool.false_and]
+    · have h' : 4 ≤ i := by omega
+      have e4 : 4 + (i - 4) = i := by omega
+      simp only [h, h', decide_false, decide_true, Bool.and_true, Bool.not_false, Bool.true_and, e4]
+  have hy := y.isLt
+  simp only [e]
+  simp only [BitVec.toNat_shiftLeft, BitVec.toNat_ushiftRight, Nat.shiftLeft_eq, Nat.shiftRight_eq_div_pow]
+  omega
+
+end IlkLean.A64
