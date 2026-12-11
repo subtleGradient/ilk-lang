@@ -1,0 +1,32 @@
+# axpy: graded by behaviour (graders.py). start and ref are H2 text; every variant gets them re-rendered.
+kind = "author"
+cell = "axpy"
+text = """
+Write a function that computes y[i] = y[i] + a * x[i] for i = 0 .. n-1, on arrays of 32-bit floats. Register 0 holds the address of y, register 1 the address of x, register 2 the count n (always a multiple of 4, at least 4), and register 3 the address of the single float a. Use vector registers, four floats at a time. Write only to y; the return value does not matter.
+
+Arguments arrive in registers 0, 1, 2, ... (64-bit) and the result goes in register 0. You may change registers 0-17 and vector registers 0-7 and 16-31, and nothing else.
+"""
+# card lines only this task needs, in Arm; every variant gets them re-rendered
+extra = [
+    ["ld1r {v0.4s}, [x1], #4", "load one 32-bit float into all four lanes, then add 4 to the address register"],
+    ["ld1 {v0.4s}, [x1], #16", "load four floats, then add 16 to the address register; the store has the same form"],
+    ["fmla v0.4s, v1.4s, v2.4s", "four floats at once: the first = the first + the second * the third"],
+]
+start = '''
+ret
+'''
+ref = '''
+ld1r {v2.4s}, [x3], #4
+L1:
+ld1 {v0.4s}, [x0]
+ld1 {v1.4s}, [x1], #16
+fmla v0.4s, v1.4s, v2.4s
+st1 {v0.4s}, [x0], #16
+sub x2, x2, #4
+cbnz x2, L1
+ret
+'''
+
+[grade]
+kind = "cell"
+fn = "axpy"

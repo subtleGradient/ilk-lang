@@ -1,0 +1,10 @@
+# The differential test's comparator, as a Lake package of its own (like ../test), so the library's lakefile stays bare.
+name = "IlkLeanDiff"
+
+[[require]]
+name = "IlkLean"
+path = ".."
+
+[[lean_exe]]
+name = "a64diff"
+root = "A64Diff"

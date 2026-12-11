@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ilk_rope__aarch64</title>
+<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-mc:before{content:'registers a-z A-F = 0-31, fields in Arm operand order, trailing zero fields dropped\A';color:#888}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
+<script defer src="../../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
+<ilk-mc isa="a64" cell="ilk_rope__aarch64">
+ubfm e e 62 61
+movz g
+L1:
+movz h
+L2:
+add i h g 0 6
+madd i i e F
+add i i a
+add j i e 0 5
+madd k h e F
+add l b k
+add k c k
+movz m
+L3:
+ld1.4s 10 a i
+ld1.4s 10 c j
+ld1.p.4s 10 e l F
+ld1.p.4s 10 g k F
+fmul.4s q a e
+fmul.4s r b f
+fmls.4s q c g
+fmls.4s r d h
+fmul.4s s c e
+fmul.4s t d f
+fmla.4s s a g
+fmla.4s t b h
+st1.p.4s 10 q i F
+st1.p.4s 10 s j F
+add.i m m 8
+subs F m d
+b.c lt L3
+add.i h h 1
+subs.i F h 32
+b.c lt L2
+add.i g g 1
+subs.i F g 8
+b.c lt L1
+ret E
+</ilk-mc>

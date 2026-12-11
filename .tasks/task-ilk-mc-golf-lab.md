@@ -75,3 +75,20 @@ Finished 2026-12-10, after a usage-limit pause. The lab is [proto/notes/ilk-mc-g
 
 Missing: no model has run a packet yet, so nothing here says which syntax is better. That is
 [task-ilk-mc-golf](task-ilk-mc-golf.md).
+
+## Evidence (2026-12-10, after wave 1)
+
+Follow-up work asked for after wave 1 (120/120 solved). No model was run; `selftest --packets` passes on gold.
+
+- **Variants:** `h2s` (strict h2), `h3l` (lenient h3), `h5` (type Arm, the file stays h3 text, `./check` rewrites and prints each
+  new line beside what was typed). All eight round-trip the corpus and 23,100 random words; h5 also reads h2's text of
+  all of them as the same words. h0-h4 render as before, so waves 1 and 2 stay comparable. One reader fix: `#07` in h2 or h4
+  used to crash the checker.
+- **Six harder tasks:** `memcmp`, `reverse`, `utoa`, `sort`, `axpy`, `debug`. In all eight variants the reference passes and
+  the start fails, through 168 real packets. Whether they separate the variants is unmeasured until wave 3. New
+  lab-only rows: `udiv`, `msub`, checked with GNU `as`/`objdump`.
+- **Packets** no longer contain the checker or its state (`WAVE/.state/`).
+- **`first try`** ignores checks of an untouched listing. Wave 1 rescored: h2 and h4 24/24, h1 and h3 21/24, h0 15/24.
+- **Isolation:** `run_wave.py --isolated`. `prove_isolation.py` ran a probing mock model against it on gold: 10 requests, none
+  with any of the host's identifying strings, four tools, about 1,300 tokens in the first request. No real third-party
+  provider was contacted, so a real endpoint's quirks are untested.

@@ -1,0 +1,119 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ilk_ln__aarch64</title>
+<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-mc:before{content:'registers a-z A-F = 0-31, fields in Arm operand order, trailing zero fields dropped\A';color:#888}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
+<script defer src="../../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
+<ilk-mc isa="a64" cell="ilk_ln__aarch64">
+ubfm f f 62 61
+movz.w j 14119 1
+movk.w j 50604
+dup.128 E j 4
+fmov.128 F 112
+movz.w j 15232 1
+dup.128 D j 4
+movz g
+L1:
+add h b g 0 2
+add i a g 0 2
+movi.b.128 a
+movi.b.128 b
+movi.b.128 c
+movi.b.128 d
+orr k F h
+movz l 128
+L2:
+ld1.p.4s 10 e k f
+ld1.p.4s 10 g k f
+fadd.4s a a e
+fadd.4s b b f
+fadd.4s c c g
+fadd.4s d d h
+subs.i l l 1
+b.c ne L2
+fadd.4s a a c
+fadd.4s b b d
+fmul.4s q a D
+fmul.4s r b D
+movi.b.128 a
+movi.b.128 b
+movi.b.128 c
+movi.b.128 d
+movi.b.128 u
+movi.b.128 v
+orr k F h
+movz l 128
+L3:
+ld1.p.4s 10 e k f
+ld1.p.4s 10 g k f
+fsub.4s e e q
+fsub.4s f f r
+fsub.4s g g q
+fsub.4s h h r
+fadd.4s u u e
+fadd.4s v v f
+fadd.4s u u g
+fadd.4s v v h
+fmla.4s a e e
+fmla.4s b f f
+fmla.4s c g g
+fmla.4s d h h
+subs.i l l 1
+b.c ne L3
+fadd.4s a a c
+fadd.4s b b d
+fmul.4s u u D
+fmul.4s v v D
+fmul.4s a a D
+fmul.4s b b D
+fmls.4s a u u
+fmls.4s b v v
+fadd.4s a a E
+fadd.4s b b E
+fsqrt.4s a a
+fsqrt.4s b b
+fdiv.4s s F a
+fdiv.4s t F b
+orr k F h
+orr m F i
+orr n F c
+orr o F d
+movz l 256
+cbz d L5
+L4:
+ld1.p.4s 10 e k f
+ld1r.p.4s g n F
+ld1r.p.4s h o F
+fsub.4s e e q
+fsub.4s f f r
+fsub.4s e e u
+fsub.4s f f v
+fmul.4s e e s
+fmul.4s f f t
+fmul.4s e e g
+fmul.4s f f g
+fadd.4s e e h
+fadd.4s f f h
+st1.p.4s 10 e m f
+subs.i l l 1
+b.c ne L4
+b L6
+L5:
+ld1.p.4s 10 e k f
+ld1r.p.4s g n F
+fsub.4s e e q
+fsub.4s f f r
+fsub.4s e e u
+fsub.4s f f v
+fmul.4s e e s
+fmul.4s f f t
+fmul.4s e e g
+fmul.4s f f g
+st1.p.4s 10 e m f
+subs.i l l 1
+b.c ne L5
+L6:
+add.i g g 8
+subs F g e
+b.c lt L1
+ret E
+</ilk-mc>

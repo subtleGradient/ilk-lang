@@ -49,6 +49,11 @@ class Filter:
         raise NotImplementedError
 
 
+def number(s):
+    """Decimal (leading zeros allowed: `#07`) or 0x hex."""
+    return int(s, 16 if "x" in s.lower() else 10)
+
+
 class Enum(Filter):
     """A filter over a small domain, inverted by enumeration. The inverse is built lazily and must be injective."""
 
@@ -105,7 +110,7 @@ class Dec(Filter):
         return str(x * self.scale)
 
     def parse(self, s, ctx):
-        x = int(s, 0)
+        x = number(s)
         if x % self.scale:
             raise HoleError(f"{s} is not a multiple of {self.scale}")
         x //= self.scale
@@ -195,22 +200,24 @@ class Form:
         if segs and segs[0][2] and " " in segs[0][0]:
             self.pre, sep = segs[0][0].split(" ", 1)
             segs[0] = (" " + sep,) + segs[0][1:]
-        rx, opt = self._lit(self.pre), 0
+        rx, opt = self._lit(self.pre) if self.pre else "", 0
         for k, (lit, f, drop) in enumerate(segs):
             if drop:
                 rx += "(?:"
                 opt += 1
-            rx += self._lit(lit) + f"(?P<g{k}>{f.rx})"
-        rx += ")?" * opt + self._lit(self.tail)
-        self.rx = re.compile(rx, re.I if variant.lenient else 0)
+            rx += (self._lit(lit) if lit or k else "") + f"(?P<g{k}>{f.rx})"
+        rx += ")?" * opt + (self._lit(self.tail) if self.tail else "")
+        self.rx = re.compile(rx, re.I if variant.lenient and variant.fold_case else 0)
 
     def _lit(self, s):
         if not self.v.lenient:
             return re.escape(s)
+        if not s:
+            return self.v.glue_rx
         out = ""
         for ch in s:                         # lenient: any spacing, commas and '#' optional
             if ch == " ":
-                out += r"\s*"
+                out += self.v.space_rx
             elif ch == ",":
                 out += r"\s*,?\s*"
             elif ch == "#":
@@ -277,6 +284,10 @@ class Variant:
     ext = ".txt"
     lenient = False
     label_rx = r"L[1-9][0-9]*"
+    fold_case = True         # lenient: upper and lower case are the same (not where case carries meaning)
+    space_rx = r"\s*"        # lenient: what a template's space matches
+    glue_rx = ""             # lenient: what may stand between two holes that a template writes without a space
+    rewrite = False          # ./check rewrites the listing whenever it parses, and shows the changed lines
     accept = ()              # lenient: other variants whose forms are also read
     head = ['<ilk-mc isa="a64" cell="{cell}">']
     foot = ["</ilk-mc>"]
@@ -443,7 +454,7 @@ class Variant:
 
 
 _VARIANTS = {}
-VARIANT_NAMES = ["h0", "h1", "h2", "h3", "h4"]
+VARIANT_NAMES = ["h0", "h1", "h2", "h2s", "h3", "h3l", "h4", "h5"]
 
 
 def variant(name):
@@ -569,7 +580,10 @@ def parse(V, text, cell=None):
         if pn:
             notes[i] = pn
         try:
-            d = V.read_data(line)
+            try:
+                d = V.read_data(line)
+            except (ValueError, OverflowError):
+                raise LineError("this is not a number that fits here")
             if d is not None:
                 w, k = d
             else:
@@ -582,7 +596,7 @@ def parse(V, text, cell=None):
         kinds.append(k)
     if pending:
         notes[len(words)] = pending
-    doc = {"cell": cell or "cell", "words": words, "kinds": "".join(kinds), "notes": notes,
+    doc = {"cell": cell or "cell", "words": words, "kinds": "".join(kinds), "notes": notes, "labaddr": labaddr,
            "gens": gens, "lines": [no for no, _, _, _ in items]}
     if not errs and not V.lenient:
         errs += canon_errors(V, text, doc)

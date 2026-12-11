@@ -205,6 +205,40 @@ def proof_sources(pkg, col, tier, proof):
             + sorted((pkg / "impl" / tier).glob("_*" + EXT)) + [Path(proof)])
 
 
+def listing_gate(pkg, proofs):
+    """The listing gate (ilk/mcgate.py) for the cells being proved: each one's committed listing must hold the words this
+    host builds, or the proof would be about words nobody built. Returns 0 (all hold, or nothing to gate), or 1 after
+    printing the listing diff. A package without spec.ilk (the hello experiment) has no build, so no gate; a tier this
+    host does not build (aarch64 on x86-64) is named and skipped."""
+    pkg = Path(pkg)
+    if not (pkg / "spec.ilk").is_file():
+        return 0
+    import ilk
+    import mcgate
+    prog = ilk.parse(str(pkg))
+    want = {(c, t) for c, t, _ in proofs if t in mcgate.mclist.TIER_ISA}
+    cells = [(c, t, i) for c, t, i in mcgate.gated_cells(prog, sorted({t for _, t in want})) if (c.name, t) in want]
+    if not cells:
+        return 0
+    chain = ilk.cpu_chain(prog)
+    skipped = sorted({f"{c.name}/{t}" for c, t, _ in cells if t not in chain})
+    if skipped:
+        print(f"prove: listing gate skipped for {', '.join(skipped)}: this host does not build that tier")
+    cells = [x for x in cells if x[1] in chain]
+    if not cells:
+        return 0
+    os.nice(10)
+    with tempfile.TemporaryDirectory(prefix="ilk-gate-") as tmp:
+        libs = ilk.write_build(prog, ilk.effective(prog, ilk.binding(prog, ilk.load_ledger(prog))), Path(tmp))
+        bad = mcgate.check(prog, libs["cpu"], sorted({t for _, t, _ in cells}), sorted({c.name for c, _, _ in cells}))
+    if bad:
+        print("\n".join(bad), file=sys.stderr)
+        print(f"ilk prove: refusing: {len(bad)} cell(s) whose built words are not the committed listing's (diff above); "
+              f"`ilk list {pkg} --accept` takes the new words in for review", file=sys.stderr)
+        return 1
+    return 0
+
+
 def run(pkg, cols=None, subset_path=None):
     """`subset_path`: another subset.toml, for tests only (there is deliberately no CLI flag)."""
     pkg = Path(pkg)
@@ -218,6 +252,8 @@ def run(pkg, cols=None, subset_path=None):
         print(f"ilk prove: no impl/<tier>/<col>{EXT} proofs in {pkg}" + (f" for {','.join(cols)}" if cols else ""),
               file=sys.stderr)
         return 2
+    if listing_gate(pkg, proofs):
+        return 1
     env = dict(os.environ)
     env["PATH"] = str(Path(lake).parent) + os.pathsep + env.get("PATH", "")
     subset = subset_gate.load_subset(subset_path)
