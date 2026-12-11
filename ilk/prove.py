@@ -146,8 +146,11 @@ def assemble(pkg, col, tier, proof):
         raise ValueError(f"no formal law laws/{col}{EXT} for {col}/{tier}")
     law_text = law_path.read_text()
     laws = LAW_DEF.findall(law_text)
-    if not laws:
-        raise ValueError(f"laws/{col}{EXT} defines no law (`def NAME : Prop := ...`)")
+    tier_law = tier_law_file(pkg, col, tier)
+    tier_text = tier_law.read_text() if tier_law.is_file() else ""
+    if not laws and not LAW_DEF.findall(tier_text):
+        raise ValueError(f"laws/{col}{EXT} defines no law (`def NAME : Prop := ...`)"
+                         + (f", and neither does laws/{tier_law.name}" if tier_text else ""))
     ns = f"{ident(pkg.name.removesuffix('.ilk'))}.{ident(col)}"
     out, segs = [], []
 
@@ -163,9 +166,7 @@ def assemble(pkg, col, tier, proof):
     put(law_text, law_path)
     out.append(f"end {ns}")
     put(cell_hook(pkg, col, tier))
-    tier_law = tier_law_file(pkg, col, tier)
-    if tier_law.is_file():
-        tier_text = tier_law.read_text()
+    if tier_text:
         out.append(f"namespace {ns}")
         put(tier_text, tier_law)
         out.append(f"end {ns}")

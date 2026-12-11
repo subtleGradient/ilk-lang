@@ -120,6 +120,22 @@ class PlaceholderProof(unittest.TestCase):
             self.assertEqual(labels.proof_earns(pkg, "f", "aarch64", rec)[0], {"proof-footprint", "proof-functional"})
             self.assertEqual(labels.proof_record(pkg, "f", "aarch64", "draft", lean_ok=False)["earns"], [])
 
+    def test_law_tier_earns_the_rungs_of_the_shapes_it_applies_only_if_the_run_returns(self):
+        shapes = "-- status: UNRATIFIED\ndef footprint (n : Nat) : Prop := n = n\ndef functional (n : Nat) : Prop := n = n\n"
+        returning = ("def law_aarch64 : Prop :=\n  ∀ s₀, ∃ n s₁ log, Returns { code := Cell.FxFAarch64.words } s₀ n s₁ log ∧\n"
+                     "    footprint n  -- functional is not claimed\n")
+        conditional = ("def law_aarch64 : Prop :=\n  ∀ s₀ n s₁ log, Returns { code := Cell.FxFAarch64.words } s₀ n s₁ log →\n"
+                       "    footprint n ∧ functional n\n")
+        for tier_law, want in ((returning, ["proof-footprint"]), (conditional, [])):
+            tmp, root, pkg = package(shapes, "theorem law_aarch64_proof : law_aarch64 := x\n")
+            with tmp:
+                (pkg / "laws" / "f.aarch64.ilk.lean").write_text(tier_law)
+                rec = labels.proof_record(pkg, "f", "aarch64", "draft", lean_ok=True)
+                self.assertTrue(rec["laws"]["law_aarch64"]["about_cell"])
+                self.assertEqual(rec["earns"], want)
+                self.assertEqual(labels.proof_earns(pkg, "f", "aarch64", rec)[0], set(want))
+                self.assertEqual(labels.proof_record(pkg, "f", "aarch64", "draft", lean_ok=False)["earns"], [])
+
     def test_comment_mentions_do_not_count(self):
         body = labels.law_bodies("/- words Holds -/\ndef a : Prop := True -- words\n")["a"]
         self.assertFalse(labels.about_cell(body, "example : fx.f.a := a_proof", ["words", "Holds"]))

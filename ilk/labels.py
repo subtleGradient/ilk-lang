@@ -14,7 +14,8 @@ labels.toml, the one source):
     `unverified here` (the hash depends on the platform's build identity, which this host cannot reproduce).
   * Proof records live in the ledger as `<pkg>:<col>/<tier>@proof` (written by `ilk prove` when a ledger sits beside
     the package) and hold: inputs (sha256 of the generated Lean file), per law whether its statement mentions the
-    cell's words, and the law's label then. Only the laws named `footprint` and `functional` can earn
+    cell's words, and the law's label then. A proved `law_<tier>` (laws/<col>.<tier>.ilk.lean, RATIFY.md v2) earns the
+    rung of each shape its statement applies, if it also says the run returns. Otherwise only the laws named `footprint` and `functional` can earn
     `footprint-proved` / `proved`, and only when they mention the cell's words. A proof that restates the reference
     on a small input (a placeholder) earns nothing.
   * `proved` against a law that is not ratified prints `proved (<law label> law)`.
@@ -89,6 +90,28 @@ def about_cell(body: str, check_line: str, words) -> bool:
     return any(re.search(rf"\b{re.escape(w)}\b", body + "\n" + check_line) for w in words)
 
 
+def tier_law_kinds(body: str) -> list:
+    """The evidence kinds a proved `law_<tier>` earns, read off its statement (labels.toml, "law_<tier>"): it must say
+    that the run returns (an `∃` before `Returns`: a statement about "every run that returns" is also true of a cell
+    that never does), and it earns the rung of each shape it applies, `footprint` and `functional`. A lexical check,
+    like `about_cell`: what the statement means is the ratification procedure's business."""
+    if not re.search(r"∃[^∀]*?\bReturns\b", body, flags=re.S):
+        return []
+    return [k for k, shape in (("proof-footprint", FOOTPRINT_LAW), ("proof-functional", FUNCTIONAL_LAW))
+            if re.search(rf"\b{shape}\b", body)]
+
+
+def proof_bodies(pkg, col, tier) -> dict:
+    """{law: statement} over the files a proof's laws come from: laws/<col>.ilk.lean and laws/<col>.<tier>.ilk.lean."""
+    import prove
+    pkg = Path(pkg)
+    out = law_bodies((pkg / "laws" / f"{col}{prove.EXT}").read_text())
+    tier_law = prove.tier_law_file(pkg, col, tier)
+    if tier_law.is_file():
+        out.update(law_bodies(tier_law.read_text()))
+    return out
+
+
 def cell_words(pkg, col, tier) -> list:
     import a64cell
     return [a64cell.cell_name(pkg, col, tier), "words", "Holds"]
@@ -110,7 +133,7 @@ def proof_inputs(pkg, col, tier, proof=None):
     except (ValueError, OSError):
         return None
     ns = f"{prove.ident(pkg.name.removesuffix('.ilk'))}.{prove.ident(col)}"
-    bodies = law_bodies((pkg / "laws" / f"{col}{prove.EXT}").read_text())
+    bodies = proof_bodies(pkg, col, tier)
     words = cell_words(pkg, col, tier)
     about = {law: about_cell(bodies.get(law, ""), prove.law_check(ns, law), words) for law in laws}
     return sha(text), about
@@ -125,6 +148,9 @@ def proof_record(pkg, col, tier, law_lbl, lean_ok: bool):
     earns = []
     if lean_ok:
         earns = [k for k, law in (("proof-footprint", FOOTPRINT_LAW), ("proof-functional", FUNCTIONAL_LAW)) if about.get(law)]
+        tier_law = f"law_{tier}"
+        if about.get(tier_law):
+            earns += [k for k in tier_law_kinds(proof_bodies(pkg, col, tier).get(tier_law, "")) if k not in earns]
     return {"status": "pass" if lean_ok else "fail", "inputs": inputs, "laws": {n: {"about_cell": a} for n, a in about.items()},
             "law_label": law_lbl, "earns": earns, "checked": time.strftime("%Y-%m-%d %H:%M")}
 
@@ -142,7 +168,8 @@ def proof_earns(pkg, col, tier, rec):
         about = rec.get("laws", {})
         why = ("no law statement mentions the cell's words (a placeholder restating the reference)"
                if not any(v.get("about_cell") for v in about.values()) else
-               f"only laws named {FOOTPRINT_LAW} and {FUNCTIONAL_LAW} can earn a rung, and neither is proved here")
+               f"only laws named {FOOTPRINT_LAW} and {FUNCTIONAL_LAW}, or a law_<tier> that says the run returns "
+               f"(∃ … Returns) and applies one of those shapes, can earn a rung, and none is proved here")
         return set(), why
     return set(rec["earns"]), ""
 
