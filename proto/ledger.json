@@ -5468,11 +5468,11 @@
     }
    }
   },
-  "mayaz:bias/aarch64@proof": {
+  "dllm:gather/aarch64@proof": {
    "status": "pass",
    "inputs": {
-    "text": "12035a7af8ecc0844cf47835e029c2cdab2397a9a017c2e1771742d7419117c2",
-    "library": "2fc903c7bf7de50f16be07ce78027b064e35c5a5b50a5d893f28d267a426f7ec",
+    "text": "aa42d1597c32ff45e8d5ec211b32e489577535ec77cbb0a04fb37659867c15ba",
+    "library": "4d48f57880ef4925fcbff3d4565239b2326b84f03b979778d4833439151fe321",
     "subset": "6cd2ce55270682d6b5942f4170219ec4141ef9b6f21b8d9a44b03fc46ac89e43",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
@@ -5490,7 +5490,31 @@
     "proof-footprint",
     "proof-functional"
    ],
-   "checked": "2026-12-11 01:24"
+   "checked": "2026-12-11 02:00"
+  },
+  "mayaz:bias/aarch64@proof": {
+   "status": "pass",
+   "inputs": {
+    "text": "12035a7af8ecc0844cf47835e029c2cdab2397a9a017c2e1771742d7419117c2",
+    "library": "4d48f57880ef4925fcbff3d4565239b2326b84f03b979778d4833439151fe321",
+    "subset": "6cd2ce55270682d6b5942f4170219ec4141ef9b6f21b8d9a44b03fc46ac89e43",
+    "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
+    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+   },
+   "laws": {
+    "worked_example": {
+     "about_cell": false
+    },
+    "law_aarch64": {
+     "about_cell": true
+    }
+   },
+   "law_label": "draft",
+   "earns": [
+    "proof-footprint",
+    "proof-functional"
+   ],
+   "checked": "2026-12-11 02:01"
   }
  },
  "history": [

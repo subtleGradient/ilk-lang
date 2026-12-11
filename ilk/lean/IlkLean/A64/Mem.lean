@@ -88,6 +88,15 @@ theorem read32_write32_off (m : Mem) (a : BitVec 64) (w : BitVec 32) (n : Nat) (
     omega
   refine read32_write32_far m a _ w ha (by omega) (by omega)
 
+-- A store inside the bytes [lo, lo + len) leaves a word inside [b, b + l) as it was, when the two ranges are apart.
+-- This is how an invariant says "the inputs still hold their entry values while the output is being written".
+theorem read32_write32_apart (m : Mem) (a : BitVec 64) (w : BitVec 32) (k lo len b l : Nat) (h0 : lo ≤ a.toNat)
+    (h1 : a.toNat + 4 ≤ lo + len) (hlen : lo + len ≤ 2 ^ 64) (k0 : b ≤ k) (k1 : k + 4 ≤ b + l)
+    (hl : b + l ≤ 2 ^ 64) (hd : lo + len ≤ b ∨ b + l ≤ lo) :
+    read32 (write32 m a w) (BitVec.ofNat 64 k) = read32 m (BitVec.ofNat 64 k) :=
+  read32_write32_off m a w k (by omega) (by omega)
+    (hd.elim (fun h ↦ Or.inr (by omega)) (fun h ↦ Or.inl (by omega)))
+
 /-! ## ST1's sixteen bytes -/
 
 theorem read32_store4_off (m : Mem) (a : BitVec 64) (v : BitVec 128) (n : Nat) (ha : a.toNat + 16 ≤ 2 ^ 64)

@@ -10,3 +10,4 @@ import IlkLean.A64.Sym
 import IlkLean.A64.Frame
 import IlkLean.A64.Vec
 import IlkLean.A64.Mem
+import IlkLean.A64.Rows

@@ -251,4 +251,28 @@ theorem touches_range {acc : Access} {a : Nat} (ha : a < 2 ^ 64) (hw : acc.addr.
   -- one inequality per `omega`: given a conjunction as its goal it reaches for Classical.choice (Lean 4.34)
   refine ⟨by omega, by omega⟩
 
+/-! ## An access inside a region
+
+A cell's footprint is usually "every access lies inside one of the law's buffers". `Access.inside` says it for one
+access and one buffer; the two lemmas turn it into the law's terms: the bytes touched are bytes of the buffer, and
+if the buffer is outside the inactive stack, so are they. -/
+
+-- The access lies inside the bytes [lo, lo + len).
+def Access.inside (acc : Access) (lo len : Nat) : Prop :=
+  lo ≤ acc.addr.toNat ∧ acc.addr.toNat + acc.bytes ≤ lo + len
+
+-- A byte of an access inside a buffer that does not wrap past 2^64 is a byte of the buffer.
+theorem touches_inside {acc : Access} {a lo len : Nat} (hin : acc.inside lo len) (hlen : lo + len ≤ 2 ^ 64)
+    (ha : a < 2 ^ 64) (ht : acc.touches (BitVec.ofNat 64 a)) : lo ≤ a ∧ a < lo + len := by
+  have ⟨r1, r2⟩ := touches_range ha (Nat.le_trans hin.2 hlen) ht
+  refine ⟨Nat.le_trans hin.1 r1, Nat.lt_of_lt_of_le r2 hin.2⟩
+
+-- If the buffer is outside the inactive stack (Abi.lean), a byte of the access at or above the stack limit is at or
+-- above the entry SP: what `respectsStack_of_fixed` and `respectsStack_of_phases` ask of each access.
+theorem inside_above {acc : Access} {a lo len limit sp : Nat} (hin : acc.inside lo len) (hlen : lo + len ≤ 2 ^ 64)
+    (ho : outsideStack limit sp lo len) (ha : a < 2 ^ 64) (ht : acc.touches (BitVec.ofNat 64 a))
+    (hla : limit ≤ a) : sp ≤ a := by
+  have ⟨r1, r2⟩ := touches_inside hin hlen ha ht
+  refine ho.elim (fun c ↦ absurd hla (by omega)) (fun c ↦ Nat.le_trans c r1)
+
 end IlkLean.A64
