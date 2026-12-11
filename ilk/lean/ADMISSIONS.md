@@ -274,3 +274,66 @@ differently", not an admission.
 - **Axioms reported:** none of its own.
 - **Supersedes:** none.
 
+
+## A-0011 2026-12-11 admit isa `common:colscale/aarch64's 4 encodings, FMUL's arithmetic and FPCR` (lib)
+
+One entry, because the four share one Need and one hardware run. Admitted, by Arm's encoding id (release 2026-09):
+`FMUL_asimdsame_only` (`.4S`), `LD1_asisdlse_R4_4v`, `LD1_asisdlsep_I4_i4` and `ST1_asisdlsep_I4_i4` (four
+registers, `.4S`), each in the narrowed form its mask fixes (`Q = 1`; `sz = 0` or `size = 10`). With them come the
+first floating-point definitions of the model, [IlkLean/A64/Float.lean](IlkLean/A64/Float.lean), and a new field of
+`State`, FPCR. This is the largest change to the trusted base since A-0001: every later float proof rests on it.
+
+- **Tier:** single. Admitting agent: Claude Fable 5.2, lane `lane/colscale-fmul`.
+- **Review:** none (single tier). No other model family has read `Float.lean`; see Fear.
+- **Hardware diff test**, all on cake (Apple M4, macOS 27.0.1), 2026-12-11, model files as at commit `7365f11`
+  (State, Decode, Float and Sem are unchanged since):
+  - `tools/ilk-remote cake -- ilk/lean/difftest/run.sh`, job `d20261211-023355-6fa939`: **38 encodings,
+    3,985,898 cases, 0 mismatches**, `A64 DIFFTEST PASS`. FPCR is now part of the compared state: it was random in
+    RMode, FZ and DN for half of the cases of the 37 other encodings, and none of them changed it or depended on it.
+    17,955 cases were SP-alignment faults, and they matched. FMUL: every ordered pair of a 78-value pool and 100,000
+    random cases of four lanes. The four-register loads and stores: every offset, 100,000 random cases each.
+  - `tools/ilk-remote cake -- ilk/lean/difftest/fmul.sh`: **12,000,000 lane products of FMUL, 0 differ** from
+    `fpMul32`, with FPCR written as 0 before each group of four and read as 0 before and after. 887,852 exact ties,
+    1,063,355 subnormal results, 741,107 infinities, 1,052,944 NaNs.
+  - The same 12,000,000 under round-toward-zero, flush-to-zero and default-NaN **fail**, as they must: 3,164,530,
+    1,792,996 and 979,059 products differ.
+  - `tools/ilk-remote cake -- python3 ilk/lean/difftest/fmul_mutants.py`: **21 planted bugs, 21 caught**
+    (the table is in [difftest/README.md](difftest/README.md)): ties up, ties down, truncation, results below the
+    normal range flushed, double rounding, NaN operands swapped, a quiet NaN before a signalling one, a signalling
+    NaN not quieted, infinity times zero, the default NaN's sign, late overflow, a lost carry, a lost promotion to
+    normal, a subnormal operand's scale, the sign, FPCR ignored, operands swapped, and four in the loads and stores.
+  - A second vendor, tosh (Intel i7-7700K), `fmul.sh --numpy`: 12,000,004 lane products of NumPy float32, 0 differ,
+    with any NaN accepted for a NaN.
+- **Gate tests:** `python3 ilk/test_ilk.py` passes (the decoder's table equals `[isa]`); the table equals Arm's XML
+  (`a64_encodings.py`, 38 encodings, release 2026-09, on tosh); `ilk/lean/test/run.sh` passes; `leancheck.py --lean`
+  passes.
+- **Need:** `common:colscale/aarch64`, the third cell to prove ([retro 2](../../proto/notes/lawdd-retro-2.md)), law
+  to be written: each output is the correctly rounded product. Its 24 words use these four encodings beyond A-0001's.
+- **Pain:** cannot be proved without it: the cell's words decode to `unsupported`. FPCR cannot stay out of the
+  state, since the modes above change up to a quarter of the products.
+- **Fear:** 158 lines in the trusted files, 73 of them code (`Float.lean` 35, `Sem.lean` 19, `Decode.lean` 13,
+  `State.lean` 6); the rest quote Arm's pseudocode beside each line. A false proof could pass where the model and
+  the hardware disagree somewhere the test never looked:
+  - **the 2^64 pairs not sampled.** The cases are aimed (ties, both borders, the pool), not exhaustive;
+  - **`fpRound32` away from products.** It is written for any `mant × 2^exp` so that add, subtract and fused
+    multiply-add can end in it, but it has only been run on what a multiply gives it: `mant < 2^48` and `exp` from
+    -298 to 208. Each later use needs its own hardware run;
+  - **FPCR other than 0**, where the model faults and says nothing. The fault is stricter than Arm's text needs;
+  - **FPSR**, which is not modelled. A cell that reads the cumulative flags cannot be stated;
+  - **NaN bits on other CPUs.** They were compared on the M4 only. Arm's text fixes them, Intel's differ;
+  - **one model family.** The same family wrote the definitions, the generator, the comparator and the planted
+    bugs, from one reading of Arm's pseudocode. A shared misreading would pass all of it, except where the
+    hardware itself contradicts it. A review of `Float.lean` against `shared_pseudocode.xml` by another family is the
+    missing check, and it is cheap: 35 lines with the source text quoted beside them;
+  - `Nat.log2`, `<<<`, `>>>` and `%` on `Nat` from Lean's `Init`, trusted as `Init` already is.
+- **Cheaper alternative tried:** (1) Requiring nothing of FPCR: refuted by the three mode runs. (2) A mask of the
+  bits Arm's `FPMul` reads, leaving AHP and FZ16 free: more to trust and nothing to test it with here, so the whole
+  register must be 0; widen it when a caller needs to. (3) An opaque product with axioms about it: no axiom may be
+  added, and a law could not then say "correctly rounded". (4) The Python draft of retro 2 as the definition: it
+  matched gold on a million pairs, but it was written from memory of IEEE 754, not from Arm's text; the Lean
+  definition follows `FPRoundBase` line by line and agrees with it.
+- **Removal trigger:** either hardware test fails at any later revision of the model, or no proved or in-progress
+  cell uses the encoding. `Float.lean` leaves with its last user.
+- **Axioms reported:** none of its own; definitions only. `bias` and `gather` re-proved on the new `State` report
+  `propext` and `Quot.sound`, as before.
+- **Supersedes:** none (A-0001 stands; its count of 34 is now 38).

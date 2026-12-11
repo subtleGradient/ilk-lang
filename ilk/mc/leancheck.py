@@ -4,18 +4,20 @@
     python3 ilk/mc/leancheck.py                 static: encodings, masks and values (stdlib, light, runs anywhere)
     python3 ilk/mc/leancheck.py --lean [N]      also run Lean's `decode` on words and compare fields (needs Lean: tosh)
 
-The Lean decoder is the trusted one (34 encodings, the ones cell mayaz:bias/aarch64 uses, each restricted to the forms
-bias uses). The table renders 64 encodings. They share the 34 whose entry has a `lean` key; for each:
+The Lean decoder is the trusted one (38 encodings, the ones cells mayaz:bias/aarch64 and common:colscale/aarch64 use,
+each restricted to the forms they use). The table renders 64 encodings. They share the 36 entries that have a `lean`
+key (38 Lean encodings: `ld1+` and `st1+` each hold two, the one-register and the four-register form); for each:
 
  1. static. Join on Arm's encoding id (test/encodings.txt, Lean's table as text, has one id per row; an entry's `arm`
     lists its ids). The entry's fixed bits must be fixed in Lean's mask, to the same values, and what Lean fixes
     beyond them must be exactly the restriction ilk/lean/test/a64_encodings.py records for that id (RESTRICT, itself
-    checked against Arm's XML). `=` means the masks and values are equal. The two multi-id entries Lean takes one
-    id of (`ld1+`, `st1+`: Lean admits the immediate form I1_i1) are checked on the fixed bits only.
+    checked against Arm's XML). `=` means the masks and values are equal. The multi-id entries Lean takes some
+    ids of (`ld1`, `ld1+`, `st1+`: Lean admits the immediate forms of one and four registers) are checked on the
+    fixed bits only.
  2. fields (--lean). A generated word list goes through Lean's decoder (test/TableWords.lean, the same `decode`),
     and for every word: Lean says `unsupported` only where its encodings.txt row does not match or where its
     `build` rejects a reserved form (an `imm3` above 4, a reserved bitmask immediate); otherwise the table must decode
-    the word to an entry whose `lean` constructor is Lean's and whose fields (the table's letter, a slice of it, or
+    the word to an entry whose `lean` constructor (the form whose guard holds for the word) is Lean's and whose fields (the table's letter, a slice of it, or
     a constant, as the entry's `lean` key says) equal Lean's arguments. And every word of Lean's rows is in the table.
 Exit 1 on any difference."""
 import importlib.util
@@ -43,6 +45,17 @@ def restrict():
 
 def rows():
     return [(a, int(b, 16), int(c, 16)) for a, b, c in (l.split() for l in (LEAN / "test/encodings.txt").read_text().splitlines() if l)]
+
+
+def forms(e):
+    """An entry's `lean` key as [(guard or None, constructor, field tokens)]; a guard is (letter, value)."""
+    out = []
+    for alt in e.lean.split("|"):
+        guard, _, body = alt.rpartition("=>")
+        g = guard.strip().split("=") if guard.strip() else None
+        name, toks = body.split(":", 1)
+        out.append(((g[0], int(g[1])) if g else None, name.strip(), toks.split()))
+    return out
 
 
 def pick(e, v):
@@ -81,8 +94,8 @@ def static():
             errs.append("Lean lacks the RESTRICT bits")
         if not e.lean:
             errs.append("the entry has no `lean` key")
-        elif e.lean.split(":")[0] not in ctors:
-            errs.append(f"no constructor {e.lean.split(':')[0]} in Decode.lean")
+        elif any(name not in ctors for _, name, _ in forms(e)):
+            errs.append(f"a constructor of `{e.lean}` is not in Decode.lean")
         rel = "=" if (M, V) == (m, v) else f"+{delta:08x}={dval:08x}" + (f" ({what})" if what else "")
         out.append(f"{'FAIL' if errs else 'ok  '} {lid:22s} {e.name:7s} table {m:08x}/{v:08x}  lean {M:08x}/{V:08x}  {rel}"
                    + ("  " + "; ".join(errs) if errs else ""))
@@ -160,8 +173,11 @@ def compare(ws, lean_out):
         if not e.lean:
             errs.append(f"{w:08x}: Lean decodes {ctor}, the entry {e.name} has no lean key")
             continue
-        name, toks = e.lean.split(":", 1)
-        toks = toks.split()
+        form = next((f for f in forms(e) if f[0] is None or field(e, w, f[0][0]) == f[0][1]), None)
+        if form is None:
+            errs.append(f"{w:08x}: Lean decodes {ctor}, no form of {e.name}'s lean key has a guard that holds")
+            continue
+        _, name, toks = form
         if name != ctor:
             errs.append(f"{w:08x}: Lean {ctor}, the entry {e.name} says {name}")
             continue

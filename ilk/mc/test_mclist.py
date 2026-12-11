@@ -54,7 +54,7 @@ class Table(unittest.TestCase):
     def test_agrees_with_lean_decoder_encodings(self):
         lines, bad = leancheck.static()
         self.assertEqual(bad, 0, "\n".join(l for l in lines if l.startswith("FAIL")))
-        self.assertIn("34 Lean encodings, 34 table entries", lines[-1])
+        self.assertIn("38 Lean encodings, 36 table entries", lines[-1])
 
     def test_js_copy_matches(self):
         r = subprocess.run([sys.executable, str(HERE / "mkjs.py"), "--check"], capture_output=True, text=True)

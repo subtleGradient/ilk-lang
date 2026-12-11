@@ -1,6 +1,7 @@
 -- The admitted AArch64 instructions and the decoder from a 32-bit word. Definitions only; core Lean only.
 --
--- Admitted: exactly the encodings in the assembled cell mayaz:bias/aarch64 (34 of Arm's encoding ids).
+-- Admitted: exactly the encodings in the assembled cells mayaz:bias/aarch64 (34 of Arm's encoding ids) and
+-- common:colscale/aarch64 (4 more: FMUL and the four-register LD1 and ST1).
 -- Every other word decodes to `unsupported`, and running one is a fault.
 --
 -- Source: Arm A64 Instruction Set Architecture, release 2026-09 (ISA_A64_xml_A_profile-2026-09, the
@@ -49,6 +50,11 @@ inductive Inst where
   | sub4s     (rm rn rd : BitVec 5)                                        -- SUB  <Vd>.4S, <Vn>.4S, <Vm>.4S
   | add4s     (rm rn rd : BitVec 5)                                        -- ADD  <Vd>.4S, <Vn>.4S, <Vm>.4S
   | abs4s     (rn rd : BitVec 5)                                           -- ABS  <Vd>.4S, <Vn>.4S
+  | fmul4s    (rm rn rd : BitVec 5)                                        -- FMUL <Vd>.4S, <Vn>.4S, <Vm>.4S
+  -- four consecutive registers Vt, Vt+1, Vt+2, Vt+3 (numbers wrap at 32), 64 bytes
+  | ld1Four4s     (rn rt : BitVec 5)                                       -- LD1  {<Vt>.4S-<Vt+3>.4S}, [<Xn|SP>]
+  | ld1FourPost4s (rn rt : BitVec 5)                                       -- LD1  {<Vt>.4S-<Vt+3>.4S}, [<Xn|SP>], #64
+  | st1FourPost4s (rn rt : BitVec 5)                                       -- ST1  {<Vt>.4S-<Vt+3>.4S}, [<Xn|SP>], #64
   | unsupported (word : BitVec 32)
 
 -- The highest set bit of immN:NOT(imms), or 0 if none above bit 0 is set (HighestSetBitNZ on 7 bits).
@@ -219,7 +225,22 @@ def encodings : List Enc := [
     build := fun w => .add4s (fRm w) (fRn w) (fRd w) },
   -- 31 0 | 30 Q | 29 U=0 | 28-24 01110 | 23-22 size | 21-17 10000 | 16-12 01011 | 11-10 10 | 9-5 Rn | 4-0 Rd
   { id := "ABS_asimdmisc_R", mask := 0xFFFFFC00, value := 0x4EA0B800,
-    build := fun w => .abs4s (fRn w) (fRd w) }
+    build := fun w => .abs4s (fRn w) (fRd w) },
+  -- 31 0 | 30 Q | 29 U=1 | 28-24 01110 | 23 0 | 22 sz | 21 1 | 20-16 Rm | 15-11 11011 | 10 1 | 9-5 Rn | 4-0 Rd
+  -- Restriction: Q = 1 and sz = 0 (.4S, single precision).
+  { id := "FMUL_asimdsame_only", mask := 0xFFE0FC00, value := 0x6E20DC00,
+    build := fun w => .fmul4s (fRm w) (fRn w) (fRd w) },
+  -- 31 0 | 30 Q | 29-23 0011000 | 22 L=1 | 21-16 000000 | 15-12 opcode=0010 | 11-10 size | 9-5 Rn | 4-0 Rt
+  -- (opcode 0010: four registers.) Restriction for the three below: Q = 1 and size = 10 (.4S).
+  { id := "LD1_asisdlse_R4_4v", mask := 0xFFFFFC00, value := 0x4C402800,
+    build := fun w => .ld1Four4s (fRn w) (fRd w) },
+  -- 31 0 | 30 Q | 29-23 0011001 | 22 L=1 | 21 0 | 20-16 Rm=11111 | 15-12 opcode=0010 | 11-10 size | Rn | Rt
+  -- The post-index immediate is then 64.
+  { id := "LD1_asisdlsep_I4_i4", mask := 0xFFFFFC00, value := 0x4CDF2800,
+    build := fun w => .ld1FourPost4s (fRn w) (fRd w) },
+  -- as LD1_asisdlsep_I4_i4 with 22 L=0
+  { id := "ST1_asisdlsep_I4_i4", mask := 0xFFFFFC00, value := 0x4C9F2800,
+    build := fun w => .st1FourPost4s (fRn w) (fRd w) }
 ]
 
 def decodeWith : List Enc → BitVec 32 → Inst

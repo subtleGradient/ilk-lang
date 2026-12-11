@@ -29,6 +29,27 @@ theorem write32_other (m : Mem) (addr a : BitVec 64) (w : BitVec 32) (h : 4 ≤ 
   have n3 : a ≠ addr + 3 := ne 3 (by omega)
   simp only [write32, write8, n0, n1, n2, n3, ↓reduceIte]
 
+-- ST1's sixteen bytes from one register change only themselves.
+theorem store4_other (m : Mem) (addr a : BitVec 64) (v : BitVec 128) (h : 16 ≤ (a - addr).toNat) :
+    store4 m addr v a = m a := by
+  have h1 := a.isLt
+  have h2 := addr.isLt
+  simp only [BitVec.toNat_sub] at h
+  have d0 : 4 ≤ (a - addr).toNat := by
+    simp only [BitVec.toNat_sub]
+    omega
+  have d4 : 4 ≤ (a - (addr + 4)).toNat := by
+    simp only [BitVec.toNat_sub, BitVec.toNat_add, BitVec.reduceToNat]
+    omega
+  have d8 : 4 ≤ (a - (addr + 8)).toNat := by
+    simp only [BitVec.toNat_sub, BitVec.toNat_add, BitVec.reduceToNat]
+    omega
+  have d12 : 4 ≤ (a - (addr + 12)).toNat := by
+    simp only [BitVec.toNat_sub, BitVec.toNat_add, BitVec.reduceToNat]
+    omega
+  simp only [store4, write32_other _ _ _ _ d12, write32_other _ _ _ _ d8, write32_other _ _ _ _ d4,
+    write32_other _ _ _ _ d0]
+
 -- An instruction changes only the bytes of the store it reports.
 theorem exec_mem {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s = .ok (s', acc)) (a : BitVec 64)
     (ha : ∀ ac, acc = some ac → ac.store = true → ¬ ac.touches a) : s'.mem a = s.mem a := by
@@ -70,6 +91,32 @@ theorem exec_mem {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s =
         omega
       simp only [write32_other _ _ _ _ d12, write32_other _ _ _ _ d8, write32_other _ _ _ _ d4,
         write32_other _ _ _ _ d0]
+  | st1FourPost4s rn rt =>
+    simp only [exec_st1FourPost4s] at h
+    refine (Decidable.em (spMisaligned s rn = true)).elim (fun hm ↦ ?_) (fun hm ↦ ?_)
+    · simp only [hm, ↓reduceIte] at h
+      cases h
+    · simp only [hm] at h
+      cases h
+      have hn := ha _ rfl rfl
+      simp only [Access.touches, BitVec.toNat_sub] at hn
+      have h1 := a.isLt
+      have h2 := (s.getXSP rn).isLt
+      simp only [mem_next, mem_setXSP, mem_setMem]
+      have e0 : 16 ≤ (a - s.getXSP rn).toNat := by
+        simp only [BitVec.toNat_sub]
+        omega
+      have e16 : 16 ≤ (a - (s.getXSP rn + 16)).toNat := by
+        simp only [BitVec.toNat_sub, BitVec.toNat_add, BitVec.reduceToNat]
+        omega
+      have e32 : 16 ≤ (a - (s.getXSP rn + 32)).toNat := by
+        simp only [BitVec.toNat_sub, BitVec.toNat_add, BitVec.reduceToNat]
+        omega
+      have e48 : 16 ≤ (a - (s.getXSP rn + 48)).toNat := by
+        simp only [BitVec.toNat_sub, BitVec.toNat_add, BitVec.reduceToNat]
+        omega
+      simp only [store4_other _ _ _ _ e48, store4_other _ _ _ _ e32, store4_other _ _ _ _ e16,
+        store4_other _ _ _ _ e0]
   | _ =>
     simp only [exec, pureStep, loadStep] at h
     (repeat (split at h)) <;> first
@@ -97,6 +144,8 @@ def Inst.xDest : Inst → List (BitVec 5)
   | .ldrW _ _ _ rt => [rt]
   | .ld1Post4s rn _ => [rn]
   | .st1Post4s rn _ => [rn]
+  | .ld1FourPost4s rn _ => [rn]
+  | .st1FourPost4s rn _ => [rn]
   | _ => []
 
 -- The register fields an instruction may write as a V register.
@@ -115,6 +164,9 @@ def Inst.vDest : Inst → List (BitVec 5)
   | .sub4s _ _ rd => [rd]
   | .add4s _ _ rd => [rd]
   | .abs4s _ rd => [rd]
+  | .fmul4s _ _ rd => [rd]
+  | .ld1Four4s _ rt => [rt, rt + 1, rt + 2, rt + 3]
+  | .ld1FourPost4s _ rt => [rt, rt + 1, rt + 2, rt + 3]
   | _ => []
 
 theorem exec_x {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s = .ok (s', acc)) (r : Fin 31)
@@ -130,14 +182,53 @@ theorem exec_x {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s = .
 
 theorem exec_v {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s = .ok (s', acc)) (r : BitVec 5)
     (hr : ∀ d, d ∈ i.vDest → d ≠ r) : s'.v r = s.v r := by
+  cases i with
+  | ld1Four4s rn rt =>
+    have n0 : ¬ r = rt := fun e ↦ hr rt List.mem_cons_self e.symm
+    have n1 : ¬ r = rt + 1 := fun e ↦ hr (rt + 1) (List.mem_cons_of_mem _ List.mem_cons_self) e.symm
+    have n2 : ¬ r = rt + 2 :=
+      fun e ↦ hr (rt + 2) (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)) e.symm
+    have n3 : ¬ r = rt + 3 := fun e ↦ hr (rt + 3)
+      (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))) e.symm
+    simp only [exec_ld1Four4s] at h
+    refine (Decidable.em (spMisaligned s rn = true)).elim (fun hm ↦ ?_) (fun hm ↦ ?_)
+    · simp only [hm, ↓reduceIte] at h
+      cases h
+    · simp only [hm] at h
+      cases h
+      simp only [v_next, v_setV, n0, n1, n2, n3, ↓reduceIte]
+  | ld1FourPost4s rn rt =>
+    have n0 : ¬ r = rt := fun e ↦ hr rt List.mem_cons_self e.symm
+    have n1 : ¬ r = rt + 1 := fun e ↦ hr (rt + 1) (List.mem_cons_of_mem _ List.mem_cons_self) e.symm
+    have n2 : ¬ r = rt + 2 :=
+      fun e ↦ hr (rt + 2) (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)) e.symm
+    have n3 : ¬ r = rt + 3 := fun e ↦ hr (rt + 3)
+      (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))) e.symm
+    simp only [exec_ld1FourPost4s] at h
+    refine (Decidable.em (spMisaligned s rn = true)).elim (fun hm ↦ ?_) (fun hm ↦ ?_)
+    · simp only [hm, ↓reduceIte] at h
+      cases h
+    · simp only [hm] at h
+      cases h
+      simp only [v_next, v_setXSP, v_setV, n0, n1, n2, n3, ↓reduceIte]
+  | _ =>
+    simp only [exec, pureStep, loadStep, storeStep] at h
+    (repeat (split at h)) <;> first
+      | (cases h; refine rfl)
+      | (cases h
+         simp only [v_setX, v_setXSP, setW_eq, v_setV, State.next]
+         split
+         · refine absurd (Eq.symm ‹_ = _›) (hr _ (List.mem_singleton.mpr rfl))
+         · refine rfl)
+      | (cases h; simp only [v_setX, v_setXSP, setW_eq, State.next])
+      | cases h
+
+-- No admitted instruction writes FPCR: after any instruction that does not fault it is what it was.
+theorem exec_fpcr {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s = .ok (s', acc)) :
+    s'.fpcr = s.fpcr := by
   cases i <;> simp only [exec, pureStep, loadStep, storeStep] at h <;> (repeat (split at h)) <;> first
     | (cases h; refine rfl)
-    | (cases h
-       simp only [v_setX, v_setXSP, setW_eq, v_setV, State.next]
-       split
-       · refine absurd (Eq.symm ‹_ = _›) (hr _ (List.mem_singleton.mpr rfl))
-       · refine rfl)
-    | (cases h; simp only [v_setX, v_setXSP, setW_eq, State.next])
+    | (cases h; simp only [fpcr_setX, fpcr_setXSP, setW_eq, fpcr_setV, fpcr_next, State.next])
     | cases h
 
 /-! ## Whole runs -/
@@ -195,6 +286,18 @@ theorem run_v {env : Env} (r : BitVec 5) (hc : ∀ i, i ∈ env.code.map decode 
     have ⟨w, hw, he⟩ := step_ok hs
     simp only [run_v r hc n s₁ s' l hr]
     refine exec_v he r (hc _ (List.mem_map_of_mem (fetch_mem hw)))
+
+-- FPCR is the same after a run as before it, whatever the cell.
+theorem run_fpcr {env : Env} : ∀ (n : Nat) (s s' : State) (log : List Access),
+    run env n s = .ok (s', log) → s'.fpcr = s.fpcr
+  | 0, s, s', log, h => by
+    cases h
+    refine rfl
+  | n + 1, s, s', log, h => by
+    have ⟨s₁, acc, l, hs, hr, _⟩ := run_succ_ok.mp h
+    have ⟨w, hw, he⟩ := step_ok hs
+    simp only [run_fpcr n s₁ s' l hr]
+    refine exec_fpcr he
 
 -- The two checks as computations over a decoded cell, for `decide`.
 def keepsX (is : List Inst) (r : Nat) : Bool :=

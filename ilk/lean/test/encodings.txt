@@ -32,3 +32,7 @@ CMGE_asimdsame_only ffe0fc00 4ea03c00
 SUB_asimdsame_only ffe0fc00 6ea08400
 ADD_asimdsame_only ffe0fc00 4ea08400
 ABS_asimdmisc_R fffffc00 4ea0b800
+FMUL_asimdsame_only ffe0fc00 6e20dc00
+LD1_asisdlse_R4_4v fffffc00 4c402800
+LD1_asisdlsep_I4_i4 fffffc00 4cdf2800
+ST1_asisdlsep_I4_i4 fffffc00 4c9f2800

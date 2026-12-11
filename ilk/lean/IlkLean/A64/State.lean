@@ -1,6 +1,7 @@
 -- ILK's AArch64 machine state. Definitions only; core Lean (Init) only.
 --
--- What is modelled: X0-X30, SP, PC, the N Z C V flags, V0-V31 (128 bits each) and a byte-addressed memory.
+-- What is modelled: X0-X30, SP, PC, the N Z C V flags, V0-V31 (128 bits each), FPCR and a byte-addressed
+-- memory. FPSR (the cumulative floating-point flags) is not modelled.
 -- Memory is a total function from address to byte, so two pointers to the same address always see the same
 -- byte, whatever a law says about aliasing.
 --
@@ -27,6 +28,7 @@ structure State where
   pc   : BitVec 64
   nzcv : Flags
   v    : BitVec 5 → BitVec 128    -- V0-V31
+  fpcr : BitVec 64                -- FPCR as MRS reads it. No admitted instruction writes it (Frame.lean: exec_fpcr).
   mem  : Mem
 
 -- One data access by one instruction: `bytes` bytes starting at `addr` (address arithmetic wraps at 2^64).
@@ -82,6 +84,7 @@ inductive Fault where
   | reserved    (pc : BitVec 64)                     -- an instruction value the decoder never produces
   | access      (pc : BitVec 64) (acc : Access)      -- a data access the policy refuses
   | spAlign     (pc sp : BitVec 64)                  -- SP used as a base while not 16-byte aligned
+  | fpcr        (pc fpcr : BitVec 64)                -- floating-point arithmetic with an FPCR the model does not define
 
 -- X{64}(r), read: register 31 reads as zero.
 def State.getX (s : State) (r : BitVec 5) : BitVec 64 :=
@@ -141,6 +144,14 @@ def lane (v : BitVec 128) (i : Nat) : BitVec 32 :=
 
 def ofLanes (l0 l1 l2 l3 : BitVec 32) : BitVec 128 :=
   l3 ++ l2 ++ l1 ++ l0
+
+-- The 16 bytes at `a` as four lanes, lane 0 at the lowest address (what LD1 puts in one .4S register), and
+-- the four lanes of a vector stored at `a`, `a + 4`, `a + 8`, `a + 12` (what ST1 writes from one).
+def load4 (m : Mem) (a : BitVec 64) : BitVec 128 :=
+  ofLanes (read32 m a) (read32 m (a + 4)) (read32 m (a + 8)) (read32 m (a + 12))
+
+def store4 (m : Mem) (a : BitVec 64) (v : BitVec 128) : Mem :=
+  write32 (write32 (write32 (write32 m a (lane v 0)) (a + 4) (lane v 1)) (a + 8) (lane v 2)) (a + 12) (lane v 3)
 
 def map4 (f : BitVec 32 → BitVec 32) (a : BitVec 128) : BitVec 128 :=
   ofLanes (f (lane a 0)) (f (lane a 1)) (f (lane a 2)) (f (lane a 3))

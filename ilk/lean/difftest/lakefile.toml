@@ -8,3 +8,7 @@ path = ".."
 [[lean_exe]]
 name = "a64diff"
 root = "A64Diff"
+
+[[lean_exe]]
+name = "fmuldiff"
+root = "FmulDiff"
