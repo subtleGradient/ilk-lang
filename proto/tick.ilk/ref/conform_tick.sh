@@ -13,7 +13,7 @@ elf=${1:-$root/proto/tick.ilk/bin/linux-aarch64/tick}; shift || true
 if [ "${NETNS:-0}" = 1 ] && [ -z "${IN_NETNS:-}" ]; then
   exec env IN_NETNS=1 unshare -rn bash -c 'ip link set lo up && exec "$0" "$@"' "$0" "$elf" "$@"
 fi
-out=${OUT:-$here/results/tick-$(hostname -s)-$(uname -m)}
+out=${OUT:-$here/results/tick-$(hostname -s)-$(uname -m)${RUN:+-$(basename "${RUN%% *}")}}
 mkdir -p "$out"
 ulimit -n "$(ulimit -Hn)"
 srv=; tmp=$(mktemp -d); trap 'kill $srv 2>/dev/null; rm -rf "$tmp"' EXIT

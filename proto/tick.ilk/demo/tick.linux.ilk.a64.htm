@@ -11,7 +11,7 @@
 <ilk-note>Registers kept for the whole run: x19 epoll fd, x20 timer fd, x21 first listener fd (the 8 are consecutive),</ilk-note>
 <ilk-note>x22 events returned, x23 next event, x24 clients open, x25 highest client fd + 1, x26 the slots, x27 the arena:</ilk-note>
 <ilk-note>+0 events (64 x 16), +1024 timer read and count, +1040 timespec, +1088 the chunk (48), +1152 sockaddr_in,</ilk-note>
-<ilk-note>+1168 int 1, +1172 int 4096, +1184 rlimit, +1200 itimerspec, +1232 epoll_event for epoll_ctl, +4096 the read</ilk-note>
+<ilk-note>+1168 int 1, +1172 int 4096, +1176 accept4's flags, +1184 rlimit, +1200 itimerspec, +1232 epoll_event for epoll_ctl, +4096 the read</ilk-note>
 <ilk-note>buffer (4096), +8192 the slots (65600 x 16). x28 the client fd while a cell runs. Syscalls change only x0.</ilk-note>
 <ilk-note>--- setup: any failure exits 1. Outside the loop law.</ilk-note>
 <ilk-region name="bss" access="rw">0x10000000 1060864</ilk-region>
@@ -33,6 +33,10 @@ mov x9, #1
 str w9, [x27, #1168]
 mov x9, #4096
 str w9, [x27, #1172]
+<ilk-note>accept4's flags at +1176: SOCK_NONBLOCK | SOCK_CLOEXEC</ilk-note>
+mov x9, #2048
+orr x9, x9, #0x80000
+str w9, [x27, #1176]
 <ilk-note>8 listeners, ports 8080 + x28, on consecutive fds from x21</ilk-note>
 mov x28, #0
 L1:
@@ -166,7 +170,7 @@ L5:
 mov x0, x19
 mov x1, x27
 mov x2, #64
-mov x3, #-1
+mov w3, #-1
 mov x4, #0
 mov x5, #8
 mov x8, #22
@@ -270,8 +274,8 @@ add x16, x16, #1
 mov x0, x15
 mov x1, #0
 mov x2, #0
-mov x3, #2048
-orr x3, x3, #0x80000
+mov x9, #294
+ldr w3, [x27, x9, lsl #2]
 mov x8, #242
 svc #0
 cmp w0, #0
@@ -337,6 +341,7 @@ L14:
 cmp x15, x25
 b.eq L6
 add x12, x26, x15, lsl #4
+mov x16, x15
 add x15, x15, #1
 ldr w13, [x12, xzr]
 cmp w13, #2
@@ -352,7 +357,7 @@ cmp w14, #5
 b.cc L14
 b L16
 L15:
-sub x0, x15, #1
+mov x0, x16
 add x1, x27, #1088
 mov x2, #47
 mov x3, #16448
@@ -363,7 +368,7 @@ svc #0
 cmp x0, x2
 b.eq L14
 L16:
-sub x0, x15, #1
+mov x0, x16
 mov x8, #57
 svc #0
 str wzr, [x12, xzr]
