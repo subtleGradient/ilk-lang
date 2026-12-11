@@ -2,7 +2,9 @@
  * Protocol knowledge is only in protocol.h. Build: cc -O2 -o loadgen loadgen.c   (libc only, no other deps)
  *
  *   loadgen -p PORT -n N [-H HOST] [-r CONN_PER_S] [-d WINDOW_S] [-w SETTLE_S] [-P SERVERPID] [-c CPU]
- *           [-i PER_SRC_IP] [-l P99_LIMIT_MS]
+ *           [-i PER_SRC_IP] [-l P99_LIMIT_MS] [-S SRC_BASE,COUNT] [-O CLOCK_OFFSET_US]
+ * Remote server: -H 10.42.0.184 -p 18080,18081,... (one (source address, dest port) pair holds ~17000 connects, so more
+ * ports and/or -S addresses). -O = server clock minus generator clock, measured by clockoff.py; lateness and the window are then on the server's clock.
  *
  * Phases: ramp (open N clients at CONN_PER_S) -> settle (SETTLE_S, default 3) -> window (WINDOW_S ticks).
  * The window opens and closes half a tick period after a tick boundary, so a healthy client sees exactly
@@ -52,7 +54,8 @@ static uint64_t hist_n, early_n, over_n;
 static int64_t late_max = INT64_MIN, late_min = INT64_MAX;
 static Client *cl;
 static int ep;
-static int64_t now_us(void) { struct timespec t; clock_gettime(CLOCK_REALTIME, &t); return t.tv_sec * 1000000LL + t.tv_nsec / 1000; }
+static int64_t g_off;   /* -O: (server clock - generator clock) in us; now_us() is on the SERVER's clock */
+static int64_t now_us(void) { struct timespec t; clock_gettime(CLOCK_REALTIME, &t); return t.tv_sec * 1000000LL + t.tv_nsec / 1000 + g_off; }
 static int64_t mono_ms(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1000LL + t.tv_nsec / 1000000; }
 
 static long n_target, n_open, n_streaming, n_failed, n_dropped, n_badstatus;
@@ -142,6 +145,7 @@ static int feed(Client *c, const char *p, size_t n, int64_t rt) {
 
 static struct sockaddr_in dst;
 static int ports[16] = {8080}, nports = 1;   /* -p 8080,8081: clients go round-robin over several ports (only for generator-ceiling tests) */
+static uint32_t src_base; static int src_count, src_mode;   /* -S BASE,COUNT: explicit source addresses (BASE, BASE+1, ...), clients round-robin; no -S and non-loopback -H: kernel picks */
 static int per_ip = 5000;   /* measured on tosh: one source address held only ~17-18k connects (the shared ephemeral range), so 5000 is safe */
 static int64_t t_start_ms;
 
@@ -154,9 +158,10 @@ static void open_client(long i) {
     setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);
     setsockopt(fd, IPPROTO_IP, IP_BIND_ADDRESS_NO_PORT, &one, sizeof one);
     struct sockaddr_in src = {.sin_family = AF_INET};
-    uint32_t k = i / per_ip;                 /* 127.1.(k/250).(k%250+1) */
-    src.sin_addr.s_addr = htonl((127u << 24) | (1u << 16) | ((k / 250) << 8) | (k % 250 + 1));
-    if (bind(fd, (void *)&src, sizeof src)) { c->state = S_FREE; close(fd); fail_connect(c, errno); return; }
+    uint32_t k = i / per_ip;
+    if (src_mode == 1) src.sin_addr.s_addr = htonl((127u << 24) | (1u << 16) | ((k / 250) << 8) | (k % 250 + 1));   /* 127.1.(k/250).(k%250+1) */
+    else if (src_mode == 2) src.sin_addr.s_addr = htonl(src_base + i % src_count)   /* round-robin over the given addresses */;
+    if (src_mode && bind(fd, (void *)&src, sizeof src)) { c->state = S_FREE; close(fd); fail_connect(c, errno); return; }
     c->fd = fd; c->t0 = mono_ms() - t_start_ms; n_open++;
     c->state = S_CONNECTING;
     dst.sin_port = htons(ports[i % nports]);
@@ -196,11 +201,13 @@ static int64_t pct_us(double q) {
 
 int main(int argc, char **argv) {
     const char *host = "127.0.0.1"; int window_s = 10, settle_s = 3, cpu = -1, spid = 0; double rate = 2000, p99lim = 100;
-    for (int o; (o = getopt(argc, argv, "H:p:n:r:d:w:P:c:i:l:")) != -1;) switch (o) {
+    for (int o; (o = getopt(argc, argv, "H:p:n:r:d:w:P:c:i:l:S:O:")) != -1;) switch (o) {
         case 'H': host = optarg; break; case 'p': nports = 0; for (char *t = strtok(optarg, ","); t && nports < 16; t = strtok(0, ",")) ports[nports++] = atoi(t); break; case 'n': n_target = atol(optarg); break;
         case 'r': rate = atof(optarg); break; case 'd': window_s = atoi(optarg); break; case 'w': settle_s = atoi(optarg); break;
         case 'P': spid = atoi(optarg); break; case 'c': cpu = atoi(optarg); break; case 'i': per_ip = atoi(optarg); break;
         case 'l': p99lim = atof(optarg); break;
+        case 'O': g_off = atoll(optarg); break;
+        case 'S': { char *cm = strchr(optarg, ','); struct in_addr a; if (cm) *cm = 0; if (!inet_pton(AF_INET, optarg, &a)) return 64; src_base = ntohl(a.s_addr); src_count = cm ? atoi(cm + 1) : 1; if (src_count < 1) src_count = 1; src_mode = 2; break; }
         default: fprintf(stderr, "usage: see top of loadgen.c\n"); return 64; }
     if (n_target <= 0) { fprintf(stderr, "need -n N\n"); return 64; }
     if (cpu >= 0) { cpu_set_t s; CPU_ZERO(&s); CPU_SET(cpu, &s); sched_setaffinity(0, sizeof s, &s); }
@@ -208,6 +215,9 @@ int main(int argc, char **argv) {
     if (rl.rlim_cur < rl.rlim_max) { rl.rlim_cur = rl.rlim_max; setrlimit(RLIMIT_NOFILE, &rl); getrlimit(RLIMIT_NOFILE, &rl); }
     if ((long)rl.rlim_cur < n_target + 64) fprintf(stderr, "warning: RLIMIT_NOFILE=%ld < N+64; expect EMFILE (raise with ulimit -n / prlimit)\n", (long)rl.rlim_cur);
     if (!nports) { fprintf(stderr, "bad -p\n"); return 64; }
+    if (!src_mode && !strncmp(host, "127.", 4)) src_mode = 1;   /* loopback target: spread sources over 127.1.x.y */
+    { double cap = (double)nports * (src_mode == 1 ? (n_target + per_ip - 1) / per_ip : src_mode == 2 ? src_count : 1) * 17000;
+      if (n_target > cap) fprintf(stderr, "warning: N=%ld exceeds ~17000 per (source address, dest port) pair x pairs = %.0f; add -p ports or -S addresses\n", n_target, cap); }
     dst.sin_family = AF_INET; inet_pton(AF_INET, host, &dst.sin_addr);
     cl = calloc(n_target, sizeof *cl); hist = calloc(HBUCKETS, 4);
     ep = epoll_create1(0);
@@ -295,11 +305,11 @@ int main(int argc, char **argv) {
     printf("RESULT {\"n\":%ld,\"streaming\":%ld,\"failed\":%ld,\"refused\":%ld,\"timeout\":%ld,\"timeout_connecting\":%ld,\"timeout_headers\":%ld,\"addr\":%ld,\"emfile\":%ld,\"other_err\":%ld,"
         "\"dropped\":%ld,\"short_clients\":%ld,\"badstatus\":%ld,\"window_s\":%d,\"upd_min\":%ld,\"upd_avg\":%.3f,\"upd_max\":%ld,"
         "\"late_p50_ms\":%.3f,\"late_p90_ms\":%.3f,\"late_p99_ms\":%.3f,\"late_p999_ms\":%.3f,\"late_max_ms\":%.3f,\"late_min_ms\":%.3f,\"updates\":%llu,\"upd_per_s\":%.0f,"
-        "\"srv_clients_max\":%lld,\"srv_cpu_pct\":%.2f,\"srv_rss_kb\":%ld,\"srv_rss_idle_kb\":%ld,\"srv_rss_peak_kb\":%ld,\"srv_hwm_kb\":%ld,"
+        "\"win_open_us\":%lld,\"win_close_us\":%lld,\"clock_offset_us\":%lld,\"srv_clients_max\":%lld,\"srv_cpu_pct\":%.2f,\"srv_rss_kb\":%ld,\"srv_rss_idle_kb\":%ld,\"srv_rss_peak_kb\":%ld,\"srv_hwm_kb\":%ld,"
         "\"gen_cpu_pct\":%.2f,\"gen_busy_max_ms\":%.3f,\"connect_to_headers_max_ms\":%lld,\"intact\":%s,\"held\":%s}\n",
         n_target, n_streaming, n_failed, err_refused, err_timeout, to_conn, to_hdr, err_addr, err_emfile, err_other, n_dropped, short_clients, n_badstatus,
         window_s, cnt_s ? min_upd : 0, cnt_s ? sum_upd / cnt_s : 0, max_upd, p50 / 1e3, p90 / 1e3, p99 / 1e3, p999 / 1e3,
         late_max == INT64_MIN ? -1 : late_max / 1e3, late_min == INT64_MAX ? -1 : late_min / 1e3, (unsigned long long)hist_n, hist_n / wall,
-        srv_clients_max, srv_cpu, srv_rss1, rss_idle, srv_rss_peak, srv_hwm1, gen_cpu, busy_max / 1e3, hdr_wait_max, intact ? "true" : "false", held ? "true" : "false");
+        (long long)win_open, (long long)win_close, (long long)g_off, srv_clients_max, srv_cpu, srv_rss1, rss_idle, srv_rss_peak, srv_hwm1, gen_cpu, busy_max / 1e3, hdr_wait_max, intact ? "true" : "false", held ? "true" : "false");
     return held ? 0 : intact ? 1 : 2;
 }
