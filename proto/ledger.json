@@ -5290,23 +5290,6 @@
     "checked": "2026-12-10 22:57"
    }
   },
-  "mayaz:bias/aarch64@proof": {
-   "status": "pass",
-   "inputs": "d7b8c7d1050b9618a9e2dceaff82eac9eae80df8722e2627f53cfdc8ebbc496b",
-   "laws": {
-    "worked_example": {
-     "about_cell": false
-    },
-    "law_aarch64": {
-     "about_cell": true
-    }
-   },
-   "law_label": "draft",
-   "earns": [
-    "proof-footprint"
-   ],
-   "checked": "2026-12-10 23:53"
-  },
   "mayaz:bias/law@ratify": {
    "status": "fail",
    "label": "draft",
@@ -5415,6 +5398,23 @@
      ]
     }
    }
+  },
+  "mayaz:bias/aarch64@proof": {
+   "status": "pass",
+   "inputs": "d7b8c7d1050b9618a9e2dceaff82eac9eae80df8722e2627f53cfdc8ebbc496b",
+   "laws": {
+    "worked_example": {
+     "about_cell": false
+    },
+    "law_aarch64": {
+     "about_cell": true
+    }
+   },
+   "law_label": "draft",
+   "earns": [
+    "proof-footprint"
+   ],
+   "checked": "2026-12-10 23:59"
   }
  },
  "history": [
