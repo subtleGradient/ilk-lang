@@ -43,6 +43,11 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
                  columns are host code only; `ilk build` runs `python _<graph>.py GOLDEN OUT` and embeds OUT/pkg/
                  (the Core ML package, without weights) and OUT/graph.txt in the library, which writes the weights
                  itself at run time. The build checks that file against the one coremltools wrote (OUT/weight.bin).
+  machine-code packages (2026-12-11, for the experiments AGENTS.md exempts from the C99 rule: hello, tick): a package
+                 with no impl/c99/ folder at all, whose every cell is a listing-only cell, aligns without the base tier.
+                 It has no fallback: each column runs only where a CPU tier holding its listing is used, so check,
+                 bounded and build happen on such a host (aarch64: cake). Any .c or .s in the package makes it an
+                 ordinary package again, and then impl/c99/ is required as always.
   impl/<tier>/README.md and other docs are ignored; a tier with no sources is declared but empty (e.g. ane).
   impl/<tier>/<col>.ilk.<isa>.htm is the cell's machine-code listing (design: proto/notes/ilk-mc-listing-design.md;
                  written by `ilk list --accept`, read by `ilk words`). The file format and the A64 table
@@ -295,6 +300,7 @@ class Program:
     tiers: dict = field(default_factory=dict)
     errors: list = field(default_factory=list)
     uses: list = field(default_factory=list)    # the shared packages (Programs) it imports columns from (@uses)
+    machine_code: bool = False                  # no impl/c99/ and every cell a listing (the docstring: machine-code packages)
 
     @property
     def spec(self):
@@ -555,7 +561,12 @@ def discover(prog: Program):
                 continue
             by[stem].impls[d.name] = Impl(d.name, [f], "asm", listing=True)
     if BASE not in prog.tiers:
-        prog.errors.append(f"impl/{BASE}: missing (the base tier is required)")
+        cells = [i for c in prog.columns for i in c.impls.values()]
+        if cells and all(i.listing for i in cells) and all(c.impls for c in prog.columns):
+            prog.machine_code = True       # a machine-code package: no impl/c99/, every cell a listing (docstring)
+            prog.tiers[BASE] = Tier(BASE, impl / BASE, "base", [], "", [])
+        else:
+            prog.errors.append(f"impl/{BASE}: missing (the base tier is required)")
     rank = {"base": 0, "cpu": 1, "device": 2, "empty": 3}
     prog.tiers = dict(sorted(prog.tiers.items(), key=lambda kv: (rank[kv[1].kind], kv[0])))
 
@@ -745,7 +756,7 @@ def align(prog: Program) -> list[str]:
             if t not in c.tiers:
                 errs.append(f"column {c.name} (spec.ilk:{c.line}): missing \\{t}")
         hosted = any(i.kind == "host" for i in c.impls.values())
-        if BASE not in c.impls and not hosted:
+        if BASE not in c.impls and not hosted and not prog.machine_code:
             errs.append(f"column {c.name}: no impl/{BASE}/{c.name}.c (the base tier is complete; only a device "
                         f"tier's host code may stand without it)")
     return errs

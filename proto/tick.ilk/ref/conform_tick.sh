@@ -16,11 +16,11 @@ fi
 out=${OUT:-$here/results/tick-$(hostname -s)-$(uname -m)}
 mkdir -p "$out"
 ulimit -n "$(ulimit -Hn)"
-tmp=$(mktemp -d); trap 'kill $srv 2>/dev/null; rm -rf "$tmp"' EXIT
+srv=; tmp=$(mktemp -d); trap 'kill $srv 2>/dev/null; rm -rf "$tmp"' EXIT
 lst=$root/proto/tick.ilk/demo/tick.linux.ilk.a64.htm
-grep -c '^mov x17, #65536$' "$lst" | grep -qx 1 || { echo "conform_tick: the cap line is not unique"; exit 2; }
+grep -c '^mov x17, #0x10000$' "$lst" | grep -qx 1 || { echo "conform_tick: the cap line is not unique"; exit 2; }
 mkdir "$tmp/demo" && ln -s "$root/proto/tick.ilk/impl" "$tmp/impl"     # the cells' src paths are relative
-sed 's/^mov x17, #65536$/mov x17, #100/' "$lst" > "$tmp/demo/tick.linux.ilk.a64.htm"
+sed 's/^mov x17, #0x10000$/mov x17, #100/' "$lst" > "$tmp/demo/tick.linux.ilk.a64.htm"
 python3 "$root/ilk/ilk.py" fmt "$tmp/demo/tick.linux.ilk.a64.htm" >/dev/null &&     # the prologue names the viewer by path
 python3 "$root/ilk/ilk.py" elf "$tmp/demo/tick.linux.ilk.a64.htm" "$tmp/tick-cap100" >/dev/null || { echo "conform_tick: cap build failed"; exit 2; }
 
