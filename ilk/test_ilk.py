@@ -509,6 +509,19 @@ class ConsumerCheck(unittest.TestCase):
         self.assertEqual(bind["scaled_gemm"], "c99", "no faster tier has it: c99")
         self.assertEqual(bind["gemm"], next(t for t in ilk.cpu_chain(prog) if prog.col("gemm").impl(t)))
         self.assertEqual(set(led["packages"]), {"scaled"})
+        # a cell measured slower than c99 is held out of builds: by this platform's verdict, or without one another's
+        c, t = prog.col("gemm"), bind["gemm"]
+        if t != "c99":
+            slow, rec = {"words": ilk.cell_words(c.impl(t)), "verdict": "slower"}, led["cells"][ilk.lkey(c, t)]
+            rec["speed"] = slow
+            self.assertNotEqual(ilk.binding(prog, led)["gemm"], t)
+            rec["speed"] = dict(slow, verdict="not slower")
+            led["cells"][ilk.lkey(c, t).rsplit("@", 1)[0] + "@elsewhere"] = {"speed": slow}
+            self.assertEqual(ilk.binding(prog, led)["gemm"], t, "this platform's own measurement decides")
+            del rec["speed"]
+            self.assertNotEqual(ilk.binding(prog, led)["gemm"], t)
+            slow["words"] = "an older cell"
+            self.assertEqual(ilk.binding(prog, led)["gemm"], t, "a verdict for other contents holds nothing")
 
 
 @unittest.skipUnless(shutil.which("gcc") and not ilk.DARWIN, "needs gcc (ELF)")
