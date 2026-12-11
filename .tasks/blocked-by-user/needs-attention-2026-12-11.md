@@ -14,3 +14,21 @@ Blocker ID: `task-needs-attention-2026-12-11`
 - [ ] `task-ilk-gold-recheck` (a time, not a decision): say when gold can be busy for a while. Every gold record is out of date, its published binaries
   still hold the old `softmax`, and the `agx` version of the new `softmax` has never run. It would use the CPU and GPU through `tools/gold-slot`.
 - [ ] Optional, the listing viewer for files opened outside a checkout: push the repo and a tag `mc-v1` on a commit at or after `a94057a`.
+
+- [ ] `task-tick-baseline` / `task-tick-renegade`: kernel tuning that needs root. Nothing is blocked; every number so far was measured without it and says so.
+  Each result will be re-run once these are in (say "retick tuned"). Exact commands, with how to undo them:
+
+  On **renegade** (`ssh renegade.local`; defaults seen 2026-12-11: governor `ondemand`, `tcp_mem` 46848 62466 93696 pages = 366 MB for ALL tcp
+  sockets, `somaxconn` 4096, hard `nofile` 524288, which is enough, so file limits need nothing):
+  ```sh
+  for c in /sys/devices/system/cpu/cpu[0-3]/cpufreq/scaling_governor; do echo performance | sudo tee $c; done   # undo: echo ondemand
+  sudo sysctl -w net.ipv4.tcp_mem='300000 400000 500000'      # ~2 GB of the 4 GB; undo: sysctl -w net.ipv4.tcp_mem='46848 62466 93696'
+  sudo sysctl -w net.core.somaxconn=65535 net.ipv4.tcp_max_syn_backlog=65535   # undo: 4096 and 2048 (check the old values first: sysctl net.ipv4.tcp_max_syn_backlog)
+  ```
+  On **tosh** (extra source addresses on the link, so one generator can open more than ~17 000 connects per destination port;
+  without them the generator instead uses several server ports, which is what ran). Only needed past ~130 000 clients on 8 ports:
+  ```sh
+  for i in $(seq 101 108); do sudo ip addr add 10.42.0.$i/24 dev enp0s31f6; done     # undo: sudo ip addr del 10.42.0.$i/24 dev enp0s31f6
+  ```
+  then `SRC_ARGS="-S 10.42.0.101,8" proto/tick.ilk/baseline/ramp-remote.sh ...`.
+  Also done on tosh without root: `~/.ssh/known_hosts` gained renegade's host key (`10.42.0.184`) so tosh can ssh there.
