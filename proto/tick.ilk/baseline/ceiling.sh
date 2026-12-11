@@ -9,8 +9,8 @@ ulimit -n 524288
 N=${1:-20000}; P=${2:-1000}; SC=${3:-4,5,6,7}
 echo "load before: $(cut -d' ' -f1-3 /proc/loadavg)"
 PIDS=(); PL=""; i=0
-for c in ${SC//,/ }; do taskset -c $c $O/trivial_server $((18090+i)) $P & PIDS+=($!); PL+="${PL:+,}$((18090+i))"; i=$((i+1)); done
+for c in ${SC//,/ }; do taskset -c $c $O/trivial_server $((27090+i)) $P & PIDS+=($!); PL+="${PL:+,}$((27090+i))"; i=$((i+1)); done
 sleep 0.5
-taskset -c 2 $O/loadgen -p $PL -n $N -r 5000 -d 6 -w 2 -c 2 -l 100000 || true
+taskset -c 2 $O/loadgen -p $PL -n $N -r ${RATE:-2000} -d 6 -w 2 -c 2 -l 100000 || true
 echo "load after: $(cut -d' ' -f1-3 /proc/loadavg)"
 kill ${PIDS[@]}

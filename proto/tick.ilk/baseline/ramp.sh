@@ -7,7 +7,7 @@
 set -u
 B=$(cd "$(dirname "$0")" && pwd); O=$B/out; mkdir -p $O
 RT=$1; STEPS=$2; shift 2
-SRV_CPUS=${SRV_CPUS:-0,1}; GEN_CPU=${GEN_CPU:-3}; WINDOW=${WINDOW:-10}; RATE=${RATE:-2000}; PORT=${PORT:-18080}
+SRV_CPUS=${SRV_CPUS:-0,1}; GEN_CPU=${GEN_CPU:-3}; WINDOW=${WINDOW:-10}; RATE=${RATE:-2000}; PORT=${PORT:-27080}   # not 18080: another lane's server was found there on 2026-12-11 and a ramp measured the wrong server
 cc -O2 -Wall -o $O/loadgen $B/loadgen.c || exit 1
 # Limits, the right way: the soft RLIMIT_NOFILE may be raised by the user up to the hard limit (here 524288,
 # and fs.nr_open caps that); no root needed. Both server and generator inherit it. Ports: sources are spread over
@@ -19,6 +19,7 @@ for N in $STEPS; do
   L0=$(cut -d' ' -f1 /proc/loadavg)
   PORT=$PORT taskset -c $SRV_CPUS "${CMD[@]}" 2>$O/$RT-server.err & S=$!
   sleep 1
+  if ! kill -0 $S 2>/dev/null || ! ss -ltn "sport = :$PORT" | grep -q LISTEN || [ "$(ss -ltnp "sport = :$PORT" | grep -c "pid=$S,")" != 1 ]; then echo "server $S is not the listener on :$PORT; refusing to measure"; cat $O/$RT-server.err | head -3; kill $S 2>/dev/null; exit 3; fi
   taskset -c $GEN_CPU $O/loadgen ${GEN_ARGS:-} -p $PORT -n $N -r $RATE -d $WINDOW -w 3 -P $S -c $GEN_CPU > $O/$RT-$N.out 2>$O/$RT-$N.err; rc=$?
   L1=$(cut -d' ' -f1 /proc/loadavg)
   RES=$(grep '^RESULT ' $O/$RT-$N.out | sed 's/^RESULT //')
