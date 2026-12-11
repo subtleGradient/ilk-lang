@@ -29,34 +29,35 @@ and committed. The proof is the first test of the binding in `law_aarch64` and o
 
 ## Evidence (2026-12-11)
 
-**Started 01:35:35, first `lean-ok` 01:50:18, ended 02:0X (EST).** Times are `date` on gold. No token count was recorded.
+**Started 01:35:35, first `lean-ok` 01:50:18, ended 02:04 (EST).** Times are `date` on gold. No token count was recorded.
 
 **Reached: `proved (draft law)`** for `dllm:gather/aarch64`: footprint, functional, return and stack together, for every input
 that meets `pre`. Missing: `swept`, `golden`; the law is still `draft`, so the label can't be `proved`. No limit of the retro's
 last column was crossed, and the law was not changed.
 
-- `ilk prove proto/dllm.ilk --col gather --fresh`: `lean-ok`, `earns: proved (draft law)`, on cake (2.7 s) and on tosh (5.1 s),
-  under the subset gate, with no finding.
+- `ilk prove proto/dllm.ilk --col gather --fresh`: `lean-ok`, `earns: proved (draft law)`, on cake (2.6 s) and on tosh (6.2 s),
+  under the subset gate, with no finding. `ilk status`: `lean pass · earns proof-footprint, proof-functional`.
 - `#print axioms law_aarch64_proof`: `propext`, `Quot.sound`.
-- `ilk prove proto/mayaz.ilk --col bias` on cake on this tree: `lean-ok` (10.3 s). The library was only added to, so its record
-  was void and is refreshed in the ledger. `ilk/lean/test/run.sh` and `bias_mutants.py` on tosh: pass, BIASMUT.
+- `ilk prove proto/mayaz.ilk --col bias --fresh` on cake on the final tree: `lean-ok` (12.5 s with cake at load 14; 10.3 s earlier). The library was only added to, so its record
+  was void and is refreshed in the ledger. `ilk/lean/test/run.sh` on tosh: pass. `bias_mutants.py` on tosh: 8 of 8 rejected as before.
 - [The proof](../proto/dllm.ilk/impl/aarch64/gather.ilk.lean), [the mutant test](../ilk/lean/test/gather_mutants.py).
 
 ### Prediction against actual
 
 | | `bias` | predicted | actual | does not scale if |
 |---|---:|---:|---:|---:|
-| proof lines (`wc -l`, comments included) | 1,152 | 500 (400 to 650) | **684** | > 800 |
-| proof lines per block | 89 (13 blocks) | 50 (10 blocks) | **68** (10 blocks) | > 80 |
+| proof lines (`wc -l`, comments included) | 1,152 | 500 (400 to 650) | **688** | > 800 |
+| proof lines per block | 89 (13 blocks) | 50 (10 blocks) | **69** (10 blocks) | > 80 |
 | new library lemmas | 197 | 5 (0 to 10) | **9**, and 1 definition (87 lines) | > 20 |
 | admissions (encodings, tactics) | 34, 9 | 0, 0 | **0, 0** | any |
-| proof time | at least 96 min | 45 min | **15 min** to the first `lean-ok`, 1 of them waiting; PROOFMIN min to this text | > 90 min |
-| whole cell: listing, law, bounded run, proof | about 120 min | 75 min | **about WHOLEMIN min** (16 + 7 + PROOFMIN, from the three tasks) | > 120 min |
-| check on an idle cake | 10 s | 5 s | **2.7 s** (load 2.5 on 10 cores) | > 10 s |
+| proof time | at least 96 min | 45 min | **15 min** to the first `lean-ok`, 1 of them waiting; 29 min to this text, 5 of them waiting | > 90 min |
+| whole cell: listing, law, bounded run, proof | about 120 min | 75 min | **about 52 min** (16 + 7 + 29, from the three tasks) | > 120 min |
+| check on an idle cake | 10 s | 5 s | **2.7 s** (load 2.5 on 10 cores; 2.6 s at load 9) | > 10 s |
 
-The line count is over the predicted range and under the limit. 577 of the 684 lines are neither blank nor comment; 31 theorems,
-16 definitions. The 12 rule lists, which the subset gives no way to name, are 96 lines; each block's statement repeats nine sizes.
-The proof was written once and not trimmed.
+The line count is over the predicted range and under the limit. Of the 688 lines, 98 are comment and 70 blank, which leaves 520;
+31 theorems, 16 definitions. The ten blocks' rule lists, which the subset gives no way to name, are 80 of those lines, and each
+block's statement repeats nine sizes. The proof was written once and not trimmed; the only later edit wrapped four lines
+longer than 120 characters, which added four.
 
 ### Where the time went
 
@@ -66,12 +67,14 @@ The proof was written once and not trimmed.
 | **waiting:** the placeholder on cake, to see the tool work | 01:37:40 to 01:38:06 |
 | the rest of `bias`'s proof (its loops and loads); design the cuts, the invariants and the case split on R | to 01:45:06 |
 | library additions, then the proof's first draft (682 lines) | to 01:48:40 |
+| **waiting:** a run lost to `timeout`, which cake does not have | 01:48:40 to 01:48:48 |
 | first run on cake: one error, an `omega` goal in `row_head`; `row_starts` added; second run passes | 01:48:51 to 01:50:18 |
 | mutant test written and run, 4 of 4 as expected on the first run | to 01:53:23 |
-| `bias` on cake, `gather` fresh on tosh, axioms, library tests, `bias`'s mutants | to 01:58 |
-| README, this text | to the end |
+| `bias` on cake, `gather` fresh on tosh, axioms, library tests | to 01:56:18 |
+| README, follow-up tasks, this text; four long lines wrapped and every check run again on the final tree | to the end |
 
-Waiting on remote runs, all told: about 3 minutes (each run 10 to 30 s). Lean ran the proof twice before it passed.
+Waiting on remote runs, all told: about 5 minutes (each run 10 to 50 s), not counting `bias`'s mutants, which ran for
+6 minutes on tosh beside the other work. Lean ran the proof twice before it passed.
 
 ### The mutants
 
