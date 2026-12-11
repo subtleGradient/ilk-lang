@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# lane deploy [COMMIT]: put one commit's proto/amtflow and proto/amtstream on tosh at ~/ilk-lanes/amtflow-elastic/code-<sha> (never
+# the loop's ~/amtflow-loop), and ~/ilk-lanes/amtflow-elastic/m3e -> it. lane dev: the working tree, to .../dev, for tests.
+set -euo pipefail
+cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"; R=ilk-lanes/amtflow-elastic
+if [ "$1" = dev ]; then
+  ssh tosh "mkdir -p ~/$R/dev/proto"; rsync -az --exclude __pycache__ --exclude receipts --exclude sample proto/amtflow proto/amtflow.ilk proto/amtstream tosh:$R/dev/proto/; exit
+fi
+C=$(git rev-parse --short "${2:-HEAD}")
+git archive --format=tar "$C" proto/amtflow proto/amtflow.ilk proto/amtstream | ssh tosh "mkdir -p ~/$R/code-$C && tar -x -C ~/$R/code-$C && ln -sfn code-$C ~/$R/m3e && echo $C > ~/$R/code-$C/COMMIT && echo tosh: m3e -\> code-$C"

@@ -55,3 +55,22 @@ All three entries below were written on 2026-12-10 while [GOVERNING.md](GOVERNIN
 - **Reporting:** verdicts.py reports both readings side by side. A cell where they support different outcomes is EXPLORATORY.
 - **Reason:** a 0.14 % change of scale should not count as a structural difference between kinds. The scaled-box run separates the scale from the shape.
 - **Seen:** smoke runs only (primary stratum, N 192, seeds 0 and 1, up to about 3 τ0). No campaign run with core lines at 0.05 τ0 existed when this was written.
+
+## A-006 (2026-12-11, 01:12 EST): level M3e joins as a secondary stratum
+
+**The choice was frozen before any proton run. This entry was written after the first proton results.** [elastic/FREEZE.md](elastic/FREEZE.md) was committed (`d82fd78`, 2026-12-10 22:30) when only exact solutions, the four-roll mill, a 2D vortex pair, a vortex ring and `n` had been run in the elastic medium. By the time of this entry, `p` and `p_med` had been run with the frozen choice and seen: at 10 τ0 the proton keeps 33 % of its kinetic energy and the neutron 27 %, and all three knots stop reading as a trefoil between 2 and 3.5 τ0 (core lines every 0.5 τ0).
+
+- **Before** (PREREG §2): level M3 = "M2 plus his Maxwell elastic stress", secondary, at A1 and A2. It was withheld because its stress turned unphysical.
+- **After:** level M3 is replaced by **M3e**, stratum (M3e, R1, A2), secondary:
+  - incompressible flow whose only force besides pressure is his Maxwell stress, σ + t_r σ̂ = 2μ_s t_r D, with μ_s = ρ_τ v_s² and t_r = r_e/c, and σ̂ the lower-convected rate (the exact rate of the Almansi strain he names, CM l.764);
+  - no solvent viscosity, no throttle, no limiter, no stress diffusion;
+  - amplitude A2 only. M3 at A1 is not run. The four other readings of the time derivative stay a declared spread in [ELASTIC.md](ELASTIC.md), not strata.
+- **What is EXPLORATORY:** the p–n energy split (33 % against 27 %) and everything else in [ELASTIC.md](ELASTIC.md) that compares `p` with `n`. It was seen before this entry and cannot carry a verdict. So is the size-against-shape test on the wave equation alone (`elastic/sizeshape.py`).
+- **What can carry a verdict:** only claims decided by the runs listed here, made after this entry, under the unchanged thresholds, metrics and controls of PREREG (with A-005). With one seed per kind, PREREG §10 allows at most grade D, an observation.
+- **Runs:** horizon 10 τ0, CFL 0.4 on flow plus elastic wave speed. At N 144, seed 0: `n`, `p`, `p_med`, `p_med` in the scaled box (A-005), the chaos twins of `n` and `p`, and the mirrors `n_bar`, `p_bar`. Ladder: `n` and `p` at N 96 (smoke only, 2.9 cells per σ) and N 192. The N 192 pair is recorded at the hero tier, with his strain and stress fields added.
+- **Instruments:** the campaign's own, unchanged, with two definitions this medium needs, fixed here before the runs:
+  1. `eps` is the energy lost to Maxwell relaxation, μ_s/(2 t_r) ∫(tr C − 3) dV, because there is no viscosity. The energy check counts the stored elastic energy μ_s/2 ∫(tr C − 3) dV.
+  2. The core tracker scales its threshold by the width a spreading core should have. At M0–M1 that is σ² + 4νt. Here the linear wave equation gives exactly σ² + 4 v_s² t_r [t − t_r(1 − e^(−t/t_r))], with nothing to tune.
+- **Where:** N 144 and 192 on one GPU (tosh), so that twins and mirrors compare like with like; N 96 on its CPU. Same code, float32.
+- **Solver identity:** run from its own lane at its own commit. The campaign's deployed solver and its pinned files are untouched.
+- **Reason:** it is his own medium at his own speed limit, and it can be computed reliably ([ELASTIC.md](ELASTIC.md)).
