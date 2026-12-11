@@ -1,0 +1,20 @@
+# max: graded by behaviour (graders.py). start and ref are H2 text; every variant gets them re-rendered.
+kind = "author"
+cell = "max"
+text = """
+Write a function that returns the larger of its two arguments, as signed 64-bit numbers.
+
+Arguments arrive in registers 0, 1, 2, ... (64-bit) and the result goes in register 0. You may change registers 0-17 and vector registers 0-7 and 16-31, and nothing else.
+"""
+start = '''
+ret
+'''
+ref = '''
+cmp x0, x1
+csel x0, x0, x1, ge
+ret
+'''
+
+[grade]
+kind = "cell"
+fn = "max"

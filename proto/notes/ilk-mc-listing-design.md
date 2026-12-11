@@ -196,7 +196,7 @@ that belongs to [task-ilk-mc-track](../../.tasks/task-ilk-mc-track.md).
   rendered from the build (with notes carried over), so the drift reads as a listing diff.
   `ilk list --accept PKG [--col C] [--tier T]` writes the new listing for review in `git diff`. A cell with no
   listing counts as drift in every ISA that has a table; for now that is only `a64`.
-- **Hashes.** The listing file enters neither the cell hash nor the unit hash (`DOC_EXT`). Under the gate its words
+- **Hashes.** *(Superseded for the cell hash on 2026-12-10, see §12: a listed assembly cell's hash now covers its listing's words.)* The listing file enters neither the cell hash nor the unit hash (`DOC_EXT`). Under the gate its words
   are a function of the hashed source and the build identity, and notes are not behaviour. The proof identity takes
   its words and its annotations, each with the index of the word it binds to, from the listing. This replaces "the
   annotations with their DWARF-bound addresses" in the multi-file note's §6. The key `@words-<16 hex>` is
@@ -288,3 +288,39 @@ is theirs. Everything else above is decided.
   so a later viewer change takes a new tag (`mc-v2`) and one rewritten prologue line per listing.
 - **Not done here:** a hover for a branch target's address, side-by-side diff view, the LSP. A word the table does
   not know shows as raw hex with no mnemonic until the roundtrip task grows the table.
+
+## 12. The gate and listing-only cells as built (task-ilk-mc-track, task-ilk-mc-source, 2026-12-10)
+
+- **Where.** [`ilk/mcgate.py`](../../ilk/mcgate.py) is the gate. `ilk check` and `ilk build` call it right after
+  `write_build`, `ilk prove` before Lean (`prove.listing_gate`, only for packages with a `spec.ilk`), and `ilk list PKG`
+  without flags runs it by hand. It gates the assembly cells of the ISA-table tiers in this host's CPU chain, so an
+  x86-64 host gates nothing. On a refusal it prints the listing diff (committed vs rendered from the build, notes
+  carried) and exits 1.
+- **Accept.** `ilk list PKG [--col C] --accept` writes the listings. It is the old `ilk list`, which still needs an
+  AArch64 Linux host, because only the ELF has the `$x`/`$d` marks. Plain `ilk list` now only compares.
+- **Mach-O.** Mach-O has no symbol sizes and no mapping symbols. The gate takes the words from the cell's symbol to the
+  next symbol of its section. It requires the listing's words as a prefix, and the rest must be alignment fill: `nop`
+  (`d503201f`) or zero. Measured on cake: all eight cells' Mach-O words equal their ELF-made listings, followed only
+  by `nop` fill (1 to 15 words, up to the next 64-byte cell). So §1's claim that ELF and Mach-O words are identical
+  holds for every cell, and no `<col>.macos.ilk.a64.htm` is needed. Kinds are not checked on Mach-O.
+- **Hash rule 2.** A listed assembly cell (a `.s` with a listing, or a listing-only cell) hashes its listing's
+  words and code/data kinds, plus the shared `_abi.inc`, in place of its source closure. Notes and annotations are
+  left out. The gate guarantees that these are the built words. So a comment edit no longer voids evidence, and a
+  `.s` cell and a listing-only cell with the same words have the same hash: `ee1a314d7a73f1d1` for
+  `mayaz:bias/aarch64@darwin-arm64` both ways, on cake. The unit hash still reads the `.s` bytes; it stays as it was.
+  Cost: every listed cell's earlier records are stale until rechecked. That includes the `bounded` record of
+  bias/aarch64 on darwin (513M cases, recorded under the old hash `ade5b4c46ffb9b9e`).
+- **Listing-only cells.** `discover` takes `<col>.ilk.<isa>.htm` with no `<col>.s`/`.c` as `Impl(kind="asm",
+  listing=True)`. It reads the listing at once, so a bad line stops `align` with file:line. `write_build` generates
+  `gen/listing/<col>.<tier>.s` (`.include "_abi.inc"`, `CELL`, `.inst` per code word, `.long` per data word,
+  `ENDCELL`). `.long` keeps the `$d` marks, so `ilk list` would read the same kinds back.
+- **Prologue path.** It is relative to the nearest folder above the listing that holds `ilk/mc/ilk-mc.js`
+  (`mclist.viewer_root`), not to the running tool. ilk packaged in the nix store (cake) otherwise refused every
+  listing. A copied package's listings have to be re-rendered for their new path; the `ilk/test_mcgate.py` fixture
+  does that.
+- **`<ilk-gen>`.** The reader skips `<ilk-gen use="…" …>` and `</ilk-gen>` lines, as `hello_exp.py` does. It does
+  not run generators or check their nesting, and the writer never emits them. Running generators belongs to the golf
+  lab lane.
+- **Git.** `.gitattributes` marks listings `diff=ilk-mc`. With
+  `git config diff.ilk-mc.xfuncname '^(L[0-9]+:|<ilk-(note|inv|region)[ >].*)$'` a hunk header names the nearest
+  label or note. Without that config git diffs them as plain text, which is already one line per word.

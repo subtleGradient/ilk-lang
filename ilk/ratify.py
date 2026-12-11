@@ -33,7 +33,8 @@ Conventions this file defines (RATIFY.md does not say; amend it to match when it
                  literal c of the law, some set holds every value of c-m..c+m inside its domain (m =
                  scope_literal_margin, domain default [0, ∞)).
   xcheck.py      `python3 xcheck.py LAWFILE` (cwd = repo root): runs the Lean law in LAWFILE against rank 2 on the
-                 scope; exit 0 equal, 1 differ, 2 broken; last stdout line is JSON `{"cases": N, ...}`.
+                 scope; exit 0 equal, 1 differ, 2 broken; last stdout line is JSON `{"cases": N, ...}`. ratify
+                 builds IlkLean (`lake build`) and puts lake on PATH before it runs this or any pre/redteam command.
   pre.toml       `[capture] command` prints JSON lines `{"pred": "pre", "args": "<Lean args>"}` (real calls);
                  `[[witness]] pred args`; `[[conjunct]] id` with `reason`, or `violates` (args violating only that
                  conjunct) and `breaks` (a command, exit 0 = the guarded cell or the reference breaks the law).
@@ -300,15 +301,36 @@ class Ctx:
     def sub(self, cmd):
         return (cmd.replace("{dir}", str(self.dir)).replace("{law}", str(self.law)).replace("{pkg}", str(self.pkg)))
 
+    def lean_ready(self, required=True):
+        """Build the IlkLean library once per case -> (lake, env with lake on PATH), or (None, environ) when Lean
+        is absent and not `required`. Every package script (xcheck.py, pre.toml and redteam commands) runs after
+        this, because their drivers `import IlkLean` and `lake env lean` does not build it: on a lane dir with no
+        ilk/lean/.lake build yet, G2/G3 used to fail with "No directory 'IlkLean' or file 'IlkLean.olean'"
+        (task-ilk-flaky-tosh)."""
+        import os
+        lake = prove.find_tool("lake")
+        if not lake:
+            if required:
+                raise RuntimeError("Lean not found (PATH or ~/.elan/bin)")
+            return None, dict(os.environ)
+        env = {**os.environ, "PATH": str(Path(lake).parent) + os.pathsep + os.environ.get("PATH", "")}
+        if not self._lake:
+            b = subprocess.run([lake, "build"], cwd=LEAN_DIR, env=env, capture_output=True, text=True)
+            if b.returncode:
+                raise RuntimeError("building IlkLean failed:\n" + b.stdout + b.stderr)
+            self._lake = lake
+        return lake, env
+
     def run_cmd(self, cmd, timeout=900):
-        env = {**__import__("os").environ, "ILK_PKG": str(self.pkg), "ILK_COL": self.col, "ILK_LAW": str(self.law)}
+        env = {**self.lean_ready(required=False)[1], "ILK_PKG": str(self.pkg), "ILK_COL": self.col,
+               "ILK_LAW": str(self.law)}
         return subprocess.run(self.sub(cmd), shell=True, cwd=REPO, env=env, capture_output=True, text=True,
                               timeout=timeout)
 
     def xcheck(self, lawfile):
         """-> (rc, info dict or None, output) of xcheck.py on a law file."""
         r = subprocess.run([sys.executable, str(self.file("xcheck.py")), str(lawfile)], cwd=REPO,
-                           capture_output=True, text=True, timeout=1800)
+                           env=self.lean_ready(required=False)[1], capture_output=True, text=True, timeout=1800)
         info = None
         for ln in reversed(r.stdout.strip().splitlines()):
             if ln.startswith("{"):
@@ -322,16 +344,7 @@ class Ctx:
     def lean(self, tail, law_text=None, name="ratify"):
         """Run Lean on: prelude, the shared laws, the law in its namespace, `open`, then `tail` (lines).
         -> (rc, output lines of stdout, stderr)."""
-        lake = prove.find_tool("lake")
-        if not lake:
-            raise RuntimeError("Lean not found (PATH or ~/.elan/bin)")
-        import os
-        env = {**os.environ, "PATH": str(Path(lake).parent) + os.pathsep + os.environ.get("PATH", "")}
-        if not self._lake:
-            b = subprocess.run([lake, "build"], cwd=LEAN_DIR, env=env, capture_output=True, text=True)
-            if b.returncode:
-                raise RuntimeError("building IlkLean failed:\n" + b.stdout + b.stderr)
-            self._lake = lake
+        lake, env = self.lean_ready()
         law_text = self.text if law_text is None else law_text
         parts = [prove.PRELUDE.strip()]
         parts += [f.read_text() for f in sorted((self.pkg / "laws").glob("_*" + EXT))]

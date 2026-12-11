@@ -56,9 +56,13 @@ printers in [test/A64Bias.lean](../../test/A64Bias.lean), and the row in
 On an AArch64 Linux host, `python3 ilk/a64cell.py proto/mayaz.ilk bias aarch64 --check` says whether the committed
 cell term still matches the source.
 
+Against hardware: `tools/ilk-remote cake -- ilk/lean/difftest/run.sh` runs every encoding of the table natively on
+cake and compares full post-states ([difftest/README.md](../../difftest/README.md)). An encoding enters `[isa]` in
+`subset.toml` only after it passes, and `ilk/test_ilk.py` requires the table to equal `[isa]`.
+
 ## Trusted, and not
 
-Trusted by a proof: `State.lean`, `Decode.lean`, `Sem.lean` (to be diff-tested against hardware), the words in
+Trusted by a proof: `State.lean`, `Decode.lean`, `Sem.lean` (diff-tested against cake's M4: [difftest/README.md](../../difftest/README.md), admission A-0001), the words in
 `Cell/<Name>.lean` (so the ELF reader in `a64cell.py`, steps 1–3 and 5 of its docstring), Lean's kernel and `Init`.
 Not trusted: everything under `test/`, the printers, the DWARF line table (it only places annotations), `objdump`
 (a cross-check), and Arm's XML check (an audit of the table).
