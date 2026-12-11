@@ -11,10 +11,10 @@ B = int(sys.argv[1]) if len(sys.argv) > 1 else 16
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 800
 T = float(sys.argv[3]) if len(sys.argv) > 3 else 2.0
 tiers = sys.argv[4:] or [None]
-base = {j["id"]: j for j in rung0b.jobs() if j["N"] == N and j["ext"] == "line" and j["case"] == "hM_rc"}
+base = {j["id"]: dict(j, N=N) for j in rung0b.jobs() if j["N"] == 800 and j["ext"] == "line" and j["case"] == "hM_rc"}
 rng = np.random.default_rng(0)
 for tier in tiers:
-    for law in "KTSQIYN":
+    for law in (sys.argv[4].split(',') if False else "KTSQIYN"):
         j0 = next(j for j in base.values() if j["law"] == law)
         jobs = [dict(j0, G=j0["G"] * (1 + 0.01 * rng.standard_normal())) for _ in range(B)]
         lines.run(jobs[:4], T=0.25, tier=tier)                                          # warm
