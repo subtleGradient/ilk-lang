@@ -59,7 +59,7 @@ But the graph has the self-edge, and upstream's `render.collate` pads with posit
 still reference-only, so they cite the `assume` anchor `golden-blind`, which says this.
 
 **Cost on tosh** (load 9 to 21). `xcheck.py` 32 s, after trimming the scope from 85 s. Reach: 67 to 170 s for 38 mutants,
-2.4 core-minutes or so. Reach over all of `ref/spec.py`: 149 mutants, 438 s, 38 survivors, 31 of them in code no clause
+about 3 core-minutes. Reach over all of `ref/spec.py`: 149 mutants, 438 s, 38 survivors, 31 of them in code no clause
 of this law states. A whole `ilk ratify` run: about 3.5 minutes.
 
 **The law changed shape** (8e14863, its own commit). G1 allows a `tier` anchor only in `pre_<T>` and `law_<T>`, and these
@@ -70,7 +70,8 @@ argument. For aarch64 the meaning is the same: Lean proved old `pre` â†” `pre âˆ
 code is. `Lq % 4 = 0` goes beyond the dry run's list: `\cap` itself tags it `(t8103)`, aarch64's old name.
 The proof followed in 4b975b9; on cake it is `footprint-proved` again, with 3/3 cell mutants rejected.
 
-**Tool bugs fixed, each with a test** (none loosens a gate's check). Reach skipped NumPy's `&` and `|`, so it never made
+**Tool bugs fixed** (none loosens a gate's check; all have tests except `{python}` and mutating `hooks.py`, which only
+the bias run exercises). Reach skipped NumPy's `&` and `|`, so it never made
 the mutants the red team had found by hand. It dropped the constants a chosen function reads (`WIN = 64`), never mutated
 `hooks.py`, where `mask_bias` lives, and gave two mutants one id. G1 refused `@intent`'s second quote because it wraps over
 lines. A record made where an anchor was unreadable looked stale on a host that can read it. Commands can say `{python}`.
