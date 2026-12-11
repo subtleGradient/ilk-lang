@@ -169,3 +169,86 @@ Raw scores: [results/2026-12-10-w2-haiku45.jsonl](results/2026-12-10-w2-haiku45.
 - h4 is as lenient as h2 and still cost more in both waves, which points to spelling rather than leniency. A strict h2
   is the direct test.
 - `first try`: h2 21/24, h4 20, h0 18, h1 17, h3 15.
+
+### Local wave (2026-12-11): small open models on cake, isolated, nothing off the LAN
+
+Raw scores: [Qwen3.5-4B](results/2026-12-11-local-qwen35-4b.jsonl), [LFM3-1.7B](results/2026-12-11-local-lfm3-1.7b.jsonl),
+[Qwen3.5-4B, stopped 600 s run, h0 only](results/2026-12-11-local-qwen35-4b-t600-partial.jsonl) (model label
+`qwen3.5-4b-t600`, kept apart), [LFM2.5-1.2B pilot](results/2026-12-11-local-lfm25-1.2b-pilot.jsonl).
+
+**Setup.** One server at a time on cake (M4 mini, 24 GB, shared with other lanes' checks), bound to 127.0.0.1:11500 and
+reached from gold through `ssh -L`; agents ran on gold under `run_wave.py --isolated --base-url http://127.0.0.1:11500/v1`
+with a dummy key. The relay already handled a plain-http localhost URL (the mock-provider proof uses one), so nothing in
+the lab changed. No request was refused for a leak. Servers from nixpkgs, run in the foreground of a nohup shell and
+stopped afterwards; `OLLAMA_NOPRUNE=1`, and nothing in either model store changed.
+
+| model | family | served by | file (sha256) | quant |
+|---|---|---|---|---|
+| `qwen3.5:4b` (4.7B) | Qwen | ollama 0.40.21, 3 slots, ctx 32k | ollama blob `81fb60c7…0490`, 3,389,971,840 B | Q4_K_M |
+| `LiquidAI/LFM3-1.7B-GGUF` rev `b3f2ae5d`, `LFM3-1.7B-Q4_K_M.gguf` | Liquid | llama.cpp (nixpkgs `llama-cpp` 1.1.1) `--jinja`, 3 slots, 16k each | `3793e1e6…93c4`, 1,099,627,808 B | Q4_K_M |
+| `hf.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF:Q4_K_M` (pilot only) | Liquid | ollama | ollama blob `b1b3de11…f4b5`, 730,895,168 B | Q4_K_M |
+
+`qwen3.5:9b` (blob `dec52a44…d37c`) solved the h2/add1 pilot but was not run in a wave, for time. Underdog-Saluki-27B
+lives on an external volume, about 9 GB at IQ2, and was skipped: it would not fit comfortably beside the other lanes' work.
+Nothing was downloaded.
+
+**Pilot (h2, add1).** All three made valid OpenAI tool calls. LFM2.5-1.2B made exactly one call (almost always a
+directory listing) and then claimed `ALL TESTS PASSED` in 9 of 9 packets: it cannot hold an agent loop, which is a
+harness limit, not a syntax result. Only one model needed it, so the single-turn fallback (TASK.md + listing in, whole
+listing out, `./check` fed back) was not built. LFM3-1.7B drove the loop properly (read, edit, `./check`, react to
+errors) but solved 0 of 4 add1 packets in 600 s, so it got the easier mutation tasks instead.
+
+**What ran, and what was cut.** Both waves used all 8 variants and 3 trials; tasks were cut, not trials.
+
+- *Qwen3.5-4B:* add1, insert, max; timeout 1500 s. A first try at the full six tasks with a 600 s timeout was stopped after
+  17 h0 packets: at about 8 tok/s per stream on the shared host, 14 of 17 timed out, so the wall clock was deciding the
+  result. At 1500 s, 58 of 72 packets finished on their own. The other 14 timed out, and they are exactly the 14
+  failures: agents still cycling through parse errors (h0 and h1 on max ran 16-19 checks, past the 15 they were told to
+  stop at). So a failure here means "not solved in 25 minutes of flailing", not "gave up". zero16, sumto and strlen were cut.
+- *LFM3-1.7B:* retval, exitcode; timeout 600 s, at about 10 tok/s per slot. 31 of 48 packets hit the timeout, so for
+  this model success also measures speed.
+
+Qwen3.5-4B, 9 packets per variant (3 tasks x 3 trials); 95% Wilson interval; *agent tokens* is output + reasoning,
+averaged over **all** packets, failures included (they run to the limit), so it is not comparable with waves 1-2:
+
+| variant | solved | 95% | first try | checks | parse errors | agent tokens |
+|---|--:|--:|--:|--:|--:|--:|
+| h2 | 9/9 | 70-100% | 8 | 1.1 | 0.0 | 661 |
+| h2s | 9/9 | 70-100% | 6 | 1.6 | 0.2 | 684 |
+| h4 | 9/9 | 70-100% | 1 | 3.7 | 1.6 | 2859 |
+| h3l | 8/9 | 56-98% | 3 | 2.9 | 1.3 | 2785 |
+| h5 | 7/9 | 45-94% | 5 | 7.1 | 3.1 | 4737 |
+| h1 | 6/9 | 35-88% | 0 | 6.7 | 4.9 | 4271 |
+| h0 | 5/9 | 27-81% | 3 | 11.6 | 9.9 | 5977 |
+| h3 | 5/9 | 27-81% | 2 | 9.0 | 5.9 | 7748 |
+
+By task: every miss is on add1 or max. h0 and h1 solved max 0/3 each (16 and 13 parse errors per packet on
+average); h4, which is h1 with named fields and a lenient reader, solved it 3/3.
+
+LFM3-1.7B, 6 packets per variant (2 tasks x 3 trials), counting the 5 untouched packets (no edit, no `./check`)
+as failures, which `table` leaves out:
+
+| variant | h0 | h1 | h2 | h2s | h3 | h3l | h4 | h5 |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| solved | 1/6 | 3/6 | 3/6 | 1/6 | 1/6 | 3/6 | 3/6 | 3/6 |
+
+retval was 17 of 24 and exitcode 1 of 24 (h2). 95% intervals for 3/6 are 19-81%, so no LFM3 variant is separable from another.
+
+- **Holds, Qwen3.5-4B:** Arm syntax is the one a weak model can use. h2 and h2s together solved 18/18, against 16/27 for the
+  strict non-Arm spellings h0, h1 and h3 (Fisher exact, two-sided, p = 0.001), with far fewer checks and parse errors.
+  The strict reader cost nothing in Arm: h2s matched h2.
+- **Holds, Qwen3.5-4B:** leniency rescues the golfed and field spellings. h3l, h4 and h5 together solved 24/27 against 16/27 for strict
+  h0, h1 and h3 (p = 0.03). The pairwise steps are each too small to settle alone: h3l 8/9 against h3 5/9 (p = 0.29), h4 9/9
+  against h1 6/9 (p = 0.21).
+- **What h3 failures look like** (from the h3.add1.2 log): register letters confused with Arm numbering (`add a0 a0 1`), invented forms
+  (`.add`, `add a b c7`), and strict-reader stops on trailing blank lines or a missing final newline; then the agent
+  wanders until it runs out of checks or time.
+- **h5 did not beat h3l** (7/9, 8/9), despite reading Arm. In both failed logs the agent saw the golfed file and
+  wrote hybrids that neither reader takes: Arm with golf registers (`mov x1, b`, `add x0, #9`), or golf with Arm habits
+  (`add a a 1`, `ADD a b 1`).
+- **Agrees with waves 1 and 2:** h2 is the cheapest, and strict h3 costs the most. With weak models, the cost becomes failure.
+- **Does not hold, or is unknown:** any ordering within LFM3-1.7B; anything about zero16, sumto or strlen for these models; a second
+  Qwen size (9B, piloted only); a model family outside Qwen, Liquid and Claude.
+- **Confounds:** one Qwen model, 9 packets per cell; a host shared with other lanes, so timeouts depend partly on their load; the two
+  Qwen batches (h2, h2s, h3, h3l, h5 first, then h0, h1, h4) ran about 2 h apart; tokens per concept here are o200k,
+  not each model's own tokenizer; Qwen3.5 thinks by default, and was left so.
