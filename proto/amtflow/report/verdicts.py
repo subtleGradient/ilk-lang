@@ -378,23 +378,103 @@ def mirror_residual(m, a, c):
     return np.where((den == 0) & np.isfinite(a) & np.isfinite(c), 0.0, r)
 
 
+def growth_rate(t, y, lo, hi):
+    """Exponential growth rate of y over the amplitude band [lo, hi], up to its first exceedance of hi: (rate, se, n)."""
+    t, y = np.asarray(t, float), np.asarray(y, float)
+    over = np.nonzero(np.isfinite(y) & (y > hi))[0]
+    end = over[0] if len(over) else len(y)
+    k = np.zeros(len(y), bool)
+    k[:end] = True
+    k &= np.isfinite(y) & (y >= lo) & (y <= hi)
+    if k.sum() < 5 or np.ptp(t[k]) <= 0:
+        return None, None, int(k.sum())
+    A = np.vstack([t[k], np.ones(k.sum())]).T
+    coef, res, *_ = np.linalg.lstsq(A, np.log(y[k]), rcond=None)
+    n = int(k.sum())
+    resid = np.log(y[k]) - A @ coef
+    s2 = float(resid @ resid) / max(1, n - 2)
+    se = math.sqrt(s2 / float(((t[k] - t[k].mean()) ** 2).sum()))
+    return float(coef[0]), se, n
+
+
+GROWTH_DEF = ("A31 (written 2026-12-11 before it was applied): after a transient t_tr = 0.5 tau0, take each curve's "
+              "level at t_tr (median over [t_tr, t_tr + 0.25 tau0]) and its saturation level (maximum before the first "
+              "untying for tracker-based metrics, over W otherwise). The common amplitude band is [10 x the larger "
+              "starting level, 0.1 x the smaller saturation level]; it must span at least half a decade. In that band, "
+              "and before each curve first leaves it at the top, fit ln(y) = a + r t for the mirror residual and for "
+              "the chaos control (the largest same-kind |ln m/m'|), with at least 5 samples each. The residual grows "
+              "faster when r_mirror - r_chaos > 2 sqrt(se_m^2 + se_c^2). No band, or too few samples: unknown. "
+              "v2 (added ~02:30 after v1 gave 38/39 unknown for want of a common band): without a band, a residual that "
+              "never grows a decade above its own start is not faster; one that grows >= 1 decade while the chaos "
+              "control does not, is faster; else unknown.")
+
+
+def growth_vs_chaos(t, resid, chaos, t_end=math.inf, t_tr=0.5):
+    """The A31 test (GROWTH_DEF). Returns {fires: True/False/None, rate_m, rate_c, se_m, se_c, band}."""
+    t = np.asarray(t, float)
+    r = np.asarray(resid, float)
+    c = np.nanmax(np.abs(np.atleast_2d(np.asarray(chaos, float))), 0) if chaos is not None and np.size(chaos) else None
+    out = {"fires": None, "rate_m": None, "rate_c": None, "se_m": None, "se_c": None, "band": None}
+    if c is None:
+        return out
+    win = (t >= t_tr) & (t <= t_end)
+    st = (t >= t_tr) & (t <= t_tr + 0.25)
+    if not win.any() or not st.any():
+        return out
+    with np.errstate(all="ignore"):
+        s_m, s_c = np.nanmedian(r[st]), np.nanmedian(c[st])
+        S_m, S_c = np.nanmax(r[win]), np.nanmax(c[win])
+    if not all(np.isfinite([s_m, s_c, S_m, S_c])) or min(s_m, s_c) <= 0:
+        return out
+    lo, hi = 10 * max(s_m, s_c), 0.1 * min(S_m, S_c)
+    out["band"] = [float(lo), float(hi)]
+    out["growth_decades"] = {"mirror": float(math.log10(S_m / s_m)), "chaos": float(math.log10(S_c / s_c))}
+    if hi < lo * math.sqrt(10):
+        # v2 (2026-12-11 ~02:30, after v1 left 38 of 39 rows without a common band): a residual that never grows a
+        # decade above its own start is not growing, so not faster; one that grows a decade or more while the chaos
+        # control does not, is faster. Otherwise unknown.
+        gm, gc = S_m / s_m, S_c / s_c
+        if gm < 10:
+            out["fires"], out["case"] = False, "mirror residual does not grow a decade above its start"
+        elif gc < 10:
+            out["fires"], out["case"] = True, "mirror residual grows >= 1 decade, the chaos control does not"
+        return out
+    rm, sm, _ = growth_rate(t[win], r[win], lo, hi)
+    rc, sc, _ = growth_rate(t[win], c[win], lo, hi)
+    out.update(rate_m=rm, rate_c=rc, se_m=sm, se_c=sc)
+    if rm is None or rc is None:
+        return out
+    out["fires"] = bool(rm - rc > 2 * math.sqrt(sm ** 2 + sc ** 2))
+    return out
+
+
 def mirror_check(m, t, resid, same_lr=None, t_untie=math.inf, tol=1e-3):
-    """§7.4: pass (True / False / None = unknown) from the residual at the start; and the flag 'growing faster than
-    the chaos control' (True / False / None), a reported flag that decides nothing by itself. Tracker-based metrics
-    are judged only up to the first untying."""
+    """§7.4: pass (True / False / None = unknown) from the residual at the start; and 'growing faster than the chaos
+    control' (True / False / None) by GROWTH_DEF. Tracker-based metrics are judged only up to the first untying."""
     t, resid = np.asarray(t, float), np.asarray(resid, float)
     r0 = resid[0] if len(resid) else math.nan
     ok = None if not np.isfinite(r0) else bool(r0 <= tol)
+    g = growth_vs_chaos(t, resid, same_lr, t_end=t_untie if m in TRACKER else math.inf)
+    return ok, g["fires"]
+
+
+def mirror_check_detail(m, t, resid, same_lr=None, t_untie=math.inf):
+    return growth_vs_chaos(t, resid, same_lr, t_end=t_untie if m in TRACKER else math.inf)
+
+
+def mirror_check_old(m, t, resid, same_lr=None, t_untie=math.inf):
+    """The first version of the growth flag (2026-12-11 01:30, superseded): whole-curve log slopes, kept to report
+    the old counts beside the new."""
+    t, resid = np.asarray(t, float), np.asarray(resid, float)
     keep = (t <= t_untie) if m in TRACKER else np.ones(len(t), bool)
-    grows = None
-    if same_lr is not None and np.size(same_lr):
-        ch = np.nanmax(np.abs(np.atleast_2d(np.asarray(same_lr, float))), 0)
-        def rate(y):
-            k = keep & np.isfinite(y) & (y > 0) & (t > 0)
-            return float(np.polyfit(t[k], np.log(y[k]), 1)[0]) if k.sum() >= 4 and np.ptp(t[k]) > 0 else None
-        gm, gc = rate(resid), rate(ch)
-        grows = None if gm is None or gc is None else bool(gm > gc)
-    return ok, grows
+    if same_lr is None or not np.size(same_lr):
+        return None
+    ch = np.nanmax(np.abs(np.atleast_2d(np.asarray(same_lr, float))), 0)
+    def rate(y):
+        k = keep & np.isfinite(y) & (y > 0) & (t > 0)
+        return float(np.polyfit(t[k], np.log(y[k]), 1)[0]) if k.sum() >= 4 and np.ptp(t[k]) > 0 else None
+    gm, gc = rate(resid), rate(ch)
+    return None if gm is None or gc is None else bool(gm > gc)
 
 
 # ------------------------------------------------------------------------------------------------- verdict rows
@@ -422,6 +502,9 @@ def gate(h, ev: StratumEvidence):
     """The reasons that stop any verdict before the rule is applied: None, or a finished row."""
     if ev.instrument_failed:
         return _row(h, ev, "undecided", "instrument_check_failed")
+    if getattr(ev, "mirror_growth_fail", None):                  # PREREG §7.4 as frozen (A31 defines "faster")
+        return _row(h, ev, "undecided", "instrument_check_failed",
+                    detail=f"mirror residual grows faster than the chaos control: {ev.mirror_growth_fail}")
     if not ev.res:
         return _row(h, ev, "undecided", "not_run")
     if ev.negative_control_pass is False and not (ev.reading == "a005" and ev.pmed_scaled_explains):   # A17, A-005

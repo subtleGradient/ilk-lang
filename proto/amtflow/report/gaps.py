@@ -201,7 +201,16 @@ def track(report: Path = HERE, top=60):
         gaps.append({"id": gid, "kind": "ideal", "target": wish, "our_product": None,
                      "status": "not_comparable" if gid in notes and v is None else ("synthetic" if v is None else "partial"),
                      "distance": v, "note": notes.get(gid)})
+    # instrument checks the morning report must read correctly (PREREG §7.4, A30/A31)
+    mt = [r for r in tables["mirror"] if not r["synthetic"]]
+    inst = {"mirror_growth_definition": build.get("mirror_growth_definition"),
+            "mirror_growth": {"new_definition": {str(k): sum(1 for r in mt if r.get("grows_faster_than_chaos") is k) for k in (True, False, None)},
+                              "old_definition": {str(k): sum(1 for r in mt if r.get("grows_old_definition") is k) for k in (True, False, None)}},
+            "strata_failing_mirror_growth": {k: v for k, v in (build.get("mirror_growth_fail") or {}).items() if v},
+            "mirror_precision_test": {k: v["status"] for k, v in (build.get("mirror_precision_test") or {}).items()}}
+    doc_inst = inst
     doc = {"header": P.header(rows=[{"synthetic": p["status"] != "real"} for p in prods]), "products": prods, "gaps": gaps,
+           "instrument_checks": doc_inst,
            "next_runs": missing[:top], "next_runs_total": len(missing), "planned_total": len(plan),
            "ambiguities": [list(a) for a in S.AMBIGUITIES]}
     (report / "gaps.json").write_text(json.dumps(P._clean(doc), indent=1) + "\n")
@@ -216,6 +225,11 @@ def track(report: Path = HERE, top=60):
                                     for s, c in p["confidence"].items())
         src = f"; real builder needs {p['needs_source']}" if p.get("needs_source") and p["status"] != "real" else ""
         L.append(f"- `{p['product']}`: {p['status'].upper()} (synthetic {sf if sf is None else f'{sf:.0%}'}); missing runs (primary stratum): {mr}{conf}{src}")
+    L += ["", "## Instrument checks", "",
+          f"- mirror residual growing faster than chaos (PREREG §7.4; A31 definition in build.json): new definition "
+          f"{inst['mirror_growth']['new_definition']}, old definition {inst['mirror_growth']['old_definition']} (rows True/False/None)",
+          f"- strata whose PREREG cells read instrument_check_failed for it: {inst['strata_failing_mirror_growth'] or 'none'}",
+          f"- float64 precision test (n/n_bar, p/p_bar at N 96): {inst['mirror_precision_test'] or 'not run yet'}"]
     L += ["", "## Against reality (§8.1)", ""]
     L += [f"- {g['id']} {g['target']}: {g['status']}; distance {g['distance']}; {g['note']}" for g in gaps if g["kind"] == "reality"]
     L += ["", "## Against the ideal (§8.2)", ""]

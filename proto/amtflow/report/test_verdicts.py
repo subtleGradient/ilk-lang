@@ -172,16 +172,29 @@ class Mirror(unittest.TestCase):
         self.assertIsNone(ok)                                                             # unknown, never failed
 
     def test_growth_flag(self):
-        t = np.arange(0, 10, 0.05)
-        chaos = 1e-6 * np.exp(0.5 * t)[None]
-        fast = 1e-7 * np.exp(1.5 * t)
-        slow = 1e-7 * np.exp(0.2 * t)
-        self.assertIs(V.mirror_check("E", t, fast, chaos)[1], True)
-        self.assertIs(V.mirror_check("E", t, slow, chaos)[1], False)
-        self.assertIsNone(V.mirror_check("E", t, slow, None)[1])
-        late = np.where(t < 3, 1e-7, 1e-7 * np.exp(3 * (t - 3)))                          # tracker metric, after untying
-        self.assertIs(V.mirror_check("dmin", t, late, chaos, t_untie=3.0)[1], False)
-        self.assertIs(V.mirror_check("E", t, late, chaos)[1], True)
+        t = np.arange(0, 12, 0.05)
+        sat = lambda y: y / (1 + y / 1e-2)  # noqa: E731   saturating at 1e-2
+        chaos = sat(1e-6 * np.exp(1.0 * t))[None]
+        same = sat(1e-7 * np.exp(1.0 * t))                  # starts lower (round-off), grows at the chaos rate
+        fast = sat(1e-7 * np.exp(2.0 * t))
+        g = V.growth_vs_chaos(t, same, chaos)
+        self.assertIs(g["fires"], False, g)                 # the old whole-curve slope called this "faster"
+        self.assertIs(V.mirror_check_old("E", t, same, chaos), True)
+        self.assertAlmostEqual(g["rate_m"], 1.0, delta=0.1)
+        self.assertIs(V.growth_vs_chaos(t, fast, chaos)["fires"], True)
+        self.assertIsNone(V.growth_vs_chaos(t, same, None)["fires"])
+        flat = np.full(len(t), 1e-7)                        # never grows: not faster (v2)
+        self.assertIs(V.growth_vs_chaos(t, flat, chaos)["fires"], False)
+        grow_alone = sat(1e-7 * np.exp(1.0 * t))
+        self.assertIs(V.growth_vs_chaos(t, grow_alone, np.full((1, len(t)), 1e-6))["fires"], True)   # chaos flat
+        late = np.where(t < 4, 1e-7, sat(1e-7 * np.exp(3 * (t - 4))))
+        self.assertIs(V.mirror_check("dmin", t, late, chaos, t_untie=4.0)[1], False)   # tracker metric: flat until the untying
+
+    def test_growth_fail_gates_every_reading(self):
+        ev = plant(effect=math.log(3.0))
+        ev.mirror_growth_fail = ["w999@N256"]
+        r = V.both_readings(V.h0_verdict, ev)
+        self.assertEqual((r["verdict"], r["reason"], r["exploratory"]), ("undecided", "instrument_check_failed", False))
 
 
 class Rules(unittest.TestCase):

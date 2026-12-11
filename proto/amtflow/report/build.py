@@ -194,6 +194,59 @@ def distance_series(a, b, d):
     return np.asarray(ts), np.asarray([f(A[t], B[t]) for t in ts])
 
 
+def mirror_precision_test(summaries):
+    """The discriminating test for a mirror residual that grows faster than chaos (orchestrator, 2026-12-11): n/n_bar
+    and p/p_bar at N 96 in float32 and float64, with the float64 chaos twins. Smoke runs are used here (an instrument
+    test, not a verdict input). Per stratum: the residual's starting level (median over t in (0, 0.5] tau0) in both
+    precisions, and the float64 residual's growth against the float64 chaos twin by GROWTH_DEF.
+    round-off: the start drops by >= 1e4 with float64 and the float64 residual does not grow faster than chaos.
+    asymmetry: the start drops by < 1e2. Otherwise, or with runs missing: incomplete."""
+    ids = {s["run"]: s for s in summaries if not s["synthetic"]}
+    metrics = ["E", "Z", "H", "w999", "s999", "wmax", "smax", "eps"]
+    out = {}
+    for st in sorted({tuple(r.split(".")[1:4]) for r in ids if r.split(".")[4] == "N96"}):
+        sid = ".".join(st)
+        rows = {}
+        for kind in ("n", "p"):
+            g = lambda ic, var=None: ids.get(S.run_id(ic, st, 96, 0, var))  # noqa: E731
+            b32, m32, b64, m64, c64 = g(kind), g(kind + "_bar"), g(kind, "f64"), g(kind + "_bar", "f64"), g(kind, "f64+chaos")
+            if not all([b32, m32, b64, m64, c64]):
+                rows[kind] = {"status": "incomplete", "missing": [n for n, x in zip(("f32", "f32 mirror", "f64", "f64 mirror", "f64 chaos"),
+                                                                                   (b32, m32, b64, m64, c64)) if not x]}
+                continue
+            per = {}
+            for m in metrics:
+                def res_(a, c):
+                    k = min(len(a["diag"]["t"]), len(c["diag"]["t"]))
+                    return np.asarray(a["diag"]["t"][:k]), V.mirror_residual(m, _series(a, m, k), _series(c, m, k))
+                t32, r32 = res_(b32, m32)
+                t64, r64 = res_(b64, m64)
+                k = min(len(t64), len(c64["diag"]["t"]))
+                ch = np.abs(V.lr_of(_series(b64, m, k), _series(c64, m, k)))
+                with np.errstate(all="ignore"):
+                    s32 = float(np.nanmedian(r32[(t32 > 0) & (t32 <= 0.5)]))
+                    s64 = float(np.nanmedian(r64[(t64 > 0) & (t64 <= 0.5)]))
+                g64 = V.growth_vs_chaos(t64[:k], r64[:k], ch[None])
+                per[m] = {"start_f32": s32, "start_f64": s64, "drop": (s32 / s64) if s64 > 0 else (math.inf if s32 > 0 else None),
+                          "f64_growth": g64}
+            drops = [x["drop"] for x in per.values() if x["drop"] is not None]
+            dmed = float(np.median(drops)) if drops else None
+            faster = [m for m, x in per.items() if x["f64_growth"]["fires"]]
+            if dmed is None:
+                stt = "incomplete"
+            elif dmed < 1e2:
+                stt = "asymmetry"
+            elif dmed >= 1e4 and not faster:
+                stt = "round-off"
+            else:
+                stt = "unclear"
+            rows[kind] = {"status": stt, "median_drop": dmed, "f64_faster_than_chaos": faster, "metrics": per}
+        sts = {r["status"] for r in rows.values()}
+        overall = "asymmetry" if "asymmetry" in sts else "round-off" if sts == {"round-off"} else "incomplete" if "incomplete" in sts else "unclear"
+        out[sid] = {"status": overall, "kinds": rows}
+    return out
+
+
 def stratum_evidence(pool: Pool, st):
     """StratumEvidence of one stratum from REAL runs (None if p and n were never both run), plus its run ids."""
     grids = [N for N in pool.grids(st) if pool.base(st, "p", N) and pool.base(st, "n", N)]
@@ -327,6 +380,12 @@ def stratum_evidence(pool: Pool, st):
     ev.ours_terms = ours
     ev.amendments = sorted({a for s in pool.real if s.get("_st") == st for a in s["meta"]["params"].get("amendments", [])})
     V.finish_evidence(ev)
+    fails = []
+    for r_ in res[-2:]:
+        for m in S.PRIMARY_SCALARS:
+            if r_.mirror_lr.get(m) is not None and V.mirror_check(m, r_.t, r_.mirror_lr[m], r_.same_lr.get(m), r_.t_untie)[1]:
+                fails.append(f"{m}@N{r_.grid}")
+    ev.mirror_growth_fail = fails
     if all(pmed):
         ok, computable = True, False
         for N, pm in zip(fin2, pmed):
@@ -387,12 +446,15 @@ def real_tables(pool: Pool, evs: dict):
                                      hedges_g=V.hedges_g(a, b), hedges_g_ci=list(V.bootstrap(V.hedges_g, a, b, n=500, seed=r.grid))))
                 if r.mirror_lr.get(m) is not None:
                     ok, grows = V.mirror_check(m, r.t, r.mirror_lr[m], r.same_lr.get(m), r.t_untie)
+                    gd = V.mirror_check_detail(m, r.t, r.mirror_lr[m], r.same_lr.get(m), r.t_untie)
+                    old = V.mirror_check_old(m, r.t, r.mirror_lr[m], r.same_lr.get(m), r.t_untie)
                     x = np.asarray(r.mirror_lr[m], float)
                     T["mirror"].append(P.row(sid, r.grid, 1, False, ev.runs, ic="p,n", metric=m,
                                              residual=float(np.nanmax(x)) if np.isfinite(x).any() else None,
                                              residual_t0=float(x[0]) if np.isfinite(x[0]) else None,
                                              **{"pass": ok}, status={True: "pass", False: "failed", None: "unknown"}[ok],
-                                             grows_faster_than_chaos=grows))
+                                             grows_faster_than_chaos=grows, growth=gd, grows_old_definition=old,
+                                             precision_test=(pool.precision or {}).get(sid)))
             for d, D in r.D.items():
                 for kind, key in (("p", "pp"), ("n", "nn")):
                     x = np.asarray(D[key], float)
@@ -491,6 +553,7 @@ def real_F1(ev):
 def assemble(summary_dirs, fallback: Path, out: Path):
     sums = load_summaries(summary_dirs)
     pool = Pool(sums)
+    pool.precision = mirror_precision_test(sums)
     evs = {st: ev for st in pool.strata() if (ev := stratum_evidence(pool, st)) is not None}
     T = real_tables(pool, evs)
     provenance = {}
@@ -562,6 +625,8 @@ def assemble(summary_dirs, fallback: Path, out: Path):
              "converged": {S.stratum_id(s): ev.converged for s, ev in evs.items()},
              "negative_control_pass": {S.stratum_id(s): ev.negative_control_pass for s, ev in evs.items()},
              "pmed_scaled_explains": {S.stratum_id(s): ev.pmed_scaled_explains for s, ev in evs.items()},
+             "mirror_growth_fail": {S.stratum_id(s): ev.mirror_growth_fail for s, ev in evs.items()},
+             "mirror_precision_test": pool.precision, "mirror_growth_definition": V.GROWTH_DEF,
              "products": provenance, "rejected_runs": pool.rejected}
     (out / "build.json").write_text(json.dumps(P._clean(build), indent=1) + "\n")
     print(f"assembled from {len(sums)} runs ({len(pool.real)} usable REAL) into {out}; strata with evidence: {build['strata_with_evidence']}")

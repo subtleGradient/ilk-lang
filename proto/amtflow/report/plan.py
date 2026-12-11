@@ -33,7 +33,7 @@ SWAPS_BOTH = ["X_b", "X_b_R", "X_scale", "X_M"]           # seeds {0, 1}, both d
 SWAPS_BUNDLE = ["X_tw", "X_oval"]                          # A-003: on the 7-filament bundle core, seed 0
 BOX = 4.0
 U_MAX = 1.1                                                # c, A1 (PLAN §3 cost model)
-RANK = {"gate": 0, "pair": 1, "n384": 2, "seeds256": 2.5, "swap": 3, "lobe": 4, "m2r2": 5, "rest": 6, "refine": 7, "survivor": 8,
+RANK = {"mirror_test": 0, "gate": 0, "pair": 1, "n384": 2, "seeds256": 2.5, "swap": 3, "lobe": 4, "m2r2": 5, "rest": 6, "refine": 7, "survivor": 8,
         # older names, kept for refinement items and tests
         "ladder": 6, "levels": 6, "reading": 5, "hero": 2, "stretch": 6}
 
@@ -222,6 +222,26 @@ def queue():
         R.append(item("rest", ic, ("M2a", "R1", "A1"), 216, 0, box=6.0, block="Q2", why="M2a (A-001), box 6 fm"))
     R += pair_block(("M0r2000", "R3", "A1"), [144], (0,), (), cat="rest", block="Q10")
     R.append(item("rest", "t25", P0, 192, 0, block="Q10", why="five lobes (stretch)"))
+    # 2026-12-11 ~02:10: the mirror precision test first (cheap): f64 mirrors and chaos twins at N 96, on the host of
+    # their partners (Re 2000 f64 n, p ran on cake; f32 p, p_bar on tosh and n, n_bar on cake); Re 500 all on tosh.
+    MT, MC = [], []
+    for ic in ("n", "p"):
+        MC.append(item("mirror_test", MIRRORS[ic], P0, 96, 0, variant="f64", control="mirror", precision="float64",
+                       pair_with=S.run_id(ic, P0, 96, 0, "f64"), stage="S0", block="mtest", why="mirror precision test"))
+        MC.append(item("mirror_test", ic, P0, 96, 0, variant="f64+chaos", control="chaos", precision="float64",
+                       pair_with=S.run_id(ic, P0, 96, 0, "f64"), stage="S0", block="mtest", why="float64 chaos twin"))
+        (MT if ic == "p" else MC).append(item("mirror_test", ic, P0, 96, 0, variant="chaos", control="chaos",
+                                              pair_with=S.run_id(ic, P0, 96, 0), stage="S0", block="mtest", why="float32 chaos twin at N 96"))
+        for var, prec in ((None, "float32"), ("f64", "float64")):
+            MT.append(item("mirror_test", ic, R500, 96, 0, variant=var, precision=prec, stage="S0", block="mtest",
+                           control="none" if var is None else "ladder:precision",
+                           pair_with=None if var is None else S.run_id(ic, R500, 96, 0), why="mirror precision test (Re 500)"))
+            MT.append(item("mirror_test", MIRRORS[ic], R500, 96, 0, variant=var, precision=prec, control="mirror", stage="S0",
+                           block="mtest", pair_with=S.run_id(ic, R500, 96, 0, var), why="mirror precision test (Re 500)"))
+            MT.append(item("mirror_test", ic, R500, 96, 0, variant="+".join(filter(None, [var, "chaos"])), precision=prec, control="chaos",
+                           stage="S0", block="mtest", pair_with=S.run_id(ic, R500, 96, 0, var), why="chaos twin (Re 500)"))
+    T = MT + T
+    C = MC + C
     # 2026-12-11 (orchestrator, after the false invalidation): the ~6 h left. tosh: swaps at 192 s1 (with their base
     # and its chaos twin) -> lobes + ring + flipped crossing at 192 s1 -> d2, he4 hero -> p, n at 384 s1 -> p_med at
     # 256 and 384 -> lobes at 256 -> the rest of tosh's list. cake: swaps and lobes at 144 first, then the control
@@ -229,16 +249,18 @@ def queue():
     def take(lst, pred):
         a_ = [x for x in lst if pred(x)]
         return a_, [x for x in lst if not pred(x)]
+    mt_, T = take(T, lambda x: x["block"] == "mtest")
     first, T = take(T, lambda x: x["block"] == "night3" and x["category"] in ("pair", "swap"))
     lob, T = take(T, lambda x: x["block"] == "night3" and x["category"] == "lobe")
     nuc, T = take(T, lambda x: x["ic"] in ("d2", "he4"))
     big, T = take(T, lambda x: x["N"] == 384 and x["ic"] in ("p", "n"))
     pm, T = take(T, lambda x: x["ic"] == "p_med" and (x["N"] == 384 or (x["N"] == 256 and x["block"] == "night2")))
     l256, T = take(T, lambda x: x["block"] == "night5")
-    T = first + lob + nuc + big + pm + l256 + T
+    T = mt_ + first + lob + nuc + big + pm + l256 + T
+    mc_, C = take(C, lambda x: x["block"] == "mtest")
     c144, C = take(C, lambda x: x["block"] == "cake2")
     late, C = take(C, lambda x: x["block"] in ("cake4", "cake5"))
-    C = c144 + C + late
+    C = mc_ + c144 + C + late
     out, seen = [], set()
     for host, lst in (("any", gates), ("tosh", T), ("cake", C), ("any", R)):
         for x in lst:

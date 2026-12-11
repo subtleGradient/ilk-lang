@@ -250,9 +250,11 @@ AMBIGUITIES = [
     ("A30", "§7.4 'residual above 1e-3 relative' for signed metrics", "|m - m'| / max(|m|, |m'|) with H and Wr "
      "sign-flipped (pseudo-scalars), 0 when both are 0; a residual that cannot be computed is 'unknown', never a "
      "failure (as_min = 0 at t = 0 had given ln(0/0) and falsely invalidated three strata, 2026-12-10 21:47)"),
-    ("A31", "§7.4 'or growing faster than the chaos control'", "a reported flag (growth rate of the mirror residual "
-     "against that of the largest same-kind |ln m/m'|), tracker-based metrics only up to the first untying; it does "
-     "not stop spending by itself"),
+    ("A31", "§7.4 'or growing faster than the chaos control': how to compare a residual starting at float32 round-off "
+     "(~1e-7, all wavenumbers) with a chaos twin seeded at 1e-6 (low wavenumbers)", "verdicts.GROWTH_DEF (v1, then "
+     "v2 for curves without a common amplitude band; both counts in gaps.json). Where it fires at a verdict's grids, "
+     "the stratum's cells read instrument_check_failed in every reading, as §7.4 freezes it; the queue keeps spending "
+     "(orchestrator). The float64 precision test (n/n_bar, p/p_bar at N 96) is reported beside it and changes no cell"),
     ("A29", "when the seeds control (§7.5) is complete", "at least 3 seeds per kind (the broad-sweep set) at the "
      "two finest grids; H0 support separately needs 8"),
 ]
