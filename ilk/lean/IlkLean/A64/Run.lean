@@ -1,0 +1,221 @@
+-- Runs of the model, taken apart and put together. Lemmas about `step`, `run` and `Returns` (Sem.lean) that hold
+-- for every cell, and the two predicates a proof about a cell is written with: `Runs` (exactly n instructions,
+-- every access allowed by a predicate) and `Reaches` (some number of instructions). Core Lean only.
+--
+-- Nothing here is trusted: every statement is checked by the kernel against the definitions in Sem.lean.
+import IlkLean.A64.Sem
+
+namespace IlkLean.A64
+
+-- The log of one more instruction in front of a run's log.
+def logOf (acc : Option Access) (l : List Access) : List Access :=
+  match acc with
+  | some a => a :: l
+  | none => l
+
+-- A run of n + 1 instructions is one step and then a run of n.
+theorem run_succ_ok {env : Env} {n : Nat} {s s₂ : State} {log : List Access} :
+    run env (n + 1) s = .ok (s₂, log) ↔
+      ∃ s₁ acc l, step env s = .ok (s₁, acc) ∧ run env n s₁ = .ok (s₂, l) ∧ log = logOf acc l := by
+  simp only [run]
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · cases hs : step env s with
+    | error f => rw [hs] at h; cases h
+    | ok p =>
+      cases p with
+      | mk s₁ acc =>
+        rw [hs] at h
+        simp only [] at h
+        cases hr : run env n s₁ with
+        | error f => rw [hr] at h; cases h
+        | ok q =>
+          cases q with
+          | mk s'' l =>
+            rw [hr] at h
+            cases h
+            exact ⟨s₁, acc, l, rfl, hr, rfl⟩
+  · have ⟨s₁, acc, l, hs, hr, hl⟩ := h
+    rw [hs]
+    simp only [hr, hl]
+    exact rfl
+
+-- Bridge (3): a run of a + b instructions is a run of a, then a run of b, and the logs append.
+theorem run_add_ok {env : Env} (a b : Nat) : ∀ (s s₂ : State) (log : List Access),
+    run env (a + b) s = .ok (s₂, log) →
+      ∃ s₁ l₁ l₂, run env a s = .ok (s₁, l₁) ∧ run env b s₁ = .ok (s₂, l₂) ∧ log = l₁ ++ l₂ := by
+  induction a with
+  | zero =>
+    intro s s₂ log h
+    rw [Nat.zero_add] at h
+    exact ⟨s, [], log, rfl, h, rfl⟩
+  | succ a ih =>
+    intro s s₂ log h
+    rw [Nat.add_right_comm] at h
+    have ⟨s₁, acc, l, hs, hr, hl⟩ := run_succ_ok.mp h
+    have ⟨s', l₁, l₂, h₁, h₂, hl'⟩ := ih s₁ s₂ l hr
+    refine ⟨s', logOf acc l₁, l₂, run_succ_ok.mpr ⟨s₁, acc, l₁, hs, h₁, rfl⟩, h₂, ?_⟩
+    rw [hl, hl']
+    cases acc with
+    | none => exact rfl
+    | some x => exact rfl
+
+theorem run_add_of {env : Env} (a b : Nat) : ∀ (s s₁ s₂ : State) (l₁ l₂ : List Access),
+    run env a s = .ok (s₁, l₁) → run env b s₁ = .ok (s₂, l₂) → run env (a + b) s = .ok (s₂, l₁ ++ l₂) := by
+  induction a with
+  | zero =>
+    intro s s₁ s₂ l₁ l₂ h₁ h₂
+    cases h₁
+    rw [Nat.zero_add]
+    exact h₂
+  | succ a ih =>
+    intro s s₁ s₂ l₁ l₂ h₁ h₂
+    have ⟨s', acc, l, hs, hr, hl⟩ := run_succ_ok.mp h₁
+    rw [Nat.add_right_comm]
+    refine run_succ_ok.mpr ⟨s', acc, l ++ l₂, hs, ih s' s₁ s₂ l l₂ hr h₂, ?_⟩
+    rw [hl]
+    cases acc with
+    | none => exact rfl
+    | some x => exact rfl
+
+-- A step that succeeds fetched a word of the cell and executed it.
+theorem step_ok {env : Env} {s s' : State} {acc : Option Access} (h : step env s = .ok (s', acc)) :
+    ∃ w, fetch env s.pc = some w ∧ exec (decode w) s = .ok (s', acc) := by
+  simp only [step] at h
+  cases hf : fetch env s.pc with
+  | none => rw [hf] at h; cases h
+  | some w =>
+    rw [hf] at h
+    simp only [] at h
+    refine ⟨w, rfl, ?_⟩
+    cases he : exec (decode w) s with
+    | error f => rw [he] at h; cases h
+    | ok p =>
+      cases p with
+      | mk s₁ a =>
+        rw [he] at h
+        cases a with
+        | none => cases h; exact rfl
+        | some x =>
+          simp only [] at h
+          by_cases hal : env.allow x = true
+          · simp only [hal, ↓reduceIte] at h
+            cases h
+            exact rfl
+          · simp only [hal] at h
+            cases h
+
+-- A run that goes on for more instructions has not left the cell: the PC it stands at holds one of the cell's words.
+theorem run_fetch_of_lt {env : Env} {n k : Nat} {s s₁ s₂ : State} {l₁ l₂ : List Access}
+    (hn : run env n s = .ok (s₁, l₁)) (hk : run env k s = .ok (s₂, l₂)) (hlt : n < k) :
+    fetch env s₁.pc ≠ none := by
+  have hk' : run env (n + (k - n - 1 + 1)) s = .ok (s₂, l₂) := by
+    have e : n + (k - n - 1 + 1) = k := by omega
+    rw [e]
+    exact hk
+  have ⟨t, l, l', ht, hr, _⟩ := run_add_ok n (k - n - 1 + 1) s s₂ l₂ hk'
+  rw [hn] at ht
+  cases ht
+  have ⟨u, acc, m, hs, _, _⟩ := run_succ_ok.mp hr
+  have ⟨w, hw, _⟩ := step_ok hs
+  rw [hw]
+  intro hc
+  cases hc
+
+-- `Runs env G n s Q`: from `s` the cell runs exactly `n` instructions without a fault, every data access it makes
+-- satisfies `G`, and the state it reaches satisfies `Q`.
+def Runs (env : Env) (G : Access → Prop) (n : Nat) (s : State) (Q : State → Prop) : Prop :=
+  ∃ s' log, run env n s = .ok (s', log) ∧ (∀ a, a ∈ log → G a) ∧ Q s'
+
+-- `Runs` continued from the result of one step.
+def RunsFrom (env : Env) (G : Access → Prop) (n : Nat) (r : Except Fault (State × Option Access))
+    (Q : State → Prop) : Prop :=
+  match r with
+  | .ok (s', none) => Runs env G n s' Q
+  | .ok (s', some a) => G a ∧ Runs env G n s' Q
+  | .error _ => False
+
+theorem runs_zero (env : Env) (G : Access → Prop) (s : State) (Q : State → Prop) : Runs env G 0 s Q = Q s := by
+  refine propext ⟨fun h => ?_, fun hq => ⟨s, [], rfl, fun _ ha => absurd ha List.not_mem_nil, hq⟩⟩
+  have ⟨s', log, hr, _, hq⟩ := h
+  cases hr
+  exact hq
+
+-- One instruction of symbolic execution: the equation a proof rewrites with.
+theorem runs_succ (env : Env) (G : Access → Prop) (n : Nat) (s : State) (Q : State → Prop) :
+    Runs env G (n + 1) s Q = RunsFrom env G n (step env s) Q := by
+  refine propext ⟨fun h => ?_, fun h => ?_⟩
+  · have ⟨s', log, hr, hg, hq⟩ := h
+    have ⟨s₁, acc, l, hs, hr', hl⟩ := run_succ_ok.mp hr
+    rw [hs]
+    cases hl
+    cases acc with
+    | none => exact ⟨s', l, hr', hg, hq⟩
+    | some x => exact ⟨hg x (List.mem_cons_self), s', l, hr', fun a ha => hg a (List.mem_cons_of_mem x ha), hq⟩
+  · cases hs : step env s with
+    | error f => rw [hs] at h; exact h.elim
+    | ok p =>
+      cases p with
+      | mk s₁ acc =>
+        rw [hs] at h
+        cases acc with
+        | none =>
+          have ⟨s', l, hr, hg, hq⟩ := h
+          exact ⟨s', l, run_succ_ok.mpr ⟨s₁, none, l, hs, hr, rfl⟩, hg, hq⟩
+        | some x =>
+          have ⟨hx, s', l, hr, hg, hq⟩ := h
+          refine ⟨s', x :: l, run_succ_ok.mpr ⟨s₁, some x, l, hs, hr, rfl⟩, fun a ha => ?_, hq⟩
+          cases ha with
+          | head => exact hx
+          | tail _ hm => exact hg a hm
+
+theorem runsFrom_none (env : Env) (G : Access → Prop) (n : Nat) (s' : State) (Q : State → Prop) :
+    RunsFrom env G n (.ok (s', none)) Q = Runs env G n s' Q := rfl
+
+theorem runsFrom_some (env : Env) (G : Access → Prop) (n : Nat) (s' : State) (a : Access) (Q : State → Prop) :
+    RunsFrom env G n (.ok (s', some a)) Q = (G a ∧ Runs env G n s' Q) := rfl
+
+-- `Reaches env G s Q`: `Runs`, for some number of instructions.
+def Reaches (env : Env) (G : Access → Prop) (s : State) (Q : State → Prop) : Prop :=
+  ∃ n, Runs env G n s Q
+
+theorem reaches_here {env : Env} {G : Access → Prop} {s : State} {Q : State → Prop} (h : Q s) :
+    Reaches env G s Q :=
+  ⟨0, s, [], rfl, fun _ ha => absurd ha List.not_mem_nil, h⟩
+
+-- A block, then whatever is reached from its end.
+theorem reaches_runs {env : Env} {G : Access → Prop} {n : Nat} {s : State} {P Q : State → Prop}
+    (h : Runs env G n s P) (hn : ∀ s', P s' → Reaches env G s' Q) : Reaches env G s Q := by
+  have ⟨s₁, l₁, hr₁, hg₁, hp⟩ := h
+  have ⟨m, s₂, l₂, hr₂, hg₂, hq⟩ := hn s₁ hp
+  refine ⟨n + m, s₂, l₁ ++ l₂, run_add_of n m s s₁ s₂ l₁ l₂ hr₁ hr₂, fun a ha => ?_, hq⟩
+  cases List.mem_append.mp ha with
+  | inl h₁ => exact hg₁ a h₁
+  | inr h₂ => exact hg₂ a h₂
+
+-- A run that reaches the return address from the cell's first word is a call, if the return address is not one
+-- of the cell's own words: no earlier instruction can have stood there, because the run went on from each of them.
+theorem returns_of_run {env : Env} {s₀ s₁ : State} {n : Nat} {log : List Access} (hpc : s₀.pc = env.base)
+    (hr : run env n s₀ = .ok (s₁, log)) (hret : s₁.pc = s₀.getX 30) (hout : fetch env (s₀.getX 30) = none) :
+    Returns env s₀ n s₁ log := by
+  refine ⟨hpc, hr, hret, fun k s l hk hrk he => ?_⟩
+  have hf := run_fetch_of_lt hrk hr hk
+  rw [he] at hf
+  exact hf hout
+
+-- A call is unique: the same entry state returns after the same number of instructions, in the same state, with
+-- the same accesses. So a law proved of the run that exists holds of every run that `Returns` describes.
+theorem returns_unique {env : Env} {s₀ s₁ s₂ : State} {n m : Nat} {l₁ l₂ : List Access}
+    (h₁ : Returns env s₀ n s₁ l₁) (h₂ : Returns env s₀ m s₂ l₂) : n = m ∧ s₁ = s₂ ∧ l₁ = l₂ := by
+  have ⟨_, hr₁, hp₁, hf₁⟩ := h₁
+  have ⟨_, hr₂, hp₂, hf₂⟩ := h₂
+  by_cases hlt : n < m
+  · exact absurd hp₁ (hf₂ n s₁ l₁ hlt hr₁)
+  · by_cases hgt : m < n
+    · exact absurd hp₂ (hf₁ m s₂ l₂ hgt hr₂)
+    · have e : n = m := by omega
+      cases e
+      rw [hr₁] at hr₂
+      cases hr₂
+      exact ⟨rfl, rfl, rfl⟩
+
+end IlkLean.A64
