@@ -19,21 +19,18 @@ theorem not_iff_of {a b : Prop} [Decidable a] (h1 : a → ¬ b) (h2 : ¬ a → b
   fun h ↦ if ha : a then h1 ha (h.mp ha) else ha (h.mpr (h2 ha))
 
 -- All ones, exclusive-or a: the complement, as a subtraction.
-theorem ones_xor (n : Nat) : ∀ a, a < 2 ^ n → (2 ^ n - 1) ^^^ a = 2 ^ n - 1 - a := by
-  induction n with
-  | zero =>
-    refine fun a h ↦ ?_
+theorem ones_xor : ∀ (n a : Nat), a < 2 ^ n → (2 ^ n - 1) ^^^ a = 2 ^ n - 1 - a
+  | 0, a, h => by
     have e : a = 0 := by omega
     cases e
     refine rfl
-  | succ n ih =>
-    refine fun a h ↦ ?_
-    have hp : 2 ^ (n + 1) = 2 * 2 ^ n := by rw [Nat.pow_succ, Nat.mul_comm]
+  | n + 1, a, h => by
+    have hp : 2 ^ (n + 1) = 2 * 2 ^ n := by simp only [Nat.pow_succ, Nat.mul_comm]
     have hpos : 0 < 2 ^ n := Nat.two_pow_pos n
     have hh : (2 ^ (n + 1) - 1) / 2 = 2 ^ n - 1 := by omega
     have hd : ((2 ^ (n + 1) - 1) ^^^ a) / 2 = 2 ^ n - 1 - a / 2 := by
-      rw [Nat.xor_div_two, hh]
-      refine ih (a / 2) (by omega)
+      simp only [Nat.xor_div_two, hh]
+      refine ones_xor n (a / 2) (by omega)
     have h1 : (2 ^ (n + 1) - 1) % 2 = 1 := by omega
     have hm := @Nat.xor_mod_two_eq_one (2 ^ (n + 1) - 1) a
     -- `omega` is not given the ↔: with one in its hypotheses it reaches for Classical.choice (Lean 4.34).
@@ -44,7 +41,7 @@ theorem ones_xor (n : Nat) : ∀ a, a < 2 ^ n → (2 ^ n - 1) ^^^ a = 2 ^ n - 1 
       refine ones_xor_step' hp hd h1 ha hx h
 
 theorem toNat_not {w : Nat} (x : BitVec w) : (~~~x).toNat = 2 ^ w - 1 - x.toNat := by
-  rw [BitVec.not_def, BitVec.toNat_xor, BitVec.toNat_allOnes]
+  simp only [BitVec.not_def, BitVec.toNat_xor, BitVec.toNat_allOnes]
   refine ones_xor w x.toNat x.isLt
 
 -- AddWithCarry's result: an addition, and (with the complement and carry in) a subtraction.
@@ -66,7 +63,7 @@ theorem cond_lt (f : Flags) : conditionHolds 11#4 f = !(f.n == f.v) := rfl
 -- A 64-bit value read as a signed number: itself, or itself less 2^64.
 theorem toInt_cases (z : BitVec 64) :
     (2 * z.toNat < 2 ^ 64 ∧ z.toInt = (z.toNat : Int)) ∨ (2 ^ 64 ≤ 2 * z.toNat ∧ z.toInt = (z.toNat : Int) - 2 ^ 64) := by
-  rw [BitVec.toInt_eq_toNat_cond]
+  simp only [BitVec.toInt_eq_toNat_cond]
   refine (Decidable.em (2 * z.toNat < 2 ^ 64)).elim (fun h ↦ ?_) (fun h ↦ ?_)
   · simp only [h, ↓reduceIte]
     refine Or.inl ⟨trivial, trivial⟩
@@ -100,13 +97,13 @@ theorem subs_n_eq_v (x y : BitVec 64) :
 -- `CMP x, y` then `B.GE` or `B.LT`: the branch is taken exactly when x ≥ y, or x < y, as signed numbers.
 theorem cmp_ge (x y : BitVec 64) :
     (conditionHolds 10#4 (addWithCarry x (~~~y) true).2 = true) = (y.toInt ≤ x.toInt) := by
-  rw [cond_ge, ← subs_n_eq_v]
+  simp only [cond_ge, ← subs_n_eq_v]
   simp only [beq_iff_eq]
 
 theorem cmp_lt (x y : BitVec 64) :
     (conditionHolds 11#4 (addWithCarry x (~~~y) true).2 = true) = (x.toInt < y.toInt) := by
   have h := subs_n_eq_v x y
-  rw [cond_lt]
+  simp only [cond_lt]
   simp only [Bool.not_eq_true', beq_eq_false_iff_ne, ne_eq, h]
   refine propext ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · omega
@@ -156,7 +153,7 @@ theorem toNat_and_not15 (y : BitVec 64) : (y &&& 0xfffffffffffffff0#64).toNat = 
       have e4 : 4 + (i - 4) = i := by omega
       simp only [h, h', decide_false, decide_true, Bool.and_true, Bool.not_false, Bool.true_and, e4]
   have hy := y.isLt
-  rw [e]
+  simp only [e]
   simp only [BitVec.toNat_shiftLeft, BitVec.toNat_ushiftRight, Nat.shiftLeft_eq, Nat.shiftRight_eq_div_pow]
   omega
 

@@ -23,7 +23,7 @@ theorem write32_other (m : Mem) (addr a : BitVec 64) (w : BitVec 32) (h : 4 ≤ 
     have e' := congrArg BitVec.toNat e
     simp only [BitVec.toNat_add, BitVec.toNat_ofNat] at e'
     omega
-  have n0 : a ≠ addr := fun e ↦ ne 0 (by omega) (by rw [e]; refine (BitVec.add_zero addr).symm)
+  have n0 : a ≠ addr := fun e ↦ ne 0 (by omega) (by simp only [e]; refine (BitVec.add_zero addr).symm)
   have n1 : a ≠ addr + 1 := ne 1 (by omega)
   have n2 : a ≠ addr + 2 := ne 2 (by omega)
   have n3 : a ≠ addr + 3 := ne 3 (by omega)
@@ -34,7 +34,7 @@ theorem exec_mem {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s =
     (ha : ∀ ac, acc = some ac → ac.store = true → ¬ ac.touches a) : s'.mem a = s.mem a := by
   cases i with
   | strW rm sc rn rt =>
-    rw [exec_strW] at h
+    simp only [exec_strW] at h
     refine (Decidable.em (spMisaligned s rn = true)).elim (fun hm ↦ ?_) (fun hm ↦ ?_)
     · simp only [hm, ↓reduceIte] at h
       cases h
@@ -45,7 +45,7 @@ theorem exec_mem {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s =
       simp only [mem_next, mem_setMem]
       refine write32_other _ _ _ _ (by omega)
   | st1Post4s rn rt =>
-    rw [exec_st1Post4s] at h
+    simp only [exec_st1Post4s] at h
     refine (Decidable.em (spMisaligned s rn = true)).elim (fun hm ↦ ?_) (fun hm ↦ ?_)
     · simp only [hm, ↓reduceIte] at h
       cases h
@@ -56,9 +56,20 @@ theorem exec_mem {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s =
       have h1 := a.isLt
       have h2 := (s.getXSP rn).isLt
       simp only [mem_next, mem_setXSP, mem_setMem]
-      rw [write32_other, write32_other, write32_other, write32_other]
-      all_goals simp only [BitVec.toNat_sub, BitVec.toNat_add, BitVec.reduceToNat]
-      all_goals omega
+      have d0 : 4 ≤ (a - s.getXSP rn).toNat := by
+        simp only [BitVec.toNat_sub]
+        omega
+      have d4 : 4 ≤ (a - (s.getXSP rn + 4)).toNat := by
+        simp only [BitVec.toNat_sub, BitVec.toNat_add, BitVec.reduceToNat]
+        omega
+      have d8 : 4 ≤ (a - (s.getXSP rn + 8)).toNat := by
+        simp only [BitVec.toNat_sub, BitVec.toNat_add, BitVec.reduceToNat]
+        omega
+      have d12 : 4 ≤ (a - (s.getXSP rn + 12)).toNat := by
+        simp only [BitVec.toNat_sub, BitVec.toNat_add, BitVec.reduceToNat]
+        omega
+      simp only [write32_other _ _ _ _ d12, write32_other _ _ _ _ d8, write32_other _ _ _ _ d4,
+        write32_other _ _ _ _ d0]
   | _ =>
     simp only [exec, pureStep, loadStep] at h
     (repeat (split at h)) <;> first
@@ -133,15 +144,11 @@ theorem exec_v {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s = .
 
 -- Bridge (2): a byte that no reported store touches is the same after a run as before it.
 theorem run_mem {env : Env} (a : BitVec 64) : ∀ (n : Nat) (s s' : State) (log : List Access),
-    run env n s = .ok (s', log) → (∀ ac, ac ∈ log → ac.store = true → ¬ ac.touches a) → s'.mem a = s.mem a := by
-  refine fun n ↦ ?_
-  induction n with
-  | zero =>
-    refine fun s s' log h _ ↦ ?_
+    run env n s = .ok (s', log) → (∀ ac, ac ∈ log → ac.store = true → ¬ ac.touches a) → s'.mem a = s.mem a
+  | 0, s, s', log, h, _ => by
     cases h
     refine rfl
-  | succ n ih =>
-    refine fun s s' log h hl ↦ ?_
+  | n + 1, s, s', log, h, hl => by
     have ⟨s₁, acc, l, hs, hr, e⟩ := run_succ_ok.mp h
     have ⟨w, _, he⟩ := step_ok hs
     cases e
@@ -150,11 +157,11 @@ theorem run_mem {env : Env} (a : BitVec 64) : ∀ (n : Nat) (s s' : State) (log 
       cases hac
       refine hl ac List.mem_cons_self
     have h₂ : s'.mem a = s₁.mem a := by
-      refine ih s₁ s' l hr (fun ac hac ↦ ?_)
+      refine run_mem a n s₁ s' l hr (fun ac hac ↦ ?_)
       cases acc with
       | none => refine hl ac hac
       | some x => refine hl ac (List.mem_cons_of_mem x hac)
-    rw [h₂, h₁]
+    simp only [h₂, h₁]
 
 -- A fetched word is one of the cell's words.
 theorem fetch_mem {env : Env} {pc : BitVec 64} {w : BitVec 32} (h : fetch env pc = some w) : w ∈ env.code := by
@@ -167,34 +174,26 @@ theorem fetch_mem {env : Env} {pc : BitVec 64} {w : BitVec 32} (h : fetch env pc
 
 -- An X register that no instruction of the cell has as a destination is the same after a run as before it.
 theorem run_x {env : Env} (r : Fin 31) (hc : ∀ i, i ∈ env.code.map decode → ∀ d, d ∈ i.xDest → d.toNat ≠ r.val) :
-    ∀ (n : Nat) (s s' : State) (log : List Access), run env n s = .ok (s', log) → s'.x r = s.x r := by
-  refine fun n ↦ ?_
-  induction n with
-  | zero =>
-    refine fun s s' log h ↦ ?_
+    ∀ (n : Nat) (s s' : State) (log : List Access), run env n s = .ok (s', log) → s'.x r = s.x r
+  | 0, s, s', log, h => by
     cases h
     refine rfl
-  | succ n ih =>
-    refine fun s s' log h ↦ ?_
+  | n + 1, s, s', log, h => by
     have ⟨s₁, acc, l, hs, hr, _⟩ := run_succ_ok.mp h
     have ⟨w, hw, he⟩ := step_ok hs
-    rw [ih s₁ s' l hr]
+    simp only [run_x r hc n s₁ s' l hr]
     refine exec_x he r (hc _ (List.mem_map_of_mem (fetch_mem hw)))
 
 -- The same for a V register.
 theorem run_v {env : Env} (r : BitVec 5) (hc : ∀ i, i ∈ env.code.map decode → ∀ d, d ∈ i.vDest → d ≠ r) :
-    ∀ (n : Nat) (s s' : State) (log : List Access), run env n s = .ok (s', log) → s'.v r = s.v r := by
-  refine fun n ↦ ?_
-  induction n with
-  | zero =>
-    refine fun s s' log h ↦ ?_
+    ∀ (n : Nat) (s s' : State) (log : List Access), run env n s = .ok (s', log) → s'.v r = s.v r
+  | 0, s, s', log, h => by
     cases h
     refine rfl
-  | succ n ih =>
-    refine fun s s' log h ↦ ?_
+  | n + 1, s, s', log, h => by
     have ⟨s₁, acc, l, hs, hr, _⟩ := run_succ_ok.mp h
     have ⟨w, hw, he⟩ := step_ok hs
-    rw [ih s₁ s' l hr]
+    simp only [run_v r hc n s₁ s' l hr]
     refine exec_v he r (hc _ (List.mem_map_of_mem (fetch_mem hw)))
 
 -- The two checks as computations over a decoded cell, for `decide`.

@@ -445,6 +445,6 @@ theorem runs_rules (env : Env) (G : Access → Prop) (Q : State → Prop) :
     (∀ n s', RunsFrom env G n (.ok (s', none)) Q = Runs env G n s' Q) ∧
     (∀ n s' a, RunsFrom env G n (.ok (s', some a)) Q = (G a ∧ Runs env G n s' Q)) ∧
     (∀ s, Runs env G 0 s Q = Q s) :=
-  ⟨fun n s ↦ by rw [runs_succ, step_eq], fun _ _ ↦ rfl, fun _ _ _ ↦ rfl, fun s ↦ runs_zero env G s Q⟩
+  ⟨fun n s ↦ by simp only [runs_succ, step_eq], fun _ _ ↦ rfl, fun _ _ _ ↦ rfl, fun s ↦ runs_zero env G s Q⟩
 
 end IlkLean.A64

@@ -20,59 +20,53 @@ theorem run_succ_ok {env : Env} {n : Nat} {s s₂ : State} {log : List Access} :
   simp only [run]
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · cases hs : step env s with
-    | error f => rw [hs] at h; cases h
+    | error f => simp only [hs] at h; cases h
     | ok p =>
       cases p with
       | mk s₁ acc =>
-        rw [hs] at h
-        simp only [] at h
+        simp only [hs] at h
         cases hr : run env n s₁ with
-        | error f => rw [hr] at h; cases h
+        | error f => simp only [hr] at h; cases h
         | ok q =>
           cases q with
           | mk s'' l =>
-            rw [hr] at h
+            simp only [hr] at h
             cases h
             refine ⟨s₁, acc, l, rfl, hr, rfl⟩
   · have ⟨s₁, acc, l, hs, hr, hl⟩ := h
-    rw [hs]
+    simp only [hs]
     simp only [hr, hl]
     refine rfl
 
 -- Bridge (3): a run of a + b instructions is a run of a, then a run of b, and the logs append.
-theorem run_add_ok {env : Env} (a b : Nat) : ∀ (s s₂ : State) (log : List Access),
+theorem run_add_ok {env : Env} : ∀ (a b : Nat) (s s₂ : State) (log : List Access),
     run env (a + b) s = .ok (s₂, log) →
-      ∃ s₁ l₁ l₂, run env a s = .ok (s₁, l₁) ∧ run env b s₁ = .ok (s₂, l₂) ∧ log = l₁ ++ l₂ := by
-  induction a with
-  | zero =>
-    refine fun s s₂ log h ↦ ?_
-    rw [Nat.zero_add] at h
+      ∃ s₁ l₁ l₂, run env a s = .ok (s₁, l₁) ∧ run env b s₁ = .ok (s₂, l₂) ∧ log = l₁ ++ l₂
+  | 0, b, s, s₂, log, h => by
+    simp only [Nat.zero_add] at h
     refine ⟨s, [], log, rfl, h, rfl⟩
-  | succ a ih =>
-    refine fun s s₂ log h ↦ ?_
-    rw [Nat.add_right_comm] at h
-    have ⟨s₁, acc, l, hs, hr, hl⟩ := run_succ_ok.mp h
-    have ⟨s', l₁, l₂, h₁, h₂, hl'⟩ := ih s₁ s₂ l hr
+  | a + 1, b, s, s₂, log, h => by
+    have h' : run env (a + b + 1) s = .ok (s₂, log) := Nat.add_right_comm a 1 b ▸ h
+    have ⟨s₁, acc, l, hs, hr, hl⟩ := run_succ_ok.mp h'
+    have ⟨s', l₁, l₂, h₁, h₂, hl'⟩ := run_add_ok a b s₁ s₂ l hr
     refine ⟨s', logOf acc l₁, l₂, run_succ_ok.mpr ⟨s₁, acc, l₁, hs, h₁, rfl⟩, h₂, ?_⟩
-    rw [hl, hl']
+    simp only [hl, hl']
     cases acc with
     | none => refine rfl
     | some x => refine rfl
 
-theorem run_add_of {env : Env} (a b : Nat) : ∀ (s s₁ s₂ : State) (l₁ l₂ : List Access),
-    run env a s = .ok (s₁, l₁) → run env b s₁ = .ok (s₂, l₂) → run env (a + b) s = .ok (s₂, l₁ ++ l₂) := by
-  induction a with
-  | zero =>
-    refine fun s s₁ s₂ l₁ l₂ h₁ h₂ ↦ ?_
+theorem run_add_of {env : Env} : ∀ (a b : Nat) (s s₁ s₂ : State) (l₁ l₂ : List Access),
+    run env a s = .ok (s₁, l₁) → run env b s₁ = .ok (s₂, l₂) → run env (a + b) s = .ok (s₂, l₁ ++ l₂)
+  | 0, b, s, s₁, s₂, l₁, l₂, h₁, h₂ => by
     cases h₁
-    rw [Nat.zero_add]
+    simp only [Nat.zero_add]
     refine h₂
-  | succ a ih =>
-    refine fun s s₁ s₂ l₁ l₂ h₁ h₂ ↦ ?_
+  | a + 1, b, s, s₁, s₂, l₁, l₂, h₁, h₂ => by
     have ⟨s', acc, l, hs, hr, hl⟩ := run_succ_ok.mp h₁
-    rw [Nat.add_right_comm]
-    refine run_succ_ok.mpr ⟨s', acc, l ++ l₂, hs, ih s' s₁ s₂ l l₂ hr h₂, ?_⟩
-    rw [hl]
+    have e : a + 1 + b = a + b + 1 := Nat.add_right_comm a 1 b
+    simp only [e]
+    refine run_succ_ok.mpr ⟨s', acc, l ++ l₂, hs, run_add_of a b s' s₁ s₂ l l₂ hr h₂, ?_⟩
+    simp only [hl]
     cases acc with
     | none => refine rfl
     | some x => refine rfl
@@ -82,21 +76,19 @@ theorem step_ok {env : Env} {s s' : State} {acc : Option Access} (h : step env s
     ∃ w, fetch env s.pc = some w ∧ exec (decode w) s = .ok (s', acc) := by
   simp only [step] at h
   cases hf : fetch env s.pc with
-  | none => rw [hf] at h; cases h
+  | none => simp only [hf] at h; cases h
   | some w =>
-    rw [hf] at h
-    simp only [] at h
+    simp only [hf] at h
     refine ⟨w, rfl, ?_⟩
     cases he : exec (decode w) s with
-    | error f => rw [he] at h; cases h
+    | error f => simp only [he] at h; cases h
     | ok p =>
       cases p with
       | mk s₁ a =>
-        rw [he] at h
+        simp only [he] at h
         cases a with
         | none => cases h; refine rfl
         | some x =>
-          simp only [] at h
           refine (Decidable.em (env.allow x = true)).elim (fun hal ↦ ?_) (fun hal ↦ ?_)
           · simp only [hal, ↓reduceIte] at h
             cases h
@@ -110,14 +102,14 @@ theorem run_fetch_of_lt {env : Env} {n k : Nat} {s s₁ s₂ : State} {l₁ l₂
     fetch env s₁.pc ≠ none := by
   have hk' : run env (n + (k - n - 1 + 1)) s = .ok (s₂, l₂) := by
     have e : n + (k - n - 1 + 1) = k := by omega
-    rw [e]
+    simp only [e]
     refine hk
   have ⟨t, l, l', ht, hr, _⟩ := run_add_ok n (k - n - 1 + 1) s s₂ l₂ hk'
-  rw [hn] at ht
+  simp only [hn] at ht
   cases ht
   have ⟨u, acc, m, hs, _, _⟩ := run_succ_ok.mp hr
   have ⟨w, hw, _⟩ := step_ok hs
-  rw [hw]
+  simp only [hw]
   refine fun hc ↦ ?_
   cases hc
 
@@ -146,17 +138,17 @@ theorem runs_succ (env : Env) (G : Access → Prop) (n : Nat) (s : State) (Q : S
   refine propext ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · have ⟨s', log, hr, hg, hq⟩ := h
     have ⟨s₁, acc, l, hs, hr', hl⟩ := run_succ_ok.mp hr
-    rw [hs]
+    simp only [hs]
     cases hl
     cases acc with
     | none => refine ⟨s', l, hr', hg, hq⟩
     | some x => refine ⟨hg x (List.mem_cons_self), s', l, hr', fun a ha ↦ hg a (List.mem_cons_of_mem x ha), hq⟩
   · cases hs : step env s with
-    | error f => rw [hs] at h; refine h.elim
+    | error f => simp only [hs] at h; refine h.elim
     | ok p =>
       cases p with
       | mk s₁ acc =>
-        rw [hs] at h
+        simp only [hs] at h
         cases acc with
         | none =>
           have ⟨s', l, hr, hg, hq⟩ := h
@@ -212,7 +204,7 @@ theorem returns_of_run {env : Env} {s₀ s₁ : State} {n : Nat} {log : List Acc
     Returns env s₀ n s₁ log := by
   refine ⟨hpc, hr, hret, fun k s l hk hrk he ↦ ?_⟩
   have hf := run_fetch_of_lt hrk hr hk
-  rw [he] at hf
+  simp only [he] at hf
   refine hf hout
 
 -- A call is unique: the same entry state returns after the same number of instructions, in the same state, with
@@ -227,7 +219,7 @@ theorem returns_unique {env : Env} {s₀ s₁ s₂ : State} {n m : Nat} {l₁ l�
     · refine absurd hp₂ (hf₁ m s₂ l₂ hgt hr₂)
     · have e : n = m := by omega
       cases e
-      rw [hr₁] at hr₂
+      simp only [hr₁] at hr₂
       cases hr₂
       refine ⟨rfl, rfl, rfl⟩
 
