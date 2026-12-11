@@ -908,6 +908,10 @@ def cycle(cfg):
                                                          "reason": "negative control p_med vs n failed; the scaled-box p_med does not explain it (A-005)"})
     mirror = read_json(out / "tables" / "mirror.json", {"rows": []})["rows"]
     for r in mirror:
+        # a t = 0 miss in a tracker-based quantity (Gc, dmin, Wr, ...) is a verdict matter (the cells read
+        # instrument_check_failed, PREREG §7.4) but does not stop spending; pending the orchestrator's ruling (2026-12-11)
+        if r.get("metric") in ("Gc", "dmin", "Wr", "ncomp", "adet", "sigma_core", "axial_flux"):
+            continue
         if not r["synthetic"] and r.get("pass") is False and not (st.d / "invalid" / f"{r['stratum']}.json").exists():
             atomic_json(st.d / "invalid" / f"{r['stratum']}.json", {"stratum": r["stratum"], "reason": f"mirror check failed ({r['metric']})", "t": now()})
     added = refine(cfg, st, out)

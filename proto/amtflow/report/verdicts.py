@@ -503,6 +503,8 @@ def gate(h, ev: StratumEvidence):
     """The reasons that stop any verdict before the rule is applied: None, or a finished row."""
     if ev.instrument_failed:
         return _row(h, ev, "undecided", "instrument_check_failed")
+    if getattr(ev, "mirror_t0_fail", None):                      # PREREG §7.4: residual above 1e-3 at the start
+        return _row(h, ev, "undecided", "instrument_check_failed", detail=f"mirror residual at t = 0: {ev.mirror_t0_fail}")
     if getattr(ev, "mirror_growth_fail", None):                  # PREREG §7.4 as frozen (A31 defines "faster")
         return _row(h, ev, "undecided", "instrument_check_failed",
                     detail=f"mirror residual grows faster than the chaos control: {ev.mirror_growth_fail}")

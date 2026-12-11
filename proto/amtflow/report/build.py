@@ -414,6 +414,13 @@ def stratum_evidence(pool: Pool, st):
                 x = np.asarray(r_.mirror_lr[m], float)
                 fails.append(f"{m}@N{r_.grid} (residual max {np.nanmax(x):.1g}; no minimum size in the frozen rule)")
     ev.mirror_growth_fail = fails
+    t0 = []
+    for r_ in res[-2:]:
+        for m in S.PRIMARY_SCALARS:
+            x = r_.mirror_lr.get(m)
+            if x is not None and np.isfinite(x[0]) and x[0] > 1e-3:
+                t0.append(f"{m}@N{r_.grid} (t = 0 residual {x[0]:.3g} > 1e-3)")
+    ev.mirror_t0_fail = t0
     if all(pmed):
         ok, computable = True, False
         for N, pm in zip(fin2, pmed):
@@ -658,6 +665,7 @@ def assemble(summary_dirs, fallback: Path, out: Path, stream_roots=None):
              "a007_detail": {S.stratum_id(s): getattr(ev, "a007", {}) for s, ev in evs.items()},
              "unexplained": {S.stratum_id(s): UNEXPLAINED[S.stratum_id(s)] for s in evs if S.stratum_id(s) in UNEXPLAINED},
              "mirror_growth_fail": {S.stratum_id(s): ev.mirror_growth_fail for s, ev in evs.items()},
+             "mirror_t0_fail": {S.stratum_id(s): ev.mirror_t0_fail for s, ev in evs.items()},
              "mirror_precision_test": pool.precision, "mirror_growth_definition": V.GROWTH_DEF,
              "products": provenance, "rejected_runs": pool.rejected}
     (out / "build.json").write_text(json.dumps(P._clean(build), indent=1) + "\n")
