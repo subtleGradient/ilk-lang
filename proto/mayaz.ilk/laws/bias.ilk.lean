@@ -52,34 +52,53 @@ abbrev disjoint (b₁ n₁ b₂ n₂ : Nat) : Prop := b₁ + n₁ ≤ b₂ ∨ b
 rows are `ld` floats apart. Columns `Lq ..< ld` of each row are not in it. -/
 abbrev inCells (a base Lq ld : Nat) : Prop := ∃ m, m < Lq ∧ within a (base + 4 * (ld * m)) (4 * Lq)
 
-/-- The stack scratch: the `8 · Lq` bytes just below the entry stack pointer (padded copies of pos and seg). -/
-def scratchBytes (Lq : Nat) : Nat := 8 * Lq
-abbrev inScratch (a sp Lq : Nat) : Prop := within a (sp - scratchBytes Lq) (scratchBytes Lq)
+/-- `a` is one of the `n` bytes just below the entry stack pointer: stack scratch. How many bytes a tier may use is
+that tier's own number, so it is said in `pre_<T>` and `law_<T>`, not here. -/
+abbrev inScratch (a sp n : Nat) : Prop := within a (sp - n) n
 
 /-! ## Preconditions
 
 Arguments, as the generated `ilk.h` passes them: `bg bl posA segA` are the buffer addresses, `L Lq ld` the
-sizes, `sp` the stack pointer at entry, and `pos i` the i32 at `posA + 4·i`. The first line comes from `\cap`;
-everything after it was added by the drafter (each is listed, with its reason, in the ratification item). -/
-def pre (bg bl posA segA L Lq ld sp : Nat) (pos : Nat → Int) : Prop :=
-  -- \cap: Lq a multiple of 4, and 0 ≤ pos < 2^30 for every real token
-  Lq % 4 = 0 ∧ (∀ i, i < L → 0 ≤ pos i ∧ pos i < 1073741824) ∧
-  -- sizes: at least one 4-column step (both loops run once before testing), no more tokens than rows,
-  -- and rows that do not overlap
-  4 ≤ Lq ∧ L ≤ Lq ∧ Lq ≤ ld ∧
-  -- alignment: 4-byte elements, AAPCS64 stack
-  bg % 4 = 0 ∧ bl % 4 = 0 ∧ posA % 4 = 0 ∧ segA % 4 = 0 ∧ sp % 16 = 0 ∧
-  -- every region fits in the 64-bit address space without wrapping (the scratch lies above address 0)
-  bg + 4 * (Lq * ld) ≤ 2 ^ 64 ∧ bl + 4 * (Lq * ld) ≤ 2 ^ 64 ∧
-  posA + 4 * L ≤ 2 ^ 64 ∧ segA + 4 * L ≤ 2 ^ 64 ∧ scratchBytes Lq ≤ sp ∧
-  -- no overlap between bg, bl, the inputs and the scratch (pos and seg may overlap each other: both only read)
+sizes, and `pos i` the i32 at `posA + 4·i`. The first conjunct comes from `\cap`; the drafter added the rest.
+`pre` is what every tier may ask of a caller. What only one tier's cell needs is in `pre_<T>` below. -/
+
+def pre (bg bl posA segA L Lq ld : Nat) (pos : Nat → Int) : Prop :=
+  -- \cap: 0 ≤ pos < 2^30 for every real token
+  (∀ i, i < L → 0 ≤ pos i ∧ pos i < 1073741824) ∧
+  -- sizes: no more tokens than rows, and rows that do not overlap
+  L ≤ Lq ∧
+  Lq ≤ ld ∧
+  -- alignment: 4-byte elements
+  bg % 4 = 0 ∧
+  bl % 4 = 0 ∧
+  posA % 4 = 0 ∧
+  segA % 4 = 0 ∧
+  -- every buffer fits in the 64-bit address space without wrapping
+  bg + 4 * (Lq * ld) ≤ 2 ^ 64 ∧
+  bl + 4 * (Lq * ld) ≤ 2 ^ 64 ∧
+  posA + 4 * L ≤ 2 ^ 64 ∧
+  segA + 4 * L ≤ 2 ^ 64 ∧
+  -- no overlap between bg, bl and the inputs (pos and seg may overlap each other: both are only read)
   disjoint bg (4 * (Lq * ld)) bl (4 * (Lq * ld)) ∧
-  disjoint bg (4 * (Lq * ld)) posA (4 * L) ∧ disjoint bg (4 * (Lq * ld)) segA (4 * L) ∧
-  disjoint bl (4 * (Lq * ld)) posA (4 * L) ∧ disjoint bl (4 * (Lq * ld)) segA (4 * L) ∧
-  disjoint (sp - scratchBytes Lq) (scratchBytes Lq) bg (4 * (Lq * ld)) ∧
-  disjoint (sp - scratchBytes Lq) (scratchBytes Lq) bl (4 * (Lq * ld)) ∧
-  disjoint (sp - scratchBytes Lq) (scratchBytes Lq) posA (4 * L) ∧
-  disjoint (sp - scratchBytes Lq) (scratchBytes Lq) segA (4 * L)
+  disjoint bg (4 * (Lq * ld)) posA (4 * L) ∧
+  disjoint bg (4 * (Lq * ld)) segA (4 * L) ∧
+  disjoint bl (4 * (Lq * ld)) posA (4 * L) ∧
+  disjoint bl (4 * (Lq * ld)) segA (4 * L)
+
+/-- What the `aarch64` cell needs beyond `pre`; `sp` is the stack pointer at entry. No other tier's cell has these
+limits. The cell's scratch is the `8 · Lq` bytes just below `sp` (padded copies of pos and seg). -/
+def pre_aarch64 (bg bl posA segA L Lq ld sp : Nat) : Prop :=
+  -- \cap, `pre (t8103)`: the cell writes 4 columns per step; both its loops run once before they test
+  Lq % 4 = 0 ∧
+  4 ≤ Lq ∧
+  -- the AAPCS64 stack
+  sp % 16 = 0 ∧
+  -- the scratch lies above address 0 and overlaps no buffer
+  8 * Lq ≤ sp ∧
+  disjoint (sp - 8 * Lq) (8 * Lq) bg (4 * (Lq * ld)) ∧
+  disjoint (sp - 8 * Lq) (8 * Lq) bl (4 * (Lq * ld)) ∧
+  disjoint (sp - 8 * Lq) (8 * Lq) posA (4 * L) ∧
+  disjoint (sp - 8 * Lq) (8 * Lq) segA (4 * L)
 
 /-! ## The laws, as shapes over one run of the cell
 
@@ -87,7 +106,7 @@ HOOK (lawdd-a64): the machine-level statement instantiates these from a run of t
 state `s₀` to the state `s₁` in which the run first returns to the address in `s₀`'s `x30`. Roughly:
 
     ∀ s₀ s₁, <running the cell from s₀ first returns in s₁> →
-      pre bg bl posA segA L Lq ld sp pos →
+      pre bg bl posA segA L Lq ld pos → pre_aarch64 bg bl posA segA L Lq ld sp →
         footprint … ∧ functional … ∧ returns …
 
 with `bg bl posA segA L Lq ld` = `x0 … x6` of `s₀` (unsigned), `sp` = `s₀`'s SP, `pos i` / `seg i` = the
@@ -104,12 +123,13 @@ def functional (bg bl L Lq ld : Nat) (pos seg : Nat → Int) (word : Nat → Bit
     word (bl + 4 * (ld * m + j)) = maskBias pos seg L true m j
 
 /-- Footprint law: the cell reads only `pos[0:L]`, `seg[0:L]` and its scratch; writes only the law's cells of
-`bg` and `bl` and its scratch; and every other byte of memory is the same after the run as before it. -/
-def footprint (bg bl posA segA L Lq ld sp : Nat) (reads writes : Nat → Prop) (mem₀ mem₁ : Nat → BitVec 8) :
+`bg` and `bl` and its scratch; and every other byte of memory is the same after the run as before it. The scratch is
+the `scratch` bytes below `sp`; `law_<T>` fills in the tier's number (`8 * Lq` for aarch64). -/
+def footprint (bg bl posA segA L Lq ld sp scratch : Nat) (reads writes : Nat → Prop) (mem₀ mem₁ : Nat → BitVec 8) :
     Prop :=
-  (∀ a, reads a → within a posA (4 * L) ∨ within a segA (4 * L) ∨ inScratch a sp Lq) ∧
-  (∀ a, writes a → inCells a bg Lq ld ∨ inCells a bl Lq ld ∨ inScratch a sp Lq) ∧
-  (∀ a, ¬ (inCells a bg Lq ld ∨ inCells a bl Lq ld ∨ inScratch a sp Lq) → mem₁ a = mem₀ a)
+  (∀ a, reads a → within a posA (4 * L) ∨ within a segA (4 * L) ∨ inScratch a sp scratch) ∧
+  (∀ a, writes a → inCells a bg Lq ld ∨ inCells a bl Lq ld ∨ inScratch a sp scratch) ∧
+  (∀ a, ¬ (inCells a bg Lq ld ∨ inCells a bl Lq ld ∨ inScratch a sp scratch) → mem₁ a = mem₀ a)
 
 /-- Return law (AAPCS64, as Linux and Apple use it): the run ends at the return address with SP restored and
 `x18`–`x30` and `d8`–`d15` (the low halves of `v8`–`v15`) unchanged. `x18` is the platform register; Apple
