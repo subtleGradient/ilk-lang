@@ -2,7 +2,7 @@
 id: task-amtflow-instruments
 level: medium
 status: pending
-blocked_by: ["task-amtflow-cfd-core", "task-amtflow-amt-terms", "task-amtflow-stream"]
+blocked_by: ["task-amtflow-cfd-core", "task-amtflow-amt-terms", "task-amtflow-stream", "task-amtflow-elastic"]
 ---
 
 # Instruments: the solver and the data stream
