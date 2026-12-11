@@ -270,7 +270,8 @@ theorem row_head {base ra : BitVec 64} {m₀ : Mem} {y x colsA R n ldx ldy sp r 
     getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceNot, BitVec.reduceHShiftLeft, BitVec.or_self, Nat.reduceAdd,
     exec_madd, exec_addShift, exec_movz, hrm, AtCopy, Args, RowPtrs]
   simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
-    BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3, h4, h5, h6, h7, hsp, h30, and_true, true_and]
+    BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3, h4,
+    h5, h6, h7, hsp, h30, and_true, true_and]
   and_intros <;> omega
 
 /-! ## The copy loop: words 8–14 -/
@@ -304,7 +305,8 @@ theorem copy_step {base ra : BitVec 64} {m₀ : Mem} {y x colsA R n ldx ldy sp r
       BitVec.ofNat 64 (x + 4 * (ldx * r + (read32 m₀ (BitVec.ofNat 64 (colsA + 4 * t))).toNat)) :=
     eq_ofNat_of_toNat (by
       simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
-        BitVec.toNat_setWidth, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h10]
+        BitVec.toNat_setWidth, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add,
+        Nat.add_zero, h10]
       omega)
   have hx : read32 s.mem (BitVec.ofNat 64 (x + 4 * (ldx * r + (read32 m₀ (BitVec.ofNat 64 (colsA + 4 * t))).toNat))) =
       read32 m₀ (BitVec.ofNat 64 (x + 4 * (ldx * r + (read32 m₀ (BitVec.ofNat 64 (colsA + 4 * t))).toNat))) :=
@@ -326,7 +328,8 @@ theorem copy_step {base ra : BitVec 64} {m₀ : Mem} {y x colsA R n ldx ldy sp r
     exec_subsShift, exec_bCond, exec_ldrW, exec_strW, exec_addImm, exec_b, hc, e2, hcol, e10, hx, AtCopy, Args, RowPtrs]
   refine ⟨ok_cols ?_ ?_, ok_x ?_ ?_, ok_y ?_ ?_, cells_step hs hap hr (by omega) hrm _ _ e9 hw, ?_⟩ <;>
     simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
-      BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3, h4, h5, h6, h7, h9, h10, h11, hsp, h30, and_true, true_and] <;>
+      BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3,
+      h4, h5, h6, h7, h9, h10, h11, hsp, h30, and_true, true_and] <;>
     and_intros <;> omega
 
 -- No column left (t = n): on to the padding. Words 8–9.
@@ -398,7 +401,8 @@ theorem pad_step {base ra : BitVec 64} {m₀ : Mem} {y x colsA R n ldx ldy sp r 
     exec_subsShift, exec_bCond, exec_strW, exec_addImm, exec_b, hc, AtPad, Args, RowPtrs]
   refine ⟨ok_y ?_ ?_, cells_step hs hap hr ht hrm _ _ e9 hw, ?_⟩ <;>
     simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
-      BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3, h4, h5, h6, h7, h9, h10, h11, hsp, h30, and_true, true_and] <;>
+      BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3,
+      h4, h5, h6, h7, h9, h10, h11, hsp, h30, and_true, true_and] <;>
     and_intros <;> omega
 
 -- The row is full (t = ldy): on to the latch. Words 15–16.
