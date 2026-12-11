@@ -1,0 +1,358 @@
+# ABI checklist: AAPCS64, for laws/<col>.aarch64.ilk.lean (format: the ilk/ratify.py docstring, "checklists";
+# sources and verbatim rule: quotes.py in this folder).
+#
+# Scope: the rules that bind a leaf cell called from C through ilk.h: its arguments are pointers and `long`s in
+# x0-x7, it reads and writes memory, may use the stack below SP and the NEON registers, and returns. Items are numbered
+# sentences, verbatim from the source and section they name. Sentences of sections Arm marks **(Beta)** carry
+# beta = true. Rules about variadic calls, composite and floating-point arguments, results, C++, SVE/SME arguments and
+# the ZA lazy-save protocol are left out: no cell signature ILK generates uses them (ilk.h: pointers and `long`, void).
+#
+# The platforms: Linux (AAPCS64, r18 per the platform) and Apple (source `apple`, which overrides r18, the frame
+# pointer and memory below SP). Re-check: python3 -I ilk/lean/anchors/quotes.py ilk/lean/anchors/aapcs64.toml DIR,
+# with DIR holding the files below as downloaded from `fetched` (or `url`).
+
+title = "AAPCS64 (Arm, abi-aa 2026Q3) with Apple's arm64 platform choices"
+tiers = ["aarch64"]
+
+[author]
+model = "claude-sonnet-5-5"
+family = "anthropic"
+session = "lane/aapcs64 2026-12-11"
+date = "2026-12-11"
+
+# [review] is left out on purpose: the author's family may not review its own checklist (RATIFY.md). A reviewer of
+# another family adds model, family, session, date after re-running quotes.py and reading every item against the
+# sources and against what a leaf cell needs (missing rules count too).
+
+[[source]]
+id = "aapcs64"
+url = "https://github.com/ARM-software/abi-aa/blob/2026Q3/aapcs64/aapcs64.rst"
+fetched = "https://raw.githubusercontent.com/ARM-software/abi-aa/2026Q3/aapcs64/aapcs64.rst"
+rev = "tag 2026Q3, commit a1b53459479e88f3492ca9b11a161313764ab138 (|release| 2026Q3, date of issue 3 November 2026)"
+retrieved = "2026-12-11"
+file = "aapcs64.rst"
+sha256 = "27a16f537e7085229245dac14fef931f61dafd9c7c7aa16e03b9f264fad693cb"
+format = "rst"
+
+[[source]]
+id = "apple"
+url = "https://developer.apple.com/documentation/xcode/writing-arm64-code-for-apple-platforms"
+fetched = "https://developer.apple.com/tutorials/data/documentation/xcode/writing-arm64-code-for-apple-platforms.json"
+rev = "none (Apple's page has no revision; sha256 of the JSON fetched on the retrieval date)"
+retrieved = "2026-12-11"
+file = "apple-arm64.json"
+sha256 = "28ce5b25cfcceb6a793fdbb83d602240f270a8da0050b370a811b5ff884d6e81"
+format = "apple-docc-json"
+
+# --- terms
+
+[[item]]
+n = 1
+source = "aapcs64"
+section = "Terms and abbreviations"
+text = "A register whose value must be preserved over a function call. If the function being called (the callee) needs to use the register, then it is responsible for saving and restoring the old value."
+
+[[item]]
+n = 2
+source = "aapcs64"
+section = "Terms and abbreviations"
+text = "A register whose value is not preserved over a function call. Can be used to hold an intermediate value during a calculation."
+
+# --- arguments: registers and widths
+
+[[item]]
+n = 3
+source = "aapcs64"
+section = "General-purpose Registers"
+text = "There are thirty-one, 64-bit, general-purpose (integer) registers visible to the A64 instruction set; these are labeled r0-r30. In a 64-bit context these registers are normally referred to using the names x0-x30; in a 32-bit context the registers are specified by using w0-w30."
+
+[[item]]
+n = 4
+source = "aapcs64"
+section = "General-purpose Registers"
+text = "The first eight registers, r0-r7, are used to pass argument values into a subroutine and to return result values from a function."
+
+[[item]]
+n = 5
+source = "aapcs64"
+section = "Parameter passing rules"
+text = "The Next General-purpose Register Number (NGRN) is set to zero."
+
+[[item]]
+n = 6
+source = "aapcs64"
+section = "Parameter passing rules"
+text = "When an argument is assigned to a register any unused bits in the register have unspecified value."
+
+[[item]]
+n = 7
+source = "aapcs64"
+section = "Parameter passing rules"
+text = "If the argument is an Integral or Pointer Type, the size of the argument is less than or equal to 8 bytes and the NGRN is less than 8, the argument is copied to the least significant bits in x[NGRN]. The NGRN is incremented by one. The argument has now been allocated."
+
+[[item]]
+n = 8
+source = "aapcs64"
+section = "Parameter passing rules"
+text = "Unlike in the 32-bit AAPCS, named integral values must be narrowed by the callee rather than the caller."
+
+[[item]]
+n = 9
+source = "aapcs64"
+section = "Scope"
+text = "LP64: SysV-like variant where int is 32-bit, but long int and pointer are 64-bit."
+
+[[item]]
+n = 10
+source = "aapcs64"
+section = "Pointers"
+text = "Code and data pointers are 64-bit unsigned types. A NULL pointer is always represented by all-bits-zero."
+
+[[item]]
+n = 11
+source = "aapcs64"
+section = "Pointers"
+text = "All 64 bits in a 64-bit pointer are always significant. When tagged addressing is enabled, a tag is part of a pointer’s value for the purposes of pointer arithmetic. The result of subtracting or comparing two pointers with different tags is unspecified."
+
+[[item]]
+n = 12
+source = "apple"
+section = "Pass arguments to functions correctly"
+text = "The caller of a function is responsible for signing or zero-extending any argument with fewer than 32 bits. The standard ABI expects the callee to sign or zero-extend those arguments."
+
+# --- general-purpose registers across the call
+
+[[item]]
+n = 13
+source = "aapcs64"
+section = "General-purpose Registers"
+text = "Registers r16 (IP0) and r17 (IP1) may be used by a linker as a scratch register between a routine and any subroutine it calls (for details, see Use of IP0 and IP1 by the linker). They can also be used within a routine to hold intermediate values between subroutine calls."
+
+[[item]]
+n = 14
+source = "aapcs64"
+section = "General-purpose Registers"
+text = "The role of register r18 is platform specific. If a platform ABI has need of a dedicated general-purpose register to carry inter-procedural state (for example, the thread context) then it should use this register for that purpose. If the platform ABI has no such requirements, then it should use r18 as an additional Caller-saved register."
+
+[[item]]
+n = 15
+source = "aapcs64"
+section = "General-purpose Registers"
+text = "Software developers creating platform-independent code are advised to avoid using r18 if at all possible. Most compilers provide a mechanism to prevent specific registers from being used for general allocation; portable hand-coded assembler should avoid it entirely."
+
+[[item]]
+n = 16
+source = "apple"
+section = "Respect the purpose of specific CPU registers"
+text = "The platforms reserve register x18. Don’t use this register."
+
+[[item]]
+n = 17
+source = "aapcs64"
+section = "General-purpose Registers"
+text = "Registers r19-r29 and SP are Callee-saved. All 64 bits of each value stored in r19-r29 are Callee-saved."
+
+[[item]]
+n = 18
+source = "aapcs64"
+section = "General-purpose Registers"
+text = "The N, Z, C and V flags are undefined on entry to and return from a public interface."
+
+# --- the link register and the return
+
+[[item]]
+n = 19
+source = "aapcs64"
+section = "Subroutine calls"
+text = "The effect of executing BL is to transfer the sequentially next value of the program counter—the return address—into the link register (LR) and the destination address into the program counter. The effect of executing BLR is similar except that the new PC value is read from the specified register."
+
+[[item]]
+n = 20
+source = "aapcs64"
+section = "Normal returns"
+beta = true
+text = "Specifically, if a subroutine S1 calls a subroutine S2 with register LR having the value X, a normal return is a partnering resumption of execution at X."
+
+# --- the frame pointer
+
+[[item]]
+n = 21
+source = "aapcs64"
+section = "The Frame Pointer"
+text = "Conforming code shall construct a linked list of stack-frames. Each frame shall link to the frame of its caller by means of a frame record of two 64-bit values on the stack (independent of the data model). The frame record for the innermost frame (belonging to the most recent routine invocation) shall be pointed to by the frame pointer register (FP)."
+
+[[item]]
+n = 22
+source = "aapcs64"
+section = "The Frame Pointer"
+text = "It may require the frame pointer to address a valid frame record at all times, except that small subroutines which do not modify the link register may elect not to create a frame record"
+
+[[item]]
+n = 23
+source = "apple"
+section = "Respect the purpose of specific CPU registers"
+text = "The frame pointer register (x29) must always address a valid frame record. Some functions — such as leaf functions or tail calls — may opt not to create an entry in this list."
+
+# --- SIMD and floating-point registers, FPSR, FPCR
+
+[[item]]
+n = 24
+source = "aapcs64"
+section = "SIMD and Floating-Point registers"
+text = "The first eight registers, v0-v7, are used to pass argument values into a subroutine and to return result values from a function."
+
+[[item]]
+n = 25
+source = "aapcs64"
+section = "SIMD and Floating-Point registers"
+text = "Registers v8-v15 are Callee-saved and the remaining registers (v0-v7, v16-v31) are Caller-saved. Additionally, only the bottom 64 bits of each value stored in v8-v15 need to be Callee-saved; it is the responsibility of the caller to preserve larger values."
+
+[[item]]
+n = 26
+source = "aapcs64"
+section = "SIMD and Floating-Point registers"
+text = "The FPSR is a status register that holds the cumulative exception bits of the floating-point unit. It contains the fields IDC, IXC, UFC, OFC, DZC, IOC and QC. These fields are not preserved across a public interface and may have any value on entry to a subroutine."
+
+[[item]]
+n = 27
+source = "aapcs64"
+section = "SIMD and Floating-Point registers"
+text = "The FPCR is used to control the behavior of the floating-point unit. It is a global register with the following properties."
+
+[[item]]
+n = 28
+source = "aapcs64"
+section = "SIMD and Floating-Point registers"
+text = "The exception-control bits (8-12), rounding mode bits (22-23), flush-to-zero bits (24), and the AH and FIZ bits (0-1) may be modified by calls to specific support functions that affect the global state of the application."
+
+[[item]]
+n = 29
+source = "aapcs64"
+section = "SIMD and Floating-Point registers"
+text = "The NEP bit (bit 2) must be zero on entry to and return from a public interface."
+
+[[item]]
+n = 30
+source = "aapcs64"
+section = "SIMD and Floating-Point registers"
+text = "All other bits are reserved and must not be modified. It is not defined whether the bits read as zero or one, or whether they are preserved across a public interface."
+
+[[item]]
+n = 31
+source = "aapcs64"
+section = "Terms and abbreviations"
+text = "A register whose value is neither saved nor destroyed by a subroutine. The value may be updated, but only in a manner defined by the execution environment."
+
+[[item]]
+n = 32
+source = "aapcs64"
+section = "Scalable vector registers"
+text = "In other cases only the low 64 bits of z8-z15 are Callee-saved, and the remaining vector registers (z0-z7, z16-z31, and rest of z8-z15) are Caller-saved, as described in SIMD and Floating-Point registers."
+
+[[item]]
+n = 33
+source = "aapcs64"
+section = "PSTATE.SM interfaces"
+beta = true
+text = "Every subroutine has exactly one PSTATE.SM interface. A subroutine's PSTATE.SM interface is independent of all other aspects of its interface. Callers must know which PSTATE.SM interface a callee has."
+
+[[item]]
+n = 34
+source = "aapcs64"
+section = "PSTATE.SM interfaces"
+beta = true
+text = "All subroutines that were written before the introduction of SME are retroactively classified as having a non-streaming interface."
+
+# --- memory and addresses
+
+[[item]]
+n = 35
+source = "aapcs64"
+section = "Memory addresses"
+text = "The address space consists of one or more disjoint regions. Regions must not span address zero (although one region may start at zero)."
+
+[[item]]
+n = 36
+source = "aapcs64"
+section = "Memory addresses"
+text = "When tagged addressing is enabled, the top eight bits of an address are ignored for the purposes of address translation."
+
+[[item]]
+n = 37
+source = "aapcs64"
+section = "Byte order (\"Endianness\")"
+text = "In a little-endian view of memory the least significant byte of a data object is at the lowest byte address the data object occupies in memory."
+
+[[item]]
+n = 38
+source = "aapcs64"
+section = "Categories of memory"
+text = "A conforming program must only execute instructions that are in areas of memory designated to contain code."
+
+# --- the stack: SP, its alignment, memory below SP, the stack limit
+
+[[item]]
+n = 39
+source = "aapcs64"
+section = "The Stack"
+text = "The SP moves from the base to the limit as the stack grows, and from the limit to the base as the stack shrinks. In practice, an application might not be able to determine the value of either the base or the limit."
+
+[[item]]
+n = 40
+source = "aapcs64"
+section = "The Stack"
+text = "The active region of T's stack is the area of memory delimited by the half-open interval [T.SP, T.base)."
+
+[[item]]
+n = 41
+source = "aapcs64"
+section = "The Stack"
+text = "The inactive region of T's stack is the area of memory denoted by the half-open interval [T.limit, T.SP)."
+
+[[item]]
+n = 42
+source = "aapcs64"
+section = "Universal stack constraints"
+text = "T.limit ≤ T.SP ≤ T.base. T's stack pointer must lie within the extent of the memory occupied by S."
+
+[[item]]
+n = 43
+source = "aapcs64"
+section = "Universal stack constraints"
+text = "No thread is permitted to access (for reading or for writing) the inactive region of S."
+
+[[item]]
+n = 44
+source = "aapcs64"
+section = "Universal stack constraints"
+text = "Additionally, at any point at which memory is accessed via SP, the hardware requires that SP mod 16 = 0. The stack must be quad-word aligned."
+
+[[item]]
+n = 45
+source = "aapcs64"
+section = "Stack constraints at a public interface"
+text = "The stack must also conform to the following constraint at a public interface: SP mod 16 = 0. The stack must be quad-word aligned."
+
+[[item]]
+n = 46
+source = "aapcs64"
+section = "Parameter passing rules"
+text = "A callee is permitted to modify any stack space used for receiving parameter values from the caller."
+
+[[item]]
+n = 47
+source = "apple"
+section = "Respect the stack’s red zone"
+text = "The ARM64 red zone consists of the 128 bytes immediately below the stack pointer. Apple platforms don’t modify these bytes during exceptions. User-mode programs can rely on the bytes below the stack pointer to not change unexpectedly, and can potentially make use of the space for local variables."
+
+[[item]]
+n = 48
+source = "apple"
+section = "Pass arguments to functions correctly"
+text = "The stack pointer on Apple platforms follows the ARM64 standard ABI and requires 16-byte alignment."
+
+[[item]]
+n = 49
+source = "apple"
+section = "Overview"
+text = "Apple platforms diverge from the standard 64-bit ARM architecture in a few specific ways. Apart from these small differences, iOS, tvOS, and macOS adhere to the rest of the 64-bit ARM specification."
