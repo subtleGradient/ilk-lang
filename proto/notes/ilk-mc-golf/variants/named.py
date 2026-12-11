@@ -121,7 +121,7 @@ class Named:
 
         def parse(s, ctx):
             x, _, sh = s.partition("<<")
-            x, sh = int(x, 0), int(sh or 0)
+            x, sh = E.number(x), int(sh or 0)
             if sh % unit or not 0 <= sh // unit < 1 << wh:
                 raise E.HoleError(f"shift must be one of {', '.join(str(unit * j) for j in range(1 << wh))}")
             if not 0 <= x < 1 << wi:

@@ -210,7 +210,16 @@ def card_examples(V, card):
     ctx = {"i": 0, "labaddr": a, "labels": {0: V.label_name(0)}}
     for l in card:
         m = re.match(r"    (\S.*?)(?:  +.*)?$", l)
-        if not m or re.match(r"    a=0|\s{20}", l):
+        if not m or re.match(r"    a=0|\s{20}|    you may write", l):
+            continue
+        two = re.match(r"    (\S.*?)  +(\S.*?)  +\S", l) if V.rewrite else None
+        if two and not l.strip().startswith((".gen", "L1:", "//")):       # h5: both columns must be the same word
+            try:
+                x, y = (V.parse_insn(two.group(k), ctx) for k in (1, 2))
+                if x != y:
+                    yield l.strip(), "the two columns are different words"
+            except E.LineError as ex:
+                yield l.strip(), ex.msg
             continue
         x = m.group(1)
         try:
@@ -237,6 +246,10 @@ def selftest():
                 fail(vn, "round trip", n, [(e.line, e.msg) for e in errs[:2]])
             if vn == "h0" and not doc["notes"] and E.render(V, doc).split("\n")[1:-2] != T.mc.render_body(doc["words"], list(doc["kinds"])):
                 fail(vn, "differs from ilk/mc/mclist.py on", n)
+            if V.rewrite:                  # the hybrid reads every h2 listing as the same words
+                got, errs = E.parse(V, E.render(E.variant("h2"), doc))
+                if errs or got["words"] != doc["words"] or got["kinds"] != doc["kinds"]:
+                    fail(vn, "reading h2 text of", n, [(e.line, e.msg) for e in errs[:2]])
         r, ctx = random.Random(1), {"i": 0, "labels": {}, "labaddr": {}}
         fuzz = [(e, r.choice(e.enc.pats), r.getrandbits(32)) for e in T.ENTRIES for _ in range(300)]
         for e, (m, v), x in fuzz:
@@ -248,6 +261,14 @@ def selftest():
                 g = ex.msg
             if g != w:
                 fail(vn, "word", e.name, f"{w:08x}", s, g)
+            if V.rewrite:
+                s = E.variant("h2").render_word(w, "x", ctx)
+                try:
+                    g = V.parse_insn(s, ctx)
+                except E.LineError as ex:
+                    g = ex.msg
+                if g != w:
+                    fail(vn, "word as h2 text", e.name, f"{w:08x}", s, g)
         card = (HERE / "cards" / f"{vn}.md").read_text().strip().split("\n")
         if len(card) > 40:
             fail(vn, "card has", len(card), "lines")
