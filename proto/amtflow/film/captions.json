@@ -20,7 +20,7 @@
   {"from": 0.3, "to": 3.2, "text": "Your equations. Your constants.", "tall": "Your equations.\nYour constants."}, 
   {"from": 3.4, "to": 6.1, "text": "Now it runs.", "small": "violet: your strain tensor, spreading"}]},
  "flip": {"captions": [
-  {"from": 0.4, "to": 3.0, "text": "Same race, in your medium.", "tall": "Same race,\nin your medium."}, 
+  {"from": 0.4, "to": 3.0, "text": "Now your medium, at your speed limit.", "tall": "Now your medium,\nat your speed limit."}, 
   {"from": 5.8, "to": 9.3, "text": "The {p:proton} now lasts longer.", "tall": "The {p:proton}\nnow lasts longer."}]},
  "fade": {"captions": [
   {"from": 0.3, "to": 3.3, "text": "Then both fade, as ripples.", "tall": "Then both fade,\nas ripples."}, 
