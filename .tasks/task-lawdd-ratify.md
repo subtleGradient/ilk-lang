@@ -2,7 +2,7 @@
 id: task-lawdd-ratify
 level: medium
 status: pending
-blocked_by: ["task-lawdd-ratify-sop", "task-lawdd-ratify-redteam", "task-lawdd-ratify-tool"]
+blocked_by: ["task-lawdd-ratify-sop", "task-lawdd-ratify-redteam", "task-lawdd-ratify-redteam-xfamily", "task-lawdd-ratify-tool", "task-lawdd-ratify-tool-v2"]
 ---
 
 # Trust laws through a procedure, not a person

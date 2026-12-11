@@ -2,7 +2,7 @@
 id: task-lawdd-bias-ratify
 level: low
 status: pending
-blocked_by: ["task-lawdd-bias-law", "task-lawdd-ratify-tool", "task-lawdd-ratify-redteam"]
+blocked_by: ["task-lawdd-bias-law", "task-lawdd-ratify-tool", "task-lawdd-ratify-redteam", "task-lawdd-ratify-tool-v2"]
 ---
 
 # Ratify `bias`'s formal law by procedure
