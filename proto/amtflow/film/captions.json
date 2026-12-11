@@ -1,0 +1,44 @@
+{
+ "hook": {"captions": [
+  {"from": 0.35, "to": 4.3, "text": "Can a knot be a proton?", "tall": "Can a knot\nbe a proton?", "size": 1.25}]},
+ "pair": {"captions": [
+  {"from": 0.5, "to": 3.5, "text": "Two knots, built from your numbers.", "tall": "Two knots, built\nfrom your numbers.", "small": "all 27 of your printed values matched"}, 
+  {"from": 3.7, "to": 6.5, "text": "Same knot. Different winding.", "tall": "Same knot.\nDifferent winding."}]},
+ "race": {"captions": [
+  {"from": 0.5, "to": 3.6, "text": "We let them go in a plain fluid.", "tall": "We let them go\nin a plain fluid."}, 
+  {"from": 5.7, "to": 10.5, "text": "The {p:proton} comes apart first.", "tall": "The {p:proton}\ncomes apart first."}]},
+ "rewind": {"captions": [
+  {"from": 0.2, "to": 3.5, "text": "So we wound the {n:neutron} like a {p:proton}.", "tall": "So we wound the\n{n:neutron} like a {p:proton}."}]},
+ "same": {"captions": [
+  {"from": 4.45, "to": 6.5, "text": "Same winding. Same fate.", "tall": "Same winding.\nSame fate."}]},
+ "wall": {"captions": [
+  {"from": 0.4, "to": 5.3, "text": "180 simulations. One night.", "tall": "180 simulations.\nOne night.", "small": "two home computers"}]},
+ "broke": {"captions": [
+  {"from": 0.2, "to": 2.5, "text": "Then, your elastic medium.", "tall": "Then, your\nelastic medium."}, 
+  {"from": 2.75, "to": 5.7, "text": "It broke. Our mistake, not yours.", "tall": "It broke.\nOur mistake, not yours."}]},
+ "runs": {"captions": [
+  {"from": 0.3, "to": 3.2, "text": "Your equations. Your constants.", "tall": "Your equations.\nYour constants."}, 
+  {"from": 3.4, "to": 6.1, "text": "Now it runs.", "small": "violet: your strain tensor, spreading"}]},
+ "flip": {"captions": [
+  {"from": 0.4, "to": 3.0, "text": "Same race, in your medium.", "tall": "Same race,\nin your medium."}, 
+  {"from": 5.8, "to": 9.3, "text": "The {p:proton} now lasts longer.", "tall": "The {p:proton}\nnow lasts longer."}]},
+ "fade": {"captions": [
+  {"from": 0.3, "to": 3.3, "text": "Then both fade, as ripples.", "tall": "Then both fade,\nas ripples."}, 
+  {"from": 3.5, "to": 6.3, "text": "As fast as your wave equation says.", "tall": "As fast as your\nwave equation says.", "small": "energy within 0.6 %"}]},
+ "ring": {"captions": [
+  {"from": 0.3, "to": 4.3, "text": "Only plain rings lasted the whole run.", "tall": "Only plain rings\nlasted the whole run."}]},
+ "hollow": {"captions": [
+  {"from": 0.4, "to": 3.1, "text": "Our knots were solid all the way through.", "tall": "Our knots were solid\nall the way through."}, 
+  {"from": 4.1, "to": 7.9, "text": "Yours have a hollow core. That’s next.", "tall": "Yours have a hollow core.\nThat’s next."}]},
+ "question": {"choices": {"left": 
+  {"from": 1.2, "text": "slip"}, "right": 
+  {"from": 2.0, "text": "hold on"}}, "quiet": "illustration · a hollow core turning in the medium", "captions": [
+  {"from": 0.5, "to": 5.5, "text": "Does its surface slip, or hold on?", "tall": "Does its surface\nslip, or hold on?", "size": 1.1}]},
+ "loops": {"he4": "⁴He, from your placements", "d2": "²H, from your placements"},
+ "versus": {},
+ "pn": {},
+ "he4": {},
+ "d2": {},
+ "answer": {"captions": [
+  {"from": 0.4, "to": 4.75, "text": "We’d love your answer.", "size": 1.1, "small": "a first look · nothing is settled yet"}]}
+}

@@ -1,0 +1,14 @@
+#!/bin/sh
+# on CMD...: send this folder (and the stream reader) to tosh and run CMD there, niced, from the film folder.
+# The lane is ~/ilk-lanes/amtflow-film; its cache and pictures stay on tosh.
+set -e
+here=$(cd "$(dirname "$0")" && pwd)
+host=${FILM_HOST:-tom@tosh}
+lane=ilk-lanes/amtflow-film
+ssh "$host" "mkdir -p $lane/proto/amtflow/film $lane/proto/amtflow/data $lane/proto/amtstream"
+rsync -a --exclude out --exclude '*.so' --exclude __pycache__ "$here/" "$host:$lane/proto/amtflow/film/"
+rsync -a "$here/../data/nuclides.json" "$host:$lane/proto/amtflow/data/"
+rsync -a "$here/../nucleon.py" "$here/../topo.py" "$here/../cores.py" "$host:$lane/proto/amtflow/"
+rsync -a "$here/../../amtstream/amtstream.py" "$host:$lane/proto/amtstream/"
+rsync -a "$here/../report/night-2026-12-11/tables/runs.json" "$host:$lane/proto/amtflow/film/night-runs.json"
+[ $# = 0 ] || exec ssh "$host" "cd $lane/proto/amtflow/film && PATH=\$HOME/ilk-lanes/amtflow-film-venv/bin:\$PATH OMP_NUM_THREADS=\${OMP_NUM_THREADS:-6} nice -n 15 env $*"

@@ -29,3 +29,7 @@ __pycache__/
 /proto/clebsch/wallchart/data/zoo/
 /proto/clebsch/wallchart/data/zoo-blocks/
 /proto/clebsch/wallchart/data/live-relaxed/
+
+# Story film (proto/amtflow/film): pictures and videos are rendered, never committed
+/proto/amtflow/film/out/
+/proto/amtflow/film/*.so
