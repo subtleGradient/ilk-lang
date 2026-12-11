@@ -52,3 +52,9 @@ Predicted before the run; all held.
 | column counter in x19 | **slips** | caught |
 | FMULX for FMUL in columns 12 to 15 (differs only for zero times infinity) | **slips** | caught |
 | row count compared in 32 bits | **slips** | caught, by part H only |
+
+## Sealed mutants (orchestrator, 2026-12-11)
+
+Eight mutants were written by Claude Opus 5.5 in an empty folder outside the repository. It saw only the routine in Arm assembly and
+its contract, not the tests, the proof or this task. Same model family as everyone else here; no other was available.
+`mutants.md` sha256: `cfa81376dfccd6d0039217ccf5526a18949b82d39a7beeb5a51b102ce008252f`. The text is added once the bounded domain is committed.
