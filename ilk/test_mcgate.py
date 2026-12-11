@@ -116,7 +116,12 @@ class ListingOnly(unittest.TestCase):
                 got[name] = mcgate.library_words(libs["cpu"], [("bias", "aarch64")])[("bias", "aarch64")]
                 self.assertEqual(mcgate.check(prog, libs["cpu"], ["aarch64"], ["bias"]), [])
         self.assertEqual(got["fx"], got["real"])
-        self.assertEqual(got["fx"][0], mclist.words_of(PROTO / "mayaz.ilk/impl/aarch64/bias.ilk.a64.htm"))
+        want = mclist.words_of(PROTO / "mayaz.ilk/impl/aarch64/bias.ilk.a64.htm")
+        words, kinds = got["fx"]
+        if kinds is None:                       # Mach-O: the cell runs to the next symbol; the rest is alignment fill
+            self.assertTrue(all(w in mcgate.PAD for w in words[len(want):]))
+            words = words[:len(want)]
+        self.assertEqual(words, want)
 
 
 @unittest.skipUnless(NATIVE, "builds AArch64 code")
@@ -162,6 +167,22 @@ class Gate(unittest.TestCase):
                     ilk.gate_listings(prog, libs["cpu"])
             self.assertEqual(cm.exception.code, 1)
             self.assertIn("+ubfm g f 60 59", err.getvalue())
+
+    def test_prove_refuses(self):
+        """prove's gate (prove.listing_gate) refuses the same drift before Lean runs."""
+        import prove
+        with tempfile.TemporaryDirectory(dir=PROTO / "build" if (PROTO / "build").is_dir() else None) as t:
+            pkg = fixture(Path(t) / "fx")
+            s = pkg / "impl/aarch64/bias.s"
+            s.write_text((PROTO / "mayaz.ilk/impl/aarch64/bias.s").read_text().replace("lsl     x6, x5, #3", "lsl     x6, x5, #4", 1))
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+                rc = prove.listing_gate(pkg, [("bias", "aarch64", pkg / "impl/aarch64/bias.ilk.lean")])
+            self.assertEqual(rc, 1)
+            self.assertIn("+ubfm g f 60 59", err.getvalue())
+            s.write_text((PROTO / "mayaz.ilk/impl/aarch64/bias.s").read_text())
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(prove.listing_gate(pkg, [("bias", "aarch64", pkg / "impl/aarch64/bias.ilk.lean")]), 0)
 
 
 if __name__ == "__main__":
