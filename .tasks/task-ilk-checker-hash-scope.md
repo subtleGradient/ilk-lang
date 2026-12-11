@@ -1,7 +1,7 @@
 ---
 id: task-ilk-checker-hash-scope
 level: low
-status: pending
+status: in-progress
 blocked_by: []
 ---
 
@@ -16,3 +16,23 @@ The exhaustive-sweep memos (about 170 s on cake) should survive any edit that do
 
 Done when adding a dummy check leaves every label intact except for the new missing item, changing an existing check voids only what used it, and
 tests show both.
+
+## Design (2026-12-11)
+
+One rule, written once in the [ilk.py](../ilk/ilk.py) docstring ("Checks"); this section is the why.
+
+- **A check** is a top-level function `check_<name>` in `ilk.py`. There's no registry. One with a `lines` parameter runs the
+  `\ev` lines whose kind is `<name>` (up to the first `-`); one without runs on every cell.
+- **Its version is derived, never written:** a hash of the code it can reach. [checks.py](../ilk/checks.py) reads the tool's source and follows every
+  name the function mentions, through `ilk.py` and the sibling modules it imports, to the files it names (abicall.c, a64_call.h, a64.toml).
+  Every check also starts from the two functions all of them go through: `bench` (build the libraries, gate the listings) and `judge` (run the
+  checks, decide). Comments and docstrings don't count. Names are over-approximated, so when in doubt an edit voids.
+- **A record names** the cell (`hash`: its files, contract, law sources and build identity, no checker code) and `checks: {name: version}`.
+  Evidence counts while the hash is the cell's and the version is the check's. A check the cell needs and the record doesn't name is listed as missing.
+- **`bounded`** names its own version (the harness and what it uses of ilk) and the cell's harness files. The unit hash takes the end-to-end check's version where it took all of ilk.py.
+- **Sweep memos** are keyed by the closure of the sweep and the law namespace only: not the build, the call or other checks.
+- **`build` stays strict:** it binds a cell only when no needed check is outdated or missing. Labels keep old evidence; publishing asks for today's checks.
+- **The closure itself is tested:** a trace of a real check must not enter a function its version doesn't cover.
+
+**Migration:** recompute each record's old hash with the old tool, under the platform, toolchain and driver the record names. Only when it equals the recorded hash does the record get
+the new hash and versions. Everything else stays as it is, and a record with no `checks` earns nothing.
