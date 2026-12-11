@@ -10,19 +10,20 @@
  * instruction safe to run (a pointer into the sandbox for a load or store, a landing pad for a branch).
  *
  * How one instruction runs. A 16 KiB MAP_JIT page holds, around the instruction under test:
- *   - an entry veneer: restores x0 and falls into the instruction;
- *   - after the instruction, a pad of words that each jump to an exit veneer. A taken branch lands on a
- *     pad word too: a pad word is `b exit` for ordinary instructions, `bl exit` for branches (class 1),
- *     where the exit PC is read back from x30. A branch's own x30 is then not observed, and the record
- *     carries the pre-state x30 as its post-state x30: neither B, B.cond nor RET writes x30.
- *   - the exit veneer saves x0 in TPIDR_EL0 and jumps to a64_after (a64stub.S), which stores the whole
- *     post-state into the context and restores the harness's callee-saved registers.
+ *   - an entry veneer: loads x0 from a literal written per case and falls into the instruction;
+ *   - around the instruction, every word within BR_K words is `brk #0` (and so is each far branch target).
+ *     Wherever the instruction continues, it traps there. The SIGTRAP handler copies the post-state out of
+ *     the signal context (X0-X30, SP, NZCV, V0-V31 and the PC the trap came from, which is the next PC)
+ *     and resumes at a64_resume (a64stub.S), which restores the harness's callee-saved registers.
+ *   No register or system register is borrowed between the instruction and the capture. (An earlier exit
+ *   parked x0 in TPIDR_EL0 for two instructions; macOS does not keep that register across a context switch
+ *   there, and 2 of 3,578,224 cases came back with x0 = 0x1008 or 0x1009: a harness fault, not the model's.)
  * Memory instructions touch only the 256-byte sandbox inside the context.
  *
  * Not exercised natively (the model's behaviour there is stated, not tested; see README.md): x18 (the
  * macOS platform register) as an operand; RET through XZR; B and B.cond offsets other than the near ones
  * (+-BR_K words) and the 16 far ones listed in far_init. A misaligned SP used as a base is run: the hardware
- * raises SIGBUS before it does anything, the handler resumes at a64_after, the record is flagged (mode bit 1).
+ * raises SIGBUS before it does anything, the handler captures the unchanged state, the record is flagged (mode bit 1).
  */
 #define _DARWIN_C_SOURCE 1
 #include <libkern/OSCacheControl.h>
@@ -68,14 +69,14 @@ _Static_assert(sizeof(Rec) == 2096, "record layout is read by A64Diff.lean");
 
 uint64_t g_ctx; /* read by a64stub.S */
 extern void a64_run(Ctx *);
-extern void a64_after(void);
+extern void a64_resume(void);
 
 static Ctx *ctx;
 static uint32_t *jit;
 static uint64_t g_x18;
-static int jit_class = -1;
 
-enum { PAGE_WORDS = 4096, SLOT = 2048, BR_K = 1024 };
+enum { PAGE_WORDS = 4096, SLOT = 2048, BR_K = 1024, LIT = 12 };
+#define BRK 0xD4200000u /* brk #0 */
 
 /* ------------------------------------------------------------------------------------------ the JIT page */
 
@@ -92,60 +93,30 @@ static void jit_init(void) {
   jit = mmap(mid, PAGE_WORDS * 4, PROT_READ | PROT_WRITE | PROT_EXEC, MAP_PRIVATE | MAP_ANON | MAP_JIT, -1, 0);
   if (jit != mid) { perror("mmap MAP_JIT"); exit(2); }
   pthread_jit_write_protect_np(0);
-  jit[0] = 0xD53BD040;                          /* mrs x0, tpidr_el0 */
+  for (int i = 0; i < PAGE_WORDS; i++) jit[i] = BRK;
+  jit[0] = 0x58000000 | (LIT << 5);             /* ldr x0, [literal at word LIT]: the case's x0 */
   jit[1] = b_to(1, SLOT, 0x14000000);           /* b slot */
-  jit[4] = 0xD51BD040;                          /* msr tpidr_el0, x0 */
-  jit[5] = 0x58000000 | ((8 - 5) << 5);         /* ldr x0, [literal at word 8] */
-  jit[6] = 0xD61F0000;                          /* br x0 */
-  uint64_t a = (uint64_t)(void *)a64_after;
-  jit[8] = (uint32_t)a;
-  jit[9] = (uint32_t)(a >> 32);
   pthread_jit_write_protect_np(1);
   sys_icache_invalidate(jit, PAGE_WORDS * 4);
 }
 
 /* Far branch targets. A taken B or B.cond reaches PC + 4 * offset with offsets up to +-2^25 (B) and +-2^18
    (B.cond) words, which tests the sign extension of the whole immediate. Each far target lies on a page of its
-   own (mapped at its address as a hint; the run stops if the kernel gives another) holding a single `bl exit`. */
+   own (mapped at its address as a hint; the run stops if the kernel gives another) holding `brk #0`. */
 static const int far19[8] = {262143, -262144, 200000, -200000, 131071, -131072, 4096, -4096};
 static const int far26[8] = {33554431, -33554432, 20000000, -20000000, 16777215, -16777216, 1048576, -1048576};
 static void far_init(void) {
-  uint64_t a = (uint64_t)(void *)&jit[SLOT], ex = (uint64_t)(void *)&jit[4];
+  uint64_t a = (uint64_t)(void *)&jit[SLOT];
   for (int k = 0; k < 16; k++) {
     int off = k < 8 ? far19[k] : far26[k - 8];
     uint64_t t = a + 4 * (int64_t)off, page = t & ~16383ull;
     void *p = mmap((void *)page, 16384, PROT_READ | PROT_WRITE | PROT_EXEC, MAP_PRIVATE | MAP_ANON | MAP_JIT, -1, 0);
     if (p != (void *)page) { fprintf(stderr, "a64native: no page at %llx for far branch offset %d\n", (unsigned long long)page, off); exit(2); }
-    if (t - page > 16384 - 64) { fprintf(stderr, "a64native: far branch offset %d leaves no room on its page\n", off); exit(2); }
-    /* `bl` reaches 128 MiB, and the exit veneer in the main page can be farther than that from a far target:
-       each far page carries its own copy of the veneer, 8 bytes on. x30 is the target + 4 as everywhere. */
-    uint32_t *w = (uint32_t *)t;
     pthread_jit_write_protect_np(0);
-    w[0] = 0x94000002;          /* bl .+8 */
-    w[1] = 0xD503201F;          /* nop */
-    w[2] = 0xD51BD040;          /* msr tpidr_el0, x0 */
-    w[3] = 0x58000060;          /* ldr x0, [pc + 12] */
-    w[4] = 0xD61F0000;          /* br x0 */
-    w[5] = 0xD503201F;
-    uint64_t af = (uint64_t)(void *)a64_after;
-    w[6] = (uint32_t)af; w[7] = (uint32_t)(af >> 32);
-    (void)ex;
+    for (int i = 0; i < 4096; i++) ((uint32_t *)p)[i] = BRK;
     pthread_jit_write_protect_np(1);
-    sys_icache_invalidate((void *)t, 32);
+    sys_icache_invalidate(p, 16384);
   }
-}
-
-/* Class 0: only the word after the instruction is a pad (`b exit`). Class 1: every word within BR_K of the
-   instruction is a pad (`bl exit`). */
-static void jit_class_set(int cls) {
-  if (cls == jit_class) return;
-  pthread_jit_write_protect_np(0);
-  for (int i = SLOT - BR_K; i <= SLOT + BR_K; i++) jit[i] = 0xD503201F; /* nop */
-  if (cls == 0) jit[SLOT + 1] = b_to(SLOT + 1, 4, 0x14000000);
-  else for (int i = SLOT - BR_K; i <= SLOT + BR_K; i++) if (i != SLOT) jit[i] = b_to(i, 4, 0x94000000);
-  pthread_jit_write_protect_np(1);
-  sys_icache_invalidate(jit, PAGE_WORDS * 4);
-  jit_class = cls;
 }
 
 /* ------------------------------------------------------------------------------------------ random */
@@ -262,7 +233,7 @@ static void edge_size(enum Kind k, uint64_t *ne, uint64_t *reps) {
 
 /* ------------------------------------------------------------------------------------------ one case */
 
-typedef struct { uint32_t word; int cls, mis; Img pre; uint64_t buf; } Case;
+typedef struct { uint32_t word; int mis; Img pre; uint64_t buf; } Case;
 
 static uint32_t setf(uint32_t w, int lo, int width, uint32_t val) {
   uint32_t m = ((1u << width) - 1) << lo;
@@ -312,7 +283,6 @@ static int gen_case(const Enc *e, Rng *r, int edge, uint64_t idx, Case *c) {
   uint64_t ne, reps;
   edge_size(m->kind, &ne, &reps);
   uint64_t combo = edge ? idx / reps : 0;
-  c->cls = 0;
   c->mis = 0;
   c->buf = (uint64_t)(void *)ctx->mem;
   gen_state(r, &c->pre, edge);
@@ -363,7 +333,6 @@ static int gen_case(const Enc *e, Rng *r, int edge, uint64_t idx, Case *c) {
     if (edge) { w = setf(w, 12, 4, combo & 15); c->pre.nzcv = (uint64_t)((combo >> 4) & 15) << 28; }
     break;
   case K_BCOND: case K_B: case K_RET: {
-    c->cls = 1;
     int off;
     if (m->kind == K_B) off = !edge ? 0 : idx < BR_K ? (int)idx - BR_K : idx < 2 * BR_K ? (int)idx - BR_K + 1
                           : (idx - 2 * BR_K < 8 ? far19[idx - 2 * BR_K] : far26[idx - 2 * BR_K - 8]);
@@ -447,28 +416,38 @@ static int gen_case(const Enc *e, Rng *r, int edge, uint64_t idx, Case *c) {
 /* ------------------------------------------------------------------------------------------ execution */
 
 static volatile uint32_t cur_word;
-static volatile int expect_fault, faulted;
-/* A SIGBUS (or SIGSEGV) on a case that expects an SP-alignment fault: note it and resume at a64_after, with
-   the pre-state intact, because the fault comes before the instruction does anything. Anything else is a
-   harness bug: report the word and stop. */
+static volatile int expect_fault, faulted, captured;
+static volatile uint64_t g_nextpc;
+
+/* The exit. A `brk` pad (SIGTRAP), or on a case that expects it the SP-alignment fault (SIGBUS or SIGSEGV
+   at the instruction itself, before it does anything): copy the machine state out of the signal context into
+   ctx and resume at a64_resume. Anything else is a harness bug: report the word and stop. */
 static void on_fault(int sig, siginfo_t *si, void *uctx) {
-  if (expect_fault && (sig == SIGBUS || sig == SIGSEGV)) {
-    ucontext_t *uc = (ucontext_t *)uctx;
-    faulted = 1;
-    uint64_t x0 = uc->uc_mcontext->__ss.__x[0];
-    __asm__ volatile("msr tpidr_el0, %0" : : "r"(x0));
-    uc->uc_mcontext->__ss.__pc = (uint64_t)(void *)a64_after;
+  ucontext_t *uc = (ucontext_t *)uctx;
+  uint64_t pc = uc->uc_mcontext->__ss.__pc, slot = (uint64_t)(void *)&jit[SLOT];
+  int pad = sig == SIGTRAP && pc != slot && *(uint32_t *)pc == BRK;
+  int spf = expect_fault && (sig == SIGBUS || sig == SIGSEGV) && pc == slot;
+  if (!captured && (pad || spf)) {
+    for (int i = 0; i < 29; i++) ctx->x[i] = uc->uc_mcontext->__ss.__x[i];
+    ctx->x[29] = uc->uc_mcontext->__ss.__fp;
+    ctx->x[30] = uc->uc_mcontext->__ss.__lr;
+    ctx->sp = uc->uc_mcontext->__ss.__sp;
+    ctx->nzcv = uc->uc_mcontext->__ss.__cpsr & 0xf0000000u;
+    memcpy(ctx->v, (const void *)uc->uc_mcontext->__ns.__v, sizeof ctx->v);
+    g_nextpc = pc;
+    faulted = spf;
+    captured = 1;
+    uc->uc_mcontext->__ss.__pc = (uint64_t)(void *)a64_resume;
     return;
   }
   char b[160];
-  int n = snprintf(b, sizeof b, "a64native: signal %d at %llx running word %08x natively (code at %llx)\n", sig,
-                   (unsigned long long)si->si_addr, cur_word, (unsigned long long)(void *)&jit[SLOT]);
+  int n = snprintf(b, sizeof b, "a64native: signal %d at %llx (pc %llx) running word %08x natively (code at %llx)\n", sig,
+                   (unsigned long long)si->si_addr, (unsigned long long)pc, cur_word, (unsigned long long)slot);
   (void)!write(2, b, n);
   _exit(3);
 }
 
 static void exec_native(Case *c, Rec *rec) {
-  jit_class_set(c->cls);
   memcpy(ctx->x, c->pre.x, sizeof c->pre.x);
   ctx->sp = c->pre.sp;
   ctx->nzcv = c->pre.nzcv;
@@ -476,25 +455,27 @@ static void exec_native(Case *c, Rec *rec) {
   memcpy(ctx->mem, c->pre.mem, 256);
   ctx->veneer = (uint64_t)(void *)&jit[0];
   cur_word = c->word;
-  expect_fault = c->mis; faulted = 0;
+  expect_fault = c->mis; faulted = 0; captured = 0;
   pthread_jit_write_protect_np(0);
   jit[SLOT] = c->word;
+  jit[LIT] = (uint32_t)c->pre.x[0];
+  jit[LIT + 1] = (uint32_t)(c->pre.x[0] >> 32);
   pthread_jit_write_protect_np(1);
   sys_icache_invalidate(&jit[SLOT], 4);
   a64_run(ctx);
   expect_fault = 0;
+  if (!captured) { fprintf(stderr, "a64native: word %08x returned without a capture\n", c->word); exit(3); }
   rec->mode = faulted ? 2 : 0;
   memcpy(rec->post.x, ctx->x, sizeof ctx->x);
   rec->post.sp = ctx->sp;
-  rec->post.nzcv = ctx->nzcv & 0xf0000000ull;
+  rec->post.nzcv = ctx->nzcv;
   memcpy(rec->post.v, ctx->v, sizeof ctx->v);
   memcpy(rec->post.mem, ctx->mem, 256);
   rec->pc = (uint64_t)(void *)&jit[SLOT];
   rec->buf = c->buf;
   rec->word = c->word;
   rec->pre = c->pre;
-  if (c->cls == 0) rec->nextpc = rec->pc + 4;
-  else { rec->nextpc = ctx->x[30] - 4; rec->post.x[30] = c->pre.x[30]; }
+  rec->nextpc = g_nextpc;
 }
 
 /* ------------------------------------------------------------------------------------------ main */
@@ -535,7 +516,7 @@ int main(int argc, char **argv) {
   memset(&sa, 0, sizeof sa);
   sa.sa_sigaction = on_fault;
   sa.sa_flags = SA_ONSTACK | SA_SIGINFO;
-  sigaction(SIGILL, &sa, NULL); sigaction(SIGSEGV, &sa, NULL); sigaction(SIGBUS, &sa, NULL); sigaction(SIGTRAP, &sa, NULL);
+  sigaction(SIGILL, &sa, NULL); sigaction(SIGTRAP, &sa, NULL); sigaction(SIGSEGV, &sa, NULL); sigaction(SIGBUS, &sa, NULL); sigaction(SIGTRAP, &sa, NULL);
 
   /* stream header: "A64D", version, count, then each encoding id (length byte, bytes) */
   FILE *o = stdout;

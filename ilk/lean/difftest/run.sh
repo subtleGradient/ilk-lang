@@ -22,6 +22,7 @@ for ((i = 1; i <= $#; i++)); do
 done
 jobs_n="${A64_JOBS:-4}"
 mkdir -p build
+rm -f build/out.* build/native.*.err build/diff.*.err
 cc -O2 -Wall -Werror -o build/a64native a64native.c a64stub.S
 lake build a64diff
 pids=()

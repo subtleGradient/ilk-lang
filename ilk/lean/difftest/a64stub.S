@@ -2,11 +2,13 @@
 //
 // ctx layout (a64native.c asserts it): x0..x30 at 0, sp at 248, nzcv at 256, entry veneer address at 264,
 // v0..v31 at 384, the sandbox memory at 1024..1279, then the harness's own saved registers at 1280.
-// a64_run loads the pre-state from ctx and jumps to the veneer in the JIT page, which restores x0 and
-// falls into the instruction under test. The pad word after the instruction jumps to a64_after through
-// a veneer, which saves the post-state into ctx and restores the harness's registers.
-// x18 is the platform register on macOS: it is neither loaded nor changed here (and the generator never
-// names it), so its pre-state and post-state are the same value.
+// a64_run saves the harness's callee-saved registers, loads the pre-state from ctx (all but x0, which the
+// entry veneer in the JIT page loads from a literal) and jumps to the veneer, which falls into the
+// instruction under test. Every word the instruction can continue at is `brk #0`: the SIGTRAP handler in
+// a64native.c copies the post-state out of the signal context and resumes at a64_resume, which restores
+// the harness's registers and returns from a64_run. No register or system register is borrowed on the way
+// out, so nothing can be clobbered by a context switch between the instruction and the capture.
+// x18 is the platform register on macOS: it is not loaded here (and the generator never names it).
 	.text
 	.p2align 4
 	.globl _a64_run
@@ -24,8 +26,6 @@ _a64_run:
 	stp d10, d11, [x2, #384]
 	stp d12, d13, [x2, #400]
 	stp d14, d15, [x2, #416]
-	mrs x1, tpidr_el0
-	str x1, [x0, #1456]
 	adrp x1, _g_ctx@PAGE
 	str x0, [x1, _g_ctx@PAGEOFF]
 	ldp q0, q1, [x0, #384]
@@ -46,8 +46,6 @@ _a64_run:
 	ldp q30, q31, [x0, #864]
 	ldr x1, [x0, #256]
 	msr nzcv, x1
-	ldr x1, [x0, #0]
-	msr tpidr_el0, x1
 	ldr x1, [x0, #248]
 	mov sp, x1
 	ldp x1, x2, [x0, #8]
@@ -69,50 +67,10 @@ _a64_run:
 	br x0
 
 	.p2align 4
-	.globl _a64_after
-_a64_after:
+	.globl _a64_resume
+_a64_resume:
 	adrp x0, _g_ctx@PAGE
 	ldr x0, [x0, _g_ctx@PAGEOFF]
-	stp x1, x2, [x0, #8]
-	stp x3, x4, [x0, #24]
-	stp x5, x6, [x0, #40]
-	stp x7, x8, [x0, #56]
-	stp x9, x10, [x0, #72]
-	stp x11, x12, [x0, #88]
-	stp x13, x14, [x0, #104]
-	stp x15, x16, [x0, #120]
-	str x17, [x0, #136]
-	str x18, [x0, #144]
-	stp x19, x20, [x0, #152]
-	stp x21, x22, [x0, #168]
-	stp x23, x24, [x0, #184]
-	stp x25, x26, [x0, #200]
-	stp x27, x28, [x0, #216]
-	stp x29, x30, [x0, #232]
-	mov x1, sp
-	str x1, [x0, #248]
-	mrs x1, nzcv
-	str x1, [x0, #256]
-	stp q0, q1, [x0, #384]
-	stp q2, q3, [x0, #416]
-	stp q4, q5, [x0, #448]
-	stp q6, q7, [x0, #480]
-	stp q8, q9, [x0, #512]
-	stp q10, q11, [x0, #544]
-	stp q12, q13, [x0, #576]
-	stp q14, q15, [x0, #608]
-	stp q16, q17, [x0, #640]
-	stp q18, q19, [x0, #672]
-	stp q20, q21, [x0, #704]
-	stp q22, q23, [x0, #736]
-	stp q24, q25, [x0, #768]
-	stp q26, q27, [x0, #800]
-	stp q28, q29, [x0, #832]
-	stp q30, q31, [x0, #864]
-	mrs x1, tpidr_el0
-	str x1, [x0, #0]
-	ldr x1, [x0, #1456]
-	msr tpidr_el0, x1
 	add x2, x0, #1024
 	ldp d8, d9, [x2, #368]
 	ldp d10, d11, [x2, #384]
