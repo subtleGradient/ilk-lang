@@ -1,8 +1,8 @@
-"""A packet's ./check: parse the listing (errors with file:line), re-run generators, run the behaviour tests.
+"""A packet's ./check (which only calls WAVE/.state/run ID; nothing of the checker is in the packet): parse the listing (errors with file:line), re-run generators, run the behaviour tests.
 The listing is rewritten (canonical form, regenerated blocks) only once everything passes, so an agent's editor never
 sees the file change under it. The exception is a variant with `rewrite` (h5): it rewrites whenever the file parses, and
-prints each changed line beside what was typed (`shown`), because the agent's next edit must match the new text. Each run appends one line to .mc/log.jsonl. Exit code 0 only when every test passes."""
-import hashlib, json, os, sys, time
+prints each changed line beside what was typed (`shown`), because the agent's next edit must match the new text. Each run appends one line to WAVE/.state/ID/log.jsonl. Exit code 0 only when every test passes."""
+import hashlib, json, os, sys, time, zlib
 
 MAXERR = 8
 
@@ -49,10 +49,17 @@ def shown(V, old, new, limit=40):
     return out
 
 
-def main(pkt):
+def read_meta(state):
+    """`meta` is zlib-packed JSON, so that a curious `cat` shows noise, not the grader's name."""
+    with open(os.path.join(state, "meta"), "rb") as f:
+        return json.loads(zlib.decompress(f.read()))
+
+
+def main(pkt, state):
+    """pkt: the packet directory; state: WAVE/.state/ID."""
     import engine as E
     t0 = time.time()
-    meta = json.load(open(os.path.join(pkt, ".mc", "meta.json")))
+    meta = read_meta(state)
     V = E.variant(meta["variant"])
     path = os.path.join(pkt, meta["file"])
     try:
@@ -61,7 +68,7 @@ def main(pkt):
         print(f"cannot read {meta['file']}: {ex}")
         return 1
     r = evaluate(V, text, meta["grade"])
-    with open(os.path.join(pkt, ".mc", "log.jsonl"), "a") as f:
+    with open(os.path.join(state, "log.jsonl"), "a") as f:
         f.write(json.dumps(dict(t=round(t0, 2), stage=r["stage"], ok=r["ok"], n=r["n"], ms=round(1000 * (time.time() - t0)),
                                 sha=hashlib.sha256(text.encode()).hexdigest()[:12], msg=r["msgs"][:1])) + "\n")
     if V.rewrite and r["stage"] != "parse":
