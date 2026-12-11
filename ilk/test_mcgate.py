@@ -30,8 +30,9 @@ PROTO = REPO / "proto"
 NATIVE = ilk.platform.machine() in ("aarch64", "arm64")
 
 
-def fixture(dest: Path) -> Path:
-    """Write the listing-only fixture into dest; return its mayaz.ilk."""
+def fixture(dest: Path, ledger: bool = False) -> Path:
+    """Write the listing-only fixture into dest; return its mayaz.ilk. ledger: copy proto/ledger.json beside it (so
+    the columns bind as in the repository; a build with unbound columns does not link on Mach-O)."""
     dest = Path(dest).resolve()
     shutil.rmtree(dest, ignore_errors=True)
     dest.mkdir(parents=True)
@@ -41,6 +42,8 @@ def fixture(dest: Path) -> Path:
     for e in PROTO.iterdir():
         if e.name not in ("mayaz.ilk", "common.ilk", "build", "ledger.json") and not e.name.startswith("."):
             (dest / e.name).symlink_to(e)
+    if ledger:
+        shutil.copy(PROTO / "ledger.json", dest / "ledger.json")
     (dest / "mayaz.ilk/impl/aarch64/bias.s").unlink()
     for f in dest.rglob("*.ilk.a64.htm"):
         src = PROTO / f.relative_to(dest)
@@ -161,10 +164,14 @@ class Gate(unittest.TestCase):
             s.write_text(s.read_text().replace("lsl     x6, x5, #3", "lsl     x6, x5, #4", 1))
             prog = ilk.parse(str(pkg))
             err = io.StringIO()
+            from unittest import mock
             with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()), \
+                    mock.patch.object(ilk, "device_tiers", lambda prog: []), \
+                    mock.patch.object(ilk, "binding", lambda prog, led: ilk.effective(prog, {})), \
                     self.assertRaises(SystemExit) as cm:
-                ilk.cmd_build(prog)                  # the real command: the fixture has no evidence, so it refuses
-            self.assertEqual(cm.exception.code, 1)   # for that too; the drift must be among the reasons
+                ilk.cmd_build(prog)                  # CPU only, every column bound as if checked; it also refuses for the missing
+                                                     # end-to-end evidence, but
+            self.assertEqual(cm.exception.code, 1)   # the drift must be among the reasons
             self.assertIn("+ubfm g f 60 59", err.getvalue())
             self.assertIn("not the committed listing's", err.getvalue())
             self.assertFalse((pkg / "bin").exists())

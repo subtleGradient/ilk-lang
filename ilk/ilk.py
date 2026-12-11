@@ -1545,6 +1545,8 @@ def cmd_build(prog):
     refuse = [f"no checked cell for {c.name}" for c in prog.columns if candidates(prog, c) and c.name not in bind]
     refuse += [f"kernel {c.name}/{t} has not passed at its current hash" for t in shipped
                for c in kernels(prog, t) if not passed(prog, led, c, t)]
+    if refuse:                             # nothing to link these with (Mach-O refuses undefined names)
+        die("refusing to publish:\n  " + "\n  ".join(refuse), 1)
     unit = unit_hash(prog, bind)
     stage = prog.root / "build" / prog.name / "publish" / plat
     libs = write_build(prog, bind, stage, devices=shipped)     # built first: the listing gate reads it
