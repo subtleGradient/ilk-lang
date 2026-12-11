@@ -9,8 +9,9 @@
 
 Convention (AGENTS.md, "Progressive refinement, honest labels"; the ladder, minimum standards and evidence kinds are in
 labels.toml, the one source):
-  * A cell's label is the highest rung whose evidence is present for the CURRENT inputs. A record whose hash no longer
-    matches the files earns nothing above `built`. A record from another platform is shown as recorded and marked
+  * A cell's label is the highest rung whose evidence is present for the CURRENT inputs, from checks at their CURRENT
+    version (ilk.py, "Checks"). A record whose hash no longer matches the files, or that names no checks, earns nothing above
+    `built`. A needed check that is new or has changed since the record is listed as missing, on every platform. A record from another platform is shown as recorded and marked
     `unverified here` (the hash depends on the platform's build identity, which this host cannot reproduce).
   * Proof records live in the ledger as `<pkg>:<col>/<tier>@proof` (written by `ilk prove` when a ledger sits beside
     the package) and hold: inputs (one sha256 per part of everything the verdict depends on: PROOF_PARTS), per law
@@ -53,11 +54,14 @@ def sha(s) -> str:
 
 # ------------------------------------------------------------------------------------------------- evidence kinds
 
-def record_kinds(rec) -> set:
-    """The evidence kinds a ledger record's `evidence` lines ran (rand, exh, golden)."""
+def record_kinds(rec, void=()) -> set:
+    """The evidence kinds a ledger record's `evidence` lines ran (rand, exh, golden), without those of the checks in
+    `void` (a line's check is its kind's first word up to a `-`: ilk.py, "Checks")."""
     out = set()
     for line in (rec or {}).get("evidence", []):
         kind = re.split(r"[\s:]", line.strip(), maxsplit=1)[0]
+        if kind.split("-")[0] in void:
+            continue
         if kind == "rand":
             out.add("rand")
         elif kind == "exh":
@@ -236,22 +240,30 @@ def current_law_label(pkg, col) -> str:
 
 # ------------------------------------------------------------------------------------------------- the label
 
-def earn_cell(rec, cur_hash, proof_kinds=(), law_lbl="draft", verified=True, ladder_path=None):
-    """(label text, missing rungs, note) for one cell on one platform.
-    rec: its ledger record or None (never checked); cur_hash: the hash of the current files (None: not recomputable)."""
+def earn_cell(rec, cur_hash, proof_kinds=(), law_lbl="draft", verified=True, ladder_path=None,
+              checks=None, bounded=None):
+    """(label text, missing rungs and checks, note) for one cell on one platform.
+    rec: its ledger record or None (never checked); cur_hash: the hash of the current files (None: not recomputable);
+    checks: {check: version now} the cell needs (ilk.needed_versions) and bounded: what a `bounded` entry must name
+    (ilk.bounded_identity). Without them no check is known to be current, and the record earns nothing."""
     rungs = {r["label"]: r["evidence"] for r in load(ladder_path)["cell"]}
     order = list(rungs)
     have = {"impl"}
-    note = ""
+    note, gaps = "", {}
     if rec is None:
         note = "never checked"
     elif rec.get("status") != "pass":
         note = "the last check failed"
     elif verified and rec.get("hash") != cur_hash:
         note = "the record is for older files than the current ones: run ilk check"
+    elif not rec.get("checks") or checks is None:
+        note = "the record names no checks (it's older than check versions): run ilk check"
     else:
-        have |= record_kinds(rec)
-        if rec.get("bounded", {}).get("status") == "pass" and (rec["bounded"].get("hash") == rec.get("hash")):
+        import ilk
+        gaps = ilk.version_gaps(rec, checks)
+        have |= record_kinds(rec, gaps)
+        b = rec.get("bounded", {})
+        if b.get("status") == "pass" and b.get("hash") == rec.get("hash") and bounded and b.get("check") == bounded:
             have.add("bounded")
         if not verified:
             note = "unverified here: recorded on another platform"
@@ -260,7 +272,7 @@ def earn_cell(rec, cur_hash, proof_kinds=(), law_lbl="draft", verified=True, lad
     top = earned[-1] if earned else "none"
     if top == "proved" and not law_lbl.startswith("ratified"):     # `ratified vN`
         top = f"proved ({law_lbl} law)"
-    missing = [lab for lab in order if lab not in earned]
+    missing = [lab for lab in order if lab not in earned] + [f"check {n} ({why})" for n, why in gaps.items()]
     return top, missing, note
 
 
@@ -318,6 +330,7 @@ def cell_lines(ilk, prog, led):
                     and sp[3] != "proof"}
             pk = proof_earns(prog.path, c.name, tier, led["cells"].get(proof_key(prog.path, c.name, tier)))
             law_lbl = current_law_label(prog.path, c.name) if pk[0] else "draft"
+            needs, bounded = ilk.needed_versions(c), ilk.bounded_identity(c)
             if not recs:
                 top, missing, note = earn_cell(None, None, pk[0], law_lbl)
                 out.append((f"{c.pkg}:{c.name}/{tier}@-", describe(top, missing, note), c.name, tier))
@@ -325,7 +338,7 @@ def cell_lines(ilk, prog, led):
             for k, rec in sorted(recs.items()):
                 verified = split_key(k)[3] == here
                 h = _current_hash(ilk, prog, c, tier, rec, led) if verified else None
-                top, missing, note = earn_cell(rec, h, pk[0], law_lbl, verified=verified)
+                top, missing, note = earn_cell(rec, h, pk[0], law_lbl, verified=verified, checks=needs, bounded=bounded)
                 if verified and h is None:
                     top, missing, note = earn_cell(None, None, pk[0], law_lbl)
                     note = "the record's hash cannot be recomputed here"
@@ -385,15 +398,15 @@ def run_bounded(path, argv) -> int:
     key = ilk.lkey(c, tier)
     rec = led["cells"].get(key)
     h = ilk.cell_hash(prog, c, tier)
-    if not rec or rec.get("status") != "pass" or rec.get("hash") != h:
-        print(f"ilk bounded: {key} has no passing record for the current files; run ilk check first", file=sys.stderr)
+    if not ilk.passed(prog, led, c, tier):
+        print(f"ilk bounded: {key} has no passing record for the current files and checks; run ilk check first", file=sys.stderr)
         return 2
     if not Path(art).is_file():
         print(f"ilk bounded: artifact {art} does not exist", file=sys.stderr)
         return 2
-    rec["bounded"] = {"status": "pass", "hash": h, "domain": domain, "count": int(count), "artifact": art,
+    rec["bounded"] = {"status": "pass", "hash": h, "check": ilk.bounded_identity(c), "domain": domain, "count": int(count), "artifact": art,
                       "artifact_sha256": sha(Path(art).read_bytes())[:16], "checked": time.strftime("%Y-%m-%d %H:%M")}
     ilk.save_ledger(prog, led)
-    top, missing, note = earn_cell(rec, h)
+    top, missing, note = earn_cell(rec, h, checks=ilk.needed_versions(c), bounded=ilk.bounded_identity(c))
     print(f"bounded: {key} {count} inputs in [{domain}] recorded; highest label earned: {describe(top, missing, note)}")
     return 0

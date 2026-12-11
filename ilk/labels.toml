@@ -4,7 +4,8 @@
 # Rules, in force for every tool:
 #   * A tool prints the highest rung actually earned, never a bare PASS or "done", and the rungs still missing.
 #   * A rung is earned only by its `evidence` kind (below), for the CURRENT inputs: a record whose hash no longer
-#     matches the files earns nothing until it is run again.
+#     matches the files earns nothing until it is run again. "Current hash" below also means: from a check at its
+#     current version (ilk.py, "Checks"). A new check is listed as missing; a changed one voids the rungs it gave.
 #   * The ladder is ordered, but a rung is earned on its own evidence. The highest earned one is the label;
 #     every unearned rung is reported missing.
 # Order matters: rungs are listed lowest first.
@@ -14,8 +15,8 @@
 #   rand             the cell's ledger record passes at its current hash and ran an `rand N` \ev line.
 #   exh              ... and ran an `exh` \ev line (every float32 in the stated domain, sweeps shared by tiers).
 #   golden           ... and ran a `golden`, `golden-poisoned` or `pairs` \ev line (end-to-end driver evidence).
-#   bounded          the record carries a `bounded` entry {status: pass, hash == the cell's current hash, domain,
-#                    count, artifact}: a native run on EVERY input of the stated domain, compared bit for bit with
+#   bounded          the record carries a `bounded` entry {status: pass, hash == the cell's current hash, check == the
+#                    harness's current version and files, domain, count, artifact}: a native run on EVERY input of the stated domain, compared bit for bit with
 #                    the law's reference, with the footprint checked. It claims that domain and nothing beyond.
 #                    Written by `ilk bounded PKG --col C --tier T --domain TEXT --count N --artifact PATH`.
 #   proof-footprint  a proof record `<pkg>:<col>/<tier>@proof` whose inputs (law, words, proof, Lean library, subset,
