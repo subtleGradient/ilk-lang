@@ -86,6 +86,8 @@ class V(h4.V):
             add(n, f"{op} {{R:d}}, #{{U:i}}, lsl #{{H16:h?}}")
         add("madd", "mul {R:d}, {R:n}, {R:m}", lambda v: v["a"] == 31, fix(a=31))
         add("madd", "madd {R:d}, {R:n}, {R:m}, {R:a}")
+        add("udiv", "udiv {R:d}, {R:n}, {R:m}")
+        add("msub", "msub {R:d}, {R:n}, {R:m}, {R:a}")
         add("csinv.w", "csetm {R:d}, {CI:c}", lambda v: v["n"] == 31 and v["m"] == 31 and v["c"] < 14,
             lambda v: dict(v, n=31, m=31, c=v["c"]))
         add("csinv.w", "csinv {R:d}, {R:n}, {R:m}, {C:c}")

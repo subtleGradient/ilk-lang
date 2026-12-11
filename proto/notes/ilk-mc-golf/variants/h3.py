@@ -73,6 +73,7 @@ class V(Named2, h0.V):
         for n, op in (("movz", "mov"), ("movz.w", "movw"), ("movn.w", "movn"), ("movk.w", "movk")):
             add(n, f"{op} {{R:d}}{{SHI:i h 16}}")
         add("madd", "mul {R:d} {R:n} {R:m}", lambda v: v["a"] == 31, fix(a=31))
+        add("udiv", "div {R:d} {R:n} {R:m}")
         add("csinv.w", "mask {R:d} {CI:c}", lambda v: v["n"] == 31 and v["m"] == 31 and v["c"] < 14, fix(n=31, m=31))
         add("csel", "sel {R:d} {R:n} {R:m} {C:c}")
         add("b", "go {L:i}")

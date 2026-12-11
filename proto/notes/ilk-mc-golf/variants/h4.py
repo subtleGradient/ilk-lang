@@ -38,7 +38,7 @@ class V(Named2, h1.V):
             a = m.group(1)
             if k == ".float":
                 return struct.unpack("<I", struct.pack("<f", float(a)))[0], "d"
-            return int(a, 0) & 0xFFFFFFFF, ("x" if k == ".inst" else "d")
+            return E.number(a) & 0xFFFFFFFF, ("x" if k == ".inst" else "d")
         m = re.fullmatch(r"\.([wi])\s+(?:0x)?([0-9a-fA-F]{1,8})", line)
         if m:
             return int(m.group(2), 16), ("d" if m.group(1) == "w" else "x")

@@ -1,0 +1,30 @@
+# reverse: graded by behaviour (graders.py). start and ref are H2 text; every variant gets them re-rendered.
+kind = "author"
+cell = "reverse"
+text = """
+Write a function that reverses the order of the bytes in a block of memory, in place. Register 0 holds the address, register 1 the number of bytes (it may be 0). The return value does not matter.
+
+Arguments arrive in registers 0, 1, 2, ... (64-bit) and the result goes in register 0. You may change registers 0-17 and vector registers 0-7 and 16-31, and nothing else.
+"""
+start = '''
+ret
+'''
+ref = '''
+add x1, x0, x1
+L1:
+sub x1, x1, #1
+cmp x0, x1
+b.ge L2
+ldrb w2, [x0]
+ldrb w3, [x1]
+strb w3, [x0]
+strb w2, [x1]
+add x0, x0, #1
+b L1
+L2:
+ret
+'''
+
+[grade]
+kind = "cell"
+fn = "reverse"

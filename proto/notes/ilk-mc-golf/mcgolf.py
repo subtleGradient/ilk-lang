@@ -13,7 +13,7 @@
   mcgolf score ROOT...                           regrade every packet with the lab's code; writes ROOT/results.jsonl
   mcgolf table ROOT_OR_RESULTS.jsonl... [--by-task]
 """
-import argparse, difflib, importlib.util, io, json, os, random, sys, time, tomllib, zipfile
+import argparse, difflib, hashlib, importlib.util, io, json, os, random, sys, time, tomllib, zipfile, zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -85,18 +85,49 @@ def pyz(_cache=[]):
             code = compile(p.read_text(), name, "exec", dont_inherit=True, optimize=0)
             put(name + "c", importlib._bootstrap_external._code_to_hash_pyc(code, b"\0" * 8, False))
         put("__main__.pyc", importlib._bootstrap_external._code_to_hash_pyc(
-            compile("import sys, checker; sys.exit(checker.main(sys.argv[1]))", "main", "exec"), b"\0" * 8, False))
+            compile("import sys, checker; sys.exit(checker.main(*sys.argv[1:]))", "main", "exec"), b"\0" * 8, False))
         put("a64.toml", (HERE.parents[2] / "ilk/mc/a64.toml").read_bytes())
         put("gen.js", (HERE.parent / "ilk-mc-listing/gen.js").read_bytes())
     _cache.append(buf.getvalue())
     return _cache[0]
 
 
-def pack(vn, tn, trial, d, model=""):
+def extra_card(V, t):
+    """The task's own card lines, rendered into the variant's spelling (and beside Arm for the hybrid)."""
+    if not t.get("extra"):
+        return ""
+    ctx, out = {"i": 0, "labels": {}, "labaddr": {}}, []
+    for arm, meaning in t["extra"]:
+        s = V.render_word(E.variant("h2").parse_insn(arm, ctx), "x", ctx)
+        out.append(f"    {f'{arm:26} {s:15}' if V.rewrite else f'{s:26}'} {meaning}")
+    return "\nAlso useful for this task:\n\n" + "\n".join(out) + "\n"
+
+
+RUN = """#!/bin/sh
+# ./check in a packet calls this: run ID, from the packet's directory.
+S="$(cd "$(dirname "$0")" && pwd)"
+exec "${{GOLF_PYTHON:-{python}}}" "$S/check.pyz" . "$S/$1"
+"""
+
+
+def state_home(wave):
+    """WAVE/.state: the checker (one opaque file), its launcher and one directory per packet. Packets only hold an ID."""
+    h = wave / ".state"
+    if not (h / "run").exists():
+        h.mkdir(parents=True, exist_ok=True)
+        (h / "check.pyz").write_bytes(pyz())
+        (h / "run").write_text(RUN.format(python=VENV / "bin/python"))
+        (h / "run").chmod(0o755)
+    return h
+
+
+def pack(vn, tn, trial, d, model="", wave=None):
+    """One packet at d. wave: the directory that gets .state (default: d's parent)."""
     V, t, d = E.variant(vn), task(tn), Path(d).resolve()
+    wave = Path(wave).resolve() if wave else d.parent
     if d.exists():
         sys.exit(f"{d} exists already; packets are never overwritten")
-    (d / ".mc").mkdir(parents=True)
+    d.mkdir(parents=True)
     f = "listing" + V.ext
     start = E.render(V, t["start"])
     (d / f).write_text(start)
@@ -104,14 +135,26 @@ def pack(vn, tn, trial, d, model=""):
         f"# Task\n\n{t['text'].strip()}\n\n# What to do\n\n1. Edit `{f}` in this directory. Nothing else needs to change.\n"
         f"2. Run `./check` here. It points at the first mistakes, then runs tests.\n"
         f"3. Repeat until it prints `ALL ... TESTS PASSED`. Then stop.\n\n"
-        f"# The language of `{f}`\n\n{(HERE / 'cards' / f'{vn}.md').read_text().strip()}\n")
-    (d / ".mc/check.pyz").write_bytes(pyz())
-    (d / ".mc/start").write_text(start)
-    (d / ".mc/meta.json").write_text(json.dumps(dict(variant=vn, task=tn, trial=trial, model=model, file=f, grade=t["grade"],
-                                                     made=round(time.time()))))
-    (d / "check").write_text(f'#!/bin/sh\ncd "$(dirname "$0")" && exec "${{MCGOLF_VENV:-{VENV}}}/bin/python" .mc/check.pyz .\n')
+        f"# The language of `{f}`\n\n{(HERE / 'cards' / f'{vn}.md').read_text().strip()}\n{extra_card(V, t)}")
+    home, key = state_home(wave), os.urandom(5).hex()
+    st = home / key
+    st.mkdir()
+    (st / "start").write_text(start)
+    (st / "meta").write_bytes(zlib.compress(json.dumps(dict(
+        variant=vn, task=tn, trial=trial, model=model, file=f, grade=t["grade"], made=round(time.time()))).encode()))
+    up = os.path.relpath(home, d)
+    (d / "check").write_text(f'#!/bin/sh\ncd "$(dirname "$0")" && exec {up}/run {key}\n')
     (d / "check").chmod(0o755)
     return d
+
+
+def state_of(d):
+    """A packet's (state directory, meta). Packets of waves 1 and 2 kept theirs inside, in .mc/."""
+    if (d / ".mc/meta.json").exists():
+        return d / ".mc", json.loads((d / ".mc/meta.json").read_text())
+    run, key = (d / "check").read_text().split()[-2:]
+    st = (d / run).resolve().parent / key
+    return st, checker.read_meta(st)
 
 
 # ------------------------------------------------------------------------------------------------------ scoring
@@ -131,14 +174,16 @@ def tokenizers(which=("o200k",)):
 
 
 def score_packet(d, count):
-    m = json.loads((d / ".mc/meta.json").read_text())
+    st, m = state_of(d)
     V = E.variant(m["variant"])
-    start, p = (d / ".mc/start").read_text(), d / m["file"]
+    start, p = (st / "start").read_text(), d / m["file"]
     text = p.read_text(errors="replace") if p.exists() else ""
-    log = [json.loads(l) for l in (d / ".mc/log.jsonl").read_text().splitlines()] if (d / ".mc/log.jsonl").exists() else []
+    log = [json.loads(l) for l in (st / "log.jsonl").read_text().splitlines()] if (st / "log.jsonl").exists() else []
     r = dict(variant=m["variant"], task=m["task"], trial=m["trial"], model=m["model"], packet=d.name)
     if not log and text == start:
         return dict(r, status="untouched")
+    base = hashlib.sha256(start.encode()).hexdigest()[:12]           # a look at the tests before editing is not a try
+    tries = [l for l in log if l["sha"] != base]
     spec = tomllib.loads((HERE / "tasks" / f"{m['task']}.toml").read_text())["grade"]      # the lab's, not the packet's
     e = checker.evaluate(V, text, spec)
     ok = e["stage"] == "pass"
@@ -146,10 +191,10 @@ def score_packet(d, count):
         text = E.render(V, e["doc"])
     dl = [l for l in difflib.unified_diff(start.split("\n"), text.split("\n"), n=0, lineterm="")][2:]
     ch = [l for l in dl if l[:1] in "+-"]
-    u = d / ".mc/usage.json"
+    u = st / "usage.json"
     usage = json.loads(u.read_text()) if u.exists() else {}
-    return dict(r, status="pass" if ok else "fail", stage=e["stage"], msg=e["msgs"][:1], checks=len(log),
-                parse_errors=sum(l["stage"] == "parse" for l in log), first_try=bool(log and log[0]["stage"] == "pass"),
+    return dict(r, status="pass" if ok else "fail", stage=e["stage"], msg=e["msgs"][:1], checks=len(tries), looks=len(log) - len(tries),
+                parse_errors=sum(l["stage"] == "parse" for l in log), first_try=bool(tries and tries[0]["stage"] == "pass"),
                 tokens=count(text), concepts=E.concepts(e["doc"]) if e["stage"] != "parse" else None,
                 diff_lines=len(ch), diff_tokens=count("\n".join(l[1:] for l in ch if l[0] == "+")),
                 seconds=round(log[-1]["t"] - m["made"]) if log else None,
@@ -210,7 +255,16 @@ def card_examples(V, card):
     ctx = {"i": 0, "labaddr": a, "labels": {0: V.label_name(0)}}
     for l in card:
         m = re.match(r"    (\S.*?)(?:  +.*)?$", l)
-        if not m or re.match(r"    a=0|\s{20}", l):
+        if not m or re.match(r"    a=0|\s{20}|    you may write", l):
+            continue
+        two = re.match(r"    (\S.*?)  +(\S.*?)  +\S", l) if V.rewrite else None
+        if two and not l.strip().startswith((".gen", "L1:", "//")):       # h5: both columns must be the same word
+            try:
+                x, y = (V.parse_insn(two.group(k), ctx) for k in (1, 2))
+                if x != y:
+                    yield l.strip(), "the two columns are different words"
+            except E.LineError as ex:
+                yield l.strip(), ex.msg
             continue
         x = m.group(1)
         try:
@@ -237,6 +291,10 @@ def selftest():
                 fail(vn, "round trip", n, [(e.line, e.msg) for e in errs[:2]])
             if vn == "h0" and not doc["notes"] and E.render(V, doc).split("\n")[1:-2] != T.mc.render_body(doc["words"], list(doc["kinds"])):
                 fail(vn, "differs from ilk/mc/mclist.py on", n)
+            if V.rewrite:                  # the hybrid reads every h2 listing as the same words
+                got, errs = E.parse(V, E.render(E.variant("h2"), doc))
+                if errs or got["words"] != doc["words"] or got["kinds"] != doc["kinds"]:
+                    fail(vn, "reading h2 text of", n, [(e.line, e.msg) for e in errs[:2]])
         r, ctx = random.Random(1), {"i": 0, "labels": {}, "labaddr": {}}
         fuzz = [(e, r.choice(e.enc.pats), r.getrandbits(32)) for e in T.ENTRIES for _ in range(300)]
         for e, (m, v), x in fuzz:
@@ -248,6 +306,14 @@ def selftest():
                 g = ex.msg
             if g != w:
                 fail(vn, "word", e.name, f"{w:08x}", s, g)
+            if V.rewrite:
+                s = E.variant("h2").render_word(w, "x", ctx)
+                try:
+                    g = V.parse_insn(s, ctx)
+                except E.LineError as ex:
+                    g = ex.msg
+                if g != w:
+                    fail(vn, "word as h2 text", e.name, f"{w:08x}", s, g)
         card = (HERE / "cards" / f"{vn}.md").read_text().strip().split("\n")
         if len(card) > 40:
             fail(vn, "card has", len(card), "lines")
@@ -338,14 +404,14 @@ def main():
             for k in range(1, a.trials + 1):
                 for tn in ts:
                     for vn in vs:
-                        d = pack(vn, tn, k, Path(a.root) / m / f"{vn}.{tn}.{k}", m)
+                        d = pack(vn, tn, k, Path(a.root) / m / f"{vn}.{tn}.{k}", m, a.root)
                         print(PROMPT.format(d) if a.prompt else d, flush=True)
     elif a.cmd == "usage":
-        (Path(a.packet) / ".mc/usage.json").write_text(json.dumps(dict(tokens=a.tokens, seconds=a.seconds)))
+        (state_of(Path(a.packet))[0] / "usage.json").write_text(json.dumps(dict(tokens=a.tokens, seconds=a.seconds)))
     elif a.cmd == "score":
         count = tokenizers()["o200k"]
         for root in map(Path, a.roots):
-            rows = [score_packet(m.parents[1], count) for m in sorted(root.glob("**/.mc/meta.json"))]
+            rows = [score_packet(c.parent, count) for c in sorted(root.glob("**/check")) if c.parent.name != ".state"]
             (root / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
             n = {s: sum(r["status"] == s for r in rows) for s in ("pass", "fail", "untouched")}
             print(f"{root}/results.jsonl: {len(rows)} packets, {n}")

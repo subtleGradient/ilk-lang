@@ -16,7 +16,7 @@ class V(E.Variant):
         return E.LETTERS[r]
 
     def enum(self, *a, **k):
-        return E.Enum(*a, fold=self.lenient, **k)
+        return E.Enum(*a, fold=self.lenient and self.fold_case, **k)
 
     # --- filters (args: the pattern letter, or nothing for shapes) ---
     def f_R(self, a, e):

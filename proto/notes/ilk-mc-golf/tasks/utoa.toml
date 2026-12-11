@@ -1,0 +1,40 @@
+# utoa: graded by behaviour (graders.py). start and ref are H2 text; every variant gets them re-rendered.
+kind = "author"
+cell = "utoa"
+text = """
+Write a function that writes an unsigned 64-bit number in decimal. Register 0 holds the address of the output, register 1 the number. Write its ASCII digits (the digit 0 is byte 48), most significant first, with no leading zeros; the number 0 is the single digit 0. Write nothing else: no terminator. Return the number of digits.
+
+Arguments arrive in registers 0, 1, 2, ... (64-bit) and the result goes in register 0. You may change registers 0-17 and vector registers 0-7 and 16-31, and nothing else.
+"""
+# card lines only this task needs, in Arm; every variant gets them re-rendered
+extra = [
+    ["udiv x0, x1, x2", "the first = the second / the third (unsigned, rounded down)"],
+    ["msub x0, x1, x2, x3", "the first = the fourth - the second * the third"],
+]
+start = '''
+ret
+'''
+ref = '''
+mov x5, #10
+mov x2, x1
+mov x3, #0
+L1:
+add x3, x3, #1
+udiv x2, x2, x5
+cbnz x2, L1
+add x4, x0, x3
+L2:
+udiv x2, x1, x5
+msub x6, x2, x5, x1
+add x6, x6, #48
+sub x4, x4, #1
+strb w6, [x4]
+mov x1, x2
+cbnz x1, L2
+mov x0, x3
+ret
+'''
+
+[grade]
+kind = "cell"
+fn = "utoa"
