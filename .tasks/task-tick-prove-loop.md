@@ -11,3 +11,29 @@ Add `svc` to the Lean model as a call to the assumed contract, and prove the loo
 no blocking on one client, never exiting. List the contract in the trusted base.
 
 Done when the whole server is `proved (draft law)` under named assumptions, and a mutant that waits on a slow client is rejected.
+
+## Inputs from task-tick-a64 (2026-12-11): contract gaps the loop proof will meet
+
+The loop is [demo/tick.linux.ilk.a64.htm](../proto/tick.ilk/demo/tick.linux.ilk.a64.htm) (words 136 to 326: the loop, from
+`wait`; setup before it is outside the loop law). What it needs that the contract and the model do not have yet:
+
+- **K-nofile.** Slots are indexed by fd (65 600 slots). Memory safety needs "accept4 returns a fd below RLIMIT_NOFILE",
+  which setup sets to N + 64 with `prlimit64`. The loop also closes at once any accepted fd at or past the slots' end;
+  under `allowed` as written that close has no reason (`mustClose` is false), so either the contract gains K-nofile
+  (and the branch is dead) or `overCap` gains "fd past the table".
+- **K-regs.** A system call changes only x0 (Linux arm64 restores every other register). The loop keeps its state in
+  x19..x28 and x12..x16 across `svc`.
+- **epoll_wait is epoll_pwait.** arm64 has no `epoll_wait` system call; the loop calls `epoll_pwait` (nr 22) with a
+  null signal mask and timeout -1 (`mov w3, #-1`). The contract's `epollWait` should say so.
+- **Timer phase.** Setup arms the timerfd for the next whole realtime second + 1 ms; no law fixes the phase. Harmless to
+  the trace law; recorded because generator lateness depends on it (task-tick-protocol-sync).
+- **AllocLaw binds to nothing.** A fresh fd's slot is free by K-fd, so alloc needs no search; the slots cell is the
+  count (`CountLaw`) only. Free is the one `str wzr` to the mode word in the loop.
+- **Encodings the model lacks**, in the loop: `svc`, `bl` (to the three embedded cells), `adr` (head, 404), `ldr` x with
+  an immediate offset (tv_sec, 64 bits). Setup only: `str`/`ldr` immediate, `cbnz`, `tbnz`, `orr` immediate, `movk`,
+  `sub` register. In the cells: `adr`, `ldrb`/`strb` register offset, `udiv`, `msub` (task-tick-prove-cells).
+- **The cells' contract and the Lean laws differ in one place:** spec.ilk's render `\cap` says `t ≥ 0` as a signed
+  long, while the Lean `Functional (t c : Nat)` bound to x1 as a natural number covers every 64-bit value. The blind
+  mutant R8 (`sdiv`) is wrong only at t ≥ 2^63 (see task-tick-a64's Evidence): the proof will reject it, `ilk check`
+  cannot, and the server never passes such a t (K-clock: tv_sec ≥ 0 as a signed number). Decide which contract the
+  proof states.

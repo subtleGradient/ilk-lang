@@ -37,3 +37,6 @@ Done when the table for `tick` and Node on renegade is in Evidence with every co
   loop can't reach 65 536 clients in one period at ~18 us each. Either the speed work gets under it or the law's
   constant is per host: say which.
 - First numbers to beat are in [task-tick-a64](task-tick-a64.md)'s Evidence (`out/tick-a64-untuned-*.json`).
+- Laws to keep in view while tuning (task-tick-a64 Evidence): `Timely`'s `latePer = 15 us` is the open one; the loop
+  law already allows `k` loops (`LoopLaw (N / k) (among k)`), and render-once holds in every design. The baseline to
+  beat, untuned: highest intact 40 000 at 644 kB, 71% of a core, max lateness 736 ms; Node 7 000 at 213 MB.
