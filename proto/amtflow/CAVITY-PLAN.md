@@ -4,6 +4,8 @@ Drafted 2026-12-11, UNRATIFIED. Nothing here has been run. It follows [HANDOFF.m
 
 Sources at upstream `02617fb`, as in [GOVERNING.md](GOVERNING.md): CM (Cavitation Mechanics), NG (Nuclear Geometry), PP (Preprint), CS (Cheat Sheet), lean. Tags: **HIS**; **HIS-R** (his words, our reading); **OURS**; **SILENT**; **CONTRA** (he says two things). Literature citations are from memory; check before using a number.
 
+**Corrected 2026-12-11** after checking every quote against his files: eight points in §1 and §2 misread or missed him. The corrected reading is in [CAVITY-LEDGER.md](CAVITY-LEDGER.md), which overrides §1, §2 and the first table of §6. Most important: he also says the wall grips and shears the medium (NG l.470–472), the material moves at v_s while the *phase* moves at c (CS l.2759–2762), and α_s multiplies the acceleration (CS l.2703).
+
 ## 1. What his cavity is
 
 | Question | What he says | Status |
@@ -119,7 +121,7 @@ So the reverse idea can work only as "which allowed event, with partners, leaves
 
 ## 6. No cheating
 
-Nothing is tuned so that a knot survives. The readings of §2 are declared grids. Every departure from his maths gets a row in `CAVITY-LEDGER.md` with these columns: id; what we did; why it was necessary; what he says instead (file and line); how the answer depends on it (measured by a run with the alternative); how to remove it.
+Nothing is tuned so that a knot survives. The readings of §2 are declared grids. Every departure from his maths gets a row in [`CAVITY-LEDGER.md`](CAVITY-LEDGER.md) with these columns: id; what we did; why it was necessary; what he says instead (file and line); how the answer depends on it (measured by a run with the alternative); how to remove it.
 
 First entries, to be completed by [task-cavity-ledger](../../.tasks/task-cavity-ledger.md):
 

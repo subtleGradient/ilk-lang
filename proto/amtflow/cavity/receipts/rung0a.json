@@ -1,0 +1,113 @@
+{
+ "kelvin radius and breathing, R=2.0": {
+  "ok": true,
+  "mean_over_exact": 0.9953278084088889,
+  "omega_over_linear": 1.00977638122239
+ },
+ "kelvin radius and breathing, R=20.0": {
+  "ok": true,
+  "mean_over_exact": 1.0005666444815908,
+  "omega_over_linear": 1.0000072479123525
+ },
+ "kelvin mode m=1": {
+  "ok": true,
+  "fast": 2.0000000000002274,
+  "slow": -2.2737367544323206e-13,
+  "exact_fast": 2.0,
+  "exact_slow": 0.0
+ },
+ "kelvin mode m=2": {
+  "ok": true,
+  "fast": 3.4142135623731353,
+  "slow": 0.5857864376268647,
+  "exact_fast": 3.414213562373095,
+  "exact_slow": 0.5857864376269049
+ },
+ "kelvin mode m=3": {
+  "ok": true,
+  "fast": 4.7320508075689105,
+  "slow": 1.26794919243109,
+  "exact_fast": 4.732050807568877,
+  "exact_slow": 1.2679491924311228
+ },
+ "rayleigh sphere": {
+  "ok": true,
+  "time": 0.9146813410153959,
+  "his": 0.915
+ },
+ "empty cylinder closes": {
+  "ok": true,
+  "time": 1.8139480839951423,
+  "exact": 1.8139481028910673
+ },
+ "mu_s = 0, 100 tau0: conserved": {
+  "ok": true,
+  "circulation": 0.0,
+  "energy": 1.5543122344752192e-15,
+  "steps": 18304
+ },
+ "free wall, maxwell": {
+  "ok": true,
+  "worst_error": [
+   0.0007512456111224588,
+   0.00020296685558708963
+  ],
+  "u_at_1_2_4_8": [
+   0.0917,
+   -0.0068,
+   0.0103,
+   0.0115
+  ]
+ },
+ "free wall, elastic solid": {
+  "ok": true,
+  "worst_error": [
+   0.002622281873641538,
+   0.0005755931327943928
+  ],
+  "u_at_1_2_4_8": [
+   0.0118,
+   -0.1093,
+   -0.0438,
+   -0.0082
+  ]
+ },
+ "free wall, newtonian": {
+  "ok": true,
+  "worst_error": [
+   3.4992868895578066e-05,
+   3.707956263404588e-05
+  ],
+  "u_at_1_2_4_8": [
+   0.1663,
+   0.0991,
+   0.0552,
+   0.0293
+  ]
+ },
+ "smooth core against shear waves": {
+  "ok": true,
+  "worst_error": [
+   7.995936250962399e-06,
+   0.001084077624154113,
+   0.0011555933057418707,
+   0.0003036909505490236
+  ]
+ },
+ "energy books, alm": {
+  "ok": true,
+  "error": [
+   0.0005099439591285115,
+   0.00027986001331736787
+  ],
+  "radius": 0.44817400297587684
+ },
+ "energy books, ucm": {
+  "ok": true,
+  "error": [
+   0.0005099439591285115,
+   0.00027986001331736787
+  ],
+  "radius": 0.44817400297587684
+ }
+}

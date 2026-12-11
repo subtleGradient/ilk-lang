@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# on HOST CMD...: sync cavity/ and amtstream/ to their own lane and run CMD there on the CPU, niced (never the campaign's lane).
+set -e
+cd "$(dirname "$0")/../../.."; H=$1; shift; [ "$H" = cake ] && H=lila@cake
+ssh "$H" "mkdir -p ~/ilk-lanes/amtflow-cavity/proto/amtflow"
+rsync -az --exclude __pycache__ --exclude receipts proto/amtflow/cavity "$H:ilk-lanes/amtflow-cavity/proto/amtflow/"
+rsync -az --exclude __pycache__ --exclude sample proto/amtstream "$H:ilk-lanes/amtflow-cavity/proto/"
+C=$(git rev-parse --short HEAD)$(git diff --quiet HEAD -- proto/amtflow/cavity || echo +)
+ssh "$H" "cd ~/ilk-lanes/amtflow-cavity/proto/amtflow && export PATH=\$HOME/ilk-lanes/amtflow-env/.venv/bin:\$PATH PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 AMTFLOW_COMMIT=$C && nice -n 15 $*"
