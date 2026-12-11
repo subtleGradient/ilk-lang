@@ -65,6 +65,8 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
                  symbol, the alignment and the $x/$d marks are the ones a .s cell has. `ilk list --accept` skips it
                  (nothing to take in); the gate still compares the build with it. The listing's six prologue lines are
                  fixed by its path, so a copied package's listings must be re-rendered (ilk/test_mcgate.py fixture).
+                 To prove one: `ilk/a64cell.py PKG COL TIER` writes its Lean words file like a .s cell's (words from
+                 the build, checked equal to the listing; each word's line is its listing line), then `ilk prove`.
   demo/<name>.c  a native demo program: `ilk build` compiles it against the platform's libraries into
                  bin/<platform>/<name>. demo/<name>.sh and demo/<name>.py are demos the runner starts by name.
   bin/<folder>/  one published build, named <os>-<arch>-<CPU build> for browsing: macos for darwin, then each

@@ -339,8 +339,12 @@ def render_listing(path, cell: str, words, kinds, items=None, isa_name: str = "a
 # ------------------------------------------------------------------------------------------------ text -> words
 
 class Listing:
-    def __init__(self, cell, isa_name, words, kinds, items):
+    """A read listing. `lines`: the file line (1-based) of each word, when read from text (a listing-only cell's
+    source lines, a64cell.py); None when built in memory."""
+
+    def __init__(self, cell, isa_name, words, kinds, items, lines=None):
         self.cell, self.isa, self.words, self.kinds, self.items = cell, isa_name, words, kinds, items
+        self.lines = lines
 
 
 def _assemble(table: Isa, line: str, at: int, labs: dict) -> int:
@@ -448,7 +452,7 @@ def read_listing(text: str, path, isa_name: str = "a64") -> Listing:
             labs[l[:-1]] = 4 * pos
         elif not l.startswith("<"):
             pos += 1
-    words, kinds, items, pending = [], [], {}, []
+    words, kinds, items, pending, at = [], [], {}, [], []
     for n, l in enumerate(body, 7):
         if wrapped[n - 7] or LABEL.fullmatch(l):
             continue
@@ -484,6 +488,7 @@ def read_listing(text: str, path, isa_name: str = "a64") -> Listing:
         except (ValueError, OverflowError) as ex:
             raise ListingError(path, n, str(ex)) from None
         words.append(w)
+        at.append(n)
     if pending:
         items[len(words)] = pending
     again = render_body(words, kinds, items, isa_name)     # one spelling per word: the re-render must be the input
@@ -494,7 +499,7 @@ def read_listing(text: str, path, isa_name: str = "a64") -> Listing:
     if len(shown) != len(again):
         raise ListingError(path, shown[min(len(shown), len(again)) - 1][0] + 1 if shown else 7,
                            "not the canonical form: the line count differs after re-rendering")
-    return Listing(cell, isa_name, words, kinds, items)
+    return Listing(cell, isa_name, words, kinds, items, at)
 
 
 def read_file(path, isa_name: str = "a64") -> Listing:
