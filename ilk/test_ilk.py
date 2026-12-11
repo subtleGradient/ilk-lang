@@ -1,4 +1,4 @@
-"""Regression tests for ilk.py's evidence identity and `merge`. Stdlib only (no NumPy, no native build):
+"""Regression tests for ilk.py's evidence identity (and, imported, `merge`: test_ledgermerge.py). Stdlib only (no NumPy, no native build):
 
     python3 ilk/test_ilk.py            # from the repository root
     python3 -m unittest discover -s ilk -p 'test_*.py'
@@ -22,6 +22,7 @@ from test_labels import Earning, Ladder, PlaceholderProof, Status  # noqa: E402,
 from test_ratify import FullRun, LiveProcedure, TableAndMachinery, WithoutLean  # noqa: E402,F401  (ilk ratify's tests)
 from test_abicall import EmptySizes, SentinelCall  # noqa: E402,F401  (how check calls a cell)
 from test_checks import Commands, Migration, Trace, Versions  # noqa: E402,F401  (what an edit to the tool voids)
+from test_ledgermerge import Command, Driver, Rules  # noqa: E402,F401  (ilk merge: per record; the git driver)
 
 SPEC = """\
 @generator   test
@@ -221,10 +222,6 @@ class DeviceIdentity(unittest.TestCase):
         self.assertNotEqual(ident1, ident0)
 
 
-def rec(checked, h="h"):
-    return {"status": "pass", "hash": h, "checked": checked}
-
-
 class Hooks(unittest.TestCase):
     """NAME.ilk/hooks.py is the package's own Python: its law helpers and the files that define its laws are part of
     every cell's identity, and two packages' hooks never shadow each other."""
@@ -278,80 +275,6 @@ class Hooks(unittest.TestCase):
         self.assertEqual(led["packages"], {"old": {"package": "old.ilk"}})
         self.assertNotIn("store", led)
         self.assertEqual(ilk.ledger_v2(led, "t")["cells"], led["cells"], "a qualified ledger is read as it is")
-
-
-class Merge(unittest.TestCase):
-    """Here is the M1 (linux-aarch64). The M4 (darwin-arm64) was merged earlier; tosh's (linux-x86_64) ledger began
-    as a copy of an older M1 ledger, so it still holds old darwin-arm64 and linux-aarch64 records."""
-
-    def setUp(self):
-        self.pkg = Pkg()
-        self.addCleanup(self.pkg.tmp.cleanup)
-        self.prog = self.pkg.prog()
-        p = mock.patch.object(ilk, "os_arch", return_value="linux-aarch64")
-        p.start()
-        self.addCleanup(p.stop)
-        self.ours = {"cells": {"drive/c99@linux-aarch64": rec("2026-12-06 09:00", "m1"),
-                               "drive/c99@darwin-arm64": rec("2026-12-06 10:00", "m4-fresh"),
-                               "drive/metal@darwin-arm64": rec("2026-12-06 10:00", "m4-fresh")},
-                     "history": [], "bud": {"leaf w @darwin-arm64": {"us": {"c99": 1.0}, "at": "2026-12-06 10:00"}}}
-        ilk.save_ledger(self.prog, self.ours)
-
-    def merge(self, other):
-        f = self.pkg.root / "other.json"
-        f.write_text(json.dumps(other))
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            self.assertEqual(ilk.cmd_merge(self.prog, str(f)), 0)
-        return ilk.load_ledger(self.prog), out.getvalue()
-
-    def test_stale_copy_leaves_fresher_records(self):
-        tosh = {"cells": {"drive/c99@linux-aarch64": rec("2026-12-05 08:00", "m1-old"),
-                          "drive/c99@darwin-arm64": rec("2026-12-05 08:00", "m1-era-copy"),
-                          "drive/c99@linux-x86_64": rec("2026-12-06 11:00", "tosh"),
-                          "drive/x86_64_v3@linux-x86_64": rec("2026-12-06 11:00", "tosh")},
-                "history": [{"at": "2026-12-06 11:00:00", "cmd": "check"}],
-                "bud": {"leaf w @darwin-arm64": {"us": {"c99": 9.0}, "at": "2026-12-05 08:00"},
-                        "leaf w @linux-x86_64": {"us": {"c99": 2.0}, "at": "2026-12-06 11:00"}}}
-        led, out = self.merge(tosh)
-        cells = led["cells"]
-        self.assertEqual(cells["t:drive/c99@darwin-arm64"]["hash"], "m4-fresh")
-        self.assertEqual(cells["t:drive/metal@darwin-arm64"]["hash"], "m4-fresh")
-        self.assertEqual(cells["t:drive/c99@linux-aarch64"]["hash"], "m1")
-        self.assertEqual(cells["t:drive/c99@linux-x86_64"]["hash"], "tosh")
-        self.assertEqual(led["bud"]["t:leaf w @darwin-arm64"]["us"]["c99"], 1.0)
-        self.assertEqual(led["bud"]["t:leaf w @linux-x86_64"]["us"]["c99"], 2.0)
-        self.assertIn("merged 2 records for linux-x86_64", out)
-        self.assertIn("skipped darwin-arm64", out)
-        self.assertEqual(len(led["history"]), 1)
-
-    def test_fresh_records_replace_wholesale(self):
-        m4 = {"cells": {"drive/c99@darwin-arm64": rec("2026-12-06 12:00", "m4-newer")}, "history": []}
-        led, out = self.merge(m4)
-        self.assertEqual(led["cells"]["t:drive/c99@darwin-arm64"]["hash"], "m4-newer")
-        self.assertNotIn("t:drive/metal@darwin-arm64", led["cells"], "their platform's records are replaced wholesale")
-        self.assertIn("merged 1 records for darwin-arm64", out)
-
-    def test_proofs_merge_one_by_one(self):
-        """A proof belongs to no platform: cake's newer proof of one cell must not drop tosh's proof of another."""
-        led = ilk.load_ledger(self.prog)
-        led["cells"]["t:a/aarch64@proof"] = rec("2026-12-11 01:00", "tosh")
-        led["cells"]["t:b/aarch64@proof"] = rec("2026-12-11 01:00", "b-old")
-        ilk.save_ledger(self.prog, led)
-        led, _ = self.merge({"cells": {"t:b/aarch64@proof": rec("2026-12-11 02:00", "cake")}, "history": []})
-        self.assertEqual(led["cells"]["t:a/aarch64@proof"]["hash"], "tosh")
-        self.assertEqual(led["cells"]["t:b/aarch64@proof"]["hash"], "cake")
-
-    def test_remerge_is_a_noop(self):
-        m4 = {"cells": {k: v for k, v in self.ours["cells"].items() if k.endswith("@darwin-arm64")}, "history": []}
-        led, out = self.merge(m4)
-        self.assertEqual(led["cells"], {"t:" + k: v for k, v in self.ours["cells"].items()})
-        self.assertIn("skipped darwin-arm64", out)
-
-    def test_never_takes_this_hosts_records(self):
-        other = {"cells": {"drive/c99@linux-aarch64": rec("2027-01-01 00:00", "imposter")}, "history": []}
-        led, _ = self.merge(other)
-        self.assertEqual(led["cells"]["t:drive/c99@linux-aarch64"]["hash"], "m1")
 
 
 class FeatureTiers(unittest.TestCase):
