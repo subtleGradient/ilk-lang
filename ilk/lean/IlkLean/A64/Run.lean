@@ -196,6 +196,15 @@ theorem reaches_trans {env : Env} {G : Access → Prop} {s : State} {P Q : State
     (h : Reaches env G s P) (hn : ∀ s', P s' → Reaches env G s' Q) : Reaches env G s Q :=
   h.elim (fun _ hr => reaches_runs hr hn)
 
+-- An address at least the cell's length past its base holds none of its words.
+theorem fetch_none_of_far {env : Env} {pc : BitVec 64} (h : 4 * env.code.length ≤ (pc - env.base).toNat) :
+    fetch env pc = none := by
+  simp only [fetch]
+  by_cases hm : (pc - env.base).toNat % 4 = 0
+  · simp only [hm, ↓reduceIte]
+    exact List.getElem?_eq_none (by omega)
+  · simp only [hm, ↓reduceIte]
+
 -- A run that reaches the return address from the cell's first word is a call, if the return address is not one
 -- of the cell's own words: no earlier instruction can have stood there, because the run went on from each of them.
 theorem returns_of_run {env : Env} {s₀ s₁ : State} {n : Nat} {log : List Access} (hpc : s₀.pc = env.base)

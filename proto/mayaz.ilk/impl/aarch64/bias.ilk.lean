@@ -532,3 +532,115 @@ theorem epilogue {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {s : S
   simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
     BitVec.reduceToNat,    Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30, and_true, true_and]
   omega
+
+/-! ## The whole call -/
+
+-- From the cell's first word the run reaches the return address with SP restored, and every access was `okAccess`.
+theorem bias_reaches {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (hpc : s.pc = base + 0#64)
+    (h0 : (s.getX 0#5).toNat = bg) (h1 : (s.getX 1#5).toNat = bl) (h2 : (s.getX 2#5).toNat = posA)
+    (h3 : (s.getX 3#5).toNat = segA) (h4 : (s.getX 4#5).toNat = L) (h5 : (s.getX 5#5).toNat = Lq)
+    (h6 : (s.getX 6#5).toNat = ld) (hsp : s.sp.toNat = sp) (h30 : s.getX 30#5 = ra) :
+    Reaches (cellAt base) (okAccess bg bl posA segA L Lq ld sp) s (fun s' => s'.pc = ra ∧ s'.sp.toNat = sp) := by
+  have ⟨q4, q4le, _⟩ := hs
+  refine reaches_runs (prologue hs hpc h0 h1 h2 h3 h4 h5 h6 hsp h30) (fun s₁ h₁ => ?_)
+  refine reaches_trans (copy_loop hs Lq 0 s₁ (by omega) ⟨h₁.1, h₁.2.1, h₁.2.2, by omega⟩) (fun s₂ h₂ => ?_)
+  refine reaches_runs (constants hs h₂.1 h₂.2) (fun s₃ h₃ => ?_)
+  refine reaches_trans (row_loop hs Lq 0 s₃ (by omega) h₃) (fun s₄ h₄ => ?_)
+  exact reaches_runs (epilogue hs h₄.1 h₄.2) (fun s₅ h₅ => reaches_here h₅)
+
+/-! ## From `okAccess` to the law's footprint -/
+
+theorem ok_load {bg bl posA segA L Lq ld sp : Nat} {acc : Access} {a : Nat} (hok : okAccess bg bl posA segA L Lq ld sp acc) (hst : acc.store = false)
+    (ha : a < 2 ^ 64) (ht : acc.touches (BitVec.ofNat 64 a)) (hq : 8 * Lq ≤ sp) :
+    within a posA (4 * L) ∨ within a segA (4 * L) ∨ inScratch a sp Lq := by
+  have ⟨hw, hk⟩ := hok
+  have ⟨r1, r2⟩ := touches_range ha hw ht
+  cases hk with
+  | inl h =>
+    have hin : sp - 8 * Lq ≤ a ∧ a < sp - 8 * Lq + 8 * Lq := ⟨by omega, by omega⟩
+    exact Or.inr (Or.inr hin)
+  | inr h =>
+    cases h with
+    | inl h => exact Or.inl ⟨by omega, by omega⟩
+    | inr h =>
+      cases h with
+      | inl h => exact Or.inr (Or.inl ⟨by omega, by omega⟩)
+      | inr h =>
+        cases h with
+        | inl h => rw [hst] at h; cases h.1
+        | inr h => rw [hst] at h; cases h.1
+
+theorem ok_store {bg bl posA segA L Lq ld sp : Nat} {acc : Access} {a : Nat} (hok : okAccess bg bl posA segA L Lq ld sp acc) (hst : acc.store = true)
+    (ha : a < 2 ^ 64) (ht : acc.touches (BitVec.ofNat 64 a)) (hq : 8 * Lq ≤ sp) :
+    inCells a bg Lq ld ∨ inCells a bl Lq ld ∨ inScratch a sp Lq := by
+  have ⟨hw, hk⟩ := hok
+  have ⟨r1, r2⟩ := touches_range ha hw ht
+  cases hk with
+  | inl h =>
+    have hin : sp - 8 * Lq ≤ a ∧ a < sp - 8 * Lq + 8 * Lq := ⟨by omega, by omega⟩
+    exact Or.inr (Or.inr hin)
+  | inr h =>
+    cases h with
+    | inl h => rw [hst] at h; cases h.1
+    | inr h =>
+      cases h with
+      | inl h => rw [hst] at h; cases h.1
+      | inr h =>
+        cases h with
+        | inl h =>
+          have ⟨_, m, hm, hlo, hhi⟩ := h
+          exact Or.inl ⟨m, hm, by omega, by omega⟩
+        | inr h =>
+          have ⟨_, m, hm, hlo, hhi⟩ := h
+          exact Or.inr (Or.inl ⟨m, hm, by omega, by omega⟩)
+
+/-! ## The return law's registers: read off the decoded destinations
+
+No instruction of the cell has x18–x30 or v8–v15 as a destination (`keepsX`, `keepsV` in the library, whose
+`exec_x` and `exec_v` prove that an instruction writes nothing else). -/
+
+theorem keeps_x : ∀ r, r < 31 → 18 ≤ r → keepsX (Cell.MayazBiasAarch64.words.map decode) r = true := by
+  rw [insts_ok]
+  decide
+
+theorem keeps_v : ∀ r, r < 16 → 8 ≤ r → keepsV (Cell.MayazBiasAarch64.words.map decode) (BitVec.ofNat 5 r) = true := by
+  rw [insts_ok]
+  decide
+
+/-! ## The law -/
+
+theorem bias_call (base : BitVec 64) (s₀ : State) (bg bl posA segA L Lq ld sp : Nat) (pos : Nat → Int)
+    (h0 : (s₀.xn 0).toNat = bg) (h1 : (s₀.xn 1).toNat = bl) (h2 : (s₀.xn 2).toNat = posA)
+    (h3 : (s₀.xn 3).toNat = segA) (h4 : (s₀.xn 4).toNat = L) (h5 : (s₀.xn 5).toNat = Lq)
+    (h6 : (s₀.xn 6).toNat = ld) (hsp : s₀.sp.toNat = sp) (hpc : s₀.pc = base)
+    (hpre : pre bg bl posA segA L Lq ld sp pos)
+    (hout : 4 * Cell.MayazBiasAarch64.words.length ≤ (s₀.xn 30 - base).toNat) :
+    ∃ (n : Nat) (s₁ : State) (log : List Access),
+      Returns (cellAt base) s₀ n s₁ log ∧
+      footprint bg bl posA segA L Lq ld sp (loaded log) (stored log) s₀.byteAt s₁.byteAt ∧
+      returns s₀.xn s₁.xn s₀.dn s₁.dn sp s₁.sp.toNat s₁.pc.toNat := by
+  have ⟨q4, _, q4le, qL, qld, _, _, _, _, _, qbg, qbl, qpos, qseg, qsp, _⟩ := hpre
+  have qsp64 : sp < 2 ^ 64 := hsp ▸ s₀.sp.isLt
+  have hs : Sizes bg bl posA segA L Lq ld sp := ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, Nat.mul_le_mul_right ld q4le⟩
+  have hpc0 : s₀.pc = base + 0#64 := by
+    rw [BitVec.add_zero]
+    exact hpc
+  have ⟨n, s₁, log, hrun, hG, hret, hsp1⟩ := bias_reaches hs hpc0 h0 h1 h2 h3 h4 h5 h6 hsp rfl
+  have hRet : Returns (cellAt base) s₀ n s₁ log := returns_of_run hpc hrun hret (fetch_none_of_far hout)
+  refine ⟨n, s₁, log, hRet, ⟨fun a hl => ?_, fun a hl => ?_, fun a hn => ?_⟩, ⟨congrArg BitVec.toNat hret, hsp1,
+    fun r h18 h30 => ?_, fun r h8 h15 => congrArg (BitVec.setWidth 64) (run_keepsV (keeps_v r (by omega) h8) hrun)⟩⟩
+  · have ⟨ha, acc, hmem, hst, ht⟩ := hl
+    exact ok_load (hG acc hmem) hst ha ht qsp
+  · have ⟨ha, acc, hmem, hst, ht⟩ := hl
+    exact ok_store (hG acc hmem) hst ha ht qsp
+  · by_cases ha : a < 2 ^ 64
+    · rw [byteAt_eq _ _ ha, byteAt_eq _ _ ha]
+      exact run_mem _ n s₀ s₁ log hrun (fun ac hac hst ht => hn (ok_store (hG ac hac) hst ha ht qsp))
+    · simp only [State.byteAt, ha, ↓reduceIte]
+  · have hr : r < 31 := by omega
+    rw [xn_eq _ _ hr, xn_eq _ _ hr]
+    exact run_keepsX hr (keeps_x r hr h18) hrun
+
+theorem law_aarch64_proof : law_aarch64 :=
+  fun base s₀ hpc hpre hout =>
+    bias_call base s₀ _ _ _ _ _ _ _ _ _ rfl rfl rfl rfl rfl rfl rfl rfl hpc hpre hout
