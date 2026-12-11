@@ -18,5 +18,5 @@ def stamp(dev):
 def write(path, data, dev):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(dict(provenance=stamp(dev), **data), indent=1) + "\n")
+    path.write_text(json.dumps(dict(provenance=stamp(dev), **data), indent=1, default=float) + "\n")
     print("wrote", path, flush=True)

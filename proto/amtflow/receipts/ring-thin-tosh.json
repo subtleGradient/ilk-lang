@@ -1,0 +1,182 @@
+{
+ "provenance": {
+  "host": "tosh",
+  "device": "NVIDIA GeForce GTX 1080",
+  "torch": "2.7.1+cu126",
+  "time": "2026-12-10T19:16:40-0500",
+  "commit": "ececb1c",
+  "sources": {
+   "amtflow/bench/dump_trefoil.py": "59d4c30add475cb3",
+   "amtflow/bench/gpulock.py": "58f380192cb012ce",
+   "amtflow/bench/overhead.py": "60ef1374152ef401",
+   "amtflow/bench/ring.py": "7e2953e9a867e21a",
+   "amtflow/bench/tgv.py": "c3bf291fea8502a3",
+   "amtflow/bench/throughput.py": "bba070f7232ddd22",
+   "amtflow/bench/track_test.py": "2f7ea3b329d9f771",
+   "amtflow/bench/trefoil.py": "c6e7e72ddc7cade4",
+   "amtflow/check.py": "fe872bc06c61a3f9",
+   "amtflow/cores.py": "9a951452a6a4dd71",
+   "amtflow/loop/loop.py": "231d00850928856e",
+   "amtflow/loop/runner_stub.py": "c60f67e6aaae9733",
+   "amtflow/loop/test_check.py": "ba9181bbce9ab06a",
+   "amtflow/loop/test_queue.py": "98effef1f27aa02a",
+   "amtflow/measure.py": "870842edf1c97105",
+   "amtflow/nucleon.py": "e659d5f7fc7ad101",
+   "amtflow/prov.py": "9f06abaccc96fde5",
+   "amtflow/ref/spec.py": "23d8dd066ca418de",
+   "amtflow/report/build.py": "481bf4f785ce73ed",
+   "amtflow/report/fallback.py": "133976195a6b97d9",
+   "amtflow/report/gaps.py": "2539289b889353da",
+   "amtflow/report/plan.py": "9f5e477938cb90c2",
+   "amtflow/report/planted.py": "ecc3376a27500699",
+   "amtflow/report/products.py": "e74c09fb1e778d6e",
+   "amtflow/report/schema.py": "d24272c22c42ac61",
+   "amtflow/report/test_build.py": "109266cb959fb9da",
+   "amtflow/report/test_verdicts.py": "5509021e8c11ba6f",
+   "amtflow/report/verdicts.py": "edcdfc12054d4c53",
+   "amtflow/run.py": "f81bb4bf757e03f3",
+   "amtflow/solver.py": "9cb10cab597e3602",
+   "amtflow/terms.py": "0e2f3f51da7f10d4",
+   "amtflow/topo.py": "fe3bcc81e6ac74fb",
+   "amtflow.ilk/spec.ilk": "b80e548b18d992d0"
+  }
+ },
+ "rows": [
+  {
+   "L": 6.28319,
+   "N": 320.0,
+   "a0": 0.06,
+   "a": 0.07483,
+   "a_cells": 3.81122,
+   "R": 0.9986,
+   "U": 0.31799,
+   "image_drift": -0.00842,
+   "U_formula": 0.32773002340299345,
+   "rel_err": -0.004027776855129006,
+   "rel_err_without_image_term": -0.029719655531884603,
+   "bracket_residual": -0.01656468023702118
+  },
+  {
+   "L": 6.28319,
+   "N": 320.0,
+   "a0": 0.08,
+   "a": 0.09165,
+   "a_cells": 4.66777,
+   "R": 0.9979,
+   "U": 0.30157,
+   "image_drift": -0.00841,
+   "U_formula": 0.31173506617467694,
+   "rel_err": -0.005629992789112359,
+   "rel_err_without_image_term": -0.03260802930967366,
+   "bracket_residual": -0.022008496898508145
+  },
+  {
+   "L": 6.28319,
+   "N": 320.0,
+   "a0": 0.1,
+   "a": 0.10954,
+   "a_cells": 5.57906,
+   "R": 0.99697,
+   "U": 0.28709,
+   "image_drift": -0.00839,
+   "U_formula": 0.2977186304440769,
+   "rel_err": -0.007519282353065315,
+   "rel_err_without_image_term": -0.035700253048400965,
+   "bracket_residual": -0.028046221505576785
+  },
+  {
+   "L": 6.28319,
+   "N": 320.0,
+   "a0": 0.12,
+   "a": 0.12806,
+   "a_cells": 6.52217,
+   "R": 0.99581,
+   "U": 0.27433,
+   "image_drift": -0.00837,
+   "U_formula": 0.28548937196009383,
+   "rel_err": -0.009770493174378947,
+   "rel_err_without_image_term": -0.03908857231173457,
+   "bracket_residual": -0.034905412770965594
+  },
+  {
+   "L": 4.71239,
+   "N": 240.0,
+   "a0": 0.06,
+   "a": 0.07483,
+   "a_cells": 3.81122,
+   "R": 0.99861,
+   "U": 0.30411,
+   "image_drift": -0.01996,
+   "U_formula": 0.32772753953655703,
+   "rel_err": -0.011160305727523578,
+   "rel_err_without_image_term": -0.0720645557280748,
+   "bracket_residual": -0.045898110176726625
+  },
+  {
+   "L": 4.71239,
+   "N": 240.0,
+   "a0": 0.08,
+   "a": 0.09165,
+   "a_cells": 4.66777,
+   "R": 0.99791,
+   "U": 0.28769,
+   "image_drift": -0.01993,
+   "U_formula": 0.3117327414106218,
+   "rel_err": -0.013193164734673801,
+   "rel_err_without_image_term": -0.07712613471984364,
+   "bracket_residual": -0.05157421694032971
+  },
+  {
+   "L": 4.71239,
+   "N": 240.0,
+   "a0": 0.1,
+   "a": 0.10954,
+   "a_cells": 5.57906,
+   "R": 0.99697,
+   "U": 0.27321,
+   "image_drift": -0.01989,
+   "U_formula": 0.2977186304440769,
+   "rel_err": -0.015513407532433354,
+   "rel_err_without_image_term": -0.082321453674296,
+   "bracket_residual": -0.0578635624427033
+  },
+  {
+   "L": 4.71239,
+   "N": 240.0,
+   "a0": 0.12,
+   "a": 0.12806,
+   "a_cells": 6.52217,
+   "R": 0.99582,
+   "U": 0.26045,
+   "image_drift": -0.01985,
+   "U_formula": 0.28548730755619456,
+   "rel_err": -0.018170011131487862,
+   "rel_err_without_image_term": -0.08770024758899753,
+   "bracket_residual": -0.06491315331157566
+  }
+ ],
+ "fits": {
+  "4.712": {
+   "c0": -0.036605328943230576,
+   "c1": -1.7306298316332516
+  },
+  "6.283": {
+   "c0": -0.007581159009076454,
+   "c1": -1.6690121700626401
+  }
+ },
+ "tolerance": {
+  "c0": 0.03,
+  "rel_err_thinnest": 0.02
+ },
+ "constant": 0.5579657578292062,
+ "tolerance_source": "OURS, fixed before the run; see bench/ring.py",
+ "passed": false,
+ "speeds_from": "stdout ring-thin.log, rounded to 1e-5",
+ "note": "verdict recomputed with the corrected constant; speeds unchanged",
+ "passed_by_box": {
+  "4.712": false,
+  "6.283": true
+ },
+ "c0_extrapolated_to_infinite_box": 0.0014493771814942514
+}

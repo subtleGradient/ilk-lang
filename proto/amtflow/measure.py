@@ -128,9 +128,11 @@ class Meter:
         A = [((X[i] * xw - w[i] * r2) / 3).sum() for i in range(3)]
         d = g.kx * uh[:, 0] + g.ky * uh[:, 1] + g.kz * uh[:, 2]
         div = ((d.real ** 2 + d.imag ** 2) * g.wt).sum().sqrt()
+        e = (uh[0].real ** 2 + uh[0].imag ** 2).sum(0) * g.wt * g.k2                # enstrophy per mode
+        tail = e[g.k2 > (0.8 * g.K * g.k0) ** 2].sum() / e.sum()                    # share beyond 0.8 K: is the grid fine enough?
         c3 = (w2 - w2.permute(1, 2, 0)).abs().max() / w2.max()                      # seed 0: x -> y -> z is a symmetry
         v = torch.stack([u2.mean(), w2.mean(), (u * w).sum(0).mean(), w2.max(), S2.max(), u2.max(), div, a2a.min(), a2b.min(),
-                         (a2a <= ALPHA).to(g.dt).mean(), (a2b <= ALPHA).to(g.dt).mean(), (u2 > 1).to(g.dt).mean(), c3,
+                         (a2a <= ALPHA).to(g.dt).mean(), (a2b <= ALPHA).to(g.dt).mean(), (u2 > 1).to(g.dt).mean(), c3, tail,
                          *I, *A]).cpu().numpy().astype(float)
         V = g.L ** 3
         mask = w2 > (0.01 * self.w0) ** 2
@@ -138,10 +140,10 @@ class Meter:
         out.update(E=v[0] / 2 * V, Z=v[1] / 2 * V, H=v[2] * V, wmax=math.sqrt(v[3]), smax=math.sqrt(v[4]), umax=math.sqrt(v[5]),
                    w999=self._pct(hw, 0.999), s999=self._pct(hs, 0.999), eps=eps,
                    div_rms=v[6] / max(math.sqrt(v[1]), 1e-30), Vcav=v[10] * V, as_min=v[8], Vcav_M2a=v[9] * V, as_min_M2a=v[7],
-                   V_superluminal=v[11] * V, V_vortical=float(hw.sum()) * dV, c3_err=v[12])
+                   V_superluminal=v[11] * V, V_vortical=float(hw.sum()) * dV, c3_err=v[12], tail=v[13])
         out.update({f"centroid_{a}": self.c[i] for i, a in enumerate("xyz")})
-        out.update({f"impulse_{a}": v[13 + i] * dV for i, a in enumerate("xyz")})
-        out.update({f"ang_impulse_{a}": v[16 + i] * dV for i, a in enumerate("xyz")})
+        out.update({f"impulse_{a}": v[14 + i] * dV for i, a in enumerate("xyz")})
+        out.update({f"ang_impulse_{a}": v[17 + i] * dV for i, a in enumerate("xyz")})
         H = None
         if full:
             fw, fs = self._fine(w2), self._fine(S2)

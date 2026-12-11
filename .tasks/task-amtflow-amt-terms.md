@@ -1,7 +1,7 @@
 ---
 id: task-amtflow-amt-terms
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-amtflow-plan", "task-amtflow-cfd-core"]
 ---
 

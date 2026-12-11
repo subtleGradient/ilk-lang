@@ -1,0 +1,69 @@
+# amtflow: the solver and its instruments
+
+How the runs of [PLAN.md](PLAN.md) are computed. The physics is in [GOVERNING.md](GOVERNING.md), the definitions and thresholds in [PREREG.md](PREREG.md), the contract in [`amtflow.ilk/spec.ilk`](../amtflow.ilk/spec.ilk). Drafted 2026-12-10, UNRATIFIED.
+
+```sh
+proto/amtflow/bench/on tosh python proto/amtflow/run.py n.M0r2000.R1.A1.N192.s0      # sync, run on tosh, stream under ~/amtflow-data
+proto/amtflow/bench/on -d tosh q1 bash proto/amtflow/bench/block proto/amtflow/bench/blocks/q1-tosh.txt     # detached
+proto/amtflow/bench/on tosh python proto/amtflow/bench/peek.py '~/amtflow-data/streams/n.*'                 # a quick look
+python proto/amtflow/run.py --help          # run ids, variants, exit codes, the loop's contract
+```
+
+## Files
+
+| File | What |
+|---|---|
+| [`ref/spec.py`](ref/spec.py) | the float64 NumPy laws: advective form, full FFTs |
+| [`solver.py`](solver.py) | the torch tier: rotational form, 2/3 rule, RK4 with exact viscosity, batches, tracers |
+| [`check.py`](check.py) | holds the torch tier to the spec's `\ev` lines, per device |
+| [`nucleon.py`](nucleon.py) | every initial condition of GOVERNING §3–5, the swaps, his printed numbers against ours |
+| [`terms.py`](terms.py) | the model levels M0, M1, M1b, M2a, M2b, M3, each term with its provenance |
+| [`measure.py`](measure.py) | GPU measurements. The only place that defines \|S\| = √(2 S:S) |
+| [`topo.py`](topo.py), [`cores.py`](cores.py) | core lines, knot determinant, writhe, linking, strand gap, core circulation (CPU workers) |
+| [`run.py`](run.py) | one run id in, one amtstream run out: events, checks, checkpoints, status |
+| [`bench/`](bench/) | benchmarks, throughput, smoke test, launcher |
+
+## Benchmarks
+
+Tolerances are ours and were fixed before the runs, because the sources set none.
+
+| Benchmark | Reference | Result | Verdict |
+|---|---|---|---|
+| spec columns, CUDA and MPS | float64 laws | at most 8 % of the tolerance | pass |
+| Taylor–Green Re 1600, 256³, tosh and cake | 512³ spectral DNS of the High-Order CFD Workshop | peak +0.5 %, 0.095 early. Energy within 2e-5 until t = 7. ε(t) off by 3.4 % in L2 (limit 2 %), all of it after t = 8, where k_max η ≈ 1.0 | **fail: under-resolved** |
+| Taylor–Green Re 1600, 384³, tosh | the same | see `receipts/tgv-384-tosh.json` | |
+| vortex ring speed, thin cores, box 2π | Kelvin–Saffman, Gaussian core | −0.4 % at a/R = 0.075. Residual bracket extrapolates to −0.008 (limit 0.03) | pass |
+| the same, deliberately tight box 1.5π | the same | −0.037 (limit 0.03): our image correction keeps only the dipole term. The two boxes extrapolate to +0.001 | **fail, explained** |
+| vortex ring speed, fat cores (a/R 0.15–0.3) | the same | −0.126. These cores have not settled into the ring's strain when measured, and the formula is a thin-core limit | **fail: wrong regime** |
+| trefoil knot, Re 2000 | Scheeler 2014 (arXiv 1404.6513), Kerr 2023 (2304.07697) | H = Wr Γ² at the start, conserved to 0.1 % early. Reconnects at t′ = 4.0 (laboratory 2.7–3.3 at Re 2e4; Kerr's simulations 3.6–6). Ends as two unlinked loops, tracked without a break from 4.8 to 9 | pass |
+| his printed curve integrals (PREREG §8) | NG l.296–386 | all 27 within half a unit of his last digit plus the stated discretisation error | pass |
+
+The first ring receipts failed because of a sign slip in our constant (0.442 for 0.558). They were re-judged from the stored speeds; `bench/ring.py` says so.
+
+The tracker's two settings (filter 0.7 σ, threshold 0.45) were chosen on that benchmark trefoil, not on any nucleon. The N 256 run of `bench/trefoil.py` is the independent check.
+
+## Throughput and grid limits
+
+| N | cells per σ (box 4 fm) | tosh ms/step | tosh GB | cake ms/step | cake GB |
+|---|---|---|---|---|---|
+| 96 | 2.9 (smoke only) | 11.5 | 0.07 | 33 | 1.2 |
+| 144 | 4.4 | ~38 | 0.25 | ~135 | 1.4 |
+| 192 | 5.8 | 88 | 0.57 | 285 | 1.8 |
+| 256 | 7.8 | 202 | 1.4 | 480 | 3.6 |
+| 384 | 11.6 | 693 | 4.5 | 2490 | 11.4 |
+
+- **The 4-cell rule needs N ≥ 132 in the 4 fm box and N ≥ 198 in the 6 fm box.** 384 is the largest grid either host holds; 512 would need about 11 GB on tosh and 27 GB on cake.
+- tosh is 2.5 to 3.5 times faster than cake at every size. Batching gains nothing above N 96, so runs go one at a time.
+- Steps per τ0 at CFL 0.5 are about 0.9 N at M0, and more once the cores stretch.
+- M2 steps are limited by its explicit viscosity: about 750 per τ0 at N 144 and 1330 at N 192, each costing 2.2 times an M0 step.
+
+## Choices a reader should know
+
+- **Units.** The solver runs in fm, c and fm/c directly, with the box side in fm.
+- **Core lines** are traced on vorticity filtered by exp(−k²(0.7σ)²/4). A reconnection leaves thin antiparallel threads, and the filter cancels them. At t = 0 the ridge sits up to 0.4 σ inside his centre line at the neutron's throats, because neighbouring Gaussian cores overlap there. PLAN asks for 0.1 σ; this is the flow's own ridge, not a tracking error.
+- **`u_trk`** (80³, every core sample) holds all the tracker uses, so the tracking can be redone from disk.
+- **Core-line values** exist every 0.25 τ0. `diag` rows in between hold NaN for them.
+- **`tail`** is the share of enstrophy beyond 0.8 k_max. It is the resolution indicator at every level; k_max η means nothing where the viscosity is throttled to zero.
+- **M2, M3.** The variable viscosity is explicit in time. GOVERNING suggests its mean in the integrating factor, but the two parts cancel in the inviscid core and cost 4 % of the energy loss in the first 0.4 τ0.
+- **Bundle core (R2, `X_tw`, `X_oval`).** 12 outer strands instead of GOVERNING's 6, with the same total circulation and the same mean profile. With 6 the bundle closes only at multiples of 1/6 turn, and `X_tw` on the neutron rounds back to its own linking number. The profile is within 5.6 % of the Gaussian (asked: 5 %).
+- **Chaos pairs stay on one host.** Two GPUs round differently by about as much as the 1e-6 perturbation.

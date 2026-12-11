@@ -18,7 +18,12 @@ import nucleon as NU
 import solver as S
 
 FLOOR = 1e-3                 # numerics: nu_eff >= FLOOR nu_visc
+Z = 1.0
 BETA, KAPPA = 0.1, 1e-3      # numerics: solvent share, stress diffusivity (fm c)
+# The variable viscosity is integrated explicitly with dt <= Z/(3 K^2 nu_visc) at CFL 0.5 (RK4 is stable to 2.78), scaled with the
+# CFL. GOVERNING suggests the mean in the integrating factor and the rest explicit; with nu from 0 to nu_visc inside one
+# field, the two parts then cancel in the inviscid core, and the first 0.4 tau0 of n at M2b lost 4 % too much energy at
+# Z = 2.5 (N 144). Explicit with Z = 1: within 1 %
 MU_S = NU.VS ** 2            # tex NG l.406, density 1
 T_R = NU.R_E                 # tex CM l.829
 
@@ -29,10 +34,11 @@ class Throttle(S.Term):
     def __init__(self, nu, reading, share=1.0):
         self.nu0, self.reading, self.share = nu, reading, share
         self.lo, self.hi = FLOOR * nu * share, nu * share
-        self.ref = 0.5 * (self.lo + self.hi)                                     # half way: |nu_eff - ref| is smallest
+        self.ref = self.lo                                                       # the rest is explicit (see Z below)
+        self.power = 0.0                                                         # what this term dissipates, per unit volume
         self.wc = None
         self.prov = ("tex CM l.199, l.1031; OURS: u_mat = |u|" if reading == 0 else "tex PP l.155, CM l.1031; OURS: chi = w^2/(w^2 + w_c^2)") + \
-                    f"; numerics: floor {FLOOR} nu_visc, reference viscosity in the integrating factor"
+                    f"; numerics: floor {FLOOR} nu_visc, explicit in time"
 
     def nu(self, u2, w2):
         return (M.compliance(u2, w2, self.wc)[self.reading].sqrt() * self.hi).clamp_min(self.lo)
@@ -53,7 +59,9 @@ class Throttle(S.Term):
                 out[i] = out[i] + 1j * k[j] * s
                 if i != j:
                     out[j] = out[j] + 1j * k[i] * s
-        return torch.stack(out, 1)                                                # 2 d S_zz I was dropped: its divergence is a gradient
+        out = torch.stack(out, 1)
+        self.power = -flow.inner(uh, out)
+        return out                                                                # 2 d S_zz I was dropped: its divergence is a gradient
 
 
 class MaxwellFlow(S.Flow):
@@ -100,7 +108,7 @@ class Model:
             self.throttle = Throttle(nv, 0 if level == "M2a" else 1, share)
             self.terms = [self.throttle]
             self.prov = [dict(term="nu_eff = alpha_s nu_visc" + (" x beta" if share < 1 else ""), prov=self.throttle.prov, value=nv)]
-            self.dt_note = "; and the explicit viscous limit 2.5/(3 K^2 max|nu_eff - nu_ref|)"
+            self.dt_note = f"; and the explicit viscous limit {Z}/(3 K^2 nu_visc) x cfl/0.5"
             if level == "M3":
                 self.energy_closes = False
                 self.prov.append(dict(term="upper-convected Maxwell stress", prov="tex CM l.829, NG l.406; numerics: beta = 0.1, stress diffusivity 1e-3 fm c; OURS: starts unstressed",
@@ -121,7 +129,7 @@ class Model:
         if self.throttle:
             self.throttle.wc = 0.05 * w0
             g = flow.g
-            self._dt = 2.5 / (3 * (g.K * g.k0) ** 2 * (self.throttle.hi - self.throttle.ref))
+            self._dt = Z / (3 * (g.K * g.k0) ** 2 * self.throttle.hi)
 
     def nu_eff(self, flow):
         if not self.throttle:
@@ -129,15 +137,15 @@ class Model:
         u, w = flow.fields()
         return self.throttle.nu((u ** 2).sum(1), (w ** 2).sum(1))[0]
 
-    def dt_max(self, flow):
+    def dt_max(self, flow, cfl=0.5):
         if not self.throttle:
             return None
-        d = self._dt
+        d = self._dt * cfl / 0.5
         if self.level == "M3":                                                     # elastic waves: speed sqrt(tr tau + mu)
             g = flow.g
             tr = g.phys(flow.uh[:, 3:6].sum(1, keepdim=True)).amax().clamp_min(0)
             um = flow.g.phys(flow.uh[:, :3]).abs().sum(1).amax()
-            d = min(d, float(0.5 * g.dx / (um + 1.7 * (tr + MU_S).sqrt())))
+            d = min(d, float(cfl * g.dx / (um + 1.7 * (tr + MU_S).sqrt())))
         return d
 
     def scalars(self, flow, meter):

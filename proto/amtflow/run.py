@@ -2,19 +2,24 @@
 """One campaign run: run id in, one amtstream run out.
 
     python run.py RUN_ID [--tier sweep|refine|hero] [--t-end TAU0] [--data ~/amtflow-data] [--cfl 0.5] [--stage S1]
-                  [--pair-with ID] [--fresh] [--keep-going] [--check-ids ID...]
+                  [--pair-with ID] [--fresh] [--keep-going]
+    python run.py --check-ids ID...                         parse and build (CPU) without running
+    python run.py caps                                      what this runner can do, as JSON (loop contract)
+    python run.py run --spec S.json --root STREAMS --ckpt DIR --status F.json --receipts DIR [--resume]     (loop contract)
 
 RUN_ID   <ic>.<level>.<reading>.<amp>.N<grid>.s<seed>[.<variant>]     e.g.  n.M0r2000.R1.A1.N192.s0.chaos
          ic       a row of GOVERNING section 5 (nucleon.py), or b0300 for pitch 0.300, or d2 t3 he3 he4 (nuclides)
          level    M0r<Re> M1 M1b M2a M2b M3
-         variant  tokens joined by '+': chaos noise mirror swap:X_b ladder:cfl0250 ladder:box6 ladder:sig0750 ladder:sphere
-                  ladder:f64 (CPU, float64)
+         variant  tokens joined by '+': chaos noise mirror hero bundle X_b X_b_R X_scale X_M X_tw X_oval X_sgn cfl0.25 box6
+                  sig0.75 dealias_alt f64 (CPU, float64). A prefix `swap:` or `ladder:` is allowed and ignored
 Output   DATA/streams/RUN_ID/       the stream (proto/amtstream), named by REPORT-SHAPE section 3
          DATA/ckpt/RUN_ID/          restart state; rerunning the same command resumes from it
-         DATA/status/RUN_ID.json    {state: running|done|aborted|failed, t, t_end, eta_s, reason, ...}, rewritten each minute
-GPU      takes the host's GPU lock (~/ilk-lanes/amtflow-env/gpu.lock) and waits for it; f64 runs on the CPU need none
-Exit     0 done (or already done) · 2 bad id or option · 3 aborted by an instrument check (receipt in DATA/receipts/aborts)
-         4 blow-up after the half-step retry · 75 stopped by SIGTERM with a checkpoint (run again to resume)
+         DATA/status/RUN_ID.json    {state: running|done|aborted|blowup|interrupted|failed, t_tau0, eta_s, ...}, each minute
+GPU      takes the host's GPU lock (~/ilk-lanes/amtflow-env/gpu.lock) and waits for it, except under `run` (the loop holds
+         it) or AMTFLOW_GPULOCK=held; f64 runs on the CPU need none
+Exit     0 done (or already done) · 2 bad id, option or spec · 3 aborted by an instrument check (receipt)
+         4 blow-up (by RUN_ID: after one retry at half the step; under `run` the loop does the retry)
+         5 not supported on this host · 75 stopped by SIGTERM with a checkpoint (run again to resume)
 Stops    at the horizon, or 5 tau0 after the knot has lost its identity (PLAN section 4), unless --keep-going.
 """
 from __future__ import annotations
@@ -45,11 +50,13 @@ TAU0 = NU.TAU0
 PREREG_SHA = "94ca1d6c37fa28021dd3227bcb7df8248ca8ace9ab4d0ec88bfa197583245a55"
 AMENDMENTS = ["A-001", "A-002", "A-003"]
 ID = re.compile(r"^(?P<ic>[A-Za-z0-9_]+)\.(?P<level>M0r\d+|M1b|M1|M2a|M2b|M3)\.(?P<reading>R[123])\.(?P<amp>A[12])"
-                r"\.N(?P<N>\d+)\.s(?P<seed>\d+)(?:\.(?P<variant>[A-Za-z0-9_:+-]+))?$")
+                r"\.N(?P<N>\d+)\.s(?P<seed>\d+)(?:\.(?P<variant>[A-Za-z0-9_:+.-]+))?$")
 SLICES = ["slice_eq", "slice_ax0", "slice_ax1", "slice_ax2", "slice_th0", "slice_th1", "slice_th2"]
+# u_trk is the velocity on 80^3 at every core sample: the tracker works on vorticity filtered at 0.7 sigma, which damps what
+# 80^3 drops to 1e-3, so the tracking can be redone from disk. Crops at full resolution (w_core, ~20 MB each) are refine/hero
 CAD = dict(diag=0.05, core=0.25, hist=0.5, u_lo=1.0)                              # tau0
 # per tier, on top of CAD. Probes ride on core samples: they need the current core line
-TIER = dict(sweep=dict(w_core=0.5), refine=dict(w_core=0.5, slices=0.25, u_mid=0.5, tracers=0.1, probes=0.25, ckpt=10.0),
+TIER = dict(sweep={}, refine=dict(w_core=0.5, slices=0.25, u_mid=0.5, tracers=0.1, probes=0.25, ckpt=10.0),
             hero=dict(core=0.1, w_core=0.5, slices=0.1, tracers=0.05, probes=0.1, vid=0.1, stream=0.5, ckpt=5.0))
 
 
@@ -61,20 +68,17 @@ def parse(rid):
     d["N"], d["seed"] = int(d["N"]), int(d["seed"])
     v = dict(chaos=False, noise=False, mirror=False, swap=None, cfl=None, box=None, sigma=1.0, sphere=False, f64=False)
     for tok in filter(None, (d["variant"] or "").split("+")):
-        k, _, x = tok.partition(":")
-        if tok in ("chaos", "noise", "mirror"):
-            v[tok] = True
-        elif k == "swap" and x:
-            v["swap"] = x
-        elif k == "ladder" and x in ("sphere", "f64"):
+        x = tok.split(":", 1)[-1]
+        m = re.match(r"^(cfl|box|sig)(\d+(?:\.\d+)?)$", x)
+        if x in ("chaos", "noise", "mirror", "f64"):
             v[x] = True
-        elif k == "ladder" and re.match(r"cfl\d{4}$", x):
-            v["cfl"] = int(x[3:]) / 1000
-        elif k == "ladder" and re.match(r"box\d+$", x):
-            v["box"] = float(x[3:])
-        elif k == "ladder" and re.match(r"sig\d{4}$", x):
-            v["sigma"] = int(x[3:]) / 1000
-        else:
+        elif x == "dealias_alt":
+            v["sphere"] = True
+        elif x in NU.SWAPS + ["bundle"]:
+            v["swap"] = x
+        elif m:
+            v[dict(cfl="cfl", box="box", sig="sigma")[m.group(1)]] = float(m.group(2))
+        elif x != "hero":
             raise ValueError(f"unknown variant {tok!r}")
     return d, v
 
@@ -111,14 +115,21 @@ def resume_writer(root, rid, seq, meta_units):
 
 
 class Run:
-    def __init__(self, a):
+    def __init__(self, a, loop=False):
         self.a, (self.d, self.v) = a, parse(a.id)
+        if loop:
+            self.v["cfl"] = None                                                  # the spec's cfl is final (the loop halves it on a retry)
         d, v = self.d, self.v
         self.level = d["level"]
         self.t_end = a.t_end * TAU0
         self.cfl = v["cfl"] or a.cfl
         self.box = v["box"] or (6.0 if self.level == "M2a" else 4.0)
         self.data = Path(a.data).expanduser()
+        self.streams = Path(a.root) if a.root else self.data / "streams"
+        self.ck = Path(a.ckpt) if a.ckpt else self.data / "ckpt" / a.id
+        self.receipts = Path(a.receipts) if a.receipts else self.data / "receipts" / "aborts"
+        self.statusf = Path(a.status) if a.status else self.data / "status" / f"{a.id}.json"
+        self.receipt = None
         self.dev = torch.device("cpu") if v["f64"] else S.pick_device()
         self.g = S.Grid(d["N"], self.box, self.dev, torch.float64 if v["f64"] else torch.float32)
         if v["sphere"]:
@@ -142,9 +153,19 @@ class Run:
         self.stopping = False
 
     # ---- start or resume
+    def lock(self):
+        """one process per run: a second one on the same stream would interleave its records"""
+        import fcntl
+        self.ck.parent.mkdir(parents=True, exist_ok=True)
+        self._lk = open(self.ck.parent / f"{self.a.id}.lock", "w")
+        try:
+            fcntl.flock(self._lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            print(f"{self.a.id}: another process is running it", file=sys.stderr)
+            os._exit(5)
+
     def open(self):
-        rid, st = self.a.id, self.data / "streams"
-        self.ck = self.data / "ckpt" / rid
+        rid, st = self.a.id, self.streams
         d = st / rid
         if self.a.fresh:
             shutil.rmtree(d, ignore_errors=True); shutil.rmtree(self.ck, ignore_errors=True)
@@ -154,6 +175,7 @@ class Run:
             uh = torch.as_tensor(z["uh"], device=self.dev)
             self.flow = self.model.flow(self.g, uh, tracers=z["X"] if "X" in z else None)
             self.flow.t += self.st["t"]; self.flow.steps = self.st["step"]
+            self.flow.diss += self.st["Eint"] / self.g.L ** 3
             self.meter = M.Meter(self.g, self.w_ref, self.st["w0"], self.st["centroid"])
             self.model.start(self.flow, self.st["w0"])
             self.w = resume_writer(st, rid, self.st["seq"], None)
@@ -224,8 +246,10 @@ class Run:
 
     def params(self):
         d, v = self.d, self.v
-        control = "chaos" if v["chaos"] else "noise" if v["noise"] else "mirror" if v["mirror"] or d["ic"].endswith("_bar") else \
-            f"swap:{v['swap']}" if v["swap"] else next((t for t in (d["variant"] or "").split("+") if t.startswith("ladder")), "none")
+        lad = dict(cfl="dt", box="box", sig="sigma", f64="precision", dealias_alt="dealias")
+        control = (self.a.control if getattr(self.a, "control", None) else "chaos" if v["chaos"] else "noise" if v["noise"] else
+                   "mirror" if v["mirror"] or d["ic"].endswith("_bar") else "bundle" if v["swap"] == "bundle" else f"swap:{v['swap']}" if v["swap"] else
+                   next((f"ladder:{n}" for k, n in lad.items() if k in (d["variant"] or "")), "none"))
         p = dict(self.ic["params"])
         p.update(ic=d["ic"], level=self.level, nu=self.model.nu, Re_Gamma=self.Gam / self.model.nu, amt_terms=self.model.prov, grid_N=d["N"], box_fm=self.box,
                  dt="adaptive: cfl dx / max(|ux|+|uy|+|uz|)" + self.model.dt_note, cfl=self.cfl, dealias="2/3 sphere" if v["sphere"] else "2/3 cube",
@@ -288,6 +312,7 @@ class Run:
         self.rows.append(row)
         if core:
             row["core"] = self.core_start(t, step)
+            self.put_lo("u_trk", 80, t, step)
         self.check(t, v)
         if full:
             e = self.meter.edges
@@ -393,7 +418,9 @@ class Run:
     # ---- checks (PREREG section 8)
     def abort(self, reason, **k):
         self.w.event("abort", dict(k, reason=reason), t=self.st["t"], step=self.st["step"])
-        jdump(self.data / "receipts" / "aborts" / f"{self.a.id}.json", dict(run=self.a.id, reason=reason, **k, t_tau0=self.st["t"] / TAU0, provenance=prov.stamp(self.dev)))
+        self.receipt = self.receipts / f"{self.a.id}.json"
+        self.reason = reason
+        jdump(self.receipt, dict(run=self.a.id, reason=reason, **k, t_tau0=self.st["t"] / TAU0, provenance=prov.stamp(self.dev)))
         raise SystemExit(3)
 
     def start_check(self, C):
@@ -420,12 +447,11 @@ class Run:
             raise FloatingPointError
         if v["div_rms"] > 1e-5:
             self.abort("divergence", div_rms=v["div_rms"], tol=1e-5)
+        V = self.g.L ** 3
+        st["Eint"] = float(self.flow.dissipated(v["eps"] / V)) * V                # integrated by the solver, step by step
         if st["E0"] is None:
-            st["E0"], st["last"] = v["E"], [t, v["eps"]]
+            st["E0"] = v["E"]
         else:
-            h = t - st["last"][0]
-            st["Eint"] += h * (st["last"][1] + v["eps"]) / 2
-            st["last"] = [t, v["eps"]]
             lost = st["E0"] - v["E"]
             v["energy_budget_err"] = (lost - st["Eint"]) / max(st["Eint"], 1e-30)
             if t > TAU0 and self.model.energy_closes and abs(v["energy_budget_err"]) > 0.01:
@@ -448,32 +474,45 @@ class Run:
         g = self.g
         w = g.phys(g.curl(self.flow.uh[:, :3]))[0]
         w2 = (w ** 2).sum(0)
-        b = M.crop_box(g, w2, self.meter.c, (0.05 * self.st["w0"]) ** 2)
+        b = M.crop_box(g, w2, self.meter.c, (0.1 * self.st["w0"]) ** 2)
         q = M.crop(w, b).cpu().numpy()
         self.w.field("w_core", q, t=t, step=step, units="c/fm", enc="f16",
                      grid=ams.grid(list(q.shape[1:]), spacing=g.dx, origin=[s * g.dx for s, _ in b], units="fm"),
-                     attrs=dict(start=[s for s, _ in b], N=g.N, note="|w| > 0.05 w_max(0) lies inside; indices mod N"))
+                     attrs=dict(start=[s for s, _ in b], N=g.N, note="|w| > 0.1 w_max(0) lies inside; indices mod N"))
 
-    def physical(self, uh=None):
-        """the 10 slice components on the grid: u, w, |S|, alpha_s^2 (M2b), p, u.w"""
-        g, f = self.g, self.flow
-        uh = f.uh[:, :3]
+    def components(self):
+        """the 10 slice components, one scalar field [1, 1, N, N, N] at a time (all at once do not fit 8 GB at 384^3):
+        u, w, |S|, alpha_s^2 (the level's reading), p, u.w. p = -lap^-1 div(u x w) - u^2/2, without the parts that a
+        variable viscosity or an elastic stress add"""
+        g, uh = self.g, self.flow.uh[:, :3]
         u, w = g.phys(uh), g.phys(g.curl(uh))
-        s = (2 * S.strain2(g, uh)).sqrt()
-        a = M.compliance((u ** 2).sum(1), (w ** 2).sum(1), self.meter.wc)[0 if self.level == "M2a" else 1]
-        F = g.compact(S.cross(u, w))
-        P = -1j * (g.kx * F[:, 0] + g.ky * F[:, 1] + g.kz * F[:, 2]) * g.k2i      # p + u^2/2, without viscous-variation and elastic parts
-        p = g.phys(P) - 0.5 * (u ** 2).sum(1)
-        return torch.cat([u, w, s[:, None], a[:, None], p[:, None], (u * w).sum(1, keepdim=True)], 1)
+        for q in (u, w):
+            for i in range(3):
+                yield q[:, i:i + 1]
+        yield (2 * S.strain2(g, uh)).sqrt()[:, None]
+        yield M.compliance((u ** 2).sum(1), (w ** 2).sum(1), self.meter.wc)[0 if self.level == "M2a" else 1][:, None]
+        P = 0
+        for i, k in enumerate((g.kx, g.ky, g.kz)):
+            j, l = (i + 1) % 3, (i + 2) % 3
+            P = P - 1j * k * g.compact(u[:, j] * w[:, l] - u[:, l] * w[:, j])
+        yield (g.phys(P * g.k2i) - 0.5 * (u ** 2).sum(1))[:, None]
+        yield (u * w).sum(1, keepdim=True)
+
+    def sampled(self, fields, X):
+        """values [P, n_fields] of a stream of scalar fields at X [P, 3]"""
+        X = torch.as_tensor(np.asarray(X)[None], dtype=self.g.dt, device=self.g.dev)
+        return np.concatenate([S.sample(self.g, f, X)[0].cpu().numpy() for f in fields], 1)
 
     def put_slices(self, t, step):
-        g, F = self.g, self.physical()
-        for name, P in self.planes().items():
+        g, pl, X = self.g, self.planes(), []
+        for P in pl.values():
             n = int(round(P["side"] / g.dx)) // 2 * 2
-            q = (torch.arange(n, device=g.dev, dtype=g.dt) - n // 2) * g.dx
-            T = lambda a: torch.as_tensor(np.asarray(a, float), device=g.dev, dtype=g.dt)
-            X = T(self.meter.c) + T(P["offset"]) + q[:, None, None] * T(P["e1"]) + q[None, :, None] * T(P["e2"])
-            v = S.sample(g, F, X.reshape(1, -1, 3))[0].T.reshape(10, n, n).cpu().numpy()
+            q = (np.arange(n) - n // 2) * g.dx
+            X.append((self.meter.c + np.asarray(P["offset"]) + q[:, None, None] * np.asarray(P["e1"]) + q[None, :, None] * np.asarray(P["e2"])).reshape(-1, 3))
+        V = np.split(self.sampled(self.components(), np.concatenate(X)), np.cumsum([len(x) for x in X])[:-1])
+        for (name, P), v in zip(pl.items(), V):
+            n = int(round(len(v) ** 0.5))
+            v = v.T.reshape(10, n, n)
             self.w.slice(name, v, t=t, step=step, axis="normal", index=0, position=0.0, units="c, c/fm", enc="f16", compress=True,
                          components=["ux", "uy", "uz", "wx", "wy", "wz", "S", "alpha_s2", "p", "h"],
                          grid=ams.grid([n, n], spacing=g.dx, origin=-(n // 2) * g.dx, axes=("e1", "e2"), units="fm"),
@@ -510,10 +549,9 @@ class Run:
             a, b = cores.topo._frame(d)
             P.append(np.concatenate([x[None], x + self.sig * (np.cos(A)[:, None] * a + np.sin(A)[:, None] * b)]))
         P = np.concatenate(P)
-        F = self.physical()
-        G = M.grads(g, uh)
-        F = torch.cat([F, torch.stack([G[i][j] for i in range(3) for j in range(3)])[None]], 1)
-        q = S.sample(g, F, torch.as_tensor(P[None], dtype=g.dt, device=g.dev))[0].cpu().numpy()
+        k = (g.kx, g.ky, g.kz)
+        G = (g.phys(1j * k[j] * uh[:, i])[:, None] for i in range(3) for j in range(3))
+        q = np.concatenate([self.sampled(self.components(), P), self.sampled(G, P)], 1)
         st = np.repeat(np.arange(72), 9)
         lobe = np.repeat(self.lobe(X), 9)
         self.w.particles("amt_probe", np.arange(len(P)), P, t=t, step=step, units="fm", attrs=np.c_[st, lobe, q[:, 7], q[:, :3], q[:, 3:6], q[:, 10:19], q[:, 8]],
@@ -573,10 +611,11 @@ class Run:
         tt = st.get("t", 0.0) / TAU0
         el = time.time() - self.t0
         done = tt - self.tt0
-        jdump(self.data / "status" / f"{self.a.id}.json", dict(run=self.a.id, state=state, pid=os.getpid(), host=os.uname().nodename, updated=time.strftime("%FT%T%z"),
+        jdump(self.statusf, dict(run=self.a.id, state=state, horizon_tau0=self.a.t_end, step=st.get("step", 0), heartbeat=time.time(),
+              receipt=str(self.receipt) if self.receipt else None, **{"message": None, "exit": None, **{q: k.pop(q) for q in ("message", "exit") if q in k}}, pid=os.getpid(), host=os.uname().nodename, updated=time.strftime("%FT%T%z"),
               t_tau0=tt, t_end_tau0=self.a.t_end, steps=st.get("step", 0), wall_s=el, s_per_tau0=el / done if done > 0.2 else None,
               eta_s=(self.a.t_end - tt) * el / done if done > 0.2 else None, events=st["events"], t_rec=st["t_rec"], t_untie=st["t_untie"], t_core=st["t_core"],
-              t_life=self.t_life(), start_check=st.get("start_check"), last=st["last_vals"], stream=str(self.data / "streams" / self.a.id), **k))
+              t_life=self.t_life(), start_check=st.get("start_check"), last=st["last_vals"], stream=str(self.streams / self.a.id), **k))
 
     def t_life(self):
         x = [q for q in (self.st["t_untie"], self.st["t_core"]) if q is not None]
@@ -600,7 +639,7 @@ class Run:
             if k * h > self.t_end * (1 + 1e-9):
                 break
             while float(f.t.max()) < k * h * (1 - 1e-7):
-                f.step(cfl=self.cfl * st["dt_scale"], t_end=k * h, dt_max=self.model.dt_max(f))
+                f.step(cfl=self.cfl * st["dt_scale"], t_end=k * h, dt_max=self.model.dt_max(f, self.cfl * st["dt_scale"]))
             if not bool(torch.isfinite(f.w_max).all()) or float(f.w_max) > 1e4 * st["w0"]:
                 raise FloatingPointError
             self.sample()
@@ -612,10 +651,10 @@ class Run:
             if c and tt + 1e-6 >= (ckn if ckn is not None else (math.floor(self.tt0 / c + 1e-6) + 1) * c):
                 ckn = (math.floor(tt / c + 1e-6) + 1) * c
                 self.checkpoint(keep=tt); ck = now
-            elif now - ck > 300:
+            elif now - ck > 240:
                 self.checkpoint(); ck = now
             if self.stopping:
-                self.checkpoint(); self.status("stopped")
+                self.checkpoint(); self.status("interrupted", message="SIGTERM: checkpointed", exit=75)
                 raise SystemExit(75)
             L = self.t_life()
             if L is not None and tt > L + 5 and not self.a.keep_going:
@@ -625,7 +664,7 @@ class Run:
         st["wall"] = time.time() - self.w.t0
         self.w.close("ok", t_end_tau0=st["t"] / TAU0, t_life=self.t_life(), t_rec=st["t_rec"], t_untie=st["t_untie"], t_core=st["t_core"],
                      censored=self.t_life() is None, events=st["events"], wall_s=st["wall"], steps=f.steps)
-        self.status("done", censored=self.t_life() is None)
+        self.status("done", exit=0, censored=self.t_life() is None)
         shutil.rmtree(self.ck, ignore_errors=True) if self.a.tier == "sweep" else None
 
 
@@ -643,44 +682,76 @@ def gpu_lock(dev):
     fcntl.flock(_LOCK[0], fcntl.LOCK_EX)
 
 
+CAPS = [f"level:{x}" for x in ("M0r500", "M0r2000", "M1", "M1b", "M2a", "M2b", "M3")] + ["reading:R2", "reading:R3", "amp:A2"]
+
+
+def check_id(i):
+    d, v = parse(i)
+    terms.parse_level(d["level"])
+    if d["ic"] not in NU.NUCLIDES:
+        NU.build(d["ic"] + (f":{v['swap']}" if v["swap"] else ""), d["reading"], d["amp"], d["seed"])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("id", nargs="?"); ap.add_argument("--tier", default="sweep", choices=list(TIER)); ap.add_argument("--t-end", type=float, default=20.0)
     ap.add_argument("--data", default="~/amtflow-data"); ap.add_argument("--cfl", type=float, default=0.5); ap.add_argument("--stage", default="S1")
     ap.add_argument("--pair-with"); ap.add_argument("--fresh", action="store_true"); ap.add_argument("--keep-going", action="store_true")
     ap.add_argument("--check-ids", nargs="+")
+    for o in ("--spec", "--root", "--ckpt", "--status", "--receipts"):
+        ap.add_argument(o)
+    ap.add_argument("--resume", action="store_true")
     a = ap.parse_args()
+    if a.id == "caps":
+        print(json.dumps(CAPS)); return
     if a.check_ids:
         bad = 0
         for i in a.check_ids:
             try:
-                d, v = parse(i)
-                terms.parse_level(d["level"])
-                if d["ic"] not in NU.NUCLIDES:
-                    NU.build(d["ic"] + (f":{v['swap']}" if v["swap"] else ""), d["reading"], d["amp"], d["seed"])
-                print("ok ", i)
+                check_id(i); print("ok ", i)
             except Exception as e:  # noqa: BLE001
                 bad = 2; print("BAD", i, "--", e)
         sys.exit(bad)
+    loop = a.id == "run"
+    if loop:
+        os.environ["AMTFLOW_GPULOCK"] = "held"
+        sp = json.loads(Path(a.spec).read_text())
+        refuse = lambda code, state, msg: (jdump(a.status, dict(run=sp.get("run"), state=state, message=msg, exit=code, t_tau0=0.0, heartbeat=time.time(), receipt=None)), sys.exit(code))
+        try:
+            check_id(sp["run"])
+            a.id, a.t_end, a.tier, a.cfl = sp["run"], float(sp["horizon_tau0"]), sp.get("tier", "sweep"), float(sp["cfl"])
+            a.stage, a.pair_with, a.control, a.fresh = sp.get("stage"), sp.get("pair_with"), sp.get("control"), not a.resume
+            d, v = parse(a.id)
+            v["cfl"] = None
+            if abs((v["box"] or (6.0 if d["level"] == "M2a" else 4.0)) - float(sp.get("box_fm", 4.0))) > 1e-9 or d["N"] != sp["N"]:
+                raise ValueError("the spec's box or N disagrees with the run id")
+        except (KeyError, ValueError) as e:
+            refuse(2, "refused", repr(e))
+        need = 43 * d["N"] ** 3 * (3 if d["level"].startswith("M2") else 5 if d["level"] == "M3" else 1) * 2e-9 + 0.4
+        have = torch.cuda.get_device_properties(0).total_memory / 1e9 - 0.6 if torch.cuda.is_available() else 18.0
+        if need > have and not v["f64"]:
+            refuse(5, "unsupported", f"needs about {need:.1f} GB of GPU memory, {have:.1f} here")
     if not a.id:
         ap.error("a run id is needed")
-    S_ = Path(a.data).expanduser() / "status" / f"{a.id}.json"
-    if not a.fresh and S_.exists():
+    S_ = Path(a.status) if a.status else Path(a.data).expanduser() / "status" / f"{a.id}.json"
+    if not loop and not a.fresh and S_.exists():
         s = json.loads(S_.read_text())
-        if s["state"] in ("done", "aborted", "failed") and s.get("t_end_tau0", 0) >= a.t_end:
-            print(a.id, "already", s["state"]); sys.exit(dict(done=0, aborted=3, failed=4)[s["state"]])
+        if s["state"] in ("done", "aborted", "blowup") and s.get("t_end_tau0", 0) >= a.t_end:
+            print(a.id, "already", s["state"]); sys.exit(dict(done=0, aborted=3, blowup=4)[s["state"]])
     try:
-        r = Run(a)
+        r = Run(a, loop)
     except ValueError as e:
         print(e, file=sys.stderr); sys.exit(2)
     code = 0
     try:
+        r.lock()
         gpu_lock(r.dev)
         try:
             r.go()
         except FloatingPointError:
-            t = r.flow.t.max().item() / TAU0
-            print(f"blow-up near t = {t:.2f} tau0: once more from the checkpoint at half the step", flush=True)
+            if loop:
+                raise
+            print(f"blow-up near t = {float(r.flow.t.max()) / TAU0:.2f} tau0: once more from the checkpoint at half the step", flush=True)
             s = json.loads((r.ck / "state.json").read_text())
             if s["dt_scale"] < 1:
                 raise
@@ -693,14 +764,18 @@ def main():
     except SystemExit as e:
         code = e.code
         if code == 3:
-            r.w.close("aborted"); r.status("aborted", reason="see receipts/aborts")
+            r.w.close("aborted"); r.status("aborted", message=r.reason, exit=3)
     except FloatingPointError:
         code = 4
-        r.w.event("abort", dict(reason="blow-up at half the step")); r.w.close("blow-up")
-        jdump(r.data / "receipts" / "aborts" / f"{a.id}.json", dict(run=a.id, reason="blow-up at half the step", t_tau0=r.st.get("t", 0) / TAU0, last=r.st["last_vals"], provenance=prov.stamp(r.dev)))
-        r.status("failed", reason="blow-up at half the step")
+        msg = f"blow-up (NaN, or the peak vorticity beyond 1e4 of its start) near t = {float(r.st.get('t', 0)) / TAU0:.2f} tau0"
+        r.w.event("abort", dict(reason=msg)); r.w.close("blow-up")
+        r.receipt = r.receipts / f"{a.id}.json"
+        jdump(r.receipt, dict(run=a.id, reason=msg, last=r.st["last_vals"], provenance=prov.stamp(r.dev)))
+        r.status("blowup", message=msg, exit=4)
+    except torch.OutOfMemoryError as e:
+        code = 5; r.status("unsupported", message=str(e)[:200], exit=5)
     except Exception as e:
-        r.status("failed", reason=repr(e)); raise
+        r.status("failed", message=repr(e), exit=1); raise
     finally:
         shutil.rmtree(r.scratch, ignore_errors=True)
         r.pool.shutdown(wait=False, cancel_futures=True)

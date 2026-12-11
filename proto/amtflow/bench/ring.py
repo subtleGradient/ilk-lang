@@ -47,9 +47,15 @@ def judge(rows, name, **extra):
         c1, c0 = np.polyfit([(r["a"] / r["R"]) ** 2 for r in q], [r["bracket_residual"] for r in q], 1)
         fits[f"{L:.3f}"] = dict(c0=c0, c1=c1)
     ok = all(abs(v["c0"]) < 0.03 for v in fits.values()) and all(abs(r["rel_err"]) < 0.02 for r in rows if r["a0"] == thin)
+    by_box = {f"{L:.3f}": bool(abs(fits[f"{L:.3f}"]["c0"]) < 0.03 and all(abs(r["rel_err"]) < 0.02 for r in rows if r["a0"] == thin and r["L"] == L))
+              for L in sorted({r["L"] for r in rows})}
+    Ls = sorted({r["L"] for r in rows})
+    q = (Ls[0] / Ls[1]) ** 5                      # the first image term we leave out falls as (R/L)^5
+    inf = (fits[f"{Ls[1]:.3f}"]["c0"] - q * fits[f"{Ls[0]:.3f}"]["c0"]) / (1 - q)
+    extra = dict(extra, passed_by_box=by_box, c0_extrapolated_to_infinite_box=inf)
     for r in rows:
         print({k: round(float(v), 5) for k, v in r.items()})
-    print(fits, "PASS" if ok else "FAIL")
+    print(fits, by_box, "c0 at L = inf:", round(float(inf), 4), "PASS" if ok else "FAIL")
     prov.write(name, dict(rows=rows, fits=fits, tolerance=dict(c0=0.03, rel_err_thinnest=0.02), constant=C,
                           tolerance_source="OURS, fixed before the run; see bench/ring.py", passed=bool(ok), **extra), dev)
 
@@ -57,7 +63,12 @@ def judge(rows, name, **extra):
 if "rejudge" in sys.argv:
     import json
     f = Path(sys.argv[-1])
-    old = json.loads(f.read_text())
+    if f.suffix == ".log":                       # a run whose receipt could not be written: rows from its printout (5 decimals)
+        import ast
+        old = dict(rows=[ast.literal_eval(x) for x in f.read_text().splitlines() if x.startswith("{'L'")], provenance=f"stdout {f.name}, rounded to 1e-5")
+        f = HERE / "receipts" / f"ring-thin-{platform.node().split('.')[0]}.json"
+    else:
+        old = json.loads(f.read_text())
     judge(old["rows"], f, speeds_from=old["provenance"], note="verdict recomputed with the corrected constant; speeds unchanged")
     sys.exit()
 

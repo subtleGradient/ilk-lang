@@ -167,28 +167,6 @@ SWAPS = "X_b X_b_R X_scale X_M X_tw X_sgn X_oval".split()
 
 # ------------------------------------------------------------------------------------------- the core: single or bundle
 
-def bishop(X):
-    """a twist-free frame (M1, M2) carried along the closed curve by double reflection (Wang et al. 2008); X equally
-    dense in its parameter. Returns T, M1, M2 and the holonomy angle that M1 misses closure by"""
-    T = d1(X)
-    T /= np.linalg.norm(T, axis=1)[:, None]
-    n = len(X)
-    e = np.eye(3)[np.argmin(abs(T[0]))]
-    r = e - (e @ T[0]) * T[0]
-    r /= np.linalg.norm(r)
-    M = np.empty((n + 1, 3)); M[0] = r
-    for i in range(n):
-        j = (i + 1) % n
-        v1 = X[j] - X[i]
-        rL = M[i] - 2 / (v1 @ v1) * (v1 @ M[i]) * v1
-        tL = T[i] - 2 / (v1 @ v1) * (v1 @ T[i]) * v1
-        v2 = T[j] - tL
-        M[i + 1] = rL - 2 / (v2 @ v2) * (v2 @ rL) * v2
-    M2 = np.cross(T, M[:n])
-    hol = math.atan2(M[n] @ M2[0], M[n] @ M[0])                                   # M[n] = cos(hol) M1 + sin(hol) M2
-    return T, M[:n], M2, hol
-
-
 S_FIL = 0.45                 # (strand width / sigma)^2: OURS. Smallest worst deviation, 5.6 % of the peak (asked: 5 %)
 
 
@@ -202,42 +180,52 @@ def bundle_profile(s=S_FIL):
     return float(abs(w - np.exp(-r ** 2)).max()), float(abs(g).max())
 
 
+NRING = 12                   # strands around the centre one
+
+
 def bundle(X, gam, sig, tw, eta=0.0):
-    """7 filaments of Gamma/7 (GOVERNING section 4, R2): one on the centre line, six at sigma/sqrt2 winding so that the
-    bundle's twist is Tw = Lk - Wr, Lk the integer or half integer nearest to Wr + tw. eta stretches the ring of six
-    along the principal normal (e^eta) and squeezes it along the binormal."""
-    Wr = topo.writhe(X[:: max(1, len(X) // 720)])
-    T, M1, M2, hol = bishop(X)
-    n = len(X)
-    Lk = round(2 * (Wr + tw)) / 2
-    ds = np.linalg.norm(d1(X), axis=1) * TAU / n
-    s = np.r_[0, np.cumsum(ds)]
-    s = s / s[-1]
-    # closing angle: the frame must return rotated by a multiple of pi (the ring of six is 2-fold symmetric)
-    tot = TAU * (Lk - Wr)
-    m = round((tot + hol) / np.pi)
-    tot = m * np.pi - hol                                                        # same as 2 pi (Lk - Wr) up to the error of Wr
-    th = tot * s[:n]
+    """GOVERNING section 4, R2 and A-003: a centre filament of Gamma/7 and a ring at sigma/sqrt2 carrying 6 Gamma/7, winding
+    uniformly about the centre line with Tw = Lk - Wr. The ring has 12 strands of Gamma/14, not the 6 of Gamma/7 GOVERNING
+    names: the mean profile is the same, and the ring closes at multiples of 1/12 turn instead of 1/6, without which the
+    twist swap X_tw rounds back to the knot's own Lk. Lk is the multiple of 1/12 nearest to Wr + tw (his own values -4.0
+    and -3.5 are such multiples). eta stretches the cross-section along the principal normal (e^eta) and squeezes it
+    along the binormal. Positions and tangents are exact in the Frenet frame, whose own linking number is an integer."""
+    if len(X) > 720:
+        X = X[:: len(X) // 720]
+    n, h = len(X), TAU / len(X)
     x1, x2 = d1(X), d1(d1(X))
-    B = np.cross(x1, x2); B /= np.maximum(np.linalg.norm(B, axis=1), 1e-12)[:, None]
+    x3 = d1(x2)
+    sp = np.linalg.norm(x1, axis=1)
+    c = np.cross(x1, x2)
+    cn = np.linalg.norm(c, axis=1)
+    kap = cn / sp ** 3
+    if kap.min() < 1e-3:
+        raise ValueError("bundle core: the centre line has an inflection, where its normal is undefined")
+    T, B = x1 / sp[:, None], c / cn[:, None]
     N = np.cross(B, T)
-    tv = S_FIL + 3 / 7                                                            # variance in sigma^2; the ring of six carries 3/7
+    tau = (c * x3).sum(1) / cn ** 2
+    L = sp.sum() * h
+    TwF = (tau * sp).sum() * h / TAU
+    LkF = round(topo.writhe(X) + TwF)
+    Wr = LkF - TwF
+    Lk = round(NRING * (Wr + tw)) / NRING
+    tot = TAU * (Lk - LkF)                                                        # the ring's turn relative to the Frenet frame
+    da = TAU * (Lk - Wr) * sp / L - tau * sp                                      # d alpha / dq; integrates to tot
+    k = np.fft.fftfreq(n, 1 / n); k[n // 2] = 0
+    F = np.fft.fft(da - tot / TAU)
+    al = np.fft.ifft(np.where(k != 0, F / np.where(k != 0, 1j * k, 1), 0)).real + tot / TAU * np.arange(n) * h
+    tv = S_FIL + 3 / 7                                                            # variance in sigma^2; the ring carries 3/7
     e2 = lambda e: math.sqrt(max((tv * math.exp(2 * e) - S_FIL) * 7 / 3, 1e-6))   # so that the whole bundle has axes e^(+-eta)
-    parts = [(X, gam / 7 * d1(X) * TAU / n)]
-    # strands are 2-turn periodic: lay each over two turns at half weight, which covers integer and half-integer Lk alike
-    X2, M12, M22, N2, B2 = (np.concatenate([q, q]) for q in (X, M1, M2, N, B))
-    flip = np.concatenate([np.zeros(n), np.full(n, hol)])                         # M1 after one turn = rotated by hol
-    th2 = np.concatenate([th, th + tot]) + flip
-    r = sig / math.sqrt(2)                                                       # GOVERNING section 4
-    for k in range(6):
-        a = th2 + k * np.pi / 3
-        off = r * (np.cos(a)[:, None] * M12 + np.sin(a)[:, None] * M22)
-        if eta:
-            off = e2(eta) * (off * N2).sum(1)[:, None] * N2 + e2(-eta) * (off * B2).sum(1)[:, None] * B2
-        Y = X2 + off
-        parts.append((Y, 0.5 * gam / 7 * d1(Y, 2 * TAU) * 2 * TAU / (2 * n)))
-    P = np.concatenate([p[0] for p in parts]); A = np.concatenate([p[1] for p in parts])
-    return P, A, np.full(len(P), math.sqrt(S_FIL) * sig), dict(Wr=Wr, Lk_rib=Lk, Tw=tot / TAU, ring_radius=r)
+    p, q, r = (e2(eta), e2(-eta), sig / math.sqrt(2)) if eta else (1.0, 1.0, sig / math.sqrt(2))
+    v = lambda f: f[:, None]
+    dN, dB = v(sp) * (-v(kap) * T + v(tau) * B), -v(sp * tau) * N
+    P, A = [X], [gam / 7 * x1 * h]
+    for j in range(NRING):
+        ca, sa = np.cos(al + TAU * j / NRING), np.sin(al + TAU * j / NRING)
+        P.append(X + r * (p * v(ca) * N + q * v(sa) * B))
+        A.append(6 * gam / 7 / NRING * h * (x1 + r * (p * (-v(sa * da) * N + v(ca) * dN) + q * (v(ca * da) * B + v(sa) * dB))))
+    P, A = np.concatenate(P), np.concatenate(A)
+    return P, A, np.full(len(P), math.sqrt(S_FIL) * sig), dict(Wr=float(Wr), Lk_rib=float(Lk), Tw=float(Lk - Wr), ring_radius=r, ring_strands=NRING)
 
 
 # ------------------------------------------------------------------------------------------- one run's initial condition
@@ -266,7 +254,7 @@ def build(ic, reading="R1", amp="A1", seed=0, box=4.0, sigma_ratio=1.0):
     scale = L / length(X)
     tw, eta, sgn, core = TW[kind], 0.0, 1.0, "gauss"
     if reading == "R2":
-        core = "bundle7"
+        core = "bundle"
     if swap:
         if base not in ("n", "p"):
             raise ValueError(f"swap {swap} is defined between n and p only")
@@ -279,10 +267,10 @@ def build(ic, reading="R1", amp="A1", seed=0, box=4.0, sigma_ratio=1.0):
             scale = (L_P if base == "n" else L_N) / length(Xo)
         elif swap == "X_M":
             M = mass(other)
-        elif swap in ("X_tw", "X_tw0"):                                          # X_tw0, X_oval0: the bundle with its own value
-            core, tw = "bundle7", TW[other if swap == "X_tw" else kind]
-        elif swap in ("X_oval", "X_oval0"):
-            core, eta = "bundle7", ETA[other if swap == "X_oval" else kind]
+        elif swap in ("bundle", "X_tw", "X_oval"):                               # A-003: compared bundle against bundle
+            core, tw, eta = "bundle", TW[other if swap == "X_tw" else kind], ETA[other if swap == "X_oval" else kind]
+            if reading == "R2":
+                eta = 0.0                                                        # GOVERNING R2 has a round core
         elif swap == "X_sgn":
             if reading != "R2":
                 raise ValueError("X_sgn needs reading R2")
@@ -316,10 +304,10 @@ def build(ic, reading="R1", amp="A1", seed=0, box=4.0, sigma_ratio=1.0):
     if Uax:                                                                      # a straight tube gets U exp(-rho^2/sigma^2)
         v = (XC, Uax * np.pi * sig ** 2 * T, np.full(len(XC), sig))
     params = dict(ic=ic, ic_params=dict(knobs, R0_u=R0_U, a_u=A_U, scale_fm=scale, L_fm=L, Gamma=Gam, sigma_core_fm=sig, core_profile=core,
-                                        M_MeV=M, kind=kind, twist_rib=(tw if core == "bundle7" else 0.0), axial_speed=Uax, oval_eta=eta, swirl_sign=sgn,
+                                        M_MeV=M, kind=kind, twist_rib=(tw if core == "bundle" else 0.0), axial_speed=Uax, oval_eta=eta, swirl_sign=sgn,
                                         mirror=mirror, sigma_ratio=sigma_ratio, **extra),
                   ic_prov=dict(centre_line=prov, Gamma="tex NG l.469" if amp == "A1" else "tex NG l.472", sigma="tex NG l.306",
-                               core_profile="OURS: Gaussian core" if core == "gauss" else "OURS: 7-filament bundle",
+                               core_profile="OURS: Gaussian core" if core == "gauss" else "OURS: filament bundle (1 + 12 strands)",
                                twist_rib="tex CM l.996", axial_speed=("tex CM l.787" if reading == "R2" or amp == "A2" else "tex NG l.646") if Uax else "none",
                                swirl_sign="OURS: maps sigma_theta (M01 l.599-603) onto the swirl"),
                   reading=reading, amplitude=amp, seed=seed, rotation=Q.tolist(), offset_fm=off.tolist(), box_fm=box)

@@ -187,6 +187,16 @@ class Flow:
         self.t = torch.zeros(self.B, 1, 1, 1, 1, device=g.dev, dtype=g.dt)
         self.X = None if tracers is None else torch.as_tensor(np.asarray(tracers), dtype=g.dt, device=g.dev)
         self.steps, self.w_max = 0, None
+        self.diss, self._pend = torch.zeros_like(self.t), None      # energy dissipated per unit volume so far; last step's (dt, rate)
+
+    def inner(self, a, b):
+        """volume mean of a.b over the first three components, from compact spectra: [B, 1, 1, 1, 1]"""
+        a, b = a[:, :3], b[:, :3]
+        return ((a.real * b.real + a.imag * b.imag).sum(1) * self.g.wt).sum((-3, -2, -1)).reshape(-1, 1, 1, 1, 1)
+
+    def dissipated(self, rate_now):
+        """time integral of the dissipation rate up to now (trapezoid over the solver's own steps), given the rate now"""
+        return self.diss if self._pend is None else self.diss + self._pend[0] * (self._pend[1] + rate_now) / 2
 
     def _per_run(self, v):
         v = torch.as_tensor(np.asarray(v, np.float64), dtype=self.g.dt)
@@ -232,6 +242,10 @@ class Flow:
         E = torch.exp(-self.decay * dt / 2)
         k = self.nonlin(uh, uw)
         del uw
+        rate = self.inner(uh, self.decay[:, :3] * uh[:, :3]) + sum(getattr(T, "power", 0.0) for T in self.terms)
+        if self._pend is not None:
+            self.diss = self.dissipated(rate)
+        self._pend = (dt, rate)
         acc = E * uh + (dt / 6) * (E * k)                  # carries E once; the second E is applied at the end
         q = E * (uh + dt / 2 * k)
         k = self.nonlin(q)
