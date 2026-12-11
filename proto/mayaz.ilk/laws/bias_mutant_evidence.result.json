@@ -1,0 +1,34 @@
+{
+ "kind": "mutant-evidence",
+ "cell": "mayaz:bias/aarch64",
+ "platform": "darwin-arm64",
+ "mutants": {
+  "window-63": {
+   "mutation": "movi    v30.4s, #64 -> movi    v30.4s, #63",
+   "rand_cases": 6,
+   "rand_cases_differing": 2,
+   "rand": "caught",
+   "bounded": "caught",
+   "bounded_seconds": 0.1,
+   "bounded_first_report": "FAIL bl value at (0,1): Lq=4 ld=4 L=2 pos=[64,0] seg=[0,0]"
+  },
+  "cmgt-window": {
+   "mutation": "cmge    v5.4s, v30.4s, v5.4s -> cmgt    v5.4s, v30.4s, v5.4s",
+   "rand_cases": 6,
+   "rand_cases_differing": 2,
+   "rand": "caught",
+   "bounded": "caught",
+   "bounded_seconds": 0.1,
+   "bounded_first_report": "FAIL bl value at (0,1): Lq=4 ld=4 L=2 pos=[64,0] seg=[0,0]"
+  },
+  "cmgt-seg": {
+   "mutation": "cmge    v7.4s, v4.4s, #0 -> cmgt    v7.4s, v4.4s, #0",
+   "rand_cases": 6,
+   "rand_cases_differing": 5,
+   "rand": "caught",
+   "bounded": "caught",
+   "bounded_seconds": 0.1,
+   "bounded_first_report": "FAIL bg value at (0,1): Lq=4 ld=4 L=2 pos=[0,0] seg=[0,0]"
+  }
+ }
+}

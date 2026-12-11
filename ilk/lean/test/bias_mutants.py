@@ -62,8 +62,11 @@ def drop_sp_restore(proof, _words=None):
     out = re.sub(r"  \.addExt 0x06#5 0x0#3 0x1f#5 0x1f#5,[^\n]*\n", "", proof)
     assert out != proof
     # one instruction fewer between word 77's cut and the return: the epilogue is one step, not two
-    out2 = re.sub(r"(theorem epilogue [^\n]*\n    Runs \(cellAt base\) \(okAccess bg bl posA segA L Lq ld sp\)) 2 s", r"\1 1 s", out)
-    assert out2 != out
+    k = out.index("theorem epilogue ")
+    old = "(okAccess bg bl posA segA L Lq ld sp) 2 s"
+    e = out.index(old, k)
+    assert e - k < 400, "the epilogue's statement moved"
+    out2 = out[:e] + old.replace(") 2 s", ") 1 s") + out[e + len(old):]
     return out2
 
 
