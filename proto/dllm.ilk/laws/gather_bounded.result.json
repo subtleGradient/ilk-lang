@@ -1,0 +1,111 @@
+{
+ "kind": "bounded",
+ "cell": "dllm:gather/aarch64",
+ "platform": "darwin-arm64",
+ "cell_hash": "bf024d5237553f4a",
+ "domain": "R in 0..3, ldy in n..n+9, every cols in [0,ldx)^n, for ldx in 1..6 with n in 0..6 and ldx in {1,2} with n in 7..12 (x holds one fixed, distinct word per cell); and every 32-bit word once as an x value (R=1, n=ldx=ldy=1024, cols = identity). Each case with its arrays against an unmapped page above, then below",
+ "cases": 7805344,
+ "seconds": 14.1,
+ "port_check_cases": 344,
+ "mutants": {
+  "pad-one-too-many": {
+   "why": "plausible slip: the pad loop stops on > instead of >=, so each row gets one zero past ldy",
+   "edits": [
+    "subs F l g ⏎ b.c ge L4 ⏎  -> subs F l g ⏎ b.c gt L4 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'R': 64, 'n': 16, 'ldx': 64, 'ldy': 32}: wrote outside y",
+    "seconds": 0.3
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAULT: the cell accessed an unmapped or protected address",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "no-empty-guard": {
+   "why": "plausible slip: the test before the row loop is missing, so R = 0 still writes a row",
+   "edits": [
+    "movz h ⏎ subs F h d ⏎ b.c ge L5 ⏎  -> movz h ⏎ ",
+    "L5: ⏎ ret E ⏎  -> ret E ⏎ "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAULT: the cell accessed an unmapped or protected address",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "slips",
+    "caught"
+   ]
+  },
+  "t-in-register-t": {
+   "why": "plausible slip in this syntax: the counter t is kept in the register spelled t, which is x19 (callee-saved)",
+   "edits": [
+    "movz l ⏎  -> movz t ⏎ ",
+    "subs F l e ⏎  -> subs F t e ⏎ ",
+    "ldr.wr m c l 3 1 ⏎  -> ldr.wr m c t 3 1 ⏎ ",
+    "str.wr m j l 3 1 ⏎ add.i l l 1 ⏎  -> str.wr m j t 3 1 ⏎ add.i t t 1 ⏎ ",
+    "subs F l g ⏎  -> subs F t g ⏎ ",
+    "str.wr F j l 3 1 ⏎ add.i l l 1 ⏎  -> str.wr F j t 3 1 ⏎ add.i t t 1 ⏎ "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL a callee-saved register of x19-x29 changed: R=1 n=0 ldx=1 ldy=0 hi cols=[]",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "slips",
+    "caught"
+   ]
+  },
+  "cols-low-12-bits": {
+   "why": "built to slip: the column index is cut to 12 bits, wrong only where some cols[t] >= 4096",
+   "edits": [
+    "ldr.wr m c l 3 1 ⏎  -> ldr.wr m c l 3 1 ⏎ and.i m m 1 0 11 ⏎ "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 0.3
+   },
+   "bounded": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 14.2
+   },
+   "predicted": [
+    "slips",
+    "slips"
+   ]
+  }
+ },
+ "toolchain": {
+  "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "glslc": null,
+  "kernel": "27.0.0",
+  "host": "t8132 aarch64 arm64",
+  "python": "3.14.10",
+  "metal": "macOS 27.0.1 runtime compiler, MSL 3.1, safe math",
+  "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "ilk.py": "4addf74a8e61787c"
+ }
+}
