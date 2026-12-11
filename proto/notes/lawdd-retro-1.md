@@ -94,6 +94,9 @@ adds nothing to the trusted base, so whatever it costs is the cost of proving. I
 NEON has no gather instruction, so scalar code should lose nothing to C99 (to be measured). It is also not a copy of `bias`:
 the load address comes from memory, which no lemma has met yet.
 
+*Measured later that day: scalar code does lose to C99, by up to 4 times where a row has padding. The cell is held out of builds
+([evidence](../../.tasks/task-lawdd-gather-cell.md)).*
+
 **Runner-up: `dllm:mask`.** It reuses more, but it is nearly `bias` again, so success would say less. Do it next if `gather`
 lands in between.
 
