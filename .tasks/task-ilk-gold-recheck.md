@@ -2,7 +2,7 @@
 id: task-ilk-gold-recheck
 level: low
 status: pending
-blocked_by: ["task-ilk-ln-gold-gpu-driver"]
+blocked_by: ["task-ilk-ln-gold-gpu-driver", "task-needs-attention-2026-12-11"]
 ---
 
 # Redo gold's records in one go
