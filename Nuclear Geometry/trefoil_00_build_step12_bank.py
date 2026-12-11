@@ -1,7 +1,7 @@
 """
 trefoil_00_build_step12_bank.py  [FIRST-PRINCIPLES PART II BANK GENERATOR]
 ==========================================================================
-Companion Code (Module 0 of 5) to:
+Companion Code (Module 0 of 7) to:
   B. T. Bair-Mosheh, "Continuum Mechanics and Dynamic Geometry of (2,3) Trefoil
   Nucleons" (V3.4 Deductive Four-Part Monograph, Part II: Sections 9--10,
   December 2026) | ORCID: 0000-0003-4329-7740 | doi:10.5281/zenodo.20466167
@@ -17,8 +17,9 @@ five CODATA constants (HBAR_C, ALPHA, M_P, M_N, M_E) and r_Ep = 0.8195 fm
       rotor ensemble (Eq. 53) producing the naturally SRG-softened central +
       gear-mesh bank (G_S = 144.80, C_FB = +41.61, G_M = 15.171 MeV/fm, G_B = 0).
   (4) Sturm-Liouville A = 2 calibration & verification of E_d, r_E(2H), Rung-1/2
-      bare OPEP tensor (P_D, Q_d, mu_d), 1S0 (a_np, r_0s, E_virt), thermal M1
-      capture sigma_th = 321.4 mb, and (2J+1)-weighted 3P_0,1,2 parity flip.
+      bare OPEP tensor (P_D, Q_d, A_S, eta, mu_d, & coupled 3S1-3D1 Stapp bar
+      phases at 25/50/100 MeV), 1S0 (a_np, r_0s, E_virt), thermal M1 capture
+      sigma_th = 321.4 mb, and (2J+1)-weighted 3P_0,1,2 parity flip.
 """
 
 import base64
@@ -29,6 +30,8 @@ from numpy.polynomial.legendre import leggauss
 from scipy.linalg import eig_banded, solve_banded
 from scipy.optimize import brentq, minimize
 from scipy.special import erf, spherical_jn, spherical_yn
+from scipy.integrate import solve_ivp
+from scipy.linalg import eig_banded, solve_banded
 
 _TRAPZ = getattr(np, "trapezoid", getattr(np, "trapz", None))
 
@@ -482,10 +485,14 @@ def calibrate_pack_and_verify(eta_csb, al5, fits, d_grid, ch):
 
     # Diagnostic check of unaveraged Rung-1/2 dipole-dipole OPEP tensor at R_1 = 0.9437 fm:
     r1_bes = 4.4934094579 * (HBAR_C / M_N)
-    x_pi = rf / R_PI
-    vt_opep = -(0.9 * np.sqrt(ALPHA)) * (HBAR_C / R_PI) * (
-        1.0 + 3.0 / x_pi + 3.0 / (x_pi ** 2)
-    ) * (np.exp(-x_pi) / x_pi) * ((1.0 - np.exp(-((rf / r1_bes) ** 2))) ** 2)
+
+    def vt_opep_fn(r_arr):
+        x_pi = r_arr / R_PI
+        return -(0.9 * np.sqrt(ALPHA)) * (HBAR_C / R_PI) * (
+            1.0 + 3.0 / x_pi + 3.0 / (x_pi ** 2)
+        ) * (np.exp(-x_pi) / x_pi) * ((1.0 - np.exp(-((r_arr / r1_bes) ** 2))) ** 2)
+
+    vt_opep = vt_opep_fn(rf)
 
     def deut_bare_opep(gs_v, full=False):
         vcv = -gs_v * sc_rf + od_c_rf
@@ -504,6 +511,73 @@ def calibrate_pack_and_verify(eta_csb, al5, fits, d_grid, ch):
             ub, wb = -ub, -wb
         nmb = float(np.sqrt(_TRAPZ(ub ** 2 + wb ** 2, rf)))
         return float(ev_b[0]), ub / nmb, wb / nmb
+
+    gs_opep = float(brentq(lambda g: deut_bare_opep(g, False) + 2.22457, 40.0, 220.0, xtol=1e-6))
+    ed_bare, ub_d, wb_d = deut_bare_opep(gs_opep, True)
+    pd_bare = 100.0 * float(_TRAPZ(wb_d ** 2, rf))
+    qd_bare = float(_TRAPZ((rf ** 2) * wb_d * (np.sqrt(8.0) * ub_d - wb_d), rf) / 20.0)
+    mu_d_bare = (MU_P_EMP + MU_N_EMP) - 1.5 * (MU_P_EMP + MU_N_EMP - 0.5) * (pd_bare / 100.0)
+
+    # Exact Dirichlet-BC-corrected asymptotic A_S and D/S ratio eta = A_D / A_S:
+    gam_d = float(np.sqrt(2.0 * MU_NP * abs(ed_bare)) / HBAR_C)
+    r_max_bc = rf[-1] + dr
+    f_dec = lambda r: np.exp(-gam_d * r) * (1.0 + 3.0 / (gam_d * r) + 3.0 / ((gam_d * r) ** 2))
+    f_inc = lambda r: np.exp(+gam_d * r) * (1.0 - 3.0 / (gam_d * r) + 3.0 / ((gam_d * r) ** 2))
+    c_d_bc = f_dec(r_max_bc) / f_inc(r_max_bc)
+    mk_as = (rf >= 14.0) & (rf <= 18.0)
+    as_arr = ub_d[mk_as] / (np.exp(-gam_d * rf[mk_as]) - np.exp(-gam_d * (2.0 * r_max_bc - rf[mk_as])))
+    ad_arr = wb_d[mk_as] / (f_dec(rf[mk_as]) - c_d_bc * f_inc(rf[mk_as]))
+    as_bare, eta_bare = float(np.mean(as_arr)), float(np.mean(ad_arr / as_arr))
+
+    # Coupled 3S1-3D1 Stapp bar-phase shifts (delta_0, delta_2, eps_1) on bare Rung-1/2 OPEP:
+    vc_bare_c = -gs_opep * c_sc1 + c_odc1
+
+    def solve_stapp_bare(e_lab):
+        e_cm = (M_P / (M_P + M_N)) * e_lab
+        k_cm = float(np.sqrt(2.0 * MU_NP * e_cm) / HBAR_C)
+
+        def rhs(r_v, y_v):
+            u_, up_, w_, wp_ = y_v
+            gm = np.exp(-(r_v ** 2) * betas)
+            g5 = np.exp(-(r_v ** 2) * al5)
+            vc_ = float(gm @ vc_bare_c)
+            vt_ = float(vt_opep_fn(r_v))
+            sig_ = max(0.0, float(g5 @ fits["s_pn"]))
+            dsig_ = float((-2.0 * r_v * al5 * g5) @ fits["s_pn"]) if sig_ > 0.0 else 0.0
+            fr_ = 1.0 / (1.0 + sig_)
+            dfr_ = -dsig_ / ((1.0 + sig_) ** 2)
+            upp = (-dfr_ * (up_ - u_ / r_v) +
+                   (vc_ * u_ + np.sqrt(8.0) * vt_ * w_ - e_cm * u_) / HB2_2MU_NP) / fr_
+            wpp = (-dfr_ * (wp_ - w_ / r_v) + (6.0 * fr_ / (r_v ** 2)) * w_ +
+                   ((vc_ - 2.0 * vt_) * w_ + np.sqrt(8.0) * vt_ * u_ - e_cm * w_) / HB2_2MU_NP) / fr_
+            return [up_, upp, wp_, wpp]
+
+        r0, r1 = 1e-3, 20.0
+        s1 = solve_ivp(rhs, (r0, r1), [r0, 1.0, 0.0, 0.0], method="DOP853", rtol=1e-9, atol=1e-11)
+        s2 = solve_ivp(rhs, (r0, r1), [0.0, 0.0, r0 ** 3, 3.0 * (r0 ** 2)],
+                       method="DOP853", rtol=1e-9, atol=1e-11)
+        kr = k_cm * r1
+        j0, j2 = spherical_jn(0, kr), spherical_jn(2, kr)
+        y0, y2 = spherical_yn(0, kr), spherical_yn(2, kr)
+        j0p, j2p = spherical_jn(0, kr, True), spherical_jn(2, kr, True)
+        y0p, y2p = spherical_yn(0, kr, True), spherical_yn(2, kr, True)
+        f_m = np.diag([kr * j0, kr * j2])
+        fp_m = np.diag([k_cm * (j0 + kr * j0p), k_cm * (j2 + kr * j2p)])
+        g_m = np.diag([-kr * y0, -kr * y2])
+        gp_m = np.diag([-k_cm * (y0 + kr * y0p), -k_cm * (y2 + kr * y2p)])
+        u_m = np.array([[s1.y[0, -1], s2.y[0, -1]], [s1.y[2, -1], s2.y[2, -1]]])
+        up_m = np.array([[s1.y[1, -1], s2.y[1, -1]], [s1.y[3, -1], s2.y[3, -1]]])
+        ab_m = np.linalg.solve(np.block([[f_m, g_m], [fp_m, gp_m]]), np.vstack([u_m, up_m]))
+        k_m = ab_m[2:, :] @ np.linalg.inv(ab_m[:2, :])
+        s_m = (np.eye(2) + 1.0j * k_m) @ np.linalg.inv(np.eye(2) - 1.0j * k_m)
+        d0, d2 = 0.5 * np.angle(s_m[0, 0]), 0.5 * np.angle(s_m[1, 1])
+        if d0 < 0.0:
+            d0 += np.pi
+        s2e = float(np.real(-1.0j * s_m[0, 1] * np.exp(-1.0j * (d0 + d2))))
+        e1 = 0.5 * np.arcsin(np.clip(s2e, -1.0, 1.0))
+        return float(np.degrees(d0)), float(np.degrees(d2)), float(np.degrees(e1))
+
+    stapp_bare = {el: solve_stapp_bare(el) for el in (25.0, 50.0, 100.0)}
 
     gs_opep = float(brentq(lambda g: deut_bare_opep(g, False) + 2.22457, 40.0, 220.0, xtol=1e-6))
     _, ub_d, wb_d = deut_bare_opep(gs_opep, True)
@@ -569,6 +643,7 @@ def calibrate_pack_and_verify(eta_csb, al5, fits, d_grid, ch):
     return vec, b85, {
         "g_s": g_s, "c_fb": c_fb, "e_d": e_d, "p_d": p_d, "q_d": q_d, "re_d": re_d,
         "pd_bare": pd_bare, "qd_bare": qd_bare, "mu_d_bare": mu_d_bare,
+        "as_bare": as_bare, "eta_bare": eta_bare, "stapp_bare": stapp_bare,
         "a_np": a_np, "r_0s": r_0s, "e_virt": e_virt, "sig_th": sig_th,
         "d25_off": d25_off, "d25_on": d25_on, "d50_off": d50_off, "d50_on": d50_on,
         "max_rms": max_rms, "nuc_dict": nuc_dict,
@@ -592,7 +667,13 @@ def main():
     print(f"     2H SRG-Cone Bank : E_d = {obs['e_d']:+.4f} MeV, P_D = {obs['p_d']:.2f}%, "
           f"Q_d = {obs['q_d']:+.4f} fm^2, r_E = {obs['re_d']:.3f} fm")
     print(f"     2H Bare Rung-1/2 : P_D = {obs['pd_bare']:.2f}%, Q_d = {obs['qd_bare']:+.4f} fm^2, "
-          f"mu_d = {obs['mu_d_bare']:+.4f} u_N (Exp +0.8574)")
+          f"A_S = {obs['as_bare']:.4f} fm^-1/2, eta = {obs['eta_bare']:.5f} (Exp 0.0256), "
+          f"mu_d = {obs['mu_d_bare']:+.4f} u_N")
+    s25, s50, s100 = obs["stapp_bare"][25.0], obs["stapp_bare"][50.0], obs["stapp_bare"][100.0]
+    print(f"     3S1-3D1 Stapp    : 25 MeV ({s25[0]:+.1f}, {s25[1]:+.1f}, eps1={s25[2]:+.2f}) | "
+          f"50 MeV ({s50[0]:+.1f}, {s50[1]:+.1f}, eps1={s50[2]:+.2f}) | "
+          f"100 MeV ({s100[0]:+.1f}, {s100[1]:+.1f}, eps1={s100[2]:+.2f}) deg")
+    print(f"=== MODULE 00 COMPLETE (Elapsed: {time.time() - t0:.2f} s) ===", flush=True)
     print(f"     1S0 & M1 Capture : a_np = {obs['a_np']:+.2f} fm, r_0s = {obs['r_0s']:.2f} fm, "
           f"E_virt = +{obs['e_virt']:.1f} keV | sigma_th = {obs['sig_th']:.1f} mb (Exp 332.6)")
     print(f"     3P Parity Flip   : 25 MeV: {obs['d25_off']:+.2f} -> {obs['d25_on']:+.2f} deg | "
