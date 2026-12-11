@@ -52,7 +52,7 @@ It takes 0.1 s on gold for all 11 listings. An author can start from `<ilk-mc>` 
 - One canonical text per word even where Arm ignores bits (`dup` from a register, a narrow mask in `and`): the text belongs to the word an assembler makes, the rest are
   `.inst`.
 - Only `svc` was added to the table. It is for whole programs, and a cell that holds one is refused. `ldrb`, `csel`, `cbnz` and `sub` are not there, because no listing uses
-  them; the error names a substitute. This has a price: `strlen` takes 26 words without them, and the lab's reference takes 8.
+  them; the error names a substitute. This has a price: `strlen` takes 26 words without them, and the lab's reference takes 7.
 
 **Not measured:** a weak model working with `ilk fmt` itself. The lab measured its own checker, on nearly the same spellings.
 
