@@ -16,7 +16,7 @@ PIN = "27c14e5c3bb73530"                     # ilk/bounded/float_cell.{h,py}: `f
 DOMAIN = ("ld >= c16 = ceil16(L), s and r apart, every column's maximum finite. Every M in 0..40, L in 0..50, ld in "
           "c16+{0,1,5,16}; M in {64,100,300,576} with L in 1..80 and {96,571,576}; words N(0,4), 40% masked. Every M in 1..100 "
           "with L = ld = 128, the maximum at each row in turn, columns all equal, within a few ulps, with spreads 1e-3 to 1e38, "
-          "offset to 1e6, one finite among masks, or every other key at an edge value of exp. Every float32 difference "
+          "offset to 1e6, one finite among masks, or every other key at an edge value of exp. Every float32 difference"
           " in [-104, -2^-26], in each of the 4 copies of exp (M = 48). 4,000,000 columns of 20 to 50 keys that bring "
           "the sum just past 2, 4 or 8 and then add keys just under half an ulp of it. 24,576 columns of 54 to 4096 "
           "keys, half with 1 to 8 keys at the top and the others near half an ulp of their sum, half nearly equal. Arrays against an unmapped page above and "
