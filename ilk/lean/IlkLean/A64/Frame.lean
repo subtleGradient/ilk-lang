@@ -55,7 +55,7 @@ theorem exec_mem {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s =
       simp only [Access.touches, BitVec.toNat_sub] at hn
       have h1 := a.isLt
       have h2 := (s.getXSP rn).isLt
-      simp only [mem_next, mem_setXSP, mem_setMem]
+      simp only [mem_next, mem_setXSP, mem_setMem, store4]
       have d0 : 4 ≤ (a - s.getXSP rn).toNat := by
         simp only [BitVec.toNat_sub]
         omega
