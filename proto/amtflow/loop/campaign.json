@@ -39,7 +39,7 @@
    "gpu_lock": "~/ilk-lanes/amtflow-env/gpu.lock",
    "ssh": "lila@cake",
    "N_max": 384,
-   "extra_caps": [],
+   "extra_caps": ["level:M3e"],
    "_note": "no level:M3e until elastic/m3e.py runs on MPS (its energy sum calls .double(); MPS has no float64): 2026-12-11"
   }
  },
