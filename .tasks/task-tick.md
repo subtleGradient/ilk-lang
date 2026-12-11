@@ -2,7 +2,7 @@
 id: task-tick
 level: high
 status: pending
-blocked_by: ["task-tick-laws", "task-tick-x64-listings", "task-tick-baseline", "task-tick-a64", "task-tick-x64", "task-tick-prove-cells", "task-tick-prove-loop", "task-tick-x64-model", "task-tick-stress", "task-tick-retro"]
+blocked_by: ["task-tick-laws", "task-tick-x64-listings", "task-tick-baseline", "task-tick-a64", "task-tick-x64", "task-tick-prove-cells", "task-tick-prove-loop", "task-tick-x64-model", "task-tick-stress", "task-tick-retro", "task-tick-renegade"]
 ---
 
 # `tick`: a law-driven HTTP server written as AArch64 and x86-64 machine code, proved

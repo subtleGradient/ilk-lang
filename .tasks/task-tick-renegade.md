@@ -1,0 +1,28 @@
+---
+id: task-tick-renegade
+level: low
+status: pending
+blocked_by: ["task-tick-a64", "task-tick-baseline"]
+---
+
+# Make AArch64 `tick` as fast as possible on renegade
+
+The user (2026-12-11): make the server as fast as possible on `renegade.local`, an ARM Linux single-board computer.
+
+The host: Firefly ROC-RK3328-CC, four Cortex-A53 cores at 1.3 GHz (in-order, dual-issue, small caches), 4 GB, Linux 6.18 (io_uring available), eMMC,
+`ondemand` governor, no compiler or Node installed, nothing else running. tosh reaches it over a dedicated gigabit link (tosh `10.42.0.1`, renegade
+`10.42.0.184`), so the load generator runs on tosh and the server has renegade to itself.
+
+"Fast" here means, in order: most concurrent streaming clients held with every update on time; least memory and CPU per client; lowest update lateness.
+Measure, don't guess: perf counters if available, per-update CPU time, kernel memory per socket.
+
+Things worth measuring, not assuming: one thread or one per core (`SO_REUSEPORT`); `write` per client against `io_uring` batches (a bigger
+system-call contract to prove, so weigh it); rendering each update once and sending the same bytes to everyone; socket buffer sizes; A53-friendly
+instruction choices. A faster design that breaks a law, or makes it unprovable, doesn't count: say what each choice costs the proof.
+
+Node baseline on renegade too (a static `linux-arm64` build in `~`, not installed system-wide), same generator, same link.
+
+Tuning the kernel (governor, `somaxconn`, file limits, extra addresses) needs root: ask through `.tasks/blocked-by-user/` with the exact commands, and
+report results with and without it.
+
+Done when the table for `tick` and Node on renegade is in Evidence with every command, and each optimisation kept shows its measured gain.
