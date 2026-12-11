@@ -92,7 +92,8 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
   ilk.py across  PKG SENTENCE         a lens: each column of a sentence with its law, evidence and implementations
   ilk.py check   PKG [--col C] [--fresh] the glossing checker: every implementation against its \\law, over its \\ev
   ilk.py build   PKG                  publish bin/<platform>/ (libraries, demo programs) from checked cells only
-  ilk.py prove   PKG [--col C]        run Lean on laws/<col>.ilk.lean + impl/<tier>/<col>.ilk.lean (ilk/lean library); records the proof in the ledger beside the package
+  ilk.py prove   PKG [--col C] [--fresh]  run Lean on laws/<col>.ilk.lean + impl/<tier>/<col>.ilk.lean (ilk/lean library); records the
+                                      proof in the ledger beside the package, and reuses a record whose inputs are unchanged
   ilk.py status  PKG                  the highest label each cell, proof and law has earned, and what is missing; reads only (ilk/labels.toml)
   ilk.py bounded PKG --col C --tier T --domain TEXT --count N --artifact PATH   record `bounded` evidence (labels.py)
   ilk.py ratify  PKG --col C[,C2]     run each gate of lean/RATIFY.md that has its artifacts in laws/<col>.ratify/ on the law
@@ -2440,9 +2441,9 @@ def cmd_check(prog, only=None, fresh=False):
                 rec["bounded"] = led["cells"][key]["bounded"]
             led["cells"][key] = rec
             import labels
-            pk = led["cells"].get(labels.proof_key(prog.path, c.name, tier))
-            top, missing, note = labels.earn_cell(rec if not fails else None, h, labels.proof_earns(prog.path, c.name, tier, pk)[0],
-                                                  (pk or {}).get("law_label", "draft"))
+            pk = labels.proof_earns(prog.path, c.name, tier, led["cells"].get(labels.proof_key(prog.path, c.name, tier)))[0]
+            top, missing, note = labels.earn_cell(rec if not fails else None, h, pk,
+                                                  labels.current_law_label(prog.path, c.name) if pk else "draft")
             print(f"{'FAIL' if fails else top:10s} {key:34s} {cases:5d} cases  worst excess over tol {worst:+.2e}"
                   f"  ({time.time() - t0:.1f}s)" + ("" if fails else f"  missing: {', '.join(missing)}"))
             for f in fails[:3]:
@@ -2599,8 +2600,11 @@ def _plat(k: str) -> str | None:
 
 
 def _scope(k: str) -> tuple:
-    """(package, platform) of a qualified ledger or bud key."""
-    return k.split(":", 1)[0], _plat(k)
+    """(package, platform) of a qualified ledger or bud key: the unit `merge` takes over whole. A proof record belongs to
+    no platform (prove.py, "Proof records"), so each is its own unit: a host that proved one cell must not drop another
+    host's proof of another cell."""
+    pkg, rest = k.split(":", 1)[0], _plat(k)
+    return (pkg, k.split(":", 1)[1]) if rest == "proof" else (pkg, rest)
 
 
 def _newest(cells: dict, scope: tuple) -> str:
@@ -2743,7 +2747,7 @@ def main(argv):
     if cmd == "prove":   # proof files need no spec.ilk; the package only has to be a folder
         sys.path.insert(0, str(HERE))
         import prove
-        return prove.run(path, argv[argv.index("--col") + 1].split(",") if "--col" in argv else None)
+        return prove.run(path, argv[argv.index("--col") + 1].split(",") if "--col" in argv else None, fresh="--fresh" in argv)
     if cmd == "status":  # reads the ledger and the files; runs nothing
         sys.path.insert(0, str(HERE))
         import labels
