@@ -2575,17 +2575,20 @@ class Bench:
     names: dict = field(default_factory=dict)        # law namespaces, per package owning a contract
     sweeps: dict = field(default_factory=dict)       # (column, line) -> run_exh's result for every tier
 
-    def ns(self, c: Column) -> dict:
-        if c.home not in self.names:
-            self.names[c.home] = law_namespace(c.home)
-        return self.names[c.home]
-
     def lib(self, tier: str):
         return lib_for(self.libs, tier)
 
     def how(self, c: Column, tier: str) -> dict:
         """How run_cell calls this cell: a GPU kernel's guards, and the tier's kind."""
         return {"guarded": c.impl(tier).kind == "kernel", "call_kind": self.prog.tiers[tier].kind}
+
+
+def law_names(b: Bench, c: Column) -> dict:
+    """The column's law namespace, made once per bench. A function, not a method of Bench: a class is in a version whole,
+    and the end-to-end checks don't use the law's helpers."""
+    if c.home not in b.names:
+        b.names[c.home] = law_namespace(c.home)
+    return b.names[c.home]
 
 
 def bench(prog, eff: dict, only=None, memos=None) -> Bench:
@@ -2635,7 +2638,7 @@ def check_rand(b: Bench, c: Column, tier: str, lines: list):
     """Drawn cases against \\law: values, canaries, inputs left alone and, on AArch64, the calling convention (run_cell)."""
     cases, worst, fails, kinds = 0, -math.inf, [], []
     for i, ev in lines:
-        n, w, f = run_cell(b.lib(tier), c, tier, ev, b.ns(c), seed=1000 + i, **b.how(c, tier))
+        n, w, f = run_cell(b.lib(tier), c, tier, ev, law_names(b, c), seed=1000 + i, **b.how(c, tier))
         cases, worst, fails = cases + n, max(worst, w), fails + f
         kinds.append(ev["line"] + f"  [{n} cases]")
     return cases, worst, fails, kinds
@@ -2643,7 +2646,7 @@ def check_rand(b: Bench, c: Column, tier: str, lines: list):
 
 def check_empty(b: Bench, c: Column, tier: str):
     """Each size that \\cap lets be 0, at 0 (run_empty)."""
-    return run_empty(b.lib(tier), c, tier, tier, parse_ev(c.cell("ev") or ""), b.ns(c), **b.how(c, tier))
+    return run_empty(b.lib(tier), c, tier, tier, parse_ev(c.cell("ev") or ""), law_names(b, c), **b.how(c, tier))
 
 
 def check_exh(b: Bench, c: Column, tier: str, lines: list):
@@ -2655,7 +2658,7 @@ def check_exh(b: Bench, c: Column, tier: str, lines: list):
             here = {t: (b.lib(t), c.impl(t).kind == "kernel", b.prog.tiers[t].kind == "device")
                     for t in checked_tiers(b.prog) if c.impl(t) is not None}
             mfile = b.memos / f"{c.name}-{exh_memo_key(c, ev)}.json" if b.memos else None
-            m = (b.sweeps.setdefault((c.name, i), run_exh(here, c, ev, b.ns(c), mfile)))[None]
+            m = (b.sweeps.setdefault((c.name, i), run_exh(here, c, ev, law_names(b, c), mfile)))[None]
             print(f"     sweep {c.name}: {', '.join(here)} in {time.time() - t0:.1f}s · {m['references']} reference "
                   f"chunks · {m['judged']} outputs judged, {m['reused']} reused" + ("" if b.memos else " (fresh)"))
         n, w, f, st = b.sweeps[c.name, i][tier]

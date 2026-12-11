@@ -162,7 +162,7 @@ SPEC = r"""@generator   test
 \ev     rand 4: n ∈ {1, 5}; x ~ N(0, 1) · tol abs 0, rel 0
 \cap    leaf
 
--- col d : out y[n] · in x[n] · int n
+-- col d : ptr m · out y[n] · in x[n] · int n
 \in     a driver
 \law    y[:n] = x[:n]
 \ev     golden 2: two items · tol abs 0, rel 0
@@ -177,9 +177,9 @@ def small_package(root: Path) -> Path:
     (pkg / "impl" / "c99").mkdir(parents=True)
     (pkg / "spec.ilk").write_text(SPEC)
     (pkg / "hooks.py").write_text("def golden(lib, symbol, handle, ev, weights):\n    return {'cases': 2, 'worst': 0.0, 'fails': []}\n")
-    for n, e in CELLS.items():
+    for n, e in CELLS.items():                              # d takes the model handle: a driver
         (pkg / "impl" / "c99" / f"{n}.c").write_text(
-            f"void ilk_{n}__c99(float *y, const float *x, long n) {{ for (long i = 0; i < n; i++) y[i] = {e}; }}\n")
+            f"void ilk_{n}__c99({'void *m, ' if n == 'd' else ''}float *y, const float *x, long n) {{ for (long i = 0; i < n; i++) y[i] = {e}; }}\n")
     return pkg
 
 
@@ -328,7 +328,8 @@ class Trace(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.object(ilk, "scratch", lambda p: Path(tmp) / "b"):
             for k in [k for k in ilk._ONCE if isinstance(k, tuple) and k[0] in ("abicall", "cpu-probe", "probe", "hooks")]:
                 del ilk._ONCE[k]
-            b, common, opened0 = self.run_traced(lambda: ilk.bench(prog, ilk.effective(prog, {}), None, Path(tmp) / "memo"))
+            eff = ilk.effective(prog, {})                   # the binding: an input, in the unit hash by value
+            b, common, opened0 = self.run_traced(lambda: ilk.bench(prog, eff, None, Path(tmp) / "memo"))
             self.assertIn("ilk.py:write_build", common)
             for c, n, t in todo:
                 real = ilk.checks_of
