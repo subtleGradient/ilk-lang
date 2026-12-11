@@ -1,0 +1,9 @@
+{"variant": "h2", "task": "add1", "trial": 1, "model": "lfm2.5-1.2b-pilot", "packet": "h2.add1.1", "status": "untouched"}
+{"variant": "h2", "task": "add1", "trial": 1, "model": "lfm2.5-1.2b-pilot", "packet": "h2.add1.1", "status": "untouched"}
+{"variant": "h2", "task": "add1", "trial": 2, "model": "lfm2.5-1.2b-pilot", "packet": "h2.add1.2", "status": "untouched"}
+{"variant": "h2", "task": "max", "trial": 1, "model": "lfm2.5-1.2b-pilot", "packet": "h2.max.1", "status": "untouched"}
+{"variant": "h2", "task": "max", "trial": 2, "model": "lfm2.5-1.2b-pilot", "packet": "h2.max.2", "status": "untouched"}
+{"variant": "h3", "task": "add1", "trial": 1, "model": "lfm2.5-1.2b-pilot", "packet": "h3.add1.1", "status": "untouched"}
+{"variant": "h3", "task": "add1", "trial": 2, "model": "lfm2.5-1.2b-pilot", "packet": "h3.add1.2", "status": "untouched"}
+{"variant": "h3", "task": "max", "trial": 1, "model": "lfm2.5-1.2b-pilot", "packet": "h3.max.1", "status": "untouched"}
+{"variant": "h3", "task": "max", "trial": 2, "model": "lfm2.5-1.2b-pilot", "packet": "h3.max.2", "status": "untouched"}
