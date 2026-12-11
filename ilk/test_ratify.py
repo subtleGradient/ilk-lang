@@ -222,19 +222,19 @@ class RefusesWithoutLean(unittest.TestCase):
         self.fx = Fixture()
         self.addCleanup(self.fx.tmp.cleanup)
 
-    def refused(self, *needles):
+    def refused(self, *needles, rc_want=1):
         rc, out = self.fx.run()
-        self.assertEqual(rc, 1, out)
+        self.assertEqual(rc, rc_want, out)
         for n in needles:
             self.assertIn(n, out)
         rec = self.fx.record()
-        self.assertEqual(rec["status"], "fail")
+        self.assertEqual(rec["status"], "fail" if rc_want == 1 else "incomplete")
         self.assertNotIn("ratified", self.fx.status()[0])
         self.assertFalse((self.fx.d / "MANIFEST").exists())
         self.assertEqual((self.fx.pkg / "laws/f.ilk.lean").read_text().splitlines()[0], "-- status: UNRATIFIED")
         return out
 
-    def test_each_missing_artifact_is_refused(self):
+    def test_each_missing_artifact_is_listed_not_fatal(self):
         names = ["anchors.toml", "draft-b.ilk.lean", "equiv.toml", "scope.toml", "xcheck.py", "pre.toml",
                  "mutants.toml", "back.md", "judge.toml", "redteam.toml", "redteam/a1.py"]
         for n in names:
@@ -243,7 +243,11 @@ class RefusesWithoutLean(unittest.TestCase):
                 self.addCleanup(fx.tmp.cleanup)
                 self.fx = fx
                 (fx.d / n).unlink()
-                self.refused(f"missing artifact {n.replace('a1.py', '*.py')}")
+                out = self.refused(f"missing artifact {n.replace('a1.py', '*.py')}", rc_want=3)
+                gate = next(g["id"] for g in ratify.gate_table() if n.replace("a1.py", "*.py") in g["artifacts"])
+                self.assertEqual(self.fx.record()["gates"][gate]["status"], "missing")
+                if gate != "G1":
+                    self.assertEqual(self.fx.record()["gates"]["G1"]["status"], "pass", out)
 
     def test_missing_front_matter(self):
         self.fx.edit("laws/f.ratify/back.md", lambda t: t.partition("+++\n")[2].partition("+++\n")[2])
@@ -263,9 +267,11 @@ class RefusesWithoutLean(unittest.TestCase):
 
     def test_families_must_differ(self):
         self.fx.edit("laws/f.ratify/draft-b.ilk.lean", lambda t: t.replace('"gpt-fx"', '"claude-fx"').replace('"openai"', '"anthropic"'))
-        self.refused("draft B and drafter A are both family anthropic")
+        self.refused("same-family: draft B and drafter A are both family anthropic", rc_want=3)
+        self.assertEqual(self.fx.record()["gates"]["G2"]["status"], "same-family")
         self.fx.edit("laws/f.ratify/judge.toml", lambda t: t.replace('"deepseek-fx"', '"gemini-fx"').replace('"deepseek"', '"google"'))
-        self.refused("judge and back-translator are both family google")
+        self.refused("same-family: judge and back-translator are both family google", rc_want=3)
+        self.assertEqual(self.fx.record()["gates"]["G6"]["status"], "same-family")
 
     def test_sessions_must_differ(self):
         self.fx.edit("laws/f.ratify/redteam.toml", lambda t: t.replace("s-e", "s-a"))
@@ -334,7 +340,7 @@ class TableAndMachinery(unittest.TestCase):
         self.addCleanup(fx.tmp.cleanup)
         (fx.d / "pre.toml").unlink()
         with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(ilk.main(["ilk.py", "ratify", str(fx.pkg), "--col", "f"]), 1)
+            self.assertEqual(ilk.main(["ilk.py", "ratify", str(fx.pkg), "--col", "f"]), 3)
         self.assertEqual(ilk.main(["ilk.py", "ratify", str(fx.pkg)]), 2)
 
 
@@ -454,6 +460,24 @@ class FullRun(unittest.TestCase):
         fx = Fixture(**kw)
         self.addCleanup(fx.tmp.cleanup)
         return fx
+
+    def test_cross_checked_from_g1_and_g3_alone(self):
+        fx = self.fresh()
+        keep = {"anchors.toml", "scope.toml", "xcheck.py", "brief.md", "g6-law-stripped.ilk.lean", "g6-sentences.md"}
+        for f in sorted(fx.d.rglob("*"), reverse=True):
+            if f.is_file() and f.name not in keep:
+                f.unlink()
+        rc, out = fx.run()
+        self.assertEqual(rc, 3, out)
+        gates = fx.record()["gates"]
+        self.assertEqual((gates["G1"]["status"], gates["G3"]["status"]), ("pass", "pass"), out)
+        self.assertEqual({g: gates[g]["status"] for g in ("G2", "G4", "G5", "G6", "G7")},
+                         dict.fromkeys(("G2", "G4", "G5", "G6", "G7"), "missing"))
+        self.assertEqual(fx.record()["label"], "cross-checked")
+        st, note = fx.status()
+        self.assertEqual(st, "cross-checked")
+        self.assertIn("missing G2, G4, G5, G6, G7", note)
+        self.assertIn("highest label earned: cross-checked", out)
 
     def test_a_failing_attack_means_the_law_is_too_weak(self):
         fx = self.fresh()

@@ -8,12 +8,15 @@ from the gate table of RATIFY.md (a row `| **G1 Provenance** (M) | checks | arti
 `backticked` file names or globs of the last cell; (A) marks an agent gate, whose files need front matter). One
 function per gate; a gate in the table with no function here is refused ("amend ratify.py"), never skipped.
 
-Order. (1) brief.md and the G6 inputs are generated; (2) every artifact is checked for presence and, for an agent
-gate, front matter, family and session separation; (3) G1 (cheap); only if those pass (4) the gates that run things: G3 G4 G5, then G2 G6 G7 (artifact
-content and replays). Each verdict is written to the ledger record `<pkg>:<col>/law@ratify` (status, the evidence
-hash when it passes, per-gate status and notes), pass or fail. Only when every gate passes does it write
-`<col>.ratify/MANIFEST` and the law's first line. On a refusal it removes MANIFEST and resets the first line to
-`-- status: UNRATIFIED`. Exit 0 ratified, 1 refused, 2 usage or toolchain problem.
+Order (the ladder: a gate needs only its own artifacts). (1) brief.md and the G6 inputs are generated; (2) each gate's
+artifacts are checked for presence and, for an agent gate, front matter, family and session separation: a gate with an
+artifact missing is recorded `missing` and the others still run; (3) G1 (cheap); only if it passes (4) the gates that
+run things, each on its own: G3 G4 G5, then G2 G6 G7. Each verdict is written to the ledger record
+`<pkg>:<col>/law@ratify` (status pass/fail/incomplete, the label earned, the evidence hash when it passes, per-gate
+status and notes). Only when every gate passes does it write
+`<col>.ratify/MANIFEST` and the law's first line. Otherwise it removes MANIFEST and resets the first line to
+`-- status: UNRATIFIED`. Exit 0 ratified, 1 a gate refused, 3 no gate refused but some are missing, not run or
+same-family (the label is printed: `cross-checked` needs only G1 and G3), 2 usage or toolchain problem.
 
 Conventions this file defines (RATIFY.md does not say; amend it to match when it is revised):
   front matter   an agent file starts with `+++` / TOML / `+++` lines holding `model family session date brief`
@@ -237,12 +240,21 @@ def first_error(text):
 
 @dataclass
 class Verdict:
+    """One gate's verdict. `state` is what the ledger records: pass, fail, missing (its artifacts are not there: the
+    gate was not run, which is not a refusal), not-run (an earlier gate it needs did not pass), same-family (an agent
+    gate whose roles share a model family: real evidence, never `pass`)."""
     ok: bool
     notes: list = field(default_factory=list)
+    status: str = ""
+
+    @property
+    def state(self):
+        return self.status or ("pass" if self.ok else "fail")
 
 
 class Ctx:
-    def __init__(self, pkg, col, settings, gates, ilkmod=None):
+    def __init__(self, pkg, col, settings, gates, ilkmod=None, procedure=None):
+        self.procedure = procedure or PROCEDURE      # RATIFY.md in force (tests pass another)
         self.pkg, self.col = Path(pkg).resolve(), col
         self.name = self.pkg.name.removesuffix(".ilk")
         self.settings, self.gates, self.ilk = settings, gates, ilkmod
@@ -410,16 +422,16 @@ import labels  # noqa: E402
 LADDER = labels.law_ladder()   # ilk/labels.toml: the one source of the rungs
 
 
-def law_label(pkg, col, settings=None):
+def law_label(pkg, col, settings=None, gates=None):
     """(label, note) for the law of `col`: the highest label its evidence earns now, and what is missing.
       ratified vN   the status line, MANIFEST, current inputs and a passing ledger record agree (an older N also
                     says `(current vM)`)
-      cross-checked a ledger record for exactly the current inputs shows G3 passed (the Lean reference agrees with
-                    rank 2); the note lists the gates not yet passed
+      cross-checked a ledger record for exactly the current inputs shows G1 and G3 passed (provenance holds and
+                    the Lean reference agrees with rank 2); the note lists the gates not yet passed
       draft         anything else (no run yet, or inputs changed since the last run: the note says which)"""
     settings = settings or load_settings()
     pkg = Path(pkg)
-    c = Ctx(pkg, col, settings, gate_table())
+    c = Ctx(pkg, col, settings, gates or gate_table())
     ids = [g["id"] for g in c.gates]
     rec = read_ledger(pkg).get("cells", {}).get(ledger_key(c))
     first = c.law.read_text().partition("\n")[0]
@@ -445,9 +457,11 @@ def law_label(pkg, col, settings=None):
     elif first.startswith("-- status: RATIFIED"):
         why = "old status form: run ilk ratify"
     if rec and rec.get("inputs") == sha(manifest_text(c)):
-        done = {g for g, v in rec.get("gates", {}).items() if v.get("status") == "pass"}
-        missing = [g for g in ids if g not in done]
-        label = "cross-checked" if "G3" in done else "draft"
+        gates = rec.get("gates", {})
+        done = {g for g, v in gates.items() if v.get("status") == "pass"}
+        missing = [g + ("" if gates.get(g, {}).get("status", "missing") == "missing" else f" ({gates[g]['status']})")
+                   for g in ids if g not in done]
+        label = "cross-checked" if {"G1", "G3"} <= done else "draft"
         return label, why or ("missing " + ", ".join(missing) if missing else "")
     return "draft", why or ("inputs changed since the last ilk ratify run" if rec else "ilk ratify has not run")
 
@@ -522,46 +536,52 @@ ROLES = {"draft-b.ilk.lean": "draft B", "back.md": "back-translator", "judge.tom
          "judge-2.toml": "second judge", "redteam.toml": "red team"}
 
 
+ROLE_GATE = {"draft B": "G2", "back-translator": "G6", "judge": "G6", "second judge": "G6", "red team": "G7"}
+
+
+def missing_artifacts(c, gid):
+    """The artifact names (or globs) of gate `gid` with no file here; judge-2.toml joins G6 when there is no rank-1 anchor."""
+    g = c.gate(gid)
+    want = list(g["artifacts"]) if g else []
+    if gid == "G6" and not c.has_rank1():
+        want.append("judge-2.toml")
+    return [a for a in want if not any(p.is_file() for p in c.dir.glob(a))]
+
+
 def check_artifacts(c):
-    """Presence of every artifact the table names (and judge-2.toml when there is no rank-1 anchor), front matter on each
-    top-level file of an (A) gate, and the separation of roles: each family differs from A, the judge's from the
-    back-translator's, the second judge's from both and from the first; sessions are all different."""
-    v = Verdict(True)
+    """-> {gate id: Verdict} for the gates whose artifacts are all present: front matter on each top-level file of an
+    (A) gate, and the separation of roles (each family differs from A, the judge's from the back-translator's, the second
+    judge's from both and from the first; sessions all differ). A gate whose artifacts are missing gets no entry here:
+    the caller records it `missing`. The drafter's own record ([drafter] in anchors.toml) is checked under G1."""
+    out = {g["id"]: Verdict(True) for g in c.gates if not missing_artifacts(c, g["id"])}
     brief = sha(c.file("brief.md").read_bytes()) if c.have("brief.md") else ""
-    wanted = [(g, a) for g in c.gates for a in g["artifacts"]]
-    if not c.has_rank1() and c.gate("G6"):
-        wanted.append((c.gate("G6"), "judge-2.toml"))
     fronts = {}
-    for g, a in wanted:
-        files = [p for p in c.dir.glob(a) if p.is_file()]
-        if not files:
-            v.ok = False
-            v.notes.append(f"{g['id']}: missing artifact {a}")
-        if g["kind"] != "A":
+    for g in c.gates:
+        if g["id"] not in out or g["kind"] != "A":
             continue
-        for p in files:
-            if p.parent != c.dir:
-                continue
-            fm = split_front(p.read_text())[0]
-            if fm is None:
-                v.ok = False; v.notes.append(f"{g['id']}: {p.name} has no front matter (+++ TOML +++)")
-                continue
-            miss = [k for k in FRONT_KEYS if not str(fm.get(k, "")).strip()]
-            if miss:
-                v.ok = False; v.notes.append(f"{g['id']}: {p.name} front matter lacks {', '.join(miss)}")
-                continue
-            fam = family_of(c.settings, fm["model"])
-            if fam != fm["family"]:
-                v.ok = False
-                v.notes.append(f"{g['id']}: {p.name} says family {fm['family']} but model {fm['model']} is {fam}")
-            if fm["brief"] != brief:
-                v.ok = False; v.notes.append(f"{g['id']}: {p.name} was written from another brief (hash differs)")
-            fronts[p.name] = fm
+        v = out[g["id"]]
+        names = list(g["artifacts"]) + (["judge-2.toml"] if g["id"] == "G6" and not c.has_rank1() else [])
+        for a in names:
+            for p in sorted(c.dir.glob(a)):
+                if not p.is_file() or p.parent != c.dir:
+                    continue
+                fm = split_front(p.read_text())[0]
+                if fm is None:
+                    v.ok = False; v.notes.append(f"{p.name} has no front matter (+++ TOML +++)")
+                    continue
+                miss = [k for k in FRONT_KEYS if not str(fm.get(k, "")).strip()]
+                if miss:
+                    v.ok = False; v.notes.append(f"{p.name} front matter lacks {', '.join(miss)}")
+                    continue
+                fam = family_of(c.settings, fm["model"])
+                if fam is None:
+                    v.ok = False; v.notes.append(f"{p.name}: model {fm['model']} is not listed in ratify.toml [families]")
+                elif fam != fm["family"]:
+                    v.ok = False; v.notes.append(f"{p.name} says family {fm['family']} but model {fm['model']} is {fam}")
+                if fm["brief"] != brief:
+                    v.ok = False; v.notes.append(f"{p.name} was written from another brief (hash differs)")
+                fronts[p.name] = fm
     a = c.drafter()
-    if not (a.get("family") and a.get("session") and a.get("model")):
-        v.ok = False; v.notes.append("anchors.toml [drafter] needs model, family and session")
-    elif family_of(c.settings, a["model"]) != a["family"]:
-        v.ok = False; v.notes.append(f"drafter A says family {a['family']} but model {a['model']} is {family_of(c.settings, a['model'])}")
     fams, sess = {"drafter A": a.get("family")}, {"drafter A": a.get("session")}
     for name, role in ROLES.items():
         if name in fronts:
@@ -569,14 +589,19 @@ def check_artifacts(c):
     apart = {"draft B": ["drafter A"], "back-translator": ["drafter A"], "red team": ["drafter A"],
              "judge": ["drafter A", "back-translator"], "second judge": ["drafter A", "back-translator", "judge"]}
     for role, others in apart.items():
+        v = out.get(ROLE_GATE[role])
         for o in others:
-            if role in fams and o in fams and fams[role] == fams[o]:
-                v.ok = False; v.notes.append(f"{role} and {o} are both family {fams[role]}: families must differ")
+            if v is not None and role in fams and o in fams and fams[role] and fams[role] == fams[o]:
+                v.notes.append(f"same-family: {role} and {o} are both family {fams[role]}")
+                v.status = v.status or "same-family"
     for r1 in sess:
         for r2 in sess:
-            if r1 < r2 and sess[r1] == sess[r2]:
-                v.ok = False; v.notes.append(f"{r1} and {r2} share session {sess[r1]}")
-    return v
+            if r1 < r2 and sess[r1] and sess[r1] == sess[r2]:
+                for r in (r1, r2):
+                    v = out.get(ROLE_GATE.get(r, "G1"))
+                    if v is not None:
+                        v.ok = False; v.notes.append(f"{r1} and {r2} share session {sess[r1]}")
+    return out
 
 
 def g1(c):
@@ -584,6 +609,11 @@ def g1(c):
     fail = lambda m: (setattr(v, "ok", False), v.notes.append(m))   # noqa: E731
     if not c.have("anchors.toml"):
         return Verdict(False, ["anchors.toml missing"])
+    a = c.drafter()
+    if not (a.get("family") and a.get("session") and a.get("model")):
+        fail("anchors.toml [drafter] needs model, family and session")
+    elif family_of(c.settings, a["model"]) != a["family"]:
+        fail(f"drafter A says family {a['family']} but model {a['model']} is {family_of(c.settings, a['model'])}")
     anchors, ids = c.anchor_list(), {}
     if not anchors:
         fail("anchors.toml has no [[anchor]]")
@@ -647,6 +677,9 @@ def g1(c):
             assume_only.append((cl, got))
     for cl, got in assume_only:                 # the clause must appear in the artifact of every gate its anchors bear on
         for gid in sorted({b for x in got if x in ids for b in ids[x].get("bears", [])} - {"G1"}):
+            if missing_artifacts(c, gid):
+                v.notes.append(f"assumption-only clause {cl} bears on {gid}, whose artifacts are not here yet")
+                continue
             texts = [p.read_text() for p in c.artifact_files(gid) if p.suffix in (".toml", ".md", ".lean")]
             if gid != "G1" and not any(cl in t for t in texts):
                 fail(f"assumption-only clause {cl} is not in the artifacts of {gid}")
@@ -978,31 +1011,52 @@ COSTLY = ("G3", "G4", "G5", "G2", "G6", "G7")
 
 # ------------------------------------------------------------------------------------------------- the command
 
+ORDER = CHEAP + COSTLY               # cost order; a gate runs only when its artifacts are here and G1 passed
+
+
 def ratify(c, write=True):
-    """Run the gates for one law. -> (ok, {gate: Verdict}). Writes the ledger record and, on success, MANIFEST and the
-    status line; on refusal it removes MANIFEST and resets the status line."""
-    ver = procedure_version()
+    """Run every gate that can run, each on its own artifacts. -> (ok, {gate: Verdict}); ok only when every gate of
+    the table passed (not missing, not same-family) and this file implements the procedure's version. The caller
+    writes the ledger record and, on success, MANIFEST and the status line."""
+    ver = procedure_version(c.procedure)
     if ver != c.settings["version"]:
         raise RuntimeError(f"RATIFY.md says version {ver}, ratify.toml says {c.settings['version']}")
     generate(c)
     verdicts = {}
-    art = check_artifacts(c)
-    verdicts["artifacts"] = art
-    if art.ok:
-        for gid in CHEAP:
-            verdicts[gid] = GATES[gid](c)
-    if all(x.ok for x in verdicts.values()):
-        for gid in [g["id"] for g in c.gates if g["id"] not in CHEAP]:
-            fn = GATES.get(gid)
-            verdicts[gid] = fn(c) if fn else Verdict(False, [f"{gid} is in RATIFY.md but ratify.py has no such gate"])
-    else:
-        verdicts["not-run"] = Verdict(True, ["the gates that run things were not run: fix the artifacts first"])
+    present = check_artifacts(c)
+    table = [g["id"] for g in c.gates]
+    for gid in [g for g in ORDER if g in table] + [g for g in table if g not in ORDER]:
+        miss = missing_artifacts(c, gid)
+        if miss:
+            verdicts[gid] = Verdict(False, [f"missing artifact {a}" for a in miss], "missing")
+            continue
+        art = present[gid]
+        if not art.ok:
+            verdicts[gid] = art
+            continue
+        if gid != "G1" and verdicts.get("G1", Verdict(False)).state != "pass":
+            verdicts[gid] = Verdict(False, ["not run: G1 (provenance) has not passed"], "not-run")
+            continue
+        fn = GATES.get(gid)
+        v = fn(c) if fn else Verdict(False, [f"{gid} is in RATIFY.md but ratify.py has no such gate"])
+        v.notes = art.notes + v.notes
+        if v.ok and art.status:
+            v.status = art.status
+        verdicts[gid] = v
     if c.settings["version"] != IMPLEMENTS:
         verdicts["procedure"] = Verdict(False, [
             f"ilk ratify implements procedure v{IMPLEMENTS} and the procedure is v{c.settings['version']}: the verdicts "
             f"here are v{IMPLEMENTS} checks, and no law is ratified until ratify.py has what RATIFY-LOG.md lists"])
-    ok = all(x.ok for k, x in verdicts.items() if k != "not-run") and all(g["id"] in verdicts for g in c.gates)
+    ok = all(v.state == "pass" for v in verdicts.values()) and all(g in verdicts for g in table)
     return ok, verdicts
+
+
+def earned(verdicts):
+    """The ladder (labels.toml, RATIFY.md): ratified when every gate passed, cross-checked when G1 and G3 did."""
+    st = {k: v.state for k, v in verdicts.items()}
+    if all(s == "pass" for s in st.values()):
+        return "ratified"
+    return "cross-checked" if st.get("G1") == "pass" and st.get("G3") == "pass" else "draft"
 
 
 def record(c, ok, verdicts, ev):
@@ -1010,10 +1064,11 @@ def record(c, ok, verdicts, ev):
     prog = SimpleNamespace(root=root, name=c.name)
     led = c.ilk.load_ledger(prog)
     led["cells"][ledger_key(c)] = {
-        "status": "pass" if ok else "fail", "procedure": c.settings["version"], "inputs": sha(manifest_text(c)),
-        "evidence": ev,
+        "status": "pass" if ok else ("fail" if any(v.state == "fail" for v in verdicts.values()) else "incomplete"),
+        "label": earned(verdicts), "procedure": c.settings["version"], "implements": IMPLEMENTS,
+        "inputs": sha(manifest_text(c)), "evidence": ev,
         "checked": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-        "gates": {k: {"status": "pass" if v.ok else "fail", "notes": v.notes} for k, v in verdicts.items()}}
+        "gates": {k: {"status": v.state, "notes": v.notes} for k, v in verdicts.items()}}
     c.ilk.save_ledger(prog, led)
 
 
@@ -1030,7 +1085,7 @@ def run(pkg, cols, ilkmod, settings_path=None, gates_path=None):
         if not (pkgp / "laws" / f"{col}{EXT}").is_file():
             print(f"ilk ratify: no formal law laws/{col}{EXT}", file=sys.stderr)
             return 2
-        c = Ctx(pkgp, col, settings, gates, ilkmod)
+        c = Ctx(pkgp, col, settings, gates, ilkmod, gates_path)
         try:
             ok, verdicts = ratify(c)
         except RuntimeError as e:
@@ -1038,7 +1093,7 @@ def run(pkg, cols, ilkmod, settings_path=None, gates_path=None):
             return 2
         label = f"{c.name}:{col}"
         for k, vd in verdicts.items():
-            print(f"  {k}: " + ("gate passed" if vd.ok else "REFUSED") if k != "not-run" else f"  {k}")
+            print(f"  {k}: {vd.state}")
             for n in vd.notes:
                 print(f"        {n}")
         body = law_body(c.law.read_text())
@@ -1056,11 +1111,13 @@ def run(pkg, cols, ilkmod, settings_path=None, gates_path=None):
                 mf.unlink()
             c.law.write_text(UNRATIFIED + "\n" + body)
             record(c, False, verdicts, "")
-            print(f"ratify: {label} not ratified: at least one gate refused")
-            rc = 1
-        lab, note = law_label(c.pkg, col, settings)
-        missing = [r for r in LADDER if r != lab.split()[0]
-                   and LADDER.index(r) > LADDER.index(lab.split()[0])]
+            refused = [k for k, v in verdicts.items() if v.state == "fail"]
+            open_ = [f"{k} {v.state}" for k, v in verdicts.items() if v.state not in ("pass", "fail")]
+            print(f"ratify: {label} not ratified" + (f": refused by {', '.join(refused)}" if refused else "")
+                  + (f"; not passed yet: {', '.join(open_)}" if open_ else ""))
+            rc = max(rc, 1 if refused else 3)
+        lab, note = law_label(c.pkg, col, settings, c.gates)
+        missing = [r for r in LADDER if LADDER.index(r) > LADDER.index(lab.split()[0])]
         print(f"ratify: {label} highest label earned: {lab}" + (f" ({note})" if note else "")
               + (f" · missing: {', '.join(missing)}" if missing else ""))
     return rc
