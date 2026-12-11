@@ -628,7 +628,11 @@ class Driver:
         cmd = self.runner_cmd() + ["run", "--spec", str(work / "spec.json"), "--root", str(self.D / "streams"),
                                    "--ckpt", str(ck), "--status", str(status), "--receipts", str(self.D / "receipts" / "aborts")]
         same_solver = commit_ok(claim.get("commit"), accepted_commits())     # never resume across solver versions
-        if resume and ck.exists() and claim.get("host") == self.host and attempts > 0 and same_solver:
+        pk = it.get("parked") or {}
+        parked_ok = pk.get("host") == self.host and commit_ok(pk.get("commit"), accepted_commits())
+        if parked_ok and ck.exists():
+            resume, same_solver, attempts = True, True, max(attempts, 1)     # parked for scheduling: continue it
+        if resume and ck.exists() and (claim.get("host") == self.host or parked_ok) and attempts > 0 and same_solver:
             cmd.append("--resume")
         else:
             self.set_aside(run)                       # no own checkpoint to resume from: start clean, keep old copies
@@ -1036,6 +1040,23 @@ def print_status(cfg):
 
 # ------------------------------------------------------------------------------------------------- plan, start, stop
 
+def park(cfg, run):
+    """Move RUN to the end of the queue for scheduling (not its outcome): its claim is released, the item is pinned to
+    the host that holds its checkpoint and resumes from it there later. Not an exclusion, not a retry. Then SIGTERM
+    its runner on that host (it checkpoints and exits 75)."""
+    st = State(cfg)
+    q = st.queue()
+    c = read_json(st.d / "claims" / f"{run}.json", {})
+    it = next(x for x in q if x["run"] == run)
+    host = c.get("host") or it.get("host")
+    q = [x for x in q if x["run"] != run] + [dict(it, host=host, prio=max(x["prio"] for x in q) + 1,
+                                                  parked={"host": host, "commit": c.get("commit"), "t": now(),
+                                                          "why": "moved to the end for scheduling, resumes from its checkpoint"})]
+    atomic_json(st.d / "queue.json", {"generated": now(), "items": q})
+    st.release(run)
+    print(f"parked {run}: end of the queue, pinned to {host}; runner pid there: {c.get('runner_pid')}")
+
+
 def write_plan(cfg, test_queue=None):
     st = State(cfg)
     if test_queue:
@@ -1051,6 +1072,8 @@ def write_plan(cfg, test_queue=None):
             raise SystemExit(f"plan: {it['run']} not in the campaign grids: {bad}")
     extra = [it for r, it in old.items() if r not in {x["run"] for x in items} and it.get("category") in ("refine", "survivor")
              and it.get("block") == "Q6"]                                       # keep the refinement rules' items only
+    parked = {r: it for r, it in old.items() if it.get("parked")}
+    items = [x for x in items if x["run"] not in parked] + list(parked.values())  # parked runs stay at the end
     atomic_json(st.d / "queue.json", {"generated": now(), "campaign_sha256": cfg["_sha256"], "items": items + extra})
     print(f"queue: {len(items)} planned + {len(extra)} kept; {len(st.results())} results, {len(st.claims())} claims kept")
 
@@ -1092,6 +1115,8 @@ def main(argv=None):
     s = sub.add_parser("plan")
     s.add_argument("--test-queue")
     sub.add_parser("cycle")
+    s = sub.add_parser("park")
+    s.add_argument("run")
     s = sub.add_parser("driver")
     s.add_argument("host")
     s = sub.add_parser("rpc")
@@ -1125,6 +1150,8 @@ def main(argv=None):
         write_plan(cfg, a.test_queue)
     elif a.cmd == "cycle":
         cycle(cfg)
+    elif a.cmd == "park":
+        park(cfg, a.run)
     elif a.cmd == "driver":
         return Driver(cfg, a.host).loop()
     return 0
