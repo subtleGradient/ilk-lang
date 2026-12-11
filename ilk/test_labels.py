@@ -175,9 +175,12 @@ class Status(unittest.TestCase):
             labels.run_status(REPO / "proto" / "mayaz.ilk", out)
         text = out.getvalue()
         self.assertIn("nothing was run", text)
-        self.assertRegex(text, r"mayaz:bias/aarch64@\S+\s+(sampled|built)")
-        self.assertIn("earns nothing", text)                  # the bias placeholder proof
-        self.assertNotRegex(text, r"(?m)^  \S+\s+(footprint-)?proved")   # no cell leads with a proof label
+        # the real state since 2026-12-10: bias/aarch64 has a checked footprint proof of law_aarch64 (a draft law),
+        # and nothing has a functional proof
+        self.assertRegex(text, r"mayaz:bias/aarch64@\S+\s+footprint-proved · missing: .*\bproved\b")
+        self.assertRegex(text, r"bias/aarch64\s+lean pass · earns proof-footprint")
+        self.assertNotRegex(text, r"(?m)^  \S+\s+proved")    # no cell leads with the functional label
+        self.assertNotRegex(text, r"(?m)^  mayaz:(?!bias/aarch64@)\S+\s+footprint-proved")   # and only bias/aarch64 has a proof
 
     def test_a_bounded_record_shows_as_bounded(self):
         rec = {"status": "pass", "hash": "h", "evidence": ["rand 1: x"],
