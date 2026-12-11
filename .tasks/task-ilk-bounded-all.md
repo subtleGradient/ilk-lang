@@ -36,7 +36,7 @@ The text is added to the lane only after the bounded domains are committed.
 
 ## Evidence (2026-12-11)
 
-**Started 07:42:04 EST at 47,776 generated tokens; ended 10:12:56 at about 159,992** (session `ses_d9c09ed9dffe6xGB1ZSrp3KHIE`, which did `colscale` before).
+**Started 07:42:04 EST at 47,776 generated tokens; ended 10:36 at about 163,700** (session `ses_d9c09ed9dffe6xGB1ZSrp3KHIE`, which did `colscale` before).
 
 **Reached: `bounded`** for `common:{expneg,gelu,softmax}` and `mayaz:{ln,rope,geglu}`, all `/aarch64@darwin-arm64`. Missing: `golden`,
 `footprint-proved`, `proved`, and `swept` for all but `expneg` and `gelu`.
