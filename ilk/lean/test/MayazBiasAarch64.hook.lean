@@ -25,7 +25,8 @@ def bias_machine_law : Prop :=
     let sp := s₀.sp.toNat
     let pos : Nat → Int := fun i => (s₀.wordAt (posA + 4 * i)).toInt
     let seg : Nat → Int := fun i => (s₀.wordAt (segA + 4 * i)).toInt
-    mayaz.bias.pre bg bl posA segA L Lq ld sp pos →
-      mayaz.bias.footprint bg bl posA segA L Lq ld sp (loaded log) (stored log) s₀.byteAt s₁.byteAt ∧
+    mayaz.bias.pre bg bl posA segA L Lq ld pos →
+    mayaz.bias.pre_aarch64 bg bl posA segA L Lq ld sp →
+      mayaz.bias.footprint bg bl posA segA L Lq ld sp (8 * Lq) (loaded log) (stored log) s₀.byteAt s₁.byteAt ∧
       mayaz.bias.functional bg bl L Lq ld pos seg s₁.wordAt ∧
       mayaz.bias.returns s₀.xn s₁.xn s₀.dn s₁.dn sp s₁.sp.toNat s₁.pc.toNat

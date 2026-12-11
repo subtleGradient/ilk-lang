@@ -70,9 +70,11 @@ Conventions this file defines (RATIFY.md does not fix them; fold them into it wh
   reach.toml     G3(c). `command` runs rank 2's golden check with ILK_REACH_SOURCE (a mutated copy of one rank-2
                  source) and ILK_REACH_ANCHOR (the original's path) in the environment: exit 0 golden holds (the
                  mutant survives), 1 golden fails (killed), other: broken. Mutated: every rank-2 `.py` anchor except
-                 hooks.py, or `[[source]] anchor functions` to name the top-level functions (a drafter's choice the
-                 summary prints). Mutants (Python ast): < <= > >= == != swapped, and/or swapped, an and/or operand
-                 dropped, int literals ±1, if/else branches swapped. `[[survivor]] id clause`: every survivor names
+                 hooks.py, or `[[source]] anchor functions` to name the functions, nested ones too (a drafter's choice
+                 the summary prints; hooks.py is mutated when a [[source]] names it). A chosen function brings the
+                 module constants it reads (`WIN = 64`). Mutants (Python ast): < <= > >= == != swapped, and/or and
+                 & / | swapped, an operand of one dropped (NumPy writes its ∧ ∨ as & |), int literals ±1, if/else
+                 branches swapped. `[[survivor]] id clause` (id: reach_ids): every survivor names
                  the clause stating the same thing; that clause becomes reference-only and must cite an assume anchor.
   pre.toml       `[[witness]] pred args`; `[capture] command` prints JSON lines `{"pred", "args", "sizes": {name: n}}`
                  (real calls) and `[capture] ends = {name = [lo, hi]}` for every `int` argument of the column: some
@@ -107,10 +109,13 @@ Conventions this file defines (RATIFY.md does not fix them; fold them into it wh
                  succeeded or a claim stands) is written to history/<gate>-<inputs hash>.toml; while one exists for
                  the gate's current inputs (G2: brief.md; G6: the stripped law and sentences; G7: brief and law), the
                  gate is refused, so a new artifact cannot shop for a pass.
+  other hosts    an anchor the host that ran the gates could not read (a file outside the repo) has no hash there; the
+                 ledger record lists it in `unread`. A host that can read it does not call the record stale for that:
+                 the verdicts never used the file. (The other way round, the record is stale.)
   MANIFEST       also `procedure:RATIFY.md` and `procedure:ratify.toml`. A later procedure change does not void a
                  ratification; it shows `ratified v<old> (current v<new>)` (RATIFY.md, "Learning").
-  commands       `{dir}` `{law}` `{pkg}` expand to the .ratify folder, the law file and the package; run from the repo
-                 root with ILK_PKG, ILK_COL, ILK_LAW in the environment, after IlkLean is built (Ctx.lean_ready).
+  commands       `{dir}` `{law}` `{pkg}` `{python}` expand to the .ratify folder, the law file, the package and the
+                 Python running this (the one with NumPy; plain python3 may have none); run from the repo root with ILK_PKG, ILK_COL, ILK_LAW in the environment, after IlkLean is built (Ctx.lean_ready).
 Not implemented (so IMPLEMENTS stays 1, and no law is stamped v2): G5(a) places the outputs by `ilk`'s own memory
 layout for the signature (the word function and cells still come from mutants.toml), and the rejection witnesses of
 law Props without arguments (law_<T> over the run) are not stated by the tool, only reported."""
@@ -126,6 +131,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -472,7 +478,8 @@ class Ctx:
 
     # -- running things
     def sub(self, cmd):
-        return (cmd.replace("{dir}", str(self.dir)).replace("{law}", str(self.law)).replace("{pkg}", str(self.pkg)))
+        return (cmd.replace("{dir}", str(self.dir)).replace("{law}", str(self.law)).replace("{pkg}", str(self.pkg))
+                .replace("{python}", sys.executable))
 
     def lean_ready(self, required=True):
         """Build the IlkLean library once per case -> (lake, env with lake on PATH), or (None, environ) when Lean
@@ -681,7 +688,8 @@ def check_anchor(c, a):
         if not p.is_file():
             return 3, "", [f"{i}: said {a['said']}: no such file"], []
         text = p.read_text()
-        if a["quote"] not in text:
+        # a mandatory span comes from ilk's parse of spec.ilk, which joins wrapped lines: compare it by words
+        if a["quote"] not in text and not (a.get("mandatory") and norm(a["quote"]) in norm(text)):
             fails.append(f"{i}: the quote does not occur verbatim in {f}")
         if not a.get("mandatory"):
             lines = text.splitlines()
@@ -781,6 +789,16 @@ def anchor_hashes(c):
     return {i: v[1] for i, v in c.checked().items() if i}
 
 
+def unread_anchors(lines):
+    """The anchors of manifest_lines with no hash: files the host that wrote the lines could not read."""
+    return sorted(k for k, ln in lines.items() if k.startswith("anchor:") and ln == f"  {k}")
+
+
+def as_read_by(lines, unread):
+    """`lines` as the host that could not read the anchors `unread` would have written them."""
+    return {k: (f"  {k}" if k in unread else ln) for k, ln in lines.items()}
+
+
 def manifest_lines(c):
     """The MANIFEST of the law and its artifacts, as {path: line}, in the `sha256sum` format (package-relative paths;
     anchors as `anchor:<id>`, the procedure files as `procedure:<name>`)."""
@@ -801,8 +819,8 @@ def manifest_lines(c):
     return {k: f"{rows[k]}  {k}" for k in sorted(rows)}
 
 
-def manifest_text(c):
-    return "\n".join(manifest_lines(c).values()) + "\n"
+def manifest_text(c, unread=()):
+    return "\n".join(as_read_by(manifest_lines(c), unread).values()) + "\n"
 
 
 def evidence(c):
@@ -842,6 +860,7 @@ def law_label(pkg, col, settings=None, gates=None, procedure=None, settings_path
         mf = c.file("MANIFEST")
         stored = mf.read_text() if mf.is_file() else None
         old = {ln.split("  ", 1)[1]: ln for ln in stored.splitlines() if "  " in ln} if stored else None
+        cur = as_read_by(cur, unread_anchors(old or {}))
         changed = sorted({k for k in set(old or {}) | set(cur) if (old or {}).get(k) != cur.get(k)})
         proc = [k for k in changed if k.startswith("procedure:")]
         changed = [k for k in changed if not k.startswith("procedure:")]
@@ -859,7 +878,7 @@ def law_label(pkg, col, settings=None, gates=None, procedure=None, settings_path
             return f"ratified v{ver}", ("" if ver == now and not proc else f"(current v{now})")
     elif first.startswith("-- status: RATIFIED"):
         why = "old status form: run ilk ratify"
-    if rec and rec.get("inputs") == sha(manifest_text(c)):
+    if rec and rec.get("inputs") == sha(manifest_text(c, rec.get("unread", ()))):
         gates = rec.get("gates", {})
         done = {g for g, v in gates.items() if v.get("status") == "pass"}
         missing = [g + ("" if gates.get(g, {}).get("status", "missing") == "missing" else f" ({gates[g]['status']})")
@@ -1327,14 +1346,43 @@ def g3(c):
 PY_SWAP = {ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt, ast.Eq: ast.NotEq, ast.NotEq: ast.Eq}
 
 
+BITOPS = (ast.BitAnd, ast.BitOr)
+
+
+def module_constants(tree):
+    """{name: its value node} of the module-level assignments; `A, B = 1, 2` gives each name its own element."""
+    out = {}
+    for node in tree.body:
+        targets = node.targets if isinstance(node, ast.Assign) else [node.target] if isinstance(node, ast.AnnAssign) else []
+        for t in targets:
+            if isinstance(t, ast.Name) and node.value is not None:
+                out[t.id] = node.value
+            elif isinstance(t, (ast.Tuple, ast.List)):
+                each = isinstance(node.value, (ast.Tuple, ast.List)) and len(node.value.elts) == len(t.elts)
+                out.update({x.id: node.value.elts[i] if each else node.value for i, x in enumerate(t.elts)
+                            if isinstance(x, ast.Name)})
+    return out
+
+
+def py_chosen(tree, functions):
+    """(functions not found, names of the module constants read, ids of the nodes to mutate) for [[source]] functions:
+    each function of that name at any depth, and the module constants it reads, through other constants too."""
+    roots = [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name in functions]
+    consts, read, todo = module_constants(tree), [], list(roots)
+    inside = set()
+    while todo:
+        for n in ast.walk(todo.pop()):
+            inside.add(id(n))
+            if isinstance(n, ast.Name) and n.id in consts and n.id not in read:
+                read.append(n.id)
+                todo.append(consts[n.id])
+    return sorted(set(functions) - {n.name for n in roots}), sorted(read), inside
+
+
 def py_sites(tree, functions=None):
-    """[(node index in ast.walk order, kind, lineno, col)] of the mutation sites, inside `functions` when given."""
-    inside = None
-    if functions:
-        inside = set()
-        for node in tree.body:
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in functions:
-                inside |= {id(n) for n in ast.walk(node)}
+    """[(node index in ast.walk order, kind, lineno, col)] of the mutation sites, only those `functions` chooses
+    (py_chosen) when given."""
+    inside = py_chosen(tree, functions)[2] if functions else None
     out = []
     for k, n in enumerate(ast.walk(tree)):
         if inside is not None and id(n) not in inside:
@@ -1345,6 +1393,10 @@ def py_sites(tree, functions=None):
         elif isinstance(n, ast.BoolOp):
             out.append((k, "andor", *pos))
             out += [(k, f"drop{j}", *pos) for j in range(len(n.values))]
+        elif isinstance(n, ast.BinOp) and isinstance(n.op, BITOPS):       # a | b | c nests: drop one operand, not a chain
+            out.append((k, "bitandor", *pos))
+            out += [(k, f"bitdrop{j}", *pos) for j, x in enumerate((n.left, n.right))
+                    if not (isinstance(x, ast.BinOp) and type(x.op) is type(n.op))]
         elif isinstance(n, ast.Constant) and type(n.value) is int:
             out += [(k, "inc", *pos), (k, "dec", *pos)]
         elif isinstance(n, ast.IfExp) or (isinstance(n, ast.If) and n.orelse):
@@ -1360,6 +1412,10 @@ def py_mutant(src, k, kind):
         n.ops[j] = PY_SWAP[type(n.ops[j])]()
     elif kind == "andor":
         n.op = ast.Or() if isinstance(n.op, ast.And) else ast.And()
+    elif kind == "bitandor":
+        n.op = ast.BitOr() if isinstance(n.op, ast.BitAnd) else ast.BitAnd()
+    elif kind.startswith("bitdrop"):
+        n.left = n.right = n.right if kind == "bitdrop0" else n.left      # x | x is x: the other operand is dropped
     elif kind.startswith("drop"):
         j = int(kind[4:])
         rest = n.values[:j] + n.values[j + 1:]
@@ -1373,6 +1429,17 @@ def py_mutant(src, k, kind):
     return ast.unparse(ast.fix_missing_locations(tree)) + "\n"
 
 
+def reach_ids(aid, sites):
+    """[(mutant id, node index, kind)]: the id is `<anchor>:<line>:<col>:<kind>`. Nested operators start at one column
+    (`a & b & c`), so a repeated id gets `~2`, `~3`... outermost first: one entry of reach.toml names one mutant."""
+    seen, out = {}, []
+    for k, kind, line, col in sites:
+        mid = f"{aid}:{line}:{col}:{kind}"
+        seen[mid] = seen.get(mid, 0) + 1
+        out.append((mid + (f"~{seen[mid]}" if seen[mid] > 1 else ""), k, kind))
+    return out
+
+
 def reach(c, v):
     """G3(c): every mutant of rank 2's own source runs rank 2's golden check; survivors name their clause."""
     rt = c.toml("reach.toml")
@@ -1383,17 +1450,29 @@ def reach(c, v):
     chosen = {s.get("anchor"): s.get("functions") for s in rt.get("source", [])}
     srcs = []
     for a in c.anchor_list():
-        if c.rank(a.get("id")) != 2 or not str(a.get("path", "")).endswith(".py") or Path(a["path"]).name == "hooks.py":
+        if c.rank(a.get("id")) != 2 or not str(a.get("path", "")).endswith(".py"):
             continue
-        if chosen and a["id"] not in chosen:
+        if a["id"] not in chosen if chosen else Path(a["path"]).name == "hooks.py":
             continue
         srcs.append((a["id"], (c.pkg / a["path"]).resolve(), chosen.get(a["id"])))
+    said, wrong = [], []
+    for aid, path, funcs in srcs:
+        lost, consts, _ = py_chosen(ast.parse(path.read_text()), funcs or [])
+        if lost:
+            wrong.append(f"reach: {aid} has no function {', '.join(lost)} (reach.toml [[source]] functions)")
+        said.append(f"{aid} {', '.join(funcs or ['(all)'])}" + (f" with {', '.join(consts)}" if consts else ""))
+    for k in sorted(set(map(str, chosen)) - {a for a, *_x in srcs}):
+        wrong.append(f"reach: reach.toml [[source]] anchor {k} is not a rank-2 .py anchor")
+    for w in wrong:
+        v.fail(w)
+    if wrong:
+        return
     if chosen:
-        v.notes.append("reach mutates only what reach.toml [[source]] chose: "
-                       + "; ".join(f"{k} {', '.join(f or ['(all)'])}" for k, f in chosen.items()))
+        v.notes.append("reach mutates only what reach.toml [[source]] chose: " + "; ".join(said))
     if not srcs:
         v.fail("reach: no rank-2 .py source to mutate (anchor the reference's sources)")
         return
+    t0 = time.monotonic()
     base = c.run_cmd(cmd)
     if base.returncode != 0:
         v.fail(f"reach: rank 2's golden check fails on the unmutated sources (exit {base.returncode})")
@@ -1401,8 +1480,8 @@ def reach(c, v):
     jobs = []
     for aid, path, funcs in srcs:
         src = path.read_text()
-        for k, kind, line, col in py_sites(ast.parse(src), funcs):
-            jobs.append((f"{aid}:{line}:{col}:{kind}", aid, path, src, k, kind))
+        for mid, k, kind in reach_ids(aid, py_sites(ast.parse(src), funcs)):
+            jobs.append((mid, aid, path, src, k, kind))
 
     def one(job):
         mid, aid, path, src, k, kind = job
@@ -1439,7 +1518,7 @@ def reach(c, v):
     if stale:
         v.notes.append(f"reach: reach.toml lists {len(stale)} survivor(s) that no longer survive: {', '.join(stale[:3])}")
     v.notes.append(f"reach: {len(jobs)} rank-2 mutants, {killed} killed by the golden check, {len(surv)} survived, "
-                   f"{broken} broke the check")
+                   f"{broken} broke the check; {time.monotonic() - t0:.0f}s, 4 at a time")
 
 
 def g4(c):
@@ -2003,7 +2082,7 @@ def record(c, ok, verdicts, ev):
     led["cells"][ledger_key(c)] = {
         "status": "pass" if ok else ("fail" if any(v.state == "fail" for v in verdicts.values()) else "incomplete"),
         "label": earned(verdicts), "procedure": c.settings["version"], "implements": IMPLEMENTS,
-        "inputs": sha(manifest_text(c)), "evidence": ev,
+        "inputs": sha(manifest_text(c)), "unread": unread_anchors(manifest_lines(c)), "evidence": ev,
         "checked": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "gates": {k: {"status": v.state, "notes": v.notes} for k, v in verdicts.items()}}
     c.ilk.save_ledger(prog, led)

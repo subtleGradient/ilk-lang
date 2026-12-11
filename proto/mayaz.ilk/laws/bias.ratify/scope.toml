@@ -1,0 +1,78 @@
+# G3's scope for mayaz:bias: what xcheck.py runs. The exhaustive part is the [[grid]] list: for each entry, every L and Lq
+# of it with L ≤ Lq, and every (pos, seg) in pos × seg for each of the L tokens. A mask cell depends on two tokens, their
+# slots and L, so the first grid (2 tokens, the wide value sets) holds every pair of values. The second puts every single
+# value beside padding. The others add tokens and slots over a few values. Size is set by cost: G5 runs all of it once per
+# mutant of the law.
+
+[sets]
+L = [0, 1, 2, 3, 4, 5]
+Lq = [0, 1, 2, 3, 4, 5, 8]             # not only multiples of 4: that limit is the aarch64 cell's (pre_aarch64)
+ld = [4, 5, 7, 9]                      # the row stride only `functional` uses; never equal to every Lq
+# 64 ± 1, 65 ± 1 and their doubles as distances from 0, 1 and 2; the top of the domain (pos < 2^30), and 64 below it
+pos = [0, 1, 2, 3, 4, 5, 63, 64, 65, 66, 127, 128, 129, 130, 1073741758, 1073741759, 1073741760, 1073741822, 1073741823]
+seg = [-2147483648, -2, -1, 0, 1, 2, 3, 2147483647]
+pos_few = [0, 1, 65]
+seg_few = [-1, 0, 1, 2]
+pos_two = [0, 65]
+seg_three = [0, 1, 2]
+seg_two = [0, 1]
+
+[[grid]]
+L = [2]
+Lq = [2]
+pos = "pos"
+seg = "seg"
+
+[[grid]]
+L = [0, 1]
+Lq = [0, 1, 2, 3, 4, 5]
+pos = "pos"
+seg = "seg"
+
+[[grid]]
+L = [2, 3]
+Lq = [2, 3, 4, 5]
+pos = "pos_few"
+seg = "seg_few"
+
+[[grid]]
+L = [4]
+Lq = [4, 5, 8]
+pos = "pos_two"
+seg = "seg_three"
+
+[[grid]]
+L = [5]
+Lq = [5]
+pos = "pos_two"
+seg = "seg_two"
+
+# `functional` itself, with rank 2's masks written into memory by rows of ld floats (ilk's layout of bg[Lq, ld]).
+[functional]
+L = [0, 1, 2, 3]
+Lq = [1, 3, 4, 5]
+ld = [4, 5, 7, 9]                      # only ld ≥ Lq, as pre asks
+pos = "pos_two"
+seg = "seg_few"
+
+[domain]
+L = [0, 1073741823]
+Lq = [0, 1073741823]
+ld = [0, 1073741823]
+pos = [0, 1073741823]                  # pre.1: 0 ≤ pos < 2^30
+
+[sizes]
+L = "L"
+Lq = "Lq"
+ld = "ld"
+
+[exempt]                               # literals that no argument of the reference ever meets
+"8" = "d8: first callee-saved vector register (`returns`); bytes of scratch per row (`pre_aarch64`)"
+"15" = "d15: last callee-saved vector register (`returns`)"
+"16" = "stack alignment (`pre_aarch64`)"
+"18" = "x18: first preserved register (`returns`)"
+"30" = "x30: the link register (`returns`)"
+"32" = "width of a mask word (BitVec 32)"
+
+[rank2]
+ledger = ["mayaz:decide/c99@linux-x86_64", "mayaz:decide/c99@linux-aarch64", "mayaz:decide/c99@darwin-arm64"]

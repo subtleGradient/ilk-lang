@@ -10,7 +10,7 @@ Blocker ID: `task-needs-attention-2026-12-09`
 
   **Law:** [proto/mayaz.ilk/laws/bias.ilk.lean](../../proto/mayaz.ilk/laws/bias.ilk.lean) (status UNRATIFIED).
   What it claims:
-  1. `maskBias` is `mask_bias` as IEEE bit patterns (`0x00000000` or `0xFF800000`); [bias_xcheck.py](../../proto/mayaz.ilk/laws/bias_xcheck.py)
+  1. `maskBias` is `mask_bias` as IEEE bit patterns (`0x00000000` or `0xFF800000`); [bias.ratify/xcheck.py](../../proto/mayaz.ilk/laws/bias.ratify/xcheck.py)
      shows they agree bit for bit on the `\ev` cases and 30 edge cases.
   2. Functional: every cell in rows and columns `< Lq` of `bg` and `bl` equals `maskBias` (padding columns
      `L ..< Lq` included); columns `Lq ..< ld` are not written.

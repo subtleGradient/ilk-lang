@@ -95,7 +95,9 @@ passing golden record ties it to rank 1", but a pass is one bit, not a measure. 
 rank 2 everywhere), G5b (mutants are killed by rank 2, which is circular), and escalation (rank 2 outranks the
 user's words even where rank 1 is silent). *On bias:* the table above. `padSeg … -1`, the self-edge `m = j ∨`, and
 `0 ≤ s m` on negative segments rest on a reference written by the law's own model family from the same ONNX file.
-"Padding sees only itself" is a package decision (it avoids an all `−∞` row), not an upstream fact. *Amendment:*
+"Padding sees only itself" is a package decision (it avoids an all `−∞` row), not an upstream fact. (Corrected 2026-12-10,
+[bias-crosscheck](task-lawdd-bias-crosscheck.md): it is an upstream fact. The ONNX graph computes the mask with the
+self-edge, and `render.collate` pads with segment −1. The golden items do not show it, which is what was measured here.) *Amendment:*
 G3(c) reach: rank-2 mutants run rank 2's golden check; a survivor makes its clause reference-only, which is treated
 as assumption-only, and rank 2 outranks rank 3 only where rank 1 reaches. **Applied.**
 
