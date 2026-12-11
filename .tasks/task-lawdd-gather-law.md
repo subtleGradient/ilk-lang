@@ -21,3 +21,13 @@ a home; otherwise restate it and record the cost. Add a NumPy cross-check like `
 
 Note the start and end time in Evidence. Done when both files type-check under `ilk prove` on tosh, the cross-check passes, and
 a wrong stride (`ldx` for `ldy`) is caught by it.
+
+## Note from the ABI lane (2026-12-11)
+
+The shape of `law_aarch64` is settled in [bias's](../proto/mayaz.ilk/laws/bias.aarch64.ilk.lean), and its shared parts
+are in [Abi.lean](../ilk/lean/IlkLean/A64/Abi.lean): `events`, `respectsStack`, `holdsFrame`, `stackRoom`,
+`outsideStack`, `untagged`, `returnsAapcs64`. `gather` has no frame: use `stackRoom limit sp 0`, `outsideStack` for
+`x`, `y` and `cols`, `respectsStack limit (events …)`, and leave `holdsFrame` out. `within`, `disjoint` and `inCells`
+were not given a shared home (a law helper needs another family's review): restate the ones you need. Copy the four
+`a64-…` assumption anchors from [bias.ratify/anchors.toml](../proto/mayaz.ilk/laws/bias.ratify/anchors.toml).
+
