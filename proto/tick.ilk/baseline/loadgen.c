@@ -56,6 +56,7 @@ static int64_t now_us(void) { struct timespec t; clock_gettime(CLOCK_REALTIME, &
 static int64_t mono_ms(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1000LL + t.tv_nsec / 1000000; }
 
 static long n_target, n_open, n_streaming, n_failed, n_dropped, n_badstatus;
+static long to_conn, to_hdr;
 static long err_refused, err_timeout, err_addr, err_emfile, err_other, rd_err;
 static int window_on;
 static long long srv_clients_max;
@@ -244,7 +245,7 @@ int main(int argc, char **argv) {
             static int64_t sw; if (nowm - sw > 1000) { sw = nowm;
                 for (long i = 0; i < next_open; i++) { Client *c = &cl[i];
                     if ((c->state == S_CONNECTING || c->state == S_HEADERS) && (uint32_t)(nowm - t_start_ms) - c->t0 > 20000) {
-                        fail_connect(c, ETIMEDOUT); } } } }
+                        if (c->state == S_CONNECTING) to_conn++; else to_hdr++; fail_connect(c, ETIMEDOUT); } } } }
         int64_t busy0 = now_us();
         int to = (next_open < n_target) ? 1 : 20;
         if (phase >= 2) { int64_t left = (phase == 2 ? win_open : win_close) - busy0; int64_t ms = left / 1000; if (ms < to) to = ms < 0 ? 0 : (int)ms; }
@@ -284,19 +285,19 @@ int main(int argc, char **argv) {
     long lost = n_target - n_streaming;
     int intact = (lost == 0 && n_dropped == 0 && short_clients == 0 && hist_n);   /* nobody lost, every update delivered */
     int held = (intact && p99 <= p99lim * 1000);                                    /* ... and on time */
-    fprintf(stderr, "N=%ld streaming=%ld failed=%ld (refused %ld timeout %ld addr %ld emfile %ld other %ld) dropped=%ld short=%ld\n"
+    fprintf(stderr, "N=%ld streaming=%ld failed=%ld (refused %ld timeout %ld [in connect %ld, awaiting headers %ld] addr %ld emfile %ld other %ld) dropped=%ld short=%ld\n"
         "updates/client min %ld avg %.2f max %ld (want %d); lateness ms p50 %.2f p90 %.2f p99 %.2f p99.9 %.2f max %.2f (min %.2f)\n"
         "server cpu %.1f%% rss %ld kB (idle %ld, peak %ld, hwm %ld); gen cpu %.1f%% busy_max %.1f ms; verdict %s\n",
-        n_target, n_streaming, n_failed, err_refused, err_timeout, err_addr, err_emfile, err_other, n_dropped, short_clients,
+        n_target, n_streaming, n_failed, err_refused, err_timeout, to_conn, to_hdr, err_addr, err_emfile, err_other, n_dropped, short_clients,
         cnt_s ? min_upd : 0, cnt_s ? sum_upd / cnt_s : 0, max_upd, window_s, p50 / 1e3, p90 / 1e3, p99 / 1e3, p999 / 1e3,
         late_max == INT64_MIN ? -1 : late_max / 1e3, late_min == INT64_MAX ? -1 : late_min / 1e3,
         srv_cpu, srv_rss1, rss_idle, srv_rss_peak, srv_hwm1, gen_cpu, busy_max / 1e3, held ? "HELD" : intact ? "INTACT-BUT-LATE" : "BROKEN");
-    printf("RESULT {\"n\":%ld,\"streaming\":%ld,\"failed\":%ld,\"refused\":%ld,\"timeout\":%ld,\"addr\":%ld,\"emfile\":%ld,\"other_err\":%ld,"
+    printf("RESULT {\"n\":%ld,\"streaming\":%ld,\"failed\":%ld,\"refused\":%ld,\"timeout\":%ld,\"timeout_connecting\":%ld,\"timeout_headers\":%ld,\"addr\":%ld,\"emfile\":%ld,\"other_err\":%ld,"
         "\"dropped\":%ld,\"short_clients\":%ld,\"badstatus\":%ld,\"window_s\":%d,\"upd_min\":%ld,\"upd_avg\":%.3f,\"upd_max\":%ld,"
         "\"late_p50_ms\":%.3f,\"late_p90_ms\":%.3f,\"late_p99_ms\":%.3f,\"late_p999_ms\":%.3f,\"late_max_ms\":%.3f,\"late_min_ms\":%.3f,\"updates\":%llu,\"upd_per_s\":%.0f,"
         "\"srv_clients_max\":%lld,\"srv_cpu_pct\":%.2f,\"srv_rss_kb\":%ld,\"srv_rss_idle_kb\":%ld,\"srv_rss_peak_kb\":%ld,\"srv_hwm_kb\":%ld,"
         "\"gen_cpu_pct\":%.2f,\"gen_busy_max_ms\":%.3f,\"connect_to_headers_max_ms\":%lld,\"intact\":%s,\"held\":%s}\n",
-        n_target, n_streaming, n_failed, err_refused, err_timeout, err_addr, err_emfile, err_other, n_dropped, short_clients, n_badstatus,
+        n_target, n_streaming, n_failed, err_refused, err_timeout, to_conn, to_hdr, err_addr, err_emfile, err_other, n_dropped, short_clients, n_badstatus,
         window_s, cnt_s ? min_upd : 0, cnt_s ? sum_upd / cnt_s : 0, max_upd, p50 / 1e3, p90 / 1e3, p99 / 1e3, p999 / 1e3,
         late_max == INT64_MIN ? -1 : late_max / 1e3, late_min == INT64_MAX ? -1 : late_min / 1e3, (unsigned long long)hist_n, hist_n / wall,
         srv_clients_max, srv_cpu, srv_rss1, rss_idle, srv_rss_peak, srv_hwm1, gen_cpu, busy_max / 1e3, hdr_wait_max, intact ? "true" : "false", held ? "true" : "false");
