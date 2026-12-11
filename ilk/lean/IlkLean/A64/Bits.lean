@@ -8,6 +8,16 @@ import IlkLean.A64.Sem
 
 namespace IlkLean.A64
 
+-- The arithmetic of `ones_xor`'s induction step, with x standing for the exclusive-or: bit 0 and the rest.
+theorem ones_xor_step {p q a x : Nat} (hp : q = 2 * p) (hd : x / 2 = p - 1 - a / 2) (h1 : (q - 1) % 2 = 1)
+    (ha : a % 2 = 1) (hx : ¬ (x % 2 = 1)) (h : a < q) : x = q - 1 - a := by omega
+
+theorem ones_xor_step' {p q a x : Nat} (hp : q = 2 * p) (hd : x / 2 = p - 1 - a / 2) (h1 : (q - 1) % 2 = 1)
+    (ha : ¬ (a % 2 = 1)) (hx : x % 2 = 1) (h : a < q) : x = q - 1 - a := by omega
+
+theorem not_iff_of {a b : Prop} [Decidable a] (h1 : a → ¬ b) (h2 : ¬ a → b) : ¬ (a ↔ b) :=
+  fun h => if ha : a then h1 ha (h.mp ha) else ha (h.mpr (h2 ha))
+
 -- All ones, exclusive-or a: the complement, as a subtraction.
 theorem ones_xor (n : Nat) : ∀ a, a < 2 ^ n → (2 ^ n - 1) ^^^ a = 2 ^ n - 1 - a := by
   induction n with
@@ -24,8 +34,14 @@ theorem ones_xor (n : Nat) : ∀ a, a < 2 ^ n → (2 ^ n - 1) ^^^ a = 2 ^ n - 1 
     have hd : ((2 ^ (n + 1) - 1) ^^^ a) / 2 = 2 ^ n - 1 - a / 2 := by
       rw [Nat.xor_div_two, hh]
       exact ih (a / 2) (by omega)
+    have h1 : (2 ^ (n + 1) - 1) % 2 = 1 := by omega
     have hm := @Nat.xor_mod_two_eq_one (2 ^ (n + 1) - 1) a
-    omega
+    -- `omega` is not given the ↔: with one in its hypotheses it reaches for Classical.choice (Lean 4.34).
+    by_cases ha : a % 2 = 1
+    · have hx : ¬ ((2 ^ (n + 1) - 1 ^^^ a) % 2 = 1) := fun hx1 => (hm.mp hx1) ⟨fun _ => ha, fun _ => h1⟩
+      exact ones_xor_step hp hd h1 ha hx h
+    · have hx : (2 ^ (n + 1) - 1 ^^^ a) % 2 = 1 := hm.mpr (fun hiff => ha (hiff.mp h1))
+      exact ones_xor_step' hp hd h1 ha hx h
 
 theorem toNat_not {w : Nat} (x : BitVec w) : (~~~x).toNat = 2 ^ w - 1 - x.toNat := by
   rw [BitVec.not_def, BitVec.toNat_xor, BitVec.toNat_allOnes]
@@ -70,9 +86,16 @@ theorem subs_n_eq_v (x y : BitVec 64) :
   simp only [BitVec.toNat_ofNat, toNat_not, Bool.toNat_true] at cn cr
   simp only [addWithCarry, BitVec.msb_eq_decide, BitVec.toNat_ofNat, toNat_not, Bool.toNat_true, decide_eq_decide,
     Int.ofNat_eq_natCast]
-  refine propext ⟨fun h => ?_, fun h => ?_⟩
-  · omega
-  · omega
+  -- No ↔ is ever among `omega`'s hypotheses (see ones_xor).
+  by_cases hle : y.toInt ≤ x.toInt
+  · refine propext ⟨fun _ => hle, fun _ => ⟨fun h1 => ?_, fun h2 => ?_⟩⟩
+    · omega
+    · omega
+  · refine propext ⟨?_, fun h => absurd h hle⟩
+    refine (fun k h => absurd h k) ?_
+    refine not_iff_of (fun h1 => ?_) (fun h2 => ?_)
+    · omega
+    · omega
 
 -- `CMP x, y` then `B.GE` or `B.LT`: the branch is taken exactly when x ≥ y, or x < y, as signed numbers.
 theorem cmp_ge (x y : BitVec 64) :
