@@ -10,6 +10,7 @@
 @generator   opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)
 @intent      (the user, task-tick) a law-driven HTTP server written as machine code, proved to obey its laws
 @ratified    no
+@uses        common.ilk
 
 == cells
 \in     The server's pure parts: no system call, a function of their inputs. The event loop
@@ -19,8 +20,8 @@
 \in     read n request bytes into the parse state (one u32: k | h << 8 | n << 16) and say the verdict
 \law    st[:1] = feed_word(st, b, n)
         v[:1] = verdict_word(st, b, n)
-\ev     rand 400: n ∈ {0, 1, 2, 3, 5, 16, 17, 64, 255, 4096}; st ~ ints(0, 17); b ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0
-        rand 400: n ∈ {1, 7, 64, 4096}; st ~ ints(-2147483648, 2147483647); b ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0
+\ev     rand 400: n ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 24, 31, 32, 33, 40, 47, 48, 63, 64, 65, 100, 127, 128, 255, 256, 1000, 2048, 4095, 4096}; st ~ ints(0, 17); b ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0
+        rand 400: n ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 64, 4096}; st ~ ints(-2147483648, 2147483647); b ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0
 \cap    leaf · reads st b and its own 16 bytes of constant data · writes st v · no syscalls, no globals
         pre: 0 ≤ n < 2^31; b holds n bytes
 
@@ -33,6 +34,6 @@
 -- col slots : in i32 tbl[n, 4] · out i32 cnt[1] · int n
 \in     how many of the first n slots are serving (mode 2); slot i is four u32 words, the mode first
 \law    cnt[:1] = (tbl[:n, 0] == 2).sum()
-\ev     rand 40: n ∈ {1, 2, 5, 64, 1000, 65600}; tbl ~ ints(0, 3) · tol abs 0, rel 0
+\ev     rand 40: n ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9, 15, 16, 17, 64, 1000, 65599, 65600}; tbl ~ ints(0, 3) · tol abs 0, rel 0
         rand 8: n ∈ {3, 100}; tbl ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0
 \cap    leaf · reads tbl · writes cnt · no syscalls, no globals · pre: 0 ≤ n < 2^31

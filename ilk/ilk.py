@@ -132,7 +132,9 @@ All commands take `--target T`. check, cap, bud and profile build into build/<NA
 Sharing (UNRATIFIED, 2026-12-06; proto/notes/ilk-sharing-design.md). `@uses OTHER.ilk col col ...` in spec.ilk
 imports those columns from the sibling package PKG/../OTHER.ilk (proto/common.ilk: gemm, softmax, colscale, expneg,
 gelu, rope_heads), with the signature and text tiers OTHER declares (its laws see OTHER's law helpers) and its
-cells. A block `-- col <imported>` without a signature may add \\ev lines and replace \\bud; nothing else (a
+cells. `@uses OTHER.ilk` with no columns lends only OTHER's tier folders, for the tiers this package has its own
+folder for, so their _ files can be included (a machine-code package takes common.ilk's _abi.inc this way, 2026-12-11).
+A block `-- col <imported>` without a signature may add \\ev lines and replace \\bud; nothing else (a
 consumer tightens, never loosens). A tier is the union of the package's impl/<tier>/ and OTHER's: the package's own
 file for an imported column overrides OTHER's in that tier, and the chain applies after that; a tier only OTHER has
 (aarch64_amx) serves the imported cells alone. _ files of the two must not share a name. Each consumer checks the
@@ -300,6 +302,7 @@ class Program:
     tiers: dict = field(default_factory=dict)
     errors: list = field(default_factory=list)
     uses: list = field(default_factory=list)    # the shared packages (Programs) it imports columns from (@uses)
+    files_only: set = field(default_factory=set)   # @uses with no columns: those packages lend only their tiers' _ files
     machine_code: bool = False                  # no impl/c99/ and every cell a listing (the docstring: machine-code packages)
 
     @property
@@ -428,7 +431,7 @@ def imports(prog: Program, uses: list, tighten: list, stack: tuple):
     got = []
     for n, text in uses:
         words = text.split()
-        if len(words) < 2 or not words[0].endswith(".ilk") or "/" in words[0]:
+        if len(words) < 1 or not words[0].endswith(".ilk") or "/" in words[0]:
             prog.errors.append(f"spec.ilk:{n}: @uses OTHER.ilk col col ... (OTHER.ilk is a sibling package folder)")
             continue
         where = prog.path.parent / words[0]
@@ -440,6 +443,8 @@ def imports(prog: Program, uses: list, tighten: list, stack: tuple):
             continue
         other = parse(where, stack)
         prog.uses.append(other)
+        if len(words) == 1:                    # no columns: only its tiers' shared files, in tiers this package has
+            prog.files_only.add(other.path)
         prog.errors += [f"{words[0]}: {e}" for e in align(other)]
         for name in words[1:]:
             src = next((c for c in other.columns if c.name == name), None)
@@ -492,6 +497,8 @@ def discover(prog: Program):
     shared: dict = {}                          # tier -> the shared packages' Tiers of that name
     for other in prog.uses:
         for t, T in other.tiers.items():
+            if other.path in prog.files_only and not (impl / t).is_dir():
+                continue
             shared.setdefault(t, []).append(T)
     names = sorted({p.name for p in impl.iterdir() if p.is_dir()} | set(shared))
     for name in names:
