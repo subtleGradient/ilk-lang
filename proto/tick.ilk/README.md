@@ -75,6 +75,8 @@ facts about the law's own definitions, not about any machine code:
   request then close or RST, full request then close or RST, 404s). An observer's updates never came more than 1.001 s
   apart, the count went back to 1 (no slot leaked), and the server still served afterwards.
 - Period (tested only): updates arrive 1.0 s apart, and the time is within 1 s of the host's clock.
+- `Timely` (tested only): with 2000 clients spread over the 8 ports, one tick's chunks all arrived within 27.8 ms, under
+  the law's 80 ms for 2000 clients (`lateBase + n · latePer` = 50 ms + 2000 · 15 µs).
 - The loop law on a real run: the reference's 87-step trace from a scenario (served, 404, aged out, hang-up,
   pipelined, split across a tick) satisfies `kernelOk` and `follows N exact` in Lean. Three mutated copies (count + 1,
   one page byte changed, the listener closed) are rejected.
@@ -84,7 +86,7 @@ facts about the law's own definitions, not about any machine code:
   because the HTML never ends, and only one `<script>` element remains, because each update removes itself.
 
 **Assumed**: the kernel contract below (K-*), and for the loop proof, the AArch64 model and the machine binding
-(HOOKs in the law files). Throughput and latency can only be measured, so they belong to the stress task.
+(HOOKs in the law files). Time is in no model, so the period and `Timely` can only be tested, never proved.
 
 **Not proved yet**: `LoopLaw` for any implementation (none exists yet); `Wire` and `AtMostN` as consequences of
 `LoopLaw`; `DecidedBy classify` in general; the cells' `Functional` laws.
@@ -122,7 +124,7 @@ monitor is not written.
 The loop law covers one event loop with its own listener, epoll instance and timer. `LoopLaw cap shown` takes the
 design as two parameters:
 - **One loop**: `LoopLaw N exact`. The count each chunk carries is exactly this loop's count of clients being served.
-- **k loops, one per core, each with its own `SO_REUSEPORT` listener**: each loop keeps `LoopLaw (N / k) (among k)`.
+- **k loops, one per core, each with its own `SO_REUSEPORT` listener on every port**: each loop keeps `LoopLaw (N / k) (among k)`.
   A chunk may count the other loops' clients but never fewer than its own (`ex_among`). The exact sum, with each loop
   publishing its count in shared memory, is a law for that design to add.
 - **io_uring batching**: its trace is submissions and completions. The base laws carry over through
@@ -153,8 +155,10 @@ The laws a client can observe (`Wire`, `AtMostN` and everything conform checks) 
 | an update | `<script>t("TTTTTTTTTT","CCCCC")</script>\n`: time mod 10^10 and count mod 10^5, zero-padded strings, so every chunk is 47 bytes (`29` CRLF ... CRLF) | Fixed width makes the render cell 47 constant bytes with 15 digits written in. The numbers are strings because `0010` is an octal literal in sloppy-mode JavaScript |
 | the count | clients being served at the tick: head sent whole, not closed. Clients still sending their request are not counted | "The number of connected clients" a page shows to people. A half-open connection is not a client yet |
 | render once | every chunk of one tick is the same bytes | The fast designs send one buffer to everyone |
+| ports | 8 listeners, 8080-8087, all in the one loop (with k loops, each loop has its own `SO_REUSEPORT` listener on every port) | One client address reaches only about 17,000 connections to one port (Linux's ephemeral ports, less TIME_WAIT; measured by the baseline lane), so a load generator spreads its clients over 8 ports. A server that listens on one port tops out there, whatever its own limits |
+| lateness | `Timely n late`: `late ≤ 50 ms + n · 15 µs`, with `n` the clients this loop serves at the tick; tested, not proved | A loop that sends to its clients in turn makes the last one `n` sends late, so a fixed bound would fail every correct server at some size. At 15 µs per client one loop reaches all `N` within one period, and `k` loops have `k` times the room. A black box sees only the spread of one tick's arrivals, a lower bound on lateness |
 | per wake-up | read 4096 bytes, at most 64 events, at most 64 accepts, at most `wakeMax` calls between two epoll_waits | Level-triggered epoll brings the rest next time. The bound is how "never stalls" is stated |
-| listener | IPv4 `0.0.0.0:8080`, backlog 4096, `SO_REUSEADDR` (the reference takes `--port`) | Minimal. IPv6 would add a second listener. 4096 is Linux's somaxconn |
+| listeners | IPv4 `0.0.0.0`, backlog 4096, `SO_REUSEADDR` (the reference takes `--port` and `--nports`) | Minimal. IPv6 would double the listeners. 4096 is Linux's somaxconn |
 
 ### Where tick departs from RFC 9112, and why
 
@@ -177,6 +181,27 @@ What tick does follow, and where the RFC says it (RFC 9112, rfc-editor.org text,
   `last-chunk`, so the body never ends.
 - §6.1: "A server MUST NOT send a response containing Transfer-Encoding unless the corresponding request indicates
   HTTP/1.1 (or later minor revisions)."
+
+## The wire format, for a load generator (`baseline/protocol.h`)
+
+- Request: `GET / HTTP/1.1` CRLF, any header lines, CRLF, and nothing else, at most 16384 bytes, to any of ports
+  8080-8087.
+- Response: `head`, 449 bytes that never change: the status line and headers, then the page as one chunk (`129` CRLF,
+  297 bytes, CRLF). After that, one 47-byte chunk per tick:
+
+  | bytes | content |
+  |---|---|
+  | 0-3 | `29` CRLF (0x29 = 41 bytes of data) |
+  | 4-14 | `<script>t("` |
+  | 15-24 | the time: Unix seconds mod 10^10, 10 ASCII digits |
+  | 25-27 | `","` |
+  | 28-32 | the count: clients being served at that tick, 5 ASCII digits |
+  | 33-44 | `")</script>` and LF |
+  | 45-46 | CRLF |
+
+  The response never ends: there is no `0` CRLF CRLF.
+- Anything else gets the 101 bytes of the 404 and a close. A request still unfinished at its 5th tick is closed with
+  nothing sent.
 
 ## Running it
 

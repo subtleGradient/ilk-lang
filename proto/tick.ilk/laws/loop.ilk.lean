@@ -12,8 +12,8 @@ What `allowed` says, in words (each line is one clause of it):
 - **Never waits for a client.** epoll_wait is the only call that may block (K-block), and the loop calls it only when
   nothing is owed to any client: no close pending, no first bytes unsent, no chunk of the last tick unsent. And it
   calls it within `wakeMax` calls of the last one.
-- **Attends.** Before the next epoll_wait, each fd the last one reported was attended to: the timer read, the listener
-  accepted from (at most `B` times), each client read from or closed.
+- **Attends.** Before the next epoll_wait, each fd the last one reported was attended to: the timer read, each listener
+  accepted from (at most `B` accepts per listener), each client read from or closed.
 - **Accept.** Each accepted client is added to epoll next, or closed at once if `N` clients were already open.
 - **No echo.** A send carries one of three byte strings, none made from anything a client sent: the client's first
   bytes (`head` if its request is served, `notFoundResponse` if not), sent once its request is decided; or the chunk
