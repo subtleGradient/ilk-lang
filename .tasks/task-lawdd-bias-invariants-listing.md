@@ -22,6 +22,11 @@ The proved invariants are `Frame`, `AtCopy`, `AtLatch`, `AtRow`, `AtCol`, `AtCol
   address 0 when the matrix ends at 2^64);
 - they do not carry `x30`, `x0`–`x5` and `x11`, which every later block needs.
 
+Since [task-lawdd-bias-functional](task-lawdd-bias-functional.md) (2026-12-11) each invariant also carries values:
+`VConst` and `RowV` (vector registers, as four lanes), `CopyM` and `RowM` (what the scratch and the two matrices
+hold, in terms of the memory at entry), with the definitions they use (`padP`, `padS`, `Copied`, `Cells`, `gcell`,
+`lcell`). An `<ilk-inv>` therefore needs to name a memory, not only registers, and to refer to shared definitions.
+
 Do: have the loader emit each `<ilk-inv>` as a Lean definition bound to its word's address
 ([prove.cell_hook](../ilk/prove.py) splices the cell term; annotations are not bound yet), replace the listing's
 samples with the proved invariants, and make the proof file take the definitions from the generated text instead of

@@ -5295,12 +5295,12 @@
    "label": "draft",
    "procedure": 2,
    "implements": 1,
-   "inputs": "49f2095901120e2b7863624cf5b8a20f0ee84badaeed2c3be6255c4a82e84325",
+   "inputs": "28c55c9786c126060f42f03a292407f01cdf061e5f971ef5838314a56a539f07",
    "unread": [
     "anchor:m:source.1"
    ],
    "evidence": "",
-   "checked": "2026-12-11T04:54:29+00:00",
+   "checked": "2026-12-11T05:18:12+00:00",
    "gates": {
     "G1": {
      "status": "fail",
@@ -5401,7 +5401,7 @@
   },
   "mayaz:bias/aarch64@proof": {
    "status": "pass",
-   "inputs": "d7b8c7d1050b9618a9e2dceaff82eac9eae80df8722e2627f53cfdc8ebbc496b",
+   "inputs": "139f61144398ce9627290d1f2f9700a29962b4f9b446824f441488b0bb34578e",
    "laws": {
     "worked_example": {
      "about_cell": false
@@ -5412,9 +5412,10 @@
    },
    "law_label": "draft",
    "earns": [
-    "proof-footprint"
+    "proof-footprint",
+    "proof-functional"
    ],
-   "checked": "2026-12-10 23:59"
+   "checked": "2026-12-11 00:16"
   }
  },
  "history": [

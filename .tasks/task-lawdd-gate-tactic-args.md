@@ -22,5 +22,10 @@ Found by [task-lawdd-bias-footprint](task-lawdd-bias-footprint.md), 2026-12-10. 
    `-D linter.unusedSimpArgs=false` to Lean in `ilk prove` (a linter option; it cannot change what is accepted), or
    print errors first.
 
-Done when a bare `simp` in a fixture is rejected, `fun x => e` inside an alternative is accepted with `e` not
+4. **No time limit.** `ilk prove` waits for Lean for ever. A `simp only` that loops (seen 2026-12-11 with a
+   literal's own definition, `0xFFFFFFFF#32 = ~~~0#32`, as a rewrite rule) hangs the run and the lane's build.
+   Give the Lean call a limit, written beside the other fixed numbers in `prove.py`, and report a timeout as a
+   failed proof with the file it was checking.
+
+Done when a bare `simp` in a fixture is rejected, a looping proof fails with a timeout, `fun x => e` inside an alternative is accepted with `e` not
 admitted as a tactic, both with tests, and a failing `bias` proof prints its error within the first screen.
