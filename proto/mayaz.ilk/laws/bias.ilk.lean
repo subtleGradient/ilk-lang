@@ -22,17 +22,17 @@ def win : Nat := 64
 and segment −1, so it sees nothing but itself. -/
 --@ padPos: render m:ref:hooks.py
 def padPos (pos : Nat → Int) (L i : Nat) : Int := if i < L then pos i else 0
---@ padSeg: render m:ref:hooks.py
+--@ padSeg: render m:ref:hooks.py golden-blind
 def padSeg (seg : Nat → Int) (L i : Nat) : Int := if i < L then seg i else -1
 
 /-- Global layers: `m` sees `j` if they are the same slot, or if both are real (segment ≥ 0) and either is
 shared (segment 0) or both are in the same option. -/
---@ sees: onnx-mask items render m:ref:../ref/spec.py
+--@ sees: onnx-mask items render m:ref:../ref/spec.py golden-blind
 abbrev sees (s : Nat → Int) (m j : Nat) : Prop :=
   m = j ∨ (0 ≤ s m ∧ 0 ≤ s j ∧ (s m = 0 ∨ s j = 0 ∨ s m = s j))
 
 /-- Local layers: as global, and also at most `win` positions apart (a slot always sees itself). -/
---@ near: onnx-mask items m:ref:../ref/spec.py
+--@ near: onnx-mask items m:ref:../ref/spec.py golden-blind
 abbrev near (p s : Nat → Int) (m j : Nat) : Prop :=
   sees s m j ∧ ((p m - p j).natAbs ≤ win ∨ m = j)
 

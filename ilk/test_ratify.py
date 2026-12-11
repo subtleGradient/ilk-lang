@@ -563,6 +563,9 @@ class TableAndMachinery(unittest.TestCase):
         ns = {}
         exec(src, ns)                                   # noqa: S102
         self.assertEqual(ns["f"](1, 2, 4), 6)
+        ids = [i for i, _k, _kind in ratify.reach_ids("x", sites)]
+        self.assertEqual(len(ids), len(set(ids)), ids)
+        self.assertTrue({"x:2:12:bitandor", "x:2:12:bitandor~2"} <= set(ids), ids)
         self.assertEqual(got["bitdrop"], {6, 2, 4, 7})  # drop 6 -> 7 · drop c -> 2 · drop a -> 6 · drop b -> 4 · drop the chain -> 6
 
     def test_chosen_functions_bring_nested_ones_and_the_constants_they_read(self):

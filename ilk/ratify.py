@@ -74,7 +74,7 @@ Conventions this file defines (RATIFY.md does not fix them; fold them into it wh
                  the summary prints; hooks.py is mutated when a [[source]] names it). A chosen function brings the
                  module constants it reads (`WIN = 64`). Mutants (Python ast): < <= > >= == != swapped, and/or and
                  & / | swapped, an operand of one dropped (NumPy writes its ∧ ∨ as & |), int literals ±1, if/else
-                 branches swapped. `[[survivor]] id clause`: every survivor names
+                 branches swapped. `[[survivor]] id clause` (id: reach_ids): every survivor names
                  the clause stating the same thing; that clause becomes reference-only and must cite an assume anchor.
   pre.toml       `[[witness]] pred args`; `[capture] command` prints JSON lines `{"pred", "args", "sizes": {name: n}}`
                  (real calls) and `[capture] ends = {name = [lo, hi]}` for every `int` argument of the column: some
@@ -1429,6 +1429,17 @@ def py_mutant(src, k, kind):
     return ast.unparse(ast.fix_missing_locations(tree)) + "\n"
 
 
+def reach_ids(aid, sites):
+    """[(mutant id, node index, kind)]: the id is `<anchor>:<line>:<col>:<kind>`. Nested operators start at one column
+    (`a & b & c`), so a repeated id gets `~2`, `~3`... outermost first: one entry of reach.toml names one mutant."""
+    seen, out = {}, []
+    for k, kind, line, col in sites:
+        mid = f"{aid}:{line}:{col}:{kind}"
+        seen[mid] = seen.get(mid, 0) + 1
+        out.append((mid + (f"~{seen[mid]}" if seen[mid] > 1 else ""), k, kind))
+    return out
+
+
 def reach(c, v):
     """G3(c): every mutant of rank 2's own source runs rank 2's golden check; survivors name their clause."""
     rt = c.toml("reach.toml")
@@ -1469,8 +1480,8 @@ def reach(c, v):
     jobs = []
     for aid, path, funcs in srcs:
         src = path.read_text()
-        for k, kind, line, col in py_sites(ast.parse(src), funcs):
-            jobs.append((f"{aid}:{line}:{col}:{kind}", aid, path, src, k, kind))
+        for mid, k, kind in reach_ids(aid, py_sites(ast.parse(src), funcs)):
+            jobs.append((mid, aid, path, src, k, kind))
 
     def one(job):
         mid, aid, path, src, k, kind = job
