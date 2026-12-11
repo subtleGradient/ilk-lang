@@ -345,5 +345,28 @@ class Trace(unittest.TestCase):
                     self.assertEqual(sorted(data - set(cover)), [])
 
 
+IN_GIT = shutil.which("git") and subprocess.run(["git", "-C", str(HERE), "cat-file", "-e", "1cb3c84^{commit}"], capture_output=True).returncode == 0
+
+
+@unittest.skipUnless(IN_GIT, "needs the repository's history (the old tool)")
+class Migration(unittest.TestCase):
+    def test_only_a_record_the_old_tool_still_accepts_is_moved(self):
+        led = json.loads(subprocess.run(["git", "-C", str(HERE), "show", "1cb3c84:proto/ledger.json"], capture_output=True, check=True).stdout)
+        good, wrong, gold = "hlike:h1s/c99@darwin-arm64", "hlike:h1s/c99@linux-x86_64", "common:gemm/c99@linux-aarch64"
+        led["cells"] = {k: led["cells"][k] for k in (good, wrong, gold)}
+        led["cells"][wrong]["hash"] = "0" * 16
+        failed = {**led["cells"][good], "status": "fail"}
+        led["cells"]["hlike:h1s_gas/c99@darwin-arm64"] = failed
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "ledger.json"
+            f.write_text(json.dumps(led))
+            subprocess.run([sys.executable, "-B", str(HERE / "migrate_checks.py"), str(f)], capture_output=True, check=True)
+            new = json.loads(f.read_text())["cells"]
+        self.assertEqual({k for k in new if new[k] != led["cells"][k]}, {good})
+        self.assertEqual(set(new[good]["checks"]), {"rand", "empty"})
+        self.assertEqual({f: v for f, v in new[good].items() if f not in ("hash", "checks")},
+                         {f: v for f, v in led["cells"][good].items() if f != "hash"})
+
+
 if __name__ == "__main__":
     unittest.main()

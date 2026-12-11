@@ -21,7 +21,7 @@ import ilk  # noqa: E402
 from test_labels import Earning, Ladder, PlaceholderProof, Status  # noqa: E402,F401  (honest labels)
 from test_ratify import FullRun, LiveProcedure, TableAndMachinery, WithoutLean  # noqa: E402,F401  (ilk ratify's tests)
 from test_abicall import EmptySizes, SentinelCall  # noqa: E402,F401  (how check calls a cell)
-from test_checks import Commands, Trace, Versions  # noqa: E402,F401  (what an edit to the tool voids)
+from test_checks import Commands, Migration, Trace, Versions  # noqa: E402,F401  (what an edit to the tool voids)
 
 SPEC = """\
 @generator   test
