@@ -138,7 +138,7 @@ def okAccess (bg bl posA segA L Lq ld sp : Nat) (acc : Access) : Prop :=
    (acc.store = true ∧ ∃ m, m < Lq ∧ bl + 4 * (ld * m) ≤ acc.addr.toNat ∧
       acc.addr.toNat + acc.bytes ≤ bl + 4 * (ld * m) + 4 * Lq))
 
--- The facts of `pre` that the proof needs, with two consequences of its products (`4 · ld ≤ Lq · ld` and
+-- The facts of `pre` and `pre_aarch64` that the proof needs, with two consequences of its products (`4 · ld ≤ Lq · ld` and
 -- `Lq < 2^32`) made facts so that the rest is linear arithmetic.
 def Sizes (bg bl posA segA L Lq ld sp : Nat) : Prop :=
   Lq % 4 = 0 ∧ 4 ≤ Lq ∧ L ≤ Lq ∧ Lq ≤ ld ∧ bg + 4 * (Lq * ld) ≤ 2 ^ 64 ∧ bl + 4 * (Lq * ld) ≤ 2 ^ 64 ∧
@@ -974,7 +974,7 @@ theorem wbool_iff (pm pj : BitVec 32) (hm0 : 0 ≤ pm.toInt) (hm1 : pm.toInt < 2
 
 theorem ok_load {bg bl posA segA L Lq ld sp : Nat} {acc : Access} {a : Nat} (hok : okAccess bg bl posA segA L Lq ld sp acc) (hst : acc.store = false)
     (ha : a < 2 ^ 64) (ht : acc.touches (BitVec.ofNat 64 a)) (hq : 8 * Lq ≤ sp) :
-    within a posA (4 * L) ∨ within a segA (4 * L) ∨ inScratch a sp Lq := by
+    within a posA (4 * L) ∨ within a segA (4 * L) ∨ inScratch a sp (8 * Lq) := by
   have ⟨hw, hk⟩ := hok
   have ⟨r1, r2⟩ := touches_range ha hw ht
   cases hk with
@@ -994,7 +994,7 @@ theorem ok_load {bg bl posA segA L Lq ld sp : Nat} {acc : Access} {a : Nat} (hok
 
 theorem ok_store {bg bl posA segA L Lq ld sp : Nat} {acc : Access} {a : Nat} (hok : okAccess bg bl posA segA L Lq ld sp acc) (hst : acc.store = true)
     (ha : a < 2 ^ 64) (ht : acc.touches (BitVec.ofNat 64 a)) (hq : 8 * Lq ≤ sp) :
-    inCells a bg Lq ld ∨ inCells a bl Lq ld ∨ inScratch a sp Lq := by
+    inCells a bg Lq ld ∨ inCells a bl Lq ld ∨ inScratch a sp (8 * Lq) := by
   have ⟨hw, hk⟩ := hok
   have ⟨r1, r2⟩ := touches_range ha hw ht
   cases hk with
@@ -1033,28 +1033,23 @@ theorem bias_call (base : BitVec 64) (s₀ : State) (bg bl posA segA L Lq ld sp 
     (h0 : (s₀.xn 0).toNat = bg) (h1 : (s₀.xn 1).toNat = bl) (h2 : (s₀.xn 2).toNat = posA)
     (h3 : (s₀.xn 3).toNat = segA) (h4 : (s₀.xn 4).toNat = L) (h5 : (s₀.xn 5).toNat = Lq)
     (h6 : (s₀.xn 6).toNat = ld) (hsp : s₀.sp.toNat = sp) (hpc : s₀.pc = base)
-    (hpre : pre bg bl posA segA L Lq ld sp pos)
+    (hpre : pre bg bl posA segA L Lq ld pos) (hpreT : pre_aarch64 bg bl posA segA L Lq ld sp)
     (hout : 4 * Cell.MayazBiasAarch64.words.length ≤ (s₀.xn 30 - base).toNat) :
     ∃ (n : Nat) (s₁ : State) (log : List Access),
       Returns (cellAt base) s₀ n s₁ log ∧
-      footprint bg bl posA segA L Lq ld sp (loaded log) (stored log) s₀.byteAt s₁.byteAt ∧
+      footprint bg bl posA segA L Lq ld sp (8 * Lq) (loaded log) (stored log) s₀.byteAt s₁.byteAt ∧
       returns s₀.xn s₁.xn s₀.dn s₁.dn sp s₁.sp.toNat s₁.pc.toNat := by
-  have ⟨q4, qposb, q4le, qL, qld, _, _, _, _, _, qbg, qbl, qpos, qseg, qsp, dgl, _, _, _, _, dsg, dsl, dsp, dss⟩ :=
-    hpre
-  have qsp' : 8 * Lq ≤ sp := qsp
+  have ⟨qposb, qL, qld, _, _, _, _, qbg, qbl, qpos, qseg, dgl, _⟩ := hpre
+  have ⟨q4, q4le, _, qsp, dsg, dsl, dsp, dss⟩ := hpreT
   have qsp64 : sp < 2 ^ 64 := hsp ▸ s₀.sp.isLt
   have qmul : 4 * ld ≤ Lq * ld := Nat.mul_le_mul_right ld q4le
   have q32 : Lq < 2 ^ 32 := Decidable.byContradiction (fun hn ↦ by
     have hsq : 2 ^ 32 * 2 ^ 32 ≤ Lq * ld := Nat.mul_le_mul (by omega) (by omega)
     omega)
-  have dsg' : sp - 8 * Lq + 8 * Lq ≤ bg ∨ bg + 4 * (Lq * ld) ≤ sp - 8 * Lq := dsg
-  have dsl' : sp - 8 * Lq + 8 * Lq ≤ bl ∨ bl + 4 * (Lq * ld) ≤ sp - 8 * Lq := dsl
-  have dsp' : sp - 8 * Lq + 8 * Lq ≤ posA ∨ posA + 4 * L ≤ sp - 8 * Lq := dsp
-  have dss' : sp - 8 * Lq + 8 * Lq ≤ segA ∨ segA + 4 * L ≤ sp - 8 * Lq := dss
   have hs : Sizes bg bl posA segA L Lq ld sp := ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul, q32⟩
-  have hap : Apart bg bl posA segA L Lq ld sp := ⟨dgl, dsg'.elim (fun h ↦ Or.inl (by omega)) Or.inr,
-    dsl'.elim (fun h ↦ Or.inl (by omega)) Or.inr, dsp'.elim (fun h ↦ Or.inl (by omega)) Or.inr,
-    dss'.elim (fun h ↦ Or.inl (by omega)) Or.inr⟩
+  have hap : Apart bg bl posA segA L Lq ld sp := ⟨dgl, dsg.elim (fun h ↦ Or.inl (by omega)) Or.inr,
+    dsl.elim (fun h ↦ Or.inl (by omega)) Or.inr, dsp.elim (fun h ↦ Or.inl (by omega)) Or.inr,
+    dss.elim (fun h ↦ Or.inl (by omega)) Or.inr⟩
   have hpc0 : s₀.pc = base + 0#64 := by
     simp only [BitVec.add_zero]
     refine hpc
@@ -1075,5 +1070,5 @@ theorem bias_call (base : BitVec 64) (s₀ : State) (bg bl posA segA L Lq ld sp 
     refine run_keepsX hr (keeps_x r hr h18) hrun
 
 theorem law_aarch64_proof : law_aarch64 :=
-  fun base s₀ hpc hpre hout ↦
-    bias_call base s₀ _ _ _ _ _ _ _ _ _ rfl rfl rfl rfl rfl rfl rfl rfl hpc hpre hout
+  fun base s₀ hpc hpre hpreT hout ↦
+    bias_call base s₀ _ _ _ _ _ _ _ _ _ rfl rfl rfl rfl rfl rfl rfl rfl hpc hpre hpreT hout

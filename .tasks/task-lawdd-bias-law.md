@@ -47,7 +47,8 @@ for [ratification](task-lawdd-bias-ratify.md).
   nothing about the cell**: it proves `worked_example` by `⟨rfl, rfl⟩`, which the kernel checks by evaluation.
   `tools/ilk-remote tosh -- python3 ilk/ilk.py prove proto/mayaz.ilk --col bias` →
   `PASS bias/aarch64 0.52s laws: worked_example [UNRATIFIED]`, `1/1 passed`.
-- **Cross-check:** [proto/mayaz.ilk/laws/bias_xcheck.py](../proto/mayaz.ilk/laws/bias_xcheck.py), run on tosh with
+- **Cross-check:** `proto/mayaz.ilk/laws/bias_xcheck.py` (since moved into
+  [bias.ratify/xcheck.py](../proto/mayaz.ilk/laws/bias.ratify/xcheck.py)), run on tosh with
   `tools/ilk-remote tosh -- ilk-python proto/mayaz.ilk/laws/bias_xcheck.py`. It covers 6 `\ev` cases (drawn as
   `run_cell` draws them: seed 1000, all 6 values of `L`) plus 30 edge and seeded cases, 139,136 cells in all.
   The only bit patterns seen are `0x0` and `0xff800000`. **ALL EQUAL** to NumPy `mask_bias`.

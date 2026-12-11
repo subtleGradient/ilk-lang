@@ -1,0 +1,69 @@
+# G3(c) for mayaz:bias: how far upstream's golden logits pin the NumPy reference. golden.py beside this file is the check.
+#
+# Mutated: the two functions that are bias's reference, and the module constants they read (WIN = 64). The rest of
+# ref/spec.py (layers, weights, export) is the whole model's reference; nothing there is stated by a clause of this law.
+
+command = "{python} {dir}/golden.py"
+
+[[source]]
+anchor = "m:ref:../ref/spec.py"
+functions = ["masks"]
+
+[[source]]
+anchor = "m:ref:hooks.py"
+functions = ["mask_bias"]
+
+# What the golden logits do not notice. Each clause named here is reference-only and cites `golden-blind`.
+# Upstream's own mask nodes (onnx-mask, asked by xcheck.py) do settle all of them; this check does not ask those.
+
+# padding rows get segment -1; no golden item is padded
+[[survivor]]
+id = "m:ref:hooks.py:65:53:inc"
+clause = "padSeg"
+mutant = "-1 becomes -2 (no change: any negative segment is padding)"
+
+[[survivor]]
+id = "m:ref:hooks.py:65:53:dec"
+clause = "padSeg"
+mutant = "-1 becomes 0: padding would be shared text"
+
+
+# a slot always sees itself; every golden token does anyway, because it is real
+[[survivor]]
+id = "m:ref:../ref/spec.py:83:8:bitdrop1"
+clause = "sees"
+mutant = "the self-edge of the global mask"
+
+
+# a negative segment sees nothing and is not seen; no golden item has one
+[[survivor]]
+id = "m:ref:../ref/spec.py:82:9:bitandor~2"
+clause = "sees"
+mutant = "row real or column real"
+
+[[survivor]]
+id = "m:ref:../ref/spec.py:82:9:bitdrop0"
+clause = "sees"
+mutant = "the row must be real"
+
+[[survivor]]
+id = "m:ref:../ref/spec.py:82:9:bitdrop1~2"
+clause = "sees"
+mutant = "the column must be real"
+
+[[survivor]]
+id = "m:ref:../ref/spec.py:82:16:dec"
+clause = "sees"
+mutant = "row: segment ≥ 0 becomes ≥ -1"
+
+[[survivor]]
+id = "m:ref:../ref/spec.py:82:28:dec"
+clause = "sees"
+mutant = "column: segment ≥ 0 becomes ≥ -1"
+
+
+# a slot sees itself in the local mask (no change: its distance to itself is 0)
+[[survivor]]
+id = "m:ref:../ref/spec.py:84:15:bitdrop1"
+clause = "near"
+mutant = "the self-edge of the window"

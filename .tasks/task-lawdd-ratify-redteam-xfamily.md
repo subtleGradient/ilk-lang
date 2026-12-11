@@ -16,3 +16,8 @@ missed, above all errors Claude models would share. The procedure's owner applie
 and removes the waiver note.
 
 Done when the attack list and dispositions are in Evidence, and RATIFY-LOG has the round with no family waiver.
+
+Also take the friction list in [task-lawdd-bias-crosscheck](task-lawdd-bias-crosscheck.md)'s Evidence (13 items, from the first
+use on a real law). Two matter most: adding a tier's `law_<T>` takes `cross-checked` away from the hardware-neutral law, and
+G5 can pass without ever mutating `sees` and `near`, the actual mask rules. Fixing the first loosens a check, so it needs
+the `trusted_base` route in RATIFY.md, not a quiet edit.
