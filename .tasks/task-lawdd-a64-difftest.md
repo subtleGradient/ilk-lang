@@ -121,3 +121,6 @@ self-modifying code; other CPUs (gold's M1 and others are unchecked).
 on 7 inputs, 5 fault cases, kernel `rfl` facts, hook type-check). `python3 ilk/test_ilk.py` passes: 90 tests, 1
 skipped, on two runs. One earlier run, inside `bash -c` together with `run.sh`, reported 10 failures that did not
 reproduce. Their names were not captured, so the cause is unknown.
+
+Orchestrator note: the unexplained 10-failure tosh run above matches [task-ilk-flaky-tosh](task-ilk-flaky-tosh.md), a missing
+IlkLean build on the first run in a new lane, fixed in `ed5c539`.
