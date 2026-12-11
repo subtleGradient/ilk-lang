@@ -5,7 +5,7 @@
     python3 ilk/mc/leancheck.py --lean [N]      also run Lean's `decode` on words and compare fields (needs Lean: tosh)
 
 The Lean decoder is the trusted one (38 encodings, the ones cells mayaz:bias/aarch64 and common:colscale/aarch64 use,
-each restricted to the forms they use). The table renders 67 encodings. They share the 36 entries that have a `lean`
+The table has 111 entries and is for writing: it grows without Lean. They share the 36 entries that have a `lean`
 key (38 Lean encodings: `ld1+` and `st1+` each hold two, the one-register and the four-register form); for each:
 
  1. static. Join on Arm's encoding id (test/encodings.txt, Lean's table as text, has one id per row; an entry's `arm`
@@ -82,12 +82,15 @@ def static():
             bad += 1
             continue
         m, v = got
+        if "F" in e.pos:                        # an entry for x and w registers: Lean's row is one of the two
+            fbits = sum(1 << b for b in e.pos["F"])
+            m, v = m | fbits, v | V & fbits
         delta, dval = M & ~m, V & ~m
         errs = []
         if M & m != m or V & m != v:
             errs.append(f"Lean does not fix the entry's bits {m:08x}={v:08x}")
         _, xm, xv, what = res[lid]
-        multi = len(e.arm) > 1
+        multi = len(e.arm) > (2 if "F" in e.pos else 1)
         if not multi and (delta, dval) != (xm, xv):
             errs.append(f"Lean fixes {delta:08x}={dval:08x} beyond the table, RESTRICT says {xm:08x}={xv:08x}")
         if multi and (delta & xm != xm or dval & xm != xv):

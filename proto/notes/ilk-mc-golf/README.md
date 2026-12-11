@@ -84,8 +84,8 @@ A packet needs the host's venv; to run agents on another host, run `setup` and `
 ## Variants
 
 Each is exactly 1:1 with the words. `selftest` proves it on the corpus and samples it on 23,100 random words per variant.
-All share the repository's table, [ilk/mc/a64.toml](../../../ilk/mc/a64.toml), through `mclist.py`, plus 13 rows
-that only the lab's tasks need (`table.py`, `EXTRA`: `svc`, `csel`, `cbnz`, and `udiv`, `msub`, and immediate `sub`/`ldr`/`str`/`ldp`/`stp`...).
+All share one table, frozen on 2026-12-11 as [table-2026-12-11.toml](table-2026-12-11.toml) so that these variants stay what the waves ran on,
+plus 13 rows that only the lab's tasks need (`table.py`, `EXTRA`: `svc`, `csel`, `cbnz`, and `udiv`, `msub`, and immediate `sub`/`ldr`/`str`/`ldp`/`stp`...).
 
 | | idea | `a = b + 7` | reader |
 |---|---|---|---|
@@ -97,6 +97,11 @@ that only the lab's tasks need (`table.py`, `EXTRA`: `svc`, `csel`, `cbnz`, and 
 | h3l | h3's text exactly | `add a b7` | lenient: spacing, commas, `#`, any label names; case still counts |
 | h4 | h1 with named or derived fields | `add.i x0 x1 7` | lenient, also reads h2 and h1 |
 | h5 | type Arm, keep golf: the file is h3 text, `./check` rewrites Arm lines into it and shows them | `add a b7` | lenient, reads h3l and h2 |
+
+**`arm` is the real tool**, not a variant of this engine ([real.py](real.py)): `./check` runs `ilk fmt` itself with the repository's current table, then the
+grader. The card is [AUTHORING.md](../../../ilk/mc/AUTHORING.md), and the listing starts as `<ilk-mc ...>` and instructions. `ilk fmt` rewrites the file whenever it reads, so
+unlike the others an agent sees it change. The header's script addresses are neutral in a packet, so that it doesn't name the repository. The four tasks with generator
+blocks are not available, because `ilk fmt` runs no generators. Ask for it with `--variants arm`; the default is the eight above.
 
 h2 against h2s, and h3 against h3l, differ only in the reader. `selftest` also checks that h5 reads h2
 text as the same words.
@@ -278,3 +283,77 @@ retval was 17 of 24 and exitcode 1 of 24 (h2). 95% intervals for 3/6 are 19-81%,
 - **Confounds:** one Qwen model, 9 packets per cell; a host shared with other lanes, so timeouts depend partly on their load; the two
   Qwen batches (h2, h2s, h3, h3l, h5 first, then h0, h1, h4) ran about 2 h apart; tokens per concept here are o200k,
   not each model's own tokenizer; Qwen3.5 thinks by default, and was left so.
+
+### The real tool (2026-12-11): `ilk fmt` as `./check`, before and after its errors were fixed
+
+Task: [task-ilk-mc-author-set](../../../.tasks/task-ilk-mc-author-set.md). Variant `arm` ([real.py](real.py)) uses the repository's `ilk fmt` with its new
+authors' set ([the list](../ilk-mc-author-set.md)), the card [AUTHORING.md](../../../ilk/mc/AUTHORING.md), and the lab's grader. Raw scores:
+[Haiku round 1](results/2026-12-11-arm-round1-haiku.jsonl), [round 2](results/2026-12-11-arm-round2-haiku.jsonl),
+[Qwen round 1](results/2026-12-11-arm-round1-qwen35-4b.jsonl), [round 2](results/2026-12-11-arm-round2-qwen35-4b.jsonl).
+
+**Setup.**
+
+- *Haiku:* `claude-agent/haiku` through `run_wave.py`, 4 at a time, 600 s each.
+- *Qwen3.5-4B:* the Ollama store's `qwen3.5:4b` (blob `2a654d98e6fb`), served by nixpkgs' ollama 0.40.21 on cake at 127.0.0.1:11500 with 2 slots. It was reached through
+  an SSH tunnel, with `--isolated` and a dummy key, 2 at a time, 2,400 s each. No request was refused for a leak, and the server and the tunnel were stopped afterwards.
+  Other lanes shared cake throughout (load 5 to 66). Qwen made 6.9 tokens a second per stream in round 1 and 6.8 in round 2.
+- *Round 2* used the same tasks and trials, in new packets built after the fixes below.
+
+**Cut.**
+
+- *Haiku:* 12 tasks × 3 trials. These are the six easy tasks of wave 1 that need no generator (add1, insert, max, strlen, sumto, zero16), and the six hard ones of wave 3.
+- *Qwen:* 6 tasks × 3 trials: add1, insert and max, as in the local wave, plus strlen, memcmp and reverse. The other hard tasks were cut for time; trials were not cut.
+- *Neither:* the four tasks with generator blocks (greet, exitcode, retval, twowrites), because `ilk fmt` runs no generators.
+
+| model | round | solved | first try | checks | parse errors | agent tokens |
+|---|--:|--:|--:|--:|--:|--:|
+| Haiku | 1 | 36/36 | 33 | 1.1 | 0.1 | 1,051 |
+| Haiku | 2 | 36/36 | 36 | 1.0 | 0.0 | 1,126 |
+| Qwen3.5-4B | 1 | 9/18 | 5 | 7.7 | 5.4 | 8,250 |
+| Qwen3.5-4B | 2 | 9/18 | 4 | 8.6 | 4.9 | 9,006 |
+
+Values are per packet, failures included. Qwen's failures ran to the 2,400 s limit, so its token means are mostly timeouts.
+
+- **Haiku solves all of it.** In round 1, the only lines refused were `ld1r {v1.4s}, [x3]`, in all three axpy packets. With that instruction added, round 2 had no refused
+  lines, and every packet passed at its first check. Round 2 cost 76 more tokens per packet (95% bootstrap over trials within tasks: 4 to 145).
+- **Against wave 1, with the same model and tasks** (add1, insert, max, strlen, sumto, zero16, with h2 and the lab's checker): 18/18 both times. h2 took 677 agent tokens,
+  the real tool 730 in round 1. They are level: the real tool is no harder for Haiku than the lab's best variant.
+- **Qwen gained nothing overall: 9/18 both times.** The fixes worked where they apply. In insert, one packet went from 22 refused lines to none, and the task from
+  3,480 to 804 agent tokens. strlen went from 0/3 to 1/3 and max from 3/3 to 2/3; one max packet wrote, deleted and rewrote `ret` 26 times. memcmp and reverse stayed
+  at 0/3. In those the lines read, but the program is wrong: a counter that never moves, a pointer overwritten by its own byte, the ends of the block swapped in the wrong order.
+- **Against the local wave, with the same model and tasks** (add1, insert, max at 1,500 s, with the lab's h2 checker): 9/9 there, with 661 agent tokens. Here: 9/9 with
+  2,003 in round 1, and 8/9 with 2,638 in round 2. More than the tool differs between these runs (the card, the start file, the rewrites, the host's load). So this shows
+  that the real tool costs Qwen more than the lab's h2 did, not why. One likely part: `ilk fmt` rewrites the file whenever it reads, and Qwen's next edit then often fails to match.
+- **Limits.** There were three trials, and one model per family. The errors were fixed on the same tasks they were measured on, so round 2 is not a fresh test of them.
+
+**What round 1 changed** (between the rounds). Each row is a line a model typed, the old error, and the new one. `test_mclist.py` (`SLIPS`) keeps them.
+
+| typed (packets) | round 1 said | now |
+|---|---|---|
+| `add x0, x0, x1, #9` (insert.3, four times) | `9` is not an extension of an x register | one operand too many; use two lines: `add x0, x0, x1`, then `add x0, x0, #9` |
+| `add x0, x0, x1, uxtx #9` (insert.3) | `9` is not in 0..7 | the number after an extension is a shift, 0..4, not something to add |
+| `movi x2, #0` (strlen.1, strlen.3, reverse.1) | not written like this; nearest `movi v2.4s, #0`. The model then counted in a vector register, "as workaround for scalar" | `movi` is for vector registers here: write `mov x2, #0` |
+| `addi`, `subi`, `bne` (insert.3, strlen, reverse) | nearest: `add`, `madd`, `fadd` | the whole line, rewritten: write `add x0, x0, #1` |
+| `cmp w0, #0   # compare` (max.3, strlen.1, memcmp.2) | `cmp` is not written like this | accepted: `#` followed by a word can only be a comment |
+| `b L2     loop again` (strlen.2, five times) | put a comma between operands. The model then wrote `b, L2` | `loop again` is not part of the instruction; a comment starts with `//` |
+| `b, L2` and `mov, x0, x3` (strlen.2) | not written like this | no comma after the instruction's name: `b L2` |
+| `;` comments (65 lines in 5 packets) | the full explanation on every line | once in full, then "`;` again: write `//` for a comment" |
+| `sxtw w0, w0`, `uxtb x0, x0` (insert.3) | these operands don't go together, and no suggestion | the registers are mixed up: `sxtw x0, w0` |
+| `uxtw w0, w0` (insert.3) | nearest: `uxth`, `uxtb`, `sxtw` | writing a w register already clears the upper half: `mov w0, w1` |
+| `sub x4, w0, #256`, `mov w0, x1`, `cmp x2, wzr` (memcmp.3, reverse.2) | this operand is an x register; nearest `sub x4, x0, x2`, which lost the number | the same line with the widths fixed: `sub x4, x0, #256` |
+| `ldrb w5, [x0, w3]` (reverse.2, 13 times) | `w3` is not a number; nearest `[x0, #1]` | an index in a w register needs `uxtw`: `ldrb w5, [x0, w3, uxtw]` |
+| `ldrb w31, [x1]` (memcmp.2) | nearest: `ldrb wzr, [x1]`, which throws the byte away | there is no `w31`; pick a free one, like w9 |
+| `b.eq .Lone_byte`, to a label never written (reverse.2, 39 times) | nearest: some other label | add the line `.Lone_byte:` where the jump should land |
+| `sub x4, x1, -4` (reverse.3, 12 times) | below 0, use `add` with 4 | the line: write `add x4, x1, #4` |
+| no `ret` at the end (strlen.2, 7 test runs) | nothing from `ilk fmt` | a remark: the code runs on past this line, so end it with `ret` |
+| `ldrb w0, [x0]` in a loop (strlen.2, strlen.3, memcmp.1) | nothing | a remark: w0 is the low half of x0, so this load destroys the address |
+| `ld1r {v1.4s}, [x3]` (Haiku, all three axpy) | not written like this | the instruction was added |
+| `ldr x0, [x0], #8` (clang refused it while the table was checked) | accepted | refused: Arm leaves the result unpredictable |
+
+The card gained one line that shows a comment, and now says that `w0` and `x0` are one register.
+
+**Fixed after round 2, not run again:**
+
+- `ldrb w0, [x0], #1` (strlen.1, reverse.3) got "Arm leaves the result ... undefined". The message now names the register.
+- `b .hi L1` (reverse.3) got "put a comma between operands", and the model added commas. It now gets "no space in the instruction's name: `b.hi L1`".
+- A trailing comma (reverse.3) is now named as such.

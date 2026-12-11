@@ -314,6 +314,19 @@ def _current_hash(ilk, prog, c, tier, rec, led):
                 once[k] = v
 
 
+def model_gap(ilk, prog, c, tier) -> str:
+    """"can't be proved yet: ..." for a listed cell with an instruction the Lean model lacks (mclist.model_note), else ""."""
+    mc = ilk.mc()
+    imp = c.impl(tier)
+    if imp.kind != "asm" or tier not in mc.mclist.TIER_ISA:
+        return ""
+    f = mc.listing_path(imp, c.name, tier)
+    try:
+        return mc.mclist.model_note(mc.mclist.read_file(f)) if f.is_file() else ""
+    except mc.mclist.ListingError:
+        return ""
+
+
 def cell_lines(ilk, prog, led):
     """[(key, label text)] for every cell of the package: one per ledger record, plus one for a cell with none."""
     out = []
@@ -330,9 +343,11 @@ def cell_lines(ilk, prog, led):
                     and sp[3] != "proof"}
             pk = proof_earns(prog.path, c.name, tier, led["cells"].get(proof_key(prog.path, c.name, tier)))
             law_lbl = current_law_label(prog.path, c.name) if pk[0] else "draft"
+            gap = model_gap(ilk, prog, c, tier)
             needs, bounded = ilk.needed_versions(c), ilk.bounded_identity(c)
             if not recs:
                 top, missing, note = earn_cell(None, None, pk[0], law_lbl)
+                note = " · ".join(x for x in (note, gap) if x)
                 out.append((f"{c.pkg}:{c.name}/{tier}@-", describe(top, missing, note), c.name, tier))
                 continue
             for k, rec in sorted(recs.items()):
@@ -342,6 +357,7 @@ def cell_lines(ilk, prog, led):
                 if verified and h is None:
                     top, missing, note = earn_cell(None, None, pk[0], law_lbl)
                     note = "the record's hash cannot be recomputed here"
+                note = " · ".join(x for x in (note, gap) if x)
                 out.append((k, describe(top, missing, note), c.name, tier))
     return out
 

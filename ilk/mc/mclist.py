@@ -2,7 +2,8 @@
 """mclist: machine-code listings (<col>.ilk.<isa>.htm), words <-> text, exactly. Stdlib only; Python 3.11+ (tomllib).
 
 Design: proto/notes/ilk-mc-listing-design.md. The encoding table is ilk/mc/a64.toml (one table, two interpreters: this
-file and the viewer ilk-mc.js; no per-instruction code here). To write a listing, start from this and run `ilk fmt FILE`:
+file and the viewer ilk-mc.js; no per-instruction code here). To write a listing, read AUTHORING.md
+beside this file, start from this and run `ilk fmt FILE`:
 
   <ilk-mc>
   // adds one
@@ -27,6 +28,7 @@ The convention, written once:
                - an fmov number is short: `#1.0`;
                - where Arm ignores bits that are set (`dup` from a register, a mask in `and`), several words would read alike:
                  only the one an assembler makes is spelled, and the others are `.inst`;
+               - a load or store whose result Arm leaves unpredictable (`ldr x0, [x0], #8`, `ldp x1, x1, [x0]`) is `.inst`;
                - data is .float or .word by the rule above (objdump shows .word).
              Arm's preferred aliases are kept (`mov`, `cmp`, `lsl`, `mul`, `csetm`): each reads back as the one word that
              prints that way, so `mov x0, x1` is ORR, `mov x0, sp` is ADD and `mov x0, #5` is MOVZ, as in an assembler.
@@ -49,8 +51,7 @@ API: render_listing / read_listing (text), parse (lenient, every error), write_c
 """
 from __future__ import annotations
 
-import difflib
-import html
+import functools
 import os
 import re
 import struct
@@ -65,8 +66,8 @@ COND = "eq ne cs cc mi pl vs vc hi ls ge lt gt le al nv".split()
 ARR = {(0, 0): "8b", (1, 0): "16b", (0, 1): "4h", (1, 1): "8h", (0, 2): "2s", (1, 2): "4s", (0, 3): "1d", (1, 3): "2d"}
 FARR = {(0, 0): "2s", (1, 0): "4s", (1, 1): "2d"}   # (Q, sz); (0, 1) is reserved
 SHAPEK = {"ARR", "FARR", "Q", "QL"}
-TARGETK = {"B26": 26, "B19": 19, "ADR": 21}
-KIND_BITS = {"ARR": "qz", "FARR": "qs", "Q": "q", "QL": "q", "VE": "MmHL", "ADR": "il", "B26": "i", "B19": "i"}
+TARGETK = {"B26": 26, "B19": 19, "B14": 14, "ADR": 21}
+KIND_BITS = {"ARR": "qz", "FARR": "qs", "Q": "q", "QL": "q", "VE": "MmHL", "ADR": "il", "B26": "i", "B19": "i", "B14": "i"}
 CDN_TAG = "mc-v1"                       # placeholder pin; the viewer task fixes the real tag (changing it rewrites one line)
 CDN = f"https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@{CDN_TAG}/ilk/mc/ilk-mc.js"
 STYLE = ("ilk-mc{display:block;white-space:pre;font-family:monospace}"
@@ -80,6 +81,12 @@ GEN = re.compile(r'<ilk-gen use="[a-z0-9_]+"(?: [a-z]+="[^"<>&]*")*>')
 OPEN = re.compile(r'<ilk-mc((?:\s+[a-z]+="[^"]*")*)\s*>')
 HEADER = re.compile(r"<!doctype |<meta |<title>|<style>|<script ", re.I)     # what may stand above <ilk-mc>: `fmt` writes it
 MAX_SHOWN = 40
+
+
+def _difflib():
+    """Imported when an error or a rewrite needs it: reading a good listing is the fast path."""
+    import difflib
+    return difflib
 
 
 class ListingError(Exception):
@@ -146,8 +153,26 @@ def read_reg(kind: str, s: str) -> int:
     if m and int(m[2]) <= top:
         raise Bad(f"`{s}`: this operand is {a} {c} register", f"{c}{m[2]}", sort=m[1] in "xwvdsqbh")
     if m and m[1] == c and c in "xw":
-        raise Bad(f"there is no `{s}`: {c} registers are {c}0..{c}30 and {REG31[kind]}", REG31[kind] if m[2] == "31" else None)
+        raise Bad(f"there is no `{s}`: {c} registers are {c}0..{c}30 and {REG31[kind]}. Pick a free one, like {c}9", f"{c}9")
     raise Bad(f"`{s}` is not a register: this operand is {c}0..{c}{top}" + (f" or {REG31[kind]}" if kind in REG31 else ""), sort=True)
+
+
+def width(e, v) -> int:
+    """The bits of the entry's registers: its field F (0 = w), else the kind of its first register."""
+    return (64 if v["F"] else 32) if "F" in e.pos else 64 if e.kinds[e.fields[0][0]][0] == "X" else 32
+
+
+def _reg(kind):
+    """A register operand. Kinds R and RS take their width from the field F; the first register read decides it."""
+    if kind[0] != "R":
+        return lambda e, v, l, c: reg(kind, v[l]), lambda e, v, l, s, c: {l: read_reg(kind, s)}
+
+    def read(e, v, l, s, c):
+        if "F" in v:
+            return {l: read_reg(("X" if v["F"] else "W") + kind[1:], s)}
+        w = s[:1].lower() == "w"
+        return {"F": 0 if w else (1 << len(e.pos["F"])) - 1, l: read_reg(("W" if w else "X") + kind[1:], s)}
+    return lambda e, v, l, c: reg(("X" if v["F"] else "W") + kind[1:], v[l]), read
 
 
 def mask64(N, r, k):
@@ -224,12 +249,20 @@ def _read_dec(e, v, l, s, c):
     return {l: ranged(s, 0, (1 << len(e.pos[l])) - 1)}
 
 
+def _read_amount(e, v, l, s, c):
+    x = number(s)
+    if not 0 <= x <= 4:
+        raise Bad(f"`{s}`: the number after an extension is a shift, 0..4, not something to add", "")
+    return {l: x}
+
+
 def _read_imm12(e, v, l, s, c):
     x = number(s)
     if x > 4095 and x % 4096 == 0 and x >> 12 < 4096:
         return {"i": x >> 12, "h": 1}
     if x < 0:
-        raise Bad(f"`{s}` is below 0, and the table has no subtract of a number. Put it in a register: `mov x2, #{-x}`, `subs x0, x1, x2`", "")
+        other = {"add": "sub", "sub": "add", "cmp": "cmn"}.get(e.name.split(".")[0])
+        raise Bad(f"`{s}` is below 0" + (f". Use `{other}` with {-x}" if other else ""), "")
     return {"i": ranged(s, 0, 4095, also=", or a multiple of 4096 up to 16773120"), "h": 0}
 
 
@@ -239,7 +272,7 @@ def _wide(e, v, l, c):
 
 
 def _read_wide(e, v, l, s, c, invert=False):
-    n = 64 if e.kinds["d"] == "X" else 32
+    n = width(e, v)
     x = number(s)
     if not -(1 << (n - 1)) <= x < 1 << n:
         raise Bad(f"`{s}` does not fit in {n} bits")
@@ -251,26 +284,82 @@ def _read_wide(e, v, l, s, c, invert=False):
             return {"i": x >> 16 * h, "h": h}
     if invert:
         x ^= (1 << n) - 1
-    raise Bad(f"`{s}` needs more than one 16-bit piece" + (f". Write `mov w{v['d']}, #{hex(x & 65535)}`, then `movk w{v['d']}, #{hex(x >> 16)}, lsl #16`"
-              if x >> 32 == 0 else ", and only numbers below 2^32 can be built from two"), "")
+    pieces = [(16 * h, x >> 16 * h & 65535) for h in range(n // 16) if x >> 16 * h & 65535]
+    d = reg("X" if n == 64 else "W", v["d"])
+    raise Bad(f"`{s}` needs more than one 16-bit piece. Write " + ", then ".join(
+        f"`mov{'k' if j else ''} {d}, #{hex(y << sh if not j else y)}{f', lsl #{sh}' if j else ''}`" for j, (sh, y) in enumerate(pieces)), "")
 
 
 def _notwide(e, v, l, c):
-    x = v["i"] << 16 * v["h"] ^ 0xFFFFFFFF
-    return hex(x) if v["h"] else str(_sext(x, 32))
+    n = width(e, v)
+    x = v["i"] << 16 * v["h"] ^ (1 << n) - 1
+    return hex(x) if v["h"] else str(_sext(x, n))
 
 
 def _mask(e, v, l, c):
-    x = mask64(v["N"], v["r"], v["k"])
-    return None if x is None else hex(x)
+    x = mask64(v.get("N", 0), v["r"], v["k"])
+    return None if x is None else hex(x & (1 << width(e, v)) - 1)
 
 
 def _read_mask(e, v, l, s, c):
-    x = number(s)
-    f = mask_fields(x & (1 << 64) - 1) if -(1 << 63) <= x < 1 << 64 else None
+    x, n = number(s), width(e, v)
+    f = None
+    if -(1 << n - 1) <= x < 1 << n:
+        x &= (1 << n) - 1
+        f = mask_fields(x if n == 64 else x << 32 | x)
     if f is None:
-        raise Bad(f"`{s}` is not a mask `and` can hold: one run of ones, possibly repeated or wrapped around, not 0 and not all ones")
-    return dict(zip("Nrk", f))
+        raise Bad(f"`{s}` is not a number this instruction can hold: one run of 1 bits, possibly repeated or wrapped around, "
+                  f"not 0 and not all ones. Put it in a register first: `mov {'x' if n == 64 else 'w'}2, #...`", "")
+    return dict(zip("Nrk", f)) if "N" in e.pos else dict(zip("rk", f[1:]))
+
+
+def _one_piece(x, n):
+    """Can one movz or movn make x? Then that is what `mov` means."""
+    return any(y >> 16 * h << 16 * h == y and y >> 16 * h < 65536 for y in (x, x ^ (1 << n) - 1) for h in range(n // 16))
+
+
+def _maskmov(e, v, l, c):
+    s = _mask(e, v, l, c)
+    return None if s is None or v["d"] != 31 and _one_piece(int(s, 16), width(e, v)) else s       # movz can't write sp
+
+
+def _read_maskmov(e, v, l, s, c):
+    try:
+        f, n = _read_mask(e, v, l, s, c), width(e, v)
+    except Bad as ex:
+        raise Bad(str(ex), sort=True) from None     # the message about a plain `mov` says more
+    if v["d"] != 31 and _one_piece(number(s) & (1 << n) - 1, n):
+        raise Bad(f"`{s}` is a plain `mov`", sort=True)
+    return f
+
+
+def _scale(e, v):
+    return (4 << bool(v["F"])) if "F" in e.pos else {"ldrb": 1, "strb": 1}[e.name[:4]]
+
+
+def _read_scaled(e, v, l, s, c):
+    return _scaled(_scale(e, v), e.kinds[l] == "S")(e, v, l, s, c)
+
+
+def _read_unscaled(e, v, l, s, c):
+    """`ldr x0, [x1, #-8]`: the offsets only the unscaled form holds."""
+    x, k = number(s), _scale(e, v)
+    if x >= 0 and x % k == 0:
+        raise Bad(f"`{s}` is not in 0..{4095 * k} in steps of {k}", str(min(x, 4095 * k)))
+    return {"i": ranged(s, -256, 255) & 511}
+
+
+def _read_bitreg(e, v, l, s, c):
+    if s[:1].lower() == "w":
+        return {l: read_reg("W", s), "low": 1}
+    return {l: read_reg("X", s)}
+
+
+def _read_log2(e, v, l, s, c):
+    k = 3 if v["F"] else 2
+    if number(s) != k:
+        raise Bad(f"`{s}`: the shift must match the size loaded or stored: {k}, or leave it out", str(k))
+    return {}
 
 
 def _imm5(i):
@@ -390,8 +479,8 @@ def _read_to(e, v, l, s, c):
     elif re.fullmatch(r"[-+]?[0-9]\w*", s):
         raise Bad(f"`{s}`: assemblers disagree on a bare number here (an address or a distance); use a label, or `.+8` for 8 bytes on", ".+8")
     else:
-        near = difflib.get_close_matches(s, c.by_name, 1, 0) or [None]
-        raise Bad(f"no line `{s}:` in this listing" + (f" (labels: {', '.join(list(c.by_name)[:8])})" if c.by_name else " (it has no labels)"), near[0])
+        near = [x for x in c.by_name if x.lower() == s.lower()] or _difflib().get_close_matches(s, c.by_name, 1, 0.8) or [""]
+        raise Bad(f"no line `{s}:` in this listing: add it where the jump should land" + (f" (labels now: {', '.join(list(c.by_name)[:8])})" if c.by_name else ""), near[0])
     step, top = (1, 1 << 20) if n == 21 else (4, 1 << n + 1)
     if off % step or not -top <= off < top:
         raise Bad(f"`{s}` is {off} bytes away: " + ("not a whole number of instructions" if off % step else "too far"))
@@ -417,22 +506,32 @@ def _read_fp8(e, v, l, s, c):
 
 
 def _read_width(e, v, l, s, c):
-    return {"k": v["r"] + ranged(s, 1, 64 - v["r"]) - 1}
+    return {"k": v["r"] + ranged(s, 1, max(1, width(e, v) - v["r"])) - 1}
 
 
 _INV = [COND[i ^ 1] for i in range(14)]
 FILTERS = {
     "dec": (SIGNED, _dec, _read_dec, "1"),
+    "amount": (SIGNED, _dec, _read_amount, "1"),
     "imm12": (SIGNED, lambda e, v, l, c: str(v["i"]) if v["h"] == 0 else None, _read_imm12, "1"),
     "wide": (SIGNED, _wide, _read_wide, "1"),
     "notwide": (SIGNED, _notwide, lambda *a: _read_wide(*a, invert=True), "-1"),
     "mask": (SIGNED, _mask, _read_mask, "0xff"),
-    "from63": (SIGNED, lambda e, v, l, c: str(63 - v["k"]), lambda e, v, l, s, c: {"k": 63 - ranged(s, 1, 63)}, "2"),
-    "from64": (SIGNED, lambda e, v, l, c: str(64 - v["r"]), lambda e, v, l, s, c: {"r": 64 - ranged(s, 1, 63)}, "4"),
+    "maskmov": (SIGNED, _maskmov, _read_maskmov, "0x1ff00ff"),
+    "left": (SIGNED, lambda e, v, l, c: str(width(e, v) - 1 - v["k"]),
+             lambda e, v, l, s, c: {"k": width(e, v) - 1 - ranged(s, 1, width(e, v) - 1)}, "2"),
+    "lsb": (SIGNED, lambda e, v, l, c: str(width(e, v) - v["r"]), lambda e, v, l, s, c: {"r": width(e, v) - ranged(s, 1, width(e, v) - 1)}, "4"),
     "plus1": (SIGNED, lambda e, v, l, c: str(v["k"] + 1), lambda e, v, l, s, c: {"k": ranged(s, 1, v["r"]) - 1}, "1"),
     "width": (SIGNED, lambda e, v, l, c: str(v["k"] - v["r"] + 1) if v["k"] >= v["r"] else None, _read_width, "1"),
     "x8": (SIGNED, None, None, "8"),                        # signed or not by the field's kind: filled in by Hole
     "x16": (SIGNED, lambda e, v, l, c: str(16 * v[l]), _scaled(16), "16"),
+    "x2": (SIGNED, lambda e, v, l, c: str(2 * v[l]), _scaled(2), "2"),
+    "x4": (SIGNED, lambda e, v, l, c: str(4 * v[l]), _scaled(4), "4"),
+    "scaled": (SIGNED, lambda e, v, l, c: str(_scale(e, v) * (_sext(v[l], len(e.pos[l])) if e.kinds[l] == "S" else v[l])), _read_scaled, "16"),
+    "unscaled": (SIGNED, lambda e, v, l, c: None if _sext(v["i"], 9) % _scale(e, v) == 0 and v["i"] < 256 else str(_sext(v["i"], 9)), _read_unscaled, "-8"),
+    "log2": (SIGNED, lambda e, v, l, c: "3" if v["F"] else "2", _read_log2, "2"),
+    "bitreg": (WORD, lambda e, v, l, c: reg("X" if v["b"] > 31 else "W", v[l]), _read_bitreg, "w0"),
+    "bit": (SIGNED, _dec, lambda e, v, l, s, c: {l: ranged(s, 0, 31 if v.get("low") else 63)}, "0"),
     "fp8": (DOTTED, lambda e, v, l, c: fp8(v["i"]), _read_fp8, "1.0"),
     "shift": (WORD, lambda e, v, l, c: SHIFT[v[l]], lambda e, v, l, s, c: {l: _pick(SHIFT, s, "a shift")}, "lsl"),
     "extx": (WORD, lambda e, v, l, c: EXT[v[l]] if v[l] & 3 == 3 else None,
@@ -473,8 +572,10 @@ def _filter(e, l, name):
         return FILTERS[name]
     if kind in FILTERS:
         return FILTERS[kind]
-    if kind[:1] in "XWVD":
-        return (WORD, lambda e, v, l, c: reg(kind, v[l]), lambda e, v, l, s, c: {l: read_reg(kind, s)}, None)
+    if kind == "S":
+        return (SIGNED, lambda e, v, l, c: str(_sext(v[l], len(e.pos[l]))), _scaled(1, True), "8")
+    if kind[:1] in "XWVDR":
+        return (WORD, *_reg(kind), None)
     return FILTERS["dec"]
 
 
@@ -484,6 +585,11 @@ def _squeeze(s: str) -> str:
     """A line or a template without the spacing and `#` that carry nothing."""
     s = re.sub(r"\s+", " ", re.sub(r"(?<=[\s,A-Za-z])#\s*(?=[-+]?[0-9\0])", " ", s)).strip()     # \0: a template's hole
     return re.sub(r" ?([,\]}!]) ?|([\[{]) ", r"\1\2", s)
+
+
+def _shape(s: str) -> tuple:
+    """What a line and a template must share before a regex is worth compiling: the commas outside braces, and a final `!`."""
+    return re.sub(r"\{[^{}]*\}", "", s).count(","), s.endswith("!")
 
 
 class Conds:
@@ -516,6 +622,7 @@ class Form:
         parts = self.HOLE.split(self.template)              # literal, letter, filter, literal, ...
         self.lits, self.holes = parts[0::3], [(l, _filter(e, l, f)) for l, f in zip(parts[1::3], parts[2::3])]
         self._rx = None
+        self.shape = _shape(self.template)
 
     @property
     def rx(self):
@@ -568,7 +675,7 @@ class Form:
         out, j, n = [], 0, 0
         for l, f in self.holes:
             kind = self.e.kinds.get(l, "")
-            default = next(iter(c.by_name), f[3]) if f is FILTERS["to"] else f[3] or reg(kind, n)
+            default = next(iter(c.by_name), f[3]) if f is FILTERS["to"] else f[3] or reg("X" + kind[1:] if kind[0] == "R" else kind, n)
             if f is FILTERS["list"]:            # `ld1 v0.4s, ...` without its braces
                 texts = re.sub(r"(?<!\S)(v\d+) (\d+[bhsd])(?!\S)", r"{\1.\2}", " ".join(texts)).split(" ")
             n += f[3] is None
@@ -655,8 +762,15 @@ class Enc:
                     nxt.append((mm, vv))
             subs = nxt
         self.pats = subs
-        self.undef = [Conds(x) for x in o.get("undef", ())]
-        self.forms = [Form(self, x) for x in o.get("asm", ())]
+        self._undef, self.asm = o.get("undef", ()), o.get("asm", ())
+
+    @functools.cached_property                  # a listing uses a few dozen entries; the others stay text
+    def undef(self):
+        return [Conds(x) for x in self._undef]
+
+    @functools.cached_property
+    def forms(self):
+        return [Form(self, x) for x in self.asm]
 
     def unpack(self, w: int) -> dict:
         """{pattern letter: value}."""
@@ -694,7 +808,8 @@ class Isa:
 
     def __init__(self, path: Path):
         d = tomllib.loads(Path(path).read_text(encoding="utf-8"))
-        self.path, self.missing = Path(path), d.get("missing", {})
+        self.path, self.missing, self.instead = Path(path), d.get("missing", {}), d.get("instead", {})
+        self.instead |= {"b" + x: "b." + x for x in COND + ["hs", "lo"]}
         self.encs = [Enc(o, d["kind"]) for o in d["op"]]
         names = [e.name for e in self.encs]
         if len(set(names)) != len(names):
@@ -704,15 +819,26 @@ class Isa:
             for m2, v2, e2 in self.pats[i + 1:]:
                 if e1 is not e2 and v1 & m2 & m1 == v2 & m1 & m2:
                     raise ValueError(f"{path}: {e1.name} and {e2.name} match the same word")
-        self.by_op: dict = {}                   # a spelling's first name -> its forms
+        self.by_mask: dict = {}                 # mask -> {value: entry}: one lookup per distinct mask
+        for m, v, e in self.pats:
+            self.by_mask.setdefault(m, {})[v] = e
+        self._ops_of: dict = {}                 # a spelling's first name -> [(entry, index of the form)]
         for e in self.encs:
-            for f in e.forms:
-                self.by_op.setdefault(f.op, []).append(f)
+            for k, text in enumerate(e.asm):
+                self._ops_of.setdefault(re.match(r"\w+", text.partition("=> ")[2])[0], []).append((e, k))
+
+    @functools.cached_property
+    def by_op(self) -> dict:
+        """Every spelling's first name -> its forms. For explaining errors; `_forms` is enough to read a line."""
+        return {op: self._forms(op) for op in self._ops_of}
+
+    def _forms(self, op) -> list:
+        return [e.forms[k] for e, k in self._ops_of.get(op, ())]
 
     def decode(self, w: int):
         """(entry, {pattern letter: value}) or None for a word outside the table."""
-        for m, v, e in self.pats:
-            if w & m == v:
+        for m, at in self.by_mask.items():
+            if e := at.get(w & m):
                 return e, e.unpack(w)
         return None
 
@@ -724,9 +850,9 @@ class Isa:
     def _tries(self, line: str, c: Ctx):
         """Every spelling of the table against one line: ({word: form}, the forms that fit, [(Bad, form, operand texts)])."""
         s = _squeeze(line)
-        words, fit, errs = {}, [], []
-        for f in self.by_op.get(re.match(r"\w*", s)[0].lower(), ()):
-            m = f.rx.fullmatch(s)
+        words, fit, errs, shape = {}, [], [], _shape(s)
+        for f in self._forms(re.match(r"\w*", s)[0].lower()):
+            m = f.rx.fullmatch(s) if f.shape == shape else None
             if not m:
                 continue
             fit.append(f)
@@ -745,7 +871,11 @@ class Isa:
         if len(words) == 1:
             (w, f), = words.items()
             if not any(w & m == v for m, v in f.e.pats) or f.e.undefined(f.e.unpack(w)):
-                raise Bad("Arm leaves this combination of operands undefined")
+                v = f.e.unpack(w)
+                if "p" in v and "t" in v and v["n"] in (v["t"], v.get("a")) and v["n"] != 31:     # a stepping load or store
+                    r, does = v["n"], "loads over" if f.op.startswith("ld") else "stores"
+                    raise Bad(f"this line steps the address in x{r} and also {does} the same register (w{r} is the low half of x{r}): use another register for the data")
+                raise Bad("Arm leaves the result of this combination of operands undefined")
             return w
         if words:
             raise Bad("this line has more than one meaning: " + ", ".join(f"0x{w:08x} (`{self.spell(w, c)}`)" for w in words))
@@ -755,10 +885,12 @@ class Isa:
         """Why a line does not read, and the nearest lines that do."""
         s = _squeeze(line)
         op = re.match(r"\w*", s)[0].lower()
+        if slip := self._slip(line, op, c):
+            return slip
         forms = self.by_op.get(op, [])
         hint = self.missing.get(op, "")
         if not forms:
-            near = difflib.get_close_matches(s.split(" ")[0].lower(), self._ops(), 3, 0.5)
+            near = _difflib().get_close_matches(s.split(" ")[0].lower(), self._ops(), 3, 0.5)
             return f"no instruction `{line.split()[0]}` in the table. " + (
                 hint if hint else f"Nearest: {', '.join(f'`{x}`' for x in near)}" if near
                 else "If the instruction is right, write its word as `.inst 0x…`")
@@ -780,9 +912,58 @@ class Isa:
             if x and (y := self._canon(x, c)) and y not in lines:
                 lines.append(y)
         if not errs:
-            lines.sort(key=lambda x: -difflib.SequenceMatcher(None, _squeeze(x), s).ratio())
+            lines.sort(key=lambda x: -_difflib().SequenceMatcher(None, _squeeze(x), s).ratio())
         near = " or ".join(f"`{x}`" for x in lines[:1 if errs or hint else 3])
         return ". ".join(x.removesuffix(".") for x in (msg, hint, near and "Nearest: " + near) if x)
+
+    def _slip(self, line, op, c) -> str:
+        """The slips that a spelling's own error would explain badly: what is wrong, and the line that was meant. Or ""."""
+        line = line.strip()
+        reads = lambda x: self._canon(x, c)         # noqa: E731
+        if (m := re.match(r"[\w.]+(,)", line)) and (y := reads(line[:m.start(1)] + " " + line[m.end():])):
+            return f"no comma after the instruction's name: `{y}`"
+        if line.endswith(",") and (y := reads(line.rstrip(" ,"))):
+            return f"no comma at the end: `{y}`"
+        if (m := re.match(r"b\s+\.(\w+\s.*)", line)) and (y := reads("b." + m[1])):
+            return f"no space in the instruction's name: `{y}`"
+        # words after a line that reads
+        for k in reversed([m.start() for m in re.finditer(r"\s+", line)]):
+            rest = line[k:].strip()
+            if re.match(r"[#(<>=*!-]*\s*[A-Za-z]", rest) and not re.match(r"#?-?\d|(?:[xwvdsqbh]\d+|sp|[xw]zr|ls[lr]|asr|ror|[us]xt[bhwx])\b", rest, re.I) and (y := reads(line[:k])):
+                return f"`{rest}` is not part of the instruction. A comment starts with `//`: `{y}  // {rest.lstrip('#(<>=*!- ')}`"
+        # another name for it
+        first = re.match(r"\s*(\w*)", line[len(op):])[1].lower()
+        if op in self.instead and (op not in self.by_op or re.fullmatch(r"[xw](\d+|zr)|w?sp", first)):
+            new = self.instead[op]
+            y = reads(new + line[len(op):])
+            what = f"`{op}` is for vector registers here" if op in self.by_op else f"no instruction `{op}`"
+            return f"{what}: write `{y or new}`" + ("" if y else " and its operands")
+        # one operand too many
+        head, comma, last = line.rpartition(",")
+        last = last.strip()
+        other = {"add": "sub", "sub": "add"}.get(op)
+        if other and (m := re.fullmatch(r"#?\s*-(\w+)", last)) and (y := reads(f"{other}{head[len(op):]}, #{m[1]}")):
+            return f"`{last}` is below 0: write `{y}`"
+        if comma and "[" not in line and re.fullmatch(r"#?-?(0[xX])?[0-9a-fA-F]+|[xw]\d+", last) and (y := reads(head)):
+            d = re.match(r"\w+\s+(\w+)", line)
+            two = reads(f"{op} {d[1]}, {d[1]}, {last}") if d and op in ("add", "sub", "mul", "and", "orr", "eor") else None
+            return f"one operand too many: `{last}`. " + (f"Use two lines: `{y}`, then `{two}`" if two else f"Without it: `{y}`")
+        # x and w registers mixed, or the other width
+        if re.search(r"\[\s*\w+\s*,\s*w\d+\s*\]", line) and (y := reads(re.sub(r"\]", ", uxtw]", line, count=1))):
+            return f"a w register as an index needs `uxtw`: `{y}`"
+        regs = list(re.finditer(r"\b([xw])(\d+|zr)\b", line, re.I))
+        if regs and not self._tries(line, c)[0]:
+            def turn(want):                         # want: the letter for register k
+                out = line
+                for k, m in reversed(list(enumerate(regs))):
+                    out = out[:m.start(1)] + want(k, m[1].lower()) + out[m.end(1):]
+                return out
+            d = regs[0][1].lower()                  # the destination's width first: that is what the author asked for
+            for want in (lambda k, r: d, lambda k, r: r if k else "xw"[r == "x"], lambda k, r: "w" if k else "x", lambda k, r: "x" if k else "w",
+                         lambda k, r: "w", lambda k, r: "x"):
+                if y := reads(turn(want)):
+                    return f"x and w registers are the wrong way round or mixed here (w0 is the low half of x0): `{y}`"
+        return ""
 
     def _canon(self, x, c):
         words = self._tries(x, c)[0]
@@ -833,7 +1014,7 @@ def _labels(table: Isa, words, kinds) -> dict:
 
 def item_line(it) -> str:
     tag, attrs, text = it
-    return f"<{tag}{''.join(f' {k}={chr(34)}{v}{chr(34)}' for k, v in attrs)}>{html.escape(text, quote=False)}</{tag}>"
+    return f"<{tag}{''.join(f' {k}={chr(34)}{v}{chr(34)}' for k, v in attrs)}>{text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')}</{tag}>"
 
 
 def render_body(words, kinds, items=None, isa_name: str = "a64", gens=()) -> list:
@@ -913,6 +1094,25 @@ def program_lines(lst) -> list:
     """[(file line, mnemonic)] of the words only a whole program may hold (the table's `use`). A cell may not."""
     ds = [(n, isa(lst.isa).decode(w)) for w, k, n in zip(lst.words, lst.kinds, lst.lines or [0] * len(lst.words)) if k == "x"]
     return [(n, d[0].name) for n, d in ds if d and d[0].program]
+
+
+MODEL = HERE.parent / "lean" / "test" / "encodings.txt"     # the Lean decoder's table: an Arm id, a mask and a value per row
+
+
+def outside_model(lst) -> list:
+    """The mnemonics of the cell's instructions that the Lean model does not decode, in order. Such a cell can be tested but not
+    proved: the table is for writing, and it grows without the model."""
+    if not MODEL.is_file():
+        return []
+    rows = [(int(m, 16), int(v, 16)) for _, m, v in (l.split() for l in MODEL.read_text().splitlines() if l.strip())]
+    c = Ctx()
+    out = [isa(lst.isa).spell(w, c).split(" ")[0] for w, k in zip(lst.words, lst.kinds) if k == "x" and not any(w & m == v for m, v in rows)]
+    return list(dict.fromkeys(out))
+
+
+def model_note(lst) -> str:
+    gone = outside_model(lst)
+    return f"can be tested, not proved: the Lean model lacks {', '.join(gone[:6])}{f' and {len(gone) - 6} more' if len(gone) > 6 else ''}" if gone else ""
 
 
 def _data(line: str) -> "tuple | None":
@@ -1027,6 +1227,9 @@ def parse(text: str, path, isa_name: str = "a64", cell: "str | None" = None):
                 pending.append(_element(s))
                 continue
             code, slash, comment = s.partition("//") if not re.match(r'\.\w+\s*"', s) else (s, "", "")
+            # `# text` is a comment for GNU as at the start of a line, and nothing at all elsewhere, so it can only be one
+            if not slash and (m := re.search(r"(?:^|(?<=[^\s,\[])\s+)#(?=\s*[A-Za-z])", s)) and not re.match(r'\.\w+\s*"', s):
+                code, slash, comment = s[:m.start()], "//", s[m.end():]
             if slash:
                 if comment.startswith("@"):
                     raise Bad('write an annotation as `<ilk-inv name="N">TERM</ilk-inv>`, not as a `//@` comment')
@@ -1057,8 +1260,9 @@ def parse(text: str, path, isa_name: str = "a64", cell: "str | None" = None):
         c.at, w, k = 4 * i, 0, "x"
         try:
             if ";" in s or s.startswith(("#", "@", "/*", "|")) and not s.startswith("#0"):
-                raise Bad("one instruction per line, and a comment starts with `//` (`;` starts a comment for some assemblers and "
-                          "separates instructions for others)" if ";" in s else "a comment starts with `//`")
+                again = ";" in s and any("`;`" in m for _, m in errs)
+                raise Bad("`;` again: write `//` for a comment" if again else "a comment starts with `//`, and each instruction has its own line. "
+                          "`;` means the one to some assemblers and the other to others" if ";" in s else "a comment starts with `//`")
             if re.match(r"[0-9]+:", s):
                 raise Bad("numbered labels are not read; name the label, like `loop:`")
             w, k = _data(s) or (table.read(s, c), "x")
@@ -1110,10 +1314,29 @@ def fmt_text(text: str, path, isa_name: str = "a64"):
     cell = path_cell(path)
     lst, errs, notes = parse(text, path, isa_name, cell)
     if cell:
-        errs = sorted(errs + [(n, f"`{op}` is for whole programs; a cell makes no system call") for n, op in program_lines(lst)])
+        errs = sorted(errs + [(n, f"`{op}` is for whole programs; a cell calls nothing, the system included") for n, op in program_lines(lst)])
     if errs:
         raise ListingError(path, errs)
     return render_listing(path, lst.cell, lst.words, lst.kinds, lst.items, isa_name, lst.gens), lst, notes
+
+
+def lint(lst) -> list:
+    """[(file line, remark)]: what a listing that reads surely does, and its author surely didn't mean."""
+    table, out, n = isa(lst.isa), [], len(lst.words)
+    ds = [table.decode(w) if k == "x" else None for w, k in zip(lst.words, lst.kinds)]
+    back = []                                           # loops: (first word, the branch back)
+    for i, d in enumerate(ds):
+        l = next((l for l, kd in d[0].fields if kd in TARGETK and kd != "ADR"), None) if d else None
+        if l and (off := _offset(d[0], d[1], l)) <= 0:
+            back.append((i + off // 4, i))
+        code_ends = lst.kinds[i] == "x" and (i + 1 == n or lst.kinds[i + 1] == "d")
+        if code_ends and d and d[0].name not in ("ret", "b", "svc"):
+            out.append((lst.lines[i], "the code runs on past this line: end it with `ret`, or with a branch"))
+    for i, d in enumerate(ds):
+        if d and re.match(r"ldr[bh]?\.[irx]$", d[0].name) and not d[1].get("F") and d[1]["t"] == d[1]["n"] != 31 and any(a <= i <= b for a, b in back):
+            r = d[1]["t"]
+            out.append((lst.lines[i], f"w{r} is the low half of x{r}, so this load destroys the address in x{r}, and the loop uses it again. Load into another register"))
+    return sorted(out)
 
 
 def cmd_fmt(paths, check=False) -> int:
@@ -1138,7 +1361,9 @@ def cmd_fmt(paths, check=False) -> int:
             continue
         for n, m in notes:
             print(f"{f}:{n}: note: {m}")
-        n = f"{len(lst.words)} words"
+        if path_cell(f) and (m := model_note(lst)):
+            print(f"{f}: note: this cell {m}")
+        n = f"{len(lst.words)} word{'s' if len(lst.words) != 1 else ''}"
         if new == old:
             print(f"{f}: ok, {n}")
         elif check:
@@ -1149,6 +1374,8 @@ def cmd_fmt(paths, check=False) -> int:
             tmp.write_text(new, encoding="utf-8", newline="\n")
             os.replace(tmp, f)
             print(f"{f}: ok, {n}; rewritten in the canonical form (read it again before you edit it)")
+        for k, m in lint(parse(new, f)[0]):
+            print(f"{f}:{k}: note: {m}")
     return rc
 
 
@@ -1159,7 +1386,7 @@ def carry(old: Listing, words, kinds):
     diff); an item goes with its word. If its word changed or went away it goes to the next word that survived (or the
     cell's end). Returns (items, [message])."""
     new_of: dict = {}
-    sm = difflib.SequenceMatcher(None, [(w, k) for w, k in zip(old.words, old.kinds)], list(zip(words, kinds)), autojunk=False)
+    sm = _difflib().SequenceMatcher(None, [(w, k) for w, k in zip(old.words, old.kinds)], list(zip(words, kinds)), autojunk=False)
     for a, b, size in sm.get_matching_blocks():
         for j in range(size):
             new_of[a + j] = b + j

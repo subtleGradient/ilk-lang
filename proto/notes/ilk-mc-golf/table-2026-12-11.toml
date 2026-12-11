@@ -1,0 +1,555 @@
+# The lab's own copy of the encoding table, frozen on 2026-12-11 from ilk/mc/a64.toml (65 entries). Waves 1 to 3 and the local wave
+# ran on it. The real table has grown since and would overlap the lab's extra rows (table.py); the `arm` variant uses the real one.
+
+[kind.X]
+doc = "x register, 31 = zr"
+
+[kind.XS]
+doc = "x register, 31 = sp"
+
+[kind.W]
+doc = "w register, 31 = zr"
+
+[kind.WS]
+doc = "w register, 31 = sp"
+
+[kind.V]
+doc = "vector register v0-v31"
+
+[kind.D]
+doc = "scalar d0-d31"
+
+[kind.U]
+doc = "unsigned decimal"
+
+[kind.S]
+doc = "signed decimal"
+
+[kind.C]
+doc = "condition code"
+
+[kind.VE]
+doc = "by-element register: letter plus index"
+bits = "MmHL"
+
+[kind.ARR]
+doc = "vector shape from Q:size"
+bits = "qz"
+
+[kind.FARR]
+doc = "vector shape from Q:sz (float)"
+bits = "qs"
+
+[kind.Q]
+doc = "Q only: 64/128"
+
+[kind.QL]
+doc = "Q only: 8b/16b (logical ops)"
+
+[kind.ADR]
+doc = "adr target in bytes"
+bits = "il"
+
+[kind.B26]
+doc = "branch target, imm26 words"
+bits = "i"
+
+[kind.B19]
+doc = "branch target, imm19 words"
+bits = "i"
+
+
+[[op]]
+name = "add.e"
+pat = "10001011001 mmmmm ooo iii nnnnn ddddd"
+f = "d:XS n:XS m:X o:U i:U"
+class = "alu"
+arm = "ADD_64_addsub_ext"
+lean = "addExt: m i n d"
+
+[[op]]
+name = "sub.e"
+pat = "11001011001 mmmmm ooo iii nnnnn ddddd"
+f = "d:XS n:XS m:X o:U i:U"
+class = "alu"
+arm = "SUB_64_addsub_ext"
+lean = "subExt: m i n d"
+
+[[op]]
+name = "add.r"
+pat = "10001011 hh 0 mmmmm iiiiii nnnnn ddddd"
+f = "d:X n:X m:X h:U i:U"
+class = "alu"
+arm = "ADD_64_addsub_shift"
+lean = "addShift: m i n d"
+
+[[op]]
+name = "subs.r"
+pat = "11101011 hh 0 mmmmm iiiiii nnnnn ddddd"
+f = "d:X n:X m:X h:U i:U"
+class = "alu"
+arm = "SUBS_64_addsub_shift"
+lean = "subsShift: m i n d"
+
+[[op]]
+name = "orr.r"
+pat = "10101010 hh 0 mmmmm iiiiii nnnnn ddddd"
+f = "d:X n:X m:X h:U i:U"
+class = "logic"
+arm = "ORR_64_log_shift"
+lean = "orrShift: m i n d"
+
+[[op]]
+name = "add.i"
+pat = "100100010 h iiiiiiiiiiii nnnnn ddddd"
+f = "d:XS n:XS i:U h:U"
+class = "alu"
+arm = "ADD_64_addsub_imm"
+lean = "addImm: h i n d"
+
+[[op]]
+name = "subs.i"
+pat = "111100010 h iiiiiiiiiiii nnnnn ddddd"
+f = "d:X n:XS i:U h:U"
+class = "alu"
+arm = "SUBS_64S_addsub_imm"
+
+[[op]]
+name = "subs.iw"
+pat = "011100010 h iiiiiiiiiiii nnnnn ddddd"
+f = "d:W n:WS i:U h:U"
+class = "alu"
+arm = "SUBS_32S_addsub_imm"
+lean = "subsImmW: h i n d"
+
+[[op]]
+name = "and.i"
+pat = "100100100 N rrrrrr kkkkkk nnnnn ddddd"
+f = "d:XS n:X N:U r:U k:U"
+class = "logic"
+arm = "AND_64_log_imm"
+lean = "andImm: N r k n d"
+
+[[op]]
+name = "ubfm"
+pat = "1101001101 rrrrrr kkkkkk nnnnn ddddd"
+f = "d:X n:X r:U k:U"
+class = "logic"
+arm = "UBFM_64M_bitfield"
+lean = "ubfm: r k n d"
+
+[[op]]
+name = "movz"
+pat = "110100101 hh iiiiiiiiiiiiiiii ddddd"
+f = "d:X i:U h:U"
+class = "move"
+arm = "MOVZ_64_movewide"
+lean = "movz: =1 h i d"
+
+[[op]]
+name = "movz.w"
+pat = "0101001010 h iiiiiiiiiiiiiiii ddddd"
+f = "d:W i:U h:U"
+class = "move"
+arm = "MOVZ_32_movewide"
+lean = "movz: =0 h i d"
+
+[[op]]
+name = "movn.w"
+pat = "0001001010 h iiiiiiiiiiiiiiii ddddd"
+f = "d:W i:U h:U"
+class = "move"
+arm = "MOVN_32_movewide"
+lean = "movnW: h i d"
+
+[[op]]
+name = "movk.w"
+pat = "0111001010 h iiiiiiiiiiiiiiii ddddd"
+f = "d:W i:U h:U"
+class = "move"
+arm = "MOVK_32_movewide"
+
+[[op]]
+name = "madd"
+pat = "10011011000 mmmmm 0 aaaaa nnnnn ddddd"
+f = "d:X n:X m:X a:X"
+class = "alu"
+arm = "MADD_64A_dp_3src"
+lean = "madd: m a n d"
+
+[[op]]
+name = "csinv.w"
+pat = "01011010100 mmmmm cccc 00 nnnnn ddddd"
+f = "d:W n:W m:W c:C"
+class = "alu"
+arm = "CSINV_32_condsel"
+lean = "csinvW: m c n d"
+
+[[op]]
+name = "adr"
+pat = "0 ll 10000 iiiiiiiiiiiiiiiiiii ddddd"
+f = "d:X A:ADR"
+class = "move"
+arm = "ADR_only_pcreladdr"
+
+[[op]]
+name = "b"
+pat = "000101 iiiiiiiiiiiiiiiiiiiiiiiiii"
+f = "i:B26"
+class = "branch"
+arm = "B_only_branch_imm"
+lean = "b: i"
+
+[[op]]
+name = "b.c"
+pat = "01010100 iiiiiiiiiiiiiiiiiii 0 cccc"
+f = "c:C i:B19"
+class = "branch"
+arm = "B_only_condbranch"
+lean = "bCond: i c"
+
+[[op]]
+name = "cbz"
+pat = "10110100 iiiiiiiiiiiiiiiiiii ttttt"
+f = "t:X i:B19"
+class = "branch"
+arm = "CBZ_64_compbranch"
+
+[[op]]
+name = "ret"
+pat = "1101011001011111000000 nnnnn 00000"
+f = "n:X"
+class = "branch"
+arm = "RET_64R_branch_reg"
+lean = "ret: n"
+
+[[op]]
+name = "svc"
+pat = "11010100000 iiiiiiiiiiiiiiii 00001"
+f = "i:U"
+class = "branch"
+arm = "SVC_EX_exception"
+
+[[op]]
+name = "ldr.wr"
+pat = "10111000011 mmmmm ooo S 10 nnnnn ttttt"
+f = "t:W n:XS m:X o:U S:U"
+class = "mem"
+arm = "LDR_32_ldst_regoff"
+lean = "ldrW: m S n t"
+
+[[op]]
+name = "str.wr"
+pat = "10111000001 mmmmm ooo S 10 nnnnn ttttt"
+f = "t:W n:XS m:X o:U S:U"
+class = "mem"
+arm = "STR_32_ldst_regoff"
+lean = "strW: m S n t"
+
+[[op]]
+name = "ldp.d+"
+pat = "0110110011 iiiiiii aaaaa nnnnn ttttt"
+f = "t:D a:D n:XS i:S"
+class = "mem"
+arm = "LDP_D_ldstpair_post"
+
+[[op]]
+name = "ldp.d"
+pat = "0110110101 iiiiiii aaaaa nnnnn ttttt"
+f = "t:D a:D n:XS i:S"
+class = "mem"
+arm = "LDP_D_ldstpair_off"
+
+[[op]]
+name = "stp.d"
+pat = "0110110100 iiiiiii aaaaa nnnnn ttttt"
+f = "t:D a:D n:XS i:S"
+class = "mem"
+arm = "STP_D_ldstpair_off"
+
+[[op]]
+name = "stp.d!"
+pat = "0110110110 iiiiiii aaaaa nnnnn ttttt"
+f = "t:D a:D n:XS i:S"
+class = "mem"
+arm = "STP_D_ldstpair_pre"
+
+[[op]]
+name = "add.v"
+pat = "0 q 001110 zz 1 mmmmm 100001 nnnnn ddddd"
+f = "T:ARR d:V n:V m:V"
+class = "vint"
+arm = "ADD_asimdsame_only"
+lean = "add4s: m n d"
+
+[[op]]
+name = "sub.v"
+pat = "0 q 101110 zz 1 mmmmm 100001 nnnnn ddddd"
+f = "T:ARR d:V n:V m:V"
+class = "vint"
+arm = "SUB_asimdsame_only"
+lean = "sub4s: m n d"
+
+[[op]]
+name = "cmeq.v"
+pat = "0 q 101110 zz 1 mmmmm 100011 nnnnn ddddd"
+f = "T:ARR d:V n:V m:V"
+class = "vint"
+arm = "CMEQ_asimdsame_only"
+lean = "cmeq4s: m n d"
+
+[[op]]
+name = "cmge.v"
+pat = "0 q 001110 zz 1 mmmmm 001111 nnnnn ddddd"
+f = "T:ARR d:V n:V m:V"
+class = "vint"
+arm = "CMGE_asimdsame_only"
+lean = "cmge4s: m n d"
+
+[[op]]
+name = "cmeq.0"
+pat = "0 q 001110 zz 100000100110 nnnnn ddddd"
+f = "T:ARR d:V n:V"
+class = "vint"
+arm = "CMEQ_asimdmisc_Z"
+lean = "cmeqZ4s: n d"
+
+[[op]]
+name = "cmge.0"
+pat = "0 q 101110 zz 100000100010 nnnnn ddddd"
+f = "T:ARR d:V n:V"
+class = "vint"
+arm = "CMGE_asimdmisc_Z"
+lean = "cmgeZ4s: n d"
+
+[[op]]
+name = "abs.v"
+pat = "0 q 001110 zz 100000101110 nnnnn ddddd"
+f = "T:ARR d:V n:V"
+class = "vint"
+arm = "ABS_asimdmisc_R"
+lean = "abs4s: n d"
+
+[[op]]
+name = "and.v"
+pat = "0 q 001110001 mmmmm 000111 nnnnn ddddd"
+f = "q:QL d:V n:V m:V"
+class = "vint"
+arm = "AND_asimdsame_only"
+lean = "andV: m n d"
+
+[[op]]
+name = "bic.v"
+pat = "0 q 001110011 mmmmm 000111 nnnnn ddddd"
+f = "q:QL d:V n:V m:V"
+class = "vint"
+arm = "BIC_asimdsame_only"
+lean = "bicV: m n d"
+
+[[op]]
+name = "orr.v"
+pat = "0 q 001110101 mmmmm 000111 nnnnn ddddd"
+f = "q:QL d:V n:V m:V"
+class = "vint"
+arm = "ORR_asimdsame_only"
+lean = "orrV: m n d"
+
+[[op]]
+name = "bit.v"
+pat = "0 q 101110101 mmmmm 000111 nnnnn ddddd"
+f = "q:QL d:V n:V m:V"
+class = "vint"
+arm = "BIT_asimdsame_only"
+
+[[op]]
+name = "shl.v"
+pat = "0 q 0011110 iiiiiii 010101 nnnnn ddddd"
+f = "q:Q d:V n:V i:U"
+class = "vint"
+arm = "SHL_asimdshf_R"
+
+[[op]]
+name = "dup.g"
+pat = "0 q 001110000 iiiii 000011 nnnnn ddddd"
+f = "q:Q d:V n:W i:U"
+class = "vmove"
+arm = "DUP_asimdins_DR_r"
+lean = "dup4s: n d"
+
+[[op]]
+name = "dup.e"
+pat = "0 q 001110000 iiiii 000001 nnnnn ddddd"
+f = "q:Q d:V n:V i:U"
+class = "vmove"
+arm = "DUP_asimdins_DV_v"
+
+[[op]]
+name = "ins.g"
+pat = "01001110000 iiiii 000111 nnnnn ddddd"
+f = "d:V i:U n:W"
+class = "vmove"
+arm = "INS_asimdins_IR_r"
+lean = "insS: i[4:3] n d"
+
+[[op]]
+name = "movi.s"
+pat = "0 q 00111100000 iii 0 hh 0 01 iiiii ddddd"
+f = "q:Q d:V i:U h:U"
+class = "vmove"
+arm = "MOVI_asimdimm_L_sl"
+lean = "movi4s: h i d"
+
+[[op]]
+name = "movi.b"
+pat = "0 q 00111100000 iii 1110 01 iiiii ddddd"
+f = "q:Q d:V i:U"
+class = "vmove"
+arm = "MOVI_asimdimm_N_b"
+
+[[op]]
+name = "fmov.v"
+pat = "0 q 00111100000 iii 1111 01 iiiii ddddd"
+f = "q:Q d:V i:U"
+class = "vmove"
+arm = "FMOV_asimdimm_S_s"
+
+[[op]]
+name = "fadd"
+pat = "0 q 0011100 s 1 mmmmm 110101 nnnnn ddddd"
+f = "T:FARR d:V n:V m:V"
+class = "vfp"
+arm = "FADD_asimdsame_only"
+
+[[op]]
+name = "fsub"
+pat = "0 q 0011101 s 1 mmmmm 110101 nnnnn ddddd"
+f = "T:FARR d:V n:V m:V"
+class = "vfp"
+arm = "FSUB_asimdsame_only"
+
+[[op]]
+name = "fmul"
+pat = "0 q 1011100 s 1 mmmmm 110111 nnnnn ddddd"
+f = "T:FARR d:V n:V m:V"
+class = "vfp"
+arm = "FMUL_asimdsame_only"
+lean = "fmul4s: m n d"
+
+[[op]]
+name = "fdiv"
+pat = "0 q 1011100 s 1 mmmmm 111111 nnnnn ddddd"
+f = "T:FARR d:V n:V m:V"
+class = "vfp"
+arm = "FDIV_asimdsame_only"
+
+[[op]]
+name = "fmax"
+pat = "0 q 0011100 s 1 mmmmm 111101 nnnnn ddddd"
+f = "T:FARR d:V n:V m:V"
+class = "vfp"
+arm = "FMAX_asimdsame_only"
+
+[[op]]
+name = "fmla"
+pat = "0 q 0011100 s 1 mmmmm 110011 nnnnn ddddd"
+f = "T:FARR d:V n:V m:V"
+class = "vfp"
+arm = "FMLA_asimdsame_only"
+
+[[op]]
+name = "fmls"
+pat = "0 q 0011101 s 1 mmmmm 110011 nnnnn ddddd"
+f = "T:FARR d:V n:V m:V"
+class = "vfp"
+arm = "FMLS_asimdsame_only"
+
+[[op]]
+name = "fabs"
+pat = "0 q 0011101 s 100000111110 nnnnn ddddd"
+f = "T:FARR d:V n:V"
+class = "vfp"
+arm = "FABS_asimdmisc_R"
+
+[[op]]
+name = "fcmlt.0"
+pat = "0 q 0011101 s 100000111010 nnnnn ddddd"
+f = "T:FARR d:V n:V"
+class = "vfp"
+arm = "FCMLT_asimdmisc_FZ"
+
+[[op]]
+name = "fcvtzs"
+pat = "0 q 0011101 s 100001101110 nnnnn ddddd"
+f = "T:FARR d:V n:V"
+class = "vfp"
+arm = "FCVTZS_asimdmisc_R"
+
+[[op]]
+name = "frintn"
+pat = "0 q 0011100 s 100001100010 nnnnn ddddd"
+f = "T:FARR d:V n:V"
+class = "vfp"
+arm = "FRINTN_asimdmisc_R"
+
+[[op]]
+name = "fsqrt"
+pat = "0 q 1011101 s 100001111110 nnnnn ddddd"
+f = "T:FARR d:V n:V"
+class = "vfp"
+arm = "FSQRT_asimdmisc_R"
+
+[[op]]
+name = "fmla.e"
+pat = "0 q 0011111 s L M mmmm 0001 H 0 nnnnn ddddd"
+f = "T:FARR d:V n:V M:VE"
+class = "vfp"
+arm = "FMLA_asimdelem_R_SD"
+
+[[op]]
+name = "fmul.e"
+pat = "0 q 0011111 s L M mmmm 1001 H 0 nnnnn ddddd"
+f = "T:FARR d:V n:V M:VE"
+class = "vfp"
+arm = "FMUL_asimdelem_R_SD"
+
+[[op]]
+name = "ld1"
+pat = "0 q 0011000100000 0 oooo zz nnnnn ttttt"
+f = "T:ARR o:U t:V n:XS"
+class = "vmem"
+arm = "LD1_asisdlse_R1_1v LD1_asisdlse_R2_2v LD1_asisdlse_R3_3v LD1_asisdlse_R4_4v"
+lean = "o=2 => ld1Four4s: n t"
+where = "o=7,10,6,2"
+
+[[op]]
+name = "st1"
+pat = "0 q 0011000000000 0 oooo zz nnnnn ttttt"
+f = "T:ARR o:U t:V n:XS"
+class = "vmem"
+arm = "ST1_asisdlse_R1_1v ST1_asisdlse_R2_2v ST1_asisdlse_R3_3v ST1_asisdlse_R4_4v"
+where = "o=7,10,6,2"
+
+[[op]]
+name = "ld1+"
+pat = "0 q 001100110 mmmmm oooo zz nnnnn ttttt"
+f = "T:ARR o:U t:V n:XS m:X"
+class = "vmem"
+arm = "LD1_asisdlsep_R1_r1 LD1_asisdlsep_I1_i1 LD1_asisdlsep_R2_r2 LD1_asisdlsep_I2_i2 LD1_asisdlsep_R3_r3 LD1_asisdlsep_I3_i3 LD1_asisdlsep_R4_r4 LD1_asisdlsep_I4_i4"
+lean = "o=7 => ld1Post4s: n t | o=2 => ld1FourPost4s: n t"
+where = "o=7,10,6,2"
+
+[[op]]
+name = "st1+"
+pat = "0 q 001100100 mmmmm oooo zz nnnnn ttttt"
+f = "T:ARR o:U t:V n:XS m:X"
+class = "vmem"
+arm = "ST1_asisdlsep_R1_r1 ST1_asisdlsep_I1_i1 ST1_asisdlsep_R2_r2 ST1_asisdlsep_I2_i2 ST1_asisdlsep_R3_r3 ST1_asisdlsep_I3_i3 ST1_asisdlsep_R4_r4 ST1_asisdlsep_I4_i4"
+lean = "o=7 => st1Post4s: n t | o=2 => st1FourPost4s: n t"
+where = "o=7,10,6,2"
+
+[[op]]
+name = "ld1r+"
+pat = "0 q 001101110 mmmmm 110 0 zz nnnnn ttttt"
+f = "T:ARR t:V n:XS m:X"
+class = "vmem"
+arm = "LD1R_asisdlsop_R1_i LD1R_asisdlsop_RX1_r"

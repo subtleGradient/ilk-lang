@@ -60,6 +60,8 @@ def main(pkt, state):
     import engine as E
     t0 = time.time()
     meta = read_meta(state)
+    if meta["variant"] == "arm":
+        return real_main(pkt, state, meta, t0)
     V = E.variant(meta["variant"])
     path = os.path.join(pkt, meta["file"])
     try:
@@ -100,4 +102,30 @@ def main(pkt, state):
         print(f"ALL {r['n']} TESTS PASSED. You are done.")
         return 0
     print(f"NOT DONE: {'fix the lines above, then run ./check again' if r['stage'] == 'parse' else str(r['ok']) + ' of ' + str(r['n']) + ' tests pass'}.")
+    return 1
+
+
+def real_main(pkt, state, meta, t0):
+    """./check for the `arm` variant (real.py): `ilk fmt`, as it is, then the tests."""
+    import real
+    os.chdir(pkt)
+    try:
+        before = open(meta["file"], "rb").read()
+    except OSError as ex:
+        print(f"cannot read {meta['file']}: {ex}")
+        return 1
+    r = real.evaluate(meta["file"], meta["grade"])
+    with open(os.path.join(state, "log.jsonl"), "a") as f:
+        f.write(json.dumps(dict(t=round(t0, 2), stage=r["stage"], ok=r["ok"], n=r["n"], ms=round(1000 * (time.time() - t0)), sha=hashlib.sha256(before).hexdigest()[:12],
+                                msg=r["msgs"][:1], said=r["said"], text=before.decode("utf-8", "replace"))) + "\n")
+    print(r["said"])
+    if r["stage"] == "parse":
+        print("NOT DONE: fix the lines above, then run ./check again.")
+        return 1
+    for line, msg in r["msgs"]:
+        print(f"{meta['file']}:{line}: {msg}" if line else msg)
+    if r["stage"] == "pass":
+        print(f"ALL {r['n']} TESTS PASSED. You are done.")
+        return 0
+    print(f"NOT DONE: {r['ok']} of {r['n']} tests pass.")
     return 1

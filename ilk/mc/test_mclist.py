@@ -48,7 +48,7 @@ def roundtrip(path, words, kinds, items=None):
 
 class Table(unittest.TestCase):
     def test_loads_and_is_one_to_one(self):
-        self.assertEqual(len(TABLE.encs), 67)                       # the cells' 66, and svc for programs
+        self.assertEqual(len(TABLE.encs), 111)                      # the cells' 66 and svc, and the authors' set
         self.assertEqual([e.name for e in TABLE.encs if not e.forms], [])
 
     def test_no_line_means_two_words(self):
@@ -60,6 +60,22 @@ class Table(unittest.TestCase):
                 for form in e.forms:
                     if form.conds.holds(f) and not e.undefined(f) and (s := form.render(f, c)):
                         self.assertEqual(list(TABLE._tries(s, c)[0]), [w], s)
+
+    def test_the_card_reads(self):
+        """Every example line of AUTHORING.md, and the instructions it names beside them."""
+        c = mclist.Ctx(by_name={"name": 8})
+        rows = [l.strip() for l in (HERE / "AUTHORING.md").read_text(encoding="utf-8").splitlines() if l.startswith("    ")]
+        self.assertGreater(len(rows), 25)
+        for row in rows:
+            line = re.split(r"  +", row)[0]
+            if line == "name:" or line.startswith("."):
+                continue
+            w = TABLE.read(line, c)
+            self.assertFalse(TABLE.spell(w, c).startswith(".inst"), line)
+            for other in re.findall(r"\b([a-z]{2,6})\b", row[len(line):]):       # `also: sub, and, ...`: the same line with that name
+                if other in TABLE.by_op and other not in ("b", "bit", "add"):
+                    tries = [line.replace(line.split(" ")[0], other, 1), f"{other} x0, x1", f"{other} x0, x1, x2", f"{other} x0, x1, #7", f"{other} w0, [x1]"]
+                    self.assertTrue(any(len(TABLE._tries(x, c)[0]) == 1 for x in tries), (line, other))
 
     def test_missing_hints_read(self):
         """What [missing] tells an author to write instead does read."""
@@ -102,6 +118,8 @@ class Cells(unittest.TestCase):
         # CPU time, best of three: the host may be busy with other lanes' work
         ms = min(float(subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout) for _ in range(3))
         print(f"cold import + table load + list + re-assemble of softmax (165 words): {ms:.1f} ms of CPU")
+        if os.getloadavg()[0] > os.cpu_count():          # even CPU time doubles when threads share cores
+            self.skipTest(f"{ms:.0f} ms, but the host is overloaded")
         self.assertLess(ms, 50)
 
     def test_sample_is_what_the_lister_writes(self):
@@ -133,7 +151,7 @@ class Cells(unittest.TestCase):
 def make_chunk(rnd, n):
     """n words and kinds: random, inside the table, one bit off the table, and branch/adr words aimed into the chunk."""
     pats = [(m, v, e) for m, v, e in TABLE.pats]
-    branchy = [p for p in pats if p[2].name in ("b", "b.c", "cbz", "adr")]
+    branchy = [p for p in pats if p[2].name in ("b", "bl", "b.c", "cbz", "cbnz", "tbz", "tbnz", "adr")]
     ws = []
     for i in range(n):
         r = rnd.random()
@@ -150,12 +168,12 @@ def make_chunk(rnd, n):
             w = (rnd.getrandbits(32) & ~m) | v
             tgt = rnd.randrange(-1, n + 1) * 4 + (rnd.choice((0, 0, 0, 1, 2)) if e.name == "adr" else 0)
             off = tgt - 4 * i
-            kind = e.fields[-1][1]
+            kind = next(k for _, k in e.fields if k in mclist.TARGETK)
             if kind == "ADR":
                 u = off & ((1 << 21) - 1)
                 bits = [(u >> 2, e.pos["i"]), (u & 3, e.pos["l"])]
             else:
-                width = 26 if kind == "B26" else 19
+                width = mclist.TARGETK[kind]
                 bits = [((off // 4) & ((1 << width) - 1), e.pos["i"])]
             for val, pos in bits:
                 for j, b in enumerate(pos):
@@ -332,18 +350,48 @@ class Author(unittest.TestCase):
         self.assertEqual([TABLE.decode(w)[0].name for w in ws], ["orr.r", "add.i", "movz", "movz.w", "movn.w", "orr.v", "ins.g"])
 
     def test_ambiguous_is_an_error(self):
-        for line, why in (("add x0, x0, #1; ret", "one instruction per line"), ("b #8", "assemblers disagree"), ("b 1f", "numbered labels"),
+        for line, why in (("add x0, x0, #1; ret", "each instruction has its own line"), ("b #8", "assemblers disagree"), ("b 1f", "numbered labels"),
                           ("add x0, x1, #010", "octal"), (".word 1, 2", "one word per line"), (".ascii \"Hi\"", "`.word 0x00006948`"),
                           ("ld1 {v0.4s, v2.4s}, [x0]", "must follow each other"), ("add x0, x1, x31", "no `x31`"), ("//@ inv a: x", "ilk-inv"),
-                          ("add x0, x1, w2, uxtw #5", "undefined"), ("svc #0", "whole programs"), (".float 16777217", "halfway"),
+                          ("add x0, x1, w2, uxtw #5", "is a shift, 0..4"), ("ldr x0, [x0], #8", "use another register"), ("ldp x1, x1, [x0]", "undefined"), ("bl .+8", "whole programs"), ("svc #0", "whole programs"), (".float 16777217", "halfway"),
                           ("add x0, x1, x2, ror #3", "undefined"), ("b.eq .+6", "whole number of instructions")):
             with self.subTest(line):
                 es = self.errors(f"mov x0, x1\n{line}\nret")
                 self.assertEqual([n for n, _ in es], [2], es)
                 self.assertIn(why, es[0][1])
 
+    # What weak models typed in the lab's first round with `ilk fmt` (proto/notes/ilk-mc-golf/README.md, "The real tool"), and the
+    # line the error has to lead to. The old message for each is in that README.
+    SLIPS = (("add x0, x0, x1, #9", "then `add x0, x0, #9`"), ("add x0, x0, x1, uxtx #9", "is a shift, 0..4"), ("addi x0, x0, #1", "write `add x0, x0, #1`"),
+             ("movi x2, #0", "write `mov x2, #0`"), ("bne L1", "write `b.ne L1`"), ("b L1        loop again", "`b L1  // loop again`"), ("b, L1", "`b L1`"),
+             ("mov x0, x3    return length", "`mov x0, x3  // return length`"), ("sxtw w0, w0", "`sxtw x0, w0`"), ("uxtb x0, x0", "`uxtb w0, w0`"),
+             ("uxtw w0, w0", "`mov w0, w1`"), ("add x0, x0, w2", "`add x0, x0, x2`"), ("sub x4, w0, #256", "`sub x4, x0, #256`"),
+             ("ldrb w5, [x0, w3]", "`ldrb w5, [x0, w3, uxtw]`"), ("strb x5, [x0, #3]", "`strb w5, [x0, #3]`"), ("cmp x2, wzr", "`cmp x2, xzr`"),
+             ("ldrb w31, [x1]", "`ldrb w9, [x1]`"), ("b.eq Lone", "add it where the jump should land"), ("sub x4, x1, -4", "write `add x4, x1, #4`"),
+             ("ldp d8, d9, [sp], #12", "in steps of 8"),
+             # the second round's
+             ("ldrb w0, [x0], #1", "use another register for the data"), ("b .hi L1", "`b.hi L1`"), ("cmp x1, #1 ,", "no comma at the end: `cmp x1, #1`"))
+
+    def test_slips_of_weak_models(self):
+        for typed, lead in self.SLIPS:
+            with self.subTest(typed):
+                (n, m), = self.errors(f"L1:\n{typed}\ncbz x0, L1\nret")
+                self.assertEqual(n, 2)
+                self.assertIn(lead, m)
+
+    def test_hash_comments(self):
+        self.assertEqual(self.body("# sets up\ncmp x0, x1      # compare x0 and x1 (signed)\nadd x0, x1, # 5\nret   # 5 is done\n".replace("ret   # 5 is done", "ret")),
+                         ["<ilk-note>sets up</ilk-note>", "<ilk-note>compare x0 and x1 (signed)</ilk-note>", "cmp x0, x1", "add x0, x1, #5", "ret"])
+
+    def test_remarks(self):
+        def said(text):
+            return [m for _, m in mclist.lint(mclist.parse(mclist.fmt_text(text, self.P)[0], self.P)[0])]
+        self.assertIn("runs on past this line", said("mov x0, x3")[0])
+        self.assertIn("destroys the address in x0", said("L1: ldrb w0, [x0]\ncbz w0, L2\nadd x0, x0, #1\nb L1\nL2: ret")[0])
+        self.assertEqual(said("ldr w0, [x0]\nret") + said("L1: ldr x0, [x0]\ncbnz x0, L1\nret") + said("b L2\nL2: ret\n.word 1"), [])
+
     def test_every_error_is_reported_and_the_file_kept(self):
-        text = "<ilk-mc>\nadd x0, x1, #5000\nldrb w2, [x1]\nret\nb nowhere\n"
+        text = "<ilk-mc>\nadd x0, x1, #5000\nfrob w2, [x1]\nret\nb nowhere\n"
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "impl/aarch64/f.ilk.a64.htm"
             p.parent.mkdir(parents=True)
