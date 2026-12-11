@@ -99,8 +99,8 @@ start, in `DATA/loop/deadline-HOST.json`) survives restarts.
   - Every item is checked against `campaign.json` `grids`, and the campaign hash goes into every spec.
   - PLAN §4 also asks for the next horizon (no event by T1) and for a refine-tier re-run (cause unclassified).
     run.py has no run-id variant for those yet, so they are listed in `DATA/loop/deferred.json`, not queued.
-- **Invalid strata:** when a stratum's negative control (p_med vs n) or mirror check fails in the report, it gets
-  `invalid/STRATUM.json`. No new runs are claimed for it, and its runs so far are kept.
+- **Invalid strata:** a stratum gets `invalid/STRATUM.json` when its mirror check fails, or when its negative
+  control (p_med vs n) fails and its scaled-box `p_med` run (A-005) is in and does not match n. No new runs are claimed for it, and its runs so far are kept.
 - **Each cycle** (tosh, every 15 min and when idle):
   1. summarize tosh's runs (cake pushes its summaries, and its finished streams, sha256-verified, after each run);
   2. assemble `DATA/report/` from the summaries over the SYNTHETIC fallback;

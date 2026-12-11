@@ -860,9 +860,13 @@ def cycle(cfg):
     build = B.assemble(sums, REPORT / "fallback", out)
     g = G.track(out)
     # invalid strata: a failed negative control or mirror check (PREREG §7.3, §7.4): stop spending, keep the runs
+    # A-005: a failed negative control invalidates the stratum only once its scaled-box p_med run is in and does not
+    # match n (None: that run is not in yet, so spending continues until it is)
+    expl = build.get("pmed_scaled_explains") or {}
     for sid, ok in (build.get("negative_control_pass") or {}).items():
-        if ok is False and not (st.d / "invalid" / f"{sid}.json").exists():
-            atomic_json(st.d / "invalid" / f"{sid}.json", {"stratum": sid, "reason": "negative control p_med vs n failed", "t": now()})
+        if ok is False and expl.get(sid) is False and not (st.d / "invalid" / f"{sid}.json").exists():
+            atomic_json(st.d / "invalid" / f"{sid}.json", {"stratum": sid, "t": now(),
+                                                         "reason": "negative control p_med vs n failed; the scaled-box p_med does not explain it (A-005)"})
     mirror = read_json(out / "tables" / "mirror.json", {"rows": []})["rows"]
     for r in mirror:
         if not r["synthetic"] and r.get("pass") is False and not (st.d / "invalid" / f"{r['stratum']}.json").exists():

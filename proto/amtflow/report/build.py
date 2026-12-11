@@ -247,7 +247,26 @@ def stratum_evidence(pool: Pool, st):
                 entry[key] = np.interp(t, pr[0][0], np.median([x[1][:len(pr[0][0])] for x in pr if len(x[1]) >= len(pr[0][0])], 0)) if pr else None
             D[d] = entry
         life = lambda ss: [(e["t_life"], e["censored"]) for e in (V.events_from_series(s["diag"]["t"], s["diag"], s["diag"].get("sigma_core", [0.1])[0], horizon) for s in ss)]  # noqa: E731
-        res.append(V.Res(N, t, p, n, {m: np.stack(v) for m, v in same.items() if v}, {}, mir, D, life(ps), life(ns)))
+        r_ = V.Res(N, t, p, n, {m: np.stack(v) for m, v in same.items() if v}, {}, mir, D, life(ps), life(ns))
+        # A-005 inputs: the flow's sensitivity to p_med's 0.14 % scaling, and the first untying of the p and n runs
+        pm = [s for s in pool.base(st, "p_med", N) if s["_seed"] in seeds]
+        if pm:
+            k = min(nT, *(len(s["diag"]["t"]) for s in pm))
+            for m in S.PRIMARY_SCALARS:
+                med = np.median(np.stack([_series(s, m, k) for s in pm]), 0)
+                r_.pmed_lr[m] = np.pad(np.abs(V.lr_of(med, np.median(n[m][:, :k], 0))), (0, nT - k), constant_values=np.nan)
+            for d in S.DISTANCES:
+                byseed = {s["_seed"]: s for s in pm}
+                xs = [distance_series(a, byseed[a["_seed"]], d) for a in ns if a["_seed"] in byseed]
+                xs = [x for x in xs if len(x[0])]
+                if xs:
+                    L = min(len(x[0]) for x in xs)
+                    r_.pmed_D[d] = np.interp(t, xs[0][0][:L], np.median([x[1][:L] for x in xs], 0))
+            runs += [s["run"] for s in pm]
+        tu = [e["t_untie"] for e in (V.events_from_series(s["diag"]["t"], s["diag"], s["diag"].get("sigma_core", [0.1])[0], horizon) for s in allr)
+              if e["t_untie"] is not None]
+        r_.t_untie = min(tu) if tu else math.inf
+        res.append(r_)
         runs += [s["run"] for s in allr]
     # D_num: seed 0 of p at the two finest grids, for every distance
     if len(grids) >= 2:
@@ -288,6 +307,19 @@ def stratum_evidence(pool: Pool, st):
         "negative_control": all(pmed),
     }
     ev = V.StratumEvidence(stratum=st, res=res, horizon=horizon, controls=controls, synthetic=False, runs=sorted(set(runs)))
+    # A-005: does the scaled-box p_med match n (D_sh <= 1e-3 up to t_untie) at the two finest grids?
+    expl = []
+    for N in grids[-2:]:
+        sc, n0 = pool.control(st, "p_med", N, "pmed_scaled"), pool.base(st, "n", N)[:1]
+        r_ = next(x for x in res if x.grid == N)
+        if not sc or not n0:
+            expl.append(None)
+            continue
+        td, x = distance_series(n0[0], sc[0], "D_sh")
+        keep = td <= r_.t_untie
+        expl.append(bool(len(x) and keep.any() and np.all(x[keep] <= 1e-3)))
+        ev.runs.append(sc[0]["run"])
+    ev.pmed_scaled_explains = None if (not expl or None in expl) else all(expl)
     ours = 0
     for s in pool.base(st, "p", grids[-1])[:1]:
         ours = json.dumps(s["meta"]["params"]).count('"OURS')
@@ -413,7 +445,7 @@ def real_tables(pool: Pool, evs: dict):
 def real_verdicts(pool: Pool, evs: dict, T):
     rows = []
     for st, ev in evs.items():
-        rows += [V.h0_verdict(ev), V.h1a_verdict(ev), V.h1c_verdict(ev)]
+        rows += [V.both_readings(V.h0_verdict, ev), V.both_readings(V.h1a_verdict, ev), V.both_readings(V.h1c_verdict, ev)]
         sid = S.stratum_id(st)
         life = defaultdict(dict)
         for r in T.get("lifetimes", []):
@@ -522,6 +554,7 @@ def assemble(summary_dirs, fallback: Path, out: Path):
              "strata_with_evidence": [S.stratum_id(s) for s in evs], "controls": {S.stratum_id(s): ev.controls for s, ev in evs.items()},
              "converged": {S.stratum_id(s): ev.converged for s, ev in evs.items()},
              "negative_control_pass": {S.stratum_id(s): ev.negative_control_pass for s, ev in evs.items()},
+             "pmed_scaled_explains": {S.stratum_id(s): ev.pmed_scaled_explains for s, ev in evs.items()},
              "products": provenance, "rejected_runs": pool.rejected}
     (out / "build.json").write_text(json.dumps(P._clean(build), indent=1) + "\n")
     print(f"assembled from {len(sums)} runs ({len(pool.real)} usable REAL) into {out}; strata with evidence: {build['strata_with_evidence']}")

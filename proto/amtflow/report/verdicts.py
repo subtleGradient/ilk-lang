@@ -231,6 +231,11 @@ class Res:
     D: dict = field(default_factory=dict)
     life_p: list = field(default_factory=list)
     life_n: list = field(default_factory=list)
+    # A-005 inputs: |ln(m_pmed/m_n)| per metric, D(n, p_med) per distance, the first untying of the p and n runs
+    pmed_lr: dict = field(default_factory=dict)
+    pmed_D: dict = field(default_factory=dict)
+    t_untie: float = math.inf
+    reading: str = "prereg"
 
 
 @dataclass
@@ -248,6 +253,8 @@ class StratumEvidence:
     amendments: list = field(default_factory=list)
     instrument_failed: bool = False
     seeds_in_strata_all: bool = False      # holds in every stratum that reached its controls (grade A)
+    pmed_scaled_explains: bool | None = None   # A-005: scaled-box p_med matches n to D_sh <= 1e-3 up to t_untie
+    reading: str = "prereg"
 
     def finest(self, k=2):
         return sorted(self.res, key=lambda r: r.grid)[-k:]
@@ -279,12 +286,17 @@ def lr_floor(r: Res, m):
         parts.append(np.log1p(np.abs(np.asarray(r.num_rel[m], float))))
     if r.mirror_lr.get(m) is not None:
         parts.append(np.abs(np.asarray(r.mirror_lr[m], float)))
-    return np.max(np.stack(parts), 0)
+    if r.reading == "a005" and r.pmed_lr.get(m) is not None:            # A-005: sensitivity to a 0.14 % change
+        parts.append(np.abs(np.asarray(r.pmed_lr[m], float)))
+    return np.max(np.stack([np.nan_to_num(x, nan=0.0) for x in parts]), 0)
 
 
 def scr(r: Res, d):
     D = r.D[d]
-    den = np.maximum.reduce([np.asarray(D[k], float) for k in ("pp", "nn", "num") if D.get(k) is not None])
+    parts = [np.asarray(D[k], float) for k in ("pp", "nn", "num") if D.get(k) is not None]
+    if r.reading == "a005" and r.pmed_D.get(d) is not None:
+        parts.append(np.asarray(r.pmed_D[d], float))
+    den = np.maximum.reduce(parts)
     with np.errstate(divide="ignore", invalid="ignore"):
         return np.where(den > 0, np.asarray(D["pn"], float) / den, np.inf)
 
@@ -296,6 +308,17 @@ def window(r: Res, horizon):
         if life:
             tl.append(float(np.median([x[0] for x in life])))
     return (r.t >= 1.0) & (r.t <= min(tl))
+
+
+TOPO_AFTER_UNTIE = ("dmin", "Wr", "adet", "ncomp")
+
+
+def effect_window(r: Res, horizon, m):
+    """W, and under A-005 without the samples after the first untying for dmin, Wr, adet, ncomp."""
+    W = window(r, horizon)
+    if r.reading == "a005" and m in TOPO_AFTER_UNTIE:
+        W = W & (r.t <= r.t_untie)
+    return W
 
 
 def saturated(r: Res, d="D_sh"):
@@ -365,8 +388,9 @@ def gate(h, ev: StratumEvidence):
         return _row(h, ev, "undecided", "instrument_check_failed")
     if not ev.res:
         return _row(h, ev, "undecided", "not_run")
-    if ev.negative_control_pass is False:                       # A17
-        return _row(h, ev, "undecided", "negative_control_failed")
+    if ev.negative_control_pass is False and not (ev.reading == "a005" and ev.pmed_scaled_explains):   # A17, A-005
+        return _row(h, ev, "undecided", "negative_control_failed",
+                    detail="scaled-box p_med run missing or not matching n" if ev.reading == "a005" else None)
     if not controls_complete(ev):
         return _row(h, ev, "undecided", "controls_incomplete",
                     detail=[k for k in ["chaos", "ladder", "swaps", "mirror", "seeds", "negative_control"] if not ev.controls.get(k)])
@@ -397,7 +421,7 @@ def h0_verdict(ev: StratumEvidence):
     for m in metrics + (["D_sh"] if all("D_sh" in r.D for r in fin) else []):
         fr = []
         for r in fin:
-            W = window(r, ev.horizon)
+            W = effect_window(r, ev.horizon, m)
             usable = W & ~saturated(r)                          # A9
             if m == "D_sh":
                 above = scr(r, m) >= 3
@@ -414,7 +438,8 @@ def h0_verdict(ev: StratumEvidence):
             continue
         val, err = ev.effect_rich.get(m, (math.nan, math.inf))
         size_ok = (abs(val) >= 0.1) if m == "D_sh" else (abs(val) >= LN11)
-        if size_ok and abs(val) > err and ev.negative_control_pass:
+        neg_ok = ev.negative_control_pass or (ev.reading == "a005" and ev.pmed_scaled_explains)
+        if size_ok and abs(val) > err and neg_ok:
             best = (m, frac, val, err)
             break
     if best:
@@ -432,7 +457,7 @@ def h0_verdict(ev: StratumEvidence):
             blockers.append(("not_converged", m))
             continue
         for r in fin:
-            W = window(r, ev.horizon)
+            W = effect_window(r, ev.horizon, m)
             lr = lr_median(r, m)[W]
             if not np.all(np.isfinite(lr)) or np.any(np.abs(lr) >= LN11):
                 blockers.append(("inside_floor", f"{m} |LR| >= ln 1.1 or undefined at N={r.grid}"))
@@ -464,6 +489,31 @@ def h0_verdict(ev: StratumEvidence):
         reason = "not_converged" if nc and not any(b[0] == "inside_floor" for b in blockers) else blockers[0][0]
         detail = "; ".join(f"{a}: {b}" for a, b in blockers[:4])
     return _row("H0", ev, "undecided", reason, detail=detail)
+
+
+def with_reading(ev: StratumEvidence, reading):
+    import copy
+    e = copy.copy(ev)
+    e.reading = reading
+    e.res = [copy.copy(r) for r in ev.res]
+    for r in e.res:
+        r.reading = reading
+    return e
+
+
+def both_readings(fn, ev: StratumEvidence, **kw):
+    """A-005: the PREREG rule and the A-005 rule side by side. Where they support different outcomes, the cell is
+    EXPLORATORY (A-005 was written after smoke results were seen)."""
+    a = fn(with_reading(ev, "prereg"), **kw)
+    b = fn(with_reading(ev, "a005"), **kw)
+    key = lambda r: (r.get("rule_output_on_synthetic") or r)["verdict"]  # noqa: E731
+    row = dict(a)
+    row["readings"] = {"prereg": {k: a.get(k) for k in ("verdict", "reason", "grade", "deciding_metric", "value", "detail")},
+                       "a005": {k: b.get(k) for k in ("verdict", "reason", "grade", "deciding_metric", "value", "detail")}}
+    row["exploratory"] = key(a) != key(b)
+    if row["exploratory"] and not ev.synthetic:
+        row["verdict"], row["reason"] = "EXPLORATORY", f"PREREG: {a['verdict']} ({a.get('reason')}); A-005: {b['verdict']} ({b.get('reason')})"
+    return row
 
 
 def _tmeans(r: Res, m, W):

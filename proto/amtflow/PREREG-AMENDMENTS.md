@@ -42,3 +42,16 @@ All three entries below were written on 2026-12-10 while [GOVERNING.md](GOVERNIN
   | 12 | p | +0.1447 → −0.1053 | 0.92 % | −0.121 Γ² |
 
 - **Limits, stated before any bundle run.** The swapped initial conditions do differ, far above round-off. But the difference in vorticity misses the 1 % we had set for this check just before running it, so its receipt says `passed: false`; the bar was not moved. Going from 6 to 12 strands at the same twist changes the vorticity by as much (0.84 % and 0.93 %). `X_tw` is therefore a small perturbation in this representation, and a null result for it would say little about a thicker or more strongly wound ribbon.
+
+## A-005 (2026-12-10, about 20:45 EST): the negative control p_med against n, read with its scaled-box twin
+
+**Written after seeing smoke results.** Smoke runs of the primary stratum (core lines at 0.25 τ0, `smoke_only`, never used in a verdict) showed the negative control failing from t = 0. In D_sh, n–p_med was 0.005–0.063, against an n–n′ chaos split of at most 3e-5 and an n–p distance of 0.56–0.89. The solver worker traced it to scaling: `p_med` is `n` scaled by 0.14 % (s = 0.706838 against 0.705865 fm, with Γ and ν from M_p). A `p_med` run whose box is scaled by the same factor matches `n` to about 1e-4. Because this entry follows those results, every cell it changes is labelled EXPLORATORY when the two readings disagree.
+
+- **Before** (PREREG §6, §7.3): a stratum is valid only if `p_med` against `n` stays under the floor (chaos, numerical, mirror). If it exceeds the floor, the stratum is invalid until explained.
+- **After:** the PREREG rule stays exactly as written and is reported. Beside it, an A-005 reading is computed:
+  1. **Negative control.** Where p_med–n exceeds the full floor, the stratum counts as explained only if the scaled-box `p_med` run (box 4.0 × 0.706838/0.705865 = 4.005514 fm, run-id variant `box4.005514`), at the verdict's resolutions, matches `n` to D_sh ≤ 1e-3 up to t_untie. Otherwise the stratum stays invalid.
+  2. **A fourth floor member.** The unscaled n–p_med distance, and |ln(m_p_med/m_n)| for scalars, joins the noise floor: the flow's sensitivity to a 0.14 % change of a parameter. This can only make a p–n difference harder to claim.
+  3. **Topology after the first untying.** dmin, Wr, adet and ncomp after the first untying are not used as p–n effects, because a 0.14 % change moves them by order one. Lifetimes are used.
+- **Reporting:** verdicts.py reports both readings side by side. A cell where they support different outcomes is EXPLORATORY.
+- **Reason:** a 0.14 % change of scale should not count as a structural difference between kinds. The scaled-box run separates the scale from the shape.
+- **Seen:** smoke runs only (primary stratum, N 192, seeds 0 and 1, up to about 3 τ0). No campaign run with core lines at 0.05 τ0 existed when this was written.

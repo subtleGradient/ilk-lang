@@ -104,6 +104,58 @@ class Planted(unittest.TestCase):
         self.assertEqual(r["verdict"], "undecided", r)
 
 
+class A005(unittest.TestCase):
+    """Amendment A-005 (written after smoke results): both readings side by side; EXPLORATORY where they differ."""
+
+    def test_scaled_pmed_explains_the_negative_control(self):
+        ev = plant(effect=math.log(3.0), neg_pass=False)
+        ev.pmed_scaled_explains = True
+        r = V.both_readings(V.h0_verdict, ev)
+        self.assertEqual((r["readings"]["prereg"]["verdict"], r["readings"]["prereg"]["reason"]), ("undecided", "negative_control_failed"))
+        self.assertEqual(r["readings"]["a005"]["verdict"], "rejected")
+        self.assertEqual(r["verdict"], "EXPLORATORY")
+        self.assertTrue(r["exploratory"])
+
+    def test_unexplained_negative_control_stays_invalid(self):
+        ev = plant(effect=math.log(3.0), neg_pass=False)
+        ev.pmed_scaled_explains = False
+        r = V.both_readings(V.h0_verdict, ev)
+        self.assertEqual((r["verdict"], r["reason"], r["exploratory"]), ("undecided", "negative_control_failed", False))
+        ev.pmed_scaled_explains = None                                   # the scaled-box run is missing
+        self.assertEqual(V.both_readings(V.h1a_verdict, ev)["verdict"], "undecided")
+
+    def test_fourth_floor_member_can_only_make_a_difference_harder(self):
+        ev = plant(effect=math.log(1.2))
+        for r in ev.res:
+            r.pmed_lr = {m: np.full(len(r.t), 0.2) for m in S.PRIMARY_SCALARS}
+            r.pmed_D = {"D_sh": np.full(len(r.t), 0.5)}
+        out = V.both_readings(V.h0_verdict, ev)
+        self.assertEqual(out["readings"]["prereg"]["verdict"], "rejected")
+        self.assertEqual(out["readings"]["a005"]["verdict"], "undecided")
+        self.assertEqual(out["verdict"], "EXPLORATORY")
+        same = plant(effect=math.log(3.0))                               # far above the sensitivity: both reject
+        for r in same.res:
+            r.pmed_lr = {m: np.full(len(r.t), 0.01) for m in S.PRIMARY_SCALARS}
+        self.assertEqual(V.both_readings(V.h0_verdict, same)["verdict"], "rejected")
+
+    def test_topology_after_the_first_untying_is_not_an_effect(self):
+        ev = plant(effect=0.0, d_pn=0.05, d_same=0.02)                  # not saturated, SCR 2.5: D_sh decides nothing
+        for r in ev.res:
+            k = r.t > 5
+            r.p["dmin"] = r.p["dmin"].copy()
+            r.p["dmin"][:, k] *= 2.0                                    # order one, after the untying only
+            r.t_untie = 5.0
+        V.finish_evidence(ev)
+        out = V.both_readings(V.h0_verdict, ev)
+        self.assertEqual((out["readings"]["prereg"]["verdict"], out["readings"]["prereg"]["deciding_metric"]), ("rejected", "dmin"))
+        self.assertNotEqual(out["readings"]["a005"]["verdict"], "rejected")
+        self.assertEqual(out["verdict"], "EXPLORATORY")
+
+    def test_agreeing_readings_are_not_exploratory(self):
+        r = V.both_readings(V.h0_verdict, plant(effect=0.0))
+        self.assertEqual((r["verdict"], r["exploratory"]), ("supported", False))
+
+
 class Rules(unittest.TestCase):
     def test_richardson_second_order(self):
         f = lambda N: 1.0 + 3.0 / N ** 2  # noqa: E731
