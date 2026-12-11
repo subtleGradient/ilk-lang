@@ -7,8 +7,8 @@ Three answers for every case, compared as IEEE single bit patterns over the whol
   rank 2   `mask_bias` of ../../hooks.py, which calls `masks` of proto/ref/spec.py
   rank 1   golden/mask.onnx, upstream's own mask nodes (proto/ref/mask_onnx.py), fed the padded row that upstream's
            render.collate builds: position 0 and segment -1 past token L
-Cases: bias's `\\ev` lines as `ilk check` draws them (../bias_xcheck.py), its edge cases inside the scope's domain, and
-every case of each [[grid]] of each scope file (scope.toml says what they hold). A scope file without [[grid]] (a blind
+Cases: bias's `\\ev` lines as `ilk check` draws them, hand-picked edges and seeded random cases (bias_bounded.py uses
+both lists too), and every case of each [[grid]] of each scope file (scope.toml says what they hold). A scope file without [[grid]] (a blind
 draft's) gets L ≤ 2 over its `pos` and `seg` sets, when it has them.
 
 `functional` is then decided on the [functional] cases: rank 2's two masks are written into a memory of 32-bit words by
@@ -22,6 +22,7 @@ from __future__ import annotations
 import importlib.util
 import itertools
 import json
+import random
 import re
 import subprocess
 import sys
@@ -47,8 +48,71 @@ def load(name, path):
 
 
 sys.path.insert(0, str(ROOT / "ilk"))
-old = load("bias_xcheck", HERE.parent / "bias_xcheck.py")  # ev_cases, edge_cases, and ilk's prove module
-prove, mask_bias = old.prove, old.mask_bias
+ilk = load("ilk_tool", ROOT / "ilk" / "ilk.py")
+prove = load("ilk_prove", ROOT / "ilk" / "prove.py")
+mask_bias = load("ilk_hooks_mayaz", PKG / "hooks.py").law_helpers(np)["mask_bias"]
+
+
+def ev_cases():
+    """bias's `\\ev rand` cases as run_cell (ilk.py) draws them: (label, pos, seg, L, Lq). Only the domain forms
+    bias uses are handled (int sets, derived ints, int distributions); anything else is an error, not a skip."""
+    prog = ilk.parse(PKG)
+    col = next(c for c in prog.columns if c.name == "bias")
+    out = []
+    for i, ev in enumerate(ilk.parse_ev(col.cell("ev"))):
+        assert ev["kind"].startswith("rand"), ev["kind"]
+        n = int(ev["kind"].split()[1])
+        rng, pyr = np.random.default_rng(1000 + i), random.Random(1000 + i)
+        enum, derived, dists = {}, [], {}
+        for d in ev["domain"]:
+            if "∈" in d:
+                k, v = d.split("∈")
+                enum[k.strip()] = [eval(x, {}) for x in v.strip().strip("{}").split(",")]
+            elif "~" in d:
+                k, v = d.split("~")
+                fn, args = v.strip()[:-1].split("(")
+                dists[k.strip()] = ilk.DIST[fn](*[float(a) for a in args.split(",")])
+            else:
+                k, v = d.split("=", 1)
+                derived.append((k.strip(), v.strip()))
+        size = int(np.prod([len(v) for v in enum.values()]))
+        if size <= n:
+            import itertools
+            plan = [dict(zip(enum, combo)) for combo in itertools.product(*enum.values())]
+        else:
+            orders = {k: pyr.sample(v, len(v)) for k, v in enum.items()}
+            plan = [{k: orders[k][j % len(orders[k])] for k in enum} for j in range(n)]
+        for j, case in enumerate(plan):
+            env = dict(case)
+            for k, v in derived:
+                env[k] = eval(v, {}, env)
+            arrs = {}
+            for p in col.sig:                     # signature order: the order run_cell draws in
+                if p.kind == "in":
+                    shape = tuple(int(eval(d, {}, env)) for d in p.dims)
+                    arrs[p.name] = dists[p.name](rng, shape).astype(np.int32)
+            out.append((f"ev{i}.{j} L={env['L']} Lq={env['Lq']}", arrs["pos"], arrs["seg"], env["L"], env["Lq"]))
+    return out
+
+
+def edge_cases():
+    i32 = lambda xs: np.array(xs, np.int32)  # noqa: E731
+    top = 2 ** 30 - 1
+    cases = [
+        ("no tokens L=0 Lq=4", i32([]), i32([]), 0, 4),
+        ("no padding L=Lq=4, all shared", i32([0, 1, 2, 3]), i32([0, 0, 0, 0]), 4, 4),
+        ("window boundary 63/64/65", i32([0, 63, 64, 65, 129, 128]), i32([0] * 6), 6, 8),
+        ("pos near 2^30", i32([top, top - 64, top - 65, 0, 64, top]), i32([0, 0, 0, 0, 0, 1]), 6, 8),
+        ("extreme segments", i32([5] * 7), i32([-2 ** 31, 2 ** 31 - 1, -1, 0, 5, 5, -7]), 7, 8),
+        ("one option, negatives", i32([3, 3, 3, 3, 3]), i32([1, -1, 1, -2, 0]), 5, 12),
+    ]
+    rs = np.random.default_rng(2026_12_09)
+    for k in range(24):
+        Lq = int(rs.choice([4, 8, 12, 16, 36, 64]))
+        L = int(rs.integers(0, Lq + 1))
+        cases.append((f"rand{k} L={L} Lq={Lq}", rs.integers(0, 200, L).astype(np.int32),
+                      rs.integers(-3, 4, L).astype(np.int32), L, Lq))
+    return cases
 
 
 def read_scope(path):
@@ -147,7 +211,7 @@ def functional_cases(scope):
         if not L <= Lq <= ld:
             continue
         pos, seg = grid_cases(L, vals)
-        step = max(1, len(pos) // 24)                    # at most about 24 value choices per size: values are G3(a)'s job
+        step = max(1, len(pos) // 4)                     # a few value choices per size: values are the grids' job
         for p, s in zip(pos[::step], seg[::step]):
             mem = np.full((2, Lq, ld), POISON, np.uint32)
             mem[:, :, :Lq] = rank2([p], [s], L, Lq)[0]
@@ -181,9 +245,9 @@ def main(argv):
     law_text, scopes = Path(argv[1]).read_text(), [read_scope(p) for p in argv[2:]]
     session = ort.InferenceSession(str(PKG.parent / "golden" / "mask.onnx"), providers=["CPUExecutionProvider"])
     has_functional = bool(re.search(r"^(def|abbrev)\s+functional\b", law_text, re.M))
-    singles = old.ev_cases()
+    singles = ev_cases()
     n_ev = len(singles)
-    singles += old.edge_cases()
+    singles += edge_cases()
     work = [(label, [p.astype(np.int64)], [s.astype(np.int64)], L, Lq,
              f"#eval one {ints(p)} {ints(s)} {L} {Lq}") for label, p, s, L, Lq in singles]
     for sc in scopes:

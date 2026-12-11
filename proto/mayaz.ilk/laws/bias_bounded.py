@@ -7,7 +7,7 @@ Steps, in order, each of which must pass:
   1. build the cell the way ilk's unity build includes it (`.set ILK_MACHO, 1` on macOS, then `.include` of
      impl/aarch64/bias.s, with the tier's include dirs), and link it with bias_bounded.c;
   2. port check: the C port of `maskBias` in bias_bounded.c against the NumPy reference `mask_bias` (hooks.py),
-     which bias_xcheck.py ties to the Lean `maskBias`, on bias_xcheck.py's `\\ev` and edge cases plus seeded random
+     which bias.ratify/xcheck.py ties to the Lean `maskBias`, on that file's `\\ev` and edge cases plus seeded random
      cases (every mask bit for both layers);
   3. mutations: five assembled mutants of the cell, each of which the harness must reject (window 63; a clobbered
      x19; a clobbered d8; a stack write below the scratch; a write one float before bg);
@@ -43,9 +43,9 @@ def load(name, path):
     return mod
 
 
-sys.path.insert(0, str(ROOT / "ilk"))   # bias_xcheck imports ilk/prove.py, which imports its siblings
+sys.path.insert(0, str(ROOT / "ilk"))   # xcheck imports ilk/prove.py, which imports its siblings
 ilk = load("ilk_tool", ROOT / "ilk" / "ilk.py")
-xc = load("bias_xcheck", HERE / "bias_xcheck.py")
+xc = load("bias_ratify_xcheck", HERE / "bias.ratify" / "xcheck.py")   # its ev_cases and edge_cases
 mask_bias = load("ilk_hooks_mayaz", PKG / "hooks.py").law_helpers(np)["mask_bias"]
 
 MUTANTS = {   # name: (find, replace) applied once to bias.s; "before ret" inserts ahead of the final `add sp, sp, x6`

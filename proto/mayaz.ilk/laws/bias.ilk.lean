@@ -6,7 +6,8 @@ when token `m` may look at token `j`, and `−∞` when it may not. Shared token
 option sees the shared text and itself; local layers also stay within 64 positions; padding sees only itself.
 
 Sources: `\in`, `\law`, `\cap` of `bias` in `../spec.ilk`, and the NumPy reference `mask_bias`
-(`../hooks.py`, which calls `masks` in `proto/ref/spec.py`). Cross-check: `bias_xcheck.py` beside this file.
+(`../hooks.py`, which calls `masks` in `proto/ref/spec.py`). The user has never stated an intent for this column.
+A `--@ clause: …` line names what the clause rests on; the anchors and `ilk ratify`'s other inputs are in `bias.ratify/`.
 
 This file only states things. It holds no proofs. Every number here is a mathematical `Nat` or `Int`.
 An address is a register's value read as an unsigned number, and a size counts bytes or elements as named. -/
