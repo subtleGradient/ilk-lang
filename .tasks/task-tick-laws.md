@@ -28,7 +28,7 @@ malformed requests, many clients, slow readers, reconnect storms) and checks the
 Done when the laws type-check under `ilk prove`, the reference passes `conform` on tosh, and the summary says which laws are proved, which tested,
 and which assumed.
 
-## Evidence (2026-12-11, lane/tick-laws, Claude Opus 5.5; started 15:59, done 17:10)
+## Evidence (2026-12-11, lane/tick-laws, Claude Opus 5.5; started 15:59, done 17:01)
 
 All of it is summarised in [the tick README](../proto/tick.ilk/README.md): the laws, the decisions with their reasons,
 the system-call contract, the designs, and the wire format.
@@ -47,7 +47,7 @@ the system-call contract, the designs, and the wire format.
 - **conform catches broken servers.** `ref/mutants.py` runs 9 one-change mutants of the reference: echo, count + 1,
   serving HTTP/1.0, no age-out, parsing the first read only, leaking a hung-up slot, keeping a slow client, a blocking
   send, and no cap. Round 1 caught 8/9 ([results](../proto/tick.ilk/ref/results/mutants-round1.json)). The leak got
-  past, because conform looked only at the observer's last count; it now checks every count. Round 2 (tosh, 17:05):
+  past, because conform looked only at the observer's last count; it now checks every count. Round 2 (tosh, 16:51-16:59):
   **9/9 caught** ([results](../proto/tick.ilk/ref/results/mutants.json)).
 - **Lean against the reference** (`ref/xcheck.py`, tosh, [results](../proto/tick.ilk/ref/results/xcheck.json)): `head`,
   `notFoundResponse` and `render` on 5 samples are byte-identical; `classify` agrees on 421 requests, including the
@@ -74,5 +74,5 @@ the system-call contract, the designs, and the wire format.
 - **Not done here** (they belong to later tasks): `LoopLaw` and the cells' `Functional` laws proved for machine code
   (task-tick-prove-cells, -prove-loop); `Wire` and `AtMostN` proved from `LoopLaw`; `DecidedBy classify` in general
   (tested only); the io_uring loop monitor; ratification.
-- **Cost:** about 70 minutes wall clock. Generated tokens were not measured (the harness gives no count); the estimate is
+- **Cost:** about 61 minutes wall clock. Generated tokens were not measured (the harness gives no count); the estimate is
   about 80k.
