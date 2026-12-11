@@ -34,8 +34,8 @@ void ilk_softmax__ref(float *s, float *r, long M, long L, long ld) {
 enum { SBIG, STAIL, SCLAMP, RDRAWN, RSHAPED, RSUMS, RLONG };
 static int shaped, sums, longs;
 const bin_t bins[] = {{"s, d in [-16, 0]", 0, 8e-7, 0, 8e-7}, {"s, d in [-87.33654, -16)", 0, 4.5e-6, 0, 4.5e-6},
-                      {"s, d below the clamp", 0, 3e-7, 0, 3e-7}, {"r, parts A and B (ev's words)", 0, 1e-6, 0, 1e-6},
-                      {"r, parts C and D", 0, 1e-6, 0, 1e-6}, {"r, part E", 0, 1e-6, 0, 1e-6}, {"r, part F", 0, 1e-6, 0, 1e-6}};
+                      {"s, d below the clamp", 0, 3e-7, 0, 3e-7}, {"r, parts A and B (ev's words)", 0, 2e-7, 0, 2e-7},
+                      {"r, parts C and D", 0, 2e-7, 0, 2e-7}, {"r, part E", 0, 2e-7, 0, 2e-7}, {"r, part F", 0, 2e-7, 0, 2e-7}};
 const int NBINS = 7;
 
 #define MAXN (4096L * 128)

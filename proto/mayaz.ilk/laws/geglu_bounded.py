@@ -28,7 +28,7 @@ PLANTED = {
         "edits": [('ld1 {v1.4s}, [x7], #16\n', 'ld1 {v8.4s}, [x7], #16\n'), ('fmul v0.4s, v0.4s, v1.4s\n', 'fmul v0.4s, v0.4s, v8.4s\n')],
         "expect": ('caught', 'caught')},
     "clamp-40.5": {
-        "why": "exp's clamp is at -40.5: the tail below a = -9 stops falling, inside today's abs 3e-6",
+        "why": "exp's clamp is at -40.5: the tail below a = -9 stops falling, inside the abs 3e-6 allowed until 2026-12-11",
         "edits": [('.float -87.33654\n', '.float -40.5\n')],
         "expect": ('caught', 'caught')},
 }
