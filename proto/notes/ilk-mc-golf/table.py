@@ -1,5 +1,5 @@
-"""The lab's encoding table: the repository's one table, ilk/mc/a64.toml, read through ilk/mc/mclist.py (imported, not
-copied), plus EXTRA rows that only the lab's tasks need (svc, csel, cbnz, udiv, msub, and sub/ldr/str/ldrb/strb/stp/ldp with
+"""The lab's encoding table: the repository's table as it was on 2026-12-11, frozen in table-2026-12-11.toml
+and read through ilk/mc/mclist.py, plus EXTRA rows that only the lab's tasks need (svc, csel, cbnz, udiv, msub, and sub/ldr/str/ldrb/strb/stp/ldp with
 immediates; checked against GNU as + objdump). mclist's own load-time checks (32 bits, disjoint entries,
 every non-fixed bit read by exactly one field, unique spellings) run over the combined table.
 
@@ -40,10 +40,11 @@ H0_OP |= {n: op for n, op, _, _ in EXTRA}
 
 
 def _load():
+    name = "table-2026-12-11.toml"
     try:
-        base = __loader__.get_data(os.path.join(HERE, "a64.toml")).decode()             # inside check.pyz
+        base = __loader__.get_data(os.path.join(HERE, name)).decode()             # inside check.pyz
     except (OSError, AttributeError):
-        base = open(os.path.join(_IN_REPO, "a64.toml"), encoding="utf-8").read()
+        base = open(os.path.join(HERE, name), encoding="utf-8").read()
     have = {l.split('"')[1] for l in base.split("\n") if l.startswith("name = ")}
     for n, op, pat, f in EXTRA:              # a row the repository's table has since gained wins over ours
         if n not in have:

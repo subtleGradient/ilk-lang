@@ -13,7 +13,7 @@
   mcgolf score ROOT...                           regrade every packet with the lab's code; writes ROOT/results.jsonl
   mcgolf table ROOT_OR_RESULTS.jsonl... [--by-task]
 """
-import argparse, difflib, hashlib, importlib.util, io, json, os, random, re, sys, time, tomllib, zipfile, zlib
+import argparse, difflib, hashlib, importlib.util, io, json, os, random, re, sys, tempfile, time, tomllib, zipfile, zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -21,9 +21,11 @@ sys.path.insert(0, str(HERE))
 import checker  # noqa: E402
 import engine as E  # noqa: E402
 import graders as G  # noqa: E402
+import real  # noqa: E402
 import table as T  # noqa: E402
 
 VENV = Path(sys.prefix)
+GENERATED = ("greet", "exitcode", "retval", "twowrites")      # tasks about generator blocks, which `ilk fmt` does not run: not for `arm`
 TASKS = sorted(p.stem for p in (HERE / "tasks").glob("*.toml"))
 PROMPT = "Work only in the directory {0} and read nothing outside it. Read TASK.md there and do what it says: edit the listing, run ./check, repeat until it says ALL TESTS PASSED (give up after 15 runs). Reply with one line: the last line ./check printed."
 
@@ -72,18 +74,22 @@ def pyz(_cache=[]):
     if _cache:
         return _cache[0]
     buf = io.BytesIO()
-    files = {p.name: p for p in (HERE / n for n in ("engine.py", "table.py", "graders.py", "checker.py"))}
+    files = {p.name: p for p in (HERE / n for n in ("engine.py", "table.py", "graders.py", "checker.py", "real.py"))}
     files["mclist.py"] = HERE.parents[2] / "ilk/mc/mclist.py"
     files |= {f"variants/{p.name}": p for p in (HERE / "variants").glob("*.py")}
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         def put(name, data):
             z.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)), data, zipfile.ZIP_DEFLATED)
         for name, p in files.items():
-            code = compile(p.read_text(), name, "exec", dont_inherit=True, optimize=0)
+            src = p.read_text()
+            if name == "mclist.py":         # its docstrings and the viewer's address name the repository
+                src = src.replace("subtleGradient/ilk-lang", "example/example")
+            code = compile(src, name, "exec", dont_inherit=True, optimize=2 if name == "mclist.py" else 0)
             put(name + "c", importlib._bootstrap_external._code_to_hash_pyc(code, b"\0" * 8, False))
         put("__main__.pyc", importlib._bootstrap_external._code_to_hash_pyc(
             compile("import sys, checker; sys.exit(checker.main(*sys.argv[1:]))", "main", "exec"), b"\0" * 8, False))
-        put("a64.toml", (HERE.parents[2] / "ilk/mc/a64.toml").read_bytes())
+        put("a64.toml", (HERE.parents[2] / "ilk/mc/a64.toml").read_bytes())          # the real tool's table, for `arm`
+        put("table-2026-12-11.toml", (HERE / "table-2026-12-11.toml").read_bytes())
         put("gen.js", (HERE.parent / "ilk-mc-listing/gen.js").read_bytes())
     _cache.append(buf.getvalue())
     return _cache[0]
@@ -120,19 +126,24 @@ def state_home(wave):
 
 def pack(vn, tn, trial, d, model="", wave=None):
     """One packet at d. wave: the directory that gets .state (default: d's parent)."""
-    V, t, d = E.variant(vn), task(tn), Path(d).resolve()
+    arm = vn == real.NAME
+    V, t, d = None if arm else E.variant(vn), task(tn), Path(d).resolve()
     wave = Path(wave).resolve() if wave else d.parent
     if d.exists():
         sys.exit(f"{d} exists already; packets are never overwritten")
     d.mkdir(parents=True)
-    f = "listing" + V.ext
-    start = E.render(V, t["start"])
+    f = real.FILE if arm else "listing" + V.ext
+    start = real.start(t["start"]) if arm else E.render(V, t["start"])
+    card = (HERE.parents[2] / "ilk/mc/AUTHORING.md" if arm else HERE / "cards" / f"{vn}.md").read_text().strip()
+    extra = "".join(f"    {a:27} {b}\n" for a, b in t.get("extra", ())) if arm else extra_card(V, t)
+    if arm and extra:
+        extra = "\nAlso useful for this task:\n\n" + extra
     (d / f).write_text(start)
     (d / "TASK.md").write_text(
         f"# Task\n\n{t['text'].strip()}\n\n# What to do\n\n1. Edit `{f}` in this directory. Nothing else needs to change.\n"
         f"2. Run `./check` here. It points at the first mistakes, then runs tests.\n"
         f"3. Repeat until it prints `ALL ... TESTS PASSED`. Then stop.\n\n"
-        f"# The language of `{f}`\n\n{(HERE / 'cards' / f'{vn}.md').read_text().strip()}\n{extra_card(V, t)}")
+        f"# The language of `{f}`\n\n{card}\n{extra}")
     home, key = state_home(wave), os.urandom(5).hex()
     st = home / key
     st.mkdir()
@@ -172,7 +183,8 @@ def tokenizers(which=("o200k",)):
 
 def score_packet(d, count):
     st, m = state_of(d)
-    V = E.variant(m["variant"])
+    arm = m["variant"] == real.NAME
+    V = None if arm else E.variant(m["variant"])
     start, p = (st / "start").read_text(), d / m["file"]
     text = p.read_text(errors="replace") if p.exists() else ""
     log = [json.loads(l) for l in (st / "log.jsonl").read_text().splitlines()] if (st / "log.jsonl").exists() else []
@@ -182,9 +194,16 @@ def score_packet(d, count):
     base = hashlib.sha256(start.encode()).hexdigest()[:12]           # a look at the tests before editing is not a try
     tries = [l for l in log if l["sha"] != base]
     spec = tomllib.loads((HERE / "tasks" / f"{m['task']}.toml").read_text())["grade"]      # the lab's, not the packet's
-    e = checker.evaluate(V, text, spec)
+    if arm:                                   # on a copy: `ilk fmt` rewrites the file
+        with tempfile.TemporaryDirectory() as td:
+            q = Path(td) / real.FILE
+            q.write_text(text)
+            e = real.evaluate(q, spec)
+            text = q.read_text()
+    else:
+        e = checker.evaluate(V, text, spec)
     ok = e["stage"] == "pass"
-    if ok:
+    if ok and not arm:
         text = E.render(V, e["doc"])
     dl = [l for l in difflib.unified_diff(start.split("\n"), text.split("\n"), n=0, lineterm="")][2:]
     ch = [l for l in dl if l[:1] in "+-"]
@@ -192,7 +211,7 @@ def score_packet(d, count):
     usage = json.loads(u.read_text()) if u.exists() else {}
     return dict(r, status="pass" if ok else "fail", stage=e["stage"], msg=e["msgs"][:1], checks=len(tries), looks=len(log) - len(tries),
                 parse_errors=sum(l["stage"] == "parse" for l in log), first_try=bool(tries and tries[0]["stage"] == "pass"),
-                tokens=count(text), concepts=E.concepts(e["doc"]) if e["stage"] != "parse" else None,
+                tokens=count(text), concepts=E.concepts(e["doc"]) if e["stage"] != "parse" and not arm else None, words=len(e["words"]) if arm and e["words"] else None,
                 diff_lines=len(ch), diff_tokens=count("\n".join(l[1:] for l in ch if l[0] == "+")),
                 seconds=round(log[-1]["t"] - m["made"]) if log else None,
                 agent_tokens=usage.get("tokens"), agent_seconds=usage.get("seconds"))
@@ -234,7 +253,7 @@ def print_table(rows, by_task):
         s = [r for r in g if r["status"] == "pass"]
         at = [r["agent_tokens"] for r in g]
         per = f"{1e6 * len(s) / sum(at):.1f}" if at and None not in at and sum(at) else "-"
-        tc = sum(r["tokens"] for r in s) / sum(r["concepts"] for r in s) if s else None
+        tc = sum(r["tokens"] for r in s) / sum(r["concepts"] for r in s) if s and all(r["concepts"] for r in s) else None
         print("| " + " | ".join([*(x or "?" for x in k), f"{len(s)}/{len(g)}", wilson(len(s), len(g)),
               str(sum(r["first_try"] for r in g)), mean([r["checks"] for r in g]), mean([r["parse_errors"] for r in g]),
               mean([tc], "{:.2f}"), mean([r["diff_lines"] for r in s]), mean([r["diff_tokens"] for r in s]),
@@ -324,6 +343,16 @@ def selftest():
                 fail(vn, tn, "the untouched start does not fail its tests:", b["stage"], b["msgs"])
         print(f"{vn}: {len(C)} corpus listings and {len(fuzz)} fuzz words round-trip; {len(TASKS)} tasks: reference passes, start fails"
               if not bad else f"{vn}: {bad} failure(s) so far")
+    with tempfile.TemporaryDirectory() as td:
+        q, tasks = Path(td) / real.FILE, [x for x in TASKS if x not in GENERATED]
+        for tn in tasks:
+            t = task(tn)
+            for which, stage in (("ref", "pass"), ("start", "test")):
+                q.write_text(real.start(t[which]))
+                e = real.evaluate(q, t["grade"])
+                if e["stage"] != stage or which == "ref" and e["words"] != t[which]["words"]:
+                    fail("arm", tn, which, e["stage"], e["msgs"])
+        print(f"arm: {len(tasks)} tasks: reference passes, start fails")
     return 1 if bad else 0
 
 
@@ -332,11 +361,16 @@ def packets_selftest():
     import subprocess, tempfile
     n = bad = 0
     with tempfile.TemporaryDirectory() as tmp:
-        for vn in E.VARIANT_NAMES:
+        for vn in [*E.VARIANT_NAMES, real.NAME]:
             for tn in TASKS:
+                if vn == real.NAME and tn in GENERATED:
+                    continue
                 d = pack(vn, tn, 1, f"{tmp}/{vn}.{tn}")
                 a = subprocess.run([d / "check"], capture_output=True, text=True)
-                (d / ("listing" + E.variant(vn).ext)).write_text(E.render(E.variant(vn), task(tn)["ref"]))
+                if vn == real.NAME:
+                    (d / real.FILE).write_text(real.start(task(tn)["ref"]))
+                else:
+                    (d / ("listing" + E.variant(vn).ext)).write_text(E.render(E.variant(vn), task(tn)["ref"]))
                 b = subprocess.run([d / "check"], capture_output=True, text=True)
                 n += 1
                 if (a.returncode, b.returncode) != (1, 0) or a.stderr or b.stderr:
@@ -367,7 +401,7 @@ def main():
         sub.add_parser(c)
     sub.add_parser("selftest").add_argument("--packets", action="store_true")
     p = sub.add_parser("pack")
-    p.add_argument("variant", choices=E.VARIANT_NAMES), p.add_argument("task", choices=TASKS), p.add_argument("trial", type=int), p.add_argument("dir")
+    p.add_argument("variant", choices=[*E.VARIANT_NAMES, real.NAME]), p.add_argument("task", choices=TASKS), p.add_argument("trial", type=int), p.add_argument("dir")
     p.add_argument("--model", default="")
     p = sub.add_parser("wave")
     p.add_argument("root"), p.add_argument("--variants", default=",".join(E.VARIANT_NAMES)), p.add_argument("--tasks", default=",".join(TASKS))
@@ -392,9 +426,11 @@ def main():
         print(pack(a.variant, a.task, a.trial, a.dir, a.model))
     elif a.cmd == "wave":
         vs, ts = a.variants.split(","), a.tasks.split(",")
-        for x, ok in [(v, E.VARIANT_NAMES) for v in vs] + [(t, TASKS) for t in ts]:
+        for x, ok in [(v, [*E.VARIANT_NAMES, real.NAME]) for v in vs] + [(t, TASKS) for t in ts]:
             if x not in ok:
                 sys.exit(f"unknown {x!r}; one of {' '.join(ok)}")
+        if real.NAME in vs and set(ts) & set(GENERATED):
+            sys.exit(f"variant arm can't do {' '.join(GENERATED)}: `ilk fmt` runs no generators")
         for m in a.models.split(","):
             for k in range(1, a.trials + 1):
                 for tn in ts:

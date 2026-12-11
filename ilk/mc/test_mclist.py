@@ -61,6 +61,22 @@ class Table(unittest.TestCase):
                     if form.conds.holds(f) and not e.undefined(f) and (s := form.render(f, c)):
                         self.assertEqual(list(TABLE._tries(s, c)[0]), [w], s)
 
+    def test_the_card_reads(self):
+        """Every example line of AUTHORING.md, and the instructions it names beside them."""
+        c = mclist.Ctx(by_name={"name": 8})
+        rows = [l.strip() for l in (HERE / "AUTHORING.md").read_text(encoding="utf-8").splitlines() if l.startswith("    ")]
+        self.assertGreater(len(rows), 25)
+        for row in rows:
+            line = re.split(r"  +", row)[0]
+            if line == "name:" or line.startswith("."):
+                continue
+            w = TABLE.read(line, c)
+            self.assertFalse(TABLE.spell(w, c).startswith(".inst"), line)
+            for other in re.findall(r"\b([a-z]{2,6})\b", row[len(line):]):       # `also: sub, and, ...`: the same line with that name
+                if other in TABLE.by_op and other not in ("b", "bit", "add"):
+                    tries = [line.replace(line.split(" ")[0], other, 1), f"{other} x0, x1", f"{other} x0, x1, x2", f"{other} x0, x1, #7", f"{other} w0, [x1]"]
+                    self.assertTrue(any(len(TABLE._tries(x, c)[0]) == 1 for x in tries), (line, other))
+
     def test_missing_hints_read(self):
         """What [missing] tells an author to write instead does read."""
         c = mclist.Ctx(by_name={"L1": 8})

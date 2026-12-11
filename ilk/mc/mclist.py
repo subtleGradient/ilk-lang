@@ -1224,7 +1224,7 @@ def cmd_fmt(paths, check=False) -> int:
             continue
         for n, m in notes:
             print(f"{f}:{n}: note: {m}")
-        n = f"{len(lst.words)} words"
+        n = f"{len(lst.words)} word{'s' if len(lst.words) != 1 else ''}"
         if new == old:
             print(f"{f}: ok, {n}")
         elif check:

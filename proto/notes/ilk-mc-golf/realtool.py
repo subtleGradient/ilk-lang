@@ -3,9 +3,8 @@ repository's own table (none of the lab's extra rows), and grade the words with 
 
     ~/.cache/ilk-mc-golf/venv/bin/python proto/notes/ilk-mc-golf/realtool.py          (1 s; after `mcgolf setup`)
 
-add1, max and strlen are the three that task-ilk-mc-arm-spelling names. The table has no csel, ldrb or cbnz, since no
-listing in the repository uses one, so max branches and strlen reads whole aligned words. That strlen is also the
-safer one: an aligned word never crosses into the next page."""
+add1, max and strlen are the three that task-ilk-mc-arm-spelling names. strlen took 26 words before the table had the authors' set
+(2026-12-11)."""
 import sys
 import tomllib
 from pathlib import Path
@@ -22,41 +21,17 @@ TEXT = {
     """,
     "max": """
         cmp x0, x1
-        b.ge done           // x0 is already the larger
-        mov x0, x1
-        done: ret
+        csel x0, x0, x1, ge
+        ret
     """,
     "strlen": """
-        // x3 walks the aligned words; in the first one, the bytes before the string are made nonzero
-        and  x3, x0, #-4
-        and  x1, x0, #3
-        adr  x4, before
-        ldr  w4, [x4, x1, lsl #2]
-        ldr  w2, [x3, xzr]
-        orr  x2, x2, x4
-    next:
-        and  x4, x2, #0xff
-        cbz  x4, found
-        add  x3, x3, #1
-        and  x4, x2, #0xff00
-        cbz  x4, found
-        add  x3, x3, #1
-        and  x4, x2, #0xff0000
-        cbz  x4, found
-        add  x3, x3, #1
-        and  x4, x2, #0xff000000
-        cbz  x4, found
-        add  x3, x3, #1
-        ldr  w2, [x3, xzr]
-        b    next
-    found:
-        subs x0, x3, x0
+        mov x1, x0
+    loop:
+        ldrb w2, [x1], #1
+        cbnz w2, loop
+        sub x0, x1, x0
+        sub x0, x0, #1
         ret
-    before:
-        .word 0
-        .word 0xff
-        .word 0xffff
-        .word 0xffffff
     """,
 }
 
