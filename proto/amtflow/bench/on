@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# on HOST CMD...: sync this package to HOST:~/ilk-lanes/amtflow and run CMD there (python = the host's torch venv).
+# Lighter than tools/ilk-remote: only proto/amtflow, proto/amtflow.ilk and ilk/ are sent, and nothing is deleted, so it
+# is safe while a job runs; detached jobs queue on one GPU lock (bench/gpulock.py). on -d HOST NAME CMD...: detached, log in ~/ilk-lanes/amtflow/out/NAME.log. on HOST fetch:
+# bring receipts back.
+set -e
+cd "$(dirname "$0")/../../.."
+D=; [ "$1" = -d ] && { D=1; shift; }
+H=$1; shift; [ "$H" = cake ] && H=lila@cake
+R=ilk-lanes/amtflow
+if [ "${1:-}" = fetch ]; then rsync -az "$H:$R/proto/amtflow/receipts/" proto/amtflow/receipts/; exit; fi
+ssh "$H" "mkdir -p ~/$R/proto ~/$R/ilk ~/$R/out"
+rsync -az --exclude __pycache__ ilk/ "$H:$R/ilk/"
+rsync -az --exclude __pycache__ --exclude receipts --exclude out --exclude sample proto/amtflow proto/amtflow.ilk proto/amtstream "$H:$R/proto/"
+PRE="cd ~/$R && export PATH=\$HOME/ilk-lanes/amtflow-env/.venv/bin:\$PATH PYTHONUNBUFFERED=1 AMTFLOW_COMMIT=$(git rev-parse --short HEAD)"
+if [ -n "$D" ]; then
+  NAME=$1; shift
+  ssh "$H" "$PRE; nohup nice -n 5 python proto/amtflow/bench/gpulock.py $* > out/$NAME.log 2>&1 < /dev/null & echo started $NAME"
+else
+  ssh "$H" "$PRE; nice -n 5 $*"
+fi

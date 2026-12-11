@@ -1,0 +1,7 @@
+# PLAN Q1, seed 1 and its chaos partners. A chaos pair stays on one host: two GPUs round differently, by about as much as
+# the 1e-6 perturbation
+n.M0r2000.R1.A1.N192.s1
+p.M0r2000.R1.A1.N192.s1
+p_med.M0r2000.R1.A1.N192.s1 --pair-with n.M0r2000.R1.A1.N192.s1
+n.M0r2000.R1.A1.N192.s1.chaos --pair-with n.M0r2000.R1.A1.N192.s1
+p.M0r2000.R1.A1.N192.s1.chaos --pair-with p.M0r2000.R1.A1.N192.s1

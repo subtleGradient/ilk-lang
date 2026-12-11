@@ -1,0 +1,11 @@
+# PLAN Q1 (primary pair, M0 Re 2000 R1 A1, N 192, T1): seed 0 with its chaos partners and mirrors, then seed 2
+n.M0r2000.R1.A1.N192.s0
+p.M0r2000.R1.A1.N192.s0
+p_med.M0r2000.R1.A1.N192.s0 --pair-with n.M0r2000.R1.A1.N192.s0
+n.M0r2000.R1.A1.N192.s0.chaos --pair-with n.M0r2000.R1.A1.N192.s0
+p.M0r2000.R1.A1.N192.s0.chaos --pair-with p.M0r2000.R1.A1.N192.s0
+n_bar.M0r2000.R1.A1.N192.s0 --pair-with n.M0r2000.R1.A1.N192.s0
+p_bar.M0r2000.R1.A1.N192.s0 --pair-with p.M0r2000.R1.A1.N192.s0
+n.M0r2000.R1.A1.N192.s2
+p.M0r2000.R1.A1.N192.s2
+p_med.M0r2000.R1.A1.N192.s2 --pair-with n.M0r2000.R1.A1.N192.s2

@@ -1,0 +1,68 @@
+#! ilk 0.2  (interlinear kernel package: spec.ilk is the contract; impl/<tier>/ holds each tier's code)
+# amtflow.ilk: incompressible flow on a periodic cube, batched over many runs, for vortex knots. Generic CFD only:
+# no term of B. T. Bair-Mosheh's asymmetric metric tensor (AMT) is here yet (task-amtflow-amt-terms adds them).
+# The float64 executable spec is proto/amtflow/ref/spec.py (truncated Galerkin Navier-Stokes); hooks.py reaches it.
+# GAP, marked: there is no native tier. impl/c99 (the base tier ilk requires) is empty, so `ilk align` reports one
+# missing cell per column and `ilk check` cannot run. The torch tier is proto/amtflow/solver.py; proto/amtflow/check.py
+# runs this file's \ev lines against it, per device, and writes receipts/check-*.json (not proto/ledger.json).
+# Tier markers fill an 8-character field. Continuation lines start with 8 spaces.
+# EVERYTHING BELOW IS DRAFTED AND UNRATIFIED (2026-12-10, lane/continuum).
+
+@generator   opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-10 · no sampling seed (interactive)
+@intent      (the user, 2026-12-10) compare the fluid in and around one proton and one neutron by a proper CFD
+             simulation of the AMT medium, and try to invalidate both "the flows are the same" and "they differ"
+@ratified    no
+@layout      B runs share one cubic grid of N points per axis and side 2 pi. Fields are [B][3][N][N][N], component
+             first, x slowest, float32. K = (N-1)//3 is the largest wavenumber kept per axis (the 2/3 rule).
+
+== flow
+\in     Navier-Stokes for a fluid of constant density, as a truncated Fourier series: exact for the kept modes.
+
+-- col clean : out c[B * 3 * N * N * N] · in u[B * 3 * N * N * N] · int B · int N
+\in     the part of a velocity field the solver can hold: no mean, no divergence, no wavenumber above K
+\law    c = spec.k_clean(u, B, N).ravel()
+\ev     rand 12: B ∈ {1, 3}; N ∈ {8, 16, 24, 30}; u ~ N(0, 1) · tol abs 1e-5
+\cap    leaf · reads u · writes c
+
+-- col rhs : out r[B * 3 * N * N * N] · in u[B * 3 * N * N * N] · in nu[B] · int B · int N
+\in     du/dt: advection, pressure and viscosity, on the kept modes
+\law    r = spec.k_rhs(u, nu, B, N).ravel()
+\ev     rand 12: B ∈ {1, 3}; N ∈ {8, 16, 24, 30}; u ~ N(0, 1); nu ~ U(0, 0.1) · tol abs 2e-4, rel 1e-5
+\cap    leaf · reads u nu · writes r · N even
+
+-- col step : out v[B * 3 * N * N * N] · in u[B * 3 * N * N * N] · in nu[B] · in dt[B] · int B · int N · int steps
+\in     `steps` steps of size dt: fourth-order Runge-Kutta, with the viscous decay done exactly
+\law    v = spec.k_step(u, nu, dt, B, N, steps).ravel()
+\ev     rand 12: B ∈ {1, 3}; N ∈ {8, 16, 24}; steps ∈ {1, 5}; u ~ N(0, 1); nu ~ U(0, 0.1); dt ~ U(0.001, 0.02) · tol abs 2e-5
+\cap    reads u nu dt · writes v · N even · each run has its own nu and dt
+
+== vortices
+\in     Vortex tubes of any shape, laid down exactly.
+
+-- col blobs : out u[B * 3 * N * N * N] · in X[B * S * 3] · in A[B * S * 3] · in a[B * S] · int B · int S · int N
+\in     the velocity around S small Gaussian puffs of vorticity per run (strength A, place X, width a). A closed row
+        of them along a curve is a vortex tube with a Gaussian core
+\law    u = spec.k_blobs(X, A, a, B, S, N).ravel()
+\ev     rand 8: B ∈ {1, 2}; S ∈ {1, 40}; N ∈ {8, 16, 24}; X ~ U(-7, 7); A ~ N(0, 1); a ~ U(0.1, 1.5) · tol abs 2e-5, rel 1e-5
+\cap    leaf · reads X A a · writes u · periodic images included; zero mean
+
+== diagnostics
+\in     What is measured on the GPU while a flow runs.
+
+-- col diag : out d[B * 8] · in u[B * 3 * N * N * N] · int B · int N
+\in     energy, enstrophy, helicity, peak vorticity, peak speed, peak strain rate sqrt(S:S), rms divergence, and 2 S:S
+\law    d = spec.k_diag(spec.k_clean(u, B, N), B, N).ravel()
+\ev     rand 12: B ∈ {1, 3}; N ∈ {8, 16, 24, 30}; u ~ N(0, 1) · tol abs 2e-5, rel 2e-5
+\cap    leaf · reads u · writes d
+
+-- col hist : out h[B * 2 * M] · in u[B * 3 * N * N * N] · int B · int N · int M · int lo · int per
+\in     how much of the fluid has each vorticity and each strain rate: counts in logarithmic bins
+\law    h = spec.k_hist(spec.k_clean(u, B, N), B, N, M, lo, per).ravel()
+\ev     rand 8: B ∈ {1, 3}; N ∈ {8, 16, 24}; M ∈ {96}; lo ∈ {-48}; per ∈ {4}; u ~ N(0, 1) · tol abs 1
+\cap    leaf · reads u · writes h · a value within rounding of a bin edge may fall either side: hence abs 1
+
+-- col sample : out v[B * P * 3] · in u[B * 3 * N * N * N] · in X[B * P * 3] · int B · int N · int P
+\in     the velocity at any point, by cubic interpolation; tracer particles move with it
+\law    v = spec.k_sample(u, X, B, N, P).ravel()
+\ev     rand 8: B ∈ {1, 3}; N ∈ {8, 16}; P ∈ {1, 100}; u ~ N(0, 1); X ~ U(-10, 10) · tol abs 1e-4
+\cap    leaf · reads u X · writes v · periodic

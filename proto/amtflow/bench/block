@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# block LIST [run.py options]: run the ids of LIST one after another (a stopgap until the loop driver exists). Each line:
+# an id, optionally followed by options for that run. Finished runs are skipped, so a block can be restarted.
+cd "$(dirname "$0")/../../.."
+L=$1; shift
+while read -r id rest; do
+  case $id in ''|\#*) continue ;; esac
+  python proto/amtflow/run.py "$id" $rest "$@" < /dev/null; echo "$(date +%T) $id rc=$?"
+done < "$L"
