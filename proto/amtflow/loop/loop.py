@@ -77,6 +77,22 @@ def load_config(path=None):
     return cfg
 
 
+def accepted_commits():
+    """Commits whose solver code equals the deployed one (deploy.sh writes ACCEPT_COMMITS: every commit since the
+    solver files last changed). A result or an adopted run counts only if it was made by one of them; otherwise
+    the run is done again with the deployed solver (one solver version per comparison)."""
+    f = CODE / "ACCEPT_COMMITS"
+    if not f.exists():
+        return None                                   # tests and dry runs from a lane: no pinning
+    return [c.strip() for c in f.read_text().split() if c.strip()]
+
+
+def commit_ok(commit, acc):
+    if acc is None:
+        return True
+    return bool(commit) and any(str(commit).startswith(a) or a.startswith(str(commit)) for a in acc)
+
+
 def ex(p):
     return Path(os.path.expanduser(str(p)))
 
@@ -147,8 +163,11 @@ class State:
     def queue(self):
         return read_json(self.d / "queue.json", {"items": []})["items"]
 
-    def results(self):
-        return {p.stem: read_json(p, {}) for p in (self.d / "results").glob("*.json")}
+    def results(self, all_=False):
+        """run -> result; by default only results made by the deployed solver (accepted commits)."""
+        acc = accepted_commits()
+        out = {p.stem: read_json(p, {}) for p in (self.d / "results").glob("*.json")}
+        return out if all_ else {r: x for r, x in out.items() if commit_ok(x.get("commit"), acc)}
 
     def claims(self):
         return {p.stem: read_json(p, {}) for p in (self.d / "claims").glob("*.json")}
@@ -189,10 +208,16 @@ class State:
         if (self.d / "STOP").exists():
             return None
         gates_ok = self.gates_passed(q, res)
-        prefs = self.cfg["hosts"][host].get("prefers", [None])
-        for pref in prefs + [p for p in self.cfg["hosts"][host]["takes"] if p not in prefs]:
-            for it in q:
-                if it.get("host") != pref or it["run"] in res or it["run"] in cl:
+        h = self.cfg["hosts"][host]
+        prefN = h.get("prefer_N") or []
+        # order for this host: its preferred grid sizes first, each in queue priority;
+        # tosh takes 256/384 and cake 96-192 first (orchestrator, 2026-12-10), then each falls back to the rest
+        order = sorted(q, key=lambda it: (bool(prefN) and it["N"] not in prefN, it["prio"]))
+        for pref in [0]:
+            for it in order:
+                if it["run"] in res or it["run"] in cl or it.get("hold"):
+                    continue
+                if it["N"] > h.get("N_max", 10 ** 6):
                     continue
                 if not gates_ok and it["category"] != "gate":
                     continue
@@ -227,9 +252,12 @@ class State:
     def result_ids(self):
         return sorted(self.results())
 
+    def held(self):
+        return [it["run"] for it in self.queue() if it.get("hold")]
+
     def adopt_claim(self, run, host):
         """Claim a specific queued run for HOST (a run found half-done on HOST's disk). False if held or finished."""
-        if (self.d / "results" / f"{run}.json").exists():
+        if run in self.results():
             return False
         try:
             fd = os.open(self.d / "claims" / f"{run}.json", os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
@@ -248,9 +276,15 @@ class State:
 
     def finish(self, run, result):
         p = self.d / "results" / f"{run}.json"
-        if p.exists():                                            # written once
-            return read_json(p)
-        result = {**result, "run": run, "t": now()}
+        acc = accepted_commits()
+        if p.exists():
+            old = read_json(p, {})
+            if commit_ok(old.get("commit"), acc):                 # written once per solver version
+                return old
+            arch = self.d / "results-superseded" / f"{run}.{int(now())}.json"
+            arch.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(p, arch)
+        result = {"commit": os.environ.get("AMTFLOW_COMMIT"), **result, "run": run, "t": now()}
         atomic_json(p, result)
         try:
             (self.d / "claims" / f"{run}.json").unlink()
@@ -390,6 +424,7 @@ class Driver:
         self.skip = set()
         self.alert = None
         self.ext_held = set()
+        self.noted = set()
         self.last_cycle = 0.0
         self.done_times = []
         self.caps = self.runner_caps()
@@ -451,6 +486,12 @@ class Driver:
             except Exception:  # noqa: BLE001
                 continue
             hs = read_json(self.D / "status" / f"{d.name}.json", {})
+            why = self.not_adoptable(run)
+            if why:
+                if d.name not in self.noted:
+                    self.log(f"{d.name} on disk is not adopted ({why}); it will be run again, the old copy kept aside")
+                    self.noted.add(d.name)
+                continue
             if run.end and str(run.end["data"].get("status")) == "ok":
                 self.st.finish(d.name, {"state": "done", "host": self.host, "adopted": True, "exit": None,
                                         "synthetic": bool(run.meta.get("synthetic"))})
@@ -515,6 +556,35 @@ class Driver:
                 self.log(f"external: block no longer owns {r}; released to the queue")
             self.ext_held.discard(r)
 
+    def not_adoptable(self, run):
+        """Why a run found on disk cannot count (None if it can): smoke runs, a core cadence coarser than PREREG's
+        0.05 tau0, or a solver other than the deployed one."""
+        prm = run.meta.get("params", {})
+        if prm.get("smoke_only"):
+            return "smoke_only"
+        core = [r.t for r in run.records("polylines", "core") if r.t is not None]
+        if len(core) >= 3:
+            import statistics
+            dt = statistics.median(b - a for a, b in zip(core, core[1:])) / 0.37758
+            if dt > 0.05 + 1e-6:
+                return f"core cadence {dt:.3g} tau0 > 0.05 (smoke by the orchestrator's rule)"
+        c = run.meta.get("provenance", {}).get("git_commit")
+        if not commit_ok(c, accepted_commits()):
+            return f"made by commit {c}, not the deployed solver"
+        return None
+
+    def set_aside(self, run):
+        """Move an earlier copy of RUN (smoke, another solver, a fresh start) out of the way, keeping it."""
+        dst = self.D / "superseded" / f"{run}.{int(now())}"
+        moved = []
+        for src in (self.D / "streams" / run, self.D / "ckpt" / run, self.D / "status" / f"{run}.json"):
+            if src.exists():
+                dst.mkdir(parents=True, exist_ok=True)
+                os.replace(src, dst / src.name)
+                moved.append(src.parent.name)
+        if moved:
+            self.log(f"{run}: earlier copy set aside in {dst} ({', '.join(moved)})")
+
     def runner_alive(self, claim):
         pid = claim.get("runner_pid")
         if not pid or claim.get("host") != self.host:
@@ -553,13 +623,14 @@ class Driver:
         atomic_json(work / "spec.json", spec)
         cmd = self.runner_cmd() + ["run", "--spec", str(work / "spec.json"), "--root", str(self.D / "streams"),
                                    "--ckpt", str(ck), "--status", str(status), "--receipts", str(self.D / "receipts" / "aborts")]
-        if resume and ck.exists():
+        same_solver = commit_ok(claim.get("commit"), accepted_commits())     # never resume across solver versions
+        if resume and ck.exists() and claim.get("host") == self.host and attempts > 0 and same_solver:
             cmd.append("--resume")
-        elif (self.D / "streams" / run).exists():
-            self.discard_stream(run)                  # no checkpoint to resume from: start again, keep the old copy
+        else:
+            self.set_aside(run)                       # no own checkpoint to resume from: start clean, keep old copies
         env = {**os.environ, **self.cfg["runner"].get("env", {})}
         nice = ["nice", "-n", str(self.h.get("nice", 10))]
-        self.st.update_claim(run, attempts=attempts + 1, started=now(), pid_host=self.host)
+        self.st.update_claim(run, attempts=attempts + 1, started=now(), pid_host=self.host, commit=os.environ.get("AMTFLOW_COMMIT"))
         self.log(f"run {run} attempt {attempts + 1}{' (resume)' if '--resume' in cmd else ''} est {it['est_gpu_min']} GPU-min")
         if it.get("device") != "gpu" and lock:
             lock.close()                              # a CPU run needs no GPU
@@ -636,8 +707,7 @@ class Driver:
         elif rc == EXIT_BLOWUP and not claim.get("halve_step"):
             self.log(f"{run}: blow-up; retried once at half the step (PLAN §4)")
             self.st.update_claim(run, halve_step=True)
-            shutil.rmtree(self.D / "ckpt" / run, ignore_errors=True)
-            self.discard_stream(run)
+            self.set_aside(run)
         elif rc == EXIT_BLOWUP:
             self.st.finish(run, {"state": "aborted", "host": self.host, "exit": rc, "attempts": attempt, "reason": "blow-up at half step",
                                  "receipt": s.get("receipt")})
@@ -667,6 +737,10 @@ class Driver:
 
     def after_run(self, run, done):
         """Summarize the run; on cake, push summaries (and, if configured, the stream) to the state host."""
+        sd = self.D / "streams" / run
+        if sd.is_dir():
+            atomic_json(sd / "loop.json", {"run": run, "host": self.host, "commit": os.environ.get("AMTFLOW_COMMIT"),
+                                           "accepted_commits": accepted_commits(), "campaign_sha256": self.cfg["_sha256"]})
         py = str(ex(self.h["python"]))
         rb = CODE / "proto" / "amtflow" / "report" / "build.py"
         one = self.D / "summaries" / f"one-{self.host}"
@@ -705,8 +779,10 @@ class Driver:
             return
         if force or now() - self.last_cycle > 60 * float(os.environ.get("AMTFLOW_LOOP_CYCLE_MIN") or self.cfg["cycle_minutes"]):
             self.last_cycle = now()
+            acc = accepted_commits()
             r = subprocess.run([str(ex(self.h["python"])), "-W", "ignore", __file__, "cycle"], capture_output=True, text=True,
-                               env={**os.environ, "AMTFLOW_LOOP_CONFIG": self.cfg["_path"]}, timeout=3600)
+                               env={**os.environ, "AMTFLOW_LOOP_CONFIG": self.cfg["_path"],
+                                    **({"AMTFLOW_ACCEPT_COMMITS": " ".join(acc)} if acc else {})}, timeout=3600)
             self.log("cycle: " + (r.stdout.strip().splitlines() or ["(no output)"])[-1] + (f" ERR {r.stderr[-300:]}" if r.returncode else ""))
 
     def loop(self):
@@ -891,7 +967,9 @@ def status_doc(cfg, st):
     rate = sum(x.get("runs_last_hour", 0) for x in hosts.values() if now() - x.get("t", 0) < stale)
     gmin_left = sum(it["est_gpu_min"] for it in left)
     ext = sum(1 for c in cl.values() if str(c.get("host", "")).startswith("external:"))
-    return {"t": now(), "counts": {**by, "running": len(cl) - ext, "external": ext, "queued": len(left), "total": len(q)}, "hosts": hosts,
+    held = sum(1 for it in q if it.get("hold") and it["run"] not in res)
+    left = [it for it in left if not it.get("hold")]
+    return {"t": now(), "counts": {**by, "running": len(cl) - ext, "external": ext, "held": held, "queued": len(left), "total": len(q)}, "hosts": hosts,
             "alerts": alerts, "ALERT": bool(alerts), "invalid": inv, "rate_runs_per_hour": rate, "est_gpu_min_left": round(gmin_left),
             "stop": (st.d / "STOP").exists()}
 
@@ -911,7 +989,8 @@ def print_status(cfg):
     c = d["counts"]
     L = [f"amtflow loop {stamp()}  {'ALERT' if d['ALERT'] else 'ok'}{'  STOP requested' if d['stop'] else ''}",
          f"runs: done {c.get('done', 0)}, aborted {c.get('aborted', 0)}, failed {c.get('failed', 0)}, running {c['running']}, "
-         f"queued {c['queued']} of {c['total']}" + (f", held by hand-started blocks {c['external']}" if c.get("external") else "")]
+         f"queued {c['queued']} of {c['total']}" + (f", held by hand-started blocks {c['external']}" if c.get("external") else "")
+         + (f", on hold {c['held']} (X_tw/X_oval: bundle core)" if c.get("held") else "")]
     for h, x in sorted(d["hosts"].items()):
         age = int(now() - x.get("t", 0))
         L.append(f"  {h}: {x.get('state')} {x.get('run') or ''} t={x.get('t_tau0')} | {x.get('runs_last_hour', 0)}/h | disk "

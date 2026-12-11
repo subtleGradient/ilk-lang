@@ -26,15 +26,40 @@ start, in `DATA/loop/deadline-HOST.json`) survives restarts.
 
 ## How it decides
 
-- **Queue:** PLAN §3, in this order:
+- **Queue:** [report/plan.py](../report/plan.py) writes it; `loop.py plan` puts it in `DATA/loop/queue.json` on
+  tosh. Until every Q0 gate is done, nothing else is claimed. The order (the orchestrator's, 2026-12-10, set from
+  measured costs) is:
   1. the Q0 gates;
-  2. the pair n, p, p_med with their chaos twins and mirrors in the three primary strata, coarse grids before fine;
-  3. swaps, then lobes, then the other ladder axes, the secondary levels and readings, hero runs and the stretch
-     runs;
-  4. then refinement.
+  2. full control sets for n, p and p_med at M0 Re 2000 R1 and M0 Re 500 R1. Each set is seeds 0–2 at N
+     144/192/256 with chaos twins and mirrors, the step, box and precision ladder, and seeds 3–7 at 192;
+  3. N 384 for both strata, on tosh only (n and p of Re 2000 at the hero tier: they are also the videos);
+  4. seeds 3–7 at 256;
+  5. the one-factor swaps;
+  6. H1b's lobe set;
+  7. M2b (144 and 192 only) and R2 (A1 and A2);
+  8. everything else.
 
-  `loop.py plan` writes it to `DATA/loop/queue.json` on tosh. Until every Q0 gate is done, nothing else is
-  claimed.
+  M3 stays out until the solver worker confirms its energy balance. `X_tw` and `X_oval` (and their bundle
+  references) are on hold until the bundle core's strand count is settled; `hold` is set on the item.
+
+  **Where this departs from PLAN §3**, and why (order is not a PREREG matter):
+  - Re 500 moves up from Q10 to the first block. It is a declared M0 value, it is cheaper to resolve, and so it is
+    the likeliest stratum to converge tonight.
+  - M2b is limited to 144 and 192, because its explicit viscosity makes it slow.
+  - The hero runs move from cake to tosh at 384. 384 needs 11.4 GB and is 3.6 times slower on cake.
+  - N 512 is dropped: it fits neither host (SOLVER.md).
+  - The box control runs at N 256, because the 4-cell rule needs N ≥ 198 in the 6 fm box.
+- **Hosts work the same order in two lanes:** tosh takes N 256 and 384 first, cake takes N 96–192 first (and at
+  most 256). Each then falls back to the rest, in priority order.
+- **One solver version per comparison:** `deploy.sh` writes `ACCEPT_COMMITS`, every commit since the solver's
+  files last changed.
+  - A result counts only if its commit is in that list. Otherwise the run is done again with the deployed solver,
+    and the earlier copy is moved to `DATA/superseded/`.
+  - A run is never resumed from a checkpoint made by another solver.
+  - The report's `build.py` drops runs from other commits, and every `smoke_only` run.
+  - Each run gets `loop.json` in its stream folder: host, commit, campaign hash.
+  - New solver code is picked up only between runs. To switch, run `deploy.sh`, then `loop.py stop`, then
+    `launch.sh`.
 - **Claims:** a run is claimed by creating `claims/RUN.json` with `O_EXCL` on tosh. That is atomic, so two hosts
   never run the same item. cake claims through `ssh tom@tosh loop.py rpc claim`.
 - **Fitting a host:** a host takes only items that fit its GPU memory (`gpu_mem_gb`), its disk headroom and the
@@ -46,9 +71,13 @@ start, in `DATA/loop/deadline-HOST.json`) survives restarts.
   before it claims. A claim never sits waiting behind another GPU user. The runner inherits the lock for the whole
   run.
 - **Hand-started work:** a `run.py ID` process, or a `bench/block LIST` process writing to the same data folder,
-  owns its ids. The loop holds them as `external:HOST` claims and leaves them alone. When they finish, the loop
-  records them done (adopted) and summarizes them; they are not repeated. Unfinished runs found on disk with no live
-  process are adopted and resumed.
+  owns its ids. The loop holds them as `external:HOST` claims and leaves them alone. When the block lets go of an
+  id, the loop adopts the finished run only if all of these hold:
+  - it is not `smoke_only`;
+  - its core lines are at PREREG's 0.05 τ₀ cadence;
+  - it was made by an accepted commit.
+
+  Anything else is run again, and the old copy is kept aside.
 - **Outcomes:**
 
   | exit | meaning | what the loop does |

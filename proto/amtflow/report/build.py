@@ -19,6 +19,7 @@ import gzip
 import hashlib
 import json
 import math
+import os
 import socket
 import sys
 from collections import defaultdict
@@ -103,8 +104,14 @@ def summarize(run_dir: Path) -> dict:
 def summarize_root(root: Path, out: Path):
     out.mkdir(parents=True, exist_ok=True)
     n = 0
-    for run in ams.Stream(root).runs():
-        s = summarize(run.dir)
+    for d in sorted(Path(root).iterdir()) if Path(root).is_dir() else []:
+        if not (d / "run.json").is_file():
+            continue
+        try:
+            s = summarize(d)
+        except Exception as e:  # noqa: BLE001  (a run still arriving by rsync, or torn: skipped this cycle)
+            print(f"summarize {d.name}: skipped ({type(e).__name__}: {e})"[:300])
+            continue
         (out / f"{s['run']}.json.gz").write_bytes(gzip.compress(json.dumps(P._clean(s)).encode(), 6))
         n += 1
     print(f"{n} summaries in {out}")
@@ -128,6 +135,13 @@ class Pool:
 
     def __init__(self, summaries):
         self.all = summaries
+        acc = (os.environ.get("AMTFLOW_ACCEPT_COMMITS") or "").split()
+        for s in summaries:                        # one solver version per comparison: the deployed one (loop deploy)
+            cm = str(s["meta"].get("provenance", {}).get("git_commit") or "")
+            if acc and not any(cm.startswith(x) or x.startswith(cm) for x in acc if cm):
+                s["problems"] = s["problems"] + [f"made by commit {cm or '?'}, not the deployed solver"]
+            if s["meta"].get("params", {}).get("smoke_only"):
+                s["problems"] = s["problems"] + ["smoke_only"]
         self.real = [s for s in summaries if not s["synthetic"] and not s["problems"] and s["status"] in ("done", "running")]
         self.rejected = {s["run"]: (["synthetic"] if s["synthetic"] else []) + s["problems"] + ([s["status"]] if s["status"] in ("aborted", "excluded") else [])
                          for s in summaries if s not in self.real}

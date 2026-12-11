@@ -28,29 +28,42 @@ SWAPS_BOTH = ["X_b", "X_b_R", "X_scale", "X_M"]           # seeds {0, 1}, both d
 SWAPS_BUNDLE = ["X_tw", "X_oval"]                          # A-003: on the 7-filament bundle core, seed 0
 BOX = 4.0
 U_MAX = 1.1                                                # c, A1 (PLAN §3 cost model)
-RANK = {"gate": 0, "pair": 1, "swap": 2, "lobe": 3, "ladder": 4, "levels": 5, "reading": 6, "refine": 7, "hero": 8,
-        "survivor": 9, "stretch": 10}
+RANK = {"gate": 0, "pair": 1, "n384": 2, "seeds256": 2.5, "swap": 3, "lobe": 4, "m2r2": 5, "rest": 6, "refine": 7, "survivor": 8,
+        # older names, kept for refinement items and tests
+        "ladder": 6, "levels": 6, "reading": 5, "hero": 2, "stretch": 6}
 
 
 def horizon(stage, level):
     return {"S0": 5.0, "S1": 10.0 if level.startswith("M1") else S.T1, "S2": S.T2, "S3": S.T2, "S4": S.T3}[stage]
 
 
-def est(N, horizon_tau0, cfl=0.5, box=BOX, tier="sweep", precision="float32", s_per_step_192=0.3):
-    """(GPU memory GB, GPU minutes, disk GB): PLAN §3's cost model and §7's volumes; replaced by measured
-    throughput when the loop has it (campaign.json `throughput`)."""
-    steps = horizon_tau0 * S.TAU0 * U_MAX * N / (cfl * box)
-    sps = s_per_step_192 * (N / 192) ** 3 * math.log(N) / math.log(192)
-    mem = 85e-9 * N ** 3 * (2 if precision == "float64" else 1) + 0.4
+# SOLVER.md "Throughput and grid limits" (measured 2026-12-10): ms per step on tosh; cake is 2.5-3.5x slower
+MS_TOSH = {96: 11.5, 144: 38, 192: 88, 216: 125, 256: 202, 384: 693}
+GB = {96: 0.07, 144: 0.25, 192: 0.57, 216: 0.8, 256: 1.4, 384: 4.5}
+
+
+def est(N, horizon_tau0, cfl=0.5, box=BOX, tier="sweep", precision="float32", level="M0r2000"):
+    """(GPU memory GB, tosh GPU minutes, disk GB) for one run, for packing and the ETA only (nothing is chosen by
+    it). Steps per tau0 ~ 0.9 N at M0 (CFL 0.5); M2 ~ 750 (N 144) or 1330 (N 192) at 2.2x the step cost. At M0
+    Re 2000 a run stops 5 tau0 after the knot unties (~2.5 tau0, measured), so ~7.5 tau0 is charged."""
+    ms = MS_TOSH.get(N, 88 * (N / 192) ** 3)
+    if level.startswith("M2"):
+        steps_per = 750 * (N / 144) ** 1.5
+        ms *= 2.2
+    else:
+        steps_per = 0.9 * N * (0.5 / cfl)
+    T = min(horizon_tau0, 7.5) if level == "M0r2000" else horizon_tau0
+    gmin = 1.75 * steps_per * T * ms / 6e4 * (2 if precision == "float64" else 1)   # 1.75: measured run/GPU (3.3 min at 192)
+    mem = GB.get(N, 85e-9 * N ** 3 + 0.4) * (1.5 if box > 4 else 1)
     disk = {"sweep": 0.2, "refine": 4.0, "hero": 35.0}[tier]
-    return round(mem, 2), round(steps * sps / 60, 1), disk
+    return round(mem, 2), round(gmin, 1), disk
 
 
 def item(cat, ic, st, N, seed, *, variant=None, control="none", pair_with=None, stage="S1", tier="sweep", cfl=0.5,
          box=BOX, precision="float32", build_id=None, host=None, why="", block=""):
     lv = st[0]
     T = horizon(stage, lv)
-    mem, gmin, disk = est(N, T, cfl, box, tier, precision)
+    mem, gmin, disk = est(N, T, cfl, box, tier, precision, lv)
     rid = S.run_id(ic, st, N, seed, variant)
     return {"run": rid, "category": cat, "rank": RANK[cat], "block": block, "ic": ic, "build_id": build_id or ic,
             "stratum": list(st), "N": N, "seed": seed, "variant": variant, "control": control, "pair_with": pair_with,
@@ -72,36 +85,74 @@ def needs(st):
     return out
 
 
-def pair_block(st, grids, seeds, chaos_seeds, cat="pair", block="Q1", stage="S1"):
+def pair_block(st, grids, seeds, chaos_seeds, cat="pair", block="Q1", stage="S1", host=None, tier="sweep", variant=None):
     out = []
     for N in grids:
         for s in seeds:
             for ic in ("p", "n", "p_med"):
-                base = S.run_id(ic, st, N, s)
-                out.append(item(cat, ic, st, N, s, stage=stage, block=block, why="the pair (PREREG §7.5 seeds)",
-                                pair_with=S.run_id("n", st, N, s) if ic == "p_med" else None))
+                base = S.run_id(ic, st, N, s, variant)
+                out.append(item(cat, ic, st, N, s, stage=stage, block=block, host=host, tier=tier, variant=variant,
+                                why="the pair (PREREG §7.5 seeds)", pair_with=S.run_id("n", st, N, s, variant) if ic == "p_med" else None))
                 if ic != "p_med" and s in chaos_seeds:
-                    out.append(item(cat, ic, st, N, s, variant="chaos", control="chaos", pair_with=base, stage=stage,
-                                    block=block, why="chaos twin (PREREG §7.1)"))
-        for ic in ("n", "p"):
-            out.append(item(cat, MIRRORS[ic], st, N, 0, control="mirror", pair_with=S.run_id(ic, st, N, 0), stage=stage,
-                            block=block, why="mirror control (PREREG §7.4)"))
+                    out.append(item(cat, ic, st, N, s, variant="+".join(filter(None, [variant, "chaos"])), control="chaos",
+                                    pair_with=base, stage=stage, block=block, host=host, why="chaos twin (PREREG §7.1)"))
+        if 0 in seeds:
+            for ic in ("n", "p"):
+                out.append(item(cat, MIRRORS[ic], st, N, 0, control="mirror", pair_with=S.run_id(ic, st, N, 0, variant), stage=stage,
+                                block=block, host=host, variant=variant, why="mirror control (PREREG §7.4)"))
     return out
 
 
+HOLD_VARIANTS = ["X_tw", "X_oval"]     # bundle-core strand count not settled (solver worker, 2026-12-10)
+
+
 def queue():
-    """The whole declared queue, sorted by (rank, primary order, N, seed): the loop's static plan."""
+    """The whole declared queue in the loop's order (orchestrator, 2026-12-10, from measured costs; order is not a
+    PREREG matter, and README.md notes where it departs from PLAN §3):
+      0 Q0 gates
+      1 full control sets for n, p, p_med at M0 Re 2000 R1 and M0 Re 500 R1 (Re 500 is declared in PREREG §2 and
+        cheaper to resolve): seeds 0-2 at N 144/192/256 with chaos twins and mirrors; the step, box and precision
+        ladder; seeds 3-7 at 192
+      2 N 384 for both strata, on tosh (n, p seed 0 at the hero tier: they are also the videos); then seeds 3-7 at 256
+      3 one-factor swaps (X_tw, X_oval held until the bundle core is settled)
+      4 H1b's lobe set
+      5 M2b (144/192 only: its explicit viscosity is slow) and R2 (A1, A2)
+      6 everything else: M1, M1b, M2a, M2b A2, lobes at M1/M2b, core sigma and dealias ladder, R3, t25.
+    M3 stays out until the solver worker confirms its energy balance; N 512 fits neither host (SOLVER.md)."""
     P0, P1, P2 = S.PRIMARY                 # (M0r2000,R1,A1), (M2b,R1,A1), (M0r2000,R2,A1)
+    R500 = ("M0r500", "R1", "A1")
     q = []
-    # Q0 gates: smoke p and n at N 96 (S0), and the mirror test there
     for ic in ("p", "n"):
         q.append(item("gate", ic, P0, 96, 0, stage="S0", block="Q0", why="smoke: the whole pipeline (PLAN Q0)"))
         q.append(item("gate", MIRRORS[ic], P0, 96, 0, control="mirror", pair_with=S.run_id(ic, P0, 96, 0), stage="S0",
                       block="Q0", why="mirror test (PLAN Q0)"))
-    # the pair in the primary strata, coarse before fine (Q1, Q3 grids, Q2's M2b, Q7's R2 A1)
-    for st in (P0, P1, P2):
-        q += pair_block(st, S.LADDER_GRIDS, (0, 1, 2), (0, 1), block="Q1/Q3")
-    # Q4 swaps, primary stratum
+    for k, st in enumerate((P0, R500)):
+        q += [dict(x, sub=k) for x in pair_block(st, [144, 192, 256], (0, 1, 2), (0, 1), block="Q1/Q3")]
+        for ic in ("n", "p"):
+            base = S.run_id(ic, st, 192, 0)
+            for cfl in (0.25, 0.125):
+                q.append(dict(item("pair", ic, st, 192, 0, variant=f"cfl{cfl}", control="ladder:dt", pair_with=base, cfl=cfl,
+                                   block="Q3", why="step ladder"), sub=k))
+            q.append(dict(item("pair", ic, st, 256, 0, variant="box6", control="ladder:box", pair_with=S.run_id(ic, st, 256, 0), box=6.0,
+                               block="Q3", why="box 1.5x (N 256: the 4-cell rule needs N >= 198 in 6 fm)"), sub=k))
+            q.append(dict(item("pair", ic, st, 96, 0, variant="f64", control="ladder:precision", pair_with=S.run_id(ic, st, 96, 0),
+                               precision="float64", block="Q3", host="cake", why="float64 precision control on CPU"), sub=k))
+            q.append(dict(item("pair", ic, st, 96, 0, control="none", block="Q3", why="float32 partner of the float64 control"), sub=k))
+        for N in (192, 256):
+            for s in range(3, 8):
+                for ic in ("p", "n", "p_med"):
+                    # seeds 3-7 at 256 come after N 384 (cost: ~10-27 min each); refinement adds more where contested
+                    q.append(dict(item("pair" if N == 192 else "seeds256", ic, st, N, s, block="Q6",
+                                       why="8 seeds per kind (H0 support; grade B)",
+                                       pair_with=S.run_id("n", st, N, s) if ic == "p_med" else None), sub=k + 0.5))
+    for st in (P0, R500):
+        for ic in ("n", "p", "p_med"):
+            tier = "hero" if (st == P0 and ic in ("n", "p")) else "sweep"
+            q.append(item("n384", ic, st, 384, 0, host="tosh", tier=tier, block="Q8", why="the finest grid (and the videos)",
+                          pair_with=S.run_id("n", st, 384, 0) if ic == "p_med" else None))
+        for ic in ("n", "p"):
+            q.append(item("n384", ic, st, 384, 0, variant="chaos", control="chaos", pair_with=S.run_id(ic, st, 384, 0), host="tosh",
+                          block="Q8", why="chaos twin at the finest grid"))
     for x in SWAPS_BOTH:
         for s in (0, 1):
             for ic in ("n", "p"):
@@ -109,54 +160,43 @@ def queue():
                               build_id=f"{ic}:{x}", block="Q4", why=f"null swap {x} (PREREG §7.3)"))
     for x in SWAPS_BUNDLE:
         for ic in ("n", "p"):
-            q.append(item("swap", ic, P0, 192, 0, variant=x, control=f"swap:{x}", pair_with=S.run_id(ic, P0, 192, 0, "bundle"),
-                          build_id=f"{ic}:{x}", block="Q4", why=f"{x} on the bundle core (A-003)"))
             q.append(item("swap", ic, P0, 192, 0, variant="bundle", control="bundle", build_id=f"{ic}:bundle", block="Q4",
                           why="bundle-core reference for X_tw, X_oval (A-003)"))
-    # Q5 lobes: primary stratum seeds {0,1}; extras seed 0; then M1 and M2b seed 0
-    for N in (192,):
-        for ic in H1B_SET:
-            for s in (0, 1):
-                q.append(item("lobe", ic, P0, N, s, block="Q5", why="H1b set (GOVERNING §5)"))
-        for ic in LOBE_EXTRA + TOPOLOGY:
-            q.append(item("lobe", ic, P0, N, 0, block="Q5", why="reported beside the H1b set / topology control"))
-    for st in (("M1", "R1", "A1"), P1):
-        for ic in H1B_SET + LOBE_EXTRA + TOPOLOGY:
-            q.append(item("lobe", ic, st, 144, 0, block="Q5", why="lobe list at his levels (PLAN Q5)"))
-    # Q3 other ladder axes (primary stratum, n and p seed 0)
-    for ic in ("n", "p"):
-        base = S.run_id(ic, P0, 192, 0)
-        for cfl in (0.25, 0.125):
-            q.append(item("ladder", ic, P0, 192, 0, variant=f"cfl{cfl}", control="ladder:dt", pair_with=base, cfl=cfl, block="Q3", why="step ladder"))
-        q.append(item("ladder", ic, P0, 192, 0, variant="box6", control="ladder:box", pair_with=base, box=6.0, block="Q3", why="box 1.5x"))
-        q.append(item("ladder", ic, P0, 96, 0, variant="f64", control="ladder:precision", pair_with=S.run_id(ic, P0, 96, 0),
-                      precision="float64", block="Q3", host="cake", why="float64 precision control on CPU"))
-        for sg in ("0.75", "1.5"):
-            q.append(item("ladder", ic, P0, 192, 0, variant=f"sig{sg}", control=f"ladder:sigma{sg}", pair_with=base, block="Q3", why="core sigma/r_t"))
-        q.append(item("ladder", ic, P0, 192, 0, variant="dealias_alt", control="ladder:dealias", pair_with=base, block="Q3", why="alternative dealias"))
-    # Q2 his levels, R1 (secondary strata): M1, M1b, M2b A2, M2a
-    for st in [("M1", "R1", "A1"), ("M1", "R1", "A2"), ("M1b", "R1", "A1"), ("M1b", "R1", "A2"), ("M2b", "R1", "A2")]:
-        q += pair_block(st, [144], (0, 1), (0,), cat="levels", block="Q2")
-    for ic in ("n", "p"):
-        q.append(item("levels", ic, ("M2a", "R1", "A1"), 216, 0, box=6.0, block="Q2", why="M2a (A-001), box 6 fm"))
-    # Q7 reading R2: A2 (A-002), X_sgn, X_tw
-    q += pair_block(("M0r2000", "R2", "A2"), [192], (0, 1), (0, 1), cat="reading", block="Q7")
+            q.append(item("swap", ic, P0, 192, 0, variant=x, control=f"swap:{x}", pair_with=S.run_id(ic, P0, 192, 0, "bundle"),
+                          build_id=f"{ic}:{x}", block="Q4", why=f"{x} on the bundle core (A-003)"))
+    for ic in H1B_SET:
+        for s in (0, 1):
+            q.append(item("lobe", ic, P0, 192, s, block="Q5", why="H1b set (GOVERNING §5)"))
+    for ic in LOBE_EXTRA + TOPOLOGY:
+        q.append(item("lobe", ic, P0, 192, 0, block="Q5", why="reported beside the H1b set / topology control"))
+    q += pair_block(P1, [144, 192], (0, 1, 2), (0, 1), cat="m2r2", block="Q2")
+    for st in (P2, ("M0r2000", "R2", "A2")):
+        q += pair_block(st, [144, 192, 256], (0, 1, 2), (0, 1), cat="m2r2", block="Q7")
     for x in ("X_sgn", "X_tw"):
         for ic in ("n", "p"):
-            q.append(item("reading", ic, P2, 192, 0, variant=x, control=f"swap:{x}", pair_with=S.run_id(ic, P2, 192, 0),
+            q.append(item("m2r2", ic, P2, 192, 0, variant=x, control=f"swap:{x}", pair_with=S.run_id(ic, P2, 192, 0),
                           build_id=f"{ic}:{x}", block="Q7", why=f"{x} under R2"))
-    # Q8 hero runs (cake): n, p, p_med at 384; n, p at 512; then n, p at M2b
-    for ic, N, st in [("n", 384, P0), ("p", 384, P0), ("p_med", 384, P0), ("n", 512, P0), ("p", 512, P0), ("n", 384, P1), ("p", 384, P1)]:
-        q.append(item("hero", ic, st, N, 0, variant="hero", stage="S3", tier="hero", host="cake", block="Q8", why="hero run (PLAN Q8)"))
-    # Q10 stretch
-    for st in [("M0r500", "R1", "A1"), ("M0r2000", "R3", "A1")]:
-        q += pair_block(st, [144], (0,), (), cat="stretch", block="Q10")
-    q.append(item("stretch", "t25", P0, 192, 0, block="Q10", why="five lobes (stretch)"))
+    for st in [("M1", "R1", "A1"), ("M1", "R1", "A2"), ("M1b", "R1", "A1"), ("M1b", "R1", "A2"), ("M2b", "R1", "A2")]:
+        q += pair_block(st, [144], (0, 1), (0,), cat="rest", block="Q2")
+    for ic in ("n", "p"):
+        q.append(item("rest", ic, ("M2a", "R1", "A1"), 216, 0, box=6.0, block="Q2", why="M2a (A-001), box 6 fm"))
+    for st in (("M1", "R1", "A1"), P1):
+        for ic in H1B_SET + LOBE_EXTRA + TOPOLOGY:
+            q.append(item("rest", ic, st, 144, 0, block="Q5", why="lobe list at his levels (PLAN Q5)"))
+    for ic in ("n", "p"):
+        base = S.run_id(ic, P0, 192, 0)
+        for sg in ("0.75", "1.5"):
+            q.append(item("rest", ic, P0, 192, 0, variant=f"sig{sg}", control=f"ladder:sigma{sg}", pair_with=base, block="Q3", why="core sigma/r_t"))
+        q.append(item("rest", ic, P0, 192, 0, variant="dealias_alt", control="ladder:dealias", pair_with=base, block="Q3", why="alternative dealias"))
+    q += pair_block(("M0r2000", "R3", "A1"), [144], (0,), (), cat="rest", block="Q10")
+    q.append(item("rest", "t25", P0, 192, 0, block="Q10", why="five lobes (stretch)"))
     seen, out = set(), []
-    order = {tuple(s): i for i, s in enumerate(S.PRIMARY)}
-    for it in sorted(q, key=lambda x: (x["rank"], order.get(tuple(x["stratum"]), 9), x["N"], x["seed"])):
+    for i, it in enumerate(sorted(enumerate(q), key=lambda x: (RANK[x[1]["category"]], x[1].get("sub", 0), x[1]["N"] if x[1]["category"] in ("pair",) else 0, x[0]))):
+        it = it[1]
         if it["run"] not in seen:
             seen.add(it["run"])
+            it["hold"] = next((f"held: {v} waits for the bundle core (solver worker)" for v in HOLD_VARIANTS
+                               if v in (it.get("variant") or "").split("+")), None)
             out.append(it)
     for i, it in enumerate(out):
         it["prio"] = i

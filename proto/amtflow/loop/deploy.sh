@@ -6,7 +6,14 @@
 set -euo pipefail
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 C=$(git rev-parse --short "${1:-HEAD}")
+# the solver's identity: every commit since its files last changed counts as the same solver (ACCEPT_COMMITS)
+SOLVER=(proto/amtflow/run.py proto/amtflow/solver.py proto/amtflow/terms.py proto/amtflow/nucleon.py proto/amtflow/measure.py
+        proto/amtflow/cores.py proto/amtflow/topo.py proto/amtflow/prov.py proto/amtflow/ref proto/amtflow/data proto/amtflow.ilk
+        proto/amtstream/amtstream.py)
+LAST=$(git log -1 --format=%h "$C" -- "${SOLVER[@]}")
+ACCEPT=$(git log --format=%h "$LAST^..$C" | tr '\n' ' ')
+echo "solver last changed in $LAST; accepted commits: $ACCEPT"
 for H in tom@tosh lila@cake; do
   git archive --format=tar "$C" proto/amtflow proto/amtflow.ilk proto/amtstream ilk \
-    | ssh "$H" "mkdir -p ~/amtflow-loop/code-$C && tar -x -C ~/amtflow-loop/code-$C && ln -sfn code-$C ~/amtflow-loop/current && echo $C > ~/amtflow-loop/commit && echo \"$H: ~/amtflow-loop/current -> code-$C\""
+    | ssh "$H" "mkdir -p ~/amtflow-loop/code-$C && tar -x -C ~/amtflow-loop/code-$C && echo $ACCEPT > ~/amtflow-loop/code-$C/ACCEPT_COMMITS && ln -sfn code-$C ~/amtflow-loop/current && echo $C > ~/amtflow-loop/commit && echo \"$H: ~/amtflow-loop/current -> code-$C\""
 done

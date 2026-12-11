@@ -19,7 +19,11 @@
    ],
    "ship_to": null,
    "gpu_lock": "~/ilk-lanes/amtflow-env/gpu.lock",
-   "ssh": "tom@tosh"
+   "ssh": "tom@tosh",
+   "prefer_N": [
+    256,
+    384
+   ]
   },
   "cake": {
    "python": "~/ilk-lanes/amtflow-env/.venv/bin/python",
@@ -32,12 +36,18 @@
     null
    ],
    "prefers": [
-    "cake"
+    null
    ],
    "ship_to": "tosh",
    "caffeinate": true,
    "gpu_lock": "~/ilk-lanes/amtflow-env/gpu.lock",
-   "ssh": "lila@cake"
+   "ssh": "lila@cake",
+   "prefer_N": [
+    96,
+    144,
+    192
+   ],
+   "N_max": 256
   }
  },
  "runner": {

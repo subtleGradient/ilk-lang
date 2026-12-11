@@ -85,8 +85,12 @@ def _category(it):
         return "mirror"
     if it["ic"] == "p_med":
         return "p_med"
+    if (it.get("variant") or "").startswith(("cfl", "box", "f64", "sig", "dealias")):
+        return "ladder_axes"
+    if it["tier"] == "hero":
+        return "hero"
     return {"pair": "base", "gate": "base", "levels": "base", "reading": "base", "stretch": "base", "swap": "swap",
-            "ladder": "ladder_axes", "hero": "hero", "refine": "seeds8",
+            "n384": "base", "seeds256": "seeds8", "m2r2": "base", "rest": "base", "ladder": "ladder_axes", "hero": "hero", "refine": "seeds8",
             "lobe": "topology" if it["ic"] in S.IC_CONTROLS else "lobes"}.get(it["category"], it["category"])
 
 

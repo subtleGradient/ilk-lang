@@ -26,7 +26,7 @@ q.append(it("pair", "p", 192, 0, {"step_s": 0.1, "crash_at": 0.6, "ckpt_every": 
 q.append(it("pair", "n", 192, 0, {"step_s": 0.1, "abort_at": 0.5}))                               # conservation abort
 q.append(it("pair", "p_med", 192, 0, {"step_s": 0.1, "blowup_at": 0.3}))                          # blow-up once
 q.append(it("pair", "p", 192, 1, {"step_s": 1.0, "ckpt_every": 0.25}, H=2.0, host="tosh"))         # slow (40 s): its driver is killed
-q.append(it("hero", "n", 384, 0, {"step_s": 0.1}, variant="hero", host="cake", tier="sweep"))     # cake only
+q.append(it("hero", "n", 256, 0, {"step_s": 0.1}, variant="hero", host="cake", tier="sweep"))     # cake only
 for i, x in enumerate(q):
     x["prio"] = i
 out = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/amtflow-test-queue.json")

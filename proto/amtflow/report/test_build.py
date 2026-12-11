@@ -185,7 +185,7 @@ class EndToEnd(unittest.TestCase):
         self.assertNotIn(S.run_id("p", ST, 144, 0), queued)
         self.assertEqual(g["next_runs"][0]["run"], S.run_id("p", ST, 96, 0))                 # the Q0 gate (not planted)
         first_pair = next(r for r in g["next_runs"] if r["category"] == "base" and r["grid"] >= 144)
-        self.assertEqual(first_pair["run"], S.run_id("p", S.PRIMARY[1], 144, 0))            # next primary stratum, coarse first
+        self.assertEqual(first_pair["run"], S.run_id("p", ST, 192, 3))                       # seeds to 8 at 192 come next (plan order)
         self.assertTrue((out / "gaps.md").is_file())
 
 
