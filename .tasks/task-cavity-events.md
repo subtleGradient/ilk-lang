@@ -11,7 +11,7 @@ From his texts only: for each creation or decay step he names (cavitation, slip-
 
 Done when the list is in [`proto/amtflow/CAVITY-LEDGER.md`](../proto/amtflow/CAVITY-LEDGER.md) and each row cites him.
 
-## Input: what happens to the spins when e⁻ and e⁺ meet (answer pasted by the user, 2026-12-11; author not stated)
+## Input: what happens to the spins when e⁻ and e⁺ meet (answer from Binyamin, relayed by the user, 2026-12-11)
 
 It answers an earlier question whose guess, "the doubled spin leaves as the spin of the two light flashes", was wrong. There are two channels, at zero orbital angular momentum:
 
@@ -25,7 +25,7 @@ It answers an earlier question whose guess, "the doubled spin leaves as the spin
 
 Checked against standard positronium physics: channels, photon counts, selection rules (C parity; Landau–Yang) and lifetimes are right. One caution: "the current doubles" holds for a single ↑↓ picture. The actual para state is an equal superposition of ↑↓ and ↓↑, and its net magnetic moment is zero, so don't use a doubled moment as a target number.
 
-Against his text: CS l.3408 says a defect and its conjugate have circulations W₊ = +1 and W₋ = −1, which cancel and release 2mc² "as two transverse S-waves". That covers the para channel only. I found no parallel-spin, three-wave channel in his tex. Question for him: which circulation is W, the mechanical spin or the charge-weighted current? They behave oppositely in the two channels.
+Against his text: CS l.3408 says a defect and its conjugate have circulations W₊ = +1 and W₋ = −1, which cancel and release 2mc² "as two transverse S-waves". That covers the para channel only. I found no parallel-spin, three-wave channel in his tex. His answer now supplies both: the mechanical spin circulation and the charge-weighted current circulation are separate, and "one circulation cancels while the other doubles". Treat it as HIS (personal communication, newer than the paper). Left to ask: in CS l.3408, are W₊ and W₋ the mechanical spin? That reading fits his answer, and the paper would then need the parallel-spin, three-wave case added.
 
 Consequences for this task:
 - The ledger needs **two separate rows**, mechanical spin and current circulation, plus C parity. "Circulation cancels" is not enough.
