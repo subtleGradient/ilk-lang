@@ -1,0 +1,44 @@
+[
+ {
+  "stratum": "M0r2000.R1.A1",
+  "t_tau0": 0.0,
+  "D_sh_physical": 0.004889871888144067,
+  "D_sh_knot_units": 8.073949885159131e-07
+ },
+ {
+  "stratum": "M0r500.R1.A1",
+  "t_tau0": 0.0,
+  "D_sh_physical": 0.004889871888144067,
+  "D_sh_knot_units": 8.073949885159131e-07
+ },
+ {
+  "stratum": "M0r2000.R2.A1",
+  "t_tau0": 0.0,
+  "D_sh_physical": 0.013863827633285046,
+  "D_sh_knot_units": 0.009060696202545137
+ },
+ {
+  "stratum": "M3e.R1.A2",
+  "t_tau0": 0.0,
+  "D_sh_physical": 0.004893847909749909,
+  "D_sh_knot_units": 2.977294582640019e-07
+ },
+ {
+  "stratum": "M3e.R1.A2",
+  "t_tau0": 1.0,
+  "D_sh_physical": 0.004473562066060807,
+  "D_sh_knot_units": 0.00026080575444883166
+ },
+ {
+  "stratum": "M3e.R1.A2",
+  "t_tau0": 2.0,
+  "D_sh_physical": 0.0031685764870021896,
+  "D_sh_knot_units": 0.0010521333343690403
+ },
+ {
+  "stratum": "M3e.R1.A2",
+  "t_tau0": 2.5,
+  "D_sh_physical": 0.004646964239617125,
+  "D_sh_knot_units": 0.0006889335008053809
+ }
+]

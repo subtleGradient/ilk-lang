@@ -3,11 +3,13 @@
 
     python elastic/m3e_read.py [--data ~/amtflow-data/m3e] [--out elastic/receipts/m3e-read.json]
 
-Two things are told to the judge: that a level called M3e exists, and that the run `box4.005514` is the scaled-box twin of A-005 (a run
-started outside the loop labels itself ladder:box). Everything else, thresholds included, is the campaign's."""
+Three things are told to the judge: that a level called M3e exists; that the run `box4.005514` is the scaled-box twin of A-005 (a run
+started outside the loop labels itself ladder:box); and that a variant may contain a dot (schema.RUN_ID refuses `box4.005514`).
+Everything else, thresholds included, is the campaign's."""
 import argparse
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -18,6 +20,7 @@ sys.path[:0] = [str(HERE.parent / "report"), str(HERE.parent.parent / "amtstream
 import build as B, products as P, schema as S, verdicts as V  # noqa: E402
 
 S.LEVELS.append("M3e")
+S.RUN_ID = re.compile(S.RUN_ID.pattern.replace("[A-Za-z0-9_:+-]+))?$", "[A-Za-z0-9_:+.-]+))?$"))
 ST = ("M3e", "R1", "A2")
 EXTRA = ["E_elastic", "detC_min", "V_det_below_1", "V_not_spd", "stress_max", "energy_budget_err", "E_lost_filter"]
 
@@ -44,8 +47,13 @@ def main():
         print(f"{h['run']:34s} {h['status']:7s} energy err {h['energy_err_max'] or math.nan:.1e}  det C min {h['detC_min']:.4f}  not positive {h['V_not_spd_max']:.1g} fm^3  peak stress {h['stress_max_over_mu']:.3f} mu  E/E0(10) {h['E_over_E0'].get(10, math.nan):.4f}  "
               f"untie {e['t_untie']}  rec {e['t_rec']}  core {e['t_core']}  {'; '.join(h['problems'])}")
     pool = B.Pool(sums)
+    pool.precision = B.mirror_precision_test(sums)          # as build.assemble does
     ev = B.stratum_evidence(pool, ST)
-    out = dict(stratum=S.stratum_id(ST), health=health, rejected=pool.rejected)
+    ids = {s["run"]: s for s in sums}; k = "{}.M3e.R1.A2.N144.s0{}".format
+    if k("p_med", ".box4.005514") in ids:
+        t, x = B.distance_series(ids[k("n", "")], ids[k("p_med", ".box4.005514")], "D_sh"); sc = {float(q): float(v) for q, v in zip(t, x)}
+        print("D_sh of n against the scaled-box p_med, N 144: largest up to 2.5 tau0", f"{max(v for q, v in sc.items() if q <= 2.5):.1e}", " over the run", f"{max(sc.values()):.1e}")
+    out = dict(scaled_box_D_sh=sc if k("p_med", ".box4.005514") in ids else None, stratum=S.stratum_id(ST), health=health, rejected=pool.rejected)
     if ev:
         T = B.real_tables(pool, {ST: ev}); rows = B.real_verdicts(pool, {ST: ev}, T)
         out.update(controls=ev.controls, converged=ev.converged, negative_control_pass=ev.negative_control_pass, pmed_scaled_explains=ev.pmed_scaled_explains, lifetimes=T.get("lifetimes"), verdicts=rows, distances=[])

@@ -25,4 +25,4 @@ Done when a level works with receipts, or it is shown why none of the three can,
 - **Step 1 and 2 suffice; step 3 was not needed.** The failure was numerical plus our own throttled solvent. His Maxwell stress with his constants, his Almansi strain deciding the time derivative and nothing added works at wall speed v_s (level `M3e`).
 - The stress stays physical, energy closes (2e-5 or better in float64), and the energies at 96, 144 and 192 cells agree within 0.05 %. Nothing was added, so there is no change to set to zero.
 - `p` and `p_med` were run only after the freeze.
-- `M3e` is not in the campaign: that needs an amendment.
+- `M3e` joined the campaign through A-006 (2026-12-11): 12 runs, 52 GPU-minutes, all clean; status undecided (controls incomplete). Data: `tosh:~/amtflow-data/m3e/`.

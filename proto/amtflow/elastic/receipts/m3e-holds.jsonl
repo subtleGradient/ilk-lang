@@ -1,0 +1,11 @@
+{"run": "n.M3e.R1.A2.N144.s0", "start": "2026-12-11T01:12:52", "held_s": 151.9, "exit": 0}
+{"run": "p.M3e.R1.A2.N144.s0", "start": "2026-12-11T01:18:01", "held_s": 193.7, "exit": 0}
+{"run": "p_med.M3e.R1.A2.N144.s0", "start": "2026-12-11T01:24:34", "held_s": 149.7, "exit": 0}
+{"run": "p_med.M3e.R1.A2.N144.s0.box4.005514", "start": "2026-12-11T01:29:38", "held_s": 135.4, "exit": 0}
+{"run": "n.M3e.R1.A2.N144.s0.chaos", "start": "2026-12-11T01:35:55", "held_s": 132.9, "exit": 0}
+{"run": "p.M3e.R1.A2.N144.s0.chaos", "start": "2026-12-11T01:41:45", "held_s": 140.1, "exit": 0}
+{"run": "n_bar.M3e.R1.A2.N144.s0", "start": "2026-12-11T01:47:13", "held_s": 133.1, "exit": 0}
+{"run": "p_bar.M3e.R1.A2.N144.s0", "start": "2026-12-11T01:52:01", "held_s": 129.6, "exit": 0}
+{"run": "n.M3e.R1.A2.N192.s0", "start": "2026-12-11T01:57:58", "held_s": 782.4, "exit": 0}
+{"run": "p.M3e.R1.A2.N192.s0", "start": "2026-12-11T02:24:07", "held_s": 856.1, "exit": 75}
+{"run": "p.M3e.R1.A2.N192.s0", "start": "2026-12-11T02:57:37", "held_s": 340.1, "exit": 0}

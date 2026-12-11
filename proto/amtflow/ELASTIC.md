@@ -81,7 +81,7 @@ which can be solved exactly from the same starting flow.
 
 - **The knot radiates.** A spinning tube bonded to an elastic medium twists it, and the twist leaves as shear waves at v_s. Crossing one tube radius takes 1.4 fm/c, or 3.8 τ₀.
 - **The proton–neutron difference here is geometry.** The wave equation knows nothing about protons, and it gives the same split. It comes from both the size and the shape of the knot; see the next table.
-- **The core lines stop reading as a trefoil** between 2 and 3.5 τ₀ for all three knots. By then the cores have spread into one another, so we would not call that a lifetime. It is an observation, not a result of the preregistered comparison.
+- **The core lines stop reading as a trefoil** between 2.4 and 3.7 τ₀ for all three knots. By then the cores have spread into one another, so we would not call that a lifetime. The campaign runs below time it more finely.
 
 **Size or shape?** Your proton differs from your neutron in two ways: its largest radius R_max is 15 % bigger, and its curve has half the pitch (b_u 0.236 against 0.471). We exchanged the two on the wave equation alone, with tube radius and circulation left as they were. Kinetic energy left at 10 τ₀:
 
@@ -115,9 +115,24 @@ This is not evidence against your nucleon. It says that a *smooth* core, bonded 
 
 No third step was needed: we did not have to change your equations.
 
-## For the campaign
+## The campaign runs
 
-`M3e` is not in the campaign, and this note does not add it. The old level `M3` stays withheld. Suggested amendment, for the planner to accept or reject: *"Level M3 is replaced by M3e as frozen in [elastic/FREEZE.md](elastic/FREEZE.md): Maxwell stress with the lower-convected rate, no solvent, amplitude A2, with the four other readings as a declared spread. M3 at A1 is not run."* Before it could carry a verdict it would need the campaign's own instruments and controls (chaos, mirror, seeds), and core lines at every 0.05 τ₀; we tracked them every 0.5 τ₀.
+`M3e` joined the campaign as a secondary level through amendment A-006 in [PREREG-AMENDMENTS.md](PREREG-AMENDMENTS.md). The medium was frozen before any proton was run in it. The amendment was written after the first proton results, so the proton–neutron energy split stays exploratory. Twelve runs followed on 2026-12-11, to 10 τ₀, with the campaign's own instruments and core lines every 0.05 τ₀.
+
+| | neutron | proton |
+|---|---|---|
+| kinetic energy left at 10 τ₀ (same at 96, 144, 192 cells to 5 digits) | 0.2669 | 0.3284 |
+| core line stops reading as a trefoil, at 96, 144, 192 cells | 2.75, 2.50, 2.40 τ₀ | 3.50, 3.45, 3.40 τ₀ |
+| the same, start disturbed by one part in a million (144) | 2.50 τ₀ | 3.45 τ₀ |
+| the same, mirror image (144) | 2.50 τ₀ | 3.65 τ₀ |
+| smallest det C at 144 and 192 cells (exact rule: at least 1) | 1.0000 | 1.0000 |
+
+- **The flow is not chaotic here.** A disturbance of one part in a million stays at the level of round-off to the end. At this amplitude, the outcome follows from the starting knot.
+- **The proton's line lasts about one τ₀ longer**, against a spread of 0.35 τ₀ between grids and mirror images. The cores have spread into one another by then, so the line fades more than it breaks. The tracker files this under "reconnect".
+- **No verdict.** The campaign's rules call this level undecided, as expected with one seed per kind and two usable grids. Still missing are the part-by-part swaps, a 256 grid, two more seeds, and the twins at 192. Its mirror check also raises a flag: the two images' peak vorticities drift apart by up to 3 parts in 10⁷. That is the size of single-precision round-off, but the flag stands until the rule's owner decides.
+- **The in-medium proton** (`p_med`) behaves like the neutron: energy left 0.2674, trefoil lost at 2.50 τ₀. Its curve is the neutron's, 0.14 % larger.
+
+The old level `M3` stays withheld. Recordings of `n` and `p` at 192 cells hold your strain tensor on slices, at stations along the core and in the full volume, so it can be drawn. Your stress is 2μ_s times that strain.
 
 ## Reproduce
 
@@ -126,6 +141,7 @@ proto/amtflow/elastic/on tosh python elastic/test_ve.py                         
 proto/amtflow/elastic/on tosh python elastic/cases.py mill                               # equations or numerics?
 proto/amtflow/elastic/on tosh python elastic/knot.py n A2 alm/sqrt 96 10 TAG beta=0      # M3e on the CPU, about 11 minutes
 proto/amtflow/elastic/on tosh python elastic/telegraph.py                                # the wave-only comparison
+proto/amtflow/elastic/on tosh python elastic/sizeshape.py                                # size against shape
 ```
 
-Code: [elastic/ve.py](elastic/ve.py) (the medium, its five readings and three schemes), [elastic/knot.py](elastic/knot.py) (3D runs), [elastic/cases.py](elastic/cases.py) (diagnosis). Receipts: `elastic/receipts/`. The bench shares no code with the campaign's solver except read-only copies of the initial conditions and the core tracker.
+Code: [elastic/ve.py](elastic/ve.py) (the medium, its five readings and three schemes), [elastic/knot.py](elastic/knot.py) (3D runs), [elastic/cases.py](elastic/cases.py) (diagnosis). Receipts: `elastic/receipts/`. The campaign runs use [elastic/m3e.py](elastic/m3e.py) (your medium inside the campaign's unmodified `run.py`), [elastic/m3e_queue.py](elastic/m3e_queue.py) and [elastic/m3e_read.py](elastic/m3e_read.py); [elastic/m3e_check.py](elastic/m3e_check.py) checks them against the bench (energies agree to 2e-9 at 72 cells). The bench shares no code with the campaign's solver except read-only copies of the initial conditions and the core tracker.
