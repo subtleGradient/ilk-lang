@@ -12,6 +12,17 @@ gold through `tools/gold-slot`; no load tests on gold. Cells get `ilk check`, a 
 
 Done when `conform` passes on gold and under qemu, the cells are `bounded`, and the binary's size and RSS are recorded.
 
+## Sealed mutants (orchestrator, 2026-12-11)
+
+Eight per cell, by Claude Opus 5.5, each written in an empty folder outside the repository from the cell listing and its Lean law alone, after
+the domains were frozen in `a2e9dee`. sha256:
+
+```
+a0ea590a770dee7dc72fd5c41aaba38d38e7b0584961a6b2fba6ff27520cab9a  parse/mutants.md
+966ed7e5a739ebe7962eb75ecd3212320d8d0d330620e329385ef906afe1ca05  render/mutants.md
+d8d488ada965e45aa6eb589d3f5778b4ac80fe49248beda0a7afdd5cafda63d9  slots/mutants.md
+```
+
 ## Evidence (2026-12-11, lane/tick-a64, Claude Opus 5.5; started 17:01, this entry 17:48)
 
 **Status at 17:48: not done** (superseded by the mutant round below, which closes the task). Reached: the server exists as listings only, builds to a static ELF with no assembler,
@@ -33,7 +44,9 @@ note there; (3) gold was not run: the orchestrator named renegade and qemu inste
 - **Tool changes (trusted base: none; tooling only)**: `ilk/ilk.py`: a *machine-code package* (no `impl/c99/`, every
   cell a listing) aligns without the base tier; `@uses OTHER.ilk` with no columns lends only OTHER's tier folders' `_`
   files (tick takes common.ilk's `_abi.inc` this way, instead of a copy); the `elf` command. `python3 ilk/test_ilk.py`:
-  145 tests OK. No change to a check's code, so no evidence was voided.
+  145 tests OK. ~~No change to a check's code, so no evidence was voided.~~ **Wrong** (corrected 2026-12-11, see
+  "Check versions" at the end): that sentence was reasoned, not measured. The edits added two fields to the `Program`
+  dataclass, which every check reaches, so all six versions changed; a trial merge would have voided every record.
 - **ilk check** (cake, darwin-arm64, `tools/ilk-remote cake -- ilk check proto/tick.ilk`): all three `sampled`
   (parse 62 cases, render 63, slots 19; exact, tol 0). spec.ilk's `\law` is the reference's functions (hooks.py).
 - **bounded** (cake, `laws/<col>_bounded.py`, then `record_bounded.py`): **parse 28 531 703** inputs (every state x
