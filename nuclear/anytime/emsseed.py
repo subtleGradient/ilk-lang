@@ -86,6 +86,22 @@ def force(torch, model, u, graph=False):
     return energy, torch.autograd.grad(energy.sum(), u, create_graph=graph)[0]
 
 
+def align(torch, x, eps, rounds=3):
+    """Relabel and rotate (or reflect) each shape onto its noise cloud. It is the same shape, so the same answer; the
+    pairing only stops the target from averaging over orientations and labels. Ours, not in the paper."""
+    from scipy.optimize import linear_sum_assignment
+
+    turn = torch.linalg.qr(torch.randn(len(x), 3, 3, device=x.device))[0]
+    x = x @ turn
+    for _ in range(rounds):
+        cost = torch.cdist(eps, x).square().cpu().numpy()
+        order = torch.tensor(np.stack([linear_sum_assignment(c)[1] for c in cost]), device=x.device)
+        x = torch.gather(x, 1, order[..., None].expand(-1, -1, 3))
+        a, _, b = torch.linalg.svd(x.transpose(1, 2) @ eps)
+        x = x @ a @ b
+    return x
+
+
 def train(torch, data, counts, args, device):
     centred = {n: [d for d in data if d["n"] == n] for n in counts}
     spread = float(np.sqrt(np.mean([np.average([(d["x"] ** 2).mean() for d in c], weights=[d["w"] for d in c])
@@ -102,7 +118,8 @@ def train(torch, data, counts, args, device):
         x, w, energy = sets[n]
         i = torch.multinomial(w, size, replacement=True)
         eps = torch.randn(size, n, 3, device=device)
-        return x[i], energy[i], eps - eps.mean(1, keepdim=True), torch.rand(size, 1, 1, device=device)
+        eps = eps - eps.mean(1, keepdim=True)
+        return align(torch, x[i], eps) if args.align else x[i], energy[i], eps, torch.rand(size, 1, 1, device=device)
 
     def negative(n, u, energy):
         """Wrong answers: one centre knocked out of place, or an endpoint at least 1 MeV higher."""
@@ -315,7 +332,7 @@ def main():
     sub = ap.add_subparsers(dest="run", required=True)
     p = sub.add_parser("sample")
     p.add_argument("--holdout", type=int, choices=COUNTS, required=True)
-    for name, value in dict(steps=6000, batch=128, descent=300, draws=4096, seed=0).items():
+    for name, value in dict(steps=3000, batch=128, descent=300, draws=4096, seed=0, align=1).items():
         p.add_argument(f"--{name}", type=int, default=value)
     # lam, beta: the paper's graph-colouring values. eta * lam = 0.2: each step closes a fifth of the gap.
     for name, value in dict(lam=4.0, beta=1.0, lr=1e-3, eta=0.05, knock=1.0, repeat=0.05).items():
