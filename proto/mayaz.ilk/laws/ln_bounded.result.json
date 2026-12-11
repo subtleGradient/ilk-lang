@@ -2,11 +2,11 @@
  "kind": "bounded",
  "cell": "mayaz:ln/aarch64",
  "platform": "darwin-arm64",
- "cell_hash": "8c5e470a82b0b22a",
- "domain": "L >= 1, ld >= c8 = ceil8(L), y and x apart. Every L in 1..40, ld in c8+{0..8,24}, b given and null; every L in 1..600, ld = c8, also with g up to 10.2; words N(0.5,3). 3,840,000 columns, each of one of 8 shapes (normal, uniform, two values, one outlier, ramp, alternating, cubed normal, sparse), spread 1e-12 to 1e17, |mean| up to 100 std, |x| < 1e18, with |g| <= 1.5 and |b| <= 1; one nonzero word at every row and column of a step, 1e-3 to 1e17; 100,096 constant columns up to 1000.1. Arrays against an unmapped page above and below. Judged at \\ev's tolerances: abs 4e-6 + rel 4e-6; constant columns abs 1e-6",
+ "cell_hash": "8878746e7917171c",
+ "domain": "L >= 1, ld >= c8 = ceil8(L), y and x apart. Every L in 1..40, ld in c8+{0..8,24}, b given and null; every L in 1..600, ld = c8, also with g up to 10.2; words N(0.5,3). 3,840,000 columns, each of one of 8 shapes (normal, uniform, two values, one outlier, ramp, alternating, cubed normal, sparse), spread 1e-12 to 1e17, |mean| up to 100 std, |x| < 1e18, with |g| <= 1.5 and |b| <= 1; one nonzero word at every row and column of a step, 1e-3 to 1e17; 100,096 constant columns up to 1000.1. Arrays against an unmapped page above and below. Judged at abs 1e-6 + rel 1e-6 on words N(0.5,3), abs 1e-7 + rel 4e-6 where std < 1e-4, constant columns abs 1e-6, all else abs 4e-6 + rel 4e-6; nowhere wider than \\ev",
  "cases": 68940,
  "seconds": 17.3,
- "port_check_cases": 53,
+ "port_check_cases": 57,
  "mutants": {
   "planted:eps-high-half": {
    "why": "the low half of eps is lost: 9.9607e-6 instead of 1e-5, which shows only where std is below about 0.01",
@@ -14,14 +14,14 @@
     "movk w9, #50604 ⏎  -> movk w9, #0 ⏎ "
    ],
    "rand": {
-    "verdict": "slips",
-    "report": "",
-    "seconds": 5.0
+    "verdict": "caught",
+    "report": "case 0 {'L': 8, 'ld': 8}: y[:, :L]: 2048/2048 out of tolerance; first at (0, 0) got np.float64(-0.4960092008113861) want np.float64(-0.4953938835783413)",
+    "seconds": 6.5
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL value: got -0.011484568 want -0.0114582802 (at 0.388704862): part C L=64 ld=64 b null hi",
-    "seconds": 3.2
+    "seconds": 3.0
    },
    "predicted": [
     "slips",
@@ -36,7 +36,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 1 {'L': 8, 'ld': 8}: y[:, :L]: 657/2048 out of tolerance; first at (0, 0) got np.float64(0.7251754403114319) want np.float64(0.7251510957888881)",
-    "seconds": 3.9
+    "seconds": 6.4
    },
    "bounded": {
     "verdict": "caught",
@@ -56,12 +56,12 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'L': 1, 'ld': 8}: y[:, :L]: 1/256 out of tolerance; first at (255, 0) got np.float64(nan) want np.float64(-0.2738136874213748)",
-    "seconds": 4.1
+    "seconds": 6.6
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL value: got nan want -1.34641053 (at 0.187765966): part A L=1 ld=8 b null hi",
-    "seconds": 0.1
+    "seconds": 0.4
    },
    "predicted": [
     "caught",
@@ -76,12 +76,12 @@
    "rand": {
     "verdict": "caught",
     "report": "case 1 {'L': 8, 'ld': 8}: y[:, :L]: 3/2048 out of tolerance; first at (45, 1) got np.float64(-0.03908228874206543) want np.float64(-0.03907736891854752)",
-    "seconds": 3.7
+    "seconds": 6.7
    },
    "bounded": {
     "verdict": "caught",
-    "report": "FAIL value: got -0.892168343 want -0.892417077 (at 63.9974892): part C L=64 ld=64 b null hi",
-    "seconds": 2.9
+    "report": "FAIL value: got 0.00448822975 want 0.0044871994 (at 0.171207902): part A L=11 ld=18 b given hi",
+    "seconds": 0.6
    },
    "predicted": [
     "slips",
@@ -96,12 +96,12 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'L': 1, 'ld': 8}: y[:, :L]: 256/256 out of tolerance; first at (0, 0) got np.float64(-0.35198721289634705) want np.float64(-0.35267976117647587)",
-    "seconds": 4.1
+    "seconds": 6.1
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL value: got -1.34377527 want -1.34641053 (at 0.187765966): part A L=1 ld=8 b null hi",
-    "seconds": 0.1
+    "seconds": 0.2
    },
    "predicted": [
     "caught",
@@ -116,12 +116,12 @@
    ],
    "rand": {
     "verdict": "caught",
-    "report": "case 1 {'L': 1, 'ld': 8}: y[:, :L]: 2/256 out of tolerance; first at (75, 0) got np.float64(0.222112774848938) want np.float64(0.22211850186290727)",
-    "seconds": 4.4
+    "report": "case 0 {'L': 1, 'ld': 8}: y[:, :L]: 132/256 out of tolerance; first at (1, 0) got np.float64(-1.123673439025879) want np.float64(-1.1236766159409024)",
+    "seconds": 5.8
    },
    "bounded": {
     "verdict": "caught",
-    "report": "FAIL value: got -0.0706908703 want -0.0706859079 (at 0.116006517): part A L=1 ld=10 b given hi",
+    "report": "FAIL value: got -1.34640658 want -1.34641053 (at 0.187765966): part A L=1 ld=8 b null hi",
     "seconds": 0.1
    },
    "predicted": [
@@ -136,13 +136,13 @@
    ],
    "rand": {
     "verdict": "caught",
-    "report": "case 3 {'L': 3, 'ld': 8}: y[:, :L]: 14/768 out of tolerance; first at (26, 1) got np.float64(0.3690754175186157) want np.float64(0.36908298990582145)",
-    "seconds": 4.1
+    "report": "case 0 {'L': 1, 'ld': 8}: y[:, :L]: 136/256 out of tolerance; first at (1, 0) got np.float64(-1.1236733198165894) want np.float64(-1.1236766159409024)",
+    "seconds": 6.4
    },
    "bounded": {
     "verdict": "caught",
-    "report": "FAIL value: got 1.51152217 want 1.51153606 (at 0.100584162): part A L=1 ld=11 b null hi",
-    "seconds": 0.1
+    "report": "FAIL value: got 1.06056261 want 1.06056483 (at 0.213358806): part A L=1 ld=10 b null hi",
+    "seconds": 0.2
    },
    "predicted": [
     "caught",
@@ -157,7 +157,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'L': 8, 'ld': 8}: y[:, :L]: 1071/2048 out of tolerance; first at (0, 0) got np.float64(1.274099588394165) want np.float64(1.2741489776045534)",
-    "seconds": 5.1
+    "seconds": 5.9
    },
    "bounded": {
     "verdict": "caught",
@@ -177,7 +177,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 6 {'L': 31, 'ld': 32}: y[:, :L]: 3840/7936 out of tolerance; first at (0, 4) got np.float64(0.4982708692550659) want np.float64(0.43276370238291173)",
-    "seconds": 4.6
+    "seconds": 6.7
    },
    "bounded": {
     "verdict": "caught",
@@ -198,12 +198,12 @@
    "rand": {
     "verdict": "caught",
     "report": "case 6 {'L': 31, 'ld': 32}: y[:, :L]: 5888/7936 out of tolerance; first at (0, 8) got np.float64(-4.985699211773559e+33) want np.float64(0.7770969691995971)",
-    "seconds": 4.6
+    "seconds": 6.5
    },
    "bounded": {
     "verdict": "caught",
     "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A L=9 ld=16 b null hi",
-    "seconds": 0.1
+    "seconds": 0.3
    },
    "predicted": [
     "caught",
@@ -218,12 +218,12 @@
    "rand": {
     "verdict": "caught",
     "report": "case 8 {'L': 32, 'ld': 32}: y[:, :L]: 2040/8192 out of tolerance; first at (1, 0) got np.float64(0.0) want np.float64(0.18536244866868215)",
-    "seconds": 4.3
+    "seconds": 7.3
    },
    "bounded": {
     "verdict": "caught",
     "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A L=8 ld=8 b null hi",
-    "seconds": 0.1
+    "seconds": 0.2
    },
    "predicted": [
     "caught",
@@ -250,11 +250,11 @@
    "outputs": 27315200,
    "over": 0,
    "over_tight": 0,
-   "tol_abs": 4e-06,
-   "tol_rel": 4e-06,
+   "tol_abs": 1e-06,
+   "tol_rel": 1e-06,
    "tight_abs": 1e-06,
    "tight_rel": 1e-06,
-   "used": 0.07511721825915786,
+   "used": 0.30046887303663145,
    "used_tight": 0.30046887303663145,
    "max_abs": 1.8959356511416559e-06,
    "max_rel": 4.552695314905536,
@@ -267,11 +267,11 @@
    "outputs": 27238400,
    "over": 0,
    "over_tight": 0,
-   "tol_abs": 4e-06,
-   "tol_rel": 4e-06,
+   "tol_abs": 1e-06,
+   "tol_rel": 1e-06,
    "tight_abs": 1e-06,
    "tight_rel": 1e-06,
-   "used": 0.19893396749820294,
+   "used": 0.7957358699928118,
    "used_tight": 0.7957358699928118,
    "max_abs": 1.8184013841349156e-06,
    "max_rel": 1,
@@ -369,11 +369,11 @@
    "outputs": 135740672,
    "over": 0,
    "over_tight": 0,
-   "tol_abs": 4e-06,
+   "tol_abs": 1e-07,
    "tol_rel": 4e-06,
    "tight_abs": 1e-07,
    "tight_rel": 4e-06,
-   "used": 0.022168251543825915,
+   "used": 0.8576525526088578,
    "used_tight": 0.8576525526088578,
    "max_abs": 1.2258971726630818e-07,
    "max_rel": 1.1721113829668508,
