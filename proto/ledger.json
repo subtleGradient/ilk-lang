@@ -7246,7 +7246,7 @@
   },
   "tick:slots/aarch64@darwin-arm64": {
    "status": "pass",
-   "hash": "cca1041bb2605fe3",
+   "hash": "e2edad40f5bc00e4",
    "checks": {
     "rand": "ab68694a0393",
     "empty": "7d9c344ef25d"
@@ -7259,7 +7259,7 @@
     "empty: n = 0 in \\ev line 1  [1 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-11 17:23",
+   "checked": "2026-12-11 18:00",
    "toolchain": "c8894ab121f1",
    "bounded": {
     "status": "pass",
@@ -10104,6 +10104,19 @@
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
    "failed": 0,
    "unit": "6e72432b35a8cab0",
+   "platform": "darwin-arm64-aarch64",
+   "toolchain": "c8894ab121f1"
+  },
+  {
+   "at": "2026-12-11 18:00:56",
+   "cmd": "check",
+   "package": "tick",
+   "only": [
+    "slots"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "91e4a73b6dbeeeb9",
    "platform": "darwin-arm64-aarch64",
    "toolchain": "c8894ab121f1"
   }
