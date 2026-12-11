@@ -5,7 +5,7 @@
  "cell_hash": "0dcbe7f07ea77888",
  "domain": "L >= 1, ld >= c4 = ceil4(L), g and gu apart, gu finite, |b| <= 128 and |a b| < FLT_MAX for a = gu[j], b = gu[j+384]. Every L in 1..40, ld in c4+{0..5,16,17}; every L in 1..600, ld = c4; words N(0,3), N(0,10) or N(0,30). Every finite float32 once as a, beside a drawn b. Every pair of 512 edge words a and 384 edge words b in each of the 4 lanes. Arrays against an unmapped page above and below. Judged at \\ev's tolerance, abs 3e-6 + rel 3e-6",
  "cases": 22684,
- "seconds": 107.0,
+ "seconds": 108.5,
  "port_check_cases": 20,
  "mutants": {
   "planted:383-rows": {
@@ -37,7 +37,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'L': 1, 'ld': 4}: the cell broke the calling convention: a callee-saved register of d8-d15 (low half of v8-v15) changed",
-    "seconds": 4.1
+    "seconds": 4.0
    },
    "bounded": {
     "verdict": "caught",
@@ -57,12 +57,12 @@
    "rand": {
     "verdict": "slips",
     "report": "",
-    "seconds": 4.2
+    "seconds": 4.0
    },
    "bounded": {
     "verdict": "slips",
     "report": "",
-    "seconds": 106.2
+    "seconds": 106.9
    },
    "predicted": [
     "slips",
@@ -133,7 +133,7 @@
     {
      "bin": "a < -10",
      "used": 3.1075193027125083e-10,
-     "used_tight": 3.1075193027125084e+20,
+     "used_tight": 7.171198390875019e+19,
      "max_abs": 9.322557908137525e-16,
      "max_rel": 3.8526957187564304e+22,
      "at_used": -1.0396116265069278e+28
@@ -278,13 +278,13 @@
    "bin": "a < -10",
    "outputs": 1059594142,
    "over": 0,
-   "over_tight": 291269,
+   "over_tight": 0,
    "tol_abs": 3e-06,
    "tol_rel": 3e-06,
-   "tight_abs": 3e-36,
+   "tight_abs": 1.3e-35,
    "tight_rel": 1.5e-05,
    "used": 2.1917562696831823e-20,
-   "used_tight": 1.4174830355930355,
+   "used_tight": 0.93698765771246,
    "max_abs": 6.575268809049547e-26,
    "max_rel": 174.75746434717232,
    "at_used": -10.00016975402832,

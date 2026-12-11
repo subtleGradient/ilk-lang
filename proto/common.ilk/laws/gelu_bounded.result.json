@@ -5,7 +5,7 @@
  "cell_hash": "595c1f3eb5ebdb52",
  "domain": "n a multiple of 4, x finite, y and x apart. Every finite float32 x; every n in 0..1024 (8 draws each); every pair of an edge pool (zeros, the subnormal border, powers of two, the knees of erfc and of exp's clamp, +-FLT_MAX, and 4 floats either side of each) in each of the 4 lanes. Arrays against an unmapped page above and below. Judged at \\ev's tolerance, abs 1e-20 + rel 1e-5",
  "cases": 67752,
- "seconds": 44.2,
+ "seconds": 43.6,
  "port_check_cases": 6,
  "mutants": {
   "planted:c3-digit": {
@@ -16,7 +16,7 @@
    "rand": {
     "verdict": "slips",
     "report": "",
-    "seconds": 3.8
+    "seconds": 3.9
    },
    "bounded": {
     "verdict": "slips",
@@ -30,7 +30,7 @@
    "exh": {
     "verdict": "slips",
     "report": "",
-    "seconds": 43.1
+    "seconds": 44.0
    },
    "tight": {
     "verdict": "caught",
@@ -97,7 +97,7 @@
     {
      "bin": "x < -10",
      "used": 5.268934461776427e-08,
-     "used_tight": 1.6624073117270854,
+     "used_tight": 0.943409028008432,
      "max_abs": 5.268934862959179e-28,
      "max_rel": 0.36828811449134,
      "at_used": -10.000075340270996
@@ -112,7 +112,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'n': 0}: the cell broke the calling convention: a callee-saved register of x19-x29 changed",
-    "seconds": 3.3
+    "seconds": 3.2
    },
    "bounded": {
     "verdict": "caught",
@@ -137,7 +137,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 2 {'n': 4096}: y[:n]: 711/4096 out of tolerance; first at (2,) got np.float64(1.0422868728637695) want np.float64(0.708444332971723)",
-    "seconds": 3.8
+    "seconds": 3.7
    },
    "bounded": {
     "verdict": "caught",
@@ -151,7 +151,7 @@
    "exh": {
     "verdict": "caught",
     "report": "FAIL value: got 1.50083634e-20 want 5.00278794e-21 (at 1.00055759e-20): part C n=65536 hi x[0]=9.95263713e-21",
-    "seconds": 5.1
+    "seconds": 5.2
    }
   }
  },
@@ -292,13 +292,13 @@
    "bin": "x < -10",
    "outputs": 1047085657,
    "over": 0,
-   "over_tight": 7526719,
+   "over_tight": 0,
    "tol_abs": 1e-20,
    "tol_rel": 1e-05,
-   "tight_abs": 2e-38,
+   "tight_abs": 1e-37,
    "tight_rel": 1.5e-05,
    "used": 5.268934461776427e-08,
-   "used_tight": 1.6624073117270854,
+   "used_tight": 0.9422837731846756,
    "max_abs": 5.268934862959179e-28,
    "max_rel": 0.36828811449134,
    "at_used": -10.000075340270996,
