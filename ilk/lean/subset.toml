@@ -35,8 +35,45 @@ never = ["debug.skipKernelTC"]         # not admissible: invisible to the axiom 
 [tactics]                              # `by` blocks may use only these; empty = term-mode proofs only
 allowed = []
 
-[isa]                                  # AArch64 mnemonics the semantics may model (lib)
-allowed = []
+[isa]                                  # AArch64 encodings the model may decode, by Arm's encoding id (lib)
+# Ids, not mnemonics: a mnemonic is assembler syntax (`mov` is six encodings here). The decoder's table in
+# IlkLean/A64/Decode.lean must equal this list (ilk/test_ilk.py), and each id passes difftest/ on hardware.
+allowed = [
+  "ADD_64_addsub_imm",         # A-0001
+  "SUBS_32S_addsub_imm",       # A-0001
+  "UBFM_64M_bitfield",         # A-0001
+  "AND_64_log_imm",            # A-0001
+  "ADD_64_addsub_ext",         # A-0001
+  "SUB_64_addsub_ext",         # A-0001
+  "ADD_64_addsub_shift",       # A-0001
+  "SUBS_64_addsub_shift",      # A-0001
+  "ORR_64_log_shift",          # A-0001
+  "MOVZ_32_movewide",          # A-0001
+  "MOVZ_64_movewide",          # A-0001
+  "MOVN_32_movewide",          # A-0001
+  "MADD_64A_dp_3src",          # A-0001
+  "CSINV_32_condsel",          # A-0001
+  "B_only_condbranch",         # A-0001
+  "B_only_branch_imm",         # A-0001
+  "RET_64R_branch_reg",        # A-0001
+  "LDR_32_ldst_regoff",        # A-0001
+  "STR_32_ldst_regoff",        # A-0001
+  "DUP_asimdins_DR_r",         # A-0001
+  "MOVI_asimdimm_L_sl",        # A-0001
+  "INS_asimdins_IR_r",         # A-0001
+  "ORR_asimdsame_only",        # A-0001
+  "AND_asimdsame_only",        # A-0001
+  "BIC_asimdsame_only",        # A-0001
+  "LD1_asisdlsep_I1_i1",       # A-0001
+  "ST1_asisdlsep_I1_i1",       # A-0001
+  "CMEQ_asimdmisc_Z",          # A-0001
+  "CMGE_asimdmisc_Z",          # A-0001
+  "CMEQ_asimdsame_only",       # A-0001
+  "CMGE_asimdsame_only",       # A-0001
+  "SUB_asimdsame_only",        # A-0001
+  "ADD_asimdsame_only",        # A-0001
+  "ABS_asimdmisc_R",           # A-0001
+]
 
 [law_helpers]                          # definitions law files may use beyond Init
 allowed = []
