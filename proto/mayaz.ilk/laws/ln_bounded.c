@@ -35,11 +35,11 @@ void ilk_ln__ref(float *y, const float *x, const float *g, const float *b, long 
 
 enum { DRAWN, DRAWNB, BIGG, PLAIN, BIAS, OFF, OFFB, SMALL, CONST };
 const bin_t bins[] = {
-  {"A, B (ev's words), b null", 4e-6, 4e-6, 1e-6, 1e-6}, {"A, B (ev's words), b given", 4e-6, 4e-6, 1e-6, 1e-6},
+  {"A, B (ev's words), b null", 1e-6, 1e-6, 1e-6, 1e-6}, {"A, B (ev's words), b given", 1e-6, 1e-6, 1e-6, 1e-6},
   {"B, g up to 10.2", 4e-6, 4e-6, 4e-6, 4e-6},
   {"C, D: b null, |mean| <= 2 std", 4e-6, 4e-6, 4e-6, 4e-6}, {"C, D: b given, |mean| <= 2 std", 4e-6, 4e-6, 4e-6, 4e-6},
   {"C, D: b null, |mean| in 2..100 std", 4e-6, 4e-6, 4e-6, 4e-6}, {"C, D: b given, |mean| in 2..100 std", 4e-6, 4e-6, 4e-6, 4e-6},
-  {"C, D: std < 1e-4", 4e-6, 4e-6, 1e-7, 4e-6}, {"E: constant column", 1e-6, 0, 1e-6, 0}};
+  {"C, D: std < 1e-4", 1e-7, 4e-6, 1e-7, 4e-6}, {"E: constant column", 1e-6, 0, 1e-6, 0}};
 const int NBINS = 9;
 
 #define MAXN (256L * 640)

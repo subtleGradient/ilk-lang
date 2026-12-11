@@ -24,8 +24,8 @@ void ilk_rope__ref(float *x, const float *cs, const float *sn, long L, long ld) 
 }
 
 enum { DRAWN, TURN, QUARTER };
-const bin_t bins[] = {{"parts A and B (ev's words)", 2e-6, 1e-6, 7e-7, 0}, {"part C, |x| <= 8", 2e-6, 1e-6, 1.2e-6, 0},
-                      {"part D, quarter turns, any finite x", 2e-6, 1e-6, 2e-38, 0}};
+const bin_t bins[] = {{"parts A and B (ev's words)", 7e-7, 0, 7e-7, 0}, {"part C, |x| <= 8", 1.2e-6, 0, 1.2e-6, 0},
+                      {"part D, quarter turns, any finite x", 2e-38, 0, 2e-38, 0}};
 const int NBINS = 3;
 
 #define MAXN (512L * 640)

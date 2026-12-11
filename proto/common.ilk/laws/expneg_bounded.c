@@ -14,7 +14,7 @@ static double law(float x) { double v = x; return exp(v > CLAMP ? v : CLAMP); }
 void ilk_expneg__ref(float *y, const float *x, long n) { for (long i = 0; i < n; i++) y[i] = (float)law(x[i]); }
 
 enum { INSIDE, BELOW };                                  /* today: \ev's exh line, and its rand line */
-const bin_t bins[] = {{"x in [-87.33654, 0]", 0, 3e-7, 0, 2.5e-7}, {"x < -87.33654 (clamped)", 1e-38, 3e-7, 0, 2.5e-7}};
+const bin_t bins[] = {{"x in [-87.33654, 0]", 0, 2.5e-7, 0, 2.5e-7}, {"x < -87.33654 (clamped)", 0, 2.5e-7, 0, 2.5e-7}};
 const int NBINS = 2;
 
 static region *Y, *X;

@@ -45,14 +45,17 @@
         unnormalized here: r carries 1/sum, and colscale applies it to the 64-row output instead of the L×L weights.
 \law    s[:M, :L] = np.exp(np.maximum(s[:M, :L] - s[:M, :L].max(0), -87.33654))
         r[:L] = 1 / np.exp(np.maximum(s[:M, :L] - s[:M, :L].max(0), -87.33654)).sum(0)
-\ev     rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 0, rel 3e-6
-        rand 10: M ∈ {2, 32, 300}; L ∈ {17, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 12, 0.2) · tol abs 0, rel 6e-6
-        rand 8: M ∈ {2, 8, 300}; L ∈ {17, 96}; ld = (L + 15) // 16 * 16; s ~ U(-2, 0) · tol abs 0, rel 6e-7
-        rand 4: M ∈ {576, 4096}; L ∈ {17, 96}; ld = (L + 15) // 16 * 16; s ~ U(-134217766, -134217751.98) · tol abs 0, rel 4e-7
+\ev     rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 0, rel 1.5e-6
+        rand 10: M ∈ {2, 32, 300}; L ∈ {17, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 12, 0.2) · tol abs 0, rel 4.5e-6
+        rand 8: M ∈ {2, 8, 300}; L ∈ {17, 96}; ld = (L + 15) // 16 * 16; s ~ U(-2, 0) · tol abs 0, rel 3e-7
+        rand 4: M ∈ {576, 4096}; L ∈ {17, 96}; ld = (L + 15) // 16 * 16; s ~ U(-134217766, -134217751.98) · tol abs 0, rel 3e-7
 \bud    M=96 L=96 · M=576 L=576
 \cap    leaf · rewrites s in place · writes r · no syscalls, no globals · saves d8-d15 (AAPCS64)
         pre: M ≥ 1 (aarch64 returns at M = 0 or L = 0) · pre (aarch64): ld ≥ ceil16(L); writes columns to ceil16(L)
         labeled approximation: a masked key's weight is exp(-87.33654) ≈ 1.2e-38 relative to the best key, not 0
+        r's error doesn't grow with M: the CPU tiers add in double, the GPU tiers with Kahan's correction. \ev line 4 holds
+        them to it. Up there float32 only has multiples of 16, so in each column a few keys (0 to 15) sit at the maximum and
+        all the others exactly 16 below, where exp(-16) is just under half an ulp of 2: a plain float32 sum drops every one
 
 -- col colscale : io y[R, ld] · in r[ld] · int R · int L · int ld
 \in     finish the softmax on the small side: scale each query's mixed values by its 1/sum

@@ -15,14 +15,14 @@ import float_cell  # noqa: E402
 PIN = "27c14e5c3bb73530"                     # ilk/bounded/float_cell.{h,py}: `float_cell.py pin`
 DOMAIN = ("n a multiple of 4, x finite, y and x apart. Every finite float32 x; every n in 0..1024 (8 draws each); every pair of "
           "an edge pool (zeros, the subnormal border, powers of two, the knees of erfc and of exp's clamp, +-FLT_MAX, and 4 "
-          "floats either side of each) in each of the 4 lanes. Arrays against an unmapped page above and below. Judged at \\ev's "
-          "tolerance, abs 1e-20 + rel 1e-5")
+          "floats either side of each) in each of the 4 lanes. Arrays against an unmapped page above and below. Judged per range "
+          "of x, from abs 2e-38 + rel 5.5e-7 at x >= -1 to abs 1e-37 + rel 1.5e-5 below -10; nowhere wider than \\ev")
 PORT = ["rand 20: n ∈ {4, 64, 4096}; x ~ N(0, 4) · tol abs 1e-45, rel 6.1e-8"]
 PLANTED = {
     "c3-digit": {
         "why": 'one digit of a coefficient: 0.09678418 -> 0.09678518',
         "edits": [('.float 0.09678418\n', '.float 0.09678518\n')],
-        "expect": ('slips', 'slips')},
+        "expect": ('caught', 'caught')},
     "x19": {
         "why": 'x19, callee-saved, is cleared',
         "edits": [('L2:\nret\n', 'L2:\nmov x19, #0\nret\n')],

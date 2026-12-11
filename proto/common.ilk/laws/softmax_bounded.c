@@ -6,16 +6,18 @@
      A  every M in 0..40, L in 0..50, ld in c16 + {0, 1, 5, 16}, N(0, 4) with 40% masked (-inf); hi and lo
      B  M in {64, 100, 300, 576} with every L in 1..80 and L in {96, 571, 576}, N(0, 4) with 40% masked; hi and lo
      C  M in 1..100, L = ld = 128, each column of its own kind, the maximum at each row in turn: all equal; within a few
-        ulps; spread 1e-3, 1, 30, 200, 1e6, 1e38; offset by up to 1e6; one finite among masks. For M <= 50 also: all the
-        others at one d, or at one each, from an edge pool (the clamp, the range-reduction boundaries, exp(d) = half an
-        ulp of 1), or all in -17.5 to -16
+        ulps; spread 1e-3, 1, 30, 200, 1e6, 1e38; offset by up to 1e6; one finite among masks; all the others at one d, or
+        at one each, from an edge pool (the clamp, the range-reduction boundaries, exp(d) = half an ulp of 1), or all in
+        -17.5 to -16
      D  every float32 d in [-104, -2^-26] under a maximum of 0, in each of the cell's 4 copies of exp (M = 48, L = ld = 1024)
      E  (added 2026-12-11, after two blind mutants passed A to D: proto/notes/blind-six/witness.py) 4,000,000 columns of
         M in 20..50 keys where both errors of r run the same way: 0, keys at the two worst reduced arguments (-0.3466 and
         -0.6931), one that brings the sum just past 2, 4 or 8, then keys just under half an ulp of that sum
-   Why M <= 50: the cell adds in float32, so each key at d = -16.64 (exp(d) = 2^-24, half an ulp of 1) is dropped or
-   doubled next to a 1, always the same way. r is then off by (M - 1) 2^-24, past today's tolerance from M = 54. The cell
-   really does that, so the contract doesn't hold there; it is reported in the task, and left out of this domain.       */
+     F  (added 2026-12-11 with the sum in double) M in {54, 100, 300, 576, 1024, 4096}, 4,096 columns each, for a sum that errs
+        the same way at every key: T = 1 to 8 keys at 0 and all the others where exp(d) is 0.5 to 1.5 times half an ulp
+        of T; or keys 1 - e, e up to M 2^-25, where a float32 sum past 2^k drops each e
+   Until 2026-12-11 the cell added in float32. Each key at d = -16.64 was then dropped or doubled next to a 1, r was off by
+   (M - 1) 2^-24, and C kept such columns to M <= 50 because the law failed from 54. F is what that left out.             */
 #include "float_cell.h"
 extern void ilk_softmax__aarch64(float *s, float *r, long M, long L, long ld);
 
@@ -29,14 +31,14 @@ void ilk_softmax__ref(float *s, float *r, long M, long L, long ld) {
   }
 }
 
-enum { SBIG, STAIL, SCLAMP, RDRAWN, RSHAPED, RSUMS };
-static int shaped, sums;
-const bin_t bins[] = {{"s, d in [-16, 0]", 1e-7, 3e-6, 0, 1.5e-6}, {"s, d in [-87.33654, -16)", 1e-7, 3e-6, 0, 6e-6},
-                      {"s, d below the clamp", 1e-7, 3e-6, 0, 3e-7}, {"r, parts A and B (ev's words)", 1e-7, 3e-6, 0, 3e-6},
-                      {"r, parts C and D", 1e-7, 3e-6, 1e-7, 3e-6}, {"r, part E", 1e-7, 3e-6, 1e-7, 3e-6}};
-const int NBINS = 6;
+enum { SBIG, STAIL, SCLAMP, RDRAWN, RSHAPED, RSUMS, RLONG };
+static int shaped, sums, longs;
+const bin_t bins[] = {{"s, d in [-16, 0]", 0, 8e-7, 0, 8e-7}, {"s, d in [-87.33654, -16)", 0, 4.5e-6, 0, 4.5e-6},
+                      {"s, d below the clamp", 0, 3e-7, 0, 3e-7}, {"r, parts A and B (ev's words)", 0, 1e-6, 0, 1e-6},
+                      {"r, parts C and D", 0, 1e-6, 0, 1e-6}, {"r, part E", 0, 1e-6, 0, 1e-6}, {"r, part F", 0, 1e-6, 0, 1e-6}};
+const int NBINS = 7;
 
-#define MAXN (600L * 640)
+#define MAXN (4096L * 128)
 static region *S, *Q;
 static float s0[MAXN];
 static struct { long M, L, ld; int w; } now;
@@ -54,7 +56,7 @@ static int one_case(long M, long L, long ld, int places) {
     memcpy(s, s0, 4 * n);
     memset(r, 0x5A, 4 * C);
     u64 a[5] = {(uintptr_t)s, (uintptr_t)r, M, L, ld};
-    const char *e = fc_call(a, 5, 32);                   /* 32 bytes of stack for d8..d11 */
+    const char *e = fc_call(a, 5, 64);                   /* 64 bytes of stack for d8..d15 */
     if (!e && !(region_ok(S) && region_ok(Q))) e = "write outside an array";
     for (long m = 0; m + 1 < M && !e; m++) if (memcmp(s + m * ld + C, s0 + m * ld + C, 4 * (ld - C))) e = "a column past ceil16(L) written";
     if (!e && (!M || !L)) {
@@ -71,7 +73,7 @@ static int one_case(long M, long L, long ld, int places) {
         sum += v;
         bad |= judge(d >= -16 ? SBIG : d >= CLAMP ? STAIL : SCLAMP, s[m * ld + c], v, d);
       }
-      bad |= judge(sums ? RSUMS : shaped ? RSHAPED : RDRAWN, r[c], 1 / sum, (double)M);
+      bad |= judge(longs ? RLONG : sums ? RSUMS : shaped ? RSHAPED : RDRAWN, r[c], 1 / sum, (double)M);
     }
     if (bad) return fail_value();
   }
@@ -142,7 +144,7 @@ static int part_c(void) {
   around(-17.3286795f, 16); around(-0x1p-24f, 1); around(-0x1p-25f, 1); pool[npool++] = -0.0f; pool[npool++] = -FLT_MAX;
   for (long M = 1; M <= 100; M++)
     for (long top = 0; top < M; top++) {
-      for (long c = 0; c < 128; c++) column(M, top, c, 128, (int)((c * 5 + top + M) % (M <= 50 ? 24 : 18)));
+      for (long c = 0; c < 128; c++) column(M, top, c, 128, (int)((c * 5 + top + M) % 24));
       if (one_case(M, 128, 128, 1 << (top & 1))) return 1;
     }
   return 0;
@@ -180,7 +182,25 @@ static int part_e(void) {
   sums = 0;
   return 0;
 }
-const part_t parts[] = {{"A", part_a}, {"B", part_b}, {"C", part_c}, {"D", part_d}, {"E", part_e}};
-const int NPARTS = 5;
+static int part_f(void) {
+  static const long Ms[] = {54, 100, 300, 576, 1024, 4096};
+  longs = 1;
+  for (int i = 0; i < 6; i++)
+    for (int k = 0; k < 32; k++) {
+      long M = Ms[i];
+      for (long c = 0; c < 128; c++) {
+        long T = 1 + (long)(rng() % 8);                  /* half an ulp of T: 2^(floor(log2 T) - 24) */
+        double half = ldexp(1, ilogb((double)T) - 24), one = log(half * between(0.5, 1.5));
+        for (long m = 0; m < M; m++)
+          s0[m * 128 + c] = c & 1 ? (float)(-between(0, 1) * (double)M * 0x1p-25) : (float)(c & 2 ? one : log(half * between(0.5, 1.5)));
+        for (long t = 0; t < T; t++) s0[(c & 4 ? t : (long)(rng() % (u64)M)) * 128 + c] = 0;
+      }
+      if (one_case(M, 128, 128, 3)) return 1;
+    }
+  longs = 0;
+  return 0;
+}
+const part_t parts[] = {{"A", part_a}, {"B", part_b}, {"C", part_c}, {"D", part_d}, {"E", part_e}, {"F", part_f}};
+const int NPARTS = 6;
 static void setup(void) { S = fc_region(4 * MAXN); Q = fc_region(4 * 2048); }
 int main(void) { return fc_main((void *)ilk_softmax__aarch64, setup); }
