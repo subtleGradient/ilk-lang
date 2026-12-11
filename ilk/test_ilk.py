@@ -18,6 +18,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ilk  # noqa: E402
+from test_labels import Earning, Ladder, PlaceholderProof, Status  # noqa: E402,F401  (honest labels)
 from test_ratify import FullRun, RefusesWithoutLean, TableAndMachinery  # noqa: E402,F401  (ilk ratify's tests)
 
 SPEC = """\

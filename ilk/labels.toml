@@ -1,0 +1,82 @@
+# The label ladder: the single data source (AGENTS.md, "Progressive refinement, honest labels", points here).
+# ilk/labels.py reads it; ilk check, prove, ratify, status and lawfast quick print their claims from it.
+#
+# Rules, in force for every tool:
+#   * A tool prints the highest rung actually earned, never a bare PASS or "done", and the rungs still missing.
+#   * A rung is earned only by its `evidence` kind (below), for the CURRENT inputs: a record whose hash no longer
+#     matches the files earns nothing until it is run again.
+#   * The ladder is ordered, but a rung is earned on its own evidence. The highest earned one is the label;
+#     every unearned rung is reported missing.
+# Order matters: rungs are listed lowest first.
+#
+# Cell evidence kinds (what labels.py looks for; all are read from proto/ledger.json and package files):
+#   impl             the cell's implementation exists in the package (AArch64: its words are recorded).
+#   rand             the cell's ledger record passes at its current hash and ran an `rand N` \ev line.
+#   exh              ... and ran an `exh` \ev line (every float32 in the stated domain, sweeps shared by tiers).
+#   golden           ... and ran a `golden`, `golden-poisoned` or `pairs` \ev line (end-to-end driver evidence).
+#   bounded          the record carries a `bounded` entry {status: pass, hash == the cell's current hash, domain,
+#                    count, artifact}: a native run on EVERY input of the stated domain, compared bit for bit with
+#                    the law's reference, with the footprint checked. It claims that domain and nothing beyond.
+#                    Written by `ilk bounded PKG --col C --tier T --domain TEXT --count N --artifact PATH`.
+#   proof-footprint  a proof record `<pkg>:<col>/<tier>@proof` whose inputs equal the current files and in which
+#                    the law named `footprint` was checked by Lean AND mentions the cell's words.
+#   proof-functional the same for the law named `functional`.
+# A proof whose law statements do not mention the cell's words (a placeholder that restates the reference on a
+# small input) earns nothing: `ilk prove` says "earns nothing" and the record marks it.
+#
+# Law evidence kinds: see ilk/lean/RATIFY.md and ilk/ratify.py (law_label).
+
+[[cell]]
+label = "built"
+standard = "the cell's implementation exists in the package (for AArch64 assembly, its words are recorded). Nothing has been run."
+evidence = "impl"
+
+[[cell]]
+label = "sampled"
+standard = "passes its `\\ev rand` lines on this platform at the cell's current hash."
+evidence = "rand"
+
+[[cell]]
+label = "swept"
+standard = "passes its exhaustive `\\ev exh` lines (every float32 in the stated domain) at the cell's current hash."
+evidence = "exh"
+
+[[cell]]
+label = "golden"
+standard = "passes its end-to-end driver evidence (`golden`, `golden-poisoned`, `pairs`) at the cell's current hash."
+evidence = "golden"
+
+[[cell]]
+label = "bounded"
+standard = "a native run on every input up to stated sizes, bit for bit against the law's reference, footprint checked; the stated domain and count are recorded and the claim stops there."
+evidence = "bounded"
+
+[[cell]]
+label = "footprint-proved"
+standard = "a Lean proof of the footprint law (L1) about the cell's words, checked against the current files. A placeholder proof earns nothing."
+evidence = "proof-footprint"
+
+[[cell]]
+label = "proved"
+standard = "a Lean proof of the functional law (L4) about the cell's words, checked against the current files. Proved against a law that is not ratified prints `proved (draft law)`."
+evidence = "proof-functional"
+
+# Laws: ilk ratify, ilk/lean/RATIFY.md.
+[[law]]
+label = "draft"
+standard = "the law type-checks; nothing else is claimed."
+evidence = "typechecks"
+
+[[law]]
+label = "cross-checked"
+standard = "agrees with the executable reference: gate G3 passed for exactly the current inputs."
+evidence = "G3"
+
+[[law]]
+label = "ratified"
+standard = "passed every gate of the ratification procedure (ilk/lean/RATIFY.md) version N, with the status line, MANIFEST and ledger record agreeing; prints `ratified vN`."
+evidence = "ratify"
+
+[task]
+# Tasks: not read by a tool; the vocabulary is here so the three ladders sit in one file.
+done = "the done-criteria are met. When only part is, record what was reached in Evidence using the labels above and split the rest into its own task."

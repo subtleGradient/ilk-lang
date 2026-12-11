@@ -109,6 +109,14 @@ class Elf:
             out.append(dict(name=self._str(self.sections[tab["link"]], name), shndx=shndx, value=value, size=size))
         return out
 
+    def marks(self, shndx: int, start: int, size: int) -> list:
+        """The ELF mapping symbols ($x code, $d data) inside [start, start + size) of section shndx, as sorted
+        (address, "x" or "d"). An assembler writes them and a library keeps them; a stripped file has none."""
+        if not hasattr(self, "_marks"):
+            self._marks = [(y["shndx"], y["value"], y["name"][1]) for y in self.symbols()
+                           if y["name"][:2] in ("$x", "$d") and (len(y["name"]) == 2 or y["name"][2] == ".")]
+        return sorted((v, k) for s, v, k in self._marks if s == shndx and start <= v < start + size)
+
     def cell(self, symbol: str) -> tuple:
         """(the symbol's bytes, its section index, its address or section offset)."""
         syms = [s for s in self.symbols() if s["name"] == symbol and 0 < s["shndx"] < 0xFF00]
@@ -301,6 +309,25 @@ def extract(pkg: str, col: str, tier: str) -> dict:
         return dict(symbol=symbol, src=ilk.rel(prog, src), pkg=prog.name, col=col, tier=tier, words=words, lines=lines,
                     dis=dis, sha=hashlib.sha256(cell).hexdigest(), cell_hash=ilk.cell_hash(prog, column, tier),
                     tools=f"{tools.get('as')}; {tools.get('gcc')}")
+
+
+def built_words(prog, cells) -> dict:
+    """The machine words of assembly cells as ilk builds them: {(col, tier): (words, kinds)} for each (col, tier) in
+    `cells`, one build for all. `kinds` is a string of "x" (code) and "d" (data), from the library's mapping symbols
+    (all "x" when it has none). This is what `ilk list` (ilk/mc/mclist.py) writes listings from; the words are step 2
+    of `extract`, so they are the ones a proof is about. ELF only (an AArch64 Linux host)."""
+    sys.path.insert(0, str(HERE))
+    import ilk
+    out = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        libs = ilk.write_build(prog, ilk.effective(prog, ilk.binding(prog, ilk.load_ledger(prog))), Path(tmp) / "build")
+        elf = Elf(libs["cpu"])
+        for col, tier in cells:
+            cell, shndx, start = elf.cell(f"ilk_{col}__{tier}")
+            marks = elf.marks(shndx, start, len(cell))
+            kinds = "".join(next((k for a, k in reversed(marks) if a <= start + 4 * i), "x") for i in range(len(cell) // 4))
+            out[(col, tier)] = ([int.from_bytes(cell[i:i + 4], "little") for i in range(0, len(cell), 4)], kinds)
+    return out
 
 
 def lean_file(name: str, c: dict) -> str:

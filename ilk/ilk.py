@@ -45,7 +45,8 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
                  itself at run time. The build checks that file against the one coremltools wrote (OUT/weight.bin).
   impl/<tier>/README.md and other docs are ignored; a tier with no sources is declared but empty (e.g. ane).
   impl/<tier>/<col>.ilk.<isa>.htm is the cell's machine-code listing (design: proto/notes/ilk-mc-listing-design.md;
-                 not read yet, and in neither hash).
+                 written by `ilk list`, read by `ilk words`; in neither hash). The file format and the A64 table
+                 (ilk/mc/a64.toml) are documented in ilk/mc/mclist.py.
   demo/<name>.c  a native demo program: `ilk build` compiles it against the platform's libraries into
                  bin/<platform>/<name>. demo/<name>.sh and demo/<name>.py are demos the runner starts by name.
   bin/<folder>/  one published build, named <os>-<arch>-<CPU build> for browsing: macos for darwin, then each
@@ -73,13 +74,20 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
   ilk.py across  PKG SENTENCE         a lens: each column of a sentence with its law, evidence and implementations
   ilk.py check   PKG [--col C] [--fresh] the glossing checker: every implementation against its \\law, over its \\ev
   ilk.py build   PKG                  publish bin/<platform>/ (libraries, demo programs) from checked cells only
-  ilk.py prove   PKG [--col C]        run Lean on laws/<col>.ilk.lean + impl/<tier>/<col>.ilk.lean (ilk/lean library); no ledger
+  ilk.py prove   PKG [--col C]        run Lean on laws/<col>.ilk.lean + impl/<tier>/<col>.ilk.lean (ilk/lean library); records the proof in the ledger beside the package
+  ilk.py status  PKG                  the highest label each cell, proof and law has earned, and what is missing; reads only (ilk/labels.toml)
+  ilk.py bounded PKG --col C --tier T --domain TEXT --count N --artifact PATH   record `bounded` evidence (labels.py)
   ilk.py ratify  PKG --col C[,C2]     run the machine gates of lean/RATIFY.md on laws/<col>.ilk.lean, check the agent artifacts in
                                       laws/<col>.ratify/, record <pkg>:<col>/law@ratify; on a pass write MANIFEST and the status line
   ilk.py cap     PKG                  static cage lint of every CPU-tier assembly cell (objdump; AArch64, x86-64)
   ilk.py bud     PKG                  measure every \\bud workload warm; compare with the budget
   ilk.py profile PKG ID...            a lens: time every bound cell inside real decisions (golden item ids)
   ilk.py merge   PKG LEDGER           keep another machine's evidence: its records for its platforms, when newer
+  ilk.py list    PKG [--col C] [--tier T]  write each assembly cell's machine-code listing (<col>.ilk.a64.htm, beside the
+                                      cell) from ilk's built library, keeping the notes and annotations already in it;
+                                      an AArch64 Linux host (reads the ELF). Default tiers: those with an ISA table (aarch64)
+  ilk.py words   LISTING [--kinds]    a listing's machine words, one hex word per line (the reverse of list); a line the
+                                      subset refuses stops it with file:line
   ilk.py migrate PKG [--dry-run]      give bin/ folders published before platform.toml their manifest and readable name
 All commands take `--target T`. check, cap, bud and profile build into build/<NAME>/scratch/; only build writes bin/.
 
@@ -2338,9 +2346,15 @@ def cmd_check(prog, only=None, fresh=False):
             if end_to_end(c):                        # end-to-end evidence holds for one unit, per platform
                 prev = led["cells"].get(key, {}).get("units", {})
                 rec["units"] = {**prev, platform_name(prog): unit}
+            if "bounded" in led["cells"].get(key, {}):   # earned by `ilk bounded`; valid while its hash is the cell's
+                rec["bounded"] = led["cells"][key]["bounded"]
             led["cells"][key] = rec
-            print(f"{'PASS' if not fails else 'FAIL'} {key:34s} {cases:5d} cases  worst excess over tol {worst:+.2e}"
-                  f"  ({time.time() - t0:.1f}s)")
+            import labels
+            pk = led["cells"].get(labels.proof_key(prog.path, c.name, tier))
+            top, missing, note = labels.earn_cell(rec if not fails else None, h, labels.proof_earns(prog.path, c.name, tier, pk)[0],
+                                                  (pk or {}).get("law_label", "draft"))
+            print(f"{'FAIL' if fails else top:10s} {key:34s} {cases:5d} cases  worst excess over tol {worst:+.2e}"
+                  f"  ({time.time() - t0:.1f}s)" + ("" if fails else f"  missing: {', '.join(missing)}"))
             for f in fails[:3]:
                 print(f"     {f}")
     if only is None:                          # a full check forgets cells whose implementation no longer exists
@@ -2503,6 +2517,57 @@ def _newest(cells: dict, scope: tuple) -> str:
     return max((v.get("checked", "") for k, v in cells.items() if _scope(k) == scope), default="")
 
 
+def cmd_list(prog, cols=None, tiers=None):
+    """Write the machine-code listing of each assembly cell of a tier that has an ISA table (ilk/mc/mclist.py TIER_ISA),
+    from the library this build produces (a64cell.built_words), beside the cell's source. An existing listing's notes
+    and annotations stay with their words (mclist.carry); one the subset refuses stops the command with file:line."""
+    import platform
+    sys.path.insert(0, str(HERE))
+    sys.path.insert(0, str(HERE / "mc"))
+    import a64cell
+    import mclist
+    if sys.platform != "linux" or platform.machine() not in ("aarch64", "arm64"):
+        die("list: reads the AArch64 ELF library of this host's build; run it on an AArch64 Linux host")
+    bad = [t for t in (tiers or []) if t not in mclist.TIER_ISA]
+    if bad:
+        die(f"list: no ISA table for tier {', '.join(bad)} (tiers with one: {', '.join(mclist.TIER_ISA)})")
+    want = tiers or list(mclist.TIER_ISA)
+    cells = [(c, t, c.impl(t)) for c in prog.columns if cols is None or c.name in cols for t in want
+             if c.impl(t) and c.impl(t).kind == "asm"]
+    if not cells:
+        die(f"list: no assembly cell in {', '.join(want)}" + (f" for column {', '.join(cols)}" if cols else ""))
+    os.nice(10)                                   # a light build, kept out of the way of the desk it runs on
+    words = a64cell.built_words(prog, [(c.name, t) for c, t, _ in cells])
+    rc = 0
+    for c, t, imp in cells:
+        w, kinds = words[(c.name, t)]
+        path = imp.files[0].parent / f"{c.name}.ilk.{mclist.TIER_ISA[t]}.htm"
+        try:
+            changed, msgs = mclist.write_cell(path, f"ilk_{c.name}__{t}", w, kinds, mclist.TIER_ISA[t])
+        except mclist.ListingError as ex:
+            print(f"ilk: {ex}", file=sys.stderr)
+            rc = 1
+            continue
+        print(f"{rel(prog, path)}: {len(w)} words ({kinds.count('d')} data), {'written' if changed else 'unchanged'}")
+        for m in msgs:
+            print(f"  carried: {m}")
+    return rc
+
+
+def cmd_words(path: str, kinds: bool = False):
+    """A listing's words, one hex word per line: the reverse direction of `list`."""
+    sys.path.insert(0, str(HERE / "mc"))
+    import mclist
+    try:
+        lst = mclist.read_file(path)
+    except mclist.ListingError as ex:
+        print(f"ilk: {ex}", file=sys.stderr)
+        return 1
+    for w, k in zip(lst.words, lst.kinds):
+        print(f"{w:08x} {k}" if kinds else f"{w:08x}")
+    return 0
+
+
 def cmd_merge(prog, other: str):
     """Bring another machine's evidence into this ledger: its records for platforms other than this host's (keys
     end in @<os>-<arch>), its toolchain pins, its bud measurements and its history. This host's records are never
@@ -2577,11 +2642,21 @@ def main(argv):
         sys.path.insert(0, str(HERE))
         import prove
         return prove.run(path, argv[argv.index("--col") + 1].split(",") if "--col" in argv else None)
+    if cmd == "status":  # reads the ledger and the files; runs nothing
+        sys.path.insert(0, str(HERE))
+        import labels
+        return labels.run_status(path)
+    if cmd == "bounded":
+        sys.path.insert(0, str(HERE))
+        import labels
+        return labels.run_bounded(path, argv)
     if cmd == "ratify":  # laws need no spec.ilk to be gated; the ledger beside the package is the only state
         sys.path.insert(0, str(HERE))
         import ratify
         cols = argv[argv.index("--col") + 1].split(",") if "--col" in argv else None
         return ratify.run(path, cols, sys.modules[__name__])
+    if cmd == "words":   # a listing is a file, not a package
+        return cmd_words(path, "--kinds" in argv)
     prog = parse(path)
     errs = align(prog)
     errs += [] if errs else routing_lint(prog)
@@ -2609,6 +2684,9 @@ def main(argv):
         return cmd_profile(prog, argv[3:])
     if cmd == "merge":
         return cmd_merge(prog, argv[3])
+    if cmd == "list":
+        return cmd_list(prog, argv[argv.index("--col") + 1].split(",") if "--col" in argv else None,
+                        argv[argv.index("--tier") + 1].split(",") if "--tier" in argv else None)
     if cmd == "migrate":
         return cmd_migrate(prog, "--dry-run" in argv)
     if cmd == "bud":

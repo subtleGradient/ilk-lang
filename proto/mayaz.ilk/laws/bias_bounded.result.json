@@ -1,0 +1,38 @@
+{
+ "kind": "bounded",
+ "cell": "mayaz:bias/aarch64",
+ "platform": "darwin-arm64",
+ "cell_hash": "ade5b4c46ffb9b9e",
+ "domain": "Lq=4; ld in {4,5,8}; L in 0..4; seg in {-1,0,1,2}^L; L<=3: pos in 0..130 every value; L=4: pos in Q^4, Q={0,1,2,3,31,32,33,62,63,64,65,66,67,96,127,128,129,130}",
+ "checks": [
+  "output == C port of maskBias (verified against NumPy mask_bias)",
+  "guard bytes around bg bl pos seg",
+  "padding columns Lq..ld-1 untouched",
+  "alt stack below 8*Lq scratch and above entry SP untouched",
+  "SP, x18, x19-x29, d8-d15 preserved"
+ ],
+ "cases": 513080343,
+ "seconds_harness": 169.8,
+ "seconds_wall": 169.8,
+ "mutants_caught": [
+  "window 63",
+  "clobber x19",
+  "clobber d8",
+  "stack write below scratch",
+  "write before bg"
+ ],
+ "port_check_cases": 436,
+ "toolchain": {
+  "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "glslc": null,
+  "kernel": "27.0.0",
+  "host": "t8132 aarch64 arm64",
+  "python": "3.14.10",
+  "metal": "macOS 27.0.1 runtime compiler, MSL 3.1, safe math",
+  "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "ilk.py": "4c88907759605c54"
+ }
+}

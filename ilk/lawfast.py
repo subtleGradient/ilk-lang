@@ -132,11 +132,14 @@ def cmd_quick(prog, only, tiers):
             was = led.get("toolchains", {}).get(rec.get("toolchain"), {})
             if rec.get("status") == "pass" and rec.get("hash") == h and verdict_pin(was) == verdict_pin(ilk.toolchain()):
                 counts["reused"] += 1
+                import labels
+                top, missing, _n = labels.earn_cell(rec, h)
+                print(f"REUSED {key:28s} earns (from ilk check's record): {labels.describe(top, missing)}")
                 continue                                   # EVIDENCE, reused: ilk check judged exactly this
             pk = f"{key}#{h}#{pin}"
             if pk in partial and partial[pk]["status"] == "pass":
                 counts["partial-cached"] += 1
-                print(f"PARTIAL pass (cached) {key:28s} pending: {', '.join(partial[pk]['pending'])}")
+                print(f"PARTIAL pass (cached) {key:28s} earns nothing new (partial) · pending: {', '.join(partial[pk]['pending'])}")
                 continue
             if ns is None or ns.get("__home__") != c.home:    # law helpers belong to the contract's package
                 ns = dict(ilk.law_namespace(c.home), __home__=c.home)
@@ -172,7 +175,7 @@ def cmd_quick(prog, only, tiers):
                            "at": time.strftime("%Y-%m-%d %H:%M:%S")}
             counts["partial-pass" if status == "pass" else "fail"] += 1
             rc |= bool(fails)
-            print(f"PARTIAL {status:4s} {key:28s} {time.perf_counter() - t0:5.2f}s (build {tb:.2f}s) ran: {'; '.join(ran)}"
+            print(f"PARTIAL {status:4s} (earns nothing: partial) {key:28s} {time.perf_counter() - t0:5.2f}s (build {tb:.2f}s) ran: {'; '.join(ran)}"
                   + (f" · pending: {', '.join(pending)}" if pending else ""))
             for f in fails[:3]:
                 print(f"     {f}")
