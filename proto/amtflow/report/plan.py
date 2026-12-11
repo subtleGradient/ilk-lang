@@ -292,6 +292,7 @@ def queue_m0():
 # tensor fluid." M0 (Navier-Stokes with our Re) is held (a scheduling hold, not an exclusion; finished data is kept);
 # his elastic medium M3e (A-006, elastic/m3e.py with the campaign's unmodified run.py) goes first on both hosts; M1, M1b
 # and M2 (his viscosity laws) stay, after M3e.
+CAKE_RUNS_M3E = False                  # set True once elastic/m3e.py runs on MPS (its energy sum calls .double())
 M3E = ("M3e", "R1", "A2")
 M3E_A1 = ("M3e", "R1", "A1")           # the speed pair: n, p at Gamma = h/M beside A2 (stress test; void if det C < 1 on > 0.1 % of the volume)
 M3E_NOTE = ("A1 is outside his compliance law (the wall speed exceeds v_s): a stress test, not a result. A run whose det C "
@@ -363,6 +364,8 @@ def queue():
     C = (m3e_control_set(144, "cake") + m3e_swaps(144, "cake", seed=0)
          + [m3e_item(ic, M3E, 144, 0, host="cake", tier="refine", block="m3e-lobe", why="lobe combination at 144") for ic in H1B_SET + TOPOLOGY]
          + [m3e_item(ic, M3E_A1, 144, 0, host="cake", tier="refine", block="m3e-speed", why="speed pair at 144 (stress test)") for ic in ("n", "p")])
+    if not CAKE_RUNS_M3E:                      # elastic/m3e.py needs float64 sums that MPS lacks (2026-12-11): all of M3e on tosh
+        C = [dict(x, host="tosh") for x in C]
     gates = [x for x in old if x["category"] == "gate"]
     rest, seen, out = [], set(), []
     for x in old:
