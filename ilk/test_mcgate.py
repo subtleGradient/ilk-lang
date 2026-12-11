@@ -53,6 +53,15 @@ def fixture(dest: Path, ledger: bool = False) -> Path:
     return dest / "mayaz.ilk"
 
 
+def scratch() -> Path:
+    """proto/build, made if missing: every temporary package lives here, inside the repository, because a64cell names
+    files relative to the repository and refuses one outside it. (Falling back to /tmp when proto/build was absent made
+    the first run in a fresh worktree fail: task-ilk-mcgate-flaky.)"""
+    d = PROTO / "build"
+    d.mkdir(exist_ok=True)
+    return d
+
+
 def bias(prog):
     return next(c for c in prog.columns if c.name == "bias")
 
@@ -72,7 +81,7 @@ class Gen(unittest.TestCase):
 class ListingOnly(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = Path(tempfile.mkdtemp(prefix="ilk-mcgate-", dir=PROTO / "build" if (PROTO / "build").is_dir() else None))
+        cls.tmp = Path(tempfile.mkdtemp(prefix="ilk-mcgate-", dir=scratch()))
         cls.pkg = fixture(cls.tmp / "fx")
 
     @classmethod
@@ -165,7 +174,7 @@ class Gate(unittest.TestCase):
     """The gate on the real package, with bias.s edited in a copy."""
 
     def drift(self, edit):
-        with tempfile.TemporaryDirectory(dir=PROTO / "build" if (PROTO / "build").is_dir() else None) as t:
+        with tempfile.TemporaryDirectory(dir=scratch()) as t:
             pkg = fixture(Path(t) / "fx")
             shutil.copy(PROTO / "mayaz.ilk/impl/aarch64/bias.s", pkg / "impl/aarch64/bias.s")
             s = pkg / "impl/aarch64/bias.s"
@@ -190,7 +199,7 @@ class Gate(unittest.TestCase):
         self.assertEqual(self.drift(edit), [])
 
     def test_build_refuses(self):
-        with tempfile.TemporaryDirectory(dir=PROTO / "build" if (PROTO / "build").is_dir() else None) as t:
+        with tempfile.TemporaryDirectory(dir=scratch()) as t:
             pkg = fixture(Path(t) / "fx")
             shutil.copy(PROTO / "mayaz.ilk/impl/aarch64/bias.s", pkg / "impl/aarch64/bias.s")
             s = pkg / "impl/aarch64/bias.s"
@@ -212,7 +221,7 @@ class Gate(unittest.TestCase):
     def test_prove_refuses(self):
         """prove's gate (prove.listing_gate) refuses the same drift before Lean runs."""
         import prove
-        with tempfile.TemporaryDirectory(dir=PROTO / "build" if (PROTO / "build").is_dir() else None) as t:
+        with tempfile.TemporaryDirectory(dir=scratch()) as t:
             pkg = fixture(Path(t) / "fx")
             s = pkg / "impl/aarch64/bias.s"
             s.write_text((PROTO / "mayaz.ilk/impl/aarch64/bias.s").read_text().replace("lsl     x6, x5, #3", "lsl     x6, x5, #4", 1))
