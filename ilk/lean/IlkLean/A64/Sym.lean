@@ -110,6 +110,10 @@ theorem mem_setX (s : State) (r : BitVec 5) (v : BitVec 64) : (s.setX r v).mem =
   by_cases h : r.toNat < 31
   · simp only [State.setX, h, ↓reduceIte]
   · simp only [State.setX, h, ↓reduceIte]
+theorem mem_setXSP (s : State) (r : BitVec 5) (v : BitVec 64) : (s.setXSP r v).mem = s.mem := by
+  by_cases h : r.toNat < 31
+  · simp only [State.setXSP, h, ↓reduceIte]
+  · simp only [State.setXSP, h, ↓reduceIte]
 theorem mem_setSP (s : State) (v : BitVec 64) : (s.setSP v).mem = s.mem := rfl
 theorem mem_setPC (s : State) (v : BitVec 64) : (s.setPC v).mem = s.mem := rfl
 theorem mem_setFlags (s : State) (f : Flags) : (s.setFlags f).mem = s.mem := rfl
@@ -124,6 +128,13 @@ theorem x_setX (s : State) (r : BitVec 5) (v : BitVec 64) (i : Fin 31) :
   · simp only [State.setX, h, ↓reduceIte]
   · have hne : i.val ≠ r.toNat := by omega
     simp only [State.setX, h, ↓reduceIte, hne]
+theorem x_setXSP (s : State) (r : BitVec 5) (v : BitVec 64) (i : Fin 31) :
+    (s.setXSP r v).x i = if i.val = r.toNat then v else s.x i := by
+  have hi := i.isLt
+  by_cases h : r.toNat < 31
+  · simp only [State.setXSP, h, ↓reduceIte]
+  · have hne : i.val ≠ r.toNat := by omega
+    simp only [State.setXSP, h, ↓reduceIte, hne]
 theorem x_setSP (s : State) (v : BitVec 64) : (s.setSP v).x = s.x := rfl
 theorem x_setPC (s : State) (v : BitVec 64) : (s.setPC v).x = s.x := rfl
 theorem x_setFlags (s : State) (f : Flags) : (s.setFlags f).x = s.x := rfl
@@ -135,6 +146,10 @@ theorem v_setX (s : State) (r : BitVec 5) (v : BitVec 64) : (s.setX r v).v = s.v
   by_cases h : r.toNat < 31
   · simp only [State.setX, h, ↓reduceIte]
   · simp only [State.setX, h, ↓reduceIte]
+theorem v_setXSP (s : State) (r : BitVec 5) (v : BitVec 64) : (s.setXSP r v).v = s.v := by
+  by_cases h : r.toNat < 31
+  · simp only [State.setXSP, h, ↓reduceIte]
+  · simp only [State.setXSP, h, ↓reduceIte]
 theorem v_setSP (s : State) (v : BitVec 64) : (s.setSP v).v = s.v := rfl
 theorem v_setPC (s : State) (v : BitVec 64) : (s.setPC v).v = s.v := rfl
 theorem v_setFlags (s : State) (f : Flags) : (s.setFlags f).v = s.v := rfl
