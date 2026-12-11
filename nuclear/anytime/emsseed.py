@@ -175,6 +175,9 @@ def descend(torch, model, n, count, args, device):
     u = u - u.mean(1, keepdim=True)
     for _ in range(args.descent):
         u = (u - args.eta * force(torch, model, u)[1]).detach()                       # Eq. 6
+        if args.heat:                                                                # Eq. 7, at temperature `heat`
+            kick = torch.randn_like(u)
+            u = u + (2 * args.eta * args.heat) ** 0.5 * (kick - kick.mean(1, keepdim=True))
     return u, model(u).detach()
 
 
@@ -186,7 +189,18 @@ def sample(args):
     device = "cuda" if torch.cuda.is_available() else "cpu"
     counts = [n for n in range(4, 9) if n != args.holdout]
     data = diffseed.training_set(counts)
-    model, spread, log = train(torch, data, counts, args, device)
+    if args.model and args.model.exists():
+        saved = torch.load(args.model, map_location=device, weights_only=True)
+        if saved["counts"] != counts:
+            raise SystemExit("that model was trained for another held-out count")
+        spread, log = saved["spread"], saved["log"]
+        model = build(torch, counts, spread).to(device)
+        model.load_state_dict(saved["state"])
+        model.eval()
+    else:
+        model, spread, log = train(torch, data, counts, args, device)
+        if args.model:
+            torch.save(dict(state=model.state_dict(), spread=spread, log=log, counts=counts), args.model)
     trained = time.monotonic() - began
     u, energy = descend(torch, model, args.holdout, args.draws, args, device)
     # Keep BUDGET candidates by learned energy, skipping repeats of one shape: the energy costs no M05 evaluation.
@@ -205,7 +219,7 @@ def sample(args):
     kept += [int(i) for i in good if i not in set(kept)][:BUDGET - distinct]
     record = dict(holdout=args.holdout, train_counts=counts, n_train=len(data), spread=spread, device=device,
                   torch=torch.__version__, parameters=sum(p.numel() for p in model.parameters()), log=log,
-                  options={k: v for k, v in vars(args).items() if k not in ("out", "run")}, distinct=distinct,
+                  options={k: v for k, v in vars(args).items() if k not in ("out", "run", "model")}, distinct=distinct,
                   train_s=trained, wall_s=time.monotonic() - began, learned=energy[kept].tolist(),
                   nearest=np.percentile([diffseed.pair_signature(x[i])[0] for i in kept], [5, 50, 95]).tolist(),
                   samples=x[kept].tolist())
@@ -332,11 +346,12 @@ def main():
     sub = ap.add_subparsers(dest="run", required=True)
     p = sub.add_parser("sample")
     p.add_argument("--holdout", type=int, choices=COUNTS, required=True)
-    for name, value in dict(steps=3000, batch=128, descent=300, draws=4096, seed=0, align=1).items():
+    for name, value in dict(steps=3000, batch=128, descent=300, draws=4096, seed=0, align=0).items():
         p.add_argument(f"--{name}", type=int, default=value)
     # lam, beta: the paper's graph-colouring values. eta * lam = 0.2: each step closes a fifth of the gap.
-    for name, value in dict(lam=4.0, beta=1.0, lr=1e-3, eta=0.05, knock=1.0, repeat=0.05).items():
+    for name, value in dict(lam=4.0, beta=1.0, lr=1e-3, eta=0.05, knock=1.0, repeat=0.05, heat=0.3).items():
         p.add_argument(f"--{name}", type=float, default=value)
+    p.add_argument("--model", type=Path, help="trained weights: loaded when present, else written")
     p.add_argument("out", type=Path)
     p = sub.add_parser("screen")
     p.add_argument("--count", type=int, choices=COUNTS, required=True)

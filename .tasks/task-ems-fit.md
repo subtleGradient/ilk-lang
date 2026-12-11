@@ -41,5 +41,12 @@ Two tests, both with the control the paper leaves out:
   behind at either count. *Hurts* is the mirror image. Anything else is *no demonstrated difference*, which counts
   against EMS because the screen needs no model.
 
+## Method frozen after development (6 and 7 α only), before any M05 energy at 8 or 9 α
+
+`emsseed.py` defaults at this commit: the paper's pairing (no alignment), λ 4, β 1, 3,000 steps, 300 descent steps
+at η 0.05 with Langevin heat 0.3, seed 0, 4,096 draws cut to 128 by learned energy. One training seed. Heat was chosen
+because it was the lowest that filled 16 distinct starts at 7 α. At 7 α, `ems` hit 13/16 and `screen` 11/16
+(plain v3 starts on file: 5/8).
+
 Done when both tests are scored, the report says where EMS fits and where it doesn't (with the reason for each area
 considered), and any follow-up worth doing is its own task.
