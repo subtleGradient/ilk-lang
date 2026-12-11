@@ -5,9 +5,146 @@
  "cell_hash": "9ca31c7d4a23c022",
  "domain": "A: t = 1797000000 and every c in 0..2^17; B: c = 3 and every t in 0..2^24 and in 1797000000..1797000000+2^24; C: every t in {0..99, 10^j-1, 10^j, 10^j+1 (j=1..19), 2^j-1, 2^j, 2^j+1 (j=1..63), 2^64-1} x every c in {0..99, 10^j-1, 10^j, 10^j+1 (j=1..9), 2^j-1, 2^j, 2^j+1 (j=1..31)}, t and c read as unsigned 64-bit. Each case with its output against an unmapped page above, then below",
  "cases": 33761847,
- "seconds": 37.3,
+ "seconds": 33.8,
  "port_check_cases": 127,
- "mutants": {},
+ "mutants": {
+  "R1-copy-one-word-short": {
+   "why": "Copy loop stops one word short",
+   "edits": [
+    "cmp w10, #12 ⏎  -> cmp w10, #11 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'t': 0, 'c': 0}: o[:12]: 1/12 out of tolerance; first at (11,) got np.float64(-1.0) want np.float64(658698.0)",
+    "seconds": 2.2
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL output: t=1797000000 c=0 hi",
+    "seconds": 0.1
+   },
+   "predicted": null
+  },
+  "R2-time-digits-late": {
+   "why": "Time digits start one byte too late",
+   "edits": [
+    "mov x10, #24 ⏎  -> mov x10, #25 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'t': 0, 'c': 0}: o[:12]: 1/12 out of tolerance; first at (6,) got np.float64(573321264.0) want np.float64(573317680.0)",
+    "seconds": 2.6
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL output: t=1797000000 c=0 hi",
+    "seconds": 0.1
+   },
+   "predicted": null
+  },
+  "R3-count-one-digit-early": {
+   "why": "Count loop stops one digit early",
+   "edits": [
+    "cmp w10, #28 ⏎  -> cmp w10, #29 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 3 {'t': 0, 'c': 99999}: o[:12]: 1/12 out of tolerance; first at (7,) got np.float64(960051504.0) want np.float64(960051513.0)",
+    "seconds": 2.1
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL output: t=1797000000 c=10000 hi",
+    "seconds": 0.1
+   },
+   "predicted": null
+  },
+  "R4-32-bit-divide": {
+   "why": "32-bit divide on the time",
+   "edits": [
+    "L2: ⏎ udiv x13, x1, x12 ⏎  -> L2: ⏎ udiv w13, w1, w12 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 35 {'t': 9999999999, 'c': 0}: o[:12]: 4/12 out of tolerance; first at (3,) got np.float64(824322164.0) want np.float64(958539892.0)",
+    "seconds": 2.6
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL output: t=9999999999 c=0 hi",
+    "seconds": 33.7
+   },
+   "predicted": null
+  },
+  "R5-copy-paste-register": {
+   "why": "Copy-paste register in the count loop",
+   "edits": [
+    "mov x2, x13 ⏎  -> mov x1, x13 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 1 {'t': 0, 'c': 1}: o[:12]: 1/12 out of tolerance; first at (7,) got np.float64(825307441.0) want np.float64(808464432.0)",
+    "seconds": 2.7
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL output: t=1797000000 c=1 hi",
+    "seconds": 0.1
+   },
+   "predicted": null
+  },
+  "R6-chunk-size-decimal": {
+   "why": "Chunk size written in decimal",
+   "edits": [
+    ".word 0x0a0d3932 ⏎  -> .word 0x0a0d3134 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'t': 0, 'c': 0}: o[:12]: 1/12 out of tolerance; first at (0,) got np.float64(168636724.0) want np.float64(168638770.0)",
+    "seconds": 2.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL output: t=1797000000 c=0 hi",
+    "seconds": 0.1
+   },
+   "predicted": null
+  },
+  "R7-float-tidied": {
+   "why": "Float constant tidied (the first copy, after .word 0x7263733c, as the author's diff shows; the copy at byte 40 is left alone)",
+   "edits": [
+    ".word 0x7263733c ⏎ .float 0.23871006 ⏎  -> .word 0x7263733c ⏎ .float 0.2387101 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'t': 0, 'c': 0}: o[:12]: 1/12 out of tolerance; first at (2,) got np.float64(1047818348.0) want np.float64(1047818345.0)",
+    "seconds": 2.5
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL output: t=1797000000 c=0 hi",
+    "seconds": 0.1
+   },
+   "predicted": null
+  },
+  "R8-signed-divide": {
+   "why": "Signed divide for the time",
+   "edits": [
+    "L2: ⏎ udiv x13, x1, x12 ⏎  -> L2: ⏎ sdiv x13, x1, x12 ⏎ "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 2.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL output: t=9999999999999999999 c=0 hi",
+    "seconds": 33.2
+   },
+   "predicted": null
+  }
+ },
  "toolchain": {
   "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
   "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",

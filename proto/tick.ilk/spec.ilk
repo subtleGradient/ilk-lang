@@ -33,7 +33,7 @@
 
 -- col slots : in i32 tbl[n, 4] · out i32 cnt[1] · int n
 \in     how many of the first n slots are serving (mode 2); slot i is four u32 words, the mode first
-\law    cnt[:1] = (tbl[:n, 0] == 2).sum()
+\law    cnt[:1] = (tbl[:n, :1] == 2).sum(0)
 \ev     rand 40: n ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9, 15, 16, 17, 64, 1000, 65599, 65600}; tbl ~ ints(0, 3) · tol abs 0, rel 0
         rand 8: n ∈ {3, 100}; tbl ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0
 \cap    leaf · reads tbl · writes cnt · no syscalls, no globals · pre: 0 ≤ n < 2^31
