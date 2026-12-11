@@ -1,0 +1,6 @@
+out/loadgen
+out/trivial_server
+out/*.raw
+out/*.samples
+out/*.out
+out/*server.err
