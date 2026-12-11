@@ -16,7 +16,7 @@ PIN = "27c14e5c3bb73530"                     # ilk/bounded/float_cell.{h,py}: `f
 DOMAIN = ("L >= 1, ld >= c8 = ceil8(L), x apart from cs and sn. Every L in 1..40, ld in c8+{0..8,24}; every L in 1..600, ld = c8;"
           " x ~ N(0,1), cs, sn ~ U(-1,1). 262,144,000 outputs with |x| <= 8, subnormal x and near cancellation included, at drawn"
           " angles, at positions 0..511 and 32 wavelengths, and at uniform cs, sn; quarter turns of any finite words. Arrays "
-          "against an unmapped page above and below. Judged at \\ev's tolerance, abs 2e-6 + rel 1e-6")
+          "against an unmapped page above and below. Judged at \\ev's tolerance, abs 7e-7, where |x| is \\ev's; abs 1.2e-6 for |x| <= 8; quarter turns abs 2e-38")
 PORT = ["rand 40: L ∈ {1, 7, 8, 9, 33}; p ∈ {0, 1, 5}; ld = (L + 7) // 8 * 8 + p; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 1e-15, rel 6.1e-8"]
 PLANTED = {
     "seven-heads": {

@@ -5,9 +5,12 @@
 #include "ilk_softmax.glsl"
 #include "_prelude.glsl"
 layout(local_size_x = 32, local_size_y = 8, local_size_z = 1) in;
-// 32 columns x 8 interleaved row slices: max and sum meet in shared memory in a fixed order (deterministic)
+// 32 columns x 8 interleaved row slices: max and sum meet in shared memory in a fixed order (deterministic).
+// Every sum is Kahan's: a plain fp32 sum's error grows with M, 5 times the tolerance when two keys dominate 576.
+// `precise` keeps the compiler from simplifying the correction away.
 shared float red[8][32];
 shared float st[32];
+#define KAHAN(sum, lost, x) { precise float y_ = (x) - lost; precise float t_ = sum + y_; lost = (t_ - sum) - y_; sum = t_; }
 
 void main() {
   const int cx = int(gl_LocalInvocationID.x), ry = int(gl_LocalInvocationID.y);
@@ -20,10 +23,10 @@ void main() {
   if (ry == 0) { float t = red[0][cx]; for (int q = 1; q < 8; q++) t = max(t, red[q][cx]); st[cx] = t; }
   barrier();
   const float cm = st[cx];
-  float sum = 0.0;
-  if (on) for (int m = ry; m < pc.M; m += 8) { const float e = exp_neg(pc.s.v[m * pc.ld + l] - cm); pc.s.v[m * pc.ld + l] = e; sum += e; }
+  precise float sum = 0.0, lost = 0.0;
+  if (on) for (int m = ry; m < pc.M; m += 8) { const float e = exp_neg(pc.s.v[m * pc.ld + l] - cm); pc.s.v[m * pc.ld + l] = e; KAHAN(sum, lost, e) }
   barrier();
   red[ry][cx] = sum;
   barrier();
-  if (ry == 0 && on) { float t = 0.0; for (int q = 0; q < 8; q++) t += red[q][cx]; pc.r.v[l] = 1.0 / t; }
+  if (ry == 0 && on) { precise float t = 0.0, c = 0.0; for (int q = 0; q < 8; q++) { KAHAN(t, c, red[q][cx]) } pc.r.v[l] = 1.0 / t; }
 }

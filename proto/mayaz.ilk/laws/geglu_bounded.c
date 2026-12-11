@@ -2,7 +2,7 @@
    geglu_bounded.py states the domain in the record). Contract: L >= 1, ld >= c4 = ceil4(L), g apart from gu, gu finite.
    g and gu end with their last row's column c4; columns L..c4 may hold anything, before and after; c4..ld of g stay.
    Reference in double: 0.5 a erfc(-a / sqrt 2) b, with a = gu[j] and b = gu[j + 384].
-   |b| <= 128 (\ev: N(0, 30)), and |a b| < FLT_MAX: the tolerance has an absolute part, which means nothing for larger b.
+   |b| <= 128 (\ev: N(0, 30)), and |a b| < FLT_MAX: the tolerance's absolute part is the clamped tail's times 128, too small for larger b.
      A  every L in 1..40, ld in c4 + {0..5, 16, 17}, gu ~ N(0, 3), N(0, 10) or N(0, 30); hi and lo
      B  every L in 1..600, ld = c4, the same words
      C  every finite float32 once as a, b uniform in [-128, 128], of any size below that, or 0 (L = ld = 512)
@@ -16,11 +16,11 @@ void ilk_geglu__ref(float *g, const float *gu, long L, long ld) {
   for (long j = 0; j < 384; j++) for (long l = 0; l < L; l++) g[j * ld + l] = (float)law(gu[j * ld + l], gu[(j + 384) * ld + l]);
 }
 
-enum { POS, NEAR0, N1, N2, N3, N4, N5, TAIL };           /* today's tolerance is one for all: abs 3e-6, rel 3e-6 */
-const bin_t bins[] = {                                   /* proposed: gelu's, and 128 times its clamped tail */
-  {"a >= 0", 3e-6, 3e-6, 3e-36, 6e-7},      {"a in [-1, 0)", 3e-6, 3e-6, 3e-36, 6e-7},  {"a in [-2, -1)", 3e-6, 3e-6, 3e-36, 8.5e-7},
-  {"a in [-4, -2)", 3e-6, 3e-6, 3e-36, 2.1e-6}, {"a in [-6, -4)", 3e-6, 3e-6, 3e-36, 4.3e-6}, {"a in [-8, -6)", 3e-6, 3e-6, 3e-36, 6.6e-6},
-  {"a in [-10, -8)", 3e-6, 3e-6, 3e-36, 9e-6}, {"a < -10", 3e-6, 3e-6, 1.3e-35, 1.5e-5}};
+enum { POS, NEAR0, N1, N2, N3, N4, N5, TAIL };           
+const bin_t bins[] = {                                   /* gelu's, and 128 times its clamped tail */
+  {"a >= 0", 3e-36, 6e-7, 3e-36, 6e-7},      {"a in [-1, 0)", 3e-36, 6e-7, 3e-36, 6e-7},  {"a in [-2, -1)", 3e-36, 8.5e-7, 3e-36, 8.5e-7},
+  {"a in [-4, -2)", 3e-36, 2.1e-6, 3e-36, 2.1e-6}, {"a in [-6, -4)", 3e-36, 4.3e-6, 3e-36, 4.3e-6}, {"a in [-8, -6)", 3e-36, 6.6e-6, 3e-36, 6.6e-6},
+  {"a in [-10, -8)", 3e-36, 9e-6, 3e-36, 9e-6}, {"a < -10", 1.3e-35, 1.5e-5, 1.3e-35, 1.5e-5}};
 const int NBINS = 8;
 static inline int bin(float x) {
   return x >= 0 ? POS : x >= -1 ? NEAR0 : x >= -2 ? N1 : x >= -4 ? N2 : x >= -6 ? N3 : x >= -8 ? N4 : x >= -10 ? N5 : TAIL;
