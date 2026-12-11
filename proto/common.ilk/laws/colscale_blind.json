@@ -1,0 +1,43 @@
+{
+ "r-rewind-hoisted": {
+  "why": "1: the rewind of r is moved out of the row loop",
+  "expect": ["caught", "caught"],
+  "edits": [["movz f\nL1:\nmadd g f e F\nadd g a g\norr h F b\nmovz i\n", "movz f\norr h F b\nL1:\nmadd g f e F\nadd g a g\nmovz i\n"]]
+ },
+ "row-gap-from-L": {
+  "why": "2: no multiply; each row ends by skipping ld - L floats, though the column loop has moved ceil16(L)",
+  "expect": ["caught", "caught"],
+  "edits": [["ubfm e e 62 61\nmovz f\nL1:\nmadd g f e F\nadd g a g\norr h F b\n", ".i cb030084\nubfm e e 62 61\nmovz f\norr g F a\nL1:\norr h F b\n"],
+            ["b.c lt L2\nadd.i f f 1\n", "b.c lt L2\nadd g g e\nadd.i f f 1\n"]]
+ },
+ "full-blocks-only": {
+  "why": "3: the column loop goes on only if a whole step still fits, and nothing handles the rest",
+  "expect": ["caught", "caught"],
+  "edits": [["add.i i i 16\nsubs F i d\nb.c lt L2\n", "add.i i i 16\nadd.i j i 16\nsubs F j d\nb.c le L2\n"]]
+ },
+ "inclusive-bound": {
+  "why": "4: the column loop ends on <= instead of <",
+  "expect": ["caught", "caught"],
+  "edits": [["subs F i d\nb.c lt L2\n", "subs F i d\nb.c le L2\n"]]
+ },
+ "counter-in-bytes": {
+  "why": "5: the column counter steps by 64 (bytes) but is compared with L (floats)",
+  "expect": ["caught", "caught"],
+  "edits": [["add.i i i 16\n", "add.i i i 64\n"]]
+ },
+ "ld4-for-four-registers": {
+  "why": "6: LD4, which de-interleaves, loads r instead of LD1",
+  "expect": ["caught", "caught"],
+  "edits": [["ld1.p.4s 2 e h F\n", ".i 4cdf08e4\n"]]
+ },
+ "callee-saved-vectors": {
+  "why": "7: r is loaded into v8 to v11, whose low halves are callee-saved",
+  "expect": ["slips", "caught"],
+  "edits": [["ld1.p.4s 2 e h F\nfmul.4s a a e\nfmul.4s b b f\nfmul.4s c c g\nfmul.4s d d h\n", "ld1.p.4s 2 i h F\nfmul.4s a a i\nfmul.4s b b j\nfmul.4s c c k\nfmul.4s d d l\n"]]
+ },
+ "rows-counted-by-L": {
+  "why": "8: the row loop counts to L instead of R",
+  "expect": ["caught", "caught"],
+  "edits": [["subs F f c\n", "subs F f d\n"]]
+ }
+}
