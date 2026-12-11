@@ -50,7 +50,7 @@
         rand 8: M ∈ {2, 8, 300}; L ∈ {17, 96}; ld = (L + 15) // 16 * 16; s ~ U(-2, 0) · tol abs 0, rel 6e-7
         rand 4: M ∈ {576, 4096}; L ∈ {17, 96}; ld = (L + 15) // 16 * 16; s ~ U(-134217766, -134217751.98) · tol abs 0, rel 4e-7
 \bud    M=96 L=96 · M=576 L=576
-\cap    leaf · rewrites s in place · writes r · no syscalls, no globals · saves d8-d11 (AAPCS64)
+\cap    leaf · rewrites s in place · writes r · no syscalls, no globals · saves d8-d15 (AAPCS64)
         pre: M ≥ 1 (aarch64 returns at M = 0 or L = 0) · pre (aarch64): ld ≥ ceil16(L); writes columns to ceil16(L)
         labeled approximation: a masked key's weight is exp(-87.33654) ≈ 1.2e-38 relative to the best key, not 0
 

@@ -1,6 +1,6 @@
 # ilk/mc/a64.toml: the A64 encoding table behind the machine-code listings (.ilk.a64.htm).
 # Design: proto/notes/ilk-mc-listing-design.md (section 9). Seeded 2026-12-09 from the prototype table
-# (proto/notes/ilk-mc-listing/a64_proto.py): the 64 encodings the eight non-AMX aarch64 cells use; `svc` was added later. The roundtrip task
+# (proto/notes/ilk-mc-listing/a64_proto.py): the 64 encodings the eight non-AMX aarch64 cells use; `svc`, and `fcvtl` and `fcvtn` (softmax, 2026-12-11), were added later. The roundtrip task
 # extends it; the viewer (ilk/mc/ilk-mc.js) and `ilk` both interpret it with no per-instruction code.
 #
 # [[op]]  one encoding.
@@ -663,6 +663,32 @@ class = "vfp"
 arm = "FDIV_asimdsame_only"
 undef = ["q=0 s=1"]
 asm = ["=> fdiv {d}.{T}, {n}.{T}, {m}.{T}"]
+
+[[op]]
+name = "fcvtl"
+pat = "0 q 0011100 s 100001 011110 nnnnn ddddd"
+f = "q:Q s:U d:V n:V"
+class = "vfp"
+arm = "FCVTL_asimdmisc_L"
+asm = [
+  "s=1 q=0 => fcvtl {d}.2d, {n}.2s",
+  "s=1 q=1 => fcvtl2 {d}.2d, {n}.4s",
+  "s=0 q=0 => fcvtl {d}.4s, {n}.4h",
+  "s=0 q=1 => fcvtl2 {d}.4s, {n}.8h",
+]
+
+[[op]]
+name = "fcvtn"
+pat = "0 q 0011100 s 100001 011010 nnnnn ddddd"
+f = "q:Q s:U d:V n:V"
+class = "vfp"
+arm = "FCVTN_asimdmisc_N"
+asm = [
+  "s=1 q=0 => fcvtn {d}.2s, {n}.2d",
+  "s=1 q=1 => fcvtn2 {d}.4s, {n}.2d",
+  "s=0 q=0 => fcvtn {d}.4h, {n}.4s",
+  "s=0 q=1 => fcvtn2 {d}.8h, {n}.4s",
+]
 
 [[op]]
 name = "fmax"
