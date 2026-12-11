@@ -34,6 +34,8 @@ Sources: CM (Cavitation Mechanics), NG (Nuclear Geometry), PP (Preprint), CS (Ch
 | H24 | no radiation at | j₀(kR) = 0 (leptons); one Neumann lobe alone "has an open Keller-Miksis radiation valve … and cannot exist in isolation" | CM l.590–612 | HIS, shown for a wave **inside** R |
 | H25 | unknotted loops | "eventually relax", said of the muon; the electron, also unknotted, is its relaxed end state | CM l.946, l.965 | HIS |
 | H26 | healing | no rate law for α_s recovering; α_s is a function of the local state, so it heals at once when the load drops | — | SILENT; HIS-R |
+| H28 | inertia of a wave | a propagating transverse wave couples "to dynamic shear inertia ρ_dyn = αρ_τ" and travels at c = √(μ_s/ρ_dyn); medium "trapped in a closed circulation loop" has inertia ρ_τ and speed v_s | CM l.167 | HIS. For a wave circling a cavity he does not say which applies |
+| H29 | the wave's frequency | Ω = c/r_c with K = 1/r_c; but the electron's root is kR = π at R = r_c, so Ω = πc/r_c | CM l.117, l.584–596 | CONTRA by a factor π |
 | H27 | tube radius | r_c for a particle; r_t = r_c/√3 for the trefoil's tube | CM l.262; NG l.306 | HIS |
 
 ### Corrections to the plan
@@ -77,3 +79,7 @@ Sources: CM (Cavitation Mechanics), NG (Nuclear Geometry), PP (Preprint), CS (Ch
 | What does the medium do at α_s = 0: no viscosity (H13), infinite viscosity (H14), infinite inertia (H12), or no stiffness (H15, H16)? | all but H14, which can only couple the swirl more strongly |
 | Which pressure holds the cavity open: spin against P_c (H17, H19) or curvature against 2πP_p (H18)? | both |
 | Is μ_s = αP_c or 2αP_c (H22)? | 2αP_c |
+
+## 4. Amendments to the preregistration
+
+**CA-1 (2026-12-11 07:38 EST, rung 0w, before any 0w run).** Added variant **em**: shear waves with his inertia αρ_τ (H28), so that they travel at c, for the modes that are pure shear (cylinder along the axis, sphere toroidal), with constant moduli and with both profiles, all with relaxation. Reason: it is his statement about propagating waves, found after the freeze, and it can only help reading W. Its declared modes (m ≤ 3, l ≤ 2) count towards CQ2 like the others. Seen: no rung 0w result; of rung 0b only the progress line of two runs.
