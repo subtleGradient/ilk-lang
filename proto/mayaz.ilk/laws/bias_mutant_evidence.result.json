@@ -10,7 +10,7 @@
    "rand_cases_differing": 2,
    "rand": "caught",
    "bounded": "caught",
-   "bounded_seconds": 0.1,
+   "bounded_seconds": 0.3,
    "bounded_first_report": "FAIL bl value at (0,1): Lq=4 ld=4 L=2 pos=[64,0] seg=[0,0]"
   },
   "cmgt-window": {
@@ -20,7 +20,7 @@
    "rand_cases_differing": 2,
    "rand": "caught",
    "bounded": "caught",
-   "bounded_seconds": 0.1,
+   "bounded_seconds": 0.2,
    "bounded_first_report": "FAIL bl value at (0,1): Lq=4 ld=4 L=2 pos=[64,0] seg=[0,0]"
   },
   "cmgt-seg": {
@@ -30,8 +30,18 @@
    "rand_cases_differing": 5,
    "rand": "caught",
    "bounded": "caught",
-   "bounded_seconds": 0.1,
+   "bounded_seconds": 0.4,
    "bounded_first_report": "FAIL bg value at (0,1): Lq=4 ld=4 L=2 pos=[0,0] seg=[0,0]"
+  },
+  "no-frame": {
+   "mutation": "sub     sp, sp, x6 -> sub     x7, sp, x6; mov     x7, sp -> mov     x7, x7;         add     sp, sp, x6\n ->         mov     x6, x6\n",
+   "rand_cases": 6,
+   "witness_wrong_on": null,
+   "rand_cases_differing": 0,
+   "rand": "slips",
+   "bounded": "slips",
+   "bounded_seconds": 175.7,
+   "bounded_first_report": ""
   },
   "pos-low-byte": {
    "mutation": "movi    v28.4s, #4 -> movi    v28.4s, #4\n        movi    v27.4s, #0xff; ld1     {v5.4s}, [x15], #16 -> ld1     {v5.4s}, [x15], #16\n        and     v5.16b, v5.16b, v27.16b",
@@ -51,7 +61,7 @@
    "rand_cases_differing": 0,
    "rand": "slips",
    "bounded": "slips",
-   "bounded_seconds": 178.8,
+   "bounded_seconds": 172.3,
    "bounded_first_report": ""
   }
  }
