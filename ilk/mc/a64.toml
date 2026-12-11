@@ -14,8 +14,8 @@
 #          leaves out. `{l}` is field l written by its kind, `{l:filter}` by a filter (mclist.py FILTERS and ilk-mc.js, the
 #          same names). No two entries may read one text as different words: mclist.py refuses such a line, and
 #          test_mclist.py looks for one.
-#   undef  optional: conditions, any of which makes the word undefined in Arm's decode pseudocode though the diagram
-#          admits it. Such a word has no Arm spelling and is written `.inst`.
+#   undef  optional: conditions, any of which makes the word undefined or unpredictable in Arm's decode pseudocode though
+#          the diagram admits it (a load that overwrites the address it steps). It gets no spelling, only `.inst`.
 #   use    optional: "program" marks an instruction a whole program may use and a cell may not (a system call).
 #   arm    Arm's encoding id(s) (A64 ISA XML 2026-09), space separated. An entry covers one id, or several that differ
 #          only in a field the entry reads raw (`ld1`: one register-count opcode per id). The id is of the encoding
@@ -714,6 +714,7 @@ f = "F:Z t:R n:XS i:S p:U"
 class = "mem"
 arm = "LDUR_32_ldst_unscaled LDUR_64_ldst_unscaled LDR_32_ldst_immpost LDR_64_ldst_immpost LDR_32_ldst_immpre LDR_64_ldst_immpre"
 where = "p=0,1,3"
+undef = ["p>0 n=@t n!=31"]
 asm = [
   "p=1 => ldr {t}, [{n}], #{i}",
   "p=3 => ldr {t}, [{n}, #{i}]!",
@@ -757,6 +758,7 @@ f = "t:W n:XS i:S p:U"
 class = "mem"
 arm = "LDURB_32_ldst_unscaled LDRB_32_ldst_immpost LDRB_32_ldst_immpre"
 where = "p=0,1,3"
+undef = ["p>0 n=@t n!=31"]
 asm = [
   "p=1 => ldrb {t}, [{n}], #{i}",
   "p=3 => ldrb {t}, [{n}, #{i}]!",
@@ -821,6 +823,7 @@ f = "F:Z t:R n:XS i:S p:U"
 class = "mem"
 arm = "STUR_32_ldst_unscaled STUR_64_ldst_unscaled STR_32_ldst_immpost STR_64_ldst_immpost STR_32_ldst_immpre STR_64_ldst_immpre"
 where = "p=0,1,3"
+undef = ["p>0 n=@t n!=31"]
 asm = [
   "p=1 => str {t}, [{n}], #{i}",
   "p=3 => str {t}, [{n}, #{i}]!",
@@ -864,6 +867,7 @@ f = "t:W n:XS i:S p:U"
 class = "mem"
 arm = "STURB_32_ldst_unscaled STRB_32_ldst_immpost STRB_32_ldst_immpre"
 where = "p=0,1,3"
+undef = ["p>0 n=@t n!=31"]
 asm = [
   "p=1 => strb {t}, [{n}], #{i}",
   "p=3 => strb {t}, [{n}, #{i}]!",
@@ -906,6 +910,7 @@ f = "F:Z t:R a:R n:XS i:S p:U"
 class = "mem"
 arm = "LDP_32_ldstpair_post LDP_64_ldstpair_post LDP_32_ldstpair_off LDP_64_ldstpair_off LDP_32_ldstpair_pre LDP_64_ldstpair_pre"
 where = "p=1,2,3"
+undef = ["t=@a", "p!=2 n=@t n!=31", "p!=2 n=@a n!=31"]
 asm = [
   "p=2 i=0 => ldp {t}, {a}, [{n}]",
   "p=2 => ldp {t}, {a}, [{n}, #{i:scaled}]",
@@ -920,6 +925,7 @@ f = "F:Z t:R a:R n:XS i:S p:U"
 class = "mem"
 arm = "STP_32_ldstpair_post STP_64_ldstpair_post STP_32_ldstpair_off STP_64_ldstpair_off STP_32_ldstpair_pre STP_64_ldstpair_pre"
 where = "p=1,2,3"
+undef = ["p!=2 n=@t n!=31", "p!=2 n=@a n!=31"]
 asm = [
   "p=2 i=0 => stp {t}, {a}, [{n}]",
   "p=2 => stp {t}, {a}, [{n}, #{i:scaled}]",
@@ -933,6 +939,7 @@ pat = "0110110011 iiiiiii aaaaa nnnnn ttttt"
 f = "t:D a:D n:XS i:S"
 class = "mem"
 arm = "LDP_D_ldstpair_post"
+undef = ["t=@a"]
 asm = ["=> ldp {t}, {a}, [{n}], #{i:x8}"]
 
 [[op]]
@@ -941,6 +948,7 @@ pat = "0110110101 iiiiiii aaaaa nnnnn ttttt"
 f = "t:D a:D n:XS i:S"
 class = "mem"
 arm = "LDP_D_ldstpair_off"
+undef = ["t=@a"]
 asm = [
   "i=0 => ldp {t}, {a}, [{n}]",
   "=> ldp {t}, {a}, [{n}, #{i:x8}]",
@@ -1309,6 +1317,14 @@ asm = [
   "m=31 => st1 {t:list}, [{n}], #{m:post}",
   "m!=31 => st1 {t:list}, [{n}], {m}",
 ]
+
+[[op]]
+name = "ld1r"
+pat = "0 q 001101010 00000 110 0 zz nnnnn ttttt"
+f = "T:ARR t:V n:XS"
+class = "vmem"
+arm = "LD1R_asisdlso_R1"
+asm = ["=> ld1r {t:list}, [{n}]"]
 
 [[op]]
 name = "ld1r+"

@@ -28,6 +28,7 @@ The convention, written once:
                - an fmov number is short: `#1.0`;
                - where Arm ignores bits that are set (`dup` from a register, a mask in `and`), several words would read alike:
                  only the one an assembler makes is spelled, and the others are `.inst`;
+               - a load or store whose result Arm leaves unpredictable (`ldr x0, [x0], #8`, `ldp x1, x1, [x0]`) is `.inst`;
                - data is .float or .word by the rule above (objdump shows .word).
              Arm's preferred aliases are kept (`mov`, `cmp`, `lsl`, `mul`, `csetm`): each reads back as the one word that
              prints that way, so `mov x0, x1` is ORR, `mov x0, sp` is ADD and `mov x0, #5` is MOVZ, as in an assembler.
@@ -832,7 +833,7 @@ class Isa:
         if len(words) == 1:
             (w, f), = words.items()
             if not any(w & m == v for m, v in f.e.pats) or f.e.undefined(f.e.unpack(w)):
-                raise Bad("Arm leaves this combination of operands undefined")
+                raise Bad("Arm leaves the result of this combination of operands undefined")
             return w
         if words:
             raise Bad("this line has more than one meaning: " + ", ".join(f"0x{w:08x} (`{self.spell(w, c)}`)" for w in words))

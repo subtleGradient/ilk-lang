@@ -48,7 +48,7 @@ def roundtrip(path, words, kinds, items=None):
 
 class Table(unittest.TestCase):
     def test_loads_and_is_one_to_one(self):
-        self.assertEqual(len(TABLE.encs), 108)                      # the cells' 64 and svc, and the authors' set
+        self.assertEqual(len(TABLE.encs), 109)                      # the cells' 64 and svc, and the authors' set
         self.assertEqual([e.name for e in TABLE.encs if not e.forms], [])
 
     def test_no_line_means_two_words(self):
@@ -351,7 +351,7 @@ class Author(unittest.TestCase):
         for line, why in (("add x0, x0, #1; ret", "one instruction per line"), ("b #8", "assemblers disagree"), ("b 1f", "numbered labels"),
                           ("add x0, x1, #010", "octal"), (".word 1, 2", "one word per line"), (".ascii \"Hi\"", "`.word 0x00006948`"),
                           ("ld1 {v0.4s, v2.4s}, [x0]", "must follow each other"), ("add x0, x1, x31", "no `x31`"), ("//@ inv a: x", "ilk-inv"),
-                          ("add x0, x1, w2, uxtw #5", "undefined"), ("svc #0", "whole programs"), (".float 16777217", "halfway"),
+                          ("add x0, x1, w2, uxtw #5", "undefined"), ("ldr x0, [x0], #8", "undefined"), ("ldp x1, x1, [x0]", "undefined"), ("bl .+8", "whole programs"), ("svc #0", "whole programs"), (".float 16777217", "halfway"),
                           ("add x0, x1, x2, ror #3", "undefined"), ("b.eq .+6", "whole number of instructions")):
             with self.subTest(line):
                 es = self.errors(f"mov x0, x1\n{line}\nret")

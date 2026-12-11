@@ -112,7 +112,8 @@ reads back as its one word, and the viewer names the encoding on hover.
 Standard Arm and one-to-one do conflict in two places, because Arm ignores some bits of the word: `dup` from a register ignores
 the upper bits of `imm5`, and `and` with a narrow repeating mask ignores the upper bits of `immr`. Several words then print alike.
 The rule: **the text belongs to the word an assembler makes from it, and the others are written `.inst`.** An undefined word
-(a reserved shift, shape or mask) is `.inst` as well, as objdump has it.
+(a reserved shift, shape or mask) is `.inst` as well, as objdump has it. So is an unpredictable one, such as `ldr x0, [x0], #8`, which loads over the address
+it steps: objdump and GNU `as` let that pass, clang refuses it, and `ilk fmt` does too.
 
 **Labels** are numbered in address order, and only targets get one. A label can stand at the cell's end.
 
@@ -369,7 +370,7 @@ measured a weak model working with `ilk fmt` itself. §14 covers both.
 
 ## 14. The authors' set (task-ilk-mc-author-set, 2026-12-11)
 
-The table now has [the everyday integer instructions](ilk-mc-author-set.md), 108 entries instead of 65. It is for writing: the Lean model
+The table now has [the everyday integer instructions](ilk-mc-author-set.md), 109 entries instead of 65. It is for writing: the Lean model
 stays at 38 encodings, and `ilk fmt` and `ilk status` name the instructions of a cell that it lacks. One entry can cover `x` and `w`
 registers (kinds `R` and `RS`, field `F`). [AUTHORING.md](../../ilk/mc/AUTHORING.md) is the one page an author needs.
 Two weak models worked with `ilk fmt` itself: [the lab's results](ilk-mc-golf/README.md).
