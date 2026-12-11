@@ -24,14 +24,15 @@ with zero retuned Hamiltonian, spin-orbit, or effective-charge parameters:
       Gamma_WKB = 17.8 eV (R_out = 62.72 fm), and S_3-symmetric coupled-K (0,4,6)
       3-alpha Jacobi Hoyle 0+_2 (E = -83.917 MeV, Ex = 8.371 MeV, +9.37%).
   (3) Converged Z = 2..7 Ground States, Seam Cleavage, & Lab Gamma-Ray Ledgers
-      (Tables 10, 11, & 12): Reproduces T-bridge 6Li (-31.404 MeV, 2119.8 keV,
-      SU(2) phase-locked B(E2) = 8.97--11.15 e^2 fm^4, reciprocity 1.23e-13),
-      A = 7 mirror M1 lines (454.6 & 430.5 keV [+0.33%], tau = 107.1 fs,
-      B(M1; 7Be*) = 3.628 u_N^2), pi_{3/2}+V-hinge 9Be (-57.608 MeV, S_n = +1.382
-      MeV), alias-free Full-K 10B (716.7 keV, -0.22%), core-matched 13C/14C
-      capture cascades (S_2n = +11.121 MeV, 11115.8 keV 2-step E1 sum), 14N C_3
-      ground state (-103.433 MeV [-1.17%], S_d = +9.000 MeV), and single-matrix
-      orthogonal 14N*(1+_2 -> 1+_1) M1 doorway (3931.0 keV vs 3947.5 exp, -0.42%).
+      (Tables 10, 11, & 12): Reproduces T-bridge 6Li (-31.981 MeV [-0.04%],
+      2063.1 keV, SU(2) phase-locked B(E2) = 8.93--11.11 e^2 fm^4, reciprocity
+      3.55e-14), A = 7 mirror M1 lines (448.6 & 425.7 keV [-0.79%], tau = 107.1 fs,
+      B(M1; 7Be*) = 3.628 u_N^2), pi_{3/2}+V-hinge 9Be (-57.874 MeV, S_n = +1.648
+      MeV [-1.0%]), alias-free Full-K 10B (-61.897 MeV, 745.0 keV [+3.72%]),
+      core-matched 13C/14C capture cascades (S_2n = +11.410 MeV, 11405.2 keV
+      2-step E1 sum), 14N C_3 ground state (-103.697 MeV [-0.92%], S_d = +9.265
+      MeV), and single-matrix orthogonal 14N*(1+_2 -> 1+_1) M1 doorway
+      (3917.5 keV vs 3947.5 exp, -0.76%).
 """
 
 import base64
@@ -2348,11 +2349,6 @@ def main():
          np.append(b6, b_ves(2.05)), np.vstack([sq_b, [dn]])),
         (zq_c, b6, sq_c, np.vstack([zq_c, [[1.85 * c60, 1.85 * s60, 1.25]]]),
          np.append(b6, b_ves(2.20)), np.vstack([sq_c, [ux]])),
-        # Unclamped 0p_{1/2} valence neutron halo stages (releasing single-Gaussian clamping):
-        (zq_b, b6, sq_b, np.vstack([zq_b, [[0.0, 0.0, 1.65]]]),
-         np.append(b6, 1.85), np.vstack([sq_b, [up]])),
-        (zq_b, b6, sq_b, np.vstack([zq_b, [[0.0, 0.0, 2.35]]]),
-         np.append(b6, 2.25), np.vstack([sq_b, [up]])),
     ]
     (m13,) = run_full_k_cov(eng, ie, raw_13c, [(0.5, -1)], sig_a0, 6, False, True, True, 6, 4)
     e13c_raw, re13c, _, _ = solve_hw_spectrum(*m13, 6, 7)
@@ -2547,8 +2543,6 @@ print("\n  3. Monograph Table 11: Quantum Weakest-Link Seam Cleavage Thresholds 
     for ch_s, sw_m, sw_x in cuts:
         pct_sw = 100.0 * (sw_m - sw_x) / abs(sw_x)
         print(f"     {ch_s} : S_weak = {sw_m:+7.3f} MeV  (Exp {sw_x:+7.3f} MeV, {pct_sw:+6.1f}%)")
-    for ch_s, sw_m, sw_x in cuts:
-        print(f"     {ch_s} : S_weak = {sw_m:+7.3f} MeV  (Exp {sw_x:+7.3f} MeV)")
 
     print("\n  4. Monograph Table 12: Converged Laboratory Gamma-Ray & Resonance Ledger:")
     print("     Transition       | Mult | E_lab Mod / Exp [keV] |   Resid  |    SE / DE   | Note")
