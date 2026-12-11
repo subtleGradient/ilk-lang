@@ -1,0 +1,749 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>tick</title>
+<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
+<script defer src="../../../home/tom/Work/tries/2026-12-05-assembly-code-wt/tick-renegade/ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
+<ilk-mc isa="a64" cell="tick">
+<ilk-note>tick: the whole server, a static Linux program (no libc). Laws: ../laws/; the design: ../README.md ("The AArch64 server").</ilk-note>
+<ilk-note>One event loop, level-triggered epoll, 8 listeners (8080-8087), a 1 s timerfd on whole realtime seconds.</ilk-note>
+<ilk-note>Fixed memory: the arena below, all of it in bss; nothing is allocated after start. Slots are indexed by fd, 16 bytes</ilk-note>
+<ilk-note>each: u32 mode (0 free, 1 waiting, 2 serving), u32 parse state, u32 verdict, u32 age (ticks since accept).</ilk-note>
+<ilk-note>Registers kept for the whole run: x19 epoll fd, x20 timer fd, x21 first listener fd (the 8 are consecutive),</ilk-note>
+<ilk-note>x22 events returned, x23 next event, x24 clients open, x25 highest client fd + 1, x26 the slots, x27 the arena:</ilk-note>
+<ilk-note>+0 events (64 x 16), +1024 timer read and count, +1040 timespec, +1088 the chunk (48), +1152 sockaddr_in,</ilk-note>
+<ilk-note>+1168 int 1, +1172 int 4096, +1176 accept4's flags, +1184 rlimit, +1200 itimerspec, +1232 epoll_event for epoll_ctl, +4096 the read</ilk-note>
+<ilk-note>buffer (4096), +8192 the slots (65600 x 16). x28 the client fd while a cell runs. Syscalls change only x0.</ilk-note>
+<ilk-note>--- setup: any failure exits 1. Outside the loop law.</ilk-note>
+<ilk-region name="bss" access="rw">0x10000000 1060864</ilk-region>
+mov x27, #0x10000000
+add x26, x27, #2, lsl #12
+<ilk-note>RLIMIT_NOFILE = N + 64 = 65600, so every fd accept4 returns indexes a slot</ilk-note>
+mov x9, #16384
+add x9, x9, #64
+str x9, [x27, #1184]
+str x9, [x27, #1192]
+mov x0, #0
+mov x1, #7
+add x2, x27, #1184
+mov x3, #0
+mov x8, #261
+svc #0
+cbnz x0, L24
+mov x9, #1
+str w9, [x27, #1168]
+mov x9, #4096
+str w9, [x27, #1172]
+<ilk-note>K = 4 loops, one per core: the counts page, MAP_SHARED at 0x20000000 (MAP_FIXED_NOREPLACE), word i = loop i's count</ilk-note>
+mov x0, #0x20000000
+mov x1, #4096
+mov x2, #3
+mov x3, #33
+orr x3, x3, #0x100000
+mov x4, #-1
+mov x5, #0
+mov x8, #222
+svc #0
+mov x9, #0x20000000
+cmp x0, x9
+b.ne L24
+<ilk-note>fork K - 1 times (clone with SIGCHLD); a child takes its index and dies with its parent (PR_SET_PDEATHSIG, SIGKILL)</ilk-note>
+mov x28, #0
+L1:
+add x28, x28, #1
+cmp w28, #4
+b.eq L2
+mov x0, #17
+mov x1, #0
+mov x2, #0
+mov x3, #0
+mov x4, #0
+mov x8, #220
+svc #0
+tbnz x0, #63, L24
+cbnz x0, L1
+mov x0, #1
+mov x1, #9
+mov x8, #167
+svc #0
+b L3
+L2:
+mov x28, #0
+L3:
+mov x9, #330
+str w28, [x27, x9, lsl #2]
+<ilk-note>accept4's flags at +1176: SOCK_NONBLOCK | SOCK_CLOEXEC</ilk-note>
+mov x9, #2048
+orr x9, x9, #0x80000
+str w9, [x27, #1176]
+<ilk-note>8 listeners, ports 8080 + x28, on consecutive fds from x21</ilk-note>
+mov x28, #0
+L4:
+mov x0, #2
+mov x1, #2049
+orr x1, x1, #0x80000
+mov x2, #0
+mov x8, #198
+svc #0
+tbnz x0, #63, L24
+cbnz x28, L5
+mov x21, x0
+L5:
+add x9, x21, x28
+cmp x9, x0
+b.ne L24
+mov x15, x0
+<ilk-note>SO_REUSEADDR = 1, SO_SNDBUF = 4096 (README: a slow client)</ilk-note>
+mov x1, #1
+mov x2, #2
+add x3, x27, #1168
+mov x4, #4
+mov x8, #208
+svc #0
+cbnz x0, L24
+mov x0, x15
+mov x1, #1
+mov x2, #7
+add x3, x27, #1172
+mov x4, #4
+mov x8, #208
+svc #0
+cbnz x0, L24
+mov x0, x15
+mov x1, #1
+mov x2, #15
+add x3, x27, #1168
+mov x4, #4
+mov x8, #208
+svc #0
+cbnz x0, L24
+<ilk-note>sockaddr_in: AF_INET, the port big-endian, 0.0.0.0</ilk-note>
+mov x9, #8080
+add x9, x9, x28
+lsr x10, x9, #8
+and x11, x9, #0xff
+orr x10, x10, x11, lsl #8
+mov x9, #2
+orr x9, x9, x10, lsl #16
+str w9, [x27, #1152]
+mov x0, x15
+add x1, x27, #1152
+mov x2, #16
+mov x8, #200
+svc #0
+cbnz x0, L24
+mov x0, x15
+mov x1, #4096
+mov x8, #201
+svc #0
+cbnz x0, L24
+add x28, x28, #1
+cmp w28, #8
+b.ne L4
+<ilk-note>epoll_create1(EPOLL_CLOEXEC), timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK | TFD_CLOEXEC)</ilk-note>
+mov x0, #0x80000
+mov x8, #20
+svc #0
+tbnz x0, #63, L24
+mov x19, x0
+mov x0, #1
+mov x1, #2048
+orr x1, x1, #0x80000
+mov x8, #85
+svc #0
+tbnz x0, #63, L24
+mov x20, x0
+<ilk-note>the first expiry on the next whole realtime second + 1 ms, then every second (baseline/protocol.h: lateness)</ilk-note>
+mov x0, #0
+add x1, x27, #1040
+mov x8, #113
+svc #0
+ldr x10, [x27, #1048]
+mov x9, #51712
+movk x9, #15258, lsl #16
+mov x11, #16960
+movk x11, #15, lsl #16
+sub x10, x9, x10
+add x10, x10, x11
+mov x12, #0
+cmp x10, x9
+b.lt L6
+sub x10, x10, x9
+mov x12, #1
+L6:
+mov x13, #1
+str x13, [x27, #1200]
+str xzr, [x27, #1208]
+str x12, [x27, #1216]
+str x10, [x27, #1224]
+mov x0, x20
+mov x1, #0
+add x2, x27, #1200
+mov x3, #0
+mov x8, #86
+svc #0
+cbnz x0, L24
+<ilk-note>watch the timer and the listeners: EPOLLIN, data = fd</ilk-note>
+mov x9, #1
+str w9, [x27, #1232]
+mov x0, x19
+mov x1, #1
+mov x2, x20
+add x3, x27, #1232
+str x2, [x27, #1240]
+mov x8, #21
+svc #0
+cbnz x0, L24
+mov x28, #0
+L7:
+mov x0, x19
+mov x1, #1
+add x2, x21, x28
+add x3, x27, #1232
+str x2, [x27, #1240]
+mov x8, #21
+svc #0
+cbnz x0, L24
+add x28, x28, #1
+cmp w28, #8
+b.ne L7
+<ilk-note>clients are watched for EPOLLIN | EPOLLRDHUP</ilk-note>
+mov x9, #8193
+str w9, [x27, #1232]
+mov x24, #0
+mov x25, #0
+<ilk-note>--- the loop (laws/loop.ilk.lean: LoopLaw N exact). Only epoll_pwait may block.</ilk-note>
+L8:
+mov x0, x19
+mov x1, x27
+mov x2, #64
+mov w3, #-1
+mov x4, #0
+mov x5, #8
+mov x8, #22
+svc #0
+cmp w0, #0
+b.le L8
+mov x22, x0
+mov x23, #0
+L9:
+cmp x23, x22
+b.eq L8
+lsl x11, x23, #2
+add x11, x11, #2
+ldr w10, [x27, x11, lsl #2]
+add x23, x23, #1
+cmp x10, x20
+b.eq L16
+subs x11, x10, x21
+cmp w11, #8
+b.cc L13
+<ilk-note>a client: x10 = fd. A free slot was closed earlier in this batch: its event is stale</ilk-note>
+cmp x10, x25
+b.cs L9
+add x12, x26, x10, lsl #4
+ldr w13, [x12, xzr]
+cmp w13, #0
+b.eq L9
+mov x28, x10
+mov x0, x28
+add x1, x27, #1, lsl #12
+mov x2, #4096
+mov x8, #63
+svc #0
+add x9, x0, #11
+cmp w13, #2
+b.eq L11
+<ilk-note>waiting: EAGAIN reads nothing; end of stream or an error hangs up; bytes go to the parser</ilk-note>
+cmp w9, #0
+b.eq L9
+cmp w0, #0
+b.le L12
+mov x3, x0
+add x0, x12, #4
+add x1, x12, #8
+add x2, x27, #1, lsl #12
+bl L25
+add x12, x26, x28, lsl #4
+mov x9, #2
+ldr w13, [x12, x9, lsl #2]
+cmp w13, #0
+b.eq L9
+cmp w13, #1
+b.ne L10
+<ilk-note>serve: the head in one send, whole or the client is dropped</ilk-note>
+mov x0, x28
+adr x1, L51
+mov x2, #449
+mov x3, #16448
+mov x4, #0
+mov x5, #0
+mov x8, #206
+svc #0
+cmp x0, x2
+b.ne L12
+mov x9, #2
+str w9, [x12, xzr]
+b L9
+L10:
+cmp w13, #2
+b.ne L12
+<ilk-note>notFound: the 404, then close whatever the send took</ilk-note>
+mov x0, x28
+adr x1, L52
+mov x2, #101
+mov x3, #16448
+mov x4, #0
+mov x5, #0
+mov x8, #206
+svc #0
+b L12
+<ilk-note>serving: any read but EAGAIN (a byte after the request, end of stream, an error) closes</ilk-note>
+L11:
+cmp w9, #0
+b.eq L9
+L12:
+mov x0, x28
+mov x8, #57
+svc #0
+add x12, x26, x28, lsl #4
+str wzr, [x12, xzr]
+subs w24, w24, #1
+b L9
+<ilk-note>a listener, x10: up to 64 accepts</ilk-note>
+L13:
+mov x15, x10
+mov x16, #0
+L14:
+cmp w16, #64
+b.eq L9
+add x16, x16, #1
+mov x0, x15
+mov x1, #0
+mov x2, #0
+mov x9, #294
+ldr w3, [x27, x9, lsl #2]
+mov x8, #242
+svc #0
+cmp w0, #0
+b.lt L9
+<ilk-note>one too many (N open already), or a fd past the slots (RLIMIT_NOFILE rules that out): close at once</ilk-note>
+mov x17, #16384
+cmp x24, x17
+b.cs L15
+add x9, x17, #64
+cmp x0, x9
+b.cs L15
+mov x14, x0
+mov x9, #310
+str w14, [x27, x9, lsl #2]
+mov x0, x19
+mov x1, #1
+mov x2, x14
+add x3, x27, #1232
+mov x8, #21
+svc #0
+add x12, x26, x14, lsl #4
+mov x9, #1
+str w9, [x12, xzr]
+str wzr, [x12, x9, lsl #2]
+mov x9, #2
+str wzr, [x12, x9, lsl #2]
+mov x9, #3
+str wzr, [x12, x9, lsl #2]
+add x24, x24, #1
+add x9, x14, #1
+cmp x9, x25
+b.ls L14
+mov x25, x9
+b L14
+L15:
+mov x8, #57
+svc #0
+b L14
+<ilk-note>the timer: a tick. Read it, read the clock, count, render once, then each slot: the chunk, or age</ilk-note>
+L16:
+mov x0, x20
+add x1, x27, #1024
+mov x2, #8
+mov x8, #63
+svc #0
+cmp w0, #8
+b.ne L9
+mov x0, #0
+add x1, x27, #1040
+mov x8, #113
+svc #0
+mov x0, x26
+add x1, x27, #1024
+mov x2, x25
+bl L48
+add x0, x27, #1088
+ldr x1, [x27, #1040]
+mov x9, #256
+ldr w2, [x27, x9, lsl #2]
+mov x10, #0x20000000
+mov x9, #330
+ldr w11, [x27, x9, lsl #2]
+str w2, [x10, x11, lsl #2]
+mov x12, #0
+L17:
+cmp w12, #4
+b.eq L20
+cmp x12, x11
+b.eq L19
+ldr w14, [x10, x12, lsl #2]
+cmp w14, #4, lsl #12
+b.ls L18
+mov x14, #16384
+L18:
+add x2, x2, x14
+L19:
+add x12, x12, #1
+b L17
+L20:
+bl L41
+mov x15, #0
+L21:
+cmp x15, x25
+b.eq L9
+add x12, x26, x15, lsl #4
+mov x16, x15
+add x15, x15, #1
+ldr w13, [x12, xzr]
+cmp w13, #2
+b.eq L22
+cmp w13, #1
+b.ne L21
+<ilk-note>waiting: one tick older; closed at its 5th</ilk-note>
+mov x9, #3
+ldr w14, [x12, x9, lsl #2]
+add x14, x14, #1
+str w14, [x12, x9, lsl #2]
+cmp w14, #5
+b.cc L21
+b L23
+L22:
+mov x0, x16
+add x1, x27, #1088
+mov x2, #47
+mov x3, #16448
+mov x4, #0
+mov x5, #0
+mov x8, #206
+svc #0
+cmp x0, x2
+b.eq L21
+L23:
+mov x0, x16
+mov x8, #57
+svc #0
+str wzr, [x12, xzr]
+subs w24, w24, #1
+b L21
+L24:
+mov x0, #1
+mov x8, #94
+svc #0
+L25:
+<ilk-gen use="cell" src="../impl/aarch64/parse.ilk.a64.htm">
+ldr w4, [x0, xzr]
+and x5, x4, #0xff
+ubfx x6, x4, #8, #8
+lsr x7, x4, #16
+adr x9, L40
+mov x10, #0
+L26:
+cmp x10, x3
+b.cs L37
+ldrb w11, [x2, x10]
+add x10, x10, #1
+cmp w6, #4
+b.ne L27
+cmp w5, #16
+b.ne L26
+mov x6, #5
+b L26
+L27:
+cmp w6, #5
+b.eq L26
+cmp w7, #4, lsl #12
+b.cs L26
+cmp w5, #16
+b.cs L28
+ldrb w12, [x9, x5]
+cmp x12, x11
+b.ne L29
+add x5, x5, #1
+b L30
+L28:
+b.eq L30
+L29:
+mov x5, #17
+L30:
+cmp w11, #13
+b.ne L32
+cmp w6, #2
+b.eq L31
+mov x6, #1
+b L36
+L31:
+mov x6, #3
+b L36
+L32:
+cmp w11, #10
+b.ne L33
+cmp w6, #1
+b.eq L34
+cmp w6, #3
+b.eq L35
+L33:
+mov x6, #0
+b L36
+L34:
+mov x6, #2
+b L36
+L35:
+mov x6, #4
+L36:
+add x7, x7, #1
+b L26
+L37:
+orr x4, x5, x6, lsl #8
+orr x4, x4, x7, lsl #16
+str w4, [x0, xzr]
+mov x8, #3
+cmp w6, #5
+b.eq L39
+cmp w6, #4
+b.ne L38
+mov x8, #1
+cmp w5, #16
+b.eq L39
+mov x8, #2
+b L39
+L38:
+mov x8, #2
+cmp w7, #4, lsl #12
+b.cs L39
+mov x8, #0
+L39:
+str w8, [x1, xzr]
+ret
+L40:
+.word 0x20544547
+.word 0x5448202f
+.word 0x312f5054
+.word 0x0a0d312e
+</ilk-gen>
+L41:
+<ilk-gen use="cell" src="../impl/aarch64/render.ilk.a64.htm">
+adr x9, L47
+mov x10, #0
+L42:
+ldr w11, [x9, x10, lsl #2]
+str w11, [x0, x10, lsl #2]
+add x10, x10, #1
+cmp w10, #12
+b.ne L42
+mov x12, #10
+mov x10, #24
+L43:
+udiv x13, x1, x12
+msub x14, x13, x12, x1
+add x14, x14, #48
+strb w14, [x0, x10]
+mov x1, x13
+cmp w10, #15
+b.eq L44
+subs w10, w10, #1
+b L43
+L44:
+mov x10, #32
+L45:
+udiv x13, x2, x12
+msub x14, x13, x12, x2
+add x14, x14, #48
+strb w14, [x0, x10]
+mov x2, x13
+cmp w10, #28
+b.eq L46
+subs w10, w10, #1
+b L45
+L46:
+ret
+L47:
+.word 0x0a0d3932
+.word 0x7263733c
+.float 0.23871006
+.word 0x30222874
+.word 0x30303030
+.word 0x30303030
+.word 0x222c2230
+.word 0x30303030
+.float 0.010323092
+.word 0x7263732f
+.float 0.23871006
+.word 0x000a0d0a
+</ilk-gen>
+L48:
+<ilk-gen use="cell" src="../impl/aarch64/slots.ilk.a64.htm">
+mov x10, #0
+mov x11, #0
+mov x12, #0
+L49:
+cmp x12, x2
+b.cs L50
+ldr w13, [x0, x10, lsl #2]
+add x10, x10, #4
+add x12, x12, #1
+cmp w13, #2
+b.ne L49
+add x11, x11, #1
+b L49
+L50:
+str w11, [x1, xzr]
+ret
+</ilk-gen>
+<ilk-note>data: Tick.head (449 bytes) and Tick.notFoundResponse (101 bytes), each zero padded to whole words</ilk-note>
+L51:
+.word 0x50545448
+.word 0x312e312f
+.word 0x30303220
+.word 0x0d4b4f20
+.word 0x6e6f430a
+.word 0x746e6574
+.word 0x7079542d
+.word 0x74203a65
+.word 0x2f747865
+.word 0x6c6d7468
+.word 0x6863203b
+.word 0x65737261
+.word 0x74753d74
+.word 0x0d382d66
+.word 0x6172540a
+.word 0x6566736e
+.word 0x6e452d72
+.word 0x69646f63
+.word 0x203a676e
+.word 0x6e756863
+.word 0x0d64656b
+.word 0x6361430a
+.float 173.39612
+.word 0x72746e6f
+.word 0x203a6c6f
+.word 0x732d6f6e
+.word 0x65726f74
+.word 0x2d580a0d
+.word 0x746e6f43
+.word 0x2d746e65
+.word 0x65707954
+.word 0x74704f2d
+.word 0x736e6f69
+.word 0x6f6e203a
+.word 0x66696e73
+.word 0x0d0a0d66
+.float 0.00016993671
+.word 0x213c0a0d
+.word 0x74636f64
+.word 0x20657079
+.word 0x6c6d7468
+.word 0x656d3c3e
+.word 0x63206174
+.word 0x73726168
+.word 0x223d7465
+.word 0x2d667475
+.float 0.011604838
+.word 0x6c746974
+.word 0x69743e65
+.word 0x2f3c6b63
+.word 0x6c746974
+.float 0.008437728
+.word 0x69743e70
+.float 0.009789807
+.word 0x64692062
+.word 0x2274223d
+.word 0x2f3c2d3e
+.word 0x623c3e62
+.word 0x6c633e72
+.word 0x746e6569
+.word 0x623c2073
+.float 0.055764318
+.float 0.15862325
+.word 0x622f3c2d
+.word 0x702f3c3e
+.word 0x733c0a3e
+.word 0x70697263
+.word 0x75663e74
+.word 0x6974636e
+.word 0x74206e6f
+.word 0x6e2c7328
+.word 0x6f647b29
+.word 0x656d7563
+.word 0x672e746e
+.word 0x6c457465
+.word 0x6e656d65
+.float 1020967.25
+.word 0x74222864
+.word 0x742e2922
+.float 244.47029
+.word 0x65746e6f
+.word 0x6e3d746e
+.float 641.86554
+.word 0x28657461
+.word 0x30312a73
+.word 0x2e293030
+.word 0x6f4c6f74
+.word 0x656c6163
+.word 0x69727453
+.word 0x2928676e
+.word 0x636f643b
+.word 0x6e656d75
+.word 0x65672e74
+.word 0x656c4574
+.word 0x746e656d
+.word 0x64497942
+.word 0x226e2228
+.word 0x65742e29
+.word 0x6f437478
+.word 0x6e65746e
+.word 0x6e2b3d74
+.word 0x636f643b
+.word 0x6e656d75
+.word 0x75632e74
+.word 0x6e657272
+.word 0x72635374
+.word 0x2e747069
+.word 0x6f6d6572
+.word 0x29286576
+.word 0x732f3c7d
+.word 0x70697263
+.word 0x0d0a3e74
+.word 0x0000000a
+L52:
+.word 0x50545448
+.word 0x312e312f
+.word 0x34303420
+.word 0x746f4e20
+.word 0x756f4620
+.word 0x0a0d646e
+.word 0x746e6f43
+.word 0x2d746e65
+.word 0x65707954
+.word 0x6574203a
+.word 0x702f7478
+.word 0x6e69616c
+.word 0x6f430a0d
+.word 0x6e65746e
+.word 0x654c2d74
+.word 0x6874676e
+.word 0x3031203a
+.word 0x6f430a0d
+.word 0x63656e6e
+.word 0x6e6f6974
+.word 0x6c63203a
+.word 0x0d65736f
+.word 0x6e0a0d0a
+.word 0x6620746f
+.word 0x646e756f
+.word 0x0000000a
+</ilk-mc>
