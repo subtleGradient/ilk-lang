@@ -632,6 +632,18 @@ class SubsetGate(unittest.TestCase):
         import prove
         self.assertEqual(self.g.check_files(prove.lib_files(), "lib", self.subset), [])
 
+    def test_decoder_table_is_exactly_the_admitted_isa(self):
+        # The model may decode only admitted encodings, and every admitted one must be in the model
+        # (an admission rests on the hardware diff test of the model's own entry: ilk/lean/difftest/).
+        import re
+        lean = Path(__file__).resolve().parent / "lean"
+        table = re.findall(r'id := "([A-Za-z0-9_]+)"', (lean / "IlkLean/A64/Decode.lean").read_text())
+        self.assertEqual(sorted(table), sorted(self.subset["isa"]["allowed"]))
+        self.assertEqual(len(table), len(set(table)))
+        admissions = (lean / "ADMISSIONS.md").read_text()
+        for enc in table:
+            self.assertIn(f"`{enc}`", admissions, f"{enc} has no ADMISSIONS.md entry")
+
     def test_axiom_judgement(self):
         out = ("'a' does not depend on any axioms\n'b' depends on axioms: [propext, Quot.sound]\n"
                "'c' depends on axioms: [propext, Classical.choice]\n"

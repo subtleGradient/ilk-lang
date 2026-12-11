@@ -34,17 +34,24 @@ same table the decoder test checks against Arm's XML). For each encoding it make
   or edge (0, 1, −1, INT_MIN, INT_MAX at 32 and 64 bits, sign boundaries, random widths), vector lanes random or
   edge with copied lanes (so equal-lane compares happen), NZCV random, the sandbox bytes random.
 
-How one instruction runs natively: a 16 KiB `MAP_JIT` page holds a veneer, the instruction word, and landing pads
-around it. `a64_run` loads X0–X30 (not x18), SP, NZCV and V0–V31 from a context, jumps to the veneer, which
-restores x0 and falls into the word. The word after it, and every word a taken branch can reach, jumps to a
-veneer that saves x0 in `TPIDR_EL0` and enters `a64_after`, which stores the whole post-state and restores the
-harness's callee-saved registers. Loads and stores use the 256-byte sandbox in the context: the generator solves
-the base and index registers so the address lands in it (high bits of both stay random, so the sum wraps as the
-hardware's does). A branch's exit PC is read back from x30 (the pads are `bl`), so for B, B.cond and RET the record
-carries the pre-state x30 as the post-state x30; none of them writes x30.
+How one instruction runs natively: a 16 KiB `MAP_JIT` page holds an entry veneer, the instruction word, and
+`brk #0` in every other word within ±1024 words of it (each far branch target is a `brk` on a page of its own).
+`a64_run` loads X1–X30 (not x18), SP, NZCV and V0–V31 from a context and jumps to the veneer, which loads x0 from a
+literal written per case and falls into the word. Wherever the instruction continues, it traps. The SIGTRAP
+handler copies the post-state out of the signal context the kernel saved (X0–X30, SP, NZCV, V0–V31, and the PC of
+the trap, which is the next PC) and resumes at `a64_resume`, which restores the harness's callee-saved registers.
+No register or system register is borrowed between the instruction and the capture, so every observed value,
+x30 and the next PC included, is the hardware's. Loads and stores use the 256-byte sandbox in the context: the
+generator solves the base and index registers so the address lands in it (high bits of both stay random, so the
+sum wraps as the hardware's does).
+
+*History.* The first exit parked x0 in `TPIDR_EL0` for two instructions and jumped through a veneer. On the
+first full run (2026-12-09, 3,578,224 cases) two ADD (immediate) cases came back with x0 = 0x1009 and 0x1008
+although their destinations were x15 and x26: macOS does not preserve `TPIDR_EL0` for that window across a
+context switch. That was a harness fault, not the model's, and the trap exit replaced it.
 
 A misaligned SP used as a base register is run too: macOS raises SIGBUS before the instruction does anything, the
-handler resumes at `a64_after` with the state unchanged, and the record is flagged. The model must answer
+handler captures the unchanged state, and the record is flagged. The model must answer
 `spAlign` (and a model fault the hardware did not take is a mismatch). The `(SP faults)` column counts these.
 
 The comparison covers X0–X30, SP, N Z C V, V0–V31, the 256 sandbox bytes, the next PC, no write beside the sandbox
