@@ -465,8 +465,10 @@ def check_many(addr, rep, opts):
     obs = Conn([(0.3, BROWSER_REQ)])
     run(addr, [obs], 4.5)
     _, _, ups = wire_ok(obs, SERVE)
-    if not ups or ups[-1][1] != 1:
-        bad.append(f"after closing them, an observer counts {[u[1] for u in ups]}, want 1")
+    # every update, the first included: 0.3 s after the closes, a server that closes hung-up clients before its next
+    # epoll_wait (mustClose) has long since freed their slots
+    if not ups or any(u[1] != 1 for u in ups):
+        bad.append(f"after closing them, an observer counts {[u[1] for u in ups]}, want 1 each time")
     obs_close = [obs]
     close_all(obs_close)
     rep.add("many", ["tickCount (exact)", "render once", "Wire", "served", "mustClose (hung up)"], not bad,

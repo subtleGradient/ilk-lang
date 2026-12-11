@@ -1,0 +1,190 @@
+# tick: a law-driven HTTP server (laws, reference, conformance)
+
+A browser that opens `GET /` gets a page whose HTML never ends. Once a second the server sends one more chunk, a
+`<script>` that shows the current time and the number of clients being served. Anything else gets a fixed 404. The
+project is [task-tick](../../.tasks/task-tick.md). This folder holds what comes first: the laws, an executable reference
+that obeys them, and a black-box test that checks any server against them. The machine code is built and proved against
+these laws later.
+
+Like [hello](../notes/ilk-mc-hello.md), this package is an experiment that is exempt from the C99 and `spec.ilk` rules. It
+holds Lean laws, machine-code listings and binaries, plus a Python reference and test in `ref/`. Linux only, no libc.
+
+| file | what | label |
+|---|---|---|
+| [laws/_tick.ilk.lean](laws/_tick.ilk.lean) | sizes, the pure cells (parse, render) and the loop monitor (`allowed`, `follows`) | `draft` |
+| [laws/parse.ilk.lean](laws/parse.ilk.lean), [render](laws/render.ilk.lean), [slots](laws/slots.ilk.lean), [loop](laws/loop.ilk.lean) | the laws: shapes for the cells and the loop, and closed laws | `draft` (UNRATIFIED) |
+| [impl/aarch64/*.ilk.lean](impl/aarch64/) | proofs of the closed laws, about the definitions only (no cell exists yet) | lean-ok, earns nothing for a cell |
+| [ilk/lean/IlkLean/Linux.lean](../../ilk/lean/IlkLean/Linux.lean) | the base system-call contract (trusted base) | definitions |
+| [ilk/lean/IlkLean/Linux/Uring.lean](../../ilk/lean/IlkLean/Linux/Uring.lean) | what io_uring would add to it (trusted base, unused) | definitions |
+| [ref/tick_ref.py](ref/tick_ref.py) | the executable reference: one epoll loop, stdlib only | passes conform on tosh |
+| [ref/conform.py](ref/conform.py) | the black-box conformance test | catches 9 of 9 broken servers (see Evidence) |
+| [ref/xcheck.py](ref/xcheck.py) | Lean's definitions evaluated against the reference and conform | agree |
+| [ref/browser_check.mjs](ref/browser_check.mjs) | headless Chromium opens the page and reads it twice | renders |
+| [ref/mutants.py](ref/mutants.py), [ref/conform_ref.sh](ref/conform_ref.sh) | runners | |
+| [ref/results/](ref/results/) | the JSON each runner wrote | |
+
+## The split that makes proof practical
+
+- **Pure cells** make no system calls, and each one is a function of its inputs:
+  - **parse** (`step`, `feed`, `verdict`): one byte at a time into a 3-number state, so a client's request is never stored;
+  - **render** (`render t c`): 47 bytes from two numbers;
+  - **slots**: a fixed table of `N` modes (free, waiting, serving), with alloc, free and count.
+  Their laws are `Functional` shapes, and a proof binds them to registers and memory the way `mayaz:bias` does.
+- **The loop** only moves bytes and calls the kernel. Its law is a relation over the trace of system calls it makes
+  (`LoopLaw` in [loop.ilk.lean](laws/loop.ilk.lean)): every step is one that `Tick.allowed` permits after the steps
+  before it. `allowed` is executable, so the same definition checks the reference's real runs (xcheck) and is what the
+  loop's proof establishes about the machine code.
+- **No echo, by type.** A send may carry only `head`, `notFoundResponse` or `render t c`. None of them is a function of
+  request bytes: `t` comes from `clock_gettime` and `c` from the slot table. A request decides only which of the three
+  it gets.
+
+## Laws, and what backs each one (2026-12-11)
+
+Every law is `draft`: written by one agent (Claude Opus 5.5) and not run through `ilk ratify`, whose agent gates need
+other model families. No rank 1 or 2 anchor exists for a new program. The anchors are the user's words in task-tick
+(rank 3), RFC 9112 (quoted below), and this README's decisions (rank 4, the agents' own).
+
+**Proved** (Lean, `ilk prove proto/tick.ilk` 4/4 lean-ok on tosh; axioms `propext`, `Quot.sound` or none). These are
+facts about the law's own definitions, not about any machine code:
+- `split_any_way`: `feed st (a ++ b) = feed (feed st a) b`. The verdict depends on the bytes alone, however reads cut them.
+- `verdict_range`: every state has one of the four verdicts.
+- `render_length`: every update is 47 bytes, whatever `t` and `c` are. `render_chunk`: every update is one RFC 9112
+  §7.1 chunk.
+- 28 worked examples, checked by the kernel evaluating them (`decide +kernel`, admitted as A-0012). 14 are verdicts
+  (served, bare CR, bare LF, other target, HTTP/1.0, lowercase method, query, empty lines, pipelined, binary, ...), 5 are exact bytes
+  (`render`, `head`, the 404, hex sizes), 1 is the slot table, and 8 are whole traces the loop law must accept or
+  reject: a normal exchange; an echo, a wait while a chunk is owed, a wrong count, a slow client kept open, the page
+  sent to a 404 request, a close with no reason and a foreign system call (`mmap`) are each rejected; with 4 loops a chunk
+  may count other loops' clients but never fewer than its own.
+
+**Tested** (conform against the reference on tosh, 13 of 13 checks; xcheck; Chromium):
+- `Wire`: each client receives a prefix of what it is owed: nothing, the 404, or `head` and then the chunks of
+  consecutive ticks. Checks page, split, 404, undecided, limit, binary, drop, many, storm.
+- No echo: 200 random binary requests (some carrying `<script>alert(1)</script>`) and 13 crafted non-served ones get
+  exactly the law's bytes.
+- `SplitInvariant` on the wire: two requests cut at every byte, and sent one byte at a time (293 connections).
+- `Limit` and `DecidedBy classify`: a request of exactly `R` bytes is served, `R + 1` gets the 404, and `R` bytes with
+  no end get the 404. The kernel cannot evaluate 16 KiB, so these are tested and not proved.
+- Count (`tickCount`, `exact`) and render once: 2000 clients at once all get the same chunk at each tick, counting 2000.
+  Afterwards a lone observer counts 1.
+- `AtMostN`: with a cap of 100, client 101 is closed with nothing sent, and a new client is served after one leaves.
+- Drop of a slow client (`mustClose`, a send not taken whole): a client that never reads was dropped after 94 s. A
+  reader beside it never waited more than 1.003 s for an update.
+- Age-out: unfinished requests get nothing and are closed at the 5th tick (4.3 to 4.6 s after connecting).
+- Never waits for a client, never exits: 4000 connections opened and closed every way (immediate close, partial
+  request then close or RST, full request then close or RST, 404s). An observer's updates never came more than 1.001 s
+  apart, the count went back to 1 (no slot leaked), and the server still served afterwards.
+- Period (tested only): updates arrive 1.0 s apart, and the time is within 1 s of the host's clock.
+- The loop law on a real run: the reference's 87-step trace from a scenario (served, 404, aged out, hang-up,
+  pipelined, split across a tick) satisfies `kernelOk` and `follows N exact` in Lean. Three mutated copies (count + 1,
+  one page byte changed, the listener closed) are rejected.
+- The bytes and the verdicts: Lean's `head`, `notFoundResponse` and `render` on 5 samples, and `classify` on 421
+  requests, equal the reference's and conform's own copy.
+- A browser renders it: headless Chromium 158 shows the time changing and the count 1. The page stays `loading`,
+  because the HTML never ends, and only one `<script>` element remains, because each update removes itself.
+
+**Assumed**: the kernel contract below (K-*), and for the loop proof, the AArch64 model and the machine binding
+(HOOKs in the law files). Throughput and latency can only be measured, so they belong to the stress task.
+
+**Not proved yet**: `LoopLaw` for any implementation (none exists yet); `Wire` and `AtMostN` as consequences of
+`LoopLaw`; `DecidedBy classify` in general; the cells' `Functional` laws.
+
+## The system-call contract
+
+The loop's proof assumes it, and it is trusted the way the AArch64 semantics are. Base:
+[IlkLean.Linux](../../ilk/lean/IlkLean/Linux.lean). `kernelOk` is the part a trace can show: accept4 returns a fd that
+is not open (K-fd); read returns at most `max` bytes; epoll_wait returns between 1 and `max` open fds; sendto accepts
+at most what it was given; any call may fail with an errno. The rest is named in words:
+
+| name | assumption |
+|---|---|
+| K-block | Only epoll_wait may block. Client sockets come from accept4 with `SOCK_NONBLOCK`, sendto passes `MSG_DONTWAIT`, and the listener and timer are nonblocking (`err 11`, EAGAIN) |
+| K-wire | The peer of fd f receives exactly `b.take n` of each `sendto f b → ok n`, in order, and nothing after `close f`. `MSG_NOSIGNAL`: EPIPE, no SIGPIPE |
+| K-recv | A connection's reads return, in order, the bytes its peer sent. `bytes []` is end of stream |
+| K-ready | Level-triggered epoll reports a readable or hung-up fd, and reports it again later while it stays readable |
+| K-timer | The timerfd (CLOCK_MONOTONIC, period 1 s) becomes readable once a period, and an 8-byte read returns at least 1 |
+| K-clock | `clock_gettime(CLOCK_REALTIME)` gives `tv_sec ≥ 0` |
+| K-close | close releases the fd even on error, and removes it from the epoll set |
+| K-mem | Each call writes only to the buffer it was given, within its size, and reads only its input buffers |
+| K-fd | accept4 returns a fd not open in the process (checked by `kernelOk`) |
+
+What [io_uring would add](../../ilk/lean/IlkLean/Linux/Uring.lean), kept separate so the speed work can weigh its proof
+cost: **U-enter** (`io_uring_enter` takes K-block's place), **U-op** (each operation keeps its call's contract, with
+the result in its CQE), **U-order** (sends in flight together are unordered, so at most one per socket, or linked),
+**U-buffer** (a send's bytes must not change until its CQE, so a shared chunk can be rewritten only after every send of
+the tick completes), **U-dontwait**, **U-cq** (the ring has room for everything in flight), **U-mem** (the rings are
+memory both sides write, which the machine model does not have yet) and **U-kernel** (Linux 5.6 or later, not
+disabled). Its `completed` maps an io_uring trace back to a base trace, so `Wire` carries over. The io_uring loop
+monitor is not written.
+
+## Designs the laws allow
+
+The loop law covers one event loop with its own listener, epoll instance and timer. `LoopLaw cap shown` takes the
+design as two parameters:
+- **One loop**: `LoopLaw N exact`. The count each chunk carries is exactly this loop's count of clients being served.
+- **k loops, one per core, each with its own `SO_REUSEPORT` listener**: each loop keeps `LoopLaw (N / k) (among k)`.
+  A chunk may count the other loops' clients but never fewer than its own (`ex_among`). The exact sum, with each loop
+  publishing its count in shared memory, is a law for that design to add.
+- **io_uring batching**: its trace is submissions and completions. The base laws carry over through
+  `Uring.completed`, but the loop monitor for it is not written (above).
+- **Render once** holds in every design: all chunks of one tick are the same bytes (`tickChunkOk`).
+
+The laws a client can observe (`Wire`, `AtMostN` and everything conform checks) do not depend on the design.
+
+## Decisions, each with its reason
+
+| decision | value | reason |
+|---|---|---|
+| clients at most | `N = 65536` in all (with k loops, `N / k` each) | Tens of thousands fit in 4 GB. The server keeps 12 bytes per slot (768 KiB), and an idle TCP socket costs the kernel a few KiB, so 65536 sockets use well under 1 GB. The count fits 5 digits. Setup raises RLIMIT_NOFILE to N + 64 or refuses to start |
+| update period | `T = 1 s` (timerfd, CLOCK_MONOTONIC) | The time is shown to the second. A late timer is read once, and its tick renders one chunk |
+| request limit | `R = 16384` bytes, request line and header section together | Node's default limit, so the comparison is fair. RFC 9112 §3 recommends at least 8000 for the request line alone |
+| unfinished request | closed with nothing sent at its `A = 5`th tick (4 to 5 s) | Bounds what a client that never finishes (slowloris) can hold. A browser sends its request in one packet |
+| what is served | exactly `GET / HTTP/1.1` CRLF, any header section, the empty line, nothing after | The smallest useful request. Only HTTP/1.1 (`HTTP/1.1` is case-sensitive, §2.3), because §6.1 forbids a chunked response to HTTP/1.0. No query string and no absolute-form |
+| what is not | one fixed 404 for everything else (`Content-Length: 10`, `Connection: close`, `not found\n`), then close | One constant, nothing taken from the request. See the deviations below |
+| when the 404 is sent | when the header section ends, or at `R` bytes | The client has stopped sending by then, so the close is a FIN and the 404 arrives. A close with unread bytes is a reset, which may lose it |
+| line endings | CRLF only. A bare CR is a byte of its line; a bare LF ends nothing | §2.2: a recipient MAY take LF alone, and a bare CR is to be rejected or replaced with SP. Replacing it costs nothing |
+| a byte after a request to be served (pipelining), or any later byte, or end of stream | close | The response never ends, so a second request could never be answered. And a read that returns anything is how a hang-up is found |
+| hang-up | a read returns 0, or an error other than EAGAIN | Events are hints; a read decides. So an event for a fd that was closed and reused does no harm |
+| a slow client | dropped when a send is not taken whole; no per-client output buffer | Fixed memory, and nobody waits. The only slack is the kernel's buffer: `SO_SNDBUF = 4096` on the listener, inherited and doubled by Linux to 8 KiB. A client may fall 8 KiB plus its own receive buffer behind (measured: 94 s) |
+| over capacity | accept, then close at once with nothing sent | Leaving clients in the backlog would let it fill with clients that cannot be served. A browser shows a connection error |
+| sending | `sendto(fd, b, len, MSG_DONTWAIT \| MSG_NOSIGNAL)` | Nonblocking whatever the fd's flags, and no SIGPIPE to handle. A `write` design must ignore SIGPIPE at setup |
+| the head | `200 OK`, `Content-Type: text/html; charset=utf-8`, `Transfer-Encoding: chunked`, `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, then the page as the first chunk, in one send | The charset in the header means the browser renders without sniffing. Nothing is cached. One send, so the head is whole or the client is dropped |
+| the page | 297 bytes: `#t` and `#n`, and `t(s, n)`, which shows `new Date(s*1000).toLocaleString()` and `+n` and then removes the `<script>` that called it | The browser shows local time without the server knowing the zone, and the DOM stays one script long however long the page runs |
+| an update | `<script>t("TTTTTTTTTT","CCCCC")</script>\n`: time mod 10^10 and count mod 10^5, zero-padded strings, so every chunk is 47 bytes (`29` CRLF ... CRLF) | Fixed width makes the render cell 47 constant bytes with 15 digits written in. The numbers are strings because `0010` is an octal literal in sloppy-mode JavaScript |
+| the count | clients being served at the tick: head sent whole, not closed. Clients still sending their request are not counted | "The number of connected clients" a page shows to people. A half-open connection is not a client yet |
+| render once | every chunk of one tick is the same bytes | The fast designs send one buffer to everyone |
+| per wake-up | read 4096 bytes, at most 64 events, at most 64 accepts, at most `wakeMax` calls between two epoll_waits | Level-triggered epoll brings the rest next time. The bound is how "never stalls" is stated |
+| listener | IPv4 `0.0.0.0:8080`, backlog 4096, `SO_REUSEADDR` (the reference takes `--port`) | Minimal. IPv6 would add a second listener. 4096 is Linux's somaxconn |
+
+### Where tick departs from RFC 9112, and why
+
+- §3.2: "A server MUST respond with a 400 (Bad Request) status code to any HTTP/1.1 request message that lacks a Host
+  header field". tick does not read header fields, so it serves `GET /` without Host. Checking Host would mean parsing
+  field lines, and the response depends on nothing they say.
+- §3: "Recipients of an invalid request-line SHOULD respond with either a 400 (Bad Request) error or a 301". tick
+  sends its one 404 instead. A single constant response is part of the no-echo law. §3 also has a 501 for an unknown
+  method and a 414 for a long target, and those get the 404 too.
+- §2.2: "a server that is expecting to receive and parse a request-line SHOULD ignore at least one empty line (CRLF)
+  received prior to the request-line". tick does not, so a leading CRLF gets the 404. A browser never sends one:
+  "An HTTP/1.1 user agent MUST NOT preface or follow a request with an extra CRLF".
+
+What tick does follow, and where the RFC says it (RFC 9112, rfc-editor.org text, sha256
+`e4f426ba…d8937`, fetched 2026-12-11):
+- §3: "request-line = method SP request-target SP HTTP-version". tick matches one request-line exactly, byte for byte.
+- §2.1: "HTTP-message = start-line CRLF *( field-line CRLF ) CRLF [ message-body ]". A request ends at the empty line.
+- §2.2: "A recipient of such a bare CR MUST consider that element to be invalid or replace each bare CR with SP".
+- §7.1: "chunk = chunk-size [ chunk-ext ] CRLF chunk-data CRLF", "chunk-size = 1*HEXDIG". tick never sends the
+  `last-chunk`, so the body never ends.
+- §6.1: "A server MUST NOT send a response containing Transfer-Encoding unless the corresponding request indicates
+  HTTP/1.1 (or later minor revisions)."
+
+## Running it
+
+```sh
+tools/ilk-remote tosh -- ilk prove proto/tick.ilk                          # the laws type-check, closed laws proved
+tools/ilk-remote tosh -- proto/tick.ilk/ref/conform_ref.sh                 # reference vs conform (~2.5 min; --skip slow: 1 min)
+tools/ilk-remote tosh -- python3 proto/tick.ilk/ref/xcheck.py              # Lean vs reference, and the loop law on a real trace
+tools/ilk-remote tosh -- python3 proto/tick.ilk/ref/mutants.py             # conform against broken servers (~12 min)
+python3 proto/tick.ilk/ref/conform.py HOST:PORT [--cap N] [--remote]      # any tick server, black box
+node proto/tick.ilk/ref/browser_check.mjs http://HOST:PORT/ chromium      # a real browser
+```

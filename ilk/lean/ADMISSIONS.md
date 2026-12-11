@@ -347,9 +347,10 @@ first floating-point definitions of the model, [IlkLean/A64/Float.lean](IlkLean/
   traces of system calls that the loop law must accept or reject). Each is a closed proposition that is true by
   evaluation. Written `by refine (?_ : _ = _); decide +kernel` (or `refine ⟨?_, ?_⟩ <;> decide +kernel`).
 - **Pain:** cannot be proved otherwise in the subset. The term `rfl` makes the elaborator evaluate the law (Meta
-  `isDefEq`), which stops at `maxRecDepth` on any example longer than a few dozen bytes (measured on tosh: 22 of the
-  29 examples), and `set_option maxRecDepth` is not admitted. `decide +kernel` hands the same `Decidable` instance
-  straight to the kernel: all 29 check in 14 s on tosh.
+  `isDefEq`), which stopped at `maxRecDepth` on every example longer than a few dozen bytes (tosh, 2026-12-11: all of
+  `loop`'s, `ex_head`, and most of `parse`'s), and `set_option maxRecDepth` is not admitted. `decide +kernel` hands the
+  same `Decidable` instance straight to the kernel: all 28 check in about 15 s on tosh. Two 16 KiB examples exceed
+  even the kernel's recursion limit; they became tested shapes (`tick:parse` `Limit`).
 - **Fear:** none for soundness: the kernel checks the evaluation, as it checks every proof. Two ways it could be
   misused, both closed: `decide +native` is `native_decide` (an axiom per proof, trusting the compiler); the token
   `native` is now forbidden, and the axiom audit refuses `*._native.*` anyway. And evaluation proves only the closed

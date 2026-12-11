@@ -55,7 +55,8 @@ replayable attempt to prove `False` with the addition. `debug.skipKernelTC` is n
 
 **Trusted base.** A `proof` verdict is believed only as far as these: the Lean v4.34.0 kernel and `Init`'s
 definitions (`Nat`, `BitVec`, `UInt64`); the subset gate (static pass and axiom audit); the AArch64
-semantics in `lib`, diff-tested against hardware; the decoder from words to instructions, diff-tested
+semantics in `lib`, diff-tested against hardware; the Linux system-call contract in `lib` (`IlkLean.Linux`, its
+named assumptions K-…, and `IlkLean.Linux.Uring`'s U-…), for laws about programs that call the kernel; the decoder from words to instructions, diff-tested
 against an assembler/disassembler; the extractor that takes the cell's bytes from the built object and hashes
 them; the ratified law statements and law helpers (they define what is proved), and so the
 [ratification procedure](RATIFY.md) and the anchors it checks them against; the hardware matching
