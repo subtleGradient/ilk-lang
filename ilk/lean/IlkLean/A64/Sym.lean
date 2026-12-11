@@ -158,6 +158,35 @@ theorem v_setV (s : State) (r : BitVec 5) (v : BitVec 128) (i : BitVec 5) :
     (s.setV r v).v i = if i = r then v else s.v i := rfl
 theorem v_next (s : State) : s.next.v = s.v := rfl
 
+/-! ## The same, bundled: one name per accessor for `simp only`
+
+Custom simp sets need an attribute, which the subset has none of. A conjunction is a rule set too. -/
+
+theorem getX_set (s : State) (r : BitVec 5) :
+    (∀ r' v, (s.setX r' v).getX r = if r = r' then (if r' = 31#5 then 0#64 else v) else s.getX r) ∧
+    (∀ v, (s.setSP v).getX r = s.getX r) ∧ (∀ v, (s.setPC v).getX r = s.getX r) ∧
+    (∀ f, (s.setFlags f).getX r = s.getX r) ∧ (∀ m, (s.setMem m).getX r = s.getX r) ∧
+    (∀ r' v, (s.setV r' v).getX r = s.getX r) ∧ s.next.getX r = s.getX r :=
+  ⟨fun r' v => getX_setX s r' r v, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ _ => rfl, rfl⟩
+
+theorem sp_set (s : State) :
+    (∀ r v, (s.setX r v).sp = s.sp) ∧ (∀ v, (s.setSP v).sp = v) ∧ (∀ v, (s.setPC v).sp = s.sp) ∧
+    (∀ f, (s.setFlags f).sp = s.sp) ∧ (∀ m, (s.setMem m).sp = s.sp) ∧ (∀ r v, (s.setV r v).sp = s.sp) ∧
+    s.next.sp = s.sp :=
+  ⟨sp_setX s, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ _ => rfl, rfl⟩
+
+theorem pc_set (s : State) :
+    (∀ r v, (s.setX r v).pc = s.pc) ∧ (∀ v, (s.setSP v).pc = s.pc) ∧ (∀ v, (s.setPC v).pc = v) ∧
+    (∀ f, (s.setFlags f).pc = s.pc) ∧ (∀ m, (s.setMem m).pc = s.pc) ∧ (∀ r v, (s.setV r v).pc = s.pc) ∧
+    s.next.pc = s.pc + 4#64 :=
+  ⟨pc_setX s, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ _ => rfl, rfl⟩
+
+theorem nzcv_set (s : State) :
+    (∀ r v, (s.setX r v).nzcv = s.nzcv) ∧ (∀ v, (s.setSP v).nzcv = s.nzcv) ∧ (∀ v, (s.setPC v).nzcv = s.nzcv) ∧
+    (∀ f, (s.setFlags f).nzcv = f) ∧ (∀ m, (s.setMem m).nzcv = s.nzcv) ∧ (∀ r v, (s.setV r v).nzcv = s.nzcv) ∧
+    s.next.nzcv = s.nzcv :=
+  ⟨nzcv_setX s, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ _ => rfl, rfl⟩
+
 /-! ## One lemma per admitted encoding
 
 Each is `exec` of one constructor, restated with the setters above and with AddWithCarry's result as `+` or `-`.
@@ -409,5 +438,13 @@ theorem instAt_base_add (base : BitVec 64) (code : List (BitVec 32)) (allow : Ac
   · simp only [h, ↓reduceIte]
 
 theorem allowAll_eq (a : Access) : allowAll a = true := rfl
+
+-- The rules that turn `Runs env G (n + 1) s Q` into one executed instruction and `Runs env G n s' Q`.
+theorem runs_rules (env : Env) (G : Access → Prop) (Q : State → Prop) :
+    (∀ n s, Runs env G (n + 1) s Q = RunsFrom env G n (stepAt env (instAt env s.pc) s) Q) ∧
+    (∀ n s', RunsFrom env G n (.ok (s', none)) Q = Runs env G n s' Q) ∧
+    (∀ n s' a, RunsFrom env G n (.ok (s', some a)) Q = (G a ∧ Runs env G n s' Q)) ∧
+    (∀ s, Runs env G 0 s Q = Q s) :=
+  ⟨fun n s => by rw [runs_succ, step_eq], fun _ _ => rfl, fun _ _ _ => rfl, fun s => runs_zero env G s Q⟩
 
 end IlkLean.A64
