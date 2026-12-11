@@ -1,9 +1,11 @@
 ---
 id: task-lawdd-colscale-law
 level: low
-status: pending
+status: stale
 blocked_by: ["task-lawdd-colscale-fmul"]
 ---
+
+> Stale (2026-12-11): [retro 3](../proto/notes/lawdd-retro-3.md) applied the stop rule before this started. Reopen it if a proof has a named reason.
 
 # Draft the exact law for `colscale`, and bind it to AArch64
 

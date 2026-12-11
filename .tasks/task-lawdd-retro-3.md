@@ -1,8 +1,8 @@
 ---
 id: task-lawdd-retro-3
 level: low
-status: pending
-blocked_by: ["task-lawdd-colscale-proof"]
+status: done
+blocked_by: ["task-lawdd-colscale-tests", "task-lawdd-colscale-fmul"]
 ---
 
 # Retro 3: apply the stop rule
@@ -18,4 +18,9 @@ written there, whichever way it falls:
 
 Weak rejections don't count as caught.
 
-Done when `proto/notes/lawdd-retro-3.md` has the table and the decision, and the tasks match it.
+Done when [`proto/notes/lawdd-retro-3.md`](../proto/notes/lawdd-retro-3.md) has the table and the decision, and the tasks match it.
+
+## Evidence (2026-12-11)
+
+Written before the proof rather than after it: the sealed mutants were all caught, which is the stop row. Decision and table in
+[retro 3](../proto/notes/lawdd-retro-3.md).

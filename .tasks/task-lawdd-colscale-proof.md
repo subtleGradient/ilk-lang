@@ -1,9 +1,11 @@
 ---
 id: task-lawdd-colscale-proof
 level: low
-status: pending
+status: stale
 blocked_by: ["task-lawdd-colscale-fmul", "task-lawdd-colscale-tests", "task-lawdd-colscale-law"]
 ---
+
+> Stale (2026-12-11): [retro 3](../proto/notes/lawdd-retro-3.md) applied the stop rule before this started. Reopen it if a proof has a named reason.
 
 # Prove `colscale/aarch64` for every input, and record what it cost
 
