@@ -200,8 +200,8 @@ def exec (i : Inst) (s : State) : Except Fault (State × Option Access) :=
   -- FMUL (vector), fmul_advsimd_vec.xml, FMUL_asimdsame_only, .4S: lane by lane,
   -- result[e*:32] = FPMul{32}(operand1[e*:32], operand2[e*:32], FPCR()). Defined for FPCR = 0 only.
   | .fmul4s rm rn rd =>
-    if s.fpcr ≠ 0 then .error (.fpcr s.pc s.fpcr) else
-    pureStep (s.setV rd (zip4 fpMul32 (s.getV rn) (s.getV rm))).next
+    if s.fpcr = 0 then pureStep (s.setV rd (zip4 fpMul32 (s.getV rn) (s.getV rm))).next
+    else .error (.fpcr s.pc s.fpcr)
   -- LD1 (multiple structures), ld1_advsimd_mult.xml, LD1_asisdlse_R4_4v, four registers, .4S, no offset.
   -- rpt = 4, selem = 1, elements = 4: register (t + r) MOD 32 gets the four elements at address + 16 r.
   -- Arm reads the sixteen elements one by one; here that is one access of 64 bytes.

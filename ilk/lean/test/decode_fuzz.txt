@@ -1,4 +1,4 @@
-# objdump -d -M no-aliases (GNU objdump (GNU Binutils) 2.46.0) on 3895 words: the cell's, bit flips of them, random. word, text.
+# objdump -d -M no-aliases (GNU objdump (GNU Binutils) 2.46.0) on 4117 words: the cells', bit flips of them, random. word, text.
 d37ef4cb	ubfm x11, x6, #62, #61
 d37df0a6	ubfm x6, x5, #61, #60
 91003cc6	add x6, x6, #0xf
@@ -3894,3 +3894,225 @@ ad5503ff	ldp q31, q0, [sp, #672]
 1cdb88da	ldr s26, 0xfffffffffffb7118
 ff30e0f8	.inst 0xff30e0f8 ; undefined
 ab3983bb	adds x27, x29, w25, sxtb
+4c4028c0	ld1 {v0.4s-v3.4s}, [x6]
+4c4028c1	ld1 {v1.4s-v4.4s}, [x6]
+4c4028c2	ld1 {v2.4s-v5.4s}, [x6]
+4c4028c4	ld1 {v4.4s-v7.4s}, [x6]
+4c4028c8	ld1 {v8.4s-v11.4s}, [x6]
+4c4028d0	ld1 {v16.4s-v19.4s}, [x6]
+4c4028e0	ld1 {v0.4s-v3.4s}, [x7]
+4c402880	ld1 {v0.4s-v3.4s}, [x4]
+4c402840	ld1 {v0.4s-v3.4s}, [x2]
+4c4029c0	ld1 {v0.4s-v3.4s}, [x14]
+4c402ac0	ld1 {v0.4s-v3.4s}, [x22]
+4c402cc0	ld1 {v0.2d-v3.2d}, [x6]
+4c4020c0	ld1 {v0.16b-v3.16b}, [x6]
+4c4038c0	.inst 0x4c4038c0 ; undefined
+4c4008c0	ld4 {v0.4s-v3.4s}, [x6]
+4c4068c0	ld1 {v0.4s-v2.4s}, [x6]
+4c40a8c0	ld1 {v0.4s-v1.4s}, [x6]
+4c4128c0	.inst 0x4c4128c0 ; undefined
+4c4228c0	.inst 0x4c4228c0 ; undefined
+4c4428c0	.inst 0x4c4428c0 ; undefined
+4c4828c0	.inst 0x4c4828c0 ; undefined
+4c5028c0	.inst 0x4c5028c0 ; undefined
+4c6028c0	.inst 0x4c6028c0 ; undefined
+4c0028c0	st1 {v0.4s-v3.4s}, [x6]
+4cc028c0	ld1 {v0.4s-v3.4s}, [x6], x0
+4d4028c0	ld3 {v0.b-v2.b}[10], [x6]
+4e4028c0	trn1 v0.8h, v6.8h, v0.8h
+484028c0	ldxrh w0, [x6]
+444028c0	cmla z0.h, z6.h, z0.h, #180
+5c4028c0	ldr d0, 0x80518
+6c4028c0	ldnp d0, d10, [x6]
+0c4028c0	ld1 {v0.2s-v3.2s}, [x6]
+cc4028c0	.inst 0xcc4028c0 ; undefined
+4c4038e0	.inst 0x4c4038e0 ; undefined
+485028c0	ldxrh w0, [x6]
+4c40aac0	ld1 {v0.4s-v1.4s}, [x22]
+4c40a8d0	ld1 {v16.4s-v17.4s}, [x6]
+4c4268c0	.inst 0x4c4268c0 ; undefined
+4c4029c8	ld1 {v8.4s-v11.4s}, [x14]
+5c4020c0	ldr d0, 0x80418
+4c482840	.inst 0x4c482840 ; undefined
+4e402840	trn1 v0.8h, v2.8h, v0.8h
+4c4020c1	ld1 {v1.16b-v4.16b}, [x6]
+6c402ac0	ldnp d0, d10, [x22]
+4cc028d0	ld1 {v16.4s-v19.4s}, [x6], x0
+4cdf28e4	ld1 {v4.4s-v7.4s}, [x7], #64
+4cdf28e5	ld1 {v5.4s-v8.4s}, [x7], #64
+4cdf28e6	ld1 {v6.4s-v9.4s}, [x7], #64
+4cdf28e0	ld1 {v0.4s-v3.4s}, [x7], #64
+4cdf28ec	ld1 {v12.4s-v15.4s}, [x7], #64
+4cdf28f4	ld1 {v20.4s-v23.4s}, [x7], #64
+4cdf28c4	ld1 {v4.4s-v7.4s}, [x6], #64
+4cdf28a4	ld1 {v4.4s-v7.4s}, [x5], #64
+4cdf2864	ld1 {v4.4s-v7.4s}, [x3], #64
+4cdf29e4	ld1 {v4.4s-v7.4s}, [x15], #64
+4cdf2ae4	ld1 {v4.4s-v7.4s}, [x23], #64
+4cdf2ce4	ld1 {v4.2d-v7.2d}, [x7], #64
+4cdf20e4	ld1 {v4.16b-v7.16b}, [x7], #64
+4cdf38e4	.inst 0x4cdf38e4 ; undefined
+4cdf08e4	ld4 {v4.4s-v7.4s}, [x7], #64
+4cdf68e4	ld1 {v4.4s-v6.4s}, [x7], #48
+4cdfa8e4	ld1 {v4.4s-v5.4s}, [x7], #32
+4cde28e4	ld1 {v4.4s-v7.4s}, [x7], x30
+4cdd28e4	ld1 {v4.4s-v7.4s}, [x7], x29
+4cdb28e4	ld1 {v4.4s-v7.4s}, [x7], x27
+4cd728e4	ld1 {v4.4s-v7.4s}, [x7], x23
+4ccf28e4	ld1 {v4.4s-v7.4s}, [x7], x15
+4cff28e4	.inst 0x4cff28e4 ; undefined
+4c9f28e4	st1 {v4.4s-v7.4s}, [x7], #64
+4c5f28e4	.inst 0x4c5f28e4 ; undefined
+4ddf28e4	ld3 {v4.b-v6.b}[10], [x7], #3
+4edf28e4	trn1 v4.2d, v7.2d, v31.2d
+48df28e4	ldlarh w4, [x7]
+44df28e4	cmla z4.d, z7.d, z31.d, #180
+5cdf28e4	ldr d4, 0xfffffffffffbe51c
+6cdf28e4	ldp d4, d10, [x7], #496
+0cdf28e4	ld1 {v4.2s-v7.2s}, [x7], #32
+ccdf28e4	.inst 0xccdf28e4 ; undefined
+4cdf28b4	ld1 {v20.4s-v23.4s}, [x5], #64
+4ddf08e4	ld1 {v4.b}[10], [x7], #1
+4cdd28f4	ld1 {v20.4s-v23.4s}, [x7], x29
+48df28e5	ldlarh w5, [x7]
+48df68e4	ldlarh w4, [x7]
+4cdf2aec	ld1 {v12.4s-v15.4s}, [x23], #64
+4cdf78e4	ld1 {v4.4s}, [x7], #16
+0cdf08e4	ld4 {v4.2s-v7.2s}, [x7], #32
+4cdf28cc	ld1 {v12.4s-v15.4s}, [x6], #64
+4ddf2864	ld3 {v4.b-v6.b}[10], [x3], #3
+ccdf28a4	.inst 0xccdf28a4 ; undefined
+68df28e4	ldpsw x4, x10, [x7], #248
+6e24dc00	fmul v0.4s, v0.4s, v4.4s
+6e24dc01	fmul v1.4s, v0.4s, v4.4s
+6e24dc02	fmul v2.4s, v0.4s, v4.4s
+6e24dc04	fmul v4.4s, v0.4s, v4.4s
+6e24dc08	fmul v8.4s, v0.4s, v4.4s
+6e24dc10	fmul v16.4s, v0.4s, v4.4s
+6e24dc20	fmul v0.4s, v1.4s, v4.4s
+6e24dc40	fmul v0.4s, v2.4s, v4.4s
+6e24dc80	fmul v0.4s, v4.4s, v4.4s
+6e24dd00	fmul v0.4s, v8.4s, v4.4s
+6e24de00	fmul v0.4s, v16.4s, v4.4s
+6e24d800	.inst 0x6e24d800 ; undefined
+6e24d400	faddp v0.4s, v0.4s, v4.4s
+6e24cc00	fmlal2 v0.4s, v0.4h, v4.4h
+6e24fc00	fdiv v0.4s, v0.4s, v4.4s
+6e249c00	pmul v0.16b, v0.16b, v4.16b
+6e245c00	uqrshl v0.16b, v0.16b, v4.16b
+6e25dc00	fmul v0.4s, v0.4s, v5.4s
+6e26dc00	fmul v0.4s, v0.4s, v6.4s
+6e20dc00	fmul v0.4s, v0.4s, v0.4s
+6e2cdc00	fmul v0.4s, v0.4s, v12.4s
+6e34dc00	fmul v0.4s, v0.4s, v20.4s
+6e04dc00	.inst 0x6e04dc00 ; undefined
+6e64dc00	fmul v0.2d, v0.2d, v4.2d
+6ea4dc00	famin v0.4s, v0.4s, v4.4s
+6f24dc00	.inst 0x6f24dc00 ; undefined
+6c24dc00	stnp d0, d23, [x0, #-440]
+6a24dc00	.inst 0x6a24dc00 ; undefined
+6624dc00	.inst 0x6624dc00 ; undefined
+7e24dc00	.inst 0x7e24dc00 ; undefined
+4e24dc00	fmulx v0.4s, v0.4s, v4.4s
+2e24dc00	fmul v0.2s, v0.2s, v4.2s
+ee24dc00	.inst 0xee24dc00 ; undefined
+6624dc01	.inst 0x6624dc01 ; undefined
+6a24dc40	.inst 0x6a24dc40 ; undefined
+6e05dc00	.inst 0x6e05dc00 ; undefined
+66a4dc00	.inst 0x66a4dc00 ; undefined
+6e24dc12	fmul v18.4s, v0.4s, v4.4s
+6e26cc00	fmlal2 v0.4s, v0.4h, v6.4h
+6e209c00	pmul v0.16b, v0.16b, v0.16b
+6e24d900	.inst 0x6e24d900 ; undefined
+6e245800	.inst 0x6e245800 ; undefined
+6a25dc00	.inst 0x6a25dc00 ; undefined
+6e26dc04	fmul v4.4s, v0.4s, v6.4s
+6c24d800	stnp d0, d22, [x0, #-440]
+4c9f28c0	st1 {v0.4s-v3.4s}, [x6], #64
+4c9f28c1	st1 {v1.4s-v4.4s}, [x6], #64
+4c9f28c2	st1 {v2.4s-v5.4s}, [x6], #64
+4c9f28c4	st1 {v4.4s-v7.4s}, [x6], #64
+4c9f28c8	st1 {v8.4s-v11.4s}, [x6], #64
+4c9f28d0	st1 {v16.4s-v19.4s}, [x6], #64
+4c9f28e0	st1 {v0.4s-v3.4s}, [x7], #64
+4c9f2880	st1 {v0.4s-v3.4s}, [x4], #64
+4c9f2840	st1 {v0.4s-v3.4s}, [x2], #64
+4c9f29c0	st1 {v0.4s-v3.4s}, [x14], #64
+4c9f2ac0	st1 {v0.4s-v3.4s}, [x22], #64
+4c9f2cc0	st1 {v0.2d-v3.2d}, [x6], #64
+4c9f20c0	st1 {v0.16b-v3.16b}, [x6], #64
+4c9f38c0	.inst 0x4c9f38c0 ; undefined
+4c9f08c0	st4 {v0.4s-v3.4s}, [x6], #64
+4c9f68c0	st1 {v0.4s-v2.4s}, [x6], #48
+4c9fa8c0	st1 {v0.4s-v1.4s}, [x6], #32
+4c9e28c0	st1 {v0.4s-v3.4s}, [x6], x30
+4c9d28c0	st1 {v0.4s-v3.4s}, [x6], x29
+4c9b28c0	st1 {v0.4s-v3.4s}, [x6], x27
+4c9728c0	st1 {v0.4s-v3.4s}, [x6], x23
+4c8f28c0	st1 {v0.4s-v3.4s}, [x6], x15
+4cbf28c0	.inst 0x4cbf28c0 ; undefined
+4cdf28c0	ld1 {v0.4s-v3.4s}, [x6], #64
+4c1f28c0	.inst 0x4c1f28c0 ; undefined
+4d9f28c0	st3 {v0.b-v2.b}[10], [x6], #3
+4e9f28c0	trn1 v0.4s, v6.4s, v31.4s
+489f28c0	stllrh w0, [x6]
+449f28c0	cmla z0.s, z6.s, z31.s, #180
+5c9f28c0	ldr d0, 0xfffffffffff3e518
+6c9f28c0	stp d0, d10, [x6], #496
+0c9f28c0	st1 {v0.2s-v3.2s}, [x6], #32
+cc9f28c0	.inst 0xcc9f28c0 ; undefined
+4c8f2880	st1 {v0.4s-v3.4s}, [x4], x15
+4c9e2cc0	st1 {v0.2d-v3.2d}, [x6], x30
+441f28c0	cmla z0.b, z6.b, z31.b, #180
+089f28c0	stllrb w0, [x6]
+449f28c2	cmla z2.s, z6.s, z31.s, #180
+4cdf08c0	ld4 {v0.4s-v3.4s}, [x6], #64
+4c9b08c0	st4 {v0.4s-v3.4s}, [x6], x27
+4e1f28c0	trn1 v0.16b, v6.16b, v31.16b
+4c9fa8c1	st1 {v1.4s-v2.4s}, [x6], #32
+5cbf28c0	ldr d0, 0xfffffffffff7e518
+4cbf28c8	.inst 0x4cbf28c8 ; undefined
+4c402bfe	ld1 {v30.4s-v1.4s}, [sp]
+4c402bff	ld1 {v31.4s-v2.4s}, [sp]
+4c402bfc	ld1 {v28.4s-v31.4s}, [sp]
+4c402bfa	ld1 {v26.4s-v29.4s}, [sp]
+4c402bf6	ld1 {v22.4s-v25.4s}, [sp]
+4c402bee	ld1 {v14.4s-v17.4s}, [sp]
+4c402bde	ld1 {v30.4s-v1.4s}, [x30]
+4c402bbe	ld1 {v30.4s-v1.4s}, [x29]
+4c402b7e	ld1 {v30.4s-v1.4s}, [x27]
+4c402afe	ld1 {v30.4s-v1.4s}, [x23]
+4c4029fe	ld1 {v30.4s-v1.4s}, [x15]
+4c402ffe	ld1 {v30.2d-v1.2d}, [sp]
+4c4023fe	ld1 {v30.16b-v1.16b}, [sp]
+4c403bfe	.inst 0x4c403bfe ; undefined
+4c400bfe	ld4 {v30.4s-v1.4s}, [sp]
+4c406bfe	ld1 {v30.4s-v0.4s}, [sp]
+4c40abfe	ld1 {v30.4s-v31.4s}, [sp]
+4c412bfe	.inst 0x4c412bfe ; undefined
+4c422bfe	.inst 0x4c422bfe ; undefined
+4c442bfe	.inst 0x4c442bfe ; undefined
+4c482bfe	.inst 0x4c482bfe ; undefined
+4c502bfe	.inst 0x4c502bfe ; undefined
+4c602bfe	.inst 0x4c602bfe ; undefined
+4c002bfe	st1 {v30.4s-v1.4s}, [sp]
+4cc02bfe	ld1 {v30.4s-v1.4s}, [sp], x0
+4d402bfe	ld3 {v30.b-v0.b}[10], [sp]
+4e402bfe	trn1 v30.8h, v31.8h, v0.8h
+48402bfe	ldxrh w30, [sp]
+44402bfe	cmla z30.h, z31.h, z0.h, #180
+5c402bfe	ldr d30, 0x8057c
+6c402bfe	ldnp d30, d10, [sp]
+0c402bfe	ld1 {v30.2s-v1.2s}, [sp]
+cc402bfe	.inst 0xcc402bfe ; undefined
+4d400bfe	ld1 {v30.b}[10], [sp]
+4c40a9fe	ld1 {v30.4s-v31.4s}, [x15]
+4cc0abfe	ld1 {v30.4s-v31.4s}, [sp], x0
+4cc02afe	ld1 {v30.4s-v1.4s}, [x23], x0
+4e402b7e	trn1 v30.8h, v27.8h, v0.8h
+4c40ab7e	ld1 {v30.4s-v31.4s}, [x27]
+4cc02bfc	ld1 {v28.4s-v31.4s}, [sp], x0
+6c4023fe	ldnp d30, d8, [sp]
+54402bfe	bc.al 0x8057c
+4c402b7f	ld1 {v31.4s-v2.4s}, [x27]

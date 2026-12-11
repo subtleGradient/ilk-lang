@@ -2,6 +2,7 @@
 -- and the lemmas proofs about cells are built from (Run, Bits, Frame, Sym).
 import IlkLean.A64.State
 import IlkLean.A64.Decode
+import IlkLean.A64.Float
 import IlkLean.A64.Sem
 import IlkLean.A64.Abi
 import IlkLean.A64.Run

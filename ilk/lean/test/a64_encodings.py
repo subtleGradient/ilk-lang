@@ -54,6 +54,10 @@ RESTRICT = {
     "SUB_asimdsame_only": ("sub_advsimd", 0x40C00000, 0x40800000, "Q = 1, size = 10 (.4S)"),
     "ADD_asimdsame_only": ("add_advsimd", 0x40C00000, 0x40800000, "Q = 1, size = 10 (.4S)"),
     "ABS_asimdmisc_R": ("abs_advsimd", 0x40C00000, 0x40800000, "Q = 1, size = 10 (.4S)"),
+    "FMUL_asimdsame_only": ("fmul_advsimd_vec", 0x40400000, 0x40000000, "Q = 1, sz = 0 (.4S)"),
+    "LD1_asisdlse_R4_4v": ("ld1_advsimd_mult", 0x40000C00, 0x40000800, "Q = 1, size = 10 (.4S)"),
+    "LD1_asisdlsep_I4_i4": ("ld1_advsimd_mult", 0x40000C00, 0x40000800, "Q = 1, size = 10 (.4S)"),
+    "ST1_asisdlsep_I4_i4": ("st1_advsimd_mult", 0x40000C00, 0x40000800, "Q = 1, size = 10 (.4S)"),
 }
 
 

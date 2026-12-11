@@ -23,7 +23,7 @@ theorem and_imm : decodeBitMasks true 59 60 true = some (0xfffffffffffffff0, 0xf
 def entry (lq : BitVec 64) : State :=
   { x := fun i => if i.val = 5 then lq else if i.val = 6 then 32 else 0
     sp := 0x7ffffff0, pc := 0x400000, nzcv := { n := false, z := false, c := false, v := false }
-    v := fun _ => 0, mem := fun _ => 0 }
+    v := fun _ => 0, fpcr := 0, mem := fun _ => 0 }
 
 def env : Env := { base := 0x400000, code := Cell.MayazBiasAarch64.words, allow := allowAll }
 

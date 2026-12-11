@@ -83,6 +83,10 @@ def prRaw (off : Nat) : Inst → String
   | .sub4s rm rn rd => s!"sub {vr rd}.4s, {vr rn}.4s, {vr rm}.4s"
   | .add4s rm rn rd => s!"add {vr rd}.4s, {vr rn}.4s, {vr rm}.4s"
   | .abs4s rn rd => s!"abs {vr rd}.4s, {vr rn}.4s"
+  | .fmul4s rm rn rd => s!"fmul {vr rd}.4s, {vr rn}.4s, {vr rm}.4s"
+  | .ld1Four4s rn rt => "ld1 {" ++ s!"{vr rt}.4s-{vr (rt + 3)}.4s}, [{xsp rn}]"
+  | .ld1FourPost4s rn rt => "ld1 {" ++ s!"{vr rt}.4s-{vr (rt + 3)}.4s}, [{xsp rn}], #64"
+  | .st1FourPost4s rn rt => "st1 {" ++ s!"{vr rt}.4s-{vr (rt + 3)}.4s}, [{xsp rn}], #64"
   | .unsupported w => s!"unsupported 0x{hex w.toNat}"
 where
   -- an extended-register operand with option UXTX: objdump writes it as LSL when SP is an operand
@@ -266,6 +270,7 @@ def entry (c : Case) : State :=
     sp := BitVec.ofNat 64 spTop
     pc := codeBase
     nzcv := { n := true, z := true, c := true, v := true }
+    fpcr := 0
     v := fun r => BitVec.ofNat 128 (0x0123456789abcdef0123456789abcdef * (r.toNat + 1))
     mem := memOf c }
 

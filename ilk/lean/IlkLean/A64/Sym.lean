@@ -158,6 +158,17 @@ theorem v_setV (s : State) (r : BitVec 5) (v : BitVec 128) (i : BitVec 5) :
     (s.setV r v).v i = if i = r then v else s.v i := rfl
 theorem v_next (s : State) : s.next.v = s.v := rfl
 
+theorem fpcr_setX (s : State) (r : BitVec 5) (v : BitVec 64) : (s.setX r v).fpcr = s.fpcr := by
+  refine (Decidable.em (r.toNat < 31)).elim (fun h ↦ ?_) (fun h ↦ ?_)
+  · simp only [State.setX, h, ↓reduceIte]
+  · simp only [State.setX, h, ↓reduceIte]
+theorem fpcr_setXSP (s : State) (r : BitVec 5) (v : BitVec 64) : (s.setXSP r v).fpcr = s.fpcr := by
+  refine (Decidable.em (r.toNat < 31)).elim (fun h ↦ ?_) (fun h ↦ ?_)
+  · simp only [State.setXSP, h, ↓reduceIte]
+  · simp only [State.setXSP, h, ↓reduceIte]
+theorem fpcr_setV (s : State) (r : BitVec 5) (v : BitVec 128) : (s.setV r v).fpcr = s.fpcr := rfl
+theorem fpcr_next (s : State) : s.next.fpcr = s.fpcr := rfl
+
 /-! ## The same, bundled: one name per accessor for `simp only`
 
 Custom simp sets need an attribute, which the subset has none of. A conjunction is a rule set too. -/
@@ -186,6 +197,12 @@ theorem nzcv_set (s : State) :
     (∀ f, (s.setFlags f).nzcv = f) ∧ (∀ m, (s.setMem m).nzcv = s.nzcv) ∧ (∀ r v, (s.setV r v).nzcv = s.nzcv) ∧
     s.next.nzcv = s.nzcv :=
   ⟨nzcv_setX s, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ _ ↦ rfl, rfl⟩
+
+theorem fpcr_set (s : State) :
+    (∀ r v, (s.setX r v).fpcr = s.fpcr) ∧ (∀ v, (s.setSP v).fpcr = s.fpcr) ∧ (∀ v, (s.setPC v).fpcr = s.fpcr) ∧
+    (∀ f, (s.setFlags f).fpcr = s.fpcr) ∧ (∀ m, (s.setMem m).fpcr = s.fpcr) ∧ (∀ r v, (s.setV r v).fpcr = s.fpcr) ∧
+    s.next.fpcr = s.fpcr :=
+  ⟨fpcr_setX s, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ _ ↦ rfl, rfl⟩
 
 theorem mem_set (s : State) :
     (∀ r v, (s.setX r v).mem = s.mem) ∧ (∀ v, (s.setSP v).mem = s.mem) ∧ (∀ v, (s.setPC v).mem = s.mem) ∧
@@ -394,6 +411,38 @@ theorem exec_add4s (rm rn rd : BitVec 5) (s : State) :
 theorem exec_abs4s (rn rd : BitVec 5) (s : State) :
     exec (.abs4s rn rd) s =
       .ok ((s.setV rd (map4 (fun a ↦ BitVec.ofNat 32 a.toInt.natAbs) (s.getV rn))).next, none) := rfl
+
+-- FMUL_asimdsame_only
+theorem exec_fmul4s (rm rn rd : BitVec 5) (s : State) :
+    exec (.fmul4s rm rn rd) s =
+      if s.fpcr = 0 then .ok ((s.setV rd (zip4 fpMul32 (s.getV rn) (s.getV rm))).next, none)
+      else .error (.fpcr s.pc s.fpcr) := rfl
+
+-- LD1_asisdlse_R4_4v
+theorem exec_ld1Four4s (rn rt : BitVec 5) (s : State) :
+    exec (.ld1Four4s rn rt) s =
+      if spMisaligned s rn = true then .error (.spAlign s.pc s.sp)
+      else .ok (((((s.setV rt (load4 s.mem (s.getXSP rn))).setV (rt + 1) (load4 s.mem (s.getXSP rn + 16))).setV
+          (rt + 2) (load4 s.mem (s.getXSP rn + 32))).setV (rt + 3) (load4 s.mem (s.getXSP rn + 48))).next,
+        some { store := false, addr := s.getXSP rn, bytes := 64 }) := rfl
+
+-- LD1_asisdlsep_I4_i4
+theorem exec_ld1FourPost4s (rn rt : BitVec 5) (s : State) :
+    exec (.ld1FourPost4s rn rt) s =
+      if spMisaligned s rn = true then .error (.spAlign s.pc s.sp)
+      else .ok ((((((s.setV rt (load4 s.mem (s.getXSP rn))).setV (rt + 1) (load4 s.mem (s.getXSP rn + 16))).setV
+          (rt + 2) (load4 s.mem (s.getXSP rn + 32))).setV (rt + 3) (load4 s.mem (s.getXSP rn + 48))).setXSP rn
+          (s.getXSP rn + 64)).next,
+        some { store := false, addr := s.getXSP rn, bytes := 64 }) := rfl
+
+-- ST1_asisdlsep_I4_i4
+theorem exec_st1FourPost4s (rn rt : BitVec 5) (s : State) :
+    exec (.st1FourPost4s rn rt) s =
+      if spMisaligned s rn = true then .error (.spAlign s.pc s.sp)
+      else .ok (((s.setMem (store4 (store4 (store4 (store4 s.mem (s.getXSP rn) (s.getV rt)) (s.getXSP rn + 16)
+          (s.getV (rt + 1))) (s.getXSP rn + 32) (s.getV (rt + 2))) (s.getXSP rn + 48) (s.getV (rt + 3)))).setXSP rn
+          (s.getXSP rn + 64)).next,
+        some { store := true, addr := s.getXSP rn, bytes := 64 }) := rfl
 
 -- CheckSPAlignment applies only when the base register number is 31.
 theorem spMisaligned_eq (s : State) (rn : BitVec 5) :
