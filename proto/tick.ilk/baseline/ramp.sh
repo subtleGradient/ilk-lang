@@ -19,7 +19,7 @@ for N in $STEPS; do
   L0=$(cut -d' ' -f1 /proc/loadavg)
   PORT=$PORT taskset -c $SRV_CPUS "${CMD[@]}" 2>$O/$RT-server.err & S=$!
   sleep 1
-  taskset -c $GEN_CPU $O/loadgen -p $PORT -n $N -r $RATE -d $WINDOW -w 3 -P $S -c $GEN_CPU > $O/$RT-$N.out 2>$O/$RT-$N.err; rc=$?
+  taskset -c $GEN_CPU $O/loadgen ${GEN_ARGS:-} -p $PORT -n $N -r $RATE -d $WINDOW -w 3 -P $S -c $GEN_CPU > $O/$RT-$N.out 2>$O/$RT-$N.err; rc=$?
   L1=$(cut -d' ' -f1 /proc/loadavg)
   RES=$(grep '^RESULT ' $O/$RT-$N.out | sed 's/^RESULT //')
   echo "${RES%\}},\"load_before\":$L0,\"load_after\":$L1,\"runtime\":\"$RT\"}" > $O/$RT-$N.json

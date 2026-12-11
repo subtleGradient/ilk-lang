@@ -7,7 +7,7 @@
  * Phases: ramp (open N clients at CONN_PER_S) -> settle (SETTLE_S, default 3) -> window (WINDOW_S ticks).
  * The window opens and closes half a tick period after a tick boundary, so a healthy client sees exactly
  * WINDOW_S updates inside it. Lateness = receive time - the tick's own timestamp, taken per read().
- * Clients bind to 127.1.0.k source addresses (PER_SRC_IP each, default 20000) so source ports never run out:
+ * Clients bind to 127.1.0.k source addresses (PER_SRC_IP each, default 5000; at 20000 on one address ~1500 of 20000 connects hung (2026-12-11, tosh)) so source ports never run out:
  * every 127.0.0.0/8 address is local on Linux loopback. It connects to HOST (default 127.0.0.1).
  * Own cost: -c pins the thread; user+sys CPU of the generator is reported as gen_cpu_pct over the window,
  * and gen_busy_max_us is its longest event-loop turn (a loop that is slow makes lateness look worse than it is).
@@ -142,7 +142,7 @@ static int feed(Client *c, const char *p, size_t n, int64_t rt) {
 
 static struct sockaddr_in dst;
 static int ports[16] = {8080}, nports = 1;   /* -p 8080,8081: clients go round-robin over several ports (only for generator-ceiling tests) */
-static int per_ip = 20000;
+static int per_ip = 5000;   /* measured on tosh: one source address held only ~17-18k connects (the shared ephemeral range), so 5000 is safe */
 static int64_t t_start_ms;
 
 static void open_client(long i) {
