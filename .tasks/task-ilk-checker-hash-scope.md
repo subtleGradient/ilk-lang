@@ -86,7 +86,14 @@ The old hash didn't cover `cmd_check`'s own judging (seeds, the golden count, "n
 `ilk status` prints the same cell labels before and after for mayaz, dllm, common, hlike and hatom on the first two.
 Moving a record says the old checks are today's. Of the code the versions cover, only `run_exh` (its memo file is now an argument) and `exh_memo_key` changed; the loops moved from
 `cmd_check` into `check_` functions, and abicall.c's comment changed. The real runs agree (below).
-RERUN
+
+**Re-earned for comparison, not merged:** 125 records checked again with the new tool: 57 on tosh (common, mayaz, hlike and hatom in full), 68 on cake (mayaz, hlike and hatom in
+full, ten dllm cell columns). None differs from its migrated record in hash, versions, units, cases, worst excess or evidence lines. Not re-run: cake's common (a lane was using it),
+and dllm's end-to-end goldens on both hosts, so those rest on the migration alone.
+
+**Full test run on tosh:** `test_ilk.py`, 133 tests, OK (5 skipped). On cake: test_checks, test_check and test_abicall, OK.
+**Memos, for real:** after the first sweep under the new key (gelu 235 s on tosh, 104 s on cake), mayaz's sweeps on tosh reused every verdict common's had judged: 0 references computed, gelu in 56 s.
+
 **When colscale's `bounded` run lands:** its records are in the old form. If `proto/ledger.json` conflicts in the merge, keep master's and run
 `python3 ilk/migrate_checks.py`. It's safe to repeat, and moves only what the old tool accepts.
 
