@@ -290,6 +290,7 @@ def check_page(addr, rep, opts):
         if abs(skew) > 2:
             errs.append(f"time {ts[-1]} is {skew} s from this host's clock")
     first = c.arrived_by(len(HEAD))
+    close_all([c])        # else it stays served until garbage collection, and the next check's counts include it
     rep.add("page", ["ex_served", "Wire", "head", "render", "render_length", "tickCount (exact)", "period (tested)"],
             not errs, "; ".join(errs) or f"head + {len(ups)} updates", head_ms=round((first - c.t_connect) * 1000, 1)
             if first else None, gaps=gaps, clock_skew_s=skew)
