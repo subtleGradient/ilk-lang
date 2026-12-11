@@ -5732,16 +5732,16 @@
     "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-11 03:16",
+   "checked": "2026-12-11 07:36",
    "toolchain": "aaf15c66afe6",
    "bounded": {
     "status": "pass",
-    "hash": "251696176af06b94",
+    "hash": "fb3949a3b7468321",
     "domain": "R >= 1, L >= 1, ld >= c16 = ceil16(L), FPCR = 0, y and r apart. Shapes, with words drawn from a fixed seed: every R in 1..40, L in 1..130, ld in c16+{0..17,32,33}; every L in 1..1100 with R in {1,2,64} and every R in 1..1100 with L in {1,16,17}, ld in c16+{0,16}; L in 2^k+{-1,0,1} for k in 11..22 with R in {1,2}, and R in 2^k+{-1,0,1} for k in 11..18 with L in {1,17}, ld in c16+{0,16}; every R in 1..5, L in 1..200, ld in 2^k+{0,4096} for k in 13..36, each row between unmapped pages; (R,L) in {(1,2^31+1),(1,2^32+1),(2^32+1,1)}, ld = c16, words 1 and 1+2^-23. Values, with L = ld = 4096: every ordered pair of 4096 pool words in each of the 16 columns of a step; every 32-bit word once in y and once in r, against drawn partners; 2^26 exact ties and 2^26 products one unit beside a tie. Arrays against an unmapped page above and below",
     "count": 2296387,
     "artifact": "proto/common.ilk/laws/colscale_bounded.result.json",
-    "artifact_sha256": "6df27a524dfb597d",
-    "checked": "2026-12-11 03:04"
+    "artifact_sha256": "da97391e0953cb7c",
+    "checked": "2026-12-11 07:36"
    }
   },
   "common:colscale/c99@darwin-arm64": {
@@ -5753,7 +5753,7 @@
     "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-11 03:16",
+   "checked": "2026-12-11 07:36",
    "toolchain": "aaf15c66afe6"
   },
   "common:colscale/metal@darwin-arm64": {
@@ -5765,7 +5765,7 @@
     "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-11 03:16",
+   "checked": "2026-12-11 07:36",
    "toolchain": "aaf15c66afe6",
    "driver": "metal: macOS 27.0.1 (26A434) · c7c1a109620f3b45"
   },
@@ -8309,6 +8309,19 @@
    "cmd": "check",
    "package": "common",
    "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · columns drafted 2026-12-05 (mayaz.ilk), moved 2026-12-06",
+   "failed": 0,
+   "unit": "c884e2348d36bae1",
+   "platform": "darwin-arm64-aarch64_amx-aarch64",
+   "toolchain": "aaf15c66afe6"
+  },
+  {
+   "at": "2026-12-11 07:36:10",
+   "cmd": "check",
+   "package": "common",
+   "only": [
+    "colscale"
+   ],
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · columns drafted 2026-12-05 (mayaz.ilk), moved 2026-12-06",
    "failed": 0,
    "unit": "c884e2348d36bae1",
