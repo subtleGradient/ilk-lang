@@ -159,7 +159,7 @@ def main(argv=None):
     drv.append(f'#eval IO.println s!"F {{Tick.follows Tick.N Tick.exact {lst} {ep} {tmr} [] XCheck.trace}}"')
     drv.append(f'#eval IO.println s!"B {{XCheck.firstBad Tick.N Tick.exact {lst} {ep} {tmr} [] XCheck.trace 0}}"')
     for name, mt in muts:
-        drv.append(f'#eval IO.println s!"M {{Tick.follows Tick.N Tick.exact {lst} {ep} {tmr} [] [' + ", ".join(mt) + ']}}"')
+        drv.append(f'#eval IO.println s!"M {{Tick.follows Tick.N Tick.exact {lst} {ep} {tmr} [] [' + ", ".join(mt) + ']}"')
     lean_dir = ROOT / "ilk" / "lean"
     f = lean_dir / f"xcheck_{os.getpid()}.lean"
     f.write_text("\n".join(drv) + "\n")
