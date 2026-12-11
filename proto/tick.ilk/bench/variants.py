@@ -100,7 +100,21 @@ K2 = [("cmp w28, #4\nb.eq parent\n", "cmp w28, #2\nb.eq parent\n"), ("cmp w12, #
       ("mov x9, #16384\nadd x9, x9, #64\n", "mov x9, #32768\nadd x9, x9, #64\n"), ("mov x17, #16384\n", "mov x17, #32768\n"),
       ("cmp w14, #4, lsl #12\nb.ls sumadd\nmov x14, #16384\n", "cmp w14, #8, lsl #12\nb.ls sumadd\nmov x14, #32768\n")]
 
-VARIANTS = {"v0": [], "k4": K4, "k4pin": K4 + PIN, "k2": K4 + K2}
+# keep the loops off cpu0, which takes the NIC's one interrupt and its softirq: loop i on cpu i + OFF
+def pin_from(off):
+    return [("forked:\nmov x9, #330\nstr w28, [x27, x9, lsl #2]\n",
+             f"forked:\nmov x9, #330\nstr w28, [x27, x9, lsl #2]\nmov x9, #1\nadd x10, x28, #{off}\nlsl x9, x9, x10\nstr x9, [x27, #1328]\n"
+             "mov x0, #0\nmov x1, #8\nadd x2, x27, #1328\nmov x8, #122\nsvc #0\n")]
+# one loop, on cpu3
+V0PIN3 = [("<ilk-note>accept4's flags at +1176: SOCK_NONBLOCK | SOCK_CLOEXEC</ilk-note>\n",
+           "mov x9, #8\nstr x9, [x27, #1328]\nmov x0, #0\nmov x1, #8\nadd x2, x27, #1328\nmov x8, #122\nsvc #0\n"
+           "<ilk-note>accept4's flags at +1176: SOCK_NONBLOCK | SOCK_CLOEXEC</ilk-note>\n")]
+K3 = [("cmp w28, #4\nb.eq parent\n", "cmp w28, #3\nb.eq parent\n"), ("cmp w12, #4\nb.eq sumdone\n", "cmp w12, #3\nb.eq sumdone\n"),
+      ("mov x9, #16384\nadd x9, x9, #64\n", "mov x9, #21845\nadd x9, x9, #64\n"), ("mov x17, #16384\n", "mov x17, #21845\n"),
+      ("cmp w14, #4, lsl #12\nb.ls sumadd\nmov x14, #16384\n", "mov x13, #21845\ncmp x14, x13\nb.ls sumadd\nmov x14, #21845\n")]
+
+VARIANTS = {"v0": [], "k4": K4, "k4pin": K4 + PIN, "k2": K4 + K2, "v0pin3": V0PIN3, "k2pin": K4 + K2 + pin_from(2),
+            "k3pin": K4 + K3 + pin_from(1)}
 
 
 def apply(text, edits):

@@ -13,6 +13,8 @@ Output: per-second user and sys of the server, softirq and irq per cpu, the freq
 busy (and how much of the run each spent below its top), and sockstat at the end. Test code."""
 import json
 import os
+import socket
+import struct
 import sys
 import time
 
@@ -71,11 +73,59 @@ def sockstat():
     return d
 
 
+def qdiscs():
+    """{ifindex:kind: (packets, drops, overlimits, 0)} for every qdisc, by an rtnetlink dump (RTM_GETQDISC is
+    allowed without privilege; `tc` is not installed). Kernel-only counters: a qdisc drop is not in the device's stats."""
+    out = {}
+    try:
+        s = socket.socket(socket.AF_NETLINK, socket.SOCK_RAW, socket.NETLINK_ROUTE)
+        s.sendall(struct.pack("=IHHII", 36, 38, 0x301, 1, 0) + struct.pack("=BxxxiIII", 0, 0, 0, 0, 0))   # RTM_GETQDISC, DUMP
+        done = False
+        while not done:
+            data = s.recv(1 << 16)
+            off = 0
+            while off < len(data):
+                ln, typ = struct.unpack_from("=IH", data, off)
+                if typ == 3:                                              # NLMSG_DONE
+                    done = True
+                    break
+                ifi = struct.unpack_from("=i", data, off + 16 + 4)[0]
+                a, kind, st = off + 16 + 20, "", None
+                while a < off + ln:
+                    al, at = struct.unpack_from("=HH", data, a)
+                    if at == 1:
+                        kind = data[a + 4:a + al].rstrip(b"\0").decode()
+                    elif at == 3:                                         # TCA_STATS: struct tc_stats
+                        _, pk, dr, ov = struct.unpack_from("=QIII", data, a + 4)
+                        st = [pk, dr, ov, 0]
+                    a += (al + 3) & ~3
+                if st:
+                    out[f"{ifi}:{kind}"] = st
+                off += (ln + 3) & ~3
+        s.close()
+    except OSError as e:
+        out["error"] = str(e)
+    return out
+
+
+def tcpstats():
+    d = {}
+    for path in ("/proc/net/snmp", "/proc/net/netstat"):
+        lines = open(path).read().splitlines()
+        for h, v in zip(lines[::2], lines[1::2]):
+            k = h.split(":")[0]
+            for n, x in zip(h.split()[1:], v.split()[1:]):
+                d[f"{k}.{n}"] = int(x)
+    return {k: d.get(k, 0) for k in ("Tcp.RetransSegs", "TcpExt.TCPTimeouts", "TcpExt.TCPLossProbes", "Tcp.OutSegs",
+                                     "TcpExt.TCPBacklogDrop", "TcpExt.ListenOverflows")}
+
+
 def main():
     root, secs = int(sys.argv[1]), float(sys.argv[2])
     dt = float(sys.argv[3]) if len(sys.argv) > 3 else 0.05
     ps = pids(root)
     u0, s0 = proc_times(ps)
+    q0, n0 = qdiscs(), tcpstats()
     c0, t0 = cpu_stat(), time.monotonic()
     fsum, ftime, slow = {}, {}, {}
     prev = c0
@@ -95,6 +145,8 @@ def main():
     n = int(el / dt)
     per = {c: [(c1[c][i] - c0[c][i]) / HZ / el for i in range(7)] for c in c1}
     ss = sockstat()
+    q1, n1 = qdiscs(), tcpstats()
+    qd = {k: [b - a for a, b in zip(q0.get(k, [0, 0, 0, 0]), v)] for k, v in q1.items() if k != "error"}
     print(json.dumps({
         "seconds": round(el, 2), "processes": len(ps),
         "user_s_per_s": round((u1 - u0) / HZ / el, 4), "sys_s_per_s": round((s1 - s0) / HZ / el, 4),
@@ -102,6 +154,8 @@ def main():
         "cpu_share_below_top": {c: round(slow[c] / n, 2) for c in slow},
         "cpu_user": {c: round(v[0], 3) for c, v in per.items()}, "cpu_sys": {c: round(v[2], 3) for c, v in per.items()},
         "cpu_irq": {c: round(v[5], 3) for c, v in per.items()}, "cpu_softirq": {c: round(v[6], 3) for c, v in per.items()},
+        "qdisc_delta_packets_drops_overlimits": qd or q1.get("error"),
+        "tcp_delta": {k: n1[k] - n0[k] for k in n1},
         "tcp_inuse": ss.get("TCP", {}).get("inuse"), "tcp_mem_kb": ss.get("TCP", {}).get("mem", 0) * PAGE // 1024,
     }))
 
