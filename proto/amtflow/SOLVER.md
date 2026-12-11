@@ -31,7 +31,7 @@ Tolerances are ours and were fixed before the runs, because the sources set none
 |---|---|---|---|
 | spec columns, CUDA and MPS | float64 laws | at most 8 % of the tolerance | pass |
 | Taylor–Green Re 1600, 256³, tosh and cake | 512³ spectral DNS of the High-Order CFD Workshop | peak +0.5 %, 0.095 early. Energy within 2e-5 until t = 7. ε(t) off by 3.4 % in L2 (limit 2 %), all of it after t = 8, where k_max η ≈ 1.0 | **fail: under-resolved** |
-| Taylor–Green Re 1600, 384³, tosh | the same | see `receipts/tgv-384-tosh.json` | |
+| Taylor–Green Re 1600, 384³, tosh | the same | peak −0.02 %, 0.029 early; ε(t) within 0.40 % in L2 over t = 0–20; k_max η ≥ 1.49 | pass |
 | vortex ring speed, thin cores, box 2π | Kelvin–Saffman, Gaussian core | −0.4 % at a/R = 0.075. Residual bracket extrapolates to −0.008 (limit 0.03) | pass |
 | the same, deliberately tight box 1.5π | the same | −0.037 (limit 0.03): our image correction keeps only the dipole term. The two boxes extrapolate to +0.001 | **fail, explained** |
 | vortex ring speed, fat cores (a/R 0.15–0.3) | the same | −0.126. These cores have not settled into the ring's strain when measured, and the formula is a thin-core limit | **fail: wrong regime** |
@@ -52,7 +52,7 @@ The tracker's two settings (filter 0.7 σ, threshold 0.45) were chosen on that b
 | 256 | 7.8 | 202 | 1.4 | 480 | 3.6 |
 | 384 | 11.6 | 693 | 4.5 | 2490 | 11.4 |
 
-- **The 4-cell rule needs N ≥ 132 in the 4 fm box and N ≥ 198 in the 6 fm box.** 384 is the largest grid either host holds; 512 would need about 11 GB on tosh and 27 GB on cake.
+- **The 4-cell rule needs N ≥ 132 in the 4 fm box and N ≥ 198 in the 6 fm box.** 384 is the largest grid either host holds, and a hero-tier run (slices, probes, video fields, tracers) fits on tosh there; 512 would need about 11 GB on tosh and 27 GB on cake.
 - tosh is 2.5 to 3.5 times faster than cake at every size. Batching gains nothing above N 96, so runs go one at a time.
 - Steps per τ0 at CFL 0.5 are about 0.9 N at M0, and more once the cores stretch.
 - M2 steps are limited by its explicit viscosity: about 750 per τ0 at N 144 and 1330 at N 192, each costing 2.2 times an M0 step.
