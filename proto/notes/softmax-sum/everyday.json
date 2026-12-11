@@ -1,0 +1,206 @@
+{
+ "expneg": {
+  "ln2-hi-corrected": {
+   "verdict": "caught",
+   "report": "case 1 {'n': 4}: y[:n]: 4/4 out of tolerance; first at (0,) got np.float64(2.188266304357192e-34) want np.float64(2.240894452668631e-34)"
+  },
+  "ln2-lo-transposed": {
+   "verdict": "caught",
+   "report": "case 1 {'n': 4}: y[:n]: 4/4 out of tolerance; first at (0,) got np.float64(2.240713785801761e-34) want np.float64(2.240894452668631e-34)"
+  },
+  "c4-wrong-digit": {
+   "verdict": "caught",
+   "report": "case 2 {'n': 64}: y[:n]: 9/64 out of tolerance; first at (7,) got np.float64(0.04172709584236145) want np.float64(0.04172711872068408)"
+  },
+  "clamp-at-88": {
+   "verdict": "caught",
+   "report": "case 1 {'n': 4}: y[:n]: 2/4 out of tolerance; first at (1,) got np.float64(0.0) want np.float64(1.1754999350838952e-38)"
+  },
+  "truncate-not-nearest": {
+   "verdict": "caught",
+   "report": "case 1 {'n': 4}: y[:n]: 2/4 out of tolerance; first at (1,) got np.float64(1.1754985547176805e-38) want np.float64(1.1754999350838952e-38)"
+  },
+  "clamp-after-scale": {
+   "verdict": "caught",
+   "report": "case 1 {'n': 4}: y[:n]: 2/4 out of tolerance; first at (1,) got np.float64(-149.41319274902344) want np.float64(1.1754999350838952e-38)"
+  },
+  "r-squared-hoisted": {
+   "verdict": "caught",
+   "report": "case 1 {'n': 4}: y[:n]: 4/4 out of tolerance; first at (0,) got np.float64(2.393151755463151e-34) want np.float64(2.240894452668631e-34)"
+  },
+  "no-zero-guard": {
+   "verdict": "caught",
+   "report": "case 0 {'n': 0}: wrote outside y"
+  }
+ },
+ "gelu": {
+  "short-inv-sqrt2": {
+   "verdict": "caught",
+   "report": "case 2 {'n': 4096}: y[:n]: 1130/4096 out of tolerance; first at (2,) got np.float64(-2.0912331819999963e-05) want np.float64(-2.0908192976881484e-05)"
+  },
+  "erfcc-digit-swap": {
+   "verdict": "caught",
+   "report": "case 2 {'n': 4096}: y[:n]: 612/4096 out of tolerance; first at (16,) got np.float64(-0.12038285285234451) want np.float64(-0.1203794476614902)"
+  },
+  "ln2-lo-sign": {
+   "verdict": "caught",
+   "report": "case 2 {'n': 4096}: y[:n]: 1554/4096 out of tolerance; first at (2,) got np.float64(-2.1041743821115233e-05) want np.float64(-2.0908192976881484e-05)"
+  },
+  "wrong-exp-floor": {
+   "verdict": "caught",
+   "report": "case 1 {'n': 4}: y[:n]: 2/4 out of tolerance; first at (1,) got np.float64(1.0050604032341292e+32) want np.float64(-8.387900268322074e-88)"
+  },
+  "redundant-round": {
+   "verdict": "caught",
+   "report": "case 2 {'n': 4096}: y[:n]: 1948/4096 out of tolerance; first at (2,) got np.float64(-2.633973963384051e-05) want np.float64(-2.0908192976881484e-05)"
+  },
+  "one-newton-reciprocal": {
+   "verdict": "caught",
+   "report": "case 2 {'n': 4096}: y[:n]: 18/4096 out of tolerance; first at (59,) got np.float64(-0.03682466596364975) want np.float64(-0.03682506341235626)"
+  },
+  "one-minus-tail": {
+   "verdict": "caught",
+   "report": "case 1 {'n': 4}: y[:n]: 3/4 out of tolerance; first at (0,) got np.float64(5.84487771987915) want np.float64(11.6897554397583)"
+  },
+  "no-empty-guard": {
+   "verdict": "caught",
+   "report": "case 0 {'n': 0}: wrote outside y"
+  }
+ },
+ "softmax": {
+  "quartic-digits-swapped": {
+   "verdict": "caught",
+   "report": "case 8 {'M': 2, 'L': 32, 'ld': 32}: s[:M, :L]: 1/64 out of tolerance; first at (1, 0) got np.float64(0.0006908653303980827) want np.float64(0.0006908668031522123)"
+  },
+  "ln2-lo-digits-swapped": {
+   "verdict": "caught",
+   "report": "case 6 {'M': 2, 'L': 4, 'ld': 16}: s[:M, :L]: 4/8 out of tolerance; first at (1, 0) got np.float64(0.006035398226231337) want np.float64(0.0060354289751132)"
+  },
+  "ln2-lo-step-dropped": {
+   "verdict": "caught",
+   "report": "case 7 {'M': 2, 'L': 17, 'ld': 32}: s[:M, :L]: 4/34 out of tolerance; first at (0, 6) got np.float64(0.6273887753486633) want np.float64(0.6272556412464867)"
+  },
+  "truncate-not-nearest": {
+   "verdict": "caught",
+   "report": "case 17 {'M': 96, 'L': 17, 'ld': 32}: s[:M, :L]: 1/1632 out of tolerance; first at (32, 1) got np.float64(7.657671829974788e-09) want np.float64(7.65768386212824e-09)"
+  },
+  "clamp-missing-one-group": {
+   "verdict": "caught",
+   "report": "case 7 {'M': 2, 'L': 17, 'ld': 32}: s[:M, :L]: 3/34 out of tolerance; first at (1, 9) got np.float64(nan) want np.float64(1.1754999350838952e-38)"
+  },
+  "max-skips-last-row": {
+   "verdict": "caught",
+   "report": "case 5 {'M': 2, 'L': 1, 'ld': 16}: s[:M, :L]: 2/2 out of tolerance; first at (0, 0) got np.float64(1.0) want np.float64(0.27655355174917623)"
+  },
+  "column-loop-inclusive": {
+   "verdict": "caught",
+   "report": "case 3 {'M': 1, 'L': 32, 'ld': 32}: wrote outside s"
+  },
+  "stale-register-in-unroll": {
+   "verdict": "caught",
+   "report": "case 7 {'M': 2, 'L': 17, 'ld': 32}: s[:M, :L]: 3/34 out of tolerance; first at (0, 13) got np.float64(0.636541485786438) want np.float64(0.779755394448967)"
+  }
+ },
+ "ln": {
+  "eps-digits-swapped": {
+   "verdict": "caught",
+   "report": "case 1 {'L': 8, 'ld': 8}: y[:, :L]: 3/2048 out of tolerance; first at (45, 1) got np.float64(-0.03908228874206543) want np.float64(-0.03907736891854752)"
+  },
+  "sample-variance": {
+   "verdict": "caught",
+   "report": "case 0 {'L': 1, 'ld': 8}: y[:, :L]: 256/256 out of tolerance; first at (0, 0) got np.float64(-0.35198721289634705) want np.float64(-0.35267976117647587)"
+  },
+  "eps-outside-sqrt": {
+   "verdict": "caught",
+   "report": "case 0 {'L': 1, 'ld': 8}: y[:, :L]: 132/256 out of tolerance; first at (1, 0) got np.float64(-1.123673439025879) want np.float64(-1.1236766159409024)"
+  },
+  "one-newton-step": {
+   "verdict": "caught",
+   "report": "case 0 {'L': 1, 'ld': 8}: y[:, :L]: 136/256 out of tolerance; first at (1, 0) got np.float64(-1.1236733198165894) want np.float64(-1.1236766159409024)"
+  },
+  "residual-dropped-no-bias": {
+   "verdict": "caught",
+   "report": "case 0 {'L': 8, 'ld': 8}: y[:, :L]: 1071/2048 out of tolerance; first at (0, 0) got np.float64(1.274099588394165) want np.float64(1.2741489776045534)"
+  },
+  "wrong-mean-register": {
+   "verdict": "caught",
+   "report": "case 6 {'L': 31, 'ld': 32}: y[:, :L]: 3840/7936 out of tolerance; first at (0, 4) got np.float64(0.4982708692550659) want np.float64(0.43276370238291173)"
+  },
+  "gain-pointer-hoisted": {
+   "verdict": "caught",
+   "report": "case 6 {'L': 31, 'ld': 32}: y[:, :L]: 5888/7936 out of tolerance; first at (0, 8) got np.float64(-4.985699211773559e+33) want np.float64(0.7770969691995971)"
+  },
+  "block-loop-off-by-one": {
+   "verdict": "caught",
+   "report": "case 8 {'L': 32, 'ld': 32}: y[:, :L]: 2040/8192 out of tolerance; first at (1, 0) got np.float64(0.0) want np.float64(0.18536244866868215)"
+  }
+ },
+ "rope": {
+  "last-pair-skipped": {
+   "verdict": "caught",
+   "report": "case 0 {'L': 1, 'ld': 8}: x[:, :L]: 16/512 out of tolerance; first at (31, 0) got np.float64(1.5590152740478516) want np.float64(1.4466712941288407)"
+  },
+  "stale-sine-in-upper-half": {
+   "verdict": "caught",
+   "report": "case 1 {'L': 5, 'ld': 8}: x[:, :L]: 256/2560 out of tolerance; first at (32, 4) got np.float64(0.9845895767211914) want np.float64(2.111300369327772)"
+  },
+  "rotate-with-updated-a": {
+   "verdict": "caught",
+   "report": "case 0 {'L': 1, 'ld': 8}: x[:, :L]: 256/512 out of tolerance; first at (32, 0) got np.float64(0.11710377782583237) want np.float64(0.11029791604826666)"
+  },
+  "round-L-down": {
+   "verdict": "caught",
+   "report": "case 3 {'L': 33, 'ld': 40}: x[:, :L]: 512/16896 out of tolerance; first at (0, 32) got np.float64(0.2844749689102173) want np.float64(-0.6443039070508192)"
+  },
+  "opposite-rotation": {
+   "verdict": "caught",
+   "report": "case 0 {'L': 1, 'ld': 8}: x[:, :L]: 512/512 out of tolerance; first at (0, 0) got np.float64(0.09063465893268585) want np.float64(-0.2989182942590576)"
+  },
+  "one-group-too-many": {
+   "verdict": "caught",
+   "report": "case 2 {'L': 32, 'ld': 32}: x[:, :L]: 4088/16384 out of tolerance; first at (1, 0) got np.float64(0.42769473791122437) want np.float64(-0.741442586726504)"
+  },
+  "adjacent-pairs": {
+   "verdict": "caught",
+   "report": "case 0 {'L': 1, 'ld': 8}: x[:, :L]: 512/512 out of tolerance; first at (0, 0) got np.float64(0.16248682141304016) want np.float64(-0.2989182942590576)"
+  },
+  "tables-assumed-packed": {
+   "verdict": "caught",
+   "report": "case 0 {'L': 1, 'ld': 8}: x[:, :L]: 496/512 out of tolerance; first at (1, 0) got np.float64(-0.02806302346289158) want np.float64(-0.5108734947345692)"
+  }
+ },
+ "geglu": {
+  "erfcc-digit-transposed": {
+   "verdict": "caught",
+   "report": "case 0 {'L': 1, 'ld': 4}: g[:, :L]: 199/384 out of tolerance; first at (0, 0) got np.float64(-0.049113672226667404) want np.float64(-0.049095339896328916)"
+  },
+  "ln2-low-sign": {
+   "verdict": "caught",
+   "report": "case 0 {'L': 1, 'ld': 4}: g[:, :L]: 220/384 out of tolerance; first at (0, 0) got np.float64(-0.04911617934703827) want np.float64(-0.049095339896328916)"
+  },
+  "clamp-wrong-limit": {
+   "verdict": "caught",
+   "report": "case 0 {'L': 5, 'ld': 8}: g[:, :L]: 341/1920 out of tolerance; first at (0, 4) got np.float64(-inf) want np.float64(2.589958480447149e-50)"
+  },
+  "round-toward-zero": {
+   "verdict": "caught",
+   "report": "case 0 {'L': 5, 'ld': 8}: g[:, :L]: 3/1920 out of tolerance; first at (4, 4) got np.float64(-0.43311312794685364) want np.float64(-0.4331135114357607)"
+  },
+  "one-step-reciprocal": {
+   "verdict": "caught",
+   "report": "case 0 {'L': 1, 'ld': 4}: g[:, :L]: 3/384 out of tolerance; first at (137, 0) got np.float64(-0.5902099013328552) want np.float64(-0.5902165594647503)"
+  },
+  "horner-self-accumulate": {
+   "verdict": "caught",
+   "report": "case 0 {'L': 1, 'ld': 4}: g[:, :L]: 48/384 out of tolerance; first at (1, 0) got np.float64(0.21415390074253082) want np.float64(0.2141442856104196)"
+  },
+  "stride-from-L": {
+   "verdict": "caught",
+   "report": "case 0 {'L': 1, 'ld': 4}: g[:, :L]: 382/384 out of tolerance; first at (0, 0) got np.float64(0.28892555832862854) want np.float64(-0.049095339896328916)"
+  },
+  "full-vectors-only": {
+   "verdict": "caught",
+   "report": "case 1 {'L': 7, 'ld': 8}: g[:, :L]: 1152/2688 out of tolerance; first at (0, 4) got np.float64(nan) want np.float64(5.052380441148675)"
+  }
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "old": {
+  "mayaz": {
+   "stats": {
+    "columns": 81920.0,
+    "long": 72704.0,
+    "over": 2.0,
+    "used": 1.2979327657404338,
+    "used_M": 272.0,
+    "rel": 4.320338619116895e-06,
+    "rel_M": 272.0,
+    "drift": 4.31846742414662e-06,
+    "drift_M": 272.0,
+    "coherence": 0.2673500397190829,
+    "coherence_M": 272.0,
+    "near": 0.31645569620253167,
+    "near_M": 80.0,
+    "max_M": 576.0,
+    "rel_mean": 1.2381709059596792e-07
+   },
+   "items": 22,
+   "logit_change": 6.67572021484375e-06,
+   "error_cell": 6.67572021484375e-06,
+   "error_exact_sum": 9.775161743164062e-06,
+   "choices_changed": 0
+  },
+  "dllm rows": {
+   "stats": {
+    "columns": 1032192.0,
+    "long": 1017856.0,
+    "over": 3350.0,
+    "used": 2.8758825758708237,
+    "used_M": 1024.0,
+    "rel": 8.915257749163343e-06,
+    "rel_M": 1024.0,
+    "drift": 8.915181360688534e-06,
+    "drift_M": 1024.0,
+    "coherence": 0.22851558978655476,
+    "coherence_M": 80.0,
+    "near": 0.4645669291338583,
+    "near_M": 128.0,
+    "max_M": 1024.0,
+    "rel_mean": 3.68436488107963e-07
+   },
+   "items": 8,
+   "logit_change": 6.4849853515625e-05,
+   "lse_change": 5.91278076171875e-05,
+   "conf_change": 1.3709068298339844e-05,
+   "error_cell": 9.463441037382836e-05,
+   "error_exact_sum": 8.472455184715955e-05,
+   "tokens_changed": 0
+  }
+ },
+ "now": {
+  "mayaz": {
+   "stats": {
+    "columns": 81920.0,
+    "long": 72704.0,
+    "over": 0.0,
+    "used": 0.029220976497192987,
+    "used_M": 576.0,
+    "rel": 1.0381937385365266e-07,
+    "rel_M": 576.0,
+    "drift": 5.949744262951466e-08,
+    "drift_M": 272.0,
+    "coherence": 0.015343330765734561,
+    "coherence_M": 64.0,
+    "near": 0.31645569620253167,
+    "near_M": 80.0,
+    "max_M": 576.0,
+    "rel_mean": 2.0777786491801908e-08
+   },
+   "items": 22,
+   "logit_change": 0.0,
+   "error_cell": 9.775161743164062e-06,
+   "error_exact_sum": 9.775161743164062e-06,
+   "choices_changed": 0
+  },
+  "dllm rows": {
+   "stats": {
+    "columns": 1032192.0,
+    "long": 1017856.0,
+    "over": 0.0,
+    "used": 0.028447661956258332,
+    "used_M": 1024.0,
+    "rel": 1.0789596198009905e-07,
+    "rel_M": 1024.0,
+    "drift": 5.955206690370923e-08,
+    "drift_M": 1024.0,
+    "coherence": 0.015841050865409375,
+    "coherence_M": 64.0,
+    "near": 0.4645669291338583,
+    "near_M": 128.0,
+    "max_M": 1024.0,
+    "rel_mean": 2.1547605015634794e-08
+   },
+   "items": 8,
+   "logit_change": 0.0,
+   "lse_change": 0.0,
+   "conf_change": 0.0,
+   "error_cell": 8.472455184715955e-05,
+   "error_exact_sum": 8.472455184715955e-05,
+   "tokens_changed": 0
+  }
+ }
+}

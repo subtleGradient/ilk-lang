@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# ledger-merge-replay: replay a git merge of two commits with proto/ledger.json's merge driver, in a throwaway
+# worktree, and check that the merged ledger keeps every label of both sides that holds for the merged files.
+#   tools/ledger-merge-replay OURS THEIRS       e.g. tools/ledger-merge-replay aa66459 1f181e3
+# Uses this checkout's driver (tools/ilk-ledger-merge, ilk/ledgermerge.py) even when OURS predates it. Light: no build,
+# nothing run but git and the hashing `ilk status` does. Exit 0: merged without conflict and no label lost.
+set -euo pipefail
+OURS=${1:?usage: ledger-merge-replay OURS THEIRS}; THEIRS=${2:?usage: ledger-merge-replay OURS THEIRS}
+HERE=$(cd "$(dirname "$0")/.." && pwd)
+tmp=$(mktemp -d); wt=$tmp/wt
+trap 'git -C "$HERE" worktree remove --force "$wt" >/dev/null 2>&1 || true; rm -rf "$tmp"' EXIT
+git -C "$HERE" -c core.hooksPath=/dev/null worktree add -q --detach "$wt" "$OURS"
+echo 'proto/ledger.json merge=ilk-ledger' > "$tmp/attributes"
+git -C "$HERE" show "$OURS:proto/ledger.json" > "$tmp/ours.json"
+git -C "$HERE" show "$THEIRS:proto/ledger.json" > "$tmp/theirs.json"
+rc=0
+git -C "$wt" -c core.hooksPath=/dev/null -c core.attributesFile="$tmp/attributes" \
+    -c merge.ilk-ledger.driver="$HERE/tools/ilk-ledger-merge %O %A %B %P" merge --no-commit --no-ff "$THEIRS" || rc=$?
+echo "== git merge exit $rc; unmerged paths: $(git -C "$wt" diff --name-only --diff-filter=U | tr '\n' ' ')"
+if grep -q '^<<<<<<<' "$wt/proto/ledger.json"; then echo "== conflict markers in proto/ledger.json"; exit 1; fi
+"$HERE/tools/ilk-ledger-merge" --compare "$wt" "$wt/proto/ledger.json" "$tmp/ours.json" "$tmp/theirs.json" || rc=1
+exit $rc

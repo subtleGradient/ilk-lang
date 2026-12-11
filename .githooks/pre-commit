@@ -1,2 +1,3 @@
 #!/bin/sh
+tools/ilk-ledger-merge --install       # proto/ledger.json's merge driver (ilk/ledgermerge.py)
 exec tools/markdown-links --staged

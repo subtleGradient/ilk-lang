@@ -1,0 +1,201 @@
+# Eight plausible mistakes in `col ln`
+
+Nothing here was assembled or run; the effects are worked out by hand from BRIEF.md.
+Line numbers refer to BRIEF.md. "std" is the column's true standard deviation.
+The brief states no numeric tolerance, so the sizes below are given as relative errors.
+
+| # | name | kind | size of the error |
+|---|---|---|---|
+| 1 | eps-digits-swapped | numeric, constant | 17% at tiny std, 8e-5 at std 0.17 |
+| 2 | sample-variance | numeric, constant | 0.2% nearly everywhere |
+| 3 | eps-outside-sqrt | numeric, order of operations | 5% at std 0.01, 1e-4 at std 0.17 |
+| 4 | one-newton-step | numeric, precision | up to about 2e-5, **may be within tolerance** |
+| 5 | residual-dropped-no-bias | numeric, dropped term | depends on mean/std, **may be within tolerance** |
+| 6 | wrong-mean-register | copy/paste register | large, lanes 4-7 only |
+| 7 | gain-pointer-hoisted | loop-invariant slip | large, only L > 8 |
+| 8 | block-loop-off-by-one | loop bound | large, only L a multiple of 8 |
+
+## 1. eps-digits-swapped
+
+Line 13.
+
+Before:
+```
+mov w9, #0x37270000
+movk w9, #50604
+```
+After:
+```
+mov w9, #0x37720000
+movk w9, #50604
+```
+
+**Thinking:** 1e-5 is 0x3727C5AC. The author copies the top half by hand and transposes the 2 and the 7. It has the same exponent and still looks like a small epsilon, and the hex/decimal split between the two lines makes it awkward to check by eye.
+
+**What goes wrong:** eps becomes about 1.447e-5, so the output is too small by a factor sqrt((var + 1e-5) / (var + 1.447e-5)). That is about -17% as std goes to 0, -16% at std 0.001, -2% at std 0.01, and -8e-5 at std 0.17. With std near 1 it is about 2e-6 and would probably pass, so a test on unit-normal data can miss it. Low-variance columns are needed.
+
+## 2. sample-variance
+
+Lines 17-18. `v29` is the shared 1/256.
+
+Before:
+```
+mov w9, #0x3b800000
+dup v29.4s, w9
+```
+After:
+```
+mov w9, #0x3b800000
+movk w9, #0x8081
+dup v29.4s, w9
+```
+
+**Thinking:** "Variance should divide by n-1", as in `torch.var`'s default. The author changes the constant to 1/255 (0x3b808081) without noticing that layer norm uses the population variance, or that the same register also scales the mean.
+
+**What goes wrong:** Variance is too large by 256/255, so y is about 0.2% too small whenever var is well above eps. The mean is hardly affected, which hides the misuse: the second-pass residual correction repairs most of the error and leaves about 1.5e-5 of the mean. At |mean| = 100 std that is still an offset of about 1.5e-3 std. The 0.2% scale error shows on ordinary data, but the output still looks normalised to the eye.
+
+## 3. eps-outside-sqrt
+
+Lines 75-78.
+
+Before:
+```
+fadd v0.4s, v0.4s, v30.4s
+fadd v1.4s, v1.4s, v30.4s
+fsqrt v0.4s, v0.4s
+fsqrt v1.4s, v1.4s
+```
+After:
+```
+fsqrt v0.4s, v0.4s
+fsqrt v1.4s, v1.4s
+fadd v0.4s, v0.4s, v30.4s
+fadd v1.4s, v1.4s, v30.4s
+```
+
+**Thinking:** eps is there "to avoid dividing by zero", so it goes next to the divide. Plenty of normalisation code is written as `(x - mean) / (std + eps)`, and both forms look right in review.
+
+**What goes wrong:** The divisor is std + 1e-5 rather than sqrt(var + 1e-5), so y is too large: about 1.1e-4 at std 0.17, 4.8% at std 0.01, and 3.3 times at std 0.001. At std near 1 the difference is about 5e-6 with the opposite sign, and probably passes. An all-zero column gives 0 either way.
+
+## 4. one-newton-step
+
+Lines 77-80.
+
+Before:
+```
+fsqrt v0.4s, v0.4s
+fsqrt v1.4s, v1.4s
+fdiv v18.4s, v31.4s, v0.4s
+fdiv v19.4s, v31.4s, v1.4s
+```
+After:
+```
+frsqrte v18.4s, v0.4s
+frsqrte v19.4s, v1.4s
+fmul v22.4s, v18.4s, v18.4s
+fmul v23.4s, v19.4s, v19.4s
+frsqrts v22.4s, v22.4s, v0.4s
+frsqrts v23.4s, v23.4s, v1.4s
+fmul v18.4s, v18.4s, v22.4s
+fmul v19.4s, v19.4s, v23.4s
+```
+
+**Thinking:** Square root and divide are slow, and this is the standard reciprocal square root idiom. The author remembers that "one Newton step is enough", which is true on x86, where the estimate starts at about 12 bits. AArch64's starts at about 8 bits and needs two steps for float32.
+
+**What goes wrong:** One step takes a relative error e to about 1.5 e^2, so an initial error near 2^-8 leaves up to about 2e-5. Each column is scaled slightly low by its own amount, for any input, depending on where var + eps falls in the estimate table.
+
+**Unsure:** this is a couple of hundred ulps. It fails a tolerance around 1e-6 but would pass one of 1e-4, and some variances land close enough to exact to pass even a tight check.
+
+## 5. residual-dropped-no-bias
+
+Lines 108-113, in the `b == NULL` loop only.
+
+Before:
+```
+fsub v4.4s, v4.4s, v16.4s
+fsub v5.4s, v5.4s, v17.4s
+fsub v4.4s, v4.4s, v20.4s
+fsub v5.4s, v5.4s, v21.4s
+fmul v4.4s, v4.4s, v18.4s
+fmul v5.4s, v5.4s, v19.4s
+```
+After:
+```
+fsub v4.4s, v4.4s, v16.4s
+fsub v5.4s, v5.4s, v17.4s
+fmul v4.4s, v4.4s, v18.4s
+fmul v5.4s, v5.4s, v19.4s
+```
+
+**Thinking:** Either the residual-mean fix was added to the bias loop and never copied to its twin, or someone saw the mean subtracted and took the second subtraction for redundant, since the mean of (x - mean) is zero on paper.
+
+**What goes wrong:** The rounding error of the first-pass mean stays in y as a constant offset per column. Summing 128 terms per lane can cost up to about 7e-6 of the mean, and usually much less. At |mean| = 100 std, which the contract allows, the offset is at worst about 7e-4 std and more typically 1e-5 to 1e-4. It appears only when b is NULL.
+
+**Unsure:** at the model's usual |mean| <= 0.17 std the offset is around 1e-6 or below, probably inside any reasonable tolerance. Only no-bias tests with a large mean/std ratio are likely to catch it, and even those may not if the tolerance is loose.
+
+## 6. wrong-mean-register
+
+Line 56.
+
+Before:
+```
+fsub v6.4s, v6.4s, v16.4s
+fsub v7.4s, v7.4s, v17.4s
+```
+After:
+```
+fsub v6.4s, v6.4s, v16.4s
+fsub v7.4s, v7.4s, v16.4s
+```
+
+**Thinking:** The line was duplicated from the one above while unrolling, and only the data register was updated. The four subtractions form a dense block in which v16 and v17 alternate, so the repeat is easy to skim past.
+
+**What goes wrong:** For columns 4-7 of each block, odd rows are centred on the mean of the column four to the left. Let d be the difference between the two column means. The residual correction then picks up d/2, so y is shifted by about -d/2 before scaling, and the variance is also off by about d^2/4 plus a cross term. Columns 0-3 are correct. If all columns have nearly equal means, as with zero-mean random data, the error is small; it is plain when neighbouring columns have different means. A test with L <= 4 never sees it.
+
+## 7. gain-pointer-hoisted
+
+Line 83 moved above `L1`.
+
+Before:
+```
+mov x6, #0
+L1:
+...
+mov x12, x8
+mov x13, x2
+mov x14, x3
+```
+After:
+```
+mov x6, #0
+mov x13, x2
+L1:
+...
+mov x12, x8
+mov x14, x3
+```
+
+**Thinking:** g does not depend on the column block, so setting its pointer looks like loop-invariant work that belongs outside. The author forgets that `ld1r {v6.4s}, [x13], #4` advances the pointer, so it needs rewinding for every block.
+
+**What goes wrong:** The first block of 8 columns is right. The second reads g[256..511], the third g[512..767], and so on, all past the end of g. For L > 8, columns 8 onwards are scaled by whatever follows g in memory, or the routine faults. Every test with L <= 8 passes.
+
+## 8. block-loop-off-by-one
+
+Line 122.
+
+Before:
+```
+add x6, x6, #8
+cmp x6, x4
+b.lt L1
+```
+After:
+```
+add x6, x6, #8
+cmp x6, x4
+b.le L1
+```
+
+**Thinking:** The author worries about the final partial block being skipped and picks "less or equal" to be safe. The existing `b.lt` already handles it, because x6 is the start of the next block, not the end of the current one.
+
+**What goes wrong:** When L is not a multiple of 8, nothing changes. When it is, one extra block runs at columns L to L+7. If ld = L, those addresses are columns 0-7 of the next row, so y[1:256, 0:8] is overwritten with values that use the wrong gain row and statistics from a shifted column, and the last row reads and writes 32 bytes past the end of x and y. If ld >= L + 8, y[:, :L] stays correct and only padding columns the contract does not allow writing are touched, so a test needs ld = L or a check on the padding.

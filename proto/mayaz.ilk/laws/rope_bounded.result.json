@@ -1,0 +1,301 @@
+{
+ "kind": "bounded",
+ "cell": "mayaz:rope/aarch64",
+ "platform": "darwin-arm64",
+ "cell_hash": "c33d936808435a7b",
+ "domain": "L >= 1, ld >= c8 = ceil8(L), x apart from cs and sn. Every L in 1..40, ld in c8+{0..8,24}; every L in 1..600, ld = c8; x ~ N(0,1), cs, sn ~ U(-1,1). 262,144,000 outputs with |x| <= 8, subnormal x and near cancellation included, at drawn angles, at positions 0..511 and 32 wavelengths, and at uniform cs, sn; quarter turns of any finite words. Arrays against an unmapped page above and below. Judged at \\ev's tolerance, abs 7e-7, where |x| is \\ev's; abs 1.2e-6 for |x| <= 8; quarter turns abs 2e-38",
+ "cases": 2040,
+ "seconds": 3.8,
+ "port_check_cases": 20,
+ "mutants": {
+  "planted:seven-heads": {
+   "why": "the last head isn't turned",
+   "edits": [
+    "cmp x6, #8 ⏎  -> cmp x6, #7 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 1, 'ld': 8}: x[:, :L]: 64/512 out of tolerance; first at (448, 0) got np.float64(-2.0630252361297607) want np.float64(-0.16795568222313406)",
+    "seconds": 6.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got -0.607741833 want 0.264672031 (at -0.607741833): part A L=1 ld=8 hi",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "planted:sign": {
+   "why": "columns 4..7 turn the other way in one output",
+   "edits": [
+    "fmls v17.4s, v3.4s, v7.4s ⏎  -> fmla v17.4s, v3.4s, v7.4s ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 1 {'L': 5, 'ld': 8}: x[:, :L]: 256/2560 out of tolerance; first at (0, 4) got np.float64(2.194471597671509) want np.float64(-1.0235607257729455)",
+    "seconds": 5.9
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got -1.56307149 want -2.26993508 (at 2.07399178): part A L=5 ld=8 hi",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "planted:step-too-many": {
+   "why": "the column loop ends on <=",
+   "edits": [
+    "cmp x12, x3 ⏎ b.lt L3 ⏎  -> cmp x12, x3 ⏎ b.le L3 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 2 {'L': 32, 'ld': 32}: x[:, :L]: 4088/16384 out of tolerance; first at (1, 0) got np.float64(0.42769473791122437) want np.float64(-0.741442586726504)",
+    "seconds": 5.7
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A L=8 ld=8 hi",
+    "seconds": 0.2
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "blind:last-pair-skipped": {
+   "why": "1. `last-pair-skipped` (numeric: one wrong digit)",
+   "edits": [
+    "cmp x7, #32 ⏎  -> cmp x7, #31 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 1, 'ld': 8}: x[:, :L]: 16/512 out of tolerance; first at (31, 0) got np.float64(1.5590152740478516) want np.float64(1.4466712941288407)",
+    "seconds": 5.6
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got -0.607741833 want 0.264672031 (at -0.607741833): part A L=1 ld=8 hi",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "blind:stale-sine-in-upper-half": {
+   "why": "2. `stale-sine-in-upper-half` (numeric: wrong term)",
+   "edits": [
+    "fmla v19.4s, v1.4s, v7.4s ⏎  -> fmla v19.4s, v1.4s, v6.4s ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 1 {'L': 5, 'ld': 8}: x[:, :L]: 256/2560 out of tolerance; first at (32, 4) got np.float64(0.9845895767211914) want np.float64(2.111300369327772)",
+    "seconds": 5.9
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got 1.39271438 want -1.16675521 (at -0.46038419): part A L=5 ld=8 hi",
+    "seconds": 0.2
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "blind:rotate-with-updated-a": {
+   "why": "3. `rotate-with-updated-a` (numeric: swapped term)",
+   "edits": [
+    "fmla v18.4s, v0.4s, v6.4s ⏎ fmla v19.4s, v1.4s, v7.4s ⏎  -> fmla v18.4s, v16.4s, v6.4s ⏎ fmla v19.4s, v17.4s, v7.4s ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 1, 'ld': 8}: x[:, :L]: 256/512 out of tolerance; first at (32, 0) got np.float64(0.11710377782583237) want np.float64(0.11029791604826666)",
+    "seconds": 5.5
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got 0.406163245 want 0.264672031 (at -0.607741833): part A L=1 ld=8 hi",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "blind:round-L-down": {
+   "why": "4. `round-L-down` (numeric: wrong rounding)",
+   "edits": [
+    "lsl x4, x4, #2 ⏎  -> lsl x4, x4, #2 ⏎ and x3, x3, #0xfffffffffffffff8 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 3 {'L': 33, 'ld': 40}: x[:, :L]: 512/16896 out of tolerance; first at (0, 32) got np.float64(0.2844749689102173) want np.float64(-0.6443039070508192)",
+    "seconds": 5.5
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got 0.0638072789 want -0.417770671 (at 0.0638072789): part A L=9 ld=16 hi",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "blind:opposite-rotation": {
+   "why": "5. `opposite-rotation` (sign convention)",
+   "edits": [
+    "fmla v18.4s, v0.4s, v6.4s ⏎ fmla v19.4s, v1.4s, v7.4s ⏎  -> fmls v18.4s, v0.4s, v6.4s ⏎ fmls v19.4s, v1.4s, v7.4s ⏎ ",
+    "fmls v16.4s, v2.4s, v6.4s ⏎ fmls v17.4s, v3.4s, v7.4s ⏎  -> fmla v16.4s, v2.4s, v6.4s ⏎ fmla v17.4s, v3.4s, v7.4s ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 1, 'ld': 8}: x[:, :L]: 512/512 out of tolerance; first at (0, 0) got np.float64(0.09063465893268585) want np.float64(-0.2989182942590576)",
+    "seconds": 7.5
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got 0.404212624 want 0.264672031 (at -0.607741833): part A L=1 ld=8 hi",
+    "seconds": 0.5
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "blind:one-group-too-many": {
+   "why": "6. `one-group-too-many` (loop bound)",
+   "edits": [
+    "b.lt L3 ⏎  -> b.le L3 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 2 {'L': 32, 'ld': 32}: x[:, :L]: 4088/16384 out of tolerance; first at (1, 0) got np.float64(0.42769473791122437) want np.float64(-0.741442586726504)",
+    "seconds": 7.0
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A L=8 ld=8 hi",
+    "seconds": 0.3
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "blind:adjacent-pairs": {
+   "why": "7. `adjacent-pairs` (layout convention)",
+   "edits": [
+    "add x9, x8, x4, lsl #5 ⏎  -> add x9, x8, x4 ⏎ ",
+    "add x8, x7, x6, lsl #6 ⏎  -> add x8, x7, x6, lsl #5 ⏎ lsl x8, x8, #1 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 1, 'ld': 8}: x[:, :L]: 512/512 out of tolerance; first at (0, 0) got np.float64(0.16248682141304016) want np.float64(-0.2989182942590576)",
+    "seconds": 7.5
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got 0.00837660208 want 0.264672031 (at -0.607741833): part A L=1 ld=8 hi",
+    "seconds": 0.2
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "blind:tables-assumed-packed": {
+   "why": "8. `tables-assumed-packed` (wrong stride)",
+   "edits": [
+    "mul x10, x7, x4 ⏎  -> mul x10, x7, x3 ⏎ lsl x10, x10, #2 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 1, 'ld': 8}: x[:, :L]: 496/512 out of tolerance; first at (1, 0) got np.float64(-0.02806302346289158) want np.float64(-0.5108734947345692)",
+    "seconds": 7.2
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got 2.79439067e-08 want 0.264672031 (at -0.607741833): part A L=1 ld=8 hi",
+    "seconds": 0.4
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  }
+ },
+ "toolchain": {
+  "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "glslc": null,
+  "kernel": "27.0.0",
+  "host": "t8132 aarch64 arm64",
+  "python": "3.14.10",
+  "metal": "macOS 27.0.1 runtime compiler, MSL 3.1, safe math",
+  "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "ilk.py": "69f78a25e1dea12e"
+ },
+ "tolerance": [
+  {
+   "bin": "parts A and B (ev's words)",
+   "outputs": 100710400,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 7e-07,
+   "tol_rel": 0,
+   "tight_abs": 7e-07,
+   "tight_rel": 0,
+   "used": 0.6647041621883026,
+   "used_tight": 0.6647041621883026,
+   "max_abs": 4.652929135318118e-07,
+   "max_rel": 0.31115656510957224,
+   "at_used": 4.175342082977295,
+   "want_used": -4.581911575417536,
+   "at_rel": -2.2913265228271484
+  },
+  {
+   "bin": "part C, |x| <= 8",
+   "outputs": 262144000,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 1.2e-06,
+   "tol_rel": 0,
+   "tight_abs": 1.2e-06,
+   "tight_rel": 0,
+   "used": 0.595432467775936,
+   "used_tight": 0.595432467775936,
+   "max_abs": 7.145189613311231e-07,
+   "max_rel": 5834739,
+   "at_used": -7.1082353591918945,
+   "want_used": 10.301101445414957,
+   "at_rel": -3.9934046268463135
+  },
+  {
+   "bin": "part D, quarter turns, any finite x",
+   "outputs": 10485760,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 2e-38,
+   "tol_rel": 0,
+   "tight_abs": 2e-38,
+   "tight_rel": 0,
+   "used": 0,
+   "used_tight": 0,
+   "max_abs": 0,
+   "max_rel": 0,
+   "at_used": 0,
+   "want_used": 0,
+   "at_rel": 0
+  }
+ ],
+ "float_cell": "27c14e5c3bb73530"
+}

@@ -67,8 +67,11 @@ tools/ilk-remote ps tosh [LANE]                     # every process working in a
   venv, `~/ilk-lanes/.venv-ref`, which is created on the host's first run. On macOS, `ilk` is the lane's own flake,
   built with Nix, and Core ML finds an existing `.venv-coreml`. Before the command starts, the script prints the
   host's load, GPU use, and other live lane runs.
-- **Evidence.** The script fetches the host's `proto/ledger.json` and runs `ilk merge` on it. Only that host's
-  platforms come over, and only when they are newer. Commit the merged ledger as you would any check result.
+- **Evidence.** The script fetches the host's `proto/ledger.json` and runs `ilk merge` on it, which chooses record
+  by record: a record valid for the files here beats a stale one, and between two valid ones the newer wins
+  ([the rule](../ilk/ledgermerge.py)). When a record can't be judged here, ours stays, the fetch counts as incomplete,
+  and the fetched ledger is kept in a temp file whose path is printed. Commit the merged ledger as you would any
+  check result.
 - **Cleanup.** Pass `--rm` for a one-off run. Otherwise keep the lane dir while the lane is active, and run
   `clean` when the lane merges. A lane dir is about 105 MB plus its build.
 - **Host offline (exit 75) or busy.** If the script reports a load above the host's CPU count or a busy GPU, use the
@@ -139,8 +142,14 @@ conflict or diverged upstream changes nothing and shows only in the automation's
 tools/markdown-links                 # fix tracked Markdown across the worktree
 tools/markdown-links --check         # preview fixes without writing
 tools/markdown-links .tasks README.md  # limit fixes to files or directories
-git config --local core.hooksPath .githooks  # enable the repo hook once per clone
+git config --local core.hooksPath .githooks  # enable the repo hooks once per clone
 ```
+
+The hooks also install `proto/ledger.json`'s merge driver (`tools/ilk-ledger-merge --install`, on each checkout
+and commit). With the driver installed, a lane merge chooses evidence record by record, using the same rule as
+`ilk merge`, and judges records against the merged tree. Without it, git falls back to a text merge with conflict
+markers. `tools/ledger-merge-replay OURS THEIRS` replays a merge in a throwaway worktree and checks that no label
+that still holds was lost.
 
 The tool links explicit `.md` paths (including paths in backticks) to tracked
 documents and computes the destination relative to the source. Bare filenames

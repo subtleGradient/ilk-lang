@@ -1,0 +1,193 @@
+# Plausible mistakes in `gelu` (AArch64)
+
+Worked out by hand from BRIEF.md. Nothing was assembled or run, so the error sizes are estimates.
+The tolerance is rel 1e-5, or abs 1e-20 where |gelu| < 1e-20.
+
+Notation: `z = |x|/sqrt(2)`, `t = 1/(1 + z/2)`, `E = t*exp(P(t) - z^2)`, which approximates `erfc(z)`.
+The result is `x/2 * E` for x < 0 and `x/2 * (2 - E)` otherwise.
+Inside exp, `n = round(arg/ln2)`.
+
+| # | name | kind | expected visibility |
+|---|---|---|---|
+| 1 | short-inv-sqrt2 | numeric: constant | negative x below about -0.77 only |
+| 2 | erfcc-digit-swap | numeric: constant | about -3 < x < 0.85 |
+| 3 | ln2-lo-sign | numeric: sign of a term | \|x\| above about 0.53, fading by x = 3 |
+| 4 | wrong-exp-floor | numeric: clamp | \|x\| above about 13.2 only |
+| 5 | redundant-round | numeric: rounding | most inputs, but not near 0 |
+| 6 | one-newton-reciprocal | precision | **borderline, unsure** |
+| 7 | one-minus-tail | algebra | every ordinary x > 0 |
+| 8 | no-empty-guard | control flow | n = 0 only |
+
+## 1. short-inv-sqrt2
+
+The last `.float` of the L4 table.
+
+Before:
+```
+.float 0.70710677
+```
+After:
+```
+.float 0.7071
+```
+
+**Thinking:** "1/sqrt(2) is 0.7071." It is typed from memory, and four digits look like enough for a scale factor.
+
+**What goes wrong:** z is low by 9.6e-6 relative. That looks just inside tolerance, but the tail goes as
+exp(-z^2), which amplifies it by about x^2. E is too big by about 1.5e-5 relative at x = -1, 1.6e-4 at
+x = -4 and 1e-3 at x = -10. It crosses 1e-5 near x = -0.77. For x >= 0 the error stays near 3e-6 or less,
+so tests on positive or near-zero inputs pass.
+
+## 2. erfcc-digit-swap
+
+The t^3 coefficient of erfcc, in the L4 table.
+
+Before:
+```
+.float 0.09678418
+```
+After:
+```
+.float 0.09687418
+```
+
+**Thinking:** Two adjacent digits are transposed while copying ten coefficients out of Numerical Recipes. The
+number has the right size, sign and length, so a reviewer skims past it.
+
+**What goes wrong:** The exponent is off by 9e-5 * t^3, so E is off by that much relative. The error is 9e-5
+near x = 0 and falls to 1e-5 near x = -3. On the positive side E is a shrinking part of `2 - E`, so it falls
+below tolerance around x = 0.85. Tests of only the deep tail or large positive x miss it.
+
+## 3. ln2-lo-sign
+
+The third `.float` of the L3 table, the low part of ln 2.
+
+Before:
+```
+.float -0.00021219444
+```
+After:
+```
+.float 0.00021219444
+```
+
+**Thinking:** "Both parts are subtracted with `fmls`, so both should be positive, hi plus lo." That holds for
+splits whose high part is rounded down. Here the high part, 0.6933594, is *above* ln 2, so the low part must be
+negative.
+
+**What goes wrong:** The reduced argument is off by 4.2e-4 * |n|, making E too large by that relative amount.
+When n = 0 (|x| below about 0.53) nothing changes. At x = -1 the error is about 4e-4, and by x = -13 it is
+about 5%. For positive x it is visible from about 0.53 to between 2 and 3, then hidden by the 2 in `2 - E`.
+
+## 4. wrong-exp-floor
+
+The clamp constant in the L3 table, loaded into v26.
+
+Before:
+```
+.float -87.33654
+```
+After:
+```
+.float -103.97208
+```
+
+**Thinking:** "exp in float32 does not reach zero until -103.97, so clamping at -87.3 throws away the
+subnormals." The first number is correct for a libm expf. This code builds 2^n by shifting `n + 127` into the
+exponent field, which only works for n >= -126.
+
+**What goes wrong:** At n = -127 the scale becomes 0, which the abs 1e-20 tolerance hides. At n = -128 the
+biased exponent is -1, and `shl #23` gives 0xFF800000, which is -inf. Beyond that the scale is a huge negative
+number, settling at -2^106. So from about |x| = 13.2 outward the output is inf or enormous, for **both** signs:
+on the positive side `2 - E` blows up as well. Tests limited to [-10, 10] never see it.
+
+A smaller slip such as `-88.33654` would reach only n = -127, and I expect the tolerance to hide it.
+
+## 5. redundant-round
+
+Before:
+```
+fmul v4.4s, v3.4s, v16.4s
+frintn v4.4s, v4.4s
+fmls v3.4s, v4.4s, v17.4s
+```
+After:
+```
+fmul v4.4s, v3.4s, v16.4s
+fmls v3.4s, v4.4s, v17.4s
+```
+
+**Thinking:** "`fcvtzs` further down already converts v4 to an integer, so rounding first is wasted work."
+The two reductions between them also need the rounded value.
+
+**What goes wrong:** The unrounded quotient is subtracted, so the remainder is always about 0 and the
+polynomial returns about 1. `fcvtzs` then drops the fraction toward zero. E becomes a power of two times t and
+is too large by up to nearly 2x. Around x = 0 the exponent is about 0 and the answer is right, so a check at 0
+or at very small x passes. Large positive x also passes, since E is negligible there.
+
+A milder relative, `frintn` changed to `frintz` or `frintm`, only widens the remainder to about 0.69. I estimate
+under 1e-6 extra relative error from that, so it would probably survive, and I did not use it.
+
+## 6. one-newton-reciprocal
+
+Before:
+```
+fdiv v6.4s, v25.4s, v6.4s
+```
+After:
+```
+frecpe v7.4s, v6.4s
+frecps v6.4s, v6.4s, v7.4s
+fmul v6.4s, v6.4s, v7.4s
+```
+
+**Thinking:** "fdiv is the slowest instruction in the loop. Estimate plus a Newton step is the standard
+replacement, and v7 is free here." It is, but the estimate has only about 8 good bits, so one step gives about
+16. Full float32 accuracy needs two.
+
+**What goes wrong:** t is low by the square of the estimate's error, up to roughly 1e-5 relative. E reacts to t
+with a factor of about 2.3 near z = 0, 1.7 at z = 2, and close to 1 far out. That gives scattered errors of
+about 0 to 2e-5 for negative x, depending on where `1 + z/2` falls in the estimate table.
+
+**Unsure:** this sits right at the tolerance. I expect a dense sweep over negative x to find some failures, but
+a few dozen sample points could easily all pass.
+
+## 7. one-minus-tail
+
+Before:
+```
+fadd v2.4s, v25.4s, v25.4s
+fsub v2.4s, v2.4s, v3.4s
+```
+After:
+```
+fsub v2.4s, v25.4s, v3.4s
+```
+
+**Thinking:** "Phi(x) = 1 - Phi(-x), so the positive side is one minus the tail, and v25 already holds 1." But v3
+holds erfc(z), which is *twice* the tail. The factor 1/2 is applied later through v5, so the reflection here
+is `2 - erfc`.
+
+**What goes wrong:** Non-negative lanes return `x/2 * (1 - E)`, which is low by exactly x/2. Large x gives x/2
+instead of x, and small positive x gives nearly 0 instead of x/2. Negative lanes and x = 0 are still correct,
+so a test concentrating on the delicate negative tail passes.
+
+## 8. no-empty-guard
+
+Before:
+```
+cbz x2, L2
+adr x9, L3
+```
+After:
+```
+adr x9, L3
+```
+
+**Thinking:** "The loop counts down and exits on `b.gt`, so zero is handled at the bottom." The loop tests after
+the body, so the body always runs once. Label L2 stays in place and unused, so it still assembles.
+
+**What goes wrong:** With n = 0, which the contract allows, the routine reads 16 bytes from x and writes 16
+bytes to y before exiting. That breaks "writes y[:n] only": it corrupts whatever follows an empty output, or
+faults on an invalid pointer. Every n >= 4 is unaffected, and a test that compares only y[:n] cannot see it. It
+takes guard bytes after y or an unmapped pointer.

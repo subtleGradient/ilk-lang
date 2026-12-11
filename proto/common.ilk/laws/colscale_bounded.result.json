@@ -2,26 +2,26 @@
  "kind": "bounded",
  "cell": "common:colscale/aarch64",
  "platform": "darwin-arm64",
- "cell_hash": "fb3949a3b7468321",
+ "cell_hash": "c7515c6489039630",
  "domain": "R >= 1, L >= 1, ld >= c16 = ceil16(L), FPCR = 0, y and r apart. Shapes, with words drawn from a fixed seed: every R in 1..40, L in 1..130, ld in c16+{0..17,32,33}; every L in 1..1100 with R in {1,2,64} and every R in 1..1100 with L in {1,16,17}, ld in c16+{0,16}; L in 2^k+{-1,0,1} for k in 11..22 with R in {1,2}, and R in 2^k+{-1,0,1} for k in 11..18 with L in {1,17}, ld in c16+{0,16}; every R in 1..5, L in 1..200, ld in 2^k+{0,4096} for k in 13..36, each row between unmapped pages; (R,L) in {(1,2^31+1),(1,2^32+1),(2^32+1,1)}, ld = c16, words 1 and 1+2^-23. Values, with L = ld = 4096: every ordered pair of 4096 pool words in each of the 16 columns of a step; every 32-bit word once in y and once in r, against drawn partners; 2^26 exact ties and 2^26 products one unit beside a tie. Arrays against an unmapped page above and below",
  "cases": 2296387,
- "seconds": 3720.4,
+ "seconds": 1969.9,
  "port_check_cases": 121,
  "mutants": {
   "planted:row-too-many": {
    "why": "the row loop ends on <= instead of <",
    "edits": [
-    "subs F f c ⏎ b.c lt L1 ⏎  -> subs F f c ⏎ b.c le L1 ⏎ "
+    "cmp x5, x2 ⏎ b.lt L1 ⏎  -> cmp x5, x2 ⏎ b.le L1 ⏎ "
    ],
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'R': 1, 'L': 1, 'ld': 16}: wrote outside y",
-    "seconds": 2.0
+    "seconds": 3.4
    },
    "bounded": {
     "verdict": "caught",
     "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A R=1 L=1 ld=16 hi",
-    "seconds": 0.9
+    "seconds": 1.2
    },
    "predicted": [
     "caught",
@@ -31,17 +31,17 @@
   "planted:wrong-quarter": {
    "why": "the last four columns of a step use the third register of r",
    "edits": [
-    "fmul.4s d d h ⏎  -> fmul.4s d d g ⏎ "
+    "fmul v3.4s, v3.4s, v7.4s ⏎  -> fmul v3.4s, v3.4s, v6.4s ⏎ "
    ],
    "rand": {
     "verdict": "caught",
     "report": "case 1 {'R': 1, 'L': 17, 'ld': 32}: y[:R, :L]: 4/17 out of tolerance; first at (0, 12) got np.float64(0.9520884156227112) want np.float64(-0.0186796664056883)",
-    "seconds": 2.1
+    "seconds": 3.5
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL output: part A R=1 L=13 ld=16 hi",
-    "seconds": 0.9
+    "seconds": 1.3
    },
    "predicted": [
     "caught",
@@ -51,17 +51,17 @@
   "planted:step-too-many": {
    "why": "the column loop ends on <=, so it does one step too many when L is a multiple of 16",
    "edits": [
-    "subs F i d ⏎ b.c lt L2 ⏎  -> subs F i d ⏎ b.c le L2 ⏎ "
+    "cmp x8, x3 ⏎ b.lt L2 ⏎  -> cmp x8, x3 ⏎ b.le L2 ⏎ "
    ],
    "rand": {
     "verdict": "caught",
     "report": "case 2 {'R': 1, 'L': 96, 'ld': 96}: wrote outside y",
-    "seconds": 2.2
+    "seconds": 3.7
    },
    "bounded": {
     "verdict": "caught",
     "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A R=1 L=16 ld=16 hi",
-    "seconds": 0.9
+    "seconds": 1.2
    },
    "predicted": [
     "caught",
@@ -71,18 +71,18 @@
   "planted:column-in-x19": {
    "why": "the column counter is kept in x19, which is callee-saved",
    "edits": [
-    "movz i ⏎  -> movz t ⏎ ",
-    "add.i i i 16 ⏎ subs F i d ⏎  -> add.i t t 16 ⏎ subs F t d ⏎ "
+    "mov x8, #0 ⏎  -> mov x19, #0 ⏎ ",
+    "add x8, x8, #16 ⏎ cmp x8, x3 ⏎  -> add x19, x19, #16 ⏎ cmp x19, x3 ⏎ "
    ],
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'R': 1, 'L': 1, 'ld': 16}: the cell broke the calling convention: a callee-saved register of x19-x29 changed",
-    "seconds": 2.1
+    "seconds": 3.6
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL a callee-saved register of x19-x29 changed: part A R=1 L=1 ld=16 hi",
-    "seconds": 0.9
+    "seconds": 1.2
    },
    "predicted": [
     "slips",
@@ -92,17 +92,17 @@
   "planted:fmulx-one-lane-group": {
    "why": "FMULX for columns 12..15: differs from FMUL only for zero times infinity, where it gives 2",
    "edits": [
-    "fmul.4s d d h ⏎  -> .i 4e27dc63 ⏎ "
+    "fmul v3.4s, v3.4s, v7.4s ⏎  -> .inst 0x4e27dc63 ⏎ "
    ],
    "rand": {
     "verdict": "slips",
     "report": "",
-    "seconds": 2.1
+    "seconds": 3.6
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL output: part A R=27 L=84 ld=100 hi",
-    "seconds": 1.8
+    "seconds": 2.4
    },
    "predicted": [
     "slips",
@@ -112,17 +112,17 @@
   "planted:rows-compared-in-32-bits": {
    "why": "cmp w5, w2 ends the row loop: wrong only when R >= 2^31",
    "edits": [
-    "subs F f c ⏎  -> .i 6b0200bf ⏎ "
+    "cmp x5, x2 ⏎  -> .inst 0x6b0200bf ⏎ "
    ],
    "rand": {
     "verdict": "slips",
     "report": "",
-    "seconds": 2.0
+    "seconds": 3.7
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL output (a word multiplied the wrong number of times): part H R=4294967297 L=1 ld=16 hi",
-    "seconds": 157.8
+    "seconds": 189.8
    },
    "predicted": [
     "slips",
@@ -132,17 +132,17 @@
   "blind:r-rewind-hoisted": {
    "why": "1: the rewind of r is moved out of the row loop",
    "edits": [
-    "movz f ⏎ L1: ⏎ madd g f e F ⏎ add g a g ⏎ orr h F b ⏎ movz i ⏎  -> movz f ⏎ orr h F b ⏎ L1: ⏎ madd g f e F ⏎ add g a g ⏎ movz i ⏎ "
+    "mov x5, #0 ⏎ L1: ⏎ mul x6, x5, x4 ⏎ add x6, x0, x6 ⏎ mov x7, x1 ⏎ mov x8, #0 ⏎  -> mov x5, #0 ⏎ mov x7, x1 ⏎ L1: ⏎ mul x6, x5, x4 ⏎ add x6, x0, x6 ⏎ mov x8, #0 ⏎ "
    ],
    "rand": {
     "verdict": "caught",
     "report": "case 3 {'R': 64, 'L': 1, 'ld': 16}: y[:R, :L]: 63/64 out of tolerance; first at (1, 0) got np.float64(-1.2127531588340878e+34) want np.float64(1.9164909645450052)",
-    "seconds": 2.6
+    "seconds": 3.5
    },
    "bounded": {
     "verdict": "caught",
     "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A R=2 L=1 ld=16 hi",
-    "seconds": 0.9
+    "seconds": 1.2
    },
    "predicted": [
     "caught",
@@ -152,18 +152,18 @@
   "blind:row-gap-from-L": {
    "why": "2: no multiply; each row ends by skipping ld - L floats, though the column loop has moved ceil16(L)",
    "edits": [
-    "ubfm e e 62 61 ⏎ movz f ⏎ L1: ⏎ madd g f e F ⏎ add g a g ⏎ orr h F b ⏎  -> .i cb030084 ⏎ ubfm e e 62 61 ⏎ movz f ⏎ orr g F a ⏎ L1: ⏎ orr h F b ⏎ ",
-    "b.c lt L2 ⏎ add.i f f 1 ⏎  -> b.c lt L2 ⏎ add g g e ⏎ add.i f f 1 ⏎ "
+    "lsl x4, x4, #2 ⏎ mov x5, #0 ⏎ L1: ⏎ mul x6, x5, x4 ⏎ add x6, x0, x6 ⏎ mov x7, x1 ⏎  -> .inst 0xcb030084 ⏎ lsl x4, x4, #2 ⏎ mov x5, #0 ⏎ mov x6, x0 ⏎ L1: ⏎ mov x7, x1 ⏎ ",
+    "b.lt L2 ⏎ add x5, x5, #1 ⏎  -> b.lt L2 ⏎ add x6, x6, x4 ⏎ add x5, x5, #1 ⏎ "
    ],
    "rand": {
     "verdict": "caught",
     "report": "case 3 {'R': 64, 'L': 1, 'ld': 16}: y[:R, :L]: 61/64 out of tolerance; first at (1, 0) got np.float64(1.6727628707885742) want np.float64(1.9164909645450052)",
-    "seconds": 2.4
+    "seconds": 3.6
    },
    "bounded": {
     "verdict": "caught",
     "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A R=2 L=1 ld=16 hi",
-    "seconds": 0.9
+    "seconds": 1.1
    },
    "predicted": [
     "caught",
@@ -173,17 +173,17 @@
   "blind:full-blocks-only": {
    "why": "3: the column loop goes on only if a whole step still fits, and nothing handles the rest",
    "edits": [
-    "add.i i i 16 ⏎ subs F i d ⏎ b.c lt L2 ⏎  -> add.i i i 16 ⏎ add.i j i 16 ⏎ subs F j d ⏎ b.c le L2 ⏎ "
+    "add x8, x8, #16 ⏎ cmp x8, x3 ⏎ b.lt L2 ⏎  -> add x8, x8, #16 ⏎ add x9, x8, #16 ⏎ cmp x9, x3 ⏎ b.le L2 ⏎ "
    ],
    "rand": {
     "verdict": "caught",
     "report": "case 1 {'R': 1, 'L': 17, 'ld': 32}: y[:R, :L]: 1/17 out of tolerance; first at (0, 16) got np.float64(-0.513313353061676) want np.float64(-0.39966316449271844)",
-    "seconds": 2.5
+    "seconds": 3.6
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL output: part A R=1 L=17 ld=32 hi",
-    "seconds": 0.9
+    "seconds": 1.0
    },
    "predicted": [
     "caught",
@@ -193,17 +193,17 @@
   "blind:inclusive-bound": {
    "why": "4: the column loop ends on <= instead of <",
    "edits": [
-    "subs F i d ⏎ b.c lt L2 ⏎  -> subs F i d ⏎ b.c le L2 ⏎ "
+    "cmp x8, x3 ⏎ b.lt L2 ⏎  -> cmp x8, x3 ⏎ b.le L2 ⏎ "
    ],
    "rand": {
     "verdict": "caught",
     "report": "case 2 {'R': 1, 'L': 96, 'ld': 96}: wrote outside y",
-    "seconds": 2.6
+    "seconds": 3.6
    },
    "bounded": {
     "verdict": "caught",
     "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A R=1 L=16 ld=16 hi",
-    "seconds": 0.9
+    "seconds": 1.0
    },
    "predicted": [
     "caught",
@@ -213,17 +213,17 @@
   "blind:counter-in-bytes": {
    "why": "5: the column counter steps by 64 (bytes) but is compared with L (floats)",
    "edits": [
-    "add.i i i 16 ⏎  -> add.i i i 64 ⏎ "
+    "add x8, x8, #16 ⏎  -> add x8, x8, #64 ⏎ "
    ],
    "rand": {
     "verdict": "caught",
     "report": "case 1 {'R': 1, 'L': 17, 'ld': 32}: y[:R, :L]: 1/17 out of tolerance; first at (0, 16) got np.float64(-0.513313353061676) want np.float64(-0.39966316449271844)",
-    "seconds": 2.3
+    "seconds": 3.5
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL output: part A R=1 L=17 ld=32 hi",
-    "seconds": 0.9
+    "seconds": 1.1
    },
    "predicted": [
     "caught",
@@ -233,17 +233,17 @@
   "blind:ld4-for-four-registers": {
    "why": "6: LD4, which de-interleaves, loads r instead of LD1",
    "edits": [
-    "ld1.p.4s 2 e h F ⏎  -> .i 4cdf08e4 ⏎ "
+    "ld1 {v4.4s-v7.4s}, [x7], #64 ⏎  -> .inst 0x4cdf08e4 ⏎ "
    ],
    "rand": {
     "verdict": "caught",
     "report": "case 1 {'R': 1, 'L': 17, 'ld': 32}: y[:R, :L]: 12/17 out of tolerance; first at (0, 1) got np.float64(-0.002387601649388671) want np.float64(-0.10927089083121899)",
-    "seconds": 2.2
+    "seconds": 3.6
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL output: part A R=1 L=2 ld=16 hi",
-    "seconds": 0.9
+    "seconds": 1.2
    },
    "predicted": [
     "caught",
@@ -253,17 +253,17 @@
   "blind:callee-saved-vectors": {
    "why": "7: r is loaded into v8 to v11, whose low halves are callee-saved",
    "edits": [
-    "ld1.p.4s 2 e h F ⏎ fmul.4s a a e ⏎ fmul.4s b b f ⏎ fmul.4s c c g ⏎ fmul.4s d d h ⏎  -> ld1.p.4s 2 i h F ⏎ fmul.4s a a i ⏎ fmul.4s b b j ⏎ fmul.4s c c k ⏎ fmul.4s d d l ⏎ "
+    "ld1 {v4.4s-v7.4s}, [x7], #64 ⏎ fmul v0.4s, v0.4s, v4.4s ⏎ fmul v1.4s, v1.4s, v5.4s ⏎ fmul v2.4s, v2.4s, v6.4s ⏎ fmul v3.4s, v3.4s, v7.4s ⏎  -> ld1 {v8.4s-v11.4s}, [x7], #64 ⏎ fmul v0.4s, v0.4s, v8.4s ⏎ fmul v1.4s, v1.4s, v9.4s ⏎ fmul v2.4s, v2.4s, v10.4s ⏎ fmul v3.4s, v3.4s, v11.4s ⏎ "
    ],
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'R': 1, 'L': 1, 'ld': 16}: the cell broke the calling convention: a callee-saved register of d8-d15 (low half of v8-v15) changed",
-    "seconds": 2.3
+    "seconds": 3.3
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL a callee-saved register of d8-d15 changed: part A R=1 L=1 ld=16 hi",
-    "seconds": 0.9
+    "seconds": 1.2
    },
    "predicted": [
     "slips",
@@ -273,17 +273,17 @@
   "blind:rows-counted-by-L": {
    "why": "8: the row loop counts to L instead of R",
    "edits": [
-    "subs F f c ⏎  -> subs F f d ⏎ "
+    "cmp x5, x2 ⏎  -> cmp x5, x3 ⏎ "
    ],
    "rand": {
     "verdict": "caught",
     "report": "case 1 {'R': 1, 'L': 17, 'ld': 32}: wrote outside y",
-    "seconds": 2.3
+    "seconds": 3.5
    },
    "bounded": {
     "verdict": "caught",
     "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A R=1 L=2 ld=16 hi",
-    "seconds": 0.9
+    "seconds": 1.2
    },
    "predicted": [
     "caught",
@@ -302,6 +302,6 @@
   "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
   "numpy": "2.5.4",
   "scipy": "1.18.1",
-  "ilk.py": "cd0e1c58bc498089"
+  "ilk.py": "69f78a25e1dea12e"
  }
 }

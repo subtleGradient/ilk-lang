@@ -1,0 +1,118 @@
+This is an AArch64 leaf routine and its contract. `io` arrays are updated in place, `in` are read, `out` written. Arguments arrive in
+x0, x1, ... in the order listed; arrays are pointers to float32 (a[R, ld] means R rows of ld floats), ints are 64-bit. The law is NumPy.
+
+-- col gelu : out y[n] · in x[n] · int n
+\in     the exact-erf GELU used inside geglu, on its own so it can be checked on every input
+\law    y[:n] = gelu(x[:n])
+\cap    leaf · reads x · writes y[:n] only · no syscalls, no globals · pre (aarch64): n a multiple of 4 (0 ok)
+        labeled approximation (aarch64): erfc by Numerical Recipes erfcc, fractional error < 1.2e-7. In the negative
+        tail the fp32 argument -z^2 costs about |z^2|·1.2e-7 relative (3e-6 at x = -11), and glibc's erfcf pays the
+        same; below exp(-87.34) the tail is held at ≈1e-38·t. Hence rel 1e-5, and abs 1e-20 where |gelu| < 1e-20.
+        labeled approximation (x86_64_v3): the same erfcc, with subnormal inputs and results as zero (mxcsr, the
+        arithmetic of its geglu)
+
+```
+cbz x2, L2
+adr x9, L3
+ld1r {v16.4s}, [x9], #4
+ld1r {v17.4s}, [x9], #4
+ld1r {v18.4s}, [x9], #4
+ld1r {v19.4s}, [x9], #4
+ld1r {v20.4s}, [x9], #4
+ld1r {v21.4s}, [x9], #4
+ld1r {v22.4s}, [x9], #4
+ld1r {v23.4s}, [x9], #4
+ld1r {v24.4s}, [x9], #4
+ld1r {v25.4s}, [x9], #4
+ld1r {v26.4s}, [x9], #4
+ld1r {v27.4s}, [x9], #4
+adr x9, L4
+ld1 {v28.4s-v30.4s}, [x9]
+L1:
+ld1 {v0.4s}, [x1], #16
+fabs v2.4s, v0.4s
+fmul v2.4s, v2.4s, v30.s[3]
+fmul v6.4s, v2.4s, v30.s[2]
+fadd v6.4s, v6.4s, v25.4s
+fdiv v6.4s, v25.4s, v6.4s
+dup v3.4s, v28.s[1]
+fmla v3.4s, v6.4s, v28.s[0]
+dup v7.4s, v28.s[2]
+fmla v7.4s, v3.4s, v6.4s
+dup v3.4s, v28.s[3]
+fmla v3.4s, v7.4s, v6.4s
+dup v7.4s, v29.s[0]
+fmla v7.4s, v3.4s, v6.4s
+dup v3.4s, v29.s[1]
+fmla v3.4s, v7.4s, v6.4s
+dup v7.4s, v29.s[2]
+fmla v7.4s, v3.4s, v6.4s
+dup v3.4s, v29.s[3]
+fmla v3.4s, v7.4s, v6.4s
+dup v7.4s, v30.s[0]
+fmla v7.4s, v3.4s, v6.4s
+dup v3.4s, v30.s[1]
+fmla v3.4s, v7.4s, v6.4s
+fmls v3.4s, v2.4s, v2.4s
+fmax v3.4s, v3.4s, v26.4s
+fmul v4.4s, v3.4s, v16.4s
+frintn v4.4s, v4.4s
+fmls v3.4s, v4.4s, v17.4s
+fmls v3.4s, v4.4s, v18.4s
+mov v5.16b, v20.16b
+fmla v5.4s, v19.4s, v3.4s
+mov v7.16b, v21.16b
+fmla v7.4s, v5.4s, v3.4s
+mov v5.16b, v22.16b
+fmla v5.4s, v7.4s, v3.4s
+mov v7.16b, v23.16b
+fmla v7.4s, v5.4s, v3.4s
+mov v5.16b, v24.16b
+fmla v5.4s, v7.4s, v3.4s
+fmul v7.4s, v3.4s, v3.4s
+fmul v5.4s, v5.4s, v7.4s
+fadd v5.4s, v5.4s, v3.4s
+fadd v5.4s, v5.4s, v25.4s
+fcvtzs v4.4s, v4.4s
+add v4.4s, v4.4s, v27.4s
+shl v4.4s, v4.4s, #23
+fmul v3.4s, v5.4s, v4.4s
+fmul v3.4s, v3.4s, v6.4s
+fadd v2.4s, v25.4s, v25.4s
+fsub v2.4s, v2.4s, v3.4s
+fcmlt v4.4s, v0.4s, #0.0
+bit v2.16b, v3.16b, v4.16b
+fmul v5.4s, v0.4s, v30.s[2]
+fmul v0.4s, v2.4s, v5.4s
+st1 {v0.4s}, [x0], #16
+subs x2, x2, #4
+b.gt L1
+L2:
+ret
+L3:
+.float 1.442695
+.float 0.6933594
+.float -0.00021219444
+.float 0.00019875691
+.float 0.0013981999
+.float 0.008333452
+.float 0.041665796
+.float 0.16666666
+.float 0.5
+.float 1
+.float -87.33654
+.word 0x0000007f
+L4:
+.float 0.17087276
+.float -0.82215226
+.float 1.4885159
+.float -1.135204
+.float 0.27886808
+.float -0.18628806
+.float 0.09678418
+.float 0.37409195
+.float 1.0000237
+.float -1.2655122
+.float 0.5
+.float 0.70710677
+```

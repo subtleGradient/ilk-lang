@@ -33,3 +33,26 @@
 4. **Laws stay.** Every check here, tested or proved, is a check against a law.
 
 The user may overrule 1: the original aim was every possible state, and only a proof gives that.
+
+## Addendum, 2026-12-11: 48 more blind mutants, on six cells that round
+
+At least three of each eight were small numeric slips. Full table: [task-ilk-bounded-all](../../.tasks/task-ilk-bounded-all.md).
+
+| caught by | of 48 |
+|---|---:|
+| `ilk check` | 44 |
+| the bounded run, at today's tolerance | 45 |
+| the bounded run, at the tolerance the cells really need | 48 |
+
+- **Loose tolerances hid more than thin tests did.** In places the cell uses 5% of what it is allowed or less. A proof of the same loose law would have
+  accepted the `geglu` mutant too.
+- **Two `softmax` mutants got past the frozen domain.** A proof of today's law for up to 50 keys would have stopped them, so this is the first real
+  point for proofs. The tighter tolerance also stops them.
+- **The tests found a real bug:** `softmax` itself breaks its law from 54 keys, by 11 times at 576. Trying to prove that law would have found it too, since no
+  proof exists.
+
+**Later the same day** the tighter tolerances were adopted and `softmax` fixed: plain `ilk check` now catches all 48
+([evidence](../../.tasks/task-ilk-softmax-sum.md)).
+
+The decision stands. The bar gains a step: **measure the slack, and set each tolerance from the cell's measured error.** If a third kind of slip appears that
+neither tighter tolerances nor wider domains catch, reopen it.

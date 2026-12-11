@@ -1,0 +1,4 @@
+#!/bin/sh
+# proto/ledger.json's merge driver (ilk/ledgermerge.py), in place before the first merge of a new worktree or branch
+[ -x tools/ilk-ledger-merge ] && tools/ilk-ledger-merge --install
+exit 0

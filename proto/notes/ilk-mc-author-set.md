@@ -41,7 +41,7 @@ These gained the `w` width they lacked, or the `x` one: `add`, `cmp`, `mov`, `or
 
 `ld1r` without a step was added after the first model round: all three of Haiku's `axpy` runs wrote it.
 
-In the table that is 109 entries, up from 65. One entry covers both widths where Arm's two diagrams differ only in the width bit (kinds `R`
+In the table that is 111 entries, up from 65. One entry covers both widths where Arm's two diagrams differ only in the width bit (kinds `R`
 and `RS`, field `F`). Masks and wide moves have one entry per width, because their diagrams differ more.
 
 **Left out on purpose:** `adds`, `cmn`, `ccmp`, `bic`, `ror`, `rev`, `clz`, `umulh`, `smull`, `ldrsb`, `ldrsh`, halfwords with a register offset, scalar floating point, and

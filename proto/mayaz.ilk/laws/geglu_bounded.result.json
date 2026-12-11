@@ -1,0 +1,385 @@
+{
+ "kind": "bounded",
+ "cell": "mayaz:geglu/aarch64",
+ "platform": "darwin-arm64",
+ "cell_hash": "a856c320b40e843e",
+ "domain": "L >= 1, ld >= c4 = ceil4(L), g and gu apart, gu finite, |b| <= 128 and |a b| < FLT_MAX for a = gu[j], b = gu[j+384]. Every L in 1..40, ld in c4+{0..5,16,17}; every L in 1..600, ld = c4; words N(0,3), N(0,10) or N(0,30). Every finite float32 once as a, beside a drawn b. Every pair of 512 edge words a and 384 edge words b in each of the 4 lanes. Arrays against an unmapped page above and below. Judged per range of a, from abs 3e-36 + rel 6e-7 at a >= -1 to abs 1.3e-35 + rel 1.5e-5 below -10; nowhere wider than \\ev",
+ "cases": 22684,
+ "seconds": 112.8,
+ "port_check_cases": 24,
+ "mutants": {
+  "planted:383-rows": {
+   "why": "the last row isn't written",
+   "edits": [
+    "cmp x4, #384 ⏎  -> cmp x4, #383 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 1, 'ld': 4}: g[:, :L]: 1/384 out of tolerance; first at (383, 0) got np.float64(nan) want np.float64(5.52412841526255)",
+    "seconds": 5.8
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got nan want -1.65665731 (at 1.55947745): part A L=1 ld=4 hi",
+    "seconds": 0.3
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "planted:gate-in-v8": {
+   "why": "the gate is loaded into v8, whose low half is callee-saved",
+   "edits": [
+    "ld1 {v1.4s}, [x7], #16 ⏎  -> ld1 {v8.4s}, [x7], #16 ⏎ ",
+    "fmul v0.4s, v0.4s, v1.4s ⏎  -> fmul v0.4s, v0.4s, v8.4s ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 1, 'ld': 4}: the cell broke the calling convention: a callee-saved register of d8-d15 (low half of v8-v15) changed",
+    "seconds": 5.0
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL a callee-saved register of d8-d15 changed: part A L=1 ld=4 hi",
+    "seconds": 0.2
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "planted:clamp-40.5": {
+   "why": "exp's clamp is at -40.5: the tail below a = -9 stops falling, inside the abs 3e-6 allowed until 2026-12-11",
+   "edits": [
+    ".float -87.33654 ⏎  -> .float -40.5 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 5, 'ld': 8}: g[:, :L]: 411/1920 out of tolerance; first at (0, 0) got np.float64(-1.4404577780918852e-17) want np.float64(-4.276477412267512e-23)",
+    "seconds": 6.1
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got -6.28939045e-18 want -7.99755904e-37 (at -12.8791246): part A L=1 ld=5 hi",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "blind:erfcc-digit-transposed": {
+   "why": "1. erfcc-digit-transposed",
+   "edits": [
+    ".float 0.09678418 ⏎  -> .float 0.09768418 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 1, 'ld': 4}: g[:, :L]: 199/384 out of tolerance; first at (0, 0) got np.float64(-0.049113672226667404) want np.float64(-0.049095339896328916)",
+    "seconds": 6.1
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got -1.65663207 want -1.65665731 (at 1.55947745): part A L=1 ld=4 hi",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "blind:ln2-low-sign": {
+   "why": "2. ln2-low-sign",
+   "edits": [
+    ".float -0.00021219444 ⏎  -> .float 0.00021219444 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 1, 'ld': 4}: g[:, :L]: 220/384 out of tolerance; first at (0, 0) got np.float64(-0.04911617934703827) want np.float64(-0.049095339896328916)",
+    "seconds": 6.1
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got -1.65656853 want -1.65665731 (at 1.55947745): part A L=1 ld=4 hi",
+    "seconds": 0.2
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "blind:clamp-wrong-limit": {
+   "why": "3. clamp-wrong-limit",
+   "edits": [
+    ".float -87.33654 ⏎  -> .float -88.72284 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 5, 'ld': 8}: g[:, :L]: 341/1920 out of tolerance; first at (0, 4) got np.float64(-inf) want np.float64(2.589958480447149e-50)",
+    "seconds": 6.2
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got -inf want -51.5476173 (at 13.8578739): part A L=1 ld=5 hi",
+    "seconds": 0.2
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "blind:round-toward-zero": {
+   "why": "4. round-toward-zero",
+   "edits": [
+    "frintn v4.4s, v4.4s ⏎  -> .inst 0x4ea19884 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 5, 'ld': 8}: g[:, :L]: 3/1920 out of tolerance; first at (4, 4) got np.float64(-0.43311312794685364) want np.float64(-0.4331135114357607)",
+    "seconds": 6.0
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got 0.455995888 want 0.455996205 (at -0.859476686): part A L=1 ld=7 hi",
+    "seconds": 0.2
+   },
+   "predicted": [
+    "slips",
+    "slips"
+   ]
+  },
+  "blind:one-step-reciprocal": {
+   "why": "5. one-step-reciprocal",
+   "edits": [
+    "fdiv v6.4s, v25.4s, v6.4s ⏎  -> .inst 0x4ea1d8c7 ⏎ .inst 0x4e27fcc6 ⏎ fmul v6.4s, v6.4s, v7.4s ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 1, 'ld': 4}: g[:, :L]: 3/384 out of tolerance; first at (137, 0) got np.float64(-0.5902099013328552) want np.float64(-0.5902165594647503)",
+    "seconds": 6.6
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got -0.0820920095 want -0.0820921218 (at -0.256700218): part A L=1 ld=4 hi",
+    "seconds": 0.2
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "blind:horner-self-accumulate": {
+   "why": "6. horner-self-accumulate",
+   "edits": [
+    "mov v5.16b, v22.16b ⏎ fmla v5.4s, v7.4s, v3.4s ⏎  -> mov v5.16b, v22.16b ⏎ fmla v5.4s, v5.4s, v3.4s ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 1, 'ld': 4}: g[:, :L]: 48/384 out of tolerance; first at (1, 0) got np.float64(0.21415390074253082) want np.float64(0.2141442856104196)",
+    "seconds": 6.7
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got -1.65666974 want -1.65665731 (at 1.55947745): part A L=1 ld=4 hi",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "blind:stride-from-L": {
+   "why": "7. stride-from-L",
+   "edits": [
+    "lsl x3, x3, #2 ⏎  -> lsl x3, x2, #2 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 1, 'ld': 4}: g[:, :L]: 382/384 out of tolerance; first at (0, 0) got np.float64(0.28892555832862854) want np.float64(-0.049095339896328916)",
+    "seconds": 7.0
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got nan want -1.65665731 (at 1.55947745): part A L=1 ld=4 hi",
+    "seconds": 0.3
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "blind:full-vectors-only": {
+   "why": "8. full-vectors-only",
+   "edits": [
+    "cmp x11, x2 ⏎ b.lt L2 ⏎  -> add x5, x11, #4 ⏎ cmp x5, x2 ⏎ b.le L2 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 1 {'L': 7, 'ld': 8}: g[:, :L]: 1152/2688 out of tolerance; first at (0, 4) got np.float64(nan) want np.float64(5.052380441148675)",
+    "seconds": 8.0
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got nan want -86.3372727 (at 2.87708187): part A L=5 ld=8 hi",
+    "seconds": 0.2
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  }
+ },
+ "toolchain": {
+  "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "glslc": null,
+  "kernel": "27.0.0",
+  "host": "t8132 aarch64 arm64",
+  "python": "3.14.10",
+  "metal": "macOS 27.0.1 runtime compiler, MSL 3.1, safe math",
+  "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "ilk.py": "69f78a25e1dea12e"
+ },
+ "tolerance": [
+  {
+   "bin": "a >= 0",
+   "outputs": 2176429928,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 3e-36,
+   "tol_rel": 6e-07,
+   "tight_abs": 3e-36,
+   "tight_rel": 6e-07,
+   "used": 0.8369216737991465,
+   "used_tight": 0.8369216737991465,
+   "max_abs": 1.0141204801825835e+31,
+   "max_rel": 8.913231353578467e-06,
+   "at_used": 0.0005099701229482889,
+   "want_used": 1.2315381570357427e-07,
+   "at_rel": 1.5770633307050789e-40
+  },
+  {
+   "bin": "a in [-1, 0)",
+   "outputs": 1069904454,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 3e-36,
+   "tol_rel": 6e-07,
+   "tight_abs": 3e-36,
+   "tight_rel": 6e-07,
+   "used": 0.8700746239944329,
+   "used_tight": 0.8700746239944329,
+   "max_abs": 9.220334689530318e-06,
+   "max_rel": 8.928360750681377e-06,
+   "at_used": -0.9804788827896118,
+   "want_used": -0.005151976470001386,
+   "at_rel": -1.5783244993229712e-40
+  },
+  {
+   "bin": "a in [-2, -1)",
+   "outputs": 12638203,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 3e-36,
+   "tol_rel": 8.5e-07,
+   "tight_abs": 3e-36,
+   "tight_rel": 8.5e-07,
+   "used": 0.7314261466274569,
+   "used_tight": 0.7314261466274569,
+   "max_abs": 9.36615059288215e-06,
+   "max_rel": 6.217122246333383e-07,
+   "at_used": -1.6501802206039429,
+   "want_used": -9.516965671320866,
+   "at_rel": -1.6501802206039429
+  },
+  {
+   "bin": "a in [-4, -2)",
+   "outputs": 14960745,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 3e-36,
+   "tol_rel": 2.1e-06,
+   "tight_abs": 3e-36,
+   "tight_rel": 2.1e-06,
+   "used": 0.8293206488034798,
+   "used_tight": 0.8293206488034798,
+   "max_abs": 2.9604275955108506e-06,
+   "max_rel": 1.7415733624873073e-06,
+   "at_used": -3.950817823410034,
+   "want_used": -0.00585001153915887,
+   "at_rel": -3.950817823410034
+  },
+  {
+   "bin": "a in [-6, -4)",
+   "outputs": 8445681,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 3e-36,
+   "tol_rel": 4.3e-06,
+   "tight_abs": 3e-36,
+   "tight_rel": 4.3e-06,
+   "used": 0.8596803246434753,
+   "used_tight": 0.8596803246434753,
+   "max_abs": 2.499866848595933e-08,
+   "max_rel": 3.6966253959669442e-06,
+   "at_used": -5.999660968780518,
+   "want_used": 6.779738390715679e-07,
+   "at_rel": -5.999660968780518
+  },
+  {
+   "bin": "a in [-8, -6)",
+   "outputs": 6993627,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 3e-36,
+   "tol_rel": 6.6e-06,
+   "tight_abs": 3e-36,
+   "tight_rel": 6.6e-06,
+   "used": 0.8706147833500802,
+   "used_tight": 0.8706147833500802,
+   "max_abs": 2.46899578046193e-12,
+   "max_rel": 5.746057570110531e-06,
+   "at_used": -7.99600076675415,
+   "want_used": 1.8001384992243648e-13,
+   "at_rel": -7.99600076675415
+  },
+  {
+   "bin": "a in [-10, -8)",
+   "outputs": 4283012,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 3e-36,
+   "tol_rel": 9e-06,
+   "tight_abs": 3e-36,
+   "tight_rel": 9e-06,
+   "used": 0.7918185669904623,
+   "used_tight": 0.7918185669904623,
+   "max_abs": 3.1961836815085615e-18,
+   "max_rel": 7.126367107226975e-06,
+   "at_used": -9.994627952575684,
+   "want_used": 5.507901689765004e-22,
+   "at_rel": -9.994627952575684
+  },
+  {
+   "bin": "a < -10",
+   "outputs": 1059594142,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 1.3e-35,
+   "tol_rel": 1.5e-05,
+   "tight_abs": 1.3e-35,
+   "tight_rel": 1.5e-05,
+   "used": 0.93698765771246,
+   "used_tight": 0.93698765771246,
+   "max_abs": 6.575268809049547e-26,
+   "max_rel": 174.75746434717232,
+   "at_used": -11.53964614868164,
+   "want_used": -4.081486881661255e-28,
+   "at_rel": -13.52217960357666
+  }
+ ],
+ "float_cell": "27c14e5c3bb73530"
+}

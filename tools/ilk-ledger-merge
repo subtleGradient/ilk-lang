@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# ilk-ledger-merge: git's merge driver for proto/ledger.json (.gitattributes: merge=ilk-ledger). Chooses per record;
+# the rule and why it judges in the merged tree are in ilk/ledgermerge.py.
+#   tools/ilk-ledger-merge %O %A %B %P    what git runs (exit 1: conflict, reported)
+#   tools/ilk-ledger-merge --install      write the driver into .git/config (idempotent; the repo hooks run it)
+set -u
+ROOT=$(git rev-parse --show-toplevel) || exit 2
+main=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+for p in "${ILK_PYTHON:-}" "$ROOT/proto/.venv-ref/bin/python" "$main/proto/.venv-ref/bin/python" python3; do
+  [ -n "$p" ] && command -v "$p" >/dev/null 2>&1 && { PY=$p; break; }
+done
+exec "$PY" "$(cd "$(dirname "$0")/.." && pwd)/ilk/ledgermerge.py" "$@"   # this script's own ilk/, so an older
+# commit being merged still gets today's driver

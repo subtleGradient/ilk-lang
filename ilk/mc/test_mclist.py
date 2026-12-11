@@ -48,7 +48,7 @@ def roundtrip(path, words, kinds, items=None):
 
 class Table(unittest.TestCase):
     def test_loads_and_is_one_to_one(self):
-        self.assertEqual(len(TABLE.encs), 109)                      # the cells' 64 and svc, and the authors' set
+        self.assertEqual(len(TABLE.encs), 111)                      # the cells' 66 and svc, and the authors' set
         self.assertEqual([e.name for e in TABLE.encs if not e.forms], [])
 
     def test_no_line_means_two_words(self):

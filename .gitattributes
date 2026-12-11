@@ -1,3 +1,5 @@
 # machine-code listings: hunk headers show the nearest label or note when diff.ilk-mc.xfuncname is configured
 # (proto/notes/ilk-mc-listing-design.md section 12)
 *.ilk.*.htm diff=ilk-mc
+# proto/ledger.json: chosen per record by tools/ilk-ledger-merge (ilk/ledgermerge.py); hooks install the driver
+proto/ledger.json merge=ilk-ledger

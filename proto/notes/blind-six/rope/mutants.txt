@@ -1,0 +1,192 @@
+# Plausible mistakes in `rope`
+
+Nothing here has been assembled or run; the behaviour is worked out by reading the code.
+
+Notation: each of the 8 blocks has 64 rows. Row `i` (call it `a`) pairs with row `i+32` (call it `b`), using row `i` of `cs`/`sn` (`c`, `s`). The correct result is
+
+    a' = c*a - s*b
+    b' = c*b + s*a
+
+Numeric mistakes: 1-4. Structural or convention mistakes: 5-8.
+
+---
+
+## 1. `last-pair-skipped` (numeric: one wrong digit)
+
+Before:
+```
+add x7, x7, #1
+cmp x7, #32
+b.lt L2
+```
+After:
+```
+add x7, x7, #1
+cmp x7, #31
+b.lt L2
+```
+
+**Thinking.** "Pairs are numbered 0 to 31, so the last index is 31." The programmer compares with the last index but keeps `b.lt`, which needs the count.
+
+**What goes wrong.** Pair 31 (rows 31 and 63 of every block) is never rotated, for every `L`. The other 496 rows are exact.
+
+**Tolerance.** With general `cs`/`sn` the error is large. With a conventional RoPE table (base 10000, positions from 0), pair 31 turns slowest, about 1.3e-4 radians per position. Its relative error is then only about 1e-4 at position 1 and 1e-2 at position 100. A test with realistic tables, short `L` and a loose or whole-array tolerance could miss it. I am unsure it fails there; random angles expose it.
+
+---
+
+## 2. `stale-sine-in-upper-half` (numeric: wrong term)
+
+Before:
+```
+fmla v18.4s, v0.4s, v6.4s
+fmla v19.4s, v1.4s, v7.4s
+```
+After:
+```
+fmla v18.4s, v0.4s, v6.4s
+fmla v19.4s, v1.4s, v6.4s
+```
+
+**Thinking.** The second line is copied from the first to unroll by two. The destination and first source are bumped, the last operand is not. The eye checks `v19`/`v1` and moves on.
+
+**What goes wrong.** In columns 4-7 of each group of 8, `b'` uses the sine from four columns earlier. The error is `a * (s[j-4] - s[j])`. `a'` is right everywhere, and so is `b'` in columns 0-3 of each group. It shows for any `L >= 5`; `L <= 4` is correct.
+
+**Tolerance.** Large for fast-turning pairs. For the slowest pairs of a conventional table it is only about 5e-4 times `a`, so a test looking only at those rows might miss it. It should be caught over the full array.
+
+---
+
+## 3. `rotate-with-updated-a` (numeric: swapped term)
+
+Before:
+```
+fmla v18.4s, v0.4s, v6.4s
+fmla v19.4s, v1.4s, v7.4s
+```
+After:
+```
+fmla v18.4s, v16.4s, v6.4s
+fmla v19.4s, v17.4s, v7.4s
+```
+
+**Thinking.** "The update is in place, and `v16`/`v17` hold the current `a`." This is the classic in-place rotation slip: `a = c*a - s*b; b = c*b + s*a`, with the second statement reading the new `a`.
+
+**What goes wrong.** `b' = c*b + s*a'`. The error is `s*(a' - a) = s*((c-1)*a - s*b)`, roughly `-s^2 * b` for small angles. `a'` is exact. It is wrong wherever `s != 0` and `a' != a`.
+
+**Tolerance.** The error is second order in the angle. It is large for angles near 1 radian. At angles around 1e-4 it is about 1e-8 relative, below float32 precision, so those elements cannot show it. Tests restricted to small angles will pass; a full table at ordinary positions should not.
+
+---
+
+## 4. `round-L-down` (numeric: wrong rounding)
+
+Before:
+```
+lsl x4, x4, #2
+mov x6, #0
+```
+After:
+```
+lsl x4, x4, #2
+and x3, x3, #0xfffffffffffffff8
+mov x6, #0
+```
+
+**Thinking.** "The loop does 8 columns at a time, so make `L` a multiple of 8 first." The programmer reaches for the usual `& ~7` and forgets the `+ 7`. The contract says ceil8, and the original already rounds up through its bottom-tested loop.
+
+**What goes wrong.** When `L > 8` and `L` is not a multiple of 8, the last `L mod 8` columns are left unrotated. For example, `L = 12` leaves columns 8-11 untouched. Multiples of 8 are right. `L < 8` is also right, because the loop body always runs once, so a quick test at `L = 1`, `8` or `64` passes.
+
+---
+
+## 5. `opposite-rotation` (sign convention)
+
+Before:
+```
+fmls v16.4s, v2.4s, v6.4s
+fmls v17.4s, v3.4s, v7.4s
+...
+fmla v18.4s, v0.4s, v6.4s
+fmla v19.4s, v1.4s, v7.4s
+```
+After:
+```
+fmla v16.4s, v2.4s, v6.4s
+fmla v17.4s, v3.4s, v7.4s
+...
+fmls v18.4s, v0.4s, v6.4s
+fmls v19.4s, v1.4s, v7.4s
+```
+
+**Thinking.** The programmer works from the matrix `[[c, s], [-s, c]]`, either the row-vector form or the inverse rotation, and applies it to column pairs. It is self-consistent and still a proper rotation, so it looks right in review.
+
+**What goes wrong.** Every pair turns by `-angle`. The error is `2*s*b` in `a'` and `-2*s*a` in `b'`. Norms are preserved, and dot products between queries and keys rotated by this same routine are unchanged, so norm and relative-position checks pass. Comparison with the law fails wherever `s != 0`. Position 0 of a conventional table is correct.
+
+---
+
+## 6. `one-group-too-many` (loop bound)
+
+Before:
+```
+add x12, x12, #8
+cmp x12, x3
+b.lt L3
+```
+After:
+```
+add x12, x12, #8
+cmp x12, x3
+b.le L3
+```
+
+**Thinking.** "`L` need not be a multiple of 8, so use `le` to be sure the tail is covered." The tail was already covered by `lt`.
+
+**What goes wrong.** Only when `L` is a multiple of 8: one extra group of 8 columns is processed.
+
+- `ld == L`: the extra group is the first 8 columns of the next row. Pair `i` rotates the start of pair `i+1` early, and pair `i+1` then rotates it again, so those columns turn by twice the angle. Pair 31 also reads past the end of `cs`/`sn`, and the last block writes past the end of `x`.
+- `ld >= L + 8`: the first `L` columns are correct, but columns `L` to `L+7` are overwritten, outside the permitted ceil8(L). Only a check on the padding sees this.
+
+When `L` is not a multiple of 8 the behaviour is unchanged.
+
+---
+
+## 7. `adjacent-pairs` (layout convention)
+
+Before:
+```
+add x8, x7, x6, lsl #6
+mul x8, x8, x4
+add x8, x8, x0
+add x9, x8, x4, lsl #5
+```
+After:
+```
+add x8, x7, x6, lsl #5
+lsl x8, x8, #1
+mul x8, x8, x4
+add x8, x8, x0
+add x9, x8, x4
+```
+
+**Thinking.** RoPE has two common layouts: pair feature `2i` with `2i+1`, or pair `i` with `i + d/2`. The brief says only "feature pairs", and the programmer implements the adjacent version from the original paper. The row index becomes `64*block + 2*i`, with the partner one row below.
+
+**What goes wrong.** Every row is still visited once, in bounds, and rotated properly, but with the wrong partner and generally the wrong angle. Norms per column are preserved. The output is wrong for every `L` with general input. It matches only where the sines are 0 and cosines 1, such as position 0 of a conventional table, so an `L = 1` test with that table passes.
+
+---
+
+## 8. `tables-assumed-packed` (wrong stride)
+
+Before:
+```
+mul x10, x7, x4
+add x11, x1, x10
+add x10, x2, x10
+```
+After:
+```
+mul x10, x7, x3
+lsl x10, x10, #2
+add x11, x1, x10
+add x10, x2, x10
+```
+
+**Thinking.** "`ld` is the padding of the big `x` array. The small `cs`/`sn` tables are just 32 by `L`." The signature says they share `ld`, but it is easy to assume that only `x` is padded.
+
+**What goes wrong.** When `ld > L`, table row `i` is read starting `i*(ld - L)` floats too early, so pairs 1-31 get cosines and sines from the wrong position or row, or from padding. Reads stay inside the tables, so there is no crash. Pair 0 is always right, and everything is right when `ld == L`, which is how a simple test is often set up. Any `L` that is not a multiple of 8 forces `ld > L` and exposes it.
