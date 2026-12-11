@@ -5,7 +5,7 @@ hardware on this test (the [admission SOP](../SUBSET.md), the `isa` kind of [ADM
 The model is [IlkLean/A64](../IlkLean/A64/README.md); the hardware is cake, an M4 Mac mini running macOS.
 
 ```sh
-tools/ilk-remote cake -- ilk/lean/difftest/run.sh      # about 10 minutes; add --detach for a run that survives SSH
+tools/ilk-remote cake -- ilk/lean/difftest/run.sh      # 10 to 20 minutes; add --detach for a run that survives SSH
 tools/ilk-remote cake -- ilk/lean/difftest/fmul.sh     # FMUL's products in bulk, about 40 s (below)
 ```
 
@@ -102,7 +102,7 @@ imm as OR, `BIC` without the complement, `MADD` without the addend, `ST1` lane s
 
 ## FMUL's products in bulk
 
-`run.sh` checks FMUL as an instruction: about 105,000 cases with the full state. The arithmetic needs more cases
+`run.sh` checks FMUL as an instruction: 103,042 cases with the full state. The arithmetic needs more cases
 than that, and they need not carry 2 KiB of state each. `fmul.sh` runs `fmul v0.4s, v0.4s, v1.4s` on cake on
 12,000,000 pairs (every pair of the pool, then the eight kinds in equal shares), writing FPCR = 0 before each
 group of four and reading it before and after, and [FmulDiff.lean](FmulDiff.lean) requires `fpMul32 a b` to be the

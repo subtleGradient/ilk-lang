@@ -112,7 +112,7 @@ printers in [test/A64Bias.lean](../../test/A64Bias.lean), and the row in
 
 `tools/ilk-remote tosh -- ilk/lean/test/run.sh` (Lean runs on a dev host; about 40 s):
 
-- decoder = `objdump` on every word of the cell, and = `objdump -M no-aliases` on every word it accepts out of 3,895
+- decoder = `objdump` on every word of the cell, and = `objdump -M no-aliases` on every word it accepts out of 4,117
   bit-flipped and random words ([a64_decode_fuzz.py](../../test/a64_decode_fuzz.py), run on an AArch64 host);
 - the table's entries are disjoint, and equal [encodings.txt](../../test/encodings.txt), which
   [a64_encodings.py](../../test/a64_encodings.py) checks against Arm's XML (run where the release is downloaded);

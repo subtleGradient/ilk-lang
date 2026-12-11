@@ -285,9 +285,8 @@ first floating-point definitions of the model, [IlkLean/A64/Float.lean](IlkLean/
 
 - **Tier:** single. Admitting agent: Claude Fable 5.2, lane `lane/colscale-fmul`.
 - **Review:** none (single tier). No other model family has read `Float.lean`; see Fear.
-- **Hardware diff test**, all on cake (Apple M4, macOS 27.0.1), 2026-12-11, model files as at commit `8d970b1` plus
-  the `if s.fpcr = 0` order of `Sem.lean`'s FMUL case in the next commit (State, Decode, Float and Sem are unchanged
-  since):
+- **Hardware diff test**, all on cake (Apple M4, macOS 27.0.1), 2026-12-11, model files as at commit `7365f11`
+  (State, Decode, Float and Sem are unchanged since):
   - `tools/ilk-remote cake -- ilk/lean/difftest/run.sh`, job `d20261211-023355-6fa939`: **38 encodings,
     3,985,898 cases, 0 mismatches**, `A64 DIFFTEST PASS`. FPCR is now part of the compared state: it was random in
     RMode, FZ and DN for half of the cases of the 37 other encodings, and none of them changed it or depended on it.
