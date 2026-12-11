@@ -6,7 +6,7 @@ Two kinds of output, never mixed:
 
 * EVIDENCE: what `ilk build` accepts. Only `ilk check` writes it to ledger.json (its exhaustive lines run as one
   memoised sweep shared by every tier: ilk.run_exh). `quick` *reads* it: a cell whose ledger record passed at its
-  current cell_hash and the current verdict-relevant toolchain is REUSED, with no build.
+  current cell_hash, under every check at its current version and the current verdict-relevant toolchain, is REUSED, with no build.
 * PARTIAL: everything else `quick` prints. It runs the rand lines in full, the first `golden` line, and a
   sentinel sample of each `exh` line (stratified bit patterns, specials, and the near-misses `ilk check`'s sweeps
   remembered). It goes to build/lawfast/partial.json and never into the ledger; `ilk build` cannot see it.
@@ -29,7 +29,7 @@ def out_dir(prog) -> Path:
 
 def verdict_pin(pin: dict) -> str:
     """The toolchain entries a verdict depends on beyond the cell hash: the interpreter, the law's libraries,
-    the kernel and host (GPU drivers). Not the whole of ilk.py: its checker region is in the cell hash already,
+    the kernel and host (GPU drivers). Not the whole of ilk.py: the checks' versions cover the code that judges,
     and its other code changes with every unrelated edit."""
     return json.dumps({k: v for k, v in pin.items() if k != "ilk.py"}, sort_keys=True)
 
@@ -130,13 +130,13 @@ def cmd_quick(prog, only, tiers):
             key = ilk.lkey(c, tier)
             rec = led["cells"].get(key, {})
             was = led.get("toolchains", {}).get(rec.get("toolchain"), {})
-            if rec.get("status") == "pass" and rec.get("hash") == h and verdict_pin(was) == verdict_pin(ilk.toolchain()):
+            if ilk.passed(prog, led, c, tier) and verdict_pin(was) == verdict_pin(ilk.toolchain()):
                 counts["reused"] += 1
                 import labels
-                top, missing, _n = labels.earn_cell(rec, h)
+                top, missing, _n = labels.earn_cell(rec, h, checks=ilk.needed_versions(c), bounded=ilk.bounded_identity(c))
                 print(f"REUSED {key:28s} earns (from ilk check's record): {labels.describe(top, missing)}")
                 continue                                   # EVIDENCE, reused: ilk check judged exactly this
-            pk = f"{key}#{h}#{pin}"
+            pk = f"{key}#{h}#{pin}#{'-'.join(ilk.needed_versions(c).values())}"
             if pk in partial and partial[pk]["status"] == "pass":
                 counts["partial-cached"] += 1
                 print(f"PARTIAL pass (cached) {key:28s} earns nothing new (partial) · pending: {', '.join(partial[pk]['pending'])}")

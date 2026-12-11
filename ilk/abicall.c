@@ -1,6 +1,6 @@
-/* abicall: how `ilk check` calls a CPU cell on AArch64 (ilk.py, "the glossing checker": abi_caller). Built by ilk into
-   build/abicall-<hash>.so|.dylib and loaded with ctypes; its source and bounded/a64_call.h are part of every cell's
-   hash (checker_identity).
+/* abicall: how `ilk check` calls a CPU cell on AArch64 (ilk.py: cell_call). Built by ilk into
+   build/abicall-<hash>.so|.dylib and loaded with ctypes. The whole text of this file and of bounded/a64_call.h is in the
+   version of every check that calls cells this way (`ilk checks`), so an edit to either voids them.
 
    ilk_abi_call(fn, args, nargs, &ret) calls fn(args[0..nargs-1]) through a64_call.h's trampoline, on a stack of its
    own (4 MiB, an unmapped page below it), with sentinels in x19..x29 and d8..d15 (the low halves of v8..v15), and

@@ -161,7 +161,7 @@ else of the package's Python. Every name is optional:
 | `golden(lib, symbol, handle, ev, weights) -> {cases, worst, fails}` | runs one `golden…` or `pairs…` evidence line through the package's binding | the harness that used to be in ilk.py, unchanged |
 | `workload(lib, symbol, ident, weights) -> (label, run, close)` | one item to time, for `profile` and `bud` | a golden item by id |
 
-The general law helpers stay in ilk's checker region and are hashed into every cell: `ln0`, `gelu`, `softmax0`,
+The general law helpers stay in ilk and (since 2026-12-11) are in the version of every check that evaluates a law, not in the cell hash: `ln0`, `gelu`, `softmax0`,
 `blk`, `ceil32`, `inf`, `null`, and the new `rope_heads_rows`. They define what `common.ilk`'s laws mean.
 
 Names are derived, never configured:
