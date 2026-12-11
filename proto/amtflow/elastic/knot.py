@@ -39,6 +39,10 @@ def main(a):
         def on(f):
             v = f.look(); G2 = [f.g.ph(1j * g.k[j] * f.uh[i] - 1j * g.k[i] * f.uh[j]) for i, j in ((0, 1), (0, 2), (1, 2))]
             v["wmax"] = float(sum(q ** 2 for q in G2).max().sqrt()); ser.append(v)
+            if "snap" in a:                                                          # truncated velocity spectrum, for track.py
+                q = torch.cat([torch.arange(g.K + 1), torch.arange(N - g.K, N)]).to(dev)
+                np.savez(HERE.parent / "out" / f"snap-{tag}-{N}-{v['t'] / TAU0:05.2f}.npz", uh=f.uh[:, q][:, :, q][..., : g.K + 1].cpu().numpy().astype(np.complex64), N=N, L=L, t=v["t"],
+                         sig=ic["sigma"], Gam=ic["Gamma"], w0=w0, trC=v.get("trC_max", np.nan))
             save(f"knot-{tag}", rows + [r], T_tau0=T_, L=L)                     # a job may be stopped by its time limit
             print(f"{ic_name} {amp} {a[2]} N {N} t {v['t']/TAU0:5.2f}", {q: float(f"{v[q]:.4g}") for q in ("K", "E_el", "wmax", "umax", "smax", "trC_max", "detC_min", "V_not_spd", "V_det_below_1", "budget", "lost_num", "tail_w", "tail_s") if q in v}, f"{time.time() - t0:.0f} s", flush=True)
         try:
