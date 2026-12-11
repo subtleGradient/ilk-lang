@@ -181,9 +181,9 @@ def hungUp (h : Trace) (f : Nat) : Bool :=
 def age (h : Trace) (f : Nat) : Nat :=
   ((connSteps h f).filter fun s => match s.call with | .clockGettime => true | _ => false).length
 
-/-- f was just accepted while `N` clients were already open: the server must close it at once. -/
-def overCap (lst ep tmr : Nat) (h : Trace) (f : Nat) : Bool :=
-  (match h.getLast? with | some s => s.acceptedAs f | none => false) && N < (clients lst ep tmr h).length
+/-- f was just accepted while `cap` clients were already open: the server must close it at once. -/
+def overCap (cap lst ep tmr : Nat) (h : Trace) (f : Nat) : Bool :=
+  (match h.getLast? with | some s => s.acceptedAs f | none => false) && cap < (clients lst ep tmr h).length
 
 /-- f is being served: it was sent `head` whole, every send since was whole, it has not hung up or sent more. -/
 def served (h : Trace) (f : Nat) : Bool :=
@@ -193,15 +193,15 @@ def served (h : Trace) (f : Nat) : Bool :=
      | [] => false)
 
 /-- f must be closed before anything else is done with it, and before the next epoll_wait. -/
-def mustClose (lst ep tmr : Nat) (h : Trace) (f : Nat) : Bool :=
+def mustClose (cap lst ep tmr : Nat) (h : Trace) (f : Nat) : Bool :=
   isConn h f &&
-    (hungUp h f || verdictOf h f == drop || !allWhole h f || overCap lst ep tmr h f ||
+    (hungUp h f || verdictOf h f == drop || !allWhole h f || overCap cap lst ep tmr h f ||
      (verdictOf h f == notFound && !(sendsTo f (connSteps h f)).isEmpty) ||
      (verdictOf h f == pending && A ≤ age h f))
 
 /-- f's request is decided and its first bytes are not sent yet. -/
-def owesFirst (lst ep tmr : Nat) (h : Trace) (f : Nat) : Bool :=
-  isConn h f && !mustClose lst ep tmr h f && (sendsTo f (connSteps h f)).isEmpty &&
+def owesFirst (cap lst ep tmr : Nat) (h : Trace) (f : Nat) : Bool :=
+  isConn h f && !mustClose cap lst ep tmr h f && (sendsTo f (connSteps h f)).isEmpty &&
     (verdictOf h f == serve || verdictOf h f == notFound)
 
 /-- The last clock_gettime in the trace: the steps before it, its time, and the steps after it. -/
@@ -215,20 +215,26 @@ def lastClock : Trace → Option (Trace × Nat × Trace)
       | .clockGettime, .time t => some ([], t, rest)
       | _, _ => none
 
-/-- How many clients were being served at the moment of the last tick. -/
+/-- How many clients this loop was serving at the moment of the last tick. -/
 def tickCount (lst ep tmr : Nat) (before : Trace) : Nat :=
   ((clients lst ep tmr before).filter fun f => served before f).length
 
-/-- The chunk of the last tick: its time, and the clients being served at that moment. -/
-def tickChunk (lst ep tmr : Nat) (h : Trace) : Bytes :=
+/-- The count a chunk carries: its five digits (bytes 28 to 32 of `render t c`). -/
+def countIn (b : Bytes) : Nat := ((b.drop 28).take 5).foldl (fun acc d => acc * 10 + (d.toNat - 48)) 0
+
+/-- `b` is a chunk this tick may send: the tick's time, and a count the design allows given how many clients this loop
+was serving (`shown mine c`; see "Designs" below). Every chunk of one tick is the same bytes: it is rendered once. -/
+def tickChunkOk (shown : Nat → Nat → Bool) (lst ep tmr : Nat) (h : Trace) (b : Bytes) : Bool :=
   match lastClock h with
-  | some (before, t, _) => render t (tickCount lst ep tmr before)
-  | none => []
+  | some (before, t, after) =>
+    b == render t (countIn b) && shown (tickCount lst ep tmr before) (countIn b) &&
+    after.all fun s => match s.call with | .sendto g b' => !served before g || b' == b | _ => true
+  | none => false
 
 /-- f was being served at the last tick, still is, and has not been sent that tick's chunk. -/
 def owesChunk (h : Trace) (f : Nat) : Bool :=
   match lastClock h with
-  | some (before, _, after) => served before f && served h f && !(after.any fun s => (sendsTo f [s]) != [])
+  | some (before, _, after) => served before f && served h f && !(after.any fun s => !(sendsTo f [s]).isEmpty)
   | none => false
 
 /-- The last step read the timer: a tick has begun, and clock_gettime must come next. -/
@@ -244,9 +250,9 @@ def justAccepted (h : Trace) : Option Nat :=
   | _ => none
 
 /-- Something is owed to a client: a close, its first bytes, or this tick's chunk; or a tick has begun. -/
-def busy (lst ep tmr : Nat) (h : Trace) : Bool :=
+def busy (cap lst ep tmr : Nat) (h : Trace) : Bool :=
   ticking tmr h || (justAccepted h).isSome ||
-    (clients lst ep tmr h).any fun f => mustClose lst ep tmr h f || owesFirst lst ep tmr h f || owesChunk h f
+    (clients lst ep tmr h).any fun f => mustClose cap lst ep tmr h f || owesFirst cap lst ep tmr h f || owesChunk h f
 
 /-- The last epoll_wait: the fds it reported, and the steps since. -/
 def lastWake : Trace → Option (List Nat × Trace)
@@ -261,7 +267,7 @@ def lastWake : Trace → Option (List Nat × Trace)
 
 /-- Every fd the last epoll_wait reported was attended to since: the timer read, the listener accepted from, each
 client read from or closed. -/
-def attended (lst tmr : Nat) (h : Trace) : Bool :=
+def attended (lst : Nat) (h : Trace) : Bool :=
   match lastWake h with
   | none => true
   | some (l, after) => l.all fun x =>
@@ -272,52 +278,68 @@ def attended (lst tmr : Nat) (h : Trace) : Bool :=
         | .close g => g == x
         | _ => false
 
-/-- Calls since the last epoll_wait (or since the start). -/
-def sinceWait : Trace → Nat
-  | [] => 0
+/-- The steps after the last epoll_wait call, whatever it returned; none if there was none. -/
+def afterLastWait : Trace → Option Trace
+  | [] => none
   | s :: rest =>
-    match s.call with
-    | .epollWait _ _ => if (rest.any fun x => match x.call with | .epollWait _ _ => true | _ => false)
-                        then sinceWait rest else rest.length
-    | _ => sinceWait rest
+    match afterLastWait rest with
+    | some t => some t
+    | none => match s.call with | .epollWait _ _ => some rest | _ => none
+
+/-- Calls since the last epoll_wait (or since the start). -/
+def sinceWait (h : Trace) : Nat := ((afterLastWait h).getD h).length
 
 /-- Accepts since the last epoll_wait. -/
 def acceptsSinceWait (h : Trace) : Nat :=
-  match lastWake h with
-  | some (_, after) => (after.filter fun s => match s.call with | .accept4 _ => true | _ => false).length
-  | none => 0
+  (((afterLastWait h).getD h).filter fun s => match s.call with | .accept4 _ => true | _ => false).length
+
+/-! ## Designs
+
+The loop law is stated for one event loop with its own listener, epoll instance and timer. Two numbers make it fit a
+design with several such loops (one per core, each with its own `SO_REUSEPORT` listener):
+- `cap`: how many clients this loop may hold. One loop: `N`. With `k` loops: `N / k` each, so at most `N` in all.
+- `shown`: the counts a chunk may carry, given how many clients this loop serves at the tick. One loop: exactly that
+  number (`exact`). With `k` loops the count is the sum over the loops, which one loop cannot see in its own trace:
+  `among k` allows its own count plus at most what the others can hold. The exact sum (each loop publishes its count
+  in shared memory at its tick) is a law for that design to add; it is not written here.
+A design that batches sends through io_uring makes a trace of submissions and completions, not of calls with results;
+its loop law is not written here (IlkLean.Linux.Uring names what it would assume). The laws a client can observe
+(`Wire`, `AtMostN` in loop.ilk.lean, and the conformance test) do not depend on the design. -/
+
+def exact (mine c : Nat) : Bool := c == mine
+def among (k mine c : Nat) : Bool := mine ≤ c && c ≤ mine + (N - N / k)
 
 /-- The step `s` may come after the steps `h`. -/
-def allowed (lst ep tmr : Nat) (h : Trace) (s : Step) : Bool :=
+def allowed (cap : Nat) (shown : Nat → Nat → Bool) (lst ep tmr : Nat) (h : Trace) (s : Step) : Bool :=
   -- a tick, once begun, reads the clock next
   if ticking tmr h then (match s.call with | .clockGettime => true | _ => false) else
   -- an accepted client is watched next, or closed at once when it is one too many
   match justAccepted h with
   | some f =>
     match s.call with
-    | .epollAdd e g => e == ep && g == f && !overCap lst ep tmr h f
-    | .close g => g == f && overCap lst ep tmr h f
+    | .epollAdd e g => e == ep && g == f && !overCap cap lst ep tmr h f
+    | .close g => g == f && overCap cap lst ep tmr h f
     | _ => false
   | none =>
     sinceWait h < wakeMax &&
     match s.call with
-    | .epollWait e m => e == ep && m == E && !busy lst ep tmr h && attended lst tmr h
+    | .epollWait e m => e == ep && m == E && !busy cap lst ep tmr h && attended lst h
     | .accept4 l => l == lst && acceptsSinceWait h < B
     | .epollAdd _ _ => false
     | .read f m =>
       if f == tmr then m == 8 && !((clients lst ep tmr h).any fun g => owesChunk h g)
-      else m == RB && isConn h f && !mustClose lst ep tmr h f
+      else m == RB && isConn h f && !mustClose cap lst ep tmr h f
     | .sendto f b =>
-      (owesFirst lst ep tmr h f && b == firstBytes (verdictOf h f)) ||
-      (owesChunk h f && b == tickChunk lst ep tmr h)
-    | .close f => mustClose lst ep tmr h f
+      (owesFirst cap lst ep tmr h f && b == firstBytes (verdictOf h f)) ||
+      (owesChunk h f && tickChunkOk shown lst ep tmr h b)
+    | .close f => mustClose cap lst ep tmr h f
     | .clockGettime => false
     | .other _ => false
 
 /-- Every step of `tr` is allowed after the steps before it (`h`, oldest first). -/
-def follows (lst ep tmr : Nat) (h : Trace) : Trace → Bool
+def follows (cap : Nat) (shown : Nat → Nat → Bool) (lst ep tmr : Nat) (h : Trace) : Trace → Bool
   | [] => true
-  | s :: tr => allowed lst ep tmr h s && follows lst ep tmr (h ++ [s]) tr
+  | s :: tr => allowed cap shown lst ep tmr h s && follows cap shown lst ep tmr (h ++ [s]) tr
 
 /-- What a client is owed on the wire, given its verdict and the ticks while it was served: a prefix of this is what
 it may receive (K-wire). -/

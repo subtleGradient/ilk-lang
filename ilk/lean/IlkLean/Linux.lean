@@ -35,8 +35,9 @@ namespace IlkLean.Linux
 -- A byte string, as laws write them.
 abbrev Bytes := List UInt8
 
--- The bytes of an ASCII string (every character below 128; a law that uses it says so by its example).
-def ascii (s : String) : Bytes := s.toList.map fun c => c.toNat.toUInt8
+-- The bytes of a string: its UTF-8 encoding, so an ASCII string's characters byte for byte. (Not `String.toList`:
+-- in Lean 4.34 it depends on Classical.choice, which the subset refuses.)
+def ascii (s : String) : Bytes := s.toUTF8.data.toList
 
 -- One system call, with the arguments the laws look at. The flags of each are fixed by its name here; a machine-level
 -- law checks the registers that carry them.

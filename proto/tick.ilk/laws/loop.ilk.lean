@@ -36,11 +36,13 @@ open IlkLean.Linux Tick
 
 /-! ## The loop law -/
 
-/-- Under the contract the trace can show, every step is allowed. HOOK (task-tick-prove-loop): `law_aarch64` binds
-`tr` to the system calls of a run of the loop's words from the end of setup, each `svc` with its registers before and
-the kernel's answer after, and says the run makes no other kind of step (no fault: it never exits). -/
-def LoopLaw (lst ep tmr : Nat) (tr : Trace) : Prop :=
-  lst ≠ ep → lst ≠ tmr → ep ≠ tmr → kernelOk [lst, ep, tmr] tr = true → follows lst ep tmr [] tr = true
+/-- Under the contract the trace can show, every step is allowed. `cap` and `shown` say the design ("Designs" in
+`_tick.ilk.lean`): one loop is `LoopLaw N exact`; each of `k` loops keeps `LoopLaw (N / k) (among k)`.
+HOOK (task-tick-prove-loop): `law_aarch64` binds `tr` to the system calls of a run of the loop's words from the end of
+setup, each `svc` with its registers before and the kernel's answer after, and says the run makes no other kind of
+step (no fault: it never exits). -/
+def LoopLaw (cap : Nat) (shown : Nat → Nat → Bool) (lst ep tmr : Nat) (tr : Trace) : Prop :=
+  lst ≠ ep → lst ≠ tmr → ep ≠ tmr → kernelOk [lst, ep, tmr] tr = true → follows cap shown lst ep tmr [] tr = true
 
 /-! ## What a black box sees (consequences of `LoopLaw` under K-wire; to be proved, tested now) -/
 
@@ -53,14 +55,16 @@ def ticksOf (lst ep tmr : Nat) (h : Trace) : Trace → List (Nat × Nat)
      | _, _ => []) ++ ticksOf lst ep tmr (h ++ [s]) rest
 
 /-- What the client on fd `f` receives (K-wire) is a prefix of what it is owed: nothing, the 404, or `head` and then
-the chunks of consecutive ticks, none skipped. -/
+the chunks of consecutive ticks, none skipped. Stated for one loop (`exact` counts); with `k` loops each count may be
+any `among k`. -/
 def Wire (lst ep tmr : Nat) (tr : Trace) (f : Nat) : Prop :=
   ∃ ts, List.IsInfix ts (ticksOf lst ep tmr [] tr) ∧
     List.IsPrefix (delivered (sendsTo f (connSteps tr f))) (expected (verdictOf tr f) ts)
 
-/-- At most `N` clients are open, except for the moment after accepting one too many (it is closed next). -/
-def AtMostN (lst ep tmr : Nat) (tr : Trace) : Prop :=
-  ∀ i, i ≤ tr.length → (clients lst ep tmr (tr.take i)).length ≤ N + 1
+/-- At most `cap` clients are open, except for the moment after accepting one too many (it is closed next). With one
+loop `cap = N`; with `k` loops at most `N + k` in all, and `N` once each loop has closed its extra one. -/
+def AtMostN (cap lst ep tmr : Nat) (tr : Trace) : Prop :=
+  ∀ i, i ≤ tr.length → (clients lst ep tmr (tr.take i)).length ≤ cap + 1
 
 /-! ## Worked examples (closed laws, proved by evaluation in `../impl/aarch64/loop.ilk.lean`)
 
@@ -88,38 +92,44 @@ def exTrace : Trace :=
 
 /-- The example keeps the contract and the loop law; the client got `head` and one chunk carrying count 1. -/
 def ex_loop : Prop :=
-  kernelOk [3, 4, 5] exTrace = true ∧ follows 3 4 5 [] exTrace = true ∧
+  kernelOk [3, 4, 5] exTrace = true ∧ follows N exact 3 4 5 [] exTrace = true ∧
   delivered (sendsTo 6 exTrace) = head ++ render 1765480000 1
 
 /-- Rejected: sending the request back (an echo). -/
 def ex_echo_rejected : Prop :=
-  follows 3 4 5 [] (exTrace.take 6 ++ [⟨.sendto 6 exReq, .ok exReq.length⟩]) = false
+  follows N exact 3 4 5 [] (exTrace.take 6 ++ [⟨.sendto 6 exReq, .ok exReq.length⟩]) = false
 
 /-- Rejected: waiting again while the tick's chunk is still owed. -/
 def ex_wait_owing_rejected : Prop :=
-  follows 3 4 5 [] (exTrace.take 10 ++ [⟨.epollWait 4 64, .events [6]⟩]) = false
+  follows N exact 3 4 5 [] (exTrace.take 10 ++ [⟨.epollWait 4 64, .events [6]⟩]) = false
 
 /-- Rejected: a chunk with the wrong count. -/
 def ex_count_rejected : Prop :=
-  follows 3 4 5 [] (exTrace.take 10 ++ [⟨.sendto 6 (render 1765480000 2), .ok 47⟩]) = false
+  follows N exact 3 4 5 [] (exTrace.take 10 ++ [⟨.sendto 6 (render 1765480000 2), .ok 47⟩]) = false
 
 /-- A slow client: the chunk is taken only in part, so the client is closed next, and then the loop may wait. Keeping
 it open and waiting is rejected. -/
 def ex_slow_dropped : Prop :=
-  follows 3 4 5 [] (exTrace.take 10 ++ [⟨.sendto 6 (render 1765480000 1), .ok 20⟩, ⟨.close 6, .ok 0⟩,
+  follows N exact 3 4 5 [] (exTrace.take 10 ++ [⟨.sendto 6 (render 1765480000 1), .ok 20⟩, ⟨.close 6, .ok 0⟩,
                                         ⟨.epollWait 4 64, .events [3]⟩]) = true ∧
-  follows 3 4 5 [] (exTrace.take 10 ++ [⟨.sendto 6 (render 1765480000 1), .ok 20⟩,
+  follows N exact 3 4 5 [] (exTrace.take 10 ++ [⟨.sendto 6 (render 1765480000 1), .ok 20⟩,
                                         ⟨.epollWait 4 64, .events [3]⟩]) = false
 
 /-- Another request gets the 404 and is closed; sending it the page instead is rejected. -/
 def ex_not_found : Prop :=
-  follows 3 4 5 [] (exTrace.take 5 ++ [⟨.read 6 4096, .bytes (ascii "GET /x HTTP/1.1\r\n\r\n")⟩,
+  follows N exact 3 4 5 [] (exTrace.take 5 ++ [⟨.read 6 4096, .bytes (ascii "GET /x HTTP/1.1\r\n\r\n")⟩,
                                        ⟨.sendto 6 notFoundResponse, .ok notFoundResponse.length⟩,
                                        ⟨.close 6, .ok 0⟩]) = true ∧
-  follows 3 4 5 [] (exTrace.take 5 ++ [⟨.read 6 4096, .bytes (ascii "GET /x HTTP/1.1\r\n\r\n")⟩,
+  follows N exact 3 4 5 [] (exTrace.take 5 ++ [⟨.read 6 4096, .bytes (ascii "GET /x HTTP/1.1\r\n\r\n")⟩,
                                        ⟨.sendto 6 head, .ok head.length⟩]) = false
 
 /-- Closing a client with no reason is rejected; so is any other system call (here 222, mmap). -/
 def ex_no_reason_rejected : Prop :=
-  follows 3 4 5 [] (exTrace.take 7 ++ [⟨.close 6, .ok 0⟩]) = false ∧
-  follows 3 4 5 [] (exTrace.take 7 ++ [⟨.other 222, .ok 0⟩]) = false
+  follows N exact 3 4 5 [] (exTrace.take 7 ++ [⟨.close 6, .ok 0⟩]) = false ∧
+  follows N exact 3 4 5 [] (exTrace.take 7 ++ [⟨.other 222, .ok 0⟩]) = false
+
+/-- Four loops (`SO_REUSEPORT`), each holding `N / 4`: a chunk may count the other loops' clients, but never fewer than
+this loop's own, and one tick's chunks are all alike. -/
+def ex_among : Prop :=
+  follows (N / 4) (among 4) 3 4 5 [] (exTrace.take 10 ++ [⟨.sendto 6 (render 1765480000 7), .ok 47⟩]) = true ∧
+  follows (N / 4) (among 4) 3 4 5 [] (exTrace.take 10 ++ [⟨.sendto 6 (render 1765480000 0), .ok 47⟩]) = false

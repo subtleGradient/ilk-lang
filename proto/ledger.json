@@ -7010,6 +7010,165 @@
    "checked": "2026-12-11 11:15",
    "toolchain": "fb5135f70005",
    "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "tick:loop/aarch64@proof": {
+   "status": "fail",
+   "inputs": {
+    "text": "75cb3a3c1c587ed7bafa5a481801d3e211dd945d0fbc44b4fb4bbc006006eed5",
+    "library": "57e34137b19344234882c26cf771d965e35473934f819c0d83558be8f5aa6bf4",
+    "subset": "eaac2e0b291282eb66455a69a5393431be450cbacd6346c841d7a4139a4ef1b6",
+    "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
+    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+   },
+   "laws": {
+    "ex_loop": {
+     "about_cell": false
+    },
+    "ex_echo_rejected": {
+     "about_cell": false
+    },
+    "ex_wait_owing_rejected": {
+     "about_cell": false
+    },
+    "ex_count_rejected": {
+     "about_cell": false
+    },
+    "ex_slow_dropped": {
+     "about_cell": false
+    },
+    "ex_not_found": {
+     "about_cell": false
+    },
+    "ex_no_reason_rejected": {
+     "about_cell": false
+    }
+   },
+   "law_label": "draft",
+   "earns": [],
+   "checked": "2026-12-11 16:18"
+  },
+  "tick:parse/aarch64@proof": {
+   "status": "fail",
+   "inputs": {
+    "text": "daec2c89d62854a978592fd420554b1e137235b45ed29668f3e81c615bf257b2",
+    "library": "57e34137b19344234882c26cf771d965e35473934f819c0d83558be8f5aa6bf4",
+    "subset": "eaac2e0b291282eb66455a69a5393431be450cbacd6346c841d7a4139a4ef1b6",
+    "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
+    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+   },
+   "laws": {
+    "split_any_way": {
+     "about_cell": false
+    },
+    "verdict_range": {
+     "about_cell": false
+    },
+    "ex_served": {
+     "about_cell": false
+    },
+    "ex_served_bare": {
+     "about_cell": false
+    },
+    "ex_bare_cr": {
+     "about_cell": false
+    },
+    "ex_unfinished": {
+     "about_cell": false
+    },
+    "ex_bare_lf": {
+     "about_cell": false
+    },
+    "ex_other_target": {
+     "about_cell": false
+    },
+    "ex_http10": {
+     "about_cell": false
+    },
+    "ex_lower_method": {
+     "about_cell": false
+    },
+    "ex_query": {
+     "about_cell": false
+    },
+    "ex_empty_lines": {
+     "about_cell": false
+    },
+    "ex_pipelined": {
+     "about_cell": false
+    },
+    "ex_after_404": {
+     "about_cell": false
+    },
+    "ex_nothing": {
+     "about_cell": false
+    },
+    "ex_binary": {
+     "about_cell": false
+    },
+    "ex_limit": {
+     "about_cell": false
+    },
+    "ex_flood": {
+     "about_cell": false
+    }
+   },
+   "law_label": "draft",
+   "earns": [],
+   "checked": "2026-12-11 16:18"
+  },
+  "tick:render/aarch64@proof": {
+   "status": "fail",
+   "inputs": {
+    "text": "f8543415706a395ae93bffcdfd53c61de25105acab278e6e9efbfcc2eedc4916",
+    "library": "57e34137b19344234882c26cf771d965e35473934f819c0d83558be8f5aa6bf4",
+    "subset": "eaac2e0b291282eb66455a69a5393431be450cbacd6346c841d7a4139a4ef1b6",
+    "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
+    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+   },
+   "laws": {
+    "render_length": {
+     "about_cell": false
+    },
+    "render_chunk": {
+     "about_cell": false
+    },
+    "ex_render": {
+     "about_cell": false
+    },
+    "ex_render_wide": {
+     "about_cell": false
+    },
+    "ex_hex": {
+     "about_cell": false
+    },
+    "ex_head": {
+     "about_cell": false
+    },
+    "ex_not_found": {
+     "about_cell": false
+    }
+   },
+   "law_label": "draft",
+   "earns": [],
+   "checked": "2026-12-11 16:18"
+  },
+  "tick:slots/aarch64@proof": {
+   "status": "pass",
+   "inputs": {
+    "text": "16a4dedd827172e96fc176b3f303af110a371e28f04b854dc4a834a53830112a",
+    "library": "57e34137b19344234882c26cf771d965e35473934f819c0d83558be8f5aa6bf4",
+    "subset": "eaac2e0b291282eb66455a69a5393431be450cbacd6346c841d7a4139a4ef1b6",
+    "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
+    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+   },
+   "laws": {
+    "ex_slots": {
+     "about_cell": false
+    }
+   },
+   "law_label": "draft",
+   "earns": [],
+   "checked": "2026-12-11 16:18"
   }
  },
  "history": [

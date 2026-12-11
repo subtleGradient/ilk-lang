@@ -72,12 +72,14 @@ def ex_nothing : Prop := classify [] = pending
 /-- Binary bytes with no empty line: undecided until `R` bytes. -/
 def ex_binary : Prop := classify [0, 255, 13, 0, 10, 13, 13, 10, 0] = pending
 
-/-- A request of exactly `R` bytes is served; one byte longer is not. -/
+/-- A request of `pad + 23` bytes: the request line, one field line of `pad` bytes of value, and the empty line. -/
 def longReq (pad : Nat) : Bytes :=
   reqLine ++ ascii "X: " ++ List.replicate pad 97 ++ crlf ++ crlf
 
-def ex_limit : Prop :=
-  (longReq (R - 23)).length = R ∧ classify (longReq (R - 23)) = serve ∧ classify (longReq (R - 22)) = notFound
-
-/-- `R` bytes with no end are decided: the 404. -/
-def ex_flood : Prop := classify (List.replicate R 97) = notFound ∧ classify (List.replicate (R - 1) 97) = pending
+/-- The limit, at its edge: a request of exactly `R` bytes is served, one byte longer is not, and `R` bytes with no end
+are decided (the 404) while `R - 1` are not. A shape, not a closed law: Lean's kernel cannot evaluate 16384 steps
+within its recursion limit, so `../ref/conform.py` (on the wire) and `../ref/xcheck.py` (Lean against the reference)
+test it, and the general `DecidedBy classify` is left to prove. -/
+def Limit (cls : Bytes → Nat) : Prop :=
+  (longReq (R - 23)).length = R ∧ cls (longReq (R - 23)) = serve ∧ cls (longReq (R - 22)) = notFound ∧
+  cls (List.replicate R 97) = notFound ∧ cls (List.replicate (R - 1) 97) = pending
