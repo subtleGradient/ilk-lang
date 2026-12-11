@@ -688,7 +688,8 @@ def check_anchor(c, a):
         if not p.is_file():
             return 3, "", [f"{i}: said {a['said']}: no such file"], []
         text = p.read_text()
-        if a["quote"] not in text:
+        # a mandatory span comes from ilk's parse of spec.ilk, which joins wrapped lines: compare it by words
+        if a["quote"] not in text and not (a.get("mandatory") and norm(a["quote"]) in norm(text)):
             fails.append(f"{i}: the quote does not occur verbatim in {f}")
         if not a.get("mandatory"):
             lines = text.splitlines()

@@ -317,6 +317,13 @@ class WithoutLean(Base):
         self.assertIn("They fall by three", ids["m:drafted"]["quote"])
         self.assertEqual((c.rank("m:source.1"), c.rank("m:source.2")), (1, 4))
 
+    def test_a_mandatory_span_may_wrap_over_lines(self):
+        fx = self.fresh()
+        fx.edit("spec.ilk", lambda t: t.replace("“a counter that steps”", "“a counter\n             that steps”"))
+        c = fx.ctx()
+        self.assertEqual(c.checked()["m:intent.1"][2], [])
+        self.assertEqual(fx.gate("G1").state, "pass")
+
     def test_no_spec_no_mandatory_anchors(self):
         fx = self.fresh()
         (fx.pkg / "spec.ilk").write_text(SPEC.replace("-- col f:", "-- col g:"))

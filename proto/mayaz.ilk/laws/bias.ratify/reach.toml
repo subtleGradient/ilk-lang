@@ -1,0 +1,14 @@
+# G3(c) for mayaz:bias: how far upstream's golden logits pin the NumPy reference. golden.py beside this file is the check.
+#
+# Mutated: the two functions that are bias's reference, and the module constants they read (WIN = 64). The rest of
+# ref/spec.py (layers, weights, export) is the whole model's reference; nothing there is stated by a clause of this law.
+
+command = "{python} {dir}/golden.py"
+
+[[source]]
+anchor = "m:ref:../ref/spec.py"
+functions = ["masks"]
+
+[[source]]
+anchor = "m:ref:hooks.py"
+functions = ["mask_bias"]
