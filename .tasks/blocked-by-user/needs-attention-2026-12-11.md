@@ -25,6 +25,12 @@ Blocker ID: `task-needs-attention-2026-12-11`
   sudo sysctl -w net.ipv4.tcp_mem='300000 400000 500000'      # ~2 GB of the 4 GB; undo: sysctl -w net.ipv4.tcp_mem='46848 62466 93696'
   sudo sysctl -w net.core.somaxconn=65535 net.ipv4.tcp_max_syn_backlog=65535   # undo: 4096 and 2048 (check the old values first: sysctl net.ipv4.tcp_max_syn_backlog)
   ```
+  **Update (task-tick-renegade, 2026-12-11 evening):** all of the renegade side, plus what the speed work found (the NIC's
+  1000-packet queue overflows when several loops send; all receive work lands on cpu0), is one script with `undo`:
+  copy `proto/tick.ilk/baseline/tune-renegade.sh` to renegade and run `sudo ./tune-renegade.sh apply` (it prints the
+  state; `sudo ./tune-renegade.sh undo` restores the defaults). Then say "retick tuned": the rerun is
+  `proto/tick.ilk/baseline/retick-tuned.sh` from tosh.
+
   On **tosh** (extra source addresses on the link, so one generator can open more than ~17 000 connects per destination port;
   without them the generator instead uses several server ports, which is what ran). Only needed past ~130 000 clients on 8 ports:
   ```sh
