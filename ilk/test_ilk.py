@@ -717,6 +717,26 @@ class ProveFiles(unittest.TestCase):
         self.assertEqual(order, sorted(order))
         self.assertEqual(text.count("import "), 1)
 
+    def test_tier_law_is_spliced_after_the_law_and_needs_a_proof(self):
+        import prove
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d) / "p.ilk"
+            for rel, text in (("laws/x.ilk.lean", "-- status: UNRATIFIED\ndef shape (n : Nat) : Prop := n = n\ndef a : Prop := True\n"),
+                              ("laws/x.t.ilk.lean", "def law_t : Prop := shape 1\n"),
+                              ("laws/x.u.ilk.lean", "def law_u : Prop := False\n"),
+                              ("impl/t/x.ilk.lean", "theorem a_proof : a := trivial\ntheorem law_t_proof : law_t := rfl\n")):
+                (d / rel).parent.mkdir(parents=True, exist_ok=True)
+                (d / rel).write_text(text)
+            proof = d / "impl/t/x.ilk.lean"
+            text, segs, laws, _ = prove.assemble(d, "x", "t", proof)
+            self.assertEqual(laws, ["a", "law_t"])                      # another tier's law is not this proof's
+            self.assertNotIn("law_u", text)
+            order = [text.index(x) for x in ("def a : Prop", "end p.x", "namespace p.x\ndef law_t", "open p.x",
+                                             "theorem a_proof", "example : p.x.law_t := law_t_proof")]
+            self.assertEqual(order, sorted(order))
+            self.assertIn(d / "laws/x.t.ilk.lean", prove.proof_sources(d, "x", "t", proof))   # the gate reads it
+            self.assertIn(d / "laws/x.t.ilk.lean", [src for _, src, _ in segs])               # errors map back to it
+
     def test_missing_law_is_an_error(self):
         import prove
         with tempfile.TemporaryDirectory() as d:
