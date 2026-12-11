@@ -52,14 +52,14 @@ def probe_m2():
     s = socket.create_connection(("127.0.0.1", 8080))
     s.sendall(req[:1000]); time.sleep(0.3); s.sendall(req[1000:])
     got = recv_for(s, 2.0)
-    return got[:40].decode("latin1")
+    return got.split(b"\r\n")[0].decode("latin1")
 
 
 def probe_m5():
     s = socket.create_connection(("127.0.0.1", 8081))
     s.sendall(REQ + b"\r\r\n")
     got = recv_for(s, 1.5)
-    return got[:40].decode("latin1") or "(nothing)"
+    return got.split(b"\r\n")[0].decode("latin1") or "(nothing)"
 
 
 def probe_s5():
