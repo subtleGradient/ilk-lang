@@ -206,7 +206,7 @@ theorem prologue {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {s : S
     mask_lsl2, mask_lsl3, mask_and16, lsl2, lsl3, Frame]
   simp only [toNat_and_not15, BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
     BitVec.reduceToNat,    Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3, h4, h5, h6, hsp, h30, and_true, true_and]
-  omega
+  and_intros <;> omega
 
 /-! ## The copy loop: words 8–20
 
@@ -237,6 +237,7 @@ theorem copy_real {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {i : 
   refine ⟨ok_pos ?_ ?_ qpos, ok_scratch ?_ ?_ qsp64, ok_seg ?_ ?_ qseg, ok_scratch ?_ ?_ qsp64, ?_⟩
   all_goals simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
     BitVec.reduceToNat,    Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30, h9, and_true, true_and]
+  all_goals and_intros
   all_goals omega
 
 -- A padding slot (L ≤ i): store 0 and -1. Words 8, 9, 15–17.
@@ -257,6 +258,7 @@ theorem copy_pad {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {i : N
   refine ⟨ok_scratch ?_ ?_ qsp64, ok_scratch ?_ ?_ qsp64, ?_⟩
   all_goals simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
     BitVec.reduceToNat,    Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30, h9, and_true, true_and]
+  all_goals and_intros
   all_goals omega
 
 -- Words 18–20, with slots left: back to word 8.
@@ -279,7 +281,7 @@ theorem copy_latch_more {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat}
     Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ, List.getElem?_cons_zero,
     Bool.false_eq_true, decide_false, Bool.false_and, eq_self, exec_addImm, exec_subsShift, exec_bCond, hc, AtCopy, Frame]
   simp only [e9, h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30, and_true, true_and]
-  omega
+  and_intros <;> omega
 
 -- Words 18–20, after the last slot: on to word 21.
 theorem copy_latch_done {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {i : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (ha : AtLatch base ra bg bl posA segA L Lq ld sp i s)
@@ -309,7 +311,7 @@ theorem copy_loop {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} (hs :
   | zero =>
     intro i s hk ha
     have ⟨_, _, _, hiq⟩ := ha
-    omega
+    exact absurd hiq (by omega)
   | succ k ih =>
     intro i s hk ha
     have ⟨_, _, _, hiq⟩ := ha
@@ -340,7 +342,7 @@ theorem constants {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {s : 
     Bool.false_eq_true, decide_false, Bool.false_and, eq_self, exec_movz, exec_dup4s, exec_movi4s, exec_insS, AtRow, Frame]
   simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
     BitVec.reduceToNat,    Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30, and_true, true_and]
-  omega
+  and_intros <;> omega
 
 /-! ## One row: words 33–76
 
@@ -383,6 +385,7 @@ theorem row_head {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {m : N
   refine ⟨ok_scratch ?_ ?_ qsp64, ok_scratch ?_ ?_ qsp64, ?_⟩
   all_goals simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
     BitVec.reduceToNat,    Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30, h9, row_bytes, and_true, true_and]
+  all_goals and_intros
   all_goals omega
 
 -- Words 50–71: four columns of row m. Two loads from the copies, two stores into the row.
@@ -402,6 +405,7 @@ theorem col_body {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {m j :
   refine ⟨ok_scratch ?_ ?_ qsp64, ok_scratch ?_ ?_ qsp64, ok_bg m hm ?_ ?_ ?_, ok_bl m hm ?_ ?_ ?_, ?_⟩
   all_goals simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
     BitVec.reduceToNat,    Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30, h9, h13, h14, h15, h16, h17, and_true, true_and]
+  all_goals and_intros
   all_goals omega
 
 -- Words 72–73, with columns left: back to word 50.
@@ -421,7 +425,7 @@ theorem col_latch_more {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} 
     Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ, List.getElem?_cons_zero,
     Bool.false_eq_true, decide_false, Bool.false_and, eq_self, exec_subsShift, exec_bCond, hc, AtCol, Frame]
   simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30, h9, h13, h14, h15, h16, h17, and_true, true_and]
-  omega
+  and_intros <;> omega
 
 -- Words 72–73, after the last column: on to word 74.
 theorem col_latch_done {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {m j : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (ha : AtColLatch base ra bg bl posA segA L Lq ld sp m j s)
@@ -439,7 +443,7 @@ theorem col_latch_done {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} 
     Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ, List.getElem?_cons_zero,
     Bool.false_eq_true, decide_false, Bool.false_and, eq_self, exec_subsShift, exec_bCond, hc, AtRowLatch, Frame]
   simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30, h9, and_true, true_and]
-  omega
+  and_intros <;> omega
 
 theorem col_loop {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {m : Nat} (hs : Sizes bg bl posA segA L Lq ld sp) : ∀ (k j : Nat) (s : State), j + 4 * k = Lq →
     AtCol base ra bg bl posA segA L Lq ld sp m j s → Reaches (cellAt base) (okAccess bg bl posA segA L Lq ld sp) s (AtRowLatch base ra bg bl posA segA L Lq ld sp m) := by
@@ -448,7 +452,7 @@ theorem col_loop {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {m : N
   | zero =>
     intro j s hk ha
     have ⟨_, _, _, _, _, hj, _⟩ := ha
-    omega
+    exact absurd hj (by omega)
   | succ k ih =>
     intro j s hk ha
     refine reaches_runs (col_body hs ha) (fun s' hl => ?_)
@@ -476,7 +480,7 @@ theorem row_latch_more {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} 
     Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ, List.getElem?_cons_zero,
     Bool.false_eq_true, decide_false, Bool.false_and, eq_self, exec_addImm, exec_subsShift, exec_bCond, hc, AtRow, Frame]
   simp only [e9, h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30, and_true, true_and]
-  omega
+  and_intros <;> omega
 
 -- Words 74–76, after the last row: on to word 77.
 theorem row_latch_done {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {m : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (ha : AtRowLatch base ra bg bl posA segA L Lq ld sp m s)
@@ -506,7 +510,7 @@ theorem row_loop {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} (hs : 
   | zero =>
     intro m s hk ha
     have ⟨_, _, _, hm⟩ := ha
-    omega
+    exact absurd hm (by omega)
   | succ k ih =>
     intro m s hk ha
     have ⟨_, _, _, hm⟩ := ha
@@ -531,7 +535,7 @@ theorem epilogue {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {s : S
     Bool.false_eq_true, decide_false, Bool.false_and, eq_self, exec_addExt, exec_ret]
   simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
     BitVec.reduceToNat,    Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30, and_true, true_and]
-  omega
+  and_intros <;> omega
 
 /-! ## The whole call -/
 
@@ -589,10 +593,10 @@ theorem ok_store {bg bl posA segA L Lq ld sp : Nat} {acc : Access} {a : Nat} (ho
         cases h with
         | inl h =>
           have ⟨_, m, hm, hlo, hhi⟩ := h
-          exact Or.inl ⟨m, hm, by omega, by omega⟩
+          exact Or.inl ⟨m, hm, Nat.le_trans hlo r1, Nat.lt_of_lt_of_le r2 hhi⟩
         | inr h =>
           have ⟨_, m, hm, hlo, hhi⟩ := h
-          exact Or.inr (Or.inl ⟨m, hm, by omega, by omega⟩)
+          exact Or.inr (Or.inl ⟨m, hm, Nat.le_trans hlo r1, Nat.lt_of_lt_of_le r2 hhi⟩)
 
 /-! ## The return law's registers: read off the decoded destinations
 

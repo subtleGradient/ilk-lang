@@ -236,6 +236,7 @@ theorem touches_range {acc : Access} {a : Nat} (ha : a < 2 ^ 64) (hw : acc.addr.
     (h : acc.touches (BitVec.ofNat 64 a)) : acc.addr.toNat ≤ a ∧ a < acc.addr.toNat + acc.bytes := by
   have hb := acc.addr.isLt
   simp only [Access.touches, BitVec.toNat_sub, BitVec.toNat_ofNat] at h
-  omega
+  -- one inequality per `omega`: given a conjunction as its goal it reaches for Classical.choice (Lean 4.34)
+  exact ⟨by omega, by omega⟩
 
 end IlkLean.A64
