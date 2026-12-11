@@ -13,6 +13,13 @@ Keep this heading's form: ilk names the published folder from it (`neon`, as com
   (up to 4 times when there is padding), so its ledger record holds it out of builds and `gather` binds to c99
   ([evidence](../../../../.tasks/task-lawdd-gather-cell.md)).
 
+**`gather` has a proof.** [gather.ilk.lean](gather.ilk.lean) proves that the listing's 24 words obey `law_aarch64`
+([the law](../../laws/gather.aarch64.ilk.lean): the call returns, every word of `y` is the gathered word or `+0.0`, it reads
+only `cols` and `x` and writes only `y`, it keeps the callee-saved registers and stays out of the stack). The law is a
+draft, so the label is `proved (draft law)`. The proof is pinned to the words: after any change to the listing,
+`ilk prove` fails until the cell term is regenerated and the proof's `insts` and block lemmas are repaired
+([what it cost](../../../../.tasks/task-lawdd-gather-proof.md)).
+
 **Cage.** Except for `gather`, these are C cells, so `ilk cap` (assembly only) does not lint them. The compiled code has no calls except
 the stack protector (and expf in swiglu's scalar tail), and it reads constants from .rodata. That is the same cage
 as the c99 cells, not the tier's "leaf, constants inside the cell" rule. Rewriting them as `.s` would bring them
