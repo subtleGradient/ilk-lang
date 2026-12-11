@@ -141,3 +141,11 @@ assume = true
 tier = "aarch64"
 why = "bias.s keeps padded copies of pos and seg in the 8 * Lq bytes below SP; they must exist and overlap no buffer"
 bears = ["G4"]
+
+[[anchor]]
+id = "a64-call"
+rank = 4
+assume = true
+tier = "aarch64"
+why = "how a call of the cell maps to the law's names: the seven arguments in x0-x6 as unsigned 64-bit numbers, pos as signed 32-bit words of the entry memory, the return address outside the cell, the run as ilk/lean/IlkLean/A64 models it. From AAPCS64 and the generated ilk.h, by the drafter"
+bears = ["G4", "G5", "G7"]
