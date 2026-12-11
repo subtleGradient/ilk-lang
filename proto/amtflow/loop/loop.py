@@ -1054,7 +1054,7 @@ def print_status(cfg):
          f"runs: done {c.get('done', 0)}, aborted {c.get('aborted', 0)}, failed {c.get('failed', 0)}, "
          f"incomplete {c.get('incomplete', 0)} (partial streams, not finished), running {c['running']}, "
          f"queued {c['queued']} of {c['total']}" + (f", held by hand-started blocks {c['external']}" if c.get("external") else "")
-         + (f", on hold {c['held']} (X_tw/X_oval: bundle core)" if c.get("held") else "")]
+         + (f", on hold {c['held']} (M0 plain fluid held by direction; not excluded)" if c.get("held") else "")]
     for h, x in sorted(d["hosts"].items()):
         age = int(now() - x.get("t", 0))
         L.append(f"  {h}: {x.get('state')} {x.get('run') or ''} t={x.get('t_tau0')} | {x.get('runs_last_hour', 0)}/h | disk "
