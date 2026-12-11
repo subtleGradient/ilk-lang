@@ -16,6 +16,10 @@ item](blocked-by-user/needs-attention-2026-12-09.md), are exactly the
 assumption-only clauses the gates must bear on. Tick that item as
 superseded by this task.
 
+Under procedure v2 this also means writing `laws/bias.aarch64.ilk.lean` (`law_aarch64`, from the draft statement in
+`ilk/lean/test/MayazBiasAarch64.hook.lean`, and it must say the run returns). See the notes for this task at the end
+of [the red-team round](task-lawdd-ratify-redteam.md).
+
 Done when `ilk ratify` records the ratification and the law's status line
 says RATIFIED under procedure v1 (or later), or the procedure has produced
 a finding that changed the law. Proof work may go ahead against the draft

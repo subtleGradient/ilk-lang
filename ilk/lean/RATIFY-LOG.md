@@ -18,7 +18,7 @@ that forced it), **Retroactive** (which older laws must re-run which gate, and t
 Red-team round 1 ([task-lawdd-ratify-redteam](../../.tasks/task-lawdd-ratify-redteam.md), whose Evidence has every
 attack with its scenario and worked example). Attack ids A1–A12 below are that list's.
 
-- **Hashes:** [RATIFY.md](RATIFY.md) sha256:`3964bb9c4069f3cd6a2094f395291991158c7e1a557ff200072c66ce0004cbfe` · [ratify.toml](ratify.toml) sha256:`11fce739cf1689c8858883c13b4542a186411b0732a849ee709c41550d9b7fd4`
+- **Hashes:** [RATIFY.md](RATIFY.md) sha256:`761a29c330eb1b67d6d874754a74401bd099d35972f4cd95e7e9a2750129c42a` · [ratify.toml](ratify.toml) sha256:`11fce739cf1689c8858883c13b4542a186411b0732a849ee709c41550d9b7fd4`
 - **Waiver (red team's family).** The task asks for a red team from a different model family than the author
   (Claude Opus). OpenAI's usage limit was hit, and the user chose to run it with Claude anyway. This round was done by
   Claude Fable (`claude-fable-5-2`): another model, the **same** family (`anthropic`). Waived: family independence of
@@ -38,7 +38,7 @@ attack with its scenario and worked example). Attack ids A1–A12 below are that
      is handled as assumption-only. Rank 2 outranks rank 3 only where rank 1 reaches.
   4. *Rank 3 is the user's words only* (A3). Text in “ ” or a `quote` with `said`. Agent-written prose is rank 4
      `drafted`. Quotes are printed in the summary, are never edited to fit, and change only by escalation.
-  5. *The drafter chooses less* (A4, A5). Mandatory anchors; standards through shared checklists; the brief has no
+  5. *The drafter chooses less* (A4, A5). Mandatory anchors; standards through shared checklists, each reviewed by another family; the brief has no
      assumption list and no helper names; drafter B writes its own scope and `pre`; agent gates run in a directory
      holding only their inputs; blocking verdicts are kept in `history/`; unlisted models are refused.
   6. *G5* (A4, A7). Every mutant runs (no seed, no sample); a survivor needs a Lean proof; single-bit changes;

@@ -51,6 +51,11 @@ and that covers the stale HTML viewer's reading goal without a JS viewer or a bu
   gate artifacts in `laws/<col>.ratify/`, so any edit voids it. A tier-only precondition (today's `\cap pre (T): …`)
   is an optional `pre_<T>` in the same file, under the same procedure. Its `tier` anchors may be cited only there, which
   keeps `pre` hardware-neutral.
+- **`laws/<col>.<T>.ilk.lean`** (procedure v2) holds `law_<T>`, the statement tier T's proof proves: the shapes above
+  bound to a run of the machine model (which register is which argument, widths and signs, and that the run returns).
+  It is the only law text that names a machine model, and it is ratified like any other clause. It replaces the HOOK
+  comment in the law file. Not read by `ilk prove` yet ([task-lawdd-ratify-tool-v2](../../.tasks/task-lawdd-ratify-tool-v2.md));
+  bias's statement still sits in `ilk/lean/test/MayazBiasAarch64.hook.lean`, as a `draft`.
 - **`impl/<T>/<col>.ilk.lean`** is the proof about the bytes of the cell in that folder. It is AI-owned and may be
   rewritten freely.
 - **No imports in package files.** A double extension is not a Lake module name. `ilk prove` therefore assembles one

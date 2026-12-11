@@ -30,9 +30,10 @@ and the cross-family round is split out as
 a Claude-written procedure would be blind: at what no gate reads, at who picks each gate's inputs, and at what an
 agent whose task says "done when RATIFIED" would do. No law was ratified by anyone; `bias` is still `draft`.
 
-**Changed:** [RATIFY.md](../ilk/lean/RATIFY.md) v1 → v2 (82 → 111 lines; 13 of them are the new ladder section),
+**Changed:** [RATIFY.md](../ilk/lean/RATIFY.md) v1 → v2 (82 → 111 lines; 14 of them are the new ladder section),
 [ratify.toml](../ilk/lean/ratify.toml) (version 2, `[attacks]`), [RATIFY-LOG.md](../ilk/lean/RATIFY-LOG.md) (the v2
-entry: amendments, rejections, waiver, hashes, and the list for the `ilk ratify` lane). Trusted-base change: the
+entry: amendments, rejections, waiver, hashes, and the list for the `ilk ratify` lane), and one paragraph in
+[the multi-file design](../proto/notes/ilk-multifile-design.md) §3 for the new file `laws/<col>.<T>.ilk.lean`. Trusted-base change: the
 ratification procedure is part of the trusted base ([SUBSET.md](../ilk/lean/SUBSET.md)); every amendment adds or
 tightens a check, none removes one.
 
@@ -45,7 +46,13 @@ agrees and RATIFY-LOG holds both hashes (amendment 11, enforced from today), and
 never stamped. Bringing the tool to v2 is [task-lawdd-ratify-tool-v2](task-lawdd-ratify-tool-v2.md), which now blocks
 [task-lawdd-bias-ratify](task-lawdd-bias-ratify.md) and [task-lawdd-ratify](task-lawdd-ratify.md).
 
-**Checks run.** @CHECKS@
+**Checks run** (after merging master at c2cf595, which merged without conflict). Both TOML files load.
+`tools/markdown-links --check` is clean. `python3 ilk/test_ilk.py`: on gold 91 tests OK (20 skipped, no Lean there);
+on tosh 91 tests OK in 67 s, nothing skipped (load 9). One earlier tosh run, at load 13.6, showed 10 failures in
+`FullRun` (`'draft' != 'ratified v1'` in `voided`); `FullRun` alone then passed 12/12, and so did the full suite.
+That is the pattern [task-ilk-flaky-tosh](task-ilk-flaky-tosh.md) describes, seen by other lanes before this change;
+the assertion is noted there. **Not run:** any gate on a real law. No law was ratified or cross-checked here, and
+v2's new checks exist as rules only: the tool does not implement them yet.
 
 **One experiment** ([rank2_mutants.py](../proto/notes/ratify-redteam/rank2_mutants.py), on tosh, NumPy, about 2
 minutes): mutate `masks` in `proto/ref/spec.py`, run all 22 golden items, compare with the onnxruntime logits under
