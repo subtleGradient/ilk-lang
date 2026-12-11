@@ -46,3 +46,9 @@ and `RS`, field `F`). Masks and wide moves have one entry per width, because the
 
 **Left out on purpose:** `adds`, `cmn`, `ccmp`, `bic`, `ror`, `rev`, `clz`, `umulh`, `smull`, `ldrsb`, `ldrsh`, halfwords with a register offset, scalar floating point, and
 moves between vector and general registers. `nop` does nothing, and `br` and `blr` go to computed addresses.
+
+## How it went with two weak models
+
+[The lab's README](ilk-mc-golf/README.md#the-real-tool-2026-12-11-ilk-fmt-as-check-before-and-after-its-errors-were-fixed) has both rounds. Haiku solved all 36 packets
+both times, at about the cost of the lab's own checker. Qwen3.5-4B solved 9 of 18 both times. The fixed errors stopped misleading it, but on the harder tasks it fails with
+programs that read and are wrong, not with refused lines.
