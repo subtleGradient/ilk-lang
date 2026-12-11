@@ -1232,9 +1232,8 @@ theorem bias_call (base : BitVec 64) (s₀ : State) (limit bg bl posA segA L Lq 
       (wordAt_eq s₁ _ (by omega)).trans (hc.2.trans
         (lcell_spec _ _ _ _ m j (by omega) (by omega) (padSeg seg L) (padPos pos L) hSm hSj hPm hPj
           (hPm ▸ bm.1) (hPm ▸ bm.2) (hPj ▸ bj.1) (hPj ▸ bj.2)))⟩
-  refine ⟨_, s₁, _, hRet, ⟨fun a hl ↦ ?_, fun a hl ↦ ?_, fun a hn ↦ ?_⟩, hfun, ⟨congrArg BitVec.toNat hret, hsp1,
-    fun r h18 h30 ↦ ?_, fun r h8 h15 ↦ congrArg (BitVec.setWidth 64) (run_keepsV (keeps_v r (by omega) h8) hrun)⟩,
-    hstack, hheld⟩
+  refine ⟨_, s₁, _, hRet, ⟨fun a hl ↦ ?_, fun a hl ↦ ?_, fun a hn ↦ ?_⟩, hfun,
+    returnsAapcs64_of_run hrun hret hsp1 keeps_x keeps_v, hstack, hheld⟩
   · have ⟨ha, acc, hmem, hst, ht⟩ := hl
     refine ok_load (hG acc hmem) hst ha ht qsp
   · have ⟨ha, acc, hmem, hst, ht⟩ := hl
@@ -1243,9 +1242,6 @@ theorem bias_call (base : BitVec 64) (s₀ : State) (limit bg bl posA segA L Lq 
     · simp only [byteAt_eq _ _ ha, byteAt_eq _ _ ha]
       refine run_mem _ _ s₀ s₁ _ hrun (fun ac hac hst ht ↦ hn (ok_store (hG ac hac) hst ha ht qsp))
     · simp only [State.byteAt, ha, ↓reduceIte]
-  · have hr : r < 31 := by omega
-    simp only [xn_eq _ _ hr, xn_eq _ _ hr]
-    refine run_keepsX hr (keeps_x r hr h18) hrun
 
 theorem law_aarch64_proof : law_aarch64 :=
   fun base s₀ limit hpc hpre hpreT hout _ hobg hobl hopos hoseg _ _ _ _ _ ↦

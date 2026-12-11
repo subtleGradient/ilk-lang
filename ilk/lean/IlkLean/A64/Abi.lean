@@ -1,4 +1,4 @@
--- What AAPCS64 asks of a call beyond the registers it returns: the stack. Definitions only; core Lean only.
+-- What AAPCS64 asks of a call: the registers it leaves alone, and the stack. Definitions only; core Lean only.
 --
 -- These are the shapes every AArch64 cell's `law_aarch64` states, so they live here and not in one package's law
 -- file. A law is only as meaningful as they are: like `Returns` and the views in State.lean, they are trusted.
@@ -64,6 +64,14 @@ def holdsFrame (lo hi : Nat) (ev : List Event) : Prop :=
   ∀ a, lo ≤ a → a < hi →
     ∃ pre mid post, ev = pre ++ (mid ++ post) ∧ (∀ x, x ∈ pre → ¬ x.touches a) ∧ (∀ x, x ∈ post → ¬ x.touches a) ∧
       ∀ x, x ∈ mid.drop 1 → x.sp.toNat ≤ a
+
+-- Items 1, 14-17, 19, 20, 25: what a call leaves as it found it. The run ends at the return address (the entry
+-- x30), with SP restored and x18-x30 and d8-d15 (the low halves of v8-v15) unchanged. AAPCS64 asks for x19-x29,
+-- SP and d8-d15; x18 is the platform's register (Apple reserves it), and a leaf cell has no reason to change x30.
+-- The arguments are a law's views of the entry and exit states: `xn`, `dn`, SP and PC as numbers.
+def returnsAapcs64 (x₀ x₁ d₀ d₁ : Nat → BitVec 64) (sp₀ sp₁ pc₁ : Nat) : Prop :=
+  pc₁ = (x₀ 30).toNat ∧ sp₁ = sp₀ ∧
+  (∀ r, 18 ≤ r → r ≤ 30 → x₁ r = x₀ r) ∧ (∀ r, 8 ≤ r → r ≤ 15 → d₁ r = d₀ r)
 
 -- Items 10, 11, 36: with tagged addressing the top eight bits of an address are ignored, so two different numbers
 -- can name one byte, and a law's "these buffers do not overlap" would mean nothing. The model has no tags: a law

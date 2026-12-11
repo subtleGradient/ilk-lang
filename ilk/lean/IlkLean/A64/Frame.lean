@@ -230,6 +230,19 @@ theorem getX_eq_xn (s : State) (r : Nat) : s.getX (BitVec.ofNat 5 r) = s.xn r :=
 theorem byteAt_eq (s : State) (a : Nat) (h : a < 2 ^ 64) : s.byteAt a = s.mem (BitVec.ofNat 64 a) := by
   simp only [State.byteAt, h, ↓reduceIte]
 
+-- The return clause of Abi.lean, from a run that ends at the return address with SP at `sp₀` (the law's entry SP),
+-- for a cell none of whose instructions has x18-x30 or v8-v15 as a destination (two closed checks on the decoded cell).
+theorem returnsAapcs64_of_run {env : Env} {n : Nat} {s₀ s₁ : State} {log : List Access} {sp₀ : Nat}
+    (hrun : run env n s₀ = .ok (s₁, log)) (hpc : s₁.pc = s₀.getX 30#5) (h1 : s₁.sp.toNat = sp₀)
+    (kx : ∀ r, r < 31 → 18 ≤ r → keepsX (env.code.map decode) r = true)
+    (kv : ∀ r, r < 16 → 8 ≤ r → keepsV (env.code.map decode) (BitVec.ofNat 5 r) = true) :
+    returnsAapcs64 s₀.xn s₁.xn s₀.dn s₁.dn sp₀ s₁.sp.toNat s₁.pc.toNat := by
+  refine ⟨congrArg BitVec.toNat hpc, h1, fun r h18 h30 ↦ ?_,
+    fun r h8 h15 ↦ congrArg (BitVec.setWidth 64) (run_keepsV (kv r (by omega) h8) hrun)⟩
+  have hr : r < 31 := by omega
+  simp only [xn_eq _ _ hr]
+  refine run_keepsX hr (kx r hr h18) hrun
+
 -- The bytes of an access that does not wrap past 2^64 are the addresses from its start up to its length.
 theorem touches_range {acc : Access} {a : Nat} (ha : a < 2 ^ 64) (hw : acc.addr.toNat + acc.bytes ≤ 2 ^ 64)
     (h : acc.touches (BitVec.ofNat 64 a)) : acc.addr.toNat ≤ a ∧ a < acc.addr.toNat + acc.bytes := by

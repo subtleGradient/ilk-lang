@@ -276,6 +276,16 @@ theorem respectsStack_of_phases {P M Q : List Event} {limit F : Nat} (hP : ∀ e
         simp only [h2]
         refine h3 acc hacc a hlt ht hla
 
+-- A cell with no frame at all: SP never moves, so the whole run is the middle stretch.
+theorem respectsStack_of_fixed {M : List Event} {limit F : Nat}
+    (hM : ∀ e, e ∈ M → e.sp.toNat = F ∧ e.spNext.toNat = F ∧
+      ∀ acc, e.acc = some acc → ∀ a, a < 2 ^ 64 → acc.touches (BitVec.ofNat 64 a) → limit ≤ a → F ≤ a) :
+    respectsStack limit M := by
+  have h := respectsStack_of_phases (P := []) (Q := []) (limit := limit) (F := F)
+    (fun _ he ↦ absurd he List.not_mem_nil) (fun _ he ↦ absurd he List.not_mem_nil) hM
+  simp only [List.nil_append, List.append_nil] at h
+  refine h
+
 -- The same shape holds the frame: every access to a frame byte is in the middle stretch, where SP ≤ lo.
 theorem holdsFrame_of_phases {P M Q : List Event} {lo hi : Nat} (hP : ∀ e, e ∈ P → quietEvent e)
     (hQ : ∀ e, e ∈ Q → quietEvent e) (hM : ∀ e, e ∈ M → e.sp.toNat ≤ lo) : holdsFrame lo hi (P ++ (M ++ Q)) :=
