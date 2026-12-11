@@ -1,0 +1,165 @@
+# Mutants of `tick:slots` (the count)
+
+Reference routine: x0 = table (slot i's mode is the u32 at `x0 + 16 i`), x1 = out (u32), x2 = slot count.
+Loop state: x10 = word index (4 per slot, scaled by `lsl #2` to 16 bytes), x11 = count of slots in mode 2,
+x12 = slot index. `CountLaw tbl c : c = (tbl.filter (· == 2)).length`, stored as one u32 at out.
+
+Each mutant below is a single edit that still assembles.
+
+---
+
+## 1. Inclusive loop bound (`b.cs` → `b.hi`)
+
+**Category:** off-by-one at a buffer boundary.
+
+```
+before:  b.cs L2
+after:   b.hi L2
+```
+
+**Thinking:** "Exit when the index is past the count." Someone reads `b.cs` as "≥" but decides `x12 > x2` is
+the exit condition, the way `for (i = 0; i <= n; i++)` creeps in. Or they swap the condition code while
+"fixing" what looks like a signed/unsigned issue, and pick `hi` because it is the other unsigned compare.
+
+**What goes wrong:** the loop runs `x2 + 1` times and reads the mode word of slot `x2`, one slot past the end of
+the table. If that memory happens to hold 2, the count is one too high. With `x2 = N` it reads 16 bytes past a
+1 MiB table and can fault if the table ends at a page boundary. For `x2 = 0` it still reads slot 0. Review
+misses it because the extra slot is usually zeroed memory, so the count usually comes out right.
+
+---
+
+## 2. One-based slot counter (`mov x12, #0` → `mov x12, #1`)
+
+**Category:** off-by-one at a state boundary.
+
+```
+before:  mov x12, #0
+after:   mov x12, #1
+```
+
+**Thinking:** "x12 counts slots visited", and the writer thinks of the count as starting at 1. Or they see
+three `mov ..., #0` lines and take one of them for a typo while tidying.
+
+**What goes wrong:** x10 still starts at 0, so slots 0 … x2−2 are read and the last slot (index `x2 − 1`) is
+never read. With `x2 = 1` nothing is read. The count is one too low whenever the last slot is serving. Slots
+are indexed by fd, so the last slot is the highest fd, which is rarely in use in a light test. The bug shows
+up under load, or when the most recently accepted client lands on the top slot.
+
+---
+
+## 3. Stride counted twice (`add x10, x10, #4` → `add x10, x10, #16`)
+
+**Category:** wrong stride or scale at a buffer boundary.
+
+```
+before:  add x10, x10, #4
+after:   add x10, x10, #16
+```
+
+**Thinking:** the header comment says "slot i is four u32 words at x0 + 16 i", so the editor "corrects" the
+increment to 16 bytes and misses that the load already scales x10 by `lsl #2`.
+
+**What goes wrong:** the stride becomes 64 bytes, so it reads slots 0, 4, 8, … and the last three quarters of
+the loop read past the table (up to about 4 MiB past it when `x2 = N`). The count is wrong whenever a serving
+slot isn't a multiple of 4, and it can pick up stray 2s or fault. A test with one serving client on slot 0
+passes.
+
+---
+
+## 4. Byte load of the mode (`ldr w13` → `ldrb w13`)
+
+**Category:** mishandled byte value / input split across bytes.
+
+```
+before:  ldr w13, [x0, x10, lsl #2]
+after:   ldrb w13, [x0, x10, lsl #2]
+```
+
+**Thinking:** "Modes are 0, 1, 2, so one byte is enough, and a byte load is cheaper and clearer." Because
+AArch64 is little-endian, the low byte sits at the same address, so every hand-made test still passes.
+(`ldrb` takes a scaled register offset only with `lsl #0`. If the assembler rejects `lsl #2`, the same mistake
+appears as `ldrb w13, [x0, x10]` with x10 stepped by 16, with the same effect.)
+
+**What goes wrong:** the routine now checks only the low 8 bits of a 32-bit mode word. Any mode value whose
+low byte is 2 but which is not 2 (for example 0x102 = 258, or 0x00010002) is counted as serving. A future
+mode number, a flag packed into the upper bits of word 0, or a half-written slot would all be miscounted.
+CountLaw compares the whole value with `== 2`, so this breaks it for any table holding such a value.
+
+---
+
+## 5. Counting "connected" instead of "serving" (`cmp w13, #2 / b.ne` → `cmp w13, #0 / b.eq`)
+
+**Category:** wrong constant / wrong reading of the spec.
+
+```
+before:  cmp w13, #2
+         b.ne L1
+after:   cmp w13, #0
+         b.eq L1
+```
+
+**Thinking:** the user's own words for the number on the page are "the number of connected clients". A client
+waiting for its request is connected, so the editor counts every non-free slot, which feels more honest.
+
+**What goes wrong:** waiting slots (mode 1) are counted too. Every chunk then shows clients that are still
+sending their request, or that will get a 404 and be closed. That breaks `tickCount`, which counts only
+`served` fds, and the `exact` design law. With browser-only testing the gap is tiny and brief, so it gets past
+a reviewer who agrees with the reading.
+
+---
+
+## 6. Half-word store of the count (`str w11` → `strh w11`)
+
+**Category:** wrong width / constant in the bytes produced.
+
+```
+before:  str w11, [x1, xzr]
+after:   strh w11, [x1, xzr]
+```
+
+**Thinking:** "The count is at most N, and the page only shows 5 digits", plus a vague feeling that N fits in
+16 bits (it is 65536 = 2^16, which does not).
+
+**What goes wrong:** only the low 2 bytes of out are written. The upper half keeps whatever was there, so any
+stale nonzero high half gives a wrong u32. When every slot is serving (count = 65536) the stored low half is 0
+and out reads as 0, or as the stale high half × 65536. This fails exactly at the full-capacity boundary that
+the "most concurrent clients" goal is about.
+
+---
+
+## 7. Doubleword store of the count (`str w11` → `str x11`)
+
+**Category:** wrong width in the bytes produced / overrun of the output buffer.
+
+```
+before:  str w11, [x1, xzr]
+after:   str x11, [x1, xzr]
+```
+
+**Thinking:** the counter is built in x11 with 64-bit adds, so storing x11 "keeps the register width
+consistent". The `[x1, xzr]` addressing hides that the operand's width sets the store size.
+
+**What goes wrong:** 8 bytes are written to a 4-byte out. The low word is correct (little-endian), but the 4
+bytes after out are set to zero. Whatever the caller keeps there (the next field of a struct, a neighbouring
+local, the time it is about to render) is silently zeroed on every tick. The count itself looks right, so
+tests that only check out pass.
+
+---
+
+## 8. Loop bound tested on the wrong index (`cmp x12, x2` → `cmp x10, x2`)
+
+**Category:** off-by-one class at a buffer boundary (index in the wrong unit).
+
+```
+before:  cmp x12, x2
+after:   cmp x10, x2
+```
+
+**Thinking:** while tidying, someone decides x12 is redundant with x10 ("x10 is the index") and starts by
+pointing the bound check at x10, meaning to remove x12 later. Or a register name is simply mistyped in a
+block of near-identical names.
+
+**What goes wrong:** x10 grows by 4 per slot, so the loop stops after `ceil(x2 / 4)` slots. Serving slots in
+the upper three quarters of the table are never counted. A test table of 1–4 slots with the serving slot at
+index 0 still passes. The count only goes wrong once fds above about N/4 are being served, or in any table
+where a serving slot sits at index ≥ ⌈x2/4⌉.

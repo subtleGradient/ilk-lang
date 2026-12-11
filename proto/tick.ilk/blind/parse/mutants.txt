@@ -1,0 +1,133 @@
+# Mutants of `tick:parse`
+
+Eight small edits to the routine in `BRIEF.md`. Every one assembles, and every one changes `st` or `v` for at least one input the contract allows (any `st` with 8-bit `k`, 8-bit `h` and 16-bit `n`, and any byte buffer). Line numbers refer to the listing in `BRIEF.md`.
+
+Coverage of the kinds asked for:
+- Off-by-one at a buffer or state boundary: M1, M2, M3
+- Mishandled byte value or split input: M4, M5
+- Wrong constant in the bytes it produces: M6, M7
+- Field and range handling: M8
+
+---
+
+## M1. Loop reads one byte past the buffer
+
+**Edit** (line 17)
+```
+before:  b.cs L12
+after:   b.hi L12
+```
+
+**How someone gets here.** They're thinking "stop once we've gone *past* the count" and reach for the unsigned "greater than" condition. `cs` and `hi` both read as "unsigned, at the top" in a hurry, and the loop still looks like a normal bounded loop.
+
+**What goes wrong.** When `x10 == x3` the loop keeps going. It loads `x2[x3]`, one byte past the buffer, and feeds it to the state machine. Every call therefore consumes `count + 1` bytes, and the last one is garbage. Empty reads (`x3 = 0`) are affected too.
+- `GET / HTTP/1.1\r\n\r\n` in one read reaches `h = 4`, `k = 16` on its last real byte. The stray byte then moves `h` to 5, so the verdict is `drop` (3), not `serve`. Every well-formed request that ends inside a read gets dropped.
+- On a pending request, `n` grows by one extra per read, and the stray byte can corrupt `k` (to 17) or `h` (for example, if the slack byte is 13 or 10).
+- If the buffer ends at a page boundary, the routine can fault.
+
+---
+
+## M2. The step processes one byte past R
+
+**Edit** (line 31)
+```
+before:  b.cs L1
+after:   b.hi L1
+```
+
+**How someone gets here.** They read the law's "up to `R`" as "stop once `n > R`". Or they reason "a request of exactly R bytes is allowed, so the cutoff is strictly greater than", mixing up the count before the byte with the count after it.
+
+**What goes wrong.** At `n = R` one more byte is still scanned, so `n` can reach `R + 1`. This breaks the `Limit` shape: `longReq (R - 22)` has `R + 1` bytes. After `R` bytes the law stops with `h = 3` (just after the final CR), and the verdict is `notFound`. Under the mutant, the final LF is also processed, `h` becomes 4 with `k = 16`, and the request is **served** although it is one byte over the limit. The stored `n` also differs (`R + 1`) for any input that is still undecided at `R` bytes.
+
+---
+
+## M3. Verdict counts the limit as reached only past R
+
+**Edit** (line 91)
+```
+before:  b.cs L14
+after:   b.hi L14
+```
+
+**How someone gets here.** The comparison sits next to `mov x8, #2` ("notFound if too long"), and "too long" reads as `n > R`. Line 31 isn't changed, so the step still stops at exactly `R`. The two comparisons now disagree, and nothing near line 91 shows that.
+
+**What goes wrong.** The step never lets `n` exceed `R`, so `n > R` is never true for any state reachable from `start`. A request that reaches `R` bytes without an empty line is now `pending` forever, where the law says `notFound`. `classify (List.replicate R 97)` returns 0 instead of 2. `DecidedBy` fails, and the client gets no 404: it sits open until the `A`-th tick and is closed silently. For arbitrary input states with `n > R`, the verdict is still `notFound`.
+
+---
+
+## M4. `n` is extracted as 8 bits, like its neighbours
+
+**Edit** (line 11)
+```
+before:  lsr x7, x4, #16
+after:   ubfx x7, x4, #16, #8
+```
+
+**How someone gets here.** Lines 9 and 10 extract 8-bit fields, and the edit makes line 11 "consistent" with them. The comment on line 7 says `n` is 16 bits, but the pattern on screen is stronger. (Or `lsr` is "tidied up" into a `ubfx` and the width is copied from the line above.)
+
+**What goes wrong.** This is a split-input bug. Within one call, `n` counts correctly and is stored at its full width. At the start of the next call, only `n mod 256` is read back. As a result:
+- `feed st (a ++ b) ≠ feed (feed st a) b` whenever `a` leaves `n ≥ 256`, so `SplitInvariant` fails.
+- A client that sends more than `R` bytes of header in several reads (each read is at most `RB = 4096` bytes) never reaches `R`. Its oversized request can be **served**, or its endless junk stays `pending` instead of getting the 404.
+- The verdict on a given input state with `n ≥ R` is also wrong: for example, `n = 0x4000` reads back as 0 and is `pending`.
+
+The bug only shows across reads (or with a nonzero starting `n`), so a one-shot test of each example passes.
+
+---
+
+## M5. A CR at "h ≥ 2" is treated as a CR at the start of a line
+
+**Edit** (line 49)
+```
+before:  b.eq L6
+after:   b.cs L6
+```
+
+**How someone gets here.** They think of `h ≥ 2` as "we're at the start of a line or later in the empty-line check", so a CR there must mean "CR at the start of a line". `scan` only says `h = 2`. The `h = 3` case (CR CR) is the one nobody writes a test for.
+
+**What goes wrong.** With `h = 3`, a second CR keeps `h = 3`, where the law resets it to 1. The bare-CR rule (a CR not followed by LF is a byte of the line) breaks at the start of a line:
+- `GET / HTTP/1.1\r\n\r\r\n`: the law gives `\r→3, \r→1, \n→2`, so the verdict is `pending`. The mutant gives `\r→3, \r→3, \n→4`, so the request is **served**. A header section is accepted as ended on `CR CR LF`.
+- Arbitrary input states with `h ≥ 6` also get 3 instead of 1 on a CR.
+
+---
+
+## M6. CRLF written into the table in the wrong byte order
+
+**Edit** (line 101)
+```
+before:  .word 0x0a0d312e
+after:   .word 0x0d0a312e
+```
+
+**How someone gets here.** They write "CR LF" left to right as `0d 0a` in the high half of the word, forgetting that `.word` is little-endian and bytes 14 and 15 are the *low* to *high* bytes of the upper half. The first three words look "right" because whoever wrote them already reversed them. In the fourth, the `0d`/`0a` pair is the easiest to flip, since both orders look like a CRLF at a glance.
+
+**What goes wrong.** The table now expects `GET / HTTP/1.1\n\r`.
+- Every real `GET / HTTP/1.1\r\n...` fails at `k = 14` (it gets `\r` where the table has `\n`), so `k = 17`. Every well-formed request gets the 404.
+- Conversely, `GET / HTTP/1.1\n\r\n\r\n` matches all 16 bytes (`k = 16`), and the scanner then ends the header section (`\r\n\r\n`), so this malformed request line is **served**.
+
+---
+
+## M7. An over-limit request is dropped instead of answered with 404
+
+**Edit** (line 89)
+```
+before:  mov x8, #2
+after:   mov x8, #3
+```
+
+**How someone gets here.** The idea is "a client that sends too much is abusive, close it". It also helps that `#3` is the value set four lines above at line 78, the default.
+
+**What goes wrong.** This only matters on the `h ≠ 4, h ≠ 5, n ≥ R` path, because below `R` the value is overwritten by `mov x8, #0`. Any request that reaches `R` bytes without ending its header section now gets verdict `drop` (3) instead of `notFound` (2). For example, `classify (List.replicate R 97)` and `longReq (R - 22)` both give 3. The client is closed with nothing sent, where the contract promises the 404 response. Requests that do end (`h = 4`) and pipelined ones (`h = 5`) are unaffected.
+
+---
+
+## M8. Any k ≥ 16 is left as it is
+
+**Edit** (line 41)
+```
+before:  b.eq L5
+after:   b.cs L5
+```
+
+**How someone gets here.** "If `k ≥ 16` the matcher is finished, either matched (16) or failed (17), so leave `k` alone." That holds for every state reachable from `start`, so the special case for 16 looks redundant. Because the flags at `L3` are always `cs`, the branch is now unconditional, and the code at `L4` is reached only from the mismatch at line 37, which still looks correct.
+
+**What goes wrong.** The law sends every `k` other than 0–16 to 17 on the next counted byte. The mutant keeps `k` at its old value for `k` in 18–255. The contract (line 7 of the listing, and `Functional` over any `st`) covers these states, so `st'` differs. For example, from `(200, 0, 0)` with one byte `A`, the law gives `(17, 0, 1)` and the mutant gives `(200, 0, 1)`. The verdict depends on `k` only through `k = 16`, so `v` is the same. Only the stored state differs, which is why no example in the law file and no request-level test catches it.

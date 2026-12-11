@@ -1,0 +1,124 @@
+# Mutants of `tick:render`
+
+Layout of the 48-byte buffer, from the template (`L6`):
+
+```
+ 0  1  2  3  4 ... 11 12 13 14 15 ........ 24 25 26 27 28 .. 32 33 34 35 ... 43 44 45 46 47
+ 2  9 \r \n  <script>  t  (  "  d d d d d d d d d d  "  ,  "  d d d d d  "  )  </script>  \n \r \n \0
+```
+
+The time goes in bytes 15–24 and the count in bytes 28–32. The routine copies 12 words, then writes digits from the last one down to the first.
+
+Each mutant below changes only the lines shown. All of them still assemble.
+
+---
+
+## 1. Copy loop stops one word short
+
+```diff
+-cmp w10, #12
++cmp w10, #11
+```
+
+**Why someone would write it:** "47 bytes of render, and 47/4 rounds down to 11 words. The 48th byte is only padding." Or someone counts the `.word`/`.float` lines, loses one, and gets 11. Index 11 is also "the last word" if you count from 0, so `#11` reads like the right bound.
+
+**What goes wrong:** the last word (`\n\r\n\0`, bytes 44–47) is never copied. Those four bytes keep whatever the caller's buffer already had, so the chunk loses its trailing CRLF and the update loses its `\n`. A test that reuses a buffer filled by an earlier correct run will still pass. A fresh or zeroed buffer fails on every input, and the client's chunk framing breaks after the first update.
+
+---
+
+## 2. Time digits start one byte too late
+
+```diff
+-mov x10, #24
++mov x10, #25
+```
+
+**Why someone would write it:** an exclusive/inclusive mix-up. Bytes 15..24 means "15 up to 25", and someone sets the start to the exclusive end. The comment `bytes 24 down to 15` sits right next to it but is easy to skip.
+
+**What goes wrong:** the loop now writes 11 digits into bytes 25..15. The closing `"` at byte 25 becomes the units digit of `t`, and every other digit moves one place left. The 10^10 digit, which the contract says to drop, lands in byte 15. Every input is affected. For example, `render 1765480000 3` becomes `t("01765480000,"00003")`, which is a JavaScript syntax error. With `t = 0` it looks almost right (`"00000000000,"`), so a glance at the all-zero case can miss it.
+
+---
+
+## 3. Count loop stops one digit early
+
+```diff
+-cmp w10, #28
++cmp w10, #29
+```
+
+**Why someone would write it:** the copied-in template already has `0` in bytes 28–32, and the server caps clients at `N = 65536`. Someone either miscounts the opening quote (`"` at 27, so "the first digit is at 29"), or reasons that the top digit "is always 0 in practice", which isn't true once there are 10000 or more clients.
+
+**What goes wrong:** only bytes 32..29 get written. Byte 28 keeps the template's `0`, so the count is effectively written mod 10^4. Any `c < 10000` renders correctly, so every small-scale test passes. `c = 65536` (the `ex_render_wide` example) renders as `"05536"`. In production this only shows up under heavy load, which is where nobody is checking the UI.
+
+---
+
+## 4. 32-bit divide on the time
+
+```diff
+ L2:
+-udiv x13, x1, x12
++udiv w13, w1, w12
+```
+
+**Why someone would write it:** today's Unix time (about 1.77e9) fits in 32 bits, and the 32-bit `udiv` is cheaper on some cores. It might also come from a habit carried over from the count loop, or from code written for 32-bit `time_t`. The `msub` and `add` lines are still `x`, so it looks like a local optimisation.
+
+**What goes wrong:** the quotient is computed from the low 32 bits of `t`, but `msub` subtracts it from all 64 bits of `x1`. For any `t ≥ 2^32` the first "digit" is the low byte of a large difference, so byte 24 gets a garbage value that may not be ASCII. Every later digit comes from `(t mod 2^32)/10…` rather than from `t`. `render 12345678901 _` (in `ex_render_wide`) fails. Real clocks only reach this in 2106, so no live test catches it.
+
+---
+
+## 5. Copy-paste register in the count loop
+
+```diff
+ msub x14, x13, x12, x2
+ add x14, x14, #48
+ strb w14, [x0, x10]
+-mov x2, x13
++mov x1, x13
+```
+
+**Why someone would write it:** the count loop is a copy of the time loop, and one of the four `x1`→`x2` renames is missed. `mov x1, x13` sits in the same spot as in the time loop, and `x1` is dead by then, so nothing warns about it.
+
+**What goes wrong:** `x2` never shrinks, so every count digit is `c mod 10`. `c = 3` renders `"33333"` instead of `"00003"` (the `ex_render` case). `c = 0` is correct, and so is any count whose digits are all the same once leading zeros are included. The page shows `+n`, so a browser test at 0 clients passes, but a test at 1 client shows 11111.
+
+---
+
+## 6. Chunk size written in decimal
+
+```diff
+-.word 0x0a0d3932
++.word 0x0a0d3134
+```
+
+**Why someone would write it:** the chunk data is 41 bytes, and someone writes "41" because "29" looks like a typo. Someone counting by hand who sees `29` next to a length of 41 "fixes" it. The new word is still neatly little-endian `"41\r\n"`.
+
+**What goes wrong:** the chunk claims 0x41 = 65 bytes of data. A client reading chunked encoding uses this chunk, the next update and part of the one after as a single chunk, then looks for CRLF in the wrong place and drops the connection or shows garbage. The content of every output is wrong (`IsChunk` fails), but the byte count is still 47 and the first chunk (`head`) is fine. A test that only checks lengths, or only `head`, passes.
+
+---
+
+## 7. Float constant "tidied"
+
+```diff
+ L6:
+ .word 0x0a0d3932
+ .word 0x7263733c
+-.float 0.23871006
++.float 0.2387101
+```
+
+**Why someone would write it:** a reviewer or formatter sees an odd 8-significant-digit float in a string table and rounds it to 7 digits ("float only has ~7 digits anyway"). They don't realise the value stands for the bytes `ipt>`, chosen so that it round-trips. The second copy at byte 40 may be left alone, or both may be changed.
+
+**What goes wrong:** 0.2387101 is a few ulps away from 0.23871006, so the low mantissa byte (byte 8, `i` = 0x69) changes, to about 0x6c `l` by my calculation. Every output then contains `<scrlpt>`. A browser shows that as text instead of running it, and the page stops updating. Every input is affected, but the bytes still look plausible in a hex dump that only checks lengths and framing.
+
+---
+
+## 8. Signed divide for the time
+
+```diff
+ L2:
+-udiv x13, x1, x12
++sdiv x13, x1, x12
+```
+
+**Why someone would write it:** `t` comes from `clock_gettime`, and `tv_sec` is a signed `time_t`, so signed division looks like the faithful choice. It gives the same result for every real timestamp.
+
+**What goes wrong:** the contract's `t` is any 64-bit natural number. For `t ≥ 2^63` the register reads as negative, `sdiv` rounds toward zero, and `msub` gives a remainder in −9..0. After `+48` the digit bytes are `0` or the characters just below it (`'/' '.' '-' ',' '+' '*' ')' '(' '\''`). The `'` and `(` / `)` bytes break the JavaScript string. Every `t < 2^63` is unaffected, which covers every test except one that feeds the top bit.
