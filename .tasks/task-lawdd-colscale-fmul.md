@@ -35,9 +35,9 @@ check again on cake and tosh.
 
 ## Evidence (2026-12-11)
 
-Lane `lane/colscale-fmul`, Claude Fable 5.2. Started 07:16:37 UTC, both proofs re-checked on both hosts at 07:58:51:
-**42 minutes** (predicted 40, stop at 90). Generated tokens (output plus reasoning): 403 at the start, 125,236 when the
-ledger was committed: **about 125 k**. Native runs on cake (Apple M4, macOS 27.0.1), Lean and NumPy on tosh
+Lane `lane/colscale-fmul`, Claude Fable 5.2. Started 07:16:37 UTC. Both proofs re-checked on both hosts at 07:58:51,
+**42 minutes** (predicted 40, stop at 90); with this text and one more re-proof (below), finished 08:02:24, 46 minutes.
+Generated tokens (output plus reasoning): 403 at the start, 125,236 at 42 minutes, 134,704 at the end: **about 135 k**. Native runs on cake (Apple M4, macOS 27.0.1), Lean and NumPy on tosh
 (i7-7700K) and cake. Nothing heavy ran on gold: `as` and `objdump` on five words, and stdlib tests.
 
 **Status: done.** All three done-criteria are met. Admission [A-0011](../ilk/lean/ADMISSIONS.md). No mismatch between
@@ -52,7 +52,7 @@ since the first hardware run.
 | tactics, axioms, imports | 0 | any | **0** |
 | trusted lines added | 70 (50 to 120) | > 200 | **158**, of which 73 are code, 76 quote Arm's pseudocode or explain, 9 are blank |
 | model faults found by the hardware test | 0 (0 to 2) | any unexplained | **0** |
-| admission time | 40 min | > 90 min | **42 min** |
+| admission time | 40 min | > 90 min | **42 min** (46 with the write-up) |
 
 The prediction did not say whether comments count. Counted as code the result is on it; counted as lines added it is
 over the range and under the limit. By file, code lines: `Float.lean` 35 (new), `Sem.lean` 19, `Decode.lean` 13,
@@ -90,16 +90,18 @@ normal 11,896 · subnormal operand's scale 918,590 · sign 5,475,453. Per-instru
 **The cost to the two proofs of growing `State`: nothing.** Neither
 [bias.ilk.lean](../proto/mayaz.ilk/impl/aarch64/bias.ilk.lean) nor
 [gather.ilk.lean](../proto/dllm.ilk/impl/aarch64/gather.ilk.lean) changed by a character, nor did either law. The
-stale records showed as not proved until rerun (`test_labels` failed on it, as it should). With `--fresh`, on the
-committed tree `61f4e91`:
+stale records showed as not proved until rerun (`test_labels` failed on it, as it should). They were rerun with
+`--fresh` three times, each `lean-ok` on the first try: on the first buildable tree (tosh only), on `61f4e91`, and
+on `8f3ba00` after a one-sentence correction to A-0011 voided them again (`ADMISSIONS.md` is one of a proof's
+inputs). The last, which is the committed ledger:
 
-| | tosh | cake |
+| on `8f3ba00` | tosh | cake |
 |---|---:|---:|
-| library build | 24.95 s | 8.13 s |
-| `bias/aarch64` | lean-ok, 46.09 s | lean-ok, 12.52 s |
-| `gather/aarch64` | lean-ok, 11.64 s | lean-ok, 3.00 s |
+| library build | 16.13 s | 7.55 s |
+| `bias/aarch64` | lean-ok, 37.49 s | lean-ok, 12.16 s |
+| `gather/aarch64` | lean-ok, 9.45 s | lean-ok, 2.81 s |
 
-Both earn `proved (draft law)`, as before; the ledger is commit `4e8d063`. In the library no existing lemma's
+Both earn `proved (draft law)`, as before. In the library no existing lemma's
 statement changed. One existing proof did, `exec_v`, and because of the four-register loads, not FPCR: its script
 closes one destination register per instruction, and those loads have four, so they got two hand cases. Three
 test fixtures that build a `State` literal needed `fpcr := 0`, and `showFault` one more case.
