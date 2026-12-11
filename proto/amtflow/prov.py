@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 def stamp(dev):
     import torch
     name = torch.cuda.get_device_name(dev) if dev.type == "cuda" else dev.type
-    src = [p for p in sorted(HERE.rglob("*.py")) if "__pycache__" not in str(p)] + [HERE.parent / "amtflow.ilk" / "spec.ilk"]
+    src = [p for p in sorted([*HERE.rglob("*.py"), *HERE.rglob("*.c")]) if "__pycache__" not in str(p)] + [HERE.parent / "amtflow.ilk" / "spec.ilk"]
     return dict(host=platform.node().split(".")[0], device=name, torch=torch.__version__, time=time.strftime("%FT%T%z"),
                 commit=os.environ.get("AMTFLOW_COMMIT"),
                 sources={str(p.relative_to(HERE.parent)): hashlib.sha256(p.read_bytes()).hexdigest()[:16] for p in src})

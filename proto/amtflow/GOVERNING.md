@@ -113,6 +113,7 @@ A straight tube then has ω(ρ) = Γ/(πσ²) exp(−ρ²/σ²), peak swirl 0.63
 **R2, swirling jet** (his Clebsch shaft, CM l.787–795: u = ∇h + λ∇β, ∇h = v_s ŝ, λ = ½Ω_core ρ², β = φ − τ_neck s, helicity density v_sΩ_core > 0). R1 plus:
 
 - an axial stream u_ax(x) = U_ax ∮ g_σ(x − r(s)) T(s) ds made solenoidal by projection, with g_σ normalised so a straight tube has u_ax(ρ) = U_ax exp(−ρ²/σ²). U_ax = v_s (`tex CM l.787`; flux Φ₀ = πσ²U_ax, constant along the tube as NG l.345 requires).
+- **amended by [A-004](PREREG-AMENDMENTS.md): the ring has 12 strands of Γ/14, not 6 of Γ/7.** As first written:
 - a ribbon twist: the core is a bundle of 7 filaments (one central, six at radius σ/√2, each Γ/7, puff width chosen by the builder so the bundle's mean profile matches the single Gaussian to 5 %), the six winding about the centre line with total linking Lk_rib = −4.0 (n) or −3.5 (p) (`tex CM l.996`; `OURS: the bundle`). The half-integer closes because the six are two-fold symmetric.
 - Check: H(0) = Γ²·Lk_rib + (axial term) within 3 %.
 

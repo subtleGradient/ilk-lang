@@ -183,13 +183,15 @@ def bundle_profile(s=S_FIL):
 NRING = 12                   # strands around the centre one
 
 
-def bundle(X, gam, sig, tw, eta=0.0):
-    """GOVERNING section 4, R2 and A-003: a centre filament of Gamma/7 and a ring at sigma/sqrt2 carrying 6 Gamma/7, winding
-    uniformly about the centre line with Tw = Lk - Wr. The ring has 12 strands of Gamma/14, not the 6 of Gamma/7 GOVERNING
-    names: the mean profile is the same, and the ring closes at multiples of 1/12 turn instead of 1/6, without which the
-    twist swap X_tw rounds back to the knot's own Lk. Lk is the multiple of 1/12 nearest to Wr + tw (his own values -4.0
-    and -3.5 are such multiples). eta stretches the cross-section along the principal normal (e^eta) and squeezes it
-    along the binormal. Positions and tangents are exact in the Frenet frame, whose own linking number is an integer."""
+def bundle(X, gam, sig, tw, eta=0.0, ring=NRING, close=None):
+    """GOVERNING section 4 (R2), A-003 and A-004: a centre filament of Gamma/7 and a ring at sigma/sqrt2 carrying 6 Gamma/7,
+    winding uniformly about the centre line with Tw = Lk - Wr. A ring of m equal strands closes when Lk is a multiple of
+    1/m; Lk is the multiple of 1/`close` nearest to Wr + tw. With GOVERNING's six strands and half-integer closure the
+    swapped twists of X_tw round to each knot's own Lk, for n and for p: the same initial condition. m = 12 reaches both
+    his values and both swapped ones within 0.006 turns (bench/bundle_closure.py). eta stretches the cross-section along
+    the principal normal (e^eta) and squeezes it along the binormal. Positions and tangents are exact in the Frenet
+    frame, whose own linking number is an integer."""
+    close = close or ring
     if len(X) > 720:
         X = X[:: len(X) // 720]
     n, h = len(X), TAU / len(X)
@@ -208,7 +210,7 @@ def bundle(X, gam, sig, tw, eta=0.0):
     TwF = (tau * sp).sum() * h / TAU
     LkF = round(topo.writhe(X) + TwF)
     Wr = LkF - TwF
-    Lk = round(NRING * (Wr + tw)) / NRING
+    Lk = round(close * (Wr + tw)) / close
     tot = TAU * (Lk - LkF)                                                        # the ring's turn relative to the Frenet frame
     da = TAU * (Lk - Wr) * sp / L - tau * sp                                      # d alpha / dq; integrates to tot
     k = np.fft.fftfreq(n, 1 / n); k[n // 2] = 0
@@ -220,12 +222,12 @@ def bundle(X, gam, sig, tw, eta=0.0):
     v = lambda f: f[:, None]
     dN, dB = v(sp) * (-v(kap) * T + v(tau) * B), -v(sp * tau) * N
     P, A = [X], [gam / 7 * x1 * h]
-    for j in range(NRING):
-        ca, sa = np.cos(al + TAU * j / NRING), np.sin(al + TAU * j / NRING)
+    for j in range(ring):
+        ca, sa = np.cos(al + TAU * j / ring), np.sin(al + TAU * j / ring)
         P.append(X + r * (p * v(ca) * N + q * v(sa) * B))
-        A.append(6 * gam / 7 / NRING * h * (x1 + r * (p * (-v(sa * da) * N + v(ca) * dN) + q * (v(ca * da) * B + v(sa) * dB))))
+        A.append(6 * gam / 7 / ring * h * (x1 + r * (p * (-v(sa * da) * N + v(ca) * dN) + q * (v(ca * da) * B + v(sa) * dB))))
     P, A = np.concatenate(P), np.concatenate(A)
-    return P, A, np.full(len(P), math.sqrt(S_FIL) * sig), dict(Wr=float(Wr), Lk_rib=float(Lk), Tw=float(Lk - Wr), ring_radius=r, ring_strands=NRING)
+    return P, A, np.full(len(P), math.sqrt(S_FIL) * sig), dict(Wr=float(Wr), Lk_rib=float(Lk), Tw=float(Lk - Wr), ring_radius=r, ring_strands=ring)
 
 
 # ------------------------------------------------------------------------------------------- one run's initial condition

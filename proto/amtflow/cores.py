@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-"""Everything measured on the vortex-core lines of one sample, on a CPU worker: core_job reads u and w that run.py dropped
-in a scratch file, traces the lines (topo.py), and returns numbers plus the polyline record. Also: closed-form checks."""
+"""Everything measured on the vortex-core lines of one sample, on a CPU worker: core_job reads the fields that run.py put
+in shared memory, traces the lines (topo.py), and returns numbers plus the polyline record. Also: closed-form checks."""
 from __future__ import annotations
-
-import os
 
 import numpy as np
 
@@ -26,14 +24,27 @@ def _curv(X, L):
     return T, cn / np.linalg.norm(d[0], axis=1) ** 3, (c * d[2]).sum(1) / np.maximum(cn, 1e-9) ** 2
 
 
-def core_job(path, L, sig0, Gam, wc, sig_t, unlink=True, n_out=480, frac=0.45):
-    """path: .npy of [9, N, N, N]: u, w, and w filtered at the core scale. sig0 the initial core radius, sig_t the one a
+def shared(name, N):
+    """the [9, N, N, N] float32 hand-over block, in shared memory (no disk: at 0.05 tau0 a run passes ~100 GB through it)"""
+    from multiprocessing import shared_memory
+    m = shared_memory.SharedMemory(name=name) if name else shared_memory.SharedMemory(create=True, size=9 * N ** 3 * 4)
+    return m, np.ndarray((9, N, N, N), np.float32, buffer=m.buf)
+
+
+def core_job_shared(name, N, *a, **k):
+    m, f = shared(name, N)
+    try:
+        return core_job(f, *a, **k)
+    finally:
+        del f
+        m.close()
+
+
+def core_job(f, L, sig0, Gam, wc, sig_t, n_out=480, frac=0.45):
+    """f: [9, N, N, N], u, w, and w filtered at the core scale. sig0 the initial core radius, sig_t the one a
     spreading core would have by now, Gam the circulation, wc = omega_c of M2b. Lines are ridges of the filtered
     vorticity above frac x Gam/(pi (sig_t^2 + (FILTER sig0)^2)), the peak of one such tube."""
-    f = np.load(path)
-    if unlink:
-        os.unlink(path)
-    u, w, wf = (f[i:i + 3].astype(np.float32) for i in (0, 3, 6))
+    u, w, wf = (np.ascontiguousarray(f[i:i + 3], np.float32) for i in (0, 3, 6))
     dx = L / u.shape[1]
     ref = Gam / np.pi / (sig_t ** 2 + (FILTER * sig0) ** 2)
     lines = topo.trace_cores(wf, L, frac=frac, core=sig0, ref=ref)

@@ -40,7 +40,22 @@ Tolerances are ours and were fixed before the runs, because the sources set none
 
 The first ring receipts failed because of a sign slip in our constant (0.442 for 0.558). They were re-judged from the stored speeds; `bench/ring.py` says so.
 
-The tracker's two settings (filter 0.7 σ, threshold 0.45) were chosen on that benchmark trefoil, not on any nucleon. The N 256 run of `bench/trefoil.py` is the independent check.
+The tracker's two settings (filter 0.7 σ, threshold 0.45) were chosen on the N 192 benchmark trefoil, not on any nucleon. The independent check, N 256 with a thinner core on cake, **passes**: one trefoil until t′ = 3.8, two unlinked unknots from 4.6 to 8.0, with a stray open fragment in the last sample (`receipts/trefoil-re2000-n256-cake.json`).
+
+## The negative control: `p_med` against `n`
+
+Seed 1, M0 Re 2000, R1, A1, N 192 (`bench/negcontrol.py`). The `p_med`–`n` split is **1000 to 10 000 times the chaos split**, from t = 0 on. It is not a chaos effect, so against the chaos floor alone the control fails. The other two parts of PREREG's floor (grid error and mirror asymmetry) do not exist yet.
+
+| | `n`–`p_med` | `n`–`n′` | `p`–`p′` | `n`–`p` |
+|---|---|---|---|---|
+| D_sh at 0, 2.5, 6.5 τ0 | 0.005, 0.015, 0.063 | ≤ 3e-5 | ≤ 6e-6 | 0.78, 0.74, 0.70 |
+| D_spec, largest | 0.019 | 2e-6 | 7e-7 | 0.42 |
+| E, Z, H, \|ln ratio\|, largest | 0.0064 | 1e-6 | | 0.38 |
+| `dmin`, `Wr` at 4 τ0, \|ln ratio\| | 0.53, 2.5 | 1e-4 | | 0.17, 0.40 |
+
+**Explained** (`bench/similarity.py`, `receipts/similarity-pmed-n192.json`). `p_med` is the neutron with every length and Γ times M_n/M_p = 1.00138, and at M0 such a knot is an exact copy of the neutron in scaled units. With its box scaled as well, it reproduces the neutron to 1e-7 to 1e-4 in every scalar through the untying to 7 τ0. The campaign's split is therefore two things: the 0.14 % size itself (E goes as its cube, 0.41 %), and the fixed grid and box, which move the bulk scalars by at most 0.3 %, the peak vorticity by up to 14 % late, and the core-line fragments by order one after the untying.
+
+Whether the stratum stands is the planner's decision. Comparing `p_med` with `n` in scaled units in a scaled box would make the control the exact null PREREG meant, but it needs an amendment.
 
 ## Throughput and grid limits
 
@@ -61,9 +76,11 @@ The tracker's two settings (filter 0.7 σ, threshold 0.45) were chosen on that b
 
 - **Units.** The solver runs in fm, c and fm/c directly, with the box side in fm.
 - **Core lines** are traced on vorticity filtered by exp(−k²(0.7σ)²/4). A reconnection leaves thin antiparallel threads, and the filter cancels them. At t = 0 the ridge sits up to 0.4 σ inside his centre line at the neutron's throats, because neighbouring Gaussian cores overlap there. PLAN asks for 0.1 σ; this is the flow's own ridge, not a tracking error.
-- **`u_trk`** (80³, every core sample) holds all the tracker uses, so the tracking can be redone from disk.
-- **Core-line values** exist every 0.25 τ0. `diag` rows in between hold NaN for them.
+- **`u_trk`** (80³, every 0.25 τ0) holds all the tracker uses, so the tracking can be redone from disk.
+- **Core lines are traced at every 0.05 τ0**, as PREREG §5 asks, by up to six CPU workers beside the GPU. The inner loop is C ([`_trace.c`](_trace.c), compiled on first use; `python topo.py` holds it to the Python version). Runs made before 20:20 EST on 2026-12-10 have 0.25 τ0 and are smoke.
+- **After a knot unties, `dmin`, `Wr` and `adet` are fragile.** A 0.14 % change of size flips which fragments count as closed lines, and with them `dmin` and `Wr` by order one (next section). Do not read a p–n effect from them there.
 - **`tail`** is the share of enstrophy beyond 0.8 k_max. It is the resolution indicator at every level; k_max η means nothing where the viscosity is throttled to zero.
 - **M2, M3.** The variable viscosity is explicit in time. GOVERNING suggests its mean in the integrating factor, but the two parts cancel in the inviscid core and cost 4 % of the energy loss in the first 0.4 τ0.
-- **Bundle core (R2, `X_tw`, `X_oval`).** 12 outer strands instead of GOVERNING's 6, with the same total circulation and the same mean profile. With 6 the bundle closes only at multiples of 1/6 turn, and `X_tw` on the neutron rounds back to its own linking number. The profile is within 5.6 % of the Gaussian (asked: 5 %).
+- **Bundle core (R2, `X_tw`, `X_oval`).** 12 outer strands, by amendment [A-004](PREREG-AMENDMENTS.md). With six strands and half-integer closure the swapped twists round to each knot's own linking number, so `X_tw` was the same initial condition as `bundle`. (An earlier version of this file blamed closure at 1/6 turn. That was wrong.) The mean profile is within 5.6 % of the Gaussian; GOVERNING asks for 5 %.
+- **M3 is withheld from the loop.** Kinetic plus elastic energy closes to 1e-4. But at A1 the conformation tensor 1 + τ/μ_s loses positive definiteness from about 1 τ0 (`V_not_spd`: 4.9 fm³ at 2 τ0 on N 96, 2.1 fm³ on N 144), which the exact equations forbid. N 96 then blows up at 3.3 τ0. A2 stayed positive at every sample read up to 5 τ0 at N 96, a smoke test. A1 needs a log-conformation form (Fattal & Kupferman 2004) or more stress diffusion.
 - **Chaos pairs stay on one host.** Two GPUs round differently by about as much as the 1e-6 perturbation.

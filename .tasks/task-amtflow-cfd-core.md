@@ -1,7 +1,7 @@
 ---
 id: task-amtflow-cfd-core
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -15,4 +15,4 @@ Done when the benchmark receipts pass within published tolerances and the solver
 
 2026-12-10, worker: code, benchmark table and limits in [proto/amtflow/SOLVER.md](../proto/amtflow/SOLVER.md); receipts in `proto/amtflow/receipts/`. Taylor-Green Re 1600 passes at 384^3 (fails our 2 % L2 limit at 256^3, under-resolved); thin vortex rings pass in the 2 pi box; the trefoil unties into two unlinked loops at t' = 4.0. Throughput measured on both hosts. Marked gap: no native (c99) tier, so `ilk align proto/amtflow.ilk` fails; `proto/amtflow/check.py` runs the `\ev` lines on the torch tier instead.
 
-Open: the independent tracker check, `bench/trefoil.py --n 256`, runs detached on cake (log `~/ilk-lanes/amtflow/out/trefoil256.log`). Close this task when its receipt passes.
+The independent tracker check (N 256, cake) passes: one trefoil until t' = 3.8, then two unlinked loops from 4.6 to 8.0 (a stray open fragment joins them in the last sample).

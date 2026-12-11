@@ -33,7 +33,6 @@ import re
 import shutil
 import signal
 import sys
-import tempfile
 import time
 from pathlib import Path
 
@@ -48,16 +47,16 @@ import cores, measure as M, nucleon as NU, prov, solver as S, terms  # noqa: E40
 
 TAU0 = NU.TAU0
 PREREG_SHA = "94ca1d6c37fa28021dd3227bcb7df8248ca8ace9ab4d0ec88bfa197583245a55"
-AMENDMENTS = ["A-001", "A-002", "A-003"]
+AMENDMENTS = ["A-001", "A-002", "A-003", "A-004"]
 ID = re.compile(r"^(?P<ic>[A-Za-z0-9_]+)\.(?P<level>M0r\d+|M1b|M1|M2a|M2b|M3)\.(?P<reading>R[123])\.(?P<amp>A[12])"
                 r"\.N(?P<N>\d+)\.s(?P<seed>\d+)(?:\.(?P<variant>[A-Za-z0-9_:+.-]+))?$")
 SLICES = ["slice_eq", "slice_ax0", "slice_ax1", "slice_ax2", "slice_th0", "slice_th1", "slice_th2"]
-# u_trk is the velocity on 80^3 at every core sample: the tracker works on vorticity filtered at 0.7 sigma, which damps what
+# Core lines are traced at every diag sample, 0.05 tau0 (PREREG section 5). u_trk is the velocity on 80^3 every 0.25: the tracker works on vorticity filtered at 0.7 sigma, which damps what
 # 80^3 drops to 1e-3, so the tracking can be redone from disk. Crops at full resolution (w_core, ~20 MB each) are refine/hero
-CAD = dict(diag=0.05, core=0.25, hist=0.5, u_lo=1.0)                              # tau0
+CAD = dict(diag=0.05, core=0.05, trk=0.25, hist=0.5, u_lo=1.0)                              # tau0
 # per tier, on top of CAD. Probes ride on core samples: they need the current core line
 TIER = dict(sweep={}, refine=dict(w_core=0.5, slices=0.25, u_mid=0.5, tracers=0.1, probes=0.25, ckpt=10.0),
-            hero=dict(core=0.1, w_core=0.5, slices=0.1, tracers=0.05, probes=0.1, vid=0.1, stream=0.5, ckpt=5.0))
+            hero=dict(w_core=0.5, slices=0.1, tracers=0.05, probes=0.1, vid=0.1, stream=0.5, ckpt=5.0))
 
 
 def parse(rid):
@@ -145,9 +144,9 @@ class Run:
         G = NU.gamma(NU.M_N) if d["amp"] == "A1" else 2 * math.pi * NU.r_t(NU.M_N) * NU.VS
         self.w_ref = G / (math.pi * NU.r_t(NU.M_N) ** 2)
         self.model = terms.model(self.level, self.Gam, self.ic["M"])              # nu, terms, provenance
-        self.pool = cf.ProcessPoolExecutor(2, mp_context=__import__("multiprocessing").get_context("spawn"))
+        self.workers = max(2, min(6, (os.cpu_count() or 4) - 2))
+        self.pool = cf.ProcessPoolExecutor(self.workers, mp_context=__import__("multiprocessing").get_context("spawn"))
         self.jobs, self.rows = [], []                                             # core jobs in flight; diag rows waiting for them
-        self.scratch = tempfile.mkdtemp(prefix="amtflow-", dir="/dev/shm" if os.path.isdir("/dev/shm") else None)
         self.st = dict(next={}, E0=None, Eint=0.0, last=None, w0=None, dmin_ok=True, hist=[], t_first=None, t_untie=None, t_core=None,
                        t_rec=None, t_near=None, events=[], wall=0.0, dt_scale=1.0, gaps=[], knot0=None, gap_below=None, last_vals={})
         self.stopping = False
@@ -259,7 +258,7 @@ class Run:
                  units=dict(length="fm", speed="c", time="fm/c", solver="the solver runs in these units directly; box side = box_fm"),
                  numerics=dict(hist_edges="128 log bins over [1e-5, 10] x w_ref, w_ref = Gamma_n/(pi sigma_n^2) of the amplitude, so that all kinds share bins",
                                hist_w999="percentiles from 4096 log bins", hist_qr="asinh(Q/<S:S>), asinh(R/<S:S>^1.5) in 64 x 64 bins on [-8, 8]",
-                               core_cadence_tau0=self.tier["core"], core_values="diag rows between core samples hold NaN for the core-line scalars",
+                               core_cadence_tau0=self.tier["core"], core_values="traced at every diag row",
                                sh_w2="shells beyond box/2 see periodic images", tracer_step="Heun with tricubic Lagrange sampling",
                                perturbation="|k_i| <= 12 on every grid"))
         return p
@@ -298,20 +297,22 @@ class Run:
             return True
         return False
 
-    def sample(self, final=False):
+    def sample(self):
         f, g, w, st = self.flow, self.g, self.w, self.st
         t, step = float(f.t.max()), f.steps
         st["t"], st["step"] = t, step
         tt = t / TAU0
-        full = self.due("hist") or final
+        full = self.due("hist")
         v, H = self.meter.sample(f, nu_eff=self.model.nu_eff(f), full=full)
         st["centroid"] = self.meter.c.tolist()
         v.update(self.model.scalars(f, self.meter))
-        core = self.due("core") or final
+        core = self.due("core")
         row = dict(t=t, step=step, v=v, core=None)
         self.rows.append(row)
         if core:
             row["core"] = self.core_start(t, step)
+        trk, probe = self.due("trk"), "probes" in self.tier and self.due("probes")
+        if trk:
             self.put_lo("u_trk", 80, t, step)
         self.check(t, v)
         if full:
@@ -327,7 +328,7 @@ class Run:
         if "u_mid" in self.tier and self.due("u_mid"):
             self.put_lo("u_mid", 96, t, step)
         near = st["dmin_ok"] is False
-        if "w_core" in self.tier and (self.due("w_core") or (near and core)):
+        if "w_core" in self.tier and (self.due("w_core") or (near and trk)):
             self.put_crop(t, step)
         if "slices" in self.tier and self.due("slices"):
             self.put_slices(t, step)
@@ -337,22 +338,22 @@ class Run:
             self.put_vid(t, step)
         if "stream" in self.tier and self.due("stream"):
             self.put_stream(t, step)
-        self.drain(wait=final or "probes" in self.tier and core or len(self.jobs) > 2)
-        if "probes" in self.tier and core and self.last_line is not None:
+        self.drain(wait=probe or len(self.jobs) >= (2 * self.workers if g.N <= 256 else 3))
+        if probe and self.last_line is not None:
             self.put_probes(t, step)
-        if final:
-            u = g.phys(f.uh[:, :3])[0].cpu().numpy()
-            w.field("u_final", u, t=t, step=step, grid=ams.grid([g.N] * 3, spacing=g.dx, periodic=True, units="fm"), units="c", enc="f32")
 
     def core_start(self, t, step):
         """hand the core-scale filtered vorticity (and u) to a worker: filtering cancels the anti-parallel threads of a
         reconnection, so that the lines that remain are the tubes"""
         g, uh = self.g, self.flow.uh[:, :3]
-        p = os.path.join(self.scratch, f"{step}.npy")
         wf = g.curl(uh) * torch.exp(-g.k2 * (cores.FILTER * self.sig) ** 2 / 4)
-        np.save(p, np.concatenate([g.phys(q)[0].cpu().numpy() for q in (uh, g.curl(uh), wf)]).astype(np.float16 if self.w_line < 1e4 else np.float32))
+        m, f = cores.shared(None, g.N)
+        for i, q in enumerate((uh, g.curl(uh), wf)):
+            f[3 * i:3 * i + 3] = g.phys(q)[0].cpu().numpy()
+        del f
         sig_t = math.sqrt(self.sig ** 2 + 4 * self.model.nu_core * t)
-        j = self.pool.submit(cores.core_job, p, g.L, self.sig, self.Gam, self.meter.wc, sig_t)
+        j = self.pool.submit(cores.core_job_shared, m.name, g.N, g.L, self.sig, self.Gam, self.meter.wc, sig_t)
+        j.add_done_callback(lambda _, m=m: (m.close(), m.unlink()))
         self.jobs.append((t, step, j))
         return j
 
@@ -448,14 +449,15 @@ class Run:
         if v["div_rms"] > 1e-5:
             self.abort("divergence", div_rms=v["div_rms"], tol=1e-5)
         V = self.g.L ** 3
-        st["Eint"] = float(self.flow.dissipated(v["eps"] / V)) * V                # integrated by the solver, step by step
+        st["Eint"] = float(self.flow.dissipated(self.model.rate(self.flow, v["eps"], V))) * V                # integrated by the solver, step by step
+        E = v["E"] + v.get("E_elastic", 0.0)                                      # M3 stores energy in the stress, tr(tau)/2
         if st["E0"] is None:
-            st["E0"] = v["E"]
+            st["E0"] = E
         else:
-            lost = st["E0"] - v["E"]
+            lost = st["E0"] - E
             v["energy_budget_err"] = (lost - st["Eint"]) / max(st["Eint"], 1e-30)
-            if t > TAU0 and self.model.energy_closes and abs(v["energy_budget_err"]) > 0.01:
-                self.abort("energy balance dE/dt = -eps not closed to 1 %", err=v["energy_budget_err"], E0=st["E0"], E=v["E"], dissipated=st["Eint"])
+            if t > TAU0 and abs(v["energy_budget_err"]) > 0.01:
+                self.abort("energy balance dE/dt = -eps not closed to 1 %", err=v["energy_budget_err"], E0=st["E0"], E=E, dissipated=st["Eint"])
         if st["t_core"] is None and v["wmax"] < 0.1 * st["w0"]:
             st["t_core"] = t / TAU0
             st["events"].append(["core_loss", t / TAU0])
@@ -659,8 +661,9 @@ class Run:
             L = self.t_life()
             if L is not None and tt > L + 5 and not self.a.keep_going:
                 break
-        self.sample(final=True)
-        self.drain(wait=True)
+        self.drain(wait=True)                                                     # the horizon's own sample is already in
+        g = self.g
+        self.w.field("u_final", g.phys(f.uh[:, :3])[0].cpu().numpy(), t=st["t"], step=f.steps, grid=ams.grid([g.N] * 3, spacing=g.dx, periodic=True, units="fm"), units="c", enc="f32")
         st["wall"] = time.time() - self.w.t0
         self.w.close("ok", t_end_tau0=st["t"] / TAU0, t_life=self.t_life(), t_rec=st["t_rec"], t_untie=st["t_untie"], t_core=st["t_core"],
                      censored=self.t_life() is None, events=st["events"], wall_s=st["wall"], steps=f.steps)
@@ -682,7 +685,9 @@ def gpu_lock(dev):
     fcntl.flock(_LOCK[0], fcntl.LOCK_EX)
 
 
-CAPS = [f"level:{x}" for x in ("M0r500", "M0r2000", "M1", "M1b", "M2a", "M2b", "M3")] + ["reading:R2", "reading:R3", "amp:A2"]
+# M3 is withheld from the loop (2026-12-10): its energy ledger closes to 1e-4, but at A1 the Maxwell stress loses positive
+# definiteness near 1 tau0 (V_not_spd), which the exact equations forbid, and N 96 then blows up. By hand it still runs
+CAPS = [f"level:{x}" for x in ("M0r500", "M0r2000", "M1", "M1b", "M2a", "M2b")] + ["reading:R2", "reading:R3", "amp:A2"]
 
 
 def check_id(i):
@@ -777,7 +782,6 @@ def main():
     except Exception as e:
         r.status("failed", message=repr(e), exit=1); raise
     finally:
-        shutil.rmtree(r.scratch, ignore_errors=True)
         r.pool.shutdown(wait=False, cancel_futures=True)
     sys.exit(code)
 

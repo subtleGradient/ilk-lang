@@ -22,3 +22,23 @@ All three entries below were written on 2026-12-10 while [GOVERNING.md](GOVERNIN
 - **After:** the default `n` and `p` have one circular Gaussian core with no internal twist (his leading order). `X_tw` and `X_oval` are run on the 7-filament bundle core (GOVERNING §4), each kind with its own value and with the other's, and are compared bundle against bundle. The thresholds and the attribution rule are unchanged.
 - **Reason:** a single axisymmetric core cannot carry a twist or an ellipticity.
 - **Errata, sources only:** the closure values of η̄ are at NG l.657 (PREREG says l.660); the lobe cosines are at CM l.975–992 (PREREG says l.981–992); the landmark and curve tables are at NG l.296–312 and l.358–375.
+
+## A-004 (2026-12-10, about 20:20 EST): the bundle core's ring has 12 strands, so that `X_tw` can exchange his twists
+
+- **Before** (A-003, with GOVERNING §4): the bundle core has 7 filaments, one central and six at σ/√2, each Γ/7. The half-integer linking closes because the six are two-fold symmetric.
+- **After:** one central filament of Γ/7 and twelve at σ/√2, each Γ/14. The ring's circulation, its radius and the mean profile are unchanged. It applies to every bundle core: R2, `bundle`, `X_tw` and `X_oval`. Comparisons stay bundle against bundle, at 12 strands on both sides. The thresholds and the attribution rule are unchanged.
+- **Reason, geometric:** the twist is Tw = Lk − Wr, the writhe is fixed by the centre line, and Lk must be a multiple of 1/m for a ring that closes m-fold.
+  - Asked: Tw = −0.0995 for his neutron and +0.1447 for his proton. `X_tw` exchanges them, so it needs Lk = −3.9005 + 0.1447 = −3.7558 on the neutron's curve and −3.6447 − 0.0995 = −3.7442 on the proton's.
+  - Half-integer closure rounds these to −4.0 and −3.5, which are the knots' own values. `X_tw` is then the same initial condition as `bundle`, bit for bit, whatever the flow does.
+  - Six strands closing at 1/6 reach Tw = +0.067 and −0.022, less than half of what is asked.
+  - Twelve strands closing at 1/12 reach +0.1505 and −0.1053, within 0.006 turns. Twelve is the smallest multiple of six that does.
+- **What had been seen when the change was made:** it was made at about 19:20 EST, while checking on the CPU that every planned run id builds. That check printed the same Lk for `n:bundle` and `n:X_tw`. By then one campaign run had been looked at, to 3 τ0: `n`, seed 1, primary stratum, with the single Gaussian core (besides smoke runs of at most 2 τ0, also single-core). No run with a bundle core existed at any strand count, so no flow outcome of `X_tw` could have been seen. This entry was written afterwards, when all five seed-1 runs had been seen (none with a bundle core).
+- **Check at t = 0** (`bench/bundle_closure.py`, `receipts/bundle-closure.json`, float64, no flow computed):
+
+  | Ring | Knot | Tw own → swapped | Vorticity changed by (relative L2) | Helicity changed by |
+  |---|---|---|---|---|
+  | 6, half-integer closure | n, p | no change | 0 exactly | 0 |
+  | 12 | n | −0.0995 → +0.1505 | 0.92 % | +0.125 Γ² |
+  | 12 | p | +0.1447 → −0.1053 | 0.92 % | −0.121 Γ² |
+
+- **Limits, stated before any bundle run.** The swapped initial conditions do differ, far above round-off. But the difference in vorticity misses the 1 % we had set for this check just before running it, so its receipt says `passed: false`; the bar was not moved. Going from 6 to 12 strands at the same twist changes the vorticity by as much (0.84 % and 0.93 %). `X_tw` is therefore a small perturbation in this representation, and a null result for it would say little about a thicker or more strongly wound ribbon.

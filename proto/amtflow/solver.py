@@ -189,6 +189,10 @@ class Flow:
         self.steps, self.w_max = 0, None
         self.diss, self._pend = torch.zeros_like(self.t), None      # energy dissipated per unit volume so far; last step's (dt, rate)
 
+    def extra_rate(self):
+        """energy lost per unit volume and time beyond viscosity (a state that stores energy elsewhere overrides this)"""
+        return 0.0
+
     def inner(self, a, b):
         """volume mean of a.b over the first three components, from compact spectra: [B, 1, 1, 1, 1]"""
         a, b = a[:, :3], b[:, :3]
@@ -242,7 +246,7 @@ class Flow:
         E = torch.exp(-self.decay * dt / 2)
         k = self.nonlin(uh, uw)
         del uw
-        rate = self.inner(uh, self.decay[:, :3] * uh[:, :3]) + sum(getattr(T, "power", 0.0) for T in self.terms)
+        rate = self.inner(uh, self.decay[:, :3] * uh[:, :3]) + sum(getattr(T, "power", 0.0) for T in self.terms) + self.extra_rate()
         if self._pend is not None:
             self.diss = self.dissipated(rate)
         self._pend = (dt, rate)

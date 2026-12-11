@@ -51,10 +51,70 @@ def _ridge(w, p, d, dx, h, iters=1):
     return p, d, m[0]
 
 
+def _follow(w, p, d, dx, h, ds, L, stop, lag, cap):
+    """one line from p along d: X [n+1, 3], |w| on it, and the index it closed on (-1: open)"""
+    p, d, m = _ridge(w, p, d, dx, h, 6)
+    X, D, M = np.empty((cap + 1, 3)), np.empty((cap + 1, 3)), [m]
+    X[0], D[0] = p, d
+    for n in range(1, cap + 1):
+        p, d, m = _ridge(w, p + ds * d, d, dx, h)
+        X[n], D[n] = p, d
+        M.append(m)
+        if not m >= stop:
+            break
+        if n > lag:
+            e = X[: n - lag] - p
+            e -= L * np.round(e / L)
+            r2 = (e ** 2).sum(1)
+            j = int(r2.argmin())
+            if r2[j] < (1.2 * dx) ** 2 and D[j] @ d > 0.6:
+                return X[: n + 1], np.array(M), j
+    return X[: n + 1], np.array(M), -1
+
+
+def _native():
+    """_trace.c, compiled once per source into ~/.cache (None without a C compiler: the Python loop serves)"""
+    global _LIB
+    if _LIB is False:
+        import ctypes, hashlib, os, subprocess, tempfile
+        from pathlib import Path
+        _LIB = None
+        src = Path(__file__).with_name("_trace.c")
+        try:
+            d = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "amtflow"
+            d.mkdir(parents=True, exist_ok=True)
+            so = d / f"trace-{hashlib.sha256(src.read_bytes()).hexdigest()[:16]}.so"
+            if not so.exists():
+                t = tempfile.mktemp(dir=d)
+                subprocess.run(["cc", "-O2", "-D_GNU_SOURCE", "-shared", "-fPIC", "-o", t, str(src), "-lm"], check=True, capture_output=True)
+                os.replace(t, so)
+            f = ctypes.CDLL(str(so)).amtflow_follow
+            P, dd, l = ctypes.c_void_p, ctypes.c_double, ctypes.c_long
+            f.argtypes, f.restype = [P, l, dd, dd, dd, dd, dd, l, l, P, P, P, P, P, P], l
+            _LIB = f
+        except (OSError, subprocess.CalledProcessError):
+            pass
+    return _LIB
+
+
+_LIB = False
+
+
+def follow(w, p, d, dx, h, ds, L, stop, lag, cap):
+    f = _native()
+    if f is None:
+        return _follow(w, p, d, dx, h, ds, L, stop, lag, cap)
+    w = np.ascontiguousarray(w, np.float32)
+    X, D, M, st = np.empty((cap + 1, 3)), np.empty((cap + 1, 3)), np.empty(cap + 1), np.zeros(1, np.int64)
+    p, d = np.array(p, np.float64), np.array(d, np.float64)
+    n = f(w.ctypes.data, w.shape[1], dx, h, ds, L, stop, lag, cap, p.ctypes.data, d.ctypes.data, X.ctypes.data, D.ctypes.data, M.ctypes.data, st.ctypes.data)
+    return X[: n + 1].copy(), M[: n + 1].copy(), int(st[0])
+
+
 def trace_cores(w, L, frac=0.3, core=None, ref=None, max_lines=12):
     """closed (or open) core lines where |w| > frac * ref (default: the field's maximum). `core`: the core radius used to
     mark what a line already covers (default 3 cells). Each: dict(X [n,3] unwrapped, closed, winding, w_mean, w_min)"""
-    w = np.asarray(w, np.float32)
+    w = np.ascontiguousarray(w, np.float32)
     N = w.shape[1]
     dx, mag = L / N, np.sqrt((w ** 2).sum(0))
     thr = frac * (ref if ref else mag.max())
@@ -67,31 +127,15 @@ def trace_cores(w, L, frac=0.3, core=None, ref=None, max_lines=12):
     free, lines = mag.copy(), []
     lag = int(np.ceil(6 * core / ds))
     cap = int(60 * L / ds / 4)
+    cand = np.flatnonzero(free >= thr)                             # where a line may start; shrinks as lines are marked
     for _ in range(8 * max_lines):
-        i = np.unravel_index(free.argmax(), free.shape)
-        if free[i] < thr or len(lines) >= max_lines:
+        fc = free.ravel()[cand]
+        cand, fc = cand[fc > 0], fc[fc > 0]
+        if not len(cand) or len(lines) >= max_lines:
             break
-        p = np.array(i) * dx
-        d = w[(slice(None),) + i] / mag[i]
-        p, d, m = _ridge(w, p, d, dx, h, 6)
-        P, M, closed, start = [p], [m], False, 0
-        arr = np.empty((cap + 1, 3)); arr[0] = p
-        D = np.empty((cap + 1, 3)); D[0] = d
-        for n in range(1, cap + 1):
-            p, d, m = _ridge(w, p + ds * d, d, dx, h)
-            arr[n], D[n] = p, d
-            M.append(m)
-            if m < 0.35 * thr:
-                break
-            if n > lag:
-                e = arr[: n - lag] - p
-                e -= L * np.round(e / L)
-                r2 = (e ** 2).sum(1)
-                j = int(r2.argmin())
-                if r2[j] < (1.2 * dx) ** 2 and D[j] @ d > 0.6:
-                    closed, start = True, j
-                    break
-        X = arr[: n + 1]
+        i = np.unravel_index(cand[fc.argmax()], free.shape)
+        X, M, start = follow(w, np.array(i) * dx, w[(slice(None),) + i] / mag[i], dx, h, ds, L, 0.35 * thr, lag, cap)
+        closed, start = start >= 0, max(start, 0)
         c = (np.round(X / dx).astype(int)[:, None] + ball[None]).reshape(-1, 3) % N
         free[c[:, 0], c[:, 1], c[:, 2]] = 0
         free[i] = 0
@@ -249,3 +293,13 @@ if __name__ == "__main__":
            round(abs(linking(ring, link2)), 3), round(writhe(ring), 6), round(writhe(torus_knot()), 3), round(writhe(torus_knot(mirror=True)), 3)]
     print("det trefoil, ring, figure-8, T(2,5); link; writhes:", got)
     assert got[:4] == [3, 1, 5, 5] and got[4] == 1 and got[5] == 0 and abs(got[6] + got[7]) < 1e-9 and abs(got[6]) > 3
+    # the C loop against the Python one, on a smooth knotted tube
+    g = np.indices((48, 48, 48)).reshape(3, -1).T * (4.0 / 48)
+    K = torus_knot(n=400, R=0.9, r=0.45) + 2.0
+    T = np.roll(K, -1, 0) - np.roll(K, 1, 0)
+    W = sum(np.exp(-((g - k) ** 2).sum(1) / 0.04)[:, None] * t for k, t in zip(K, T)).T.reshape(3, 48, 48, 48).astype(np.float32)
+    i = np.unravel_index((W ** 2).sum(0).argmax(), (48,) * 3)
+    q = (W, np.array(i) / 12.0, W[(slice(None),) + i] / np.linalg.norm(W[(slice(None),) + i]), 1 / 12.0, 0.05, 0.06, 4.0, 1e-3, 20, 2000)
+    (x, m, j), (y, n, k) = _follow(*q), follow(*q)
+    print("C tracer:", "compiled" if _native() else "NOT COMPILED", len(x), len(y), "closed on", j, k, "max difference", abs(x - y).max() if len(x) == len(y) else None)
+    assert _native() and len(x) == len(y) and j == k >= 0 and abs(x - y).max() < 1e-9 and abs(m - n).max() < 1e-9

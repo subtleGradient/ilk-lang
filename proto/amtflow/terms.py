@@ -66,6 +66,11 @@ class Throttle(S.Term):
 
 class MaxwellFlow(S.Flow):
     """state = u (3) + tau (xx, yy, zz, xy, xz, yz): d tau/dt = -u.grad tau + G tau + (G tau)^T + 2 mu S - tau/t_r + kappa lap tau"""
+    relax = 0.0
+
+    def extra_rate(self):
+        return self.relax
+
     IJ = [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2)]
 
     def nonlin(self, q, uw=None):
@@ -83,6 +88,8 @@ class MaxwellFlow(S.Flow):
             r = sum(G[i][m] * t(m, j) + G[j][m] * t(m, i) for m in range(3)) + MU_S * (G[i][j] + G[j][i])
             r = r - sum(u[:, m] * g.phys(1j * k[m] * th[:, n]) for m in range(3))
             out.append(g.compact(r))
+        # what relaxation takes from the elastic energy tr(tau)/2, per unit volume; stress diffusion has zero mean
+        self.relax = th[:, :3, 0, 0, 0].real.sum(1).reshape(-1, 1, 1, 1, 1) / (2 * T_R)
         f = torch.stack([sum(1j * k[j] * th[:, ix[(min(i, j), max(i, j))]] for j in range(3)) for i in range(3)], 1)
         return torch.cat([fu + g.project(f), torch.stack(out, 1)], 1)
 
@@ -110,7 +117,6 @@ class Model:
             self.prov = [dict(term="nu_eff = alpha_s nu_visc" + (" x beta" if share < 1 else ""), prov=self.throttle.prov, value=nv)]
             self.dt_note = f"; and the explicit viscous limit {Z}/(3 K^2 nu_visc) x cfl/0.5"
             if level == "M3":
-                self.energy_closes = False
                 self.prov.append(dict(term="upper-convected Maxwell stress", prov="tex CM l.829, NG l.406; numerics: beta = 0.1, stress diffusivity 1e-3 fm c; OURS: starts unstressed",
                                       mu_s=MU_S, t_r=T_R, beta=BETA, kappa=KAPPA))
         self.nu_core = 0.0 if self.throttle else self.nu                           # spreading rate used to size the core filter
@@ -130,6 +136,13 @@ class Model:
             self.throttle.wc = 0.05 * w0
             g = flow.g
             self._dt = Z / (3 * (g.K * g.k0) ** 2 * self.throttle.hi)
+
+    def rate(self, flow, eps, V):
+        """the total loss rate now, per unit volume: viscous, plus elastic relaxation at M3"""
+        x = eps / V
+        if self.level == "M3":
+            x = x + float(flow.uh[:, 3:6, 0, 0, 0].real.sum()) / (2 * T_R)
+        return x
 
     def nu_eff(self, flow):
         if not self.throttle:
@@ -158,6 +171,12 @@ class Model:
             g = flow.g
             T = g.phys(flow.uh[:, 3:])
             out.update(E_elastic=0.5 * float(T[:, :3].sum(1).mean()) * g.L ** 3, tau_max=float(T[:, :3].sum(1).max()))
+            # the conformation tensor 1 + tau/mu_s is positive definite in the exact equations (Hulsen 1990); losing that is
+            # how a Maxwell simulation goes wrong before it blows up
+            c = T[0] / MU_S
+            a, b, d, e, f, h = 1 + c[0], 1 + c[1], 1 + c[2], c[3], c[4], c[5]
+            m2, det = a * b - e * e, a * (b * d - h * h) - e * (e * d - h * f) + f * (e * h - b * f)
+            out.update(V_not_spd=float(((a <= 0) | (m2 <= 0) | (det <= 0)).float().mean()) * g.L ** 3)
         return out
 
 
