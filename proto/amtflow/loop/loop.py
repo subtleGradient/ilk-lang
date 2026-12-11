@@ -249,6 +249,9 @@ class State:
     def queue_ids(self):
         return [it["run"] for it in self.queue()]
 
+    def parked_ids(self):
+        return [it["run"] for it in self.queue() if it.get("parked")]
+
     def result_ids(self):
         return sorted(self.results())
 
@@ -360,6 +363,9 @@ class Remote:
     def queue_ids(self):
         return self.call("queue", {})
 
+    def parked_ids(self):
+        return self.call("parked", {})
+
     def result_ids(self):
         return self.call("results", {})
 
@@ -386,6 +392,8 @@ def rpc(op):
         out = {"stop": (st.d / "STOP").exists(), "now": (st.d / "STOP-NOW").exists()}
     elif op == "queue":
         out = [it["run"] for it in st.queue()]
+    elif op == "parked":
+        out = [it["run"] for it in st.queue() if it.get("parked")]
     elif op == "results":
         out = sorted(st.results())
     elif op == "adopt_claim":
@@ -477,6 +485,7 @@ class Driver:
             return
         q = set(self.st.queue_ids())
         res = set(self.st.result_ids())
+        parked = set(self.st.parked_ids())             # parked for scheduling: the queue brings them back, not adoption
         for d in sorted((self.D / "streams").iterdir()):
             if not (d / "run.json").is_file() or d.name in res:
                 continue
@@ -505,7 +514,7 @@ class Driver:
                                         "commit": run.meta.get("provenance", {}).get("git_commit"),
                                         "reason": hs.get("message"), "receipt": hs.get("receipt")})
                 self.log(f"adopted aborted run {d.name} (receipt kept)")
-            elif not run.end and d.name not in self.ext_held and now() - hs.get("heartbeat", 0) > 600 \
+            elif not run.end and d.name not in self.ext_held and d.name not in parked and now() - hs.get("heartbeat", 0) > 600 \
                     and self.st.adopt_claim(d.name, self.host):
                 self.log(f"adopted unfinished run {d.name}: resumes here")
 

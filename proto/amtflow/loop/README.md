@@ -13,6 +13,7 @@ proto/amtflow/loop/launch.sh          # (re)start both drivers; idempotent. THE 
 proto/amtflow/loop/launch.sh --plan   # rewrite the queue from PLAN first (claims, results and refinements kept)
 ssh tom@tosh 'cd ~/amtflow-loop/current && python3 proto/amtflow/loop/loop.py stop'        # finish the current run, exit
 ssh tom@tosh 'cd ~/amtflow-loop/current && python3 proto/amtflow/loop/loop.py stop --now'  # SIGTERM runs: they checkpoint
+ssh tom@tosh 'cd ~/amtflow-loop/current && python3 proto/amtflow/loop/loop.py park RUN'  # to the end; then SIGTERM its runner pid (not its group)
 proto/amtflow/loop/deploy.sh [COMMIT] # put a commit's code on both hosts (~/amtflow-loop/current); stop, then launch
 ```
 
