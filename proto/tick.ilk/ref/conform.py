@@ -158,7 +158,10 @@ def run(addr, conns, duration, until=None, tick=None):
     50 ms (to start more connections, check a condition)."""
     sel = selectors.DefaultSelector()
     t0 = time.monotonic()
-    todo = sorted(range(len(conns)), key=lambda i: conns[i].start)
+    for c in conns:                       # connections already open from an earlier run keep reading here
+        if c.sock is not None and not c.ended and c.read:
+            sel.register(c.sock, selectors.EVENT_READ, c)
+    todo = sorted((i for i, c in enumerate(conns) if c.sock is None and not c.ended), key=lambda i: conns[i].start)
     nxt = 0
     while True:
         now = time.monotonic() - t0
@@ -515,8 +518,7 @@ def check_cap(addr, rep, opts):
     bad = []
     if extra.data or not extra.ended:
         bad.append(f"client {cap + 1}: {len(extra.data)} bytes, end {extra.ended}")
-    conns[0].sock.close()
-    conns[0].ended = ("closed-by-us", time.monotonic())
+    close_all(conns[:1])
     later = Conn([(1.5, BROWSER_REQ)])
     run(addr, conns[1:] + [later], 4.0)
     ok, why, ups = wire_ok(later, SERVE)
