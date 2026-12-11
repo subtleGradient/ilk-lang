@@ -612,12 +612,12 @@ class Driver:
 
     def set_aside(self, run):
         """Move an earlier copy of RUN (smoke, another solver, a fresh start) out of the way, keeping it."""
-        dst = self.D / "superseded" / f"{run}.{int(now())}"
+        dst = self.D / "superseded" / f"{run}.{int(now())}.{os.getpid()}.{int(now() * 1000) % 1000}"
         moved = []
         for src in (self.D / "streams" / run, self.D / "ckpt" / run, self.D / "status" / f"{run}.json"):
             if src.exists():
                 dst.mkdir(parents=True, exist_ok=True)
-                os.replace(src, dst / src.name)
+                shutil.move(str(src), str(dst / src.name))
                 moved.append(src.parent.name)
         if moved:
             self.log(f"{run}: earlier copy set aside in {dst} ({', '.join(moved)})")
