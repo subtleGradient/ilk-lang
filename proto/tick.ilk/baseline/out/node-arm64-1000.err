@@ -1,0 +1,4 @@
+ramp done: 1000 open, 1000 streaming, 0 failed; window opens in 0.99s
+N=1000 streaming=1000 failed=0 (refused 0 timeout 0 [in connect 0, awaiting headers 0] addr 0 emfile 0 other 0) dropped=0 short=0
+updates/client min 10 avg 10.00 max 10 (want 10); lateness ms p50 61.65 p90 146.25 p99 199.55 p99.9 210.25 max 211.46 (min 5.44)
+server cpu -1.0% rss 0 kB (idle 0, peak 0, hwm 0); gen cpu 0.1% busy_max 0.0 ms; verdict INTACT-BUT-LATE
