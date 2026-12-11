@@ -417,6 +417,27 @@ class WithoutLean(Base):
         fx.edit("laws/f.ratify/judge.toml", lambda t: t.replace('"deepseek-fx"', '"gemini-fx"').replace('"deepseek"', '"google"'))
         self.assertEqual(ratify.check_artifacts(fx.ctx())["G6"].state, "same-family")
 
+    def test_a_record_made_where_an_anchor_was_unreadable_holds_where_it_is_readable(self):
+        fx = self.fresh()                                # missing.bin (m:source.2) is absent where the gates ran
+        c = fx.ctx()
+        ok = {g["id"]: ratify.Verdict(g["id"] in ("G1", "G3"), [], "" if g["id"] in ("G1", "G3") else "missing") for g in c.gates}
+        ratify.record(c, False, ok, "")
+        self.assertEqual(fx.record()["unread"], ["anchor:m:source.2"])
+        self.assertEqual(fx.status()[0], "cross-checked")
+        (fx.pkg / "missing.bin").write_text("here it is\n")
+        self.assertEqual(fx.status()[0], "cross-checked")
+        (fx.pkg / "up.txt").write_text("changed\n")      # an anchor the run did read
+        self.assertEqual(fx.status()[0], "draft")
+
+    def test_reach_source_must_name_a_rank2_file_and_its_functions(self):
+        for src, needle in (('anchor = "m:ref:ref.py"\nfunctions = ["gone"]', "m:ref:ref.py has no function gone"),
+                            ('anchor = "m:spec"', "anchor m:spec is not a rank-2 .py anchor")):
+            fx = self.fresh()
+            fx.edit("laws/f.ratify/reach.toml", lambda t, s=src: t + f"\n[[source]]\n{s}\n")
+            v = ratify.Verdict(True)
+            ratify.reach(fx.ctx(), v)
+            self.refuses(v, needle)
+
     def test_sessions_must_differ(self):
         fx = self.fresh()
         fx.edit("laws/f.ratify/redteam.toml", lambda t: t.replace("s-e", "s-a"))
@@ -521,6 +542,37 @@ class TableAndMachinery(unittest.TestCase):
         self.assertTrue({"cmp0", "andor", "drop0", "drop1", "inc", "dec", "swap"} <= set(kinds), kinds)
         for k, kind, *_x in ratify.py_sites(ast.parse(src)):
             compile(ratify.py_mutant(src, k, kind), "m", "exec")
+
+    def test_python_mutants_of_numpy_and_or(self):
+        """NumPy writes ∧ ∨ as & |: they are swapped, and each operand of a chain is dropped once."""
+        src = "def f(a, b, c):\n    return (a | b | c) & 6\n"
+        sites = ratify.py_sites(ast.parse(src))
+        got = {}
+        for k, kind, *_x in sites:
+            ns = {}
+            exec(ratify.py_mutant(src, k, kind), ns)    # noqa: S102 - our own source
+            got.setdefault(kind.rstrip("01"), set()).add(ns["f"](1, 2, 4))
+        self.assertEqual([k for _n, k, *_x in sites].count("bitandor"), 3)
+        ns = {}
+        exec(src, ns)                                   # noqa: S102
+        self.assertEqual(ns["f"](1, 2, 4), 6)
+        self.assertEqual(got["bitdrop"], {6, 2, 4, 7})  # drop 6 -> 7 · drop c -> 2 · drop a -> 6 · drop b -> 4 · drop the chain -> 6
+
+    def test_chosen_functions_bring_nested_ones_and_the_constants_they_read(self):
+        src = ("A, WIN, B = 1, 64, 2\nTWICE = WIN * 2\nOTHER = 5\n\n\ndef outer():\n    k = 7\n\n    def inner(x):\n"
+               "        return x < TWICE\n    return inner\n")
+        tree = ast.parse(src)
+        self.assertEqual(ratify.py_chosen(tree, ["inner", "nope"])[:2], (["nope"], ["TWICE", "WIN"]))
+        lines = {(line, kind) for _k, kind, line, _c in ratify.py_sites(tree, ["inner"])}
+        self.assertEqual(lines, {(1, "inc"), (1, "dec"), (2, "inc"), (2, "dec"), (10, "cmp0")})
+        self.assertEqual(len([s for s in ratify.py_sites(tree, ["inner"]) if s[2] == 1]), 2)    # 64, not 1 or 2
+
+    def test_an_anchor_the_recording_host_could_not_read_does_not_stale_its_record(self):
+        lines = {"anchor:a": "  anchor:a", "anchor:b": "ff  anchor:b", "laws/f": "ee  laws/f"}
+        here = {"anchor:a": "dd  anchor:a", "anchor:b": "ff  anchor:b", "laws/f": "ee  laws/f"}
+        self.assertEqual(ratify.unread_anchors(lines), ["anchor:a"])
+        self.assertEqual(ratify.as_read_by(here, ["anchor:a"]), lines)
+        self.assertNotEqual(ratify.as_read_by({**here, "anchor:b": "00  anchor:b"}, ["anchor:a"]), lines)
 
     def test_procedure_hashes_from_the_log(self):
         h = ratify.procedure_hashes(LIVE_PROCEDURE.parent / "RATIFY-LOG.md", ratify.load_settings()["version"])
