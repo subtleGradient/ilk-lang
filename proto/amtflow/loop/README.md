@@ -50,6 +50,10 @@ start, in `DATA/loop/deadline-HOST.json`) survives restarts.
   4. R2 (A1) at 144 and 192;
   5. seeds 3–7 at 192.
 
+  Measured on tosh, 2026-12-10: a hero run at N 256 takes about 11.5 min and stores 2.6–3.2 GB, plus a 116 MB
+  checkpoint. A test video of p and n side by side, rendered on tosh from the stored `vid` |ω| planes, encoded
+  with ffmpeg (38 frames) and then deleted, worked.
+
   Then the rest, on either host: ladder axes, M2b, R2 A2, his levels, R3, t25. M3 is out for the night.
   `X_tw`/`X_oval` carry the 0.92 % note (A-004).
 - **One solver version per comparison:** `deploy.sh` writes `ACCEPT_COMMITS`, every commit since the solver's
