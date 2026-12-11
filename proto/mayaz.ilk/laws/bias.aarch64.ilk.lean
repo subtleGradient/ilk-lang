@@ -5,13 +5,15 @@
 ratification procedure v2 ("Clauses": `law_<T>`). `ilk prove` splices it after the cell's words, inside the law's
 namespace. It is the only law text that names a machine model. Draft: nothing here is ratified.
 
-**Today it claims the footprint and the return (verdict L1) only.** The functional law (`functional`, L4) is not a
-conjunct yet; [task-lawdd-bias-functional] adds it, which the procedure counts as a strengthening.
+It claims all three shapes of the run that returns: `footprint` (verdict L1), `functional` (L4) and `returns`.
+The `functional` conjunct was added on 2026-12-11 by [task-lawdd-bias-functional], which the procedure counts as a
+strengthening.
 
 The binding, as the generated `ilk.h` passes the arguments (AAPCS64):
 `bg bl posA segA L Lq ld` are `x0 … x6` at entry, read as unsigned 64-bit numbers; `sp` is SP at entry; `pos i` is the
-little-endian i32 at `posA + 4·i` in the entry memory, read as a signed number; memory before and after is the entry
-and exit states' bytes; `reads`/`writes` are the bytes of the data accesses the run reported (not instruction fetches).
+little-endian i32 at `posA + 4·i` in the entry memory, read as a signed number, and `seg i` the same at
+`segA + 4·i`; `word a` is the little-endian 32-bit word at `a` in the exit memory; memory before and after is the
+entry and exit states' bytes; `reads`/`writes` are the bytes of the data accesses the run reported (not instruction fetches).
 
 The statement says the call returns: for every entry state that meets the precondition there IS a run that reaches
 the return address, and the laws hold of it. A statement about "every run that returns" alone would also be true of a
@@ -37,6 +39,7 @@ def law_aarch64 : Prop :=
     let ld := (s₀.xn 6).toNat
     let sp := s₀.sp.toNat
     let pos : Nat → Int := fun i => (s₀.wordAt (posA + 4 * i)).toInt
+    let seg : Nat → Int := fun i => (s₀.wordAt (segA + 4 * i)).toInt
     s₀.pc = base →
     pre bg bl posA segA L Lq ld pos →
     pre_aarch64 bg bl posA segA L Lq ld sp →
@@ -44,4 +47,5 @@ def law_aarch64 : Prop :=
     ∃ (n : Nat) (s₁ : State) (log : List Access),
       Returns { base := base, code := Cell.MayazBiasAarch64.words, allow := allowAll } s₀ n s₁ log ∧
       footprint bg bl posA segA L Lq ld sp (8 * Lq) (loaded log) (stored log) s₀.byteAt s₁.byteAt ∧
+      functional bg bl L Lq ld pos seg s₁.wordAt ∧
       returns s₀.xn s₁.xn s₀.dn s₁.dn sp s₁.sp.toNat s₁.pc.toNat

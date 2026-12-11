@@ -970,6 +970,61 @@ theorem wbool_iff (pm pj : BitVec 32) (hm0 : 0 ≤ pm.toInt) (hm1 : pm.toInt < 2
   · omega
   · omega
 
+-- Local mask: the machine's Boolean is `near`.
+theorem lbool_iff (sm sj pm pj : BitVec 32) (m j : Nat) (hm : m < 2 ^ 32) (hj : j < 2 ^ 32) (S P : Nat → Int)
+    (hSm : S m = sm.toInt) (hSj : S j = sj.toInt) (hPm : P m = pm.toInt) (hPj : P j = pj.toInt)
+    (hm0 : 0 ≤ pm.toInt) (hm1 : pm.toInt < 2 ^ 30) (hj0 : 0 ≤ pj.toInt) (hj1 : pj.toInt < 2 ^ 30) :
+    (((decide ((64#32).toInt ≥ (BitVec.ofNat 32 (pj - pm).toInt.natAbs).toInt) ||
+        decide (BitVec.ofNat 32 j = BitVec.ofNat 32 m)) &&
+      ((((decide (sj.toInt = 0) || decide (sj = sm)) || decide (sm = 0#32)) && decide (sj.toInt ≥ 0) &&
+        !decide (sm.toInt < 0)) || decide (BitVec.ofNat 32 j = BitVec.ofNat 32 m))) = true) = near P S m j := by
+  have hB := gbool_iff sm sj m j hm hj S hSm hSj
+  have hW := wbool_iff pm pj hm0 hm1 hj0 hj1
+  have hE : (decide (BitVec.ofNat 32 j = BitVec.ofNat 32 m) = true) = (m = j) :=
+    (decide_eq_true_eq).trans (lane_eq_iff hm hj)
+  simp only [near, win, hPm, hPj]
+  refine (Bool.and_eq_true _ _).trans ?_
+  refine (congr (congrArg And ((Bool.or_eq_true _ _).trans (congr (congrArg Or hW) hE))) hB).trans
+    (propext and_comm)
+
+theorem gcell_spec (sm sj : BitVec 32) (m j : Nat) (hm : m < 2 ^ 32) (hj : j < 2 ^ 32) (S : Nat → Int)
+    (hSm : S m = sm.toInt) (hSj : S j = sj.toInt) :
+    gcell sm sj (BitVec.ofNat 32 j) (BitVec.ofNat 32 m) = maskWord (sees S m j) := by
+  simp only [gcell_eq, gbool_iff sm sj m j hm hj S hSm hSj, maskWord, zero32, negInf32]
+
+theorem lcell_spec (sm sj pm pj : BitVec 32) (m j : Nat) (hm : m < 2 ^ 32) (hj : j < 2 ^ 32) (S P : Nat → Int)
+    (hSm : S m = sm.toInt) (hSj : S j = sj.toInt) (hPm : P m = pm.toInt) (hPj : P j = pj.toInt)
+    (hm0 : 0 ≤ pm.toInt) (hm1 : pm.toInt < 2 ^ 30) (hj0 : 0 ≤ pj.toInt) (hj1 : pj.toInt < 2 ^ 30) :
+    lcell sm sj pm pj (BitVec.ofNat 32 j) (BitVec.ofNat 32 m) = maskWord (near P S m j) := by
+  simp only [lcell_eq, lbool_iff sm sj pm pj m j hm hj S P hSm hSj hPm hPj hm0 hm1 hj0 hj1, maskWord, zero32,
+    negInf32]
+
+-- The padded copies, read as signed numbers, are the law's padded inputs.
+theorem padS_toInt (s₀ : State) (segA L k : Nat) (seg : Nat → Int)
+    (hsg : ∀ i, seg i = (s₀.wordAt (segA + 4 * i)).toInt) (hb : segA + 4 * L ≤ 2 ^ 64) :
+    padSeg seg L k = (padS s₀.mem segA L k).toInt := by
+  refine (Decidable.em (k < L)).elim (fun h ↦ ?_) (fun h ↦ ?_)
+  · simp only [padS, padSeg, h, ↓reduceIte, hsg k, wordAt_eq s₀ (segA + 4 * k) (by omega)]
+  · simp only [padS, padSeg, h, ↓reduceIte]
+    refine rfl
+
+theorem padP_toInt (s₀ : State) (posA L k : Nat) (pos : Nat → Int)
+    (hps : ∀ i, pos i = (s₀.wordAt (posA + 4 * i)).toInt) (hb : posA + 4 * L ≤ 2 ^ 64) :
+    padPos pos L k = (padP s₀.mem posA L k).toInt := by
+  refine (Decidable.em (k < L)).elim (fun h ↦ ?_) (fun h ↦ ?_)
+  · simp only [padP, padPos, h, ↓reduceIte, hps k, wordAt_eq s₀ (posA + 4 * k) (by omega)]
+  · simp only [padP, padPos, h, ↓reduceIte]
+    refine rfl
+
+theorem padPos_bound {pos : Nat → Int} {L : Nat} (h : ∀ i, i < L → 0 ≤ pos i ∧ pos i < 1073741824) (k : Nat) :
+    0 ≤ padPos pos L k ∧ padPos pos L k < 2 ^ 30 := by
+  refine (Decidable.em (k < L)).elim (fun hk ↦ ?_) (fun hk ↦ ?_)
+  · have hb := h k hk
+    simp only [padPos, hk, ↓reduceIte]
+    refine ⟨hb.1, by omega⟩
+  · simp only [padPos, hk, ↓reduceIte]
+    refine ⟨by omega, by omega⟩
+
 /-! ## From `okAccess` to the law's footprint -/
 
 theorem ok_load {bg bl posA segA L Lq ld sp : Nat} {acc : Access} {a : Nat} (hok : okAccess bg bl posA segA L Lq ld sp acc) (hst : acc.store = false)
@@ -1029,15 +1084,17 @@ theorem keeps_v : ∀ r, r < 16 → 8 ≤ r → keepsV (Cell.MayazBiasAarch64.wo
 
 /-! ## The law -/
 
-theorem bias_call (base : BitVec 64) (s₀ : State) (bg bl posA segA L Lq ld sp : Nat) (pos : Nat → Int)
+theorem bias_call (base : BitVec 64) (s₀ : State) (bg bl posA segA L Lq ld sp : Nat) (pos seg : Nat → Int)
     (h0 : (s₀.xn 0).toNat = bg) (h1 : (s₀.xn 1).toNat = bl) (h2 : (s₀.xn 2).toNat = posA)
     (h3 : (s₀.xn 3).toNat = segA) (h4 : (s₀.xn 4).toNat = L) (h5 : (s₀.xn 5).toNat = Lq)
-    (h6 : (s₀.xn 6).toNat = ld) (hsp : s₀.sp.toNat = sp) (hpc : s₀.pc = base)
-    (hpre : pre bg bl posA segA L Lq ld pos) (hpreT : pre_aarch64 bg bl posA segA L Lq ld sp)
+    (h6 : (s₀.xn 6).toNat = ld) (hsp : s₀.sp.toNat = sp)
+    (hps : ∀ i, pos i = (s₀.wordAt (posA + 4 * i)).toInt) (hsg : ∀ i, seg i = (s₀.wordAt (segA + 4 * i)).toInt)
+    (hpc : s₀.pc = base) (hpre : pre bg bl posA segA L Lq ld pos) (hpreT : pre_aarch64 bg bl posA segA L Lq ld sp)
     (hout : 4 * Cell.MayazBiasAarch64.words.length ≤ (s₀.xn 30 - base).toNat) :
     ∃ (n : Nat) (s₁ : State) (log : List Access),
       Returns (cellAt base) s₀ n s₁ log ∧
       footprint bg bl posA segA L Lq ld sp (8 * Lq) (loaded log) (stored log) s₀.byteAt s₁.byteAt ∧
+      functional bg bl L Lq ld pos seg s₁.wordAt ∧
       returns s₀.xn s₁.xn s₀.dn s₁.dn sp s₁.sp.toNat s₁.pc.toNat := by
   have ⟨qposb, qL, qld, _, _, _, _, qbg, qbl, qpos, qseg, dgl, _⟩ := hpre
   have ⟨q4, q4le, _, qsp, dsg, dsl, dsp, dss⟩ := hpreT
@@ -1055,7 +1112,22 @@ theorem bias_call (base : BitVec 64) (s₀ : State) (bg bl posA segA L Lq ld sp 
     refine hpc
   have ⟨n, s₁, log, hrun, hG, hrowm, hret, hsp1⟩ := bias_reaches hs hap hpc0 h0 h1 h2 h3 h4 h5 h6 hsp rfl
   have hRet : Returns (cellAt base) s₀ n s₁ log := returns_of_run hpc hrun hret (fetch_none_of_far hout)
-  refine ⟨n, s₁, log, hRet, ⟨fun a hl ↦ ?_, fun a hl ↦ ?_, fun a hn ↦ ?_⟩, ⟨congrArg BitVec.toNat hret, hsp1,
+  -- the functional law: each cell is `gcell`/`lcell` of the padded copies, and those are `maskBias`
+  have hfun : functional bg bl L Lq ld pos seg s₁.wordAt := fun m j hm hj ↦ by
+    have hc := hrowm.2 m j hm hj (Or.inl hm)
+    have hrow := row_bound (ld := ld) hm
+    have hSm := padS_toInt s₀ segA L m seg hsg qseg
+    have hSj := padS_toInt s₀ segA L j seg hsg qseg
+    have hPm := padP_toInt s₀ posA L m pos hps qpos
+    have hPj := padP_toInt s₀ posA L j pos hps qpos
+    have bm := padPos_bound qposb m
+    have bj := padPos_bound qposb j
+    refine ⟨(wordAt_eq s₁ _ (by omega)).trans (hc.1.trans
+        (gcell_spec _ _ m j (by omega) (by omega) (padSeg seg L) hSm hSj)),
+      (wordAt_eq s₁ _ (by omega)).trans (hc.2.trans
+        (lcell_spec _ _ _ _ m j (by omega) (by omega) (padSeg seg L) (padPos pos L) hSm hSj hPm hPj
+          (hPm ▸ bm.1) (hPm ▸ bm.2) (hPj ▸ bj.1) (hPj ▸ bj.2)))⟩
+  refine ⟨n, s₁, log, hRet, ⟨fun a hl ↦ ?_, fun a hl ↦ ?_, fun a hn ↦ ?_⟩, hfun, ⟨congrArg BitVec.toNat hret, hsp1,
     fun r h18 h30 ↦ ?_, fun r h8 h15 ↦ congrArg (BitVec.setWidth 64) (run_keepsV (keeps_v r (by omega) h8) hrun)⟩⟩
   · have ⟨ha, acc, hmem, hst, ht⟩ := hl
     refine ok_load (hG acc hmem) hst ha ht qsp
@@ -1071,4 +1143,5 @@ theorem bias_call (base : BitVec 64) (s₀ : State) (bg bl posA segA L Lq ld sp 
 
 theorem law_aarch64_proof : law_aarch64 :=
   fun base s₀ hpc hpre hpreT hout ↦
-    bias_call base s₀ _ _ _ _ _ _ _ _ _ rfl rfl rfl rfl rfl rfl rfl rfl hpc hpre hpreT hout
+    bias_call base s₀ _ _ _ _ _ _ _ _ _ _ rfl rfl rfl rfl rfl rfl rfl rfl (fun _ ↦ rfl) (fun _ ↦ rfl) hpc hpre hpreT
+      hout
