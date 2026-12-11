@@ -33,3 +33,4 @@ Write the formal law from this alone.
 ## Interface
 
 column bias(out bg: f32[Lq, ld]; out bl: f32[Lq, ld]; in pos: i32[L]; in seg: i32[L]; int L; int Lq; int ld)
+machine models (law_<T> binds the arguments to a run of the cell): aarch64: IlkLean.A64.Cell.MayazBiasAarch64

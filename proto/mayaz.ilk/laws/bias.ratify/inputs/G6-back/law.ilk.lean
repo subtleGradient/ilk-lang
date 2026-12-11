@@ -139,6 +139,9 @@ def pre_aarch64 (bg bl posA segA L Lq ld sp : Nat) : Prop :=
 
 
 
+
+
+
 def functional (bg bl L Lq ld : Nat) (pos seg : Nat → Int) (word : Nat → BitVec 32) : Prop :=
   ∀ m j, m < Lq → j < Lq →
     word (bg + 4 * (ld * m + j)) = maskBias pos seg L false m j ∧
@@ -190,3 +193,26 @@ def worked_example : Prop :=
      [o, o, X, X],
      [X, X, o, X],
      [X, X, X, o]]
+-- bias.aarch64.ilk.lean
+open IlkLean.A64
+
+
+def law_aarch64 : Prop :=
+  ∀ (base : BitVec 64) (s₀ : State),
+    let bg := (s₀.xn 0).toNat
+    let bl := (s₀.xn 1).toNat
+    let posA := (s₀.xn 2).toNat
+    let segA := (s₀.xn 3).toNat
+    let L := (s₀.xn 4).toNat
+    let Lq := (s₀.xn 5).toNat
+    let ld := (s₀.xn 6).toNat
+    let sp := s₀.sp.toNat
+    let pos : Nat → Int := fun i => (s₀.wordAt (posA + 4 * i)).toInt
+    s₀.pc = base →
+    pre bg bl posA segA L Lq ld pos →
+    pre_aarch64 bg bl posA segA L Lq ld sp →
+    4 * Cell.MayazBiasAarch64.words.length ≤ (s₀.xn 30 - base).toNat →
+    ∃ (n : Nat) (s₁ : State) (log : List Access),
+      Returns { base := base, code := Cell.MayazBiasAarch64.words, allow := allowAll } s₀ n s₁ log ∧
+      footprint bg bl posA segA L Lq ld sp (8 * Lq) (loaded log) (stored log) s₀.byteAt s₁.byteAt ∧
+      returns s₀.xn s₁.xn s₀.dn s₁.dn sp s₁.sp.toNat s₁.pc.toNat
