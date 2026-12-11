@@ -158,7 +158,11 @@ about `\ev`, which caught more than I expected.
   mutants are caught. That isn't blind evidence. `geglu`'s needs the tighter `\ev` below.
 - **Limits:** one model family wrote the cells, the tests and the mutants.
 
-### Proposed `\ev` (not adopted)
+### Proposed `\ev` (adopted later the same day)
+
+**Adopted 2026-12-11 by [task-ilk-softmax-sum](task-ilk-softmax-sum.md)**, with the `softmax` fix. Five columns as written below; `softmax` tighter than below, with one more line. Every tier on
+cake and tosh passes, and plain `ilk check` now catches 48 of the 48 blind mutants. The six `bounded` records were redone at the new tolerances. agx is still not run.
+The text below is as it was proposed.
 
 Every line passes on c99, aarch64 and metal (cake) and on c99, x86_64_v3 and vulkan (tosh), run by `ilk check`'s own code
 ([proposed_ev.py](../proto/notes/bounded-all/proposed_ev.py)). **Not run on agx**, which needs gold. They catch all four blind mutants that slip past today's `\ev`, and five of

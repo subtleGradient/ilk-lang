@@ -51,5 +51,8 @@ At least three of each eight were small numeric slips. Full table: [task-ilk-bou
 - **The tests found a real bug:** `softmax` itself breaks its law from 54 keys, by 11 times at 576. Trying to prove that law would have found it too, since no
   proof exists.
 
+**Later the same day** the tighter tolerances were adopted and `softmax` fixed: plain `ilk check` now catches all 48
+([evidence](../../.tasks/task-ilk-softmax-sum.md)).
+
 The decision stands. The bar gains a step: **measure the slack, and set each tolerance from the cell's measured error.** If a third kind of slip appears that
 neither tighter tolerances nor wider domains catch, reopen it.

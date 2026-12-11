@@ -1,4 +1,5 @@
 """proposed_ev: the \\ev lines proposed in .tasks/task-ilk-bounded-all.md, run without touching spec.ilk or the ledger.
+Kept as the record of that run: the lines were adopted on 2026-12-11, so its "keep" no longer means the line it meant then.
 
     tools/ilk-remote --no-merge cake -- ilk-python proto/notes/bounded-all/proposed_ev.py [COL...]     c99, aarch64, metal; and the mutants
     tools/ilk-remote --no-merge tosh -- ilk-python proto/notes/bounded-all/proposed_ev.py [COL...]     c99, x86_64_v3, vulkan
