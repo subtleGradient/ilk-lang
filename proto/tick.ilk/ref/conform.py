@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """conform: a black-box test of a `tick` server over TCP. Stdlib only.
 
-    python3 conform.py HOST:PORT [--only a,b] [--skip slow] [--cap N] [--many 2000] [--storm 4000]
+    python3 conform.py HOST:PORT [--nports P] [--only a,b] [--skip slow] [--cap N] [--many 2000] [--storm 4000]
                                  [--slow-limit 900] [--remote] [--json OUT]
 
 It does not trust the server and does not import its code. It knows only the laws (../laws/*.ilk.lean): the bytes of
@@ -155,7 +155,8 @@ class Conn:
 
 def run(addr, conns, duration, until=None, tick=None):
     """Drive every connection concurrently for `duration` seconds, or until `until()` is true. `tick()` runs about every
-    50 ms (to start more connections, check a condition)."""
+    50 ms (to start more connections, check a condition). `addr` is one address, or a list the connections take in turn
+    (the server's ports)."""
     sel = selectors.DefaultSelector()
     t0 = time.monotonic()
     for c in conns:                       # connections already open from an earlier run keep reading here
@@ -176,7 +177,7 @@ def run(addr, conns, duration, until=None, tick=None):
             s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
             s.settimeout(5)
             try:
-                s.connect(addr)
+                s.connect(addr[todo[nxt - 1] % len(addr)] if isinstance(addr, list) else addr)
             except OSError:
                 c.ended = ("connect-failed", time.monotonic())
                 s.close()
@@ -434,6 +435,7 @@ def check_many(addr, rep, opts):
     """M clients at once: every one gets head and then, tick by tick, the same chunk carrying the count M."""
     m = opts.many
     conns = [Conn([(0, BROWSER_REQ)], start=0.0005 * i) for i in range(m)]
+    addr = opts.addrs
     t_end = [None]
 
     def all_served():
@@ -442,13 +444,21 @@ def check_many(addr, rep, opts):
         return t_end[0] is not None and time.monotonic() > t_end[0] + 4.2
     run(addr, conns, 30.0, until=all_served)
     bad = []
-    seqs = []
+    seqs, arrivals = [], {}
     for c in conns:
         ok, why, ups = wire_ok(c, SERVE)
         if not ok or len(c.data) < len(HEAD):
             bad.append(why or "no head")
             continue
         seqs.append([(t, n) for t, n, off in ups if c.arrived_by(off) > t_end[0] + 1.2])
+        for t, n, off in ups:
+            if c.arrived_by(off) > t_end[0] + 1.2:
+                arrivals.setdefault(t, []).append(c.arrived_by(off))
+    # Timely (tested): the spread of one tick's arrivals, a lower bound on the lateness of its last client
+    spread_us = max((max(a) - min(a)) * 1e6 for a in arrivals.values()) if arrivals else None
+    bound_us = 50000 + m * 15
+    if spread_us is not None and spread_us > bound_us:
+        bad.append(f"one tick's chunks arrived {spread_us / 1000:.1f} ms apart, over Timely's {bound_us / 1000:.1f} ms")
     full = [s for s in seqs if s]
     counts = sorted({n for s in full for _, n in s})
     if not full or counts != [m]:
@@ -471,9 +481,10 @@ def check_many(addr, rep, opts):
         bad.append(f"after closing them, an observer counts {[u[1] for u in ups]}, want 1 each time")
     obs_close = [obs]
     close_all(obs_close)
-    rep.add("many", ["tickCount (exact)", "render once", "Wire", "served", "mustClose (hung up)"], not bad,
+    rep.add("many", ["tickCount (exact)", "render once", "Wire", "served", "mustClose (hung up)", "Timely (tested)"], not bad,
             "; ".join(bad[:3]) or f"{m} clients, each tick one chunk counting {m}",
-            served_in_s=round(t_end[0] - conns[0].t_connect, 2) if t_end[0] else None)
+            served_in_s=round(t_end[0] - conns[0].t_connect, 2) if t_end[0] else None,
+            tick_spread_ms=round(spread_us / 1000, 1) if spread_us is not None else None, timely_bound_ms=bound_us / 1000)
 
 
 def check_storm(addr, rep, opts):
@@ -491,7 +502,7 @@ def check_storm(addr, rep, opts):
                  3: [(0, req), (0.05, "close")], 4: [(0, req), (0.02, "rst")],
                  5: [(0, b"GET /nope HTTP/1.1\r\n\r\n")]}[kind]
         conns.append(Conn(sends, start=start, read=kind in (3, 5)))
-    run(addr, conns, 7.5)
+    run(opts.addrs, conns, 7.5)
     close_all(conns[1:])
     run(addr, [obs], A + 2.5)
     ok, why, ups = wire_ok(obs, SERVE)
@@ -514,6 +525,7 @@ def check_cap(addr, rep, opts):
     new one is served."""
     cap = opts.cap
     conns = [Conn([(0, BROWSER_REQ)], start=0.0005 * i) for i in range(cap)]
+    addr = opts.addrs
     run(addr, conns, 20, until=lambda: all(len(c.data) >= len(HEAD) for c in conns))
     extra = Conn([(0, BROWSER_REQ)])
     run(addr, conns + [extra], 2.5, until=lambda: extra.ended is not None)
@@ -569,6 +581,7 @@ CHECKS = {"page": check_page, "split": check_split, "404": check_not_found, "und
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("addr", help="HOST:PORT of the server under test")
+    ap.add_argument("--nports", type=int, default=1, help="the server listens on PORT .. PORT+P-1: spread many, storm and cap over them")
     ap.add_argument("--only", help="comma-separated checks: " + ",".join(CHECKS))
     ap.add_argument("--skip", default="", help="comma-separated checks to leave out")
     ap.add_argument("--cap", type=int, help="the server's client limit, when small enough to test (cap is skipped without it)")
@@ -582,6 +595,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     host, port = a.addr.rsplit(":", 1)
     addr = (host, int(port))
+    a.addrs = [(host, int(port) + i) for i in range(a.nports)]
     soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
     resource.setrlimit(resource.RLIMIT_NOFILE, (hard, hard))
     names = a.only.split(",") if a.only else [n for n in CHECKS if n != "cap" or a.cap]

@@ -7,16 +7,16 @@ here=$(cd "$(dirname "$0")" && pwd)
 out=${OUT:-$here/results}
 mkdir -p "$out"
 port=${PORT:-$((40000 + RANDOM % 20000))}   # not a fixed port: another lane on the host may load-test one
-cport=$((port + 1))
+cport=$((port + 8))
 python3 -I "$here/tick_ref.py" --port "$port" --host 127.0.0.1 >"$out/ref.log" 2>&1 &
 ref=$!
 python3 -I "$here/tick_ref.py" --port "$cport" --host 127.0.0.1 --cap 100 >"$out/ref-cap.log" 2>&1 &
 refcap=$!
 trap 'kill $ref $refcap 2>/dev/null' EXIT
 sleep 1
-python3 -I "$here/conform.py" "127.0.0.1:$port" --json "$out/conform.json" "$@"
+python3 -I "$here/conform.py" "127.0.0.1:$port" --nports 8 --json "$out/conform.json" "$@"
 rc=$?
-python3 -I "$here/conform.py" "127.0.0.1:$cport" --only cap --cap 100 --json "$out/conform-cap.json"
+python3 -I "$here/conform.py" "127.0.0.1:$cport" --nports 8 --only cap --cap 100 --json "$out/conform-cap.json"
 rc2=$?
 echo "conform_ref: main rc=$rc, cap rc=$rc2"
 exit $((rc | rc2))

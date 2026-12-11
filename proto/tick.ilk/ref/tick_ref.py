@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """tick's executable reference: the laws in ../laws/ as a running server. Stdlib only, Linux only (epoll, timerfd).
 
-    python3 tick_ref.py [--port 8080] [--cap N] [--trace FILE]
+    python3 tick_ref.py [--port 8080] [--nports 8] [--cap N] [--trace FILE]
 
-It is one event loop of the design `LoopLaw N exact` (../laws/loop.ilk.lean): a listener, an epoll instance and a timerfd,
+It is one event loop of the design `LoopLaw N exact` (../laws/loop.ilk.lean): a listener on each of `nports` ports from
+`port` (the law's `ports`: 8080-8087), an epoll instance and a timerfd,
 and per client only the parse state (k, h, n), its age in ticks and whether it is being served. The pure parts below
 (step, verdict, classify, render, HEAD, NOT_FOUND) are the definitions of ../laws/_tick.ilk.lean, line for line;
 ../ref/xcheck.py checks them against Lean's. The loop takes only steps `Tick.allowed` permits. `--trace FILE` writes each
@@ -149,23 +150,28 @@ class Client:
         self.sock, self.st, self.age, self.served = sock, START, 0, False
 
 
-def serve(port: int, cap: int = N, trace_path: str | None = None, host: str = "0.0.0.0") -> None:
-    lst = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    lst.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    lst.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, SNDBUF)
-    lst.bind((host, port))
-    lst.listen(BACKLOG)
-    lst.setblocking(False)
+def serve(port: int, cap: int = N, trace_path: str | None = None, host: str = "0.0.0.0", nports: int = 8) -> None:
+    lsts = {}
+    for p in range(port, port + nports):
+        lst = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        lst.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        lst.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, SNDBUF)
+        lst.bind((host, p))
+        lst.listen(BACKLOG)
+        lst.setblocking(False)
+        lsts[lst.fileno()] = lst
     ep = select.epoll()
     tmr = os.timerfd_create(time.CLOCK_MONOTONIC, flags=os.TFD_NONBLOCK | os.TFD_CLOEXEC)
     os.timerfd_settime(tmr, initial=PERIOD_S, interval=PERIOD_S)
-    ep.register(lst.fileno(), select.EPOLLIN)
+    for fd in lsts:
+        ep.register(fd, select.EPOLLIN)
     ep.register(tmr, select.EPOLLIN)
-    LST, EP, TMR = lst.fileno(), ep.fileno(), tmr
+    EP, TMR = ep.fileno(), tmr
     tr = Trace(trace_path)
     if tr.f:
-        tr.f.write(json.dumps({"setup": {"lst": LST, "ep": EP, "tmr": TMR, "cap": cap}}) + "\n")
-    print(f"tick_ref: serving on {host}:{port} (cap {cap}, fds lst {LST} ep {EP} tmr {TMR})", flush=True)
+        tr.f.write(json.dumps({"setup": {"lsts": list(lsts), "ep": EP, "tmr": TMR, "cap": cap}}) + "\n")
+    print(f"tick_ref: serving on {host}:{port}-{port + nports - 1} (cap {cap}, fds lsts {list(lsts)} ep {EP} tmr {TMR})",
+          flush=True)
     clients: dict[int, Client] = {}
 
     def close(fd):
@@ -183,16 +189,16 @@ def serve(port: int, cap: int = N, trace_path: str | None = None, host: str = "0
             tr(["sendto", fd, list(b)], ["err", e.errno or errno.EIO])
             return False
 
-    def on_listener():
+    def on_listener(lfd):
         for _ in range(B):
             try:
-                sock, _addr = lst.accept()
+                sock, _addr = lsts[lfd].accept()
             except OSError as e:
-                tr(["accept4", LST], ["err", e.errno or errno.EIO])
+                tr(["accept4", lfd], ["err", e.errno or errno.EIO])
                 return
             sock.setblocking(False)
             fd = sock.fileno()
-            tr(["accept4", LST], ["ok", fd])
+            tr(["accept4", lfd], ["ok", fd])
             clients[fd] = Client(sock)
             if len(clients) > cap:
                 close(fd)                   # one too many: closed at once, nothing sent
@@ -252,8 +258,8 @@ def serve(port: int, cap: int = N, trace_path: str | None = None, host: str = "0
         evs = ep.poll(-1, E)
         tr(["epollWait", EP, E], ["events", [fd for fd, _ in evs]])
         for fd, _mask in evs:
-            if fd == LST:
-                on_listener()
+            if fd in lsts:
+                on_listener(fd)
             elif fd == TMR:
                 on_timer()
             elif fd in clients:
@@ -263,7 +269,8 @@ def serve(port: int, cap: int = N, trace_path: str | None = None, host: str = "0
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--port", type=int, default=8080)
+    ap.add_argument("--port", type=int, default=8080, help="the first port")
+    ap.add_argument("--nports", type=int, default=8, help="listen on this many ports from --port (the law: 8080-8087)")
     ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--cap", type=int, default=N, help="clients at most (a test may lower it; the law's N is 65536)")
     ap.add_argument("--trace", help="write the law-level trace here, one JSON line per step")
@@ -276,7 +283,7 @@ def main(argv=None):
     if hard < a.cap + 4:
         print(f"tick_ref: RLIMIT_NOFILE hard limit {hard} < cap + 4; refusing to start", file=sys.stderr)
         return 1
-    serve(a.port, a.cap, a.trace, a.host)
+    serve(a.port, a.cap, a.trace, a.host, a.nports)
 
 
 if __name__ == "__main__":

@@ -68,7 +68,7 @@ def corpus():
 def scenario_trace(path: Path) -> dict:
     port = 40000 + random.randrange(20000)
     srv = subprocess.Popen([sys.executable, "-I", str(HERE / "tick_ref.py"), "--port", str(port), "--host", "127.0.0.1",
-                            "--trace", str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                            "--nports", "2", "--trace", str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         time.sleep(0.8)
         req = conform.BROWSER_REQ
@@ -78,7 +78,7 @@ def scenario_trace(path: Path) -> dict:
                  conform.Conn([(0.4, req), (2.6, "close")]),                        # served, then hangs up
                  conform.Conn([(0.5, req + b"GET / HTTP/1.1\r\n\r\n")]),            # pipelined: dropped
                  conform.Conn([(0.6, req[:10]), (1.7, req[10:])], start=0.1)]       # split across a tick
-        conform.run(("127.0.0.1", port), conns, 7.2)
+        conform.run([("127.0.0.1", port), ("127.0.0.1", port + 1)], conns, 7.2)     # both listeners
         conform.close_all(conns)
         time.sleep(1.2)
     finally:
@@ -126,7 +126,7 @@ def mutants(steps):
             b[200] ^= 1
             out.append(("page byte changed", steps[:i] + [f"⟨.sendto {m.group(1)} {lean_bytes(bytes(b))}, {m.group(3)}⟩"]))
             break
-    out.append(("listener closed", steps[:3] + ["⟨.close 3, .ok 0⟩"]))
+    out.append(("listener closed", steps[:3] + ["⟨.close 3, .ok 0⟩"]))   # fd 3: the first listener
     return out
 
 
@@ -145,7 +145,7 @@ def main(argv=None):
         setup, steps = lean_trace(tpath)
     muts = mutants(steps)
     drv = [text, "open IlkLean.Linux", "namespace XCheck",
-           "def firstBad (cap : Nat) (shown : Nat → Nat → Bool) (l e t : Nat) : Trace → Trace → Nat → Option Nat",
+           "def firstBad (cap : Nat) (shown : Nat → Nat → Bool) (l : List Nat) (e t : Nat) : Trace → Trace → Nat → Option Nat",
            "  | _, [], _ => none",
            "  | h, s :: tr, i => if Tick.allowed cap shown l e t h s then firstBad cap shown l e t (h ++ [s]) tr (i + 1) else some i",
            "def trace : Trace := [" + ",\n  ".join(steps) + "]", "end XCheck",
@@ -154,8 +154,8 @@ def main(argv=None):
         drv.append(f'#eval IO.println s!"R {t} {c} {{Tick.render {t} {c}}}"')
     for i, r in enumerate(reqs):
         drv.append(f'#eval IO.println s!"C {i} {{Tick.classify {lean_req(r)}}}"')
-    lst, ep, tmr = setup["lst"], setup["ep"], setup["tmr"]
-    drv.append(f'#eval IO.println s!"K {{kernelOk [{lst}, {ep}, {tmr}] XCheck.trace}}"')
+    lst, ep, tmr = "[" + ", ".join(map(str, setup["lsts"])) + "]", setup["ep"], setup["tmr"]
+    drv.append(f'#eval IO.println s!"K {{kernelOk ({lst} ++ [{ep}, {tmr}]) XCheck.trace}}"')
     drv.append(f'#eval IO.println s!"F {{Tick.follows Tick.N Tick.exact {lst} {ep} {tmr} [] XCheck.trace}}"')
     drv.append(f'#eval IO.println s!"B {{XCheck.firstBad Tick.N Tick.exact {lst} {ep} {tmr} [] XCheck.trace 0}}"')
     for name, mt in muts:

@@ -57,7 +57,8 @@ def main(argv=None):
                                     "--host", "127.0.0.1"] + cap, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
             time.sleep(0.8)
             t0 = time.monotonic()
-            r = subprocess.run([sys.executable, "-I", str(HERE / "conform.py"), f"127.0.0.1:{port}", "--only", checks] + extra,
+            r = subprocess.run([sys.executable, "-I", str(HERE / "conform.py"), f"127.0.0.1:{port}", "--nports", "8",
+                                "--only", checks] + extra,
                                capture_output=True, text=True)
             srv.terminate()
             srv.wait()
