@@ -47,8 +47,9 @@ Conventions this file defines (RATIFY.md does not fix them; fold them into it wh
                  the column's \in), `m:drafted` (rank 4: @intent and \in outside quotes, and \cap), `m:source.N`
                  (rank 1: each `·` part of @source whose first word is a readable file; else rank 4 here), and
                  `m:abi:<std>` (rank 1) for each tier T with a laws/<col>.<T>.ilk.lean: every checklist
-                 ilk/lean/anchors/<std>.toml whose `tiers` lists T; none is a G1 refusal. No spec.ilk, or no such
-                 column: G1 refuses (the mandatory anchors cannot be added).
+                 ilk/lean/anchors/<std>.toml whose `tiers` lists T; none is a G1 refusal. A package with no spec.ilk
+                 (hello, which AGENTS.md exempts from it) has none, and G1 says so; a spec.ilk that does not parse or
+                 has no such column is a G1 refusal.
   checklists     ilk/lean/anchors/<std>.toml: `title`, `tiers = [...]`, `[author] model family`, `[review] model
                  family session date`, `[[item]] n text` (verbatim sentences). The review's family must differ from
                  the author's (same family: G1 is `same-family`).
@@ -595,6 +596,9 @@ def mandatory_anchors(c):
         return c._mandatory
     prog, col, err = c.spec()
     out, probs = [], []
+    if err == "no spec.ilk":                 # a package without a contract (hello, exempt from spec.ilk): nothing to add
+        c._mandatory = ([], [])
+        return c._mandatory
     if err:
         c._mandatory = ([], [f"the mandatory anchors cannot be added: {err}"])
         return c._mandatory
@@ -1057,6 +1061,8 @@ def g1(c):
     mand, probs = mandatory_anchors(c)
     for p in probs:
         v.fail(p)
+    if c.spec()[2] == "no spec.ilk":
+        v.notes.append("no spec.ilk: no mandatory anchors (no contract to cite)")
     ids = {}
     mids = {m["id"] for m in mand}
     for an in c.own_anchors():

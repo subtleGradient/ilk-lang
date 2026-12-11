@@ -319,8 +319,12 @@ class WithoutLean(Base):
 
     def test_no_spec_no_mandatory_anchors(self):
         fx = self.fresh()
-        (fx.pkg / "spec.ilk").unlink()
-        self.refuses(fx.gate("G1"), "the mandatory anchors cannot be added: no spec.ilk")
+        (fx.pkg / "spec.ilk").write_text(SPEC.replace("-- col f:", "-- col g:"))
+        self.refuses(fx.gate("G1"), "the mandatory anchors cannot be added: spec.ilk has no column f")
+        (fx.pkg / "spec.ilk").unlink()                  # hello-style: no contract; the clauses citing m: now fail
+        v = fx.gate("G1")
+        self.assertIn("no spec.ilk: no mandatory anchors (no contract to cite)", v.notes)
+        self.refuses(v, "cites unknown anchors m:")
 
     def test_drafter_may_not_define_a_mandatory_id(self):
         fx = self.fresh()
