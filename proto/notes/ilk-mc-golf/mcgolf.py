@@ -92,6 +92,17 @@ def pyz(_cache=[]):
     return _cache[0]
 
 
+def extra_card(V, t):
+    """The task's own card lines, rendered into the variant's spelling (and beside Arm for the hybrid)."""
+    if not t.get("extra"):
+        return ""
+    ctx, out = {"i": 0, "labels": {}, "labaddr": {}}, []
+    for arm, meaning in t["extra"]:
+        s = V.render_word(E.variant("h2").parse_insn(arm, ctx), "x", ctx)
+        out.append(f"    {f'{arm:26} {s:15}' if V.rewrite else f'{s:26}'} {meaning}")
+    return "\nAlso useful for this task:\n\n" + "\n".join(out) + "\n"
+
+
 def pack(vn, tn, trial, d, model=""):
     V, t, d = E.variant(vn), task(tn), Path(d).resolve()
     if d.exists():
@@ -104,7 +115,7 @@ def pack(vn, tn, trial, d, model=""):
         f"# Task\n\n{t['text'].strip()}\n\n# What to do\n\n1. Edit `{f}` in this directory. Nothing else needs to change.\n"
         f"2. Run `./check` here. It points at the first mistakes, then runs tests.\n"
         f"3. Repeat until it prints `ALL ... TESTS PASSED`. Then stop.\n\n"
-        f"# The language of `{f}`\n\n{(HERE / 'cards' / f'{vn}.md').read_text().strip()}\n")
+        f"# The language of `{f}`\n\n{(HERE / 'cards' / f'{vn}.md').read_text().strip()}\n{extra_card(V, t)}")
     (d / ".mc/check.pyz").write_bytes(pyz())
     (d / ".mc/start").write_text(start)
     (d / ".mc/meta.json").write_text(json.dumps(dict(variant=vn, task=tn, trial=trial, model=model, file=f, grade=t["grade"],

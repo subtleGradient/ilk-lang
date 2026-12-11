@@ -1,6 +1,6 @@
 """The lab's encoding table: the repository's one table, ilk/mc/a64.toml, read through ilk/mc/mclist.py (imported, not
-copied), plus EXTRA rows that only the lab's tasks need (svc, csel, cbnz, and sub/ldr/str/ldrb/strb/stp/ldp with
-immediates; checked against GNU as + objdump, 2026-12-09). mclist's own load-time checks (32 bits, disjoint entries,
+copied), plus EXTRA rows that only the lab's tasks need (svc, csel, cbnz, udiv, msub, and sub/ldr/str/ldrb/strb/stp/ldp with
+immediates; checked against GNU as + objdump). mclist's own load-time checks (32 bits, disjoint entries,
 every non-fixed bit read by exactly one field, unique spellings) run over the combined table.
 
 The lab works at pattern-letter level: decode(w) -> (entry, {letter: value}); pack(entry, vals) -> w.
@@ -23,6 +23,8 @@ EXTRA = [   # name, op (H0 spelling), pattern, fields
     ("str.xi", "str.x", "1111100100 iiiiiiiiiiii nnnnn ttttt", "t:X n:XS i:U"),
     ("ldrb.i", "ldrb",  "0011100101 iiiiiiiiiiii nnnnn ttttt", "t:W n:XS i:U"),
     ("strb.i", "strb",  "0011100100 iiiiiiiiiiii nnnnn ttttt", "t:W n:XS i:U"),
+    ("udiv",   "udiv",  "10011010110 mmmmm 000010 nnnnn ddddd", "d:X n:X m:X"),
+    ("msub",   "msub",  "10011011000 mmmmm 1 aaaaa nnnnn ddddd", "d:X n:X m:X a:X"),
     ("stp.x",  "stp",   "1010100100 iiiiiii aaaaa nnnnn ttttt", "t:X a:X n:XS i:S"),
     ("ldp.x",  "ldp",   "1010100101 iiiiiii aaaaa nnnnn ttttt", "t:X a:X n:XS i:S"),
 ]

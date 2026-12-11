@@ -170,6 +170,61 @@ def c_sumwords(p):
         yield f"{n} numbers", (A1, n), [(A1, b)], sum(xs), {A1: b}
 
 
+def q(xs):
+    return struct.pack(f"<{len(xs)}q", *xs)
+
+
+def c_memcmp(p):
+    r = random.Random(11)
+    for n in (0, 1, 2, 7, 16, 33):
+        a = bytes(r.randrange(256) for _ in range(n)) + b"\x01"
+        for k in {None, 0, n // 2, n - 1} if n else {None}:
+            b = bytearray(a[:n] + b"\xfe")                  # the bytes after the end differ: reading on gives a wrong answer
+            if k is not None:
+                b[k] ^= 0x80 | r.randrange(128)
+                for j in range(k + 1, n):
+                    b[j] = r.randrange(256)
+            b = bytes(b)
+            want = 0 if k is None else a[k] - b[k]
+            yield (f"{n} bytes" + (", all equal" if k is None else f", first difference at byte {k}"),
+                   (A1, A2, n), [(A1, a), (A2, b)], want, {A1: a, A2: b})
+
+
+def c_reverse(p):
+    r = random.Random(12)
+    for n in (0, 1, 2, 3, 8, 9, 31):
+        b = bytes(r.randrange(256) for _ in range(n))
+        yield f"{n} bytes", (A1, n), [(A1, b + b"\x55")], None, {A1: b[::-1] + b"\x55"}
+
+
+def c_utoa(p):
+    for v in (0, 7, 9, 10, 42, 100, 1009, 65536, 4294967296, (1 << 64) - 1):
+        s = str(v).encode()
+        yield f"the number {v}", (A1, v), [(A1, b"\x55" * 24)], len(s), {A1: s.ljust(24, b"\x55")}
+
+
+def c_sort(p):
+    r = random.Random(13)
+    for xs in ([], [5], [1, 2], [2, 1], [3, -1, 2], [0, 0, -5, 0], list(range(9, -1, -1)), [r.randrange(-99, 99) for _ in range(25)],
+               [(1 << 62), -(1 << 63), (1 << 63) - 1, -1]):
+        yield f"the {len(xs)} numbers {xs[:10]}", (A1, len(xs)), [(A1, q(xs))], None, {A1: q(sorted(xs))}
+
+
+def c_search(p):
+    for xs in ([], [4], [4, 9], [1, 3, 5], [-7, -2, 0, 6, 8], list(range(-30, 70, 7))):
+        for k in sorted({x + d for x in xs for d in (0, 1)} | {-100}):
+            yield f"the array {xs} and the key {k}", (A1, len(xs), k), [(A1, q(xs))], xs.index(k) if k in xs else -1, {A1: q(xs)}
+
+
+def c_axpy(p):
+    r = random.Random(14)
+    for n, a in ((4, 2.0), (8, -0.5), (12, 0.0), (32, 3.0)):       # small binary fractions: exact, fused or not
+        x, y = ([r.randrange(-64, 64) / 4 for _ in range(n)] for _ in range(2))
+        f = lambda v: struct.pack(f"<{len(v)}f", *v)   # noqa: E731
+        yield (f"n={n}, a={a}", (A1, A2, n, A3), [(A1, f(y)), (A2, f(x)), (A3, f([a]))], None,
+               {A1: f([v + a * u + 0.0 for u, v in zip(x, y)]), A2: f(x), A3: f([a])})
+
+
 def c_bias(p):
     r = random.Random(7)
     inf = -math.inf
@@ -199,6 +254,7 @@ CASES = {
     "max": lambda p: ints(2, max),
     "sumto": lambda p: ((f"input {n}", (n,), [], n * (n + 1) // 2, {}) for n in (0, 1, 2, 3, 10, 100, 5000)),
     "hello": c_hello, "zero16": c_zero, "memcpy16": c_copy, "strlen": c_strlen, "sumwords": c_sumwords, "bias": c_bias,
+    "memcmp": c_memcmp, "reverse": c_reverse, "utoa": c_utoa, "sort": c_sort, "search": c_search, "axpy": c_axpy,
 }
 
 

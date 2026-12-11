@@ -1,0 +1,31 @@
+# memcmp: graded by behaviour (graders.py). start and ref are H2 text; every variant gets them re-rendered.
+kind = "author"
+cell = "memcmp"
+text = """
+Write a function that compares two blocks of memory. Registers 0 and 1 hold their addresses, register 2 the number of bytes (it may be 0). If all bytes are equal, return 0. Otherwise find the first position where they differ and return the byte of the first block minus the byte of the second block, with bytes taken as 0..255 (so the result can be negative). Do not write to memory.
+
+Arguments arrive in registers 0, 1, 2, ... (64-bit) and the result goes in register 0. You may change registers 0-17 and vector registers 0-7 and 16-31, and nothing else.
+"""
+start = '''
+ret
+'''
+ref = '''
+L1:
+cbz x2, L2
+ldrb w3, [x0]
+ldrb w4, [x1]
+add x0, x0, #1
+add x1, x1, #1
+sub x2, x2, #1
+cmp x3, x4
+b.eq L1
+sub x0, x3, x4
+ret
+L2:
+mov x0, #0
+ret
+'''
+
+[grade]
+kind = "cell"
+fn = "memcmp"
