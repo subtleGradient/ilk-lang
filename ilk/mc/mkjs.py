@@ -23,7 +23,7 @@ def tables():
     out = {}
     for p in sorted(HERE.glob("*.toml")):
         d = tomllib.loads(p.read_text(encoding="utf-8"))
-        out[p.stem] = {"ops": [{**{k: o[k] for k in ("name", "op", "pat", "f", "class", "asm")}, **{k: o[k] for k in ("alias", "where") if k in o}} for o in d["op"]]}
+        out[p.stem] = {"ops": [{k: o[k] for k in ("name", "pat", "f", "class", "arm", "where", "undef", "asm") if k in o} for o in d["op"]]}
     return out
 
 

@@ -266,8 +266,8 @@ class ListingTie(unittest.TestCase):
             text = (src / "impl" / "aarch64" / "bias.ilk.a64.htm").read_text()
             f.write_text(text)
             self.assertEqual(labels.listing_drift(pkg, "bias", "aarch64"), "")
-            self.assertEqual(text.count("add.i g g 15"), 1)
-            f.write_text(text.replace("add.i g g 15", "add.i g g 31"))
+            self.assertEqual(text.count("add x6, x6, #15"), 1)
+            f.write_text(text.replace("add x6, x6, #15", "add x6, x6, #31"))
             self.assertIn("does not hold the words", labels.listing_drift(pkg, "bias", "aarch64"))
 
 

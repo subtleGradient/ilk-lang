@@ -49,7 +49,7 @@ def fixture(dest: Path, ledger: bool = False) -> Path:
     for f in dest.rglob("*.ilk.a64.htm"):
         src = PROTO / f.relative_to(dest)
         lst = mclist.read_file(src)
-        f.write_text(mclist.render_listing(f, lst.cell, lst.words, lst.kinds, lst.items), encoding="utf-8")
+        f.write_text(mclist.render_listing(f, lst.cell, lst.words, lst.kinds, lst.items, gens=lst.gens), encoding="utf-8")
     return dest / "mayaz.ilk"
 
 
@@ -99,16 +99,20 @@ class ListingOnly(unittest.TestCase):
         self.assertFalse(bias(prog).impl("aarch64").listing)
         self.assertEqual(ilk.cell_hash(prog, bias(prog), "aarch64"), before)
 
-    def test_outside_table_refused_with_file_line(self):
+    def test_what_a_cell_may_not_hold_is_refused_with_file_line(self):
         work = self.tmp / "bad"
         shutil.copytree(self.pkg.parent, work, symlinks=True)
         f = work / "mayaz.ilk/impl/aarch64/bias.ilk.a64.htm"
         lines = f.read_text().split("\n")
-        n = next(i for i, l in enumerate(lines) if l.startswith("ubfm"))
-        lines[n] = "svc 0"
+        n = next(i for i, l in enumerate(lines) if l.startswith("lsl"))
+        lines[n] = "svc #0"
         f.write_text("\n".join(lines))
         errs = ilk.align(ilk.parse(str(work / "mayaz.ilk")))
-        self.assertTrue(any(f"bias.ilk.a64.htm:{n + 1}: no admitted encoding spells `svc`" in e for e in errs), errs)
+        self.assertTrue(any(f"bias.ilk.a64.htm:{n + 1}: `svc` is for whole programs" in e for e in errs), errs)
+        lines[n] = "nop"
+        f.write_text("\n".join(lines))
+        errs = ilk.align(ilk.parse(str(work / "mayaz.ilk")))
+        self.assertTrue(any(f"bias.ilk.a64.htm:{n + 1}: no instruction `nop`" in e for e in errs), errs)
 
     @unittest.skipUnless(NATIVE, "builds AArch64 code")
     def test_builds_the_same_words(self):
@@ -144,7 +148,7 @@ class ListingOnly(unittest.TestCase):
         text = lst.read_text().split("\n")
         self.assertEqual({f for f, _ in fx["lines"]}, {str(lst.resolve().relative_to(REPO))})
         self.assertEqual([ln for _, ln in fx["lines"]], mclist.read_file(lst).lines)
-        self.assertFalse(any(text[ln - 1].startswith(("<", "L")) or text[ln - 1].endswith(":") for _, ln in fx["lines"]))
+        self.assertFalse(any(text[ln - 1].startswith("<") or text[ln - 1].endswith(":") for _, ln in fx["lines"]))
 
         def without_lines(t):          # drop the header's source, the `lines` comment, and the `files`/`lines` terms
             t = re.sub(r"(?m)^--   cell .*$", "", t)
@@ -174,7 +178,7 @@ class Gate(unittest.TestCase):
         bad = self.drift(lambda s: s.replace("lsl     x6, x5, #3", "lsl     x6, x5, #4", 1))
         self.assertEqual(len(bad), 1)
         changed = [l.strip() for l in bad[0].splitlines() if l.strip()[:1] in "+-" and l.strip()[:3] not in ("---", "+++")]
-        self.assertEqual(changed, ["-ubfm g f 61 60", "+ubfm g f 60 59"])
+        self.assertEqual(changed, ["-lsl x6, x5, #3", "+lsl x6, x5, #4"])
 
     def test_comment_and_label_rename_change_nothing(self):
         def edit(s):
@@ -201,7 +205,7 @@ class Gate(unittest.TestCase):
                 ilk.cmd_build(prog)                  # CPU only, every column bound as if checked; it also refuses for the missing
                                                      # end-to-end evidence, but
             self.assertEqual(cm.exception.code, 1)   # the drift must be among the reasons
-            self.assertIn("+ubfm g f 60 59", err.getvalue())
+            self.assertIn("+lsl x6, x5, #4", err.getvalue())
             self.assertIn("not the committed listing's", err.getvalue())
             self.assertFalse((pkg / "bin").exists())
 
@@ -216,7 +220,7 @@ class Gate(unittest.TestCase):
             with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
                 rc = prove.listing_gate(pkg, [("bias", "aarch64", pkg / "impl/aarch64/bias.ilk.lean")])
             self.assertEqual(rc, 1)
-            self.assertIn("+ubfm g f 60 59", err.getvalue())
+            self.assertIn("+lsl x6, x5, #4", err.getvalue())
             s.write_text((PROTO / "mayaz.ilk/impl/aarch64/bias.s").read_text())
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(prove.listing_gate(pkg, [("bias", "aarch64", pkg / "impl/aarch64/bias.ilk.lean")]), 0)

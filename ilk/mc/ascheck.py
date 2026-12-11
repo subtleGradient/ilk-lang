@@ -10,6 +10,8 @@ Needs GNU `as` and `objdump` for AArch64 (gold has them), or with --clang Apple'
     counted and shown: the table should not invent Arm.
  2. writing. objdump's line for each word, with its comment and hex numbers normalised, must be mclist's canonical line.
     Where it is not, mclist must have written `.inst` (a word Arm leaves undefined, or one of several that print alike).
+ 3. slips. Canonical lines with one random typing slip: where mclist still reads a word and the assembler does too, it must be the
+    same word. mclist may refuse more; a line that only mclist reads is counted and one of each kind is shown.
 Exit 1 on any other difference."""
 import collections
 import random
@@ -49,6 +51,15 @@ def rough(line, rnd):
     return rnd.choice((line, line.upper(), "   " + line + "  "))
 
 
+def slip(s, rnd):
+    """One typing slip."""
+    k = rnd.randrange(len(s))
+    i, j = sorted(rnd.sample(range(len(s)), 2)) if len(s) > 1 else (0, 0)
+    return rnd.choice((s[:k] + s[k + 1:], s[:k] + rnd.choice("xwv01234789,[]#- .!{}lsbd") + s[k:], s[:k] + rnd.choice("xwvdsb0123456789.-,") + s[k + 1:],
+                       s.replace("x", "w", 1), s.replace("w", "x", 1), s.replace(", ", " ", 1), s + ", x1", s.rsplit(",", 1)[0],
+                       s[:i] + s[j] + s[i + 1:j] + s[i] + s[j + 1:])).strip()
+
+
 def assemble(lines, clang, tmp):
     """[word or None] for each line: one run, then again without the refused lines."""
     src, obj, bad = tmp / "x.s", tmp / "x.o", {}
@@ -69,8 +80,16 @@ def assemble(lines, clang, tmp):
     name = lambda s: d[secs[strx][4] + s[0]:].split(b"\0", 1)[0]    # noqa: E731
     text = next(s for s in secs if name(s) == b".text")
     ws = struct.unpack_from(f"<{text[5] // 4}I", d, text[4])
-    assert len(ws) == len(lines), (len(ws), len(lines))
+    if len(ws) != len(lines):                       # a line that made no word, or two: find it
+        sys.exit("ascheck: not one word each: " + ", ".join(f"`{l}`" for l in lines if l and len(assemble_one(l, tool, tmp)) != 4))
     return [None if i in bad else w for i, w in enumerate(ws)], bad, obj
+
+
+def assemble_one(line, tool, tmp):
+    (tmp / "y.s").write_text(line + "\n")
+    subprocess.run([*tool, "-o", str(tmp / "y.o"), str(tmp / "y.s")], capture_output=True)
+    subprocess.run(["objcopy", "-O", "binary", "-j", ".text", str(tmp / "y.o"), str(tmp / "y.bin")], capture_output=True)
+    return (tmp / "y.bin").read_bytes() if (tmp / "y.bin").is_file() else b""
 
 
 def plain(text, at):
@@ -119,6 +138,26 @@ def main(argv):
                 if kinds[re.sub(r"\d+", "N", refused[i])[:90]] == 1:
                     print(f"refused by the assembler: `{s.strip()}`: {refused[i]}")
         print(f"read: {len(lines)} lines in {len(table.encs)} entries; {sum(kinds.values())} refused by the assembler; {bad} differ")
+        near, read = [], []
+        for w in rnd.choices(fixed, k=len(lines)):
+            s = table.spell(w, c)
+            if s.startswith(".inst"):
+                continue
+            s = slip(s, rnd)
+            try:
+                read.append(table.read(s, c))
+                near.append(s)
+            except mclist.Bad:
+                pass
+        got, refused, _ = assemble(near, clang, Path(td))
+        only = {}
+        for i, (s, w, g) in enumerate(zip(near, read, got)):
+            if g is None:
+                only.setdefault(re.sub(r"\d+", "N", refused[i])[:60], s)
+            elif g != w:
+                bad += 1
+                print(f"FAIL slip: `{s}`: mclist reads {w:08x}, the assembler {g:08x}") if bad < 20 else None
+        print(f"slips: {len(near)} slipped lines still read; {len(refused)} of them the assembler refuses: {only}")
         if not clang:
             _, _, obj = assemble([f".inst 0x{w:08x}" for w in fixed], False, Path(td))
             out = subprocess.run(["objdump", "-d", str(obj)], capture_output=True, text=True, check=True).stdout

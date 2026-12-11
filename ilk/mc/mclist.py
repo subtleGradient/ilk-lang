@@ -353,6 +353,8 @@ def _read_list(e, v, l, s, c):
     n = (got[1][0] - first) % 32 + 1 if "-" in s else len(got)
     if "-" not in s and [r for r, _ in got] != [(first + j) % 32 for j in range(n)]:
         raise Bad(f"the registers of `{s}` must follow each other", f"{{v{first}.{t}-v{(first + n - 1) % 32}.{t}}}")
+    if "-" in s and n == 1:
+        raise Bad(f"`{s}` is one register: write `{{v{first}.{t}}}`", f"{{v{first}.{t}}}")
     if n > (4 if "o" in e.pos else 1):
         raise Bad(f"`{s}` names {n} registers; {'at most 4' if 'o' in e.pos else 'exactly 1'} here")
     return {"t": first, "q": got[0][1][0], "z": got[0][1][1], **({"o": {b: a for a, b in COUNT.items()}[n]} if "o" in e.pos else {})}
@@ -382,7 +384,7 @@ def _read_to(e, v, l, s, c):
     if s in c.by_name:
         off = c.by_name[s] - c.at
     elif re.fullmatch(r"\.([-+][0-9]+)?", s):
-        off = int(s[1:] or 0)
+        off = number(s[1:] or "0")
     elif re.fullmatch(r"[0-9]+[bf]", s):
         raise Bad(f"`{s}`: numbered labels are not read; name the label, like `loop:` and `b loop`")
     elif re.fullmatch(r"[-+]?[0-9]\w*", s):
@@ -480,7 +482,7 @@ def _filter(e, l, name):
 
 def _squeeze(s: str) -> str:
     """A line or a template without the spacing and `#` that carry nothing."""
-    s = re.sub(r"\s+", " ", s.replace("#", " ")).strip()
+    s = re.sub(r"\s+", " ", re.sub(r"(?<=[\s,A-Za-z])#\s*(?=[-+]?[0-9\0])", " ", s)).strip()     # \0: a template's hole
     return re.sub(r" ?([,\]}!]) ?|([\[{]) ", r"\1\2", s)
 
 
@@ -542,7 +544,8 @@ class Form:
             try:
                 for a, x in f[2](self.e, v, l, s, c).items():
                     if v.setdefault(a, x) != x:
-                        raise Bad(f"`{s}` does not match the operand before it", f[1](self.e, v, l, c) if a in self.e.pos else None)
+                        same = [x for (_, g), x in zip(self.holes[:k], texts) if g is f]
+                        raise Bad(f"`{s}` does not match the operand before it", same[-1] if same else None)
             except Bad as ex:
                 ex.hole = k
                 raise
