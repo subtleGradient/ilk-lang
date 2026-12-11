@@ -6,9 +6,9 @@ instruction (README.md).
 Reads the stream a64native writes (one record per case: the word, the pre-state, the state the hardware
 left, the next PC), runs the same word on the same pre-state in the model (`step`), and compares:
 
-  - X0-X30, SP, N Z C V, V0-V31, the whole 256-byte sandbox, the next PC;
+  - X0-X30, SP, N Z C V, V0-V31, FPCR, the whole 256-byte sandbox, the next PC;
   - nothing outside the sandbox is written (64 bytes on each side stay 0, the model's pre-state);
-  - the access log: a load or a store of 4 or 16 bytes exactly where the instruction class says, inside the
+  - the access log: a load or a store of 4, 16 or 64 bytes exactly where the instruction class says, inside the
     sandbox, and every byte the hardware changed lies inside a reported store;
   - the word decodes to the encoding the generator named.
 
@@ -21,7 +21,7 @@ passing. Exit 0 only with zero mismatches and full coverage.
 With `--shard I N` only the encodings whose index in the table is I modulo N are expected in the stream
 (a64native --shard I N), and only those rows are reported.
 -/
-import IlkLean.A64
+import IlkLean.A64.Sem
 
 open IlkLean.A64
 
@@ -41,11 +41,12 @@ def le (b : ByteArray) (o n : Nat) : Nat := Id.run do
     v := v + ((b.get! (o + i)).toNat <<< (8 * i))
   return v
 
--- One machine image as the harness wrote it (C struct Img: x[31], sp, nzcv, v[32][16], mem[256]).
+-- One machine image as the harness wrote it (C struct Img: x[31], sp, nzcv, fpcr, v[32][16], mem[256]).
 structure Img where
   x    : Array (BitVec 64)
   sp   : BitVec 64
   nzcv : Nat
+  fpcr : BitVec 64
   v    : Array (BitVec 128)
   mem  : ByteArray
 
@@ -53,8 +54,9 @@ def Img.parse (b : ByteArray) (o : Nat) : Img :=
   { x := (Array.range 31).map (fun i => BitVec.ofNat 64 (le b (o + 8 * i) 8))
     sp := BitVec.ofNat 64 (le b (o + 248) 8)
     nzcv := le b (o + 256) 8 >>> 28
-    v := (Array.range 32).map (fun i => BitVec.ofNat 128 (le b (o + 264 + 16 * i) 16))
-    mem := b.extract (o + 776) (o + 1032) }
+    fpcr := BitVec.ofNat 64 (le b (o + 264) 8)
+    v := (Array.range 32).map (fun i => BitVec.ofNat 128 (le b (o + 272 + 16 * i) 16))
+    mem := b.extract (o + 784) (o + 1040) }
 
 def Img.flags (i : Img) : Flags :=
   { n := i.nzcv &&& 8 != 0, z := i.nzcv &&& 4 != 0, c := i.nzcv &&& 2 != 0, v := i.nzcv &&& 1 != 0 }
@@ -66,6 +68,7 @@ def Img.toState (i : Img) (buf pc : BitVec 64) : State :=
     pc := pc
     nzcv := i.flags
     v := fun r => i.v[r.toNat]!
+    fpcr := i.fpcr
     mem := fun a =>
       let d := (a - buf).toNat
       if d < 256 then BitVec.ofNat 8 (i.mem.get! d).toNat else 0 }
@@ -83,6 +86,9 @@ def expectAcc : Inst → Option (Bool × Nat)
   | .strW .. => some (true, 4)
   | .ld1Post4s .. => some (false, 16)
   | .st1Post4s .. => some (true, 16)
+  | .ld1Four4s .. => some (false, 64)
+  | .ld1FourPost4s .. => some (false, 64)
+  | .st1FourPost4s .. => some (true, 64)
   | _ => none
 
 def decodeId (w : BitVec 32) : Option String :=
@@ -101,14 +107,14 @@ def check (id : String) (word : BitVec 32) (hwFault : Bool) (pc buf nextpc : Bit
   | .error f =>
     let what := match f with
       | .fetch _ => "fetch" | .unsupported _ _ => "unsupported" | .reserved _ => "reserved"
-      | .access _ _ => "access" | .spAlign _ _ => "spAlign"
+      | .access _ _ => "access" | .spAlign _ _ => "spAlign" | .fpcr _ _ => "fpcr"
     match f with
     | .spAlign _ _ =>
       if !hwFault then d := "model faulted: spAlign, the hardware did not" :: d
       else
         -- the hardware took its SP-alignment fault before doing anything: the state is the pre-state
         if post.x != pre.x || post.sp != pre.sp || post.nzcv != pre.nzcv || post.v != pre.v ||
-            post.mem.data != pre.mem.data then
+            post.fpcr != pre.fpcr || post.mem.data != pre.mem.data then
           d := "harness: the state changed across a faulting instruction" :: d
     | _ => d := s!"model faulted: {what}" :: d
   | .ok (s', acc) =>
@@ -121,6 +127,7 @@ def check (id : String) (word : BitVec 32) (hwFault : Bool) (pc buf nextpc : Bit
     if s'.nzcv.n != post.flags.n || s'.nzcv.z != post.flags.z || s'.nzcv.c != post.flags.c ||
         s'.nzcv.v != post.flags.v then
       d := s!"nzcv: model {s'.nzcv.n}{s'.nzcv.z}{s'.nzcv.c}{s'.nzcv.v}, hardware {post.flags.n}{post.flags.z}{post.flags.c}{post.flags.v}" :: d
+    if s'.fpcr != post.fpcr then d := s!"fpcr: model {hex s'.fpcr.toNat}, hardware {hex post.fpcr.toNat}" :: d
     for i in [0:32] do
       if s'.getV (BitVec.ofNat 5 i) != post.v[i]! then
         d := s!"v{i}: model {hex (s'.getV (BitVec.ofNat 5 i)).toNat}, hardware {hex post.v[i]!.toNat}" :: d
@@ -152,7 +159,7 @@ def check (id : String) (word : BitVec 32) (hwFault : Bool) (pc buf nextpc : Bit
   return d.reverse
 
 partial def loop (h : IO.FS.Stream) (ids : Array String) (counts : Array Counts) (show_ : Nat) : IO (Array Counts) := do
-  let b ← readExact h 2096
+  let b ← readExact h 2112
   let enc := le b 0 2
   if enc == 0xffff then return counts
   let mode := le b 2 2 &&& 1
@@ -162,7 +169,7 @@ partial def loop (h : IO.FS.Stream) (ids : Array String) (counts : Array Counts)
   let buf := BitVec.ofNat 64 (le b 16 8)
   let nextpc := BitVec.ofNat 64 (le b 24 8)
   let pre := Img.parse b 32
-  let post := Img.parse b (32 + 1032)
+  let post := Img.parse b (32 + 1040)
   let id := ids[enc]!
   let diffs := check id word hwFault pc buf nextpc pre post
   let mut c := counts[enc]!
