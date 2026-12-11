@@ -4,7 +4,7 @@
     python make.py stills [--tall] [--shots a,b] [--per 3]     contact pictures of chosen moments, words on
     python make.py plates [--tall] [--shots a,b] [--small]     render the pictures without words (slow; kept and reused)
     python make.py cut    [--tall] [--small]                   words, cross-fades, mp4 of the whole film
-    python make.py loop NAME [--tall] [--small]                one looping clip
+    python make.py loop [NAME] [--tall] [--small]              one looping clip, or all of them
 --small is 1/3 size at 10 fps, for timing. Plates are redone only if missing; pass --again to redo."""
 import argparse
 import os
@@ -129,16 +129,10 @@ def loop(a, name, pool):
     W, H, fps = shape(a)
     n, f, root = frames(name, fps), int(S.LOOP_FADE * fps), folder(a, "x").parent
     jobs = []
-    for i in range(f // 2, n - f // 2 - (f % 2)):                    # the last second melts into the first
+    for i in range(f, n):                                             # starts clean; its last second melts into the first
         j = i - (n - f)
-        if j >= 0:
-            w = S.ease((j + 1) / (f + 1))
-            jobs.append((W, H, fps, [(name, i, 1 - w), (name, j, w)], root))
-        elif i < f:
-            w = S.ease((i + 1) / (f + 1))
-            jobs.append((W, H, fps, [(name, n - f + i, 1 - w), (name, i, w)], root))
-        else:
-            jobs.append((W, H, fps, [(name, i, 1.0)], root))
+        w = S.ease((j + 1) / (f + 1)) if j >= 0 else 0
+        jobs.append((W, H, fps, [(name, i, 1 - w), (name, j, w)] if j >= 0 else [(name, i, 1.0)], root))
     encode(a, jobs, OUT / f"{name}-{'9x16' if a.tall else '16x9'}{'-small' if a.small else ''}.mp4", pool)
 
 
@@ -186,7 +180,8 @@ def main():
             plates(a, [n for n, _ in S.FILM], pool)
             cut(a, pool)
         else:
-            loop(a, a.name, pool)
+            for n in [a.name] if a.name else S.LOOPS:
+                loop(a, n, pool)
 
 
 if __name__ == "__main__":

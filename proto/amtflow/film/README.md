@@ -17,7 +17,14 @@ An 88 s silent film and three loops for Binyamin, drawn from the stored runs of 
 ./on 'python make.py plates'                                    # slow: about 1 s a picture; resumes where it stopped
 ./on 'python make.py cut'                                       # words and cross-fades: film-out/film-16x9.mp4
 ./on 'python make.py plates --tall' ; ./on 'python make.py cut --tall'
-./on 'python make.py loop loop-helium4 [--tall]'
+./on 'python make.py loop [loop-helium4] [--tall]'              # one loop, or all three
+./on ./share.sh                                                 # videos, page and contact sheets into film-out/share
+```
+
+`./on ./all.sh` does what is missing, in order; about 2.5 hours from nothing on a busy tosh. The page is served from `film-out/share` by a copy of [serve.py](../handoff/serve.py) on tosh's tailnet address, port 8766; it does not survive a reboot:
+
+```sh
+ssh tom@tosh 'cd ~/ilk-lanes/amtflow-film && setsid nohup python3 serve.py $HOME/ilk-lanes/amtflow-film/film-out/share --bind $(tailscale ip -4) --port 8766 > serve.log 2>&1 < /dev/null &'
 ```
 
 Setup on tosh: a venv at `~/ilk-lanes/amtflow-film-venv` with numpy, scipy and pillow, and the lane `~/ilk-lanes/amtflow-film`. The GPU is not used.
