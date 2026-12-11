@@ -199,6 +199,12 @@ class State:
         atomically; or None. A run another host holds is never taken (no cross-host resumption)."""
         q, res, cl, inv = self.queue(), self.results(), self.claims(), self.invalid()
         mine = [r for r, c in cl.items() if c.get("host") == host and r not in res]
+        if caps is not None:                    # an own claim the runner here cannot run any more (capabilities changed): release it
+            qd = {x["run"]: x for x in q}
+            for r in list(mine):
+                if r in qd and not set(qd[r].get("needs", [])) <= set(caps) and not (c := cl[r]).get("runner_pid"):
+                    self.release(r)
+                    mine.remove(r)
         if mine:
             it = next((x for x in q if x["run"] == mine[0]), None)
             if it:
