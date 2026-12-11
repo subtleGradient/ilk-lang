@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>getppid</title>
+<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
+<script defer src="../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
+<ilk-mc isa="a64" cell="getppid">
+<ilk-note>a measuring program, not part of tick: 10 000 000 getppid system calls, then exit 0. The floor of a system call.</ilk-note>
+mov x19, #38528
+movk x19, #152, lsl #16
+L1:
+mov x8, #173
+svc #0
+subs x19, x19, #1
+b.ne L1
+mov x0, #0
+mov x8, #94
+svc #0
+</ilk-mc>

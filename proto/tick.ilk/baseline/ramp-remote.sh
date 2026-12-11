@@ -4,7 +4,8 @@
 #   env: RHOST=10.42.0.184 (ssh target + generator target), RUSER=tom, PORTS=18080,...,18087 (the server listens on all; the
 #        generator spreads clients over them: ~17000 connects per (source address, port) pair), SRC_ARGS="" or "-S 10.42.0.101,8"
 #        (extra tosh source addresses, needs root on tosh: see .tasks/blocked-by-user/needs-attention-2026-12-11.md),
-#        GEN_CPU=3, WINDOW=10, RATE=2000, SRV_PIN="" (e.g. "taskset -c 1,2,3" on the remote)
+#        GEN_CPU=3, WINDOW=10, RATE=2000, SRV_PIN="" (e.g. "taskset -c 1,2,3" on the remote),
+#        PROF=1: also run tickprof.py on the remote over the window (out/LABEL-N.prof)
 # Default server: ~/node-v26.13.0-linux-arm64/bin/node ~/tickbase/server.js (files are copied there first).
 # Per step: fresh server on the remote (ulimit -n 524288, the remote's hard limit: no root), clock offset measured before
 # and after (clockoff.py), the generator's window on the server's clock, the server's CPU/RSS sampled remotely by procsample.py.
@@ -16,7 +17,7 @@ PORTS=${PORTS:-18080,18081,18082,18083,18084,18085,18086,18087}; SRC_ARGS=${SRC_
 SSH="ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new $R"
 cc -O2 -Wall -o $O/loadgen $B/loadgen.c || exit 1
 ulimit -n $(ulimit -Hn)
-$SSH 'mkdir -p ~/tickbase' && scp -q $B/server.js $B/procsample.py $B/clockecho.py $R:tickbase/ || exit 1
+$SSH 'mkdir -p ~/tickbase' && scp -q $B/server.js $B/procsample.py $B/clockecho.py $B/tickprof.py $R:tickbase/ || exit 1
 if [ $# -gt 0 ]; then RCMD="$*"; else RCMD="\$HOME/node-v26.13.0-linux-arm64/bin/node \$HOME/tickbase/server.js"; fi
 $SSH "pkill -f '[c]lockecho.py'"; $SSH 'setsid nohup python3 ~/tickbase/clockecho.py >/dev/null 2>&1 < /dev/null & sleep 0.5; echo remote: $(uname -r) governor=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor) load=$(cut -d" " -f1-3 /proc/loadavg)'
 echo "label=$LABEL remote=$R cmd=$RCMD ports=$PORTS gen_cpu=$GEN_CPU window=${WINDOW}s rate=$RATE/s src_args='$SRC_ARGS' gen nofile=$(ulimit -n)"
@@ -25,7 +26,11 @@ for N in $STEPS; do
   OFF0=$(python3 $B/clockoff.py $RHOST); OFFV=$(echo $OFF0 | cut -d' ' -f2); [ -n "$OFFV" ] || { echo 'clock offset failed'; exit 1; }
   SPID=$($SSH "ulimit -n 524288; cd ~/tickbase; PORTS=$PORTS setsid $SRV_PIN nohup $RCMD >server.err 2>&1 < /dev/null & echo \$!"); sleep 2
   $SSH "python3 ~/tickbase/procsample.py $SPID" > $O/$LABEL-$N.samples 2>/dev/null & SAMP=$!
+  if [ -n "${PROF:-}" ]; then   # tickprof.py over the window: user/sys of the server, softirq, cpu frequency, sockstat
+    ( sleep $(python3 -c "print($N / $RATE + 3.7)"); $SSH "python3 ~/tickbase/tickprof.py $SPID $((WINDOW - 1))" > $O/$LABEL-$N.prof 2>&1 ) & PROFP=$!
+  fi
   taskset -c $GEN_CPU $O/loadgen ${GEN_ARGS:-} -H $RHOST -p $PORTS $SRC_ARGS -O $OFFV -n $N -r $RATE -d $WINDOW -w 3 -c $GEN_CPU > $O/$LABEL-$N.out 2>$O/$LABEL-$N.err; rc=$?
+  [ -n "${PROF:-}" ] && wait $PROFP
   sleep 1; kill $SAMP 2>/dev/null; wait $SAMP 2>/dev/null
   OFF1=$(python3 $B/clockoff.py $RHOST)
   L1=$(cut -d' ' -f1 /proc/loadavg); RL1=$($SSH 'cut -d" " -f1 /proc/loadavg')
