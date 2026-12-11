@@ -84,8 +84,8 @@ A packet needs the host's venv; to run agents on another host, run `setup` and `
 ## Variants
 
 Each is exactly 1:1 with the words. `selftest` proves it on the corpus and samples it on 23,100 random words per variant.
-All share the repository's table, [ilk/mc/a64.toml](../../../ilk/mc/a64.toml), through `mclist.py`, plus 13 rows
-that only the lab's tasks need (`table.py`, `EXTRA`: `svc`, `csel`, `cbnz`, and `udiv`, `msub`, and immediate `sub`/`ldr`/`str`/`ldp`/`stp`...).
+All share one table, frozen on 2026-12-11 as [table-2026-12-11.toml](table-2026-12-11.toml) so that these variants stay what the waves ran on,
+plus 13 rows that only the lab's tasks need (`table.py`, `EXTRA`: `svc`, `csel`, `cbnz`, and `udiv`, `msub`, and immediate `sub`/`ldr`/`str`/`ldp`/`stp`...).
 
 | | idea | `a = b + 7` | reader |
 |---|---|---|---|
@@ -97,6 +97,11 @@ that only the lab's tasks need (`table.py`, `EXTRA`: `svc`, `csel`, `cbnz`, and 
 | h3l | h3's text exactly | `add a b7` | lenient: spacing, commas, `#`, any label names; case still counts |
 | h4 | h1 with named or derived fields | `add.i x0 x1 7` | lenient, also reads h2 and h1 |
 | h5 | type Arm, keep golf: the file is h3 text, `./check` rewrites Arm lines into it and shows them | `add a b7` | lenient, reads h3l and h2 |
+
+**`arm` is the real tool**, not a variant of this engine ([real.py](real.py)): `./check` runs `ilk fmt` itself with the repository's current table, then the
+grader. The card is [AUTHORING.md](../../../ilk/mc/AUTHORING.md), and the listing starts as `<ilk-mc ...>` and instructions. `ilk fmt` rewrites the file whenever it reads, so
+unlike the others an agent sees it change. The header's script addresses are neutral in a packet, so that it doesn't name the repository. The four tasks with generator
+blocks are not available, because `ilk fmt` runs no generators. Ask for it with `--variants arm`; the default is the eight above.
 
 h2 against h2s, and h3 against h3l, differ only in the reader. `selftest` also checks that h5 reads h2
 text as the same words.

@@ -364,5 +364,12 @@ gives the lines to GNU `as` 2.46 (gold) and Apple clang (cake): no line differs.
 another word than the assembler's. objdump's text, with the differences in §4's table removed, equals the canonical line for
 every word that has one.
 
-**Limits.** The table holds what the repository's listings use, so ordinary instructions such as `ldrb`, `csel`, `cbnz` and `sub` are
-refused, with a substitute. Nobody has yet measured a weak model working with `ilk fmt` itself; the lab measured its own checker on nearly the same spellings.
+**Limits, as of that change.** The table held only what the repository's listings used, so `ldrb`, `csel`, `cbnz` and `sub` were refused, and nobody had
+measured a weak model working with `ilk fmt` itself. §14 covers both.
+
+## 14. The authors' set (task-ilk-mc-author-set, 2026-12-11)
+
+The table now has [the everyday integer instructions](ilk-mc-author-set.md), 108 entries instead of 65. It is for writing: the Lean model
+stays at 38 encodings, and `ilk fmt` and `ilk status` name the instructions of a cell that it lacks. One entry can cover `x` and `w`
+registers (kinds `R` and `RS`, field `F`). [AUTHORING.md](../../ilk/mc/AUTHORING.md) is the one page an author needs.
+Two weak models worked with `ilk fmt` itself: [the lab's results](ilk-mc-golf/README.md).

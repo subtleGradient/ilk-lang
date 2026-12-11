@@ -2,7 +2,8 @@
 """mclist: machine-code listings (<col>.ilk.<isa>.htm), words <-> text, exactly. Stdlib only; Python 3.11+ (tomllib).
 
 Design: proto/notes/ilk-mc-listing-design.md. The encoding table is ilk/mc/a64.toml (one table, two interpreters: this
-file and the viewer ilk-mc.js; no per-instruction code here). To write a listing, start from this and run `ilk fmt FILE`:
+file and the viewer ilk-mc.js; no per-instruction code here). To write a listing, read AUTHORING.md
+beside this file, start from this and run `ilk fmt FILE`:
 
   <ilk-mc>
   // adds one

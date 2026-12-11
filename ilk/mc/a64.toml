@@ -32,8 +32,8 @@
 #   A word that no spelling covers (undefined, a reserved immediate, or bits set that Arm ignores in `dup`'s
 #   imm5 or `and`'s immr) is written `.inst 0x…`, exactly as a word outside the table is. The Lean decoder, which is the trusted one, rejects the
 #   reserved immediates too (`unsupported`); it also fixes the extra bits that bias does not vary.
-# [missing]  instructions an author reaches for that no listing here has needed yet, and what to write instead: the reader
-#          says so when it meets one. An instruction gets an entry when a real listing uses it, not before.
+# [missing]  instructions an author reaches for that the table lacks, and what to write instead: the reader
+#          says so when it meets one. The rule for an entry: proto/notes/ilk-mc-author-set.md.
 # [kind.K] says what a field is. `bits` lists the pattern letters a multi-letter kind reads (default: its letter).
 
 [kind.Z]
