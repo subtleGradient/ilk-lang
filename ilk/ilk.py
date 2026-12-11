@@ -115,6 +115,7 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
   ilk.py fmt     [--check] LISTING... write a hand-edited listing (standard Arm assembly) in its canonical form, header included,
                                       or report every error as file:line with the nearest valid line and change nothing.
                                       A folder means every listing in it. Start a new one from `<ilk-mc>` and instructions
+  ilk.py checks  [NAME]               each check's version, or the code under one check's version ("Checks" below)
   ilk.py migrate PKG [--dry-run]      give bin/ folders published before platform.toml their manifest and readable name
 All commands take `--target T`. check, cap, bud and profile build into build/<NAME>/scratch/; only build writes bin/.
 
@@ -142,14 +143,31 @@ other package file by convention. Every function is optional:
   workload(lib, symbol, ident, weights) -> (label, run, close)          one item to time (profile, bud)
 Names are derived, never configured: lib<NAME>, lib<NAME>_<tier>, bin/<NAME>, the handle <NAME>_open|close|poison
 (struct <NAME>_model; the coreml weightcheck is generated from them), <NAME>_<kind>_open|close|poison per handle kind.
-Identity. A cell's PASS (ledger.json) holds for its hash: the column's signature, \\law, \\ev and \\cap, the cell's
-files, every file they include, the law helpers (the checker, the package's hooks.py and law_sources), and the build
-identity (architecture, flags, compilers); a device kernel adds its tier's runtime. A driver's end-to-end evidence
-(golden, pairs) holds for a unit on a platform: the package's sources (spec.ilk and impl/, but not a tier's own docs
-that no source includes), the binding, the golden data, the harness and the build identity. Records are keyed
+Checks (2026-12-11). A CHECK is a function check_<name> of ilk.py: check_<name>(b, c, tier, lines) runs the \\ev lines
+of kind <name> (the kind's first word, up to a `-`: golden-poisoned is golden's), check_<name>(b, c, tier) runs on
+every cell. It returns (cases, worst excess over tolerance, failures, evidence lines); `judge` runs those a cell needs. There is no list to add it to.
+  Version. A check's version is a hash of the code it can reach, worked out from the tool's source by checks.py; nobody
+  bumps a number. Every check starts from `bench` (build, listing gate) and `judge` as well as its own function, so code
+  that several checks share is in the version of each. Comments and docstrings are not in it. `bounded` has a version
+  too: bounded/bounded.py and what it reaches. `ilk checks [NAME]` prints the versions, or the code under one.
+  Record. `hash` says which cell the evidence is about (Identity, below) and `checks` {name: version} which checks it passed.
+  Counting. Evidence counts while the hash is the cell's and the version is the check's. So:
+    a new check          voids nothing; every cell that needs it lists it as missing (`check NAME (not run)`)
+    an edit to a check   voids that check's evidence and the rungs resting on it (`check NAME (changed since its run)`)
+    an edit to shared code (the build, run_cell, law_namespace, the native call)   does that for every check reaching it
+    an edit to anything else in the tool voids nothing
+  A record naming no checks earns nothing. `build` (and bounded, speed) wants every needed check at its current version, new ones included.
+  Memos. A sweep's remembered verdicts are keyed by the code of run_exh and law_namespace only (exh_memo_key).
+  What a version leaves out because the cell hash holds its result, not its code: checks.INPUTS (parse, cell_hash, the listing reader).
+Identity. A cell's hash covers the column's signature, \\law, \\ev and \\cap, the cell's files, every file they include, the
+package's law helpers (its hooks.py and law_sources), and the build identity (architecture, flags, compilers); a
+device kernel adds its tier's runtime and the GPU driver. Ilk's own code is not in it: see Checks. A driver's end-to-end
+evidence (golden, pairs) holds for a unit on a platform: the package's sources (spec.ilk and impl/, but not a tier's
+own docs that no source includes), the binding, the golden data, the package's harness, the golden and pairs checks' versions
+and the build identity. Records are keyed
 <NAME>:<col>/<tier>@<os>-<arch>, so packages sharing a root keep their own evidence (a ledger written before that is
 read as its `store`'s package). `build`
-binds a column only to a cell that passed at its current hash and is not held as slower (below), and refuses unless
+binds a column only to a cell that passed (Checks) at its current hash and is not held as slower (below), and refuses unless
 every driver's evidence is for the unit it is about to publish, on that platform.
 Held cells. A specialized tier must not ship slower than c99. ilk/bounded/speed.py --record measures a cell against c99
 and writes `speed` {words, verdict, worst, at} into its ledger record. While the verdict is `slower` for the cell's
@@ -163,7 +181,7 @@ with it 0 (min(N, 4) cases), unless \\cap gives it a floor on that tier: `NAME �
 k >= 1 (>= and <= too), or `k ≤ x < NAME`, in a `pre (T1, T2):` clause for those tiers or anywhere else for all.
 A size is an int that is a whole dimension in the signature or ends a slice from 0 in \\law (`:L`). A zero case
 whose derived ints break a floor is outside \\cap and not run. So a cell that can't take 0 fails until its \\cap
-says so. Both live in the glossing checker (cell_call, cap_floors, sizes, empty_lines).
+says so. (cell_call, cap_floors, sizes, empty_lines; the calling convention is part of `rand` and `empty`.)
 Exit codes: 0 ok, 1 a check failed or build refused, 2 usage or format error.
 Paths. PKG is explicit. Everything ilk writes goes beside it, in the package root (PKG/..): build/<NAME>/ (scratch,
 publish staging; probes and sweep memos are shared, keyed by content), ledger.json (every package's evidence), and
@@ -1288,24 +1306,56 @@ def closure(prog, files) -> list:
     return sorted(seen)
 
 
-def checker_identity(home=None) -> bytes:
-    """What a law means and how evidence runs: the glossing checker's source and the C it calls cells through
-    (ABI_SOURCES), then, for a column of the package `home` (its contract's owner), that package's hooks.py and the
-    files its law_sources hook names (Mayaz: its executable spec)."""
-    if "checker" not in _ONCE:
-        src = (HERE / "ilk.py").read_text()
-        a = src.index("\n# ---- the glossing checker")          # the markers at line starts, not the quotes here
-        b = src.index("\n# ---- end of the glossing checker", a)
-        _ONCE["checker"] = src[a:b].encode() + b"".join(f.name.encode() + b"\0" + f.read_bytes() + b"\0"
-                                                         for f in ABI_SOURCES)
+def law_identity(home) -> bytes:
+    """What a law's names mean besides ilk's own helpers: the contract's owner's hooks.py and the files its law_sources
+    hook names (Mayaz: its executable spec). Package files, so they're in the cell hash; ilk's code is in the checks' versions."""
+    key = ("law", str(home))
     if home is None:
-        return _ONCE["checker"]
-    key = ("checker", str(home))
+        return b""
     if key not in _ONCE:
         f = Path(home) / HOOKS
         _ONCE[key] = b"".join(x.name.encode() + b"\0" + x.read_bytes() + b"\0"
                               for x in ([f] if f.is_file() else []) + hook_files(home, "law_sources"))
-    return _ONCE["checker"] + _ONCE[key]
+    return _ONCE[key]
+
+
+CHECK = "check_"                          # the one rule: a function of this module named check_<name> is the check <name>
+EVERY_CHECK = ["bench", "judge"]          # what every check goes through: roots of every version
+
+
+def code_version(*roots) -> str:
+    """The version of the tool's code that `roots` can reach (ilk/checks.py), computed once per process."""
+    sys.path.insert(0, str(HERE))
+    import checks
+    tool = _ONCE.get("tool") or _ONCE.setdefault("tool", checks.Tool(HERE))
+    return _ONCE.get(("code", roots)) or _ONCE.setdefault(("code", roots), tool.version(roots))
+
+
+def version_roots(name: str) -> list:
+    """Where a check's code starts. `bounded` is the one that isn't a check_ function here: its harness is a script of its own."""
+    return ["bounded/bounded.py:*"] if name == "bounded" else [*EVERY_CHECK, CHECK + name]
+
+
+def needed_versions(c: Column) -> dict:
+    """{check: its version now} for every check the cells of this column need (checks_of)."""
+    return {n: code_version(*version_roots(n)) for n in checks_of(c)}
+
+
+def version_gaps(rec: dict, needs: dict) -> dict:
+    """{check: why} for each needed check that this record's evidence doesn't count for: "changed since its run" when
+    the record names another version of it, "not run" when it names none."""
+    had = rec.get("checks", {})
+    return {n: "changed since its run" if n in had else "not run" for n, v in needs.items() if had.get(n) != v}
+
+
+def bounded_identity(c: Column) -> dict:
+    """What a `bounded` entry rests on besides the cell: the version of the shared harness, and the column's own harness
+    files (laws/<col>_bounded.* of the contract's owner, not the result)."""
+    h = hashlib.sha256()
+    for f in sorted((Path(c.home) / "laws").glob(f"{c.name}_bounded.*")) if c.home else []:
+        if not f.name.endswith(".result.json"):
+            h.update(f.name.encode() + b"\0" + f.read_bytes() + b"\0")
+    return {"version": code_version(*version_roots("bounded")), "harness": h.hexdigest()[:16]}
 
 
 ABI_SOURCES = [HERE / "abicall.c", HERE / "bounded" / "a64_call.h"]   # the call `ilk check` makes on AArch64
@@ -1334,7 +1384,9 @@ def abi_library(root: Path):
 
 
 def cell_hash(prog, c: Column, tier: str) -> str:
-    h = hashlib.sha256(checker_identity(c.home))
+    """What a record's evidence is about: the cell and everything it was judged by that is not ilk's code (hash rule 3,
+    2026-12-11; before, the checker's code was in here too, and an edit to it voided every record)."""
+    h = hashlib.sha256(b"cell 3\0" + law_identity(c.home))
     h.update(build_identity())
     for t in ("law", "ev", "cap"):
         h.update((t + "\0" + (c.cell(t) or "") + "\0").encode())
@@ -1474,7 +1526,9 @@ def unit_hash(prog, bind: dict) -> str:
     reads it; not demo/ or bin/, which consume the library), the binding, the golden data, the harness that runs it,
     and the build identity."""
     h = hashlib.sha256(build_identity())
-    h.update(b"unit 2\0")                     # the identity algorithm: 2 leaves a tier's unconsumed docs out
+    h.update(b"unit 3\0")                     # the identity algorithm: 2 leaves a tier's unconsumed docs out; 3 takes the
+    for n in ("golden", "pairs"):             # end-to-end checks' versions (the build included), not all of ilk.py
+        h.update(code_version(*version_roots(n)).encode() + b"\0")
     lonely = {i.files[0] for c in prog.columns for i in c.impls.values() if i.listing}
     for f in [prog.spec] + unit_sources(prog):
         h.update(rel(prog, f).encode() + b"\0" + (mc().words_blob(f) if f in lonely else f.read_bytes()) + b"\0")
@@ -1484,8 +1538,8 @@ def unit_hash(prog, bind: dict) -> str:
         h.update(device_identity(prog, t).encode())
     if any(prog.tiers[t].backend == "coreml" for t in devs):
         h.update(str(toolchain().get("coremltools")).encode())
-    hk = prog.path / HOOKS                    # the harness: ilk, the package's hooks and the files they name
-    for f in [HERE / "ilk.py"] + ([hk] if hk.is_file() else []) + hook_files(prog, "law_sources") + \
+    hk = prog.path / HOOKS                    # the harness: the package's hooks and the files they name
+    for f in ([hk] if hk.is_file() else []) + hook_files(prog, "law_sources") + \
             hook_files(prog, "unit_sources"):
         h.update(f.name.encode() + b"\0" + f.read_bytes())
     w = weights_file(prog)
@@ -1538,8 +1592,11 @@ def candidates(prog, c: Column) -> list:
 
 
 def passed(prog, led, c: Column, tier: str) -> bool:
+    """Has this cell passed every check it needs, each at its version now? Stricter than its label: a label keeps old
+    evidence when a check is added, but a build publishes only what today's checks have seen."""
     rec = led["cells"].get(lkey(c, tier))
-    return bool(rec and rec.get("status") == "pass" and rec.get("hash") == cell_hash(prog, c, tier))
+    return bool(rec and rec.get("status") == "pass" and rec.get("hash") == cell_hash(prog, c, tier)
+                and not version_gaps(rec, needed_versions(c)))
 
 
 def cell_words(imp) -> str:
@@ -1556,7 +1613,7 @@ def held(prog, led, c: Column, tier: str) -> "dict | None":
 
 
 def binding(prog, led) -> dict:
-    """column -> tier, only among cells that passed the checker at their current hash and are not held as slower."""
+    """column -> tier, only among cells that passed every check (passed) and are not held as slower."""
     bind = {}
     for c in prog.columns:
         for t in candidates(prog, c):
@@ -1968,8 +2025,8 @@ def rel_root(prog, p: Path) -> str:
 
 
 # ----------------------------------------------------------------------------------------------- the glossing checker
-# ---- the glossing checker: what a law means and how evidence runs. This region is hashed into every cell's
-# identity (checker_identity), so an edit here makes every PASS stale.
+# What a law means, how evidence runs, and the checks themselves (check_<name>). Which checks an edit here voids is worked
+# out from the code ("Checks" in the docstring; `ilk checks` prints it), so there is no number to bump.
 
 def ceil32(x):
     return (int(x) + 31) // 32 * 32
@@ -2399,9 +2456,9 @@ def exh_judge(xs, got32, want, tol) -> dict:
 
 
 def exh_memo_key(c: Column, ev) -> str:
-    """What a remembered chunk verdict depends on besides the chunk and its output bits: this checker and the
-    executable spec (checker_identity), the law, the evidence line (domain and tolerance), the chunk size, and the
-    interpreter and libraries the reference is evaluated with."""
+    """What a remembered chunk verdict depends on besides the chunk and its output bits: the code of the sweep and of
+    ilk's law names (not the build, the call or another check), the package's law sources, the law, the evidence line
+    (domain and tolerance), and the interpreter and libraries the reference is evaluated with."""
     import numpy as np
     libs = {"python": sys.version.split()[0], "numpy": np.__version__}
     try:
@@ -2409,25 +2466,24 @@ def exh_memo_key(c: Column, ev) -> str:
         libs["scipy"] = scipy.__version__
     except ImportError:  # pragma: no cover
         pass
-    h = hashlib.sha256(checker_identity(c.home))
-    for part in ("exh memo 1", c.cell("law") or "", ev["line"], str(EXH_CHUNK), json.dumps(libs, sort_keys=True)):
+    h = hashlib.sha256(law_identity(c.home))
+    for part in ("exh memo 2", code_version("run_exh", "law_namespace"), c.cell("law") or "", ev["line"],
+                 json.dumps(libs, sort_keys=True)):
         h.update(part.encode() + b"\0")
     return h.hexdigest()[:16]
 
 
-def run_exh(cells: dict, c: Column, ev: dict, ns: dict, memo_dir=None, jobs=None) -> dict:
+def run_exh(cells: dict, c: Column, ev: dict, ns: dict, mfile=None, jobs=None) -> dict:
     """`exh f32 [lo, hi]` (or `exh f32 finite`): every float32 in the range, through each unary cell
     `out y[n] · in x[n] · int n` of `cells` ({tier: (lib, guarded, serial)}), in one sweep over chunks on threads.
     In each chunk every cell runs (its canaries, and a GPU cell's guards, are checked on every call); the reference
-    is computed at most once, and only if some output is new; each distinct output is judged once. With memo_dir,
-    an output whose bits (blake2b-128) were judged before for that chunk under the same exh_memo_key reuses that
+    is computed at most once, and only if some output is new; each distinct output is judged once. With mfile (a
+    Path named by exh_memo_key), an output whose bits (blake2b-128) were judged before for that chunk reuses that
     verdict. NaN where the law is finite fails. A serial cell (a device tier's) runs one call at a time.
     Returns {tier: (count, worst excess, fails, stats)}, plus the sweep's counts under the key None."""
     import threading
     from concurrent.futures import ThreadPoolExecutor
     import numpy as np
-    key = exh_memo_key(c, ev)
-    mfile = Path(memo_dir) / f"{c.name}-{key}.json" if memo_dir else None
     memo = json.loads(mfile.read_text()) if mfile and mfile.exists() else {}
     fns, locks = {}, {}
     for t, (lib, guarded, serial) in cells.items():
@@ -2512,10 +2568,132 @@ def run_exh(cells: dict, c: Column, ev: dict, ns: dict, memo_dir=None, jobs=None
         out[t] = (count, worst, fails, st)
     return out
 
-# ---- end of the glossing checker
+
+@dataclass
+class Bench:
+    """One build of a package, ready for its checks: the libraries, and what the checks of a column share."""
+    prog: Program
+    libs: dict
+    memos: "Path | None"                             # the sweep memos' folder; None: judge every output again
+    names: dict = field(default_factory=dict)        # law namespaces, per package owning a contract
+    sweeps: dict = field(default_factory=dict)       # (column, line) -> run_exh's result for every tier
+
+    def lib(self, tier: str):
+        return lib_for(self.libs, tier)
+
+    def how(self, c: Column, tier: str) -> dict:
+        """How run_cell calls this cell: a GPU kernel's guards, and the tier's kind."""
+        return {"guarded": c.impl(tier).kind == "kernel", "call_kind": self.prog.tiers[tier].kind}
+
+
+def law_names(b: Bench, c: Column) -> dict:
+    """The column's law namespace, made once per bench. A function, not a method of Bench: a class is in a version whole,
+    and the end-to-end checks don't use the law's helpers."""
+    if c.home not in b.names:
+        b.names[c.home] = law_namespace(c.home)
+    return b.names[c.home]
+
+
+def bench(prog, eff: dict, only=None, memos=None) -> Bench:
+    """Build the package under the binding `eff`, and refuse when a built cell isn't its committed listing."""
+    libs = write_build(prog, eff, scratch(prog))
+    gate_listings(prog, libs["cpu"], only)
+    return Bench(prog, libs, memos)
+
+
+def checks_of(c: Column) -> dict:
+    """{check: its \\ev lines [(index, line)], or None for a check that runs on every cell} for the checks this column's
+    cells need. The first word of a line's kind, up to a `-`, names its check (golden-poisoned: golden)."""
+    asked = {}
+    for i, ev in enumerate(parse_ev(c.cell("ev") or "")):
+        asked.setdefault(re.split(r"[\s-]", ev["kind"], maxsplit=1)[0], []).append((i, ev))
+    out = {}
+    for name, fn in list(globals().items()):
+        if name.startswith(CHECK) and inspect.isfunction(fn):
+            n = name.removeprefix(CHECK)
+            if "lines" not in inspect.signature(fn).parameters:
+                out[n] = None
+            elif n in asked:
+                out[n] = asked[n]
+    return out
+
+
+def judge(b: Bench, c: Column, tier: str) -> dict:
+    """Every check the cell needs, and the verdict: it passes when none failed, every \\ev line has a check, and some case ran.
+    Returns {cases, worst, fails, evidence}."""
+    need = checks_of(c)
+    cases, worst, fails, kinds = 0, -math.inf, [], []
+    for n, lines in need.items():
+        fn = globals()[CHECK + n]
+        k, w, f, e = fn(b, c, tier) if lines is None else fn(b, c, tier, lines)
+        cases, worst, fails, kinds = cases + k, max(worst, w), fails + f, kinds + e
+    ran = {i for lines in need.values() if lines for i, _ in lines}
+    for i, ev in enumerate(parse_ev(c.cell("ev") or "")):
+        if i not in ran:
+            fails.append(f"evidence kind '{ev['kind'].split()[0] if ev['kind'] else ev['kind']}' is not one ilk check runs")
+            kinds.append(ev["line"] + "  [not run]")
+    if not cases:
+        fails.append("no evidence case ran")
+    return {"cases": cases, "worst": worst, "fails": fails, "evidence": kinds}
+
+
+def check_rand(b: Bench, c: Column, tier: str, lines: list):
+    """Drawn cases against \\law: values, canaries, inputs left alone and, on AArch64, the calling convention (run_cell)."""
+    cases, worst, fails, kinds = 0, -math.inf, [], []
+    for i, ev in lines:
+        n, w, f = run_cell(b.lib(tier), c, tier, ev, law_names(b, c), seed=1000 + i, **b.how(c, tier))
+        cases, worst, fails = cases + n, max(worst, w), fails + f
+        kinds.append(ev["line"] + f"  [{n} cases]")
+    return cases, worst, fails, kinds
+
+
+def check_empty(b: Bench, c: Column, tier: str):
+    """Each size that \\cap lets be 0, at 0 (run_empty)."""
+    return run_empty(b.lib(tier), c, tier, tier, parse_ev(c.cell("ev") or ""), law_names(b, c), **b.how(c, tier))
+
+
+def check_exh(b: Bench, c: Column, tier: str, lines: list):
+    """Every float32 of a range against \\law: one sweep for every tier (run_exh), the reference shared."""
+    cases, worst, fails, kinds = 0, -math.inf, [], []
+    for i, ev in lines:
+        if (c.name, i) not in b.sweeps:
+            t0 = time.time()
+            here = {t: (b.lib(t), c.impl(t).kind == "kernel", b.prog.tiers[t].kind == "device")
+                    for t in checked_tiers(b.prog) if c.impl(t) is not None}
+            mfile = b.memos / f"{c.name}-{exh_memo_key(c, ev)}.json" if b.memos else None
+            m = (b.sweeps.setdefault((c.name, i), run_exh(here, c, ev, law_names(b, c), mfile)))[None]
+            print(f"     sweep {c.name}: {', '.join(here)} in {time.time() - t0:.1f}s · {m['references']} reference "
+                  f"chunks · {m['judged']} outputs judged, {m['reused']} reused" + ("" if b.memos else " (fresh)"))
+        n, w, f, st = b.sweeps[c.name, i][tier]
+        cases, worst, fails = cases + n, max(worst, w), fails + f
+        kinds.append(ev["line"] + f"  [{n} floats; max abs {st['max_abs']:.3g}, max rel {st['max_rel']:.3g} "
+                     f"at x={st['at']}, max {st['max_ulp']:.1f} ulp, {st['nan']} NaN]")
+        print(f"     exhaustive {n} floats: max abs {st['max_abs']:.3g} · max rel {st['max_rel']:.3g} "
+              f"(x={st['at']}) · max {st['max_ulp']:.1f} ulp · {st['nan']} NaN")
+    return cases, worst, fails, kinds
+
+
+def check_golden(b: Bench, c: Column, tier: str, lines: list):
+    """A driver end to end, by the package's golden hook (golden_check): golden N and golden-poisoned N."""
+    cases, worst, fails, kinds = 0, -math.inf, [], []
+    for _, ev in lines:
+        f = golden_check(b.lib(tier), b.prog, c, tier, ev)
+        want = re.match(r"\S+\s+(\d+)", ev["kind"])
+        if want and int(want.group(1)) != f["cases"]:
+            f["fails"].append(f"{ev['kind'].split()[0]}: {f['cases']} decisions ran, the evidence line promises {want.group(1)}")
+        cases, worst, fails = cases + f["cases"], max(worst, f["worst"]), fails + f["fails"]
+        kinds.append(ev["line"])
+    return cases, worst, fails, kinds
+
+
+def check_pairs(b: Bench, c: Column, tier: str, lines: list):
+    """pairs N: the same items through one handle, back to back (the golden hook again)."""
+    return check_golden(b, c, tier, lines)
 
 
 def cmd_check(prog, only=None, fresh=False):
+    """Run every check on every cell and record what was checked and by which version. The verdicts are judge's; here is
+    only the ledger and what is printed."""
     led = load_ledger(prog)
     pin = toolchain()
     pin_id = _sha(json.dumps(pin, sort_keys=True).encode())[:12]
@@ -2526,80 +2704,29 @@ def cmd_check(prog, only=None, fresh=False):
     unit = unit_hash(prog, eff)
     led["packages"][prog.name] = {"package": prog.path.name, "spec_sha256": _sha(prog.spec.read_bytes())[:16],
                                   "generator": prog.meta.get("generator"), "ratified": prog.meta.get("ratified")}
-    libs = write_build(prog, eff, scratch(prog))
-    gate_listings(prog, libs["cpu"], only)
-    spaces = {}                                      # law namespaces, per package owning a contract
-    total_fail = 0
     unknown = sorted(set(only or []) - {c.name for c in prog.columns})
     if unknown:
         die(f"--col: no column {', '.join(unknown)}")
+    b = bench(prog, eff, only, None if fresh else prog.root / "build" / "exh-memo")
+    total_fail = 0
     for c in prog.columns:
         if only and c.name not in only:
             continue
-        evs = parse_ev(c.cell("ev"))
-        ns = spaces.get(c.home) or spaces.setdefault(c.home, law_namespace(c.home))
-        sweeps = {}                                  # exh lines: one sweep for every tier, the reference shared
-        here = {t: (lib_for(libs, t), c.impl(t).kind == "kernel", prog.tiers[t].kind == "device")
-                for t in checked_tiers(prog) if c.impl(t) is not None}
-        for i, ev in enumerate(evs):
-            if ev["kind"].startswith("exh") and here:
-                t0 = time.time()
-                sweeps[i] = run_exh(here, c, ev, ns, memo_dir=None if fresh else prog.root / "build" / "exh-memo")
-                m = sweeps[i][None]
-                print(f"     sweep {c.name}: {', '.join(here)} in {time.time() - t0:.1f}s · {m['references']} reference "
-                      f"chunks · {m['judged']} outputs judged, {m['reused']} reused" + (" (fresh)" if fresh else ""))
         for tier in checked_tiers(prog):
             if c.impl(tier) is None:
                 continue
-            lib = lib_for(libs, tier)
-            guarded = c.impl(tier).kind == "kernel"
-            h = cell_hash(prog, c, tier)
-            key = lkey(c, tier)
-            cases, worst, fails, kinds = 0, -math.inf, [], []
-            t0 = time.time()
-            for i, ev in enumerate(evs):
-                kind = ev["kind"]
-                if kind.startswith("rand"):
-                    n, w, f = run_cell(lib, c, tier, ev, ns, seed=1000 + i, guarded=guarded, call_kind=prog.tiers[tier].kind)
-                    cases += n
-                    worst = max(worst, w)
-                    fails += f
-                    kinds.append(ev["line"] + f"  [{n} cases]")
-                elif kind.startswith("exh"):
-                    n, w, f, st = sweeps[i][tier]
-                    cases += n
-                    worst = max(worst, w)
-                    fails += f
-                    kinds.append(ev["line"] + f"  [{n} floats; max abs {st['max_abs']:.3g}, max rel {st['max_rel']:.3g} "
-                                 f"at x={st['at']}, max {st['max_ulp']:.1f} ulp, {st['nan']} NaN]")
-                    print(f"     exhaustive {n} floats: max abs {st['max_abs']:.3g} · max rel {st['max_rel']:.3g} "
-                          f"(x={st['at']}) · max {st['max_ulp']:.1f} ulp · {st['nan']} NaN")
-                elif kind.startswith(("golden", "pairs")):
-                    f = golden_check(lib, prog, c, tier, ev)
-                    want = re.match(r"\S+\s+(\d+)", kind)
-                    if want and int(want.group(1)) != f["cases"]:
-                        f["fails"].append(f"{kind.split()[0]}: {f['cases']} decisions ran, the evidence line promises {want.group(1)}")
-                    fails += f["fails"]
-                    cases += f["cases"]
-                    worst = max(worst, f["worst"])
-                    kinds.append(ev["line"])
-                else:
-                    fails.append(f"evidence kind '{kind.split()[0] if kind else kind}' is not one ilk check runs")
-                    kinds.append(ev["line"] + "  [not run]")
-            n, w, f, k = run_empty(lib, c, tier, tier, evs, ns, guarded=guarded, call_kind=prog.tiers[tier].kind)
-            cases, worst, fails, kinds = cases + n, max(worst, w), fails + f, kinds + k
-            if not cases:
-                fails.append("no evidence case ran")
-            status = "fail" if fails else "pass"
+            h, needs, key, t0 = cell_hash(prog, c, tier), needed_versions(c), lkey(c, tier), time.time()
+            v = judge(b, c, tier)
+            fails = v["fails"]
             total_fail += bool(fails)
-            rec = {"status": status, "hash": h, "cases": cases, "worst_excess": worst, "evidence": kinds,
-                   "fails": fails[:3], "checked": time.strftime("%Y-%m-%d %H:%M"), "toolchain": pin_id}
+            rec = {"status": "fail" if fails else "pass", "hash": h, "checks": needs, "cases": v["cases"], "worst_excess": v["worst"],
+                   "evidence": v["evidence"], "fails": fails[:3], "checked": time.strftime("%Y-%m-%d %H:%M"), "toolchain": pin_id}
             if prog.tiers[tier].kind == "device":     # readable: which driver the evidence ran on
                 rec["driver"] = device_identity(prog, tier)
             if end_to_end(c):                        # end-to-end evidence holds for one unit, per platform
                 prev = led["cells"].get(key, {}).get("units", {})
                 rec["units"] = {**prev, platform_name(prog): unit}
-            if "bounded" in led["cells"].get(key, {}):   # earned by `ilk bounded`; valid while its hash is the cell's
+            if "bounded" in led["cells"].get(key, {}):   # earned by `ilk bounded`; valid while its hash and checks are the cell's
                 rec["bounded"] = led["cells"][key]["bounded"]
             if "speed" in led["cells"].get(key, {}):     # bounded/speed.py; valid while its words are the cell's
                 rec["speed"] = led["cells"][key]["speed"]
@@ -2607,8 +2734,9 @@ def cmd_check(prog, only=None, fresh=False):
             import labels
             pk = labels.proof_earns(prog.path, c.name, tier, led["cells"].get(labels.proof_key(prog.path, c.name, tier)))[0]
             top, missing, note = labels.earn_cell(rec if not fails else None, h, pk,
-                                                  labels.current_law_label(prog.path, c.name) if pk else "draft")
-            print(f"{'FAIL' if fails else top:10s} {key:34s} {cases:5d} cases  worst excess over tol {worst:+.2e}"
+                                                  labels.current_law_label(prog.path, c.name) if pk else "draft",
+                                                  checks=needs, bounded=bounded_identity(c))
+            print(f"{'FAIL' if fails else top:10s} {key:34s} {v['cases']:5d} cases  worst excess over tol {v['worst']:+.2e}"
                   f"  ({time.time() - t0:.1f}s)" + ("" if fails else f"  missing: {', '.join(missing)}"))
             for f in fails[:3]:
                 print(f"     {f}")
@@ -2623,6 +2751,21 @@ def cmd_check(prog, only=None, fresh=False):
                            "toolchain": pin_id})
     save_ledger(prog, led)
     return 1 if total_fail else 0
+
+
+def cmd_checks(name=None) -> int:
+    """Each check's version and what it covers, or (with NAME) every definition and file under that check's version."""
+    names = [n.removeprefix(CHECK) for n, f in globals().items() if n.startswith(CHECK) and inspect.isfunction(f)] + ["bounded"]
+    if name is not None and name not in names:
+        die(f"checks: no check {name} (there are: {', '.join(names)})")
+    for n in names if name is None else [name]:
+        ver = code_version(*version_roots(n))
+        cover = _ONCE["tool"].cover(version_roots(n))
+        what = (inspect.getdoc(globals()[CHECK + n]) if CHECK + n in globals() else "the bounded harness (ilk/bounded)").splitlines()[0]
+        print(f"{n:8s} {ver}  {len(cover):3d} definitions and files  {what}")
+        if name is not None:
+            print("\n".join(f"  {k}" for k in sorted(cover)))
+    return 0
 
 
 def golden_check(lib, prog, c, tier, ev):
@@ -2904,6 +3047,8 @@ def main(argv):
         i = argv.index("--target")
         TARGET = argv[i + 1].split(",")
         del argv[i:i + 2]
+    if argv[1:2] == ["checks"]:          # about the tool: no package
+        return cmd_checks(argv[2] if len(argv) > 2 else None)
     if len(argv) < 3:
         print(__doc__)
         return 2

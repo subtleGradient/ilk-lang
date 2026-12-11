@@ -145,14 +145,8 @@ class ExhaustiveCheck(unittest.TestCase):
             self.assertNotEqual(ilk.exh_memo_key(c, ev), k0, "a numpy upgrade")
         with mock.patch.object(sys, "version", "9.9.9 (test)"):
             self.assertNotEqual(ilk.exh_memo_key(c, ev), k0, "another interpreter")
-        with mock.patch.dict(ilk._ONCE, {"checker": ilk.checker_identity() + b"# edited"}):
-            self.assertNotEqual(ilk.exh_memo_key(c, ev), k0, "an edit to the checker")
-
-    def test_checker_identity_is_the_checker(self):
-        src = ilk.checker_identity().decode()
-        for name in ("def run_exh(", "def exh_judge(", "def run_cell(", "def law_namespace("):
-            self.assertIn(name, src)
-        self.assertNotIn("def cmd_check(", src)
+        with mock.patch.object(ilk, "code_version", return_value="edited"):
+            self.assertNotEqual(ilk.exh_memo_key(c, ev), k0, "an edit to the sweep or the reference (test_checks.py: which)")
 
     def test_quick_partial_stays_out_of_the_ledger(self):
         import lawfast

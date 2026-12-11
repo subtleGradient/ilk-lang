@@ -1273,7 +1273,10 @@ def current_record(c, key, rec):
     h = labels._current_hash(c.ilk, prog, target, sp[2], rec, read_ledger(c.pkg))
     if h is None:
         return None, f"{key}: its hash cannot be recomputed here"
-    return h == rec.get("hash"), f"{key}: " + ("at its current hash" if h == rec.get("hash") else "stale (the files changed)")
+    if h != rec.get("hash"):
+        return False, f"{key}: stale (the files changed)"
+    gaps = c.ilk.version_gaps(rec, c.ilk.needed_versions(target))     # a check that was added or changed since (ilk.py, "Checks")
+    return not gaps, f"{key}: " + ("at its current hash" if not gaps else "stale (" + ", ".join(f"check {n} {w}" for n, w in gaps.items()) + ")")
 
 
 def g3(c):
