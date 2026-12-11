@@ -330,6 +330,16 @@ class Merge(unittest.TestCase):
         self.assertNotIn("t:drive/metal@darwin-arm64", led["cells"], "their platform's records are replaced wholesale")
         self.assertIn("merged 1 records for darwin-arm64", out)
 
+    def test_proofs_merge_one_by_one(self):
+        """A proof belongs to no platform: cake's newer proof of one cell must not drop tosh's proof of another."""
+        led = ilk.load_ledger(self.prog)
+        led["cells"]["t:a/aarch64@proof"] = rec("2026-12-11 01:00", "tosh")
+        led["cells"]["t:b/aarch64@proof"] = rec("2026-12-11 01:00", "b-old")
+        ilk.save_ledger(self.prog, led)
+        led, _ = self.merge({"cells": {"t:b/aarch64@proof": rec("2026-12-11 02:00", "cake")}, "history": []})
+        self.assertEqual(led["cells"]["t:a/aarch64@proof"]["hash"], "tosh")
+        self.assertEqual(led["cells"]["t:b/aarch64@proof"]["hash"], "cake")
+
     def test_remerge_is_a_noop(self):
         m4 = {"cells": {k: v for k, v in self.ours["cells"].items() if k.endswith("@darwin-arm64")}, "history": []}
         led, out = self.merge(m4)

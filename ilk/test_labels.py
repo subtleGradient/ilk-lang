@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -82,6 +83,7 @@ class Earning(unittest.TestCase):
         top = labels.earn_cell(self.REC, "h1", {"proof-footprint", "proof-functional"}, "draft")[0]
         self.assertEqual(top, "proved (draft law)")
         self.assertEqual(labels.earn_cell(self.REC, "h1", {"proof-functional"}, "ratified v1".split()[0])[0], "proved")
+        self.assertEqual(labels.earn_cell(self.REC, "h1", {"proof-functional"}, "ratified v2")[0], "proved")
         self.assertEqual(labels.earn_cell(self.REC, "h1", {"proof-footprint"})[0], "footprint-proved")
 
     def test_other_platform_is_marked_unverified(self):
@@ -164,6 +166,109 @@ class PlaceholderProof(unittest.TestCase):
         with tmp:
             prove.report(pkg, "f", "aarch64", ["worked_example"], "draft", True)
             self.assertFalse((root / "ledger.json").exists())
+
+
+class ProofRecords(unittest.TestCase):
+    """prove.py, "Proof records": the identity, reuse, the platform rule, and what a proof never replaces."""
+    PROOF = "theorem functional_proof : functional := x\n"
+
+    def setUp(self):
+        tmp, self.root, self.pkg = package(REAL_LAW, self.PROOF)
+        self.addCleanup(tmp.cleanup)
+        self.lean = self.root / "lean"                     # a private copy of every Lean-side input
+        for f in prove.lib_files() + [prove.LEAN_DIR / n for n in ("lakefile.toml", "lean-toolchain", "subset.toml",
+                                                                   "SUBSET.md", "ADMISSIONS.md")]:
+            to = self.lean / f.relative_to(prove.LEAN_DIR)
+            to.parent.mkdir(parents=True, exist_ok=True)
+            to.write_bytes(f.read_bytes())
+        self.gate = self.root / "gate"
+        self.gate.mkdir()
+        for n in ("prove.py", "subset_gate.py"):
+            (self.gate / n).write_bytes((labels.HERE / n).read_bytes())
+        for obj, attr, val in ((prove, "LEAN_DIR", self.lean), (labels, "HERE", self.gate)):
+            p = mock.patch.object(obj, attr, val)
+            p.start()
+            self.addCleanup(p.stop)
+        self.rec = labels.proof_record(self.pkg, "f", "aarch64", "draft", lean_ok=True)
+        self.ledger = self.root / "ledger.json"
+        self.ledger.write_text(json.dumps({"cells": {"fx:f/aarch64@proof": self.rec}, "history": []}))
+
+    def prove(self, lake=None, **kw):
+        """`ilk prove` on a host where Lean is `lake` (None: absent)."""
+        out = io.StringIO()
+        with mock.patch.object(prove, "find_tool", lambda n: lake), contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            return prove.run(self.pkg, **kw), out.getvalue()
+
+    def test_an_edit_to_any_input_voids_the_record_and_names_it(self):
+        edits = {"text": [self.pkg / "laws/f.ilk.lean", self.pkg / "impl/aarch64/f.ilk.lean"],
+                 "library": [self.lean / "IlkLean/A64/Sem.lean", self.lean / "IlkLean/A64/Decode.lean", self.lean / "lakefile.toml"],
+                 "subset": [self.lean / n for n in ("subset.toml", "SUBSET.md", "ADMISSIONS.md")],
+                 "toolchain": [self.lean / "lean-toolchain"],
+                 "gate": [self.gate / "prove.py", self.gate / "subset_gate.py"]}
+        self.assertEqual(set(edits), set(labels.PROOF_PARTS))
+        self.assertTrue(prove.reusable(self.pkg, "f", "aarch64"))
+        for part, files in edits.items():
+            for f in files:
+                was = f.read_bytes()
+                f.write_bytes(was + b"\n-- edited\ndef extra := 1\n")
+                kinds, note = labels.proof_earns(self.pkg, "f", "aarch64", self.rec)
+                self.assertEqual(kinds, set(), f)
+                self.assertIn(labels.PROOF_PARTS[part], note)
+                self.assertEqual(prove.reusable(self.pkg, "f", "aarch64"), "", f)
+                f.write_bytes(was)
+        self.assertTrue(prove.reusable(self.pkg, "f", "aarch64"))
+
+    def test_another_cells_words_do_not_void_it(self):
+        other = self.lean / "IlkLean/A64/Cell/OtherCell.lean"
+        other.write_text("namespace IlkLean.A64.Cell.OtherCell\n")
+        self.assertTrue(prove.reusable(self.pkg, "f", "aarch64"))
+
+    def test_a_record_in_the_old_form_earns_nothing(self):
+        self.assertEqual(labels.proof_earns(self.pkg, "f", "aarch64", {**self.rec, "inputs": "0" * 64})[0], set())
+
+    def test_unchanged_is_reused_without_lean_in_under_0_3_s(self):
+        t = time.perf_counter()
+        rc, out = self.prove()
+        self.assertLess(time.perf_counter() - t, 0.3)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("earns: proved (draft law)", out)
+        self.assertIn("1/1 reused", out)
+
+    def test_changed_fresh_or_failed_needs_lean(self):
+        self.assertEqual(self.prove(fresh=True)[0], 2)      # 2: no Lean here, so it tried to run
+        self.ledger.write_text(json.dumps({"cells": {"fx:f/aarch64@proof": {**self.rec, "status": "fail"}}}))
+        self.assertEqual(self.prove()[0], 2)
+        self.ledger.unlink()
+        self.assertEqual(self.prove()[0], 2)
+
+    def test_a_proof_never_stands_in_for_the_check(self):
+        prog = ilk.parse(str(REPO / "proto" / "mayaz.ilk"))
+        bias = next(c for c in prog.columns if c.name == "bias")
+        led = {"cells": {"mayaz:bias/aarch64@proof": {**self.rec, "hash": "x"}}}
+        self.assertFalse(ilk.passed(prog, led, bias, "aarch64"))     # what `ilk build` binds by
+
+    def test_an_expired_ratification_is_not_shown_from_the_record(self):
+        rec = {**self.rec, "law_label": "ratified v9"}
+        self.assertTrue(prove.claim(self.pkg, "f", "aarch64", rec, labels.current_law_label(self.pkg, "f")).endswith("(draft law)"))
+
+
+class ListingTie(unittest.TestCase):
+    def test_lean_words_must_be_the_committed_listings(self):
+        src = REPO / "proto" / "mayaz.ilk"
+        self.assertEqual(labels.listing_drift(src, "bias", "aarch64"), "")
+        with tempfile.TemporaryDirectory() as d:
+            pkg = Path(d) / "proto" / "mayaz.ilk"
+            f = pkg / "impl" / "aarch64" / "bias.ilk.a64.htm"
+            f.parent.mkdir(parents=True)
+            viewer = Path(d) / "ilk" / "mc" / "ilk-mc.js"      # the listing's prologue names its repository's viewer
+            viewer.parent.mkdir(parents=True)
+            viewer.write_text("")
+            text = (src / "impl" / "aarch64" / "bias.ilk.a64.htm").read_text()
+            f.write_text(text)
+            self.assertEqual(labels.listing_drift(pkg, "bias", "aarch64"), "")
+            self.assertEqual(text.count("add.i g g 15"), 1)
+            f.write_text(text.replace("add.i g g 15", "add.i g g 31"))
+            self.assertIn("does not hold the words", labels.listing_drift(pkg, "bias", "aarch64"))
 
 
 class Status(unittest.TestCase):

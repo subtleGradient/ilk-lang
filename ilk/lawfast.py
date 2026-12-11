@@ -179,6 +179,14 @@ def cmd_quick(prog, only, tiers):
                   + (f" · pending: {', '.join(pending)}" if pending else ""))
             for f in fails[:3]:
                 print(f"     {f}")
+    import labels
+    import prove
+    for col, tier, _f in prove.proof_files(prog.path, only):     # EVIDENCE or nothing: quick never runs Lean
+        if not tiers or tier in tiers:
+            key = labels.proof_key(prog.path, col, tier)
+            held = prove.reusable(prog.path, col, tier)
+            print(f"REUSED {key:28s} {held}" if held else
+                  f"STALE  {key:28s} earns nothing: {labels.proof_earns(prog.path, col, tier, led['cells'].get(key))[1]}")
     ppath.write_text(json.dumps(partial, indent=1))
     print(f"quick: {counts['reused']} cells reused as evidence (ledger, same hash and toolchain) · "
           f"{counts['partial-pass']} partial passes · {counts['partial-cached']} partial (cached) · {counts['fail']} failing"

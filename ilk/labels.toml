@@ -18,7 +18,8 @@
 #                    count, artifact}: a native run on EVERY input of the stated domain, compared bit for bit with
 #                    the law's reference, with the footprint checked. It claims that domain and nothing beyond.
 #                    Written by `ilk bounded PKG --col C --tier T --domain TEXT --count N --artifact PATH`.
-#   proof-footprint  a proof record `<pkg>:<col>/<tier>@proof` whose inputs equal the current files and in which
+#   proof-footprint  a proof record `<pkg>:<col>/<tier>@proof` whose inputs (law, words, proof, Lean library, subset,
+#                    toolchain, checker: prove.py, "Proof records") equal the current files and in which
 #                    the law named `footprint` was checked by Lean AND mentions the cell's words.
 #   proof-functional the same for the law named `functional`.
 #   law_<tier>       (lean/RATIFY.md v2: the statement in laws/<col>.<tier>.ilk.lean that binds the shapes to a run.)
