@@ -177,7 +177,7 @@ new one is added.
         exh f32 [-6, -4]: every float32 in the range · tol abs 0, rel 4.2e-6
         exh f32 [-10, -6]: every float32 in the range · tol abs 0, rel 9e-6
         exh f32 [-3.4028235e38, -10]: every float32 in the range · tol abs 1e-37, rel 1.7e-5
-        rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-37, rel 1.7e-5
+        (line 2 as today)
 
 -- col softmax
 \ev     (line 1 as today)

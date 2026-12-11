@@ -19,7 +19,7 @@ import bounded  # noqa: E402
 
 ilk = bounded.ilk
 BIG = "3.4028235e38"
-NEW = {   # column: every \ev line after the change. "keep" marks a line that is there today
+NEW = {   # column: every \ev line after the change. "keep": today's line at this place, or today's last one if the list grew past it
     "expneg": [f"exh f32 [-{BIG}, 0]: every float32 in the range · tol abs 0, rel 2.5e-7",
                "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 0, rel 2.5e-7"],
     "gelu": [f"exh f32 [-1, {BIG}]: every float32 in the range · tol abs 2e-38, rel 6e-7",
@@ -28,7 +28,7 @@ NEW = {   # column: every \ev line after the change. "keep" marks a line that is
              "exh f32 [-6, -4]: every float32 in the range · tol abs 0, rel 4.2e-6",
              "exh f32 [-10, -6]: every float32 in the range · tol abs 0, rel 9e-6",
              f"exh f32 [-{BIG}, -10]: every float32 in the range · tol abs 1e-37, rel 1.7e-5",
-             "rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-37, rel 1.7e-5"],
+             "keep"],
     "softmax": ["keep",
                 "rand 10: M ∈ {2, 32, 300}; L ∈ {17, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 12, 0.2) · tol abs 0, rel 6e-6",
                 "rand 8: M ∈ {2, 8}; L ∈ {17, 96}; ld = (L + 15) // 16 * 16; s ~ U(-2, 0) · tol abs 0, rel 6e-7"],
@@ -62,7 +62,7 @@ for pkg, cols in PKGS.items():
         c = next(c for c in prog.columns if c.name == col)
         ns = ilk.law_names(b, c)
         today = c.cell("ev").splitlines()
-        lines = [today[i] if x == "keep" else x for i, x in enumerate(NEW[col])]
+        lines = [today[min(i, len(today) - 1)] if x == "keep" else x for i, x in enumerate(NEW[col])]
         for t in ilk.checked_tiers(prog):
             if c.impl(t) is None:
                 continue
