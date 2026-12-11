@@ -37,6 +37,25 @@ path = "../refs/mayaz-src/src/mayaz/model/render.py"
 sha256 = "3171d2ade6413a9671ab0f6f6b565ccb719e0994228ba6f77b15201b88149adc"
 covers = "upstream's renderer: what segment ids mean, and collate, which pads a row with position 0 and segment -1"
 
+# --- rank 1: the ABI, through its shared checklist (ilk/lean/anchors/aapcs64.toml). `ilk ratify` also adds it as
+# m:abi:aapcs64; these two anchors say which of its items each clause leans on. The checklist is not reviewed by
+# another family yet, so G1 refuses both until its [review] is filled in.
+
+[[anchor]]
+id = "aapcs64"
+rank = 1
+std = "aapcs64"
+sha256 = "348c729d017dc00b0fa94859913e64069b9f49bcbb33fa4e57a161c7e62d330c"
+covers = "what a call must leave as it found it: r19-r29 and SP callee-saved, all 64 bits (items 1, 17); the bottom 64 bits of v8-v15 (25); r18 is the platform's, and Apple reserves x18 (14-16); x29 a frame record, which a leaf may skip (21-23); the return goes to LR's value at the call (19, 20). The law asks more than this: x18 on Linux and x30 unchanged too. Says that FPCR's NEP bit is zero at return and its reserved bits are not modified (27-30), which the law does not state: the A64 model has no FPCR"
+
+[[anchor]]
+id = "a64-stack"
+rank = 1
+std = "aapcs64"
+sha256 = "348c729d017dc00b0fa94859913e64069b9f49bcbb33fa4e57a161c7e62d330c"
+tier = "aarch64"
+covers = "SP mod 16 = 0 at a public interface and whenever memory is accessed via SP (items 44, 45, 48): the cell's SP-relative accesses need it. The same section bounds SP by the stack limit and forbids any access to [limit, SP) (39-43); Apple keeps only 128 bytes below SP safe (47). The law states neither: pre_aarch64 asks only 8 * Lq <= sp, and the A64 model has no interrupts, so an access below the current SP is invisible to it"
+
 # --- rank 4: what the drafter assumed
 
 [[anchor]]
@@ -109,12 +128,6 @@ assume = true
 why = "\\cap names what the cell reads and writes; that padding columns Lq..ld-1 stay untouched, that a tier may use scratch just below its stack pointer, and that every other byte keeps its value is the drafter's reading of it"
 bears = ["G5", "G7"]
 
-[[anchor]]
-id = "aapcs64"
-rank = 4
-assume = true
-why = "x18-x30, d8-d15 and SP come back unchanged: AAPCS64 (and Apple's rule for x18), from the drafter's knowledge. The checklist ilk/lean/anchors/aapcs64.toml that would make this rank 1 is not written yet, and needs another model family to review it. Known gap: FPCR is not named"
-bears = ["G5", "G7"]
 
 # --- rank 4, aarch64 only: limits whose only reason is that cell's code (pre_aarch64, law_aarch64)
 
@@ -124,14 +137,6 @@ rank = 4
 assume = true
 tier = "aarch64"
 why = "bias.s writes 4 columns per step and tests both loops at the bottom, so it needs Lq to be a multiple of 4 and at least 4. The c99, agx, vulkan and metal cells take any Lq; \\cap tags the limit (t8103), aarch64's old name"
-bears = ["G4"]
-
-[[anchor]]
-id = "a64-stack"
-rank = 4
-assume = true
-tier = "aarch64"
-why = "AAPCS64: SP is a multiple of 16 at a call; the cell's SP-relative accesses need it. No reviewed checklist yet (see aapcs64)"
 bears = ["G4"]
 
 [[anchor]]
@@ -147,5 +152,5 @@ id = "a64-call"
 rank = 4
 assume = true
 tier = "aarch64"
-why = "how a call of the cell maps to the law's names: the seven arguments in x0-x6 as unsigned 64-bit numbers, pos as signed 32-bit words of the entry memory, the return address outside the cell, the run as ilk/lean/IlkLean/A64 models it. From AAPCS64 and the generated ilk.h, by the drafter"
+why = "how a call of the cell maps to the law's names: the seven arguments in x0-x6 as unsigned 64-bit numbers, pos as signed 32-bit words of the entry memory, the return address outside the cell, the run as ilk/lean/IlkLean/A64 models it. The register part follows from checklist aapcs64 items 4-7, 9 and 10 (pointers and LP64 longs in x0-x6, each a whole 64-bit register) and 37 (little-endian), given the prototype ilk.h generates (ilk/ilk.py c_params: void-returning, pointers and long); the reading of that prototype, the return address outside the cell, and the A64 model (EL0, no interrupts, no memory tagging: tagged pointers that alias would break the law's disjointness, items 11 and 36) stay the drafter's"
 bears = ["G4", "G5", "G7"]

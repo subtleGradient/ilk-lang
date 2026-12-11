@@ -5290,23 +5290,42 @@
     "checked": "2026-12-10 22:57"
    }
   },
+  "mayaz:bias/aarch64@proof": {
+   "status": "pass",
+   "inputs": "d7b8c7d1050b9618a9e2dceaff82eac9eae80df8722e2627f53cfdc8ebbc496b",
+   "laws": {
+    "worked_example": {
+     "about_cell": false
+    },
+    "law_aarch64": {
+     "about_cell": true
+    }
+   },
+   "law_label": "draft",
+   "earns": [
+    "proof-footprint"
+   ],
+   "checked": "2026-12-10 23:59"
+  },
   "mayaz:bias/law@ratify": {
    "status": "fail",
    "label": "draft",
    "procedure": 2,
    "implements": 1,
-   "inputs": "49f2095901120e2b7863624cf5b8a20f0ee84badaeed2c3be6255c4a82e84325",
+   "inputs": "b3602c3f8bf315450130639a365d6d35657ac13a2b7a38c9bed05a660f6b1249",
    "unread": [
     "anchor:m:source.1"
    ],
    "evidence": "",
-   "checked": "2026-12-11T04:54:29+00:00",
+   "checked": "2026-12-11T05:04:05+00:00",
    "gates": {
     "G1": {
      "status": "fail",
      "notes": [
-      "no ABI checklist lists tier aarch64 (ilk/lean/anchors/<std>.toml with tiers = [\"aarch64\"])",
+      "aapcs64: checklist aapcs64 has no [review] (model, family): not reviewed",
+      "a64-stack: checklist aapcs64 has no [review] (model, family): not reviewed",
       "m:source.1: /var/lib/shared-models/decision/MayaZ-17M/mayaz_fp32.onnx is not read by this host (url anchors are never fetched): rank 4 here",
+      "m:abi:aapcs64: checklist aapcs64 has no [review] (model, family): not reviewed",
       "assumption-only clause within bears on G5, whose artifacts are not here yet",
       "assumption-only clause within bears on G7, whose artifacts are not here yet",
       "assumption-only clause disjoint bears on G5, whose artifacts are not here yet",
@@ -5330,15 +5349,11 @@
       "assumption-only clause pre.16 bears on G4, whose artifacts are not here yet",
       "assumption-only clause pre_aarch64.1 bears on G4, whose artifacts are not here yet",
       "assumption-only clause pre_aarch64.2 bears on G4, whose artifacts are not here yet",
-      "assumption-only clause pre_aarch64.3 bears on G4, whose artifacts are not here yet",
       "assumption-only clause pre_aarch64.4 bears on G4, whose artifacts are not here yet",
       "assumption-only clause pre_aarch64.5 bears on G4, whose artifacts are not here yet",
       "assumption-only clause pre_aarch64.6 bears on G4, whose artifacts are not here yet",
       "assumption-only clause pre_aarch64.7 bears on G4, whose artifacts are not here yet",
       "assumption-only clause pre_aarch64.8 bears on G4, whose artifacts are not here yet",
-      "assumption-only clause returns bears on G5, whose artifacts are not here yet",
-      "assumption-only clause returns bears on G6, whose artifacts are not here yet",
-      "assumption-only clause returns bears on G7, whose artifacts are not here yet",
       "assumption-only clause exPos bears on G6, whose artifacts are not here yet",
       "assumption-only clause exSeg bears on G6, whose artifacts are not here yet",
       "assumption-only clause grid4 bears on G6, whose artifacts are not here yet",
@@ -5398,23 +5413,6 @@
      ]
     }
    }
-  },
-  "mayaz:bias/aarch64@proof": {
-   "status": "pass",
-   "inputs": "d7b8c7d1050b9618a9e2dceaff82eac9eae80df8722e2627f53cfdc8ebbc496b",
-   "laws": {
-    "worked_example": {
-     "about_cell": false
-    },
-    "law_aarch64": {
-     "about_cell": true
-    }
-   },
-   "law_label": "draft",
-   "earns": [
-    "proof-footprint"
-   ],
-   "checked": "2026-12-10 23:59"
   }
  },
  "history": [
