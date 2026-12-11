@@ -1,0 +1,118 @@
+{
+ "quartic-digits-swapped": {
+  "why": "1. quartic-digits-swapped",
+  "edits": [
+   [
+    ".float 0.041665796\n",
+    ".float 0.041566797\n"
+   ]
+  ],
+  "expect": [
+   "slips",
+   "slips"
+  ]
+ },
+ "ln2-lo-digits-swapped": {
+  "why": "2. ln2-lo-digits-swapped",
+  "edits": [
+   [
+    ".float -0.00021219444\n",
+    ".float -0.00021291444\n"
+   ]
+  ],
+  "expect": [
+   "slips",
+   "caught"
+  ]
+ },
+ "ln2-lo-step-dropped": {
+  "why": "3. ln2-lo-step-dropped",
+  "edits": [
+   [
+    "fmls v1.4s, v4.4s, v18.4s\n",
+    ""
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ },
+ "truncate-not-nearest": {
+  "why": "4. truncate-not-nearest",
+  "edits": [
+   [
+    "fmul v4.4s, v3.4s, v16.4s\nfrintn v4.4s, v4.4s\n",
+    "fmul v4.4s, v3.4s, v16.4s\n.inst 0x4ea19884\n"
+   ],
+   [
+    "fmul v4.4s, v2.4s, v16.4s\nfrintn v4.4s, v4.4s\n",
+    "fmul v4.4s, v2.4s, v16.4s\n.inst 0x4ea19884\n"
+   ],
+   [
+    "fmul v4.4s, v1.4s, v16.4s\nfrintn v4.4s, v4.4s\n",
+    "fmul v4.4s, v1.4s, v16.4s\n.inst 0x4ea19884\n"
+   ],
+   [
+    "frintn v4.4s, v4.4s\n",
+    ".inst 0x4ea19884\n"
+   ]
+  ],
+  "expect": [
+   "slips",
+   "slips"
+  ]
+ },
+ "clamp-missing-one-group": {
+  "why": "5. clamp-missing-one-group",
+  "edits": [
+   [
+    "fmax v2.4s, v2.4s, v26.4s\n",
+    ""
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ },
+ "max-skips-last-row": {
+  "why": "6. max-skips-last-row",
+  "edits": [
+   [
+    "ld1 {v28.4s-v31.4s}, [x7], x4\n",
+    "ld1 {v28.4s-v31.4s}, [x7]\n"
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ },
+ "column-loop-inclusive": {
+  "why": "7. column-loop-inclusive",
+  "edits": [
+   [
+    "b.lt L1\n",
+    "b.le L1\n"
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ },
+ "stale-register-in-unroll": {
+  "why": "8. stale-register-in-unroll",
+  "edits": [
+   [
+    "fmul v6.4s, v3.4s, v3.4s\n",
+    "fmul v6.4s, v3.4s, v2.4s\n"
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ }
+}

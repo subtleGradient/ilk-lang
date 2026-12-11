@@ -1,0 +1,122 @@
+{
+ "short-inv-sqrt2": {
+  "why": "1. short-inv-sqrt2",
+  "edits": [
+   [
+    ".float 0.70710677\n",
+    ".float 0.7071\n"
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ },
+ "erfcc-digit-swap": {
+  "why": "2. erfcc-digit-swap",
+  "edits": [
+   [
+    ".float 0.09678418\n",
+    ".float 0.09687418\n"
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ },
+ "ln2-lo-sign": {
+  "why": "3. ln2-lo-sign",
+  "edits": [
+   [
+    ".float -0.00021219444\n",
+    ".float 0.00021219444\n"
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ },
+ "wrong-exp-floor": {
+  "why": "4. wrong-exp-floor",
+  "edits": [
+   [
+    ".float -87.33654\n",
+    ".float -103.97208\n"
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ },
+ "redundant-round": {
+  "why": "5. redundant-round",
+  "edits": [
+   [
+    "frintn v4.4s, v4.4s\n",
+    ""
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ },
+ "one-newton-reciprocal": {
+  "why": "6. one-newton-reciprocal",
+  "edits": [
+   [
+    "fdiv v6.4s, v25.4s, v6.4s\n",
+    ".inst 0x4ea1d8c7\n.inst 0x4e27fcc6\nfmul v6.4s, v6.4s, v7.4s\n"
+   ]
+  ],
+  "expect": [
+   "slips",
+   "caught"
+  ]
+ },
+ "one-minus-tail": {
+  "why": "7. one-minus-tail",
+  "edits": [
+   [
+    "fadd v2.4s, v25.4s, v25.4s\nfsub v2.4s, v2.4s, v3.4s\n",
+    "fsub v2.4s, v25.4s, v3.4s\n"
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ },
+ "no-empty-guard": {
+  "why": "8. no-empty-guard",
+  "edits": [
+   [
+    "L4:\n",
+    "L3:\n"
+   ],
+   [
+    "ret\nL3:\n",
+    ""
+   ],
+   [
+    "b.gt L1\n",
+    "b.gt L1\nret\n"
+   ],
+   [
+    "adr x9, L4\n",
+    "adr x9, L3\n"
+   ],
+   [
+    "cbz x2, L2\nadr x9, L3\n",
+    "adr x9, L2\n"
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ }
+}

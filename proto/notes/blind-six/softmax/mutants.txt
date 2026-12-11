@@ -1,0 +1,221 @@
+# Plausible mistakes in `col softmax`
+
+Nothing here was assembled or run. Error sizes are hand estimates. Line numbers refer to BRIEF.md.
+
+Notation: `d = s - column max` (so `d <= 0`), `n = round(d * log2 e)`, and `rr` is the reduced argument.
+In the correct code `|rr| <= 0.3466`. "Columns 4-7" means columns 4-7 of every 16-column block.
+
+| # | name | kind | expected size |
+|---|------|------|---------------|
+| 1 | quartic-digits-swapped | numeric, constant | ~2e-6 relative: small, **may pass a loose tolerance** |
+| 2 | ln2-lo-digits-swapped | numeric, constant | ~5e-7 absolute, up to 9e-5 relative: **unsure** |
+| 3 | ln2-lo-step-dropped | numeric, missing term | 2e-4 to 2.7e-2 relative |
+| 4 | truncate-not-nearest | numeric, rounding | ~9e-7 relative: **unsure** |
+| 5 | clamp-missing-one-group | numeric, clamp | infinities, NaN or garbage |
+| 6 | max-skips-last-row | pointer / loop setup | large, but cancels after normalizing |
+| 7 | column-loop-inclusive | loop bound | memory corruption |
+| 8 | stale-register-in-unroll | copy-paste | large, in 4 of 16 columns |
+
+## 1. quartic-digits-swapped
+
+Line 179.
+
+Before:
+```
+.float 0.041665796
+```
+After:
+```
+.float 0.041566796
+```
+
+**Thinking.** The coefficients are retyped from a reference table. The reviewer knows 1/24 = 0.041666...,
+sees `0.0415...` or `0.0416...` followed by minimax-looking digits, and accepts that it is not exactly 1/24.
+
+**What goes wrong.** The `rr^4` coefficient is low by 9.9e-5, so every exponential is low by `9.9e-5 * rr^4`.
+The worst case is `|rr|` near 0.3466, for example `d` near -0.3466, where the weight is about 1.4e-6 too
+small (2.0e-6 relative, some 20+ ulp). It is nearly exact when `rr` is near 0, including the best key (`d = 0`)
+and masked keys, so a test on round multiples of ln 2 sees nothing. All columns are affected.
+
+**Tolerance.** Caught at 1e-6 relative if the inputs cover `rr` near the ends of its range. It passes at 1e-5.
+
+## 2. ln2-lo-digits-swapped
+
+Line 175.
+
+Before:
+```
+.float -0.00021219444
+```
+After:
+```
+.float -0.00021291444
+```
+
+**Thinking.** Same retyping slip, in the low half of the split ln 2. It looks like a correction
+to a correction, and the sign and exponent (the parts people check) are right.
+
+**What goes wrong.** The reduced argument is off by `7.2e-7 * |n|`, so weights are too small by that relative
+amount. It is exact for `n = 0` (`d > -0.3466`) and grows with distance from the maximum:
+about 1.4e-5 relative at `n = -20` and 9e-5 at the clamp. Those weights are themselves tiny, so the largest
+absolute error is only about 5e-7, around `n = -1` and `n = -2`.
+
+**Tolerance.** Unsure. A per-element relative check at 1e-5 finds it given scores well below the
+maximum (`d` below about -10). An absolute check at 1e-6, or a check on `r` alone, probably does not.
+
+## 3. ln2-lo-step-dropped
+
+Lines 86-88, the second unrolled group only.
+
+Before:
+```
+fmls v1.4s, v4.4s, v17.4s
+fmls v1.4s, v4.4s, v18.4s
+mov v5.16b, v20.16b
+```
+After:
+```
+fmls v1.4s, v4.4s, v17.4s
+mov v5.16b, v20.16b
+```
+
+**Thinking.** The two `fmls` lines differ by one character and look like an accidental duplicate. Alternatively,
+someone reasons that `fmls` is fused and so one subtraction of ln 2 is enough, forgetting that `v17` is
+0.6933594 and not ln 2. The edit is made in one group and the others are missed.
+
+**What goes wrong.** In columns 4-7, weights with `n != 0` are too large by a factor `exp(2.12e-4 * |n|)`:
+2.1e-4 relative at `n = -1`, rising to about 2.7% at the clamp. The largest absolute error is about
+1.5e-4. `r` for those columns is slightly low. There is no error when all scores are within 0.3466 of the
+maximum, or when `L <= 4`.
+
+**Tolerance.** Should exceed any reasonable one, provided the test has `L > 4` and some spread in the scores.
+
+## 4. truncate-not-nearest
+
+Lines 62, 85, 108 and 131 (the same edit in all four groups).
+
+Before:
+```
+frintn v4.4s, v4.4s
+```
+After:
+```
+frintz v4.4s, v4.4s
+```
+
+**Thinking.** The value is converted with `fcvtzs` further down, which truncates, so using the `z` form here
+looks consistent. Any integer `n` gives a mathematically valid reduction, so it seems only a matter of taste.
+
+**What goes wrong.** For `d <= 0`, truncation rounds towards zero, so `rr` ranges over (-0.6931, 0] rather than
+[-0.3466, 0.3466]. The polynomial was fitted to the narrower range. The error is largest as `rr` approaches
+-0.6931, for example `d` just above -0.6931: about 4e-7 absolute on a weight of 0.5, or 9e-7 relative (around
+7 ulp, against the usual 1 or 2). Where `rr` was already in (-0.3466, 0] nothing changes.
+
+**Tolerance.** Unsure. The polynomial degrades gracefully, so this passes at 1e-6 relative or looser and is
+only visible to a tolerance of a few ulp, with inputs aimed at the bad half of the range.
+
+## 5. clamp-missing-one-group
+
+Lines 105-107, the third unrolled group only.
+
+Before:
+```
+fmul v1.4s, v5.4s, v4.4s
+fmax v2.4s, v2.4s, v26.4s
+fmul v4.4s, v2.4s, v16.4s
+```
+After:
+```
+fmul v1.4s, v5.4s, v4.4s
+fmul v4.4s, v2.4s, v16.4s
+```
+
+**Thinking.** While unrolling or reordering, the author moves the four clamps around (say, to group them after
+the four `fsub`s) and loses one. The remaining groups still show an `fmax`, so the reviewer's eye fills it in.
+
+**What goes wrong.** In columns 8-11, any score more than about 87.7 below its column maximum produces an `n`
+below -126, and `(n + 127) << 23` is no longer a valid power of two. `n = -127` gives 0; `n = -128` gives the bit
+pattern of -infinity; lower values wrap into the sign bit and give huge wrong numbers. A mask of -1e9 gives
+garbage and a mask of -inf gives NaN. The bad weight also poisons `r` for that column. Ordinary unmasked
+scores, and tests with `L <= 8`, behave perfectly.
+
+**Tolerance.** Far beyond it whenever a masked key is present in an affected column.
+
+## 6. max-skips-last-row
+
+Line 36.
+
+Before:
+```
+ld1 {v28.4s-v31.4s}, [x7], x4
+```
+After:
+```
+ld1 {v28.4s-v31.4s}, [x7]
+```
+
+**Thinking.** This load is just seeding the running maximum from row 0, so the author writes a plain load and
+lets the loop do the walking. The second pass's load at line 55 is also without post-increment, so it looks normal.
+
+**What goes wrong.** The loop runs `M - 1` times starting at row 0 again, so it covers rows 0 to `M - 2` and
+never sees the last row. When the last row holds the strict column maximum, the subtracted value is too small.
+`s` in that column comes out too large by a common factor (the last row's weight exceeds 1) and `r` too small
+by the same factor. `s * r` is still about right, so a test of only the normalized weights passes. If the last
+row leads by more than about 88, for example because all other keys are masked, the exponential overflows to
+infinity or garbage. `M = 1`, and columns whose maximum is in an earlier row, are unaffected.
+
+**Tolerance.** Well beyond it when `s` or `r` is compared directly and the last row wins by a visible margin.
+
+## 7. column-loop-inclusive
+
+Lines 165-167.
+
+Before:
+```
+add x5, x5, #16
+cmp x5, x3
+b.lt L1
+```
+After:
+```
+add x5, x5, #16
+cmp x5, x3
+b.le L1
+```
+
+**Thinking.** "Keep going until all L columns are covered, including the partial last block." The author worries
+about dropping the tail when `L` is not a multiple of 16 and picks the inclusive comparison to be safe.
+
+**What goes wrong.** When `L` is an exact multiple of 16, one extra block is processed. It writes 16 floats past
+the end of `r`, and rewrites columns `L` to `L + 15` of `s`. If `ld = L`, those are the first columns of the
+next row, already finished, so correct results are overwritten, and the last row runs past the end of the array.
+If `ld` is larger, only padding or neighbouring data is hit. When `L` is not a multiple of 16 the behaviour is
+identical to the original.
+
+**Tolerance.** Not a numeric issue. Detected by `L = 16` or 32 with `ld = L`, or by guard values after `r`. A
+test that uses `ld >= L + 16` and checks only the first `L` columns misses it.
+
+## 8. stale-register-in-unroll
+
+Line 144, the fourth unrolled group.
+
+Before:
+```
+fmul v6.4s, v3.4s, v3.4s
+```
+After:
+```
+fmul v6.4s, v3.4s, v2.4s
+```
+
+**Thinking.** The fourth group was made by copying the third and renaming `v2` to `v3` by hand. One operand on
+the only line where the register appears twice was missed. Among 23 near-identical lines, `v3 ... v2` does not
+stand out.
+
+**What goes wrong.** At that point `v2` holds the finished weights of columns 8-11, so columns 12-15 compute
+`rr * weight(column - 4)` in place of `rr^2`. The result then depends on an unrelated column. For
+`d = -0.3` with a neighbouring weight of 1, the weight comes out near 0.56 when it should be 0.74. Entries with
+`rr` near 0 are hardly affected, which covers the best key and fully masked keys, so one-hot style tests pass.
+Tests with `L <= 12` never look at these columns.
+
+**Tolerance.** Far beyond it for general scores with `L > 12`.

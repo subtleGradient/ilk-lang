@@ -1,0 +1,122 @@
+{
+ "ln2-hi-corrected": {
+  "why": "1. ln2-hi-corrected",
+  "edits": [
+   [
+    ".float 0.6933594\n",
+    ".float 0.6931472\n"
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ },
+ "ln2-lo-transposed": {
+  "why": "2. ln2-lo-transposed",
+  "edits": [
+   [
+    ".float -0.00021219444\n",
+    ".float -0.00021291444\n"
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ },
+ "c4-wrong-digit": {
+  "why": "3. c4-wrong-digit",
+  "edits": [
+   [
+    ".float 0.041665796\n",
+    ".float 0.041565794\n"
+   ]
+  ],
+  "expect": [
+   "slips",
+   "caught"
+  ]
+ },
+ "clamp-at-88": {
+  "why": "4. clamp-at-88",
+  "edits": [
+   [
+    ".float -87.33654\n",
+    ".float -88\n"
+   ]
+  ],
+  "expect": [
+   "slips",
+   "caught"
+  ]
+ },
+ "truncate-not-nearest": {
+  "why": "5. truncate-not-nearest (tiny, unsure)",
+  "edits": [
+   [
+    "frintn v1.4s, v1.4s\n",
+    ".inst 0x4ea19821\n"
+   ]
+  ],
+  "expect": [
+   "slips",
+   "caught"
+  ]
+ },
+ "clamp-after-scale": {
+  "why": "6. clamp-after-scale",
+  "edits": [
+   [
+    "fmul v1.4s, v0.4s, v16.4s\n",
+    ""
+   ],
+   [
+    "ld1 {v0.4s}, [x1], #16\n",
+    "ld1 {v0.4s}, [x1], #16\nfmul v1.4s, v0.4s, v16.4s\n"
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ },
+ "r-squared-hoisted": {
+  "why": "7. r-squared-hoisted",
+  "edits": [
+   [
+    "fmul v3.4s, v0.4s, v0.4s\n",
+    ""
+   ],
+   [
+    "fmls v0.4s, v1.4s, v18.4s\n",
+    "fmls v0.4s, v1.4s, v18.4s\nfmul v3.4s, v0.4s, v0.4s\n"
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ },
+ "no-zero-guard": {
+  "why": "8. no-zero-guard",
+  "edits": [
+   [
+    "ret\nL3:\n",
+    ""
+   ],
+   [
+    "b.gt L1\n",
+    "b.gt L1\nret\n"
+   ],
+   [
+    "cbz x2, L2\nadr x9, L3\n",
+    "adr x9, L2\n"
+   ]
+  ],
+  "expect": [
+   "caught",
+   "caught"
+  ]
+ }
+}

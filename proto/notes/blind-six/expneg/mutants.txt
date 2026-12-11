@@ -1,0 +1,161 @@
+# Plausible mistakes in `expneg`
+
+Worked out by hand from BRIEF.md. Nothing was assembled or run, so the error sizes are estimates.
+
+Notation: `k = round(x·log2 e)`, `r = x − k·ln2`, so normally |r| ≤ 0.3466. "Rel." means relative error. One float32 ulp is 6e-8 to 1.2e-7 relative. BRIEF.md gives no numeric tolerance, so "tiny" below means within about ten ulps.
+
+| # | Name | Kind | Size of error |
+|---|---|---|---|
+| 1 | ln2-hi-corrected | constant | up to 2.6% |
+| 2 | ln2-lo-transposed | constant, swapped digits | up to 9e-5 |
+| 3 | c4-wrong-digit | constant, one digit | up to 2e-6 |
+| 4 | clamp-at-88 | clamp | returns 0 in the deep tail |
+| 5 | truncate-not-nearest | rounding | up to about 9e-7, **tiny, unsure** |
+| 6 | clamp-after-scale | instruction order | garbage or -inf in the deep tail |
+| 7 | r-squared-hoisted | register clobber | 8% at x = 0 |
+| 8 | no-zero-guard | boundary | writes 4 floats when n = 0 |
+
+## 1. ln2-hi-corrected
+
+Before:
+```
+.float 0.6933594
+```
+After:
+```
+.float 0.6931472
+```
+
+**Thinking:** "ln 2 is 0.6931472. Someone mistyped it as 0.6933594." The constant is really the high part of a split ln 2 (355/512). It is deliberately too large, and the next constant, -0.00021219444, makes up the difference.
+
+**What goes wrong:** The low part is still applied, so `r` is off by `k · 2.122e-4`. Results are too small by about 0.02% at k = -1, growing to about 2.6% at k = -126. Inputs in about (-0.3466, 0] have k = 0 and stay exactly right, so a check near zero passes.
+
+## 2. ln2-lo-transposed
+
+Before:
+```
+.float -0.00021219444
+```
+After:
+```
+.float -0.00021291444
+```
+
+**Thinking:** Retyping the constant from a reference and swapping two neighbouring digits (`2194` becomes `2914`). The sign, magnitude and length all still look right.
+
+**What goes wrong:** `r` is off by `k · 7.2e-7`. The result is too small by about 7e-7 rel. at k = -1, 1e-5 near x = -10, and 9e-5 near x = -87. There is no error when k = 0. A relative check over the full range catches it. An absolute tolerance such as 1e-6 probably won't, because the outputs are already small where the relative error is large.
+
+## 3. c4-wrong-digit
+
+Before:
+```
+.float 0.041665796
+```
+After:
+```
+.float 0.041565796
+```
+
+**Thinking:** A one-digit slip while copying a run of sixes. A reviewer expects "about 1/24, but not exactly, because it is a fitted coefficient", so a small deviation looks intentional.
+
+**What goes wrong:** The polynomial loses `1e-4 · r^4`. That is nothing near r = 0 and about 1.4e-6 at |r| = 0.3466. The worst case is about 2e-6 rel. (roughly 24 ulps), for r near -0.3466, e.g. x ≈ -0.346 or x ≈ -1.039. It repeats in every octave. A tolerance of 1e-6 rel. catches it if inputs near those edges are sampled. A tolerance of 1e-5 misses it.
+
+## 4. clamp-at-88
+
+Before:
+```
+.float -87.33654
+```
+After:
+```
+.float -88.0
+```
+
+**Thinking:** "float32 exp runs out at about ±88." 88 is the familiar cutoff for overflow on the positive side, and it is used here by symmetry as a tidy round number.
+
+**What goes wrong:** Only inputs below -87.33654 are affected.
+- From there down to about -87.683, k is still -126 and the result falls below the required floor. At x = -87.5 it is about 1.0e-38 instead of 1.18e-38, or 15% low.
+- Below about -87.683, k = -127, the biased exponent is 0, and the scale factor becomes 0.0. The output is exactly 0 instead of about 1.18e-38.
+
+The relative error is 100%, but the absolute error is only 1.2e-38. Any check with an absolute tolerance misses it.
+
+## 5. truncate-not-nearest (tiny, unsure)
+
+Before:
+```
+frintn v1.4s, v1.4s
+```
+After:
+```
+frintz v1.4s, v1.4s
+```
+
+**Thinking:** "I need the integer part, and the later `fcvtzs` truncates anyway, so use the matching rounding mode." The identity `exp(x) = 2^k · exp(r)` holds for any integer k, so the algebra still checks out.
+
+**What goes wrong:** `r` now covers (-0.693, 0] instead of [-0.3466, 0.3466], and the polynomial is used outside the range it was fitted for. The results are the same wherever truncation and nearest agree. The error is largest just before k steps, e.g. x ≈ -0.69, where I estimate about 9e-7 rel. too small (roughly 7 ulps).
+
+**Unsure:** This would fail a tolerance of a few ulps or 5e-7, and pass 1e-6 or looser.
+
+## 6. clamp-after-scale
+
+Before:
+```
+fmax v0.4s, v0.4s, v26.4s
+fmul v1.4s, v0.4s, v16.4s
+```
+After:
+```
+fmul v1.4s, v0.4s, v16.4s
+fmax v0.4s, v0.4s, v26.4s
+```
+
+**Thinking:** Rescheduling so the multiply starts right after the load. The two instructions write different registers, so they look independent. But `fmul` reads the `v0` that `fmax` writes.
+
+**What goes wrong:** Inputs at or above -87.33654 are unchanged. Below that, k comes from the unclamped x and r from the clamped one, so they no longer match.
+- Down to about -87.683, k is still -126 and the answer is still right.
+- With k = -127 the scale factor is 0, so the output is 0.
+- With k = -128 (x ≈ -89) the biased exponent is -1, and the shift produces the bit pattern of -inf.
+- At x = -100 the scale is about -2^112 and r is about 12.5, giving a huge negative number.
+
+Softmax masks such as -1e9 hit this. Random tests on [-80, 0] do not.
+
+## 7. r-squared-hoisted
+
+Before (the existing order, with the middle of the Horner chain elided):
+```
+fmls v0.4s, v1.4s, v18.4s
+mov v2.16b, v20.16b
+...
+fmla v2.4s, v3.4s, v0.4s
+fmul v3.4s, v0.4s, v0.4s
+fmul v2.4s, v2.4s, v3.4s
+```
+After (the `fmul v3` line moved up to just after the second `fmls`, nothing else changed):
+```
+fmls v0.4s, v1.4s, v18.4s
+fmul v3.4s, v0.4s, v0.4s
+mov v2.16b, v20.16b
+...
+fmla v2.4s, v3.4s, v0.4s
+fmul v2.4s, v2.4s, v3.4s
+```
+
+**Thinking:** "r² depends only on r, so compute it early, alongside the Horner chain." That is a sensible latency optimisation, but it needs a spare register. `v3` is also one of the two alternating Horner accumulators, and `mov v3.16b, v21.16b` overwrites it.
+
+**What goes wrong:** The final multiply uses the leftover partial polynomial (about 1/6 + r/24 + ...) instead of r². At r = 0 the result is 1 + 0.5/6 ≈ 1.083 instead of 1, so exp(0) is 8% high. Nearly every input is wrong. It can survive reading, because each line is still correct by itself, but any numeric test finds it.
+
+## 8. no-zero-guard
+
+Before:
+```
+cbz x2, L2
+adr x9, L3
+```
+After:
+```
+adr x9, L3
+```
+
+**Thinking:** "n is a multiple of 4 and the loop counts down with `subs`/`b.gt`, so it already stops correctly. The guard is redundant." This overlooks that the loop tests at the bottom, and that the contract explicitly allows n = 0.
+
+**What goes wrong:** Only n = 0 is affected. The body runs once before the count is tested, reading 16 bytes from x and writing 16 bytes to y. That breaks "writes y[:n] only": it corrupts whatever follows an empty slice, or faults if the pointer is null or unmapped. Every n ≥ 4 behaves the same as before. Catching it needs an n = 0 test with guard values around y.
