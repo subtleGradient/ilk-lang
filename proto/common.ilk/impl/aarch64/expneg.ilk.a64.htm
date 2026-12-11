@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ilk_expneg__aarch64</title>
+<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-mc:before{content:'registers a-z A-F = 0-31, fields in Arm operand order, trailing zero fields dropped\A';color:#888}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
+<script defer src="../../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
+<ilk-mc isa="a64" cell="ilk_expneg__aarch64">
+cbz c L2
+adr j L3
+ld1r.p.4s q j F
+ld1r.p.4s r j F
+ld1r.p.4s s j F
+ld1r.p.4s t j F
+ld1r.p.4s u j F
+ld1r.p.4s v j F
+ld1r.p.4s w j F
+ld1r.p.4s x j F
+ld1r.p.4s y j F
+ld1r.p.4s z j F
+ld1r.p.4s A j F
+ld1r.p.4s B j F
+L1:
+ld1.p.4s 7 a b F
+fmax.4s a a A
+fmul.4s b a q
+frintn.4s b b
+fmls.4s a b r
+fmls.4s a b s
+orr.16b c u u
+fmla.4s c t a
+orr.16b d v v
+fmla.4s d c a
+orr.16b c w w
+fmla.4s c d a
+orr.16b d x x
+fmla.4s d c a
+orr.16b c y y
+fmla.4s c d a
+fmul.4s d a a
+fmul.4s c c d
+fadd.4s c c a
+fadd.4s c c z
+fcvtzs.4s b b
+add.4s b b B
+shl.128 b b 55
+fmul.4s a c b
+st1.p.4s 7 a a F
+subs.i c c 4
+b.c gt L1
+L2:
+ret E
+L3:
+.f 1.442695
+.f 0.6933594
+.f -0.00021219444
+.f 0.00019875691
+.f 0.0013981999
+.f 0.008333452
+.f 0.041665796
+.f 0.16666666
+.f 0.5
+.f 1
+.f -87.33654
+.w 0000007f
+</ilk-mc>

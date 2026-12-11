@@ -276,6 +276,8 @@ def extract(pkg: str, col: str, tier: str) -> dict:
     symbol, src = f"ilk_{col}__{tier}", imp.files[0]
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
+        if imp.listing:                     # a listing-only cell: its generated assembly (no source lines to map)
+            die(f"{symbol} is only a listing ({ilk.rel(prog, src)}): there is no source line table to extract")
         # 1. ilk's build, with every column bound as far up the CPU chain as it has a cell (the unity source holds
         #    every tier's cells whatever the binding, so the binding does not change this cell's words)
         libs = ilk.write_build(prog, ilk.effective(prog, ilk.binding(prog, ilk.load_ledger(prog))), tmp / "build")

@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ilk_colscale__aarch64</title>
+<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-mc:before{content:'registers a-z A-F = 0-31, fields in Arm operand order, trailing zero fields dropped\A';color:#888}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
+<script defer src="../../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
+<ilk-mc isa="a64" cell="ilk_colscale__aarch64">
+ubfm e e 62 61
+movz f
+L1:
+madd g f e F
+add g a g
+orr h F b
+movz i
+L2:
+ld1.4s 2 a g
+ld1.p.4s 2 e h F
+fmul.4s a a e
+fmul.4s b b f
+fmul.4s c c g
+fmul.4s d d h
+st1.p.4s 2 a g F
+add.i i i 16
+subs F i d
+b.c lt L2
+add.i f f 1
+subs F f c
+b.c lt L1
+ret E
+</ilk-mc>

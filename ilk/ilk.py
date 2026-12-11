@@ -45,8 +45,26 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
                  itself at run time. The build checks that file against the one coremltools wrote (OUT/weight.bin).
   impl/<tier>/README.md and other docs are ignored; a tier with no sources is declared but empty (e.g. ane).
   impl/<tier>/<col>.ilk.<isa>.htm is the cell's machine-code listing (design: proto/notes/ilk-mc-listing-design.md;
-                 written by `ilk list`, read by `ilk words`; in neither hash). The file format and the A64 table
+                 written by `ilk list --accept`, read by `ilk words`). The file format and the A64 table
                  (ilk/mc/a64.toml) are documented in ilk/mc/mclist.py.
+                 THE GATE (ilk/mcgate.py): every assembly cell of a tier with an ISA table (aarch64) that this host
+                 builds must have a committed listing holding exactly the words the build produced (ELF: with the
+                 code/data marks; Mach-O, which has neither sizes nor marks: the words up to the next symbol, where only
+                 nop or zero alignment fill may follow). `check`, `build`, `prove` and `list` refuse otherwise and print
+                 the listing diff (a changed instruction is one `-`/`+` line pair; a comment or label rename in the
+                 source changes nothing). A cell with no listing is drift. `ilk list PKG --accept` is the explicit way
+                 to take a new listing in; it changes the file, so the change reads in `git diff`.
+                 HASH: a listed assembly cell's cell hash covers the listing's words and their code/data kinds (not
+                 its notes or annotations) and the shared _abi.inc, in place of its source text (hash rule 2,
+                 2026-12-10). The gate makes those the built words, so a comment edit changes no hash, and a .s cell
+                 and a listing-only cell with the same words have the same hash. The unit hash still reads the .s.
+                 LISTING-ONLY CELLS: a listing with no <col>.s or <col>.c beside it IS the cell's implementation. ilk
+                 reads it (a line the table refuses stops every command with file:line, even `align`), generates
+                 build/.../gen/listing/<col>.<tier>.s (`.include "_abi.inc"`, CELL, one `.inst 0x…` per code word and
+                 `.long 0x…` per data word, ENDCELL) and assembles that in the unity build like any cell, so the
+                 symbol, the alignment and the $x/$d marks are the ones a .s cell has. `ilk list --accept` skips it
+                 (nothing to take in); the gate still compares the build with it. The listing's six prologue lines are
+                 fixed by its path, so a copied package's listings must be re-rendered (ilk/test_mcgate.py fixture).
   demo/<name>.c  a native demo program: `ilk build` compiles it against the platform's libraries into
                  bin/<platform>/<name>. demo/<name>.sh and demo/<name>.py are demos the runner starts by name.
   bin/<folder>/  one published build, named <os>-<arch>-<CPU build> for browsing: macos for darwin, then each
@@ -83,9 +101,11 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
   ilk.py bud     PKG                  measure every \\bud workload warm; compare with the budget
   ilk.py profile PKG ID...            a lens: time every bound cell inside real decisions (golden item ids)
   ilk.py merge   PKG LEDGER           keep another machine's evidence: its records for its platforms, when newer
-  ilk.py list    PKG [--col C] [--tier T]  write each assembly cell's machine-code listing (<col>.ilk.a64.htm, beside the
-                                      cell) from ilk's built library, keeping the notes and annotations already in it;
-                                      an AArch64 Linux host (reads the ELF). Default tiers: those with an ISA table (aarch64)
+  ilk.py list    PKG [--col C] [--tier T] [--accept]  the listing gate by hand: compare each assembly cell's machine-code
+                                      listing (<col>.ilk.a64.htm, beside the cell) with the words this host builds; exit 1
+                                      and the listing diff on drift. --accept writes the listings from the built library
+                                      instead, keeping the notes and annotations already in them (an AArch64 Linux host
+                                      reads the ELF). Default tiers: those with an ISA table (aarch64)
   ilk.py words   LISTING [--kinds]    a listing's machine words, one hex word per line (the reverse of list); a line the
                                       subset refuses stops it with file:line
   ilk.py migrate PKG [--dry-run]      give bin/ folders published before platform.toml their manifest and readable name
@@ -145,6 +165,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -185,6 +206,7 @@ class Impl:
     tier: str
     files: list          # the column's files in this tier; a kernel's .comp first
     kind: str            # c | asm (CPU tiers) · kernel | host (device tiers)
+    listing: bool = False  # an asm cell that is only its machine-code listing (<col>.ilk.<isa>.htm), no .s or .c
 
 
 @dataclass
@@ -403,6 +425,13 @@ def imports(prog: Program, uses: list, tighten: list, stack: tuple):
     prog.columns[:0] = got
 
 
+def mc():
+    """The machine-code modules (ilk/mcgate.py, which imports ilk/mc/mclist.py), imported on first use."""
+    sys.path.insert(0, str(HERE))
+    import mcgate
+    return mcgate
+
+
 def discover(prog: Program):
     """Tiers and implementations from the file tree alone. A tier is the union of the package's impl/<tier>/ and
     each shared package's (@uses): an imported column takes the shared package's cell in a tier unless the package
@@ -422,6 +451,10 @@ def discover(prog: Program):
                        and not f.name.endswith(PROOF_EXT)) if d.is_dir() else []   # proofs are never sources
         support = [f for f in files if f.name.startswith("_")]
         srcs = [f for f in files if not f.name.startswith("_") and f.suffix not in DOC_EXT]
+        isa = mc().mclist.TIER_ISA.get(name)
+        listings = {f.name[:-len(f".ilk.{isa}.htm")]: f for f in files   # <col>.ilk.<isa>.htm; <col>.<os>.ilk.… is not one
+                    if isa and f.name.endswith(f".ilk.{isa}.htm") and "." not in f.name[:-len(f".ilk.{isa}.htm")]
+                    and not f.name.startswith("_")}
         dirs = ([d] if d.is_dir() else []) + [x for T in shared.get(name, []) for x in T.dirs]
         sup_all = list(support)
         for T in shared.get(name, []):
@@ -436,7 +469,7 @@ def discover(prog: Program):
             next((GRAPH_EXT[f.suffix] for f in support if f.suffix in GRAPH_EXT), "") or \
             next((T.backend for T in shared.get(name, []) if T.backend), "")
         kind = "base" if name == BASE else "device" if backend else \
-            "cpu" if srcs or any(imported) or any(T.kind == "cpu" for T in shared.get(name, [])) else "empty"
+            "cpu" if srcs or listings or any(imported) or any(T.kind == "cpu" for T in shared.get(name, [])) else "empty"
         prog.tiers[name] = Tier(name, dirs[0], kind, sup_all, backend, dirs)
         for c in prog.columns:                 # imported cells first; the package's own files override them
             if c.origin and c.origin[1].impls.get(name):
@@ -466,6 +499,18 @@ def discover(prog: Program):
                     continue
                 k = CPU_EXT[fs[0].suffix]
             c.impls[d.name] = Impl(d.name, sorted(fs, key=lambda f: f.suffix not in SHADER_EXT), k)
+        for stem, f in listings.items():       # a listing with no .s or .c beside it is the cell (design: section 8)
+            if stem in groups:
+                continue
+            if stem not in by:
+                prog.errors.append(f"impl/{d.name}/{f.name}: no column {stem} in spec.ilk")
+                continue
+            try:
+                mc().listing_source(f, stem, d.name)        # reads it: a line the table refuses is refused here, file:line
+            except mc().mclist.ListingError as ex:
+                prog.errors.append(str(ex))
+                continue
+            by[stem].impls[d.name] = Impl(d.name, [f], "asm", listing=True)
     if BASE not in prog.tiers:
         prog.errors.append(f"impl/{BASE}: missing (the base tier is required)")
     rank = {"base": 0, "cpu": 1, "device": 2, "empty": 3}
@@ -1019,7 +1064,12 @@ def write_build(prog, bind: dict, out: Path, profile: bool = False, devices: lis
             imp = c.impl(t)
             if imp is None:
                 continue
-            (c_src if imp.kind == "c" else s_src).append(f'{"#" if imp.kind == "c" else "."}include "{imp.files[0]}"')
+            src = imp.files[0]
+            if imp.listing:                # the cell is its listing: assemble its words (mcgate.listing_source)
+                src = gen / "listing" / f"{c.name}.{t}.s"
+                src.parent.mkdir(exist_ok=True)
+                src.write_text(mc().listing_source(imp.files[0], c.name, t))
+            (c_src if imp.kind == "c" else s_src).append(f'{"#" if imp.kind == "c" else "."}include "{src}"')
     c_src += [f'#include "{f}"' for f in base.support if f.suffix == ".c"]
     cpu_cols = [c for c in prog.columns if bind.get(c.name) in chain]
     links = []                             # Mach-O has no symbol aliases: the linker makes them
@@ -1243,7 +1293,22 @@ def cell_hash(prog, c: Column, tier: str) -> str:
     for t in ("law", "ev", "cap"):
         h.update((t + "\0" + (c.cell(t) or "") + "\0").encode())
     h.update(json.dumps([p.__dict__ for p in c.sig]).encode())
-    files = closure(prog, c.impl(tier).files)
+    imp = c.impl(tier)
+    lst = mc().listing_path(imp, c.name, tier) if imp.kind == "asm" and tier in mc().mclist.TIER_ISA else None
+    if lst is not None and lst.is_file():
+        # a listed assembly cell (listing-only, or a .s under the listing gate): the gate makes the built words the
+        # listing's, so the hash covers those words and their code/data kinds, plus the ABI file every cell is wrapped
+        # in, not the source text. A .s cell and a listing-only cell with the same words get the same hash; a comment
+        # in the .s changes nothing. (Hash rule 2, 2026-12-10; before, a .s cell's hash covered its source closure.)
+        abi = [d / "_abi.inc" for d in tier_dirs(prog, [tier]) if (d / "_abi.inc").is_file()]
+        files = closure(prog, abi[:1])
+        try:
+            blob = mc().words_blob(lst)
+        except mc().mclist.ListingError as ex:
+            die(str(ex))
+        h.update(b"listing\0" + rel(prog, lst).encode() + b"\0" + blob + b"\0")
+    else:
+        files = closure(prog, imp.files)
     if prog.tiers[tier].kind == "device":            # a kernel runs through its tier's runtime and generated code
         files = sorted(set(files) | set(closure(prog, prog.tiers[tier].support)))
         h.update(GEN_VERSION.encode())
@@ -1350,7 +1415,8 @@ def unit_sources(prog) -> list:
     every = sorted(p for p in (prog.path / "impl").rglob("*") if p.is_file() and not p.name.endswith(PROOF_EXT))
     docs = {f for f in every if f.suffix in DOC_EXT and not f.name.startswith("_") and f.parent.parent == prog.path / "impl"}
     used = set(closure(prog, [f for f in every if f not in docs]))
-    own = [f for f in every if f not in docs or f in used]
+    lonely = {i.files[0] for c in prog.columns for i in c.impls.values() if i.listing and prog.path in i.files[0].parents}
+    own = [f for f in every if f not in docs or f in used or f in lonely]
     # a shared package's (@uses): its spec, and the files of it this package builds (imported cells, tier code)
     theirs = [o.spec for o in prog.uses] + closure(prog, [f for c in prog.columns if c.origin for i in c.impls.values()
                                                          for f in i.files] + [f for T in prog.tiers.values() for f in T.support])
@@ -1363,8 +1429,9 @@ def unit_hash(prog, bind: dict) -> str:
     and the build identity."""
     h = hashlib.sha256(build_identity())
     h.update(b"unit 2\0")                     # the identity algorithm: 2 leaves a tier's unconsumed docs out
+    lonely = {i.files[0] for c in prog.columns for i in c.impls.values() if i.listing}
     for f in [prog.spec] + unit_sources(prog):
-        h.update(rel(prog, f).encode() + b"\0" + f.read_bytes() + b"\0")
+        h.update(rel(prog, f).encode() + b"\0" + (mc().words_blob(f) if f in lonely else f.read_bytes()) + b"\0")
     devs = device_tiers(prog)
     h.update(json.dumps({"bind": bind, "chain": cpu_chain(prog), "devices": devs}, sort_keys=True).encode())
     for t in devs:                            # the drivers the end-to-end evidence ran through
@@ -1452,6 +1519,21 @@ def stale_drivers(prog, led, bind: dict, unit: str) -> list:
             and led["cells"].get(lkey(c, bind[c.name]), {}).get("units", {}).get(plat) != unit]
 
 
+def gate_listings(prog, lib, cols=None):
+    """The listing gate (ilk/mcgate.py): every assembly cell of a tier with an ISA table that this build holds must have a
+    committed listing with exactly the built words. Refuses, with the listing diff, when not: `ilk list PKG` shows it
+    again, `ilk list PKG --accept` writes the new listing for review in `git diff`."""
+    bad = mc().check(prog, lib, cpu_chain(prog), cols)
+    if bad:
+        print("\n".join(bad), file=sys.stderr)
+        die(gate_hint(prog, bad), 1)
+
+
+def gate_hint(prog, bad) -> str:
+    return (f"refusing: {len(bad)} cell(s) whose built words are not the committed listing's (diff above). If the change "
+            f"is meant: `ilk list {mc().shown(prog.path)} --accept`, review `git diff`, commit the listing")
+
+
 def cmd_build(prog):
     """Publish this platform's checked build into the package: bin/<platform>/ holds the libraries, the native demo
     programs (demo/*.c, linked to them) and a PLATFORM file (what the folder needs, and where it came from)."""
@@ -1463,7 +1545,15 @@ def cmd_build(prog):
     refuse = [f"no checked cell for {c.name}" for c in prog.columns if candidates(prog, c) and c.name not in bind]
     refuse += [f"kernel {c.name}/{t} has not passed at its current hash" for t in shipped
                for c in kernels(prog, t) if not passed(prog, led, c, t)]
+    if refuse:                             # nothing to link these with (Mach-O refuses undefined names)
+        die("refusing to publish:\n  " + "\n  ".join(refuse), 1)
     unit = unit_hash(prog, bind)
+    stage = prog.root / "build" / prog.name / "publish" / plat
+    libs = write_build(prog, bind, stage, devices=shipped)     # built first: the listing gate reads it
+    drift = mc().check(prog, libs["cpu"], cpu_chain(prog))
+    if drift:
+        print("\n".join(drift), file=sys.stderr)
+        refuse.append(gate_hint(prog, drift).removeprefix("refusing: "))
     stale = stale_drivers(prog, led, bind, unit)
     if stale:
         tgt = f" --target {','.join(cpu_chain(prog))}" if TARGET else ""
@@ -1471,8 +1561,6 @@ def cmd_build(prog):
                       f"binding, the golden data or the toolchain changed since): run `ilk check{tgt} --col {','.join(stale)}`")
     if refuse:
         die("refusing to publish:\n  " + "\n  ".join(refuse), 1)
-    stage = prog.root / "build" / prog.name / "publish" / plat
-    libs = write_build(prog, bind, stage, devices=shipped)
     # a device library is published as lib<NAME>_<tier>.<engine class><SO> (libmayaz_agx.gpu.so): its tier and the
     # kind of engine it serves at a glance. Nothing links it by name; the manifest names it for every consumer.
     names = {libs["cpu"]: libs["cpu"].name}
@@ -2277,6 +2365,7 @@ def cmd_check(prog, only=None, fresh=False):
     led["packages"][prog.name] = {"package": prog.path.name, "spec_sha256": _sha(prog.spec.read_bytes())[:16],
                                   "generator": prog.meta.get("generator"), "ratified": prog.meta.get("ratified")}
     libs = write_build(prog, eff, scratch(prog))
+    gate_listings(prog, libs["cpu"], only)
     spaces = {}                                      # law namespaces, per package owning a contract
     total_fail = 0
     unknown = sorted(set(only or []) - {c.name for c in prog.columns})
@@ -2517,23 +2606,35 @@ def _newest(cells: dict, scope: tuple) -> str:
     return max((v.get("checked", "") for k, v in cells.items() if _scope(k) == scope), default="")
 
 
-def cmd_list(prog, cols=None, tiers=None):
-    """Write the machine-code listing of each assembly cell of a tier that has an ISA table (ilk/mc/mclist.py TIER_ISA),
-    from the library this build produces (a64cell.built_words), beside the cell's source. An existing listing's notes
-    and annotations stay with their words (mclist.carry); one the subset refuses stops the command with file:line."""
+def cmd_list(prog, cols=None, tiers=None, accept=False):
+    """Compare each assembly cell's machine-code listing with the words this host's build produces (ilk/mcgate.py: the
+    gate that check, build and prove run); exit 1 and print the listing diff on any difference. With --accept, write the
+    listings instead (ilk/mc/mclist.py TIER_ISA tiers; from the ELF library of an AArch64 Linux host, a64cell.built_words),
+    beside each cell's source. An existing listing's notes and annotations stay with their words (mclist.carry); one the
+    subset refuses stops the command with file:line. A listing-only cell has nothing to accept."""
     import platform
     sys.path.insert(0, str(HERE))
     sys.path.insert(0, str(HERE / "mc"))
     import a64cell
     import mclist
-    if sys.platform != "linux" or platform.machine() not in ("aarch64", "arm64"):
-        die("list: reads the AArch64 ELF library of this host's build; run it on an AArch64 Linux host")
     bad = [t for t in (tiers or []) if t not in mclist.TIER_ISA]
     if bad:
         die(f"list: no ISA table for tier {', '.join(bad)} (tiers with one: {', '.join(mclist.TIER_ISA)})")
     want = tiers or list(mclist.TIER_ISA)
+    if not accept:
+        os.nice(10)
+        with tempfile.TemporaryDirectory() as tmp:
+            libs = write_build(prog, effective(prog, binding(prog, load_ledger(prog))), Path(tmp) / "build")
+            cells = mc().gated_cells(prog, [t for t in cpu_chain(prog) if t in want], cols)
+            msgs = mc().check(prog, libs["cpu"], [t for t in cpu_chain(prog) if t in want], cols)
+        if not cells:
+            die(f"list: no assembly cell in {', '.join(want)} that this host builds" + (f" for column {', '.join(cols)}" if cols else ""))
+        print("\n".join(msgs) if msgs else f"{len(cells)} listing(s) hold exactly the built words")
+        return 1 if msgs else 0
+    if sys.platform != "linux" or platform.machine() not in ("aarch64", "arm64"):
+        die("list --accept: reads the AArch64 ELF library of this host's build (kinds need its mapping symbols); run it on an AArch64 Linux host")
     cells = [(c, t, c.impl(t)) for c in prog.columns if cols is None or c.name in cols for t in want
-             if c.impl(t) and c.impl(t).kind == "asm"]
+             if c.impl(t) and c.impl(t).kind == "asm" and not c.impl(t).listing]
     if not cells:
         die(f"list: no assembly cell in {', '.join(want)}" + (f" for column {', '.join(cols)}" if cols else ""))
     os.nice(10)                                   # a light build, kept out of the way of the desk it runs on
@@ -2541,7 +2642,7 @@ def cmd_list(prog, cols=None, tiers=None):
     rc = 0
     for c, t, imp in cells:
         w, kinds = words[(c.name, t)]
-        path = imp.files[0].parent / f"{c.name}.ilk.{mclist.TIER_ISA[t]}.htm"
+        path = mc().listing_path(imp, c.name, t)
         try:
             changed, msgs = mclist.write_cell(path, f"ilk_{c.name}__{t}", w, kinds, mclist.TIER_ISA[t])
         except mclist.ListingError as ex:
@@ -2686,7 +2787,7 @@ def main(argv):
         return cmd_merge(prog, argv[3])
     if cmd == "list":
         return cmd_list(prog, argv[argv.index("--col") + 1].split(",") if "--col" in argv else None,
-                        argv[argv.index("--tier") + 1].split(",") if "--tier" in argv else None)
+                        argv[argv.index("--tier") + 1].split(",") if "--tier" in argv else None, "--accept" in argv)
     if cmd == "migrate":
         return cmd_migrate(prog, "--dry-run" in argv)
     if cmd == "bud":
