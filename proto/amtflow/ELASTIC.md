@@ -80,8 +80,17 @@ which can be solved exactly from the same starting flow.
 (Kinetic energy over its starting value.)
 
 - **The knot radiates.** A spinning tube bonded to an elastic medium twists it, and the twist leaves as shear waves at v_s. Crossing one tube radius takes 1.4 fm/c, or 3.8 τ₀.
-- **The proton–neutron difference here is geometry.** The wave equation knows nothing about protons, and it gives the same split. The proton's knot is 15 % larger, so it fades more slowly.
+- **The proton–neutron difference here is geometry.** The wave equation knows nothing about protons, and it gives the same split. It comes from both the size and the shape of the knot; see the next table.
 - **The core lines stop reading as a trefoil** between 2 and 3.5 τ₀ for all three knots. By then the cores have spread into one another, so we would not call that a lifetime. It is an observation, not a result of the preregistered comparison.
+
+**Size or shape?** Your proton differs from your neutron in two ways: its largest radius R_max is 15 % bigger, and its curve has half the pitch (b_u 0.236 against 0.471). We exchanged the two on the wave equation alone, with tube radius and circulation left as they were. Kinetic energy left at 10 τ₀:
+
+| | neutron's size (R_max 0.706 fm) | proton's size (R_max 0.813 fm) |
+|---|---|---|
+| **neutron's shape** | 0.266 (the neutron) | 0.307 |
+| **proton's shape** | 0.285 | 0.330 (the proton) |
+
+About two thirds of the split is size and one third is shape. There is a second way to say it. Your two curves have almost the same arc length (8.11 and 8.12 fm), and a proton curve cut to exactly the neutron's length still gives 0.330. So at equal length of tube, the whole difference is how the tube is coiled. In a box 1.5 times wider every number rises by about 2 % and the conclusion stays the same. This test was made after the proton results were known, so it is exploratory.
 
 This is not evidence against your nucleon. It says that a *smooth* core, bonded to the medium, cannot be it.
 
