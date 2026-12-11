@@ -250,7 +250,9 @@ class Verdict:
 
     @property
     def state(self):
-        return self.status or ("pass" if self.ok else "fail")
+        if self.status in ("missing", "not-run"):
+            return self.status
+        return "fail" if not self.ok else (self.status or "pass")
 
 
 class Ctx:
@@ -1025,6 +1027,9 @@ COSTLY = ("G3", "G4", "G5", "G2", "G6", "G7")
 # ------------------------------------------------------------------------------------------------- the command
 
 ORDER = CHEAP + COSTLY               # cost order; a gate runs only when its artifacts are here and G1 passed
+NEEDS = {"G2": ("scope.toml", "xcheck.py"), "G5": ("scope.toml", "xcheck.py")}   # G3's glue, which these gates run
+                                     # rank 2 through (RATIFY.md: B over both scopes; mutants on the G3 scope). Absent,
+                                     # the gate is `not-run`, not refused; G3 need not have passed.
 
 
 def ratify(c, write=True):
@@ -1043,12 +1048,16 @@ def ratify(c, write=True):
         if miss:
             verdicts[gid] = Verdict(False, [f"missing artifact {a}" for a in miss], "missing")
             continue
+        if gid != "G1" and verdicts.get("G1", Verdict(False)).state != "pass":
+            verdicts[gid] = Verdict(False, ["not run: G1 (provenance) has not passed"], "not-run")
+            continue
         art = present[gid]
         if not art.ok:
             verdicts[gid] = art
             continue
-        if gid != "G1" and verdicts.get("G1", Verdict(False)).state != "pass":
-            verdicts[gid] = Verdict(False, ["not run: G1 (provenance) has not passed"], "not-run")
+        glue = [n for n in NEEDS.get(gid, ()) if not c.have(n)]
+        if glue:
+            verdicts[gid] = Verdict(False, [f"not run: needs G3's {', '.join(glue)}"], "not-run")
             continue
         fn = GATES.get(gid)
         v = fn(c) if fn else Verdict(False, [f"{gid} is in RATIFY.md but ratify.py has no such gate"])

@@ -339,8 +339,11 @@ class TableAndMachinery(unittest.TestCase):
         fx = Fixture()
         self.addCleanup(fx.tmp.cleanup)
         (fx.d / "pre.toml").unlink()
-        with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(ilk.main(["ilk.py", "ratify", str(fx.pkg), "--col", "f"]), 3)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = ilk.main(["ilk.py", "ratify", str(fx.pkg), "--col", "f"])
+        self.assertIn(rc, (1, 3), out.getvalue())          # the real budgets (not the fixture's) refuse G5/G7 with Lean
+        self.assertIn("G4: missing", out.getvalue())
         self.assertEqual(ilk.main(["ilk.py", "ratify", str(fx.pkg)]), 2)
 
 
@@ -399,7 +402,7 @@ class FullRun(unittest.TestCase):
         self.assertEqual(rec["status"], "pass")
         self.assertEqual(rec["evidence"][:16], m.group(3))
         self.assertEqual(rec["procedure"], 1)
-        self.assertEqual(set(rec["gates"]), {"artifacts", "G1", "G2", "G3", "G4", "G5", "G6", "G7"})
+        self.assertEqual(set(rec["gates"]), {"G1", "G2", "G3", "G4", "G5", "G6", "G7", "procedure"} - ({"procedure"} if ratify.IMPLEMENTS == rec["procedure"] else set()))
         self.assertEqual(fx.status(), ("ratified v1", ""))
         mf = (fx.d / "MANIFEST").read_text()
         self.assertEqual(ratify.sha(mf)[:16], m.group(3))
