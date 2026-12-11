@@ -184,8 +184,10 @@ class EndToEnd(unittest.TestCase):
         queued = {r["run"] for r in g["next_runs"]}
         self.assertNotIn(S.run_id("p", ST, 144, 0), queued)
         self.assertEqual(g["next_runs"][0]["run"], S.run_id("p", ST, 96, 0))                 # the Q0 gate (not planted)
-        first_pair = next(r for r in g["next_runs"] if r["category"] == "base" and r["grid"] >= 144)
-        self.assertEqual(first_pair["run"], S.run_id("p", ST, 192, 3))                       # seeds to 8 at 192 come next (plan order)
+        import plan
+        planted = {x["run"] for x in json.loads((out / "index.json").read_text())["runs"] if x.get("usable")}
+        expect = next(x["run"] for x in plan.queue() if x["category"] != "gate" and x["run"] not in planted)
+        self.assertEqual(next(r for r in g["next_runs"] if r["block"] != "Q0")["run"], expect)   # the plan's order
         self.assertTrue((out / "gaps.md").is_file())
 
 

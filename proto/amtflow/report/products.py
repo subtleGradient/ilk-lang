@@ -39,6 +39,13 @@ def _clean(x):
     return x
 
 
+def fnum(v):
+    """A number read back from a table: "inf", "-inf", "nan" strings (how JSON carries them) to floats; None stays."""
+    if isinstance(v, str):
+        return {"inf": float("inf"), "-inf": float("-inf"), "nan": float("nan")}.get(v, None)
+    return v
+
+
 def header(units=None, rows=(), sources=None):
     n = len(rows)
     syn = sum(1 for r in rows if r.get("synthetic", True))

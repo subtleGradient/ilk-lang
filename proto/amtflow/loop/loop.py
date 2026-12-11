@@ -904,8 +904,10 @@ def refine(cfg, st, report):
 
     tab = lambda n: [r for r in read_json(report / "tables" / f"{n}.json", {"rows": []})["rows"] if not r["synthetic"]]  # noqa: E731
     nxt = {144: 192, 192: 256, 256: 384, 384: 512}
+    import products as PR
     for r in tab("pn"):
-        rtf = r.get("ratio_to_floor")
+        rtf = PR.fnum(r.get("ratio_to_floor"))
+        rtf = None if rtf is not None and rtf != rtf else rtf
         if r["metric"] in ("w999", "s999", "Z", "E") and rtf is not None and 1.5 <= rtf <= 6:
             st_ = tuple(r["stratum"].split("."))
             n_have = r.get("n_seeds") or 3
@@ -924,7 +926,7 @@ def refine(cfg, st, report):
                                     host=host, block="Q6", why="chaos twin at the next grid") for ic in ("p", "n")]
                 add(f"grid:{r['stratum']}", items)
     for r in tab("lifetimes"):
-        t = r.get("t_life_median")
+        t = PR.fnum(r.get("t_life_median"))
         st_ = tuple(r["stratum"].split("."))
         if t is not None and (abs(t - 10) <= 2 or abs(t - 60) <= 12):
             add(f"life:{r['stratum']}:{r['ic']}:{r['grid_N']}", [plan.item("refine", r["ic"], st_, r["grid_N"], s, block="Q6",

@@ -150,9 +150,10 @@ def track(report: Path = HERE, top=60):
             conf = {s: {"ladder_converged": sum(bool(v) for v in c.values()) / max(1, len(c))} for s, c in conv.items()}
             pn = _load(report / "tables" / "pn.json")
             for r in (pn or {}).get("rows", []):
-                if not r["synthetic"] and r.get("ratio_to_floor") is not None and r["metric"] in ("w999", "s999", "D_sh", "Z"):
+                rtf = P.fnum(r.get("ratio_to_floor"))
+                if not r["synthetic"] and rtf is not None and rtf == rtf and r["metric"] in ("w999", "s999", "D_sh", "Z"):
                     c = conf.setdefault(r["stratum"], {})
-                    c["chaos_margin_min"] = min(c.get("chaos_margin_min", math.inf), r["ratio_to_floor"])
+                    c["chaos_margin_min"] = min(c.get("chaos_margin_min", math.inf), rtf)
         prods.append({"product": name, "status": status, "synthetic_fraction": frac,
                       "missing_runs": miss or None, "example_missing": example, "needs_source": NEEDS_SOURCE.get(name),
                       "confidence": conf, "reality": [g[0] for g in REALITY if name in _REALITY_FEEDS.get(g[0], [])],
@@ -169,10 +170,11 @@ def track(report: Path = HERE, top=60):
             status, why = "partial", why + " (the quantity itself is not yet computed by the instruments or build.py)"
         dist = None
         if gid == "R8":
-            res = [r["residual"] for r in tables["mirror"] if not r["synthetic"]]
+            res = [P.fnum(r["residual"]) for r in tables["mirror"] if not r["synthetic"] and P.fnum(r["residual"]) is not None]
             dist = max(res) if res else None
         if gid == "R9":
-            lt = [r["t_life_median"] for r in tables["lifetimes"] if not r["synthetic"] and r["ic"] in ("uuu", "ddd")]
+            lt = [P.fnum(r["t_life_median"]) for r in tables["lifetimes"] if not r["synthetic"] and r["ic"] in ("uuu", "ddd")
+                  and P.fnum(r["t_life_median"])]
             dist = max(abs(math.log(t / 4.5)) for t in lt) if lt else None
         if gid == "R1":
             pl = [r for r in tables["lifetimes"] if not r["synthetic"] and r["ic"] == "p"]
