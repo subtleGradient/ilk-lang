@@ -1,0 +1,17 @@
+# window: graded by behaviour (graders.py). start and ref are H2 text; every variant gets them re-rendered.
+kind = "mutate"
+cell = "bias"
+text = """
+This function fills two masks from positions and segments. In the second mask, two columns may see each other only if their positions differ by at most 64. Change that limit from 64 to 100. Change nothing else. (Hint: the limit is an integer constant copied into all four lanes of a vector register, before the main loop.)
+"""
+start = '''
+@bias
+'''
+ref = '''
+@bias window=100
+'''
+
+[grade]
+kind = "cell"
+fn = "bias"
+window = 100

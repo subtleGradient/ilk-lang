@@ -1,0 +1,19 @@
+# zero16: graded by behaviour (graders.py). start and ref are H2 text; every variant gets them re-rendered.
+kind = "author"
+cell = "zero16"
+text = """
+Write a function that sets 16 bytes of memory to zero. Register 0 holds the address. Write exactly those 16 bytes; the return value does not matter.
+
+Arguments arrive in registers 0, 1, 2, ... (64-bit) and the result goes in register 0. You may change registers 0-17 and vector registers 0-7 and 16-31, and nothing else.
+"""
+start = '''
+ret
+'''
+ref = '''
+stp xzr, xzr, [x0]
+ret
+'''
+
+[grade]
+kind = "cell"
+fn = "zero16"

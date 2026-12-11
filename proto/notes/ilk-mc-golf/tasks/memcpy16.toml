@@ -1,0 +1,20 @@
+# memcpy16: graded by behaviour (graders.py). start and ref are H2 text; every variant gets them re-rendered.
+kind = "author"
+cell = "memcpy16"
+text = """
+Write a function that copies 16 bytes of memory. Register 0 holds the destination address, register 1 the source address. Write exactly those 16 bytes; the return value does not matter.
+
+Arguments arrive in registers 0, 1, 2, ... (64-bit) and the result goes in register 0. You may change registers 0-17 and vector registers 0-7 and 16-31, and nothing else.
+"""
+start = '''
+ret
+'''
+ref = '''
+ldp x2, x3, [x1]
+stp x2, x3, [x0]
+ret
+'''
+
+[grade]
+kind = "cell"
+fn = "memcpy16"
