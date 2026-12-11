@@ -1,7 +1,7 @@
 ---
 id: task-ilk-bounded-all
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-ilk-check-registers-and-empty-sizes"]
 ---
 
