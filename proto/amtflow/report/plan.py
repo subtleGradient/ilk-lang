@@ -19,7 +19,12 @@ try:
 except ImportError:
     import schema as S
 
-AMENDMENTS = ["A-001", "A-002", "A-003"]
+AMENDMENTS = ["A-001", "A-002", "A-003", "A-004", "A-005"]
+# A-005: p_med is n scaled by 0.14 % (s = 0.706838 vs 0.705865 fm, GOVERNING §5); the scaled-box p_med run takes the
+# box with it, 4.0 x 0.706838 / 0.705865 fm, so that only Gamma/nu-free shape remains. One per control set and grid.
+PMED_BOX = round(4.0 * 0.706838 / 0.705865, 6)          # 4.005514
+X_TW_NOTE = ("X_tw changes the t = 0 vorticity by only 0.92 % (relative L2), about as much as going from 6 to 12 "
+             "strands at the same twist (A-004): a null result is weak evidence")
 H1B_SET = ["ddd", "uuu", "uud_lobe", "udd_lobe", "pi8", "b_rope", "b_gk", "b_eb", "b_quad", "b_obl"]   # GOVERNING §5
 LOBE_EXTRA = ["uuu0", "n_tiltp", "n_tiltm", "p_tiltp", "p_tiltm", "n_lagp", "n_lagm", "p_lagp", "p_lagm"]
 TOPOLOGY = ["ring1", "ring3", "tref_x1"]
@@ -96,6 +101,10 @@ def pair_block(st, grids, seeds, chaos_seeds, cat="pair", block="Q1", stage="S1"
                 if ic != "p_med" and s in chaos_seeds:
                     out.append(item(cat, ic, st, N, s, variant="+".join(filter(None, [variant, "chaos"])), control="chaos",
                                     pair_with=base, stage=stage, block=block, host=host, why="chaos twin (PREREG §7.1)"))
+        if 0 in seeds and not variant:
+            out.append(item(cat, "p_med", st, N, 0, variant=f"box{PMED_BOX}", control="pmed_scaled", box=PMED_BOX,
+                            pair_with=S.run_id("n", st, N, 0), stage=stage, block=block, host=host,
+                            why="A-005: p_med with its box scaled by 0.14 % (explains the negative control or not)"))
         if 0 in seeds:
             for ic in ("n", "p"):
                 out.append(item(cat, MIRRORS[ic], st, N, 0, control="mirror", pair_with=S.run_id(ic, st, N, 0, variant), stage=stage,
@@ -103,7 +112,7 @@ def pair_block(st, grids, seeds, chaos_seeds, cat="pair", block="Q1", stage="S1"
     return out
 
 
-HOLD_VARIANTS = ["X_tw", "X_oval"]     # bundle-core strand count not settled (solver worker, 2026-12-10)
+HOLD_VARIANTS = []                     # X_tw, X_oval released (A-004: 12-strand bundle), low priority
 
 
 def queue():
@@ -158,12 +167,13 @@ def queue():
             for ic in ("n", "p"):
                 q.append(item("swap", ic, P0, 192, s, variant=x, control=f"swap:{x}", pair_with=S.run_id(ic, P0, 192, s),
                               build_id=f"{ic}:{x}", block="Q4", why=f"null swap {x} (PREREG §7.3)"))
-    for x in SWAPS_BUNDLE:
+    for x in SWAPS_BUNDLE:                 # low priority, after the controls (orchestrator); bundle vs bundle, 12 strands
         for ic in ("n", "p"):
-            q.append(item("swap", ic, P0, 192, 0, variant="bundle", control="bundle", build_id=f"{ic}:bundle", block="Q4",
-                          why="bundle-core reference for X_tw, X_oval (A-003)"))
-            q.append(item("swap", ic, P0, 192, 0, variant=x, control=f"swap:{x}", pair_with=S.run_id(ic, P0, 192, 0, "bundle"),
-                          build_id=f"{ic}:{x}", block="Q4", why=f"{x} on the bundle core (A-003)"))
+            q.append(item("rest", ic, P0, 192, 0, variant="bundle", control="bundle", build_id=f"{ic}:bundle", block="Q4",
+                          why="12-strand bundle-core reference for X_tw, X_oval (A-003, A-004)"))
+            q.append(dict(item("rest", ic, P0, 192, 0, variant=x, control=f"swap:{x}", pair_with=S.run_id(ic, P0, 192, 0, "bundle"),
+                               build_id=f"{ic}:{x}", block="Q4", why=f"{x} on the 12-strand bundle core (A-003, A-004)"),
+                          note=X_TW_NOTE if x == "X_tw" else None))
     for ic in H1B_SET:
         for s in (0, 1):
             q.append(item("lobe", ic, P0, 192, s, block="Q5", why="H1b set (GOVERNING §5)"))
@@ -172,10 +182,11 @@ def queue():
     q += pair_block(P1, [144, 192], (0, 1, 2), (0, 1), cat="m2r2", block="Q2")
     for st in (P2, ("M0r2000", "R2", "A2")):
         q += pair_block(st, [144, 192, 256], (0, 1, 2), (0, 1), cat="m2r2", block="Q7")
-    for x in ("X_sgn", "X_tw"):
-        for ic in ("n", "p"):
-            q.append(item("m2r2", ic, P2, 192, 0, variant=x, control=f"swap:{x}", pair_with=S.run_id(ic, P2, 192, 0),
-                          build_id=f"{ic}:{x}", block="Q7", why=f"{x} under R2"))
+    for ic in ("n", "p"):
+        q.append(item("m2r2", ic, P2, 192, 0, variant="X_sgn", control="swap:X_sgn", pair_with=S.run_id(ic, P2, 192, 0),
+                      build_id=f"{ic}:X_sgn", block="Q7", why="X_sgn under R2"))
+        q.append(dict(item("rest", ic, P2, 192, 0, variant="X_tw", control="swap:X_tw", pair_with=S.run_id(ic, P2, 192, 0),
+                           build_id=f"{ic}:X_tw", block="Q7", why="X_tw under R2 (bundle core in R2, A-004)"), note=X_TW_NOTE))
     for st in [("M1", "R1", "A1"), ("M1", "R1", "A2"), ("M1b", "R1", "A1"), ("M1b", "R1", "A2"), ("M2b", "R1", "A2")]:
         q += pair_block(st, [144], (0, 1), (0,), cat="rest", block="Q2")
     for ic in ("n", "p"):
