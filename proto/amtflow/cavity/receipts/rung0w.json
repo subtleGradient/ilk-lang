@@ -1,0 +1,8341 @@
+[
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.05,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [
+[
+3.105692536749453,
+-2.2198941260712006,
+0.6995136615469925
+]
+],
+"count": 1.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.22,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.55,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 6,
+"window": "c/r_c",
+"roots": [
+[
+1.0578303125140744,
+-0.3579504095529034,
+1.4776213188795528
+]
+],
+"count": 1.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [
+[
+3.064273705591662,
+-3.9122104283899013,
+0.39162945880352173
+]
+],
+"count": 1.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 1.3,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.13,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.858917123066744,
+-4.508172085802266,
+0.5389010258025744
+]
+],
+"count": 1.0,
+"max_jump": 0.13,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.1,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.82413759303751,
+-6.1409574222367285,
+0.39278383331311295
+]
+],
+"count": 1.0,
+"max_jump": 0.1,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.05,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-plane",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.05,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 12,
+"window": "c/r_c",
+"roots": [
+[
+0.9435796531146904,
+-0.17199211199903947,
+2.7430899072858645
+]
+],
+"count": 1.0,
+"max_jump": 0.07,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "cyl-axis",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 11,
+"window": "c/r_c",
+"roots": [
+[
+0.913514513910904,
+-0.20033102737816452,
+2.2800125518910863
+]
+],
+"count": 1.0,
+"max_jump": 0.2,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 12,
+"window": "c/r_c",
+"roots": [
+[
+0.9968575027663596,
+-0.20336118146335702,
+2.4509532635312214
+]
+],
+"count": 1.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-tor",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.08,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 5,
+"window": "c/r_c",
+"roots": [
+[
+1.0107788359519245,
+-0.32565555329776946,
+1.5519140173048105
+]
+],
+"count": 1.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.48409962724124,
+-2.517102929065577,
+0.8907263138631105
+]
+],
+"count": 1.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.05,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.15,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.406417622025391,
+-4.37220757231665,
+0.5039122170142776
+]
+],
+"count": 1.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.05,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.378007223780252,
+-5.972822673349545,
+0.36649398979436604
+]
+],
+"count": 1.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.06,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "relaxing",
+"kind": "sph-sph",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.05,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.23,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [
+[
+3.1058143429985985,
+-2.2196732850511927,
+0.6996106958432328
+]
+],
+"count": 1.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 6,
+"window": "c/r_c",
+"roots": [
+[
+1.0581940016520206,
+-0.3206634087917192,
+1.6500074106356026
+]
+],
+"count": 1.0,
+"max_jump": 0.05,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.55,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 1.3,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [
+[
+3.0644226709734985,
+-3.911869157321393,
+0.3916826646972807
+]
+],
+"count": 1.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.13,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.858997917647113,
+-4.507865527595258,
+0.5389466353756973
+]
+],
+"count": 1.0,
+"max_jump": 0.13,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.1,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.8242220561991305,
+-6.140611199437388,
+0.3928128568570774
+]
+],
+"count": 1.0,
+"max_jump": 0.1,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-plane",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.06,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 12,
+"window": "c/r_c",
+"roots": [
+[
+0.9443005434141553,
+-0.13462455706654347,
+3.5071630465881407
+]
+],
+"count": 1.0,
+"max_jump": 0.07,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "cyl-axis",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 11,
+"window": "c/r_c",
+"roots": [
+[
+0.9142508466097933,
+-0.16293499221903915,
+2.8055693689810175
+]
+],
+"count": 1.0,
+"max_jump": 0.19,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 12,
+"window": "c/r_c",
+"roots": [
+[
+0.9975350006600237,
+-0.16598367095595054,
+3.0049190830486987
+]
+],
+"count": 1.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-tor",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.08,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 5,
+"window": "c/r_c",
+"roots": [
+[
+1.0111823207829067,
+-0.288415677121048,
+1.7529947242751887
+]
+],
+"count": 1.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.4841786332110996,
+-2.5168694258697495,
+0.8908246465073394
+]
+],
+"count": 1.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.05,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.15,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.4065404559261045,
+-4.371895099472213,
+0.503962281306575
+]
+],
+"count": 1.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.378117135253402,
+-5.972461444387388,
+0.36652535776247924
+]
+],
+"count": 1.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.07,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "solid",
+"kind": "sph-sph",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.751672293434144,
+-0.5085647643393342,
+4.671649145420979
+]
+],
+"eps_shift": 0.006075642824566311,
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.046230521548374,
+-0.5200406444248443,
+3.8903021955364974
+]
+],
+"eps_shift": 0.005621601482876142,
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [
+[
+3.3411563789154073,
+-0.5192748759177052,
+3.2171365627988853
+]
+],
+"eps_shift": 0.005062123956612386,
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 1,
+"window": "c/r_c",
+"roots": [
+[
+1.0469311807455448,
+-0.520886076571018,
+1.0049521650083935
+]
+],
+"eps_shift": 0.002219282618164382,
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 2,
+"window": "c/r_c",
+"roots": [
+[
+1.0479615161577114,
+-0.5520493696416859,
+0.9491556134172411
+]
+],
+"eps_shift": 0.0020714790513941127,
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [
+[
+2.9885009222036465,
+-0.5180852519506608,
+2.8841787244006056
+]
+],
+"eps_shift": 0.0047353572619467845,
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.0472312915251,
+-0.5195791755478623,
+3.8947204603201806
+]
+],
+"eps_shift": 0.005620995534639063,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.224235418249918,
+-0.5198554534251622,
+4.062894204935021
+],
+[
+4.57689762664385,
+-0.5200239153238562,
+4.400660711722737
+]
+],
+"eps_shift": 0.0057428963673723755,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.04876008030395,
+-0.5202217296570284,
+3.8913792422446627
+]
+],
+"eps_shift": 0.005619445990116284,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [
+[
+2.8743949837055145,
+-0.16091210359420138,
+8.931568600191664
+],
+[
+3.1530292466548113,
+-1.0732490781867368,
+1.4689177520570902
+]
+],
+"eps_shift": 0.00020346840504341862,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.931108357033105,
+-0.5205517170231581,
+4.73642502346576
+]
+],
+"eps_shift": 0.006176739340016409,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [
+[
+3.189942910234268,
+-0.10293904797746582,
+15.494328794125684
+]
+],
+"eps_shift": 0.00023597765282580414,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.228318724846989,
+-0.52704423872487,
+4.011350864091576
+]
+],
+"eps_shift": 0.005725778506816141,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.7581151404448265,
+-0.5255393986023001,
+4.526887187810548
+],
+[
+4.292189154384115,
+-0.6800851646826,
+3.1556262195392146
+]
+],
+"eps_shift": 0.00606431518785093,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.045715240987607,
+-0.01285456671585082,
+157.36490114438794
+],
+[
+4.583316194167025,
+-0.5492630179227701,
+4.172241753595968
+],
+[
+4.7120771336787675,
+-5.034801474412322,
+0.467950638930483
+]
+],
+"eps_shift": 0.0004316650636468914,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.298412128255628,
+-0.004567032855663066,
+470.5913296557139
+]
+],
+"eps_shift": 0.000530872702507137,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-plane",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [
+[
+3.353845934055909,
+-0.5211846513004598,
+3.217521780128591
+]
+],
+"eps_shift": 0.005055312859233735,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.225491644597659,
+-0.5198691744038385,
+4.063995186330535
+]
+],
+"eps_shift": 0.005743564722161945,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.054625450556539,
+-0.5190418484169099,
+3.9058752805031465
+]
+],
+"eps_shift": 0.005616435169237663,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [
+[
+3.0015388047661684,
+-0.5167615697494407,
+2.9041815224587118
+]
+],
+"eps_shift": 0.004728490637962832,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "cyl-axis",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.225546553473219,
+-0.519856783003097,
+4.064144867999198
+]
+],
+"eps_shift": 0.005742101491178495,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.056023910969163,
+-0.5188673828652841,
+3.9085362126359047
+],
+[
+4.408039371925245,
+-0.5193621991245972,
+4.243704469977932
+]
+],
+"eps_shift": 0.005616861195058668,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-tor",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [
+[
+3.3434029720539367,
+-0.5199902444986921,
+3.2148708628920692
+]
+],
+"eps_shift": 0.005058690486033401,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.048434761125226,
+-0.5195422371175134,
+3.896155569166483
+]
+],
+"eps_shift": 0.005619499663723888,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [
+[
+3.0353496317254605,
+-0.13044798808921249,
+11.634329038672508
+],
+[
+3.355288325604154,
+-1.002610360798088,
+1.673276307923504
+]
+],
+"eps_shift": 0.0002181902003879124,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.112199940552398,
+-0.7410920078640102,
+2.774419300786053
+],
+[
+4.089932961420777,
+-4.277021900835302,
+0.47812859698263566
+]
+],
+"eps_shift": 0.0003776975533860817,
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.175340419687474,
+-0.007878513936610229,
+264.98273997367176
+],
+[
+4.823974234046365,
+-0.5106052668797728,
+4.723780331845087
+]
+],
+"eps_shift": 0.0004796926857733459,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 1,
+"window": "c/r_c",
+"roots": [
+[
+0.9440139024253419,
+-0.6960285219889378,
+0.6781431166985606
+]
+],
+"eps_shift": 0.0015480540132472127,
+"declared": true
+},
+{
+"variant": "profile 1-1/r",
+"kind": "sph-sph",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.4196745678900395,
+-0.002636403032742228,
+838.2016165587853
+]
+],
+"eps_shift": 0.0005826010910407806,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 2,
+"window": "c/r_c",
+"roots": [
+[
+0.996873678094565,
+-1.172102866717741,
+0.42525008103005785
+]
+],
+"eps_shift": 0.00018877587165370396,
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.5561252900621305,
+-0.6902608820426802,
+3.300292258036735
+]
+],
+"eps_shift": 0.004765372925667468,
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.0731657390951534,
+-0.6952599194059048,
+2.92923957314816
+],
+[
+4.554189440583015,
+-0.6957795388473426,
+3.2727244668100437
+],
+[
+4.794694850026608,
+-0.6960256586764767,
+3.4443377124515284
+]
+],
+"eps_shift": 0.004452105185598867,
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.554310285801719,
+-0.6957617485955172,
+3.272894992427486
+]
+],
+"eps_shift": 0.004766470364710004,
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.554672792063867,
+-0.6957083831856595,
+3.2734065753297017
+],
+[
+4.795155254782771,
+-0.6959651913642828,
+3.444967732784847
+]
+],
+"eps_shift": 0.0047663396031534305,
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.795922054404438,
+-0.6958613795552526,
+3.446032640487726
+]
+],
+"eps_shift": 0.004911502236476869,
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [
+[
+3.3539226146668546,
+-0.6938953971585267,
+2.4167350211581105
+]
+],
+"eps_shift": 0.003915466220491717,
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.7963819942524,
+-0.6957970508988768,
+3.4466817501282274
+]
+],
+"eps_shift": 0.004911314410535662,
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [
+[
+2.8747451136811715,
+-0.6954722080019652,
+2.0667577227421345
+]
+],
+"eps_shift": 0.0034936487373022126,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [
+[
+2.901867167621659,
+-0.6143165065643466,
+2.3618665106776704
+]
+],
+"eps_shift": 0.00018480132446135582,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [
+[
+3.1184224633270934,
+-0.754667833885053,
+2.0660894259089853
+],
+[
+2.8799023752616018,
+-0.7764349046489688,
+1.8545678188975958
+]
+],
+"eps_shift": 0.003555800299325903,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.561038870294371,
+-0.696651343930812,
+3.2735448729338494
+]
+],
+"eps_shift": 0.004748991966156021,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.2884872780513055,
+-0.26648582017115086,
+8.046370488487941
+],
+[
+4.562789030994124,
+-0.7198406915414696,
+3.1693047396524294
+]
+],
+"eps_shift": 0.00022791601687148424,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [
+[
+3.3661132740716915,
+-0.7134523881136676,
+2.359031471582516
+]
+],
+"eps_shift": 0.003962036755872147,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.706485178044463,
+-0.18584436262806314,
+12.662437298309978
+]
+],
+"eps_shift": 0.00025662873781728487,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-plane",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.316856850585978,
+-0.6950249223494734,
+3.1055410473578458
+]
+],
+"eps_shift": 0.004612519847668519,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.568794226716449,
+-0.6936652992692187,
+3.2932267417223446
+]
+],
+"eps_shift": 0.0047611160643557205,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [
+[
+2.892807043249376,
+-0.688532399573567,
+2.100705097567664
+]
+],
+"eps_shift": 0.003507968219277592,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.3173233325248495,
+-0.6949740688022429,
+3.1061039010891194
+]
+],
+"eps_shift": 0.0046122917386466535,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [
+[
+3.3619748627187027,
+-0.6923279480367028,
+2.4280219166744312
+]
+],
+"eps_shift": 0.003914051590618249,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.803962923036096,
+-0.6947420960712959,
+3.45737141178149
+]
+],
+"eps_shift": 0.004908481210803596,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [
+[
+3.370657982376774,
+-0.6906302893577417,
+2.4402766822689967
+]
+],
+"eps_shift": 0.003910559719154311,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.328756917093626,
+-0.6932377303659669,
+3.122130206912161
+],
+[
+4.568507410212532,
+-0.6937053085014426,
+3.2928300780064097
+]
+],
+"eps_shift": 0.004607083558537039,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [
+[
+3.356338926781032,
+-0.6911223239554624,
+2.428180085091075
+],
+[
+2.8758482662582345,
+-0.7028007700881637,
+2.045991117722787
+]
+],
+"eps_shift": 0.00390756840969131,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [
+[
+3.152935903927836,
+-0.5457311428574393,
+2.888726385871178
+]
+],
+"eps_shift": 0.00018878276459973018,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.799244582615118,
+-0.6893849118712396,
+3.4808163770137024
+],
+[
+4.078501896029047,
+-0.690620380695292,
+2.9527813036178836
+]
+],
+"eps_shift": 0.004909627169833245,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.0741633358026705,
+-0.31388742892247257,
+6.4898478887616635
+]
+],
+"eps_shift": 0.00021684547755981544,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.9105105974273275,
+-0.15212268635939002,
+16.139968057841948
+]
+],
+"eps_shift": 0.00027472893391889715,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.0,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": true
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [
+[
+3.3218942581214934,
+-1.110113178922847,
+1.496196208275249
+]
+],
+"count": 1.0,
+"max_jump": 0.05,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.2767365070199705,
+-1.198555043673006,
+1.7841218597327788
+]
+],
+"count": 1.0,
+"max_jump": 0.06,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [
+[
+3.1093317120997193,
+-3.145603154157119,
+0.49423458073383086
+]
+],
+"count": 1.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.05,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.37,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.31,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.925092013794568,
+-3.6460571337793324,
+0.6753997308716674
+]
+],
+"count": 1.0,
+"max_jump": 0.6,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.14,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.857304961794189,
+-5.382635636137901,
+0.4512013528449938
+]
+],
+"count": 1.0,
+"max_jump": 0.13,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.11,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "cyl-axis",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [
+[
+2.929919349947434,
+-1.5866021062820894,
+0.9233314825268831
+]
+],
+"count": 1.0,
+"max_jump": 0.08,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.01,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.07,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.06,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.87531642276853,
+-1.6902911750619152,
+1.4421528357651006
+]
+],
+"count": 1.0,
+"max_jump": 0.16,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.06,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.02,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.514583951871002,
+-3.673176553024363,
+0.6145340261624307
+]
+],
+"count": 1.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.433701814046673,
+-5.319777239641674,
+0.4167187472633079
+]
+],
+"count": 1.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.03,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"count": -0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "em",
+"kind": "sph-tor",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"count": 0.0,
+"max_jump": 0.04,
+"declared": false
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "profile 1-1/r^2",
+"kind": "sph-sph",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [
+[
+2.9045824786005956,
+-0.03728360111863346,
+38.95254738616107
+]
+],
+"eps_shift": 0.0006519122900062461,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.0808890835630445,
+-0.29537606492582935,
+6.907954922799481
+],
+[
+4.402642462058938,
+-1.2223300472913399,
+1.80092212893527
+]
+],
+"eps_shift": 0.0002928120850350697,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [
+[
+3.073501822397129,
+-0.0372667758539887,
+41.23648681655632
+]
+],
+"eps_shift": 0.000744144961184074,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.4168335749611645,
+-0.22283344100954508,
+9.9106165460416
+]
+],
+"eps_shift": 0.00030268650701722116,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [
+[
+3.233215335874459,
+-0.03726490066362333,
+43.381510191849365
+]
+],
+"eps_shift": 0.000835187777919299,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "cyl-axis",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.741729859953002,
+-0.16400999919773812,
+14.455612106418434
+]
+],
+"eps_shift": 0.00032428415867033836,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [
+[
+3.0308382430359457,
+-1.8872457316537388,
+0.8029792284601195
+]
+],
+"eps_shift": 0.00037891829976449015,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [
+[
+2.8422050373735317,
+-0.038697202193803654,
+36.72365024142025
+]
+],
+"eps_shift": 0.0004715812452687506,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [
+[
+3.0241504381633515,
+-0.03748918941214906,
+40.33363331647977
+]
+],
+"eps_shift": 0.0005741991363471692,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [
+[
+3.192583865835699,
+-0.037292951833959365,
+42.80411859123066
+]
+],
+"eps_shift": 0.0006721885597493154,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [
+[
+3.350762948848127,
+-0.03726770160027349,
+44.95532062572296
+]
+],
+"eps_shift": 0.0007670589639241149,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.331273425920593,
+-0.2928889547936973,
+7.394053881225087
+],
+[
+4.667319776015991,
+-1.2068560353567586,
+1.93366882183105
+]
+],
+"eps_shift": 0.0003090449199660805,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.659060869898426,
+-0.2188279933237817,
+10.645486436931309
+]
+],
+"eps_shift": 0.0003172127302730977,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 0,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 0,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r",
+"kind": "sph-tor",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 0,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 2,
+"window": "c/r_c",
+"roots": [
+[
+1.0641238357494933,
+-0.41688803521425727,
+1.2762705401254715
+]
+],
+"eps_shift": 6.804783135226606e-05,
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 1,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 1,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 1,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 2,
+"window": "c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 2,
+"window": "pi c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 2,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": true
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [
+[
+2.8418563392380696,
+-1.5221247208083988,
+0.9335162553988227
+]
+],
+"eps_shift": 0.0002489263155227191,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [
+[
+3.126057504156356,
+-0.05890427964993878,
+26.53506267060856
+]
+],
+"eps_shift": 0.00031578075384084,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [
+[
+3.439095267432256,
+-0.04460837421850198,
+38.54764186861848
+]
+],
+"eps_shift": 0.0004061996140239878,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.590362020921145,
+-2.6028264456372843,
+0.8818033235783468
+]
+],
+"eps_shift": 0.00041996942378940945,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.235555313349313,
+-0.037343688175411435,
+56.710457915324106
+]
+],
+"eps_shift": 0.000695413810812014,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "cyl-axis",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.4670766133768955,
+-0.03727731881743035,
+59.916817452119886
+]
+],
+"eps_shift": 0.0007879732287785189,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 3,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 4,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 3,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 3,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 4,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 5,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 6,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 5,
+"window": "pi c/r_c",
+"roots": [
+[
+2.9033046939393237,
+-0.1837085307364277,
+7.9019321593311975
+]
+],
+"eps_shift": 0.00018774649380423112,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 4,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 7,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 6,
+"window": "pi c/r_c",
+"roots": [
+[
+3.2465811110134504,
+-0.11302164167106347,
+14.362652422189425
+]
+],
+"eps_shift": 0.00024126444335868365,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 5,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 7,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 8,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 6,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 9,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 8,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 8,
+"window": "4.493 c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 7,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.3294588427020155,
+-1.1480052376312504,
+1.8856442029982605
+]
+],
+"eps_shift": 0.0003292331551616197,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 9,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 10,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 11,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 10,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 9,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.137113986594886,
+-0.04043155255669733,
+51.16194809478803
+]
+],
+"eps_shift": 0.0005082950731519956,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 11,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 12,
+"window": "c/r_c",
+"roots": [],
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 11,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.6200344641370075,
+-0.03738933683838003,
+61.7827816003754
+]
+],
+"eps_shift": 0.0007101693454698314,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 10,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.387326358572409,
+-0.037953754591350176,
+57.79831805589399
+]
+],
+"eps_shift": 0.0006110856129828805,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 12,
+"window": "4.493 c/r_c",
+"roots": [
+[
+4.839086530319117,
+-0.03728416313132951,
+64.89466470353575
+]
+],
+"eps_shift": 0.0008059618527685436,
+"declared": false
+},
+{
+"variant": "em, profile 1-1/r^2",
+"kind": "sph-tor",
+"n": 12,
+"window": "pi c/r_c",
+"roots": [],
+"declared": false
+}
+]

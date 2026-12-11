@@ -155,7 +155,7 @@ class Line:
 
     def dt(self, cfl):
         rf, _ = self.radii(self.a)
-        v = math.sqrt(self.mu * float(max(self.Ctt.max(), self.Crr.max()))) + 1e-12
+        v = math.sqrt(self.mu * float((self.Ctt if self.kind == "alm" else self.Crr).max())) + 1e-12     # speed^2 of the shear wave: s_rp = mu g C_pp (alm)
         h = cfl * float(np.diff(rf).min()) / v if self.mu else 1e9
         if self.hold != "fixed":
             h = min(h, 0.01 * self.a / max(abs(self.q / self.a), abs(self.L[0] / self.a), math.sqrt(2 * max(self.p_out, self.p_in * (self.a0 / self.a) ** 4 if self.hold == "curv" else 0, 1e-12))))

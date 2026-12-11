@@ -145,11 +145,13 @@ if __name__ == "__main__":
             a[0]["G"] = G[a[0]["id"]]
         print(len(A), "continued", flush=True)
     if cmd in ("run", "long"):
-        out, t0 = [], time.time()
+        out, t0 = [], time.time(); REC.mkdir(exist_ok=True)
         with mp.get_context("spawn").Pool(procs) as p:
             for i, r in enumerate(p.imap_unordered(work, sorted(A, key=lambda a: -a[0]["N"]))):
                 out.append(r)
-                if i % 25 == 0 or cmd == "long":
+                with open(REC / ("part-" + cmd + ".jsonl"), "a" if i else "w") as f:
+                    f.write(json.dumps(r) + "\n")
+                if i % 10 == 0 or cmd == "long":
                     print(f"{i + 1}/{len(A)} {time.time() - t0:.0f} s  {r['id']}  G(end) {r['G'][-1]:.3f}  a x{r['radius'][-1] / r['radius'][0]:.3f}  {r['dead'] or ''}", flush=True)
         save(out, "0b-runs.jsonl" if cmd == "run" else "0b-long.jsonl")
     if cmd == "table":

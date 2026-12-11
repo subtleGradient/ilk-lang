@@ -165,8 +165,26 @@ def job(a):
     return o
 
 
+def strip(a):
+    """the part of a window where Q >= 10, for variants with a profile: zeros and poles of det Z found from a dense lattice, against
+    the argument principle (zeros minus poles). Guards against a missed long-lived mode"""
+    var, (kind, n), win = a
+    if "em" in var and kind not in ("cyl-axis", "sph-tor"):
+        return None
+    W, k = WIN[win], VAR[var]; F = lambda w: wall_det(kind, n, w, **k)  # noqa: E731
+    box = (0.9 * W, 1.1 * W, -0.055 * W, 0.0); c, j = count(F, (box[0], box[1], box[2], 0.01 * W), 90)
+    z, p = search(F, box, (6, 3)), search(lambda w: 1 / F(w), box, (6, 3))
+    return dict(variant=var, kind=kind, n=n, window=win, zeros=[[w.real, w.imag, w.real / (-2 * w.imag)] for w in z], poles=len(p), count=round(c, 3), max_jump=round(j, 2))
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
+    if cmd == "strip":
+        J = [(v, m, w) for v in VAR if "profile" in v for m in DECL for w in WIN]
+        with mp.get_context("spawn").Pool(int(sys.argv[2]) if len(sys.argv) > 2 else 4) as p:
+            R = [r for r in p.imap_unordered(strip, J) if r]
+        (HERE / "receipts" / "rung0w-strip.json").write_text(json.dumps(R, indent=0) + "\n")
+        print(len(R), "strips; modes with Q >= 10:", [r for r in R if any(q[2] >= 10 for q in r["zeros"])]); print("count disagrees:", [r for r in R if abs(r["count"] - len(r["zeros"]) + r["poles"]) > 0.1]); print("largest phase step", max(r["max_jump"] for r in R))
     if cmd == "check":                                                              # no window, no Q of his medium printed
         e = 0
         for kind, n in DECL + [("cyl-plane", 7), ("sph-sph", 6)]:
