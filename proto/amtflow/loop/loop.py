@@ -464,14 +464,17 @@ class Driver:
         line = f"{stamp()} {self.host} {msg}"
         print(line, flush=True)
 
-    def runner_cmd(self):
+    def runner_cmd(self, it=None):
+        """The run.py CLI, or for an item with runner = "m3e" the elastic medium's wrapper (elastic/m3e.py: the campaign's
+        unmodified run.py with his Maxwell medium; same contract)."""
         fmt = {"python": str(ex(self.h["python"])), "code": str(ex(self.cfg["code"]))}
-        return [c.format(**fmt) for c in self.cfg["runner"]["cmd"]]
+        key = "cmd_" + it["runner"] if it and it.get("runner") else "cmd"
+        return [c.format(**fmt) for c in self.cfg["runner"].get(key, self.cfg["runner"]["cmd"])]
 
     def runner_caps(self):
         try:
             r = subprocess.run(self.runner_cmd() + ["caps"], capture_output=True, text=True, timeout=300)
-            return json.loads(r.stdout)
+            return json.loads(r.stdout) + list(self.cfg["runner"].get("extra_caps", []))
         except Exception as e:  # noqa: BLE001
             self.log(f"runner caps unknown ({e}); assuming M0/R1/A1 only")
             return []
@@ -655,7 +658,7 @@ class Driver:
             self.handle_exit(it, claim, -9 if rc is None else int(rc), s, attempts)
             return
         atomic_json(work / "spec.json", spec)
-        cmd = self.runner_cmd() + ["run", "--spec", str(work / "spec.json"), "--root", str(self.D / "streams"),
+        cmd = self.runner_cmd(it) + ["run", "--spec", str(work / "spec.json"), "--root", str(self.D / "streams"),
                                    "--ckpt", str(ck), "--status", str(status), "--receipts", str(self.D / "receipts" / "aborts")]
         same_solver = commit_ok(claim.get("commit"), accepted_commits())     # never resume across solver versions
         pk = it.get("parked") or {}
@@ -938,7 +941,8 @@ def refine(cfg, st, report):
     def add(key, items):
         if rounds.get(key, 0) >= cfg["max_refine_rounds"]:
             return
-        fresh = [x for x in items if x["run"] not in have and x["N"] in cfg["grids"]["N"]]
+        fresh = [x for x in items if x["run"] not in have and x["N"] in cfg["grids"]["N"]
+                 and not x["stratum"][0].startswith("M0")]          # plain Navier-Stokes is held (2026-12-11)
         if fresh:
             rounds[key] = rounds.get(key, 0) + 1
             for x in fresh:

@@ -33,7 +33,7 @@ SWAPS_BOTH = ["X_b", "X_b_R", "X_scale", "X_M"]           # seeds {0, 1}, both d
 SWAPS_BUNDLE = ["X_tw", "X_oval"]                          # A-003: on the 7-filament bundle core, seed 0
 BOX = 4.0
 U_MAX = 1.1                                                # c, A1 (PLAN §3 cost model)
-RANK = {"mirror_test": 0, "gate": 0, "pair": 1, "n384": 2, "seeds256": 2.5, "swap": 3, "lobe": 4, "m2r2": 5, "rest": 6, "refine": 7, "survivor": 8,
+RANK = {"m3e": 1, "mirror_test": 0, "gate": 0, "pair": 1, "n384": 2, "seeds256": 2.5, "swap": 3, "lobe": 4, "m2r2": 5, "rest": 6, "refine": 7, "survivor": 8,
         # older names, kept for refinement items and tests
         "ladder": 6, "levels": 6, "reading": 5, "hero": 2, "stretch": 6}
 
@@ -123,7 +123,7 @@ def _pin(items, host, cat):
     return [dict(x, host=host, category=cat, rank=RANK.get(cat, 6)) for x in items]
 
 
-def queue():
+def queue_m0():
     """Two host-pinned lists (the orchestrator's night order, 2026-12-10 ~21:00 EST), then the rest for either host.
     A chaos twin, mirror or scaled-box p_med always sits on its partner's host (same list).
 
@@ -282,6 +282,103 @@ def queue():
     for x in out:
         if x.get("host") is None and x.get("pair_with") in hosts and hosts[x["pair_with"]]:
             x["host"] = hosts[x["pair_with"]]
+    for i, x in enumerate(out):
+        x["prio"] = i
+    return out
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# 2026-12-11 (the user, via the orchestrator): "Who cares about plain fluid? We only care about the asymmetric metric
+# tensor fluid." M0 (Navier-Stokes with our Re) is held (a scheduling hold, not an exclusion; finished data is kept);
+# his elastic medium M3e (A-006, elastic/m3e.py with the campaign's unmodified run.py) goes first on both hosts; M1, M1b
+# and M2 (his viscosity laws) stay, after M3e.
+M3E = ("M3e", "R1", "A2")
+M3E_A1 = ("M3e", "R1", "A1")           # the speed pair: n, p at Gamma = h/M beside A2 (stress test; void if det C < 1 on > 0.1 % of the volume)
+M3E_NOTE = ("A1 is outside his compliance law (the wall speed exceeds v_s): a stress test, not a result. A run whose det C "
+            "falls below 0.99 on more than 0.1 % of the volume at any time is void (A-006 follow-up, 2026-12-11)")
+
+
+def est_m3e(N, tier="sweep"):
+    """tosh minutes (measured 2026-12-11: N 144 ~2.5, N 192 ~6-13 hero); cake is ~3x slower"""
+    return round(2.5 * (N / 144) ** 4.2 * (1.5 if tier == "hero" else 1), 1)
+
+
+def m3e_item(ic, st, N, seed, **kw):
+    x = item("m3e", ic, st, N, seed, **kw)
+    x.update(runner="m3e", cfl=0.4, horizon_tau0=10.0, stage="S1", est_gpu_min=est_m3e(N, kw.get("tier", "sweep")),
+             est_mem_gb=round(x["est_mem_gb"] * 3, 2))
+    if st == M3E_A1:
+        x["note"] = M3E_NOTE
+    return x
+
+
+def m3e_control_set(N, host, tier="refine", seeds=(0, 1, 2), st=M3E):
+    out = []
+    for s in seeds:
+        for ic in ("n", "p", "p_med"):
+            base = S.run_id(ic, st, N, s)
+            out.append(m3e_item(ic, st, N, s, host=host, tier=tier, block="m3e-ctrl",
+                                pair_with=S.run_id("n", st, N, s) if ic == "p_med" else None, why="M3e control set"))
+            if ic != "p_med" and s in (0, 1):
+                out.append(m3e_item(ic, st, N, s, variant="chaos", control="chaos", pair_with=base, host=host, tier=tier,
+                                    block="m3e-ctrl", why="chaos twin"))
+    for ic in ("n", "p"):
+        out.append(m3e_item(MIRRORS[ic], st, N, 0, control="mirror", pair_with=S.run_id(ic, st, N, 0), host=host, tier=tier,
+                            block="m3e-ctrl", why="mirror"))
+    out.append(m3e_item("p_med", st, N, 0, variant=f"box{PMED_BOX}", control="pmed_scaled", box=PMED_BOX, pair_with=S.run_id("n", st, N, 0),
+                        host=host, tier=tier, block="m3e-ctrl", why="A-005/A-007 scaled-box p_med"))
+    return out
+
+
+def m3e_swaps(N, host, tier="refine", seed=0, st=M3E):
+    out = []
+    for x in SWAPS_BOTH:
+        for ic in ("n", "p"):
+            out.append(m3e_item(ic, st, N, seed, variant=x, control=f"swap:{x}", pair_with=S.run_id(ic, st, N, seed), build_id=f"{ic}:{x}",
+                                host=host, tier=tier, block="m3e-swap", why=f"null swap {x}"))
+    for x in SWAPS_BUNDLE:
+        for ic in ("n", "p"):
+            out.append(m3e_item(ic, st, N, seed, variant="bundle", control="bundle", build_id=f"{ic}:bundle", host=host, tier=tier,
+                                block="m3e-swap", why="12-strand bundle reference"))
+            out.append(dict(m3e_item(ic, st, N, seed, variant=x, control=f"swap:{x}", pair_with=S.run_id(ic, st, N, seed, "bundle"),
+                                     build_id=f"{ic}:{x}", host=host, tier=tier, block="m3e-swap", why=f"{x} on the bundle core"),
+                            note=X_TW_NOTE if x == "X_tw" else None))
+    return out
+
+
+def queue():
+    """The user's direction of 2026-12-11: his elastic medium first. Both hosts work M3e: cake at N 144, tosh at 192 (and
+    the nuclides, the 6 fm box and the speed pair at 192/256); within a host: control set, swaps, lobes, then the rest.
+    M1/M1b/M2 after M3e; every M0 item is held (hold, not exclusion)."""
+    old = queue_m0()
+    T = (m3e_control_set(192, "tosh") + m3e_swaps(192, "tosh", seed=0)
+         + [m3e_item(ic, M3E, 192, 0, host="tosh", tier="refine", block="m3e-lobe", why="lobe combination (H1b set or topology control)")
+            for ic in H1B_SET + TOPOLOGY]
+         + [m3e_item(nu, M3E, 216, 0, variant="box6", box=6.0, host="tosh", tier="hero", block="m3e-nuc",
+                     why="light nuclide, his Module 02 placement; box 6 fm, N 216") for nu in ("d2", "he4")]
+         + [m3e_item(ic, M3E_A1, 192, 0, host="tosh", tier="refine", block="m3e-speed",
+                     why="speed pair: Gamma = h/M beside A2 (stress test)", pair_with=None) for ic in ("n", "p")]
+         + [m3e_item(ic, M3E, 256, 0, variant="box6", box=6.0, control="ladder:box", pair_with=S.run_id(ic, M3E, 192, 0), host="tosh",
+                     tier="refine", block="m3e-box", why="1.5x box control (N 256, 5.2 cells per sigma)") for ic in ("n", "p")])
+    C = (m3e_control_set(144, "cake") + m3e_swaps(144, "cake", seed=0)
+         + [m3e_item(ic, M3E, 144, 0, host="cake", tier="refine", block="m3e-lobe", why="lobe combination at 144") for ic in H1B_SET + TOPOLOGY]
+         + [m3e_item(ic, M3E_A1, 144, 0, host="cake", tier="refine", block="m3e-speed", why="speed pair at 144 (stress test)") for ic in ("n", "p")])
+    gates = [x for x in old if x["category"] == "gate"]
+    rest, seen, out = [], set(), []
+    for x in old:
+        if x["category"] == "gate":
+            continue
+        lvl = x["stratum"][0]
+        y = dict(x)
+        if lvl.startswith("M0"):
+            y["hold"] = "held 2026-12-11: plain Navier-Stokes (the user: only the AMT fluid matters); a hold, not an exclusion"
+        rest.append(y)
+    for x in T + C + rest:
+        if x["run"] in seen:
+            continue
+        seen.add(x["run"])
+        x.setdefault("hold", None)
+        out.append(x)
     for i, x in enumerate(out):
         x["prio"] = i
     return out

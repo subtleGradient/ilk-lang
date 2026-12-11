@@ -93,11 +93,18 @@ def summarize(run_dir: Path) -> dict:
     status = "running" if end is None else ("aborted" if str(end["data"].get("status", "")).startswith(("abort", "error"))
                                             or any(e["name"] == "abort" for e in events) else "done")
     excluded = any(e["name"] == "tripwire" and isinstance(e.get("data"), dict) and e["data"].get("pass") is False for e in events)
+    # M3e at A1 is a stress test outside his compliance law: void if det C < 0.99 on more than 0.1 % of the volume at any time
+    probs_extra = []
+    if (S.parse_run_id(meta.get("run", "")) or {}).get("level") == "M3e" and (S.parse_run_id(meta["run"]) or {}).get("amp") == "A1":
+        vol = float(meta.get("params", {}).get("box_fm", 4.0)) ** 3
+        vb = [x for x in diag.get("V_det_below_1", []) if x is not None and x == x]
+        if vb and max(vb) / vol > 1e-3:
+            probs_extra.append(f"void: det C < 0.99 on {100 * max(vb) / vol:.2g} % of the volume (limit 0.1 %); A1 is outside his compliance law")
     return {"run": meta["run"], "host": socket.gethostname(), "path": str(run.dir.resolve()),
             "bytes": sum(f.stat().st_size for f in run.dir.rglob("*") if f.is_file()),
             "sha256_of_records_jsonl": hashlib.sha256(rec.read_bytes()).hexdigest(), "synthetic": synthetic,
             "status": "excluded" if excluded else status, "meta": meta, "diag": diag, "dist": dist, "events": events,
-            "names": sorted(f"{k}/{n}" for k, n in run.names()), "problems": check_run(meta, run.names(), set(keys)) + run.problems,
+            "names": sorted(f"{k}/{n}" for k, n in run.names()), "problems": check_run(meta, run.names(), set(keys)) + run.problems + probs_extra,
             "wall_s": run.records()[-1].meta.get("wall") if run.records() else None}
 
 

@@ -142,7 +142,7 @@ class EndToEnd(unittest.TestCase):
         self.assertTrue(all(r["synthetic"] and not r["usable"] for r in idx))
         self.assertTrue(all(p["status"] == "synthetic" for p in g["products"]))
         self.assertTrue(g["next_runs"])
-        self.assertEqual(g["next_runs"][0]["run"].split(".")[1:4], list(S.PRIMARY[0]))
+        self.assertEqual(g["next_runs"][0]["run"].split(".")[1:4], list(("M3e", "R1", "A2")))    # his elastic medium first
         self.assertIn("SYNTHETIC placeholder", (out / "verdicts.md").read_text())
 
     def test_planted_real_difference(self):
@@ -183,10 +183,9 @@ class EndToEnd(unittest.TestCase):
         # the queue no longer asks for runs that exist
         queued = {r["run"] for r in g["next_runs"]}
         self.assertNotIn(S.run_id("p", ST, 144, 0), queued)
-        self.assertEqual(g["next_runs"][0]["run"], S.run_id("p", ST, 96, 0))                 # the Q0 gate (not planted)
         import plan
         planted = {x["run"] for x in json.loads((out / "index.json").read_text())["runs"] if x.get("usable")}
-        expect = next(x["run"] for x in plan.queue() if x["category"] != "gate" and x["run"] not in planted)
+        expect = next(x["run"] for x in plan.queue() if x["category"] != "gate" and not x.get("hold") and x["run"] not in planted)
         self.assertEqual(next(r for r in g["next_runs"] if r["block"] != "Q0")["run"], expect)   # the plan's order
         self.assertTrue((out / "gaps.md").is_file())
 

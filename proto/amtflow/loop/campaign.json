@@ -48,7 +48,14 @@
   ],
   "env": {
    "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
-  }
+  },
+  "cmd_m3e": [
+   "{python}",
+   "{code}/proto/amtflow/elastic/m3e.py"
+  ],
+  "extra_caps": [
+   "level:M3e"
+  ]
  },
  "deadline_hours": 10,
  "cycle_minutes": 15,
@@ -62,7 +69,8 @@
    "M1b",
    "M2a",
    "M2b",
-   "M3"
+   "M3",
+   "M3e"
   ],
   "readings": [
    "R1",
@@ -83,10 +91,11 @@
    512
   ],
   "cfl": [
-   0.5,
-   0.25,
+   0.0625,
    0.125,
-   0.0625
+   0.25,
+   0.4,
+   0.5
   ],
   "box_fm": [
    4.0,

@@ -107,6 +107,8 @@ def planned_runs():
                     q.append(plan.item("refine", ic, st, N, s, block="Q6", why="8 seeds per kind (H0 support; grade B)"))
     out = []
     for i, it in enumerate(q):
+        if it.get("hold"):                      # held (a hold, not an exclusion): not asked for
+            continue
         out.append({**it, "stratum": S.stratum_id(it["stratum"]), "grid": it["N"], "category": _category(it),
                     "score": round(1000.0 / (1 + i), 4)})
     return out
