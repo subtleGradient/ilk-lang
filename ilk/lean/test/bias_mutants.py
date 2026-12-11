@@ -64,10 +64,10 @@ def drop_sp_restore(proof, _words=None):
     assert out != proof
     # one instruction fewer between word 77's cut and the return: the epilogue is one step, not two
     k = out.index("theorem epilogue ")
-    old = "(okAccess bg bl posA segA L Lq ld sp) 2 s"
+    old = " 2 s (fun s' ↦"
     e = out.index(old, k)
-    assert e - k < 400, "the epilogue's statement moved"
-    out2 = out[:e] + old.replace(") 2 s", ") 1 s") + out[e + len(old):]
+    assert e - k < 500, "the epilogue's statement moved"
+    out2 = out[:e] + old.replace(" 2 s", " 1 s") + out[e + len(old):]
     return out2
 
 
