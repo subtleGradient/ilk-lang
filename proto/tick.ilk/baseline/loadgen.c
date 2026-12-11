@@ -11,8 +11,8 @@
  * every 127.0.0.0/8 address is local on Linux loopback. It connects to HOST (default 127.0.0.1).
  * Own cost: -c pins the thread; user+sys CPU of the generator is reported as gen_cpu_pct over the window,
  * and gen_busy_max_us is its longest event-loop turn (a loop that is slow makes lateness look worse than it is).
- * Verdict "HELD" needs: all N connected, none dropped, no client short of updates, p99 lateness <= -l (default 100 ms).
- * Last stdout line: RESULT {json}. Everything else goes to stderr. Exit 0 = HELD, 2 = a law broke.
+ * Verdict "HELD" needs (INTACT = the same without the lateness test): all N connected, none dropped, no client short of updates, p99 lateness <= -l (default 100 ms).
+ * Last stdout line: RESULT {json}. Everything else goes to stderr. Exit 0 = HELD, 1 = intact but p99 over the limit, 2 = a client lost / dropped / short of updates.
  */
 #define _GNU_SOURCE
 #include <arpa/inet.h>
@@ -282,22 +282,23 @@ int main(int argc, char **argv) {
     double gen_cpu = (cpu1 - cpu0) / wall * 100, srv_cpu = spid ? (srv_t1 - srv_t0) / (double)clk / wall * 100 : -1;
     int64_t p50 = pct_us(.5), p90 = pct_us(.9), p99 = pct_us(.99), p999 = pct_us(.999);
     long lost = n_target - n_streaming;
-    int held = (lost == 0 && n_dropped == 0 && short_clients == 0 && hist_n && p99 <= p99lim * 1000);
+    int intact = (lost == 0 && n_dropped == 0 && short_clients == 0 && hist_n);   /* nobody lost, every update delivered */
+    int held = (intact && p99 <= p99lim * 1000);                                    /* ... and on time */
     fprintf(stderr, "N=%ld streaming=%ld failed=%ld (refused %ld timeout %ld addr %ld emfile %ld other %ld) dropped=%ld short=%ld\n"
         "updates/client min %ld avg %.2f max %ld (want %d); lateness ms p50 %.2f p90 %.2f p99 %.2f p99.9 %.2f max %.2f (min %.2f)\n"
         "server cpu %.1f%% rss %ld kB (idle %ld, peak %ld, hwm %ld); gen cpu %.1f%% busy_max %.1f ms; verdict %s\n",
         n_target, n_streaming, n_failed, err_refused, err_timeout, err_addr, err_emfile, err_other, n_dropped, short_clients,
         cnt_s ? min_upd : 0, cnt_s ? sum_upd / cnt_s : 0, max_upd, window_s, p50 / 1e3, p90 / 1e3, p99 / 1e3, p999 / 1e3,
         late_max == INT64_MIN ? -1 : late_max / 1e3, late_min == INT64_MAX ? -1 : late_min / 1e3,
-        srv_cpu, srv_rss1, rss_idle, srv_rss_peak, srv_hwm1, gen_cpu, busy_max / 1e3, held ? "HELD" : "BROKEN");
+        srv_cpu, srv_rss1, rss_idle, srv_rss_peak, srv_hwm1, gen_cpu, busy_max / 1e3, held ? "HELD" : intact ? "INTACT-BUT-LATE" : "BROKEN");
     printf("RESULT {\"n\":%ld,\"streaming\":%ld,\"failed\":%ld,\"refused\":%ld,\"timeout\":%ld,\"addr\":%ld,\"emfile\":%ld,\"other_err\":%ld,"
         "\"dropped\":%ld,\"short_clients\":%ld,\"badstatus\":%ld,\"window_s\":%d,\"upd_min\":%ld,\"upd_avg\":%.3f,\"upd_max\":%ld,"
         "\"late_p50_ms\":%.3f,\"late_p90_ms\":%.3f,\"late_p99_ms\":%.3f,\"late_p999_ms\":%.3f,\"late_max_ms\":%.3f,\"late_min_ms\":%.3f,\"updates\":%llu,\"upd_per_s\":%.0f,"
         "\"srv_clients_max\":%lld,\"srv_cpu_pct\":%.2f,\"srv_rss_kb\":%ld,\"srv_rss_idle_kb\":%ld,\"srv_rss_peak_kb\":%ld,\"srv_hwm_kb\":%ld,"
-        "\"gen_cpu_pct\":%.2f,\"gen_busy_max_ms\":%.3f,\"connect_to_headers_max_ms\":%lld,\"held\":%s}\n",
+        "\"gen_cpu_pct\":%.2f,\"gen_busy_max_ms\":%.3f,\"connect_to_headers_max_ms\":%lld,\"intact\":%s,\"held\":%s}\n",
         n_target, n_streaming, n_failed, err_refused, err_timeout, err_addr, err_emfile, err_other, n_dropped, short_clients, n_badstatus,
         window_s, cnt_s ? min_upd : 0, cnt_s ? sum_upd / cnt_s : 0, max_upd, p50 / 1e3, p90 / 1e3, p99 / 1e3, p999 / 1e3,
         late_max == INT64_MIN ? -1 : late_max / 1e3, late_min == INT64_MAX ? -1 : late_min / 1e3, (unsigned long long)hist_n, hist_n / wall,
-        srv_clients_max, srv_cpu, srv_rss1, rss_idle, srv_rss_peak, srv_hwm1, gen_cpu, busy_max / 1e3, hdr_wait_max, held ? "true" : "false");
-    return held ? 0 : 2;
+        srv_clients_max, srv_cpu, srv_rss1, rss_idle, srv_rss_peak, srv_hwm1, gen_cpu, busy_max / 1e3, hdr_wait_max, intact ? "true" : "false", held ? "true" : "false");
+    return held ? 0 : intact ? 1 : 2;
 }

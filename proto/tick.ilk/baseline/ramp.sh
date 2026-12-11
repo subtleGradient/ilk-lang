@@ -3,7 +3,7 @@
 #   RUNTIME  label only (node | bun | ...), also picks the default command: node server.js / bun server.js
 #   The server runs on cpus $SRV_CPUS (default 0,1), the generator on cpu $GEN_CPU (default 3), never sharing a cpu.
 # Each step is a FRESH server (no state carried), loadgen -d $WINDOW (default 10) after a 3 s settle, ramp $RATE conn/s.
-# Stops after the first BROKEN step. One RESULT json per step goes to $O/<runtime>-<N>.json, with load average before/after.
+# Stops after the first BROKEN step (rc 2: a client lost or short; rc 1 = intact but p99 late, ramp goes on). One RESULT json per step goes to $O/<runtime>-<N>.json, with load average before/after.
 set -u
 B=$(cd "$(dirname "$0")" && pwd); O=$B/out; mkdir -p $O
 RT=$1; STEPS=$2; shift 2
@@ -25,5 +25,5 @@ for N in $STEPS; do
   echo "${RES%\}},\"load_before\":$L0,\"load_after\":$L1,\"runtime\":\"$RT\"}" > $O/$RT-$N.json
   tail -3 $O/$RT-$N.err | sed "s/^/  [$N] /"; echo "  [$N] load $L0 -> $L1 rc=$rc"
   kill $S; wait $S 2>/dev/null; sleep 2
-  [ $rc -ne 0 ] && { echo "BROKE at N=$N"; break; }
+  [ $rc -ge 2 ] && { echo "BROKE at N=$N"; break; }
 done
