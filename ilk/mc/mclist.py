@@ -311,8 +311,19 @@ def render_body(words, kinds, items=None, isa_name: str = "a64") -> list:
     return out
 
 
+def viewer_root(path) -> Path:
+    """The repository whose viewer a listing's prologue names: the nearest folder above the listing holding
+    ilk/mc/ilk-mc.js, else the repository this file is in. Not this file's location alone: ilk may run from a packaged
+    copy (the nix store) while the listings sit in a checkout."""
+    d = Path(os.path.abspath(path)).parent
+    for p in (d, *d.parents):
+        if (p / "ilk/mc/ilk-mc.js").is_file():
+            return p
+    return ROOT
+
+
 def prologue(path, cell: str, isa_name: str = "a64") -> list:
-    up = os.path.relpath(ROOT / "ilk/mc/ilk-mc.js", os.path.dirname(os.path.abspath(path))).replace(os.sep, "/")
+    up = os.path.relpath(viewer_root(path) / "ilk/mc/ilk-mc.js", os.path.dirname(os.path.abspath(path))).replace(os.sep, "/")
     return ["<!doctype html>", '<meta charset="utf-8">', f"<title>{cell}</title>", f"<style>{STYLE}</style>",
             f'<script defer src="{up}" onerror="document.head.append(Object.assign(document.createElement(\'script\'),'
             f'{{src:\'{CDN}\'}}))"></script>',
