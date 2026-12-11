@@ -1,0 +1,146 @@
+{
+ "kind": "bounded",
+ "cell": "common:colscale/aarch64",
+ "platform": "darwin-arm64",
+ "cell_hash": "251696176af06b94",
+ "domain": "R >= 1, L >= 1, ld >= c16 = ceil16(L), FPCR = 0, y and r apart. Shapes, with words drawn from a fixed seed: every R in 1..40, L in 1..130, ld in c16+{0..17,32,33}; every L in 1..1100 with R in {1,2,64} and every R in 1..1100 with L in {1,16,17}, ld in c16+{0,16}; L in 2^k+{-1,0,1} for k in 11..22 with R in {1,2}, and R in 2^k+{-1,0,1} for k in 11..18 with L in {1,17}, ld in c16+{0,16}; every R in 1..5, L in 1..200, ld in 2^k+{0,4096} for k in 13..36, each row between unmapped pages; (R,L) in {(1,2^31+1),(1,2^32+1),(2^32+1,1)}, ld = c16, words 1 and 1+2^-23. Values, with L = ld = 4096: every ordered pair of 4096 pool words in each of the 16 columns of a step; every 32-bit word once in y and once in r, against drawn partners; 2^26 exact ties and 2^26 products one unit beside a tie. Arrays against an unmapped page above and below",
+ "cases": 2296387,
+ "seconds": 1009.7,
+ "port_check_cases": 121,
+ "mutants": {
+  "planted:row-too-many": {
+   "why": "the row loop ends on <= instead of <",
+   "edits": [
+    "subs F f c ⏎ b.c lt L1 ⏎  -> subs F f c ⏎ b.c le L1 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'R': 1, 'L': 1, 'ld': 16}: wrote outside y",
+    "seconds": 0.3
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A R=1 L=1 ld=16 hi",
+    "seconds": 1.0
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "planted:wrong-quarter": {
+   "why": "the last four columns of a step use the third register of r",
+   "edits": [
+    "fmul.4s d d h ⏎  -> fmul.4s d d g ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 1 {'R': 1, 'L': 17, 'ld': 32}: y[:R, :L]: 4/17 out of tolerance; first at (0, 12) got np.float64(0.9520884156227112) want np.float64(-0.0186796664056883)",
+    "seconds": 0.3
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL output: part A R=1 L=13 ld=16 hi",
+    "seconds": 1.0
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "planted:step-too-many": {
+   "why": "the column loop ends on <=, so it does one step too many when L is a multiple of 16",
+   "edits": [
+    "subs F i d ⏎ b.c lt L2 ⏎  -> subs F i d ⏎ b.c le L2 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 2 {'R': 1, 'L': 96, 'ld': 96}: wrote outside y",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A R=1 L=16 ld=16 hi",
+    "seconds": 0.9
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "planted:column-in-x19": {
+   "why": "the column counter is kept in x19, which is callee-saved",
+   "edits": [
+    "movz i ⏎  -> movz t ⏎ ",
+    "add.i i i 16 ⏎ subs F i d ⏎  -> add.i t t 16 ⏎ subs F t d ⏎ "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL a callee-saved register of x19-x29 changed: part A R=1 L=1 ld=16 hi",
+    "seconds": 1.0
+   },
+   "predicted": [
+    "slips",
+    "caught"
+   ]
+  },
+  "planted:fmulx-one-lane-group": {
+   "why": "FMULX for columns 12..15: differs from FMUL only for zero times infinity, where it gives 2",
+   "edits": [
+    "fmul.4s d d h ⏎  -> .i 4e27dc63 ⏎ "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL output: part A R=27 L=84 ld=100 hi",
+    "seconds": 1.9
+   },
+   "predicted": [
+    "slips",
+    "caught"
+   ]
+  },
+  "planted:rows-compared-in-32-bits": {
+   "why": "cmp w5, w2 ends the row loop: wrong only when R >= 2^31",
+   "edits": [
+    "subs F f c ⏎  -> .i 6b0200bf ⏎ "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL output (a word multiplied the wrong number of times): part H R=4294967297 L=1 ld=16 hi",
+    "seconds": 112.5
+   },
+   "predicted": [
+    "slips",
+    "caught"
+   ]
+  }
+ },
+ "toolchain": {
+  "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "glslc": null,
+  "kernel": "27.0.0",
+  "host": "t8132 aarch64 arm64",
+  "python": "3.14.10",
+  "metal": "macOS 27.0.1 runtime compiler, MSL 3.1, safe math",
+  "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "ilk.py": "8981f4a2e073cde0"
+ }
+}

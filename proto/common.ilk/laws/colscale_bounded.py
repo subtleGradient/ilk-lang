@@ -1,7 +1,7 @@
 """colscale_bounded: earn `bounded` for colscale/aarch64, and measure which mutants the tests catch.
 
     tools/ilk-remote cake --fetch proto/common.ilk/laws/colscale_bounded.result.json -- ilk-python proto/common.ilk/laws/colscale_bounded.py
-    (aarch64; never gold: minutes. `--quick`: the planted faults and the real cell only, without the blind mutants.)
+    (aarch64; never gold: 17 min, and as long again for each mutant that slips through. `--quick`: the planted faults and the real cell only, without the blind mutants.)
 
 The steps are ilk/bounded/bounded.py's; the domain's loops are colscale_bounded.c's. PLANTED below are this harness's
 author's own faults: they show that the harness can see, and say nothing about the cell or about what tests miss. The
@@ -53,4 +53,5 @@ if __name__ == "__main__":
     mutants = dict(PLANTED)
     if blind.is_file() and "--quick" not in sys.argv:
         mutants |= {f"blind:{k}": v for k, v in json.loads(blind.read_text(encoding="utf-8")).items()}
-    sys.exit(bounded.run(PKG, "colscale", DOMAIN, mutants, PORT, timeout=1200))
+    # The whole run takes 17 min, 15 of them part H's page faults. A timeout counts as caught, so it must be far above that.
+    sys.exit(bounded.run(PKG, "colscale", DOMAIN, mutants, PORT, timeout=5400))
