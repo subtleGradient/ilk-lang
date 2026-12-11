@@ -556,10 +556,10 @@ class Ctx:
         for i in range(0, len(props), chunk):
             part = props[i:i + chunk]
             rc, out, err = self.lean(["#eval [" + ", ".join(f"decide ({p})" for p in part) + "]"], law_text)
-            line = next((ln for ln in reversed(out) if ln.strip().startswith("[")), None)
-            if rc or line is None:
+            lists = re.findall(r"\[[^\[\]]*\]", "\n".join(out))     # Lean wraps a long list over several lines
+            if rc or not lists:
                 return [], first_error(err or "\n".join(out))
-            vals = [x.strip() == "true" for x in line.strip()[1:-1].split(",") if x.strip()]
+            vals = [x.strip() == "true" for x in lists[-1][1:-1].split(",") if x.strip()]
             if len(vals) != len(part):
                 return [], "Lean printed a list of another length"
             got += vals
@@ -818,7 +818,7 @@ import labels  # noqa: E402
 LADDER = labels.law_ladder()   # ilk/labels.toml: the one source of the rungs
 
 
-def law_label(pkg, col, settings=None, gates=None):
+def law_label(pkg, col, settings=None, gates=None, procedure=None, settings_path=None):
     """(label, note) for the law of `col`: the highest label its evidence earns now, and what is missing.
       ratified vN   the status line, MANIFEST, current inputs and a passing ledger record agree (an older N, or
                     procedure files changed since, also says `(current vM)`)
@@ -827,7 +827,7 @@ def law_label(pkg, col, settings=None, gates=None):
       draft         anything else (no run yet, or inputs changed since the last run: the note says which)"""
     settings = settings or load_settings()
     pkg = Path(pkg)
-    c = Ctx(pkg, col, settings, gates or gate_table())
+    c = Ctx(pkg, col, settings, gates or gate_table(procedure), None, procedure, settings_path)
     ids = [g["id"] for g in c.gates]
     rec = read_ledger(pkg).get("cells", {}).get(ledger_key(c))
     first = c.law.read_text().partition("\n")[0]
@@ -1556,7 +1556,7 @@ def chain_parts(body, ops=("∧", "&&")):
                     i += len(op) - 1
                     break
         i += 1
-    groups[0] = len(body)
+    groups[0] = len(body.rstrip())
     out = []
     for start, cuts in seps.items():
         end = groups.get(start, len(body))
@@ -1593,6 +1593,7 @@ def branch_swaps(body):
                     elif else_at is None:
                         else_at = p2
         if then_at is not None and else_at is not None:
+            end = len(body[:end].rstrip())           # comments are blanked: no trailing `--@` line joins the branch
             out.append((then_at + 4, else_at, else_at + 4, end))
     return out
 
@@ -2061,7 +2062,7 @@ def run(pkg, cols, ilkmod, settings_path=None, gates_path=None):
                 print(f"        {i} ({said}): “{q}”")
         elif not any(c.rank(x) in (1, 2, 3) for xs in c.cites().values() for x in xs):
             print(f"ratify: {label} cites no rank 1-3 anchor: the law is the agents' own")
-        lab, note = law_label(c.pkg, col, settings, c.gates)
+        lab, note = law_label(c.pkg, col, settings, c.gates, c.procedure, c.settings_path)
         missing = [r for r in LADDER if LADDER.index(r) > LADDER.index(lab.split()[0])]
         print(f"ratify: {label} highest label earned: {lab}" + (f" ({note})" if note else "")
               + (f" · missing: {', '.join(missing)}" if missing else ""))

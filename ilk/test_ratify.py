@@ -279,7 +279,8 @@ settled_by = "m:ref:ref.py"
         return json.loads((self.root / "ledger.json").read_text())["cells"].get("fx:f/law@ratify")
 
     def status(self):
-        return ratify.law_label(self.pkg, "f", ratify.load_settings(self.settings), ratify.gate_table(self.proc))
+        return ratify.law_label(self.pkg, "f", ratify.load_settings(self.settings), ratify.gate_table(self.proc),
+                                self.proc, self.settings)
 
 
 def lean_here():
@@ -506,6 +507,9 @@ class TableAndMachinery(unittest.TestCase):
         self.assertTrue(any("&&>||" in i for i in ids), ids)
         swapped = dict(ratify.mutants(text, {"g"}))[next(i for i in ids if i.endswith(":swap"))]
         self.assertIn("then true else", " ".join(swapped.split()))
+        law = ratify.law_body(LAW)                       # the else branch stops before the next clause's `--@` lines
+        swapped = dict(ratify.mutants(law, {"step"}))[next(i for i, _t in ratify.mutants(law, {"step"}) if i.endswith(":swap"))]
+        self.assertIn("then x - 3 else x + 1\n", swapped)
 
     def test_python_mutants(self):
         src = "def f(a, b):\n    return 1 if a < 2 and b else 0\n"
@@ -566,7 +570,9 @@ class FullRun(Base):
             self.assertEqual(self.fx.status()[0], "cross-checked")
         self.assertIn("rests on these words of the user", self.out)
         self.assertIn("said-nine (notes/2026-12-09-user.md:3): “Nine is the turning point.”", self.out)
-        self.assertIn("reach:", self.out)
+        self.assertIn("reach: 8 rank-2 mutants, 4 killed by the golden check, 4 survived", self.out)
+        self.assertIn("8 mutants: 8 killed, 0 survived, 0 did not compile", self.out)
+        self.assertIn("pre of A and B agree on 110 scope points", self.out)
 
     def stamped(self):
         """A copy of the fixture ratified with IMPLEMENTS set to the procedure's version: the mechanism that stamps."""
