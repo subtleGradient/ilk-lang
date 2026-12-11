@@ -6,6 +6,8 @@ blocked_by: []
 ---
 
 > Paused (2026-12-11): the user paused all x86 work until it is actually needed. AArch64 on renegade comes first.
+> Work so far is on branch `lane/tick-x64-listings` (`54267df`, unmerged): a 129-row table and an interpreter that has never run. Its Evidence
+> there says where to pick up.
 
 # Machine-code listings for x86-64
 
