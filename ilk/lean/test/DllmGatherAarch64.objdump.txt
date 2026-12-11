@@ -1,23 +1,25 @@
 # objdump -d of ilk_gather__aarch64 in ilk's build (GNU assembler (GNU Binutils) 2.46.0; gcc (GCC) 16.1.1 20260430). offset, word, text; targets are cell offsets.
 0	d2800007	mov x7, #0x0
 4	eb0300ff	cmp x7, x3
-8	5400026a	b.ge 0x54
-c	d280000b	mov x11, #0x0
-10	eb04017f	cmp x11, x4
-14	540000ca	b.ge 0x2c
-18	b86b784c	ldr w12, [x2, x11, lsl #2]
-1c	b86c782c	ldr w12, [x1, x12, lsl #2]
-20	b82b780c	str w12, [x0, x11, lsl #2]
-24	9100056b	add x11, x11, #0x1
-28	17fffffa	b 0x10
-2c	eb06017f	cmp x11, x6
-30	5400008a	b.ge 0x40
-34	b82b781f	str wzr, [x0, x11, lsl #2]
-38	9100056b	add x11, x11, #0x1
-3c	17fffffc	b 0x2c
-40	8b060800	add x0, x0, x6, lsl #2
-44	8b050821	add x1, x1, x5, lsl #2
-48	910004e7	add x7, x7, #0x1
-4c	eb0300ff	cmp x7, x3
-50	54fffdeb	b.lt 0xc
-54	d65f03c0	ret
+8	540002aa	b.ge 0x5c
+c	9b067ce8	mul x8, x7, x6
+10	8b080809	add x9, x0, x8, lsl #2
+14	9b057ce8	mul x8, x7, x5
+18	8b08082a	add x10, x1, x8, lsl #2
+1c	d280000b	mov x11, #0x0
+20	eb04017f	cmp x11, x4
+24	540000ca	b.ge 0x3c
+28	b86b784c	ldr w12, [x2, x11, lsl #2]
+2c	b86c794c	ldr w12, [x10, x12, lsl #2]
+30	b82b792c	str w12, [x9, x11, lsl #2]
+34	9100056b	add x11, x11, #0x1
+38	17fffffa	b 0x20
+3c	eb06017f	cmp x11, x6
+40	5400008a	b.ge 0x50
+44	b82b793f	str wzr, [x9, x11, lsl #2]
+48	9100056b	add x11, x11, #0x1
+4c	17fffffc	b 0x3c
+50	910004e7	add x7, x7, #0x1
+54	eb0300ff	cmp x7, x3
+58	54fffdab	b.lt 0xc
+5c	d65f03c0	ret
