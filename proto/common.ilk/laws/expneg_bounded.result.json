@@ -1,0 +1,160 @@
+{
+ "kind": "bounded",
+ "cell": "common:expneg/aarch64",
+ "platform": "darwin-arm64",
+ "cell_hash": "d367e52bbb573ba4",
+ "domain": "n a multiple of 4, x <= 0, y and x apart. Every float32 x from -0 to -inf, and +0; every n in 0..1024 (8 draws each); every pair of an edge pool (zeros, the subnormal border, the clamp and 64 floats either side, every range-reduction boundary and 3 floats either side, -FLT_MAX, -inf) in each of the 4 lanes. Arrays against an unmapped page above and below. Judged at \\ev's tolerances: rel 3e-7 from -87.33654 up, abs 1e-38 + rel 3e-7 below",
+ "cases": 36637,
+ "seconds": 16.1,
+ "port_check_cases": 7,
+ "mutants": {
+  "planted:c2-sign": {
+   "why": "the second part of ln 2 is added instead of subtracted",
+   "edits": [
+    ".float -0.00021219444 ⏎  -> .float 0.00021219444 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 1 {'n': 4}: y[:n]: 2/4 out of tolerance; first at (0,) got np.float64(2.349979659130539e-34) want np.float64(2.240894452668631e-34)",
+    "seconds": 3.9
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got 2.91139106e-31 want 2.78923612e-31 (at -70.3543701): part A n=4 hi x[0]=-56.1862068",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ],
+   "exh": {
+    "verdict": "caught",
+    "report": "FAIL value: got 0.706641495 want 0.70634166 (at -0.34765622): part C n=65536 hi x[0]=-0.345703125",
+    "seconds": 8.1
+   }
+  },
+  "planted:step-too-many": {
+   "why": "the loop goes on at n = 0, so it does one step more",
+   "edits": [
+    "b.gt L1 ⏎  -> b.ge L1 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 1 {'n': 4}: wrote outside y",
+    "seconds": 3.3
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A n=4 hi x[0]=-56.1862068",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ],
+   "exh": {
+    "verdict": "caught",
+    "report": "FAIL write outside an array: part C n=65536 lo x[0]=-0",
+    "seconds": 0.1
+   }
+  },
+  "planted:clamp-87.6": {
+   "why": "the clamp is at -87.6: results below it are 0.77 of the law's 1.2e-38, inside today's abs 1e-38",
+   "edits": [
+    ".float -87.33654 ⏎  -> .float -87.6 ⏎ "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 3.9
+   },
+   "bounded": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 16.6
+   },
+   "predicted": [
+    "slips",
+    "slips"
+   ],
+   "exh": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 16.5
+   },
+   "tight": {
+    "verdict": "caught",
+    "report": "FAIL value: got 9.03241818e-39 want 1.17549994e-38 (at -87.8963699): part A n=4 hi x[0]=-56.1862068",
+    "seconds": 0.0
+   },
+   "damage": [
+    {
+     "bin": "x in [-87.33654, 0]",
+     "used": 0.7353678082179133,
+     "used_tight": 0.8824413698614959,
+     "max_abs": 4.810050791004272e-08,
+     "max_rel": 2.2061034246537394e-07,
+     "at_used": -87.33654022216797
+    },
+    {
+     "bin": "x < -87.33654 (clamped)",
+     "used": 0.2722580215597867,
+     "used_tight": 926441.9654847252,
+     "max_abs": 2.7225811757157266e-39,
+     "max_rel": 0.23161049137118128,
+     "at_used": -87.89636993408203
+    }
+   ]
+  }
+ },
+ "toolchain": {
+  "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "glslc": null,
+  "kernel": "27.0.0",
+  "host": "t8132 aarch64 arm64",
+  "python": "3.14.10",
+  "metal": "macOS 27.0.1 runtime compiler, MSL 3.1, safe math",
+  "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "ilk.py": "69f78a25e1dea12e"
+ },
+ "tolerance": [
+  {
+   "bin": "x in [-87.33654, 0]",
+   "outputs": 1134502417,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 0,
+   "tol_rel": 3e-07,
+   "tight_abs": 0,
+   "tight_rel": 2.5e-07,
+   "used": 0.7353678082179133,
+   "used_tight": 0.8824413698614959,
+   "max_abs": 4.810050791004272e-08,
+   "max_rel": 2.2061034246537394e-07,
+   "at_used": -87.33654022216797,
+   "want_used": 1.1754999350838952e-38,
+   "at_rel": -87.33654022216797
+  },
+  {
+   "bin": "x < -87.33654 (clamped)",
+   "outputs": 1021752371,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 1e-38,
+   "tol_rel": 3e-07,
+   "tight_abs": 0,
+   "tight_rel": 2.5e-07,
+   "used": 2.593273517950974e-07,
+   "used_tight": 0.8824413698614959,
+   "max_abs": 2.5932744324688296e-45,
+   "max_rel": 2.2061034246537394e-07,
+   "at_used": "inf",
+   "want_used": 1.1754999350838952e-38,
+   "at_rel": -87.89636993408203
+  }
+ ],
+ "float_cell": "27c14e5c3bb73530"
+}

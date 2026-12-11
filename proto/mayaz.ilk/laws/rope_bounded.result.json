@@ -1,0 +1,139 @@
+{
+ "kind": "bounded",
+ "cell": "mayaz:rope/aarch64",
+ "platform": "darwin-arm64",
+ "cell_hash": "07d6b98c33a91f4d",
+ "domain": "L >= 1, ld >= c8 = ceil8(L), x apart from cs and sn. Every L in 1..40, ld in c8+{0..8,24}; every L in 1..600, ld = c8; x ~ N(0,1), cs, sn ~ U(-1,1). 262,144,000 outputs with |x| <= 8, subnormal x and near cancellation included, at drawn angles, at positions 0..511 and 32 wavelengths, and at uniform cs, sn; quarter turns of any finite words. Arrays against an unmapped page above and below. Judged at \\ev's tolerance, abs 2e-6 + rel 1e-6",
+ "cases": 2040,
+ "seconds": 3.4,
+ "port_check_cases": 20,
+ "mutants": {
+  "planted:seven-heads": {
+   "why": "the last head isn't turned",
+   "edits": [
+    "cmp x6, #8 ⏎  -> cmp x6, #7 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 1, 'ld': 8}: x[:, :L]: 64/512 out of tolerance; first at (448, 0) got np.float64(-2.0630252361297607) want np.float64(-0.16795568222313406)",
+    "seconds": 3.6
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got -0.607741833 want 0.264672031 (at -0.607741833): part A L=1 ld=8 hi",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "planted:sign": {
+   "why": "columns 4..7 turn the other way in one output",
+   "edits": [
+    "fmls v17.4s, v3.4s, v7.4s ⏎  -> fmla v17.4s, v3.4s, v7.4s ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 1 {'L': 5, 'ld': 8}: x[:, :L]: 256/2560 out of tolerance; first at (0, 4) got np.float64(2.194471597671509) want np.float64(-1.0235607257729455)",
+    "seconds": 3.9
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got -1.56307149 want -2.26993508 (at 2.07399178): part A L=5 ld=8 hi",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "planted:step-too-many": {
+   "why": "the column loop ends on <=",
+   "edits": [
+    "cmp x12, x3 ⏎ b.lt L3 ⏎  -> cmp x12, x3 ⏎ b.le L3 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 2 {'L': 32, 'ld': 32}: x[:, :L]: 4088/16384 out of tolerance; first at (1, 0) got np.float64(0.42769473791122437) want np.float64(-0.741442586726504)",
+    "seconds": 3.9
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A L=8 ld=8 hi",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  }
+ },
+ "toolchain": {
+  "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "glslc": null,
+  "kernel": "27.0.0",
+  "host": "t8132 aarch64 arm64",
+  "python": "3.14.10",
+  "metal": "macOS 27.0.1 runtime compiler, MSL 3.1, safe math",
+  "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "ilk.py": "69f78a25e1dea12e"
+ },
+ "tolerance": [
+  {
+   "bin": "parts A and B (ev's words)",
+   "outputs": 100710400,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 2e-06,
+   "tol_rel": 1e-06,
+   "tight_abs": 7e-07,
+   "tight_rel": 0,
+   "used": 0.07654461814447937,
+   "used_tight": 0.6647041621883026,
+   "max_abs": 4.652929135318118e-07,
+   "max_rel": 0.31115656510957224,
+   "at_used": 4.175342082977295,
+   "want_used": 4.003634470111074,
+   "at_rel": -2.2913265228271484
+  },
+  {
+   "bin": "part C, |x| <= 8",
+   "outputs": 262144000,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 2e-06,
+   "tol_rel": 1e-06,
+   "tight_abs": 1e-06,
+   "tight_rel": 0,
+   "used": 0.11920920964451448,
+   "used_tight": 0.7145189613311231,
+   "max_abs": 7.145189613311231e-07,
+   "max_rel": 5834739,
+   "at_used": 5.27725076675415,
+   "want_used": 1.485119014432712e-07,
+   "at_rel": -3.9934046268463135
+  },
+  {
+   "bin": "part D, quarter turns, any finite x",
+   "outputs": 10485760,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 2e-06,
+   "tol_rel": 1e-06,
+   "tight_abs": 2e-38,
+   "tight_rel": 0,
+   "used": 0,
+   "used_tight": 0,
+   "max_abs": 0,
+   "max_rel": 0,
+   "at_used": 0,
+   "want_used": 0,
+   "at_rel": 0
+  }
+ ],
+ "float_cell": "27c14e5c3bb73530"
+}

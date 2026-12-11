@@ -88,7 +88,8 @@ static inline int judge(int b, float got, double want, double at) {
   int over = !(err <= t), tover = !(err <= tt);
   s->n++; s->over += over; s->tover += tover;
   if (!(err <= s->err)) s->err = isnan(err) ? INFINITY : err;
-  if (!(err <= s->rel * w)) { s->rel = w > 0 && !isnan(err) ? err / w : INFINITY; s->at_rel = at; }
+  if (w >= 1e-38 && !(err <= s->rel * w)) {              /* relative figures only where float32 keeps 24 bits */
+    s->rel = isnan(err) ? INFINITY : err / w; s->at_rel = at; }
   if (!(err <= s->used * t)) { s->used = t > 0 && !isnan(err) ? err / t : INFINITY; s->at_used = at; s->want_used = want; }
   if (!(err <= s->tused * tt)) s->tused = tt > 0 && !isnan(err) ? err / tt : INFINITY;
   if ((fc_tight ? tover : over) && !fc_measure) { bad_got = got; bad_want = want; bad_at = at; return 1; }

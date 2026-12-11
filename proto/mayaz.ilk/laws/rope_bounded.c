@@ -23,9 +23,10 @@ void ilk_rope__ref(float *x, const float *cs, const float *sn, long L, long ld) 
       }
 }
 
-enum { TURN, QUARTER };
-const bin_t bins[] = {{"turned, |x| <= 8", 2e-6, 1e-6, 1e-6, 0}, {"quarter turns, any finite x", 2e-6, 1e-6, 0, 0}};
-const int NBINS = 2;
+enum { DRAWN, TURN, QUARTER };
+const bin_t bins[] = {{"parts A and B (ev's words)", 2e-6, 1e-6, 7e-7, 0}, {"part C, |x| <= 8", 2e-6, 1e-6, 1e-6, 0},
+                      {"part D, quarter turns, any finite x", 2e-6, 1e-6, 2e-38, 0}};
+const int NBINS = 3;
 
 #define MAXN (512L * 640)
 static region *X, *C, *S;
@@ -91,6 +92,7 @@ static int part_b(void) {
   return 0;
 }
 static int part_c(void) {
+  which = TURN;
   for (int i = 0; i < 1000; i++) {
     for (long d = 0; d < 32; d++)
       for (long l = 0; l < 512; l++) {
@@ -103,7 +105,7 @@ static int part_c(void) {
         for (long l = 0; l < 512; l++) {
           float *p = x0 + (h * 64 + d) * 512 + l, *q = p + 32 * 512, c = c0[d * 512 + l], s = s0[d * 512 + l];
           u64 z = rng();
-          if ((z & 3) < 2) { *p = nrm(); *q = nrm(); if (z & 4) { *p = ldexpf(*p, -(int)(z >> 8) % 150); *q = ldexpf(*q, -(int)(z >> 16) % 150); } }
+          if ((z & 3) < 2) { *p = nrm(); *q = nrm(); if (z & 4) { *p = ldexpf(*p, -(int)((z >> 8) % 150)); *q = ldexpf(*q, -(int)((z >> 16) % 150)); } }
           else if ((z & 3) == 2) { *p = (float)between(-8, 8); *q = (float)between(-8, 8); }
           else if (z & 8) { double k = between(-8, 8); *p = (float)(k * s); *q = (float)(k * c); }       /* a c = b s */
           else { double k = between(-8, 8); *p = (float)(k * c); *q = (float)(-k * s); }                 /* b c = -a s */
@@ -120,7 +122,6 @@ static int part_d(void) {
     for (long j = 0; j < 512 * 512; j++) x0[j] = finite();
     if (one_case(512, 512, 1 << (i & 1))) return 1;
   }
-  which = TURN;
   return 0;
 }
 const part_t parts[] = {{"A", part_a}, {"B", part_b}, {"C", part_c}, {"D", part_d}};

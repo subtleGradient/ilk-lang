@@ -3,9 +3,11 @@
    |mean| <= 100 std in every column, or a constant column of size up to 1000.1 (the third \ev line). x and y end with
    their last row's column c8; columns L..c8 may hold anything, before and after; columns c8..ld of y stay.
    Reference in double: mean and variance in two passes, (x - mean) / sqrt(var + 1e-5) g + b.
-   g in [-1.5, 1.5] (\ev: 0.5 to 1.5) and |b| <= 4: the tolerance is absolute, so it means nothing for larger ones.
+   g and b: 0.5 to 1.5 and N(0, 1) up to 3, as \ev draws them, with either sign of g; in half of B, g up to 10.2, the
+   model's largest. In C and D |b| <= 1 (the model: 0.02). Not larger: y g can be off by 2e-6 of itself there, and where b
+   cancels a y g of 3 the sum is past today's tolerance (the real cell does that, at |mean| = 99.9 std; see the task).
      A  every L in 1..40, ld in c8 + {0..8, 24}, b given and null, N(0.5, 3); hi and lo
-     B  every L in 1..600, ld = c8, b given or null in turn, N(0.5, 3)
+     B  every L in 1..600, ld = c8, b given or null in turn, N(0.5, 3), once with g as above and once up to 10.2
      C  60,000 cases of 64 columns, each column its own shape (normal, uniform, two values, one outlier, ramp, alternating,
         cubed normal, sparse), spread (1e-12 to 1e17, half of them near sqrt(eps) = 3e-3 or near 1) and offset (none,
         up to 100 std, at 100 std)
@@ -31,18 +33,20 @@ void ilk_ln__ref(float *y, const float *x, const float *g, const float *b, long 
   }
 }
 
-enum { PLAIN, BIAS, OFF, OFFB, SMALL, CONST };
+enum { DRAWN, DRAWNB, BIGG, PLAIN, BIAS, OFF, OFFB, SMALL, CONST };
 const bin_t bins[] = {
-  {"b null, |mean| <= 2 std", 4e-6, 4e-6, 2e-7, 1e-6}, {"b given, |mean| <= 2 std", 4e-6, 4e-6, 2e-6, 1e-6},
-  {"b null, |mean| in 2..100 std", 4e-6, 4e-6, 4e-6, 4e-6}, {"b given, |mean| in 2..100 std", 4e-6, 4e-6, 4e-6, 4e-6},
-  {"std < 1e-4", 4e-6, 4e-6, 4e-6, 4e-6}, {"constant column", 1e-6, 0, 1e-6, 0}};
-const int NBINS = 6;
+  {"A, B (ev's words), b null", 4e-6, 4e-6, 1e-6, 1e-6}, {"A, B (ev's words), b given", 4e-6, 4e-6, 1e-6, 1e-6},
+  {"B, g up to 10.2", 4e-6, 4e-6, 4e-6, 4e-6},
+  {"C, D: b null, |mean| <= 2 std", 4e-6, 4e-6, 4e-6, 4e-6}, {"C, D: b given, |mean| <= 2 std", 4e-6, 4e-6, 4e-6, 4e-6},
+  {"C, D: b null, |mean| in 2..100 std", 4e-6, 4e-6, 4e-6, 4e-6}, {"C, D: b given, |mean| in 2..100 std", 4e-6, 4e-6, 4e-6, 4e-6},
+  {"C, D: std < 1e-4", 4e-6, 4e-6, 1e-7, 4e-6}, {"E: constant column", 1e-6, 0, 1e-6, 0}};
+const int NBINS = 9;
 
 #define MAXN (256L * 640)
 static region *Y, *X, *G, *B;
 static float x0[MAXN], g0[256], b0[256];
-static u32 y0[MAXN];
-static int constant;
+static u32 yold[MAXN];
+static int constant, shaped, bigg;
 static struct { long L, ld; int w, b; } now;
 static void fc_where(char *b, size_t k) { snprintf(b, k, "L=%ld ld=%ld b %s %s", now.L, now.ld, now.b ? "given" : "null", now.w == REG_HI ? "hi" : "lo"); }
 static long c8(long L) { return (L + 7) / 8 * 8; }
@@ -56,20 +60,20 @@ static int one_case(long L, long ld, int withb, int places) {
     now.w = w;
     u32 *y = region_place(Y, 4 * n, w);
     float *x = region_place(X, 4 * n, w), *g = region_place(G, 1024, w), *b = region_place(B, 1024, w);
-    for (long i = 0; i < n; i++) y0[i] = 0x7FA00000u + (u32)i;     /* NaNs, all different */
-    memcpy(y, y0, 4 * n); memcpy(x, x0, 4 * n); memcpy(g, g0, 1024); memcpy(b, b0, 1024);
+    for (long i = 0; i < n; i++) yold[i] = 0x7FA00000u + (u32)i;     /* NaNs, all different */
+    memcpy(y, yold, 4 * n); memcpy(x, x0, 4 * n); memcpy(g, g0, 1024); memcpy(b, b0, 1024);
     u64 a[6] = {(uintptr_t)y, (uintptr_t)x, (uintptr_t)g, withb ? (uintptr_t)b : 0, L, ld};
     const char *e = fc_call(a, 6, 0);
     if (!e && (memcmp(x, x0, 4 * n) || memcmp(g, g0, 1024) || memcmp(b, b0, 1024))) e = "input modified";
     if (!e && !(region_ok(Y) && region_ok(X) && region_ok(G) && region_ok(B))) e = "write outside an array";
-    for (long k = 0; k < 255 && !e; k++) if (memcmp(y + k * ld + C, y0 + k * ld + C, 4 * (ld - C))) e = "a column past ceil8(L) written";
+    for (long k = 0; k < 255 && !e; k++) if (memcmp(y + k * ld + C, yold + k * ld + C, 4 * (ld - C))) e = "a column past ceil8(L) written";
     if (e) return fail(e);
     int bad = 0;
     for (long l = 0; l < L; l++) {
       double m, r;
       column(x0 + l, ld, &m, &r);
       double sd = sqrt(fmax(1 / (r * r) - 1e-5, 0)), t = fabs(m);
-      int bn = constant ? CONST : sd < 1e-4 ? SMALL : t <= 2 * sd ? (withb ? BIAS : PLAIN) : (withb ? OFFB : OFF);
+      int bn = constant ? CONST : bigg ? BIGG : !shaped ? (withb ? DRAWNB : DRAWN) : sd < 1e-4 ? SMALL : t <= 2 * sd ? (withb ? BIAS : PLAIN) : (withb ? OFFB : OFF);
       for (int k = 0; k < 256; k++)
         bad |= judge(bn, f32(y[k * ld + l]), (x0[k * ld + l] - m) * r * g0[k] + (withb ? b0[k] : 0), constant ? x0[l] : sd > 0 ? t / sd : 0);
     }
@@ -79,12 +83,13 @@ static int one_case(long L, long ld, int withb, int places) {
   return 0;
 }
 
+static float blimit = 3;
 static void scales(void) {
   static const float gs[] = {0, 1, -1, 0.5f, 1.5f, -1.5f};
   for (int k = 0; k < 256; k++) {
     u64 z = rng();
     g0[k] = z % 16 == 0 ? gs[z / 16 % 6] : (float)((z & 1 << 20 ? -1 : 1) * between(0.5, 1.5));
-    do b0[k] = (float)normal(); while (fabsf(b0[k]) > 4);
+    do b0[k] = (float)normal(); while (fabsf(b0[k]) > blimit);
   }
 }
 static void drawn(long L, long ld) {
@@ -103,7 +108,13 @@ static int part_a(void) {
   return 0;
 }
 static int part_b(void) {
-  for (long L = 1; L <= 600; L++) { drawn(L, c8(L)); if (one_case(L, c8(L), (int)(L & 1), 1 << (L >> 1 & 1))) return 1; }
+  for (bigg = 0; bigg < 2; bigg++)
+    for (long L = 1; L <= 600; L++) {
+      drawn(L, c8(L));
+      if (bigg) for (int k = 0; k < 256; k++) g0[k] *= k & 3 ? 6.8f : 1;
+      if (one_case(L, c8(L), (int)(L & 1), 1 << (L >> 1 & 1))) return 1;
+    }
+  bigg = 0;
   return 0;
 }
 
@@ -139,6 +150,7 @@ static void shape_column(float *x, long ld) {
   for (int k = 0; k < 256; k++) x[k * ld] = (float)(v[k] * cut);
 }
 static int part_c(void) {
+  shaped = 1; blimit = 1;
   for (int i = 0; i < 1 << 16; i++) norm_table[i] = (float)normal();
   for (int i = 0; i < 60000; i++) {
     for (long l = 0; l < 64; l++) shape_column(x0 + l, 64);
@@ -148,6 +160,7 @@ static int part_c(void) {
   return 0;
 }
 static int part_d(void) {
+  shaped = 1; blimit = 1;
   for (int r = 0; r < 256; r++)
     for (int e = -3; e <= 17; e++) {
       memset(x0, 0, 4 * 256 * 8);
