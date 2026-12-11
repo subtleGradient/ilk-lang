@@ -875,7 +875,7 @@ def cycle(cfg):
     # invalid strata: a failed negative control or mirror check (PREREG §7.3, §7.4): stop spending, keep the runs
     # A-005: a failed negative control invalidates the stratum only once its scaled-box p_med run is in and does not
     # match n (None: that run is not in yet, so spending continues until it is)
-    expl = build.get("pmed_scaled_explains") or {}
+    expl = build.get("pmed_scaled_explains_a007") or {}       # A-007: the check in the knot's own units (A-005 erratum)
     for sid, ok in (build.get("negative_control_pass") or {}).items():
         if ok is False and expl.get(sid) is False and not (st.d / "invalid" / f"{sid}.json").exists():
             atomic_json(st.d / "invalid" / f"{sid}.json", {"stratum": sid, "t": now(),

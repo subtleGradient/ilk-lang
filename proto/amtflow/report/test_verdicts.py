@@ -151,6 +151,31 @@ class A005(unittest.TestCase):
         self.assertNotEqual(out["readings"]["a005"]["verdict"], "rejected")
         self.assertEqual(out["verdict"], "EXPLORATORY")
 
+    def test_a007_alone_gives_a_verdict_and_it_is_exploratory(self):
+        ev = plant(effect=math.log(3.0), neg_pass=False)
+        ev.pmed_scaled_explains = False                  # A-005 as written: D_sh in fm misses 1e-3 (the 0.14 % size)
+        ev.pmed_scaled_explains_a007 = True              # A-007: in the knot's own units it matches
+        r = V.both_readings(V.h0_verdict, ev)
+        self.assertEqual(r["readings"]["prereg"]["reason"], "negative_control_failed")
+        self.assertEqual(r["readings"]["a005"]["reason"], "negative_control_failed")
+        self.assertEqual(r["readings"]["a007"]["verdict"], "rejected")
+        self.assertTrue(r["only_thanks_to_a007"])
+        self.assertEqual(r["verdict"], "EXPLORATORY")
+        self.assertIn("A-007: rejected", r["reason"])
+
+    def test_a007_unexplained_stays_without_verdict(self):
+        ev = plant(effect=math.log(3.0), neg_pass=False)
+        ev.pmed_scaled_explains, ev.pmed_scaled_explains_a007 = False, False     # R2: part of it does not scale
+        r = V.both_readings(V.h0_verdict, ev)
+        self.assertEqual((r["verdict"], r["reason"], r["exploratory"]), ("undecided", "negative_control_failed", False))
+
+    def test_run_id_with_a_dot_in_the_variant(self):
+        d = S.parse_run_id("p_med.M0r2000.R1.A1.N144.s0.box4.005514")
+        self.assertIsNotNone(d)
+        self.assertEqual((d["ic"], d["grid"], d["seed"], d["variant"]), ("p_med", "144", "0", "box4.005514"))
+        self.assertEqual(S.parse_run_id("n.M3e.R1.A2.N144.s0")["level"], "M3e")
+        self.assertIsNone(S.parse_run_id("n.M0r2000.R1.A1.N144"))
+
     def test_agreeing_readings_are_not_exploratory(self):
         r = V.both_readings(V.h0_verdict, plant(effect=0.0))
         self.assertEqual((r["verdict"], r["exploratory"]), ("supported", False))

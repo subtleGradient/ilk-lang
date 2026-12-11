@@ -207,7 +207,11 @@ def track(report: Path = HERE, top=60):
             "mirror_growth": {"new_definition": {str(k): sum(1 for r in mt if r.get("grows_faster_than_chaos") is k) for k in (True, False, None)},
                               "old_definition": {str(k): sum(1 for r in mt if r.get("grows_old_definition") is k) for k in (True, False, None)}},
             "strata_failing_mirror_growth": {k: v for k, v in (build.get("mirror_growth_fail") or {}).items() if v},
-            "mirror_precision_test": {k: v["status"] for k, v in (build.get("mirror_precision_test") or {}).items()}}
+            "mirror_precision_test": {k: v["status"] for k, v in (build.get("mirror_precision_test") or {}).items()},
+            "scaled_box_p_med": {"A-005 as written (D_sh in fm)": build.get("pmed_scaled_explains"),
+                                 "A-007 (own box units)": build.get("pmed_scaled_explains_a007"),
+                                 "A-007 detail": build.get("a007_detail")},
+            "unexplained": build.get("unexplained")}
     doc_inst = inst
     doc = {"header": P.header(rows=[{"synthetic": p["status"] != "real"} for p in prods]), "products": prods, "gaps": gaps,
            "instrument_checks": doc_inst,
@@ -229,7 +233,10 @@ def track(report: Path = HERE, top=60):
           f"- mirror residual growing faster than chaos (PREREG §7.4; A31 definition in build.json): new definition "
           f"{inst['mirror_growth']['new_definition']}, old definition {inst['mirror_growth']['old_definition']} (rows True/False/None)",
           f"- strata whose PREREG cells read instrument_check_failed for it: {inst['strata_failing_mirror_growth'] or 'none'}",
-          f"- float64 precision test (n/n_bar, p/p_bar at N 96): {inst['mirror_precision_test'] or 'not run yet'}"]
+          f"- float64 precision test (n/n_bar, p/p_bar at N 96): {inst['mirror_precision_test'] or 'not run yet'}",
+          f"- scaled-box p_med explains the negative control: A-005 as written {inst['scaled_box_p_med']['A-005 as written (D_sh in fm)']}; "
+          f"A-007 {inst['scaled_box_p_med']['A-007 (own box units)']}",
+          f"- unexplained, no verdict: {inst['unexplained'] or 'none'}"]
     L += ["", "## Against reality (§8.1)", ""]
     L += [f"- {g['id']} {g['target']}: {g['status']}; distance {g['distance']}; {g['note']}" for g in gaps if g["kind"] == "reality"]
     L += ["", "## Against the ideal (§8.2)", ""]

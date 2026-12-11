@@ -74,3 +74,14 @@ All three entries below were written on 2026-12-10 while [GOVERNING.md](GOVERNIN
 - **Where:** N 144 and 192 on one GPU (tosh), so that twins and mirrors compare like with like; N 96 on its CPU. Same code, float32.
 - **Solver identity:** run from its own lane at its own commit. The campaign's deployed solver and its pinned files are untouched.
 - **Reason:** it is his own medium at his own speed limit, and it can be computed reliably ([ELASTIC.md](ELASTIC.md)).
+
+## A-007 (2026-12-11, about 04:00 EST): erratum to A-005, the scaled-box comparison in each run's own units
+
+**Written after results were seen.** The scaled-box `p_med` runs had been run and read. By A-005's text, D_sh computed in fm, they miss the 1e-3 limit: 4.9e-3 at t = 0 in both M0 R1 strata and in M3e (`elastic/receipts/scaledbox.json`). D_sh in fm compares |ω|² in fixed shells of r (fm) at equal times (fm/c), so it still sees the 0.14 % size the scaled box was meant to remove. In each run's own box units the same comparison gives 8e-7 at t = 0 (M0) and 3e-7 (M3e).
+
+- **Before** (A-005, item 1): the scaled-box `p_med` explains a failed negative control if it "matches n to D_sh ≤ 1e-3 up to t_untie". As written, D_sh is computed in fm.
+- **After:** the comparison is made in each run's own box units: lengths and shell radii in units of the box, times scaled by the same factor s = 0.706838/0.705865, |ω|² power scaled by s⁴. That is `proto/amtflow/elastic/scaledbox.py`'s computation, applied by `report/scaledbox_units.py` at every stored time of n up to t_untie. The limit (1e-3) and the window are unchanged.
+- **Why this is not a softening:** A-005 rests on the solver's finding that the scaled-box `p_med` reproduces n to about 1e-4 *in scaled units* ([SOLVER.md](SOLVER.md), `bench/similarity.py`). The 1e-3 limit was set for that comparison. Computing it in fm measures the 0.14 % size again, which is the very thing the scaled box exists to remove. The limit is the same and the window is the same; only the units are the ones A-005 meant.
+- **Reporting:** every cell shows three readings: PREREG, A-005 as written, and A-007. A cell that gets a verdict only thanks to A-007 is EXPLORATORY.
+- **Unexplained, left open:** R2's scaled twin differs from n by 9e-3 at t = 0 even in its own units. Part of the R2 initial condition does not scale with the knot. R2 stays without a verdict, and this is not pursued tonight.
+- **Also fixed** (code, not a rule): `report/schema.py` rejected the run-id variant `box4.005514`, so no scaled-box run had counted in any reading (A32 in the ambiguity list).

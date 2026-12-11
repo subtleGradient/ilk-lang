@@ -68,7 +68,7 @@ LADDER_AXES = ["grid", "dt", "box", "precision", "dealias"]
 SEEDS_SWEEP, SEEDS_REFINE, SEEDS_CONTESTED = 3, 8, 16
 
 RUN_ID = re.compile(r"^(?P<ic>[A-Za-z0-9_]+)\.(?P<level>M[0-3][A-Za-z0-9]*)\.(?P<reading>R[123])\.(?P<amp>A[12])"
-                    r"\.N(?P<grid>\d+)\.s(?P<seed>\d+)(?:\.(?P<variant>[A-Za-z0-9_:+-]+))?$")
+                    r"\.N(?P<grid>\d+)\.s(?P<seed>\d+)(?:\.(?P<variant>[A-Za-z0-9_:+.-]+))?$")   # '.' in box4.005514
 
 
 def run_id(ic, stratum, grid, seed, variant=None) -> str:
@@ -255,6 +255,8 @@ AMBIGUITIES = [
      "v2 for curves without a common amplitude band; both counts in gaps.json). Where it fires at a verdict's grids, "
      "the stratum's cells read instrument_check_failed in every reading, as §7.4 freezes it; the queue keeps spending "
      "(orchestrator). The float64 precision test (n/n_bar, p/p_bar at N 96) is reported beside it and changes no cell"),
+    ("A32", "the scaled-box p_med run ids (variant box4.005514) were rejected by RUN_ID (no '.' allowed)", "accepted "
+     "(fixed 2026-12-11); until then no scaled-box run counted anywhere"),
     ("A29", "when the seeds control (§7.5) is complete", "at least 3 seeds per kind (the broad-sweep set) at the "
      "two finest grids; H0 support separately needs 8"),
 ]

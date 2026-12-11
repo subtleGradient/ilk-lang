@@ -253,7 +253,8 @@ class StratumEvidence:
     amendments: list = field(default_factory=list)
     instrument_failed: bool = False
     seeds_in_strata_all: bool = False      # holds in every stratum that reached its controls (grade A)
-    pmed_scaled_explains: bool | None = None   # A-005: scaled-box p_med matches n to D_sh <= 1e-3 up to t_untie
+    pmed_scaled_explains: bool | None = None   # A-005 as written: scaled-box p_med matches n, D_sh in fm, <= 1e-3 to t_untie
+    pmed_scaled_explains_a007: bool | None = None   # A-007: the same in each run's own box units
     reading: str = "prereg"
 
     def finest(self, k=2):
@@ -286,7 +287,7 @@ def lr_floor(r: Res, m):
         parts.append(np.log1p(np.abs(np.asarray(r.num_rel[m], float))))
     if r.mirror_lr.get(m) is not None:
         parts.append(np.log1p(np.abs(np.asarray(r.mirror_lr[m], float))))    # relative residual -> log units
-    if r.reading == "a005" and r.pmed_lr.get(m) is not None:            # A-005: sensitivity to a 0.14 % change
+    if r.reading in ("a005", "a007") and r.pmed_lr.get(m) is not None:   # A-005: sensitivity to a 0.14 % change
         parts.append(np.abs(np.asarray(r.pmed_lr[m], float)))
     return np.max(np.stack([np.nan_to_num(x, nan=0.0) for x in parts]), 0)
 
@@ -294,7 +295,7 @@ def lr_floor(r: Res, m):
 def scr(r: Res, d):
     D = r.D[d]
     parts = [np.asarray(D[k], float) for k in ("pp", "nn", "num") if D.get(k) is not None]
-    if r.reading == "a005" and r.pmed_D.get(d) is not None:
+    if r.reading in ("a005", "a007") and r.pmed_D.get(d) is not None:
         parts.append(np.asarray(r.pmed_D[d], float))
     den = np.maximum.reduce(parts)
     with np.errstate(divide="ignore", invalid="ignore"):
@@ -316,7 +317,7 @@ TOPO_AFTER_UNTIE = ("dmin", "Wr", "adet", "ncomp")
 def effect_window(r: Res, horizon, m):
     """W, and under A-005 without the samples after the first untying for dmin, Wr, adet, ncomp."""
     W = window(r, horizon)
-    if r.reading == "a005" and m in TOPO_AFTER_UNTIE:
+    if r.reading in ("a005", "a007") and m in TOPO_AFTER_UNTIE:
         W = W & (r.t <= r.t_untie)
     return W
 
@@ -507,9 +508,10 @@ def gate(h, ev: StratumEvidence):
                     detail=f"mirror residual grows faster than the chaos control: {ev.mirror_growth_fail}")
     if not ev.res:
         return _row(h, ev, "undecided", "not_run")
-    if ev.negative_control_pass is False and not (ev.reading == "a005" and ev.pmed_scaled_explains):   # A17, A-005
+    if ev.negative_control_pass is False and not explained(ev):                                         # A17, A-005, A-007
         return _row(h, ev, "undecided", "negative_control_failed",
-                    detail="scaled-box p_med run missing or not matching n" if ev.reading == "a005" else None)
+                    detail={"a005": f"scaled-box p_med, D_sh in fm: {ev.pmed_scaled_explains}",
+                            "a007": f"scaled-box p_med, D_sh in the knot's own units: {ev.pmed_scaled_explains_a007}"}.get(ev.reading))
     if not controls_complete(ev):
         return _row(h, ev, "undecided", "controls_incomplete",
                     detail=[k for k in ["chaos", "ladder", "swaps", "mirror", "seeds", "negative_control"] if not ev.controls.get(k)])
@@ -557,7 +559,7 @@ def h0_verdict(ev: StratumEvidence):
             continue
         val, err = ev.effect_rich.get(m, (math.nan, math.inf))
         size_ok = (abs(val) >= 0.1) if m == "D_sh" else (abs(val) >= LN11)
-        neg_ok = ev.negative_control_pass or (ev.reading == "a005" and ev.pmed_scaled_explains)
+        neg_ok = ev.negative_control_pass or explained(ev)
         if size_ok and abs(val) > err and neg_ok:
             best = (m, frac, val, err)
             break
@@ -610,6 +612,15 @@ def h0_verdict(ev: StratumEvidence):
     return _row("H0", ev, "undecided", reason, detail=detail)
 
 
+def explained(ev):
+    """Does the scaled-box p_med explain a failed negative control, in this reading? PREREG: never. A-005 as written:
+    D_sh in fm <= 1e-3 up to t_untie. A-007 (erratum to A-005): the same in each run's own box units."""
+    return {"a005": ev.pmed_scaled_explains, "a007": ev.pmed_scaled_explains_a007}.get(ev.reading) is True
+
+
+READINGS = ("prereg", "a005", "a007")
+
+
 def with_reading(ev: StratumEvidence, reading):
     import copy
     e = copy.copy(ev)
@@ -623,15 +634,18 @@ def with_reading(ev: StratumEvidence, reading):
 def both_readings(fn, ev: StratumEvidence, **kw):
     """A-005: the PREREG rule and the A-005 rule side by side. Where they support different outcomes, the cell is
     EXPLORATORY (A-005 was written after smoke results were seen)."""
-    a = fn(with_reading(ev, "prereg"), **kw)
-    b = fn(with_reading(ev, "a005"), **kw)
+    rows = {rd: fn(with_reading(ev, rd), **kw) for rd in READINGS}
     key = lambda r: (r.get("rule_output_on_synthetic") or r)["verdict"]  # noqa: E731
+    a = rows["prereg"]
     row = dict(a)
-    row["readings"] = {"prereg": {k: a.get(k) for k in ("verdict", "reason", "grade", "deciding_metric", "value", "detail")},
-                       "a005": {k: b.get(k) for k in ("verdict", "reason", "grade", "deciding_metric", "value", "detail")}}
-    row["exploratory"] = key(a) != key(b)
+    row["readings"] = {rd: {k: x.get(k) for k in ("verdict", "reason", "grade", "deciding_metric", "value", "detail")} for rd, x in rows.items()}
+    row["exploratory"] = len({key(x) for x in rows.values()}) > 1
+    # A-007 is an erratum to A-005 written after results were seen: a cell decided only thanks to it is EXPLORATORY
+    row["only_thanks_to_a007"] = key(rows["a007"]) != "undecided" and key(rows["a005"]) == "undecided" and key(a) == "undecided"
     if row["exploratory"] and not ev.synthetic:
-        row["verdict"], row["reason"] = "EXPLORATORY", f"PREREG: {a['verdict']} ({a.get('reason')}); A-005: {b['verdict']} ({b.get('reason')})"
+        row["verdict"] = "EXPLORATORY"
+        row["reason"] = "; ".join(f"{ {'prereg': 'PREREG', 'a005': 'A-005 as written', 'a007': 'A-007'}[rd]}: {x['verdict']} ({x.get('reason')})"
+                                  for rd, x in rows.items())
     return row
 
 

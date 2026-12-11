@@ -194,6 +194,12 @@ def distance_series(a, b, d):
     return np.asarray(ts), np.asarray([f(A[t], B[t]) for t in ts])
 
 
+# Findings that keep a stratum without a verdict and are not chased tonight (orchestrator, 2026-12-11)
+UNEXPLAINED = {s: ("R2's scaled-box twin differs from n by 9e-3 at t = 0 even in its own units (elastic/receipts/scaledbox.json): "
+                   "part of the R2 initial condition does not scale with the knot. Unexplained; the stratum stays without a verdict")
+               for s in ("M0r2000.R2.A1", "M0r2000.R2.A2")}
+
+
 def mirror_precision_test(summaries):
     """The discriminating test for a mirror residual that grows faster than chaos (orchestrator, 2026-12-11): n/n_bar
     and p/p_bar at N 96 in float32 and float64, with the float64 chaos twins. Smoke runs are used here (an instrument
@@ -374,6 +380,26 @@ def stratum_evidence(pool: Pool, st):
         expl.append(None if (not len(xs) or not np.isfinite(xs).all()) else bool(np.all(xs <= 1e-3)))
         ev.runs.append(sc[0]["run"])
     ev.pmed_scaled_explains = None if (not expl or None in expl) else all(expl)
+    # A-007: the same check in each run's own box units, from the stored velocity (needs the stream folders: tosh)
+    ev.a007 = {}
+    if pool.stream_roots:
+        e7 = []
+        for N in grids[-2:]:
+            sc, n0 = pool.control(st, "p_med", N, "pmed_scaled"), pool.base(st, "n", N)[:1]
+            r_ = next(x for x in res if x.grid == N)
+            dirs = [next((Path(rt) / x["run"] for rt in pool.stream_roots if (Path(rt) / x["run"]).is_dir()), None) for x in (n0 + sc)[:2]]
+            if len(sc) == 0 or not n0 or None in dirs:
+                e7.append(None)
+                ev.a007[N] = {"explains": None, "why": "scaled-box run or its stream not here"}
+                continue
+            import scaledbox_units as SU
+            try:
+                ck = SU.check(dirs[0], dirs[1], r_.t_untie)
+            except Exception as e:  # noqa: BLE001
+                ck = {"explains": None, "why": f"{type(e).__name__}: {e}"[:200]}
+            ev.a007[N] = {k: v for k, v in ck.items() if k != "series"}
+            e7.append(ck["explains"])
+        ev.pmed_scaled_explains_a007 = None if (not e7 or None in e7) else all(e7)
     ours = 0
     for s in pool.base(st, "p", grids[-1])[:1]:
         ours = json.dumps(s["meta"]["params"]).count('"OURS')
@@ -384,7 +410,8 @@ def stratum_evidence(pool: Pool, st):
     for r_ in res[-2:]:
         for m in S.PRIMARY_SCALARS:
             if r_.mirror_lr.get(m) is not None and V.mirror_check(m, r_.t, r_.mirror_lr[m], r_.same_lr.get(m), r_.t_untie)[1]:
-                fails.append(f"{m}@N{r_.grid}")
+                x = np.asarray(r_.mirror_lr[m], float)
+                fails.append(f"{m}@N{r_.grid} (residual max {np.nanmax(x):.1g}; no minimum size in the frozen rule)")
     ev.mirror_growth_fail = fails
     if all(pmed):
         ok, computable = True, False
@@ -550,9 +577,10 @@ def real_F1(ev):
     return r.t, out
 
 
-def assemble(summary_dirs, fallback: Path, out: Path):
+def assemble(summary_dirs, fallback: Path, out: Path, stream_roots=None):
     sums = load_summaries(summary_dirs)
     pool = Pool(sums)
+    pool.stream_roots = [Path(x) for x in (stream_roots or [])]
     pool.precision = mirror_precision_test(sums)
     evs = {st: ev for st in pool.strata() if (ev := stratum_evidence(pool, st)) is not None}
     T = real_tables(pool, evs)
@@ -625,6 +653,9 @@ def assemble(summary_dirs, fallback: Path, out: Path):
              "converged": {S.stratum_id(s): ev.converged for s, ev in evs.items()},
              "negative_control_pass": {S.stratum_id(s): ev.negative_control_pass for s, ev in evs.items()},
              "pmed_scaled_explains": {S.stratum_id(s): ev.pmed_scaled_explains for s, ev in evs.items()},
+             "pmed_scaled_explains_a007": {S.stratum_id(s): ev.pmed_scaled_explains_a007 for s, ev in evs.items()},
+             "a007_detail": {S.stratum_id(s): getattr(ev, "a007", {}) for s, ev in evs.items()},
+             "unexplained": {S.stratum_id(s): UNEXPLAINED[S.stratum_id(s)] for s in evs if S.stratum_id(s) in UNEXPLAINED},
              "mirror_growth_fail": {S.stratum_id(s): ev.mirror_growth_fail for s, ev in evs.items()},
              "mirror_precision_test": pool.precision, "mirror_growth_definition": V.GROWTH_DEF,
              "products": provenance, "rejected_runs": pool.rejected}
@@ -643,11 +674,12 @@ def main(argv=None):
     s.add_argument("summaries", nargs="*", type=Path)
     s.add_argument("--fallback", type=Path, default=HERE / "fallback")
     s.add_argument("--out", type=Path, default=HERE)
+    s.add_argument("--streams", type=Path, nargs="*", default=[], help="stream roots, for A-007 (tosh)")
     a = ap.parse_args(argv)
     if a.cmd == "summarize":
         summarize_root(a.root, a.out)
     else:
-        assemble(a.summaries, a.fallback, a.out)
+        assemble(a.summaries, a.fallback, a.out, a.streams)
     return 0
 
 
