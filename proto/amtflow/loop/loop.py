@@ -156,6 +156,11 @@ class State:
     def invalid(self):
         return {p.stem: read_json(p, {}) for p in (self.d / "invalid").glob("*.json")}
 
+    def machine(self, h):
+        """The machine a host name (or an `external:HOST` claim) runs on: tosh2 is a second driver on tosh."""
+        h = h.split(":")[-1]
+        return self.cfg["hosts"].get(h, {}).get("machine", h)
+
     def gates_passed(self, q, res):
         gates = [it["run"] for it in q if it["category"] == "gate"]
         return all(res.get(g, {}).get("state") == "done" for g in gates)
@@ -170,15 +175,17 @@ class State:
             return False
         return it["run"] not in skip
 
-    def claim(self, host, caps=None, headroom=1e9, skip=()):
-        """The highest-priority runnable item for HOST, claimed atomically; or this host's own open claim (resume);
-        or None. A run another host holds is never taken (no cross-host resumption)."""
+    def claim(self, host, caps=None, headroom=1e9, skip=(), only_own=False):
+        """This host's own open claim (resume) first; else the highest-priority runnable item for HOST, claimed
+        atomically; or None. A run another host holds is never taken (no cross-host resumption)."""
         q, res, cl, inv = self.queue(), self.results(), self.claims(), self.invalid()
         mine = [r for r, c in cl.items() if c.get("host") == host and r not in res]
         if mine:
             it = next((x for x in q if x["run"] == mine[0]), None)
             if it:
                 return {"item": it, "claim": cl[mine[0]], "resume": True}
+        if only_own:
+            return None
         if (self.d / "STOP").exists():
             return None
         gates_ok = self.gates_passed(q, res)
@@ -193,6 +200,15 @@ class State:
                     continue
                 if not self.fits(it, host, caps, headroom, skip):
                     continue
+                pw = it.get("pair_with")
+                if pw and not it.get("host"):
+                    # a control runs on the host of its partner (two GPUs round differently, by about as much as the
+                    # chaos perturbation); it waits until the partner has a host
+                    ph = (res.get(pw) or cl.get(pw) or {}).get("host")
+                    if ph is None and pw in {x["run"] for x in q}:
+                        continue
+                    if ph is not None and self.machine(ph) != self.machine(host):
+                        continue
                 c = {"run": it["run"], "host": host, "t": now(), "attempts": 0}
                 try:
                     fd = os.open(self.d / "claims" / f"{it['run']}.json", os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
@@ -286,8 +302,8 @@ class Remote:
             time.sleep(min(60, 5 * (i + 1)))
         raise RuntimeError(f"state host unreachable for {op}")
 
-    def claim(self, host, caps=None, headroom=1e9, skip=()):
-        return self.call("claim", {"host": host, "caps": caps, "headroom": headroom, "skip": list(skip)})
+    def claim(self, host, caps=None, headroom=1e9, skip=(), only_own=False):
+        return self.call("claim", {"host": host, "caps": caps, "headroom": headroom, "skip": list(skip), "only_own": only_own})
 
     def update_claim(self, run, **kw):
         return self.call("update_claim", {"run": run, **kw})
@@ -322,7 +338,7 @@ def rpc(op):
     st = State(cfg)
     a = json.loads(sys.stdin.read() or "{}")
     if op == "claim":
-        out = st.claim(a["host"], a.get("caps"), a.get("headroom", 1e9), set(a.get("skip", [])))
+        out = st.claim(a["host"], a.get("caps"), a.get("headroom", 1e9), set(a.get("skip", [])), a.get("only_own", False))
     elif op == "update_claim":
         run = a.pop("run")
         out = st.update_claim(run, **a)
@@ -373,6 +389,7 @@ class Driver:
         self.deadline = float(dl) if dl else self.t_start + 3600 * float(os.environ.get("AMTFLOW_LOOP_DEADLINE_H") or cfg["deadline_hours"])
         self.skip = set()
         self.alert = None
+        self.ext_held = set()
         self.last_cycle = 0.0
         self.done_times = []
         self.caps = self.runner_caps()
@@ -433,12 +450,70 @@ class Driver:
                 run = ams.open_run(d)
             except Exception:  # noqa: BLE001
                 continue
+            hs = read_json(self.D / "status" / f"{d.name}.json", {})
             if run.end and str(run.end["data"].get("status")) == "ok":
                 self.st.finish(d.name, {"state": "done", "host": self.host, "adopted": True, "exit": None,
                                         "synthetic": bool(run.meta.get("synthetic"))})
                 self.log(f"adopted finished run {d.name}")
-            elif not run.end and self.st.adopt_claim(d.name, self.host):
+                self.after_run(d.name, True)
+            elif run.end and hs.get("state") in ("aborted", "blowup"):
+                self.st.finish(d.name, {"state": "aborted", "host": self.host, "adopted": True, "exit": hs.get("exit"),
+                                        "reason": hs.get("message"), "receipt": hs.get("receipt")})
+                self.log(f"adopted aborted run {d.name} (receipt kept)")
+            elif not run.end and d.name not in self.ext_held and now() - hs.get("heartbeat", 0) > 600 \
+                    and self.st.adopt_claim(d.name, self.host):
                 self.log(f"adopted unfinished run {d.name}: resumes here")
+
+    def external_runs(self):
+        """Run ids that a hand-started process on this host owns: `run.py ID` processes, and every id of a running
+        `bench/block LIST` file (finished ids included; adopt() records them done). Linux /proc or macOS lsof."""
+        out = set()
+        ps = subprocess.run(["ps", "-eo", "pid=,command="], capture_output=True, text=True).stdout
+        for line in ps.splitlines():
+            pid, _, cmd = line.strip().partition(" ")
+            if " loop.py " in cmd or "runner_stub" in cmd or " run --spec " in cmd:
+                continue
+            toks = cmd.split()
+            dd = toks[toks.index("--data") + 1] if "--data" in toks[:-1] else "~/amtflow-data"     # run.py's default
+            if ex(dd).resolve() != data(self.cfg).resolve():
+                continue                                    # a process writing to another data folder is not ours
+            for i, t in enumerate(toks):
+                if t.endswith("run.py") and i + 1 < len(toks) and "." in toks[i + 1]:
+                    out.add(toks[i + 1])
+                if t.endswith("bench/block") and i + 1 < len(toks):
+                    f = Path(toks[i + 1])
+                    if not f.is_absolute():
+                        cwd = None
+                        if Path(f"/proc/{pid}/cwd").exists():
+                            cwd = os.readlink(f"/proc/{pid}/cwd")
+                        else:
+                            r = subprocess.run(["lsof", "-a", "-p", pid, "-d", "cwd", "-Fn"], capture_output=True, text=True).stdout
+                            cwd = next((x[1:] for x in r.splitlines() if x.startswith("n")), None)
+                        f = Path(cwd or ".") / f
+                    try:
+                        for ln in f.read_text().splitlines():
+                            ln = ln.strip()
+                            if ln and not ln.startswith("#"):
+                                out.add(ln.split()[0])
+                    except OSError:
+                        pass
+        return out
+
+    def claim_external(self):
+        """Hold external claims for runs a hand-started block owns on this host, and drop them when it is gone."""
+        ext = self.external_runs() & set(self.st.queue_ids())      # only runs this campaign's queue has
+        mine = f"external:{self.host}"
+        held = set(self.ext_held)
+        for r in sorted(ext - held):
+            if self.st.adopt_claim(r, mine):
+                self.ext_held.add(r)
+                self.log(f"external: {r} belongs to a hand-started block here; the loop leaves it alone")
+        for r in sorted(held - ext):
+            self.adopt()                                   # finished by the block? record it done
+            if r not in set(self.st.result_ids()):
+                self.st.release(r)
+                self.log(f"external: block no longer owns {r}; released to the queue")
+            self.ext_held.discard(r)
 
     def runner_alive(self, claim):
         pid = claim.get("runner_pid")
@@ -447,7 +522,7 @@ class Driver:
         r = subprocess.run(["ps", "-p", str(pid), "-o", "command="], capture_output=True, text=True)
         return r.returncode == 0 and claim["run"] in r.stdout
 
-    def run_item(self, got):
+    def run_item(self, got, lock=None):
         it, claim = got["item"], got["claim"]
         run = it["run"]
         bad = check_grids(self.cfg, it)
@@ -464,6 +539,8 @@ class Driver:
                 "host": self.host, "attempt": attempts + 1, "step_halved": bool(claim.get("halve_step"))}
         status = work / "status.json"
         if got.get("resume") and self.runner_alive(claim):
+            if lock:
+                lock.close()                          # the live runner holds the GPU lock itself
             self.log(f"re-attaching to {run}: its runner (pid {claim['runner_pid']}) outlived the driver")
             while self.runner_alive(claim):
                 time.sleep(5)
@@ -484,7 +561,11 @@ class Driver:
         nice = ["nice", "-n", str(self.h.get("nice", 10))]
         self.st.update_claim(run, attempts=attempts + 1, started=now(), pid_host=self.host)
         self.log(f"run {run} attempt {attempts + 1}{' (resume)' if '--resume' in cmd else ''} est {it['est_gpu_min']} GPU-min")
-        lock = self.gpu_lock(run) if it.get("device") == "gpu" else None
+        if it.get("device") != "gpu" and lock:
+            lock.close()                              # a CPU run needs no GPU
+            lock = None
+        elif it.get("device") == "gpu" and lock is None:
+            lock = self.gpu_lock(run)
         with open(work / "runner.log", "ab") as logf:
             p = subprocess.Popen(nice + cmd, stdout=logf, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=env,
                                  start_new_session=True, pass_fds=(lock.fileno(),) if lock else ())
@@ -511,6 +592,16 @@ class Driver:
             rc = p.returncode
         s = read_json(status, {})
         self.handle_exit(it, claim, rc, s, attempts + 1)
+
+    def try_gpu_lock(self):
+        import fcntl
+        f = open(ex(self.h["gpu_lock"]), "a")
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return f
+        except OSError:
+            f.close()
+            return None
 
     def gpu_lock(self, run):
         """Hold the host's GPU flock (shared with the solver worker's bench/gpulock.py) for the run: one GPU user at
@@ -620,8 +711,8 @@ class Driver:
 
     def loop(self):
         self.log(f"driver up (pid {os.getpid()}), caps {self.caps}, deadline {stamp(self.deadline)}")
-        if self.local:
-            self.adopt()
+        self.claim_external()
+        self.adopt()
         idle_since = None
         while True:
             if now() > self.deadline:
@@ -640,7 +731,22 @@ class Driver:
                     break
                 time.sleep(120)
                 continue
-            got = self.st.claim(self.host, self.caps, head, sorted(self.skip))
+            self.claim_external()
+            got = self.st.claim(self.host, self.caps, head, sorted(self.skip), only_own=True)
+            lock = None
+            if not got and self.h.get("gpu_lock"):
+                # take the GPU before claiming new work, so a claim never sits waiting behind another GPU user
+                lock = self.try_gpu_lock()
+                if lock is None:
+                    self.heartbeat("waiting_gpu")
+                    self.maybe_cycle()
+                    time.sleep(30)
+                    continue
+            if not got:
+                got = self.st.claim(self.host, self.caps, head, sorted(self.skip))
+            if not got and lock:
+                lock.close()
+                lock = None
             if not got:
                 self.maybe_cycle(force=idle_since is None)
                 idle_since = idle_since or now()
@@ -651,7 +757,7 @@ class Driver:
                 time.sleep(30 if not os.environ.get("AMTFLOW_LOOP_EXIT_WHEN_IDLE") else 3)
                 continue
             idle_since = None
-            self.run_item(got)
+            self.run_item(got, lock)
             self.maybe_cycle()
         self.maybe_cycle(force=True)
         self.heartbeat("stopped", extra={"alert": self.alert} if self.alert else None)
@@ -699,6 +805,7 @@ def refine(cfg, st, report):
     q = st.queue()
     have = {it["run"] for it in q}
     rounds = read_json(st.d / "refine_rounds.json", {})
+    deferred = {}
     new = []
 
     def add(key, items):
@@ -739,12 +846,13 @@ def refine(cfg, st, report):
             add(f"life:{r['stratum']}:{r['ic']}:{r['grid_N']}", [plan.item("refine", r["ic"], st_, r["grid_N"], s, block="Q6",
                                                                              why="lifetime near a class boundary: seeds to 8")
                                                                    for s in range(r.get("n_seeds") or 1, 8)])
+        # PLAN §4 also asks for the next horizon (no event by T1) and a refine-tier re-run (cause unclassified). run.py
+        # has no run-id variant for either yet (an id names one run), so they are listed, not queued
         if r.get("censored_count") and r["censored_count"] == r.get("n_seeds") and r["ic"] in ("p", "n", "p_med"):
-            add(f"horizon:{r['stratum']}:{r['ic']}:{r['grid_N']}", [plan.item("survivor", r["ic"], st_, r["grid_N"], 0, variant="T60",
-                                                                                stage="S2", block="Q9", why="no event by T1: next horizon")])
+            deferred[f"horizon:{r['stratum']}:{r['ic']}:{r['grid_N']}"] = "no event by the horizon: wants T2 (needs a run.py variant)"
         if r.get("cause") == "unclassified":
-            add(f"cause:{r['stratum']}:{r['ic']}:{r['grid_N']}", [plan.item("refine", r["ic"], st_, r["grid_N"], 0, variant="refine",
-                                                                              tier="refine", block="Q6", why="cause unclassified: refine tier")])
+            deferred[f"cause:{r['stratum']}:{r['ic']}:{r['grid_N']}"] = "cause unclassified: wants a refine-tier re-run (needs a run.py variant)"
+    atomic_json(st.d / "deferred.json", deferred)
     if new:
         base = len(q)
         for i, x in enumerate(new):
@@ -782,7 +890,8 @@ def status_doc(cfg, st):
         alerts.append(f"stratum {sid} invalid: {x.get('reason')}")
     rate = sum(x.get("runs_last_hour", 0) for x in hosts.values() if now() - x.get("t", 0) < stale)
     gmin_left = sum(it["est_gpu_min"] for it in left)
-    return {"t": now(), "counts": {**by, "running": len(cl), "queued": len(left), "total": len(q)}, "hosts": hosts,
+    ext = sum(1 for c in cl.values() if str(c.get("host", "")).startswith("external:"))
+    return {"t": now(), "counts": {**by, "running": len(cl) - ext, "external": ext, "queued": len(left), "total": len(q)}, "hosts": hosts,
             "alerts": alerts, "ALERT": bool(alerts), "invalid": inv, "rate_runs_per_hour": rate, "est_gpu_min_left": round(gmin_left),
             "stop": (st.d / "STOP").exists()}
 
@@ -802,7 +911,7 @@ def print_status(cfg):
     c = d["counts"]
     L = [f"amtflow loop {stamp()}  {'ALERT' if d['ALERT'] else 'ok'}{'  STOP requested' if d['stop'] else ''}",
          f"runs: done {c.get('done', 0)}, aborted {c.get('aborted', 0)}, failed {c.get('failed', 0)}, running {c['running']}, "
-         f"queued {c['queued']} of {c['total']}"]
+         f"queued {c['queued']} of {c['total']}" + (f", held by hand-started blocks {c['external']}" if c.get("external") else "")]
     for h, x in sorted(d["hosts"].items()):
         age = int(now() - x.get("t", 0))
         L.append(f"  {h}: {x.get('state')} {x.get('run') or ''} t={x.get('t_tau0')} | {x.get('runs_last_hour', 0)}/h | disk "

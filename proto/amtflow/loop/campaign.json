@@ -1,8 +1,8 @@
 {
- "_doc": "The campaign file of PLAN §5 (JSON, not TOML: cake's Python is 3.9, without tomllib). Hashed at launch into every run's spec. The driver refuses an item whose parameters are not in `grids`. Paths starting with ~ are on the host that reads them. Hosts: tosh as tom (tom@tosh, also from lila@cake), cake as lila@cake (the compute account tools/ilk-remote uses). python: the solver worker's env (numpy, torch). gpu_lock: the flock the solver worker's bench/gpulock.py takes, held for every GPU run.",
+ "_doc": "The campaign file of PLAN §5 (JSON, not TOML: cake's Python is 3.9, without tomllib). Hashed at launch into every run's spec. The driver refuses an item whose parameters are not in `grids`. Paths starting with ~ are on the host that reads them. Hosts: tosh as tom (tom@tosh, also from lila@cake), cake as lila@cake (the compute account tools/ilk-remote uses). python: the solver worker's env (numpy, torch). gpu_lock: the flock the solver worker's bench/gpulock.py takes, held for every GPU run. code: a `git archive` of one commit (deploy.sh), so every run's provenance names exact code; ~/amtflow-loop/current points at it.",
  "data": "~/amtflow-data",
  "state_host": "tosh",
- "code": "~/ilk-lanes/amtflow-loop",
+ "code": "~/amtflow-loop/current",
  "hosts": {
   "tosh": {
    "python": "~/ilk-lanes/amtflow-env/.venv/bin/python",
@@ -43,7 +43,7 @@
  "runner": {
   "cmd": [
    "{python}",
-   "{code}/proto/amtflow/loop/runner_stub.py"
+   "{code}/proto/amtflow/run.py"
   ],
   "env": {}
  },
@@ -123,5 +123,6 @@
    "refine",
    "hero"
   ]
- }
+ },
+ "ship_streams": true
 }

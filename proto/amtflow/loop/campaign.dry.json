@@ -1,0 +1,24 @@
+{
+ "_doc": "Dry run of the loop with the REAL runner (run.py) on both hosts, in its own data folder: float64 on the CPU at N 96 and 0.5 tau0, so no GPU lock is needed while the solver worker's blocks hold the GPUs. Mechanics only: these runs feed no product (the folder is separate).",
+ "extends": "campaign.json",
+ "data": "~/amtflow-data-dry",
+ "runner": {
+  "cmd": [
+   "{python}",
+   "{code}/proto/amtflow/run.py"
+  ]
+ },
+ "deadline_hours": 1,
+ "cycle_minutes": 1,
+ "grids": {
+  "horizon_tau0": [
+   0.5,
+   5.0,
+   10.0,
+   20.0,
+   60.0,
+   200.0
+  ]
+ },
+ "code": "~/ilk-lanes/amtflow-loop"
+}

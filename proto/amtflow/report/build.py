@@ -77,13 +77,14 @@ def summarize(run_dir: Path) -> dict:
     rec = run.dir / "records.jsonl"
     rows = run.records("scalars", "diag")
     keys = sorted({k for r in rows for k in r.meta["values"]})
-    diag = {"t": [_tau(r, meta) for r in rows], **{k: [ams.num(r.meta["values"].get(k, "nan")) for r in rows] for k in keys}}
+    nn = lambda v: math.nan if v is None else ams.num(v)  # noqa: E731  (a solver may write null for "not measured")
+    diag = {"t": [_tau(r, meta) for r in rows], **{k: [nn(r.meta["values"].get(k)) for r in rows] for k in keys}}
     synthetic = bool(meta.get("synthetic")) or any(r.meta.get("synthetic") for r in run.records())
     dist = {}
     for name in ("hist_w", "hist_s", "hist_qr"):
         dist[name] = [{"t": _tau(r, meta), "counts": r.array("counts").tolist()} for r in run.records("hist", name)]
     dist["sh_w2"] = [{"t": _tau(r, meta), "P": r.array().tolist()} for r in run.records("field", "sh_w2")]
-    dist["spec_E"] = [{"t": _tau(r, meta), "E": [ams.num(r.meta["values"][k]) for k in sorted(r.meta["values"])]}
+    dist["spec_E"] = [{"t": _tau(r, meta), "E": [nn(r.meta["values"][k]) for k in sorted(r.meta["values"])]}
                       for r in run.records("scalars", "spec_E")]
     events = [{"name": e["name"], "t": None if e.get("t") is None else float(ams.num(e["t"])) / S.TAU0, "data": e.get("data")}
               for e in run.events()]
@@ -113,7 +114,10 @@ def load_summaries(dirs):
     out = []
     for d in dirs:
         for f in sorted(Path(d).glob("*.json.gz")):
-            out.append(json.loads(gzip.decompress(f.read_bytes())))
+            s = json.loads(gzip.decompress(f.read_bytes()))
+            # JSON has no NaN: _clean wrote it as null. Series come back as floats with NaN
+            s["diag"] = {k: [math.nan if x is None else x for x in v] for k, v in s["diag"].items()}
+            out.append(s)
     return out
 
 

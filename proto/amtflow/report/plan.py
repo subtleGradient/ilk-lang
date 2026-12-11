@@ -78,7 +78,8 @@ def pair_block(st, grids, seeds, chaos_seeds, cat="pair", block="Q1", stage="S1"
         for s in seeds:
             for ic in ("p", "n", "p_med"):
                 base = S.run_id(ic, st, N, s)
-                out.append(item(cat, ic, st, N, s, stage=stage, block=block, why="the pair (PREREG §7.5 seeds)"))
+                out.append(item(cat, ic, st, N, s, stage=stage, block=block, why="the pair (PREREG §7.5 seeds)",
+                                pair_with=S.run_id("n", st, N, s) if ic == "p_med" else None))
                 if ic != "p_med" and s in chaos_seeds:
                     out.append(item(cat, ic, st, N, s, variant="chaos", control="chaos", pair_with=base, stage=stage,
                                     block=block, why="chaos twin (PREREG §7.1)"))

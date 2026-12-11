@@ -18,7 +18,8 @@
    ],
    "ship_to": null,
    "state_local": true,
-   "gpu_lock": null
+   "gpu_lock": null,
+   "machine": "tosh"
   },
   "tosh": {
    "gpu_lock": null
@@ -41,5 +42,13 @@
    60.0,
    200.0
   ]
- }
+ },
+ "runner": {
+  "cmd": [
+   "{python}",
+   "{code}/proto/amtflow/loop/runner_stub.py"
+  ],
+  "env": {}
+ },
+ "code": "~/ilk-lanes/amtflow-loop"
 }
