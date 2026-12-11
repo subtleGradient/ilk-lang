@@ -903,6 +903,73 @@ theorem bias_reaches {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {s
   refine reaches_trans (row_loop hs hap Lq 0 s₃ (by omega) h₃) (fun s₄ h₄ ↦ ?_)
   refine reaches_runs (epilogue hs h₄.1 h₄.2.1 h₄.2.2) (fun s₅ h₅ ↦ reaches_here h₅)
 
+/-! ## The values are the law's
+
+`gcell` and `lcell` are masks combined with AND, OR and BIC. As one mask each they are a Boolean, and that Boolean
+is the law's `sees` and `near` of the padded inputs read as signed numbers. -/
+
+theorem gmask_eq (sm sj jw mw : BitVec 32) :
+    gmask sm sj jw mw = mask32 ((((decide (sj.toInt = 0) || decide (sj = sm)) || decide (sm = 0#32)) &&
+      decide (sj.toInt ≥ 0) && !decide (sm.toInt < 0)) || decide (jw = mw)) := by
+  simp only [gmask, ite_mask, mask32_or, mask32_and, decide_not, Bool.not_not]
+
+theorem gcell_eq (sm sj jw mw : BitVec 32) :
+    gcell sm sj jw mw = if ((((decide (sj.toInt = 0) || decide (sj = sm)) || decide (sm = 0#32)) &&
+      decide (sj.toInt ≥ 0) && !decide (sm.toInt < 0)) || decide (jw = mw)) = true then 0#32 else 0xFF800000#32 := by
+  simp only [gcell, gmask_eq, bic_mask]
+
+theorem lcell_eq (sm sj pm pj jw mw : BitVec 32) :
+    lcell sm sj pm pj jw mw =
+      if ((decide ((64#32).toInt ≥ (BitVec.ofNat 32 (pj - pm).toInt.natAbs).toInt) || decide (jw = mw)) &&
+        ((((decide (sj.toInt = 0) || decide (sj = sm)) || decide (sm = 0#32)) && decide (sj.toInt ≥ 0) &&
+          !decide (sm.toInt < 0)) || decide (jw = mw))) = true then 0#32 else 0xFF800000#32 := by
+  simp only [lcell, gmask_eq, mask32_or, mask32_and, bic_mask]
+
+-- The shape of `sees`, with the machine's order of tests on the left.
+theorem sees_shape {a b c d e f : Prop} : ((((a ∨ c) ∨ b) ∧ d) ∧ e) ∨ f ↔ f ∨ (e ∧ d ∧ (b ∨ a ∨ c)) :=
+  ⟨fun h ↦ h.elim (fun h1 ↦ Or.inr ⟨h1.2, h1.1.2, h1.1.1.elim
+      (fun h2 ↦ h2.elim (fun ha ↦ Or.inr (Or.inl ha)) (fun hc ↦ Or.inr (Or.inr hc))) Or.inl⟩) Or.inl,
+    fun h ↦ h.elim Or.inr (fun h1 ↦ Or.inl ⟨⟨h1.2.2.elim (fun hb ↦ Or.inr hb)
+      (fun h2 ↦ Or.inl (h2.elim Or.inl Or.inr)), h1.2.1⟩, h1.1⟩)⟩
+
+-- Two lane numbers below 2^32 are equal exactly when the numbers are.
+theorem lane_eq_iff {m j : Nat} (hm : m < 2 ^ 32) (hj : j < 2 ^ 32) :
+    (BitVec.ofNat 32 j = BitVec.ofNat 32 m) = (m = j) := by
+  refine propext ⟨fun h ↦ ?_, fun h ↦ h ▸ rfl⟩
+  have h' := congrArg BitVec.toNat h
+  simp only [BitVec.toNat_ofNat] at h'
+  omega
+
+-- Global mask: the machine's Boolean is `sees`.
+theorem gbool_iff (sm sj : BitVec 32) (m j : Nat) (hm : m < 2 ^ 32) (hj : j < 2 ^ 32) (S : Nat → Int)
+    (hSm : S m = sm.toInt) (hSj : S j = sj.toInt) :
+    (((((decide (sj.toInt = 0) || decide (sj = sm)) || decide (sm = 0#32)) && decide (sj.toInt ≥ 0) &&
+      !decide (sm.toInt < 0)) || decide (BitVec.ofNat 32 j = BitVec.ofNat 32 m)) = true) = sees S m j := by
+  have a1 : (sj = sm) = (sm.toInt = sj.toInt) :=
+    propext ⟨fun h ↦ h ▸ rfl, fun h ↦ (BitVec.toInt_inj.mp h).symm⟩
+  have a2 : (sm = 0#32) = (sm.toInt = 0) := propext ⟨fun h ↦ h ▸ rfl, fun h ↦ BitVec.toInt_inj.mp h⟩
+  simp only [Bool.or_eq_true, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq, decide_eq_false_iff_not,
+    a1, a2, lane_eq_iff hm hj, ge_iff_le, Int.not_lt, ← hSm, ← hSj]
+  refine propext sees_shape
+
+-- Window: 64 ≥ |pos_j - pos_m| in 32-bit lanes is the law's |pos_m - pos_j| ≤ 64, for positions below 2^30.
+theorem wbool_iff (pm pj : BitVec 32) (hm0 : 0 ≤ pm.toInt) (hm1 : pm.toInt < 2 ^ 30) (hj0 : 0 ≤ pj.toInt)
+    (hj1 : pj.toInt < 2 ^ 30) :
+    (decide ((64#32).toInt ≥ (BitVec.ofNat 32 (pj - pm).toInt.natAbs).toInt) = true) =
+      ((pm.toInt - pj.toInt).natAbs ≤ 64) := by
+  have c1 := toInt_cases32 pm
+  have c2 := toInt_cases32 pj
+  have c3 := toInt_cases32 (pj - pm)
+  have c4 := toInt_cases32 (BitVec.ofNat 32 (pj - pm).toInt.natAbs)
+  have b1 := pm.isLt
+  have b2 := pj.isLt
+  have h64 : (64#32).toInt = 64 := rfl
+  simp only [BitVec.toNat_sub, BitVec.toNat_ofNat] at c3 c4
+  simp only [decide_eq_true_eq, h64, ge_iff_le]
+  refine propext ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · omega
+  · omega
+
 /-! ## From `okAccess` to the law's footprint -/
 
 theorem ok_load {bg bl posA segA L Lq ld sp : Nat} {acc : Access} {a : Nat} (hok : okAccess bg bl posA segA L Lq ld sp acc) (hst : acc.store = false)
