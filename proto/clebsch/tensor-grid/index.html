@@ -604,7 +604,8 @@ body.wake-view .wake-side{display:block}
             </div>
             <div class="wake-actions">
               <button type="button" class="wake-btn" id="wake-flip" aria-pressed="false" title="Turn the source over in 3D: its swirl and its through-flow both reverse, so its handedness stays the same">⇅ flip</button>
-              <button type="button" class="wake-btn" id="wake-pair" aria-pressed="false" title="Add the mirror twin (opposite handedness): it drifts in, the swirls cancel and the through-flows add — annihilation">+ anti</button>
+              <button type="button" class="wake-btn" id="wake-pair" aria-pressed="false" title="Add the mirror twin (opposite handedness): it drifts in and the pair annihilates">+ anti</button>
+              <button type="button" class="wake-btn" id="wake-spin" aria-pressed="false" title="Spins of the pair: opposite (para, leaves as 2 flashes) or the same (ortho, leaves as 3 flashes)">↑↓ para</button>
               <button type="button" class="wake-btn" id="wake-play" aria-pressed="true" aria-label="Pause the wave animation" title="Pause / play the core's standing wave">❚❚</button>
             </div>
           </div>
@@ -4033,10 +4034,17 @@ body.wake-view .wake-side{display:block}
          the charge (symbol table; S30.5 "Chiral Inversion & Pair
          Cancellation"). The positron is the mirror twin: swirl
          reversed, through-flow kept. Reversing both flows is the same
-         particle turned over (the flip button). When the twins meet
-         the swirls cancel (his: net circulation cancels) and the
-         through-flows add; the doubled flow leaves as the spin of
-         the gamma pair.
+         particle turned over (the flip button).
+         Annihilation (Binyamin, via Tom, 2026-12-11; replaces our
+         Dec 10 guess that a doubled flow leaves as the spin of two
+         gammas): what leaves depends on how the two spins line up.
+         Spins opposite (para, J = 0): charge and spin cancel, the
+         current (magnetic circulation, mu ~ qS) doubles, out as two
+         back-to-back flashes with spins +hbar and -hbar, ~0.125 ns.
+         Spins the same (ortho, J = 1): charge and magnetic moments
+         cancel, the spin doubles; two photons can't carry J = 1
+         (Landau-Yang, C-parity), so three flashes, ~142 ns (~1100x
+         longer). On-screen lingers and flash paths are ours.
          Replaced 2026-12-10 (not in his newest sources): radial
          pull-in/push-out arrows, an (r_c/r)^2 envelope, an outgoing
          cos(k(r-r_c)-wt) wave outside the core and zero inside it. */
@@ -4052,7 +4060,10 @@ body.wake-view .wake-side{display:block}
           state:"cubic (2,3) knot · b = √2/3, 90° · quark necks at kR ≈ 4.4934 · lobes cancel, net Q 0",
           lobes:[{q:2/3,lab:"u"},{q:-1/3,lab:"d"},{q:-1/3,lab:"d"}]}
       };
-      var wakeParticle="electron", wakePair=false, wakeFlip=false;
+      var wakeParticle="electron", wakePair=false, wakeFlip=false, wakeOrtho=false;
+      /* on-screen linger before the flashes (ours; real ratio ~1100x) */
+      function wakeLinger(){return wakeOrtho?2.6:0.7;}
+      var WAKE_FLASH_T=1.9;
       var wakeSrc={x:0.40,y:0.52}, wakeAnti={x:0.70,y:0.52};
       var wakeProbe={x:0.52,y:0.38};
       var wakeT=0, wakeRaf=0, wakeLastTs=0, wakeReadAt=0;
@@ -4120,7 +4131,7 @@ body.wake-view .wake-side{display:block}
           }
           if(d<1.4){
             if(wakeAnnihT<0)wakeAnnihT=wakeT;
-            else if(wakeT-wakeAnnihT>3.2){wakePair=false;wakeAnnihT=-1;syncWakeControls();}
+            else if(wakeT-wakeAnnihT>wakeLinger()+WAKE_FLASH_T){wakePair=false;wakeAnnihT=-1;syncWakeControls();}
           }else wakeAnnihT=-1;
         }else if(!wakePair)wakeAnnihT=-1;
       }
@@ -4267,27 +4278,59 @@ body.wake-view .wake-side{display:block}
         var pairD=wakePairDistRc(W,H,rc);
         if(pairD<2.05){
           var mx=(wakeSrc.x+wakeAnti.x)/2*W,my=(wakeSrc.y+wakeAnti.y)/2*H;
-          /* ours, provisional: swirls cancel, through-flows add, and the
-             doubled flow leaves as the gamma pair's spin, so the rings
-             turn (right-hand about the doubled flow) */
-          var aa=wakeFlip?-1:1;
-          ctx.setLineDash([10,9]);
-          for(var ring=0;ring<3;ring++){
-            var rr=((wakeT*0.85+ring/3)%1)*3.2*rc+rc*0.4;
-            ctx.lineDashOffset=-aa*wakeT*46;
-            ctx.beginPath();ctx.arc(mx,my,rr,0,Math.PI*2);
-            ctx.strokeStyle="rgba(181,30,110,"+(0.75*(1-rr/(3.6*rc)))+")";
-            ctx.lineWidth=3;ctx.stroke();
-          }
-          ctx.setLineDash([]);ctx.lineDashOffset=0;
-          wakeThruGlyph(ctx,mx,my,rc*0.34,aa,ink,dark,3);
+          var lep=!WAKE_PARTICLES[wakeParticle].lobes;
           var ly=Math.max(52,my-rc-26);
-          ctx.fillStyle=dark?"#ffd7ea":"#7d1249";
-          ctx.font="900 14px Nunito,sans-serif";ctx.textAlign="center";
-          ctx.fillText("W₊ + W₋ = 0 · γ out",mx,ly);
-          ctx.font="800 11px Nunito,sans-serif";
-          ctx.fillText("swirls cancel · "+(aa>0?"⊗":"⊙")+" flow doubles → γ spin (ours)",mx,ly+15);
-          ctx.textAlign="left";
+          if(lep&&wakeAnnihT>=0){
+            /* Binyamin (via Tom, 2026-12-11): the spins decide the
+               channel. Para: 2 back-to-back flashes, spins +/-hbar.
+               Ortho: spin doubles, 3 flashes, lives ~1100x longer.
+               Linger times, flash paths and speeds are ours. */
+            var ph=wakeT-wakeAnnihT,L=wakeLinger(),ft=ph-L;
+            ctx.textAlign="center";
+            if(ft<0){
+              var pul=0.5+0.5*Math.sin(ph*9);
+              ctx.beginPath();ctx.arc(mx,my,rc*(0.55+0.1*pul),0,Math.PI*2);
+              ctx.fillStyle="rgba(181,30,110,"+(0.18+0.22*pul)+")";ctx.fill();
+              ctx.fillStyle=dark?"#ffd7ea":"#7d1249";
+              ctx.font="900 20px Nunito,sans-serif";
+              ctx.fillText(wakeOrtho?"↑↑":"↑↓",mx,my+7);
+            }else{
+              var nf=wakeOrtho?3:2,dx0=(wakeAnti.x-wakeSrc.x)*W,dy0=(wakeAnti.y-wakeSrc.y)*H;
+              var base=Math.atan2(dy0,dx0)+Math.PI/2,fa=Math.max(0,1-ft/WAKE_FLASH_T);
+              for(var fi=0;fi<nf;fi++){
+                var th=base+fi*2*Math.PI/nf,ux=Math.cos(th),uy=Math.sin(th);
+                var d0=rc*0.5+ft*5.2*rc,len=rc*1.5,amp=rc*0.2;
+                ctx.beginPath();
+                for(var sgi=0;sgi<=24;sgi++){
+                  var u=sgi/24,along=d0+u*len,wv=Math.sin(u*Math.PI*5-ph*14)*amp*Math.sin(u*Math.PI);
+                  var X=mx+ux*along-uy*wv,Y=my+uy*along+ux*wv;
+                  if(sgi)ctx.lineTo(X,Y);else ctx.moveTo(X,Y);
+                }
+                ctx.strokeStyle="rgba(181,30,110,"+(0.9*fa)+")";ctx.lineWidth=3;ctx.stroke();
+                var hx=mx+ux*(d0+len+rc*0.35),hy=my+uy*(d0+len+rc*0.35);
+                ctx.fillStyle=dark?"rgba(255,215,234,"+fa+")":"rgba(125,18,73,"+fa+")";
+                ctx.font="900 13px Nunito,sans-serif";
+                ctx.fillText(wakeOrtho?"γ":(fi?"γ −ħ":"γ +ħ"),hx,hy+4);
+              }
+            }
+            ctx.fillStyle=dark?"#ffd7ea":"#7d1249";
+            ctx.font="900 14px Nunito,sans-serif";
+            ctx.fillText(wakeOrtho?"↑↑ ortho · spin doubles → 3γ":"↑↓ para · current doubles → 2γ",mx,ly);
+            ctx.font="800 11px Nunito,sans-serif";
+            ctx.fillText(wakeOrtho?"lives 142 ns, ~1100× longer (Binyamin)":"lives 0.125 ns (Binyamin)",mx,ly+15);
+            ctx.textAlign="left";
+          }else if(!lep){
+            for(var ring=0;ring<3;ring++){
+              var rr=((wakeT*0.85+ring/3)%1)*3.2*rc+rc*0.4;
+              ctx.beginPath();ctx.arc(mx,my,rr,0,Math.PI*2);
+              ctx.strokeStyle="rgba(181,30,110,"+(0.75*(1-rr/(3.6*rc)))+")";
+              ctx.lineWidth=3;ctx.stroke();
+            }
+            ctx.fillStyle=dark?"#ffd7ea":"#7d1249";
+            ctx.font="900 14px Nunito,sans-serif";ctx.textAlign="center";
+            ctx.fillText("W₊ + W₋ = 0 · γ out",mx,ly);
+            ctx.textAlign="left";
+          }
         }
         /* cores: the wall r_c, the psi node inside (neck roots only:
            j0 = 0 at r/r_c = pi/4.4934 ~ 0.70; for leptons the wall
@@ -4334,6 +4377,12 @@ body.wake-view .wake-side{display:block}
             wakeThruGlyph(ctx,cx,cy,rc*0.22,hd.a,ink,dark,2);
           }
           var hw=wakeHand(src).W;
+          if(wakePair&&!src.lobes){
+            /* spin (his): the source is up; the anti follows the para/ortho toggle */
+            var up=!src.anti||wakeOrtho;
+            ctx.fillStyle=ink;ctx.font="900 13px Nunito,sans-serif";ctx.textAlign="center";
+            ctx.fillText("S"+(up?"↑":"↓"),cx-rc*0.62,cy-rc*0.78);ctx.textAlign="left";
+          }
           ctx.fillStyle=ink;ctx.font="900 16px Nunito,sans-serif";ctx.textAlign="center";
           ctx.fillText(src.sym+(hw?(hw>0?" · R":" · L"):""),src.lobes?cx-rc*0.95:cx,cy+rc+18);
           ctx.textAlign="left";
@@ -4371,10 +4420,10 @@ body.wake-view .wake-side{display:block}
         document.getElementById("wake-sub").textContent=
           "φ "+p.phi+" · "+p.state+
           (wakeFlip?". Turned over: swirl and through-flow both reversed, handedness unchanged (ours)":"")+
-          (wakePair?". The mirror twin drifts in (opposite swirls attract). On contact the circulations cancel, P_shear → 0, γ out (§30.5, §31.5); in our picture the through-flows add and leave as γ spin. Then it resets.":"");
+          (wakePair?". The mirror twin drifts in (opposite swirls attract). On contact the circulations cancel, P_shear → 0, γ out (§30.5, §31.5). What leaves depends on the spins (Binyamin): ↑↓ para → 2γ in 0.125 ns; ↑↑ ortho → 3γ in 142 ns. Then it resets.":"");
         var srcs=wakeSources(),h0=wakeHand(srcs[0]).W;
         document.getElementById("wake-hand").textContent=wakePair?
-          (h0>0?"+1 R":h0<0?"−1 L":"0")+" · "+(h0>0?"−1 L":h0<0?"+1 R":"0"):handTxt(h0);
+          (h0>0?"+1 R":h0<0?"−1 L":"0")+" · "+(h0>0?"−1 L":h0<0?"+1 R":"0")+(p.lobes?"":(wakeOrtho?" · spins ↑↑":" · spins ↑↓")):handTxt(h0);
         document.getElementById("wake-r").textContent=near.r.toFixed(2);
         document.getElementById("wake-env").textContent=
           near.inside?"inside core":(1/near.r).toFixed(3);
@@ -4387,7 +4436,9 @@ body.wake-view .wake-side{display:block}
         document.getElementById("wake-vphi").textContent=
           near.inside?"1 at wall":f.mag.toFixed(3);
         var pairD=wakePairDistRc(W,H,rc),verdict;
-        if(pairD<1.4)verdict="Annihilation: W₊ + W₋ = 0. The circulations cancel, P_shear → 0, and the stored energy leaves as transverse S-waves (γ) (Binyamin §30.5, §31.5). Ours, provisional: the through-flows add instead of cancel, and that doubled flow leaves as the spin of the two γ. Ring drawing ours.";
+        if(pairD<1.4&&!p.lobes&&!wakeOrtho)verdict="Annihilation, spins opposite (para, J = 0): charge and spin cancel, and the current (magnetic circulation, μ ∝ qS) doubles. It leaves as two back-to-back flashes spinning +ħ and −ħ, so no net spin, in about 0.125 ns (Binyamin, Dec 11). Flash drawing ours.";
+        else if(pairD<1.4&&!p.lobes)verdict="Annihilation, spins the same (ortho, J = 1): charge and magnetic moments cancel, and the spin doubles. Two flashes can't carry J = 1 (Landau–Yang, C-parity), so it leaves as three, and lives about 142 ns, ~1100× longer than para (Binyamin, Dec 11). The on-screen wait is shortened (ours).";
+        else if(pairD<1.4)verdict="Annihilation: W₊ + W₋ = 0. The circulations cancel, P_shear → 0, and the stored energy leaves as transverse S-waves (γ) (Binyamin §30.5, §31.5). Ring drawing ours.";
         else if(near.inside&&!neck)verdict="Inside r_c: the cavitated core holds the standing wave ψ ∝ j₀(kr), sealed at kR = π. ψ is 0 on the wall and the stress peaks there, so no power leaks into the wake (Cav. L5; §31.2).";
         else if(near.inside)verdict="Inside r_c: standing wave ψ ∝ j₀(kr) at the quark-neck root kR ≈ 4.4934. The wall has zero stress but ψ ≈ −0.217, so one lobe would leak; three lobes seal it (ΣΦ_leak = 0, Cav. L5; §31.2). Lobe layout ours.";
         else if(p.Q===0)verdict="Net charge 0 (udd): the net swirl cancels, so the far wake vanishes. The ripple near the core is our sketch of the three lobes, not his.";
@@ -4431,6 +4482,10 @@ body.wake-view .wake-side{display:block}
         pairBtn.setAttribute("aria-pressed",wakePair?"true":"false");
         pairBtn.textContent=wakePair?"− anti":"+ anti";
         document.getElementById("wake-flip").setAttribute("aria-pressed",wakeFlip?"true":"false");
+        var spinBtn=document.getElementById("wake-spin");
+        spinBtn.setAttribute("aria-pressed",wakeOrtho?"true":"false");
+        spinBtn.textContent=wakeOrtho?"↑↑ ortho":"↑↓ para";
+        spinBtn.hidden=!wakePair||!!WAKE_PARTICLES[wakeParticle].lobes;
         var playBtn=document.getElementById("wake-play");
         playBtn.setAttribute("aria-pressed",wakePlaying?"true":"false");
         playBtn.setAttribute("aria-label",
@@ -4464,6 +4519,10 @@ body.wake-view .wake-side{display:block}
       });
       document.getElementById("wake-flip").addEventListener("click",function(){
         wakeFlip=!wakeFlip;wakeImgCache=null;
+        syncWakeControls();wakeKick();
+      });
+      document.getElementById("wake-spin").addEventListener("click",function(){
+        wakeOrtho=!wakeOrtho;wakeAnnihT=-1;
         syncWakeControls();wakeKick();
       });
       document.getElementById("wake-play").addEventListener("click",function(){
@@ -4537,7 +4596,7 @@ body.wake-view .wake-side{display:block}
         document.getElementById("stage").setAttribute("aria-label",
           "Wake field — swirl wake and core standing wave around a draggable source");
         plot.setAttribute("aria-label",
-          "Wake canvas. Pick electron, positron, proton, or neutron above the canvas. Drag the source to move it, tap or drag elsewhere to sample the local swirl shear or the core wave, arrow keys move the sample point. Flip turns the source over: its swirl reverses but its handedness stays. Add the mirror twin and it drifts in and annihilates.");
+          "Wake canvas. Pick electron, positron, proton, or neutron above the canvas. Drag the source to move it, tap or drag elsewhere to sample the local swirl shear or the core wave, arrow keys move the sample point. Flip turns the source over: its swirl reverses but its handedness stays. Add the mirror twin and it drifts in and annihilates; for e⁻ and e⁺ the spin button picks opposite spins (two flashes) or the same spins (three flashes).");
         syncWakeControls();
         wakeKick();
       }

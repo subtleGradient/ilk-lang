@@ -19,9 +19,18 @@ What moves:
 
 - Dye tracers ride the swirl. Near the core they lap fast; far out they crawl, because the angular speed falls as 1/r².
 - The core's standing wave breathes as `j0(kr) cos(wt)`.
-- Add the anti (its mirror twin) and it drifts toward the source, faster as it closes (Bjerknes attraction, Coulomb 1/d², Cavitation Lecture 8, §37). On contact the swirls cancel, S-wave rings go out, and the pair resets. The rings turn, to show the γ spin in our picture below.
+- Add the anti (its mirror twin) and it drifts toward the source, faster as it closes (Bjerknes attraction, Coulomb 1/d², Cavitation Lecture 8, §37). On contact the swirls cancel and the pair annihilates, then resets. For e⁻ and e⁺ the spin button picks the channel (see below).
 - Flip turns the source over. Its swirl reverses on screen, but its handedness stays the same.
 - Pause stops all of it. With reduced motion turned on, the tab starts paused.
+
+### Annihilation channels (Binyamin, 2026-12-11)
+
+Binyamin's answer, passed on by Tom. What leaves depends on how the two spins line up:
+
+- **Spins opposite (para, J = 0):** charge and spin cancel, and the current (magnetic circulation, `mu ~ q S`) doubles. It leaves as two back-to-back flashes with spins `+hbar` and `-hbar`, in about 0.125 ns.
+- **Spins the same (ortho, J = 1):** charge and magnetic moments cancel, and the spin doubles. Two photons can't carry J = 1 (Landau–Yang, C-parity), so it leaves as three flashes, in about 142 ns, roughly 1100 times longer.
+
+This replaces our Dec 10 guess that a doubled flow leaves as the spin of two γ. The on-screen wait before the flashes, and the flash paths and speeds, are ours.
 
 ### Handedness (ours, provisional)
 
@@ -30,7 +39,6 @@ Tom's working answer, added 2026-12-10 while we wait for Binyamin. Clockwise ver
 - Each core has two flows: the swirl around it (on screen) and a flow through it (⊗ into or ⊙ out of the screen). Together they make a screw.
 - `W = +1` is a right-hand screw (e⁻), `W = −1` a left-hand screw (e⁺). The app labels each core R or L.
 - The positron is the mirror twin: swirl reversed, through-flow kept. Reversing both flows is the same particle turned over, which is what Flip shows.
-- When the twins meet, the swirls cancel (matching his "net circulation cancels") and the through-flows add. The doubled flow leaves as the spin of the two γ.
 - Proton and neutron show the handedness of their net charge only.
 
 What is ours, not his: the handedness picture above, reading the wake on the app's Shear axis as `alpha u_phi / c`, which way e⁻ turns on screen, the proton and neutron lobe ripple, the colors, the core size on screen, the dye tracers, and all on-screen speeds (the slowed time and the drift rate).
@@ -43,4 +51,5 @@ The first version of the tab (commit `bd06ccb`) drew a radial push or pull with 
 - Lecture 1's lock `Omega / k = c` with `Omega = c / r_c` gives `kR = 1`, but Lecture 5 and §31.2 use `kR = pi`.
 - If charge is the turning sense, a neutron (Q = 0) has no net swirl. Where does its spin and magnetic moment show in the wake?
 - Which way does an electron turn?
+- How does the through-flow in our screw picture relate to the spin `S` in your para and ortho answer?
 - What does `W` count? Reversing every flow keeps a screw's handedness, so the field that exactly cancels an electron is another right-hand screw. Our provisional answer is above: the mirror twin reverses only one of the two flows.
