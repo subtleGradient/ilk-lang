@@ -1,7 +1,7 @@
 {
- "date": "2026-12-11 16:38:21",
+ "date": "2026-12-11 16:50:43",
  "host": "tosh",
- "lean_seconds": 33.4,
+ "lean_seconds": 22.0,
  "bytes_checked": [
   "head",
   "notFoundResponse",
