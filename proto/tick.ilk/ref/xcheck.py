@@ -57,7 +57,11 @@ def corpus():
     alph = b"\r\n\r\nGET / HTTP/1.1 a\x00\xff"
     for i in range(400):
         pre = conform.REQ_LINE[:rnd.randrange(17)] if i % 2 else b""
-        reqs.append(pre + bytes(rnd.choice(alph) for _ in range(rnd.randrange(60))))
+        b = pre + bytes(rnd.choice(alph) for _ in range(rnd.randrange(60)))
+        if i % 3:
+            p = rnd.randrange(len(b) + 1)
+            b = b[:p] + b"\r\n\r\n" + b[p:]
+        reqs.append(b)
     return reqs
 
 
@@ -103,6 +107,29 @@ def lean_trace(path: Path):
     return setup, steps
 
 
+def mutants(steps):
+    """Traces the loop law must reject, each one step changed: a chunk carrying count + 1, the first page sent with
+    one byte changed, and a close of the listener."""
+    out = []
+    for i, st in enumerate(steps):
+        m = re.match(r"⟨\.sendto (\d+) \[(.*)\], (.*)⟩", st)
+        if m and len(m.group(2).split(",")) == 47:
+            b = bytes(int(x) for x in m.group(2).split(","))
+            u = conform.UPDATE.match(b[4:-2])
+            nb = tick_ref.render(int(u.group(1)), int(u.group(2)) + 1)
+            out.append(("count + 1", steps[:i] + [f"⟨.sendto {m.group(1)} {lean_bytes(nb)}, {m.group(3)}⟩"]))
+            break
+    for i, st in enumerate(steps):
+        m = re.match(r"⟨\.sendto (\d+) \[(.*)\], (.*)⟩", st)
+        if m and len(m.group(2).split(",")) > 400:
+            b = bytearray(int(x) for x in m.group(2).split(","))
+            b[200] ^= 1
+            out.append(("page byte changed", steps[:i] + [f"⟨.sendto {m.group(1)} {lean_bytes(bytes(b))}, {m.group(3)}⟩"]))
+            break
+    out.append(("listener closed", steps[:3] + ["⟨.close 3, .ok 0⟩"]))
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default=str(HERE / "results" / "xcheck.json"))
@@ -116,6 +143,7 @@ def main(argv=None):
         tpath = Path(tmp) / "trace.jsonl"
         scen = scenario_trace(tpath)
         setup, steps = lean_trace(tpath)
+    muts = mutants(steps)
     drv = [text, "open IlkLean.Linux", "namespace XCheck",
            "def firstBad (cap : Nat) (shown : Nat → Nat → Bool) (l e t : Nat) : Trace → Trace → Nat → Option Nat",
            "  | _, [], _ => none",
@@ -130,6 +158,8 @@ def main(argv=None):
     drv.append(f'#eval IO.println s!"K {{kernelOk [{lst}, {ep}, {tmr}] XCheck.trace}}"')
     drv.append(f'#eval IO.println s!"F {{Tick.follows Tick.N Tick.exact {lst} {ep} {tmr} [] XCheck.trace}}"')
     drv.append(f'#eval IO.println s!"B {{XCheck.firstBad Tick.N Tick.exact {lst} {ep} {tmr} [] XCheck.trace 0}}"')
+    for name, mt in muts:
+        drv.append(f'#eval IO.println s!"M {{Tick.follows Tick.N Tick.exact {lst} {ep} {tmr} [] [' + ", ".join(mt) + ']}}"')
     lean_dir = ROOT / "ilk" / "lean"
     f = lean_dir / f"xcheck_{os.getpid()}.lean"
     f.write_text("\n".join(drv) + "\n")
@@ -142,7 +172,7 @@ def main(argv=None):
     secs = time.monotonic() - t0
     got = {}
     for ln in out.stdout.splitlines():
-        m = re.match(r"(HEAD|NF|R|C|K|F|B) (.*)", ln)
+        m = re.match(r"(HEAD|NF|R|C|K|F|B|M) (.*)", ln)
         if m:
             got.setdefault(m.group(1), []).append(m.group(2))
     errs = [ln for ln in (out.stdout + out.stderr).splitlines() if "error" in ln][:5]
@@ -174,11 +204,14 @@ def main(argv=None):
         bad.append(f"the reference's trace breaks kernelOk: {kern}")
     if fol != "true":
         bad.append(f"the reference's trace breaks follows: first bad step {first}")
+    if got.get("M", []) != ["false"] * len(muts):
+        bad.append(f"mutated traces not all rejected: {list(zip([n for n, _ in muts], got.get('M', [])))}")
     res = {"date": time.strftime("%Y-%m-%d %H:%M:%S"), "host": socket.gethostname(), "lean_seconds": round(secs, 1),
            "bytes_checked": ["head", "notFoundResponse"] + [f"render {t} {c}" for t, c in samples],
            "verdicts_checked": len(reqs), "verdicts": {["pending", "serve", "404", "drop"][k]: n for k, n in verdicts.items()},
            "trace_steps": len(steps), "scenario_bytes_received": scen["received"], "kernelOk": kern, "follows": fol,
-           "first_bad_step": first, "ok": not bad and not errs, "problems": bad + errs}
+           "first_bad_step": first,
+           "mutants_rejected": [n for (n, _), v in zip(muts, got.get("M", [])) if v == "false"], "ok": not bad and not errs, "problems": bad + errs}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(res, indent=1))
