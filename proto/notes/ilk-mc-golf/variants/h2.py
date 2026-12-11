@@ -2,14 +2,19 @@
 csetm), commas, `#` immediates, `[base, offset]` addressing, `v0.4s` vector registers, `{v0.16b}` lists, `//`
 comments, `.word`/`.float` data. Strongest pretraining prior; more tokens. Lenient like H4 (also reads H4 and H1
 lines); the formatter canonicalises. Words with no Arm spelling here keep an H1-style raw fallback line."""
-import re, struct
+import re
 import engine as E
 import table as T
 from variants import h4
-from variants.named import fix, ret_fill, shl_fill, imm5_fill, imm5
+from variants.named import fix, ret_fill, shl_fill, imm5_fill, imm5, post_fill
 
 ARM = {"add.v": "add", "sub.v": "sub", "cmeq.v": "cmeq", "cmge.v": "cmge", "abs.v": "abs", "and.v": "and",
        "bic.v": "bic", "orr.v": "orr", "bit.v": "bit"}
+
+
+def gen_open_rx(self, line):
+    m = re.fullmatch(r'\.gen ([a-z0-9_]+)((?: [a-z]+="[^"<>&]*")*)', line)
+    return m and (m.group(1), [(k, self.gen_attr_in(k, v)) for k, v in re.findall(r' ([a-z]+)="([^"]*)"', m.group(2))])
 
 
 class V(h4.V):
@@ -39,10 +44,7 @@ class V(h4.V):
         return f".gen {use}" + "".join(f' {k}="{self.gen_attr_out(k, v)}"' for k, v in attrs)
 
     def read_gen_open(self, line):
-        m = re.fullmatch(r'\.gen ([a-z0-9_]+)((?: [a-z]+="[^"<>&]*")*)', line)
-        if not m:
-            return super().read_gen_open(line)
-        return m.group(1), [(k, self.gen_attr_in(k, v)) for k, v in re.findall(r' ([a-z]+)="([^"]*)"', m.group(2))]
+        return gen_open_rx(self, line) or super().read_gen_open(line)
 
     gen_close = ".endgen"
 
@@ -108,7 +110,7 @@ class V(h4.V):
         for n, op, s in (("ldr.xi", "ldr", "U8"), ("str.xi", "str", "U8"), ("ldrb.i", "ldrb", "U"), ("strb.i", "strb", "U")):
             add(n, f"{op} {{R:t}}, [{{R:n}}]", z("i"), fix(i=0))
             add(n, f"{op} {{R:t}}, [{{R:n}}, #{{{s}:i}}]")
-        add("orr.v", "mov {R:d}.{Q}, {R:n}.{Q}", lambda v: v["n"] == v["m"], lambda v: dict(v, m=v["n"]))
+        add("orr.v", "mov {R:d}.{QL}, {R:n}.{QL}", lambda v: v["n"] == v["m"], lambda v: dict(v, m=v["n"]))
         add("shl.v", "shl {R:d}.{SHLT}, {R:n}.{SHLT}, #{SHL}", None, shl_fill)
         add("dup.g", "dup {R:d}.{I5T}, {R:n}", lambda v: imm5(v["i"]) and imm5(v["i"])[1] == 0, imm5_fill)
         add("dup.e", "dup {R:d}.{I5T}, {R:n}.{I5E}[{I5X}]", None, imm5_fill)
@@ -121,15 +123,17 @@ class V(h4.V):
             add(n, f"{n[:4]} {{R:d}}.{{FARR}}, {{R:n}}.{{FARR}}, {{VR}}.{{FEL}}[{{VI}}]")
         for n in ("ld1", "st1"):
             add(n, f"{n} {{{{{{VLT}}}}}}, [{{R:n}}]")
+        add("ld1r+", "ld1r {{{R:t}.{ARR}}}, [{R:n}], #{PI}", lambda v: v["m"] == 31, post_fill)
         for n in ("ld1+", "st1+"):
+            add(n, f"{n[:3]} {{{{{{VLT}}}}}}, [{{R:n}}], #{{PI}}", lambda v: v["m"] == 31, post_fill)
             add(n, f"{n[:3]} {{{{{{VLT}}}}}}, [{{R:n}}], {{R:m}}")
         add("ld1r+", "ld1r {{{R:t}.{ARR}}}, [{R:n}], {R:m}")
         for e in T.ENTRIES:
             if e.name in F:
                 pass
-            elif any(k in ("ARR", "FARR", "Q") for _, k in e.fields):
+            elif any(k in ("ARR", "FARR", "Q", "QL") for _, k in e.fields):
                 op = ARM.get(e.name, e.name.split(".")[0])
-                sk = next(k for _, k in e.fields if k in ("ARR", "FARR", "Q"))
+                sk = next(k for _, k in e.fields if k in ("ARR", "FARR", "Q", "QL"))
                 regs = [l for l, k in e.fields if k == "V"]
                 tail = {"cmeq.0": ", #0", "cmge.0": ", #0", "fcmlt.0": ", #0.0"}.get(e.name, "")
                 add(e.name, f"{op} " + ", ".join(f"{{R:{l}}}.{{{sk}}}" for l in regs) + tail)

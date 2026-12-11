@@ -1,59 +1,66 @@
-"""The lab's encoding table: the prototype's 64 A64 encodings (../ilk-mc-listing/a64_proto.py, imported, not copied)
-plus EXTRA rows the authoring tasks need (csel, cbnz, sub/ldr/str/ldrb/strb/stp/ldp with immediates). The extras
-were checked against GNU as + objdump on gold (2026-12-09). The prototype's own load-time checks (32 bits,
-disjoint entries, every non-fixed bit rendered exactly once) run again over the combined table.
+"""The lab's encoding table: the repository's one table, ilk/mc/a64.toml, read through ilk/mc/mclist.py (imported, not
+copied), plus EXTRA rows that only the lab's tasks need (svc, csel, cbnz, and sub/ldr/str/ldrb/strb/stp/ldp with
+immediates; checked against GNU as + objdump, 2026-12-09). mclist's own load-time checks (32 bits, disjoint entries,
+every non-fixed bit read by exactly one field, unique spellings) run over the combined table.
 
-Here the lab works at pattern-letter level: decode(w) -> (entry, {letter: value}); pack(entry, vals) -> w.
+The lab works at pattern-letter level: decode(w) -> (entry, {letter: value}); pack(entry, vals) -> w.
 """
-import os, sys
+import os, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-for p in (os.path.join(HERE, "..", "ilk-mc-listing"), os.path.join(HERE, "proto")):   # repo, or a packet's .mc/proto
-    if os.path.isdir(p):
-        sys.path.insert(0, p)
-import a64_proto as a64  # noqa: E402
-import mclist_proto as mc  # noqa: E402
+_IN_REPO = os.path.join(HERE, "..", "..", "..", "ilk", "mc")
+if os.path.isdir(_IN_REPO):
+    sys.path.insert(0, _IN_REPO)
+import mclist as mc  # noqa: E402       (inside a packet's check.pyz it sits beside this file)
 
-a64_float = mc.f32          # shortest float32 decimal, or None (render hex)
-
-EXTRA = [
-    ("sub.r",   "11001011 hh 0 mmmmm iiiiii nnnnn ddddd", [("d", "X"), ("n", "X"), ("m", "X"), ("h", "U"), ("i", "U")]),
-    ("sub.i",   "110100010 h iiiiiiiiiiii nnnnn ddddd", [("d", "XS"), ("n", "XS"), ("i", "U"), ("h", "U")]),
-    ("csel",    "10011010100 mmmmm cccc 00 nnnnn ddddd", [("d", "X"), ("n", "X"), ("m", "X"), ("c", "C")]),
-    ("cbnz",    "10110101 iiiiiiiiiiiiiiiiiii ttttt", [("t", "X"), ("i", "B19")]),
-    ("ldr.xi",  "1111100101 iiiiiiiiiiii nnnnn ttttt", [("t", "X"), ("n", "XS"), ("i", "U")]),
-    ("str.xi",  "1111100100 iiiiiiiiiiii nnnnn ttttt", [("t", "X"), ("n", "XS"), ("i", "U")]),
-    ("ldrb.i",  "0011100101 iiiiiiiiiiii nnnnn ttttt", [("t", "W"), ("n", "XS"), ("i", "U")]),
-    ("strb.i",  "0011100100 iiiiiiiiiiii nnnnn ttttt", [("t", "W"), ("n", "XS"), ("i", "U")]),
-    ("stp.x",   "1010100100 iiiiiii aaaaa nnnnn ttttt", [("t", "X"), ("a", "X"), ("n", "XS"), ("i", "S")]),
-    ("ldp.x",   "1010100101 iiiiiii aaaaa nnnnn ttttt", [("t", "X"), ("a", "X"), ("n", "XS"), ("i", "S")]),
+EXTRA = [   # name, op (H0 spelling), pattern, fields
+    ("svc",    "svc",   "11010100000 iiiiiiiiiiiiiiii 00001", "i:U"),       # programs only; ILK cells stay syscall-free
+    ("sub.r",  "sub",   "11001011 hh 0 mmmmm iiiiii nnnnn ddddd", "d:X n:X m:X h:U i:U"),
+    ("sub.i",  "sub.i", "110100010 h iiiiiiiiiiii nnnnn ddddd", "d:XS n:XS i:U h:U"),
+    ("csel",   "csel",  "10011010100 mmmmm cccc 00 nnnnn ddddd", "d:X n:X m:X c:C"),
+    ("cbnz",   "cbnz",  "10110101 iiiiiiiiiiiiiiiiiii ttttt", "t:X i:B19"),
+    ("ldr.xi", "ldr.x", "1111100101 iiiiiiiiiiii nnnnn ttttt", "t:X n:XS i:U"),
+    ("str.xi", "str.x", "1111100100 iiiiiiiiiiii nnnnn ttttt", "t:X n:XS i:U"),
+    ("ldrb.i", "ldrb",  "0011100101 iiiiiiiiiiii nnnnn ttttt", "t:W n:XS i:U"),
+    ("strb.i", "strb",  "0011100100 iiiiiiiiiiii nnnnn ttttt", "t:W n:XS i:U"),
+    ("stp.x",  "stp",   "1010100100 iiiiiii aaaaa nnnnn ttttt", "t:X a:X n:XS i:S"),
+    ("ldp.x",  "ldp",   "1010100101 iiiiiii aaaaa nnnnn ttttt", "t:X a:X n:XS i:S"),
 ]
 
 
-def _compile():
-    saved = a64.T
+def _load():
     try:
-        a64.T = saved + EXTRA
-        return a64.compile_table()          # the prototype's checks, over the combined table
-    finally:
-        a64.T = saved
+        base = __loader__.get_data(os.path.join(HERE, "a64.toml")).decode()             # inside check.pyz
+    except (OSError, AttributeError):
+        base = open(os.path.join(_IN_REPO, "a64.toml"), encoding="utf-8").read()
+    have = {l.split('"')[1] for l in base.split("\n") if l.startswith("name = ")}
+    for n, op, pat, f in EXTRA:              # a row the repository's table has since gained wins over ours
+        if n not in have:
+            base += f'\n[[op]]\nname = "{n}"\nop = "{op}"\npat = "{pat}"\nf = "{f}"\n'
+    with tempfile.NamedTemporaryFile("w", suffix=".toml", encoding="utf-8") as t:
+        t.write(base)
+        t.flush()
+        return mc.Isa(t.name)
+
+
+ISA = _load()
+COND = mc.COND
+a64_float = mc.f32          # shortest float32 decimal, or None (render hex)
 
 
 class Entry:
-    __slots__ = ("name", "mask", "val", "pos", "fields", "kinds")
+    __slots__ = ("name", "op", "val", "pos", "fields", "kinds", "enc")
 
-    def __init__(self, name, mask, val, pos, fields):
-        self.name, self.mask, self.val, self.pos, self.fields = name, mask, val, pos, fields
-        self.kinds = dict(fields)           # field letter -> kind (multi-letter kinds keyed by their own letter)
+    def __init__(self, enc):
+        self.enc, self.name, self.op, self.val, self.pos, self.fields = enc, enc.name, enc.op, enc.val, enc.pos, enc.fields
+        self.kinds = dict(enc.fields)       # field letter -> kind (multi-letter kinds keyed by their own letter)
 
     def width(self, letter):
         return len(self.pos[letter])
 
 
-ENTRIES = [Entry(*e) for e in _compile()]
+ENTRIES = [Entry(e) for e in ISA.encs]
 BY_NAME = {e.name: e for e in ENTRIES}
-USES = a64.USES
-COND = a64.COND
 
 
 def get(w, bits):
@@ -64,14 +71,15 @@ def get(w, bits):
 
 
 def decode(w):
-    for e in ENTRIES:
-        if w & e.mask == e.val:
+    for m, v, enc in ISA.pats:
+        if w & m == v:
+            e = BY_NAME[enc.name]
             return e, {l: get(w, bits) for l, bits in e.pos.items()}
     return None
 
 
 def pack(e, vals):
-    """vals must give every pattern letter of e, each in range; else ValueError."""
+    """vals must give every pattern letter of e, each in range and admitted by the entry's `where`; else ValueError."""
     w = e.val
     for l, bits in e.pos.items():
         if l not in vals:
@@ -81,4 +89,6 @@ def pack(e, vals):
             raise ValueError(f"field {l} out of range")
         for j, b in enumerate(bits):
             w |= ((v >> (len(bits) - 1 - j)) & 1) << b
+    if not any(w & m == v for m, v in e.enc.pats):
+        raise ValueError("a field value this encoding does not admit")
     return w

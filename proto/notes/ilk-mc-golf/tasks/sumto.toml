@@ -1,0 +1,26 @@
+# sumto: graded by behaviour (graders.py). start and ref are H2 text; every variant gets them re-rendered.
+kind = "author"
+cell = "sumto"
+text = """
+Write a function that returns n + (n-1) + ... + 1 for its argument n, and 0 for n = 0 (n is at most 5000). Use a loop.
+
+Arguments arrive in registers 0, 1, 2, ... (64-bit) and the result goes in register 0. You may change registers 0-17 and vector registers 0-7 and 16-31, and nothing else.
+"""
+start = '''
+ret
+'''
+ref = '''
+mov x1, #0
+b L2
+L1:
+add x1, x1, x0
+sub x0, x0, #1
+L2:
+cbnz x0, L1
+mov x0, x1
+ret
+'''
+
+[grade]
+kind = "cell"
+fn = "sumto"

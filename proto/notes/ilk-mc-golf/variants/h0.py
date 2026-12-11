@@ -1,15 +1,11 @@
-"""H0: today's syntax (proto/notes/ilk-mc-listing-design.md §4, as rendered by mclist_proto.py): encoding names with
+"""H0: today's syntax (proto/notes/ilk-mc-listing-design.md §4, as rendered by ilk/mc/mclist.py): encoding names with
 a `.form` suffix and a `.shape` suffix, one-letter registers a-z A-F = 0-31, raw encoding fields in Arm operand
 order, trailing zero numeric fields dropped, labels L1.. in address order. Strict: one spelling per word.
-`mcgolf rt` checks that this variant renders the corpus byte-identically to mclist_proto.render."""
+`mcgolf rt` checks that this variant renders the corpus byte-identically to mclist.render_body."""
 import engine as E
 import table as T
 
 mc = T.mc
-NAME = dict(mc.NAME)
-NAME.update({"sub.r": "sub", "ldr.xi": "ldr.x", "str.xi": "str.x", "ldrb.i": "ldrb", "strb.i": "strb",
-             "stp.x": "stp", "ldp.x": "ldp"})          # lab extras: the bare Arm mnemonic where it is still unique
-LOGIC = ("and.v", "bic.v", "orr.v", "bit.v")
 
 
 class V(E.Variant):
@@ -34,13 +30,13 @@ class V(E.Variant):
         return E.Dec(a, e.width(a), signed=True)
 
     def f_C(self, a, e):
-        return self.enum([a], [4], lambda c: T.COND[c], ph="cond")
+        return self.enum([a], [4], lambda c: T.COND[c], ph="lt")
 
     def f_VE(self, a, e):
         return self.enum(list("MmHL"), [1, 4, 1, 1], lambda M, m, H, L: f"{self.reg_name('V', M << 4 | m)}{H << 1 | L}", ph="Vi")
 
     def f_L(self, a, e):
-        return E.Label(e.kinds[a], a, self.lenient)
+        return E.Label(e.kinds[a], a, self.lenient, self.label_rx)
 
     def f_ARR(self, a, e):
         return self.enum(["q", "z"], [1, 2], lambda q, z: mc.ARR.get((q, z), f"q{q}z{z}"), ph="T")
@@ -49,12 +45,14 @@ class V(E.Variant):
         return self.enum(["q", "s"], [1, 1], lambda q, s: mc.FARR.get((q, s), f"q{q}s{s}"), ph="T")
 
     def f_Q(self, a, e):
-        tab = mc.LOGIC_Q if e.name in LOGIC else mc.QW
-        return self.enum(["q"], [1], lambda q: tab[q], ph="T")
+        return self.enum(["q"], [1], lambda q: ("64", "128")[q], ph="T")
+
+    def f_QL(self, a, e):
+        return self.enum(["q"], [1], lambda q: ("8b", "16b")[q], ph="T")
 
     # --- forms ---
     def op(self, e):
-        return NAME.get(e.name, e.name)
+        return e.op
 
     def generic(self, e, op=None, regs="R"):
         """`op[.shape] field field ...`, trailing numeric fields droppable."""

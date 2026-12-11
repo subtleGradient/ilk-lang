@@ -12,11 +12,11 @@ completes them, the word is packed, then *re-rendered*. A strict variant accepts
 the same text, so each word has exactly one spelling. A lenient variant accepts any form that packs (its own, then
 its `accept` variants') and its formatter rewrites the file canonically. Either way the words are 1:1.
 """
-import html, json, os, re, struct, subprocess
+import difflib, html, json, os, re, struct, subprocess
 import table as T
 
 LETTERS = "abcdefghijklmnopqrstuvwxyzABCDEF"
-SHAPE_KINDS = {"ARR", "FARR", "Q"}
+SHAPE_KINDS = {"ARR", "FARR", "Q", "QL"}
 REG_KINDS = {"X", "XS", "W", "WS", "V", "D"}
 
 
@@ -94,7 +94,7 @@ class Enum(Filter):
 class Dec(Filter):
     """Unsigned (or signed) decimal of one field, optionally scaled: shows v*scale."""
 
-    def __init__(self, letter, width, signed=False, scale=1, ph="imm"):
+    def __init__(self, letter, width, signed=False, scale=1, ph="N"):
         self.letter, self.width, self.signed, self.scale, self.ph = letter, width, signed, scale, ph
         self.rx = r"[-+]?(?:0x[0-9a-fA-F]+|\d+)"
 
@@ -118,10 +118,10 @@ class Dec(Filter):
 class Label(Filter):
     """Branch or adr target: a label, or @±bytes when the target is not a word boundary inside the listing."""
 
-    def __init__(self, kind, letter, lenient):
+    def __init__(self, kind, letter, lenient=False, rx=r"L[1-9][0-9]*"):
         self.kind, self.letter = kind, letter
         self.ph = "label"
-        self.rx = r"[A-Za-z_][A-Za-z0-9_.]*|@[-+]\d+" if lenient else r"L[1-9][0-9]*|@[-+]\d+"
+        self.rx = r"[A-Za-z_][A-Za-z0-9_.]*|@[-+]\d+" if lenient else rf"{rx}|@[-+]\d+"
 
     def off(self, v):
         if self.kind == "ADR":
@@ -191,7 +191,11 @@ class Form:
             segs.append((lit, f, bool(m.group(3))))
             lit = ""
         self.segs, self.tail = segs, lit + template[pos:]
-        rx, opt = "", 0
+        self.pre = ""                        # an op whose first hole may be dropped (`svc 0` -> `svc`) stays
+        if segs and segs[0][2] and " " in segs[0][0]:
+            self.pre, sep = segs[0][0].split(" ", 1)
+            segs[0] = (" " + sep,) + segs[0][1:]
+        rx, opt = self._lit(self.pre), 0
         for k, (lit, f, drop) in enumerate(segs):
             if drop:
                 rx += "(?:"
@@ -227,10 +231,19 @@ class Form:
         if not self.tail:
             while parts and parts[-1][2] and parts[-1][1] == "0":
                 parts.pop()
-        return "".join(l + s for l, s, _ in parts) + self.tail
+        return self.pre + "".join(l + s for l, s, _ in parts) + self.tail
 
     def usage(self):
-        return "".join(l + f.ph + ("?" if d else "") for l, f, d in self.segs) + self.tail
+        """The form as an example line: real register names (0, 1, 2.. in order), N for a number, [..] if optional."""
+        out, seen = self.pre, {}
+        for lit, f, drop in self.segs:
+            ph = f.ph
+            if ph in REG_KINDS:
+                ph = self.v.reg_name(ph, 30 if self.e.name == "ret" else seen.setdefault(f.letters[0], len(seen)))
+            elif ph == "label":
+                ph = self.v.label_name(0)
+            out += f"[{lit}{ph}]" if drop else lit + ph
+        return out + self.tail
 
     def parse(self, line, ctx):
         m = self.rx.fullmatch(line)
@@ -263,6 +276,7 @@ class Variant:
     name = "?"
     ext = ".txt"
     lenient = False
+    label_rx = r"L[1-9][0-9]*"
     accept = ()              # lenient: other variants whose forms are also read
     head = ['<ilk-mc isa="a64" cell="{cell}">']
     foot = ["</ilk-mc>"]
@@ -314,7 +328,7 @@ class Variant:
         return name + ":"
 
     def read_label(self, line):
-        m = re.fullmatch(r"([A-Za-z_][A-Za-z0-9_.]*):" if self.lenient else r"(L[1-9][0-9]*):", line)
+        m = re.fullmatch(r"([A-Za-z_][A-Za-z0-9_.]*):" if self.lenient else f"({self.label_rx}):", line)
         return m.group(1) if m else None
 
     def gen_open(self, use, attrs):
@@ -343,6 +357,9 @@ class Variant:
         if r is None:
             raise LineError(f"reg={v!r} is not a register")
         return LETTERS[r["d"]]
+
+    def label_name(self, j):
+        return f"L{j + 1}"
 
     # --- shared machinery ---
     def key(self, template):
@@ -405,15 +422,21 @@ class Variant:
         if errs:
             raise LineError(errs[0])
         k = self.key(line)
-        usage = sorted({f.usage() for f in self._index.get(k, [])})
+        fs = self._index.get(k, [])
+        shown = [f for f in fs if f is self._forms[f.e.name][0] or f is not self._forms[f.e.name][-1]]    # no raw fallbacks
+        n = len(self.norm(line).split(" "))
+        usage = sorted({f.usage() for f in shown}, key=lambda u: (
+            u.split(" ")[0] != line.split(" ")[0], bool(re.search(r"\b\d", line)) != bool(re.search(r"N(?![A-Za-z])", u)),
+            abs(len(self.norm(u).split(" ")) - n), u))
         if usage:
-            return self._usage_error(line, usage)
-        near = sorted({f.usage().split(" ")[0] for fs in self._index.values() for f in fs
-                       if f.usage().split(" ")[0][:2].lower() == line[:2].lower()})[:12]
-        raise LineError(f"unknown op {line.split(' ')[0]!r}" + (f"; ops starting {line[:2]!r}: {' '.join(near)}" if near else ""))
-
-    def _usage_error(self, line, usage):
-        raise LineError("no form matches; forms: " + " | ".join(usage[:8]))
+            raise LineError("cannot read this line. It must look like one of: " + "  |  ".join(usage[:6])
+                            + ("  (N = a number)" if any(re.search(r"N(?![A-Za-z])", u) for u in usage[:6]) else ""))
+        if re.fullmatch(r"[\w.]+:", line):
+            a, b = self.label_name(0), self.label_name(1)
+            raise LineError(f"labels must be named {a}, {b}, ... in order from the top")
+        ops = {f.usage().split(" ")[0] for fs in self._index.values() for f in fs}
+        near = difflib.get_close_matches(line.split(" ")[0], sorted(ops), 6, 0.5)
+        raise LineError(f"there is no op `{line.split(' ')[0]}`" + (f"; similar: {' '.join(near)}" if near else ""))
 
     def norm(self, s):
         return re.sub(r"\s+", " ", s.replace(",", " ").replace("#", "")).strip().lower()
@@ -434,7 +457,7 @@ def variant(name):
 # A doc is a listing with the syntax taken out: {"cell", "words", "kinds", "notes": {i: [text]},
 # "gens": [{"start", "end", "use", "attrs": [(k, v)]}]}. Labels are derived from branch targets.
 
-def labels(words, kinds):
+def labels(words, kinds, name=lambda j: f"L{j + 1}"):
     tg = set()
     for i, (w, k) in enumerate(zip(words, kinds)):
         if k != "x" or not (d := T.decode(w)):
@@ -446,12 +469,12 @@ def labels(words, kinds):
                 t = 4 * i + o
                 if 0 <= t <= 4 * len(words) and t % 4 == 0:
                     tg.add(t)
-    return {t: f"L{j + 1}" for j, t in enumerate(sorted(tg))}
+    return {t: name(j) for j, t in enumerate(sorted(tg))}
 
 
 def render(V, doc):
     words, kinds = doc["words"], doc["kinds"]
-    lab = labels(words, kinds)
+    lab = labels(words, kinds, V.label_name)
     opens = {g["start"]: g for g in doc.get("gens", [])}
     closes = {}
     for g in doc.get("gens", []):
@@ -560,14 +583,13 @@ def parse(V, text, cell=None):
     if pending:
         notes[len(words)] = pending
     doc = {"cell": cell or "cell", "words": words, "kinds": "".join(kinds), "notes": notes,
-           "gens": gens}
+           "gens": gens, "lines": [no for no, _, _, _ in items]}
     if not errs and not V.lenient:
         errs += canon_errors(V, text, doc)
     return doc, errs
 
 
 def canon_errors(V, text, doc):
-    import difflib
     a, b = text.split("\n"), render(V, doc).split("\n")
     out = []
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
@@ -596,12 +618,13 @@ def concepts(doc):
 
 # ----------------------------------------------------------------------------------------------- generators
 
-GENJS = None
-for _p in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ilk-mc-listing", "gen.js"),
-           os.path.join(os.path.dirname(os.path.abspath(__file__)), "proto", "gen.js")):
-    if os.path.exists(_p):
-        GENJS = os.path.abspath(_p)
-        break
+def gen_source():
+    """The prototype's gen.js: beside this file in a packet's check.pyz, else in ../ilk-mc-listing/."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    try:
+        return __loader__.get_data(os.path.join(here, "gen.js")).decode()
+    except (OSError, AttributeError):
+        return open(os.path.join(here, "..", "ilk-mc-listing", "gen.js"), encoding="utf-8").read()
 
 
 def gen_outputs(doc):
@@ -611,10 +634,10 @@ def gen_outputs(doc):
     if not gens:
         return []
     ds = [dict(g["attrs"], use=g["use"]) for g in gens]
-    js = ("const {GEN}=require(process.argv[1]);const [bs,doc]=JSON.parse(process.argv[2]);"
+    js = ("const m={exports:{}};new Function('module','require',process.argv[1])(m,{});const {GEN}=m.exports;const [bs,doc]=JSON.parse(process.argv[2]);"
           "const out=bs.map(b=>{try{return GEN[b.use]?GEN[b.use](b,doc):{error:'no generator '+b.use}}"
           "catch(e){return {error:String(e.message)}}});process.stdout.write(JSON.stringify(out))")
-    r = subprocess.run(["node", "-e", js, GENJS, json.dumps([ds, ds])], capture_output=True, text=True)
+    r = subprocess.run(["node", "-e", js, gen_source(), json.dumps([ds, ds])], capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError("generator run failed: " + r.stderr[-400:])
     return json.loads(r.stdout)

@@ -9,7 +9,7 @@ import re
 import engine as E
 import table as T
 from variants import h1
-from variants.named import Named2, fix, ret_fill, shl_fill, imm5_fill, imm5, bitmask  # noqa: F401
+from variants.named import Named2, fix, ret_fill, shl_fill, imm5_fill, imm5, post_fill
 
 B = T.BY_NAME
 
@@ -82,7 +82,9 @@ class V(Named2, h1.V):
         add("fmov.v", "fmov.{T} {R:d} {FP8}")
         for n, op in (("ld1", "ld1"), ("st1", "st1")):
             add(n, f"{op}.{{ARR}} {{VL}} {{R:n}}")
+        add("ld1r+", "ld1r.p.{ARR} {R:t} {R:n} {PI}", lambda v: v["m"] == 31, post_fill)
         for n, op in (("ld1+", "ld1.p"), ("st1+", "st1.p")):
+            add(n, f"{op}.{{ARR}} {{VL}} {{R:n}} {{PI}}", lambda v: v["m"] == 31, post_fill)
             add(n, f"{op}.{{ARR}} {{VL}} {{R:n}} {{R:m}}")
         for e in T.ENTRIES:
             for t, w, f in named.get(e.name, []):

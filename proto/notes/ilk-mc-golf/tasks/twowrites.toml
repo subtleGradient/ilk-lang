@@ -1,0 +1,59 @@
+# twowrites: graded by behaviour (graders.py). start and ref are H2 text; every variant gets them re-rendered.
+kind = "mutate"
+cell = "hello"
+text = """
+This Linux program calls write(1, message, length), then exit(0): the call number is in register 8 (64 = write, 93 = exit) and the arguments are in registers 0, 1, 2. Make it print a second message after the first one, with a second write call, so that the whole output is exactly:
+
+    Hello, world!
+    Bye!
+
+(each line ends with a newline). Then it exits with code 0, as before. Use a second generator block with its own id for the new text.
+"""
+start = '''
+mov x0, #1
+adr x1, L1
+.gen movzlen reg="x2" ref="msg"
+mov x2, #14
+.endgen
+mov x8, #64
+svc #0
+mov x0, #0
+mov x8, #93
+svc #0
+L1:
+.gen ascii id="msg" text="Hello, world!\n"
+.word 0x0
+.endgen
+'''
+ref = '''
+mov x0, #1
+adr x1, L1
+.gen movzlen reg="x2" ref="msg"
+mov x2, #14
+.endgen
+mov x8, #64
+svc #0
+mov x0, #1
+adr x1, L2
+.gen movzlen reg="x2" ref="bye"
+mov x2, #14
+.endgen
+svc #0
+mov x0, #0
+mov x8, #93
+svc #0
+L1:
+.gen ascii id="msg" text="Hello, world!\n"
+.word 0x0
+.endgen
+L2:
+.gen ascii id="bye" text="Bye!\n"
+.word 0x0
+.endgen
+'''
+
+[grade]
+kind = "program"
+stdout = "Hello, world!\nBye!\n"
+exit = 0
+writes = 2

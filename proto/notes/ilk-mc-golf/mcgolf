@@ -1,0 +1,10 @@
+#!/bin/sh
+# mcgolf: the syntax lab's command. `mcgolf setup` once per host, then see README.md or `mcgolf -h`.
+V="${MCGOLF_VENV:-$HOME/.cache/ilk-mc-golf/venv}"
+D="$(cd "$(dirname "$0")" && pwd)"
+if [ "$1" = setup ]; then
+    [ -x "$V/bin/python" ] || python3 -m venv "$V" || exit 1
+    exec "$V/bin/pip" -q --disable-pip-version-check install unicorn tiktoken tokenizers
+fi
+[ -x "$V/bin/python" ] || { echo "run '$0 setup' first (makes $V)"; exit 1; }
+exec "$V/bin/python" "$D/mcgolf.py" "$@"
