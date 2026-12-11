@@ -1,7 +1,7 @@
 ---
 id: task-ilk-checker-hash-scope
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -36,3 +36,67 @@ One rule, written once in the [ilk.py](../ilk/ilk.py) docstring ("Checks"); this
 
 **Migration:** recompute each record's old hash with the old tool, under the platform, toolchain and driver the record names. Only when it equals the recorded hash does the record get
 the new hash and versions. Everything else stays as it is, and a record with no `checks` earns nothing.
+
+## Evidence (2026-12-11)
+
+**Reached: done**, on the criteria above; what is left coarse or open is listed last. The rule is in the [ilk.py](../ilk/ilk.py) docstring
+("Checks"); `ilk checks [NAME]` prints the versions, or every definition and file under one.
+
+### What an edit voids
+
+Each row is a planted edit in [test_checks.py](../ilk/test_checks.py) (31 of them), applied to a copy of the tool.
+
+| edit to | voids | sweep memos |
+|---|---|---|
+| a new `check_<name>` | nothing; it's listed as missing | survive |
+| `check_rand` / `check_exh` / `check_pairs` | that check | survive |
+| case generation (`DIST`), comparison (`run_cell`), the native call (`cell_call`, abicall.c, a64_call.h) | rand, empty, bounded | survive |
+| empty-size rules (`empty_lines`, `cap_floors`, `run_empty`) | empty, bounded | survive |
+| law evaluation (`law_namespace`), the guarded arrays (`Arr`) | rand, empty, exh, bounded | **redone** |
+| the sweep (`run_exh`, `exh_judge`, its constants) | exh | **redone** |
+| `golden_check` | golden, pairs, and the drivers' units | survive |
+| reading `\ev` (`parse_ev`), the compiler flags | every check, and bounded | survive |
+| the build (`write_build`, generated headers), the listing gate, `judge`, `bench` | every check, not bounded | survive |
+| bounded/bounded.py, or a column's own `laws/<col>_bounded.*` | bounded | survive |
+| the listing reader, labels, printing, profile, comments, docstrings | nothing | survive |
+
+### Two holes closed on the way
+
+The old hash didn't cover `cmd_check`'s own judging (seeds, the golden count, "no case ran") or the build code (only a hand-bumped
+`GEN_VERSION`). Both are in every version now. `bounded` didn't notice an edit to its harness; now it does.
+
+### Tests
+
+- **Versions:** the 31 edits, each with the exact set it voids. They gave the same versions on Python 3.12 (tosh) and 3.14 (cake, gold).
+- **Commands:** a small package through the real `ilk check` and `ilk status`: a dummy check leaves every label as it was plus `check dummy (not run)`; changing
+  `check_rand` or `run_cell` voids only what used it; a sweep judges 0 outputs again after three unrelated edits; `build` binds nothing a new check hasn't seen.
+- **Trace:** real checks (the small package, and four columns of `common` on every tier) under a profiler: every tool function entered and data file
+  opened is under the check's version. This is the guard against a scope that's too narrow.
+
+### The ledger
+
+[migrate_checks.py](../ilk/migrate_checks.py) recomputes each record's old hash with the tool at 1cb3c84, under the platform, toolchain and driver the record names.
+
+| platform | moved | left stale |
+|---|---:|---|
+| darwin-arm64 | 113, bias's and gather's `bounded`, 8 driver units | 15 (m04core, m05core: stale before) |
+| linux-x86_64 | 102, 7 driver units | 25 (the same two packages) |
+| linux-aarch64 | 0 | all 142 passing ones: still gold's to redo |
+
+`ilk status` prints the same cell labels before and after for mayaz, dllm, common, hlike and hatom on the first two.
+Moving a record says the old checks are today's. Of the code the versions cover, only `run_exh` (its memo file is now an argument) and `exh_memo_key` changed; the loops moved from
+`cmd_check` into `check_` functions, and abicall.c's comment changed. The real runs agree (below).
+RERUN
+**When colscale's `bounded` run lands:** its records are in the old form. If `proto/ledger.json` conflicts in the merge, keep master's and run
+`python3 ilk/migrate_checks.py`. It's safe to repeat, and moves only what the old tool accepts.
+
+### Left coarse, or open
+
+- Shared build code voids every check on every tier, even an edit that only touches a GPU backend. So do the shared `Column`, `Program` and `Tier` classes.
+- A C file counts whole, comments included. The walk over-approximates: an attribute of unknown type counts for every class with that method.
+- The walk can't follow a computed name. A test forbids them in covered code, except where `judge` looks up `check_<name>`.
+- What isn't in a version: code whose result is in the cell hash (`checks.INPUTS`), and `cmd_check`'s bookkeeping around `judge`.
+- NumPy's and SciPy's versions aren't part of a record's validity, as before; they're in its toolchain pin.
+- `ilk check` still runs every check of a cell. Running only the missing or outdated ones would make a new check nearly free to roll out; that's not done.
+- Old sweep memos aren't migrated: the first sweep of each column runs once more per host.
+- `test_mcgate.py` failed with 1 error in 1 of 6 runs on gold, and in 1 of 2 runs of the unchanged old tool (`SystemExit: 2`). I didn't find the cause; the other runs passed.
