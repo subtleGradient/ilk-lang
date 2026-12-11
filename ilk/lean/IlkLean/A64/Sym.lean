@@ -454,12 +454,20 @@ theorem instAt_base_add (base : BitVec 64) (code : List (BitVec 32)) (allow : Ac
 
 theorem allowAll_eq (a : Access) : allowAll a = true := rfl
 
--- The rules that turn `Runs env G (n + 1) s Q` into one executed instruction and `Runs env G n s' Q`.
-theorem runs_rules (env : Env) (G : Access → Prop) (Q : State → Prop) :
-    (∀ n s, Runs env G (n + 1) s Q = RunsFrom env G n (stepAt env (instAt env s.pc) s) Q) ∧
-    (∀ n s', RunsFrom env G n (.ok (s', none)) Q = Runs env G n s' Q) ∧
-    (∀ n s' a, RunsFrom env G n (.ok (s', some a)) Q = (G a ∧ Runs env G n s' Q)) ∧
+-- The rules that turn `Runs env G (n + 1) s Q` into one executed instruction, its event's condition, and
+-- `Runs env G n s' Q`; and the two event predicates of a one-frame cell (Run.lean) applied to a known event.
+theorem runs_rules (env : Env) (G : Event → Prop) (Q : State → Prop) :
+    (∀ n s, Runs env G (n + 1) s Q = RunsFrom env G n s.sp (stepAt env (instAt env s.pc) s) Q) ∧
+    (∀ n sp s' acc,
+      RunsFrom env G n sp (.ok (s', acc)) Q = (G { sp := sp, spNext := s'.sp, acc := acc } ∧ Runs env G n s' Q)) ∧
     (∀ s, Runs env G 0 s Q = Q s) :=
-  ⟨fun n s ↦ by simp only [runs_succ, step_eq], fun _ _ ↦ rfl, fun _ _ _ ↦ rfl, fun s ↦ runs_zero env G s Q⟩
+  ⟨fun n s ↦ by simp only [runs_succ, step_eq], fun _ _ _ _ ↦ rfl, fun s ↦ runs_zero env G s Q⟩
+
+theorem event_rules :
+    (∀ sp spn, quietEvent { sp := sp, spNext := spn, acc := none } = True) ∧
+    (∀ F A sp spn, frameEvent F A { sp := sp, spNext := spn, acc := none } = (sp.toNat = F ∧ spn.toNat = F)) ∧
+    (∀ F A sp spn a,
+      frameEvent F A { sp := sp, spNext := spn, acc := some a } = (sp.toNat = F ∧ spn.toNat = F ∧ A a)) :=
+  ⟨quietEvent_none, frameEvent_none, frameEvent_some⟩
 
 end IlkLean.A64

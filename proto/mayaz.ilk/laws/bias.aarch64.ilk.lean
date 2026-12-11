@@ -29,7 +29,7 @@ open IlkLean.A64
 
 --@ law_aarch64: m:spec a64-call aapcs64 no-intent
 def law_aarch64 : Prop :=
-  ∀ (base : BitVec 64) (s₀ : State),
+  ∀ (base : BitVec 64) (s₀ : State) (limit : Nat),
     let bg := (s₀.xn 0).toNat
     let bl := (s₀.xn 1).toNat
     let posA := (s₀.xn 2).toNat
@@ -44,8 +44,25 @@ def law_aarch64 : Prop :=
     pre bg bl posA segA L Lq ld pos →
     pre_aarch64 bg bl posA segA L Lq ld sp →
     4 * Cell.MayazBiasAarch64.words.length ≤ (s₀.xn 30 - base).toNat →
+    -- the stack (AAPCS64 39-43): room for the frame above the thread's limit, and no buffer in the inactive region
+    stackRoom limit sp (8 * Lq) →
+    outsideStack limit sp bg (4 * (Lq * ld)) →
+    outsideStack limit sp bl (4 * (Lq * ld)) →
+    outsideStack limit sp posA (4 * L) →
+    outsideStack limit sp segA (4 * L) →
+    -- untagged pointers (AAPCS64 10, 11, 36): every address the law names has a zero top byte
+    untagged bg (4 * (Lq * ld)) →
+    untagged bl (4 * (Lq * ld)) →
+    untagged posA (4 * L) →
+    untagged segA (4 * L) →
+    untagged (sp - 8 * Lq) (8 * Lq) →
     ∃ (n : Nat) (s₁ : State) (log : List Access),
       Returns { base := base, code := Cell.MayazBiasAarch64.words, allow := allowAll } s₀ n s₁ log ∧
       footprint bg bl posA segA L Lq ld sp (8 * Lq) (loaded log) (stored log) s₀.byteAt s₁.byteAt ∧
       functional bg bl L Lq ld pos seg s₁.wordAt ∧
-      returns s₀.xn s₁.xn s₀.dn s₁.dn sp s₁.sp.toNat s₁.pc.toNat
+      returns s₀.xn s₁.xn s₀.dn s₁.dn sp s₁.sp.toNat s₁.pc.toNat ∧
+      -- the stack again: no access to the inactive region [limit, SP), and SP stays at or below every byte of the
+      -- frame while that byte is in use
+      respectsStack limit (events { base := base, code := Cell.MayazBiasAarch64.words, allow := allowAll } n s₀) ∧
+      holdsFrame (sp - 8 * Lq) sp
+        (events { base := base, code := Cell.MayazBiasAarch64.words, allow := allowAll } n s₀)
