@@ -474,7 +474,7 @@ class Driver:
     def runner_caps(self):
         try:
             r = subprocess.run(self.runner_cmd() + ["caps"], capture_output=True, text=True, timeout=300)
-            return json.loads(r.stdout) + list(self.cfg["runner"].get("extra_caps", []))
+            return json.loads(r.stdout) + list(self.h.get("extra_caps", self.cfg["runner"].get("extra_caps", [])))
         except Exception as e:  # noqa: BLE001
             self.log(f"runner caps unknown ({e}); assuming M0/R1/A1 only")
             return []
