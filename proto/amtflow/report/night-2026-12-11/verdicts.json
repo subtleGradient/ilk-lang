@@ -1,0 +1,1809 @@
+{
+ "header": {
+  "schema": "amtflow-report/1",
+  "units": {
+   "time": "tau0"
+  },
+  "prereg_sha256": "94ca1d6c37fa28021dd3227bcb7df8248ca8ace9ab4d0ec88bfa197583245a55",
+  "generated": "2026-12-11T11:33:46Z",
+  "synthetic_fraction": 0.0,
+  "sources": {}
+ },
+ "rows": [
+  {
+   "hypothesis": "H0",
+   "stratum": "M0r2000.R1.A1",
+   "verdict": "undecided",
+   "reason": "instrument_check_failed",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    192,
+    256
+   ],
+   "n_seeds": 2,
+   "controls": {
+    "chaos": true,
+    "ladder": true,
+    "swaps": true,
+    "mirror": true,
+    "seeds": false,
+    "negative_control": true
+   },
+   "ours_terms": 3,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M0r2000.R1.A1.N144.s0",
+    "n.M0r2000.R1.A1.N144.s0.chaos",
+    "n.M0r2000.R1.A1.N144.s1",
+    "n.M0r2000.R1.A1.N144.s1.chaos",
+    "n.M0r2000.R1.A1.N144.s2",
+    "n.M0r2000.R1.A1.N192.s0",
+    "n.M0r2000.R1.A1.N192.s0.chaos",
+    "n.M0r2000.R1.A1.N192.s1",
+    "n.M0r2000.R1.A1.N192.s1.chaos",
+    "n.M0r2000.R1.A1.N192.s2",
+    "n.M0r2000.R1.A1.N256.s0",
+    "n.M0r2000.R1.A1.N256.s0.chaos",
+    "n.M0r2000.R1.A1.N256.s1",
+    "p.M0r2000.R1.A1.N144.s0",
+    "p.M0r2000.R1.A1.N144.s0.chaos",
+    "p.M0r2000.R1.A1.N144.s1",
+    "p.M0r2000.R1.A1.N144.s1.chaos",
+    "p.M0r2000.R1.A1.N144.s2",
+    "p.M0r2000.R1.A1.N192.s0",
+    "p.M0r2000.R1.A1.N192.s0.chaos",
+    "p.M0r2000.R1.A1.N192.s1",
+    "p.M0r2000.R1.A1.N192.s1.chaos",
+    "p.M0r2000.R1.A1.N192.s2",
+    "p.M0r2000.R1.A1.N256.s0",
+    "p.M0r2000.R1.A1.N256.s0.chaos",
+    "p.M0r2000.R1.A1.N256.s1",
+    "p_med.M0r2000.R1.A1.N144.s0",
+    "p_med.M0r2000.R1.A1.N144.s1",
+    "p_med.M0r2000.R1.A1.N144.s2",
+    "p_med.M0r2000.R1.A1.N192.s0",
+    "p_med.M0r2000.R1.A1.N192.s1",
+    "p_med.M0r2000.R1.A1.N192.s2",
+    "p_med.M0r2000.R1.A1.N256.s0",
+    "p_med.M0r2000.R1.A1.N256.s1",
+    "p_med.M0r2000.R1.A1.N192.s0.box4.005514",
+    "p_med.M0r2000.R1.A1.N256.s0.box4.005514",
+    "p_med.M0r2000.R1.A1.N192.s0",
+    "p_med.M0r2000.R1.A1.N192.s1",
+    "p_med.M0r2000.R1.A1.N192.s2",
+    "p_med.M0r2000.R1.A1.N256.s0",
+    "p_med.M0r2000.R1.A1.N256.s1",
+    "p_med.M0r2000.R1.A1.N256.s2"
+   ],
+   "detail": "mirror residual at t = 0: ['Gc@N192 (t = 0 residual 0.00104 > 1e-3)', 'dmin@N192 (t = 0 residual 0.00125 > 1e-3)']",
+   "readings": {
+    "prereg": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual at t = 0: ['Gc@N192 (t = 0 residual 0.00104 > 1e-3)', 'dmin@N192 (t = 0 residual 0.00125 > 1e-3)']"
+    },
+    "a005": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual at t = 0: ['Gc@N192 (t = 0 residual 0.00104 > 1e-3)', 'dmin@N192 (t = 0 residual 0.00125 > 1e-3)']"
+    },
+    "a007": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual at t = 0: ['Gc@N192 (t = 0 residual 0.00104 > 1e-3)', 'dmin@N192 (t = 0 residual 0.00125 > 1e-3)']"
+    }
+   },
+   "exploratory": false,
+   "only_thanks_to_a007": false
+  },
+  {
+   "hypothesis": "H1a",
+   "stratum": "M0r2000.R1.A1",
+   "verdict": "undecided",
+   "reason": "instrument_check_failed",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    192,
+    256
+   ],
+   "n_seeds": 2,
+   "controls": {
+    "chaos": true,
+    "ladder": true,
+    "swaps": true,
+    "mirror": true,
+    "seeds": false,
+    "negative_control": true
+   },
+   "ours_terms": 3,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M0r2000.R1.A1.N144.s0",
+    "n.M0r2000.R1.A1.N144.s0.chaos",
+    "n.M0r2000.R1.A1.N144.s1",
+    "n.M0r2000.R1.A1.N144.s1.chaos",
+    "n.M0r2000.R1.A1.N144.s2",
+    "n.M0r2000.R1.A1.N192.s0",
+    "n.M0r2000.R1.A1.N192.s0.chaos",
+    "n.M0r2000.R1.A1.N192.s1",
+    "n.M0r2000.R1.A1.N192.s1.chaos",
+    "n.M0r2000.R1.A1.N192.s2",
+    "n.M0r2000.R1.A1.N256.s0",
+    "n.M0r2000.R1.A1.N256.s0.chaos",
+    "n.M0r2000.R1.A1.N256.s1",
+    "p.M0r2000.R1.A1.N144.s0",
+    "p.M0r2000.R1.A1.N144.s0.chaos",
+    "p.M0r2000.R1.A1.N144.s1",
+    "p.M0r2000.R1.A1.N144.s1.chaos",
+    "p.M0r2000.R1.A1.N144.s2",
+    "p.M0r2000.R1.A1.N192.s0",
+    "p.M0r2000.R1.A1.N192.s0.chaos",
+    "p.M0r2000.R1.A1.N192.s1",
+    "p.M0r2000.R1.A1.N192.s1.chaos",
+    "p.M0r2000.R1.A1.N192.s2",
+    "p.M0r2000.R1.A1.N256.s0",
+    "p.M0r2000.R1.A1.N256.s0.chaos",
+    "p.M0r2000.R1.A1.N256.s1",
+    "p_med.M0r2000.R1.A1.N144.s0",
+    "p_med.M0r2000.R1.A1.N144.s1",
+    "p_med.M0r2000.R1.A1.N144.s2",
+    "p_med.M0r2000.R1.A1.N192.s0",
+    "p_med.M0r2000.R1.A1.N192.s1",
+    "p_med.M0r2000.R1.A1.N192.s2",
+    "p_med.M0r2000.R1.A1.N256.s0",
+    "p_med.M0r2000.R1.A1.N256.s1",
+    "p_med.M0r2000.R1.A1.N192.s0.box4.005514",
+    "p_med.M0r2000.R1.A1.N256.s0.box4.005514",
+    "p_med.M0r2000.R1.A1.N192.s0",
+    "p_med.M0r2000.R1.A1.N192.s1",
+    "p_med.M0r2000.R1.A1.N192.s2",
+    "p_med.M0r2000.R1.A1.N256.s0",
+    "p_med.M0r2000.R1.A1.N256.s1",
+    "p_med.M0r2000.R1.A1.N256.s2"
+   ],
+   "detail": "mirror residual at t = 0: ['Gc@N192 (t = 0 residual 0.00104 > 1e-3)', 'dmin@N192 (t = 0 residual 0.00125 > 1e-3)']",
+   "readings": {
+    "prereg": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual at t = 0: ['Gc@N192 (t = 0 residual 0.00104 > 1e-3)', 'dmin@N192 (t = 0 residual 0.00125 > 1e-3)']"
+    },
+    "a005": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual at t = 0: ['Gc@N192 (t = 0 residual 0.00104 > 1e-3)', 'dmin@N192 (t = 0 residual 0.00125 > 1e-3)']"
+    },
+    "a007": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual at t = 0: ['Gc@N192 (t = 0 residual 0.00104 > 1e-3)', 'dmin@N192 (t = 0 residual 0.00125 > 1e-3)']"
+    }
+   },
+   "exploratory": false,
+   "only_thanks_to_a007": false
+  },
+  {
+   "hypothesis": "H1c",
+   "stratum": "M0r2000.R1.A1",
+   "verdict": "undecided",
+   "reason": "instrument_check_failed",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    192,
+    256
+   ],
+   "n_seeds": 2,
+   "controls": {
+    "chaos": true,
+    "ladder": true,
+    "swaps": true,
+    "mirror": true,
+    "seeds": false,
+    "negative_control": true
+   },
+   "ours_terms": 3,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M0r2000.R1.A1.N144.s0",
+    "n.M0r2000.R1.A1.N144.s0.chaos",
+    "n.M0r2000.R1.A1.N144.s1",
+    "n.M0r2000.R1.A1.N144.s1.chaos",
+    "n.M0r2000.R1.A1.N144.s2",
+    "n.M0r2000.R1.A1.N192.s0",
+    "n.M0r2000.R1.A1.N192.s0.chaos",
+    "n.M0r2000.R1.A1.N192.s1",
+    "n.M0r2000.R1.A1.N192.s1.chaos",
+    "n.M0r2000.R1.A1.N192.s2",
+    "n.M0r2000.R1.A1.N256.s0",
+    "n.M0r2000.R1.A1.N256.s0.chaos",
+    "n.M0r2000.R1.A1.N256.s1",
+    "p.M0r2000.R1.A1.N144.s0",
+    "p.M0r2000.R1.A1.N144.s0.chaos",
+    "p.M0r2000.R1.A1.N144.s1",
+    "p.M0r2000.R1.A1.N144.s1.chaos",
+    "p.M0r2000.R1.A1.N144.s2",
+    "p.M0r2000.R1.A1.N192.s0",
+    "p.M0r2000.R1.A1.N192.s0.chaos",
+    "p.M0r2000.R1.A1.N192.s1",
+    "p.M0r2000.R1.A1.N192.s1.chaos",
+    "p.M0r2000.R1.A1.N192.s2",
+    "p.M0r2000.R1.A1.N256.s0",
+    "p.M0r2000.R1.A1.N256.s0.chaos",
+    "p.M0r2000.R1.A1.N256.s1",
+    "p_med.M0r2000.R1.A1.N144.s0",
+    "p_med.M0r2000.R1.A1.N144.s1",
+    "p_med.M0r2000.R1.A1.N144.s2",
+    "p_med.M0r2000.R1.A1.N192.s0",
+    "p_med.M0r2000.R1.A1.N192.s1",
+    "p_med.M0r2000.R1.A1.N192.s2",
+    "p_med.M0r2000.R1.A1.N256.s0",
+    "p_med.M0r2000.R1.A1.N256.s1",
+    "p_med.M0r2000.R1.A1.N192.s0.box4.005514",
+    "p_med.M0r2000.R1.A1.N256.s0.box4.005514",
+    "p_med.M0r2000.R1.A1.N192.s0",
+    "p_med.M0r2000.R1.A1.N192.s1",
+    "p_med.M0r2000.R1.A1.N192.s2",
+    "p_med.M0r2000.R1.A1.N256.s0",
+    "p_med.M0r2000.R1.A1.N256.s1",
+    "p_med.M0r2000.R1.A1.N256.s2"
+   ],
+   "detail": "mirror residual at t = 0: ['Gc@N192 (t = 0 residual 0.00104 > 1e-3)', 'dmin@N192 (t = 0 residual 0.00125 > 1e-3)']",
+   "readings": {
+    "prereg": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual at t = 0: ['Gc@N192 (t = 0 residual 0.00104 > 1e-3)', 'dmin@N192 (t = 0 residual 0.00125 > 1e-3)']"
+    },
+    "a005": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual at t = 0: ['Gc@N192 (t = 0 residual 0.00104 > 1e-3)', 'dmin@N192 (t = 0 residual 0.00125 > 1e-3)']"
+    },
+    "a007": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual at t = 0: ['Gc@N192 (t = 0 residual 0.00104 > 1e-3)', 'dmin@N192 (t = 0 residual 0.00125 > 1e-3)']"
+    }
+   },
+   "exploratory": false,
+   "only_thanks_to_a007": false
+  },
+  {
+   "hypothesis": "H1b",
+   "stratum": "M0r2000.R1.A1",
+   "verdict": "undecided",
+   "reason": "controls_incomplete",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    192,
+    256
+   ],
+   "n_seeds": 2,
+   "controls": {
+    "chaos": true,
+    "ladder": true,
+    "swaps": true,
+    "mirror": true,
+    "seeds": false,
+    "negative_control": true
+   },
+   "ours_terms": 3,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004"
+   ],
+   "synthetic": false,
+   "runs": [
+    "b_eb.M0r2000.R1.A1.N144.s1",
+    "b_eb.M0r2000.R1.A1.N192.s1",
+    "b_gk.M0r2000.R1.A1.N144.s1",
+    "b_gk.M0r2000.R1.A1.N192.s1",
+    "b_obl.M0r2000.R1.A1.N144.s1",
+    "b_obl.M0r2000.R1.A1.N192.s1",
+    "b_quad.M0r2000.R1.A1.N144.s1",
+    "b_quad.M0r2000.R1.A1.N192.s1",
+    "b_rope.M0r2000.R1.A1.N144.s1",
+    "b_rope.M0r2000.R1.A1.N192.s1",
+    "d2.M0r2000.R1.A1.N216.s0.box6",
+    "ddd.M0r2000.R1.A1.N144.s1",
+    "ddd.M0r2000.R1.A1.N192.s1",
+    "ddd.M0r2000.R1.A1.N256.s1",
+    "he4.M0r2000.R1.A1.N216.s0.box6",
+    "n.M0r2000.R1.A1.N144.s0",
+    "n.M0r2000.R1.A1.N144.s1",
+    "n.M0r2000.R1.A1.N144.s2",
+    "n.M0r2000.R1.A1.N192.s0",
+    "n.M0r2000.R1.A1.N192.s1",
+    "n.M0r2000.R1.A1.N192.s2",
+    "n.M0r2000.R1.A1.N256.s0",
+    "n.M0r2000.R1.A1.N256.s1",
+    "p.M0r2000.R1.A1.N144.s0",
+    "p.M0r2000.R1.A1.N144.s1",
+    "p.M0r2000.R1.A1.N144.s2",
+    "p.M0r2000.R1.A1.N192.s0",
+    "p.M0r2000.R1.A1.N192.s1",
+    "p.M0r2000.R1.A1.N192.s2",
+    "p.M0r2000.R1.A1.N256.s0",
+    "p.M0r2000.R1.A1.N256.s1",
+    "p_med.M0r2000.R1.A1.N144.s0",
+    "p_med.M0r2000.R1.A1.N144.s1",
+    "p_med.M0r2000.R1.A1.N144.s2",
+    "p_med.M0r2000.R1.A1.N192.s0",
+    "p_med.M0r2000.R1.A1.N192.s1",
+    "p_med.M0r2000.R1.A1.N192.s2",
+    "p_med.M0r2000.R1.A1.N256.s0",
+    "p_med.M0r2000.R1.A1.N256.s1",
+    "p_med.M0r2000.R1.A1.N256.s2",
+    "pi8.M0r2000.R1.A1.N144.s1",
+    "pi8.M0r2000.R1.A1.N192.s1",
+    "pi8.M0r2000.R1.A1.N256.s1",
+    "ring1.M0r2000.R1.A1.N144.s1",
+    "ring1.M0r2000.R1.A1.N192.s1",
+    "ring3.M0r2000.R1.A1.N144.s1",
+    "ring3.M0r2000.R1.A1.N192.s1",
+    "tref_x1.M0r2000.R1.A1.N144.s1",
+    "tref_x1.M0r2000.R1.A1.N192.s1",
+    "udd_lobe.M0r2000.R1.A1.N144.s1",
+    "udd_lobe.M0r2000.R1.A1.N192.s1",
+    "udd_lobe.M0r2000.R1.A1.N256.s1",
+    "uud_lobe.M0r2000.R1.A1.N144.s1",
+    "uud_lobe.M0r2000.R1.A1.N192.s1",
+    "uud_lobe.M0r2000.R1.A1.N256.s1",
+    "uuu.M0r2000.R1.A1.N144.s1",
+    "uuu.M0r2000.R1.A1.N192.s1",
+    "uuu.M0r2000.R1.A1.N256.s1"
+   ],
+   "without_merged_at_start": {
+    "excluded": [
+     "ddd",
+     "uuu"
+    ],
+    "verdict": "undecided",
+    "reason": "controls_incomplete",
+    "value": null,
+    "note": "for information: the frozen rule (all combinations) decides the cell"
+   }
+  },
+  {
+   "hypothesis": "H0",
+   "stratum": "M0r2000.R2.A1",
+   "verdict": "undecided",
+   "reason": "instrument_check_failed",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    144
+   ],
+   "n_seeds": 3,
+   "controls": {
+    "chaos": true,
+    "ladder": false,
+    "swaps": false,
+    "mirror": true,
+    "seeds": true,
+    "negative_control": true
+   },
+   "ours_terms": 3,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M0r2000.R2.A1.N144.s0",
+    "n.M0r2000.R2.A1.N144.s0.chaos",
+    "n.M0r2000.R2.A1.N144.s1",
+    "n.M0r2000.R2.A1.N144.s1.chaos",
+    "n.M0r2000.R2.A1.N144.s2",
+    "p.M0r2000.R2.A1.N144.s0",
+    "p.M0r2000.R2.A1.N144.s0.chaos",
+    "p.M0r2000.R2.A1.N144.s1",
+    "p.M0r2000.R2.A1.N144.s1.chaos",
+    "p.M0r2000.R2.A1.N144.s2",
+    "p_med.M0r2000.R2.A1.N144.s0",
+    "p_med.M0r2000.R2.A1.N144.s1",
+    "p_med.M0r2000.R2.A1.N144.s2",
+    "p_med.M0r2000.R2.A1.N144.s0.box4.005514",
+    "p_med.M0r2000.R2.A1.N144.s0",
+    "p_med.M0r2000.R2.A1.N144.s1",
+    "p_med.M0r2000.R2.A1.N144.s2"
+   ],
+   "detail": "mirror residual grows faster than the chaos control: ['H@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 1; no minimum size in the frozen rule)']",
+   "readings": {
+    "prereg": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['H@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 1; no minimum size in the frozen rule)']"
+    },
+    "a005": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['H@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 1; no minimum size in the frozen rule)']"
+    },
+    "a007": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['H@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 1; no minimum size in the frozen rule)']"
+    }
+   },
+   "exploratory": false,
+   "only_thanks_to_a007": false
+  },
+  {
+   "hypothesis": "H1a",
+   "stratum": "M0r2000.R2.A1",
+   "verdict": "undecided",
+   "reason": "instrument_check_failed",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    144
+   ],
+   "n_seeds": 3,
+   "controls": {
+    "chaos": true,
+    "ladder": false,
+    "swaps": false,
+    "mirror": true,
+    "seeds": true,
+    "negative_control": true
+   },
+   "ours_terms": 3,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M0r2000.R2.A1.N144.s0",
+    "n.M0r2000.R2.A1.N144.s0.chaos",
+    "n.M0r2000.R2.A1.N144.s1",
+    "n.M0r2000.R2.A1.N144.s1.chaos",
+    "n.M0r2000.R2.A1.N144.s2",
+    "p.M0r2000.R2.A1.N144.s0",
+    "p.M0r2000.R2.A1.N144.s0.chaos",
+    "p.M0r2000.R2.A1.N144.s1",
+    "p.M0r2000.R2.A1.N144.s1.chaos",
+    "p.M0r2000.R2.A1.N144.s2",
+    "p_med.M0r2000.R2.A1.N144.s0",
+    "p_med.M0r2000.R2.A1.N144.s1",
+    "p_med.M0r2000.R2.A1.N144.s2",
+    "p_med.M0r2000.R2.A1.N144.s0.box4.005514",
+    "p_med.M0r2000.R2.A1.N144.s0",
+    "p_med.M0r2000.R2.A1.N144.s1",
+    "p_med.M0r2000.R2.A1.N144.s2"
+   ],
+   "detail": "mirror residual grows faster than the chaos control: ['H@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 1; no minimum size in the frozen rule)']",
+   "readings": {
+    "prereg": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['H@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 1; no minimum size in the frozen rule)']"
+    },
+    "a005": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['H@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 1; no minimum size in the frozen rule)']"
+    },
+    "a007": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['H@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 1; no minimum size in the frozen rule)']"
+    }
+   },
+   "exploratory": false,
+   "only_thanks_to_a007": false
+  },
+  {
+   "hypothesis": "H1c",
+   "stratum": "M0r2000.R2.A1",
+   "verdict": "undecided",
+   "reason": "instrument_check_failed",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    144
+   ],
+   "n_seeds": 3,
+   "controls": {
+    "chaos": true,
+    "ladder": false,
+    "swaps": false,
+    "mirror": true,
+    "seeds": true,
+    "negative_control": true
+   },
+   "ours_terms": 3,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M0r2000.R2.A1.N144.s0",
+    "n.M0r2000.R2.A1.N144.s0.chaos",
+    "n.M0r2000.R2.A1.N144.s1",
+    "n.M0r2000.R2.A1.N144.s1.chaos",
+    "n.M0r2000.R2.A1.N144.s2",
+    "p.M0r2000.R2.A1.N144.s0",
+    "p.M0r2000.R2.A1.N144.s0.chaos",
+    "p.M0r2000.R2.A1.N144.s1",
+    "p.M0r2000.R2.A1.N144.s1.chaos",
+    "p.M0r2000.R2.A1.N144.s2",
+    "p_med.M0r2000.R2.A1.N144.s0",
+    "p_med.M0r2000.R2.A1.N144.s1",
+    "p_med.M0r2000.R2.A1.N144.s2",
+    "p_med.M0r2000.R2.A1.N144.s0.box4.005514",
+    "p_med.M0r2000.R2.A1.N144.s0",
+    "p_med.M0r2000.R2.A1.N144.s1",
+    "p_med.M0r2000.R2.A1.N144.s2"
+   ],
+   "detail": "mirror residual grows faster than the chaos control: ['H@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 1; no minimum size in the frozen rule)']",
+   "readings": {
+    "prereg": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['H@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 1; no minimum size in the frozen rule)']"
+    },
+    "a005": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['H@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 1; no minimum size in the frozen rule)']"
+    },
+    "a007": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['H@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 1; no minimum size in the frozen rule)']"
+    }
+   },
+   "exploratory": false,
+   "only_thanks_to_a007": false
+  },
+  {
+   "hypothesis": "H1b",
+   "stratum": "M0r2000.R2.A1",
+   "verdict": "undecided",
+   "reason": "not_run",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    144,
+    192
+   ],
+   "n_seeds": 3,
+   "controls": {
+    "chaos": true,
+    "ladder": false,
+    "swaps": false,
+    "mirror": true,
+    "seeds": true,
+    "negative_control": true
+   },
+   "ours_terms": 3,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M0r2000.R2.A1.N144.s0",
+    "n.M0r2000.R2.A1.N144.s1",
+    "n.M0r2000.R2.A1.N144.s2",
+    "p.M0r2000.R2.A1.N144.s0",
+    "p.M0r2000.R2.A1.N144.s1",
+    "p.M0r2000.R2.A1.N144.s2",
+    "p.M0r2000.R2.A1.N192.s0",
+    "p_med.M0r2000.R2.A1.N144.s0",
+    "p_med.M0r2000.R2.A1.N144.s1",
+    "p_med.M0r2000.R2.A1.N144.s2"
+   ],
+   "without_merged_at_start": {
+    "excluded": [],
+    "verdict": "undecided",
+    "reason": "not_run",
+    "value": null,
+    "note": "for information: the frozen rule (all combinations) decides the cell"
+   }
+  },
+  {
+   "hypothesis": "H0",
+   "stratum": "M0r500.R1.A1",
+   "verdict": "undecided",
+   "reason": "instrument_check_failed",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    144,
+    256
+   ],
+   "n_seeds": 1,
+   "controls": {
+    "chaos": true,
+    "ladder": false,
+    "swaps": false,
+    "mirror": true,
+    "seeds": false,
+    "negative_control": false
+   },
+   "ours_terms": 3,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M0r500.R1.A1.N144.s0",
+    "n.M0r500.R1.A1.N144.s0.chaos",
+    "n.M0r500.R1.A1.N144.s1",
+    "n.M0r500.R1.A1.N144.s1.chaos",
+    "n.M0r500.R1.A1.N144.s2",
+    "n.M0r500.R1.A1.N256.s0",
+    "n.M0r500.R1.A1.N256.s0.chaos",
+    "p.M0r500.R1.A1.N144.s0",
+    "p.M0r500.R1.A1.N144.s0.chaos",
+    "p.M0r500.R1.A1.N144.s1",
+    "p.M0r500.R1.A1.N144.s1.chaos",
+    "p.M0r500.R1.A1.N144.s2",
+    "p.M0r500.R1.A1.N256.s0",
+    "p.M0r500.R1.A1.N256.s0.chaos",
+    "p_med.M0r500.R1.A1.N144.s0",
+    "p_med.M0r500.R1.A1.N144.s1",
+    "p_med.M0r500.R1.A1.N144.s2",
+    "p_med.M0r500.R1.A1.N144.s0.box4.005514"
+   ],
+   "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'smax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 0.8; no minimum size in the frozen rule)', 'eps@N144 (residual max 6e-07; no minimum size in the frozen rule)']",
+   "readings": {
+    "prereg": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'smax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 0.8; no minimum size in the frozen rule)', 'eps@N144 (residual max 6e-07; no minimum size in the frozen rule)']"
+    },
+    "a005": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'smax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 0.8; no minimum size in the frozen rule)', 'eps@N144 (residual max 6e-07; no minimum size in the frozen rule)']"
+    },
+    "a007": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'smax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 0.8; no minimum size in the frozen rule)', 'eps@N144 (residual max 6e-07; no minimum size in the frozen rule)']"
+    }
+   },
+   "exploratory": false,
+   "only_thanks_to_a007": false
+  },
+  {
+   "hypothesis": "H1a",
+   "stratum": "M0r500.R1.A1",
+   "verdict": "undecided",
+   "reason": "instrument_check_failed",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    144,
+    256
+   ],
+   "n_seeds": 1,
+   "controls": {
+    "chaos": true,
+    "ladder": false,
+    "swaps": false,
+    "mirror": true,
+    "seeds": false,
+    "negative_control": false
+   },
+   "ours_terms": 3,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M0r500.R1.A1.N144.s0",
+    "n.M0r500.R1.A1.N144.s0.chaos",
+    "n.M0r500.R1.A1.N144.s1",
+    "n.M0r500.R1.A1.N144.s1.chaos",
+    "n.M0r500.R1.A1.N144.s2",
+    "n.M0r500.R1.A1.N256.s0",
+    "n.M0r500.R1.A1.N256.s0.chaos",
+    "p.M0r500.R1.A1.N144.s0",
+    "p.M0r500.R1.A1.N144.s0.chaos",
+    "p.M0r500.R1.A1.N144.s1",
+    "p.M0r500.R1.A1.N144.s1.chaos",
+    "p.M0r500.R1.A1.N144.s2",
+    "p.M0r500.R1.A1.N256.s0",
+    "p.M0r500.R1.A1.N256.s0.chaos",
+    "p_med.M0r500.R1.A1.N144.s0",
+    "p_med.M0r500.R1.A1.N144.s1",
+    "p_med.M0r500.R1.A1.N144.s2",
+    "p_med.M0r500.R1.A1.N144.s0.box4.005514"
+   ],
+   "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'smax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 0.8; no minimum size in the frozen rule)', 'eps@N144 (residual max 6e-07; no minimum size in the frozen rule)']",
+   "readings": {
+    "prereg": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'smax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 0.8; no minimum size in the frozen rule)', 'eps@N144 (residual max 6e-07; no minimum size in the frozen rule)']"
+    },
+    "a005": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'smax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 0.8; no minimum size in the frozen rule)', 'eps@N144 (residual max 6e-07; no minimum size in the frozen rule)']"
+    },
+    "a007": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'smax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 0.8; no minimum size in the frozen rule)', 'eps@N144 (residual max 6e-07; no minimum size in the frozen rule)']"
+    }
+   },
+   "exploratory": false,
+   "only_thanks_to_a007": false
+  },
+  {
+   "hypothesis": "H1c",
+   "stratum": "M0r500.R1.A1",
+   "verdict": "undecided",
+   "reason": "instrument_check_failed",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    144,
+    256
+   ],
+   "n_seeds": 1,
+   "controls": {
+    "chaos": true,
+    "ladder": false,
+    "swaps": false,
+    "mirror": true,
+    "seeds": false,
+    "negative_control": false
+   },
+   "ours_terms": 3,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M0r500.R1.A1.N144.s0",
+    "n.M0r500.R1.A1.N144.s0.chaos",
+    "n.M0r500.R1.A1.N144.s1",
+    "n.M0r500.R1.A1.N144.s1.chaos",
+    "n.M0r500.R1.A1.N144.s2",
+    "n.M0r500.R1.A1.N256.s0",
+    "n.M0r500.R1.A1.N256.s0.chaos",
+    "p.M0r500.R1.A1.N144.s0",
+    "p.M0r500.R1.A1.N144.s0.chaos",
+    "p.M0r500.R1.A1.N144.s1",
+    "p.M0r500.R1.A1.N144.s1.chaos",
+    "p.M0r500.R1.A1.N144.s2",
+    "p.M0r500.R1.A1.N256.s0",
+    "p.M0r500.R1.A1.N256.s0.chaos",
+    "p_med.M0r500.R1.A1.N144.s0",
+    "p_med.M0r500.R1.A1.N144.s1",
+    "p_med.M0r500.R1.A1.N144.s2",
+    "p_med.M0r500.R1.A1.N144.s0.box4.005514"
+   ],
+   "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'smax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 0.8; no minimum size in the frozen rule)', 'eps@N144 (residual max 6e-07; no minimum size in the frozen rule)']",
+   "readings": {
+    "prereg": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'smax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 0.8; no minimum size in the frozen rule)', 'eps@N144 (residual max 6e-07; no minimum size in the frozen rule)']"
+    },
+    "a005": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'smax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 0.8; no minimum size in the frozen rule)', 'eps@N144 (residual max 6e-07; no minimum size in the frozen rule)']"
+    },
+    "a007": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'smax@N144 (residual max 2e-06; no minimum size in the frozen rule)', 'Gc@N144 (residual max 0.8; no minimum size in the frozen rule)', 'eps@N144 (residual max 6e-07; no minimum size in the frozen rule)']"
+    }
+   },
+   "exploratory": false,
+   "only_thanks_to_a007": false
+  },
+  {
+   "hypothesis": "H1b",
+   "stratum": "M0r500.R1.A1",
+   "verdict": "undecided",
+   "reason": "not_run",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    192,
+    256
+   ],
+   "n_seeds": 1,
+   "controls": {
+    "chaos": true,
+    "ladder": false,
+    "swaps": false,
+    "mirror": true,
+    "seeds": false,
+    "negative_control": false
+   },
+   "ours_terms": 3,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M0r500.R1.A1.N144.s0",
+    "n.M0r500.R1.A1.N144.s1",
+    "n.M0r500.R1.A1.N144.s2",
+    "n.M0r500.R1.A1.N256.s0",
+    "p.M0r500.R1.A1.N144.s0",
+    "p.M0r500.R1.A1.N144.s1",
+    "p.M0r500.R1.A1.N144.s2",
+    "p.M0r500.R1.A1.N192.s0",
+    "p.M0r500.R1.A1.N256.s0",
+    "p_med.M0r500.R1.A1.N144.s0",
+    "p_med.M0r500.R1.A1.N144.s1",
+    "p_med.M0r500.R1.A1.N144.s2"
+   ],
+   "without_merged_at_start": {
+    "excluded": [],
+    "verdict": "undecided",
+    "reason": "not_run",
+    "value": null,
+    "note": "for information: the frozen rule (all combinations) decides the cell"
+   }
+  },
+  {
+   "hypothesis": "H0",
+   "stratum": "M2b.R1.A1",
+   "verdict": "undecided",
+   "reason": "negative_control_failed",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    144
+   ],
+   "n_seeds": 3,
+   "controls": {
+    "chaos": true,
+    "ladder": false,
+    "swaps": false,
+    "mirror": false,
+    "seeds": true,
+    "negative_control": true
+   },
+   "ours_terms": 2,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M2b.R1.A1.N144.s0",
+    "n.M2b.R1.A1.N144.s0.chaos",
+    "n.M2b.R1.A1.N144.s1",
+    "n.M2b.R1.A1.N144.s1.chaos",
+    "n.M2b.R1.A1.N144.s2",
+    "p.M2b.R1.A1.N144.s0",
+    "p.M2b.R1.A1.N144.s0.chaos",
+    "p.M2b.R1.A1.N144.s1",
+    "p.M2b.R1.A1.N144.s1.chaos",
+    "p.M2b.R1.A1.N144.s2",
+    "p_med.M2b.R1.A1.N144.s0",
+    "p_med.M2b.R1.A1.N144.s1",
+    "p_med.M2b.R1.A1.N144.s2",
+    "p_med.M2b.R1.A1.N144.s0",
+    "p_med.M2b.R1.A1.N144.s1",
+    "p_med.M2b.R1.A1.N144.s2"
+   ],
+   "detail": null,
+   "readings": {
+    "prereg": {
+     "verdict": "undecided",
+     "reason": "negative_control_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": null
+    },
+    "a005": {
+     "verdict": "undecided",
+     "reason": "negative_control_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "scaled-box p_med, D_sh in fm: None"
+    },
+    "a007": {
+     "verdict": "undecided",
+     "reason": "negative_control_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "scaled-box p_med, D_sh in the knot's own units: None"
+    }
+   },
+   "exploratory": false,
+   "only_thanks_to_a007": false
+  },
+  {
+   "hypothesis": "H1a",
+   "stratum": "M2b.R1.A1",
+   "verdict": "undecided",
+   "reason": "negative_control_failed",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    144
+   ],
+   "n_seeds": 3,
+   "controls": {
+    "chaos": true,
+    "ladder": false,
+    "swaps": false,
+    "mirror": false,
+    "seeds": true,
+    "negative_control": true
+   },
+   "ours_terms": 2,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M2b.R1.A1.N144.s0",
+    "n.M2b.R1.A1.N144.s0.chaos",
+    "n.M2b.R1.A1.N144.s1",
+    "n.M2b.R1.A1.N144.s1.chaos",
+    "n.M2b.R1.A1.N144.s2",
+    "p.M2b.R1.A1.N144.s0",
+    "p.M2b.R1.A1.N144.s0.chaos",
+    "p.M2b.R1.A1.N144.s1",
+    "p.M2b.R1.A1.N144.s1.chaos",
+    "p.M2b.R1.A1.N144.s2",
+    "p_med.M2b.R1.A1.N144.s0",
+    "p_med.M2b.R1.A1.N144.s1",
+    "p_med.M2b.R1.A1.N144.s2",
+    "p_med.M2b.R1.A1.N144.s0",
+    "p_med.M2b.R1.A1.N144.s1",
+    "p_med.M2b.R1.A1.N144.s2"
+   ],
+   "detail": null,
+   "readings": {
+    "prereg": {
+     "verdict": "undecided",
+     "reason": "negative_control_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": null
+    },
+    "a005": {
+     "verdict": "undecided",
+     "reason": "negative_control_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "scaled-box p_med, D_sh in fm: None"
+    },
+    "a007": {
+     "verdict": "undecided",
+     "reason": "negative_control_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "scaled-box p_med, D_sh in the knot's own units: None"
+    }
+   },
+   "exploratory": false,
+   "only_thanks_to_a007": false
+  },
+  {
+   "hypothesis": "H1c",
+   "stratum": "M2b.R1.A1",
+   "verdict": "undecided",
+   "reason": "negative_control_failed",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    144
+   ],
+   "n_seeds": 3,
+   "controls": {
+    "chaos": true,
+    "ladder": false,
+    "swaps": false,
+    "mirror": false,
+    "seeds": true,
+    "negative_control": true
+   },
+   "ours_terms": 2,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M2b.R1.A1.N144.s0",
+    "n.M2b.R1.A1.N144.s0.chaos",
+    "n.M2b.R1.A1.N144.s1",
+    "n.M2b.R1.A1.N144.s1.chaos",
+    "n.M2b.R1.A1.N144.s2",
+    "p.M2b.R1.A1.N144.s0",
+    "p.M2b.R1.A1.N144.s0.chaos",
+    "p.M2b.R1.A1.N144.s1",
+    "p.M2b.R1.A1.N144.s1.chaos",
+    "p.M2b.R1.A1.N144.s2",
+    "p_med.M2b.R1.A1.N144.s0",
+    "p_med.M2b.R1.A1.N144.s1",
+    "p_med.M2b.R1.A1.N144.s2",
+    "p_med.M2b.R1.A1.N144.s0",
+    "p_med.M2b.R1.A1.N144.s1",
+    "p_med.M2b.R1.A1.N144.s2"
+   ],
+   "detail": null,
+   "readings": {
+    "prereg": {
+     "verdict": "undecided",
+     "reason": "negative_control_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": null
+    },
+    "a005": {
+     "verdict": "undecided",
+     "reason": "negative_control_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "scaled-box p_med, D_sh in fm: None"
+    },
+    "a007": {
+     "verdict": "undecided",
+     "reason": "negative_control_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "scaled-box p_med, D_sh in the knot's own units: None"
+    }
+   },
+   "exploratory": false,
+   "only_thanks_to_a007": false
+  },
+  {
+   "hypothesis": "H1b",
+   "stratum": "M2b.R1.A1",
+   "verdict": "undecided",
+   "reason": "not_run",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    144
+   ],
+   "n_seeds": 3,
+   "controls": {
+    "chaos": true,
+    "ladder": false,
+    "swaps": false,
+    "mirror": false,
+    "seeds": true,
+    "negative_control": true
+   },
+   "ours_terms": 2,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M2b.R1.A1.N144.s0",
+    "n.M2b.R1.A1.N144.s1",
+    "n.M2b.R1.A1.N144.s2",
+    "p.M2b.R1.A1.N144.s0",
+    "p.M2b.R1.A1.N144.s1",
+    "p.M2b.R1.A1.N144.s2",
+    "p_med.M2b.R1.A1.N144.s0",
+    "p_med.M2b.R1.A1.N144.s1",
+    "p_med.M2b.R1.A1.N144.s2"
+   ],
+   "without_merged_at_start": {
+    "excluded": [],
+    "verdict": "undecided",
+    "reason": "not_run",
+    "value": null,
+    "note": "for information: the frozen rule (all combinations) decides the cell"
+   }
+  },
+  {
+   "hypothesis": "H0",
+   "stratum": "M3e.R1.A2",
+   "verdict": "undecided",
+   "reason": "instrument_check_failed",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    144,
+    192
+   ],
+   "n_seeds": 1,
+   "controls": {
+    "chaos": false,
+    "ladder": false,
+    "swaps": false,
+    "mirror": true,
+    "seeds": false,
+    "negative_control": false
+   },
+   "ours_terms": 3,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004",
+    "A-005",
+    "A-006"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M3e.R1.A2.N144.s0",
+    "n.M3e.R1.A2.N144.s0.chaos",
+    "n.M3e.R1.A2.N192.s0",
+    "p.M3e.R1.A2.N144.s0",
+    "p.M3e.R1.A2.N144.s0.chaos",
+    "p.M3e.R1.A2.N192.s0",
+    "p_med.M3e.R1.A2.N144.s0"
+   ],
+   "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 7e-07; no minimum size in the frozen rule)']",
+   "readings": {
+    "prereg": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 7e-07; no minimum size in the frozen rule)']"
+    },
+    "a005": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 7e-07; no minimum size in the frozen rule)']"
+    },
+    "a007": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 7e-07; no minimum size in the frozen rule)']"
+    }
+   },
+   "exploratory": false,
+   "only_thanks_to_a007": false
+  },
+  {
+   "hypothesis": "H1a",
+   "stratum": "M3e.R1.A2",
+   "verdict": "undecided",
+   "reason": "instrument_check_failed",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    144,
+    192
+   ],
+   "n_seeds": 1,
+   "controls": {
+    "chaos": false,
+    "ladder": false,
+    "swaps": false,
+    "mirror": true,
+    "seeds": false,
+    "negative_control": false
+   },
+   "ours_terms": 3,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004",
+    "A-005",
+    "A-006"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M3e.R1.A2.N144.s0",
+    "n.M3e.R1.A2.N144.s0.chaos",
+    "n.M3e.R1.A2.N192.s0",
+    "p.M3e.R1.A2.N144.s0",
+    "p.M3e.R1.A2.N144.s0.chaos",
+    "p.M3e.R1.A2.N192.s0",
+    "p_med.M3e.R1.A2.N144.s0"
+   ],
+   "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 7e-07; no minimum size in the frozen rule)']",
+   "readings": {
+    "prereg": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 7e-07; no minimum size in the frozen rule)']"
+    },
+    "a005": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 7e-07; no minimum size in the frozen rule)']"
+    },
+    "a007": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 7e-07; no minimum size in the frozen rule)']"
+    }
+   },
+   "exploratory": false,
+   "only_thanks_to_a007": false
+  },
+  {
+   "hypothesis": "H1c",
+   "stratum": "M3e.R1.A2",
+   "verdict": "undecided",
+   "reason": "instrument_check_failed",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    144,
+    192
+   ],
+   "n_seeds": 1,
+   "controls": {
+    "chaos": false,
+    "ladder": false,
+    "swaps": false,
+    "mirror": true,
+    "seeds": false,
+    "negative_control": false
+   },
+   "ours_terms": 3,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004",
+    "A-005",
+    "A-006"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M3e.R1.A2.N144.s0",
+    "n.M3e.R1.A2.N144.s0.chaos",
+    "n.M3e.R1.A2.N192.s0",
+    "p.M3e.R1.A2.N144.s0",
+    "p.M3e.R1.A2.N144.s0.chaos",
+    "p.M3e.R1.A2.N192.s0",
+    "p_med.M3e.R1.A2.N144.s0"
+   ],
+   "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 7e-07; no minimum size in the frozen rule)']",
+   "readings": {
+    "prereg": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 7e-07; no minimum size in the frozen rule)']"
+    },
+    "a005": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 7e-07; no minimum size in the frozen rule)']"
+    },
+    "a007": {
+     "verdict": "undecided",
+     "reason": "instrument_check_failed",
+     "grade": "D",
+     "deciding_metric": null,
+     "value": null,
+     "detail": "mirror residual grows faster than the chaos control: ['wmax@N144 (residual max 7e-07; no minimum size in the frozen rule)']"
+    }
+   },
+   "exploratory": false,
+   "only_thanks_to_a007": false
+  },
+  {
+   "hypothesis": "H1b",
+   "stratum": "M3e.R1.A2",
+   "verdict": "undecided",
+   "reason": "not_run",
+   "grade": "D",
+   "deciding_metric": null,
+   "statistic": null,
+   "value": null,
+   "interval": null,
+   "threshold": null,
+   "floor": null,
+   "grids": [
+    144,
+    192
+   ],
+   "n_seeds": 1,
+   "controls": {
+    "chaos": false,
+    "ladder": false,
+    "swaps": false,
+    "mirror": true,
+    "seeds": false,
+    "negative_control": false
+   },
+   "ours_terms": 3,
+   "amendments": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004",
+    "A-005",
+    "A-006"
+   ],
+   "synthetic": false,
+   "runs": [
+    "n.M3e.R1.A2.N144.s0",
+    "n.M3e.R1.A2.N192.s0",
+    "p.M3e.R1.A2.N144.s0",
+    "p.M3e.R1.A2.N192.s0",
+    "p_med.M3e.R1.A2.N144.s0"
+   ],
+   "without_merged_at_start": {
+    "excluded": [],
+    "verdict": "undecided",
+    "reason": "not_run",
+    "value": null,
+    "note": "for information: the frozen rule (all combinations) decides the cell"
+   }
+  }
+ ],
+ "overall": {
+  "H0": {
+   "verdict": "undecided",
+   "supported_in": [],
+   "rejected_in": [],
+   "strata_counted": [
+    "M0r2000.R1.A1",
+    "M0r2000.R2.A1",
+    "M0r500.R1.A1",
+    "M2b.R1.A1",
+    "M3e.R1.A2"
+   ]
+  },
+  "H1a": {
+   "verdict": "undecided",
+   "supported_in": [],
+   "rejected_in": [],
+   "strata_counted": [
+    "M0r2000.R1.A1",
+    "M0r2000.R2.A1",
+    "M0r500.R1.A1",
+    "M2b.R1.A1",
+    "M3e.R1.A2"
+   ]
+  },
+  "H1b": {
+   "verdict": "undecided",
+   "supported_in": [],
+   "rejected_in": [],
+   "strata_counted": []
+  },
+  "H1c": {
+   "verdict": "undecided",
+   "supported_in": [],
+   "rejected_in": [],
+   "strata_counted": [
+    "M0r2000.R1.A1",
+    "M0r2000.R2.A1",
+    "M0r500.R1.A1",
+    "M2b.R1.A1",
+    "M3e.R1.A2"
+   ]
+  }
+ },
+ "attribution": null,
+ "ambiguities": [
+  [
+   "A1",
+   "(resolved) GOVERNING.md and PLAN.md landed in 53e8d34",
+   "IC list from GOVERNING \u00a75; queue from PLAN \u00a73 (report/plan.py); amendments A-001..A-003 applied"
+  ],
+  [
+   "A2",
+   "diag vectors (centroid, impulse, ang_impulse) in an inline scalars row",
+   "keys _x/_y/_z"
+  ],
+  [
+   "A3",
+   "sh_w2 is a field of shape [24, 13], which is no grid",
+   "field with a 2D pseudo-grid (r_shell, l)"
+  ],
+  [
+   "A4",
+   "`stream` polylines have no row of their own in \u00a73",
+   "polylines `stream`, hero only, 512 x 256"
+  ],
+  [
+   "A5",
+   "spec_E is a scalars record of a vector E(k)",
+   "keys k001..kKKK in a scalars series named spec_E"
+  ],
+  [
+   "A6",
+   "ncomp, adet are listed among primary scalars but are integers",
+   "excluded from log-ratio tests; judged via events"
+  ],
+  [
+   "A7",
+   "LR = ln(m_p/m_n) is undefined for signed metrics (H, Wr, as_min) when signs differ or a value is 0",
+   "LR = ln(|m_p|/|m_n|) when signs agree; otherwise the metric cannot reject H0 (less favourable to a difference) and blocks H0 support (it is not shown to be the same): the stratum stays undecided"
+  ],
+  [
+   "A8",
+   "'spread' of ln(m_a/m_a') over same-kind pairs",
+   "the largest |ln(m_a/m_a')| over pairs (the wider floor)"
+  ],
+  [
+   "A9",
+   "after saturation (D_pp' or D_nn' > D_pn/2) 'only ensemble statistics count', but H0 gives no Hedges' g threshold",
+   "post-saturation samples cannot count toward the 20 %-of-W rejection; g is reported only. H0 support is still judged on |LR| over all of W"
+  ],
+  [
+   "A10",
+   "the 90 % interval of LR for H0 support: pointwise or of the time mean",
+   "bootstrap (2000, over seeds) of the time-mean LR over W; the pointwise bound |LR(t)| < ln 1.1 applies to the seed medians at every t"
+  ],
+  [
+   "A11",
+   "the Richardson size used for H0 rejection: at which time",
+   "the time mean over W of the effect at each of three grids, extrapolated; three grids needed, else not_converged"
+  ],
+  [
+   "A12",
+   "H1a rejection does not say 'at both finest resolutions'",
+   "taken literally: evaluated at the finest resolution (rejecting H1a is the reading less favourable to a difference); still needs converged metrics"
+  ],
+  [
+   "A13",
+   "H1c 'in at least 90 % of seed pairs'",
+   "pairs matched by seed index; a pair counts when n's class is lower or t_p/t_n >= 1.5; a pair with n censored at the horizon cannot count"
+  ],
+  [
+   "A14",
+   "H1c 'same-kind spread of t_life'",
+   "the larger of the p and n seed ranges"
+  ],
+  [
+   "A15",
+   "overall verdict rule only defines 'supported overall'",
+   "supported if >= 1 controlled stratum supports and none rejects; rejected if >= 1 rejects and none supports; 'depends on the reading' if both; else undecided"
+  ],
+  [
+   "A16",
+   "relative L2 distance of D_sh",
+   "|a - b| / max(|a|, |b|) (the smaller of the usual normalisations)"
+  ],
+  [
+   "A17",
+   "a negative-control failure 'invalidates the stratum'",
+   "every hypothesis in that stratum: undecided, negative_control_failed"
+  ],
+  [
+   "A18",
+   "H1b class 'counts only if the same at the two finest resolutions'",
+   "a combination whose class differs is not counted short-lived; p counts as short-lived if it is short at either (less favourable to H1b)"
+  ],
+  [
+   "A19",
+   "Jensen-Shannon distance base",
+   "base 2 (range 0..1), sqrt of the divergence"
+  ],
+  [
+   "A20",
+   "verdicts on synthetic inputs",
+   "verdict 'SYNTHETIC, no verdict'; the rule's output on the synthetic numbers is kept in `rule_output_on_synthetic` for pipeline tests only"
+  ],
+  [
+   "A21",
+   "task-amtflow-fallback-report is blocked by task-amtflow-plan (in progress)",
+   "claimed on the orchestrator's instruction; built from PREREG (frozen) and REPORT-SHAPE as they stand"
+  ],
+  [
+   "A22",
+   "'undecided' must carry a reason from a fixed list, none of which fits an H1b/H1a/H1c result between the support and rejection thresholds",
+   "reason inside_floor, with the fractions or ratios in the row"
+  ],
+  [
+   "A23",
+   "the mechanism table is applied 'in this order' yet 'unclassified' covers 'more than one'",
+   "several matching signatures give unclassified (fewer single causes: less favourable to H1b)"
+  ],
+  [
+   "A24",
+   "a non-monotone ladder triple whose spread is tiny",
+   "flagged not_converged as \u00a77.2 says literally, so it can neither support nor reject"
+  ],
+  [
+   "A25",
+   "W ends at the horizon, but run.json has no horizon key",
+   "the last diag time common to the runs"
+  ],
+  [
+   "A26",
+   "the class of a run censored before T2",
+   "'intermediate' if censored at >= 10 tau0 (a lower bound), unknown below that; an unknown class blocks H1b/H1c (reason censored)"
+  ],
+  [
+   "A27",
+   "H1c: the class of 'p' over several seeds",
+   "the lower median of the seeds' classes"
+  ],
+  [
+   "A28",
+   "the negative control 'stays under the floor'",
+   "|LR(p_med, n)| <= F(t) at every t in W, at both finest grids, for every primary scalar"
+  ],
+  [
+   "A30",
+   "\u00a77.4 'residual above 1e-3 relative' for signed metrics",
+   "|m - m'| / max(|m|, |m'|) with H and Wr sign-flipped (pseudo-scalars), 0 when both are 0; a residual that cannot be computed is 'unknown', never a failure (as_min = 0 at t = 0 had given ln(0/0) and falsely invalidated three strata, 2026-12-10 21:47)"
+  ],
+  [
+   "A31",
+   "\u00a77.4 'or growing faster than the chaos control': how to compare a residual starting at float32 round-off (~1e-7, all wavenumbers) with a chaos twin seeded at 1e-6 (low wavenumbers)",
+   "verdicts.GROWTH_DEF (v1, then v2 for curves without a common amplitude band; both counts in gaps.json). Where it fires at a verdict's grids, the stratum's cells read instrument_check_failed in every reading, as \u00a77.4 freezes it; the queue keeps spending (orchestrator). The float64 precision test (n/n_bar, p/p_bar at N 96) is reported beside it and changes no cell"
+  ],
+  [
+   "A32",
+   "the scaled-box p_med run ids (variant box4.005514) were rejected by RUN_ID (no '.' allowed)",
+   "accepted (fixed 2026-12-11); until then no scaled-box run counted anywhere"
+  ],
+  [
+   "A29",
+   "when the seeds control (\u00a77.5) is complete",
+   "at least 3 seeds per kind (the broad-sweep set) at the two finest grids; H0 support separately needs 8"
+  ]
+ ]
+}

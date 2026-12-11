@@ -1,0 +1,1022 @@
+{
+ "summaries": [
+  "/home/tom/amtflow-report-2026-12-11/sums/main",
+  "/home/tom/amtflow-report-2026-12-11/sums/m3e"
+ ],
+ "runs": 191,
+ "usable_real": 165,
+ "strata_with_evidence": [
+  "M0r2000.R1.A1",
+  "M0r2000.R2.A1",
+  "M0r500.R1.A1",
+  "M2b.R1.A1",
+  "M3e.R1.A2"
+ ],
+ "controls": {
+  "M0r2000.R1.A1": {
+   "chaos": true,
+   "ladder": true,
+   "swaps": true,
+   "mirror": true,
+   "seeds": false,
+   "negative_control": true
+  },
+  "M0r2000.R2.A1": {
+   "chaos": true,
+   "ladder": false,
+   "swaps": false,
+   "mirror": true,
+   "seeds": true,
+   "negative_control": true
+  },
+  "M0r500.R1.A1": {
+   "chaos": true,
+   "ladder": false,
+   "swaps": false,
+   "mirror": true,
+   "seeds": false,
+   "negative_control": false
+  },
+  "M2b.R1.A1": {
+   "chaos": true,
+   "ladder": false,
+   "swaps": false,
+   "mirror": false,
+   "seeds": true,
+   "negative_control": true
+  },
+  "M3e.R1.A2": {
+   "chaos": false,
+   "ladder": false,
+   "swaps": false,
+   "mirror": true,
+   "seeds": false,
+   "negative_control": false
+  }
+ },
+ "converged": {
+  "M0r2000.R1.A1": {
+   "E": false,
+   "Z": true,
+   "H": true,
+   "w999": true,
+   "s999": true,
+   "wmax": true,
+   "smax": true,
+   "Gc": false,
+   "dmin": true,
+   "Wr": true,
+   "Vcav": false,
+   "as_min": true,
+   "eps": true,
+   "D_sh": false
+  },
+  "M0r2000.R2.A1": {
+   "E": false,
+   "Z": false,
+   "H": false,
+   "w999": false,
+   "s999": false,
+   "wmax": false,
+   "smax": false,
+   "Gc": false,
+   "dmin": false,
+   "Wr": false,
+   "Vcav": false,
+   "as_min": false,
+   "eps": false,
+   "D_sh": false
+  },
+  "M0r500.R1.A1": {
+   "E": false,
+   "Z": false,
+   "H": false,
+   "w999": false,
+   "s999": false,
+   "wmax": false,
+   "smax": false,
+   "Gc": false,
+   "dmin": false,
+   "Wr": false,
+   "Vcav": false,
+   "as_min": false,
+   "eps": false,
+   "D_sh": false
+  },
+  "M2b.R1.A1": {
+   "E": false,
+   "Z": false,
+   "H": false,
+   "w999": false,
+   "s999": false,
+   "wmax": false,
+   "smax": false,
+   "Gc": false,
+   "dmin": false,
+   "Wr": false,
+   "Vcav": false,
+   "as_min": false,
+   "eps": false,
+   "D_sh": false
+  },
+  "M3e.R1.A2": {
+   "E": false,
+   "Z": false,
+   "H": false,
+   "w999": false,
+   "s999": false,
+   "wmax": false,
+   "smax": false,
+   "Gc": false,
+   "dmin": false,
+   "Wr": false,
+   "Vcav": false,
+   "as_min": false,
+   "eps": false,
+   "D_sh": false
+  }
+ },
+ "negative_control_pass": {
+  "M0r2000.R1.A1": false,
+  "M0r2000.R2.A1": false,
+  "M0r500.R1.A1": null,
+  "M2b.R1.A1": false,
+  "M3e.R1.A2": null
+ },
+ "pmed_scaled_explains": {
+  "M0r2000.R1.A1": false,
+  "M0r2000.R2.A1": false,
+  "M0r500.R1.A1": null,
+  "M2b.R1.A1": null,
+  "M3e.R1.A2": null
+ },
+ "pmed_scaled_explains_a007": {
+  "M0r2000.R1.A1": false,
+  "M0r2000.R2.A1": false,
+  "M0r500.R1.A1": null,
+  "M2b.R1.A1": null,
+  "M3e.R1.A2": null
+ },
+ "a007_detail": {
+  "M0r2000.R1.A1": {
+   "192": {
+    "explains": false,
+    "max": 0.007345457404008299,
+    "at_t": 1.5,
+    "limit": 0.001,
+    "t_untie": 1.500000027480207
+   },
+   "256": {
+    "explains": false,
+    "max": 0.007417891670350049,
+    "at_t": 1.5,
+    "limit": 0.001,
+    "t_untie": 1.500000027480207
+   }
+  },
+  "M0r2000.R2.A1": {
+   "144": {
+    "explains": false,
+    "max": 0.019753901090172412,
+    "at_t": 1.25,
+    "limit": 0.001,
+    "t_untie": 1.4000000466961458
+   }
+  },
+  "M0r500.R1.A1": {
+   "144": {
+    "explains": false,
+    "max": 0.005364675724283377,
+    "at_t": 1.75,
+    "limit": 0.001,
+    "t_untie": 1.7999999698323903
+   },
+   "256": {
+    "explains": null,
+    "why": "scaled-box run or its stream not here"
+   }
+  },
+  "M2b.R1.A1": {
+   "144": {
+    "explains": null,
+    "why": "scaled-box run or its stream not here"
+   }
+  },
+  "M3e.R1.A2": {
+   "144": {
+    "explains": null,
+    "why": "scaled-box run or its stream not here"
+   },
+   "192": {
+    "explains": null,
+    "why": "scaled-box run or its stream not here"
+   }
+  }
+ },
+ "unexplained": {
+  "M0r2000.R2.A1": "R2's scaled-box twin differs from n by 9e-3 at t = 0 even in its own units (elastic/receipts/scaledbox.json): part of the R2 initial condition does not scale with the knot. Unexplained; the stratum stays without a verdict"
+ },
+ "mirror_growth_fail": {
+  "M0r2000.R1.A1": [
+   "E@N192 (residual max 6e-07; no minimum size in the frozen rule)",
+   "Gc@N192 (residual max 1; no minimum size in the frozen rule)",
+   "dmin@N192 (residual max 1; no minimum size in the frozen rule)"
+  ],
+  "M0r2000.R2.A1": [
+   "H@N144 (residual max 2e-06; no minimum size in the frozen rule)",
+   "Gc@N144 (residual max 1; no minimum size in the frozen rule)"
+  ],
+  "M0r500.R1.A1": [
+   "wmax@N144 (residual max 2e-06; no minimum size in the frozen rule)",
+   "smax@N144 (residual max 2e-06; no minimum size in the frozen rule)",
+   "Gc@N144 (residual max 0.8; no minimum size in the frozen rule)",
+   "eps@N144 (residual max 6e-07; no minimum size in the frozen rule)"
+  ],
+  "M2b.R1.A1": [],
+  "M3e.R1.A2": [
+   "wmax@N144 (residual max 7e-07; no minimum size in the frozen rule)"
+  ]
+ },
+ "mirror_t0_fail": {
+  "M0r2000.R1.A1": [
+   "Gc@N192 (t = 0 residual 0.00104 > 1e-3)",
+   "dmin@N192 (t = 0 residual 0.00125 > 1e-3)"
+  ],
+  "M0r2000.R2.A1": [],
+  "M0r500.R1.A1": [],
+  "M2b.R1.A1": [],
+  "M3e.R1.A2": []
+ },
+ "mirror_precision_test": {
+  "M0r2000.R1.A1": {
+   "status": "round-off",
+   "kinds": {
+    "n": {
+     "status": "round-off",
+     "median_drop": "inf",
+     "f64_faster_than_chaos": [],
+     "metrics": {
+      "E": {
+       "start_f32": 7.039762363141814e-08,
+       "start_f64": 0.0,
+       "drop": "inf",
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      },
+      "Z": {
+       "start_f32": 9.913825474956503e-08,
+       "start_f64": 0.0,
+       "drop": "inf",
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      },
+      "H": {
+       "start_f32": 7.223403209497475e-08,
+       "start_f64": 0.0,
+       "drop": "inf",
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      },
+      "w999": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      },
+      "s999": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      },
+      "wmax": {
+       "start_f32": 7.967253716213749e-08,
+       "start_f64": 2.1320500575053953e-16,
+       "drop": 373689805.6481766,
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": [
+         1.6157572031152184e-06,
+         4.927074378010209e-16
+        ],
+        "growth_decades": {
+         "mirror": 1.492980868420822,
+         "chaos": 1.4859421162314312
+        }
+       }
+      },
+      "smax": {
+       "start_f32": 8.55565018335868e-08,
+       "start_f64": 1.8316973093312803e-16,
+       "drop": 467088647.222078,
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": [
+         7.677043340402333e-07,
+         4.835646120107407e-16
+        ],
+        "growth_decades": {
+         "mirror": 1.4518945574546358,
+         "chaos": 1.9038514521963716
+        }
+       }
+      },
+      "eps": {
+       "start_f32": 9.592934035754537e-08,
+       "start_f64": 2.6651374576007565e-16,
+       "drop": 359941435.98095715,
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      }
+     }
+    },
+    "p": {
+     "status": "round-off",
+     "median_drop": "inf",
+     "f64_faster_than_chaos": [],
+     "metrics": {
+      "E": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      },
+      "Z": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": false,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": [
+         3.0660463104333584e-08,
+         4.059880859316179e-17
+        ],
+        "growth_decades": {
+         "mirror": 0.37445338412650997,
+         "chaos": 1.671578313598223
+        },
+        "case": "mirror residual does not grow a decade above its start"
+       }
+      },
+      "H": {
+       "start_f32": 3.8577585774561536e-08,
+       "start_f64": 0.0,
+       "drop": "inf",
+       "f64_growth": {
+        "fires": false,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": [
+         8.0368848788322e-07,
+         4.8861093258054094e-17
+        ],
+        "growth_decades": {
+         "mirror": 0.5309108636490646,
+         "chaos": 0.012711856258892177
+        },
+        "case": "mirror residual does not grow a decade above its start"
+       }
+      },
+      "w999": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      },
+      "s999": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      },
+      "wmax": {
+       "start_f32": 1.117406533478956e-07,
+       "start_f64": 1.1211383413825647e-16,
+       "drop": 996671411.7554783,
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      },
+      "smax": {
+       "start_f32": 2.473858795463102e-08,
+       "start_f64": 0.0,
+       "drop": "inf",
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": [
+         3.548636059128595e-07,
+         4.4360810393795846e-16
+        ],
+        "growth_decades": {
+         "mirror": 1.1276267297534828,
+         "chaos": 2.2149207587447934
+        }
+       }
+      },
+      "eps": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": false,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": [
+         3.0660464214556616e-08,
+         4.1525875790063786e-17
+        ],
+        "growth_decades": {
+         "mirror": 0.5155963937600645,
+         "chaos": 1.6715782985423004
+        },
+        "case": "mirror residual does not grow a decade above its start"
+       }
+      }
+     }
+    }
+   }
+  },
+  "M0r500.R1.A1": {
+   "status": "round-off",
+   "kinds": {
+    "n": {
+     "status": "round-off",
+     "median_drop": 532348938.3695393,
+     "f64_faster_than_chaos": [],
+     "metrics": {
+      "E": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": false,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": [
+         4.916104868617864e-08,
+         5.580407509334266e-17
+        ],
+        "growth_decades": {
+         "mirror": 0.6091192280801976,
+         "chaos": 0.13404807009238098
+        },
+        "case": "mirror residual does not grow a decade above its start"
+       }
+      },
+      "Z": {
+       "start_f32": 1.0309734901333212e-07,
+       "start_f64": 1.936649847167823e-16,
+       "drop": 532348938.3695393,
+       "f64_growth": {
+        "fires": false,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": [
+         1.958640957507911e-07,
+         6.522741532179444e-17
+        ],
+        "growth_decades": {
+         "mirror": 0.5324798102689978,
+         "chaos": 0.1445253601400464
+        },
+        "case": "mirror residual does not grow a decade above its start"
+       }
+      },
+      "H": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": false,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": [
+         3.6782080704232204e-07,
+         4.4671488227478705e-17
+        ],
+        "growth_decades": {
+         "mirror": 0.5199183340662723,
+         "chaos": 0.011469647585171371
+        },
+        "case": "mirror residual does not grow a decade above its start"
+       }
+      },
+      "w999": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      },
+      "s999": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      },
+      "wmax": {
+       "start_f32": 1.0558678720877398e-07,
+       "start_f64": 0.0,
+       "drop": "inf",
+       "f64_growth": {
+        "fires": false,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": [
+         8.252184476518865e-07,
+         1.1918481689478578e-16
+        ],
+        "growth_decades": {
+         "mirror": 0.8128523137574009,
+         "chaos": 1.0233988129400213
+        },
+        "case": "mirror residual does not grow a decade above its start"
+       }
+      },
+      "smax": {
+       "start_f32": 6.171889932551013e-08,
+       "start_f64": 1.160222262487977e-16,
+       "drop": 531957550.90201694,
+       "f64_growth": {
+        "fires": false,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": [
+         4.4758790787278543e-07,
+         1.4915129403553608e-16
+        ],
+        "growth_decades": {
+         "mirror": 0.9616020755443465,
+         "chaos": 1.218249038392274
+        },
+        "case": "mirror residual does not grow a decade above its start"
+       }
+      },
+      "eps": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      }
+     }
+    },
+    "p": {
+     "status": "round-off",
+     "median_drop": 831011867.6915029,
+     "f64_faster_than_chaos": [],
+     "metrics": {
+      "E": {
+       "start_f32": 6.639198258417612e-08,
+       "start_f64": 0.0,
+       "drop": "inf",
+       "f64_growth": {
+        "fires": false,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": [
+         2.235213567291972e-08,
+         4.945327335756513e-17
+        ],
+        "growth_decades": {
+         "mirror": 0.5835868756364259,
+         "chaos": 0.1983327943686634
+        },
+        "case": "mirror residual does not grow a decade above its start"
+       }
+      },
+      "Z": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": false,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": [
+         2.088449633270373e-08,
+         3.3760006467082754e-17
+        ],
+        "growth_decades": {
+         "mirror": 0.22700870213277022,
+         "chaos": 0.9994192610438796
+        },
+        "case": "mirror residual does not grow a decade above its start"
+       }
+      },
+      "H": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      },
+      "w999": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      },
+      "s999": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      },
+      "wmax": {
+       "start_f32": 9.725567827185128e-08,
+       "start_f64": 1.1703283918438042e-16,
+       "drop": 831011867.6915029,
+       "f64_growth": {
+        "fires": false,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": [
+         2.0227239741608288e-06,
+         1.479883246260122e-16
+        ],
+        "growth_decades": {
+         "mirror": 0.5457131737498633,
+         "chaos": 0.7389581582829771
+        },
+        "case": "mirror residual does not grow a decade above its start"
+       }
+      },
+      "smax": {
+       "start_f32": 0.0,
+       "start_f64": 0.0,
+       "drop": null,
+       "f64_growth": {
+        "fires": false,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": [
+         2.5922043508796533e-07,
+         8.250119236486543e-17
+        ],
+        "growth_decades": {
+         "mirror": 0.6232604669895419,
+         "chaos": 1.4312253491638711
+        },
+        "case": "mirror residual does not grow a decade above its start"
+       }
+      },
+      "eps": {
+       "start_f32": 0.0,
+       "start_f64": 1.4368878000074813e-16,
+       "drop": 0.0,
+       "f64_growth": {
+        "fires": null,
+        "rate_m": null,
+        "rate_c": null,
+        "se_m": null,
+        "se_c": null,
+        "band": null
+       }
+      }
+     }
+    }
+   }
+  },
+  "M3e.R1.A2": {
+   "status": "incomplete",
+   "kinds": {
+    "n": {
+     "status": "incomplete",
+     "missing": [
+      "f32 mirror",
+      "f64",
+      "f64 mirror",
+      "f64 chaos"
+     ]
+    },
+    "p": {
+     "status": "incomplete",
+     "missing": [
+      "f32 mirror",
+      "f64",
+      "f64 mirror",
+      "f64 chaos"
+     ]
+    }
+   }
+  }
+ },
+ "mirror_growth_definition": "A31 (written 2026-12-11 before it was applied): after a transient t_tr = 0.5 tau0, take each curve's level at t_tr (median over [t_tr, t_tr + 0.25 tau0]) and its saturation level (maximum before the first untying for tracker-based metrics, over W otherwise). The common amplitude band is [10 x the larger starting level, 0.1 x the smaller saturation level]; it must span at least half a decade. In that band, and before each curve first leaves it at the top, fit ln(y) = a + r t for the mirror residual and for the chaos control (the largest same-kind |ln m/m'|), with at least 5 samples each. The residual grows faster when r_mirror - r_chaos > 2 sqrt(se_m^2 + se_c^2). No band, or too few samples: unknown. v2 (added ~02:30 after v1 gave 38/39 unknown for want of a common band): without a band, a residual that never grows a decade above its own start is not faster; one that grows >= 1 decade while the chaos control does not, is faster; else unknown.",
+ "products": {
+  "tables/runs": {
+   "real": 191,
+   "synthetic": 37
+  },
+  "tables/ic_check": {
+   "real": 0,
+   "synthetic": 18
+  },
+  "tables/ladder": {
+   "real": 130,
+   "synthetic": 75
+  },
+  "tables/chaos": {
+   "real": 104,
+   "synthetic": 104
+  },
+  "tables/pn": {
+   "real": 117,
+   "synthetic": 88
+  },
+  "tables/swap": {
+   "real": 48,
+   "synthetic": 120
+  },
+  "tables/mirror": {
+   "real": 65,
+   "synthetic": 78
+  },
+  "tables/lifetimes": {
+   "real": 60,
+   "synthetic": 124
+  },
+  "tables/lobes": {
+   "real": 13,
+   "synthetic": 26
+  },
+  "tables/his_numbers": {
+   "real": 0,
+   "synthetic": 21
+  },
+  "tables/budget": {
+   "real": 0,
+   "synthetic": 2
+  },
+  "figdata/F1": {
+   "synthetic_fraction": 0.0
+  },
+  "figdata/F10": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F11": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F2": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F3": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F4": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F5": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F6": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F7": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F8": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/F9": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/V1": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/V2": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/V3": {
+   "synthetic_fraction": 1.0
+  },
+  "figdata/V4": {
+   "synthetic_fraction": 1.0
+  },
+  "verdicts": {
+   "real": 20,
+   "synthetic": 0
+  }
+ },
+ "rejected_runs": {
+  "n.M0r2000.R1.A1.N96.s0.chaos": [
+   "smoke_only"
+  ],
+  "n.M0r2000.R1.A1.N96.s0.f64+chaos": [
+   "smoke_only"
+  ],
+  "n.M0r2000.R1.A1.N96.s0.f64": [
+   "smoke_only"
+  ],
+  "n.M0r2000.R1.A1.N96.s0": [
+   "smoke_only"
+  ],
+  "n.M0r500.R1.A1.N96.s0.chaos": [
+   "smoke_only"
+  ],
+  "n.M0r500.R1.A1.N96.s0.f64+chaos": [
+   "smoke_only"
+  ],
+  "n.M0r500.R1.A1.N96.s0.f64": [
+   "smoke_only"
+  ],
+  "n.M0r500.R1.A1.N96.s0": [
+   "smoke_only"
+  ],
+  "n_bar.M0r2000.R1.A1.N96.s0.f64": [
+   "smoke_only"
+  ],
+  "n_bar.M0r2000.R1.A1.N96.s0": [
+   "smoke_only"
+  ],
+  "n_bar.M0r500.R1.A1.N96.s0.f64": [
+   "smoke_only"
+  ],
+  "n_bar.M0r500.R1.A1.N96.s0": [
+   "smoke_only"
+  ],
+  "p.M0r2000.R1.A1.N96.s0.chaos": [
+   "smoke_only"
+  ],
+  "p.M0r2000.R1.A1.N96.s0.f64+chaos": [
+   "smoke_only"
+  ],
+  "p.M0r2000.R1.A1.N96.s0.f64": [
+   "smoke_only"
+  ],
+  "p.M0r2000.R1.A1.N96.s0": [
+   "smoke_only"
+  ],
+  "p.M0r500.R1.A1.N96.s0.chaos": [
+   "smoke_only"
+  ],
+  "p.M0r500.R1.A1.N96.s0.f64+chaos": [
+   "smoke_only"
+  ],
+  "p.M0r500.R1.A1.N96.s0.f64": [
+   "smoke_only"
+  ],
+  "p.M0r500.R1.A1.N96.s0": [
+   "smoke_only"
+  ],
+  "p_bar.M0r2000.R1.A1.N96.s0.f64": [
+   "smoke_only"
+  ],
+  "p_bar.M0r2000.R1.A1.N96.s0": [
+   "smoke_only"
+  ],
+  "p_bar.M0r500.R1.A1.N96.s0.f64": [
+   "smoke_only"
+  ],
+  "p_bar.M0r500.R1.A1.N96.s0": [
+   "smoke_only"
+  ],
+  "n.M3e.R1.A2.N96.s0": [
+   "smoke_only"
+  ],
+  "p.M3e.R1.A2.N96.s0": [
+   "smoke_only"
+  ]
+ }
+}

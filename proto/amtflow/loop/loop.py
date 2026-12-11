@@ -692,7 +692,7 @@ class Driver:
                 if now() > self.deadline or now() > limit or (now() - last < 3 and self.stop_requested(now_only=True)):
                     why = "deadline" if now() > self.deadline else "time limit" if now() > limit else "stop --now"
                     self.log(f"interrupting {run}: {why}")
-                    os.killpg(p.pid, signal.SIGTERM)
+                    os.kill(p.pid, signal.SIGTERM)          # the runner only: SIGTERM to its group breaks its worker pool
                     try:
                         p.wait(120)
                     except subprocess.TimeoutExpired:
