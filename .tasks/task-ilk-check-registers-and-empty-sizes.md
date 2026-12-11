@@ -1,7 +1,7 @@
 ---
 id: task-ilk-check-registers-and-empty-sizes
 level: low
-status: pending
+status: done
 blocked_by: []
 ---
 
@@ -20,9 +20,9 @@ Evidence.
 
 ## Evidence (2026-12-11)
 
-**Started 02:16 (EST), checks on cake done 02:55, this text 03:05.** No token count was recorded.
+**Started 02:16 (EST), checks on cake done 02:55, on tosh 03:14, ended 03:16.** No token count was recorded.
 
-**Reached: done on cake** for every criterion, read as stated below; tosh is recorded separately; gold's records wait for gold.
+**Reached: done.** Every criterion is met on cake, with one reading stated below (the mutants ran through check's own functions, not the `ilk check` command). tosh agrees. gold's records wait for gold.
 
 ### What `ilk check` does now ([ilk.py](../ilk/ilk.py) docstring, "How check calls a cell")
 
@@ -111,4 +111,6 @@ Proof records don't (`ilk status` still shows bias and gather `proved (draft law
 - **linux-aarch64: only gold can redo** its 142 records: c99, aarch64 and aarch64_amx on Linux, agx, and vulkan on gold's GPU, including 11
   end-to-end drivers. I didn't run anything on gold. That run should be a confirmation, and is the first time the register check
   meets Linux's x18 rule and the agx kernels meet empty sizes.
-- **linux-x86_64 (tosh):** see below.
+- **linux-x86_64, redone on tosh** (02:36 to 03:14; dllm's end-to-end goldens took 1,865 s of it): common 18, mayaz 34, dllm 45,
+  hlike 3, hatom 2, all passing. No register check there (x86-64), but empty sizes ran on c99, x86_64_v3 and vulkan with no failures.
+  m04core and m05core are stopped by the same pin as on cake.
