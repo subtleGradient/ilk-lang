@@ -17,10 +17,10 @@ void ilk_geglu__ref(float *g, const float *gu, long L, long ld) {
 }
 
 enum { POS, NEAR0, N1, N2, N3, N4, N5, TAIL };           /* today's tolerance is one for all: abs 3e-6, rel 3e-6 */
-const bin_t bins[] = {
-  {"a >= 0", 3e-6, 3e-6, 1e-18, 6e-7},      {"a in [-1, 0)", 3e-6, 3e-6, 1e-18, 6e-7},  {"a in [-2, -1)", 3e-6, 3e-6, 1e-18, 1.1e-6},
-  {"a in [-4, -2)", 3e-6, 3e-6, 1e-18, 2.1e-6}, {"a in [-6, -4)", 3e-6, 3e-6, 1e-18, 4.1e-6}, {"a in [-8, -6)", 3e-6, 3e-6, 1e-18, 6.1e-6},
-  {"a in [-10, -8)", 3e-6, 3e-6, 1e-18, 1e-5}, {"a < -10", 3e-6, 3e-6, 1e-18, 1e-5}};
+const bin_t bins[] = {                                   /* proposed: gelu's, and 128 times its clamped tail */
+  {"a >= 0", 3e-6, 3e-6, 3e-36, 6e-7},      {"a in [-1, 0)", 3e-6, 3e-6, 3e-36, 6e-7},  {"a in [-2, -1)", 3e-6, 3e-6, 3e-36, 8.5e-7},
+  {"a in [-4, -2)", 3e-6, 3e-6, 3e-36, 2.1e-6}, {"a in [-6, -4)", 3e-6, 3e-6, 3e-36, 4.3e-6}, {"a in [-8, -6)", 3e-6, 3e-6, 3e-36, 6.6e-6},
+  {"a in [-10, -8)", 3e-6, 3e-6, 3e-36, 9e-6}, {"a < -10", 3e-6, 3e-6, 3e-36, 1.5e-5}};
 const int NBINS = 8;
 static inline int bin(float x) {
   return x >= 0 ? POS : x >= -1 ? NEAR0 : x >= -2 ? N1 : x >= -4 ? N2 : x >= -6 ? N3 : x >= -8 ? N4 : x >= -10 ? N5 : TAIL;

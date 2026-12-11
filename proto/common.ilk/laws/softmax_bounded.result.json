@@ -1,0 +1,220 @@
+{
+ "kind": "bounded",
+ "cell": "common:softmax/aarch64",
+ "platform": "darwin-arm64",
+ "cell_hash": "95b5a0de75a3d6f0",
+ "domain": "ld >= c16 = ceil16(L), s and r apart, every column's maximum finite. Every M in 0..40, L in 0..50, ld in c16+{0,1,5,16}; M in {64,100,300,576} with L in 1..80 and {96,571,576}; words N(0,4), 40% masked. Every M in 1..100 with L = ld = 128, the maximum at each row in turn, columns all equal, within a few ulps, with spreads 1e-3 to 1e38, offset to 1e6, or one finite among masks; for M <= 50 also every other key at an edge value of exp. Every float32 difference in [-104, -2^-26], in each of the 4 copies of exp (M = 48). Arrays against an unmapped page above and below. Judged at \\ev's tolerance, abs 1e-7 + rel 3e-6",
+ "cases": 36494,
+ "seconds": 16.9,
+ "port_check_cases": 89,
+ "mutants": {
+  "planted:no-empty-guard": {
+   "why": "M = 0 isn't tested for",
+   "edits": [
+    "cbz x2, L5 ⏎  -> "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 5.3
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A M=0 L=1 ld=16 hi",
+    "seconds": 0.3
+   },
+   "predicted": [
+    "slips",
+    "caught"
+   ]
+  },
+  "planted:wrong-maximum": {
+   "why": "columns 8..11 subtract the maxima of columns 4..7",
+   "edits": [
+    "fsub v2.4s, v2.4s, v30.4s ⏎  -> fsub v2.4s, v2.4s, v29.4s ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 2 {'M': 1, 'L': 17, 'ld': 32}: s[:M, :L]: 4/17 out of tolerance; first at (0, 8) got np.float64(55.67340850830078) want np.float64(1.0)",
+    "seconds": 6.0
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got 1259.68628 want 1 (at 1): part A M=1 L=9 ld=16 hi",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "planted:clamp-30.5": {
+   "why": "the clamp is at -30.5: a masked key weighs 1e-13 instead of 1e-38, inside today's abs 1e-7",
+   "edits": [
+    ".float -87.33654 ⏎  -> .float -30.5 ⏎ "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 5.1
+   },
+   "bounded": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 17.3
+   },
+   "predicted": [
+    "slips",
+    "slips"
+   ],
+   "tight": {
+    "verdict": "caught",
+    "report": "FAIL value: got 5.67568521e-14 want 1.17549994e-38 (at -inf): part A M=2 L=1 ld=16 hi",
+    "seconds": 0.0
+   },
+   "damage": [
+    {
+     "bin": "s, d in [-16, 0]",
+     "used": 0.04763857493337729,
+     "used_tight": 0.36590046085220906,
+     "max_abs": 4.9054301842765824e-08,
+     "max_rel": 5.488506912783135e-07,
+     "at_used": -2.035584807395935
+    },
+    {
+     "bin": "s, d in [-87.33654, -16)",
+     "used": 1.1080845289177916e-06,
+     "used_tight": 8.047133818038387e+29,
+     "max_abs": 1.1080882635024082e-13,
+     "max_rel": 4.8282802908230325e+24,
+     "at_used": -16.001704216003418
+    },
+    {
+     "bin": "s, d below the clamp",
+     "used": 5.675685209359863e-07,
+     "used_tight": 1.609438685040503e+31,
+     "max_abs": 5.6756852093598625e-14,
+     "max_rel": 4.828316055121509e+24,
+     "at_used": "inf"
+    },
+    {
+     "bin": "r, parts A and B (ev's words)",
+     "used": 0.7501519229097546,
+     "used_tight": 0.7756071726297696,
+     "max_abs": 2.28567080806652e-06,
+     "max_rel": 2.326821517889309e-06,
+     "at_used": 576
+    },
+    {
+     "bin": "r, parts C and D",
+     "used": 0.9036812874065964,
+     "used_tight": 0.9036812874065964,
+     "max_abs": 2.8014040730495182e-06,
+     "max_rel": 2.801412254891584e-06,
+     "at_used": 50
+    }
+   ]
+  }
+ },
+ "toolchain": {
+  "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "glslc": null,
+  "kernel": "27.0.0",
+  "host": "t8132 aarch64 arm64",
+  "python": "3.14.10",
+  "metal": "macOS 27.0.1 runtime compiler, MSL 3.1, safe math",
+  "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "ilk.py": "69f78a25e1dea12e"
+ },
+ "tolerance": [
+  {
+   "bin": "s, d in [-16, 0]",
+   "outputs": 1061910418,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 1e-07,
+   "tol_rel": 3e-06,
+   "tight_abs": 0,
+   "tight_rel": 1.5e-06,
+   "used": 0.04763857493337729,
+   "used_tight": 0.36590046085220906,
+   "max_abs": 4.9054301842765824e-08,
+   "max_rel": 5.488506912783135e-07,
+   "at_used": -2.035584807395935,
+   "want_used": 0.13060408193333914,
+   "at_rel": -15.656681537628174
+  },
+  {
+   "bin": "s, d in [-87.33654, -16)",
+   "outputs": 85137659,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 1e-07,
+   "tol_rel": 3e-06,
+   "tight_abs": 0,
+   "tight_rel": 6e-06,
+   "used": 1.1080845289177916e-06,
+   "used_tight": 0.6426693459774971,
+   "max_abs": 1.1080882635024082e-13,
+   "max_rel": 3.856016075864983e-06,
+   "at_used": -16.001704216003418,
+   "want_used": 1.1234355380165019e-07,
+   "at_rel": -73.0069694519043
+  },
+  {
+   "bin": "s, d below the clamp",
+   "outputs": 32059059,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 1e-07,
+   "tol_rel": 3e-06,
+   "tight_abs": 0,
+   "tight_rel": 3e-07,
+   "used": 2.5932744324688296e-38,
+   "used_tight": 0.7353678082179133,
+   "max_abs": 2.5932744324688296e-45,
+   "max_rel": 2.2061034246537394e-07,
+   "at_used": "inf",
+   "want_used": 1.1754999350838952e-38,
+   "at_rel": "inf"
+  },
+  {
+   "bin": "r, parts A and B (ev's words)",
+   "outputs": 443864,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 1e-07,
+   "tol_rel": 3e-06,
+   "tight_abs": 0,
+   "tight_rel": 3e-06,
+   "used": 0.7501519229097546,
+   "used_tight": 0.7756071726297696,
+   "max_abs": 2.28567080806652e-06,
+   "max_rel": 2.326821517889309e-06,
+   "at_used": 576,
+   "want_used": 0.9823146255497425,
+   "at_rel": 576
+  },
+  {
+   "bin": "r, parts C and D",
+   "outputs": 23940352,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 1e-07,
+   "tol_rel": 3e-06,
+   "tight_abs": 1e-07,
+   "tight_rel": 3e-06,
+   "used": 0.9036812874065964,
+   "used_tight": 0.9036812874065964,
+   "max_abs": 2.8014040730495182e-06,
+   "max_rel": 2.801412254891584e-06,
+   "at_used": 50,
+   "want_used": 0.9999970793866374,
+   "at_rel": 50
+  }
+ ],
+ "float_cell": "27c14e5c3bb73530"
+}

@@ -1,0 +1,296 @@
+{
+ "kind": "bounded",
+ "cell": "mayaz:geglu/aarch64",
+ "platform": "darwin-arm64",
+ "cell_hash": "0dcbe7f07ea77888",
+ "domain": "L >= 1, ld >= c4 = ceil4(L), g and gu apart, gu finite, |b| <= 128 and |a b| < FLT_MAX for a = gu[j], b = gu[j+384]. Every L in 1..40, ld in c4+{0..5,16,17}; every L in 1..600, ld = c4; words N(0,3), N(0,10) or N(0,30). Every finite float32 once as a, beside a drawn b. Every pair of 512 edge words a and 384 edge words b in each of the 4 lanes. Arrays against an unmapped page above and below. Judged at \\ev's tolerance, abs 3e-6 + rel 3e-6",
+ "cases": 22684,
+ "seconds": 103.6,
+ "port_check_cases": 20,
+ "mutants": {
+  "planted:383-rows": {
+   "why": "the last row isn't written",
+   "edits": [
+    "cmp x4, #384 ⏎  -> cmp x4, #383 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 1, 'ld': 4}: g[:, :L]: 1/384 out of tolerance; first at (383, 0) got np.float64(nan) want np.float64(5.52412841526255)",
+    "seconds": 3.7
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got nan want -1.65665731 (at 1.55947745): part A L=1 ld=4 hi",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "planted:gate-in-v8": {
+   "why": "the gate is loaded into v8, whose low half is callee-saved",
+   "edits": [
+    "ld1 {v1.4s}, [x7], #16 ⏎  -> ld1 {v8.4s}, [x7], #16 ⏎ ",
+    "fmul v0.4s, v0.4s, v1.4s ⏎  -> fmul v0.4s, v0.4s, v8.4s ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'L': 1, 'ld': 4}: the cell broke the calling convention: a callee-saved register of d8-d15 (low half of v8-v15) changed",
+    "seconds": 3.9
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL a callee-saved register of d8-d15 changed: part A L=1 ld=4 hi",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ]
+  },
+  "planted:clamp-40.5": {
+   "why": "exp's clamp is at -40.5: the tail below a = -9 stops falling, inside today's abs 3e-6",
+   "edits": [
+    ".float -87.33654 ⏎  -> .float -40.5 ⏎ "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 3.5
+   },
+   "bounded": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 108.9
+   },
+   "predicted": [
+    "slips",
+    "slips"
+   ],
+   "tight": {
+    "verdict": "caught",
+    "report": "FAIL value: got -6.28939045e-18 want -7.99755904e-37 (at -12.8791246): part A L=1 ld=5 hi",
+    "seconds": 0.2
+   },
+   "damage": [
+    {
+     "bin": "a >= 0",
+     "used": 0.1224833327979066,
+     "used_tight": 0.8369103477141888,
+     "max_abs": 1.0141204801825835e+31,
+     "max_rel": 8.913231353578467e-06,
+     "at_used": 0.07501517236232758
+    },
+    {
+     "bin": "a in [-1, 0)",
+     "used": 0.15204438642641938,
+     "used_tight": 0.8700746237129633,
+     "max_abs": 9.220334689530318e-06,
+     "max_rel": 8.928360750681377e-06,
+     "at_used": -0.9982162714004517
+    },
+    {
+     "bin": "a in [-2, -1)",
+     "used": 0.18753235119298092,
+     "used_tight": 0.565192931484799,
+     "max_abs": 9.36615059288215e-06,
+     "max_rel": 6.217122246333383e-07,
+     "at_used": -1.6501802206039429
+    },
+    {
+     "bin": "a in [-4, -2)",
+     "used": 0.1621841933094314,
+     "used_tight": 0.8293206487359731,
+     "max_abs": 2.9604275955108506e-06,
+     "max_rel": 1.7415733624873073e-06,
+     "at_used": -2.611085891723633
+    },
+    {
+     "bin": "a in [-6, -4)",
+     "used": 0.008205568245405649,
+     "used_tight": 0.901615625877823,
+     "max_abs": 2.499866848595933e-08,
+     "max_rel": 3.6966253959669442e-06,
+     "at_used": -4.0052337646484375
+    },
+    {
+     "bin": "a in [-8, -6)",
+     "used": 8.229979793739679e-07,
+     "used_tight": 0.8300210230344754,
+     "max_abs": 2.46899578046193e-12,
+     "max_rel": 5.746057570110531e-06,
+     "at_used": -6.000289440155029
+    },
+    {
+     "bin": "a in [-10, -8)",
+     "used": 1.2115149391327576e-10,
+     "used_tight": 363.4544409583679,
+     "max_abs": 3.634544817398273e-16,
+     "max_rel": 37278.00497907025,
+     "at_used": -9.985968589782715
+    },
+    {
+     "bin": "a < -10",
+     "used": 3.1075193027125083e-10,
+     "used_tight": 932.2557908137525,
+     "max_abs": 9.322557908137525e-16,
+     "max_rel": 3.8526957187564304e+22,
+     "at_used": -1.0396116265069278e+28
+    }
+   ]
+  }
+ },
+ "toolchain": {
+  "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "glslc": null,
+  "kernel": "27.0.0",
+  "host": "t8132 aarch64 arm64",
+  "python": "3.14.10",
+  "metal": "macOS 27.0.1 runtime compiler, MSL 3.1, safe math",
+  "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "ilk.py": "69f78a25e1dea12e"
+ },
+ "tolerance": [
+  {
+   "bin": "a >= 0",
+   "outputs": 2176429928,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 3e-06,
+   "tol_rel": 3e-06,
+   "tight_abs": 1e-18,
+   "tight_rel": 6e-07,
+   "used": 0.1224833327979066,
+   "used_tight": 0.8369103477141888,
+   "max_abs": 1.0141204801825835e+31,
+   "max_rel": 8.913231353578467e-06,
+   "at_used": 0.07501517236232758,
+   "want_used": 5.016441518659208,
+   "at_rel": 1.5770633307050789e-40
+  },
+  {
+   "bin": "a in [-1, 0)",
+   "outputs": 1069904454,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 3e-06,
+   "tol_rel": 3e-06,
+   "tight_abs": 1e-18,
+   "tight_rel": 6e-07,
+   "used": 0.15204438642641938,
+   "used_tight": 0.8700746237129633,
+   "max_abs": 9.220334689530318e-06,
+   "max_rel": 8.928360750681377e-06,
+   "at_used": -0.9982162714004517,
+   "want_used": 17.164733230576125,
+   "at_rel": -1.5783244993229712e-40
+  },
+  {
+   "bin": "a in [-2, -1)",
+   "outputs": 12638203,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 3e-06,
+   "tol_rel": 3e-06,
+   "tight_abs": 1e-18,
+   "tight_rel": 1.1e-06,
+   "used": 0.18753235119298092,
+   "used_tight": 0.565192931484799,
+   "max_abs": 9.36615059288215e-06,
+   "max_rel": 6.217122246333383e-07,
+   "at_used": -1.6501802206039429,
+   "want_used": -9.516965671320866,
+   "at_rel": -1.6501802206039429
+  },
+  {
+   "bin": "a in [-4, -2)",
+   "outputs": 14960745,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 3e-06,
+   "tol_rel": 3e-06,
+   "tight_abs": 1e-18,
+   "tight_rel": 2.1e-06,
+   "used": 0.1621841933094314,
+   "used_tight": 0.8293206487359731,
+   "max_abs": 2.9604275955108506e-06,
+   "max_rel": 1.7415733624873073e-06,
+   "at_used": -2.611085891723633,
+   "want_used": -1.4646471667939887,
+   "at_rel": -3.950817823410034
+  },
+  {
+   "bin": "a in [-6, -4)",
+   "outputs": 8445681,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 3e-06,
+   "tol_rel": 3e-06,
+   "tight_abs": 1e-18,
+   "tight_rel": 4.1e-06,
+   "used": 0.008205568245405649,
+   "used_tight": 0.901615625877823,
+   "max_abs": 2.499866848595933e-08,
+   "max_rel": 3.6966253959669442e-06,
+   "at_used": -4.0052337646484375,
+   "want_used": -0.015516445187743848,
+   "at_rel": -5.999660968780518
+  },
+  {
+   "bin": "a in [-8, -6)",
+   "outputs": 6993627,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 3e-06,
+   "tol_rel": 3e-06,
+   "tight_abs": 1e-18,
+   "tight_rel": 6.1e-06,
+   "used": 8.229979793739679e-07,
+   "used_tight": 0.8300210230344754,
+   "max_abs": 2.46899578046193e-12,
+   "max_rel": 5.746057570110531e-06,
+   "at_used": -6.000289440155029,
+   "want_used": -7.461905832409961e-07,
+   "at_rel": -7.99600076675415
+  },
+  {
+   "bin": "a in [-10, -8)",
+   "outputs": 4283012,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 3e-06,
+   "tol_rel": 3e-06,
+   "tight_abs": 1e-18,
+   "tight_rel": 1e-05,
+   "used": 1.0653945605022257e-12,
+   "used_tight": 0.4761984597129737,
+   "max_abs": 3.1961836815085615e-18,
+   "max_rel": 7.126367107226975e-06,
+   "at_used": -8.002473831176758,
+   "want_used": 5.895140626099e-13,
+   "at_rel": -9.994627952575684
+  },
+  {
+   "bin": "a < -10",
+   "outputs": 1059594142,
+   "over": 0,
+   "over_tight": 0,
+   "tol_abs": 3e-06,
+   "tol_rel": 3e-06,
+   "tight_abs": 1e-18,
+   "tight_rel": 1e-05,
+   "used": 2.1917562696831823e-20,
+   "used_tight": 6.575268173208609e-08,
+   "max_abs": 6.575268809049547e-26,
+   "max_rel": 174.75746434717232,
+   "at_used": -10.00016975402832,
+   "want_used": 9.670190172558948e-21,
+   "at_rel": -13.52217960357666
+  }
+ ],
+ "float_cell": "27c14e5c3bb73530"
+}
