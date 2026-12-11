@@ -414,6 +414,8 @@ class Driver:
         self.h = cfg["hosts"][host]
         self.local = host == cfg["state_host"] or self.h.get("state_local", False)   # tosh2: a second driver on tosh
         self.st = State(cfg) if self.local else Remote(cfg, host)
+        fin, cm = self.st.finish, os.environ.get("AMTFLOW_COMMIT")
+        self.st.finish = lambda r, res: fin(r, {"commit": cm, **res})   # every result names the solver that made it
         self.D = data(cfg)
         for sub in ("streams", "ckpt", "work", f"summaries/{host}", "receipts/aborts", "loop"):
             (self.D / sub).mkdir(parents=True, exist_ok=True)
@@ -494,11 +496,13 @@ class Driver:
                 continue
             if run.end and str(run.end["data"].get("status")) == "ok":
                 self.st.finish(d.name, {"state": "done", "host": self.host, "adopted": True, "exit": None,
+                                        "commit": run.meta.get("provenance", {}).get("git_commit"),
                                         "synthetic": bool(run.meta.get("synthetic"))})
                 self.log(f"adopted finished run {d.name}")
                 self.after_run(d.name, True)
             elif run.end and hs.get("state") in ("aborted", "blowup"):
                 self.st.finish(d.name, {"state": "aborted", "host": self.host, "adopted": True, "exit": hs.get("exit"),
+                                        "commit": run.meta.get("provenance", {}).get("git_commit"),
                                         "reason": hs.get("message"), "receipt": hs.get("receipt")})
                 self.log(f"adopted aborted run {d.name} (receipt kept)")
             elif not run.end and d.name not in self.ext_held and now() - hs.get("heartbeat", 0) > 600 \
