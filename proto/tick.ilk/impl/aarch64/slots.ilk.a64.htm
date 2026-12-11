@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ilk_slots__aarch64</title>
+<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
+<script defer src="../../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
+<ilk-mc isa="a64" cell="ilk_slots__aarch64">
+<ilk-note>tick:slots, the count. x0 = the table (slot i is four u32 words at x0 + 16 i; word 0 is its mode: 0 free, 1 waiting,</ilk-note>
+<ilk-note>2 serving), x1 = out (u32), x2 = how many slots. Leaves out = how many slots are serving (CountLaw). No system call.</ilk-note>
+<ilk-note>Free is one store of 0 to the mode, and alloc needs no search, because slots are indexed by fd (README, "Slots").</ilk-note>
+mov x10, #0
+mov x11, #0
+mov x12, #0
+L1:
+cmp x12, x2
+b.cs L2
+ldr w13, [x0, x10, lsl #2]
+add x10, x10, #4
+add x12, x12, #1
+cmp w13, #2
+b.ne L1
+add x11, x11, #1
+b L1
+L2:
+str w11, [x1, xzr]
+ret
+</ilk-mc>

@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ilk_render__aarch64</title>
+<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
+<script defer src="../../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
+<ilk-mc isa="a64" cell="ilk_render__aarch64">
+<ilk-note>tick:render. x0 = out (48 bytes), x1 = t, x2 = c. Leaves out = Tick.render t c (47 bytes) and one zero byte.</ilk-note>
+<ilk-note>Copies the template, then writes t mod 10^10 and c mod 10^5 in decimal, last digit first. No system call.</ilk-note>
+adr x9, L6
+mov x10, #0
+L1:
+ldr w11, [x9, x10, lsl #2]
+str w11, [x0, x10, lsl #2]
+add x10, x10, #1
+cmp w10, #12
+b.ne L1
+mov x12, #10
+<ilk-note>the time: bytes 24 down to 15</ilk-note>
+mov x10, #24
+L2:
+udiv x13, x1, x12
+msub x14, x13, x12, x1
+add x14, x14, #48
+strb w14, [x0, x10]
+mov x1, x13
+cmp w10, #15
+b.eq L3
+subs w10, w10, #1
+b L2
+<ilk-note>the count: bytes 32 down to 28</ilk-note>
+L3:
+mov x10, #32
+L4:
+udiv x13, x2, x12
+msub x14, x13, x12, x2
+add x14, x14, #48
+strb w14, [x0, x10]
+mov x2, x13
+cmp w10, #28
+b.eq L5
+subs w10, w10, #1
+b L4
+L5:
+ret
+<ilk-note>Tick.render 0 0 and a zero byte: "29\r\n&lt;script&gt;t(\"0000000000\",\"00000\")&lt;/script&gt;\n\r\n\0"</ilk-note>
+L6:
+.word 0x0a0d3932
+.word 0x7263733c
+.float 0.23871006
+.word 0x30222874
+.word 0x30303030
+.word 0x30303030
+.word 0x222c2230
+.word 0x30303030
+.float 0.010323092
+.word 0x7263732f
+.float 0.23871006
+.word 0x000a0d0a
+</ilk-mc>

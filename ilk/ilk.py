@@ -117,6 +117,9 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
   ilk.py fmt     [--check] LISTING... write a hand-edited listing (standard Arm assembly) in its canonical form, header included,
                                       or report every error as file:line with the nearest valid line and change nothing.
                                       A folder means every listing in it. Start a new one from `<ilk-mc>` and instructions
+  ilk.py elf     PROGRAM OUT | --check PROGRAM | --sync PROGRAM   a whole program's listing (not a cell; cells it calls are
+                                      embedded and checked against their own listings) -> a static AArch64 Linux ELF, no
+                                      assembler, linker or libc. The convention is ilk/mc/elf.py's docstring
   ilk.py checks  [NAME]               each check's version, or the code under one check's version ("Checks" below)
   ilk.py migrate PKG [--dry-run]      give bin/ folders published before platform.toml their manifest and readable name
 All commands take `--target T`. check, cap, bud and profile build into build/<NAME>/scratch/; only build writes bin/.
@@ -3022,6 +3025,10 @@ def main(argv):
         print(__doc__)
         return 2
     cmd, path = argv[1], argv[2]
+    if cmd == "elf":     # a program listing -> a static Linux ELF (ilk/mc/elf.py documents the convention)
+        sys.path.insert(0, str(HERE / "mc"))
+        import elf
+        return elf.main(argv[2:])
     if cmd == "fmt":     # listings are files, not packages
         return mc().mclist.cmd_fmt([a for a in argv[2:] if a != "--check"], "--check" in argv)
     if cmd == "prove":   # proof files need no spec.ilk; the package only has to be a folder
