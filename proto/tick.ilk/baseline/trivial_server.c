@@ -36,7 +36,8 @@ int main(int argc, char **argv) {
         long long now = t.tv_sec * 1000LL + t.tv_nsec / 1000000;
         if (now >= next) {
             char body[96], msg[128];
-            int bl = snprintf(body, sizeof body, "<script>t(%lld,%d)</script>\n", next, n);
+            /* protocol.h: whole seconds; at periods under 1000 ms (the ceiling test) lateness then reads the phase too */
+            int bl = snprintf(body, sizeof body, "<script>t(\"%010lld\",\"%05d\")</script>\n", next / 1000 % 10000000000LL, n % 100000);
             int ml = snprintf(msg, sizeof msg, "%x\r\n%s\r\n", bl, body);
             for (int i = 0; i < n; i++) if (write(fds[i], msg, ml) < 0 && errno != EAGAIN) { state[fds[i]] = 0; close(fds[i]); fds[i--] = fds[--n]; }
             next += period;
