@@ -82,7 +82,7 @@ def work(a):
             w.field("shells", s.profile().astype(np.float32), t=s.t, step=s.steps, grid=ams.grid([256], axes=("shell",)), units="mixed", comp_shape=[7],
                     components=["r", "u_phi", "s_rphi", "s_rr", "s_phiphi", "alpha_s", "m"])
     s.dead = None
-    s.run(T * TAU0, every * TAU0, on, max_steps=20_000_000)
+    s.run(T * TAU0, every * TAU0, on, max_steps=1_500_000 if T <= 100 else 20_000_000)
     if w:
         w.close("ok" if not s.dead else s.dead)
     G0 = rows[0]["L_wall"] or 1.0
@@ -135,7 +135,9 @@ if __name__ == "__main__":
     if cmd == "run":
         J = [j for j in jobs() if len(sys.argv) < 4 or re.search(sys.argv[3], j["id"])]
         A = [(j, 100, 0.25, j["N"] == 1600 and j["kind"] == "reading" or j["kind"] in ("driven", "control")) for j in J]
-        print(len(A), "runs", flush=True)
+        old = [r for r in load("part-run.jsonl").values() if r["dead"] != "blow-up"]
+        A = [a for a in A if a[0]["id"] not in {r["id"] for r in old}]
+        print(len(A), "runs,", len(old), "kept", flush=True)
     elif cmd == "long":
         R = load("0b-runs.jsonl")
         A = [({k: v for k, v in r.items() if k in ("id", "kind", "case", "law", "ext", "N", "a", "G", "R", "hold", "p_out", "p_in", "his", "face", "mu", "tr", "convected", "wall", "u_wall")}, 2000, 5.0, False)
@@ -145,11 +147,11 @@ if __name__ == "__main__":
             a[0]["G"] = G[a[0]["id"]]
         print(len(A), "continued", flush=True)
     if cmd in ("run", "long"):
-        out, t0 = [], time.time(); REC.mkdir(exist_ok=True)
+        out, t0 = (list(old) if cmd == "run" else []), time.time(); REC.mkdir(exist_ok=True)
         with mp.get_context("spawn").Pool(procs) as p:
-            for i, r in enumerate(p.imap_unordered(work, sorted(A, key=lambda a: -a[0]["N"]))):
+            for i, r in enumerate(p.imap_unordered(work, sorted(A, key=lambda a: (a[0]["N"], a[0]["law"] in "SQI")))):
                 out.append(r)
-                with open(REC / ("part-" + cmd + ".jsonl"), "a" if i else "w") as f:
+                with open(REC / ("part-" + cmd + ".jsonl"), "a" if i or cmd == "run" else "w") as f:
                     f.write(json.dumps(r) + "\n")
                 if i % 10 == 0 or cmd == "long":
                     print(f"{i + 1}/{len(A)} {time.time() - t0:.0f} s  {r['id']}  G(end) {r['G'][-1]:.3f}  a x{r['radius'][-1] / r['radius'][0]:.3f}  {r['dead'] or ''}", flush=True)

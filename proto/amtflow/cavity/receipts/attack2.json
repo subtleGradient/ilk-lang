@@ -1,0 +1,1574 @@
+[
+{
+"reading": "b",
+"l": 0,
+"window": "c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "b",
+"l": 0,
+"window": "c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "b",
+"l": 0,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "b",
+"l": 0,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "b",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "b",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "b",
+"l": 1,
+"window": "c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "b",
+"l": 1,
+"window": "c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "b",
+"l": 1,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": [
+[
+2.993949325968441,
+-1.639942800376528,
+0.9128212658639787
+],
+[
+3.1532878644093603,
+-1.6681373810095752,
+0.945152329870144
+],
+[
+2.9590756765192245,
+-4.628223069313385,
+0.3196772964703077
+]
+]
+},
+{
+"reading": "b",
+"l": 1,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "b",
+"l": 1,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": [
+[
+4.493856287009875,
+-1.9125826988635262,
+1.1748135883693198
+],
+[
+4.718373927509125,
+-1.9128140705912517,
+1.2333592689567245
+],
+[
+4.269854934596268,
+-1.912928185760838,
+1.116052073041623
+],
+[
+4.044757702645591,
+-1.913675523339205,
+1.0568034270480255
+],
+[
+4.717247019046123,
+-6.737819328583024,
+0.35005739906342737
+]
+]
+},
+{
+"reading": "b",
+"l": 1,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "b",
+"l": 2,
+"window": "c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "b",
+"l": 2,
+"window": "c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "b",
+"l": 2,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": [
+[
+3.029284180145474,
+-1.6686692733332442,
+0.907694600888269
+],
+[
+3.219716617526975,
+-1.6758845406995238,
+0.9606021594372626
+]
+]
+},
+{
+"reading": "b",
+"l": 2,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "b",
+"l": 2,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": [
+[
+4.044347405265803,
+-1.9128628875483753,
+1.0571451387321464
+],
+[
+4.494734445632598,
+-1.9129733455054152,
+1.174803207842154
+],
+[
+4.268463629952029,
+-1.9130840467534025,
+1.1155975183619928
+],
+[
+4.718769652531241,
+-1.9131143906044115,
+1.2332690809566376
+]
+]
+},
+{
+"reading": "b",
+"l": 2,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "c",
+"l": 0,
+"window": "c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": [],
+"note": "an incompressible inside cannot breathe"
+},
+{
+"reading": "c",
+"l": 0,
+"window": "c/r_c",
+"who": "electron",
+"delta": null,
+"roots": [],
+"note": "an incompressible inside cannot breathe"
+},
+{
+"reading": "c",
+"l": 0,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": [],
+"note": "an incompressible inside cannot breathe"
+},
+{
+"reading": "c",
+"l": 0,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": null,
+"roots": [],
+"note": "an incompressible inside cannot breathe"
+},
+{
+"reading": "c",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": [],
+"note": "an incompressible inside cannot breathe"
+},
+{
+"reading": "c",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": null,
+"roots": [],
+"note": "an incompressible inside cannot breathe"
+},
+{
+"reading": "c",
+"l": 1,
+"window": "c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "c",
+"l": 1,
+"window": "c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "c",
+"l": 1,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "c",
+"l": 1,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "c",
+"l": 1,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "c",
+"l": 1,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "c",
+"l": 2,
+"window": "c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "c",
+"l": 2,
+"window": "c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "c",
+"l": 2,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "c",
+"l": 2,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "c",
+"l": 2,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "c",
+"l": 2,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "d",
+"l": 0,
+"window": "c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "d",
+"l": 0,
+"window": "c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "d",
+"l": 0,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": [
+[
+3.1322427931322268,
+-0.00014096091689314678,
+11110.323564036456
+]
+]
+},
+{
+"reading": "d",
+"l": 0,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": null,
+"roots": [
+[
+3.1262749067669526,
+-0.00013730227187268052,
+11384.643764911358
+]
+]
+},
+{
+"reading": "d",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "d",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "d",
+"l": 1,
+"window": "c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": [
+[
+0.9142940310697192,
+-0.037256276404666396,
+12.270335622633542
+]
+]
+},
+{
+"reading": "d",
+"l": 1,
+"window": "c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "d",
+"l": 1,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": [
+[
+3.3478205267395036,
+-0.037262909520640486,
+44.92162004801444
+],
+[
+3.0788625030959214,
+-0.03726310346373767,
+41.312480938310664
+]
+]
+},
+{
+"reading": "d",
+"l": 1,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "d",
+"l": 1,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": [
+[
+4.48706470040192,
+-0.0004428076481526443,
+5066.607046108587
+],
+[
+4.42271640221909,
+-0.03711427076061307,
+59.5824235742849
+],
+[
+4.691727010290187,
+-0.03724853760497378,
+62.978673955560915
+],
+[
+4.154199063208325,
+-0.037255551619405955,
+55.7527520414495
+]
+]
+},
+{
+"reading": "d",
+"l": 1,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": null,
+"roots": [
+[
+4.471511359118423,
+-0.0005022628428709233,
+4451.365876041479
+]
+]
+},
+{
+"reading": "d",
+"l": 2,
+"window": "c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": [
+[
+1.0379531884203588,
+-0.03725033969581084,
+13.932130510706278
+]
+]
+},
+{
+"reading": "d",
+"l": 2,
+"window": "c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "d",
+"l": 2,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": [
+[
+2.9393562794090378,
+-0.03726245371352176,
+39.44126039051485
+],
+[
+3.208786537288243,
+-0.0372626455668205,
+43.056343537580425
+]
+]
+},
+{
+"reading": "d",
+"l": 2,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "d",
+"l": 2,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": [
+[
+4.822859566765642,
+-0.037261455777364685,
+64.7164672736082
+],
+[
+4.55404357309418,
+-0.03726221697577167,
+61.108059888858364
+],
+[
+4.2851669208542615,
+-0.03726257623252619,
+57.49960622843054
+]
+]
+},
+{
+"reading": "d",
+"l": 2,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 0,
+"window": "c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 0,
+"window": "c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 0,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 0,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 1,
+"window": "c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 1,
+"window": "c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 1,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 1,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 1,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 1,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 2,
+"window": "c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 2,
+"window": "c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 2,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 2,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 2,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "e",
+"l": 2,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": null,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "c/r_c",
+"who": "neutron",
+"delta": 0.1,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "c/r_c",
+"who": "neutron",
+"delta": 0.01,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "c/r_c",
+"who": "neutron",
+"delta": 0.001,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "c/r_c",
+"who": "neutron",
+"delta": 0.0001,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "c/r_c",
+"who": "neutron",
+"delta": 1e-06,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": 0.1,
+"roots": [
+[
+3.115770997192746,
+-0.3921903473718068,
+3.9722688460750324
+]
+]
+},
+{
+"reading": "f",
+"l": 0,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": 0.01,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": 0.001,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": 0.0001,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": 1e-06,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": 0.1,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": 0.01,
+"roots": [
+[
+4.869448018582741,
+-0.19063918055127882,
+12.771372612129277
+]
+]
+},
+{
+"reading": "f",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": 0.001,
+"roots": [
+[
+4.683359482680076,
+-0.07422213823008,
+31.549613055893147
+]
+]
+},
+{
+"reading": "f",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": 0.0001,
+"roots": [
+[
+4.613323519109171,
+-0.03539603807938624,
+65.16723013974627
+]
+]
+},
+{
+"reading": "f",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": 1e-06,
+"roots": [
+[
+4.554961721895847,
+-0.01291041924962945,
+176.40642158180034
+]
+]
+},
+{
+"reading": "f",
+"l": 1,
+"window": "c/r_c",
+"who": "neutron",
+"delta": 0.1,
+"roots": [
+[
+0.9794323289294068,
+-0.10756147483815316,
+4.552895590187613
+],
+[
+1.0915967072490458,
+-0.2526362487860875,
+2.1604118816958136
+]
+]
+},
+{
+"reading": "f",
+"l": 1,
+"window": "c/r_c",
+"who": "neutron",
+"delta": 0.01,
+"roots": [
+[
+1.0294297377790327,
+-0.06928657537644485,
+7.428782070595777
+]
+]
+},
+{
+"reading": "f",
+"l": 1,
+"window": "c/r_c",
+"who": "neutron",
+"delta": 0.001,
+"roots": []
+},
+{
+"reading": "f",
+"l": 1,
+"window": "c/r_c",
+"who": "neutron",
+"delta": 0.0001,
+"roots": []
+},
+{
+"reading": "f",
+"l": 1,
+"window": "c/r_c",
+"who": "neutron",
+"delta": 1e-06,
+"roots": []
+},
+{
+"reading": "f",
+"l": 1,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": 0.1,
+"roots": [
+[
+2.9079755310766346,
+-0.14146900973145224,
+10.277782874838758
+],
+[
+3.1208767609860524,
+-0.14379209717040178,
+10.85204549624044
+],
+[
+3.3336952031873057,
+-0.145966770923287,
+11.419363400658266
+]
+]
+},
+{
+"reading": "f",
+"l": 1,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": 0.01,
+"roots": [
+[
+2.8660887266998047,
+-0.09381018637398296,
+15.275999534175734
+],
+[
+3.0489290439539674,
+-0.0954720816256479,
+15.967647253722884
+],
+[
+3.2317235583983264,
+-0.09704762428655139,
+16.65019407819842
+]
+]
+},
+{
+"reading": "f",
+"l": 1,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": 0.001,
+"roots": [
+[
+3.3636791128945966,
+-0.06468257356703652,
+26.001432282286245
+],
+[
+2.9173617130438987,
+-0.06505990601132126,
+22.420580445783614
+],
+[
+3.091970385650912,
+-0.06618390572298445,
+23.358929575662135
+],
+[
+3.2665456028993396,
+-0.0672715946631869,
+24.27878824081819
+]
+]
+},
+{
+"reading": "f",
+"l": 1,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": 0.0001,
+"roots": [
+[
+3.301493301475229,
+-0.032373712361278624,
+50.99034155600983
+],
+[
+3.0532544148365837,
+-0.04914044880273056,
+31.066611002003356
+]
+]
+},
+{
+"reading": "f",
+"l": 1,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": 1e-06,
+"roots": [
+[
+3.2458818843940866,
+-0.012515033610353636,
+129.67931151654207
+],
+[
+3.0364917985142794,
+-0.03981380698527221,
+38.13365297668631
+]
+]
+},
+{
+"reading": "f",
+"l": 1,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": 0.1,
+"roots": [
+[
+4.609510734149935,
+-0.15668786139806515,
+14.709214526961611
+],
+[
+4.055773397475982,
+-0.48215451945446275,
+4.205885492958686
+]
+]
+},
+{
+"reading": "f",
+"l": 1,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": 0.01,
+"roots": [
+[
+4.145222012871314,
+-0.10387496978016342,
+19.952939681446292
+],
+[
+4.327854579241884,
+-0.1050674593550748,
+20.595599274062234
+],
+[
+4.693070955603143,
+-0.1073119620243854,
+21.8664856511369
+]
+]
+},
+{
+"reading": "f",
+"l": 1,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": 0.001,
+"roots": [
+[
+4.139092957545604,
+-0.07222097183418688,
+28.65575505580709
+],
+[
+4.313558077907875,
+-0.07312257102960026,
+29.495393947251475
+],
+[
+4.662457711549686,
+-0.07484729871804789,
+31.14646614778517
+]
+]
+},
+{
+"reading": "f",
+"l": 1,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": 0.0001,
+"roots": [
+[
+4.430079768761388,
+-0.053092200479723003,
+41.72062684097381
+],
+[
+4.774096515817421,
+-0.054015553467006115,
+44.191868909883
+]
+]
+},
+{
+"reading": "f",
+"l": 1,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": 1e-06,
+"roots": []
+},
+{
+"reading": "f",
+"l": 2,
+"window": "c/r_c",
+"who": "neutron",
+"delta": 0.1,
+"roots": [
+[
+1.071406859972267,
+-0.11188668774256127,
+4.787910347464455
+]
+]
+},
+{
+"reading": "f",
+"l": 2,
+"window": "c/r_c",
+"who": "neutron",
+"delta": 0.01,
+"roots": [
+[
+0.9195146790086991,
+-0.0676815423390553,
+6.792950095628197
+]
+]
+},
+{
+"reading": "f",
+"l": 2,
+"window": "c/r_c",
+"who": "neutron",
+"delta": 0.001,
+"roots": [
+[
+0.9270325033291771,
+-0.01258646508258363,
+36.826563186988345
+],
+[
+1.0625327378064207,
+-0.05066842585163714,
+10.48515638632268
+]
+]
+},
+{
+"reading": "f",
+"l": 2,
+"window": "c/r_c",
+"who": "neutron",
+"delta": 0.0001,
+"roots": [
+[
+1.0492205614643446,
+-0.04283379545949459,
+12.247578695851633
+]
+]
+},
+{
+"reading": "f",
+"l": 2,
+"window": "c/r_c",
+"who": "neutron",
+"delta": 1e-06,
+"roots": []
+},
+{
+"reading": "f",
+"l": 2,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": 0.1,
+"roots": [
+[
+3.008385923412671,
+-0.1428225986357924,
+10.531897445320487
+],
+[
+3.2216394741805368,
+-0.14503771672674562,
+11.10621273861536
+],
+[
+3.434765618522394,
+-0.1471179538881059,
+11.673509343172308
+]
+]
+},
+{
+"reading": "f",
+"l": 2,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": 0.01,
+"roots": [
+[
+2.952243246614071,
+-0.09467095459375999,
+15.59212780351885
+],
+[
+3.1353632780031977,
+-0.0962786325127105,
+16.282757638821227
+],
+[
+3.3184051225147853,
+-0.09780490701806623,
+16.964410190082894
+]
+]
+},
+{
+"reading": "f",
+"l": 2,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": 0.001,
+"roots": [
+[
+3.3493714090081697,
+-0.06776597954050806,
+24.71277941910392
+]
+]
+},
+{
+"reading": "f",
+"l": 2,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": 0.0001,
+"roots": [
+[
+3.134678653935773,
+-0.0493591498324089,
+31.75377477710894
+]
+]
+},
+{
+"reading": "f",
+"l": 2,
+"window": "pi c/r_c",
+"who": "neutron",
+"delta": 1e-06,
+"roots": []
+},
+{
+"reading": "f",
+"l": 2,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": 0.1,
+"roots": [
+[
+4.07358063463492,
+-0.15269134480095273,
+13.339265038058343
+],
+[
+4.286376687222393,
+-0.15436417411844375,
+13.883975059956118
+],
+[
+4.499117970282367,
+-0.1559597060892553,
+14.4239755354102
+],
+[
+4.711813530541414,
+-0.15748420550599965,
+14.959638382154802
+],
+[
+4.924469916066077,
+-0.15894505684885477,
+15.491107473536882
+],
+[
+4.867008498984104,
+-0.567445590891628,
+4.2885243775853175
+]
+]
+},
+{
+"reading": "f",
+"l": 2,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": 0.01,
+"roots": [
+[
+4.050005444427455,
+-0.10323750217613789,
+19.61499144718539
+],
+[
+4.781013652824021,
+-0.10784468800915638,
+22.16619910114672
+],
+[
+4.161491223641849,
+-0.19450291324009839,
+10.697760651288597
+]
+]
+},
+{
+"reading": "f",
+"l": 2,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": 0.001,
+"roots": [
+[
+4.39733425529332,
+-0.07352485421214162,
+29.903726450144802
+],
+[
+4.74645347280988,
+-0.07524240015201834,
+31.54108231010862
+],
+[
+4.920988269681571,
+-0.07606941642724402,
+32.34537939691052
+]
+]
+},
+{
+"reading": "f",
+"l": 2,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": 0.0001,
+"roots": [
+[
+4.3406233054842085,
+-0.052810554418276597,
+41.09617247250497
+],
+[
+4.856979405409665,
+-0.05422345093262703,
+44.78670503141244
+]
+]
+},
+{
+"reading": "f",
+"l": 2,
+"window": "4.493 c/r_c",
+"who": "neutron",
+"delta": 1e-06,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "c/r_c",
+"who": "electron",
+"delta": 0.1,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "c/r_c",
+"who": "electron",
+"delta": 0.01,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "c/r_c",
+"who": "electron",
+"delta": 0.001,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "c/r_c",
+"who": "electron",
+"delta": 0.0001,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "c/r_c",
+"who": "electron",
+"delta": 1e-06,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": 0.1,
+"roots": [
+[
+3.1116120662716518,
+-0.3892150806548968,
+3.997291241947801
+]
+]
+},
+{
+"reading": "f",
+"l": 0,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": 0.01,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": 0.001,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": 0.0001,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "pi c/r_c",
+"who": "electron",
+"delta": 1e-06,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": 0.1,
+"roots": []
+},
+{
+"reading": "f",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": 0.01,
+"roots": [
+[
+4.851956884515732,
+-0.18997985450090815,
+12.769661544541657
+]
+]
+},
+{
+"reading": "f",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": 0.001,
+"roots": [
+[
+4.666827410898575,
+-0.07412478383097763,
+31.479534709605804
+]
+]
+},
+{
+"reading": "f",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": 0.0001,
+"roots": [
+[
+4.597180074077363,
+-0.03548192519379901,
+64.7819988482585
+]
+]
+},
+{
+"reading": "f",
+"l": 0,
+"window": "4.493 c/r_c",
+"who": "electron",
+"delta": 1e-06,
+"roots": []
+}
+]

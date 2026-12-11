@@ -185,8 +185,10 @@ class Line:
             s = t0 + i * every
             while self.t < s - 1e-12 * s:
                 self.step(min(self.dt(cfl), s - self.t))
-                if not (self.a >= 0 and math.isfinite(self.q) and np.isfinite(self.L[0])) or (self.a0 and self.a < 1e-4 * self.a0):
-                    self.dead = "the cavity closed" if self.a < 1e-3 * self.a0 else "blow-up"; on(self); return self
+                if not (self.a >= 0 and math.isfinite(self.q) and np.isfinite(self.L[0])) or (self.a0 and self.a < 1e-2 * self.a0):
+                    self.dead = "the cavity closed" if self.a < 1e-2 * self.a0 else "blow-up"; on(self); return self
+                if self.law in "SQ" and self.steps % 500 == 0 and self.E0 and sum(self.energy().values()) > 10 * abs(self.E0):
+                    self.dead = "makes energy"; on(self); return self
                 if self.steps > max_steps:
                     self.dead = "step limit"; on(self); return self
             on(self)

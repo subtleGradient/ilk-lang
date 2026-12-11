@@ -1,0 +1,82 @@
+[
+{
+"reading": "a gripping wall, his relaxation",
+"a": "rc",
+"half_stress": 5.5,
+"half_energy": 5.5,
+"stress_100": 1.5164352946113288e-06,
+"energy_100": 1.6231412265722794e-06,
+"exact_stress_at_7_5": 0.36606802090798396,
+"stress_at_7_5": 0.36606802090798257
+},
+{
+"reading": "b free wall, his relaxation",
+"a": "rc",
+"half_stress": 0.5,
+"half_energy": 2.5,
+"stress_100": 1.1012951291208682e-06,
+"energy_100": 7.323762379014442e-05,
+"exact_stress_at_7_5": null,
+"stress_at_7_5": -0.012262499588180138
+},
+{
+"reading": "d gripping wall, no relaxation inside r_e (H32)",
+"a": "rc",
+"half_stress": null,
+"half_energy": null,
+"stress_100": 0.9999999622413044,
+"energy_100": 0.9999999644429467,
+"exact_stress_at_7_5": 0.99999999716815,
+"stress_at_7_5": 0.999999997168099
+},
+{
+"reading": "d free wall, no relaxation (H32)",
+"a": "rc",
+"half_stress": 0.5,
+"half_energy": 3.5,
+"stress_100": 0.0008922728405256797,
+"energy_100": 0.5025301511297238,
+"exact_stress_at_7_5": null,
+"stress_at_7_5": -0.020012613395625913
+},
+{
+"reading": "a gripping wall, his relaxation",
+"a": "rt",
+"half_stress": 5.5,
+"half_energy": 5.5,
+"stress_100": 1.5164352946087542e-06,
+"energy_100": 2.1043426217058718e-06,
+"exact_stress_at_7_5": 0.36606802090798396,
+"stress_at_7_5": 0.3660680209080065
+},
+{
+"reading": "b free wall, his relaxation",
+"a": "rt",
+"half_stress": 0.5,
+"half_energy": 1.5,
+"stress_100": -4.061473908189229e-06,
+"energy_100": 3.299053607912003e-05,
+"exact_stress_at_7_5": null,
+"stress_at_7_5": 0.013664918245090637
+},
+{
+"reading": "d gripping wall, no relaxation inside r_e (H32)",
+"a": "rt",
+"half_stress": null,
+"half_energy": null,
+"stress_100": 0.9999999622423669,
+"energy_100": 0.9999999651156982,
+"exact_stress_at_7_5": 0.99999999716815,
+"stress_at_7_5": 0.9999999971681774
+},
+{
+"reading": "d free wall, no relaxation (H32)",
+"a": "rt",
+"half_stress": 0.5,
+"half_energy": 2.0,
+"stress_100": -0.00316147931706071,
+"energy_100": 0.49891648576328823,
+"exact_stress_at_7_5": null,
+"stress_at_7_5": 0.022626873669282208
+}
+]

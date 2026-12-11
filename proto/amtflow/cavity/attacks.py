@@ -33,7 +33,7 @@ def twist():
     out = []
     for n, a in (("rc", RC), ("rt", RT)):
         for wall, tr, label in (("driven", R_E, "a gripping wall, his relaxation"), ("free", R_E, "b free wall, his relaxation"), ("driven", 1e9, "d gripping wall, no relaxation inside r_e (H32)"), ("free", 1e9, "d free wall, no relaxation (H32)")):
-            s = Line(a, lambda r: 0.0, hold="fixed", wall=wall, u_wall=0.0, tr=tr); rf, rc = s.radii(a); s.Crt = -0.1 * (a / rf) ** 2
+            s = Line(a, lambda r: 0.0, hold="fixed", wall=wall, u_wall=0.0, tr=tr); rf, rc = s.radii(a); s.Crt = -0.1 * (a / rf) ** 2; s.Crr = 1 + s.Crt ** 2
             E0, s0, rows = s.elastic(), 0.1, []
             s.run(100 * TAU0, TAU0 / 2, lambda s: rows.append((s.t / TAU0, -s.Crt[0] / s0 if wall == "driven" else -s.Crt[1] / s0, s.elastic() / E0, abs(s.look()["J"]))))
             t, w, e, J = map(list, zip(*rows)); out.append(dict(reading=label, a=n, half_stress=B.half(t, w), half_energy=B.half(t, e), stress_100=w[-1], energy_100=e[-1], exact_stress_at_7_5=math.exp(-7.5 * TAU0 / tr) if wall == "driven" else None, stress_at_7_5=w[15]))
