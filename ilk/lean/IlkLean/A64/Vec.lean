@@ -100,18 +100,20 @@ theorem allOnes_lanes : BitVec.allOnes 128 = ofLanes (BitVec.allOnes 32) (BitVec
 theorem ofLanes_not (a b c d : BitVec 32) : ~~~(ofLanes a b c d) = ofLanes (~~~a) (~~~b) (~~~c) (~~~d) := by
   simp only [BitVec.not_def, allOnes_lanes, ofLanes_xor]
 
--- The rules that keep a vector in `ofLanes` form, bundled for `simp only`.
-theorem vec_rules (a b c d a' b' c' d' : BitVec 32) :
-    lane (ofLanes a b c d) 0 = a ∧ lane (ofLanes a b c d) 1 = b ∧ lane (ofLanes a b c d) 2 = c ∧
-    lane (ofLanes a b c d) 3 = d ∧
-    (∀ f, map4 f (ofLanes a b c d) = ofLanes (f a) (f b) (f c) (f d)) ∧
-    (∀ f, zip4 f (ofLanes a b c d) (ofLanes a' b' c' d') = ofLanes (f a a') (f b b') (f c c') (f d d')) ∧
-    ofLanes a b c d ||| ofLanes a' b' c' d' = ofLanes (a ||| a') (b ||| b') (c ||| c') (d ||| d') ∧
-    ofLanes a b c d &&& ofLanes a' b' c' d' = ofLanes (a &&& a') (b &&& b') (c &&& c') (d &&& d') ∧
-    ~~~(ofLanes a b c d) = ofLanes (~~~a) (~~~b) (~~~c) (~~~d) :=
-  ⟨lane0 a b c d, lane1 a b c d, lane2 a b c d, lane3 a b c d, fun f ↦ map4_ofLanes f a b c d,
-    fun f ↦ zip4_ofLanes f a b c d a' b' c' d', ofLanes_or a b c d a' b' c' d', ofLanes_and a b c d a' b' c' d',
-    ofLanes_not a b c d⟩
+-- The rules that keep a vector in `ofLanes` form, bundled for `simp only`. Each conjunct binds its own variables:
+-- a rule whose statement leaves a theorem argument unused cannot be instantiated by `simp`.
+theorem vec_rules :
+    (∀ a b c d : BitVec 32, lane (ofLanes a b c d) 0 = a) ∧ (∀ a b c d : BitVec 32, lane (ofLanes a b c d) 1 = b) ∧
+    (∀ a b c d : BitVec 32, lane (ofLanes a b c d) 2 = c) ∧ (∀ a b c d : BitVec 32, lane (ofLanes a b c d) 3 = d) ∧
+    (∀ f a b c d, map4 f (ofLanes a b c d) = ofLanes (f a) (f b) (f c) (f d)) ∧
+    (∀ f a b c d a' b' c' d',
+      zip4 f (ofLanes a b c d) (ofLanes a' b' c' d') = ofLanes (f a a') (f b b') (f c c') (f d d')) ∧
+    (∀ a b c d a' b' c' d' : BitVec 32,
+      ofLanes a b c d ||| ofLanes a' b' c' d' = ofLanes (a ||| a') (b ||| b') (c ||| c') (d ||| d')) ∧
+    (∀ a b c d a' b' c' d' : BitVec 32,
+      ofLanes a b c d &&& ofLanes a' b' c' d' = ofLanes (a &&& a') (b &&& b') (c &&& c') (d &&& d')) ∧
+    (∀ a b c d : BitVec 32, ~~~(ofLanes a b c d) = ofLanes (~~~a) (~~~b) (~~~c) (~~~d)) :=
+  ⟨lane0, lane1, lane2, lane3, map4_ofLanes, zip4_ofLanes, ofLanes_or, ofLanes_and, ofLanes_not⟩
 
 /-! ## Masks: what the compares produce, and how they combine -/
 

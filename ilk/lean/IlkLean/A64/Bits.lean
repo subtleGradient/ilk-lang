@@ -164,7 +164,7 @@ theorem cmpw0_ne (w : BitVec 32) :
   have hw := w.isLt
   have er : BitVec.ofNat 32 (w.toNat + (0xFFFFFFFF#32).toNat + true.toNat) = w := by
     refine BitVec.eq_of_toNat_eq ?_
-    simp only [BitVec.toNat_ofNat, Bool.toNat_true, BitVec.reduceToNat]
+    simp only [BitVec.toNat_ofNat, Bool.toNat_true]
     omega
   simp only [cond_ne, addWithCarry, er, Bool.not_eq_true', decide_eq_false_iff_not]
   refine rfl
