@@ -8,9 +8,9 @@ Reads what build.py wrote (index.json, build.json, tables/, figdata/, verdicts.j
 
   python3 proto/amtflow/report/gaps.py [REPORT_DIR]          # default: proto/amtflow/report
 
-next_runs is ranked by score = stratum weight x value / (N/144)^2: the primary strata in PREREG §2 order first;
-within a stratum, the runs that unlock a verdict soonest (the base pair and ladder, chaos, the negative control,
-mirror, swaps, then seeds to 8, the lobe set, topology and the other ladder axes). Runs already in the index as
+next_runs follows PLAN §3 in the loop's order (report/plan.py): the pair, its chaos twins and mirrors in the primary
+strata, coarse before fine; swaps; lobes; the other ladder axes; secondary levels and readings; hero; stretch;
+then the refinement candidates. Runs already in the index as
 usable REAL runs (done or running) are left out. The unattended loop can take the queue from the top.
 """
 from __future__ import annotations
@@ -78,53 +78,33 @@ def _load(p):
     return json.loads(p.read_text()) if p.is_file() else None
 
 
-def planned_runs():
-    """Every run the campaign wants, with its category, value and reason (PREREG §7, REPORT-SHAPE §2)."""
-    out = []
-    weights = {s: w for s, w in zip(S.PRIMARY, (3.0, 2.0, 1.5))}
-    order = list(S.PRIMARY) + [s for s in S.strata() if s not in S.PRIMARY]
-    for st in order:
-        w = weights.get(st, 0.5)
+def _category(it):
+    if it["control"] == "chaos":
+        return "chaos"
+    if it["control"] == "mirror":
+        return "mirror"
+    if it["ic"] == "p_med":
+        return "p_med"
+    return {"pair": "base", "gate": "base", "levels": "base", "reading": "base", "stretch": "base", "swap": "swap",
+            "ladder": "ladder_axes", "hero": "hero", "refine": "seeds8",
+            "lobe": "topology" if it["ic"] in S.IC_CONTROLS else "lobes"}.get(it["category"], it["category"])
 
-        def add(ic, N, seed, variant, cat, value, why, control="none", pair=None):
-            out.append({"run": S.run_id(ic, st, N, seed, variant), "stratum": S.stratum_id(st), "ic": ic, "grid": N, "seed": seed,
-                        "variant": variant, "control": control, "pair_with": pair, "category": cat, "why": why,
-                        "score": round(w * value / (N / 144) ** 2, 4)})
-        for N, v in zip(S.LADDER_GRIDS, (10, 9, 8)):
-            for ic in ("p", "n"):
-                add(ic, N, 0, None, "base", v, "base p/n pair, resolution ladder (PREREG §7.2)")
-        for N in S.LADDER_GRIDS:
-            for ic in ("p", "n"):
-                for s in (1, 2):
-                    add(ic, N, s, None, "base", 7, "sweep seeds {0,1,2} (§7.5)")
-        for N in S.LADDER_GRIDS[1:]:
-            for ic in ("p", "n"):
-                for s in range(3):
-                    add(ic, N, s, "chaos", "chaos", 7, "chaos control at the two finest grids (§7.1)", "chaos", S.run_id(ic, st, N, s))
-            for s in range(3):
-                add("p_med", N, s, None, "p_med", 6, "negative control p_med vs n (§7.3)")
-        for ic in ("p", "n"):
-            add(ic, 192, 0, "mirror", "mirror", 5, "mirror control (§7.4)", "mirror", S.run_id(ic, st, 192, 0))
-        for x in S.SWAPS:
-            if x == "X_sgn" and st[1] != "R2":
-                continue
-            for ic in ("n", "p"):
-                add(ic, 192, 0, x, "swap", 4, f"null swap {x}, {'n with p' if ic == 'n' else 'p with n'}'s factor (§7.3)", f"swap:{x}", S.run_id(ic, st, 192, 0))
+
+def planned_runs():
+    """PLAN §3's queue in the loop's order (report/plan.py), then the refinement candidates the rules of PLAN §4 may
+    add (seeds 3-7 of the pair at the two finest grids of each primary stratum). Score: higher first, following
+    the order (information per GPU-minute by the orchestrator's categories)."""
+    import plan
+    q = plan.queue()
+    for st in S.PRIMARY:
         for N in S.LADDER_GRIDS[1:]:
             for ic in ("p", "n", "p_med"):
                 for s in range(3, S.SEEDS_REFINE):
-                    add(ic, N, s, None, "seeds8", 3, "8 seeds per kind (H0 support needs >= 8; grade B)")
-            for ic in S.IC_LOBES:
-                for s in range(3):
-                    add(ic, N, s, None, "lobes", 3, "lobe combinations for H1b at the two finest grids")
-        for ic in S.IC_CONTROLS:
-            add(ic, 192, 0, None, "topology", 2, "topology control (§7.4)")
-        for var, N in (("cfl0.25", 192), ("cfl0.125", 192), ("box1.5", 192), ("f64", 144), ("dealias_alt", 192)):
-            for ic in ("p", "n"):
-                add(ic, N, 0, var, "ladder_axes", 2, f"ladder axis {var} (§7.2)", f"ladder:{var}", S.run_id(ic, st, N, 0))
-        if st == S.PRIMARY[0]:
-            for ic in ("p", "n"):
-                add(ic, 256, 0, "hero", "hero", 2.5, "hero run: slices, tracers, video fields (F10, F11, V1-V4)")
+                    q.append(plan.item("refine", ic, st, N, s, block="Q6", why="8 seeds per kind (H0 support; grade B)"))
+    out = []
+    for i, it in enumerate(q):
+        out.append({**it, "stratum": S.stratum_id(it["stratum"]), "grid": it["N"], "category": _category(it),
+                    "score": round(1000.0 / (1 + i), 4)})
     return out
 
 

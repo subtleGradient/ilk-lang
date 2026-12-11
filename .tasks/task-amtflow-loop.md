@@ -1,7 +1,7 @@
 ---
 id: task-amtflow-loop
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-amtflow-amt-terms", "task-amtflow-fallback-report"]
 ---
 

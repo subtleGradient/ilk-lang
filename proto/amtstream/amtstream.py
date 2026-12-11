@@ -101,15 +101,24 @@ def _git(*args, cwd=REPO):
 
 def provenance(repo: Path | None = None) -> dict:
     """What the code was: this repo's commit and dirtiness, and the upstream revision of repos/asymmetric-tensor
-    (the git-subtree-split of its last subtree merge, i.e. the commit in Binyamin's repository)."""
+    (the git-subtree-split of its last subtree merge, i.e. the commit in Binyamin's repository).
+
+    Hosts that run a synced copy without .git: the commit comes from $AMTFLOW_COMMIT (as proto/amtflow/prov.py reads
+    it) or $AMTSTREAM_COMMIT, the upstream revision from $AMTFLOW_UPSTREAM; `commit_source` says which."""
     repo = Path(repo or REPO)
     commit = _git("rev-parse", "HEAD", cwd=repo)
-    dirty = bool(_git("status", "--porcelain", "--untracked-files=no", cwd=repo))
-    msg = _git("log", "-1", f"--grep=git-subtree-dir: {UPSTREAM_DIR}", "--format=%B", cwd=repo)
+    src = "git" if commit else None
+    if not commit:
+        commit = os.environ.get("AMTFLOW_COMMIT") or os.environ.get("AMTSTREAM_COMMIT") or ""
+        src = "env" if commit else None
+    dirty = bool(_git("status", "--porcelain", "--untracked-files=no", cwd=repo)) if src == "git" else None
+    msg = _git("log", "-1", f"--grep=git-subtree-dir: {UPSTREAM_DIR}", "--format=%B", cwd=repo) if src == "git" else ""
     m = re.search(r"git-subtree-split:\s*([0-9a-f]{7,40})", msg)
-    return {"git_commit": commit or None, "git_dirty": dirty, "branch": _git("rev-parse", "--abbrev-ref", "HEAD", cwd=repo) or None,
-            "upstream": {"path": UPSTREAM_DIR, "revision": m.group(1) if m else None,
-                         "local_commit": _git("log", "-1", "--format=%H", "--", UPSTREAM_DIR, cwd=repo) or None}}
+    upstream = m.group(1) if m else os.environ.get("AMTFLOW_UPSTREAM")
+    return {"git_commit": commit or None, "commit_source": src, "git_dirty": dirty,
+            "branch": (_git("rev-parse", "--abbrev-ref", "HEAD", cwd=repo) or None) if src == "git" else os.environ.get("AMTFLOW_BRANCH"),
+            "upstream": {"path": UPSTREAM_DIR, "revision": upstream,
+                         "local_commit": (_git("log", "-1", "--format=%H", "--", UPSTREAM_DIR, cwd=repo) or None) if src == "git" else None}}
 
 
 # ------------------------------------------------------------------------------------------------- codecs
@@ -283,6 +292,35 @@ class Writer:
         self._log = open(self.dir / "records.jsonl", "ab")
         _fsync_dir(self.dir)
         reindex(self.root)
+
+    @classmethod
+    def reopen(cls, run_dir, *, resume_from_t=None, note=""):
+        """Continue a run after a crash (checkpoint/resume). The torn last line, if any, is cut off; chunk files
+        without a record line are left as orphans (verify lists them). A `resume` event records the time the
+        solver restarted from: records written earlier with a later t are superseded (Run.records drops them),
+        so readers see one history. Never used to change a finished run (one with an `end` record)."""
+        self = cls.__new__(cls)
+        self.dir = Path(run_dir)
+        self.root = self.dir.parent
+        self.meta = json.loads((self.dir / "run.json").read_text())
+        self.id = self.meta["run"]
+        log = self.dir / "records.jsonl"
+        raw = log.read_bytes() if log.exists() else b""
+        cut = raw.rfind(b"\n") + 1
+        if cut != len(raw):
+            with open(log, "r+b") as f:
+                f.truncate(cut)
+        recs, _ = read_lines(log)
+        if any(r.get("kind") == "end" for r in recs):
+            raise ValueError(f"run {self.id} is closed; it cannot be resumed")
+        self.synthetic, self.compress, self.t_units = bool(self.meta["synthetic"]), False, self.meta.get("t_units", "1")
+        self.seq = max((r["seq"] for r in recs), default=-1) + 1
+        last_wall = max((r.get("wall", 0) for r in recs), default=0)
+        self.t0 = time.time() - last_wall
+        self._log = open(log, "ab")
+        self.event("resume", {"from_t": resume_from_t, "host": socket.gethostname(), "pid": os.getpid(), "note": note},
+                   t=resume_from_t)
+        return self
 
     # -- the one primitive
     def append(self, kind: str, name: str, parts: dict | None = None, *, t=None, step=None, units=None,
@@ -491,7 +529,15 @@ class Run:
     def refresh(self):
         """Re-read records.jsonl (a run being written grows)."""
         raw, self.problems = read_lines(self.dir / "records.jsonl")
-        self._recs = [Record(self, m) for m in raw]
+        # a `resume` event at time T supersedes the records written before it with t > T (the crashed tail)
+        drop = set()
+        for i, m in enumerate(raw):
+            if m.get("kind") == "event" and m.get("name") == "resume" and m.get("t") is not None:
+                T = num(m["t"])
+                drop |= {j for j in range(i) if raw[j].get("t") is not None and raw[j]["kind"] not in ("event",)
+                         and num(raw[j]["t"]) > T}
+        self.superseded = sorted(raw[j]["seq"] for j in drop)
+        self._recs = [Record(self, m) for j, m in enumerate(raw) if j not in drop]
         return self
 
     def __repr__(self):
@@ -540,6 +586,9 @@ class Run:
         """Problems (empty = good): unreadable lines, missing/short/altered chunks (sha256), orphan chunk files."""
         probs = list(self.problems)
         seen = set()
+        for m in read_lines(self.dir / "records.jsonl")[0]:
+            if m["seq"] in set(getattr(self, "superseded", [])):
+                seen |= {Path(p["file"]).name for p in m.get("parts", {}).values()}
         for r in self._recs:
             for part, p in r.meta.get("parts", {}).items():
                 f = self.dir / p["file"]

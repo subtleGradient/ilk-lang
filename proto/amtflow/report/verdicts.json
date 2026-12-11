@@ -5,7 +5,7 @@
    "time": "tau0"
   },
   "prereg_sha256": "94ca1d6c37fa28021dd3227bcb7df8248ca8ace9ab4d0ec88bfa197583245a55",
-  "generated": "2026-12-10T23:49:14Z",
+  "generated": "2026-12-11T00:28:13Z",
   "synthetic_fraction": 1.0,
   "sources": {}
  },
@@ -16,12 +16,12 @@
    "verdict": "SYNTHETIC, no verdict",
    "reason": null,
    "grade": null,
-   "deciding_metric": "H",
+   "deciding_metric": "E",
    "statistic": "frac_window_above_3floors (min of the two finest) and Richardson effect",
-   "value": 0.12200577535055185,
+   "value": 0.8055813439038593,
    "interval": [
-    0.12200577535055182,
-    0.12200577535055188
+    0.8055813439038593,
+    0.8055813439038593
    ],
    "threshold": {
     "frac": 0.2,
@@ -53,7 +53,7 @@
     "n.M0r2000.R1.A1.N256.s1",
     "n.M0r2000.R1.A1.N256.s2"
    ],
-   "frac_window": 0.7821522309711286,
+   "frac_window": 1.0,
    "rule_output_on_synthetic": {
     "verdict": "rejected",
     "reason": null
@@ -65,12 +65,12 @@
    "verdict": "SYNTHETIC, no verdict",
    "reason": null,
    "grade": null,
-   "deciding_metric": "w999",
+   "deciding_metric": "s999",
    "statistic": "time-mean ratio p/n over W (physical units)",
-   "value": 1.1299886730429762,
+   "value": 2.247784942851857,
    "interval": [
-    1.1171351451444742,
-    1.1419782855461116
+    2.2222165746354086,
+    2.2716348017912407
    ],
    "threshold": {
     "support": ">= 2, CI low > 1.5, ln ratio >= 3 floors",
@@ -102,13 +102,13 @@
     "n.M0r2000.R1.A1.N256.s2"
    ],
    "ratios": {
-    "w999@N192": 1.1400062604412118,
-    "s999@N192": 1.129988673042977,
-    "w999@N256": 1.1400062604412124,
-    "s999@N256": 1.1299886730429762
+    "w999@N192": 2.267712029427706,
+    "s999@N192": 2.247784942851858,
+    "w999@N256": 2.2677120294277073,
+    "s999@N256": 2.247784942851857
    },
    "rule_output_on_synthetic": {
-    "verdict": "rejected",
+    "verdict": "supported",
     "reason": null
    }
   },
@@ -121,7 +121,7 @@
    "deciding_metric": "share short-lived; share with one cause",
    "statistic": "fractions",
    "value": {
-    "short": 0.3333333333333333,
+    "short": 0.2,
     "single_cause": 1.0
    },
    "interval": null,
@@ -147,25 +147,48 @@
    "amendments": [],
    "synthetic": true,
    "runs": [
-    "uuu.M0r2000.R1.A1.N256.s0",
-    "uuu.M0r2000.R1.A1.N256.s1",
-    "uuu.M0r2000.R1.A1.N256.s2",
     "ddd.M0r2000.R1.A1.N256.s0",
     "ddd.M0r2000.R1.A1.N256.s1",
     "ddd.M0r2000.R1.A1.N256.s2",
-    "fig8.M0r2000.R1.A1.N256.s0",
-    "fig8.M0r2000.R1.A1.N256.s1",
-    "fig8.M0r2000.R1.A1.N256.s2"
+    "uuu.M0r2000.R1.A1.N256.s0",
+    "uuu.M0r2000.R1.A1.N256.s1",
+    "uuu.M0r2000.R1.A1.N256.s2",
+    "uud_lobe.M0r2000.R1.A1.N256.s0",
+    "uud_lobe.M0r2000.R1.A1.N256.s1",
+    "uud_lobe.M0r2000.R1.A1.N256.s2",
+    "udd_lobe.M0r2000.R1.A1.N256.s0",
+    "udd_lobe.M0r2000.R1.A1.N256.s1",
+    "udd_lobe.M0r2000.R1.A1.N256.s2",
+    "pi8.M0r2000.R1.A1.N256.s0",
+    "pi8.M0r2000.R1.A1.N256.s1",
+    "pi8.M0r2000.R1.A1.N256.s2",
+    "b_rope.M0r2000.R1.A1.N256.s0",
+    "b_rope.M0r2000.R1.A1.N256.s1",
+    "b_rope.M0r2000.R1.A1.N256.s2",
+    "b_gk.M0r2000.R1.A1.N256.s0",
+    "b_gk.M0r2000.R1.A1.N256.s1",
+    "b_gk.M0r2000.R1.A1.N256.s2",
+    "b_eb.M0r2000.R1.A1.N256.s0",
+    "b_eb.M0r2000.R1.A1.N256.s1",
+    "b_eb.M0r2000.R1.A1.N256.s2",
+    "b_quad.M0r2000.R1.A1.N256.s0",
+    "b_quad.M0r2000.R1.A1.N256.s1",
+    "b_quad.M0r2000.R1.A1.N256.s2",
+    "b_obl.M0r2000.R1.A1.N256.s0",
+    "b_obl.M0r2000.R1.A1.N256.s1",
+    "b_obl.M0r2000.R1.A1.N256.s2"
    ],
    "short": [
-    "fig8"
+    "b_rope",
+    "b_obl"
    ],
    "caused": [
-    "fig8"
+    "b_rope",
+    "b_obl"
    ],
    "rule_output_on_synthetic": {
-    "verdict": "undecided",
-    "reason": "inside_floor"
+    "verdict": "rejected",
+    "reason": null
    }
   },
   {
@@ -212,16 +235,16 @@
   },
   {
    "hypothesis": "H0",
-   "stratum": "M2.R1.A1",
+   "stratum": "M2b.R1.A1",
    "verdict": "SYNTHETIC, no verdict",
    "reason": null,
    "grade": null,
    "deciding_metric": "E",
    "statistic": "frac_window_above_3floors (min of the two finest) and Richardson effect",
-   "value": 0.5216235821940808,
+   "value": -0.27633305723713675,
    "interval": [
-    0.5216235821940808,
-    0.5216235821940808
+    -0.27633305723713675,
+    -0.27633305723713675
    ],
    "threshold": {
     "frac": 0.2,
@@ -246,12 +269,12 @@
    "amendments": [],
    "synthetic": true,
    "runs": [
-    "p.M2.R1.A1.N256.s0",
-    "p.M2.R1.A1.N256.s1",
-    "p.M2.R1.A1.N256.s2",
-    "n.M2.R1.A1.N256.s0",
-    "n.M2.R1.A1.N256.s1",
-    "n.M2.R1.A1.N256.s2"
+    "p.M2b.R1.A1.N256.s0",
+    "p.M2b.R1.A1.N256.s1",
+    "p.M2b.R1.A1.N256.s2",
+    "n.M2b.R1.A1.N256.s0",
+    "n.M2b.R1.A1.N256.s1",
+    "n.M2b.R1.A1.N256.s2"
    ],
    "frac_window": 1.0,
    "rule_output_on_synthetic": {
@@ -261,22 +284,22 @@
   },
   {
    "hypothesis": "H1a",
-   "stratum": "M2.R1.A1",
+   "stratum": "M2b.R1.A1",
    "verdict": "SYNTHETIC, no verdict",
    "reason": null,
    "grade": null,
    "deciding_metric": "w999",
    "statistic": "time-mean ratio p/n over W (physical units)",
-   "value": 1.7114800106138974,
+   "value": 0.7705905269371252,
    "interval": [
-    1.7073302593496675,
-    1.715877466069555
+    0.768722109547772,
+    0.7725704726541323
    ],
    "threshold": {
     "support": ">= 2, CI low > 1.5, ln ratio >= 3 floors",
     "reject": "< 1.25 with CI high < 2, or n larger"
    },
-   "floor": 0.030833088772108958,
+   "floor": 0.03083308877210897,
    "grids": [
     192,
     256
@@ -294,34 +317,34 @@
    "amendments": [],
    "synthetic": true,
    "runs": [
-    "p.M2.R1.A1.N256.s0",
-    "p.M2.R1.A1.N256.s1",
-    "p.M2.R1.A1.N256.s2",
-    "n.M2.R1.A1.N256.s0",
-    "n.M2.R1.A1.N256.s1",
-    "n.M2.R1.A1.N256.s2"
+    "p.M2b.R1.A1.N256.s0",
+    "p.M2b.R1.A1.N256.s1",
+    "p.M2b.R1.A1.N256.s2",
+    "n.M2b.R1.A1.N256.s0",
+    "n.M2b.R1.A1.N256.s1",
+    "n.M2b.R1.A1.N256.s2"
    ],
    "ratios": {
-    "w999@N192": 1.711480010613896,
-    "s999@N192": 1.7211578315065856,
-    "w999@N256": 1.7114800106138974,
-    "s999@N256": 1.7211578315065854
+    "w999@N192": 0.7705905269371248,
+    "s999@N192": 0.774947946863184,
+    "w999@N256": 0.7705905269371252,
+    "s999@N256": 0.7749479468631838
    },
    "rule_output_on_synthetic": {
-    "verdict": "undecided",
-    "reason": "inside_floor"
+    "verdict": "rejected",
+    "reason": null
    }
   },
   {
    "hypothesis": "H1b",
-   "stratum": "M2.R1.A1",
+   "stratum": "M2b.R1.A1",
    "verdict": "SYNTHETIC, no verdict",
    "reason": null,
    "grade": null,
    "deciding_metric": "share short-lived; share with one cause",
    "statistic": "fractions",
    "value": {
-    "short": 0.6666666666666666,
+    "short": 0.2,
     "single_cause": 1.0
    },
    "interval": null,
@@ -347,32 +370,53 @@
    "amendments": [],
    "synthetic": true,
    "runs": [
-    "uuu.M2.R1.A1.N256.s0",
-    "uuu.M2.R1.A1.N256.s1",
-    "uuu.M2.R1.A1.N256.s2",
-    "ddd.M2.R1.A1.N256.s0",
-    "ddd.M2.R1.A1.N256.s1",
-    "ddd.M2.R1.A1.N256.s2",
-    "fig8.M2.R1.A1.N256.s0",
-    "fig8.M2.R1.A1.N256.s1",
-    "fig8.M2.R1.A1.N256.s2"
+    "ddd.M2b.R1.A1.N256.s0",
+    "ddd.M2b.R1.A1.N256.s1",
+    "ddd.M2b.R1.A1.N256.s2",
+    "uuu.M2b.R1.A1.N256.s0",
+    "uuu.M2b.R1.A1.N256.s1",
+    "uuu.M2b.R1.A1.N256.s2",
+    "uud_lobe.M2b.R1.A1.N256.s0",
+    "uud_lobe.M2b.R1.A1.N256.s1",
+    "uud_lobe.M2b.R1.A1.N256.s2",
+    "udd_lobe.M2b.R1.A1.N256.s0",
+    "udd_lobe.M2b.R1.A1.N256.s1",
+    "udd_lobe.M2b.R1.A1.N256.s2",
+    "pi8.M2b.R1.A1.N256.s0",
+    "pi8.M2b.R1.A1.N256.s1",
+    "pi8.M2b.R1.A1.N256.s2",
+    "b_rope.M2b.R1.A1.N256.s0",
+    "b_rope.M2b.R1.A1.N256.s1",
+    "b_rope.M2b.R1.A1.N256.s2",
+    "b_gk.M2b.R1.A1.N256.s0",
+    "b_gk.M2b.R1.A1.N256.s1",
+    "b_gk.M2b.R1.A1.N256.s2",
+    "b_eb.M2b.R1.A1.N256.s0",
+    "b_eb.M2b.R1.A1.N256.s1",
+    "b_eb.M2b.R1.A1.N256.s2",
+    "b_quad.M2b.R1.A1.N256.s0",
+    "b_quad.M2b.R1.A1.N256.s1",
+    "b_quad.M2b.R1.A1.N256.s2",
+    "b_obl.M2b.R1.A1.N256.s0",
+    "b_obl.M2b.R1.A1.N256.s1",
+    "b_obl.M2b.R1.A1.N256.s2"
    ],
    "short": [
-    "uuu",
-    "ddd"
+    "ddd",
+    "uud_lobe"
    ],
    "caused": [
-    "uuu",
-    "ddd"
+    "ddd",
+    "uud_lobe"
    ],
    "rule_output_on_synthetic": {
-    "verdict": "supported",
+    "verdict": "rejected",
     "reason": null
    }
   },
   {
    "hypothesis": "H1c",
-   "stratum": "M2.R1.A1",
+   "stratum": "M2b.R1.A1",
    "verdict": "SYNTHETIC, no verdict",
    "reason": null,
    "grade": null,
@@ -399,12 +443,12 @@
    "amendments": [],
    "synthetic": true,
    "runs": [
-    "p.M2.R1.A1.N256.s0",
-    "p.M2.R1.A1.N256.s1",
-    "p.M2.R1.A1.N256.s2",
-    "n.M2.R1.A1.N256.s0",
-    "n.M2.R1.A1.N256.s1",
-    "n.M2.R1.A1.N256.s2"
+    "p.M2b.R1.A1.N256.s0",
+    "p.M2b.R1.A1.N256.s1",
+    "p.M2b.R1.A1.N256.s2",
+    "n.M2b.R1.A1.N256.s0",
+    "n.M2b.R1.A1.N256.s1",
+    "n.M2b.R1.A1.N256.s2"
    ],
    "detail": "neither lost identity within T",
    "rule_output_on_synthetic": {
@@ -418,12 +462,12 @@
    "verdict": "SYNTHETIC, no verdict",
    "reason": null,
    "grade": null,
-   "deciding_metric": "Gc",
+   "deciding_metric": "wmax",
    "statistic": "frac_window_above_3floors (min of the two finest) and Richardson effect",
-   "value": 0.24799654373311436,
+   "value": 0.12022298664898322,
    "interval": [
-    0.24799654373311436,
-    0.24799654373311436
+    0.12022298664898322,
+    0.12022298664898322
    ],
    "threshold": {
     "frac": 0.2,
@@ -455,7 +499,7 @@
     "n.M0r2000.R2.A1.N256.s1",
     "n.M0r2000.R2.A1.N256.s2"
    ],
-   "frac_window": 1.0,
+   "frac_window": 0.7559055118110236,
    "rule_output_on_synthetic": {
     "verdict": "rejected",
     "reason": null
@@ -467,18 +511,18 @@
    "verdict": "SYNTHETIC, no verdict",
    "reason": null,
    "grade": null,
-   "deciding_metric": "s999",
+   "deciding_metric": "w999",
    "statistic": "time-mean ratio p/n over W (physical units)",
-   "value": 1.284419973786437,
+   "value": 1.1300567349371105,
    "interval": [
-    1.2725167721926043,
-    1.2972341924167352
+    1.1195840753686281,
+    1.1413309243468523
    ],
    "threshold": {
     "support": ">= 2, CI low > 1.5, ln ratio >= 3 floors",
     "reject": "< 1.25 with CI high < 2, or n larger"
    },
-   "floor": 0.03836909213468698,
+   "floor": 0.03836909213468697,
    "grids": [
     192,
     256
@@ -504,14 +548,14 @@
     "n.M0r2000.R2.A1.N256.s2"
    ],
    "ratios": {
-    "w999@N192": 1.288649771357633,
-    "s999@N192": 1.284419973786437,
-    "w999@N256": 1.2886497713576328,
-    "s999@N256": 1.284419973786437
+    "w999@N192": 1.1337781900143467,
+    "s999@N192": 1.130056734937111,
+    "w999@N256": 1.1337781900143469,
+    "s999@N256": 1.1300567349371105
    },
    "rule_output_on_synthetic": {
-    "verdict": "undecided",
-    "reason": "inside_floor"
+    "verdict": "rejected",
+    "reason": null
    }
   },
   {
@@ -523,8 +567,8 @@
    "deciding_metric": "share short-lived; share with one cause",
    "statistic": "fractions",
    "value": {
-    "short": 0.0,
-    "single_cause": null
+    "short": 0.4,
+    "single_cause": 1.0
    },
    "interval": null,
    "threshold": {
@@ -549,21 +593,52 @@
    "amendments": [],
    "synthetic": true,
    "runs": [
-    "uuu.M0r2000.R2.A1.N256.s0",
-    "uuu.M0r2000.R2.A1.N256.s1",
-    "uuu.M0r2000.R2.A1.N256.s2",
     "ddd.M0r2000.R2.A1.N256.s0",
     "ddd.M0r2000.R2.A1.N256.s1",
     "ddd.M0r2000.R2.A1.N256.s2",
-    "fig8.M0r2000.R2.A1.N256.s0",
-    "fig8.M0r2000.R2.A1.N256.s1",
-    "fig8.M0r2000.R2.A1.N256.s2"
+    "uuu.M0r2000.R2.A1.N256.s0",
+    "uuu.M0r2000.R2.A1.N256.s1",
+    "uuu.M0r2000.R2.A1.N256.s2",
+    "uud_lobe.M0r2000.R2.A1.N256.s0",
+    "uud_lobe.M0r2000.R2.A1.N256.s1",
+    "uud_lobe.M0r2000.R2.A1.N256.s2",
+    "udd_lobe.M0r2000.R2.A1.N256.s0",
+    "udd_lobe.M0r2000.R2.A1.N256.s1",
+    "udd_lobe.M0r2000.R2.A1.N256.s2",
+    "pi8.M0r2000.R2.A1.N256.s0",
+    "pi8.M0r2000.R2.A1.N256.s1",
+    "pi8.M0r2000.R2.A1.N256.s2",
+    "b_rope.M0r2000.R2.A1.N256.s0",
+    "b_rope.M0r2000.R2.A1.N256.s1",
+    "b_rope.M0r2000.R2.A1.N256.s2",
+    "b_gk.M0r2000.R2.A1.N256.s0",
+    "b_gk.M0r2000.R2.A1.N256.s1",
+    "b_gk.M0r2000.R2.A1.N256.s2",
+    "b_eb.M0r2000.R2.A1.N256.s0",
+    "b_eb.M0r2000.R2.A1.N256.s1",
+    "b_eb.M0r2000.R2.A1.N256.s2",
+    "b_quad.M0r2000.R2.A1.N256.s0",
+    "b_quad.M0r2000.R2.A1.N256.s1",
+    "b_quad.M0r2000.R2.A1.N256.s2",
+    "b_obl.M0r2000.R2.A1.N256.s0",
+    "b_obl.M0r2000.R2.A1.N256.s1",
+    "b_obl.M0r2000.R2.A1.N256.s2"
    ],
-   "short": [],
-   "caused": [],
+   "short": [
+    "ddd",
+    "uud_lobe",
+    "b_eb",
+    "b_obl"
+   ],
+   "caused": [
+    "ddd",
+    "uud_lobe",
+    "b_eb",
+    "b_obl"
+   ],
    "rule_output_on_synthetic": {
-    "verdict": "rejected",
-    "reason": null
+    "verdict": "undecided",
+    "reason": "inside_floor"
    }
   },
   {
@@ -639,8 +714,8 @@
  "ambiguities": [
   [
    "A1",
-   "GOVERNING.md and PLAN.md do not exist yet",
-   "IC list for H1b taken from names in PREREG (uuu, ddd, fig8; controls ring, flip); queue ranking uses PREREG \u00a77 and REPORT-SHAPE only"
+   "(resolved) GOVERNING.md and PLAN.md landed in 53e8d34",
+   "IC list from GOVERNING \u00a75; queue from PLAN \u00a73 (report/plan.py); amendments A-001..A-003 applied"
   ],
   [
    "A2",

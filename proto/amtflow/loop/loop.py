@@ -1,0 +1,930 @@
+#!/usr/bin/env python3
+"""amtflow's unattended control loop (PLAN §4): one driver per host, a shared queue with atomic claims on tosh.
+
+  loop.py status                         a short summary (< 40 lines): runs, hosts, rate, ETA, disk, verdicts, alerts
+  loop.py start HOST                     start HOST's driver detached (setsid nohup loopd.sh; pid file); run ON HOST
+  loop.py stop [--now]                   drivers finish their current run and exit (--now: SIGTERM it; it checkpoints)
+  loop.py plan                           (tosh) write the queue from PLAN (report/plan.py); keeps claims and results
+  loop.py cycle                          (tosh) summaries -> report (build, gaps), refine, invalid strata, status line
+  loop.py driver HOST                    the driver itself (loopd.sh runs it and restarts it if it dies)
+  loop.py rpc claim|finish|release|beat  the state operations, run on tosh; cake calls them over ssh
+
+State, on tosh under DATA/loop/ (DATA = campaign.json `data`):
+  queue.json        the plan plus refinement items, in priority order (only tosh's `plan` and `cycle` write it)
+  claims/<run>.json created with O_EXCL: the one atomic step that gives a run to one host; holds attempts
+  results/<run>.json done | aborted | failed (written once, then the claim is removed)
+  invalid/<stratum>.json   a stratum whose negative control or mirror check failed: no more spending on it
+  hosts/<host>.json heartbeat: state, current run and its time, disk, rate
+  status.json, status.log, excluded.json, STOP
+Per host: DATA/streams/ (amtstream runs), DATA/ckpt/<run>/, DATA/work/<run>/ (spec, runner status, log),
+DATA/summaries/<host>/, DATA/receipts/aborts/. tosh also: DATA/report/ (the live report: build + gaps).
+
+Never acts on outcomes: it chooses which declared run comes next (PLAN order, refinement rules that read floors,
+convergence flags and class boundaries only); it never changes a physical parameter, a threshold or an exclusion.
+Crashed runs are retried once from their checkpoint; aborted runs keep their receipt and are never retried.
+Python 3.9+ (cake), stdlib only for the driver; the report cycle needs numpy.
+"""
+from __future__ import annotations
+
+import argparse
+import errno
+import hashlib
+import json
+import os
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CODE = HERE.parent.parent.parent                    # the lane root (proto/amtflow/loop/ -> root)
+REPORT = HERE.parent / "report"
+CONFIG = HERE / "campaign.json"
+
+EXIT_DONE, EXIT_SPEC, EXIT_ABORT, EXIT_BLOWUP, EXIT_UNSUPPORTED, EXIT_INTERRUPTED = 0, 2, 3, 4, 5, 75
+
+
+# ------------------------------------------------------------------------------------------------- config
+
+def _merge(base, over):
+    """dicts merge recursively; anything else replaces."""
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = _merge(base[k], v) if isinstance(v, dict) and isinstance(base.get(k), dict) else v
+    return out
+
+
+def _read_config(path: Path):
+    cfg = json.loads(path.read_text())
+    if cfg.get("extends"):
+        parent = Path(os.path.expanduser(cfg["extends"]))
+        parent = parent if parent.is_absolute() else path.parent / parent
+        cfg = _merge(_read_config(parent), {k: v for k, v in cfg.items() if k != "extends"})
+    return cfg
+
+
+def load_config(path=None):
+    """campaign.json, or the file in $AMTFLOW_LOOP_CONFIG; `extends` chains are merged (dicts one level deep)."""
+    path = Path(path or os.environ.get("AMTFLOW_LOOP_CONFIG") or CONFIG)
+    if not path.is_absolute() and not path.exists():
+        path = CODE / path
+    cfg = _read_config(path)
+    cfg["_path"] = str(path)
+    cfg["_sha256"] = hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()
+    return cfg
+
+
+def ex(p):
+    return Path(os.path.expanduser(str(p)))
+
+
+def data(cfg):
+    return ex(cfg["data"])
+
+
+def state_dir(cfg):
+    return data(cfg) / "loop"
+
+
+def now():
+    return time.time()
+
+
+def stamp(t=None):
+    return time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t or now()))
+
+
+def atomic_json(path: Path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(obj, indent=1, default=str) + "\n")
+    os.replace(tmp, path)
+
+
+def read_json(path: Path, default=None):
+    try:
+        return json.loads(Path(path).read_text())
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
+def disk_used_gb(cfg, host):
+    """GB under DATA on this host (du), or the simulated value of $AMTFLOW_LOOP_DISK_USED_GB (tests)."""
+    sim = os.environ.get("AMTFLOW_LOOP_DISK_USED_GB")
+    if sim:
+        return float(sim)
+    d = data(cfg)
+    if not d.exists():
+        return 0.0
+    try:
+        out = subprocess.run(["du", "-sk", str(d)], capture_output=True, text=True, timeout=120).stdout.split()[0]
+        return int(out) / 1e6
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
+def disk_headroom_gb(cfg, host):
+    h = cfg["hosts"][host]
+    used = disk_used_gb(cfg, host)
+    free = shutil.disk_usage(str(data(cfg) if data(cfg).exists() else ex("~"))).free / 1e9
+    if os.environ.get("AMTFLOW_LOOP_DISK_USED_GB"):
+        free = max(0.0, h["disk_cap_gb"] - used)
+    return min(h["disk_cap_gb"] * 0.95 - used, free - h["reserve_gb"]), used
+
+
+# ------------------------------------------------------------------------------------------------- state (on tosh)
+
+class State:
+    def __init__(self, cfg):
+        self.cfg = cfg
+        self.d = state_dir(cfg)
+        for sub in ("claims", "results", "invalid", "hosts"):
+            (self.d / sub).mkdir(parents=True, exist_ok=True)
+
+    def queue(self):
+        return read_json(self.d / "queue.json", {"items": []})["items"]
+
+    def results(self):
+        return {p.stem: read_json(p, {}) for p in (self.d / "results").glob("*.json")}
+
+    def claims(self):
+        return {p.stem: read_json(p, {}) for p in (self.d / "claims").glob("*.json")}
+
+    def invalid(self):
+        return {p.stem: read_json(p, {}) for p in (self.d / "invalid").glob("*.json")}
+
+    def gates_passed(self, q, res):
+        gates = [it["run"] for it in q if it["category"] == "gate"]
+        return all(res.get(g, {}).get("state") == "done" for g in gates)
+
+    def fits(self, it, host, caps, headroom, skip):
+        h = self.cfg["hosts"][host]
+        if it.get("host") not in h["takes"]:
+            return False
+        if it["est_mem_gb"] > h["gpu_mem_gb"] or it["est_disk_gb"] > headroom:
+            return False
+        if caps is not None and not set(it.get("needs", [])) <= set(caps):
+            return False
+        return it["run"] not in skip
+
+    def claim(self, host, caps=None, headroom=1e9, skip=()):
+        """The highest-priority runnable item for HOST, claimed atomically; or this host's own open claim (resume);
+        or None. A run another host holds is never taken (no cross-host resumption)."""
+        q, res, cl, inv = self.queue(), self.results(), self.claims(), self.invalid()
+        mine = [r for r, c in cl.items() if c.get("host") == host and r not in res]
+        if mine:
+            it = next((x for x in q if x["run"] == mine[0]), None)
+            if it:
+                return {"item": it, "claim": cl[mine[0]], "resume": True}
+        if (self.d / "STOP").exists():
+            return None
+        gates_ok = self.gates_passed(q, res)
+        prefs = self.cfg["hosts"][host].get("prefers", [None])
+        for pref in prefs + [p for p in self.cfg["hosts"][host]["takes"] if p not in prefs]:
+            for it in q:
+                if it.get("host") != pref or it["run"] in res or it["run"] in cl:
+                    continue
+                if not gates_ok and it["category"] != "gate":
+                    continue
+                if "-".join(it["stratum"]) in inv or ".".join(it["stratum"]) in inv:
+                    continue
+                if not self.fits(it, host, caps, headroom, skip):
+                    continue
+                c = {"run": it["run"], "host": host, "t": now(), "attempts": 0}
+                try:
+                    fd = os.open(self.d / "claims" / f"{it['run']}.json", os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+                except OSError as e:
+                    if e.errno == errno.EEXIST:
+                        continue                                  # another driver won this one: take the next
+                    raise
+                with os.fdopen(fd, "w") as f:
+                    json.dump(c, f)
+                return {"item": it, "claim": c, "resume": False}
+        return None
+
+    def queue_ids(self):
+        return [it["run"] for it in self.queue()]
+
+    def result_ids(self):
+        return sorted(self.results())
+
+    def adopt_claim(self, run, host):
+        """Claim a specific queued run for HOST (a run found half-done on HOST's disk). False if held or finished."""
+        if (self.d / "results" / f"{run}.json").exists():
+            return False
+        try:
+            fd = os.open(self.d / "claims" / f"{run}.json", os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+        except FileExistsError:
+            return read_json(self.d / "claims" / f"{run}.json", {}).get("host") == host
+        with os.fdopen(fd, "w") as f:
+            json.dump({"run": run, "host": host, "t": now(), "attempts": 1, "adopted": True}, f)
+        return True
+
+    def update_claim(self, run, **kw):
+        p = self.d / "claims" / f"{run}.json"
+        c = read_json(p, {})
+        c.update(kw)
+        atomic_json(p, c)
+        return c
+
+    def finish(self, run, result):
+        p = self.d / "results" / f"{run}.json"
+        if p.exists():                                            # written once
+            return read_json(p)
+        result = {**result, "run": run, "t": now()}
+        atomic_json(p, result)
+        try:
+            (self.d / "claims" / f"{run}.json").unlink()
+        except FileNotFoundError:
+            pass
+        if result["state"] == "aborted":
+            self.publish_excluded()
+        return result
+
+    def release(self, run):
+        try:
+            (self.d / "claims" / f"{run}.json").unlink()
+        except FileNotFoundError:
+            pass
+
+    def beat(self, host, info):
+        atomic_json(self.d / "hosts" / f"{host}.json", {**info, "host": host, "t": now()})
+
+    def publish_excluded(self):
+        ex_ = [{"run": r, "host": x.get("host"), "reason": x.get("reason"), "receipt": x.get("receipt"), "t": x.get("t")}
+               for r, x in sorted(self.results().items()) if x.get("state") == "aborted"]
+        atomic_json(self.d / "excluded.json", {"note": "runs excluded by a failed instrument check (PREREG §9); never retried",
+                                               "runs": ex_})
+
+
+# ------------------------------------------------------------------------------------------------- remote state calls
+
+class Remote:
+    """The State API over ssh to the state host (cake -> tosh). Each call is one short ssh; failures retry."""
+
+    def __init__(self, cfg, host):
+        self.cfg, self.host = cfg, host
+        sh = cfg["state_host"]
+        self.target = cfg["hosts"][sh].get("ssh", sh)
+        self.py = cfg["hosts"][sh]["python"]
+        self.code = cfg["code"]
+        self.conf = cfg.get("_remote_config") or str(Path(cfg["code"]) / Path(cfg["_path"]).resolve().relative_to(CODE))
+
+    def call(self, op, payload, tries=20):
+        cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", self.target,
+               f"AMTFLOW_LOOP_CONFIG={self.conf} {self.py} {self.code}/proto/amtflow/loop/loop.py rpc {op}"]
+        for i in range(tries):
+            try:
+                r = subprocess.run(cmd, input=json.dumps(payload), capture_output=True, text=True, timeout=120)
+                if r.returncode == 0:
+                    return json.loads(r.stdout or "null")
+            except (subprocess.TimeoutExpired, json.JSONDecodeError):
+                pass
+            time.sleep(min(60, 5 * (i + 1)))
+        raise RuntimeError(f"state host unreachable for {op}")
+
+    def claim(self, host, caps=None, headroom=1e9, skip=()):
+        return self.call("claim", {"host": host, "caps": caps, "headroom": headroom, "skip": list(skip)})
+
+    def update_claim(self, run, **kw):
+        return self.call("update_claim", {"run": run, **kw})
+
+    def finish(self, run, result):
+        return self.call("finish", {"run": run, "result": result})
+
+    def release(self, run):
+        return self.call("release", {"run": run})
+
+    def beat(self, host, info):
+        try:
+            return self.call("beat", {"host": host, "info": info}, tries=1)
+        except RuntimeError:
+            return None
+
+    def stop_requested(self):
+        return self.call("stopped", {}, tries=3)
+
+    def queue_ids(self):
+        return self.call("queue", {})
+
+    def result_ids(self):
+        return self.call("results", {})
+
+    def adopt_claim(self, run, host):
+        return self.call("adopt_claim", {"run": run, "host": host})
+
+
+def rpc(op):
+    cfg = load_config()
+    st = State(cfg)
+    a = json.loads(sys.stdin.read() or "{}")
+    if op == "claim":
+        out = st.claim(a["host"], a.get("caps"), a.get("headroom", 1e9), set(a.get("skip", [])))
+    elif op == "update_claim":
+        run = a.pop("run")
+        out = st.update_claim(run, **a)
+    elif op == "finish":
+        out = st.finish(a["run"], a["result"])
+    elif op == "release":
+        out = st.release(a["run"])
+    elif op == "beat":
+        out = st.beat(a["host"], a["info"])
+    elif op == "stopped":
+        out = {"stop": (st.d / "STOP").exists(), "now": (st.d / "STOP-NOW").exists()}
+    elif op == "queue":
+        out = [it["run"] for it in st.queue()]
+    elif op == "results":
+        out = sorted(st.results())
+    elif op == "adopt_claim":
+        out = st.adopt_claim(a["run"], a["host"])
+    else:
+        raise SystemExit(f"unknown rpc {op}")
+    print(json.dumps(out, default=str))
+
+
+# ------------------------------------------------------------------------------------------------- the driver
+
+def check_grids(cfg, it):
+    g = cfg["grids"]
+    lv, rd, am = it["stratum"]
+    bad = []
+    for k, v in (("levels", lv), ("readings", rd), ("amps", am), ("N", it["N"]), ("cfl", it["cfl"]), ("box_fm", it["box_fm"]),
+                 ("precision", it["precision"]), ("seeds", it["seed"]), ("horizon_tau0", it["horizon_tau0"]), ("tier", it["tier"])):
+        if v not in g[k]:
+            bad.append(f"{k}={v}")
+    return bad
+
+
+class Driver:
+    def __init__(self, cfg, host):
+        self.cfg, self.host = cfg, host
+        self.h = cfg["hosts"][host]
+        self.local = host == cfg["state_host"] or self.h.get("state_local", False)   # tosh2: a second driver on tosh
+        self.st = State(cfg) if self.local else Remote(cfg, host)
+        self.D = data(cfg)
+        for sub in ("streams", "ckpt", "work", f"summaries/{host}", "receipts/aborts", "loop"):
+            (self.D / sub).mkdir(parents=True, exist_ok=True)
+        self.log_path = self.D / "loop" / f"driver-{host}.log"
+        self.t_start = now()
+        dl = read_json(self.D / "loop" / f"deadline-{host}.json")
+        self.deadline = float(dl) if dl else self.t_start + 3600 * float(os.environ.get("AMTFLOW_LOOP_DEADLINE_H") or cfg["deadline_hours"])
+        self.skip = set()
+        self.alert = None
+        self.last_cycle = 0.0
+        self.done_times = []
+        self.caps = self.runner_caps()
+
+    def log(self, msg):
+        line = f"{stamp()} {self.host} {msg}"
+        print(line, flush=True)
+
+    def runner_cmd(self):
+        fmt = {"python": str(ex(self.h["python"])), "code": str(ex(self.cfg["code"]))}
+        return [c.format(**fmt) for c in self.cfg["runner"]["cmd"]]
+
+    def runner_caps(self):
+        try:
+            r = subprocess.run(self.runner_cmd() + ["caps"], capture_output=True, text=True, timeout=300)
+            return json.loads(r.stdout)
+        except Exception as e:  # noqa: BLE001
+            self.log(f"runner caps unknown ({e}); assuming M0/R1/A1 only")
+            return []
+
+    def stop_requested(self, now_only=False):
+        if self.local:
+            return (self.st.d / ("STOP-NOW" if now_only else "STOP")).exists()
+        try:
+            r = self.st.stop_requested()
+            return bool(r.get("now" if now_only else "stop"))
+        except RuntimeError:
+            return False
+
+    def heartbeat(self, state, run=None, t_tau=None, extra=None):
+        head, used = disk_headroom_gb(self.cfg, self.host)
+        rate = len([t for t in self.done_times if t > now() - 3600])
+        info = {"state": state, "run": run, "t_tau0": t_tau, "disk_used_gb": round(used, 2), "disk_headroom_gb": round(head, 2),
+                "disk_cap_gb": self.h["disk_cap_gb"], "runs_last_hour": rate, "pid": os.getpid(), "started": self.t_start,
+                "deadline": self.deadline, **(extra or {})}
+        self.st.beat(self.host, info)
+        atomic_json(self.D / "loop" / f"heartbeat-{self.host}.json", {**info, "t": now()})
+        return head
+
+    # -- adoption: runs already on this host's disk (a first block started by hand, or our own before a restart)
+    def adopt(self):
+        """Runs already on this host's disk that the queue has: a finished one is recorded done (not repeated); an
+        unfinished one without a claim is claimed for this host and resumed (from its checkpoint, if any)."""
+        try:
+            sys.path.insert(0, str(CODE / "proto" / "amtstream"))
+            import amtstream as ams
+        except Exception:  # noqa: BLE001
+            return
+        q = set(self.st.queue_ids())
+        res = set(self.st.result_ids())
+        for d in sorted((self.D / "streams").iterdir()):
+            if not (d / "run.json").is_file() or d.name in res:
+                continue
+            if d.name not in q:
+                self.log(f"found {d.name} on disk, not in the queue: left alone")
+                continue
+            try:
+                run = ams.open_run(d)
+            except Exception:  # noqa: BLE001
+                continue
+            if run.end and str(run.end["data"].get("status")) == "ok":
+                self.st.finish(d.name, {"state": "done", "host": self.host, "adopted": True, "exit": None,
+                                        "synthetic": bool(run.meta.get("synthetic"))})
+                self.log(f"adopted finished run {d.name}")
+            elif not run.end and self.st.adopt_claim(d.name, self.host):
+                self.log(f"adopted unfinished run {d.name}: resumes here")
+
+    def runner_alive(self, claim):
+        pid = claim.get("runner_pid")
+        if not pid or claim.get("host") != self.host:
+            return False
+        r = subprocess.run(["ps", "-p", str(pid), "-o", "command="], capture_output=True, text=True)
+        return r.returncode == 0 and claim["run"] in r.stdout
+
+    def run_item(self, got):
+        it, claim = got["item"], got["claim"]
+        run = it["run"]
+        bad = check_grids(self.cfg, it)
+        if bad:
+            self.st.finish(run, {"state": "failed", "host": self.host, "reason": f"refused: not in campaign grids {bad}"})
+            return
+        work = self.D / "work" / run
+        work.mkdir(parents=True, exist_ok=True)
+        ck = self.D / "ckpt" / run
+        attempts = int(claim.get("attempts", 0))
+        resume = got.get("resume") or attempts > 0
+        cfl = it["cfl"] / 2 if claim.get("halve_step") else it["cfl"]
+        spec = {**it, "cfl": cfl, "campaign_sha256": self.cfg["_sha256"], "prereg_sha256": "94ca1d6c37fa28021dd3227bcb7df8248ca8ace9ab4d0ec88bfa197583245a55",
+                "host": self.host, "attempt": attempts + 1, "step_halved": bool(claim.get("halve_step"))}
+        status = work / "status.json"
+        if got.get("resume") and self.runner_alive(claim):
+            self.log(f"re-attaching to {run}: its runner (pid {claim['runner_pid']}) outlived the driver")
+            while self.runner_alive(claim):
+                time.sleep(5)
+                if now() % 30 < 5:
+                    self.heartbeat("running", run, read_json(status, {}).get("t_tau0"))
+            s = read_json(status, {})
+            rc = s.get("exit")
+            self.handle_exit(it, claim, -9 if rc is None else int(rc), s, attempts)
+            return
+        atomic_json(work / "spec.json", spec)
+        cmd = self.runner_cmd() + ["run", "--spec", str(work / "spec.json"), "--root", str(self.D / "streams"),
+                                   "--ckpt", str(ck), "--status", str(status), "--receipts", str(self.D / "receipts" / "aborts")]
+        if resume and ck.exists():
+            cmd.append("--resume")
+        elif (self.D / "streams" / run).exists():
+            self.discard_stream(run)                  # no checkpoint to resume from: start again, keep the old copy
+        env = {**os.environ, **self.cfg["runner"].get("env", {})}
+        nice = ["nice", "-n", str(self.h.get("nice", 10))]
+        self.st.update_claim(run, attempts=attempts + 1, started=now(), pid_host=self.host)
+        self.log(f"run {run} attempt {attempts + 1}{' (resume)' if '--resume' in cmd else ''} est {it['est_gpu_min']} GPU-min")
+        lock = self.gpu_lock(run) if it.get("device") == "gpu" else None
+        with open(work / "runner.log", "ab") as logf:
+            p = subprocess.Popen(nice + cmd, stdout=logf, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=env,
+                                 start_new_session=True, pass_fds=(lock.fileno(),) if lock else ())
+            if lock:
+                lock.close()                          # the runner holds it now (inherited fd), until it exits
+            self.st.update_claim(run, runner_pid=p.pid)
+            limit = now() + 60 * max(30.0, 6 * it["est_gpu_min"])
+            last = 0.0
+            while p.poll() is None:
+                time.sleep(2)
+                if now() - last > 10:
+                    s = read_json(status, {})
+                    self.heartbeat("running", run, s.get("t_tau0"))
+                    last = now()
+                if now() > self.deadline or now() > limit or (now() - last < 3 and self.stop_requested(now_only=True)):
+                    why = "deadline" if now() > self.deadline else "time limit" if now() > limit else "stop --now"
+                    self.log(f"interrupting {run}: {why}")
+                    os.killpg(p.pid, signal.SIGTERM)
+                    try:
+                        p.wait(120)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(p.pid, signal.SIGKILL)
+                        p.wait()
+            rc = p.returncode
+        s = read_json(status, {})
+        self.handle_exit(it, claim, rc, s, attempts + 1)
+
+    def gpu_lock(self, run):
+        """Hold the host's GPU flock (shared with the solver worker's bench/gpulock.py) for the run: one GPU user at
+        a time. Waits, with heartbeats, while another process has it."""
+        path = self.h.get("gpu_lock")
+        if not path:
+            return None
+        import fcntl
+        f = open(ex(path), "a")
+        waited = False
+        while True:
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return f
+            except OSError:
+                if not waited:
+                    self.log(f"{run}: waiting for the GPU lock {path}")
+                    waited = True
+                self.heartbeat("waiting_gpu", run)
+                time.sleep(15)
+
+    def handle_exit(self, it, claim, rc, s, attempt):
+        run = it["run"]
+        if rc == EXIT_DONE:
+            self.done_times.append(now())
+            self.st.finish(run, {"state": "done", "host": self.host, "exit": rc, "attempts": attempt, "t_tau0": s.get("t_tau0")})
+            self.after_run(run, True)
+        elif rc == EXIT_ABORT:
+            self.st.finish(run, {"state": "aborted", "host": self.host, "exit": rc, "attempts": attempt,
+                                 "reason": s.get("message"), "receipt": s.get("receipt")})
+            self.after_run(run, False)
+        elif rc == EXIT_BLOWUP and not claim.get("halve_step"):
+            self.log(f"{run}: blow-up; retried once at half the step (PLAN §4)")
+            self.st.update_claim(run, halve_step=True)
+            shutil.rmtree(self.D / "ckpt" / run, ignore_errors=True)
+            self.discard_stream(run)
+        elif rc == EXIT_BLOWUP:
+            self.st.finish(run, {"state": "aborted", "host": self.host, "exit": rc, "attempts": attempt, "reason": "blow-up at half step",
+                                 "receipt": s.get("receipt")})
+        elif rc == EXIT_UNSUPPORTED:
+            self.log(f"{run}: the runner cannot run it here ({s.get('message')}); released")
+            self.skip.add(run)
+            self.st.release(run)
+        elif rc == EXIT_SPEC:
+            self.st.finish(run, {"state": "failed", "host": self.host, "exit": rc, "reason": f"spec refused: {s.get('message')}"})
+        elif rc == EXIT_INTERRUPTED:
+            self.log(f"{run}: interrupted, checkpointed; resumes on the next start")
+        else:
+            crashes = int(claim.get("crashes", 0)) + 1
+            if crashes >= 2:
+                self.st.finish(run, {"state": "failed", "host": self.host, "exit": rc, "attempts": attempt,
+                                     "reason": "crashed twice (retried once from checkpoint)"})
+            else:
+                self.st.update_claim(run, crashes=crashes)
+                self.log(f"{run}: crashed (exit {rc}); retrying once from its checkpoint")
+
+    def discard_stream(self, run):
+        d = self.D / "streams" / run
+        if d.exists():
+            dst = self.D / "streams-discarded" / f"{run}.{int(now())}"
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(d, dst)
+
+    def after_run(self, run, done):
+        """Summarize the run; on cake, push summaries (and, if configured, the stream) to the state host."""
+        py = str(ex(self.h["python"]))
+        rb = CODE / "proto" / "amtflow" / "report" / "build.py"
+        one = self.D / "summaries" / f"one-{self.host}"
+        shutil.rmtree(one, ignore_errors=True)
+        (one / "s").mkdir(parents=True)
+        os.symlink(self.D / "streams" / run, one / "s" / run)
+        r = subprocess.run([py, "-W", "ignore", str(rb), "summarize", str(one / "s"), "--out", str(self.D / "summaries" / self.host)],
+                           capture_output=True, text=True)
+        if r.returncode:
+            self.log(f"summarize {run} failed: {r.stderr[-300:]}")
+        if not self.local:
+            sh = self.cfg["state_host"]
+            tgt = self.cfg["hosts"][sh].get("ssh", sh)
+            dst = f"{tgt}:{self.cfg['data']}/summaries/{self.host}/".replace("~/", "")
+            subprocess.run(["rsync", "-a", f"{self.D / 'summaries' / self.host}/", dst], capture_output=True, timeout=600)
+            if done and self.h.get("ship_to") and self.cfg.get("ship_streams", False):
+                self.ship(run, tgt)
+
+    def ship(self, run, tgt):
+        src = self.D / "streams" / run
+        dst = f"{tgt}:{self.cfg['data']}/streams/".replace("~/", "")
+        if subprocess.run(["rsync", "-a", str(src), dst], capture_output=True, timeout=7200).returncode:
+            self.log(f"ship {run}: rsync failed; kept here")
+            return
+        py, code = self.cfg["hosts"][self.cfg["state_host"]]["python"], self.cfg["code"]
+        v = subprocess.run(["ssh", tgt, f"{py} {code}/proto/amtstream/amtstream.py verify {self.cfg['data']}/streams/{run}"],
+                           capture_output=True, text=True, timeout=3600)
+        if v.returncode == 0:
+            shutil.rmtree(src)
+            self.log(f"shipped {run} to {tgt} (sha256 verified), pruned here")
+        else:
+            self.log(f"ship {run}: verify failed on {tgt}; kept here")
+
+    def maybe_cycle(self, force=False):
+        if self.host != self.cfg["state_host"]:          # one report writer: the state host's own driver
+            return
+        if force or now() - self.last_cycle > 60 * float(os.environ.get("AMTFLOW_LOOP_CYCLE_MIN") or self.cfg["cycle_minutes"]):
+            self.last_cycle = now()
+            r = subprocess.run([str(ex(self.h["python"])), "-W", "ignore", __file__, "cycle"], capture_output=True, text=True,
+                               env={**os.environ, "AMTFLOW_LOOP_CONFIG": self.cfg["_path"]}, timeout=3600)
+            self.log("cycle: " + (r.stdout.strip().splitlines() or ["(no output)"])[-1] + (f" ERR {r.stderr[-300:]}" if r.returncode else ""))
+
+    def loop(self):
+        self.log(f"driver up (pid {os.getpid()}), caps {self.caps}, deadline {stamp(self.deadline)}")
+        if self.local:
+            self.adopt()
+        idle_since = None
+        while True:
+            if now() > self.deadline:
+                self.log("deadline reached")
+                break
+            if self.stop_requested():
+                self.log("STOP requested")
+                break
+            head = self.heartbeat("claiming")
+            if head <= 0:
+                self.alert = "disk above 95 % of cap or below reserve: not claiming"
+                self.heartbeat("disk_full", extra={"alert": self.alert})
+                self.log(f"disk: no headroom ({head:.1f} GB); not claiming")
+                self.maybe_cycle()
+                if os.environ.get("AMTFLOW_LOOP_EXIT_WHEN_IDLE"):
+                    break
+                time.sleep(120)
+                continue
+            got = self.st.claim(self.host, self.caps, head, sorted(self.skip))
+            if not got:
+                self.maybe_cycle(force=idle_since is None)
+                idle_since = idle_since or now()
+                self.heartbeat("idle")
+                if os.environ.get("AMTFLOW_LOOP_EXIT_WHEN_IDLE") and now() - idle_since > float(os.environ.get("AMTFLOW_LOOP_IDLE_S", "20")):
+                    self.log("queue has nothing for this host; exiting (test mode)")
+                    break
+                time.sleep(30 if not os.environ.get("AMTFLOW_LOOP_EXIT_WHEN_IDLE") else 3)
+                continue
+            idle_since = None
+            self.run_item(got)
+            self.maybe_cycle()
+        self.maybe_cycle(force=True)
+        self.heartbeat("stopped", extra={"alert": self.alert} if self.alert else None)
+        return 0
+
+
+# ------------------------------------------------------------------------------------------------- cycle (tosh)
+
+def cycle(cfg):
+    """Summaries -> report (build assemble, gaps), invalid strata, refinement, status. Light; numpy needed."""
+    sys.path.insert(0, str(REPORT))
+    import build as B
+    import gaps as G
+    D = data(cfg)
+    st = State(cfg)
+    out = D / "report"
+    out.mkdir(parents=True, exist_ok=True)
+    B.summarize_root(D / "streams", D / "summaries" / cfg["state_host"]) if (D / "streams").exists() else None
+    sums = [p for p in (D / "summaries").iterdir() if p.is_dir() and not p.name.startswith("one-")]
+    build = B.assemble(sums, REPORT / "fallback", out)
+    g = G.track(out)
+    # invalid strata: a failed negative control or mirror check (PREREG §7.3, §7.4): stop spending, keep the runs
+    for sid, ok in (build.get("negative_control_pass") or {}).items():
+        if ok is False and not (st.d / "invalid" / f"{sid}.json").exists():
+            atomic_json(st.d / "invalid" / f"{sid}.json", {"stratum": sid, "reason": "negative control p_med vs n failed", "t": now()})
+    mirror = read_json(out / "tables" / "mirror.json", {"rows": []})["rows"]
+    for r in mirror:
+        if not r["synthetic"] and r.get("pass") is False and not (st.d / "invalid" / f"{r['stratum']}.json").exists():
+            atomic_json(st.d / "invalid" / f"{r['stratum']}.json", {"stratum": r["stratum"], "reason": f"mirror check failed ({r['metric']})", "t": now()})
+    added = refine(cfg, st, out)
+    st.publish_excluded()
+    line = status_line(cfg, st, g, added)
+    with open(st.d / "status.log", "a") as f:
+        f.write(line + "\n")
+    atomic_json(st.d / "status.json", status_doc(cfg, st))
+    print(line)
+
+
+def refine(cfg, st, report):
+    """PLAN §4 refinement rules: they read floors, convergence flags and class boundaries only, and only append
+    declared runs (seeds, the next grid up, the next horizon, the refine tier). At most max_refine_rounds per key."""
+    sys.path.insert(0, str(REPORT))
+    import plan
+    import schema as S
+    q = st.queue()
+    have = {it["run"] for it in q}
+    rounds = read_json(st.d / "refine_rounds.json", {})
+    new = []
+
+    def add(key, items):
+        if rounds.get(key, 0) >= cfg["max_refine_rounds"]:
+            return
+        fresh = [x for x in items if x["run"] not in have and x["N"] in cfg["grids"]["N"]]
+        if fresh:
+            rounds[key] = rounds.get(key, 0) + 1
+            for x in fresh:
+                have.add(x["run"])
+                new.append(x)
+
+    tab = lambda n: [r for r in read_json(report / "tables" / f"{n}.json", {"rows": []})["rows"] if not r["synthetic"]]  # noqa: E731
+    nxt = {144: 192, 192: 256, 256: 384, 384: 512}
+    for r in tab("pn"):
+        rtf = r.get("ratio_to_floor")
+        if r["metric"] in ("w999", "s999", "Z", "E") and rtf is not None and 1.5 <= rtf <= 6:
+            st_ = tuple(r["stratum"].split("."))
+            n_have = r.get("n_seeds") or 3
+            target = 8 if n_have < 8 else 16
+            add(f"seeds:{r['stratum']}:{r['grid_N']}", [plan.item("refine", ic, st_, r["grid_N"], s, block="Q6", why=f"effect {rtf:.2g} floors: seeds to {target}")
+                                                       for ic in ("p", "n", "p_med") for s in range(n_have, target)])
+    for r in tab("ladder"):
+        if r["axis"] == "grid" and r.get("converged") is False:
+            st_ = tuple(r["stratum"].split("."))
+            N = nxt.get(max(r["grids"]))
+            if N:
+                host = "cake" if N >= 384 else None
+                items = [plan.item("refine", ic, st_, N, 0, host=host, block="Q6", why=f"{r['metric']} not converged: next grid")
+                         for ic in ("p", "n")]
+                items += [plan.item("refine", ic, st_, N, 0, variant="chaos", control="chaos", pair_with=S.run_id(ic, st_, N, 0),
+                                    host=host, block="Q6", why="chaos twin at the next grid") for ic in ("p", "n")]
+                add(f"grid:{r['stratum']}", items)
+    for r in tab("lifetimes"):
+        t = r.get("t_life_median")
+        st_ = tuple(r["stratum"].split("."))
+        if t is not None and (abs(t - 10) <= 2 or abs(t - 60) <= 12):
+            add(f"life:{r['stratum']}:{r['ic']}:{r['grid_N']}", [plan.item("refine", r["ic"], st_, r["grid_N"], s, block="Q6",
+                                                                             why="lifetime near a class boundary: seeds to 8")
+                                                                   for s in range(r.get("n_seeds") or 1, 8)])
+        if r.get("censored_count") and r["censored_count"] == r.get("n_seeds") and r["ic"] in ("p", "n", "p_med"):
+            add(f"horizon:{r['stratum']}:{r['ic']}:{r['grid_N']}", [plan.item("survivor", r["ic"], st_, r["grid_N"], 0, variant="T60",
+                                                                                stage="S2", block="Q9", why="no event by T1: next horizon")])
+        if r.get("cause") == "unclassified":
+            add(f"cause:{r['stratum']}:{r['ic']}:{r['grid_N']}", [plan.item("refine", r["ic"], st_, r["grid_N"], 0, variant="refine",
+                                                                              tier="refine", block="Q6", why="cause unclassified: refine tier")])
+    if new:
+        base = len(q)
+        for i, x in enumerate(new):
+            x["prio"] = base + i
+        atomic_json(st.d / "queue.json", {"generated": now(), "items": q + new})
+        atomic_json(st.d / "refine_rounds.json", rounds)
+    return len(new)
+
+
+# ------------------------------------------------------------------------------------------------- status
+
+def status_doc(cfg, st):
+    q, res, cl, inv = st.queue(), st.results(), st.claims(), st.invalid()
+    hosts = {p.stem: read_json(p, {}) for p in (st.d / "hosts").glob("*.json")}
+    by = {}
+    for r in res.values():
+        by[r.get("state")] = by.get(r.get("state"), 0) + 1
+    left = [it for it in q if it["run"] not in res and it["run"] not in cl and ".".join(it["stratum"]) not in inv]
+    alerts = []
+    stale = 60 * cfg["heartbeat_stale_min"]
+    for h, x in hosts.items():
+        if x.get("state") not in ("stopped",) and now() - x.get("t", 0) > stale:
+            alerts.append(f"no heartbeat from {h} for {int((now() - x.get('t', 0)) / 60)} min")
+        if x.get("disk_cap_gb") and x.get("disk_used_gb", 0) > 0.9 * x["disk_cap_gb"]:
+            alerts.append(f"{h} disk above 90 % of cap")
+        if x.get("alert"):
+            alerts.append(f"{h}: {x['alert']}")
+    last3 = sorted(res.values(), key=lambda r: r.get("t", 0))[-3:]
+    if len(last3) == 3 and all(r.get("state") == "aborted" for r in last3):
+        alerts.append("three aborts in a row")
+    for g in [it["run"] for it in q if it["category"] == "gate"]:
+        if res.get(g, {}).get("state") in ("aborted", "failed"):
+            alerts.append(f"gate {g} {res[g]['state']}: nothing else runs")
+    for sid, x in inv.items():
+        alerts.append(f"stratum {sid} invalid: {x.get('reason')}")
+    rate = sum(x.get("runs_last_hour", 0) for x in hosts.values() if now() - x.get("t", 0) < stale)
+    gmin_left = sum(it["est_gpu_min"] for it in left)
+    return {"t": now(), "counts": {**by, "running": len(cl), "queued": len(left), "total": len(q)}, "hosts": hosts,
+            "alerts": alerts, "ALERT": bool(alerts), "invalid": inv, "rate_runs_per_hour": rate, "est_gpu_min_left": round(gmin_left),
+            "stop": (st.d / "STOP").exists()}
+
+
+def status_line(cfg, st, g=None, added=0):
+    d = status_doc(cfg, st)
+    c = d["counts"]
+    syn = sum(p["status"] == "synthetic" for p in (g or {}).get("products", [])) if g else None
+    return (f"{stamp()} done {c.get('done', 0)} aborted {c.get('aborted', 0)} failed {c.get('failed', 0)} running {c['running']} "
+            f"queued {c['queued']} | +{added} refine | {d['rate_runs_per_hour']} runs/h | synthetic products {syn} | "
+            f"{'ALERT: ' + '; '.join(d['alerts']) if d['alerts'] else 'ok'}")
+
+
+def print_status(cfg):
+    st = State(cfg)
+    d = status_doc(cfg, st)
+    c = d["counts"]
+    L = [f"amtflow loop {stamp()}  {'ALERT' if d['ALERT'] else 'ok'}{'  STOP requested' if d['stop'] else ''}",
+         f"runs: done {c.get('done', 0)}, aborted {c.get('aborted', 0)}, failed {c.get('failed', 0)}, running {c['running']}, "
+         f"queued {c['queued']} of {c['total']}"]
+    for h, x in sorted(d["hosts"].items()):
+        age = int(now() - x.get("t", 0))
+        L.append(f"  {h}: {x.get('state')} {x.get('run') or ''} t={x.get('t_tau0')} | {x.get('runs_last_hour', 0)}/h | disk "
+                 f"{x.get('disk_used_gb')}/{x.get('disk_cap_gb')} GB | beat {age}s ago")
+    rate_min = max(1e-9, d["rate_runs_per_hour"])
+    eta = "unknown" if not d["rate_runs_per_hour"] else "%.1f h" % (c["queued"] / rate_min)
+    L.append(f"est GPU-min left {d['est_gpu_min_left']}; at {d['rate_runs_per_hour']} runs/h the queue ETA is {eta}")
+    for a in d["alerts"][:6]:
+        L.append(f"ALERT {a}")
+    rep = data(cfg) / "report" / "verdicts.json"
+    v = read_json(rep)
+    if v:
+        L.append("verdicts (primary strata):")
+        prim = ["M0r2000.R1.A1", "M2b.R1.A1", "M0r2000.R2.A1"]
+        for h in ("H0", "H1a", "H1b", "H1c"):
+            cells = []
+            for s in prim:
+                r = next((x for x in v["rows"] if x["hypothesis"] == h and x["stratum"] == s), None)
+                cells.append("-" if not r else ("SYN" if r["synthetic"] else f"{r['verdict'][:4]}{'/' + r['reason'][:10] if r.get('reason') else ''}{'/' + r['grade'] if r.get('grade') else ''}"))
+            L.append(f"  {h:4s} " + " | ".join(f"{s}: {x}" for s, x in zip(prim, cells)))
+    recent = sorted(st.results().values(), key=lambda r: r.get("t", 0))[-4:]
+    for r in recent:
+        L.append(f"  last: {r['run']} {r.get('state')} on {r.get('host')}{' (' + str(r.get('reason')) + ')' if r.get('reason') else ''}")
+    tail = (st.d / "status.log").read_text().splitlines()[-1:] if (st.d / "status.log").exists() else []
+    L += [f"cycle: {t}" for t in tail]
+    print("\n".join(L[:39]))
+
+
+# ------------------------------------------------------------------------------------------------- plan, start, stop
+
+def write_plan(cfg, test_queue=None):
+    st = State(cfg)
+    if test_queue:
+        items = json.loads(Path(test_queue).read_text())
+    else:
+        sys.path.insert(0, str(REPORT))
+        import plan
+        items = plan.queue()
+    old = {it["run"]: it for it in st.queue()}
+    for it in items:
+        bad = check_grids(cfg, it)
+        if bad:
+            raise SystemExit(f"plan: {it['run']} not in the campaign grids: {bad}")
+    extra = [it for r, it in old.items() if r not in {x["run"] for x in items}]   # keep refinement items
+    atomic_json(st.d / "queue.json", {"generated": now(), "campaign_sha256": cfg["_sha256"], "items": items + extra})
+    print(f"queue: {len(items)} planned + {len(extra)} kept; {len(st.results())} results, {len(st.claims())} claims kept")
+
+
+def start(cfg, host):
+    D = data(cfg)
+    (D / "loop").mkdir(parents=True, exist_ok=True)
+    pidf = D / "loop" / f"loopd-{host}.pid"
+    pid = read_json(pidf)
+    if pid:
+        try:
+            os.kill(int(pid), 0)
+            print(f"already running (pid {pid})")
+            return 0
+        except OSError:
+            pass
+    env = {**os.environ, "AMTFLOW_LOOP_CONFIG": cfg["_path"]}
+    log = open(D / "loop" / f"loopd-{host}.log", "ab")
+    p = subprocess.Popen(["bash", str(HERE / "loopd.sh"), host], stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                         env=env, start_new_session=True, cwd=str(CODE))
+    pidf.write_text(str(p.pid))
+    dl = D / "loop" / f"deadline-{host}.json"
+    if not dl.exists() or os.environ.get("AMTFLOW_LOOP_NEW_DEADLINE"):
+        hours = float(os.environ.get("AMTFLOW_LOOP_DEADLINE_H") or cfg["deadline_hours"])
+        dl.write_text(json.dumps(now() + 3600 * hours))
+    print(f"started {host} driver wrapper pid {p.pid}; log {D / 'loop' / f'loopd-{host}.log'}")
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("status")
+    s = sub.add_parser("start")
+    s.add_argument("host")
+    s = sub.add_parser("stop")
+    s.add_argument("--now", action="store_true")
+    s.add_argument("--clear", action="store_true", help="remove STOP so drivers may start again")
+    s = sub.add_parser("plan")
+    s.add_argument("--test-queue")
+    sub.add_parser("cycle")
+    s = sub.add_parser("driver")
+    s.add_argument("host")
+    s = sub.add_parser("rpc")
+    s.add_argument("op")
+    s = sub.add_parser("python", help="print HOST's Python (loopd.sh)")
+    s.add_argument("host")
+    a = ap.parse_args(argv)
+    if a.cmd == "rpc":
+        return rpc(a.op)
+    cfg = load_config()
+    if a.cmd == "python":
+        print(ex(cfg["hosts"][a.host]["python"]))
+        return 0
+    if a.cmd == "status":
+        print_status(cfg)
+    elif a.cmd == "start":
+        return start(cfg, a.host)
+    elif a.cmd == "stop":
+        d = state_dir(cfg)
+        d.mkdir(parents=True, exist_ok=True)
+        if a.clear:
+            for f in ("STOP", "STOP-NOW"):
+                (d / f).unlink(missing_ok=True)
+            print("STOP cleared")
+        else:
+            (d / "STOP").write_text(stamp())
+            if a.now:
+                (d / "STOP-NOW").write_text(stamp())
+            print("STOP written; drivers exit after their current run" + (" (interrupted now, checkpointed)" if a.now else ""))
+    elif a.cmd == "plan":
+        write_plan(cfg, a.test_queue)
+    elif a.cmd == "cycle":
+        cycle(cfg)
+    elif a.cmd == "driver":
+        return Driver(cfg, a.host).loop()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main() or 0)

@@ -1,37 +1,37 @@
 # Gaps
 
-0 usable REAL runs; 3322 of 3322 planned runs missing.
+0 usable REAL runs; 427 of 427 planned runs missing.
 
 ## Products
 
-- `tables/runs`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 18
-- `tables/ic_check`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 18; real builder needs the IC check receipts of proto/amtflow/receipts/ (format to fix with the solver's check.py)
-- `tables/ladder`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 18, ladder_axes 10
+- `tables/runs`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 21
+- `tables/ic_check`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 21; real builder needs the IC check receipts of proto/amtflow/receipts/ (format to fix with the solver's check.py)
+- `tables/ladder`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 21, ladder_axes 14
 - `tables/chaos`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): chaos 12
-- `tables/pn`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 18, chaos 12
-- `tables/swap`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): swap 12
-- `tables/mirror`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): mirror 2
-- `tables/lifetimes`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 18, lobes 18, topology 2
-- `tables/lobes`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): lobes 18; real builder needs geometry numbers per lobe combination from the IC builder
-- `tables/his_numbers`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 18; real builder needs instrument measurements of wall speed, pipe speed, swirl at r_t, anapole ratio, spin area
+- `tables/pn`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 21, chaos 12
+- `tables/swap`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): swap 22
+- `tables/mirror`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): mirror 8
+- `tables/lifetimes`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 21, lobes 29, topology 3
+- `tables/lobes`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): lobes 29; real builder needs geometry numbers per lobe combination from the IC builder
+- `tables/his_numbers`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 21; real builder needs instrument measurements of wall speed, pipe speed, swirl at r_t, anapole ratio, spin area
 - `tables/budget`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): none; real builder needs per-host budget reports (GPU hours, bytes free)
-- `figdata/F1`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 18, chaos 12
+- `figdata/F1`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 21, chaos 12
 - `figdata/F2`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): chaos 12; real builder needs a builder from the D series (computed in build.py, not yet exported)
-- `figdata/F3`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 18; real builder needs a builder from tables/ladder
-- `figdata/F4`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 18; real builder needs a builder for p/n histograms at the F4 times (data is in the summaries)
-- `figdata/F5`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 18; real builder needs a builder for (Q, R) histograms at the F5 times (data is in the summaries)
-- `figdata/F6`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 18; real builder needs a builder for spectra at the F6 times (data is in the summaries)
-- `figdata/F7`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): swap 12; real builder needs a builder from tables/swap
-- `figdata/F8`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): lobes 18; real builder needs a builder from tables/lifetimes
+- `figdata/F3`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 21; real builder needs a builder from tables/ladder
+- `figdata/F4`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 21; real builder needs a builder for p/n histograms at the F4 times (data is in the summaries)
+- `figdata/F5`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 21; real builder needs a builder for (Q, R) histograms at the F5 times (data is in the summaries)
+- `figdata/F6`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 21; real builder needs a builder for spectra at the F6 times (data is in the summaries)
+- `figdata/F7`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): swap 22; real builder needs a builder from tables/swap
+- `figdata/F8`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): lobes 29; real builder needs a builder from tables/lifetimes
 - `figdata/F9`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): none; real builder needs the b_u sweep runs and a builder
-- `figdata/F10`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): hero 2; real builder needs hero runs and a pointer builder
-- `figdata/F11`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): hero 2; real builder needs hero runs and a pointer builder
-- `figdata/F12`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 18, chaos 12, p_med 6, mirror 2, swap 12
-- `figdata/V1`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): hero 2; real builder needs hero runs and a manifest builder
-- `figdata/V2`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): hero 2; real builder needs hero runs and a manifest builder
-- `figdata/V3`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): hero 2; real builder needs hero runs and a manifest builder
-- `figdata/V4`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): hero 2, lobes 18; real builder needs hero runs and a manifest builder
-- `verdicts`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 18, chaos 12, p_med 6, mirror 2, swap 12, seeds8 30, lobes 18
+- `figdata/F10`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): hero 4; real builder needs hero runs and a pointer builder
+- `figdata/F11`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): hero 4; real builder needs hero runs and a pointer builder
+- `figdata/F12`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 21, chaos 12, p_med 20, mirror 8, swap 22
+- `figdata/V1`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): hero 4; real builder needs hero runs and a manifest builder
+- `figdata/V2`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): hero 4; real builder needs hero runs and a manifest builder
+- `figdata/V3`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): hero 4; real builder needs hero runs and a manifest builder
+- `figdata/V4`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): hero 4, lobes 29; real builder needs hero runs and a manifest builder
+- `verdicts`: SYNTHETIC (synthetic 100%); missing runs (primary stratum): base 21, chaos 12, p_med 20, mirror 8, swap 22, seeds8 20, lobes 29
 
 ## Against reality (§8.1)
 
@@ -60,72 +60,72 @@
 - I10 light nuclides as multi-knot flows: not_comparable; None; not queued tonight
 - I11 every product reproducible from run.json and the commit: not_comparable; None; needs a re-run of one sweep run on the other host
 
-## Next runs (top 60 of 3322)
+## Next runs (top 60 of 427)
 
-1. `p.M0r2000.R1.A1.N144.s0` (30.0): base p/n pair, resolution ladder (PREREG §7.2)
-2. `n.M0r2000.R1.A1.N144.s0` (30.0): base p/n pair, resolution ladder (PREREG §7.2)
-3. `p.M0r2000.R1.A1.N144.s1` (21.0): sweep seeds {0,1,2} (§7.5)
-4. `p.M0r2000.R1.A1.N144.s2` (21.0): sweep seeds {0,1,2} (§7.5)
-5. `n.M0r2000.R1.A1.N144.s1` (21.0): sweep seeds {0,1,2} (§7.5)
-6. `n.M0r2000.R1.A1.N144.s2` (21.0): sweep seeds {0,1,2} (§7.5)
-7. `p.M2.R1.A1.N144.s0` (20.0): base p/n pair, resolution ladder (PREREG §7.2)
-8. `n.M2.R1.A1.N144.s0` (20.0): base p/n pair, resolution ladder (PREREG §7.2)
-9. `p.M0r2000.R1.A1.N192.s0` (15.1875): base p/n pair, resolution ladder (PREREG §7.2)
-10. `n.M0r2000.R1.A1.N192.s0` (15.1875): base p/n pair, resolution ladder (PREREG §7.2)
-11. `p.M0r2000.R2.A1.N144.s0` (15.0): base p/n pair, resolution ladder (PREREG §7.2)
-12. `n.M0r2000.R2.A1.N144.s0` (15.0): base p/n pair, resolution ladder (PREREG §7.2)
-13. `p.M2.R1.A1.N144.s1` (14.0): sweep seeds {0,1,2} (§7.5)
-14. `p.M2.R1.A1.N144.s2` (14.0): sweep seeds {0,1,2} (§7.5)
-15. `n.M2.R1.A1.N144.s1` (14.0): sweep seeds {0,1,2} (§7.5)
-16. `n.M2.R1.A1.N144.s2` (14.0): sweep seeds {0,1,2} (§7.5)
-17. `p.M0r2000.R1.A1.N192.s1` (11.8125): sweep seeds {0,1,2} (§7.5)
-18. `p.M0r2000.R1.A1.N192.s2` (11.8125): sweep seeds {0,1,2} (§7.5)
-19. `n.M0r2000.R1.A1.N192.s1` (11.8125): sweep seeds {0,1,2} (§7.5)
-20. `n.M0r2000.R1.A1.N192.s2` (11.8125): sweep seeds {0,1,2} (§7.5)
-21. `p.M0r2000.R1.A1.N192.s0.chaos` (11.8125): chaos control at the two finest grids (§7.1)
-22. `p.M0r2000.R1.A1.N192.s1.chaos` (11.8125): chaos control at the two finest grids (§7.1)
-23. `p.M0r2000.R1.A1.N192.s2.chaos` (11.8125): chaos control at the two finest grids (§7.1)
-24. `n.M0r2000.R1.A1.N192.s0.chaos` (11.8125): chaos control at the two finest grids (§7.1)
-25. `n.M0r2000.R1.A1.N192.s1.chaos` (11.8125): chaos control at the two finest grids (§7.1)
-26. `n.M0r2000.R1.A1.N192.s2.chaos` (11.8125): chaos control at the two finest grids (§7.1)
-27. `p.M0r2000.R2.A1.N144.s1` (10.5): sweep seeds {0,1,2} (§7.5)
-28. `p.M0r2000.R2.A1.N144.s2` (10.5): sweep seeds {0,1,2} (§7.5)
-29. `n.M0r2000.R2.A1.N144.s1` (10.5): sweep seeds {0,1,2} (§7.5)
-30. `n.M0r2000.R2.A1.N144.s2` (10.5): sweep seeds {0,1,2} (§7.5)
-31. `p_med.M0r2000.R1.A1.N192.s0` (10.125): negative control p_med vs n (§7.3)
-32. `p_med.M0r2000.R1.A1.N192.s1` (10.125): negative control p_med vs n (§7.3)
-33. `p_med.M0r2000.R1.A1.N192.s2` (10.125): negative control p_med vs n (§7.3)
-34. `p.M2.R1.A1.N192.s0` (10.125): base p/n pair, resolution ladder (PREREG §7.2)
-35. `n.M2.R1.A1.N192.s0` (10.125): base p/n pair, resolution ladder (PREREG §7.2)
-36. `p.M0r2000.R1.A1.N192.s0.mirror` (8.4375): mirror control (§7.4)
-37. `n.M0r2000.R1.A1.N192.s0.mirror` (8.4375): mirror control (§7.4)
-38. `p.M2.R1.A1.N192.s1` (7.875): sweep seeds {0,1,2} (§7.5)
-39. `p.M2.R1.A1.N192.s2` (7.875): sweep seeds {0,1,2} (§7.5)
-40. `n.M2.R1.A1.N192.s1` (7.875): sweep seeds {0,1,2} (§7.5)
-41. `n.M2.R1.A1.N192.s2` (7.875): sweep seeds {0,1,2} (§7.5)
-42. `p.M2.R1.A1.N192.s0.chaos` (7.875): chaos control at the two finest grids (§7.1)
-43. `p.M2.R1.A1.N192.s1.chaos` (7.875): chaos control at the two finest grids (§7.1)
-44. `p.M2.R1.A1.N192.s2.chaos` (7.875): chaos control at the two finest grids (§7.1)
-45. `n.M2.R1.A1.N192.s0.chaos` (7.875): chaos control at the two finest grids (§7.1)
-46. `n.M2.R1.A1.N192.s1.chaos` (7.875): chaos control at the two finest grids (§7.1)
-47. `n.M2.R1.A1.N192.s2.chaos` (7.875): chaos control at the two finest grids (§7.1)
-48. `p.M0r2000.R1.A1.N256.s0` (7.5938): base p/n pair, resolution ladder (PREREG §7.2)
-49. `n.M0r2000.R1.A1.N256.s0` (7.5938): base p/n pair, resolution ladder (PREREG §7.2)
-50. `p.M0r2000.R2.A1.N192.s0` (7.5938): base p/n pair, resolution ladder (PREREG §7.2)
-51. `n.M0r2000.R2.A1.N192.s0` (7.5938): base p/n pair, resolution ladder (PREREG §7.2)
-52. `n.M0r2000.R1.A1.N192.s0.X_b` (6.75): null swap X_b, n with p's factor (§7.3)
-53. `p.M0r2000.R1.A1.N192.s0.X_b` (6.75): null swap X_b, p with n's factor (§7.3)
-54. `n.M0r2000.R1.A1.N192.s0.X_b_R` (6.75): null swap X_b_R, n with p's factor (§7.3)
-55. `p.M0r2000.R1.A1.N192.s0.X_b_R` (6.75): null swap X_b_R, p with n's factor (§7.3)
-56. `n.M0r2000.R1.A1.N192.s0.X_scale` (6.75): null swap X_scale, n with p's factor (§7.3)
-57. `p.M0r2000.R1.A1.N192.s0.X_scale` (6.75): null swap X_scale, p with n's factor (§7.3)
-58. `n.M0r2000.R1.A1.N192.s0.X_M` (6.75): null swap X_M, n with p's factor (§7.3)
-59. `p.M0r2000.R1.A1.N192.s0.X_M` (6.75): null swap X_M, p with n's factor (§7.3)
-60. `n.M0r2000.R1.A1.N192.s0.X_tw` (6.75): null swap X_tw, n with p's factor (§7.3)
+1. `p.M0r2000.R1.A1.N96.s0` (1000.0): smoke: the whole pipeline (PLAN Q0)
+2. `p_bar.M0r2000.R1.A1.N96.s0` (500.0): mirror test (PLAN Q0)
+3. `n.M0r2000.R1.A1.N96.s0` (333.3333): smoke: the whole pipeline (PLAN Q0)
+4. `n_bar.M0r2000.R1.A1.N96.s0` (250.0): mirror test (PLAN Q0)
+5. `p.M0r2000.R1.A1.N144.s0` (200.0): the pair (PREREG §7.5 seeds)
+6. `p.M0r2000.R1.A1.N144.s0.chaos` (166.6667): chaos twin (PREREG §7.1)
+7. `n.M0r2000.R1.A1.N144.s0` (142.8571): the pair (PREREG §7.5 seeds)
+8. `n.M0r2000.R1.A1.N144.s0.chaos` (125.0): chaos twin (PREREG §7.1)
+9. `p_med.M0r2000.R1.A1.N144.s0` (111.1111): the pair (PREREG §7.5 seeds)
+10. `n_bar.M0r2000.R1.A1.N144.s0` (100.0): mirror control (PREREG §7.4)
+11. `p_bar.M0r2000.R1.A1.N144.s0` (90.9091): mirror control (PREREG §7.4)
+12. `p.M0r2000.R1.A1.N144.s1` (83.3333): the pair (PREREG §7.5 seeds)
+13. `p.M0r2000.R1.A1.N144.s1.chaos` (76.9231): chaos twin (PREREG §7.1)
+14. `n.M0r2000.R1.A1.N144.s1` (71.4286): the pair (PREREG §7.5 seeds)
+15. `n.M0r2000.R1.A1.N144.s1.chaos` (66.6667): chaos twin (PREREG §7.1)
+16. `p_med.M0r2000.R1.A1.N144.s1` (62.5): the pair (PREREG §7.5 seeds)
+17. `p.M0r2000.R1.A1.N144.s2` (58.8235): the pair (PREREG §7.5 seeds)
+18. `n.M0r2000.R1.A1.N144.s2` (55.5556): the pair (PREREG §7.5 seeds)
+19. `p_med.M0r2000.R1.A1.N144.s2` (52.6316): the pair (PREREG §7.5 seeds)
+20. `p.M0r2000.R1.A1.N192.s0` (50.0): the pair (PREREG §7.5 seeds)
+21. `p.M0r2000.R1.A1.N192.s0.chaos` (47.619): chaos twin (PREREG §7.1)
+22. `n.M0r2000.R1.A1.N192.s0` (45.4545): the pair (PREREG §7.5 seeds)
+23. `n.M0r2000.R1.A1.N192.s0.chaos` (43.4783): chaos twin (PREREG §7.1)
+24. `p_med.M0r2000.R1.A1.N192.s0` (41.6667): the pair (PREREG §7.5 seeds)
+25. `n_bar.M0r2000.R1.A1.N192.s0` (40.0): mirror control (PREREG §7.4)
+26. `p_bar.M0r2000.R1.A1.N192.s0` (38.4615): mirror control (PREREG §7.4)
+27. `p.M0r2000.R1.A1.N192.s1` (37.037): the pair (PREREG §7.5 seeds)
+28. `p.M0r2000.R1.A1.N192.s1.chaos` (35.7143): chaos twin (PREREG §7.1)
+29. `n.M0r2000.R1.A1.N192.s1` (34.4828): the pair (PREREG §7.5 seeds)
+30. `n.M0r2000.R1.A1.N192.s1.chaos` (33.3333): chaos twin (PREREG §7.1)
+31. `p_med.M0r2000.R1.A1.N192.s1` (32.2581): the pair (PREREG §7.5 seeds)
+32. `p.M0r2000.R1.A1.N192.s2` (31.25): the pair (PREREG §7.5 seeds)
+33. `n.M0r2000.R1.A1.N192.s2` (30.303): the pair (PREREG §7.5 seeds)
+34. `p_med.M0r2000.R1.A1.N192.s2` (29.4118): the pair (PREREG §7.5 seeds)
+35. `p.M0r2000.R1.A1.N256.s0` (28.5714): the pair (PREREG §7.5 seeds)
+36. `p.M0r2000.R1.A1.N256.s0.chaos` (27.7778): chaos twin (PREREG §7.1)
+37. `n.M0r2000.R1.A1.N256.s0` (27.027): the pair (PREREG §7.5 seeds)
+38. `n.M0r2000.R1.A1.N256.s0.chaos` (26.3158): chaos twin (PREREG §7.1)
+39. `p_med.M0r2000.R1.A1.N256.s0` (25.641): the pair (PREREG §7.5 seeds)
+40. `n_bar.M0r2000.R1.A1.N256.s0` (25.0): mirror control (PREREG §7.4)
+41. `p_bar.M0r2000.R1.A1.N256.s0` (24.3902): mirror control (PREREG §7.4)
+42. `p.M0r2000.R1.A1.N256.s1` (23.8095): the pair (PREREG §7.5 seeds)
+43. `p.M0r2000.R1.A1.N256.s1.chaos` (23.2558): chaos twin (PREREG §7.1)
+44. `n.M0r2000.R1.A1.N256.s1` (22.7273): the pair (PREREG §7.5 seeds)
+45. `n.M0r2000.R1.A1.N256.s1.chaos` (22.2222): chaos twin (PREREG §7.1)
+46. `p_med.M0r2000.R1.A1.N256.s1` (21.7391): the pair (PREREG §7.5 seeds)
+47. `p.M0r2000.R1.A1.N256.s2` (21.2766): the pair (PREREG §7.5 seeds)
+48. `n.M0r2000.R1.A1.N256.s2` (20.8333): the pair (PREREG §7.5 seeds)
+49. `p_med.M0r2000.R1.A1.N256.s2` (20.4082): the pair (PREREG §7.5 seeds)
+50. `p.M2b.R1.A1.N144.s0` (20.0): the pair (PREREG §7.5 seeds)
+51. `p.M2b.R1.A1.N144.s0.chaos` (19.6078): chaos twin (PREREG §7.1)
+52. `n.M2b.R1.A1.N144.s0` (19.2308): the pair (PREREG §7.5 seeds)
+53. `n.M2b.R1.A1.N144.s0.chaos` (18.8679): chaos twin (PREREG §7.1)
+54. `p_med.M2b.R1.A1.N144.s0` (18.5185): the pair (PREREG §7.5 seeds)
+55. `n_bar.M2b.R1.A1.N144.s0` (18.1818): mirror control (PREREG §7.4)
+56. `p_bar.M2b.R1.A1.N144.s0` (17.8571): mirror control (PREREG §7.4)
+57. `p.M2b.R1.A1.N144.s1` (17.5439): the pair (PREREG §7.5 seeds)
+58. `p.M2b.R1.A1.N144.s1.chaos` (17.2414): chaos twin (PREREG §7.1)
+59. `n.M2b.R1.A1.N144.s1` (16.9492): the pair (PREREG §7.5 seeds)
+60. `n.M2b.R1.A1.N144.s1.chaos` (16.6667): chaos twin (PREREG §7.1)
 
 ## Ambiguities in PREREG / REPORT-SHAPE and the readings taken
 
-- A1: GOVERNING.md and PLAN.md do not exist yet -> IC list for H1b taken from names in PREREG (uuu, ddd, fig8; controls ring, flip); queue ranking uses PREREG §7 and REPORT-SHAPE only
+- A1: (resolved) GOVERNING.md and PLAN.md landed in 53e8d34 -> IC list from GOVERNING §5; queue from PLAN §3 (report/plan.py); amendments A-001..A-003 applied
 - A2: diag vectors (centroid, impulse, ang_impulse) in an inline scalars row -> keys _x/_y/_z
 - A3: sh_w2 is a field of shape [24, 13], which is no grid -> field with a 2D pseudo-grid (r_shell, l)
 - A4: `stream` polylines have no row of their own in §3 -> polylines `stream`, hero only, 512 x 256

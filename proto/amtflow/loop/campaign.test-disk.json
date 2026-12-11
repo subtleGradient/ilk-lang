@@ -1,0 +1,5 @@
+{
+ "_doc": "the simulated full-disk test (test_hosts.sh)",
+ "extends": "campaign.test.json",
+ "data": "~/amtflow-data-test-disk"
+}

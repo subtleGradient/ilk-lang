@@ -237,6 +237,35 @@ class CrashAndCorruption(unittest.TestCase):
         self.assertEqual(len(probs), 2, probs)
         self.assertTrue(any("bytes, not" in p for p in probs) and any("missing" in p for p in probs))
 
+    def test_resume_supersedes_the_crashed_tail(self):
+        for step in range(3, 6):                                   # t = 3, 4, 5 written, then a "crash"
+            self.w.scalars({"E": step}, t=step, step=step)
+        with open(self.w.dir / "records.jsonl", "ab") as f:
+            f.write(b'{"seq":99,"ki')                              # torn line
+        self.w._log.close()
+        w2 = ams.Writer.reopen(self.w.dir, resume_from_t=3.5)      # checkpoint at t = 3.5
+        for step in (4, 5, 6):
+            w2.scalars({"E": 10 * step}, t=step, step=step)
+        w2.close()
+        run = ams.open_run(self.w.dir)
+        s = run.scalars()
+        self.assertEqual(s["t"].tolist(), [3, 4, 5, 6])
+        self.assertEqual(s["E"].tolist(), [3, 40, 50, 60])
+        self.assertEqual(len(run.superseded), 2)
+        self.assertEqual(run.verify(), [])
+        self.assertEqual([e["name"] for e in run.events()], ["resume"])
+        with self.assertRaises(ValueError):
+            ams.Writer.reopen(self.w.dir)                          # closed runs stay closed
+
+    def test_commit_from_environment_without_git(self):
+        import os
+        os.environ["AMTFLOW_COMMIT"] = "abc1234"
+        try:
+            p = ams.provenance(repo=Path(self.tmp.name))           # no .git here
+        finally:
+            del os.environ["AMTFLOW_COMMIT"]
+        self.assertEqual((p["git_commit"], p["commit_source"]), ("abc1234", "env"))
+
     def test_gz_chunk_is_plain_gzip(self):
         p = ams.open_run(self.w.dir).records()[1].meta["parts"]["data"]
         raw = gzip.decompress((self.w.dir / p["file"]).read_bytes())

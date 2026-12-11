@@ -132,9 +132,10 @@ class Pool:
             rid = S.parse_run_id(s["run"])
             prm = s["meta"]["params"]
             st = (rid["level"], rid["reading"], rid["amp"])
-            s["_st"], s["_ic"], s["_N"], s["_seed"] = st, rid["ic"], int(rid["grid"]), int(rid["seed"])
             s["_control"] = prm.get("control") or "none"
-            self.by[(st, rid["ic"], int(rid["grid"]), s["_control"])].append(s)
+            ic = S.MIRROR_OF.get(rid["ic"], rid["ic"]) if s["_control"] == "mirror" else rid["ic"]   # n_bar mirrors n
+            s["_st"], s["_ic"], s["_N"], s["_seed"] = st, ic, int(rid["grid"]), int(rid["seed"])
+            self.by[(st, ic, int(rid["grid"]), s["_control"])].append(s)
         self.ids = {s["run"]: s for s in self.real}
 
     def strata(self):

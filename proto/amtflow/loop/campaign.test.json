@@ -1,0 +1,45 @@
+{
+ "_doc": "Loop tests with the stub runner: a separate data folder, short horizons, a second driver on tosh (tosh2) to race the others for claims, and stream shipping from cake.",
+ "extends": "campaign.json",
+ "data": "~/amtflow-data-test",
+ "hosts": {
+  "tosh2": {
+   "python": "~/ilk-lanes/amtflow-env/.venv/bin/python",
+   "gpu_mem_gb": 7.5,
+   "disk_cap_gb": 400,
+   "reserve_gb": 20,
+   "nice": 10,
+   "takes": [
+    "tosh",
+    null
+   ],
+   "prefers": [
+    null
+   ],
+   "ship_to": null,
+   "state_local": true,
+   "gpu_lock": null
+  },
+  "tosh": {
+   "gpu_lock": null
+  },
+  "cake": {
+   "gpu_lock": null
+  }
+ },
+ "ship_streams": true,
+ "deadline_hours": 1,
+ "cycle_minutes": 0.25,
+ "grids": {
+  "horizon_tau0": [
+   0.5,
+   1.0,
+   2.0,
+   5.0,
+   10.0,
+   20.0,
+   60.0,
+   200.0
+  ]
+ }
+}

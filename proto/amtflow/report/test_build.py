@@ -92,7 +92,7 @@ def plant_stratum(root, effect, seeds=3, swaps=True):
                     write_run(root, S.run_id(ic, ST, N, s, "chaos"), effect=eff, noise_seed=s + 50, chaos=0.002, disc=disc,
                               control="chaos", pair_with=rid)
             if ic != "p_med":
-                write_run(root, S.run_id(ic, ST, N, 0, "mirror"), effect=eff, noise_seed=0, chaos=0.002, disc=disc,
+                write_run(root, S.run_id(S.MIRRORS_OF_IC[ic], ST, N, 0), effect=eff, noise_seed=0, chaos=0.002, disc=disc,
                           control="mirror", pair_with=S.run_id(ic, ST, N, 0), mirror=True)
     if swaps:
         for x in S.SWAPS:
@@ -183,7 +183,9 @@ class EndToEnd(unittest.TestCase):
         # the queue no longer asks for runs that exist
         queued = {r["run"] for r in g["next_runs"]}
         self.assertNotIn(S.run_id("p", ST, 144, 0), queued)
-        self.assertIn(S.run_id("p", ST, 192, 3), queued)                              # seeds 3-7 for refinement
+        self.assertEqual(g["next_runs"][0]["run"], S.run_id("p", ST, 96, 0))                 # the Q0 gate (not planted)
+        first_pair = next(r for r in g["next_runs"] if r["category"] == "base" and r["grid"] >= 144)
+        self.assertEqual(first_pair["run"], S.run_id("p", S.PRIMARY[1], 144, 0))            # next primary stratum, coarse first
         self.assertTrue((out / "gaps.md").is_file())
 
 

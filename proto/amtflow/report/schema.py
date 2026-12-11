@@ -29,19 +29,19 @@ T_PLANCK = 1.6163e-20              # fm/c (REPORT-SHAPE §3.4)
 STRAIN_SQRT2 = math.sqrt(2.0)      # |S| = sqrt(2 S:S); the CFD core's diag gives sqrt(S:S)
 
 # ------------------------------------------------------------------------------------------------- strata
-LEVELS = ["M0r500", "M0r2000", "M1", "M1b", "M2", "M3"]
+LEVELS = ["M0r500", "M0r2000", "M1", "M1b", "M2a", "M2b", "M3"]   # A-001: M2 is run as M2a and M2b
 READINGS = ["R1", "R2", "R3"]
 AMPS = ["A1", "A2"]
-PRIMARY = [("M0r2000", "R1", "A1"), ("M2", "R1", "A1"), ("M0r2000", "R2", "A1")]   # PREREG §2, in this order
+PRIMARY = [("M0r2000", "R1", "A1"), ("M2b", "R1", "A1"), ("M0r2000", "R2", "A1")]  # PREREG §2 in order; M2 = M2b (A-001)
 
 
 def strata():
-    """Every stratum PREREG §2 allows: A2 only at M1 and above."""
+    """Every stratum PREREG §2 allows: A2 only at M1 and above, and at M0 for R2 and R3 (A-002)."""
     out = []
     for lv in LEVELS:
         for rd in READINGS:
             for am in AMPS:
-                if am == "A2" and lv.startswith("M0"):
+                if am == "A2" and lv.startswith("M0") and rd == "R1":
                     continue
                 out.append((lv, rd, am))
     return out
@@ -52,14 +52,17 @@ def stratum_id(s) -> str:
 
 
 # ------------------------------------------------------------------------------------------------- initial conditions
-# AMBIGUITY A1: GOVERNING.md §5 (the IC list) does not exist yet. The lobe combinations below are those PREREG names
-# (uud = p, udd = n by his closure rule, uuu, ddd, the 2-lobe figure-eight of R10) plus the topology controls of
-# §7.4. H1b's set excludes n, p, p_med and the controls. Replace from GOVERNING.md §5 when it lands.
+# GOVERNING.md §5 (landed 2026-12-10, commit 53e8d34): the set judged by H1b, fixed before any run. `uuu` is the
+# b = 0.05 one; `uuu0` (b = 0), the tilt and lag variants and the controls are reported beside it, not counted.
 IC_NUCLEON = ["n", "p", "p_med"]
-IC_LOBES = ["uuu", "ddd", "fig8"]            # H1b's set (other than n, p, p_med and controls)
-IC_CONTROLS = ["ring", "flip"]                # unknotted ring; trefoil with one crossing flipped
+IC_LOBES = ["ddd", "uuu", "uud_lobe", "udd_lobe", "pi8", "b_rope", "b_gk", "b_eb", "b_quad", "b_obl"]   # (+ t25 if run)
+IC_LOBES_OPTIONAL = ["t25"]
+IC_BESIDE = ["uuu0", "n_tiltp", "n_tiltm", "p_tiltp", "p_tiltm", "n_lagp", "n_lagm", "p_lagp", "p_lagm"]
+IC_CONTROLS = ["ring1", "ring3", "tref_x1", "n_bar", "p_bar", "ki_ref"]
 CLOSURE_DEFICIT = {"p": 0.0, "n": 1 / 3, "uuu": 1 / 3, "ddd": 2 / 3}   # PREREG §6 P-order (uud = p, udd = n)
-SWAPS = ["X_b", "X_b_R", "X_scale", "X_M", "X_tw", "X_sgn", "X_oval"]
+MIRROR_OF = {"n_bar": "n", "p_bar": "p"}
+MIRRORS_OF_IC = {v: k for k, v in MIRROR_OF.items()}
+SWAPS = ["X_b", "X_b_R", "X_scale", "X_M", "X_tw", "X_sgn", "X_oval"]   # X_tw, X_oval on the bundle core (A-003)
 LADDER_GRIDS = [144, 192, 256]
 LADDER_AXES = ["grid", "dt", "box", "precision", "dealias"]
 SEEDS_SWEEP, SEEDS_REFINE, SEEDS_CONTESTED = 3, 8, 16
@@ -197,8 +200,8 @@ SYNTHETIC_VERDICT = "SYNTHETIC, no verdict"
 PRIMARY_SCALARS = ["E", "Z", "H", "w999", "s999", "wmax", "smax", "Gc", "dmin", "Wr", "Vcav", "as_min", "eps"]
 
 AMBIGUITIES = [
-    ("A1", "GOVERNING.md and PLAN.md do not exist yet", "IC list for H1b taken from names in PREREG (uuu, ddd, fig8; "
-     "controls ring, flip); queue ranking uses PREREG §7 and REPORT-SHAPE only"),
+    ("A1", "(resolved) GOVERNING.md and PLAN.md landed in 53e8d34", "IC list from GOVERNING §5; queue from PLAN §3 "
+     "(report/plan.py); amendments A-001..A-003 applied"),
     ("A2", "diag vectors (centroid, impulse, ang_impulse) in an inline scalars row", "keys _x/_y/_z"),
     ("A3", "sh_w2 is a field of shape [24, 13], which is no grid", "field with a 2D pseudo-grid (r_shell, l)"),
     ("A4", "`stream` polylines have no row of their own in §3", "polylines `stream`, hero only, 512 x 256"),
