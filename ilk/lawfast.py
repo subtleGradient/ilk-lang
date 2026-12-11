@@ -155,7 +155,8 @@ def cmd_quick(prog, only, tiers):
             for i, ev in enumerate(ilk.parse_ev(c.cell("ev"))):
                 kind = ev["kind"]
                 if kind.startswith("rand"):
-                    n, w, f = ilk.run_cell(lib, c, tier, ev, ns, seed=1000 + i, guarded=c.impl(tier).kind == "kernel")
+                    n, w, f = ilk.run_cell(lib, c, tier, ev, ns, seed=1000 + i, guarded=c.impl(tier).kind == "kernel",
+                                           call_kind=prog.tiers[tier].kind)
                     fails += f; ran.append(f"{kind} ({n} cases, full)")
                 elif kind.startswith("exh"):
                     xs = sentinels(prog, c, ev)
@@ -170,6 +171,9 @@ def cmd_quick(prog, only, tiers):
                     fails += f["fails"]; ran.append("golden")
                 else:
                     pending.append(kind.split()[0])
+            n, _, f, k = ilk.run_empty(lib, c, tier, tier, ilk.parse_ev(c.cell("ev")), ns,
+                                       guarded=c.impl(tier).kind == "kernel", call_kind=prog.tiers[tier].kind)
+            fails += f; ran += [f"{x} (full)" for x in k]
             status = "fail" if fails else "pass"
             partial[pk] = {"status": status, "ran": ran, "pending": pending, "fails": fails[:3],
                            "at": time.strftime("%Y-%m-%d %H:%M:%S")}

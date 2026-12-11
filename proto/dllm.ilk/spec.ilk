@@ -116,6 +116,7 @@
         conf[:n] = np.exp((E[:V, :D] @ h[:D, :n]).max(0) - lse0(E[:V, :D] @ h[:D, :n]))
 \ev     rand 12: D ∈ {32, 128}; V ∈ {1, 3, 1000, 2051}; n ∈ {1, 5, 16, 33}; ld = ceil32(n); E ~ N(0, 0.3); h ~ N(0, 3) · tol abs 2e-5, rel 2e-6
 \cap    leaf · reads h E · writes top conf zl lse · no syscalls, no globals, no allocation (online log-sum-exp)
+        pre: V ≥ 1 (no arg-max of nothing; denoise skips an empty slice)
 
 -- col vocab_part : out pz[T, ld] · out i32 pi[T, ld] · out ls[T, ld] · in h[D, ld] · in E[V, D] · int D · int V · int n · int ld · int C · int T
 \in     the same head in two passes, for a GPU (first pass): the vocabulary cut into T chunks of C ids; per chunk
@@ -136,7 +137,7 @@
         lse[:n] = vmerge(pz, pi, ls, T, n)[3]
 \ev     rand 12: T ∈ {1, 2, 37, 2374}; n ∈ {1, 5, 33, 64}; ld = ceil32(n); pz ~ N(0, 3); pi ~ ints(0, 151935); ls ~ U(0, 4.2) · tol abs 2e-5, rel 2e-6
         rand 4: T ∈ {40}; n ∈ {16}; ld = 32; pz ~ ints(0, 2); pi ~ ints(0, 151935); ls ~ U(0, 4.2) · tol abs 2e-5, rel 2e-6
-\cap    leaf · reads pz pi ls · writes top conf zl lse · no syscalls, no globals
+\cap    leaf · reads pz pi ls · writes top conf zl lse · no syscalls, no globals · pre: T ≥ 1 (a vocabulary's parts)
 
 == sampler
 \in     The two steps of the README sampler that a GPU keeps on the device, so a block's steps never return to the

@@ -2,7 +2,7 @@
  "kind": "bounded",
  "cell": "mayaz:bias/aarch64",
  "platform": "darwin-arm64",
- "cell_hash": "ee1a314d7a73f1d1",
+ "cell_hash": "b5b77aeb2c457f67",
  "domain": "Lq=4; ld in {4,5,8}; L in 0..4; seg in {-1,0,1,2}^L; L<=3: pos in 0..130 every value; L=4: pos in Q^4, Q={0,1,2,3,31,32,33,62,63,64,65,66,67,96,127,128,129,130}",
  "checks": [
   "output == C port of maskBias (verified against NumPy mask_bias)",
@@ -12,8 +12,8 @@
   "SP, x18, x19-x29, d8-d15 preserved"
  ],
  "cases": 513080343,
- "seconds_harness": 170.0,
- "seconds_wall": 170.0,
+ "seconds_harness": 173.2,
+ "seconds_wall": 173.2,
  "mutants_caught": [
   "window 63",
   "clobber x19",
@@ -33,6 +33,6 @@
   "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
   "numpy": "2.5.4",
   "scipy": "1.18.1",
-  "ilk.py": "ee0ee005e711ba24"
+  "ilk.py": "cd0e1c58bc498089"
  }
 }
