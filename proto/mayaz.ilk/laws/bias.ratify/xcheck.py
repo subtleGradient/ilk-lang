@@ -13,8 +13,9 @@ draft's) gets L ≤ 2 over its `pos` and `seg` sets, when it has them.
 
 `functional` is then decided on the [functional] cases: rank 2's two masks are written into a memory of 32-bit words by
 rows of ld floats, every other word is poison, and Lean decides the law's own proposition on it. It must hold, and it
-must fail when one defined word is changed. The driver proves its decision procedure equivalent to `functional`, so a
-`functional` of another shape is an error here (exit 2), not a silent pass. A law without `functional` skips this.
+must fail when one defined word is changed. Nothing of `functional` is restated here: the driver only derives a decision
+procedure for a `∀ m j, m < _ → j < _ → …`, and a `functional` it cannot decide is an error (exit 2). A law file
+without `functional` (a blind draft) skips this.
 
 Exit 0 all equal, 1 a difference, 2 broken. The last line is JSON: cases, and how they split."""
 from __future__ import annotations
@@ -179,13 +180,11 @@ def grid (vp vs : Array Int) (L Lq : Nat) : IO Unit := do
     one pos seg L Lq
 """
 FUNCTIONAL = """
-instance (bg bl L Lq ld : Nat) (pos seg : Nat → Int) (word : Nat → BitVec 32) :
-    Decidable (functional bg bl L Lq ld pos seg word) :=
-  decidable_of_iff
-    (∀ m, m < Lq → ∀ j, j < Lq →
-      word (bg + 4 * (ld * m + j)) = maskBias pos seg L false m j ∧
-      word (bl + 4 * (ld * m + j)) = maskBias pos seg L true m j)
+instance {n k : Nat} {P : Nat → Nat → Prop} [∀ m j, Decidable (P m j)] : Decidable (∀ m j, m < n → j < k → P m j) :=
+  decidable_of_iff (∀ m, m < n → ∀ j, j < k → P m j)
     ⟨fun h m j hm hj => h m hm j hj, fun h m hm j hj => h m j hm hj⟩
+instance (bg bl L Lq ld : Nat) (pos seg : Nat → Int) (word : Nat → BitVec 32) :
+    Decidable (functional bg bl L Lq ld pos seg word) := by delta functional; infer_instance
 def mem (bg bl : Array Nat) (a : Nat) : BitVec 32 :=
   if a %% 4 ≠ 0 then %(poison)d#32
   else if %(bl)d ≤ a then BitVec.ofNat 32 (bl.getD ((a - %(bl)d) / 4) %(poison)d)
@@ -235,7 +234,7 @@ def run_lean(law_text, tail):
                                 "namespace xcheck", *tail, "end xcheck"]) + "\n")
         r = subprocess.run([lake, "env", "lean", str(f)], cwd=prove.LEAN_DIR, capture_output=True, text=True)
     if r.returncode:
-        print((r.stdout + r.stderr)[:3000])
+        print("\n".join(ln[:300] for ln in (r.stdout + r.stderr).splitlines() if ln[:1] not in ("=", "?"))[:3000])
         sys.exit(2)
     return r.stdout.splitlines()
 
