@@ -1,0 +1,13369 @@
+{
+ "wall_s": 901.5200071334839,
+ "procs": 8,
+ "run_steps": 21434012,
+ "tier": "c99",
+ "lib": "3b88df72c9fb17a5",
+ "jobs": [
+  {
+   "id": "vs-budget_rc.Q.line.N800.max",
+   "dev": 14.556683689514356,
+   "steps": [
+    1000,
+    1000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    44,
+    42
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Q.line.N1600.max",
+   "dev": 10.150335855045022,
+   "steps": [
+    1000,
+    1000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    16,
+    15
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Q.line.N1600.max",
+   "dev": 2.406580959123477,
+   "steps": [
+    1500,
+    1000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    37,
+    27
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Q.line.N800.max",
+   "dev": 1.7473131477945951,
+   "steps": [
+    1000,
+    1500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    51,
+    76
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Q.line.N800.max",
+   "dev": 1.70453788709799,
+   "steps": [
+    1000,
+    1000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    30,
+    29
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Q.line.N800.max",
+   "dev": 1.6711039647040773,
+   "steps": [
+    2000,
+    2000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    60,
+    60
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Q.line.N1600.min",
+   "dev": 1.3205108079918315,
+   "steps": [
+    22254,
+    19195
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.S.ring.N1600",
+   "dev": 1.2141302836796208,
+   "steps": [
+    1554867,
+    6500
+   ],
+   "dead": [
+    null,
+    "makes energy"
+   ],
+   "cls": [
+    "slowly dying",
+    "unfinished"
+   ],
+   "n": [
+    401,
+    129
+   ]
+  },
+  {
+   "id": "driven_rt.S.line.N800",
+   "dev": 1.1143626583172,
+   "steps": [
+    1500,
+    1500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    46,
+    46
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Q.line.N800.max",
+   "dev": 1.010574303282861,
+   "steps": [
+    9000,
+    4000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    99,
+    73
+   ]
+  },
+  {
+   "id": "driven_rt.Q.line.N800",
+   "dev": 0.562178981493273,
+   "steps": [
+    1500,
+    2000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    46,
+    60
+   ]
+  },
+  {
+   "id": "hM_rt.S.trefoil.N800",
+   "dev": 0.546994685616984,
+   "steps": [
+    6500,
+    8500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    82,
+    111
+   ]
+  },
+  {
+   "id": "vs-budget_rt.S.line.N1600.min",
+   "dev": 0.46264196872104885,
+   "steps": [
+    7000,
+    10000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    121,
+    181
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Q.line.N1600.max",
+   "dev": 0.4175642731031753,
+   "steps": [
+    2000,
+    1500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    47,
+    37
+   ]
+  },
+  {
+   "id": "driven_rc.Q.line.N800",
+   "dev": 0.3979664006923513,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Q.line.N1600.min",
+   "dev": 0.36966068409834807,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Q.line.N800.min",
+   "dev": 0.35581763106404624,
+   "steps": [
+    23252,
+    23252
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "driven_rc.S.line.N800",
+   "dev": 0.35505660998554905,
+   "steps": [
+    2500,
+    8000
+   ],
+   "dead": [
+    "makes energy",
+    null
+   ],
+   "cls": [
+    "unfinished",
+    "slowly dying"
+   ],
+   "n": [
+    126,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Q.line.N1600.max",
+   "dev": 0.3487835685605652,
+   "steps": [
+    1500,
+    2500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    23,
+    36
+   ]
+  },
+  {
+   "id": "vs-budget_rc.S.line.N1600.min",
+   "dev": 0.34266007757548816,
+   "steps": [
+    10955,
+    10907
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Q.line.N1600.min",
+   "dev": 0.33454677137898936,
+   "steps": [
+    11666,
+    11648
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.Q.trefoil.N1600",
+   "dev": 0.30503112377265074,
+   "steps": [
+    11000,
+    11000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    86,
+    87
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Q.line.N1600.min",
+   "dev": 0.29318061766346737,
+   "steps": [
+    15996,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Q.line.N1600.max",
+   "dev": 0.28637550527439165,
+   "steps": [
+    3500,
+    2000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    54,
+    31
+   ]
+  },
+  {
+   "id": "hM_rt.S.line.N1600.max",
+   "dev": 0.27313841402813843,
+   "steps": [
+    59073,
+    59393
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Q.line.N1600.min",
+   "dev": 0.26640863459976183,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.S.line.N800.max",
+   "dev": 0.2581955028038853,
+   "steps": [
+    17995,
+    14500
+   ],
+   "dead": [
+    null,
+    "makes energy"
+   ],
+   "cls": [
+    "slowly dying",
+    "unfinished"
+   ],
+   "n": [
+    401,
+    319
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Q.line.N1600.min",
+   "dev": 0.23759812909218492,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.K.trefoil.N1600",
+   "dev": 0.23356280822683181,
+   "steps": [
+    79021,
+    2558
+   ],
+   "dead": [
+    null,
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    21
+   ]
+  },
+  {
+   "id": "hM_rc.K.line.N1600",
+   "dev": 0.22441614718139544,
+   "steps": [
+    226704,
+    3091
+   ],
+   "dead": [
+    null,
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    30
+   ]
+  },
+  {
+   "id": "hM_rt.K.ring.N1600",
+   "dev": 0.19890690257071866,
+   "steps": [
+    86799,
+    2942
+   ],
+   "dead": [
+    null,
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    23
+   ]
+  },
+  {
+   "id": "hM_rt.S.line.N1600",
+   "dev": 0.18618394078747372,
+   "steps": [
+    393210,
+    36500
+   ],
+   "dead": [
+    null,
+    "makes energy"
+   ],
+   "cls": [
+    "slowly dying",
+    "unfinished"
+   ],
+   "n": [
+    401,
+    250
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Q.line.N800.min",
+   "dev": 0.18564387498272933,
+   "steps": [
+    8944,
+    8950
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.S.line.N800",
+   "dev": 0.14949233589473074,
+   "steps": [
+    14500,
+    13500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    315,
+    294
+   ]
+  },
+  {
+   "id": "hM_rt.K.line.N1600",
+   "dev": 0.14120185704412921,
+   "steps": [
+    80279,
+    3172
+   ],
+   "dead": [
+    null,
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    24
+   ]
+  },
+  {
+   "id": "hM_rc.K.trefoil.N1600",
+   "dev": 0.13642483918394868,
+   "steps": [
+    305860,
+    14279
+   ],
+   "dead": [
+    null,
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    55
+   ]
+  },
+  {
+   "id": "hM_rt.Q.line.N1600",
+   "dev": 0.11216873726817063,
+   "steps": [
+    65906,
+    43500
+   ],
+   "dead": [
+    "the cavity closed",
+    "makes energy"
+   ],
+   "cls": [
+    "fails",
+    "unfinished"
+   ],
+   "n": [
+    398,
+    296
+   ]
+  },
+  {
+   "id": "hM_rc.S.trefoil.N800",
+   "dev": 0.10704934089042464,
+   "steps": [
+    4500,
+    6000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    81,
+    103
+   ]
+  },
+  {
+   "id": "hM_rt.S.ring.N800",
+   "dev": 0.08950695065109024,
+   "steps": [
+    11500,
+    11500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    145,
+    147
+   ]
+  },
+  {
+   "id": "hM_rc.Q.line.N1600",
+   "dev": 0.07987993514813135,
+   "steps": [
+    23311,
+    15000
+   ],
+   "dead": [
+    null,
+    "makes energy"
+   ],
+   "cls": [
+    "slowly dying",
+    "unfinished"
+   ],
+   "n": [
+    401,
+    329
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Q.line.N800.min",
+   "dev": 0.07977584207342325,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.S.line.N800",
+   "dev": 0.07776494450262553,
+   "steps": [
+    33500,
+    29000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    401,
+    355
+   ]
+  },
+  {
+   "id": "hM_rc.S.ring.N800",
+   "dev": 0.0739954069039048,
+   "steps": [
+    6500,
+    7000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    132,
+    141
+   ]
+  },
+  {
+   "id": "hM_rc.K.ring.N1600",
+   "dev": 0.07231811577478434,
+   "steps": [
+    292701,
+    4477
+   ],
+   "dead": [
+    null,
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    33
+   ]
+  },
+  {
+   "id": "hM_rc.Q.trefoil.N1600",
+   "dev": 0.06120482520071045,
+   "steps": [
+    5500,
+    4500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    99,
+    83
+   ]
+  },
+  {
+   "id": "hM_rt.S.trefoil.N1600",
+   "dev": 0.060077986097245656,
+   "steps": [
+    8500,
+    9000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    67,
+    70
+   ]
+  },
+  {
+   "id": "hM_rc.S.trefoil.N1600",
+   "dev": 0.04571258628497317,
+   "steps": [
+    6627,
+    3500
+   ],
+   "dead": [
+    "the cavity closed",
+    "makes energy"
+   ],
+   "cls": [
+    "fails",
+    "unfinished"
+   ],
+   "n": [
+    90,
+    64
+   ]
+  },
+  {
+   "id": "hM_rc.S.line.N1600",
+   "dev": 0.038101880970219826,
+   "steps": [
+    17506,
+    10000
+   ],
+   "dead": [
+    "the cavity closed",
+    "makes energy"
+   ],
+   "cls": [
+    "fails",
+    "unfinished"
+   ],
+   "n": [
+    279,
+    221
+   ]
+  },
+  {
+   "id": "hM_rc.Q.ring.N800",
+   "dev": 0.03440081763423823,
+   "steps": [
+    8500,
+    8000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    172,
+    163
+   ]
+  },
+  {
+   "id": "hM_rt.Q.trefoil.N800",
+   "dev": 0.025389514387438507,
+   "steps": [
+    8000,
+    7000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    104,
+    90
+   ]
+  },
+  {
+   "id": "hM_rc.Q.ring.N1600",
+   "dev": 0.023781845832383953,
+   "steps": [
+    13939,
+    7000
+   ],
+   "dead": [
+    "the cavity closed",
+    "makes energy"
+   ],
+   "cls": [
+    "fails",
+    "unfinished"
+   ],
+   "n": [
+    206,
+    145
+   ]
+  },
+  {
+   "id": "hM_rc.Q.trefoil.N800",
+   "dev": 0.021847571901179207,
+   "steps": [
+    5500,
+    4500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    96,
+    83
+   ]
+  },
+  {
+   "id": "hM_rt.Q.ring.N800",
+   "dev": 0.02014491438867984,
+   "steps": [
+    15500,
+    14500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    191,
+    178
+   ]
+  },
+  {
+   "id": "hM_rc.S.line.N1600.max",
+   "dev": 0.017370943814932163,
+   "steps": [
+    18110,
+    18133
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.Q.ring.N1600",
+   "dev": 0.01647409834023244,
+   "steps": [
+    20500,
+    20500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    147,
+    147
+   ]
+  },
+  {
+   "id": "hM_rt.Q.line.N1600.max",
+   "dev": 0.008796072803935762,
+   "steps": [
+    59028,
+    59023
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.Q.line.N1600.max",
+   "dev": 0.007753556197107093,
+   "steps": [
+    18193,
+    15500
+   ],
+   "dead": [
+    null,
+    "makes energy"
+   ],
+   "cls": [
+    "slowly dying",
+    "unfinished"
+   ],
+   "n": [
+    401,
+    342
+   ]
+  },
+  {
+   "id": "hM_rt.S.ring.N1600",
+   "dev": 0.004707280469257769,
+   "steps": [
+    16000,
+    16500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    116,
+    120
+   ]
+  },
+  {
+   "id": "hM_rt.Y.line.N1600.max",
+   "dev": 0.003451647826457553,
+   "steps": [
+    55353,
+    55350
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.N.trefoil.N800",
+   "dev": 0.0013305680107007424,
+   "steps": [
+    1500001,
+    1500001
+   ],
+   "dead": [
+    "step limit",
+    "step limit"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    317,
+    317
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Q.line.N800.max",
+   "dev": 0.001295017909806357,
+   "steps": [
+    13598,
+    13598
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.Y.line.N800.max",
+   "dev": 0.001219164382304801,
+   "steps": [
+    32386,
+    32384
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.N.trefoil.N1600",
+   "dev": 0.0010875753352837891,
+   "steps": [
+    1500001,
+    1500001
+   ],
+   "dead": [
+    "step limit",
+    "step limit"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    254,
+    254
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Q.line.N800.min",
+   "dev": 0.0005848156590111397,
+   "steps": [
+    13598,
+    13598
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.S.line.N800.max",
+   "dev": 0.0005705003030217705,
+   "steps": [
+    32837,
+    32837
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.N.line.N800",
+   "dev": 0.00037427632512288775,
+   "steps": [
+    1500001,
+    1500001
+   ],
+   "dead": [
+    "step limit",
+    "step limit"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    317,
+    317
+   ]
+  },
+  {
+   "id": "vs-spin_rt.N.ring.N1600",
+   "dev": 0.00025783080607829766,
+   "steps": [
+    191895,
+    190379
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    56,
+    56
+   ]
+  },
+  {
+   "id": "vs-curv_rt.S.line.N1600.min",
+   "dev": 0.00022011892447515446,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.N.line.N1600",
+   "dev": 0.0001688416746526445,
+   "steps": [
+    1500001,
+    1500001
+   ],
+   "dead": [
+    "step limit",
+    "step limit"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    254,
+    254
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Q.line.N800.min",
+   "dev": 0.00015942617492309408,
+   "steps": [
+    5648,
+    5648
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Q.line.N1600.max",
+   "dev": 0.00010313592110955574,
+   "steps": [
+    15600,
+    1000
+   ],
+   "dead": [
+    null,
+    "makes energy"
+   ],
+   "cls": [
+    "slowly dying",
+    "unfinished"
+   ],
+   "n": [
+    401,
+    27
+   ]
+  },
+  {
+   "id": "hM_rc.Y.line.N1600.max",
+   "dev": 9.829733499167295e-05,
+   "steps": [
+    18333,
+    18333
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.T.line.N1600.max",
+   "dev": 6.048931345799516e-05,
+   "steps": [
+    55323,
+    55320
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.N.ring.N800",
+   "dev": 2.2493500883728706e-05,
+   "steps": [
+    1500001,
+    1500001
+   ],
+   "dead": [
+    "step limit",
+    "step limit"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    317,
+    317
+   ]
+  },
+  {
+   "id": "vs-budget_rt.S.line.N1600.max",
+   "dev": 1.5920633929716876e-05,
+   "steps": [
+    20755,
+    20755
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.S.line.N1600.max",
+   "dev": 1.3193803516858837e-05,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.N.trefoil.N800",
+   "dev": 1.1797421176839675e-05,
+   "steps": [
+    1303880,
+    1303809
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.N.ring.N800",
+   "dev": 1.0828982701165032e-05,
+   "steps": [
+    1303896,
+    1303907
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.T.line.N1600.max",
+   "dev": 1.0532836740658029e-05,
+   "steps": [
+    18299,
+    18299
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Q.trefoil.N1600",
+   "dev": 9.728938118069852e-06,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Q.trefoil.N1600",
+   "dev": 9.674229022482717e-06,
+   "steps": [
+    20840,
+    20840
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Q.ring.N1600",
+   "dev": 9.168894213207324e-06,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Q.line.N1600",
+   "dev": 9.132064523409422e-06,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.S.line.N1600.max",
+   "dev": 9.04764818181105e-06,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.S.line.N1600.min",
+   "dev": 8.656089223735286e-06,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Q.line.N1600",
+   "dev": 8.6106282402576e-06,
+   "steps": [
+    20737,
+    20737
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Q.line.N1600",
+   "dev": 8.60642763522712e-06,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Q.ring.N1600",
+   "dev": 8.59651753305421e-06,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Q.ring.N1600",
+   "dev": 8.578839376355285e-06,
+   "steps": [
+    20852,
+    20852
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Q.line.N800.min",
+   "dev": 7.852617909254178e-06,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Q.trefoil.N1600",
+   "dev": 7.468101759555701e-06,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Q.trefoil.N800",
+   "dev": 6.875270683458223e-06,
+   "steps": [
+    23278,
+    23278
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.S.line.N800.max",
+   "dev": 6.264891788766713e-06,
+   "steps": [
+    23277,
+    23277
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Q.ring.N800",
+   "dev": 6.0238795486222685e-06,
+   "steps": [
+    23281,
+    23281
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Q.line.N800",
+   "dev": 5.965391468975428e-06,
+   "steps": [
+    23280,
+    23280
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Q.line.N1600",
+   "dev": 5.700463093460017e-06,
+   "steps": [
+    12000,
+    13000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    309,
+    335
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Q.line.N800",
+   "dev": 4.584890264357211e-06,
+   "steps": [
+    14904,
+    14904
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Q.ring.N800",
+   "dev": 4.529074054938909e-06,
+   "steps": [
+    15025,
+    15025
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.S.line.N1600.min",
+   "dev": 4.4932439223766e-06,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Q.line.N800",
+   "dev": 4.213330921105929e-06,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Q.ring.N800",
+   "dev": 4.155513049702159e-06,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Q.trefoil.N800",
+   "dev": 4.149911530811068e-06,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.T.line.N800.max",
+   "dev": 4.083530275466555e-06,
+   "steps": [
+    18299,
+    18299
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "control-solid.hM_rc",
+   "dev": 3.979950320596685e-06,
+   "steps": [
+    77351,
+    77351
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.S.line.N800.max",
+   "dev": 3.9767565267190275e-06,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Q.trefoil.N800",
+   "dev": 3.72890883873489e-06,
+   "steps": [
+    15045,
+    15045
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.S.line.N800.max",
+   "dev": 3.4065546054076745e-06,
+   "steps": [
+    14933,
+    14933
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.T.line.N800.max",
+   "dev": 2.881007757089532e-06,
+   "steps": [
+    32356,
+    32356
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.S.line.N1600.min",
+   "dev": 2.390457045309269e-06,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.Q.line.N800",
+   "dev": 2.183913774065253e-06,
+   "steps": [
+    33001,
+    33001
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.N.line.N800",
+   "dev": 1.6710953863588847e-06,
+   "steps": [
+    1303925,
+    1303900
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.I.line.N1600",
+   "dev": 1.646413142042391e-06,
+   "steps": [
+    760,
+    760
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-curv_rt.S.line.N1600",
+   "dev": 1.399962292449302e-06,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.S.ring.N1600",
+   "dev": 1.3839256329394208e-06,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.S.trefoil.N1600",
+   "dev": 1.3593619208433771e-06,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.S.trefoil.N1600",
+   "dev": 1.349885664235842e-06,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.S.ring.N1600",
+   "dev": 1.3449728137949254e-06,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.S.line.N1600",
+   "dev": 1.2850847449720655e-06,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.S.line.N1600.max",
+   "dev": 1.2697435381424371e-06,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.S.line.N1600.max",
+   "dev": 1.2432717455615472e-06,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.S.line.N1600.max",
+   "dev": 1.1482817292175068e-06,
+   "steps": [
+    12203,
+    12203
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.I.trefoil.N1600",
+   "dev": 1.0998816037943726e-06,
+   "steps": [
+    760,
+    760
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-curv_rc.S.line.N800.max",
+   "dev": 1.0172809380461223e-06,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.S.ring.N800",
+   "dev": 1.013753759173796e-06,
+   "steps": [
+    23274,
+    23274
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.S.line.N800",
+   "dev": 1.0137292874963988e-06,
+   "steps": [
+    23276,
+    23276
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.Q.line.N800",
+   "dev": 9.850283664860464e-07,
+   "steps": [
+    18234,
+    18234
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "control-gamma0.5-Y.hM_rc",
+   "dev": 9.773915089012355e-07,
+   "steps": [
+    45849,
+    45849
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.S.trefoil.N800",
+   "dev": 9.322720611187885e-07,
+   "steps": [
+    23272,
+    23272
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.S.ring.N1600",
+   "dev": 9.260384031435642e-07,
+   "steps": [
+    20852,
+    20852
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.I.ring.N1600",
+   "dev": 9.2467366019644e-07,
+   "steps": [
+    760,
+    760
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-budget_rt.S.line.N1600",
+   "dev": 8.66460774480611e-07,
+   "steps": [
+    20754,
+    20754
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Q.ring.N1600",
+   "dev": 8.550143629909579e-07,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.S.trefoil.N1600",
+   "dev": 8.485156608277478e-07,
+   "steps": [
+    20859,
+    20859
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Q.line.N1600",
+   "dev": 8.232833672086604e-07,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Q.line.N800",
+   "dev": 8.122241540453601e-07,
+   "steps": [
+    13598,
+    13598
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Q.ring.N800",
+   "dev": 8.092161022750163e-07,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Q.line.N1600",
+   "dev": 8.049591410791423e-07,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.S.line.N800",
+   "dev": 7.805845788093124e-07,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.S.ring.N800",
+   "dev": 7.789139350841863e-07,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.S.trefoil.N800",
+   "dev": 7.740115705156397e-07,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Q.trefoil.N1600",
+   "dev": 7.671882314612757e-07,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.S.line.N800.max",
+   "dev": 7.473232959374909e-07,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Q.ring.N1600",
+   "dev": 7.469619537694983e-07,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Q.trefoil.N1600",
+   "dev": 7.446944555724797e-07,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.S.line.N1600.max",
+   "dev": 7.251525895313193e-07,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Q.line.N1600",
+   "dev": 6.220224222364124e-07,
+   "steps": [
+    12196,
+    12196
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Q.trefoil.N800",
+   "dev": 6.21002667157422e-07,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Q.line.N800",
+   "dev": 6.202023327683825e-07,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.S.line.N800.max",
+   "dev": 6.046524069630577e-07,
+   "steps": [
+    8343,
+    8343
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Q.ring.N1600",
+   "dev": 5.775031873163361e-07,
+   "steps": [
+    12325,
+    12325
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.S.ring.N800",
+   "dev": 5.533082132243988e-07,
+   "steps": [
+    15059,
+    15059
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Q.trefoil.N800",
+   "dev": 5.445977183694828e-07,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Q.trefoil.N1600",
+   "dev": 5.338153639226906e-07,
+   "steps": [
+    12341,
+    12341
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.S.line.N800",
+   "dev": 5.169621857120665e-07,
+   "steps": [
+    14935,
+    14935
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Q.ring.N800",
+   "dev": 5.140366141024449e-07,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.S.trefoil.N800",
+   "dev": 5.007953470768933e-07,
+   "steps": [
+    15078,
+    15078
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.I.line.N800",
+   "dev": 4.854541169052595e-07,
+   "steps": [
+    760,
+    760
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "hM_rc.K.ring.N800",
+   "dev": 4.684152345184298e-07,
+   "steps": [
+    9664,
+    9664
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    55,
+    55
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Q.line.N800",
+   "dev": 4.3467646517608705e-07,
+   "steps": [
+    8324,
+    8324
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.I.ring.N800",
+   "dev": 4.2757329290830984e-07,
+   "steps": [
+    108016,
+    108015
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    27,
+    27
+   ]
+  },
+  {
+   "id": "vs-spin_rt.I.ring.N800",
+   "dev": 4.1941253470234585e-07,
+   "steps": [
+    760,
+    760
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.S.line.N800.max",
+   "dev": 4.1597932709525054e-07,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "hM_rt.Y.trefoil.N800",
+   "dev": 4.1520607312623853e-07,
+   "steps": [
+    31101,
+    31101
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.T.trefoil.N1600",
+   "dev": 4.1485780555380907e-07,
+   "steps": [
+    51017,
+    51017
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.Y.trefoil.N1600",
+   "dev": 4.086570770327799e-07,
+   "steps": [
+    51024,
+    51024
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.T.trefoil.N800",
+   "dev": 4.078635855969573e-07,
+   "steps": [
+    31043,
+    31043
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.T.ring.N800",
+   "dev": 4.050576891867744e-07,
+   "steps": [
+    31774,
+    31774
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.T.ring.N1600",
+   "dev": 4.0176642070341916e-07,
+   "steps": [
+    53945,
+    53945
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.Y.ring.N800",
+   "dev": 4.002321115853304e-07,
+   "steps": [
+    31773,
+    31773
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Q.ring.N800",
+   "dev": 3.868232082912537e-07,
+   "steps": [
+    8496,
+    8496
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.Y.ring.N1600",
+   "dev": 3.818604676514637e-07,
+   "steps": [
+    53936,
+    53936
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Q.trefoil.N800",
+   "dev": 3.7218184786337594e-07,
+   "steps": [
+    8585,
+    8585
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.K.trefoil.N800",
+   "dev": 3.5154598036737934e-07,
+   "steps": [
+    22462,
+    22462
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    80,
+    80
+   ]
+  },
+  {
+   "id": "vs-stream_rt.I.line.N1600",
+   "dev": 3.462987331163958e-07,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.I.trefoil.N1600",
+   "dev": 3.401087968618599e-07,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.I.ring.N1600",
+   "dev": 3.376524403408965e-07,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.Q.line.N800.max",
+   "dev": 3.3409450227922613e-07,
+   "steps": [
+    32992,
+    32992
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.I.trefoil.N1600",
+   "dev": 3.2848648797486474e-07,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.I.ring.N1600",
+   "dev": 3.2086647612505903e-07,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.I.line.N1600",
+   "dev": 3.1826882760169206e-07,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.I.line.N800",
+   "dev": 3.067340968703619e-07,
+   "steps": [
+    23280,
+    23280
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.I.trefoil.N800",
+   "dev": 3.0295981633316794e-07,
+   "steps": [
+    23274,
+    23274
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.I.ring.N800",
+   "dev": 3.0260677232225863e-07,
+   "steps": [
+    23276,
+    23276
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.Y.line.N1600",
+   "dev": 2.7453319770402405e-07,
+   "steps": [
+    55339,
+    55339
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.Y.line.N800",
+   "dev": 2.74463555006476e-07,
+   "steps": [
+    32378,
+    32378
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "control-solid.vs-stream_rt",
+   "dev": 2.7305397695166767e-07,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.Q.line.N1600.min",
+   "dev": 2.7012663566151486e-07,
+   "steps": [
+    59202,
+    59202
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.T.line.N800",
+   "dev": 2.7003447994415034e-07,
+   "steps": [
+    32357,
+    32357
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.Y.line.N1600.min",
+   "dev": 2.700224233065947e-07,
+   "steps": [
+    55325,
+    55325
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.Y.line.N800.min",
+   "dev": 2.699992271701524e-07,
+   "steps": [
+    32357,
+    32357
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.T.line.N800.min",
+   "dev": 2.696978002973764e-07,
+   "steps": [
+    32353,
+    32353
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.T.line.N1600",
+   "dev": 2.6886259357845836e-07,
+   "steps": [
+    55341,
+    55341
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.S.line.N1600.min",
+   "dev": 2.6797068252298384e-07,
+   "steps": [
+    59205,
+    59205
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.I.ring.N1600",
+   "dev": 2.678494423911938e-07,
+   "steps": [
+    24482,
+    24482
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    30,
+    30
+   ]
+  },
+  {
+   "id": "hM_rt.T.line.N1600.min",
+   "dev": 2.6773403977429475e-07,
+   "steps": [
+    55331,
+    55331
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.S.line.N800.min",
+   "dev": 2.677198148333414e-07,
+   "steps": [
+    32994,
+    32994
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.Q.line.N800.min",
+   "dev": 2.6713189618709833e-07,
+   "steps": [
+    32994,
+    32994
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.I.line.N800",
+   "dev": 2.6694422238134063e-07,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.I.ring.N800",
+   "dev": 2.650676787533876e-07,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.S.ring.N1600",
+   "dev": 2.6086426663241014e-07,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.S.line.N1600",
+   "dev": 2.477044400706063e-07,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-stream_rt.I.trefoil.N800",
+   "dev": 2.3936041177591294e-07,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.S.line.N800.min",
+   "dev": 2.353718583369968e-07,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.S.trefoil.N1600",
+   "dev": 2.3350611455530412e-07,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "hM_rt.N.ring.N1600",
+   "dev": 2.2557844879667323e-07,
+   "steps": [
+    20864,
+    20864
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.I.trefoil.N1600",
+   "dev": 2.2497547540568399e-07,
+   "steps": [
+    26218,
+    26218
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    28,
+    28
+   ]
+  },
+  {
+   "id": "hM_rt.I.trefoil.N800",
+   "dev": 2.1961084512542757e-07,
+   "steps": [
+    35640,
+    35640
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    28,
+    28
+   ]
+  },
+  {
+   "id": "vs-budget_rt.I.ring.N1600",
+   "dev": 2.1910850990167208e-07,
+   "steps": [
+    20861,
+    20861
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.I.trefoil.N800",
+   "dev": 2.1870476119012494e-07,
+   "steps": [
+    760,
+    760
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "hM_rt.N.line.N800",
+   "dev": 2.14291978144854e-07,
+   "steps": [
+    20737,
+    20737
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.N.line.N1600",
+   "dev": 2.1239998721466163e-07,
+   "steps": [
+    20736,
+    20736
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.I.line.N1600",
+   "dev": 2.070123971808363e-07,
+   "steps": [
+    20753,
+    20753
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.S.ring.N1600",
+   "dev": 1.9636399435987717e-07,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "control-gamma2.0-Y.hM_rc",
+   "dev": 1.9397784814545136e-07,
+   "steps": [
+    21800,
+    21800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.S.line.N1600",
+   "dev": 1.9084666458973887e-07,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.I.trefoil.N1600",
+   "dev": 1.8669891627590686e-07,
+   "steps": [
+    43276,
+    43276
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    23,
+    23
+   ]
+  },
+  {
+   "id": "vs-spin_rt.S.ring.N800",
+   "dev": 1.831203155777672e-07,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rc.T.line.N800.max",
+   "dev": 1.8263476169886915e-07,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "hM_rc.I.ring.N1600",
+   "dev": 1.815253120217734e-07,
+   "steps": [
+    45682,
+    45682
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    26,
+    26
+   ]
+  },
+  {
+   "id": "hM_rt.N.ring.N800",
+   "dev": 1.8151141779232104e-07,
+   "steps": [
+    20862,
+    20862
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.I.trefoil.N1600",
+   "dev": 1.8011484973629033e-07,
+   "steps": [
+    20860,
+    20860
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.I.line.N800",
+   "dev": 1.7799348310956287e-07,
+   "steps": [
+    14930,
+    14930
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.S.line.N1600",
+   "dev": 1.7708508388142308e-07,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.S.ring.N1600",
+   "dev": 1.7676923092305175e-07,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.I.ring.N800",
+   "dev": 1.758690536209269e-07,
+   "steps": [
+    33594,
+    33594
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    30,
+    30
+   ]
+  },
+  {
+   "id": "vs-spin_rt.S.line.N800",
+   "dev": 1.7518962169837948e-07,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.S.trefoil.N800",
+   "dev": 1.7084394743349662e-07,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-curv_rc.S.ring.N800",
+   "dev": 1.5904481166090223e-07,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.T.trefoil.N800",
+   "dev": 1.562958510225871e-07,
+   "steps": [
+    21944,
+    21944
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.Y.trefoil.N1600",
+   "dev": 1.560443232482443e-07,
+   "steps": [
+    21957,
+    21957
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.I.ring.N800",
+   "dev": 1.5591694195850672e-07,
+   "steps": [
+    15062,
+    15062
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.Y.trefoil.N800",
+   "dev": 1.5563671030020527e-07,
+   "steps": [
+    21930,
+    21930
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.I.line.N1600",
+   "dev": 1.5544492351897742e-07,
+   "steps": [
+    24625,
+    24625
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    31,
+    31
+   ]
+  },
+  {
+   "id": "hM_rc.T.trefoil.N1600",
+   "dev": 1.5410822888091106e-07,
+   "steps": [
+    21937,
+    21937
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.S.line.N1600.min",
+   "dev": 1.5180313006624147e-07,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-curv_rc.S.line.N800",
+   "dev": 1.5137505112589045e-07,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.S.trefoil.N1600",
+   "dev": 1.5129509208129666e-07,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.I.trefoil.N800",
+   "dev": 1.466439878278214e-07,
+   "steps": [
+    15078,
+    15078
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.S.trefoil.N1600",
+   "dev": 1.3816957131207452e-07,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.S.line.N1600",
+   "dev": 1.3433092838077698e-07,
+   "steps": [
+    12204,
+    12204
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.I.trefoil.N800",
+   "dev": 1.343035143828999e-07,
+   "steps": [
+    98717,
+    98717
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    23,
+    23
+   ]
+  },
+  {
+   "id": "vs-curv_rt.T.ring.N1600",
+   "dev": 1.3183554363804737e-07,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.K.ring.N1600",
+   "dev": 1.318355428160931e-07,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Y.ring.N1600",
+   "dev": 1.318355428160931e-07,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.K.ring.N1600",
+   "dev": 1.3183541426244501e-07,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Y.ring.N1600",
+   "dev": 1.3183541426244501e-07,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.T.ring.N1600",
+   "dev": 1.3183541311170904e-07,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.T.ring.N1600",
+   "dev": 1.3183119763703184e-07,
+   "steps": [
+    20872,
+    20872
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.K.ring.N1600",
+   "dev": 1.3183116443007926e-07,
+   "steps": [
+    20873,
+    20873
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Y.ring.N1600",
+   "dev": 1.3183116443007926e-07,
+   "steps": [
+    20873,
+    20873
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.N.ring.N1600",
+   "dev": 1.3182723105010806e-07,
+   "steps": [
+    3934,
+    3934
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.N.ring.N800",
+   "dev": 1.3182463022696342e-07,
+   "steps": [
+    3934,
+    3934
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.N.ring.N800",
+   "dev": 1.3179013669626644e-07,
+   "steps": [
+    23200,
+    23200
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.N.ring.N800",
+   "dev": 1.317897421538229e-07,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.N.ring.N1600",
+   "dev": 1.3176863853303122e-07,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.N.ring.N1600",
+   "dev": 1.317684180848956e-07,
+   "steps": [
+    23200,
+    23200
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.K.ring.N800",
+   "dev": 1.3170525549253462e-07,
+   "steps": [
+    15079,
+    15079
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Y.ring.N800",
+   "dev": 1.3170525549253462e-07,
+   "steps": [
+    15079,
+    15079
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.T.ring.N800",
+   "dev": 1.317052502319687e-07,
+   "steps": [
+    15083,
+    15083
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.T.ring.N800",
+   "dev": 1.3170426157436226e-07,
+   "steps": [
+    23266,
+    23266
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.K.ring.N800",
+   "dev": 1.317042579577232e-07,
+   "steps": [
+    23266,
+    23266
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Y.ring.N800",
+   "dev": 1.317042579577232e-07,
+   "steps": [
+    23266,
+    23266
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.K.ring.N800",
+   "dev": 1.317039778325883e-07,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Y.ring.N800",
+   "dev": 1.317039778325883e-07,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.T.ring.N800",
+   "dev": 1.3170397684623218e-07,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Q.ring.N1600",
+   "dev": 1.3102485540049796e-07,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.T.ring.N1600",
+   "dev": 1.3102485046877231e-07,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Y.ring.N1600",
+   "dev": 1.3102484898925462e-07,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.K.ring.N1600",
+   "dev": 1.3102484882486377e-07,
+   "steps": [
+    760,
+    760
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Q.ring.N800",
+   "dev": 1.3036285425469025e-07,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.T.ring.N800",
+   "dev": 1.3036284751459016e-07,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Y.ring.N800",
+   "dev": 1.3036284685701942e-07,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.K.ring.N800",
+   "dev": 1.3036284636384137e-07,
+   "steps": [
+    760,
+    760
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "hM_rc.I.line.N800",
+   "dev": 1.2947257579718276e-07,
+   "steps": [
+    94054,
+    94054
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    28,
+    28
+   ]
+  },
+  {
+   "id": "vs-stream_rc.S.ring.N800",
+   "dev": 1.2700732495915523e-07,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.I.ring.N1600",
+   "dev": 1.2562808271443515e-07,
+   "steps": [
+    740,
+    740
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Q.ring.N1600",
+   "dev": 1.2150119952749086e-07,
+   "steps": [
+    6000,
+    5500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    155,
+    143
+   ]
+  },
+  {
+   "id": "vs-budget_rc.S.ring.N1600",
+   "dev": 1.2086362218347024e-07,
+   "steps": [
+    12342,
+    12342
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.S.trefoil.N800",
+   "dev": 1.2012584026718093e-07,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.S.line.N800",
+   "dev": 1.120431494389118e-07,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.S.line.N800.min",
+   "dev": 1.0631971903568571e-07,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.N.trefoil.N800",
+   "dev": 1.060905048040341e-07,
+   "steps": [
+    21914,
+    21914
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.N.trefoil.N1600",
+   "dev": 1.0553862358477512e-07,
+   "steps": [
+    21913,
+    21913
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.S.trefoil.N800",
+   "dev": 9.68415293529229e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.N.ring.N800",
+   "dev": 9.312910565402369e-08,
+   "steps": [
+    19453,
+    19453
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.S.trefoil.N1600",
+   "dev": 8.73706265396186e-08,
+   "steps": [
+    12352,
+    12352
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.I.ring.N800",
+   "dev": 8.548865038093822e-08,
+   "steps": [
+    740,
+    740
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-budget_rc.S.line.N800",
+   "dev": 8.508004521734502e-08,
+   "steps": [
+    8339,
+    8339
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rt.I.line.N800",
+   "dev": 8.395249316387034e-08,
+   "steps": [
+    33560,
+    33560
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    31,
+    31
+   ]
+  },
+  {
+   "id": "vs-spin_rc.I.line.N1600",
+   "dev": 8.079824009854519e-08,
+   "steps": [
+    740,
+    740
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "hM-stream_rc.I.trefoil.N800",
+   "dev": 8.044579491486195e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.S.line.N1600.max",
+   "dev": 7.989480788062053e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "control-solid.vs-curv_rc",
+   "dev": 7.846587050204176e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.K.line.N800",
+   "dev": 7.509348912169579e-08,
+   "steps": [
+    7259,
+    7259
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    50,
+    50
+   ]
+  },
+  {
+   "id": "control-ucm.hM_rc",
+   "dev": 7.509348912169579e-08,
+   "steps": [
+    7259,
+    7259
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    50,
+    50
+   ]
+  },
+  {
+   "id": "hM_rt.K.trefoil.N800",
+   "dev": 7.422193994111167e-08,
+   "steps": [
+    1704,
+    1704
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    21,
+    21
+   ]
+  },
+  {
+   "id": "hM_rt.K.ring.N800",
+   "dev": 7.389162598315638e-08,
+   "steps": [
+    1878,
+    1878
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    23,
+    23
+   ]
+  },
+  {
+   "id": "control-gamma2.0-K.hM_rc",
+   "dev": 7.351198942737009e-08,
+   "steps": [
+    2620,
+    2620
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    47,
+    47
+   ]
+  },
+  {
+   "id": "vs-budget_rc.S.ring.N800",
+   "dev": 7.198317518788966e-08,
+   "steps": [
+    8528,
+    8528
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.N.trefoil.N1600",
+   "dev": 6.756105952632578e-08,
+   "steps": [
+    3937,
+    3937
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.N.trefoil.N1600",
+   "dev": 6.756093238897665e-08,
+   "steps": [
+    23200,
+    23200
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.N.trefoil.N1600",
+   "dev": 6.756084568547299e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.K.trefoil.N800",
+   "dev": 6.748460322450544e-08,
+   "steps": [
+    23261,
+    23261
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Y.trefoil.N800",
+   "dev": 6.748460322450544e-08,
+   "steps": [
+    23261,
+    23261
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.T.trefoil.N800",
+   "dev": 6.748460294660652e-08,
+   "steps": [
+    23261,
+    23261
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.K.trefoil.N800",
+   "dev": 6.748439910775101e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Y.trefoil.N800",
+   "dev": 6.748439910775101e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.T.trefoil.N800",
+   "dev": 6.748439827405425e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.T.trefoil.N800",
+   "dev": 6.748223774892517e-08,
+   "steps": [
+    15100,
+    15100
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.K.trefoil.N800",
+   "dev": 6.748222566032229e-08,
+   "steps": [
+    15106,
+    15106
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Y.trefoil.N800",
+   "dev": 6.748222566032229e-08,
+   "steps": [
+    15106,
+    15106
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.T.trefoil.N1600",
+   "dev": 6.73374857883973e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.K.trefoil.N1600",
+   "dev": 6.733748467681392e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Y.trefoil.N1600",
+   "dev": 6.733748467681392e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.T.trefoil.N1600",
+   "dev": 6.733746383462554e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.K.trefoil.N1600",
+   "dev": 6.733746286199008e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Y.trefoil.N1600",
+   "dev": 6.733746286199008e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.T.trefoil.N1600",
+   "dev": 6.733564806317371e-08,
+   "steps": [
+    20869,
+    20869
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.K.trefoil.N1600",
+   "dev": 6.733563458522523e-08,
+   "steps": [
+    20868,
+    20868
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Y.trefoil.N1600",
+   "dev": 6.733563458522523e-08,
+   "steps": [
+    20868,
+    20868
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.N.trefoil.N800",
+   "dev": 6.720886344328516e-08,
+   "steps": [
+    3937,
+    3937
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.N.trefoil.N800",
+   "dev": 6.715711255119063e-08,
+   "steps": [
+    23200,
+    23200
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.N.trefoil.N800",
+   "dev": 6.715702765307154e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.I.line.N1600",
+   "dev": 6.64261584510539e-08,
+   "steps": [
+    41955,
+    41955
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    27,
+    27
+   ]
+  },
+  {
+   "id": "hM-stream_rc.S.ring.N800",
+   "dev": 6.589691597706706e-08,
+   "steps": [
+    3000,
+    3500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    151,
+    176
+   ]
+  },
+  {
+   "id": "hM-stream_rc.T.ring.N800",
+   "dev": 6.589691387768203e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.K.ring.N800",
+   "dev": 6.589691335283577e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Q.ring.N800",
+   "dev": 6.589691335283577e-08,
+   "steps": [
+    3500,
+    3500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    176,
+    176
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Y.ring.N800",
+   "dev": 6.589691309041264e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.T.ring.N800",
+   "dev": 6.589602111419807e-08,
+   "steps": [
+    19393,
+    19393
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.Y.ring.N1600",
+   "dev": 6.589593659268972e-08,
+   "steps": [
+    19425,
+    19425
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.T.ring.N1600",
+   "dev": 6.589586324605487e-08,
+   "steps": [
+    19389,
+    19389
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.Y.ring.N800",
+   "dev": 6.58958619545705e-08,
+   "steps": [
+    19423,
+    19423
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.T.ring.N1600",
+   "dev": 6.589581929055814e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Y.ring.N1600",
+   "dev": 6.589581705998069e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.K.ring.N1600",
+   "dev": 6.589581666634938e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.N.ring.N1600",
+   "dev": 6.589458236975903e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.S.ring.N1600",
+   "dev": 6.589288280095548e-08,
+   "steps": [
+    5000,
+    5500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    130,
+    143
+   ]
+  },
+  {
+   "id": "hM-stream_rc.N.ring.N800",
+   "dev": 6.589085334673548e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.N.ring.N1600",
+   "dev": 6.588751314499038e-08,
+   "steps": [
+    19447,
+    19447
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "driven_rt.T.line.N800",
+   "dev": 6.526131857143014e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.K.trefoil.N1600",
+   "dev": 6.443042082659305e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.T.trefoil.N1600",
+   "dev": 6.443042082659305e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Q.trefoil.N1600",
+   "dev": 6.443042082659305e-08,
+   "steps": [
+    758,
+    758
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Y.trefoil.N1600",
+   "dev": 6.443042082659305e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "control-gamma0.5-K.hM_rc",
+   "dev": 6.37448362342119e-08,
+   "steps": [
+    2449,
+    2449
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    22,
+    22
+   ]
+  },
+  {
+   "id": "control-gamma2.0-K.vs-curv_rc",
+   "dev": 6.263969586212565e-08,
+   "steps": [
+    13550,
+    13550
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "driven_rt.K.line.N800",
+   "dev": 6.260081852893443e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "driven_rt.Y.line.N800",
+   "dev": 6.260081852893443e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Y.line.N800.max",
+   "dev": 5.962075422747388e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Y.line.N1600.max",
+   "dev": 5.947905745430743e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Q.line.N1600",
+   "dev": 5.927320095368459e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Q.line.N800.max",
+   "dev": 5.910506176765689e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.T.line.N800.min",
+   "dev": 5.867856689955633e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Q.line.N800",
+   "dev": 5.852880518817817e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Q.line.N1600.max",
+   "dev": 5.8462858644166816e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-curv_rt.S.line.N800.min",
+   "dev": 5.828392355550216e-08,
+   "steps": [
+    23276,
+    23276
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Q.line.N800.min",
+   "dev": 5.741862671722637e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.T.line.N800",
+   "dev": 5.7381009776581944e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-budget_rc.S.trefoil.N800",
+   "dev": 5.697844082967404e-08,
+   "steps": [
+    8599,
+    8599
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.T.line.N800.max",
+   "dev": 5.684953039421079e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.K.trefoil.N800",
+   "dev": 5.677546626430548e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "driven_rt.I.line.N800",
+   "dev": 5.643642253527739e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "control-nospin.vs-spin_rt",
+   "dev": 5.616586785043246e-08,
+   "steps": [
+    757,
+    757
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.T.line.N1600.min",
+   "dev": 5.603960302854519e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Q.line.N1600.min",
+   "dev": 5.545188321741704e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "driven_rt.N.line.N800",
+   "dev": 5.5079836802640614e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rt.T.line.N1600",
+   "dev": 5.475148906854262e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.T.line.N1600.max",
+   "dev": 5.42474653952388e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.T.trefoil.N800",
+   "dev": 5.383846924330014e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Y.line.N1600",
+   "dev": 5.369852380672886e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Y.line.N800",
+   "dev": 5.366324505265947e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Y.line.N800.min",
+   "dev": 5.3524323212927755e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Y.line.N1600.min",
+   "dev": 5.299317087566971e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Y.trefoil.N800",
+   "dev": 5.273128613933962e-08,
+   "steps": [
+    759,
+    759
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.K.line.N1600",
+   "dev": 5.268168464054001e-08,
+   "steps": [
+    760,
+    760
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.K.line.N800",
+   "dev": 5.251365710193413e-08,
+   "steps": [
+    760,
+    760
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "vs-spin_rt.Q.trefoil.N800",
+   "dev": 5.2511850027466664e-08,
+   "steps": [
+    758,
+    758
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "hM_rc.N.trefoil.N800",
+   "dev": 5.193923116397391e-08,
+   "steps": [
+    21871,
+    21871
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.T.ring.N1600",
+   "dev": 5.170405444808719e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.K.ring.N1600",
+   "dev": 5.170404120025483e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Y.ring.N1600",
+   "dev": 5.170404120025483e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.T.ring.N1600",
+   "dev": 5.1703420088114685e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.K.ring.N1600",
+   "dev": 5.170341893612926e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Y.ring.N1600",
+   "dev": 5.170341893612926e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.N.ring.N1600",
+   "dev": 5.170227501460499e-08,
+   "steps": [
+    2339,
+    2339
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.N.ring.N800",
+   "dev": 5.1701604111452815e-08,
+   "steps": [
+    2339,
+    2339
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.T.ring.N800",
+   "dev": 5.170053294781226e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.K.ring.N800",
+   "dev": 5.1700524499846644e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Y.ring.N800",
+   "dev": 5.1700524499846644e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.N.ring.N800",
+   "dev": 5.169829039693905e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.N.ring.N800",
+   "dev": 5.169812758160169e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.K.ring.N800",
+   "dev": 5.169600541423854e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Y.ring.N800",
+   "dev": 5.169600541423854e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.T.ring.N800",
+   "dev": 5.1696004646241666e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.N.ring.N1600",
+   "dev": 5.169237830784267e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.N.ring.N1600",
+   "dev": 5.1691959945136833e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.N.ring.N1600",
+   "dev": 5.168775999828497e-08,
+   "steps": [
+    172265,
+    172265
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    70,
+    70
+   ]
+  },
+  {
+   "id": "vs-budget_rc.T.ring.N800",
+   "dev": 5.1674197374993467e-08,
+   "steps": [
+    8531,
+    8531
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.K.ring.N800",
+   "dev": 5.16740944634123e-08,
+   "steps": [
+    8540,
+    8540
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Y.ring.N800",
+   "dev": 5.16740944634123e-08,
+   "steps": [
+    8540,
+    8540
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.T.ring.N1600",
+   "dev": 5.166358251223848e-08,
+   "steps": [
+    12345,
+    12345
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.K.ring.N1600",
+   "dev": 5.166335825907629e-08,
+   "steps": [
+    12345,
+    12345
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Y.ring.N1600",
+   "dev": 5.166335825907629e-08,
+   "steps": [
+    12345,
+    12345
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.N.trefoil.N1600",
+   "dev": 5.1397151579602635e-08,
+   "steps": [
+    21873,
+    21873
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.K.ring.N800",
+   "dev": 5.127447727378484e-08,
+   "steps": [
+    740,
+    740
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Q.ring.N800",
+   "dev": 5.127447727378484e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Y.ring.N800",
+   "dev": 5.127447727378484e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.T.ring.N800",
+   "dev": 5.1274477081785626e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.S.ring.N800",
+   "dev": 5.1274476697787184e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-stream_rc.I.line.N1600",
+   "dev": 5.1245200916039124e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Q.ring.N1600",
+   "dev": 5.089423672790917e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.K.ring.N1600",
+   "dev": 5.089423538392618e-08,
+   "steps": [
+    740,
+    740
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Y.ring.N1600",
+   "dev": 5.089423538392618e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.S.ring.N1600",
+   "dev": 5.089423519192861e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.T.ring.N1600",
+   "dev": 5.08942346159359e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-stream_rc.I.ring.N1600",
+   "dev": 5.086427721913808e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.I.ring.N800",
+   "dev": 5.0829919801374486e-08,
+   "steps": [
+    8527,
+    8527
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.I.ring.N800",
+   "dev": 5.072961858430985e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.I.ring.N800",
+   "dev": 5.059992199373811e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.I.ring.N1600",
+   "dev": 5.029599251597686e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.I.ring.N1600",
+   "dev": 5.027391487893865e-08,
+   "steps": [
+    12342,
+    12342
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.I.line.N800",
+   "dev": 4.5892566767624654e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "control-gamma0.5-K.vs-curv_rc",
+   "dev": 4.499071388844948e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Q.line.N1600.min",
+   "dev": 4.498176142224025e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Q.line.N1600.max",
+   "dev": 4.498176110704031e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Q.line.N1600",
+   "dev": 4.4981760634240405e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Q.line.N800",
+   "dev": 4.4981656303061276e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Q.line.N800.min",
+   "dev": 4.4981656303061276e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Q.line.N800.max",
+   "dev": 4.4981656303061276e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-budget_rc.K.line.N800",
+   "dev": 4.498104134798429e-08,
+   "steps": [
+    8360,
+    8360
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Y.line.N800",
+   "dev": 4.498104134798429e-08,
+   "steps": [
+    8360,
+    8360
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Y.line.N800.min",
+   "dev": 4.498104134798429e-08,
+   "steps": [
+    8360,
+    8360
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Y.line.N800.max",
+   "dev": 4.498104134798429e-08,
+   "steps": [
+    8360,
+    8360
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.K.line.N800",
+   "dev": 4.498104134798429e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Y.line.N800",
+   "dev": 4.498104134798429e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Y.line.N800.min",
+   "dev": 4.498104134798429e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Y.line.N800.max",
+   "dev": 4.498104134798429e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.T.line.N800.max",
+   "dev": 4.498084403282376e-08,
+   "steps": [
+    8352,
+    8352
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.T.line.N800.max",
+   "dev": 4.498084403282376e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.T.line.N800",
+   "dev": 4.498084371762382e-08,
+   "steps": [
+    8352,
+    8352
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.T.line.N800.min",
+   "dev": 4.498084371762382e-08,
+   "steps": [
+    8352,
+    8352
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.T.line.N800.min",
+   "dev": 4.498084371762382e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.T.line.N800",
+   "dev": 4.498084356002385e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.I.line.N800",
+   "dev": 4.498037406971776e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.I.line.N800",
+   "dev": 4.4980337664125044e-08,
+   "steps": [
+    8339,
+    8339
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.T.line.N1600",
+   "dev": 4.498029274813403e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.T.line.N1600.min",
+   "dev": 4.498029274813403e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.T.line.N1600.max",
+   "dev": 4.498029274813403e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.T.line.N1600.min",
+   "dev": 4.49801769121572e-08,
+   "steps": [
+    12200,
+    12200
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.T.line.N1600",
+   "dev": 4.498017628175733e-08,
+   "steps": [
+    12200,
+    12200
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.T.line.N1600.max",
+   "dev": 4.4980175651357453e-08,
+   "steps": [
+    12200,
+    12200
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Y.line.N800",
+   "dev": 4.498014996256259e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-curv_rc.T.line.N1600.max",
+   "dev": 4.497976242424011e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.T.line.N1600",
+   "dev": 4.497976226664014e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.T.line.N1600.min",
+   "dev": 4.497976179384024e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.K.line.N800",
+   "dev": 4.4979526497087305e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Y.line.N800",
+   "dev": 4.4979526497087305e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Y.line.N800.min",
+   "dev": 4.4979526497087305e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Y.line.N800.max",
+   "dev": 4.4979526497087305e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "control-ucm.vs-curv_rc",
+   "dev": 4.4979526497087305e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.K.line.N800",
+   "dev": 4.497927086993844e-08,
+   "steps": [
+    740,
+    740
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Y.line.N800.min",
+   "dev": 4.497927086993844e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Y.line.N800.max",
+   "dev": 4.497927086993844e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.K.line.N1600",
+   "dev": 4.49792705547385e-08,
+   "steps": [
+    740,
+    740
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Y.line.N1600",
+   "dev": 4.49792705547385e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Y.line.N1600.min",
+   "dev": 4.49792705547385e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Y.line.N1600.max",
+   "dev": 4.49792705547385e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "driven_rc.T.line.N800",
+   "dev": 4.497805041578257e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.S.line.N800.min",
+   "dev": 4.49772573727412e-08,
+   "steps": [
+    8340,
+    8340
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.S.line.N800.min",
+   "dev": 4.49772573727412e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.I.line.N1600",
+   "dev": 4.497610988737073e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.K.line.N1600",
+   "dev": 4.497540431231187e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Y.line.N1600",
+   "dev": 4.497540431231187e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Y.line.N1600.min",
+   "dev": 4.497540431231187e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Y.line.N1600.max",
+   "dev": 4.497540431231187e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.T.line.N800.max",
+   "dev": 4.497442372530802e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.T.line.N800",
+   "dev": 4.497442341010808e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.T.line.N800.min",
+   "dev": 4.4974422779708206e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.T.line.N1600.min",
+   "dev": 4.4974080787776615e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.T.line.N1600.max",
+   "dev": 4.497408047257668e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.T.line.N1600",
+   "dev": 4.4974080314976714e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.T.line.N800",
+   "dev": 4.497406628857952e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.T.line.N800.min",
+   "dev": 4.497406534297971e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-stream_rc.K.line.N1600",
+   "dev": 4.4973815547029673e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Y.line.N1600",
+   "dev": 4.4973815547029673e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Y.line.N1600.min",
+   "dev": 4.4973815547029673e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Y.line.N1600.max",
+   "dev": 4.4973815547029673e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.K.line.N1600",
+   "dev": 4.497378938543491e-08,
+   "steps": [
+    12203,
+    12203
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Y.line.N1600",
+   "dev": 4.497378938543491e-08,
+   "steps": [
+    12203,
+    12203
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Y.line.N1600.min",
+   "dev": 4.497378938543491e-08,
+   "steps": [
+    12203,
+    12203
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Y.line.N1600.max",
+   "dev": 4.497378938543491e-08,
+   "steps": [
+    12203,
+    12203
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.I.line.N1600",
+   "dev": 4.497151159309054e-08,
+   "steps": [
+    12202,
+    12202
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.S.line.N800.min",
+   "dev": 4.497006009738088e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.S.line.N800.min",
+   "dev": 4.496918273835638e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.I.line.N800",
+   "dev": 4.4967932182606533e-08,
+   "steps": [
+    740,
+    740
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.S.line.N800",
+   "dev": 4.4966013402990345e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-stream_rc.N.line.N800",
+   "dev": 4.496474897844327e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.N.line.N800",
+   "dev": 4.49647488208433e-08,
+   "steps": [
+    2325,
+    2325
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.N.line.N800",
+   "dev": 4.49647488208433e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.S.line.N1600.min",
+   "dev": 4.4962710738050986e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "driven_rc.N.line.N800",
+   "dev": 4.4961761355840886e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.S.line.N1600",
+   "dev": 4.4959356380321956e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.S.line.N800.max",
+   "dev": 4.4959148978763445e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.N.line.N1600",
+   "dev": 4.494958344867685e-08,
+   "steps": [
+    172299,
+    172299
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    70,
+    70
+   ]
+  },
+  {
+   "id": "driven_rc.K.line.N800",
+   "dev": 4.494823187134721e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "driven_rc.I.line.N800",
+   "dev": 4.494823187134721e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "driven_rc.Y.line.N800",
+   "dev": 4.494823187134721e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "control-mu0.vs-curv_rc",
+   "dev": 4.494823187134721e-08,
+   "steps": [
+    13493,
+    13493
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.N.line.N1600",
+   "dev": 4.494823155614727e-08,
+   "steps": [
+    2325,
+    2325
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.N.line.N1600",
+   "dev": 4.494823155614727e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.N.line.N1600",
+   "dev": 4.494823155614727e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.I.trefoil.N1600",
+   "dev": 4.1906345937314714e-08,
+   "steps": [
+    12351,
+    12351
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.I.trefoil.N800",
+   "dev": 4.1868960167950126e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.I.trefoil.N800",
+   "dev": 4.1857271864801157e-08,
+   "steps": [
+    8598,
+    8598
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.I.trefoil.N800",
+   "dev": 4.1805803647299704e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.I.trefoil.N1600",
+   "dev": 4.178074580542113e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.I.trefoil.N1600",
+   "dev": 4.163692860235027e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.T.line.N1600.max",
+   "dev": 4.109535755969703e-08,
+   "steps": [
+    20763,
+    20763
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.T.line.N800",
+   "dev": 4.084661002240893e-08,
+   "steps": [
+    14941,
+    14941
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.K.trefoil.N1600",
+   "dev": 4.0703078192067046e-08,
+   "steps": [
+    12349,
+    12349
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Y.trefoil.N1600",
+   "dev": 4.0703078192067046e-08,
+   "steps": [
+    12349,
+    12349
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.T.trefoil.N1600",
+   "dev": 4.0703050334516115e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.K.trefoil.N1600",
+   "dev": 4.0703050000892746e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Y.trefoil.N1600",
+   "dev": 4.0703050000892746e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.T.trefoil.N1600",
+   "dev": 4.0703024145082005e-08,
+   "steps": [
+    12356,
+    12356
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.K.trefoil.N1600",
+   "dev": 4.070291188081986e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Y.trefoil.N1600",
+   "dev": 4.070291188081986e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.T.trefoil.N1600",
+   "dev": 4.0702908711397893e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.N.trefoil.N1600",
+   "dev": 4.070149748456619e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.N.trefoil.N1600",
+   "dev": 4.070138522030405e-08,
+   "steps": [
+    2346,
+    2346
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.N.trefoil.N1600",
+   "dev": 4.070112816350172e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.N.trefoil.N1600",
+   "dev": 4.0700096600058784e-08,
+   "steps": [
+    172263,
+    172263
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    70,
+    70
+   ]
+  },
+  {
+   "id": "vs-stream_rc.T.trefoil.N800",
+   "dev": 4.0669156082442447e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.K.trefoil.N800",
+   "dev": 4.066915574881615e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.Y.trefoil.N800",
+   "dev": 4.066915574881615e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.K.trefoil.N800",
+   "dev": 4.0668882008443635e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.Y.trefoil.N800",
+   "dev": 4.0668882008443635e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.T.trefoil.N800",
+   "dev": 4.0668881508004195e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.T.trefoil.N800",
+   "dev": 4.066781056760714e-08,
+   "steps": [
+    8613,
+    8613
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.K.trefoil.N800",
+   "dev": 4.066779622167658e-08,
+   "steps": [
+    8616,
+    8616
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.Y.trefoil.N800",
+   "dev": 4.066779622167658e-08,
+   "steps": [
+    8616,
+    8616
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rc.N.trefoil.N800",
+   "dev": 4.065069036762418e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rc.N.trefoil.N800",
+   "dev": 4.065061079775356e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rc.N.trefoil.N800",
+   "dev": 4.064081803202002e-08,
+   "steps": [
+    2346,
+    2346
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.T.line.N800.max",
+   "dev": 4.038089612180279e-08,
+   "steps": [
+    14941,
+    14941
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.I.trefoil.N1600",
+   "dev": 4.0374353186258394e-08,
+   "steps": [
+    740,
+    740
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-budget_rt.S.line.N800.min",
+   "dev": 4.00498783404932e-08,
+   "steps": [
+    14934,
+    14934
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.T.line.N1600.min",
+   "dev": 3.992017968798269e-08,
+   "steps": [
+    20763,
+    20763
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.T.line.N1600",
+   "dev": 3.9714364962151194e-08,
+   "steps": [
+    20763,
+    20763
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.T.trefoil.N1600",
+   "dev": 3.9689893226217224e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.K.trefoil.N1600",
+   "dev": 3.968989222534713e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Y.trefoil.N1600",
+   "dev": 3.96898915581004e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.S.trefoil.N1600",
+   "dev": 3.9689872541568626e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Q.trefoil.N1600",
+   "dev": 3.968985252416676e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-budget_rt.K.line.N1600",
+   "dev": 3.966096727933269e-08,
+   "steps": [
+    20758,
+    20758
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Y.line.N1600",
+   "dev": 3.966096727933269e-08,
+   "steps": [
+    20758,
+    20758
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Y.line.N1600.min",
+   "dev": 3.966096727933269e-08,
+   "steps": [
+    20758,
+    20758
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Y.line.N1600.max",
+   "dev": 3.966096727933269e-08,
+   "steps": [
+    20758,
+    20758
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.K.line.N800",
+   "dev": 3.938947142247927e-08,
+   "steps": [
+    14950,
+    14950
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Y.line.N800",
+   "dev": 3.938947142247927e-08,
+   "steps": [
+    14950,
+    14950
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Y.line.N800.min",
+   "dev": 3.938947142247927e-08,
+   "steps": [
+    14950,
+    14950
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.Y.line.N800.max",
+   "dev": 3.938947142247927e-08,
+   "steps": [
+    14950,
+    14950
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.I.trefoil.N800",
+   "dev": 3.9301857445483003e-08,
+   "steps": [
+    740,
+    740
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-budget_rt.T.line.N800.min",
+   "dev": 3.916459960909128e-08,
+   "steps": [
+    14941,
+    14941
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Y.trefoil.N800",
+   "dev": 3.794178316534249e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.K.trefoil.N800",
+   "dev": 3.794178299852935e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.T.trefoil.N800",
+   "dev": 3.794177982907957e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.S.trefoil.N800",
+   "dev": 3.7941772822927445e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "vs-spin_rc.Q.trefoil.N800",
+   "dev": 3.7941760812380935e-08,
+   "steps": [
+    739,
+    739
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "hM_rt.K.line.N800",
+   "dev": 3.723020375538371e-08,
+   "steps": [
+    1984,
+    1984
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    24,
+    24
+   ]
+  },
+  {
+   "id": "hM-stream_rc.I.ring.N1600",
+   "dev": 3.7160554500908856e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.I.ring.N800",
+   "dev": 3.7117654725823403e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.T.line.N1600",
+   "dev": 3.708386063947642e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.K.line.N800",
+   "dev": 3.6660935913674054e-08,
+   "steps": [
+    23272,
+    23272
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Y.line.N800",
+   "dev": 3.6660935913674054e-08,
+   "steps": [
+    23272,
+    23272
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Y.line.N800.min",
+   "dev": 3.6660935913674054e-08,
+   "steps": [
+    23272,
+    23272
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Y.line.N800.max",
+   "dev": 3.6660935913674054e-08,
+   "steps": [
+    23272,
+    23272
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.K.line.N1600",
+   "dev": 3.661287428277687e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Y.line.N1600",
+   "dev": 3.661287428277687e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Y.line.N1600.min",
+   "dev": 3.661287428277687e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.Y.line.N1600.max",
+   "dev": 3.661287428277687e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.T.line.N800.min",
+   "dev": 3.602908201915777e-08,
+   "steps": [
+    23271,
+    23271
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.N.line.N1600",
+   "dev": 3.566495192521424e-08,
+   "steps": [
+    3925,
+    3925
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-budget_rt.N.line.N800",
+   "dev": 3.5662344559976376e-08,
+   "steps": [
+    3925,
+    3925
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.N.line.N1600",
+   "dev": 3.5654360467793955e-08,
+   "steps": [
+    23200,
+    23200
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.N.line.N1600",
+   "dev": 3.565435992189178e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.N.line.N800",
+   "dev": 3.564909442251429e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.N.line.N800",
+   "dev": 3.564909046472356e-08,
+   "steps": [
+    23200,
+    23200
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.T.line.N800",
+   "dev": 3.5506818335710064e-08,
+   "steps": [
+    23271,
+    23271
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.T.line.N1600.max",
+   "dev": 3.517890506228592e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.T.line.N800.min",
+   "dev": 3.49686370577913e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.T.line.N1600.min",
+   "dev": 3.496528467256739e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.T.line.N800.max",
+   "dev": 3.4963555936871606e-08,
+   "steps": [
+    23271,
+    23271
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.K.line.N1600",
+   "dev": 3.4963019997416536e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Y.line.N1600",
+   "dev": 3.4963019997416536e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Y.line.N1600.min",
+   "dev": 3.4963019997416536e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Y.line.N1600.max",
+   "dev": 3.4963019997416536e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.T.line.N1600.max",
+   "dev": 3.496288911737136e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.T.line.N800.max",
+   "dev": 3.496241049764411e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-curv_rt.T.line.N1600.min",
+   "dev": 3.49615098955397e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.T.line.N800",
+   "dev": 3.496112626278997e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.K.line.N800",
+   "dev": 3.495871419405331e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Y.line.N800",
+   "dev": 3.495871419405331e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Y.line.N800.min",
+   "dev": 3.495871419405331e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.Y.line.N800.max",
+   "dev": 3.495871419405331e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "control-ucm.vs-stream_rt",
+   "dev": 3.495871419405331e-08,
+   "steps": [
+    13600,
+    13600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "vs-stream_rt.T.line.N1600",
+   "dev": 3.495546007121994e-08,
+   "steps": [
+    26800,
+    26800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.N.line.N800",
+   "dev": 3.093661145622832e-08,
+   "steps": [
+    18383,
+    18383
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.I.trefoil.N1600",
+   "dev": 3.0034329429028486e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "control-mu0.hM_rc",
+   "dev": 3.001555527225605e-08,
+   "steps": [
+    18000,
+    18000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.S.line.N1600.min",
+   "dev": 2.9982340998775564e-08,
+   "steps": [
+    18244,
+    18244
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.Q.line.N800.min",
+   "dev": 2.99606648408769e-08,
+   "steps": [
+    18200,
+    18200
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.S.line.N800.min",
+   "dev": 2.9952479553191335e-08,
+   "steps": [
+    18244,
+    18244
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.Q.line.N1600.min",
+   "dev": 2.995157123682827e-08,
+   "steps": [
+    18200,
+    18200
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.Y.line.N800.min",
+   "dev": 2.994887390859166e-08,
+   "steps": [
+    18281,
+    18281
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.Y.line.N1600.min",
+   "dev": 2.9945493988471564e-08,
+   "steps": [
+    18280,
+    18280
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.T.line.N800",
+   "dev": 2.9941140598494e-08,
+   "steps": [
+    18292,
+    18292
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.T.line.N1600",
+   "dev": 2.993633681681481e-08,
+   "steps": [
+    18292,
+    18292
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.T.line.N800.min",
+   "dev": 2.993464718714773e-08,
+   "steps": [
+    18244,
+    18244
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.Q.line.N800.max",
+   "dev": 2.992667493685155e-08,
+   "steps": [
+    18237,
+    18237
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.T.line.N1600.min",
+   "dev": 2.9918783170283743e-08,
+   "steps": [
+    18244,
+    18244
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.Y.line.N800.max",
+   "dev": 2.990024772799228e-08,
+   "steps": [
+    18333,
+    18333
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.Y.line.N1600",
+   "dev": 2.9892228958365416e-08,
+   "steps": [
+    18332,
+    18332
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.N.line.N1600",
+   "dev": 2.9887259055099084e-08,
+   "steps": [
+    18383,
+    18383
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM_rc.Y.line.N800",
+   "dev": 2.988343482250807e-08,
+   "steps": [
+    18331,
+    18331
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.S.line.N1600",
+   "dev": 2.760788017313825e-08,
+   "steps": [
+    8500,
+    8500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    219,
+    219
+   ]
+  },
+  {
+   "id": "hM-stream_rc.S.line.N1600.min",
+   "dev": 2.760788017313825e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.S.line.N1600.max",
+   "dev": 2.760788017313825e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Q.line.N1600.max",
+   "dev": 2.7607862725212967e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Q.line.N1600.min",
+   "dev": 2.7607860786554603e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.S.line.N800",
+   "dev": 2.76078579862703e-08,
+   "steps": [
+    7000,
+    6500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    351,
+    326
+   ]
+  },
+  {
+   "id": "hM-stream_rc.S.line.N800.max",
+   "dev": 2.76078579862703e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.S.line.N800.min",
+   "dev": 2.7607857340050845e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.K.line.N800",
+   "dev": 2.760749933447288e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.T.line.N800",
+   "dev": 2.760749933447288e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.T.line.N800.min",
+   "dev": 2.760749933447288e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.T.line.N800.max",
+   "dev": 2.760749933447288e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Q.line.N800",
+   "dev": 2.760749933447288e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Q.line.N800.min",
+   "dev": 2.760749933447288e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Q.line.N800.max",
+   "dev": 2.760749933447288e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.I.line.N800",
+   "dev": 2.760749933447288e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Y.line.N800",
+   "dev": 2.760749933447288e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Y.line.N800.min",
+   "dev": 2.760749933447288e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Y.line.N800.max",
+   "dev": 2.760749933447288e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.N.line.N800",
+   "dev": 2.760749933447288e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.K.line.N1600",
+   "dev": 2.760749847284694e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.T.line.N1600",
+   "dev": 2.760749847284694e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.T.line.N1600.min",
+   "dev": 2.760749847284694e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.T.line.N1600.max",
+   "dev": 2.760749847284694e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.I.line.N1600",
+   "dev": 2.760749847284694e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Y.line.N1600",
+   "dev": 2.760749847284694e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Y.line.N1600.min",
+   "dev": 2.760749847284694e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Y.line.N1600.max",
+   "dev": 2.760749847284694e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.N.line.N1600",
+   "dev": 2.760749847284694e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "control-nospin.hM_rc",
+   "dev": 2.698078189009012e-08,
+   "steps": [
+    737,
+    737
+   ],
+   "dead": [
+    "the cavity closed",
+    "the cavity closed"
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "hM-stream_rc.K.trefoil.N800",
+   "dev": 2.5442768369192704e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.K.trefoil.N1600",
+   "dev": 2.5442768369192704e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "fails",
+    "fails"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.T.trefoil.N800",
+   "dev": 2.5442768369192704e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.T.trefoil.N1600",
+   "dev": 2.5442768369192704e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.S.trefoil.N800",
+   "dev": 2.5442768369192704e-08,
+   "steps": [
+    2500,
+    2000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    126,
+    101
+   ]
+  },
+  {
+   "id": "hM-stream_rc.S.trefoil.N1600",
+   "dev": 2.5442768369192704e-08,
+   "steps": [
+    3000,
+    15600
+   ],
+   "dead": [
+    "makes energy",
+    null
+   ],
+   "cls": [
+    "unfinished",
+    "slowly dying"
+   ],
+   "n": [
+    78,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Q.trefoil.N800",
+   "dev": 2.5442768369192704e-08,
+   "steps": [
+    3000,
+    3000
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    151,
+    151
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Q.trefoil.N1600",
+   "dev": 2.5442768369192704e-08,
+   "steps": [
+    5000,
+    3500
+   ],
+   "dead": [
+    "makes energy",
+    "makes energy"
+   ],
+   "cls": [
+    "unfinished",
+    "unfinished"
+   ],
+   "n": [
+    130,
+    91
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Y.trefoil.N800",
+   "dev": 2.5442768369192704e-08,
+   "steps": [
+    8000,
+    8000
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.Y.trefoil.N1600",
+   "dev": 2.5442768369192704e-08,
+   "steps": [
+    15600,
+    15600
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.N.trefoil.N800",
+   "dev": 2.5442768369192704e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  },
+  {
+   "id": "hM-stream_rc.N.trefoil.N1600",
+   "dev": 2.5442768369192704e-08,
+   "steps": [
+    800,
+    800
+   ],
+   "dead": [
+    null,
+    null
+   ],
+   "cls": [
+    "slowly dying",
+    "slowly dying"
+   ],
+   "n": [
+    401,
+    401
+   ]
+  }
+ ]
+}

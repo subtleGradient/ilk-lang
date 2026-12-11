@@ -75,7 +75,7 @@ if __name__ == "__main__":
     rx = args[2] if len(args) > 2 else ""
     tier = sys.argv[sys.argv.index("--tier") + 1] if "--tier" in sys.argv else None
     J = [j for j in rung0b.jobs() if re.search(rx, j["id"])]
-    J = [j for j in J if j["N"] == 800][::max(1, len(J) // 40)]
+    import os; J = [j for j in J if j["N"] == int(os.environ.get("AMT_N", 800))][::max(1, len(J) // 40)]
     print(len(J), "jobs, T =", T, "tau0, tier", tier or lines.bound_tier(), flush=True)
     with mp.get_context("spawn").Pool(procs) as p:
         res = p.map(one, [(j, T, 0.25, tier) for j in J])

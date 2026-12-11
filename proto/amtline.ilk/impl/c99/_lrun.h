@@ -201,4 +201,6 @@ AI void lrun_body(int32_t *rec, const float *phys, const float *drv, const float
   }
   free(mem);
 }
+#undef START_LANE
+#undef FINISH_LANE
 #endif

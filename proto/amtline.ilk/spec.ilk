@@ -35,3 +35,15 @@
         real jobs, against the same law)
         leaf · reads phys drv cfl tm ro · writes rec · 1 <= B, 2 <= N <= 4096, n0 >= 1, R >= 1, a0 > 0, every > 0, ro > a0, 0 <= modes in range ·
         allocates one scratch block of about 1.4 KB per shell and per lane, freed before it returns · no other syscalls, no globals
+
+-- col crun : out i32 rec[B * (R + 1) * 24, 2] · io i32 st[B * (16 + 7 * (N + 1) + 2 * N), 2] · in pc[B] · in law[B * 7] · in alpha[B] · in cl[B] · in geo[B * 2] · in ro[B] · in tmarks[B * R] · int B · int N · int n0 · int R · int press · int load · int test · int broken · int mzero · int fresh · int maxsteps
+\in     for each of B runs of the compressible 1D medium (shatter/core1d.py's Run; pc, alpha and cl are arrays of their own; law = de, tresca_k, heal, tr, place, mu, cq; geo = a0, gamma
+        factor; ro = outer radius over a0; modes press 0..2 = K S Q, load 0..3 = P shear dh vort, test 0..4 = state cav rate tresca never, broken 0..6 = Y T Q N I
+        H14 K), started from its recipe (fresh = 1: the first record is the starting state) or from the state st holds (fresh = 0), advance to each time of
+        tmarks in turn (entry 0 is the time it starts at), recording sweep1d.py's sample at each, and stopping early where its work() does (blow-up 1, cavity closed 2,
+        spun down 3 unless mzero, books past 1 % 4, step limit 5); st is left holding the state at the end, for the next call
+\law    rec.astype(np.int32).view(np.float64)[:, 0] = spec.k_crun_rec(pc, law, alpha, cl, geo, ro, tmarks, B, N, n0, R, press, load, test, broken, mzero, maxsteps)
+        st.astype(np.int32).view(np.float64)[:, 0] = spec.k_crun_st(pc, law, alpha, cl, geo, ro, tmarks, B, N, n0, R, press, load, test, broken, mzero, maxsteps)
+\ev     rand 24: B ∈ {1, 3, 4, 5}; N ∈ {24, 40}; n0 = N // 4; R ∈ {5}; press ∈ {0, 1, 2}; load ∈ {0, 1, 2, 3}; test ∈ {0, 1, 2, 3, 4}; broken ∈ {0, 1, 2, 3, 4, 5, 6}; mzero ∈ {0, 1}; fresh ∈ {1}; maxsteps ∈ {300}; pc ~ U(0.4, 0.6); law ~ U(0.4, 0.9); alpha ~ U(0.005, 0.01); cl ~ U(0.05, 0.15); geo ~ U(0.5, 2.0); ro ~ U(5, 1000); tmarks ~ U(0.0, 6.0) · tol abs 1e-10, rel 1e-9
+\cap    leaf · reads pc law alpha cl geo ro tmarks (and st when fresh = 0) · writes rec st · 1 <= B, 4 <= N <= 4096, n0 >= 1, R >= 1, a0 > 0, 0 < pc < 1, ro > 1 ·
+        allocates one scratch block of about 2 KB per cell and lane, freed before it returns · no other syscalls, no globals

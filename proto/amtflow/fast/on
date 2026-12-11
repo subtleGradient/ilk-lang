@@ -8,5 +8,5 @@ R=ilk-lanes/amtflow-fast
 if [ "${1:-}" = fetch ]; then rsync -az "$H:$R/proto/amtflow/fast/receipts/" proto/amtflow/fast/receipts/; exit; fi
 ssh "$H" "mkdir -p ~/$R/proto ~/$R/ilk"
 rsync -az --exclude __pycache__ ilk/ "$H:$R/ilk/"
-rsync -az --exclude __pycache__ --exclude receipts --exclude out --exclude sample proto/amtflow proto/amtflow.ilk proto/amtline.ilk proto/amtstream "$H:$R/proto/"
+rsync -az --exclude __pycache__ --exclude receipts --exclude out --exclude sample proto/amtflow proto/amtflow.ilk proto/amtline.ilk proto/amtline proto/amtstream "$H:$R/proto/"
 ssh "$H" "cd ~/$R && export PATH=\$HOME/ilk-lanes/amtflow-env/.venv/bin:\$PATH PYTHONUNBUFFERED=1 AMTFLOW_COMMIT=$(git rev-parse --short HEAD) && nice -n 5 $*"

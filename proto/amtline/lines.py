@@ -161,3 +161,23 @@ def run_parallel(jobs, procs=None, chunk=16, **kw):
             for i, r in zip(ids, res):
                 out[i] = r
     return out
+
+
+# ---- the compressible column (crun)
+def _cell_c(tier=None):
+    fn = getattr(_load(), "ilk_crun" if tier is None else f"ilk_crun__{tier}")
+    fn.restype = None
+    return fn
+
+
+def call_crun(arrs, B, N, n0, R, modes, maxsteps, tier=None, state=None):
+    """one call of crun on B runs; arrs = (pc, law, alpha, cl, geo, ro, tmarks) float32; modes = (press, load, test, broken, mzero); state None starts fresh. Returns (records
+    [B, R + 1, 24], states [B, S]); pass the states back as `state` to continue each run through the next marks"""
+    pcv, law, alp, cl, geo, ro, tm = (np.ascontiguousarray(a, np.float32) for a in arrs)
+    S = 16 + 7 * (N + 1) + 2 * N
+    rec = np.zeros((B * (R + 1) * 24, 2), np.int32)
+    st = np.zeros((B * S, 2), np.int32) if state is None else np.ascontiguousarray(state, np.float64).reshape(B * S).view(np.int32).reshape(B * S, 2).copy()
+    L = ctypes.c_long
+    _cell_c(tier)(rec.ctypes.data_as(ctypes.POINTER(ctypes.c_int32)), st.ctypes.data_as(ctypes.POINTER(ctypes.c_int32)), _f32(pcv), _f32(law), _f32(alp), _f32(cl), _f32(geo), _f32(ro), _f32(tm),
+                  L(B), L(N), L(n0), L(R), *(L(m) for m in modes[:4]), L(modes[4]), L(0 if state is not None else 1), L(maxsteps))
+    return rec.view(np.float64).reshape(B, R + 1, 24), st.view(np.float64).reshape(B, S)
