@@ -45,7 +45,10 @@
         unnormalized here: r carries 1/sum, and colscale applies it to the 64-row output instead of the L×L weights.
 \law    s[:M, :L] = np.exp(np.maximum(s[:M, :L] - s[:M, :L].max(0), -87.33654))
         r[:L] = 1 / np.exp(np.maximum(s[:M, :L] - s[:M, :L].max(0), -87.33654)).sum(0)
-\ev     rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6
+\ev     rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 0, rel 3e-6
+        rand 10: M ∈ {2, 32, 300}; L ∈ {17, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 12, 0.2) · tol abs 0, rel 6e-6
+        rand 8: M ∈ {2, 8, 300}; L ∈ {17, 96}; ld = (L + 15) // 16 * 16; s ~ U(-2, 0) · tol abs 0, rel 6e-7
+        rand 4: M ∈ {576, 4096}; L ∈ {17, 96}; ld = (L + 15) // 16 * 16; s ~ U(-134217766, -134217751.98) · tol abs 0, rel 4e-7
 \bud    M=96 L=96 · M=576 L=576
 \cap    leaf · rewrites s in place · writes r · no syscalls, no globals · saves d8-d11 (AAPCS64)
         pre: M ≥ 1 (aarch64 returns at M = 0 or L = 0) · pre (aarch64): ld ≥ ceil16(L); writes columns to ceil16(L)
@@ -65,15 +68,20 @@
 -- col expneg : out y[n] · in x[n] · int n
 \in     the exponential used inside softmax and GELU, on its own so it can be checked on every input
 \law    y[:n] = np.exp(np.maximum(x[:n], -87.33654))
-\ev     exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7
-        rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7
+\ev     exh f32 [-3.4028235e38, 0]: every float32 in the range · tol abs 0, rel 2.5e-7
+        rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 0, rel 2.5e-7
 \cap    leaf · reads x · writes y[:n] only · no syscalls, no globals · pre: x ≤ 0 · pre (aarch64): n a multiple of 4 (0 ok)
         labeled approximation: below -87.33654 the result is exp(-87.33654) ≈ 1.2e-38, not smaller
 
 -- col gelu : out y[n] · in x[n] · int n
 \in     the exact-erf GELU used inside geglu, on its own so it can be checked on every input
 \law    y[:n] = gelu(x[:n])
-\ev     exh f32 [-3.4028235e38, 3.4028235e38]: every finite float32 · tol abs 1e-20, rel 1e-5
+\ev     exh f32 [-1, 3.4028235e38]: every float32 in the range · tol abs 2e-38, rel 6e-7
+        exh f32 [-2, -1]: every float32 in the range · tol abs 0, rel 8e-7
+        exh f32 [-4, -2]: every float32 in the range · tol abs 0, rel 2e-6
+        exh f32 [-6, -4]: every float32 in the range · tol abs 0, rel 4.2e-6
+        exh f32 [-10, -6]: every float32 in the range · tol abs 0, rel 9e-6
+        exh f32 [-3.4028235e38, -10]: every float32 in the range · tol abs 1e-37, rel 1.7e-5
         rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-20, rel 1e-5
 \cap    leaf · reads x · writes y[:n] only · no syscalls, no globals · pre (aarch64): n a multiple of 4 (0 ok)
         labeled approximation (aarch64): erfc by Numerical Recipes erfcc, fractional error < 1.2e-7. In the negative

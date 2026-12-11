@@ -30,9 +30,10 @@
 \in     put every token's 256 features on the same footing: mean zero, variance one, then each feature's own
         scale (and shift)
 \law    y[:, :L] = ln0(x[:, :L], g, b)
-\ev     rand 40: L ∈ {1, 3, 4, 31, 32, 33, 96, 571}; ld = (L + 7) // 8 * 8; x ~ N(0.5, 3); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6
+\ev     rand 40: L ∈ {1, 3, 4, 31, 32, 33, 96, 571}; ld = (L + 7) // 8 * 8; x ~ N(0.5, 3); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 1e-6, rel 1e-6
         rand 8: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ N(100, 1); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6
         rand 4: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ U(1000.1, 1000.1); g ~ U(0.5, 1.5); b ∈ {null} · tol abs 1e-6, rel 0
+        rand 4: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ N(0, 0.003); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 1e-6, rel 1e-6
 \bud    L=96 · L=576
 \cap    leaf · reads x g b · writes y · no syscalls, no globals · pre (aarch64): L ≥ 1 · ld ≥ ceil8(L); writes columns to ceil8(L)
         pre (aarch64): |x| < 1e18 (fp32 squares) and |mean| ≤ 100 · std per column (the model's LN inputs: ≤ 0.17)
@@ -41,7 +42,7 @@
 \in     tell each query and key where its token sits, by turning feature pairs through position-dependent
         angles. Options all restart at the same position, so none of them is “first”.
 \law    x[:, :L] = rope_rows(x[:, :L], cs[:, :L], sn[:, :L], 8)
-\ev     rand 24: L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6
+\ev     rand 24: L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 7e-7, rel 0
 \bud    L=96 · L=576
 \cap    leaf · reads cs sn · rewrites x in place · no syscalls, no globals · pre (aarch64): L ≥ 1 · ld ≥ ceil8(L); columns to ceil8(L)
 
@@ -51,6 +52,8 @@
 \ev     rand 16: L ∈ {1, 7, 32, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 3) · tol abs 3e-6, rel 3e-6
         rand 8: L ∈ {5, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 10) · tol abs 3e-6, rel 3e-6
         rand 8: L ∈ {9, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 30) · tol abs 3e-6, rel 3e-6
+        rand 8: L ∈ {5, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 10) · tol abs 1.3e-35, rel 1.7e-5
+        rand 8: L ∈ {5, 96}; ld = (L + 3) // 4 * 4; gu ~ U(-1, 3) · tol abs 0, rel 7e-7
 \bud    L=96 · L=576
 \cap    leaf · reads gu · writes g · no syscalls, no globals · pre (aarch64): L ≥ 1 · ld ≥ ceil4(L); writes columns to ceil4(L)
         labeled approximation (x86_64_v3): gelu's erfcc, with subnormals as zero (mxcsr, as in gemm): GELU's
