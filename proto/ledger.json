@@ -5490,7 +5490,7 @@
     "proof-footprint",
     "proof-functional"
    ],
-   "checked": "2026-12-11 02:00"
+   "checked": "2026-12-11 02:04"
   },
   "mayaz:bias/aarch64@proof": {
    "status": "pass",
@@ -5514,7 +5514,7 @@
     "proof-footprint",
     "proof-functional"
    ],
-   "checked": "2026-12-11 02:01"
+   "checked": "2026-12-11 02:03"
   }
  },
  "history": [
