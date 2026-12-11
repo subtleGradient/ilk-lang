@@ -18,12 +18,12 @@ cc -O2 -Wall -o $O/loadgen $B/loadgen.c || exit 1
 ulimit -n $(ulimit -Hn)
 $SSH 'mkdir -p ~/tickbase' && scp -q $B/server.js $B/procsample.py $B/clockecho.py $R:tickbase/ || exit 1
 if [ $# -gt 0 ]; then RCMD="$*"; else RCMD="\$HOME/node-v26.13.0-linux-arm64/bin/node \$HOME/tickbase/server.js"; fi
-$SSH 'pkill -f clockecho.py; nohup python3 ~/tickbase/clockecho.py >/dev/null 2>&1 & sleep 0.3; echo remote: $(uname -r) governor=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor) load=$(cut -d" " -f1-3 /proc/loadavg)'
+$SSH 'pkill -f '[c]lockecho.py'; setsid nohup python3 ~/tickbase/clockecho.py >/dev/null 2>&1 < /dev/null & sleep 0.5; echo remote: $(uname -r) governor=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor) load=$(cut -d" " -f1-3 /proc/loadavg)'
 echo "label=$LABEL remote=$R cmd=$RCMD ports=$PORTS gen_cpu=$GEN_CPU window=${WINDOW}s rate=$RATE/s src_args='$SRC_ARGS' gen nofile=$(ulimit -n)"
 for N in $STEPS; do
   L0=$(cut -d' ' -f1 /proc/loadavg); RL0=$($SSH 'cut -d" " -f1 /proc/loadavg')
-  OFF0=$(python3 $B/clockoff.py $RHOST); OFFV=$(echo $OFF0 | cut -d' ' -f2)
-  SPID=$($SSH "ulimit -n 524288; cd ~/tickbase; PORTS=$PORTS $SRV_PIN nohup $RCMD >server.err 2>&1 & echo \$!"); sleep 2
+  OFF0=$(python3 $B/clockoff.py $RHOST); OFFV=$(echo $OFF0 | cut -d' ' -f2); [ -n "$OFFV" ] || { echo 'clock offset failed'; exit 1; }
+  SPID=$($SSH "ulimit -n 524288; cd ~/tickbase; PORTS=$PORTS setsid $SRV_PIN nohup $RCMD >server.err 2>&1 < /dev/null & echo \$!"); sleep 2
   $SSH "python3 ~/tickbase/procsample.py $SPID" > $O/$LABEL-$N.samples 2>/dev/null & SAMP=$!
   taskset -c $GEN_CPU $O/loadgen ${GEN_ARGS:-} -H $RHOST -p $PORTS $SRC_ARGS -O $OFFV -n $N -r $RATE -d $WINDOW -w 3 -c $GEN_CPU > $O/$LABEL-$N.out 2>$O/$LABEL-$N.err; rc=$?
   sleep 1; kill $SAMP 2>/dev/null; wait $SAMP 2>/dev/null
@@ -38,4 +38,4 @@ PY
   $SSH "kill $SPID" 2>/dev/null; sleep 3
   [ $rc -ge 2 ] && { echo "BROKE at N=$N"; break; }
 done
-$SSH 'pkill -f clockecho.py'
+$SSH "pkill -f '[c]lockecho.py'"
