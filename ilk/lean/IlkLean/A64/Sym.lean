@@ -200,10 +200,6 @@ theorem getV_set (s : State) (r : BitVec 5) :
     s.next.getV r = s.getV r :=
   ⟨fun r' v ↦ congrFun (v_setX s r' v) r, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ _ ↦ rfl, rfl⟩
 
--- ST1's store: the four lanes of a vector at `a`, `a + 4`, `a + 8`, `a + 12`.
-def store4 (m : Mem) (a : BitVec 64) (v : BitVec 128) : Mem :=
-  write32 (write32 (write32 (write32 m a (lane v 0)) (a + 4) (lane v 1)) (a + 8) (lane v 2)) (a + 12) (lane v 3)
-
 /-! ## One lemma per admitted encoding
 
 Each is `exec` of one constructor, restated with the setters above and with AddWithCarry's result as `+` or `-`.

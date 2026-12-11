@@ -11,10 +11,12 @@
 -- Assumed, not modelled: AArch64 user mode (EL0), little-endian data, Advanced SIMD implemented and
 -- enabled (AArch64_CheckFPAdvSIMDEnabled passes), the SP alignment check on (SCTLR_EL1.SA0 = 1, as Linux
 -- and macOS set it), no memory tagging, no guarded control stack, no branch-target identification, no
--- interrupts or debug events. There is no data abort: every address has a byte, and what a cell may
+-- interrupts or debug events. Floating-point arithmetic is defined for FPCR = 0 only, and faults otherwise
+-- (Float.lean says what that fixes); FPSR is not modelled. There is no data abort: every address has a byte, and what a cell may
 -- touch is the policy `Env.allow` (State.lean), applied in `step` to the access each instruction reports.
 import IlkLean.A64.State
 import IlkLean.A64.Decode
+import IlkLean.A64.Float
 
 namespace IlkLean.A64
 
@@ -195,6 +197,31 @@ def exec (i : Inst) (s : State) : Except Fault (State × Option Access) :=
   -- negative value stays itself
   | .abs4s rn rd =>
     pureStep (s.setV rd (map4 (fun a => BitVec.ofNat 32 a.toInt.natAbs) (s.getV rn))).next
+  -- FMUL (vector), fmul_advsimd_vec.xml, FMUL_asimdsame_only, .4S: lane by lane,
+  -- result[e*:32] = FPMul{32}(operand1[e*:32], operand2[e*:32], FPCR()). Defined for FPCR = 0 only.
+  | .fmul4s rm rn rd =>
+    if s.fpcr ≠ 0 then .error (.fpcr s.pc s.fpcr) else
+    pureStep (s.setV rd (zip4 fpMul32 (s.getV rn) (s.getV rm))).next
+  -- LD1 (multiple structures), ld1_advsimd_mult.xml, LD1_asisdlse_R4_4v, four registers, .4S, no offset.
+  -- rpt = 4, selem = 1, elements = 4: register (t + r) MOD 32 gets the four elements at address + 16 r.
+  -- Arm reads the sixteen elements one by one; here that is one access of 64 bytes.
+  | .ld1Four4s rn rt =>
+    if spMisaligned s rn then .error (.spAlign s.pc s.sp) else
+    let addr := s.getXSP rn
+    loadStep addr 64 ((((s.setV rt (load4 s.mem addr)).setV (rt + 1) (load4 s.mem (addr + 16))).setV (rt + 2)
+      (load4 s.mem (addr + 32))).setV (rt + 3) (load4 s.mem (addr + 48))).next
+  -- LD1 (multiple structures), ld1_advsimd_mult.xml, LD1_asisdlsep_I4_i4: the same, then post-index 64
+  | .ld1FourPost4s rn rt =>
+    if spMisaligned s rn then .error (.spAlign s.pc s.sp) else
+    let addr := s.getXSP rn
+    loadStep addr 64 (((((s.setV rt (load4 s.mem addr)).setV (rt + 1) (load4 s.mem (addr + 16))).setV (rt + 2)
+      (load4 s.mem (addr + 32))).setV (rt + 3) (load4 s.mem (addr + 48))).setXSP rn (addr + 64)).next
+  -- ST1 (multiple structures), st1_advsimd_mult.xml, ST1_asisdlsep_I4_i4, four registers, .4S, post-index 64
+  | .st1FourPost4s rn rt =>
+    if spMisaligned s rn then .error (.spAlign s.pc s.sp) else
+    let addr := s.getXSP rn
+    storeStep addr 64 ({ s with mem := store4 (store4 (store4 (store4 s.mem addr (s.getV rt)) (addr + 16)
+      (s.getV (rt + 1))) (addr + 32) (s.getV (rt + 2))) (addr + 48) (s.getV (rt + 3)) }.setXSP rn (addr + 64)).next
   | .unsupported w =>
     .error (.unsupported s.pc w)
 
