@@ -16,6 +16,10 @@ file and the viewer ilk-mc.js; no per-instruction code here). The convention, wr
                                              one element per line; T escapes only < > & as &lt; &gt; &amp;
   canonical  every word has exactly one spelling. The reader assembles each line, then renders the result again and
              requires the same text, so a non-canonical or off-subset line is refused with file:line (never ignored).
+  <ilk-gen>  the experimental generator wrapper (proto/notes/ilk-mc-hello.md): a line `<ilk-gen use="N" attr="v"...>` and
+             a line `</ilk-gen>` around generated body lines. The reader skips both lines, as the prototype parser does,
+             so the wrapped lines are the words; it does not run generators and does not check the wrapper's nesting.
+             The writer never emits them (a rewrite drops them: regenerate with the experiment's tooling).
   exact      render(words) -> text -> read -> words is the identity for every 32-bit word and both kinds.
 
 API: render_listing / read_listing (text), write_cell / read_file / words_of (files), carry (annotations onto new
@@ -56,6 +60,7 @@ TIER_ISA = {"aarch64": "a64"}           # a CPU tier's ISA, for the listing's fi
 LABEL = re.compile(r"L[1-9][0-9]*:")
 ELEMENT = re.compile(r'<(ilk-note|ilk-inv|ilk-region)((?: [a-z]+="[A-Za-z0-9_.-]*")*)>([^<>&]*(?:&(?:lt|gt|amp);[^<>&]*)*)</\1>')
 ATTRS = {"ilk-note": (), "ilk-inv": ("name",), "ilk-region": ("name", "access")}
+GEN = re.compile(r'<ilk-gen use="[a-z0-9_]+"(?: [a-z]+="[^"<>&]*")*>|</ilk-gen>')   # a generator's wrapper lines (below)
 
 
 class ListingError(Exception):
@@ -420,9 +425,12 @@ def read_listing(text: str, path, isa_name: str = "a64") -> Listing:
             raise ListingError(path, n, f"the prologue is fixed; this line should be `{b}`")
     table = isa(isa_name)
     body = lines[6:-1]
+    wrapped = [GEN.fullmatch(l) is not None for l in body]
     labs: dict = {}                                     # pass 1: where each label stands
     pos = 0
     for n, l in enumerate(body, 7):
+        if wrapped[n - 7]:
+            continue
         if LABEL.fullmatch(l):
             if l[:-1] in labs:
                 raise ListingError(path, n, f"label {l[:-1]} is defined twice")
@@ -431,7 +439,7 @@ def read_listing(text: str, path, isa_name: str = "a64") -> Listing:
             pos += 1
     words, kinds, items, pending = [], [], {}, []
     for n, l in enumerate(body, 7):
-        if LABEL.fullmatch(l):
+        if wrapped[n - 7] or LABEL.fullmatch(l):
             continue
         if l.startswith("<"):
             m = ELEMENT.fullmatch(l)
@@ -468,11 +476,13 @@ def read_listing(text: str, path, isa_name: str = "a64") -> Listing:
     if pending:
         items[len(words)] = pending
     again = render_body(words, kinds, items, isa_name)     # one spelling per word: the re-render must be the input
-    for n, (a, b) in enumerate(zip(body, again), 7):
+    shown = [(n, l) for n, l in enumerate(body, 7) if not wrapped[n - 7]]
+    for (n, a), b in zip(shown, again):
         if a != b:
             raise ListingError(path, n, f"not the canonical form: `{a}` is spelled `{b}`")
-    if len(body) != len(again):
-        raise ListingError(path, 7 + min(len(body), len(again)), "not the canonical form: the line count differs after re-rendering")
+    if len(shown) != len(again):
+        raise ListingError(path, shown[min(len(shown), len(again)) - 1][0] + 1 if shown else 7,
+                           "not the canonical form: the line count differs after re-rendering")
     return Listing(cell, isa_name, words, kinds, items)
 
 
