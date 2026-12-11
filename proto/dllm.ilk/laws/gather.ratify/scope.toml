@@ -1,0 +1,21 @@
+# The sizes xcheck.py counts whole: every R, n, ldx, ldy below with n ≤ ldy, and every cols in [0, ldx)^n. ldy and ldx
+# differ in most cases, so a law that takes one for the other is seen. Values of x need no set: gather only copies them.
+# The `\ev` shapes (R to 1024, n to 33, ldx = 64) are run besides these.
+
+[sets]
+R = [0, 1, 2, 3]
+n = [0, 1, 2, 3]
+ldx = [0, 1, 2, 3]                     # 0 only with n = 0: no column exists to choose
+ldy = [0, 1, 2, 3, 4, 5, 6]
+
+[domain]
+R = [0, 1073741823]
+n = [0, 1073741823]
+ldx = [0, 1073741823]
+ldy = [0, 1073741823]
+
+[sizes]
+R = "R"
+n = "n"
+ldx = "ldx"
+ldy = "ldy"

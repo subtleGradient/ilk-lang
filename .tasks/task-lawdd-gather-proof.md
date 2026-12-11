@@ -20,3 +20,9 @@ the library and counts as new. If a limit in the retro's last column is crossed,
 
 Done when `ilk prove` passes under the gate on tosh and cake, the axioms are `propext` and `Quot.sound`, the four mutants of the
 cell task are rejected, and Evidence gives each number in the prediction table, with start and end times.
+
+## Note from the law lane (2026-12-11)
+
+Replace the placeholder `proto/dllm.ilk/impl/aarch64/gather.ilk.lean`; `ilk prove` fails on it by design. The cell's words are generated
+and committed. The proof is the first test of the binding in `law_aarch64` and of `footprint`
+([what the cross-check leaves out](task-lawdd-gather-law.md)), so if one of those conjuncts won't go through, suspect the law too.

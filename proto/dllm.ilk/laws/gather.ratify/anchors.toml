@@ -1,0 +1,124 @@
+# Anchors of dllm:gather's law (procedure: ilk/lean/RATIFY.md v2; format: ilk/ratify.py).
+#
+# The law was written by an agent. The user has never said what they want from `gather`: `\in`, `\law` and `\cap` of the
+# column are agent-written, so there is no rank-3 anchor, and `no-intent` says so on the clauses where it matters.
+#
+# `ilk ratify` adds the mandatory anchors (ids m:...). As in bias's law, a clause cites m:spec for the signature and
+# `\law`, and m:drafted for `\cap`. The four a64-... assumptions about stack limit, tags, FPCR and streaming are bias's,
+# copied as the ABI lane asked, with this cell's numbers.
+
+[drafter]
+model = "claude-opus-5-5"
+family = "anthropic"
+session = "lane/gather-law 2026-12-11"
+date = "2026-12-11"
+
+# --- rank 1: the ABI, through its shared checklist (not yet reviewed by another family, so G1 refuses both)
+
+[[anchor]]
+id = "aapcs64"
+rank = 1
+std = "aapcs64"
+sha256 = "348c729d017dc00b0fa94859913e64069b9f49bcbb33fa4e57a161c7e62d330c"
+covers = "what a call must leave as it found it: x19-x29, SP and d8-d15 (items 1, 17, 25), x18 as Apple reserves it (14-16), the return to LR's value at the call (19, 20). returnsAapcs64 (ilk/lean/IlkLean/A64/Abi.lean) also asks for x18 on Linux and for x30"
+
+[[anchor]]
+id = "a64-stack"
+rank = 1
+std = "aapcs64"
+sha256 = "348c729d017dc00b0fa94859913e64069b9f49bcbb33fa4e57a161c7e62d330c"
+tier = "aarch64"
+covers = "nobody may access the inactive stack [limit, SP) (items 39-43; Apple keeps only 128 bytes below SP, 47): respectsStack for the cell, outsideStack for the caller's buffers. The cell has no frame and never uses SP, so holdsFrame and SP mod 16 = 0 (44, 45) are not in the law"
+
+# --- rank 4: what the drafter assumed
+
+[[anchor]]
+id = "no-intent"
+rank = 4
+assume = true
+why = "the user never stated an intent for this column; what the cell should promise beyond its values is the agents' reading"
+bears = ["G6", "G7"]
+
+[[anchor]]
+id = "layout"
+rank = 4
+assume = true
+why = "how the signature maps to memory: row-major matrices of 32-bit words, y[R, ldy] and x[R, ldx] with ldy and ldx words from row to row, byte addresses as natural numbers, half-open regions"
+bears = ["G5", "G7"]
+
+[[anchor]]
+id = "frame"
+rank = 4
+assume = true
+why = "\\cap says `reads x cols`, `writes y`. Read here as: any cell of x[0:R, 0:ldx], the n entries of cols, the whole of y[0:R, 0:ldy], no stack, and every other byte keeps its value"
+bears = ["G5", "G7"]
+
+[[anchor]]
+id = "example"
+rank = 4
+assume = true
+why = "the drafter's choice of a small case for a reader to check by eye; it settles nothing"
+bears = ["G6"]
+
+[[anchor]]
+id = "fits"
+rank = 4
+assume = true
+why = "with n > ldy the rows of y overlap (a row's last copied words are the next row's first), and \\law's padding has a negative width. \\cap does not say it; \\ev always draws ldy = ceil32(n)"
+bears = ["G4"]
+
+[[anchor]]
+id = "no-wrap"
+rank = 4
+assume = true
+why = "the law writes addresses as natural numbers; a buffer that wraps past 2^64 would be a different set of bytes there"
+bears = ["G4"]
+
+[[anchor]]
+id = "no-alias"
+rank = 4
+assume = true
+why = "where y overlaps x or cols, writing y changes an input that is still to be read. x and cols are only read, so they may overlap each other"
+bears = ["G4"]
+
+# --- rank 4, aarch64 only
+
+[[anchor]]
+id = "a64-call"
+rank = 4
+assume = true
+tier = "aarch64"
+why = "how a call maps to the law's names: the seven arguments in x0-x6 as unsigned 64-bit numbers (aapcs64 items 4-7, 9, 10, from the prototype ilk.h generates: pointers and long), cols as signed 32-bit little-endian words of the entry memory (37), entry at the cell's first word, the return address outside the cell, the run as ilk/lean/IlkLean/A64 models it. The model keeps code apart from data memory, so it also assumes that no buffer overlaps the cell's own words"
+bears = ["G4", "G5", "G7"]
+
+[[anchor]]
+id = "a64-stack-limit"
+rank = 4
+assume = true
+tier = "aarch64"
+why = "the thread's stack limit (checklist aapcs64 items 39-42) is not machine state, and the checklist says an application might not be able to determine it. law_aarch64 quantifies over a number `limit` at or below SP (stackRoom with a frame of 0 bytes) with no buffer in [limit, sp) (outsideStack: items 41 and 43 forbid any access to the inactive region, so a caller cannot pass a pointer into it). That the caller's real limit is such a number is assumed"
+bears = ["G4", "G7"]
+
+[[anchor]]
+id = "a64-untagged"
+rank = 4
+assume = true
+tier = "aarch64"
+why = "checklist aapcs64 items 10, 11 and 36: with tagged addressing the top eight bits of an address are ignored, so two different 64-bit numbers name one byte and the law's disjointness would mean nothing. The A64 model has no tags. law_aarch64 asks that each of the three buffers end at or below 2^56 (untagged)"
+bears = ["G4", "G7"]
+
+[[anchor]]
+id = "a64-fpcr"
+rank = 4
+assume = true
+tier = "aarch64"
+why = "checklist aapcs64 items 26-30: FPCR's NEP bit is zero at entry and return, its reserved bits are not modified, FPSR is not preserved. The A64 model has neither register, so law_aarch64 has no conjunct for them. Assumed: none of the 34 admitted encodings (ilk/lean/subset.toml [isa]) reads or writes FPCR or FPSR, so a cell built from them cannot break the rule or depend on the caller's rounding mode"
+bears = ["G7"]
+
+[[anchor]]
+id = "a64-streaming"
+rank = 4
+assume = true
+tier = "aarch64"
+why = "checklist aapcs64 items 33 and 34: every subroutine has one PSTATE.SM interface, and code written without SME has the non-streaming one. The A64 model has no PSTATE.SM. Assumed: the cell is entered with PSTATE.SM = 0. This cell uses no NEON instruction, so it would not trap in streaming mode, but the law says nothing about that call"
+bears = ["G7"]
