@@ -1,7 +1,7 @@
 ---
 id: task-lawdd-colscale-tests
 level: low
-status: in_progress
+status: in-progress
 blocked_by: []
 ---
 
