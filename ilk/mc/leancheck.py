@@ -5,7 +5,7 @@
     python3 ilk/mc/leancheck.py --lean [N]      also run Lean's `decode` on words and compare fields (needs Lean: tosh)
 
 The Lean decoder is the trusted one (38 encodings, the ones cells mayaz:bias/aarch64 and common:colscale/aarch64 use,
-each restricted to the forms they use). The table renders 64 encodings. They share the 36 entries that have a `lean`
+each restricted to the forms they use). The table renders 65 encodings. They share the 36 entries that have a `lean`
 key (38 Lean encodings: `ld1+` and `st1+` each hold two, the one-register and the four-register form); for each:
 
  1. static. Join on Arm's encoding id (test/encodings.txt, Lean's table as text, has one id per row; an entry's `arm`

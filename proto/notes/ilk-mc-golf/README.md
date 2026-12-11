@@ -6,6 +6,10 @@ Task: [task-ilk-mc-golf-lab](../../../.tasks/task-ilk-mc-golf-lab.md), for
 [task-ilk-mc-golf](../../../.tasks/task-ilk-mc-golf.md). New programs only: every starting listing was written in this
 repository.
 
+**Adopted on 2026-12-11:** the repository's listings are now standard Arm, close to h2
+([design](../ilk-mc-listing-design.md), §4 and §13). h0 is the syntax they had before. [realtool.py](realtool.py) does `add1`, `max` and `strlen` with the real
+tool and table.
+
 ## Launch a wave
 
 ```sh
@@ -85,7 +89,7 @@ that only the lab's tasks need (`table.py`, `EXTRA`: `svc`, `csel`, `cbnz`, and 
 
 | | idea | `a = b + 7` | reader |
 |---|---|---|---|
-| h0 | today's syntax: one-letter registers, encoding names, raw fields | `add.i a b 7` | strict |
+| h0 | the listings' syntax until 2026-12-11: one-letter registers, encoding names, raw fields | `add.i a b 7` | strict |
 | h1 | h0 with Arm register names | `add.i x0 x1 7` | strict |
 | h2 | standard Arm assembly with aliases | `add x0, x1, #7` | lenient, also reads h4 and h1 |
 | h2s | h2's text exactly | `add x0, x1, #7` | strict |

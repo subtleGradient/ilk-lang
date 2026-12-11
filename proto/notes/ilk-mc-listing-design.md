@@ -7,6 +7,9 @@ takes over its annotation binding (§7). The sample is
 [bias.ilk.a64.htm](../mayaz.ilk/impl/aarch64/bias.ilk.a64.htm). The prototype, the measurements and how to rerun
 them are in [ilk-mc-listing/](ilk-mc-listing/README.md).
 
+**Changed on 2026-12-11: the body is standard Arm assembly**, not the one-letter syntax this note first chose. §4 has the
+rules as they are now, and §13 says why. §5 and §9 to §12 describe the earlier syntax where they quote lines.
+
 ## 1. Decisions
 
 | question | decision | one-line reason |
@@ -15,8 +18,8 @@ them are in [ilk-mc-listing/](ilk-mc-listing/README.md).
 | where | beside the cell: `impl/<tier>/bias.ilk.a64.htm` | the proof `bias.ilk.lean` and the source `bias.s` already live there |
 | C99 cell built for several ISAs | one listing per ISA: `impl/c99/bias.ilk.a64.htm`, `…ilk.x64.htm` | the ISA is the only thing that changes the subset |
 | a toolchain that makes other words for the same ISA | `<col>.<os>.ilk.<isa>.htm` (e.g. `bias.macos.ilk.a64.htm`), used in preference when present | explicit and rare. Asm cells give the same words on ELF and Mach-O (one source, no relocations), so they never need one |
-| body syntax | encoding-named, one word per line, one-letter registers (§4) | measured: 68% fewer tokens than `objdump -d`, and 21% fewer than `x6`-style registers (§5) |
-| emoji / Unicode op glyphs | not used | measured: 1–3 tokens each, the same as a short ASCII mnemonic. Across whole listings they move between −9% and +7% by tokenizer, against −21% to −25% from one-letter registers (§5) |
+| body syntax | standard Arm assembly, one word per line, one canonical spelling per word (§4) | weak models can write it and mostly can't write the denser forms (§13). It costs about 1.4 times the tokens per file |
+| emoji / Unicode op glyphs | not used | measured: 1–3 tokens each, the same as a short ASCII mnemonic (§5) |
 | HTML shape | the body is plain text inside one `<ilk-mc>`; elements only for notes and annotations | one element per line costs +56% tokens (§5) |
 | offset and raw hex | not in the file | both are derivable. The viewer shows them, and leaving them out keeps an insertion to one diff line |
 | annotations | live in the listing. A source `//@` is only an import path into it, and the listing wins | the listing outlives a deleted source; binding becomes "the next word" (§7) |
@@ -46,37 +49,37 @@ so on macOS the gate compares words only.
 <script defer src="../../../../ilk/mc/ilk-mc.js" onerror="…append the pinned CDN copy…"></script>
 <ilk-mc isa="a64" cell="ilk_bias__aarch64">
 <ilk-note>row bytes</ilk-note>
-ubfm l g 62 61
+lsl x11, x6, #2
 …
 L1:
 <ilk-inv name="copy">sp + x6 = pre.sp ∧ x7 = sp ∧ x8 = sp + 4 * Lq ∧ x9 &lt; Lq</ilk-inv>
-subs F j e
+cmp x9, x4
 …
 </ilk-mc>
 ```
 
 - **Prologue (lines 1–6).** These lines are fixed. `ilk` computes them for the file's path and requires byte equality.
-  The only variable parts are the relative script path, the title and the `cell` attribute. The HTML parser supplies
+  `ilk fmt` writes them, so an author starts at `<ilk-mc>`. The only variable parts are the relative script path, the title
+  and the `cell` attribute. The HTML parser supplies
   `<html>`, `<head>` and `<body>`.
 - **Body lines**, in this canonical order around each word: notes, then its label, then its annotations, then the word.
   - `L<n>:` a label;
   - an instruction line (§4);
-  - `.f <decimal>` or `.w <8 hex>`: a data word;
-  - `.i <8 hex>`: a code word outside the table;
+  - `.float <decimal>` or `.word 0x<8 hex>`: a data word;
+  - `.inst 0x<8 hex>`: a code word the table has no spelling for;
   - `<ilk-note>TEXT</ilk-note>`;
   - `<ilk-inv name="N">TERM</ilk-inv>`;
   - `<ilk-region name="N" access="r|w|rw">LO .. HI</ilk-region>`.
 
   Each element sits on one line of its own. The file ends with `</ilk-mc>` and one newline.
-- **Escaping.** Instruction, label and data lines are drawn from `[A-Za-z0-9.:+@\- \[\]]`. They never contain
+- **Escaping.** Instruction, label and data lines are drawn from ``[A-Za-z0-9.,:+#{}!\- \[\]]``. They never contain
   `<` or `&`, so they need no escaping. In element text the writer always escapes `<`, `>` and `&`, and the reader
   accepts only `&lt;`, `&gt;` and `&amp;`. Attribute values are always double-quoted and come from
   `[A-Za-z0-9_.-]`. The file is UTF-8 with LF line ends, no blank lines, no indentation and no trailing spaces.
 - **What the CLI parses.** It reads lines against this grammar and does not use an HTML parser. Anything else is
-  rejected with file:line, even when a browser would accept it: other elements, comments, entities or attributes, or
-  a non-canonical spelling (§4). Nothing is silently ignored.
-- **Static view.** The `<style>` line gives `ilk-mc` `white-space: pre` and grey notes, and it prints a one-line
-  register legend through `ilk-mc::before`, so the file reads offline with no script. Headless Chromium on tosh
+  rejected with file:line, even when a browser would accept it: other elements, entities or attributes, or a non-canonical
+  spelling (§4). Nothing is silently ignored. `ilk fmt` reads more than this and writes this.
+- **Static view.** The `<style>` line gives `ilk-mc` `white-space: pre` and grey notes, so the file reads offline with no script. Headless Chromium on tosh
   rendered the sample this way with its proxy pointed at a dead port: the local script was missing, the CDN fallback
   failed, and the text stayed readable.
 - **The viewer script** is `ilk/mc/ilk-mc.js`, one file that defines the custom elements
@@ -90,36 +93,45 @@ subs F j e
 
 ## 4. The instruction syntax (A64)
 
-One word per line: `OP FIELD*`, separated by single spaces.
+One word per line, in standard Arm assembly. The canonical spelling of a word is what GNU `objdump -d` prints for it, with
+Arm's preferred aliases, except:
 
-- **OP** is the Arm mnemonic of the word's *encoding*, never an assembler alias. Some examples:
-  - `mov x7, x1` is `orr h F b`;
-  - `cmp x9, x4` is `subs F j e`;
-  - `lsl x11, x6, #2` is `ubfm l g 62 61`;
-  - `csetm w12, ge` is `csinv.w m F F lt`. The encoding stores the inverse condition, which the alias hides.
+| where | objdump prints | the listing has | why |
+|---|---|---|---|
+| a branch or `adr` target | an address and a symbol | a label `L<n>` if the target is a word boundary in the cell (its end included), else `.+8` or `.-8` | an address changes with every edit; `.+8` is ordinary GNU syntax |
+| numbers | hex, then a comment in decimal | decimal, no comment | what people and models type, and one number instead of two |
+| a mask in `and`, and a `mov` of a shifted half (`mov w10, #0xff800000`) | hex | hex | the bits are the point |
+| an `fmov` number | `#1.000000000000000000e+00` | `#1.0` | the shortest decimal that reads back |
+| data | `.word` with the hex | `.float 1.5` for a normal float with no exponent, else `.word 0x…` | constants diff as numbers |
+| words that print alike | the same text for each | one of them, and `.inst 0x…` for the others | see below |
 
-  When the table holds several encodings with one mnemonic, the table gives each one a `.form` suffix, such as
-  `add.i`, `add.e`, `cmeq.z`, `fmla.x` or `ld1.p`. The vector shape comes last: `.8b`…`.2d` from Q:size, or `.64`
-  or `.128` when Q is the only shape field. Reserved shapes are written out, for example `.q0s1`.
-- **FIELDs** come in Arm operand order and are written by kind:
-  - a register is one letter, `a`–`z` = 0–25 and `A`–`F` = 26–31 (`F` is sp or zr, as the field says);
-  - an immediate is the raw field in decimal, not scaled and not decoded (bitmask immediates show N, immr, imms);
-  - a signed field takes a `-`;
-  - a condition is its Arm two-letter name;
-  - a by-element register is a letter plus its index (`C1`);
-  - a branch or `adr` target is a label `L<n>`, or `@±bytes` when the target is not a word boundary inside the cell.
-- **Trailing zero fields are dropped**, but only numeric ones. The reader puts the zeros back.
-- **Labels** are numbered in address order. A label can stand at the cell's end.
-- **Data** (`$d` words): `.f` is the shortest decimal that reads back as the same float32, for normal floats with
-  no exponent; anything else is `.w` hex. On these cells `.f` costs the same tokens as hex on o200k, cl100k and
-  DeepSeek, and 2% more on Qwen3 (which splits digits). Constants then diff as numbers.
+**Where an alias hides the encoding.** `mov` is ORR, ADD, MOVZ, MOVN, vector ORR or INS here, but no two of them print the
+same text: the operands differ, and Arm's own rules keep the number ranges of MOVZ and MOVN apart. So the aliases stay, each
+reads back as its one word, and the viewer names the encoding on hover.
 
-**One to one.** The table's patterns are pairwise disjoint, so a word matches at most one entry. Every bit of an
-entry is either fixed or read by exactly one rendered field. So rendering is injective, and every unmatched word
-becomes `.i`. The reader assembles a line and then re-renders the resulting words, and it rejects the line unless
-the re-render gives the same text. Each word therefore has exactly one accepted spelling. The prototype checks all
-of this at load. All eight cells round-trip, and so do 3 × 20,000 random words; that test found and fixed two
-spelling bugs. Bias parses in 2 ms in plain Python.
+Standard Arm and one-to-one do conflict in two places, because Arm ignores some bits of the word: `dup` from a register ignores
+the upper bits of `imm5`, and `and` with a narrow repeating mask ignores the upper bits of `immr`. Several words then print alike.
+The rule: **the text belongs to the word an assembler makes from it, and the others are written `.inst`.** An undefined word
+(a reserved shift, shape or mask) is `.inst` as well, as objdump has it.
+
+**Labels** are numbered in address order, and only targets get one. A label can stand at the cell's end.
+
+**Reading.** `ilk fmt` takes what an author types and writes the canonical form. It accepts:
+
+- any spacing and letter case, `#` or not, decimal or hex;
+- any alias that names the same word (`movz x0, #5`, `orr x0, xzr, x1`, `b.lo`, `lr`);
+- any label names, in any order;
+- `//` comments, which become notes;
+- a file with only `<ilk-mc>` and instructions, or with an old or wrong header.
+
+It never guesses. What two assemblers read differently is an error: `;`, a bare number as a branch target, `#010`, `1f`. So is
+more than one word on a line. It reports every error in the file, each with the line and the nearest line that would read, and then
+changes nothing. `check`, `build`, `prove` and `words` take the canonical form only.
+
+**One to one.** The table's patterns are disjoint, so a word matches at most one entry, and its first spelling whose conditions
+hold is the canonical one. The reader tries every spelling in the table, and two that disagree are an error. The strict reader
+also renders the words again and requires the same text. The tests run this on every cell and a million random words, and
+[`ascheck.py`](../../ilk/mc/ascheck.py) compares both directions with real assemblers (§13).
 
 ## 5. Measurements
 
@@ -324,3 +336,33 @@ is theirs. Everything else above is decided.
 - **Git.** `.gitattributes` marks listings `diff=ilk-mc`. With
   `git config diff.ilk-mc.xfuncname '^(L[0-9]+:|<ilk-(note|inv|region)[ >].*)$'` a hunk header names the nearest
   label or note. Without that config git diffs them as plain text, which is already one line per word.
+
+## 13. Standard Arm (task-ilk-mc-arm-spelling, 2026-12-11)
+
+**Why.** This note ranked density above all and chose one-letter registers with raw fields. [The syntax lab](ilk-mc-golf/README.md)
+then measured what writing costs. Standard Arm was the cheapest for both Haikus. Qwen3.5-4B solved 18 of 18 tasks in it, against
+16 of 27 in the strict other spellings, today's included. That is two model families, not three, but the change is cheap to undo: the
+words don't move.
+
+**What it costs.** The eleven listings went from 9,124 to 12,876 o200k tokens (1.41 times). Without headers, notes and annotations
+it is 6,078 to 10,236 (1.68 times). In cl100k, the files went from 9,058 to 12,850.
+
+**What changed.**
+
+- [`a64.toml`](../../ilk/mc/a64.toml): each entry has an ordered list `asm` of spellings with conditions, in place of `op`, `asm` and
+  `alias`. Both interpreters render and read from it. `undef` lists the operand combinations Arm leaves undefined.
+- `[missing]` in the same file says what to write instead of an instruction the table lacks, and the error quotes it. The only
+  new encoding is `svc`, which the hello program uses. It is marked `use = "program"`, and a cell that holds one is refused.
+- [`mclist.py`](../../ilk/mc/mclist.py): the lenient reader, `ilk fmt`, and errors that suggest only lines that read.
+- `<ilk-gen>` wrappers survive a rewrite by `ilk fmt`. `movzlen` takes `reg="x2"`.
+- The viewer has no register toggle any more. Hover shows the offset, the word, Arm's encoding id and the raw fields. The lines inside
+  an `<ilk-gen>` are now drawn and counted as words; before, they were skipped, so offsets after them were wrong.
+- Every listing kept its words, its kinds and its line numbers, so no cell hash, proof input or Lean file changed.
+
+**Checked against real assemblers.** [`ascheck.py`](../../ilk/mc/ascheck.py) writes every spelling of every entry the way a careless author would and
+gives the lines to GNU `as` 2.46 (gold) and Apple clang (cake): no line differs. One random typing slip per line never reads as
+another word than the assembler's. objdump's text, with the differences in §4's table removed, equals the canonical line for
+every word that has one.
+
+**Limits.** The table holds what the repository's listings use, so ordinary instructions such as `ldrb`, `csel`, `cbnz` and `sub` are
+refused, with a substitute. Nobody has yet measured a weak model working with `ilk fmt` itself; the lab measured its own checker on nearly the same spellings.

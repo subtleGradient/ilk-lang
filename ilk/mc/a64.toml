@@ -1,6 +1,6 @@
 # ilk/mc/a64.toml: the A64 encoding table behind the machine-code listings (.ilk.a64.htm).
 # Design: proto/notes/ilk-mc-listing-design.md (section 9). Seeded 2026-12-09 from the prototype table
-# (proto/notes/ilk-mc-listing/a64_proto.py): the 64 encodings the eight non-AMX aarch64 cells use. The roundtrip task
+# (proto/notes/ilk-mc-listing/a64_proto.py): the 64 encodings the eight non-AMX aarch64 cells use; `svc` was added later. The roundtrip task
 # extends it; the viewer (ilk/mc/ilk-mc.js) and `ilk` both interpret it with no per-instruction code.
 #
 # [[op]]  one encoding.
