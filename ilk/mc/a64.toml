@@ -94,15 +94,14 @@ doc = "branch target, imm19 words"
 bits = "i"
 
 [missing]
-sub = "Subtract registers with `subs x0, x1, x2`, which also sets the flags. Count down by comparing up instead"
+sub = "Subtract registers with `subs x0, x1, x2`, which also sets the flags; put a number in a register first"
 csel = "Branch instead: `cmp x0, x1`, `b.ge L1`, `mov x0, x1`, `L1:`"
 cbnz = "Use `cmp x0, #0` and `b.ne L1`"
-ldrb = "Read a word and keep a byte: `ldr w2, [x1, x3]`, `and x2, x2, #0xff`"
+ldrb = "Read a word (4 bytes) and keep one byte: `ldr w2, [x1, x3]`, `and x2, x2, #0xff`"
 ldr = "Only `ldr w0, [x1, x2]` and its index forms exist: 32 bits, with a register offset. For no offset write `ldr w0, [x1, xzr]`"
 str = "Only `str w0, [x1, x2]` and its index forms exist: 32 bits, with a register offset. For no offset write `str w0, [x1, xzr]`"
 ldp = "Only `ldp d8, d9, [sp, #16]` and its post-index form exist: pairs of d registers"
 stp = "Only `stp d8, d9, [sp, #16]` and its pre-index form exist: pairs of d registers"
-mov = "A `mov` number is one 16-bit piece: build a wider one with `mov w0, #0x1234` and `movk w0, #0x5678, lsl #16`"
 
 [[op]]
 name = "add.e"

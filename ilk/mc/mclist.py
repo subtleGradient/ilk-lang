@@ -92,11 +92,13 @@ class ListingError(Exception):
 
 
 class Bad(ValueError):
-    """An operand that does not read. `fix`: the nearest text that would, when there is one."""
+    """An operand that does not read. `fix`: the nearest text that would, when there is one; "" when no
+    other operand would do, so that no line is suggested. `sort`: the text is another
+    sort of operand altogether (a number for a register), so another spelling of the instruction may be the one meant."""
 
-    def __init__(self, msg, fix=None):
+    def __init__(self, msg, fix=None, sort=False):
         super().__init__(msg)
-        self.fix = fix
+        self.fix, self.sort = fix, sort
 
 
 # ------------------------------------------------------------------------------------------------ operands
@@ -108,7 +110,7 @@ def _sext(v: int, n: int) -> int:
 def number(s: str) -> int:
     """A decimal or 0x number. A leading zero is refused: some assemblers read it as octal."""
     if not re.fullmatch(r"[-+]?(0[xX][0-9a-fA-F]+|[0-9]+)", s):
-        raise Bad(f"`{s}` is not a number")
+        raise Bad(f"`{s}` is not a number", sort=True)
     if re.match(r"[-+]?0[0-9]", s):
         raise Bad(f"`{s}` starts with 0, which some assemblers read as octal", str(int(s)))
     return int(s, 16 if "x" in s.lower() else 10)
@@ -135,17 +137,17 @@ def read_reg(kind: str, s: str) -> int:
     if t == REG31.get(kind):
         return 31
     m = re.fullmatch(r"([a-z])([0-9]|[1-9][0-9])", t)
-    top = 31 if c in "vd" else 30
+    top, a = 31 if c in "vd" else 30, "an" if c == "x" else "a"
     if m and m[1] == c and int(m[2]) <= top:
         return int(m[2])
     if t in ("sp", "wsp", "xzr", "wzr"):
         what = ("sp" if t in ("sp", "wsp") else "the zero register") + " can't be used here"
-        raise Bad(f"`{s}`: " + (what if t[0] == c or t == "sp" else f"this operand is a {c} register"), REG31.get(kind))
+        raise Bad(f"`{s}`: " + (what if t[0] == c or t == "sp" else f"this operand is {a} {c} register"), REG31.get(kind), sort=True)
     if m and int(m[2]) <= top:
-        raise Bad(f"`{s}`: this operand is a {c} register", f"{c}{m[2]}")
+        raise Bad(f"`{s}`: this operand is {a} {c} register", f"{c}{m[2]}", sort=m[1] in "xwvdsqbh")
     if m and m[1] == c and c in "xw":
         raise Bad(f"there is no `{s}`: {c} registers are {c}0..{c}30 and {REG31[kind]}", REG31[kind] if m[2] == "31" else None)
-    raise Bad(f"`{s}` is not a register: this operand is {c}0..{c}{top}" + (f" or {REG31[kind]}" if kind in REG31 else ""))
+    raise Bad(f"`{s}` is not a register: this operand is {c}0..{c}{top}" + (f" or {REG31[kind]}" if kind in REG31 else ""), sort=True)
 
 
 def mask64(N, r, k):
@@ -226,8 +228,9 @@ def _read_imm12(e, v, l, s, c):
     x = number(s)
     if x > 4095 and x % 4096 == 0 and x >> 12 < 4096:
         return {"i": x >> 12, "h": 1}
-    also = ", or a multiple of 4096 up to 16773120"
-    return {"i": ranged(s, 0, 4095, also=also + ("; this table has no subtract of a number" if x < 0 else "")), "h": 0}
+    if x < 0:
+        raise Bad(f"`{s}` is below 0, and the table has no subtract of a number. Put it in a register: `mov x2, #{-x}`, `subs x0, x1, x2`", "")
+    return {"i": ranged(s, 0, 4095, also=", or a multiple of 4096 up to 16773120"), "h": 0}
 
 
 def _wide(e, v, l, c):
@@ -246,7 +249,10 @@ def _read_wide(e, v, l, s, c, invert=False):
     for h in range(n // 16):
         if x >> 16 * h << 16 * h == x and x >> 16 * h < 65536:
             return {"i": x >> 16 * h, "h": h}
-    raise Bad(f"`{s}` needs more than one 16-bit piece; {e.missing.get('mov', '')}")
+    if invert:
+        x ^= (1 << n) - 1
+    raise Bad(f"`{s}` needs more than one 16-bit piece" + (f". Write `mov w{v['d']}, #{hex(x & 65535)}`, then `movk w{v['d']}, #{hex(x >> 16)}, lsl #16`"
+              if x >> 32 == 0 else ", and only numbers below 2^32 can be built from two"), "")
 
 
 def _notwide(e, v, l, c):
@@ -337,16 +343,16 @@ def _read_list(e, v, l, s, c):
     for x in regs:
         r, _, t = x.partition(".")
         if not t:
-            raise Bad(f"`{x}` needs its shape, like `v0.16b`")
+            raise Bad(f"`{x}` needs its shape, like `v0.4s`", s.replace(x, x + ".4s"))
         got.append((read_reg("V", r), _read_arr(t)))
     if len({t for _, t in got}) > 1:
         raise Bad(f"the registers of `{s}` have different shapes")
-    first = got[0][0]
+    first, t = got[0][0], _arr(*got[0][1])
     if "-" in s and len(got) != 2:
         raise Bad(f"`{s}`: write a range as `{{v0.16b-v3.16b}}`")
     n = (got[1][0] - first) % 32 + 1 if "-" in s else len(got)
     if "-" not in s and [r for r, _ in got] != [(first + j) % 32 for j in range(n)]:
-        raise Bad(f"the registers of `{s}` must follow each other")
+        raise Bad(f"the registers of `{s}` must follow each other", f"{{v{first}.{t}-v{(first + n - 1) % 32}.{t}}}")
     if n > (4 if "o" in e.pos else 1):
         raise Bad(f"`{s}` names {n} registers; {'at most 4' if 'o' in e.pos else 'exactly 1'} here")
     return {"t": first, "q": got[0][1][0], "z": got[0][1][1], **({"o": {b: a for a, b in COUNT.items()}[n]} if "o" in e.pos else {})}
@@ -512,7 +518,7 @@ class Form:
     @property
     def rx(self):
         if self._rx is None:
-            marks = [re.sub(r"(?<= )(\d+)", lambda m: f"(?:{m[1]}|0x{int(m[1]):x})", re.escape(x))      # `lsl #12` has a number in it
+            marks = [re.sub(r"(?<=[ ,])(\d+)(?!\d|\\\.)", lambda m: f"(?:{m[1]}|0x{int(m[1]):x})", re.escape(x))      # `lsl #12` has a number in it
                      for x in _squeeze("\0".join(self.lits)).split("\0")]
             out = marks[0]
             for (_, f), lit in zip(self.holes, marks[1:]):
@@ -559,7 +565,9 @@ class Form:
         out, j, n = [], 0, 0
         for l, f in self.holes:
             kind = self.e.kinds.get(l, "")
-            default = f[3] or reg(kind, n)
+            default = next(iter(c.by_name), f[3]) if f is FILTERS["to"] else f[3] or reg(kind, n)
+            if f is FILTERS["list"]:            # `ld1 v0.4s, ...` without its braces
+                texts = re.sub(r"(?<!\S)(v\d+) (\d+[bhsd])(?!\S)", r"{\1.\2}", " ".join(texts)).split(" ")
             n += f[3] is None
             best = None
             for jj in range(j, len(texts)):
@@ -570,6 +578,8 @@ class Form:
                         best = (jj + 1, fix)
                         break
                     except Bad as ex:
+                        if ex.fix == "":
+                            return None
                         if ex.fix is None or ex.fix == fix or jj > j:
                             break
                         fix = ex.fix
@@ -595,8 +605,8 @@ class Form:
 class Enc:
     """One table entry, compiled. `pats` has one (mask, value) per combination of its `where` values."""
 
-    def __init__(self, o: dict, kinds: dict, missing: dict):
-        self.name, self.cls, self.missing = o["name"], o.get("class", ""), missing
+    def __init__(self, o: dict, kinds: dict):
+        self.name, self.cls = o["name"], o.get("class", "")
         self.arm = o.get("arm", "").split()
         self.lean = o.get("lean", "")
         self.program = o.get("use") == "program"
@@ -682,7 +692,7 @@ class Isa:
     def __init__(self, path: Path):
         d = tomllib.loads(Path(path).read_text(encoding="utf-8"))
         self.path, self.missing = Path(path), d.get("missing", {})
-        self.encs = [Enc(o, d["kind"], self.missing) for o in d["op"]]
+        self.encs = [Enc(o, d["kind"]) for o in d["op"]]
         names = [e.name for e in self.encs]
         if len(set(names)) != len(names):
             raise ValueError(f"{path}: duplicate entry names")
@@ -744,33 +754,32 @@ class Isa:
         op = re.match(r"\w*", s)[0].lower()
         forms = self.by_op.get(op, [])
         hint = self.missing.get(op, "")
-        if op == "mov":
-            hint = ""                           # its hint is about numbers: _read_wide gives it
         if not forms:
             near = difflib.get_close_matches(s.split(" ")[0].lower(), self._ops(), 3, 0.5)
             return f"no instruction `{line.split()[0]}` in the table. " + (
                 hint if hint else f"Nearest: {', '.join(f'`{x}`' for x in near)}" if near
-                else "If the word is right, write it as `.inst 0x…`") + ("" if hint.endswith((".", "`")) or not hint else ".")
+                else "If the instruction is right, write its word as `.inst 0x…`")
         texts = [t for t in re.split(r"[ ,\[\]!]+(?![^{]*\})", re.sub(r"(?<=\w)\.(?=[a-zA-Z0-9]+\b)(?![^{]*\})", " ", s[len(op):])) if t] \
             if not errs else None
-        out = []
-        if errs:
-            ex, f, got = max(errs, key=lambda t: (t[0].hole, t[0].fix is not None))
-            top = [t for t in errs if t[0].hole == ex.hole]
-            msg = str(ex)
-            for _, g, texts in top:
-                out.append(g.example(list(texts), c))
+        if not errs:
+            msg, tried = ("these operands don't go together" if fit else f"`{op}` is not written like this"), [(g, texts) for g in forms]
+            if "," not in s and len(texts) > 1:
+                msg = "put a comma between operands"
+                hint = ""
         else:
-            msg = "these operands don't go together" if fit else f"`{op}` is not written like this"
-            for g in forms:
-                out.append(g.example(texts, c))
+            rank = lambda t: (t[0].hole, not t[0].sort)      # noqa: E731
+            ex = max(errs, key=rank)
+            msg, tried = str(ex[0]), [(g, list(got)) for x, g, got in errs if rank((x,)) == rank(ex) and ex[0].fix != ""]
+            hint = hint if ex[0].sort else ""
         lines = []
-        for x in out:                           # as the tool would write it, so that the advice is canonical too
+        for g, got in tried:                    # as the tool would write it, so that the advice is canonical too
+            x = g.example(got, c)
             if x and (y := self._canon(x, c)) and y not in lines:
                 lines.append(y)
-        lines.sort(key=lambda x: -difflib.SequenceMatcher(None, _squeeze(x), s).ratio())
-        return msg + (". " if not msg.endswith(".") else " ") + (hint + ". " if hint and not errs else "") + (
-            "Nearest: " + " or ".join(f"`{x}`" for x in lines[:1 if errs else 3]) if lines else "")
+        if not errs:
+            lines.sort(key=lambda x: -difflib.SequenceMatcher(None, _squeeze(x), s).ratio())
+        near = " or ".join(f"`{x}`" for x in lines[:1 if errs or hint else 3])
+        return ". ".join(x.removesuffix(".") for x in (msg, hint, near and "Nearest: " + near) if x)
 
     def _canon(self, x, c):
         words = self._tries(x, c)[0]

@@ -76,7 +76,7 @@ def assemble(lines, clang, tmp):
 def plain(text, at):
     """objdump's text as mclist writes it: no comment, decimal numbers, targets as distances."""
     text = re.sub(r"\s+", " ", re.split(r"//|;", text)[0]).strip()
-    text = re.sub(r"\b([0-9a-f]+) <[^>]*>", lambda m: f".{int(m[1], 16) - at:+d}", text)
+    text = re.sub(r"\b([0-9a-f]+) <[^>]*>", lambda m: f".{((int(m[1], 16) - at + (1 << 63)) & (1 << 64) - 1) - (1 << 63):+d}", text)
     if not re.match(r"and |mov [xw]", text):
         text = re.sub(r"#0x([0-9a-f]+)", lambda m: f"#{int(m[1], 16)}", text)
     elif text.startswith("mov") and (m := re.search(r"#0x([0-9a-f]+)$", text)):

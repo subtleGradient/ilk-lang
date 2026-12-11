@@ -1,20 +1,20 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>ilk_hello__aarch64</title>
-<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-mc:before{content:'registers a-z A-F = 0-31, fields in Arm operand order, trailing zero fields dropped\A';color:#888}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
+<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
 <script defer src="../../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
 <ilk-mc isa="a64" cell="ilk_hello__aarch64">
 <ilk-note>a pure ILK cell: x0 = out buf (16 bytes); writes the greeting, returns its length 14</ilk-note>
-adr j L1
-ld1.16b 7 a j
-st1.16b 7 a a
-movz a 14
-ret E
+adr x9, L1
+ld1 {v0.16b}, [x9]
+st1 {v0.16b}, [x0]
+mov x0, #14
+ret
 L1:
 <ilk-gen use="ascii" text="Hello, world!\n">
-.w 6c6c6548
-.w 77202c6f
-.w 646c726f
-.w 00000a21
+.word 0x6c6c6548
+.word 0x77202c6f
+.word 0x646c726f
+.word 0x00000a21
 </ilk-gen>
 </ilk-mc>
