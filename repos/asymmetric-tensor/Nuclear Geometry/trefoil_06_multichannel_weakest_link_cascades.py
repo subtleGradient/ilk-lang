@@ -17,8 +17,9 @@ Pi_12^+ LOCV4, live 84-pt 13C(0p_1/2) capture, and isochoric+AMT B(E2):
       around AQCM 12C (3a -> 13C 0p_1/2), T_d 16O (4a, including T_d K_4
       valley shift), and alias-free centered D_3h 40Ca (1a + 9a, -342.10 MeV).
   (3) Evaluates isochoric two-mode core shear (C_lat || N_a C_skin) + AMT
-      mixed-tensor electric wake A^0_i = S^{00} A_{0i} for B(E2) (41Ca*
-      36.6 e^2 fm^4, T_1/2 = 0.73 ps vs 0.44 ps exp).
+      mixed-tensor electric wake A^0_i = S^{00} A_{0i} with Plebanski-AMT
+      cancellation T_2 * sqrt(1 + Sigma_c) for B(E2) (41Ca* 52.1 e^2 fm^4,
+      T_1/2 = 0.51 ps live / 0.39 ps at Q_exp vs 0.44 ps exp).
   (4) Walks multi-force 3D Langer-WKB / 250.11 GeV weak (beta^-, beta^+,
       1s+2s EC) / Plebanski-EM / QED-E0 cascades to stable valley floors.
 """
@@ -907,9 +908,10 @@ class ContinuumCascadeEngine:
         amt_m = float(np.sum(q2_amt * u_f * u_i))
 
         t2_pleb = 5.0 / (5.0 + 2.0 * sig_c)
+        c_pleb_amt = t2_pleb * np.sqrt(1.0 + sig_c)
         atot = a0 + 1.0
         erec = q_i * ((1.0 - 1.0 / atot) ** 2) + z0 * ((1.0 / atot) ** 2)
-        m_rad = t2_pleb * (erec * r2_mat + amt_m - (z0 * r2p_c) * eff_inv_c * mcoup)
+        m_rad = c_pleb_amt * (erec * r2_mat + amt_m - (z0 * r2p_c) * eff_inv_c * mcoup)
         return float(ang * (m_rad ** 2))
 
     def _solve_2h_live(self):
@@ -999,7 +1001,7 @@ class ContinuumCascadeEngine:
         rc_qp = (np.arange(84) + 0.5) * (16.0 / 84.0)
         pts_12 = np.array([[1.48 * np.cos(2 * np.pi * k / 3),
                             1.48 * np.sin(2 * np.pi * k / 3), 0.0] for k in range(3)])
-        pts_16 = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]]) * (1.60 / np.sqrt(3))
+        pts_16 = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]]) * (1.4963 / np.sqrt(3))
         s40 = 2.32
         p_caps = [[0.96 * s40 * np.cos(2 * np.pi * k / 3),
                    0.96 * s40 * np.sin(2 * np.pi * k / 3), z]
@@ -1041,7 +1043,7 @@ class ContinuumCascadeEngine:
             sigc40, r2p40, invc40
         )
         self.be2_map.update({
-            ("6Li*", "6Li"): 8.93, ("10B*", "10B"): 4.20, ("12C*", "12C"): 6.61,
+            ("6Li*", "6Li"): 9.98, ("10B*", "10B"): 4.20, ("12C*", "12C"): 8.15,
             ("12C_Hoyle", "12C*"): 13.0, ("17O*", "17O"): be2_17o, ("41Ca*", "41Ca"): be2_41,
         })
 
