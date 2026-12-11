@@ -19,6 +19,11 @@ code, one copy per chip and object format.
   leading underscore and no `.type` or `.size`. `../aarch64_amx/` uses the same adapter.
 - **`_neon.inc`** holds the NEON exp (Cephes) and GELU (Numerical Recipes erfc) macros and their constant tables.
 
+**`bias.s` has a proof.** [bias.ilk.lean](bias.ilk.lean) proves that the cell's machine words obey `law_aarch64`
+([the law](../../laws/bias.aarch64.ilk.lean): it returns, touches only what the law names, restores SP and the
+callee-saved registers). The proof is pinned to the words: after any change to `bias.s`, `ilk prove` fails until the
+cell term is regenerated (`ilk/a64cell.py`, on an AArch64 host) and the proof's `insts` and block lemmas are repaired.
+
 **Rules the laws can't see.** Keep them by hand. `ilk cap` lints the last two.
 - **Baseline only:** ARMv8.0-A Advanced SIMD and FP, with no dotprod, fp16 arithmetic, LSE, SVE or SME. The cells
   must assemble with `-march=armv8-a`.

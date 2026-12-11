@@ -671,7 +671,8 @@ class ProveGate(unittest.TestCase):
     def amended(self, d, tactics=(), unforbid=()):
         import subset_gate
         sub = subset_gate.load_subset()
-        sub["tactics"]["allowed"] = list(tactics)
+        # on top of the live allowlist: the ILK library is gated too (scope lib), and it uses the admitted tactics
+        sub["tactics"]["allowed"] = sorted(set(sub["tactics"]["allowed"]) | set(tactics))
         sub["forbidden"]["tokens"] = [t for t in sub["forbidden"]["tokens"] if t not in unforbid]
         p = Path(d) / "subset.toml"
         p.write_text(_toml(sub))

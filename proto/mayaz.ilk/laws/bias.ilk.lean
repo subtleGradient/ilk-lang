@@ -94,7 +94,10 @@ with `bg bl posA segA L Lq ld` = `x0 … x6` of `s₀` (unsigned), `sp` = `s₀`
 little-endian i32 at `posA + 4·i` / `segA + 4·i` in `s₀`'s memory (as a signed number), `word a` = the
 little-endian 32-bit word at `a` in `s₁`'s memory, `mem₀`/`mem₁` = the bytes of `s₀`/`s₁`, and `reads`/`writes`
 = the bytes the run's loads/stores touched (data accesses only, not instruction fetches). The exact `IlkLean.A64`
-names are that lane's to choose; nothing here depends on them. -/
+names are that lane's to choose; nothing here depends on them.
+
+The statement itself, for the AArch64 cell, is `law_aarch64` in `bias.aarch64.ilk.lean`. Unlike the sketch above it
+also says that the run returns. -/
 
 /-- Functional law: every cell in rows and columns `< Lq` holds `mask_bias`, bit for bit. Columns `L ..< Lq`
 (padding) are written too; columns `Lq ..< ld` are left alone (see `footprint`). -/
