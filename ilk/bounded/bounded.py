@@ -6,7 +6,8 @@ run(PKG, COL, domain=, mutants=, port=) does, in order:
   1. build the committed listing's words (mcgate.listing_source, as ilk's unity build does) with the harness;
   2. port check: run `ilk_<col>__ref`, the harness's C law, under ilk's own checker (run_cell) against the spec's \\law, on
      the column's \\ev rand lines and the `port` lines (\\ev syntax: the bounded domain's shapes);
-  3. for each mutant: does `\\ev rand`, drawn and judged exactly as `ilk check` does, catch it? Does the bounded run?
+  3. for each mutant: does `\\ev rand`, drawn, called and judged exactly as `ilk check` does (its empty sizes and, on
+     AArch64, its sentinel call included), catch it? Does the bounded run?
      A crash or a hang counts as caught, and the table says so;
   4. the bounded run of the real cell;
   5. write laws/<col>_bounded.result.json, and print the `ilk bounded` command that records it.
@@ -77,9 +78,10 @@ def rand(pkg, col, lib, impl, extra=()) -> tuple:
     ns, so, n, fails = ilk.law_namespace(c.home), ctypes.CDLL(str(lib)), 0, []
     for i, ev in enumerate(ilk.parse_ev(c.cell("ev")) + ilk.parse_ev("\n".join(extra))):
         if ev["kind"].startswith("rand"):
-            k, _, f = ilk.run_cell(so, c, impl, ev, ns, seed=1000 + i)      # check's seed for line i
+            k, _, f = ilk.run_cell(so, c, impl, ev, ns, seed=1000 + i, call_kind="cpu")   # check's seed and call for line i
             n, fails = n + k, fails + f
-    return n, fails
+    k, _, f, _ = ilk.run_empty(so, c, TIER, impl, ilk.parse_ev(c.cell("ev")), ns, call_kind="cpu")   # and its empty sizes
+    return n + k, fails + f
 
 
 def verdict(argv, timeout) -> dict:

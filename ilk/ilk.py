@@ -152,6 +152,13 @@ Held cells. A specialized tier must not ship slower than c99. ilk/bounded/speed.
 and writes `speed` {words, verdict, worst, at} into its ledger record. While the verdict is `slower` for the cell's
 current contents, no build binds the cell; it is still checked, bounded and proved. This platform's own measurement
 decides; without one, a `slower` from any other platform holds the cell here too. A cell nobody measured is not held.
+How check calls a cell (2026-12-11). On AArch64 every cell of a CPU tier (c99 included) is called through
+ilk/abicall.c (bounded/a64_call.h's trampoline): sentinels in x19..x29 and d8..d15, a stack of its own, and a case
+fails if any of those, SP, FPCR or (Darwin) x18 differ after the call. Device tiers and x86-64 get a plain call.
+Empty sizes: an int parameter that some \\ev rand line draws only from values >= 1 gets one more line, that line
+with it 0 (min(N, 4) cases), unless \\cap gives it a floor on that tier: `NAME ≥ k`, `A, B ≥ k` or `k ≤ NAME` with
+k >= 1 (>= and <= too), in a `pre (T1, T2):` clause for those tiers or anywhere else for all. So a cell that can't
+take 0 fails until its \\cap says so. Both live in the glossing checker (cell_call, cap_floors, empty_lines).
 Exit codes: 0 ok, 1 a check failed or build refused, 2 usage or format error.
 Paths. PKG is explicit. Everything ilk writes goes beside it, in the package root (PKG/..): build/<NAME>/ (scratch,
 publish staging; probes and sweep memos are shared, keyed by content), ledger.json (every package's evidence), and
@@ -1277,14 +1284,15 @@ def closure(prog, files) -> list:
 
 
 def checker_identity(home=None) -> bytes:
-    """What a law means and how evidence runs: the glossing checker's source, then, for a column of the package
-    `home` (its contract's owner), that package's hooks.py and the files its law_sources hook names (Mayaz: its
-    executable spec)."""
+    """What a law means and how evidence runs: the glossing checker's source and the C it calls cells through
+    (ABI_SOURCES), then, for a column of the package `home` (its contract's owner), that package's hooks.py and the
+    files its law_sources hook names (Mayaz: its executable spec)."""
     if "checker" not in _ONCE:
         src = (HERE / "ilk.py").read_text()
         a = src.index("\n# ---- the glossing checker")          # the markers at line starts, not the quotes here
         b = src.index("\n# ---- end of the glossing checker", a)
-        _ONCE["checker"] = src[a:b].encode()
+        _ONCE["checker"] = src[a:b].encode() + b"".join(f.name.encode() + b"\0" + f.read_bytes() + b"\0"
+                                                         for f in ABI_SOURCES)
     if home is None:
         return _ONCE["checker"]
     key = ("checker", str(home))
@@ -1293,6 +1301,31 @@ def checker_identity(home=None) -> bytes:
         _ONCE[key] = b"".join(x.name.encode() + b"\0" + x.read_bytes() + b"\0"
                               for x in ([f] if f.is_file() else []) + hook_files(home, "law_sources"))
     return _ONCE["checker"] + _ONCE[key]
+
+
+ABI_SOURCES = [HERE / "abicall.c", HERE / "bounded" / "a64_call.h"]   # the call `ilk check` makes on AArch64
+
+
+def abi_library(root: Path):
+    """The ctypes library of ilk/abicall.c, built once per content into the folder `root` (AArch64 only; else None)."""
+    if platform.machine().lower() not in ("arm64", "aarch64"):
+        return None
+    key = ("abicall", str(root))
+    if key not in _ONCE:
+        tag = _sha(b"".join(f.read_bytes() for f in ABI_SOURCES) + build_identity())[:12]
+        so = Path(root) / f"abicall-{tag}{SO}"
+        if not so.is_file():
+            so.parent.mkdir(parents=True, exist_ok=True)
+            tmp = so.with_suffix(f".{os.getpid()}.tmp")
+            _run(["gcc", "-O2", "-Wno-unused-function", *(["-dynamiclib"] if DARWIN else ["-shared", "-fPIC"]),
+                  f"-I{HERE / 'bounded'}", "-o", tmp, ABI_SOURCES[0]], "abicall build")
+            tmp.replace(so)
+        lib = ctypes.CDLL(str(so))
+        lib.ilk_abi_call.restype = ctypes.c_char_p
+        lib.ilk_abi_call.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint64), ctypes.c_int,
+                                     ctypes.POINTER(ctypes.c_uint64)]
+        _ONCE[key] = lib
+    return _ONCE[key]
 
 
 def cell_hash(prog, c: Column, tier: str) -> str:
@@ -2057,8 +2090,91 @@ def parse_ev(text: str):
     return specs
 
 
-def run_cell(lib, c: Column, impl: str, ev: dict, ns: dict, seed: int, guarded: bool = False):
-    """One evidence line: returns (cases, worst excess, failures list)."""
+def cell_call(lib, sym: str, kind: str):
+    """How `check` calls a cell: `call(args) -> (x0, broken or None)`. A cell of a CPU tier (base or cpu) on AArch64
+    goes through ilk/abicall.c: sentinels in x19..x29 and d8..d15, its own stack, and FPCR, SP and (Darwin) x18
+    compared after; `broken` names what changed. Elsewhere (x86-64, device tiers, whose host code runs the GPU
+    runtime) it's a plain ctypes call and `broken` is always None."""
+    fn = getattr(lib, sym)
+    abi = abi_library(Path(lib._name).parent) if kind in ("base", "cpu") else None   # built beside the cell's library
+    if abi is None:
+        fn.restype = ctypes.c_long
+        return lambda args: (fn(*args), None)
+    addr = ctypes.cast(fn, ctypes.c_void_p).value
+
+    def call(args):
+        words = (ctypes.c_uint64 * max(1, len(args)))(*[(a.value or 0) & (2 ** 64 - 1) for a in args])
+        x0 = ctypes.c_uint64()
+        broke = abi.ilk_abi_call(addr, words, len(args), ctypes.byref(x0))
+        return ctypes.c_long(x0.value).value, (broke.decode() if broke else None)
+    return call
+
+
+FLOOR_GE = re.compile(r"((?:[A-Za-z_]\w*\s*,\s*)*[A-Za-z_]\w*)\s*(?:≥|>=)\s*(\d+)\b")
+FLOOR_LE = re.compile(r"\b(\d+)\s*(?:≤|<=)\s*([A-Za-z_]\w*)")
+
+
+def cap_floors(c: Column, tier: str) -> set:
+    """The ints \\cap gives a floor of at least 1 on this tier: `NAME ≥ k`, `A, B ≥ k`, `k ≤ NAME` (or >=, <=), k ≥ 1.
+    Text after `pre (T1, T2):` holds for those tiers only, up to the next `pre`; all other text holds for every tier."""
+    parts = re.split(r"\bpre\s*(\([^)]*\))?\s*:", c.cell("cap") or "")
+    scoped = [(None, parts[0])] + [(parts[i], parts[i + 1]) for i in range(1, len(parts) - 1, 2)]
+    out = set()
+    for scope, text in scoped:
+        if scope and tier not in re.split(r"[,\s]+", scope.strip("()").strip()):
+            continue
+        for m in FLOOR_GE.finditer(text):
+            if int(m.group(2)) >= 1:
+                out |= {n.strip() for n in m.group(1).split(",")}
+        for m in FLOOR_LE.finditer(text):
+            if int(m.group(1)) >= 1:
+                out.add(m.group(2))
+    return out
+
+
+def empty_lines(c: Column, tier: str, evs: list) -> list:
+    """Empty sizes. For each int parameter that a `rand` line draws only from values ≥ 1, and that \\cap gives no
+    floor of 1 on this tier (cap_floors), one more line: the first such `rand` line with that parameter set to 0,
+    min(N, 4) cases. A cell that can't take 0 fails here until its \\cap says so."""
+    ints = {p.name for p in c.sig if p.kind == "int"}
+    out, seen = [], set()
+    for i, ev in enumerate(evs):
+        m = re.match(r"rand\s+(\d+)", ev["kind"])
+        if not m:
+            continue
+        for j, d in enumerate(ev["domain"]):
+            if "∈" not in d:
+                continue
+            k, v = (s.strip() for s in d.split("∈", 1))
+            if k not in ints or k in seen or k in cap_floors(c, tier):
+                continue
+            try:
+                vals = [int(eval(x.strip(), {}, {})) for x in v.strip("{}").split(",")]
+            except Exception:  # noqa: BLE001  (a value only the law namespace knows: not a plain size)
+                continue
+            if not vals or min(vals) < 1:
+                continue
+            seen.add(k)
+            dom = list(ev["domain"])
+            dom[j] = f"{k} ∈ {{0}}"
+            out.append({"kind": f"rand {min(int(m.group(1)), 4)}", "domain": dom, "tol": ev["tol"],
+                        "line": f"empty: {k} = 0 in \\ev line {i + 1}"})
+    return out
+
+
+def run_empty(lib, c: Column, tier: str, impl: str, evs: list, ns: dict, guarded: bool = False, call_kind=None):
+    """The empty-size lines of a cell (empty_lines), run as `rand` lines: (cases, worst, failures, evidence lines)."""
+    cases, worst, fails, kinds = 0, -math.inf, [], []
+    for j, ev in enumerate(empty_lines(c, tier, evs)):
+        n, w, f = run_cell(lib, c, impl, ev, ns, seed=3000 + j, guarded=guarded, call_kind=call_kind)
+        cases, worst, fails = cases + n, max(worst, w), fails + f
+        kinds.append(ev["line"] + f"  [{n} cases]")
+    return cases, worst, fails, kinds
+
+
+def run_cell(lib, c: Column, impl: str, ev: dict, ns: dict, seed: int, guarded: bool = False, call_kind: "str | None" = None):
+    """One evidence line: returns (cases, worst excess, failures list). call_kind: the tier's kind, which picks how
+    the cell is called (cell_call); `check` always passes it. None: a plain ctypes call."""
     import numpy as np
     kind = ev["kind"]
     m = re.match(r"rand\s+(\d+)", kind)
@@ -2086,8 +2202,7 @@ def run_cell(lib, c: Column, impl: str, ev: dict, ns: dict, seed: int, guarded: 
             derived.append((k.strip(), v.strip()))
         else:
             return 0, 0.0, [f"cannot parse domain item '{d}'"]
-    fn = getattr(lib, f"ilk_{c.name}__{impl}")
-    fn.restype = ctypes.c_long if c.ret == "long" else None
+    call = cell_call(lib, f"ilk_{c.name}__{impl}", call_kind)
     laws = []
     for eq in [l.strip() for l in c.cell("law").splitlines() if l.strip()]:
         lhs, _, rhs = eq.partition("=")
@@ -2140,7 +2255,10 @@ def run_cell(lib, c: Column, impl: str, ev: dict, ns: dict, seed: int, guarded: 
             if a is not None:
                 before[k] = a.a.copy()
         viol0 = ctypes.c_long.in_dll(lib, "ilk_guard_violations").value if guarded else 0
-        ret = fn(*args)
+        ret, broke = call(args)
+        ret = ret if c.ret == "long" else None
+        if broke:
+            fails.append(f"case {case} {ints}: the cell broke the calling convention: {broke}")
         if guarded and ctypes.c_long.in_dll(lib, "ilk_guard_violations").value != viol0:
             fails.append(f"case {case} {ints}: the GPU cell wrote outside a buffer (canary)")
         lenv = dict(env)
@@ -2419,7 +2537,7 @@ def cmd_check(prog, only=None, fresh=False):
             for i, ev in enumerate(evs):
                 kind = ev["kind"]
                 if kind.startswith("rand"):
-                    n, w, f = run_cell(lib, c, tier, ev, ns, seed=1000 + i, guarded=guarded)
+                    n, w, f = run_cell(lib, c, tier, ev, ns, seed=1000 + i, guarded=guarded, call_kind=prog.tiers[tier].kind)
                     cases += n
                     worst = max(worst, w)
                     fails += f
@@ -2445,6 +2563,8 @@ def cmd_check(prog, only=None, fresh=False):
                 else:
                     fails.append(f"evidence kind '{kind.split()[0] if kind else kind}' is not one ilk check runs")
                     kinds.append(ev["line"] + "  [not run]")
+            n, w, f, k = run_empty(lib, c, tier, tier, evs, ns, guarded=guarded, call_kind=prog.tiers[tier].kind)
+            cases, worst, fails, kinds = cases + n, max(worst, w), fails + f, kinds + k
             if not cases:
                 fails.append("no evidence case ran")
             status = "fail" if fails else "pass"
