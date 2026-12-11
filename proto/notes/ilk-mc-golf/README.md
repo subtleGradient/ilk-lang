@@ -108,3 +108,15 @@ Raw scores: [results/2026-12-10-w1-haiku.jsonl](results/2026-12-10-w1-haiku.json
 - **Not settled:** h2 and h4 also have lenient readers, so spelling and leniency are confounded. One model family, three
   trials. `first try` undercounts: most agents run `./check` once before editing. Agent tokens exclude input (reading).
 - One agent of 120 (h0.twowrites.1) dumped the `.mc/` checker folder; the tasks allow it, the checker should not be there.
+
+### Wave 2 (2026-12-10): Haiku 4.5 (older, weaker), same packets
+
+Raw scores: [results/2026-12-10-w2-haiku45.jsonl](results/2026-12-10-w2-haiku45.jsonl).
+
+- 120/120 solved again. Mean agent tokens: h2 1566, h0 1878, h1 2217, h4 2286, h3 2469.
+- Extra over h2, 95% bootstrap: h0 +309 [-29, 608], h1 +650 [278, 1014], h4 +719 [196, 1224], h3 +908 [443, 1357].
+- **Holds in both waves:** h2 is cheapest, and maximal golf (h3) costs clearly more (+40%, +58%).
+- **Does not hold:** the order of the rest. h0 was worst in wave 1 and second here, not separable from h2. Don't rank
+  h0, h1 and h4 on this evidence.
+- h4 is as lenient as h2 and still cost more in both waves, which points to spelling rather than leniency. A strict h2
+  is the direct test.
