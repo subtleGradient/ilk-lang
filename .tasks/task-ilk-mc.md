@@ -2,7 +2,7 @@
 id: task-ilk-mc
 level: medium
 status: pending
-blocked_by: ["task-ilk-mc-design", "task-ilk-mc-roundtrip", "task-ilk-mc-track", "task-ilk-mc-viewer"]
+blocked_by: ["task-ilk-mc-design", "task-ilk-mc-roundtrip", "task-ilk-mc-track", "task-ilk-mc-viewer", "task-ilk-mc-source", "task-ilk-mc-author", "task-ilk-mc-golf"]
 ---
 
 # Make each cell's machine code the tracked source of truth
@@ -35,6 +35,8 @@ committed to git:
   instructions trivially here, because the listing *is* the instruction
   sequence.
 - **Later, a language server and other tool integrations.**
+
+Non-goal (user, 2026-12-09): using listings to decompile, lift or edit existing binaries or other projects. Listings are for new programs written this way. Anything we want from elsewhere is rebuilt from scratch, not lifted. The lister exists to render *our own* cells' words.
 
 Done when every non-AMX aarch64 cell has a committed listing, `ilk` refuses a
 build whose words differ from the committed listing (showing the listing

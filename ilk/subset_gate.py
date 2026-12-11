@@ -149,7 +149,9 @@ def check_source(text, scope, subset, name="<text>"):
             if "*" in attr_forbid:
                 add(t, "attribute", "attributes are not admitted (@[...])")
             continue
-        if s.startswith("#"):
+        if re.match(r"#[A-Za-z_]", s):
+            # a # command is `#` + a name (#print, #eval, #exit). `#32` (a BitVec width, as in 0xFF800000#32) and
+            # `#[...]` (an array literal) are terms, not commands.
             if listed(s, forb["commands"]):
                 add(t, "command", f"`{s}` is forbidden (every # command is)")
             continue

@@ -17,7 +17,12 @@ The tool lives in `ilk/` (`ilk/ilk.py` is the CLI and documents the format; `fla
 - Keep hardware-neutral signatures, laws, evidence, budgets, and capability limits in `spec.ilk`. Tier markers occupy an eight-character field; continuation lines start with eight spaces.
 - Name each native implementation after its column. Use an underscore prefix for shared tier code. Keep the C99 tier complete so an absent CPU override can fall back to it.
 - Share code by importing it, not by copying it. A package declares what it takes from the shared home with one header in its `spec.ilk`: `@uses common.ilk gemm softmax ...`. To tighten an imported column, add a signature-less `-- col <name>` block. That block may only add `\ev` lines and replace `\bud`. Put shared code in `common.ilk` only when it names no model, and write its sizes as arguments. A package's own data (its executable spec, golden data, binding and weights resolver) is reached only through `NAME.ilk/hooks.py`. The mechanism is UNRATIFIED; see the [ILK sharing design](proto/notes/ilk-sharing-design.md).
+- `proto/hello.ilk` is an experiment, exempt from the C99 and `spec.ilk` rules (Tom says it's okay): Lean laws, machine-code listings and binaries only. See [the hello experiment](proto/notes/ilk-mc-hello.md).
 - Treat `proto/ledger.json` as checker output. Records are keyed `<package>:<col>/<tier>@<platform>`. A passing result applies to the implementation and build identity that produced it. Regenerate evidence with `check`; publish platform binaries with `build`.
+
+## Scope
+
+ILK is for writing new programs. Decompiling, lifting or editing existing binaries, programs or other projects' code is a non-goal. Anything we want from elsewhere is rebuilt from scratch in the ILK way.
 
 ## Convention, made explicit; decide it yourself
 
@@ -29,10 +34,8 @@ The tool lives in `ilk/` (`ilk/ilk.py` is the CLI and documents the format; `fla
 ## Progressive refinement, honest labels
 
 - Start with whatever is available now, even a rough draft or random noise of the right shape, and refine it step by step toward a better fit. Accept today's state and keep improving it. Don't hold work back for perfection, and don't make a task all or nothing.
-- Never claim more than the evidence shows. Every claim uses a label from the ladder below, and each label has a minimum standard. Use the highest label actually earned, never round up, and say which labels are missing. Tool output prints the label, never a bare PASS or "done" that a reader could take as more.
-- Cells: `built` (words recorded) → `sampled` (passes its `\ev` rand lines) → `swept` (passes its exhaustive lines) → `golden` (end-to-end driver evidence) → `bounded` (symbolic check for every input up to stated sizes) → `footprint-proved` (proof of the footprint law, L1) → `proved` (proof of the functional law, L4). Proved against an unratified law is `proved (draft law)`.
-- Laws: `draft` (type-checks) → `cross-checked` (agrees with the executable reference) → `ratified vN` (passed every gate of the [ratification procedure](ilk/lean/RATIFY.md) version N).
-- Tasks: `done` means the done-criteria are met. When only part is met, record what was reached, using these labels, in Evidence, and split the rest into its own task. Don't stretch "done".
+- Never claim more than the evidence shows. Every claim uses a label from the ladder, and each label has a minimum standard. Use the highest label actually earned, never round up, and say which labels are missing. Tool output prints the label and what is missing, never a bare PASS or "done" that a reader could take as more.
+- The ladder is the data file [ilk/labels.toml](ilk/labels.toml): every rung, its minimum standard and its evidence kind. The tools read it; `ilk status PKG` prints each cell's, proof's and law's label without running anything. In one line: cells go `built` → `sampled` → `swept` → `golden` → `bounded` → `footprint-proved` → `proved` (`proved (draft law)` against an unratified law); laws go `draft` → `cross-checked` → `ratified vN` (the [ratification procedure](ilk/lean/RATIFY.md)); a task is `done` only when its done-criteria are met, otherwise record what was reached in Evidence and split the rest into its own task.
 
 ## When references disagree
 

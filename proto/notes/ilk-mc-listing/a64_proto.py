@@ -25,6 +25,9 @@ T = [
     ("b.c",     "01010100 iiiiiiiiiiiiiiiiiii 0 cccc", [("c", "C"), ("i", "B19")]),
     ("cbz",     "10110100 iiiiiiiiiiiiiiiiiii ttttt", [("t", "X"), ("i", "B19")]),
     ("ret",     "1101011001011111000000 nnnnn 00000", [("n", "X")]),
+    # hello.ilk experiment (2026-12-09, Tom says it's okay): a supervisor call, for standalone programs only. ILK cells
+    # stay syscall-free (\cap); a listing that uses svc is a program, not a cell.
+    ("svc",     "11010100000 iiiiiiiiiiiiiiii 00001", [("i", "U")]),
     ("ldr.wr",  "10111000011 mmmmm ooo S 10 nnnnn ttttt", [("t", "W"), ("n", "XS"), ("m", "X"), ("o", "U"), ("S", "U")]),
     ("str.wr",  "10111000001 mmmmm ooo S 10 nnnnn ttttt", [("t", "W"), ("n", "XS"), ("m", "X"), ("o", "U"), ("S", "U")]),
     ("ldp.d+",  "0110110011 iiiiiii aaaaa nnnnn ttttt", [("t", "D"), ("a", "D"), ("n", "XS"), ("i", "S")]),

@@ -220,6 +220,16 @@ that belongs to [task-ilk-mc-track](../../.tasks/task-ilk-mc-track.md).
   table entry, edge-value and random words through Lean's `decode` (a `#eval` in a test file, outside proof files)
   and compares the instruction and its operands with the table's fields. The `objdump` check (mnemonic family and
   registers; 0 mismatches on the 599 code words) runs beside it.
+- **Implemented (task-ilk-mc-roundtrip, 2026-12-09).** `ilk/mc/mclist.py` is the Python interpreter (and the file-format
+  convention, in its docstring). The table gained three optional keys: `arm` (Arm's encoding id or ids: all 64
+  entries have one, checked against Arm's XML by `ilk/mc/armcheck.py`), `lean` (the Lean constructor and how its
+  arguments map to table fields, for the 34 shared entries) and `where` (values a field may hold, for encodings
+  Arm's diagram leaves open that its ids fix: `ld1`/`st1`'s opcode). `ilk/mc/leancheck.py` is the cross-check: masks
+  and values against `encodings.txt` and `a64_encodings.py`'s RESTRICT, then Lean's `decode` against the table's
+  fields on generated words (`--lean`, on tosh). The prototype's table was wider than Arm's for `movz.w`, `movn.w`,
+  `movk.w` (hw bit 1) and for `ld1`/`st1`/`ld1.p`/`st1.p` (any opcode); both are fixed, so such words now render as raw
+  `.i`. The table still renders words that Arm's decode pseudocode makes UNDEFINED where the encoding diagram admits
+  them (a reserved bitmask immediate, `imm3` above 4, reserved arrangements); Lean's decoder rejects the first two.
 - **One admission adds the table row, the Lean case and both passing tests together.** It goes through the
   [admission SOP](../../ilk/lean/SUBSET.md).
 - **Rejected alternatives:**
@@ -241,3 +251,40 @@ that belongs to [task-ilk-mc-track](../../.tasks/task-ilk-mc-track.md).
 
 Only one step here needs the user: publishing the viewer's release tag to the public repository, because pushing
 is theirs. Everything else above is decided.
+
+## 11. The viewer as built (task-ilk-mc-viewer, 2026-12-09)
+
+[`ilk/mc/ilk-mc.js`](../../ilk/mc/ilk-mc.js) is the viewer: one classic script, no build step, no dependencies, no `fetch`.
+
+- **Table copy.** `file://` cannot `fetch` the TOML, so the script carries a generated JSON copy of
+  [`ilk/mc/a64.toml`](../../ilk/mc/a64.toml) between `ilk-mc:table:begin/end` markers. `python3 ilk/mc/mkjs.py`
+  regenerates it and `--check` fails on drift; [`ilk/mc/test_mc.py`](../../ilk/mc/test_mc.py) runs the check. Decided:
+  a generated copy inside the one script, not a second `.js` twin file, because a copied folder then needs only one
+  file and the CDN fallback has only one URL to serve.
+- **The TOML is seeded.** `a64.toml` did not exist yet (the roundtrip task owns it). It is seeded from the
+  prototype's 64 encodings with three viewer columns the roundtrip task keeps: `class` (colour), `asm` (the conventional
+  spelling) and optional `alias` (`COND => asm`, what `objdump` prints for `mov`/`cmp`/`lsl`/`mul`/`csetm`). A
+  `[kind.K]` table lists which pattern letters a multi-letter kind reads. The format is written at the top of the file.
+- **One interpreter, no per-instruction code.** It reads a listing line (op name, shape suffix, fields, labels as
+  byte offsets, trailing zero fields restored), packs the word from the table, and renders the hover from `asm`.
+  Filters (`{i:tgt}`, `{N:bm}`, `{i:dupT}`…) are per field *kind of computation*, not per instruction.
+- **Checked.** In node, `test_mc.js` gives the same words as the prototype assembler for the 8 cells (671 words)
+  and 3 x 5000 random decodable words; the hover mnemonic matches `objdump` on all 599 code words.
+- **What it shows.** Colour by class with legend chips that focus one class; a branch is a link to its label and a
+  label lights its branches (`back` returns); hover shows offset, hex, the conventional spelling and, for an alias,
+  the encoding's own spelling; notes and `inv`/`region` annotations inline; a registers toggle (`g` / `x6`, also
+  `xzr`, `sp`, `w10`, `v5`, remembered in `localStorage`) and an offset+hex gutter. A line the table cannot
+  spell is drawn with a wavy underline and its error in the hover; a spelling that is not the canonical one gets a
+  warning there.
+- **Load order.** The relative script is tried first. Its `onerror` appends the CDN copy, so a successful local load
+  never touches the network. The page needs no `ilk/` next to it only when the CDN copy resolves.
+- **Offline fallback.** Without the script, or with both loads failing, `<ilk-mc>` stays the static,
+  `white-space: pre` text from the prologue style. Checked in headless Chromium on tosh with its proxy on a dead
+  port: a checkout is enhanced; a copied folder is plain text (evidence in
+  [the task](../../.tasks/task-ilk-mc-viewer.md)).
+- **Pinned tag: `mc-v1`.** The prologue keeps `mc-v1` from the design. It resolves only after the user pushes that
+  tag to the public repository, once this lane is merged:
+  `git tag mc-v1 <commit containing ilk/mc/ilk-mc.js> && git push origin mc-v1`. jsDelivr caches a tag forever,
+  so a later viewer change takes a new tag (`mc-v2`) and one rewritten prologue line per listing.
+- **Not done here:** a hover for a branch target's address, side-by-side diff view, the LSP. A word the table does
+  not know shows as raw hex with no mnemonic until the roundtrip task grows the table.

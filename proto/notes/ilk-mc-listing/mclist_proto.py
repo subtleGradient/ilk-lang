@@ -142,10 +142,14 @@ def parse(path):
     for n, (a, b) in enumerate(zip(lines[:6], want), 1):
         assert a == b, f"{path}:{n}: prologue differs from the canonical one"
     assert lines[-1] == "</ilk-mc>", f"{path}:{len(lines)}: expected </ilk-mc>"
-    body = lines[6:-1]
+    # <ilk-gen use=...> ... </ilk-gen> wrap generated lines; the wrapper is provenance only and is skipped here
+    # (gen.js and `hello_exp.py gen` re-run it). Keep file line numbers for messages.
+    GEN = re.compile(r'<ilk-gen use="[a-z0-9_]+"(?: [a-z]+="[^"<>&]*")*>|</ilk-gen>')
+    numbered = [(n, l) for n, l in enumerate(lines[6:-1], 7) if not GEN.fullmatch(l)]
+    body = [l for _, l in numbered]
     # pass 1: label positions
     pos, labs = 0, {}
-    for n, l in enumerate(body, 7):
+    for n, l in numbered:
         if re.fullmatch(r"L[1-9][0-9]*:", l):
             labs[l[:-1]] = 4 * pos
         elif l.startswith("<ilk-"):
@@ -154,7 +158,7 @@ def parse(path):
             pos += 1
     words, kinds, annos = [], [], {}
     pending = []
-    for n, l in enumerate(body, 7):
+    for n, l in numbered:
         where = f"{path}:{n}"
         if re.fullmatch(r"L[1-9][0-9]*:", l):
             continue
@@ -185,7 +189,7 @@ def parse(path):
             line = f"<{tag}{(' ' + attrs) if attrs else ''}>{html.escape(text, quote=False)}</{tag}>"
             (notes_ if tag == "ilk-note" else ann_).setdefault(i, []).append(line)
     again = render(words, kinds, notes_, ann_)
-    for n, (a, b) in enumerate(zip(body, again), 7):
+    for (n, a), b in zip(numbered, again):
         assert a == b, f"{path}:{n}: not canonical: {a!r} renders as {b!r}"
     assert len(body) == len(again), f"{path}: body length differs on re-render"
     return cell, words, kinds, annos

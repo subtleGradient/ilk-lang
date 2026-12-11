@@ -61,7 +61,7 @@ L0 cage structure (ms) · L1 footprint: every load and store inside the
 regions `\cap` names, for every size (seconds) · L2 exhaustive sweeps
 (already exist) · L3 bounded symbolic equivalence · L4 full functional law.
 
-Non-goals: existing C codebases, GPU/Metal/ANE/AMX tiers, x86-64 (for now),
+Non-goals: decompiling, lifting or editing existing programs, binaries or other projects' code; everything is written new (user, 2026-12-09: rebuild from scratch instead). Also: existing C codebases, GPU/Metal/ANE/AMX tiers, x86-64 (for now),
 a complete ISA, float error-bound proofs (until a later cell earns them),
 replacing the NumPy `\law` (it stays as the executable reference).
 
