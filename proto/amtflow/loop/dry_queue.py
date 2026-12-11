@@ -16,6 +16,8 @@ for ic in ("n", "p", "p_med"):
                        pair_with=S.run_id("n", P0, 96, 0, "f64") if ic == "p_med" else None, why="dry run"))
 q.append(plan.item("gate", "n", P0, 96, 0, variant="f64+chaos", control="chaos", precision="float64", stage="S0",
                    pair_with=S.run_id("n", P0, 96, 0, "f64"), why="dry run: chaos twin on its partner's host"))
+for ic in ("n", "p"):                                     # and on the GPU (lock), when the GPUs are free
+    q.append(plan.item("gate", ic, P0, 96, 1, stage="S0", why="dry run on the GPU"))
 for i, x in enumerate(q):
     x["horizon_tau0"], x["prio"], x["host"] = 0.5, i, None
 Path(sys.argv[1]).write_text(json.dumps(q, indent=1))
