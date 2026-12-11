@@ -1,182 +1,164 @@
-# amtflow: razors, the collider and replay
+# amtflow: razors, the collider and what we keep
 
-Drafted 2026-12-11, UNRATIFIED. Nothing here has been run. It extends [SHATTER-PLAN.md](SHATTER-PLAN.md) with the user's additions: search by slicing, a collider that does not presume what a particle looks like, and recordings that can be replayed. The axioms, axes L1–L11, scorecard, knob rule and holdout rule of that plan are unchanged. Estimates are marked.
+Drafted 2026-12-11, UNRATIFIED; rewritten the same day after the user's corrections. Nothing here has been run. It extends [SHATTER-PLAN.md](SHATTER-PLAN.md): the axioms, axes L1–L11, scorecard, knob rule and holdout rule there stand. Where the two differ on order or on what counts as evidence, this file wins. Estimates are marked.
 
-The user's words: "we're building a simulated particle accelerator without first defining what a particle looks like … create all kinds of differently shaped cavitation patterns and smash them into each other … Somewhere in the latent space is a simple formula for a fluid that has all the properties we expect. We just need to slice away every part of the latent space that does not contain it."
+The user's rules, in their words:
 
-## 1. The search as slicing
+- "We want all of the zoo of cavitation patterns to fall out of the fluid formula and collisions naturally, without pre-programming any expected shapes or patterns."
+- "We need to tweak the properties and behaviour or rules for the fluid and the simulation engine until the patterns we're looking for begin to happen, or we run out of time and energy without finding anything."
+- "If we record every single run we'll run out of space. So compress or optimize them, and at some point throw away the ones that are least educational."
+- "At any given point, the time and energy we expend should maximize the rate of learning per wall-clock minute."
 
-**The hyperblob** is every (variant, starting state): a variant is one choice on each axis L1–L11; a starting state is a shape from the zoo of §2 with its size, circulation and speed. Our universe's fluid, if it is in there, is one small region.
+## 1. No planted shapes
 
-**A razor** is a cheap yes/no test of a variant. It asks for something any viable fluid must do. A "no" kills that variant and, through a kill rule, the region around it. Three rules from hyperslice govern them:
+Two kinds of run, never mixed:
 
-- **Disconfirm.** Razors only kill. A pass means "not dead yet".
-- **Repeatable.** A kill has to reproduce at a second seed and a second grid before it enters the map. A pass that depends on a numerical choice is a kill of the pass, as with the face rule in [CAVITY-RESULTS.md](CAVITY-RESULTS.md).
-- **Inverted.** Each razor is also run where the answer is known to be the other one (a planted control), so that a razor that cannot say "no" is caught.
+| | Evidence run | Check run |
+|---|---|---|
+| Starts from | a generic flow of §2: no void, no ring, no knot, no particle-like structure | anything, including a planted hollow vortex, ring, trefoil or one of his knots |
+| Label | `evidence` | `planted` |
+| May | kill a variant, support a species, score a target | check an instrument against a known answer; give the scheduler a prior |
+| May not | — | enter the razor map as a kill, count toward recurrence, or score any target |
 
-**Every pass mark is written before the razor runs.** R0–R9 go into `SHATTER-PREREG.md` before it is frozen; later razors are added by amendment before their first run.
+The label is in `run.json` and every table row, and the map builder refuses `planted` rows, as it refuses SYNTHETIC ones. The 1D line runs of SHATTER-PLAN (a hollow vortex handed to the medium) are therefore **probes**: they order the queue and test the detector, and decide nothing.
 
-### Choosing the next razor: twenty questions, not a grid scan
+**The only knobs** are the fluid's laws (L1–L11) and the engine's numerics (N axes: grid, reconstruction and limiter, the density floor of a void, the step rule, each with a declared range). A result that needs one particular value on an N axis is `engine-dependent`: reported, never a species, never at a gate. Initial conditions are not knobs: they are the declared ensemble below, never tuned toward a target.
 
-Variants are held as a seeded sample of the space (2000 to start) plus kill rules.
+**Genericity is checked, not asserted.** At t = 0 the structure detector must find nothing in an evidence run: no void, no closed vortex tube above the ensemble's own noise level, and in 3D no vortex line that is knotted or linked beyond the count expected for a random field of that spectrum.
 
-1. For each candidate razor, estimate p, the share of surviving variants it would pass: from a paper argument, or from a pilot on 32 survivors drawn at random.
-2. Its value is the information per unit cost: H(p)/c, with H(p) = −p log₂p − (1 − p) log₂(1 − p) and c the measured cost of one test. A razor near p = ½ and cheap comes first. A razor with unmet prerequisites (a ring test for a variant that holds no line) is not a candidate.
-3. Run the best one on all survivors. Fit a kill rule in axis terms ("L3 = T with L4 = never is dead"), by a shallow decision tree on the axis values.
-4. Check the rule on 20 fresh variants drawn from the region it claims: all must die, or the rule is narrowed.
-5. Update the map and choose again.
+## 2. The generic ensemble
 
-### The map
+Fixed in the preregistration before any evidence run. A cell is (family, Mach number, scale, symmetry class); a run is a cell plus a seed.
 
-`report/razor-map.json` and `razor-map.md`, rebuilt after every razor:
+| Family | Initial flow | Parameters |
+|---|---|---|
+| G1 random swirl | smooth solenoidal field, random phases, spectrum E(k) ∝ k⁴ exp(−2k²/k₀²), zero net momentum | in 3D: helical content 0, or +1 and −1 in equal halves of the box (zero net) |
+| G2 random compression | the same spectrum as a potential flow; and half-and-half with G1 | |
+| G3 colliding jets | two opposed jets of Gaussian profile, head on or offset by ½ or 1 width | noise 1e-3 |
+| G4 impact | two slabs of medium meeting at ±M, interface perturbed by noise | |
+| G5 shear layer | tanh profile with speed difference M·c, noise 1e-3 (his Tresca roll-up, CM l.169–189, without the vortex put in) | |
+| G6 pressure pulse | a Gaussian over- or under-pressure, ΔP/P_c ∈ {±0.3, ±1, ±3}; planar, cylindrical, spherical; and two pulses crossing | |
+| G7 starting jet | an impulsive jet into still medium | stroke over width ∈ {2, 4, 8} |
+| G8 long decay | G1 or G2 run on until nothing more happens | |
 
-| Field | Content |
-|---|---|
-| razor | id, question, pass mark, preregistration or amendment that fixed it |
-| tested | variants tested, grids, seeds, cost |
-| killed | count, the kill rule in axis terms, the validation sample, links to the evidence runs |
-| survivors | the list, always current |
-| finding | `splits`, `kills nothing`, `kills everything` |
+- **Mach number** M = rms or closing speed over c: 0.1, 0.3, 0.6, 0.9, 1.2. Shocks and compressibility are in; nothing in a fluid forbids exceeding its own signal speed, so 1.2 is run and labelled.
+- **Scale** of the flow over the medium's own length c t_r: 0.01, 0.1, 1, 10, 100. This is how one law is tested in both the proton's regime and the electron's.
+- **Symmetry class**, labelled: 2D planar; axisymmetric (jets, pulses and impacts on an axis); 3D.
+- **Seeds** come in blocks of 8, logged in a seed ledger. Block 0 is for development. A law tweak adopted because a wanted pattern appeared is **re-judged on the next unused block**, which it has never seen; the tweak stands only if the pattern recurs there. Holdout blocks are drawn at gates only.
 
-Nothing is tested twice: before a run, the driver looks the variant up in the kill rules.
+A new family needs an amendment and must pass the genericity check.
 
-**Walls.** A razor that kills nothing is a finding: every surviving fluid does that thing, so it is robust, and the razor is retired. A razor that kills everything is an **unsliceable wall**: no choice on the declared axes can do it. That points to a missing axis. It is recorded in `walls.md` as a candidate extra ingredient, with the smallest change that would let anything pass, worked out on paper, and it goes to the user: the ingredient may be outside "his formulas, slightly tweaked". The search continues past a wall with the target marked unmet, unless the wall is R1 or R4.
+## 3. The collider: what the medium makes, and what that makes
 
-### The first ten razors
+Nothing is seeded. Structures are whatever the detector finds in evidence runs after the medium has been pushed past its breaking point.
 
-In the order the information rule gives from today's estimates. It will be re-ranked after each one.
+**Detection** (instrument; its known-answer tests use `planted` runs): every connected void, the shattered region around it, vortex lines and tubes. Per structure: genus, knot type and linking; size as Γ/2πc over c t_r, and aspect; circulations around and along; handedness (sign of helicity in its shattered region); charge as his winding number, read as that sign in whole units; energy, impulse, angular impulse; birth, death, merger and split times.
 
-| # | Razor | Stage, cost | Pass mark (draft) | What a "no" kills |
-|---|---|---|---|---|
-| R0 | Is there a steady state with no dissipation at all? | paper, none | a steady hollow vortex exists whose medium carries no stress wherever it shears | every L3 × L5 choice that leaves viscosity or a relaxing stress acting on the swirl: life about Γ/(4π²ν) turns at best |
-| R1 | Does it hold anything? | 1D, minutes | some hollow line cavity, at some size and Γ, persists by the global test of SHATTER-PLAN §3 | variants that hold nothing. **If all die: stop** |
-| R2 | Does the hold survive attack? | 1D, minutes | the same result under all three face rules, at two grids, with ±10 % on every continuous axis value | survivors that are an artefact of a numerical rule or of a fine-tuned value |
-| R3 | Is the whole structure steady, or only the wall? | 1D, longer runs | the outer edge of the shattered region and the total angular momentum inside it drift no faster than the ideal-fluid floor | sheaths that erode from outside while the wall still reads full spin |
-| R4 | Two sizes, one law? | 1D | an electron-sized cavity (137 c t_r) and a proton-sized one (0.075 c t_r) both persist | variants that hold one regime only. **If all die: stop** |
-| R5 | Does a void without spin collapse? | 1D, seconds | collapse within twice the Rayleigh time | variants that keep spinless bubbles: a universe full of inert junk (he says they collapse, CM l.223, l.1064) |
-| R6 | Does anything select a circulation or a size? | 1D | over Γ × {¼ … 4} and sizes over four decades, at least one case fails between two that persist | variants where every Γ and size persists equally. **Expected wall:** a fluid has no ħ. If it is one, record it and go on with Q1 and Z1 unmet |
-| R7 | No free energy in a hard collision? | 2D, minutes | two hollow pairs head on at closing speed 0.5c: energy, momentum and circulation books close to 1 % | laws that make energy when the medium heals under load (as S and Q did, CA-2) |
-| R8 | Does a closed ring hold? | axisymmetric | a toroidal void persists at two aspect ratios | variants whose shattered sheath does not fit inside a loop (the CA-5 question) |
-| R9 | Is handedness held and conserved? | axisymmetric | a ring with swirl persists equally in both mirror forms; in head-on collisions net handedness is unchanged and new voids appear in opposite pairs | variants with no chiral structure (no charge or spin is then possible), and variants that do not conserve it |
+**Collisions**, cheapest first:
 
-From R10 on the razors come from the collider: do any debris recur (§2); do they recur in mirror pairs only; does the recurring set contain exactly two stable unknotted handed species and their mirrors.
+1. **Natural.** In G1, G2 and G8 the structures the medium made meet by themselves. Collisions are mined from the event log at no extra cost.
+2. **Flow on flow.** G3, G4 and G6 are collisions of generic flows at up to M = 1.2.
+3. **Box on box.** Two stored states that each hold emergent structures are set side by side and given opposite uniform velocities, as two slabs in G4. Nothing is cut out or placed; the provenance names both source runs. This is the accelerator: closing speeds from 0.2c to 1.2c, head on and offset.
 
-## 2. The collider
+Order: 2D planar (minutes per run, estimate), then axisymmetric, then 3D.
 
-Run on variants that survive R0–R7, at most 8 at a time, chosen by m − k, plus 2 planted variants that are known dead.
+**Books.** Energy (kinetic, compression, elastic, dissipated, radiated through the boundary), momentum, angular momentum, circulation, helicity, net handedness, before and after. A run whose books do not close to 1 % is void.
 
-### The zoo
+**Recurrence is the evidence.** Structures and debris are clustered in dimensionless features. A cluster is a **candidate species** only if it appears in at least 3 evidence runs from at least 2 families, at 2 or more Mach numbers, in 2 seed blocks, at two grids and two settings of each N axis, with features within 5 %, and persists by the global test of SHATTER-PLAN §3. Things seen once are noise. The scorecard is scored on species only; E1 and P1 read "a persistent unknotted species" and "a persistent knotted species".
 
-Shapes are added one at a time, each as different as possible from all the others, then sliced. Heads is the barer side, tails the one with more structure.
+**The observed zoo.** The catalogue of species is sliced after the fact, hyperslice-jr fashion (spinning or not, closed or open, handed or not, knotted or not, one scale or the other), and its empty cells are listed: each is a prediction of what the ensemble should be able to make, or a wall.
 
-| Slice | Heads | Tails | Heads examples | Tails examples |
-|---|---|---|---|---|
-| circulation | none | threaded | Z01 spinless bubble; Z14 flat void sheet | Z03 hollow line |
-| closure | open, reaches the boundary | closed | Z03 line; Z15 hollow jet | Z06 ring |
-| count | one | several | Z06 ring | Z04 co-rotating pair; Z05 dipole; Z19 cloud of small bubbles |
-| impulse | at rest | self-propelled | Z04; Z10 linked rings | Z05 dipole; Z06 ring |
-| aspect | thin (R/a = 10) | fat (R/a = 1.5) | Z06 | Z07 fat ring |
-| swirl | none, achiral | swirling, handed | Z06 | Z08± ring with swirl |
-| linking | unlinked | linked | Z09 two coaxial rings | Z10± Hopf link; Z17 ring threaded by a line |
-| knotting | unknotted | knotted | Z16 twisted unknot (his meson curve) | Z11± trefoil; Z13 (2,5) knot |
-| handedness of a knot | its own mirror image | not | Z12 figure-eight knot | Z11± trefoil |
-| mirror partners | same hand | opposite hands | Z08+ with Z08+ | Z08+ with Z08− |
+**Planted controls of the pipeline** (labelled `planted`, never evidence): a ring and a trefoil must be classified as such; random debris fed to the clustering gives the false-species rate; a variant that never breaks must yield no species; the same run turned on the grid and mirrored must yield the same species, mirrored.
 
-Every shape is built at the wall speed its variant gives (c under the base law), in two sizes. Z12, a knot that is its own mirror image, and Z16, a twisted unknot, separate "knotted" from "handed" from "writhed".
+## 4. Razors on evidence
 
-### The smash
+Rules as before: razors only kill; a kill must reproduce at a second seed block and a second grid; every pass mark is written before the razor runs (the first ten in `SHATTER-PREREG.md`, later ones by amendment). The map (`report/razor-map.json`, `.md`) records per razor the pass mark, the variants tested, the kill rule in axis terms, its validation sample of 20 fresh variants, the evidence runs and the current survivors. A razor that kills nothing is retired as a finding. One that kills everything is an **unsliceable wall**: it goes to `walls.md` as a candidate missing ingredient, with the smallest change that would let anything pass, and to the user.
 
-- **Speeds.** Self-propelled shapes already move fast when the wall is at c: a hollow dipole of spacing d moves at c·a/d (0.25c to 0.48c for d/a = 4 to 2.1), a fat ring at about 0.5c. Closing speeds of 0.5c to 1c need nothing added. For more, a short kick before t = 0 (a body force on the region, logged as preparation, off during the collision) takes a projectile to 0.9c and 1.2c. Nothing in a fluid forbids passing its own signal speed, so the supersonic case is run and labelled.
-- **Geometry.** Head on; offset by ½ and 1 projectile widths; a miss at 2 widths as a control (both must come out unchanged). In 3D also crossed at 90°.
-- **Cheapest first.** C1: 2D cross-sections (hollow vortices and dipoles; seconds to minutes each). C2: axisymmetric head-on rings, with and without swirl. C3: 3D, for offsets, links and knots.
-
-### What comes out
-
-At fixed times after the collision, every connected void is measured: knot type and linking; size as Γ/2πc and aspect; circulations around and along the tube; handedness (sign of helicity in its shattered region); charge as his winding number, read as that sign in whole units; energy, impulse, angular impulse; and whether it persists.
-
-**Books.** Energy (kinetic, compression, elastic, lost to dissipation, radiated through the boundary), momentum, angular momentum, circulation, helicity or linking, and net handedness, before and after. A run whose books do not close to 1 % is void.
-
-**Recurrence is the evidence.** Debris are clustered in dimensionless features (aspect, swirl ratio, knot type, handedness, size over c t_r). A cluster is a **candidate species** only if it appears in at least 3 collisions whose inputs come from at least 2 different zoo slices, at 2 or more speeds, with features within 5 %, at two grids, and persists. Debris seen once are noise. Species, however found and whatever their shape, are what the scorecard scores: E1 and P1 of SHATTER-PLAN read "a persistent unknotted species" and "a persistent knotted species", with the shape recorded and not required.
-
-**Planted controls.**
-
-| Control | Must give |
-|---|---|
-| a variant that holds nothing (failed R1) | no recurring debris |
-| random debris of the same count fed to the clustering | the false-species rate; real species must exceed it |
-| an ideal-fluid variant with a hollow pair, whose outcome is known | recovered as a species: the pipeline can say yes |
-| the same collision turned relative to the grid, and mirrored | the same species, mirrored |
-| a miss | both shapes unchanged |
-
-### The first batch (C1, 2D)
-
-Per variant (8 survivors and 2 planted): seven collisions at three closing speeds (0.5c, 0.8c, 0.96c, from d/a = 4, 2.5, 2.1), 21 runs.
-
-1. dipole on dipole, head on (mirror-symmetric);
-2. the same, offset by ½ width;
-3. the same, offset by 1 width;
-4. dipole on a single hollow vortex of + sense;
-5. dipole on a single hollow vortex of − sense (the mirror of 4: must mirror);
-6. dipole on a spinless void;
-7. large dipole on small dipole (sizes 2:1), head on.
-
-210 runs, minutes each (estimate), survey tier. It answers R7, gives the first recurrence table, and exercises every control before anything costly is built.
-
-## 3. Replay
-
-Every run can be re-simulated exactly from its own files and re-drawn without re-running. Storage is [amtstream](../amtstream/README.md) as it is: no format change.
-
-| Record | Kind | Content | Survey tier | Keeper tier |
-|---|---|---|---|---|
-| `ckpt` | field, lossless (`raw` for float64, `f32` for float32) | the full solver state | 4 per run | 20 per run |
-| `amt` | field, f16 | ρ, u (3), ω (3), α_s², shattered flag, p: with `alpha` and `t_planck` in `run.json` his tensor Û is rebuilt as in [REPORT-SHAPE.md](REPORT-SHAPE.md) §3.4 | 200 frames at half grid (3D: 100 at 128³) | 400 at full grid (3D: 300 at 128³, and full grid cropped around the voids) |
-| `stress` | field, f16 | the Maxwell stress components | every 4th `amt` frame | every `amt` frame |
-| `void`, `shattered` | polylines in 2D and (ρ, z): the boundary curves, with wall speed and normal speed per vertex. In 3D: `void_phi`, a field giving distance to the void surface in a cropped band | every `amt` frame | the same |
-| `vortex` | polylines: vortex lines and void core lines with circulation and handedness | every `amt` frame | the same |
-| `tracers` | particles with stable ids | every `amt` frame | every frame, 4× as many |
-| `diag` | scalars: the books, void count, extreme values | 1000 per run | the same |
-| `debris`, `replay_check`, `tripwire` | event | per-void measurements; the check below; aborts | on occurrence | the same |
-
-A run starts as survey. It is promoted to keeper, and re-run from its first checkpoint at keeper cadence, when its debris join a candidate species or it decides a razor.
-
-**"Replayable" is a check the runner performs before it writes the run's `end` record:**
-
-1. `run.json` holds everything that determines the run: commit, upstream revision, variant (all axis values), shape and its numbers, seed, grid, step rule, device, precision, and the determinism settings.
-2. Round trip: load the last-but-one checkpoint from disk, re-simulate to the last, compare. `exact` if the state hashes are equal (required on CPU in float64); `close` if the largest relative difference is under 1e-6 (allowed on a GPU that cannot be made deterministic); otherwise `no`.
-3. `amtstream verify` passes, and every record the tier requires is present at its cadence.
-4. One frame decodes from the first and the last `amt` record.
-
-The result is the `replay_check` event. A run marked `no` cannot be a keeper or decide a razor. Any stretch is re-simulated from the nearest checkpoint before it.
-
-**Storage budget** (estimates; tosh has 665 GB free and cake 28 GB, measured 2026-12-11; the other campaign is still writing):
-
-| Run type | Per run | Runs | Total |
+| # | Razor, on the generic ensemble | Stage | A "no" kills |
 |---|---|---|---|
-| 1D razor runs (float64, 3 checkpoints, 16 profiles) | 2 MB | 20 000 | 40 GB |
-| 2D survey (1024², 8 fields) | 0.25 GB | 300 | 75 GB |
-| 2D keeper | 2 GB | 20 | 40 GB |
-| axisymmetric survey (1024 × 512) | 0.2 GB | 300 | 60 GB |
-| axisymmetric keeper | 3 GB | 20 | 60 GB |
-| 3D survey (256³, 3 checkpoints of 0.8 GB) | 4 GB | 15 | 60 GB |
-| 3D keeper (384³, 8 checkpoints of 2.7 GB) | 35 GB | 2 | 70 GB |
-| **cap** | | | **405 GB on tosh** |
+| E1 | Does the medium break at all, anywhere in the ensemble, without the run blowing up? | 2D | variants that never open a void up to M = 1.2, and variants that break everywhere. **All dead: stop** |
+| E2 | Do the books close through breaking and healing? | 2D | laws that make energy |
+| E3 | Does any void outlive the flow that made it? | 2D | variants where every void closes within a few Rayleigh times. **All dead: stop** |
+| E4 | Are the survivors the spinning ones? | 2D | variants that keep spinless voids (inert junk), or keep nothing with spin |
+| E5 | Do the survivors come in kinds? A histogram of Γ and size with gaps, the same across families | 2D | variants whose survivors form a continuum. **Expected wall:** a fluid has no ħ |
+| E6 | Is net handedness conserved, with new structures born in opposite pairs? | 2D | variants that do not conserve it |
+| E7 | Two scales, one law: do structures persist both far below and far above c t_r? | 2D | variants that hold one regime only |
+| E8 | Do closed voids form and persist? | axisymmetric, 3D | variants that make only open lines |
+| E9 | Do handed closed structures form in both hands and persist equally? | 3D | variants with no chiral species: no charge or spin is possible |
+| E10 | Do box-on-box collisions give recurring debris, in mirror pairs? | 2D up | variants whose species do not survive or recur under impact |
 
-cake keeps at most 10 GB: it ships each finished run to tosh, verifies the hashes and prunes. When the projection passes the cap, the runner thins in this order: survey checkpoints to first and last; `amt` cadence halved; `stress` dropped from survey runs. It never drops `diag`, events, `run.json` or the last checkpoint.
+The paper bound R0 and the planted 1D probes R1–R6 of the earlier draft remain as priors for the scheduler.
 
-**The replay tool** is a later task: `amtstream.js` for reading, the wallchart's shared renderer (`proto/clebsch/wallchart/trefoilgl.client.js`) for tubes and lines, a time scrubber, and re-simulation of a chosen stretch on tosh from its checkpoint. What it needs from the recordings is fixed by the table above.
+## 5. The scheduler: learning per wall-clock minute
 
-## 4. How this fits the order
+The loop always runs the candidate with the highest expected information per minute of the host that is free.
 
-| SHATTER-PLAN stage | Becomes |
+**The belief, kept cheaply.** For each razor, a logistic model of p(pass) on the one-hot axis values, the ensemble cell, and the outcomes of probes and coarser runs of the same variant. It is refitted after every run, in milliseconds, on the sampled variants (2000 to start, more drawn as regions empty).
+
+**A candidate** is (variant, cell, seed, stage, grid). Its value is
+
+    H(p̂) × n / ĉ
+
+- H(p̂) = −p̂ log₂p̂ − (1 − p̂) log₂(1 − p̂): how uncertain its razor's outcome is;
+- n: how many undecided sampled variants lie within one axis change of it, so one result informs a region;
+- ĉ: expected minutes on that host, from a table by stage, grid and Mach number that is updated with measured times, and including the chance of an early stop.
+
+**Cheap first, by construction.** The cheapest stage that can answer a razor is the only one offered for it. A coarse grid is a probe for the fine one. A run stops the moment its razor is decided (no void by the time the flow has decayed below the breaking level; every void gone).
+
+**Honest about its own model.** One tenth of each host's time goes to candidates drawn uniformly at random, including variants the model or a probe calls dead. They measure the model's calibration. If outcomes predicted at 95 % are wrong more than 15 % of the time, the random share doubles until it recovers. A planted probe that mispredicts evidence is dropped as a prior.
+
+**Both hosts full.** One queue on tosh, with claims as in the existing loop. Each host takes the best candidate it can run: tosh one GPU job and six CPU jobs; cake one GPU job, eight CPU jobs, float64 references. Analysis and detection run on spare cores. If the best candidates wait on a solver not yet built, hosts take confirmations (second grid, second seed block) and random candidates. Nothing heavy on gold.
+
+**The rate.** Learning is measured as the fall in the map's entropy (the summed H(p̂) over razors and sampled variants) per wall-clock minute, with new outcome classes per hour beside it, over a window of 2 hours or 200 runs.
+
+**Diminishing returns.** When the rate falls below a fifth of its running peak, or 300 runs in a row change no kill rule and add no outcome class, the loop changes axis, in this order:
+
+1. move the survivors up a stage (2D, axisymmetric, 3D);
+2. widen a declared range, or open the next N axis, by amendment;
+3. take up a wall's candidate ingredient, if the user has allowed it;
+4. stop, and report the map, the walls and the survivors.
+
+A total budget in host-days is set at launch; reaching it is also a stop.
+
+## 6. What we keep
+
+**Every run is a recipe first.** `run.json` holds the commit, upstream revision, variant, cell, seed, generator and solver versions, numerics, device and precision, and its own sha256. A **determinism check** on each build and host re-runs one short recipe twice: `exact` (equal state hashes; required on CPU in float64) or `close` (GPU: largest relative difference under 1e-6, and the same event log). A discarded run can therefore be regenerated; a host that is only `close` regenerates the same events, not the same bits.
+
+| Tier | Kept for | Content | Size (estimates) |
+|---|---|---|---|
+| T0 recipe | every run, for good | recipe; `diag` scalars and books; event log (births, deaths, mergers, collisions, stops); the detected-structure table | 0.2 MB |
+| T1 summary | most runs | downsampled fields in q16 (ρ, speed, vorticity, α_s², shattered flag) at 128² or 64³, up to 64 frames; void and shattered-region boundaries (curves as `polylines`; 3D surfaces as meshes); vortex lines; tracers | 2D 5 MB; 3D 40 MB |
+| T2 replayable | runs flagged by the rule below | lossless checkpoints from which any stretch re-simulates; full-grid `amt` fields (from which his tensor is rebuilt, [REPORT-SHAPE.md](REPORT-SHAPE.md) §3.4) and the Maxwell stress at full cadence | 2D 2 GB; axisymmetric 3 GB; 3D 35 GB |
+
+Storage is [amtstream](../amtstream/README.md). 3D surfaces need one small addition to it, a `mesh` kind (vertices, faces, per-vertex attributes); until then a cropped distance field stands in. T2 is not saved speculatively: a flagged run is regenerated from its recipe at T2.
+
+**Flagged for T2** if any holds: it contains a structure of a class with fewer than 3 T2 examples; it is cited by a kill rule (two per rule: a kill and the nearest survivor); it is gate evidence or on a holdout seed block; it holds a collision of emergent structures whose debris are of a new or recurring class (at most 5 per class pair); its books fail without explanation (at most 20, for debugging).
+
+**Least educational** is ranked by surprise per gigabyte: −log₂ of the probability the scheduler's model gave the run's outcome before it ran, divided by its size. Lowest goes first, T2 to T1 and T1 to T0, when a tier passes 85 % of its cap. In practice that means: outcomes the model already knew; runs dead early beyond the first few per kill rule; and runs with a stored neighbour of the same outcome class one axis change away in the same cell.
+
+**Never evicted:** the only stored example of an outcome class at its tier; evidence cited by a razor or a gate; runs on fresh or holdout seed blocks used for a judgement; the current build's control runs. T0 is never evicted. Every eviction is logged with the recipe hash.
+
+**Budgets** (tosh about 740 GB free by the orchestrator's figure, 665 GB by ours this afternoon; cake 28–40 GB):
+
+| Tier | tosh | cake |
+|---|---|---|
+| T0 | 20 GB (100 000 runs) | shipped |
+| T1 | 130 GB (about 20 000 runs in 2D, 800 in 3D) | 5 GB working |
+| T2 | 250 GB (about 40 in 2D, 20 axisymmetric, 3 in 3D) | 5 GB working |
+| **cap** | **400 GB** | **10 GB** |
+
+cake ships each finished run to tosh, verifies the hashes and prunes.
+
+**The replay tool** is a later task: `amtstream.js` for reading, the wallchart's shared renderer (`proto/clebsch/wallchart/trefoilgl.client.js`) for tubes, lines and meshes, a time scrubber, and regeneration of a chosen stretch on tosh from its recipe or checkpoint.
+
+## 7. How this fits the order
+
+| SHATTER-PLAN | Now |
 |---|---|
-| S0 paper | R0, and the pass marks of R1–R9 |
-| S1 line sweep | R1–R6, chosen adaptively instead of swept. The 1D sample is the same |
-| go/no-go after the sweep | stop if R1 or R4 kills everything; R6 as a wall does not stop it |
-| S2 ring | R8, R9, then collider stage C2 on the survivors |
-| (new, beside the building of S2's solver) | R7 and collider stage C1 in 2D |
-| S3 knots | collider stage C3; knots enter as zoo shapes and as debris, not as his trefoil put in |
-| S4 creation | part of the collider: smooth flows with no void are zoo entries of the "none" kind |
+| S0 paper | a prior, and the pass marks of E1–E10 |
+| S1 line sweep | planted probes for the scheduler and the instruments; decides nothing |
+| go/no-go after the sweep | stop if E1 or E3 kills everything; E5 as a wall does not stop it |
+| S2 ring, S3 knots | rings and knots are not put in. E8 and E9 ask whether the medium makes them. The planted versions check the detector |
+| S4 creation | this is now the main line: §2–§4 above |
 
-The knob rule and the holdout gate are unchanged. Kill rules count nothing against a variant; only axes moved off his values are knobs. Holdout targets are evaluated on candidate species at a gate, once, by the orchestrator.
-
-**Stops.** The slicing stops when no candidate razor has value above a tenth of the best so far, or when one survivor region remains that the declared razors cannot split. Then the survivors, the map and the walls are the report.
+The knob rule and the holdout gate are unchanged, with the fresh-seed rule of §2 added. Kill rules are not knobs; axes moved off his values are.

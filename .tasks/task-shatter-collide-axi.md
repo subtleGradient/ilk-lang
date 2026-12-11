@@ -2,11 +2,11 @@
 id: task-shatter-collide-axi
 level: low
 status: pending
-blocked_by: ["task-shatter-axi", "task-shatter-debris", "task-shatter-ring"]
+blocked_by: ["task-shatter-axi", "task-shatter-debris"]
 ---
 
-# Collider C2: head-on rings
+# Evidence on an axis: jets, pulses, impacts; box on box
 
-Rings thin and fat, with and without swirl, same and opposite hands, at closing speeds from 0.5c to supersonic, on variants that pass R8. Razor R9 and the recurrence test, with the books and controls.
+Families G3, G4, G6 and G7 with axial symmetry on the surviving variants: razor E8 (do closed voids form and persist?). Then box-on-box collisions of stored states that hold emergent structures, at closing speeds 0.2c to 1.2c: razor E10.
 
-Done when R9 is decided per variant and the species table is updated.
+Done when E8 and E10 are decided per variant and the species table is updated.

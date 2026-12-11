@@ -2,7 +2,7 @@
 id: task-shatter-create-axi
 level: low
 status: pending
-blocked_by: ["task-shatter-axi", "task-shatter-sweep1d", "task-cavity-events"]
+blocked_by: ["task-shatter-collide-axi", "task-cavity-events"]
 ---
 
 # S4a: creation in axisymmetric flows
@@ -12,3 +12,5 @@ With one kept variant: two jets or two rings head on, a converging compression p
 Done when the events are classified against X1 and the controls hold.
 
 Per [COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md) §4 these flows are zoo entries of the collider (starts with no void); run them with its debris classification and books.
+
+Corrected by [COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md): this is now the main line and is carried by [task-shatter-collide-axi](task-shatter-collide-axi.md), with the declared ensemble and no other starts. Close this task with that one.

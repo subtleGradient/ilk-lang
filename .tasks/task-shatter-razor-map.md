@@ -2,11 +2,11 @@
 id: task-shatter-razor-map
 level: low
 status: pending
-blocked_by: ["task-shatter-collider-plan", "task-shatter-radial"]
+blocked_by: ["task-shatter-collider-plan", "task-shatter-planar"]
 ---
 
-# The razor driver and its map
+# The scheduler and the razor map
 
-The chooser of [COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md) §1 (pilot of 32, information per cost, prerequisites), kill rules as shallow trees on axis values with a 20-variant validation, the lookup that stops a killed variant being run again, and `report/razor-map.json`, `razor-map.md` and `walls.md`. Self-test on a toy space with a planted answer: the driver must find it in fewer tests than a grid scan, and must report a wall when a planted razor kills everything.
+[COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md) §4–5. The belief (a logistic model per razor on axis values, cell and probe outcomes), the value H(p̂) × n / ĉ with a measured cost table and early stops, the one-tenth random share with its calibration test, one queue for both hosts, the learning rate and the diminishing-returns rule with its four changes of axis. The map: kill rules in axis terms with a 20-variant validation, survivors, `walls.md`; it refuses `planted` and SYNTHETIC rows. Self-test on a toy space with a planted answer: the scheduler must reach it in fewer host-minutes than a grid scan, must report a wall when a razor kills everything, and must stop on diminishing returns.
 
-Done when the self-test passes and the driver has run R1 on the 1D sample.
+Done when the self-test passes and a dry cycle has run on both hosts.

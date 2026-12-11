@@ -2,9 +2,9 @@
 id: task-shatter-replay
 level: medium
 status: pending
-blocked_by: ["task-shatter-record", "task-shatter-replay-tool"]
+blocked_by: ["task-shatter-record", "task-shatter-store", "task-shatter-replay-tool"]
 ---
 
-# Replay: every run re-simulable and re-drawable from its files
+# What we keep: recipes, tiers, eviction and replay
 
-[COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md) §3. Done when every runner performs the replayable check and one keeper run has been replayed in the tool.
+[COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md) §6. Done when every run is a checked recipe, the store evicts by its rule within its caps, and one flagged run has been replayed in the tool.

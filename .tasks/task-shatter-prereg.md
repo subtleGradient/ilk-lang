@@ -12,3 +12,5 @@ blocked_by: ["task-shatter-plan", "task-shatter-ledger", "task-shatter-paper"]
 Done when the hash is recorded and no sweep run exists.
 
 Added by [COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md): the pass marks of razors R0–R9, the recurrence rule and its controls, and the replayable check are frozen in the same file.
+
+Corrected by [COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md): freeze also the generic ensemble and its genericity check, the `evidence` and `planted` labels, the fresh-seed rule, the N axes, razors E1–E10 in place of R0–R9, the flag and eviction rules, and the scheduler's stop rules.

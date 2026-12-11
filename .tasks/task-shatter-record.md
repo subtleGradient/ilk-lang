@@ -5,8 +5,8 @@ status: pending
 blocked_by: ["task-shatter-collider-plan"]
 ---
 
-# Recording profile and the replayable check
+# Recipes and the determinism check
 
-The record set, tiers and cadences of [COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md) §3 as one module every runner uses (1D, planar, axisymmetric, 3D), on amtstream as it is. The check before `end`: determinism recorded, checkpoint round trip (`exact`, `close` or `no`), `amtstream verify`, a decoded first and last frame. Promotion from survey to keeper by re-running from the first checkpoint. Storage accounting against the caps, with the thinning order.
+One module every runner uses: `run.json` as a complete recipe with its hash ([COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md) §6); the determinism check per build and host (`exact` or `close`, with the event-log comparison); the T0 records (`diag`, books, events, structure table); the T1 summary writer; regeneration of a run at T2 from its recipe.
 
-Done when a 1D run and a planar run each carry a `replay_check` event, a deliberately broken run is marked `no`, and the measured sizes are set against the budget table.
+Done when a run on each host carries its determinism result, a deliberately non-reproducible run is caught, and T0 and T1 sizes are measured against the budget.

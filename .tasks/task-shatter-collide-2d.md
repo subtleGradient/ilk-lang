@@ -2,11 +2,11 @@
 id: task-shatter-collide-2d
 level: low
 status: pending
-blocked_by: ["task-shatter-planar", "task-shatter-zoo", "task-shatter-record", "task-shatter-razor-map", "task-shatter-prereg"]
+blocked_by: ["task-shatter-planar", "task-shatter-ensemble", "task-shatter-detect", "task-shatter-store", "task-shatter-razor-map", "task-shatter-prereg"]
 ---
 
-# Collider C1: the first batch in 2D, and razor R7
+# Evidence in 2D: razors E1 to E7
 
-On the survivors of R0–R6 (at most 8) and 2 planted dead variants: the seven collisions of [COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md) §2 at three closing speeds, survey tier, with the books. Run on tosh and cake.
+The generic ensemble in 2D planar on the sampled variants, chosen by the scheduler: does the medium break, do the books close, does anything outlive the flow that made it, is it the spinning ones, do they come in kinds, is handedness conserved, do both scales hold ([COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md) §4). Kills confirmed at a second seed block and grid. Natural collisions mined from the event logs.
 
-Done when R7 is decided for each variant, the books of every run are closed or the run is void, and the first debris table exists.
+Done when E1–E7 are each decided, retired or recorded as a wall, the map is current, and the go/no-go on E1 and E3 is written down.

@@ -2,11 +2,11 @@
 id: task-shatter-zoo
 level: low
 status: pending
-blocked_by: ["task-shatter-collider-plan"]
+blocked_by: ["task-shatter-detect"]
 ---
 
-# The zoo of cavitation patterns
+# Planted shapes, as instrument checks only
 
-Builders for Z01–Z19 of [COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md) §2 in 2D, (ρ, z) and 3D as each allows, at the wall speed the variant gives, in two sizes, with mirrors. Each built shape is checked for what it claims: circulation, linking, knot type, handedness, net impulse. The slice table is redone with a second, independent pass to see whether a shape is missing from any cell.
+Builders for a hollow vortex, rings, linked rings, trefoils of both hands, a figure-eight knot and a twisted unknot, every run labelled `planted`. They exist to test the detector and the solvers against known answers and to give the scheduler priors. They are never evidence ([COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md) §1).
 
-Done when every shape has its check receipt and the empty cells of the slice table are listed.
+Done when each has a check receipt and the map builder is shown to refuse a `planted` row.
