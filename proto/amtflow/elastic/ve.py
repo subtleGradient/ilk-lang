@@ -19,6 +19,10 @@ Schemes. `tau`: s or C itself is the variable (what M3 did, for ucm). `sqrt` (uc
 (Balci, Thomases, Renardy, Doering, J. Non-Newtonian Fluid Mech. 166 (2011) 546). C is then positive by construction, and the
 elastic energy mu/2 tr(C - 1) is the L2 norm of the variable, so the truncated system exchanges energy exactly.
 
+  `log` (ucm, alm): psi = log C is the variable (Fattal and Kupferman, J. Non-Newtonian Fluid Mech. 123 (2004) 281), so no noise can
+  make C lose positivity; psi' follows from C' by the divided differences of the logarithm in the eigenbasis of C (Daleckii-Krein),
+  which has no singular case. The price: the exchange of energy is exact only as the grid is refined.
+
 Energy: K + E_el, E_el = mu/2 <tr(C - 1)> (ucm, alm) or <s:s>/(4 mu) (jau, mat, lin); lost to nu <2 D:D>, to relaxation, and to
 the numerics (filter, stress diffusion), each booked separately.
 
@@ -112,6 +116,43 @@ def adj(A):
     return [[a, b, e], [b, f, h], [e, h, m]]
 
 
+def eig(A, sweeps=None):
+    """eigenvalues [d] and rotation R (columns are eigenvectors) of a symmetric matrix field, by cyclic Jacobi rotations"""
+    d = len(A)
+    A = [list(r) for r in A]
+    o, z = torch.ones_like(A[0][0]), torch.zeros_like(A[0][0])
+    R = [[o if i == j else z for j in range(d)] for i in range(d)]
+    for _ in range(1 if d == 2 else sweeps or (4 if o.dtype == torch.float32 else 5)):
+        for p in range(d):
+            for q in range(p + 1, d):
+                x = A[p][q]
+                th = (A[q][q] - A[p][p]) / (2 * torch.where(x == 0, o, x))
+                t = torch.where(x == 0, z, torch.where(th >= 0, o, -o) / (th.abs() + torch.sqrt(th * th + 1)))
+                c = 1 / torch.sqrt(t * t + 1); s = t * c
+                App, Aqq = A[p][p] - t * x, A[q][q] + t * x
+                for k in range(d):
+                    if k != p and k != q:
+                        a, b = A[k][p], A[k][q]
+                        A[k][p] = A[p][k] = c * a - s * b; A[k][q] = A[q][k] = s * a + c * b
+                A[p][p], A[q][q] = App, Aqq; A[p][q] = A[q][p] = z
+                for k in range(d):
+                    a, b = R[k][p], R[k][q]
+                    R[k][p], R[k][q] = c * a - s * b, s * a + c * b
+    return [A[i][i] for i in range(d)], R
+
+
+def eig_of(law, M, S):
+    """eig(M), kept while the same state tensor S is in use (rate and stress both need it)"""
+    if getattr(law, "_key", None) is not S:
+        law._val, law._key = eig(M), S
+    return law._val
+
+
+def rot(R, D):
+    """R D R^T for a matrix field D in the eigenbasis"""
+    return mul(mul(R, D), T(R))
+
+
 def local_rate(law, g, S, G):
     """everything in d(state)/dt but advection, at points: S packed state, G[i][j] = d_j u_i. Returns packed."""
     d, mu, tr = len(G), law.mu, law.tr
@@ -121,6 +162,17 @@ def local_rate(law, g, S, G):
         if law.scheme == "tau":
             P = mul(H, M)
             R = [[P[i][j] + P[j][i] - (M[i][j] - float(i == j)) / tr for j in range(d)] for i in range(d)]
+        elif law.scheme == "log":
+            l, Q = eig_of(law, M, S)
+            m = mul(mul(T(Q), H), Q)
+            D = [[None] * d for _ in range(d)]
+            for i in range(d):
+                D[i][i] = 2 * m[i][i] + (torch.exp(-l[i]) - 1) / tr
+                for j in range(i + 1, d):
+                    x = l[i] - l[j]                                                     # x/(e^x - 1) and x/(1 - e^-x), 1 at x = 0
+                    y = torch.where(x.abs() < 1e-4, 1 - x / 2, x / torch.expm1(torch.where(x.abs() < 1e-4, torch.ones_like(x), x)))
+                    D[i][j] = D[j][i] = y * m[i][j] + (y + x) * m[j][i]
+            R = rot(Q, D)
         else:
             P = mul(H, M)                                                               # b' = b H^T + a b + (b^-1 - b)/(2 tr), a antisymmetric
             if d == 2:                                                                  # with a b + b a = H b - (H b)^T, so that b' is symmetric
@@ -148,6 +200,10 @@ def local_rate(law, g, S, G):
 def conf(law, g, S):
     """the conformation C as nested list (ucm, alm)"""
     M = matv(g, S)
+    if law.scheme == "log":
+        l, Q = eig_of(law, M, S)
+        o = torch.zeros_like(l[0])
+        return rot(Q, [[torch.exp(l[i]) if i == j else o for j in range(g.d)] for i in range(g.d)])
     return mul(M, M) if law.scheme == "sqrt" else M
 
 
@@ -162,7 +218,7 @@ def stress(law, g, S):
 
 def rest(law, g, shape):
     S = torch.zeros(len(g.sy), *shape, device=g.dev, dtype=g.dt)
-    if law.conf:
+    if law.conf and law.scheme != "log":
         for i in range(g.d):
             S[g.ix[i, i]] = 1
     return S
@@ -185,7 +241,14 @@ class Flow:
         g, law = self.g, self.law
         K = 0.5 * float(g.ip(self.uh, self.uh))
         if law.conf and law.scheme == "sqrt":
-            e = 0.5 * law.mu * (float(g.ip(self.Sh, self._dbl(self.Sh))) - g.d)
+            z = (0,) * g.d                                                               # the mean apart, in float64: tr b^2 - d is small
+            m = self.Sh[(slice(None),) + z].real.double().clone()
+            F = self.Sh.clone(); F[(slice(None),) + z] = 0
+            w = [1.0 if i == j else 2.0 for i, j in g.sy]
+            e = 0.5 * law.mu * (float(g.ip(F, self._dbl(F))) + sum(float(q * q) * a for q, a in zip(m, w)) - g.d)
+        elif law.conf and law.scheme == "log":
+            l, _ = eig(matv(g, g.ph(self.Sh)))
+            e = 0.5 * law.mu * float(sum(torch.expm1(q) for q in l).double().mean())
         elif law.conf:
             z = (0,) * g.d
             e = 0.5 * law.mu * (sum(float(self.Sh[(g.ix[i, i],) + z].real) for i in range(g.d)) - g.d)
@@ -209,6 +272,7 @@ class Flow:
                 R = R - u[j] * g.ph(1j * g.k[j] * Sh)
         dS = g.sp(R)
         s = stress(law, g, S)
+        law._key = law._val = None
         ne = self.nu
         if self.throttle:
             nu0, fl, al, wc = self.throttle
@@ -295,10 +359,10 @@ class Flow:
         hi = g.k2 > (0.8 * g.K * g.k0) ** 2
         out = dict(t=self.t, steps=self.steps, K=K, E_el=E, **{f"lost_{k}": v for k, v in L.items()}, umax=self.umax, smax=self.smax,
                    budget=(self.E0 + L["work"] - K - E - L["visc"] - L["relax"] - L["num"]) / max(self.E0 + abs(L["work"]), 1e-300),
-                   tail_w=float(e[hi.expand(e.shape)].sum() / e.sum().clamp_min(1e-300)), tail_s=float(es[hi.expand(es.shape)].sum() / es.sum().clamp_min(1e-300)))
+                   tail_w=float(e[hi.expand(e.shape)].sum() / e.sum().clamp_min(1e-37)), tail_s=float(es[hi.expand(es.shape)].sum() / es.sum().clamp_min(1e-37)))
         if law.conf:
             C = conf(law, g, S)
-            D = det(C)
+            D = torch.exp(sum(S[g.ix[i, i]] for i in range(g.d))) if law.scheme == "log" else det(C)
             tr = sum(C[i][i] for i in range(g.d))
             bad = D <= 0
             for i in range(g.d):

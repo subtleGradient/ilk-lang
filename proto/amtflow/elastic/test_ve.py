@@ -23,7 +23,7 @@ def main():
     ex["jau"] = {(0, 1): Wi * q * (1 - z * (c - Wi * s)), (0, 0): Wi ** 2 * q * (1 - z * (c + s / Wi))}
     ex["mat"] = {(0, 1): Wi * (1 - z), (0, 0): 0.0}
     worst = 0
-    for k, sc in (("ucm", "tau"), ("ucm", "sqrt"), ("alm", "tau"), ("alm", "sqrt"), ("jau", "tau"), ("mat", "tau")):
+    for k, sc in (("ucm", "tau"), ("ucm", "sqrt"), ("ucm", "log"), ("alm", "tau"), ("alm", "sqrt"), ("alm", "log"), ("jau", "tau"), ("mat", "tau")):
         r = homogeneous(k, sc, sh, tr, t); e = max(abs(r[p] - v) / (1 + abs(v)) for p, v in ex[k].items()); worst = max(worst, e); print(f"start-up shear Wi 5  {k:4s} {sc:5s} error {e:.1e}")
         for W in (0.3, 2.0):
             ed = W / tr; r = homogeneous(k, sc, [[ed, 0, 0], [0, -ed / 2, 0], [0, 0, -ed / 2]], tr, t)
@@ -38,6 +38,14 @@ def main():
             a, b = f.rhs(f.uh, f.Sh); dK = float(g.ip(f.uh, a))
             dE = float(g.ip(f.Sh, f._dbl(b))) * (law.mu if sc == "sqrt" else 1 / (2 * law.mu)) if (sc == "sqrt" or not law.conf) else 0.5 * law.mu * sum(float(b[(g.ix[i, i],) + (0,) * d].real) for i in range(d))
             worst = max(worst, abs(dK + dE) / abs(dK)); print(f"{d}D exchange {k:4s} {sc:5s} dK {dK:+.3e}  residual {abs(dK + dE) / abs(dK):.1e}")
+    # the same 3D flow by the three schemes, started from rest: they must agree as the grid allows
+    for k in ("ucm", "alm"):
+        out = []
+        for sc in ("tau", "sqrt", "log"):
+            g = Box(3, 32); x, y, z = g.x; o = 0 * (x + y + z)
+            f = Flow(g, torch.stack([torch.sin(x) * torch.cos(y) * torch.cos(z) + o, -torch.cos(x) * torch.sin(y) * torch.cos(z) + o, 0.3 * torch.sin(x + y) + o]), Law(k, 0.2, 1.0, sc), nu=0.02)
+            f.run(0.8); v = f.look(); out.append(v); print(f"3D {k} {sc:5s}", {a: float(f"{v[a]:.8g}") for a in ("K", "E_el", "smax", "detC_min", "budget")})
+        e = max(abs(o[a] / out[0][a] - 1) for o in out for a in ("K", "E_el", "smax")); print("   schemes agree to", f"{e:.1e}"); assert e < 2e-3
     print("worst", worst); assert worst < 1e-8
 
 if __name__ == "__main__":
