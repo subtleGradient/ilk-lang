@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# on HOST CMD...: sync proto/amtflow/elastic to its own lane (never the campaign's) and run CMD there on the CPU, niced.
+set -e
+cd "$(dirname "$0")/../../.."; H=$1; shift; [ "$H" = cake ] && H=lila@cake
+ssh "$H" "mkdir -p ~/ilk-lanes/amtflow-elastic/{out,amt}"
+rsync -az --exclude __pycache__ --exclude receipts proto/amtflow/elastic/ "$H:ilk-lanes/amtflow-elastic/elastic/"
+rsync -az proto/amtflow/{nucleon,solver,topo,cores,prov}.py proto/amtflow/_trace.c "$H:ilk-lanes/amtflow-elastic/amt/"      # read-only copies
+ssh "$H" "mkdir -p ~/ilk-lanes/amtflow-elastic/elastic/receipts; cd ~/ilk-lanes/amtflow-elastic && export PATH=\$HOME/ilk-lanes/amtflow-env/.venv/bin:\$PATH PYTHONUNBUFFERED=1 OMP_NUM_THREADS=\${OMP:-2} && nice -n 15 $*"

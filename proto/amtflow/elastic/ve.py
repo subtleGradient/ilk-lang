@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""A viscoelastic fluid in a periodic box, 2D or 3D: a bench for readings of Bair-Mosheh's elastic medium. Standalone: it shares
+nothing with the campaign's solver (solver.py, terms.py), so the campaign's levels stay bit-identical.
+
+    du/dt + u.grad u = -grad p + nu lap u + div s + f,    div u = 0          (density 1)
+
+The stress s, with G_ij = d_j u_i, D = sym G, W = skew G, modulus mu, relaxation time tr:
+
+  ucm    s = mu (C - 1),  C' = G C + C G^T - (C - 1)/tr         upper convected; C = left Cauchy-Green tensor B of an elastic solid
+                                                                as tr -> inf. The reading the campaign's level M3 took
+  alm    s = mu (1 - C),  C' = -C G - G^T C - (C - 1)/tr        lower convected; C -> B^-1, so s/(2 mu) = (1 - B^-1)/2 is the Almansi
+                                                                strain he names (CM l.764-768, PP l.2288), whose convected rate is D
+  jau    s' = W s - s W + 2 mu D - s/tr                         corotational: Hooke's deviatoric law (CM l.752), turned with the element
+  mat    s' = 2 mu D - s/tr                                     his d/dt taken as his D/Dt = d_t + v.grad (CS l.763)
+  lin    the same with d/dt taken as the partial derivative he prints (CM l.828, l.951)
+(' is D/Dt except in `lin`.)  Optional terms, each zero by default, are described in Law.
+
+Schemes. `tau`: s or C itself is the variable (what M3 did, for ucm). `sqrt` (ucm, alm): the symmetric root b of C = b^2 is
+(Balci, Thomases, Renardy, Doering, J. Non-Newtonian Fluid Mech. 166 (2011) 546). C is then positive by construction, and the
+elastic energy mu/2 tr(C - 1) is the L2 norm of the variable, so the truncated system exchanges energy exactly.
+
+Energy: K + E_el, E_el = mu/2 <tr(C - 1)> (ucm, alm) or <s:s>/(4 mu) (jau, mat, lin); lost to nu <2 D:D>, to relaxation, and to
+the numerics (filter, stress diffusion), each booked separately.
+
+Exact property used as the test of physical stress: det C >= 1 for ucm and alm started from rest (d ln det C/dt = (tr C^-1 - d)/tr,
+which is >= 0 whenever det C <= 1). Losing it, like losing positivity, can only come from the numerics."""
+from __future__ import annotations
+
+import math
+
+import torch
+
+TAU = 2 * math.pi
+
+
+class Law:
+    def __init__(self, kind="ucm", mu=1.0, tr=1.0, scheme="sqrt"):
+        self.kind, self.mu, self.tr, self.scheme = kind, mu, tr, scheme
+        self.conf = kind in ("ucm", "alm")
+        if not self.conf:
+            self.scheme = "tau"
+
+
+class Box:
+    def __init__(self, d, N, L=TAU, dev="cpu", dtype=torch.float64):
+        self.d, self.N, self.L, self.dev, self.dt = d, N, float(L), dev, dtype
+        self.cdt = torch.complex128 if dtype == torch.float64 else torch.complex64
+        self.dx, k0 = self.L / N, TAU / self.L
+        self.K, self.k0 = (N - 1) // 3, k0
+        k = torch.fft.fftfreq(N, 1 / N).to(dev, dtype)
+        ax = [k] * (d - 1) + [torch.arange(N // 2 + 1, device=dev, dtype=dtype)]
+        sh = lambda q, i: (q * k0).reshape([-1 if j == i else 1 for j in range(d)])
+        self.k = [sh(q, i) for i, q in enumerate(ax)]
+        self.keep = torch.ones([1] * d, device=dev, dtype=dtype)
+        for q in self.k:
+            self.keep = self.keep * (q.abs() <= self.K * k0 * 1.0001)
+        self.k2 = sum(q ** 2 for q in self.k)
+        self.k2i = torch.where(self.k2 > 0, 1 / self.k2.clamp_min(1e-30), 0 * self.k2)
+        # Hou & Li 2007: a smooth cut that leaves 2/3 of the kept modes untouched to 1e-5 and is spectrally small in the grid
+        r = torch.stack([(q.abs() / (self.K * k0)).expand(self.k2.shape) for q in self.k]).amax(0).clamp_max(1.0)
+        self.hl = torch.exp(-36 * r ** 36) * self.keep
+        self.wt = torch.full((N // 2 + 1,), 2.0, device=dev, dtype=dtype); self.wt[0] = 1
+        self.dims = tuple(range(-d, 0))
+        self.x = [sh(torch.arange(N, device=dev, dtype=dtype) * self.dx / k0, i) for i in range(d)]
+        self.sy = [(i, j) for i in range(d) for j in range(i, d)]                   # order of symmetric components
+        self.ix = {(i, j): n for n, (i, j) in enumerate(self.sy)} | {(j, i): n for n, (i, j) in enumerate(self.sy)}
+
+    def ph(self, f):
+        return torch.fft.irfftn(f, s=(self.N,) * self.d, dim=self.dims, norm="forward")
+
+    def sp(self, f):
+        return torch.fft.rfftn(f, dim=self.dims, norm="forward") * self.keep
+
+    def proj(self, f):
+        q = sum(k * f[i] for i, k in enumerate(self.k)) * self.k2i
+        out = torch.stack([f[i] - k * q for i, k in enumerate(self.k)])
+        out[(slice(None),) + (0,) * self.d] = 0
+        return out
+
+    def ip(self, a, b):
+        """volume mean of a.b (leading component axis summed), from spectra"""
+        return ((a.real * b.real + a.imag * b.imag) * self.wt).sum()
+
+
+def matv(g, s):
+    """packed symmetric -> nested list"""
+    return [[s[g.ix[i, j]] for j in range(g.d)] for i in range(g.d)]
+
+
+def mul(A, B):
+    d = len(A)
+    return [[sum(A[i][k] * B[k][j] for k in range(d)) for j in range(d)] for i in range(d)]
+
+
+def T(A):
+    return [list(r) for r in zip(*A)]
+
+
+def det(A):
+    if len(A) == 2:
+        return A[0][0] * A[1][1] - A[0][1] * A[1][0]
+    return (A[0][0] * (A[1][1] * A[2][2] - A[1][2] * A[2][1]) - A[0][1] * (A[1][0] * A[2][2] - A[1][2] * A[2][0])
+            + A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0]))
+
+
+def adj(A):
+    """adjugate of a symmetric matrix"""
+    if len(A) == 2:
+        return [[A[1][1], -A[0][1]], [-A[0][1], A[0][0]]]
+    c = lambda i, j, k, l: A[i][k] * A[j][l] - A[i][l] * A[j][k]
+    a, b, e, f, h, m = c(1, 2, 1, 2), -c(1, 2, 0, 2), c(1, 2, 0, 1), c(0, 2, 0, 2), -c(0, 2, 0, 1), c(0, 1, 0, 1)
+    return [[a, b, e], [b, f, h], [e, h, m]]
+
+
+def local_rate(law, g, S, G):
+    """everything in d(state)/dt but advection, at points: S packed state, G[i][j] = d_j u_i. Returns packed."""
+    d, mu, tr = len(G), law.mu, law.tr
+    M = matv(g, S)
+    if law.conf:
+        H = G if law.kind == "ucm" else [[-G[j][i] for j in range(d)] for i in range(d)]      # C' = H C + C H^T + relaxation
+        if law.scheme == "tau":
+            P = mul(H, M)
+            R = [[P[i][j] + P[j][i] - (M[i][j] - float(i == j)) / tr for j in range(d)] for i in range(d)]
+        else:
+            P = mul(H, M)                                                               # b' = b H^T + a b + (b^-1 - b)/(2 tr), a antisymmetric
+            if d == 2:                                                                  # with a b + b a = H b - (H b)^T, so that b' is symmetric
+                a = (P[0][1] - P[1][0]) / (M[0][0] + M[1][1])
+                A = [[0, a], [-a, 0]]
+            else:                                                                       # axial vectors: (tr b - b) w = m
+                m = [P[1][2] - P[2][1], P[2][0] - P[0][2], P[0][1] - P[1][0]]
+                t = M[0][0] + M[1][1] + M[2][2]
+                Q = [[(t if i == j else 0) - M[i][j] for j in range(3)] for i in range(3)]
+                I, D = adj(Q), det(Q)
+                w = [sum(I[i][j] * m[j] for j in range(3)) / D for i in range(3)]
+                A = [[0, w[2], -w[1]], [-w[2], 0, w[0]], [w[1], -w[0], 0]]
+            AB = mul(A, M)
+            I, D = adj(M), det(M)
+            R = [[P[j][i] + AB[i][j] + (I[i][j] / D - M[i][j]) / (2 * tr) for j in range(d)] for i in range(d)]
+    else:
+        R = [[mu * (G[i][j] + G[j][i]) - M[i][j] / tr for j in range(d)] for i in range(d)]
+        if law.kind == "jau":
+            W = [[(G[i][j] - G[j][i]) / 2 for j in range(d)] for i in range(d)]
+            P = mul(W, M)
+            R = [[R[i][j] + P[i][j] + P[j][i] for j in range(d)] for i in range(d)]      # (W s) + (W s)^T = W s - s W
+    return torch.stack([R[i][j] + 0 * S[0] for i, j in g.sy])
+
+
+def conf(law, g, S):
+    """the conformation C as nested list (ucm, alm)"""
+    M = matv(g, S)
+    return mul(M, M) if law.scheme == "sqrt" else M
+
+
+def stress(law, g, S):
+    """packed stress at points"""
+    if not law.conf:
+        return S
+    C = conf(law, g, S)
+    s = law.mu if law.kind == "ucm" else -law.mu
+    return torch.stack([s * (C[i][j] - float(i == j)) for i, j in g.sy])
+
+
+def rest(law, g, shape):
+    S = torch.zeros(len(g.sy), *shape, device=g.dev, dtype=g.dt)
+    if law.conf:
+        for i in range(g.d):
+            S[g.ix[i, i]] = 1
+    return S
+
+
+class Flow:
+    """state: uh [d, ...], Sh [n_sym, ...] spectra. frozen: u is prescribed and not advanced. kappa: stress diffusion."""
+
+    def __init__(self, g, u, law, nu=0.0, force=None, frozen=False, kappa=0.0, filt=True, S=None, throttle=None):
+        self.throttle = throttle                  # (nu0, floor, alpha, w_c): nu_eff = max(alpha_s, floor) nu0 as level M2b, explicit
+        self.g, self.law, self.nu, self.frozen, self.kappa, self.filt = g, law, nu, frozen, kappa, filt
+        self.uh = g.proj(g.sp(u))
+        self.Sh = g.sp(rest(law, g, (g.N,) * g.d) if S is None else S)
+        self.fh = None if force is None else g.proj(g.sp(force))
+        self.t, self.steps = 0.0, 0
+        self.lost = dict(visc=0.0, relax=0.0, num=0.0, work=0.0)
+        self.E0 = sum(self.energy())
+
+    def energy(self):
+        g, law = self.g, self.law
+        K = 0.5 * float(g.ip(self.uh, self.uh))
+        if law.conf and law.scheme == "sqrt":
+            e = 0.5 * law.mu * (float(g.ip(self.Sh, self._dbl(self.Sh))) - g.d)
+        elif law.conf:
+            z = (0,) * g.d
+            e = 0.5 * law.mu * (sum(float(self.Sh[(g.ix[i, i],) + z].real) for i in range(g.d)) - g.d)
+        else:
+            e = float(g.ip(self.Sh, self._dbl(self.Sh))) / (4 * law.mu)
+        return K, e
+
+    def _dbl(self, S):
+        """off-diagonal components count twice in a symmetric inner product"""
+        w = torch.tensor([1.0 if i == j else 2.0 for i, j in self.g.sy], device=self.g.dev, dtype=self.g.dt)
+        return S * w.reshape(-1, *[1] * self.g.d)
+
+    def rhs(self, uh, Sh, first=False):
+        g, law, d = self.g, self.law, self.g.d
+        u = g.ph(uh)
+        G = [[g.ph(1j * g.k[j] * uh[i]) for j in range(d)] for i in range(d)]
+        S = g.ph(Sh)
+        R = local_rate(law, g, S, G)
+        if law.kind != "lin":
+            for j in range(d):
+                R = R - u[j] * g.ph(1j * g.k[j] * Sh)
+        dS = g.sp(R)
+        s = stress(law, g, S)
+        ne = self.nu
+        if self.throttle:
+            nu0, fl, al, wc = self.throttle
+            u2 = sum(q ** 2 for q in u)
+            w2 = sum((G[i][j] - G[j][i]) ** 2 for i, j in g.sy if i < j)
+            chi = w2 / (w2 + wc * wc)
+            ne = (1 - (1 - chi) * u2 - chi * u2 / al).clamp_min(0).sqrt().clamp_min(fl) * nu0
+            v = torch.stack([ne * (G[i][j] + G[j][i]) for i, j in g.sy])
+        if first:
+            self.umax = float(sum(q.abs() for q in u).max())
+            self.smax = float(s.abs().max())
+            D2 = sum((G[i][j] + G[j][i]) ** 2 for i in range(d) for j in range(d)) / 2          # 2 D:D
+            self.rate_visc = float((ne * D2).mean())
+            if law.conf:
+                C = conf(law, g, S)
+                self.rate_relax = 0.5 * law.mu / law.tr * float(sum(C[i][i] for i in range(d)).mean() - d)
+            else:
+                self.rate_relax = float(self._dbl(S ** 2).sum(0).mean()) / (2 * law.mu * law.tr)
+            self.rate_work = float(g.ip(uh, self.fh)) if self.fh is not None else 0.0
+        if self.frozen:
+            return torch.zeros_like(uh), dS
+        sh = g.sp(s + v if self.throttle else s)
+        f = torch.stack([-g.sp(sum(u[j] * G[i][j] for j in range(d))) + sum(1j * g.k[j] * sh[g.ix[i, j]] for j in range(d)) for i in range(d)])
+        if self.fh is not None:
+            f = f + self.fh
+        return g.proj(f), dS
+
+    def dt_max(self, cfl):
+        """advection plus elastic waves, whose speed is sqrt(mu C_nn) <= sqrt(|s| d + mu); and the local rates"""
+        if self.frozen:
+            return 0.5 * cfl * self.g.dx / (self.umax + 1e-30)
+        lim = 1 / (self.g.d * (self.g.K * self.g.k0) ** 2 * self.throttle[0]) * cfl / 0.5 if self.throttle else 1e30
+        return min(lim, cfl * self.g.dx / (self.umax + 1.8 * math.sqrt(self.smax * self.g.d + self.law.mu) + 1e-30))
+
+    def step(self, cfl=0.4, dt=None, t_end=None):
+        g = self.g
+        a = self.rhs(self.uh, self.Sh, first=True)
+        h = dt or min(self.dt_max(cfl), 0.2 * self.law.tr)
+        if t_end is not None:
+            h = min(h, t_end - self.t)
+        r0 = (self.rate_visc, self.rate_relax, self.rate_work)
+        if getattr(self, "_r", None):                                                     # trapezoid over the last step
+            for k, x, y in zip(("visc", "relax", "work"), self._r[1], r0):
+                self.lost[k] += self._r[0] * (x + y) / 2
+        self._r = (h, r0)
+        Eu, Es = torch.exp(-self.nu * g.k2 * h / 2), torch.exp(-self.kappa * g.k2 * h / 2)
+        u, S = self.uh, self.Sh
+        b = self.rhs(Eu * (u + h / 2 * a[0]), Es * (S + h / 2 * a[1]))
+        c = self.rhs(Eu * u + h / 2 * b[0], Es * S + h / 2 * b[1])
+        e = self.rhs(Eu * (Eu * u + h * c[0]), Es * (Es * S + h * c[1]))
+        self.uh = Eu * (Eu * (u + h / 6 * a[0]) + h / 3 * (b[0] + c[0])) + h / 6 * e[0] if not self.frozen else u
+        S = Es * (Es * (S + h / 6 * a[1]) + h / 3 * (b[1] + c[1])) + h / 6 * e[1]
+        self.Sh = S
+        if self.filt:
+            e0 = self.energy()[1]
+            self.Sh = S * g.hl
+            self.lost["num"] += e0 - self.energy()[1]
+        self.t += h
+        self.steps += 1
+
+    def run(self, t_end, every=None, on=None, cfl=0.4):
+        n = max(1, round((t_end - self.t) / every)) if every else 1
+        ts = [self.t + (t_end - self.t) * (i + 1) / n for i in range(n)]
+        for s in ts:
+            while self.t < s - 1e-12 * max(1, s):
+                self.step(cfl, t_end=s)
+                if not math.isfinite(self.umax) or not math.isfinite(self.smax) or self.smax > 1e12:
+                    raise FloatingPointError(f"blow-up at t = {self.t:.4g}")
+            if on:
+                on(self)
+
+    def look(self):
+        """numbers now. budget: (E0 + work - E - losses)/E0, with kappa's share left in it when kappa > 0"""
+        g, law = self.g, self.law
+        self.rhs(self.uh, self.Sh, first=True)
+        K, E = self.energy()
+        L = dict(self.lost)
+        if getattr(self, "_r", None):
+            for k, x, y in zip(("visc", "relax", "work"), self._r[1], (self.rate_visc, self.rate_relax, self.rate_work)):
+                L[k] += self._r[0] * (x + y) / 2
+        S = g.ph(self.Sh)
+        e = (self.uh.real ** 2 + self.uh.imag ** 2).sum(0) * g.wt * g.k2
+        es = (self._dbl(self.Sh.real ** 2 + self.Sh.imag ** 2)).sum(0) * g.wt * (g.k2 > 0)
+        hi = g.k2 > (0.8 * g.K * g.k0) ** 2
+        out = dict(t=self.t, steps=self.steps, K=K, E_el=E, **{f"lost_{k}": v for k, v in L.items()}, umax=self.umax, smax=self.smax,
+                   budget=(self.E0 + L["work"] - K - E - L["visc"] - L["relax"] - L["num"]) / max(self.E0 + abs(L["work"]), 1e-300),
+                   tail_w=float(e[hi.expand(e.shape)].sum() / e.sum().clamp_min(1e-300)), tail_s=float(es[hi.expand(es.shape)].sum() / es.sum().clamp_min(1e-300)))
+        if law.conf:
+            C = conf(law, g, S)
+            D = det(C)
+            tr = sum(C[i][i] for i in range(g.d))
+            bad = D <= 0
+            for i in range(g.d):
+                bad = bad | (C[i][i] <= 0)
+            out.update(trC_max=float(tr.max()), detC_min=float(D.min()), V_not_spd=float(bad.double().mean()), V_det_below_1=float((D < 0.99).double().mean()))
+            if law.scheme == "sqrt":
+                out["detb_min"] = float(det(matv(g, S)).min())
+        return out
