@@ -11,10 +11,11 @@ repository.
 ```sh
 cd proto/notes/ilk-mc-golf
 ./mcgolf setup                                        # once per host, 10 s: venv in ~/.cache/ilk-mc-golf/venv
-./mcgolf selftest                                     # 7 s; add --packets (30 s) after changing the lab
+./mcgolf selftest                                     # 15 s; add --packets (1 min) after changing the lab
 
-W=~/ilk-golf/w1                                       # OUTSIDE the repository, so no AGENTS.md leaks into an agent
-./mcgolf wave $W --variants h0,h1,h2,h3,h4 --tasks add1,max,sumto,twowrites --trials 3 --models haiku --prompt
+W=~/ilk-golf/w3                                       # OUTSIDE the repository, so no AGENTS.md leaks into an agent
+./mcgolf wave $W --variants h2,h2s,h3,h3l,h5 --tasks memcmp,reverse,utoa,sort,axpy,debug --trials 3 --models haiku
+python3 run_wave.py $W PROVIDER/MODEL -j 5 --timeout 600     # one headless opencode per packet; records token use
 ```
 
 `wave` prints one line per packet: its path, or with `--prompt` the whole prompt to paste into a subagent. Defaults
@@ -29,32 +30,75 @@ becomes the table's row. Packets are never overwritten; use a new root for each 
 
 Keep a wave's `results.jsonl` by copying it to `results/<date>-<name>.jsonl` here; `table` reads those files too.
 
-Suggested first wave: 5 variants x `add1,max,zero16,sumto,strlen,greet,twowrites,insert` x 3 trials = 120 packets per model.
+### Free or third-party models: `--isolated`
+
+A plain `opencode run` sends about 25k tokens of system prompt, with the user's global instructions and skill list. A
+provider that may see only the packet gets this instead:
+
+```sh
+python3 prove_isolation.py                            # 6 s, localhost only: checks everything below on this host
+GOLF_KEY=... python3 run_wave.py $W MODEL_ID --isolated --base-url https://HOST/v1 --key-env GOLF_KEY -j 3 --timeout 600
+```
+
+It needs the provider's OpenAI-compatible base URL, its model ID, and an API key in an environment variable of your
+choice. No opencode login is read or copied. How it works ([isolate.py](isolate.py)):
+
+- **Sandbox.** Bubblewrap with no network, host name `sandbox`, user `agent`, an empty home, none of the host's
+  environment, `/usr` read-only, and one packet staged at `/work/wave/task`.
+- **Agent.** A one-line system prompt and four tools (read, edit, write, shell). No skills, AGENTS.md, MCP or title request.
+- **Relay.** The only way out. It runs outside the sandbox, forwards to that one provider, drops opencode's own headers
+  (they carry project and session IDs), and adds the key, which the sandbox never holds. It keeps every request in
+  `WAVE/requests/` and refuses any that contains this user's or host's name, e-mail or home path. Such a packet is
+  reported as `LEAK` and gets no score. The match is on whole words, so a host named after an ordinary word can refuse a
+  harmless request; the log's `refused` field says which word it was. Add words with `GOLF_LEAK_WORDS=a,b`.
+
+The first request is about 1,300 tokens; [results/isolated-first-request.json](results/isolated-first-request.json) is one
+as the mock provider received it. What a provider can still learn: today's date, the prompt and TASK.md, whatever the agent
+prints, and, if a nosy agent looks, the kernel and CPU model, RAM size, disk layout and the software in `/usr`.
+An isolated agent has a much smaller prompt than a plain one, so compare token counts only within one mode.
 
 ## A packet
 
-`TASK.md` (the task, three steps, the syntax card), `listing.*` and `./check`. The checker is one opaque file,
-`.mc/check.pyz`, so a packet shows an agent nothing else. `./check` runs locally in 0.12-0.25 s on gold, so no ssh is
-needed. It prints parse errors as `listing.s:3: ...` with the line and the forms that would fit, then test results.
-It rewrites the listing (canonical form, regenerated blocks) only when everything passes, so an agent's editor never
-finds the file changed under it. A packet needs the host's venv; to run agents on another host, run `setup` and `wave` there.
+`TASK.md` (the task, three steps, the syntax card, and card lines only that task needs), `listing.*` and `./check`.
+The checker and each packet's state (start, grade spec, check log) live in `WAVE/.state/`, packed so that `cat` shows
+noise; `./check` only holds an ID. Move or delete a wave as a whole. Packets of waves 1 and 2, which kept these in
+`.mc/`, still score.
+
+`./check` runs locally in 0.12-0.25 s on gold, so no ssh is needed. It prints parse errors as `listing.s:3: ...` with the
+line and the forms that would fit, then test results. It rewrites the listing (canonical form, regenerated blocks) only when
+everything passes, so an agent's editor never finds the file changed under it. h5 is the exception: it rewrites
+whenever the file parses, and prints each new line with its number beside what was typed:
+
+```
+listing.txt is now in short form. New lines (edit these, not what you typed):
+  2: mov b0              (you wrote: mov x1, #0)
+  3: G:                  (you wrote: loop:)
+```
+
+A packet needs the host's venv; to run agents on another host, run `setup` and `wave` there.
 
 ## Variants
 
-Each is exactly 1:1 with the words. `selftest` proves it on the corpus and samples it on 22,500 random words per variant.
-All share the repository's table, [ilk/mc/a64.toml](../../../ilk/mc/a64.toml), through `mclist.py`, plus 11 rows
-that only the lab's tasks need (`table.py`, `EXTRA`: `svc`, `csel`, `cbnz`, and immediate `sub`/`ldr`/`str`/`ldp`/`stp`...).
+Each is exactly 1:1 with the words. `selftest` proves it on the corpus and samples it on 23,100 random words per variant.
+All share the repository's table, [ilk/mc/a64.toml](../../../ilk/mc/a64.toml), through `mclist.py`, plus 13 rows
+that only the lab's tasks need (`table.py`, `EXTRA`: `svc`, `csel`, `cbnz`, and `udiv`, `msub`, and immediate `sub`/`ldr`/`str`/`ldp`/`stp`...).
 
 | | idea | `a = b + 7` | reader |
 |---|---|---|---|
 | h0 | today's syntax: one-letter registers, encoding names, raw fields | `add.i a b 7` | strict |
 | h1 | h0 with Arm register names | `add.i x0 x1 7` | strict |
 | h2 | standard Arm assembly with aliases | `add x0, x1, #7` | lenient, also reads h4 and h1 |
+| h2s | h2's text exactly | `add x0, x1, #7` | strict |
 | h3 | golf: one token per concept; the op's case gives the type, numbers glued to the register | `add a b7` | strict |
+| h3l | h3's text exactly | `add a b7` | lenient: spacing, commas, `#`, any label names; case still counts |
 | h4 | h1 with named or derived fields | `add.i x0 x1 7` | lenient, also reads h2 and h1 |
+| h5 | type Arm, keep golf: the file is h3 text, `./check` rewrites Arm lines into it and shows them | `add a b7` | lenient, reads h3l and h2 |
+
+h2 against h2s, and h3 against h3l, differ only in the reader. `selftest` also checks that h5 reads h2
+text as the same words.
 
 Tokens on the corpus (the eight cells and the two hello listings: 698 words, 2642 concepts; `./mcgolf tok`,
-2026-12-10). A concept is an op with its shape, a field, a label, or a data word, counted the same way for every variant:
+2026-12-10; h2s has h2's text, h3l and h5 have h3's). A concept is an op with its shape, a field, a label, or a data word, counted the same way for every variant:
 
 | variant | card tokens (o200k) | o200k: tokens, per concept | cl100k: tokens, per concept | qwen3: tokens, per concept | dsv3: tokens, per concept |
 |---|--:|--:|--:|--:|--:|
@@ -70,6 +114,8 @@ Tokens on the corpus (the eight cells and the two hello listings: 698 words, 264
 
 - **Mutations:** `greet`, `exitcode`, `retval`, `window` (64 to 100 in bias), `insert`, `delete`, `twowrites`.
 - **Authoring from a bare `ret`:** `add1`, `sum3`, `max`, `zero16`, `memcpy16`, `sumto`, `sumwords`, `strlen`.
+- **Harder, for wave 3** (10 to 20 instructions): `memcmp`, `reverse` (bytes, in place), `utoa` (unsigned decimal), `sort`
+  (nested loops), `axpy` (NEON), and `debug` (a binary search with one planted bug, and only the contract).
 
 The grader runs the words in Unicorn on up to 24 inputs. It puts garbage in unset registers and guard bytes around
 every buffer, and checks the preserved registers and a step limit. Programs get emulated `write` and `exit` only. A
@@ -79,10 +125,10 @@ pass is `sampled`, no more.
 
 - *tokens/concept* and the *diff* columns cover solved packets only, so compare variants that solved the same tasks
   (`--by-task`). The 95% column is a Wilson interval: three trials say very little on their own.
-- h2 and h4 differ from h0, h1 and h3 in two ways, spelling and leniency. If one of them wins, a lenient h3 or a strict h2
-  is the next hypothesis to add.
-- `first try` counts packets whose first `./check` passed.
-- `check` logs live in the packet and an agent could edit them. Success does not depend on them: `score` regrades the
+- h4 differs from h1 in two ways, named fields and leniency. h2/h2s and h3/h3l separate the two for the Arm and golfed spellings.
+- `first try` counts packets whose first `./check` *of an edited listing* passed. `checks` leaves out looks at the untouched
+  start too; the results file counts those as `looks`.
+- An agent could edit its check log. Success does not depend on them: `score` regrades the
   listing with the lab's own code and spec.
 
 ## Adding a variant or task
@@ -106,5 +152,7 @@ Raw scores: [results/2026-12-10-w1-haiku.jsonl](results/2026-12-10-w1-haiku.json
 - h3 has the smallest files (1.90 tokens per concept) and costs 40% more to work in. File golf and agent effort pull in
   opposite directions: the thinking it takes costs more than the characters it saves.
 - **Not settled:** h2 and h4 also have lenient readers, so spelling and leniency are confounded. One model family, three
-  trials. `first try` undercounts: most agents run `./check` once before editing. Agent tokens exclude input (reading).
-- One agent of 120 (h0.twowrites.1) dumped the `.mc/` checker folder; the tasks allow it, the checker should not be there.
+  trials. Agent tokens exclude input (reading).
+- One agent of 120 (h0.twowrites.1) dumped the `.mc/` checker folder; it has since
+  moved out of the packet.
+- **Rescored** with the corrected `first try`: h2 and h4 24/24, h1 and h3 21/24, h0 15/24.
