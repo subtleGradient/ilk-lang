@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """a64cell: take one AArch64 assembly cell's machine words out of the library ilk builds, as a Lean term.
 
-    python3 ilk/a64cell.py PKG COL TIER [--check]
+    python3 ilk/a64cell.py PKG COL TIER [--check] [--out DIR]
     e.g.    ilk/a64cell.py proto/mayaz.ilk bias aarch64
 
-It writes two files (with --check it compares them with what is on disk and writes nothing; exit 1 on a difference).
+It writes two files (with --check it compares them with what is on disk and writes nothing; exit 1 on a difference;
+with --out DIR both go into DIR instead, for a copy of a package whose name would overwrite the real one's).
 NAME is the package, column and tier in camel case (mayaz, bias, aarch64 -> MayazBiasAarch64; `cell_name` below):
 
     ilk/lean/IlkLean/A64/Cell/NAME.lean    the cell's words, and the source file and line of each word. A Lean module
@@ -26,6 +27,12 @@ What it does, in order. Each step is a few lines below; steps 2 and 4 are the tr
     gets the file and line of the last row at or before it inside the cell.
  5. Run `objdump -d` on the library over the symbol's address range, with every branch target rewritten relative
     to the cell's start. Its words must equal step 2's too.
+
+A listing-only cell (no .s: impl/<tier>/<col>.ilk.a64.htm is the cell, ilk.Impl.listing) has no line table. Its
+steps 3 and 4 are the listing instead: each word's file and line are the listing's own line that spells it. Its words
+are still step 2's. For both kinds of cell the committed listing, when there is one, must hold step 2's words (the
+listing gate's rule, mcgate.py), or the tool stops before writing anything; so a new cell's order is `ilk list PKG
+--accept`, then this tool.
 
 Linux/ELF, AArch64, on an AArch64 host (it runs the native `as`, `gcc` and `objdump`). Nothing here is heavy.
 The line table is not trusted by any proof: it only says which instruction a `//@` annotation sits before, and a
@@ -271,6 +278,37 @@ def objdump_cell(lib: Path, start: int, size: int) -> list:
     return out
 
 
+def repo_path(f) -> str:
+    """A file's name in the generated files: relative to the repository (the committed files must not name a host)."""
+    f = Path(f)
+    f = (f if f.is_absolute() else Path.cwd() / f).resolve()
+    if REPO not in f.parents:
+        die(f"{f} is outside the repository {REPO}")
+    return str(f.relative_to(REPO))
+
+
+def source_lines(ilk, prog, symbol: str, src: Path, cell: bytes, tmp: Path) -> list:
+    """Steps 3 and 4 for a .s cell: [(file, line)] of each word of `cell`, from the source assembled alone."""
+    # 3. the same source alone, with a line table
+    obj = tmp / "cell.o"
+    dirs = ilk.tier_dirs(prog, ilk.cpu_chain(prog))
+    run(["as", "--gdwarf-2", *[f"-I{d}" for d in dirs], "-o", obj, src], f"as on {src}")
+    elf = Elf(obj)
+    alone, shndx, start = elf.cell(symbol)
+    if alone != cell:
+        die(f"{symbol}: assembled alone it has {len(alone)} bytes that differ from the {len(cell)} bytes in "
+            f"ilk's library; the line table would not describe the built cell")
+    # 4. the line of each word
+    rows = sorted((a - start, f, ln) for s, a, f, ln in line_rows(elf) if s == shndx and start <= a < start + len(cell))
+    lines = []
+    for off in range(0, len(cell), 4):
+        at = [(f, ln) for a, f, ln in rows if a <= off]
+        if not at:
+            die(f"{symbol}: no line-table row at or before offset {off:#x}")
+        lines.append((repo_path(at[-1][0]), at[-1][1]))
+    return lines
+
+
 def extract(pkg: str, col: str, tier: str) -> dict:
     sys.path.insert(0, str(HERE))
     import ilk                              # ilk/ilk.py: the build is ilk's own, not a copy of its flags
@@ -280,42 +318,42 @@ def extract(pkg: str, col: str, tier: str) -> dict:
     if imp is None or imp.kind != "asm":
         die(f"{pkg}: no assembly cell {col}/{tier}")
     symbol, src = f"ilk_{col}__{tier}", imp.files[0]
+    sys.path.insert(0, str(HERE / "mc"))
+    import mcgate                           # the listing beside the cell (mcgate.listing_path), read by ilk/mc/mclist.py
+    lst_path = mcgate.listing_path(imp, col, tier) if tier in mcgate.mclist.TIER_ISA else None
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        if imp.listing:                     # a listing-only cell: its generated assembly (no source lines to map)
-            die(f"{symbol} is only a listing ({ilk.rel(prog, src)}): there is no source line table to extract")
         # 1. ilk's build, with every column bound as far up the CPU chain as it has a cell (the unity source holds
         #    every tier's cells whatever the binding, so the binding does not change this cell's words)
         libs = ilk.write_build(prog, ilk.effective(prog, ilk.binding(prog, ilk.load_ledger(prog))), tmp / "build")
-        # 2. the cell's bytes in that library
+        # 2. the cell's bytes in that library: the words, for a .s cell and a listing-only cell alike
         cell, _, address = Elf(libs["cpu"]).cell(symbol)
-        # 3. the same source alone, with a line table
-        obj = tmp / "cell.o"
-        dirs = ilk.tier_dirs(prog, ilk.cpu_chain(prog))
-        run(["as", "--gdwarf-2", *[f"-I{d}" for d in dirs], "-o", obj, src], f"as on {src}")
-        elf = Elf(obj)
-        alone, shndx, start = elf.cell(symbol)
-        if alone != cell:
-            die(f"{symbol}: assembled alone it has {len(alone)} bytes that differ from the {len(cell)} bytes in "
-                f"{libs['cpu'].name}; the line table would not describe the built cell")
-        # 4. the line of each word
-        rows = sorted((a - start, f, ln) for s, a, f, ln in line_rows(elf) if s == shndx and start <= a < start + len(cell))
-        lines = []
-        for off in range(0, len(cell), 4):
-            at = [(f, ln) for a, f, ln in rows if a <= off]
-            if not at:
-                die(f"{symbol}: no line-table row at or before offset {off:#x}")
-            f = Path(at[-1][0])
-            f = f if f.is_absolute() else Path.cwd() / f
-            lines.append((str(f.resolve().relative_to(REPO)), at[-1][1]))
+        words = [int.from_bytes(cell[i:i + 4], "little") for i in range(0, len(cell), 4)]
+        # the committed listing must hold those words (the listing gate's rule; labels.listing_drift checks the
+        # written file against it again later). A listing-only cell's listing is its source.
+        lst = None
+        if lst_path is not None and lst_path.is_file():
+            try:
+                lst = mcgate.mclist.read_file(lst_path)
+            except mcgate.mclist.ListingError as ex:
+                die(str(ex))
+            if lst.words != words:
+                die(f"{symbol}: the built words are not those of {ilk.rel(prog, lst_path)}; review `ilk list {prog.path}`"
+                    f" and accept it before extracting")
+        if imp.listing:
+            # 3-4. a listing-only cell: its source is the listing, so each word's line is the listing line that spells it
+            if lst is None:
+                die(f"{symbol}: the listing {ilk.rel(prog, src)} is not readable as this tier's listing")
+            lines = [(repo_path(src), n) for n in lst.lines]
+        else:
+            lines = source_lines(ilk, prog, symbol, src, cell, tmp)
         # 5. objdump's reading of the library's cell
         dis = objdump_cell(libs["cpu"], address, len(cell))
-        words = [int.from_bytes(cell[i:i + 4], "little") for i in range(0, len(cell), 4)]
         if [(off, w) for off, w, _ in dis] != [(4 * i, w) for i, w in enumerate(words)]:
             die(f"{symbol}: objdump shows other words than the ELF reader took")
         tools = ilk.toolchain()
         return dict(symbol=symbol, src=ilk.rel(prog, src), pkg=prog.name, col=col, tier=tier, words=words, lines=lines,
-                    dis=dis, sha=hashlib.sha256(cell).hexdigest(), cell_hash=ilk.cell_hash(prog, column, tier),
+                    listing=imp.listing, dis=dis, sha=hashlib.sha256(cell).hexdigest(), cell_hash=ilk.cell_hash(prog, column, tier),
                     tools=f"{tools.get('as')}; {tools.get('gcc')}")
 
 
@@ -336,6 +374,14 @@ def built_words(prog, cells) -> dict:
             kinds = "".join(next((k for a, k in reversed(marks) if a <= start + 4 * i), "x") for i in range(len(cell) // 4))
             out[(col, tier)] = ([int.from_bytes(cell[i:i + 4], "little") for i in range(0, len(cell), 4)], kinds)
     return out
+
+
+LINES_FROM = {   # the comment over `lines`, by where they came from (a .s cell's text is unchanged by listing-only cells)
+    False: "-- (file index, line) of each word, from the assembler's DWARF line table. A source line's instruction is the\n"
+           "-- first word that carries its line number. Not trusted by any proof: it only places annotations.",
+    True: "-- (file index, line) of each word: the listing line that spells it (a listing-only cell is its listing).\n"
+          "-- Not trusted by any proof: it only places annotations.",
+}
 
 
 def lean_file(name: str, c: dict) -> str:
@@ -364,8 +410,7 @@ def words : List (BitVec 32) := [
 -- The source files that `lines` names, by index.
 def files : List String := [{quoted}]
 
--- (file index, line) of each word, from the assembler's DWARF line table. A source line's instruction is the
--- first word that carries its line number. Not trusted by any proof: it only places annotations.
+{LINES_FROM[c.get("listing", False)]}
 def lines : List (Nat × Nat) := [
 {lines}
 ]
@@ -379,27 +424,34 @@ def objdump_file(c: dict) -> str:
     return head + "".join(f"{off:x}\t{w:08x}\t{text}\n" for off, w, text in c["dis"])
 
 
+def shown(path: Path) -> str:
+    return str(path.relative_to(REPO)) if REPO in path.parents else str(path)
+
+
 def main(argv) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pkg")
     ap.add_argument("col")
     ap.add_argument("tier")
     ap.add_argument("--check", action="store_true", help="compare with the files on disk; write nothing")
+    ap.add_argument("--out", type=Path, help="write (or --check) both files in this folder instead")
     a = ap.parse_args(argv[1:])
     c = extract(a.pkg, a.col, a.tier)
     name = cell_name(a.pkg, a.col, a.tier)
     outs = {cell_file(a.pkg, a.col, a.tier): lean_file(name, c),
             LEAN / "test" / f"{name}.objdump.txt": objdump_file(c)}
+    if a.out:
+        outs = {a.out.resolve() / p.name: t for p, t in outs.items()}
     bad = 0
     for path, text in outs.items():
         if a.check:
             same = path.is_file() and path.read_text() == text
-            print(f"{'same' if same else 'DIFFERENT'}  {path.relative_to(REPO)}")
+            print(f"{'same' if same else 'DIFFERENT'}  {shown(path)}")
             bad += not same
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text)
-            print(f"wrote {path.relative_to(REPO)}")
+            print(f"wrote {shown(path)}")
     print(f"{c['symbol']}: {len(c['words'])} words, sha256 {c['sha'][:16]}, {len(set(c['lines']))} source lines")
     return 1 if bad else 0
 

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import re
 import shutil
 import sys
 import tempfile
@@ -125,6 +126,34 @@ class ListingOnly(unittest.TestCase):
             self.assertTrue(all(w in mcgate.PAD for w in words[len(want):]))
             words = words[:len(want)]
         self.assertEqual(words, want)
+
+    @unittest.skipUnless(NATIVE and ilk.platform.system() == "Linux", "a64cell reads an AArch64 ELF build")
+    def test_lean_words_file(self):
+        """a64cell gives the listing-only cell the .s build's Lean words file, apart from its source lines (the
+        listing's own lines instead of bias.s's), and the .s cell's file is still the committed one."""
+        import a64cell
+        name = a64cell.cell_name(self.pkg, "bias", "aarch64")
+        fx = a64cell.extract(str(self.pkg), "bias", "aarch64")
+        real = a64cell.extract(str(PROTO / "mayaz.ilk"), "bias", "aarch64")
+        def same_hash(t):              # the header's cell hash is history (the hash rule changed after generation)
+            return re.sub(r"(?m)^--   ilk cell hash at generation: .*$", "", t)
+        self.assertEqual(same_hash(a64cell.lean_file(name, real)),
+                         same_hash(a64cell.cell_file(self.pkg, "bias", "aarch64").read_text()))
+        self.assertEqual(fx["words"], real["words"])
+        lst = self.pkg / "impl/aarch64/bias.ilk.a64.htm"
+        text = lst.read_text().split("\n")
+        self.assertEqual({f for f, _ in fx["lines"]}, {str(lst.resolve().relative_to(REPO))})
+        self.assertEqual([ln for _, ln in fx["lines"]], mclist.read_file(lst).lines)
+        self.assertFalse(any(text[ln - 1].startswith(("<", "L")) or text[ln - 1].endswith(":") for _, ln in fx["lines"]))
+
+        def without_lines(t):          # drop the header's source, the `lines` comment, and the `files`/`lines` terms
+            t = re.sub(r"(?m)^--   cell .*$", "", t)
+            t = re.sub(r"(?ms)^def files .*?^def lines : List \(Nat × Nat\) := \[\n.*?^\]\n", "", t)
+            return t
+        a, b = a64cell.lean_file(name, fx), a64cell.lean_file(name, real)
+        self.assertNotEqual(a, b)
+        self.assertEqual(without_lines(a), without_lines(b))
+        self.assertEqual(a64cell.objdump_file(fx), a64cell.objdump_file(real))
 
 
 @unittest.skipUnless(NATIVE, "builds AArch64 code")
