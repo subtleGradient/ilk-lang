@@ -2,7 +2,7 @@
 id: task-ilk-mc-golf
 level: medium
 status: pending
-blocked_by: ["task-ilk-mc-golf-lab"]
+blocked_by: ["task-ilk-mc-golf-lab", "task-ilk-mc-arm-spelling"]
 ---
 
 # Find the least unfit listing syntax for the cheapest models
