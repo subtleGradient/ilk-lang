@@ -1,0 +1,3 @@
+# machine-code listings: hunk headers show the nearest label or note when diff.ilk-mc.xfuncname is configured
+# (proto/notes/ilk-mc-listing-design.md section 12)
+*.ilk.*.htm diff=ilk-mc

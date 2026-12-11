@@ -45,22 +45,26 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
                  itself at run time. The build checks that file against the one coremltools wrote (OUT/weight.bin).
   impl/<tier>/README.md and other docs are ignored; a tier with no sources is declared but empty (e.g. ane).
   impl/<tier>/<col>.ilk.<isa>.htm is the cell's machine-code listing (design: proto/notes/ilk-mc-listing-design.md;
-                 written by `ilk list --accept`, read by `ilk words`; in neither hash). The file format and the A64
-                 table (ilk/mc/a64.toml) are documented in ilk/mc/mclist.py.
-                 THE GATE (ilk/mcgate.py): every assembly cell of a tier with an ISA table (aarch64) must have a
-                 committed listing holding exactly the words the build produced (ELF: with the code/data marks; Mach-O:
-                 words, trailing alignment fill allowed). `check`, `build`, `prove` and `list` refuse otherwise and print
+                 written by `ilk list --accept`, read by `ilk words`). The file format and the A64 table
+                 (ilk/mc/a64.toml) are documented in ilk/mc/mclist.py.
+                 THE GATE (ilk/mcgate.py): every assembly cell of a tier with an ISA table (aarch64) that this host
+                 builds must have a committed listing holding exactly the words the build produced (ELF: with the
+                 code/data marks; Mach-O, which has neither sizes nor marks: the words up to the next symbol, where only
+                 nop or zero alignment fill may follow). `check`, `build`, `prove` and `list` refuse otherwise and print
                  the listing diff (a changed instruction is one `-`/`+` line pair; a comment or label rename in the
                  source changes nothing). A cell with no listing is drift. `ilk list PKG --accept` is the explicit way
                  to take a new listing in; it changes the file, so the change reads in `git diff`.
+                 HASH: a listed assembly cell's cell hash covers the listing's words and their code/data kinds (not
+                 its notes or annotations) and the shared _abi.inc, in place of its source text (hash rule 2,
+                 2026-12-10). The gate makes those the built words, so a comment edit changes no hash, and a .s cell
+                 and a listing-only cell with the same words have the same hash. The unit hash still reads the .s.
                  LISTING-ONLY CELLS: a listing with no <col>.s or <col>.c beside it IS the cell's implementation. ilk
                  reads it (a line the table refuses stops every command with file:line, even `align`), generates
                  build/.../gen/listing/<col>.<tier>.s (`.include "_abi.inc"`, CELL, one `.inst 0x…` per code word and
                  `.long 0x…` per data word, ENDCELL) and assembles that in the unity build like any cell, so the
-                 symbol, the alignment and the $x/$d marks are the ones a .s cell has. Its cell hash covers the shared
-                 _abi.inc and the listing's words with their code/data kinds (not its notes); it therefore does NOT equal
-                 the hash of a .s cell with the same words, whose hash covers source bytes. `ilk list --accept` skips it
-                 (nothing to take in); the gate still compares the build with it.
+                 symbol, the alignment and the $x/$d marks are the ones a .s cell has. `ilk list --accept` skips it
+                 (nothing to take in); the gate still compares the build with it. The listing's six prologue lines are
+                 fixed by its path, so a copied package's listings must be re-rendered (ilk/test_mcgate.py fixture).
   demo/<name>.c  a native demo program: `ilk build` compiles it against the platform's libraries into
                  bin/<platform>/<name>. demo/<name>.sh and demo/<name>.py are demos the runner starts by name.
   bin/<folder>/  one published build, named <os>-<arch>-<CPU build> for browsing: macos for darwin, then each
