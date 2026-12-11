@@ -19,11 +19,11 @@ theorem write32_other (m : Mem) (addr a : BitVec 64) (w : BitVec 32) (h : 4 ≤ 
   have hb := addr.isLt
   simp only [BitVec.toNat_sub] at h
   have ne : ∀ k : Nat, k < 4 → a ≠ addr + BitVec.ofNat 64 k := by
-    intro k hk e
+    refine fun k hk e ↦ ?_
     have e' := congrArg BitVec.toNat e
     simp only [BitVec.toNat_add, BitVec.toNat_ofNat] at e'
     omega
-  have n0 : a ≠ addr := fun e => ne 0 (by omega) (by rw [e]; exact (BitVec.add_zero addr).symm)
+  have n0 : a ≠ addr := fun e ↦ ne 0 (by omega) (by rw [e]; refine (BitVec.add_zero addr).symm)
   have n1 : a ≠ addr + 1 := ne 1 (by omega)
   have n2 : a ≠ addr + 2 := ne 2 (by omega)
   have n3 : a ≠ addr + 3 := ne 3 (by omega)
@@ -35,7 +35,7 @@ theorem exec_mem {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s =
   cases i with
   | strW rm sc rn rt =>
     rw [exec_strW] at h
-    by_cases hm : spMisaligned s rn = true
+    refine (Decidable.em (spMisaligned s rn = true)).elim (fun hm ↦ ?_) (fun hm ↦ ?_)
     · simp only [hm, ↓reduceIte] at h
       cases h
     · simp only [hm] at h
@@ -43,10 +43,10 @@ theorem exec_mem {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s =
       have hn := ha _ rfl rfl
       simp only [Access.touches] at hn
       simp only [mem_next, mem_setMem]
-      exact write32_other _ _ _ _ (by omega)
+      refine write32_other _ _ _ _ (by omega)
   | st1Post4s rn rt =>
     rw [exec_st1Post4s] at h
-    by_cases hm : spMisaligned s rn = true
+    refine (Decidable.em (spMisaligned s rn = true)).elim (fun hm ↦ ?_) (fun hm ↦ ?_)
     · simp only [hm, ↓reduceIte] at h
       cases h
     · simp only [hm] at h
@@ -62,8 +62,8 @@ theorem exec_mem {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s =
   | _ =>
     simp only [exec, pureStep, loadStep] at h
     (repeat (split at h)) <;> first
-      | (cases h; exact rfl)
-      | (cases h; simp only [mem_setX, mem_setXSP, setW_eq, mem_setV, mem_next]; done)
+      | (cases h; refine rfl)
+      | (cases h; simp only [mem_setX, mem_setXSP, setW_eq, mem_setV, mem_next])
       | cases h
 
 /-! ## Registers: the destination fields -/
@@ -109,24 +109,24 @@ def Inst.vDest : Inst → List (BitVec 5)
 theorem exec_x {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s = .ok (s', acc)) (r : Fin 31)
     (hr : ∀ d, d ∈ i.xDest → d.toNat ≠ r.val) : s'.x r = s.x r := by
   cases i <;> simp only [exec, pureStep, loadStep, storeStep] at h <;> (repeat (split at h)) <;> first
-    | (cases h; exact rfl)
+    | (cases h; refine rfl)
     | (cases h
        simp only [x_setX, x_setXSP, setW_eq, x_setV, State.next]
        split
-       · exact absurd (Eq.symm ‹_ = _›) (hr _ (List.mem_singleton.mpr rfl))
-       · exact rfl)
+       · refine absurd (Eq.symm ‹_ = _›) (hr _ (List.mem_singleton.mpr rfl))
+       · refine rfl)
     | cases h
 
 theorem exec_v {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s = .ok (s', acc)) (r : BitVec 5)
     (hr : ∀ d, d ∈ i.vDest → d ≠ r) : s'.v r = s.v r := by
   cases i <;> simp only [exec, pureStep, loadStep, storeStep] at h <;> (repeat (split at h)) <;> first
-    | (cases h; exact rfl)
+    | (cases h; refine rfl)
     | (cases h
        simp only [v_setX, v_setXSP, setW_eq, v_setV, State.next]
        split
-       · exact absurd (Eq.symm ‹_ = _›) (hr _ (List.mem_singleton.mpr rfl))
-       · exact rfl)
-    | (cases h; simp only [v_setX, v_setXSP, setW_eq, State.next]; done)
+       · refine absurd (Eq.symm ‹_ = _›) (hr _ (List.mem_singleton.mpr rfl))
+       · refine rfl)
+    | (cases h; simp only [v_setX, v_setXSP, setW_eq, State.next])
     | cases h
 
 /-! ## Whole runs -/
@@ -134,87 +134,87 @@ theorem exec_v {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s = .
 -- Bridge (2): a byte that no reported store touches is the same after a run as before it.
 theorem run_mem {env : Env} (a : BitVec 64) : ∀ (n : Nat) (s s' : State) (log : List Access),
     run env n s = .ok (s', log) → (∀ ac, ac ∈ log → ac.store = true → ¬ ac.touches a) → s'.mem a = s.mem a := by
-  intro n
+  refine fun n ↦ ?_
   induction n with
   | zero =>
-    intro s s' log h _
+    refine fun s s' log h _ ↦ ?_
     cases h
-    exact rfl
+    refine rfl
   | succ n ih =>
-    intro s s' log h hl
+    refine fun s s' log h hl ↦ ?_
     have ⟨s₁, acc, l, hs, hr, e⟩ := run_succ_ok.mp h
     have ⟨w, _, he⟩ := step_ok hs
     cases e
     have h₁ : s₁.mem a = s.mem a := by
-      refine exec_mem he a (fun ac hac => ?_)
+      refine exec_mem he a (fun ac hac ↦ ?_)
       cases hac
-      exact hl ac List.mem_cons_self
+      refine hl ac List.mem_cons_self
     have h₂ : s'.mem a = s₁.mem a := by
-      refine ih s₁ s' l hr (fun ac hac => ?_)
+      refine ih s₁ s' l hr (fun ac hac ↦ ?_)
       cases acc with
-      | none => exact hl ac hac
-      | some x => exact hl ac (List.mem_cons_of_mem x hac)
+      | none => refine hl ac hac
+      | some x => refine hl ac (List.mem_cons_of_mem x hac)
     rw [h₂, h₁]
 
 -- A fetched word is one of the cell's words.
 theorem fetch_mem {env : Env} {pc : BitVec 64} {w : BitVec 32} (h : fetch env pc = some w) : w ∈ env.code := by
   simp only [fetch] at h
-  by_cases hm : (pc - env.base).toNat % 4 = 0
+  refine (Decidable.em ((pc - env.base).toNat % 4 = 0)).elim (fun hm ↦ ?_) (fun hm ↦ ?_)
   · simp only [hm, ↓reduceIte] at h
-    exact List.mem_of_getElem? h
+    refine List.mem_of_getElem? h
   · simp only [hm, ↓reduceIte] at h
     cases h
 
 -- An X register that no instruction of the cell has as a destination is the same after a run as before it.
 theorem run_x {env : Env} (r : Fin 31) (hc : ∀ i, i ∈ env.code.map decode → ∀ d, d ∈ i.xDest → d.toNat ≠ r.val) :
     ∀ (n : Nat) (s s' : State) (log : List Access), run env n s = .ok (s', log) → s'.x r = s.x r := by
-  intro n
+  refine fun n ↦ ?_
   induction n with
   | zero =>
-    intro s s' log h
+    refine fun s s' log h ↦ ?_
     cases h
-    exact rfl
+    refine rfl
   | succ n ih =>
-    intro s s' log h
+    refine fun s s' log h ↦ ?_
     have ⟨s₁, acc, l, hs, hr, _⟩ := run_succ_ok.mp h
     have ⟨w, hw, he⟩ := step_ok hs
     rw [ih s₁ s' l hr]
-    exact exec_x he r (hc _ (List.mem_map_of_mem (fetch_mem hw)))
+    refine exec_x he r (hc _ (List.mem_map_of_mem (fetch_mem hw)))
 
 -- The same for a V register.
 theorem run_v {env : Env} (r : BitVec 5) (hc : ∀ i, i ∈ env.code.map decode → ∀ d, d ∈ i.vDest → d ≠ r) :
     ∀ (n : Nat) (s s' : State) (log : List Access), run env n s = .ok (s', log) → s'.v r = s.v r := by
-  intro n
+  refine fun n ↦ ?_
   induction n with
   | zero =>
-    intro s s' log h
+    refine fun s s' log h ↦ ?_
     cases h
-    exact rfl
+    refine rfl
   | succ n ih =>
-    intro s s' log h
+    refine fun s s' log h ↦ ?_
     have ⟨s₁, acc, l, hs, hr, _⟩ := run_succ_ok.mp h
     have ⟨w, hw, he⟩ := step_ok hs
     rw [ih s₁ s' l hr]
-    exact exec_v he r (hc _ (List.mem_map_of_mem (fetch_mem hw)))
+    refine exec_v he r (hc _ (List.mem_map_of_mem (fetch_mem hw)))
 
 -- The two checks as computations over a decoded cell, for `decide`.
 def keepsX (is : List Inst) (r : Nat) : Bool :=
-  is.all (fun i => i.xDest.all (fun d => d.toNat != r))
+  is.all (fun i ↦ i.xDest.all (fun d ↦ d.toNat != r))
 
 def keepsV (is : List Inst) (r : BitVec 5) : Bool :=
-  is.all (fun i => i.vDest.all (fun d => d != r))
+  is.all (fun i ↦ i.vDest.all (fun d ↦ d != r))
 
 theorem run_keepsX {env : Env} {r : Nat} (hr : r < 31) (hk : keepsX (env.code.map decode) r = true) {n : Nat}
     {s s' : State} {log : List Access} (h : run env n s = .ok (s', log)) : s'.x ⟨r, hr⟩ = s.x ⟨r, hr⟩ := by
-  refine run_x ⟨r, hr⟩ (fun i hi d hd => ?_) n s s' log h
+  refine run_x ⟨r, hr⟩ (fun i hi d hd ↦ ?_) n s s' log h
   simp only [keepsX, List.all_eq_true, bne_iff_ne, ne_eq] at hk
-  exact hk i hi d hd
+  refine hk i hi d hd
 
 theorem run_keepsV {env : Env} {r : BitVec 5} (hk : keepsV (env.code.map decode) r = true) {n : Nat}
     {s s' : State} {log : List Access} (h : run env n s = .ok (s', log)) : s'.v r = s.v r := by
-  refine run_v r (fun i hi d hd => ?_) n s s' log h
+  refine run_v r (fun i hi d hd ↦ ?_) n s s' log h
   simp only [keepsV, List.all_eq_true, bne_iff_ne, ne_eq] at hk
-  exact hk i hi d hd
+  refine hk i hi d hd
 
 /-! ## The law's views (State.lean), in the terms above -/
 
@@ -224,7 +224,7 @@ theorem xn_eq (s : State) (r : Nat) (hr : r < 31) : s.xn r = s.x ⟨r, hr⟩ := 
     omega
   have hlt : (BitVec.ofNat 5 r).toNat < 31 := by omega
   simp only [State.xn, State.getX, hlt, ↓reduceDIte]
-  exact congrArg s.x (Fin.ext e)
+  refine congrArg s.x (Fin.ext e)
 
 theorem getX_eq_xn (s : State) (r : Nat) : s.getX (BitVec.ofNat 5 r) = s.xn r := rfl
 
@@ -237,6 +237,6 @@ theorem touches_range {acc : Access} {a : Nat} (ha : a < 2 ^ 64) (hw : acc.addr.
   have hb := acc.addr.isLt
   simp only [Access.touches, BitVec.toNat_sub, BitVec.toNat_ofNat] at h
   -- one inequality per `omega`: given a conjunction as its goal it reaches for Classical.choice (Lean 4.34)
-  exact ⟨by omega, by omega⟩
+  refine ⟨by omega, by omega⟩
 
 end IlkLean.A64

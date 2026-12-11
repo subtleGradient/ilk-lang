@@ -23,21 +23,21 @@ def State.setMem (s : State) (m : Mem) : State := { s with mem := m }
 
 theorem lt31_of_ne {r : BitVec 5} (h : r ≠ 31#5) : r.toNat < 31 := by
   have hr := r.isLt
-  have hne : r.toNat ≠ 31 := fun e => h (BitVec.eq_of_toNat_eq e)
+  have hne : r.toNat ≠ 31 := fun e ↦ h (BitVec.eq_of_toNat_eq e)
   omega
 
 theorem getXSP_eq (s : State) (r : BitVec 5) : s.getXSP r = if r = 31#5 then s.sp else s.getX r := by
-  by_cases h : r = 31#5
+  refine (Decidable.em (r = 31#5)).elim (fun h ↦ ?_) (fun h ↦ ?_)
   · cases h
-    exact rfl
+    refine rfl
   · have hlt := lt31_of_ne h
     simp only [State.getXSP, State.getX, hlt, ↓reduceDIte, h, ↓reduceIte]
 
 theorem setXSP_eq (s : State) (r : BitVec 5) (v : BitVec 64) :
     s.setXSP r v = if r = 31#5 then s.setSP v else s.setX r v := by
-  by_cases h : r = 31#5
+  refine (Decidable.em (r = 31#5)).elim (fun h ↦ ?_) (fun h ↦ ?_)
   · cases h
-    exact rfl
+    refine rfl
   · have hlt := lt31_of_ne h
     simp only [State.setXSP, State.setX, hlt, ↓reduceIte, h]
 
@@ -49,20 +49,20 @@ theorem getX_31 (s : State) : s.getX 31#5 = 0#64 := rfl
 
 theorem getX_setX (s : State) (r r' : BitVec 5) (v : BitVec 64) :
     (s.setX r v).getX r' = if r' = r then (if r = 31#5 then 0#64 else v) else s.getX r' := by
-  by_cases h31 : r = 31#5
+  refine (Decidable.em (r = 31#5)).elim (fun h31 ↦ ?_) (fun h31 ↦ ?_)
   · cases h31
-    by_cases h : r' = 31#5
+    refine (Decidable.em (r' = 31#5)).elim (fun h ↦ ?_) (fun h ↦ ?_)
     · cases h
-      exact rfl
+      refine rfl
     · simp only [h, ↓reduceIte]
-      exact rfl
+      refine rfl
   · have hlt := lt31_of_ne h31
-    by_cases h : r' = r
+    refine (Decidable.em (r' = r)).elim (fun h ↦ ?_) (fun h ↦ ?_)
     · cases h
       simp only [State.setX, State.getX, hlt, ↓reduceDIte, ↓reduceIte, h31]
-    · have hne : r'.toNat ≠ r.toNat := fun e => h (BitVec.eq_of_toNat_eq e)
+    · have hne : r'.toNat ≠ r.toNat := fun e ↦ h (BitVec.eq_of_toNat_eq e)
       simp only [State.setX, hlt, h, ↓reduceIte, State.getX]
-      by_cases hr' : r'.toNat < 31
+      refine (Decidable.em (r'.toNat < 31)).elim (fun hr' ↦ ?_) (fun hr' ↦ ?_)
       · simp only [hr', ↓reduceDIte, hne, ↓reduceIte]
       · simp only [hr', ↓reduceDIte]
 
@@ -74,7 +74,7 @@ theorem getX_setV (s : State) (r r' : BitVec 5) (v : BitVec 128) : (s.setV r' v)
 theorem getX_next (s : State) (r : BitVec 5) : s.next.getX r = s.getX r := rfl
 
 theorem sp_setX (s : State) (r : BitVec 5) (v : BitVec 64) : (s.setX r v).sp = s.sp := by
-  by_cases h : r.toNat < 31
+  refine (Decidable.em (r.toNat < 31)).elim (fun h ↦ ?_) (fun h ↦ ?_)
   · simp only [State.setX, h, ↓reduceIte]
   · simp only [State.setX, h, ↓reduceIte]
 theorem sp_setSP (s : State) (v : BitVec 64) : (s.setSP v).sp = v := rfl
@@ -85,7 +85,7 @@ theorem sp_setV (s : State) (r : BitVec 5) (v : BitVec 128) : (s.setV r v).sp = 
 theorem sp_next (s : State) : s.next.sp = s.sp := rfl
 
 theorem pc_setX (s : State) (r : BitVec 5) (v : BitVec 64) : (s.setX r v).pc = s.pc := by
-  by_cases h : r.toNat < 31
+  refine (Decidable.em (r.toNat < 31)).elim (fun h ↦ ?_) (fun h ↦ ?_)
   · simp only [State.setX, h, ↓reduceIte]
   · simp only [State.setX, h, ↓reduceIte]
 theorem pc_setSP (s : State) (v : BitVec 64) : (s.setSP v).pc = s.pc := rfl
@@ -96,7 +96,7 @@ theorem pc_setV (s : State) (r : BitVec 5) (v : BitVec 128) : (s.setV r v).pc = 
 theorem pc_next (s : State) : s.next.pc = s.pc + 4#64 := rfl
 
 theorem nzcv_setX (s : State) (r : BitVec 5) (v : BitVec 64) : (s.setX r v).nzcv = s.nzcv := by
-  by_cases h : r.toNat < 31
+  refine (Decidable.em (r.toNat < 31)).elim (fun h ↦ ?_) (fun h ↦ ?_)
   · simp only [State.setX, h, ↓reduceIte]
   · simp only [State.setX, h, ↓reduceIte]
 theorem nzcv_setSP (s : State) (v : BitVec 64) : (s.setSP v).nzcv = s.nzcv := rfl
@@ -107,11 +107,11 @@ theorem nzcv_setV (s : State) (r : BitVec 5) (v : BitVec 128) : (s.setV r v).nzc
 theorem nzcv_next (s : State) : s.next.nzcv = s.nzcv := rfl
 
 theorem mem_setX (s : State) (r : BitVec 5) (v : BitVec 64) : (s.setX r v).mem = s.mem := by
-  by_cases h : r.toNat < 31
+  refine (Decidable.em (r.toNat < 31)).elim (fun h ↦ ?_) (fun h ↦ ?_)
   · simp only [State.setX, h, ↓reduceIte]
   · simp only [State.setX, h, ↓reduceIte]
 theorem mem_setXSP (s : State) (r : BitVec 5) (v : BitVec 64) : (s.setXSP r v).mem = s.mem := by
-  by_cases h : r.toNat < 31
+  refine (Decidable.em (r.toNat < 31)).elim (fun h ↦ ?_) (fun h ↦ ?_)
   · simp only [State.setXSP, h, ↓reduceIte]
   · simp only [State.setXSP, h, ↓reduceIte]
 theorem mem_setSP (s : State) (v : BitVec 64) : (s.setSP v).mem = s.mem := rfl
@@ -124,14 +124,14 @@ theorem mem_next (s : State) : s.next.mem = s.mem := rfl
 theorem x_setX (s : State) (r : BitVec 5) (v : BitVec 64) (i : Fin 31) :
     (s.setX r v).x i = if i.val = r.toNat then v else s.x i := by
   have hi := i.isLt
-  by_cases h : r.toNat < 31
+  refine (Decidable.em (r.toNat < 31)).elim (fun h ↦ ?_) (fun h ↦ ?_)
   · simp only [State.setX, h, ↓reduceIte]
   · have hne : i.val ≠ r.toNat := by omega
     simp only [State.setX, h, ↓reduceIte, hne]
 theorem x_setXSP (s : State) (r : BitVec 5) (v : BitVec 64) (i : Fin 31) :
     (s.setXSP r v).x i = if i.val = r.toNat then v else s.x i := by
   have hi := i.isLt
-  by_cases h : r.toNat < 31
+  refine (Decidable.em (r.toNat < 31)).elim (fun h ↦ ?_) (fun h ↦ ?_)
   · simp only [State.setXSP, h, ↓reduceIte]
   · have hne : i.val ≠ r.toNat := by omega
     simp only [State.setXSP, h, ↓reduceIte, hne]
@@ -143,11 +143,11 @@ theorem x_setV (s : State) (r : BitVec 5) (v : BitVec 128) : (s.setV r v).x = s.
 theorem x_next (s : State) : s.next.x = s.x := rfl
 
 theorem v_setX (s : State) (r : BitVec 5) (v : BitVec 64) : (s.setX r v).v = s.v := by
-  by_cases h : r.toNat < 31
+  refine (Decidable.em (r.toNat < 31)).elim (fun h ↦ ?_) (fun h ↦ ?_)
   · simp only [State.setX, h, ↓reduceIte]
   · simp only [State.setX, h, ↓reduceIte]
 theorem v_setXSP (s : State) (r : BitVec 5) (v : BitVec 64) : (s.setXSP r v).v = s.v := by
-  by_cases h : r.toNat < 31
+  refine (Decidable.em (r.toNat < 31)).elim (fun h ↦ ?_) (fun h ↦ ?_)
   · simp only [State.setXSP, h, ↓reduceIte]
   · simp only [State.setXSP, h, ↓reduceIte]
 theorem v_setSP (s : State) (v : BitVec 64) : (s.setSP v).v = s.v := rfl
@@ -167,25 +167,25 @@ theorem getX_set (s : State) (r : BitVec 5) :
     (∀ v, (s.setSP v).getX r = s.getX r) ∧ (∀ v, (s.setPC v).getX r = s.getX r) ∧
     (∀ f, (s.setFlags f).getX r = s.getX r) ∧ (∀ m, (s.setMem m).getX r = s.getX r) ∧
     (∀ r' v, (s.setV r' v).getX r = s.getX r) ∧ s.next.getX r = s.getX r :=
-  ⟨fun r' v => getX_setX s r' r v, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ _ => rfl, rfl⟩
+  ⟨fun r' v ↦ getX_setX s r' r v, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ _ ↦ rfl, rfl⟩
 
 theorem sp_set (s : State) :
     (∀ r v, (s.setX r v).sp = s.sp) ∧ (∀ v, (s.setSP v).sp = v) ∧ (∀ v, (s.setPC v).sp = s.sp) ∧
     (∀ f, (s.setFlags f).sp = s.sp) ∧ (∀ m, (s.setMem m).sp = s.sp) ∧ (∀ r v, (s.setV r v).sp = s.sp) ∧
     s.next.sp = s.sp :=
-  ⟨sp_setX s, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ _ => rfl, rfl⟩
+  ⟨sp_setX s, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ _ ↦ rfl, rfl⟩
 
 theorem pc_set (s : State) :
     (∀ r v, (s.setX r v).pc = s.pc) ∧ (∀ v, (s.setSP v).pc = s.pc) ∧ (∀ v, (s.setPC v).pc = v) ∧
     (∀ f, (s.setFlags f).pc = s.pc) ∧ (∀ m, (s.setMem m).pc = s.pc) ∧ (∀ r v, (s.setV r v).pc = s.pc) ∧
     s.next.pc = s.pc + 4#64 :=
-  ⟨pc_setX s, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ _ => rfl, rfl⟩
+  ⟨pc_setX s, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ _ ↦ rfl, rfl⟩
 
 theorem nzcv_set (s : State) :
     (∀ r v, (s.setX r v).nzcv = s.nzcv) ∧ (∀ v, (s.setSP v).nzcv = s.nzcv) ∧ (∀ v, (s.setPC v).nzcv = s.nzcv) ∧
     (∀ f, (s.setFlags f).nzcv = f) ∧ (∀ m, (s.setMem m).nzcv = s.nzcv) ∧ (∀ r v, (s.setV r v).nzcv = s.nzcv) ∧
     s.next.nzcv = s.nzcv :=
-  ⟨nzcv_setX s, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ _ => rfl, rfl⟩
+  ⟨nzcv_setX s, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ _ ↦ rfl, rfl⟩
 
 /-! ## One lemma per admitted encoding
 
@@ -242,7 +242,7 @@ theorem exec_subsShift (rm : BitVec 5) (imm6 : BitVec 6) (rn rd : BitVec 5) (s :
       .ok (((s.setX rd (s.getX rn - (s.getX rm <<< imm6.toNat))).setFlags
         (addWithCarry (s.getX rn) (~~~(s.getX rm <<< imm6.toNat)) true).2).next, none) := by
   simp only [exec, pureStep, addWithCarry_sub]
-  exact rfl
+  refine rfl
 
 -- ORR_64_log_shift
 theorem exec_orrShift (rm : BitVec 5) (imm6 : BitVec 6) (rn rd : BitVec 5) (s : State) :
@@ -274,11 +274,11 @@ theorem exec_csinvW (rm : BitVec 5) (cond : BitVec 4) (rn rd : BitVec 5) (s : St
 theorem exec_bCond (imm19 : BitVec 19) (cond : BitVec 4) (s : State) :
     exec (.bCond imm19 cond) s = .ok (if conditionHolds cond s.nzcv = true
       then s.setPC (s.pc + (imm19 ++ (0 : BitVec 2)).signExtend 64) else s.next, none) := by
-  by_cases h : conditionHolds cond s.nzcv = true
+  refine (Decidable.em (conditionHolds cond s.nzcv = true)).elim (fun h ↦ ?_) (fun h ↦ ?_)
   · simp only [exec, h, ↓reduceIte, pureStep]
-    exact rfl
+    refine rfl
   · simp only [exec, h, pureStep]
-    exact rfl
+    refine rfl
 
 -- B_only_branch_imm
 theorem exec_b (imm26 : BitVec 26) (s : State) :
@@ -354,35 +354,35 @@ theorem exec_st1Post4s (rn rt : BitVec 5) (s : State) :
 -- CMEQ_asimdmisc_Z
 theorem exec_cmeqZ4s (rn rd : BitVec 5) (s : State) :
     exec (.cmeqZ4s rn rd) s =
-      .ok ((s.setV rd (map4 (fun a => mask32 (decide (a.toInt = 0))) (s.getV rn))).next, none) := rfl
+      .ok ((s.setV rd (map4 (fun a ↦ mask32 (decide (a.toInt = 0))) (s.getV rn))).next, none) := rfl
 
 -- CMGE_asimdmisc_Z
 theorem exec_cmgeZ4s (rn rd : BitVec 5) (s : State) :
     exec (.cmgeZ4s rn rd) s =
-      .ok ((s.setV rd (map4 (fun a => mask32 (decide (a.toInt ≥ 0))) (s.getV rn))).next, none) := rfl
+      .ok ((s.setV rd (map4 (fun a ↦ mask32 (decide (a.toInt ≥ 0))) (s.getV rn))).next, none) := rfl
 
 -- CMEQ_asimdsame_only
 theorem exec_cmeq4s (rm rn rd : BitVec 5) (s : State) :
     exec (.cmeq4s rm rn rd) s =
-      .ok ((s.setV rd (zip4 (fun a b => mask32 (decide (a = b))) (s.getV rn) (s.getV rm))).next, none) := rfl
+      .ok ((s.setV rd (zip4 (fun a b ↦ mask32 (decide (a = b))) (s.getV rn) (s.getV rm))).next, none) := rfl
 
 -- CMGE_asimdsame_only
 theorem exec_cmge4s (rm rn rd : BitVec 5) (s : State) :
-    exec (.cmge4s rm rn rd) s = .ok ((s.setV rd (zip4 (fun a b => mask32 (decide (a.toInt ≥ b.toInt)))
+    exec (.cmge4s rm rn rd) s = .ok ((s.setV rd (zip4 (fun a b ↦ mask32 (decide (a.toInt ≥ b.toInt)))
       (s.getV rn) (s.getV rm))).next, none) := rfl
 
 -- SUB_asimdsame_only
 theorem exec_sub4s (rm rn rd : BitVec 5) (s : State) :
-    exec (.sub4s rm rn rd) s = .ok ((s.setV rd (zip4 (fun a b => a - b) (s.getV rn) (s.getV rm))).next, none) := rfl
+    exec (.sub4s rm rn rd) s = .ok ((s.setV rd (zip4 (fun a b ↦ a - b) (s.getV rn) (s.getV rm))).next, none) := rfl
 
 -- ADD_asimdsame_only
 theorem exec_add4s (rm rn rd : BitVec 5) (s : State) :
-    exec (.add4s rm rn rd) s = .ok ((s.setV rd (zip4 (fun a b => a + b) (s.getV rn) (s.getV rm))).next, none) := rfl
+    exec (.add4s rm rn rd) s = .ok ((s.setV rd (zip4 (fun a b ↦ a + b) (s.getV rn) (s.getV rm))).next, none) := rfl
 
 -- ABS_asimdmisc_R
 theorem exec_abs4s (rn rd : BitVec 5) (s : State) :
     exec (.abs4s rn rd) s =
-      .ok ((s.setV rd (map4 (fun a => BitVec.ofNat 32 a.toInt.natAbs) (s.getV rn))).next, none) := rfl
+      .ok ((s.setV rd (map4 (fun a ↦ BitVec.ofNat 32 a.toInt.natAbs) (s.getV rn))).next, none) := rfl
 
 -- CheckSPAlignment applies only when the base register number is 31.
 theorem spMisaligned_eq (s : State) (rn : BitVec 5) :
@@ -411,8 +411,8 @@ def stepAt (env : Env) (oi : Option Inst) (s : State) : Except Fault (State × O
 theorem step_eq (env : Env) (s : State) : step env s = stepAt env (instAt env s.pc) s := by
   simp only [step, stepAt, instAt, stepInst]
   cases fetch env s.pc with
-  | none => exact rfl
-  | some w => exact rfl
+  | none => refine rfl
+  | some w => refine rfl
 
 theorem fetch_base_add (base : BitVec 64) (code : List (BitVec 32)) (allow : Access → Bool) (k : BitVec 64) :
     fetch { base := base, code := code, allow := allow } (base + k) =
@@ -430,11 +430,11 @@ theorem instAt_base_add (base : BitVec 64) (code : List (BitVec 32)) (allow : Ac
     instAt { base := base, code := code, allow := allow } (base + k) =
       if k.toNat % 4 = 0 then (code.map decode)[k.toNat / 4]? else none := by
   simp only [instAt, fetch_base_add, List.getElem?_map]
-  by_cases h : k.toNat % 4 = 0
+  refine (Decidable.em (k.toNat % 4 = 0)).elim (fun h ↦ ?_) (fun h ↦ ?_)
   · simp only [h, ↓reduceIte]
     cases code[k.toNat / 4]? with
-    | none => exact rfl
-    | some w => exact rfl
+    | none => refine rfl
+    | some w => refine rfl
   · simp only [h, ↓reduceIte]
 
 theorem allowAll_eq (a : Access) : allowAll a = true := rfl
@@ -445,6 +445,6 @@ theorem runs_rules (env : Env) (G : Access → Prop) (Q : State → Prop) :
     (∀ n s', RunsFrom env G n (.ok (s', none)) Q = Runs env G n s' Q) ∧
     (∀ n s' a, RunsFrom env G n (.ok (s', some a)) Q = (G a ∧ Runs env G n s' Q)) ∧
     (∀ s, Runs env G 0 s Q = Q s) :=
-  ⟨fun n s => by rw [runs_succ, step_eq], fun _ _ => rfl, fun _ _ _ => rfl, fun s => runs_zero env G s Q⟩
+  ⟨fun n s ↦ by rw [runs_succ, step_eq], fun _ _ ↦ rfl, fun _ _ _ ↦ rfl, fun s ↦ runs_zero env G s Q⟩
 
 end IlkLean.A64
