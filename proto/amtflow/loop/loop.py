@@ -1042,7 +1042,8 @@ def write_plan(cfg, test_queue=None):
         bad = check_grids(cfg, it)
         if bad:
             raise SystemExit(f"plan: {it['run']} not in the campaign grids: {bad}")
-    extra = [it for r, it in old.items() if r not in {x["run"] for x in items}]   # keep refinement items
+    extra = [it for r, it in old.items() if r not in {x["run"] for x in items} and it.get("category") in ("refine", "survivor")
+             and it.get("block") == "Q6"]                                       # keep the refinement rules' items only
     atomic_json(st.d / "queue.json", {"generated": now(), "campaign_sha256": cfg["_sha256"], "items": items + extra})
     print(f"queue: {len(items)} planned + {len(extra)} kept; {len(st.results())} results, {len(st.claims())} claims kept")
 

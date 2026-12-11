@@ -115,100 +115,128 @@ def pair_block(st, grids, seeds, chaos_seeds, cat="pair", block="Q1", stage="S1"
 HOLD_VARIANTS = []                     # X_tw, X_oval released (A-004: 12-strand bundle), low priority
 
 
+NIGHT_ORDER_NOTE = ("Queue order of 2026-12-10 ~21:00 EST (orchestrator), decided before any verdict existed: breadth first "
+                    "and video data first. Order is not a PREREG matter; no item was added or dropped by any result.")
+
+
+def _pin(items, host, cat):
+    return [dict(x, host=host, category=cat, rank=RANK.get(cat, 6)) for x in items]
+
+
 def queue():
-    """The whole declared queue in the loop's order (orchestrator, 2026-12-10, from measured costs; order is not a
-    PREREG matter, and README.md notes where it departs from PLAN §3):
-      0 Q0 gates
-      1 full control sets for n, p, p_med at M0 Re 2000 R1 and M0 Re 500 R1 (Re 500 is declared in PREREG §2 and
-        cheaper to resolve): seeds 0-2 at N 144/192/256 with chaos twins and mirrors; the step, box and precision
-        ladder; seeds 3-7 at 192
-      2 N 384 for both strata, on tosh (n, p seed 0 at the hero tier: they are also the videos); then seeds 3-7 at 256
-      3 one-factor swaps (X_tw, X_oval held until the bundle core is settled)
-      4 H1b's lobe set
-      5 M2b (144/192 only: its explicit viscosity is slow) and R2 (A1, A2)
-      6 everything else: M1, M1b, M2a, M2b A2, lobes at M1/M2b, core sigma and dealias ladder, R3, t25.
-    M3 stays out until the solver worker confirms its energy balance; N 512 fits neither host (SOLVER.md)."""
-    P0, P1, P2 = S.PRIMARY                 # (M0r2000,R1,A1), (M2b,R1,A1), (M0r2000,R2,A1)
+    """Two host-pinned lists (the orchestrator's night order, 2026-12-10 ~21:00 EST), then the rest for either host.
+    A chaos twin, mirror or scaled-box p_med always sits on its partner's host (same list).
+
+    tosh: 1 hero p, n at N 256 seed 1 (Re 2000 R1) · 2 the minimum control set at 256 (seeds 0-2, chaos twins, mirrors,
+          scaled-box p_med) · 3 broad sweep at 192 seed 1, refine tier: base n, p (+ chaos) on tosh, every one-factor
+          swap, every lobe combination (H1b set, ring1, ring3, tref_x1) · 4 p, n hero and p_med refine at 384 seed 1 ·
+          light nuclides d2, he4 (box 6 fm, N 216, hero) · 5 every lobe combination at 256 seed 1 (all of them, by cost:
+          PREREG's two finest grids; none is picked by its outcome) · 6 seeds 3-7 at 256, then Re 500 at 256
+    cake: Re 2000 control sets at 144/192 seeds 0-2 · the same broad sweep at 144 · Re 500 control sets at 144/192 ·
+          R2 (A1) p, n, p_med at 144/192 · seeds 3-7 at 192
+    rest (either host): ladder axes, M2b, R2 A2, his levels, R3, t25."""
+    P0, P1, P2 = S.PRIMARY
     R500 = ("M0r500", "R1", "A1")
-    q = []
+    gates = []
     for ic in ("p", "n"):
-        q.append(item("gate", ic, P0, 96, 0, stage="S0", block="Q0", why="smoke: the whole pipeline (PLAN Q0)"))
-        q.append(item("gate", MIRRORS[ic], P0, 96, 0, control="mirror", pair_with=S.run_id(ic, P0, 96, 0), stage="S0",
-                      block="Q0", why="mirror test (PLAN Q0)"))
-    for k, st in enumerate((P0, R500)):
-        q += [dict(x, sub=k) for x in pair_block(st, [144, 192, 256], (0, 1, 2), (0, 1), block="Q1/Q3")]
-        for ic in ("n", "p"):
-            base = S.run_id(ic, st, 192, 0)
-            for cfl in (0.25, 0.125):
-                q.append(dict(item("pair", ic, st, 192, 0, variant=f"cfl{cfl}", control="ladder:dt", pair_with=base, cfl=cfl,
-                                   block="Q3", why="step ladder"), sub=k))
-            q.append(dict(item("pair", ic, st, 256, 0, variant="box6", control="ladder:box", pair_with=S.run_id(ic, st, 256, 0), box=6.0,
-                               block="Q3", why="box 1.5x (N 256: the 4-cell rule needs N >= 198 in 6 fm)"), sub=k))
-            q.append(dict(item("pair", ic, st, 96, 0, variant="f64", control="ladder:precision", pair_with=S.run_id(ic, st, 96, 0),
-                               precision="float64", block="Q3", host="cake", why="float64 precision control on CPU"), sub=k))
-            q.append(dict(item("pair", ic, st, 96, 0, control="none", block="Q3", why="float32 partner of the float64 control"), sub=k))
-        for N in (192, 256):
-            for s in range(3, 8):
-                for ic in ("p", "n", "p_med"):
-                    # seeds 3-7 at 256 come after N 384 (cost: ~10-27 min each); refinement adds more where contested
-                    q.append(dict(item("pair" if N == 192 else "seeds256", ic, st, N, s, block="Q6",
-                                       why="8 seeds per kind (H0 support; grade B)",
-                                       pair_with=S.run_id("n", st, N, s) if ic == "p_med" else None), sub=k + 0.5))
-    for st in (P0, R500):
-        for ic in ("n", "p", "p_med"):
-            tier = "hero" if (st == P0 and ic in ("n", "p")) else "sweep"
-            q.append(item("n384", ic, st, 384, 0, host="tosh", tier=tier, block="Q8", why="the finest grid (and the videos)",
-                          pair_with=S.run_id("n", st, 384, 0) if ic == "p_med" else None))
-        for ic in ("n", "p"):
-            q.append(item("n384", ic, st, 384, 0, variant="chaos", control="chaos", pair_with=S.run_id(ic, st, 384, 0), host="tosh",
-                          block="Q8", why="chaos twin at the finest grid"))
+        gates.append(item("gate", ic, P0, 96, 0, stage="S0", block="Q0", why="smoke: the whole pipeline (PLAN Q0)"))
+        gates.append(item("gate", MIRRORS[ic], P0, 96, 0, control="mirror", pair_with=S.run_id(ic, P0, 96, 0), stage="S0",
+                          block="Q0", why="mirror test (PLAN Q0)"))
+    T, C, R = [], [], []
+    # tosh 1: hero p, n at 256 seed 1 (plain ids: they are also seed 1 of the control set)
+    T += [item("pair", ic, P0, 256, 1, tier="hero", block="night1", why="video data: hero tier at 256") for ic in ("p", "n")]
+    # tosh 2: minimum control set at 256, seeds 0-2 (seed 1 of p, n is the hero run above)
+    T += [x for x in pair_block(P0, [256], (0, 1, 2), (0, 1), block="night2") if x["run"] not in {y["run"] for y in T}]
+    # tosh 3: broad sweep at 192 seed 1, refine tier
+    sw = [item("pair", ic, P0, 192, 1, tier="refine", block="night3", why="base of the sweep (same host as its swaps)") for ic in ("n", "p")]
+    sw += [item("pair", ic, P0, 192, 1, variant="chaos", control="chaos", pair_with=S.run_id(ic, P0, 192, 1), block="night3",
+                why="chaos twin of the sweep base") for ic in ("n", "p")]
     for x in SWAPS_BOTH:
-        for s in (0, 1):
-            for ic in ("n", "p"):
-                q.append(item("swap", ic, P0, 192, s, variant=x, control=f"swap:{x}", pair_with=S.run_id(ic, P0, 192, s),
-                              build_id=f"{ic}:{x}", block="Q4", why=f"null swap {x} (PREREG §7.3)"))
-    for x in SWAPS_BUNDLE:                 # low priority, after the controls (orchestrator); bundle vs bundle, 12 strands
         for ic in ("n", "p"):
-            q.append(item("rest", ic, P0, 192, 0, variant="bundle", control="bundle", build_id=f"{ic}:bundle", block="Q4",
-                          why="12-strand bundle-core reference for X_tw, X_oval (A-003, A-004)"))
-            q.append(dict(item("rest", ic, P0, 192, 0, variant=x, control=f"swap:{x}", pair_with=S.run_id(ic, P0, 192, 0, "bundle"),
-                               build_id=f"{ic}:{x}", block="Q4", why=f"{x} on the 12-strand bundle core (A-003, A-004)"),
-                          note=X_TW_NOTE if x == "X_tw" else None))
-    for ic in H1B_SET:
-        for s in (0, 1):
-            q.append(item("lobe", ic, P0, 192, s, block="Q5", why="H1b set (GOVERNING §5)"))
-    for ic in LOBE_EXTRA + TOPOLOGY:
-        q.append(item("lobe", ic, P0, 192, 0, block="Q5", why="reported beside the H1b set / topology control"))
-    q += pair_block(P1, [144, 192], (0, 1, 2), (0, 1), cat="m2r2", block="Q2")
-    for st in (P2, ("M0r2000", "R2", "A2")):
-        q += pair_block(st, [144, 192, 256], (0, 1, 2), (0, 1), cat="m2r2", block="Q7")
+            sw.append(item("swap", ic, P0, 192, 1, variant=x, control=f"swap:{x}", pair_with=S.run_id(ic, P0, 192, 1), tier="refine",
+                           build_id=f"{ic}:{x}", block="night3", why=f"null swap {x} (PREREG §7.3)"))
+    for x in SWAPS_BUNDLE:
+        for ic in ("n", "p"):
+            sw.append(item("swap", ic, P0, 192, 1, variant="bundle", control="bundle", build_id=f"{ic}:bundle", tier="refine",
+                           block="night3", why="12-strand bundle reference (A-003, A-004)"))
+            sw.append(dict(item("swap", ic, P0, 192, 1, variant=x, control=f"swap:{x}", pair_with=S.run_id(ic, P0, 192, 1, "bundle"),
+                                build_id=f"{ic}:{x}", tier="refine", block="night3", why=f"{x} on the 12-strand bundle core"),
+                           note=X_TW_NOTE if x == "X_tw" else None))
+    lobes = H1B_SET + TOPOLOGY
+    sw += [item("lobe", ic, P0, 192, 1, tier="refine", block="night3", why="lobe combination (H1b set or topology control)") for ic in lobes]
+    T += sw
+    # tosh 4: 384 seed 1; then the light nuclides
+    T += [item("n384", ic, P0, 384, 1, tier="hero" if ic != "p_med" else "refine", block="night4",
+               pair_with=S.run_id("n", P0, 384, 1) if ic == "p_med" else None, why="the finest grid (and the videos)") for ic in ("p", "n", "p_med")]
+    T += [item("n384", nu, P0, 216, 0, variant="box6", box=6.0, tier="hero", block="night4",
+               why="light nuclide, his Module 02 placement (data/nuclides.json); box 6 fm, N 216 = 4.4 cells per sigma") for nu in ("d2", "he4")]
+    # tosh 5: every lobe combination at 256 seed 1 (the two finest grids for its class), cheapest first
+    l256 = [item("lobe", ic, P0, 256, 1, block="night5", why="lobe class at the second grid (PREREG §4)") for ic in lobes]
+    T += sorted(l256, key=lambda x: x["est_gpu_min"])
+    # tosh 6: seeds 3-7 at 256, then Re 500 at 256
+    T += [item("seeds256", ic, P0, 256, s, block="night6", pair_with=S.run_id("n", P0, 256, s) if ic == "p_med" else None,
+               why="8 seeds per kind") for s in range(3, 8) for ic in ("p", "n", "p_med")]
+    T += pair_block(R500, [256], (0, 1, 2), (0, 1), block="night6")
+    # cake
+    taken = {x["run"] for x in T}
+    C += [x for x in pair_block(P0, [144, 192], (0, 1, 2), (0, 1), block="cake1") if x["run"] not in taken]
+    sw144 = [item("pair", ic, P0, 144, 1, block="cake2", why="base of the 144 sweep") for ic in ("n", "p")]
+    for x in SWAPS_BOTH:
+        for ic in ("n", "p"):
+            sw144.append(item("swap", ic, P0, 144, 1, variant=x, control=f"swap:{x}", pair_with=S.run_id(ic, P0, 144, 1),
+                              build_id=f"{ic}:{x}", block="cake2", why=f"null swap {x}"))
+    for x in SWAPS_BUNDLE:
+        for ic in ("n", "p"):
+            sw144.append(item("swap", ic, P0, 144, 1, variant="bundle", control="bundle", build_id=f"{ic}:bundle", block="cake2",
+                              why="12-strand bundle reference"))
+            sw144.append(dict(item("swap", ic, P0, 144, 1, variant=x, control=f"swap:{x}", pair_with=S.run_id(ic, P0, 144, 1, "bundle"),
+                                   build_id=f"{ic}:{x}", block="cake2", why=f"{x} on the bundle core"), note=X_TW_NOTE if x == "X_tw" else None))
+    sw144 += [item("lobe", ic, P0, 144, 1, block="cake2", why="lobe combination at 144") for ic in lobes]
+    C += [x for x in sw144 if x["run"] not in {y["run"] for y in C}]
+    C += pair_block(R500, [144, 192], (0, 1, 2), (0, 1), block="cake3")
+    C += pair_block(P2, [144, 192], (0, 1, 2), (0, 1), block="cake4")
+    C += [item("refine", ic, P0, 192, s, block="cake5", pair_with=S.run_id("n", P0, 192, s) if ic == "p_med" else None,
+               why="8 seeds per kind at 192") for s in range(3, 8) for ic in ("p", "n", "p_med")]
+    # the rest, either host
     for ic in ("n", "p"):
-        q.append(item("m2r2", ic, P2, 192, 0, variant="X_sgn", control="swap:X_sgn", pair_with=S.run_id(ic, P2, 192, 0),
-                      build_id=f"{ic}:X_sgn", block="Q7", why="X_sgn under R2"))
-        q.append(dict(item("rest", ic, P2, 192, 0, variant="X_tw", control="swap:X_tw", pair_with=S.run_id(ic, P2, 192, 0),
-                           build_id=f"{ic}:X_tw", block="Q7", why="X_tw under R2 (bundle core in R2, A-004)"), note=X_TW_NOTE))
-    for st in [("M1", "R1", "A1"), ("M1", "R1", "A2"), ("M1b", "R1", "A1"), ("M1b", "R1", "A2"), ("M2b", "R1", "A2")]:
-        q += pair_block(st, [144], (0, 1), (0,), cat="rest", block="Q2")
-    for ic in ("n", "p"):
-        q.append(item("rest", ic, ("M2a", "R1", "A1"), 216, 0, box=6.0, block="Q2", why="M2a (A-001), box 6 fm"))
-    for st in (("M1", "R1", "A1"), P1):
-        for ic in H1B_SET + LOBE_EXTRA + TOPOLOGY:
-            q.append(item("rest", ic, st, 144, 0, block="Q5", why="lobe list at his levels (PLAN Q5)"))
-    for ic in ("n", "p"):
-        base = S.run_id(ic, P0, 192, 0)
+        for cfl in (0.25, 0.125):
+            R.append(item("rest", ic, P0, 192, 0, variant=f"cfl{cfl}", control="ladder:dt", pair_with=S.run_id(ic, P0, 192, 0),
+                          cfl=cfl, host="cake", block="Q3", why="step ladder (on the host of its partner)"))
+        R.append(item("rest", ic, P0, 256, 0, variant="box6", control="ladder:box", pair_with=S.run_id(ic, P0, 256, 0), box=6.0,
+                      host="tosh", block="Q3", why="box 1.5x"))
+        R.append(item("rest", ic, P0, 96, 0, variant="f64", control="ladder:precision", pair_with=S.run_id(ic, P0, 96, 0),
+                      precision="float64", host="cake", block="Q3", why="float64 precision control on CPU"))
         for sg in ("0.75", "1.5"):
-            q.append(item("rest", ic, P0, 192, 0, variant=f"sig{sg}", control=f"ladder:sigma{sg}", pair_with=base, block="Q3", why="core sigma/r_t"))
-        q.append(item("rest", ic, P0, 192, 0, variant="dealias_alt", control="ladder:dealias", pair_with=base, block="Q3", why="alternative dealias"))
-    q += pair_block(("M0r2000", "R3", "A1"), [144], (0,), (), cat="rest", block="Q10")
-    q.append(item("rest", "t25", P0, 192, 0, block="Q10", why="five lobes (stretch)"))
-    seen, out = set(), []
-    for i, it in enumerate(sorted(enumerate(q), key=lambda x: (RANK[x[1]["category"]], x[1].get("sub", 0), x[1]["N"] if x[1]["category"] in ("pair",) else 0, x[0]))):
-        it = it[1]
-        if it["run"] not in seen:
-            seen.add(it["run"])
-            it["hold"] = next((f"held: {v} waits for the bundle core (solver worker)" for v in HOLD_VARIANTS
-                               if v in (it.get("variant") or "").split("+")), None)
-            out.append(it)
-    for i, it in enumerate(out):
-        it["prio"] = i
+            R.append(item("rest", ic, P0, 192, 0, variant=f"sig{sg}", control=f"ladder:sigma{sg}", pair_with=S.run_id(ic, P0, 192, 0),
+                          host="cake", block="Q3", why="core sigma/r_t"))
+        R.append(item("rest", ic, P0, 192, 0, variant="dealias_alt", control="ladder:dealias", pair_with=S.run_id(ic, P0, 192, 0),
+                      host="cake", block="Q3", why="alternative dealias"))
+    R += pair_block(P1, [144, 192], (0, 1, 2), (0, 1), cat="rest", block="Q2")
+    R += pair_block(("M0r2000", "R2", "A2"), [144, 192], (0, 1, 2), (0, 1), cat="rest", block="Q7")
+    for ic in ("n", "p"):
+        R.append(item("rest", ic, P2, 192, 0, variant="X_sgn", control="swap:X_sgn", pair_with=S.run_id(ic, P2, 192, 0), host="cake",
+                      build_id=f"{ic}:X_sgn", block="Q7", why="X_sgn under R2"))
+    for st in [("M1", "R1", "A1"), ("M1", "R1", "A2"), ("M1b", "R1", "A1"), ("M1b", "R1", "A2"), ("M2b", "R1", "A2")]:
+        R += pair_block(st, [144], (0, 1), (0,), cat="rest", block="Q2")
+    for ic in ("n", "p"):
+        R.append(item("rest", ic, ("M2a", "R1", "A1"), 216, 0, box=6.0, block="Q2", why="M2a (A-001), box 6 fm"))
+    R += pair_block(("M0r2000", "R3", "A1"), [144], (0,), (), cat="rest", block="Q10")
+    R.append(item("rest", "t25", P0, 192, 0, block="Q10", why="five lobes (stretch)"))
+    out, seen = [], set()
+    for host, lst in (("any", gates), ("tosh", T), ("cake", C), ("any", R)):
+        for x in lst:
+            if x["run"] in seen:
+                continue
+            seen.add(x["run"])
+            if host != "any":
+                x = dict(x, host=host)
+            x.setdefault("hold", None)
+            out.append(x)
+    # a control (chaos twin, mirror, scaled-box p_med, swap) without a pinned host follows its partner's
+    hosts = {x["run"]: x.get("host") for x in out}
+    for x in out:
+        if x.get("host") is None and x.get("pair_with") in hosts and hosts[x["pair_with"]]:
+            x["host"] = hosts[x["pair_with"]]
+    for i, x in enumerate(out):
+        x["prio"] = i
     return out

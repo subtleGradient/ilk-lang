@@ -27,30 +27,31 @@ start, in `DATA/loop/deadline-HOST.json`) survives restarts.
 ## How it decides
 
 - **Queue:** [report/plan.py](../report/plan.py) writes it; `loop.py plan` puts it in `DATA/loop/queue.json` on
-  tosh. Until every Q0 gate is done, nothing else is claimed. The order (the orchestrator's, 2026-12-10, set from
-  measured costs) is:
-  1. the Q0 gates;
-  2. full control sets for n, p and p_med at M0 Re 2000 R1 and M0 Re 500 R1. Each set is seeds 0–2 at N
-     144/192/256 with chaos twins and mirrors, the step, box and precision ladder, and seeds 3–7 at 192;
-  3. N 384 for both strata, on tosh only (n and p of Re 2000 at the hero tier: they are also the videos);
-  4. seeds 3–7 at 256;
-  5. the one-factor swaps;
-  6. H1b's lobe set;
-  7. M2b (144 and 192 only) and R2 (A1 and A2);
-  8. everything else.
+  tosh. Until every Q0 gate is done, nothing else is claimed.
 
-  M3 stays out until the solver worker confirms its energy balance. `X_tw` and `X_oval` (and their bundle
-  references) are on hold until the bundle core's strand count is settled; `hold` is set on the item.
+  **The night's order** (the orchestrator's, about 21:00 EST on 2026-12-10). It was decided before any verdict
+  existed, breadth first and video data first. Order is not a PREREG matter, and no item was added or dropped
+  because of a result. There are two host-pinned lists. A chaos twin, mirror or scaled-box p_med always sits on
+  its partner's host.
 
-  **Where this departs from PLAN §3**, and why (order is not a PREREG matter):
-  - Re 500 moves up from Q10 to the first block. It is a declared M0 value, it is cheaper to resolve, and so it is
-    the likeliest stratum to converge tonight.
-  - M2b is limited to 144 and 192, because its explicit viscosity makes it slow.
-  - The hero runs move from cake to tosh at 384. 384 needs 11.4 GB and is 3.6 times slower on cake.
-  - N 512 is dropped: it fits neither host (SOLVER.md).
-  - The box control runs at N 256, because the 4-cell rule needs N ≥ 198 in the 6 fm box.
-- **Hosts work the same order in two lanes:** tosh takes N 256 and 384 first, cake takes N 96–192 first (and at
-  most 256). Each then falls back to the rest, in priority order.
+  tosh:
+  1. hero p and n at N 256, seed 1;
+  2. the minimum control set at 256 (seeds 0–2, chaos twins, mirrors, scaled-box p_med);
+  3. a broad sweep at 192, seed 1, refine tier: every one-factor swap and every lobe combination;
+  4. p and n (hero) and p_med (refine) at 384, seed 1, then ²H and ⁴He (box 6 fm, N 216, hero);
+  5. every lobe combination at 256, cheapest first. PREREG wants the two finest grids; all of them are queued, so
+     none is chosen by its outcome;
+  6. seeds 3–7 at 256, then Re 500 at 256.
+
+  cake:
+  1. the Re 2000 control sets at 144 and 192;
+  2. the same broad sweep at 144;
+  3. the Re 500 sets at 144 and 192;
+  4. R2 (A1) at 144 and 192;
+  5. seeds 3–7 at 192.
+
+  Then the rest, on either host: ladder axes, M2b, R2 A2, his levels, R3, t25. M3 is out for the night.
+  `X_tw`/`X_oval` carry the 0.92 % note (A-004).
 - **One solver version per comparison:** `deploy.sh` writes `ACCEPT_COMMITS`, every commit since the solver's
   files last changed.
   - A result counts only if its commit is in that list. Otherwise the run is done again with the deployed solver,
