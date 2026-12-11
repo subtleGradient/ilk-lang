@@ -1,3 +1,7 @@
+-- SUPERSEDED as a law statement (2026-12-10): the law a proof proves is `law_aarch64` in
+-- proto/mayaz.ilk/laws/bias.aarch64.ilk.lean. Unlike the statement below it also says that the run returns; this one
+-- speaks only of runs that do, so it is true of a cell that never returns. Kept as the type-check of the shapes
+-- against the model that test/hook_check.py runs.
 -- The machine-level statement of the bias laws, as the HOOK in proto/mayaz.ilk/laws/bias.ilk.lean describes it,
 -- written with the A64 model's names. A fragment, not a module: test/hook_check.py splices it after the law
 -- file and the cell's words, as `ilk prove` would, and type-checks it. Nothing is proved here. It shows that

@@ -120,6 +120,22 @@ class PlaceholderProof(unittest.TestCase):
             self.assertEqual(labels.proof_earns(pkg, "f", "aarch64", rec)[0], {"proof-footprint", "proof-functional"})
             self.assertEqual(labels.proof_record(pkg, "f", "aarch64", "draft", lean_ok=False)["earns"], [])
 
+    def test_law_tier_earns_the_rungs_of_the_shapes_it_applies_only_if_the_run_returns(self):
+        shapes = "-- status: UNRATIFIED\ndef footprint (n : Nat) : Prop := n = n\ndef functional (n : Nat) : Prop := n = n\n"
+        returning = ("def law_aarch64 : Prop :=\n  ∀ s₀, ∃ n s₁ log, Returns { code := Cell.FxFAarch64.words } s₀ n s₁ log ∧\n"
+                     "    footprint n  -- functional is not claimed\n")
+        conditional = ("def law_aarch64 : Prop :=\n  ∀ s₀ n s₁ log, Returns { code := Cell.FxFAarch64.words } s₀ n s₁ log →\n"
+                       "    footprint n ∧ functional n\n")
+        for tier_law, want in ((returning, ["proof-footprint"]), (conditional, [])):
+            tmp, root, pkg = package(shapes, "theorem law_aarch64_proof : law_aarch64 := x\n")
+            with tmp:
+                (pkg / "laws" / "f.aarch64.ilk.lean").write_text(tier_law)
+                rec = labels.proof_record(pkg, "f", "aarch64", "draft", lean_ok=True)
+                self.assertTrue(rec["laws"]["law_aarch64"]["about_cell"])
+                self.assertEqual(rec["earns"], want)
+                self.assertEqual(labels.proof_earns(pkg, "f", "aarch64", rec)[0], set(want))
+                self.assertEqual(labels.proof_record(pkg, "f", "aarch64", "draft", lean_ok=False)["earns"], [])
+
     def test_comment_mentions_do_not_count(self):
         body = labels.law_bodies("/- words Holds -/\ndef a : Prop := True -- words\n")["a"]
         self.assertFalse(labels.about_cell(body, "example : fx.f.a := a_proof", ["words", "Holds"]))
@@ -159,9 +175,12 @@ class Status(unittest.TestCase):
             labels.run_status(REPO / "proto" / "mayaz.ilk", out)
         text = out.getvalue()
         self.assertIn("nothing was run", text)
-        self.assertRegex(text, r"mayaz:bias/aarch64@\S+\s+(sampled|built)")
-        self.assertIn("earns nothing", text)                  # the bias placeholder proof
-        self.assertNotRegex(text, r"(?m)^  \S+\s+(footprint-)?proved")   # no cell leads with a proof label
+        # the real state since 2026-12-10: bias/aarch64 has a checked footprint proof of law_aarch64 (a draft law),
+        # and nothing has a functional proof
+        self.assertRegex(text, r"mayaz:bias/aarch64@\S+\s+footprint-proved · missing: .*\bproved\b")
+        self.assertRegex(text, r"bias/aarch64\s+lean pass · earns proof-footprint")
+        self.assertNotRegex(text, r"(?m)^  \S+\s+proved")    # no cell leads with the functional label
+        self.assertNotRegex(text, r"(?m)^  mayaz:(?!bias/aarch64@)\S+\s+footprint-proved")   # and only bias/aarch64 has a proof
 
     def test_a_bounded_record_shows_as_bounded(self):
         rec = {"status": "pass", "hash": "h", "evidence": ["rand 1: x"],

@@ -1,0 +1,45 @@
+/-! # The `bias` law, bound to the AArch64 cell (`law_aarch64`)
+
+`bias.ilk.lean` states the law's shapes with no machine in them. This file binds them to one call of the cell
+`mayaz:bias/aarch64` in ILK's AArch64 model (`ilk/lean/IlkLean/A64`), following the HOOK in that file and the
+ratification procedure v2 ("Clauses": `law_<T>`). `ilk prove` splices it after the cell's words, inside the law's
+namespace. It is the only law text that names a machine model. Draft: nothing here is ratified.
+
+**Today it claims the footprint and the return (verdict L1) only.** The functional law (`functional`, L4) is not a
+conjunct yet; [task-lawdd-bias-functional] adds it, which the procedure counts as a strengthening.
+
+The binding, as the generated `ilk.h` passes the arguments (AAPCS64):
+`bg bl posA segA L Lq ld` are `x0 … x6` at entry, read as unsigned 64-bit numbers; `sp` is SP at entry; `pos i` is the
+little-endian i32 at `posA + 4·i` in the entry memory, read as a signed number; memory before and after is the entry
+and exit states' bytes; `reads`/`writes` are the bytes of the data accesses the run reported (not instruction fetches).
+
+The statement says the call returns: for every entry state that meets the precondition there IS a run that reaches
+the return address, and the laws hold of it. A statement about "every run that returns" alone would also be true of a
+cell that never returns. Nothing is lost by the existential: a call is unique (`IlkLean.A64.returns_unique`), so the
+laws hold of every run that `Returns` describes.
+
+Added by this binding, beyond `pre` (each is a fact about the machine, not about `bias`):
+- the entry PC is the cell's first word (`Returns` requires it);
+- the return address in `x30` is not inside the cell. A call "returns" when the PC first equals the entry `x30`
+  (`Returns`). If that address were one of the cell's own words the run would stop there, before SP is restored, and the
+  return law would be false. A caller's return address is in the caller, so this costs nothing real. -/
+open IlkLean.A64
+
+def law_aarch64 : Prop :=
+  ∀ (base : BitVec 64) (s₀ : State),
+    let bg := (s₀.xn 0).toNat
+    let bl := (s₀.xn 1).toNat
+    let posA := (s₀.xn 2).toNat
+    let segA := (s₀.xn 3).toNat
+    let L := (s₀.xn 4).toNat
+    let Lq := (s₀.xn 5).toNat
+    let ld := (s₀.xn 6).toNat
+    let sp := s₀.sp.toNat
+    let pos : Nat → Int := fun i => (s₀.wordAt (posA + 4 * i)).toInt
+    s₀.pc = base →
+    pre bg bl posA segA L Lq ld sp pos →
+    4 * Cell.MayazBiasAarch64.words.length ≤ (s₀.xn 30 - base).toNat →
+    ∃ (n : Nat) (s₁ : State) (log : List Access),
+      Returns { base := base, code := Cell.MayazBiasAarch64.words, allow := allowAll } s₀ n s₁ log ∧
+      footprint bg bl posA segA L Lq ld sp (loaded log) (stored log) s₀.byteAt s₁.byteAt ∧
+      returns s₀.xn s₁.xn s₀.dn s₁.dn sp s₁.sp.toNat s₁.pc.toNat

@@ -33,7 +33,18 @@ allowed = []
 never = ["debug.skipKernelTC"]         # not admissible: invisible to the axiom audit (see SUBSET.md)
 
 [tactics]                              # `by` blocks may use only these; empty = term-mode proofs only
-allowed = []
+# The gate checks the head word only: `simp` admits `simp only [...]` and bare `simp` alike (A-0002's Fear).
+allowed = [
+  "simp",                      # A-0002  written `simp only [...]`: symbolic execution, one rewrite rule per encoding
+  "omega",                     # A-0003  linear arithmetic over Nat and Int: addresses, bounds, loop counters
+  "refine",                    # A-0004  a term with `?_` holes; also stands in for exact, intro, apply, by_cases
+  "have",                      # A-0005  a named intermediate fact, with destructuring
+  "cases",                     # A-0006  case analysis and equations between constructors
+  "and_intros",                # A-0007  split a conjunction so that omega gets one fact at a time
+  "split",                     # A-0008  the if/match of an unfolded `exec` (library frame lemmas only)
+  "first",                     # A-0009  one script for 34 instruction cases (library frame lemmas only)
+  "repeat",                    # A-0010  `split` until none is left (library frame lemmas only)
+]
 
 [isa]                                  # AArch64 encodings the model may decode, by Arm's encoding id (lib)
 # Ids, not mnemonics: a mnemonic is assembler syntax (`mov` is six encodings here). The decoder's table in

@@ -21,6 +21,11 @@
 #   proof-footprint  a proof record `<pkg>:<col>/<tier>@proof` whose inputs equal the current files and in which
 #                    the law named `footprint` was checked by Lean AND mentions the cell's words.
 #   proof-functional the same for the law named `functional`.
+#   law_<tier>       (lean/RATIFY.md v2: the statement in laws/<col>.<tier>.ilk.lean that binds the shapes to a run.)
+#                    Checked by Lean and mentioning the cell's words, it earns proof-footprint if its statement applies
+#                    the shape `footprint`, and proof-functional if it applies `functional`, but only when it says
+#                    that the run returns: an `∃` before `Returns`. "Every run that returns obeys the law" is also
+#                    true of a cell that never returns, and earns nothing.
 # A proof whose law statements do not mention the cell's words (a placeholder that restates the reference on a
 # small input) earns nothing: `ilk prove` says "earns nothing" and the record marks it.
 #

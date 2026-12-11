@@ -5290,6 +5290,23 @@
     "checked": "2026-12-10 22:57"
    }
   },
+  "mayaz:bias/aarch64@proof": {
+   "status": "pass",
+   "inputs": "b3a2d6bd7c7871696221d5d6e9270e00751a071f021f968ba5ecdbd425ef3082",
+   "laws": {
+    "worked_example": {
+     "about_cell": false
+    },
+    "law_aarch64": {
+     "about_cell": true
+    }
+   },
+   "law_label": "draft",
+   "earns": [
+    "proof-footprint"
+   ],
+   "checked": "2026-12-10 23:27"
+  },
   "mayaz:bias/law@ratify": {
    "status": "incomplete",
    "label": "cross-checked",

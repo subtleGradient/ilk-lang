@@ -11,7 +11,8 @@ because a package proof is only as sound as the library it imports. `lib` may al
 `inductive` (machine state, instruction AST); `pkg` may import only the library and defines no new types.
 
 **Starting minimum.** Lean core (implicit `Init`) only: no Std, Lean, Mathlib or Batteries. Axioms: `propext`,
-`Quot.sound`. Tactics: none, so the first proofs are term-mode and each tactic enters by entry. Forbidden: `sorry`,
+`Quot.sound`. Tactics: none, so the first proofs are term-mode and each tactic enters by entry (nine have:
+A-0002 to A-0010). Forbidden: `sorry`,
 `axiom`, `unsafe`, `partial`, `opaque`, `noncomputable`, `implemented_by`/`extern`/`csimp`, `native_decide`,
 `bv_decide`, `Lean.ofReduceBool`, custom syntax, macros, elaborators, attributes, every `#` command (`#eval`,
 `#exit`, ...), and `set_option` unless allowlisted.
@@ -20,6 +21,9 @@ because a package proof is only as sound as the library it imports. `lib` may al
 
 - `funext`, `omega`, `split`, `bv_omega` and `decide` over `∀ x : BitVec n` report `Quot.sound`; `simp` reports
   `propext`. Without both allowed almost nothing passes. `rfl`, `cases`, `induction`, `rw` report none.
+- Correction (2026-12-10, [A-0003](ADMISSIONS.md)): `omega` reports `Classical.choice` when a hypothesis in scope or
+  the goal contains `↔`, when the goal is a conjunction, and when the goal is not arithmetic. Core's lemmas about
+  `~~~` (`BitVec.toNat_not`, `getLsbD_not`, `neg_eq_not_add`, `shiftLeft_ushiftRight`) depend on it too.
 - `Classical.choice` arrives through `by_cases` on a Prop without a `Decidable` instance, `classical`,
   `Classical.em`, and **every `bv_decide`** (even one its preprocessing closes without the SAT solver).
 - `Lean.ofReduceBool` is deprecated (it depends on the axiom `Lean.trustCompiler`). `native_decide` and

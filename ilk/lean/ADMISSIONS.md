@@ -94,3 +94,183 @@ narrowed form its mask fixes (`ilk/lean/test/encodings.txt`; the restrictions ar
 - **Axioms reported:** none of the ISA's own; it is definitions only. The library's definitions report `propext`
   and `Quot.sound` (A-0000). No law is proved with it yet.
 - **Supersedes:** none.
+
+## 2026-12-10 the tactics of the first proof (A-0002 to A-0010)
+
+Nine tactics, admitted together by lane `lane/bias-footprint` for one need: the proof that `mayaz:bias/aarch64`
+obeys `law_aarch64` ([the proof](../../proto/mayaz.ilk/impl/aarch64/bias.ilk.lean), and the library lemmas it
+stands on: `IlkLean/A64/Run.lean`, `Bits.lean`, `Sym.lean`, `Frame.lean`). Counts are tactic heads as the gate sees
+them in those five files (1,705 lines, 188 theorems). Lean 4.34.0 on cake and tosh. Every proof here reports
+`propext` and `Quot.sound` only.
+
+**Tried and not admitted**, because the cheaper alternative cost nothing. The first draft used 21 tactics.
+`exact`, `intro`, `apply`, `constructor` and `by_cases` are `refine` with a term (`refine e`, `refine fun x ↦ ?_`,
+`refine ⟨?_, ?_⟩`, `refine (Decidable.em p).elim (fun h ↦ ?_) (fun h ↦ ?_)`): 0 lines added at 105 places, and
+`Decidable.em` cannot fall back to `Classical.em` the way `by_cases` does. `rw` is `simp only [e]`: 38 of 42 places
+worked unchanged, 4 needed a one- to three-line term (`▸`, `Eq.trans`). `induction` is a recursive theorem by
+equations (structural recursion, as the model's own `run` uses): 9 places, the same length. `decide` is the term
+`of_decide_eq_true rfl`: 10 places. `all_goals` is `<;>`: 14 places. `rfl`, `subst`, `obtain`, `unfold`,
+`rename_i`, `done`: `refine rfl`, `cases`, `have ⟨…⟩`, `simp only [f]`, named alternatives, nothing.
+
+**The gate's static pass reads `=>` as the start of a tactic alternative**, so a `fun x => e` inside a block that
+has alternatives is reported as tactic `e`. These files write `fun x ↦ e`. That is the charter's "write the proof
+differently", not an admission.
+
+## A-0002 2026-12-10 admit tactic `simp` (both)
+
+- **Tier:** single. Admitting agent: Claude Fable 5.2, lane `lane/bias-footprint`.
+- **Review:** none (single tier).
+- **Need:** `mayaz:bias/aarch64`, law `law_aarch64`. Symbolic execution of the cell's 79 instructions: each step
+  rewrites `Runs env G (n + 1) s Q` with the instruction's `exec_*` lemma and reads registers back through the
+  setters.
+- **Pain:** measured with `set_option diagnostics true` (threshold 0) on the proof file: its `simp only` calls apply
+  **9,672 rewrite steps**. Each would be one hand-written rewrite. 156 uses in the five files, always as
+  `simp only [...]` with every lemma named.
+- **Fear:** none for soundness (the kernel checks the term it builds). Two real hazards. (1) The gate reads the head
+  word, so it cannot tell `simp only [...]` from bare `simp`, whose lemma set changes between Lean versions: a bare
+  `simp` would pass the gate and break on the next toolchain. Convention until the gate reads arguments: `simp only`
+  with an explicit list. (2) Core's own simp lemmas may depend on `Classical.choice` (`BitVec.toNat_not`,
+  `getLsbD_not`, `shiftLeft_ushiftRight` and others do in 4.34); the axiom audit catches the use, and it did once here.
+- **Cheaper alternative tried:** `rw` chains for one block were not written: at 9,672 steps this is "cannot be
+  proved" in any budget. `rfl` in the kernel works for closed states (`test/A64Kernel.lean`) but not for a state
+  with unknown registers.
+- **Removal trigger:** a symbolic-execution step for straight-line blocks that is cheaper to check than rewriting
+  (a reflective checker proved once in the library), or the gate learning to require `only`: then narrow to that.
+- **Axioms reported:** `propext`, `Quot.sound` (`law_aarch64_proof`).
+- **Supersedes:** none.
+
+## A-0003 2026-12-10 admit tactic `omega` (both)
+
+- **Tier:** single. Admitting agent: Claude Fable 5.2, lane `lane/bias-footprint`.
+- **Review:** none (single tier).
+- **Need:** `mayaz:bias/aarch64`, law `law_aarch64`. Every address and bound: "this access lies inside the scratch",
+  "the pointer did not wrap at 2^64", "the loop counter is still below `Lq`". 111 uses.
+- **Pain:** one of the 111 goals written by hand, in full Lean, as a measurement:
+  `(sp - 8 * Lq + i * 4 % 2 ^ 64) % 2 ^ 64 + 4 ≤ sp` from `i < Lq`, `8 * Lq ≤ sp`, `sp < 2 ^ 64` took **17 lines**
+  of `Nat` lemmas against 1. At that rate the arithmetic alone is about 1,900 lines.
+- **Fear:** none for soundness. One measured hazard, which the first draft of [SUBSET.md](SUBSET.md) had wrong:
+  `omega` does **not** always stay inside `propext` and `Quot.sound`. In Lean 4.34 it reaches for `Classical.choice`
+  when (1) a hypothesis in scope or the goal contains `↔`, (2) the goal is a conjunction, or (3) the goal is not
+  arithmetic and it argues from contradictory hypotheses. The axiom audit rejected five lemmas for this before they
+  were rewritten: keep `↔` out of scope, split conjunctions first (A-0007), and state the contradiction
+  (`refine absurd h (by omega)`).
+- **Cheaper alternative tried:** the hand proof above; and core's `Nat` lemmas directly, kept where they are one
+  line (`row_bound`, `ok_scratch`, `ok_store`).
+- **Removal trigger:** a decision procedure for this fragment that is proved in the library, or `omega` starting to
+  need an axiom outside the allowlist on plain goals (the audit will show it).
+- **Axioms reported:** `propext`, `Quot.sound`.
+- **Supersedes:** none.
+
+## A-0004 2026-12-10 admit tactic `refine` (both)
+
+- **Tier:** single. Admitting agent: Claude Fable 5.2, lane `lane/bias-footprint`.
+- **Review:** none (single tier).
+- **Need:** `mayaz:bias/aarch64`, law `law_aarch64`. Closing or shaping a goal with a term: the one way a tactic
+  block here ends, introduces names, splits on a decidable proposition, or applies a lemma. 127 uses.
+- **Pain:** cannot be done without it once any other tactic is admitted: `simp only` and `omega` leave goals that
+  only a term closes, and no admitted tactic gives one. It replaces five tactics that are therefore not admitted
+  (above), at 0 added lines.
+- **Fear:** it accepts any term, so anything forbidden could be written inside one: the static pass still sees every
+  forbidden word, and the audit every axiom. A `?_` left unassigned is an error, not a hole.
+- **Cheaper alternative tried:** whole proofs as terms. Fine for the short ones (most of `Sym.lean` is terms); not possible where `simp only` or `omega` must run first.
+- **Removal trigger:** none while any tactic is admitted.
+- **Axioms reported:** none of its own.
+- **Supersedes:** none.
+
+## A-0005 2026-12-10 admit tactic `have` (both)
+
+- **Tier:** single. Admitting agent: Claude Fable 5.2, lane `lane/bias-footprint`.
+- **Review:** none (single tier).
+- **Need:** `mayaz:bias/aarch64`, law `law_aarch64`. Naming an intermediate fact, and taking an invariant apart:
+  `have ⟨hf, hpc, h9, hm, …⟩ := ha` opens `AtCol`'s eleven conjuncts in one line. 155 uses.
+- **Pain:** counted in the five files: 74 destructuring uses bind **539 components**. With `cases … with | intro a b`
+  that is one line per component, 465 lines more. The other 81 uses would each be
+  `refine (fun (h : T) ↦ ?_) e`: the same length, with the fact's name after its use.
+- **Fear:** none: it is the term `have`.
+- **Cheaper alternative tried:** `refine (fun h ↦ ?_) e` in `returns_unique` (it works and reads backwards) and
+  nested `cases` for the invariants (counted above, not written).
+- **Removal trigger:** none foreseen; remove if invariants become records with projections, which would make the
+  destructuring unnecessary.
+- **Axioms reported:** none of its own.
+- **Supersedes:** none.
+
+## A-0006 2026-12-10 admit tactic `cases` (both)
+
+- **Tier:** single. Admitting agent: Claude Fable 5.2, lane `lane/bias-footprint`.
+- **Review:** none (single tier).
+- **Need:** `mayaz:bias/aarch64`, law `law_aarch64`. Case analysis on `Except`, `Option`, `Or` and `Inst` (34
+  constructors), and equations between constructors: `cases h` turns `Except.ok (s, l) = Except.ok (s', l')` into
+  the two substitutions, and closes `Except.error f = Except.ok p`. 47 uses.
+- **Pain:** measured on `runs_zero`: its one `cases hr` as a term is **4 lines** (`Except.ok.inj`, `Prod.mk.inj`,
+  `▸`), and needs the motive when the equation is used in a dependent position. About 190 lines over the 47 uses.
+- **Fear:** none: it builds a `casesOn` term for the kernel.
+- **Cheaper alternative tried:** the term above; `match h : e with` for the non-equation uses, which works and was
+  used in definitions, but the equation hypotheses then need the same injection lemmas.
+- **Removal trigger:** none foreseen.
+- **Axioms reported:** none of its own.
+- **Supersedes:** none.
+
+## A-0007 2026-12-10 admit tactic `and_intros` (both)
+
+- **Tier:** single. Admitting agent: Claude Fable 5.2, lane `lane/bias-footprint`.
+- **Review:** none (single tier).
+- **Need:** `mayaz:bias/aarch64`, law `law_aarch64`. After a block is executed the goal is the next invariant: a
+  conjunction of 2 to 13 arithmetic facts, depending on how many `simp only` already closed. `omega` must get them
+  one at a time (A-0003: a conjunction as its goal brings in `Classical.choice`). 11 uses, all in the proof file.
+- **Pain:** without it each of the 11 places counts its conjuncts by hand (`refine ⟨?_, ?_, ?_⟩`), and the count
+  changes whenever an invariant gains a conjunct or `simp only` closes one more. Not measured in lines: the cost is
+  that every edit of an invariant breaks its block lemmas.
+- **Fear:** none: it applies `And.intro`.
+- **Cheaper alternative tried:** the explicit split, at one place (`touches_range`, two conjuncts, kept). `repeat`
+  with `refine ⟨?_, ?_⟩` splits only the first conjunct of a right-nested conjunction.
+- **Removal trigger:** `omega` proving a conjunction without `Classical.choice`.
+- **Axioms reported:** none of its own.
+- **Supersedes:** none.
+
+## A-0008 2026-12-10 admit tactic `split` (both)
+
+- **Tier:** single. Admitting agent: Claude Fable 5.2, lane `lane/bias-footprint`.
+- **Review:** none (single tier).
+- **Need:** `mayaz:bias/aarch64`, law `law_aarch64`, through three library lemmas: `exec_mem` (an instruction changes
+  only the bytes of the store it reports), `exec_x`, `exec_v` (it writes only its destination registers). Each holds
+  for every instruction, so `exec` is unfolded for all 34 and its `if`s and `match`es are split. 3 uses.
+- **Pain:** the two cases of `exec_mem` that are written out by hand (`strW`, `st1Post4s`) take 12 and 22 lines.
+  Without A-0008 to A-0010 the three lemmas are 34 cases each: about **300 lines** in place of 30, and a new
+  instruction adds three hand cases.
+- **Fear:** none for soundness. Used on a hypothesis it may pick an `if` other than the one meant; the script then
+  fails, it does not prove something else.
+- **Cheaper alternative tried:** `refine (Decidable.em c).elim …` per `if`, which is what the hand cases do; it needs
+  the condition written out, and the conditions differ by instruction.
+- **Removal trigger:** the frame lemmas being generated from the per-encoding `exec_*` lemmas instead of from `exec`.
+- **Axioms reported:** `propext`, `Quot.sound` (`exec_mem`).
+- **Supersedes:** none.
+
+## A-0009 2026-12-10 admit tactic `first` (both)
+
+- **Tier:** single. Admitting agent: Claude Fable 5.2, lane `lane/bias-footprint`.
+- **Review:** none (single tier).
+- **Need:** as A-0008: one script for the 34 cases of `exec_mem`, `exec_x` and `exec_v`. The cases are of three
+  kinds (the state is unchanged where it matters; one field is written; the instruction faulted), and `first` tries
+  the three closers in order. 3 uses.
+- **Pain:** as A-0008 (about 300 lines in place of 30).
+- **Fear:** a reader cannot see from the text which alternative closed which case. The kernel can.
+- **Cheaper alternative tried:** one `cases i with | … => …` alternative per instruction, written for two of them
+  (A-0008's numbers).
+- **Removal trigger:** as A-0008.
+- **Axioms reported:** none of its own.
+- **Supersedes:** none.
+
+## A-0010 2026-12-10 admit tactic `repeat` (both)
+
+- **Tier:** single. Admitting agent: Claude Fable 5.2, lane `lane/bias-footprint`.
+- **Review:** none (single tier).
+- **Need:** as A-0008: `repeat (split at h)`, because an unfolded `exec` case has zero, one or two `if`/`match` to
+  split depending on the instruction. 2 uses.
+- **Pain:** as A-0008.
+- **Fear:** it stops only when its tactic fails; a tactic that always succeeds would run to Lean's recursion limit
+  and fail the check, not pass it.
+- **Cheaper alternative tried:** `split at h` written twice fails on the cases that have one.
+- **Removal trigger:** as A-0008.
+- **Axioms reported:** none of its own.
+- **Supersedes:** none.
+

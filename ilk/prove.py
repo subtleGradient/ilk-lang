@@ -8,6 +8,8 @@ Files (design: proto/notes/ilk-multifile-design.md §3):
     PKG/laws/<col>.ilk.lean         the column's formal law, agent-written, hardware-neutral, trusted through
                                     lean/RATIFY.md (artifacts in PKG/laws/<col>.ratify/). Shared definitions are
                                     in PKG/laws/_*.ilk.lean. Each law is a parameterless `def NAME : Prop := ...`.
+    PKG/laws/<col>.<tier>.ilk.lean  optional: the law bound to one tier's machine model (`def law_<tier> : Prop`), the
+                                    statement a proof about that tier's cell proves (RATIFY.md v2, "Clauses").
     PKG/impl/<tier>/<col>.ilk.lean  the proof about that tier's cell, AI-owned. For every law NAME it defines
                                     `theorem NAME_proof : NAME`. Lemmas are in PKG/impl/<tier>/_*.ilk.lean.
 
@@ -18,8 +20,8 @@ generated file, in this order, and runs `lake env lean` on it from ilk/lean/:
     PKG/laws/_*.ilk.lean
     namespace <pkg>.<col> ... end           PKG/laws/<col>.ilk.lean
     cell_hook(...)                          the cell's words (ilk/a64cell.py's generated file), if it has any
-    namespace <pkg>.<col> ... end           PKG/laws/<col>.<tier>.ilk.lean, if any: `law_<tier>`, the only law text
-                                            that names a machine model (lean/RATIFY.md), so it follows the words
+    namespace <pkg>.<col> ... end           PKG/laws/<col>.<tier>.ilk.lean, if present: the tier's machine-level law
+                                            (`law_<tier>`, RATIFY.md v2), which may name the cell's words
     PKG/impl/<tier>/_*.ilk.lean
     open <pkg>.<col>                        then PKG/impl/<tier>/<col>.ilk.lean, the proof
     example : <pkg>.<col>.NAME := NAME_proof    one per law, generated here: the proof is checked against the law's
@@ -80,13 +82,6 @@ def cell_hook(pkg, col, tier):
     return f.read_text() if f.is_file() else ""
 
 
-def tier_law(pkg, col, tier):
-    """PKG/laws/<col>.<tier>.ilk.lean: the statement a proof of this tier's cell proves (`law_<tier>`, RATIFY.md), or
-    None. It is part of the column's law (ratified with it; its status line, if any, is ignored here)."""
-    f = Path(pkg) / "laws" / f"{col}.{tier}{EXT}"
-    return f if f.is_file() else None
-
-
 def law_check(ns, law):
     """The line that pins a proof to its law. The a64 lane may turn it into `Ilk.Holds cell pre law`."""
     return f"example : {ns}.{law} := {law}_proof"
@@ -125,6 +120,13 @@ def law_status(pkg, col):
     return ratify.law_label(pkg, col)
 
 
+def tier_law_file(pkg, col, tier):
+    """laws/<col>.<tier>.ilk.lean: the tier's machine-level statement (`law_<tier>`, lean/RATIFY.md v2, "Clauses"),
+    the only law text that names a machine model. Optional. It is spliced after the cell's words, in the law's namespace,
+    so it can name both the shapes of laws/<col>.ilk.lean and the cell; each `def NAME : Prop` in it needs a proof."""
+    return Path(pkg) / "laws" / f"{col}.{tier}{EXT}"
+
+
 def proof_files(pkg, cols=None):
     """(col, tier, proof path) for every impl/<tier>/<col>.ilk.lean, sorted; `_*` files are support, not proofs."""
     out = []
@@ -144,8 +146,11 @@ def assemble(pkg, col, tier, proof):
         raise ValueError(f"no formal law laws/{col}{EXT} for {col}/{tier}")
     law_text = law_path.read_text()
     laws = LAW_DEF.findall(law_text)
-    if not laws:
-        raise ValueError(f"laws/{col}{EXT} defines no law (`def NAME : Prop := ...`)")
+    tier_law = tier_law_file(pkg, col, tier)
+    tier_text = tier_law.read_text() if tier_law.is_file() else ""
+    if not laws and not LAW_DEF.findall(tier_text):
+        raise ValueError(f"laws/{col}{EXT} defines no law (`def NAME : Prop := ...`)"
+                         + (f", and neither does laws/{tier_law.name}" if tier_text else ""))
     ns = f"{ident(pkg.name.removesuffix('.ilk'))}.{ident(col)}"
     out, segs = [], []
 
@@ -161,13 +166,11 @@ def assemble(pkg, col, tier, proof):
     put(law_text, law_path)
     out.append(f"end {ns}")
     put(cell_hook(pkg, col, tier))
-    tl = tier_law(pkg, col, tier)
-    if tl is not None:
-        tl_text = tl.read_text()
+    if tier_text:
         out.append(f"namespace {ns}")
-        put(tl_text, tl)
+        put(tier_text, tier_law)
         out.append(f"end {ns}")
-        laws += [n for n in LAW_DEF.findall(tl_text) if n not in laws]
+        laws = laws + LAW_DEF.findall(tier_text)
     for f in sorted((pkg / "impl" / tier).glob("_*" + EXT)):
         put(f.read_text(), f)
     out.append(f"open {ns}")
@@ -200,8 +203,9 @@ def lib_files():
 def proof_sources(pkg, col, tier, proof):
     """Every package file that `assemble` splices into the generated file for this proof."""
     pkg = Path(pkg)
+    tier_law = tier_law_file(pkg, col, tier)
     return (sorted((pkg / "laws").glob("_*" + EXT)) + [pkg / "laws" / f"{col}{EXT}"]
-            + [f for f in [tier_law(pkg, col, tier)] if f is not None]
+            + ([tier_law] if tier_law.is_file() else [])
             + sorted((pkg / "impl" / tier).glob("_*" + EXT)) + [Path(proof)])
 
 

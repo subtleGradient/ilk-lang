@@ -169,3 +169,25 @@ Raw scores: [results/2026-12-10-w2-haiku45.jsonl](results/2026-12-10-w2-haiku45.
 - h4 is as lenient as h2 and still cost more in both waves, which points to spelling rather than leniency. A strict h2
   is the direct test.
 - `first try`: h2 21/24, h4 20, h0 18, h1 17, h3 15.
+
+### Wave 3 (2026-12-10): Haiku 4.5, 6 harder tasks, spelling vs leniency, and the hybrid
+
+Raw scores: [results/2026-12-10-w3-haiku45.jsonl](results/2026-12-10-w3-haiku45.jsonl). 5 variants x 6 tasks x 3 trials.
+
+- 89/90 solved (h5 lost one `utoa`), so success rate still does not separate variants. Cost does, by more than before.
+- Mean agent tokens: h2 4650, h2s 5933, h3l 9705, h3 12096, h5 13155. Differences, 95% bootstrap:
+
+| compare | what it isolates | extra tokens |
+|---|---|--:|
+| h3 - h2s | spelling, both strict | +6174 [3359, 9242] |
+| h3l - h2 | spelling, both lenient | +5045 [1932, 8865] |
+| h2s - h2 | strictness, Arm spelling | +1284 [43, 2518] |
+| h3 - h3l | strictness, golf spelling | +2453 [-2197, 6847] |
+| h5 - h2 | storing the file compact | +8458 [3376, 14303] |
+
+- **Spelling is the main effect:** compact spelling costs about twice as much as Arm under either reader. Leniency helps
+  Arm a little; for golf it is not established.
+- **The hybrid (type Arm, store compact) failed:** it costs as much as plain golf. Reading the compact file back is
+  enough to lose the benefit of typing Arm.
+- The gap grows with difficulty: +40% to +58% on the easy waves, about +100% to +180% here.
+- Limits: three trials, one model family (both Haikus), output + reasoning tokens only.

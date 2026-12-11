@@ -601,7 +601,7 @@ class SubsetGate(unittest.TestCase):
         self.assertFinds("skipKernelTC", "option", 1)
         self.assertFinds("exit", "command", 2)
         self.assertFinds("exit", "forbidden-token", 3)
-        self.assertFinds("tactic", "tactic", 1)
+        self.assertFinds("tactic", "tactic", 2)     # the unadmitted tactic itself (`trivial`); `by` is no finding now
         self.assertFinds("import", "import", 1)
         self.assertFinds("attribute", "attribute", 1)
         self.assertFinds("macro", "command", 1)
@@ -683,14 +683,16 @@ class ProveGate(unittest.TestCase):
     def amended(self, d, tactics=(), unforbid=()):
         import subset_gate
         sub = subset_gate.load_subset()
-        sub["tactics"]["allowed"] = list(tactics)
+        # on top of the live allowlist: the ILK library is gated too (scope lib), and it uses the admitted tactics
+        sub["tactics"]["allowed"] = sorted(set(sub["tactics"]["allowed"]) | set(tactics))
         sub["forbidden"]["tokens"] = [t for t in sub["forbidden"]["tokens"] if t not in unforbid]
         p = Path(d) / "subset.toml"
         p.write_text(_toml(sub))
         return p
 
     def test_forbidden_proofs_are_rejected_before_lean(self):
-        for name, word in (("prove-sorry", "sorry"), ("prove-native", "native_decide"), ("prove-tactic", "`by`")):
+        # prove-tactic uses `intro` and `exact`, which are not admitted (ADMISSIONS.md: `refine` stands in for both)
+        for name, word in (("prove-sorry", "sorry"), ("prove-native", "native_decide"), ("prove-tactic", "`intro`")):
             rc, out = self.run_prove(name + ".ilk")
             self.assertEqual(rc, 1, name)
             self.assertIn("outside the Lean subset", out)
@@ -755,6 +757,26 @@ class ProveFiles(unittest.TestCase):
                                              "example : prove_good.add.law_aarch64 := law_aarch64_proof")]
             self.assertEqual(order, sorted(order))
             self.assertIn(pkg / "laws" / "add.aarch64.ilk.lean", prove.proof_sources(pkg, "add", "aarch64", "p"))
+
+    def test_tier_law_is_spliced_after_the_law_and_needs_a_proof(self):
+        import prove
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d) / "p.ilk"
+            for rel, text in (("laws/x.ilk.lean", "-- status: UNRATIFIED\ndef shape (n : Nat) : Prop := n = n\ndef a : Prop := True\n"),
+                              ("laws/x.t.ilk.lean", "def law_t : Prop := shape 1\n"),
+                              ("laws/x.u.ilk.lean", "def law_u : Prop := False\n"),
+                              ("impl/t/x.ilk.lean", "theorem a_proof : a := trivial\ntheorem law_t_proof : law_t := rfl\n")):
+                (d / rel).parent.mkdir(parents=True, exist_ok=True)
+                (d / rel).write_text(text)
+            proof = d / "impl/t/x.ilk.lean"
+            text, segs, laws, _ = prove.assemble(d, "x", "t", proof)
+            self.assertEqual(laws, ["a", "law_t"])                      # another tier's law is not this proof's
+            self.assertNotIn("law_u", text)
+            order = [text.index(x) for x in ("def a : Prop", "end p.x", "namespace p.x\ndef law_t", "open p.x",
+                                             "theorem a_proof", "example : p.x.law_t := law_t_proof")]
+            self.assertEqual(order, sorted(order))
+            self.assertIn(d / "laws/x.t.ilk.lean", prove.proof_sources(d, "x", "t", proof))   # the gate reads it
+            self.assertIn(d / "laws/x.t.ilk.lean", [src for _, src, _ in segs])               # errors map back to it
 
     def test_missing_law_is_an_error(self):
         import prove
