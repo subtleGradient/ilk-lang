@@ -1,31 +1,31 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>hello</title>
-<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-mc:before{content:'registers a-z A-F = 0-31, fields in Arm operand order, trailing zero fields dropped\A';color:#888}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
+<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
 <script defer src="../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
 <ilk-mc isa="a64" cell="hello">
 <ilk-note>a whole Linux program, written as machine code: write(1, msg, len(msg)); exit(0). The length is derived from the text (movzlen)</ilk-note>
-movz a 1
-adr b L1
-<ilk-gen use="movzlen" reg="c" ref="msg">
-movz c 38
+mov x0, #1
+adr x1, L1
+<ilk-gen use="movzlen" reg="x2" ref="msg">
+mov x2, #38
 </ilk-gen>
-movz i 64
-svc
-movz a
-movz i 93
-svc
+mov x8, #64
+svc #0
+mov x0, #0
+mov x8, #93
+svc #0
 L1:
 <ilk-gen use="ascii" id="msg" text="Hello from hand-written machine code!\n">
-.w 6c6c6548
-.w 7266206f
-.w 68206d6f
-.w 2d646e61
-.w 74697277
-.w 206e6574
-.w 6863616d
-.w 20656e69
-.w 65646f63
-.w 00000a21
+.word 0x6c6c6548
+.word 0x7266206f
+.word 0x68206d6f
+.word 0x2d646e61
+.word 0x74697277
+.word 0x206e6574
+.word 0x6863616d
+.word 0x20656e69
+.word 0x65646f63
+.word 0x00000a21
 </ilk-gen>
 </ilk-mc>

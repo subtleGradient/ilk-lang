@@ -3,14 +3,28 @@
   "enhanced": true,
   "rows": 79,
   "scripts": [
-   "/tom/ilk-lanes/lane-ilk-mc-viewer/ilk/mc/ilk-mc.js"
+   "/tom/ilk-lanes/lane-mc-arm/ilk/mc/ilk-mc.js"
   ],
   "defined": true
  },
- "tip": "+0x0000   0xd37ef4cb\nlsl x11, x6, #2\n= ubfm x11, x6, #62, #61",
+ "tip": "+0x0000   0xd37ef4cb\nUBFM_64M_bitfield\nr=62 k=61 n=6 d=11",
  "clicked": "L2",
  "flash": true,
- "regs": "+0x0000 d37ef4cbubfm x11 x6 62 61 | +0x0004 d37df0a6ubfm x6 x5 61 60 | +0x0008 91003cc6add.i x6 x6 15",
+ "gutter": "+0x0000 d37ef4cblsl x11, x6, #2 | +0x0004 d37df0a6lsl x6, x5, #3 | +0x0008 91003cc6add x6, x6, #15",
+ "aliasTip": "+0x0008   0x91003cc6\nADD_64_addsub_imm\nh=0 i=15 n=6 d=6",
+ "listings": {
+  "proto/common.ilk/impl/aarch64/colscale.ilk.a64.htm": "20 words, 0 errors",
+  "proto/common.ilk/impl/aarch64/expneg.ilk.a64.htm": "54 words, 0 errors",
+  "proto/common.ilk/impl/aarch64/gelu.ilk.a64.htm": "99 words, 0 errors",
+  "proto/common.ilk/impl/aarch64/softmax.ilk.a64.htm": "165 words, 0 errors",
+  "proto/dllm.ilk/impl/aarch64/gather.ilk.a64.htm": "24 words, 0 errors",
+  "proto/hello.ilk/demo/hello.linux.ilk.a64.htm": "18 words, 0 errors",
+  "proto/hello.ilk/impl/aarch64/hello.ilk.a64.htm": "9 words, 0 errors",
+  "proto/mayaz.ilk/impl/aarch64/bias.ilk.a64.htm": "79 words, 0 errors",
+  "proto/mayaz.ilk/impl/aarch64/geglu.ilk.a64.htm": "113 words, 0 errors",
+  "proto/mayaz.ilk/impl/aarch64/ln.ilk.a64.htm": "106 words, 0 errors",
+  "proto/mayaz.ilk/impl/aarch64/rope.ilk.a64.htm": "35 words, 0 errors"
+ },
  "copied": {
   "enhanced": false,
   "rows": 0,

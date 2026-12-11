@@ -1,18 +1,22 @@
 # ilk/mc/a64.toml: the A64 encoding table behind the machine-code listings (.ilk.a64.htm).
 # Design: proto/notes/ilk-mc-listing-design.md (section 9). Seeded 2026-12-09 from the prototype table
-# (proto/notes/ilk-mc-listing/a64_proto.py): the 64 encodings the eight non-AMX aarch64 cells use. The roundtrip task
+# (proto/notes/ilk-mc-listing/a64_proto.py): the 64 encodings the eight non-AMX aarch64 cells use; `svc` was added later. The roundtrip task
 # extends it; the viewer (ilk/mc/ilk-mc.js) and `ilk` both interpret it with no per-instruction code.
 #
 # [[op]]  one encoding.
 #   name   unique key.
-#   op     the listing's op name (the Arm mnemonic of the encoding, `.form` where one mnemonic has several encodings).
-#          A shape kind (ARR, FARR, Q, QL) adds a `.shape` suffix.
 #   pat    32 bits MSB first: 0/1 fixed, any other letter is a field bit. Spaces are ignored. Entries are disjoint.
-#   f      fields in listing order, `letter:KIND`. A KIND is one of [kind.*] below.
+#   f      the fields, `letter:KIND`. A KIND is one of [kind.*] below. Every field bit is in exactly one of them.
 #   class  colouring class (viewer only): alu logic move branch mem vint vmove vfp vmem.
-#   asm    the conventional spelling for hover: {letter} or {letter:filter}; see ilk-mc.js (`FILTERS`).
-#   alias  optional, first match wins: `COND... => asm`. COND is `l=N`, `l!=N`, `l=@m` or `l=@m+N` (field l equals a number
-#          or another field plus N). An empty COND always matches. Hover shows the alias (what objdump prints) first.
+#   asm    the Arm spellings, in order: `COND... => template`. The first whose conditions hold is the canonical one; the
+#          reader takes any of them. COND is `l=N`, `l!=N`, `l<N`, `l>N`, or the same against a field, `l=@m` or `l=@m+N`.
+#          A reader has to satisfy them too, so an alias never reads as another word; an `=` supplies a field the text
+#          leaves out. `{l}` is field l written by its kind, `{l:filter}` by a filter (mclist.py FILTERS and ilk-mc.js, the
+#          same names). No two entries may read one text as different words: mclist.py refuses such a line, and
+#          test_mclist.py looks for one.
+#   undef  optional: conditions, any of which makes the word undefined in Arm's decode pseudocode though the diagram
+#          admits it. Such a word has no Arm spelling and is written `.inst`.
+#   use    optional: "program" marks an instruction a whole program may use and a cell may not (a system call).
 #   arm    Arm's encoding id(s) (A64 ISA XML 2026-09), space separated. An entry covers one id, or several that differ
 #          only in a field the entry reads raw (`ld1`: one register-count opcode per id). The id is of the encoding
 #          itself, never of an alias (`UBFM_64M_bitfield`, not `LSL_UBFM_64M_bitfield`). `ilk/mc/armcheck.py` checks
@@ -25,11 +29,12 @@
 #          guard, joined by `|`: `o=7 => ld1Post4s: n t | o=2 => ld1FourPost4s: n t` (LD1 of one register, and of
 #          four). `ilk/mc/leancheck.py` checks the encodings against Lean's, and the fields by running Lean's
 #          decoder on words.
-#   The table is a rendering of Arm's encoding diagrams, so a word an encoding's diagram admits renders as that
-#   encoding even where Arm's decode pseudocode makes it UNDEFINED (a reserved bitmask immediate, an `imm3` above 4, a
-#   reserved arrangement, `shl` with immh = 0). Round trips need no more than that. The Lean decoder, which is the
-#   trusted one, rejects the first two (`unsupported`); it also fixes the extra bits that bias does not vary.
-# [kind.K] says how a field renders. `bits` lists the pattern letters a multi-letter kind reads (default: its letter).
+#   A word that no spelling covers (undefined, a reserved immediate, or bits set that Arm ignores in `dup`'s
+#   imm5 or `and`'s immr) is written `.inst 0x…`, exactly as a word outside the table is. The Lean decoder, which is the trusted one, rejects the
+#   reserved immediates too (`unsupported`); it also fixes the extra bits that bias does not vary.
+# [missing]  instructions an author reaches for that no listing here has needed yet, and what to write instead: the reader
+#          says so when it meets one. An instruction gets an entry when a real listing uses it, not before.
+# [kind.K] says what a field is. `bits` lists the pattern letters a multi-letter kind reads (default: its letter).
 
 [kind.X]
 doc = "x register, 31 = zr"
@@ -88,631 +93,719 @@ bits = "i"
 doc = "branch target, imm19 words"
 bits = "i"
 
+[missing]
+sub = "Subtract registers with `subs x0, x1, x2`, which also sets the flags; put a number in a register first"
+csel = "Branch instead: `cmp x0, x1`, `b.ge L1`, `mov x0, x1`, `L1:`"
+cbnz = "Use `cmp x0, #0` and `b.ne L1`"
+ldrb = "Read a word (4 bytes) and keep one byte: `ldr w2, [x1, x3]`, `and x2, x2, #0xff`"
+ldr = "Only `ldr w0, [x1, x2]` and its index forms exist: 32 bits, with a register offset. For no offset write `ldr w0, [x1, xzr]`"
+str = "Only `str w0, [x1, x2]` and its index forms exist: 32 bits, with a register offset. For no offset write `str w0, [x1, xzr]`"
+ldp = "Only `ldp d8, d9, [sp, #16]` and its post-index form exist: pairs of d registers"
+stp = "Only `stp d8, d9, [sp, #16]` and its pre-index form exist: pairs of d registers"
+
 [[op]]
 name = "add.e"
-op = "add.e"
 pat = "10001011001 mmmmm ooo iii nnnnn ddddd"
 f = "d:XS n:XS m:X o:U i:U"
 class = "alu"
 arm = "ADD_64_addsub_ext"
 lean = "addExt: m i n d"
-asm = "add {d}, {n}, {m}, {o:ext} #{i}"
+undef = ["i>4"]
+asm = [
+  "d=31 o=3 i=0 => add {d}, {n}, {m}",
+  "n=31 o=3 i=0 => add {d}, {n}, {m}",
+  "d=31 o=3 => add {d}, {n}, {m}, lsl #{i}",
+  "n=31 o=3 => add {d}, {n}, {m}, lsl #{i}",
+  "i=0 => add {d}, {n}, {m}, {o:extx}",
+  "=> add {d}, {n}, {m}, {o:extx} #{i}",
+  "i=0 => add {d}, {n}, {m:w}, {o:extw}",
+  "=> add {d}, {n}, {m:w}, {o:extw} #{i}",
+]
 
 [[op]]
 name = "sub.e"
-op = "sub.e"
 pat = "11001011001 mmmmm ooo iii nnnnn ddddd"
 f = "d:XS n:XS m:X o:U i:U"
 class = "alu"
 arm = "SUB_64_addsub_ext"
 lean = "subExt: m i n d"
-asm = "sub {d}, {n}, {m}, {o:ext} #{i}"
+undef = ["i>4"]
+asm = [
+  "d=31 o=3 i=0 => sub {d}, {n}, {m}",
+  "n=31 o=3 i=0 => sub {d}, {n}, {m}",
+  "d=31 o=3 => sub {d}, {n}, {m}, lsl #{i}",
+  "n=31 o=3 => sub {d}, {n}, {m}, lsl #{i}",
+  "i=0 => sub {d}, {n}, {m}, {o:extx}",
+  "=> sub {d}, {n}, {m}, {o:extx} #{i}",
+  "i=0 => sub {d}, {n}, {m:w}, {o:extw}",
+  "=> sub {d}, {n}, {m:w}, {o:extw} #{i}",
+]
 
 [[op]]
 name = "add.r"
-op = "add"
 pat = "10001011 hh 0 mmmmm iiiiii nnnnn ddddd"
 f = "d:X n:X m:X h:U i:U"
 class = "alu"
 arm = "ADD_64_addsub_shift"
 lean = "addShift: m i n d"
-asm = "add {d}, {n}, {m}, {h:shift} #{i}"
+undef = ["h=3"]
+asm = [
+  "h=0 i=0 => add {d}, {n}, {m}",
+  "=> add {d}, {n}, {m}, {h:shift} #{i}",
+]
 
 [[op]]
 name = "subs.r"
-op = "subs"
 pat = "11101011 hh 0 mmmmm iiiiii nnnnn ddddd"
 f = "d:X n:X m:X h:U i:U"
 class = "alu"
 arm = "SUBS_64_addsub_shift"
 lean = "subsShift: m i n d"
-asm = "subs {d}, {n}, {m}, {h:shift} #{i}"
-alias = ["d=31 h=0 i=0 => cmp {n}, {m}", "d=31 => cmp {n}, {m}, {h:shift} #{i}"]
+undef = ["h=3"]
+asm = [
+  "d=31 h=0 i=0 => cmp {n}, {m}",
+  "d=31 => cmp {n}, {m}, {h:shift} #{i}",
+  "n=31 h=0 i=0 => negs {d}, {m}",
+  "n=31 => negs {d}, {m}, {h:shift} #{i}",
+  "h=0 i=0 => subs {d}, {n}, {m}",
+  "=> subs {d}, {n}, {m}, {h:shift} #{i}",
+]
 
 [[op]]
 name = "orr.r"
-op = "orr"
 pat = "10101010 hh 0 mmmmm iiiiii nnnnn ddddd"
 f = "d:X n:X m:X h:U i:U"
 class = "logic"
 arm = "ORR_64_log_shift"
 lean = "orrShift: m i n d"
-asm = "orr {d}, {n}, {m}, {h:shift} #{i}"
-alias = ["n=31 h=0 i=0 => mov {d}, {m}"]
+asm = [
+  "n=31 h=0 i=0 => mov {d}, {m}",
+  "h=0 i=0 => orr {d}, {n}, {m}",
+  "=> orr {d}, {n}, {m}, {h:shift} #{i}",
+]
 
 [[op]]
 name = "add.i"
-op = "add.i"
 pat = "100100010 h iiiiiiiiiiii nnnnn ddddd"
 f = "d:XS n:XS i:U h:U"
 class = "alu"
 arm = "ADD_64_addsub_imm"
 lean = "addImm: h i n d"
-asm = "add {d}, {n}, #{i}{h:sh12}"
-alias = ["i=0 h=0 n=31 => mov {d}, {n}", "i=0 h=0 d=31 => mov {d}, {n}"]
+asm = [
+  "d=31 i=0 h=0 => mov {d}, {n}",
+  "n=31 i=0 h=0 => mov {d}, {n}",
+  "=> add {d}, {n}, #{i:imm12}",
+  "h=1 => add {d}, {n}, #{i}, lsl #12",
+]
 
 [[op]]
 name = "subs.i"
-op = "subs.i"
 pat = "111100010 h iiiiiiiiiiii nnnnn ddddd"
 f = "d:X n:XS i:U h:U"
 class = "alu"
 arm = "SUBS_64S_addsub_imm"
-asm = "subs {d}, {n}, #{i}{h:sh12}"
-alias = ["d=31 => cmp {n}, #{i}{h:sh12}"]
+asm = [
+  "d=31 => cmp {n}, #{i:imm12}",
+  "d=31 h=1 => cmp {n}, #{i}, lsl #12",
+  "=> subs {d}, {n}, #{i:imm12}",
+  "h=1 => subs {d}, {n}, #{i}, lsl #12",
+]
 
 [[op]]
 name = "subs.iw"
-op = "subs.iw"
 pat = "011100010 h iiiiiiiiiiii nnnnn ddddd"
 f = "d:W n:WS i:U h:U"
 class = "alu"
 arm = "SUBS_32S_addsub_imm"
 lean = "subsImmW: h i n d"
-asm = "subs {d}, {n}, #{i}{h:sh12}"
-alias = ["d=31 => cmp {n}, #{i}{h:sh12}"]
+asm = [
+  "d=31 => cmp {n}, #{i:imm12}",
+  "d=31 h=1 => cmp {n}, #{i}, lsl #12",
+  "=> subs {d}, {n}, #{i:imm12}",
+  "h=1 => subs {d}, {n}, #{i}, lsl #12",
+]
 
 [[op]]
 name = "and.i"
-op = "and.i"
 pat = "100100100 N rrrrrr kkkkkk nnnnn ddddd"
 f = "d:XS n:X N:U r:U k:U"
 class = "logic"
 arm = "AND_64_log_imm"
 lean = "andImm: N r k n d"
-asm = "and {d}, {n}, #{N:bm}"
+asm = ["=> and {d}, {n}, #{N:mask}"]
 
 [[op]]
 name = "ubfm"
-op = "ubfm"
 pat = "1101001101 rrrrrr kkkkkk nnnnn ddddd"
 f = "d:X n:X r:U k:U"
 class = "logic"
 arm = "UBFM_64M_bitfield"
 lean = "ubfm: r k n d"
-asm = "ubfm {d}, {n}, #{r}, #{k}"
-alias = ["k!=63 r=@k+1 => lsl {d}, {n}, #{k:sub63}"]
+asm = [
+  "k=63 => lsr {d}, {n}, #{r}",
+  "k!=63 r=@k+1 => lsl {d}, {n}, #{k:from63}",
+  "k<@r => ubfiz {d}, {n}, #{r:from64}, #{k:plus1}",
+  "=> ubfx {d}, {n}, #{r}, #{k:width}",
+  "=> ubfm {d}, {n}, #{r}, #{k}",
+]
 
 [[op]]
 name = "movz"
-op = "movz"
 pat = "110100101 hh iiiiiiiiiiiiiiii ddddd"
 f = "d:X i:U h:U"
 class = "move"
 arm = "MOVZ_64_movewide"
 lean = "movz: =1 h i d"
-asm = "movz {d}, #{i}{h:sh16}"
-alias = ["=> mov {d}, #{i:movimm}"]
+asm = [
+  "i!=0 => mov {d}, #{i:wide}",
+  "h=0 => mov {d}, #{i}",
+  "h=0 => movz {d}, #{i}",
+  "=> movz {d}, #{i}, lsl #{h:x16}",
+]
 
 [[op]]
 name = "movz.w"
-op = "movz.w"
 pat = "0101001010 h iiiiiiiiiiiiiiii ddddd"
 f = "d:W i:U h:U"
 class = "move"
 arm = "MOVZ_32_movewide"
 lean = "movz: =0 h i d"
-asm = "movz {d}, #{i}{h:sh16}"
-alias = ["=> mov {d}, #{i:movimm}"]
+asm = [
+  "i!=0 => mov {d}, #{i:wide}",
+  "h=0 => mov {d}, #{i}",
+  "h=0 => movz {d}, #{i}",
+  "=> movz {d}, #{i}, lsl #{h:x16}",
+]
 
 [[op]]
 name = "movn.w"
-op = "movn.w"
 pat = "0001001010 h iiiiiiiiiiiiiiii ddddd"
 f = "d:W i:U h:U"
 class = "move"
 arm = "MOVN_32_movewide"
 lean = "movnW: h i d"
-asm = "movn {d}, #{i}{h:sh16}"
-alias = ["=> mov {d}, #{i:movnimm}"]
+asm = [
+  "i!=0 i!=65535 => mov {d}, #{i:notwide}",
+  "i=0 h=0 => mov {d}, #{i:notwide}",
+  "h=0 => movn {d}, #{i}",
+  "=> movn {d}, #{i}, lsl #{h:x16}",
+]
 
 [[op]]
 name = "movk.w"
-op = "movk.w"
 pat = "0111001010 h iiiiiiiiiiiiiiii ddddd"
 f = "d:W i:U h:U"
 class = "move"
 arm = "MOVK_32_movewide"
-asm = "movk {d}, #{i}{h:sh16}"
+asm = [
+  "h=0 => movk {d}, #{i}",
+  "=> movk {d}, #{i}, lsl #{h:x16}",
+]
 
 [[op]]
 name = "madd"
-op = "madd"
 pat = "10011011000 mmmmm 0 aaaaa nnnnn ddddd"
 f = "d:X n:X m:X a:X"
 class = "alu"
 arm = "MADD_64A_dp_3src"
 lean = "madd: m a n d"
-asm = "madd {d}, {n}, {m}, {a}"
-alias = ["a=31 => mul {d}, {n}, {m}"]
+asm = [
+  "a=31 => mul {d}, {n}, {m}",
+  "=> madd {d}, {n}, {m}, {a}",
+]
 
 [[op]]
 name = "csinv.w"
-op = "csinv.w"
 pat = "01011010100 mmmmm cccc 00 nnnnn ddddd"
 f = "d:W n:W m:W c:C"
 class = "alu"
 arm = "CSINV_32_condsel"
 lean = "csinvW: m c n d"
-asm = "csinv {d}, {n}, {m}, {c}"
-alias = ["n=31 m=31 => csetm {d}, {c:inv}"]
+asm = [
+  "n=31 m=31 c<14 => csetm {d}, {c:inv}",
+  "m=@n c<14 => cinv {d}, {n}, {c:inv}",
+  "=> csinv {d}, {n}, {m}, {c}",
+]
 
 [[op]]
 name = "adr"
-op = "adr"
 pat = "0 ll 10000 iiiiiiiiiiiiiiiiiii ddddd"
 f = "d:X A:ADR"
 class = "move"
 arm = "ADR_only_pcreladdr"
-asm = "adr {d}, {A:tgt}"
+asm = ["=> adr {d}, {A:to}"]
 
 [[op]]
 name = "b"
-op = "b"
 pat = "000101 iiiiiiiiiiiiiiiiiiiiiiiiii"
 f = "i:B26"
 class = "branch"
 arm = "B_only_branch_imm"
 lean = "b: i"
-asm = "b {i:tgt}"
+asm = ["=> b {i:to}"]
 
 [[op]]
 name = "b.c"
-op = "b.c"
 pat = "01010100 iiiiiiiiiiiiiiiiiii 0 cccc"
 f = "c:C i:B19"
 class = "branch"
 arm = "B_only_condbranch"
 lean = "bCond: i c"
-asm = "b.{c} {i:tgt}"
+asm = ["=> b.{c} {i:to}"]
 
 [[op]]
 name = "cbz"
-op = "cbz"
 pat = "10110100 iiiiiiiiiiiiiiiiiii ttttt"
 f = "t:X i:B19"
 class = "branch"
 arm = "CBZ_64_compbranch"
-asm = "cbz {t}, {i:tgt}"
+asm = ["=> cbz {t}, {i:to}"]
 
 [[op]]
 name = "ret"
-op = "ret"
 pat = "1101011001011111000000 nnnnn 00000"
 f = "n:X"
 class = "branch"
 arm = "RET_64R_branch_reg"
 lean = "ret: n"
-asm = "ret {n}"
+asm = [
+  "n=30 => ret",
+  "=> ret {n}",
+]
+
+[[op]]
+name = "svc"
+pat = "11010100000 iiiiiiiiiiiiiiii 00001"
+f = "i:U"
+class = "branch"
+arm = "SVC_EX_exception"
+use = "program"
+asm = ["=> svc #{i}"]
 
 [[op]]
 name = "ldr.wr"
-op = "ldr.wr"
 pat = "10111000011 mmmmm ooo S 10 nnnnn ttttt"
 f = "t:W n:XS m:X o:U S:U"
 class = "mem"
 arm = "LDR_32_ldst_regoff"
 lean = "ldrW: m S n t"
-asm = "ldr {t}, [{n}, {m}, {o:ext} #{S:x2}]"
+undef = ["o=0", "o=1", "o=4", "o=5"]
+asm = [
+  "o=3 S=0 => ldr {t}, [{n}, {m}]",
+  "o=3 S=1 => ldr {t}, [{n}, {m}, lsl #2]",
+  "o=7 S=0 => ldr {t}, [{n}, {m}, sxtx]",
+  "o=7 S=1 => ldr {t}, [{n}, {m}, sxtx #2]",
+  "S=0 => ldr {t}, [{n}, {m:w}, {o:extw}]",
+  "S=1 => ldr {t}, [{n}, {m:w}, {o:extw} #2]",
+]
 
 [[op]]
 name = "str.wr"
-op = "str.wr"
 pat = "10111000001 mmmmm ooo S 10 nnnnn ttttt"
 f = "t:W n:XS m:X o:U S:U"
 class = "mem"
 arm = "STR_32_ldst_regoff"
 lean = "strW: m S n t"
-asm = "str {t}, [{n}, {m}, {o:ext} #{S:x2}]"
+undef = ["o=0", "o=1", "o=4", "o=5"]
+asm = [
+  "o=3 S=0 => str {t}, [{n}, {m}]",
+  "o=3 S=1 => str {t}, [{n}, {m}, lsl #2]",
+  "o=7 S=0 => str {t}, [{n}, {m}, sxtx]",
+  "o=7 S=1 => str {t}, [{n}, {m}, sxtx #2]",
+  "S=0 => str {t}, [{n}, {m:w}, {o:extw}]",
+  "S=1 => str {t}, [{n}, {m:w}, {o:extw} #2]",
+]
 
 [[op]]
 name = "ldp.d+"
-op = "ldp.dp"
 pat = "0110110011 iiiiiii aaaaa nnnnn ttttt"
 f = "t:D a:D n:XS i:S"
 class = "mem"
 arm = "LDP_D_ldstpair_post"
-asm = "ldp {t}, {a}, [{n}], #{i:x8}"
+asm = ["=> ldp {t}, {a}, [{n}], #{i:x8}"]
 
 [[op]]
 name = "ldp.d"
-op = "ldp.d"
 pat = "0110110101 iiiiiii aaaaa nnnnn ttttt"
 f = "t:D a:D n:XS i:S"
 class = "mem"
 arm = "LDP_D_ldstpair_off"
-asm = "ldp {t}, {a}, [{n}, #{i:x8}]"
+asm = [
+  "i=0 => ldp {t}, {a}, [{n}]",
+  "=> ldp {t}, {a}, [{n}, #{i:x8}]",
+]
 
 [[op]]
 name = "stp.d"
-op = "stp.d"
 pat = "0110110100 iiiiiii aaaaa nnnnn ttttt"
 f = "t:D a:D n:XS i:S"
 class = "mem"
 arm = "STP_D_ldstpair_off"
-asm = "stp {t}, {a}, [{n}, #{i:x8}]"
+asm = [
+  "i=0 => stp {t}, {a}, [{n}]",
+  "=> stp {t}, {a}, [{n}, #{i:x8}]",
+]
 
 [[op]]
 name = "stp.d!"
-op = "stp.dw"
 pat = "0110110110 iiiiiii aaaaa nnnnn ttttt"
 f = "t:D a:D n:XS i:S"
 class = "mem"
 arm = "STP_D_ldstpair_pre"
-asm = "stp {t}, {a}, [{n}, #{i:x8}]!"
+asm = ["=> stp {t}, {a}, [{n}, #{i:x8}]!"]
 
 [[op]]
 name = "add.v"
-op = "add"
 pat = "0 q 001110 zz 1 mmmmm 100001 nnnnn ddddd"
 f = "T:ARR d:V n:V m:V"
 class = "vint"
 arm = "ADD_asimdsame_only"
 lean = "add4s: m n d"
-asm = "add {d}.{T}, {n}.{T}, {m}.{T}"
+undef = ["q=0 z=3"]
+asm = ["=> add {d}.{T}, {n}.{T}, {m}.{T}"]
 
 [[op]]
 name = "sub.v"
-op = "sub"
 pat = "0 q 101110 zz 1 mmmmm 100001 nnnnn ddddd"
 f = "T:ARR d:V n:V m:V"
 class = "vint"
 arm = "SUB_asimdsame_only"
 lean = "sub4s: m n d"
-asm = "sub {d}.{T}, {n}.{T}, {m}.{T}"
+undef = ["q=0 z=3"]
+asm = ["=> sub {d}.{T}, {n}.{T}, {m}.{T}"]
 
 [[op]]
 name = "cmeq.v"
-op = "cmeq"
 pat = "0 q 101110 zz 1 mmmmm 100011 nnnnn ddddd"
 f = "T:ARR d:V n:V m:V"
 class = "vint"
 arm = "CMEQ_asimdsame_only"
 lean = "cmeq4s: m n d"
-asm = "cmeq {d}.{T}, {n}.{T}, {m}.{T}"
+undef = ["q=0 z=3"]
+asm = ["=> cmeq {d}.{T}, {n}.{T}, {m}.{T}"]
 
 [[op]]
 name = "cmge.v"
-op = "cmge"
 pat = "0 q 001110 zz 1 mmmmm 001111 nnnnn ddddd"
 f = "T:ARR d:V n:V m:V"
 class = "vint"
 arm = "CMGE_asimdsame_only"
 lean = "cmge4s: m n d"
-asm = "cmge {d}.{T}, {n}.{T}, {m}.{T}"
+undef = ["q=0 z=3"]
+asm = ["=> cmge {d}.{T}, {n}.{T}, {m}.{T}"]
 
 [[op]]
 name = "cmeq.0"
-op = "cmeq.z"
 pat = "0 q 001110 zz 100000100110 nnnnn ddddd"
 f = "T:ARR d:V n:V"
 class = "vint"
 arm = "CMEQ_asimdmisc_Z"
 lean = "cmeqZ4s: n d"
-asm = "cmeq {d}.{T}, {n}.{T}, #0"
+undef = ["q=0 z=3"]
+asm = ["=> cmeq {d}.{T}, {n}.{T}, #0"]
 
 [[op]]
 name = "cmge.0"
-op = "cmge.z"
 pat = "0 q 101110 zz 100000100010 nnnnn ddddd"
 f = "T:ARR d:V n:V"
 class = "vint"
 arm = "CMGE_asimdmisc_Z"
 lean = "cmgeZ4s: n d"
-asm = "cmge {d}.{T}, {n}.{T}, #0"
+undef = ["q=0 z=3"]
+asm = ["=> cmge {d}.{T}, {n}.{T}, #0"]
 
 [[op]]
 name = "abs.v"
-op = "abs"
 pat = "0 q 001110 zz 100000101110 nnnnn ddddd"
 f = "T:ARR d:V n:V"
 class = "vint"
 arm = "ABS_asimdmisc_R"
 lean = "abs4s: n d"
-asm = "abs {d}.{T}, {n}.{T}"
+undef = ["q=0 z=3"]
+asm = ["=> abs {d}.{T}, {n}.{T}"]
 
 [[op]]
 name = "and.v"
-op = "and"
 pat = "0 q 001110001 mmmmm 000111 nnnnn ddddd"
 f = "q:QL d:V n:V m:V"
 class = "vint"
 arm = "AND_asimdsame_only"
 lean = "andV: m n d"
-asm = "and {d}.{q:b}, {n}.{q:b}, {m}.{q:b}"
+asm = ["=> and {d}.{q:b}, {n}.{q:b}, {m}.{q:b}"]
 
 [[op]]
 name = "bic.v"
-op = "bic"
 pat = "0 q 001110011 mmmmm 000111 nnnnn ddddd"
 f = "q:QL d:V n:V m:V"
 class = "vint"
 arm = "BIC_asimdsame_only"
 lean = "bicV: m n d"
-asm = "bic {d}.{q:b}, {n}.{q:b}, {m}.{q:b}"
+asm = ["=> bic {d}.{q:b}, {n}.{q:b}, {m}.{q:b}"]
 
 [[op]]
 name = "orr.v"
-op = "orr"
 pat = "0 q 001110101 mmmmm 000111 nnnnn ddddd"
 f = "q:QL d:V n:V m:V"
 class = "vint"
 arm = "ORR_asimdsame_only"
 lean = "orrV: m n d"
-asm = "orr {d}.{q:b}, {n}.{q:b}, {m}.{q:b}"
-alias = ["n=@m => mov {d}.{q:b}, {n}.{q:b}"]
+asm = [
+  "m=@n => mov {d}.{q:b}, {n}.{q:b}",
+  "=> orr {d}.{q:b}, {n}.{q:b}, {m}.{q:b}",
+]
 
 [[op]]
 name = "bit.v"
-op = "bit"
 pat = "0 q 101110101 mmmmm 000111 nnnnn ddddd"
 f = "q:QL d:V n:V m:V"
 class = "vint"
 arm = "BIT_asimdsame_only"
-asm = "bit {d}.{q:b}, {n}.{q:b}, {m}.{q:b}"
+asm = ["=> bit {d}.{q:b}, {n}.{q:b}, {m}.{q:b}"]
 
 [[op]]
 name = "shl.v"
-op = "shl"
 pat = "0 q 0011110 iiiiiii 010101 nnnnn ddddd"
 f = "q:Q d:V n:V i:U"
 class = "vint"
 arm = "SHL_asimdshf_R"
-asm = "shl {d}.{i:shT}, {n}.{i:shT}, #{i:shl}"
+asm = ["=> shl {d}.{i:shT}, {n}.{i:shT}, #{i:shl}"]
 
 [[op]]
 name = "dup.g"
-op = "dup"
 pat = "0 q 001110000 iiiii 000011 nnnnn ddddd"
 f = "q:Q d:V n:W i:U"
 class = "vmove"
 arm = "DUP_asimdins_DR_r"
 lean = "dup4s: n d"
-asm = "dup {d}.{i:dupT}, {n:wx}"
+asm = ["=> dup {d}.{i:dupT}, {n:wx}"]
 
 [[op]]
 name = "dup.e"
-op = "dup.e"
 pat = "0 q 001110000 iiiii 000001 nnnnn ddddd"
 f = "q:Q d:V n:V i:U"
 class = "vmove"
 arm = "DUP_asimdins_DV_v"
-asm = "dup {d}.{i:dupT}, {n}.{i:el}[{i:idx}]"
+asm = ["=> dup {d}.{i:elT}, {n}.{i:el}[{i:idx}]"]
 
 [[op]]
 name = "ins.g"
-op = "ins"
 pat = "01001110000 iiiii 000111 nnnnn ddddd"
 f = "d:V i:U n:W"
 class = "vmove"
 arm = "INS_asimdins_IR_r"
 lean = "insS: i[4:3] n d"
-asm = "ins {d}.{i:el}[{i:idx}], {n:wx}"
-alias = ["=> mov {d}.{i:el}[{i:idx}], {n:wx}"]
+asm = [
+  "=> mov {d}.{i:el}[{i:idx}], {n:wx}",
+  "=> ins {d}.{i:el}[{i:idx}], {n:wx}",
+]
 
 [[op]]
 name = "movi.s"
-op = "movi"
 pat = "0 q 00111100000 iii 0 hh 0 01 iiiii ddddd"
 f = "q:Q d:V i:U h:U"
 class = "vmove"
 arm = "MOVI_asimdimm_L_sl"
 lean = "movi4s: h i d"
-asm = "movi {d}.{q:s}, #{i}, lsl #{h:x8}"
+asm = [
+  "h=0 => movi {d}.{q:s}, #{i}",
+  "=> movi {d}.{q:s}, #{i}, lsl #{h:x8}",
+]
 
 [[op]]
 name = "movi.b"
-op = "movi.b"
 pat = "0 q 00111100000 iii 1110 01 iiiii ddddd"
 f = "q:Q d:V i:U"
 class = "vmove"
 arm = "MOVI_asimdimm_N_b"
-asm = "movi {d}.{q:b}, #{i}"
+asm = ["=> movi {d}.{q:b}, #{i}"]
 
 [[op]]
 name = "fmov.v"
-op = "fmov"
 pat = "0 q 00111100000 iii 1111 01 iiiii ddddd"
 f = "q:Q d:V i:U"
 class = "vmove"
 arm = "FMOV_asimdimm_S_s"
-asm = "fmov {d}.{q:s}, #{i:fp8}"
+asm = ["=> fmov {d}.{q:s}, #{i:fp8}"]
 
 [[op]]
 name = "fadd"
-op = "fadd"
 pat = "0 q 0011100 s 1 mmmmm 110101 nnnnn ddddd"
 f = "T:FARR d:V n:V m:V"
 class = "vfp"
 arm = "FADD_asimdsame_only"
-asm = "fadd {d}.{T}, {n}.{T}, {m}.{T}"
+undef = ["q=0 s=1"]
+asm = ["=> fadd {d}.{T}, {n}.{T}, {m}.{T}"]
 
 [[op]]
 name = "fsub"
-op = "fsub"
 pat = "0 q 0011101 s 1 mmmmm 110101 nnnnn ddddd"
 f = "T:FARR d:V n:V m:V"
 class = "vfp"
 arm = "FSUB_asimdsame_only"
-asm = "fsub {d}.{T}, {n}.{T}, {m}.{T}"
+undef = ["q=0 s=1"]
+asm = ["=> fsub {d}.{T}, {n}.{T}, {m}.{T}"]
 
 [[op]]
 name = "fmul"
-op = "fmul"
 pat = "0 q 1011100 s 1 mmmmm 110111 nnnnn ddddd"
 f = "T:FARR d:V n:V m:V"
 class = "vfp"
 arm = "FMUL_asimdsame_only"
 lean = "fmul4s: m n d"
-asm = "fmul {d}.{T}, {n}.{T}, {m}.{T}"
+undef = ["q=0 s=1"]
+asm = ["=> fmul {d}.{T}, {n}.{T}, {m}.{T}"]
 
 [[op]]
 name = "fdiv"
-op = "fdiv"
 pat = "0 q 1011100 s 1 mmmmm 111111 nnnnn ddddd"
 f = "T:FARR d:V n:V m:V"
 class = "vfp"
 arm = "FDIV_asimdsame_only"
-asm = "fdiv {d}.{T}, {n}.{T}, {m}.{T}"
+undef = ["q=0 s=1"]
+asm = ["=> fdiv {d}.{T}, {n}.{T}, {m}.{T}"]
 
 [[op]]
 name = "fmax"
-op = "fmax"
 pat = "0 q 0011100 s 1 mmmmm 111101 nnnnn ddddd"
 f = "T:FARR d:V n:V m:V"
 class = "vfp"
 arm = "FMAX_asimdsame_only"
-asm = "fmax {d}.{T}, {n}.{T}, {m}.{T}"
+undef = ["q=0 s=1"]
+asm = ["=> fmax {d}.{T}, {n}.{T}, {m}.{T}"]
 
 [[op]]
 name = "fmla"
-op = "fmla"
 pat = "0 q 0011100 s 1 mmmmm 110011 nnnnn ddddd"
 f = "T:FARR d:V n:V m:V"
 class = "vfp"
 arm = "FMLA_asimdsame_only"
-asm = "fmla {d}.{T}, {n}.{T}, {m}.{T}"
+undef = ["q=0 s=1"]
+asm = ["=> fmla {d}.{T}, {n}.{T}, {m}.{T}"]
 
 [[op]]
 name = "fmls"
-op = "fmls"
 pat = "0 q 0011101 s 1 mmmmm 110011 nnnnn ddddd"
 f = "T:FARR d:V n:V m:V"
 class = "vfp"
 arm = "FMLS_asimdsame_only"
-asm = "fmls {d}.{T}, {n}.{T}, {m}.{T}"
+undef = ["q=0 s=1"]
+asm = ["=> fmls {d}.{T}, {n}.{T}, {m}.{T}"]
 
 [[op]]
 name = "fabs"
-op = "fabs"
 pat = "0 q 0011101 s 100000111110 nnnnn ddddd"
 f = "T:FARR d:V n:V"
 class = "vfp"
 arm = "FABS_asimdmisc_R"
-asm = "fabs {d}.{T}, {n}.{T}"
+undef = ["q=0 s=1"]
+asm = ["=> fabs {d}.{T}, {n}.{T}"]
 
 [[op]]
 name = "fcmlt.0"
-op = "fcmlt.z"
 pat = "0 q 0011101 s 100000111010 nnnnn ddddd"
 f = "T:FARR d:V n:V"
 class = "vfp"
 arm = "FCMLT_asimdmisc_FZ"
-asm = "fcmlt {d}.{T}, {n}.{T}, #0.0"
+undef = ["q=0 s=1"]
+asm = ["=> fcmlt {d}.{T}, {n}.{T}, #0.0"]
 
 [[op]]
 name = "fcvtzs"
-op = "fcvtzs"
 pat = "0 q 0011101 s 100001101110 nnnnn ddddd"
 f = "T:FARR d:V n:V"
 class = "vfp"
 arm = "FCVTZS_asimdmisc_R"
-asm = "fcvtzs {d}.{T}, {n}.{T}"
+undef = ["q=0 s=1"]
+asm = ["=> fcvtzs {d}.{T}, {n}.{T}"]
 
 [[op]]
 name = "frintn"
-op = "frintn"
 pat = "0 q 0011100 s 100001100010 nnnnn ddddd"
 f = "T:FARR d:V n:V"
 class = "vfp"
 arm = "FRINTN_asimdmisc_R"
-asm = "frintn {d}.{T}, {n}.{T}"
+undef = ["q=0 s=1"]
+asm = ["=> frintn {d}.{T}, {n}.{T}"]
 
 [[op]]
 name = "fsqrt"
-op = "fsqrt"
 pat = "0 q 1011101 s 100001111110 nnnnn ddddd"
 f = "T:FARR d:V n:V"
 class = "vfp"
 arm = "FSQRT_asimdmisc_R"
-asm = "fsqrt {d}.{T}, {n}.{T}"
+undef = ["q=0 s=1"]
+asm = ["=> fsqrt {d}.{T}, {n}.{T}"]
 
 [[op]]
 name = "fmla.e"
-op = "fmla.x"
 pat = "0 q 0011111 s L M mmmm 0001 H 0 nnnnn ddddd"
 f = "T:FARR d:V n:V M:VE"
 class = "vfp"
 arm = "FMLA_asimdelem_R_SD"
-asm = "fmla {d}.{T}, {n}.{T}, {M:ve}"
+undef = ["q=0 s=1", "s=1 L=1"]
+asm = ["=> fmla {d}.{T}, {n}.{T}, {M:lane}"]
 
 [[op]]
 name = "fmul.e"
-op = "fmul.x"
 pat = "0 q 0011111 s L M mmmm 1001 H 0 nnnnn ddddd"
 f = "T:FARR d:V n:V M:VE"
 class = "vfp"
 arm = "FMUL_asimdelem_R_SD"
-asm = "fmul {d}.{T}, {n}.{T}, {M:ve}"
+undef = ["q=0 s=1", "s=1 L=1"]
+asm = ["=> fmul {d}.{T}, {n}.{T}, {M:lane}"]
 
 [[op]]
 name = "ld1"
-op = "ld1"
 pat = "0 q 0011000100000 0 oooo zz nnnnn ttttt"
 f = "T:ARR o:U t:V n:XS"
 class = "vmem"
 arm = "LD1_asisdlse_R1_1v LD1_asisdlse_R2_2v LD1_asisdlse_R3_3v LD1_asisdlse_R4_4v"
 lean = "o=2 => ld1Four4s: n t"
 where = "o=7,10,6,2"
-asm = "ld1 {{t:list}}, [{n}]"
+asm = ["=> ld1 {t:list}, [{n}]"]
 
 [[op]]
 name = "st1"
-op = "st1"
 pat = "0 q 0011000000000 0 oooo zz nnnnn ttttt"
 f = "T:ARR o:U t:V n:XS"
 class = "vmem"
 arm = "ST1_asisdlse_R1_1v ST1_asisdlse_R2_2v ST1_asisdlse_R3_3v ST1_asisdlse_R4_4v"
 where = "o=7,10,6,2"
-asm = "st1 {{t:list}}, [{n}]"
+asm = ["=> st1 {t:list}, [{n}]"]
 
 [[op]]
 name = "ld1+"
-op = "ld1.p"
 pat = "0 q 001100110 mmmmm oooo zz nnnnn ttttt"
 f = "T:ARR o:U t:V n:XS m:X"
 class = "vmem"
 arm = "LD1_asisdlsep_R1_r1 LD1_asisdlsep_I1_i1 LD1_asisdlsep_R2_r2 LD1_asisdlsep_I2_i2 LD1_asisdlsep_R3_r3 LD1_asisdlsep_I3_i3 LD1_asisdlsep_R4_r4 LD1_asisdlsep_I4_i4"
 lean = "o=7 => ld1Post4s: n t | o=2 => ld1FourPost4s: n t"
 where = "o=7,10,6,2"
-asm = "ld1 {{t:list}}, [{n}], {m}"
+asm = [
+  "m=31 => ld1 {t:list}, [{n}], #{m:post}",
+  "m!=31 => ld1 {t:list}, [{n}], {m}",
+]
 
 [[op]]
 name = "st1+"
-op = "st1.p"
 pat = "0 q 001100100 mmmmm oooo zz nnnnn ttttt"
 f = "T:ARR o:U t:V n:XS m:X"
 class = "vmem"
 arm = "ST1_asisdlsep_R1_r1 ST1_asisdlsep_I1_i1 ST1_asisdlsep_R2_r2 ST1_asisdlsep_I2_i2 ST1_asisdlsep_R3_r3 ST1_asisdlsep_I3_i3 ST1_asisdlsep_R4_r4 ST1_asisdlsep_I4_i4"
 lean = "o=7 => st1Post4s: n t | o=2 => st1FourPost4s: n t"
 where = "o=7,10,6,2"
-asm = "st1 {{t:list}}, [{n}], {m}"
+asm = [
+  "m=31 => st1 {t:list}, [{n}], #{m:post}",
+  "m!=31 => st1 {t:list}, [{n}], {m}",
+]
 
 [[op]]
 name = "ld1r+"
-op = "ld1r.p"
 pat = "0 q 001101110 mmmmm 110 0 zz nnnnn ttttt"
 f = "T:ARR t:V n:XS m:X"
 class = "vmem"
 arm = "LD1R_asisdlsop_R1_i LD1R_asisdlsop_RX1_r"
-asm = "ld1r {{t}.{T}}, [{n}], {m}"
+asm = [
+  "m=31 => ld1r {t:list}, [{n}], #{m:post}",
+  "m!=31 => ld1r {t:list}, [{n}], {m}",
+]

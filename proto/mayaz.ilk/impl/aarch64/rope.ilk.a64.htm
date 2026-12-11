@@ -1,45 +1,45 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>ilk_rope__aarch64</title>
-<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-mc:before{content:'registers a-z A-F = 0-31, fields in Arm operand order, trailing zero fields dropped\A';color:#888}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
+<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
 <script defer src="../../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
 <ilk-mc isa="a64" cell="ilk_rope__aarch64">
-ubfm e e 62 61
-movz g
+lsl x4, x4, #2
+mov x6, #0
 L1:
-movz h
+mov x7, #0
 L2:
-add i h g 0 6
-madd i i e F
-add i i a
-add j i e 0 5
-madd k h e F
-add l b k
-add k c k
-movz m
+add x8, x7, x6, lsl #6
+mul x8, x8, x4
+add x8, x8, x0
+add x9, x8, x4, lsl #5
+mul x10, x7, x4
+add x11, x1, x10
+add x10, x2, x10
+mov x12, #0
 L3:
-ld1.4s 10 a i
-ld1.4s 10 c j
-ld1.p.4s 10 e l F
-ld1.p.4s 10 g k F
-fmul.4s q a e
-fmul.4s r b f
-fmls.4s q c g
-fmls.4s r d h
-fmul.4s s c e
-fmul.4s t d f
-fmla.4s s a g
-fmla.4s t b h
-st1.p.4s 10 q i F
-st1.p.4s 10 s j F
-add.i m m 8
-subs F m d
-b.c lt L3
-add.i h h 1
-subs.i F h 32
-b.c lt L2
-add.i g g 1
-subs.i F g 8
-b.c lt L1
-ret E
+ld1 {v0.4s-v1.4s}, [x8]
+ld1 {v2.4s-v3.4s}, [x9]
+ld1 {v4.4s-v5.4s}, [x11], #32
+ld1 {v6.4s-v7.4s}, [x10], #32
+fmul v16.4s, v0.4s, v4.4s
+fmul v17.4s, v1.4s, v5.4s
+fmls v16.4s, v2.4s, v6.4s
+fmls v17.4s, v3.4s, v7.4s
+fmul v18.4s, v2.4s, v4.4s
+fmul v19.4s, v3.4s, v5.4s
+fmla v18.4s, v0.4s, v6.4s
+fmla v19.4s, v1.4s, v7.4s
+st1 {v16.4s-v17.4s}, [x8], #32
+st1 {v18.4s-v19.4s}, [x9], #32
+add x12, x12, #8
+cmp x12, x3
+b.lt L3
+add x7, x7, #1
+cmp x7, #32
+b.lt L2
+add x6, x6, #1
+cmp x6, #8
+b.lt L1
+ret
 </ilk-mc>

@@ -22,12 +22,16 @@ intact. The cell can't earn `proved` yet, because the Lean model doesn't admit `
 
 ## What it was like
 
+*This was written on 2026-12-09, in the one-letter syntax. Since 2026-12-11 listings are standard Arm assembly and `ilk fmt` writes the
+header, which answers the complaints about register letters, raw fields and the prologue
+([the design](ilk-mc-listing-design.md), §4 and §13).*
+
 - **First try.** Both listings assembled, passed the canonical re-render check, and matched `objdump` word for word
   on the first attempt. 5 and 8 instructions. Edit → gen → ELF → run takes 86 ms.
 - **Hex strings hurt.** The greeting had to be written as hand-computed little-endian words (`.w 6c6c6548` = "Hell").
   Fixed by a generator: `<ilk-gen use="ascii" text="…">` wraps the lines it generates.
 - **I made a real bug.** I changed the greeting to 38 bytes and typed `movz c 37`, so the newline was silently lost,
-  and `time`'s output hid it. A constant that depends on other text is a trap. Fixed by `movzlen reg="c" ref="msg"`,
+  and `time`'s output hid it. A constant that depends on other text is a trap. Fixed by `movzlen reg="x2" ref="msg"`,
   which reads the `ascii` block. Generators see the whole document, not just their own attributes, and that is
   what made the fix possible.
 - **Register letters cost mental arithmetic.** x8 → `i`, x9 → `j`, x30 → `E`. One letter is one token, but every
@@ -49,5 +53,5 @@ exactly what runs.
 ## Rules bent for this experiment (Tom says it's okay)
 
 - The package has no `spec.ilk` and no C99 tier, so `ilk align`/`check`/`build` don't apply. `ilk prove` does.
-- `svc` is in the prototype table (`a64_proto.py`) only, for programs. ILK cells stay syscall-free.
+- `svc` is in the table for programs only (`use = "program"`): a cell that holds one is refused.
 - A `demo/` listing is a whole program. Its platform qualifier (`.linux.`) follows the listing design.
