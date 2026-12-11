@@ -300,6 +300,7 @@ def showFault : Fault → String
   | .access pc acc =>
     s!"{if acc.store then "store" else "load"} of {acc.bytes} bytes at 0x{hex acc.addr.toNat} refused, pc 0x{hex pc.toNat}"
   | .spAlign pc sp => s!"sp 0x{hex sp.toNat} misaligned at pc 0x{hex pc.toNat}"
+  | .fpcr pc fpcr => s!"floating-point arithmetic with FPCR 0x{hex fpcr.toNat} at pc 0x{hex pc.toNat}"
 
 inductive Stop where
   | returned (s : State) (steps : Nat) (log : Array Access)
