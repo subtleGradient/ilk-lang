@@ -1,6 +1,7 @@
 # Settings of the law ratification procedure (rules: RATIFY.md; history: RATIFY-LOG.md). `ilk ratify` reads this
-# file and nothing else for these values. Change it only in the commit that bumps or amends RATIFY.md.
-version = 1                            # procedure version; status lines say which version a law passed
+# file and nothing else for these values. Every byte change here needs a RATIFY-LOG entry with the new sha256 of this
+# file and of RATIFY.md (G1 checks them). Loosening anything here is a trusted_base change (ADMISSIONS.md).
+version = 2                            # procedure version; status lines say which version a law passed
 
 [families]                             # model family -> model id prefixes (lowercase). Agent gates need different families.
 anthropic = ["claude-"]
@@ -10,10 +11,21 @@ alibaba = ["qwen"]
 deepseek = ["deepseek-"]
 meta = ["llama-"]
 mistral = ["mistral-", "codestral-", "devstral-"]
-# A model distilled from or fine-tuned on another family counts as that family (RATIFY.md); list it there by prefix.
+# A model that matches no prefix is refused: list it first. A model distilled from or fine-tuned on another family
+# counts as that family (RATIFY.md); list it there by prefix. Splitting one family in two is loosening.
 
 [budgets]
-mutants_min = 20                       # G5: mechanical mutants of the reference, at least
+mutants_min = 20                       # G5: fewer mechanical mutants than this is a finding (all of them are run, no sampling)
 redteam_attacks_min = 5                # G7: recorded, replayable attacks, at least (an empty report does not pass)
 redteam_minutes = 30                   # G7: wall-clock budget of the red-team session
 scope_literal_margin = 1               # G3: the scope contains c-1, c, c+1 for every numeric literal c in the law
+
+[attacks]                              # G7: one recorded attack per class, or `n/a` with a reason. Postmortems add classes.
+no-return = "a cell that faults or never returns: does the statement still hold of it?"
+binding = "an argument read with another width or sign, or an output read from the entry state"
+abi-state = "state the ABI checklist protects and the law does not name: FPCR, x18, SP during the run, memory below SP"
+alias = "an overlap that `pre` allows: input with input, output with scratch, any buffer with the cell's own words"
+stride = "sizes that are equal in every test (ld = Lq, L = Lq): swap one for the other in an address or a bound"
+unwitnessed = "inputs that rank 1 never saw (G3c survivors): padding, negative or extreme values of an input"
+over-read = "a read of scratch or output memory before the cell wrote it, or of input bytes past the stated length"
+extreme = "size 0, the largest size `pre` allows, address arithmetic that wraps"

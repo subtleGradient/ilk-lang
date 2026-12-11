@@ -51,7 +51,9 @@ Conventions this file defines (RATIFY.md does not say; amend it to match when it
                  command exits 0 when the law held, 1 when the attack found a disagreement (law too weak).
   commands       `{dir}` `{law}` `{pkg}` expand to the .ratify folder, the law file and the package; run from the repo
                  root with ILK_PKG, ILK_COL, ILK_LAW in the environment.
-Gap: G3 names rank 2's golden records by ledger key and checks `pass`, not that the record is at its current hash."""
+Gap: G3 names rank 2's golden records by ledger key and checks `pass`, not that the record is at its current hash.
+Gap: this file implements procedure v1 (IMPLEMENTS). Against a later RATIFY.md it still reads the gate table (so new
+artifact names are required) but it ratifies nothing; .tasks/task-lawdd-ratify-tool-v2.md brings it up to date."""
 from __future__ import annotations
 
 import concurrent.futures
@@ -74,6 +76,9 @@ import subset_gate
 LEAN_DIR = prove.LEAN_DIR
 SETTINGS = LEAN_DIR / "ratify.toml"
 PROCEDURE = LEAN_DIR / "RATIFY.md"
+IMPLEMENTS = 1    # the procedure version whose checks this file implements. RATIFY-LOG.md lists what each later version
+                  # adds ("For the `ilk ratify` lane"). While ratify.toml's version is ahead of this, the gates below run
+                  # as v<IMPLEMENTS> checks and no law is ratified: a status line must not name a version nobody checked.
 REPO = Path(__file__).resolve().parent.parent
 EXT = prove.EXT
 FRONT_KEYS = ("model", "family", "session", "date", "brief")
@@ -992,6 +997,10 @@ def ratify(c, write=True):
             verdicts[gid] = fn(c) if fn else Verdict(False, [f"{gid} is in RATIFY.md but ratify.py has no such gate"])
     else:
         verdicts["not-run"] = Verdict(True, ["the gates that run things were not run: fix the artifacts first"])
+    if c.settings["version"] != IMPLEMENTS:
+        verdicts["procedure"] = Verdict(False, [
+            f"ilk ratify implements procedure v{IMPLEMENTS} and the procedure is v{c.settings['version']}: the verdicts "
+            f"here are v{IMPLEMENTS} checks, and no law is ratified until ratify.py has what RATIFY-LOG.md lists"])
     ok = all(x.ok for k, x in verdicts.items() if k != "not-run") and all(g["id"] in verdicts for g in c.gates)
     return ok, verdicts
 

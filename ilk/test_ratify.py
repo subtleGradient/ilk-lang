@@ -19,6 +19,12 @@ import ilk  # noqa: E402
 import prove  # noqa: E402
 import ratify  # noqa: E402
 
+# ratify.py implements procedure v1 (ratify.IMPLEMENTS). These tests exercise that mechanism against v1's own files,
+# frozen in ilk/fixtures/ratify-v1/, so a later RATIFY.md does not change what they test. LiveProcedure, at the end,
+# checks what holds of the live files. The swap is for the whole test process (test_ilk imports these classes).
+LIVE_PROCEDURE, LIVE_SETTINGS = ratify.PROCEDURE, ratify.SETTINGS
+ratify.PROCEDURE, ratify.SETTINGS = (HERE / "fixtures" / "ratify-v1" / n for n in ("RATIFY.md", "ratify.toml"))
+
 LAW = """-- status: UNRATIFIED
 /-! # Fixture law: a counter that climbs by one below `lim` and falls by three after it. -/
 
@@ -330,6 +336,38 @@ class TableAndMachinery(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(ilk.main(["ilk.py", "ratify", str(fx.pkg), "--col", "f"]), 1)
         self.assertEqual(ilk.main(["ilk.py", "ratify", str(fx.pkg)]), 2)
+
+
+class LiveProcedure(unittest.TestCase):
+    """The live RATIFY.md and ratify.toml (not the frozen v1 the other tests use)."""
+
+    def test_version_agrees_and_the_log_has_both_hashes(self):
+        ver = ratify.procedure_version(LIVE_PROCEDURE)
+        self.assertEqual(ver, ratify.load_settings(LIVE_SETTINGS)["version"])
+        log = (LIVE_PROCEDURE.parent / "RATIFY-LOG.md").read_text()
+        entries = re.findall(r"^## v(\d+)[^\n]*\n(.*?)(?=^## v|\Z)", log, flags=re.M | re.S)
+        last_ver, body = entries[-1]                    # RATIFY.md: every byte change needs an entry with both hashes
+        self.assertEqual(int(last_ver), ver)
+        for f in (LIVE_PROCEDURE, LIVE_SETTINGS):
+            self.assertIn(f"sha256:`{ratify.sha(f.read_bytes())}`", body, f"{f.name} changed without a RATIFY-LOG entry")
+
+    def test_a_procedure_ahead_of_the_tool_is_never_stamped(self):
+        if ratify.procedure_version(LIVE_PROCEDURE) == ratify.IMPLEMENTS:
+            self.skipTest("ratify.py implements the live procedure")
+        fx = Fixture()
+        self.addCleanup(fx.tmp.cleanup)
+        live = fx.root / "live.toml"
+        live.write_text(LIVE_SETTINGS.read_text())
+        frozen, ratify.PROCEDURE = ratify.PROCEDURE, LIVE_PROCEDURE
+        try:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc = ratify.run(fx.pkg, ["f"], ilk, live, LIVE_PROCEDURE)
+        finally:
+            ratify.PROCEDURE = frozen
+        self.assertEqual(rc, 1)
+        self.assertIn(f"implements procedure v{ratify.IMPLEMENTS}", out.getvalue())
+        self.assertTrue((fx.pkg / "laws" / "f.ilk.lean").read_text().startswith(ratify.UNRATIFIED))
 
 
 @unittest.skipUnless(lean_here(), "Lean (lake) not installed here")
