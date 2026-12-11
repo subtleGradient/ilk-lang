@@ -1,0 +1,648 @@
+{
+ "line_yield_radius": 2.458,
+ "knots": [
+  {
+   "knot": "n",
+   "Gamma": 1.3195909054137038,
+   "r_t": 0.12125476604839665,
+   "R_max": 0.7058652399832479,
+   "length": 8.108263847664558,
+   "gaps": [
+    {
+     "centre_distance": 0.2426012885028228,
+     "wall_gap": 9.175640602951396e-05,
+     "contact": true,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max_alpha2": [
+      -879.2013576185935,
+      -117.63737442666543,
+      -5.423139638505134
+     ],
+     "min_Ms": 29.668187636230726
+    },
+    {
+     "centre_distance": 0.24254802248142446,
+     "wall_gap": 3.849038463116239e-05,
+     "contact": true,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max_alpha2": [
+      -877.6661047519063,
+      -114.1673206060303,
+      -5.411936357053913
+     ],
+     "min_Ms": 29.642302622298196
+    }
+   ],
+   "reading_i": {
+    "yielded_fraction_of_sphere_Rmax": 1.0,
+    "connected_yielded_regions": 1,
+    "farthest_yielded_from_centre": 1.444221936962553,
+    "sheath_thickness_median": 0.4261153286191686,
+    "grid_reaches": 3.2941347600167283
+   },
+   "reading_ii": {
+    "yielded_fraction_of_sphere_Rmax": 0.9922672108259049,
+    "connected_yielded_regions": 1,
+    "farthest_yielded_from_centre": 1.4287557100631805,
+    "sheath_thickness_median": 0.3997265517663342,
+    "grid_reaches": 3.2941347600167283
+   },
+   "reading_iii": {
+    "yielded_fraction_of_sphere_Rmax": 0.5891955751261948,
+    "connected_yielded_regions": 1,
+    "farthest_yielded_from_centre": 0.8291256232402198,
+    "sheath_thickness_median": 0.07395803560657592,
+    "grid_reaches": 3.2941347600167283
+   },
+   "verdict_i": "contact only: decides nothing",
+   "verdict_ii": "contact only: decides nothing",
+   "verdict_iii": "contact only: decides nothing"
+  },
+  {
+   "knot": "p",
+   "Gamma": 1.3214098549929034,
+   "r_t": 0.12142190595878465,
+   "R_max": 0.8130280915537578,
+   "length": 8.119440051983627,
+   "gaps": [
+    {
+     "centre_distance": 0.383263240275392,
+     "wall_gap": 0.1404194283578227,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max_alpha2": [
+      -552.7302079913295,
+      -330.83253334567286,
+      -3.0407645559755823
+     ],
+     "min_Ms": 23.53147271190925
+    },
+    {
+     "centre_distance": 0.2755081530129286,
+     "wall_gap": 0.03266434109535929,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max_alpha2": [
+      -1334.975221677591,
+      -351.19436624300874,
+      -8.749082216408464
+     ],
+     "min_Ms": 36.550994811052554
+    },
+    {
+     "centre_distance": 0.38328999605939307,
+     "wall_gap": 0.14044618414182378,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max_alpha2": [
+      -540.1139663347658,
+      -320.1600552375396,
+      -2.9486993925083516
+     ],
+     "min_Ms": 23.261856467934063
+    },
+    {
+     "centre_distance": 0.3832859931725985,
+     "wall_gap": 0.1404421812550292,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max_alpha2": [
+      -559.0889324149621,
+      -333.6997754970842,
+      -3.0871664099857448
+     ],
+     "min_Ms": 23.666198098025
+    },
+    {
+     "centre_distance": 0.2754620764252301,
+     "wall_gap": 0.03261826450766078,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max_alpha2": [
+      -1336.9340193669184,
+      -359.0704635992292,
+      -8.763376253759386
+     ],
+     "min_Ms": 36.577780405143756
+    }
+   ],
+   "reading_i": {
+    "yielded_fraction_of_sphere_Rmax": 1.0,
+    "connected_yielded_regions": 1,
+    "farthest_yielded_from_centre": 1.5282604399647466,
+    "sheath_thickness_median": 0.5227412739649431,
+    "grid_reaches": 3.4369719084462176
+   },
+   "reading_ii": {
+    "yielded_fraction_of_sphere_Rmax": 0.9998054979253111,
+    "connected_yielded_regions": 1,
+    "farthest_yielded_from_centre": 1.5125353276631188,
+    "sheath_thickness_median": 0.5073600879799757,
+    "grid_reaches": 3.4369719084462176
+   },
+   "reading_iii": {
+    "yielded_fraction_of_sphere_Rmax": 0.39354253112033194,
+    "connected_yielded_regions": 1,
+    "farthest_yielded_from_centre": 0.9350465243312608,
+    "sheath_thickness_median": 0.07239545024683745,
+    "grid_reaches": 3.4369719084462176
+   },
+   "verdict_i": "dies",
+   "verdict_ii": "dies",
+   "verdict_iii": "dies"
+  },
+  {
+   "knot": "ring",
+   "Gamma": 1.3195909054137038,
+   "r_t": 0.12125476604839665,
+   "R_max": 1.2904815098157578,
+   "length": 8.108331127243002,
+   "gaps": [
+    {
+     "centre_distance": 2.5479060813961705,
+     "wall_gap": 2.305396549299377,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678759,
+      -36.23663837678759,
+      0.7282711212696573
+     ],
+     "min_Ms": 6.1021830828636725
+    },
+    {
+     "centre_distance": 2.5479060813961705,
+     "wall_gap": 2.305396549299377,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678759,
+      -36.23663837678759,
+      0.7282711212696573
+     ],
+     "min_Ms": 6.1021830828636725
+    },
+    {
+     "centre_distance": 2.5479060813961714,
+     "wall_gap": 2.305396549299378,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678756,
+      -36.23663837678756,
+      0.7282711212696575
+     ],
+     "min_Ms": 6.10218308286367
+    },
+    {
+     "centre_distance": 2.547906081396171,
+     "wall_gap": 2.3053965492993775,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678756,
+      -36.23663837678756,
+      0.7282711212696575
+     ],
+     "min_Ms": 6.10218308286367
+    },
+    {
+     "centre_distance": 2.5479060813961714,
+     "wall_gap": 2.305396549299378,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678756,
+      -36.23663837678756,
+      0.7282711212696575
+     ],
+     "min_Ms": 6.10218308286367
+    },
+    {
+     "centre_distance": 2.5479060813961727,
+     "wall_gap": 2.3053965492993793,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.236638376787575,
+      -36.236638376787575,
+      0.7282711212696573
+     ],
+     "min_Ms": 6.102183082863671
+    },
+    {
+     "centre_distance": 2.547906081396174,
+     "wall_gap": 2.3053965492993806,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678753,
+      -36.23663837678753,
+      0.7282711212696578
+     ],
+     "min_Ms": 6.102183082863667
+    },
+    {
+     "centre_distance": 2.547906081396176,
+     "wall_gap": 2.3053965492993824,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678748,
+      -36.23663837678748,
+      0.728271121269658
+     ],
+     "min_Ms": 6.102183082863664
+    },
+    {
+     "centre_distance": 2.5479060813961776,
+     "wall_gap": 2.305396549299384,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678734,
+      -36.23663837678734,
+      0.7282711212696591
+     ],
+     "min_Ms": 6.102183082863651
+    },
+    {
+     "centre_distance": 2.5479060813961794,
+     "wall_gap": 2.305396549299386,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678737,
+      -36.23663837678737,
+      0.7282711212696589
+     ],
+     "min_Ms": 6.102183082863654
+    },
+    {
+     "centre_distance": 2.5479060813961807,
+     "wall_gap": 2.3053965492993873,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678707,
+      -36.23663837678707,
+      0.7282711212696611
+     ],
+     "min_Ms": 6.10218308286363
+    },
+    {
+     "centre_distance": 2.5479060813961825,
+     "wall_gap": 2.305396549299389,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.236638376787006,
+      -36.236638376787006,
+      0.7282711212696615
+     ],
+     "min_Ms": 6.1021830828636245
+    },
+    {
+     "centre_distance": 2.5479060813961834,
+     "wall_gap": 2.30539654929939,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678698,
+      -36.23663837678698,
+      0.7282711212696618
+     ],
+     "min_Ms": 6.102183082863622
+    },
+    {
+     "centre_distance": 2.547906081396185,
+     "wall_gap": 2.3053965492993918,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.236638376786814,
+      -36.236638376786814,
+      0.7282711212696629
+     ],
+     "min_Ms": 6.1021830828636086
+    },
+    {
+     "centre_distance": 2.547906081396187,
+     "wall_gap": 2.3053965492993935,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678676,
+      -36.23663837678676,
+      0.7282711212696633
+     ],
+     "min_Ms": 6.102183082863603
+    },
+    {
+     "centre_distance": 2.547906081396188,
+     "wall_gap": 2.3053965492993944,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678674,
+      -36.23663837678674,
+      0.7282711212696635
+     ],
+     "min_Ms": 6.102183082863602
+    },
+    {
+     "centre_distance": 2.5479060813961865,
+     "wall_gap": 2.305396549299393,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.236638376786814,
+      -36.236638376786814,
+      0.7282711212696629
+     ],
+     "min_Ms": 6.1021830828636086
+    },
+    {
+     "centre_distance": 2.5479060813961842,
+     "wall_gap": 2.305396549299391,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.236638376786914,
+      -36.236638376786914,
+      0.7282711212696622
+     ],
+     "min_Ms": 6.1021830828636165
+    },
+    {
+     "centre_distance": 2.547906081396183,
+     "wall_gap": 2.3053965492993895,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678674,
+      -36.23663837678674,
+      0.7282711212696635
+     ],
+     "min_Ms": 6.102183082863602
+    },
+    {
+     "centre_distance": 2.547906081396181,
+     "wall_gap": 2.3053965492993878,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678705,
+      -36.23663837678705,
+      0.7282711212696612
+     ],
+     "min_Ms": 6.102183082863628
+    },
+    {
+     "centre_distance": 2.5479060813961794,
+     "wall_gap": 2.305396549299386,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678712,
+      -36.23663837678712,
+      0.7282711212696606
+     ],
+     "min_Ms": 6.102183082863633
+    },
+    {
+     "centre_distance": 2.547906081396178,
+     "wall_gap": 2.3053965492993846,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678709,
+      -36.23663837678709,
+      0.7282711212696609
+     ],
+     "min_Ms": 6.102183082863631
+    },
+    {
+     "centre_distance": 2.547906081396176,
+     "wall_gap": 2.3053965492993824,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678716,
+      -36.23663837678716,
+      0.7282711212696604
+     ],
+     "min_Ms": 6.102183082863637
+    },
+    {
+     "centre_distance": 2.5479060813961745,
+     "wall_gap": 2.305396549299381,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678731,
+      -36.23663837678731,
+      0.7282711212696593
+     ],
+     "min_Ms": 6.102183082863649
+    },
+    {
+     "centre_distance": 2.5479060813961723,
+     "wall_gap": 2.305396549299379,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678739,
+      -36.23663837678739,
+      0.7282711212696588
+     ],
+     "min_Ms": 6.102183082863656
+    },
+    {
+     "centre_distance": 2.547906081396171,
+     "wall_gap": 2.3053965492993775,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.23663837678756,
+      -36.23663837678756,
+      0.7282711212696575
+     ],
+     "min_Ms": 6.10218308286367
+    },
+    {
+     "centre_distance": 2.5479060813961705,
+     "wall_gap": 2.305396549299377,
+     "contact": false,
+     "unyielded_fraction": [
+      0.0,
+      0.0,
+      0.8291457286432161
+     ],
+     "max_alpha2": [
+      -36.236638376787546,
+      -36.236638376787546,
+      0.7282711212696575
+     ],
+     "min_Ms": 6.102183082863669
+    }
+   ],
+   "reading_i": {
+    "yielded_fraction_of_sphere_Rmax": 1.0,
+    "connected_yielded_regions": 1,
+    "farthest_yielded_from_centre": 2.1856411414082206,
+    "sheath_thickness_median": 0.7733021445942372,
+    "grid_reaches": 3.9095184901842144
+   },
+   "reading_ii": {
+    "yielded_fraction_of_sphere_Rmax": 1.0,
+    "connected_yielded_regions": 1,
+    "farthest_yielded_from_centre": 2.1856411414082206,
+    "sheath_thickness_median": 0.7733021445942372,
+    "grid_reaches": 3.9095184901842144
+   },
+   "reading_iii": {
+    "yielded_fraction_of_sphere_Rmax": 0.07314067148321292,
+    "connected_yielded_regions": 1,
+    "farthest_yielded_from_centre": 1.4497654830860487,
+    "sheath_thickness_median": 0.06925126032390036,
+    "grid_reaches": 3.9095184901842144
+   },
+   "verdict_i": "dies",
+   "verdict_ii": "dies",
+   "verdict_iii": "lives"
+  }
+ ]
+}

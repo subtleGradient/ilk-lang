@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""The whole of rung 0b (cavity/rung0b.py: 668 runs, 12.7 core-hours of numpy on 2026-12-11) through amtline's native tier, compared with the receipts.
+
+    python fast/rung0b_native.py [PROCS] [REGEX]
+
+Prints wall time and throughput, then per job the worst relative difference between the stored series and the native one (G(tau), radius, J), and whether
+rung0b's own classifier gives the same class. Reads receipts/0b-runs.jsonl, writes nothing but receipts/native-0b.json."""
+import json, math, re, sys, time
+from pathlib import Path
+import numpy as np
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parent.parent / "amtline"), str(HERE.parent / "cavity"), str(HERE.parent.parent / "amtstream")]
+import lines, rung0b  # noqa: E402
+import radial as R  # noqa: E402
+
+if __name__ == "__main__":
+    procs = int(sys.argv[1]) if len(sys.argv) > 1 else 6
+    rx = sys.argv[2] if len(sys.argv) > 2 else ""
+    old = rung0b.load("0b-runs.jsonl")
+    J = [j for j in rung0b.jobs() if re.search(rx, j["id"]) and j["id"] in old]
+    print(len(J), "jobs of", len(old), "stored; procs", procs, "tier", lines.bound_tier(), flush=True)
+    t0 = time.time()
+    res = lines.run_parallel(J, procs=procs, T=100.0, every=0.25, chunk=8)
+    wall = time.time() - t0
+    steps = sum(r["steps"] for r in res)
+    print(f"native: {wall:.0f} s wall, {steps} run-steps, {steps / wall:.0f} run-steps/s; numpy spent {sum(old[j['id']]['wall_s'] for j in J) / 3600:.1f} core-hours on these (their wall on {procs} procs unknown)", flush=True)
+    rows, same = [], 0
+    for j, r in zip(J, res):
+        o = old[j["id"]]
+        G = np.array(r["L_wall"]) / (r["L_wall"][0] or 1.0)
+        n = min(len(G), len(o["G"]))
+        d = {k: float(np.max(np.abs(np.array(v)[:n] - np.array(w)[:n]) / (np.abs(np.array(w)[:n]).max() + 1e-300))) for k, v, w in
+             (("G", G, o["G"]), ("radius", r["a"], o["radius"]), ("J", r["J"], o["J"]))}
+        new = dict(o, dead=r["dead"], steps=r["steps"], tau=list(r["tau"]), G=list(G), radius=list(r["a"]), r_yield=list(r["r_yield"]), J=list(r["J"]))
+        try:
+            c_old, c_new = rung0b.classify(o), rung0b.classify(new)
+        except Exception:  # noqa: BLE001
+            c_old = c_new = None
+        same += c_old is not None and c_old[0] == c_new[0]
+        rows.append(dict(id=j["id"], dev=max(d.values()), steps=(o["steps"], r["steps"]), dead=(o["dead"], r["dead"]), cls=(c_old and c_old[0], c_new and c_new[0]), n=(len(o["tau"]), len(r["tau"]))))
+    rows.sort(key=lambda x: -x["dev"])
+    for x in rows[:12]:
+        print(x)
+    bad = [x for x in rows if x["dev"] > 1e-3 or x["dead"][0] != x["dead"][1] or x["n"][0] != x["n"][1]]
+    print(f"{len(rows)} jobs: {sum(x['dev'] < 1e-6 for x in rows)} within 1e-6 of the stored series, {sum(x['dev'] < 1e-3 for x in rows)} within 1e-3; same class {same}; "
+          f"different death or record count {sum(x['dead'][0] != x['dead'][1] or x['n'][0] != x['n'][1] for x in rows)}")
+    (HERE / "receipts").mkdir(exist_ok=True)
+    (HERE / "receipts" / "native-0b.json").write_text(json.dumps(dict(wall_s=wall, procs=procs, run_steps=steps, tier=lines.bound_tier(), lib=lines.library_sha(), jobs=rows), indent=1, default=float) + "\n")

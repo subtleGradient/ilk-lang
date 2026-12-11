@@ -31,7 +31,9 @@ Take h/M (NG l.469) as a circulation of the medium itself. The flow at the wall 
 
 **Two more things about it, both still open:**
 - In that yielded layer, half and double the circulation do just as well. Nothing there picks out h/M.
-- Around a closed loop the layer is not thin. We worked out where a ring and your two trefoils yield, using your Γ and r_t. **[sheath result: to be filled in from the paper check]**
+- Around a closed loop the layer is not thin. Using your Γ and r_t, we worked out where a ring and your two trefoils yield.
+  - **Counted against v_s:** each structure becomes one broken blob, 1.4 to 2.2 fm across, with no stressed medium left between the strands.
+  - **Counted against c:** a ring keeps a thin sheath, but in your proton the flows of neighbouring strands add to more than c between them, so the strands still share one broken region. Your neutron's strands touch, so the test says nothing there.
 
 ## Our best guess: our mistake, or the theory?
 

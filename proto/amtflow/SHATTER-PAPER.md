@@ -68,14 +68,16 @@ That agrees with the plan, and both are far below its persistence test (10⁵ tu
 
 Velocity by Biot–Savart of his own curves, with Γ = h/M of each particle's mass and hollow tubes of radius r_t; α_s² from H3 ([cavity/sheath.py](cavity/sheath.py), receipt `cavity/receipts/sheath.json`). A long straight line yields to 2.458 fm (exact 2.4585), which checks the code.
 
-| | between strands, min M_s = \|u\|/v_s | unyielded medium in any gap? | yielded share of the ball of radius R_max | farthest yielded point | verdict (CA-5) |
+| | between strands, min \|u\|/v_s | (i) all swirl as shear | (ii) along the strand as dh | (iii) all of it as dh (A4) | broken share of the ball of radius R_max, (i) / (iii) |
 |---|---|---|---|---|---|
-| ring, tube length L_n (R = 1.29 fm), across its hole | 6.1 | no | 100 % | 2.19 fm | **dies** |
-| neutron trefoil | 29.6 | no | 100 % | 1.44 fm | **dies** |
-| proton trefoil | 23.3 to 36.6 | no | 100 % | 1.53 fm | **dies** |
+| ring, tube length L_n (R = 1.29 fm), across its hole | 6.1 | **dies** | **dies** | **lives**: a sheath 0.07 fm thick; 83 % of the hole unbroken | 100 % / 7 % |
+| proton trefoil | 23 to 37 (up to 3.1 c) | **dies** | **dies** | **dies**: between strands the flow exceeds c | 100 % / 39 % |
+| neutron trefoil | strands touch (his self-contact, NG l.306) | decides nothing | decides nothing | decides nothing | 100 % / 59 % |
 
-Both readings declared in CA-5 agree: all swirl as shear, or the part along the nearest strand as longitudinal. **Around a ring or a knot of his size the medium does not form a sheath around each tube. It breaks into one blob that holds the whole structure, so no stressed medium is left between the strands.**
+Reading (iii) was added after (i) and (ii) were seen, because axiom A4 implies it.
 
-**Read against axiom A4,** which counts the irrotational exterior flow as dh, so the medium breaks only where u ≥ c: [reading (iii), added after (i) and (ii) were seen; to be filled in]
+**When the swirl counts against v_s,** as in rung 0b's survivor, the medium around a ring or knot of his size does not break into a sheath around each tube. It breaks into one blob that holds the whole structure, out to 1.4–2.2 fm.
+
+**When it counts against c (A4),** a ring keeps a thin sheath around its tube with unbroken medium across its hole. The proton does not: its strands are close enough that their flows add past c between them. So under A4 a ring is possible, and a trefoil of his size is one broken blob.
 
 What it means for the shatter model: nothing in the medium marks the strands apart. A knot's identity, if it has one, has to be carried by the void's own topology or by vorticity in the broken blob, never by a stressed medium between the strands.

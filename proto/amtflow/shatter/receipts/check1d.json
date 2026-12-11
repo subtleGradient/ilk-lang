@@ -1,0 +1,58 @@
+{
+ "compressible hollow vortex holds, law K": {
+  "ok": true,
+  "wall_speed": 1.139053353184238,
+  "radius_drift": 4.013883697351339e-05,
+  "wall_speed_drift": 4.013722591200697e-05,
+  "G_drift": 0.0,
+  "books": 6.738471174272265e-12,
+  "radius_drift_N300": 0.00015893340946671053
+ },
+ "compressible hollow vortex holds, law S": {
+  "ok": true,
+  "wall_speed": 1.1774100225154747,
+  "radius_drift": 7.185152169264519e-05,
+  "wall_speed_drift": 7.18463594224783e-05,
+  "G_drift": 0.0,
+  "books": 6.349183264288504e-12,
+  "radius_drift_N300": 0.00028420496481129653
+ },
+ "compressible hollow vortex holds, law Q": {
+  "ok": true,
+  "wall_speed": 1.4142135623730951,
+  "radius_drift": 0.009477316223051924,
+  "wall_speed_drift": 0.009388339956474923,
+  "G_drift": 0.0,
+  "books": 1.1263844497442742e-09,
+  "radius_drift_N300": 0.018178123715347105
+ },
+ "Rayleigh, empty cylinder": {
+  "ok": true,
+  "time_to_a_0_2": 250.3,
+  "incompressible_exact": 250.08455351412925
+ },
+ "kill at v_s matches the incompressible code": {
+  "ok": true,
+  "largest_G_difference": 0.004438180354724909,
+  "half_life_t_r": 0.35000000000000003,
+  "half_life_tau0": 2.612106340841676
+ },
+ "books with breaking (survivor reading, law T)": {
+  "ok": true,
+  "books": 2.7326109798526712e-06,
+  "books_N400": 1.0950843501559109e-05,
+  "G_end": 1.0,
+  "r_broken_end_over_a0": 9.86327330375467,
+  "steps": 191802
+ },
+ "re-run from a checkpoint is exact": {
+  "ok": true,
+  "steps": 19180
+ },
+ "cost": {
+  "ok": true,
+  "seconds_per_10_t_r": 14.229183912277222,
+  "steps": 71936,
+  "turns": 24.32408679061254
+ }
+}
