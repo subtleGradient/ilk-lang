@@ -5289,6 +5289,119 @@
     "artifact_sha256": "2b38f56fbc824c78",
     "checked": "2026-12-10 22:57"
    }
+  },
+  "mayaz:bias/law@ratify": {
+   "status": "incomplete",
+   "label": "cross-checked",
+   "procedure": 2,
+   "implements": 1,
+   "inputs": "94419b4ae8f93b2ee7473067a1fc454c1db74ac16a9102e099a4574d551395dc",
+   "unread": [
+    "anchor:m:source.1"
+   ],
+   "evidence": "",
+   "checked": "2026-12-11T04:45:42+00:00",
+   "gates": {
+    "G1": {
+     "status": "pass",
+     "notes": [
+      "m:source.1: /var/lib/shared-models/decision/MayaZ-17M/mayaz_fp32.onnx is not read by this host (url anchors are never fetched): rank 4 here",
+      "assumption-only clause within bears on G5, whose artifacts are not here yet",
+      "assumption-only clause within bears on G7, whose artifacts are not here yet",
+      "assumption-only clause disjoint bears on G5, whose artifacts are not here yet",
+      "assumption-only clause disjoint bears on G7, whose artifacts are not here yet",
+      "assumption-only clause inScratch bears on G5, whose artifacts are not here yet",
+      "assumption-only clause inScratch bears on G7, whose artifacts are not here yet",
+      "assumption-only clause pre.1 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre.3 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre.4 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre.5 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre.6 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre.7 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre.8 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre.9 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre.10 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre.11 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre.12 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre.13 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre.14 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre.15 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre.16 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre_aarch64.1 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre_aarch64.2 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre_aarch64.3 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre_aarch64.4 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre_aarch64.5 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre_aarch64.6 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre_aarch64.7 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause pre_aarch64.8 bears on G4, whose artifacts are not here yet",
+      "assumption-only clause returns bears on G5, whose artifacts are not here yet",
+      "assumption-only clause returns bears on G6, whose artifacts are not here yet",
+      "assumption-only clause returns bears on G7, whose artifacts are not here yet",
+      "assumption-only clause exPos bears on G6, whose artifacts are not here yet",
+      "assumption-only clause exSeg bears on G6, whose artifacts are not here yet",
+      "assumption-only clause grid4 bears on G6, whose artifacts are not here yet",
+      "assumption-only clause padSeg bears on G2, whose artifacts are not here yet",
+      "assumption-only clause padSeg bears on G7, whose artifacts are not here yet",
+      "assumption-only clause sees bears on G2, whose artifacts are not here yet",
+      "assumption-only clause sees bears on G7, whose artifacts are not here yet",
+      "assumption-only clause near bears on G2, whose artifacts are not here yet",
+      "assumption-only clause near bears on G7, whose artifacts are not here yet"
+     ]
+    },
+    "G3": {
+     "status": "pass",
+     "notes": [
+      "mayaz:decide/c99@linux-x86_64: at its current hash",
+      "mayaz:decide/c99@linux-aarch64 was recorded on another platform",
+      "mayaz:decide/c99@darwin-arm64 was recorded on another platform",
+      "xcheck: 34904 cases equal to rank 2 on 1 scope file(s)",
+      "reach mutates only what reach.toml [[source]] chose: m:ref:hooks.py mask_bias; m:ref:../ref/spec.py masks with WIN",
+      "reach: 38 rank-2 mutants, 29 killed by the golden check, 9 survived, 0 broke the check; 170s, 4 at a time"
+     ]
+    },
+    "G4": {
+     "status": "missing",
+     "notes": [
+      "missing artifact pre.toml"
+     ]
+    },
+    "G5": {
+     "status": "missing",
+     "notes": [
+      "missing artifact mutants.toml",
+      "missing artifact reject.ilk.lean"
+     ]
+    },
+    "G2": {
+     "status": "missing",
+     "notes": [
+      "missing artifact draft-b.ilk.lean",
+      "missing artifact scope-b.toml",
+      "missing artifact equiv.toml"
+     ]
+    },
+    "G6": {
+     "status": "missing",
+     "notes": [
+      "missing artifact back.md",
+      "missing artifact judge.toml"
+     ]
+    },
+    "G7": {
+     "status": "missing",
+     "notes": [
+      "missing artifact redteam.toml",
+      "missing artifact redteam/*.py"
+     ]
+    },
+    "procedure": {
+     "status": "not-run",
+     "notes": [
+      "ilk ratify implements procedure v1 and the procedure is v2: no law is ratified until ratify.py implements every check of v2 (see its docstring, 'Not implemented')"
+     ]
+    }
+   }
   }
  },
  "history": [
