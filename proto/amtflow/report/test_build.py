@@ -50,7 +50,7 @@ def write_run(root, rid, *, effect=0.0, noise_seed=0, chaos=0.0, disc=0.0, decay
             if k in ("w999", "s999", "wmax", "smax", "Z", "eps"):
                 v *= math.exp(effect)
             vals[k] = v
-        vals.update(ncomp=1, adet=3, Wr=-3.9 * math.exp(disc), H=(-1 if mirror else 1) * vals["H"], sigma_core=0.1)
+        vals.update(ncomp=1, adet=3, Wr=(1 if mirror else -1) * 3.9 * math.exp(disc), H=(-1 if mirror else 1) * vals["H"], sigma_core=0.1)
         if decay_at is not None and tau >= decay_at:
             vals["wmax"] *= 0.01
         if drop_key:
