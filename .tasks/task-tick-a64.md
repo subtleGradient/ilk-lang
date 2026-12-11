@@ -163,3 +163,31 @@ renegade instead of gold, and renegade's one failing check (`many`, `Timely`) is
   10 000 clients): recorded for whoever next owns conform. The two footprint mutants (S1, S7) and R8 are why
   task-tick-prove-cells matters: only a proof or the bounded run sees them.
 - **Cost.** Session total about 85 minutes (17:01 to 18:25). Generated tokens: not measured; estimate about 130k in all.
+
+## Check versions (2026-12-11, 18:25 to 18:35): a false claim, found by the orchestrator's trial merge
+
+A trial merge of this lane changed all six check versions (`rand 7389c4957e22 → ab68694a0393` and the rest), which
+would have voided every record on cake and tosh. The Evidence above said "no evidence was voided".
+
+- **How that claim was made, and why it missed.** It was reasoned, not measured. I read the docstring's rule ("an edit
+  to anything else in the tool voids nothing" and `checks.INPUTS` holding `ilk.py:parse`) and took my edits to be
+  parse-time code. I never ran `ilk checks` before and after, and `test_ilk.py` does not compare versions with master.
+  The edits to `imports`, `discover` and `align` are in fact outside every version, but two new fields on the
+  `Program` dataclass (`files_only`, `machine_code`) were not: check code names `Program`, so its text is in every
+  check's code, `bounded` included. Found by hashing each definition under each version on both trees: the only
+  changed one was `ilk.py:Program`.
+- **The fix** (commit "ilk: machine-code packages and column-less @uses without new Program fields"): `Program` is
+  master's again. A new function `machine_code(prog)` works out "no impl/c99/, every cell a listing" from the package
+  itself; `discover` and `align` call it. `discover` works out "this use lends files only" from whether any column was
+  imported from that package. Same behaviour, no stored state. None of these is reached by a check.
+- **Verified on the merged tree** (master merged in, the seal section and this Evidence both kept): `ilk checks`
+  prints exactly master's six versions; `ilk status` for common, mayaz and dllm is byte-identical to master's;
+  `python3 ilk/test_ilk.py` OK (145, skipped 25), `ilk/mc/test_mclist.py` OK, `ilk/test_checks.py` OK; `ilk elf`
+  rebuilds `bin/linux-aarch64/tick` byte-identical (sha256 `0fed58a2...645f`).
+- **What it cost.** Only tick's own records had been made under the lane's versions, so they fell to `built`. They
+  were re-run on cake under master's versions (`ilk check`, the three bounded runs with all 24 mutants, then
+  `record_bounded.py`): all three `sampled` and `bounded` again, the same case counts, the same mutant verdicts
+  (`ilk check` 18/24, bounded 24/24). The ledger change is tick's three records plus that run's `history` and
+  `toolchains` entries.
+- **The rule I follow from now on:** run `ilk checks` on the lane and on master before claiming that a tool edit
+  voids nothing, and quote both.

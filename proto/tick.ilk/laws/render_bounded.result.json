@@ -5,7 +5,7 @@
  "cell_hash": "9ca31c7d4a23c022",
  "domain": "A: t = 1797000000 and every c in 0..2^17; B: c = 3 and every t in 0..2^24 and in 1797000000..1797000000+2^24; C: every t in {0..99, 10^j-1, 10^j, 10^j+1 (j=1..19), 2^j-1, 2^j, 2^j+1 (j=1..63), 2^64-1} x every c in {0..99, 10^j-1, 10^j, 10^j+1 (j=1..9), 2^j-1, 2^j, 2^j+1 (j=1..31)}, t and c read as unsigned 64-bit. Each case with its output against an unmapped page above, then below",
  "cases": 33761847,
- "seconds": 33.8,
+ "seconds": 35.4,
  "port_check_cases": 127,
  "mutants": {
   "R1-copy-one-word-short": {
@@ -16,12 +16,12 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'t': 0, 'c': 0}: o[:12]: 1/12 out of tolerance; first at (11,) got np.float64(-1.0) want np.float64(658698.0)",
-    "seconds": 2.2
+    "seconds": 2.7
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL output: t=1797000000 c=0 hi",
-    "seconds": 0.1
+    "seconds": 0.2
    },
    "predicted": null
   },
@@ -33,7 +33,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'t': 0, 'c': 0}: o[:12]: 1/12 out of tolerance; first at (6,) got np.float64(573321264.0) want np.float64(573317680.0)",
-    "seconds": 2.6
+    "seconds": 2.7
    },
    "bounded": {
     "verdict": "caught",
@@ -67,12 +67,12 @@
    "rand": {
     "verdict": "caught",
     "report": "case 35 {'t': 9999999999, 'c': 0}: o[:12]: 4/12 out of tolerance; first at (3,) got np.float64(824322164.0) want np.float64(958539892.0)",
-    "seconds": 2.6
+    "seconds": 2.5
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL output: t=9999999999 c=0 hi",
-    "seconds": 33.7
+    "seconds": 33.6
    },
    "predicted": null
   },
@@ -84,7 +84,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 1 {'t': 0, 'c': 1}: o[:12]: 1/12 out of tolerance; first at (7,) got np.float64(825307441.0) want np.float64(808464432.0)",
-    "seconds": 2.7
+    "seconds": 3.4
    },
    "bounded": {
     "verdict": "caught",
@@ -101,7 +101,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'t': 0, 'c': 0}: o[:12]: 1/12 out of tolerance; first at (0,) got np.float64(168636724.0) want np.float64(168638770.0)",
-    "seconds": 2.4
+    "seconds": 3.2
    },
    "bounded": {
     "verdict": "caught",
@@ -118,7 +118,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'t': 0, 'c': 0}: o[:12]: 1/12 out of tolerance; first at (2,) got np.float64(1047818348.0) want np.float64(1047818345.0)",
-    "seconds": 2.5
+    "seconds": 3.3
    },
    "bounded": {
     "verdict": "caught",
@@ -135,12 +135,12 @@
    "rand": {
     "verdict": "slips",
     "report": "",
-    "seconds": 2.4
+    "seconds": 3.3
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL output: t=9999999999999999999 c=0 hi",
-    "seconds": 33.2
+    "seconds": 34.4
    },
    "predicted": null
   }
@@ -156,6 +156,6 @@
   "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
   "numpy": "2.5.4",
   "scipy": "1.18.1",
-  "ilk.py": "215233613c33b6f9"
+  "ilk.py": "e71a55f3c396dec2"
  }
 }

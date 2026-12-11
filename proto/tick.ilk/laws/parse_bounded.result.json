@@ -5,7 +5,7 @@
  "cell_hash": "bc62f7cbe272b9f8",
  "domain": "A: every state (k, h, n) in {0..19, 128, 255} x {0..7, 128, 255} x {0, 1, 2, 3, R-3 .. R+1, 65535} and every byte, one-byte reads; B: every state in {0..17} x {0..5} x {0, R-2, R-1} and every pair of bytes as one read; C: from the start, every string of length 0..6 over GET/ HP1.\\r\\nx and 0, read whole; D: from the start, the request line then every string of length 0..9 over \\r \\n x, read in two pieces cut at every point; E: requests of R-3..R+3 bytes, ended or not, in reads of 4096 (R = 16384). Each case with its arrays against an unmapped page above, then below",
  "cases": 28531703,
- "seconds": 33.6,
+ "seconds": 32.8,
  "port_check_cases": 82,
  "mutants": {
   "M1-loop-reads-one-past": {
@@ -16,7 +16,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'n': 0}: st[:1]: 1/1 out of tolerance; first at (0,) got np.float64(65553.0) want np.float64(3.0)",
-    "seconds": 4.0
+    "seconds": 2.1
    },
    "bounded": {
     "verdict": "caught",
@@ -33,7 +33,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 21 {'n': 4096}: st[:1]: 1/1 out of tolerance; first at (0,) got np.float64(1073807377.0) want np.float64(1073741841.0)",
-    "seconds": 3.9
+    "seconds": 2.8
    },
    "bounded": {
     "verdict": "caught",
@@ -50,7 +50,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 21 {'n': 4096}: v[:1]: 1/1 out of tolerance; first at (0,) got np.float64(0.0) want np.float64(2.0)",
-    "seconds": 4.3
+    "seconds": 2.8
    },
    "bounded": {
     "verdict": "caught",
@@ -67,7 +67,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'n': 1}: st[:1]: 1/1 out of tolerance; first at (0,) got np.float64(4522001.0) want np.float64(1732569656.0)",
-    "seconds": 3.6
+    "seconds": 2.1
    },
    "bounded": {
     "verdict": "caught",
@@ -84,7 +84,7 @@
    "rand": {
     "verdict": "slips",
     "report": "",
-    "seconds": 3.9
+    "seconds": 2.7
    },
    "bounded": {
     "verdict": "caught",
@@ -101,7 +101,7 @@
    "rand": {
     "verdict": "slips",
     "report": "",
-    "seconds": 3.7
+    "seconds": 2.2
    },
    "bounded": {
     "verdict": "caught",
@@ -118,7 +118,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'n': 1}: v[:1]: 1/1 out of tolerance; first at (0,) got np.float64(3.0) want np.float64(2.0)",
-    "seconds": 3.6
+    "seconds": 2.8
    },
    "bounded": {
     "verdict": "caught",
@@ -135,12 +135,12 @@
    "rand": {
     "verdict": "caught",
     "report": "case 2 {'n': 3}: st[:1]: 1/1 out of tolerance; first at (0,) got np.float64(34406608.0) want np.float64(34406417.0)",
-    "seconds": 4.1
+    "seconds": 2.8
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL output: st=0x12 n=1 hi b=[0]",
-    "seconds": 0.6
+    "seconds": 0.5
    },
    "predicted": null
   }
@@ -156,6 +156,6 @@
   "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
   "numpy": "2.5.4",
   "scipy": "1.18.1",
-  "ilk.py": "215233613c33b6f9"
+  "ilk.py": "e71a55f3c396dec2"
  }
 }

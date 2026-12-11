@@ -7189,8 +7189,8 @@
    "status": "pass",
    "hash": "bc62f7cbe272b9f8",
    "checks": {
-    "rand": "ab68694a0393",
-    "empty": "7d9c344ef25d"
+    "rand": "7389c4957e22",
+    "empty": "e2e425af8122"
    },
    "cases": 62,
    "worst_excess": 0.0,
@@ -7199,28 +7199,28 @@
     "rand 400: n ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 64, 4096}; st ~ ints(-2147483648, 2147483647); b ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0  [22 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-11 17:23",
-   "toolchain": "c8894ab121f1",
+   "checked": "2026-12-11 18:28",
+   "toolchain": "05eba02f8f68",
    "bounded": {
     "status": "pass",
     "hash": "bc62f7cbe272b9f8",
     "check": {
-     "version": "b83350b813d7",
+     "version": "81a84a38471e",
      "harness": "b1019560cf466fdb"
     },
     "domain": "A: every state (k, h, n) in {0..19, 128, 255} x {0..7, 128, 255} x {0, 1, 2, 3, R-3 .. R+1, 65535} and every byte, one-byte reads; B: every state in {0..17} x {0..5} x {0, R-2, R-1} and every pair of bytes as one read; C: from the start, every string of length 0..6 over GET/ HP1.\\r\\nx and 0, read whole; D: from the start, the request line then every string of length 0..9 over \\r \\n x, read in two pieces cut at every point; E: requests of R-3..R+3 bytes, ended or not, in reads of 4096 (R = 16384). Each case with its arrays against an unmapped page above, then below",
     "count": 28531703,
     "artifact": "proto/tick.ilk/laws/parse_bounded.result.json",
-    "artifact_sha256": "40aaac3acdb75ae3",
-    "checked": "2026-12-11 18:02"
+    "artifact_sha256": "67d34d44af6723d6",
+    "checked": "2026-12-11 18:32"
    }
   },
   "tick:render/aarch64@darwin-arm64": {
    "status": "pass",
    "hash": "9ca31c7d4a23c022",
    "checks": {
-    "rand": "ab68694a0393",
-    "empty": "7d9c344ef25d"
+    "rand": "7389c4957e22",
+    "empty": "e2e425af8122"
    },
    "cases": 63,
    "worst_excess": 0.0,
@@ -7228,28 +7228,28 @@
     "rand 64: t ∈ {0, 9, 10, 1765480000, 1797027343, 9999999999, 12345678901, 4294967296, 9223372036854775807}; c ∈ {0, 1, 7, 99999, 65536, 100000, 123456} · tol abs 0, rel 0  [63 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-11 17:23",
-   "toolchain": "c8894ab121f1",
+   "checked": "2026-12-11 18:28",
+   "toolchain": "05eba02f8f68",
    "bounded": {
     "status": "pass",
     "hash": "9ca31c7d4a23c022",
     "check": {
-     "version": "b83350b813d7",
+     "version": "81a84a38471e",
      "harness": "a5c3dca7d7cb33b7"
     },
     "domain": "A: t = 1797000000 and every c in 0..2^17; B: c = 3 and every t in 0..2^24 and in 1797000000..1797000000+2^24; C: every t in {0..99, 10^j-1, 10^j, 10^j+1 (j=1..19), 2^j-1, 2^j, 2^j+1 (j=1..63), 2^64-1} x every c in {0..99, 10^j-1, 10^j, 10^j+1 (j=1..9), 2^j-1, 2^j, 2^j+1 (j=1..31)}, t and c read as unsigned 64-bit. Each case with its output against an unmapped page above, then below",
     "count": 33761847,
     "artifact": "proto/tick.ilk/laws/render_bounded.result.json",
-    "artifact_sha256": "6aacbca4e7e809b0",
-    "checked": "2026-12-11 18:02"
+    "artifact_sha256": "054fffcf93f9f826",
+    "checked": "2026-12-11 18:32"
    }
   },
   "tick:slots/aarch64@darwin-arm64": {
    "status": "pass",
    "hash": "e2edad40f5bc00e4",
    "checks": {
-    "rand": "ab68694a0393",
-    "empty": "7d9c344ef25d"
+    "rand": "7389c4957e22",
+    "empty": "e2e425af8122"
    },
    "cases": 19,
    "worst_excess": 0.0,
@@ -7259,20 +7259,20 @@
     "empty: n = 0 in \\ev line 1  [1 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-11 18:00",
-   "toolchain": "c8894ab121f1",
+   "checked": "2026-12-11 18:28",
+   "toolchain": "05eba02f8f68",
    "bounded": {
     "status": "pass",
     "hash": "e2edad40f5bc00e4",
     "check": {
-     "version": "b83350b813d7",
+     "version": "81a84a38471e",
      "harness": "5990a841ab676f53"
     },
     "domain": "A: every table of n = 0..8 slots, every mode in {0, 1, 2, 3}; B: n = 1024 and every 32-bit word once as a mode; C: n = 65600 with mode 2 at every k-th slot and 1 elsewhere, k = 1..64. Each case with its arrays against an unmapped page above, then below",
     "count": 4281749,
     "artifact": "proto/tick.ilk/laws/slots_bounded.result.json",
-    "artifact_sha256": "3f7c9926c716df81",
-    "checked": "2026-12-11 18:02"
+    "artifact_sha256": "16b617290affd988",
+    "checked": "2026-12-11 18:32"
    }
   }
  },
@@ -10119,6 +10119,17 @@
    "unit": "91e4a73b6dbeeeb9",
    "platform": "darwin-arm64-aarch64",
    "toolchain": "c8894ab121f1"
+  },
+  {
+   "at": "2026-12-11 18:28:18",
+   "cmd": "check",
+   "package": "tick",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "8c5bb0aabcdabcbf",
+   "platform": "darwin-arm64-aarch64",
+   "toolchain": "05eba02f8f68"
   }
  ],
  "bud": {
@@ -10966,6 +10977,19 @@
    "numpy": "2.5.4",
    "scipy": "1.18.1",
    "ilk.py": "215233613c33b6f9"
+  },
+  "05eba02f8f68": {
+   "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+   "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+   "glslc": null,
+   "kernel": "27.0.0",
+   "host": "t8132 aarch64 arm64",
+   "python": "3.14.10",
+   "metal": "macOS 27.0.1 runtime compiler, MSL 3.1, safe math",
+   "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "ilk.py": "e71a55f3c396dec2"
   }
  },
  "packages": {
