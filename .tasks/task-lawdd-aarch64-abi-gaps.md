@@ -72,7 +72,7 @@ at return are the real cell's.
 
 **Checks.**
 
-- `ilk prove` under the gate, cake: `lean-ok bias/aarch64 10.93s` (11.15 s in all; 10.19 s before this lane's last library commit, about 10 s before the lane), `earns: proved (draft law)`. (Since the
+- `ilk prove` under the gate, cake: `lean-ok bias/aarch64 10.13s` (10.35 s in all) on the tree merged with master `2954645`; about 10 s before the lane, so the new clauses cost no measurable checking time, `earns: proved (draft law)`. (Since the
   proof-record lane merged, a second run is `reused … Lean not run`.)
 - `ilk prove --fresh` under the gate, tosh: `lean-ok bias/aarch64 39.69s`, `earns: proved (draft law)`. tosh is
   x86-64, so the listing gate is skipped there ("this host does not build that tier"); cake runs it.
