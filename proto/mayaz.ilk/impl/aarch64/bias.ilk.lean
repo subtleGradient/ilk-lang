@@ -1,4 +1,4 @@
-/-! # Proof: `mayaz:bias/aarch64` obeys `law_aarch64` (footprint and return, verdict L1)
+/-! # Proof: `mayaz:bias/aarch64` obeys `law_aarch64` (it returns; footprint, functional law and return)
 
 AI-owned. The statement is `law_aarch64` in `laws/bias.aarch64.ilk.lean`; `ilk prove` pins this proof to it.
 Everything here is checked by Lean's kernel against the model (`ilk/lean/IlkLean/A64`) and the cell's words.
@@ -6,18 +6,23 @@ Everything here is checked by Lean's kernel against the model (`ilk/lean/IlkLean
 How it goes (the pattern for the next cell):
 
 1. `insts` is the cell decoded, checked by `rfl` against the words (`insts_ok`).
-2. The run is cut at seven places (`AtCopy`, `AtLatch`, `AtRow`, `AtCol`, `AtColLatch`, `AtRowLatch`, and the
-   `Frame` every one of them contains). Each is an invariant: what the registers hold when the PC stands there.
-   They are this file's obligations, not facts: every block lemma re-proves the next one from the previous one.
-   They move into the listing (`<ilk-inv>`) when the round-trip tool binds annotations.
-3. A block lemma runs the straight-line code between two cuts by rewriting (`simp only` with the library's rules:
+2. The run is cut at six places (`AtCopy`, `AtLatch`, `AtRow`, `AtCol`, `AtColLatch`, `AtRowLatch`). Each is an
+   invariant: what the registers and memory hold when the PC stands there. They are this file's obligations, not
+   facts: every block lemma re-proves the next one from the previous one. They move into the listing
+   (`<ilk-inv>`) when the loader binds annotations.
+3. An invariant has three parts. Registers (`Frame` and the loop counters and pointers): enough for the footprint.
+   Vector registers (`VConst`, `RowV`): each kept as four lanes. Memory (`CopyM`, `RowM`): what the scratch and the
+   two matrices hold so far, in terms of the memory at entry `m₀`.
+4. A block lemma runs the straight-line code between two cuts by rewriting (`simp only` with the library's rules:
    one `exec_*` lemma per encoding), then closes the arithmetic that is left with `omega`. `okAccess` is checked
-   on every load and store on the way.
-4. A loop lemma is an induction on the iterations left.
-5. `bias_reaches` chains them from entry to the return address; `law_aarch64_proof` turns "every access is
-   `okAccess`" into the law's `footprint`, and reads `returns` off the decoded destinations (`keepsX`, `keepsV`).
-
-Only register arithmetic is needed: no address the cell uses depends on a value it loaded. -/
+   on every load and store on the way. Where a block stores, the new memory is handed to a lemma about memory alone
+   (`copied_step`, `cells_step`), which needs no symbolic execution.
+5. A loop lemma is a recursive theorem over the iterations left.
+6. The cell's own arithmetic ends at `gcell` and `lcell`: the stored word as the instructions compute it from one
+   lane. `gcell_spec` and `lcell_spec` prove those are the law's `maskWord (sees …)` and `maskWord (near …)`.
+7. `bias_reaches` chains the blocks from entry to the return address; `bias_call` turns "every access is
+   `okAccess`" into the law's `footprint`, the final `RowM` into `functional`, and reads `returns` off the decoded
+   destinations (`keepsX`, `keepsV`). -/
 open IlkLean.A64
 
 theorem worked_example_proof : worked_example := ⟨rfl, rfl⟩

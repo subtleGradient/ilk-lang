@@ -6,6 +6,7 @@
   "window-63": {
    "mutation": "movi    v30.4s, #64 -> movi    v30.4s, #63",
    "rand_cases": 6,
+   "witness_wrong_on": null,
    "rand_cases_differing": 2,
    "rand": "caught",
    "bounded": "caught",
@@ -15,6 +16,7 @@
   "cmgt-window": {
    "mutation": "cmge    v5.4s, v30.4s, v5.4s -> cmgt    v5.4s, v30.4s, v5.4s",
    "rand_cases": 6,
+   "witness_wrong_on": null,
    "rand_cases_differing": 2,
    "rand": "caught",
    "bounded": "caught",
@@ -24,11 +26,33 @@
   "cmgt-seg": {
    "mutation": "cmge    v7.4s, v4.4s, #0 -> cmgt    v7.4s, v4.4s, #0",
    "rand_cases": 6,
+   "witness_wrong_on": null,
    "rand_cases_differing": 5,
    "rand": "caught",
    "bounded": "caught",
    "bounded_seconds": 0.1,
    "bounded_first_report": "FAIL bg value at (0,1): Lq=4 ld=4 L=2 pos=[0,0] seg=[0,0]"
+  },
+  "pos-low-byte": {
+   "mutation": "movi    v28.4s, #4 -> movi    v28.4s, #4\n        movi    v27.4s, #0xff; ld1     {v5.4s}, [x15], #16 -> ld1     {v5.4s}, [x15], #16\n        and     v5.16b, v5.16b, v27.16b",
+   "rand_cases": 6,
+   "witness_wrong_on": {
+    "L": 2,
+    "Lq": 4,
+    "pos": [
+     0,
+     300
+    ],
+    "seg": [
+     0,
+     0
+    ]
+   },
+   "rand_cases_differing": 0,
+   "rand": "slips",
+   "bounded": "slips",
+   "bounded_seconds": 178.8,
+   "bounded_first_report": ""
   }
  }
 }

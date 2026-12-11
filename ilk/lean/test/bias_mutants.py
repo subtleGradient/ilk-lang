@@ -102,6 +102,13 @@ MUTANTS = {
         lambda s: once(s, "cmge    v7.4s, v4.4s, #0", "cmgt    v7.4s, v4.4s, #0"),
         unsupported_at(56),
         "col_body"),
+    "pos-low-byte": (
+        "the column's position cut to its low byte before the window test (two instructions added): wrong only where "
+        "some pos >= 256, which neither the `\\ev` cases nor the bounded run reach (bias_mutant_evidence.py)",
+        lambda s: once(once(s, "movi    v28.4s, #4", "movi    v28.4s, #4\n        movi    v27.4s, #0xff"),
+                       "ld1     {v5.4s}, [x15], #16", "ld1     {v5.4s}, [x15], #16\n        and     v5.16b, v5.16b, v27.16b"),
+        None,          # the layout changes: no one-line adaptation of the proof; the pinned proof must reject it
+        None),
 }
 
 
@@ -188,7 +195,8 @@ def check():
             try:
                 got = {}
                 ws_int = [int(w, 16) for w in words[name].split()]
-                for variant, ptext in (("committed", proof), ("adapted", adapt(proof, ws_int))):
+                variants = [("committed", proof)] + ([("adapted", adapt(proof, ws_int))] if adapt else [])
+                for variant, ptext in variants:
                     pfile = tmp / f"bias{prove.EXT}"
                     pfile.write_text(ptext)
                     text, segs, _, _ = prove.assemble(PKG, COL, TIER, pfile)
@@ -197,12 +205,15 @@ def check():
                     got[variant] = (rc, where)
             finally:
                 prove.cell_hook = real_hook
-            ok = (got["committed"][0] != 0 and got["committed"][1][:1] == ["insts_ok"]
-                  and got["adapted"][0] != 0 and got["adapted"][1][:1] == [expect] and "insts_ok" not in got["adapted"][1])
+            ok = got["committed"][0] != 0 and got["committed"][1][:1] == ["insts_ok"]
+            line = f"committed proof: fails first in `{(got['committed'][1] or ['?'])[0]}`"
+            if adapt:
+                ok = ok and (got["adapted"][0] != 0 and got["adapted"][1][:1] == [expect]
+                             and "insts_ok" not in got["adapted"][1])
+                line += (f";  proof with the mutant's insts: fails first in "
+                         f"`{(got['adapted'][1] or ['nothing'])[0]}` (expected `{expect}`)")
             bad += not ok
-            print(f"{'REJECTED' if ok else 'UNEXPECTED'}  {name}: {what}\n"
-                  f"    committed proof: fails first in `{(got['committed'][1] or ['?'])[0]}`;  "
-                  f"proof with the mutant's insts: fails first in `{(got['adapted'][1] or ['nothing'])[0]}` (expected `{expect}`)")
+            print(f"{'REJECTED' if ok else 'UNEXPECTED'}  {name}: {what}\n    {line}")
     print(f"bias_mutants: {len(MUTANTS) - bad}/{len(MUTANTS)} mutants rejected as expected")
     return 1 if bad else 0
 
