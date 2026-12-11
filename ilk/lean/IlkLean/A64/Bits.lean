@@ -109,6 +109,66 @@ theorem cmp_lt (x y : BitVec 64) :
   · omega
   · omega
 
+/-! ## The same for W registers: `cmp w, #0`, then `csetm … ge` or `csetm … eq` -/
+
+theorem toInt_cases32 (z : BitVec 32) :
+    (2 * z.toNat < 2 ^ 32 ∧ z.toInt = (z.toNat : Int)) ∨ (2 ^ 32 ≤ 2 * z.toNat ∧ z.toInt = (z.toNat : Int) - 2 ^ 32) := by
+  simp only [BitVec.toInt_eq_toNat_cond]
+  refine (Decidable.em (2 * z.toNat < 2 ^ 32)).elim (fun h ↦ ?_) (fun h ↦ ?_)
+  · simp only [h, ↓reduceIte]
+    refine Or.inl ⟨trivial, trivial⟩
+  · simp only [h, ↓reduceIte]
+    refine Or.inr ⟨by omega, ?_⟩
+    omega
+
+theorem subs_n_eq_v32 (x y : BitVec 32) :
+    ((addWithCarry x (~~~y) true).2.n = (addWithCarry x (~~~y) true).2.v) = (y.toInt ≤ x.toInt) := by
+  have hx := x.isLt
+  have hy := y.isLt
+  have cx := toInt_cases32 x
+  have cy := toInt_cases32 y
+  have cn := toInt_cases32 (~~~y)
+  have cr := toInt_cases32 (BitVec.ofNat 32 (x.toNat + (~~~y).toNat + true.toNat))
+  simp only [BitVec.toNat_ofNat, toNat_not, Bool.toNat_true] at cn cr
+  simp only [addWithCarry, BitVec.msb_eq_decide, BitVec.toNat_ofNat, toNat_not, Bool.toNat_true, decide_eq_decide,
+    Int.ofNat_eq_natCast]
+  refine (Decidable.em (y.toInt ≤ x.toInt)).elim (fun hle ↦ ?_) (fun hle ↦ ?_)
+  · refine propext ⟨fun _ ↦ hle, fun _ ↦ ⟨fun h1 ↦ ?_, fun h2 ↦ ?_⟩⟩
+    · omega
+    · omega
+  · refine propext ⟨?_, fun h ↦ absurd h hle⟩
+    refine (fun k h ↦ absurd h k) ?_
+    refine not_iff_of (fun h1 ↦ ?_) (fun h2 ↦ ?_)
+    · omega
+    · omega
+
+theorem cond_ne (f : Flags) : conditionHolds 1#4 f = !f.z := rfl
+
+theorem cmp_lt32 (x y : BitVec 32) :
+    (conditionHolds 11#4 (addWithCarry x (~~~y) true).2 = true) = (x.toInt < y.toInt) := by
+  have h := subs_n_eq_v32 x y
+  simp only [cond_lt]
+  simp only [Bool.not_eq_true', beq_eq_false_iff_ne, ne_eq, h]
+  refine propext ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · omega
+  · omega
+
+-- `cmp w, #0` is SUBS with the immediate's complement, all ones. LT then reads the sign of w.
+theorem cmpw0_lt (w : BitVec 32) :
+    (conditionHolds 11#4 (addWithCarry w 0xFFFFFFFF#32 true).2 = true) = (w.toInt < 0) :=
+  cmp_lt32 w 0#32
+
+-- NE reads whether w is zero.
+theorem cmpw0_ne (w : BitVec 32) :
+    (conditionHolds 1#4 (addWithCarry w 0xFFFFFFFF#32 true).2 = true) = ¬ (w = 0#32) := by
+  have hw := w.isLt
+  have er : BitVec.ofNat 32 (w.toNat + (0xFFFFFFFF#32).toNat + true.toNat) = w := by
+    refine BitVec.eq_of_toNat_eq ?_
+    simp only [BitVec.toNat_ofNat, Bool.toNat_true]
+    omega
+  simp only [cond_ne, addWithCarry, er, Bool.not_eq_true', decide_eq_false_iff_not]
+  refine rfl
+
 -- A value below 2^63 is the same number signed and unsigned.
 theorem toInt_of_lt (z : BitVec 64) (h : z.toNat < 2 ^ 63) : z.toInt = (z.toNat : Int) :=
   BitVec.toInt_eq_toNat_of_lt (by omega)

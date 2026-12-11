@@ -187,6 +187,23 @@ theorem nzcv_set (s : State) :
     s.next.nzcv = s.nzcv :=
   ⟨nzcv_setX s, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ _ ↦ rfl, rfl⟩
 
+theorem mem_set (s : State) :
+    (∀ r v, (s.setX r v).mem = s.mem) ∧ (∀ v, (s.setSP v).mem = s.mem) ∧ (∀ v, (s.setPC v).mem = s.mem) ∧
+    (∀ f, (s.setFlags f).mem = s.mem) ∧ (∀ m, (s.setMem m).mem = m) ∧ (∀ r v, (s.setV r v).mem = s.mem) ∧
+    s.next.mem = s.mem :=
+  ⟨mem_setX s, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ _ ↦ rfl, rfl⟩
+
+theorem getV_set (s : State) (r : BitVec 5) :
+    (∀ r' v, (s.setX r' v).getV r = s.getV r) ∧ (∀ v, (s.setSP v).getV r = s.getV r) ∧
+    (∀ v, (s.setPC v).getV r = s.getV r) ∧ (∀ f, (s.setFlags f).getV r = s.getV r) ∧
+    (∀ m, (s.setMem m).getV r = s.getV r) ∧ (∀ r' v, (s.setV r' v).getV r = if r = r' then v else s.getV r) ∧
+    s.next.getV r = s.getV r :=
+  ⟨fun r' v ↦ congrFun (v_setX s r' v) r, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ ↦ rfl, fun _ _ ↦ rfl, rfl⟩
+
+-- ST1's store: the four lanes of a vector at `a`, `a + 4`, `a + 8`, `a + 12`.
+def store4 (m : Mem) (a : BitVec 64) (v : BitVec 128) : Mem :=
+  write32 (write32 (write32 (write32 m a (lane v 0)) (a + 4) (lane v 1)) (a + 8) (lane v 2)) (a + 12) (lane v 3)
+
 /-! ## One lemma per admitted encoding
 
 Each is `exec` of one constructor, restated with the setters above and with AddWithCarry's result as `+` or `-`.
@@ -346,9 +363,7 @@ theorem exec_ld1Post4s (rn rt : BitVec 5) (s : State) :
 theorem exec_st1Post4s (rn rt : BitVec 5) (s : State) :
     exec (.st1Post4s rn rt) s =
       if spMisaligned s rn = true then .error (.spAlign s.pc s.sp)
-      else .ok (((s.setMem (write32 (write32 (write32 (write32 s.mem (s.getXSP rn) (lane (s.getV rt) 0))
-          (s.getXSP rn + 4) (lane (s.getV rt) 1)) (s.getXSP rn + 8) (lane (s.getV rt) 2)) (s.getXSP rn + 12)
-          (lane (s.getV rt) 3))).setXSP rn (s.getXSP rn + 16)).next,
+      else .ok (((s.setMem (store4 s.mem (s.getXSP rn) (s.getV rt))).setXSP rn (s.getXSP rn + 16)).next,
         some { store := true, addr := s.getXSP rn, bytes := 16 }) := rfl
 
 -- CMEQ_asimdmisc_Z

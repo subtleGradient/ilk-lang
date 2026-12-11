@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Three hand mutations of bias.s that `ilk prove` must reject (stdlib; .tasks/task-lawdd-bias-footprint.md).
+"""Hand mutations of bias.s that `ilk prove` must reject (stdlib; .tasks/task-lawdd-bias-footprint.md and
+.tasks/task-lawdd-bias-functional.md).
 
     python3 ilk/lean/test/bias_mutants.py --assemble   on an AArch64 host with `as` (light): assemble each mutant,
                                                        write its words to bias_mutants.words.txt
     python3 ilk/lean/test/bias_mutants.py              on a host with Lean (tosh, cake: `ilk-python`): check them
 
-The mutants (MUTANTS below): a store one row past Lq, a stack over-allocation that breaks the scratch bound, and a
-skipped SP restore. Each is checked twice, with the generated file built the way `ilk prove` builds it:
+The mutants (MUTANTS below). Footprint: a store one row past Lq, a stack over-allocation that breaks the scratch
+bound, a skipped SP restore. Functional: the local window 64 -> 63, and `cmge` -> `cmgt` at both places the cell
+compares with it. CMGT is not an admitted encoding, so in the model those two cells fault at that word; the window
+mutant is the same function as the first of them (for integers, 64 > x is 63 >= x) with admitted encodings only.
+Whether the cell's `\\ev` and bounded evidence also catch them is proto/mayaz.ilk/laws/bias_mutant_evidence.py.
+Each is checked twice, with the generated file built the way `ilk prove` builds it:
 
   committed  the committed proof against the mutant's words. It must fail at `insts_ok`: the proof is pinned to the
              words it was written for, so any change to the cell is rejected.
@@ -43,12 +48,25 @@ def once(text, old, new):
     return text.replace(old, new)
 
 
-def drop_sp_restore(proof):
+def unsupported_at(k):
+    """The proof's `insts` with word k replaced by `.unsupported <the mutant's word>` (what the model decodes it to)."""
+    def edit(proof, words):
+        out, n = re.subn(rf"  \.[a-zA-Z0-9]+ [^\n]*?(,?) *-- *{k}  ([^\n]*)\n",
+                         lambda m: f"  .unsupported 0x{words[k]:08x}#32{m.group(1)}  -- {k}  {m.group(2)} (mutated)\n", proof)
+        assert n == 1, n
+        return out
+    return edit
+
+
+def drop_sp_restore(proof, _words=None):
     out = re.sub(r"  \.addExt 0x06#5 0x0#3 0x1f#5 0x1f#5,[^\n]*\n", "", proof)
     assert out != proof
     # one instruction fewer between word 77's cut and the return: the epilogue is one step, not two
-    out2 = re.sub(r"(theorem epilogue [^\n]*\n    Runs \(cellAt base\) \(okAccess bg bl posA segA L Lq ld sp\)) 2 s", r"\1 1 s", out)
-    assert out2 != out
+    k = out.index("theorem epilogue ")
+    old = "(okAccess bg bl posA segA L Lq ld sp) 2 s"
+    e = out.index(old, k)
+    assert e - k < 400, "the epilogue's statement moved"
+    out2 = out[:e] + old.replace(") 2 s", ") 1 s") + out[e + len(old):]
     return out2
 
 
@@ -57,18 +75,40 @@ MUTANTS = {
     "row-past-Lq": (
         "a store one row past Lq: the row offset is (m + 1) rows (MADD adds x11 instead of xzr)",
         lambda s: once(s, "mul     x12, x9, x11", "madd    x12, x9, x11, x11"),
-        lambda p: once(p, ".madd 0x0b#5 0x1f#5 0x09#5 0x0c#5,", ".madd 0x0b#5 0x0b#5 0x09#5 0x0c#5,"),
+        lambda p, w: once(p, ".madd 0x0b#5 0x1f#5 0x09#5 0x0c#5,", ".madd 0x0b#5 0x0b#5 0x09#5 0x0c#5,"),
         "row_head"),
     "stack-over-allocation": (
         "a stack over-allocation that breaks the bound: 16 bytes more than 8 Lq, so both copies sit 16 bytes lower",
         lambda s: once(s, "add     x6, x6, #15", "add     x6, x6, #31"),
-        lambda p: once(p, ".addImm false 0x00f#12 0x06#5 0x06#5,", ".addImm false 0x01f#12 0x06#5 0x06#5,"),
+        lambda p, w: once(p, ".addImm false 0x00f#12 0x06#5 0x06#5,", ".addImm false 0x01f#12 0x06#5 0x06#5,"),
         "prologue"),
     "no-sp-restore": (
         "a skipped SP restore: `add sp, sp, x6` is deleted",
         lambda s: once(s, "        add     sp, sp, x6\n", ""),
         drop_sp_restore,
         "epilogue"),
+    "window-63": (
+        "the local window 64 -> 63: `movi v30.4s, #64` becomes `#63`",
+        lambda s: once(s, "movi    v30.4s, #64", "movi    v30.4s, #63"),
+        lambda p, w: once(p, ".movi4s 0x0#2 0x40#8 0x1e#5,", ".movi4s 0x0#2 0x3f#8 0x1e#5,"),
+        "constants"),
+    "cmgt-window": (
+        "`cmge v5.4s, v30.4s, v5.4s` -> `cmgt` (64 > |d|: the same function as window-63; not an admitted encoding)",
+        lambda s: once(s, "cmge    v5.4s, v30.4s, v5.4s", "cmgt    v5.4s, v30.4s, v5.4s"),
+        unsupported_at(63),
+        "col_body"),
+    "cmgt-seg": (
+        "`cmge v7.4s, v4.4s, #0` -> `cmgt` (seg_j > 0: shared columns are denied; not an admitted encoding)",
+        lambda s: once(s, "cmge    v7.4s, v4.4s, #0", "cmgt    v7.4s, v4.4s, #0"),
+        unsupported_at(56),
+        "col_body"),
+    "pos-low-byte": (
+        "the column's position cut to its low byte before the window test (two instructions added): wrong only where "
+        "some pos >= 256, which neither the `\\ev` cases nor the bounded run reach (bias_mutant_evidence.py)",
+        lambda s: once(once(s, "movi    v28.4s, #4", "movi    v28.4s, #4\n        movi    v27.4s, #0xff"),
+                       "ld1     {v5.4s}, [x15], #16", "ld1     {v5.4s}, [x15], #16\n        and     v5.16b, v5.16b, v27.16b"),
+        None,          # the layout changes: no one-line adaptation of the proof; the pinned proof must reject it
+        None),
 }
 
 
@@ -154,7 +194,9 @@ def check():
             prove.cell_hook = lambda *_: mutant_cell
             try:
                 got = {}
-                for variant, ptext in (("committed", proof), ("adapted", adapt(proof))):
+                ws_int = [int(w, 16) for w in words[name].split()]
+                variants = [("committed", proof)] + ([("adapted", adapt(proof, ws_int))] if adapt else [])
+                for variant, ptext in variants:
                     pfile = tmp / f"bias{prove.EXT}"
                     pfile.write_text(ptext)
                     text, segs, _, _ = prove.assemble(PKG, COL, TIER, pfile)
@@ -163,12 +205,15 @@ def check():
                     got[variant] = (rc, where)
             finally:
                 prove.cell_hook = real_hook
-            ok = (got["committed"][0] != 0 and got["committed"][1][:1] == ["insts_ok"]
-                  and got["adapted"][0] != 0 and got["adapted"][1][:1] == [expect] and "insts_ok" not in got["adapted"][1])
+            ok = got["committed"][0] != 0 and got["committed"][1][:1] == ["insts_ok"]
+            line = f"committed proof: fails first in `{(got['committed'][1] or ['?'])[0]}`"
+            if adapt:
+                ok = ok and (got["adapted"][0] != 0 and got["adapted"][1][:1] == [expect]
+                             and "insts_ok" not in got["adapted"][1])
+                line += (f";  proof with the mutant's insts: fails first in "
+                         f"`{(got['adapted'][1] or ['nothing'])[0]}` (expected `{expect}`)")
             bad += not ok
-            print(f"{'REJECTED' if ok else 'UNEXPECTED'}  {name}: {what}\n"
-                  f"    committed proof: fails first in `{(got['committed'][1] or ['?'])[0]}`;  "
-                  f"proof with the mutant's insts: fails first in `{(got['adapted'][1] or ['nothing'])[0]}` (expected `{expect}`)")
+            print(f"{'REJECTED' if ok else 'UNEXPECTED'}  {name}: {what}\n    {line}")
     print(f"bias_mutants: {len(MUTANTS) - bad}/{len(MUTANTS)} mutants rejected as expected")
     return 1 if bad else 0
 
