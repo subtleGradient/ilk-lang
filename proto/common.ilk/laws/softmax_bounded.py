@@ -17,7 +17,8 @@ DOMAIN = ("ld >= c16 = ceil16(L), s and r apart, every column's maximum finite. 
           "c16+{0,1,5,16}; M in {64,100,300,576} with L in 1..80 and {96,571,576}; words N(0,4), 40% masked. Every M in 1..100 "
           "with L = ld = 128, the maximum at each row in turn, columns all equal, within a few ulps, with spreads 1e-3 to 1e38, "
           "offset to 1e6, or one finite among masks; for M <= 50 also every other key at an edge value of exp. Every float32 "
-          "difference in [-104, -2^-26], in each of the 4 copies of exp (M = 48). Arrays against an unmapped page above and "
+          "difference in [-104, -2^-26], in each of the 4 copies of exp (M = 48). 4,000,000 columns of 20 to 50 keys that bring "
+          "the sum just past 2, 4 or 8 and then add keys just under half an ulp of it. Arrays against an unmapped page above and "
           "below. Judged at \\ev's tolerance, abs 1e-7 + rel 3e-6")
 PORT = ["rand 60: M ∈ {1, 2, 3, 40, 100}; L ∈ {1, 15, 16, 17, 33}; p ∈ {0, 1, 5}; ld = (L + 15) // 16 * 16 + p; s ~ Nmask(0, 4, 0.4) · tol abs 1e-45, rel 6.1e-8"]
 PLANTED = {

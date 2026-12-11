@@ -10,6 +10,9 @@
         others at one d, or at one each, from an edge pool (the clamp, the range-reduction boundaries, exp(d) = half an
         ulp of 1), or all in -17.5 to -16
      D  every float32 d in [-104, -2^-26] under a maximum of 0, in each of the cell's 4 copies of exp (M = 48, L = ld = 1024)
+     E  (added 2026-12-11, after two blind mutants passed A to D: proto/notes/blind-six/witness.py) 4,000,000 columns of
+        M in 20..50 keys where both errors of r run the same way: 0, keys at the two worst reduced arguments (-0.3466 and
+        -0.6931), one that brings the sum just past 2, 4 or 8, then keys just under half an ulp of that sum
    Why M <= 50: the cell adds in float32, so each key at d = -16.64 (exp(d) = 2^-24, half an ulp of 1) is dropped or
    doubled next to a 1, always the same way. r is then off by (M - 1) 2^-24, past today's tolerance from M = 54. The cell
    really does that, so the contract doesn't hold there; it is reported in the task, and left out of this domain.       */
@@ -26,12 +29,12 @@ void ilk_softmax__ref(float *s, float *r, long M, long L, long ld) {
   }
 }
 
-enum { SBIG, STAIL, SCLAMP, RDRAWN, RSHAPED };
-static int shaped;
+enum { SBIG, STAIL, SCLAMP, RDRAWN, RSHAPED, RSUMS };
+static int shaped, sums;
 const bin_t bins[] = {{"s, d in [-16, 0]", 1e-7, 3e-6, 0, 1.5e-6}, {"s, d in [-87.33654, -16)", 1e-7, 3e-6, 0, 6e-6},
                       {"s, d below the clamp", 1e-7, 3e-6, 0, 3e-7}, {"r, parts A and B (ev's words)", 1e-7, 3e-6, 0, 3e-6},
-                      {"r, parts C and D", 1e-7, 3e-6, 1e-7, 3e-6}};
-const int NBINS = 5;
+                      {"r, parts C and D", 1e-7, 3e-6, 1e-7, 3e-6}, {"r, part E", 1e-7, 3e-6, 1e-7, 3e-6}};
+const int NBINS = 6;
 
 #define MAXN (600L * 640)
 static region *S, *Q;
@@ -68,7 +71,7 @@ static int one_case(long M, long L, long ld, int places) {
         sum += v;
         bad |= judge(d >= -16 ? SBIG : d >= CLAMP ? STAIL : SCLAMP, s[m * ld + c], v, d);
       }
-      bad |= judge(shaped ? RSHAPED : RDRAWN, r[c], 1 / sum, (double)M);
+      bad |= judge(sums ? RSUMS : shaped ? RSHAPED : RDRAWN, r[c], 1 / sum, (double)M);
     }
     if (bad) return fail_value();
   }
@@ -156,7 +159,28 @@ static int part_d(void) {
     }
   return 0;
 }
-const part_t parts[] = {{"A", part_a}, {"B", part_b}, {"C", part_c}, {"D", part_d}};
-const int NPARTS = 4;
+static int part_e(void) {
+  sums = 1;
+  for (int i = 0; i < 31250; i++) {
+    long M = i & 1 ? 50 : 20 + (long)(rng() % 31);
+    for (long c = 0; c < 128; c++) {
+      double top = (double)(2 << rng() % 3), d, rest;
+      long k;
+      do {
+        d = (rng() & 1 ? -0.3460 : -0.6925) + between(-0.004, 0.004);
+        k = (long)((top - 1) / exp(d));
+        rest = top - 1 - k * exp(d) + between(0, 3e-5);
+        if (k + 2 >= M) { top = 2; rest = 0; }
+      } while (rest <= 0);
+      for (long m = 0; m < M; m++)
+        s0[m * 128 + c] = m == 0 ? 0 : m <= k ? (float)d : m == k + 1 ? (float)log(rest) : (float)(log(top * 0x1p-24) - between(1e-5, 2e-3));
+    }
+    if (one_case(M, 128, 128, 1 << (i >> 1 & 1))) return 1;
+  }
+  sums = 0;
+  return 0;
+}
+const part_t parts[] = {{"A", part_a}, {"B", part_b}, {"C", part_c}, {"D", part_d}, {"E", part_e}};
+const int NPARTS = 5;
 static void setup(void) { S = fc_region(4 * MAXN); Q = fc_region(4 * 2048); }
 int main(void) { return fc_main((void *)ilk_softmax__aarch64, setup); }
