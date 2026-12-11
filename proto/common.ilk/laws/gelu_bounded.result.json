@@ -5,7 +5,7 @@
  "cell_hash": "595c1f3eb5ebdb52",
  "domain": "n a multiple of 4, x finite, y and x apart. Every finite float32 x; every n in 0..1024 (8 draws each); every pair of an edge pool (zeros, the subnormal border, powers of two, the knees of erfc and of exp's clamp, +-FLT_MAX, and 4 floats either side of each) in each of the 4 lanes. Arrays against an unmapped page above and below. Judged at \\ev's tolerance, abs 1e-20 + rel 1e-5",
  "cases": 67752,
- "seconds": 43.6,
+ "seconds": 45.2,
  "port_check_cases": 6,
  "mutants": {
   "planted:c3-digit": {
@@ -16,12 +16,12 @@
    "rand": {
     "verdict": "slips",
     "report": "",
-    "seconds": 3.9
+    "seconds": 4.0
    },
    "bounded": {
     "verdict": "slips",
     "report": "",
-    "seconds": 43.6
+    "seconds": 45.6
    },
    "predicted": [
     "slips",
@@ -30,7 +30,7 @@
    "exh": {
     "verdict": "slips",
     "report": "",
-    "seconds": 44.0
+    "seconds": 45.6
    },
    "tight": {
     "verdict": "caught",
@@ -112,12 +112,12 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'n': 0}: the cell broke the calling convention: a callee-saved register of x19-x29 changed",
-    "seconds": 3.2
+    "seconds": 3.9
    },
    "bounded": {
     "verdict": "caught",
     "report": "FAIL a callee-saved register of x19-x29 changed: part A n=0 hi x[0]=0",
-    "seconds": 0.1
+    "seconds": 0.2
    },
    "predicted": [
     "caught",
@@ -137,7 +137,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 2 {'n': 4096}: y[:n]: 711/4096 out of tolerance; first at (2,) got np.float64(1.0422868728637695) want np.float64(0.708444332971723)",
-    "seconds": 3.7
+    "seconds": 4.5
    },
    "bounded": {
     "verdict": "caught",
@@ -151,7 +151,211 @@
    "exh": {
     "verdict": "caught",
     "report": "FAIL value: got 1.50083634e-20 want 5.00278794e-21 (at 1.00055759e-20): part C n=65536 hi x[0]=9.95263713e-21",
-    "seconds": 5.2
+    "seconds": 4.8
+   }
+  },
+  "blind:short-inv-sqrt2": {
+   "why": "1. short-inv-sqrt2",
+   "edits": [
+    ".float 0.70710677 ⏎  -> .float 0.7071 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 1 {'n': 4}: y[:n]: 1/4 out of tolerance; first at (1,) got np.float64(-0.11969028413295746) want np.float64(-0.11968748589372843)",
+    "seconds": 4.3
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got -0.156198531 want -0.156196119 (at -1.02837944): part A n=4 hi x[0]=4.27935314",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ],
+   "exh": {
+    "verdict": "caught",
+    "report": "FAIL value: got -0.169972017 want -0.169970313 (at -0.753828466): part C n=65536 hi x[0]=-0.75",
+    "seconds": 35.4
+   }
+  },
+  "blind:erfcc-digit-swap": {
+   "why": "2. erfcc-digit-swap",
+   "edits": [
+    ".float 0.09678418 ⏎  -> .float 0.09687418 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 1 {'n': 4}: y[:n]: 1/4 out of tolerance; first at (1,) got np.float64(-0.11969086527824402) want np.float64(-0.11968748589372843)",
+    "seconds": 4.2
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got -0.156201676 want -0.156196119 (at -1.02837944): part A n=4 hi x[0]=4.27935314",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ],
+   "exh": {
+    "verdict": "caught",
+    "report": "FAIL value: got 1.25756123e-16 want 1.25767439e-16 (at 2.51534878e-16): part C n=65536 hi x[0]=2.49800181e-16",
+    "seconds": 6.3
+   }
+  },
+  "blind:ln2-lo-sign": {
+   "why": "3. ln2-lo-sign",
+   "edits": [
+    ".float -0.00021219444 ⏎  -> .float 0.00021219444 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 1 {'n': 4}: y[:n]: 1/4 out of tolerance; first at (1,) got np.float64(-0.11978916078805923) want np.float64(-0.11968748589372843)",
+    "seconds": 4.3
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got -0.156262457 want -0.156196119 (at -1.02837944): part A n=4 hi x[0]=4.27935314",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ],
+   "exh": {
+    "verdict": "caught",
+    "report": "FAIL value: got 0.373070717 want 0.373137848 (at 0.53124994): part C n=65536 lo x[0]=0.52734375",
+    "seconds": 11.8
+   }
+  },
+  "blind:wrong-exp-floor": {
+   "why": "4. wrong-exp-floor",
+   "edits": [
+    ".float -87.33654 ⏎  -> .float -103.97208 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 2 {'n': 4096}: y[:n]: 772/4096 out of tolerance; first at (0,) got np.float64(9.673493646452016e+31) want np.float64(-2.662710338573826e-51)",
+    "seconds": 4.2
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got 2.21629581e+38 want -1.91403802e-39 (at -13.2836046): part A n=4 hi x[0]=-9.62076473",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ],
+   "exh": {
+    "verdict": "caught",
+    "report": "FAIL value: got inf want 13.249999 (at 13.249999): part C n=65536 lo x[0]=13.1875",
+    "seconds": 13.0
+   }
+  },
+  "blind:redundant-round": {
+   "why": "5. redundant-round",
+   "edits": [
+    "frintn v4.4s, v4.4s ⏎  -> "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 1 {'n': 4}: y[:n]: 1/4 out of tolerance; first at (1,) got np.float64(-0.22827719151973724) want np.float64(-0.11968748589372843)",
+    "seconds": 4.3
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got -0.188543051 want -0.156196119 (at -1.02837944): part A n=4 hi x[0]=4.27935314",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ],
+   "exh": {
+    "verdict": "caught",
+    "report": "FAIL value: got 1.12057605e-05 want 1.12058727e-05 (at 2.24113446e-05): part C n=65536 lo x[0]=2.22921371e-05",
+    "seconds": 10.8
+   }
+  },
+  "blind:one-newton-reciprocal": {
+   "why": "6. one-newton-reciprocal",
+   "edits": [
+    "fdiv v6.4s, v25.4s, v6.4s ⏎  -> .inst 0x4ea1d8c7 ⏎ .inst 0x4e27fcc6 ⏎ fmul v6.4s, v6.4s, v7.4s ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 2 {'n': 4096}: y[:n]: 24/4096 out of tolerance; first at (21,) got np.float64(-0.16925150156021118) want np.float64(-0.16925357781884748)",
+    "seconds": 4.2
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got -0.0102830455 want -0.0102831558 (at -2.66408324): part A n=8 hi x[0]=0.374044955",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "slips",
+    "caught"
+   ],
+   "exh": {
+    "verdict": "caught",
+    "report": "FAIL value: got 0.0230040103 want 0.0230037803 (at 0.0444328338): part C n=65536 lo x[0]=0.0441894531",
+    "seconds": 11.8
+   }
+  },
+  "blind:one-minus-tail": {
+   "why": "7. one-minus-tail",
+   "edits": [
+    "fadd v2.4s, v25.4s, v25.4s ⏎ fsub v2.4s, v2.4s, v3.4s ⏎  -> fsub v2.4s, v25.4s, v3.4s ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 1 {'n': 4}: y[:n]: 2/4 out of tolerance; first at (0,) got np.float64(4.661612033843994) want np.float64(9.323224067687988)",
+    "seconds": 4.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL value: got 0.0855994597 want 0.321476871 (at 0.471754789): part A n=4 hi x[0]=4.27935314",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ],
+   "exh": {
+    "verdict": "caught",
+    "report": "FAIL value: got 0 want 1.00055759e-20 (at 2.00111518e-20): part C n=65536 hi x[0]=1.99052743e-20",
+    "seconds": 6.0
+   }
+  },
+  "blind:no-empty-guard": {
+   "why": "8. no-empty-guard",
+   "edits": [
+    "L4: ⏎  -> L3: ⏎ ",
+    "ret ⏎ L3: ⏎  -> ",
+    "b.gt L1 ⏎  -> b.gt L1 ⏎ ret ⏎ ",
+    "adr x9, L4 ⏎  -> adr x9, L3 ⏎ ",
+    "cbz x2, L2 ⏎ adr x9, L3 ⏎  -> adr x9, L2 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "case 0 {'n': 0}: wrote outside y",
+    "seconds": 4.6
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "signal 10, FAIL FAULT: the cell accessed an unmapped or protected address: part A n=0 hi x[0]=0",
+    "seconds": 0.1
+   },
+   "predicted": [
+    "caught",
+    "caught"
+   ],
+   "exh": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 46.9
    }
   }
  },
