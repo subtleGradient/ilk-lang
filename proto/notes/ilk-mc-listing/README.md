@@ -1,8 +1,11 @@
 # Machine-code listing prototype and measurements
 
-Evidence for [the listing design](../ilk-mc-listing-design.md) (2026-12-09). This is a prototype, not the
-implementation: [task-ilk-mc-roundtrip](../../../.tasks/task-ilk-mc-roundtrip.md) writes the real lister and assembler
-from the shared table that the design specifies.
+Evidence for [the listing design](../ilk-mc-listing-design.md) (2026-12-09). This is a prototype. The implementation is
+[ilk/mc/mclist.py](../../../ilk/mc/mclist.py) with the shared table [ilk/mc/a64.toml](../../../ilk/mc/a64.toml)
+([task-ilk-mc-roundtrip](../../../.tasks/task-ilk-mc-roundtrip.md)); `a64_proto.py` and `mclist_proto.py` are kept as the
+record of what was measured, and `cells.json` is still the fixture of the eight cells' words that the tests use.
+The prototype table was wider than Arm's in two places (`movz.w`/`movn.w`/`movk.w` ignored hw bit 1; `ld1`/`st1` took
+any opcode); the real table fixes both.
 
 | file | what | where to run |
 |---|---|---|
