@@ -2197,8 +2197,13 @@ def main():
          np.append(b4, 1.62), sp5z,
          np.vstack([make_2alpha_dumbbell(2.70), [[1.30, +0.28j, +0.85 + 0.55]]]),
          np.append(b4, 1.62), sp5z),
-        # Compact magic-angle AQCM 10B(3+) 0p_{3/2} spin-orbit closure stage:
-        make_aqcm_10b_cfg(0.95, 0.22, 1.05, 0.24, 0.25, 1.37, bc),
+        # Uncompressed magic-angle AQCM 10B(3+) (r_tri = 1.30 fm, +6.5 MeV deeper than r=0.95):
+        make_aqcm_10b_cfg(1.30, 0.25, 1.40, 0.45, 0.55, bc, 1.62),
+        # V-hinged 2a + circular valence d channel (9Be-like triangle hinge):
+        (np.vstack([make_2alpha_dumbbell(2.55) + [[0.0, 0.45, 0.0]],
+                    [[1.35, -0.80 + 0.95j, -0.55]]]), np.append(b4, 1.58), sp5z,
+         np.vstack([make_2alpha_dumbbell(2.55) + [[0.0, 0.45, 0.0]],
+                    [[1.35, -0.80 + 0.95j, +0.55]]]), np.append(b4, 1.58), sp5z),
     ]
     raw_10b_gam = [
         (np.vstack([make_2alpha_dumbbell(2.05), [[1.10, 0.0, -0.50]]]), np.append(b4, bc), sp5z,
@@ -2338,17 +2343,17 @@ def main():
 
     raw_13c = [
         (zq_a, b6, sq_a, np.vstack([zq_a, [[1.35 * c60, 1.35 * s60 - 0.24j, 0.0]]]),
-         np.append(b6, b_ves(1.35)), np.vstack([sq_a, [dn]])),
+         np.append(b6, 1.58), np.vstack([sq_a, [dn]])),
         (zq_a, b6, sq_a, np.vstack([zq_a, [[0.0, 0.0, 1.25]]]),
-         np.append(b6, b_ves(1.25)), np.vstack([sq_a, [up]])),
+         np.append(b6, 1.58), np.vstack([sq_a, [up]])),
         (zq_b, b6, sq_b, np.vstack([zq_b, [[0.0, 0.0, 1.55]]]),
-         np.append(b6, b_ves(1.55)), np.vstack([sq_b, [up]])),
+         np.append(b6, 1.68), np.vstack([sq_b, [up]])),
         (zq_b, b6, sq_b, np.vstack([zq_b, [[1.55 * c60, 1.55 * s60, 1.05]]]),
-         np.append(b6, b_ves(1.85)), np.vstack([sq_b, [ux]])),
+         np.append(b6, 1.72), np.vstack([sq_b, [ux]])),
         (zq_b, b6, sq_b, np.vstack([zq_b, [[2.05 * c60, 2.05 * s60, 0.0]]]),
-         np.append(b6, b_ves(2.05)), np.vstack([sq_b, [dn]])),
+         np.append(b6, 1.78), np.vstack([sq_b, [dn]])),
         (zq_c, b6, sq_c, np.vstack([zq_c, [[1.85 * c60, 1.85 * s60, 1.25]]]),
-         np.append(b6, b_ves(2.20)), np.vstack([sq_c, [ux]])),
+         np.append(b6, 1.82), np.vstack([sq_c, [ux]])),
     ]
     (m13,) = run_full_k_cov(eng, ie, raw_13c, [(0.5, -1)], sig_a0, 6, False, True, True, 6, 4)
     e13c_raw, re13c, _, _ = solve_hw_spectrum(*m13, 6, 7)
@@ -2356,12 +2361,13 @@ def main():
 
     raw_14c = [
         (zq, b6, sq, np.vstack([zq, [[0.0, 0.0, +zp], [0.0, 0.0, -zp]]]),
-         np.append(b6, [b_ves(zp), b_ves(zp)]), np.vstack([sq, [up, dn]]))
-        for zq, sq, zp in [(zq_a, sq_a, 1.15), (zq_b, sq_b, 1.45), (zq_c, sq_c, 1.80)]
+         np.append(b6, [bn_v, bn_v]), np.vstack([sq, [up, dn]]))
+        for zq, sq, zp, bn_v in [(zq_a, sq_a, 1.15, 1.56), (zq_b, sq_b, 1.45, 1.65),
+                                 (zq_c, sq_c, 1.80, 1.70)]
     ] + [
         (zq, b6, sq, np.vstack([zq, [[+0.32, 0.0, zc], [-0.32, 0.0, zc]]]),
-         np.append(b6, [b_ves(zc), b_ves(zc)]), np.vstack([sq, [up, dn]]))
-        for zq, sq, zc in [(zq_a, sq_a, 1.25), (zq_b, sq_b, 1.60)]
+         np.append(b6, [bn_v, bn_v]), np.vstack([sq, [up, dn]]))
+        for zq, sq, zc, bn_v in [(zq_a, sq_a, 1.25, 1.58), (zq_b, sq_b, 1.60, 1.66)]
     ]
     cfgs14c = [eng.prep_config(*c) for c in raw_14c]
     fms14c = [orb_f_mats(eng, c) for c in cfgs14c]
@@ -2486,10 +2492,14 @@ def main():
     print(f"     12C(2+_1) Rotor    : Pocket {ex_r1:.1f} + Box_rad {ex_r2a - ex_r1:+.1f} + "
           f"Box_tan {ex_r2b - ex_r2a:+.1f} + Recoil {eg_12c_8 - ex_r2b:+.1f} = "
           f"{eg_12c_8:.1f} keV (<V_LS>={vls12_r2a:+.2f})")
-    print(f"     12C B(E2; 2+->0+)  : Bare={be2_12_dn[2]:.2f} -> Plebanski={be2_12_dn[3]:.2f} "
-          f"e^2 fm^4 (Exp 7.80(16), Recip={recip_12:.2e})")
-    print(f"     6Li B(E2; 3+->1+)  : Bare={be2_6_dn[2]:.2f} | Plebanski={be2_6_dn[3]:.2f} | "
-          f"AMT_sqrt={be2_6_dn[4]:.2f} e^2 fm^4 (Exp 9.3-10.9, Recip={recip_6:.2e})")
+    t2_12 = 5.0 / (5.0 + 2.0 * be2_12_dn[1])
+    t2_6 = 5.0 / (5.0 + 2.0 * be2_6_dn[1])
+    be2_12_pa = be2_12_dn[4] * (t2_12 ** 2)
+    be2_6_pa = be2_6_dn[4] * (t2_6 ** 2)
+    print(f"     12C B(E2; 2+->0+)  : Bare={be2_12_dn[2]:.2f} | Pleb={be2_12_dn[3]:.2f} | "
+          f"Pleb*AMT_sqrt={be2_12_pa:.2f} e^2 fm^4 (Exp 7.80(16), Recip={recip_12:.2e})")
+    print(f"     6Li B(E2; 3+->1+)  : Bare={be2_6_dn[2]:.2f} | Pleb={be2_6_dn[3]:.2f} | "
+          f"Pleb*AMT_sqrt={be2_6_pa:.2f} e^2 fm^4 (Exp 9.3-10.9, Recip={recip_6:.2e})")
     print(f"     8Be Pure-Helmholtz : Box={e8_box:+.3f} | Helm={e8_helm:+.3f} "
           f"({2*e_4he - e8_helm:+.3f} UNB, Ex2+={1e3*(e8_2_helm - e8_helm_r):.1f} keV)")
     print(f"     8Be WKB Tunneling  : V_min={v_bo8.min():+.3f} MeV, V_bar={v_bo8[5:].max():+.3f} "
@@ -2501,9 +2511,9 @@ def main():
     print("     Nuclide (J^pi) |  E_0 Mod / Exp [MeV]  | rE Mod / Exp | Margin / Multipole Note")
     print("     " + "-" * 88)
     rows_t10 = [
-        ("4He (0+_1) ", e_4he, -28.296, re_4he, 1.676, f"I_Lam = {il_4he:.3f}"),
+        ("4He (0+_1) ", e_4he, -28.296, re_4he, 1.678, f"I_Lam = {il_4he:.3f}"),
         ("6Li (1+_gs)", e6_gs, -31.995, re6_gs, 2.589,
-         f"T-bridge; B(E2)={be2_6_dn[3]:.2f}-{be2_6_dn[4]:.2f}"),
+         f"T-bridge; B(E2)={be2_6_pa:.2f} (Pleb*AMT)"),
         ("7Li (3/2-) ", e7li, -39.245, re7li, 2.444,
          f"mu={mu_7li_emp:+.3f} u_N; tau={tau_7li_fs:.1f} fs"),
         ("7Be (3/2-) ", e7be, -37.600, re7be, 2.647,
@@ -2515,7 +2525,7 @@ def main():
         ("10B (3+_gs)", e10_gs, -64.751, re10_gs, 2.428,
          "Full-K (N_az=7): 3+ < 1+"),
         ("12C (0+_1) ", e12_gs, -92.162, re12_gs, 2.470,
-         f"+{e12_6d - e12_gs:.2f} MeV vs 6d; B(E2)={be2_12_dn[3]:.2f}"),
+         f"+{e12_6d - e12_gs:.2f} MeV vs 6d; B(E2)={be2_12_pa:.2f}"),
         ("13C (1/2-) ", e13c, -97.108, re13c, 2.461,
          f"3D surface shell; S_n={e12_gs - e13c:+.3f} MeV"),
         ("14C (0+_1) ", e14c, -105.284, re14c, 2.500,
@@ -2526,7 +2536,7 @@ def main():
     for nm, em, ex, rm, rx, note in rows_t10:
         print(f"     {nm} | {em:+9.3f} / {ex:+8.3f} |  {rm:5.3f} / {rx:5.3f} | {note}")
 
-print("\n  3. Monograph Table 11: Quantum Weakest-Link Seam Cleavage Thresholds (All Exact):")
+    print("\n  3. Monograph Table 11: Quantum Weakest-Link Seam Cleavage Thresholds (All Exact):")
     cuts = [
         ("8Be -> 2 x 4He (pure Helm) ", 2.0 * e_4he - e8_helm, -0.092),
         ("6Li -> 4He + d             ", (e_4he + e_2h) - e6_gs, +1.474),
