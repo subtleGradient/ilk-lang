@@ -2,7 +2,7 @@
 id: task-tick
 level: high
 status: pending
-blocked_by: ["task-tick-laws", "task-tick-x64-listings", "task-tick-baseline", "task-tick-a64", "task-tick-x64", "task-tick-prove-cells", "task-tick-prove-loop", "task-tick-x64-model", "task-tick-stress", "task-tick-retro", "task-tick-renegade"]
+blocked_by: ["task-tick-laws", "task-tick-baseline", "task-tick-a64", "task-tick-prove-cells", "task-tick-prove-loop", "task-tick-renegade", "task-tick-stress", "task-tick-retro"]
 ---
 
 # `tick`: a law-driven HTTP server written as AArch64 and x86-64 machine code, proved
@@ -21,4 +21,5 @@ client can't stall the others.
 **Proved means proved under stated assumptions.** The kernel is not modelled; each system call is an assumed contract written in Lean and listed in the
 trusted base, the way the ISA semantics are. Laws that can only be measured (throughput, latency) are tested, and labelled so.
 
-Depth first: AArch64 server and proofs, then x86-64, whose listing format and Lean model don't exist yet.
+Depth first, AArch64 only for now. The user paused x86-64 (2026-12-11) until it is needed: `task-tick-x64-listings`, `task-tick-x64` and
+`task-tick-x64-model` stay `paused`, and nothing waits on them.

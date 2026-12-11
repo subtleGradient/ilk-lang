@@ -34,7 +34,8 @@ blocked_by: ["task-example-implementation", "task-example-validation"]
 ready low task `in-progress` when claimed and `done` when its outcome is
 verified. Close medium and high tasks once their blockers are done and their
 own acceptance criteria are met. `stale` marks superseded work and does not
-satisfy a blocker.
+satisfy a blocker. `paused` marks work the user has put on hold: not ready, not
+claimed, and nothing should wait on it.
 
 ## Human blockers
 
