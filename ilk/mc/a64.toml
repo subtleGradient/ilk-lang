@@ -21,8 +21,10 @@
 #          diagram leaves open but its ids fix, such as `ld1`'s opcode). Entries are disjoint under it.
 #   lean   optional: the Lean decoder's constructor for this encoding (ilk/lean/IlkLean/A64/Decode.lean), then, for each
 #          of its arguments in order, the table's field letter, `letter[hi:lo]` (a slice of it) or `=N` (a constant
-#          the Lean encoding fixes). `ilk/mc/leancheck.py` checks the encodings against Lean's, and the fields by
-#          running Lean's decoder on words.
+#          the Lean encoding fixes). An entry that Lean splits by a field has one such form per value, each after a
+#          guard, joined by `|`: `o=7 => ld1Post4s: n t | o=2 => ld1FourPost4s: n t` (LD1 of one register, and of
+#          four). `ilk/mc/leancheck.py` checks the encodings against Lean's, and the fields by running Lean's
+#          decoder on words.
 #   The table is a rendering of Arm's encoding diagrams, so a word an encoding's diagram admits renders as that
 #   encoding even where Arm's decode pseudocode makes it UNDEFINED (a reserved bitmask immediate, an `imm3` above 4, a
 #   reserved arrangement, `shl` with immh = 0). Round trips need no more than that. The Lean decoder, which is the
@@ -561,6 +563,7 @@ pat = "0 q 1011100 s 1 mmmmm 110111 nnnnn ddddd"
 f = "T:FARR d:V n:V m:V"
 class = "vfp"
 arm = "FMUL_asimdsame_only"
+lean = "fmul4s: m n d"
 asm = "fmul {d}.{T}, {n}.{T}, {m}.{T}"
 
 [[op]]
@@ -669,6 +672,7 @@ pat = "0 q 0011000100000 0 oooo zz nnnnn ttttt"
 f = "T:ARR o:U t:V n:XS"
 class = "vmem"
 arm = "LD1_asisdlse_R1_1v LD1_asisdlse_R2_2v LD1_asisdlse_R3_3v LD1_asisdlse_R4_4v"
+lean = "o=2 => ld1Four4s: n t"
 where = "o=7,10,6,2"
 asm = "ld1 {{t:list}}, [{n}]"
 
@@ -689,7 +693,7 @@ pat = "0 q 001100110 mmmmm oooo zz nnnnn ttttt"
 f = "T:ARR o:U t:V n:XS m:X"
 class = "vmem"
 arm = "LD1_asisdlsep_R1_r1 LD1_asisdlsep_I1_i1 LD1_asisdlsep_R2_r2 LD1_asisdlsep_I2_i2 LD1_asisdlsep_R3_r3 LD1_asisdlsep_I3_i3 LD1_asisdlsep_R4_r4 LD1_asisdlsep_I4_i4"
-lean = "ld1Post4s: n t"
+lean = "o=7 => ld1Post4s: n t | o=2 => ld1FourPost4s: n t"
 where = "o=7,10,6,2"
 asm = "ld1 {{t:list}}, [{n}], {m}"
 
@@ -700,7 +704,7 @@ pat = "0 q 001100100 mmmmm oooo zz nnnnn ttttt"
 f = "T:ARR o:U t:V n:XS m:X"
 class = "vmem"
 arm = "ST1_asisdlsep_R1_r1 ST1_asisdlsep_I1_i1 ST1_asisdlsep_R2_r2 ST1_asisdlsep_I2_i2 ST1_asisdlsep_R3_r3 ST1_asisdlsep_I3_i3 ST1_asisdlsep_R4_r4 ST1_asisdlsep_I4_i4"
-lean = "st1Post4s: n t"
+lean = "o=7 => st1Post4s: n t | o=2 => st1FourPost4s: n t"
 where = "o=7,10,6,2"
 asm = "st1 {{t:list}}, [{n}], {m}"
 
