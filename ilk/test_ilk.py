@@ -553,6 +553,18 @@ class Prove(unittest.TestCase):
     def test_weakened_restatement_fails(self):
         self.assertEqual(self.run_prove("prove-weak.ilk"), 1)
 
+    def test_tier_law_must_be_proved_too(self):
+        with tempfile.TemporaryDirectory() as d:
+            pkg = Path(d) / "prove-good.ilk"
+            shutil.copytree(FIXTURES / "prove-good.ilk", pkg)
+            (pkg / "laws" / "add.aarch64.ilk.lean").write_text("def law_aarch64 : Prop := ∀ a : Nat, a + 0 = a\n")
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(ilk.main(["ilk.py", "prove", str(pkg)]), 1)       # no law_aarch64_proof
+            f = pkg / "impl" / "aarch64" / "add.ilk.lean"
+            f.write_text(f.read_text() + "theorem law_aarch64_proof : law_aarch64 := fun a => Nat.add_zero a\n")
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(ilk.main(["ilk.py", "prove", str(pkg)]), 0)
+
 
 def _toml(d):
     """Write a dict of tables of lists/strings/ints as TOML (the stdlib only reads it)."""
@@ -716,6 +728,21 @@ class ProveFiles(unittest.TestCase):
                                          "example : prove_good.add.comm := comm_proof")]
         self.assertEqual(order, sorted(order))
         self.assertEqual(text.count("import "), 1)
+
+    def test_tier_law_is_spliced_after_the_cell_words(self):
+        import prove
+        with tempfile.TemporaryDirectory() as d:
+            pkg = Path(d) / "prove-good.ilk"
+            shutil.copytree(FIXTURES / "prove-good.ilk", pkg)
+            (pkg / "laws" / "add.aarch64.ilk.lean").write_text("def law_aarch64 : Prop := True\n")
+            (pkg / "laws" / "add.c99.ilk.lean").write_text("def law_c99 : Prop := True\n")
+            text, segs, laws, _ = prove.assemble(pkg, "add", "aarch64", pkg / "impl/aarch64/add.ilk.lean")
+            self.assertEqual(laws, ["comm", "law_aarch64"])
+            self.assertNotIn("law_c99", text)
+            order = [text.index(x) for x in ("def comm", "def law_aarch64", "open prove_good.add", "theorem comm_proof",
+                                             "example : prove_good.add.law_aarch64 := law_aarch64_proof")]
+            self.assertEqual(order, sorted(order))
+            self.assertIn(pkg / "laws" / "add.aarch64.ilk.lean", prove.proof_sources(pkg, "add", "aarch64", "p"))
 
     def test_missing_law_is_an_error(self):
         import prove
