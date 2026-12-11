@@ -12,6 +12,13 @@ theorem row_fits {R ld r : Nat} (hr : r < R) : ld * r + ld ≤ R * ld := by
   simp only [Nat.mul_succ, Nat.mul_comm ld R] at h
   refine h
 
+-- Row r of R rows starts inside the matrix; or the matrix has no columns, and every row starts at its base. (A row
+-- pointer `b + 4 (ld r)` then does not wrap: with `row_fits` alone, `omega` cannot rule out ld = 0 with ld r > 0.)
+theorem row_starts {R ld r : Nat} (hr : r < R) : ld * r < R * ld ∨ ld * r = 0 :=
+  (Nat.eq_zero_or_pos ld).elim (fun h ↦ Or.inr (by simp only [h, Nat.zero_mul])) (fun h ↦ Or.inl (by
+    have hf := row_fits (ld := ld) hr
+    omega))
+
 -- A cell before (r, t) in row order has a smaller index.
 theorem cell_before {ld r t r' t' : Nat} (ht' : t' < ld) (hc : r' < r ∨ (r' = r ∧ t' < t)) :
     ld * r' + t' < ld * r + t :=

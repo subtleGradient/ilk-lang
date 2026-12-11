@@ -5493,10 +5493,10 @@
    "checked": "2026-12-11 01:24"
   },
   "dllm:gather/aarch64@proof": {
-   "status": "fail",
+   "status": "pass",
    "inputs": {
-    "text": "0a199475b123a90b6c367687e4abcb6a7e4f8d1f83d7dc414c1b0baeb7a14684",
-    "library": "2fc903c7bf7de50f16be07ce78027b064e35c5a5b50a5d893f28d267a426f7ec",
+    "text": "b1251f82004ab784bdc40f792ac0aac6057efd97f0b41a7e6a9d3e7ca743744f",
+    "library": "4d48f57880ef4925fcbff3d4565239b2326b84f03b979778d4833439151fe321",
     "subset": "6cd2ce55270682d6b5942f4170219ec4141ef9b6f21b8d9a44b03fc46ac89e43",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
@@ -5510,8 +5510,11 @@
     }
    },
    "law_label": "draft",
-   "earns": [],
-   "checked": "2026-12-11 01:38"
+   "earns": [
+    "proof-footprint",
+    "proof-functional"
+   ],
+   "checked": "2026-12-11 01:50"
   }
  },
  "history": [

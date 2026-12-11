@@ -257,6 +257,8 @@ theorem row_head {base ra : BitVec 64} {m₀ : Mem} {y x colsA R n ldx ldy sp r 
   have ⟨h0, h1, h2, h3, h4, h5, h6, hsp, h30⟩ := hf
   have hrowy := row_fits (ld := ldy) hr
   have hrowx := row_fits (ld := ldx) hr
+  have sy := row_starts (ld := ldy) hr
+  have sx := row_starts (ld := ldx) hr
   have ey := Nat.mul_comm r ldy
   have ex := Nat.mul_comm r ldx
   simp only [runs_rules, stepAt, stepInst, instAt_cell, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
