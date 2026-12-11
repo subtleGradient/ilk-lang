@@ -148,7 +148,7 @@ def read_reg(kind: str, s: str) -> int:
     if m and int(m[2]) <= top:
         raise Bad(f"`{s}`: this operand is {a} {c} register", f"{c}{m[2]}", sort=m[1] in "xwvdsqbh")
     if m and m[1] == c and c in "xw":
-        raise Bad(f"there is no `{s}`: {c} registers are {c}0..{c}30 and {REG31[kind]}", REG31[kind] if m[2] == "31" else None)
+        raise Bad(f"there is no `{s}`: {c} registers are {c}0..{c}30 and {REG31[kind]}. Pick a free one, like {c}9", f"{c}9")
     raise Bad(f"`{s}` is not a register: this operand is {c}0..{c}{top}" + (f" or {REG31[kind]}" if kind in REG31 else ""), sort=True)
 
 
@@ -242,6 +242,13 @@ def _dec(e, v, l, c):
 
 def _read_dec(e, v, l, s, c):
     return {l: ranged(s, 0, (1 << len(e.pos[l])) - 1)}
+
+
+def _read_amount(e, v, l, s, c):
+    x = number(s)
+    if not 0 <= x <= 4:
+        raise Bad(f"`{s}`: the number after an extension is a shift, 0..4, not something to add", "")
+    return {l: x}
 
 
 def _read_imm12(e, v, l, s, c):
@@ -467,8 +474,8 @@ def _read_to(e, v, l, s, c):
     elif re.fullmatch(r"[-+]?[0-9]\w*", s):
         raise Bad(f"`{s}`: assemblers disagree on a bare number here (an address or a distance); use a label, or `.+8` for 8 bytes on", ".+8")
     else:
-        near = difflib.get_close_matches(s, c.by_name, 1, 0) or [None]
-        raise Bad(f"no line `{s}:` in this listing" + (f" (labels: {', '.join(list(c.by_name)[:8])})" if c.by_name else " (it has no labels)"), near[0])
+        near = [x for x in c.by_name if x.lower() == s.lower()] or difflib.get_close_matches(s, c.by_name, 1, 0.8) or [""]
+        raise Bad(f"no line `{s}:` in this listing: add it where the jump should land" + (f" (labels now: {', '.join(list(c.by_name)[:8])})" if c.by_name else ""), near[0])
     step, top = (1, 1 << 20) if n == 21 else (4, 1 << n + 1)
     if off % step or not -top <= off < top:
         raise Bad(f"`{s}` is {off} bytes away: " + ("not a whole number of instructions" if off % step else "too far"))
@@ -500,6 +507,7 @@ def _read_width(e, v, l, s, c):
 _INV = [COND[i ^ 1] for i in range(14)]
 FILTERS = {
     "dec": (SIGNED, _dec, _read_dec, "1"),
+    "amount": (SIGNED, _dec, _read_amount, "1"),
     "imm12": (SIGNED, lambda e, v, l, c: str(v["i"]) if v["h"] == 0 else None, _read_imm12, "1"),
     "wide": (SIGNED, _wide, _read_wide, "1"),
     "notwide": (SIGNED, _notwide, lambda *a: _read_wide(*a, invert=True), "-1"),
@@ -782,7 +790,8 @@ class Isa:
 
     def __init__(self, path: Path):
         d = tomllib.loads(Path(path).read_text(encoding="utf-8"))
-        self.path, self.missing = Path(path), d.get("missing", {})
+        self.path, self.missing, self.instead = Path(path), d.get("missing", {}), d.get("instead", {})
+        self.instead |= {"b" + x: "b." + x for x in COND + ["hs", "lo"]}
         self.encs = [Enc(o, d["kind"]) for o in d["op"]]
         names = [e.name for e in self.encs]
         if len(set(names)) != len(names):
@@ -843,6 +852,8 @@ class Isa:
         """Why a line does not read, and the nearest lines that do."""
         s = _squeeze(line)
         op = re.match(r"\w*", s)[0].lower()
+        if slip := self._slip(line, op, c):
+            return slip
         forms = self.by_op.get(op, [])
         hint = self.missing.get(op, "")
         if not forms:
@@ -871,6 +882,51 @@ class Isa:
             lines.sort(key=lambda x: -difflib.SequenceMatcher(None, _squeeze(x), s).ratio())
         near = " or ".join(f"`{x}`" for x in lines[:1 if errs or hint else 3])
         return ". ".join(x.removesuffix(".") for x in (msg, hint, near and "Nearest: " + near) if x)
+
+    def _slip(self, line, op, c) -> str:
+        """The slips that a spelling's own error would explain badly: what is wrong, and the line that was meant. Or ""."""
+        line = line.strip()
+        reads = lambda x: self._canon(x, c)         # noqa: E731
+        if (m := re.match(r"[\w.]+(,)", line)) and (y := reads(line[:m.start(1)] + " " + line[m.end():])):
+            return f"no comma after the instruction's name: `{y}`"
+        # words after a line that reads
+        for k in reversed([m.start() for m in re.finditer(r"\s+", line)]):
+            rest = line[k:].strip()
+            if re.match(r"[#(<>=*!-]*\s*[A-Za-z]", rest) and not re.match(r"#?-?\d|(?:[xwvdsqbh]\d+|sp|[xw]zr|ls[lr]|asr|ror|[us]xt[bhwx])\b", rest, re.I) and (y := reads(line[:k])):
+                return f"`{rest}` is not part of the instruction. A comment starts with `//`: `{y}  // {rest.lstrip('#(<>=*!- ')}`"
+        # another name for it
+        first = re.match(r"\s*(\w*)", line[len(op):])[1].lower()
+        if op in self.instead and (op not in self.by_op or re.fullmatch(r"[xw](\d+|zr)|w?sp", first)):
+            new = self.instead[op]
+            y = reads(new + line[len(op):])
+            what = f"`{op}` is for vector registers here" if op in self.by_op else f"no instruction `{op}`"
+            return f"{what}: write `{y or new}`" + ("" if y else " and its operands")
+        # one operand too many
+        head, comma, last = line.rpartition(",")
+        last = last.strip()
+        other = {"add": "sub", "sub": "add"}.get(op)
+        if other and (m := re.fullmatch(r"#?\s*-(\w+)", last)) and (y := reads(f"{other}{head[len(op):]}, #{m[1]}")):
+            return f"`{last}` is below 0: write `{y}`"
+        if comma and "[" not in line and re.fullmatch(r"#?-?(0[xX])?[0-9a-fA-F]+|[xw]\d+", last) and (y := reads(head)):
+            d = re.match(r"\w+\s+(\w+)", line)
+            two = reads(f"{op} {d[1]}, {d[1]}, {last}") if d and op in ("add", "sub", "mul", "and", "orr", "eor") else None
+            return f"one operand too many: `{last}`. " + (f"Use two lines: `{y}`, then `{two}`" if two else f"Without it: `{y}`")
+        # x and w registers mixed, or the other width
+        if re.search(r"\[\s*\w+\s*,\s*w\d+\s*\]", line) and (y := reads(re.sub(r"\]", ", uxtw]", line, count=1))):
+            return f"a w register as an index needs `uxtw`: `{y}`"
+        regs = list(re.finditer(r"\b([xw])(\d+|zr)\b", line, re.I))
+        if regs and not self._tries(line, c)[0]:
+            def turn(want):                         # want: the letter for register k
+                out = line
+                for k, m in reversed(list(enumerate(regs))):
+                    out = out[:m.start(1)] + want(k, m[1].lower()) + out[m.end(1):]
+                return out
+            d = regs[0][1].lower()                  # the destination's width first: that is what the author asked for
+            for want in (lambda k, r: d, lambda k, r: r if k else "xw"[r == "x"], lambda k, r: "w" if k else "x", lambda k, r: "x" if k else "w",
+                         lambda k, r: "w", lambda k, r: "x"):
+                if y := reads(turn(want)):
+                    return f"x and w registers are the wrong way round or mixed here (w0 is the low half of x0): `{y}`"
+        return ""
 
     def _canon(self, x, c):
         words = self._tries(x, c)[0]
@@ -1134,6 +1190,9 @@ def parse(text: str, path, isa_name: str = "a64", cell: "str | None" = None):
                 pending.append(_element(s))
                 continue
             code, slash, comment = s.partition("//") if not re.match(r'\.\w+\s*"', s) else (s, "", "")
+            # `# text` is a comment for GNU as at the start of a line, and nothing at all elsewhere, so it can only be one
+            if not slash and (m := re.search(r"(?:^|(?<=[^\s,\[])\s+)#(?=\s*[A-Za-z])", s)) and not re.match(r'\.\w+\s*"', s):
+                code, slash, comment = s[:m.start()], "//", s[m.end():]
             if slash:
                 if comment.startswith("@"):
                     raise Bad('write an annotation as `<ilk-inv name="N">TERM</ilk-inv>`, not as a `//@` comment')
@@ -1164,8 +1223,9 @@ def parse(text: str, path, isa_name: str = "a64", cell: "str | None" = None):
         c.at, w, k = 4 * i, 0, "x"
         try:
             if ";" in s or s.startswith(("#", "@", "/*", "|")) and not s.startswith("#0"):
-                raise Bad("one instruction per line, and a comment starts with `//` (`;` starts a comment for some assemblers and "
-                          "separates instructions for others)" if ";" in s else "a comment starts with `//`")
+                again = ";" in s and any("`;`" in m for _, m in errs)
+                raise Bad("`;` again: write `//` for a comment" if again else "a comment starts with `//`, and each instruction has its own line. "
+                          "`;` means the one to some assemblers and the other to others" if ";" in s else "a comment starts with `//`")
             if re.match(r"[0-9]+:", s):
                 raise Bad("numbered labels are not read; name the label, like `loop:`")
             w, k = _data(s) or (table.read(s, c), "x")
@@ -1223,6 +1283,25 @@ def fmt_text(text: str, path, isa_name: str = "a64"):
     return render_listing(path, lst.cell, lst.words, lst.kinds, lst.items, isa_name, lst.gens), lst, notes
 
 
+def lint(lst) -> list:
+    """[(file line, remark)]: what a listing that reads surely does, and its author surely didn't mean."""
+    table, out, n = isa(lst.isa), [], len(lst.words)
+    ds = [table.decode(w) if k == "x" else None for w, k in zip(lst.words, lst.kinds)]
+    back = []                                           # loops: (first word, the branch back)
+    for i, d in enumerate(ds):
+        l = next((l for l, kd in d[0].fields if kd in TARGETK and kd != "ADR"), None) if d else None
+        if l and (off := _offset(d[0], d[1], l)) <= 0:
+            back.append((i + off // 4, i))
+        code_ends = lst.kinds[i] == "x" and (i + 1 == n or lst.kinds[i + 1] == "d")
+        if code_ends and d and d[0].name not in ("ret", "b", "svc"):
+            out.append((lst.lines[i], "the code runs on past this line: end it with `ret`, or with a branch"))
+    for i, d in enumerate(ds):
+        if d and re.match(r"ldr[bh]?\.[irx]$", d[0].name) and not d[1].get("F") and d[1]["t"] == d[1]["n"] != 31 and any(a <= i <= b for a, b in back):
+            r = d[1]["t"]
+            out.append((lst.lines[i], f"w{r} is the low half of x{r}, so this load destroys the address in x{r}, and the loop uses it again. Load into another register"))
+    return sorted(out)
+
+
 def cmd_fmt(paths, check=False) -> int:
     """`ilk fmt [--check] PATH...`: each PATH a listing, or a folder: every listing under it. Rewrites a file in place only when
     it has no error. Exit 1 on an error, or with --check on a file that is not canonical (and then nothing is written)."""
@@ -1258,6 +1337,8 @@ def cmd_fmt(paths, check=False) -> int:
             tmp.write_text(new, encoding="utf-8", newline="\n")
             os.replace(tmp, f)
             print(f"{f}: ok, {n}; rewritten in the canonical form (read it again before you edit it)")
+        for k, m in lint(parse(new, f)[0]):
+            print(f"{f}:{k}: note: {m}")
     return rc
 
 

@@ -348,15 +348,43 @@ class Author(unittest.TestCase):
         self.assertEqual([TABLE.decode(w)[0].name for w in ws], ["orr.r", "add.i", "movz", "movz.w", "movn.w", "orr.v", "ins.g"])
 
     def test_ambiguous_is_an_error(self):
-        for line, why in (("add x0, x0, #1; ret", "one instruction per line"), ("b #8", "assemblers disagree"), ("b 1f", "numbered labels"),
+        for line, why in (("add x0, x0, #1; ret", "each instruction has its own line"), ("b #8", "assemblers disagree"), ("b 1f", "numbered labels"),
                           ("add x0, x1, #010", "octal"), (".word 1, 2", "one word per line"), (".ascii \"Hi\"", "`.word 0x00006948`"),
                           ("ld1 {v0.4s, v2.4s}, [x0]", "must follow each other"), ("add x0, x1, x31", "no `x31`"), ("//@ inv a: x", "ilk-inv"),
-                          ("add x0, x1, w2, uxtw #5", "undefined"), ("ldr x0, [x0], #8", "undefined"), ("ldp x1, x1, [x0]", "undefined"), ("bl .+8", "whole programs"), ("svc #0", "whole programs"), (".float 16777217", "halfway"),
+                          ("add x0, x1, w2, uxtw #5", "is a shift, 0..4"), ("ldr x0, [x0], #8", "undefined"), ("ldp x1, x1, [x0]", "undefined"), ("bl .+8", "whole programs"), ("svc #0", "whole programs"), (".float 16777217", "halfway"),
                           ("add x0, x1, x2, ror #3", "undefined"), ("b.eq .+6", "whole number of instructions")):
             with self.subTest(line):
                 es = self.errors(f"mov x0, x1\n{line}\nret")
                 self.assertEqual([n for n, _ in es], [2], es)
                 self.assertIn(why, es[0][1])
+
+    # What weak models typed in the lab's first round with `ilk fmt` (proto/notes/ilk-mc-golf/README.md, "The real tool"), and the
+    # line the error has to lead to. The old message for each is in that README.
+    SLIPS = (("add x0, x0, x1, #9", "then `add x0, x0, #9`"), ("add x0, x0, x1, uxtx #9", "is a shift, 0..4"), ("addi x0, x0, #1", "write `add x0, x0, #1`"),
+             ("movi x2, #0", "write `mov x2, #0`"), ("bne L1", "write `b.ne L1`"), ("b L1        loop again", "`b L1  // loop again`"), ("b, L1", "`b L1`"),
+             ("mov x0, x3    return length", "`mov x0, x3  // return length`"), ("sxtw w0, w0", "`sxtw x0, w0`"), ("uxtb x0, x0", "`uxtb w0, w0`"),
+             ("uxtw w0, w0", "`mov w0, w1`"), ("add x0, x0, w2", "`add x0, x0, x2`"), ("sub x4, w0, #256", "`sub x4, x0, #256`"),
+             ("ldrb w5, [x0, w3]", "`ldrb w5, [x0, w3, uxtw]`"), ("strb x5, [x0, #3]", "`strb w5, [x0, #3]`"), ("cmp x2, wzr", "`cmp x2, xzr`"),
+             ("ldrb w31, [x1]", "`ldrb w9, [x1]`"), ("b.eq Lone", "add it where the jump should land"), ("sub x4, x1, -4", "write `add x4, x1, #4`"),
+             ("ldp d8, d9, [sp], #12", "in steps of 8"))
+
+    def test_slips_of_weak_models(self):
+        for typed, lead in self.SLIPS:
+            with self.subTest(typed):
+                (n, m), = self.errors(f"L1:\n{typed}\ncbz x0, L1\nret")
+                self.assertEqual(n, 2)
+                self.assertIn(lead, m)
+
+    def test_hash_comments(self):
+        self.assertEqual(self.body("# sets up\ncmp x0, x1      # compare x0 and x1 (signed)\nadd x0, x1, # 5\nret   # 5 is done\n".replace("ret   # 5 is done", "ret")),
+                         ["<ilk-note>sets up</ilk-note>", "<ilk-note>compare x0 and x1 (signed)</ilk-note>", "cmp x0, x1", "add x0, x1, #5", "ret"])
+
+    def test_remarks(self):
+        def said(text):
+            return [m for _, m in mclist.lint(mclist.parse(mclist.fmt_text(text, self.P)[0], self.P)[0])]
+        self.assertIn("runs on past this line", said("mov x0, x3")[0])
+        self.assertIn("destroys the address in x0", said("L1: ldrb w0, [x0]\ncbz w0, L2\nadd x0, x0, #1\nb L1\nL2: ret")[0])
+        self.assertEqual(said("ldr w0, [x0]\nret") + said("L1: ldr x0, [x0]\ncbnz x0, L1\nret") + said("b L2\nL2: ret\n.word 1"), [])
 
     def test_every_error_is_reported_and_the_file_kept(self):
         text = "<ilk-mc>\nadd x0, x1, #5000\nfrob w2, [x1]\nret\nb nowhere\n"

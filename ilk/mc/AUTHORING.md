@@ -2,9 +2,10 @@ Standard Arm64 assembly, one instruction per line, between `<ilk-mc ...>` and `<
 can't read with the nearest line that it can, and otherwise rewrites the file: it adds header lines at the top, renames labels to `L1`, `L2`, ...
 and turns `// comments` into `<ilk-note>` lines. Leave the header alone, and read the file again before you edit it.
 
-`x0`..`x30` are 64-bit registers and `w0`..`w30` their low 32 bits. Writing a `w` register clears the upper half. `xzr`/`wzr` are always zero,
+`x0`..`x30` are 64-bit registers and `w0`..`w30` their low 32 bits: `w0` and `x0` are one register, and writing `w0` clears the upper half of `x0`. `xzr`/`wzr` are always zero,
 `sp` is the stack pointer, `v0`..`v31` are vectors. Where `x` is shown for arithmetic, `w` works too, if all registers of the line are `w`.
 
+    add x0, x1, #1   // text    a comment
     mov x0, #5                  x0 = 5 (one 16-bit piece; `movk x0, #1, lsl #16` sets the next piece). Also mov x0, x1
     add x0, x1, x2              x0 = x1 + x2             also: sub, and, orr, eor, mul, udiv, sdiv (udiv: unsigned)
     add x0, x1, #7              x0 = x1 + 7 (0..4095)    also: sub

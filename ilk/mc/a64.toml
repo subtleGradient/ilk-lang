@@ -34,6 +34,7 @@
 #   reserved immediates too (`unsupported`); it also fixes the extra bits that bias does not vary.
 # [missing]  instructions an author reaches for that the table lacks, and what to write instead: the reader
 #          says so when it meets one. The rule for an entry: proto/notes/ilk-mc-author-set.md.
+# [instead]  another assembler's name for an instruction the table has, or one that the table has only for vectors.
 # [kind.K] says what a field is. `bits` lists the pattern letters a multi-letter kind reads (default: its letter).
 
 [kind.Z]
@@ -106,7 +107,18 @@ bits = "i"
 doc = "branch target, imm19 words"
 bits = "i"
 
+[instead]
+addi = "add"
+subi = "sub"
+cmpi = "cmp"
+movi = "mov"
+li = "mov"
+jmp = "b"
+beqz = "cbz"
+bnez = "cbnz"
+
 [missing]
+uxtw = "Writing a w register already clears the upper half: `mov w0, w1`"
 adds = "Use `add x0, x1, x2`, then `cmp x0, #0` if you need the flags"
 nop = "It does nothing: leave it out"
 blr = "Call a label with `bl L1`, in a whole program"
@@ -125,9 +137,9 @@ asm = [
   "d=31 o=3 => add {d}, {n}, {m}, lsl #{i}",
   "n=31 o=3 => add {d}, {n}, {m}, lsl #{i}",
   "i=0 => add {d}, {n}, {m}, {o:extx}",
-  "=> add {d}, {n}, {m}, {o:extx} #{i}",
+  "=> add {d}, {n}, {m}, {o:extx} #{i:amount}",
   "i=0 => add {d}, {n}, {m:w}, {o:extw}",
-  "=> add {d}, {n}, {m:w}, {o:extw} #{i}",
+  "=> add {d}, {n}, {m:w}, {o:extw} #{i:amount}",
 ]
 
 [[op]]
@@ -144,9 +156,9 @@ asm = [
   "d=31 o=3 => sub {d}, {n}, {m}, lsl #{i}",
   "n=31 o=3 => sub {d}, {n}, {m}, lsl #{i}",
   "i=0 => sub {d}, {n}, {m}, {o:extx}",
-  "=> sub {d}, {n}, {m}, {o:extx} #{i}",
+  "=> sub {d}, {n}, {m}, {o:extx} #{i:amount}",
   "i=0 => sub {d}, {n}, {m:w}, {o:extw}",
-  "=> sub {d}, {n}, {m:w}, {o:extw} #{i}",
+  "=> sub {d}, {n}, {m:w}, {o:extw} #{i:amount}",
 ]
 
 [[op]]
