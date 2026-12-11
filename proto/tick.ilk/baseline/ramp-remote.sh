@@ -18,7 +18,7 @@ cc -O2 -Wall -o $O/loadgen $B/loadgen.c || exit 1
 ulimit -n $(ulimit -Hn)
 $SSH 'mkdir -p ~/tickbase' && scp -q $B/server.js $B/procsample.py $B/clockecho.py $R:tickbase/ || exit 1
 if [ $# -gt 0 ]; then RCMD="$*"; else RCMD="\$HOME/node-v26.13.0-linux-arm64/bin/node \$HOME/tickbase/server.js"; fi
-$SSH 'pkill -f '[c]lockecho.py'; setsid nohup python3 ~/tickbase/clockecho.py >/dev/null 2>&1 < /dev/null & sleep 0.5; echo remote: $(uname -r) governor=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor) load=$(cut -d" " -f1-3 /proc/loadavg)'
+$SSH "pkill -f '[c]lockecho.py'"; $SSH 'setsid nohup python3 ~/tickbase/clockecho.py >/dev/null 2>&1 < /dev/null & sleep 0.5; echo remote: $(uname -r) governor=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor) load=$(cut -d" " -f1-3 /proc/loadavg)'
 echo "label=$LABEL remote=$R cmd=$RCMD ports=$PORTS gen_cpu=$GEN_CPU window=${WINDOW}s rate=$RATE/s src_args='$SRC_ARGS' gen nofile=$(ulimit -n)"
 for N in $STEPS; do
   L0=$(cut -d' ' -f1 /proc/loadavg); RL0=$($SSH 'cut -d" " -f1 /proc/loadavg')
