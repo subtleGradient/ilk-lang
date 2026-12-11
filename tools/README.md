@@ -10,6 +10,7 @@ run there.
 |---|---|---|
 | `tosh` | `ssh tosh`: i7-7700K + GTX 1080, 32 GB, Linux | the default for development, builds, long sweeps, model runs, CUDA/Vulkan, x86_64 evidence |
 | `cake` | `ssh lila@cake`: M4 mini, macOS, Nix | aarch64 and AMX logic, Metal and Core ML/ANE, darwin-arm64 evidence |
+| `renegade` | `ssh renegade.local`: Firefly RK3328, 4x Cortex-A53, 4 GB, Linux; wired to tosh at 10.42.0.184 | ARM Linux performance (`tick`), with the load generator on tosh; nothing else runs there |
 | `gold` | local | only the final gold-specific work, once the basics pass elsewhere: agx and aarch64_amx/Linux evidence, `build` for gold's folders, and demos meant for this desk |
 
 Evidence counts only on the platform that produced it. A PASS on cake or tosh says nothing about gold, so gold

@@ -1,9 +1,11 @@
 ---
 id: task-tick-x64-model
 level: low
-status: pending
+status: paused
 blocked_by: ["task-tick-x64", "task-tick-prove-loop"]
 ---
+
+> Paused (2026-12-11): the user paused all x86 work until it is actually needed. AArch64 on renegade comes first.
 
 # An x86-64 Lean model, and the x86-64 proofs
 

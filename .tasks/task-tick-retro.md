@@ -2,7 +2,7 @@
 id: task-tick-retro
 level: low
 status: pending
-blocked_by: ["task-tick-stress", "task-tick-x64-model"]
+blocked_by: ["task-tick-stress"]
 ---
 
 # Retro: what a proved machine-code server cost, and what it bought
