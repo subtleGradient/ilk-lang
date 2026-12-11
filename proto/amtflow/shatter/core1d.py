@@ -208,7 +208,7 @@ class Run:
     """state: r, v (faces), m, l (cells), C (faces)"""
 
     def __init__(self, law: Law, a0, gamma_factor=1.0, N=600, n0=40, rout=1000.0, start="vortex", mu_zero=False):
-        self.law, self.a0, self.mu_zero = law, a0, mu_zero
+        self.law, self.a0, self.mu_zero, self.dtmax = law, a0, mu_zero, 0.25
         self.kind = PRESS[law.press]
         uw = wall_speed(law.press, law.pc)
         self.uw, self.G0 = uw, a0 * uw                                  # l at the wall = Gamma/2pi
@@ -233,12 +233,17 @@ class Run:
         self.E0 = self.books()["total"]; self.Es0 = max(self.swirl(), 1e-300) if start != "still" else max(self.books()["outer"] * 1e-6, 1e-300)
 
     # ---- laws for broken medium
-    def coefficients(self):
+    def coefficients(self, update=False):
+        """moduli, relaxation times and swirl inertia for the current state. Only the step itself (update=True) records when a face
+        was last broken, so that looking at a run never changes it"""
         L = self.law
         a2, now = faces_state(self.r, self.v, self.l, self.C, self.m, self.kind, L.pc, LOAD[L.load], TEST[L.test], L.de, L.tresca_k, L.alpha, L.tr)
-        self.last_broken[now] = self.t
-        brk = now | ((self.t - self.last_broken <= L.heal) if L.heal >= 0 else (self.last_broken > -1e299))
-        self.a2, self.brk = a2, brk
+        last = self.last_broken.copy(); last[now] = self.t
+        if update:
+            self.last_broken = last
+        brk = now | ((self.t - last <= L.heal) if L.heal >= 0 else (last > -1e299))
+        if update:
+            self.a2, self.brk = a2, brk
         s = np.sqrt(np.clip(a2, 0, 1))
         mu = np.full(len(a2), 0.0 if (self.mu_zero or L.broken == "N") else L.alpha * L.mu)
         tr = np.full(len(a2), L.tr)
@@ -263,7 +268,7 @@ class Run:
         cs = np.sqrt(self._sound2(rho))
         dv = np.abs(np.diff(self.v))
         h = cfl * np.min(np.diff(self.r) / (cs + 4 * self.law.cq * dv + math.sqrt(self.law.alpha * self.law.mu * 3) + 1e-12))
-        return min(h, 0.05)
+        return min(h, self.dtmax * self.law.tr if math.isfinite(self.law.tr) else h)           # Strang-split relaxation: error ~ (h/t_r)^2/12
 
     def _sound2(self, rho):
         k, pc = self.law.press, self.law.pc
@@ -278,7 +283,7 @@ class Run:
         f = np.exp(-h / tr)
         self.C[0] = 1 + (self.C[0] - 1) * f; self.C[2] = 1 + (self.C[2] - 1) * f; self.C[3] = 1 + (self.C[3] - 1) * f; self.C[1] *= f
         if self.law.broken in "YTQ":
-            self.C[:, self.brk] = np.array([1.0, 0.0, 1.0, 1.0])[:, None]                 # broken medium forgets its strain
+            self.C[:, self.brk] = np.array([1.0, 0.0, 1.0, 1.0])[:, None]               # self.brk: the flags of this step                 # broken medium forgets its strain
         self.lost += E - self.elastic(mu)
 
     def viscous(self, h):
@@ -300,7 +305,7 @@ class Run:
         self.lost += Es - self.swirl()
 
     def step(self, cfl=0.4, t_end=None):
-        mu, tr, inert = self.coefficients()
+        mu, tr, inert = self.coefficients(update=True)
         h = self.dt(cfl)
         if t_end is not None:
             h = min(h, t_end - self.t)
@@ -323,9 +328,11 @@ class Run:
         self.wout += pw[0]; self.tout += pw[1]; self.lostq += pw[2]
         if L.broken == "N":
             self.viscous(h / 2)
-        mu2, tr2, _ = self.coefficients()
-        self.relax(tr2, h / 2, mu2)
         self.t += h; self.steps += 1
+        mu2, tr2, _ = self.coefficients(update=True)
+        self.relax(tr2, h / 2, mu2)
+        if not (np.isfinite(self.v).all() and np.isfinite(self.l).all() and self.r[0] > 0):
+            raise FloatingPointError("blow-up")
 
     # ---- numbers
     def swirl(self):
