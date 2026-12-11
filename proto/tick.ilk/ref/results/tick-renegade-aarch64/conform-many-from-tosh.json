@@ -1,0 +1,53 @@
+{
+ "addr": "10.42.0.184:8080",
+ "date": "2026-12-11 17:30:35",
+ "checks": [
+  {
+   "check": "many",
+   "laws": [
+    "tickCount (exact)",
+    "render once",
+    "Wire",
+    "served",
+    "mustClose (hung up)",
+    "Timely (tested)"
+   ],
+   "ok": false,
+   "why": "one tick's chunks arrived 93.7 ms apart, over Timely's 80.0 ms",
+   "served_in_s": 1.05,
+   "tick_spread_ms": 93.7,
+   "timely_bound_ms": 80.0
+  },
+  {
+   "check": "page",
+   "laws": [
+    "ex_served",
+    "Wire",
+    "head",
+    "render",
+    "render_length",
+    "tickCount (exact)",
+    "period (tested)"
+   ],
+   "ok": true,
+   "why": "head + 6 updates",
+   "head_ms": 0.8,
+   "gaps": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "clock_skew_s": null
+  },
+  {
+   "check": "alive",
+   "laws": [
+    "never exits"
+   ],
+   "ok": true,
+   "why": ""
+  }
+ ]
+}
