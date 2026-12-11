@@ -156,9 +156,11 @@ How check calls a cell (2026-12-11). On AArch64 every cell of a CPU tier (c99 in
 ilk/abicall.c (bounded/a64_call.h's trampoline): sentinels in x19..x29 and d8..d15, a stack of its own, and a case
 fails if any of those, SP, FPCR or (Darwin) x18 differ after the call. Device tiers and x86-64 get a plain call.
 Empty sizes: an int parameter that some \\ev rand line draws only from values >= 1 gets one more line, that line
-with it 0 (min(N, 4) cases), unless \\cap gives it a floor on that tier: `NAME ≥ k`, `A, B ≥ k` or `k ≤ NAME` with
-k >= 1 (>= and <= too), in a `pre (T1, T2):` clause for those tiers or anywhere else for all. So a cell that can't
-take 0 fails until its \\cap says so. Both live in the glossing checker (cell_call, cap_floors, empty_lines).
+with it 0 (min(N, 4) cases), unless \\cap gives it a floor on that tier: `NAME ≥ k`, `A, B ≥ k`, `k ≤ NAME` with
+k >= 1 (>= and <= too), or `k ≤ x < NAME`, in a `pre (T1, T2):` clause for those tiers or anywhere else for all.
+A size is an int that is a whole dimension in the signature or ends a slice from 0 in \\law (`:L`). A zero case
+whose derived ints break a floor is outside \\cap and not run. So a cell that can't take 0 fails until its \\cap
+says so. Both live in the glossing checker (cell_call, cap_floors, sizes, empty_lines).
 Exit codes: 0 ok, 1 a check failed or build refused, 2 usage or format error.
 Paths. PKG is explicit. Everything ilk writes goes beside it, in the package root (PKG/..): build/<NAME>/ (scratch,
 publish staging; probes and sweep memos are shared, keyed by content), ledger.json (every package's evidence), and
@@ -2112,31 +2114,44 @@ def cell_call(lib, sym: str, kind: str):
 
 FLOOR_GE = re.compile(r"((?:[A-Za-z_]\w*\s*,\s*)*[A-Za-z_]\w*)\s*(?:≥|>=)\s*(\d+)\b")
 FLOOR_LE = re.compile(r"\b(\d+)\s*(?:≤|<=)\s*([A-Za-z_]\w*)")
+FLOOR_LT = re.compile(r"\b(\d+)\s*(?:≤|<=)\s*[A-Za-z_]\w*\s*<\s*([A-Za-z_]\w*)\b")   # 0 ≤ ids < V: V ≥ 1
 
 
-def cap_floors(c: Column, tier: str) -> set:
-    """The ints \\cap gives a floor of at least 1 on this tier: `NAME ≥ k`, `A, B ≥ k`, `k ≤ NAME` (or >=, <=), k ≥ 1.
-    Text after `pre (T1, T2):` holds for those tiers only, up to the next `pre`; all other text holds for every tier."""
+def cap_floors(c: Column, tier: str) -> dict:
+    """{int: floor} for the ints \\cap gives a floor of at least 1 on this tier: `NAME ≥ k`, `A, B ≥ k`, `k ≤ NAME`
+    (or >=, <=), k ≥ 1, and `k ≤ x < NAME` (NAME ≥ k + 1: `0 ≤ ids < V` says V ≥ 1). Text after `pre (T1, T2):` holds for those tiers only, up to the next `pre`; all other text
+    holds for every tier."""
     parts = re.split(r"\bpre\s*(\([^)]*\))?\s*:", c.cell("cap") or "")
     scoped = [(None, parts[0])] + [(parts[i], parts[i + 1]) for i in range(1, len(parts) - 1, 2)]
-    out = set()
+    out = {}
     for scope, text in scoped:
         if scope and tier not in re.split(r"[,\s]+", scope.strip("()").strip()):
             continue
-        for m in FLOOR_GE.finditer(text):
-            if int(m.group(2)) >= 1:
-                out |= {n.strip() for n in m.group(1).split(",")}
-        for m in FLOOR_LE.finditer(text):
-            if int(m.group(1)) >= 1:
-                out.add(m.group(2))
+        found = [(n.strip(), int(m.group(2))) for m in FLOOR_GE.finditer(text) for n in m.group(1).split(",")]
+        found += [(m.group(2), int(m.group(1))) for m in FLOOR_LE.finditer(text)]
+        found += [(m.group(2), int(m.group(1)) + 1) for m in FLOOR_LT.finditer(text)]
+        for n, k in found:
+            if k >= 1:
+                out[n] = max(k, out.get(n, 0))
     return out
 
 
-def empty_lines(c: Column, tier: str, evs: list) -> list:
-    """Empty sizes. For each int parameter that a `rand` line draws only from values ≥ 1, and that \\cap gives no
-    floor of 1 on this tier (cap_floors), one more line: the first such `rand` line with that parameter set to 0,
-    min(N, 4) cases. A cell that can't take 0 fails here until its \\cap says so."""
+def sizes(c: Column) -> set:
+    """The int parameters that size something: a whole dimension of an array in the signature (`y[R, ld]`: R, ld),
+    or the end of a slice from 0 in \\law (`y[:R, :L]`: R, L). Offsets, steps and counts of other things are not."""
     ints = {p.name for p in c.sig if p.kind == "int"}
+    dims = {d.strip() for p in c.sig for d in p.dims}
+    law = c.cell("law") or ""
+    return {n for n in ints if n in dims or re.search(r"[\[,]\s*:\s*" + re.escape(n) + r"\b", law)}
+
+
+def empty_lines(c: Column, tier: str, evs: list) -> list:
+    """Empty sizes. For each size (sizes) that a `rand` line draws only from values ≥ 1, and that \\cap gives no
+    floor of 1 on this tier (cap_floors), one more line: the first such `rand` line with that size set to 0,
+    min(N, 4) cases. A case whose derived ints break a floor of \\cap is outside the contract and is not run
+    (bias: L = 0 makes Lq = 0, and aarch64 asks Lq ≥ 4). A cell that can't take 0 fails here until \\cap says so."""
+    ints = sizes(c)
+    floors = cap_floors(c, tier)
     out, seen = [], set()
     for i, ev in enumerate(evs):
         m = re.match(r"rand\s+(\d+)", ev["kind"])
@@ -2146,7 +2161,7 @@ def empty_lines(c: Column, tier: str, evs: list) -> list:
             if "∈" not in d:
                 continue
             k, v = (s.strip() for s in d.split("∈", 1))
-            if k not in ints or k in seen or k in cap_floors(c, tier):
+            if k not in ints or k in seen or k in floors:
                 continue
             try:
                 vals = [int(eval(x.strip(), {}, {})) for x in v.strip("{}").split(",")]
@@ -2158,7 +2173,7 @@ def empty_lines(c: Column, tier: str, evs: list) -> list:
             dom = list(ev["domain"])
             dom[j] = f"{k} ∈ {{0}}"
             out.append({"kind": f"rand {min(int(m.group(1)), 4)}", "domain": dom, "tol": ev["tol"],
-                        "line": f"empty: {k} = 0 in \\ev line {i + 1}"})
+                        "line": f"empty: {k} = 0 in \\ev line {i + 1}", "floors": floors})
     return out
 
 
@@ -2220,12 +2235,15 @@ def run_cell(lib, c: Column, impl: str, ev: dict, ns: dict, seed: int, guarded: 
     else:                                       # large domain: each list cycles in its own shuffled order
         orders = {k: pyr.sample(v, len(v)) for k, v in lists.items()}
         plan = [{k: orders[k][i % len(orders[k])] for k in lists} for i in range(n_cases)]
-    n_cases = len(plan)
+    n_cases, skipped = len(plan), 0
     for case in range(n_cases):
         ints = {k: plan[case][k] for k in enum}
         env = dict(ns, **ints)
         for k, v in derived:
             ints[k] = env[k] = eval(v, {}, env)
+        if any(k in ints and ints[k] < f for k, f in ev.get("floors", {}).items()):
+            skipped += 1                        # an empty-size case outside \cap (empty_lines)
+            continue
         arrs, args, before, aliases = {}, [], {}, set()
         for p in c.sig:
             if p.kind == "int":
@@ -2273,6 +2291,8 @@ def run_cell(lib, c: Column, impl: str, ev: dict, ns: dict, seed: int, guarded: 
                 return case, worst, [f"law '{lhs} = {rhs}' did not evaluate: {e!r}"]
             name = re.match(r"[A-Za-z_]\w*", lhs).group(0)
             got = np.asarray(eval(lhs, {}, dict(lenv, **{name: arrs[name].a.astype(np.float64)})), np.float64)
+            if got.size == 0 and want.size == 0:     # an empty size: no value to compare, whatever the shapes
+                continue
             with np.errstate(invalid="ignore"):
                 tol = ev["tol"]["abs"] + ev["tol"]["rel"] * np.where(np.isfinite(want), np.abs(want), 0.0)
                 err = np.abs(got - want)
@@ -2294,7 +2314,7 @@ def run_cell(lib, c: Column, impl: str, ev: dict, ns: dict, seed: int, guarded: 
                 fails.append(f"case {case} {ints}: modified input {k}")
         if fails:
             break
-    return n_cases, worst, fails
+    return n_cases - skipped, worst, fails
 
 
 

@@ -75,7 +75,7 @@ class SentinelCall(unittest.TestCase):
 
 def column(cap: str, ev: str, sig="out y[R, ld] · in r[ld] · int R · int L · int ld") -> ilk.Column:
     params, ret = ilk.parse_sig(sig, "test")
-    return ilk.Column("c", "", params, ret, 1, tiers={"cap": cap, "ev": ev})
+    return ilk.Column("c", "", params, ret, 1, tiers={"cap": cap, "ev": ev, "law": "y[:R, :L] = y[:R, :L] * r[None, :L]"})
 
 
 EV = "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7"
@@ -105,6 +105,16 @@ class EmptySizes(unittest.TestCase):
         self.assertEqual(self.zeros(cap, "aarch64"), [])
         self.assertEqual(self.zeros(cap, "c99"), ["R"])
         self.assertEqual(self.zeros("pre (t8103): R ≥ 1", "aarch64_amx"), ["R", "L"])   # a tier's old name scopes nothing
+
+    def test_only_sizes(self):
+        c = column("leaf", "rand 2: R ∈ {1}; L ∈ {1}; ld ∈ {16}; k ∈ {3} · tol abs 0, rel 0",
+                   sig="out y[R, ld] · in r[ld] · int R · int L · int ld · int k")
+        self.assertEqual(ilk.sizes(c), {"R", "L", "ld"})                    # k is not a size: no zero case
+        self.assertEqual(self.zeros("leaf", ev="rand 2: R ∈ {1}; L ∈ {1}; ld ∈ {16} · tol abs 0, rel 0"), ["R", "L", "ld"])
+
+    def test_floors_reach_derived_ints(self):
+        line = ilk.empty_lines(column("pre (aarch64): ld ≥ 4", EV), "aarch64", ilk.parse_ev(EV))[1]
+        self.assertEqual(line["floors"], {"ld": 4})                         # run_cell skips L = 0 when ld follows it to 0
 
     def test_sets_with_zero_or_names_are_left_alone(self):
         self.assertEqual(self.zeros("leaf", ev="rand 3: R ∈ {0, 4}; L ∈ {n0}; ld = 16 · tol abs 0, rel 0"), [])
