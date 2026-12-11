@@ -1001,6 +1001,25 @@ def program_lines(lst) -> list:
     return [(n, d[0].name) for n, d in ds if d and d[0].program]
 
 
+MODEL = HERE.parent / "lean" / "test" / "encodings.txt"     # the Lean decoder's table: an Arm id, a mask and a value per row
+
+
+def outside_model(lst) -> list:
+    """The mnemonics of the cell's instructions that the Lean model does not decode, in order. Such a cell can be tested but not
+    proved: the table is for writing, and it grows without the model."""
+    if not MODEL.is_file():
+        return []
+    rows = [(int(m, 16), int(v, 16)) for _, m, v in (l.split() for l in MODEL.read_text().splitlines() if l.strip())]
+    c = Ctx()
+    out = [isa(lst.isa).spell(w, c).split(" ")[0] for w, k in zip(lst.words, lst.kinds) if k == "x" and not any(w & m == v for m, v in rows)]
+    return list(dict.fromkeys(out))
+
+
+def model_note(lst) -> str:
+    gone = outside_model(lst)
+    return f"can be tested, not proved: the Lean model lacks {', '.join(gone[:6])}{f' and {len(gone) - 6} more' if len(gone) > 6 else ''}" if gone else ""
+
+
 def _data(line: str) -> "tuple | None":
     """A directive line -> (word, kind), or Bad. None when the line is no directive."""
     m = re.match(r"\.([A-Za-z_]\w*)\s*(.*)", line)
@@ -1224,6 +1243,8 @@ def cmd_fmt(paths, check=False) -> int:
             continue
         for n, m in notes:
             print(f"{f}:{n}: note: {m}")
+        if path_cell(f) and (m := model_note(lst)):
+            print(f"{f}: note: this cell {m}")
         n = f"{len(lst.words)} word{'s' if len(lst.words) != 1 else ''}"
         if new == old:
             print(f"{f}: ok, {n}")
