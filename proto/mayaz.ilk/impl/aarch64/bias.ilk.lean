@@ -138,11 +138,26 @@ def okAccess (bg bl posA segA L Lq ld sp : Nat) (acc : Access) : Prop :=
    (acc.store = true ∧ ∃ m, m < Lq ∧ bl + 4 * (ld * m) ≤ acc.addr.toNat ∧
       acc.addr.toNat + acc.bytes ≤ bl + 4 * (ld * m) + 4 * Lq))
 
--- The size facts of `pre` that the footprint needs, with one product bound (`4 ≤ Lq`, times `ld`) made a fact
--- so that the rest is linear arithmetic.
+-- The facts of `pre` that the proof needs, with two consequences of its products (`4 · ld ≤ Lq · ld` and
+-- `Lq < 2^32`) made facts so that the rest is linear arithmetic.
 def Sizes (bg bl posA segA L Lq ld sp : Nat) : Prop :=
   Lq % 4 = 0 ∧ 4 ≤ Lq ∧ L ≤ Lq ∧ Lq ≤ ld ∧ bg + 4 * (Lq * ld) ≤ 2 ^ 64 ∧ bl + 4 * (Lq * ld) ≤ 2 ^ 64 ∧
-  posA + 4 * L ≤ 2 ^ 64 ∧ segA + 4 * L ≤ 2 ^ 64 ∧ 8 * Lq ≤ sp ∧ sp < 2 ^ 64 ∧ 4 * ld ≤ Lq * ld
+  posA + 4 * L ≤ 2 ^ 64 ∧ segA + 4 * L ≤ 2 ^ 64 ∧ 8 * Lq ≤ sp ∧ sp < 2 ^ 64 ∧ 4 * ld ≤ Lq * ld ∧ Lq < 2 ^ 32
+
+-- What `pre` says about overlap, as far as the cell needs it: bg and bl apart, and the scratch apart from all four.
+-- (`pre` also keeps bg and bl apart from pos and seg. The cell does not need that: it has copied both before its
+-- first store outside the scratch.) Kept out of `Sizes`: five disjunctions in scope make every `omega` slower.
+def Apart (bg bl posA segA L Lq ld sp : Nat) : Prop :=
+  (bg + 4 * (Lq * ld) ≤ bl ∨ bl + 4 * (Lq * ld) ≤ bg) ∧ (sp ≤ bg ∨ bg + 4 * (Lq * ld) ≤ sp - 8 * Lq) ∧
+  (sp ≤ bl ∨ bl + 4 * (Lq * ld) ≤ sp - 8 * Lq) ∧ (sp ≤ posA ∨ posA + 4 * L ≤ sp - 8 * Lq) ∧
+  (sp ≤ segA ∨ segA + 4 * L ≤ sp - 8 * Lq)
+
+-- An input word (k < L of an array at `a`, apart from the scratch) is clear of both stores of slot i.
+theorem input_far {sp Lq L a k i : Nat} (hq : 8 * Lq ≤ sp) (hd : sp ≤ a ∨ a + 4 * L ≤ sp - 8 * Lq) (hk : k < L)
+    (hi : i < Lq) :
+    (a + 4 * k + 4 ≤ sp - 8 * Lq + 4 * i ∨ sp - 8 * Lq + 4 * i + 4 ≤ a + 4 * k) ∧
+    (a + 4 * k + 4 ≤ sp - 4 * Lq + 4 * i ∨ sp - 4 * Lq + 4 * i + 4 ≤ a + 4 * k) :=
+  hd.elim (fun h ↦ ⟨Or.inr (by omega), Or.inr (by omega)⟩) (fun h ↦ ⟨Or.inl (by omega), Or.inl (by omega)⟩)
 
 -- INVARIANT (everywhere after the prologue): the arguments are still in their registers, x6 is the frame size,
 -- x7 and x8 are the padded copies of pos and seg, x11 is the row stride in bytes, SP is the frame, x30 the return.
@@ -187,6 +202,62 @@ theorem row_bound {Lq ld m : Nat} (hm : m < Lq) : ld * m + ld ≤ Lq * ld := by
 theorem row_bytes (m ld : Nat) : m * (4 * ld) = 4 * (ld * m) :=
   (Nat.mul_left_comm m 4 ld).trans (congrArg (4 * ·) (Nat.mul_comm m ld))
 
+/-! ## Values: the padded copies
+
+`m₀` is the memory at entry. The cell copies `pos` and `seg` to its scratch, padded to `Lq` slots with 0 and -1.
+`Copied … n mem`: the first n slots of both copies hold that. `Inputs`: `pos[0:L]` and `seg[0:L]` still read as at
+entry (needed only while copying: nothing reads them afterwards). -/
+
+def padP (m₀ : Mem) (posA L k : Nat) : BitVec 32 :=
+  if k < L then read32 m₀ (BitVec.ofNat 64 (posA + 4 * k)) else 0#32
+
+def padS (m₀ : Mem) (segA L k : Nat) : BitVec 32 :=
+  if k < L then read32 m₀ (BitVec.ofNat 64 (segA + 4 * k)) else 0xFFFFFFFF#32
+
+def Copied (m₀ : Mem) (posA segA L Lq sp n : Nat) (mem : Mem) : Prop :=
+  ∀ k, k < n → read32 mem (BitVec.ofNat 64 (sp - 8 * Lq + 4 * k)) = padP m₀ posA L k ∧
+    read32 mem (BitVec.ofNat 64 (sp - 4 * Lq + 4 * k)) = padS m₀ segA L k
+
+def Inputs (m₀ : Mem) (posA segA L : Nat) (mem : Mem) : Prop :=
+  ∀ k, k < L → read32 mem (BitVec.ofNat 64 (posA + 4 * k)) = read32 m₀ (BitVec.ofNat 64 (posA + 4 * k)) ∧
+    read32 mem (BitVec.ofNat 64 (segA + 4 * k)) = read32 m₀ (BitVec.ofNat 64 (segA + 4 * k))
+
+def CopyM (m₀ : Mem) (posA segA L Lq sp n : Nat) (mem : Mem) : Prop :=
+  Copied m₀ posA segA L Lq sp n mem ∧ Inputs m₀ posA segA L mem
+
+-- One slot more: after the two stores of slot i, i + 1 slots are copied and the inputs are untouched.
+theorem copied_step {m₀ : Mem} {bg bl posA segA L Lq ld sp i : Nat} {mem : Mem} (hs : Sizes bg bl posA segA L Lq ld sp) (hap : Apart bg bl posA segA L Lq ld sp) (hi : i < Lq)
+    (hc : CopyM m₀ posA segA L Lq sp i mem) (a1 a2 : BitVec 64) (wp ws : BitVec 32)
+    (h1 : a1.toNat = sp - 8 * Lq + 4 * i) (h2 : a2.toNat = sp - 4 * Lq + 4 * i)
+    (hp : wp = padP m₀ posA L i) (hsg : ws = padS m₀ segA L i) :
+    CopyM m₀ posA segA L Lq sp (i + 1) (write32 (write32 mem a1 wp) a2 ws) := by
+  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul, q32⟩ := hs
+  have ⟨_, _, _, dsp, dss⟩ := hap
+  have ⟨hcop, hin⟩ := hc
+  have far : ∀ n, n + 4 ≤ 2 ^ 64 → (n + 4 ≤ sp - 8 * Lq + 4 * i ∨ sp - 8 * Lq + 4 * i + 4 ≤ n) →
+      (n + 4 ≤ sp - 4 * Lq + 4 * i ∨ sp - 4 * Lq + 4 * i + 4 ≤ n) →
+      read32 (write32 (write32 mem a1 wp) a2 ws) (BitVec.ofNat 64 n) = read32 mem (BitVec.ofNat 64 n) :=
+    fun n hn f1 f2 ↦ (read32_write32_off _ a2 ws n (by omega) hn (by omega)).trans
+      (read32_write32_off _ a1 wp n (by omega) hn (by omega))
+  refine ⟨fun k hk ↦ ?_, fun k hk ↦ ?_⟩
+  · refine (Decidable.em (k < i)).elim (fun hlt ↦ ?_) (fun hlt ↦ ?_)
+    · have r1 := far (sp - 8 * Lq + 4 * k) (by omega) (by omega) (by omega)
+      have r2 := far (sp - 4 * Lq + 4 * k) (by omega) (by omega) (by omega)
+      simp only [r1, r2]
+      refine hcop k hlt
+    · have e : k = i := by omega
+      have r1 := (read32_write32_off (write32 mem a1 wp) a2 ws (sp - 8 * Lq + 4 * i) (by omega) (by omega)
+        (by omega)).trans (read32_write32_at mem a1 wp (sp - 8 * Lq + 4 * i) h1)
+      have r2 := read32_write32_at (write32 mem a1 wp) a2 ws (sp - 4 * Lq + 4 * i) h2
+      simp only [e, r1, r2]
+      refine ⟨hp, hsg⟩
+  · have fp := input_far qsp dsp hk hi
+    have fs := input_far qsp dss hk hi
+    have r1 := far (posA + 4 * k) (by omega) fp.1 fp.2
+    have r2 := far (segA + 4 * k) (by omega) fs.1 fs.2
+    simp only [r1, r2]
+    refine hin k hk
+
 /-! ## Prologue: words 0–7 -/
 
 theorem prologue {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {s : State}
@@ -195,14 +266,16 @@ theorem prologue {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {s : S
     (h3 : (s.getX 3#5).toNat = segA) (h4 : (s.getX 4#5).toNat = L) (h5 : (s.getX 5#5).toNat = Lq)
     (h6 : (s.getX 6#5).toNat = ld) (hsp : s.sp.toNat = sp) (h30 : s.getX 30#5 = ra) :
     Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 8 s (fun s' ↦
-      Frame ra bg bl posA segA L Lq ld sp s' ∧ s'.pc = base + 32#64 ∧ (s'.getX 9#5).toNat = 0) := by
-  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul⟩ := hs
+      s'.mem = s.mem ∧ Frame ra bg bl posA segA L Lq ld sp s' ∧ s'.pc = base + 32#64 ∧
+      (s'.getX 9#5).toNat = 0) := by
+  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul, q32⟩ := hs
   simp only [runs_rules, stepAt, stepInst, instAt_cell, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
     getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, cmp_ge, cmp_lt,
     BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth,
     BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or, Nat.reducePow, Nat.reduceMod,
     Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ, List.getElem?_cons_zero,
-    Bool.false_eq_true, decide_false, Bool.false_and, eq_self, exec_ubfm, exec_addImm, exec_andImm, exec_subExt, exec_addShift, exec_movz,
+    Bool.false_eq_true, decide_false, Bool.false_and, eq_self, mem_set, getV_set, vec_rules, getW_eq, getWSP_eq, setWidth_32_64_32, cmpw0_lt, cmpw0_ne,
+    BitVec.reduceNot, BitVec.reduceShiftLeft, BitVec.or_self, Nat.reduceAdd, exec_ubfm, exec_addImm, exec_andImm, exec_subExt, exec_addShift, exec_movz,
     mask_lsl2, mask_lsl3, mask_and16, lsl2, lsl3, Frame]
   simp only [toNat_and_not15, BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
       BitVec.reduceToNat,      Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3, h4, h5, h6, hsp, h30, and_true, true_and]
@@ -210,58 +283,101 @@ theorem prologue {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {s : S
 
 /-! ## The copy loop: words 8–20
 
-INVARIANT at word 8 (`1:`), `AtCopy i`: x9 = i, and i < Lq. At word 18 (`3:`), `AtLatch i`: the same; slot i of both
-copies has been written. -/
+INVARIANT at word 8 (`1:`), `AtCopy i`: x9 = i, i < Lq, and slots 0 ..< i of both copies are written. At word 18
+(`3:`), `AtLatch i`: the same, with slot i written too. -/
 
-def AtCopy (base ra : BitVec 64) (bg bl posA segA L Lq ld sp i : Nat) (s : State) : Prop :=
-  Frame ra bg bl posA segA L Lq ld sp s ∧ s.pc = base + 32#64 ∧ (s.getX 9#5).toNat = i ∧ i < Lq
+def AtCopy (base ra : BitVec 64) (m₀ : Mem) (bg bl posA segA L Lq ld sp i : Nat) (s : State) : Prop :=
+  CopyM m₀ posA segA L Lq sp i s.mem ∧ Frame ra bg bl posA segA L Lq ld sp s ∧ s.pc = base + 32#64 ∧ (s.getX 9#5).toNat = i ∧ i < Lq
 
-def AtLatch (base ra : BitVec 64) (bg bl posA segA L Lq ld sp i : Nat) (s : State) : Prop :=
-  Frame ra bg bl posA segA L Lq ld sp s ∧ s.pc = base + 72#64 ∧ (s.getX 9#5).toNat = i ∧ i < Lq
+def AtLatch (base ra : BitVec 64) (m₀ : Mem) (bg bl posA segA L Lq ld sp i : Nat) (s : State) : Prop :=
+  CopyM m₀ posA segA L Lq sp (i + 1) s.mem ∧ Frame ra bg bl posA segA L Lq ld sp s ∧ s.pc = base + 72#64 ∧ (s.getX 9#5).toNat = i ∧ i < Lq
 
 -- A real token (i < L): copy pos[i] and seg[i]. Words 8–14.
-theorem copy_real {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {i : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (ha : AtCopy base ra bg bl posA segA L Lq ld sp i s) (hi : i < L) :
-    Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 7 s (AtLatch base ra bg bl posA segA L Lq ld sp i) := by
-  have ⟨hf, hpc, h9, hiq⟩ := ha
-  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul⟩ := hs
+theorem copy_real {base ra : BitVec 64} {m₀ : Mem} {bg bl posA segA L Lq ld sp : Nat} {i : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (hap : Apart bg bl posA segA L Lq ld sp)
+    (ha : AtCopy base ra m₀ bg bl posA segA L Lq ld sp i s) (hi : i < L) :
+    Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 7 s (AtLatch base ra m₀ bg bl posA segA L Lq ld sp i) := by
+  have ⟨hcm, hf, hpc, h9, hiq⟩ := ha
+  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul, q32⟩ := hs
   have ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30⟩ := hf
   have hc : ¬ ((s.getX 4#5).toInt ≤ (s.getX 9#5).toInt) := by
     simp only [toInt_of_lt (s.getX 4#5) (by omega), toInt_of_lt (s.getX 9#5) (by omega)]
     omega
+  -- the four addresses, and what the two loads read
+  have e2 : s.getX 2#5 + s.getX 9#5 <<< 2 = BitVec.ofNat 64 (posA + 4 * i) := eq_ofNat_of_toNat (by
+    simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
+      BitVec.reduceToNat,      Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h2, h9]
+    omega)
+  have e3 : s.getX 3#5 + s.getX 9#5 <<< 2 = BitVec.ofNat 64 (segA + 4 * i) := eq_ofNat_of_toNat (by
+    simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
+      BitVec.reduceToNat,      Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h3, h9]
+    omega)
+  have e7 : (s.getX 7#5 + s.getX 9#5 <<< 2).toNat = sp - 8 * Lq + 4 * i := by
+    simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
+      BitVec.reduceToNat,      Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h7, h9]
+    omega
+  have e8 : (s.getX 8#5 + s.getX 9#5 <<< 2).toNat = sp - 4 * Lq + 4 * i := by
+    simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
+      BitVec.reduceToNat,      Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h8, h9]
+    omega
+  have hp : read32 s.mem (BitVec.ofNat 64 (posA + 4 * i)) = padP m₀ posA L i := by
+    simp only [padP, hi, ↓reduceIte]
+    refine (hcm.2 i hi).1
+  have hsg : ∀ w, read32 (write32 s.mem (s.getX 7#5 + s.getX 9#5 <<< 2) w) (BitVec.ofNat 64 (segA + 4 * i)) =
+      padS m₀ segA L i := by
+    refine fun w ↦ ?_
+    have fs := input_far qsp hap.2.2.2.2 hi hiq
+    simp only [read32_write32_off s.mem (s.getX 7#5 + s.getX 9#5 <<< 2) w (segA + 4 * i) (by omega) (by omega)
+      (by omega), padS, hi, ↓reduceIte]
+    refine (hcm.2 i hi).2
   simp only [runs_rules, stepAt, stepInst, instAt_cell, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
     getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, cmp_ge, cmp_lt,
     BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth,
     BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or, Nat.reducePow, Nat.reduceMod,
     Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ, List.getElem?_cons_zero,
-    Bool.false_eq_true, decide_false, Bool.false_and, eq_self, exec_subsShift, exec_bCond, exec_ldrW, exec_strW, exec_b, hc, AtLatch, Frame]
-  refine ⟨ok_pos ?_ ?_ qpos, ok_scratch ?_ ?_ qsp64, ok_seg ?_ ?_ qseg, ok_scratch ?_ ?_ qsp64, ?_⟩ <;>
+    Bool.false_eq_true, decide_false, Bool.false_and, eq_self, mem_set, getV_set, vec_rules, getW_eq, getWSP_eq, setWidth_32_64_32, cmpw0_lt, cmpw0_ne,
+    BitVec.reduceNot, BitVec.reduceShiftLeft, BitVec.or_self, Nat.reduceAdd, exec_subsShift, exec_bCond, exec_ldrW, exec_strW, exec_b, hc, e2, e3, AtLatch, Frame]
+  refine ⟨ok_pos ?_ ?_ qpos, ok_scratch ?_ ?_ qsp64, ok_seg ?_ ?_ qseg, ok_scratch ?_ ?_ qsp64,
+    copied_step hs hap hiq hcm _ _ _ _ e7 e8 hp (hsg _), ?_⟩ <;>
     simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
       BitVec.reduceToNat,      Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30, h9, and_true, true_and] <;> and_intros <;> omega
 
 -- A padding slot (L ≤ i): store 0 and -1. Words 8, 9, 15–17.
-theorem copy_pad {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {i : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (ha : AtCopy base ra bg bl posA segA L Lq ld sp i s) (hi : L ≤ i) :
-    Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 5 s (AtLatch base ra bg bl posA segA L Lq ld sp i) := by
-  have ⟨hf, hpc, h9, hiq⟩ := ha
-  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul⟩ := hs
+theorem copy_pad {base ra : BitVec 64} {m₀ : Mem} {bg bl posA segA L Lq ld sp : Nat} {i : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (hap : Apart bg bl posA segA L Lq ld sp)
+    (ha : AtCopy base ra m₀ bg bl posA segA L Lq ld sp i s) (hi : L ≤ i) :
+    Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 5 s (AtLatch base ra m₀ bg bl posA segA L Lq ld sp i) := by
+  have ⟨hcm, hf, hpc, h9, hiq⟩ := ha
+  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul, q32⟩ := hs
   have ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30⟩ := hf
   have hc : (s.getX 4#5).toInt ≤ (s.getX 9#5).toInt := by
     simp only [toInt_of_lt (s.getX 4#5) (by omega), toInt_of_lt (s.getX 9#5) (by omega)]
     omega
+  have e7 : (s.getX 7#5 + s.getX 9#5 <<< 2).toNat = sp - 8 * Lq + 4 * i := by
+    simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
+      BitVec.reduceToNat,      Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h7, h9]
+    omega
+  have e8 : (s.getX 8#5 + s.getX 9#5 <<< 2).toNat = sp - 4 * Lq + 4 * i := by
+    simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
+      BitVec.reduceToNat,      Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h8, h9]
+    omega
+  have hnl : ¬ (i < L) := by omega
+  have hp : 0#32 = padP m₀ posA L i := by simp only [padP, hnl, ↓reduceIte]
+  have hsg : 0xFFFFFFFF#32 = padS m₀ segA L i := by simp only [padS, hnl, ↓reduceIte]
   simp only [runs_rules, stepAt, stepInst, instAt_cell, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
     getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, cmp_ge, cmp_lt,
     BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth,
     BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or, Nat.reducePow, Nat.reduceMod,
     Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ, List.getElem?_cons_zero,
-    Bool.false_eq_true, decide_false, Bool.false_and, eq_self, exec_subsShift, exec_bCond, exec_strW, exec_movnW, hc, AtLatch, Frame]
-  refine ⟨ok_scratch ?_ ?_ qsp64, ok_scratch ?_ ?_ qsp64, ?_⟩ <;>
+    Bool.false_eq_true, decide_false, Bool.false_and, eq_self, mem_set, getV_set, vec_rules, getW_eq, getWSP_eq, setWidth_32_64_32, cmpw0_lt, cmpw0_ne,
+    BitVec.reduceNot, BitVec.reduceShiftLeft, BitVec.or_self, Nat.reduceAdd, exec_subsShift, exec_bCond, exec_strW, exec_movnW, hc, AtLatch, Frame]
+  refine ⟨ok_scratch ?_ ?_ qsp64, ok_scratch ?_ ?_ qsp64, copied_step hs hap hiq hcm _ _ _ _ e7 e8 hp hsg, ?_⟩ <;>
     simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
       BitVec.reduceToNat,      Nat.reducePow, Nat.reduceMod, Nat.reduceMul, Nat.zero_add, Nat.add_zero, h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30, h9, and_true, true_and] <;> and_intros <;> omega
 
 -- Words 18–20, with slots left: back to word 8.
-theorem copy_latch_more {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {i : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (ha : AtLatch base ra bg bl posA segA L Lq ld sp i s)
-    (hi : i + 1 < Lq) : Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 3 s (AtCopy base ra bg bl posA segA L Lq ld sp (i + 1)) := by
-  have ⟨hf, hpc, h9, hiq⟩ := ha
-  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul⟩ := hs
+theorem copy_latch_more {base ra : BitVec 64} {m₀ : Mem} {bg bl posA segA L Lq ld sp : Nat} {i : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (ha : AtLatch base ra m₀ bg bl posA segA L Lq ld sp i s)
+    (hi : i + 1 < Lq) : Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 3 s (AtCopy base ra m₀ bg bl posA segA L Lq ld sp (i + 1)) := by
+  have ⟨hcm, hf, hpc, h9, hiq⟩ := ha
+  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul, q32⟩ := hs
   have ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30⟩ := hf
   have e9 : (s.getX 9#5 + 1#64).toNat = i + 1 := by
     simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
@@ -275,15 +391,17 @@ theorem copy_latch_more {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat}
     BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth,
     BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or, Nat.reducePow, Nat.reduceMod,
     Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ, List.getElem?_cons_zero,
-    Bool.false_eq_true, decide_false, Bool.false_and, eq_self, exec_addImm, exec_subsShift, exec_bCond, hc, AtCopy, Frame]
+    Bool.false_eq_true, decide_false, Bool.false_and, eq_self, mem_set, getV_set, vec_rules, getW_eq, getWSP_eq, setWidth_32_64_32, cmpw0_lt, cmpw0_ne,
+    BitVec.reduceNot, BitVec.reduceShiftLeft, BitVec.or_self, Nat.reduceAdd, exec_addImm, exec_subsShift, exec_bCond, hc, hcm, AtCopy, Frame]
   simp only [e9, h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30, and_true, true_and]
   and_intros <;> omega
 
 -- Words 18–20, after the last slot: on to word 21.
-theorem copy_latch_done {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {i : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (ha : AtLatch base ra bg bl posA segA L Lq ld sp i s)
-    (hi : i + 1 = Lq) : Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 3 s (fun s' ↦ Frame ra bg bl posA segA L Lq ld sp s' ∧ s'.pc = base + 84#64) := by
-  have ⟨hf, hpc, h9, hiq⟩ := ha
-  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul⟩ := hs
+theorem copy_latch_done {base ra : BitVec 64} {m₀ : Mem} {bg bl posA segA L Lq ld sp : Nat} {i : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (ha : AtLatch base ra m₀ bg bl posA segA L Lq ld sp i s)
+    (hi : i + 1 = Lq) : Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 3 s (fun s' ↦
+      Copied m₀ posA segA L Lq sp Lq s'.mem ∧ Frame ra bg bl posA segA L Lq ld sp s' ∧ s'.pc = base + 84#64) := by
+  have ⟨hcm, hf, hpc, h9, hiq⟩ := ha
+  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul, q32⟩ := hs
   have ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30⟩ := hf
   have e9 : (s.getX 9#5 + 1#64).toNat = i + 1 := by
     simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
@@ -292,28 +410,30 @@ theorem copy_latch_done {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat}
   have hc : ¬ ((s.getX 9#5 + 1#64).toInt < (s.getX 5#5).toInt) := by
     simp only [toInt_of_lt (s.getX 9#5 + 1#64) (by omega), toInt_of_lt (s.getX 5#5) (by omega)]
     omega
+  have hcop : Copied m₀ posA segA L Lq sp Lq s.mem := hi ▸ hcm.1
   simp only [runs_rules, stepAt, stepInst, instAt_cell, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
     getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, cmp_ge, cmp_lt,
     BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth,
     BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or, Nat.reducePow, Nat.reduceMod,
     Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ, List.getElem?_cons_zero,
-    Bool.false_eq_true, decide_false, Bool.false_and, eq_self, exec_addImm, exec_subsShift, exec_bCond, hc, Frame]
+    Bool.false_eq_true, decide_false, Bool.false_and, eq_self, mem_set, getV_set, vec_rules, getW_eq, getWSP_eq, setWidth_32_64_32, cmpw0_lt, cmpw0_ne,
+    BitVec.reduceNot, BitVec.reduceShiftLeft, BitVec.or_self, Nat.reduceAdd, exec_addImm, exec_subsShift, exec_bCond, hc, hcop, Frame]
   simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30, and_true, true_and]
 
-theorem copy_loop {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} (hs : Sizes bg bl posA segA L Lq ld sp) : ∀ (k i : Nat) (s : State), i + k = Lq → AtCopy base ra bg bl posA segA L Lq ld sp i s →
-    Reaches (cellAt base) (okAccess bg bl posA segA L Lq ld sp) s (fun s' ↦ Frame ra bg bl posA segA L Lq ld sp s' ∧ s'.pc = base + 84#64)
+theorem copy_loop {base ra : BitVec 64} {m₀ : Mem} {bg bl posA segA L Lq ld sp : Nat} (hs : Sizes bg bl posA segA L Lq ld sp) (hap : Apart bg bl posA segA L Lq ld sp) : ∀ (k i : Nat) (s : State), i + k = Lq → AtCopy base ra m₀ bg bl posA segA L Lq ld sp i s →
+    Reaches (cellAt base) (okAccess bg bl posA segA L Lq ld sp) s (fun s' ↦ Copied m₀ posA segA L Lq sp Lq s'.mem ∧ Frame ra bg bl posA segA L Lq ld sp s' ∧ s'.pc = base + 84#64)
   | 0, i, s, hk, ha => by
-    have ⟨_, _, _, hiq⟩ := ha
+    have ⟨_, _, _, _, hiq⟩ := ha
     refine absurd hiq (by omega)
   | k + 1, i, s, hk, ha => by
-    have ⟨_, _, _, hiq⟩ := ha
-    have body : Reaches (cellAt base) (okAccess bg bl posA segA L Lq ld sp) s (AtLatch base ra bg bl posA segA L Lq ld sp i) := by
+    have ⟨_, _, _, _, hiq⟩ := ha
+    have body : Reaches (cellAt base) (okAccess bg bl posA segA L Lq ld sp) s (AtLatch base ra m₀ bg bl posA segA L Lq ld sp i) := by
       refine (Decidable.em (i < L)).elim (fun hi ↦ ?_) (fun hi ↦ ?_)
-      · refine ⟨7, copy_real hs ha hi⟩
-      · refine ⟨5, copy_pad hs ha (by omega)⟩
+      · refine ⟨7, copy_real hs hap ha hi⟩
+      · refine ⟨5, copy_pad hs hap ha (by omega)⟩
     refine reaches_trans body (fun s' hl ↦ ?_)
     refine (Decidable.em (i + 1 < Lq)).elim (fun hm ↦ ?_) (fun hm ↦ ?_)
-    · refine reaches_runs (copy_latch_more hs hl hm) (fun s'' ha' ↦ copy_loop hs k (i + 1) s'' (by omega) ha')
+    · refine reaches_runs (copy_latch_more hs hl hm) (fun s'' ha' ↦ copy_loop hs hap k (i + 1) s'' (by omega) ha')
     · refine reaches_runs (copy_latch_done hs hl (by omega)) (fun s'' h ↦ reaches_here h)
 
 /-! ## The constants: words 21–32 -/
@@ -324,7 +444,7 @@ def AtRow (base ra : BitVec 64) (bg bl posA segA L Lq ld sp m : Nat) (s : State)
 
 theorem constants {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (hf : Frame ra bg bl posA segA L Lq ld sp s) (hpc : s.pc = base + 84#64) :
     Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 12 s (AtRow base ra bg bl posA segA L Lq ld sp 0) := by
-  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul⟩ := hs
+  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul, q32⟩ := hs
   have ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30⟩ := hf
   simp only [runs_rules, stepAt, stepInst, instAt_cell, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
     getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, cmp_ge, cmp_lt,
@@ -364,7 +484,7 @@ def AtRowLatch (base ra : BitVec 64) (bg bl posA segA L Lq ld sp m : Nat) (s : S
 theorem row_head {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {m : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (ha : AtRow base ra bg bl posA segA L Lq ld sp m s) :
     Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 17 s (AtCol base ra bg bl posA segA L Lq ld sp m 0) := by
   have ⟨hf, hpc, h9, hm⟩ := ha
-  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul⟩ := hs
+  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul, q32⟩ := hs
   have ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30⟩ := hf
   have hrow := row_bound (ld := ld) hm
   simp only [runs_rules, stepAt, stepInst, instAt_cell, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
@@ -382,7 +502,7 @@ theorem row_head {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {m : N
 theorem col_body {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {m j : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (ha : AtCol base ra bg bl posA segA L Lq ld sp m j s) :
     Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 22 s (AtColLatch base ra bg bl posA segA L Lq ld sp m (j + 4)) := by
   have ⟨hf, hpc, h9, hm, h17, hj, hj4, h13, h14, h15, h16⟩ := ha
-  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul⟩ := hs
+  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul, q32⟩ := hs
   have ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30⟩ := hf
   have hrow := row_bound (ld := ld) hm
   simp only [runs_rules, stepAt, stepInst, instAt_cell, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
@@ -400,7 +520,7 @@ theorem col_body {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {m j :
 theorem col_latch_more {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {m j : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (ha : AtColLatch base ra bg bl posA segA L Lq ld sp m j s)
     (hlt : j < Lq) : Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 2 s (AtCol base ra bg bl posA segA L Lq ld sp m j) := by
   have ⟨hf, hpc, h9, hm, h17, hj, hj4, h13, h14, h15, h16⟩ := ha
-  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul⟩ := hs
+  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul, q32⟩ := hs
   have ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30⟩ := hf
   have hrow := row_bound (ld := ld) hm
   have hc : (s.getX 17#5).toInt < (s.getX 5#5).toInt := by
@@ -419,7 +539,7 @@ theorem col_latch_more {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} 
 theorem col_latch_done {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {m j : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (ha : AtColLatch base ra bg bl posA segA L Lq ld sp m j s)
     (hge : j = Lq) : Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 2 s (AtRowLatch base ra bg bl posA segA L Lq ld sp m) := by
   have ⟨hf, hpc, h9, hm, h17, hj, hj4, h13, h14, h15, h16⟩ := ha
-  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul⟩ := hs
+  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul, q32⟩ := hs
   have ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30⟩ := hf
   have hc : ¬ ((s.getX 17#5).toInt < (s.getX 5#5).toInt) := by
     simp only [toInt_of_lt (s.getX 17#5) (by omega), toInt_of_lt (s.getX 5#5) (by omega)]
@@ -448,7 +568,7 @@ theorem col_loop {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {m : N
 theorem row_latch_more {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {m : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (ha : AtRowLatch base ra bg bl posA segA L Lq ld sp m s)
     (hlt : m + 1 < Lq) : Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 3 s (AtRow base ra bg bl posA segA L Lq ld sp (m + 1)) := by
   have ⟨hf, hpc, h9, hm⟩ := ha
-  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul⟩ := hs
+  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul, q32⟩ := hs
   have ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30⟩ := hf
   have e9 : (s.getX 9#5 + 1#64).toNat = m + 1 := by
     simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
@@ -470,7 +590,7 @@ theorem row_latch_more {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} 
 theorem row_latch_done {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {m : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (ha : AtRowLatch base ra bg bl posA segA L Lq ld sp m s)
     (hge : m + 1 = Lq) : Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 3 s (fun s' ↦ Frame ra bg bl posA segA L Lq ld sp s' ∧ s'.pc = base + 308#64) := by
   have ⟨hf, hpc, h9, hm⟩ := ha
-  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul⟩ := hs
+  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul, q32⟩ := hs
   have ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30⟩ := hf
   have e9 : (s.getX 9#5 + 1#64).toNat = m + 1 := by
     simp only [BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat,
@@ -505,7 +625,7 @@ theorem row_loop {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} (hs : 
 
 theorem epilogue {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (hf : Frame ra bg bl posA segA L Lq ld sp s) (hpc : s.pc = base + 308#64) :
     Runs (cellAt base) (okAccess bg bl posA segA L Lq ld sp) 2 s (fun s' ↦ s'.pc = ra ∧ s'.sp.toNat = sp) := by
-  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul⟩ := hs
+  have ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul, q32⟩ := hs
   have ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h11, hsp, h30⟩ := hf
   simp only [runs_rules, stepAt, stepInst, instAt_cell, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
     getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, cmp_ge, cmp_lt,
@@ -520,15 +640,18 @@ theorem epilogue {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {s : S
 /-! ## The whole call -/
 
 -- From the cell's first word the run reaches the return address with SP restored, and every access was `okAccess`.
-theorem bias_reaches {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (hpc : s.pc = base + 0#64)
+theorem bias_reaches {base ra : BitVec 64} {bg bl posA segA L Lq ld sp : Nat} {s : State} (hs : Sizes bg bl posA segA L Lq ld sp) (hap : Apart bg bl posA segA L Lq ld sp) (hpc : s.pc = base + 0#64)
     (h0 : (s.getX 0#5).toNat = bg) (h1 : (s.getX 1#5).toNat = bl) (h2 : (s.getX 2#5).toNat = posA)
     (h3 : (s.getX 3#5).toNat = segA) (h4 : (s.getX 4#5).toNat = L) (h5 : (s.getX 5#5).toNat = Lq)
     (h6 : (s.getX 6#5).toNat = ld) (hsp : s.sp.toNat = sp) (h30 : s.getX 30#5 = ra) :
     Reaches (cellAt base) (okAccess bg bl posA segA L Lq ld sp) s (fun s' ↦ s'.pc = ra ∧ s'.sp.toNat = sp) := by
   have ⟨q4, q4le, _⟩ := hs
   refine reaches_runs (prologue hs hpc h0 h1 h2 h3 h4 h5 h6 hsp h30) (fun s₁ h₁ ↦ ?_)
-  refine reaches_trans (copy_loop hs Lq 0 s₁ (by omega) ⟨h₁.1, h₁.2.1, h₁.2.2, by omega⟩) (fun s₂ h₂ ↦ ?_)
-  refine reaches_runs (constants hs h₂.1 h₂.2) (fun s₃ h₃ ↦ ?_)
+  have hcm : CopyM (m₀ := s.mem) posA segA L Lq sp 0 s₁.mem :=
+    ⟨fun k hk ↦ absurd hk (Nat.not_lt_zero k), fun k _ ↦ h₁.1 ▸ ⟨rfl, rfl⟩⟩
+  refine reaches_trans (copy_loop hs hap Lq 0 s₁ (by omega) ⟨hcm, h₁.2.1, h₁.2.2.1, h₁.2.2.2, by omega⟩)
+    (fun s₂ h₂ ↦ ?_)
+  refine reaches_runs (constants hs h₂.2.1 h₂.2.2) (fun s₃ h₃ ↦ ?_)
   refine reaches_trans (row_loop hs Lq 0 s₃ (by omega) h₃) (fun s₄ h₄ ↦ ?_)
   refine reaches_runs (epilogue hs h₄.1 h₄.2) (fun s₅ h₅ ↦ reaches_here h₅)
 
@@ -601,13 +724,26 @@ theorem bias_call (base : BitVec 64) (s₀ : State) (bg bl posA segA L Lq ld sp 
       Returns (cellAt base) s₀ n s₁ log ∧
       footprint bg bl posA segA L Lq ld sp (loaded log) (stored log) s₀.byteAt s₁.byteAt ∧
       returns s₀.xn s₁.xn s₀.dn s₁.dn sp s₁.sp.toNat s₁.pc.toNat := by
-  have ⟨q4, _, q4le, qL, qld, _, _, _, _, _, qbg, qbl, qpos, qseg, qsp, _⟩ := hpre
+  have ⟨q4, qposb, q4le, qL, qld, _, _, _, _, _, qbg, qbl, qpos, qseg, qsp, dgl, _, _, _, _, dsg, dsl, dsp, dss⟩ :=
+    hpre
+  have qsp' : 8 * Lq ≤ sp := qsp
   have qsp64 : sp < 2 ^ 64 := hsp ▸ s₀.sp.isLt
-  have hs : Sizes bg bl posA segA L Lq ld sp := ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, Nat.mul_le_mul_right ld q4le⟩
+  have qmul : 4 * ld ≤ Lq * ld := Nat.mul_le_mul_right ld q4le
+  have q32 : Lq < 2 ^ 32 := Decidable.byContradiction (fun hn ↦ by
+    have hsq : 2 ^ 32 * 2 ^ 32 ≤ Lq * ld := Nat.mul_le_mul (by omega) (by omega)
+    omega)
+  have dsg' : sp - 8 * Lq + 8 * Lq ≤ bg ∨ bg + 4 * (Lq * ld) ≤ sp - 8 * Lq := dsg
+  have dsl' : sp - 8 * Lq + 8 * Lq ≤ bl ∨ bl + 4 * (Lq * ld) ≤ sp - 8 * Lq := dsl
+  have dsp' : sp - 8 * Lq + 8 * Lq ≤ posA ∨ posA + 4 * L ≤ sp - 8 * Lq := dsp
+  have dss' : sp - 8 * Lq + 8 * Lq ≤ segA ∨ segA + 4 * L ≤ sp - 8 * Lq := dss
+  have hs : Sizes bg bl posA segA L Lq ld sp := ⟨q4, q4le, qL, qld, qbg, qbl, qpos, qseg, qsp, qsp64, qmul, q32⟩
+  have hap : Apart bg bl posA segA L Lq ld sp := ⟨dgl, dsg'.elim (fun h ↦ Or.inl (by omega)) Or.inr,
+    dsl'.elim (fun h ↦ Or.inl (by omega)) Or.inr, dsp'.elim (fun h ↦ Or.inl (by omega)) Or.inr,
+    dss'.elim (fun h ↦ Or.inl (by omega)) Or.inr⟩
   have hpc0 : s₀.pc = base + 0#64 := by
     simp only [BitVec.add_zero]
     refine hpc
-  have ⟨n, s₁, log, hrun, hG, hret, hsp1⟩ := bias_reaches hs hpc0 h0 h1 h2 h3 h4 h5 h6 hsp rfl
+  have ⟨n, s₁, log, hrun, hG, hret, hsp1⟩ := bias_reaches hs hap hpc0 h0 h1 h2 h3 h4 h5 h6 hsp rfl
   have hRet : Returns (cellAt base) s₀ n s₁ log := returns_of_run hpc hrun hret (fetch_none_of_far hout)
   refine ⟨n, s₁, log, hRet, ⟨fun a hl ↦ ?_, fun a hl ↦ ?_, fun a hn ↦ ?_⟩, ⟨congrArg BitVec.toNat hret, hsp1,
     fun r h18 h30 ↦ ?_, fun r h8 h15 ↦ congrArg (BitVec.setWidth 64) (run_keepsV (keeps_v r (by omega) h8) hrun)⟩⟩
