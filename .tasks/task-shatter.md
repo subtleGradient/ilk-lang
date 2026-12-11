@@ -14,3 +14,10 @@ The plan is [SHATTER-PLAN.md](../proto/amtflow/SHATTER-PLAN.md): four axioms, el
 Done when the search has stopped by its own rules (a variant passed a holdout gate, or diminishing returns, or a no-go), and the report says what matched, with how many knobs, and what killed each region of the space.
 
 Added 2026-12-11 ([COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md)): the search runs as razors, shapes are collided and not presumed, and every run is replayable.
+
+## User decisions (2026-12-11)
+
+- **Budget:** "As much as it takes to do it right. Let's not cut corners nor tolerate unnecessary wasted effort." No host-day cap. The diminishing-returns rules in [COLLIDER-PLAN](../proto/amtflow/COLLIDER-PLAN.md) still apply, but here they mean change course, not stop.
+- **At a wall:** "Plan to sync with Binyamin as we go. If we try our best to simulate the fluid he describes and don't see the results he expects, then we either did it wrong and need help, or his theory needs work. Feel free to propose tweaks to his theory that would make the simulations work."
+  - Each wall, and each finished stage, produces a short note for Binyamin. The orchestrator shows it to the user before anything is sent. The note says what we simulated, what we expected from his text, what happened, our best guess at whether it is our mistake or his theory, and the question.
+  - A proposed tweak to his theory is labelled PROPOSED, with the derivation, what it changes and what it predicts. It is run as a declared variant beside his version, never in place of it, under the same knob and holdout rules.
