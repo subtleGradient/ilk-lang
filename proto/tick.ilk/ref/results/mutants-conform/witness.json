@@ -1,0 +1,26 @@
+[
+ {
+  "mutant": "M2-step-one-past-R",
+  "real": "HTTP/1.1 404 Not Found",
+  "mutant_server": "HTTP/1.1 200 OK",
+  "witness": true
+ },
+ {
+  "mutant": "M5-cr-at-h-ge-2",
+  "real": "(nothing)",
+  "mutant_server": "HTTP/1.1 200 OK",
+  "witness": true
+ },
+ {
+  "mutant": "S5-count-connected",
+  "real": "counts 00001,00001",
+  "mutant_server": "counts 00002,00002",
+  "witness": true
+ },
+ {
+  "mutant": "R3-count-one-digit-early",
+  "real": "streaming 10000, largest count carried 10000",
+  "mutant_server": "streaming 10000, largest count carried 0",
+  "witness": true
+ }
+]

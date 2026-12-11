@@ -1,7 +1,7 @@
 ---
 id: task-tick-a64
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-tick-laws"]
 ---
 
@@ -14,7 +14,7 @@ Done when `conform` passes on gold and under qemu, the cells are `bounded`, and 
 
 ## Evidence (2026-12-11, lane/tick-a64, Claude Opus 5.5; started 17:01, this entry 17:48)
 
-**Honest status: not done.** Reached: the server exists as listings only, builds to a static ELF with no assembler,
+**Status at 17:48: not done** (superseded by the mutant round below, which closes the task). Reached: the server exists as listings only, builds to a static ELF with no assembler,
 linker or libc, passes conform under qemu, and its three cells are `bounded`. Missing: (1) the blind mutants for the
 three cells (the domains are frozen; the orchestrator writes or commissions them, not this lane); (2) conform on
 renegade is 10/11: `many` misses `Timely` (below), which moves to [task-tick-renegade](task-tick-renegade.md) with a
@@ -83,3 +83,70 @@ note there; (3) gold was not run: the orchestrator named renegade and qemu inste
   phase is in no law, so generator lateness needs the server to arm the timer on whole seconds (task-tick-protocol-sync).
 - **Cost**: 17:01 to 17:48, about 47 minutes wall clock. Generated tokens were not measured (the harness gives no count);
   estimate about 90k.
+
+## Evidence: the 24 blind mutants (2026-12-11, 17:50 to 18:25)
+
+**Status: done**, with two deviations the orchestrator set or accepted: conform ran under qemu (11/11 + cap) and on
+renegade instead of gold, and renegade's one failing check (`many`, `Timely`) is split into
+[task-tick-renegade](task-tick-renegade.md) (note there). Cells `bounded`; size 2608 bytes; RSS recorded above.
+
+- **Provenance.** The orchestrator committed `proto/tick.ilk/blind/<cell>/{BRIEF,mutants}.txt` (beef1e6). The sha256 of
+  each `mutants.txt` equals the value sealed on master (684488b, this file) under the name `mutants.md`: parse
+  `a0ea590a…cab9a`, render `966ed7e5…3e1ca05`, slots `d8d488ad…f63d9`.
+- **Translation** (07cc9f3, committed before any ran): each author's before/after as whole-line edits in
+  `laws/<cell>_bounded.py`; the BRIEF listings are our cells line for line (notes as `//`), and every cited "before"
+  is at its cited line. Anchors were widened only where a line repeats (parse M7: the `mov x8, #2` after `L13`, which is
+  brief line 89; render R7: the first `.float 0.23871006`, the one the author's diff shows). Each mutant reads back
+  canonically with the author's "after" text verbatim and changes exactly the word(s) named; GNU `as` on gold makes the
+  same word for every non-branch "after". Two needed a faithful spelling, not a change: **S4** `ldrb w13, [x0, x10, lsl #2]`
+  does not exist in Arm (GNU as: "invalid shift amount"), so it is the author's own stated fallback (`ldrb w13, [x0, x10]`,
+  x10 stepped by 16); **S6** `strh w11, [x1, xzr]` is a real instruction our table lacks, so it is the word GNU as makes,
+  `.inst 0x783f682b`. None was repaired, replaced or dropped. R7 is a real change (`0x3e747069` "ipt>" to `0x3e74706c`
+  "lpt>", as its author predicted).
+- **Runs.** `ilk check`'s own `\ev` lines (and its empty sizes) and the bounded run: `bounded.run` on cake, results in
+  `laws/<cell>_bounded.result.json`. conform against the real server with the mutated cell built in (`ilk elf`, every
+  other byte identical), all checks but cap, each in its own network namespace under qemu on tosh:
+  `ref/conform_mutants.py --extra=--slow-limit=200`, results in `ref/results/mutants-conform/`. (A first run with
+  conform's 900 s slow limit was stopped: mutants that never serve kept `slow` waiting; a correct server is dropped at
+  94 s.) Wire witnesses for four conform misses: `ref/mutant_witness.py`, each probe against the real server too.
+- **Slots law fix.** The first slots run reported 5 rand catches through an `IndexError` in the checker's failure
+  message (my `\law` gave a 0-d value; a mismatch was real underneath). spec.ilk's slots law now gives shape (1,)
+  (`(tbl[:n, :1] == 2).sum(0)`); slots was re-checked (`sampled`), re-bounded and its mutants re-run: same verdicts, clean.
+
+| mutant | `ilk check` (\ev rand) | bounded | conform (wire) | what catches it / witness |
+|---|---|---|---|---|
+| parse M1 one byte past the buffer | caught | caught (fault) | caught: page, split, limit, drop, many, storm, slow | every read counts one byte more |
+| parse M2 one byte past R | caught | caught | **slips** | witness on the wire: R + 1 bytes cut so bytes R and R + 1 share a read: real `404`, mutant `200 OK`. conform's send lines R up with the server's 4096-byte reads, so the 404 was decided first |
+| parse M3 limit only past R | caught | caught | caught: limit | R unended bytes get no 404 |
+| parse M4 n as 8 bits | caught | caught | caught: limit | split reads past 256 bytes |
+| parse M5 CR at h >= 2 | **slips** | caught (st=0x300, byte 13) | **slips** | witness on the wire: `GET / HTTP/1.1\r\n\r\r\n`: real nothing (pending), mutant `200 OK`. conform has no CR CR LF case |
+| parse M6 CRLF byte order | **slips** | caught (k=14, byte 10) | caught: page and 8 more | every real request gets the 404 |
+| parse M7 over-limit dropped | caught | caught | caught: limit | no 404 at R |
+| parse M8 k >= 16 kept | caught | caught (k=18) | **slips** | inside the cell's contract only: k >= 18 is unreachable from the start state, so harmless in this server |
+| render R1 copy one word short | caught | caught | caught: page and 7 more | trailing `\n\r\n` missing |
+| render R2 time digits late | caught | caught | caught: page and 7 more | |
+| render R3 count one digit early | caught (c=99999) | caught (c=10000) | **slips** (2000 clients) | witness on the wire: 10 000 clients (loadgen): real largest count 10000, mutant 0 |
+| render R4 32-bit divide | caught (t=9999999999) | caught | **slips** | t >= 2^32 (from 2106): inside the contract, not reachable on today's clock |
+| render R5 copy-paste register | caught | caught | caught: page, many, storm, slow | counts 11111 |
+| render R6 chunk size in decimal | caught | caught | caught: page and 7 more | |
+| render R7 float tidied | caught | caught | caught: page and 7 more | `<scrlpt>` |
+| render R8 signed divide | **slips** | caught (t=9999999999999999999) | **slips** | t >= 2^63: inside the Lean law (t : Nat, the register as unsigned) and the bounded domain, outside spec.ilk's `\cap` (t >= 0 as a signed long) and never reached by the server (K-clock). Noted for task-tick-prove-loop/-cells |
+| slots S1 inclusive bound | **slips** | caught (fault past the table) | **slips** | reads one slot past n: a footprint break; in the server slot `hi` is always free and inside the arena, so harmless there |
+| slots S2 one-based counter | caught | caught | caught: page, many | count 0 for one client |
+| slots S3 stride twice | caught | caught (fault) | caught: page, many, storm, slow | |
+| slots S4 byte load of the mode | **slips** | caught (mode 0x102 and the like) | **slips** | inside the contract (any u32 mode); the loop writes only 0, 1, 2, so harmless in this server |
+| slots S5 count connected | caught | caught | **slips** | witness on the wire: one served client and one silent connection: real counts 1, mutant 2 (tickCount). conform never observes a count while a client is half-open |
+| slots S6 half-word store | caught (stale high half) | caught | **slips** | the count's word in the arena has a zero high half (the timer read), so wrong only at 65 536 clients served (shows 0) |
+| slots S7 doubleword store | caught (wrote outside cnt) | caught (fault) | **slips** | zeroes the 4 bytes after the count (the timer buffer's unused half): a footprint break, harmless in this server |
+| slots S8 bound on wrong index | caught | caught | caught: page, many | |
+
+  Totals: **`ilk check` 18/24** (parse 6, render 7, slots 6), **bounded 24/24**, **conform 13/24** (parse 5, render 5,
+  slots 3). Every mutant has a witness inside its cell's contract (the bounded run found one for each). Of the 11
+  conform misses, 4 have a wire witness confirmed here (M2, M5, S5, R3); 7 cannot show on this server's wire: they need
+  states, clocks or mode values the server never produces (M8, R4, R8, S1, S4, S6 short of 65 536 clients, S7).
+- **What this says.** The rand lines are thin: a rand line runs only the product of its enumerated values (19 to 63
+  cases here), so the bounded domains do the work. conform should gain the four wire witnesses (a request cut across
+  the limit at an unaligned read, CR CR LF at a line start, a count read while a client is half-open, and a run past
+  10 000 clients): recorded for whoever next owns conform. The two footprint mutants (S1, S7) and R8 are why
+  task-tick-prove-cells matters: only a proof or the bounded run sees them.
+- **Cost.** Session total about 85 minutes (17:01 to 18:25). Generated tokens: not measured; estimate about 130k in all.
