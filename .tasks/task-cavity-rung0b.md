@@ -1,7 +1,7 @@
 ---
 id: task-cavity-rung0b
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-cavity-rung0a", "task-cavity-prereg"]
 ---
 
