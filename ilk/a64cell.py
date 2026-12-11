@@ -57,6 +57,12 @@ def cell_file(pkg, col: str, tier: str) -> Path:
     return LEAN / "IlkLean" / "A64" / "Cell" / f"{cell_name(pkg, col, tier)}.lean"
 
 
+def file_words(path) -> list:
+    """The words of a generated cell file (the `words` list `lean_file` writes), read back."""
+    body = Path(path).read_text().partition("def words : List (BitVec 32) := [")[2].partition("]")[0]
+    return [int(w, 16) for w in re.findall(r"0x[0-9a-f]{8}", body)]
+
+
 def die(msg: str):
     print(f"a64cell: {msg}", file=sys.stderr)
     sys.exit(2)

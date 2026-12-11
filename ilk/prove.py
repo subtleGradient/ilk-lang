@@ -2,7 +2,7 @@
 result prints what it earns for the cell (labels.py), and with a ledger beside the package the run is recorded there as
 `<pkg>:<col>/<tier>@proof`. Nothing here says "proved" unless a proof about the cell's words earned it.
 
-    ilk.py prove PKG [--col C[,C2]]
+    ilk.py prove PKG [--col C[,C2]] [--fresh]
 
 Files (design: proto/notes/ilk-multifile-design.md §3):
     PKG/laws/<col>.ilk.lean         the column's formal law, agent-written, hardware-neutral, trusted through
@@ -26,6 +26,20 @@ generated file, in this order, and runs `lake env lean` on it from ilk/lean/:
     open <pkg>.<col>                        then PKG/impl/<tier>/<col>.ilk.lean, the proof
     example : <pkg>.<col>.NAME := NAME_proof    one per law, generated here: the proof is checked against the law's
                                             own statement, so a proof that restates a weaker law fails to typecheck.
+
+Proof records (`<pkg>:<col>/<tier>@proof`, in the ledger beside the package; labels.py reads them):
+  * Identity. A record holds a hash of every part the verdict depends on (labels.PROOF_PARTS): the generated text (law,
+    cell words, proof), the ILK Lean library (model, decoder, lemmas), the subset files, the toolchain pin, and this
+    checker. The loader (a64cell.py) is not a part: its output, the words, is. A change to any part voids the record; `ilk status` then names the part.
+  * Reuse. A passing record whose parts are all current is printed as `reused` and Lean is not run (nor needed). --fresh
+    runs it anyway. A package with no ledger beside it keeps no records, so it always runs.
+  * Platform. A proof is about words, so it holds on every platform: a record made on tosh (x86-64, which cannot build
+    the cell) counts for the cell on linux-aarch64 and darwin-arm64. What ties it to a platform's cell is the listing:
+    labels.listing_drift requires the Lean words to equal the committed listing's (any host), and the listing gate in
+    `check` and `build` requires each platform's built words to equal the same listing.
+  * Never a substitute. A proof adds a rung; it replaces no \\ev line, `rand` included, and `ilk build` does not read it.
+    The \\ev run goes through the real toolchain, calling convention and chip, and is judged by the NumPy \\law. The proof
+    assumes the model of the chip and the law's Lean translation. They fail in different ways, and `rand` takes seconds.
 
 Lean errors are mapped back to the file:line they came from. A law file's first line is its status. lean/RATIFY.md
 defines it: `-- status: UNRATIFIED`, or `-- status: RATIFIED procedure v<N> <date> evidence:<16 hex of sha256(MANIFEST)>`,
@@ -87,6 +101,34 @@ def law_check(ns, law):
     return f"example : {ns}.{law} := {law}_proof"
 
 
+def reusable(pkg, col, tier):
+    """The claim of a record that still holds for the current files ("Proof records"), or "" when Lean must run."""
+    import labels
+    ledger = Path(pkg).resolve().parent / "ledger.json"
+    if not ledger.is_file():
+        return ""
+    import json
+    rec = json.loads(ledger.read_text()).get("cells", {}).get(labels.proof_key(pkg, col, tier))
+    if not rec or rec.get("status") != "pass":
+        return ""
+    cur = labels.proof_inputs(pkg, col, tier)
+    if cur is None or cur[0] != rec.get("inputs"):
+        return ""
+    return claim(pkg, col, tier, rec, law_status(pkg, col)[0]) + f"  (checked {rec.get('checked', '?')})"
+
+
+def claim(pkg, col, tier, rec, law_lbl):
+    """What a passing record earns, as one line."""
+    import labels
+    kinds, note = labels.proof_earns(pkg, col, tier, rec)
+    if not kinds:
+        return f"earns: nothing (a proof that proves nothing about the cell: {note}); the cell's label is unchanged"
+    top = "proved" if "proof-functional" in kinds else "footprint-proved"
+    if top == "proved" and not law_lbl.startswith("ratified"):
+        top = f"proved ({law_lbl} law)"
+    return f"earns: {top}"
+
+
 def report(pkg, col, tier, laws, law_lbl, lean_ok):
     """The claim a Lean run earns, as one line, and the ledger record of it (only when a ledger sits beside the package,
     the way ratify does). Lean accepting a proof is not a label: only a proof whose law statements mention the cell's
@@ -105,13 +147,7 @@ def report(pkg, col, tier, laws, law_lbl, lean_ok):
         os.replace(tmp, ledger)
     if not lean_ok:
         return "earns: nothing (the proof did not check)"
-    kinds, note = labels.proof_earns(pkg, col, tier, rec)
-    if not kinds:
-        return f"earns: nothing (a proof that proves nothing about the cell: {note}); the cell's label is unchanged"
-    top = "proved" if "proof-functional" in kinds else "footprint-proved"
-    if top == "proved" and law_lbl != "ratified":
-        top = f"proved ({law_lbl} law)"
-    return f"earns: {top}"
+    return claim(pkg, col, tier, rec, law_lbl)
 
 
 def law_status(pkg, col):
@@ -195,9 +231,9 @@ def remap(msg, gen, segs, base):
     return re.sub(rf"({re.escape(str(gen))}):(\d+):(\d+)", sub, msg)
 
 
-def lib_files():
+def lib_files(lean_dir=LEAN_DIR):
     """ILK's own Lean library: the root module and everything under IlkLean/ (scope `lib`)."""
-    return [LEAN_DIR / "IlkLean.lean"] + sorted((LEAN_DIR / "IlkLean").rglob("*.lean"))
+    return [lean_dir / "IlkLean.lean"] + sorted((lean_dir / "IlkLean").rglob("*.lean"))
 
 
 def proof_sources(pkg, col, tier, proof):
@@ -243,17 +279,32 @@ def listing_gate(pkg, proofs):
     return 0
 
 
-def run(pkg, cols=None, subset_path=None):
-    """`subset_path`: another subset.toml, for tests only (there is deliberately no CLI flag)."""
+def run(pkg, cols=None, subset_path=None, fresh=False):
+    """`subset_path`: another subset.toml, for tests only (there is deliberately no CLI flag). `fresh`: reuse no record."""
+    import labels
     pkg = Path(pkg)
-    lake = find_tool("lake")
-    if not lake:
-        print("ilk prove: Lean not found (PATH or ~/.elan/bin); install elan and the pin in ilk/lean/lean-toolchain",
-              file=sys.stderr)
-        return 2
+    t0 = time.monotonic()
     proofs = proof_files(pkg, cols)
     if not proofs:
         print(f"ilk prove: no impl/<tier>/<col>{EXT} proofs in {pkg}" + (f" for {','.join(cols)}" if cols else ""),
+              file=sys.stderr)
+        return 2
+    drift = [f"{col}/{tier}: {why}" for col, tier, _ in proofs if (why := labels.listing_drift(pkg, col, tier))]
+    if drift:
+        print("ilk prove: refusing: " + "\n".join(drift), file=sys.stderr)
+        return 1
+    total = len(proofs)
+    if not fresh and subset_path is None:
+        for p in list(proofs):
+            if held := reusable(pkg, p[0], p[1]):
+                print(f"  reused  {p[0]}/{p[1]}  {held}")
+                proofs.remove(p)
+    if not proofs:
+        print(f"prove: {total}/{total} reused from the ledger (no input changed; Lean not run) in {time.monotonic() - t0:.2f}s")
+        return 0
+    lake = find_tool("lake")
+    if not lake:
+        print("ilk prove: Lean not found (PATH or ~/.elan/bin); install elan and the pin in ilk/lean/lean-toolchain",
               file=sys.stderr)
         return 2
     if listing_gate(pkg, proofs):

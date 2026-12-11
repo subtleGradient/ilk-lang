@@ -13,8 +13,9 @@ labels.toml, the one source):
     matches the files earns nothing above `built`. A record from another platform is shown as recorded and marked
     `unverified here` (the hash depends on the platform's build identity, which this host cannot reproduce).
   * Proof records live in the ledger as `<pkg>:<col>/<tier>@proof` (written by `ilk prove` when a ledger sits beside
-    the package) and hold: inputs (sha256 of the generated Lean file), per law whether its statement mentions the
-    cell's words, and the law's label then. A proved `law_<tier>` (laws/<col>.<tier>.ilk.lean, RATIFY.md v2) earns the
+    the package) and hold: inputs (one sha256 per part of everything the verdict depends on: PROOF_PARTS), per law
+    whether its statement mentions the cell's words, and the law's label then (history; the label shown is recomputed).
+    The rules for a record are in prove.py's docstring, "Proof records". A proved `law_<tier>` (laws/<col>.<tier>.ilk.lean, RATIFY.md v2) earns the
     rung of each shape its statement applies, if it also says the run returns. Otherwise only the laws named `footprint` and `functional` can earn
     `footprint-proved` / `proved`, and only when they mention the cell's words. A proof that restates the reference
     on a small input (a placeholder) earns nothing.
@@ -119,12 +120,53 @@ def cell_words(pkg, col, tier) -> list:
 
 # ------------------------------------------------------------------------------------------------- proofs
 
+# What a proof verdict depends on, part by part; a record holds one hash for each, so a stale one can name the part.
+PROOF_PARTS = {
+    "text": "the law, the cell's words or the proof",            # the generated file prove.assemble builds
+    "library": "the ILK Lean library (model, decoder, lemmas)",  # what `import IlkLean` means; Cell/ files are in `text`
+    "subset": "the subset (subset.toml, SUBSET.md, ADMISSIONS.md)",
+    "toolchain": "the Lean toolchain pin",
+    "gate": "the checker (prove.py, subset_gate.py)",
+}
+
 def proof_key(pkg, col, tier) -> str:
     return f"{Path(pkg).name.removesuffix('.ilk')}:{col}/{tier}@proof"
 
 
+def shared_inputs(lean_dir=None) -> dict:
+    """The parts of a proof's identity that every proof shares: hashes of files, by path under ilk/."""
+    import prove
+    lean = Path(lean_dir or prove.LEAN_DIR)
+    cells = lean / "IlkLean" / "A64" / "Cell"
+    groups = {"library": [lean / "lakefile.toml"] + [f for f in prove.lib_files(lean) if cells not in f.parents],
+              "subset": [lean / n for n in ("subset.toml", "SUBSET.md", "ADMISSIONS.md")],
+              "toolchain": [lean / "lean-toolchain"],
+              "gate": [HERE / "prove.py", HERE / "subset_gate.py"]}
+    return {part: sha("".join(f"{f.name if part == 'gate' else f.relative_to(lean)}\0{sha(f.read_bytes())}\n" for f in files))
+            for part, files in groups.items()}
+
+
+def listing_drift(pkg, col, tier) -> str:
+    """Why the proof's words are not the committed listing's, or "". The listing gate ties the listing to the words each
+    platform builds; this ties the Lean words to the listing, on any host. No listing or no Lean words: nothing to say."""
+    import a64cell
+    import mcgate
+    mclist = mcgate.mclist
+    words = a64cell.cell_file(pkg, col, tier)
+    if tier not in mclist.TIER_ISA or not words.is_file():
+        return ""
+    lst = Path(pkg) / "impl" / tier / f"{col}.ilk.{mclist.TIER_ISA[tier]}.htm"
+    if not lst.is_file():
+        return ""
+    try:
+        same = list(mclist.words_of(lst)) == a64cell.file_words(words)
+    except mclist.ListingError as ex:
+        return str(ex)
+    return "" if same else f"{words.name} does not hold the words of {lst.name}: regenerate it with ilk/a64cell.py"
+
+
 def proof_inputs(pkg, col, tier, proof=None):
-    """(sha256 of the generated Lean text, laws mention-map) for the current files, or None when it cannot be built."""
+    """({part: sha256} over PROOF_PARTS, laws mention-map) for the current files, or None when it cannot be built."""
     import prove
     pkg = Path(pkg)
     proof = proof or pkg / "impl" / tier / f"{col}{prove.EXT}"
@@ -136,7 +178,16 @@ def proof_inputs(pkg, col, tier, proof=None):
     bodies = proof_bodies(pkg, col, tier)
     words = cell_words(pkg, col, tier)
     about = {law: about_cell(bodies.get(law, ""), prove.law_check(ns, law), words) for law in laws}
-    return sha(text), about
+    return {"text": sha(text), **shared_inputs()}, about
+
+
+def statement_kinds(pkg, col, tier, about: dict) -> list:
+    """The evidence kinds the current law statements earn once proved (labels.toml, "proof-*" and "law_<tier>")."""
+    earns = [k for k, law in (("proof-footprint", FOOTPRINT_LAW), ("proof-functional", FUNCTIONAL_LAW)) if about.get(law)]
+    tier_law = f"law_{tier}"
+    if about.get(tier_law):
+        earns += [k for k in tier_law_kinds(proof_bodies(pkg, col, tier).get(tier_law, "")) if k not in earns]
+    return earns
 
 
 def proof_record(pkg, col, tier, law_lbl, lean_ok: bool):
@@ -145,12 +196,7 @@ def proof_record(pkg, col, tier, law_lbl, lean_ok: bool):
     if cur is None:
         return None
     inputs, about = cur
-    earns = []
-    if lean_ok:
-        earns = [k for k, law in (("proof-footprint", FOOTPRINT_LAW), ("proof-functional", FUNCTIONAL_LAW)) if about.get(law)]
-        tier_law = f"law_{tier}"
-        if about.get(tier_law):
-            earns += [k for k in tier_law_kinds(proof_bodies(pkg, col, tier).get(tier_law, "")) if k not in earns]
+    earns = statement_kinds(pkg, col, tier, about) if lean_ok else []
     return {"status": "pass" if lean_ok else "fail", "inputs": inputs, "laws": {n: {"about_cell": a} for n, a in about.items()},
             "law_label": law_lbl, "earns": earns, "checked": time.strftime("%Y-%m-%d %H:%M")}
 
@@ -160,18 +206,32 @@ def proof_earns(pkg, col, tier, rec):
     if not rec:
         return set(), "no proof run"
     cur = proof_inputs(pkg, col, tier)
-    if cur is None or cur[0] != rec.get("inputs"):
-        return set(), "proof record is for other files than the current ones: run ilk prove"
+    if cur is None:
+        return set(), "the proof cannot be assembled from the current files"
+    was = rec.get("inputs")
+    if cur[0] != was:
+        changed = [PROOF_PARTS[p] for p in PROOF_PARTS if not isinstance(was, dict) or was.get(p) != cur[0][p]]
+        return set(), f"proof record is for other files than the current ones (changed: {'; '.join(changed)}): run ilk prove"
     if rec.get("status") != "pass":
         return set(), "the last proof run failed"
-    if not rec.get("earns"):
-        about = rec.get("laws", {})
+    drift = listing_drift(pkg, col, tier)
+    if drift:
+        return set(), drift
+    kinds = statement_kinds(pkg, col, tier, cur[1])       # by today's rule, not the one in force when it was recorded
+    if not kinds:
+        about = cur[1]
         why = ("no law statement mentions the cell's words (a placeholder restating the reference)"
-               if not any(v.get("about_cell") for v in about.values()) else
+               if not any(about.values()) else
                f"only laws named {FOOTPRINT_LAW} and {FUNCTIONAL_LAW}, or a law_<tier> that says the run returns "
                f"(∃ … Returns) and applies one of those shapes, can earn a rung, and none is proved here")
         return set(), why
-    return set(rec["earns"]), ""
+    return set(kinds), ""
+
+
+def current_law_label(pkg, col) -> str:
+    """The law's label now. A record's own `law_label` is from the day of the proof: a ratification can lapse since."""
+    import prove
+    return prove.law_status(pkg, col)[0]
 
 
 # ------------------------------------------------------------------------------------------------- the label
@@ -198,7 +258,7 @@ def earn_cell(rec, cur_hash, proof_kinds=(), law_lbl="draft", verified=True, lad
     have |= set(proof_kinds)
     earned = [lab for lab in order if rungs[lab] in have]
     top = earned[-1] if earned else "none"
-    if top == "proved" and law_lbl != "ratified":
+    if top == "proved" and not law_lbl.startswith("ratified"):     # `ratified vN`
         top = f"proved ({law_lbl} law)"
     missing = [lab for lab in order if lab not in earned]
     return top, missing, note
@@ -257,7 +317,7 @@ def cell_lines(ilk, prog, led):
                     if (sp := split_key(k)) and sp[0] == c.pkg and sp[1] == c.name and sp[2] == tier and sp[3] != "ratify"
                     and sp[3] != "proof"}
             pk = proof_earns(prog.path, c.name, tier, led["cells"].get(proof_key(prog.path, c.name, tier)))
-            law_lbl = (led["cells"].get(proof_key(prog.path, c.name, tier)) or {}).get("law_label", "draft")
+            law_lbl = current_law_label(prog.path, c.name) if pk[0] else "draft"
             if not recs:
                 top, missing, note = earn_cell(None, None, pk[0], law_lbl)
                 out.append((f"{c.pkg}:{c.name}/{tier}@-", describe(top, missing, note), c.name, tier))
