@@ -1,0 +1,45 @@
+---
+id: task-ems-fit
+level: low
+status: in-progress
+blocked_by: []
+---
+
+# Find out whether Energy Minimization Search (EMS) helps anything we already do
+
+The user (2026-12-10) pointed at [EMS](https://github.com/energy-based-model/ems) (Rodriguez, Kim, Guo and Du,
+[arXiv:2612.07853](https://arxiv.org/abs/2612.07853), code at `7fc2dc1`) and asked whether it is useful for our
+experiments. EMS trains one energy that does not depend on a noise level (Equilibrium Matching, plus optional
+contrastive supervision), sums it over local pieces of a bigger problem, and solves by gradient descent from many
+random starts, keeping the lowest energy.
+
+Two tests, both with the control the paper leaves out:
+
+1. **Is the learned energy needed?** Reproduce 8-Queens with the authors' code. Compare with a hand-written energy
+   under the same search, and with a plain classical solver.
+2. **α-centre seeds.** The one place here with EMS's shape: learn from small instances (4–8 α), compose to larger
+   ones, and check with a trusted but expensive energy (Binyamin's M05). An earlier lane tried a *noise-conditioned*
+   learned energy (`nuclear/anytime/diffseed.py`; its report is `nuclear/anytime/diffseed.md` at `b1858c9` on
+   `lane/nuclear`). It lost to screening the same number of ordinary seeds with no model. EMS's claim is that a
+   single time-invariant landscape does better than a noise-conditioned one, so this is a direct test.
+
+## Plan for test 2, frozen before any run
+
+- **Scope.** Exposed counts only, M05 at `03af72a`. No forecast target (11, 12, 15+ α), no measured value, no
+  lockbox or holdout card.
+- **Split.** Develop on 4–7 α. Test on **8 and 9 α**, opened once, after the method is committed. Each model is
+  trained without the count it is tested on; for 9 α that means 4–8 α only.
+- **Arms**, each allowed 128 M05 energies at Euler order 10 to choose its starts, keeping the lowest 16 that differ
+  by more than 0.15 fm (rms of sorted pair distances):
+  - `ems`: proposals from the learned energy.
+  - `screen`: ordinary v2 seeds 0–127. No model.
+- **Search.** The v3 start (`fastsearch_run.run_start`, mode `warm`) and the frozen pool's fine check, both
+  unchanged, on one host.
+- **Score.** Starts that reach the confirmed basin (the frozen same-basin test against the v3 checkpoint), out of 16
+  per arm per count. Also the cost per hit.
+- **Verdict rule.** EMS *helps* if it has at least 6 more hits than `screen` over the 32 test starts and is not
+  behind at either count. *Hurts* is the mirror image. Anything else is *no demonstrated difference*, which counts
+  against EMS because the screen needs no model.
+
+Done when both tests are scored, the report says where EMS fits and where it doesn't (with the reason for each area
+considered), and any follow-up worth doing is its own task.
