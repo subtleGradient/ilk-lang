@@ -2730,8 +2730,8 @@
    "status": "pass",
    "inputs": {
     "text": "aa42d1597c32ff45e8d5ec211b32e489577535ec77cbb0a04fb37659867c15ba",
-    "library": "04a1b5fe05d714f33a4bbaa6e15ddd3fe453f5dc9fe8a1459bf16a5d88b38a01",
-    "subset": "eaac2e0b291282eb66455a69a5393431be450cbacd6346c841d7a4139a4ef1b6",
+    "library": "19bab05afc2493ad101fe6c8f163b1d5e18393ac114af4687ae2c13ffcf0120b",
+    "subset": "342cc388e3a298d1ccd2c1429ba65645fc34a1a0f90567aeb0667337322363b3",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
    },
@@ -2748,14 +2748,14 @@
     "proof-footprint",
     "proof-functional"
    ],
-   "checked": "2026-12-11 03:02"
+   "checked": "2026-12-11 16:52"
   },
   "mayaz:bias/aarch64@proof": {
    "status": "pass",
    "inputs": {
     "text": "12035a7af8ecc0844cf47835e029c2cdab2397a9a017c2e1771742d7419117c2",
-    "library": "04a1b5fe05d714f33a4bbaa6e15ddd3fe453f5dc9fe8a1459bf16a5d88b38a01",
-    "subset": "eaac2e0b291282eb66455a69a5393431be450cbacd6346c841d7a4139a4ef1b6",
+    "library": "19bab05afc2493ad101fe6c8f163b1d5e18393ac114af4687ae2c13ffcf0120b",
+    "subset": "342cc388e3a298d1ccd2c1429ba65645fc34a1a0f90567aeb0667337322363b3",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
    },
@@ -2772,7 +2772,7 @@
     "proof-footprint",
     "proof-functional"
    ],
-   "checked": "2026-12-11 03:02"
+   "checked": "2026-12-11 16:52"
   },
   "hlike:h1s/c99@darwin-arm64": {
    "status": "pass",
@@ -7010,6 +7010,180 @@
    "checked": "2026-12-11 11:15",
    "toolchain": "fb5135f70005",
    "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "tick:loop/aarch64@proof": {
+   "status": "pass",
+   "inputs": {
+    "text": "597742e6021bf0d6b40bc84b1e51fff30a680ba8996743812a1b04ec9ca37f17",
+    "library": "19bab05afc2493ad101fe6c8f163b1d5e18393ac114af4687ae2c13ffcf0120b",
+    "subset": "342cc388e3a298d1ccd2c1429ba65645fc34a1a0f90567aeb0667337322363b3",
+    "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
+    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+   },
+   "laws": {
+    "ex_loop": {
+     "about_cell": false
+    },
+    "ex_echo_rejected": {
+     "about_cell": false
+    },
+    "ex_wait_owing_rejected": {
+     "about_cell": false
+    },
+    "ex_count_rejected": {
+     "about_cell": false
+    },
+    "ex_slow_dropped": {
+     "about_cell": false
+    },
+    "ex_not_found": {
+     "about_cell": false
+    },
+    "ex_no_reason_rejected": {
+     "about_cell": false
+    },
+    "ex_among": {
+     "about_cell": false
+    }
+   },
+   "law_label": "draft",
+   "earns": [],
+   "checked": "2026-12-11 16:51"
+  },
+  "tick:parse/aarch64@proof": {
+   "status": "pass",
+   "inputs": {
+    "text": "c3e4ef184fe8a42bc2e0f97ba7d14bb8d724a994ebd5906ba0f0d0fb99f96414",
+    "library": "19bab05afc2493ad101fe6c8f163b1d5e18393ac114af4687ae2c13ffcf0120b",
+    "subset": "342cc388e3a298d1ccd2c1429ba65645fc34a1a0f90567aeb0667337322363b3",
+    "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
+    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+   },
+   "laws": {
+    "split_any_way": {
+     "about_cell": false
+    },
+    "verdict_range": {
+     "about_cell": false
+    },
+    "ex_served": {
+     "about_cell": false
+    },
+    "ex_served_bare": {
+     "about_cell": false
+    },
+    "ex_bare_cr": {
+     "about_cell": false
+    },
+    "ex_unfinished": {
+     "about_cell": false
+    },
+    "ex_bare_lf": {
+     "about_cell": false
+    },
+    "ex_other_target": {
+     "about_cell": false
+    },
+    "ex_http10": {
+     "about_cell": false
+    },
+    "ex_lower_method": {
+     "about_cell": false
+    },
+    "ex_query": {
+     "about_cell": false
+    },
+    "ex_empty_lines": {
+     "about_cell": false
+    },
+    "ex_pipelined": {
+     "about_cell": false
+    },
+    "ex_after_404": {
+     "about_cell": false
+    },
+    "ex_nothing": {
+     "about_cell": false
+    },
+    "ex_binary": {
+     "about_cell": false
+    }
+   },
+   "law_label": "draft",
+   "earns": [],
+   "checked": "2026-12-11 16:47"
+  },
+  "tick:render/aarch64@proof": {
+   "status": "pass",
+   "inputs": {
+    "text": "a0e2e8ac99c29c3aad22f9a7cc656424d2e77c1752555ad72dddffe3300110d9",
+    "library": "19bab05afc2493ad101fe6c8f163b1d5e18393ac114af4687ae2c13ffcf0120b",
+    "subset": "342cc388e3a298d1ccd2c1429ba65645fc34a1a0f90567aeb0667337322363b3",
+    "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
+    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+   },
+   "laws": {
+    "render_length": {
+     "about_cell": false
+    },
+    "render_chunk": {
+     "about_cell": false
+    },
+    "ex_render": {
+     "about_cell": false
+    },
+    "ex_render_wide": {
+     "about_cell": false
+    },
+    "ex_hex": {
+     "about_cell": false
+    },
+    "ex_head": {
+     "about_cell": false
+    },
+    "ex_not_found": {
+     "about_cell": false
+    }
+   },
+   "law_label": "draft",
+   "earns": [],
+   "checked": "2026-12-11 16:47"
+  },
+  "tick:slots/aarch64@proof": {
+   "status": "pass",
+   "inputs": {
+    "text": "e34e42ae2762a63f2afb00daa0b191c88589d2e8d3554043bc7532916ff7e947",
+    "library": "19bab05afc2493ad101fe6c8f163b1d5e18393ac114af4687ae2c13ffcf0120b",
+    "subset": "342cc388e3a298d1ccd2c1429ba65645fc34a1a0f90567aeb0667337322363b3",
+    "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
+    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+   },
+   "laws": {
+    "ex_slots": {
+     "about_cell": false
+    }
+   },
+   "law_label": "draft",
+   "earns": [],
+   "checked": "2026-12-11 16:47"
+  },
+  "hello:hello/aarch64@proof": {
+   "status": "pass",
+   "inputs": {
+    "text": "aa889a9db0fa548da30f18d12eb280112000c03a73d1a9985d1ef59d0ef70b4f",
+    "library": "19bab05afc2493ad101fe6c8f163b1d5e18393ac114af4687ae2c13ffcf0120b",
+    "subset": "342cc388e3a298d1ccd2c1429ba65645fc34a1a0f90567aeb0667337322363b3",
+    "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
+    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+   },
+   "laws": {
+    "worked_example": {
+     "about_cell": false
+    }
+   },
+   "law_label": "draft",
+   "earns": [],
+   "checked": "2026-12-11 16:52"
   }
  },
  "history": [

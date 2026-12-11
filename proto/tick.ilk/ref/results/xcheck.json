@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-11 16:50:43",
+ "host": "tosh",
+ "lean_seconds": 22.0,
+ "bytes_checked": [
+  "head",
+  "notFoundResponse",
+  "render 0 0",
+  "render 1765480000 3",
+  "render 12345678901 65536",
+  "render 9999999999 99999",
+  "render 1765480123 42"
+ ],
+ "verdicts_checked": 421,
+ "verdicts": {
+  "serve": 4,
+  "pending": 135,
+  "drop": 5,
+  "404": 277
+ },
+ "trace_steps": 87,
+ "scenario_bytes_received": [
+  778,
+  101,
+  0,
+  543,
+  0,
+  684
+ ],
+ "kernelOk": "true",
+ "follows": "true",
+ "first_bad_step": "none",
+ "mutants_rejected": [
+  "count + 1",
+  "page byte changed",
+  "listener closed"
+ ],
+ "ok": true,
+ "problems": []
+}

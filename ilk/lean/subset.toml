@@ -22,7 +22,8 @@ lib = ["import", "namespace", "section", "end", "open", "theorem", "def", "abbre
 [forbidden]                            # rejected wherever they appear (outside comments and strings), in either scope
 tokens = ["sorry", "admit", "axiom", "unsafe", "partial", "opaque", "noncomputable",
             "implemented_by", "extern", "csimp", "native_decide", "bv_decide",
-            "ofReduceBool", "ofReduceNat", "trustCompiler", "Classical"]
+            "ofReduceBool", "ofReduceNat", "trustCompiler", "Classical",
+            "native"]                  # A-0012: `decide +native` is native_decide; the audit's *._native.* also catches it
 commands = ["#*", "run_cmd", "run_tac", "run_elab", "syntax", "macro", "macro_rules", "elab",
             "elab_rules", "notation", "infix", "infixl", "infixr", "prefix", "postfix",
             "declare_syntax_cat", "initialize", "builtin_initialize", "attribute", "deriving"]
@@ -44,6 +45,7 @@ allowed = [
   "split",                     # A-0008  the if/match of an unfolded `exec` (library frame lemmas only)
   "first",                     # A-0009  one script for 34 instruction cases (library frame lemmas only)
   "repeat",                    # A-0010  `split` until none is left (library frame lemmas only)
+  "decide",                    # A-0012  `decide +kernel`: a closed law checked by the kernel evaluating it (worked examples)
 ]
 
 [isa]                                  # AArch64 encodings the model may decode, by Arm's encoding id (lib)

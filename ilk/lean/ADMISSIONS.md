@@ -337,3 +337,27 @@ first floating-point definitions of the model, [IlkLean/A64/Float.lean](IlkLean/
 - **Axioms reported:** none of its own; definitions only. `bias` and `gather` re-proved on the new `State` report
   `propext` and `Quot.sound`, as before.
 - **Supersedes:** none (A-0001 stands; its count of 34 is now 38).
+
+## A-0012 2026-12-11 admit tactic `decide` (both)
+
+- **Tier:** single. Admitting agent: Claude Opus 5.5, lane `lane/tick-laws`.
+- **Review:** none (single tier).
+- **Need:** `proto/tick.ilk`, the worked examples that pin its laws byte for byte: `tick:parse` (`ex_served` ... 14
+  laws), `tick:render` (`ex_render`, `ex_head`, ...), `tick:loop` (`ex_loop`, `ex_echo_rejected`, ... 8 laws: whole
+  traces of system calls that the loop law must accept or reject). Each is a closed proposition that is true by
+  evaluation. Written `by refine (?_ : _ = _); decide +kernel` (or `refine ⟨?_, ?_⟩ <;> decide +kernel`).
+- **Pain:** cannot be proved otherwise in the subset. The term `rfl` makes the elaborator evaluate the law (Meta
+  `isDefEq`), which stopped at `maxRecDepth` on every example longer than a few dozen bytes (tosh, 2026-12-11: all of
+  `loop`'s, `ex_head`, and most of `parse`'s), and `set_option maxRecDepth` is not admitted. `decide +kernel` hands the
+  same `Decidable` instance straight to the kernel: all 28 check in about 15 s on tosh. Two 16 KiB examples exceed
+  even the kernel's recursion limit; they became tested shapes (`tick:parse` `Limit`).
+- **Fear:** none for soundness: the kernel checks the evaluation, as it checks every proof. Two ways it could be
+  misused, both closed: `decide +native` is `native_decide` (an axiom per proof, trusting the compiler); the token
+  `native` is now forbidden, and the axiom audit refuses `*._native.*` anyway. And evaluation proves only the closed
+  instance written: an example is evidence about the definitions, not a general law, and the package READMEs say so.
+- **Cheaper alternative tried:** `rfl` and `of_decide_eq_true rfl` (maxRecDepth, as above). Proving general lemmas
+  instead (`render_length` is one, by `simp only` and `omega`): right for laws over all inputs, but a worked example
+  is a specific byte string a reader checks by eye, and the general proof would not show it.
+- **Removal trigger:** no package uses it.
+- **Axioms reported:** none of its own; the tick examples report `propext` (from the definitions) or nothing.
+- **Supersedes:** none.

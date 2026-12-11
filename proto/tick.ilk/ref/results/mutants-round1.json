@@ -1,0 +1,94 @@
+{
+ "date": "2026-12-11 16:46:57",
+ "mutants": [
+  {
+   "mutant": "echo",
+   "law": "no echo (Wire)",
+   "checks": "404,binary",
+   "caught": true,
+   "seconds": 11,
+   "fail_lines": [
+    "FAIL  404        [ex_other_target, ex_http10, ex_lower_method, ex_query, ex_empty_lines, Wire, mustClose (404 sent)] b'GET /favicon.ico HTTP/1.1\\r\\nHos': got b'HTTP/1.1 404 Not Found\\r\\nContent-Type: te', end eof; b'GET / HTTP/1.0\\r\\n\\r\\n': got b'HTTP/1.1 404 Not Found\\r\\nContent-Type: te', end eof; b'get / HTTP/1.1\\r\\n\\r\\n': got b'HTTP/1.1 404 Not Found\\r\\nContent-Type: te', end eof",
+    "FAIL  binary     [classify, Wire, no echo] verdict 2: not a prefix of the 404; echo of request bytes; verdict 2: not a prefix of the 404  verdicts={'404': 81, 'pending': 107, 'serve': 3, 'drop': 9}"
+   ]
+  },
+  {
+   "mutant": "count+1",
+   "law": "tickCount (exact)",
+   "checks": "page",
+   "caught": true,
+   "seconds": 8,
+   "fail_lines": [
+    "FAIL  page       [ex_served, Wire, head, render, render_length, tickCount (exact), period (tested)] counts [2, 2, 2, 2, 2, 2] (one client)  head_ms=0.2 gaps=[1.0, 1.0, 1.0, 1.0, 1.0] clock_skew_s=0"
+   ]
+  },
+  {
+   "mutant": "http1.0",
+   "law": "ex_http10",
+   "checks": "404",
+   "caught": true,
+   "seconds": 6,
+   "fail_lines": [
+    "FAIL  404        [ex_other_target, ex_http10, ex_lower_method, ex_query, ex_empty_lines, Wire, mustClose (404 sent)] b'GET / HTTP/1.0\\r\\n\\r\\n': got b'HTTP/1.1 200 OK\\r\\nContent-Type: text/html', end None"
+   ]
+  },
+  {
+   "mutant": "no-age-out",
+   "law": "mustClose (age A)",
+   "checks": "undecided",
+   "caught": true,
+   "seconds": 11,
+   "fail_lines": [
+    "FAIL  undecided  [ex_unfinished, ex_bare_lf, ex_binary, mustClose (age A), Wire] b'': 0 bytes, closed after None; b'GET / HTTP/1.1\\r\\nHost': 0 bytes, closed after None; b'GET / HTTP/1.1\\n\\n': 0 bytes, closed after None; b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00': 0 bytes, closed after None; b'GET / HTTP/1.1\\r\\nX: a': 0 bytes, closed after None  closed_after_s=[None, None, None, None, None]"
+   ]
+  },
+  {
+   "mutant": "first-read-only",
+   "law": "split_any_way",
+   "checks": "split",
+   "caught": true,
+   "seconds": 7,
+   "fail_lines": [
+    "FAIL  split      [split_any_way, SplitInvariant, Wire] 255B sent split differs from head at byte 9; 255B sent split differs from head at byte 9; 255B sent split differs from head at byte 9  connections=293"
+   ]
+  },
+  {
+   "mutant": "leak-on-eof",
+   "law": "mustClose (hung up)",
+   "checks": "many",
+   "caught": false,
+   "seconds": 11,
+   "fail_lines": []
+  },
+  {
+   "mutant": "keep-slow",
+   "law": "mustClose (not taken whole)",
+   "checks": "slow",
+   "caught": true,
+   "seconds": 203,
+   "fail_lines": [
+    "FAIL  slow       [mustClose (not taken whole), never waits for a client, Wire] the slow client was not dropped within 200.0 s  dropped_after_s=None updates_seen=199 max_gap_s=1.0 client_rcvbuf=2304"
+   ]
+  },
+  {
+   "mutant": "blocking-send",
+   "law": "never waits for a client",
+   "checks": "slow",
+   "caught": true,
+   "seconds": 203,
+   "fail_lines": [
+    "FAIL  slow       [mustClose (not taken whole), never waits for a client, Wire] the slow client was not dropped within 200.0 s  dropped_after_s=None updates_seen=91 max_gap_s=1.0 client_rcvbuf=2304"
+   ]
+  },
+  {
+   "mutant": "no-cap",
+   "law": "AtMostN",
+   "checks": "cap",
+   "caught": true,
+   "seconds": 9,
+   "fail_lines": [
+    "FAIL  cap        [AtMostN, overCap, tickCount (exact)] client 101: 590 bytes, end None; count 101, want 100"
+   ]
+  }
+ ]
+}
