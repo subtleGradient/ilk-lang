@@ -12,7 +12,8 @@ run(PKG, COL, domain=, mutants=, port=) does, in order:
   5. write laws/<col>_bounded.result.json, and print the `ilk bounded` command that records it.
 A mutant edits the listing's own lines (an anchor is matched on whole lines and must occur once) and is read back by
 mclist, so it's always a listing somebody could have committed: {name: {"why": text, "edits": [(old, new), ...]}}.
-`expect` in a mutant, (rand, bounded), is what the author predicts; a wrong prediction is printed, not fatal.
+`expect` in a mutant, (rand, bounded), is what the author predicts, if anything; a wrong prediction is printed, not fatal.
+A child's last line of output is its report, so a harness may print progress on stderr before its verdict.
 Exit 0: steps 1, 2 and 4 passed. The mutants measure the evidence; they don't gate it."""
 from __future__ import annotations
 
@@ -88,7 +89,7 @@ def verdict(argv, timeout) -> dict:
     try:
         r = subprocess.run([str(a) for a in argv], capture_output=True, text=True, timeout=timeout)
         how = "" if r.returncode == 0 else (f"killed by signal {-r.returncode}: " if r.returncode < 0 else "")
-        rc, said = r.returncode, (r.stderr.strip().splitlines() or r.stdout.strip().splitlines() or [""])[0]
+        rc, said = r.returncode, (r.stderr.strip().splitlines() or r.stdout.strip().splitlines() or [""])[-1]
     except subprocess.TimeoutExpired:
         rc, how, said = 1, f"no return in {timeout} s", ""
     return {"verdict": "caught" if rc else "slips", "report": (how + said)[:240] if rc else "", "seconds": round(time.time() - t0, 1)}
@@ -114,10 +115,11 @@ def run(pkg, col: str, domain: str, mutants: dict, port=(), timeout=3600) -> int
             row = {"why": m["why"], "edits": [" -> ".join(e).replace("\n", " ⏎ ") for e in m["edits"]],
                    "rand": verdict([sys.executable, __file__, "rand", pkg, col, mlib], 300), "bounded": verdict([mexe], timeout)}
             got = (row["rand"]["verdict"], row["bounded"]["verdict"])
-            row["predicted"] = list(m["expect"])
+            expect = tuple(m.get("expect") or got)
+            row["predicted"] = list(m["expect"]) if m.get("expect") else None
             table[name] = row
             print(f"mutant {name}: \\ev rand {got[0]} ({row['rand']['report'] or 'all equal'}); bounded {got[1]} "
-                  f"({row['bounded']['report'] or 'all equal'})" + ("" if got == tuple(m["expect"]) else f"  PREDICTED {m['expect']}"),
+                  f"({row['bounded']['report'] or 'all equal'})" + ("" if got == expect else f"  PREDICTED {expect}"),
                   flush=True)
         t0 = time.time()
         r = subprocess.run([str(exe)], capture_output=True, text=True)
