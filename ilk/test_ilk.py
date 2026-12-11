@@ -21,6 +21,7 @@ import ilk  # noqa: E402
 from test_labels import Earning, Ladder, PlaceholderProof, Status  # noqa: E402,F401  (honest labels)
 from test_ratify import FullRun, LiveProcedure, TableAndMachinery, WithoutLean  # noqa: E402,F401  (ilk ratify's tests)
 from test_abicall import EmptySizes, SentinelCall  # noqa: E402,F401  (how check calls a cell)
+from test_checks import Commands, Trace, Versions  # noqa: E402,F401  (what an edit to the tool voids)
 
 SPEC = """\
 @generator   test
@@ -240,7 +241,7 @@ class Hooks(unittest.TestCase):
         self.addCleanup(self.forget)
 
     def forget(self):
-        for k in [k for k in ilk._ONCE if isinstance(k, tuple) and k[0] in ("hooks", "checker")]:
+        for k in [k for k in ilk._ONCE if isinstance(k, tuple) and k[0] in ("hooks", "law")]:
             del ilk._ONCE[k]
 
     def leaf_hash(self):

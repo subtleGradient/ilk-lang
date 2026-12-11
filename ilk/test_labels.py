@@ -55,10 +55,12 @@ class Ladder(unittest.TestCase):
 
 
 class Earning(unittest.TestCase):
-    REC = {"status": "pass", "hash": "h1", "evidence": ["rand 16: L ∈ {1}  [6 cases]"]}
+    NOW = {"rand": "r1", "empty": "e1"}                     # the checks the cell needs, at their versions now
+    REC = {"status": "pass", "hash": "h1", "checks": NOW, "evidence": ["rand 16: L ∈ {1}  [6 cases]"]}
+    B = {"version": "b1", "harness": "x"}
 
     def test_highest_and_missing(self):
-        top, missing, note = labels.earn_cell(self.REC, "h1")
+        top, missing, note = labels.earn_cell(self.REC, "h1", checks=self.NOW)
         self.assertEqual((top, note), ("sampled", ""))
         self.assertEqual(missing, ["swept", "golden", "bounded", "footprint-proved", "proved"])
 
@@ -66,28 +68,60 @@ class Earning(unittest.TestCase):
         self.assertEqual(labels.earn_cell(None, None)[0], "built")
 
     def test_stale_record_earns_nothing(self):
-        top, _m, note = labels.earn_cell(self.REC, "other")
+        top, _m, note = labels.earn_cell(self.REC, "other", checks=self.NOW)
         self.assertEqual(top, "built")
         self.assertIn("older files", note)
 
     def test_failed_record_earns_nothing(self):
-        self.assertEqual(labels.earn_cell({**self.REC, "status": "fail"}, "h1")[0], "built")
+        self.assertEqual(labels.earn_cell({**self.REC, "status": "fail"}, "h1", checks=self.NOW)[0], "built")
 
     def test_bounded_needs_the_current_hash(self):
-        ok = {**self.REC, "bounded": {"status": "pass", "hash": "h1", "count": 5, "domain": "d"}}
-        self.assertEqual(labels.earn_cell(ok, "h1")[0], "bounded")
-        stale = {**self.REC, "bounded": {"status": "pass", "hash": "old", "count": 5, "domain": "d"}}
-        self.assertEqual(labels.earn_cell(stale, "h1")[0], "sampled")
+        entry = {"status": "pass", "hash": "h1", "check": self.B, "count": 5, "domain": "d"}
+
+        def top(**kw):
+            return labels.earn_cell({**self.REC, "bounded": {**entry, **kw}}, "h1", checks=self.NOW, bounded=self.B)[0]
+        self.assertEqual(top(), "bounded")
+        self.assertEqual(top(hash="old"), "sampled")
+        self.assertEqual(top(check={**self.B, "version": "b0"}), "sampled", "the shared harness changed")
+        self.assertEqual(top(check={**self.B, "harness": "y"}), "sampled", "the column's harness changed")
+        self.assertEqual(top(check=None), "sampled")
+
+    def test_a_record_naming_no_checks_earns_nothing(self):
+        for rec in ({k: v for k, v in self.REC.items() if k != "checks"}, {**self.REC, "checks": {}}):
+            for verified in (True, False):
+                top, _m, note = labels.earn_cell(rec, "h1", checks=self.NOW, verified=verified)
+                self.assertEqual(top, "built")
+                self.assertIn("names no checks", note)
+        self.assertEqual(labels.earn_cell(self.REC, "h1")[0], "built", "a caller that can't say what is current")
+
+    def test_a_new_check_is_missing_and_voids_nothing(self):
+        was = labels.earn_cell(self.REC, "h1", checks=self.NOW)
+        now = labels.earn_cell(self.REC, "h1", checks={**self.NOW, "dummy": "d1"})
+        self.assertEqual((now[0], now[2]), (was[0], was[2]))
+        self.assertEqual(now[1], was[1] + ["check dummy (not run)"])
+
+    def test_a_changed_check_voids_what_rested_on_it(self):
+        rec = {**self.REC, "checks": {**self.NOW, "exh": "x1"}, "evidence": [*self.REC["evidence"], "exh f32 finite: all"]}
+        now = {**self.NOW, "exh": "x1"}
+        self.assertEqual(labels.earn_cell(rec, "h1", checks=now)[0], "swept")
+        for verified in (True, False):                          # versions are the same on every host
+            top, missing, _ = labels.earn_cell(rec, "h1", checks={**now, "exh": "x2"}, verified=verified)
+            self.assertEqual(top, "sampled")
+            self.assertIn("swept", missing)
+            self.assertIn("check exh (changed since its run)", missing)
+        top, missing, _ = labels.earn_cell(rec, "h1", checks={**now, "rand": "r2"})
+        self.assertEqual(top, "swept")                          # the sweep still stands; the drawn cases don't
+        self.assertIn("sampled", missing)
 
     def test_proved_against_an_unratified_law_says_so(self):
-        top = labels.earn_cell(self.REC, "h1", {"proof-footprint", "proof-functional"}, "draft")[0]
+        top = labels.earn_cell(self.REC, "h1", {"proof-footprint", "proof-functional"}, "draft", checks=self.NOW)[0]
         self.assertEqual(top, "proved (draft law)")
         self.assertEqual(labels.earn_cell(self.REC, "h1", {"proof-functional"}, "ratified v1".split()[0])[0], "proved")
         self.assertEqual(labels.earn_cell(self.REC, "h1", {"proof-functional"}, "ratified v2")[0], "proved")
         self.assertEqual(labels.earn_cell(self.REC, "h1", {"proof-footprint"})[0], "footprint-proved")
 
     def test_other_platform_is_marked_unverified(self):
-        top, _m, note = labels.earn_cell(self.REC, None, verified=False)
+        top, _m, note = labels.earn_cell(self.REC, None, verified=False, checks=self.NOW)
         self.assertEqual(top, "sampled")
         self.assertIn("unverified", note)
 
@@ -103,7 +137,8 @@ class PlaceholderProof(unittest.TestCase):
             kinds, note = labels.proof_earns(pkg, "f", "aarch64", rec)
             self.assertEqual(kinds, set())
             self.assertIn("placeholder", note)
-            top = labels.earn_cell({"status": "pass", "hash": "h", "evidence": ["rand 1: x"]}, "h", kinds)[0]
+            top = labels.earn_cell({"status": "pass", "hash": "h", "checks": {"rand": "r"}, "evidence": ["rand 1: x"]}, "h", kinds,
+                                   checks={"rand": "r"})[0]
             self.assertEqual(top, "sampled")                  # the cell keeps what it had
 
     def test_a_law_named_functional_that_ignores_the_cell_earns_nothing(self):
@@ -288,9 +323,9 @@ class Status(unittest.TestCase):
         self.assertNotRegex(text, r"(?m)^  mayaz:(?!bias/aarch64@)\S+\s+(footprint-)?proved")
 
     def test_a_bounded_record_shows_as_bounded(self):
-        rec = {"status": "pass", "hash": "h", "evidence": ["rand 1: x"],
-               "bounded": {"status": "pass", "hash": "h", "count": 1000, "domain": "L<=4"}}
-        top, missing, _ = labels.earn_cell(rec, "h")
+        rec = {"status": "pass", "hash": "h", "checks": {"rand": "r"}, "evidence": ["rand 1: x"],
+               "bounded": {"status": "pass", "hash": "h", "check": {"version": "b"}, "count": 1000, "domain": "L<=4"}}
+        top, missing, _ = labels.earn_cell(rec, "h", checks={"rand": "r"}, bounded={"version": "b"})
         self.assertEqual(top, "bounded")
         self.assertEqual(missing[:1], ["swept"])
         self.assertIn("swept", labels.describe(top, missing))
