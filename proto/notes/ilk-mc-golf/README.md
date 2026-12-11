@@ -90,3 +90,21 @@ pass is `sampled`, no more.
 A variant is `variants/<name>.py` (templates per table row; `h1.py` is the smallest example), a card of at most 40
 lines in `cards/<name>.md`, and its name in `VARIANT_NAMES` in `engine.py`. A task is one TOML file, plus a case
 function in `graders.py` when it needs a new behaviour. `selftest` checks both, including every example line on a card.
+
+## Results
+
+### Wave 1 (2026-12-10): Haiku 5.5, 5 variants x 8 tasks x 3 trials
+
+Raw scores: [results/2026-12-10-w1-haiku.jsonl](results/2026-12-10-w1-haiku.jsonl). Made with `run_wave.py`.
+
+- **Every variant solved 24/24**, so success rate says nothing here: the tasks are too easy for this model.
+- **Cost separates them.** Mean output + reasoning tokens per solved task: h2 794, h4 958, h1 983, h3 1115, h0 1270.
+  Extra tokens over h2, 95% bootstrap interval over trials within tasks: h4 +165 [95, 237], h1 +189 [118, 261],
+  h3 +322 [248, 400], h0 +477 [377, 586].
+- The gap is in **writing loops and new code** (sumto, strlen, zero16, max). On small edits (greet, insert) the variants
+  are about level.
+- h3 has the smallest files (1.90 tokens per concept) and costs 40% more to work in. File golf and agent effort pull in
+  opposite directions: the thinking it takes costs more than the characters it saves.
+- **Not settled:** h2 and h4 also have lenient readers, so spelling and leniency are confounded. One model family, three
+  trials. `first try` undercounts: most agents run `./check` once before editing. Agent tokens exclude input (reading).
+- One agent of 120 (h0.twowrites.1) dumped the `.mc/` checker folder; the tasks allow it, the checker should not be there.
