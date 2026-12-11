@@ -302,8 +302,6 @@ class Program:
     tiers: dict = field(default_factory=dict)
     errors: list = field(default_factory=list)
     uses: list = field(default_factory=list)    # the shared packages (Programs) it imports columns from (@uses)
-    files_only: set = field(default_factory=set)   # @uses with no columns: those packages lend only their tiers' _ files
-    machine_code: bool = False                  # no impl/c99/ and every cell a listing (the docstring: machine-code packages)
 
     @property
     def spec(self):
@@ -443,8 +441,6 @@ def imports(prog: Program, uses: list, tighten: list, stack: tuple):
             continue
         other = parse(where, stack)
         prog.uses.append(other)
-        if len(words) == 1:                    # no columns: only its tiers' shared files, in tiers this package has
-            prog.files_only.add(other.path)
         prog.errors += [f"{words[0]}: {e}" for e in align(other)]
         for name in words[1:]:
             src = next((c for c in other.columns if c.name == name), None)
@@ -497,8 +493,8 @@ def discover(prog: Program):
     shared: dict = {}                          # tier -> the shared packages' Tiers of that name
     for other in prog.uses:
         for t, T in other.tiers.items():
-            if other.path in prog.files_only and not (impl / t).is_dir():
-                continue
+            if not (impl / t).is_dir() and not any(c.origin and c.origin[0] is other for c in prog.columns):
+                continue                       # @uses with no columns: only its tiers' _ files, in tiers this package has
             shared.setdefault(t, []).append(T)
     names = sorted({p.name for p in impl.iterdir() if p.is_dir()} | set(shared))
     for name in names:
@@ -568,9 +564,7 @@ def discover(prog: Program):
                 continue
             by[stem].impls[d.name] = Impl(d.name, [f], "asm", listing=True)
     if BASE not in prog.tiers:
-        cells = [i for c in prog.columns for i in c.impls.values()]
-        if cells and all(i.listing for i in cells) and all(c.impls for c in prog.columns):
-            prog.machine_code = True       # a machine-code package: no impl/c99/, every cell a listing (docstring)
+        if machine_code(prog):         # no impl/c99/, every cell a listing (docstring: machine-code packages)
             prog.tiers[BASE] = Tier(BASE, impl / BASE, "base", [], "", [])
         else:
             prog.errors.append(f"impl/{BASE}: missing (the base tier is required)")
@@ -752,6 +746,13 @@ def checked_tiers(prog: Program) -> list:
     return cpu_chain(prog) + device_tiers(prog)
 
 
+def machine_code(prog: Program) -> bool:
+    """A machine-code package (docstring): no impl/c99/ folder, and every column has cells, all of them listings."""
+    cells = [i for c in prog.columns for i in c.impls.values()]
+    return (not (prog.path / "impl" / BASE).is_dir() and bool(cells) and all(i.listing for i in cells)
+            and all(c.impls for c in prog.columns))
+
+
 def align(prog: Program) -> list[str]:
     errs = list(prog.errors)
     seen = set()
@@ -763,7 +764,7 @@ def align(prog: Program) -> list[str]:
             if t not in c.tiers:
                 errs.append(f"column {c.name} (spec.ilk:{c.line}): missing \\{t}")
         hosted = any(i.kind == "host" for i in c.impls.values())
-        if BASE not in c.impls and not hosted and not prog.machine_code:
+        if BASE not in c.impls and not hosted and not machine_code(prog):
             errs.append(f"column {c.name}: no impl/{BASE}/{c.name}.c (the base tier is complete; only a device "
                         f"tier's host code may stand without it)")
     return errs
