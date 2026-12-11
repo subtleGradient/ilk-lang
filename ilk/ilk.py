@@ -95,8 +95,9 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
   ilk.py prove   PKG [--col C]        run Lean on laws/<col>.ilk.lean + impl/<tier>/<col>.ilk.lean (ilk/lean library); records the proof in the ledger beside the package
   ilk.py status  PKG                  the highest label each cell, proof and law has earned, and what is missing; reads only (ilk/labels.toml)
   ilk.py bounded PKG --col C --tier T --domain TEXT --count N --artifact PATH   record `bounded` evidence (labels.py)
-  ilk.py ratify  PKG --col C[,C2]     run the machine gates of lean/RATIFY.md on laws/<col>.ilk.lean, check the agent artifacts in
-                                      laws/<col>.ratify/, record <pkg>:<col>/law@ratify; on a pass write MANIFEST and the status line
+  ilk.py ratify  PKG --col C[,C2]     run each gate of lean/RATIFY.md that has its artifacts in laws/<col>.ratify/ on the law
+                                      (laws/<col>.ilk.lean and laws/<col>.<T>.ilk.lean), record <pkg>:<col>/law@ratify and the label
+                                      earned (cross-checked: G1+G3); on a full pass write MANIFEST and the status line
   ilk.py cap     PKG                  static cage lint of every CPU-tier assembly cell (objdump; AArch64, x86-64)
   ilk.py bud     PKG                  measure every \\bud workload warm; compare with the budget
   ilk.py profile PKG ID...            a lens: time every bound cell inside real decisions (golden item ids)

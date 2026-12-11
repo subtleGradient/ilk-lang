@@ -69,7 +69,7 @@ evidence = "typechecks"
 
 [[law]]
 label = "cross-checked"
-standard = "agrees with the executable reference: gate G3 passed for exactly the current inputs."
+standard = "provenance holds and the law agrees with the executable reference: gates G1 and G3 passed for exactly the current inputs (each gate needs only its own artifacts; the others are listed as missing)."
 evidence = "G3"
 
 [[law]]

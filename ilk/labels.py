@@ -267,7 +267,8 @@ def run_status(path, out=None) -> int:
         kinds, note = proof_earns(pkg, col, tier, rec)
         shown = "earns " + ", ".join(sorted(kinds)) if kinds else "earns nothing" + (f" ({note})" if note else "")
         print(f"  {col}/{tier:10s} {'lean ' + rec.get('status', '?') if rec else 'not run'} · {shown}", file=out)
-    laws = sorted(f for f in (pkg / "laws").glob("*" + prove.EXT) if not f.name.startswith("_")) if (pkg / "laws").is_dir() else []
+    laws = sorted(f for f in (pkg / "laws").glob("*" + prove.EXT)       # <col>.<tier>.ilk.lean is part of <col>'s law
+                  if not f.name.startswith("_") and "." not in f.name[:-len(prove.EXT)]) if (pkg / "laws").is_dir() else []
     if laws:
         print("laws:", file=out)
     for f in laws:

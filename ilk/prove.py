@@ -18,6 +18,8 @@ generated file, in this order, and runs `lake env lean` on it from ilk/lean/:
     PKG/laws/_*.ilk.lean
     namespace <pkg>.<col> ... end           PKG/laws/<col>.ilk.lean
     cell_hook(...)                          the cell's words (ilk/a64cell.py's generated file), if it has any
+    namespace <pkg>.<col> ... end           PKG/laws/<col>.<tier>.ilk.lean, if any: `law_<tier>`, the only law text
+                                            that names a machine model (lean/RATIFY.md), so it follows the words
     PKG/impl/<tier>/_*.ilk.lean
     open <pkg>.<col>                        then PKG/impl/<tier>/<col>.ilk.lean, the proof
     example : <pkg>.<col>.NAME := NAME_proof    one per law, generated here: the proof is checked against the law's
@@ -76,6 +78,13 @@ def cell_hook(pkg, col, tier):
     import a64cell
     f = a64cell.cell_file(pkg, col, tier)
     return f.read_text() if f.is_file() else ""
+
+
+def tier_law(pkg, col, tier):
+    """PKG/laws/<col>.<tier>.ilk.lean: the statement a proof of this tier's cell proves (`law_<tier>`, RATIFY.md), or
+    None. It is part of the column's law (ratified with it; its status line, if any, is ignored here)."""
+    f = Path(pkg) / "laws" / f"{col}.{tier}{EXT}"
+    return f if f.is_file() else None
 
 
 def law_check(ns, law):
@@ -152,6 +161,13 @@ def assemble(pkg, col, tier, proof):
     put(law_text, law_path)
     out.append(f"end {ns}")
     put(cell_hook(pkg, col, tier))
+    tl = tier_law(pkg, col, tier)
+    if tl is not None:
+        tl_text = tl.read_text()
+        out.append(f"namespace {ns}")
+        put(tl_text, tl)
+        out.append(f"end {ns}")
+        laws += [n for n in LAW_DEF.findall(tl_text) if n not in laws]
     for f in sorted((pkg / "impl" / tier).glob("_*" + EXT)):
         put(f.read_text(), f)
     out.append(f"open {ns}")
@@ -185,6 +201,7 @@ def proof_sources(pkg, col, tier, proof):
     """Every package file that `assemble` splices into the generated file for this proof."""
     pkg = Path(pkg)
     return (sorted((pkg / "laws").glob("_*" + EXT)) + [pkg / "laws" / f"{col}{EXT}"]
+            + [f for f in [tier_law(pkg, col, tier)] if f is not None]
             + sorted((pkg / "impl" / tier).glob("_*" + EXT)) + [Path(proof)])
 
 

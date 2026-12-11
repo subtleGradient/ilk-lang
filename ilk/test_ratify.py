@@ -1,13 +1,17 @@
-"""Tests of `ilk ratify` on a small synthetic package (fixture built here: nothing of Mayaz). Stdlib only.
-The refusals for missing or ill-formed artifacts and for G1 need no Lean; the full run and what depends on it skip where
-Lean is absent (run on tosh). Run with the rest: python3 ilk/test_ilk.py"""
+"""Tests of `ilk ratify` (procedure v2) on a small synthetic package built here (nothing of Mayaz). Stdlib only.
+The fixture runs against the live RATIFY.md, copied beside a ratify.toml with small budgets and a RATIFY-LOG.md that
+gives both files' hashes (so G1's procedure check passes on the copy). Checks that need no Lean run everywhere; the
+rest skip where Lean is absent (run them on tosh). Run with the rest: python3 ilk/test_ilk.py"""
 from __future__ import annotations
 
+import ast
 import contextlib
+import importlib.util
 import io
 import json
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -19,35 +23,59 @@ import ilk  # noqa: E402
 import prove  # noqa: E402
 import ratify  # noqa: E402
 
-# ratify.py implements procedure v1 (ratify.IMPLEMENTS). These tests exercise that mechanism against v1's own files,
-# frozen in ilk/fixtures/ratify-v1/, so a later RATIFY.md does not change what they test. LiveProcedure, at the end,
-# checks what holds of the live files. The swap is for the whole test process (test_ilk imports these classes).
 LIVE_PROCEDURE, LIVE_SETTINGS = ratify.PROCEDURE, ratify.SETTINGS
-ratify.PROCEDURE, ratify.SETTINGS = (HERE / "fixtures" / "ratify-v1" / n for n in ("RATIFY.md", "ratify.toml"))
 
+
+def fake_current(c, key, rec):
+    """The fixture's rank-2 record is not a real cell build: "current" stands for a record at the cell's hash."""
+    return rec.get("hash") == "current", f"{key}: " + ("at its current hash" if rec.get("hash") == "current" else "stale")
+
+
+REAL_CURRENT = ratify.current_record
+ratify.current_record = fake_current
+
+SPEC = """@intent      “a counter that steps” for the fixture
+@source      up.txt (fixture upstream) · missing.bin
+
+== sentence fx
+-- col f: int n · int m
+\\in     “Steps climb by one below nine.” They fall by three from nine on.
+\\law    out = n
+\\cap    n ≤ 20
+"""
 LAW = """-- status: UNRATIFIED
 /-! # Fixture law: a counter that climbs by one below `lim` and falls by three after it. -/
 
---@ lim: a-intent
+--@ lim: m:in.1 said-nine
 def lim : Nat := 9
 
---@ step: a-ref a-intent
+--@ step: m:ref:ref.py m:in.1 m:drafted assume-fall
 def step (x : Nat) : Nat := if x < lim then x + 1 else x - 3
 
---@ pre.1: a-intent
+--@ pre.1: m:spec
 --@ pre.2: assume-bound
 def pre (n : Nat) (m : Nat) : Prop :=
   n ≤ 20 ∧ m < 3
 
---@ law: a-intent up
+--@ law: m:in.1 m:source.1
 def law : Prop := ∀ x, x ≤ 20 → step x ≤ 21
+
+--@ climbs: m:in.1
+def climbs (f : Nat → Nat) : Prop := f 0 = 1 ∧ f 8 = 9
 """
 DRAFT_B = """def lim : Nat := 9
 def step (x : Nat) : Nat := if x ≥ lim then x - 3 else x + 1
 def pre (n : Nat) (m : Nat) : Prop := n ≤ 20 ∧ m < 3
 def law : Prop := ∀ x, x ≤ 20 → step x ≤ 21
 """
-INTENT = "Steps climb by one below nine. They fall by three from nine on.\n"
+REF = "def ref(x):\n    return x + 1 if x < 9 else x - 3\n"
+USER = "# Notes 2026-12-09\n\nNine is the turning point.\n"
+GOLDEN = '''import importlib.util, os, sys
+src = os.environ.get("ILK_REACH_SOURCE") or os.environ["ILK_PKG"] + "/ref.py"
+spec = importlib.util.spec_from_file_location("ref_under_test", src)
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+sys.exit(0 if all(m.ref(x) == x + 1 for x in range(9)) else 1)     # rank 1 only sees x < 9
+'''
 XCHECK = '''import json, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, "%(ilk)s")
@@ -63,10 +91,18 @@ if r.returncode:
     print(r.stdout + r.stderr); sys.exit(2)
 got = json.loads(r.stdout.strip().splitlines()[-1])
 want = [x + 1 if x < 9 else x - 3 for x in range(31)]
-print(json.dumps({"cases": 31}) if got == want else "DIFF"); sys.exit(0 if got == want else 1)
+print(json.dumps({"cases": 31, "scopes": len(sys.argv) - 2}) if got == want else "DIFF"); sys.exit(0 if got == want else 1)
 '''
+CAPTURE = '''import json
+for n, m in ((3, 1), (0, 0), (20, 2)):
+    print(json.dumps({"pred": "pre", "args": f"{n} {m}", "sizes": {"n": n, "m": m}}))
+'''
+REJECT = """theorem reject_climbs_1 : ∃ (f : Nat → Nat), ¬ climbs__c1 f := ⟨fun _ => 0, fun h => Nat.succ_ne_zero 0 (Eq.symm h)⟩
+theorem reject_climbs_2 : ∃ (f : Nat → Nat), ¬ climbs__c2 f := ⟨fun _ => 0, fun h => Nat.succ_ne_zero 8 (Eq.symm h)⟩
+"""
 MODELS = {"a": ("claude-fx", "anthropic"), "b": ("gpt-fx", "openai"), "back": ("gemini-fx", "google"),
           "judge": ("deepseek-fx", "deepseek"), "red": ("mistral-fx", "mistral")}
+GIT = ["git", "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid"]
 
 
 def front(role, session, brief, **extra):
@@ -75,55 +111,70 @@ def front(role, session, brief, **extra):
     return "+++\n" + "".join(f"{k} = {json.dumps(v)}\n" for k, v in kv.items()) + "+++\n"
 
 
-def settings_file(dst):
-    text = (ratify.SETTINGS).read_text()
-    for k, v in (("mutants_min", 4), ("redteam_attacks_min", 3), ("redteam_minutes", 1)):
+def procedure_copy(root, budgets=(("mutants_min", 4), ("redteam_attacks_min", 3), ("redteam_minutes", 1))):
+    """root/RATIFY.md (live), root/ratify.toml (small budgets), root/RATIFY-LOG.md with both hashes for the version."""
+    proc, sett = root / "RATIFY.md", root / "ratify.toml"
+    shutil.copy(LIVE_PROCEDURE, proc)
+    text = LIVE_SETTINGS.read_text()
+    for k, v in budgets:
         text = re.sub(rf"^{k} = \d+", f"{k} = {v}", text, flags=re.M)
-    dst.write_text(text)
-    return dst
+    sett.write_text(text)
+    log_entry(root)
+    return proc, sett
+
+
+def log_entry(root):
+    ver = ratify.load_settings(root / "ratify.toml")["version"]
+    (root / "RATIFY-LOG.md").write_text(
+        f"# log\n\n## v{ver} 2026-12-10\n\n- **Hashes:** [RATIFY.md](RATIFY.md) sha256:`{ratify.sha((root / 'RATIFY.md').read_bytes())}`"
+        f" · [ratify.toml](ratify.toml) sha256:`{ratify.sha((root / 'ratify.toml').read_bytes())}`\n")
+
+
+def survivors_of(src):
+    """The reach mutants of REF that GOLDEN does not kill, computed the way the fixture's author would."""
+    out = []
+    for k, kind, line, col in ratify.py_sites(ast.parse(src)):
+        ns = {}
+        exec(ratify.py_mutant(src, k, kind), ns)    # noqa: S102 - our own fixture source
+        try:
+            ok = all(ns["ref"](x) == x + 1 for x in range(9))
+        except Exception:   # noqa: BLE001
+            ok = False
+        if ok:
+            out.append(f"m:ref:ref.py:{line}:{col}:{kind}")
+    return out
 
 
 class Fixture:
-    """tmp/fx.ilk with a law and a complete, passing set of artifacts, tmp/ledger.json, tmp/ratify.toml."""
+    """tmp/fx.ilk with a v2 law and a complete, passing set of artifacts; tmp/ledger.json; the procedure copy."""
 
-    def __init__(self, law=LAW, scope_extra=(), dead=False):
-        self.dead = dead
+    def __init__(self, law=LAW, budgets=None):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
+        self.proc, self.settings = procedure_copy(self.root, *(() if budgets is None else (budgets,)))
         self.pkg = self.root / "fx.ilk"
         self.d = self.pkg / "laws" / "f.ratify"
         (self.d / "redteam").mkdir(parents=True)
-        self.settings = settings_file(self.root / "ratify.toml")
-        (self.pkg / "laws" / "f.ilk.lean").write_text(law)
-        (self.pkg / "intent.md").write_text(INTENT)
-        (self.pkg / "up.txt").write_text("upstream\n")
-        (self.pkg / "ref.py").write_text("def ref(x): return x + 1 if x < 9 else x - 3\n")
-        sha = ratify.sha
-        (self.d / "anchors.toml").write_text(f"""[drafter]
+        for rel, text in (("spec.ilk", SPEC), ("impl/c99/f.c", "long ilk_f__c99(long n, long m) { return n; }\n"),
+                          ("impl/aarch64/f.s", ".text\n"), ("hooks.py", "from pathlib import Path\n\n\ndef law_sources():\n"
+                          "    return [Path(__file__).parent / 'ref.py']\n"), ("ref.py", REF), ("up.txt", "upstream\n"),
+                          ("notes/2026-12-09-user.md", USER), ("laws/f.ilk.lean", law)):
+            (self.pkg / rel).parent.mkdir(parents=True, exist_ok=True)
+            (self.pkg / rel).write_text(text)
+        subprocess.run(GIT + ["init", "-q", str(self.root)], check=True)
+        subprocess.run(GIT + ["-C", str(self.root), "add", "fx.ilk/notes"], check=True)
+        subprocess.run(GIT + ["-C", str(self.root), "commit", "-qm", "user notes"], check=True)
+        (self.d / "anchors.toml").write_text('''[drafter]
 model = "claude-fx"
 family = "anthropic"
 session = "s-a"
 date = "2026-12-09"
 
 [[anchor]]
-id = "up"
-rank = 1
-path = "up.txt"
-sha256 = "{sha((self.pkg / 'up.txt').read_bytes())}"
-covers = "the whole thing"
-
-[[anchor]]
-id = "a-ref"
-rank = 2
-path = "ref.py"
-sha256 = "{sha((self.pkg / 'ref.py').read_bytes())}"
-
-[[anchor]]
-id = "a-intent"
+id = "said-nine"
 rank = 3
-file = "intent.md"
-quote = "Steps climb by one below nine."
-sha256 = "{sha(INTENT.encode())}"
+quote = "Nine is the turning point."
+said = "notes/2026-12-09-user.md:3"
 
 [[anchor]]
 id = "assume-bound"
@@ -131,24 +182,39 @@ rank = 4
 assume = true
 why = "keeps the second argument small"
 bears = ["G4"]
-""")
-        ledger = {"cells": {"fx:f/c99@linux-x": {"status": "pass"}}, "history": []}
+
+[[anchor]]
+id = "assume-fall"
+rank = 4
+assume = true
+why = "the fall by three from nine on is in ref.py only: rank 1 never sees x >= 9"
+bears = ["G7"]
+''')
+        ledger = {"cells": {"fx:f/c99@linux-x": {"status": "pass", "hash": "current", "evidence": ["golden 1 item"]}},
+                  "history": []}
         (self.root / "ledger.json").write_text(json.dumps(ledger))
-        self.rest(scope_extra)
+        self.rest()
 
     def ctx(self):
-        return ratify.Ctx(self.pkg, "f", ratify.load_settings(self.settings), ratify.gate_table(), ilk)
+        return ratify.Ctx(self.pkg, "f", ratify.load_settings(self.settings), ratify.gate_table(self.proc), ilk,
+                          self.proc, self.settings)
 
-    def rest(self, scope_extra=()):
+    def rest(self):
         c = self.ctx()
         ratify.generate(c)
         brief = ratify.sha(c.file("brief.md").read_bytes())
         d = self.d
-        (d / "scope.toml").write_text('[sets]\nall = ' + json.dumps(list(range(0, 40)) + list(scope_extra))
-                                      + '\n[domain]\nall = [0, 100]\n[rank2]\nledger = ["fx:f/c99@linux-x"]\n')
+        (d / "scope.toml").write_text(
+            "[sets]\nall = " + json.dumps(list(range(40))) + "\nn = " + json.dumps(list(range(22))) + "\nm = [0, 1, 2, 3, 4]\n"
+            '[domain]\nall = [0, 100]\n[sizes]\nn = "n"\nm = "m"\n[rank2]\nledger = ["fx:f/c99@linux-x"]\n')
         (d / "xcheck.py").write_text(XCHECK % {"ilk": str(HERE)})
+        (d / "golden.py").write_text(GOLDEN)
+        (d / "capture.py").write_text(CAPTURE)
+        (d / "reach.toml").write_text('command = "python3 {dir}/golden.py"\n' + "".join(
+            f'\n[[survivor]]\nid = "{s}"\nclause = "step"\n' for s in survivors_of(REF)))
         (d / "pre.toml").write_text('''[capture]
-command = "printf '%s\\\\n' '{\\"pred\\":\\"pre\\",\\"args\\":\\"3 1\\"}'"
+command = "python3 {dir}/capture.py"
+ends = { n = [0, 20], m = [0, 2] }
 
 [[witness]]
 pred = "pre"
@@ -159,16 +225,15 @@ id = "pre.2"
 violates = "3 5"
 breaks = "true"
 ''')
-        (d / "mutants.toml").write_text('''seed = 1
-reference = [%s]
-
-[supersede]
+        (d / "mutants.toml").write_text('''[supersede]
 law = "∀ x : Nat, x < 5 → {W} x = x + 1"
 word = "fun (x : Nat) => x + 1"
-flip = "fun (w : Nat → Nat) (a x : Nat) => if x = a then w x + 1 else w x"
 cells = [0, 1, 2, 3, 4]
-''' % ('"dead"' if self.dead else '"lim", "step"'))
-        (d / "draft-b.ilk.lean").write_text(front("b", "s-b", brief) + DRAFT_B + ("def dead : Nat := 7\n" if self.dead else ""))
+bits = 4
+''')
+        (d / "reject.ilk.lean").write_text(REJECT)
+        (d / "draft-b.ilk.lean").write_text(front("b", "s-b", brief) + DRAFT_B)
+        (d / "scope-b.toml").write_text(front("b", "s-b", brief) + "[sets]\nall = [9, 10, 30]\n")
         (d / "equiv.toml").write_text(front("b", "s-b", brief) + '''[[def]]
 name = "lim"
 method = "scope"
@@ -177,137 +242,249 @@ method = "scope"
 name = "step"
 method = "scope"
 distinguishing = [7]
-settled_by = "a-ref"
-''' + ('[[def]]\nname = "dead"\nmethod = "scope"\n' if self.dead else ""))
-        stripped = ratify.sha(c.file("g6-law-stripped.ilk.lean").read_bytes())
+settled_by = "m:ref:ref.py"
+''')
+        stripped = ratify.sha(c.file("inputs/G6-back/law.ilk.lean").read_bytes())
         (d / "back.md").write_text(front("back", "s-c", brief, input=stripped)
                                    + "The counter goes up by one until it reaches nine, then drops by three.\n")
-        back, sents = ratify.sha((d / "back.md").read_bytes()), ratify.sha((d / "g6-sentences.md").read_bytes())
+        ratify.generate(c)
+        back, sents = ratify.sha((d / "back.md").read_bytes()), ratify.sha((d / "inputs/G6-judge/sentences.md").read_bytes())
         j = f'back = "{back}"\nsentences = "{sents}"\n'
-        j += "".join(f'[[sentence]]\nid = "{i}"\nverdict = "covered"\n' for i, _ in ratify.sentences(c))
-        j += "".join(f'[[clause]]\nname = "{n}"\nverdict = "intended"\n' for n in ratify.parse_law(c.text)["clauses"])
+        j += "".join(f'[[sentence]]\nid = "{i}"\nverdict = "covered"\n' for i, *_x in ratify.sentences(c))
+        j += "".join(f'[[clause]]\nname = "{n}"\nverdict = "intended"\n' for n in c.parsed()["clauses"])
         (d / "judge.toml").write_text(front("judge", "s-d", brief) + j)
         (d / "redteam" / "a1.py").write_text("import sys\nsys.exit(0)\n")
-        (d / "redteam.toml").write_text(front("red", "s-e", brief, minutes=5) + "".join(
-            f'[[attack]]\nid = "a{i}"\ncommand = "python3 {{dir}}/redteam/a1.py"\n' for i in range(3)))
+        classes = ratify.load_settings(self.settings)["attacks"]
+        (d / "redteam.toml").write_text(front("red", "s-e", brief, minutes=5)
+                                        + "# step: the fall by three past nine was attacked under `unwitnessed`\n" + "".join(
+            f'[[attack]]\nid = "a-{k}"\nclass = "{k}"\ncommand = "python3 {{dir}}/redteam/a1.py"\n' for k in classes))
 
-    def edit(self, rel, fn, regen=False):
-        """Edit a file; `regen`: the anchors changed, so rewrite the agent files for the new brief."""
+    def edit(self, rel, fn):
         f = self.pkg / rel
         f.write_text(fn(f.read_text()))
-        if regen:
-            self.rest()
 
     def run(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            rc = ratify.run(self.pkg, ["f"], ilk, self.settings)
+            rc = ratify.run(self.pkg, ["f"], ilk, self.settings, self.proc)
         return rc, out.getvalue()
+
+    def gate(self, gid):
+        """One gate on a fresh context (after generate), as ratify() would run it."""
+        c = self.ctx()
+        ratify.generate(c)
+        return ratify.GATES[gid](c)
 
     def record(self):
         return json.loads((self.root / "ledger.json").read_text())["cells"].get("fx:f/law@ratify")
 
     def status(self):
-        return prove.law_status(self.pkg, "f")
+        return ratify.law_label(self.pkg, "f", ratify.load_settings(self.settings), ratify.gate_table(self.proc),
+                                self.proc, self.settings)
 
 
 def lean_here():
     return bool(prove.find_tool("lake"))
 
 
-class RefusesWithoutLean(unittest.TestCase):
-    """Each missing or ill-formed artifact, and each G1 failure, is refused before anything runs."""
+class Base(unittest.TestCase):
+    def fresh(self, **kw):
+        fx = Fixture(**kw)
+        self.addCleanup(fx.tmp.cleanup)
+        return fx
 
-    def setUp(self):
-        self.fx = Fixture()
-        self.addCleanup(self.fx.tmp.cleanup)
+    def refuses(self, v, needle):
+        self.assertFalse(v.ok, v.notes)
+        self.assertTrue(any(needle in n for n in v.notes), f"{needle!r} not in {v.notes}")
 
-    def refused(self, *needles):
-        rc, out = self.fx.run()
-        self.assertEqual(rc, 1, out)
-        for n in needles:
-            self.assertIn(n, out)
-        rec = self.fx.record()
-        self.assertEqual(rec["status"], "fail")
-        self.assertNotIn("ratified", self.fx.status()[0])
-        self.assertFalse((self.fx.d / "MANIFEST").exists())
-        self.assertEqual((self.fx.pkg / "laws/f.ilk.lean").read_text().splitlines()[0], "-- status: UNRATIFIED")
-        return out
 
-    def test_each_missing_artifact_is_refused(self):
-        names = ["anchors.toml", "draft-b.ilk.lean", "equiv.toml", "scope.toml", "xcheck.py", "pre.toml",
-                 "mutants.toml", "back.md", "judge.toml", "redteam.toml", "redteam/a1.py"]
-        for n in names:
-            with self.subTest(n):
-                fx = Fixture()
-                self.addCleanup(fx.tmp.cleanup)
-                self.fx = fx
-                (fx.d / n).unlink()
-                self.refused(f"missing artifact {n.replace('a1.py', '*.py')}")
+class WithoutLean(Base):
+    """The ladder, artifacts, roles and G1: none of it runs Lean (G1's ex_ laws aside)."""
 
-    def test_missing_front_matter(self):
-        self.fx.edit("laws/f.ratify/back.md", lambda t: t.partition("+++\n")[2].partition("+++\n")[2])
-        self.refused("back.md has no front matter")
+    def test_g1_passes_on_the_fixture(self):
+        fx = self.fresh()
+        v = fx.gate("G1")
+        self.assertEqual(v.state, "pass", v.notes)
+        self.assertTrue(any("m:source.2" in n and "rank 4 here" in n for n in v.notes), v.notes)
 
-    def test_front_matter_lacks_a_key(self):
-        self.fx.edit("laws/f.ratify/judge.toml", lambda t: t.replace('session = "s-d"\n', ""))
-        self.refused("judge.toml front matter lacks session")
+    def test_mandatory_anchors_are_added_by_the_tool(self):
+        fx = self.fresh()
+        c = fx.ctx()
+        ids = {a["id"]: a for a in ratify.mandatory_anchors(c)[0]}
+        self.assertEqual(set(ids), {"m:spec", "m:ref:hooks.py", "m:ref:ref.py", "m:intent.1", "m:in.1", "m:drafted",
+                                    "m:source.1", "m:source.2"})
+        self.assertEqual(ids["m:in.1"]["quote"], "Steps climb by one below nine.")
+        self.assertIn("They fall by three", ids["m:drafted"]["quote"])
+        self.assertEqual((c.rank("m:source.1"), c.rank("m:source.2")), (1, 4))
 
-    def test_declared_family_must_match_the_model(self):
-        self.fx.edit("laws/f.ratify/redteam.toml", lambda t: t.replace('family = "mistral"', 'family = "anthropic"', 1))
-        self.refused("redteam.toml says family anthropic but model mistral-fx is mistral")
+    def test_no_spec_no_mandatory_anchors(self):
+        fx = self.fresh()
+        (fx.pkg / "spec.ilk").write_text(SPEC.replace("-- col f:", "-- col g:"))
+        self.refuses(fx.gate("G1"), "the mandatory anchors cannot be added: spec.ilk has no column f")
+        (fx.pkg / "spec.ilk").unlink()                  # hello-style: no contract; the clauses citing m: now fail
+        v = fx.gate("G1")
+        self.assertIn("no spec.ilk: no mandatory anchors (no contract to cite)", v.notes)
+        self.refuses(v, "cites unknown anchors m:")
 
-    def test_stale_brief(self):
-        self.fx.edit("laws/f.ratify/anchors.toml", lambda t: t.replace("the whole thing", "everything else"))
-        self.refused("written from another brief")
+    def test_drafter_may_not_define_a_mandatory_id(self):
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/anchors.toml", lambda t: t.replace('id = "said-nine"', 'id = "m:spec"'))
+        self.refuses(fx.gate("G1"), "ids starting m: are the tool's")
 
-    def test_families_must_differ(self):
-        self.fx.edit("laws/f.ratify/draft-b.ilk.lean", lambda t: t.replace('"gpt-fx"', '"claude-fx"').replace('"openai"', '"anthropic"'))
-        self.refused("draft B and drafter A are both family anthropic")
-        self.fx.edit("laws/f.ratify/judge.toml", lambda t: t.replace('"deepseek-fx"', '"gemini-fx"').replace('"deepseek"', '"google"'))
-        self.refused("judge and back-translator are both family google")
+    def test_unlisted_model_is_refused(self):
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/anchors.toml", lambda t: t.replace('"claude-fx"', '"mystery-1"'))
+        self.refuses(fx.gate("G1"), "model mystery-1 is not listed")
+        fx2 = self.fresh()
+        fx2.edit("laws/f.ratify/judge.toml", lambda t: t.replace('"deepseek-fx"', '"mystery-1"', 1))
+        v = ratify.check_artifacts(fx2.ctx())["G6"]
+        self.refuses(v, "model mystery-1 is not listed")
 
-    def test_sessions_must_differ(self):
-        self.fx.edit("laws/f.ratify/redteam.toml", lambda t: t.replace("s-e", "s-a"))
-        self.refused("drafter A and red team share session s-a")
+    def test_procedure_hash_must_match_the_log(self):
+        fx = self.fresh()
+        fx.settings.write_text(fx.settings.read_text() + "# touched\n")
+        self.refuses(fx.gate("G1"), "ratify.toml does not match the hash RATIFY-LOG.md gives")
+        log_entry(fx.root)
+        self.assertEqual(fx.gate("G1").state, "pass")
 
-    def test_anchor_hash_mismatch_and_missing_quote(self):
-        self.fx.edit("ref.py", lambda t: t + "# changed\n")
-        self.refused("sha256 of ref.py")
-        self.fx.edit("laws/f.ratify/anchors.toml", lambda t: t.replace("Steps climb by one below nine.", "Not in the file."), regen=True)
-        self.refused("does not occur verbatim")
+    def test_rank3_quote_must_be_committed_dated_and_on_its_line(self):
+        fx = self.fresh()
+        fx.edit("notes/2026-12-09-user.md", lambda t: t + "more\n")
+        self.refuses(fx.gate("G1"), "not committed, or changed since the last commit")
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/anchors.toml", lambda t: t.replace("user.md:3", "user.md:1"))
+        self.refuses(fx.gate("G1"), "the quote's first line is not on that line")
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/anchors.toml", lambda t: t.replace("Nine is the turning point.", "Nine turns."))
+        self.refuses(fx.gate("G1"), "does not occur verbatim")
+        fx = self.fresh()
+        (fx.pkg / "notes/undated.md").write_text(USER.replace("2026-12-09", "someday"))
+        subprocess.run(GIT + ["-C", str(fx.root), "add", "fx.ilk/notes"], check=True)
+        subprocess.run(GIT + ["-C", str(fx.root), "commit", "-qm", "more"], check=True)
+        fx.edit("laws/f.ratify/anchors.toml", lambda t: t.replace("notes/2026-12-09-user.md:3", "notes/undated.md:3"))
+        self.refuses(fx.gate("G1"), "neither the file name nor the line is dated")
 
-    def test_clause_without_citation_and_unknown_anchor(self):
-        self.fx.edit("laws/f.ilk.lean", lambda t: t.replace("--@ lim: a-intent\n", ""))
-        self.refused("clause lim has no `--@ lim: <anchor>` line")
-        self.fx.edit("laws/f.ilk.lean", lambda t: t.replace("def lim", "--@ lim: nope\ndef lim"))
-        self.refused("cites unknown anchors nope")
+    def test_rank3_needs_the_users_words(self):
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/anchors.toml", lambda t: t.replace('said = "notes/2026-12-09-user.md:3"\n', ""))
+        self.refuses(fx.gate("G1"), "a rank-3 anchor is the user's words")
+
+    def test_unreadable_rank1_is_rank4_here(self):
+        fx = self.fresh()
+        fx.edit("laws/f.ilk.lean", lambda t: t.replace("--@ law: m:in.1 m:source.1", "--@ law: m:source.2"))
+        self.assertEqual(ratify.assumption_only(fx.ctx()).get("law"), "cites only rank-4 anchors")
+
+    def test_tier_anchor_only_in_its_tier_clauses(self):
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/anchors.toml", lambda t: t.replace('bears = ["G4"]', 'bears = ["G4"]\ntier = "c99"'))
+        self.refuses(fx.gate("G1"), "cites tier anchor assume-bound, allowed only in pre_c99 and law_c99")
+
+    def test_a_tier_law_needs_an_abi_checklist(self):
+        fx = self.fresh()
+        (fx.pkg / "laws" / "f.c99.ilk.lean").write_text("--@ law_c99: m:spec\ndef law_c99 : Prop := True\n")
+        self.refuses(fx.gate("G1"), "no ABI checklist lists tier c99")
+        self.assertIn("law_c99", fx.ctx().parsed()["clauses"])
 
     def test_assumption_only_clause_must_be_in_its_gate_artifact(self):
-        self.fx.edit("laws/f.ratify/pre.toml", lambda t: t.replace("pre.2", "pre.9"))
-        self.refused("assumption-only clause pre.2 is not in the artifacts of G4")
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/pre.toml", lambda t: t.replace("pre.2", "pre.9"))
+        self.refuses(fx.gate("G1"), "assumption-only clause pre.2 is not in the artifacts of G4")
+        fx = self.fresh()                               # a reference-only clause (reach survivor) too: step bears G7
+        fx.edit("laws/f.ratify/redteam.toml", lambda t: t.replace("# step:", "# the counter:"))
+        self.refuses(fx.gate("G1"), "assumption-only clause step is not in the artifacts of G7")
 
-    def test_tier_anchor_only_in_its_tier_precondition(self):
-        self.fx.edit("laws/f.ratify/anchors.toml", lambda t: t.replace('bears = ["G4"]', 'bears = ["G4"]\ntier = "a64"'), regen=True)
-        self.refused("tier anchor assume-bound, allowed only in pre_a64")
+    def test_brief_has_no_assumptions_and_marks_drafted_prose(self):
+        fx = self.fresh()
+        brief = (fx.d / "brief.md").read_text()
+        self.assertNotIn("assume-bound", brief)
+        self.assertNotRegex(brief, r"\bstep\b")                    # no helper names
+        self.assertIn("## Drafted prose (rank 4", brief)
+        self.assertIn("Nine is the turning point.", brief)
+        self.assertIn("column f(int n; int m)", brief)
+        for p in ("inputs/G2/brief.md", "inputs/G6-back/law.ilk.lean", "inputs/G6-judge/sentences.md",
+                  "inputs/G6-judge/back.md", "inputs/G7/attacks.md"):
+            self.assertTrue((fx.d / p).is_file(), p)
+        self.assertNotIn("--@", (fx.d / "inputs/G6-back/law.ilk.lean").read_text())
+        sents = (fx.d / "inputs/G6-judge/sentences.md").read_text()
+        self.assertIn("[intent m:in.1] Steps climb by one below nine.", sents)
+        self.assertIn("[drafted m:drafted]", sents)
 
-    def test_anchor_may_not_point_into_laws(self):
-        self.fx.edit("laws/f.ratify/anchors.toml", lambda t: t.replace('path = "ref.py"', 'path = "laws/f.ilk.lean"'), regen=True)
-        self.refused("may not point into laws/")
+    def test_same_family_is_recorded_not_passed(self):
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/draft-b.ilk.lean", lambda t: t.replace('"gpt-fx"', '"claude-fx"').replace('"openai"', '"anthropic"'))
+        v = ratify.check_artifacts(fx.ctx())["G2"]
+        self.assertEqual(v.state, "same-family")
+        fx.edit("laws/f.ratify/judge.toml", lambda t: t.replace('"deepseek-fx"', '"gemini-fx"').replace('"deepseek"', '"google"'))
+        self.assertEqual(ratify.check_artifacts(fx.ctx())["G6"].state, "same-family")
 
-    def test_no_upstream_needs_a_second_judge(self):
-        self.fx.edit("laws/f.ratify/anchors.toml", lambda t: re.sub(r'\[\[anchor\]\]\nid = "up".*?\n\n', "", t, flags=re.S), regen=True)
-        self.fx.edit("laws/f.ilk.lean", lambda t: t.replace("a-intent up", "a-intent"))
-        self.refused("missing artifact judge-2.toml")
+    def test_sessions_must_differ(self):
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/redteam.toml", lambda t: t.replace("s-e", "s-a"))
+        self.refuses(ratify.check_artifacts(fx.ctx())["G7"], "drafter A and red team share session s-a")
 
-    def test_gate_unknown_to_the_tool_is_refused(self):
-        gates = self.fx.ctx().gates + [{"id": "G9", "name": "New", "kind": "M", "artifacts": []}]
-        c = ratify.Ctx(self.fx.pkg, "f", ratify.load_settings(self.fx.settings), gates, ilk)
-        if not lean_here():
-            self.skipTest("G9 is only reached after G3-G5 ran (needs Lean)")
-        ok, v = ratify.ratify(c)
-        self.assertFalse(ok)
-        self.assertIn("no such gate", v["G9"].notes[0])
+    def test_each_missing_artifact_is_listed_not_fatal(self):
+        for n in ("draft-b.ilk.lean", "scope-b.toml", "reach.toml", "pre.toml", "reject.ilk.lean", "judge.toml",
+                  "redteam/a1.py"):
+            with self.subTest(n):
+                fx = self.fresh()
+                (fx.d / n).unlink()
+                c = fx.ctx()
+                ratify.generate(c)
+                gate = next(g["id"] for g in c.gates if n.replace("a1.py", "*.py") in g["artifacts"])
+                self.assertEqual(ratify.missing_artifacts(c, gate), [n.replace("a1.py", "*.py")])
+                self.assertNotIn(gate, ratify.check_artifacts(c))
+
+    def test_g7_needs_every_attack_class(self):
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/redteam.toml", lambda t: re.sub(r'\[\[attack\]\]\nid = "a-stride"\n.*?\n.*?\n', "", t))
+        c = fx.ctx()
+        ratify.generate(c)
+        self.refuses(ratify.g7(c), "no attack of class stride")
+        fx.edit("laws/f.ratify/redteam.toml", lambda t: t + '[[attack]]\nid = "x"\nclass = "made-up"\nna = "?"\n')
+        self.refuses(fx.gate("G7"), "class 'made-up' is not in ratify.toml [attacks]")
+
+    def test_g7_an_unreplayed_claim_stands_until_refuted(self):
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/redteam.toml", lambda t: t + '[[attack]]\nid = "c1"\nclass = "extreme"\nclaimed = "n = 0 breaks it"\n')
+        v = fx.gate("G7")
+        self.refuses(v, "attack c1 claims a success it cannot replay")
+        self.assertTrue(v.blocking)
+        self.assertTrue(list((fx.d / "history").glob("G7-*.toml")))
+        fx.edit("laws/f.ratify/redteam.toml", lambda t: t + 'refuted_by = "reject_climbs_1"\n')
+        self.refuses(fx.gate("G7"), "a blocking verdict of")      # history/: same inputs, new artifact: still refused
+
+    def test_g6_verdict_rules(self):
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/judge.toml", lambda t: t.replace('verdict = "covered"', 'verdict = "missing"', 1))
+        v = fx.gate("G6")
+        self.refuses(v, "is missing from the law and no other law covers it")
+        self.assertTrue(v.blocking)
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/judge.toml", lambda t: t.replace('verdict = "covered"', 'verdict = "missing"\nlaw = "elsewhere"', 1))
+        self.assertTrue(fx.gate("G6").ok)
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/judge.toml", lambda t: t.replace('name = "lim"\nverdict = "intended"', 'name = "lim"\nverdict = "assumed"'))
+        self.refuses(fx.gate("G6"), "clause lim is `assumed` but is not assumption-only")
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/judge.toml", lambda t: t.replace('name = "pre.2"\nverdict = "intended"',
+                                                                'name = "pre.2"\nverdict = "assumed"\nanchor = "assume-bound"'))
+        self.assertTrue(fx.gate("G6").ok)
+        fx = self.fresh()
+        c = fx.ctx()
+        drafted = next(i for i, k, *_x in ratify.sentences(c) if k == "drafted")
+        fx.edit("laws/f.ratify/judge.toml", lambda t: t.replace(f'id = "{drafted}"\nverdict = "covered"',
+                                                                f'id = "{drafted}"\nverdict = "contradicted"\noverruled_by = "m:ref:ref.py"'))
+        self.assertTrue(fx.gate("G6").ok)
+
+    def test_ladder_without_lean_runs(self):
+        fx = self.fresh()
+        for n in ("scope.toml", "xcheck.py"):
+            (fx.d / n).unlink()
+        if lean_here():
+            self.skipTest("the run would reach the gates that need Lean")
+        rc, out = fx.run()
+        self.assertIn("G3: missing", out)
+        self.assertIn("G2: not-run", out)
 
 
 class TableAndMachinery(unittest.TestCase):
@@ -315,64 +492,68 @@ class TableAndMachinery(unittest.TestCase):
         gates = ratify.gate_table()
         self.assertEqual([g["id"] for g in gates], [f"G{i}" for i in range(1, 8)])
         self.assertEqual({g["id"] for g in gates if g["kind"] == "A"}, {"G2", "G6", "G7"})
-        self.assertEqual(dict((g["id"], g["artifacts"]) for g in gates)["G7"], ["redteam.toml", "redteam/*.py"])
+        arts = dict((g["id"], g["artifacts"]) for g in gates)
+        self.assertEqual(arts["G7"], ["redteam.toml", "redteam/*.py"])
+        self.assertEqual(arts["G3"], ["scope.toml", "xcheck.py", "reach.toml"])
+        self.assertEqual(arts["G5"], ["mutants.toml", "reject.ilk.lean"])
         self.assertEqual(ratify.procedure_version(), ratify.load_settings()["version"])
 
     def test_clauses_and_conjuncts(self):
         law = ratify.parse_law(LAW)
-        self.assertEqual(law["clauses"], ["lim", "step", "pre.1", "pre.2", "law"])
+        self.assertEqual(law["clauses"], ["lim", "step", "pre.1", "pre.2", "law", "climbs"])
         self.assertEqual(ratify.top_split("a ∧ (b ∧ c) ∧ d"), ["a", "(b ∧ c)", "d"])
 
-    def test_old_status_forms_are_unratified(self):
+    def test_lean_mutants_include_swaps_and_drops(self):
+        text = "def g (x : Nat) : Bool := if x < 3 then x == 1 && x != 2 else true\n"
+        ids = [i for i, _t in ratify.mutants(text, {"g"})]
+        self.assertTrue(any(i.endswith(":swap") for i in ids), ids)
+        self.assertTrue(any(i.endswith(":drop") for i in ids), ids)
+        self.assertTrue(any("&&>||" in i for i in ids), ids)
+        swapped = dict(ratify.mutants(text, {"g"}))[next(i for i in ids if i.endswith(":swap"))]
+        self.assertIn("then true else", " ".join(swapped.split()))
+        law = ratify.law_body(LAW)                       # the else branch stops before the next clause's `--@` lines
+        swapped = dict(ratify.mutants(law, {"step"}))[next(i for i, _t in ratify.mutants(law, {"step"}) if i.endswith(":swap"))]
+        self.assertIn("then x - 3 else x + 1\n", swapped)
+
+    def test_python_mutants(self):
+        src = "def f(a, b):\n    return 1 if a < 2 and b else 0\n"
+        kinds = [k for _n, k, *_x in ratify.py_sites(ast.parse(src))]
+        self.assertTrue({"cmp0", "andor", "drop0", "drop1", "inc", "dec", "swap"} <= set(kinds), kinds)
+        for k, kind, *_x in ratify.py_sites(ast.parse(src)):
+            compile(ratify.py_mutant(src, k, kind), "m", "exec")
+
+    def test_procedure_hashes_from_the_log(self):
+        h = ratify.procedure_hashes(LIVE_PROCEDURE.parent / "RATIFY-LOG.md", ratify.load_settings()["version"])
+        self.assertEqual(set(h), {"RATIFY.md", "ratify.toml"})
+
+    def test_rank2_record_of_another_platform_is_not_verified_here(self):
         fx = Fixture()
-        self.addCleanup(fx.tmp.cleanup)
-        fx.edit("laws/f.ilk.lean", lambda t: t.replace("UNRATIFIED", "RATIFIED 2026-12-09 sha256:0123456789abcdef", 1))
-        self.assertEqual(fx.status(), ("draft", "old status form: run ilk ratify"))
+        try:
+            c = fx.ctx()
+            ok, note = REAL_CURRENT(c, "fx:f/c99@plan9-mips", {"status": "pass"})
+            self.assertIsNone(ok)
+            self.assertIn("another platform", note)
+        finally:
+            fx.tmp.cleanup()
 
     def test_command_is_dispatched(self):
-        fx = Fixture()
-        self.addCleanup(fx.tmp.cleanup)
-        (fx.d / "pre.toml").unlink()
-        with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(ilk.main(["ilk.py", "ratify", str(fx.pkg), "--col", "f"]), 1)
-        self.assertEqual(ilk.main(["ilk.py", "ratify", str(fx.pkg)]), 2)
+        self.assertEqual(ilk.main(["ilk.py", "ratify", "nowhere.ilk"]), 2)
 
 
 class LiveProcedure(unittest.TestCase):
-    """The live RATIFY.md and ratify.toml (not the frozen v1 the other tests use)."""
+    """The live RATIFY.md and ratify.toml."""
 
     def test_version_agrees_and_the_log_has_both_hashes(self):
         ver = ratify.procedure_version(LIVE_PROCEDURE)
         self.assertEqual(ver, ratify.load_settings(LIVE_SETTINGS)["version"])
-        log = (LIVE_PROCEDURE.parent / "RATIFY-LOG.md").read_text()
-        entries = re.findall(r"^## v(\d+)[^\n]*\n(.*?)(?=^## v|\Z)", log, flags=re.M | re.S)
-        last_ver, body = entries[-1]                    # RATIFY.md: every byte change needs an entry with both hashes
-        self.assertEqual(int(last_ver), ver)
+        h = ratify.procedure_hashes(LIVE_PROCEDURE.parent / "RATIFY-LOG.md", ver)
         for f in (LIVE_PROCEDURE, LIVE_SETTINGS):
-            self.assertIn(f"sha256:`{ratify.sha(f.read_bytes())}`", body, f"{f.name} changed without a RATIFY-LOG entry")
-
-    def test_a_procedure_ahead_of_the_tool_is_never_stamped(self):
-        if ratify.procedure_version(LIVE_PROCEDURE) == ratify.IMPLEMENTS:
-            self.skipTest("ratify.py implements the live procedure")
-        fx = Fixture()
-        self.addCleanup(fx.tmp.cleanup)
-        live = fx.root / "live.toml"
-        live.write_text(LIVE_SETTINGS.read_text())
-        frozen, ratify.PROCEDURE = ratify.PROCEDURE, LIVE_PROCEDURE
-        try:
-            out = io.StringIO()
-            with contextlib.redirect_stdout(out):
-                rc = ratify.run(fx.pkg, ["f"], ilk, live, LIVE_PROCEDURE)
-        finally:
-            ratify.PROCEDURE = frozen
-        self.assertEqual(rc, 1)
-        self.assertIn(f"implements procedure v{ratify.IMPLEMENTS}", out.getvalue())
-        self.assertTrue((fx.pkg / "laws" / "f.ilk.lean").read_text().startswith(ratify.UNRATIFIED))
+            self.assertEqual(h.get(f.name), ratify.sha(f.read_bytes()), f"{f.name} changed without a RATIFY-LOG entry")
 
 
 @unittest.skipUnless(lean_here(), "Lean (lake) not installed here")
-class FullRun(unittest.TestCase):
-    """The machine gates and replays, with Lean. One passing run is shared by the voiding tests."""
+class FullRun(Base):
+    """Every gate with Lean. One full run is shared by the label and voiding tests."""
 
     @classmethod
     def setUpClass(cls):
@@ -383,114 +564,146 @@ class FullRun(unittest.TestCase):
     def tearDownClass(cls):
         cls.fx.tmp.cleanup()
 
-    def test_ratifies_and_records(self):
-        self.assertEqual(self.rc, 0, self.out)
-        fx = self.fx
+    def test_every_gate_passes_and_the_tool_says_what_it_lacks(self):
+        rec = self.fx.record()
+        self.assertEqual({g: v["status"] for g, v in rec["gates"].items() if g.startswith("G")},
+                         dict.fromkeys([f"G{i}" for i in range(1, 8)], "pass"), self.out)
+        if ratify.IMPLEMENTS < rec["procedure"]:
+            self.assertEqual(self.rc, 3, self.out)
+            self.assertEqual(rec["gates"]["procedure"]["status"], "not-run")
+            self.assertEqual(self.fx.status()[0], "cross-checked")
+        self.assertIn("rests on these words of the user", self.out)
+        self.assertIn("said-nine (notes/2026-12-09-user.md:3): “Nine is the turning point.”", self.out)
+        self.assertIn("reach: 8 rank-2 mutants, 4 killed by the golden check, 4 survived", self.out)
+        self.assertIn("8 mutants: 8 killed, 0 survived, 0 did not compile", self.out)
+        self.assertIn("pre of A and B agree on 110 scope points", self.out)
+
+    def stamped(self):
+        """A copy of the fixture ratified with IMPLEMENTS set to the procedure's version: the mechanism that stamps."""
+        d = Path(tempfile.mkdtemp(prefix="ilk-stamp-"))
+        self.addCleanup(shutil.rmtree, d, True)
+        shutil.copytree(self.fx.root, d, dirs_exist_ok=True)
+        fx = Fixture.__new__(Fixture)
+        fx.root, fx.pkg, fx.d = d, d / "fx.ilk", d / "fx.ilk/laws/f.ratify"
+        fx.proc, fx.settings = d / "RATIFY.md", d / "ratify.toml"
+        old, ratify.IMPLEMENTS = ratify.IMPLEMENTS, ratify.load_settings(fx.settings)["version"]
+        try:
+            rc, out = fx.run()
+        finally:
+            ratify.IMPLEMENTS = old
+        self.assertEqual(rc, 0, out)
+        return fx, out
+
+    def test_can_stamp_ratified_v2(self):
+        fx, out = self.stamped()
+        ver = ratify.load_settings(fx.settings)["version"]
         first = (fx.pkg / "laws/f.ilk.lean").read_text().splitlines()[0]
         m = ratify.STATUS_RE.match(first)
-        self.assertTrue(m, first)
+        self.assertTrue(m and int(m.group(1)) == ver, first)
         rec = fx.record()
-        self.assertEqual(rec["status"], "pass")
-        self.assertEqual(rec["evidence"][:16], m.group(3))
-        self.assertEqual(rec["procedure"], 1)
-        self.assertEqual(set(rec["gates"]), {"artifacts", "G1", "G2", "G3", "G4", "G5", "G6", "G7"})
-        self.assertEqual(fx.status(), ("ratified v1", ""))
+        self.assertEqual((rec["status"], rec["label"], rec["evidence"][:16]), ("pass", "ratified", m.group(3)))
+        self.assertEqual(fx.status(), (f"ratified v{ver}", ""))
         mf = (fx.d / "MANIFEST").read_text()
         self.assertEqual(ratify.sha(mf)[:16], m.group(3))
-        for line in mf.splitlines():              # `sha256sum -c` format, package-relative, sorted
+        for key in ("procedure:RATIFY.md", "procedure:ratify.toml", "anchor:m:spec", "anchor:said-nine"):
+            self.assertIn(key, mf)
+        for line in mf.splitlines():
             h, path = line.split("  ", 1)
-            if not path.startswith("anchor:") and path != "laws/f.ilk.lean":
+            if ":" not in path and path != "laws/f.ilk.lean":
                 self.assertEqual(ratify.sha((fx.pkg / path).read_bytes()), h, path)
-        self.assertIn("anchor:up", mf)
-        self.assertEqual(mf.splitlines(), sorted(mf.splitlines(), key=lambda s: s.split("  ", 1)[1]))
+        # voiding: a law byte, an artifact, an anchor; a procedure change only says (current vN)
+        (fx.pkg / "ref.py").write_text(REF + "# changed\n")
+        self.assertEqual(fx.status()[0], "draft")
+        (fx.pkg / "ref.py").write_text(REF)
+        self.assertEqual(fx.status()[0], f"ratified v{ver}")
+        fx.proc.write_text(fx.proc.read_text() + "\n")
+        self.assertEqual(fx.status(), (f"ratified v{ver}", f"(current v{ver})"))
 
-    def voided(self, mutate, needle, label="draft"):
-        d = Path(tempfile.mkdtemp(prefix="ilk-void-"))
-        self.addCleanup(shutil.rmtree, d, True)
-        shutil.copytree(self.fx.root, d, dirs_exist_ok=True)
-        pkg = d / "fx.ilk"
-        self.assertEqual(prove.law_status(pkg, "f")[0], "ratified v1")
-        mutate(pkg)
-        st, note = prove.law_status(pkg, "f")
-        self.assertEqual(st, label)
-        self.assertIn(needle, note)
+    def test_cross_checked_from_g1_and_g3_alone(self):
+        fx = self.fresh()
+        keep = {"anchors.toml", "scope.toml", "xcheck.py", "reach.toml", "golden.py", "capture.py"}
+        for f in sorted(fx.d.rglob("*"), reverse=True):
+            if f.is_file() and f.name not in keep:
+                f.unlink()
+        rc, out = fx.run()
+        self.assertEqual(rc, 3, out)
+        gates = fx.record()["gates"]
+        self.assertEqual((gates["G1"]["status"], gates["G3"]["status"]), ("pass", "pass"), out)
+        self.assertEqual({g: gates[g]["status"] for g in ("G2", "G4", "G5", "G6", "G7")},
+                         dict.fromkeys(("G2", "G4", "G5", "G6", "G7"), "missing"))
+        self.assertEqual(fx.record()["label"], "cross-checked")
+        st, note = fx.status()
+        self.assertEqual(st, "cross-checked")
+        self.assertIn("missing G2, G4, G5, G6, G7", note)
+        self.assertIn("highest label earned: cross-checked", out)
 
-    def test_voided_by_a_change_to_the_law(self):
-        self.voided(lambda p: (p / "laws/f.ilk.lean").write_text((p / "laws/f.ilk.lean").read_text().replace("x + 1", "x + 2")),
-                    "laws/f.ilk.lean")
+    def test_g2_compares_pre_and_refuses_a_disagreeing_b(self):
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/draft-b.ilk.lean", lambda t: t.replace("n ≤ 20 ∧ m < 3", "n ≤ 20"))
+        v = fx.gate("G2")
+        self.assertTrue(v.ok, v.notes)
+        self.assertIn("pre.2", ratify.only_in_a(fx.ctx()))
+        self.assertTrue(any("assumption-only: pre.2" in n for n in v.notes), v.notes)
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/draft-b.ilk.lean", lambda t: t.replace("x - 3", "x - 2"))
+        v = fx.gate("G2")
+        self.refuses(v, "draft B disagrees with rank 2")
+        self.assertTrue(v.blocking)
 
-    def test_a_comment_change_voids_too(self):
-        self.voided(lambda p: (p / "laws/f.ilk.lean").write_text((p / "laws/f.ilk.lean").read_text() + "-- note\n"),
-                    "laws/f.ilk.lean")
+    def test_g3_size_separation_stale_rank2_and_reach(self):
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/scope.toml", lambda t: t.replace("m = [0, 1, 2, 3, 4]", "m = [0]").replace(
+            "n = " + json.dumps(list(range(22))), "n = [0]"))
+        self.refuses(fx.gate("G3"), "sizes m and n are never set apart")
+        fx = self.fresh()
+        fx.edit("../ledger.json", lambda t: t.replace('"current"', '"old"'))
+        self.refuses(fx.gate("G3"), "stale")
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/reach.toml", lambda t: t.split("\n[[survivor]]")[0] + "\n")
+        self.refuses(fx.gate("G3"), "survives rank 2's golden check; reach.toml must name the clause")
+        fx = self.fresh()
+        fx.edit("laws/f.ilk.lean", lambda t: t.replace("m:drafted assume-fall", "m:drafted"))
+        self.refuses(fx.gate("G3"), "step is reference-only")
 
-    def test_voided_by_any_artifact(self):
-        for rel in ("laws/f.ratify/judge.toml", "laws/f.ratify/redteam/a1.py", "laws/f.ratify/xcheck.py",
-                    "laws/f.ratify/brief.md"):
-            with self.subTest(rel):
-                self.voided(lambda p, rel=rel: (p / rel).write_text((p / rel).read_text() + "\n"), rel)
+    def test_g4_ends_and_tiers(self):
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/capture.py", lambda t: t.replace("(20, 2)", "(19, 2)"))
+        self.refuses(fx.gate("G4"), "no real call captured with n = 20")
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/pre.toml", lambda t: t.replace('breaks = "true"', '[conjunct.tiers]\nc99 = "true"\naarch64 = "false"'))
+        self.refuses(fx.gate("G4"), "only c99 of aarch64, c99 break(s) the law there")
+        fx.edit("laws/f.ratify/pre.toml", lambda t: t.replace('aarch64 = "false"', 'aarch64 = "true"'))
+        self.assertTrue(fx.gate("G4").ok)
 
-    def test_voided_by_an_anchor_file_and_a_new_artifact(self):
-        self.voided(lambda p: (p / "ref.py").write_text("changed\n"), "anchor:a-ref")
-        self.voided(lambda p: (p / "laws/f.ratify/extra.md").write_text("x\n"), "extra.md")
-        self.voided(lambda p: (p / "laws/f.ratify/MANIFEST").unlink(), "MANIFEST missing", "cross-checked")
+    def test_g5_flips_reject_and_mutant_budget(self):
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/mutants.toml", lambda t: t.replace("bits = 4", 'bits = 4\nflip = "x"'))
+        self.refuses(fx.gate("G5"), "`flip` is the tool's")
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/mutants.toml", lambda t: t.replace("{W} x = x + 1", "{W} x % 2 = (x + 1) % 2"))
+        self.refuses(fx.gate("G5"), "single-bit changes still satisfy the law")
+        fx = self.fresh()
+        fx.edit("laws/f.ratify/reject.ilk.lean", lambda t: t.replace("Nat.succ_ne_zero 8", "Nat.succ_ne_zero 7"))
+        self.refuses(fx.gate("G5"), "reject.ilk.lean")
+        fx = self.fresh(budgets=(("mutants_min", 100), ("redteam_attacks_min", 3), ("redteam_minutes", 1)))
+        self.refuses(fx.gate("G5"), "fewer than mutants_min = 100")
 
-    def test_voided_by_a_failing_or_missing_ledger_record(self):
-        def drop(p):
-            f = p.parent / "ledger.json"
-            led = json.loads(f.read_text())
-            led["cells"]["fx:f/law@ratify"]["status"] = "fail"
-            f.write_text(json.dumps(led))
-        self.voided(drop, "no passing ledger record", "cross-checked")
-        self.voided(lambda p: (p.parent / "ledger.json").write_text('{"cells": {}, "history": []}'), "no passing ledger record")
+    def test_g5_a_survivor_needs_a_proof(self):
+        law = LAW.replace("--@ climbs:", "--@ dead: m:in.1\ndef dead : Nat := 7\n\n--@ climbs:")
+        fx = self.fresh(law=law)
+        v = fx.gate("G5")
+        self.refuses(v, "survives and mutants.toml gives no proof file")
 
-    def test_an_older_procedure_shows_its_version(self):
-        d = Path(tempfile.mkdtemp(prefix="ilk-ver-"))
-        self.addCleanup(shutil.rmtree, d, True)
-        shutil.copytree(self.fx.root, d, dirs_exist_ok=True)
-        st = ratify.law_label(d / "fx.ilk", "f", {**ratify.load_settings(), "version": 2})
-        self.assertEqual(st, ("ratified v1", "(current v2)"))
-
-    def fresh(self, **kw):
-        fx = Fixture(**kw)
-        self.addCleanup(fx.tmp.cleanup)
-        return fx
-
-    def test_a_failing_attack_means_the_law_is_too_weak(self):
+    def test_a_failing_attack_is_kept_in_history(self):
         fx = self.fresh()
         (fx.d / "redteam" / "a1.py").write_text("import sys\nprint('found one')\nsys.exit(1)\n")
         rc, out = fx.run()
         self.assertEqual(rc, 1)
-        self.assertIn("attack a0 succeeded: the law is too weak", out)
-        self.assertEqual(fx.status()[0], "cross-checked")     # G3 passed; the red team refused
-        self.assertIn("missing", fx.status()[1])
-
-    def test_a_survivor_not_proved_equivalent_is_a_finding(self):
-        law = LAW.replace("--@ law:", "--@ dead: a-intent\ndef dead : Nat := 7\n\n--@ law:")
-        fx = self.fresh(law=law, dead=True)
+        self.assertIn("succeeded: the law is too weak", out)
+        self.assertEqual(fx.status()[0], "cross-checked")
+        (fx.d / "redteam" / "a1.py").write_text("import sys\nsys.exit(0)\n")
         rc, out = fx.run()
-        self.assertEqual(rc, 1, out)
-        self.assertIn("survives and mutants.toml does not prove it equivalent", out)
-
-    def test_a_contradicted_sentence_blocks(self):
-        fx = self.fresh()
-        fx.edit("laws/f.ratify/judge.toml", lambda t: t.replace('verdict = "covered"', 'verdict = "contradicted"', 1))
-        rc, out = fx.run()
-        self.assertEqual(rc, 1)
-        self.assertIn("is contradicted", out)
-
-    def test_a_scope_that_misses_a_literal_boundary_is_refused(self):
-        fx = self.fresh()
-        fx.edit("laws/f.ratify/scope.toml", lambda t: re.sub(r"all = \[.*\]", "all = [0, 1, 2]", t, count=1))
-        rc, out = fx.run()
-        self.assertEqual(rc, 1)
-        self.assertIn("literal 9: no scope set holds 8..10", out)
-
-    def test_a_precondition_witness_that_fails_is_refused(self):
-        fx = self.fresh()
-        fx.edit("laws/f.ratify/pre.toml", lambda t: t.replace('args = "3 1"', 'args = "3 7"'))
-        rc, out = fx.run()
-        self.assertEqual(rc, 1)
-        self.assertIn("does not satisfy the precondition", out)
+        self.assertIn("a blocking verdict of", out)
 
 
 if __name__ == "__main__":
