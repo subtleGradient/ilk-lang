@@ -56,8 +56,9 @@ class Elastic(S.Flow):
     def elastic(self):
         """mu/2 <tr C - 3> per unit volume = mu/2 <2 tr d + d:d>, from the spectrum"""
         D = self.uh[0, 3:]
-        e = ((D.real ** 2 + D.imag ** 2) * self.w6 * self.g.wt).sum((1, 2, 3)).double().sum()
-        return 0.5 * MU * float(2 * D[[0, 3, 5], 0, 0, 0].real.double().sum() + e)
+        f64 = lambda x: x.detach().cpu().double()                    # Metal has no float64: reduce the last steps on the CPU  # noqa: E731
+        e = f64(((D.real ** 2 + D.imag ** 2) * self.w6 * self.g.wt).sum((1, 2, 3))).sum()
+        return 0.5 * MU * float(2 * f64(D[[0, 3, 5], 0, 0, 0].real).sum() + e)
 
     def extra_rate(self):
         return self.relax
