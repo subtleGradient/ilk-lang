@@ -357,8 +357,8 @@ class Variant:
     def read_gen_close(self, line):
         return line == self.gen_close
 
-    def gen_attr_out(self, k, v):     # doc attrs are neutral (reg = prototype letter); variants show their own
-        return self.reg_name("X", LETTERS.index(v)) if k == "reg" else v
+    def gen_attr_out(self, k, v):     # doc attrs are neutral (reg = x0..x30); variants show their own
+        return self.reg_name("X", int(v[1:])) if k == "reg" else v
 
     def gen_attr_in(self, k, v):
         if k != "reg":
@@ -367,7 +367,7 @@ class Variant:
         r = f.parse(v, {})
         if r is None:
             raise LineError(f"reg={v!r} is not a register")
-        return LETTERS[r["d"]]
+        return f"x{r['d']}"
 
     def label_name(self, j):
         return f"L{j + 1}"

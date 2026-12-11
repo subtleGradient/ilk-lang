@@ -29,6 +29,15 @@ EXTRA = [   # name, op (H0 spelling), pattern, fields
     ("ldp.x",  "ldp",   "1010100101 iiiiiii aaaaa nnnnn ttttt", "t:X a:X n:XS i:S"),
 ]
 
+H0_OP = {   # the op names of the one-letter syntax the listings had until 2026-12-11 (variants h0, h1), where not the entry's own name
+    "add.r": "add", "subs.r": "subs", "orr.r": "orr", "ldp.d+": "ldp.dp", "stp.d!": "stp.dw", "add.v": "add",
+    "sub.v": "sub", "cmeq.v": "cmeq", "cmge.v": "cmge", "cmeq.0": "cmeq.z", "cmge.0": "cmge.z", "abs.v": "abs",
+    "and.v": "and", "bic.v": "bic", "orr.v": "orr", "bit.v": "bit", "shl.v": "shl", "dup.g": "dup", "ins.g": "ins",
+    "movi.s": "movi", "fmov.v": "fmov", "fcmlt.0": "fcmlt.z", "fmla.e": "fmla.x", "fmul.e": "fmul.x", "ld1+": "ld1.p",
+    "st1+": "st1.p", "ld1r+": "ld1r.p",
+}
+H0_OP |= {n: op for n, op, _, _ in EXTRA}
+
 
 def _load():
     try:
@@ -38,7 +47,7 @@ def _load():
     have = {l.split('"')[1] for l in base.split("\n") if l.startswith("name = ")}
     for n, op, pat, f in EXTRA:              # a row the repository's table has since gained wins over ours
         if n not in have:
-            base += f'\n[[op]]\nname = "{n}"\nop = "{op}"\npat = "{pat}"\nf = "{f}"\n'
+            base += f'\n[[op]]\nname = "{n}"\npat = "{pat}"\nf = "{f}"\n'
     with tempfile.NamedTemporaryFile("w", suffix=".toml", encoding="utf-8") as t:
         t.write(base)
         t.flush()
@@ -54,7 +63,8 @@ class Entry:
     __slots__ = ("name", "op", "val", "pos", "fields", "kinds", "enc")
 
     def __init__(self, enc):
-        self.enc, self.name, self.op, self.val, self.pos, self.fields = enc, enc.name, enc.op, enc.val, enc.pos, enc.fields
+        self.enc, self.name, self.val, self.pos, self.fields = enc, enc.name, enc.val, enc.pos, enc.fields
+        self.op = H0_OP.get(enc.name, enc.name)
         self.kinds = dict(enc.fields)       # field letter -> kind (multi-letter kinds keyed by their own letter)
 
     def width(self, letter):

@@ -112,6 +112,9 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
                                       reads the ELF). Default tiers: those with an ISA table (aarch64)
   ilk.py words   LISTING [--kinds]    a listing's machine words, one hex word per line (the reverse of list); a line the
                                       subset refuses stops it with file:line
+  ilk.py fmt     [--check] LISTING... write a hand-edited listing (standard Arm assembly) in its canonical form, header included,
+                                      or report every error as file:line with the nearest valid line and change nothing.
+                                      A folder means every listing in it. Start a new one from `<ilk-mc>` and instructions
   ilk.py migrate PKG [--dry-run]      give bin/ folders published before platform.toml their manifest and readable name
 All commands take `--target T`. check, cap, bud and profile build into build/<NAME>/scratch/; only build writes bin/.
 
@@ -2905,6 +2908,8 @@ def main(argv):
         print(__doc__)
         return 2
     cmd, path = argv[1], argv[2]
+    if cmd == "fmt":     # listings are files, not packages
+        return mc().mclist.cmd_fmt([a for a in argv[2:] if a != "--check"], "--check" in argv)
     if cmd == "prove":   # proof files need no spec.ilk; the package only has to be a folder
         sys.path.insert(0, str(HERE))
         import prove

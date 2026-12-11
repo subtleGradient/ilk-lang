@@ -19,18 +19,18 @@ PORT = ["rand 4000: R ∈ {1, 2, 3}; n ∈ {1, 2, 3, 4, 5, 6, 12}; ldx ∈ {1, 2
 MUTANTS = {
     "pad-one-too-many": {
         "why": "plausible slip: the pad loop stops on > instead of >=, so each row gets one zero past ldy",
-        "edits": [("subs F l g\nb.c ge L4\n", "subs F l g\nb.c gt L4\n")], "expect": ("caught", "caught")},
+        "edits": [("cmp x11, x6\nb.ge L4\n", "cmp x11, x6\nb.gt L4\n")], "expect": ("caught", "caught")},
     "no-empty-guard": {
         "why": "plausible slip: the test before the row loop is missing, so R = 0 still writes a row",
-        "edits": [("movz h\nsubs F h d\nb.c ge L5\n", "movz h\n"), ("L5:\nret E\n", "ret E\n")], "expect": ("slips", "caught")},
+        "edits": [("mov x7, #0\ncmp x7, x3\nb.ge L5\n", "mov x7, #0\n"), ("L5:\nret\n", "ret\n")], "expect": ("slips", "caught")},
     "t-in-register-t": {
-        "why": "plausible slip in this syntax: the counter t is kept in the register spelled t, which is x19 (callee-saved)",
-        "edits": [("movz l\n", "movz t\n"), ("subs F l e\n", "subs F t e\n"), ("ldr.wr m c l 3 1\n", "ldr.wr m c t 3 1\n"),
-                  ("str.wr m j l 3 1\nadd.i l l 1\n", "str.wr m j t 3 1\nadd.i t t 1\n"), ("subs F l g\n", "subs F t g\n"),
-                  ("str.wr F j l 3 1\nadd.i l l 1\n", "str.wr F j t 3 1\nadd.i t t 1\n")], "expect": ("slips", "caught")},
+        "why": "plausible slip in the one-letter syntax this was written in, where x19 was spelled t: the counter t is kept in x19 (callee-saved)",
+        "edits": [("mov x11, #0\n", "mov x19, #0\n"), ("cmp x11, x4\n", "cmp x19, x4\n"), ("ldr w12, [x2, x11, lsl #2]\n", "ldr w12, [x2, x19, lsl #2]\n"),
+                  ("str w12, [x9, x11, lsl #2]\nadd x11, x11, #1\n", "str w12, [x9, x19, lsl #2]\nadd x19, x19, #1\n"), ("cmp x11, x6\n", "cmp x19, x6\n"),
+                  ("str wzr, [x9, x11, lsl #2]\nadd x11, x11, #1\n", "str wzr, [x9, x19, lsl #2]\nadd x19, x19, #1\n")], "expect": ("slips", "caught")},
     "cols-low-12-bits": {
         "why": "built to slip: the column index is cut to 12 bits, wrong only where some cols[t] >= 4096",
-        "edits": [("ldr.wr m c l 3 1\n", "ldr.wr m c l 3 1\nand.i m m 1 0 11\n")], "expect": ("slips", "slips")},
+        "edits": [("ldr w12, [x2, x11, lsl #2]\n", "ldr w12, [x2, x11, lsl #2]\nand x12, x12, #0xfff\n")], "expect": ("slips", "slips")},
 }
 
 if __name__ == "__main__":

@@ -1,22 +1,21 @@
 """hello.ilk experiment (2026-12-09): machine-code listings as the only source. No assembler, no compiler.
 
-    python3 hello_exp.py words LISTING           listing -> words (hex), via the prototype re-assembler
+    python3 hello_exp.py words LISTING           listing -> words (hex), through ilk/mc/mclist.py
     python3 hello_exp.py elf LISTING OUT         listing -> a static AArch64 Linux ELF executable
     python3 hello_exp.py run LISTING [N]         map the listing's words executable and call them as a cell:
                                                  long cell(uint8_t *buf); prints the return value and buf[:N]
 
-Experimental tooling for proto/hello.ilk/ only. The real lister/assembler is task-ilk-mc-roundtrip's, and building
-cells from listings inside `ilk` is task-ilk-mc-source's.
+Experimental tooling for proto/hello.ilk/ only: the generators, and running a listing with no package around it.
 """
 import ctypes, mmap, os, platform, struct, sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import mclist_proto as mc  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../ilk/mc"))
+import mclist as mc  # noqa: E402
 
 
 def words(path):
-    cell, ws, kinds, annos = mc.parse(path)
-    return cell, ws
+    l = mc.read_file(path)
+    return l.cell, l.words
 
 
 def elf(ws, out):
@@ -85,7 +84,7 @@ def gen(path, write=False):
         attrs = dict(re.findall(r' ([a-z]+)="([^"]*)"', m.group(2)))
         r = json.loads(subprocess.run(["node", os.path.join(here, "gen.js"), m.group(1), json.dumps(attrs), json.dumps(doc)],
                                       check=True, capture_output=True, text=True).stdout)
-        new = mc.render(r["words"], list(r["kinds"]))
+        new = mc.render_body(r["words"], ["d" if k == "d" else "x" for k in r["kinds"]])
         old = lines[start + 1:j]
         if new != old:
             diffs.append((start + 1, m.group(1), old, new))

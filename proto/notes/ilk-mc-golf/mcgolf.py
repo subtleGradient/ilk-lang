@@ -13,7 +13,7 @@
   mcgolf score ROOT...                           regrade every packet with the lab's code; writes ROOT/results.jsonl
   mcgolf table ROOT_OR_RESULTS.jsonl... [--by-task]
 """
-import argparse, difflib, hashlib, importlib.util, io, json, os, random, sys, time, tomllib, zipfile, zlib
+import argparse, difflib, hashlib, importlib.util, io, json, os, random, re, sys, time, tomllib, zipfile, zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -38,13 +38,10 @@ def cells():
 def corpus():
     """The eight non-AMX aarch64 cells plus the two hello.ilk listings (with their notes and generators)."""
     out = cells()
-    sys.path.insert(0, str(HERE.parent / "ilk-mc-listing"))
-    h0 = E.variant("h0")
     for n, p in (("hello_cell", "impl/aarch64/hello.ilk.a64.htm"), ("hello_prog", "demo/hello.linux.ilk.a64.htm")):
-        body = (HERE.parents[1] / "hello.ilk" / p).read_text().split("\n")[5:]
-        doc, errs = E.parse(h0, "\n".join(body))
-        assert not errs, [(e.line, e.msg) for e in errs]
-        out[n] = doc
+        l = T.mc.read_file(HERE.parents[1] / "hello.ilk" / p)
+        out[n] = dict(cell=l.cell, words=l.words, kinds="".join(l.kinds), notes={i: [t for tag, _, t in its if tag == "ilk-note"] for i, its in l.items.items()},
+                      gens=[dict(start=a, end=b, use=(at := re.findall(r' ([a-z]+)="([^"]*)"', g))[0][1], attrs=at[1:]) for a, b, g in l.gens])
     return out
 
 
@@ -289,8 +286,6 @@ def selftest():
             if errs or any(got[k] != doc[k] for k in ("words", "kinds", "notes")) or \
                     [(g["use"], g["attrs"], g["start"], g["end"]) for g in got["gens"]] != [(g["use"], g["attrs"], g["start"], g["end"]) for g in doc["gens"]]:
                 fail(vn, "round trip", n, [(e.line, e.msg) for e in errs[:2]])
-            if vn == "h0" and not doc["notes"] and E.render(V, doc).split("\n")[1:-2] != T.mc.render_body(doc["words"], list(doc["kinds"])):
-                fail(vn, "differs from ilk/mc/mclist.py on", n)
             if V.rewrite:                  # the hybrid reads every h2 listing as the same words
                 got, errs = E.parse(V, E.render(E.variant("h2"), doc))
                 if errs or got["words"] != doc["words"] or got["kinds"] != doc["kinds"]:

@@ -23,7 +23,7 @@ def show(name, words):
             data += 1          # a constant table, not an instruction
             continue
         hit = next((a for a, m, v in ADMITTED if w & m == v), None)
-        used.add(hit) if hit else new.update([d[0].name + (f".{d[1]}" if d[1] else "")])
+        used.add(hit) if hit else new.update([d[0].name])
     print(f"{name:16s} {len(words) - data:4d} instructions  {len(used):3d} admitted encodings used  "
           f"{len(new):3d} not admitted ({sum(new.values())} instructions) {' '.join(sorted(new))}")
 
