@@ -531,7 +531,23 @@ def real_tables(pool: Pool, evs: dict):
                   for s, e in zip(runs, ev_)]
         known = [c for c in causes if c]
         cause = max(set(known), key=known.count) if known else None
+        d0 = runs[0]["diag"]
+        adet0, ncomp0 = (d0.get("adet") or [None])[0], (d0.get("ncomp") or [None])[0]
+        merged = (adet0 != 3 or ncomp0 != 1) if ic in TREFOIL_ICS else None
+        note = None
+        if ic in MULTI_KNOT:
+            nc = np.asarray(d0.get("ncomp", []), float)
+            k = np.nonzero(nc != nc[0])[0] if len(nc) else []
+            if len(k):
+                i = int(k[0])
+                note = (f"first event at {d0['t'][i]:.2f} tau0: core-line components {nc[0]:.0f} -> {nc[i]:.0f} with det "
+                        f"{d0['adet'][0]:.0f} -> {d0['adet'][i]:.0f}: strands of different nucleons merging, not one nucleon untying "
+                        "(the single-knot untie rule does not fit an assembly; read its t_life as the first merger)")
         T["lifetimes"].append(P.row(S.stratum_id(st), N, len(runs), False, [s["run"] for s in runs], ic=ic, t_life_median=med,
+                                    merged_at_start=merged, tracker_det0=adet0, tracker_ncomp0=ncomp0,
+                                    survived_run=bool(all(cens)), assembly_note=note,
+                                    reading=("survived the run (censored at the horizon), not a lifetime" if all(cens) else
+                                             "set by the initial condition: strands overlap at t = 0" if merged else None),
                                     t_life_ci=list(V.bootstrap(np.median, tl, n=500)) if len(tl) > 1 else [med, med],
                                     censored_count=int(sum(cens)), **{"class": V.lifetime_class(med, all(cens), H)},
                                     cause=cause, cause_agrees_across_grids=None))
@@ -546,6 +562,44 @@ def real_tables(pool: Pool, evs: dict):
     return T
 
 
+TREFOIL_ICS = {"n", "p", "p_med", "ddd", "uuu", "uuu0", "uud_lobe", "udd_lobe", "b_rope", "b_gk", "b_eb", "b_quad", "b_obl",
+               "n_tiltp", "n_tiltm", "p_tiltp", "p_tiltm", "n_lagp", "n_lagm", "p_lagp", "p_lagm", "n_bar", "p_bar"}
+MULTI_KNOT = {"d2", "t3", "he3", "he4"}
+
+
+def lobe_rows(pool: Pool, T):
+    """tables/lobes: one row per lobe combination and stratum, from the lifetimes rows and run.json geometry."""
+    out = []
+    life = {}
+    for r in T.get("lifetimes", []):
+        life.setdefault((r["ic"], r["stratum"]), []).append(r)
+    for (ic, sid), rows in sorted(life.items()):
+        if ic not in set(S.IC_LOBES) | set(S.IC_BESIDE) | {"ring1", "ring3", "tref_x1", "t25"}:
+            continue
+        rows.sort(key=lambda r: r["grid_N"])
+        fin = rows[-2:]
+        run0 = pool.ids.get(fin[-1]["runs"][0]) if fin[-1]["runs"] else None
+        icp = (run0 or {}).get("meta", {}).get("params", {}).get("ic_params", {}) if run0 else {}
+        geo = {k: icp.get(k) for k in ("b_u", "L_fm", "scale_fm", "sigma_core_fm", "R0_u", "a_u")}
+        tl = {r["grid_N"]: r["t_life_median"] for r in fin}
+        out.append(P.row(sid, fin[-1]["grid_N"], fin[-1]["n_seeds"], False, [x for r in fin for x in r["runs"]], combination=ic,
+                         geometry=geo, closure_deficit=S.CLOSURE_DEFICIT.get(ic), **{"class": [r["class"] for r in fin]},
+                         cause=[r["cause"] for r in fin], t_life_by_grid=tl, merged_at_start=any(r.get("merged_at_start") for r in fin),
+                         survived_run=all(r.get("survived_run") for r in fin), in_h1b_set=ic in S.IC_LOBES,
+                         kendall_tau_P_order=None))
+    for sid in {r["stratum"] for r in out}:
+        lt = {}
+        for ic in S.CLOSURE_DEFICIT:
+            rr = [r for r in T.get("lifetimes", []) if r["ic"] == ic and r["stratum"] == sid]
+            if rr:
+                lt[ic] = max(rr, key=lambda r: r["grid_N"])["t_life_median"]
+        tau = V.p_order_tau(lt)
+        for r in out:
+            if r["stratum"] == sid:
+                r["kendall_tau_P_order"] = None if tau != tau else tau
+    return out
+
+
 def real_verdicts(pool: Pool, evs: dict, T):
     rows = []
     for st, ev in evs.items():
@@ -557,9 +611,15 @@ def real_verdicts(pool: Pool, evs: dict, T):
                 life[r["ic"]][r["grid_N"]] = (r["class"], r["cause"])
         fin = sorted(life.get("p", {}))[-2:]
         combos = {ic: [life[ic][N] for N in fin] for ic in S.IC_LOBES if all(N in life.get(ic, {}) for N in fin)} if len(fin) == 2 else {}
-        rows.append(V.h1b_verdict(st, combos, [life["p"][N][0] for N in fin] if len(fin) == 2 else [None], grids=fin or (0, 0),
-                                  controls=ev.controls, runs=[x for r in T.get("lifetimes", []) if r["stratum"] == sid for x in r["runs"]],
-                                  n_seeds=ev.n_seeds(), ours_terms=ev.ours_terms, amendments=ev.amendments))
+        kw = dict(grids=fin or (0, 0), controls=ev.controls, runs=[x for r in T.get("lifetimes", []) if r["stratum"] == sid for x in r["runs"]],
+                  n_seeds=ev.n_seeds(), ours_terms=ev.ours_terms, amendments=ev.amendments)
+        pcl = [life["p"][N][0] for N in fin] if len(fin) == 2 else [None]
+        row = V.h1b_verdict(st, combos, pcl, **kw)
+        merged = {r["ic"] for r in T.get("lifetimes", []) if r["stratum"] == sid and r.get("merged_at_start")}
+        alt = V.h1b_verdict(st, {k: v for k, v in combos.items() if k not in merged}, pcl, **kw)
+        row["without_merged_at_start"] = {"excluded": sorted(merged & set(combos)), "verdict": alt["verdict"], "reason": alt.get("reason"),
+                                          "value": alt.get("value"), "note": "for information: the frozen rule (all combinations) decides the cell"}
+        rows.append(row)
     return rows
 
 
@@ -592,6 +652,7 @@ def assemble(summary_dirs, fallback: Path, out: Path, stream_roots=None):
     pool.precision = mirror_precision_test(sums)
     evs = {st: ev for st in pool.strata() if (ev := stratum_evidence(pool, st)) is not None}
     T = real_tables(pool, evs)
+    T["lobes"] = lobe_rows(pool, T)
     provenance = {}
     for name in S.TABLES:
         fb = P.read_table(fallback / "tables" / f"{name}.json")["rows"] if (fallback / "tables" / f"{name}.json").is_file() else []
