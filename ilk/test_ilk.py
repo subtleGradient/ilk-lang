@@ -589,7 +589,7 @@ class SubsetGate(unittest.TestCase):
         self.assertFinds("skipKernelTC", "option", 1)
         self.assertFinds("exit", "command", 2)
         self.assertFinds("exit", "forbidden-token", 3)
-        self.assertFinds("tactic", "tactic", 1)
+        self.assertFinds("tactic", "tactic", 2)     # the unadmitted tactic itself (`trivial`); `by` is no finding now
         self.assertFinds("import", "import", 1)
         self.assertFinds("attribute", "attribute", 1)
         self.assertFinds("macro", "command", 1)
@@ -678,7 +678,8 @@ class ProveGate(unittest.TestCase):
         return p
 
     def test_forbidden_proofs_are_rejected_before_lean(self):
-        for name, word in (("prove-sorry", "sorry"), ("prove-native", "native_decide"), ("prove-tactic", "`by`")):
+        # prove-tactic uses `intro` and `exact`, which are not admitted (ADMISSIONS.md: `refine` stands in for both)
+        for name, word in (("prove-sorry", "sorry"), ("prove-native", "native_decide"), ("prove-tactic", "`intro`")):
             rc, out = self.run_prove(name + ".ilk")
             self.assertEqual(rc, 1, name)
             self.assertIn("outside the Lean subset", out)
