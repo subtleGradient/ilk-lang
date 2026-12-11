@@ -39,13 +39,16 @@ def check(col, name, edits):
             (root / f.name).symlink_to(f)
     (root / "build").mkdir()
     (root / "build" / "exh-memo").symlink_to(tmp / "memo")
+    shutil.copytree(ROOT / "ilk", root.parent / "ilk", ignore=shutil.ignore_patterns("lean", "__pycache__"))   # a listing's header names it by its relative path
     pkg = root / f"{CELLS[col]}.ilk"
-    listing = pkg / "impl" / "aarch64" / f"{col}.ilk.a64.htm"
-    lst = mclist.read_listing(bounded.mutate(listing, edits), listing)
-    listing.write_text(mclist.render_listing(listing, lst.cell, lst.words, lst.kinds), encoding="utf-8")
+    listing = Path("impl") / "aarch64" / f"{col}.ilk.a64.htm"
+    real = ROOT / "proto" / f"{CELLS[col]}.ilk" / listing
+    lst = mclist.read_listing(bounded.mutate(real, edits), real)
+    listing = pkg / listing
+    listing.write_text(mclist.render_listing(real, lst.cell, lst.words, lst.kinds), encoding="utf-8")
     (listing.parent / f"{col}.s").unlink(missing_ok=True)
     try:
-        r = subprocess.run([sys.executable, str(ROOT / "ilk" / "ilk.py"), "check", str(pkg), "--col", col], capture_output=True, text=True, timeout=900)
+        r = subprocess.run([sys.executable, str(root.parent / "ilk" / "ilk.py"), "check", str(pkg), "--col", col], capture_output=True, text=True, timeout=900)
         said, rc = r.stdout + r.stderr, r.returncode
     except subprocess.TimeoutExpired as ex:
         said, rc = "no end in 900 s", -1
