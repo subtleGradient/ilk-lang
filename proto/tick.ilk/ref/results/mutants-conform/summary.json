@@ -1,0 +1,247 @@
+[
+ {
+  "cell": "parse",
+  "mutant": "M1-loop-reads-one-past",
+  "verdict": "caught",
+  "failed": [
+   "page",
+   "split",
+   "limit",
+   "drop",
+   "many",
+   "storm",
+   "slow",
+   "alive"
+  ],
+  "first_fail": "FAIL  page       [ex_served, Wire, head, render, render_length, tickCount (exact), period (tested)] only 0 updates in 5.5 s  head_ms=None gaps=[] clock_skew_s=None"
+ },
+ {
+  "cell": "parse",
+  "mutant": "M2-step-one-past-R",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "parse",
+  "mutant": "M3-verdict-limit-past-R",
+  "verdict": "caught",
+  "failed": [
+   "limit"
+  ],
+  "first_fail": "FAIL  limit      [Limit, DecidedBy] 16384 bytes: incomplete answer"
+ },
+ {
+  "cell": "parse",
+  "mutant": "M4-n-as-8-bits",
+  "verdict": "caught",
+  "failed": [
+   "limit"
+  ],
+  "first_fail": "FAIL  limit      [Limit, DecidedBy] 16385 bytes: not a prefix of the 404; 16384 bytes: incomplete answer"
+ },
+ {
+  "cell": "parse",
+  "mutant": "M5-cr-at-h-ge-2",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "parse",
+  "mutant": "M6-crlf-byte-order",
+  "verdict": "caught",
+  "failed": [
+   "page",
+   "split",
+   "limit",
+   "binary",
+   "drop",
+   "many",
+   "storm",
+   "slow",
+   "alive"
+  ],
+  "first_fail": "FAIL  page       [ex_served, Wire, head, render, render_length, tickCount (exact), period (tested)] differs from head at byte 9; only 0 updates in 5.5 s  head_ms=None gaps=[] clock_skew_s=None"
+ },
+ {
+  "cell": "parse",
+  "mutant": "M7-over-limit-dropped",
+  "verdict": "caught",
+  "failed": [
+   "limit"
+  ],
+  "first_fail": "FAIL  limit      [Limit, DecidedBy] 16384 bytes: incomplete answer"
+ },
+ {
+  "cell": "parse",
+  "mutant": "M8-k-ge-16-kept",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "render",
+  "mutant": "R1-copy-one-word-short",
+  "verdict": "caught",
+  "failed": [
+   "page",
+   "split",
+   "limit",
+   "binary",
+   "drop",
+   "many",
+   "storm",
+   "slow"
+  ],
+  "first_fail": "FAIL  page       [ex_served, Wire, head, render, render_length, tickCount (exact), period (tested)] chunk at byte 449 not followed by CRLF; only 0 updates in 5.5 s  head_ms=0.4 gaps=[] clock_skew_s=None"
+ },
+ {
+  "cell": "render",
+  "mutant": "R2-time-digits-late",
+  "verdict": "caught",
+  "failed": [
+   "page",
+   "split",
+   "limit",
+   "binary",
+   "drop",
+   "many",
+   "storm",
+   "slow"
+  ],
+  "first_fail": "FAIL  page       [ex_served, Wire, head, render, render_length, tickCount (exact), period (tested)] chunk at byte 449 is not an update: b'<script>t(\"01797030538,\"00001\")</script>\\n'; only 0 updates in 5.5 s  head_ms=0.4 gaps=[] clock_skew_s=None"
+ },
+ {
+  "cell": "render",
+  "mutant": "R3-count-one-digit-early",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "render",
+  "mutant": "R4-32-bit-divide",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "render",
+  "mutant": "R5-copy-paste-register",
+  "verdict": "caught",
+  "failed": [
+   "page",
+   "many",
+   "storm",
+   "slow"
+  ],
+  "first_fail": "FAIL  page       [ex_served, Wire, head, render, render_length, tickCount (exact), period (tested)] counts [11111, 11111, 11111, 11111, 11111] (one client)  head_ms=0.4 gaps=[1.0, 1.0, 1.0, 1.0] clock_skew_s=0"
+ },
+ {
+  "cell": "render",
+  "mutant": "R6-chunk-size-decimal",
+  "verdict": "caught",
+  "failed": [
+   "page",
+   "split",
+   "limit",
+   "binary",
+   "drop",
+   "many",
+   "storm",
+   "slow"
+  ],
+  "first_fail": "FAIL  page       [ex_served, Wire, head, render, render_length, tickCount (exact), period (tested)] chunk at byte 449 not followed by CRLF; only 0 updates in 5.5 s  head_ms=0.4 gaps=[] clock_skew_s=None"
+ },
+ {
+  "cell": "render",
+  "mutant": "R7-float-tidied",
+  "verdict": "caught",
+  "failed": [
+   "page",
+   "split",
+   "limit",
+   "binary",
+   "drop",
+   "many",
+   "storm",
+   "slow"
+  ],
+  "first_fail": "FAIL  page       [ex_served, Wire, head, render, render_length, tickCount (exact), period (tested)] chunk at byte 449 is not an update: b'<scrlpt>t(\"1797030795\",\"00001\")</script>\\n'; only 0 updates in 5.5 s  head_ms=0.4 gaps=[] clock_skew_s=None"
+ },
+ {
+  "cell": "render",
+  "mutant": "R8-signed-divide",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "slots",
+  "mutant": "S1-inclusive-bound",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "slots",
+  "mutant": "S2-one-based-counter",
+  "verdict": "caught",
+  "failed": [
+   "page",
+   "many"
+  ],
+  "first_fail": "FAIL  page       [ex_served, Wire, head, render, render_length, tickCount (exact), period (tested)] counts [0, 0, 0, 0, 0, 0] (one client)  head_ms=0.5 gaps=[1.0, 1.0, 1.0, 1.0, 1.0] clock_skew_s=0"
+ },
+ {
+  "cell": "slots",
+  "mutant": "S3-stride-twice",
+  "verdict": "caught",
+  "failed": [
+   "page",
+   "many",
+   "storm",
+   "slow"
+  ],
+  "first_fail": "FAIL  page       [ex_served, Wire, head, render, render_length, tickCount (exact), period (tested)] counts [0, 0, 0, 0, 0, 0] (one client)  head_ms=0.4 gaps=[1.0, 1.0, 1.0, 1.0, 1.0] clock_skew_s=0"
+ },
+ {
+  "cell": "slots",
+  "mutant": "S4-byte-load-of-mode",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "slots",
+  "mutant": "S5-count-connected",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "slots",
+  "mutant": "S6-half-word-store",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "slots",
+  "mutant": "S7-doubleword-store",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "slots",
+  "mutant": "S8-bound-on-wrong-index",
+  "verdict": "caught",
+  "failed": [
+   "page",
+   "many"
+  ],
+  "first_fail": "FAIL  page       [ex_served, Wire, head, render, render_length, tickCount (exact), period (tested)] counts [0, 0, 0, 0, 0, 0] (one client)  head_ms=0.4 gaps=[1.0, 1.0, 0.999, 1.0, 1.0] clock_skew_s=0"
+ }
+]

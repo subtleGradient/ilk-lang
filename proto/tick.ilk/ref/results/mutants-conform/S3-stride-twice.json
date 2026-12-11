@@ -1,0 +1,160 @@
+{
+ "addr": "127.0.0.1:8080",
+ "date": "2026-12-11 18:19:57",
+ "checks": [
+  {
+   "check": "page",
+   "laws": [
+    "ex_served",
+    "Wire",
+    "head",
+    "render",
+    "render_length",
+    "tickCount (exact)",
+    "period (tested)"
+   ],
+   "ok": false,
+   "why": "counts [0, 0, 0, 0, 0, 0] (one client)",
+   "head_ms": 0.4,
+   "gaps": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "clock_skew_s": 0
+  },
+  {
+   "check": "split",
+   "laws": [
+    "split_any_way",
+    "SplitInvariant",
+    "Wire"
+   ],
+   "ok": true,
+   "why": "293 connections, every cut point of 2 requests and byte by byte",
+   "connections": 293
+  },
+  {
+   "check": "404",
+   "laws": [
+    "ex_other_target",
+    "ex_http10",
+    "ex_lower_method",
+    "ex_query",
+    "ex_empty_lines",
+    "Wire",
+    "mustClose (404 sent)"
+   ],
+   "ok": true,
+   "why": "13 requests: the 404, then close"
+  },
+  {
+   "check": "undecided",
+   "laws": [
+    "ex_unfinished",
+    "ex_bare_lf",
+    "ex_binary",
+    "mustClose (age A)",
+    "Wire"
+   ],
+   "ok": true,
+   "why": "nothing sent; closed at the A-th tick",
+   "closed_after_s": [
+    4.61,
+    4.61,
+    4.61,
+    4.61,
+    4.61
+   ]
+  },
+  {
+   "check": "limit",
+   "laws": [
+    "Limit",
+    "DecidedBy"
+   ],
+   "ok": true,
+   "why": "R bytes served, R+1 the 404; R unended the 404"
+  },
+  {
+   "check": "binary",
+   "laws": [
+    "classify",
+    "Wire",
+    "no echo"
+   ],
+   "ok": true,
+   "why": "200 random requests",
+   "verdicts": {
+    "404": 81,
+    "pending": 107,
+    "serve": 3,
+    "drop": 9
+   }
+  },
+  {
+   "check": "drop",
+   "laws": [
+    "ex_pipelined",
+    "mustClose (drop)",
+    "Wire"
+   ],
+   "ok": true,
+   "why": "closed, nothing more sent"
+  },
+  {
+   "check": "many",
+   "laws": [
+    "tickCount (exact)",
+    "render once",
+    "Wire",
+    "served",
+    "mustClose (hung up)",
+    "Timely (tested)"
+   ],
+   "ok": false,
+   "why": "counts after everyone was served: [500], want [2000]; after closing them, an observer counts [0, 0, 0, 0, 0], want 1 each time",
+   "served_in_s": 1.0,
+   "tick_spread_ms": 40.6,
+   "timely_bound_ms": 80.0
+  },
+  {
+   "check": "storm",
+   "laws": [
+    "mustClose",
+    "attended",
+    "never waits for a client",
+    "tickCount (exact)",
+    "never exits"
+   ],
+   "ok": false,
+   "why": "afterwards the count is 0, want 1 (leaked slots?)",
+   "max_gap_s": 1.002,
+   "connect_failed": 0
+  },
+  {
+   "check": "slow",
+   "laws": [
+    "mustClose (not taken whole)",
+    "never waits for a client",
+    "Wire"
+   ],
+   "ok": false,
+   "why": "the slow client was not dropped within 200.0 s",
+   "dropped_after_s": null,
+   "updates_seen": 200,
+   "max_gap_s": 1.003,
+   "client_rcvbuf": 2304
+  },
+  {
+   "check": "alive",
+   "laws": [
+    "never exits"
+   ],
+   "ok": true,
+   "why": ""
+  }
+ ]
+}
