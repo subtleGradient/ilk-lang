@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# on HOST CMD...: sync proto/amtflow (+ ilk, amtflow.ilk, amtstream) to HOST:~/ilk-lanes/amtflow-fast, the speed-up lane's own
+# directory (never the campaign's, never bench/on's), and run CMD there niced, in the solver worker's venv. `on HOST fetch`: bring receipts back.
+set -e
+cd "$(dirname "$0")/../../.."
+H=$1; shift; [ "$H" = cake ] && H=lila@cake
+R=ilk-lanes/amtflow-fast
+if [ "${1:-}" = fetch ]; then rsync -az "$H:$R/proto/amtflow/fast/receipts/" proto/amtflow/fast/receipts/; exit; fi
+ssh "$H" "mkdir -p ~/$R/proto ~/$R/ilk"
+rsync -az --exclude __pycache__ ilk/ "$H:$R/ilk/"
+rsync -az --exclude __pycache__ --exclude receipts --exclude out --exclude sample proto/amtflow proto/amtflow.ilk proto/amtline.ilk proto/amtstream "$H:$R/proto/"
+ssh "$H" "cd ~/$R && export PATH=\$HOME/ilk-lanes/amtflow-env/.venv/bin:\$PATH PYTHONUNBUFFERED=1 AMTFLOW_COMMIT=$(git rev-parse --short HEAD) && nice -n 5 $*"

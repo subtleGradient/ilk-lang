@@ -5774,6 +5774,42 @@
    "fails": [],
    "checked": "2026-12-10 18:33",
    "toolchain": "9e0dda8329d4"
+  },
+  "amtline:lrun/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "b1603d0eff8afab0",
+   "cases": 40,
+   "worst_excess": -1e-12,
+   "evidence": [
+    "rand 40: B ∈ {1, 3, 4, 5, 8}; N ∈ {40, 64}; n0 = N // 4; R ∈ {6}; law ∈ {0, 1, 2, 3, 4, 5, 6}; hold ∈ {0, 1, 2}; kind ∈ {0, 1}; wall ∈ {0, 1}; face ∈ {0, 1, 2}; prof ∈ {0, 1}; maxsteps ∈ {400}; phys ~ U(0.1, 0.4); drv ~ U(0.02, 0.4); cfl ~ U(0.2, 0.5); tm ~ U(0.05, 0.25); ro ~ U(5, 15) · tol abs 1e-12, rel 1e-9  [40 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-11 16:44",
+   "toolchain": "9e0dda8329d4"
+  },
+  "amtline:lrun/x86_64_v3@linux-x86_64": {
+   "status": "pass",
+   "hash": "8509dbd7f9138f77",
+   "cases": 40,
+   "worst_excess": -1e-12,
+   "evidence": [
+    "rand 40: B ∈ {1, 3, 4, 5, 8}; N ∈ {40, 64}; n0 = N // 4; R ∈ {6}; law ∈ {0, 1, 2, 3, 4, 5, 6}; hold ∈ {0, 1, 2}; kind ∈ {0, 1}; wall ∈ {0, 1}; face ∈ {0, 1, 2}; prof ∈ {0, 1}; maxsteps ∈ {400}; phys ~ U(0.1, 0.4); drv ~ U(0.02, 0.4); cfl ~ U(0.2, 0.5); tm ~ U(0.05, 0.25); ro ~ U(5, 15) · tol abs 1e-12, rel 1e-9  [40 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-11 16:44",
+   "toolchain": "9e0dda8329d4"
+  },
+  "amtline:lrun/c99@darwin-arm64": {
+   "status": "pass",
+   "hash": "cca4b5daf235ac15",
+   "cases": 40,
+   "worst_excess": -1e-12,
+   "evidence": [
+    "rand 40: B ∈ {1, 3, 4, 5, 8}; N ∈ {40, 64}; n0 = N // 4; R ∈ {6}; law ∈ {0, 1, 2, 3, 4, 5, 6}; hold ∈ {0, 1, 2}; kind ∈ {0, 1}; wall ∈ {0, 1}; face ∈ {0, 1, 2}; prof ∈ {0, 1}; maxsteps ∈ {400}; phys ~ U(0.1, 0.4); drv ~ U(0.02, 0.4); cfl ~ U(0.2, 0.5); tm ~ U(0.05, 0.25); ro ~ U(5, 15) · tol abs 1e-12, rel 1e-9  [40 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-11 16:44",
+   "toolchain": "9d6fbe5cb257"
   }
  },
  "history": [
@@ -7954,6 +7990,94 @@
    "unit": "dc554d53bbaf2e0e",
    "platform": "linux-x86_64",
    "toolchain": "9e0dda8329d4"
+  },
+  {
+   "at": "2026-12-11 16:05:43",
+   "cmd": "check",
+   "package": "amtline",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 1,
+   "unit": "7c54b246331f6ebd",
+   "platform": "linux-x86_64",
+   "toolchain": "9e0dda8329d4"
+  },
+  {
+   "at": "2026-12-11 16:10:04",
+   "cmd": "check",
+   "package": "amtline",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 2,
+   "unit": "44767dfbac19d608",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "9e0dda8329d4"
+  },
+  {
+   "at": "2026-12-11 16:40:21",
+   "cmd": "check",
+   "package": "amtline",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 2,
+   "unit": "1b355d804b7e050c",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "9e0dda8329d4"
+  },
+  {
+   "at": "2026-12-11 16:41:21",
+   "cmd": "check",
+   "package": "amtline",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 2,
+   "unit": "1b355d804b7e050c",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "9e0dda8329d4"
+  },
+  {
+   "at": "2026-12-11 16:42:12",
+   "cmd": "check",
+   "package": "amtline",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "930b34ac212488b4",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "9e0dda8329d4"
+  },
+  {
+   "at": "2026-12-11 16:42:41",
+   "cmd": "check",
+   "package": "amtline",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "cac43e16e68d692e",
+   "platform": "darwin-arm64",
+   "toolchain": "9d6fbe5cb257"
+  },
+  {
+   "at": "2026-12-11 16:44:33",
+   "cmd": "check",
+   "package": "amtline",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "18f6174db56b24d7",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "9e0dda8329d4"
+  },
+  {
+   "at": "2026-12-11 16:44:58",
+   "cmd": "check",
+   "package": "amtline",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "d1055ec977cc0530",
+   "platform": "darwin-arm64",
+   "toolchain": "9d6fbe5cb257"
   }
  ],
  "bud": {
@@ -8672,6 +8796,12 @@
    "package": "amtstream.ilk",
    "spec_sha256": "30f1f4166be3998e",
    "generator": "sonnet-5.5 (claude-sonnet-5-5) in OpenCode, a subagent of the amtflow session · drafted 2026-12-10 · no sampling seed",
+   "ratified": "no"
+  },
+  "amtline": {
+   "package": "amtline.ilk",
+   "spec_sha256": "7ba1356eae37c0f8",
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
    "ratified": "no"
   }
  }
