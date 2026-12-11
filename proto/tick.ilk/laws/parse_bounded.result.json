@@ -1,0 +1,24 @@
+{
+ "kind": "bounded",
+ "cell": "tick:parse/aarch64",
+ "platform": "darwin-arm64",
+ "cell_hash": "bc62f7cbe272b9f8",
+ "domain": "A: every state (k, h, n) in {0..19, 128, 255} x {0..7, 128, 255} x {0, 1, 2, 3, R-3 .. R+1, 65535} and every byte, one-byte reads; B: every state in {0..17} x {0..5} x {0, R-2, R-1} and every pair of bytes as one read; C: from the start, every string of length 0..6 over GET/ HP1.\\r\\nx and 0, read whole; D: from the start, the request line then every string of length 0..9 over \\r \\n x, read in two pieces cut at every point; E: requests of R-3..R+3 bytes, ended or not, in reads of 4096 (R = 16384). Each case with its arrays against an unmapped page above, then below",
+ "cases": 28531703,
+ "seconds": 35.0,
+ "port_check_cases": 82,
+ "mutants": {},
+ "toolchain": {
+  "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "glslc": null,
+  "kernel": "27.0.0",
+  "host": "t8132 aarch64 arm64",
+  "python": "3.14.10",
+  "metal": "macOS 27.0.1 runtime compiler, MSL 3.1, safe math",
+  "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "ilk.py": "215233613c33b6f9"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "kind": "bounded",
+ "cell": "tick:render/aarch64",
+ "platform": "darwin-arm64",
+ "cell_hash": "9ca31c7d4a23c022",
+ "domain": "A: t = 1797000000 and every c in 0..2^17; B: c = 3 and every t in 0..2^24 and in 1797000000..1797000000+2^24; C: every t in {0..99, 10^j-1, 10^j, 10^j+1 (j=1..19), 2^j-1, 2^j, 2^j+1 (j=1..63), 2^64-1} x every c in {0..99, 10^j-1, 10^j, 10^j+1 (j=1..9), 2^j-1, 2^j, 2^j+1 (j=1..31)}, t and c read as unsigned 64-bit. Each case with its output against an unmapped page above, then below",
+ "cases": 33761847,
+ "seconds": 37.3,
+ "port_check_cases": 127,
+ "mutants": {},
+ "toolchain": {
+  "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "glslc": null,
+  "kernel": "27.0.0",
+  "host": "t8132 aarch64 arm64",
+  "python": "3.14.10",
+  "metal": "macOS 27.0.1 runtime compiler, MSL 3.1, safe math",
+  "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "ilk.py": "215233613c33b6f9"
+ }
+}

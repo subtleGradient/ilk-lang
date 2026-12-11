@@ -1,0 +1,24 @@
+{
+ "kind": "bounded",
+ "cell": "tick:slots/aarch64",
+ "platform": "darwin-arm64",
+ "cell_hash": "cca1041bb2605fe3",
+ "domain": "A: every table of n = 0..8 slots, every mode in {0, 1, 2, 3}; B: n = 1024 and every 32-bit word once as a mode; C: n = 65600 with mode 2 at every k-th slot and 1 elsewhere, k = 1..64. Each case with its arrays against an unmapped page above, then below",
+ "cases": 4281749,
+ "seconds": 18.0,
+ "port_check_cases": 27,
+ "mutants": {},
+ "toolchain": {
+  "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "glslc": null,
+  "kernel": "27.0.0",
+  "host": "t8132 aarch64 arm64",
+  "python": "3.14.10",
+  "metal": "macOS 27.0.1 runtime compiler, MSL 3.1, safe math",
+  "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "ilk.py": "215233613c33b6f9"
+ }
+}
