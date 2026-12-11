@@ -353,7 +353,7 @@ class Author(unittest.TestCase):
         for line, why in (("add x0, x0, #1; ret", "each instruction has its own line"), ("b #8", "assemblers disagree"), ("b 1f", "numbered labels"),
                           ("add x0, x1, #010", "octal"), (".word 1, 2", "one word per line"), (".ascii \"Hi\"", "`.word 0x00006948`"),
                           ("ld1 {v0.4s, v2.4s}, [x0]", "must follow each other"), ("add x0, x1, x31", "no `x31`"), ("//@ inv a: x", "ilk-inv"),
-                          ("add x0, x1, w2, uxtw #5", "is a shift, 0..4"), ("ldr x0, [x0], #8", "undefined"), ("ldp x1, x1, [x0]", "undefined"), ("bl .+8", "whole programs"), ("svc #0", "whole programs"), (".float 16777217", "halfway"),
+                          ("add x0, x1, w2, uxtw #5", "is a shift, 0..4"), ("ldr x0, [x0], #8", "use another register"), ("ldp x1, x1, [x0]", "undefined"), ("bl .+8", "whole programs"), ("svc #0", "whole programs"), (".float 16777217", "halfway"),
                           ("add x0, x1, x2, ror #3", "undefined"), ("b.eq .+6", "whole number of instructions")):
             with self.subTest(line):
                 es = self.errors(f"mov x0, x1\n{line}\nret")
@@ -368,7 +368,9 @@ class Author(unittest.TestCase):
              ("uxtw w0, w0", "`mov w0, w1`"), ("add x0, x0, w2", "`add x0, x0, x2`"), ("sub x4, w0, #256", "`sub x4, x0, #256`"),
              ("ldrb w5, [x0, w3]", "`ldrb w5, [x0, w3, uxtw]`"), ("strb x5, [x0, #3]", "`strb w5, [x0, #3]`"), ("cmp x2, wzr", "`cmp x2, xzr`"),
              ("ldrb w31, [x1]", "`ldrb w9, [x1]`"), ("b.eq Lone", "add it where the jump should land"), ("sub x4, x1, -4", "write `add x4, x1, #4`"),
-             ("ldp d8, d9, [sp], #12", "in steps of 8"))
+             ("ldp d8, d9, [sp], #12", "in steps of 8"),
+             # the second round's
+             ("ldrb w0, [x0], #1", "use another register for the data"), ("b .hi L1", "`b.hi L1`"), ("cmp x1, #1 ,", "no comma at the end: `cmp x1, #1`"))
 
     def test_slips_of_weak_models(self):
         for typed, lead in self.SLIPS:

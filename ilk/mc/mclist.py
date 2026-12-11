@@ -871,6 +871,10 @@ class Isa:
         if len(words) == 1:
             (w, f), = words.items()
             if not any(w & m == v for m, v in f.e.pats) or f.e.undefined(f.e.unpack(w)):
+                v = f.e.unpack(w)
+                if "p" in v and "t" in v and v["n"] in (v["t"], v.get("a")) and v["n"] != 31:     # a stepping load or store
+                    r, does = v["n"], "loads over" if f.op.startswith("ld") else "stores"
+                    raise Bad(f"this line steps the address in x{r} and also {does} the same register (w{r} is the low half of x{r}): use another register for the data")
                 raise Bad("Arm leaves the result of this combination of operands undefined")
             return w
         if words:
@@ -918,6 +922,10 @@ class Isa:
         reads = lambda x: self._canon(x, c)         # noqa: E731
         if (m := re.match(r"[\w.]+(,)", line)) and (y := reads(line[:m.start(1)] + " " + line[m.end():])):
             return f"no comma after the instruction's name: `{y}`"
+        if line.endswith(",") and (y := reads(line.rstrip(" ,"))):
+            return f"no comma at the end: `{y}`"
+        if (m := re.match(r"b\s+\.(\w+\s.*)", line)) and (y := reads("b." + m[1])):
+            return f"no space in the instruction's name: `{y}`"
         # words after a line that reads
         for k in reversed([m.start() for m in re.finditer(r"\s+", line)]):
             rest = line[k:].strip()
