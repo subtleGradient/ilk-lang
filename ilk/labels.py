@@ -171,7 +171,7 @@ def proof_inputs(pkg, col, tier, proof=None):
     pkg = Path(pkg)
     proof = proof or pkg / "impl" / tier / f"{col}{prove.EXT}"
     try:
-        text, _segs, laws, _status = prove.assemble(pkg, col, tier, proof)
+        text, _segs, laws = prove.generate(pkg, col, tier, proof)
     except (ValueError, OSError):
         return None
     ns = f"{prove.ident(pkg.name.removesuffix('.ilk'))}.{prove.ident(col)}"
