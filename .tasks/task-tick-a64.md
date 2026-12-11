@@ -12,7 +12,7 @@ gold through `tools/gold-slot`; no load tests on gold. Cells get `ilk check`, a 
 
 Done when `conform` passes on gold and under qemu, the cells are `bounded`, and the binary's size and RSS are recorded.
 
-## Evidence (2026-12-11, lane/tick-a64, Claude Opus 5.5; started 17:01, this entry 17:50)
+## Evidence (2026-12-11, lane/tick-a64, Claude Opus 5.5; started 17:01, this entry 17:48)
 
 **Honest status: not done.** Reached: the server exists as listings only, builds to a static ELF with no assembler,
 linker or libc, passes conform under qemu, and its three cells are `bounded`. Missing: (1) the blind mutants for the
@@ -81,5 +81,5 @@ note there; (3) gold was not run: the orchestrator named renegade and qemu inste
   larger fd would be a "close with no reason"; (d) the proof will need K-regs (a system call changes only x0);
   (e) the contract's `epoll_wait` is `epoll_pwait` with a null mask on arm64 (no `epoll_wait` syscall); (f) the timer's
   phase is in no law, so generator lateness needs the server to arm the timer on whole seconds (task-tick-protocol-sync).
-- **Cost**: 17:01 to 17:50, about 50 minutes wall clock. Generated tokens were not measured (the harness gives no count);
+- **Cost**: 17:01 to 17:48, about 47 minutes wall clock. Generated tokens were not measured (the harness gives no count);
   estimate about 90k.
