@@ -73,13 +73,14 @@ repository root; `ilk` is `nix run .#ilk --`, an installed `ilk`, or `python3 il
 ilk check proto/mayaz.ilk && ilk build proto/mayaz.ilk     # there; or with --target T
 ilk merge proto/mayaz.ilk /path/to/its/ledger.json           # here, after copying bin/<folder>/ back
 ```
-Each platform's records are keyed by its os and arch, so `merge` takes the other machine's records for its own
-platforms and never touches this machine's. That is how `darwin-arm64` evidence (checked on an M4 mini) and
-`linux-x86_64` evidence (checked on tosh, an i7-7700K with a GTX 1080) sit beside `linux-aarch64` evidence, checked
-on an M1 Air. It takes a platform's records only when they were checked more recently than the ones already here
-(the newest `checked` time on each side), and says which platforms it skipped: a ledger that began as a copy of
-another machine's still holds that copy's records, and merging it must not put them back over fresher ones. Merge
-each machine's ledger in any order; merging one twice changes nothing. The rule trusts the machines' clocks.
+Each platform's records are keyed by its os and arch. That is how `darwin-arm64` evidence (checked on an M4 mini)
+and `linux-x86_64` evidence (checked on tosh, an i7-7700K with a GTX 1080) sit beside `linux-aarch64` evidence,
+checked on an M1 Air. `merge` chooses one record at a time (the rule: [ilk/ledgermerge.py](../../../ilk/ledgermerge.py)).
+It recomputes each record's hash for its own platform and toolchain pin, as `ilk status` does, and runs nothing. A
+record valid for the files here beats a stale one, and between two valid ones the newer wins. So a ledger that began
+as a copy of another machine's can't put its stale records back over fresher ones, and merging one twice changes
+nothing. A record it can't judge here keeps this ledger's record, is reported, and makes `merge` exit 1. The same
+rule is `proto/ledger.json`'s git merge driver.
 
 **When the identity changes.** Any edit to `ilk/ilk.py` at the repository root (or `proto/ref/spec.py`, the golden data or the toolchain)
 changes every cell hash and unit, so the ledger's records no longer match and `build` refuses until each

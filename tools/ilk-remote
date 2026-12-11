@@ -65,7 +65,7 @@ lane_procs() {   # lane_procs DIR: processes whose working directory is inside D
 job_outputs() { find . \( -name .git -o -name ".venv*" -o -path ./.ilk-remote \) -prune -o ! -type d -newer ".ilk-remote/$1.start" -print0 > ".ilk-remote/$1.outputs.tmp" && mv ".ilk-remote/$1.outputs.tmp" ".ilk-remote/$1.outputs"; }
 '
 
-# bring the evidence home: the ledger (merged: only the host's platforms come over, and only when newer) and
+# bring the evidence home: the ledger (merged record by record: ilk/ledgermerge.py) and
 # anything asked for with --fetch. Sets BRING_FAILED when something did not arrive.
 bring_home() {
   local tmp p src
@@ -74,7 +74,11 @@ bring_home() {
   rsync -az -e "ssh ${SSH_OPTS[*]}" "$H:$REMOTE/proto/ledger.json" "$tmp/ledger.json" 2>/dev/null; src=$?
   if [ $src = 0 ]; then
     if cmp -s "$tmp/ledger.json" proto/ledger.json; then echo "== ledger unchanged on $HOST"
-    elif [ -n "$MERGE" ]; then "$(local_python)" ilk/ilk.py merge proto/mayaz.ilk "$tmp/ledger.json" || BRING_FAILED=1
+    elif [ -n "$MERGE" ]; then
+      if ! "$(local_python)" ilk/ilk.py merge proto "$tmp/ledger.json"; then   # 1: a record it could not judge here
+        echo "== $HOST's ledger kept at $tmp/ledger.json: ours kept where it could not judge (above)" >&2
+        BRING_FAILED=1; tmp=
+      fi
     else echo "== $HOST's ledger: $tmp/ledger.json (not merged)"; tmp=; fi
   elif [ $src != 23 ]; then BRING_FAILED=1                      # 23: the lane has no ledger
   fi

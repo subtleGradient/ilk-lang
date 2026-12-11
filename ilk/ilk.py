@@ -104,7 +104,9 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
   ilk.py cap     PKG                  static cage lint of every CPU-tier assembly cell (objdump; AArch64, x86-64)
   ilk.py bud     PKG                  measure every \\bud workload warm; compare with the budget
   ilk.py profile PKG ID...            a lens: time every bound cell inside real decisions (golden item ids)
-  ilk.py merge   PKG LEDGER           keep another machine's evidence: its records for its platforms, when newer
+  ilk.py merge   PKG LEDGER [--base B] bring another ledger's evidence in, record by record: a record valid for the files
+                                      here beats a stale one, else the newer; one it can't judge keeps ours and exits 1
+                                      (ledgermerge.py; also proto/ledger.json's git merge driver)
   ilk.py list    PKG [--col C] [--tier T] [--accept]  the listing gate by hand: compare each assembly cell's machine-code
                                       listing (<col>.ilk.a64.htm, beside the cell) with the words this host builds; exit 1
                                       and the listing diff on drift. --accept writes the listings from the built library
@@ -2902,22 +2904,6 @@ def cmd_profile(prog, ids):
 
 # ----------------------------------------------------------------------------------------------- merging evidence
 
-def _plat(k: str) -> str | None:
-    return k.rsplit("@", 1)[1].strip() if "@" in k else None
-
-
-def _scope(k: str) -> tuple:
-    """(package, platform) of a qualified ledger or bud key: the unit `merge` takes over whole. A proof record belongs to
-    no platform (prove.py, "Proof records"), so each is its own unit: a host that proved one cell must not drop another
-    host's proof of another cell."""
-    pkg, rest = k.split(":", 1)[0], _plat(k)
-    return (pkg, k.split(":", 1)[1]) if rest == "proof" else (pkg, rest)
-
-
-def _newest(cells: dict, scope: tuple) -> str:
-    return max((v.get("checked", "") for k, v in cells.items() if _scope(k) == scope), default="")
-
-
 def cmd_list(prog, cols=None, tiers=None, accept=False):
     """Compare each assembly cell's machine-code listing with the words this host's build produces (ilk/mcgate.py: the
     gate that check, build and prove run); exit 1 and print the listing diff on any difference. With --accept, write the
@@ -2981,41 +2967,24 @@ def cmd_words(path: str, kinds: bool = False):
     return 0
 
 
-def cmd_merge(prog, other: str):
-    """Bring another machine's evidence into this ledger: its records for platforms other than this host's (keys
-    end in @<os>-<arch>), its toolchain pins, its bud measurements and its history. This host's records are never
-    replaced: each platform's evidence is its own, and only that platform's checker writes it. A platform's records
-    come over only when theirs were checked more recently than ours (the newest `checked` time of each side): a
-    ledger that began as a copy of this one, or of a third machine's, still holds that copy's records, and they must
-    not return over fresher ones. Skipped platforms are reported. The rule trusts the machines' clocks."""
-    led, oth = load_ledger(prog), ledger_v2(json.loads(Path(other).read_text()), prog.name)
-    here = os_arch()
-    offered = {_scope(k) for k in oth.get("cells", {}) if "@" in k and _plat(k) != here}
-    theirs, skipped = set(), {}
-    for p in offered:                         # per package and platform
-        ours_t, theirs_t = _newest(led["cells"], p), _newest(oth["cells"], p)
-        if theirs_t > ours_t:
-            theirs.add(p)
-        else:
-            skipped[p] = (theirs_t, ours_t)
-    for k in [k for k in led["cells"] if _scope(k) in theirs]:
-        del led["cells"][k]                   # their platform's old records: replaced wholesale by theirs
-    took = {k: v for k, v in oth.get("cells", {}).items() if _scope(k) in theirs}
-    led["cells"].update(took)
-    led.setdefault("toolchains", {}).update(oth.get("toolchains", {}))
-    for name, st in oth.get("packages", {}).items():
-        led["packages"].setdefault(name, st)
-    bud = led.setdefault("bud", {})           # a measurement comes over when it is newer than ours
-    bud.update({k: v for k, v in oth.get("bud", {}).items() if _plat(k) not in (None, here)
-                and v.get("at", "") > bud.get(k, {}).get("at", "")})
-    seen = {json.dumps(h, sort_keys=True) for h in led["history"]}
-    led["history"] += [h for h in oth.get("history", []) if json.dumps(h, sort_keys=True) not in seen]
-    led["history"].sort(key=lambda h: h.get("at", ""))
-    save_ledger(prog, led)
-    print(f"merged {len(took)} records for {', '.join(f'{p} ({n})' for n, p in sorted(theirs)) or 'no other platform'}")
-    for (n, p), (t, o) in sorted(skipped.items()):
-        print(f"skipped {p} ({n}): theirs checked {t or 'never'}, ours {o} (theirs is not newer: a copy, or already merged)")
-    return 0
+def cmd_merge(path: str, other: str, base: "str | None" = None):
+    """Bring another ledger's evidence into the one beside PKG (or in the folder PKG), choosing per record and judging
+    against the files of this checkout. The rule, and the git merge driver that shares it: ledgermerge.py."""
+    sys.path.insert(0, str(HERE))
+    import ledgermerge
+    p = Path(path)
+    root, name = (p.parent, p.name.removesuffix(".ilk")) if p.name.endswith(".ilk") else (p, "")
+    mine = root / "ledger.json"
+    read = lambda f: ledger_v2(json.loads(Path(f).read_text()), name)
+    ours = read(mine) if mine.exists() else {"cells": {}, "history": [], "packages": {}}
+    theirs = read(other)
+    judge = ledgermerge.Judge(HERE, root, {**theirs.get("toolchains", {}), **ours.get("toolchains", {})})
+    led, report, ok = ledgermerge.merge(ours, theirs, read(base) if base else None, judge)
+    tmp = mine.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(led, indent=1, ensure_ascii=False) + "\n")
+    os.replace(tmp, mine)
+    ledgermerge.describe(report, ok)
+    return 0 if ok else 1
 
 
 # ----------------------------------------------------------------------------------------------- main
@@ -3072,6 +3041,8 @@ def main(argv):
         import ratify
         cols = argv[argv.index("--col") + 1].split(",") if "--col" in argv else None
         return ratify.run(path, cols, sys.modules[__name__])
+    if cmd == "merge":   # evidence, not a package: a package that doesn't align still takes its evidence
+        return cmd_merge(path, argv[3], argv[argv.index("--base") + 1] if "--base" in argv else None)
     if cmd == "words":   # a listing is a file, not a package
         return cmd_words(path, "--kinds" in argv)
     prog = parse(path)
@@ -3099,8 +3070,6 @@ def main(argv):
         return cmd_cap(prog)
     if cmd == "profile":
         return cmd_profile(prog, argv[3:])
-    if cmd == "merge":
-        return cmd_merge(prog, argv[3])
     if cmd == "list":
         return cmd_list(prog, argv[argv.index("--col") + 1].split(",") if "--col" in argv else None,
                         argv[argv.index("--tier") + 1].split(",") if "--tier" in argv else None, "--accept" in argv)
