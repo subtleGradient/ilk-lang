@@ -161,12 +161,13 @@ class Gate(unittest.TestCase):
             s.write_text(s.read_text().replace("lsl     x6, x5, #3", "lsl     x6, x5, #4", 1))
             prog = ilk.parse(str(pkg))
             err = io.StringIO()
-            with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as cm:
-                with tempfile.TemporaryDirectory() as b:
-                    libs = ilk.write_build(prog, ilk.effective(prog, ilk.binding(prog, ilk.load_ledger(prog))), Path(b))
-                    ilk.gate_listings(prog, libs["cpu"])
-            self.assertEqual(cm.exception.code, 1)
+            with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()), \
+                    self.assertRaises(SystemExit) as cm:
+                ilk.cmd_build(prog)                  # the real command: the fixture has no evidence, so it refuses
+            self.assertEqual(cm.exception.code, 1)   # for that too; the drift must be among the reasons
             self.assertIn("+ubfm g f 60 59", err.getvalue())
+            self.assertIn("not the committed listing's", err.getvalue())
+            self.assertFalse((pkg / "bin").exists())
 
     def test_prove_refuses(self):
         """prove's gate (prove.listing_gate) refuses the same drift before Lean runs."""

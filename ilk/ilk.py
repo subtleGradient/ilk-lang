@@ -1526,8 +1526,12 @@ def gate_listings(prog, lib, cols=None):
     bad = mc().check(prog, lib, cpu_chain(prog), cols)
     if bad:
         print("\n".join(bad), file=sys.stderr)
-        die(f"refusing: {len(bad)} cell(s) whose built words are not the committed listing's (diff above). If the change is "
-            f"meant: `ilk list {rel_root(prog, prog.path)} --accept`, review `git diff`, commit the listing", 1)
+        die(gate_hint(prog, bad), 1)
+
+
+def gate_hint(prog, bad) -> str:
+    return (f"refusing: {len(bad)} cell(s) whose built words are not the committed listing's (diff above). If the change "
+            f"is meant: `ilk list {mc().shown(prog.path)} --accept`, review `git diff`, commit the listing")
 
 
 def cmd_build(prog):
@@ -1542,6 +1546,12 @@ def cmd_build(prog):
     refuse += [f"kernel {c.name}/{t} has not passed at its current hash" for t in shipped
                for c in kernels(prog, t) if not passed(prog, led, c, t)]
     unit = unit_hash(prog, bind)
+    stage = prog.root / "build" / prog.name / "publish" / plat
+    libs = write_build(prog, bind, stage, devices=shipped)     # built first: the listing gate reads it
+    drift = mc().check(prog, libs["cpu"], cpu_chain(prog))
+    if drift:
+        print("\n".join(drift), file=sys.stderr)
+        refuse.append(gate_hint(prog, drift).removeprefix("refusing: "))
     stale = stale_drivers(prog, led, bind, unit)
     if stale:
         tgt = f" --target {','.join(cpu_chain(prog))}" if TARGET else ""
@@ -1549,9 +1559,6 @@ def cmd_build(prog):
                       f"binding, the golden data or the toolchain changed since): run `ilk check{tgt} --col {','.join(stale)}`")
     if refuse:
         die("refusing to publish:\n  " + "\n  ".join(refuse), 1)
-    stage = prog.root / "build" / prog.name / "publish" / plat
-    libs = write_build(prog, bind, stage, devices=shipped)
-    gate_listings(prog, libs["cpu"])
     # a device library is published as lib<NAME>_<tier>.<engine class><SO> (libmayaz_agx.gpu.so): its tier and the
     # kind of engine it serves at a glance. Nothing links it by name; the manifest names it for every consumer.
     names = {libs["cpu"]: libs["cpu"].name}
