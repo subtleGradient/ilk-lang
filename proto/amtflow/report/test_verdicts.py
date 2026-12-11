@@ -156,6 +156,34 @@ class A005(unittest.TestCase):
         self.assertEqual((r["verdict"], r["exploratory"]), ("supported", False))
 
 
+class Mirror(unittest.TestCase):
+    def test_signed_and_zero_metrics(self):
+        self.assertEqual(V.mirror_residual("as_min", [0.0], [0.0])[0], 0.0)             # ln(0/0) was the bug
+        self.assertAlmostEqual(V.mirror_residual("as_min", [-0.5], [-0.5])[0], 0.0)
+        self.assertAlmostEqual(V.mirror_residual("H", [-6.6], [6.6])[0], 0.0)           # pseudo-scalar flips
+        self.assertAlmostEqual(V.mirror_residual("Wr", [-3.883], [3.883])[0], 0.0)
+        self.assertAlmostEqual(V.mirror_residual("H", [-6.6], [-6.6])[0], 2.0)          # not flipped: a real failure
+        self.assertAlmostEqual(V.mirror_residual("E", [1.0], [1.002])[0], 0.002 / 1.002)
+        ok, _ = V.mirror_check("as_min", [0, 1], V.mirror_residual("as_min", [0.0, -0.2], [0.0, -0.2]))
+        self.assertIs(ok, True)
+        ok, _ = V.mirror_check("E", [0, 1], [2e-3, 2e-3])
+        self.assertIs(ok, False)
+        ok, _ = V.mirror_check("as_min", [0, 1], [float("nan"), 0.0])
+        self.assertIsNone(ok)                                                             # unknown, never failed
+
+    def test_growth_flag(self):
+        t = np.arange(0, 10, 0.05)
+        chaos = 1e-6 * np.exp(0.5 * t)[None]
+        fast = 1e-7 * np.exp(1.5 * t)
+        slow = 1e-7 * np.exp(0.2 * t)
+        self.assertIs(V.mirror_check("E", t, fast, chaos)[1], True)
+        self.assertIs(V.mirror_check("E", t, slow, chaos)[1], False)
+        self.assertIsNone(V.mirror_check("E", t, slow, None)[1])
+        late = np.where(t < 3, 1e-7, 1e-7 * np.exp(3 * (t - 3)))                          # tracker metric, after untying
+        self.assertIs(V.mirror_check("dmin", t, late, chaos, t_untie=3.0)[1], False)
+        self.assertIs(V.mirror_check("E", t, late, chaos)[1], True)
+
+
 class Rules(unittest.TestCase):
     def test_richardson_second_order(self):
         f = lambda N: 1.0 + 3.0 / N ** 2  # noqa: E731

@@ -229,7 +229,7 @@ def stratum_evidence(pool: Pool, st):
                     continue
                 k = min(nT, len(c["diag"]["t"]))
                 for m in S.PRIMARY_SCALARS:
-                    x = np.abs(np.log(np.abs(_series(a, m, k)) / np.abs(_series(c, m, k))))
+                    x = V.mirror_residual(m, _series(a, m, k), _series(c, m, k))     # relative (§7.4, A30)
                     x = np.pad(x, (0, nT - k), constant_values=np.nan)
                     mir[m] = x if m not in mir else np.fmax(mir[m], x)
             runs += [x["run"] for pair in chaos_pairs[kind] for x in pair]
@@ -317,7 +317,8 @@ def stratum_evidence(pool: Pool, st):
             continue
         td, x = distance_series(n0[0], sc[0], "D_sh")
         keep = td <= r_.t_untie
-        expl.append(bool(len(x) and keep.any() and np.all(x[keep] <= 1e-3)))
+        xs = x[keep] if len(x) else x
+        expl.append(None if (not len(xs) or not np.isfinite(xs).all()) else bool(np.all(xs <= 1e-3)))
         ev.runs.append(sc[0]["run"])
     ev.pmed_scaled_explains = None if (not expl or None in expl) else all(expl)
     ours = 0
@@ -327,7 +328,7 @@ def stratum_evidence(pool: Pool, st):
     ev.amendments = sorted({a for s in pool.real if s.get("_st") == st for a in s["meta"]["params"].get("amendments", [])})
     V.finish_evidence(ev)
     if all(pmed):
-        ok = True
+        ok, computable = True, False
         for N, pm in zip(fin2, pmed):
             r = next(x for x in res if x.grid == N)
             W = V.window(r, ev.horizon)
@@ -336,9 +337,11 @@ def stratum_evidence(pool: Pool, st):
                 med = np.median(np.stack([_series(s, m, k) for s in pm]), 0)
                 lr = V.lr_of(med, np.median(r.n[m][:, :k], 0))
                 F = V.lr_floor(r, m)[:k]
-                if np.any((np.abs(lr) > F)[W[:k]] & np.isfinite(lr[W[:k]])):
+                fin_ = np.isfinite(lr[W[:k]])
+                computable |= bool(fin_.any())
+                if np.any((np.abs(lr) > F)[W[:k]] & fin_):
                     ok = False
-        ev.negative_control_pass = ok
+        ev.negative_control_pass = ok if computable else None              # nothing computable: unknown
         ev.runs += [s["run"] for pm_ in pmed for s in pm_]
     return ev
 
@@ -383,9 +386,13 @@ def real_tables(pool: Pool, evs: dict):
                                      ratio_to_floor=rtf, frac_window_above_3floors=above, richardson_effect=er[0], richardson_err=er[1],
                                      hedges_g=V.hedges_g(a, b), hedges_g_ci=list(V.bootstrap(V.hedges_g, a, b, n=500, seed=r.grid))))
                 if r.mirror_lr.get(m) is not None:
-                    res0 = float(np.nan_to_num(r.mirror_lr[m][0], nan=math.inf))
-                    T["mirror"].append(P.row(sid, r.grid, 1, False, ev.runs, ic="p,n", metric=m, residual=float(np.nanmax(r.mirror_lr[m])),
-                                             **{"pass": res0 < 1e-3}))
+                    ok, grows = V.mirror_check(m, r.t, r.mirror_lr[m], r.same_lr.get(m), r.t_untie)
+                    x = np.asarray(r.mirror_lr[m], float)
+                    T["mirror"].append(P.row(sid, r.grid, 1, False, ev.runs, ic="p,n", metric=m,
+                                             residual=float(np.nanmax(x)) if np.isfinite(x).any() else None,
+                                             residual_t0=float(x[0]) if np.isfinite(x[0]) else None,
+                                             **{"pass": ok}, status={True: "pass", False: "failed", None: "unknown"}[ok],
+                                             grows_faster_than_chaos=grows))
             for d, D in r.D.items():
                 for kind, key in (("p", "pp"), ("n", "nn")):
                     x = np.asarray(D[key], float)

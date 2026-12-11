@@ -247,6 +247,12 @@ AMBIGUITIES = [
     ("A27", "H1c: the class of 'p' over several seeds", "the lower median of the seeds' classes"),
     ("A28", "the negative control 'stays under the floor'", "|LR(p_med, n)| <= F(t) at every t in W, at both "
      "finest grids, for every primary scalar"),
+    ("A30", "§7.4 'residual above 1e-3 relative' for signed metrics", "|m - m'| / max(|m|, |m'|) with H and Wr "
+     "sign-flipped (pseudo-scalars), 0 when both are 0; a residual that cannot be computed is 'unknown', never a "
+     "failure (as_min = 0 at t = 0 had given ln(0/0) and falsely invalidated three strata, 2026-12-10 21:47)"),
+    ("A31", "§7.4 'or growing faster than the chaos control'", "a reported flag (growth rate of the mirror residual "
+     "against that of the largest same-kind |ln m/m'|), tracker-based metrics only up to the first untying; it does "
+     "not stop spending by itself"),
     ("A29", "when the seeds control (§7.5) is complete", "at least 3 seeds per kind (the broad-sweep set) at the "
      "two finest grids; H0 support separately needs 8"),
 ]

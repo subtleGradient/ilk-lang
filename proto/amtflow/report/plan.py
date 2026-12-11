@@ -222,6 +222,23 @@ def queue():
         R.append(item("rest", ic, ("M2a", "R1", "A1"), 216, 0, box=6.0, block="Q2", why="M2a (A-001), box 6 fm"))
     R += pair_block(("M0r2000", "R3", "A1"), [144], (0,), (), cat="rest", block="Q10")
     R.append(item("rest", "t25", P0, 192, 0, block="Q10", why="five lobes (stretch)"))
+    # 2026-12-11 (orchestrator, after the false invalidation): the ~6 h left. tosh: swaps at 192 s1 (with their base
+    # and its chaos twin) -> lobes + ring + flipped crossing at 192 s1 -> d2, he4 hero -> p, n at 384 s1 -> p_med at
+    # 256 and 384 -> lobes at 256 -> the rest of tosh's list. cake: swaps and lobes at 144 first, then the control
+    # sets (Re 2000, Re 500); R2 and extra seeds last. Decided before any verdict; no item added or dropped.
+    def take(lst, pred):
+        a_ = [x for x in lst if pred(x)]
+        return a_, [x for x in lst if not pred(x)]
+    first, T = take(T, lambda x: x["block"] == "night3" and x["category"] in ("pair", "swap"))
+    lob, T = take(T, lambda x: x["block"] == "night3" and x["category"] == "lobe")
+    nuc, T = take(T, lambda x: x["ic"] in ("d2", "he4"))
+    big, T = take(T, lambda x: x["N"] == 384 and x["ic"] in ("p", "n"))
+    pm, T = take(T, lambda x: x["ic"] == "p_med" and (x["N"] == 384 or (x["N"] == 256 and x["block"] == "night2")))
+    l256, T = take(T, lambda x: x["block"] == "night5")
+    T = first + lob + nuc + big + pm + l256 + T
+    c144, C = take(C, lambda x: x["block"] == "cake2")
+    late, C = take(C, lambda x: x["block"] in ("cake4", "cake5"))
+    C = c144 + C + late
     out, seen = [], set()
     for host, lst in (("any", gates), ("tosh", T), ("cake", C), ("any", R)):
         for x in lst:

@@ -997,7 +997,12 @@ def print_status(cfg):
     st = State(cfg)
     d = status_doc(cfg, st)
     c = d["counts"]
-    L = [f"amtflow loop {stamp()}  {'ALERT' if d['ALERT'] else 'ok'}{'  STOP requested' if d['stop'] else ''}",
+    q_all, res_all = st.queue(), st.results()
+    inval = []
+    for sid, x in sorted(d["invalid"].items()):
+        n_drop = sum(1 for it in q_all if ".".join(it["stratum"]) == sid and it["run"] not in res_all)
+        inval.append(f"INVALID {sid}: {x.get('reason')} -> {n_drop} queued runs dropped")
+    L = inval + [f"amtflow loop {stamp()}  {'ALERT' if d['ALERT'] else 'ok'}{'  STOP requested' if d['stop'] else ''}",
          f"runs: done {c.get('done', 0)}, aborted {c.get('aborted', 0)}, failed {c.get('failed', 0)}, running {c['running']}, "
          f"queued {c['queued']} of {c['total']}" + (f", held by hand-started blocks {c['external']}" if c.get("external") else "")
          + (f", on hold {c['held']} (X_tw/X_oval: bundle core)" if c.get("held") else "")]
@@ -1008,7 +1013,7 @@ def print_status(cfg):
     rate_min = max(1e-9, d["rate_runs_per_hour"])
     eta = "unknown" if not d["rate_runs_per_hour"] else "%.1f h" % (c["queued"] / rate_min)
     L.append(f"est GPU-min left {d['est_gpu_min_left']}; at {d['rate_runs_per_hour']} runs/h the queue ETA is {eta}")
-    for a in d["alerts"][:6]:
+    for a in [x for x in d["alerts"] if not x.startswith("stratum ")][:6]:
         L.append(f"ALERT {a}")
     rep = data(cfg) / "report" / "verdicts.json"
     v = read_json(rep)

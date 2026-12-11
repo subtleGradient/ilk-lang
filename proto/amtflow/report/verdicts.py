@@ -285,7 +285,7 @@ def lr_floor(r: Res, m):
     if r.num_rel.get(m) is not None:
         parts.append(np.log1p(np.abs(np.asarray(r.num_rel[m], float))))
     if r.mirror_lr.get(m) is not None:
-        parts.append(np.abs(np.asarray(r.mirror_lr[m], float)))
+        parts.append(np.log1p(np.abs(np.asarray(r.mirror_lr[m], float))))    # relative residual -> log units
     if r.reading == "a005" and r.pmed_lr.get(m) is not None:            # A-005: sensitivity to a 0.14 % change
         parts.append(np.abs(np.asarray(r.pmed_lr[m], float)))
     return np.max(np.stack([np.nan_to_num(x, nan=0.0) for x in parts]), 0)
@@ -359,6 +359,42 @@ def finish_evidence(ev: StratumEvidence, metrics=None):
         ev.effect_rich["D_sh"] = (rd["extrap"], rd["gci"])
         ev.converged["D_sh"] = converged(rd, rd["extrap"])
     return ev
+
+
+# ------------------------------------------------------------------------------------------------- mirror (§7.4)
+
+PSEUDO = ("H", "Wr")                     # flip sign under a mirror
+TRACKER = ("Gc", "dmin", "Wr", "ncomp", "adet", "sigma_core", "axial_flux")   # from core lines
+
+
+def mirror_residual(m, a, c):
+    """PREREG §7.4 'residual ... relative': |a - c'| / max(|a|, |c'|), c' = -c for the pseudo-scalars H and Wr (A30).
+    Both zero: 0. A value that cannot be computed is NaN ("unknown"), never a failure."""
+    a, c = np.asarray(a, float), np.asarray(c, float)
+    c = -c if m in PSEUDO else c
+    den = np.maximum(np.abs(a), np.abs(c))
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r = np.abs(a - c) / den
+    return np.where((den == 0) & np.isfinite(a) & np.isfinite(c), 0.0, r)
+
+
+def mirror_check(m, t, resid, same_lr=None, t_untie=math.inf, tol=1e-3):
+    """§7.4: pass (True / False / None = unknown) from the residual at the start; and the flag 'growing faster than
+    the chaos control' (True / False / None), a reported flag that decides nothing by itself. Tracker-based metrics
+    are judged only up to the first untying."""
+    t, resid = np.asarray(t, float), np.asarray(resid, float)
+    r0 = resid[0] if len(resid) else math.nan
+    ok = None if not np.isfinite(r0) else bool(r0 <= tol)
+    keep = (t <= t_untie) if m in TRACKER else np.ones(len(t), bool)
+    grows = None
+    if same_lr is not None and np.size(same_lr):
+        ch = np.nanmax(np.abs(np.atleast_2d(np.asarray(same_lr, float))), 0)
+        def rate(y):
+            k = keep & np.isfinite(y) & (y > 0) & (t > 0)
+            return float(np.polyfit(t[k], np.log(y[k]), 1)[0]) if k.sum() >= 4 and np.ptp(t[k]) > 0 else None
+        gm, gc = rate(resid), rate(ch)
+        grows = None if gm is None or gc is None else bool(gm > gc)
+    return ok, grows
 
 
 # ------------------------------------------------------------------------------------------------- verdict rows
