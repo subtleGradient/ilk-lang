@@ -44,12 +44,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await nav('file://' + sample);
   report.checkout = await ev(probe);
   await shot('1-enhanced.png');
-  // 2. hover on a word: offset, hex, conventional spelling
+  // 2. hover on a word: offset, hex, Arm's encoding id and fields
   const pt = await ev(`(() => { const r = document.querySelectorAll('.ln')[0].getBoundingClientRect(); return { x: r.left + 80, y: r.top + r.height / 2 }; })()`);
   await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: pt.x, y: pt.y }); await sleep(200);
   report.tip = await ev(`document.querySelector('.ilk-tip').textContent`);
   await shot('2-hover.png');
-  // 3. click a branch: jump to its label; toggle registers to x9 form; show the gutter
+  // 3. click a branch: jump to its label; show the gutter
   await ev(`document.querySelector('.lnk').scrollIntoView({block:'center'})`); await sleep(500);
   const lk = await ev(`(() => { const r = document.querySelector('.lnk').getBoundingClientRect(); return { x: r.left + 4, y: r.top + 6, t: document.querySelector('.lnk').textContent }; })()`);
   report.clicked = lk.t;
@@ -57,14 +57,18 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: lk.x, y: lk.y, button: 'left', clickCount: 1 }); await sleep(250);
   report.flash = await ev(`!!document.querySelector('.flash')`);
   await sleep(1400);
-  await ev(`document.querySelector('.bar button').click()`);         // registers
-  await ev(`document.querySelectorAll('.bar button')[1].click()`);   // gutter
-  report.regs = await ev(`[...document.querySelectorAll('.ln')].slice(0,3).map((r) => r.textContent.replace(/\\s+/g,' ')).join(' | ')`);
+  await ev(`document.querySelector('.bar button').click()`);         // gutter
+  report.gutter = await ev(`[...document.querySelectorAll('.ln')].slice(0,3).map((r) => r.textContent.replace(/\\s+/g,' ')).join(' | ')`);
   await ev(`document.querySelector('ilk-mc').scrollIntoView()`); await sleep(300);
-  await shot('3-x-regs-gutter.png');
-  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 5 });
-  await ev(`document.querySelector('.bar button').click()`);          // back to letters so the stored preference is clean
-  await ev(`localStorage.removeItem('ilk-mc.regs')`);
+  await shot('3-gutter.png');
+  await ev(`document.querySelectorAll('.ln')[2].dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: 200, clientY: 60 }))`);
+  report.aliasTip = await ev(`document.querySelector('.ilk-tip').textContent`);
+  // every listing in the checkout: each word is read, and none is drawn as an error
+  report.listings = {};
+  for (const f of execFileSync('find', [path.join(root, 'proto'), '-name', '*.ilk.a64.htm', '-not', '-path', '*/build/*']).toString().trim().split('\n').sort()) {
+    await nav('file://' + f);
+    report.listings[path.relative(root, f)] = await ev(`document.querySelectorAll('.ln').length + ' words, ' + document.querySelectorAll('.c-err').length + ' errors'`);
+  }
   // 4. copied folder, no ilk/ next to it, CDN unreachable: static HTML, no enhancement, text still there
   await nav('file://' + path.join(copyDir, 'bias.ilk.a64.htm'));
   report.copied = await ev(probe);
