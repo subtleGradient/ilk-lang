@@ -7206,13 +7206,13 @@
     "hash": "bc62f7cbe272b9f8",
     "check": {
      "version": "b83350b813d7",
-     "harness": "39572f35fe4b3809"
+     "harness": "b1019560cf466fdb"
     },
     "domain": "A: every state (k, h, n) in {0..19, 128, 255} x {0..7, 128, 255} x {0, 1, 2, 3, R-3 .. R+1, 65535} and every byte, one-byte reads; B: every state in {0..17} x {0..5} x {0, R-2, R-1} and every pair of bytes as one read; C: from the start, every string of length 0..6 over GET/ HP1.\\r\\nx and 0, read whole; D: from the start, the request line then every string of length 0..9 over \\r \\n x, read in two pieces cut at every point; E: requests of R-3..R+3 bytes, ended or not, in reads of 4096 (R = 16384). Each case with its arrays against an unmapped page above, then below",
     "count": 28531703,
     "artifact": "proto/tick.ilk/laws/parse_bounded.result.json",
-    "artifact_sha256": "8fa980e1ede534fe",
-    "checked": "2026-12-11 17:27"
+    "artifact_sha256": "40aaac3acdb75ae3",
+    "checked": "2026-12-11 18:02"
    }
   },
   "tick:render/aarch64@darwin-arm64": {
@@ -7235,13 +7235,13 @@
     "hash": "9ca31c7d4a23c022",
     "check": {
      "version": "b83350b813d7",
-     "harness": "78356cb2ddf87385"
+     "harness": "a5c3dca7d7cb33b7"
     },
     "domain": "A: t = 1797000000 and every c in 0..2^17; B: c = 3 and every t in 0..2^24 and in 1797000000..1797000000+2^24; C: every t in {0..99, 10^j-1, 10^j, 10^j+1 (j=1..19), 2^j-1, 2^j, 2^j+1 (j=1..63), 2^64-1} x every c in {0..99, 10^j-1, 10^j, 10^j+1 (j=1..9), 2^j-1, 2^j, 2^j+1 (j=1..31)}, t and c read as unsigned 64-bit. Each case with its output against an unmapped page above, then below",
     "count": 33761847,
     "artifact": "proto/tick.ilk/laws/render_bounded.result.json",
-    "artifact_sha256": "31d975d7e6a41fca",
-    "checked": "2026-12-11 17:27"
+    "artifact_sha256": "6aacbca4e7e809b0",
+    "checked": "2026-12-11 18:02"
    }
   },
   "tick:slots/aarch64@darwin-arm64": {
@@ -7263,16 +7263,16 @@
    "toolchain": "c8894ab121f1",
    "bounded": {
     "status": "pass",
-    "hash": "cca1041bb2605fe3",
+    "hash": "e2edad40f5bc00e4",
     "check": {
      "version": "b83350b813d7",
-     "harness": "d2b5d4e9e13b6b90"
+     "harness": "5990a841ab676f53"
     },
     "domain": "A: every table of n = 0..8 slots, every mode in {0, 1, 2, 3}; B: n = 1024 and every 32-bit word once as a mode; C: n = 65600 with mode 2 at every k-th slot and 1 elsewhere, k = 1..64. Each case with its arrays against an unmapped page above, then below",
     "count": 4281749,
     "artifact": "proto/tick.ilk/laws/slots_bounded.result.json",
-    "artifact_sha256": "4f49ded15a3fa06c",
-    "checked": "2026-12-11 17:27"
+    "artifact_sha256": "3f7c9926c716df81",
+    "checked": "2026-12-11 18:02"
    }
   }
  },
