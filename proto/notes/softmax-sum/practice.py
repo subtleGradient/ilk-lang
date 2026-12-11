@@ -1,7 +1,7 @@
 """practice: does softmax's float32 sum go wrong on real inputs, and does it reach the logits?
 
-    tools/ilk-remote --fetch proto/notes/softmax-sum/ cake -- env DLLM_WEIGHTS=... ilk-python proto/notes/softmax-sum/practice.py [mayaz] [rows] [gen]
-    (tosh the same; never gold.) Writes practice-<platform>.json beside this file.
+    tools/ilk-remote --fetch proto/notes/softmax-sum/ cake -- env DLLM_WEIGHTS=... ilk-python proto/notes/softmax-sum/practice.py old|now [mayaz] [rows] [gen]
+    (tosh the same; never gold.) old: the cell before 2026-12-11 (candidates/); now: the package's. Writes practice-<platform>.json beside this file.
 
 Builds the package in a scratch folder with softmax bound to probe_softmax.c, which calls the host's own cell and looks at
 every column. Each golden item runs twice: with the cell's r, and with r from the same weights added in double. Reported:
@@ -27,7 +27,8 @@ import ilk  # noqa: E402
 
 KEYS = ["columns", "long", "over", "used", "used_M", "rel", "rel_M", "drift", "drift_M", "coherence", "coherence_M", "near", "near_M",
         "max_M", "rel_sum"]
-want = sys.argv[1:] or ["mayaz", "rows", "gen"]
+cell, want = sys.argv[1], sys.argv[2:] or ["mayaz", "rows", "gen"]
+assert cell in ("old", "now"), __doc__
 tmp = Path(tempfile.mkdtemp(prefix="practice-"))
 root = tmp / "proto"
 root.mkdir()
@@ -37,6 +38,8 @@ for f in PROTO.iterdir():                        # the packages are copied, ever
     elif f.name != "build":
         (root / f.name).symlink_to(f)
 tier = "aarch64" if ilk.DARWIN else "x86_64_v3"
+if cell == "old":
+    shutil.copy(HERE / f"candidates/old.{tier}.s", root / f"common.ilk/impl/{tier}/softmax.s")
 src = (HERE / "probe_softmax.c").read_text()
 (root / "common.ilk/impl/c99/softmax.c").write_text(f"#define PROBE_REAL ilk_softmax__{tier}\n" + src)
 
@@ -66,7 +69,8 @@ def show(name, r):
 
 
 f = HERE / f"practice-{ilk.os_arch()}.json"
-out = json.loads(f.read_text()) if f.exists() else {}
+every = json.loads(f.read_text()) if f.exists() else {}
+out = every.setdefault(cell, {})
 if "mayaz" in want:
     prog, lib = library("mayaz")
     hk = ilk.hooks(prog.path)
@@ -119,5 +123,5 @@ if "gen" in want:
             stats = read(lib)
     out["dllm generations"] = {"stats": stats, "items": len(gens), "generations_changed": sum(a != b for a, b in zip(toks[0], toks[1]))}
     show("dllm, 8 golden generations", out["dllm generations"])
-f.write_text(json.dumps(out, indent=1) + "\n")
+f.write_text(json.dumps(every, indent=1) + "\n")
 shutil.rmtree(tmp)

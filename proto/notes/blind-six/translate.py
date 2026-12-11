@@ -6,6 +6,8 @@
 For each mutant: apply its Before/After block to the routine in BRIEF.txt as text ("..." in a block stands for the lines it
 elides), assemble the result with `as`, and write the listing that has exactly those words. An edit is the difference
 between the two listings. WHERE holds the two places where the author's text needs its prose to say which lines are meant.
+Since 2026-12-11 `softmax`'s sum is in double, so its listing is no longer BRIEF.txt's and both modes stop there. Its
+eight edits still apply as they are: none touches the sum (../softmax-sum/everyday.py runs them).
 A label the author leaves unused disappears, and later labels renumber: a listing names only branch targets. No word changes."""
 import difflib
 import json
