@@ -5,7 +5,7 @@
  "cell_hash": "bf024d5237553f4a",
  "domain": "R in 0..3, ldy in n..n+9, every cols in [0,ldx)^n, for ldx in 1..6 with n in 0..6 and ldx in {1,2} with n in 7..12 (x holds one fixed, distinct word per cell); and every 32-bit word once as an x value (R=1, n=ldx=ldy=1024, cols = identity). Each case with its arrays against an unmapped page above, then below",
  "cases": 7805344,
- "seconds": 14.1,
+ "seconds": 15.4,
  "port_check_cases": 344,
  "mutants": {
   "pad-one-too-many": {
@@ -16,7 +16,7 @@
    "rand": {
     "verdict": "caught",
     "report": "case 0 {'R': 64, 'n': 16, 'ldx': 64, 'ldy': 32}: wrote outside y",
-    "seconds": 0.3
+    "seconds": 0.4
    },
    "bounded": {
     "verdict": "caught",
@@ -82,12 +82,12 @@
    "rand": {
     "verdict": "slips",
     "report": "",
-    "seconds": 0.3
+    "seconds": 0.4
    },
    "bounded": {
     "verdict": "slips",
     "report": "",
-    "seconds": 14.2
+    "seconds": 15.0
    },
    "predicted": [
     "slips",
@@ -106,6 +106,6 @@
   "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
   "numpy": "2.5.4",
   "scipy": "1.18.1",
-  "ilk.py": "4addf74a8e61787c"
+  "ilk.py": "803a4ded56f3ede0"
  }
 }

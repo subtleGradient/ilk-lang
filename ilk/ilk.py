@@ -144,8 +144,12 @@ identity (architecture, flags, compilers); a device kernel adds its tier's runti
 that no source includes), the binding, the golden data, the harness and the build identity. Records are keyed
 <NAME>:<col>/<tier>@<os>-<arch>, so packages sharing a root keep their own evidence (a ledger written before that is
 read as its `store`'s package). `build`
-binds a column only to a cell that passed at its current hash, and refuses unless every driver's evidence is for
-the unit it is about to publish, on that platform.
+binds a column only to a cell that passed at its current hash and is not held as slower (below), and refuses unless
+every driver's evidence is for the unit it is about to publish, on that platform.
+Held cells. A specialized tier must not ship slower than c99. ilk/bounded/speed.py --record measures a cell against c99
+and writes `speed` {words, verdict, worst, at} into its ledger record. While the verdict is `slower` for the cell's
+current contents, no build binds the cell; it is still checked, bounded and proved. This platform's own measurement
+decides; without one, a `slower` from any other platform holds the cell here too. A cell nobody measured is not held.
 Exit codes: 0 ok, 1 a check failed or build refused, 2 usage or format error.
 Paths. PKG is explicit. Everything ilk writes goes beside it, in the package root (PKG/..): build/<NAME>/ (scratch,
 publish staging; probes and sweep memos are shared, keyed by content), ledger.json (every package's evidence), and
@@ -1498,12 +1502,25 @@ def passed(prog, led, c: Column, tier: str) -> bool:
     return bool(rec and rec.get("status") == "pass" and rec.get("hash") == cell_hash(prog, c, tier))
 
 
+def cell_words(imp) -> str:
+    """The identity a speed verdict is for: the cell's own contents, the same on every platform (cell_hash is not)."""
+    return _sha(b"".join(mc().words_blob(f) if imp.listing else f.read_bytes() for f in imp.files))[:16]
+
+
+def held(prog, led, c: Column, tier: str) -> "dict | None":
+    """The `slower` verdict that keeps this cell out of builds here, or None ("Held cells" above)."""
+    stem, words = lkey(c, tier).rsplit("@", 1)[0] + "@", cell_words(c.impl(tier))
+    got = {k: r["speed"] for k, r in led["cells"].items() if k.startswith(stem) and r.get("speed", {}).get("words") == words}
+    own = got.get(lkey(c, tier))
+    return next((v for v in ([own] if own else got.values()) if v["verdict"] == "slower"), None)
+
+
 def binding(prog, led) -> dict:
-    """column -> tier, only among cells that passed the checker at their current hash."""
+    """column -> tier, only among cells that passed the checker at their current hash and are not held as slower."""
     bind = {}
     for c in prog.columns:
         for t in candidates(prog, c):
-            if passed(prog, led, c, t):
+            if passed(prog, led, c, t) and not held(prog, led, c, t):
                 bind[c.name] = t
                 break
     return bind
@@ -2439,6 +2456,8 @@ def cmd_check(prog, only=None, fresh=False):
                 rec["units"] = {**prev, platform_name(prog): unit}
             if "bounded" in led["cells"].get(key, {}):   # earned by `ilk bounded`; valid while its hash is the cell's
                 rec["bounded"] = led["cells"][key]["bounded"]
+            if "speed" in led["cells"].get(key, {}):     # bounded/speed.py; valid while its words are the cell's
+                rec["speed"] = led["cells"][key]["speed"]
             led["cells"][key] = rec
             import labels
             pk = labels.proof_earns(prog.path, c.name, tier, led["cells"].get(labels.proof_key(prog.path, c.name, tier)))[0]

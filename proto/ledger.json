@@ -5266,8 +5266,8 @@
     "rand 8: R ∈ {1, 64, 1024}; n ∈ {1, 5, 16, 33}; ldx = 64; ldy = ceil32(n); cols ~ ints(0, 63) · tol abs 0, rel 0  [8 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-11 00:51",
-   "toolchain": "5ecb0a1bff9c"
+   "checked": "2026-12-11 01:00",
+   "toolchain": "a8afe26c9dc6"
   },
   "dllm:gather/metal@darwin-arm64": {
    "status": "pass",
@@ -5278,8 +5278,8 @@
     "rand 8: R ∈ {1, 64, 1024}; n ∈ {1, 5, 16, 33}; ldx = 64; ldy = ceil32(n); cols ~ ints(0, 63) · tol abs 0, rel 0  [8 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-11 00:51",
-   "toolchain": "5ecb0a1bff9c",
+   "checked": "2026-12-11 01:00",
+   "toolchain": "a8afe26c9dc6",
    "driver": "metal: macOS 27.0.1 (26A434) · c7c1a109620f3b45"
   },
   "dllm:vocab_part/c99@darwin-arm64": {
@@ -5432,8 +5432,67 @@
     "rand 8: R ∈ {1, 64, 1024}; n ∈ {1, 5, 16, 33}; ldx = 64; ldy = ceil32(n); cols ~ ints(0, 63) · tol abs 0, rel 0  [8 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-11 00:51",
-   "toolchain": "5ecb0a1bff9c"
+   "checked": "2026-12-11 01:00",
+   "toolchain": "a8afe26c9dc6",
+   "bounded": {
+    "status": "pass",
+    "hash": "bf024d5237553f4a",
+    "domain": "R in 0..3, ldy in n..n+9, every cols in [0,ldx)^n, for ldx in 1..6 with n in 0..6 and ldx in {1,2} with n in 7..12 (x holds one fixed, distinct word per cell); and every 32-bit word once as an x value (R=1, n=ldx=ldy=1024, cols = identity). Each case with its arrays against an unmapped page above, then below",
+    "count": 7805344,
+    "artifact": "proto/dllm.ilk/laws/gather_bounded.result.json",
+    "artifact_sha256": "51dbff0e0959fa37",
+    "checked": "2026-12-11 00:59"
+   },
+   "speed": {
+    "words": "1ff1c7291c47ddd4",
+    "verdict": "slower",
+    "worst": 4.09,
+    "at": "R=1024 n=1 ldx=512 ldy=32 hi=512",
+    "checked": "2026-12-11 00:59"
+   },
+   "cap": {
+    "status": "pass",
+    "hash": "bf024d5237553f4a",
+    "insns": 32,
+    "amx": 0,
+    "violations": []
+   }
+  },
+  "dllm:gemm/aarch64_amx@darwin-arm64": {
+   "cap": {
+    "status": "pass",
+    "hash": "089bad36807b8716",
+    "insns": 390,
+    "amx": 78,
+    "violations": []
+   }
+  },
+  "dllm:softmax/aarch64@darwin-arm64": {
+   "cap": {
+    "status": "pass",
+    "hash": "f238e0126a033092",
+    "insns": 176,
+    "amx": 0,
+    "violations": []
+   }
+  },
+  "dllm:colscale/aarch64@darwin-arm64": {
+   "cap": {
+    "status": "pass",
+    "hash": "b9e4b348613828fb",
+    "insns": 32,
+    "amx": 0,
+    "violations": []
+   }
+  },
+  "dllm:expneg/aarch64@darwin-arm64": {
+   "cap": {
+    "status": "pass",
+    "hash": "241f33d78c6ca353",
+    "insns": 64,
+    "amx": 0,
+    "violations": []
+   }
   }
  },
  "history": [
@@ -7537,6 +7596,45 @@
    "unit": "6409529228e0044e",
    "platform": "darwin-arm64-aarch64_amx-aarch64",
    "toolchain": "5ecb0a1bff9c"
+  },
+  {
+   "at": "2026-12-11 00:52:08",
+   "cmd": "check",
+   "package": "dllm",
+   "only": [
+    "gather"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "a527860a1bc619ac",
+   "platform": "darwin-arm64-aarch64_amx-aarch64",
+   "toolchain": "5ecb0a1bff9c"
+  },
+  {
+   "at": "2026-12-11 00:59:17",
+   "cmd": "check",
+   "package": "dllm",
+   "only": [
+    "gather"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "ff8784dd52d11f1c",
+   "platform": "darwin-arm64-aarch64_amx-aarch64",
+   "toolchain": "a8afe26c9dc6"
+  },
+  {
+   "at": "2026-12-11 01:00:01",
+   "cmd": "check",
+   "package": "dllm",
+   "only": [
+    "gather"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "ff8784dd52d11f1c",
+   "platform": "darwin-arm64-aarch64_amx-aarch64",
+   "toolchain": "a8afe26c9dc6"
   }
  ],
  "bud": {
@@ -8270,6 +8368,19 @@
    "numpy": "2.5.4",
    "scipy": "1.18.1",
    "ilk.py": "4addf74a8e61787c"
+  },
+  "a8afe26c9dc6": {
+   "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+   "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+   "glslc": null,
+   "kernel": "27.0.0",
+   "host": "t8132 aarch64 arm64",
+   "python": "3.14.10",
+   "metal": "macOS 27.0.1 runtime compiler, MSL 3.1, safe math",
+   "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "ilk.py": "803a4ded56f3ede0"
   }
  },
  "packages": {
