@@ -2,6 +2,8 @@
 
 Drafted 2026-12-11, UNRATIFIED. Nothing here has been run. The user has set the model; this plan fixes its axioms, the space of "his formulas, slightly tweaked" we may search, what counts as matching our universe, and the order of work. It builds on [CAVITY-RESULTS.md](CAVITY-RESULTS.md), [READINGS.md](READINGS.md) and [CAVITY-LEDGER.md](CAVITY-LEDGER.md) (his statements H1–H34, our departures D1–D13). The graph is [task-shatter](../../.tasks/task-shatter.md).
 
+**Extended the same day by [COLLIDER-PLAN.md](COLLIDER-PLAN.md):** the search runs as razors chosen by information, not as a sweep; shapes are not presumed but collided, and what recurs in the debris is a candidate particle; every run is recorded so it can be replayed. Where the two differ on order, that file wins. Axioms, axes, scorecard, knob rule and holdout rule stay as written here.
+
 Sources at upstream `02617fb`: CM, NG, PP, CS as in [GOVERNING.md](GOVERNING.md). τ₀ = 0.37758 fm/c. Estimates below are marked as such.
 
 ## 1. Axioms (the user's, fixed for every variant)
@@ -88,6 +90,8 @@ Measured on a persistent structure: M = total energy/c²; Γ; S = angular impuls
 | H7 | pair channels: opposite spins leave as two waves, parallel spins do not (Binyamin's positronium answer, [task-cavity-events](../../.tasks/task-cavity-events.md)) | yes | **holdout** |
 
 A numeric target is **matched** within 5 % (H4 within 20 %), **near** within 30 %. Yes/no targets are matched or not.
+
+Targets are scored on **species**: structures that persist and recur, however they were found (COLLIDER-PLAN §2). E1 and P1 name a toroidal void and a trefoil because those are his shapes; they are met by any persistent unknotted and any persistent knotted species, with the shape recorded.
 
 Two facts to know before reading a score, both ours:
 
