@@ -44,6 +44,8 @@ def check():
         (288, 0xb8697b62, 0xb87f7b62, {"renderArgs_proof", "fixedAccess_proof", "sweep288"}),
         # Skip a serving fd: branch to the next scan iteration, not sendto.
         (298, 0x54000140, 0x54ffff20, {"line298", "sweep298"}),
+        # Entry is reachable even with the replacement: no prior edge required.
+        (137, 0xaa1303e0, 0x14000000, {"waitArgs_proof", "descent137"}),
     ]
     for site, old, new, expected in cases:
         with tempfile.TemporaryDirectory() as tmp:

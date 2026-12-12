@@ -203,8 +203,14 @@ bytes and tables at their required addresses. This proves consistency of the ent
 conditions; it does not derive them from the loader or the setup instructions.
 
 An extension of length `k` counts loop steps, including each completed BL as one.
-It need not contain `k` syscalls, or even one. The wake bound counts calls, so it
-does not by itself rule out an infinite stretch of pure steps. The
+It need not contain `k` syscalls. [trapBound](laws/loop_bound.lean) gives a separate
+bound: from every reachable `ready` cut, a trap is reachable within 2,000,000
+internal transitions, and **every** internal path spends at least one unit of
+`loopFuel` per step. At words 154 and 295 the event and scan cursors advance
+strictly below their limits, paying for the back edges. The
+[generated obligations](laws/loop_rank.py) check both branch outcomes against
+the actual decoder. This is a loose bound on model steps, not an instruction
+count inside the callees or a latency estimate. The
 [nonreturning gate review](../../.tasks/task-tick-prove-loop.md#nonreturning-gate-review-2026-12-12-0a20677)
 separates these results from whole-server evidence.
 

@@ -8,6 +8,7 @@ sys.path.insert(0, str(ROOT / "ilk/lean/test"))
 import a64_insts
 import loop_history
 import loop_index
+import loop_rank
 import loop_route
 import loop_state
 import loop_trace
@@ -304,6 +305,8 @@ def proof(words):
     out.append((PKG / "laws/loop_progress.lean").read_text().rstrip())
     out.append((PKG / "laws/loop_frame.lean").read_text().rstrip())
     out.append((PKG / "laws/loop_witness.lean").read_text().rstrip())
+    out.extend(loop_rank.generate(words, a64_insts.decode))
+    out.append((PKG / "laws/loop_bound.lean").read_text().rstrip())
     out.append("")
     return "\n".join(out)
 
