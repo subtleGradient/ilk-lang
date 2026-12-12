@@ -72,6 +72,14 @@
 
 ## 4. Time step against grid, strict (Binyamin's variable step)
 
+Binyamin, relayed by Tom on 2026-12-12:
+
+> Suggestion,  use a variable iteration time that scales it's interval all the way down to t_p if needed.
+> That way you won't hit infinities
+> If you’re not do g that already
+
+This tests sensitivity to step size, not evolution at Planck resolution. The diagnostic stop below t_P is not a physical minimum or a prescription for continuing through cavitation.
+
 [dt2d.py](shatter/dt2d.py), receipt `receipts/dt2d.json`.
 - **Cases:** retired seed 0, base A, 128 cells.
 - **Configurations:** CFL step, dt/2, dt/4, 2N, minmod, sampling cadence halved, and an error-controlled variable step (step doubling) at rtol 1e-3 and 1e-4.
@@ -86,8 +94,8 @@
 **Smallest accepted step:** 1.15e16 t_P, for the variable step at rtol 1e-4. No run stalled.
 
 **What it means:**
-- **Time is not the limiting error;** the grid is.
-- **The flow leaves the law's domain at a converged time and place.** That is a resolved event of the flow, not of the numerics. What happens next is not given by any law we have.
+- **G1 was more sensitive to the grid and limiter than the timestep.** These differences are not absolute error estimates.
+- **Both G4 probes reached the domain boundary reproducibly under the tested refinements.** The last valid step brackets the approach; this does not establish physical void formation or exclude a shared spatial discretization bias.
 - **A smaller step would not supply the missing law** (AGENTS.md).
 
 ## 5. What is now diagnostic only
