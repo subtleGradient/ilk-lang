@@ -298,4 +298,88 @@ theorem fast (m : Module) (a b c d : Func) (s : State) (fr : Frame)
     runGo (program m a b c d) fuel
       { env s cap with frames := [fr] } (pad log 2) := rfl
 
+-- Cost from ensure's first if (PC 11) through return to next (PC 154).
+def cost (s : State) (pos cap : Word) : Nat :=
+  if pos.toNat + 120 ≤ cap.toNat then 2
+  else if pos.toNat + 120 ≤ s.pages * 65536 then 17 else 30
+
+def ready (s : State) (pos cap : Word) : State :=
+  if pos.toNat + 120 ≤ cap.toNat then env s cap
+  else if pos.toNat + 120 ≤ s.pages * 65536 then refreshed s s.pages
+  else refreshed s (s.pages + 1)
+
+theorem plan (m : Module) (a b c d : Func) (s : State) (fr : Frame)
+    (pos cap : Word) (fuel : Nat) (log : List Store) (max : s.pages ≤ 65536)
+    (valid : cap.toNat ≤ s.pages * 65536) (here : pos.toNat ≤ s.pages * 65536)
+    (space : pos.toNat + 120 ≤ 2^32) :
+    runGo (program m a b c d) (fuel + cost s pos cap)
+      (checking (env s cap) fr pos 11 0 [.i32 (testCap pos cap)] []) log =
+    runGo (program m a b c d) fuel { ready s pos cap with frames := [fr] } log ∧
+    pos.toNat + 120 ≤ (ready s pos cap).pages * 65536 ∧
+    (ready s pos cap).pages ≤ 65536 ∧ (ready s pos cap).mem = s.mem := by
+  have capNat : (cap.setWidth 64).toNat = cap.toNat := by
+    simp only [BitVec.toNat_setWidth]
+    omega
+  have ct : testCap pos cap = boolI32 (decide (pos.toNat + 120 ≤ cap.toNat)) := by
+    simp only [testCap, irel, targetNat, capNat]
+  have st : testSize pos s.pages = boolI32 (decide (pos.toNat + 120 > s.pages * 65536)) := by
+    simp only [testSize, irel, targetNat, capacityNat s.pages max]
+  cases (by omega : pos.toNat + 120 ≤ cap.toNat ∨ cap.toNat < pos.toNat + 120) with
+  | inl hit =>
+    simp only [cost, ready, ite_eq_left hit, ct, decide_eq_true hit]
+    refine ⟨Eq.trans (fast m a b c d s fr pos cap fuel log) ?_, Nat.le_trans hit valid, max, rfl⟩
+    simp only [unpad]
+  | inr miss =>
+    have h := Nat.not_le_of_gt miss
+    simp only [cost, ready, ite_eq_right h, ct, decide_eq_false h]
+    cases (by omega : pos.toNat + 120 ≤ s.pages * 65536 ∨ s.pages * 65536 < pos.toNat + 120) with
+    | inl enough =>
+      simp only [ite_eq_left enough]
+      refine ⟨Eq.trans (measure m a b c d s pos cap fr (fuel + 8) log) ?_, enough, max, rfl⟩
+      simp only [st, decide_eq_false (Nat.not_lt_of_ge enough), unpad]
+      refine Eq.trans (refresh m a b c d s fr pos cap fuel log) ?_
+      simp only [unpad]
+    | inr grow =>
+      simp only [ite_eq_right (Nat.not_le_of_gt grow)]
+      have room : pos.toNat + 120 ≤ (s.pages + 1) * 65536 := by omega
+      refine ⟨Eq.trans (measure m a b c d s pos cap fr (fuel + 21) log) ?_,
+        room, (growthSize pos s.pages max here space grow).2, rfl⟩
+      simp only [st, decide_eq_true grow, unpad]
+      refine slow m a b c d s fr pos cap fuel log max here space grow
+
+theorem noComma (m : Module) (a b c d : Func) (s : State) (pos cap : Word)
+    (i p u v w z : Val) (tag : Word) (fuel : Nat) (log : List Store) :
+    runGo (program m a b c d) (fuel + 2)
+      { ready s pos cap with frames := [frame 154 pos tag i p u v w z outer] } log =
+    runGo (program m a b c d) fuel
+      { clean (ready s pos cap) with frames := [frame 188 pos tag i p u v w z outer] } (pad log 2) := by
+  cases Decidable.em (pos.toNat + 120 ≤ cap.toNat) with
+  | inl hit => simp only [ready, ite_eq_left hit] <;> refine rfl
+  | inr miss =>
+    cases Decidable.em (pos.toNat + 120 ≤ s.pages * 65536) with
+    | inl h => simp only [ready, ite_eq_right miss, ite_eq_left h] <;> refine rfl
+    | inr h => simp only [ready, ite_eq_right miss, ite_eq_right h] <;> refine rfl
+
+theorem rootLiteral (m : Module) (a b c d : Func) (s : State) (pos cap : Word)
+    (i p v w z : Val) (u : Word) (k : Bool × Bool) (fuel : Nat) (log : List Store)
+    (max : s.pages ≤ 65536) (valid : cap.toNat ≤ s.pages * 65536)
+    (lo : 65536 ≤ pos.toNat) (here : pos.toNat ≤ s.pages * 65536)
+    (space : pos.toNat + 120 ≤ 2^32) :
+    runGo (program m a b c d) (fuel + 27 + cost s pos cap + 28)
+      { env s cap with frames := [frame 137 pos (pick k).1 i p (.i32 u) v w z outer] } log =
+    runGo (program m a b c d) fuel (joined (ready s pos cap) pos i p (.i32 u) v w z k)
+      (log ++ writes pos (pick k).2.2.1) ∧
+    (pos + (pick k).2.2.1).toNat = pos.toNat + (pick k).2.2.1.toNat ∧
+    (joined (ready s pos cap) pos i p (.i32 u) v w z k).mem =
+      moved s.mem pos (pick k).2.1 (pick k).2.2.1 := by
+  have ⟨planned,room,limit,mem⟩ := plan m a b c d s
+    (frame 154 pos (pick k).1 i p (.i32 u) v w z outer) pos cap (fuel + 27) log max valid here space
+  have ⟨path,nowrap,_⟩ := literal m a b c d (ready s pos cap) pos i p (.i32 u) v w z
+    k fuel log lo (by omega) limit
+  refine ⟨?_, nowrap, congrArg (fun r => moved r pos (pick k).2.1 (pick k).2.2.1) mem⟩
+  refine Eq.trans (reserve m a b c d s pos cap i p v w z u k (fuel + 27 + cost s pos cap) log) ?_
+  simp only [unpad, planned]
+  refine Eq.trans (noComma m a b c d s pos cap i p (.i32 u) v w z (pick k).1 (fuel + 25) log) ?_
+  simp only [unpad, path]
+
 end Next
