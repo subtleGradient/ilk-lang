@@ -8,7 +8,7 @@ left, the next PC), runs the same word on the same pre-state in the model (`step
 
   - X0-X30, SP, N Z C V, V0-V31, FPCR, the whole 256-byte sandbox, the next PC;
   - nothing outside the sandbox is written (64 bytes on each side stay 0, the model's pre-state);
-  - the access log: a load or a store of 4, 16 or 64 bytes exactly where the instruction class says, inside the
+  - the access log: a load or a store of 1, 4, 16 or 64 bytes exactly where the instruction class says, inside the
     sandbox, and every byte the hardware changed lies inside a reported store;
   - the word decodes to the encoding the generator named.
 
@@ -89,6 +89,8 @@ def expectAcc : Inst → Option (Bool × Nat)
   | .ld1Four4s .. => some (false, 64)
   | .ld1FourPost4s .. => some (false, 64)
   | .st1FourPost4s .. => some (true, 64)
+  | .ldrb .. => some (false, 1)
+  | .strb .. => some (true, 1)
   | _ => none
 
 def decodeId (w : BitVec 32) : Option String :=

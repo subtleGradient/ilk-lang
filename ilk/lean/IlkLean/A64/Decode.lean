@@ -1,7 +1,8 @@
 -- The admitted AArch64 instructions and the decoder from a 32-bit word. Definitions only; core Lean only.
 --
--- Admitted: exactly the encodings in the assembled cells mayaz:bias/aarch64 (34 of Arm's encoding ids) and
--- common:colscale/aarch64 (4 more: FMUL and the four-register LD1 and ST1).
+-- Admitted: exactly the encodings in the assembled cells mayaz:bias/aarch64 (34 of Arm's encoding ids),
+-- common:colscale/aarch64 (4 more: FMUL and the four-register LD1 and ST1) and tick:parse and tick:render (5 more:
+-- ADR, UDIV, MSUB, and LDRB and STRB with a register offset).
 -- Every other word decodes to `unsupported`, and running one is a fault.
 --
 -- Source: Arm A64 Instruction Set Architecture, release 2026-09 (ISA_A64_xml_A_profile-2026-09, the
@@ -34,6 +35,11 @@ inductive Inst where
   | ret       (rn : BitVec 5)                                              -- RET <Xn>
   | ldrW      (rm : BitVec 5) (s : Bool) (rn rt : BitVec 5)                -- LDR <Wt>, [<Xn|SP>, <Xm>, LSL #(2 s)]
   | strW      (rm : BitVec 5) (s : Bool) (rn rt : BitVec 5)                -- STR <Wt>, [<Xn|SP>, <Xm>, LSL #(2 s)]
+  | adr       (immlo : BitVec 2) (immhi : BitVec 19) (rd : BitVec 5)       -- ADR  <Xd>, label
+  | udiv      (rm rn rd : BitVec 5)                                        -- UDIV <Xd>, <Xn>, <Xm>
+  | msub      (rm ra rn rd : BitVec 5)                                     -- MSUB <Xd>, <Xn>, <Xm>, <Xa>
+  | ldrb      (rm rn rt : BitVec 5)                                        -- LDRB <Wt>, [<Xn|SP>, <Xm>]
+  | strb      (rm rn rt : BitVec 5)                                        -- STRB <Wt>, [<Xn|SP>, <Xm>]
   -- Advanced SIMD, all on 128-bit registers as four 32-bit lanes (or as 128 bits)
   | dup4s     (rn rd : BitVec 5)                                           -- DUP  <Vd>.4S, <Wn>
   | movi4s    (shift : BitVec 2) (imm8 : BitVec 8) (rd : BitVec 5)         -- MOVI <Vd>.4S, #imm8, LSL #(8 shift)
@@ -240,7 +246,24 @@ def encodings : List Enc := [
     build := fun w => .ld1FourPost4s (fRn w) (fRd w) },
   -- as LD1_asisdlsep_I4_i4 with 22 L=0
   { id := "ST1_asisdlsep_I4_i4", mask := 0xFFFFFC00, value := 0x4C9F2800,
-    build := fun w => .st1FourPost4s (fRn w) (fRd w) }
+    build := fun w => .st1FourPost4s (fRn w) (fRd w) },
+  -- 31 op=0 | 30-29 immlo | 28-24 10000 | 23-5 immhi | 4-0 Rd
+  { id := "ADR_only_pcreladdr", mask := 0x9F000000, value := 0x10000000,
+    build := fun w => .adr (w.extractLsb' 29 2) (w.extractLsb' 5 19) (fRd w) },
+  -- 31 sf=1 | 30 0 | 29 S=0 | 28-21 11010110 | 20-16 Rm | 15-11 00001 | 10 o1=0 | 9-5 Rn | 4-0 Rd
+  { id := "UDIV_64_dp_2src", mask := 0xFFE0FC00, value := 0x9AC00800,
+    build := fun w => .udiv (fRm w) (fRn w) (fRd w) },
+  -- as MADD_64A_dp_3src with 15 o0=1
+  { id := "MSUB_64A_dp_3src", mask := 0xFFE08000, value := 0x9B008000,
+    build := fun w => .msub (fRm w) (w.extractLsb' 10 5) (fRn w) (fRd w) },
+  -- 31-30 size=00 | 29-27 111 | 26 0 | 25-24 00 | 23-22 opc=01 | 21 1 | 20-16 Rm | 15-13 option=011 | 12 S | 11-10 10 | Rn | Rt
+  -- (the shifted-register encoding: an X index.) Restriction: S = 0, the form written without a shift amount.
+  -- Arm's shift is 0 whatever S is.
+  { id := "LDRB_32BL_ldst_regoff", mask := 0xFFE0FC00, value := 0x38606800,
+    build := fun w => .ldrb (fRm w) (fRn w) (fRd w) },
+  -- as LDRB_32BL_ldst_regoff with 23-22 opc=00. Same restriction.
+  { id := "STRB_32BL_ldst_regoff", mask := 0xFFE0FC00, value := 0x38206800,
+    build := fun w => .strb (fRm w) (fRn w) (fRd w) }
 ]
 
 def decodeWith : List Enc → BitVec 32 → Inst

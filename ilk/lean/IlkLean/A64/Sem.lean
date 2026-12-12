@@ -222,6 +222,31 @@ def exec (i : Inst) (s : State) : Except Fault (State × Option Access) :=
     let addr := s.getXSP rn
     storeStep addr 64 ({ s with mem := store4 (store4 (store4 (store4 s.mem addr (s.getV rt)) (addr + 16)
       (s.getV (rt + 1))) (addr + 32) (s.getV (rt + 2))) (addr + 48) (s.getV (rt + 3)) }.setXSP rn (addr + 64)).next
+  -- ADR, adr.xml, ADR_only_pcreladdr: "let imm : bits(64) = SignExtend{}(immhi::immlo); X{64}(d) = PC64() + imm"
+  | .adr immlo immhi rd =>
+    pureStep (s.setX rd (s.pc + (immhi ++ immlo).signExtend 64)).next
+  -- UDIV, udiv.xml, UDIV_64_dp_2src: "if divisor == 0 then result = 0; else result = dividend DIVRM divisor",
+  -- dividend = UInt(X(n)), divisor = UInt(X(m)), X{64}(d) = result[63:0]. DIVRM rounds toward minus infinity;
+  -- of two numbers that are not negative that is the natural-number quotient.
+  | .udiv rm rn rd =>
+    pureStep (s.setX rd (if s.getX rm = 0 then 0
+      else BitVec.ofNat 64 ((s.getX rn).toNat / (s.getX rm).toNat))).next
+  -- MSUB, msub.xml, MSUB_64A_dp_3src (MNEG is its alias with Ra = 31):
+  -- "result = UInt(operand3) - UInt(operand1) * UInt(operand2); X{64}(d) = result[63:0]", operand1 = X(n),
+  -- operand2 = X(m), operand3 = X(a). The low 64 bits of that integer are the difference and product modulo 2^64.
+  | .msub rm ra rn rd =>
+    pureStep (s.setX rd (s.getX ra - s.getX rn * s.getX rm)).next
+  -- LDRB (register), ldrb_reg.xml, LDRB_32BL_ldst_regoff (shifted register, option = 011): "shift = 0",
+  -- offset = ExtendReg{64}(m, UXTX, 0) = X(m); "X{32}(t) = ZeroExtend{32}(Mem{8}(address))"
+  | .ldrb rm rn rt =>
+    if spMisaligned s rn then .error (.spAlign s.pc s.sp) else
+    let addr := s.getXSP rn + s.getX rm
+    loadStep addr 1 (s.setW rt ((s.mem addr).setWidth 32)).next
+  -- STRB (register), strb_reg.xml, STRB_32BL_ldst_regoff: "Mem{8}(address) = X{8}(t)", the low byte of X(t)
+  | .strb rm rn rt =>
+    if spMisaligned s rn then .error (.spAlign s.pc s.sp) else
+    let addr := s.getXSP rn + s.getX rm
+    storeStep addr 1 { s with mem := write8 s.mem addr ((s.getX rt).setWidth 8) }.next
   | .unsupported w =>
     .error (.unsupported s.pc w)
 

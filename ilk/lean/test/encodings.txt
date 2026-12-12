@@ -36,3 +36,8 @@ FMUL_asimdsame_only ffe0fc00 6e20dc00
 LD1_asisdlse_R4_4v fffffc00 4c402800
 LD1_asisdlsep_I4_i4 fffffc00 4cdf2800
 ST1_asisdlsep_I4_i4 fffffc00 4c9f2800
+ADR_only_pcreladdr 9f000000 10000000
+UDIV_64_dp_2src ffe0fc00 9ac00800
+MSUB_64A_dp_3src ffe08000 9b008000
+LDRB_32BL_ldst_regoff ffe0fc00 38606800
+STRB_32BL_ldst_regoff ffe0fc00 38206800

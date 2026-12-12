@@ -91,6 +91,20 @@ theorem exec_mem {i : Inst} {s s' : State} {acc : Option Access} (h : exec i s =
         omega
       simp only [write32_other _ _ _ _ d12, write32_other _ _ _ _ d8, write32_other _ _ _ _ d4,
         write32_other _ _ _ _ d0]
+  | strb rm rn rt =>
+    simp only [exec_strb] at h
+    refine (Decidable.em (spMisaligned s rn = true)).elim (fun hm ↦ ?_) (fun hm ↦ ?_)
+    · simp only [hm, ↓reduceIte] at h
+      cases h
+    · simp only [hm] at h
+      cases h
+      have hn := ha _ rfl rfl
+      simp only [mem_next, mem_setMem]
+      refine write8_other _ _ _ _ (fun e ↦ hn ?_)
+      cases e
+      have hb := (s.getXSP rn + s.getX rm).isLt
+      simp only [Access.touches, BitVec.toNat_sub]
+      omega
   | st1FourPost4s rn rt =>
     simp only [exec_st1FourPost4s] at h
     refine (Decidable.em (spMisaligned s rn = true)).elim (fun hm ↦ ?_) (fun hm ↦ ?_)
@@ -142,6 +156,10 @@ def Inst.xDest : Inst → List (BitVec 5)
   | .madd _ _ _ rd => [rd]
   | .csinvW _ _ _ rd => [rd]
   | .ldrW _ _ _ rt => [rt]
+  | .adr _ _ rd => [rd]
+  | .udiv _ _ rd => [rd]
+  | .msub _ _ _ rd => [rd]
+  | .ldrb _ _ rt => [rt]
   | .ld1Post4s rn _ => [rn]
   | .st1Post4s rn _ => [rn]
   | .ld1FourPost4s rn _ => [rn]
