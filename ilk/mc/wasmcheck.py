@@ -109,8 +109,14 @@ def normalize_print(text):
     """wasm-tools print's text in our plain form: comments dropped, floats and strings in our spelling."""
     out = []
     for line in text.splitlines():
-        line = re.sub(r"\s*\(;[^;]*;\)", "", line)
-        line = re.sub(r"\s*;;.*$", "", line).rstrip()
+        parts = re.split(r'("(?:[^"\\]|\\.)*")', line)            # comments only outside strings
+        for k in range(0, len(parts), 2):
+            parts[k] = re.sub(r"\s*\(;[^;]*;\)", "", parts[k])
+            if ";;" in parts[k]:
+                parts[k] = re.sub(r"\s*;;.*$", "", parts[k])
+                parts = parts[:k + 1]
+                break
+        line = "".join(parts).rstrip()
         line = re.sub(r"\b(f32|f64)\.const ([^\s)]+)", lambda m: f"{m[1]}.const {wasm.fnum(wasm._float(m[2], 0, int(m[1][1:])), int(m[1][1:]))}", line)
         line = re.sub(r'"(?:[^"\\]|\\.)*"', lambda m: wasm.wstr(wasm.unstring(m[0], 0)), line)
         if line.strip():
