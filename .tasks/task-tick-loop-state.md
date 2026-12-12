@@ -31,3 +31,8 @@ Done when the subset and axiom gates check the induction and progress on the shi
   `prefixBases` proves x26/x27 preserved by induction over `prefixRun` even without the local ABI hypotheses.
   `secondsAccess` checks the eight bytes of word 286 and exhibits its step. No new ISA or Linux semantics.
   The loader/stack separation is explicit in the [preconditions](../proto/tick.ilk/README.md#post-setup-proof-boundary-2026-12-12).
+- `kernelBuffers` on cake: from entry PC and x27 alone, every `prefixRun` ending at any of the twelve
+  traps supplies mapped buffers, including null optional pointers and both image sends. `trailInv` checks
+  both branch successors and reconstructs the actual argument run before each trap. This checks raw registers
+  even if `request` would classify a call as `other`; proving valid contents is separate. The
+  [ELF check](../proto/tick.ilk/laws/loop_words.py) now pins the image end via the 594-word count.

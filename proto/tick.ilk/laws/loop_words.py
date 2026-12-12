@@ -23,7 +23,7 @@ def extract():
     image = elf.image(listing, seg)
     if image != (PKG / "bin/linux-aarch64/tick").read_bytes():
         raise ValueError("the shipped ELF differs from the listing")
-    if elf.ENTRY != 0x4000e8 or seg != (0x10000000, 1060864):
+    if elf.ENTRY != 0x4000e8 or len(listing.words) != 594 or seg != (0x10000000, 1060864):
         raise ValueError("new ELF layout: revisit the law")
     lines = SOURCE.read_text().splitlines()
     for label, index in [("L5:", 137), ("L17:", 324)]:

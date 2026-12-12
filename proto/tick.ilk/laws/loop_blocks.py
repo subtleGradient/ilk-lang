@@ -29,10 +29,62 @@ BLOCKS = {
     "highWater": (262, 267, ["loopLS"]),
     "capFull": (238, 241, ["cond_cs_mk", "decide_eq_true_eq", "closeArgs", "full"]),
     "capSpace": (238, 244, ["cond_cs_mk", "decide_eq_true_eq", "space", "fits"]),
+    "closeClientArgs": (217, 220, ["closeArgs"]),
+    "closeTickArgs": (318, 321, ["closeArgs"]),
     "headPath": (191, 201, ["sendArgs", "closeArgs", "resume", "cond_ne_mk", "decide_eq_false_iff_not", "not_true_eq_false", "not_false_eq_true"]),
     "notFoundPath": (206, 215, ["sendArgs", "closeArgs", "resume"]),
     "chunkPath": (308, 321, ["sendArgs", "closeArgs", "resume", "cond_eq_mk", "decide_eq_true_eq"]),
 }
+
+TRAPS = {
+    "waitArgs": "_, nr, _, ptr, size, _, mask, _, _",
+    "readArgs": "_, nr, _, ptr, size, _",
+    "headPath": "⟨_, nr, _, ptr, size, _, z4, z5⟩, _",
+    "notFoundPath": "⟨_, nr, _, ptr, size, _, z4, z5⟩, _",
+    "closeClientArgs": "_, nr, _",
+    "acceptArgs": "_, nr, _, ptr, size, _",
+    "addArgs": "_, nr, _, _, _, ptr, _",
+    "overflowClose": "⟨_, nr, _⟩, _",
+    "timerArgs": "_, nr, _, ptr, size, _",
+    "clockArgs": "_, nr, _, ptr, _",
+    "chunkPath": "⟨_, nr, _, ptr, size, _, z4, z5⟩, _",
+    "closeTickArgs": "_, nr, _",
+}
+
+
+def buffers():
+    # List order is checked against trapBlocks. Lean verifies the actual block
+    # depth, PC arithmetic, and that no edge can bypass argument setup.
+    yield "theorem kernelBuffers_proof : kernelBuffers := by"
+    yield "  refine fun ep n fs ws s tr t start base h trap ↦ ?_"
+    yield "  have trail := trailInv _ t (projectPrefix ep n fs ws s tr t 0 start h).2"
+    yield "  have arena := (prefixBases_proof ep n fs ws s tr t h).2.trans base"
+    yield "  have sites := (checkedFetch trap).1.1"
+    yield "  simp only [trailCheck, Bool.and_eq_true] at sites"
+    yield "  have atSite := sites.2"
+    yield "  have test : ((0xd4000001 : BitVec 32) == 0xd4000001) = true := rfl"
+    yield "  simp only [test, Bool.not_true, Bool.false_or, trapBlocks, List.any_cons,"
+    yield "    List.any_nil, Bool.or_false, Bool.or_eq_true, beq_iff_eq] at atSite"
+    for i, (name, fields) in enumerate(TRAPS.items()):
+        start, end, _ = BLOCKS[name]
+        stop = {"headPath": 198, "chunkPath": 315, "notFoundPath": 213, "overflowClose": 268}.get(name, end-1)
+        if i < len(TRAPS)-1:
+            yield "  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)"
+        else:
+            yield "  have pc := atSite"
+        yield f"  · have ⟨x, bx, {fields}⟩ := blockAt (start := {start}) (n := {stop-start}) trail pc"
+        yield f"      (by decide +kernel) (by decide +kernel) {name}_proof"
+        if "ptr" not in fields:
+            yield "    have num : t.getX 8 = 57 := nr"
+            yield "    simp only [userBuffers, num]"
+            yield "    refine True.intro"
+        else:
+            num = {"waitArgs": 22, "readArgs": 63, "timerArgs": 63, "clockArgs": 113,
+                   "acceptArgs": 242, "addArgs": 21}.get(name, 206)
+            names = [v for v in ("ptr", "size", "mask", "z4", "z5") if v in fields]
+            yield f"    have tag : (t.getX 8).toNat = {num} := (congrArg BitVec.toNat nr).trans rfl"
+            yield f"    simp only [userBuffers, tag, {', '.join(names)}, bx, arena]"
+            yield "    decide +kernel"
 
 
 def proof(words):
@@ -102,6 +154,8 @@ def proof(words):
         out.append("")
     out.append("theorem slowDrop_proof : slowDrop := bridgeSlow chunkPath_proof")
     out.append("theorem firstWait_proof : firstWait := entryWait waitArgs_proof\n")
+    out.extend(buffers())
+    out.append("")
     return "\n".join(out)
 
 

@@ -424,3 +424,13 @@ def secondsAccess : Prop :=
     t.pc = pcAt 286 →
     (∀ i : Nat, i < 8 → writable ((t.getX 27).toNat + 1040 + i)) ∧
     ∃ u, internalStep t u ∧ u.pc = pcAt 287 ∧ u.mem = t.mem ∧ u.getX 1 = seconds t.mem 0x10000410
+
+def kernelBuffers : Prop :=
+  ∀ ep n fs ws s tr t, s.pc = pcAt 137 → s.getX 27 = 0x10000000 →
+    prefixRun ep n fs ws s tr t → atTrap t → userBuffers t
+
+def closeClientArgs : Prop :=
+  ∀ s : State, quietTo 2 (s.setPC (pcAt 217)) fun t => closeArgs t (s.getX 28#5)
+
+def closeTickArgs : Prop :=
+  ∀ s : State, quietTo 2 (s.setPC (pcAt 318)) fun t => closeArgs t (s.getX 16#5)

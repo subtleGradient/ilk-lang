@@ -103,18 +103,38 @@ def edges (p : BitVec 64) : Inst → Bool
   | .orrShift .. | .movnW .. | .ldrW .. | .strW .. | .adr .. | .unsupported .. => goodPC (p + 4) 0
   | _ => false
 
+-- Depth inside a straight-line argument block. The checker below proves
+-- these are mandatory predecessors, including when flags are unconstrained.
+def trapBlocks : List (Nat × Nat) :=
+  [(137,144),(167,171),(191,198),(206,213),(217,219),(229,235),
+   (244,252),(267,268),(270,274),(277,280),(308,315),(318,320)]
+
+def depth (p : BitVec 64) : Nat :=
+  let i := (p.toNat - 0x4000e8) / 4
+  trapBlocks.foldl (fun n b => if b.1 < i ∧ i ≤ b.2 then i - b.1 else n) 0
+
+def straight (p : BitVec 64) : Inst → Bool
+  | .b imm => depth (p + (imm ++ 0#2).signExtend 64) == 0
+  | .bCond imm _ => depth (p + (imm ++ 0#2).signExtend 64) == 0 && depth (p + 4) == 0
+  | _ => depth (p + 4) == 0 || depth (p + 4) == depth p + 1
+
+def trailCheck (p : BitVec 64) (w : BitVec 32) : Bool :=
+  straight p (decode w) &&
+  (!(w == 0xd4000001 || externalWord w) || depth (p + 4) == 0) &&
+  (!(w == 0xd4000001) || trapBlocks.any (fun b => p == pcAt b.2))
+
 def checkAt (i : Nat) : Bool :=
   let p := loopEnv.base + BitVec.ofNat 64 (4 * i)
   match fetch loopEnv p with
   | none => false
-  | some w => (edges p (decode w) && flagEdges p (decode w)) &&
+  | some w => trailCheck p w && (edges p (decode w) && flagEdges p (decode w)) &&
     (!(w == 0xd4000001 || externalWord w) || (goodPC (p + 4) 0 && !needsFlags (p + 4)))
 
 theorem checkedPC : (List.range loopEnv.code.length).all checkAt = true := by
   decide +kernel
 
-theorem atPC {p : BitVec 64} {w : BitVec 32} (hf : fetch loopEnv p = some w) :
-    (edges p (decode w) = true ∧ flagEdges p (decode w) = true) ∧
+theorem checkedFetch {p : BitVec 64} {w : BitVec 32} (hf : fetch loopEnv p = some w) :
+    (trailCheck p w = true ∧ edges p (decode w) = true ∧ flagEdges p (decode w) = true) ∧
     (w = 0xd4000001 ∨ externalWord w = true →
       goodPC (p + 4) 0 = true ∧ (!needsFlags (p + 4)) = true) := by
   have h := hf
@@ -136,6 +156,12 @@ theorem atPC {p : BitVec 64} {w : BitVec 32} (hf : fetch loopEnv p = some w) :
     simp only [test, Bool.not_true, Bool.false_or, Bool.and_eq_true] at d
     refine d
   · cases h
+
+theorem atPC {p : BitVec 64} {w : BitVec 32} (hf : fetch loopEnv p = some w) :
+    (edges p (decode w) = true ∧ flagEdges p (decode w) = true) ∧
+    (w = 0xd4000001 ∨ externalWord w = true →
+      goodPC (p + 4) 0 = true ∧ (!needsFlags (p + 4)) = true) :=
+  ⟨(checkedFetch hf).1.2, (checkedFetch hf).2⟩
 
 theorem unknownNr {p : BitVec 64} (h : goodPC p 0 = true) (nr : BitVec 64) : goodPC p nr = true := by
   cases e : fetch loopEnv p with
@@ -621,6 +647,100 @@ theorem secondsAccess_proof : secondsAccess := by
   · simp only [pc_next, pc_setX, pc]; refine rfl
   · simp only [b]; refine rfl
 
+def Trail (s : State) : Prop :=
+  ∃ x l, run loopEnv (depth s.pc) x = .ok (s, l) ∧
+    x.pc + BitVec.ofNat 64 (depth s.pc * 4) = s.pc
+
+theorem resetTrail {s : State} (h : depth s.pc = 0) : Trail s := by
+  simp only [Trail, h]
+  refine ⟨s, [], rfl, BitVec.add_zero _⟩
+
+theorem advanceTrail {s t : State} {a : Option Access} (before : Trail s)
+    (cpu : IlkLean.A64.step loopEnv s = .ok (t, a)) (pc : t.pc = s.pc + 4)
+    (d : depth (s.pc + 4) = 0 ∨ depth (s.pc + 4) = depth s.pc + 1) : Trail t := by
+  cases d with
+  | inl zero => refine resetTrail ((congrArg depth pc).trans zero)
+  | inr inc =>
+    have ⟨x, l, hr, hx⟩ := before
+    have one : run loopEnv 1 s = .ok (t, logOf a []) := run_succ_ok.mpr ⟨t, a, [], cpu, rfl, rfl⟩
+    simp only [Trail, pc, inc]
+    refine ⟨x, _, run_add_of _ _ _ _ _ _ _ hr one, ?_⟩
+    simp only [Nat.add_mul, Nat.one_mul, BitVec.ofNat_add, ← BitVec.add_assoc, hx]
+    refine rfl
+
+theorem cpuTrail {s t : State} {a : Option Access} {i : Inst} (before : Trail s)
+    (cpu : IlkLean.A64.step loopEnv s = .ok (t, a))
+    (valid : edges s.pc i = true) (hc : straight s.pc i = true) (he : exec i s = .ok (t, a)) : Trail t := by
+  simp only [straight, Bool.and_eq_true, Bool.or_eq_true, Nat.beq_eq_true_eq] at hc
+  cases i with
+  | b imm => simp only [exec_b] at he; cases he; refine resetTrail (of_decide_eq_true hc)
+  | bCond imm cond =>
+    simp only [Bool.and_eq_true, Nat.beq_eq_true_eq] at hc
+    simp only [exec_bCond] at he
+    split at he
+    · cases he; refine resetTrail hc.1
+    · cases he; refine resetTrail hc.2
+  | addImm | subsImmW | ubfm | addShift | subsShift | orrShift | movnW | ldrW | strW | adr | movz =>
+    refine advanceTrail before cpu ?_ ?_
+    · simp only [exec, pureStep, loadStep, storeStep] at he
+      (repeat (split at he)) <;> cases he <;>
+        simp only [pc_next, pc_setX, pc_setXSP, setW_eq] <;> refine rfl
+    · simp only [Bool.or_eq_true, Nat.beq_eq_true_eq] at hc
+      refine hc
+  | unsupported => cases he
+  | _ => cases valid
+
+theorem externalTrail {s t : State} {w : BitVec 32} (f : fetch loopEnv s.pc = some w)
+    (ext : w = 0xd4000001 ∨ externalWord w = true) (pc : t.pc = s.pc + 4) : Trail t := by
+  have h := (checkedFetch f).1.1
+  have e : (w == 0xd4000001 || externalWord w) = true := by simp only [Bool.or_eq_true, beq_iff_eq, ext]
+  simp only [trailCheck, e, Bool.not_true, Bool.false_or, Bool.and_eq_true] at h
+  refine resetTrail ((congrArg depth pc).trans (of_decide_eq_true h.1.2))
+
+theorem trailInv : ∀ n s, reachablePC n s → Trail s
+  | 0, s, h => by
+    have pc : s.pc = pcAt 137 := h
+    refine resetTrail ((congrArg depth pc).trans (by decide +kernel))
+  | n + 1, t, h => by
+    have ⟨s, hs, move⟩ := h
+    cases move with
+    | inl cpu =>
+      have ⟨_, ok⟩ := cpu
+      have ⟨_, f, e⟩ := step_ok ok
+      have ck := (checkedFetch f).1.1
+      simp only [trailCheck, Bool.and_eq_true] at ck
+      refine cpuTrail (trailInv n s hs) ok (atPC f).1.1 ck.1.1 e
+    | inr ext =>
+      have ⟨kind, pc⟩ := ext
+      cases kind with
+      | inl trap => refine externalTrail trap (.inl rfl) pc
+      | inr other =>
+        have ⟨_, f, e⟩ := other
+        refine externalTrail f (.inr e) pc
+
+theorem blockAt {t : State} (trail : Trail t) {start stop n : Nat}
+    (pc : t.pc = pcAt stop) (hd : depth (pcAt stop) = n)
+    (addr : pcAt start + BitVec.ofNat 64 (n * 4) = pcAt stop)
+    {G : State → Event → Prop} {Q : State → State → Prop}
+    (block : ∀ x, Runs loopEnv (G x) n (x.setPC (pcAt start)) (Q x)) :
+    ∃ x, x.getX 27#5 = t.getX 27 ∧ Q x t := by
+  have ⟨x, l, hr, hx⟩ := trail
+  simp only [pc, hd] at hx hr
+  have eq : x.pc = pcAt start := by
+    have he := hx.trans addr.symm
+    refine BitVec.eq_of_toNat_eq ?_
+    have a := x.pc.isLt
+    have b := (pcAt start).isLt
+    have c := (BitVec.ofNat 64 (n * 4)).isLt
+    have d := congrArg BitVec.toNat he
+    simp only [BitVec.toNat_add] at d
+    omega
+  have same : x.setPC (pcAt start) = x := by simp only [← eq]; refine rfl
+  have ⟨y, _, hy, _, post⟩ := block x
+  simp only [same, hr] at hy
+  cases hy
+  refine ⟨x, (arenaBases_proof _ _ _ _ hr).2.symm, post⟩
+
 -- Generated below by laws/loop_blocks.py.
 
 theorem entry137 : pcAt 137 = 0x40030c#64 := rfl
@@ -954,6 +1074,34 @@ theorem capSpace_proof : capSpace := by
     exec_bCond, word240, exec_addImm, word241, word242, word243]
   refine rfl
 
+theorem entry217 : pcAt 217 = 0x40044c#64 := rfl
+theorem word217 : instAt loopEnv 0x40044c#64 = some (.orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) := rfl
+theorem word218 : instAt loopEnv 0x400450#64 = some (.movz true 0x0#2 0x0039#16 0x08#5) := rfl
+theorem word219 : fetch loopEnv 0x400454#64 = some 0xd4000001 := rfl
+
+theorem closeClientArgs_proof : closeClientArgs := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, closeArgs, entry217, exec_orrShift,
+    word217, exec_movz, word218, word219]
+
+theorem entry318 : pcAt 318 = 0x4005e0#64 := rfl
+theorem word318 : instAt loopEnv 0x4005e0#64 = some (.orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) := rfl
+theorem word319 : instAt loopEnv 0x4005e4#64 = some (.movz true 0x0#2 0x0039#16 0x08#5) := rfl
+theorem word320 : fetch loopEnv 0x4005e8#64 = some 0xd4000001 := rfl
+
+theorem closeTickArgs_proof : closeTickArgs := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, closeArgs, entry318, exec_orrShift,
+    word318, exec_movz, word319, word320]
+
 theorem entry191 : pcAt 191 = 0x4003e4#64 := rfl
 theorem word191 : instAt loopEnv 0x4003e4#64 = some (.orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) := rfl
 theorem word192 : instAt loopEnv 0x4003e8#64 = some (.adr 0x0#2 0x00107#19 0x01#5) := rfl
@@ -965,9 +1113,6 @@ theorem word197 : instAt loopEnv 0x4003fc#64 = some (.movz true 0x0#2 0x00ce#16 
 theorem word198 : fetch loopEnv 0x400400#64 = some 0xd4000001 := rfl
 theorem word199 : instAt loopEnv 0x400404#64 = some (.subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) := rfl
 theorem word200 : instAt loopEnv 0x400408#64 = some (.bCond 0x00011#19 0x1#4) := rfl
-theorem word217 : instAt loopEnv 0x40044c#64 = some (.orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) := rfl
-theorem word218 : instAt loopEnv 0x400450#64 = some (.movz true 0x0#2 0x0039#16 0x08#5) := rfl
-theorem word219 : fetch loopEnv 0x400454#64 = some 0xd4000001 := rfl
 
 theorem headPath_proof : headPath := by
   refine fun s ↦ ?_
@@ -1035,9 +1180,6 @@ theorem word314 : instAt loopEnv 0x4005d0#64 = some (.movz true 0x0#2 0x00ce#16 
 theorem word315 : fetch loopEnv 0x4005d4#64 = some 0xd4000001 := rfl
 theorem word316 : instAt loopEnv 0x4005d8#64 = some (.subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) := rfl
 theorem word317 : instAt loopEnv 0x4005dc#64 = some (.bCond 0x7ffe6#19 0x0#4) := rfl
-theorem word318 : instAt loopEnv 0x4005e0#64 = some (.orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) := rfl
-theorem word319 : instAt loopEnv 0x4005e4#64 = some (.movz true 0x0#2 0x0039#16 0x08#5) := rfl
-theorem word320 : fetch loopEnv 0x4005e8#64 = some 0xd4000001 := rfl
 
 theorem chunkPath_proof : chunkPath := by
   refine fun s ↦ ?_
@@ -1073,3 +1215,86 @@ theorem chunkPath_proof : chunkPath := by
 
 theorem slowDrop_proof : slowDrop := bridgeSlow chunkPath_proof
 theorem firstWait_proof : firstWait := entryWait waitArgs_proof
+
+theorem kernelBuffers_proof : kernelBuffers := by
+  refine fun ep n fs ws s tr t start base h trap ↦ ?_
+  have trail := trailInv _ t (projectPrefix ep n fs ws s tr t 0 start h).2
+  have arena := (prefixBases_proof ep n fs ws s tr t h).2.trans base
+  have sites := (checkedFetch trap).1.1
+  simp only [trailCheck, Bool.and_eq_true] at sites
+  have atSite := sites.2
+  have test : ((0xd4000001 : BitVec 32) == 0xd4000001) = true := rfl
+  simp only [test, Bool.not_true, Bool.false_or, trapBlocks, List.any_cons,
+    List.any_nil, Bool.or_false, Bool.or_eq_true, beq_iff_eq] at atSite
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, nr, _, ptr, size, _, mask, _, _⟩ := blockAt (start := 137) (n := 7) trail pc
+      (by decide +kernel) (by decide +kernel) waitArgs_proof
+    have tag : (t.getX 8).toNat = 22 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, size, mask, bx, arena]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, nr, _, ptr, size, _⟩ := blockAt (start := 167) (n := 4) trail pc
+      (by decide +kernel) (by decide +kernel) readArgs_proof
+    have tag : (t.getX 8).toNat = 63 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, size, bx, arena]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, ⟨_, nr, _, ptr, size, _, z4, z5⟩, _⟩ := blockAt (start := 191) (n := 7) trail pc
+      (by decide +kernel) (by decide +kernel) headPath_proof
+    have tag : (t.getX 8).toNat = 206 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, size, z4, z5, bx, arena]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, ⟨_, nr, _, ptr, size, _, z4, z5⟩, _⟩ := blockAt (start := 206) (n := 7) trail pc
+      (by decide +kernel) (by decide +kernel) notFoundPath_proof
+    have tag : (t.getX 8).toNat = 206 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, size, z4, z5, bx, arena]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, nr, _⟩ := blockAt (start := 217) (n := 2) trail pc
+      (by decide +kernel) (by decide +kernel) closeClientArgs_proof
+    have num : t.getX 8 = 57 := nr
+    simp only [userBuffers, num]
+    refine True.intro
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, nr, _, ptr, size, _⟩ := blockAt (start := 229) (n := 6) trail pc
+      (by decide +kernel) (by decide +kernel) acceptArgs_proof
+    have tag : (t.getX 8).toNat = 242 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, size, bx, arena]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, nr, _, _, _, ptr, _⟩ := blockAt (start := 244) (n := 8) trail pc
+      (by decide +kernel) (by decide +kernel) addArgs_proof
+    have tag : (t.getX 8).toNat = 21 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, bx, arena]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, ⟨_, nr, _⟩, _⟩ := blockAt (start := 267) (n := 1) trail pc
+      (by decide +kernel) (by decide +kernel) overflowClose_proof
+    have num : t.getX 8 = 57 := nr
+    simp only [userBuffers, num]
+    refine True.intro
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, nr, _, ptr, size, _⟩ := blockAt (start := 270) (n := 4) trail pc
+      (by decide +kernel) (by decide +kernel) timerArgs_proof
+    have tag : (t.getX 8).toNat = 63 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, size, bx, arena]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, nr, _, ptr, _⟩ := blockAt (start := 277) (n := 3) trail pc
+      (by decide +kernel) (by decide +kernel) clockArgs_proof
+    have tag : (t.getX 8).toNat = 113 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, bx, arena]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, ⟨_, nr, _, ptr, size, _, z4, z5⟩, _⟩ := blockAt (start := 308) (n := 7) trail pc
+      (by decide +kernel) (by decide +kernel) chunkPath_proof
+    have tag : (t.getX 8).toNat = 206 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, size, z4, z5, bx, arena]
+    decide +kernel
+  have pc := atSite
+  · have ⟨x, bx, _, nr, _⟩ := blockAt (start := 318) (n := 2) trail pc
+      (by decide +kernel) (by decide +kernel) closeTickArgs_proof
+    have num : t.getX 8 = 57 := nr
+    simp only [userBuffers, num]
+    refine True.intro
