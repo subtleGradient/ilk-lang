@@ -108,7 +108,7 @@ class Model:
     nu = MU * TR                                             # recorded: the viscosity his law tends to in slow flow, alpha c r_e
 
     def __init__(self, level, Gam, Mass):
-        self.prov = [dict(term="Maxwell stress s + t_r s^ = 2 mu_s t_r D, lower-convected rate", prov="tex CM l.828, l.951 (law), CM l.153 (mu_s = rho v_s^2), CM l.956 (t_r = r_e/c), CM l.764 and PP l.2288 (Almansi strain, whose rate this is)",
+        self.prov = [dict(term="numerics: point formulas", prov=FUSE), dict(term="Maxwell stress s + t_r s^ = 2 mu_s t_r D, lower-convected rate", prov="tex CM l.828, l.951 (law), CM l.153 (mu_s = rho v_s^2), CM l.956 (t_r = r_e/c), CM l.764 and PP l.2288 (Almansi strain, whose rate this is)",
                           mu_s=MU, t_r=TR), dict(term="unstressed at t = 0, Gaussian core, incompressible", prov="OURS")]
 
     def flow(self, g, uh, tracers=None):
@@ -222,7 +222,13 @@ class Run(run.Run):
         self.w.close = last
 
 
+FUSE = "eager"
+
+
 def patch():
+    global FUSE
+    if S.pick_device().type == "mps" and not os.environ.get("AMTFLOW_NOFUSE"):                # Metal only: fused point formulas (fast/fused.py)
+        sys.path.insert(0, str(HERE.parent / "fast")); import fused; FUSE = fused.install(S.pick_device())  # noqa: E401, E702
     run.ID = re.compile(run.ID.pattern.replace("M3)", "M3e)"))
     run.AMENDMENTS[:] = ["A-001", "A-002", "A-003", "A-004", "A-005", "A-006"]
     terms.model, terms.parse_level = Model, lambda level: None
