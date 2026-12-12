@@ -7014,7 +7014,7 @@
   "tick:loop/aarch64@proof": {
    "status": "pass",
    "inputs": {
-    "text": "60d97499e953adaefda0def3e57350cb564539e983b2b945cd206981ba421865",
+    "text": "3ce49769fd76dc8523259b602325a74c7f6e0bf95b45bd8bba1908f4c297d58c",
     "library": "42dae8025cfd7911bfd2733ba18df08bfbd0ac272416f27824c601a659ed5887",
     "subset": "db9d3a80e70d166f8283e457aea443233a183f3287e2edc6369dd63a5fc9bb21",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
@@ -7215,11 +7215,47 @@
     },
     "excessClose": {
      "about_cell": false
+    },
+    "generationIO": {
+     "about_cell": false
+    },
+    "parseTransfer": {
+     "about_cell": true
+    },
+    "parseInput": {
+     "about_cell": false
+    },
+    "countClock": {
+     "about_cell": false
+    },
+    "ageBlock": {
+     "about_cell": false
+    },
+    "ageTransition": {
+     "about_cell": false
+    },
+    "verdictPath": {
+     "about_cell": false
+    },
+    "parseDispatch": {
+     "about_cell": true
+    },
+    "transientService": {
+     "about_cell": false
+    },
+    "headerAtSend": {
+     "about_cell": false
+    },
+    "freshAllocation": {
+     "about_cell": false
+    },
+    "setupSurvives": {
+     "about_cell": false
     }
    },
    "law_label": "draft",
    "earns": [],
-   "checked": "2026-12-12 12:19"
+   "checked": "2026-12-12 13:42"
   },
   "tick:parse/aarch64@proof": {
    "status": "pass",

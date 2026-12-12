@@ -343,17 +343,17 @@ theorem countLive_proof : countLive := by
   refine ⟨mapped', next, stack, regs, Eq.trans result selected⟩"""
 
 
-def intervals(lo, hi):
+def intervals(lo, hi, name="span", row="census", predicate="Census grid book"):
     mid = (lo + hi) // 2
     if hi - lo > 12:
-        yield from intervals(lo, mid)
-        yield from intervals(mid, hi)
-        term = f"unionInterval span{lo}to{mid} span{mid}to{hi}"
+        yield from intervals(lo, mid, name, row, predicate)
+        yield from intervals(mid, hi, name, row, predicate)
+        term = f"unionInterval {name}{lo}to{mid} {name}{mid}to{hi}"
     else:
-        term = f"unitInterval census{hi - 1}"
+        term = f"unitInterval {row}{hi - 1}"
         for i in reversed(range(lo, hi - 1)):
-            term = f"unionInterval (unitInterval census{i})\n    ({term})"
-    yield f"\ntheorem span{lo}to{hi} : interval (Census grid book) {lo} {hi} :=\n  {term}"
+            term = f"unionInterval (unitInterval {row}{i})\n    ({term})"
+    yield f"\ntheorem {name}{lo}to{hi} : interval ({predicate}) {lo} {hi} :=\n  {term}"
 
 
 def excess():

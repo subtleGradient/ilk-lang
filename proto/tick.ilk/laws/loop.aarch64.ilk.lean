@@ -115,7 +115,7 @@ def readArgs : Prop :=
 def timerArgs : Prop :=
   ∀ s : State, quietTo 4 (s.setPC (pcAt 270)) fun t =>
     atTrap t ∧ t.getX 8 = 63 ∧ t.getX 0 = s.getX 20#5 ∧ t.getX 1 = s.getX 27#5 + 1024#64 ∧
-    t.getX 2 = 8 ∧ t.mem = s.mem
+    t.getX 2 = 8 ∧ t.mem = s.mem ∧ t.getX 0 = t.getX 20#5
 
 def clockArgs : Prop :=
   ∀ s : State, quietTo 3 (s.setPC (pcAt 277)) fun t =>
@@ -615,3 +615,148 @@ def excessClose : Prop :=
     43000 < (clients ls ep tm tr).length →
     ∃ f old, clients ls ep tm tr = f :: old ∧ f ∉ old ∧ slotMode t.mem f = 0 ∧
       (t.xn 24).toNat = 43000 ∧ t.pc = pcAt 268 ∧ request t = .close f
+
+-- Serving correspondence
+def serviceStart (s : State) (tm : Nat) : Prop :=
+  vacantStart s ∧ (s.getX 20#5).toNat = tm ∧ payload s 0x400804 449 = Tick.head
+
+def field (m : Mem) (f off : Nat) : BitVec 32 :=
+  read32 m (BitVec.ofNat 64 (268443648 + 16*f + off))
+
+def waitingAt (m : Mem) (h : Trace) (f lag : Nat) : Prop :=
+  tick.parse.stOf (field m f 4) = feed start (got h f) ∧ verdictOf h f = pending ∧
+  (field m f 12).toNat < A ∧ age h f = (field m f 12).toNat + lag
+
+-- A single generation, independently of the choice of chunk boundaries.
+def generationIO : Prop :=
+  ∀ h f, isConn h f = true →
+    (∀ n bs, let u := h ++ [⟨.read f n,.bytes bs⟩]
+             feed start (got u f) = feed (feed start (got h f)) bs ∧
+             age u f = age h f ∧ hungUp u f = (hungUp h f || bs.isEmpty)) ∧
+    (∀ sec, let u := h ++ [⟨.clockGettime,.time sec⟩]
+            age u f = age h f + 1 ∧ served u f = served h f ∧ got u f = got h f) ∧
+    (∀ b r, let u := h ++ [⟨.sendto f b,r⟩]
+            served u f = true ↔ r = .ok b.length ∧ (served h f = true ∨
+              (sendsTo f (connSteps h f) = [] ∧ b = Tick.head ∧
+               verdictOf h f = serve ∧ hungUp h f = false)))
+
+-- Local transfer across the actual parse BL. Its input may be any packed
+-- state and any payload; the run supplies the register and address bounds.
+def parseTransfer : Prop :=
+  ∀ ep n fs ws s tr t, ready s → prefixRun ep n fs ws s tr t → t.pc = pcAt 183 →
+    let f := (t.xn 28).toNat
+    let bs := payload t 268439552 (t.xn 3).toNat
+    let st := feed (tick.parse.stOf (field t.mem f 4)) bs
+    completes t 183 327 Cell.TickLoopAarch64.parseBody fun u _ =>
+      tick.parse.stOf (field u.mem f 4) = st ∧ (field u.mem f 8).toNat = verdict st ∧
+      ∀ g, g < 43064 → field u.mem g 12 = field t.mem g 12 ∧
+        (g ≠ f → field u.mem g 4 = field t.mem g 4)
+
+-- The last read is a read of this generation, not a convenient byte
+-- sequence postulated at the call. No parser-state hypothesis here.
+def parseInput : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t → t.pc = pcAt 183 →
+    let f := (t.xn 28).toNat
+    let bs := payload t 268439552 (t.xn 3).toNat
+    ∃ h, tr = h ++ [⟨.read f 4096,.bytes bs⟩] ∧ isConn h f = true ∧
+      feed start (got tr f) = feed (feed start (got h f)) bs ∧
+      age tr f = age h f
+
+def countClock : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t → t.pc = pcAt 284 →
+    ∃ h sec, tr = h ++ [⟨.clockGettime,.time sec⟩] ∧
+      clients ls ep tm tr = clients ls ep tm h ∧
+      ∀ f, f ∈ clients ls ep tm h → age tr f = age h f + 1 ∧
+        served tr f = served h f ∧ got tr f = got h f
+
+def ageBlock : Prop :=
+  ∀ (s : State), s.getX 9#5 = 3 →
+    let p := s.getX 12#5 + 12#64
+    let w := ((read32 s.mem p).setWidth 64 + 1#64).setWidth 32
+    (read32 s.mem p).toNat < A →
+    Runs loopEnv (fun e => oneWord false p e ∨ oneWord true p e)
+      5 (s.setPC (pcAt 302)) fun t =>
+        t.pc = (if w.toNat < 5 then pcAt 291 else pcAt 307) ∧ t.mem = write32 s.mem p w
+
+-- A waiting client's transition at the tick cursor. The age in memory
+-- still describes the pre-clock trace; the machine advances it once.
+def ageTransition : Prop :=
+  ∀ (s : State) (h : Trace) (f sec : Nat),
+    isConn h f = true → f < 43064 → waitingAt s.mem h f 0 →
+    s.getX 9#5 = 3 → (s.getX 12#5).toNat = 268443648 + 16*f →
+    let tr := h ++ [⟨.clockGettime,.time sec⟩]
+    waitingAt s.mem tr f 1 ∧
+    Runs loopEnv (fun e => oneWord false (s.getX 12#5 + 12#64) e ∨ oneWord true (s.getX 12#5 + 12#64) e)
+      5 (s.setPC (pcAt 302)) fun t =>
+        (field t.mem f 12).toNat = age tr f ∧
+        (age tr f < A → t.pc = pcAt 291 ∧ waitingAt t.mem tr f 0) ∧
+        (A ≤ age tr f → t.pc = pcAt 307 ∧ age tr f = A) ∧
+        (∀ g, g < 43064 → g ≠ f → field t.mem g 12 = field s.mem g 12)
+
+def dispatch (s : State) (f v : Nat) : Prop :=
+  let target := if v = pending then 149 else if v = serve then 191 else if v = notFound then 206 else 217
+  let fuel := if v = pending then 5 else if v = serve then 7 else 9
+  Runs loopEnv (oneWord false (BitVec.ofNat 64 (268443648 + 16*f + 8))) fuel s fun t =>
+    t.pc = pcAt target ∧ t.mem = s.mem ∧ (t.getX 28#5).toNat = f
+
+def verdictPath : Prop :=
+  ∀ (s : State) (f v : Nat), f < 43064 → (s.getX 28#5).toNat = f → s.getX 26#5 = 268443648#64 →
+    (field s.mem f 8).toNat = v → v ≤ 3 → dispatch (s.setPC (pcAt 184)) f v
+
+def parseDispatch : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t → t.pc = pcAt 183 →
+    let f := (t.xn 28).toNat
+    let bs := payload t 268439552 (t.xn 3).toNat
+    let v := verdict (feed (tick.parse.stOf (field t.mem f 4)) bs)
+    completes t 183 327 Cell.TickLoopAarch64.parseBody fun u _ =>
+      dispatch u f v ∧
+      ∀ h, tr = h ++ [⟨.read f 4096,.bytes bs⟩] → isConn h f = true →
+        tick.parse.stOf (field t.mem f 4) = feed start (got h f) →
+        tick.parse.stOf (field u.mem f 4) = feed start (got tr f) ∧ v = verdictOf tr f
+
+-- The trace changes at the syscall, not at the following mode store.
+-- These are trace examples, not reachability claims about individual PCs.
+def transientService : Prop :=
+  let first := exTrace.take 7
+  let extra := lateByte.take 9
+  let slow := exTrace.take 10 ++ [⟨.sendto 6 (render 1765480000 1),.ok 46⟩]
+  served (exTrace.take 6) 6 = false ∧ served first 6 = true ∧
+  isConn extra 6 = true ∧ served extra 6 = false ∧
+  isConn slow 6 = true ∧ served slow 6 = false ∧
+  kernelOk [3,4,5] slow = true ∧ follows 43000 exact [3] 4 5 [] slow = true
+
+-- The image supplies the bytes, not a premise on the send request.
+def headerAtSend : Prop :=
+  ∀ ep n fs ws s tr t, ready s → payload s 0x400804 449 = Tick.head →
+    prefixRun ep n fs ws s tr t → t.pc = pcAt 198 →
+    let f := (t.getX 0).toNat
+    request t = .sendto f Tick.head ∧
+    ∀ ds watches ev u, svc ds watches t ev u → isConn tr f = true →
+      sendsTo f (connSteps tr f) = [] →
+      (served (tr ++ [ev]) f = true ↔
+        u.getX 0 = 449#64 ∧ verdictOf tr f = serve ∧ hungUp tr f = false)
+
+-- Every actual allocation, including reuse and a failed epoll ADD.
+def freshAllocation : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t → t.pc = pcAt 253 →
+    let f := (t.getX 14#5).toNat
+    let p := t.getX 26#5 + (t.getX 14#5 <<< 4)
+    isConn tr f = true ∧ got tr f = [] ∧ age tr f = 0 ∧
+    sendsTo f (connSteps tr f) = [] ∧ hungUp tr f = false ∧
+    Runs loopEnv (slotWrites p) 9 t fun u =>
+      u.pc = pcAt 262 ∧ slotMode u.mem f = 1 ∧ waitingAt u.mem tr f 0 ∧
+      ∀ g, g < 43064 → g ≠ f → ∀ off, off ≤ 12 → field u.mem g off = field t.mem g off
+
+-- In particular, a timer read cannot change a client's parser history,
+-- even when a stale client event is processed after a descriptor reuse.
+def setupSurvives : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t →
+    t.getX 20#5 = s.getX 20#5 ∧
+    (∀ f, f ∈ ls ++ [ep,tm] → f ∈ openAfter (ls ++ [ep,tm]) tr ∧ isConn tr f = false) ∧
+    ((s.getX 20#5).toNat = tm → t.pc = pcAt 274 →
+      request t = .read tm 8 ∧ ∀ f, f ∈ clients ls ep tm tr → f ≠ tm)
