@@ -7379,7 +7379,20 @@
    ],
    "fails": [],
    "checked": "2026-12-11 23:23",
-   "toolchain": "86d9e425224a"
+   "toolchain": "86d9e425224a",
+   "bounded": {
+    "status": "pass",
+    "hash": "9e6d00cbb9b7ca28",
+    "check": {
+     "version": "81a84a38471e",
+     "harness": "9f623d5bc135e6e6"
+    },
+    "domain": "A: every sequence of 1 to 4 node records over 31 records, as an arena, valid or not (null, false, true, undefined; numbers 0, -0, 1, -1.5, 0.1, 1e21, NaN, 5e-324; strings \"\", a, $, $a, a quote and a newline, a lone surrogate, é; arrays and objects of 0, 1, 2 members; keys a, b, 0, 1, $k, \"\"); B: six shapes holding 12 strings around the 1024-unit text-row threshold; C: 100 000 well-formed splitmix64 trees (seed 2026121104, depth up to 5, up to 6 children); D: arrays nested 60..70 deep; E: the first 300 trees of C with each byte changed in turn to 00, FF, b^01, b^80; F: the first 5 000 trees of C with capacity bound+63 (refused, -2). Arena and output each against an unmapped page above, then below; capacity bound+64; well-formed arenas compared with _flight_law.h law_encode, the others checked for answer and footprint only",
+    "count": 1257015,
+    "artifact": "proto/flight.ilk/laws/encode_bounded.result.json",
+    "artifact_sha256": "6c0275b4d24bf21e",
+    "checked": "2026-12-11 23:44"
+   }
   }
  },
  "history": [

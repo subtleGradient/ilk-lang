@@ -1,0 +1,39 @@
+{
+ "kind": "bounded",
+ "cell": "flight:encode/aarch64",
+ "platform": "linux-aarch64",
+ "cell_hash": "9e6d00cbb9b7ca28",
+ "domain": "A: every sequence of 1 to 4 node records over 31 records, as an arena, valid or not (null, false, true, undefined; numbers 0, -0, 1, -1.5, 0.1, 1e21, NaN, 5e-324; strings \"\", a, $, $a, a quote and a newline, a lone surrogate, é; arrays and objects of 0, 1, 2 members; keys a, b, 0, 1, $k, \"\"); B: six shapes holding 12 strings around the 1024-unit text-row threshold; C: 100 000 well-formed splitmix64 trees (seed 2026121104, depth up to 5, up to 6 children); D: arrays nested 60..70 deep; E: the first 300 trees of C with each byte changed in turn to 00, FF, b^01, b^80; F: the first 5 000 trees of C with capacity bound+63 (refused, -2). Arena and output each against an unmapped page above, then below; capacity bound+64; well-formed arenas compared with _flight_law.h law_encode, the others checked for answer and footprint only",
+ "cases": 1257015,
+ "parts": {
+  "valid": "151380",
+  "A": "954304",
+  "A_valid": "2226",
+  "B": "72",
+  "C": "100000",
+  "D": "11",
+  "D_valid": "5",
+  "E": "197628",
+  "E_valid": "44077",
+  "F": "5000",
+  "seconds": "38.3"
+ },
+ "seconds": 39.8,
+ "port_check_cases": 6,
+ "mutants": {},
+ "built_on": "gold 7.3.0-11-1-ARCH aarch64",
+ "ran_on": "renegade 6.18.43-current-rockchip64 aarch64; CPU part\t: 0xd03",
+ "build": "cc -O2 -static (the harness and the listing's words), copied over",
+ "toolchain": {
+  "gcc": "gcc (GCC) 16.1.1 20260430",
+  "as": "GNU assembler (GNU Binutils) 2.46.0",
+  "glslc": "2026.4",
+  "kernel": "7.3.0-11-1-ARCH",
+  "host": "j313 t8103 arm-platform aarch64",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.32.0",
+  "ilk.py": "cdaf93f6380a3b40"
+ }
+}
