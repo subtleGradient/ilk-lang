@@ -25,3 +25,14 @@ of the right solution. No inference about whether contact splits.
 - Stop unresolved on loss of finite state, positive pressure inside,
   forward characteristic or face time, ordered mesh, or time coverage.
   Preserve the last valid front with the failure context. No continuation.
+
+## Separate signed-law control, frozen after the first strict stops
+
+The first strict attempts at (g,k,N) = (1,1,128) stopped in both laws
+at (j,i) = (1,0), before any trajectory sample. Retain the strict test
+on all grids. Separately start afresh using the stated analytic S and K
+functions on **all ρ > 0**, including tension, as a mathematical control
+only. This changes the interior domain, not the zero-pressure face condition.
+Use identical grids, times and numerical gates. Check positive finite density
+and sound speed, and report minimum interior pressure. Never resume a
+stopped front. Signed results cannot pass the strict test.
