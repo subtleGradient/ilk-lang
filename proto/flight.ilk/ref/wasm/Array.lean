@@ -572,4 +572,108 @@ theorem nextTrace (m : Module) (d : Func) (l : Layout) (mem : Mem)
   refine fun f => ?_
   refine rfl
 
+-- The checked prepare rounds (ARENA + size + 79) down to 16 bytes.
+def outputBase (size : Word) := (65536 + size + 79) &&& 0xfffffff0#32
+def layout (n : Nat) (arg : Word) : Layout :=
+  (3,BitVec.ofNat 32 (n+1),outputBase (BitVec.ofNat 32 (16+16*(n+1))),Resume.cap,Resume.normalized arg)
+
+theorem align16 (y : Word) : (y &&& 0xfffffff0#32).toNat = y.toNat / 16 * 16 := by
+  have mask : ∀ i : Fin 32, (0xfffffff0#32).getLsbD i.val = decide (4 ≤ i.val) := by decide +kernel
+  have eq : y &&& 0xfffffff0#32 = y >>> 4 <<< 4 := by
+    refine BitVec.eq_of_getLsbD_eq ?_
+    refine fun i hi => ?_
+    have bit : (0xfffffff0#32).getLsbD i = decide (4 ≤ i) := mask ⟨i,hi⟩
+    simp only [BitVec.getLsbD_and,BitVec.getLsbD_shiftLeft,BitVec.getLsbD_ushiftRight,bit,hi,
+      decide_true,Bool.true_and]
+    cases Nat.lt_or_ge i 4 with
+    | inl h =>
+      simp only [h,Nat.not_le_of_gt h,decide_false,Bool.and_false,decide_true,Bool.not_true,Bool.false_and]
+    | inr h =>
+      have e : 4+(i-4) = i := by omega
+      simp only [h,Nat.not_lt_of_ge h,decide_false,decide_true,Bool.and_true,Bool.not_false,Bool.true_and,e]
+  simp only [eq,BitVec.toNat_shiftLeft,BitVec.toNat_ushiftRight,Nat.shiftLeft_eq,Nat.shiftRight_eq_div_pow]
+  omega
+
+theorem baseNat (n : Nat) (arg : Word) (small : n ≤ 4089) :
+    (base (layout n arg)).toNat = 65632 + 16*n := by
+  have x : (65536 : Word).toNat = 65536 := rfl
+  have y : (79 : Word).toNat = 79 := rfl
+  simp only [base,layout,outputBase,align16,BitVec.toNat_add,BitVec.toNat_ofNat,x,y]
+  omega
+
+theorem bounds (n : Nat) (arg : Word) (small : n ≤ 4089) :
+    Domain (layout n arg) ∧ 1+n = (total (layout n arg)).toNat ∧
+    (base (layout n arg)).toNat + 4 + 14*n + 120 ≤ (cap (layout n arg)).toNat := by
+  have cnt : 1+n = (total (layout n arg)).toNat := by
+    simp only [total,layout,BitVec.toNat_ofNat]
+    omega
+  have start := baseNat n arg small
+  have limit : (cap (layout n arg)).toNat = 196592 := rfl
+  have pages : (layout n arg).1 = 3 := rfl
+  refine ⟨⟨by omega,by omega,by omega,by omega,by omega,Resume.positive arg⟩,cnt,by omega⟩
+
+def readyState (mem : Mem) (size : Word) (pages : Nat) (limit : Word) : State :=
+  ⟨[],[],[.i32 size,.i32 0,.i32 0,.i32 0,.i32 0,.i32 0,.i32 0,.i32 0,
+    .i32 (outputBase size),.i32 limit,.i32 0],mem,pages⟩
+
+def masking (mem : Mem) (size : Word) : State :=
+  { Resume.fresh mem with
+    globals := .i32 size :: List.replicate 10 (.i32 0)
+    frames := [⟨0,8,[.i32 size],[],0,1⟩]
+    stack := [.i32 0xfffffff0#32,.i32 (65536 + size + 79)] }
+
+def goalSize (size : Word) : Wide := (outputBase size).setWidth 64 + 65536 + 16
+def preparing (mem : Mem) (size : Word) (pages pc : Nat) (st : List Val) (haveBytes : Wide)
+    (ls : List Label := []) : State :=
+  { readyState mem size pages 0 with
+    frames := [⟨4,pc,[.i32 (outputBase size),.i64 65536,.i64 (goalSize size),.i64 haveBytes],ls,0,0⟩,
+               ⟨0,15,[.i32 size],[],0,1⟩]
+    stack := st }
+
+theorem prepareArray (m : Module) (d : Func) (mem : Mem) (size : Word)
+    (lo : 65536 ≤ (outputBase size).toNat) (hi : (outputBase size).toNat ≤ 131056) :
+    invoke (Resume.actual m d) 0 [.i32 size] (Resume.fresh mem) 58 =
+      Resume.done (readyState mem size 3 Resume.cap) 65536 [] := by
+  have init : ∀ f, invoke (Resume.code m d) 0 [.i32 size] (Resume.fresh mem) (f+8) =
+      runGo (Resume.code m d) f (masking mem size) [] := fun _ => rfl
+  have enter : ∀ f, runGo (Resume.code m d) (f+7) (masking mem size) [] =
+      runGo (Resume.code m d) f { readyState mem size 2 0 with
+        frames := [⟨4,0,[.i32 (outputBase size),.i64 65536,.i64 0,.i64 0],[],0,0⟩,
+                   ⟨0,15,[.i32 size],[],0,1⟩] } [] := fun _ => rfl
+  have a : ∀ f, runGo (Resume.code m d) (f+11) { readyState mem size 2 0 with
+        frames := [⟨4,0,[.i32 (outputBase size),.i64 65536,.i64 0,.i64 0],[],0,0⟩,
+                   ⟨0,15,[.i32 size],[],0,1⟩] } [] =
+      runGo (Resume.code m d) f (preparing mem size 2 11
+        [.i32 (boolI32 (irel .leU (goalSize size) (0 : Wide)))] 0) [] := fun _ => rfl
+  have goal : (goalSize size).toNat = (outputBase size).toNat + 65552 := by
+    have x : (65536 : Wide).toNat = 65536 := rfl
+    have y : (16 : Wide).toNat = 16 := rfl
+    simp only [goalSize,BitVec.toNat_add,BitVec.toNat_setWidth,x,y]
+    omega
+  have zero : (0 : Wide).toNat = 0 := rfl
+  have miss : ¬ (goalSize size).toNat ≤ 0 := by omega
+  simp only [irel,zero,decide_eq_false miss] at a
+  have b : ∀ f, runGo (Resume.code m d) (f+9) (preparing mem size 2 11 [.i32 0] 0) [] =
+      runGo (Resume.code m d) f (preparing mem size 2 22
+        [.i32 (boolI32 (irel .gtU (goalSize size) (capacity 2)))] (capacity 2)) [] := fun _ => rfl
+  have grow : (goalSize size).toNat > 2*65536 := by omega
+  simp only [irel,capacityNat 2 (by decide),decide_eq_true grow] at b
+  have c : ∀ f, runGo (Resume.code m d) (f+9) (preparing mem size 2 22 [.i32 1] (capacity 2)) [] =
+      runGo (Resume.code m d) f (preparing mem size 2 31
+        [.i32 (((goalSize size - capacity 2 + 65535) >>> 16).setWidth 32)] (capacity 2) [⟨38,0,0⟩]) [] := fun _ => rfl
+  have deltaOne : ((goalSize size - capacity 2 + 65535) >>> 16).setWidth 32 = 1 := by
+    refine BitVec.eq_of_toNat_eq ?_
+    have x : (65535 : Wide).toNat = 65535 := rfl
+    have y : (1 : Word).toNat = 1 := rfl
+    simp only [BitVec.toNat_setWidth,BitVec.toNat_add,BitVec.toNat_sub,BitVec.toNat_ushiftRight,
+      Nat.shiftRight_eq_div_pow,x,y,goal,capacityNat 2 (by decide)]
+    omega
+  simp only [deltaOne] at c
+  have e : runGo (Resume.code m d) 14 (preparing mem size 2 31 [.i32 1] (capacity 2) [⟨38,0,0⟩]) [] =
+      Resume.done (readyState mem size 3 (cached 3)) 65536 [] := rfl
+  have limit : cached 3 = Resume.cap := by decide +kernel
+  simp only [limit] at e
+  simp only [Resume.binding]
+  refine Eq.trans (init 50) (Eq.trans (enter 43) (Eq.trans (a 32) (Eq.trans (b 23) (Eq.trans (c 14) e))))
+
 end Flat
