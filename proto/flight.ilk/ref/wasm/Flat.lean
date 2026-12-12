@@ -607,4 +607,126 @@ theorem keepTable (l : Layout) (old new : Mem) (domain : Domain l) (same : Stabl
   simp only [h]
   refine tableOk j hj
 
+def cost (fst : Bool) (r : Word) := closeCost r + (19 + (25 + (sepCost fst + 69)))
+def logFor (pos : Word) (fst : Bool) (k : Key) (r : Word) :=
+  (emitLog pos fst k ++ [⟨11264,4⟩]) ++ closeLog (nextPos pos fst k) r
+def tailFor (mem : Mem) (i : Word) (t : Tail) (k : Key) (r : Word) :=
+  left (top (fetched mem i t k)) r
+
+theorem child (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : Word)
+    (t : Tail) (k : Key) (fst : Bool) (n : Nat) (domain : Domain l)
+    (room : Room l pos (n+1)) (count : i.toNat + (n+1) = (total l).toNat)
+    (value : tag mem i = (pick k).1) (stack : Stack mem fst (n+1)) :
+    Steps (Resume.code m d) (cost fst (remain n)) (again l mem saved 1 pos i t)
+      (check l (resultMem mem pos fst k (remain n)) saved (depth (remain n))
+        (resultPos pos fst k (remain n)) (i+1) (tailFor mem i t k (remain n)))
+      (logFor pos fst k (remain n)) := by
+  have ⟨pages,limit,small,gap,valid,_⟩ := domain
+  have ⟨start,capacity⟩ := room
+  have more : i.toNat < (total l).toNat := by omega
+  have ⟨_,bound,_⟩ := index l i domain more
+  have ⟨dst,_,finish,_⟩ := positions l pos fst k (remain n) n room
+  have lo : 65536 ≤ pos.toNat := by omega
+  have a := emit m d l mem saved pos i t k fst pages limit valid lo (by omega) more
+    (by omega) value stack.2.1 stack.2.2
+  have counter := Eq.trans (counterBefore mem pos fst k lo dst)
+    (Eq.trans stack.1 (remainNat n (by omega)).1.symm)
+  have b := decrement m d l (emitMem mem pos fst k) saved (nextPos pos fst k) (i+1)
+    (BitVec.ofNat 32 (n+1)) (top (fetched mem i t k)) pages counter
+  have c := close m d l (decMem (emitMem mem pos fst k) (remain n)) saved
+    (nextPos pos fst k) (i+1) (remain n) (top (fetched mem i t k)) pages (by omega)
+    (kindAfter mem pos fst k (remain n) lo dst stack.2.1)
+  refine chain (chain a b) c
+
+def level : List Key → Word
+  | [] => 0
+  | _ :: _ => 1
+
+theorem depthNext (ks : List Key) (small : ks.length + 1 < 2^27) :
+    depth (remain ks.length) = level ks := by
+  have h := (remainNat ks.length small).2
+  cases ks with
+  | nil => refine rfl
+  | cons k xs =>
+    have nz : remain (k :: xs).length ≠ 0 := by
+      refine fun eq => ?_
+      have z : (remain (k :: xs).length).toNat = 0 := congrArg BitVec.toNat eq
+      refine Nat.succ_ne_zero _ (Eq.trans h.symm z)
+    simp only [depth, ite_eq_right nz, level]
+
+-- Independent of how the concrete executions are proved. Each link requires
+-- actual execution from its predecessor, not just the existence of a matching
+-- state somewhere in memory. A fresh invocation is permitted only after yield.
+def Walk (M : Module) (l : Layout) : List Key → Bool → Word → State → Prop
+  | [], _, i, s => i = total l ∧ ∃ mem saved pos t, s = again l mem saved 0 pos i t
+  | k :: ks, fst, i, s =>
+    ∃ mem saved pos t,
+      s = again l mem saved 1 pos i t ∧
+      let r := remain ks.length
+      let out := resultMem mem pos fst k r
+      let p := resultPos pos fst k r
+      let u := tailFor mem i t k r
+      Steps M (cost fst r) s (check l out saved (depth r) p (i+1) u) (logFor pos fst k r) ∧
+      Stable l mem out ∧
+      ∃ nextState, boundary M l out saved (depth r) p (i+1) u nextState ∧
+        Walk M l ks false (i+1) nextState
+
+def Induction (M : Module) (l : Layout) (ks : List Key) : Prop :=
+  ∀ (mem : Mem) (saved pos i : Word) (t : Tail) (fst : Bool),
+    Room l pos ks.length → i.toNat + ks.length = (total l).toNat →
+    Children mem i ks → holds mem 288 litTable →
+    (0 < ks.length → Stack mem fst ks.length) →
+    Walk M l ks fst i (again l mem saved (level ks) pos i t)
+
+theorem continueAt (M : Module) (l : Layout) (ks : List Key) (ih : Induction M l ks)
+    (mem : Mem) (saved pos i : Word) (t : Tail) (s : State)
+    (room : Room l pos ks.length) (count : i.toNat + ks.length = (total l).toNat)
+    (tags : Children mem i ks) (tableOk : holds mem 288 litTable)
+    (stack : 0 < ks.length → Stack mem false ks.length)
+    (link : boundary M l mem saved (level ks) pos i t s) :
+    Walk M l ks false i s := by
+  cases Decidable.em (pos.toNat - (base l).toNat < (chunk l).toNat) with
+  | inl more =>
+    simp only [boundary, ite_eq_left more] at link
+    refine link.1.symm ▸ ih mem saved pos i t false room count tags tableOk stack
+  | inr yieldNow =>
+    simp only [boundary, ite_eq_right yieldNow] at link
+    have fresh : Room l (base l) ks.length := by
+      have ⟨low,high⟩ := room
+      refine ⟨Nat.le_refl _, by omega⟩
+    refine link.1.symm ▸ ih mem i (base l) i zeroes false fresh count tags tableOk stack
+
+theorem inductStep (m : Module) (d : Func) (l : Layout) (domain : Domain l)
+    (k : Key) (ks : List Key) (ih : Induction (Resume.code m d) l ks) :
+    Induction (Resume.code m d) l (k :: ks) := by
+  refine fun mem saved pos i t fst room count tags tableOk active => ?_
+  have ⟨_,_,bound,gap,_,positive⟩ := domain
+  have ⟨value,rest⟩ := tags
+  have stack := active (Nat.succ_pos _)
+  have a := child m d l mem saved pos i t k fst ks.length domain room count value stack
+  simp only [List.length_cons] at count
+  have small : ks.length + 1 < 2^27 := by omega
+  have inc := (index l i domain (by omega)).2.2
+  have nextCount : (i+1).toNat + ks.length = (total l).toNat := by omega
+  have ⟨dst,finish,_,space⟩ := positions l pos fst k (remain ks.length) ks.length room
+  have endBound : (dest pos fst).toNat ≤ (nextPos pos fst k).toNat := by omega
+  have same := stable l mem pos fst k (remain ks.length) room.1 dst endBound
+  have ⟨s,link⟩ := cut m d l (resultMem mem pos fst k (remain ks.length)) saved
+    (depth (remain ks.length)) (resultPos pos fst k (remain ks.length)) (i+1)
+    (tailFor mem i t k (remain ks.length)) space.1 positive
+  have lo : 65536 ≤ pos.toNat := Nat.le_trans (by omega : 65536 ≤ (base l).toNat) room.1
+  have carry := stackNext mem pos fst k ks.length lo dst stack small
+  have remaining := keepChildren l mem _ domain same ks (i+1) nextCount rest
+  have table := keepTable l mem _ domain same tableOk
+  refine ⟨mem,saved,pos,t,rfl,a,same,s,link,?_⟩
+  simp only [depthNext ks small] at link
+  refine continueAt _ l ks ih _ saved _ (i+1) _ s space nextCount remaining table carry link
+
+theorem traverse (m : Module) (d : Func) (l : Layout) (domain : Domain l) (ks : List Key) :
+    Induction (Resume.actual m d) l ks := by
+  simp only [Resume.binding]
+  refine List.rec (motive := Induction (Resume.code m d) l) ?_ (inductStep m d l domain) ks
+  refine fun mem saved pos i t fst _ count _ _ _ => ?_
+  refine ⟨BitVec.eq_of_toNat_eq count,mem,saved,pos,t,rfl⟩
+
 end Flat
