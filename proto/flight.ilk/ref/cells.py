@@ -113,6 +113,11 @@ def main():
         strs += [b"a" * n + b'"' for n in range(0, 40)] + [b"\x01" * n for n in range(0, 40)]
         strs += [F.wtf8("x" * n + "\ud800") for n in range(1020, 1030)]
         strs += [F.wtf8(("\u20ac" * 1024)[:n]) for n in (1022, 1023, 1024, 1025)]
+        # any bytes at all (the cells are total; spec.ilk's \ev draws these): the reference's total definitions
+        strs += [bytes(r.getrandbits(8) for _ in range(r.choice((1, 2, 3, 15, 16, 17, 40, 300)))) for _ in range(a.count // 4)]
+        strs += [bytes(r.getrandbits(8) for _ in range(r.choice((1024, 1500, 3071, 3072, 3100)))) for _ in range(40)]
+        strs += [b"x" * k + b"\xed" + bytes([c]) for k in (0, 1, 15, 30) for c in (0x0a, 0x9f, 0xa0, 0xbf, 0xc0)]
+        strs += [b"\x80" * 3072, b"\xed\xc0" * 600, b"x" * 1023 + b"\xed\xa0"]
         if "quote" in a.only:
             bad = []
             for b in strs:

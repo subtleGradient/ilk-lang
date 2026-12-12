@@ -140,8 +140,9 @@ def utf16_units(b: bytes) -> int:
 
 
 def well_formed(b: bytes) -> bool:
-    """No lone surrogate (JS `isWellFormed`): in WTF-8, no ED A0..BF."""
-    return not any(b[i] == 0xED and b[i + 1] >= 0xA0 for i in range(len(b) - 1))
+    """No lone surrogate (JS `isWellFormed`): in WTF-8, no ED followed by A0..BF. (Total over any bytes, as the textrow
+    cell reads them; on well-formed WTF-8 only lone surrogates have this shape.)"""
+    return not any(b[i] == 0xED and 0xA0 <= b[i + 1] <= 0xBF for i in range(len(b) - 1))
 
 
 _SHORT = {0x08: b"\\b", 0x09: b"\\t", 0x0A: b"\\n", 0x0C: b"\\f", 0x0D: b"\\r", 0x22: b'\\"', 0x5C: b"\\\\"}
@@ -149,7 +150,8 @@ _SHORT = {0x08: b"\\b", 0x09: b"\\t", 0x0A: b"\\n", 0x0C: b"\\f", 0x0D: b"\\r", 
 
 def quote(b: bytes) -> bytes:
     """JSON.stringify's QuoteJSONString (ECMA-262 25.5.2.3, well-formed JSON.stringify) then UTF-8: the short escapes,
-    `\\u00xx` below 0x20, `\\udxxx` for a lone surrogate, every other code point as itself. Hex is lowercase."""
+    `\\u00xx` below 0x20, `\\udxxx` for a lone surrogate, every other code point as itself. Hex is lowercase. Total
+    over any bytes, byte for byte what the quote cell does; the law (string.ilk.lean) speaks only of WTF-8."""
     out = bytearray(b'"')
     i, n = 0, len(b)
     while i < n:
@@ -166,6 +168,9 @@ def quote(b: bytes) -> bytes:
             i += 1
         elif c < 0x20:
             out += b"\\u%04x" % c
+            i += 1
+        elif i + 3 > n:            # (not WTF-8: an ED with fewer than 2 bytes after it is copied alone, as the cell does)
+            out += b[i:i + 1]
             i += 1
         elif b[i + 1] >= 0xA0:     # ED A0..BF xx: a lone surrogate D800..DFFF
             cp = 0xD000 | ((b[i + 1] & 0x3F) << 6) | (b[i + 2] & 0x3F)
@@ -425,7 +430,10 @@ def validate(a: bytes):
 
 # ---------------------------------------------------------------------------------------------------------- encoding
 def is_text_row(b: bytes) -> bool:
-    return len(b) >= TEXT_MIN_UNITS and utf16_units(b) >= TEXT_MIN_UNITS and well_formed(b)
+    """At least 1024 UTF-16 units and well-formed. From 3072 bytes on, WTF-8 has at least 1024 units, so the length
+    decides (the textrow cell counts units only below 3072 bytes; the same answer on WTF-8, and total over any bytes)."""
+    return len(b) >= TEXT_MIN_UNITS and (len(b) >= 3 * TEXT_MIN_UNITS or utf16_units(b) >= TEXT_MIN_UNITS) \
+        and well_formed(b)
 
 
 def hexid(i: int) -> bytes:

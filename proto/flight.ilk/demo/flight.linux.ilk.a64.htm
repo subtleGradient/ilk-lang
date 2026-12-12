@@ -528,6 +528,7 @@ L44:
 add w10, w5, #48
 strb w10, [x1], #1
 L45:
+str wzr, [x1]
 add sp, sp, #64
 sub x0, x1, x15
 ret
@@ -3223,6 +3224,7 @@ b L59
 L66:
 mov w5, #34
 strb w5, [x2], #1
+str wzr, [x2]
 sub x0, x2, x9
 ret
 L67:
@@ -4141,6 +4143,7 @@ cmp x20, x21
 b.ne L120
 mov w11, #10
 strb w11, [x22], #1
+str wzr, [x22]
 sub x0, x22, x23
 b L122
 L120:
@@ -4507,6 +4510,7 @@ L151:
 add w10, w5, #48
 strb w10, [x1], #1
 L152:
+str wzr, [x1]
 add sp, sp, #64
 sub x0, x1, x15
 ret
@@ -7200,6 +7204,7 @@ b L166
 L173:
 mov w5, #34
 strb w5, [x2], #1
+str wzr, [x2]
 sub x0, x2, x9
 ret
 L174:

@@ -5,7 +5,7 @@
 <script defer src="../../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
 <ilk-mc isa="a64" cell="ilk_encode__aarch64">
 <ilk-note>encode: an arena in, React Flight's rows out (law: ../../laws/encode.ilk.lean, encode; the arena: ../../README.md).</ilk-note>
-<ilk-note>x0 = the arena, x1 = its length, x2 = out, x3 = out's capacity. Returns x0 = the bytes written, or -1 when the arena</ilk-note>
+<ilk-note>x0 = the arena, x1 = its length, x2 = out, x3 = out's capacity. Returns x0 = the bytes written (a zero word follows them), or -1 when the arena</ilk-note>
 <ilk-note>is not one a well-formed arena could be (bad header or sizes, a tag above 8, a string outside the heap, nesting</ilk-note>
 <ilk-note>over 64, nodes left over or missing), or -2 when the capacity is below bound(arena) + 64 (room for the cells' 16-byte stores). For a well-formed arena with</ilk-note>
 <ilk-note>enough capacity the bytes are encode(arena). For any input: reads stay in the arena, writes in out[0 .. bound).</ilk-note>
@@ -306,6 +306,7 @@ cmp x20, x21
 b.ne L37
 mov w11, #10
 strb w11, [x22], #1
+str wzr, [x22]
 sub x0, x22, x23
 b L39
 L37:
@@ -674,6 +675,7 @@ L68:
 add w10, w5, #48
 strb w10, [x1], #1
 L69:
+str wzr, [x1]
 add sp, sp, #64
 sub x0, x1, x15
 ret
@@ -3369,6 +3371,7 @@ b L83
 L90:
 mov w5, #34
 strb w5, [x2], #1
+str wzr, [x2]
 sub x0, x2, x9
 ret
 L91:

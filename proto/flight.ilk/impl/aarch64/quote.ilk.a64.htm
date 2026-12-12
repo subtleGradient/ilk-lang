@@ -6,7 +6,7 @@
 <ilk-mc isa="a64" cell="ilk_quote__aarch64">
 <ilk-note>quote: a string as React's Flight encoder writes it inline (law: ../../laws/string.ilk.lean, quote and the $ escape).</ilk-note>
 <ilk-note>x0 = the bytes (WTF-8), x1 = their length, x2 = out (6 x1 + 32 writable bytes), x3 = 1 to write one more `$` first.</ilk-note>
-<ilk-note>Returns x0 = the bytes written. Reads only x0 .. x0 + x1. JSON.stringify's escapes, then UTF-8: \" \\ \b \f \n \r \t,</ilk-note>
+<ilk-note>Returns x0 = the bytes written; a zero word follows them. Reads only x0 .. x0 + x1. JSON.stringify's escapes, then UTF-8: \" \\ \b \f \n \r \t,</ilk-note>
 <ilk-note>\u00xx below 0x20, \udxxx for a lone surrogate (ED A0..BF xx in WTF-8), lowercase hex; every other byte as it is.</ilk-note>
 <ilk-note>16 bytes at a time (NEON): the bytes are stored, then the first one that needs care (a byte below 0x20, ", \ or ED)</ilk-note>
 <ilk-note>is found and handled alone; fewer than 16 left, one at a time. A byte's escape comes from a 256-entry table of</ilk-note>
@@ -126,6 +126,7 @@ b L2
 L9:
 mov w5, #34
 strb w5, [x2], #1
+str wzr, [x2]
 sub x0, x2, x9
 ret
 L10:

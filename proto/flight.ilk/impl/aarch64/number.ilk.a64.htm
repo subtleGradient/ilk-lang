@@ -6,7 +6,7 @@
 <ilk-mc isa="a64" cell="ilk_number__aarch64">
 <ilk-note>number: one number as React's Flight encoder writes it (law: ../../laws/number.ilk.lean, numberText).</ilk-note>
 <ilk-note>x0 = the binary64 bits, x1 = out (64 writable bytes: the text is at most 24, the rest is room for 16-byte stores).</ilk-note>
-<ilk-note>Returns x0 = the bytes written. Uses x0-x17, v0-v2, v16, and 64 bytes of stack below sp.</ilk-note>
+<ilk-note>Returns x0 = the bytes written; a zero word follows them. Uses x0-x17, v0-v2, v16, and 64 bytes of stack below sp.</ilk-note>
 <ilk-note>Integers below 2^53 are their own shortest digits (every integer there is a double, so no shorter decimal rounds to</ilk-note>
 <ilk-note>it): s = the integer, k = 0. Other numbers: Schubfach (Giulietti 2020; the JDK's DoubleToDecimal), shortened by one</ilk-note>
 <ilk-note>digit from s &gt;= 10 (JavaScript allows one digit, Java asks for two). Python model: ../../ref/schubfach.py.</ilk-note>
@@ -373,6 +373,7 @@ L22:
 add w10, w5, #48
 strb w10, [x1], #1
 L23:
+str wzr, [x1]
 add sp, sp, #64
 sub x0, x1, x15
 ret
