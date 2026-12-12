@@ -4,7 +4,7 @@
 
 **Answer.** Take the Q reading: K_local = qK₀ is the true bulk modulus ρ dP/dρ of a medium carrying its own mass. Then P = P_c(ρ/ρ_τ)², a γ = 2 gas, and a gap is a vacuum: no material and P = 0, reached only as ρ → 0.
 - **In planar 1D, smooth positive data cannot reach vacuum in finite time** while the solution stays classical. Continuity alone shows that a finite-time vacuum needs a non-integrable *expansion* rate. For this law the expansion rate is bounded above for all classical solutions (prior art below), and every finite-time singularity is compressive.
-- **Only discontinuous data open a vacuum at once,** and at reference density that needs a separation speed of at least 4c (2c each side).
+- **For a separating Riemann step** at reference density, a positive-width vacuum needs a velocity difference strictly above 4c (above 2c each side in the symmetric case). Equality gives a zero-density point.
 - **No subluminal opening is possible next to medium at reference density.** Subluminal opening needs both sides depleted.
 - **For our search:** under this reading, a smooth 1D planar run that opens a vacuum in finite time is an instrument error, not a result.
 
@@ -50,8 +50,7 @@ Along a particle path X, continuity gives
 
     If inf(u₀ + H₀) > sup(u₀ − H₀), the density is bounded below for all time.
 - **Prior art for the general case** (checked against the abstract of [G. Chen, arXiv:1508.04337](https://arxiv.org/abs/1508.04337), Indiana Univ. Math. J. 2017; γ-law isentropic Euler, which includes γ = 2): for any classical solution with inf ρ₀ > 0, ρ ≥ C(1 + t)⁻¹, and **u_x is bounded above uniformly in time.** Gradient blow-up, when it happens, is u_x → −∞, a shock. With (1) this already excludes finite-time vacuum in the classical class. Chen's rate is optimal: smoothed data with far states beyond the vacuum threshold approach vacuum only as t → ∞, as their self-similar limit is the Riemann vacuum.
-- **After a shock.** Lax-admissible shocks of the p-system with p″ > 0 are compressive, u_left > u_right for both families, so no expansive jump arises. Entropy solutions built by viscosity or Glimm keep the invariant region (2). Where (2) holds strictly, vacuum is excluded for all time in those solutions too.
-- **Where (2) fails after shocks, this note settles nothing.** A finite-time vacuum would then need the mechanism above (non-integrable expansion, or an expansive jump), and admissibility forbids the jump. A sharper theorem may exist (Liu and Smoller, 1980, on the vacuum state in isentropic gas dynamics); it was **not checked here** because web search was unavailable.
+- **After a shock, this note settles no general lower bound.** Lax shocks between positive states are compressive, but (2) uses smooth characteristic transport. For example a right-moving Q shock from (ρ,u) = (4,√(45/8)) to (1,0) satisfies the jumps; w drops and z on the left exceeds z on the right. The classical argument does not propagate arbitrary lower bounds on w or upper bounds on z through shock interactions. A sharper theorem may exist (Liu and Smoller, 1980); it was not verified here.
 - **Reading (iii)** has the same continuity criterion and the same structure of (2), with H = √q. The uniform bound on u_x is proven above for the γ-law only, so for (iii) the classical-solution statement rests on (1) and (2) alone.
 
 **Loss of regularity that would be necessary**, for a finite-time vacuum from smooth positive data in planar 1D under (i):
@@ -59,7 +58,7 @@ Along a particle path X, continuity gives
 - an expansive velocity jump, which is not Lax-admissible; or
 - data already discontinuous (§3).
 
-The first and second would each be a different equation, not this one.
+The classical argument does not classify general weak continuations.
 
 ## 3. The exact discontinuous release threshold
 
@@ -68,7 +67,7 @@ Two uniform positive states (ρ_L, u_L) and (ρ_R, u_R). The two-rarefaction sol
     u_R − u_L ≥ H(ρ_L) + H(ρ_R).                          (3)
 
 - **At equality,** the two fans touch at a point of zero density.
-- **Below it,** the middle state has H* = (u_L + H_L − u_R + H_R)/2.
+- **Below it,** the middle state has H* = (u_L + H_L − u_R + H_R)/2 only on the two-rarefaction branch, H* ≤ min(H_L,H_R).
 - **Opening against O1:** for (i) and (iii) the vacuum faces have ρ = 0 and a = 0. There is no finite-density shelf as in O1's K and S laws, where release stops at ρ_b > 0 with a_b > 0.
 
 Symmetric release from reference density (ρ = 1, u = ∓U), and unequal-density and subluminal cases:
