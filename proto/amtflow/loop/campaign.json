@@ -19,7 +19,8 @@
    ],
    "ship_to": null,
    "gpu_lock": "~/ilk-lanes/amtflow-env/gpu.lock",
-   "ssh": "tom@tosh"
+   "ssh": "tom@tosh",
+   "share_small_N": 144
   },
   "cake": {
    "python": "~/ilk-lanes/amtflow-env/.venv/bin/python",
@@ -39,8 +40,32 @@
    "gpu_lock": "~/ilk-lanes/amtflow-env/gpu.lock",
    "ssh": "lila@cake",
    "N_max": 384,
-   "extra_caps": ["level:M3e"],
+   "extra_caps": [
+    "level:M3e"
+   ],
    "_note": "no level:M3e until elastic/m3e.py runs on MPS (its energy sum calls .double(); MPS has no float64): 2026-12-11"
+  },
+  "tosh2": {
+   "python": "~/ilk-lanes/amtflow-env/.venv/bin/python",
+   "gpu_mem_gb": 7.5,
+   "disk_cap_gb": 400,
+   "reserve_gb": 20,
+   "nice": 10,
+   "takes": [
+    "tosh",
+    null
+   ],
+   "prefers": [
+    null
+   ],
+   "ship_to": null,
+   "gpu_lock": "~/ilk-lanes/amtflow-env/gpu.lock",
+   "share_small_N": null,
+   "small_slot": true,
+   "max_N_slot": 144,
+   "machine": "tosh",
+   "state_local": true,
+   "small_margin_gb": 2.5
   }
  },
  "runner": {

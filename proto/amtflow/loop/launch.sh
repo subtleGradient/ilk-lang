@@ -10,4 +10,5 @@ if [ "${1:-}" = --plan ]; then
   ssh tom@tosh "$R ~/ilk-lanes/amtflow-env/.venv/bin/python proto/amtflow/loop/loop.py plan"
 fi
 ssh tom@tosh "$R python3 proto/amtflow/loop/loop.py stop --clear >/dev/null; python3 proto/amtflow/loop/loop.py start tosh"
+ssh tom@tosh "$R python3 proto/amtflow/loop/loop.py start tosh2" 2>&1 | tail -1
 ssh lila@cake "$R python3 proto/amtflow/loop/loop.py start cake"

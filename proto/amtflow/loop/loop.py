@@ -184,8 +184,10 @@ class State:
         gates = [it["run"] for it in q if it["category"] == "gate"]
         return all(res.get(g, {}).get("state") == "done" for g in gates)
 
-    def fits(self, it, host, caps, headroom, skip):
+    def fits(self, it, host, caps, headroom, skip, max_N=None):
         h = self.cfg["hosts"][host]
+        if max_N is not None and it["N"] > max_N:
+            return False
         if it.get("host") not in h["takes"]:
             return False
         if it["est_mem_gb"] > h["gpu_mem_gb"] or it["est_disk_gb"] > headroom:
@@ -194,7 +196,7 @@ class State:
             return False
         return it["run"] not in skip
 
-    def claim(self, host, caps=None, headroom=1e9, skip=(), only_own=False):
+    def claim(self, host, caps=None, headroom=1e9, skip=(), only_own=False, max_N=None):
         """This host's own open claim (resume) first; else the highest-priority runnable item for HOST, claimed
         atomically; or None. A run another host holds is never taken (no cross-host resumption)."""
         q, res, cl, inv = self.queue(), self.results(), self.claims(), self.invalid()
@@ -229,7 +231,7 @@ class State:
                     continue
                 if "-".join(it["stratum"]) in inv or ".".join(it["stratum"]) in inv:
                     continue
-                if not self.fits(it, host, caps, headroom, skip):
+                if not self.fits(it, host, caps, headroom, skip, max_N):
                     continue
                 pw = it.get("pair_with")
                 if pw and not it.get("host"):
@@ -356,8 +358,8 @@ class Remote:
             time.sleep(min(60, 5 * (i + 1)))
         raise RuntimeError(f"state host unreachable for {op}")
 
-    def claim(self, host, caps=None, headroom=1e9, skip=(), only_own=False):
-        return self.call("claim", {"host": host, "caps": caps, "headroom": headroom, "skip": list(skip), "only_own": only_own})
+    def claim(self, host, caps=None, headroom=1e9, skip=(), only_own=False, max_N=None):
+        return self.call("claim", {"host": host, "caps": caps, "headroom": headroom, "skip": list(skip), "only_own": only_own, "max_N": max_N})
 
     def update_claim(self, run, **kw):
         return self.call("update_claim", {"run": run, **kw})
@@ -401,7 +403,7 @@ def rpc(op):
     st = State(cfg)
     a = json.loads(sys.stdin.read() or "{}")
     if op == "claim":
-        out = st.claim(a["host"], a.get("caps"), a.get("headroom", 1e9), set(a.get("skip", [])), a.get("only_own", False))
+        out = st.claim(a["host"], a.get("caps"), a.get("headroom", 1e9), set(a.get("skip", [])), a.get("only_own", False), a.get("max_N"))
     elif op == "update_claim":
         run = a.pop("run")
         out = st.update_claim(run, **a)
@@ -711,14 +713,39 @@ class Driver:
         s = read_json(status, {})
         self.handle_exit(it, claim, rc, s, attempts + 1)
 
+    def big_flag(self):
+        return Path(str(ex(self.h["gpu_lock"])) + ".big-waiting")
+
+    def gpu_free_mib(self):
+        try:
+            return float(subprocess.run(["nvidia-smi", "--query-gpu=memory.free", "--format=csv,noheader,nounits"],
+                                        capture_output=True, text=True, timeout=10).stdout.split()[0])
+        except Exception:  # noqa: BLE001
+            return 0.0
+
     def try_gpu_lock(self):
+        """EX for the main driver (it downgrades to SH for a small job, so a second slot can join); SH for the second
+        slot, which stands back while a big job is waiting for exclusive use (flag file) and when the GPU's free
+        memory is below the small-job margin. Both share the flock with every other GPU user: an EX holder keeps
+        SH takers out and the other way round."""
         import fcntl
+        small = self.h.get("small_slot")
+        if small:
+            fl = self.big_flag()
+            if fl.exists() and now() - fl.stat().st_mtime < 300:
+                return None
+            if self.gpu_free_mib() < 1024 * float(self.h.get("small_margin_gb", 2.5)):
+                return None
         f = open(ex(self.h["gpu_lock"]), "a")
         try:
-            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(f, fcntl.LOCK_SH | fcntl.LOCK_NB if small else fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if not small:
+                self.big_flag().unlink(missing_ok=True)
             return f
         except OSError:
             f.close()
+            if not small and self.h.get("share_small_N"):
+                self.big_flag().touch()          # tell the small slot to stand back until we have had our turn
             return None
 
     def gpu_lock(self, run):
@@ -870,8 +897,19 @@ class Driver:
                     self.maybe_cycle()
                     time.sleep(30)
                     continue
+            small = self.h.get("small_slot")
             if not got:
-                got = self.st.claim(self.host, self.caps, head, sorted(self.skip))
+                got = self.st.claim(self.host, self.caps, head, sorted(self.skip), max_N=self.h.get("max_N_slot") if small else None)
+            if got and lock and not got.get("resume"):
+                it_ = got["item"]
+                fits_small = it_.get("device") == "gpu" and it_["N"] <= (self.h.get("share_small_N") or 0)
+                if small and self.gpu_free_mib() < 1024 * (it_["est_mem_gb"] + float(self.h.get("small_margin_gb", 2.5)) - 1.0):
+                    self.st.release(it_["run"])
+                    self.log(f"{it_['run']}: GPU memory too tight for the second slot; released")
+                    got = None
+                elif fits_small and not small:
+                    import fcntl
+                    fcntl.flock(lock, fcntl.LOCK_SH)          # a small job leaves room for the second slot
             if not got and lock:
                 lock.close()
                 lock = None
