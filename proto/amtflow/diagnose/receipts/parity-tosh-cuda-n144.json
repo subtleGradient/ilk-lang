@@ -1,0 +1,35 @@
+{
+ "run": "n.M3e.R1.A2.N144.s0",
+ "t_end_tau0": 1.0,
+ "cases": {
+  "strict": {
+   "rows": 21,
+   "identity": "strict-1",
+   "fuse": [
+    "eager"
+   ],
+   "events": [
+    "start_check"
+   ],
+   "end": "ok",
+   "scalars_differing_from_strict": {},
+   "worst_rel": 0.0
+  },
+  "legacy": {
+   "rows": 21,
+   "identity": "legacy-floors",
+   "fuse": [
+    "eager"
+   ],
+   "events": [
+    "start_check"
+   ],
+   "end": "ok",
+   "scalars_differing_from_strict": {
+    "as_min": 1.0,
+    "as_min_M2a": 1.0
+   },
+   "worst_rel": 1.0
+  }
+ }
+}

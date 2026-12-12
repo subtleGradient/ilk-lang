@@ -13,7 +13,7 @@ data, code, cases = Path(sys.argv[1]).expanduser(), Path(sys.argv[2]).expanduser
 RID, T = "n.M3e.R1.A2.N144.s0", "1.0"
 py = str(Path("~/ilk-lanes/amtflow-env/.venv/bin/python").expanduser())
 lock = open(Path("~/ilk-lanes/amtflow-env/gpu.lock").expanduser(), "a")
-for c in cases:
+for c in ([] if os.environ.get('PARITY_COMPARE') else cases):
     d = data / c
     env = dict(os.environ, AMTFLOW_COMMIT="parity", AMTFLOW_GPULOCK="held", PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True")
     env["AMTFLOW_LEGACY_FLOORS"] = "1" if c.startswith("legacy") else "0"
@@ -29,7 +29,13 @@ for c in cases:
 sys.path.insert(0, str(code / "proto/amtstream"))
 import amtstream as ams  # noqa: E402
 import numpy as np  # noqa: E402
-runs = {c: ams.open_run(data / c / "streams" / RID) for c in cases}
+runs = {}
+for c in cases:
+    try:
+        runs[c] = ams.open_run(data / c / "streams" / RID)
+    except Exception as e:  # noqa: BLE001
+        print(c, "no stream:", e)
+cases = list(runs)
 base = cases[0]
 sb = runs[base].scalars()
 out = {"run": RID, "t_end_tau0": float(T), "cases": {}}

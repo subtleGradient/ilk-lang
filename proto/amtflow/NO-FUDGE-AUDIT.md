@@ -74,10 +74,22 @@ AGENTS.md asks for the offending quantity, location, time, step, resolution and 
 
 `report/build.py`: a run without `solver_identity = strict-1` is `legacy-floors`. At M2a/M2b/M3 it is rejected from every statistic (listed with the reason); at every other level its dynamics are kept but its `as_min`, `as_min_M2a`, `Vcav`, `Vcav_M2a`, `V_floor` series read NaN (so no verdict metric can use a clipped diagnostic). The `runs` table carries `solver_identity`. Test: `report/test_build.py::NoFudgeGate`.
 
+## AMT path at N 144, strict against legacy, and the Metal fusion (2026-12-12)
+
+`diagnose/parity.py`, M3e (his elastic medium) `n.M3e.R1.A2.N144.s0`, 1.0 τ₀ (21 rows), float32, the same code in both modes; receipts [tosh](../amtflow/diagnose/receipts/parity-tosh-cuda-n144.json), [cake](../amtflow/diagnose/receipts/parity-cake-metal-n144.json). No plain-fluid run was used.
+
+| Host and path | Strict against legacy |
+|---|---|
+| tosh, CUDA, eager | every scalar bit-identical except `as_min` and `as_min_M2a` (legacy clipped them; strict reports the raw value); same events |
+| cake, Metal, fused (`compiled:mps`) | the same: every scalar bit-identical except `as_min`, `as_min_M2a`; the fusion's formulas contain no floor, so strict does not change them |
+| cake, Metal, strict, fused against eager (`AMTFLOW_NOFUSE=1`) | the eager run stopped at 18 of 21 rows (exit 5, out of memory: the reason for the fusion); over those 18 rows the scalars differ from the fused run by 1e-9 to 1e-6 relative (E 2e-7, Z 9e-8, Gc 1e-8), the fusion's stated float32 reordering. The near-zero checks `c3_err`, `div_rms` and `energy_budget_err` differ more in relative terms (they are round-off residuals) |
+
+So strict mode changes no AMT dynamics at N 144 on either backend, and the fused Metal path is not altered by it. Not shown: a strict run through to 10 τ₀ or at N 192, and the eager Metal run to the end.
+
 ## Scope, jobs and amendments
 
 - **Paused:** all queued M2a/M2b/M3 runs are held, and the two running M2b A2 runs (N 144) were parked at their checkpoints (exit 75, t = 2.85 and 2.7 τ₀). Nothing else was interrupted. Finished M2 data are kept as `legacy-floors` diagnostics; their report cells were already undecided.
 - **M0, M1, M1b, M3e** runs continue. Historical ones are valid for what they measured; their `as_min`, `Vcav` and `alpha_s2` columns are clipped and must not be read as the physical α_s² (a single comparison is not mixed: the dynamics are identical in both modes).
 - **Deployed** on `e4b261c`: the loop's accepted-commit list keeps the earlier commits (`loop/ACCEPT_LEGACY.txt`), so nothing was re-run.
 - **Amendment needed before M2 returns:** a dated prereg that says what M2 does where α_s² < 0 (his texts do not say). Until then M2 stays held and is not a stratum that can be run. Resuming the two parked runs under strict mode would stop them at the first step where α_s² < 0; their checkpoints are legacy.
-- **Not done:** the same audit for shatter, amtline and the alternatives (other owners); a strict-mode comparison at N 144 or above (N 96 smoke only); fused-Metal strict parity run on cake.
+- **Not done:** the same audit for shatter, amtline and the alternatives (other owners); strict comparisons beyond N 144 and 1 τ₀ for M3e; the eager Metal run to the end.
