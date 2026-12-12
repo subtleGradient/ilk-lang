@@ -7274,6 +7274,86 @@
     "artifact_sha256": "16b617290affd988",
     "checked": "2026-12-11 18:32"
    }
+  },
+  "flight:number/aarch64@linux-aarch64": {
+   "status": "pass",
+   "hash": "e48fdb1f61f40b64",
+   "checks": {
+    "rand": "7389c4957e22",
+    "empty": "e2e425af8122"
+   },
+   "cases": 31,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 400: bits ∈ {0, 1, 2, 4503599627370495, 4503599627370496, 4607182418800017408, 4611686018427387904, 9218868437227405311, 9218868437227405312, 9221120237041090560, -9223372036854775808, -4616189618054758400, -1, 4890909195324358656, 4382569440205035030, 4836887022338228224, 4741671816366391296} · tol abs 0, rel 0  [17 cases]",
+    "rand 400: bits ∈ {123456789, 9007199254740993, 4372995238176751616, 4372995238176751615, 4372995238176751617, 4689628120669306880, 4352806469047721984, 4400866006283698176, 4417451358429708288, 3936052186227064832, 4895412794951729152, 4372377513866715136, 3949242495217500160, 4611686018427387905} · tol abs 0, rel 0  [14 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-11 23:23",
+   "toolchain": "86d9e425224a",
+   "bounded": {
+    "status": "pass",
+    "hash": "e48fdb1f61f40b64",
+    "check": {
+     "version": "81a84a38471e",
+     "harness": "a851a59025e21893"
+    },
+    "domain": "A: every subnormal with a fraction below 2^20, both signs; B: every biased exponent 0..2047 x fractions {0..4, 2^51-1..2^51+1, 2^52-5..2^52-1}, both signs; C: every integer 0..2^20, and 2^j+i for j=20..53, i=-1000..1000, as doubles; D: the double nearest 10^e for e=-330..310 and the 20 doubles each side; E: every decimal of 1 to 3 significant digits x 10^e, e=-330..310, read by strtod; F: 4 000 000 splitmix64 bit patterns, seed 2026121101. Each case with its 64-byte output against an unmapped page above, then below; law: _flight_law.h law_number (printf's correctly rounded digits)",
+    "count": 7870192,
+    "artifact": "proto/flight.ilk/laws/number_bounded.result.json",
+    "artifact_sha256": "c86aecc17df3b715",
+    "checked": "2026-12-11 23:40"
+   }
+  },
+  "flight:quote/aarch64@linux-aarch64": {
+   "status": "pass",
+   "hash": "77101a5fa56de2a8",
+   "checks": {
+    "rand": "7389c4957e22",
+    "empty": "e2e425af8122"
+   },
+   "cases": 56,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 300: n ∈ {0, 1, 2, 3, 4, 5, 7, 8, 15, 16, 17, 31, 32, 33, 47, 63, 64, 100, 255, 1000}; dollar ∈ {0, 1}; s ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0  [40 cases]",
+    "rand 300: n ∈ {1, 2, 3, 15, 16, 17, 48, 400}; dollar ∈ {0, 1}; s ~ ints(538976288, 2054847098) · tol abs 0, rel 0  [16 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-11 23:23",
+   "toolchain": "86d9e425224a"
+  },
+  "flight:textrow/aarch64@linux-aarch64": {
+   "status": "pass",
+   "hash": "3be5e40204677b2d",
+   "checks": {
+    "rand": "7389c4957e22",
+    "empty": "e2e425af8122"
+   },
+   "cases": 14,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 200: n ∈ {1, 2, 1023, 1024, 1025, 2047, 3071, 3072, 3073, 4096} ; s ~ ints(538976288, 2054847098) · tol abs 0, rel 0  [10 cases]",
+    "rand 200: n ∈ {1024, 1500, 3071, 3072} ; s ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-11 23:23",
+   "toolchain": "86d9e425224a"
+  },
+  "flight:encode/aarch64@linux-aarch64": {
+   "status": "pass",
+   "hash": "9e6d00cbb9b7ca28",
+   "checks": {
+    "rand": "7389c4957e22",
+    "empty": "e2e425af8122"
+   },
+   "cases": 6,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 64: len ∈ {0, 4, 16, 32, 48, 64}; cap ∈ {4096}; a ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0  [6 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-11 23:23",
+   "toolchain": "86d9e425224a"
   }
  },
  "history": [
@@ -10130,6 +10210,17 @@
    "unit": "8c5bb0aabcdabcbf",
    "platform": "darwin-arm64-aarch64",
    "toolchain": "05eba02f8f68"
+  },
+  {
+   "at": "2026-12-11 23:23:04",
+   "cmd": "check",
+   "package": "flight",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "5bb95263cc59a552",
+   "platform": "linux-aarch64-aarch64",
+   "toolchain": "86d9e425224a"
   }
  ],
  "bud": {
@@ -10990,6 +11081,18 @@
    "numpy": "2.5.4",
    "scipy": "1.18.1",
    "ilk.py": "e71a55f3c396dec2"
+  },
+  "86d9e425224a": {
+   "gcc": "gcc (GCC) 16.1.1 20260430",
+   "as": "GNU assembler (GNU Binutils) 2.46.0",
+   "glslc": "2026.4",
+   "kernel": "7.3.0-11-1-ARCH",
+   "host": "j313 t8103 arm-platform aarch64",
+   "python": "3.12.16",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "onnxruntime": "1.32.0",
+   "ilk.py": "cdaf93f6380a3b40"
   }
  },
  "packages": {
@@ -11038,6 +11141,12 @@
   "tick": {
    "package": "tick.ilk",
    "spec_sha256": "7b1f685dc358da64",
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "ratified": "no"
+  },
+  "flight": {
+   "package": "flight.ilk",
+   "spec_sha256": "891381d423da3432",
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
    "ratified": "no"
   }
