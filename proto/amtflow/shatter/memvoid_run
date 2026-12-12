@@ -1,0 +1,18 @@
+#!/bin/bash
+set -eu
+run() {
+    local dir
+    dir=$(IFS=-; echo "$*")
+    mkdir "$dir"
+    (cd "$dir" && ../memvoid "$@" > book)
+}
+if [ "$#" = 1 ]; then
+    run 36 0 "$1" 0 0 1 48
+    for mode in 3 4; do
+        for u in .55 1.05; do
+            run 36 "$mode" "$1" "$u" 0 1 48
+        done
+    done
+else
+    run "$@"
+fi
