@@ -18,6 +18,10 @@
   "amtflow/shatter/material_faces.py": "9f74cb581b664f4c",
   "amtflow/shatter/material_sample.py": "e99c0274c253534d",
   "amtflow/shatter/meet.py": "af360023198babdb",
+  "amtflow/shatter/meet_admission.py": "f8e14cefe767fc0d",
+  "amtflow/shatter/meet_admission_check.py": "edea019e7a67fd40",
+  "amtflow/shatter/meet_causal.py": "a31fc509378e4af8",
+  "amtflow/shatter/meet_causal_check.py": "9bdbcf88ea03eacf",
   "amtflow/shatter/meet_mesh.py": "00dee5048a1cc8d6",
   "amtflow/shatter/meet_mesh_report.py": "12965892dc7e8288",
   "amtflow/shatter/meet_witness.py": "fdf607489e3eaf6f",
@@ -27,7 +31,7 @@
   "amtflow/shatter/record3.py": "b43a833047c4b61b",
   "amtflow/shatter/record3_check.py": "6115203639b7cc1c",
   "amtflow/shatter/s1native.py": "fb7006cc33124054",
-  "amtflow/shatter/strict_gate.py": "406194ec91f6550e",
+  "amtflow/shatter/strict_gate.py": "ea8fdc9f54002f56",
   "amtflow/shatter/strictcheck.py": "84b0818d541ded8c",
   "amtflow/shatter/sweep1d.py": "54fa4fc49a1ffd9d",
   "amtline/lines.py": "54c9ca924be12007"
@@ -81,6 +85,10 @@
     "amtflow/shatter/material_faces.py",
     "amtflow/shatter/material_sample.py",
     "amtflow/shatter/meet.py",
+    "amtflow/shatter/meet_admission.py",
+    "amtflow/shatter/meet_admission_check.py",
+    "amtflow/shatter/meet_causal.py",
+    "amtflow/shatter/meet_causal_check.py",
     "amtflow/shatter/meet_mesh.py",
     "amtflow/shatter/meet_mesh_report.py",
     "amtflow/shatter/meet_witness.py",
@@ -105,6 +113,8 @@
     "material_sample",
     "math",
     "meet",
+    "meet_admission",
+    "meet_causal",
     "numpy",
     "os",
     "pathlib",
@@ -113,7 +123,9 @@
     "resource",
     "signal",
     "sys",
-    "tempfile"
+    "tempfile",
+    "unittest",
+    "zipfile"
    ],
    "regularized_found": [],
    "missing_entrypoints": []
@@ -130,6 +142,21 @@
    "markers": [
     "ensemble3.py:173",
     "ensemble3.py:230",
+    "meet_admission.py:42",
+    "meet_admission.py:45",
+    "meet_admission.py:210",
+    "meet_admission.py:215",
+    "meet_admission.py:219",
+    "meet_admission.py:255",
+    "meet_causal.py:37",
+    "meet_causal.py:38",
+    "meet_causal.py:164",
+    "meet_causal.py:165",
+    "meet_causal.py:201",
+    "meet_causal.py:202",
+    "meet_causal.py:287",
+    "meet_causal.py:312",
+    "meet_causal.py:385",
     "meet_witness.py:27",
     "meet_witness.py:28",
     "meet_witness.py:65"
@@ -140,8 +167,33 @@
     "meet_witness.py: np.isclose(predicted,measured,rtol=1e-6,atol=1e-11) -- witness tolerance: a mismatch raises ArithmeticError",
     "meet_witness.py: abs(missing-gap)<1e-12 -- assert of an identity between two volume books; a mismatch raises",
     "ensemble3.py: 1e-12 * _norm(phi) -- check that the synthesized start is real; a larger imaginary part raises, nothing is cut",
-    "ensemble3.py: rel_tol=1e-12 -- check that the realized rms equals the recipe's; a mismatch raises"
+    "ensemble3.py: rel_tol=1e-12 -- check that the realized rms equals the recipe's; a mismatch raises",
+    "meet_admission.py: h = 1e-5 -- central-difference step of the rest stress tangent; a measurement, checked against 1+4a/3",
+    "meet_admission.py: abs(measured-expected) < 1e-9 -- tangent tolerance; a mismatch raises",
+    "meet_admission.py: abs(local-missing) < 1e-12 -- volume-closure identity of an opening; a mismatch raises",
+    "meet_admission.py: require(abs(missing) < 1e-12 -- an intact mesh loses no volume; a mismatch raises",
+    "meet_admission.py: np.allclose([low, high], [lo, hi], atol=0, rtol=1e-12) -- trace replay identity; a mismatch raises",
+    "meet_admission.py: [lo, hi], atol=0, rtol=1e-12) -- final jump identity; a mismatch raises",
+    "meet_causal.py: CS = 1e-30 -- complex-step size of the tangent (exact to rounding); a measurement",
+    "meet_causal.py: FD = 1e-6 -- central-difference step of the cross-check tangent; a measurement",
+    "meet_causal.py: TOL = dict(closed_vs_complex=1e-12, central_vs_complex=1e-7, major_symmetry=1e-12, -- route-agreement tolerances; check_errors raises on any excess",
+    "meet_causal.py: reference_vs_spatial_c2=1e-12, closed_vs_complex_c2=1e-12) -- the same TOL dict, second line",
+    "meet_causal.py: need(dev <= 1e-12 -- rest spectrum identity; a mismatch raises",
+    "meet_causal.py: need(np.allclose(U2, c2, rtol=0, atol=1e-15) -- reference = current speed at F = I; a mismatch raises",
+    "meet_causal.py: need(worst <= 1e-6 -- replay drift bound against the stored MEET receipt; zero references compare exactly",
+    "meet_causal.py: need(asym <= 1e-12 and trace <= 1e-12 -- stored memory must be symmetric traceless; else raises",
+    "meet_causal.py: rejected=bool(rmin-1 > 1e3*report -- verdict margin: superluminal only beyond 1e3 x the tangent error + 1e-9, which makes rejection harder, never easier; changes no state"
    ]
+  },
+  "meet_causal clips no speed and offsets no denominator; negative fastest/nonfinite stop as Unresolved, negative slowest is kept as instability": {
+   "ok": true,
+   "clips": [],
+   "wired": {
+    "scan checks every frame's speeds before any sqrt": true,
+    "a negative fastest mode raises Unresolved": true,
+    "zero references compare exactly": true
+   },
+   "controls": "shatter/meet_causal_check.py characteristics, scan_path, receipt_drift"
   },
   "every planar2d.Run / core1d.Run / ensemble2d.make call site passes strict= explicitly": {
    "ok": true,

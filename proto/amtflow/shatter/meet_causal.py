@@ -8,12 +8,15 @@ vertices, and the closed form in MEET-CAUSAL.md. The full tangent carries the
 initial (pre)stress. Reference acoustic tensor Q_ik(N) = A_iJkL N_J N_L gives
 rho0 U^2; the current speed relative to the material is c = U/|F^-T N|,
 cross-checked against the push-forward spatial tensor. No parameter is
-changed. Checks raise explicitly, so `python -O` cannot skip them.
+changed. Checks raise explicitly, so `python -O` cannot skip them. Nothing is clipped: a nonfinite
+value or a negative fastest squared speed stops the scan as Unresolved (time, element, direction,
+signed value); a negative slowest squared speed is recorded as a transverse instability.
 
     python meet_causal.py [out.json]      # default: meet_causal.json here
 """
 import hashlib
 import json
+import math
 import os
 import platform
 import sys
@@ -38,6 +41,14 @@ DIRECTIONS = 1200   # reference normals on a hemisphere; Q(-N) = Q(N)
 
 class Fail(Exception):
     pass
+
+
+class Unresolved(Fail):
+    """A characteristic the instrument cannot read: a nonfinite value, or a negative fastest
+    squared speed (no real wave in that direction at all). Never clipped; the scan stops here."""
+    def __init__(self, what, **where):
+        self.where = where
+        super().__init__(f"{what}: " + ", ".join(f"{k}={v!r}" for k, v in where.items()))
 
 
 def need(ok, what):
@@ -154,6 +165,25 @@ TOL = dict(closed_vs_complex=1e-12, central_vs_complex=1e-7, major_symmetry=1e-1
            reference_vs_spatial_c2=1e-12, closed_vs_complex_c2=1e-12)
 
 
+def characteristics(c2, N, time, first=0):
+    """c2 [e,d,3] ascending squared current speeds for reference normals N [d,3] (global direction
+    index = first + d). Nonfinite entries and a negative fastest mode are Unresolved, reported with
+    time, element, direction and the signed value; nothing is clipped. A negative slowest mode is
+    returned as it is: it is a measured instability (no real transverse wave), not an error."""
+    bad = ~np.isfinite(c2)
+    if bad.any():
+        e, d, k = (int(i) for i in np.argwhere(bad)[0])
+        raise Unresolved("nonfinite squared characteristic speed", time=float(time), element=e,
+                         direction=first+d, normal=N[d].tolist(), mode=k, value=float(c2[e, d, k]))
+    fast = c2[..., 2]
+    if (fast < 0).any():
+        e, d = (int(i) for i in np.unravel_index(fast.argmin(), fast.shape))
+        raise Unresolved("negative fastest squared characteristic speed", time=float(time), element=e,
+                         direction=first+d, normal=N[d].tolist(), mode=2, value=float(fast[e, d]),
+                         count=int((fast < 0).sum()))
+    return c2
+
+
 def check_errors(errors, where):
     for k, tol in TOL.items():
         need(errors[k] <= tol, f"{where}: {k} {errors[k]:.3e} > {tol:g}")
@@ -211,6 +241,31 @@ def anisotropic():
 
 
 # --------------------------------------------------------- historical run
+def drift(got, want):
+    """Worst relative difference of every float leaf of `got` from `want`; other leaves must be
+    equal. A zero reference has no relative scale, so it must be met exactly (no offset in the
+    denominator); a nonfinite leaf on either side fails."""
+    worst = 0.
+
+    def walk(a, b, key):
+        nonlocal worst
+        if isinstance(a, list):
+            need(isinstance(b, list) and len(a) == len(b), f"{key}: length differs")
+            for u, v in zip(a, b):
+                walk(u, v, key)
+        elif isinstance(a, float) and isinstance(b, float):
+            need(math.isfinite(a) and math.isfinite(b), f"{key}: nonfinite {a!r} vs {b!r}")
+            if b == 0:
+                need(a == 0, f"{key}: reference is exactly 0, regenerated {a!r}")
+            else:
+                worst = max(worst, abs(a-b)/abs(b))
+        else:
+            need(a == b, f"{key}: {a!r} != {b!r}")
+    for k in want:
+        walk(got[k], want[k], k)
+    return worst
+
+
 def regenerate(seed=12102, rms=.2, dt=.00025):
     """Rerun meet.run unchanged in a scratch cwd; compare with the stored receipt."""
     import meet
@@ -228,20 +283,7 @@ def regenerate(seed=12102, rms=.2, dt=.00025):
         finally:
             os.chdir(cwd)
     need(sorted(got) == sorted(want), "regenerated keys differ from the receipt")
-    worst = 0.
-
-    def walk(a, b, key):
-        nonlocal worst
-        if isinstance(a, list):
-            need(len(a) == len(b), f"{key}: length differs")
-            for u, v in zip(a, b):
-                walk(u, v, key)
-        elif isinstance(a, float) and isinstance(b, float):
-            worst = max(worst, abs(a-b)/max(abs(b), 1e-300))
-        else:
-            need(a == b, f"{key}: {a!r} != {b!r}")
-    for k in want:
-        walk(got[k], want[k], k)
+    worst = drift(got, want)
     need(worst <= 1e-6, f"regenerated history drifts from the receipt by {worst:.3e}")
     return frames, dict(seed=seed, rms=rms, dt=dt, stop=got["stop"], trigger=got["trigger"],
                         released=got["released"], centers=got["centers"],
@@ -253,27 +295,45 @@ def scan(frames):
     rows, picks = [], []
     for f in frames:
         x, ref, m, v = f["x"], f["reference"], f["memory"], f["v"]
+        time = float(f["time"])
+        for name, arr in (("x", x), ("reference", ref), ("memory", m), ("v", v)):
+            bad = ~np.isfinite(arr)
+            if bad.any():
+                at = np.argwhere(bad)[0]
+                raise Unresolved(f"nonfinite {name} in the stored history", time=time, element=int(at[0]),
+                                 direction=None, value=float(arr[tuple(at)]))
         F, J, p, G = state(x, ref, m)
-        need((J > 0).all(), "inverted element in the stored history")
+        if not (J > 0).all():
+            e = int(np.argmin(J))
+            raise Unresolved("inverted element in the stored history", time=time, element=e, direction=None,
+                             value=float(J[e]))
         asym = float(np.abs(m-m.swapaxes(1, 2)).max())
         trace = float(np.abs(np.trace(m, axis1=1, axis2=2)).max())
         need(asym <= 1e-12 and trace <= 1e-12, f"memory not symmetric traceless: {asym}, {trace}")
         fast = np.empty((len(x), len(N)))
+        mid = np.empty_like(fast)
         slow = np.empty_like(fast)
-        lab = np.empty_like(fast)
+        flow = np.empty_like(fast)
         for s in range(0, len(N), 100):
             Q, a = acoustic(F, J, G, N[s:s+100], ms.ALPHA)
             lam = np.linalg.eigvalsh(Q)
             c2 = lam/np.sum(a*a, axis=-1)[..., None]
             n = a/np.linalg.norm(a, axis=-1)[..., None]
-            fast[:, s:s+100] = c2[..., 2]
-            slow[:, s:s+100] = c2[..., 0]
+            slow[:, s:s+100], mid[:, s:s+100], fast[:, s:s+100] = np.moveaxis(c2, -1, 0)
             # a corner state moving with v_c carries both +n and -n fronts
-            flow = np.abs(np.einsum("eci,edi->ecd", v, n)).max(axis=1)
-            lab[:, s:s+100] = flow+np.sqrt(np.maximum(c2[..., 2], 0))
+            flow[:, s:s+100] = np.abs(np.einsum("eci,edi->ecd", v, n)).max(axis=1)
+        # the whole frame is checked at once, so a stop names its most negative fastest direction
+        characteristics(np.stack((slow, mid, fast), axis=-1), N, time)
+        del mid
+        lab = flow+np.sqrt(fast)                                  # fast >= 0 checked above; no clip
         cmax = np.sqrt(fast.max(axis=1))
         e = int(cmax.argmax())
-        rows.append(dict(time=float(f["time"]), seams=len(f["seams"]),
+        se, sd = (int(i) for i in np.unravel_index(slow.argmin(), slow.shape))
+        instability = dict(unstable_elements=int((slow.min(axis=1) < 0).sum()),
+                           unstable_pairs=int((slow < 0).sum()),
+                           most_negative_slowest=dict(time=time, element=se, direction=sd,
+                                                      normal=N[sd].tolist(), value=float(slow[se, sd])))
+        rows.append(dict(time=time, seams=len(f["seams"]),
                          min_fast_c=float(np.sqrt(fast.max(axis=1).min())),
                          max_fast_c=float(cmax.max()), element=e, J_at_max=float(J[e]),
                          sqrt_J_at_max=float(np.sqrt(J[e])),
@@ -281,7 +341,8 @@ def scan(frames):
                          min_pressure=float(p.min()),
                          max_lab_signal=float(lab.max()), max_node_speed=float(np.linalg.norm(v, axis=2).max()),
                          min_slowest_c2=float(slow.min()), memory_asymmetry=asym, memory_trace=trace,
-                         superluminal_elements=int((fast.max(axis=1) > 1).sum()), elements=len(x)))
+                         superluminal_elements=int((fast.max(axis=1) > 1).sum()), elements=len(x),
+                         **instability))
         order = np.argsort(cmax)
         picks.append((f, sorted({e, int(J.argmax()), int(J.argmin()),
                                  int(np.abs(G).max(axis=(1, 2)).argmax()),
@@ -328,7 +389,10 @@ def main(out):
         rest_longitudinal_c=report["rest"]["longitudinal_c"],
         history_max_fast_c=max(r["max_fast_c"] for r in report["history"]["frames_scan"]),
         history_max_lab_signal=max(r["max_lab_signal"] for r in report["history"]["frames_scan"]),
-        history_min_fast_c=min(r["min_fast_c"] for r in report["history"]["frames_scan"]))
+        history_min_fast_c=min(r["min_fast_c"] for r in report["history"]["frames_scan"]),
+        # negative slowest c^2 is kept as measured: a transverse instability, never clipped to 0
+        history_min_slowest_c2=min(r["min_slowest_c2"] for r in report["history"]["frames_scan"]),
+        history_unstable_frames=sum(r["unstable_elements"] > 0 for r in report["history"]["frames_scan"]))
     need(report["verdict"]["rejected"], "rest characteristic not above c beyond error")
     Path(out).write_text(json.dumps(report, indent=1, allow_nan=False)+"\n")
     print(json.dumps(report["verdict"], indent=1))

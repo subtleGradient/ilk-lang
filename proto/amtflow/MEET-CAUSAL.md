@@ -4,6 +4,12 @@
 
 Instrument: [shatter/meet_causal.py](shatter/meet_causal.py), with controls in [shatter/meet_causal_check.py](shatter/meet_causal_check.py). Receipt: [shatter/meet_causal.json](shatter/meet_causal.json), produced on tosh (x86_64, NumPy 2.5.5, one BLAS thread). Both scripts ran under `python -O`. Every check raises explicitly, so disabling assertions cannot skip one.
 
+**Revised 2026-12-12** ([STRICT-GATES §4](STRICT-GATES.md#4-the-current-3d-runner-reaches-no-regularized-fallback)):
+- **No more clipping.** The scan no longer clips a negative fastest c² to 0. A negative fastest c² or a nonfinite value now stops it as `Unresolved`, with time, element, direction and the signed value.
+- **Negative slowest c² is recorded as instability.** One frame of the replay has it: t = 0.07, minimum −2.71e-5.
+- **Exact zero references.** The replay comparison treats a zero reference exactly, with no 1e-300 offset.
+- **Unchanged result.** The verdict and every previously recorded number are identical. The earlier receipt is kept as [shatter/meet_causal-52d4c06.json](shatter/meet_causal-52d4c06.json).
+
 ## Law and units
 
 The law is `material_sample.response` as `meet.py` drives it. The instrument checks that the sources are the `1aab784` blobs `material_sample.py` 75ea80d, `meet.py` 17c337e and `material_faces.py` eb790bb. The units are ρ₀ = 1 (mass = volume, checked) and c = 1 (the `speed>=1` gate and "0.98678c" in MEET-RESULTS). Per unit reference volume, with E = (FᵀF − I)/2 and a Maxwell memory m that is frozen on the wave time scale:

@@ -45,3 +45,12 @@ Done when:
 - **Native crun:** no strict path is declared; it stays gated. The audit's markers are still present in the tier sources.
 - **3D runner:** the MEET, meet_mesh, record3 and ensemble3 chain imports no regularized solver or native loader. It spawns nothing; its one exec is meet_mesh's reviewed re-exec of MEET's own source. Its floor/clamp markers are all reviewed tolerances that raise. MEET was not edited. Its speed/energy/volume stops are stops, not repairs, and its release rule and pinned boundary are declared model choices, flagged in STRICT-GATES §4.
 - **Missing physics:** the report to Tom is SHATTER-STRICT §6; delivery is the orchestrator's.
+
+2026-12-12, meet_causal fix (taken over from its author; details in [STRICT-GATES §4](../proto/amtflow/STRICT-GATES.md#4-the-current-3d-runner-reaches-no-regularized-fallback)):
+- **Removed:** the clip `sqrt(max(c2_fast, 0))` and the 1e-300 drift denominator.
+- **Stops:** a negative fastest c² or a nonfinite value stops the scan as `Unresolved`, with time, element, direction and the signed value.
+- **Kept:** a negative slowest c² is recorded as instability (one frame, t = 0.07, −2.71e-5).
+- **Zero references:** compared exactly.
+- **Controls** (`meet_causal_check.py`: characteristics, scan_path, receipt_drift) pass on tosh.
+- **Rerun on tosh:** the verdict and every old receipt value are identical. The old receipt is kept as `meet_causal-52d4c06.json`.
+- **strict_gate:** now covers the MEET admission and causal diagnostics. 31/31 pass.

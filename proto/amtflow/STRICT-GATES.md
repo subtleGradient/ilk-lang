@@ -11,7 +11,7 @@ PY proto/amtflow/shatter/strict_gate.py smoke                                   
 
 `PY` needs NumPy, SciPy and numba (core1d imports numba). On tosh, `ilk-python` has no numba, so the receipt below used `~/ilk-lanes/amtflow-cavity/.venv/bin/python`.
 
-**Receipt:** `shatter/receipts/strict_gate.json` (tosh, linux-x86_64, 2026-12-12). **30 of 30 checks pass.** The lane copy has no `.git`, so `commit` is empty. The receipt names the code it checked by the sha256 of every file it read (`sources`).
+**Receipt:** `shatter/receipts/strict_gate.json` (tosh, linux-x86_64, 2026-12-12). **31 of 31 checks pass** (rerun after the meet_causal fix, §4). The lane copy has no `.git`, so `commit` is empty. The receipt names the code it checked by the sha256 of every file it read (`sources`).
 
 ## 1. Entrypoints that refuse to run as evidence
 
@@ -63,23 +63,41 @@ Each gate message also names the strict replacement where one exists: [strictche
 - the mesh challenge: [meet_mesh.py](shatter/meet_mesh.py), [meet_mesh_report.py](shatter/meet_mesh_report.py);
 - the replay record: [record3.py](shatter/record3.py), [record3_check.py](shatter/record3_check.py);
 - the E3 impulse: [ensemble3.py](shatter/ensemble3.py), [ensemble3_check.py](shatter/ensemble3_check.py);
-- the material modules: [material_faces.py](shatter/material_faces.py), [material_sample.py](shatter/material_sample.py), [check_material_faces.py](shatter/check_material_faces.py).
+- the material modules: [material_faces.py](shatter/material_faces.py), [material_sample.py](shatter/material_sample.py), [check_material_faces.py](shatter/check_material_faces.py);
+- the MEET diagnostics that judge it: [meet_admission.py](shatter/meet_admission.py), [meet_admission_check.py](shatter/meet_admission_check.py), [meet_causal.py](shatter/meet_causal.py), [meet_causal_check.py](shatter/meet_causal_check.py).
 
-**Results** (read only; the MEET and material files were not edited):
-- **Import closure:** the transitive closure over the repo's module directories (`shatter/`, `amtflow/`, `cavity/`, `fast/`, `amtline/`) reaches 12 files. All of them are in `shatter/`, and none is a regularized 1D/planar solver or the native loader. Outside the repo it imports only the standard library and NumPy.
+**Results** (read only for MEET, its mesh challenge and the material files, which were not edited; meet_causal was fixed, below):
+- **Import closure:** the transitive closure over the repo's module directories (`shatter/`, `amtflow/`, `cavity/`, `fast/`, `amtline/`) reaches 16 files. All of them are in `shatter/`, and none is a regularized 1D/planar solver or the native loader. Outside the repo it imports only the standard library and NumPy.
 - **No spawning:** nothing in the chain uses `subprocess`, `ctypes`, `multiprocessing`, `importlib` or `eval`. One reviewed `exec` exists: `meet_mesh.instrument` reads `meet.run`'s own source with `inspect`, applies literal anchor replacements that raise if MEET changes, and execs it in meet's own namespace. It reaches nothing new.
 - **No state changes past a singularity:** every floor, clamp, offset or tolerance marker in the chain's non-test code was reviewed. Each is a measurement tolerance that raises, or a finite-difference step inside the work witness:
     - meet_witness: the ±1e-7 difference, `isclose` rtol 1e-6, and the 1e-12 volume identity;
-    - ensemble3: the 1e-12 real-synthesis check and the rms `rel_tol`.
+    - ensemble3: the 1e-12 real-synthesis check and the rms `rel_tol`;
+    - meet_admission: the 1e-5 tangent difference step and its 1e-9, 1e-12 and rtol 1e-12 identities;
+    - meet_causal: the complex and central steps (1e-30, 1e-6), the route tolerances `TOL`, the rest identities, the 1e-6 replay drift bound, and the verdict margin (1e3 × tangent error + 1e-9). The margin only makes rejection harder.
 
   A new marker fails the check until someone reads it and lists it.
 
-**After the receipt:** MEET diagnostics committed later by another lane (`109b5ec`, `52d4c06`) were checked statically, with the same closure code:
-- [meet_admission.py](shatter/meet_admission.py), [meet_causal.py](shatter/meet_causal.py) and their checks import only `meet`, `record3` and the material modules. None of them reaches a regularized solver, spawns anything or execs anything.
-- They are not yet in `RUNNER_3D`. Add them there, and run the check again, before relying on them.
-- **Two markers belong to their owner (not edited here):**
-    - **meet_causal.py:273** clips the fastest squared characteristic speed at 0 (`np.sqrt(np.maximum(c2, 0))`) when it forms the lab-frame front speed. That is a silent clip in a measurement. Where c² < 0, hyperbolicity is lost, and that should be reported, not read as zero speed.
-    - **meet_causal.py:240** puts a `max(|b|, 1e-300)` denominator in the receipt-drift comparison. It only feeds a check that raises, but it is an offset all the same.
+**meet_causal.py fixed (2026-12-12; the original author is on other work, so this lane took it over).** Both markers that the first pass of this register flagged are gone:
+- **Line 273 (old):** the lab-frame front speed used `np.sqrt(np.maximum(c2_fast, 0))`, a silent clip. Now `scan` checks every frame's squared speeds over all directions before any square root, through `characteristics()`:
+    - A nonfinite value stops the scan as `Unresolved`, with time, element, direction index and normal, mode, and the signed value.
+    - So does a negative fastest mode, which means no real wave in that direction. The report names the frame's most negative direction and the count of such pairs.
+    - Nonfinite stored inputs and an inverted element stop the same way.
+    - A negative slowest mode is a transverse instability. It is kept as measured: each frame row records `unstable_elements`, `unstable_pairs` and `most_negative_slowest` (time, element, direction, normal, value), and the verdict records `history_min_slowest_c2` and `history_unstable_frames`.
+- **Line 240 (old):** the replay comparison divided by `max(|b|, 1e-300)`. Now `drift()` requires a zero reference to be met exactly, and a nonfinite leaf on either side fails. Under the old rule, a regenerated 1e-310 or 5e-307 against an exact 0 passed as a drift below 1e-6.
+- **Controls** in [meet_causal_check.py](shatter/meet_causal_check.py), on tosh under `-O`, all pass:
+    - `characteristics`: a planted negative fastest, NaN, +inf and −inf are reported with the exact element, direction, mode and signed value. A negative slowest and an exact-zero fastest come back untouched.
+    - `scan_path` runs the real scan on single-element frames at F = I with frozen memory m:
+        - m = diag(1, −½, −½) gives slowest c² = −α along x, recorded as instability;
+        - m = diag(100, −50, −50) stops with fastest c² = 1 + α/3 + α(1 − 200) = −0.44974 at direction x, equal to the analytic value;
+        - a −inf velocity stops with its element.
+    - `receipt_drift`: 1e-310, 5e-307 and 1e-300 against 0, NaN and inf are all rejected; −0 = 0 is accepted.
+
+  The first run of the controls also caught a weak report. The scan had stopped at the first 100-direction chunk with a negative fastest, so it named that chunk's worst direction rather than the frame's. It now checks the whole frame.
+- **Rerun** (tosh, `ilk-python -O`, one BLAS thread, 1 min 44 s): the verdict is unchanged.
+    - **Receipt:** [shatter/meet_causal.json](shatter/meet_causal.json). The previous receipt is kept byte for byte as [shatter/meet_causal-52d4c06.json](shatter/meet_causal-52d4c06.json).
+    - **Every value of the old receipt is identical in the new one**, environment included. The new one only adds the five instability fields.
+    - **The history has one unstable frame,** t = 0.07: 2 elements and 24 (element, direction) pairs. Its most negative slowest c² is −2.714e-5 (element 1434). No fastest mode was negative and nothing was nonfinite.
+- **Gate:** `strict_gate.py` now includes these diagnostics in `RUNNER_3D` and adds a named check (`causal_no_clip`) that meet_causal holds no clip or denominator offset and has the stop and exact-zero code wired in. The 52d4c06 file fails both this check and the marker scan, on exactly these two lines.
 
 **MEET's own stops, read for the policy owner (not fudge factors, not edited):**
 - **Every evaluation checks volumes:** a non-positive or nonfinite signed volume raises `ArithmeticError` (material_faces, material_sample). `meet_mesh` records that as `stop = "unresolved"` with the cell and its volume.

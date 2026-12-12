@@ -13,10 +13,12 @@ What it checks:
      regularized=True.
   C  the gate messages name a flag, so a diagnostic replay stays possible, and `check2d.py smoke --regularized` still runs to its
      end with the same outcome as the ungated code (two known smoke-grid FAILs, pinned in SMOKE2D_KNOWN_FAILS).
-  D  the current 3D chain (MEET, its mesh challenge, record3, ensemble3 and their checks) reaches no regularized solver: its
+  D  the current 3D chain (MEET, its mesh challenge, record3, ensemble3, the MEET admission and causal diagnostics, and their
+     checks) reaches no regularized solver: its
      transitive import closure over the repo's module directories holds none of them (nor the native lrun/crun loader); it spawns
      nothing and loads nothing dynamically except meet_mesh's reviewed exec of MEET's own source; and every floor/clamp/offset
-     marker in its non-test code is a reviewed measurement tolerance that raises, not a state change.
+     marker in its non-test code is a reviewed measurement tolerance that raises, not a state change. meet_causal, which
+     measures the speeds that reject MEET, clips nothing: a negative fastest or nonfinite speed stops it as Unresolved.
   E  source scan: every construction of planar2d.Run, core1d.Run or ensemble2d.make under shatter/ passes strict= explicitly, and
      every call of lines.run/run_parallel/s1_jobs/call_crun passes regularized= explicitly.
   F  the native crun has no strict path (nothing in amtline.ilk declares one), so it may only be reached as a labelled diagnostic.
@@ -144,9 +146,11 @@ SMOKE2D_KNOWN_FAILS = sorted(["four hollow vortices, ideal medium: edge where Be
 
 
 # -------------------------------------------------------------------------- D  the 3D runner reaches no regularized solver
-# the current 3D chain (task-shatter-engine, -record, -ensemble, -mesh): MEET, its mesh challenge, the replay record and the E3 impulse
+# the current 3D chain (task-shatter-engine, -record, -ensemble, -mesh): MEET, its mesh challenge, the replay record and the E3 impulse,
+# and the MEET diagnostics that judge it (admission: bound replay and signed openings; causal: characteristic speeds of its law)
 RUNNER_3D = ["meet.py", "meet_witness.py", "meet_mesh.py", "meet_mesh_report.py", "check_meet.py", "check_material_faces.py",
-             "record3.py", "record3_check.py", "ensemble3.py", "ensemble3_check.py"]
+             "record3.py", "record3_check.py", "ensemble3.py", "ensemble3_check.py",
+             "meet_admission.py", "meet_admission_check.py", "meet_causal.py", "meet_causal_check.py"]
 REGULARIZED_MODULES = {"core1d", "planar2d", "ensemble2d", "razors2d", "sweep1d", "s1native", "lines", "radial", "cavity",
                        "check1d", "check2d", "floor2d", "audit2d", "probe2d", "hooks", "rung0b_native", "sweepd"}
 # where a bare `import x` from these files can land: their own directory, and the directories other shatter code puts on sys.path
@@ -240,12 +244,42 @@ MARKERS_REVIEWED = [
     ("meet_witness.py", "abs(missing-gap)<1e-12", "assert of an identity between two volume books; a mismatch raises"),
     ("ensemble3.py", "1e-12 * _norm(phi)", "check that the synthesized start is real; a larger imaginary part raises, nothing is cut"),
     ("ensemble3.py", "rel_tol=1e-12", "check that the realized rms equals the recipe's; a mismatch raises"),
+    ("meet_admission.py", "h = 1e-5", "central-difference step of the rest stress tangent; a measurement, checked against 1+4a/3"),
+    ("meet_admission.py", "abs(measured-expected) < 1e-9", "tangent tolerance; a mismatch raises"),
+    ("meet_admission.py", "abs(local-missing) < 1e-12", "volume-closure identity of an opening; a mismatch raises"),
+    ("meet_admission.py", "require(abs(missing) < 1e-12", "an intact mesh loses no volume; a mismatch raises"),
+    ("meet_admission.py", "np.allclose([low, high], [lo, hi], atol=0, rtol=1e-12)", "trace replay identity; a mismatch raises"),
+    ("meet_admission.py", "[lo, hi], atol=0, rtol=1e-12)", "final jump identity; a mismatch raises"),
+    ("meet_causal.py", "CS = 1e-30", "complex-step size of the tangent (exact to rounding); a measurement"),
+    ("meet_causal.py", "FD = 1e-6", "central-difference step of the cross-check tangent; a measurement"),
+    ("meet_causal.py", "TOL = dict(closed_vs_complex=1e-12, central_vs_complex=1e-7, major_symmetry=1e-12,",
+     "route-agreement tolerances; check_errors raises on any excess"),
+    ("meet_causal.py", "reference_vs_spatial_c2=1e-12, closed_vs_complex_c2=1e-12)", "the same TOL dict, second line"),
+    ("meet_causal.py", "need(dev <= 1e-12", "rest spectrum identity; a mismatch raises"),
+    ("meet_causal.py", "need(np.allclose(U2, c2, rtol=0, atol=1e-15)", "reference = current speed at F = I; a mismatch raises"),
+    ("meet_causal.py", "need(worst <= 1e-6", "replay drift bound against the stored MEET receipt; zero references compare exactly"),
+    ("meet_causal.py", "need(asym <= 1e-12 and trace <= 1e-12", "stored memory must be symmetric traceless; else raises"),
+    ("meet_causal.py", "rejected=bool(rmin-1 > 1e3*report", "verdict margin: superluminal only beyond 1e3 x the tangent error "
+     "+ 1e-9, which makes rejection harder, never easier; changes no state"),
 ]
 
 
 # ----------------------------------------------------------------------------- E  every call site says which path it took
 SOLVERS = {"core1d", "planar2d", "ensemble2d"}
 NATIVE_FUNCS = {"run", "run_parallel", "s1_jobs", "call_crun"}
+
+
+def causal_no_clip():
+    """meet_causal.py measures the characteristic speeds that reject MEET: it must stop, not clip (2026-12-12 fix)"""
+    src = (HERE / "meet_causal.py").read_text()
+    code = "\n".join(l.split("#")[0] for l in src.splitlines())
+    clips = [w for w in ("np.maximum", "np.minimum", "np.clip", ".clip(", "nan_to_num", "1e-300") if w in code]
+    wired = {"scan checks every frame's speeds before any sqrt": "characteristics(np.stack((slow, mid, fast), axis=-1), N, time)" in code,
+             "a negative fastest mode raises Unresolved": "negative fastest squared characteristic speed" in code,
+             "zero references compare exactly": "if b == 0:" in code and "need(a == 0" in code}
+    note("meet_causal clips no speed and offsets no denominator; negative fastest/nonfinite stop as Unresolved, negative "
+         "slowest is kept as instability", not clips and all(wired.values()), clips=clips, wired=wired,
+         controls="shatter/meet_causal_check.py characteristics, scan_path, receipt_drift")
 
 
 def call_sites():
@@ -332,6 +366,7 @@ if __name__ == "__main__":
     smoke = sys.argv[1:2] == ["smoke"]
     library_gates()
     runner_3d()
+    causal_no_clip()
     call_sites()
     native_crun()
     if not smoke:

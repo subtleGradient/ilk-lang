@@ -1,4 +1,4 @@
-"""Controls for meet_causal.py: known speeds, planted errors, -O safety.
+"""Controls for meet_causal.py: known speeds, planted errors, -O safety, no clipping.
 
 Each control runs the unmodified response() with ALPHA temporarily replaced,
 so the instrument is tested on the same code path it judges. A planted error
@@ -6,11 +6,13 @@ must be caught, or this check fails.
 
     python -O meet_causal_check.py
 """
+import math
+
 import numpy as np
 
 import material_sample as ms
 import meet_causal as mc
-from meet_causal import Fail, need
+from meet_causal import Fail, Unresolved, need
 
 
 def with_alpha(alpha, fn):
@@ -102,13 +104,117 @@ def planted():
     return caught
 
 
+def raises(fn, *a):
+    try:
+        fn(*a)
+    except Unresolved as exc:
+        return exc.where
+    raise Fail(f"{fn.__name__} accepted a state it must reject")
+
+
+def characteristics():
+    """No clipping: a negative fastest or a nonfinite squared speed stops with time, element,
+    direction and the signed value; a negative slowest is returned untouched; zero is exact."""
+    N = mc.hemisphere(4)
+    base = np.tile([.2, .5, 1.1], (3, len(N), 1))
+    out = {}
+    c2 = base.copy()
+    c2[1, 2, 2] = -1e-3
+    c2[2, 5, 2] = -2e-4
+    w = raises(mc.characteristics, c2, N, .125, 100)
+    need((w["time"], w["element"], w["direction"], w["mode"], w["value"], w["count"]) ==
+         (.125, 1, 102, 2, -1e-3, 2) and w["normal"] == N[2].tolist(),
+         f"negative fastest reported wrong: {w}")
+    out["negative fastest"] = w
+    for v, k in ((np.nan, 0), (np.inf, 2), (-np.inf, 1)):
+        c2 = base.copy()
+        c2[2, 3, k] = v
+        w = raises(mc.characteristics, c2, N, -.5)
+        same = math.isnan(w["value"]) if math.isnan(v) else w["value"] == v
+        need(same and (w["element"], w["direction"], w["mode"], w["time"]) == (2, 3, k, -.5),
+             f"nonfinite {v} reported wrong: {w}")
+        out[f"nonfinite {v}"] = w
+    c2 = base.copy()
+    c2[0, 1, 0] = -3e-5
+    c2[0, 0, 2] = 0.
+    got = mc.characteristics(c2, N, 0.)
+    need(got is c2 and got[0, 1, 0] == -3e-5 and got[0, 0, 2] == 0.,
+         "negative slowest or an exact zero fastest was altered or refused")
+    out["negative slowest kept"] = float(got[0, 1, 0])
+    return out
+
+
+def synthetic(memory, v=None, time=.0625):
+    ref = mc.UNIT[None].copy()
+    return dict(x=ref.copy(), reference=ref, memory=np.array([memory], float),
+                v=np.zeros((1, 4, 3)) if v is None else v, time=np.float64(time),
+                seams=np.zeros((0, 3), int))
+
+
+def scan_path():
+    """The same through scan() on single-element frames at F=I with frozen memory m, where
+    Q(N) = (1+a/3) N N + a(1 - 2 m_NN) I: slowest a(1 - 2 m_NN), fastest 1 + a/3 + a(1 - 2 m_NN)."""
+    a = ms.ALPHA
+    out = {}
+    rows, ver = mc.scan([synthetic(np.diag([1., -.5, -.5]))])
+    r = rows[0]
+    m = r["most_negative_slowest"]
+    need(r["unstable_elements"] == 1 and r["min_slowest_c2"] < 0 and m["normal"] == [1., 0., 0.]
+         and abs(m["value"]+a) <= 1e-15 and m["value"] == r["min_slowest_c2"],
+         f"negative slowest not preserved as instability: {r}")
+    need(r["max_lab_signal"] == r["max_fast_c"], "lab signal at rest differs from the fast speed")
+    out["unstable (m_xx = 1)"] = dict(min_slowest_c2=r["min_slowest_c2"], expected=-a,
+                                       unstable_pairs=r["unstable_pairs"], verified=ver["verified_elements"])
+    k = 100.
+    w = raises(mc.scan, [synthetic(np.diag([k, -k/2, -k/2]))])
+    want = 1+a/3+a*(1-2*k)
+    need(w["normal"] == [1., 0., 0.] and w["direction"] == mc.DIRECTIONS and w["element"] == 0
+         and w["time"] == .0625 and w["mode"] == 2
+         and w["value"] < 0 and abs(w["value"]-want) <= 1e-12,
+         f"negative fastest through scan reported wrong: {w} (expected {want})")
+    out["negative fastest (m_xx = 100)"] = dict(where=w, expected=want)
+    v = np.zeros((1, 4, 3))
+    v[0, 2, 1] = -np.inf
+    w = raises(mc.scan, [synthetic(np.zeros((3, 3)), v)])
+    need(w["element"] == 0 and w["value"] == -np.inf and w["time"] == .0625,
+         f"nonfinite velocity reported wrong: {w}")
+    out["nonfinite v"] = w
+    return out
+
+
+def receipt_drift():
+    """Zero references are compared exactly: the old max(|b|, 1e-300) let a subnormal
+    regenerated value against an exact 0 pass as a 1e-10 relative drift."""
+    need(mc.drift({"t": [0., 2.], "s": "x"}, {"t": [0., 2.], "s": "x"}) == 0, "identical receipt drifts")
+    need(mc.drift({"t": [-0., 2.]}, {"t": [0., 2.]}) == 0, "-0 and 0 differ")
+    need(mc.drift({"t": [1., 2.+2e-9]}, {"t": [1., 2.]}) <= 1.1e-9, "relative drift misread")
+    out = {}
+    for got in (1e-310, 5e-307, 1e-300):
+        try:
+            mc.drift({"t": [got]}, {"t": [0.]})
+        except Fail as exc:
+            out[repr(got)] = str(exc)
+        else:
+            raise Fail(f"regenerated {got!r} against an exact 0 accepted")
+    for bad in (np.nan, np.inf):
+        try:
+            mc.drift({"t": [float(bad)]}, {"t": [1.]})
+        except Fail as exc:
+            out[repr(bad)] = str(exc)
+        else:
+            raise Fail(f"nonfinite {bad} accepted")
+    return out
+
+
 def check():
     out = dict(fluid=with_alpha(0., fluid), linear=with_alpha(.3, linear),
-               compressed=compressed(), planted=planted())
+               compressed=compressed(), planted=planted(), characteristics=characteristics(),
+               scan_path=scan_path(), receipt_drift=receipt_drift())
     need(ms.ALPHA == 1/137.035999084, "ALPHA was not restored")
     print(out)
     print("PASS: fluid sqrt(J) with prestress, Hooke rest spectrum, compressed superluminal state,"
-          " planted tangent and frame errors caught")
+          " planted tangent and frame errors caught; negative fastest and nonfinite speeds stop with their"
+          " location, negative slowest kept as instability, zero references exact")
 
 
 if __name__ == "__main__":
