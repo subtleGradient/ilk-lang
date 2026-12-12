@@ -106,62 +106,105 @@ export function readArena(bytes) {
   return v;
 }
 
+// writeArena: one pass over the value into growable typed arrays: nodes as u32 words (a number's bits through a
+// Float64Array on the same buffer), the heap as bytes. A short ASCII string is copied a char at a time; others go
+// through TextEncoder.encodeInto when well-formed (UTF-8 is WTF-8 then), else wtf8Encode. Keys are written once each.
+const textEncoder = new TextEncoder();
 export function writeArena(v) {
-  const nodes = [];
-  const heap = [];
-  const seen = new Map();
-  const f64 = new DataView(new ArrayBuffer(8));
-  function put(s) {
-    let off = seen.get(s);
-    if (off === undefined) {
-      off = heap.length;
-      seen.set(s, off);
-      const b = wtf8Encode(s);
-      for (let i = 0; i < b.length; i++) heap.push(b[i]);
-      return [off, b.length];
-    }
-    return [off, wtf8Encode(s).length];
+  let w = new Uint32Array(1024);
+  let fw = new Float64Array(w.buffer);
+  let nn = 0;
+  let heap = new Uint8Array(1024);
+  let hn = 0;
+  const keyAt = new Map();
+  function room(extra) {
+    if (hn + extra <= heap.length) return;
+    let n = heap.length * 2;
+    while (n < hn + extra) n *= 2;
+    const h = new Uint8Array(n);
+    h.set(heap.subarray(0, hn));
+    heap = h;
   }
-  function node(tag, a, lo, hi) {
-    nodes.push(tag, a >>> 0, lo >>> 0, hi >>> 0);
+  function str(s) {
+    const len = s.length;
+    room(len * 3);
+    const off = hn;
+    if (len < 64) {
+      let i = 0;
+      for (; i < len; i++) {
+        const c = s.charCodeAt(i);
+        if (c >= 0x80) break;
+        heap[hn + i] = c;
+      }
+      if (i === len) {
+        hn += len;
+        return off;
+      }
+    }
+    if (s.isWellFormed()) {
+      hn += textEncoder.encodeInto(s, heap.subarray(off)).written;
+    } else {
+      const b = wtf8Encode(s);
+      heap.set(b, off);
+      hn += b.length;
+    }
+    return off;
+  }
+  function grow() {
+    const w2 = new Uint32Array(w.length * 2);
+    w2.set(w);
+    w = w2;
+    fw = new Float64Array(w.buffer);
+  }
+  function node(tag, a, lo) {
+    if ((nn + 1) * 4 > w.length) grow();
+    const at = nn * 4;
+    w[at] = tag;
+    w[at + 1] = a;
+    w[at + 2] = lo;
+    w[at + 3] = 0;
+    nn++;
   }
   function walk(x) {
-    if (x === null) node(TAG.NULL, 0, 0, 0);
-    else if (x === true) node(TAG.TRUE, 0, 0, 0);
-    else if (x === false) node(TAG.FALSE, 0, 0, 0);
-    else if (x === undefined) node(TAG.UNDEFINED, 0, 0, 0);
-    else if (typeof x === 'number') {
-      f64.setFloat64(0, x, true);
-      node(TAG.NUMBER, 0, f64.getUint32(0, true), f64.getUint32(4, true));
-    } else if (typeof x === 'string') {
-      const [off, len] = put(x);
-      node(TAG.STRING, len, off, 0);
-    } else if (Array.isArray(x)) {
-      node(TAG.ARRAY, x.length, 0, 0);
+    if (typeof x === 'string') {
+      const off = str(x);
+      node(TAG.STRING, hn - off, off);
+    } else if (typeof x === 'number') {
+      if ((nn + 1) * 4 > w.length) grow();
+      w[nn * 4] = TAG.NUMBER;
+      w[nn * 4 + 1] = 0;
+      fw[nn * 2 + 1] = x;
+      nn++;
+    } else if (x === null) node(TAG.NULL, 0, 0);
+    else if (x === true) node(TAG.TRUE, 0, 0);
+    else if (x === false) node(TAG.FALSE, 0, 0);
+    else if (x === undefined) node(TAG.UNDEFINED, 0, 0);
+    else if (Array.isArray(x)) {
+      node(TAG.ARRAY, x.length, 0);
       for (let i = 0; i < x.length; i++) walk(x[i]);
     } else if (typeof x === 'object') {
       const keys = Object.keys(x);
-      node(TAG.OBJECT, keys.length, 0, 0);
-      for (const k of keys) {
-        const [off, len] = put(k);
-        node(TAG.KEY, len, off, 0);
+      node(TAG.OBJECT, keys.length, 0);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        let e = keyAt.get(k);
+        if (e === undefined) {
+          const off = str(k);
+          e = (hn - off) * 4294967296 + off;
+          keyAt.set(k, e);
+        }
+        node(TAG.KEY, Math.floor(e / 4294967296), e % 4294967296);
         walk(x[k]);
       }
     } else throw new Error('arena: unsupported ' + typeof x);
   }
   walk(v);
-  const n = nodes.length / 4;
-  const out = new Uint8Array(16 + 16 * n + heap.length);
+  const out = new Uint8Array(16 + nn * 16 + hn);
   const dv = new DataView(out.buffer);
   dv.setUint32(0, MAGIC, true);
-  dv.setUint32(4, n, true);
-  dv.setUint32(8, heap.length, true);
-  for (let i = 0; i < n; i++) {
-    out[16 + 16 * i] = nodes[4 * i];
-    dv.setUint32(16 + 16 * i + 4, nodes[4 * i + 1], true);
-    dv.setUint32(16 + 16 * i + 8, nodes[4 * i + 2], true);
-    dv.setUint32(16 + 16 * i + 12, nodes[4 * i + 3], true);
-  }
-  out.set(heap, 16 + 16 * n);
+  dv.setUint32(4, nn, true);
+  dv.setUint32(8, hn, true);
+  out.set(new Uint8Array(w.buffer, 0, nn * 16), 16);
+  out.set(heap.subarray(0, hn), 16 + nn * 16);
   return out;
 }

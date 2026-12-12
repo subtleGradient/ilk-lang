@@ -288,15 +288,24 @@ def main():
             res["decode_mismatch"] += rep["mismatches"][:20 - len(res["decode_mismatch"])]
             if a.impl:
                 p = subprocess.run(a.impl, shell=True, input=("\n".join(arenas) + "\n").encode(), capture_output=True)
-                io = p.stdout.split()
-                eq = sum(1 for x, y in zip(io, refs) if base64.b64decode(x) == y)
+                io = p.stdout.decode().split("\n")[:len(refs)]
+                eq = 0
+                for i, (x, y, ro) in enumerate(zip(io, refs, react_out)):
+                    if base64.b64decode(x) == y == base64.b64decode(ro):
+                        eq += 1
+                    elif len(res.setdefault("impl_diff", [])) < 20:
+                        res["impl_diff"].append({"kind": kind, "i": i, "arena": arenas[i][:400],
+                                                 "impl": base64.b64decode(x)[:300].decode("utf-8", "replace")})
                 res["impl_equal"] = (res["impl_equal"] or 0) + eq
-            print(f"{kind}: {res['values']} values, react==ref {res['react_equal']}, decoded {res['decoded_equal']}"
+            print(f"{kind}: {res['values']} values, react==ref {res['react_equal']}, impl {res['impl_equal']}, decoded {res['decoded_equal']}"
                   f"/{res['decoded']}, ref failures {len(res['ref_fail'])}, {time.time() - t0:.0f}s", flush=True)
     res["seconds"] = round(time.time() - t0, 1)
-    ok = (res["react_equal"] == res["values"] and res["decoded_equal"] == res["decoded"] and not res["ref_fail"])
+    ok = (res["react_equal"] == res["values"] and res["decoded_equal"] == res["decoded"] and not res["ref_fail"]
+          and (not a.impl or res["impl_equal"] == res["values"]))
     res["verdict"] = ("tested: React == reference on %d/%d values, React's client decodes %d/%d" %
                       (res["react_equal"], res["values"], res["decoded_equal"], res["decoded"]))
+    if a.impl:
+        res["verdict"] += "; implementation == React on %d/%d (%s)" % (res["impl_equal"], res["values"], a.impl)
     s = json.dumps(res, indent=1, ensure_ascii=False)
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)

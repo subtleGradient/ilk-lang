@@ -1,0 +1,128 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ilk_textrow__aarch64</title>
+<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
+<script defer src="../../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
+<ilk-mc isa="a64" cell="ilk_textrow__aarch64">
+<ilk-note>textrow: is this string sent as a text row (law: ../../laws/string.ilk.lean, isTextRow)? x0 = the bytes (WTF-8),</ilk-note>
+<ilk-note>x1 = their length. Returns x0 = 1 if it is at least 1024 UTF-16 units long and has no lone surrogate, else 0.</ilk-note>
+<ilk-note>Reads only x0 .. x0 + x1. Units = bytes - continuation bytes (10xxxxxx) + 4-byte leads (11110xxx): counted only</ilk-note>
+<ilk-note>for 1024 &lt;= length &lt; 3072 (under 1024 bytes a string is under 1024 units, from 3072 at least 1024), 16 bytes at a</ilk-note>
+<ilk-note>time in per-lane counters (at most 191 rounds, so no lane overflows), then added up. A lone surrogate is ED A0..BF.</ilk-note>
+<ilk-note>Uses x0-x9, v0-v7, v16-v19, and 16 bytes of stack below sp.</ilk-note>
+cmp x1, #1024
+b.cc L13
+add x4, x0, x1
+<ilk-note>lone surrogates: any ED followed by A0..BF</ilk-note>
+mov x5, x0
+mov w6, #237
+dup v16.16b, w6
+L1:
+sub x7, x4, x5
+cmp x7, #16
+b.cc L3
+ld1 {v0.16b}, [x5]
+cmeq v1.16b, v0.16b, v16.16b
+<ilk-note>shrn v1.8b, v1.8h: not in the A64 table (.inst)</ilk-note>
+.inst 0x0f0c8421
+<ilk-note>fmov x8, d1: not in the A64 table (.inst)</ilk-note>
+.inst 0x9e660028
+cbnz x8, L2
+add x5, x5, #16
+b L1
+<ilk-note>rbit x8, x8: not in the A64 table (.inst)</ilk-note>
+L2:
+.inst 0xdac00108
+<ilk-note>clz x8, x8: not in the A64 table (.inst)</ilk-note>
+.inst 0xdac01108
+lsr x8, x8, #2
+add x5, x5, x8
+b L4
+L3:
+cbz x7, L5
+ldrb w8, [x5]
+cmp w8, #237
+b.eq L4
+add x5, x5, #1
+b L1
+<ilk-note>x5 at an ED: lone surrogate if the next byte exists and is A0..BF</ilk-note>
+L4:
+add x5, x5, #1
+cmp x5, x4
+b.cs L5
+ldrb w8, [x5]
+and w8, w8, #0xe0
+cmp w8, #160
+b.eq L13
+b L1
+L5:
+mov x6, #3072
+cmp x1, x6
+b.cs L12
+<ilk-note>count continuation bytes (v6) and 4-byte leads (v7), per lane</ilk-note>
+movi v6.16b, #0
+movi v7.16b, #0
+mov w6, #192
+dup v17.16b, w6
+mov w6, #128
+dup v18.16b, w6
+mov w6, #240
+dup v19.16b, w6
+mov x5, x0
+mov x9, #0
+L6:
+sub x7, x4, x5
+cmp x7, #16
+b.cc L7
+ld1 {v0.16b}, [x5]
+and v1.16b, v0.16b, v17.16b
+cmeq v1.16b, v1.16b, v18.16b
+sub v6.16b, v6.16b, v1.16b
+and v2.16b, v0.16b, v19.16b
+cmeq v2.16b, v2.16b, v19.16b
+sub v7.16b, v7.16b, v2.16b
+add x5, x5, #16
+b L6
+L7:
+cbz x7, L10
+ldrb w8, [x5]
+and w6, w8, #0xc0
+cmp w6, #128
+b.ne L8
+sub x9, x9, #1
+L8:
+and w6, w8, #0xf0
+cmp w6, #240
+b.ne L9
+add x9, x9, #1
+L9:
+add x5, x5, #1
+sub x7, x7, #1
+b L7
+<ilk-note>x9 += sum(v7) - sum(v6), then units = length + x9</ilk-note>
+L10:
+sub sp, sp, #32
+st1 {v6.16b}, [sp]
+mov x5, #0
+add x7, sp, #16
+st1 {v7.16b}, [x7]
+L11:
+ldrb w6, [sp, x5]
+sub x9, x9, x6
+add x7, sp, #16
+ldrb w6, [x7, x5]
+add x9, x9, x6
+add x5, x5, #1
+cmp x5, #16
+b.cc L11
+add sp, sp, #32
+add x9, x9, x1
+cmp x9, #1024
+b.cc L13
+L12:
+mov x0, #1
+ret
+L13:
+mov x0, #0
+ret
+</ilk-mc>

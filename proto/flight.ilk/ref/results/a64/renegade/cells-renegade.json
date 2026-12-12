@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-12 04:06:27 +0000",
+ "run": "",
+ "number": {
+  "n": 112394,
+  "differ": 0,
+  "first": []
+ },
+ "quote": {
+  "n": 300784,
+  "differ": 0,
+  "first": []
+ },
+ "textrow": {
+  "n": 150392,
+  "differ": 0,
+  "first": []
+ },
+ "encode": {
+  "n": 100163,
+  "broken_arenas": 25000,
+  "differ": 0,
+  "first": []
+ },
+ "seconds": 266.8
+}

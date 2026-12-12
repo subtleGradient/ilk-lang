@@ -1,0 +1,10 @@
+listing (500 products)                     out    234567 B  a64      90.5 MB/s       385.7/s  react   12.24 MB/s      52.2/s  x    7.4  writeArena   14967.7 us
+comment thread (nested)                    out    343085 B  a64     218.0 MB/s       635.4/s  react   23.66 MB/s      69.0/s  x    9.2  writeArena   10684.3 us
+deep (100 chains x 64 levels)              out     25704 B  a64      22.7 MB/s       882.0/s  react    0.92 MB/s      35.9/s  x   24.6  writeArena    4841.5 us
+wide (100 000 small ints)                  out    588894 B  a64      41.9 MB/s        71.2/s  react   10.10 MB/s      17.2/s  x    4.1  writeArena   22586.2 us
+numbers (50 000 random doubles)            out   1171112 B  a64      75.3 MB/s        64.3/s  react   23.20 MB/s      19.8/s  x    3.2  writeArena   13517.1 us
+escapes (1000 x 500 chars, half escaped)   out    912306 B  a64     119.0 MB/s       130.4/s  react   53.22 MB/s      58.3/s  x    2.2  writeArena    3867.9 us
+text rows (100 x 10 KB)                    out   1025474 B  a64     499.3 MB/s       486.9/s  react  181.99 MB/s     177.5/s  x    2.7  writeArena    3966.9 us
+unicode (1000 x 300 CJK/emoji)             out    903666 B  a64     719.7 MB/s       796.4/s  react   61.50 MB/s      68.1/s  x   11.7  writeArena   11252.5 us
+small props (one element's)                out        62 B  a64      62.2 MB/s   1002941.9/s  react    0.12 MB/s    1902.9/s  x  527.1  writeArena      36.1 us
+a64 program RSS high-water mark: 2818048

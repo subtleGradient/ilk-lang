@@ -1,0 +1,26 @@
+# A/B, renegade 2026-12-11: the committed build against the same build with quote's 16-byte NEON scan turned off
+# (cmp x5, #16 / b.lo -> cmp x5, #0 / b.hs: every byte through the table loop). Two rounds each, bench.py --no-react --seconds 2.
+== NEON (committed)
+listing (500 products)                     out    234567 B  a64      90.5 MB/s       385.8/s
+comment thread (nested)                    out    343085 B  a64     217.8 MB/s       634.7/s
+escapes (1000 x 500 chars, half escaped)   out    912306 B  a64     119.0 MB/s       130.4/s
+text rows (100 x 10 KB)                    out   1025474 B  a64     499.9 MB/s       487.5/s
+unicode (1000 x 300 CJK/emoji)             out    903666 B  a64     719.8 MB/s       796.6/s
+== scalar quote
+listing (500 products)                     out    234567 B  a64      72.0 MB/s       307.0/s
+comment thread (nested)                    out    343085 B  a64     102.0 MB/s       297.3/s
+escapes (1000 x 500 chars, half escaped)   out    912306 B  a64     136.4 MB/s       149.5/s
+text rows (100 x 10 KB)                    out   1025474 B  a64     499.7 MB/s       487.3/s
+unicode (1000 x 300 CJK/emoji)             out    903666 B  a64     124.0 MB/s       137.3/s
+== NEON (committed)
+listing (500 products)                     out    234567 B  a64      90.4 MB/s       385.4/s
+comment thread (nested)                    out    343085 B  a64     216.6 MB/s       631.3/s
+escapes (1000 x 500 chars, half escaped)   out    912306 B  a64     119.0 MB/s       130.5/s
+text rows (100 x 10 KB)                    out   1025474 B  a64     497.7 MB/s       485.4/s
+unicode (1000 x 300 CJK/emoji)             out    903666 B  a64     720.6 MB/s       797.4/s
+== scalar quote
+listing (500 products)                     out    234567 B  a64      72.0 MB/s       307.1/s
+comment thread (nested)                    out    343085 B  a64     102.0 MB/s       297.2/s
+escapes (1000 x 500 chars, half escaped)   out    912306 B  a64     136.3 MB/s       149.4/s
+text rows (100 x 10 KB)                    out   1025474 B  a64     499.7 MB/s       487.3/s
+unicode (1000 x 300 CJK/emoji)             out    903666 B  a64     124.0 MB/s       137.2/s

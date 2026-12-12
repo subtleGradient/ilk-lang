@@ -1,0 +1,47 @@
+#! ilk 0.2  (interlinear kernel package: spec.ilk is the contract; impl/<tier>/ holds each tier's code)
+# flight.ilk: React Flight's encoder in machine code (README.md). A machine-code package: no impl/c99/, every cell a
+# listing (ilk/ilk.py docstring), so the cells are checked on an AArch64 host (cake). The laws proper are the Lean files
+# in laws/; this contract states the four cells for `ilk check` and `bounded`, with \law from the executable reference
+# ref/flight_ref.py (hooks.py), which ref/xcheck.py shows equal to Lean's definitions on WTF-8. Byte strings travel as
+# i32 words (four bytes each, little-endian). Each cell returns the bytes it wrote (-> long, `ret` in a law) and leaves
+# a zero word after them, so the words up to the text's end are exactly determined; bytes past that, inside the
+# output's stated room, are the cells' scratch and no law speaks of them.
+# A law can only name an array on its left, so a law about `ret` alone is written `x[:1] * 0 + ret`.
+# Tier markers fill an 8-character field. Continuation lines start with 8 spaces.
+# DRAFTED AND UNRATIFIED (2026-12-11, lane/flight-a64, Claude Opus 5.5), like the Lean laws it restates.
+
+@generator   opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)
+@intent      (the user, task-flight) a law-driven React Flight encoder in machine code, ludicrously fast, proved legit
+@ratified    no
+@uses        common.ilk
+
+== cells
+\in     The encoder's pure parts. encode embeds number, quote and textrow word for word and enters them as `bl` would.
+
+-- col number : int bits · out i32 o[16] -> long
+\in     one number as React writes it: JSON.stringify's Number::toString, or "$NaN", "$Infinity", "$-Infinity", "$-0"
+\law    o[:(ret + 3) // 4] = number_words(bits)
+\ev     rand 400: bits ∈ {0, 1, 2, 4503599627370495, 4503599627370496, 4607182418800017408, 4611686018427387904, 9218868437227405311, 9218868437227405312, 9221120237041090560, -9223372036854775808, -4616189618054758400, -1, 4890909195324358656, 4382569440205035030, 4836887022338228224, 4741671816366391296} · tol abs 0, rel 0
+        rand 400: bits ∈ {123456789, 9007199254740993, 4372995238176751616, 4372995238176751615, 4372995238176751617, 4689628120669306880, 4352806469047721984, 4400866006283698176, 4417451358429708288, 3936052186227064832, 4895412794951729152, 4372377513866715136, 3949242495217500160, 4611686018427387905} · tol abs 0, rel 0
+\cap    leaf · reads its own constant data (2464 words) · writes o[0 .. 64 bytes) and 64 bytes of stack below sp · no syscalls, no globals
+
+-- col quote : in i32 s[(n + 3) // 4] · int n · out i32 o[(6 * n + 35) // 4] · int dollar -> long
+\in     a string as React writes it inline: JSON quoting (lone surrogates as \udxxx), one more $ first if dollar
+\law    o[:(ret + 3) // 4] = quote_words(s, n, dollar)
+\ev     rand 300: n ∈ {0, 1, 2, 3, 4, 5, 7, 8, 15, 16, 17, 31, 32, 33, 47, 63, 64, 100, 255, 1000}; dollar ∈ {0, 1}; s ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0
+        rand 300: n ∈ {1, 2, 3, 15, 16, 17, 48, 400}; dollar ∈ {0, 1}; s ~ ints(538976288, 2054847098) · tol abs 0, rel 0
+\cap    leaf · reads s[0 .. n bytes) and its own constant data (530 words) · writes o[0 .. 6n + 32 bytes) · no syscalls, no globals
+
+-- col textrow : in i32 s[(n + 3) // 4] · int n -> long
+\in     1 if the string is sent as a text row (at least 1024 UTF-16 units, no lone surrogate), else 0
+\law    s[:1] * 0 + ret = textrow_ret(s, n)
+\ev     rand 200: n ∈ {1, 2, 1023, 1024, 1025, 2047, 3071, 3072, 3073, 4096} ; s ~ ints(538976288, 2054847098) · tol abs 0, rel 0
+        rand 200: n ∈ {1024, 1500, 3071, 3072} ; s ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0
+\cap    leaf · reads s[0 .. n bytes) · writes 32 bytes of stack below sp · no syscalls, no globals
+
+-- col encode : in i32 a[(len + 3) // 4] · int len · out i32 o[cap // 4] · int cap -> long
+\in     an arena in, React Flight's rows out; -1 for an arena no well-formed arena could be, -2 for too little room
+\law    a[:1] * 0 + ret = encode_ret(a, len, cap)
+\ev     rand 64: len ∈ {0, 4, 16, 32, 48, 64}; cap ∈ {4096}; a ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0
+\cap    reads a[0 .. len bytes) · writes o[0 .. bound(a) + 64 bytes) and 608 bytes of frame below sp (more for the cells it embeds) · keeps x19-x30 · no syscalls, no globals
+        Random arrays are almost never arenas, so this \ev checks only refusal: the evidence for encode's bytes is ref/conform.py (React's own encoder, 1 000 000 values) and the bounded run
