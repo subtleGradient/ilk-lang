@@ -21,3 +21,5 @@ Added 2026-12-11 ([COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md)): the se
 - **At a wall:** "Plan to sync with Binyamin as we go. If we try our best to simulate the fluid he describes and don't see the results he expects, then we either did it wrong and need help, or his theory needs work. Feel free to propose tweaks to his theory that would make the simulations work."
   - Each wall, and each finished stage, produces a short note for Binyamin. The orchestrator shows it to the user before anything is sent. The note says what we simulated, what we expected from his text, what happened, our best guess at whether it is our mistake or his theory, and the question.
   - A proposed tweak to his theory is labelled PROPOSED, with the derivation, what it changes and what it predicts. It is run as a declared variant beside his version, never in place of it, under the same knob and holdout rules.
+
+- **Posted:** the day-one cavity note is issue [#117](https://github.com/lilalittle/asymmetric-tensor/issues/117), linked to commit `bef8042`.
