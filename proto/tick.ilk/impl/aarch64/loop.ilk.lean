@@ -13793,3 +13793,5125 @@ theorem setupSurvives_proof : setupSurvives := by
   · simp only [request,nr,arg,size]; refine rfl
   · cases e
     refine Bool.false_ne_true (live.symm.trans (List.mem_filter.mp mem).2)
+
+-- History rows
+-- A witness for the *past*, so row proofs can reuse the already checked
+-- reachable bounds without a premise about future calls or responses.
+def visited (h : Trace) (t : State) : Prop :=
+  ∃ ls ep tm n ws s, (ls ++ [ep,tm]).Nodup ∧ serviceStart s tm ∧
+    prefixRun ep n (ls ++ [ep,tm]) ws s h t
+
+def checkpoint (i : Nat) (g : Nat) (h : Trace) (s : State) : Prop :=
+  visited h s ∧ contextAt s ∧ grid i s ∧ tails h i s ∧
+  ∃ cs, book cs i s ∧ (isConn h g = true ↔ g ∈ cs)
+
+def Line (R : Nat → Route) (i : Nat) : Prop :=
+  ∀ (s : State) g tr, s.pc = pcAt i → g < 43064 → checkpoint i g tr s →
+    R g tr i s → Hop (R g) tr s
+
+def watchTrace (ep : Nat) (ws : List Nat) (tr : Trace) := tr.foldl (watchAfter ep) ws
+
+theorem extendRun (ep : Nat) : ∀ n fs ws s h t, prefixRun ep n fs ws s h t →
+    ∀ more u, prefixRun ep 1 (openAfter fs h) (watchTrace ep ws h) t more u →
+      prefixRun ep (n+1) fs ws s (h ++ more) u
+  | 0, _, _, _, _, _, run', _, _, step' => by
+    have ⟨e,r⟩ := run'
+    cases e
+    cases r
+    refine step'
+  | n+1, fs, ws, s, h, t, run', more, u, step' => by
+    have ⟨v,move⟩ := run'
+    refine ⟨v,?_⟩
+    cases move with
+    | inl cpu => refine .inl ⟨cpu.1,extendRun ep n _ _ _ _ _ cpu.2 _ _ step'⟩
+    | inr os =>
+      have ⟨ev,tail,e,svc',rest⟩ := os
+      cases e
+      refine .inr ⟨ev,tail ++ more,rfl,svc',extendRun ep n _ _ _ _ _ rest _ _ step'⟩
+
+theorem walkHistory {R} (lines : interval (Line R) 137 324)
+    {ls ep tm ws origin g} (nd : (ls ++ [ep,tm]).Nodup) (start : serviceStart origin tm)
+    (small : g < 43064) :
+    ∀ n j h s tr t, prefixRun ep j (ls ++ [ep,tm]) ws origin h s → Located (R g h) s →
+      prefixRun ep n (openAfter (ls ++ [ep,tm]) h) (watchTrace ep ws h) s tr t →
+      Located (R g (h ++ tr)) t
+  | 0, _, _, _, _, _, _, loc, run' => by
+    have ⟨e,r⟩ := run'
+    cases e
+    cases r
+    simp only [List.append_nil,loc]
+  | n+1, j, h, s, tr, t, past, loc, run' => by
+    have ⟨i,range,pc,prev⟩ := loc
+    have active := (startIndex rows137to324 classifyTrap (fun _ ↦ True.intro) start.1.1 past).2
+    have k := (prefixSafety_proof ep j _ ws origin h s start.1.1.1 past).1
+    have cp : checkpoint i g h s :=
+      ⟨⟨ls,ep,tm,j,ws,origin,nd,start,past⟩,active.1,locate active.2 pc range.2,
+        locate (atTails ls ep tm j ws origin h s nd start.1 past) pc range.2,
+        clients ls ep tm h,locate (atBook ls ep tm j ws origin h s nd start.1 past).1 pc range.2,
+        (generations_proof ls ep tm h g nd k).2.1.symm⟩
+    have ⟨cpu,os⟩ := lines _ range.1 range.2 s g h pc small cp prev
+    have ⟨u,move⟩ := run'
+    cases move with
+    | inl inner =>
+      have p := extendRun ep j _ _ _ _ _ past [] u ⟨u,.inl ⟨inner.1,rfl,rfl⟩⟩
+      simp only [List.append_nil] at p
+      refine walkHistory lines nd start small n _ _ _ _ _ p (cpu _ inner.1) inner.2
+    | inr outer =>
+      have ⟨ev,tail,e,svc',rest⟩ := outer
+      cases e
+      have p := extendRun ep j _ _ _ _ _ past [ev] u ⟨u,.inr ⟨ev,[],rfl,svc',rfl,rfl⟩⟩
+      have last := walkHistory lines nd start small n _ _ _ tail t p (os _ _ _ _ svc')
+        (by simp only [snocOpen,watchTrace,List.foldl_append,List.foldl_cons,List.foldl_nil]; refine rest)
+      simp only [List.append_assoc,List.singleton_append] at last
+      refine last
+
+theorem slotExt {s t : State} {g} (small : g < 43064)
+    (frame : ∀ a, 268443648+16*g ≤ a → a < 268443648+16*g+16 → t.byteAt a = s.byteAt a) :
+    slot t.mem g = slot s.mem g := by
+  have same : ∀ off, off ≤ 12 → field t.mem g off = field s.mem g off :=
+    fun off ho ↦ fieldFrame (s := s) (t := t) small ho (fun i hi ↦ frame _ (by omega) (by omega))
+  have mode : slotMode t.mem g = slotMode s.mem g := congrArg BitVec.toNat (same 0 (by omega))
+  simp only [slot,mode,same 4 (by omega),same 12 (by omega)]
+
+theorem kernelSlot {s t : State} {g n} (small : g < 43064)
+    (outside : ∀ i : BitVec 64, i.toNat < (s.getX 1).toNat ∨ (s.getX 1).toNat + n ≤ i.toNat →
+      t.mem i = s.mem i) (bound : (s.getX 1).toNat + n ≤ 268443648) :
+    slot t.mem g = slot s.mem g := by
+  refine slotExt small fun a lo hi ↦ ?_
+  have lt : a < 2^64 := by omega
+  simp only [State.byteAt,lt,↓reduceIte]
+  refine outside _ (.inr ?_)
+  simp only [BitVec.toNat_ofNat,Nat.mod_eq_of_lt lt]
+  omega
+
+theorem replySlot {s t : State} {g fs ws ev} (small : g < 43064)
+    (shape : osShape (s.getX 1).toNat (request s)) (os : svc fs ws s ev t) :
+    slot t.mem g = slot s.mem g := by
+  have k := os.2.2.1
+  cases c : request s <;> cases r : ev.ret <;>
+    simp only [kernelReply,c,r,kernelStep,osShape,Bool.and_eq_true,decide_eq_true_eq] at k shape <;> first
+    | refine False.elim shape
+    | refine False.elim k.2
+    | refine False.elim (Bool.false_ne_true k.1)
+    | refine congrArg (fun m ↦ slot m g) k.2
+    | refine congrArg (fun m ↦ slot m g) k.2.2.2
+    | refine congrArg (fun m ↦ slot m g) k.2.2
+    | refine kernelSlot small k.2.2.2.1 (by omega)
+    | refine kernelSlot small k.2.1 (by omega)
+    | refine kernelSlot small k.2.2.1 (by omega)
+
+theorem storeMiss {g : Nat} {m : Mem} {p : BitVec 64} {w : BitVec 32} (small : g < 43064)
+    (bound : p.toNat + 4 ≤ 2^64)
+    (miss : p.toNat + 4 ≤ 268443648 + 16*g ∨ 268443648 + 16*g + 16 ≤ p.toNat) :
+    slot (write32 m p w) g = slot m g := by
+  have same : ∀ off, off ≤ 12 → field (write32 m p w) g off = field m g off :=
+    fun off ho ↦ read32_write32_off _ _ _ _ bound (by omega) (by omega)
+  have mode : slotMode (write32 m p w) g = slotMode m g := congrArg BitVec.toNat (same 0 (by omega))
+  simp only [slot,mode,same 4 (by omega),same 12 (by omega)]
+
+-- Split the census at the first fd not yet processed by the current tick.
+def lagAt (f cursor : Nat) : Nat := if f < cursor then 0 else 1
+
+theorem stepLag {f n : Nat} (ne : f ≠ n) : lagAt f (n+1) = lagAt f n := by
+  simp only [lagAt]
+  split <;> split <;> first | refine rfl | omega
+
+theorem tickValid {d a} (ok : valid d a 0) (f sec : Nat) :
+    valid d (evolve a f ⟨.clockGettime,.time sec⟩) 1 := by
+  simp only [evolve,received,ended,sent,ticked,Bool.or_false,List.append_nil,↓reduceIte]
+  cases ok with
+  | inl h =>
+    have ⟨⟨one,st,bound,age,clean'⟩,v⟩ := h
+    refine .inl ⟨⟨one,st,bound,congrArg Nat.succ age,clean'⟩,v⟩
+  | inr h => refine .inr h
+
+theorem ageStore {d a} (ok : valid d a 1) (one : d.1 = 1) :
+    a.2.2.2 = d.2.2 + 1 ∧ a.2.2.2 ≤ 5 ∧
+    (a.2.2.2 < 5 → valid (d.1,d.2.1,a.2.2.2) a 0) := by
+  cases ok with
+  | inl h =>
+    have ⟨⟨_,st,bound,age,clean'⟩,v⟩ := h
+    refine ⟨age,by omega,fun lt ↦ .inl ⟨⟨one,st,lt,rfl,clean'⟩,v⟩⟩
+  | inr h => have bad : 1 = 2 := one.symm.trans h.1; cases bad
+
+theorem promotePage {d a} (wait : reading d a 0) (yes : verdict a.1 = serve) :
+    activePage (a.1,a.2.1,a.2.2.1 ++ [(Tick.head,.ok Tick.head.length)],a.2.2.2) = true :=
+  (sendPage _ _ _).mpr ⟨rfl,.inr ⟨wait.2.2.2.2.2,rfl,yes,wait.2.2.2.2.1⟩⟩
+
+theorem ageWrite {m : Mem} {p : BitVec 64} {g a} {w : BitVec 32}
+    (hg : g < 43064) (addr : p.toNat = 268443648 + 16*g + 12)
+    (v : valid (slot m g) a 1) (one : slotMode m g = 1)
+    (num : w.toNat = (field m g 12).toNat + 1) (young : w.toNat < 5) :
+    valid (slot (write32 m p w) g) a 0 := by
+  have ⟨age',_,next⟩ := ageStore v one
+  have eq : w.toNat = a.2.2.2 := num.trans age'.symm
+  have mode : slotMode (write32 m p w) g = slotMode m g :=
+    congrArg BitVec.toNat (read32_write32_off m p w _ (by omega) (by omega) (by omega))
+  have st : field (write32 m p w) g 4 = field m g 4 :=
+    read32_write32_off m p w _ (by omega) (by omega) (by omega)
+  have age'' : field (write32 m p w) g 12 = w := read32_write32_at _ _ _ _ addr
+  simp only [slot,mode,st,age'',eq]
+  simp only [eq] at young
+  refine next young
+
+theorem wholeChunk {d a} (ok : valid d a 1) (two : d.1 = 2) (b : Bytes) :
+    valid d (a.1,a.2.1,a.2.2.1 ++ [(b,.ok b.length)],a.2.2.2) 0 := by
+  cases ok with
+  | inl h => have bad : 1 = 2 := h.1.1.symm.trans two; cases bad
+  | inr h => refine .inr ⟨two,(sendPage _ _ _).mpr ⟨rfl,.inl h.2⟩⟩
+
+theorem oldLive {g tr ev} (after : isConn (tr ++ [ev]) g = true)
+    (old : ev.acceptedAs g = false) : isConn tr g = true ∧ ev.closes g = false := by
+  simp only [snocConn,old,Bool.false_or,Bool.and_eq_true,Bool.not_eq_true'] at after
+  refine after
+
+theorem sameStory {g tr ev} (after : isConn (tr ++ [ev]) g = true)
+    (old : ev.acceptedAs g = false) (r : received g ev = []) (w : sent g ev = [])
+    (e : ended g ev = false) (clock : ticked ev = false) :
+    isConn tr g = true ∧ story (tr ++ [ev]) g = story tr g := by
+  have live := (oldLive after old).1
+  refine ⟨live,?_⟩
+  simp only [snocStory live ev old,evolve,r,w,e,clock,Bool.or_false,List.append_nil,
+    Bool.false_eq_true,↓reduceIte]
+  refine rfl
+
+theorem readOther {tr g ev f n d lag} (after : isConn (tr ++ [ev]) g = true)
+    (call : ev.call = .read f n) (miss : f ≠ g) (ok : valid d (story tr g) lag) :
+    valid d (story (tr ++ [ev]) g) lag := by
+  have no : ev.acceptedAs g = false := by simp only [Step.acceptedAs,call]
+  have ⟨_,same⟩ := sameStory after no
+    (by cases r : ev.ret <;> simp only [received,call,r,neqBool miss,Bool.false_eq_true,↓reduceIte])
+    (by simp only [sent,call])
+    (by cases r : ev.ret <;> simp only [ended,call,r,neqBool miss,Bool.false_and])
+    (by simp only [ticked,call])
+  simp only [same]; refine ok
+
+theorem sendOther {tr g ev f b d lag} (after : isConn (tr ++ [ev]) g = true)
+    (call : ev.call = .sendto f b) (miss : f ≠ g) (ok : valid d (story tr g) lag) :
+    valid d (story (tr ++ [ev]) g) lag := by
+  have no : ev.acceptedAs g = false := by simp only [Step.acceptedAs,call]
+  have ⟨_,same⟩ := sameStory after no (by simp only [received,call])
+    (by simp only [sent,call,neqBool miss,Bool.false_eq_true,↓reduceIte])
+    (by simp only [ended,call]) (by simp only [ticked,call])
+  simp only [same]; refine ok
+
+def incoming (d : Slot) (a : History) (tr : Trace) (g : Nat) (m : Mem) (n : Nat) : Prop :=
+  d.1 = 1 ∧ d.2.2 < 5 ∧ a.2.2.2 = d.2.2 ∧ clean a ∧
+    (∀ u : State, u.mem = m → a.1 = feed d.2.1 (payload u 268439552 n)) ∧
+    ∀ u : State, u.mem = m → ∃ h, tr = h ++ [⟨.read g 4096,.bytes (payload u 268439552 n)⟩] ∧
+      isConn h g = true ∧ d.2.1 = feed start (got h g) ∧ verdictOf h g = pending ∧ d.2.2 = age h g
+
+def readResult (d : Slot) (a : History) (tr : Trace) (g : Nat) (m : Mem) (x : BitVec 64) (again parse : Prop) : Prop :=
+  (again → valid d a 0) ∧
+  (parse → 0 < x.toNat → x.toNat ≤ 4096 → incoming d a tr g m x.toNat)
+
+theorem clientRead {s t : State} {fs ws ev tr g} (os : svc fs ws s ev t)
+    (call : request s = .read g 4096) (p : (s.getX 1).toNat = 268439552)
+    (live : isConn tr g = true) (ok : valid (slot s.mem g) (story tr g) 0) :
+    readResult (slot s.mem g) (story (tr ++ [ev]) g) (tr ++ [ev]) g t.mem (t.getX 0#5)
+      (((t.getX 0#5 + 11#64).setWidth 32) = 0#32) (slotMode s.mem g ≠ 2) := by
+  have c := os.2.1.trans call
+  have k := os.2.2.1
+  have no : ev.acceptedAs g = false := by simp only [Step.acceptedAs,c]
+  have x : t.getX 0#5 = resultX ev.ret := (congrArg (fun u : State => u.getX 0#5) os.2.2.2).trans rfl
+  simp only [readResult,snocStory live ev no,x,evolve,received,ended,sent,ticked,c,selfNat,
+    Bool.true_and,List.append_nil,Bool.false_eq_true,↓reduceIte]
+  cases r : ev.ret <;> simp only [kernelReply,call,r,kernelStep,decide_eq_true_eq,p] at k
+  · cases k.1
+  · have len := k.1
+    have bound := Nat.lt_of_le_of_lt len (show 4096 < 2^64 by decide +kernel)
+    simp only [resultX,BitVec.toNat_ofNat,Nat.mod_eq_of_lt bound,selfNat,↓reduceIte,Bool.true_and]
+    refine ⟨fun bad ↦ False.elim ?_,fun wait pos _ ↦ ?_⟩
+    · have num := congrArg BitVec.toNat bad
+      simp only [BitVec.toNat_setWidth,BitVec.toNat_add,BitVec.toNat_ofNat,BitVec.reduceToNat] at num
+      omega
+    · cases ok with
+      | inr page => refine False.elim (wait page.1)
+      | inl a =>
+        have ⟨⟨one,st,young,age',clean'⟩,pending'⟩ := a
+        refine ⟨one,young,age',⟨?_,clean'.2⟩,fun u eq ↦ ?_,fun u eq ↦ ⟨tr,?_,live,st,pending',age'.symm⟩⟩
+        · simp only [clean'.1,Bool.false_or,List.isEmpty_eq_false_iff]
+          refine List.ne_nil_of_length_pos pos
+        · have data := k.2.2
+          simp only [payload,State.byteAt,mem_set] at data
+          simp only [payload,State.byteAt,eq,data,st]
+        · have data := k.2.2
+          simp only [payload,State.byteAt,mem_set] at data
+          simp only [payload,State.byteAt,eq,data]
+          cases ev
+          simp only at c r
+          cases c
+          cases r
+          refine rfl
+  · cases k.1
+  · cases k.1
+  · have ⟨lo,hi,_⟩ := k.2
+    refine ⟨fun again ↦ ?_,fun _ pos len ↦ False.elim ?_⟩
+    · have num := congrArg BitVec.toNat again
+      simp only [resultX,BitVec.toNat_setWidth,BitVec.toNat_add,BitVec.toNat_neg,BitVec.toNat_ofNat,BitVec.reduceToNat] at num
+      have eq : ∀ e, ev.ret = .err e → e = 11 := by
+        refine fun e same ↦ ?_
+        have ne := Ret.err.inj (same.symm.trans r)
+        omega
+      simp only [eq _ r,eagain,show (11 != (11 : Nat)) = false from rfl,Bool.and_false,Bool.or_false]
+      refine ok
+    · simp only [resultX,BitVec.toNat_neg,BitVec.toNat_ofNat] at len
+      omega
+
+theorem sendFull {s t : State} {fs ws ev g b} (os : svc fs ws s ev t)
+    (call : request s = .sendto g b) (bound : b.length ≤ 449)
+    (full : (t.getX 0#5).toNat = b.length) : ev.ret = .ok b.length := by
+  have k := os.2.2.1
+  have x : t.getX 0#5 = resultX ev.ret := (congrArg (fun u : State => u.getX 0#5) os.2.2.2).trans rfl
+  cases r : ev.ret <;> simp only [kernelReply,call,r,kernelStep,decide_eq_true_eq] at k
+  · have le := k.1
+    simp only [x,r,resultX,BitVec.toNat_ofNat] at full
+    refine congrArg Ret.ok (by omega)
+  · cases k.1
+  · cases k.1
+  · cases k.1
+  · have ⟨lo,hi,_⟩ := k.2
+    simp only [x,r,resultX,BitVec.toNat_neg,BitVec.toNat_ofNat] at full
+    refine False.elim (by omega)
+
+theorem updatedSend {s t : State} {fs ws ev g b tr} (os : svc fs ws s ev t)
+    (live : isConn tr g = true) (call : request s = .sendto g b)
+    (full : ev.ret = .ok b.length) :
+    let a := story tr g
+    story (tr ++ [ev]) g = (a.1,a.2.1,a.2.2.1 ++ [(b,.ok b.length)],a.2.2.2) := by
+  have c := os.2.1.trans call
+  have no : ev.acceptedAs g = false := by simp only [Step.acceptedAs,c]
+  simp only [snocStory live ev no,evolve,c,received,sent,ticked,ended,selfNat,full,
+    Bool.or_false,↓reduceIte,Bool.false_eq_true]
+  refine rfl
+
+theorem testEQ (x y : BitVec 32) :
+    (conditionHolds 0#4 (addWithCarry x (~~~y) true).2 = true) = (x.toNat = y.toNat) := by
+  simp only [sub_flags32,cond_eq_mk,decide_eq_true_eq]
+  refine propext ⟨congrArg BitVec.toNat,BitVec.eq_of_toNat_eq⟩
+
+theorem testNE (x y : BitVec 32) :
+    (conditionHolds 1#4 (addWithCarry x (~~~y) true).2 = true) = (x.toNat ≠ y.toNat) := by
+  simp only [sub_flags32,cond_ne_mk,decide_eq_false_iff_not]
+  refine propext ⟨fun ne eq ↦ ne (BitVec.eq_of_toNat_eq eq),fun ne eq ↦ ne (congrArg BitVec.toNat eq)⟩
+
+theorem testAge (x : BitVec 32) :
+    (conditionHolds 3#4 (addWithCarry x (~~~5#32) true).2 = true) = (x.toNat < 5) := by
+  have cc : ∀ flags : Flags, conditionHolds 3#4 flags = !flags.c := fun _ ↦ rfl
+  simp only [cc,Bool.not_eq_true',sub_flags32,decide_eq_false_iff_not,BitVec.reduceToNat]
+  refine propext ⟨Nat.lt_of_not_ge,Nat.not_le_of_lt⟩
+
+theorem modeLoaded {m : Mem} {p : BitVec 64} {g}
+    (ptr : p.toNat = 268443648 + 16*g) :
+    (((read32 m p).setWidth 64).setWidth 32).toNat = slotMode m g := by
+  simp only [slotMode,← eq_ofNat_of_toNat ptr,BitVec.toNat_setWidth]
+  omega
+
+theorem readField {m : Mem} {p : BitVec 64} {g off}
+    (ptr : p.toNat = 268443648 + 16*g + off) : read32 m p = field m g off := by
+  simp only [field,← eq_ofNat_of_toNat ptr]
+
+def atCount : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep,tm]).Nodup → serviceStart s tm →
+    prefixRun ep n (ls ++ [ep,tm]) ws s tr t → t.pc = pcAt 284 →
+    ∀ g, g < 43064 → isConn tr g = true → valid (slot t.mem g) (story tr g) 1
+
+theorem init4 {g tr m} {p : BitVec 64} (hg : g < 43064) (addr : p.toNat = 268443648 + 16*g + 4)
+    (v : blank tr g ∧ slotMode m g = 1) :
+    blank tr g ∧ slotMode (write32 m p 0) g = 1 ∧ field (write32 m p 0) g 4 = 0 :=
+  ⟨v.1,(congrArg BitVec.toNat (read32_write32_off m p 0 _ (by omega) (by omega) (by omega))).trans v.2,
+    read32_write32_at _ _ _ _ addr⟩
+
+theorem init8 {g tr m} {p : BitVec 64} (hg : g < 43064) (addr : p.toNat = 268443648 + 16*g + 8)
+    (v : blank tr g ∧ slotMode m g = 1 ∧ field m g 4 = 0) :
+    blank tr g ∧ slotMode (write32 m p 0) g = 1 ∧ field (write32 m p 0) g 4 = 0 := by
+  have mode : slotMode (write32 m p 0) g = slotMode m g :=
+    congrArg BitVec.toNat (read32_write32_off m p 0 _ (by omega) (by omega) (by omega))
+  have parser : field (write32 m p 0) g 4 = field m g 4 :=
+    read32_write32_off m p 0 _ (by omega) (by omega) (by omega)
+  refine ⟨v.1,mode.trans v.2.1,parser.trans v.2.2⟩
+
+theorem init12 {g tr m} {p : BitVec 64} (hg : g < 43064) (addr : p.toNat = 268443648 + 16*g + 12)
+    (v : blank tr g ∧ slotMode m g = 1 ∧ field m g 4 = 0) :
+    valid (slot (write32 m p 0) g) (story tr g) 0 := by
+  have mode : slotMode (write32 m p 0) g = slotMode m g :=
+    congrArg BitVec.toNat (read32_write32_off m p 0 _ (by omega) (by omega) (by omega))
+  have parser : field (write32 m p 0) g 4 = field m g 4 :=
+    read32_write32_off m p 0 _ (by omega) (by omega) (by omega)
+  have age' : field (write32 m p 0) g 12 = 0 := read32_write32_at _ _ _ _ addr
+  have ⟨⟨empty,z,no,open'⟩,one,start'⟩ := v
+  simp only [slot,story,mode,parser,age',empty,z,no,open',one,start']
+  refine .inl ⟨⟨rfl,rfl,by decide +kernel,rfl,rfl,rfl⟩,rfl⟩
+
+theorem snapshotFrom (history : atCount) : servingSnapshot := by
+  refine fun ls ep tm n ws s tr t nd setup run' pc ↦ ?_
+  have ⟨before,sec,last,same,effects⟩ := countClock_proof ls ep tm n ws s tr t nd setup.1 run' pc
+  have here := locate (atBook ls ep tm n ws s tr t nd setup.1 run').1 pc (by omega)
+  simp only [book284] at here
+  have small := here.1.2.2.1
+  have ok := history ls ep tm n ws s tr t nd setup run' pc
+  have live : ∀ f, f ∈ clients ls ep tm tr → isConn tr f = true :=
+    fun _ mem ↦ (List.mem_filter.mp mem).2
+  have pages := pagesOf (s := t) small live (fun f mem ↦ ok f (small _ mem) (live _ mem))
+  have eq : modeClients t (clients ls ep tm tr) = (clients ls ep tm before).filter (served before) := by
+    refine pages.trans ?_
+    simp only [same]
+    refine List.filter_congr fun f mem ↦ (effects f mem).2.1
+  have done := (countLive_proof ls ep tm n ws s tr t nd setup.1 run' pc).2.2
+  refine ⟨before,sec,last,same,fun f mem ↦ ?_,eq,done.1,fun k u log ret ↦ ?_⟩
+  · have now : f ∈ clients ls ep tm tr := by simp only [same]; refine mem
+    have v := ok _ (small _ now) (live _ now)
+    have ⟨age',page,bytes⟩ := effects f mem
+    have iff := validPage v (live _ now)
+    simp only [page] at iff
+    refine ⟨fun one ↦ ?_,iff⟩
+    have w := validWaiting v one
+    refine ⟨?_,w⟩
+    simp only [waitingAt,verdictOf,age',bytes] at w
+    refine ⟨w.1,w.2.1,w.2.2.1,Nat.succ.inj w.2.2.2⟩
+  · have ⟨mapped',next,stack,regs,result⟩ := done.2 k u log ret
+    refine ⟨mapped',next,stack,regs,result.trans (congrArg List.length eq)⟩
+def phaseAt137 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → valid (slot s.mem g) (story tr g) 0
+def phaseAt164 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → valid (slot s.mem g) (story tr g) 0 ∧ ((s.getX 10#5).toNat = g → ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g)
+def phaseAt167 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → valid (slot s.mem g) (story tr g) 0 ∧ ((s.getX 28#5).toNat = g → ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g)
+def phaseAt172 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g ∧ readResult (slot s.mem g) (story tr g) tr g s.mem (s.getX 0#5) ((s.getX 0#5 + 11#64).setWidth 32 = 0#32) (slotMode s.mem g ≠ 2))
+def phaseAt173 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g ∧ readResult (slot s.mem g) (story tr g) tr g s.mem (s.getX 0#5) ((s.getX 9#5).setWidth 32 = 0#32) (slotMode s.mem g ≠ 2))
+def phaseAt174 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → readResult (slot s.mem g) (story tr g) tr g s.mem (s.getX 0#5) ((s.getX 9#5).setWidth 32 = 0#32) (¬ conditionHolds 0#4 s.nzcv = true))
+def phaseAt175 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → readResult (slot s.mem g) (story tr g) tr g s.mem (s.getX 0#5) ((s.getX 9#5).setWidth 32 = 0#32) (True))
+def phaseAt176 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → readResult (slot s.mem g) (story tr g) tr g s.mem (s.getX 0#5) (conditionHolds 0#4 s.nzcv = true) (True))
+def phaseAt177 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → readResult (slot s.mem g) (story tr g) tr g s.mem (s.getX 0#5) (False) (True))
+def phaseAt179 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → incoming (slot s.mem g) (story tr g) tr g s.mem (s.getX 0#5).toNat)
+def phaseAt180 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → incoming (slot s.mem g) (story tr g) tr g s.mem (s.getX 3#5).toNat)
+def phaseAt184 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ ((field s.mem g 8).toNat = verdict (story tr g).1))
+def phaseAt187 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (((s.getX 13#5).setWidth 32).toNat = verdict (story tr g).1))
+def phaseAt188 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (((s.getX 13#5).setWidth 32).toNat = verdict (story tr g).1 ∧ (conditionHolds 0#4 s.nzcv = true → verdict (story tr g).1 = pending)))
+def phaseAt190 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (¬ conditionHolds 1#4 s.nzcv = true → verdict (story tr g).1 = serve))
+def phaseAt191 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (verdict (story tr g).1 = serve))
+def phaseAt192 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ ((((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (verdict (story tr g).1 = serve)))
+def phaseAt194 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 449 ∧ ((((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (verdict (story tr g).1 = serve)))
+def phaseAt199 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → (s.getX 0#5).toNat = (s.getX 2#5).toNat → activePage (story tr g) = true)
+def phaseAt200 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → ¬ conditionHolds 1#4 s.nzcv = true → activePage (story tr g) = true)
+def phaseAt201 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → activePage (story tr g) = true)
+def phaseAt204 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → ((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0
+def phaseAt207 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0)
+def phaseAt209 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 101 ∧ (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0)
+def phaseAt215 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → (s.getX 9#5).setWidth 32 = 0#32 → valid (slot s.mem g) (story tr g) 0)
+def phaseAt216 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → conditionHolds 0#4 s.nzcv = true → valid (slot s.mem g) (story tr g) 0)
+def phaseAt236 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → ((s.getX 0#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0
+def phaseAt245 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → ((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0
+def phaseAt254 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 14#5).toNat = g → blank tr g)
+def phaseAt256 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 14#5).toNat = g → blank tr g ∧ slotMode s.mem g = 1)
+def phaseAt257 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 14#5).toNat = g → blank tr g ∧ slotMode s.mem g = 1 ∧ field s.mem g 4 = 0#32)
+def phaseAt281 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → valid (slot s.mem g) (story tr g) 1
+def phaseAt291 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)
+def phaseAt292 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat) ∧ (conditionHolds 0#4 s.nzcv = true → (s.getX 15#5).toNat = (s.getX 25#5).toNat)
+def phaseAt295 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat) ∧ (s.getX 16#5).toNat = (s.getX 15#5).toNat
+def phaseAt296 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1)
+def phaseAt297 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g)
+def phaseAt298 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g ∧ ((conditionHolds 0#4 s.nzcv = true) = (slotMode s.mem g = 2)))
+def phaseAt299 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g ∧ slotMode s.mem g ≠ 2)
+def phaseAt300 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 1 ∧ ¬ conditionHolds 1#4 s.nzcv = true)
+def phaseAt301 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 1)
+def phaseAt303 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 1 ∧ (s.getX 14#5).toNat = (field s.mem g 12).toNat + 0)
+def phaseAt304 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 1 ∧ (s.getX 14#5).toNat = (field s.mem g 12).toNat + 1)
+def phaseAt305 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → ((s.getX 14#5).setWidth 32).toNat < 5 → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat))
+def phaseAt306 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → conditionHolds 3#4 s.nzcv = true → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat))
+def phaseAt307 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → ((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)
+def phaseAt308 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 2)
+def phaseAt309 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (s.getX 0#5).toNat = (s.getX 16#5).toNat ∧ ((((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 2))
+def phaseAt311 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (s.getX 0#5).toNat = (s.getX 16#5).toNat ∧ (s.getX 2#5).toNat = 47 ∧ ((((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 2))
+def phaseAt316 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → (s.getX 0#5).toNat = (s.getX 2#5).toNat → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat))
+def phaseAt317 (g : Nat) (tr : Trace) (s : State) : Prop := isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → conditionHolds 0#4 s.nzcv = true → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat))
+def historyAt (g : Nat) (tr : Trace) (i : Nat) (s : State) : Prop :=
+  let k := i - 137
+  let page := [[phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137],
+    [phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt164, phaseAt164, phaseAt164, phaseAt167, phaseAt167],
+    [phaseAt167, phaseAt167, phaseAt167, phaseAt172, phaseAt173, phaseAt174, phaseAt175, phaseAt176, phaseAt177, phaseAt177, phaseAt179, phaseAt180, phaseAt180, phaseAt180, phaseAt180, phaseAt184],
+    [phaseAt184, phaseAt184, phaseAt187, phaseAt188, phaseAt187, phaseAt190, phaseAt191, phaseAt192, phaseAt192, phaseAt194, phaseAt194, phaseAt194, phaseAt194, phaseAt194, phaseAt199, phaseAt200],
+    [phaseAt201, phaseAt201, phaseAt137, phaseAt204, phaseAt204, phaseAt204, phaseAt207, phaseAt207, phaseAt209, phaseAt209, phaseAt209, phaseAt209, phaseAt209, phaseAt204, phaseAt215, phaseAt216],
+    [phaseAt204, phaseAt204, phaseAt204, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137],
+    [phaseAt137, phaseAt137, phaseAt137, phaseAt236, phaseAt236, phaseAt236, phaseAt236, phaseAt236, phaseAt236, phaseAt236, phaseAt236, phaseAt236, phaseAt245, phaseAt245, phaseAt245, phaseAt245],
+    [phaseAt245, phaseAt245, phaseAt245, phaseAt245, phaseAt245, phaseAt254, phaseAt254, phaseAt256, phaseAt257, phaseAt257, phaseAt257, phaseAt257, phaseAt137, phaseAt137, phaseAt137, phaseAt137],
+    [phaseAt137, phaseAt137, phaseAt236, phaseAt236, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137, phaseAt137],
+    [phaseAt281, phaseAt281, phaseAt281, phaseAt281, phaseAt281, phaseAt281, phaseAt281, phaseAt281, phaseAt281, phaseAt281, phaseAt291, phaseAt292, phaseAt291, phaseAt291, phaseAt295, phaseAt296],
+    [phaseAt297, phaseAt298, phaseAt299, phaseAt300, phaseAt301, phaseAt301, phaseAt303, phaseAt304, phaseAt305, phaseAt306, phaseAt307, phaseAt308, phaseAt309, phaseAt309, phaseAt311, phaseAt311],
+    [phaseAt311, phaseAt311, phaseAt311, phaseAt316, phaseAt317, phaseAt307, phaseAt307, phaseAt307, phaseAt291, phaseAt291, phaseAt291]].getD (k / 16) []
+  page.getD (k % 16) (fun _ _ _ => False) g tr s
+theorem claim137 (g tr s) : historyAt g tr 137 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim138 (g tr s) : historyAt g tr 138 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim139 (g tr s) : historyAt g tr 139 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim140 (g tr s) : historyAt g tr 140 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim141 (g tr s) : historyAt g tr 141 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim142 (g tr s) : historyAt g tr 142 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim143 (g tr s) : historyAt g tr 143 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim144 (g tr s) : historyAt g tr 144 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim145 (g tr s) : historyAt g tr 145 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim146 (g tr s) : historyAt g tr 146 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim147 (g tr s) : historyAt g tr 147 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim148 (g tr s) : historyAt g tr 148 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim149 (g tr s) : historyAt g tr 149 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim150 (g tr s) : historyAt g tr 150 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim151 (g tr s) : historyAt g tr 151 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim152 (g tr s) : historyAt g tr 152 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim153 (g tr s) : historyAt g tr 153 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim154 (g tr s) : historyAt g tr 154 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim155 (g tr s) : historyAt g tr 155 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim156 (g tr s) : historyAt g tr 156 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim157 (g tr s) : historyAt g tr 157 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim158 (g tr s) : historyAt g tr 158 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim159 (g tr s) : historyAt g tr 159 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim160 (g tr s) : historyAt g tr 160 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim161 (g tr s) : historyAt g tr 161 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim162 (g tr s) : historyAt g tr 162 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim163 (g tr s) : historyAt g tr 163 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim164 (g tr s) : historyAt g tr 164 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0 ∧ ((s.getX 10#5).toNat = g → ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g)) := rfl
+theorem claim165 (g tr s) : historyAt g tr 165 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0 ∧ ((s.getX 10#5).toNat = g → ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g)) := rfl
+theorem claim166 (g tr s) : historyAt g tr 166 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0 ∧ ((s.getX 10#5).toNat = g → ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g)) := rfl
+theorem claim167 (g tr s) : historyAt g tr 167 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0 ∧ ((s.getX 28#5).toNat = g → ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g)) := rfl
+theorem claim168 (g tr s) : historyAt g tr 168 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0 ∧ ((s.getX 28#5).toNat = g → ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g)) := rfl
+theorem claim169 (g tr s) : historyAt g tr 169 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0 ∧ ((s.getX 28#5).toNat = g → ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g)) := rfl
+theorem claim170 (g tr s) : historyAt g tr 170 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0 ∧ ((s.getX 28#5).toNat = g → ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g)) := rfl
+theorem claim171 (g tr s) : historyAt g tr 171 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0 ∧ ((s.getX 28#5).toNat = g → ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g)) := rfl
+theorem claim172 (g tr s) : historyAt g tr 172 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g ∧ readResult (slot s.mem g) (story tr g) tr g s.mem (s.getX 0#5) ((s.getX 0#5 + 11#64).setWidth 32 = 0#32) (slotMode s.mem g ≠ 2))) := rfl
+theorem claim173 (g tr s) : historyAt g tr 173 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g ∧ readResult (slot s.mem g) (story tr g) tr g s.mem (s.getX 0#5) ((s.getX 9#5).setWidth 32 = 0#32) (slotMode s.mem g ≠ 2))) := rfl
+theorem claim174 (g tr s) : historyAt g tr 174 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → readResult (slot s.mem g) (story tr g) tr g s.mem (s.getX 0#5) ((s.getX 9#5).setWidth 32 = 0#32) (¬ conditionHolds 0#4 s.nzcv = true))) := rfl
+theorem claim175 (g tr s) : historyAt g tr 175 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → readResult (slot s.mem g) (story tr g) tr g s.mem (s.getX 0#5) ((s.getX 9#5).setWidth 32 = 0#32) (True))) := rfl
+theorem claim176 (g tr s) : historyAt g tr 176 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → readResult (slot s.mem g) (story tr g) tr g s.mem (s.getX 0#5) (conditionHolds 0#4 s.nzcv = true) (True))) := rfl
+theorem claim177 (g tr s) : historyAt g tr 177 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → readResult (slot s.mem g) (story tr g) tr g s.mem (s.getX 0#5) (False) (True))) := rfl
+theorem claim178 (g tr s) : historyAt g tr 178 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → readResult (slot s.mem g) (story tr g) tr g s.mem (s.getX 0#5) (False) (True))) := rfl
+theorem claim179 (g tr s) : historyAt g tr 179 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → incoming (slot s.mem g) (story tr g) tr g s.mem (s.getX 0#5).toNat)) := rfl
+theorem claim180 (g tr s) : historyAt g tr 180 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → incoming (slot s.mem g) (story tr g) tr g s.mem (s.getX 3#5).toNat)) := rfl
+theorem claim181 (g tr s) : historyAt g tr 181 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → incoming (slot s.mem g) (story tr g) tr g s.mem (s.getX 3#5).toNat)) := rfl
+theorem claim182 (g tr s) : historyAt g tr 182 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → incoming (slot s.mem g) (story tr g) tr g s.mem (s.getX 3#5).toNat)) := rfl
+theorem claim183 (g tr s) : historyAt g tr 183 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → incoming (slot s.mem g) (story tr g) tr g s.mem (s.getX 3#5).toNat)) := rfl
+theorem claim184 (g tr s) : historyAt g tr 184 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ ((field s.mem g 8).toNat = verdict (story tr g).1))) := rfl
+theorem claim185 (g tr s) : historyAt g tr 185 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ ((field s.mem g 8).toNat = verdict (story tr g).1))) := rfl
+theorem claim186 (g tr s) : historyAt g tr 186 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ ((field s.mem g 8).toNat = verdict (story tr g).1))) := rfl
+theorem claim187 (g tr s) : historyAt g tr 187 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (((s.getX 13#5).setWidth 32).toNat = verdict (story tr g).1))) := rfl
+theorem claim188 (g tr s) : historyAt g tr 188 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (((s.getX 13#5).setWidth 32).toNat = verdict (story tr g).1 ∧ (conditionHolds 0#4 s.nzcv = true → verdict (story tr g).1 = pending)))) := rfl
+theorem claim189 (g tr s) : historyAt g tr 189 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (((s.getX 13#5).setWidth 32).toNat = verdict (story tr g).1))) := rfl
+theorem claim190 (g tr s) : historyAt g tr 190 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (¬ conditionHolds 1#4 s.nzcv = true → verdict (story tr g).1 = serve))) := rfl
+theorem claim191 (g tr s) : historyAt g tr 191 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (verdict (story tr g).1 = serve))) := rfl
+theorem claim192 (g tr s) : historyAt g tr 192 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ ((((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (verdict (story tr g).1 = serve)))) := rfl
+theorem claim193 (g tr s) : historyAt g tr 193 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ ((((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (verdict (story tr g).1 = serve)))) := rfl
+theorem claim194 (g tr s) : historyAt g tr 194 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 449 ∧ ((((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (verdict (story tr g).1 = serve)))) := rfl
+theorem claim195 (g tr s) : historyAt g tr 195 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 449 ∧ ((((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (verdict (story tr g).1 = serve)))) := rfl
+theorem claim196 (g tr s) : historyAt g tr 196 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 449 ∧ ((((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (verdict (story tr g).1 = serve)))) := rfl
+theorem claim197 (g tr s) : historyAt g tr 197 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 449 ∧ ((((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (verdict (story tr g).1 = serve)))) := rfl
+theorem claim198 (g tr s) : historyAt g tr 198 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 449 ∧ ((((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → reading (slot s.mem g) (story tr g) 0 ∧ (verdict (story tr g).1 = serve)))) := rfl
+theorem claim199 (g tr s) : historyAt g tr 199 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → (s.getX 0#5).toNat = (s.getX 2#5).toNat → activePage (story tr g) = true)) := rfl
+theorem claim200 (g tr s) : historyAt g tr 200 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → ¬ conditionHolds 1#4 s.nzcv = true → activePage (story tr g) = true)) := rfl
+theorem claim201 (g tr s) : historyAt g tr 201 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → activePage (story tr g) = true)) := rfl
+theorem claim202 (g tr s) : historyAt g tr 202 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → activePage (story tr g) = true)) := rfl
+theorem claim203 (g tr s) : historyAt g tr 203 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim204 (g tr s) : historyAt g tr 204 s = (isConn tr g = true → ((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim205 (g tr s) : historyAt g tr 205 s = (isConn tr g = true → ((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim206 (g tr s) : historyAt g tr 206 s = (isConn tr g = true → ((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim207 (g tr s) : historyAt g tr 207 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0)) := rfl
+theorem claim208 (g tr s) : historyAt g tr 208 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0)) := rfl
+theorem claim209 (g tr s) : historyAt g tr 209 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 101 ∧ (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0)) := rfl
+theorem claim210 (g tr s) : historyAt g tr 210 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 101 ∧ (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0)) := rfl
+theorem claim211 (g tr s) : historyAt g tr 211 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 101 ∧ (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0)) := rfl
+theorem claim212 (g tr s) : historyAt g tr 212 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 101 ∧ (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0)) := rfl
+theorem claim213 (g tr s) : historyAt g tr 213 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 101 ∧ (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0)) := rfl
+theorem claim214 (g tr s) : historyAt g tr 214 s = (isConn tr g = true → ((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim215 (g tr s) : historyAt g tr 215 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → (s.getX 9#5).setWidth 32 = 0#32 → valid (slot s.mem g) (story tr g) 0)) := rfl
+theorem claim216 (g tr s) : historyAt g tr 216 s = (isConn tr g = true → (((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 28#5).toNat = g → conditionHolds 0#4 s.nzcv = true → valid (slot s.mem g) (story tr g) 0)) := rfl
+theorem claim217 (g tr s) : historyAt g tr 217 s = (isConn tr g = true → ((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim218 (g tr s) : historyAt g tr 218 s = (isConn tr g = true → ((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim219 (g tr s) : historyAt g tr 219 s = (isConn tr g = true → ((s.getX 28#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim220 (g tr s) : historyAt g tr 220 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim221 (g tr s) : historyAt g tr 221 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim222 (g tr s) : historyAt g tr 222 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim223 (g tr s) : historyAt g tr 223 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim224 (g tr s) : historyAt g tr 224 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim225 (g tr s) : historyAt g tr 225 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim226 (g tr s) : historyAt g tr 226 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim227 (g tr s) : historyAt g tr 227 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim228 (g tr s) : historyAt g tr 228 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim229 (g tr s) : historyAt g tr 229 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim230 (g tr s) : historyAt g tr 230 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim231 (g tr s) : historyAt g tr 231 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim232 (g tr s) : historyAt g tr 232 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim233 (g tr s) : historyAt g tr 233 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim234 (g tr s) : historyAt g tr 234 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim235 (g tr s) : historyAt g tr 235 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim236 (g tr s) : historyAt g tr 236 s = (isConn tr g = true → ((s.getX 0#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim237 (g tr s) : historyAt g tr 237 s = (isConn tr g = true → ((s.getX 0#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim238 (g tr s) : historyAt g tr 238 s = (isConn tr g = true → ((s.getX 0#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim239 (g tr s) : historyAt g tr 239 s = (isConn tr g = true → ((s.getX 0#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim240 (g tr s) : historyAt g tr 240 s = (isConn tr g = true → ((s.getX 0#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim241 (g tr s) : historyAt g tr 241 s = (isConn tr g = true → ((s.getX 0#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim242 (g tr s) : historyAt g tr 242 s = (isConn tr g = true → ((s.getX 0#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim243 (g tr s) : historyAt g tr 243 s = (isConn tr g = true → ((s.getX 0#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim244 (g tr s) : historyAt g tr 244 s = (isConn tr g = true → ((s.getX 0#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim245 (g tr s) : historyAt g tr 245 s = (isConn tr g = true → ((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim246 (g tr s) : historyAt g tr 246 s = (isConn tr g = true → ((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim247 (g tr s) : historyAt g tr 247 s = (isConn tr g = true → ((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim248 (g tr s) : historyAt g tr 248 s = (isConn tr g = true → ((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim249 (g tr s) : historyAt g tr 249 s = (isConn tr g = true → ((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim250 (g tr s) : historyAt g tr 250 s = (isConn tr g = true → ((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim251 (g tr s) : historyAt g tr 251 s = (isConn tr g = true → ((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim252 (g tr s) : historyAt g tr 252 s = (isConn tr g = true → ((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim253 (g tr s) : historyAt g tr 253 s = (isConn tr g = true → ((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim254 (g tr s) : historyAt g tr 254 s = (isConn tr g = true → (((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 14#5).toNat = g → blank tr g)) := rfl
+theorem claim255 (g tr s) : historyAt g tr 255 s = (isConn tr g = true → (((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 14#5).toNat = g → blank tr g)) := rfl
+theorem claim256 (g tr s) : historyAt g tr 256 s = (isConn tr g = true → (((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 14#5).toNat = g → blank tr g ∧ slotMode s.mem g = 1)) := rfl
+theorem claim257 (g tr s) : historyAt g tr 257 s = (isConn tr g = true → (((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 14#5).toNat = g → blank tr g ∧ slotMode s.mem g = 1 ∧ field s.mem g 4 = 0#32)) := rfl
+theorem claim258 (g tr s) : historyAt g tr 258 s = (isConn tr g = true → (((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 14#5).toNat = g → blank tr g ∧ slotMode s.mem g = 1 ∧ field s.mem g 4 = 0#32)) := rfl
+theorem claim259 (g tr s) : historyAt g tr 259 s = (isConn tr g = true → (((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 14#5).toNat = g → blank tr g ∧ slotMode s.mem g = 1 ∧ field s.mem g 4 = 0#32)) := rfl
+theorem claim260 (g tr s) : historyAt g tr 260 s = (isConn tr g = true → (((s.getX 14#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) ∧ ((s.getX 14#5).toNat = g → blank tr g ∧ slotMode s.mem g = 1 ∧ field s.mem g 4 = 0#32)) := rfl
+theorem claim261 (g tr s) : historyAt g tr 261 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim262 (g tr s) : historyAt g tr 262 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim263 (g tr s) : historyAt g tr 263 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim264 (g tr s) : historyAt g tr 264 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim265 (g tr s) : historyAt g tr 265 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim266 (g tr s) : historyAt g tr 266 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim267 (g tr s) : historyAt g tr 267 s = (isConn tr g = true → ((s.getX 0#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim268 (g tr s) : historyAt g tr 268 s = (isConn tr g = true → ((s.getX 0#5).toNat = g → False) → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim269 (g tr s) : historyAt g tr 269 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim270 (g tr s) : historyAt g tr 270 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim271 (g tr s) : historyAt g tr 271 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim272 (g tr s) : historyAt g tr 272 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim273 (g tr s) : historyAt g tr 273 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim274 (g tr s) : historyAt g tr 274 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim275 (g tr s) : historyAt g tr 275 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim276 (g tr s) : historyAt g tr 276 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim277 (g tr s) : historyAt g tr 277 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim278 (g tr s) : historyAt g tr 278 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim279 (g tr s) : historyAt g tr 279 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim280 (g tr s) : historyAt g tr 280 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 0) := rfl
+theorem claim281 (g tr s) : historyAt g tr 281 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 1) := rfl
+theorem claim282 (g tr s) : historyAt g tr 282 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 1) := rfl
+theorem claim283 (g tr s) : historyAt g tr 283 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 1) := rfl
+theorem claim284 (g tr s) : historyAt g tr 284 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 1) := rfl
+theorem claim285 (g tr s) : historyAt g tr 285 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 1) := rfl
+theorem claim286 (g tr s) : historyAt g tr 286 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 1) := rfl
+theorem claim287 (g tr s) : historyAt g tr 287 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 1) := rfl
+theorem claim288 (g tr s) : historyAt g tr 288 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 1) := rfl
+theorem claim289 (g tr s) : historyAt g tr 289 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 1) := rfl
+theorem claim290 (g tr s) : historyAt g tr 290 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) 1) := rfl
+theorem claim291 (g tr s) : historyAt g tr 291 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) := rfl
+theorem claim292 (g tr s) : historyAt g tr 292 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat) ∧ (conditionHolds 0#4 s.nzcv = true → (s.getX 15#5).toNat = (s.getX 25#5).toNat)) := rfl
+theorem claim293 (g tr s) : historyAt g tr 293 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) := rfl
+theorem claim294 (g tr s) : historyAt g tr 294 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) := rfl
+theorem claim295 (g tr s) : historyAt g tr 295 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat) ∧ (s.getX 16#5).toNat = (s.getX 15#5).toNat) := rfl
+theorem claim296 (g tr s) : historyAt g tr 296 s = (isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1)) := rfl
+theorem claim297 (g tr s) : historyAt g tr 297 s = (isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g)) := rfl
+theorem claim298 (g tr s) : historyAt g tr 298 s = (isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g ∧ ((conditionHolds 0#4 s.nzcv = true) = (slotMode s.mem g = 2)))) := rfl
+theorem claim299 (g tr s) : historyAt g tr 299 s = (isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ ((s.getX 13#5).setWidth 32).toNat = slotMode s.mem g ∧ slotMode s.mem g ≠ 2)) := rfl
+theorem claim300 (g tr s) : historyAt g tr 300 s = (isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 1 ∧ ¬ conditionHolds 1#4 s.nzcv = true)) := rfl
+theorem claim301 (g tr s) : historyAt g tr 301 s = (isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 1)) := rfl
+theorem claim302 (g tr s) : historyAt g tr 302 s = (isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 1)) := rfl
+theorem claim303 (g tr s) : historyAt g tr 303 s = (isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 1 ∧ (s.getX 14#5).toNat = (field s.mem g 12).toNat + 0)) := rfl
+theorem claim304 (g tr s) : historyAt g tr 304 s = (isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 1 ∧ (s.getX 14#5).toNat = (field s.mem g 12).toNat + 1)) := rfl
+theorem claim305 (g tr s) : historyAt g tr 305 s = (isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → ((s.getX 14#5).setWidth 32).toNat < 5 → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat))) := rfl
+theorem claim306 (g tr s) : historyAt g tr 306 s = (isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → conditionHolds 3#4 s.nzcv = true → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat))) := rfl
+theorem claim307 (g tr s) : historyAt g tr 307 s = (isConn tr g = true → ((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) := rfl
+theorem claim308 (g tr s) : historyAt g tr 308 s = (isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 2)) := rfl
+theorem claim309 (g tr s) : historyAt g tr 309 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 16#5).toNat ∧ ((((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 2))) := rfl
+theorem claim310 (g tr s) : historyAt g tr 310 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 16#5).toNat ∧ ((((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 2))) := rfl
+theorem claim311 (g tr s) : historyAt g tr 311 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 16#5).toNat ∧ (s.getX 2#5).toNat = 47 ∧ ((((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 2))) := rfl
+theorem claim312 (g tr s) : historyAt g tr 312 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 16#5).toNat ∧ (s.getX 2#5).toNat = 47 ∧ ((((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 2))) := rfl
+theorem claim313 (g tr s) : historyAt g tr 313 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 16#5).toNat ∧ (s.getX 2#5).toNat = 47 ∧ ((((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 2))) := rfl
+theorem claim314 (g tr s) : historyAt g tr 314 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 16#5).toNat ∧ (s.getX 2#5).toNat = 47 ∧ ((((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 2))) := rfl
+theorem claim315 (g tr s) : historyAt g tr 315 s = (isConn tr g = true → (s.getX 0#5).toNat = (s.getX 16#5).toNat ∧ (s.getX 2#5).toNat = 47 ∧ ((((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → g < (s.getX 15#5).toNat ∧ valid (slot s.mem g) (story tr g) 1 ∧ slotMode s.mem g = 2))) := rfl
+theorem claim316 (g tr s) : historyAt g tr 316 s = (isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → (s.getX 0#5).toNat = (s.getX 2#5).toNat → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat))) := rfl
+theorem claim317 (g tr s) : historyAt g tr 317 s = (isConn tr g = true → (((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) ∧ ((s.getX 16#5).toNat = g → conditionHolds 0#4 s.nzcv = true → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat))) := rfl
+theorem claim318 (g tr s) : historyAt g tr 318 s = (isConn tr g = true → ((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) := rfl
+theorem claim319 (g tr s) : historyAt g tr 319 s = (isConn tr g = true → ((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) := rfl
+theorem claim320 (g tr s) : historyAt g tr 320 s = (isConn tr g = true → ((s.getX 16#5).toNat = g → False) → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) := rfl
+theorem claim321 (g tr s) : historyAt g tr 321 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) := rfl
+theorem claim322 (g tr s) : historyAt g tr 322 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) := rfl
+theorem claim323 (g tr s) : historyAt g tr 323 s = (isConn tr g = true → valid (slot s.mem g) (story tr g) (lagAt g (s.getX 15#5).toNat)) := rfl
+theorem line137 : Line historyAt 137 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim137] at before
+  simp only [book137] at old
+  have ⟨b, top⟩ := old
+  simp only [card137] at inv
+  have True.intro := inv
+  have f : fetch loopEnv s.pc = some 0xaa1303e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x13#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨138,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim138,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line138 : Line historyAt 138 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim138] at before
+  simp only [book138] at old
+  have ⟨b, top⟩ := old
+  simp only [card138] at inv
+  have True.intro := inv
+  have f : fetch loopEnv s.pc = some 0xaa1b03e1 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1b#5 0x00#6 0x1f#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨139,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim139,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line139 : Line historyAt 139 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim139] at before
+  simp only [book139] at old
+  have ⟨b, top⟩ := old
+  simp only [card139] at inv
+  have True.intro := inv
+  have f : fetch loopEnv s.pc = some 0xd2800802 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0040#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨140,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim140,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line140 : Line historyAt 140 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim140] at before
+  simp only [book140] at old
+  have ⟨b, top⟩ := old
+  simp only [card140] at inv
+  have True.intro := inv
+  have f : fetch loopEnv s.pc = some 0x12800003 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movnW 0#2 0#16 3#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movnW] at h
+  cases h
+  refine ⟨141,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim141,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line141 : Line historyAt 141 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim141] at before
+  simp only [book141] at old
+  have ⟨b, top⟩ := old
+  simp only [card141] at inv
+  have True.intro := inv
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨142,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim142,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line142 : Line historyAt 142 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim142] at before
+  simp only [book142] at old
+  have ⟨b, top⟩ := old
+  simp only [card142] at inv
+  have True.intro := inv
+  have f : fetch loopEnv s.pc = some 0xd2800105 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0008#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨143,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim143,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line143 : Line historyAt 143 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim143] at before
+  simp only [book143] at old
+  have ⟨b, top⟩ := old
+  simp only [card143] at inv
+  have True.intro := inv
+  have f : fetch loopEnv s.pc = some 0xd28002c8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0016#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨144,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim144,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line144 : Line historyAt 144 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim144] at before
+  simp only [book144] at old
+  have ⟨b, top, tag⟩ := old
+  have tag : (s.getX 8).toNat = 22 := tag
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  have frame := replySlot hg shape os
+  refine ⟨145,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [claim145,frame,svcRegs os 2#5 (by decide +kernel),svcRegs os 9#5 (by decide +kernel),svcRegs os 13#5 (by decide +kernel),svcRegs os 14#5 (by decide +kernel),svcRegs os 15#5 (by decide +kernel),svcRegs os 16#5 (by decide +kernel),svcRegs os 28#5 (by decide +kernel)]
+  refine fun after ↦ ?_
+  have c := os.2.1
+  simp only [request,tag] at c
+  have no : ev.acceptedAs g = false := by split at c <;> simp only [Step.acceptedAs,c]
+  have ⟨live',same⟩ := sameStory after no (by split at c <;> simp only [received,c])
+    (by split at c <;> simp only [sent,c]) (by split at c <;> simp only [ended,c])
+    (by split at c <;> simp only [ticked,c])
+  simp only [same]; refine before live'
+theorem line145 : Line historyAt 145 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim145] at before
+  simp only [book145] at old
+  have ⟨b, top⟩ := old
+  simp only [card145] at inv
+  have wait := inv
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨146,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim146,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line146 : Line historyAt 146 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim146] at before
+  simp only [book146] at old
+  have ⟨b, top⟩ := old
+  simp only [card146] at inv
+  have wait := inv
+  have f : fetch loopEnv s.pc = some 0x54fffeed := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff7#19 0xd#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨137,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim137,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine prev
+  have untaken : ¬ conditionHolds 13#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨147,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim147,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line147 : Line historyAt 147 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim147] at before
+  simp only [book147] at old
+  have ⟨b, top⟩ := old
+  simp only [card147] at inv
+  have len := inv
+  have f : fetch loopEnv s.pc = some 0xaa0003f6 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x16#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨148,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim148,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line148 : Line historyAt 148 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim148] at before
+  simp only [book148] at old
+  have ⟨b, top⟩ := old
+  simp only [card148] at inv
+  have batch := inv
+  have f : fetch loopEnv s.pc = some 0xd2800017 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x17#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨149,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim149,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line149 : Line historyAt 149 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim149] at before
+  simp only [book149] at old
+  have ⟨b, top⟩ := old
+  simp only [card149] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb1602ff := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x16#5 0x00#6 0x17#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨150,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim150,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line150 : Line historyAt 150 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim150] at before
+  simp only [book150] at old
+  have ⟨b, top⟩ := old
+  simp only [card150] at inv
+  have ⟨batch, cursor, cmp⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffe60 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff3#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨137,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim137,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine prev
+  have untaken : ¬ conditionHolds 0#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨151,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim151,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line151 : Line historyAt 151 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim151] at before
+  simp only [book151] at old
+  have ⟨b, top⟩ := old
+  simp only [card151] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd37ef6eb := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ubfm 0x3e#6 0x3d#6 0x17#5 0x0b#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have masks : decodeBitMasks true 61#6 62#6 false = some (0xfffffffffffffffc#64, 0xffffffffffffffff#64) := rfl
+  simp only [exec_ubfm, masks, BitVec.reduceToNat, lsl2] at h
+  cases h
+  refine ⟨152,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim152,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line152 : Line historyAt 152 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim152] at before
+  simp only [book152] at old
+  have ⟨b, top⟩ := old
+  simp only [card152] at inv
+  have ⟨batch, cursor, idx⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x9100096b := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x002#12 0x0b#5 0x0b#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨153,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim153,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line153 : Line historyAt 153 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim153] at before
+  simp only [book153] at old
+  have ⟨b, top⟩ := old
+  simp only [card153] at inv
+  have ⟨batch, cursor, idx⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb86b7b6a := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x0b#5 true 0x1b#5 0x0a#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨154,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim154,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line154 : Line historyAt 154 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim154] at before
+  simp only [book154] at old
+  have ⟨b, top⟩ := old
+  simp only [card154] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x910006f7 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x17#5 0x17#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨155,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim155,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line155 : Line historyAt 155 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim155] at before
+  simp only [book155] at old
+  have ⟨b, top⟩ := old
+  simp only [card155] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb14015f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x14#5 0x00#6 0x0a#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨156,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim156,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line156 : Line historyAt 156 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim156] at before
+  simp only [book156] at old
+  have ⟨b, top⟩ := old
+  simp only [card156] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54000e40 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00072#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨270,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim270,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine prev
+  cases h
+  refine ⟨157,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim157,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line157 : Line historyAt 157 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim157] at before
+  simp only [book157] at old
+  have ⟨b, top⟩ := old
+  simp only [card157] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb15014b := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x15#5 0x00#6 0x0a#5 0x0b#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨158,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim158,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line158 : Line historyAt 158 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim158] at before
+  simp only [book158] at old
+  have ⟨b, top⟩ := old
+  simp only [card158] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x7100217f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x008#12 0x0b#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨159,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim159,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line159 : Line historyAt 159 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim159] at before
+  simp only [book159] at old
+  have ⟨b, top⟩ := old
+  simp only [card159] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54000823 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00041#19 0x3#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨224,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim224,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine prev
+  cases h
+  refine ⟨160,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim160,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line160 : Line historyAt 160 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim160] at before
+  simp only [book160] at old
+  have ⟨b, top⟩ := old
+  simp only [card160] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb19015f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x19#5 0x00#6 0x0a#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨161,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim161,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line161 : Line historyAt 161 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim161] at before
+  simp only [book161] at old
+  have ⟨b, top⟩ := old
+  simp only [card161] at inv
+  have ⟨batch, cursor, cmp⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffe82 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff4#19 0x2#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim149,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine prev
+  have untaken : ¬ conditionHolds 2#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨162,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim162,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line162 : Line historyAt 162 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim162] at before
+  simp only [book162] at old
+  have ⟨b, top⟩ := old
+  simp only [card162] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x8b0a134c := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addShift 0x0a#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨163,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim163,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line163 : Line historyAt 163 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim163] at before
+  simp only [book163] at old
+  have ⟨b, top⟩ := old
+  simp only [card163] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb87f698d := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x1f#5 false 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨164,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim164,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev,fun e ↦ modeLoaded (ptr.trans (by simp only [e]))⟩
+theorem line164 : Line historyAt 164 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim164] at before
+  simp only [book164] at old
+  have ⟨b, top, zero⟩ := old
+  simp only [card164] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x710001bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨165,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim165,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line165 : Line historyAt 165 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim165] at before
+  simp only [book165] at old
+  have ⟨b, top, test⟩ := old
+  simp only [card165] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffe00 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff0#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim149,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine prev.1
+  cases h
+  refine ⟨166,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim166,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line166 : Line historyAt 166 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim166] at before
+  simp only [book166] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card166] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa0a03fc := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x0a#5 0x00#6 0x1f#5 0x1c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨167,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim167,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line167 : Line historyAt 167 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim167] at before
+  simp only [book167] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card167] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨168,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim168,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line168 : Line historyAt 168 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim168] at before
+  simp only [book168] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card168] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91400761 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm true 0x001#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨169,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim169,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line169 : Line historyAt 169 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim169] at before
+  simp only [book169] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card169] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2820002 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x1000#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨170,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim170,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line170 : Line historyAt 170 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim170] at before
+  simp only [book170] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card170] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28007e8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x003f#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨171,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim171,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line171 : Line historyAt 171 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim171] at before
+  simp only [book171] at old
+  have ⟨b, top, tag, member⟩ := old
+  have tag : (s.getX 8).toNat = 63 := tag
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  have frame := replySlot hg shape os
+  refine ⟨172,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [claim172,frame,svcRegs os 2#5 (by decide +kernel),svcRegs os 9#5 (by decide +kernel),svcRegs os 13#5 (by decide +kernel),svcRegs os 14#5 (by decide +kernel),svcRegs os 15#5 (by decide +kernel),svcRegs os 16#5 (by decide +kernel),svcRegs os 28#5 (by decide +kernel)]
+  refine fun after ↦ ?_
+  simp only [tail171] at tail
+  have arg : s.getX 0 = s.getX 28#5 := tail
+  have modeEq : slotMode t.mem g = slotMode s.mem g := congrArg Prod.fst frame
+  simp only [modeEq]
+  have ⟨x,bx,_,_,nr,_,ptr',size,_⟩ :=
+    blockAt (start := 167) (n := 4) trail pc (by decide +kernel) (by decide +kernel) readArgs_proof
+  have call : request s = .read (s.getX 28#5).toNat 4096 := by
+    simp only [request,nr,size,arg]; refine rfl
+  have c := os.2.1.trans call
+  have no : ev.acceptedAs g = false := by simp only [Step.acceptedAs,c]
+  have live' := (oldLive after no).1
+  have prev := before live'
+  refine ⟨fun miss ↦ ?_,fun hit ↦ ⟨prev.2 hit,?_⟩⟩
+  · refine readOther after c miss prev.1
+  · simp only [hit] at call
+    refine clientRead os call ?_ live' prev.1
+    have base : s.getX 27 = 268435456#64 := arena
+    simp only [ptr',bx,base]; refine rfl
+theorem line172 : Line historyAt 172 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim172] at before
+  simp only [book172] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card172] at inv
+  have ⟨batch, cursor, client, ptr, read⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91002c09 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x00b#12 0x00#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨173,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim173,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line173 : Line historyAt 173 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim173] at before
+  simp only [book173] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card173] at inv
+  have ⟨batch, cursor, client, ptr, read⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨174,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim174,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ?_⟩
+  have ⟨w,again,parse⟩ := prev.2 e
+  refine ⟨again,fun no ↦ parse (fun two ↦ no (Eq.mpr (testEQ _ 2#32) (w.trans two)))⟩
+theorem line174 : Line historyAt 174 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim174] at before
+  simp only [book174] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card174] at inv
+  have ⟨batch, cursor, client, ptr, read⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54000520 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00029#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨215,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim215,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine ⟨prev.1,fun e ↦ (prev.2 e).1⟩
+  cases h
+  refine ⟨175,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim175,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ⟨(prev.2 e).1,fun _ ↦ (prev.2 e).2 ‹_›⟩⟩
+theorem line175 : Line historyAt 175 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim175] at before
+  simp only [book175] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card175] at inv
+  have ⟨batch, cursor, client, ptr, read⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x7100013f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨176,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim176,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ?_⟩
+  refine ⟨fun h ↦ (prev.2 e).1 ?_,(prev.2 e).2⟩
+  refine BitVec.eq_of_toNat_eq (Eq.mp (testEQ _ 0#32) h)
+theorem line176 : Line historyAt 176 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim176] at before
+  simp only [book176] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card176] at inv
+  have ⟨batch, cursor, client, ptr, read⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffca0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffe5#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim149,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine (Decidable.em ((s.getX 28#5).toNat = g)).elim (fun e ↦ ?_) prev.1
+    refine (prev.2 e).1 ‹_›
+  cases h
+  refine ⟨177,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim177,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ⟨fun h ↦ False.elim h,(prev.2 e).2⟩⟩
+theorem line177 : Line historyAt 177 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim177] at before
+  simp only [book177] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card177] at inv
+  have ⟨batch, cursor, client, ptr, read⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨178,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim178,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line178 : Line historyAt 178 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim178] at before
+  simp only [book178] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card178] at inv
+  have ⟨batch, cursor, client, ptr, read⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x540004ed := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00027#19 0xd#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨217,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim217,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine prev.1
+  have untaken : ¬ conditionHolds 13#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨179,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim179,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ (prev.2 e).2 True.intro (read untaken).1 (read untaken).2⟩
+theorem line179 : Line historyAt 179 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim179] at before
+  simp only [book179] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card179] at inv
+  have ⟨batch, cursor, client, ptr, nonempty, len⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa0003e3 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨180,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim180,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line180 : Line historyAt 180 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim180] at before
+  simp only [book180] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card180] at inv
+  have ⟨batch, cursor, client, ptr, nonempty, len⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91001180 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x004#12 0x0c#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨181,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim181,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line181 : Line historyAt 181 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim181] at before
+  simp only [book181] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card181] at inv
+  have ⟨batch, cursor, client, ptr, nonempty, len, st⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91002181 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x008#12 0x0c#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨182,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim182,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line182 : Line historyAt 182 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim182] at before
+  simp only [book182] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card182] at inv
+  have ⟨batch, cursor, client, ptr, nonempty, len, st, val⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91400762 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm true 0x001#12 0x1b#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨183,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim183,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line183 : Line historyAt 183 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim183] at before
+  simp only [book183] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card183] at inv
+  have ⟨batch, cursor, client, ptr, nonempty, len, st, val, buf⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x94000090 := by simp only [pc]; decide +kernel
+  refine hopBL f rfl (by decide +kernel) (fun t call ↦ ?_)
+  have ⟨_,ret,_,_,fd,_,_,frame⟩ := parseReturn pc sp lit client len st val buf call
+  refine ⟨184,by decide +kernel,ret,?_⟩
+  have ⟨ls,ep,tm,n,ws,o,nd,start',run'⟩ := past
+  have done := parseTransfer_proof ep n _ ws o tr s start'.1.1 run' pc
+  simp only [boundary,bodyRun,pc] at call
+  have ⟨k,log,r⟩ := call
+  have ⟨_,_,_,_,parser,code,rest⟩ := done.2 k t log r
+  have ⟨age',other⟩ := rest g hg
+  simp only [claim184,fd]
+  refine fun live' ↦ ⟨fun miss ↦ ?_,fun hit ↦ ?_⟩
+  · have keep := other (fun e ↦ miss e.symm)
+    simp only [slot,age',keep,frame g hg]
+    refine (before live').1 miss
+  · have ⟨one,young,ageEq,clean',feed',_⟩ := (before live').2 hit
+    have eq : (s.xn 28).toNat = g := hit
+    simp only [eq] at parser code
+    have state := feed' s rfl
+    refine ⟨⟨(frame _ hg).trans one,parser.trans state.symm,?_,?_,clean'⟩,code.trans (congrArg verdict state.symm)⟩
+    · simp only [slot,age']; refine young
+    · simp only [slot,age']; refine ageEq
+theorem line184 : Line historyAt 184 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim184] at before
+  simp only [book184] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card184] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x8b1c134c := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addShift 0x1c#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨185,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim185,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line185 : Line historyAt 185 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim185] at before
+  simp only [book185] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card185] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨186,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim186,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line186 : Line historyAt 186 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim186] at before
+  simp only [book186] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card186] at inv
+  have ⟨batch, cursor, client, ptr, idx⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb869798d := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x09#5 true 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨187,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim187,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ⟨(prev.2 e).1,?_⟩⟩
+  refine Eq.trans ?_ (prev.2 e).2
+  have addr : (s.getX 12#5 + (s.getX 9#5 <<< 2)).toNat = 268443648 + 16*g + 8 := by
+    simp only [BitVec.toNat_add,BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,Nat.reducePow]; omega
+  simp only [readField addr,BitVec.toNat_setWidth]; omega
+theorem line187 : Line historyAt 187 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim187] at before
+  simp only [book187] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card187] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x710001bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨188,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim188,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ?_⟩
+  have ⟨wait,w⟩ := prev.2 e
+  refine ⟨wait,w,fun h ↦ w.symm.trans (Eq.mp (testEQ _ 0#32) h)⟩
+theorem line188 : Line historyAt 188 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim188] at before
+  simp only [book188] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card188] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffb20 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffd9#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim149,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine (Decidable.em ((s.getX 28#5).toNat = g)).elim (fun e ↦ ?_) prev.1
+    refine .inl ⟨(prev.2 e).1,(prev.2 e).2.2 ‹_›⟩
+  cases h
+  refine ⟨189,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim189,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ⟨(prev.2 e).1,(prev.2 e).2.1⟩⟩
+theorem line189 : Line historyAt 189 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim189] at before
+  simp only [book189] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card189] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x710005bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x001#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨190,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim190,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ?_⟩
+  have ⟨wait,w⟩ := prev.2 e
+  refine ⟨wait,fun h ↦ w.symm.trans ?_⟩
+  refine Decidable.byContradiction (fun no ↦ h (Eq.mpr (testNE _ 1#32) no))
+theorem line190 : Line historyAt 190 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim190] at before
+  simp only [book190] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card190] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x540001c1 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x0000e#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨204,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim204,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine prev.1
+  cases h
+  refine ⟨191,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim191,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ⟨(prev.2 e).1,(prev.2 e).2 ‹_›⟩⟩
+theorem line191 : Line historyAt 191 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim191] at before
+  simp only [book191] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card191] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨192,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim192,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨True.intro,prev⟩
+theorem line192 : Line historyAt 192 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim192] at before
+  simp only [book192] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card192] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x100020e1 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .adr 0x0#2 0x00107#19 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_adr] at h
+  cases h
+  refine ⟨193,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim193,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line193 : Line historyAt 193 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim193] at before
+  simp only [book193] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card193] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2803822 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x01c1#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨194,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim194,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,rfl,prev.2⟩
+theorem line194 : Line historyAt 194 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim194] at before
+  simp only [book194] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card194] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨195,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim195,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line195 : Line historyAt 195 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim195] at before
+  simp only [book195] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card195] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨196,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim196,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line196 : Line historyAt 196 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim196] at before
+  simp only [book196] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card196] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨197,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim197,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line197 : Line historyAt 197 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim197] at before
+  simp only [book197] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card197] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨198,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim198,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line198 : Line historyAt 198 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim198] at before
+  simp only [book198] at old
+  have ⟨b, top, tag, member⟩ := old
+  have tag : (s.getX 8).toNat = 206 := tag
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  have frame := replySlot hg shape os
+  refine ⟨199,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [claim199,frame,svcRegs os 2#5 (by decide +kernel),svcRegs os 9#5 (by decide +kernel),svcRegs os 13#5 (by decide +kernel),svcRegs os 14#5 (by decide +kernel),svcRegs os 15#5 (by decide +kernel),svcRegs os 16#5 (by decide +kernel),svcRegs os 28#5 (by decide +kernel)]
+  refine fun after ↦ ?_
+  have call : request s = .sendto (s.getX 0#5).toNat (payload s (s.getX 1).toNat (s.getX 2).toNat) := by
+    simp only [request,tag] at shape
+    simp only [request,tag]
+    split at shape <;> first | (simp only [‹_ ∧ _ ∧ _›,and_true,↓reduceIte]; refine rfl) | refine False.elim shape
+  have c := os.2.1.trans call
+  have no : ev.acceptedAs g = false := by simp only [Step.acceptedAs,c]
+  have live' := (oldLive after no).1
+  have ⟨fd,size,prev⟩ := before live'
+  simp only [fd] at c call
+  refine ⟨fun miss ↦ sendOther after c miss (prev.1 miss),fun hit full ↦ ?_⟩
+  simp only [hit] at call
+  have len : (payload s (s.getX 1).toNat (s.getX 2).toNat).length = (s.getX 2#5).toNat := by
+    simp only [payload,List.length_map,List.length_range]; refine rfl
+  have ret := sendFull os call (by omega) (full.trans len.symm)
+  have update := updatedSend os live' call ret
+  have ⟨ls,ep,tm,n,ws,o,nd,start',run'⟩ := past
+  have header := (headerAtSend_proof ep n _ ws o tr s start'.1.1 start'.2.2 run' pc).1
+  have eq := (Call.sendto.inj (call.symm.trans header)).2
+  simp only [update,eq]
+  refine promotePage (prev.2 hit).1 (prev.2 hit).2
+theorem line199 : Line historyAt 199 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim199] at before
+  simp only [book199] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card199] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb02001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨200,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim200,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e h ↦ prev.2 e ?_⟩
+  simp only [loopFlags,cond_ne_mk,decide_eq_false_iff_not] at h
+  refine congrArg BitVec.toNat (Decidable.byContradiction h)
+theorem line200 : Line historyAt 200 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim200] at before
+  simp only [book200] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card200] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54000221 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00011#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨217,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim217,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine prev.1
+  cases h
+  refine ⟨201,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim201,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ prev.2 e ‹_›⟩
+theorem line201 : Line historyAt 201 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim201] at before
+  simp only [book201] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card201] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨202,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim202,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line202 : Line historyAt 202 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim202] at before
+  simp only [book202] at old
+  have ⟨b, top, member, mode⟩ := old
+  simp only [card202] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb83f6989 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x1f#5 false 0x0c#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨203,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim203,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine (Decidable.em ((s.getX 28#5).toNat = g)).elim (fun hit ↦ ?_) (fun miss ↦ ?_)
+  · refine .inr ⟨?_,prev.2 hit⟩
+    refine (updateMode (w := s.getW 9#5) hg (ptr.trans (by simp only [hit]))).1.trans (congrArg BitVec.toNat mode)
+  · simp only [storeMiss (p := s.getX 12#5) hg (by omega) (by omega)]; refine prev.1 miss
+theorem line203 : Line historyAt 203 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim203] at before
+  simp only [book203] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card203] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x17ffffca := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x3ffffca#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨149,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim149,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line204 : Line historyAt 204 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim204] at before
+  simp only [book204] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card204] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨205,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim205,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line205 : Line historyAt 205 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim205] at before
+  simp only [book205] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card205] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54000181 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x0000c#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨217,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim217,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine prev
+  cases h
+  refine ⟨206,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim206,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line206 : Line historyAt 206 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim206] at before
+  simp only [book206] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card206] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨207,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim207,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨True.intro,prev⟩
+theorem line207 : Line historyAt 207 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim207] at before
+  simp only [book207] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card207] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x10002d21 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .adr 0x0#2 0x00169#19 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_adr] at h
+  cases h
+  refine ⟨208,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim208,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line208 : Line historyAt 208 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim208] at before
+  simp only [book208] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card208] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800ca2 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0065#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨209,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim209,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,rfl,prev.2⟩
+theorem line209 : Line historyAt 209 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim209] at before
+  simp only [book209] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card209] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨210,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim210,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line210 : Line historyAt 210 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim210] at before
+  simp only [book210] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card210] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨211,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim211,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line211 : Line historyAt 211 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim211] at before
+  simp only [book211] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card211] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨212,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim212,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line212 : Line historyAt 212 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim212] at before
+  simp only [book212] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card212] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨213,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim213,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line213 : Line historyAt 213 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim213] at before
+  simp only [book213] at old
+  have ⟨b, top, tag, member⟩ := old
+  have tag : (s.getX 8).toNat = 206 := tag
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  have frame := replySlot hg shape os
+  refine ⟨214,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [claim214,frame,svcRegs os 2#5 (by decide +kernel),svcRegs os 9#5 (by decide +kernel),svcRegs os 13#5 (by decide +kernel),svcRegs os 14#5 (by decide +kernel),svcRegs os 15#5 (by decide +kernel),svcRegs os 16#5 (by decide +kernel),svcRegs os 28#5 (by decide +kernel)]
+  refine fun after ↦ ?_
+  have call : request s = .sendto (s.getX 0#5).toNat (payload s (s.getX 1).toNat (s.getX 2).toNat) := by
+    simp only [request,tag] at shape
+    simp only [request,tag]
+    split at shape <;> first | (simp only [‹_ ∧ _ ∧ _›,and_true,↓reduceIte]; refine rfl) | refine False.elim shape
+  have c := os.2.1.trans call
+  have no : ev.acceptedAs g = false := by simp only [Step.acceptedAs,c]
+  have live' := (oldLive after no).1
+  have ⟨fd,size,prev⟩ := before live'
+  simp only [fd] at c call
+  refine fun miss ↦ sendOther after c miss (prev miss)
+theorem line214 : Line historyAt 214 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim214] at before
+  simp only [book214] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card214] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x14000003 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x0000003#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨217,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim217,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line215 : Line historyAt 215 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim215] at before
+  simp only [book215] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card215] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x7100013f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨216,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim216,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ?_⟩
+  refine fun h ↦ prev.2 e ?_
+  refine BitVec.eq_of_toNat_eq (Eq.mp (testEQ _ 0#32) h)
+theorem line216 : Line historyAt 216 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim216] at before
+  simp only [book216] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card216] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fff7a0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffbd#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim149,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine (Decidable.em ((s.getX 28#5).toNat = g)).elim (fun e ↦ ?_) prev.1
+    refine prev.2 e ‹_›
+  cases h
+  refine ⟨217,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim217,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev.1
+theorem line217 : Line historyAt 217 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim217] at before
+  simp only [book217] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card217] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨218,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim218,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line218 : Line historyAt 218 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim218] at before
+  simp only [book218] at old
+  have ⟨b, top, arg, member⟩ := old
+  simp only [card218] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨219,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim219,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line219 : Line historyAt 219 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim219] at before
+  simp only [book219] at old
+  have ⟨b, top, tag, arg, member⟩ := old
+  have tag : (s.getX 8).toNat = 57 := tag
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  have frame := replySlot hg shape os
+  refine ⟨220,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [claim220,frame,svcRegs os 2#5 (by decide +kernel),svcRegs os 9#5 (by decide +kernel),svcRegs os 13#5 (by decide +kernel),svcRegs os 14#5 (by decide +kernel),svcRegs os 15#5 (by decide +kernel),svcRegs os 16#5 (by decide +kernel),svcRegs os 28#5 (by decide +kernel)]
+  refine fun after ↦ ?_
+  have c := os.2.1
+  simp only [request,tag] at c
+  have no : ev.acceptedAs g = false := by simp only [Step.acceptedAs,c]
+  have miss := (oldLive after no).2
+  simp only [Step.closes,c] at miss
+  have ⟨live',same⟩ := sameStory after no (by simp only [received,c]) (by simp only [sent,c])
+    (by simp only [ended,c]) (by simp only [ticked,c])
+  simp only [same]
+  refine before live' (fun eq ↦ ?_)
+  have a : s.getX 0 = s.getX 28#5 := arg
+  simp only [a] at miss
+  refine Bool.false_ne_true (miss.symm.trans (beq_iff_eq.mpr eq))
+theorem line220 : Line historyAt 220 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim220] at before
+  simp only [book220] at old
+  have ⟨b, top⟩ := old
+  simp only [card220] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x8b1c134c := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addShift 0x1c#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨221,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim221,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line221 : Line historyAt 221 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim221] at before
+  simp only [book221] at old
+  have ⟨b, top⟩ := old
+  simp only [card221] at inv
+  have ⟨batch, cursor, client, ptr⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb83f699f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x1f#5 false 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨222,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim222,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  have ⟨xs,nd,inXs,e,settle⟩ := b
+  have bound := settle.2.2.1 _ inXs
+  have member' := mem.mp live'
+  simp only [e] at member'
+  have miss : (s.getX 28#5).toNat ≠ g := fun eq ↦ absentErase _ nd (eq.symm ▸ member')
+  simp only [storeMiss (p := s.getX 12#5) hg (by omega) (by omega)]
+  refine prev
+theorem line222 : Line historyAt 222 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim222] at before
+  simp only [book222] at old
+  have ⟨b, top⟩ := old
+  simp only [card222] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x71000718 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨223,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim223,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line223 : Line historyAt 223 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim223] at before
+  simp only [book223] at old
+  have ⟨b, top⟩ := old
+  simp only [card223] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x17ffffb6 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x3ffffb6#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨149,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim149,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line224 : Line historyAt 224 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim224] at before
+  simp only [book224] at old
+  have ⟨b, top⟩ := old
+  simp only [card224] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa0a03ef := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x0a#5 0x00#6 0x1f#5 0x0f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨225,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim225,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line225 : Line historyAt 225 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim225] at before
+  simp only [book225] at old
+  have ⟨b, top⟩ := old
+  simp only [card225] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800010 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x10#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨226,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim226,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line226 : Line historyAt 226 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim226] at before
+  simp only [book226] at old
+  have ⟨b, top⟩ := old
+  simp only [card226] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x7101021f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x040#12 0x10#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨227,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim227,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line227 : Line historyAt 227 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim227] at before
+  simp only [book227] at old
+  have ⟨b, top⟩ := old
+  simp only [card227] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fff640 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffb2#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim149,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine prev
+  cases h
+  refine ⟨228,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim228,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line228 : Line historyAt 228 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim228] at before
+  simp only [book228] at old
+  have ⟨b, top⟩ := old
+  simp only [card228] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91000610 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x10#5 0x10#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨229,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim229,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line229 : Line historyAt 229 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim229] at before
+  simp only [book229] at old
+  have ⟨b, top⟩ := old
+  simp only [card229] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa0f03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x0f#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨230,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim230,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line230 : Line historyAt 230 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim230] at before
+  simp only [book230] at old
+  have ⟨b, top⟩ := old
+  simp only [card230] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800001 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨231,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim231,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line231 : Line historyAt 231 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim231] at before
+  simp only [book231] at old
+  have ⟨b, top⟩ := old
+  simp only [card231] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800002 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨232,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim232,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line232 : Line historyAt 232 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim232] at before
+  simp only [book232] at old
+  have ⟨b, top⟩ := old
+  simp only [card232] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28024c9 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0126#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨233,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim233,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line233 : Line historyAt 233 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim233] at before
+  simp only [book233] at old
+  have ⟨b, top⟩ := old
+  simp only [card233] at inv
+  have ⟨batch, cursor, idx⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb8697b63 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x09#5 true 0x1b#5 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨234,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim234,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line234 : Line historyAt 234 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim234] at before
+  simp only [book234] at old
+  have ⟨b, top⟩ := old
+  simp only [card234] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2801e48 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x00f2#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨235,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim235,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line235 : Line historyAt 235 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim235] at before
+  simp only [book235] at old
+  have ⟨b, top, tag⟩ := old
+  have tag : (s.getX 8).toNat = 242 := tag
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  have frame := replySlot hg shape os
+  refine ⟨236,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [claim236,frame,svcRegs os 2#5 (by decide +kernel),svcRegs os 9#5 (by decide +kernel),svcRegs os 13#5 (by decide +kernel),svcRegs os 14#5 (by decide +kernel),svcRegs os 15#5 (by decide +kernel),svcRegs os 16#5 (by decide +kernel),svcRegs os 28#5 (by decide +kernel)]
+  refine fun after ↦ ?_
+  refine fun miss ↦ ?_
+  have call : request s = .accept4 (s.getX 0).toNat := by
+    simp only [request,tag] at shape
+    simp only [request,tag]
+    split at shape <;> first | simp only [‹_ ∧ _ ∧ _›,and_true,↓reduceIte] | refine False.elim shape
+  have c := os.2.1.trans call
+  have k := os.2.2.1
+  have x : t.getX 0#5 = resultX ev.ret := (congrArg (fun u : State => u.getX 0#5) os.2.2.2).trans rfl
+  have no : ev.acceptedAs g = false := by
+    cases r : ev.ret <;> simp only [Step.acceptedAs,c,r]
+    simp only [kernelReply,call,r] at k
+    simp only [x,r,(smallResult _ k.2.1).2] at miss
+    refine neqBool miss
+  have ⟨live',same⟩ := sameStory after no (by simp only [received,c]) (by simp only [sent,c])
+    (by simp only [ended,c]) (by simp only [ticked,c])
+  simp only [same]; refine before live'
+theorem line236 : Line historyAt 236 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim236] at before
+  simp only [book236] at old
+  have ⟨b, top⟩ := old
+  simp only [card236] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨237,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim237,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line237 : Line historyAt 237 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim237] at before
+  simp only [book237] at old
+  have ⟨b, top, sign⟩ := old
+  simp only [card237] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fff50b := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffa8#19 0xb#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim149,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine prev (fun e ↦ ?_)
+    have lt := Eq.mp sign ‹_›
+    simp only [BitVec.toInt,BitVec.toNat_setWidth,e] at lt; omega
+  cases h
+  refine ⟨238,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim238,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line238 : Line historyAt 238 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim238] at before
+  simp only [book238] at old
+  have ⟨b, top⟩ := old
+  simp only [card238] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd294ff11 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0xa7f8#16 0x11#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨239,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim239,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line239 : Line historyAt 239 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim239] at before
+  simp only [book239] at old
+  have ⟨b, top, cap⟩ := old
+  simp only [card239] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb11031f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x11#5 0x00#6 0x18#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨240,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim240,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line240 : Line historyAt 240 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim240] at before
+  simp only [book240] at old
+  have ⟨b, top, test⟩ := old
+  simp only [card240] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54000362 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x0001b#19 0x2#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨267,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim267,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine prev
+  cases h
+  refine ⟨241,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim241,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line241 : Line historyAt 241 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim241] at before
+  simp only [book241] at old
+  have ⟨b, top, room⟩ := old
+  simp only [card241] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91010229 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x040#12 0x11#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨242,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim242,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line242 : Line historyAt 242 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim242] at before
+  simp only [book242] at old
+  have ⟨b, top, room⟩ := old
+  simp only [card242] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb09001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x09#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨243,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim243,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line243 : Line historyAt 243 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim243] at before
+  simp only [book243] at old
+  have ⟨b, top, room⟩ := old
+  simp only [card243] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54000302 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00018#19 0x2#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨267,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim267,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine prev
+  cases h
+  refine ⟨244,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim244,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line244 : Line historyAt 244 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim244] at before
+  simp only [book244] at old
+  have ⟨b, top, room⟩ := old
+  simp only [card244] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa0003ee := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨245,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim245,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line245 : Line historyAt 245 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim245] at before
+  simp only [book245] at old
+  have ⟨b, top, room⟩ := old
+  simp only [card245] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28026c9 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0136#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨246,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim246,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line246 : Line historyAt 246 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim246] at before
+  simp only [book246] at old
+  have ⟨b, top, room⟩ := old
+  simp only [card246] at inv
+  have ⟨batch, cursor, idx⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb8297b6e := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x09#5 true 0x1b#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨247,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim247,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  have bd : (s.getX 27#5 + (s.getX 9#5 <<< 2)).toNat + 4 ≤ 268443648 := by
+    simp only [arena,BitVec.toNat_add,BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,Nat.reducePow,BitVec.reduceToNat]; omega
+  simp only [storeMiss (p := s.getX 27#5 + (s.getX 9#5 <<< 2)) hg (by omega) (by omega)]; refine prev
+theorem line247 : Line historyAt 247 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim247] at before
+  simp only [book247] at old
+  have ⟨b, top, room⟩ := old
+  simp only [card247] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1303e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x13#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨248,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim248,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line248 : Line historyAt 248 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim248] at before
+  simp only [book248] at old
+  have ⟨b, top, room⟩ := old
+  simp only [card248] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800021 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0001#16 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨249,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim249,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line249 : Line historyAt 249 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim249] at before
+  simp only [book249] at old
+  have ⟨b, top, room⟩ := old
+  simp only [card249] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa0e03e2 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x0e#5 0x00#6 0x1f#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨250,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim250,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line250 : Line historyAt 250 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim250] at before
+  simp only [book250] at old
+  have ⟨b, top, room⟩ := old
+  simp only [card250] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91134363 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x4d0#12 0x1b#5 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨251,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim251,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line251 : Line historyAt 251 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim251] at before
+  simp only [book251] at old
+  have ⟨b, top, room⟩ := old
+  simp only [card251] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28002a8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0015#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨252,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim252,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line252 : Line historyAt 252 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim252] at before
+  simp only [book252] at old
+  have ⟨b, top, tag, room⟩ := old
+  have tag : (s.getX 8).toNat = 21 := tag
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  have frame := replySlot hg shape os
+  refine ⟨253,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [claim253,frame,svcRegs os 2#5 (by decide +kernel),svcRegs os 9#5 (by decide +kernel),svcRegs os 13#5 (by decide +kernel),svcRegs os 14#5 (by decide +kernel),svcRegs os 15#5 (by decide +kernel),svcRegs os 16#5 (by decide +kernel),svcRegs os 28#5 (by decide +kernel)]
+  refine fun after ↦ ?_
+  have c := os.2.1
+  simp only [request,tag] at c
+  have no : ev.acceptedAs g = false := by split at c <;> simp only [Step.acceptedAs,c]
+  have ⟨live',same⟩ := sameStory after no (by split at c <;> simp only [received,c])
+    (by split at c <;> simp only [sent,c]) (by split at c <;> simp only [ended,c])
+    (by split at c <;> simp only [ticked,c])
+  simp only [same]; refine before live'
+theorem line253 : Line historyAt 253 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim253] at before
+  simp only [book253] at old
+  have ⟨b, top, room⟩ := old
+  simp only [card253] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x8b0e134c := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addShift 0x0e#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨254,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim254,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  simp only [tail253] at tail
+  refine ⟨prev,fun e ↦ e ▸ tail⟩
+theorem line254 : Line historyAt 254 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim254] at before
+  simp only [book254] at old
+  have ⟨b, top, room, ptr⟩ := old
+  simp only [card254] at inv
+  have ⟨batch, cursor, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800029 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0001#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨255,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim255,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line255 : Line historyAt 255 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim255] at before
+  simp only [book255] at old
+  have ⟨b, top, mode, room, ptr⟩ := old
+  simp only [card255] at inv
+  have ⟨batch, cursor, idx, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb83f6989 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x1f#5 false 0x0c#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨256,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim256,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  have ⟨_,_,young,_⟩ := b
+  refine ⟨fun miss ↦ ?_,fun hit ↦ ?_⟩
+  · have diff : (s.getX 14#5).toNat ≠ g := miss
+    simp only [storeMiss (p := s.getX 12#5) hg (by omega) (by omega)]
+    refine prev.1 miss
+  · refine ⟨prev.2 hit,?_⟩
+    refine (updateMode (w := s.getW 9#5) hg (ptr.trans (by simp only [hit]))).1.trans (congrArg BitVec.toNat mode)
+theorem line256 : Line historyAt 256 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim256] at before
+  simp only [book256] at old
+  have ⟨b, top, young, ptr⟩ := old
+  simp only [card256] at inv
+  have ⟨batch, cursor, idx, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨257,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim257,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  have addr : (s.getX 12#5 + (s.getX 9#5 <<< 2)).toNat = 268443648 + 16*(s.getX 14#5).toNat + 4 := by
+    simp only [BitVec.toNat_add,BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,Nat.reducePow]; omega
+  refine ⟨fun miss ↦ ?_,fun hit ↦ ?_⟩
+  · have diff : (s.getX 14#5).toNat ≠ g := miss
+    simp only [storeMiss (p := s.getX 12#5 + (s.getX 9#5 <<< 2)) hg (by omega) (by omega)]
+    refine prev.1 miss
+  · refine init4 hg (addr.trans (by simp only [hit])) (prev.2 hit)
+theorem line257 : Line historyAt 257 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim257] at before
+  simp only [book257] at old
+  have ⟨b, top, young, ptr⟩ := old
+  simp only [card257] at inv
+  have ⟨batch, cursor, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨258,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim258,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line258 : Line historyAt 258 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim258] at before
+  simp only [book258] at old
+  have ⟨b, top, young, ptr⟩ := old
+  simp only [card258] at inv
+  have ⟨batch, cursor, idx, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨259,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim259,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  have addr : (s.getX 12#5 + (s.getX 9#5 <<< 2)).toNat = 268443648 + 16*(s.getX 14#5).toNat + 8 := by
+    simp only [BitVec.toNat_add,BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,Nat.reducePow]; omega
+  refine ⟨fun miss ↦ ?_,fun hit ↦ ?_⟩
+  · have diff : (s.getX 14#5).toNat ≠ g := miss
+    simp only [storeMiss (p := s.getX 12#5 + (s.getX 9#5 <<< 2)) hg (by omega) (by omega)]
+    refine prev.1 miss
+  · refine init8 hg (addr.trans (by simp only [hit])) (prev.2 hit)
+theorem line259 : Line historyAt 259 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim259] at before
+  simp only [book259] at old
+  have ⟨b, top, young, ptr⟩ := old
+  simp only [card259] at inv
+  have ⟨batch, cursor, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800069 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0003#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨260,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim260,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line260 : Line historyAt 260 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim260] at before
+  simp only [book260] at old
+  have ⟨b, top, young, ptr⟩ := old
+  simp only [card260] at inv
+  have ⟨batch, cursor, idx, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨261,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim261,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  have addr : (s.getX 12#5 + (s.getX 9#5 <<< 2)).toNat = 268443648 + 16*(s.getX 14#5).toNat + 12 := by
+    simp only [BitVec.toNat_add,BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,Nat.reducePow]; omega
+  refine (Decidable.em ((s.getX 14#5).toNat = g)).elim (fun hit ↦ ?_) (fun miss ↦ ?_)
+  · refine init12 hg (addr.trans (by simp only [hit])) (prev.2 hit)
+  · have diff : (s.getX 14#5).toNat ≠ g := miss
+    simp only [storeMiss (p := s.getX 12#5 + (s.getX 9#5 <<< 2)) hg (by omega) (by omega)]
+    refine prev.1 miss
+theorem line261 : Line historyAt 261 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim261] at before
+  simp only [book261] at old
+  have ⟨b, top, young⟩ := old
+  simp only [card261] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91000718 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨262,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim262,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line262 : Line historyAt 262 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim262] at before
+  simp only [book262] at old
+  have ⟨b, top, young⟩ := old
+  simp only [card262] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x910005c9 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x0e#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨263,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim263,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line263 : Line historyAt 263 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim263] at before
+  simp only [book263] at old
+  have ⟨b, top, incfd⟩ := old
+  simp only [card263] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb19013f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x19#5 0x00#6 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨264,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim264,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line264 : Line historyAt 264 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim264] at before
+  simp only [book264] at old
+  have ⟨b, top, incfd, ls⟩ := old
+  simp only [card264] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffb49 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffda#19 0x9#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨226,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim226,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine prev
+  cases h
+  refine ⟨265,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim265,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line265 : Line historyAt 265 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim265] at before
+  simp only [book265] at old
+  have ⟨b, top, incfd, more⟩ := old
+  simp only [card265] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa0903f9 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x09#5 0x00#6 0x1f#5 0x19#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨266,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim266,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line266 : Line historyAt 266 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim266] at before
+  simp only [book266] at old
+  have ⟨b, top⟩ := old
+  simp only [card266] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x17ffffd8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x3ffffd8#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨226,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim226,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line267 : Line historyAt 267 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim267] at before
+  simp only [book267] at old
+  have ⟨b, top⟩ := old
+  simp only [card267] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨268,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim268,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line268 : Line historyAt 268 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim268] at before
+  simp only [book268] at old
+  have ⟨b, top, tag⟩ := old
+  have tag : (s.getX 8).toNat = 57 := tag
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  have frame := replySlot hg shape os
+  refine ⟨269,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [claim269,frame,svcRegs os 2#5 (by decide +kernel),svcRegs os 9#5 (by decide +kernel),svcRegs os 13#5 (by decide +kernel),svcRegs os 14#5 (by decide +kernel),svcRegs os 15#5 (by decide +kernel),svcRegs os 16#5 (by decide +kernel),svcRegs os 28#5 (by decide +kernel)]
+  refine fun after ↦ ?_
+  have c := os.2.1
+  simp only [request,tag] at c
+  have no : ev.acceptedAs g = false := by simp only [Step.acceptedAs,c]
+  have miss := (oldLive after no).2
+  simp only [Step.closes,c] at miss
+  have ⟨live',same⟩ := sameStory after no (by simp only [received,c]) (by simp only [sent,c])
+    (by simp only [ended,c]) (by simp only [ticked,c])
+  simp only [same]
+  refine before live' (fun eq ↦ ?_)
+  refine Bool.false_ne_true (miss.symm.trans (beq_iff_eq.mpr eq))
+theorem line269 : Line historyAt 269 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim269] at before
+  simp only [book269] at old
+  have ⟨b, top⟩ := old
+  simp only [card269] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x17ffffd5 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x3ffffd5#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨226,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim226,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line270 : Line historyAt 270 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim270] at before
+  simp only [book270] at old
+  have ⟨b, top⟩ := old
+  simp only [card270] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1403e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x14#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨271,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim271,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line271 : Line historyAt 271 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim271] at before
+  simp only [book271] at old
+  have ⟨b, top⟩ := old
+  simp only [card271] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91100361 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x400#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨272,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim272,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line272 : Line historyAt 272 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim272] at before
+  simp only [book272] at old
+  have ⟨b, top⟩ := old
+  simp only [card272] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800102 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0008#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨273,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim273,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line273 : Line historyAt 273 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim273] at before
+  simp only [book273] at old
+  have ⟨b, top⟩ := old
+  simp only [card273] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28007e8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x003f#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨274,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim274,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line274 : Line historyAt 274 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim274] at before
+  simp only [book274] at old
+  have ⟨b, top, tag⟩ := old
+  have tag : (s.getX 8).toNat = 63 := tag
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  have frame := replySlot hg shape os
+  refine ⟨275,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [claim275,frame,svcRegs os 2#5 (by decide +kernel),svcRegs os 9#5 (by decide +kernel),svcRegs os 13#5 (by decide +kernel),svcRegs os 14#5 (by decide +kernel),svcRegs os 15#5 (by decide +kernel),svcRegs os 16#5 (by decide +kernel),svcRegs os 28#5 (by decide +kernel)]
+  refine fun after ↦ ?_
+  have ⟨ls,ep,tm,n,ws,o,nd,start',run'⟩ := past
+  have ⟨call,disjoint⟩ := (setupSurvives_proof ls ep tm n ws o tr s nd start'.1 run').2.2 start'.2.1 pc
+  have c := os.2.1.trans call
+  have no : ev.acceptedAs g = false := by simp only [Step.acceptedAs,c]
+  have live' := (oldLive after no).1
+  have k := (prefixSafety_proof ep n _ ws o tr s start'.1.1.1 run').1
+  have diff := disjoint g ((generations_proof ls ep tm tr g nd k).2.1.mpr live')
+  refine readOther after c (fun e ↦ diff e.symm) (before live')
+theorem line275 : Line historyAt 275 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim275] at before
+  simp only [book275] at old
+  have ⟨b, top⟩ := old
+  simp only [card275] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x7100201f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x008#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨276,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim276,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line276 : Line historyAt 276 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim276] at before
+  simp only [book276] at old
+  have ⟨b, top⟩ := old
+  simp only [card276] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fff021 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ff81#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim149,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine prev
+  cases h
+  refine ⟨277,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim277,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line277 : Line historyAt 277 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim277] at before
+  simp only [book277] at old
+  have ⟨b, top⟩ := old
+  simp only [card277] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800000 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨278,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim278,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line278 : Line historyAt 278 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim278] at before
+  simp only [book278] at old
+  have ⟨b, top⟩ := old
+  simp only [card278] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91104361 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x410#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨279,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim279,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line279 : Line historyAt 279 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim279] at before
+  simp only [book279] at old
+  have ⟨b, top⟩ := old
+  simp only [card279] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800e28 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0071#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨280,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim280,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line280 : Line historyAt 280 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim280] at before
+  simp only [book280] at old
+  have ⟨b, top, tag⟩ := old
+  have tag : (s.getX 8).toNat = 113 := tag
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  have frame := replySlot hg shape os
+  refine ⟨281,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [claim281,frame,svcRegs os 2#5 (by decide +kernel),svcRegs os 9#5 (by decide +kernel),svcRegs os 13#5 (by decide +kernel),svcRegs os 14#5 (by decide +kernel),svcRegs os 15#5 (by decide +kernel),svcRegs os 16#5 (by decide +kernel),svcRegs os 28#5 (by decide +kernel)]
+  refine fun after ↦ ?_
+  have ⟨_,_,_,_,nr,clock,_⟩ :=
+    blockAt (start := 277) (n := 3) trail pc (by decide +kernel) (by decide +kernel) clockArgs_proof
+  have call : request s = .clockGettime := by simp only [request,nr,clock]; refine rfl
+  have k := os.2.2.1
+  have c := os.2.1.trans call
+  have no : ev.acceptedAs g = false := by simp only [Step.acceptedAs,c]
+  have live' := (oldLive after no).1
+  simp only [snocStory live' ev no]
+  cases ev with
+  | mk x r =>
+    cases c
+    cases r <;> simp only [kernelReply,call] at k <;> first | refine tickValid (before live') g _ | cases k.2
+theorem line281 : Line historyAt 281 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim281] at before
+  simp only [book281] at old
+  have ⟨b, top⟩ := old
+  simp only [card281] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1a03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1a#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨282,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim282,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line282 : Line historyAt 282 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim282] at before
+  simp only [book282] at old
+  have ⟨b, top⟩ := old
+  simp only [card282] at inv
+  have ⟨batch, cursor, tbl⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91100361 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x400#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨283,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim283,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line283 : Line historyAt 283 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim283] at before
+  simp only [book283] at old
+  have ⟨b, top⟩ := old
+  simp only [card283] at inv
+  have ⟨batch, cursor, tbl, out⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1903e2 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x19#5 0x00#6 0x1f#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨284,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim284,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line284 : Line historyAt 284 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim284] at before
+  simp only [book284] at old
+  have ⟨b, top⟩ := old
+  simp only [card284] at inv
+  have ⟨batch, cursor, tbl, out, count⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x9400009d := by simp only [pc]; decide +kernel
+  refine hopBL f rfl (by decide +kernel) (fun t call ↦ ?_)
+  have done := countProgress_proof s sp tbl out count
+  simp only [boundary,bodyRun,pc] at call
+  have ⟨k,log,r⟩ := call
+  have ⟨_,ret,_,_,fp,_⟩ := done.2 k t log r
+  refine ⟨285,by decide +kernel,ret,?_⟩
+  have same : slot t.mem g = slot s.mem g := by
+    refine slotExt hg fun a lo hi ↦ fp.2.2 a (fun h ↦ ?_)
+    simp only [tick.slots.within] at h
+    omega
+  simp only [claim285,same]; refine before
+theorem line285 : Line historyAt 285 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim285] at before
+  simp only [book285] at old
+  have ⟨b, top⟩ := old
+  simp only [card285] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91110360 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x440#12 0x1b#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨286,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim286,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line286 : Line historyAt 286 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim286] at before
+  simp only [book286] at old
+  have ⟨b, top⟩ := old
+  simp only [card286] at inv
+  have ⟨batch, cursor, dest⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xf9420b61 := by simp only [pc]; decide +kernel
+  refine hopBL f rfl (by decide +kernel) (fun t call ↦ ?_)
+  simp only [boundary] at call
+  cases call
+  refine ⟨287,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim287,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line287 : Line historyAt 287 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim287] at before
+  simp only [book287] at old
+  have ⟨b, top⟩ := old
+  simp only [card287] at inv
+  have ⟨batch, cursor, dest⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2802009 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0100#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨288,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim288,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line288 : Line historyAt 288 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim288] at before
+  simp only [book288] at old
+  have ⟨b, top⟩ := old
+  simp only [card288] at inv
+  have ⟨batch, cursor, idx, dest⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb8697b62 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x09#5 true 0x1b#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨289,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim289,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line289 : Line historyAt 289 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim289] at before
+  simp only [book289] at old
+  have ⟨b, top⟩ := old
+  simp only [card289] at inv
+  have ⟨batch, cursor, dest⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x9400006f := by simp only [pc]; decide +kernel
+  refine hopBL f rfl (by decide +kernel) (fun t call ↦ ?_)
+  have done := renderProgress_proof s sp lit.2.1 dest
+  simp only [boundary,bodyRun,pc] at call
+  have ⟨k,log,r⟩ := call
+  have ⟨_,ret,_,_,fp,_⟩ := done.2 k t log r
+  refine ⟨290,by decide +kernel,ret,?_⟩
+  have same : slot t.mem g = slot s.mem g := by
+    refine slotExt hg fun a lo hi ↦ fp.2.2 a (fun h ↦ ?_)
+    simp only [tick.render.within] at h
+    omega
+  simp only [claim290,same]; refine before
+theorem line290 : Line historyAt 290 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim290] at before
+  simp only [book290] at old
+  have ⟨b, top⟩ := old
+  simp only [card290] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd280000f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x0f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨291,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim291,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  simp only [lagAt,BitVec.reduceToNat,Nat.not_lt_zero,↓reduceIte]; refine prev
+theorem line291 : Line historyAt 291 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim291] at before
+  simp only [book291] at old
+  have ⟨b, top⟩ := old
+  simp only [card291] at inv
+  have ⟨batch, cursor, scan⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb1901ff := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x19#5 0x00#6 0x0f#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨292,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim292,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev,fun h ↦ ?_⟩
+  simp only [loopFlags,cond_eq_mk,decide_eq_true_eq] at h
+  refine congrArg BitVec.toNat h
+theorem line292 : Line historyAt 292 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim292] at before
+  simp only [book292] at old
+  have ⟨b, top⟩ := old
+  simp only [card292] at inv
+  have ⟨batch, cursor, scan, cmp⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54ffee20 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ff71#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim149,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    have e := prev.2 ‹_›
+    have lt := top g (mem.mp live')
+    have ok := prev.1
+    simp only [lagAt,e,lt,↓reduceIte] at ok; refine ok
+  have untaken : ¬ conditionHolds 0#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨293,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim293,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev.1
+theorem line293 : Line historyAt 293 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim293] at before
+  simp only [book293] at old
+  have ⟨b, top⟩ := old
+  simp only [card293] at inv
+  have ⟨batch, cursor, scan⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x8b0f134c := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addShift 0x0f#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have bound := water.1
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨294,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim294,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line294 : Line historyAt 294 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim294] at before
+  simp only [book294] at old
+  have ⟨b, top, ptr, small⟩ := old
+  simp only [card294] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa0f03f0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x0f#5 0x00#6 0x1f#5 0x10#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨295,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim295,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev,True.intro⟩
+theorem line295 : Line historyAt 295 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim295] at before
+  simp only [book295] at old
+  have ⟨b, top, ptr, small⟩ := old
+  simp only [card295] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x910005ef := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x0f#5 0x0f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨296,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim296,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  have n := prev.2
+  have bd := water.1
+  have inc : (s.getX 15#5 + 1#64).toNat = (s.getX 15#5).toNat + 1 := by
+    simp only [BitVec.toNat_add,BitVec.reduceToNat]; omega
+  simp only [inc]
+  refine ⟨fun miss ↦ ?_,fun hit ↦ ⟨by omega,?_⟩⟩
+  · have diff : g ≠ (s.getX 15#5).toNat := fun e ↦ miss (n.trans e.symm)
+    simp only [stepLag diff]; refine prev.1
+  · have ok := prev.1
+    simp only [lagAt,show ¬ g < (s.getX 15#5).toNat from by omega,↓reduceIte] at ok
+    refine ok
+theorem line296 : Line historyAt 296 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim296] at before
+  simp only [book296] at old
+  have ⟨b, top, ptr, small⟩ := old
+  simp only [card296] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb87f698d := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x1f#5 false 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨297,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim297,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ⟨(prev.2 e).1,(prev.2 e).2,modeLoaded (ptr.trans (by simp only [e]))⟩⟩
+theorem line297 : Line historyAt 297 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim297] at before
+  simp only [book297] at old
+  have ⟨b, top, zero, ptr⟩ := old
+  simp only [card297] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨298,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim298,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ?_⟩
+  have ⟨lt,v,w⟩ := prev.2 e
+  refine ⟨lt,v,w,(testEQ _ 2#32).trans ?_⟩
+  simp only [w,BitVec.reduceToNat]
+theorem line298 : Line historyAt 298 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim298] at before
+  simp only [book298] at old
+  have ⟨b, top, zero, test, ptr⟩ := old
+  simp only [card298] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54000140 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x0000a#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨308,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim308,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine ⟨prev.1,fun e ↦ ?_⟩
+    have ⟨lt,v,w,test⟩ := prev.2 e
+    refine ⟨lt,v,Eq.mp test ‹_›⟩
+  cases h
+  refine ⟨299,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim299,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ?_⟩
+  have ⟨lt,v,w,test⟩ := prev.2 e
+  refine ⟨lt,v,w,fun two ↦ ‹¬ conditionHolds 0#4 s.nzcv = true› (Eq.mpr test two)⟩
+theorem line299 : Line historyAt 299 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim299] at before
+  simp only [book299] at old
+  have ⟨b, top, zero, ptr⟩ := old
+  simp only [card299] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x710005bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x001#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨300,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim300,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ?_⟩
+  have ⟨lt,v,w,no⟩ := prev.2 e
+  have modes := (b.2.2.2 _ hg).1 (mem.mp live')
+  have one := modes.elim (fun h ↦ h) (fun two ↦ False.elim (no two))
+  refine ⟨lt,v,one,fun h ↦ ?_⟩
+  refine (Eq.mp (testNE _ 1#32) h) (w.trans one)
+theorem line300 : Line historyAt 300 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim300] at before
+  simp only [book300] at old
+  have ⟨b, top, test, ptr⟩ := old
+  simp only [card300] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffee1 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff7#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨291,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim291,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine (Decidable.em ((s.getX 16#5).toNat = g)).elim (fun e ↦ ?_) prev.1
+    refine False.elim ((prev.2 e).2.2.2 ‹_›)
+  cases h
+  refine ⟨301,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim301,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ?_⟩
+  have ⟨lt,v,one,_⟩ := prev.2 e
+  refine ⟨lt,v,one⟩
+theorem line301 : Line historyAt 301 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim301] at before
+  simp only [book301] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card301] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800069 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0003#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨302,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim302,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line302 : Line historyAt 302 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim302] at before
+  simp only [book302] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card302] at inv
+  have ⟨batch, cursor, idx, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb869798e := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x09#5 true 0x0c#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨303,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim303,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ⟨(prev.2 e).1,(prev.2 e).2.1,(prev.2 e).2.2,?_⟩⟩
+  have addr : (s.getX 12#5 + (s.getX 9#5 <<< 2)).toNat = 268443648 + 16*g + 12 := by
+    simp only [BitVec.toNat_add,BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,Nat.reducePow]; omega
+  simp only [readField addr,BitVec.toNat_setWidth]; omega
+theorem line303 : Line historyAt 303 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim303] at before
+  simp only [book303] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card303] at inv
+  have ⟨batch, cursor, idx, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x910005ce := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x0e#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨304,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim304,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e ↦ ?_⟩
+  have ⟨lt,v,m,num⟩ := prev.2 e
+  refine ⟨lt,v,m,?_⟩
+  simp only [BitVec.toNat_add,BitVec.reduceToNat]; omega
+theorem line304 : Line historyAt 304 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim304] at before
+  simp only [book304] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card304] at inv
+  have ⟨batch, cursor, idx, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb829798e := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x09#5 true 0x0c#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨305,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim305,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  have bound := b.2.2.1 _ member
+  have addr : (s.getX 12#5 + (s.getX 9#5 <<< 2)).toNat = 268443648 + 16*(s.getX 16#5).toNat + 12 := by
+    simp only [BitVec.toNat_add,BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,Nat.reducePow]; omega
+  refine ⟨fun miss ↦ ?_,fun hit young ↦ ?_⟩
+  · have diff : (s.getX 16#5).toNat ≠ g := miss
+    simp only [storeMiss (p := s.getX 12#5 + (s.getX 9#5 <<< 2)) hg (by omega) (by omega)]
+    refine prev.1 miss
+  · have ⟨lt,v,m,num⟩ := prev.2 hit
+    simp only [lagAt,lt,↓reduceIte]
+    refine ageWrite hg (addr.trans (by simp only [hit])) v m ?_ young
+    have bound' : (field s.mem g 12).toNat < 5 := (validWaiting v m).2.2.1
+    simp only [getW_eq,BitVec.toNat_setWidth]; omega
+theorem line305 : Line historyAt 305 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim305] at before
+  simp only [book305] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card305] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x710015df := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x005#12 0x0e#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨306,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim306,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e h ↦ prev.2 e (Eq.mp (testAge _) h)⟩
+theorem line306 : Line historyAt 306 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim306] at before
+  simp only [book306] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card306] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffe23 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff1#19 0x3#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨291,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim291,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine (Decidable.em ((s.getX 16#5).toNat = g)).elim (fun e ↦ ?_) prev.1
+    refine prev.2 e ‹_›
+  cases h
+  refine ⟨307,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim307,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev.1
+theorem line307 : Line historyAt 307 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim307] at before
+  simp only [book307] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card307] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x1400000b := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x000000b#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨318,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim318,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line308 : Line historyAt 308 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim308] at before
+  simp only [book308] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card308] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1003e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨309,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim309,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨True.intro,prev⟩
+theorem line309 : Line historyAt 309 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim309] at before
+  simp only [book309] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card309] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91110361 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x440#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨310,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim310,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line310 : Line historyAt 310 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim310] at before
+  simp only [book310] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card310] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28005e2 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x002f#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨311,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim311,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,rfl,prev.2⟩
+theorem line311 : Line historyAt 311 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim311] at before
+  simp only [book311] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card311] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨312,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim312,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line312 : Line historyAt 312 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim312] at before
+  simp only [book312] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card312] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨313,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim313,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line313 : Line historyAt 313 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim313] at before
+  simp only [book313] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card313] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨314,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim314,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line314 : Line historyAt 314 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim314] at before
+  simp only [book314] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card314] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨315,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim315,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line315 : Line historyAt 315 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim315] at before
+  simp only [book315] at old
+  have ⟨b, top, tag, member, ptr⟩ := old
+  have tag : (s.getX 8).toNat = 206 := tag
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  have frame := replySlot hg shape os
+  refine ⟨316,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [claim316,frame,svcRegs os 2#5 (by decide +kernel),svcRegs os 9#5 (by decide +kernel),svcRegs os 13#5 (by decide +kernel),svcRegs os 14#5 (by decide +kernel),svcRegs os 15#5 (by decide +kernel),svcRegs os 16#5 (by decide +kernel),svcRegs os 28#5 (by decide +kernel)]
+  refine fun after ↦ ?_
+  have call : request s = .sendto (s.getX 0#5).toNat (payload s (s.getX 1).toNat (s.getX 2).toNat) := by
+    simp only [request,tag] at shape
+    simp only [request,tag]
+    split at shape <;> first | (simp only [‹_ ∧ _ ∧ _›,and_true,↓reduceIte]; refine rfl) | refine False.elim shape
+  have c := os.2.1.trans call
+  have no : ev.acceptedAs g = false := by simp only [Step.acceptedAs,c]
+  have live' := (oldLive after no).1
+  have ⟨fd,size,prev⟩ := before live'
+  simp only [fd] at c call
+  refine ⟨fun miss ↦ sendOther after c miss (prev.1 miss),fun hit full ↦ ?_⟩
+  simp only [hit] at call
+  have len : (payload s (s.getX 1).toNat (s.getX 2).toNat).length = (s.getX 2#5).toNat := by
+    simp only [payload,List.length_map,List.length_range]; refine rfl
+  have ret := sendFull os call (by omega) (full.trans len.symm)
+  have update := updatedSend os live' call ret
+  have ⟨lt,v,two⟩ := prev.2 hit
+  simp only [update,lagAt,lt,↓reduceIte]
+  refine wholeChunk v two _
+theorem line316 : Line historyAt 316 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim316] at before
+  simp only [book316] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card316] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb02001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨317,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim317,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine ⟨prev.1,fun e h ↦ prev.2 e ?_⟩
+  simp only [loopFlags,cond_eq_mk,decide_eq_true_eq] at h
+  refine congrArg BitVec.toNat h
+theorem line317 : Line historyAt 317 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim317] at before
+  simp only [book317] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card317] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffcc0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffe6#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨291,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [claim291,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine fun live' ↦ ?_
+    have prev := before live'
+    refine (Decidable.em ((s.getX 16#5).toNat = g)).elim (fun e ↦ ?_) prev.1
+    refine prev.2 e ‹_›
+  cases h
+  refine ⟨318,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim318,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev.1
+theorem line318 : Line historyAt 318 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim318] at before
+  simp only [book318] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card318] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1003e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨319,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim319,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line319 : Line historyAt 319 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim319] at before
+  simp only [book319] at old
+  have ⟨b, top, arg, member, ptr⟩ := old
+  simp only [card319] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨320,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim320,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line320 : Line historyAt 320 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim320] at before
+  simp only [book320] at old
+  have ⟨b, top, tag, arg, member, ptr⟩ := old
+  have tag : (s.getX 8).toNat = 57 := tag
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  have frame := replySlot hg shape os
+  refine ⟨321,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [claim321,frame,svcRegs os 2#5 (by decide +kernel),svcRegs os 9#5 (by decide +kernel),svcRegs os 13#5 (by decide +kernel),svcRegs os 14#5 (by decide +kernel),svcRegs os 15#5 (by decide +kernel),svcRegs os 16#5 (by decide +kernel),svcRegs os 28#5 (by decide +kernel)]
+  refine fun after ↦ ?_
+  have c := os.2.1
+  simp only [request,tag] at c
+  have no : ev.acceptedAs g = false := by simp only [Step.acceptedAs,c]
+  have miss := (oldLive after no).2
+  simp only [Step.closes,c] at miss
+  have ⟨live',same⟩ := sameStory after no (by simp only [received,c]) (by simp only [sent,c])
+    (by simp only [ended,c]) (by simp only [ticked,c])
+  simp only [same]
+  refine before live' (fun eq ↦ ?_)
+  have a : s.getX 0 = s.getX 16#5 := arg
+  simp only [a] at miss
+  refine Bool.false_ne_true (miss.symm.trans (beq_iff_eq.mpr eq))
+theorem line321 : Line historyAt 321 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim321] at before
+  simp only [book321] at old
+  have ⟨b, top, ptr⟩ := old
+  simp only [card321] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb83f699f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x1f#5 false 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨322,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim322,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  have ⟨xs,nd,inXs,e,settle⟩ := b
+  have bound := settle.2.2.1 _ inXs
+  have member' := mem.mp live'
+  simp only [e] at member'
+  have miss : (s.getX 16#5).toNat ≠ g := fun eq ↦ absentErase _ nd (eq.symm ▸ member')
+  simp only [storeMiss (p := s.getX 12#5) hg (by omega) (by omega)]
+  refine prev
+theorem line322 : Line historyAt 322 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim322] at before
+  simp only [book322] at old
+  have ⟨b, top⟩ := old
+  simp only [card322] at inv
+  have ⟨batch, cursor, scan⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x71000718 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨323,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim323,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+theorem line323 : Line historyAt 323 := by
+  refine fun s g tr pc hg cp before ↦ ?_
+  have ⟨past,ctx,inv,tail,cs,old,mem⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [claim323] at before
+  simp only [book323] at old
+  have ⟨b, top⟩ := old
+  simp only [card323] at inv
+  have ⟨batch, cursor, scan⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x17ffffe0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x3ffffe0#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨291,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [claim291,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine fun live' ↦ ?_
+  have prev := before live'
+  refine prev
+
+theorem history137to148 : interval (Line historyAt) 137 148 :=
+  unionInterval (unitInterval line137)
+    (unionInterval (unitInterval line138)
+    (unionInterval (unitInterval line139)
+    (unionInterval (unitInterval line140)
+    (unionInterval (unitInterval line141)
+    (unionInterval (unitInterval line142)
+    (unionInterval (unitInterval line143)
+    (unionInterval (unitInterval line144)
+    (unionInterval (unitInterval line145)
+    (unionInterval (unitInterval line146)
+    (unitInterval line147))))))))))
+
+theorem history148to160 : interval (Line historyAt) 148 160 :=
+  unionInterval (unitInterval line148)
+    (unionInterval (unitInterval line149)
+    (unionInterval (unitInterval line150)
+    (unionInterval (unitInterval line151)
+    (unionInterval (unitInterval line152)
+    (unionInterval (unitInterval line153)
+    (unionInterval (unitInterval line154)
+    (unionInterval (unitInterval line155)
+    (unionInterval (unitInterval line156)
+    (unionInterval (unitInterval line157)
+    (unionInterval (unitInterval line158)
+    (unitInterval line159)))))))))))
+
+theorem history137to160 : interval (Line historyAt) 137 160 :=
+  unionInterval history137to148 history148to160
+
+theorem history160to171 : interval (Line historyAt) 160 171 :=
+  unionInterval (unitInterval line160)
+    (unionInterval (unitInterval line161)
+    (unionInterval (unitInterval line162)
+    (unionInterval (unitInterval line163)
+    (unionInterval (unitInterval line164)
+    (unionInterval (unitInterval line165)
+    (unionInterval (unitInterval line166)
+    (unionInterval (unitInterval line167)
+    (unionInterval (unitInterval line168)
+    (unionInterval (unitInterval line169)
+    (unitInterval line170))))))))))
+
+theorem history171to183 : interval (Line historyAt) 171 183 :=
+  unionInterval (unitInterval line171)
+    (unionInterval (unitInterval line172)
+    (unionInterval (unitInterval line173)
+    (unionInterval (unitInterval line174)
+    (unionInterval (unitInterval line175)
+    (unionInterval (unitInterval line176)
+    (unionInterval (unitInterval line177)
+    (unionInterval (unitInterval line178)
+    (unionInterval (unitInterval line179)
+    (unionInterval (unitInterval line180)
+    (unionInterval (unitInterval line181)
+    (unitInterval line182)))))))))))
+
+theorem history160to183 : interval (Line historyAt) 160 183 :=
+  unionInterval history160to171 history171to183
+
+theorem history137to183 : interval (Line historyAt) 137 183 :=
+  unionInterval history137to160 history160to183
+
+theorem history183to194 : interval (Line historyAt) 183 194 :=
+  unionInterval (unitInterval line183)
+    (unionInterval (unitInterval line184)
+    (unionInterval (unitInterval line185)
+    (unionInterval (unitInterval line186)
+    (unionInterval (unitInterval line187)
+    (unionInterval (unitInterval line188)
+    (unionInterval (unitInterval line189)
+    (unionInterval (unitInterval line190)
+    (unionInterval (unitInterval line191)
+    (unionInterval (unitInterval line192)
+    (unitInterval line193))))))))))
+
+theorem history194to206 : interval (Line historyAt) 194 206 :=
+  unionInterval (unitInterval line194)
+    (unionInterval (unitInterval line195)
+    (unionInterval (unitInterval line196)
+    (unionInterval (unitInterval line197)
+    (unionInterval (unitInterval line198)
+    (unionInterval (unitInterval line199)
+    (unionInterval (unitInterval line200)
+    (unionInterval (unitInterval line201)
+    (unionInterval (unitInterval line202)
+    (unionInterval (unitInterval line203)
+    (unionInterval (unitInterval line204)
+    (unitInterval line205)))))))))))
+
+theorem history183to206 : interval (Line historyAt) 183 206 :=
+  unionInterval history183to194 history194to206
+
+theorem history206to218 : interval (Line historyAt) 206 218 :=
+  unionInterval (unitInterval line206)
+    (unionInterval (unitInterval line207)
+    (unionInterval (unitInterval line208)
+    (unionInterval (unitInterval line209)
+    (unionInterval (unitInterval line210)
+    (unionInterval (unitInterval line211)
+    (unionInterval (unitInterval line212)
+    (unionInterval (unitInterval line213)
+    (unionInterval (unitInterval line214)
+    (unionInterval (unitInterval line215)
+    (unionInterval (unitInterval line216)
+    (unitInterval line217)))))))))))
+
+theorem history218to230 : interval (Line historyAt) 218 230 :=
+  unionInterval (unitInterval line218)
+    (unionInterval (unitInterval line219)
+    (unionInterval (unitInterval line220)
+    (unionInterval (unitInterval line221)
+    (unionInterval (unitInterval line222)
+    (unionInterval (unitInterval line223)
+    (unionInterval (unitInterval line224)
+    (unionInterval (unitInterval line225)
+    (unionInterval (unitInterval line226)
+    (unionInterval (unitInterval line227)
+    (unionInterval (unitInterval line228)
+    (unitInterval line229)))))))))))
+
+theorem history206to230 : interval (Line historyAt) 206 230 :=
+  unionInterval history206to218 history218to230
+
+theorem history183to230 : interval (Line historyAt) 183 230 :=
+  unionInterval history183to206 history206to230
+
+theorem history137to230 : interval (Line historyAt) 137 230 :=
+  unionInterval history137to183 history183to230
+
+theorem history230to241 : interval (Line historyAt) 230 241 :=
+  unionInterval (unitInterval line230)
+    (unionInterval (unitInterval line231)
+    (unionInterval (unitInterval line232)
+    (unionInterval (unitInterval line233)
+    (unionInterval (unitInterval line234)
+    (unionInterval (unitInterval line235)
+    (unionInterval (unitInterval line236)
+    (unionInterval (unitInterval line237)
+    (unionInterval (unitInterval line238)
+    (unionInterval (unitInterval line239)
+    (unitInterval line240))))))))))
+
+theorem history241to253 : interval (Line historyAt) 241 253 :=
+  unionInterval (unitInterval line241)
+    (unionInterval (unitInterval line242)
+    (unionInterval (unitInterval line243)
+    (unionInterval (unitInterval line244)
+    (unionInterval (unitInterval line245)
+    (unionInterval (unitInterval line246)
+    (unionInterval (unitInterval line247)
+    (unionInterval (unitInterval line248)
+    (unionInterval (unitInterval line249)
+    (unionInterval (unitInterval line250)
+    (unionInterval (unitInterval line251)
+    (unitInterval line252)))))))))))
+
+theorem history230to253 : interval (Line historyAt) 230 253 :=
+  unionInterval history230to241 history241to253
+
+theorem history253to265 : interval (Line historyAt) 253 265 :=
+  unionInterval (unitInterval line253)
+    (unionInterval (unitInterval line254)
+    (unionInterval (unitInterval line255)
+    (unionInterval (unitInterval line256)
+    (unionInterval (unitInterval line257)
+    (unionInterval (unitInterval line258)
+    (unionInterval (unitInterval line259)
+    (unionInterval (unitInterval line260)
+    (unionInterval (unitInterval line261)
+    (unionInterval (unitInterval line262)
+    (unionInterval (unitInterval line263)
+    (unitInterval line264)))))))))))
+
+theorem history265to277 : interval (Line historyAt) 265 277 :=
+  unionInterval (unitInterval line265)
+    (unionInterval (unitInterval line266)
+    (unionInterval (unitInterval line267)
+    (unionInterval (unitInterval line268)
+    (unionInterval (unitInterval line269)
+    (unionInterval (unitInterval line270)
+    (unionInterval (unitInterval line271)
+    (unionInterval (unitInterval line272)
+    (unionInterval (unitInterval line273)
+    (unionInterval (unitInterval line274)
+    (unionInterval (unitInterval line275)
+    (unitInterval line276)))))))))))
+
+theorem history253to277 : interval (Line historyAt) 253 277 :=
+  unionInterval history253to265 history265to277
+
+theorem history230to277 : interval (Line historyAt) 230 277 :=
+  unionInterval history230to253 history253to277
+
+theorem history277to288 : interval (Line historyAt) 277 288 :=
+  unionInterval (unitInterval line277)
+    (unionInterval (unitInterval line278)
+    (unionInterval (unitInterval line279)
+    (unionInterval (unitInterval line280)
+    (unionInterval (unitInterval line281)
+    (unionInterval (unitInterval line282)
+    (unionInterval (unitInterval line283)
+    (unionInterval (unitInterval line284)
+    (unionInterval (unitInterval line285)
+    (unionInterval (unitInterval line286)
+    (unitInterval line287))))))))))
+
+theorem history288to300 : interval (Line historyAt) 288 300 :=
+  unionInterval (unitInterval line288)
+    (unionInterval (unitInterval line289)
+    (unionInterval (unitInterval line290)
+    (unionInterval (unitInterval line291)
+    (unionInterval (unitInterval line292)
+    (unionInterval (unitInterval line293)
+    (unionInterval (unitInterval line294)
+    (unionInterval (unitInterval line295)
+    (unionInterval (unitInterval line296)
+    (unionInterval (unitInterval line297)
+    (unionInterval (unitInterval line298)
+    (unitInterval line299)))))))))))
+
+theorem history277to300 : interval (Line historyAt) 277 300 :=
+  unionInterval history277to288 history288to300
+
+theorem history300to312 : interval (Line historyAt) 300 312 :=
+  unionInterval (unitInterval line300)
+    (unionInterval (unitInterval line301)
+    (unionInterval (unitInterval line302)
+    (unionInterval (unitInterval line303)
+    (unionInterval (unitInterval line304)
+    (unionInterval (unitInterval line305)
+    (unionInterval (unitInterval line306)
+    (unionInterval (unitInterval line307)
+    (unionInterval (unitInterval line308)
+    (unionInterval (unitInterval line309)
+    (unionInterval (unitInterval line310)
+    (unitInterval line311)))))))))))
+
+theorem history312to324 : interval (Line historyAt) 312 324 :=
+  unionInterval (unitInterval line312)
+    (unionInterval (unitInterval line313)
+    (unionInterval (unitInterval line314)
+    (unionInterval (unitInterval line315)
+    (unionInterval (unitInterval line316)
+    (unionInterval (unitInterval line317)
+    (unionInterval (unitInterval line318)
+    (unionInterval (unitInterval line319)
+    (unionInterval (unitInterval line320)
+    (unionInterval (unitInterval line321)
+    (unionInterval (unitInterval line322)
+    (unitInterval line323)))))))))))
+
+theorem history300to324 : interval (Line historyAt) 300 324 :=
+  unionInterval history300to312 history312to324
+
+theorem history277to324 : interval (Line historyAt) 277 324 :=
+  unionInterval history277to300 history300to324
+
+theorem history230to324 : interval (Line historyAt) 230 324 :=
+  unionInterval history230to277 history277to324
+
+theorem history137to324 : interval (Line historyAt) 137 324 :=
+  unionInterval history137to230 history230to324
+
+theorem observed {ls ep tm n ws s tr t} (nd : (ls ++ [ep,tm]).Nodup) (setup : serviceStart s tm)
+    (run' : prefixRun ep n (ls ++ [ep,tm]) ws s tr t) {g} (hg : g < 43064) :
+    Located (historyAt g tr) t := by
+  refine walkHistory history137to324 nd setup hg n 0 [] s tr t ⟨rfl,rfl⟩
+    ⟨137,by decide +kernel,setup.1.1.1,?_⟩ run'
+  simp only [claim137]
+  refine fun bad ↦ False.elim (Bool.false_ne_true bad)
+
+theorem parserHistory_proof : parserHistory := by
+  refine fun ls ep tm n ws s tr t nd setup run' pc ↦ ?_
+  have here := locate (atBook ls ep tm n ws s tr t nd setup.1 run').1 pc (by omega)
+  simp only [book183] at here
+  have mem := here.2.2
+  have obs := locate (observed nd setup run' (here.1.2.2.1 _ mem)) pc (by omega)
+  simp only [claim183] at obs
+  have ⟨one,young,_,_,fed,prior⟩ := (obs (List.mem_filter.mp mem).2).2 True.intro
+  have ⟨h,last,live,st,v,age'⟩ := prior t rfl
+  refine ⟨h,last,live,one,⟨st,v,young,age'.symm⟩,fed t rfl⟩
+
+theorem servingSnapshot_proof : servingSnapshot := by
+  refine snapshotFrom (fun ls ep tm n ws s tr t nd setup run' pc g hg live ↦ ?_)
+  have obs := locate (observed nd setup run' hg) pc (by omega)
+  simp only [claim284] at obs
+  refine obs live
+
+theorem waitingFrontier_proof : waitingFrontier := by
+  refine fun ls ep tm n ws s tr t nd setup run' g mem one ↦ ?_
+  have live := (List.mem_filter.mp mem).2
+  have loc := (atBook ls ep tm n ws s tr t nd setup.1 run').1
+  refine ⟨fun sites ↦ ?_,fun pc ↦ ?_⟩
+  · refine sites.elim (fun pc ↦ ?_) (fun sites ↦ sites.elim (fun pc ↦ ?_) (fun sites ↦ sites.elim (fun pc ↦ ?_) (fun pc ↦ ?_)))
+    · have here := locate loc pc (by omega)
+      simp only [book137] at here
+      have obs := locate (observed nd setup run' (here.1.2.2.1 _ mem)) pc (by omega)
+      simp only [claim137] at obs
+      refine validWaiting (obs live) one
+    · have here := locate loc pc (by omega)
+      simp only [book149] at here
+      have obs := locate (observed nd setup run' (here.1.2.2.1 _ mem)) pc (by omega)
+      simp only [claim149] at obs
+      refine validWaiting (obs live) one
+    · have here := locate loc pc (by omega)
+      simp only [book171] at here
+      have obs := locate (observed nd setup run' (here.1.2.2.1 _ mem)) pc (by omega)
+      simp only [claim171] at obs
+      refine validWaiting (obs live).1 one
+    · have here := locate loc pc (by omega)
+      simp only [book280] at here
+      have obs := locate (observed nd setup run' (here.1.2.2.1 _ mem)) pc (by omega)
+      simp only [claim280] at obs
+      refine validWaiting (obs live) one
+  · have here := locate loc pc (by omega)
+    simp only [book291] at here
+    have obs := locate (observed nd setup run' (here.1.2.2.1 _ mem)) pc (by omega)
+    simp only [claim291] at obs
+    refine validWaiting (obs live) one
