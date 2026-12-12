@@ -21,7 +21,7 @@ def collect():
                     assert None not in row and None not in row.values(), row
                     row["trace_sha256"] = hashlib.sha256(Path(trace).read_bytes()).hexdigest() if trace != "-" else ""
                     if writer is None:
-                        writer = csv.DictWriter(out, fieldnames=row.keys())
+                        writer = csv.DictWriter(out, fieldnames=row.keys(), lineterminator="\n")
                         writer.writeheader()
                     writer.writerow(row)
                     out.flush()

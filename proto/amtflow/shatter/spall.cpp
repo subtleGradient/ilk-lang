@@ -29,7 +29,7 @@ double envelope(double x, int n) {
 
 // u_i at nodes, e_i and z_i in the link from i to i+1.
 void run(int n, double E, double A, double offset, int sub, int L, int R, FILE *trace,
-         int duration=100, int parallel=0) {
+         int duration=100, int parallel=0, int knock=0) {
     const double dt = 1./sub, decay = std::exp(-dt*s);
     std::vector<double> e(n), z(n,E), u(n), force(n);
     double mean = 0;
@@ -56,10 +56,18 @@ void run(int n, double E, double A, double offset, int sub, int L, int R, FILE *
     double first = -1, lo = INFINITY, hi = 0, sum = 0, maxgap = 0;
     int born = -1, tracked = -1, count = 0, most = 0;
     bool intact = true, survived = true;
+    double injected=0, afterMin=INFINITY, afterMax=0;
     for (int step=0; step<=duration*n*sub; ++step) {
         // Kick / drift / exact relaxation / drift / kick, symmetric in time.
         double ke=0, pe=0, p=0, gap=0;
         int open=0, which=-1;
+        if (knock && step==1500*n*sub) {
+            for (int i=0; i<n; ++i) {
+                double dv=knock*.01*std::sin(2*std::acos(-1.)*i/n);
+                injected+=dv*(u[i]+dv/2);
+                u[i]+=dv;
+            }
+        }
         for (int i=0; i<n; ++i) {
             if (!(e[i]>-1) || !std::isfinite(e[i]+z[i]+u[i])) {
                 std::printf("unresolved,%.8g,%d,,,,,,,,,,\n",step*dt,i);
@@ -77,11 +85,15 @@ void run(int n, double E, double A, double offset, int sub, int L, int R, FILE *
             force[i] = k*b.f+m*b.g*dz;
         }
         if (!step) {initial=ke+pe; p0=p;}
-        double d = std::abs(ke+pe+loss-initial);
+        double d = std::abs(ke+pe+loss-initial-injected);
         err = std::max(err,initial==0 ? d : d/initial);
         perr = std::max(perr,std::abs(p-p0));
         if (open && born<0) {first=step*dt/n; born=which;}
         if (born>=0 && e[born]<=r) survived=false;
+        if (knock && step>=1500*n*sub && born>=0) {
+            afterMin=std::min(afterMin,e[born]-r);
+            afterMax=std::max(afterMax,e[born]-r);
+        }
         if (!survived && duration>100) {
             std::printf("reclosed,%.9g,%d,%d,%.9g,,,,,,%.9g,%.9g,%.9g,%.9g,,\n",
                 first,born,most,maxgap,err,perr,initial,step*dt/n);
@@ -126,6 +138,7 @@ void run(int n, double E, double A, double offset, int sub, int L, int R, FILE *
                     ? std::sqrt(2*(n-1)*residual/k) : -1;
                 std::printf(",%d,%.9g,%.9g",duration,bound,ke+pe);
             }
+            if (knock) std::printf(",%.9g,%.9g,%.9g",injected,afterMin,afterMax);
             std::putchar('\n');
             break;
         }
@@ -159,9 +172,17 @@ void run(int n, double E, double A, double offset, int sub, int L, int R, FILE *
 
 int main(int argc,char **argv) {
     bool matched = argc==2 && std::string_view(argv[1])=="matched";
+    bool knock = argc==2 && std::string_view(argv[1])=="knock";
     if (matched) std::printf("recipe,");
-    std::printf("N,E,A,offset,sub,L,R,status,birth_N,link,max_count,max_gap,late_link,min,mean,max,kinetic_frac,book_error,dp,energy0%s\n",argc==10?",end_N,bound,energy_end":"");
-    if (matched) {
+    if (knock) std::printf("sign,");
+    std::printf("N,E,A,offset,sub,L,R,status,birth_N,link,max_count,max_gap,late_link,min,mean,max,kinetic_frac,book_error,dp,energy0%s%s\n",
+        (argc==10 || knock)?",end_N,bound,energy_end":"",knock?",work,after_min,after_max":"");
+    if (knock) {
+        for (int sign : {-1,1}) for (int sub : {16,32}) {
+            std::printf("%d,", sign);
+            run(64,.02,.045,.25,sub,1,1,nullptr,3000,0,sign);
+        }
+    } else if (matched) {
         const char *names[]={"collide","parallel","parallel_zero_momentum","no_preload"};
         for (double pos:{.17,.39,.71}) for (int i=0;i<4;++i) {
             std::printf("%s,",names[i]);
