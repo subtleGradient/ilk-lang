@@ -79,7 +79,10 @@ are checked through `exactLoop` (`e9bf706`).
 [Progress to observable calls](task-tick-loop-productivity.md) now bounds
 every silent path to a trap and every wake to the next wait under normal returns.
 
-**Still open:** prove [setup](task-tick-setup-proof.md), then apply a
+The [setup proof](task-tick-setup-proof.md) derives the loop preconditions and
+initial watches from process entry and checks the failure exit separately.
+
+**Still open:** apply a
 [nonreturning proof gate](task-tick-nonreturning-gate.md) to the composed ELF theorem.
 Scheduling, peer receipt and wall time are separate. No whole-server label earned.
 
