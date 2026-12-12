@@ -30,7 +30,7 @@ from numpy.polynomial.legendre import leggauss
 from scipy.optimize import brentq, minimize
 from scipy.special import erf, spherical_jn, spherical_yn
 from scipy.integrate import solve_ivp
-from scipy.linalg import eig_banded, solve_banded
+from scipy.linalg import eig_banded, expm, solve_banded
 
 _TRAPZ = getattr(np, "trapezoid", getattr(np, "trapz", None))
 
@@ -135,19 +135,23 @@ def build_unfolded_strings():
             ph_s = (ph_s - (np.interp(ph_s, ph_ref, s_cum) - su_t) / js_c) % (2.0 * np.pi)
         ph_s[0] = 0.0
         r0, r1, js = unit_trefoil_kinematics(ph_s)
+        r_pts = (l_sp / ell_ex) * r0
+        poly_len = float(np.sum(np.linalg.norm(np.roll(r_pts, -1, axis=0) - r_pts, axis=-1)))
         return {
-            "r": (l_sp / ell_ex) * r0,
+            "r": r_pts,
             "T": r1 / js[:, None],
             "ds_0": l_0 / n_s,
             "r_t": r_tube,
             "n_s": n_s,
+            "poly_len": poly_len,
         }
 
     p48, n48 = mk_string(l_p, R_TP, 48), mk_string(l_n, R_TN, 48)
     p36, n36 = mk_string(l_p, R_TP, 36), mk_string(l_n, R_TN, 36)
+    p24, n24 = mk_string(l_p, R_TP, 24), mk_string(l_n, R_TN, 24)
     rho2_n = float(np.mean(n48["r"][:, 0] ** 2 + n48["r"][:, 1] ** 2))
     t_rot = (HBAR_C ** 2) / (2.0 * M_0 * rho2_n)
-    return rst_n, l_p, l_n, t_rot, p48, n48, p36, n36
+    return rst_n, l_p, l_n, t_rot, p48, n48, p36, n36, p24, n24
 
 
 def build_wakes_from_strings(str_p, str_n):
@@ -583,12 +587,6 @@ def calibrate_pack_and_verify(eta_csb, al5, fits, d_grid, ch):
 
     stapp_bare = {el: solve_stapp_bare(el) for el in (25.0, 50.0, 100.0)}
 
-    gs_opep = float(brentq(lambda g: deut_bare_opep(g, False) + 2.22457, 40.0, 220.0, xtol=1e-6))
-    _, ub_d, wb_d = deut_bare_opep(gs_opep, True)
-    pd_bare = 100.0 * float(_TRAPZ(wb_d ** 2, rf))
-    qd_bare = float(_TRAPZ((rf ** 2) * wb_d * (np.sqrt(8.0) * ub_d - wb_d), rf) / 20.0)
-    mu_d_bare = (MU_P_EMP + MU_N_EMP) - 1.5 * (MU_P_EMP + MU_N_EMP - 0.5) * (pd_bare / 100.0)
-
     d_safe = np.maximum(d_grid, 1e-8)
     vc_erf_d = np.where(
         d_grid > 1e-8,
@@ -644,7 +642,7 @@ def calibrate_pack_and_verify(eta_csb, al5, fits, d_grid, ch):
         [sog[ck] for ck in ch_order]
     ).astype("<f8")
     b85 = base64.b85encode(zlib.compress(vec.tobytes(), level=9)).decode("ascii")
-    return vec, b85, {
+    return vec, b85, betas, sog, {
         "g_s": g_s, "c_fb": c_fb, "e_d": e_d, "p_d": p_d, "q_d": q_d, "re_d": re_d,
         "pd_bare": pd_bare, "qd_bare": qd_bare, "mu_d_bare": mu_d_bare,
         "as_bare": as_bare, "eta_bare": eta_bare, "stapp_bare": stapp_bare,
@@ -654,12 +652,348 @@ def calibrate_pack_and_verify(eta_csb, al5, fits, d_grid, ch):
     }
 
 
+def verify_isochoric_5shear_sl3(p24, n24, t_rot, betas, al5, fits, sog, g_s_bank, c_fb_bank):
+    """
+    Non-destructive V3.4 -> V4.0 Continuum Verification (Zero Extra Parameters):
+    Replaces rigid-wireframe trefoil collisions with volume-preserving 5-shear
+    isochoric deformation F = exp(E_dev) in SL(3, R) (Tr E_dev = 0, det F == 1)
+    across all three kernels (V_sp, S, M_v) under 50% rest-mass virial shear
+    stiffness (1/2 M_N c^2 Tr(E_dev^2), Eq. 46) + own-tube steric self-contact,
+    paired with f2-dressed Rung-1/2 OPEP tensor V_T(r) / (1 + s_pn(r)).
+    """
+    idx_i, idx_j = np.triu_indices(p24["n_s"], k=1)
+    non_adj = np.minimum(idx_j - idx_i, p24["n_s"] - (idx_j - idx_i)) >= 3
+    ia_s, ja_s = idx_i[non_adj], idx_j[non_adj]
+    dsm = (p24["ds_0"] * n24["ds_0"]) / (4.0 * np.pi)
+    s2_0 = R_TP ** 2 + R_TN ** 2
+    dt_0 = float(np.sqrt((R_TP + R_TN) ** 2 + s2_0))
+
+    def self_sp_val(r_pts, r_t_v):
+        d_self = np.linalg.norm(r_pts[ia_s] - r_pts[ja_s], axis=-1)
+        s2 = 2.0 * (r_t_v ** 2)
+        dt = np.sqrt(6.0) * r_t_v
+        d2 = d_self ** 2 + s2
+        d1 = np.sqrt(d2)
+        ep = np.minimum(1.0, (dt ** 2 / d2) * np.exp(-np.maximum(0.0, d1 - dt) / R_2PI))
+        a2 = np.sqrt((1.0 - ep) ** 2 + ALPHA ** 2)
+        return float(np.sum(0.5 * KAP_HOOKE * (ep ** 2 / a2) * dsm))
+
+    self_p0 = self_sp_val(p24["r"], R_TP)
+    self_n0 = self_sp_val(n24["r"], R_TN)
+
+    def eval_all3(ra, ta, r_ta, rb, tb, r_tb):
+        s2 = r_ta ** 2 + r_tb ** 2
+        dt = np.sqrt((r_ta + r_tb) ** 2 + s2)
+        d2 = np.sum((ra[:, None, :] - rb[None, :, :]) ** 2, axis=-1) + s2
+        d12 = np.sqrt(d2)
+        eps = np.minimum(1.0, (dt ** 2 / d2) * np.exp(-np.maximum(0.0, d12 - dt) / R_2PI))
+        as2 = np.sqrt((1.0 - eps) ** 2 + ALPHA ** 2)
+        lpi = R_PI * np.sqrt(as2)
+        g_de = (R_E ** 2) / (d2 + R_E ** 2)
+        v_sp = float(np.sum(0.5 * KAP_HOOKE * (eps ** 2 / as2) * dsm))
+        s_sc = float(np.sum(g_de * (np.exp(-2.0 * d12 / lpi) / d12) * dsm))
+        m_vv = float(np.sum(
+            3.0 * (ta @ tb.T) * g_de * (np.exp(-d12 / lpi) / d12) * (1.0 - d12 / (2.0 * lpi)) * dsm
+        ))
+        return v_sp, s_sc, m_vv
+
+    def exp_5shear(x5):
+        e1, e2, sxy, sxz, syz = x5
+        d1 = e1 + e2 / np.sqrt(3.0)
+        d2 = -e1 + e2 / np.sqrt(3.0)
+        d3 = -2.0 * e2 / np.sqrt(3.0)
+        e_dev = np.array([[d1, sxy, sxz], [sxy, d2, syz], [sxz, syz, d3]])
+        return expm(e_dev), float(np.sum(e_dev ** 2))
+
+    th_m = float(np.arccos(1.0 / np.sqrt(3.0)))
+    az_cube = 0.25 * np.pi + 0.5 * np.pi * np.arange(4)
+    frames_s1 = [(euler_zyz(pa, th_m, 0.0), euler_zyz(pb, th_m, np.pi / 3.0))
+                 for pa in az_cube for pb in az_cube]
+    frames_s0 = [(euler_zyz(pa, th_m, 0.0), euler_zyz(pa + np.pi, np.pi - th_m, dg))
+                 for pa in az_cube for dg in np.linspace(0.0, 0.5 * np.pi, 4)]
+    u_quad = [
+        (np.array([1.0, 0.0, 0.0]), 4.0 / 15.0),
+        (np.array([0.0, 0.0, 1.0]), 2.0 / 15.0),
+        (np.array([1.0, 1.0, 1.0]) / np.sqrt(3.0), 9.0 / 15.0),
+    ]
+    d_scan = np.array([0.15, 0.35, 0.55, 0.70, 0.85, 1.00, 1.20, 1.45, 1.75, 2.20])
+
+    def relax_channel(frames):
+        ra_16 = np.array([p24["r"] @ fa.T for fa, _ in frames])
+        ta_16 = np.array([p24["T"] @ fa.T for fa, _ in frames])
+        rb_16 = np.array([n24["r"] @ fb.T for _, fb in frames])
+        tb_16 = np.array([n24["T"] @ fb.T for _, fb in frames])
+        tdot_16 = np.einsum("cik,cjk->cij", ta_16, tb_16)
+
+        out_rig = np.zeros((len(d_scan), 3))
+        out_iso = np.zeros((len(d_scan), 3))
+        e_sh_c = 0.5 * M_N
+        for idx, dv in enumerate(d_scan):
+            r_acc = np.zeros(3)
+            i_acc = np.zeros(3)
+            for uv, wu in u_quad:
+                shift = dv * uv
+                d2 = np.sum(
+                    (ra_16[:, :, None, :] - (rb_16[:, None, :, :] + shift[None, None, None, :])) ** 2,
+                    axis=-1
+                ) + s2_0
+                d12 = np.sqrt(d2)
+                eps = np.minimum(1.0, (dt_0 ** 2 / d2) * np.exp(-np.maximum(0.0, d12 - dt_0) / R_2PI))
+                as2 = np.sqrt((1.0 - eps) ** 2 + ALPHA ** 2)
+                lpi = R_PI * np.sqrt(as2)
+                g_de = (R_E ** 2) / (d2 + R_E ** 2)
+                rig_16 = np.column_stack([
+                    np.sum(0.5 * KAP_HOOKE * (eps ** 2 / as2) * dsm, axis=(1, 2)),
+                    np.sum(g_de * (np.exp(-2.0 * d12 / lpi) / d12) * dsm, axis=(1, 2)),
+                    np.sum(3.0 * tdot_16 * g_de * (np.exp(-d12 / lpi) / d12) *
+                           (1.0 - d12 / (2.0 * lpi)) * dsm, axis=(1, 2)),
+                ])
+                wt_r = np.exp(-(rig_16[:, 0] - rig_16[:, 0].min()) / t_rot)
+                wt_r /= np.sum(wt_r)
+                r_acc += wu * (wt_r @ rig_16)
+                if dv > 1.75 or rig_16[:, 0].min() < 0.05:
+                    i_acc += wu * (wt_r @ rig_16)
+                    continue
+                order = np.argsort(rig_16[:, 0])[:2]
+                iso_2 = np.zeros((2, 3))
+                for m_i, k_st in enumerate(order):
+                    ra0, ta0, rb0, tb0 = ra_16[k_st], ta_16[k_st], rb_16[k_st], tb_16[k_st]
+
+                    def unpack_eval(x):
+                        ua, te2a = exp_5shear(x[:5])
+                        ub, te2b = exp_5shear(x[5:10])
+                        ra, rb = ra0 @ ua.T, rb0 @ ub.T
+                        ta = ta0 @ ua.T
+                        ta /= np.linalg.norm(ta, axis=-1, keepdims=True)
+                        tb = tb0 @ ub.T
+                        tb /= np.linalg.norm(tb, axis=-1, keepdims=True)
+                        la = float(np.sum(np.linalg.norm(np.roll(ra, -1, 0) - ra, axis=-1)))
+                        lb = float(np.sum(np.linalg.norm(np.roll(rb, -1, 0) - rb, axis=-1)))
+                        rta = R_TP * np.sqrt(p24["poly_len"] / max(la, 1e-6))
+                        rtb = R_TN * np.sqrt(n24["poly_len"] / max(lb, 1e-6))
+                        es = (e_sh_c * (te2a + te2b) +
+                              max(0.0, self_sp_val(ra, rta) - self_p0) +
+                              max(0.0, self_sp_val(rb, rtb) - self_n0))
+                        vsp, ssc, mvv = eval_all3(ra, ta, rta, rb + shift[None, :], tb, rtb)
+                        return vsp + es, ssc, mvv
+
+                    res = minimize(lambda x: unpack_eval(x)[0], np.zeros(10), method="Powell",
+                                   options={"xtol": 5e-3, "ftol": 0.25, "maxiter": 12})
+                    vt_v, ss_v, mv_v = unpack_eval(res.x)
+                    iso_2[m_i] = [vt_v, ss_v, mv_v] if vt_v < rig_16[k_st, 0] else rig_16[k_st]
+                wt_i = np.exp(-(iso_2[:, 0] - iso_2[:, 0].min()) / t_rot)
+                wt_i /= np.sum(wt_i)
+                i_acc += wu * (wt_i @ iso_2)
+            out_rig[idx], out_iso[idx] = r_acc, i_acc
+        return out_rig, out_iso
+
+    rig_s1, iso_s1 = relax_channel(frames_s1)
+    rig_s0, iso_s0 = relax_channel(frames_s0)
+
+    rf = np.linspace(0.02, 24.0, 960)
+    dr = rf[1] - rf[0]
+    kd = HB2_2MU_NP / (dr ** 2)
+    g5_rf = np.exp(-(rf[:, None] ** 2) * al5[None, :])
+    spn = np.maximum(0.0, g5_rf @ fits["s_pn"])
+    f2_r = 1.0 / (1.0 + spn)
+    df2_r = 2.0 * (g5_rf @ (al5 * fits["s_pn"])) * (f2_r ** 2)
+    rm = np.concatenate([[0.5 * dr], 0.5 * (rf[:-1] + rf[1:]), [rf[-1] + 0.5 * dr]])
+    f2_m = 1.0 / (1.0 + np.maximum(0.0, np.exp(-(rm[:, None] ** 2) * al5[None, :]) @ fits["s_pn"]))
+    fl, fr = f2_m[:-1], f2_m[1:]
+    t_diag_s = kd * (fl + fr) + HB2_2MU_NP * df2_r
+    t_diag_d = t_diag_s + 6.0 * HB2_2MU_NP * f2_r / (rf ** 2)
+    gm_rf = np.exp(-(rf[:, None] ** 2) * betas[None, :])
+
+    c_odc1 = sog["VC_pn_od"]
+    c_sc1 = (sog["VC_pn_od"] - sog["VC_pn_ev"]) / g_s_bank
+    c_od0 = sog["V0_pn_od"]
+    c_s0 = (sog["V0_pn_od"] - sog["V0_pn_ev"]) / (g_s_bank - c_fb_bank)
+
+    dv1 = (iso_s1[:, 0] - rig_s1[:, 0]) - G_M_FIXED * (iso_s1[:, 2] - rig_s1[:, 2])
+    dv0 = (iso_s0[:, 0] - rig_s0[:, 0]) - G_M_FIXED * (iso_s0[:, 2] - rig_s0[:, 2])
+    rs1 = iso_s1[:, 1] / np.maximum(rig_s1[:, 1], 1e-9)
+    rs0 = iso_s0[:, 1] / np.maximum(rig_s0[:, 1], 1e-9)
+
+    od1_iso = (gm_rf @ c_odc1) + np.interp(rf, d_scan, dv1, left=dv1[0], right=0.0)
+    od0_iso = (gm_rf @ c_od0) + np.interp(rf, d_scan, dv0, left=dv0[0], right=0.0)
+    sc1_iso = (gm_rf @ c_sc1) * np.interp(rf, d_scan, rs1, left=rs1[0], right=1.0)
+    sc0_iso = (gm_rf @ c_s0) * np.interp(rf, d_scan, rs0, left=rs0[0], right=1.0)
+
+    r1_bes = 4.4934094579 * (HBAR_C / M_N)
+
+    def vt_f2_fn(r_v):
+        x = r_v / R_PI
+        ra = np.atleast_1d(r_v)
+        sp = np.maximum(0.0, np.exp(-(ra[:, None] ** 2) * al5[None, :]) @ fits["s_pn"])
+        sp = float(sp[0]) if np.ndim(r_v) == 0 else sp
+        return (-(0.9 * np.sqrt(ALPHA)) * (HBAR_C / R_PI) *
+                (1.0 + 3.0 / x + 3.0 / (x ** 2)) * (np.exp(-x) / x) *
+                ((1.0 - np.exp(-((r_v / r1_bes) ** 2))) ** 2)) / (1.0 + sp)
+
+    vt_rf = vt_f2_fn(rf)
+
+    def solve_d_iso(gs_v, full=False):
+        vc = -gs_v * sc1_iso + od1_iso
+        ab = np.zeros((3, 2 * len(rf)))
+        ab[0, 0::2] = t_diag_s + vc
+        ab[0, 1::2] = t_diag_d + vc - 2.0 * vt_rf
+        ab[1, 0::2] = np.sqrt(8.0) * vt_rf
+        ab[2, 0:-2:2] = ab[2, 1:-2:2] = -kd * fr[:-1]
+        if not full:
+            return float(eig_banded(ab, lower=True, eigvals_only=True, select="i", select_range=(0, 0))[0])
+        ev, vc_ = eig_banded(ab, lower=True, select="i", select_range=(0, 0))
+        u, w = vc_[0::2, 0].copy(), vc_[1::2, 0].copy()
+        if u[8] < 0.0:
+            u, w = -u, -w
+        nm = float(np.sqrt(_TRAPZ(u ** 2 + w ** 2, rf)))
+        return float(ev[0]), u / nm, w / nm
+
+    gs_iso = float(brentq(lambda g: solve_d_iso(g, False) + 2.22457, 10.0, 220.0, xtol=1e-6))
+    ed_i, ud_i, wd_i = solve_d_iso(gs_iso, True)
+    pd_i = 100.0 * float(_TRAPZ(wd_i ** 2, rf))
+    qd_i = float(_TRAPZ((rf ** 2) * wd_i * (np.sqrt(8.0) * ud_i - wd_i), rf) / 20.0)
+    gam_d = float(np.sqrt(2.0 * MU_NP * abs(ed_i)) / HBAR_C)
+    rmax_bc = rf[-1] + dr
+    def f_dec(r):
+        return np.exp(-gam_d * r) * (1.0 + 3.0 / (gam_d * r) + 3.0 / ((gam_d * r) ** 2))
+
+    def f_inc(r):
+        return np.exp(+gam_d * r) * (1.0 - 3.0 / (gam_d * r) + 3.0 / ((gam_d * r) ** 2))
+    
+    c_d = f_dec(rmax_bc) / f_inc(rmax_bc)
+    mk = (rf >= 14.0) & (rf <= 18.0)
+    as_i = float(np.mean(ud_i[mk] / (np.exp(-gam_d * rf[mk]) - np.exp(-gam_d * (2.0 * rmax_bc - rf[mk])))))
+    eta_i = float(np.mean(wd_i[mk] / (f_dec(rf[mk]) - c_d * f_inc(rf[mk])))) / as_i
+
+    vc_iso_arr = -gs_iso * sc1_iso + od1_iso
+
+    def stapp_iso(e_lab):
+        e_cm = (M_P / (M_P + M_N)) * e_lab
+        k = float(np.sqrt(2.0 * MU_NP * e_cm) / HBAR_C)
+
+        def rhs(r_v, y_v):
+            u_, up_, w_, wp_ = y_v
+            vc_ = float(np.interp(r_v, rf, vc_iso_arr))
+            vt_ = float(vt_f2_fn(r_v))
+            g5 = np.exp(-(r_v ** 2) * al5)
+            sig_ = max(0.0, float(g5 @ fits["s_pn"]))
+            dsig_ = float((-2.0 * r_v * al5 * g5) @ fits["s_pn"]) if sig_ > 0.0 else 0.0
+            fr_ = 1.0 / (1.0 + sig_)
+            dfr_ = -dsig_ / ((1.0 + sig_) ** 2)
+            return [
+                up_,
+                (-dfr_ * (up_ - u_ / r_v) + (vc_ * u_ + np.sqrt(8.0) * vt_ * w_ - e_cm * u_) / HB2_2MU_NP) / fr_,
+                wp_,
+                (-dfr_ * (wp_ - w_ / r_v) + (6.0 * fr_ / (r_v ** 2)) * w_ +
+                 ((vc_ - 2.0 * vt_) * w_ + np.sqrt(8.0) * vt_ * u_ - e_cm * w_) / HB2_2MU_NP) / fr_,
+            ]
+
+        r0, r1 = 1e-3, 20.0
+        s1 = solve_ivp(rhs, (r0, r1), [r0, 1.0, 0.0, 0.0], method="DOP853", rtol=1e-8, atol=1e-10)
+        s2 = solve_ivp(rhs, (r0, r1), [0.0, 0.0, r0 ** 3, 3.0 * (r0 ** 2)], method="DOP853", rtol=1e-8, atol=1e-10)
+        kr = k * r1
+        j0, j2, y0, y2 = spherical_jn(0, kr), spherical_jn(2, kr), spherical_yn(0, kr), spherical_yn(2, kr)
+        j0p, j2p = spherical_jn(0, kr, True), spherical_jn(2, kr, True)
+        y0p, y2p = spherical_yn(0, kr, True), spherical_yn(2, kr, True)
+        f_m = np.diag([kr * j0, kr * j2])
+        fp_m = np.diag([k * (j0 + kr * j0p), k * (j2 + kr * j2p)])
+        g_m = np.diag([-kr * y0, -kr * y2])
+        gp_m = np.diag([-k * (y0 + kr * y0p), -k * (y2 + kr * y2p)])
+        ab_m = np.linalg.solve(
+            np.block([[f_m, g_m], [fp_m, gp_m]]),
+            np.vstack([[[s1.y[0, -1], s2.y[0, -1]], [s1.y[2, -1], s2.y[2, -1]]],
+                       [[s1.y[1, -1], s2.y[1, -1]], [s1.y[3, -1], s2.y[3, -1]]]])
+        )
+        k_m = ab_m[2:, :] @ np.linalg.inv(ab_m[:2, :])
+        s_m = (np.eye(2) + 1.0j * k_m) @ np.linalg.inv(np.eye(2) - 1.0j * k_m)
+        d0, d2 = 0.5 * np.angle(s_m[0, 0]), 0.5 * np.angle(s_m[1, 1])
+        if d0 < 0.0:
+            d0 += np.pi
+        e1 = 0.5 * np.arcsin(np.clip(float(np.real(-1.0j * s_m[0, 1] * np.exp(-1.0j * (d0 + d2)))), -1.0, 1.0))
+        return float(np.degrees(d0)), float(np.degrees(d2)), float(np.degrees(e1))
+
+    stapp_i = {el: stapp_iso(el) for el in (25.0, 50.0, 100.0)}
+
+    def solve_1s0_iso(cfb_v):
+        v0 = (-gs_iso + cfb_v) * sc0_iso + od0_iso
+        m_in = len(rf) - 1
+        off = -kd * fr[:-1]
+        ab_s = np.zeros((3, m_in))
+        ab_s[0, 1:], ab_s[2, :-1] = off[:-1], off[:-1]
+        ab_s[1, :] = t_diag_s[:-1] + v0[:-1]
+        rhs = np.zeros(m_in)
+        rhs[-1] = -off[-1]
+        u_s = np.append(solve_banded((1, 1), ab_s, rhs), 1.0)
+        du = (u_s[-1] - u_s[-3]) / (2.0 * dr)
+        return float(rf[-2] - u_s[-2] / du)
+
+    c_sc = np.linspace(-30.0, 50.0, 81)
+    f_sc = np.array([1.0 / solve_1s0_iso(ct) + 1.0 / 23.74 for ct in c_sc])
+    ib = int(np.where((f_sc[:-1] > 0.0) & (f_sc[1:] < 0.0))[0][0])
+    cfb_iso = float(brentq(lambda c: 1.0 / solve_1s0_iso(c) + 1.0 / 23.74, c_sc[ib], c_sc[ib + 1], xtol=1e-6))
+
+    def p1s0_iso(e_lab):
+        e_cm = (M_P / (M_P + M_N)) * e_lab
+        k = float(np.sqrt(2.0 * MU_NP * e_cm) / HBAR_C)
+        v0_a = (-gs_iso + cfb_iso) * sc0_iso + od0_iso
+
+        def rhs(r_v, y_v):
+            u_, up_ = y_v
+            v0_ = float(np.interp(r_v, rf, v0_a))
+            g5 = np.exp(-(r_v ** 2) * al5)
+            sig_ = max(0.0, float(g5 @ fits["s_pn"]))
+            dsig_ = float((-2.0 * r_v * al5 * g5) @ fits["s_pn"]) if sig_ > 0.0 else 0.0
+            fr_ = 1.0 / (1.0 + sig_)
+            dfr_ = -dsig_ / ((1.0 + sig_) ** 2)
+            return [up_, (-dfr_ * (up_ - u_ / r_v) + (v0_ - e_cm) * u_ / HB2_2MU_NP) / fr_]
+
+        sol = solve_ivp(rhs, (1e-3, 18.0), [1e-3, 1.0], method="DOP853", rtol=1e-8, atol=1e-10)
+        ang = (np.arctan2(k * sol.y[0, -1], sol.y[1, -1]) - k * 18.0 + 0.5 * np.pi) % np.pi - 0.5 * np.pi
+        if ang < 0.0:
+            ang += np.pi
+        return float(np.degrees(ang))
+
+    def pwave_iso(v_arr, e_lab):
+        e_cm = (M_P / (M_P + M_N)) * e_lab
+        k_cm = float(np.sqrt(e_cm / HB2_2MU_NP))
+        m_in = len(rf) - 1
+        tp_d = t_diag_s + 2.0 * HB2_2MU_NP * f2_r / (rf ** 2)
+        off = -kd * fr[:-1]
+        ab_p = np.zeros((3, m_in))
+        ab_p[0, 1:], ab_p[2, :-1] = off[:-1], off[:-1]
+        ab_p[1, :] = tp_d[:-1] + v_arr[:-1] - e_cm
+        rhs = np.zeros(m_in)
+        rhs[-1] = -off[-1]
+        u_p = np.append(solve_banded((1, 1), ab_p, rhs), 1.0)
+        r1, r2, u1, u2 = rf[-6], rf[-1], u_p[-6], u_p[-1]
+        return float(np.rad2deg(np.arctan(
+            (u1 * r2 * spherical_jn(1, k_cm * r2) - u2 * r1 * spherical_jn(1, k_cm * r1)) /
+            (u1 * r2 * spherical_yn(1, k_cm * r2) - u2 * r1 * spherical_yn(1, k_cm * r1))
+        )))
+
+    vls_u = -3.0 * ((HBAR_C ** 2) / (2.0 * M_0)) * (2.0 * (g5_rf @ (al5 * fits["l_pn"])))
+    vt_3p = -(1.0 / 3.0) * vt_rf
+    p3_50 = (
+        pwave_iso(od1_iso - 4.0 * vt_3p - 2.0 * vls_u, 50.0),
+        pwave_iso(od1_iso + 2.0 * vt_3p - 1.0 * vls_u, 50.0),
+        pwave_iso(od1_iso - 0.4 * vt_3p + 1.0 * vls_u, 50.0),
+    )
+    return {
+        "gs_iso": gs_iso, "cfb_iso": cfb_iso, "pd_i": pd_i, "qd_i": qd_i,
+        "as_i": as_i, "eta_i": eta_i, "stapp_i": stapp_i,
+        "p1s0_50": p1s0_iso(50.0), "p1s0_100": p1s0_iso(100.0), "p3_50": p3_50,
+    }
+
+
 def main():
     t0 = time.time()
-    rst_n, l_p, l_n, t_rot, p48, n48, p36, n36 = build_unfolded_strings()
+    rst_n, l_p, l_n, t_rot, p48, n48, p36, n36, p24, n24 = build_unfolded_strings()
     gp, gn, eta_csb, al5, fits = build_wakes_from_strings(p48, n48)
     d_grid, ch = build_intrinsic_cone_channels(p36, n36, t_rot)
-    vec, b85, obs = calibrate_pack_and_verify(eta_csb, al5, fits, d_grid, ch)
+    vec, b85, betas, sog, obs = calibrate_pack_and_verify(eta_csb, al5, fits, d_grid, ch)
+    iso = verify_isochoric_5shear_sl3(
+        p24, n24, t_rot, betas, al5, fits, sog, obs["g_s"], obs["c_fb"]
+    )
 
     print("=== MODULE 00: FIRST-PRINCIPLES PART II BANK BUILDER ===", flush=True)
     print(f"  1. Unfolded Strings : (r_t/L)_n = {rst_n:.9f} | L_p = {l_p:.4f} > L_n = {l_n:.4f} fm "
@@ -674,14 +1008,30 @@ def main():
           f"A_S = {obs['as_bare']:.4f} fm^-1/2, eta = {obs['eta_bare']:.5f} (Exp 0.0256), "
           f"mu_d = {obs['mu_d_bare']:+.4f} u_N")
     s25, s50, s100 = obs["stapp_bare"][25.0], obs["stapp_bare"][50.0], obs["stapp_bare"][100.0]
-    print(f"     3S1-3D1 Stapp    : 25 MeV ({s25[0]:+.1f}, {s25[1]:+.1f}, eps1={s25[2]:+.2f}) | "
+    print(f"     3S1-3D1 (Rigid)  : 25 MeV ({s25[0]:+.1f}, {s25[1]:+.1f}, eps1={s25[2]:+.2f}) | "
           f"50 MeV ({s50[0]:+.1f}, {s50[1]:+.1f}, eps1={s50[2]:+.2f}) | "
           f"100 MeV ({s100[0]:+.1f}, {s100[1]:+.1f}, eps1={s100[2]:+.2f}) deg")
     print(f"     1S0 & M1 Capture : a_np = {obs['a_np']:+.2f} fm, r_0s = {obs['r_0s']:.2f} fm, "
           f"E_virt = +{obs['e_virt']:.1f} keV | sigma_th = {obs['sig_th']:.1f} mb (Exp 332.6)")
     print(f"     3P Parity Flip   : 25 MeV: {obs['d25_off']:+.2f} -> {obs['d25_on']:+.2f} deg | "
           f"50 MeV: {obs['d50_off']:+.2f} -> {obs['d50_on']:+.2f} deg")
+    print(f"  4. 5-Shear SL(3,R)  : G_S = {iso['gs_iso']:.2f}, C_FB = {iso['cfb_iso']:+.2f} | "
+          f"P_D = {iso['pd_i']:.2f}%, Q_d = {iso['qd_i']:+.4f} fm^2 (Exp +0.2859), "
+          f"A_S = {iso['as_i']:.4f}, eta = {iso['eta_i']:.5f}")
+    i25, i50, i100 = iso["stapp_i"][25.0], iso["stapp_i"][50.0], iso["stapp_i"][100.0]
+    print(f"     3S1-3D1 (SL(3))  : 25 MeV ({i25[0]:+.1f}, {i25[1]:+.1f}, eps1={i25[2]:+.2f}) | "
+          f"50 MeV ({i50[0]:+.1f}, {i50[1]:+.1f}, eps1={i50[2]:+.2f}) [Nijm +62.8,-6.5,+2.11] | "
+          f"100 MeV ({i100[0]:+.1f}, {i100[1]:+.1f}, eps1={i100[2]:+.2f}) [Nijm +43.2,-12.2,+2.42]")
+    print(f"     1S0 & 3P (SL(3)) : 1S0(50/100) = ({iso['p1s0_50']:+.1f}, {iso['p1s0_100']:+.1f}) "
+          f"[Nijm +40.5,+26.8] | 3P_0,1,2(50) = ({iso['p3_50'][0]:+.1f}, {iso['p3_50'][1]:+.1f}, "
+          f"{iso['p3_50'][2]:+.1f}) [Nijm +10.7,-8.3,+5.9] deg")
+    print("\n  5. Exported 385-Float Part II Bank (78-char Base85 literal for Modules 03--06):")
+    print("STEP12_BANK_B85 = (")
+    for idx in range(0, len(b85), 78):
+        print(f'    "{b85[idx:idx + 78]}"')
+    print(")")
     print(f"=== MODULE 00 COMPLETE (Elapsed: {time.time() - t0:.2f} s) ===", flush=True)
+    
 
 if __name__ == "__main__":
     main()
