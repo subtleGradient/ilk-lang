@@ -1,0 +1,24 @@
+{
+ "addr": "10.42.0.184:8080",
+ "date": "2026-12-11 19:29:32",
+ "checks": [
+  {
+   "check": "cap",
+   "laws": [
+    "AtMostN",
+    "overCap",
+    "tickCount (exact)"
+   ],
+   "ok": true,
+   "why": "cap 100 held"
+  },
+  {
+   "check": "alive",
+   "laws": [
+    "never exits"
+   ],
+   "ok": true,
+   "why": ""
+  }
+ ]
+}
