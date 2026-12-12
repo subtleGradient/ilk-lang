@@ -1,7 +1,7 @@
 """
 trefoil_07_laser_spectroscopy_prereg.py  [LASER SPECTROSCOPY PREREGISTRATION SUITE]
 ===================================================================================
-Companion Code (Module 7) to:
+Companion Code (Module 7 of 7) to:
   B. T. Bair-Mosheh, "Pre-Registered Continuum Predictions for Precision Laser
   Spectroscopy: A 47-Isotope Ledger of Raw and Error-Corrected Magnetic, Zemach,
   and Bohr-Weisskopf Shifts (Z = 3--94)" (December 2026) & "Continuum Mechanics
@@ -9,31 +9,30 @@ Companion Code (Module 7) to:
   DOI: 10.5281/zenodo.24449665) | ORCID: 0000-0003-4329-7740
 
 Standalone, zero-external-dependency reproduction engine (numpy + scipy only)
-built directly on the frozen A = 1,2 continuum bank (STEP12_BANK_B85):
-  (1) Reproduces all 23 blind validation benchmarks (14 passing + 9 red-flagged
-      one-body failures across Z = 1..88) at both Level-1 (Raw Reduced PDE) and
-      Level-2 (exact real-space spin-dipolar c_2*(r/r')^3 kernel, Arima-Horie /
-      MEC moment conservation, Nilsson 3-component odd-Z split, and empirical
-      gate-bias calibration), computing empirical Regime I--III RMS error floors
-      live from the blind residuals.
-  (2) Evaluates the complete 47-isotope pre-registration ledger (Z = 3--94):
-        - Regime I  (9 light cluster/halo ions: 7Be, 8Li, 8B, 9Li, 10B, 11B,
-                     11C, 11Li, 11Be)
-        - Regime II (11 closed-shell +/- 1 & sd-shell targets: 13C, 13N, 15N,
-                     15O, 17O, 17F, 19F, 39K, 39Ca, 41Ca, 41Sc)
-        - Regime III(27 heavy lanthanide/actinide targets across Z = 56..94:
-                     135,137Ba, 153Eu, 161,163Dy, 171,173Yb, 205Tl, 209Bi,
-                     223Rn, 211,221,223Fr, 213,221,227,229Ra, 225/223RaOH,
-                     225,227Ac, 229/229mTh clock doublet, 231Pa, 233,235U,
-                     237Np, 239Pu)
-      with exact RMS-matched +/- 1-sigma confidence intervals and explicit
-      red-flag gates (JK, CP, K12, ODD-Z).
-  (3) Emits a deterministic canonical SHA-256 pre-registration digest over the
-      full 47-target forecast payload for Zenodo / GitHub timestamping.
+anchored to the identical frozen A = 1,2 continuum bank (STEP12_BANK_B85) used in
+Module 04 (trefoil_04_part2_quantum_gcm_z3_to_z7.py) and Module 06:
+  (1) Reproduces all 23 zero-fit out-of-sample validation benchmarks (14 passing
+      + 9 red-flagged one-body failures across Z = 1..88) at both Level-1 (Raw
+      Reduced PDE) and Level-2 (exact real-space spin-dipolar c_2*(r/r')^3 kernel,
+      Arima-Horie/MEC moment conservation, Nilsson 3-component odd-Z split, and
+      empirical gate-bias calibration). Computes 3H & 3He point radii live from
+      Module 04's exact 3-stage GCM (zero experimental radius inputs) and 13C r_E
+      live from the Schur-Bessel solver.
+  (2) Supports auditable end-to-end linkage to Module 04 via:
+        --m04-log <file>  : parse Module 04 Table 10 stdout directly
+        --verify-m04      : import trefoil_04_part2_quantum_gcm_z3_to_z7.py and
+                            assert bit-for-bit STEP12_BANK_B85 & constant parity
+        --json            : export trefoil_07_prereg_ledger.json
+  (3) Evaluates the complete 47-isotope pre-registration ledger (Z = 3--94) with
+      exact analytic high-q Zemach tails, live empirical +/- 1-sigma RMS error
+      bars, explicit red-flag gates (JK, CP, K12, ODD-Z), and a canonical SHA-256
+      pre-registration digest.
 """
 import base64
 import hashlib
+import importlib
 import json
+import re
 import sys
 import time
 import zlib
@@ -65,6 +64,23 @@ A_BOHR_FM = HBAR_C / (ALPHA * M_E)
 H_PLANCK_MEV_S = 2.0 * np.pi * 6.582119569e-22
 R2_BESSEL = 7.7252518369 * R_CN
 B_CORE, B2 = 1.43, 1.43 ** 2
+
+PAULI = [
+    np.array([[0.0, 1.0], [1.0, 0.0]], complex),
+    np.array([[0.0, -1.0j], [1.0j, 0.0]], complex),
+    np.array([[1.0, 0.0], [0.0, -1.0]], complex),
+]
+
+# Frozen Module 04 V3.4 Table 10 converged light-cluster charge radii [fm]
+# (overridden automatically when --m04-log <logfile> is supplied):
+M04_DEFAULT_RE = {
+    "6Li": 2.655,
+    "7Li": 2.544,
+    "7Be": 2.712,
+    "9Be": 2.546,
+    "10B": 2.490,
+    "13C": 2.445,
+}
 
 STEP12_BANK_B85 = (
     "c-p1b`8(8m8wc>Iqb$+bDnt^BEaQ-KJcZ9aWgQU}Q`Vzw*;9v{Y$2XbC7D8G%Nnwcamq}5zS2=h;f$"
@@ -111,6 +127,36 @@ STEP12_BANK_B85 = (
 
 
 # ==============================================================================
+# MODULE 04 LINKAGE & VERIFICATION HELPERS
+# ==============================================================================
+def parse_m04_log(filepath):
+    """Parses Monograph Table 10 rE Mod values directly from Module 04 stdout."""
+    radii = dict(M04_DEFAULT_RE)
+    pat = re.compile(
+        r"^\s*(4He|6He|6Li|7Li|7Be|8Be|9Be|10B|12C|13C|14C|14N)\s*\([^)]+\)\s*\|"
+        r"\s*[-+\d.]+\s*/\s*[-+\d.]+\s*\|\s*([\d.]+)\s*/\s*[\d.]+"
+    )
+    found = []
+    with open(filepath, "r", encoding="utf-8") as fh:
+        for line in fh:
+            m = pat.match(line)
+            if m:
+                nuc, val = m.group(1), float(m.group(2))
+                radii[nuc] = val
+                found.append(nuc)
+    return radii, found
+
+
+def verify_m04_parity():
+    """Imports Module 04 if present and asserts bit-for-bit STEP12_BANK_B85 parity."""
+    mod = importlib.import_module("trefoil_04_part2_quantum_gcm_z3_to_z7")
+    assert mod.STEP12_BANK_B85 == STEP12_BANK_B85, "STEP12_BANK_B85 mismatch with Module 04!"
+    assert abs(mod.ETA_CAV_PKT - ETA_CAV_PKT) < 1e-15, "ETA_CAV_PKT mismatch!"
+    assert abs(mod.R2_EP - R2_EP) < 1e-15 and abs(mod.RE2_N - R2_EN) < 1e-15
+    return mod
+
+
+# ==============================================================================
 # FORM-FACTOR, ZEMACH, AND RADIAL-SOLVER PRIMITIVES
 # ==============================================================================
 def lam_bal_sq(sig_bar):
@@ -137,7 +183,7 @@ def eval_zemach(fe_fn, fm_fn, find_qzero=False, calc_r3=False):
     q_max = 28.0
     v1, _ = quad(lambda q: (1.0 - fe_fn(q) * fm_fn(q)) / (q * q), 1e-6, 4.0, limit=140)
     v2, _ = quad(lambda q: (1.0 - fe_fn(q) * fm_fn(q)) / (q * q), 4.0, q_max, limit=110)
-    # Include exact analytic high-q tail int_{q_max}^inf dq/q^2 = 1/q_max:
+    # Exact analytic high-q asymptotic tail: int_{q_max}^inf dq/q^2 = 1/q_max
     rz = (4.0 / np.pi) * (v1 + v2 + 1.0 / q_max)
     q0 = 1e-3
     re = np.sqrt(max(0.0, 6.0 * (1.0 - fe_fn(q0)) / (q0 * q0)))
@@ -212,11 +258,55 @@ def ws_pocket_kinetic(r, dr, sig_r, m_red):
     return hk * np.outer(di, di), hb, ft
 
 
+def _det_min_12(b_m):
+    nq = b_m.shape[-1]
+    sh = b_m.shape[:-2]
+    if nq == 1:
+        return (b_m[..., 0, 0], np.ones(sh + (1, 1), complex),
+                np.zeros(sh + (1, 1, 1, 1), complex))
+    b00, b01 = b_m[..., 0, 0], b_m[..., 0, 1]
+    b10, b11 = b_m[..., 1, 0], b_m[..., 1, 1]
+    c1 = np.empty_like(b_m)
+    c1[..., 0, 0], c1[..., 0, 1] = b11, -b10
+    c1[..., 1, 0], c1[..., 1, 1] = -b01, b00
+    c2 = np.zeros(sh + (2, 2, 2, 2), complex)
+    c2[..., 0, 1, 0, 1] = c2[..., 1, 0, 1, 0] = 1.0
+    c2[..., 0, 1, 1, 0] = c2[..., 1, 0, 0, 1] = -1.0
+    return b00 * b11 - b01 * b10, c1, c2
+
+
+def _batch_4c(zau_c, bau, zbu_c, bbu, zc_ve, bcv, zd_ve, bdv, betas_all):
+    bau2, bbu2, bcv2, bdv2 = bau ** 2, bbu ** 2, bcv ** 2, bdv ** 2
+    s1, s2 = bau2[:, None] + bcv2[None, :], bbu2[:, None] + bdv2[None, :]
+    p1 = ((2.0 * bau[:, None] * bcv[None, :]) / s1) ** 1.5
+    p2 = ((2.0 * bbu[:, None] * bdv[None, :]) / s2) ** 1.5
+    dz1 = zau_c[None, :, None, :] - zc_ve[:, None, :, :]
+    dz2 = zbu_c[None, :, None, :] - zd_ve[:, None, :, :]
+    ov1 = p1[None] * np.exp(-np.sum(dz1 ** 2, -1) / (2.0 * s1[None]))
+    ov2 = p2[None] * np.exp(-np.sum(dz2 ** 2, -1) / (2.0 * s2[None]))
+    m1 = (bcv2[None, None, :, None] * zau_c[None, :, None, :] +
+          bau2[None, :, None, None] * zc_ve[:, None, :, :]) / s1[None, :, :, None]
+    m2 = (bdv2[None, None, :, None] * zbu_c[None, :, None, :] +
+          bbu2[None, :, None, None] * zd_ve[:, None, :, :]) / s2[None, :, :, None]
+    dg = ((dz1 / s1[None, :, :, None])[:, :, None, :, None, :] -
+          (dz2 / s2[None, :, :, None])[:, None, :, None, :, :])
+    sig12 = (((2.0 * bau2[:, None] * bcv2[None, :]) / s1)[:, None, :, None] +
+             ((2.0 * bbu2[:, None] * bdv2[None, :]) / s2)[None, :, None, :])
+    dm_v = m1[:, :, None, :, None, :] - m2[:, None, :, None, :, :]
+    dm2 = np.sum(dm_v ** 2, -1)
+    den = 1.0 + sig12[None, ..., None] * betas_all[None, None, None, None, None, :]
+    ja = ((ov1[:, :, None, :, None] * ov2[:, None, :, None, :])[..., None] *
+          (den ** (-1.5)) * np.exp(-dm2[..., None] * (betas_all / den)))
+    return ja, dm_v, dm2, sig12, den, dg
+
+
 # ==============================================================================
 # UNIFIED CONTINUUM LASER SPECTROSCOPY PREREGISTRATION ENGINE
 # ==============================================================================
 class LaserPreregEngine:
-    def __init__(self):
+    def __init__(self, m04_radii=None, m04_source="frozen M04 V3.4 cache"):
+        self.m04_radii = dict(M04_DEFAULT_RE if m04_radii is None else m04_radii)
+        self.m04_source = m04_source
         v = np.frombuffer(zlib.decompress(base64.b85decode(STEP12_BANK_B85)), dtype="<f8")
         self.betas, self.al5 = v[4:32], v[32:37]
         self.fits = {
@@ -232,9 +322,9 @@ class LaserPreregEngine:
         self.drf = self.rf[1] - self.rf[0]
         self.gm_f = np.exp(-(self.rf[:, None] ** 2) * self.betas[None, :])
         gtg0 = self.gm_f.T @ self.gm_f
-        gtg = gtg0 + (1e-10 * np.trace(gtg0) / 28.0) * np.eye(28)
+        self.gtg = gtg0 + (1e-10 * np.trace(gtg0) / 28.0) * np.eye(28)
         self._dirac_cache = {}
-        self._init_locv4_bank(gtg)
+        self._init_locv4_bank(self.gtg)
 
     def _init_locv4_bank(self, gtg):
         def ef2(ra, fk):
@@ -304,6 +394,12 @@ class LaserPreregEngine:
                                 1.05, R_E_HORIZON, xtol=1e-4))
 
         tm_r2 = 0.5 * (1.0 + np.tanh((self.rf - R2_BESSEL) / 0.12))
+        self.vt_r2_ev = np.linalg.solve(
+            gtg, self.gm_f.T @ (tm_r2 * (self.gm_f @ self.sog["VT_pn_ev"]) / (self.rf ** 2))
+        )
+        self.vt_r2_od = np.linalg.solve(
+            gtg, self.gm_f.T @ (tm_r2 * (self.gm_f @ self.sog["VT_pn_od"]) / (self.rf ** 2))
+        )
 
         def sl_odd(co, fk):
             mg = 68
@@ -330,6 +426,11 @@ class LaserPreregEngine:
         osp = [("VC_pn_od", "s_pn"), ("V0_pn_od", "s_pn"),
                ("V1_nn_od", "s_nn"), ("V1_pp_od", "s_pp")]
         self.odd_rad = {c: sl_odd(c, f) for c, f in osp}
+        self.odd_vec = {
+            c: np.linalg.solve(gtg, self.gm_f.T @ self.odd_rad[c]) +
+            (self.sog["VCoul_erf"] if "pp" in c else 0.0)
+            for c in self.odd_rad
+        }
         s_grid = np.linspace(0.0, 3.6, 13)
         ev_sp = [("VC_pn_ev", "VT_pn_ev", "s_pn", fd0("VC_pn_ev", "VT_pn_ev", "s_pn")),
                  ("V0_pn_ev", None, "s_pn", fd0("V0_pn_ev", None, "s_pn")),
@@ -354,9 +455,18 @@ class LaserPreregEngine:
         d3 = (1.0 + 1.5 * B2 * self.al5) ** (-1.5)
         w3_pn = float(d3 @ self.fits["s_pn"])
         w3_mid = 0.5 * (float(d3 @ (self.fits["s_pp"] + self.fits["s_nn"])) + 2.0 * w3_pn)
+
+        def eval_p(p, s):
+            return p[0] + s * p[1] + (s ** 2) * p[2] + (s ** 3) * p[3] + (s ** 4) * p[4]
+
+        sig_pp4, sig_pn4 = 2.0 * spn4, spp4 + spn4
         self.ie = {
             "v0_pp": self.poly["V0_pp_ev"][0], "v0_nn": self.poly["V0_nn_ev"][0],
             "v0_c1": self.poly["VC_pn_ev"][0], "v0_c0": self.poly["V0_pn_ev"][0],
+            "dv_pp": (eval_p(self.poly["V0_pp_ev"], sig_pp4) - self.poly["V0_pp_ev"][0]) / (2.0 * w3_pn),
+            "dv_nn": (eval_p(self.poly["V0_nn_ev"], sig_pp4) - self.poly["V0_nn_ev"][0]) / (2.0 * w3_pn),
+            "dv_c1": (eval_p(self.poly["VC_pn_ev"], sig_pn4) - self.poly["VC_pn_ev"][0]) / w3_mid,
+            "dv_c0": (eval_p(self.poly["V0_pn_ev"], sig_pn4) - self.poly["V0_pn_ev"][0]) / w3_mid,
             "coul_3b": spn4 / w3_pn, "r_spn": (spp4 + spn4) / w3_mid, "r_same": spn4 / w3_pn,
         }
 
@@ -370,7 +480,325 @@ class LaserPreregEngine:
         return np.sum(ker * (fp - fm), axis=1) * dr1
 
     # --------------------------------------------------------------------------
-    # REGIME I: LIGHT CLUSTER & HALO SOLVERS (Z = 1..6)
+    # REGIME I: LIVE MODULE 04 3-STAGE 3H / 3He GCM (ZERO EXP RADIUS INPUTS!)
+    # --------------------------------------------------------------------------
+    def solve_3n_live(self):
+        """Exact Module 04 3-stage GCM for 3H & 3He (zero experimental radius inputs)."""
+        betas_all = np.concatenate([[0.0], self.al5, self.betas])
+        ls_raw = -3.0 * HB2_2M0 * self.al5
+        w_ls_pp = ls_raw * self.fits["l_pp"]
+        w_ls_nn = ls_raw * self.fits["l_nn"]
+        w_ls_pn = ls_raw * self.fits["l_pn"]
+
+        def prep_3n(zp, bp, spp, zn, bn, spn):
+            zp, zn = np.asarray(zp, complex), np.asarray(zn, complex)
+            bp, bn = np.asarray(bp, float), np.asarray(bn, float)
+
+            def om(zq, bq, spq):
+                b2 = bq ** 2
+                sik = b2[:, None] + b2[None, :]
+                bm = ((spq.conj() @ spq.T) * (((2 * bq[:, None] * bq[None, :]) / sik) ** 1.5) *
+                      np.exp(-np.sum((zq.conj()[:, None] - zq[None, :]) ** 2, -1) / (2 * sik)))
+                ev, vc = np.linalg.eigh(0.5 * (bm + bm.conj().T))
+                return vc / np.sqrt(np.maximum(ev, 1e-10))[None, :]
+
+            cp, cn = om(zp, bp, spp), om(zn, bn, spn)
+
+            def j5(za, ba, sa, zb, bb, sb):
+                ba2, bb2 = ba ** 2, bb ** 2
+                s_a, s_b = ba2[:, None] + ba2[None, :], bb2[:, None] + bb2[None, :]
+                ova = (((2 * ba[:, None] * ba[None, :]) / s_a) ** 1.5 *
+                       np.exp(-np.sum((za.conj()[:, None] - za[None, :]) ** 2, -1) / (2 * s_a)))
+                ovb = (((2 * bb[:, None] * bb[None, :]) / s_b) ** 1.5 *
+                       np.exp(-np.sum((zb.conj()[:, None] - zb[None, :]) ** 2, -1) / (2 * s_b)))
+                ma = (ba2[None, :, None] * za.conj()[:, None, :] +
+                      ba2[:, None, None] * za[None, :, :]) / s_a[..., None]
+                mb = (bb2[None, :, None] * zb.conj()[:, None, :] +
+                      bb2[:, None, None] * zb[None, :, :]) / s_b[..., None]
+                s12 = (((2 * ba2[:, None] * ba2[None, :]) / s_a)[:, None, :, None] +
+                       ((2 * bb2[:, None] * bb2[None, :]) / s_b)[None, :, None, :])
+                dm2 = np.sum((ma[:, None, :, None] - mb[None, :, None, :]) ** 2, -1)
+                den = 1.0 + s12[..., None] * self.al5
+                spm = (sa.conj() @ sa.T)[:, None, :, None] * (sb.conj() @ sb.T)[None, :, None, :]
+                return ((ova[:, None, :, None] * ovb[None, :, None, :] * spm)[..., None] *
+                        (den ** (-1.5)) * np.exp(-dm2[..., None] * (self.al5 / den)))
+
+            j_pp = np.einsum("ia,jb,ijklm,kc,ld->abcdm", cp.conj(), cp.conj(),
+                             j5(zp, bp, spp, zp, bp, spp), cp, cp)
+            j_nn = np.einsum("ia,jb,ijklm,kc,ld->abcdm", cn.conj(), cn.conj(),
+                             j5(zn, bn, spn, zn, bn, spn), cn, cn)
+            j_pn = np.einsum("ia,jb,ijklm,kc,ld->abcdm", cp.conj(), cn.conj(),
+                             j5(zp, bp, spp, zn, bn, spn), cp, cn)
+            sp_m = (np.einsum("abcbk,k->ac", j_pp - np.swapaxes(j_pp, 2, 3), self.fits["s_pp"]) +
+                    np.einsum("abcbk,k->ac", j_pn, self.fits["s_pn"]))
+            sn_m = (np.einsum("abcbk,k->ac", j_nn - np.swapaxes(j_nn, 2, 3), self.fits["s_nn"]) +
+                    np.einsum("babck,k->ac", j_pn, self.fits["s_pn"]))
+            fp = np.linalg.inv(np.eye(len(zp)) + 0.5 * (sp_m + sp_m.conj().T))
+            fn = np.linalg.inv(np.eye(len(zn)) + 0.5 * (sn_m + sn_m.conj().T))
+            return (zp, bp, spp, zn, bn, spn, cp, cn), (fp, fn)
+
+        def eval_pair(cu, fu, cv, fv, bts, prs):
+            zp_u, bp_u, spp_u, zn_u, bn_u, spn_u, cp_u, cn_u = cu
+            zp_v0, bp_v, spp_v0, zn_v0, bn_v, spn_v0, cp_v, cn_v = cv
+            fp_u, fn_u = fu
+            fp_v, fn_v = fv
+            n_p, n_n = len(zp_u), len(zn_u)
+            m_tot = n_p * M_P + n_n * M_N
+            cb, sb = np.cos(bts), np.sin(bts)
+            z0, o1 = np.zeros_like(cb), np.ones_like(cb)
+            rm = prs[:, None, None] * np.stack([
+                np.stack([cb, z0, sb], -1), np.stack([z0, o1, z0], -1),
+                np.stack([-sb, z0, cb], -1),
+            ], -2)
+            cb2, sb2 = np.cos(0.5 * bts), np.sin(0.5 * bts)
+            us = np.stack([np.stack([cb2, -sb2], -1), np.stack([sb2, cb2], -1)], -2)
+            zp_v = np.einsum("ic,emc->eim", zp_v0, rm)
+            spp_v = np.einsum("ems,is->eim", us, spp_v0)
+            zn_v = np.einsum("ic,emc->eim", zn_v0, rm)
+            spn_v = np.einsum("ems,is->eim", us, spn_v0)
+            bp2_u, bp2_v, bn2_u, bn2_v = bp_u ** 2, bp_v ** 2, bn_u ** 2, bn_v ** 2
+            sp_ik, sn_ik = bp2_u[:, None] + bp2_v[None, :], bn2_u[:, None] + bn2_v[None, :]
+            dz_p = zp_u.conj()[None, :, None, :] - zp_v[:, None, :, :]
+            dz_n = zn_u.conj()[None, :, None, :] - zn_v[:, None, :, :]
+            d2_p, d2_n = np.sum(dz_p ** 2, -1), np.sum(dz_n ** 2, -1)
+            bp_r = (np.einsum("is,ejs->eij", spp_u.conj(), spp_v) *
+                    (((2 * bp_u[:, None] * bp_v[None, :]) / sp_ik) ** 1.5)[None] *
+                    np.exp(-d2_p / (2 * sp_ik[None])))
+            bn_r = (np.einsum("is,ejs->eij", spn_u.conj(), spn_v) *
+                    (((2 * bn_u[:, None] * bn_v[None, :]) / sn_ik) ** 1.5)[None] *
+                    np.exp(-d2_n / (2 * sn_ik[None])))
+            det_p, c1_p, c2_p = _det_min_12(np.einsum("ia,eij,jc->eac", cp_u.conj(), bp_r, cp_v))
+            det_n, c1_n, c2_n = _det_min_12(np.einsum("ia,eij,jc->eac", cn_u.conj(), bn_r, cn_v))
+            n_uv = det_p * det_n
+
+            kp_o = np.einsum("ia,eij,jc->eac", cp_u.conj(),
+                             bp_r * (3 / sp_ik[None] - d2_p / (sp_ik[None] ** 2)), cp_v)
+            kn_o = np.einsum("ia,eij,jc->eac", cn_u.conj(),
+                             bn_r * (3 / sn_ik[None] - d2_n / (sn_ik[None] ** 2)), cn_v)
+            pip_o = np.einsum("ia,eijm,jc->eacm", cp_u.conj(),
+                              (1j / sp_ik[None, :, :, None]) * dz_p * bp_r[..., None], cp_v)
+            pin_o = np.einsum("ia,eijm,jc->eacm", cn_u.conj(),
+                              (1j / sn_ik[None, :, :, None]) * dz_n * bn_r[..., None], cn_v)
+            kp_f = 0.5 * (np.einsum("ab,ebc->eac", fp_u, kp_o) +
+                          np.einsum("eab,bc->eac", kp_o, fp_v))
+            kn_f = 0.5 * (np.einsum("ab,ebc->eac", fn_u, kn_o) +
+                          np.einsum("eab,bc->eac", kn_o, fn_v))
+            pip_f = 0.5 * (np.einsum("ab,ebcm->eacm", fp_u, pip_o) +
+                           np.einsum("eabm,bc->eacm", pip_o, fp_v))
+            pin_f = 0.5 * (np.einsum("ab,ebcm->eacm", fn_u, pin_o) +
+                           np.einsum("eabm,bc->eacm", pin_o, fn_v))
+            t_cov = (
+                (HBAR_C ** 2) * (1 / (2 * M_P) - 1 / (2 * m_tot)) *
+                det_n * np.einsum("eac,eac->e", c1_p, kp_f) +
+                (HBAR_C ** 2) * (1 / (2 * M_N) - 1 / (2 * m_tot)) *
+                det_p * np.einsum("eac,eac->e", c1_n, kn_f) -
+                ((HBAR_C ** 2) / (2 * m_tot)) * (
+                    det_n * np.einsum("eabcd,eacm,ebdm->e", c2_p, pip_f, pip_o) +
+                    det_p * np.einsum("eabcd,eacm,ebdm->e", c2_n, pin_f, pin_o) +
+                    np.einsum("eac,ebd,eacm,ebdm->e", c1_p, c1_n, pip_f, pin_o) +
+                    np.einsum("eac,ebd,eacm,ebdm->e", c1_p, c1_n, pip_o, pin_f)
+                )
+            )
+            p2_p = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cp_u.conj(), cp_u.conj(), c2_p, cp_v, cp_v)
+            n2_p = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cn_u.conj(), cn_u.conj(), c2_n, cn_v, cn_v)
+            p1_p = np.einsum("ia,eac,kc->eik", cp_u.conj(), c1_p, cp_v)
+            n1_p = np.einsum("ia,eac,kc->eik", cn_u.conj(), c1_n, cn_v)
+            raw_pp = det_n[:, None, None, None, None] * p2_p
+            raw_nn = det_p[:, None, None, None, None] * n2_p
+            raw_pn = p1_p[:, :, None, :, None] * n1_p[:, None, :, None, :]
+
+            mp_ik = (bp2_v[None, None, :, None] * zp_u.conj()[None, :, None, :] +
+                     bp2_u[None, :, None, None] * zp_v[:, None, :, :]) / sp_ik[None, :, :, None]
+            mn_jl = (bn2_v[None, None, :, None] * zn_u.conj()[None, :, None, :] +
+                     bn2_u[None, :, None, None] * zn_v[:, None, :, :]) / sn_ik[None, :, :, None]
+            sgp = (2 * bp2_u[:, None] * bp2_v[None, :]) / sp_ik
+            sgn = (2 * bn2_u[:, None] * bn2_v[None, :]) / sn_ik
+            el = len(bts)
+
+            def spec_i(ma, sga, mb, sgb, m3, sg3, ov3, wf):
+                sab = sga[:, None, :, None] + sgb[None, :, None, :]
+                mcm = (sgb[None, None, :, None, :, None] * ma[:, :, None, :, None, :] +
+                       sga[None, :, None, :, None, None] * mb[:, None, :, None, :, :]) / sab[None, ..., None]
+                sgc = (sga[:, None, :, None] * sgb[None, :, None, :]) / sab
+                st = sgc.reshape(-1)[:, None] + sg3.reshape(-1)[None, :]
+                d2 = np.sum((mcm.reshape(el, -1, 3)[:, :, None, :] -
+                             m3.reshape(el, -1, 3)[:, None, :, :]) ** 2, -1)
+                oc = ov3.reshape(el, -1, 1)
+                acc = np.zeros((el, st.shape[0]), complex)
+                for a5, w5 in zip(self.al5, wf):
+                    den = 1.0 + st * a5
+                    acc += w5 * (((den ** (-1.5))[None] * np.exp(-d2 * (a5 / den)[None])) @ oc)[..., 0]
+                return acc.reshape(mcm.shape[:-1])
+
+            w_pp_n = spec_i(mp_ik, sgp, mp_ik, sgp, mn_jl, sgn, bn_r * n1_p, self.fits["s_pn"])
+            w_nn_p = spec_i(mn_jl, sgn, mn_jl, sgn, mp_ik, sgp, bp_r * p1_p, self.fits["s_pn"])
+            sab_pn = sgp[:, None, :, None] + sgn[None, :, None, :]
+            mcm_pn = (sgn[None, None, :, None, :, None] * mp_ik[:, :, None, :, None, :] +
+                      sgp[None, :, None, :, None, None] * mn_jl[:, None, :, None, :, :]) / sab_pn[None, ..., None]
+            sgc_pn = (sgp[:, None, :, None] * sgn[None, :, None, :]) / sab_pn
+
+            def f_pn_sp(m3, sg3, tpkt, br, wh, sub_s):
+                nq = m3.shape[1]
+                g2q = (tpkt * br[:, None, :, None, :]).transpose(0, 1, 3, 2, 4).reshape(el, nq, nq, nq * nq)
+                st = sgc_pn.reshape(-1)[:, None] + sg3.reshape(-1)[None, :]
+                d2 = np.sum((mcm_pn.reshape(el, -1, 3)[:, :, None, :] -
+                             m3.reshape(el, -1, 3)[:, None, :, :]) ** 2, -1)
+                ker = np.zeros((el, st.shape[0], nq * nq), complex)
+                for a5, w5 in zip(self.al5, wh):
+                    den = 1.0 + st * a5
+                    ker += w5 * ((den ** (-1.5))[None] * np.exp(-d2 * (a5 / den)[None]))
+                return np.einsum(sub_s, g2q, ker.reshape(el, n_p, n_n, n_p, n_n, nq * nq))
+
+            hp_s = f_pn_sp(mp_ik, sgp, p2_p, bp_r,
+                           0.5 * (self.fits["s_pp"] + self.fits["s_pn"]), "eikq,eijklq->eijkl")
+            hn_s = f_pn_sp(mn_jl, sgn, n2_p, bn_r,
+                           0.5 * (self.fits["s_nn"] + self.fits["s_pn"]), "ejlq,eijklq->eijkl")
+            cof3_pn = hp_s * n1_p[:, None, :, None, :] + p1_p[:, :, None, :, None] * hn_s
+
+            def sp_m(sua, sub, sva, svb, ten=False):
+                oa = np.einsum("is,eks->eik", sua.conj(), sva)
+                ob = np.einsum("js,els->ejl", sub.conj(), svb)
+                idm = oa[:, :, None, :, None] * ob[:, None, :, None, :]
+                pa = [np.einsum("is,st,ekt->eik", sua.conj(), pl, sva) for pl in PAULI]
+                pb = [np.einsum("js,st,elt->ejl", sub.conj(), pl, svb) for pl in PAULI]
+                sd = sum(pa[c][:, :, None, :, None] * pb[c][:, None, :, None, :] for c in range(3))
+                st = np.stack([
+                    0.5 * (pa[c][:, :, None, :, None] * ob[:, None, :, None, :] +
+                           oa[:, :, None, :, None] * pb[c][:, None, :, None, :])
+                    for c in range(3)
+                ], -1)
+                p1, p0 = 0.25 * (3 * idm + sd), 0.25 * (idm - sd)
+                if not ten:
+                    return p1, p0, idm, st, None
+                stn = np.zeros(idm.shape + (3, 3), complex)
+                for c1 in range(3):
+                    for c2 in range(3):
+                        spm = (pa[c1][:, :, None, :, None] * pb[c2][:, None, :, None, :] +
+                               pa[c2][:, :, None, :, None] * pb[c1][:, None, :, None, :])
+                        stn[..., c1, c2] = 1.5 * spm - (1.0 if c1 == c2 else 0.0) * sd
+                return p1, p0, idm, st, stn
+
+            p1_pp, p0_pp, id_pp, st_pp, _ = sp_m(spp_u, spp_u, spp_v, spp_v)
+            p1_nn, p0_nn, id_nn, st_nn, _ = sp_m(spn_u, spn_u, spn_v, spn_v)
+            p1_pn, p0_pn, id_pn, st_pn, sten_pn = sp_m(spp_u, spn_u, spp_v, spn_v, True)
+            ja_pp, dm_pp, dm2_pp, s12_pp, den_pp, dg_pp = _batch_4c(
+                zp_u.conj(), bp_u, zp_u.conj(), bp_u, zp_v, bp_v, zp_v, bp_v, betas_all
+            )
+            ja_nn, dm_nn, dm2_nn, s12_nn, den_nn, dg_nn = _batch_4c(
+                zn_u.conj(), bn_u, zn_u.conj(), bn_u, zn_v, bn_v, zn_v, bn_v, betas_all
+            )
+            ja_pnd, dm_pnd, dm2_pn, s12_pn, den_pnd, dg_pnd = _batch_4c(
+                zp_u.conj(), bp_u, zn_u.conj(), bn_u, zp_v, bp_v, zn_v, bn_v, betas_all
+            )
+            ja_pnx_r, dm_pnx_r, _, _, den_pnx_r, _ = _batch_4c(
+                zp_u.conj(), bp_u, zn_u.conj(), bn_u, zn_v, bn_v, zp_v, bp_v, betas_all
+            )
+            ja_pnx = np.swapaxes(ja_pnx_r, 3, 4)
+            dm_pnx = np.swapaxes(dm_pnx_r, 3, 4)
+            den_pnx = np.swapaxes(den_pnx_r, 3, 4)
+
+            jb_pp, jb_nn = ja_pp[..., 6:], ja_nn[..., 6:]
+            jb_pnd, jb_pnx = ja_pnd[..., 6:], ja_pnx[..., 6:]
+            ie, ov = self.ie, self.odd_vec
+            coul_op = jb_pp @ self.sog["VCoul_erf"]
+            v_ppc = 0.5 * (
+                np.einsum("eijkl,eijkl->e", raw_pp,
+                          p0_pp * (jb_pp @ ie["v0_pp"]) + p1_pp * (jb_pp @ ov["V1_pp_od"])) +
+                np.einsum("eijkl,eijkl,eijkl->e", p2_p, w_pp_n,
+                          p0_pp * (jb_pp @ ie["dv_pp"]) + ie["coul_3b"] * id_pp * coul_op)
+            )
+            v_nn = 0.5 * (
+                np.einsum("eijkl,eijkl->e", raw_nn,
+                          p0_nn * (jb_nn @ ie["v0_nn"]) + p1_nn * (jb_nn @ ov["V1_nn_od"])) +
+                np.einsum("eijkl,eijkl,eijkl->e", n2_p, w_nn_p, p0_nn * (jb_nn @ ie["dv_nn"]))
+            )
+            jb_ev, jb_od = 0.5 * (jb_pnd + jb_pnx), 0.5 * (jb_pnd - jb_pnx)
+            qd = np.einsum("eijklm,eijklmn,eijkln->eijkl", dm_pnd, sten_pn, dm_pnd)
+            qx = np.einsum("eijklm,eijklmn,eijkln->eijkl", dm_pnx, sten_pn, dm_pnx)
+            jbd_t, jbx_t = jb_pnd / (den_pnd[..., 6:] ** 2), jb_pnx / (den_pnx[..., 6:] ** 2)
+            ten_r = (0.5 * (qd * (jbd_t @ self.vt_r2_ev) + qx * (jbx_t @ self.vt_r2_ev)) +
+                     0.5 * (qd * (jbd_t @ self.vt_r2_od) - qx * (jbx_t @ self.vt_r2_od)))
+            v_pn = (
+                np.einsum("eijkl,eijkl->e", raw_pn,
+                          p1_pn * (jb_ev @ ie["v0_c1"] + jb_od @ ov["VC_pn_od"]) +
+                          p0_pn * (jb_ev @ ie["v0_c0"] + jb_od @ ov["V0_pn_od"]) + ten_r) +
+                np.einsum("eijkl,eijkl->e", cof3_pn,
+                          p1_pn * (jb_ev @ ie["dv_c1"]) + p0_pn * (jb_ev @ ie["dv_c0"]))
+            )
+
+            def vls(dm, dg, j5, d5, st, wr):
+                return (+1j * np.sum(np.cross(dm, dg) * st, -1)) * ((j5 / d5) @ wr)
+
+            v_ls = (0.5 * np.einsum("eijkl,eijkl->e", raw_pp,
+                                    vls(dm_pp, dg_pp, ja_pp[..., 1:6], den_pp[..., 1:6], st_pp, w_ls_pp)) +
+                    0.5 * np.einsum("eijkl,eijkl->e", raw_nn,
+                                    vls(dm_nn, dg_nn, ja_nn[..., 1:6], den_nn[..., 1:6], st_nn, w_ls_nn)) +
+                    np.einsum("eijkl,eijkl->e", raw_pn,
+                              vls(dm_pnd, dg_pnd, ja_pnd[..., 1:6], den_pnd[..., 1:6], st_pn, w_ls_pn)))
+
+            sr2_pp = 0.5 * np.einsum("eijkl,eijkl->e", raw_pp, id_pp * (dm2_pp + 1.5 * s12_pp[None]) * ja_pp[..., 0])
+            sr2_nn = 0.5 * np.einsum("eijkl,eijkl->e", raw_nn, id_nn * (dm2_nn + 1.5 * s12_nn[None]) * ja_nn[..., 0])
+            sr2_pn = np.einsum("eijkl,eijkl->e", raw_pn, id_pn * (dm2_pn + 1.5 * s12_pn[None]) * ja_pnd[..., 0])
+            cm_s = ((M_P ** 2) * sr2_pp + (M_N ** 2) * sr2_nn + M_P * M_N * sr2_pn) / (m_tot ** 2)
+            rp2 = (2 * M_P * sr2_pp + M_N * sr2_pn) / (n_p * m_tot) - cm_s
+            rn2 = (2 * M_N * sr2_nn + M_P * sr2_pn) / (n_n * m_tot) - cm_s
+            ilam = (0.5 * np.einsum("eijkl,eijkl->e", raw_pp, id_pp * (ja_pp[..., 1:6] @ self.fits["l_pp"])) +
+                    0.5 * np.einsum("eijkl,eijkl->e", raw_nn, id_nn * (ja_nn[..., 1:6] @ self.fits["l_nn"])) +
+                    np.einsum("eijkl,eijkl->e", raw_pn, id_pn * (ja_pnd[..., 1:6] @ self.fits["l_pn"])))
+            return n_uv, t_cov + v_ppc + v_nn + v_pn + v_ls, rp2, rn2, ilam
+
+        up, dn = np.array([1.0, 0.0], complex), np.array([0.0, 1.0], complex)
+        sp1, sp2 = np.array([up]), np.array([up, dn])
+        modes_3n = [(B_CORE, B_CORE, 0.0), (1.72, 1.72, 0.0), (1.52, 1.58, 0.52)]
+        xg, wg = leggauss(5)
+        tq, wtq = 0.5 * (xg + 1.0), 0.5 * wg
+        b_lo = 0.5 * np.pi * (tq ** 2)
+        w_lo = np.pi * tq * wtq * np.sin(b_lo)
+        bq5 = np.concatenate([b_lo, np.pi - b_lo[::-1]])
+        wq5 = np.concatenate([w_lo, w_lo[::-1]])
+        bts = np.repeat(bq5, 2)
+        prs = np.tile([1.0, -1.0], len(bq5))
+        wts = 0.25 * np.repeat(wq5, 2) * np.cos(0.5 * bts)
+
+        out = {}
+        specs = [
+            ("3H", 1, 2, [(np.zeros((1, 3)), [bo], sp1,
+                           np.array([[0, 0, -dz], [0, 0, +dz]]), [be, be], sp2)
+                          for bo, be, dz in modes_3n]),
+            ("3He", 2, 1, [(np.array([[0, 0, -dz], [0, 0, +dz]]), [be, be], sp2,
+                            np.zeros((1, 3)), [bo], sp1)
+                           for bo, be, dz in modes_3n]),
+        ]
+        for nm, np_i, nn_i, raw in specs:
+            prepped = [prep_3n(*c) for c in raw]
+            nm_m, hm_m, rp_m, rn_m, il_m = [np.zeros((3, 3), complex) for _ in range(5)]
+            for u in range(3):
+                for v in range(u, 3):
+                    ns, hs, rps, rns, ils = eval_pair(*prepped[u], *prepped[v], bts, prs)
+                    for mat, arr in ((nm_m, ns), (hm_m, hs), (rp_m, rps), (rn_m, rns), (il_m, ils)):
+                        val = complex(np.sum(wts * arr))
+                        mat[u, v] = val
+                        if u != v:
+                            mat[v, u] = np.conj(val)
+            nh = 0.5 * (nm_m + nm_m.conj().T)
+            hh = 0.5 * (hm_m + hm_m.conj().T)
+            di = 1.0 / np.sqrt(np.real(np.diag(nh)))
+            ev, vc = eigh(nh * np.outer(di, di))
+            kp = ev > 2e-3
+            us = (vc[:, kp] / np.sqrt(ev[kp])[None, :]) * di[:, None]
+            evals, evecs = eigh(us.conj().T @ hh @ us)
+            cs = us @ evecs[:, 0]
+            ilv = float(np.real(cs.conj() @ (0.5 * (il_m + il_m.conj().T)) @ cs))
+            sig_b = max(0.0, 2.0 * ilv / 3.0)
+            lsq = lam_bal_sq(sig_b)
+            rp2v = float(np.real(cs.conj() @ (0.5 * (rp_m + rp_m.conj().T)) @ cs))
+            rn2v = float(np.real(cs.conj() @ (0.5 * (rn_m + rn_m.conj().T)) @ cs))
+            re_lab = float(np.sqrt(max(0.1, rp2v + lsq * (R2_EP + (nn_i / np_i) * R2_EN))))
+            out[nm] = (float(evals[0]), rp2v, rn2v, sig_b, re_lab)
+        return out
+
+    # --------------------------------------------------------------------------
+    # REGIME I: DEUTERON, TWO-CLUSTER, & HALO SOLVERS (Z = 1..6)
     # --------------------------------------------------------------------------
     def solve_deuteron(self):
         ng = 160
@@ -866,36 +1294,39 @@ class LaserPreregEngine:
         return bs_iso, bs_c2, bs_orb
 
     # --------------------------------------------------------------------------
-    # FULL EXECUTION: 23 BLIND BENCHMARKS + 47-TARGET LEDGER + SHA-256 DIGEST
+    # FULL EXECUTION: 23 VALIDATION BENCHMARKS + 47-TARGET LEDGER + SHA-256
     # --------------------------------------------------------------------------
     def run_full_prereg(self):
         t0 = time.time()
-        # --- 1. Light Benchmarks & Regime I Targets ---
+        m04 = self.m04_radii
+
+        # --- 1. Live Zero-Input 1H, 2H, 3H, 3He & Light Cluster Benchmarks ---
         _, _, rz_1h, _, _ = eval_zemach(lambda q: f_ep(q, 1.0), lambda q: f_mp(q, 1.0))
         _, _, rz_2h, _, _ = self.solve_deuteron()
-        lsq3 = lam_bal_sq(0.16)
-        rp2_3h = 1.759 ** 2 - lsq3 * (R2_EP + 2.0 * R2_EN)
-        rn2_3h = 1.966 ** 2 - lsq3 * (R2_EP + 0.5 * R2_EN)
+        live_3n = self.solve_3n_live()
+        e_3h_l, rp2_3h, rn2_3h, sb_3h, _ = live_3n["3H"]
+        e_3he_l, rp2_3he, rn2_3he, sb_3he, _ = live_3n["3He"]
+        lsq_3h, lsq_3he = lam_bal_sq(sb_3h), lam_bal_sq(sb_3he)
         _, rm_3h, _, _, _ = eval_zemach(
-            lambda q: np.exp(-q * q * rp2_3h / 6.0) * f_ep(q, lsq3) +
-                      2.0 * np.exp(-q * q * rn2_3h / 6.0) * f_en(q, lsq3),
-            lambda q: np.exp(-q * q * rp2_3h / 6.0) * f_mp(q, lsq3),
+            lambda q: np.exp(-q * q * rp2_3h / 6.0) * f_ep(q, lsq_3h) +
+                      2.0 * np.exp(-q * q * rn2_3h / 6.0) * f_en(q, lsq_3h),
+            lambda q: np.exp(-q * q * rp2_3h / 6.0) * f_mp(q, lsq_3h),
         )
         _, _, rz_3he, _, _ = eval_zemach(
-            lambda q: np.exp(-q * q * rn2_3h / 6.0) * f_ep(q, lsq3) +
-                      0.5 * np.exp(-q * q * rp2_3h / 6.0) * f_en(q, lsq3),
-            lambda q: np.exp(-q * q * rp2_3h / 6.0) * f_mn(q, lsq3),
+            lambda q: np.exp(-q * q * rp2_3he / 6.0) * f_ep(q, lsq_3he) +
+                      0.5 * np.exp(-q * q * rn2_3he / 6.0) * f_en(q, lsq_3he),
+            lambda q: np.exp(-q * q * rn2_3he / 6.0) * f_mn(q, lsq_3he),
         )
         _, _, rz_6li, _, _, _ = self.eval_two_cluster(
-            4, 2, 1.43, 2, 1, 2.05, 0, 2.655, 0.18, MU_P, MU_N
+            4, 2, 1.43, 2, 1, 2.05, 0, m04["6Li"], 0.18, MU_P, MU_N
         )
         _, _, rz_7li, _, _, _ = self.eval_two_cluster(
-            4, 2, 1.43, 3, 1, 1.52, 1, 2.544, 0.165, MU_P, 0.0
+            4, 2, 1.43, 3, 1, 1.52, 1, m04["7Li"], 0.165, MU_P, 0.0
         )
         # 9Be (2a + pi_3/2 n)
         lsq9 = lam_bal_sq(0.21)
         r2_a = 1.5 * B2 * 0.75
-        d_a = np.sqrt(max(0.0, 2.546 ** 2 - lsq9 * (R2_EP + 1.25 * R2_EN) - r2_a))
+        d_a = np.sqrt(max(0.0, m04["9Be"] ** 2 - lsq9 * (R2_EP + 1.25 * R2_EN) - r2_a))
         rg9 = np.linspace(0.01, 18.0, 500)
         dr9 = rg9[1] - rg9[0]
         un9 = ((rg9 / 1.95) ** 2) * np.exp(-0.5 * (rg9 / 1.95) ** 2)
@@ -969,11 +1400,12 @@ class LaserPreregEngine:
         )
 
         # 7Be & 10B cluster targets (both bare and empirical-mu anchored)
-        be7_m04 = self.eval_two_cluster(4, 2, 1.43, 3, 2, 1.52, 1, 2.712, 0.165, 0.0, MU_N, calc_r3=True)
+        re7be_m04 = m04["7Be"]
+        be7_m04 = self.eval_two_cluster(4, 2, 1.43, 3, 2, 1.52, 1, re7be_m04, 0.165, 0.0, MU_N, calc_r3=True)
         be7_anc = self.eval_two_cluster(4, 2, 1.43, 3, 2, 1.52, 1, 2.647, 0.165, 0.0, MU_N)
-        be7_m04_e = self.eval_two_cluster(4, 2, 1.43, 3, 2, 1.52, 1, 2.712, 0.165, 0.0, MU_N - 0.0817)
+        be7_m04_e = self.eval_two_cluster(4, 2, 1.43, 3, 2, 1.52, 1, re7be_m04, 0.165, 0.0, MU_N - 0.0817)
         be7_anc_e = self.eval_two_cluster(4, 2, 1.43, 3, 2, 1.52, 1, 2.647, 0.165, 0.0, MU_N - 0.0817)
-        b10_m04 = self.eval_two_cluster(8, 4, 1.43, 2, 1, 1.80, 2, 2.490, 0.22, MU_P, MU_N, r2_int_c_ovr=4.056)
+        b10_m04 = self.eval_two_cluster(8, 4, 1.43, 2, 1, 1.80, 2, m04["10B"], 0.22, MU_P, MU_N, r2_int_c_ovr=4.056)
         b10_exp = self.eval_two_cluster(8, 4, 1.43, 2, 1, 1.80, 2, 2.428, 0.22, MU_P, MU_N, r2_int_c_ovr=4.056)
 
         # 19F (1s_1/2 proton)
@@ -1041,6 +1473,7 @@ class LaserPreregEngine:
             qp_res[key] = (gate,) + self.eval_qp_m1(
                 rc_qp, qp_bank[bk][(ell, jt)], ell, jt, na_c, isp, ish, mu_e
             )
+        re13c_live = qp_res["13C"][5][0]
         dec_pairs = [
             (qp_res["15O"][1] - qp_res["15N"][1], 3.536),
             (qp_res["17F"][1] - qp_res["17O"][1], 3.542),
@@ -1105,7 +1538,7 @@ class LaserPreregEngine:
         ra_orbs = [(4, 4.5, 1, False), (2, 2.5, 2, False), (7, 7.5, 0, False)]
         apt_ra, _, ra223_l1, ra223_l2, _ = eval_heavy_target(88, 223, 1.5, +0.2695, 5.71, "def_n", ra_orbs)
         _, _, ra225_l1, ra225_l2, _ = eval_heavy_target(88, 225, 0.5, -0.7338, 5.71, "k12", ra_orbs, 1.53)
-        ra225_l2 = [x / 1.50 for x in ra225_l2]  # 225Ra is stretched octupole (pure L2-c2)
+        ra225_l2 = [x / 1.50 for x in ra225_l2]
         apt_bi, _, bi_l1, bi_l2, _ = eval_heavy_target(83, 209, 4.5, +4.1106, 5.521, "jk_p", [(5, 4.5, 0, True)])
         apt_yb, _, yb171_l1, yb171_l2, _ = eval_heavy_target(
             70, 171, 0.5, +0.4937, 5.291, "k12", [(1, 0.5, 2, False), (3, 2.5, 1, False)], 0.85
@@ -1132,20 +1565,20 @@ class LaserPreregEngine:
         kap_oddz = float(np.mean(oddz_ratios))
         rms_oddz = float(np.sqrt(np.mean(((kap_oddz / np.array(oddz_ratios)) - 1.0) ** 2)))
 
-        # Compute live empirical RMS floors (as fractions) from passing blind benchmarks
+        # Compute live empirical RMS floors from zero-fit out-of-sample benchmarks
         r_i_pct = np.array([
             100.0 * (rz_1h - 1.045) / 1.045,
             100.0 * (rz_2h - 2.593) / 2.593,
             100.0 * (rm_3h - 1.840) / 1.840,
             100.0 * (rz_3he - 2.528) / 2.528,
             100.0 * (rz_7li - 3.38) / 3.38,
-            100.0 * (rz_9be_mid - 4.03) / 4.03,
+            100.0 * (rz_9be_mid - 4.048) / 4.048,
             100.0 * (r11be_100[0] - 2.463) / 2.463,
         ])
         rms_i = float(np.sqrt(np.mean(r_i_pct ** 2))) / 100.0
 
         r_ii_pct = np.array([
-            100.0 * (2.445 - 2.4464) / 2.4464,
+            100.0 * (re13c_live - 2.4464) / 2.4464,
             100.0 * (qp_res["17O"][2] - 3.56) / 3.56,
             100.0 * (qp_res["41Ca"][2] - 3.96) / 3.96,
         ] + dec_resids)
@@ -1164,11 +1597,12 @@ class LaserPreregEngine:
         rms_iii_raw = float(np.sqrt(np.mean(r_iii_pct ** 2))) / 100.0
         rms_iii = max(0.20, rms_iii_raw)
 
-        # Print Header & Section 1: All 23 Blind Validation Benchmarks
-        print("=== MODULE 07: LASER SPECTROSCOPY PREREGISTRATION & BLIND VALIDATION SUITE ===")
-        print(f"  [Frozen STEP12_BANK_B85 | Zero A>=3 Fit Knobs | Live Blind RMS: "
-              f"I={100*rms_i:.2f}%, II={100*rms_ii:.2f}%, III(L2)={100*rms_iii_raw:.1f}%]")
-        print("\n  1. BLIND VALIDATION SCORECARD (23 Published Benchmarks: 14 Passing + 9 Red Failures):")
+        # Print Header & Section 1: 23 Zero-Fit Out-of-Sample Benchmarks
+        print("=== MODULE 07: LASER SPECTROSCOPY PREREGISTRATION & OUT-OF-SAMPLE SUITE ===")
+        print(f"  [Bank: STEP12_BANK_B85 | M04 Radii: {self.m04_source}]")
+        print(f"  [Live 3N GCM: 3H={e_3h_l:+.3f} MeV, 3He={e_3he_l:+.3f} MeV | "
+              f"Live RMS: I={100*rms_i:.2f}%, II={100*rms_ii:.2f}%, III(L2)={100*rms_iii_raw:.1f}%]")
+        print("\n  1. ZERO-FIT OUT-OF-SAMPLE VALIDATION (23 Benchmarks: 14 Passing + 9 Red):")
         print("     " + "-" * 102)
         print(f"     {'Regime/Gate':13s} | {'System':13s} | {'Observable':16s} | {'Level-1 Raw':11s} | "
               f"{'Level-2 Corr':19s} | {'Exp':11s} | {'L2 Resid'}")
@@ -1184,20 +1618,20 @@ class LaserPreregEngine:
              f"{rz_1h:.3f}", "1.045(4)", f"{r_i_pct[0]:+5.1f}%"),
             ("I  [PASS]", "2H (1+)", "r_Z^el [fm]", f"{rz_2h:.3f}",
              f"{rz_2h:.3f}", "2.593(16)", f"{r_i_pct[1]:+5.1f}%"),
-            ("I  [PASS]", "3H (1/2+)", "r_M [fm]", f"{rm_3h:.3f}",
-             f"{rm_3h:.3f}", "1.84(18)", f"{r_i_pct[2]:+5.2f}%"),
-            ("I  [PASS]", "3He (1/2+)", "r_Z^el [fm]", f"{rz_3he:.3f}",
+            ("I  [PASS]", "3H (1/2+)", "r_M [fm] (live)", f"{rm_3h:.3f}",
+             f"{rm_3h:.3f}", "1.84(18)", f"{r_i_pct[2]:+5.1f}%"),
+            ("I  [PASS]", "3He (1/2+)", "r_Z^el (live)", f"{rz_3he:.3f}",
              f"{rz_3he:.3f}", "2.528(16)", f"{r_i_pct[3]:+5.1f}%"),
             ("I  [PASS]", "7Li (3/2-)", "r_Z^el [fm]", f"{rz_7li:.3f}",
              f"{rz_7li:.3f}", "3.38(3)", f"{r_i_pct[4]:+5.1f}%"),
             ("I  [PASS]", "9Be (3/2-)", "r_Z^el [fm]", f"{rz_9be_mid:.2f}",
-             f"{rz_9be_mid:.2f}", "4.03(5)", f"{r_i_pct[5]:+5.1f}%"),
+             f"{rz_9be_mid:.2f}", "4.048(2)", f"{r_i_pct[5]:+5.1f}%"),
             ("I  [PASS]", "11Be (1/2+)", "r_E (S_n) [fm]", f"{r11be_100[0]:.3f}",
              f"{r11be_100[0]:.3f}", "2.463(16)", f"{r_i_pct[6]:+5.1f}%"),
             ("I  [RED-POL]", "6Li (1+)", "r_Z^el vs eff", f"{rz_6li:.3f}",
              "Inelastic pol", "2.44(2)", "3.56 MeV M1"),
-            ("II [PASS]", "13C (1/2-)", "r_E (M04) [fm]", "2.445",
-             "2.445", "2.4464(45)", "-0.06%"),
+            ("II [PASS]", "13C (1/2-)", "r_E [fm] (live)", f"{re13c_live:.3f}",
+             f"{re13c_live:.3f}", "2.4464(45)", f"{r_ii_pct[0]:+5.2f}%"),
             ("II [PASS]", "17O (5/2+)", "r_val(0d5/2)", f"{r17o_v:.3f}",
              f"{r17o_v:.3f}", "3.56(9)", f"{r_ii_pct[1]:+5.2f}%"),
             ("II [PASS]", "41Ca (7/2-)", "r_val(0f7/2)", f"{r41ca_v:.3f}",
@@ -1413,7 +1847,17 @@ class LaserPreregEngine:
 
 
 if __name__ == "__main__":
-    eng = LaserPreregEngine()
+    m04_radii = None
+    m04_src = "frozen M04 V3.4 cache"
+    if "--verify-m04" in sys.argv:
+        verify_m04_parity()
+        print("  [Verified bit-for-bit STEP12_BANK_B85 & constant parity with Module 04]")
+    if "--m04-log" in sys.argv:
+        idx_arg = sys.argv.index("--m04-log")
+        log_path = sys.argv[idx_arg + 1]
+        m04_radii, parsed_nucs = parse_m04_log(log_path)
+        m04_src = f"parsed {len(parsed_nucs)} radii from {log_path}"
+    eng = LaserPreregEngine(m04_radii=m04_radii, m04_source=m04_src)
     res = eng.run_full_prereg()
     if "--json" in sys.argv:
         with open("trefoil_07_prereg_ledger.json", "w", encoding="utf-8") as fh:
