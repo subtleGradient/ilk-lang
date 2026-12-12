@@ -280,6 +280,103 @@ theorem cond_ne_mk (n z c v : Bool) :
 theorem cond_cs_mk (n z c v : Bool) :
     (conditionHolds 2#4 { n := n, z := z, c := c, v := v } = true) = (c = true) := rfl
 
+/-! ## Small numbers in registers: W compares of a register whose value is known as a number, and bytes
+
+A proof often holds a register as `x.toNat = v` with `v` small. `w32_eq` and `w32_le` turn the Z and C conditions of
+`cmp w, #c` on it (after `sub_flags32`) into `v = c` and `c ≤ v`. `b8_eq` and `zext8_inj` do the same for a byte that
+was loaded with LDRB and so sits zero-extended in its register. -/
+
+theorem w32_eq {x : BitVec 64} {v : Nat} (c : Nat) (hx : x.toNat = v) (hv : v < 2 ^ 32) (hc : c < 2 ^ 32) :
+    (BitVec.setWidth 32 x = BitVec.ofNat 32 c) = (v = c) := by
+  refine propext ⟨fun e ↦ ?_, fun e ↦ BitVec.eq_of_toNat_eq ?_⟩
+  · have e' := congrArg BitVec.toNat e
+    simp only [BitVec.toNat_setWidth, BitVec.toNat_ofNat, hx] at e'
+    omega
+  · simp only [BitVec.toNat_setWidth, BitVec.toNat_ofNat, hx]
+    omega
+
+theorem w32_le {x : BitVec 64} {v : Nat} (c : Nat) (hx : x.toNat = v) (hv : v < 2 ^ 32) :
+    (c ≤ (BitVec.setWidth 32 x).toNat) = (c ≤ v) := by
+  have e : (BitVec.setWidth 32 x).toNat = v := by
+    simp only [BitVec.toNat_setWidth, hx]
+    omega
+  simp only [e]
+
+theorem b8_eq (b : BitVec 8) (c : Nat) (hc : c < 256) :
+    (BitVec.setWidth 32 b = BitVec.ofNat 32 c) = (b = BitVec.ofNat 8 c) := by
+  have hb := b.isLt
+  refine propext ⟨fun e ↦ BitVec.eq_of_toNat_eq ?_, fun e ↦ BitVec.eq_of_toNat_eq ?_⟩
+  · have e' := congrArg BitVec.toNat e
+    simp only [BitVec.toNat_setWidth, BitVec.toNat_ofNat] at e'
+    simp only [BitVec.toNat_ofNat]
+    omega
+  · have e' := congrArg BitVec.toNat e
+    simp only [BitVec.toNat_ofNat] at e'
+    simp only [BitVec.toNat_setWidth, BitVec.toNat_ofNat]
+    omega
+
+theorem zext8_inj (a b : BitVec 8) :
+    (BitVec.setWidth 64 (BitVec.setWidth 32 a) = BitVec.setWidth 64 (BitVec.setWidth 32 b)) = (a = b) := by
+  have ha := a.isLt
+  have hb := b.isLt
+  refine propext ⟨fun e ↦ BitVec.eq_of_toNat_eq ?_, fun e ↦ ?_⟩
+  · have e' := congrArg BitVec.toNat e
+    simp only [BitVec.toNat_setWidth] at e'
+    omega
+  · cases e
+    refine rfl
+
+-- A mask of k low ones keeps the low k bits: the same as shifting the rest out and back. (Core's lemma about
+-- `&&& (2 ^ k - 1)` as a remainder depends on Classical.choice in Lean 4.34; the shifts' `toNat` is plain arithmetic.)
+theorem bits_lo8 : ∀ i, i < 64 → (0xff#64).getLsbD i = decide (i < 8) := of_decide_eq_true rfl
+theorem bits_lo48 : ∀ i, i < 64 → (0x0000ffffffffffff#64).getLsbD i = decide (i < 48) := of_decide_eq_true rfl
+
+theorem and_low_bits (x m : BitVec 64) (k : Nat) (hk0 : 0 < k) (hk : k < 64)
+    (hm : ∀ i, i < 64 → m.getLsbD i = decide (i < k)) : x &&& m = x <<< (64 - k) >>> (64 - k) := by
+  refine BitVec.eq_of_getLsbD_eq (fun i hi ↦ ?_)
+  simp only [BitVec.getLsbD_and, BitVec.getLsbD_ushiftRight, BitVec.getLsbD_shiftLeft, hm i hi]
+  refine (Decidable.em (i < k)).elim (fun h ↦ ?_) (fun h ↦ ?_)
+  · have h1 : 64 - k + i < 64 := by omega
+    have h2 : ¬ (64 - k + i < 64 - k) := by omega
+    have e4 : 64 - k + i - (64 - k) = i := by omega
+    simp only [h, h1, h2, e4, decide_true, decide_false, Bool.and_true, Bool.not_false, Bool.true_and]
+  · have h1 : ¬ (64 - k + i < 64) := by omega
+    simp only [h, h1, decide_false, Bool.and_false, Bool.false_and]
+
+-- UBFM as a field extract (`ubfx`, `lsr`): rotate right by k, then keep the low m bits.
+theorem ubfm_shr (x wmask tmask : BitVec 64) (k m : Nat) (hm0 : 0 < m) (hkm : k + m ≤ 64)
+    (hw : ∀ i, i < m → wmask.getLsbD i = true) (ht : ∀ i, i < 64 → tmask.getLsbD i = decide (i < m)) :
+    x.rotateRight k &&& wmask &&& tmask = (x >>> k) &&& tmask := by
+  refine BitVec.eq_of_getLsbD_eq (fun i hi ↦ ?_)
+  have e : k % 64 = k := by omega
+  simp only [BitVec.getLsbD_and, BitVec.getLsbD_rotateRight, BitVec.getLsbD_ushiftRight, ht i hi, e]
+  refine (Decidable.em (i < m)).elim (fun h ↦ ?_) (fun h ↦ ?_)
+  · have h' : i < 64 - k := by omega
+    simp only [h, h', hw i h, ↓reduceIte, decide_true, Bool.and_true]
+  · simp only [h, decide_false, Bool.and_false]
+
+-- Three fields packed with ORR and shifts: k in bits 0–7, h in bits 8–15, n from bit 16.
+theorem pack3 {a b c : BitVec 64} {k h n : Nat} (ha : a.toNat = k) (hb : b.toNat = h) (hc : c.toNat = n)
+    (hk : k < 256) (hh : h < 256) (hn : n < 65536) :
+    (BitVec.setWidth 32 (a ||| b <<< 8 ||| c <<< 16)).toNat = k + 256 * h + 65536 * n := by
+  have e1 : h <<< 8 % 2 ^ 64 = h <<< 8 := Nat.mod_eq_of_lt (by
+    simp only [Nat.shiftLeft_eq]
+    omega)
+  have e2 : n <<< 16 % 2 ^ 64 = n <<< 16 := Nat.mod_eq_of_lt (by
+    simp only [Nat.shiftLeft_eq]
+    omega)
+  have a1 : k ||| h <<< 8 = h <<< 8 + k := (Nat.or_comm _ _).trans (Nat.shiftLeft_add_eq_or_of_lt hk h).symm
+  have a2 : h <<< 8 + k ||| n <<< 16 = n <<< 16 + (h <<< 8 + k) :=
+    (Nat.or_comm _ _).trans (Nat.shiftLeft_add_eq_or_of_lt (by
+      simp only [Nat.shiftLeft_eq]
+      omega) n).symm
+  have t : (BitVec.setWidth 32 (a ||| b <<< 8 ||| c <<< 16)).toNat =
+      (k ||| h <<< 8 % 2 ^ 64 ||| n <<< 16 % 2 ^ 64) % 2 ^ 32 := by
+    simp only [BitVec.toNat_setWidth, BitVec.toNat_or, BitVec.toNat_shiftLeft, ha, hb, hc]
+  simp only [t, e1, e2, a1, a2]
+  simp only [Nat.shiftLeft_eq]
+  omega
+
 -- A value below 2^63 is the same number signed and unsigned.
 theorem toInt_of_lt (z : BitVec 64) (h : z.toNat < 2 ^ 63) : z.toInt = (z.toNat : Int) :=
   BitVec.toInt_eq_toNat_of_lt (by omega)

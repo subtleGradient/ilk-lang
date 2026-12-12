@@ -1,5 +1,6 @@
 /*
- * The native half of the AArch64 differential test (macOS on AArch64; run on cake). See README.md.
+ * The native half of the AArch64 differential test (macOS on AArch64: cake; or Linux on AArch64: renegade, built
+ * static on another AArch64 Linux host, since renegade has no compiler). See README.md.
  *
  * For each admitted encoding (the ids and masks in ../test/encodings.txt) it generates cases: a random
  * instruction word of that encoding plus a random pre-state. It runs the single instruction natively and
@@ -28,8 +29,13 @@
  * raises SIGBUS before it does anything, the handler captures the unchanged state, the record is flagged (mode bit 1).
  */
 #define _DARWIN_C_SOURCE 1
+#define _GNU_SOURCE 1
+#ifdef __APPLE__
 #include <libkern/OSCacheControl.h>
 #include <pthread.h>
+#else
+#include <ucontext.h>
+#endif
 #include <signal.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -83,6 +89,20 @@ static uint64_t g_x18;
 enum { PAGE_WORDS = 4096, SLOT = 2048, BR_K = 1024, LIT = 12 };
 #define BRK 0xD4200000u /* brk #0 */
 
+/* The two hosts differ in three places only: how a page of code is made writable and then run (macOS: MAP_JIT and a
+   per-thread switch; Linux: one read-write-execute mapping), how the instruction cache is flushed, and the layout
+   of the signal context (on_fault). On Linux x18 is an ordinary temporary, so compiled code may change it between
+   two cases: a64_run stores the live x18 in ctx->tp on entry, and that is the case's x18 (exec_native). */
+#ifdef __APPLE__
+#define JIT_FLAGS (MAP_PRIVATE | MAP_ANON | MAP_JIT)
+#define jit_writable(on) pthread_jit_write_protect_np(!(on))
+#define jit_flush(p, n) sys_icache_invalidate((p), (n))
+#else
+#define JIT_FLAGS (MAP_PRIVATE | MAP_ANONYMOUS)
+#define jit_writable(on) ((void)0)
+#define jit_flush(p, n) __builtin___clear_cache((char *)(p), (char *)(p) + (n))
+#endif
+
 /* ------------------------------------------------------------------------------------------ the JIT page */
 
 static uint32_t b_to(uint32_t from, uint32_t to, uint32_t op) { return op | (((uint32_t)(to - from)) & 0x3ffffff); }
@@ -91,18 +111,18 @@ static void jit_init(void) {
   /* The page sits in the middle of an address range reserved for it (PROT_NONE costs nothing), so that a far
      branch target 128 MiB either side lies inside memory this program owns and may map over. */
   uint64_t span = 272ull << 20;
-  char *res = mmap(NULL, span, PROT_NONE, MAP_PRIVATE | MAP_ANON | MAP_NORESERVE, -1, 0);
+  char *res = mmap(NULL, span, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
   if (res == MAP_FAILED) { perror("mmap reserve"); exit(2); }
   void *mid = (void *)(((uint64_t)res + span / 2) & ~16383ull);
   munmap(res, span); /* MAP_JIT cannot be MAP_FIXED: free the range and map at the address as a hint */
-  jit = mmap(mid, PAGE_WORDS * 4, PROT_READ | PROT_WRITE | PROT_EXEC, MAP_PRIVATE | MAP_ANON | MAP_JIT, -1, 0);
+  jit = mmap(mid, PAGE_WORDS * 4, PROT_READ | PROT_WRITE | PROT_EXEC, JIT_FLAGS, -1, 0);
   if (jit != mid) { perror("mmap MAP_JIT"); exit(2); }
-  pthread_jit_write_protect_np(0);
+  jit_writable(1);
   for (int i = 0; i < PAGE_WORDS; i++) jit[i] = BRK;
   jit[0] = 0x58000000 | (LIT << 5);             /* ldr x0, [literal at word LIT]: the case's x0 */
   jit[1] = b_to(1, SLOT, 0x14000000);           /* b slot */
-  pthread_jit_write_protect_np(1);
-  sys_icache_invalidate(jit, PAGE_WORDS * 4);
+  jit_writable(0);
+  jit_flush(jit, PAGE_WORDS * 4);
 }
 
 /* Far branch targets. A taken B or B.cond reaches PC + 4 * offset with offsets up to +-2^25 (B) and +-2^18
@@ -115,12 +135,12 @@ static void far_init(void) {
   for (int k = 0; k < 16; k++) {
     int off = k < 8 ? far19[k] : far26[k - 8];
     uint64_t t = a + 4 * (int64_t)off, page = t & ~16383ull;
-    void *p = mmap((void *)page, 16384, PROT_READ | PROT_WRITE | PROT_EXEC, MAP_PRIVATE | MAP_ANON | MAP_JIT, -1, 0);
+    void *p = mmap((void *)page, 16384, PROT_READ | PROT_WRITE | PROT_EXEC, JIT_FLAGS, -1, 0);
     if (p != (void *)page) { fprintf(stderr, "a64native: no page at %llx for far branch offset %d\n", (unsigned long long)page, off); exit(2); }
-    pthread_jit_write_protect_np(0);
+    jit_writable(1);
     for (int i = 0; i < 4096; i++) ((uint32_t *)p)[i] = BRK;
-    pthread_jit_write_protect_np(1);
-    sys_icache_invalidate(p, 16384);
+    jit_writable(0);
+    jit_flush(p, 16384);
   }
 }
 
@@ -601,10 +621,19 @@ static volatile uint64_t g_nextpc;
    ctx and resume at a64_resume. Anything else is a harness bug: report the word and stop. */
 static void on_fault(int sig, siginfo_t *si, void *uctx) {
   ucontext_t *uc = (ucontext_t *)uctx;
+#ifdef __APPLE__
   uint64_t pc = uc->uc_mcontext->__ss.__pc, slot = (uint64_t)(void *)&jit[SLOT];
+#else
+  uint64_t pc = uc->uc_mcontext.pc, slot = (uint64_t)(void *)&jit[SLOT];
+  /* Linux keeps V0-V31 and FPCR in a record of the context's reserved area, found by its magic number. */
+  struct fpsimd_context *fp = NULL;
+  for (struct _aarch64_ctx *h = (struct _aarch64_ctx *)uc->uc_mcontext.__reserved; h->magic; h = (struct _aarch64_ctx *)((char *)h + h->size))
+    if (h->magic == FPSIMD_MAGIC) { fp = (struct fpsimd_context *)h; break; }
+#endif
   int pad = sig == SIGTRAP && pc != slot && *(uint32_t *)pc == BRK;
   int spf = expect_fault && (sig == SIGBUS || sig == SIGSEGV) && pc == slot;
   if (!captured && (pad || spf)) {
+#ifdef __APPLE__
     for (int i = 0; i < 29; i++) ctx->x[i] = uc->uc_mcontext->__ss.__x[i];
     ctx->x[29] = uc->uc_mcontext->__ss.__fp;
     ctx->x[30] = uc->uc_mcontext->__ss.__lr;
@@ -612,10 +641,22 @@ static void on_fault(int sig, siginfo_t *si, void *uctx) {
     ctx->nzcv = uc->uc_mcontext->__ss.__cpsr & 0xf0000000u;
     memcpy(ctx->v, (const void *)uc->uc_mcontext->__ns.__v, sizeof ctx->v);
     ctx->fpcr = uc->uc_mcontext->__ns.__fpcr;
+#else
+    if (!fp) { static const char m[] = "a64native: no FPSIMD record in the signal context\n"; (void)!write(2, m, sizeof m - 1); _exit(3); }
+    for (int i = 0; i < 31; i++) ctx->x[i] = uc->uc_mcontext.regs[i];
+    ctx->sp = uc->uc_mcontext.sp;
+    ctx->nzcv = uc->uc_mcontext.pstate & 0xf0000000u;
+    memcpy(ctx->v, (const void *)fp->vregs, sizeof ctx->v);
+    ctx->fpcr = fp->fpcr;
+#endif
     g_nextpc = pc;
     faulted = spf;
     captured = 1;
+#ifdef __APPLE__
     uc->uc_mcontext->__ss.__pc = (uint64_t)(void *)a64_resume;
+#else
+    uc->uc_mcontext.pc = (uint64_t)(void *)a64_resume;
+#endif
     return;
   }
   char b[160];
@@ -635,12 +676,12 @@ static void exec_native(Case *c, Rec *rec) {
   ctx->veneer = (uint64_t)(void *)&jit[0];
   cur_word = c->word;
   expect_fault = c->mis; faulted = 0; captured = 0;
-  pthread_jit_write_protect_np(0);
+  jit_writable(1);
   jit[SLOT] = c->word;
   jit[LIT] = (uint32_t)c->pre.x[0];
   jit[LIT + 1] = (uint32_t)(c->pre.x[0] >> 32);
-  pthread_jit_write_protect_np(1);
-  sys_icache_invalidate(&jit[SLOT], 4);
+  jit_writable(0);
+  jit_flush(&jit[SLOT], 4);
   a64_run(ctx);
   expect_fault = 0;
   if (!captured) { fprintf(stderr, "a64native: word %08x returned without a capture\n", c->word); exit(3); }
@@ -660,6 +701,9 @@ static void exec_native(Case *c, Rec *rec) {
   rec->buf = c->buf;
   rec->word = c->word;
   rec->pre = c->pre;
+#ifndef __APPLE__
+  rec->pre.x[18] = ctx->tp;   /* x18 as it was when a64_run was entered (the instruction never names it) */
+#endif
   rec->nextpc = g_nextpc;
 }
 

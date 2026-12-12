@@ -18,7 +18,7 @@ open IlkLean.Linux Tick
 /-! ## Shapes, for the cell -/
 
 /-- Functional law of the cell: given the state before and the bytes of one read, it leaves the state `feed` gives.
-HOOK (task-tick-a64): `law_aarch64` binds `st` and `st'` to the slot's bytes and `bs` to the read buffer. -/
+`law_aarch64` (`parse.aarch64.ilk.lean`) binds `st` and `st'` to the slot's state word and `bs` to the read buffer. -/
 def Functional (st : Nat × Nat × Nat) (bs : Bytes) (st' : Nat × Nat × Nat) : Prop := st' = feed st bs
 
 /-- Total, and split any way: the verdict on a client's bytes depends on the bytes alone, not on how reads cut them. -/
@@ -27,6 +27,49 @@ def SplitInvariant (f : Nat × Nat × Nat → Bytes → Nat × Nat × Nat) : Pro
 
 /-- Decided by `R` bytes: a client cannot keep the parser undecided past `R` bytes. -/
 def DecidedBy (cls : Bytes → Nat) : Prop := ∀ bs, R ≤ bs.length → cls bs ≠ pending
+
+/-! ## The cell: shapes over one run (bound to a machine in `parse.<tier>.ilk.lean`)
+
+The cell gets the address `stA` of the parse state (one u32 of a client's slot), the address `vA` of a u32 for the
+verdict, and `len` bytes at `buf`: what one read returned. It compares the request line with `tbl`, its own 16 bytes
+of constant data (`reqLine`). Addresses are natural numbers; `word a` is the u32 at `a`, `mem a` the byte at `a`. -/
+
+abbrev within (a base len : Nat) : Prop := base ≤ a ∧ a < base + len
+abbrev disjoint (b₁ n₁ b₂ n₂ : Nat) : Prop := b₁ + n₁ ≤ b₂ ∨ b₂ + n₂ ≤ b₁
+
+/-- The `n` bytes at address `a`, as the laws write byte strings. -/
+def bytesAt (mem : Nat → BitVec 8) (a n : Nat) : Bytes :=
+  ((List.range n).map fun i => mem (a + i)).map UInt8.ofBitVec
+
+/-- The parse state `(k, h, n)` as the u32 a slot keeps: `k` in bits 0–7, `h` in bits 8–15, `n` in bits 16–31. -/
+def stOf (w : BitVec 32) : Nat × Nat × Nat := (w.toNat % 256, w.toNat / 256 % 256, w.toNat / 65536)
+
+/-- No buffer runs past the end of the address space, and the state and the verdict are different words. Nothing is
+asked of `buf`: it may be empty, and it may overlap either output, because every byte is read before anything is
+written. -/
+def pre (stA vA buf len tbl : Nat) : Prop :=
+  stA + 4 ≤ 2 ^ 64 ∧ vA + 4 ≤ 2 ^ 64 ∧ buf + len ≤ 2 ^ 64 ∧ tbl + 16 ≤ 2 ^ 64 ∧ disjoint stA 4 vA 4
+
+/-- Functional law: the state word after the run is `feed` of the state word before it over the bytes of `buf` as
+they were before it, and the verdict word is `verdict` of that state. For every u32 as a state and every byte. -/
+def functional (stA vA buf len : Nat) (word₀ word₁ : Nat → BitVec 32) (mem₀ : Nat → BitVec 8) : Prop :=
+  Functional (stOf (word₀ stA)) (bytesAt mem₀ buf len) (stOf (word₁ stA)) ∧
+  (word₁ vA).toNat = verdict (stOf (word₁ stA))
+
+/-- Footprint law: the run reads only the state word, the bytes of `buf` and the cell's own constant data, writes
+only the state word and the verdict word, and leaves every other byte of memory as it was. So a request byte is read
+and goes nowhere: the two words written are a state and a verdict (`functional`), never a copy. -/
+def footprint (stA vA buf len tbl : Nat) (reads writes : Nat → Prop) (mem₀ mem₁ : Nat → BitVec 8) : Prop :=
+  (∀ a, reads a → within a stA 4 ∨ within a buf len ∨ within a tbl 16) ∧
+  (∀ a, writes a → within a stA 4 ∨ within a vA 4) ∧
+  (∀ a, ¬ within a stA 4 → ¬ within a vA 4 → mem₁ a = mem₀ a)
+
+/-- How little of a request the state can hold. From a state as the server makes them (`k ≤ 17`, `h ≤ 5`, `n ≤ R`,
+the start state among them), `feed` stays in that range whatever bytes come: at most 18 · 6 · 16385 states, and
+what each field records is a position (in the request line, in the line endings, in the count), not a byte. -/
+def feed_small : Prop :=
+  ∀ (bs : Bytes) (k h n : Nat), k ≤ 17 → h ≤ 5 → n ≤ R →
+    (feed (k, h, n) bs).1 ≤ 17 ∧ (feed (k, h, n) bs).2.1 ≤ 5 ∧ (feed (k, h, n) bs).2.2 ≤ R
 
 /-! ## Closed laws (proved in `../impl/aarch64/parse.ilk.lean`) -/
 

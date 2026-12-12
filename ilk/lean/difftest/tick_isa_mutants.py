@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Plant bugs in the model's ADR, UDIV, MSUB, LDRB and STRB (admission A-0013); show the hardware test catches each.
 
-    tools/ilk-remote cake -- python3 ilk/lean/difftest/tick_isa_mutants.py      (cake only; about 4 minutes)
+    tools/ilk-remote cake -- python3 ilk/lean/difftest/tick_isa_mutants.py      (cake: runs the hardware again)
+    tools/ilk-remote tosh -- python3 ilk/lean/difftest/tick_isa_mutants.py --streams=DIR
+                                         (any Lean host: replays what a hardware run kept, run-remote.sh --keep DIR)
 
 Each mutant is one text substitution in IlkLean/A64/Sem.lean. For each, the file is rewritten, the comparator
-rebuilt, and the encoding's edge set and 2,000 random cases are run natively again and compared (a64diff --partial).
-A mutant is caught when the test reports at least one mismatch. The file is put back afterwards, whatever happens.
-Exit 0 only when every mutant is caught. Run run.sh first (it builds build/a64native). Like fmul_mutants.py."""
+rebuilt, and the encoding's edge set and 2,000 random cases are compared again (a64diff --partial): run natively
+once more on cake, or read from DIR/<encoding>.stream, the records another machine's CPU wrote (the hardware's
+answers do not change with the model, so a replay tests the same thing). A mutant is caught when the test reports
+at least one mismatch. The file is put back afterwards, whatever happens. Exit 0 only when every mutant is caught.
+Without --streams, run run.sh first (it builds build/a64native). Like fmul_mutants.py."""
 import re
 import subprocess
 import sys
@@ -78,8 +82,9 @@ def sh(cmd: str) -> subprocess.CompletedProcess:
 
 
 def main() -> int:
-    if not (HERE / "build" / "a64native").exists():
-        print("tick_isa_mutants: run run.sh first (it builds build/a64native)")
+    streams = next((Path(a.split("=", 1)[1]).resolve() for a in sys.argv[1:] if a.startswith("--streams=")), None)
+    if streams is None and not (HERE / "build" / "a64native").exists():
+        print("tick_isa_mutants: run run.sh first (it builds build/a64native), or pass --streams=DIR")
         return 2
     clean = SEM.read_text()
     rows, missed = [], 0
@@ -94,7 +99,8 @@ def main() -> int:
             if b.returncode != 0:
                 print(f"tick_isa_mutants: {name}: the mutant does not build\n{b.stdout[-2000:]}")
                 return 2
-            r = sh(f"build/a64native -n 2000 --only {enc} ../test/encodings.txt 2>/dev/null | .lake/build/bin/a64diff --partial")
+            r = (sh(f".lake/build/bin/a64diff --partial < '{streams / (enc + '.stream')}'") if streams else
+                 sh(f"build/a64native -n 2000 --only {enc} ../test/encodings.txt 2>/dev/null | .lake/build/bin/a64diff --partial"))
             m = re.search(r"^SUMMARY \d+ (\d+) (\d+)", r.stdout, re.M)
             if not m:
                 print(f"tick_isa_mutants: {name}: no verdict\n{r.stdout[-1000:]}\n{r.stderr[-1000:]}")
