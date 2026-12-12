@@ -56,10 +56,16 @@ _SLOT = [None, 0]                        # the GPU slot held by this process (ch
 
 
 class Director:
-    def __init__(self, N, h, zeta, device, dtype, iters=4):
+    def __init__(self, N, h, zeta, device, dtype, iters=4, periodic=False):
+        """periodic=True (planted checks only): no pinned boundary and every cell has forward neighbours; the masks are scalars, so the
+        box may be any shape (Nx, Ny, Nz)"""
         import torch
         self.t, self.N, self.h, self.zeta, self.iters = torch, N, h, zeta, iters
         self.dev, self.dt_ = torch.device(device), dtype
+        if periodic:
+            self.inner = torch.tensor(True, device=self.dev)
+            self.cellmask = torch.tensor(1.0, dtype=dtype, device=self.dev)
+            return
         m = torch.zeros(N, N, N, dtype=torch.bool, device=self.dev)
         m[1:-1, 1:-1, 1:-1] = True
         self.inner = m
@@ -109,6 +115,13 @@ class Director:
                 yy = y.movedim(1, -1)
                 K = K + (yy * yy).sum(-1)[..., None, None] * I - yy[..., :, None] * yy[..., None, :]
         return K, s4
+
+    def residual(self, n, pi, u):
+        """max |K(u) u - pi| / max |pi|: how far the fixed-point solve is from the momentum it inverts"""
+        K, _ = self.kin_matrix(self.links(n), u)
+        r = (K @ u.movedim(1, -1)[..., None])[..., 0].movedim(-1, 1) - pi
+        r = r - self.dot(r, n)[:, None] * n
+        return float(r.abs().max() / max(float(pi.abs().max()), 1e-300))
 
     def velocity(self, n, a, pi, u0):
         t = self.t
