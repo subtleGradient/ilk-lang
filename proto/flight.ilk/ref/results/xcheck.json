@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-11 22:16:37 -0500",
+ "seed": "xcheck-1",
+ "arenas": 6829,
+ "well_formed": 5255,
+ "lean_arenas": {
+  "n": 6829,
+  "encode_differs": 0,
+  "wellformed_differs": 0
+ },
+ "lean_numbers": {
+  "n": 50111,
+  "differs": 0
+ },
+ "repr_numbers": 50111,
+ "repr_differs": [],
+ "lean_messages": [],
+ "seconds": 41.5,
+ "verdict": "agree"
+}

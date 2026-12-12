@@ -359,7 +359,7 @@ def validate(a: bytes):
     magic, n, h, z = struct.unpack_from("<IIII", a, 0)
     if magic != MAGIC or z != 0:
         return "bad magic"
-    if n == 0 or len(a) != 16 + 16 * n + h:
+    if n == 0 or len(a) != 16 + 16 * n + h or n >= 2**31 or h >= 2**31:
         return "sizes"
     nodes, heap = nodes_of(a)
     pos = 0

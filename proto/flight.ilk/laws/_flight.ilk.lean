@@ -321,11 +321,12 @@ def shapeGo (a : Bytes) : Nat → Nat → List (Nat × Nat × List Bytes) → Bo
         | some (st', ek) => shapeGo a fuel (i + 1) st' ek
 
 /-- The arena meets the encoder's preconditions: a header with the magic, sizes that add up to the arena's length,
-fewer than 2^31 nodes (React's client parses row ids into a 32-bit signed number), and the nodes are exactly one value
+fewer than 2^31 nodes and heap bytes (React's client parses row ids and text-row lengths with 32-bit shifts:
+`rowID = (rowID << 4) | ...`), and the nodes are exactly one value
 in pre-order: every node well-formed, members key-first, keys distinct and in JavaScript's own order, nesting at most
 `maxDepth`. -/
 def wellFormedArena (a : Bytes) : Bool :=
-  a.length ≥ 16 && u32 a 0 == magic && u32 a 12 == 0 && nodeCount a > 0 && nodeCount a < 2 ^ 31 &&
+  a.length ≥ 16 && u32 a 0 == magic && u32 a 12 == 0 && nodeCount a > 0 && nodeCount a < 2 ^ 31 && heapBytes a < 2 ^ 31 &&
   a.length == heapBase a + heapBytes a && shapeGo a (nodeCount a + 1) 0 [] false
 
 def WellFormed (a : Bytes) : Prop := wellFormedArena a = true

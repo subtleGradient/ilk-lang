@@ -109,8 +109,9 @@ def main():
     vals = C.hand() + C.gen(a.seed, a.arenas)
     arenas = [F.arena(v) for v in vals]
     # broken arenas: flip one byte of a valid one, or cut it short
+    valid = list(arenas)
     for _ in range(a.arenas // 3):
-        x = bytearray(r.choice(arenas))
+        x = bytearray(r.choice(valid))
         if r.random() < 0.5:
             x[r.randrange(len(x))] = r.randrange(256)
         else:
