@@ -142,6 +142,43 @@ unsigned arguments for each tag). At byte 1269 a one-byte control saves field A 
 advanced cursor. For null at chunk 6, the first piece stays `0:null`, but the second becomes
 `null\n` instead of `\n`. The driver requires rejection at `Resume.yieldPath`.
 
+## Checked flat arrays from dispatch
+
+[Flat.nonempty and Flat.empty](../../ref/wasm/Flat.lean) start inside `next` at pass-1 PC 188
+(`Flat.opening`), after the root fetch and reservation. The root locals already contain tag 5,
+the child count `n` and next index 1. `pos` points just past any prefix. These are conditional
+execution proofs against `Resume.actual`, using the [same checked bodies and replay](#checked-leaf-lit-function-6).
+They do not establish the header, pass-0 scan, `0:` prefix or root loads from a public invocation.
+
+Sufficient unsigned bounds (`Flat.Domain`, `Room` and the two entry theorems):
+
+- `N = 1 + n < 2^27` nodes, no heap in the modeled globals. The tags at `65552 + 16*i`
+  for `1 ≤ i < N` match an arbitrary list of null, false, true and undefined keys.
+  The literal table is present at `[288,347)`.
+- `2 ≤ pages ≤ 65536`, `65552 + 16*N ≤ base ≤ pos`, `cap ≤ 65536*pages`.
+  All positions, `base`, `cap` and the positive normalized chunk are i32 words.
+  Require `pos + 1 + 14*n + 120 ≤ cap` for nonempty arrays, `pos + 2 + 120 ≤ cap` for `[]`.
+  This conservative budget covers a comma, the longest literal and a bracket per child,
+  plus reservation slack. It keeps every child on the cached-capacity branch.
+- As for the fixed roots, allow a helper frame and exclusive access. A host collecting bytes
+  must copy each piece before restarting; `Walk` models immediate reinvocation, not host reads.
+
+Nonempty dispatch writes `[` and pushes the count, tag and first-item flag at `[11264,11270)`
+in 46 steps, **without** testing the chunk yet. Empty dispatch stores `[]` and reaches the test
+in 32 steps. `Flat.traverse` inducts on the unread suffix. Each link checks the indexed loads,
+separator, literal bytes, preserved buffer prefix, counter update and final `]` if due. The exact
+store log accompanies the execution. `Flat.cost` is 94 plus 7 (first) or 11 (later), 19 for
+decrement and 2 (more) or 24 (last) for closing. A chunk below threshold loops in 7 steps;
+equality or above returns in 12 and restarts in 13 with the advanced index and reset buffer.
+Both branches consume one child. At exhaustion `Flat.finish` checks the newline and positive
+return in 20 steps and the following zero in 17, including after a last-child yield.
+
+The [receipt](../../ref/results/wasm-lit.json) records a subtraction-to-addition mutant at
+module byte 1206. Node at chunk 7 still returns `0:[null` first, then `,true\n` instead of
+`,true]\n`. Lean must reject `Flat.subtract`. This is a traversal control, not the induction
+domain. Array-wide concatenation against `Flight.encode`, exported entry and `out` collection,
+growth during traversal and nested containers remain open.
+
 ## Design
 
 - **Interface.** `prepare(len)` returns where the host writes the arena (65536). `start(chunk)` reads its header: 0, or 1 for a bad one.
