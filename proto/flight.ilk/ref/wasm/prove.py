@@ -237,9 +237,47 @@ def wrong_cursor(original):
                     "rejected": "Resume.yieldPath", "original_node_cases": len(cases)}
 
 
+def wrong_count(original):
+    source = LISTING.with_name("encode.wat").read_text()
+    old = "(i32.sub (i32.load (local.get $top)) (i32.const 1))"
+    if source.count(old) != 1:
+        raise ValueError("expected one container decrement")
+    mutant = wat(source.replace(old, old.replace("i32.sub", "i32.add")))
+    off, = (i for i, (x, y) in enumerate(zip(original, mutant, strict=True)) if x != y)
+    start, code = callers(original)["next"]
+    if not start <= off < start + len(code) or (original[off], mutant[off]) != (0x6b, 0x6a):
+        raise ValueError("expected one changed subtraction in next")
+    runs = []
+    for data in (original, mutant):
+        result = subprocess.check_output(["node", "-e", """
+          const m = new WebAssembly.Module(require('fs').readFileSync(0));
+          const {prepare, start, next, out, memory} = new WebAssembly.Instance(m).exports;
+          const a = prepare(64);
+          const v = new DataView(memory.buffer, a, 64);
+          v.setUint32(0, 0x31544c46, true);
+          v.setUint32(4, 3, true);
+          v.setUint8(16, 5);
+          v.setUint32(20, 2, true);
+          v.setUint8(48, 2);
+          if (start(7)) throw Error('start');
+          const pieces = [];
+          for (let i = 0; i < 4; i++) {
+            const n = next();
+            pieces.push(Buffer.from(memory.buffer, out(), n).toString());
+            if (!n) break;
+          }
+          console.log(JSON.stringify(pieces));
+        """], input=data)
+        runs.append(json.loads(result))
+    if runs != [["0:[null", ",true]\n", ""], ["0:[null", ",true\n", ""]]:
+        raise ValueError(f"unexpected array traversal traces: {runs!r}")
+    return mutant, {"sha256": labels.sha(mutant), "offset": off, "edit": "remaining sub -> add",
+                    "chunk": 7, "node": runs, "rejected": "Flat.subtract"}
+
+
 def inputs(module):
     files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", HERE / "Resume.lean",
-             PKG / "laws/_flight.ilk.lean",
+             HERE / "Flat.lean", PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
             **{str(f.relative_to(ILK.parent)): labels.sha(f.read_bytes()) for f in files}}
@@ -261,6 +299,7 @@ def main():
     mutant = controls(module)
     wrong, changed_byte = wrong_address(module)
     cursor, cursor_control = wrong_cursor(module)
+    count, count_control = wrong_count(module)
     subset = subset_gate.load_subset()
     findings = subset_gate.check_files(driver.lib_files(), "lib", subset)
     if findings:
@@ -274,7 +313,9 @@ def main():
     caller_names = ["Next." + name for name in re.findall(r"^theorem (\w+)", extra, re.M)]
     resume = (HERE / "Resume.lean").read_text()
     resume_names = ["Resume." + name for name in re.findall(r"^theorem (\w+)", resume, re.M)]
-    for data in (module, mutant, wrong, cursor):
+    flat = (HERE / "Flat.lean").read_text()
+    flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
+    for data in (module, mutant, wrong, cursor, count):
         _, body = leaf(data)
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + laws + "\n"
                f"def litTable : IlkLean.Linux.Bytes := {list(literals(data))}\n"
@@ -286,9 +327,12 @@ def main():
                 src += f"\ndef {name}Bytes : IlkLean.Wasm.Bytes := " + " ++ ".join(chunks) + "\n"
             src += candidate(data, 5, "fastBody") + extra
             audited = names + caller_names
-            if data in (module, cursor):
+            if data in (module, cursor, count):
                 src += "\n" + candidate(data, 1, "startBody") + resume
                 audited += resume_names
+                if data in (module, count):
+                    src += "\n" + flat
+                    audited += flat_names
         findings = subset_gate.check_source(src, "pkg", subset)
         if findings:
             raise ValueError(str(findings))
@@ -303,7 +347,7 @@ def main():
             findings = subset_gate.audit_axioms(p.stdout, audited, subset)
             if findings:
                 raise RuntimeError(str(findings))
-            audit = [line for line in p.stdout.splitlines() if line.startswith(("'Lit.", "'Next.", "'Resume."))]
+            audit = [line for line in p.stdout.splitlines() if line.startswith(("'Lit.", "'Next.", "'Resume.", "'Flat."))]
             print(p.stdout.strip())
         elif data == mutant:
             # Reject compiler failures, timeouts and unrelated proof errors as evidence.
@@ -312,6 +356,11 @@ def main():
             if p.returncode != 1 or not re.search(
                     rf"LitCheck\.lean:{witness}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
                 raise RuntimeError("expected witness rejection: " + p.stdout[:1000])
+        elif data == count:
+            line = src[:src.index("  refine rfl", src.index("theorem subtract "))].count("\n") + 1
+            if p.returncode != 1 or not re.search(
+                    rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
+                raise RuntimeError("expected Flat.subtract rejection: " + p.stdout[:1000])
         else:
             # The candidate must still decode. Only the checked call arguments disagree.
             theorem = "enter" if data == wrong else "yieldPath"
@@ -323,11 +372,14 @@ def main():
     if inputs(wasmgate.check(LISTING)) != key:
         raise RuntimeError("inputs changed during proof replay")
     receipt = {"cells": {"encode/wasm": wasmgate.identity(module)}, "inputs": key,
-               "scope": "fresh canonical 32-byte null/false/true/undefined streams; all i32 chunks; no general encoder proof",
+               "scope": ("fresh canonical 32-byte fixed-root streams, all i32 chunks; flat fixed-literal arrays "
+                         "from pass-1 PC 188 through exhaustion under Flat.Domain and cached space bounds; "
+                         "no general encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in callers(module).items()},
                "offset": offset, "body": body.hex(),
                "audit": audit,
+               "array_mutant": count_control,
                "resume_mutant": cursor_control,
                "caller_mutant": {"sha256": labels.sha(wrong), "offset": changed_byte,
                                  "edit": "null source 288 -> 292", "node": ["0:null\n", "0:true\n"],
@@ -336,7 +388,8 @@ def main():
                                            "node": [103, 97], "rejected": "Lit.witness"}}
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
-    print("Canonical fixed roots only. Rejected leaf, address and saved-cursor mutants. No general encoder proof.")
+    print(receipt["scope"])
+    print("Rejected leaf, address, saved-cursor and array-counter mutants.")
 
 
 if __name__ == "__main__":
