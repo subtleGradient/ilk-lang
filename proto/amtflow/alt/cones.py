@@ -66,9 +66,13 @@ def run(Nx, dtfac, branch, zeta=0.05, eps=0.1, device="cpu", T=3.0):
             w = d ** 2
             xr = x - x0
             R, Lf = xr > 0, xr < 0
-            rows.append((s * dt, float((w[R] * xr[R]).sum() / max(w[R].sum(), 1e-300)), float((w[Lf] * xr[Lf]).sum() / max(w[Lf].sum(), 1e-300))))
-            if s:
+            if w[R].sum() == 0 or w[Lf].sum() == 0:
+                raise dr.Unresolved("pulse vanished", t=s * dt)
+            rows.append((s * dt, float((w[R] * xr[R]).sum() / w[R].sum()), float((w[Lf] * xr[Lf]).sum() / w[Lf].sum())))
+            if s * dt >= 0.5 * T:
                 res.append(D.residual(n, pi, u))
+            if bool(D.unconv_any.any()) if getattr(D, "unconv_any", None) is not None else False:
+                raise dr.Unresolved("momentum solve did not converge", t=s * dt)
         if s < steps:
             n, pi, u = D.step(n, pi, u, dt)
     t, xr_, xl_ = np.array(rows).T
@@ -80,19 +84,69 @@ def run(Nx, dtfac, branch, zeta=0.05, eps=0.1, device="cpu", T=3.0):
                 residual_max=max(res) if res else None)
 
 
+def standing(Nx, branch, ms=(8, 12, 16), zeta=0.05, eps=0.1, device="cpu", periods=4):
+    """omega(k) of small standing waves on the loaded patch, from the zero crossings of the mode amplitude; omega^2 = v^2 k^2 - m^2 is
+    fitted (the out-of-plane branch is tachyonic at long wavelength, m^2 = f' k0^2/(f' + k0^2), so a pulse grows instead of travelling)"""
+    import torch
+    dtype = torch.float64
+    k0 = math.sqrt(eps / zeta)
+    L = 2 * math.pi * 4 / k0
+    h = L / Nx
+    x = np.arange(Nx) * h
+    out = []
+    for m_ in ms:
+        k = 2 * math.pi * m_ / L
+        D = dr.Director(Nx, h, zeta, device, dtype, iters=8, periodic=True)
+        g = 1e-5 * np.cos(k * x)
+        th = k0 * x
+        if branch == "in":
+            nn = np.stack([np.sin(th + g), np.zeros(Nx), np.cos(th + g)])
+        else:
+            nn = np.stack([np.sin(th), g, np.cos(th)]); nn /= np.linalg.norm(nn, axis=0)
+        n = torch.tensor(np.broadcast_to(nn[:, :, None, None], (3, Nx, 4, 4))[None].copy(), dtype=dtype)
+        pi = torch.zeros_like(n); u = torch.zeros_like(n)
+        dt = 0.05 * h
+        amp, ts = [], []
+        steps = int(periods * 2 * math.pi / (k * 0.5) / dt)
+        for s_ in range(steps):
+            a_ = n[0, :, :, 0, 0].numpy()
+            d = ((np.arctan2(a_[0], a_[2]) - th + np.pi) % (2 * np.pi) - np.pi) if branch == "in" else a_[1]
+            amp.append(float((d * np.cos(k * x)).sum())); ts.append(s_ * dt)
+            n, pi, u = D.step(n, pi, u, dt)
+        amp = np.array(amp)
+        sc = np.nonzero(np.sign(amp[1:]) != np.sign(amp[:-1]))[0]
+        if len(sc) < 3:
+            out.append(dict(k=k, omega=None, why="fewer than 3 zero crossings (no oscillation)"))
+            continue
+        tc = np.array(ts)[sc] + dt * amp[sc] / (amp[sc] - amp[sc + 1])
+        out.append(dict(k=k, omega=math.pi / float(np.mean(np.diff(tc)))))
+    good = [o for o in out if o["omega"]]
+    fit = None
+    if len(good) >= 2:
+        K2 = np.array([o["k"] ** 2 for o in good]); W2 = np.array([o["omega"] ** 2 for o in good])
+        v2, c0 = np.polyfit(K2, W2, 1)
+        fit = dict(v=math.sqrt(v2) if v2 > 0 else None, v2=float(v2), m2=float(-c0))
+    th_v = math.sqrt(1 + 2 * eps * fpp(eps) / fp(eps)) if branch == "in" else math.sqrt(fp(eps) / (fp(eps) + k0 ** 2))
+    th_m2 = 0.0 if branch == "in" else fp(eps) * k0 ** 2 / (fp(eps) + k0 ** 2)
+    return dict(branch=branch, Nx=Nx, h=h, modes=out, fit=fit, v_theory=th_v, m2_theory=th_m2)
+
+
 if __name__ == "__main__":
     import memguard
     memguard.start()
     dev = sys.argv[sys.argv.index("--device") + 1] if "--device" in sys.argv else "cpu"
     out = []
-    for branch in ("in", "out"):
+    for branch in ("in",):
         for Nx in (128, 256):
             for dtfac in (0.2, 0.1):
                 r = run(Nx, dtfac, branch, device=dev)
                 print(r, flush=True)
                 out.append(r)
+    stand = [standing(Nx, br, device=dev) for br in ("in", "out") for Nx in (128, 256)]
+    for r in stand:
+        print(r, flush=True)
     an = []
     for eps in (0.01, 0.05, 0.1, 0.2, 0.5):
         an.append(dict(eps=eps, v_in_parallel=math.sqrt(1 + 2 * eps * fpp(eps) / fp(eps))))
     (HERE / "receipts" / "p4-cones.json").write_text(json.dumps(dict(label="planted", analytic=an, rotating_zero_eps=-0.08444229838,
-                                                                      fprime_zero_eps=-0.3160740130, packets=out), indent=1) + "\n")
+                                                                      fprime_zero_eps=-0.3160740130, packets=out, standing=stand), indent=1) + "\n")

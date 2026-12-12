@@ -52,6 +52,14 @@ def solve3(K, b):
     return torch.stack(x, -1)
 
 
+class Unresolved(Exception):
+    """Tom's rule: continuation undefined or numerically unresolved. Carries the diagnostics; the caller keeps the last valid state."""
+
+    def __init__(self, what, **diag):
+        super().__init__(what)
+        self.what, self.diag = what, diag
+
+
 _SLOT = [None, 0]                        # the GPU slot held by this process (checked every 50 steps: yield to an exclusive job)
 
 
@@ -121,16 +129,29 @@ class Director:
         K, _ = self.kin_matrix(self.links(n), u)
         r = (K @ u.movedim(1, -1)[..., None])[..., 0].movedim(-1, 1) - pi
         r = r - self.dot(r, n)[:, None] * n
-        return float(r.abs().max() / max(float(pi.abs().max()), 1e-300))
+        p = float(pi.abs().max())
+        return None if p == 0 else float(r.abs().max() / p)
 
-    def velocity(self, n, a, pi, u0):
+    def velocity(self, n, a, pi, u0, tol=None, max_it=60):
+        """u from pi = K(u) u by fixed-point iteration, to convergence: max |u_k - u_{k-1}| <= tol max |u_k| per lane (u = 0 exactly
+        when pi = 0). Lanes that do not converge in max_it are reported in self.unconverged (a bool per lane); nothing is forced."""
         t = self.t
+        tol = tol if tol is not None else (1e-12 if self.dt_ == t.float64 else 1e-6)
         u = u0
-        for _ in range(self.iters):
+        B = pi.shape[0]
+        done = t.zeros(B, dtype=t.bool, device=pi.device)
+        for _ in range(max_it):
             K, s4 = self.kin_matrix(a, u)
-            u = solve3(K, pi.movedim(1, -1)).movedim(-1, 1)
-            u = u - self.dot(u, n)[:, None] * n
-            u = u * self.inner
+            un = solve3(K, pi.movedim(1, -1)).movedim(-1, 1)
+            un = un - self.dot(un, n)[:, None] * n
+            un = un * self.inner
+            d = (un - u).abs().flatten(1).amax(1)
+            m = un.abs().flatten(1).amax(1)
+            done = d <= tol * m
+            u = un
+            if bool(done.all()):
+                break
+        self.unconverged = ~done
         return u
 
     def cell_terms(self, a, u):
@@ -168,11 +189,14 @@ class Director:
     def rhs(self, n, pi, u0, damp):
         a = self.links(n)
         u = self.velocity(n, a, pi, u0)
+        prev = getattr(self, "unconv_any", None)
+        self.unconv_any = self.unconverged if prev is None else (prev | self.unconverged)
         G = self.force(n, a, u)
         dpi = G - self.dot(pi, u)[:, None] * n - damp * pi
         return u, dpi * self.inner
 
     def step(self, n, pi, u, dt, damp=0.0):
+        self.unconv_any = None
         _SLOT[1] += 1
         if _SLOT[0] is not None and _SLOT[1] % 50 == 0:
             import gpuslot
@@ -196,12 +220,34 @@ class Director:
         return dens.sum((1, 2, 3)) * h3, dens, (self.zeta * s4).amax((1, 2, 3))
 
     def hyperbolic_margin(self, n, u):
-        """smallest 2 f' - 4 zeta f'' |u|^2 over the lattice (a lower bound of the kinetic Hessian's eigenvalues): must stay > 0"""
+        """the smallest eigenvalue, over the lattice, of the velocity Hessian d^2 L/du^2 restricted to the tangent plane of n:
+        H = 2 f' I - 4 zeta f'' u u^T + sum over the links at x of (|a|^2 I - a a^T), in a tangent basis (e1, e2). <= 0 means the
+        time coefficient of the equation has lost positivity there: the continuation is undefined (Tom's rule: stop, unresolved)."""
+        t = self.t
         a = self.links(n)
         s = sum(self.dot(x, x) for x in a)
         uu = self.dot(u, u)
         eps = self.zeta * (s - uu) * self.cellmask
-        return (2 * self.df(eps) - 4 * self.zeta * self.d2f(eps) * uu).amin((1, 2, 3))
+        I = t.eye(3, dtype=self.dt_, device=self.dev)
+        nn = n.movedim(1, -1)
+        uv = u.movedim(1, -1)
+        H = 2 * self.df(eps)[..., None, None] * I - 4 * self.zeta * self.d2f(eps)[..., None, None] * uv[..., :, None] * uv[..., None, :]
+        for ax, x in zip((2, 3, 4), a):
+            for y in (x, t.roll(x, 1, ax)):
+                yy = y.movedim(1, -1)
+                H = H + (yy * yy).sum(-1)[..., None, None] * I - yy[..., :, None] * yy[..., None, :]
+        # tangent basis: e1 = n x r / |n x r| with r the coordinate axis least aligned with n (exact, no offset), e2 = n x e1
+        idx = nn.abs().argmin(-1)
+        r = t.nn.functional.one_hot(idx, 3).to(self.dt_)
+        e1 = t.linalg.cross(nn, r)
+        e1 = e1 / e1.norm(dim=-1, keepdim=True)
+        e2 = t.linalg.cross(nn, e1)
+        h11 = (e1[..., :, None] * H * e1[..., None, :]).sum((-1, -2))
+        h22 = (e2[..., :, None] * H * e2[..., None, :]).sum((-1, -2))
+        h12 = (e1[..., :, None] * H * e2[..., None, :]).sum((-1, -2))
+        lam = 0.5 * (h11 + h22) - t.sqrt(0.25 * (h11 - h22) ** 2 + h12 ** 2)
+        lam = t.where(self.inner.expand_as(lam) if self.inner.dim() else self.inner, lam, t.full_like(lam, float("inf")))
+        return lam.amin((1, 2, 3))
 
     def momentum_from_u(self, n, u):
         a = self.links(n)
@@ -217,28 +263,33 @@ def hopf(n, h, mask=None):
     d = [torch.gradient(n, spacing=h, dim=k)[0] for k in (2, 3, 4)]
     cr = lambda u, v: torch.stack([u[:, 1] * v[:, 2] - u[:, 2] * v[:, 1], u[:, 2] * v[:, 0] - u[:, 0] * v[:, 2], u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]], 1)
     Bx = (n * cr(d[1], d[2])).sum(1); By = (n * cr(d[2], d[0])).sum(1); Bz = (n * cr(d[0], d[1])).sum(1)
-    if mask is not None:
-        Bx, By, Bz = Bx * mask, By * mask, Bz * mask
     N = n.shape[2]
     k = 2 * math.pi * torch.fft.fftfreq(N, d=h, device=n.device, dtype=n.dtype)
     KX, KY, KZ = torch.meshgrid(k, k, k, indexing="ij")
     K2 = KX ** 2 + KY ** 2 + KZ ** 2
-    K2[0, 0, 0] = 1
+    K2[0, 0, 0] = 1          # the k = 0 mode: every numerator below is exactly zero there (k x b, k . b), so this is the exact limit
+    if mask is not None:
+        Bx, By, Bz = Bx * mask, By * mask, Bz * mask
     bx, by, bz = (torch.fft.fftn(b, dim=(1, 2, 3)) for b in (Bx, By, Bz))
+    if mask is not None:     # masking breaks div B = 0: keep the divergence-free part (REVIEW-ASTRA, P4 traps)
+        dv = (KX * bx + KY * by + KZ * bz) / K2
+        bx, by, bz = bx - KX * dv, by - KY * dv, bz - KZ * dv
     ax = 1j * (KY * bz - KZ * by) / K2; ay = 1j * (KZ * bx - KX * bz) / K2; az = 1j * (KX * by - KY * bx) / K2
     Ax, Ay, Az = (torch.fft.ifftn(q, dim=(1, 2, 3)).real for q in (ax, ay, az))
+    if mask is not None:
+        Bx, By, Bz = (torch.fft.ifftn(q, dim=(1, 2, 3)).real for q in (bx, by, bz))
     return -(Ax * Bx + Ay * By + Az * Bz).sum((1, 2, 3)) * h ** 3 / (16 * math.pi ** 2)
 
 
-def textures(n, dens, h, grow=1.0):
-    """connected regions of n_z < -0.5 (the antivacuum's preimage), dilated by `grow` length units; per region: Hopf charge of B masked
+def textures(n, dens, h, cells=2):
+    """connected regions of n_z < -0.5 (the antivacuum's preimage), dilated by 2 cells (ALT-PREREG 4.3); per region: Hopf charge of B masked
     to it, energy in it, centroid, volume"""
     import torch
     from scipy import ndimage
     out = []
     nz = n[:, 2].cpu().numpy()
     D = dens.cpu().numpy()
-    r = max(1, int(round(grow / h)))
+    r = cells                                    # ALT-PREREG 4.3: dilated by 2 cells
     st = ndimage.generate_binary_structure(3, 1)
     for b in range(n.shape[0]):
         lab, k = ndimage.label(nz[b] < -0.5)
@@ -345,31 +396,49 @@ def check(device):
 
 
 def relax_knot(N, h, zeta, device, dtype, steps=3000, Q=1):
-    """planted: the package's Q = 1 ansatz (spec.init), relaxed as the package relaxes it: arrested Newton flow on the static energy
-    (velocity zeroed and dt halved when the energy would rise or cross the wall). The covariant dynamics cannot do it: the ansatz
-    releases energy fast enough that zeta s4 < -0.316, where f' < 0 and the equation stops being hyperbolic (seen 2026-12-12)."""
+    """planted: the package's charge-Q ansatz (spec.init), relaxed as the package relaxes it: arrested Newton flow on the static
+    energy (velocity zeroed and dt halved when the energy would rise; an infinite energy is a rise). The ansatz must start below the
+    wall: R is the first of 1, 1.25, 1.5, 2 whose start load zeta s is under 0.5 (at R = 1, h = 0.15 it is 25.8); if none, unresolved.
+    The covariant dynamics cannot relax it: the ansatz releases energy fast enough to reach zeta s4 < -0.316 (A5)."""
     import torch
     import spec
-    n0 = spec.init(N, h, Q, 0, R=1.0)
     D = Director(N, h, zeta, device, dtype)
-    n = torch.tensor(n0[None], dtype=dtype, device=D.dev)
-    z = torch.zeros_like(n)
+    z = None
+    for R in (1.0, 1.25, 1.5, 2.0):
+        n0 = spec.init(N, h, Q, 0, R=R)
+        n = torch.tensor(n0[None], dtype=dtype, device=D.dev)
+        z = torch.zeros_like(n)
+        E, _, ld = D.energy(n, z, z)
+        if float(ld[0]) < 0.5 and math.isfinite(float(E[0])):
+            break
+    else:
+        raise Unresolved("planted ansatz starts past the wall at every R tried", load=float(ld[0]))
     v = torch.zeros_like(n)
-    E = float(D.energy(n, z, z)[0][0])
+    E = float(E[0])
     dt = 0.25 * h
     for _ in range(steps):
-        g = D.force(n, D.links(n), z)                   # dL/dn at u = 0: minus the gradient of the static energy, tangent
+        g = D.force(n, D.links(n), z)
         v2 = v + dt * g
         m = n + dt * v2
         m = m / m.norm(dim=1, keepdim=True)
         m = torch.where(D.inner[None, None], m, n)
         E2 = float(D.energy(m, z, z)[0][0])
-        if not E2 <= E:
+        if not (math.isfinite(E2) and E2 <= E):
             v, dt = torch.zeros_like(v), dt * 0.5
+            if dt < 1e-9 * h:
+                raise Unresolved("relaxation stalled", E=E, steps=_)
             continue
         n, E, dt = m, E2, min(dt * 1.01, h)
         v = (v2 - D.dot(v2, n)[:, None] * n) * D.inner
+    relax_knot.R = R
     return D, n, torch.zeros_like(n), torch.zeros_like(n)
+
+
+def mirror_field(n):
+    """x -> -x on the domain and n_x -> -n_x on the target (an improper map: Hopf charge -> -Q)"""
+    m = n.flip(2).clone()
+    m[:, 0] = -m[:, 0]
+    return m
 
 
 def fixchecks(device):
@@ -444,6 +513,28 @@ def fixchecks(device):
     res["knot_rest"] = dict(E0=float(E0[0]), E_norm=float(E0[0]) / spec.NORM, Q0=Q0, Q1=float(hopf(n, h)[0]), E_drift=float(max(abs(e - Es[0]) for e in Es) / Es[0]),
                             moved=float(np.linalg.norm(np.array(centroid(dens1, h)) - np.array(c0))), widths=w0, load_max=float(ld[0]))
     n_rest = n.clone()
+    res["relax"]["R"] = relax_knot.R
+    # texture calibration (planted): trivial field, Q = 1, Q = 2 and a separated +1/-1 pair, read by the instruments the evidence uses
+    cal = {}
+    tz = torch.zeros_like(n_rest)
+    nt = torch.tensor(start(N, 0.3, 0)[None], dtype=dt_, device=D.dev)
+    _, dt0, _ = D.energy(nt, tz, tz)
+    cal["trivial"] = dict(Q=float(hopf(nt, h)[0]), tex=[x["Q"] for x in textures(nt, dt0, h)[0]])
+    _, d1, _ = D.energy(n_rest, tz, tz)
+    cal["Q1"] = dict(Q=float(hopf(n_rest, h)[0]), tex=[x["Q"] for x in textures(n_rest, d1, h)[0]])
+    D2, n2q, _, _ = relax_knot(N, h, zeta, device, dt_, steps=1500, Q=2)
+    _, d2, _ = D2.energy(n2q, tz, tz)
+    cal["Q2"] = dict(Q=float(hopf(n2q, h)[0]), tex=[x["Q"] for x in textures(n2q, d2, h)[0]], R=relax_knot.R)
+    Nb = 96
+    a_ = torch.tensor(boost_field(n_rest[0].cpu().numpy(), h, Nb, 1.0, shift=-3.0)[None], dtype=dt_, device=D.dev)
+    b_ = mirror_field(torch.tensor(boost_field(n_rest[0].cpu().numpy(), h, Nb, 1.0, shift=-3.0)[None], dtype=dt_, device=D.dev))
+    xb = (torch.arange(Nb, device=D.dev, dtype=dt_) - (Nb - 1) / 2) * h
+    pair = torch.where((xb < 0)[None, None, :, None, None], a_, b_)
+    Dp = Director(Nb, h, zeta, device, dt_)
+    zp = torch.zeros_like(pair)
+    _, dp, _ = Dp.energy(pair, zp, zp)
+    cal["pair"] = dict(Q=float(hopf(pair, h)[0]), tex=sorted(x["Q"] for x in textures(pair, dp, h)[0]))
+    res["texture_calibration"] = cal
     # (4) boosted: n(x) = n0(gamma (x - xc)) + xc, u = -v d_x n; box 96 at h 0.15
     boost = []
     Nb = 96
@@ -528,21 +619,26 @@ def recipe(N, zeta, A, seeds, mirror, device, prec):
 
 
 def evidence_batch(N, zeta, A, seeds, mirror, device, data, sl=None):
+    """one batch of seeds. Per lane: admissible (start load < 0.9) or never stepped; stepped until T_PREP + T_EV, or stopped at the first
+    undefined or unresolved continuation (wall crossed, time coefficient <= 0, momentum solve not converged, non-finite), keeping its
+    last valid state, labelled unresolved with the offending quantity. A stopped lane never censors the others. Textures every frame."""
     import torch
     import amtstream as ams
+    import gpuslot
     dt_ = device_dtype(device)
     h = BOX / (N - 1)
-    dt = 0.2 * h
+    per = int(round(1.0 / (0.2 * h)))
+    dt = 1.0 / per                       # frames every 1 time unit land on steps, and so does the end of prep
     rc = recipe(N, zeta, A, seeds, mirror, device, str(dt_))
+    rc["dt"] = dt
     D = Director(N, h, zeta, device, dt_)
     B = len(seeds)
     ck = Path(data or "/tmp") / "ckpt" / f"p4-{rc['sha256'][:16]}.pt"
-    stage_end = [("prep", T_PREP, GAMMA_PREP), ("evidence", T_PREP + T_EV, 0.0)]
+    stages = [("prep", T_PREP, GAMMA_PREP), ("evidence", T_PREP + T_EV, 0.0)]
     if ck.exists():
         S = torch.load(ck, map_location="cpu", weights_only=False)
         n, pi, u = (S[k].to(D.dev) for k in ("n", "pi", "u"))
-        t, nstep, log, dead, ok, t0w = S["t"], S["nstep"], S["log"], S["dead"], S["ok"], S["wall"]
-        print(f"resumed at t = {t:.2f}", flush=True)
+        nstep, log, alive, t0w = S["nstep"], S["log"], S["alive"], S["wall"]
     else:
         n0 = np.stack([start(N, A, s, mirror) for s in seeds])
         n = torch.tensor(n0, dtype=dt_, device=D.dev)
@@ -551,50 +647,59 @@ def evidence_batch(N, zeta, A, seeds, mirror, device, data, sl=None):
         load0 = ld.cpu().numpy()
         tex0 = textures(n, dens, h)
         Q0 = hopf(n, h).cpu().numpy()
-        log = [dict(seed=s, load0=float(load0[b]), Q_start=float(Q0[b]), tex_start=tex0[b], frames=[], events=[]) for b, s in enumerate(seeds)]
-        ok = load0 < 0.9
-        t, nstep, t0w = 0.0, 0, 0.0
-        dead = np.zeros(B, bool)
-    w = None
+        log = [dict(seed=s, load0=float(load0[b]), admissible=bool(load0[b] < 0.9), Q_start=float(Q0[b]), tex_start=tex0[b],
+                    charged_at_start=[x["Q"] for x in tex0[b] if abs(x["Q"]) >= 0.5], frames=[], events=[], unresolved=None)
+               for b, s in enumerate(seeds)]
+        alive = load0 < 0.9
+        nstep, t0w = 0, 0.0
     t0 = time.time() - t0w
-    import gpuslot
-    for stage, t_end, damp in stage_end:
-        fr_every = int(round(1.0 / dt))
-        while t < t_end - 1e-9:
-            if sl is not None and nstep % fr_every == 0:
-                try:
-                    gpuslot.check(sl, turn=True)
-                except gpuslot.Yield:
-                    ck.parent.mkdir(parents=True, exist_ok=True)
-                    torch.save(dict(n=n.cpu(), pi=pi.cpu(), u=u.cpu(), t=t, nstep=nstep, log=log, dead=dead, ok=ok, wall=time.time() - t0), ck)
-                    return None
-            n, pi, u = D.step(n, pi, u, dt, damp=damp)
-            t += dt; nstep += 1
-            if nstep % fr_every == 0:
-                E, dens, ld = D.energy(n, pi, u)
-                Q = hopf(n, h).cpu().numpy()
-                hm = D.hyperbolic_margin(n, u).cpu().numpy()
-                E_ = E.cpu().numpy(); ld_ = ld.cpu().numpy()
-                bad = ~np.isfinite(E_) | (ld_ >= 1) | (hm <= 0)
-                bad = ~np.isfinite(E_) | (ld_ >= 1) | (hm <= 0)
-                tex = textures(n, dens, h) if (nstep // fr_every) % 5 == 0 and not (bad | dead).any() else None
-                for b in range(B):
-                    fr = dict(t=round(t, 6), stage=stage, E=float(E_[b]), Q=float(Q[b]), load_max=float(ld_[b]), hyp=float(hm[b]))
-                    if tex is not None:
-                        fr["tex"] = tex[b]
-                    log[b]["frames"].append(fr)
-                    if bad[b] and not dead[b]:
-                        log[b]["events"].append(dict(t=t, what="crossed the wall" if ld_[b] >= 1 else "lost hyperbolicity" if hm[b] <= 0 else "non-finite"))
-                        dead[b] = True
-                if dead.all():
-                    break
-        if dead.all():
+    total = int(round((T_PREP + T_EV) / dt))
+    while nstep < total:
+        if sl is not None and nstep % per == 0:
+            try:
+                gpuslot.check(sl, turn=True)
+            except gpuslot.Yield:
+                ck.parent.mkdir(parents=True, exist_ok=True)
+                torch.save(dict(n=n.cpu(), pi=pi.cpu(), u=u.cpu(), nstep=nstep, log=log, alive=alive, wall=time.time() - t0), ck)
+                return None
+        t = nstep * dt
+        stage, damp = ("prep", GAMMA_PREP) if t < T_PREP - 1e-12 else ("evidence", 0.0)
+        n2, pi2, u2 = D.step(n, pi, u, dt, damp=damp)
+        nstep += 1
+        fin = torch.isfinite(n2).flatten(1).all(1) & torch.isfinite(pi2).flatten(1).all(1)
+        unc = D.unconv_any
+        bad = (~fin | unc).cpu().numpy() & alive
+        for b in np.nonzero(bad)[0]:
+            log[b]["unresolved"] = dict(t=nstep * dt, step=nstep, what="non-finite state" if not bool(fin[b]) else "momentum solve did not converge",
+                                         N=N, h=h, dt=dt)
+        alive = alive & ~bad
+        am = torch.tensor(alive, device=D.dev)[:, None, None, None, None]
+        n, pi, u = torch.where(am, n2, n), torch.where(am, pi2, pi), torch.where(am, u2, u)
+        if nstep % per == 0 and alive.any():
+            t = nstep * dt
+            E, dens, ld = D.energy(n, pi, u)
+            Q = hopf(n, h).cpu().numpy()
+            hm = D.hyperbolic_margin(n, u).cpu().numpy()
+            E_, ld_ = E.cpu().numpy(), ld.cpu().numpy()
+            stop = alive & (~np.isfinite(E_) | (ld_ >= 1) | (hm <= 0))
+            for b in np.nonzero(stop)[0]:
+                what = "crossed the cavitation wall (no law past it)" if ld_[b] >= 1 else "time coefficient <= 0 (tangent Hessian)" if hm[b] <= 0 else "non-finite energy"
+                log[b]["unresolved"] = dict(t=t, step=nstep, what=what, load_max=float(ld_[b]), hyp_min=float(hm[b]), N=N, h=h, dt=dt)
+            alive = alive & ~stop
+            idx = np.nonzero(alive)[0]
+            tex = textures(n[idx], dens[idx], h) if len(idx) else []
+            stage_now = "prep" if t <= T_PREP + 1e-9 else "evidence"
+            for j, b in enumerate(idx):
+                log[b]["frames"].append(dict(t=round(t, 9), stage=stage_now, E=float(E_[b]), Q=float(Q[b]), load_max=float(ld_[b]),
+                                             hyp=float(hm[b]), tex=tex[j]))
+        if not alive.any():
             break
     out = []
     for b, s in enumerate(seeds):
         L_ = log[b]
-        L_.update(id=f"P4-N{N}-z{zeta}-A{A}-s{s}{'-mirror' if mirror else ''}", recipe=rc["sha256"], N=N, zeta=zeta, A=A, mirror=mirror, ran=bool(ok[b]),
-                  dead=bool(dead[b]), wall_s=time.time() - t0, device=device)
+        L_.update(id=f"P4-N{N}-z{zeta}-A{A}-s{s}{'-mirror' if mirror else ''}", recipe=rc["sha256"], N=N, zeta=zeta, A=A, mirror=mirror,
+                  completed=L_["admissible"] and L_["unresolved"] is None, wall_s=time.time() - t0, device=device, frame_dt=1.0,
+                  T_prep=T_PREP, T_ev=T_EV)
         out.append(L_)
     ck.unlink(missing_ok=True)
     if data:
@@ -604,12 +709,10 @@ def evidence_batch(N, zeta, A, seeds, mirror, device, data, sl=None):
         for b in range(B):
             for fr in log[b]["frames"]:
                 w.scalars(dict(b=b, E=fr["E"], Q=fr["Q"], load_max=fr["load_max"], hyp=fr["hyp"]), t=fr["t"], step=0)
-        nzc = n[:, 2].float().cpu().numpy()
         if N <= 64:
-            w.field("n_z_end", nzc, t=t, step=nstep, grid=ams.grid([N] * 3, spacing=h, axes=("x", "y", "z"), units="len"), units="1", enc="q16",
-                    comp_shape=[B], compress=True)
-    if w is not None:
-        w.event("summary", dict(rows=[{k: v for k, v in o.items() if k != "frames"} for o in out]), t=t, step=nstep)
+            w.field("n_z_end", n[:, 2].float().cpu().numpy(), t=nstep * dt, step=nstep, grid=ams.grid([N] * 3, spacing=h, axes=("x", "y", "z"), units="len"),
+                    units="1", enc="q16", comp_shape=[B], compress=True)
+        w.event("summary", dict(rows=[{k: v for k, v in o.items() if k != "frames"} for o in out]), t=nstep * dt, step=nstep)
         w.close()
     return out
 
@@ -644,50 +747,13 @@ def run(N, device, data, zetas=ZETAS, amps=AMPS):
 
 
 def table():
+    import p4classify as pc
     rows = []
     for p in sorted(REC.glob("p4-N*.jsonl")):
         rows += [json.loads(l) for l in p.open() if l.strip()]
-    out = dict(prereg_sha256=PREREG, n=len(rows))
-    per = []
-    for r in rows:
-        fr = r["frames"]
-        ev = [f for f in fr if f["stage"] == "evidence"]
-        tx = [f for f in ev if "tex" in f]
-        prep_end = [f for f in fr if f["stage"] == "prep" and "tex" in f]
-        texp = prep_end[-1]["tex"] if prep_end else []
-        charged = [x for x in texp if abs(x["Q"]) >= 0.5]
-        # persistence: every charged texture at the end of prep has a texture within 1.5 at every later detection with |Q| within 0.2 and
-        # energy within 5 %
-        persist = []
-        for x in charged:
-            okp = True
-            for f in tx:
-                near = [y for y in f["tex"] if math.dist(y["c"], x["c"]) < 1.5 + 0.0]
-                if not near:
-                    okp = False; break
-                y = min(near, key=lambda y: math.dist(y["c"], x["c"]))
-                if abs(y["Q"] - x["Q"]) > 0.2 or abs(y["E"] / x["E"] - 1) > 0.05:
-                    okp = False; break
-            persist.append(dict(Q=x["Q"], E=x["E"], persists=okp))
-        Qev = [f["Q"] for f in ev]
-        sums = [abs(sum(y["Q"] for y in f["tex"]) - f["Q"]) for f in tx]
-        per.append(dict(id=r["id"], N=r["N"], zeta=r["zeta"], A=r["A"], mirror=r["mirror"], ran=r["ran"], dead=r["dead"], events=r["events"],
-                        Q_start=r["Q_start"], Q_prep_end=prep_end[-1]["Q"] if prep_end else None,
-                        Q_ev_span=(max(Qev) - min(Qev)) if Qev else None, tex_sum_dev_max=max(sums) if sums else None,
-                        charged_at_prep_end=[round(x["Q"], 2) for x in charged], persist=persist,
-                        n_tex_end=len(tx[-1]["tex"]) if tx else None, E_ev_drift=(abs(ev[-1]["E"] / ev[0]["E"] - 1) if len(ev) > 1 else None)))
-    out["runs"] = per
-    good = [p for p in per if p["ran"] and not p["dead"]]
-    out["E1_formed"] = sum(bool(p["charged_at_prep_end"]) for p in good)
-    out["E3_persisted"] = sum(any(x["persists"] for x in p["persist"]) for p in good)
-    out["RR4_Q_constant"] = dict(max_span=max((p["Q_ev_span"] for p in good if p["Q_ev_span"] is not None), default=None),
-                                 n_over=sum((p["Q_ev_span"] or 0) > 0.05 for p in good))
-    out["dead"] = [(p["id"], p["events"]) for p in per if p["dead"]]
+    out = pc.summarise(rows)
     (REC / "p4.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
     print({k: v for k, v in out.items() if k != "runs"})
-    for p in per:
-        print(p["id"], "ran", p["ran"], "dead", p["dead"], "Q0 %.2f" % p["Q_start"], "Qprep", p["Q_prep_end"] and round(p["Q_prep_end"], 2),
-              "span", p["Q_ev_span"] and round(p["Q_ev_span"], 3), "charged", p["charged_at_prep_end"], "persist", [x["persists"] for x in p["persist"]])
 
 
 class _Null:

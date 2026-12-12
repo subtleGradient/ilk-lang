@@ -25,5 +25,19 @@ for b in d["boost"]:
     for k in ("E_over_gammaE0", "widthx_gamma_over_rest"):
         if not abs(b[k] - 1) < 0.02 or not math.isfinite(b[k]):
             fails.append(f"boost {b['v']}: {k} {b[k]}")
+cal = d.get("texture_calibration")
+if cal is None:
+    fails.append("no texture calibration")
+else:
+    if abs(cal["trivial"]["Q"]) > 0.15 or any(abs(q) >= 0.5 for q in cal["trivial"]["tex"]):
+        fails.append(f"trivial field reads {cal['trivial']}")
+    b1 = [q for q in cal["Q1"]["tex"] if abs(q) >= 0.5]
+    if not (len(b1) == 1 and abs(b1[0] - 1) < 0.15):
+        fails.append(f"Q = 1 reads {cal['Q1']}")
+    if abs(cal["Q2"]["Q"] - 2) > 0.15 or abs(sum(cal["Q2"]["tex"]) - 2) > 0.3:
+        fails.append(f"Q = 2 reads {cal['Q2']}")
+    big = [q for q in cal["pair"]["tex"] if abs(q) >= 0.5]
+    if not (len(big) == 2 and abs(big[0] + 1) < 0.15 and abs(big[1] - 1) < 0.15):
+        fails.append(f"+1/-1 pair reads {cal['pair']}")
 print("PASS" if not fails else "FAIL\n" + "\n".join(fails))
 sys.exit(1 if fails else 0)

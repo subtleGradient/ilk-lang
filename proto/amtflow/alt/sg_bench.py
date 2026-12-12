@@ -94,6 +94,7 @@ class Medium:
         dt = self.dt
         if not hasattr(self, "_rot"):
             Om = np.sqrt(-self.lin)
+            # sin(Om dt)/Om at Om = 0 is its exact limit dt (the inner where only keeps the unused branch finite)
             self._c, self._s = np.cos(Om * dt), np.where(Om > 0, np.sin(Om * dt) / np.where(Om > 0, Om, 1), dt)
             self._ms = -Om * np.sin(Om * dt)
             self._damp = np.exp(-0.5 * dt * self.eta)
@@ -340,6 +341,7 @@ def simulate(j, data=None, F=None, T_end=T, push_tag=None):
         prev = cur
     # kink measurements: centred linear fits over +-10 time units, every frame isolated and quiet
     meas, decel = [], []
+    invalid = 0
     hw = int(10 / FDT)
     for tid, tr in tracks.items():
         if len(tr) < 2 * hw + 1:
@@ -355,7 +357,10 @@ def simulate(j, data=None, F=None, T_end=T, push_tag=None):
             tt = fr[sl] * FDT
             vv = np.polyfit(tt, x[sl], 1)[0]
             m = tr[c]
-            g = 1 / math.sqrt(max(1e-12, 1 - vv * vv))
+            if abs(vv) >= 1:             # Tom's rule: no capped gamma; a fitted speed >= c is an invalid measurement, counted
+                invalid += 1
+                continue
+            g = 1 / math.sqrt(1 - vv * vv)
             meas.append(dict(id=tid, t=m["t"], q=m["q"], v=float(vv), gamma=g, w=m["w"], E=m["E"], wg=m["w"] * g, Eg=m["E"] / g))
         # deceleration over 50 units: first and last 10 of each fully isolated stretch of >= 50
         L50 = int(50 / FDT)
@@ -382,7 +387,7 @@ def simulate(j, data=None, F=None, T_end=T, push_tag=None):
                lost_rel=float(diss / H0), absorbed_rel=float(absb / H0), books_rel=float(abs(Hs[-1] + diss + absb - H0) / H0),
                net_all_zero=bool(all(fr_["net"] == 0 for fr_ in frames)), pair_frac=pair_ok,
                nk_end=frames[-1]["nk"], nak_end=frames[-1]["nak"], nk_max=int(max(fr_["nk"] for fr_ in frames)),
-               meas=meas, decel=decel, breathers=bmeas, steps=step)
+               meas=meas, invalid_speed=invalid, decel=decel, breathers=bmeas, steps=step)
     if w is not None:
         w.event("summary", {k: out[k] for k in ("gen", "dH_rel", "lost_rel", "pair_frac", "nk_end", "nak_end", "nk_max")}, t=t, step=step)
         w.event("structures", dict(kinks=meas[:2000], decel=decel[:500], breathers=bmeas[:500]), t=t, step=step)
@@ -430,7 +435,9 @@ def breather_measure(frames):
             if P < 3:
                 continue
             E = float(np.mean([b["E"] for b in seg]))
-            g = 1 / math.sqrt(max(1e-12, 1 - vv * vv))
+            if abs(vv) >= 1:             # Tom's rule: invalid, not capped
+                continue
+            g = 1 / math.sqrt(1 - vv * vv)
             Er = E / g
             if not 0 < Er < 16:
                 continue

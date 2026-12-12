@@ -27,6 +27,7 @@ PREREG = "f97b45ae8eeec8e8a16583ff7150d65eb0cfc9cfcbcb6cbd93d56cff6087b1dd"
 LBOX, T_END, FDT = 16.0, float(os.environ.get("ALT_T_END", 64.0)), 0.5   # ALT_T_END: smoke and profiling only
 FAMS, MACHS, XIS = ["G2", "G4", "G6"], [0.3, 0.6, 0.9, 1.2], [0.1, 1.0, 10.0]
 HOLE = 0.05
+NORM_TOL = {"f32": 1e-3, "f64": 1e-9}        # a numerical-resolution mark (stop, never repair); A6
 NBASE = {0.1: 512, 1.0: 256, 10.0: 128}
 BOXES = {0.1: 8.0, 1.0: 16.0, 10.0: 16.0}    # amendment A2: box 8 at xi = 0.1 so dx = xi/6.4
 
@@ -209,11 +210,13 @@ def holes(rho, wind):
 
 
 def circulation(psi_np, gx, gy, kappa, pos, dx, r):
-    """Gamma/(2 pi kappa) on a circle of radius r around pos (bilinear interpolation of v = kappa Im(psi* grad psi)/|psi|^2)"""
+    """Gamma/(2 pi kappa) on a circle of radius r around pos: the mass current j = kappa Im(psi* grad psi) and the density are
+    interpolated to the loop and divided there; if the density on the loop falls to the hole level the measurement is unresolved (None),
+    never clipped (Tom's rule)."""
     N = psi_np.shape[0]
     rho = np.abs(psi_np) ** 2
-    vx = kappa * (np.conj(psi_np) * gx).imag / np.maximum(rho, 1e-6)
-    vy = kappa * (np.conj(psi_np) * gy).imag / np.maximum(rho, 1e-6)
+    jx = kappa * (np.conj(psi_np) * gx).imag
+    jy = kappa * (np.conj(psi_np) * gy).imag
     n = max(64, int(2 * np.pi * r / dx * 2))
     a = np.linspace(0, 2 * np.pi, n, endpoint=False)
     px, py = pos[0] + r * np.cos(a), pos[1] + r * np.sin(a)
@@ -224,8 +227,11 @@ def circulation(psi_np, gx, gy, kappa, pos, dx, r):
         fu, fv = u - i0, v - j0
         i0, j0, i1, j1 = i0 % N, j0 % N, (i0 + 1) % N, (j0 + 1) % N
         return f[i0, j0] * (1 - fu) * (1 - fv) + f[i1, j0] * fu * (1 - fv) + f[i0, j1] * (1 - fu) * fv + f[i1, j1] * fu * fv
+    rl = interp(rho)
+    if rl.min() <= HOLE:
+        return None
     tx, ty = -np.sin(a), np.cos(a)
-    return float((interp(vx) * tx + interp(vy) * ty).sum() * (2 * np.pi * r / n) / (2 * np.pi * kappa))
+    return float(((interp(jx) * tx + interp(jy) * ty) / rl).sum() * (2 * np.pi * r / n) / (2 * np.pi * kappa))
 
 
 def core_radius(rho, pos, dx, rmax):
@@ -278,7 +284,6 @@ def batch(f, M, xi, seeds, N, device, prec, variant, data, slot=None):
     n0, E0, jx0, jy0 = (v.cpu().numpy() for v in sim.books(psi))
     nsteps = int(round(FDT / dt))
     nf = int(round(T_END / FDT))
-    normfix = np.zeros(B)
     rec = [dict(frames=[], tracks={}, nxt=0, prev=None, holes=[], circ=[], cores=[]) for _ in range(B)]
     writers = [None] * B
     t0 = time.time()
@@ -288,13 +293,10 @@ def batch(f, M, xi, seeds, N, device, prec, variant, data, slot=None):
             psi = sim.steps(psi, nsteps)
         t = fr * nsteps * dt
         nrm, E, jx, jy = (v.cpu().numpy() for v in sim.books(psi))
-        if prec == "f32" and fr:
-            # amendment A2: float32 FFTs (Metal) drift the norm; restore it each frame and log the factor. Books (E2) are judged on the
-            # float64 reference of the cell.
-            fac = np.sqrt(n0 / nrm)
-            normfix = np.maximum(normfix, np.abs(fac - 1))
-            psi = psi * torch.tensor(fac, dtype=sim.rdt, device=sim.dev)[:, None, None]
-            nrm, E, jx, jy = (v.cpu().numpy() for v in sim.books(psi))
+        # Tom's rule (2026-12-12): no state repair. A2's per-frame norm restoration is removed; a lane whose norm drifts past NORM_TOL is
+        # a numerically unresolved run and the batch stops (BlowUp carries the diagnostics).
+        if fr and (np.abs(nrm - n0) / n0 > NORM_TOL[prec]).any():
+            raise BlowUp(f"unresolved: norm drift {(np.abs(nrm - n0) / n0).tolist()} > {NORM_TOL[prec]} at t = {fr * nsteps * dt:.2f} ({prec})")
         W = sim.windings(psi).cpu().numpy()
         rho_all = (psi.real ** 2 + psi.imag ** 2).cpu().numpy()
         nv_now = np.abs(W).reshape(B, -1).sum(1)
@@ -347,7 +349,10 @@ def batch(f, M, xi, seeds, N, device, prec, variant, data, slot=None):
                 for k_ in iso:
                     if r < LBOX / 4:
                         g_ = circulation(psi_np[b], gx_all[b], gy_all[b], xi, pos[k_], dx, r)
-                        R["circ"].append(dict(t=t, q=int(q[k_]), circ=g_))
+                        if g_ is None:
+                            R["circ_unresolved"] = R.get("circ_unresolved", 0) + 1
+                        else:
+                            R["circ"].append(dict(t=t, q=int(q[k_]), circ=g_))
                         cr = core_radius(rho_all[b], pos[k_], dx, r)
                         if cr is not None:
                             R["cores"].append(dict(t=t, q=int(q[k_]), r=cr / xi))
@@ -378,10 +383,9 @@ def batch(f, M, xi, seeds, N, device, prec, variant, data, slot=None):
         sp_life = spinless_life(R["holes"])
         o = dict(id=f"P3-{cell_id(f, M, xi)}-s{seeds[b]}-{variant}-N{N}", recipe=rcs[b]["sha256"], family=f, M=M, xi=xi, seed=seeds[b], N=N, dt=dt,
                  variant=variant, label=rcs[b]["label"], device=device, precision=prec, gen=gen[b],
-                 norm_drift=float(max(abs(x["norm"] - n0[b]) for x in F_) / n0[b]), normfix_max=float(normfix[b]),
-                 E_drift=float(max(abs(x["E"] - E0[b]) for x in F_) / max(abs(E0[b]), 1e-30)),
+                 norm_drift=float(max(abs(x["norm"] - n0[b]) for x in F_) / n0[b]), circ_unresolved=R.get("circ_unresolved", 0),
+                 E_drift=(float(max(abs(x["E"] - E0[b]) for x in F_) / abs(E0[b])) if E0[b] != 0 else None),
                  P_drift=float(max(math.hypot(x["jx"] - jx0[b], x["jy"] - jy0[b]) for x in F_)),
-                 P_scale=float(math.sqrt(n0[b] * max(E0[b], 1e-30) / max(xi, 1e-9)) + 1e-30),
                  broke=bool(any(x["holes"] for x in F_[1:])), first_hole_t=next((x["t"] for x in F_[1:] if x["holes"]), None),
                  nvort_max=int(max(x["nplus"] + x["nminus"] for x in F_)), nvort_end=int(F_[-1]["nplus"] + F_[-1]["nminus"]),
                  net_always_zero=bool(all(x["net"] == 0 for x in F_)), pair_frac=float(np.mean(dq == dm)) if dq.size else 1.0,
@@ -566,7 +570,7 @@ def table():
     out["E3"] = dict(runs_with_vortex_30=sum(r["long_tracks"] > 0 for r in ev), runs_with_spinless_30=sum(r["spinless_max_life"] >= 30 for r in ev))
     nlong = sum(r["long_tracks"] for r in ev)
     nsp = sum(r["spinless_max_life"] >= 30 for r in ev)
-    out["E4"] = dict(long_vortex_tracks=nlong, long_spinless_holes=nsp, spin_frac=nlong / max(1, nlong + nsp))
+    out["E4"] = dict(long_vortex_tracks=nlong, long_spinless_holes=nsp, spin_frac=(nlong / (nlong + nsp)) if nlong + nsp else None)
     C = [c for r in ev for c in r["circ"]]
     if C:
         dev = np.array([abs(abs(c["circ"]) - 1) for c in C])

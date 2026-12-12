@@ -10,7 +10,7 @@ for d in ([] if sys.argv[1:2] == ["g6"] else sys.argv[1:]):
     for f, M, xi in (("G4", 0.9, 0.1), ("G6", 1.2, 0.1), ("G2", 1.2, 0.1), ("G4", 1.2, 1.0)):
         for prec in (("f64",) if d == "cpu" else ("f32",)):
             o = p.batch(f, M, xi, [0], p.NBASE[xi], d, prec, "base", None)[0]
-            print(d, prec, f, M, xi, {k: o[k] for k in ("normfix_max", "norm_drift", "E_drift", "P_drift", "nvort_max", "nvort_end", "broke", "wall_s")},
+            print(d, prec, f, M, xi, {k: o[k] for k in ("circ_unresolved", "norm_drift", "E_drift", "P_drift", "nvort_max", "nvort_end", "broke", "wall_s")},
                   [c[:3] for c in o["counts"][::4]], flush=True)
 
 if sys.argv[1:2] == ["g6"]:
