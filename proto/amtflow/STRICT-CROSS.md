@@ -1,6 +1,6 @@
 # Singularity audit: campaign, elasticity and alternatives
 
-2026-12-12 · [Work order](../../.tasks/task-amtflow-no-fudge.md) **in progress** · [Evidence rules](AGENTS.md).
+2026-12-12 · [Work order](../../.tasks/task-amtflow-no-fudge.md) **audit complete, evidence holds retained** · [Evidence rules](AGENTS.md).
 This is a numerical audit. No new matter, cavity, lifetime or holdout result.
 
 ## What the limit says
@@ -65,7 +65,31 @@ tools/ilk-remote --lane amt-parity --no-merge --fetch "proto/amtflow/diagnose/re
 
 The probe takes the exclusive host `amtflow-env/gpu.lock`, defers to a waiting large job and checks the 2.5 GiB CUDA margin. Busy exits 75, unavailable device 5, failure 1. Use a fresh revision for the fetch above; on filename collision the probe writes a timestamped sibling to preserve the prior receipt.
 
-## Verification and outstanding evidence
+## Historical cavity and native exclusions
+
+**Historical G1 is the cavity swirl test, distinct from the planar G1 refinement control.** The [cavity results](CAVITY-RESULTS.md) remain quarantined. As documented in the [shatter audit §7](SHATTER-STRICT.md#L129), [Line](cavity/radial.py) clips negative compliance, regularizes relaxation and step bounds, and never establishes nonnegative pressure throughout the medium. The 1% radius stop means continuation unresolved. Swirl half-life is not closure, and a yielded sheath under the clip is not evidence of survival. Law K avoids the compliance factor in its dynamics, not the other limitations. The [native formulas](../amtline.ilk/impl/c99/_line.h) and [stop code](../amtline.ilk/impl/c99/_lrun.h) reproduce those choices.
+
+**Inventory, read only on cake.** The three series files are byte-identical to `4e5cbc1`, an ancestor of the first `lrun` implementation (`af5970c`). No row names a native tier, library or ledger status. Every ID fails the [campaign ID grammar](report/schema.py). The stop counts below are historical labels, not events inferred from the fields.
+
+| Frozen series | Rows | Recorded source | Labelled “the cavity closed” |
+|---|---:|---|---:|
+| [0b runs](cavity/receipts/0b-runs.jsonl) | 668 | 533 at `38e99cd`, 135 at `0b59338` | 135 |
+| [0b long](cavity/receipts/0b-long.jsonl) | 62 | `38e99cd` | 4 |
+| [Attack 3](cavity/receipts/attack3-runs.jsonl) | 132 | `38e99cd` | 38 |
+
+The later [native timing comparison](fast/receipts/native-0b.json) used c99 and matched only 656/668 historical labels. It did not produce G1. The [profile](fast/PROFILE.md) distinguishes its early float32 recipes from the later binary64 [contract](../amtline.ilk/spec.ilk), which records a case-29 miss. Neither tier agreement nor a checker pass would validate regularized physics.
+
+**Coverage correction to §7 at `c98075a`.** [0a](cavity/rung0a.py), [0b](cavity/rung0b.py), [smooth control](cavity/smooth_control.py), attack 1 and the time runs of [attack 3](cavity/attacks.py) use `Line`. [0w](cavity/rung0w.py) imports constants, not `Line`; attack 2 and attack 3's modes are also frequency calculations. These paths use displaced wall evaluations or finite Q sentinels. [Sheath](cavity/sheath.py) is a separate Biot–Savart geometry test. None supplies a strict continuation or an independent G1 verdict. The step comparison and `0w check` are print-only instruments.
+
+**Exclusions at `986a577`.** [Replay entrypoints](cavity/historical.py) require `--regularized` and write under `cavity/receipts/diagnostic/`. G1 stream output uses `~/amtflow-data/cavity-diagnostic/` and `smoke_only`; the [native comparator](fast/rung0b_native.py) writes a separate diagnostic file. Direct G1 workers and classification, and the raw [lines.call](../amtline/lines.py) beneath `run`/`run_parallel`, require `regularized=True`. The [oracle](../amtline.ilk/hooks.py), profiling and explicit replay remain diagnostic. Reopening requires a strict law and domain checks, including pressure and exact limits, unresolved stops with state, verified parity on any tier used, and a prospective freeze with fresh seeds where applicable.
+
+**Verification on tosh**, lane `amt-parity`, `--no-merge`, nice 10, one thread, `../amtflow-cavity/.venv/bin/python`:
+
+* `c98075a` added MEET admission and causal checks to the [register](STRICT-GATES.md). Its [receipt](shatter/receipts/strict_gate.json) hashes 31 source files, not every file in the call-site scan. All recorded hashes matched before the raw binding change. `49e9519` made `strict=` mandatory after the [profiler](fast/prof_core1d.py) was added at `efc2210`. Substituting the `c98075a` profiler in the scan gave exactly two offenders, lines 13 and 20. The pending timing-only `strict=False` edit (`9f590c8`, SHA-256 prefix `b481ace6f3b93764`) reproduced **31/31** check results.
+* After `986a577`, only `amtline/lines.py` changed among the hashed sources (SHA-256 prefix `d022b3728177dae3`). Reran all seven groups of [strict_gate.py](shatter/strict_gate.py) in memory: **31/31**, identical check payloads, including 74 strict choices, 23 native choices and the two expected historical smoke failures. The old receipt remains tied to its original sources.
+* The scan's native list does not include raw `lines.call`. [Supplementary tests](cavity/test_gates.py) passed **4/4**: 13 CLI refusals, direct binding/worker/classifier refusals, an isolated planted table replay and all 862 frozen rows excluded. No new campaign or native build.
+
+## Verification and limits
 
 Cake, arm64 CPU, Python 3.12.15, Torch 2.15.0, lane `amt-cross`, one thread, no ledger merge. From the root, substitute each script and arguments for `SCRIPT`:
 
@@ -80,4 +104,4 @@ tools/ilk-remote --lane amt-cross --no-merge cake -- nice env OMP_NUM_THREADS=1 
 * [Torch checker](check.py) `--device cpu`: all seven columns passed (186 cases, histogram at tolerance). `ilk/ilk.py align proto/amtflow.ilk` exits 2: all seven C99 implementations missing as documented in the [draft contract](../amtflow.ilk/spec.ilk). No native evidence claimed.
 * At `0edefcf`, cake CPU in `amt-parity` passed **20/20** [cross-path tests](test_strict_cross.py), including the pre-fix CUDA checkpoint refusal and report exclusions for CUDA, MPS and missing backend identity.
 * Historical M3e N144, 1 τ₀: [CUDA eager](diagnose/receipts/parity-tosh-cuda-n144.json) and [Metal compiled](diagnose/receipts/parity-cake-metal-n144.json) each compared 21 strict-1 vs legacy samples; only the two compliance minima differed. Metal eager ended at 18/21, so not full parity. The [comparison driver](diagnose/parity.py) now reports unmatched samples/columns and absolute differences at zero reference instead of dividing by `1e-300`. The new N16 probe does not establish N144 parity.
-* [Shatter receipt](SHATTER-STRICT.md) §§7–9 covers historical G1, `lrun`, open-surface controls and flux losses. The separate [gate register](STRICT-GATES.md) reports 30/30 checks, including the native `crun` hold, and identifies later MEET diagnostics outside that receipt. Historical S1/SA-1/SA-2 and regularized cavity results remain diagnostic. Any new comparison needs a prospective freeze and fresh seeds.
+* [Shatter receipt](SHATTER-STRICT.md) §§7–9 covers historical G1, `lrun`, open-surface controls and flux losses. The [31-check register](STRICT-GATES.md) includes MEET admission and causal diagnostics and the native `crun` hold. Historical S1/SA-1/SA-2 and regularized cavity results remain diagnostic. Any new comparison needs a prospective freeze and fresh seeds.
