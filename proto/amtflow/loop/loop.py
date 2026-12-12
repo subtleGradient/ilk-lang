@@ -207,6 +207,11 @@ class State:
                 if r in qd and not set(qd[r].get("needs", [])) <= set(caps) and not (c := cl[r]).get("runner_pid"):
                     self.release(r)
                     mine.remove(r)
+        qd0 = {x["run"]: x for x in q}
+        for r in list(mine):                    # a held item (no-fudge, plain-fluid) is not resumed from an old claim
+            if qd0.get(r, {}).get("hold") and not cl[r].get("runner_pid"):
+                self.release(r)
+                mine.remove(r)
         if mine:
             it = next((x for x in q if x["run"] == mine[0]), None)
             if it:
