@@ -1053,7 +1053,8 @@ def _tree(toks):
                 continue
             cur.append((n, t))
     if stack:
-        raise Bad("a `(` is not closed", stack[-1][-1].line if isinstance(stack[-1][-1], Node) else 1)
+        nd = stack[-1][-1] if isinstance(stack[-1][-1], Node) else None
+        raise Bad(f"`({nd.head if nd and nd.head else ''}` on this line is not closed: a `)` is missing", nd.line if nd else 1)
     return root
 
 
@@ -1546,6 +1547,8 @@ class Reader:
             f.raw = None
 
     def string(self, tok, line) -> bytes:
+        if tok.startswith("'"):
+            raise Bad(f"a string takes double quotes: `\"{tok.strip(chr(39))}\"`", line)
         if not tok.startswith('"'):
             raise Bad(f"`{tok}` is not a string", line)
         return unstring(tok, line)
@@ -1749,6 +1752,14 @@ class Reader:
     def op_named(self, name, line) -> Op:
         ops = table()[1].get(name)
         if not ops:
+            new = table()[2].get("renamed", {}).get(name)
+            m = re.fullmatch(r"([if](?:32|64))\.(\w+?)(_[su])?/([if](?:32|64))", name)
+            if new is None and m:
+                new = f"{m[1]}.{m[2]}_{m[4]}{m[3] or ''}"
+            if new in table()[1]:
+                raise Bad(f"`{name}` is the name from before 2019; write `{new}`", line)
+            if name in ("offset", "align"):
+                raise Bad(f"write `{name}=N` with no spaces, right after the load or store: `i32.load offset=8`", line)
             near = __import__("difflib").get_close_matches(name, list(table()[1]), 1)
             raise Bad(f"`{name}` is not an instruction in the table" + (f"; did you mean `{near[0]}`?" if near else ""), line)
         return ops[0]

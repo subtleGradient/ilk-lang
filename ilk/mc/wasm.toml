@@ -245,3 +245,23 @@ mm = "two memory indices (0 0, not printed)"
 et = "an element index, then a table index: `table.init 0 3` prints the table first, as wasm-tools does"
 e = "an element index, unsigned LEB128"
 tt = "two table indices, destination first; printed both"
+
+# Names the text format used before 2019 (and that older examples, WABT's tests and models still write). The reader
+# never takes them: it names the instruction to write instead. Besides these, any `TYPE.OP_s/TYPE2` or `TYPE.OP/TYPE2`
+# (`i32.trunc_s/f32`, `i32.wrap/i64`) is read as the old name of `TYPE.OP_TYPE2_s` (`i32.trunc_f32_s`, `i32.wrap_i64`).
+[renamed]
+get_local = "local.get"
+set_local = "local.set"
+tee_local = "local.tee"
+get_global = "global.get"
+set_global = "global.set"
+current_memory = "memory.size"
+grow_memory = "memory.grow"
+"i32.trunc_s:sat/f32" = "i32.trunc_sat_f32_s"
+"i32.trunc_u:sat/f32" = "i32.trunc_sat_f32_u"
+"i32.trunc_s:sat/f64" = "i32.trunc_sat_f64_s"
+"i32.trunc_u:sat/f64" = "i32.trunc_sat_f64_u"
+"i64.trunc_s:sat/f32" = "i64.trunc_sat_f32_s"
+"i64.trunc_u:sat/f32" = "i64.trunc_sat_f32_u"
+"i64.trunc_s:sat/f64" = "i64.trunc_sat_f64_s"
+"i64.trunc_u:sat/f64" = "i64.trunc_sat_f64_u"
