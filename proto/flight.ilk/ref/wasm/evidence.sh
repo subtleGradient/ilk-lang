@@ -23,6 +23,7 @@ json.dump(d, open(p, "w"), indent=1, ensure_ascii=False)
 open(p, "a").write("\n")
 EOF
 }
+[ -d react/node_modules ] || (cd react && npm ci --silent)
 rc=0
 (cd react && NODE_ENV=production node --conditions=react-server ../wasm/test_js.mjs) > $R/wasm-test-js.txt 2>&1 || rc=1
 tail -1 $R/wasm-test-js.txt

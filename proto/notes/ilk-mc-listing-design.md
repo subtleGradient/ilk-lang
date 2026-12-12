@@ -413,12 +413,15 @@ ones above. Only the body differs, and [`wasm.py`](../../ilk/mc/wasm.py) holds i
 - **The viewer** computes every instruction line's bytes from the same table and agrees with `wasm.py` on 14,918 lines (`test_mc.py`).
 - **The hello runs** in Node 26 (V8, `node:wasi`), headless Chromium 158 (V8), SpiderMonkey 162's shell and WebKitGTK's JavaScriptCore shell.
 
-### 15.2 Gate, hashes, build (proposed, not wired)
+### 15.2 Gate, hashes, build (as built, 2026-12-11, task-flight-wasm)
 
-No package has a WebAssembly tier yet ([task-flight-wasm](../../.tasks/task-flight-wasm.md) adds one), so nothing in `ilk/ilk.py` gates or hashes
-these listings. Since the x86 attempt reached the same point (branch `lane/tick-x64-listings`), the rule there carries over. A listing is the module.
-`ilk words -o` writes the bytes with no assembler. The gate compares module bytes. The cell hash covers the listing's module bytes. Notes
-and annotations stay out of every hash.
+`ilk wasm` ([`wasmgate.py`](../../ilk/mc/wasmgate.py), whose docstring is the convention) is the gate for a WebAssembly cell,
+`PKG/impl/wasm/<col>.ilk.wasm.htm`. Its optional source `<col>.wat` plays the part a `.s` plays beside an Arm listing, and
+`PKG/bin/wasm32/<col>.wasm` is the published module. All three must hold the same bytes. `--accept` writes the listing from the source,
+whose `;;` comments become notes, and `ilk wasm LISTING` writes the module. The identity is `wasm:` + 16 hex digits of the module's sha256:
+words only, as hash rule 2 has it, so a comment changes nothing. Results files record it, and `--check` reports those that name another
+identity as stale. It sits beside `ilk elf`, not inside `ilk check`: the first user, `proto/flight.ilk`, has no `spec.ilk`, and `ilk check`
+calls cells through the C ABI. So `discover`, `cell_hash` and the ledger are unchanged, and no check version moved.
 
 ### 15.3 What the tools disagree on, and who is right
 
