@@ -353,14 +353,69 @@ theorem ensurePlan (m : Module) (d : Func) (s : State) (fr : Frame) (pos limit s
       have monotone : s.pages ≤ pageCount (pos.toNat + need.toNat + 16) := by omega
       refine ⟨chain measureSize h,bound,monotone,limitOk,rfl⟩
 
-theorem stringBudget (pos len : Word) (fits : pos.toNat + len.toNat*6 + 120 ≤ 2^32) :
-    (wanted pos (len.setWidth 64 * 6 + 104)).toNat = pos.toNat + len.toNat*6 + 120 := by
+def stringNeed (len : Word) : Wide := len.setWidth 64 * 6 + 104
+
+theorem stringBudget (pos len : Word) :
+    pos.toNat + (stringNeed len).toNat + 16 = pos.toNat + len.toNat*6 + 120 := by
   have a : (6 : Wide).toNat = 6 := rfl
   have b : (104 : Wide).toNat = 104 := rfl
   have eq : (len.setWidth 64 * 6 + 104).toNat = len.toNat*6 + 104 := by
     simp only [BitVec.toNat_add,BitVec.toNat_mul,BitVec.toNat_setWidth,a,b]
     omega
-  refine Eq.trans (wantedNat _ _ (by omega)) (by omega)
+  simp only [stringNeed,eq]
+  omega
+
+-- Both string and key tags select six times the unsigned byte length.
+-- Stop at PC 154: no assumptions about quoting or text-row classification.
+def stringLocals (p tagWord len : Word) (t : Tail) : Tail := (p,tagWord,len,t.2.2.2)
+
+theorem stringReserve (m : Module) (d : Func) (s : State)
+    (pos limit sp i p tagWord len : Word) (t : Tail)
+    (kind : tagWord = 4 ∨ tagWord = 8)
+    (max : s.pages ≤ 65536) (valid : limit.toNat ≤ s.pages*65536)
+    (fits : pos.toNat + len.toNat*6 + 120 ≤ 2^32) :
+    let goal := pos.toNat + len.toNat*6 + 120
+    let post := ensured s sp limit goal
+    let localState := stringLocals p tagWord len t
+    Steps (Resume.actual m d) (ensureCost s.pages limit goal + 28)
+      (atPC (env s limit sp) pos i localState 137)
+      (atPC post pos i localState 154) ∧
+    goal ≤ post.pages*65536 ∧ s.pages ≤ post.pages ∧ post.pages ≤ 65536 ∧ post.mem = s.mem := by
+  have a : Steps (Resume.code m d) 28
+      (atPC (env s limit sp) pos i (stringLocals p tagWord len t) 137)
+      (ensuring (env s limit sp)
+        ⟨5,154,.i32 pos :: .i32 i :: locals (stringLocals p tagWord len t),outer,0,1⟩
+        pos (stringNeed len) 11 0
+        [.i32 (boolI32 (irel .leU (wanted pos (stringNeed len)) (limit.setWidth 64)))]) := by
+    have sel : Steps (Resume.code m d) 13
+        (atPC (env s limit sp) pos i (stringLocals p tagWord len t) 137)
+        (atPC (env s limit sp) pos i (stringLocals p tagWord len t) 150 outer
+          [.i32 (boolI32 (irel .eq tagWord 4) ||| boolI32 (irel .eq tagWord 8)),
+           .i64 0,.i64 (len.setWidth 64 * 6),.i32 pos]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have yes : (boolI32 (irel .eq tagWord 4) ||| boolI32 (irel .eq tagWord 8)) = 1 := by
+      cases kind with
+      | inl h => cases h <;> decide +kernel
+      | inr h => cases h <;> decide +kernel
+    simp only [yes] at sel
+    refine chain sel (quiet _ 15 _ _ ?_)
+    refine fun f log => ?_
+    refine rfl
+  have budget := stringBudget pos len
+  have h := ensurePlan m d s
+    ⟨5,154,.i32 pos :: .i32 i :: locals (stringLocals p tagWord len t),outer,0,1⟩
+    pos limit sp (stringNeed len) max valid (by omega)
+  simp only [budget] at h
+  simp only [Resume.binding]
+  have stack : (ensured s sp limit (pos.toNat + len.toNat*6 + 120)).stack = [] := by
+    cases Decidable.em (pos.toNat + len.toNat*6 + 120 ≤ limit.toNat) with
+    | inl hit => simp only [ensured,ite_eq_left hit]; refine rfl
+    | inr miss => simp only [ensured,ite_eq_right miss]; refine rfl
+  have path := chain a h.1
+  simp only [stack] at path
+  refine ⟨path,h.2⟩
 
 def item (p : Word) (k : Key) (u : Word) (t : Tail) : Tail :=
   (p,(pick k).1,u,t.2.2.2)
