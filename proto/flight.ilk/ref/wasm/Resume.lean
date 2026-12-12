@@ -2,11 +2,21 @@ namespace Resume
 open IlkLean.Wasm Lit Next
 
 def prep : Func := ⟨[.i32], [.i32], [], (decodeBody prepareBytes).getD []⟩
-def beginFn : Func := ⟨[.i32], [.i32], [.i32], (decodeBody startBytes).getD []⟩
+def beginFn : Func := ⟨[.i32], [.i32], [.i32], startBody⟩
 def address : Func := ⟨[], [.i32], [], (decodeBody outBytes).getD []⟩
 
 -- Unused functions and type table can be arbitrary.
 def code (m : Module) (d : Func) := program m prep beginFn address d
+
+def actual (m : Module) (d : Func) :=
+  decoded m prep ⟨[.i32],[.i32],[.i32],(decodeBody startBytes).getD []⟩ address d
+
+def checkedStart := sameBody ((decodeBody startBytes).getD []) startBody
+
+theorem binding (m : Module) (d : Func) : actual m d = code m d := by
+  have eq : (decodeBody startBytes).getD [] = startBody :=
+    (checkedStart.get (by decide +kernel)).down
+  simp only [actual, Next.binding, eq, code, beginFn]
 
 abbrev Key := Bool × Bool
 def count (k : Key) : Word := 2 + (pick k).2.2.1
@@ -134,5 +144,157 @@ theorem threshold (m : Module) (d : Func) (mem : Mem) (chunk : Word) (k : Key) (
   | inr ge =>
     simp only [h, unpad, decide_eq_false ge, ite_eq_right ge]
     refine yieldPath m d mem chunk k log
+
+def arena (k : Key) : IlkLean.Linux.Bytes :=
+  [70,76,84,49,1,0,0,0,0,0,0,0,0,0,0,0,UInt8.ofNat (pick k).1.toNat] ++ List.replicate 15 0
+
+def input (mem : Mem) (k : Key) : Mem := fun x =>
+  if 65536 ≤ x ∧ x < 65568 then BitVec.ofNat 8 (Flight.byteAt (arena k) (x - 65536)) else mem x
+
+theorem canonical (k : Key) :
+    Flight.wellFormedArena (arena k) = true ∧ (arena k).length = 32 ∧
+    Flight.tagOf (arena k) 0 = (pick k).1.toNat ∧
+    Flight.encode (arena k) = [48,58] ++ bytesFor k ++ [10] := by
+  cases k with
+  | mk x y => cases x <;> cases y <;> decide +kernel
+
+def fresh (mem : Mem) : State := ⟨[],[],List.replicate 11 (.i32 0),mem,2⟩
+def setup (mem : Mem) (pages : Nat) (limit : Word) : State :=
+  ⟨[],[],[.i32 32,.i32 0,.i32 0,.i32 0,.i32 0,.i32 0,.i32 0,.i32 0,
+    .i32 base,.i32 limit,.i32 0],mem,pages⟩
+
+def prepAt (mem : Mem) (pages pc : Nat) (stack : List Val) (haveBytes : Wide)
+    (ls : List Label) : State :=
+  { setup mem pages 0 with
+    frames := [⟨4,pc,[.i32 base,.i64 65536,.i64 131184,.i64 haveBytes],ls,0,0⟩,
+               ⟨0,15,[.i32 32],[],0,1⟩]
+    stack := stack }
+
+theorem prepareEnter (m : Module) (d : Func) (mem : Mem) :
+    invoke (code m d) 0 [.i32 32] (fresh mem) 58 =
+      runGo (code m d) 31 (prepAt mem 2 14 [] 0 []) [] := by
+  have a : ∀ f, invoke (code m d) 0 [.i32 32] (fresh mem) (f + 15) =
+      runGo (code m d) f { setup mem 2 0 with
+        frames := [⟨4,0,[.i32 base,.i64 65536,.i64 0,.i64 0],[],0,0⟩,
+                   ⟨0,15,[.i32 32],[],0,1⟩] } [] := fun _ => rfl
+  have b : ∀ f, runGo (code m d) (f + 12) { setup mem 2 0 with
+        frames := [⟨4,0,[.i32 base,.i64 65536,.i64 0,.i64 0],[],0,0⟩,
+                   ⟨0,15,[.i32 32],[],0,1⟩] } [] =
+      runGo (code m d) f (prepAt mem 2 14 [] 0 []) [] := fun _ => rfl
+  refine Eq.trans (a 43) (b 31)
+
+theorem prepareMeasure (m : Module) (d : Func) (mem : Mem) (f : Nat) :
+    runGo (code m d) (f + 9) (prepAt mem 2 14 [] 0 []) [] =
+    runGo (code m d) f (prepAt mem 2 23 [] 131072 [⟨38,0,0⟩]) [] := by
+  have h : ∀ n, runGo (code m d) (n + 5) (prepAt mem 2 14 [] 0 []) [] =
+      runGo (code m d) n (prepAt mem 2 19 [] (capacity 2) []) [] := fun _ => rfl
+  have size : capacity 2 = 131072 := by decide +kernel
+  refine Eq.trans (h (f + 4)) ?_
+  simp only [size]
+  refine rfl
+
+theorem prepareGrow (m : Module) (d : Func) (mem : Mem) (f : Nat) :
+    runGo (code m d) (f + 9) (prepAt mem 2 23 [] 131072 [⟨38,0,0⟩]) [] =
+    runGo (code m d) f (prepAt mem 3 32 [.i32 2] 131072 [⟨38,0,0⟩]) [] := by
+  have h : ∀ n, runGo (code m d) (n + 8) (prepAt mem 2 23 [] 131072 [⟨38,0,0⟩]) [] =
+      runGo (code m d) n (prepAt mem 2 31
+        [.i32 (((131184 - 131072 + 65535 : Wide) >>> 16).setWidth 32)] 131072 [⟨38,0,0⟩]) [] :=
+    fun _ => rfl
+  have size : ((131184 - 131072 + 65535 : Wide) >>> 16).setWidth 32 = 1 := by decide +kernel
+  refine Eq.trans (h (f + 1)) ?_
+  simp only [size]
+  refine rfl
+
+theorem prepare (m : Module) (d : Func) (mem : Mem) :
+    invoke (code m d) 0 [.i32 32] (fresh mem) 58 =
+    done (setup mem 3 cap) 65536 [] := by
+  refine Eq.trans (prepareEnter m d mem) (Eq.trans (prepareMeasure m d mem 22)
+    (Eq.trans (prepareGrow m d mem 13) ?_))
+  have h : runGo (code m d) 13 (prepAt mem 3 32 [.i32 2] 131072 [⟨38,0,0⟩]) [] =
+      done (setup mem 3 (cached 3)) 65536 [] := rfl
+  have limit : cached 3 = cap := by decide +kernel
+  simp only [h, limit]
+
+theorem out (m : Module) (d : Func) (mem : Mem) (chunk pass cursor : Word) :
+    invoke (code m d) 2 [] (state mem chunk pass cursor) 2 =
+    done (state mem chunk pass cursor) base [] := rfl
+
+def normalized (chunk : Word) : Word := if chunk ≠ 0 then chunk else 1
+
+def startAt (mem : Mem) (chunk : Word) (pc : Nat) (n : Word) : State :=
+  { setup mem 3 cap with frames := [⟨1,pc,[.i32 chunk,.i32 n],[],0,1⟩] }
+
+def header (mem : Mem) (chunk : Word) (pc : Nat) (n x : Word) (st : List Val) :=
+  { startAt mem chunk pc n with stack := .i32 x :: st }
+
+theorem loadHeader (m : Module) (d : Func) (mem : Mem) (chunk : Word)
+    (pc : Nat) (n x : Word) (st : List Val) (which : pc = 8 ∨ pc = 16 ∨ pc = 38)
+    (ok : x.toNat + 4 ≤ 196608) (f : Nat) :
+    runGo (code m d) (f + 1) (header mem chunk pc n x st) [] =
+    runGo (code m d) f (header mem chunk (pc+1) n (BitVec.ofNat 32 (readBytes mem x.toNat 4)) st) [] := by
+  have h : step (code m d) (header mem chunk pc n x st) =
+      if inBounds (setup mem 3 cap) x.toNat 4 then
+        Outcome.next (header mem chunk (pc+1) n (BitVec.ofNat 32 (readBytes mem x.toNat 4)) st) []
+      else .trap "out of bounds load" := by
+    cases which with
+    | inl a => cases a <;> refine rfl
+    | inr b => cases b with
+      | inl a => cases a <;> refine rfl
+      | inr a => cases a <;> refine rfl
+  have pages : (setup mem 3 cap).pages = 3 := rfl
+  have limit : 3 * 65536 = 196608 := by decide +kernel
+  have bounds : inBounds (setup mem 3 cap) x.toNat 4 = true := by
+    simp only [inBounds, pages, limit, decide_eq_true ok]
+  refine advance _ _ _ _ _ (Eq.trans h (ite_eq_left bounds))
+
+theorem magic (mem : Mem) (k : Key) :
+    BitVec.ofNat 32 (readBytes (input mem k) (65536 : Word).toNat 4) = 827608134 := by
+  have h : readBytes (input mem k) (65536 : Word).toNat 4 =
+      70 + 256 * (76 + 256 * (84 + 256 * (49 + 256 * 0))) := by
+    have a : (input mem k 65536).toNat = 70 := rfl
+    have b : (input mem k 65537).toNat = 76 := rfl
+    have c : (input mem k 65538).toNat = 84 := rfl
+    have d : (input mem k 65539).toNat = 49 := rfl
+    have addr : (65536 : Word).toNat = 65536 := rfl
+    simp only [addr, readBytes, Nat.reduceAdd, a, b, c, d]
+  simp only [h]
+  decide +kernel
+
+theorem checkHeader (m : Module) (d : Func) (mem : Mem) (k : Key) (chunk : Word) (f : Nat) :
+    invoke (code m d) 1 [.i32 chunk] (setup (input mem k) 3 cap) (f + 12) =
+    runGo (code m d) f (startAt (input mem k) chunk 18 1) [] := by
+  have a : ∀ n, invoke (code m d) 1 [.i32 chunk] (setup (input mem k) 3 cap) (n + 5) =
+      runGo (code m d) n (header (input mem k) chunk 8 0 65536 []) [] := fun _ => rfl
+  have b : ∀ n, runGo (code m d) (n + 4) (header (input mem k) chunk 9 0 827608134 []) [] =
+      runGo (code m d) n (header (input mem k) chunk 16 0 65540 []) [] := fun _ => rfl
+  refine Eq.trans (a (f + 7)) (Eq.trans (loadHeader m d (input mem k) chunk 8 0 65536 []
+    (.inl rfl) (by decide +kernel) (f + 6)) ?_)
+  simp only [magic]
+  refine Eq.trans (b (f + 2)) (Eq.trans (loadHeader m d (input mem k) chunk 16 0 65540 []
+    (.inr (.inl rfl)) (by decide +kernel) (f + 1)) ?_)
+  refine rfl
+
+theorem start (m : Module) (d : Func) (mem : Mem) (k : Key) (chunk : Word) :
+    invoke (code m d) 1 [.i32 chunk] (setup (input mem k) 3 cap) 58 =
+    done (state (input mem k) (normalized chunk) 0 0) 0 [] := by
+  have b : ∀ f, runGo (code m d) (f + 7) (startAt (input mem k) chunk 18 1) [] =
+      runGo (code m d) f (startAt (input mem k) chunk 31 1) [] := fun _ => rfl
+  have c : ∀ f, runGo (code m d) (f + 7) (startAt (input mem k) chunk 31 1) [] =
+      runGo (code m d) f (header (input mem k) chunk 38 1 65544 [.i64 32]) [] := fun _ => rfl
+  have e : ∀ f, runGo (code m d) (f + 6) (header (input mem k) chunk 39 1 0 [.i64 32]) [] =
+      runGo (code m d) f (startAt (input mem k) chunk 48 1) [] := fun _ => rfl
+  refine Eq.trans (checkHeader m d mem k chunk 46) (Eq.trans (b 39) (Eq.trans (c 32) ?_))
+  refine Eq.trans (loadHeader m d (input mem k) chunk 38 1 65544 [.i64 32]
+    (.inr (.inr rfl)) (by decide +kernel) 31) (Eq.trans (e 25) ?_)
+  have selected : (if chunk ≠ 0 then Val.i32 chunk else Val.i32 1) = .i32 (normalized chunk) := by
+    cases Decidable.em (chunk ≠ 0) with
+    | inl h => simp only [normalized, ite_eq_left h]
+    | inr h => simp only [normalized, ite_eq_right h]
+  have last : runGo (code m d) 25 (startAt (input mem k) chunk 48 1) [] =
+      done { state (input mem k) 0 0 0 with
+        globals := [.i32 32,.i32 65552,.i32 1,.i32 65568,.i32 0,.i32 0,.i32 0,.i32 0,
+          .i32 base,.i32 cap,if chunk ≠ 0 then Val.i32 chunk else Val.i32 1] } 0 [] := rfl
+  simp only [last, selected]
+  refine rfl
 
 end Resume

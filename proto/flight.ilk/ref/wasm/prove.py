@@ -36,11 +36,11 @@ def function(module, index, params, results, locals_):
     return start, module[start:stop]
 
 
-def candidate(module):
-    """Small normal form for symbolic execution; Next.equal checks every entry in Lean."""
+def candidate(module, index, symbol):
+    """Small normal form for symbolic execution; Lean checks every entry."""
     code = []
     blocks = []
-    for pc, ins in enumerate(wasm.decode(module).funcs()[5].body):
+    for pc, ins in enumerate(wasm.decode(module).funcs()[index].body):
         op, args = ins.op.name, ins.imm
         if op in ("block", "loop", "if"):
             blocks.append((pc, None))
@@ -81,7 +81,7 @@ def candidate(module):
             if args:
                 text += f" {args[0]}"
         code.append(op if op in ("block", "if") else text)
-    return "def fastBody : List IlkLean.Wasm.Instr := [" + ", ".join(code + [".end_"]) + "]\n"
+    return f"def {symbol} : List IlkLean.Wasm.Instr := [" + ", ".join(code + [".end_"]) + "]\n"
 
 
 def leaf(module):
@@ -232,10 +232,10 @@ def main():
             for name, (_, code) in callers(data).items():
                 chunks = [str(list(code[i:i + 64])) for i in range(0, len(code), 64)]
                 src += f"\ndef {name}Bytes : IlkLean.Wasm.Bytes := " + " ++ ".join(chunks) + "\n"
-            src += candidate(data) + extra
+            src += candidate(data, 5, "fastBody") + extra
             audited = names + caller_names
             if data == module:
-                src += "\n" + resume
+                src += "\n" + candidate(data, 1, "startBody") + resume
                 audited += resume_names
         findings = subset_gate.check_source(src, "pkg", subset)
         if findings:

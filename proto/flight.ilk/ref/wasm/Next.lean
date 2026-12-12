@@ -5,7 +5,7 @@ def ensure : Func :=
   ⟨[.i32, .i64], [], [.i64, .i64], (decodeBody ensureBytes).getD []⟩
 
 -- A positive equality witness avoids relying on an unchecked fast decoder.
--- Only the instructions of next are needed; unsupported pairs fail closed.
+-- Only instructions of next and start are needed; unsupported pairs fail closed.
 def same : (x y : Instr) → Option (PLift (x = y))
   | .block .empty x, .block .empty y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .loop .empty, .loop .empty => some ⟨rfl⟩
@@ -43,6 +43,7 @@ def same : (x y : Instr) → Option (PLift (x = y))
   | .iBin .w64 .mul, .iBin .w64 .mul => some ⟨rfl⟩
   | .iRel .w32 .eq, .iRel .w32 .eq => some ⟨rfl⟩
   | .iRel .w32 .ne, .iRel .w32 .ne => some ⟨rfl⟩
+  | .iRel .w64 .ne, .iRel .w64 .ne => some ⟨rfl⟩
   | .iRel .w32 .geU, .iRel .w32 .geU => some ⟨rfl⟩
   | .iRel .w32 .ltU, .iRel .w32 .ltU => some ⟨rfl⟩
   | .i64ExtendI32 false, .i64ExtendI32 false => some ⟨rfl⟩
