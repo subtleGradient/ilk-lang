@@ -277,7 +277,7 @@ def wrong_count(original):
 
 def inputs(module):
     files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", HERE / "Resume.lean",
-             HERE / "Flat.lean", PKG / "laws/_flight.ilk.lean",
+              HERE / "Flat.lean", HERE / "Array.lean", PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
             **{str(f.relative_to(ILK.parent)): labels.sha(f.read_bytes()) for f in files}}
@@ -313,7 +313,7 @@ def main():
     caller_names = ["Next." + name for name in re.findall(r"^theorem (\w+)", extra, re.M)]
     resume = (HERE / "Resume.lean").read_text()
     resume_names = ["Resume." + name for name in re.findall(r"^theorem (\w+)", resume, re.M)]
-    flat = (HERE / "Flat.lean").read_text()
+    flat = (HERE / "Flat.lean").read_text() + "\n" + (HERE / "Array.lean").read_text()
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
     for data in (module, mutant, wrong, cursor, count):
         _, body = leaf(data)
