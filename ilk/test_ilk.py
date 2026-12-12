@@ -730,9 +730,19 @@ class ProveFiles(unittest.TestCase):
                 after = labels.proof_inputs(*args)
                 self.assertNotEqual(before[0]["text"], after[0]["text"])
                 before = after
+            from unittest.mock import patch
+            err = io.StringIO()
+            with patch.object(labels, "listing_drift", side_effect=lambda p, c, t: "stale" if c == "leaf" else None), \
+                    contextlib.redirect_stderr(err):
+                self.assertEqual(prove.run(pkg, ["caller"]), 1)
+            self.assertIn("leaf/aarch64: stale", err.getvalue())
             binding.write_text("-- @calls caller\n")
             with self.assertRaisesRegex(ValueError, "not a leaf"):
                 prove.generate(*args)
+            for names, reason in [("leaf leaf", "distinct"), ("../leaf", "invalid"), ("absent", "missing")]:
+                with self.subTest(names=names), self.assertRaisesRegex(ValueError, reason):
+                    (pkg / "laws/caller.aarch64.ilk.lean").write_text(f"-- @calls {names}\n")
+                    prove.generate(*args)
 
     def test_proof_discovery_and_col_filter(self):
         import prove
