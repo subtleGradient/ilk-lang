@@ -454,4 +454,72 @@ theorem firstCall (m : Module) (d : Func) (mem : Mem) (chunk : Word) (k : Key)
   refine Eq.trans (scanRoot m d mem chunk k 145 pos) (Eq.trans (rowStart m d (input mem k) chunk 109)
     (Eq.trans (traversal m d mem chunk k tableOk) (threshold m d (scalarMem mem k) chunk k (scalarLog k))))
 
+def headBytes (k : Key) : IlkLean.Linux.Bytes := [48,58] ++ bytesFor k
+def piece (mem : Mem) (n : Word) (bs : IlkLean.Linux.Bytes) :=
+  n.toNat = bs.length ∧ holds mem base.toNat bs
+
+theorem headPiece (mem : Mem) (k : Key) (tableOk : holds mem 288 litTable) :
+    piece (scalarMem mem k) (count k) (headBytes k) := by
+  have payload : holds (scalarMem mem k) (base + 2).toNat (bytesFor k) :=
+    (output (bodyMem mem k) (base + 2) k (tableBytes mem k tableOk) (by decide +kernel)).1
+  refine ⟨?_, fun j hj => ?_⟩
+  · cases k with
+    | mk x y => cases x <;> cases y <;> decide +kernel
+  · cases j with
+    | zero => refine rfl
+    | succ j => cases j with
+      | zero => refine rfl
+      | succ j =>
+        have n : (headBytes k).length = (bytesFor k).length + 2 := rfl
+        have lt : j < (bytesFor k).length := Nat.lt_of_add_lt_add_right (n ▸ hj)
+        have eq : base.toNat + (j + 2) = (base + 2).toNat + j := by
+          have b : base.toNat = 65632 := rfl
+          have p : (base + 2).toNat = 65634 := by decide +kernel
+          omega
+        refine Eq.trans (congrArg BitVec.toNat (congrArg (scalarMem mem k) eq)) (payload j lt)
+
+theorem lastByte (mem : Mem) (p : Word) : (newline mem p p.toNat).toNat = 10 := by
+  have inside : p.toNat ≤ p.toNat ∧ p.toNat < p.toNat + 1 := ⟨Nat.le_refl _, Nat.lt_succ_self _⟩
+  simp only [newline, writeBytes, ite_eq_left inside, Nat.sub_self]
+  refine rfl
+
+theorem tailPiece (mem : Mem) : piece (newline mem base) 1 [10] := by
+  refine ⟨rfl, fun j hj => ?_⟩
+  have eq : j = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hj)
+  cases eq
+  refine lastByte mem base
+
+theorem fullPiece (mem : Mem) (k : Key) (tableOk : holds mem 288 litTable) :
+    piece (newline (scalarMem mem k) (base + count k)) (count k + 1)
+      (headBytes k ++ [10]) := by
+  have ⟨len,head⟩ := headPiece mem k tableOk
+  have addr : (base + count k).toNat = base.toNat + (count k).toNat := by
+    cases k with
+    | mk x y => cases x <;> cases y <;> decide +kernel
+  have content : (∀ j : Fin (headBytes k).length,
+      Flight.byteAt (headBytes k ++ [10]) j.val = Flight.byteAt (headBytes k) j.val) ∧
+      Flight.byteAt (headBytes k ++ [10]) (headBytes k).length = 10 := by
+    cases k with
+    | mk x y => cases x <;> cases y <;> decide +kernel
+  refine ⟨?_, fun j hj => ?_⟩
+  · cases k with
+    | mk x y => cases x <;> cases y <;> decide +kernel
+  · simp only [List.length_append, List.length_cons, List.length_nil] at hj
+    cases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hj) with
+    | inl eq =>
+      cases eq
+      have e := Eq.trans addr (congrArg (Nat.add base.toNat) len)
+      refine Eq.trans (congrArg BitVec.toNat (congrArg (newline (scalarMem mem k) (base + count k)) e.symm))
+        (Eq.trans (lastByte _ _) content.2.symm)
+    | inr lt =>
+      have before : base.toNat + j < (base + count k).toNat := by
+        simp only [addr, len]
+        refine Nat.add_lt_add_left lt _
+      have outside : ¬ ((base + count k).toNat ≤ base.toNat + j ∧
+          base.toNat + j < (base + count k).toNat + 1) := by
+        refine fun h => ?_
+        refine Nat.not_le_of_gt before h.1
+      simp only [newline, writeBytes, ite_eq_right outside]
+      refine Eq.trans (head j lt) (content.1 ⟨j,lt⟩).symm
+
 end Resume
