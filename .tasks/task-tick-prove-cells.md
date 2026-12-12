@@ -1,7 +1,7 @@
 ---
 id: task-tick-prove-cells
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-tick-a64"]
 ---
 
@@ -11,6 +11,31 @@ Parse, render and the slot table, against their laws, in the existing Lean model
 The law to watch: no request byte reaches any output.
 
 Done when each cell is `proved (draft law)` and its blind mutants are rejected.
+
+## Evidence (2026-12-12, lane/tick-prove-cells)
+
+- `ilk align proto/tick.ilk` aligned. On tosh, `ilk prove proto/tick.ilk --fresh` checked 4/4 files with the
+  subset and axiom gates. [Parse](../proto/tick.ilk/laws/parse.aarch64.ilk.lean),
+  [render](../proto/tick.ilk/laws/render.aarch64.ilk.lean) and [slots](../proto/tick.ilk/laws/slots.aarch64.ilk.lean)
+  each earned footprint and functional evidence: **`proved (draft law)`**. The fresh ledger matched the recovered
+  records except for timestamps. `ilk status` still lists swept and golden as missing; no law is ratified.
+  The loop's closed examples earn no machine-code label. The x86 host skipped the native listing gate; a separate
+  `mclist` comparison on tosh matched all 73, 41 and 14 listing words respectively to the Lean cell terms.
+- No echo within the cells: parse writes only `feed` state and verdict (`feed_small` bounds reachable states);
+  slots writes the serving count; render reads only its template and writes the fixed chunk and zero from the two
+  registers. R8 is covered over unsigned 64-bit values, beyond the signed checker's nonnegative range.
+  The [package README](../proto/tick.ilk/README.md) records the literal-table assumptions and remaining loop obligation.
+- [Recovered proof results](../proto/tick.ilk/laws/proof_mutants.result.json): 8/8 per cell, **24/24 rejected**
+  by the [mutant runner](../ilk/lean/test/tick_mutants.py). For 21 instruction edits the committed proof fails at
+  `insts_ok` and the regenerated decode fails in block proofs; R6, R7 and M6 fail the literal checks both ways.
+  These are proof failures, not counterexamples to every mutant under every precondition.
+- Trusted base: [A-0013](../ilk/lean/ADMISSIONS.md), five decoder and execution cases, no new axiom.
+  The [2026-12-11 hardware run](../ilk/lean/difftest/README.md#a-second-machine-renegade-cortex-a53-linux)
+  compared those five on renegade's Cortex-A53 with Lean on tosh: 513,440 cases, zero mismatches; replay caught
+  24/24 planted semantics bugs. No second CPU for these encodings. The model files match `068c935`.
+- On tosh `ilk checks` matched master `cb2c16e` for rand, empty, exh, golden, pairs and bounded. Proof library
+  and subset hashes changed; `ilk prove` confirmed the refreshed `mayaz:bias`, `dllm:gather` and `hello:hello`
+  records reusable. The last is a closed law only.
 
 ## Working notes (2026-12-11, lane/tick-prove-cells, Claude Fable 5.2; started 19:33, WIP)
 

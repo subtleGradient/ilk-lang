@@ -25,6 +25,8 @@
 \cap    leaf · reads st b and its own 16 bytes of constant data · writes st v · no syscalls, no globals
         pre: 0 ≤ n < 2^31; b holds n bytes
 
+# The checker passes signed longs, so its precondition below covers the nonnegative half. The AArch64 law
+# interprets x1 and x2 as unsigned and proves all 64-bit patterns, including t ≥ 2^63 (blind mutant R8).
 -- col render : out i32 o[12] · int t · int c
 \in     one tick's chunk: the time and the count in fixed-width decimal, 47 bytes, and one zero byte
 \law    o[:12] = render_words(t, c)

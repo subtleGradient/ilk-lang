@@ -2,7 +2,8 @@
 
 An instruction enters [`subset.toml`](../subset.toml)'s `[isa]` only if the Lean model of it agrees with real
 hardware on this test (the [admission SOP](../SUBSET.md), the `isa` kind of [ADMISSIONS.md](../ADMISSIONS.md)).
-The model is [IlkLean/A64](../IlkLean/A64/README.md); the hardware is cake, an M4 Mac mini running macOS.
+The model is [IlkLean/A64](../IlkLean/A64/README.md); the hardware is cake, an M4 Mac mini running macOS, and
+since A-0013 also renegade, a Cortex-A53 running Linux ("A second machine" below).
 
 ```sh
 tools/ilk-remote cake -- ilk/lean/difftest/run.sh      # 10 to 20 minutes; add --detach for a run that survives SSH
@@ -87,9 +88,10 @@ reported store). The word must also decode to the encoding the generator named.
   compared. `run.sh --fpcr V` shows the fault on every FMUL case. The FPCR bits that do not touch single precision
   (AHP, FZ16) are refused with the rest, untested.
 - **FMUL's products beyond the 12,000,000 sampled**, of 2^64 pairs. The cases are aimed, not exhaustive.
-- **Another host**: the evidence is cake's M4 only. Gold (M1, Linux) and any other AArch64 CPU are unchecked.
-  Behaviour here is architectural (no `IMPLEMENTATION DEFINED` or `UNPREDICTABLE` field is generated), so another
-  conforming CPU should agree, but that is not tested.
+- **Another host**: each encoding's evidence is one machine's: cake's M4 for the 38 of A-0001 and A-0011,
+  renegade's Cortex-A53 for the 5 of A-0013 ("A second machine"). Gold (M1, Linux) is unchecked. Behaviour here is
+  architectural (no `IMPLEMENTATION DEFINED` or `UNPREDICTABLE` field is generated), so another conforming CPU
+  should agree; where both machines have run an encoding, the table below says so.
 
 ## Does the test have teeth? (mutation check, 2026-12-09)
 
@@ -153,6 +155,79 @@ NaN. Intel keeps a different operand's payload and makes a negative default NaN,
 
 The weakest catches are operand order (78 cases: only a lane with two NaNs shows it) and the two
 infinity-times-zero bugs (2,005 products). Those come from the pool's pairs, which every run includes.
+
+## A second machine: renegade (Cortex-A53, Linux)
+
+cake went offline while `tick`'s five encodings were being admitted (2026-12-11), so the harness was ported to
+Linux. [a64native.c](a64native.c) and [a64stub.S](a64stub.S) differ between the two hosts in three places, each
+behind `#ifdef __APPLE__`: how the page of code is made writable and then run (Linux: one read-write-execute
+mapping), how the instruction cache is flushed, and the layout of the signal context (Linux keeps V0 to V31 and FPCR
+in a record of the context's reserved area). On Linux x18 is an ordinary temporary, so `a64_run` records the live
+x18 on entry and that is the case's value. A misaligned SP as a base raises SIGBUS before anything happens, as on
+macOS. Nothing else changed: the generator, the edge sets and the record format are one source.
+
+renegade has no compiler and no Lean, so the three parts run on three machines:
+
+```sh
+mkdir -p .scratch
+tools/gold-slot gcc -O2 -Wall -Werror -static -o .scratch/a64native-linux ilk/lean/difftest/{a64native.c,a64stub.S}
+tools/ilk-remote tosh -- ilk/lean/difftest/run-remote.sh .scratch/a64native-linux 10.42.0.184 "ID ID ..."   # or: all
+tools/ilk-remote tosh -- ilk/lean/difftest/run-remote.sh .scratch/a64native-linux 10.42.0.184 "ID ..." -n 2000 --keep build/a13
+tools/ilk-remote tosh -- python3 ilk/lean/difftest/tick_isa_mutants.py --streams=ilk/lean/difftest/build/a13
+```
+
+[run-remote.sh](run-remote.sh) copies the harness and the table to the host, runs each encoding there over ssh and
+pipes the records to `a64diff` on tosh. Its verdict is per encoding (`PARTIAL`) unless the IDs were `all`.
+
+Run 2026-12-11, renegade (Firefly RK3328, Cortex-A53 r0p4, Linux 6.18.43), comparator on tosh (x86-64), harness
+sha256 `f287bc8ea83cfbf6…`, job `d20261211-232808-e0b8cc`: **5 encodings, 513,440 cases, 0 mismatches**.
+
+| encoding | edge set | random | mismatches | SP faults (matched) | CPU |
+|---|---:|---:|---:|---:|---|
+| `ADR_only_pcreladdr` | 2,048 | 100,000 | 0 | 0 | Cortex-A53 |
+| `UDIV_64_dp_2src` | 3,200 | 100,000 | 0 | 0 | Cortex-A53 |
+| `MSUB_64A_dp_3src` | 4,096 | 100,000 | 0 | 0 | Cortex-A53 |
+| `LDRB_32BL_ldst_regoff` | 2,048 | 100,000 | 0 | 2,566 | Cortex-A53 |
+| `STRB_32BL_ldst_regoff` | 2,048 | 100,000 | 0 | 2,562 | Cortex-A53 |
+
+Edge sets: `UDIV` runs every ordered pair of a 20-value pool as (dividend, divisor), eight states each: zero as the
+divisor, `UINT64_MAX` by 1, both sides of the sign bit, powers of two and their neighbours, 10^10 and its
+neighbour. `ADR`: 32 immediates over the 21 bits; the model is given the slot's real address as PC. `LDRB` and
+`STRB`: every byte offset of the sandbox, SP as the base aligned and misaligned, XZR as the index. `MSUB`: the
+edge-value states `MADD` uses.
+
+**Teeth** ([tick_isa_mutants.py](tick_isa_mutants.py), 2026-12-11, replaying the A53's records of the edge sets
+and 2,000 random cases per encoding, job `d20261211-234338-5437d3`): 24 bugs planted one at a time in `Sem.lean`,
+24 caught.
+
+| planted bug | mismatches | of cases |
+|---|---:|---:|
+| ADR's immediate is zero-extended | 1,731 | 4,048 |
+| ADR's immediate is immlo:immhi | 3,442 | 4,048 |
+| ADR adds to the next instruction's address | 3,548 | 4,048 |
+| ADR's immediate is shifted by 12 | 3,493 | 4,048 |
+| UDIV by zero gives all ones | 881 | 5,200 |
+| UDIV divides as signed numbers | 870 | 5,200 |
+| UDIV divides Xm by Xn | 2,418 | 5,200 |
+| UDIV rounds the quotient up | 2,113 | 5,200 |
+| UDIV divides the low halves | 1,291 | 5,200 |
+| MSUB adds the product | 2,924 | 6,096 |
+| MSUB computes Xn - Xa * Xm | 4,099 | 6,096 |
+| MSUB computes Xn * Xm - Xa | 4,332 | 6,096 |
+| MSUB multiplies the low halves | 2,329 | 6,096 |
+| LDRB sign-extends the byte | 1,636 | 4,048 |
+| LDRB leaves the upper 32 bits of Xt | 1,751 | 4,048 |
+| LDRB shifts the index left by one | 3,448 | 4,048 |
+| LDRB loads the next byte | 2,952 | 4,048 |
+| LDRB from a misaligned SP does not fault | 98 | 4,048 |
+| LDRB reads register 31 as zero for the base | 523 | 4,048 |
+| STRB stores bits 15:8 | 1,346 | 4,048 |
+| STRB also clears the next byte | 3,512 | 4,048 |
+| STRB reports a 4-byte store | 3,948 | 4,048 |
+| STRB reads register 31 as SP for the index | 425 | 4,048 |
+| STRB reports its store and writes nothing | 3,680 | 4,048 |
+
+The weakest catch is the missing SP check (98 cases: only a misaligned SP as the base shows it).
 
 ## Adding an instruction
 

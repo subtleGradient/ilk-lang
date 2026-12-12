@@ -1,8 +1,9 @@
 # ILK's AArch64 model
 
 The machine that `ilk prove` reasons about: a state, a decoder and a step function for exactly the instruction
-encodings our proven cells use. Today that is the 34 encodings of `mayaz:bias/aarch64` and the 4 more of
-`common:colscale/aarch64` (FMUL and the four-register LD1 and ST1). Core Lean only, and inside
+encodings our proven cells use. Today that is the 34 encodings of `mayaz:bias/aarch64`, the 4 more of
+`common:colscale/aarch64` (FMUL and the four-register LD1 and ST1) and the 5 more of `tick:parse` and `tick:render`
+(ADR, UDIV, MSUB, and LDRB and STRB with a register offset). Core Lean only, and inside
 the [subset](../../SUBSET.md). The model itself (the first four files) is definitions only: no tactics, no
 instances, no attributes. The lemma files beside it use the nine [admitted tactics](../../ADMISSIONS.md) and are
 checked by the kernel against the model; a proof about a cell trusts none of them.
@@ -14,12 +15,12 @@ checked by the kernel against the model; a proof about a cell trusts none of the
 | [Float.lean](Float.lean) | single-precision arithmetic in integers, from Arm's `FPMul` and `FPRound` with each line of the pseudocode quoted: `fpMul32`, and the rounding step `fpRound32` kept apart for add, subtract and fused multiply-add. For FPCR = 0 only |
 | [Sem.lean](Sem.lean) | `exec` (one case per instruction, citing Arm's page), `step`, `run`, and `Returns` (one call of a cell) |
 | [Abi.lean](Abi.lean) | **definitions, trusted like the model:** the stack shapes every cell's `law_aarch64` states (`Event`, `events`, `respectsStack`, `holdsFrame`, `stackRoom`, `outsideStack`, `untagged`) and the return shape (`returnsAapcs64`), each citing the [AAPCS64 checklist](../../anchors/aapcs64.toml) |
-| [Run.lean](Run.lean) | lemmas: a run of a + b instructions is two runs; `Runs` and `Reaches` (a block of code runs, every access satisfies a predicate, the end state satisfies another); a run that reaches the return address is a call (`returns_of_run`), and a call is unique (`returns_unique`); the one-frame stack discipline (`quietEvent`, `frameEvent`) and the two lemmas that turn it into Abi.lean's clauses |
-| [Bits.lean](Bits.lean) | lemmas: AddWithCarry as `+` and `-`, `cmp` then `b.ge`/`b.lt` as a signed comparison, UBFM as `lsl`, `and #-16`; `toNat_not` without `Classical.choice`; a 32-bit word that is not negative as a signed number is its zero extension (`toNat_toInt_of_nonneg32`) |
+| [Run.lean](Run.lean) | lemmas: a run of a + b instructions is two runs; `Runs` and `Reaches` (a block of code runs, every access satisfies a predicate, the end state satisfies another); a run that reaches the return address is a call (`returns_of_run`), and a call is unique (`returns_unique`); the one-frame stack discipline (`quietEvent`, `frameEvent`) and the two lemmas that turn it into Abi.lean's clauses; a cell with data after its instructions (`run_prefix`, `events_prefix`) |
+| [Bits.lean](Bits.lean) | lemmas: AddWithCarry as `+` and `-`, `cmp` then `b.ge`/`b.lt` as a signed comparison, `b.eq`/`b.ne`/`b.cs` as equality and an unsigned one, the flags of a W compare with a constant as a record (`sub_flags32`: read why there), small numbers and bytes in registers (`w32_eq`, `w32_le`, `b8_eq`, `zext8_inj`), UBFM as `lsl` and as a field extract (`ubfm_shr`), `and #-16`, a low mask (`and_low_bits`), three packed fields (`pack3`); `toNat_not` without `Classical.choice`; a 32-bit word that is not negative as a signed number is its zero extension (`toNat_toInt_of_nonneg32`) |
 | [Sym.lean](Sym.lean) | symbolic execution: setters and what each accessor reads after each, **one `exec_*` lemma per encoding**, `step_eq`, `instAt_base_add`, and the rule sets `runs_rules`, `getX_set`, `sp_set`, `pc_set`, `nzcv_set` for `simp only` |
 | [Frame.lean](Frame.lean) | what a run leaves alone: a byte no reported store touches (`run_mem`), an X or V register no instruction has as a destination (`run_keepsX`, `run_keepsV`, from `Inst.xDest`/`vDest`, which `exec_x`/`exec_v` check); FPCR, which no admitted instruction writes (`exec_fpcr`, `run_fpcr`); an access inside one of the law's buffers (`Access.inside`), as the law's byte range (`touches_inside`) and as the stack clause's bound (`inside_above`) |
 | [Vec.lean](Vec.lean) | values: the four lanes of a vector (`ofLanes`, with every lane-wise and bitwise operation pushed inside: `vec_rules`), the compare masks as Booleans (`mask32_or`, `mask32_and`, `bic_mask`), W registers as halves of X registers |
-| [Mem.lean](Mem.lean) | reading memory after writing it: a 32-bit load after a store to the same address or a disjoint one, or after a store inside a buffer apart from the load's (`read32_write32_apart`); the same for ST1's sixteen bytes (`store4`); and the law's `wordAt` as `read32` |
+| [Mem.lean](Mem.lean) | reading memory after writing it: a 32-bit load after a store to the same address or a disjoint one, or after a store inside a buffer apart from the load's (`read32_write32_apart`); the same for ST1's sixteen bytes (`store4`); single bytes (`write8_at`, `write32_at`) and a buffer as a function of the offset (`BytesAre`, `upd`, extended by a word or changed by a byte); and the law's `wordAt` as `read32` |
 | [Rows.lean](Rows.lean) | row-major matrices as arithmetic on natural numbers: a row ends inside the matrix (`row_fits`) and starts inside it (`row_starts`), and the cells "before (r, t)" that a loop filling in row order has written (`cell_before`, `before_succ`, `before_next_row`) |
 | `Cell/<Name>.lean` | a cell's words and source lines, generated by [ilk/a64cell.py](../../../a64cell.py); not imported by the library's root |
 
@@ -93,9 +94,39 @@ What the second proof met that the first had not (each is now a lemma or a line 
 - **A signed index, zero-extended.** The law reads an i32 as `toInt` and takes `Int.toNat`; `ldr w` zero-extends.
   `toNat_toInt_of_nonneg32` joins them where `pre` says the index is not negative.
 
+What the three `tick` proofs met ([slots](../../../../proto/tick.ilk/impl/aarch64/slots.ilk.lean),
+[render](../../../../proto/tick.ilk/impl/aarch64/render.ilk.lean),
+[parse](../../../../proto/tick.ilk/impl/aarch64/parse.ilk.lean); each is now a lemma or a line here):
+
+- **A compare with a constant, then a branch: the kernel can take minutes and then fail.** After `cmp w13, #2` the
+  flags are `(addWithCarry x (~~~2#32) true).2`. Lean's elaborator rewrites the branch quickly, but the kernel,
+  checking the result, evaluates `conditionHolds` on those flags as far as it can, and for a symbolic `x` and a
+  constant that is a sum reduced modulo 2^32 one successor at a time: 370 s, then "deep recursion" (`tick:slots`,
+  one block). A branch on literal flags, or on a compare of two registers, does not show it. Put `sub_flags32` in the
+  rule set, with `cond_eq_mk`, `cond_ne_mk`, `cond_cs_mk`, `decide_eq_true_eq` and `decide_eq_false_iff_not`: the
+  flags become a record of `decide`s that stop at the symbolic value. Do not prove such a branch with a lemma about
+  `addWithCarry`'s flags. When one block is slow, `test/prove_profile.py` says which theorem and whether the time is
+  the kernel's ("type checking").
+- **Data after the code.** A cell that ends in a table reads it with `adr` and a load. The model keeps code out of
+  data memory, so the law's binding assumes the data memory there holds the cell's words, and keeps the outputs off
+  them. The decoder makes instructions of data words too (`0x30303030` is an `adr x16`), so run the instructions
+  alone (`code := words.take n`), check `keepsX` on those, and carry the run to the whole cell with `run_prefix`.
+- **A buffer filled a piece at a time.** Say what it holds as a function of the offset (`BytesAre mem lo n f`), extend
+  it with `bytesAre_write32`, change one byte with `bytesAre_write8` and `upd`. At the end evaluate the function at
+  each offset and compare lists element by element; write the law's side as the same kind of list first.
+- **Loads whose value the proof never learns** (a request byte): name it with a hypothesis (`hbb : m₀ … = bb`) and
+  case-split outside the block lemmas, so that each block is one path with its compares decided by its hypotheses.
+- **A register that holds a small number.** Keep `x.toNat = v` in the invariant, and turn each W compare of it into a
+  fact about `v` with `w32_eq` and `w32_le`, instantiated once per block.
+- **Core lemmas that bring in `Classical.choice`**, found by the axiom audit: `Nat.and_two_pow_sub_one_eq_mod` (use
+  `and_low_bits` and arithmetic), and `omega` given a conjunction as its goal (again: `and_intros` first).
+
 Practical: when a proof fails, Lean also prints one "unused simp argument" warning, about a dozen lines, for every
-rule a block did not need, so search the output for `error`. A passing record is reused, so pass `--fresh` to
-make a second host run Lean. cake has no `timeout` command: put the time limit around `tools/ilk-remote` instead.
+rule a block did not need, so search the output for `error`, or run
+`tools/ilk-remote tosh -- python3 ilk/lean/test/prove_profile.py PKG COL`, which prints the errors with their
+theorems and the slowest declarations (outside the gate and the ledger: a development aid). A passing record is
+reused, so pass `--fresh` to make a second host run Lean. cake has no `timeout` command: put the time limit around
+`tools/ilk-remote` instead.
 
 ## Adding an instruction
 
@@ -132,6 +163,12 @@ task are rejected by the `gather` proof, by the committed proof at `insts_ok` an
 exactly the blocks whose claim it makes false ([gather_mutants.py](../../test/gather_mutants.py)). A listing is its
 words, so this needs no assembler.
 
+`tools/ilk-remote tosh -- python3 ilk/lean/test/tick_mutants.py` (about 14 minutes on a busy tosh): the 24 blind
+mutants of `tick`'s three cells are rejected by their proofs, by the committed proof (at `insts_ok`, or at the table's
+closed check for a data word) and by the proof with `insts` rewritten for the mutant, at the block the mutant breaks
+([tick_mutants.py](../../test/tick_mutants.py), [a64_insts.py](../../test/a64_insts.py); results in
+[proof_mutants.result.json](../../../../proto/tick.ilk/laws/proof_mutants.result.json)).
+
 On an AArch64 Linux host, `python3 ilk/a64cell.py proto/mayaz.ilk bias aarch64 --check` says whether the committed
 cell term still matches the source.
 
@@ -140,10 +177,12 @@ cake and compares full post-states ([difftest/README.md](../../difftest/README.m
 `subset.toml` only after it passes, and `ilk/test_ilk.py` requires the table to equal `[isa]`.
 `tools/ilk-remote cake -- ilk/lean/difftest/fmul.sh` compares 12,000,000 products of cake's FMUL with `fpMul32`
 (about 40 s), and `fmul.sh --numpy` on tosh does the same against NumPy on an Intel chip.
+`tools/ilk-remote tosh -- ilk/lean/difftest/run-remote.sh HARNESS HOST IDS` runs the same test with the instructions
+on an AArch64 Linux machine that has no Lean (renegade's Cortex-A53) and the comparison on tosh.
 
 ## Trusted, and not
 
-Trusted by a proof: `State.lean`, `Decode.lean`, `Float.lean`, `Sem.lean`, `Abi.lean` (law-facing definitions; not yet reviewed by another model family) (diff-tested against cake's M4: [difftest/README.md](../../difftest/README.md), admissions A-0001 and A-0011), the words in
+Trusted by a proof: `State.lean`, `Decode.lean`, `Float.lean`, `Sem.lean`, `Abi.lean` (law-facing definitions; not yet reviewed by another model family) (diff-tested against cake's M4: [difftest/README.md](../../difftest/README.md), admissions A-0001 and A-0011; the five encodings of A-0013 against renegade's Cortex-A53), the words in
 `Cell/<Name>.lean` (so the ELF reader in `a64cell.py`, steps 1–3 and 5 of its docstring), Lean's kernel and `Init`.
 Not trusted: everything under `test/`, the printers, the DWARF line table (it only places annotations), `objdump`
 (a cross-check), and Arm's XML check (an audit of the table).
