@@ -16,7 +16,9 @@ passing control and **PROPOSED AC-W1**, a minimal free-wave comparison
 that restores the tested balances but has a spacelike **perturbation**
 current. [The background-inclusive audit](AMT-WAVE-CURRENT.md) corrects
 the interpretation: the total passes causality, but AC-W1 fails the
-face-work and load-budget tests.
+face-work and load-budget tests. That causal verdict uses the standalone
+background only; see the [joint material and wave audit](AMT-JOINT-CURRENT.md)
+before combining currents.
 Neither is a candidate for the [resting-medium gate](../../.tasks/task-shatter-baseline.md).
 The statements below concern specified reductions, not all possible
 connections, constitutive laws or reference motions.

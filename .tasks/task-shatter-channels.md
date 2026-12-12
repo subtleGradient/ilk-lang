@@ -75,3 +75,13 @@ The density and stress cutoffs in the scan were ours. Do not clip or reject
 generic launches to enforce them. Test separate mechanical pressure (E1)
 and an energy-based ledger (E4) independently, including the frame, feedback,
 conservation and a two-sided neighbourhood of rest. Neither is admitted.
+
+[E1](../proto/amtflow/SC1-E1.md) permits compression but loses feedback
+or requires an exchange law. The [joint-current audit](../proto/amtflow/AMT-JOINT-CURRENT.md)
+(`d9c5464`, 7/7 exact checks) rules out counting a second vacuum background.
+With the linear skew current, isotropic total-current causality requires
+`κ(e−p) ≥ P_c²`; a field ending at a couple-free wall also faces a torque
+and power conflict. PROPOSED JC-1 removes the linear momentum term and
+assumes a reflecting conductor boundary. It has no bulk exchange, surface
+source evolution or birth law. Never impose that boundary to manufacture
+support or infer that physical spin-up is impossible.

@@ -4,6 +4,10 @@
 in the [channel audit](AMT-CHANNELS.md) · [Module](shatter/amt_wave_current.py) ·
 [Exact checks](shatter/amt_wave_current_check.py)
 
+**Scope correction for combined models:** T1 below uses a standalone
+vacuum background. Do not add it to SC-1. The [joint current audit](AMT-JOINT-CURRENT.md)
+counts the material background once and derives a different causal bound.
+
 **AC-W1's rejection holds for the current it tested, but it misidentifies
 the cause.** The rejected current is a *perturbation* current that keeps
 PP's linear skew column. No-go **N1** below shows that every such current
