@@ -372,7 +372,9 @@ def main():
     if inputs(wasmgate.check(LISTING)) != key:
         raise RuntimeError("inputs changed during proof replay")
     receipt = {"cells": {"encode/wasm": wasmgate.identity(module)}, "inputs": key,
-               "scope": "fresh canonical 32-byte null/false/true/undefined streams; all i32 chunks; no general encoder proof",
+               "scope": ("fresh canonical 32-byte fixed-root streams, all i32 chunks; flat fixed-literal arrays "
+                         "from pass-1 PC 188 through exhaustion under Flat.Domain and cached space bounds; "
+                         "no general encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in callers(module).items()},
                "offset": offset, "body": body.hex(),
@@ -386,7 +388,8 @@ def main():
                                            "node": [103, 97], "rejected": "Lit.witness"}}
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
-    print("Canonical fixed roots only. Rejected leaf, address and saved-cursor mutants. No general encoder proof.")
+    print(receipt["scope"])
+    print("Rejected leaf, address, saved-cursor and array-counter mutants.")
 
 
 if __name__ == "__main__":

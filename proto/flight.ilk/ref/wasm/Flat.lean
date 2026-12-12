@@ -731,11 +731,65 @@ theorem outputBytes (l : Layout) (mem : Mem) (pos : Word) (fst : Bool) (k : Key)
       refine Nat.mod_eq_of_lt (by omega)
     | inr nz => simp only [resultPos, endPos, ite_eq_right nz, Nat.add_zero]
 
+def stopped (l : Layout) (mem : Mem) : State :=
+  { world l mem (total l) 0 with globals := [.i32 (16 + 16 * total l),.i32 65552,.i32 (total l),
+    .i32 (65552 + 16 * total l),.i32 (total l),.i32 2,.i32 0,.i32 0,
+    .i32 (base l),.i32 (cap l),.i32 (chunk l)] }
+
+def Finish (M : Module) (l : Layout) (mem : Mem) (pos : Word) (s : State) :=
+  let n := pos + 1 - base l
+  let final := stopped l (Resume.newline mem pos)
+  n.toNat = pos.toNat + 1 - (base l).toNat ∧ 0 < n.toNat ∧
+  (∀ log, runGo M 20 s log = Resume.done final n (log ++ [⟨pos.toNat,1⟩])) ∧
+  invoke M 5 [] (Resume.returned final n) 17 = Resume.done final 0 []
+
+theorem finish (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos : Word)
+    (t : Tail) (domain : Domain l) (room : Room l pos 0) :
+    Finish (Resume.code m d) l mem pos (again l mem saved 0 pos (total l) t) := by
+  have ⟨lo,high⟩ := room
+  have valid := domain.2.2.2.2.1
+  have one : (1 : Word).toNat = 1 := rfl
+  have size : (pos + 1 - base l).toNat = pos.toNat + 1 - (base l).toNat := by
+    simp only [BitVec.toNat_sub, BitVec.toNat_add, one]
+    omega
+  have a : Steps (Resume.code m d) 3 (again l mem saved 0 pos (total l) t)
+      (atPC (world l mem saved 0) pos (total l) t 120 outer
+        [.i32 (boolI32 (decide ((total l).toNat ≥ (total l).toNat)))]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  simp only [decide_eq_true (Nat.le_refl (total l).toNat)] at a
+  have b : ∀ s : State, Steps (Resume.code m d) 3 (atPC s pos (total l) t 120 outer [.i32 1])
+      (atPC s pos (total l) t 405 [⟨413,0,0⟩] [.i32 10,.i32 pos]) := by
+    refine fun s => ?_
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have c : step (Resume.code m d) (atPC (world l mem saved 0) pos (total l) t 405 [⟨413,0,0⟩] [.i32 10,.i32 pos]) =
+      if inBounds (world l mem saved 0) pos.toNat 1 then Outcome.next
+        (atPC (world l (Resume.newline mem pos) saved 0) pos (total l) t 406 [⟨413,0,0⟩]) [⟨pos.toNat,1⟩]
+      else .trap "out of bounds store" := rfl
+  have ok : inBounds (world l mem saved 0) pos.toNat 1 = true :=
+    decide_eq_true (by omega : pos.toNat + 1 ≤ l.1 * 65536)
+  have h := chain (chain a (b _)) (single (Eq.trans c (ite_eq_left ok)))
+  have e : ∀ x log, runGo (Resume.code m d) 13
+      (atPC (world l x saved 0) pos (total l) t 406 [⟨413,0,0⟩]) log =
+      Resume.done (stopped l x) (pos+1-base l) (pad log 12) := fun _ _ => rfl
+  refine ⟨size,by omega,?_,?_⟩
+  · refine fun log => ?_
+    refine Eq.trans (h 13 log) ?_
+    simp only [e,unpad,List.nil_append]
+  · have last : ∀ x n, invoke (Resume.code m d) 5 [] (Resume.returned (stopped l x) n) 17 =
+        Resume.done (stopped l x) (base l - base l) [] := fun _ _ => rfl
+    simp only [last, BitVec.sub_self]
+    refine rfl
+
 -- Independent of how the concrete executions are proved. Each link requires
 -- actual execution from its predecessor, not just the existence of a matching
 -- state somewhere in memory. A fresh invocation is permitted only after yield.
 def Walk (M : Module) (l : Layout) : List Key → Bool → Word → State → Prop
-  | [], _, i, s => i = total l ∧ ∃ mem saved pos t, s = again l mem saved 0 pos i t
+  | [], _, i, s => i = total l ∧ ∃ mem saved pos t,
+      s = again l mem saved 0 pos i t ∧ Finish M l mem pos s
   | k :: ks, fst, i, s =>
     ∃ mem saved pos t,
       s = again l mem saved 1 pos i t ∧
@@ -804,8 +858,11 @@ theorem traverse (m : Module) (d : Func) (l : Layout) (domain : Domain l) (ks : 
     Induction (Resume.actual m d) l ks := by
   simp only [Resume.binding]
   refine List.rec (motive := Induction (Resume.code m d) l) ?_ (inductStep m d l domain) ks
-  refine fun mem saved pos i t fst _ count _ _ _ => ?_
-  refine ⟨BitVec.eq_of_toNat_eq count,mem,saved,pos,t,rfl⟩
+  refine fun mem saved pos i t fst room count _ _ _ => ?_
+  have eq : i = total l := BitVec.eq_of_toNat_eq count
+  refine ⟨eq,mem,saved,pos,t,rfl,?_⟩
+  simp only [eq]
+  refine finish m d l mem saved pos t domain room
 
 -- Nonempty root: br $node bypasses the chunk test after '['.
 def arrayLocals (r : Word) : Tail := (65552,5,r,0,0,0)
@@ -938,5 +995,67 @@ theorem nonempty (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos r : Word)
       true space len carried table (fun _ => stack)
     simp only [levelOne] at walk
     refine walk
+
+-- Empty arrays use one little-endian store, then the ordinary chunk test.
+def pairMem (mem : Mem) (pos : Word) := writeBytes mem pos.toNat 2 23899
+
+theorem pair (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos : Word)
+    (space : pos.toNat + 2 ≤ l.1 * 65536) :
+    Steps (Resume.code m d) 32 (opening l mem pos 0)
+      (check l (pairMem mem pos) 0 0 (pos+2) 1 (arrayLocals 0)) [⟨pos.toNat,2⟩] := by
+  have a : Steps (Resume.code m d) 21 (opening l mem pos 0)
+      (atPC (world l mem 0 0) pos 1 (arrayLocals 0) 309 (⟨316,0,0⟩ :: valueLabel)
+        [.i32 23899,.i32 pos]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have b : step (Resume.code m d)
+      (atPC (world l mem 0 0) pos 1 (arrayLocals 0) 309 (⟨316,0,0⟩ :: valueLabel)
+        [.i32 23899,.i32 pos]) =
+      if inBounds (world l mem 0 0) pos.toNat 2 then Outcome.next
+        (atPC (world l (pairMem mem pos) 0 0) pos 1 (arrayLocals 0) 310 (⟨316,0,0⟩ :: valueLabel))
+        [⟨pos.toNat,2⟩] else .trap "out of bounds store" := rfl
+  have ok : inBounds (world l mem 0 0) pos.toNat 2 = true := decide_eq_true space
+  have c : ∀ x : Mem, Steps (Resume.code m d) 10
+      (atPC (world l x 0 0) pos 1 (arrayLocals 0) 310 (⟨316,0,0⟩ :: valueLabel))
+      (check l x 0 0 (pos+2) 1 (arrayLocals 0)) := by
+    refine fun x => ?_
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  refine chain (chain a (single (Eq.trans b (ite_eq_left ok)))) (c _)
+
+theorem empty (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos : Word)
+    (domain : Domain l) (count : total l = 1) (lo : (base l).toNat ≤ pos.toNat)
+    (room : pos.toNat + 2 + 120 ≤ (cap l).toNat) (tableOk : holds mem 288 litTable) :
+    Steps (Resume.actual m d) 32 (opening l mem pos 0)
+      (check l (pairMem mem pos) 0 0 (pos+2) 1 (arrayLocals 0)) [⟨pos.toNat,2⟩] ∧
+    (pairMem mem pos pos.toNat).toNat = 91 ∧ (pairMem mem pos (pos.toNat+1)).toNat = 93 ∧
+    ∃ s, boundary (Resume.actual m d) l (pairMem mem pos) 0 0 (pos+2) 1 (arrayLocals 0) s ∧
+      Walk (Resume.actual m d) l [] false 1 s := by
+  have ⟨_,_,_,gap,valid,positive⟩ := domain
+  have two : (2 : Word).toNat = 2 := rfl
+  have space : Room l (pos+2) 0 := by
+    simp only [Room,BitVec.toNat_add,two]
+    and_intros <;> omega
+  have table : holds (pairMem mem pos) 288 litTable := by
+    refine fun j hj => ?_
+    have len : litTable.length = 59 := rfl
+    have outside : ¬ (pos.toNat ≤ 288+j ∧ 288+j < pos.toNat+2) := by omega
+    simp only [pairMem,writeBytes,ite_eq_right outside]
+    refine tableOk j hj
+  have ih := traverse m d l domain []
+  simp only [Resume.binding] at ih ⊢
+  have ⟨s,link⟩ := cut m d l (pairMem mem pos) 0 0 (pos+2) 1 (arrayLocals 0) space.1 positive
+  refine ⟨pair m d l mem pos (by omega),?_,?_,s,link,?_⟩
+  · have inside : pos.toNat ≤ pos.toNat ∧ pos.toNat < pos.toNat+2 := by and_intros <;> omega
+    simp only [pairMem,writeBytes,ite_eq_left inside,Nat.sub_self]
+    refine rfl
+  · have inside : pos.toNat ≤ pos.toNat+1 ∧ pos.toNat+1 < pos.toNat+2 := by and_intros <;> omega
+    have diff : pos.toNat+1-pos.toNat = 1 := by omega
+    simp only [pairMem,writeBytes,ite_eq_left inside,diff]
+    refine rfl
+  · refine continueAt _ l [] ih _ 0 (pos+2) 1 (arrayLocals 0) s space
+      (congrArg BitVec.toNat count.symm) True.intro table (fun h => False.elim (Nat.lt_irrefl 0 h)) link
 
 end Flat
