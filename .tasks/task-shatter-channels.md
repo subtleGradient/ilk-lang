@@ -25,7 +25,7 @@ the following counterexamples:
 * **C2:** Even with those signs corrected, fixed-frame flat conservation
   freezes q for solenoidal slip. A smooth packet has nonzero energy and
   normal momentum residuals. **PROPOSED AC-W1** restores the tested wave
-  balances but fails the causal energy-current test.
+  balances but fails the perturbation-only causal energy-current test.
 * **C3:** Neither boundary extension matches a free-face trace as q falls
   to zero. No transition, contact or material feedback is established.
 
@@ -52,3 +52,14 @@ For the one-way wave the second-order double divergence is `40k > 0`,
 independent of smooth skew corrections. With neither connection rule,
 torsion and conservation leave 36 free entries per tested event (32
 with PP's volume trace). No material coupling or gate promotion.
+
+### 2026-12-12 · Total energy and face work
+
+[AC-W2 and exact checks](../proto/amtflow/AMT-WAVE-CURRENT.md) (`14574d6`,
+8/8 on cake) correct the interpretation of C2. With PP's vacuum term,
+AC-W1 passes total-current causality but fails face work and can exceed
+the load budget. PROPOSED AC-W2 matches linear slip work for free waves.
+This does not close q evolution, interface exchange or spin. Check whether
+the background is counted exactly once when coupling to [SC-1](../proto/amtflow/CAUSAL-MATERIAL.md);
+distinguish slip inertia from material inertia and test crossing packets
+before admitting a coupled law.

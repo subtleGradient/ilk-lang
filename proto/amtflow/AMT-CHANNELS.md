@@ -13,7 +13,10 @@ limit. These are separate failures.
 
 The [exact checks](shatter/amt_channels_check.py) include a nontrivial
 passing control and **PROPOSED AC-W1**, a minimal free-wave comparison
-that restores the tested balances but has a spacelike energy current.
+that restores the tested balances but has a spacelike **perturbation**
+current. [The background-inclusive audit](AMT-WAVE-CURRENT.md) corrects
+the interpretation: the total passes causality, but AC-W1 fails the
+face-work and load-budget tests.
 Neither is a candidate for the [resting-medium gate](../../.tasks/task-shatter-baseline.md).
 The statements below concern specified reductions, not all possible
 connections, constitutive laws or reference motions.
@@ -313,7 +316,7 @@ and x power `−10 c P_c k` instead of zero before subtracting swept
 energy. The coefficient preserves PP's pure-slip load, not CM's photon
 kinetic normalization.
 
-**Reject as a total causal energy current.** On the right-moving
+**The perturbation alone cannot serve as the total.** On the right-moving
 constant-load control `B=−V`, x power already equals `c E_w`. The
 retained skew term gives additional y power `−P_c α V`, so
 `|F^E|²−c² E_w²=(P_c α V)²>0`. The check explicitly detects this.
