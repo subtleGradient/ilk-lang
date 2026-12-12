@@ -8,12 +8,12 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "a5efc5592cb3239f7abeb538fe983c985d957bdef533151430a709b5182a1dab",
+    "proto/flight.ilk/ref/wasm/prove.py": "d7ef69d0a418b82839a33a3f6eadc738e5956e8ade8843361edf2698dfb995c0",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
     "proto/flight.ilk/ref/wasm/Next.lean": "163fcde904873ecd67bbe3ce91c35b14b94ce451de7f7e21b267996e4a13eefa",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
-    "proto/flight.ilk/ref/wasm/Flat.lean": "22d6ea216b405ada252e69d18512e965b022f37f4bc225b3ad97695e769cbd47",
-    "proto/flight.ilk/ref/wasm/Array.lean": "4fbdbee2f3a77b0c59b91d07ec94c40cceced79d09de3467ce4898c9c6ef413a",
+    "proto/flight.ilk/ref/wasm/Flat.lean": "0b6a0c9838e4b91703139c4b91d8c7b66122f88d68db9301813bd6c61e820420",
+    "proto/flight.ilk/ref/wasm/Array.lean": "7b853109200b0d27d880ece26a8d0b3d6fa3b7c105819c0061782d5454239ba0",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "c07ecdc3e6390e1c646a75880eac7b4d0c9ef33c794059d7fea28e0cc588a1c4",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -21,7 +21,7 @@
     "ilk/mc/wasm.py": "f07dd5741747ea6906e9a8da32f8b8736ddee3ec2be6415b15c7ded480f46072",
     "ilk/mc/wasm.toml": "8e15410c258b3a5bf06034f75134c219be21ce82839d77bdc7b01adc0614285c"
   },
-  "scope": "fresh canonical fixed roots and canonical flat arrays of 0..4672 fixed literals; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; no general encoder proof",
+  "scope": "fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, assuming required growth succeeds; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; no general encoder proof",
   "callers": {
     "prepare": {
       "offset": 214,
@@ -143,12 +143,14 @@
     "'Flat.growMany' depends on axioms: [propext, Quot.sound]",
     "'Flat.ensurePlan' depends on axioms: [propext, Quot.sound]",
     "'Flat.stringBudget' depends on axioms: [propext, Quot.sound]",
+    "'Flat.updateWorld' depends on axioms: [propext]",
     "'Flat.reserve' depends on axioms: [propext, Quot.sound]",
     "'Flat.chooseSep' depends on axioms: [propext, Quot.sound]",
     "'Flat.separator' depends on axioms: [propext, Quot.sound]",
     "'Flat.bracket' depends on axioms: [propext, Quot.sound]",
     "'Flat.close' depends on axioms: [propext, Quot.sound]",
-    "'Flat.emit' depends on axioms: [propext, Quot.sound]",
+    "'Flat.emitReady' depends on axioms: [propext, Quot.sound]",
+    "'Flat.updateBounds' depends on axioms: [propext, Quot.sound]",
     "'Flat.index' depends on axioms: [propext, Quot.sound]",
     "'Flat.positions' depends on axioms: [propext, Quot.sound]",
     "'Flat.counterKept' depends on axioms: [propext, Quot.sound]",
@@ -346,6 +348,98 @@
     ],
     [
       4672,
+      4294967295
+    ],
+    [
+      6772,
+      0
+    ],
+    [
+      6772,
+      4
+    ],
+    [
+      6772,
+      7
+    ],
+    [
+      6772,
+      8
+    ],
+    [
+      6772,
+      4294967295
+    ],
+    [
+      6773,
+      0
+    ],
+    [
+      6773,
+      4
+    ],
+    [
+      6773,
+      7
+    ],
+    [
+      6773,
+      8
+    ],
+    [
+      6773,
+      4294967295
+    ],
+    [
+      8185,
+      0
+    ],
+    [
+      8185,
+      4
+    ],
+    [
+      8185,
+      7
+    ],
+    [
+      8185,
+      8
+    ],
+    [
+      8185,
+      4294967295
+    ],
+    [
+      8186,
+      0
+    ],
+    [
+      8186,
+      4
+    ],
+    [
+      8186,
+      7
+    ],
+    [
+      8186,
+      8
+    ],
+    [
+      8186,
+      4294967295
+    ],
+    [
+      20000,
+      65536
+    ],
+    [
+      20000,
+      131072
+    ],
+    [
+      20000,
       4294967295
     ]
   ],

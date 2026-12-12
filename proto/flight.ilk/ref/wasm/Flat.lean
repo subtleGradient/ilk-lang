@@ -365,11 +365,33 @@ theorem stringBudget (pos len : Word) (fits : pos.toNat + len.toNat*6 + 120 ≤ 
 def item (p : Word) (k : Key) (u : Word) (t : Tail) : Tail :=
   (p,(pick k).1,u,t.2.2.2)
 
+def nextPages (l : Layout) (goal : Nat) :=
+  if goal ≤ l.1*65536 then l.1 else pageCount goal
+
+def updated (l : Layout) (pos : Word) : Layout :=
+  let goal := pos.toNat + 120
+  let pages := nextPages l goal
+  (pages,total l,base l,if goal ≤ (cap l).toNat then cap l else cached pages,chunk l)
+
+def reserveCost (l : Layout) (pos : Word) := ensureCost l.1 (cap l) (pos.toNat+120) + 28
+
+theorem updateWorld (l : Layout) (mem : Mem) (saved pos : Word) (valid : (cap l).toNat ≤ l.1*65536) :
+    ensured (world l mem saved 1) 1 (cap l) (pos.toNat+120) = world (updated l pos) mem saved 1 := by
+  have pages : (world l mem saved 1).pages = l.1 := rfl
+  cases Decidable.em (pos.toNat+120 ≤ (cap l).toNat) with
+  | inl hit =>
+    simp only [ensured,updated,nextPages,ite_eq_left hit,ite_eq_left (Nat.le_trans hit valid)]
+    refine rfl
+  | inr miss =>
+    simp only [ensured,updated,nextPages,ite_eq_right miss,pages]
+    refine rfl
+
 theorem reserve (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i p u : Word)
-    (t : Tail) (k : Key) (room : pos.toNat + 120 ≤ (cap l).toNat) :
-    Steps (Resume.code m d) 30
+    (t : Tail) (k : Key) (limit : l.1 ≤ 65536) (valid : (cap l).toNat ≤ l.1*65536)
+    (fits : pos.toNat+120 ≤ 2^32) :
+    Steps (Resume.code m d) (reserveCost l pos)
       (atPC (world l mem saved 1) pos i (item p k u t) 137)
-      (atPC (world l mem saved 1) pos i (item p k u t) 154) := by
+      (atPC (world (updated l pos) mem saved 1) pos i (item p k u t) 154) := by
   have h : Steps (Resume.code m d) 28
       (atPC (world l mem saved 1) pos i (item p k u t) 137)
       (checking (world l mem saved 1) ⟨5,154,.i32 pos :: .i32 i :: locals (item p k u t),outer,0,1⟩
@@ -379,20 +401,10 @@ theorem reserve (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i p 
     refine Next.reserve m Resume.prep Resume.beginFn Resume.address d (world l mem saved 1)
       pos (cap l) (.i32 i) (.i32 p) (.i32 t.2.2.2.1) (.i32 t.2.2.2.2.1) (.i32 t.2.2.2.2.2)
       u k f log 1
-  have wide : ((cap l).setWidth 64).toNat = (cap l).toNat := by
-    simp only [BitVec.toNat_setWidth]
-    omega
-  have hit : testCap pos (cap l) = 1 := by
-    simp only [testCap, irel, targetNat, wide, decide_eq_true room]
-    refine rfl
-  simp only [hit] at h
-  have ret : Steps (Resume.code m d) 2
-      (checking (world l mem saved 1) ⟨5,154,.i32 pos :: .i32 i :: locals (item p k u t),outer,0,1⟩
-        pos 11 0 [.i32 1] [])
-      (atPC (world l mem saved 1) pos i (item p k u t) 154) := by
-    refine quiet _ _ _ _ ?_
-    refine fun f log => ?_
-    refine rfl
+  have ret := (ensurePlan m d (world l mem saved 1)
+    ⟨5,154,.i32 pos :: .i32 i :: locals (item p k u t),outer,0,1⟩ pos (cap l) 1 104 limit valid fits).1
+  have goal : pos.toNat + (104 : Wide).toNat + 16 = pos.toNat+120 := rfl
+  simp only [goal,updateWorld l mem saved pos valid] at ret
   refine chain h ret
 
 def depthIf : List Label := ⟨188,0,0⟩ :: outer
@@ -559,18 +571,16 @@ def nextPos (pos : Word) (fst : Bool) (k : Key) := dest pos fst + (pick k).2.2.1
 def emitLog (pos : Word) (fst : Bool) (k : Key) :=
   sepLog pos fst ++ writes (dest pos fst) (pick k).2.2.1
 
-theorem emit (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : Word)
+theorem emitReady (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : Word)
     (t : Tail) (k : Key) (fst : Bool) (pages : 2 ≤ l.1) (limit : l.1 ≤ 65536)
-    (valid : (cap l).toNat ≤ l.1 * 65536) (lo : 65536 ≤ pos.toNat)
-    (room : pos.toNat + 120 ≤ (cap l).toNat)
-    (more : i.toNat < (total l).toNat) (space : (ptr i).toNat + 8 ≤ l.1 * 65536)
-    (value : tag mem i = (pick k).1) (kind : readBytes mem 11268 1 = 5)
+    (lo : 65536 ≤ pos.toNat) (fits : pos.toNat+120 ≤ 2^32)
+    (room : pos.toNat + 120 ≤ l.1*65536)
+    (kind : readBytes mem 11268 1 = 5)
     (firstByte : readBytes mem 11269 1 = flag fst) :
-    Steps (Resume.code m d) (25 + (sepCost fst + 69)) (again l mem saved 1 pos i t)
+    Steps (Resume.code m d) (25 + (sepCost fst + 19))
+      (atPC (world l mem saved 1) pos (i+1) (fetched mem i t k) 154)
       (atPC (world l (emitMem mem pos fst k) saved 1) (nextPos pos fst k) (i+1)
         (top (fetched mem i t k)) 348) (emitLog pos fst k) := by
-  have a := fetch m d l mem saved pos i t 1 (pick k).1 more space value
-  have b := reserve m d l mem saved pos (i+1) (ptr i) (field mem i) t k room
   have c := chooseSep m d l mem saved pos (i+1) (ptr i) (field mem i) t k fst pages kind firstByte
   have e := separator m d l mem saved pos (i+1) (fetched mem i t k) fst pages (by omega)
   have dst : 65536 ≤ (dest pos fst).toNat ∧ (dest pos fst).toNat + 104 ≤ l.1 * 65536 := by
@@ -586,7 +596,7 @@ theorem emit (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : Wor
       (world l (punct mem pos fst) saved 1) (dest pos fst) (.i32 (i+1)) (.i32 (ptr i))
       (.i32 (field mem i)) (.i32 t.2.2.2.1) (.i32 11264) (.i32 t.2.2.2.2.2)
       k f log dst.1 dst.2 limit).1
-  refine chain (chain (chain (chain a b) c) e) lit
+  refine chain (chain c e) lit
 
 -- Invariant at a pass-1 loop head. Conservatively budget a comma, the
 -- longest token and a bracket per child, plus one whole reservation.
@@ -595,8 +605,35 @@ def Domain (l : Layout) : Prop :=
   65552 + 16 * (total l).toNat ≤ (base l).toNat ∧
   (cap l).toNat ≤ l.1 * 65536 ∧ 0 < (chunk l).toNat
 
+theorem updateBounds (l : Layout) (pos : Word) (domain : Domain l) (fits : pos.toNat+120 ≤ 2^32) :
+    Domain (updated l pos) ∧ pos.toNat+120 ≤ (updated l pos).1*65536 ∧ l.1 ≤ (updated l pos).1 := by
+  have ⟨pages,limit,small,gap,valid,positive⟩ := domain
+  have ⟨lo,_,hi⟩ := rounded (pos.toNat+120) fits
+  have grow : pos.toNat+120 ≤ nextPages l (pos.toNat+120)*65536 ∧
+      l.1 ≤ nextPages l (pos.toNat+120) ∧ nextPages l (pos.toNat+120) ≤ 65536 := by
+    cases Decidable.em (pos.toNat+120 ≤ l.1*65536) with
+    | inl ok => simp only [nextPages,ite_eq_left ok]; refine ⟨ok,Nat.le_refl _,limit⟩
+    | inr no => simp only [nextPages,ite_eq_right no]; refine ⟨lo,by omega,hi⟩
+  have ⟨space,mono,max⟩ := grow
+  have cache : (cap (updated l pos)).toNat ≤ nextPages l (pos.toNat+120)*65536 := by
+    cases Decidable.em (pos.toNat+120 ≤ (cap l).toNat) with
+    | inl ok =>
+      have eq : cap (updated l pos) = cap l := by
+        simp only [updated,ite_eq_left ok]
+        refine rfl
+      simp only [eq]
+      refine Nat.le_trans valid (Nat.mul_le_mul_right _ mono)
+    | inr no =>
+      have eq : cap (updated l pos) = cached (nextPages l (pos.toNat+120)) := by
+        simp only [updated,ite_eq_right no]
+        refine rfl
+      have h := cachedNat _ (by omega) max
+      simp only [eq]
+      omega
+  refine ⟨⟨Nat.le_trans pages mono,max,small,gap,cache,positive⟩,space,mono⟩
+
 def Room (l : Layout) (pos : Word) (n : Nat) :=
-  (base l).toNat ≤ pos.toNat ∧ pos.toNat + 14 * n + 120 ≤ (cap l).toNat
+  (base l).toNat ≤ pos.toNat ∧ pos.toNat + 14 * n + 120 ≤ 2^32
 
 def Stable (l : Layout) (old new : Mem) : Prop :=
   ∀ x, x < (base l).toNat → (x < 11264 ∨ 11270 ≤ x) → new x = old x
@@ -627,7 +664,7 @@ theorem positions (l : Layout) (pos : Word) (fst : Bool) (k : Key) (r : Word) (n
     (room : Room l pos (n+1)) :
     pos.toNat ≤ (dest pos fst).toNat ∧
     (nextPos pos fst k).toNat = (dest pos fst).toNat + (pick k).2.2.1.toNat ∧
-    (nextPos pos fst k).toNat + 1 ≤ (cap l).toNat ∧ Room l (resultPos pos fst k r) n := by
+    (nextPos pos fst k).toNat + 1 ≤ pos.toNat + 14 ∧ Room l (resultPos pos fst k r) n := by
   have ⟨lo,hi⟩ := room
   have len := (ranges k).2
   have one : (1 : Word).toNat = 1 := rfl
@@ -756,7 +793,8 @@ theorem keepTable (l : Layout) (old new : Mem) (domain : Domain l) (same : Stabl
   simp only [h]
   refine tableOk j hj
 
-def cost (fst : Bool) (r : Word) := closeCost r + (19 + (25 + (sepCost fst + 69)))
+def cost (l : Layout) (pos : Word) (fst : Bool) (r : Word) :=
+  closeCost r + (19 + ((25 + (sepCost fst + 19)) + (reserveCost l pos + 20)))
 def logFor (pos : Word) (fst : Bool) (k : Key) (r : Word) :=
   (emitLog pos fst k ++ [⟨11264,4⟩]) ++ closeLog (nextPos pos fst k) r
 def tailFor (mem : Mem) (i : Word) (t : Tail) (k : Key) (r : Word) :=
@@ -764,10 +802,10 @@ def tailFor (mem : Mem) (i : Word) (t : Tail) (k : Key) (r : Word) :=
 
 theorem child (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : Word)
     (t : Tail) (k : Key) (fst : Bool) (n : Nat) (domain : Domain l)
-    (room : Room l pos (n+1)) (count : i.toNat + (n+1) = (total l).toNat)
+    (room : Room l pos (n+1)) (here : pos.toNat+1 ≤ l.1*65536) (count : i.toNat + (n+1) = (total l).toNat)
     (value : tag mem i = (pick k).1) (stack : Stack mem fst (n+1)) :
-    Steps (Resume.code m d) (cost fst (remain n)) (again l mem saved 1 pos i t)
-      (check l (resultMem mem pos fst k (remain n)) saved (depth (remain n))
+    Steps (Resume.code m d) (cost l pos fst (remain n)) (again l mem saved 1 pos i t)
+      (check (updated l pos) (resultMem mem pos fst k (remain n)) saved (depth (remain n))
         (resultPos pos fst k (remain n)) (i+1) (tailFor mem i t k (remain n)))
       (logFor pos fst k (remain n)) := by
   have ⟨pages,limit,small,gap,valid,_⟩ := domain
@@ -776,14 +814,19 @@ theorem child (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : Wo
   have ⟨_,bound,_⟩ := index l i domain more
   have ⟨dst,_,finish,_⟩ := positions l pos fst k (remain n) n room
   have lo : 65536 ≤ pos.toNat := by omega
-  have a := emit m d l mem saved pos i t k fst pages limit valid lo (by omega) more
-    (by omega) value stack.2.1 stack.2.2
+  have fits : pos.toNat+120 ≤ 2^32 := by omega
+  have ⟨post,space,_⟩ := updateBounds l pos domain fits
+  have load := fetch m d l mem saved pos i t 1 (pick k).1 more (by omega) value
+  have res := reserve m d l mem saved pos (i+1) (ptr i) (field mem i) t k limit valid fits
+  have ready := emitReady m d (updated l pos) mem saved pos i t k fst post.1 post.2.1 lo fits
+    space stack.2.1 stack.2.2
+  have a := chain (chain load res) ready
   have counter := Eq.trans (counterBefore mem pos fst k lo dst)
     (Eq.trans stack.1 (remainNat n (by omega)).1.symm)
-  have b := decrement m d l (emitMem mem pos fst k) saved (nextPos pos fst k) (i+1)
-    (BitVec.ofNat 32 (n+1)) (top (fetched mem i t k)) pages counter
-  have c := close m d l (decMem (emitMem mem pos fst k) (remain n)) saved
-    (nextPos pos fst k) (i+1) (remain n) (top (fetched mem i t k)) pages (by omega)
+  have b := decrement m d (updated l pos) (emitMem mem pos fst k) saved (nextPos pos fst k) (i+1)
+    (BitVec.ofNat 32 (n+1)) (top (fetched mem i t k)) post.1 counter
+  have c := close m d (updated l pos) (decMem (emitMem mem pos fst k) (remain n)) saved
+    (nextPos pos fst k) (i+1) (remain n) (top (fetched mem i t k)) post.1 (by omega)
     (kindAfter mem pos fst k (remain n) lo dst stack.2.1)
   refine chain (chain a b) c
 
@@ -894,7 +937,7 @@ def Finish (M : Module) (l : Layout) (mem : Mem) (pos : Word) (s : State) :=
   invoke M 5 [] (Resume.returned final n) 17 = Resume.done final 0 []
 
 theorem finish (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos : Word)
-    (t : Tail) (domain : Domain l) (room : Room l pos 0) :
+    (t : Tail) (domain : Domain l) (room : Room l pos 0) (here : pos.toNat+1 ≤ l.1*65536) :
     Finish (Resume.code m d) l mem pos (again l mem saved 0 pos (total l) t) := by
   have ⟨lo,high⟩ := room
   have valid := domain.2.2.2.2.1
@@ -937,32 +980,32 @@ theorem finish (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos : Wor
 -- Independent of how the concrete executions are proved. Each link requires
 -- actual execution from its predecessor, not just the existence of a matching
 -- state somewhere in memory. A fresh invocation is permitted only after yield.
-def Walk (M : Module) (l : Layout) : List Key → Bool → Word → State → Prop
-  | [], _, i, s => i = total l ∧ ∃ mem saved pos t,
+def Walk (M : Module) : Layout → List Key → Bool → Word → State → Prop
+  | l, [], _, i, s => i = total l ∧ ∃ mem saved pos t,
       s = again l mem saved 0 pos i t ∧ Finish M l mem pos s
-  | k :: ks, fst, i, s =>
+  | l, k :: ks, fst, i, s =>
     ∃ mem saved pos t,
       s = again l mem saved 1 pos i t ∧
       let r := remain ks.length
       let out := resultMem mem pos fst k r
       let p := resultPos pos fst k r
       let u := tailFor mem i t k r
-      Steps M (cost fst r) s (check l out saved (depth r) p (i+1) u) (logFor pos fst k r) ∧
+      Steps M (cost l pos fst r) s (check (updated l pos) out saved (depth r) p (i+1) u) (logFor pos fst k r) ∧
       Stable l mem out ∧
       Output l mem out pos fst k r ∧
-      ∃ nextState, boundary M l out saved (depth r) p (i+1) u nextState ∧
-        Walk M l ks false (i+1) nextState
+      ∃ nextState, boundary M (updated l pos) out saved (depth r) p (i+1) u nextState ∧
+        Walk M (updated l pos) ks false (i+1) nextState
 
 def Induction (M : Module) (l : Layout) (ks : List Key) : Prop :=
   ∀ (mem : Mem) (saved pos i : Word) (t : Tail) (fst : Bool),
-    Room l pos ks.length → i.toNat + ks.length = (total l).toNat →
+    Room l pos ks.length → pos.toNat+1 ≤ l.1*65536 → i.toNat + ks.length = (total l).toNat →
     Children mem i ks → holds mem 288 litTable →
     (0 < ks.length → Stack mem fst ks.length) →
     Walk M l ks fst i (again l mem saved (level ks) pos i t)
 
 theorem continueAt (M : Module) (l : Layout) (ks : List Key) (ih : Induction M l ks)
     (mem : Mem) (saved pos i : Word) (t : Tail) (s : State)
-    (room : Room l pos ks.length) (count : i.toNat + ks.length = (total l).toNat)
+    (room : Room l pos ks.length) (here : pos.toNat+1 ≤ l.1*65536) (count : i.toNat + ks.length = (total l).toNat)
     (tags : Children mem i ks) (tableOk : holds mem 288 litTable)
     (stack : 0 < ks.length → Stack mem false ks.length)
     (link : boundary M l mem saved (level ks) pos i t s) :
@@ -970,22 +1013,22 @@ theorem continueAt (M : Module) (l : Layout) (ks : List Key) (ih : Induction M l
   cases Decidable.em (pos.toNat - (base l).toNat < (chunk l).toNat) with
   | inl more =>
     simp only [boundary, ite_eq_left more] at link
-    refine link.1.symm ▸ ih mem saved pos i t false room count tags tableOk stack
+    refine link.1.symm ▸ ih mem saved pos i t false room here count tags tableOk stack
   | inr yieldNow =>
     simp only [boundary, ite_eq_right yieldNow] at link
     have fresh : Room l (base l) ks.length := by
       have ⟨low,high⟩ := room
       refine ⟨Nat.le_refl _, by omega⟩
-    refine link.1.symm ▸ ih mem i (base l) i zeroes false fresh count tags tableOk stack
+    refine link.1.symm ▸ ih mem i (base l) i zeroes false fresh (Nat.le_trans (Nat.add_le_add_right room.1 1) here) count tags tableOk stack
 
 theorem inductStep (m : Module) (d : Func) (l : Layout) (domain : Domain l)
-    (k : Key) (ks : List Key) (ih : Induction (Resume.code m d) l ks) :
+    (k : Key) (ks : List Key) (ih : ∀ v, Domain v → Induction (Resume.code m d) v ks) :
     Induction (Resume.code m d) l (k :: ks) := by
-  refine fun mem saved pos i t fst room count tags tableOk active => ?_
+  refine fun mem saved pos i t fst room here count tags tableOk active => ?_
   have ⟨_,_,bound,gap,_,positive⟩ := domain
   have ⟨value,rest⟩ := tags
   have stack := active (Nat.succ_pos _)
-  have a := child m d l mem saved pos i t k fst ks.length domain room count value stack
+  have a := child m d l mem saved pos i t k fst ks.length domain room here count value stack
   simp only [List.length_cons] at count
   have small : ks.length + 1 < 2^27 := by omega
   have inc := (index l i domain (by omega)).2.2
@@ -993,9 +1036,16 @@ theorem inductStep (m : Module) (d : Func) (l : Layout) (domain : Domain l)
   have ⟨dst,finish,_,space⟩ := positions l pos fst k (remain ks.length) ks.length room
   have endBound : (dest pos fst).toNat ≤ (nextPos pos fst k).toNat := by omega
   have same := stable l mem pos fst k (remain ks.length) room.1 dst endBound
-  have hi := space.2
-  have valid := domain.2.2.2.2.1
-  have ⟨s,link⟩ := cut m d l (resultMem mem pos fst k (remain ks.length)) saved
+  have budget := room.2
+  have ⟨post,high,_⟩ := updateBounds l pos domain (by omega)
+  have hereNext : (resultPos pos fst k (remain ks.length)).toNat+1 ≤ (updated l pos).1*65536 := by
+    have len := (ranges k).2
+    have one : (1 : Word).toNat = 1 := rfl
+    have stop := (positions l pos fst k (remain ks.length) ks.length room).2.2.1
+    cases Decidable.em (remain ks.length = 0) with
+    | inl z => simp only [resultPos,endPos,ite_eq_left z,BitVec.toNat_add,one]; omega
+    | inr nz => simp only [resultPos,endPos,ite_eq_right nz]; omega
+  have ⟨s,link⟩ := cut m d (updated l pos) (resultMem mem pos fst k (remain ks.length)) saved
     (depth (remain ks.length)) (resultPos pos fst k (remain ks.length)) (i+1)
     (tailFor mem i t k (remain ks.length)) space.1 positive (by omega)
   have lo : 65536 ≤ pos.toNat := Nat.le_trans (by omega : 65536 ≤ (base l).toNat) room.1
@@ -1004,17 +1054,18 @@ theorem inductStep (m : Module) (d : Func) (l : Layout) (domain : Domain l)
   have table := keepTable l mem _ domain same tableOk
   refine ⟨mem,saved,pos,t,rfl,a,same,outputBytes l mem pos fst k _ ks.length domain room tableOk,s,link,?_⟩
   simp only [depthNext ks small] at link
-  refine continueAt _ l ks ih _ saved _ (i+1) _ s space nextCount remaining table carry link
+  refine continueAt _ (updated l pos) ks (ih _ post) _ saved _ (i+1) _ s space hereNext nextCount remaining table carry link
 
 theorem traverse (m : Module) (d : Func) (l : Layout) (domain : Domain l) (ks : List Key) :
     Induction (Resume.actual m d) l ks := by
   simp only [Resume.binding]
-  refine List.rec (motive := Induction (Resume.code m d) l) ?_ (inductStep m d l domain) ks
-  refine fun mem saved pos i t fst room count _ _ _ => ?_
-  have eq : i = total l := BitVec.eq_of_toNat_eq count
+  refine List.rec (motive := fun xs => ∀ v, Domain v → Induction (Resume.code m d) v xs)
+    ?_ (fun k xs ih v dom => inductStep m d v dom k xs ih) ks l domain
+  refine fun v dom mem saved pos i t fst room here count _ _ _ => ?_
+  have eq : i = total v := BitVec.eq_of_toNat_eq count
   refine ⟨eq,mem,saved,pos,t,rfl,?_⟩
   simp only [eq]
-  refine finish m d l mem saved pos t domain room
+  refine finish m d v mem saved pos t dom room here
 
 -- Nonempty root: br $node bypasses the chunk test after '['.
 def arrayLocals (r : Word) : Tail := (65552,5,r,0,0,0)
@@ -1115,7 +1166,7 @@ theorem pushStable (l : Layout) (mem : Mem) (pos r : Word) (lo : (base l).toNat 
 theorem nonempty (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos r : Word) (ks : List Key)
     (domain : Domain l) (size : r.toNat = ks.length) (nz : r ≠ 0)
     (count : 1 + ks.length = (total l).toNat) (lo : (base l).toNat ≤ pos.toNat)
-    (room : pos.toNat + 1 + 14 * ks.length + 120 ≤ (cap l).toNat)
+    (room : pos.toNat + 1 + 14 * ks.length + 120 ≤ 2^32) (here : pos.toNat+2 ≤ (cap l).toNat)
     (src : Children mem 1 ks) (tableOk : holds mem 288 litTable) :
     let s := again l (pushed mem pos r) 0 1 (pos+1) 1 (top (arrayLocals r))
     Steps (Resume.actual m d) 46 (opening l mem pos r) s (pushLog pos) ∧
@@ -1144,7 +1195,7 @@ theorem nonempty (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos r : Word)
     simp only [pushed, decMem, writeBytes, ite_eq_right a, ite_eq_right b, ite_eq_left c, Nat.sub_self]
     refine rfl
   · have walk := traverse m d l domain ks (pushed mem pos r) 0 (pos+1) 1 (top (arrayLocals r))
-      true space len carried table (fun _ => stack)
+      true space (by simp only [BitVec.toNat_add,one]; omega) len carried table (fun _ => stack)
     simp only [levelOne] at walk
     refine walk
 
@@ -1198,7 +1249,9 @@ theorem empty (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos : Word)
     refine tableOk j hj
   have ih := traverse m d l domain []
   simp only [Resume.binding] at ih ⊢
-  have hi := space.2
+  have hi : (pos+2).toNat+1 ≤ l.1*65536 := by
+    simp only [BitVec.toNat_add,two]
+    omega
   have ⟨s,link⟩ := cut m d l (pairMem mem pos) 0 0 (pos+2) 1 (arrayLocals 0) space.1 positive (by omega)
   refine ⟨pair m d l mem pos (by omega),?_,?_,s,link,?_⟩
   · have inside : pos.toNat ≤ pos.toNat ∧ pos.toNat < pos.toNat+2 := by and_intros <;> omega
@@ -1208,7 +1261,7 @@ theorem empty (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos : Word)
     have diff : pos.toNat+1-pos.toNat = 1 := by omega
     simp only [pairMem,writeBytes,ite_eq_left inside,diff]
     refine rfl
-  · refine continueAt _ l [] ih _ 0 (pos+2) 1 (arrayLocals 0) s space
+  · refine continueAt _ l [] ih _ 0 (pos+2) 1 (arrayLocals 0) s space hi
       (congrArg BitVec.toNat count.symm) True.intro table (fun h => False.elim (Nat.lt_irrefl 0 h)) link
 
 end Flat
