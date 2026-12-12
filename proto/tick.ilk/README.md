@@ -164,7 +164,7 @@ errors and zero; the parser receives 1–4096 bytes in the full X register copie
 regenerates the Lean proof. Each row checks the fetched instruction and proves that every successor establishes
 its own assertion. The induction covers all 187 words, including both edges of conditional branches.
 The generators are outside the trusted base. [loop_mutant.py](laws/loop_mutant.py) regenerates the decode
-for changes to the close path, unsigned fd guard and ADD data address.
+for changes to the close path, unsigned fd guard, ADD data address and x24 increment.
 
 ### Open clients and occupied slots
 
@@ -184,6 +184,23 @@ has one extra place:
 | 256–261 | Its mode word is installed; x24 still needs the increment. |
 | 220–221, 321 | The kernel released the fd; the slot and x24 still include it. |
 | 222, 322 | The slot is clear; x24 still needs the decrement. |
+
+`liveBalance` proves the table above, x24 ≤ 43000 and `AtMostN 43000` (≤ 43001 open clients
+on every trace prefix). `excessClose` sharpens the latter: **at any reachable syscall with more
+than 43000 clients**, the instruction is word 268 and the request closes the extra fd, whose
+mode is still zero. This is a safety property; no scheduling or eventual-return assumption.
+
+`countLive` proves every live fd is below x25 at word 284. Every first return of the count body
+writes the number of open generations whose mode is 2, bounded by x24. The remaining step to
+`tickCount` is [relating mode 2 to the trace's serving predicate](../../.tasks/task-tick-loop-serving.md).
+
+These results use `vacantStart` (`ready`, x24 zero and zero mode words below 43064), distinct
+setup descriptors and `prefixRun` from those descriptors. Initial watches are arbitrary. The
+[state proof generator](laws/loop_state.py) checks the current mode before treating an event as
+live; a stale event does not establish membership. `kernelOk` follows from the run. The syscall
+contract below supplies fd freshness and the bound on successful accepts.
+
+### Trace and syscall assumptions
 
 `Wire` classifies the request bytes read before the connection's first send. At `e9dfe97` it used the final
 verdict, which forbade an already-sent header after a later byte made the connection `drop`. The checked

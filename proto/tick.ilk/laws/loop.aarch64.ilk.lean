@@ -592,3 +592,26 @@ def liveBalance : Prop :=
     prefixRun ep n (ls ++ [ep, tm]) ws s tr t →
     (t.getX 24#5).toNat ≤ 43000 ∧ AtMostN 43000 ls ep tm tr ∧
     ∀ i, 137 ≤ i → i < 324 → t.pc = pcAt i → balance i t (clients ls ep tm tr)
+
+-- This counts mode 2 among the trace's live generations. Identifying those
+-- generations with Tick.served additionally needs the parser/send invariant.
+def modeClients (s : State) (cs : List Nat) : List Nat :=
+  cs.filter (fun f => (s.wordAt (268443648 + 16*f)).toNat == 2)
+
+def countLive : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t → t.pc = pcAt 284 →
+    let cs := clients ls ep tm tr
+    (∀ f, f ∈ cs → f < (t.xn 25).toNat) ∧
+    (modeClients t cs).length ≤ (t.xn 24).toNat ∧
+    completes t 284 441 Cell.TickLoopAarch64.slotsBody fun u _ =>
+      (u.wordAt 268436480).toNat = (modeClients t cs).length
+
+-- The cap+1 allowance is only for the overflow close. An excess client
+-- cannot be enrolled, and no intervening syscall may target another fd.
+def excessClose : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t → atTrap t →
+    43000 < (clients ls ep tm tr).length →
+    ∃ f old, clients ls ep tm tr = f :: old ∧ f ∉ old ∧ slotMode t.mem f = 0 ∧
+      (t.xn 24).toNat = 43000 ∧ t.pc = pcAt 268 ∧ request t = .close f

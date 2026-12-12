@@ -160,7 +160,9 @@ def advance(i, j, jump=False):
             yield "  refine Nat.lt_of_not_ge h"
 
 
-def execute(i, w, d, book=False):
+def execute(i, w, d, *, book_edge=None):
+    """Decode once for both inductions; the caller proves the fall-through edge."""
+    book = book_edge is not None
     op = d.split()[0][1:]
     yield f"  have f : fetch loopEnv s.pc = some {w:#x} := by simp only [pc]; decide +kernel"
     row = "bookCPU" if book else "normalRow"
@@ -202,23 +204,22 @@ def execute(i, w, d, book=False):
         if op == "bCond":
             yield "  split at h"
             yield "  · cases h"
-            yield from edge(i, target, True, book, "    ")
+            yield from edge(i, target, book_edge, "    ")
             if i in (146, 150, 161, 178, 292):
                 yield f"  have untaken : ¬ conditionHolds {w % 16}#4 s.nzcv = true := ‹_›"
         else:
             yield "  cases h"
-            yield from edge(i, target, True, book, "  ")
+            yield from edge(i, target, book_edge, "  ")
             return
     yield "  cases h"
 
 
-def edge(i, j, jump, book, indent):
-    if book:
-        from loop_state import advance_book
-        yield from (indent + line for line in advance_book(i, j, jump))
+def edge(i, j, book_edge, indent):
+    if book_edge:
+        yield from (indent + line for line in book_edge(i, j, True))
     else:
         yield indent + "refine ⟨True.intro, ?_⟩"
-        yield from (indent + line for line in advance(i, j, jump))
+        yield from (indent + line for line in advance(i, j, True))
 
 
 def cpu(i, w, d):
@@ -241,6 +242,13 @@ def cpu(i, w, d):
     yield from ("  " + line for line in advance(i, i+1))
 
 
+def pages(names):
+    # Two short lookups avoid a deep kernel reduction at the later PCs.
+    yield "  let k := i - 137"
+    chunks = ["[" + ", ".join(names[j:j+16]) + "]" for j in range(0, len(names), 16)]
+    yield "  let page := [" + ",\n    ".join(chunks) + "].getD (k / 16) []"
+
+
 def index(words, decode):
     sites = range(137, 324)
     shapes = {}
@@ -252,10 +260,7 @@ def index(words, decode):
             yield f"def need{i} (s : State) : Prop := {f}"
         names.append(shapes[f])
     yield "\ndef grid (i : Nat) : State → Prop :="
-    # Two short lookups avoid a deep kernel reduction at the later PCs.
-    yield "  let k := i - 137"
-    chunks = ["[" + ", ".join(names[j:j+16]) + "]" for j in range(0, len(names), 16)]
-    yield "  let page := [" + ",\n    ".join(chunks) + "].getD (k / 16) []"
+    yield from pages(names)
     yield "  page.getD (k % 16) (fun _ => False)"
     for i in sites:
         f = " ∧ ".join(facts(i).values()) or "True"

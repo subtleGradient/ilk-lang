@@ -228,6 +228,7 @@ def proof(words):
                     "    refine ⟨_, rfl⟩"])
     out.extend(loop_index.index(words, a64_insts.decode))
     out.extend(loop_state.generate(words, a64_insts.decode))
+    out.extend(loop_state.excess())
     out.append("")
     return "\n".join(out)
 
