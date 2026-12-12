@@ -1003,3 +1003,137 @@ def nextWaitBound : Prop :=
     waitWithin ep waitCeiling fs ws s ∧
     (atWait ep s → ∀ ev t, svc fs ws s ev t →
       waitWithin ep waitCeiling (stepOpen fs ev) (watchAfter ep ws ev) t)
+
+-- Process entry. The extractor checks the three program headers and every
+-- byte of the shipped file. Fetch and data use the same word lists.
+def imageWord (i : Nat) : BitVec 32 :=
+  if i < 137 then Cell.TickLoopAarch64.entryWords.getD i 0
+  else if i < 324 then Cell.TickLoopAarch64.words.getD (i-137) 0
+  else if i < 327 then Cell.TickLoopAarch64.failureWords.getD (i-324) 0
+  else if i < 400 then Cell.TickLoopAarch64.parseBody.getD (i-327) 0
+  else if i < 441 then Cell.TickLoopAarch64.renderBody.getD (i-400) 0
+  else if i < 455 then Cell.TickLoopAarch64.slotsBody.getD (i-441) 0
+  else Cell.TickLoopAarch64.dataWords.getD (i-455) 0
+
+def loadByte (a : Nat) : BitVec 8 :=
+  let i := a - 0x4000e8
+  (imageWord (i/4)).extractLsb' (8 * (i%4)) 8
+
+def loadedMem (rest : Mem) : Mem := fun p =>
+  if 0x4000e8 ≤ p.toNat ∧ p.toNat < 0x400a30 then loadByte p.toNat
+  else if 268435456 ≤ p.toNat ∧ p.toNat < 269496320 then 0 else rest p
+
+def processEntry (s : State) : Prop :=
+  s.pc = pcAt 0 ∧ 269496320 ≤ s.sp.toNat ∧ ∃ rest, s.mem = loadedMem rest
+
+def bootData (s : State) : Prop :=
+  parseImage s ∧ renderImage s ∧ payload s 0x400804 449 = Tick.head ∧
+  payload s 0x4009c8 101 = notFoundResponse ∧ ∀ f, f < 43064 → slotMode s.mem f = 0
+
+def loaderBound : Prop :=
+  (∃ s, processEntry s) ∧ ∀ s, processEntry s → bootData s
+
+-- Successful Linux ABI script: number, integer args, arena input offset
+-- and little-endian u32s, return. Standard descriptors 0..2 occupied,
+-- no other inherited fds; new descriptors use the lowest free number.
+def bootListeners : List Nat := [3,4,5,6,7,8,9,10]
+
+def socketPlan (f : Nat) : List (Nat × List Nat × Nat × List Nat × Nat) :=
+  let port := 8080 + (f-3)
+  [(198,[2,526337,0],0,[],f),
+   (208,[f,1,2,268436624,4],1168,[1],0),
+   (208,[f,1,7,268436628,4],1172,[4096],0),
+   (200,[f,268436608,16],1152,[2 + 65536 * (port/256 + 256*(port%256)),0,0,0],0),
+   (201,[f,4096],0,[],0)]
+
+def watchPlan (f : Nat) : Nat × List Nat × Nat × List Nat × Nat :=
+  (21,[11,1,f,268436688],1232,[1,0,f,0],0)
+
+def bootPlan (ns : Nat) : List (Nat × List Nat × Nat × List Nat × Nat) :=
+  let delay := 1001000000 - ns
+  [(261,[0,7,268436640,0],1184,[43064,0,43064,0],0)] ++
+  bootListeners.flatMap socketPlan ++
+  [(20,[524288],0,[],11),(85,[1,526336],0,[],12),(113,[0,268436496],0,[],0),
+   (86,[12,0,268436656,0],1200,[1,0,0,0,if delay < 1000000000 then 0 else 1,0,
+     if delay < 1000000000 then delay else delay - 1000000000,0],0)] ++
+  (12 :: bootListeners).map watchPlan
+
+def bootCall (ns k : Nat) := (bootPlan ns)[k]?.getD (0,[],0,[],0)
+
+def argWords (s : State) (n : Nat) : List Nat :=
+  (List.range n).map fun i => (s.xn i).toNat
+
+def inputWords (s : State) (off n : Nat) : List Nat :=
+  (List.range n).map fun i => (read32 s.mem (BitVec.ofNat 64 (268435456 + off + 4*i))).toNat
+
+def bootABI (ns k : Nat) (s : State) : Prop :=
+  let (nr,args,off,buf,_) := bootCall ns k
+  k < (bootPlan ns).length ∧ (s.getX 8).toNat = nr ∧ argWords s args.length = args ∧
+    off + 4*buf.length ≤ 1248 ∧ inputWords s off buf.length = buf
+
+def putPair (m : Mem) (p v : BitVec 64) :=
+  write32 (write32 m p (v.setWidth 32)) (p+4) (v.extractLsb' 32 32)
+
+def bootClock (m : Mem) (sec ns : BitVec 64) :=
+  putPair (putPair m 268436496#64 sec) 268436504#64 ns
+
+def bootReturn (sec ns : BitVec 64) (k : Nat) (s : State) :=
+  let c := bootCall ns.toNat k
+  resume s (BitVec.ofNat 64 c.2.2.2.2) (if c.1 = 113 then bootClock s.mem sec ns else s.mem)
+
+def bootAccess : Option Access → Prop
+  | none => True
+  | some a => 268436496 ≤ a.addr.toNat ∧ a.addr.toNat + a.bytes ≤ 268436704
+
+def bootCPU (s t : State) : Prop :=
+  ∃ i w a, (i < 137 ∨ 324 ≤ i ∧ i < 326) ∧ s.pc = pcAt i ∧ imageWord i = w ∧
+    setupExec w s = .ok (t,a) ∧ bootAccess a
+
+def bootTrap (s : State) : Prop :=
+  ∃ i, i < 137 ∧ s.pc = pcAt i ∧ imageWord i = 0xd4000001
+
+-- Failure means reaching exit_group(1), never an invented return.
+def bootFailure (s : State) : Prop :=
+  ∃ u v t, bootCPU s u ∧ u.pc = pcAt 324 ∧ bootCPU u v ∧ bootCPU v t ∧
+    t.pc = pcAt 326 ∧ imageWord 326 = 0xd4000001 ∧ t.getX 8 = 94 ∧ t.getX 0 = 1
+
+def bootOpened (ns k : Nat) : List Nat :=
+  ((bootPlan ns).take k).filterMap fun c =>
+    if [198,20,85].contains c.1 then some c.2.2.2.2 else none
+
+def bootWatches (ns k : Nat) : List Nat :=
+  ((bootPlan ns).take k).filterMap fun c => if c.1 = 21 then c.2.1[2]? else none
+
+-- The success spine is mandatory at every call, as is every error branch
+-- except for the K-clock assumption. Fuel counts the actual transitions.
+def bootTree (sec ns : BitVec 64) : Nat → Nat → State → Prop
+  | 0, k, s => k = (bootPlan ns.toNat).length ∧
+      bootOpened ns.toNat k = bootListeners ++ [11,12] ∧
+      bootWatches ns.toNat k = 12 :: bootListeners ∧ traceStart bootListeners 11 12 s
+  | n+1, k, s =>
+    (∃ t, bootCPU s t ∧ bootTree sec ns n k t) ∨
+    (bootTrap s ∧ bootABI ns.toNat k s ∧
+      ((bootCall ns.toNat k).1 ≠ 113 → ∀ err : BitVec 64, err.getLsbD 63 = true →
+        bootFailure (resume s err s.mem)) ∧
+      bootTree sec ns n (k+1) (bootReturn sec ns k s))
+
+def setupBound : Prop :=
+  loaderBound ∧ ∀ s, processEntry s → ∀ sec ns : BitVec 64, ns.toNat < 1000000000 →
+    ∃ fuel, fuel ≤ 600 ∧ bootTree sec ns fuel 0 s
+
+-- Project the successful execution and a concrete prlimit failure from
+-- the same process entry. Use the resulting fd lists for the loop.
+def bootRun (sec ns : BitVec 64) : Nat → Nat → State → State → Prop
+  | 0, k, s, o => k = 54 ∧ o = s
+  | n+1, k, s, o =>
+    (∃ t, bootCPU s t ∧ bootRun sec ns n k t o) ∨
+    (bootTrap s ∧ bootABI ns.toNat k s ∧ bootRun sec ns n (k+1) (bootReturn sec ns k s) o)
+
+def denied : Nat → State → Prop
+  | 0, s => bootTrap s ∧ bootABI 0 0 s ∧ bootFailure (resume s 0xffffffffffffffff s.mem)
+  | n+1, s => ∃ t, bootCPU s t ∧ denied n t
+
+def setupWitness : Prop :=
+  ∃ s n o, processEntry s ∧ bootRun 0 0 n 0 s o ∧ traceStart bootListeners 11 12 o ∧
+    (∃ j, denied j s) ∧
+    ∀ k, ∃ tr t, prefixRun 11 k (bootOpened 0 54) (bootWatches 0 54) o tr t

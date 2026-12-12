@@ -21,7 +21,7 @@ passing. Exit 0 only with zero mismatches and full coverage.
 With `--shard I N` only the encodings whose index in the table is I modulo N are expected in the stream
 (a64native --shard I N), and only those rows are reported.
 -/
-import IlkLean.A64.Sem
+import IlkLean.A64.Setup
 
 open IlkLean.A64
 
@@ -99,13 +99,14 @@ def decodeId (w : BitVec 32) : Option String :=
 -- Run one record through the model; the list of differences (empty: the model agrees with the hardware).
 def check (id : String) (word : BitVec 32) (hwFault : Bool) (pc buf nextpc : BitVec 64) (pre post : Img) : List String := Id.run do
   let mut d : List String := []
-  match decodeId word with
+  let extra := setupExtra.contains word
+  match (if extra then some ("word" ++ toString word.toNat) else decodeId word) with
   | some i => if i != id then d := s!"decode: the word is {i}, the generator said {id}" :: d
   | none => d := "decode: no table entry matches" :: d
   let inst := decode word
   let s := pre.toState buf pc
   let env : Env := { base := pc, code := [word], allow := allowAll }
-  match step env s with
+  match (if extra then setupExec word s else step env s) with
   | .error f =>
     let what := match f with
       | .fetch _ => "fetch" | .unsupported _ _ => "unsupported" | .reserved _ => "reserved"
@@ -145,7 +146,13 @@ def check (id : String) (word : BitVec 32) (hwFault : Bool) (pc buf nextpc : Bit
       if s'.mem (buf - BitVec.ofNat 64 (j + 1)) != 0 || s'.mem (buf + BitVec.ofNat 64 (256 + j)) != 0 then
         d := s!"mem: model wrote outside the sandbox (byte {j} away)" :: d
     -- the access log
-    match expectAcc inst, acc with
+    let expected := if !extra then expectAcc inst else
+      match word.toNat >>> 22 with
+      | 0x2e4 => some (true,4)
+      | 0x3e4 => some (true,8)
+      | 0x3e5 => some (false,8)
+      | _ => none
+    match expected, acc with
     | none, none => pure ()
     | some (st, n), some a =>
       if a.store != st || a.bytes != n then d := s!"access: model reports store={a.store} bytes={a.bytes}, class says store={st} bytes={n}" :: d
@@ -187,6 +194,7 @@ partial def loop (h : IO.FS.Stream) (ids : Array String) (counts : Array Counts)
 def main (args : List String) : IO UInt32 := do
   let mut minRandom := 100000
   let mut partial_ := false
+  let mut setup := false
   let mut show_ := 5
   let mut shard := 0
   let mut nshard := 1
@@ -196,6 +204,7 @@ def main (args : List String) : IO UInt32 := do
     | "--min-random" :: n :: t => minRandom := n.toNat!; rest := t
     | "--show" :: n :: t => show_ := n.toNat!; rest := t
     | "--partial" :: t => partial_ := true; rest := t
+    | "--setup" :: t => setup := true; rest := t
     | "--shard" :: i :: k :: t => shard := i.toNat!; nshard := k.toNat!; rest := t
     | a :: _ => throw (IO.userError s!"unknown argument {a}")
     | [] => pure ()
@@ -230,12 +239,13 @@ def main (args : List String) : IO UInt32 := do
       fail := true
   -- every encoding of the library's table was in the stream
   if !partial_ then
-    for e in encodings do
-      if !ids.contains e.id then
-        IO.println s!"  FAIL {e.id} is in the model's table and not in the stream"
+    let expected := if setup then setupExtra.map (fun w => "word" ++ toString w.toNat) else encodings.map (·.id)
+    for id in expected do
+      if !ids.contains id then
+        IO.println s!"  FAIL {id} is in the model's table and not in the stream"
         fail := true
     for id in ids do
-      if !(encodings.any (fun e => e.id == id)) then
+      if !expected.contains id then
         IO.println s!"  FAIL {id} is in the stream and not in the model's table"
         fail := true
   IO.println s!"SUMMARY {nrep} {totalCases} {totalBad} {if fail then 1 else 0}"

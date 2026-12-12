@@ -493,3 +493,26 @@ shift is 0 whatever S is). `tick:slots` needed nothing new.
   arithmetic would prove a different listing.
 - **Removal trigger:** any disagreement outside the spec's allowed results or loss of the last use.
 - **Axioms reported:** definitions only; no new axiom. **Supersedes:** none.
+
+## A-0017 2026-12-12 admit isa `setupExec` exact AArch64 words (lib)
+
+- **Tier:** single, GPT-6.3 Astra on `lane/tick-prove-loop`. **Review:** none.
+- **Hardware diff test:** `tools/ilk-remote --lane tick-history --no-merge cake -- ilk/lean/difftest/run.sh --setup`,
+  job `sh_26c10f26b001BR1Q6Gx1xsi2OQ`, cake M4, 2026-12-12. All 31 distinct
+  [setup words](IlkLean/A64/Setup.lean), 2,048 edge and 100,000 random states each:
+  **3,163,488 cases, zero mismatches**. The [comparator](difftest/A64Diff.lean)
+  checks the PC, registers, memory and access class against the native stream.
+- **Need:** [tick ELF setup](../../.tasks/task-tick-setup-proof.md), `setupBound`.
+  **Pain:** the existing decoder faults on 31 distinct non-SVC words before L5.
+  CBNZ X and TBNZ #63 check errors; STR W/X and LDR X use unsigned offsets;
+  MOVK, ORR immediate and SUB shifted register form flags and the timer delay.
+- **Fear:** additional trusted ISA semantics, including store width, zero register,
+  branch displacement and MOVK lane. One hardware implementation; no claim about
+  other immediates, SP bases, or other words of these families. The general cell
+  decoder and `step` are unchanged. Only `setupExec` consults `[isa].setup_words`.
+- **Cheaper alternative tried:** the general decoder returned `unsupported`;
+  rewriting the program to use register offsets would change the ELF. The separate
+  exact-word table avoids extending the decoder for unrelated cells.
+- **Removal trigger:** any hardware disagreement or loss of the last use. Replace
+  individual entries when covered by a general admission.
+- **Axioms reported:** definitions only; no new axiom. **Supersedes:** none.

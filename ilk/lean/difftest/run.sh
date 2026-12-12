@@ -16,6 +16,9 @@ cd "$(dirname "$0")"
 export PATH="$HOME/.elan/bin:$PATH"
 [ "$(uname -sm)" = "Darwin arm64" ] || { echo "run.sh: this test executes instructions natively and needs macOS on AArch64 (cake)"; exit 2; }
 n=100000; partial=""
+table=../test/encodings.txt
+setup=""
+if [ "${1:-}" = --setup ]; then table=setup; setup=--setup; shift; fi
 for ((i = 1; i <= $#; i++)); do
   a="${!i}"
   if [ "$a" = "-n" ]; then j=$((i + 1)); n="${!j}"; fi
@@ -29,8 +32,8 @@ lake build a64diff
 pids=()
 for ((s = 0; s < jobs_n; s++)); do
   ( set -o pipefail
-    build/a64native --shard "$s" "$jobs_n" "$@" ../test/encodings.txt 2> "build/native.$s.err" |
-      .lake/build/bin/a64diff --min-random "$n" $partial --shard "$s" "$jobs_n" > "build/out.$s" 2> "build/diff.$s.err" ) &
+    build/a64native --shard "$s" "$jobs_n" "$@" "$table" 2> "build/native.$s.err" |
+      .lake/build/bin/a64diff --min-random "$n" $partial $setup --shard "$s" "$jobs_n" > "build/out.$s" 2> "build/diff.$s.err" ) &
   pids+=($!)
 done
 rc=0
@@ -42,4 +45,4 @@ read -r encs cases bad failed < <(cat build/out.* | awk '/^SUMMARY/ {e+=$2; c+=$
 echo "$encs encodings, $cases cases, $bad mismatching"
 if [ "$rc" != 0 ] || [ "$failed" != 0 ]; then echo "A64 DIFFTEST FAIL"; exit 1; fi
 if [ -n "$partial" ]; then echo "A64 DIFFTEST PARTIAL: zero mismatches, but not every encoding or the full case count ran"; exit 0; fi
-echo "A64 DIFFTEST PASS: every encoding in the model's table, edge set and >= $n random cases each, zero mismatches"
+echo "A64 DIFFTEST PASS: every entry in $table, edge set and >= $n random cases each, zero mismatches"

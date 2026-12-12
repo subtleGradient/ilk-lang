@@ -8,6 +8,7 @@ since A-0013 also renegade, a Cortex-A53 running Linux ("A second machine" below
 ```sh
 tools/ilk-remote cake -- ilk/lean/difftest/run.sh      # 10 to 20 minutes; add --detach for a run that survives SSH
 tools/ilk-remote cake -- ilk/lean/difftest/fmul.sh     # FMUL's products in bulk, about 40 s (below)
+tools/ilk-remote cake -- ilk/lean/difftest/run.sh --setup  # separate exact-word table
 ```
 
 Options: `-n N` random cases per encoding (default 100000), `-s SEED`, `--only ENCODING_ID`, `--no-edge`, and
@@ -15,6 +16,11 @@ Options: `-n N` random cases per encoding (default 100000), `-s SEED`, `--only E
 and at least `-n` random cases with **zero mismatches**; `--only` and `--no-edge` print `PARTIAL`, never `PASS`.
 So an instruction added to the model's table without a generator in `a64native.c` stops the run (the harness
 refuses an encoding it has no generator for), and one that is in the stream but not in the table fails too.
+
+`--setup` selects the separate [setupExec](../IlkLean/A64/Setup.lean) word table.
+Each entry fixes all 32 bits. The edge cases move the effective address through
+every fitting sandbox offset, or cycle branch inputs through the integer edge pool.
+The comparator checks table coverage independently of the general decoder.
 
 ## What it does
 

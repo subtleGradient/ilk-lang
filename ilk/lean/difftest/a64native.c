@@ -203,7 +203,7 @@ enum Kind {
   K_ADDIMM, K_SUBSIMMW, K_UBFM, K_ANDIMM, K_ADDEXT, K_SUBEXT, K_ADDSH, K_SUBSSH, K_ORRSH, K_MOVZ32, K_MOVZ64,
   K_MOVN32, K_MADD, K_CSINVW, K_BCOND, K_B, K_RET, K_LDRW, K_STRW, K_DUP, K_MOVI, K_INS, K_ORRV, K_ANDV, K_BICV,
   K_LD1, K_ST1, K_CMEQZ, K_CMGEZ, K_CMEQ, K_CMGE, K_SUBV, K_ADDV, K_ABS, K_FMUL, K_LD1X4, K_LD1X4P, K_ST1X4P,
-  K_ADR, K_UDIV, K_MSUB, K_LDRB, K_STRB
+  K_ADR, K_UDIV, K_MSUB, K_LDRB, K_STRB, K_SETUP
 };
 /* gpr: which of the fields are general-purpose register numbers (so they must avoid x18) */
 enum { D = 1, N = 2, M = 4, A = 8 };
@@ -337,6 +337,7 @@ static const uint16_t imm16list[16] = {0, 1, 2, 0x7fff, 0x8000, 0x8001, 0xffff, 
 static void edge_size(enum Kind k, uint64_t *ne, uint64_t *reps) {
   switch (k) {
   case K_ADDIMM: case K_SUBSIMMW: *ne = 8192; *reps = 2; break;
+  case K_SETUP: *ne = 256; *reps = 8; break;
   case K_UBFM: *ne = 4096; *reps = 2; break;
   case K_ANDIMM: *ne = 8192; *reps = 2; break;
   case K_ADDEXT: case K_SUBEXT: *ne = 5; *reps = 64; break;
@@ -439,6 +440,17 @@ static int gen_case(const Enc *e, Rng *r, int edge, uint64_t idx, Case *c) {
   if (m->gpr & A && getf(w, 10, 5) == 18) w = setf(w, 10, 5, nonx18(r));
 
   switch (m->kind) {
+  case K_SETUP: {
+    uint32_t op = w >> 24;
+    if (op == 0xb9 || op == 0xf9) {
+      unsigned bytes = op == 0xb9 ? 4 : 8;
+      unsigned off = (edge ? combo : rng(r)) % (257 - bytes);
+      c->pre.x[27] = c->buf + off - bytes * getf(w, 10, 12);
+    } else if (edge && (op == 0xb5 || op == 0xb7)) {
+      c->pre.x[w & 31] = divpool[idx % NDIV];
+    }
+    break;
+  }
   case K_ADDIMM: case K_SUBSIMMW:
     if (edge) w = setf(setf(w, 22, 1, combo >> 12), 10, 12, combo & 0xfff);
     else if (below(r, 4) == 0) { static const uint16_t s[5] = {0, 1, 0xfff, 0x800, 0x7ff}; w = setf(w, 10, 12, s[below(r, 5)]); }
@@ -762,6 +774,23 @@ int main(int argc, char **argv) {
   }
   if (bulk) return fmul_bulk(bulk, seed, g_fpcr_all >= 0 ? (uint64_t)g_fpcr_all : 0);
   if (!file) { fprintf(stderr, "usage: a64native [-n RANDOM_CASES] [-s SEED] [--only ID] [--no-edge] [--fpcr V] [--shard I N] encodings.txt | a64native --fmul N [--fpcr V] [-s SEED]\n"); return 2; }
+  if (!strcmp(file, "setup")) {
+    static const Meta setup = {"setup", K_SETUP, 0};
+    static const uint32_t words[] = {
+      0xf9025369, 0xf9025769, 0xb5002700, 0xb9049369, 0xb9049769,
+      0xb26d0129, 0xb9049b69, 0xb26d0021, 0xb7f82520, 0xb500005c,
+      0xb5002380, 0xb5002280, 0xb9048369, 0xb50020c0, 0xb5002020,
+      0xb7f81f40, 0xb7f81e60, 0xf9420f6a, 0xf2a77349, 0xf2a001eb,
+      0xcb0a012a, 0xcb09014a, 0xf9025b6d, 0xf9025f7f, 0xf902636c,
+      0xf902676a, 0xb5001ac0, 0xb904d369, 0xf9026f62, 0xb5001980,
+      0xb5001860
+    };
+    for (size_t k = 0; k < sizeof words / sizeof *words; k++) {
+      Enc *e = &encs[nenc++];
+      snprintf(e->id, sizeof e->id, "word%u", words[k]);
+      e->mask = UINT32_MAX; e->value = words[k]; e->meta = &setup;
+    }
+  } else {
   FILE *f = fopen(file, "r");
   if (!f) { perror(file); return 2; }
   char line[256];
@@ -773,6 +802,7 @@ int main(int argc, char **argv) {
     nenc++;
   }
   fclose(f);
+  }
 
   ctx = aligned_alloc(4096, 4096);
   memset(ctx, 0, 4096);

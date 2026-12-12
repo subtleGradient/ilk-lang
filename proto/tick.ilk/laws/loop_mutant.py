@@ -1,4 +1,4 @@
-"""Regress client handling, live count, the renderer input and the tick scan.
+"""Regress the loaded response, client handling, live count, renderer input and tick scan.
 
 Run on a proof host. Regenerate the instruction lemmas too; the expected failure
 must be in the affected obligations, not stale instruction words.
@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "ilk/lean/test"))
 import bias_mutants
 
 
-def check():
+def check(site_only=None):
     words, sha = loop_words.extract()
     cell = loop_words.term(words, sha)
     if cell != prove.cell_hook(PKG, "loop", "aarch64"):
@@ -46,21 +46,34 @@ def check():
         (298, 0x54000140, 0x54ffff20, {"line298", "sweep298"}),
         # Entry is reachable even with the replacement: no prior edge required.
         (137, 0xaa1303e0, 0x14000000, {"waitArgs_proof", "descent137"}),
+        # HTTP -> ITTP in the image, leaving the independently specified head alone.
+        (455, 0x50545448, 0x50545449, {"loadHead"}),
     ]
+    if site_only is not None:
+        cases = [case for case in cases if case[0] == site_only]
+        if not cases:
+            raise ValueError(f"no mutant at word {site_only}")
     for site, old, new, expected in cases:
         with tempfile.TemporaryDirectory() as tmp:
             code = words.copy()
-            if site is not None:
-                if code[site-137] != old:
-                    raise ValueError(f"mutant site {site} moved")
-                code[site-137] = new
+            if site == 455:
+                before, data = cell.split("def dataWords")
+                if not data.split("[", 1)[1].strip().startswith(f"{old:#x},"):
+                    raise ValueError("response literal moved")
+                replacement = before + "def dataWords" + data.replace(f"{old:#x}", f"{new:#x}", 1)
+            else:
+                if site is not None:
+                    if code[site-137] != old:
+                        raise ValueError(f"mutant site {site} moved")
+                    code[site-137] = new
+                replacement = loop_words.term(code, sha)
             src = Path(tmp) / loop_blocks.PROOF.name
             proof = prefix + loop_blocks.proof(code)
             src.write_text(proof)
             text, segs, _ = prove.generate(PKG, "loop", "aarch64", src)
             if text.count(cell) != 1:
                 raise ValueError("missing program input")
-            text = text.replace(cell, loop_words.term(code, sha))
+            text = text.replace(cell, replacement)
             rc, errors = bias_mutants.lean_errors(lake, text, segs, Path(tmp), "loop")
             where = {bias_mutants.theorem_at(proof, n) if f == src.name else f for f, n in errors}
             if site is None:
@@ -75,4 +88,4 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    check(int(sys.argv[1]) if len(sys.argv) == 2 else None)

@@ -49,6 +49,15 @@ allowed = [
 ]
 
 [isa]                                  # AArch64 encodings the model may decode, by Arm's encoding id (lib)
+setup_words = [                        # A-0017 exact additions for setupExec only
+  0xf9025369, 0xf9025769, 0xb5002700, 0xb9049369, 0xb9049769,
+  0xb26d0129, 0xb9049b69, 0xb26d0021, 0xb7f82520, 0xb500005c,
+  0xb5002380, 0xb5002280, 0xb9048369, 0xb50020c0, 0xb5002020,
+  0xb7f81f40, 0xb7f81e60, 0xf9420f6a, 0xf2a77349, 0xf2a001eb,
+  0xcb0a012a, 0xcb09014a, 0xf9025b6d, 0xf9025f7f, 0xf902636c,
+  0xf902676a, 0xb5001ac0, 0xb904d369, 0xf9026f62, 0xb5001980,
+  0xb5001860,
+]
 # Ids, not mnemonics: a mnemonic is assembler syntax (`mov` is six encodings here). The decoder's table in
 # IlkLean/A64/Decode.lean must equal this list (ilk/test_ilk.py), and each id passes difftest/ on hardware.
 allowed = [
