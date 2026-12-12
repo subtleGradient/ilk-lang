@@ -84,6 +84,7 @@ def script(masks_by_t):
     """razors2d.PLANT: the run's voids follow a script in time; the medium itself stays at rest and unbroken (law A)"""
     def plant(run):
         run.void_mask = lambda: masks_by_t(run.t, run.N)
+        run.vacuum_mask = lambda: masks_by_t(run.t, run.N)                                 # both readings see the script
     return plant
 
 
@@ -105,15 +106,16 @@ def work(masks_by_t, step_hook=None, N=32):
 MK = dict(min_void_cells=4, resolved_cells=4.0, calm_frac=1e-3, calm_margin=2, outlive_tau=10.0, horizon=100.0, everywhere=0.5, samples=200, books_gain=0.01)
 E = np.zeros((N, N), bool)
 r = work(lambda t, n: E if t == 0 else (disk(n, 8, 8, 5) if t < 5 else disk(n, 24, 24, 5)))          # R = 5 cells of 0.25: tau_R = 1.77, window 17.7
-note("razors2d: a void replaced at t = 5 by another elsewhere does not outlive", r["outlived"] is False and r["calm"] is not None and not r["censored"],
-     calm=r["calm"], died=r["died"], reopened=r["reopened"])
+o = r["E3"]["P0"]
+note("razors2d: a void replaced at t = 5 by another elsewhere does not outlive (both readings)", all(r["E3"][k]["outlived"] is False for k in Z.READINGS)
+     and o["calm"] is not None and not o["censored"], calm=o["calm"], died=o["died"], reopened=o["reopened"])
 r = work(lambda t, n: E if t == 0 else disk(n, 8, 8, 5))
-note("razors2d: the same void throughout outlives", r["outlived"] is True and r["exact"] is True)
+note("razors2d: the same void throughout outlives", all(r["E3"][k]["outlived"] is True for k in Z.READINGS) and r["exact"] is True)
 r = work(lambda t, n: E if t < 95 else disk(n, 8, 8, 5))
-note("razors2d: a void first calm at t = 95 of 100, window 17.7: censored, neither outlived nor dead", r["censored"] and r["outlived"] is None,
-     calm=r["calm"])
+note("razors2d: a void first calm at t = 95 of 100, window 17.7: censored, neither outlived nor dead", r["E3"]["P0"]["censored"] and r["E3"]["P0"]["outlived"] is None,
+     calm=r["E3"]["P0"]["calm"])
 r = work(lambda t, n: E if t == 0 else (disk(n, 8, 8, 5) if not 5 <= t < 6 else E))
-note("razors2d: a void closing at t = 5 and opening again in place: did not outlive, reopening flagged", r["outlived"] is False and r["reopened"] is True)
+note("razors2d: a void closing at t = 5 and opening again in place: did not outlive, reopening flagged", r["E3"]["P0"]["outlived"] is False and r["E3"]["P0"]["reopened"] is True)
 
 
 def boom(run):
@@ -124,14 +126,14 @@ def boom(run):
 r = work(lambda t, n: E if t == 0 else disk(n, 8, 8, 5), boom)
 note("razors2d: a blow-up is recorded as one, with no replay", r["blowup"] and r["exact"] is None)
 V = Z.verdicts([dict(r, generic=False, variant="A", cut="any")] * 3)
-note("verdicts: all rows ineligible -> undecided, not killed", V["A|cut=any"]["E1"].startswith("undecided") and V["A|cut=any"]["E3"].startswith("undecided"))
+note("verdicts: all rows ineligible -> undecided, not killed", V["A|cut=any|void=P0"]["E1"].startswith("undecided") and V["A|cut=any|void=P0"]["E3"].startswith("undecided"))
 base = work(lambda t, n: E if t == 0 else disk(n, 8, 8, 5))
 V = Z.verdicts([dict(base, exact=None)], MK)
-note("verdicts: a run without its bit-for-bit replay is void", V["A|cut=any"]["void_runs"] == 1 and V["A|cut=any"]["generic"] == 0)
+note("verdicts: a run without its bit-for-bit replay is void", V["A|cut=any|void=P0"]["void_runs"] == 1 and V["A|cut=any|void=P0"]["generic"] == 0)
 V = Z.verdicts([dict(base, books_peak=0.02, books=0.0)], MK)
-note("verdicts: a peak gain in the books above 1 % voids the run even if the end is clean", V["A|cut=any"]["void_runs"] == 1)
-V = Z.verdicts([dict(base, censored=True, outlived=None)], MK)
-note("verdicts: a censored run is neither a pass nor a kill", V["A|cut=any"]["censored"] == 1 and V["A|cut=any"]["E3"].startswith("undecided"))
+note("verdicts: a peak gain in the books above 1 % voids the run even if the end is clean", V["A|cut=any|void=P0"]["void_runs"] == 1)
+V = Z.verdicts([dict(base, E3={k: dict(base["E3"][k], censored=True, outlived=None) for k in Z.READINGS})], MK)
+note("verdicts: a censored run is neither a pass nor a kill", V["A|cut=any|void=P0"]["censored"] == 1 and V["A|cut=any|void=P0"]["E3"].startswith("undecided"))
 
 
 # ---------------------------------------------------------------------------------------------------------- 1 lineage, the solver
@@ -194,6 +196,14 @@ for w in (0.95 * vs, 1.05 * vs):
     r = P.Run(B, n, 1.0, np.ones((n, n)), np.full((n, n), w), np.zeros((n, n)), cut="broken"); dr[f"{w / vs:.2f} v_s"] = float(r.brk.mean())
 note("base B: a uniform drift at 1.05 v_s, no strain, breaks every cell; at 0.95 v_s none (B has a preferred frame)", dr["1.05 v_s"] == 1.0 and dr["0.95 v_s"] == 0.0,
      broken_fraction=dr)
+
+# ---------------------------------------------------------------------------------------------------------- 3 the two void readings
+r = P.Run(off, 64, 8.0, np.ones((64, 64)), np.where(np.repeat(((np.arange(64) + 0.5) / 8)[:, None], 64, 1) < 4, -0.8, 0.8), np.zeros((64, 64)), cut="any")
+r.run(0.3, 0.3)
+note("readings: just after a rarefaction lets go, P = 0 holds medium (pressure-free, rho < cut-off) that is not yet vacuum",
+     r.void_mask().sum() > 0 and r.vacuum_mask().sum() < r.void_mask().sum(), P0_cells=int(r.void_mask().sum()), vacuum_cells=int(r.vacuum_mask().sum()))
+r = P.Run(lw, 64, 16.0, np.where(rr2[::Nr // 64, ::Nr // 64] < 1, 1e-6, 1.0) if Nr >= 64 else None, np.zeros((64, 64)), np.zeros((64, 64)))
+note("readings: an empty cylinder is a void under both", r.void_mask().sum() == r.vacuum_mask().sum() > 0)
 
 if FULL:
     (HERE / "receipts").mkdir(exist_ok=True); (HERE / "receipts" / "audit2d.json").write_text(json.dumps(out, indent=1, default=float) + "\n")

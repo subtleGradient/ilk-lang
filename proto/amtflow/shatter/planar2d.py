@@ -336,6 +336,10 @@ class Run:
                     books=(b["total"] + self.lost - self.E0) / max(abs(self.E0), 1e-300), lost=self.lost, floor_mass=self.floor_mass, **{f"E_{k}": x for k, x in b.items()},
                     cs_min=float(cs.min()), tension=float((~self.clip & (r < self.rc)).mean()))
 
+    def vacuum_mask(self, frac=0.01):
+        """the void read as empty: let go and below 1 % of the cut-off density (the Rayleigh check's measure)"""
+        return self.clip & (self.prim()[0] < frac * self.rc)
+
     def void_mask(self):
         r, _, _ = self.prim()
         return self.clip & (_pressure_grid(r, self.kind, self.law.pc, self.clip) <= 0.0)
@@ -422,15 +426,16 @@ class Lineage:
     it is left. Counts splits (most pieces at once), mergers (it swallows a void it did not descend from, of at least min_cells) and
     where it was last, so a void reopening there later can be flagged"""
 
-    def __init__(self, run, min_cells):
-        vm = run.void_mask(); lab, size = components(vm); keep = np.nonzero(size >= min_cells)[0]; keep = keep[keep > 0]
+    def __init__(self, run, min_cells, mask=None):
+        self.mask = mask or (lambda r: r.void_mask())
+        vm = self.mask(run); lab, size = components(vm); keep = np.nonzero(size >= min_cells)[0]; keep = keep[keep > 0]
         self.m = np.isin(lab, keep); self.min_cells = min_cells; self.t0 = run.t; self.dead = None if self.m.any() else run.t
         self.pieces_max = len(keep); self.mergers = 0; self.last = self.m.copy(); self.other = vm & ~self.m
 
     def step(self, run):
         if self.dead is not None:
             return
-        vm = run.void_mask(); new = follow(vm, self.m, 1)
+        vm = self.mask(run); new = follow(vm, self.m, 1)
         if not new.any():
             self.dead = run.t; return
         lab, size = components(self.other)                                              # untracked voids a step ago
@@ -447,11 +452,11 @@ class Lineage:
         return bool((size[1:] >= self.min_cells).any())
 
 
-def structures(run, min_cells=4):
+def structures(run, min_cells=4, mask=None):
     """connected voids (periodic): area, equivalent radius, centroid, circulation around (vorticity summed over the void dilated by two
     cells), handedness"""
     from scipy import ndimage
-    m = run.void_mask(); N = run.N
+    m = run.void_mask() if mask is None else mask; N = run.N
     if not m.any():
         return []
     big = np.tile(m, (3, 3)); lab, n = ndimage.label(big)
