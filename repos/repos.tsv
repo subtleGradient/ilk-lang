@@ -1,2 +1,5 @@
 # name	url	branch	pinned commit  (tools/repos-pull; each is gitignored)
 react	https://github.com/facebook/react.git	main	bd1b10d8245dafb4aa78bd459ea546464fd0faa0
+rune	https://github.com/anomalyco/rune.git	dev	1e2874216e472feebd9bf618976ed78e6ab1f13f
+ui-sdk	https://github.com/vercel-labs/ui.git	main	123792385d262fed6243714fc47d47025ed40097
+effect-ui	https://github.com/Effect-TS/ui.git	main	9a74c8278e18ceea2ef0aa153d1b78fb69a8694a
