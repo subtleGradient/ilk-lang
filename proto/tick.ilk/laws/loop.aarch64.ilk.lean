@@ -651,3 +651,22 @@ def parseTransfer : Prop :=
       tick.parse.stOf (field u.mem f 4) = st ∧ (field u.mem f 8).toNat = verdict st ∧
       ∀ g, g < 43064 → field u.mem g 12 = field t.mem g 12 ∧
         (g ≠ f → field u.mem g 4 = field t.mem g 4)
+
+-- The last read is a read of this generation, not a convenient byte
+-- sequence postulated at the call. No parser-state hypothesis here.
+def parseInput : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t → t.pc = pcAt 183 →
+    let f := (t.xn 28).toNat
+    let bs := payload t 268439552 (t.xn 3).toNat
+    ∃ h, tr = h ++ [⟨.read f 4096,.bytes bs⟩] ∧ isConn h f = true ∧
+      feed start (got tr f) = feed (feed start (got h f)) bs ∧
+      age tr f = age h f
+
+def countClock : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t → t.pc = pcAt 284 →
+    ∃ h sec, tr = h ++ [⟨.clockGettime,.time sec⟩] ∧
+      clients ls ep tm tr = clients ls ep tm h ∧
+      ∀ f, f ∈ clients ls ep tm h → age tr f = age h f + 1 ∧
+        served tr f = served h f ∧ got tr f = got h f

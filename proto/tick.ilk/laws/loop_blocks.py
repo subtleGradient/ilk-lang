@@ -7,6 +7,7 @@ sys.path.insert(0, str(ROOT / "ilk/lean/test"))
 import a64_insts
 import loop_index
 import loop_state
+import loop_route
 
 PROOF = PKG / "impl/aarch64/loop.ilk.lean"
 MARK = "-- Generated below by laws/loop_blocks.py."
@@ -230,6 +231,7 @@ def proof(words):
     out.extend(loop_state.generate(words, a64_insts.decode))
     out.extend(loop_state.excess())
     out.append("\ntheorem parseTransfer_proof : parseTransfer := transferFromAccess reachableParse_proof")
+    out.extend(loop_route.generate(words, a64_insts.decode))
     out.append("")
     return "\n".join(out)
 

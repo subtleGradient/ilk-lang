@@ -24,3 +24,12 @@ Done when the subset and axiom gates check, with ledger evidence, the parser and
 and equality of `modeClients` at word 284 to the live clients satisfying
 [`Tick.served`](../proto/tick.ilk/laws/_tick.ilk.lean) at the corresponding pre-clock snapshot.
 Derive these facts from the run. Leave scheduling and latency separate.
+
+## Evidence
+
+- `861874b`, cake, 67 draft laws through the subset and axiom gates. `generationIO` derives
+  the effects of a read, clock or send on the current generation, including the exact first
+  header and whole-send condition. `parseTransfer` identifies the packed state and verdict
+  on every first return at word 183 and frames every age and all other parser states.
+  The call's entry state can still be any u32; the local theorem alone does not identify
+  that word with the history. No change to the trusted base.

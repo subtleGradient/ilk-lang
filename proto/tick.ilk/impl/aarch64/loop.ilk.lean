@@ -2215,6 +2215,140 @@ theorem transferFromAccess (access : reachableParse) : parseTransfer := by
     ⟨fieldFrame hg (by omega) (fun i hi ↦ ?_), fun ne ↦ fieldFrame hg (by omega) (fun i hi ↦ ?_)⟩⟩ <;>
     refine fp.2.2 _ (fun bad ↦ ?_) (fun bad ↦ ?_) <;> simp only [tick.parse.within] at bad <;> omega
 
+abbrev Route := Trace → Nat → State → Prop
+
+def Hop (R : Route) (h : Trace) (s : State) : Prop :=
+  (∀ t, internalStep s t → Located (R h) t) ∧
+  ∀ fs ws ev t, svc fs ws s ev t → Located (R (h ++ [ev])) t
+
+theorem hopCPU {R h s} {w : BitVec 32} {i : Inst}
+    (f : fetch loopEnv (State.pc s) = some w) (d : decode w = i)
+    (no : (w == 0xd4000001 || externalWord w) = false)
+    (next : ∀ t a, exec i s = .ok (t,a) → Located (R h) t) : Hop R h s := by
+  refine ⟨(bookCPU (B := fun _ => R h) (cs := []) f d no next).1,fun _ _ _ _ os ↦ ?_⟩
+  have e := Option.some.inj (f.symm.trans os.1)
+  cases e
+  cases no
+
+theorem hopBL {R h s} {w : BitVec 32} (f : fetch loopEnv (State.pc s) = some w)
+    (d : decode w = .unsupported w) (ne : w ≠ 0xd4000001)
+    (next : ∀ t, boundary s t w → Located (R h) t) : Hop R h s :=
+  ⟨(bookBL (B := fun _ => R h) (cs := []) f d ne next).1,
+    fun _ _ _ _ os ↦ absurd (Option.some.inj (f.symm.trans os.1)) ne⟩
+
+theorem hopSvc {R h s} (f : atTrap s)
+    (next : ∀ fs ws ev t, svc fs ws s ev t → Located (R (h ++ [ev])) t) : Hop R h s := by
+  refine ⟨fun t inner ↦ ?_,next⟩
+  cases inner with
+  | inl cpu =>
+    have ⟨_,st⟩ := cpu
+    simp only [IlkLean.A64.step, show fetch loopEnv s.pc = some 0xd4000001 from f] at st
+    cases st
+  | inr ext =>
+    have ⟨_,hv,b⟩ := ext
+    have e := Option.some.inj (hv.symm.trans f)
+    cases e
+    cases b
+
+def Stage (N : Nat → State → Prop) (B : List Nat → Nat → State → Prop) (R : Route) (i : Nat) : Prop :=
+  ∀ (s : State) (cs : List Nat) (h : Trace), s.pc = pcAt i → contextAt s →
+    N i s → (∀ f, f ∈ cs → isConn h f = true) → B cs i s → R h i s → Hop R h s
+
+theorem followRoute {N B R} (rows : covers N 137 324) (shape : ∀ s, shapeAt s)
+    (steps : interval (Census N B) 137 324) (route : interval (Stage N B R) 137 324)
+    (ls : List Nat) (ep tm : Nat) :
+    ∀ n ws s tr t j h, reachablePC j s → Active N s →
+      soundFD (openAfter (ls ++ [ep,tm]) h) h → Located (B (clients ls ep tm h)) s →
+      Located (R h) s → prefixRun ep n (openAfter (ls ++ [ep,tm]) h) ws s tr t →
+      Located (R (h ++ tr)) t
+  | 0, _, _, _, _, _, _, _, _, _, _, loc, run' => by
+    have ⟨e,r⟩ := run'
+    cases e
+    cases r
+    simp only [List.append_nil,loc]
+  | n+1, ws, s, tr, t, j, h, reach, active, sound, loc, path, run' => by
+    have ⟨i, range, pc, b⟩ := loc
+    have nd : (clients ls ep tm h).Nodup := sound.1.sublist List.filter_sublist
+    have inv := locate active.2 pc range.2
+    have ⟨inner, outer⟩ := steps i range.1 range.2 s _ pc active.1 inv nd b
+    have ⟨cpuNext, svcNext⟩ := route i range.1 range.2 s _ h pc active.1 inv
+      (fun _ mem ↦ (List.mem_filter.mp mem).2) b (locate path pc range.2)
+    have ⟨u, move⟩ := run'
+    have advance : ∀ events, prefixRun ep 1 (openAfter (ls ++ [ep,tm]) h) ws s events u →
+        reachablePC (j+1) u ∧ Active N u := by
+      refine fun events one ↦ ⟨(projectPrefix ep 1 _ _ _ _ _ j reach one).2,
+        (throughPrefix rows shape ep 1 _ _ _ _ _ j reach active one).2⟩
+    cases move with
+    | inl cpu =>
+      have ⟨r,a⟩ := advance [] ⟨u, .inl ⟨cpu.1, rfl, rfl⟩⟩
+      refine followRoute rows shape steps route ls ep tm n ws u tr t _ h r a sound
+        (inner _ cpu.1) (cpuNext _ cpu.1) cpu.2
+    | inr os =>
+      have ⟨ev, tail, eq, svc', rest⟩ := os
+      cases eq
+      have ⟨r,a⟩ := advance [ev] ⟨u, .inr ⟨ev, [], rfl, svc', rfl, rfl⟩⟩
+      have ⟨ok,update⟩ := nextFD sound ev (trapReturn_proof _ _ _ _ _ svc').2.1
+      have atNext : Located (B (clients ls ep tm (h ++ [ev]))) u := by
+        simp only [clients, snocOpen, update]
+        refine outer _ _ _ _ svc'
+      have final := followRoute rows shape steps route ls ep tm n (watchAfter ep ws ev) u tail t _
+        (h ++ [ev]) r a (by simp only [snocOpen]; refine ok) atNext (svcNext _ _ _ _ svc')
+        (by simp only [snocOpen]; refine rest)
+      simp only [List.append_assoc, List.singleton_append] at final
+      refine final
+
+def readTail (tr : Trace) (m : Mem) (f n : Nat) : Prop :=
+  ∃ h bs, tr = h ++ [⟨.read f 4096,.bytes bs⟩] ∧ isConn h f = true ∧
+    ∀ t : State, t.mem = m → payload t 268439552 n = bs
+
+def clockTail (tr : Trace) : Prop := ∃ h sec, tr = h ++ [⟨.clockGettime,.time sec⟩]
+
+theorem fromRead {s t : State} {fs ws ev h} (os : svc fs ws s ev t)
+    (live : isConn h (s.getX 28#5).toNat = true)
+    (arg : s.getX 0 = s.getX 28#5) (trail : Trail s) (pc : s.pc = pcAt 171)
+    (arena : s.getX 27#5 = 268435456#64) (args : readArgs) :
+    0 < (t.getX 0#5).toNat → (t.getX 0#5).toNat ≤ 4096 →
+    readTail (h ++ [ev]) t.mem (s.getX 28#5).toNat (t.getX 0#5).toNat := by
+  have ⟨x,bx,_,_,nr,_,ptr,size,_⟩ :=
+    blockAt (start := 167) (n := 4) trail pc (by decide +kernel) (by decide +kernel) args
+  have call : request s = .read (s.getX 28#5).toNat 4096 := by
+    simp only [request,nr,size,arg]; refine rfl
+  have base : s.getX 27 = 268435456#64 := arena
+  have p : (s.getX 1).toNat = 268439552 := by simp only [ptr,bx,base]; refine rfl
+  have x0 : t.getX 0#5 = resultX ev.ret := (congrArg (fun u : State => u.getX 0#5) os.2.2.2).trans rfl
+  have k := os.2.2.1
+  simp only [x0]
+  refine fun lo hi ↦ ?_
+  cases r : ev.ret <;> simp only [kernelReply,call,r,kernelStep,decide_eq_true_eq,p] at k
+  · cases k.1
+  · have len := k.1
+    simp only [r,resultX,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (Nat.lt_of_le_of_lt len (show 4096 < 2^64 by decide +kernel))]
+    have c := os.2.1.trans call
+    cases ev
+    simp only at c r
+    cases c
+    cases r
+    refine ⟨h,_,rfl,live,fun u eq ↦ Eq.trans ?_ k.2.2⟩
+    simp only [payload,State.byteAt,eq,mem_set]
+  · cases k.1
+  · cases k.1
+  · have ⟨a,b,_⟩ := k.2
+    simp only [r,resultX,BitVec.toNat_neg,BitVec.toNat_ofNat] at hi lo
+    refine False.elim (by omega)
+
+theorem fromClock {s t : State} {fs ws ev} (os : svc fs ws s ev t)
+    (trail : Trail s) (pc : s.pc = pcAt 280) (args : clockArgs) (h : Trace) :
+    clockTail (h ++ [ev]) := by
+  have ⟨_,_,_,_,nr,clock,_⟩ :=
+    blockAt (start := 277) (n := 3) trail pc (by decide +kernel) (by decide +kernel) args
+  have call : request s = .clockGettime := by simp only [request,nr,clock]; refine rfl
+  have k := os.2.2.1
+  have c := os.2.1.trans call
+  cases ev with
+  | mk x r =>
+    cases c
+    cases r <;> simp only [kernelReply,call] at k <;> first | refine ⟨h,_,rfl⟩ | cases k.2
+
 -- Generated below by laws/loop_blocks.py.
 
 theorem entry137 : pcAt 137 = 0x40030c#64 := rfl
@@ -10436,3 +10570,2520 @@ theorem excessClose_proof : excessClose := by
     refine False.elim (by omega)
 
 theorem parseTransfer_proof : parseTransfer := transferFromAccess reachableParse_proof
+
+-- Serving rows
+def tails (tr : Trace) (i : Nat) (s : State) : Prop :=
+  if 168 ≤ i ∧ i ≤ 171 then s.getX 0#5 = s.getX 28#5
+  else if 172 ≤ i ∧ i ≤ 178 then
+    0 < (s.getX 0#5).toNat → (s.getX 0#5).toNat ≤ 4096 →
+      readTail tr s.mem (s.getX 28#5).toNat (s.getX 0#5).toNat
+  else if 179 ≤ i ∧ i ≤ 183 then
+    readTail tr s.mem (s.getX 28#5).toNat (s.getX (if i = 179 then 0#5 else 3#5)).toNat
+  else if 281 ≤ i ∧ i ≤ 284 then clockTail tr else True
+theorem tail168 (tr : Trace) (s : State) : tails tr 168 s = (s.getX 0#5 = s.getX 28#5) := rfl
+theorem tail169 (tr : Trace) (s : State) : tails tr 169 s = (s.getX 0#5 = s.getX 28#5) := rfl
+theorem tail170 (tr : Trace) (s : State) : tails tr 170 s = (s.getX 0#5 = s.getX 28#5) := rfl
+theorem tail171 (tr : Trace) (s : State) : tails tr 171 s = (s.getX 0#5 = s.getX 28#5) := rfl
+theorem tail172 (tr : Trace) (s : State) : tails tr 172 s = (0 < (s.getX 0#5).toNat → (s.getX 0#5).toNat ≤ 4096 → readTail tr s.mem (s.getX 28#5).toNat (s.getX 0#5).toNat) := rfl
+theorem tail173 (tr : Trace) (s : State) : tails tr 173 s = (0 < (s.getX 0#5).toNat → (s.getX 0#5).toNat ≤ 4096 → readTail tr s.mem (s.getX 28#5).toNat (s.getX 0#5).toNat) := rfl
+theorem tail174 (tr : Trace) (s : State) : tails tr 174 s = (0 < (s.getX 0#5).toNat → (s.getX 0#5).toNat ≤ 4096 → readTail tr s.mem (s.getX 28#5).toNat (s.getX 0#5).toNat) := rfl
+theorem tail175 (tr : Trace) (s : State) : tails tr 175 s = (0 < (s.getX 0#5).toNat → (s.getX 0#5).toNat ≤ 4096 → readTail tr s.mem (s.getX 28#5).toNat (s.getX 0#5).toNat) := rfl
+theorem tail176 (tr : Trace) (s : State) : tails tr 176 s = (0 < (s.getX 0#5).toNat → (s.getX 0#5).toNat ≤ 4096 → readTail tr s.mem (s.getX 28#5).toNat (s.getX 0#5).toNat) := rfl
+theorem tail177 (tr : Trace) (s : State) : tails tr 177 s = (0 < (s.getX 0#5).toNat → (s.getX 0#5).toNat ≤ 4096 → readTail tr s.mem (s.getX 28#5).toNat (s.getX 0#5).toNat) := rfl
+theorem tail178 (tr : Trace) (s : State) : tails tr 178 s = (0 < (s.getX 0#5).toNat → (s.getX 0#5).toNat ≤ 4096 → readTail tr s.mem (s.getX 28#5).toNat (s.getX 0#5).toNat) := rfl
+theorem tail179 (tr : Trace) (s : State) : tails tr 179 s = (readTail tr s.mem (s.getX 28#5).toNat (s.getX 0#5).toNat) := rfl
+theorem tail180 (tr : Trace) (s : State) : tails tr 180 s = (readTail tr s.mem (s.getX 28#5).toNat (s.getX 3#5).toNat) := rfl
+theorem tail181 (tr : Trace) (s : State) : tails tr 181 s = (readTail tr s.mem (s.getX 28#5).toNat (s.getX 3#5).toNat) := rfl
+theorem tail182 (tr : Trace) (s : State) : tails tr 182 s = (readTail tr s.mem (s.getX 28#5).toNat (s.getX 3#5).toNat) := rfl
+theorem tail183 (tr : Trace) (s : State) : tails tr 183 s = (readTail tr s.mem (s.getX 28#5).toNat (s.getX 3#5).toNat) := rfl
+
+theorem via137 : Stage grid book tails 137 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1303e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x13#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨138, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via138 : Stage grid book tails 138 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1b03e1 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1b#5 0x00#6 0x1f#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨139, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via139 : Stage grid book tails 139 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800802 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0040#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨140, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via140 : Stage grid book tails 140 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x12800003 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movnW 0#2 0#16 3#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movnW] at h
+  cases h
+  refine ⟨141, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via141 : Stage grid book tails 141 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨142, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via142 : Stage grid book tails 142 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800105 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0008#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨143, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via143 : Stage grid book tails 143 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28002c8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0016#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨144, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via144 : Stage grid book tails 144 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  refine hopSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨145, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  refine True.intro
+
+theorem via145 : Stage grid book tails 145 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨146, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via146 : Stage grid book tails 146 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffeed := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff7#19 0xd#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨137, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  have untaken : ¬ conditionHolds 13#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨147, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via147 : Stage grid book tails 147 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0003f6 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x16#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨148, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via148 : Stage grid book tails 148 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800017 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x17#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨149, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via149 : Stage grid book tails 149 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb1602ff := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x16#5 0x00#6 0x17#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨150, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via150 : Stage grid book tails 150 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffe60 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff3#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨137, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  have untaken : ¬ conditionHolds 0#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨151, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via151 : Stage grid book tails 151 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd37ef6eb := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ubfm 0x3e#6 0x3d#6 0x17#5 0x0b#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have masks : decodeBitMasks true 61#6 62#6 false = some (0xfffffffffffffffc#64, 0xffffffffffffffff#64) := rfl
+  simp only [exec_ubfm, masks, BitVec.reduceToNat, lsl2] at h
+  cases h
+  refine ⟨152, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via152 : Stage grid book tails 152 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x9100096b := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x002#12 0x0b#5 0x0b#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨153, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via153 : Stage grid book tails 153 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb86b7b6a := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x0b#5 true 0x1b#5 0x0a#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨154, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via154 : Stage grid book tails 154 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x910006f7 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x17#5 0x17#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨155, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via155 : Stage grid book tails 155 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb14015f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x14#5 0x00#6 0x0a#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨156, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via156 : Stage grid book tails 156 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54000e40 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00072#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨270, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨157, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via157 : Stage grid book tails 157 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb15014b := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x15#5 0x00#6 0x0a#5 0x0b#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨158, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via158 : Stage grid book tails 158 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x7100217f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x008#12 0x0b#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨159, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via159 : Stage grid book tails 159 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54000823 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00041#19 0x3#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨224, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨160, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via160 : Stage grid book tails 160 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb19015f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x19#5 0x00#6 0x0a#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨161, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via161 : Stage grid book tails 161 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffe82 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff4#19 0x2#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  have untaken : ¬ conditionHolds 2#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨162, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via162 : Stage grid book tails 162 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x8b0a134c := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addShift 0x0a#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨163, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via163 : Stage grid book tails 163 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb87f698d := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x1f#5 false 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨164, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via164 : Stage grid book tails 164 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x710001bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨165, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via165 : Stage grid book tails 165 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffe00 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff0#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨166, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via166 : Stage grid book tails 166 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0a03fc := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x0a#5 0x00#6 0x1f#5 0x1c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨167, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via167 : Stage grid book tails 167 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨168, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [tail168, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte]
+
+theorem via168 : Stage grid book tails 168 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  simp only [tail168] at prev
+  have f : fetch loopEnv s.pc = some 0x91400761 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm true 0x001#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨169, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [tail169, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte]
+  refine prev
+
+theorem via169 : Stage grid book tails 169 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  simp only [tail169] at prev
+  have f : fetch loopEnv s.pc = some 0xd2820002 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x1000#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨170, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [tail170, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte]
+  refine prev
+
+theorem via170 : Stage grid book tails 170 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  simp only [tail170] at prev
+  have f : fetch loopEnv s.pc = some 0xd28007e8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x003f#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨171, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [tail171, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte]
+  refine prev
+
+theorem via171 : Stage grid book tails 171 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  simp only [tail171] at prev
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  refine hopSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨172, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  simp only [book171] at old
+  have ⟨b, top, tag, member⟩ := old
+  simp only [tail172,svcRegs os 28#5 (by decide +kernel)]
+  refine fromRead os (live _ member) prev trail pc arena readArgs_proof
+
+theorem via172 : Stage grid book tails 172 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  simp only [tail172] at prev
+  have f : fetch loopEnv s.pc = some 0x91002c09 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x00b#12 0x00#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨173, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [tail173, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte]
+  refine prev
+
+theorem via173 : Stage grid book tails 173 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  simp only [tail173] at prev
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨174, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [tail174, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte]
+  refine prev
+
+theorem via174 : Stage grid book tails 174 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  simp only [tail174] at prev
+  have f : fetch loopEnv s.pc = some 0x54000520 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00029#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨215, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨175, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [tail175, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte]
+  refine prev
+
+theorem via175 : Stage grid book tails 175 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  simp only [tail175] at prev
+  have f : fetch loopEnv s.pc = some 0x7100013f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨176, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [tail176, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte]
+  refine prev
+
+theorem via176 : Stage grid book tails 176 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  simp only [tail176] at prev
+  have f : fetch loopEnv s.pc = some 0x54fffca0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffe5#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨177, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [tail177, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte]
+  refine prev
+
+theorem via177 : Stage grid book tails 177 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  simp only [tail177] at prev
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨178, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [tail178, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte]
+  refine prev
+
+theorem via178 : Stage grid book tails 178 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  simp only [tail178] at prev
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card178] at inv
+  have ⟨batch, cursor, client, slot, read⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x540004ed := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00027#19 0xd#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨217, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  have untaken : ¬ conditionHolds 13#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨179, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [tail179, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte]
+  refine prev (read untaken).1 (read untaken).2
+
+theorem via179 : Stage grid book tails 179 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  simp only [tail179] at prev
+  have f : fetch loopEnv s.pc = some 0xaa0003e3 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨180, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [tail180, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte]
+  refine prev
+
+theorem via180 : Stage grid book tails 180 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  simp only [tail180] at prev
+  have f : fetch loopEnv s.pc = some 0x91001180 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x004#12 0x0c#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨181, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [tail181, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte]
+  refine prev
+
+theorem via181 : Stage grid book tails 181 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  simp only [tail181] at prev
+  have f : fetch loopEnv s.pc = some 0x91002181 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x008#12 0x0c#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨182, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [tail182, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte]
+  refine prev
+
+theorem via182 : Stage grid book tails 182 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  simp only [tail182] at prev
+  have f : fetch loopEnv s.pc = some 0x91400762 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm true 0x001#12 0x1b#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨183, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [tail183, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte]
+  refine prev
+
+theorem via183 : Stage grid book tails 183 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  simp only [tail183] at prev
+  have f : fetch loopEnv s.pc = some 0x94000090 := by simp only [pc]; decide +kernel
+  refine hopBL f rfl (by decide +kernel) (fun t call ↦ ?_)
+  refine ⟨184, by decide +kernel, ?_, True.intro⟩
+  simp only [boundary] at call
+  refine Eq.trans (bodyPC call) ?_
+  simp only [pc]; refine rfl
+
+theorem via184 : Stage grid book tails 184 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x8b1c134c := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addShift 0x1c#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨185, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via185 : Stage grid book tails 185 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨186, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via186 : Stage grid book tails 186 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb869798d := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x09#5 true 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨187, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via187 : Stage grid book tails 187 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x710001bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨188, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via188 : Stage grid book tails 188 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffb20 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffd9#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨189, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via189 : Stage grid book tails 189 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x710005bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x001#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨190, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via190 : Stage grid book tails 190 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x540001c1 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x0000e#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨204, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨191, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via191 : Stage grid book tails 191 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨192, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via192 : Stage grid book tails 192 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x100020e1 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .adr 0x0#2 0x00107#19 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_adr] at h
+  cases h
+  refine ⟨193, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via193 : Stage grid book tails 193 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2803822 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x01c1#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨194, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via194 : Stage grid book tails 194 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨195, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via195 : Stage grid book tails 195 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨196, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via196 : Stage grid book tails 196 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨197, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via197 : Stage grid book tails 197 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨198, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via198 : Stage grid book tails 198 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  refine hopSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨199, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  refine True.intro
+
+theorem via199 : Stage grid book tails 199 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb02001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨200, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via200 : Stage grid book tails 200 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54000221 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00011#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨217, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨201, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via201 : Stage grid book tails 201 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨202, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via202 : Stage grid book tails 202 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb83f6989 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x1f#5 false 0x0c#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨203, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via203 : Stage grid book tails 203 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x17ffffca := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x3ffffca#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨149, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via204 : Stage grid book tails 204 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨205, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via205 : Stage grid book tails 205 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54000181 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x0000c#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨217, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨206, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via206 : Stage grid book tails 206 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨207, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via207 : Stage grid book tails 207 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x10002d21 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .adr 0x0#2 0x00169#19 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_adr] at h
+  cases h
+  refine ⟨208, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via208 : Stage grid book tails 208 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800ca2 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0065#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨209, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via209 : Stage grid book tails 209 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨210, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via210 : Stage grid book tails 210 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨211, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via211 : Stage grid book tails 211 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨212, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via212 : Stage grid book tails 212 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨213, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via213 : Stage grid book tails 213 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  refine hopSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨214, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  refine True.intro
+
+theorem via214 : Stage grid book tails 214 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x14000003 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x0000003#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨217, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via215 : Stage grid book tails 215 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x7100013f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨216, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via216 : Stage grid book tails 216 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fff7a0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffbd#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨217, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via217 : Stage grid book tails 217 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨218, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via218 : Stage grid book tails 218 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨219, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via219 : Stage grid book tails 219 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  refine hopSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨220, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  refine True.intro
+
+theorem via220 : Stage grid book tails 220 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x8b1c134c := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addShift 0x1c#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨221, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via221 : Stage grid book tails 221 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb83f699f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x1f#5 false 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨222, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via222 : Stage grid book tails 222 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x71000718 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨223, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via223 : Stage grid book tails 223 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x17ffffb6 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x3ffffb6#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨149, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via224 : Stage grid book tails 224 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0a03ef := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x0a#5 0x00#6 0x1f#5 0x0f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨225, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via225 : Stage grid book tails 225 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800010 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x10#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨226, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via226 : Stage grid book tails 226 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x7101021f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x040#12 0x10#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨227, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via227 : Stage grid book tails 227 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fff640 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffb2#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨228, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via228 : Stage grid book tails 228 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91000610 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x10#5 0x10#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨229, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via229 : Stage grid book tails 229 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0f03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x0f#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨230, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via230 : Stage grid book tails 230 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800001 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨231, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via231 : Stage grid book tails 231 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800002 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨232, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via232 : Stage grid book tails 232 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28024c9 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0126#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨233, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via233 : Stage grid book tails 233 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb8697b63 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x09#5 true 0x1b#5 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨234, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via234 : Stage grid book tails 234 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2801e48 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x00f2#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨235, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via235 : Stage grid book tails 235 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  refine hopSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨236, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  refine True.intro
+
+theorem via236 : Stage grid book tails 236 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨237, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via237 : Stage grid book tails 237 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fff50b := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffa8#19 0xb#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨238, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via238 : Stage grid book tails 238 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd294ff11 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0xa7f8#16 0x11#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨239, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via239 : Stage grid book tails 239 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb11031f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x11#5 0x00#6 0x18#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨240, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via240 : Stage grid book tails 240 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54000362 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x0001b#19 0x2#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨267, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨241, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via241 : Stage grid book tails 241 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91010229 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x040#12 0x11#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨242, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via242 : Stage grid book tails 242 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb09001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x09#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨243, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via243 : Stage grid book tails 243 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54000302 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00018#19 0x2#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨267, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨244, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via244 : Stage grid book tails 244 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0003ee := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨245, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via245 : Stage grid book tails 245 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28026c9 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0136#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨246, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via246 : Stage grid book tails 246 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb8297b6e := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x09#5 true 0x1b#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨247, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via247 : Stage grid book tails 247 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1303e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x13#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨248, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via248 : Stage grid book tails 248 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800021 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0001#16 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨249, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via249 : Stage grid book tails 249 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0e03e2 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x0e#5 0x00#6 0x1f#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨250, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via250 : Stage grid book tails 250 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91134363 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x4d0#12 0x1b#5 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨251, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via251 : Stage grid book tails 251 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28002a8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0015#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨252, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via252 : Stage grid book tails 252 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  refine hopSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨253, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  refine True.intro
+
+theorem via253 : Stage grid book tails 253 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x8b0e134c := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addShift 0x0e#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨254, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via254 : Stage grid book tails 254 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800029 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0001#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨255, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via255 : Stage grid book tails 255 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb83f6989 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x1f#5 false 0x0c#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨256, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via256 : Stage grid book tails 256 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨257, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via257 : Stage grid book tails 257 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨258, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via258 : Stage grid book tails 258 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨259, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via259 : Stage grid book tails 259 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800069 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0003#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨260, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via260 : Stage grid book tails 260 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨261, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via261 : Stage grid book tails 261 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91000718 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨262, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via262 : Stage grid book tails 262 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x910005c9 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x0e#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨263, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via263 : Stage grid book tails 263 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb19013f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x19#5 0x00#6 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨264, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via264 : Stage grid book tails 264 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffb49 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffda#19 0x9#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨226, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨265, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via265 : Stage grid book tails 265 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0903f9 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x09#5 0x00#6 0x1f#5 0x19#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨266, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via266 : Stage grid book tails 266 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x17ffffd8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x3ffffd8#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨226, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via267 : Stage grid book tails 267 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨268, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via268 : Stage grid book tails 268 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  refine hopSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨269, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  refine True.intro
+
+theorem via269 : Stage grid book tails 269 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x17ffffd5 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x3ffffd5#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨226, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via270 : Stage grid book tails 270 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1403e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x14#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨271, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via271 : Stage grid book tails 271 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91100361 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x400#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨272, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via272 : Stage grid book tails 272 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800102 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0008#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨273, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via273 : Stage grid book tails 273 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28007e8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x003f#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨274, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via274 : Stage grid book tails 274 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  refine hopSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨275, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  refine True.intro
+
+theorem via275 : Stage grid book tails 275 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x7100201f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x008#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨276, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via276 : Stage grid book tails 276 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fff021 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ff81#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨277, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via277 : Stage grid book tails 277 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800000 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨278, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via278 : Stage grid book tails 278 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91104361 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x410#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨279, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via279 : Stage grid book tails 279 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800e28 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0071#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨280, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via280 : Stage grid book tails 280 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  refine hopSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨281, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  refine fromClock os trail pc clockArgs_proof tr
+
+theorem via281 : Stage grid book tails 281 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1a03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1a#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨282, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine prev
+
+theorem via282 : Stage grid book tails 282 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91100361 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x400#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨283, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine prev
+
+theorem via283 : Stage grid book tails 283 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1903e2 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x19#5 0x00#6 0x1f#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨284, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine prev
+
+theorem via284 : Stage grid book tails 284 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x9400009d := by simp only [pc]; decide +kernel
+  refine hopBL f rfl (by decide +kernel) (fun t call ↦ ?_)
+  refine ⟨285, by decide +kernel, ?_, True.intro⟩
+  simp only [boundary] at call
+  refine Eq.trans (bodyPC call) ?_
+  simp only [pc]; refine rfl
+
+theorem via285 : Stage grid book tails 285 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91110360 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x440#12 0x1b#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨286, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via286 : Stage grid book tails 286 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xf9420b61 := by simp only [pc]; decide +kernel
+  refine hopBL f rfl (by decide +kernel) (fun t call ↦ ?_)
+  refine ⟨287, by decide +kernel, ?_, True.intro⟩
+  simp only [boundary] at call
+  refine Eq.trans (show t.pc = s.pc + 4 from (congrArg State.pc call).trans rfl) ?_
+  simp only [pc]; refine rfl
+
+theorem via287 : Stage grid book tails 287 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2802009 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0100#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨288, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via288 : Stage grid book tails 288 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb8697b62 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x09#5 true 0x1b#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨289, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via289 : Stage grid book tails 289 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x9400006f := by simp only [pc]; decide +kernel
+  refine hopBL f rfl (by decide +kernel) (fun t call ↦ ?_)
+  refine ⟨290, by decide +kernel, ?_, True.intro⟩
+  simp only [boundary] at call
+  refine Eq.trans (bodyPC call) ?_
+  simp only [pc]; refine rfl
+
+theorem via290 : Stage grid book tails 290 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd280000f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x0f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨291, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via291 : Stage grid book tails 291 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb1901ff := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x19#5 0x00#6 0x0f#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨292, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via292 : Stage grid book tails 292 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54ffee20 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ff71#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  have untaken : ¬ conditionHolds 0#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨293, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via293 : Stage grid book tails 293 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  have f : fetch loopEnv s.pc = some 0x8b0f134c := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addShift 0x0f#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have bound := water.1
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨294, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via294 : Stage grid book tails 294 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0f03f0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x0f#5 0x00#6 0x1f#5 0x10#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨295, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via295 : Stage grid book tails 295 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x910005ef := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x0f#5 0x0f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨296, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via296 : Stage grid book tails 296 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb87f698d := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x1f#5 false 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨297, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via297 : Stage grid book tails 297 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨298, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via298 : Stage grid book tails 298 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54000140 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x0000a#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨308, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨299, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via299 : Stage grid book tails 299 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x710005bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x001#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨300, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via300 : Stage grid book tails 300 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffee1 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff7#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨291, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨301, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via301 : Stage grid book tails 301 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800069 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0003#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨302, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via302 : Stage grid book tails 302 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb869798e := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x09#5 true 0x0c#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨303, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via303 : Stage grid book tails 303 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x910005ce := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x0e#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨304, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via304 : Stage grid book tails 304 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb829798e := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x09#5 true 0x0c#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨305, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via305 : Stage grid book tails 305 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x710015df := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x005#12 0x0e#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨306, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via306 : Stage grid book tails 306 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffe23 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff1#19 0x3#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨291, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨307, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via307 : Stage grid book tails 307 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x1400000b := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x000000b#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨318, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via308 : Stage grid book tails 308 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1003e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨309, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via309 : Stage grid book tails 309 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91110361 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x440#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨310, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via310 : Stage grid book tails 310 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28005e2 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x002f#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨311, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via311 : Stage grid book tails 311 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨312, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via312 : Stage grid book tails 312 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨313, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via313 : Stage grid book tails 313 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨314, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via314 : Stage grid book tails 314 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨315, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via315 : Stage grid book tails 315 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  refine hopSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨316, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  refine True.intro
+
+theorem via316 : Stage grid book tails 316 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb02001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨317, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via317 : Stage grid book tails 317 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffcc0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffe6#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨291, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    refine True.intro
+  cases h
+  refine ⟨318, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via318 : Stage grid book tails 318 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1003e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨319, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via319 : Stage grid book tails 319 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨320, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via320 : Stage grid book tails 320 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  refine hopSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨321, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  refine True.intro
+
+theorem via321 : Stage grid book tails 321 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb83f699f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x1f#5 false 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨322, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via322 : Stage grid book tails 322 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x71000718 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨323, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem via323 : Stage grid book tails 323 := by
+  refine fun s cs tr pc ctx inv live old prev ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x17ffffe0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x3ffffe0#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨291, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  refine True.intro
+
+theorem route137to148 : interval (Stage grid book tails) 137 148 :=
+  unionInterval (unitInterval via137)
+    (unionInterval (unitInterval via138)
+    (unionInterval (unitInterval via139)
+    (unionInterval (unitInterval via140)
+    (unionInterval (unitInterval via141)
+    (unionInterval (unitInterval via142)
+    (unionInterval (unitInterval via143)
+    (unionInterval (unitInterval via144)
+    (unionInterval (unitInterval via145)
+    (unionInterval (unitInterval via146)
+    (unitInterval via147))))))))))
+
+theorem route148to160 : interval (Stage grid book tails) 148 160 :=
+  unionInterval (unitInterval via148)
+    (unionInterval (unitInterval via149)
+    (unionInterval (unitInterval via150)
+    (unionInterval (unitInterval via151)
+    (unionInterval (unitInterval via152)
+    (unionInterval (unitInterval via153)
+    (unionInterval (unitInterval via154)
+    (unionInterval (unitInterval via155)
+    (unionInterval (unitInterval via156)
+    (unionInterval (unitInterval via157)
+    (unionInterval (unitInterval via158)
+    (unitInterval via159)))))))))))
+
+theorem route137to160 : interval (Stage grid book tails) 137 160 :=
+  unionInterval route137to148 route148to160
+
+theorem route160to171 : interval (Stage grid book tails) 160 171 :=
+  unionInterval (unitInterval via160)
+    (unionInterval (unitInterval via161)
+    (unionInterval (unitInterval via162)
+    (unionInterval (unitInterval via163)
+    (unionInterval (unitInterval via164)
+    (unionInterval (unitInterval via165)
+    (unionInterval (unitInterval via166)
+    (unionInterval (unitInterval via167)
+    (unionInterval (unitInterval via168)
+    (unionInterval (unitInterval via169)
+    (unitInterval via170))))))))))
+
+theorem route171to183 : interval (Stage grid book tails) 171 183 :=
+  unionInterval (unitInterval via171)
+    (unionInterval (unitInterval via172)
+    (unionInterval (unitInterval via173)
+    (unionInterval (unitInterval via174)
+    (unionInterval (unitInterval via175)
+    (unionInterval (unitInterval via176)
+    (unionInterval (unitInterval via177)
+    (unionInterval (unitInterval via178)
+    (unionInterval (unitInterval via179)
+    (unionInterval (unitInterval via180)
+    (unionInterval (unitInterval via181)
+    (unitInterval via182)))))))))))
+
+theorem route160to183 : interval (Stage grid book tails) 160 183 :=
+  unionInterval route160to171 route171to183
+
+theorem route137to183 : interval (Stage grid book tails) 137 183 :=
+  unionInterval route137to160 route160to183
+
+theorem route183to194 : interval (Stage grid book tails) 183 194 :=
+  unionInterval (unitInterval via183)
+    (unionInterval (unitInterval via184)
+    (unionInterval (unitInterval via185)
+    (unionInterval (unitInterval via186)
+    (unionInterval (unitInterval via187)
+    (unionInterval (unitInterval via188)
+    (unionInterval (unitInterval via189)
+    (unionInterval (unitInterval via190)
+    (unionInterval (unitInterval via191)
+    (unionInterval (unitInterval via192)
+    (unitInterval via193))))))))))
+
+theorem route194to206 : interval (Stage grid book tails) 194 206 :=
+  unionInterval (unitInterval via194)
+    (unionInterval (unitInterval via195)
+    (unionInterval (unitInterval via196)
+    (unionInterval (unitInterval via197)
+    (unionInterval (unitInterval via198)
+    (unionInterval (unitInterval via199)
+    (unionInterval (unitInterval via200)
+    (unionInterval (unitInterval via201)
+    (unionInterval (unitInterval via202)
+    (unionInterval (unitInterval via203)
+    (unionInterval (unitInterval via204)
+    (unitInterval via205)))))))))))
+
+theorem route183to206 : interval (Stage grid book tails) 183 206 :=
+  unionInterval route183to194 route194to206
+
+theorem route206to218 : interval (Stage grid book tails) 206 218 :=
+  unionInterval (unitInterval via206)
+    (unionInterval (unitInterval via207)
+    (unionInterval (unitInterval via208)
+    (unionInterval (unitInterval via209)
+    (unionInterval (unitInterval via210)
+    (unionInterval (unitInterval via211)
+    (unionInterval (unitInterval via212)
+    (unionInterval (unitInterval via213)
+    (unionInterval (unitInterval via214)
+    (unionInterval (unitInterval via215)
+    (unionInterval (unitInterval via216)
+    (unitInterval via217)))))))))))
+
+theorem route218to230 : interval (Stage grid book tails) 218 230 :=
+  unionInterval (unitInterval via218)
+    (unionInterval (unitInterval via219)
+    (unionInterval (unitInterval via220)
+    (unionInterval (unitInterval via221)
+    (unionInterval (unitInterval via222)
+    (unionInterval (unitInterval via223)
+    (unionInterval (unitInterval via224)
+    (unionInterval (unitInterval via225)
+    (unionInterval (unitInterval via226)
+    (unionInterval (unitInterval via227)
+    (unionInterval (unitInterval via228)
+    (unitInterval via229)))))))))))
+
+theorem route206to230 : interval (Stage grid book tails) 206 230 :=
+  unionInterval route206to218 route218to230
+
+theorem route183to230 : interval (Stage grid book tails) 183 230 :=
+  unionInterval route183to206 route206to230
+
+theorem route137to230 : interval (Stage grid book tails) 137 230 :=
+  unionInterval route137to183 route183to230
+
+theorem route230to241 : interval (Stage grid book tails) 230 241 :=
+  unionInterval (unitInterval via230)
+    (unionInterval (unitInterval via231)
+    (unionInterval (unitInterval via232)
+    (unionInterval (unitInterval via233)
+    (unionInterval (unitInterval via234)
+    (unionInterval (unitInterval via235)
+    (unionInterval (unitInterval via236)
+    (unionInterval (unitInterval via237)
+    (unionInterval (unitInterval via238)
+    (unionInterval (unitInterval via239)
+    (unitInterval via240))))))))))
+
+theorem route241to253 : interval (Stage grid book tails) 241 253 :=
+  unionInterval (unitInterval via241)
+    (unionInterval (unitInterval via242)
+    (unionInterval (unitInterval via243)
+    (unionInterval (unitInterval via244)
+    (unionInterval (unitInterval via245)
+    (unionInterval (unitInterval via246)
+    (unionInterval (unitInterval via247)
+    (unionInterval (unitInterval via248)
+    (unionInterval (unitInterval via249)
+    (unionInterval (unitInterval via250)
+    (unionInterval (unitInterval via251)
+    (unitInterval via252)))))))))))
+
+theorem route230to253 : interval (Stage grid book tails) 230 253 :=
+  unionInterval route230to241 route241to253
+
+theorem route253to265 : interval (Stage grid book tails) 253 265 :=
+  unionInterval (unitInterval via253)
+    (unionInterval (unitInterval via254)
+    (unionInterval (unitInterval via255)
+    (unionInterval (unitInterval via256)
+    (unionInterval (unitInterval via257)
+    (unionInterval (unitInterval via258)
+    (unionInterval (unitInterval via259)
+    (unionInterval (unitInterval via260)
+    (unionInterval (unitInterval via261)
+    (unionInterval (unitInterval via262)
+    (unionInterval (unitInterval via263)
+    (unitInterval via264)))))))))))
+
+theorem route265to277 : interval (Stage grid book tails) 265 277 :=
+  unionInterval (unitInterval via265)
+    (unionInterval (unitInterval via266)
+    (unionInterval (unitInterval via267)
+    (unionInterval (unitInterval via268)
+    (unionInterval (unitInterval via269)
+    (unionInterval (unitInterval via270)
+    (unionInterval (unitInterval via271)
+    (unionInterval (unitInterval via272)
+    (unionInterval (unitInterval via273)
+    (unionInterval (unitInterval via274)
+    (unionInterval (unitInterval via275)
+    (unitInterval via276)))))))))))
+
+theorem route253to277 : interval (Stage grid book tails) 253 277 :=
+  unionInterval route253to265 route265to277
+
+theorem route230to277 : interval (Stage grid book tails) 230 277 :=
+  unionInterval route230to253 route253to277
+
+theorem route277to288 : interval (Stage grid book tails) 277 288 :=
+  unionInterval (unitInterval via277)
+    (unionInterval (unitInterval via278)
+    (unionInterval (unitInterval via279)
+    (unionInterval (unitInterval via280)
+    (unionInterval (unitInterval via281)
+    (unionInterval (unitInterval via282)
+    (unionInterval (unitInterval via283)
+    (unionInterval (unitInterval via284)
+    (unionInterval (unitInterval via285)
+    (unionInterval (unitInterval via286)
+    (unitInterval via287))))))))))
+
+theorem route288to300 : interval (Stage grid book tails) 288 300 :=
+  unionInterval (unitInterval via288)
+    (unionInterval (unitInterval via289)
+    (unionInterval (unitInterval via290)
+    (unionInterval (unitInterval via291)
+    (unionInterval (unitInterval via292)
+    (unionInterval (unitInterval via293)
+    (unionInterval (unitInterval via294)
+    (unionInterval (unitInterval via295)
+    (unionInterval (unitInterval via296)
+    (unionInterval (unitInterval via297)
+    (unionInterval (unitInterval via298)
+    (unitInterval via299)))))))))))
+
+theorem route277to300 : interval (Stage grid book tails) 277 300 :=
+  unionInterval route277to288 route288to300
+
+theorem route300to312 : interval (Stage grid book tails) 300 312 :=
+  unionInterval (unitInterval via300)
+    (unionInterval (unitInterval via301)
+    (unionInterval (unitInterval via302)
+    (unionInterval (unitInterval via303)
+    (unionInterval (unitInterval via304)
+    (unionInterval (unitInterval via305)
+    (unionInterval (unitInterval via306)
+    (unionInterval (unitInterval via307)
+    (unionInterval (unitInterval via308)
+    (unionInterval (unitInterval via309)
+    (unionInterval (unitInterval via310)
+    (unitInterval via311)))))))))))
+
+theorem route312to324 : interval (Stage grid book tails) 312 324 :=
+  unionInterval (unitInterval via312)
+    (unionInterval (unitInterval via313)
+    (unionInterval (unitInterval via314)
+    (unionInterval (unitInterval via315)
+    (unionInterval (unitInterval via316)
+    (unionInterval (unitInterval via317)
+    (unionInterval (unitInterval via318)
+    (unionInterval (unitInterval via319)
+    (unionInterval (unitInterval via320)
+    (unionInterval (unitInterval via321)
+    (unionInterval (unitInterval via322)
+    (unitInterval via323)))))))))))
+
+theorem route300to324 : interval (Stage grid book tails) 300 324 :=
+  unionInterval route300to312 route312to324
+
+theorem route277to324 : interval (Stage grid book tails) 277 324 :=
+  unionInterval route277to300 route300to324
+
+theorem route230to324 : interval (Stage grid book tails) 230 324 :=
+  unionInterval route230to277 route277to324
+
+theorem route137to324 : interval (Stage grid book tails) 137 324 :=
+  unionInterval route137to230 route230to324
+
+theorem atTails : ∀ ls ep tm n ws s tr t, (ls ++ [ep,tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep,tm]) ws s tr t → Located (tails tr) t := by
+  refine fun ls ep tm n ws s tr t nd setup run' ↦ ?_
+  have empty : prefixRun ep 0 (ls ++ [ep,tm]) ws s [] s := ⟨rfl,rfl⟩
+  have initial := (startIndex rows137to324 classifyTrap initGrid setup.1 empty).2
+  refine followRoute rows137to324 classifyTrap span137to324 route137to324 ls ep tm n ws s tr t 0 []
+    setup.1.1 initial ⟨nd,fun _ bad ↦ False.elim (Bool.false_ne_true bad)⟩
+    (atBook ls ep tm 0 ws s [] s nd setup empty).1 ⟨137,by decide +kernel,setup.1.1,True.intro⟩ run'
+
+theorem parseInput_proof : parseInput := by
+  refine fun ls ep tm n ws s tr t nd setup run' pc ↦ ?_
+  have last := locate (atTails ls ep tm n ws s tr t nd setup run') pc (by omega)
+  simp only [tail183] at last
+  have ⟨h,bs,e,live,data⟩ := last
+  cases e
+  have io := (generationIO_proof h _ live).1 4096 bs
+  have eq : payload t 268439552 (t.xn 3).toNat = bs := data t rfl
+  cases eq
+  refine ⟨h,rfl,live,io.1,io.2.1⟩
+
+theorem countClock_proof : countClock := by
+  refine fun ls ep tm n ws s tr t nd setup run' pc ↦ ?_
+  have last : clockTail tr := locate (atTails ls ep tm n ws s tr t nd setup run') pc (by omega)
+  have ⟨h,sec,e⟩ := last
+  cases e
+  refine ⟨h,sec,rfl,?_,fun f mem ↦ (generationIO_proof h f (List.mem_filter.mp mem).2).2.1 sec⟩
+  have same : isConn (h ++ [⟨.clockGettime,.time sec⟩]) = isConn h := by
+    refine funext fun f ↦ ?_
+    simp only [snocConn,Step.acceptedAs,Step.closes,Bool.not_false,Bool.and_true,Bool.false_or]
+  simp only [clients,snocOpen,same,stepOpen]
