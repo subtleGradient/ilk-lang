@@ -8,12 +8,12 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "156deb3520b56860adbfaaa2345c4e99cb8b500a0cbec5d90bbf25617217769f",
+    "proto/flight.ilk/ref/wasm/prove.py": "a5efc5592cb3239f7abeb538fe983c985d957bdef533151430a709b5182a1dab",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
     "proto/flight.ilk/ref/wasm/Next.lean": "163fcde904873ecd67bbe3ce91c35b14b94ce451de7f7e21b267996e4a13eefa",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
     "proto/flight.ilk/ref/wasm/Flat.lean": "22d6ea216b405ada252e69d18512e965b022f37f4bc225b3ad97695e769cbd47",
-    "proto/flight.ilk/ref/wasm/Array.lean": "99771f3a6c0a188db879ba7e5307977b77e64ea3b49a1aab1c77807ba65a817b",
+    "proto/flight.ilk/ref/wasm/Array.lean": "4fbdbee2f3a77b0c59b91d07ec94c40cceced79d09de3467ce4898c9c6ef413a",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "c07ecdc3e6390e1c646a75880eac7b4d0c9ef33c794059d7fea28e0cc588a1c4",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -21,7 +21,7 @@
     "ilk/mc/wasm.py": "f07dd5741747ea6906e9a8da32f8b8736ddee3ec2be6415b15c7ded480f46072",
     "ilk/mc/wasm.toml": "8e15410c258b3a5bf06034f75134c219be21ce82839d77bdc7b01adc0614285c"
   },
-  "scope": "fresh canonical fixed roots and canonical flat arrays of 0..4089 fixed literals; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; no general encoder proof",
+  "scope": "fresh canonical fixed roots and canonical flat arrays of 0..4672 fixed literals; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; no general encoder proof",
   "callers": {
     "prepare": {
       "offset": 214,
@@ -269,6 +269,26 @@
       4294967295
     ],
     [
+      4088,
+      0
+    ],
+    [
+      4088,
+      4
+    ],
+    [
+      4088,
+      7
+    ],
+    [
+      4088,
+      8
+    ],
+    [
+      4088,
+      4294967295
+    ],
+    [
       4089,
       0
     ],
@@ -286,6 +306,46 @@
     ],
     [
       4089,
+      4294967295
+    ],
+    [
+      4090,
+      0
+    ],
+    [
+      4090,
+      4
+    ],
+    [
+      4090,
+      7
+    ],
+    [
+      4090,
+      8
+    ],
+    [
+      4090,
+      4294967295
+    ],
+    [
+      4672,
+      0
+    ],
+    [
+      4672,
+      4
+    ],
+    [
+      4672,
+      7
+    ],
+    [
+      4672,
+      8
+    ],
+    [
+      4672,
       4294967295
     ]
   ],

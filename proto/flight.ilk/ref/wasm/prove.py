@@ -238,16 +238,18 @@ def wrong_cursor(original):
 
 
 def array_cases(original):
-    # Probe the real exports at both ends of the proved range. Include the
-    # largest possible row and a cut after every child at the same arena size.
-    cases = [[n, chunk] for n in (0, 1, 4, 4089) for chunk in (0, 4, 7, 8, 2**32 - 1)]
+    # Bracket prepare's first page transition with the longest token.
+    sizes = (0, 1, 4, 4088, 4089, 4090, 4672)
+    cases = [[n, chunk] for n in sizes for chunk in (0, 4, 7, 8, 2**32 - 1)]
     probe = r"""
       const m = new WebAssembly.Module(require('fs').readFileSync(0));
       for (const [n, chunk] of JSON.parse(process.argv[1])) {
         const {prepare, start, next, out, memory} = new WebAssembly.Instance(m).exports;
         const size = 32 + 16*n;
         const arena = prepare(size);
-        if (arena !== 65536 || memory.buffer.byteLength !== 3*65536) throw Error('prepare');
+        const base = 65632 + 16*n;
+        const pages = Math.ceil((base + 65536 + 16)/65536);
+        if (arena !== 65536 || memory.buffer.byteLength !== pages*65536) throw Error('prepare');
         const v = new DataView(memory.buffer, arena, size);
         v.setUint32(0, 0x31544c46, true);
         v.setUint32(4, n+1, true);
@@ -255,7 +257,7 @@ def array_cases(original):
         v.setUint32(20, n, true);
         const items = [];
         for (let j = 0; j < n; ++j) {
-          const tag = n === 4089 ? 7 : [0, 1, 2, 7][j%4];
+          const tag = n >= 4088 ? 7 : [0, 1, 2, 7][j%4];
           v.setUint8(32 + 16*j, tag);
           items.push(tag === 7 ? '$undefined' : [null, false, true][tag]);
         }
@@ -265,7 +267,7 @@ def array_cases(original):
           const len = next();
           if (!len) break;
           const addr = out();
-          if (addr !== 65632 + 16*n || memory.buffer.byteLength !== 3*65536) throw Error('out');
+          if (addr !== base || memory.buffer.byteLength !== pages*65536) throw Error('out');
           pieces.push(Buffer.from(memory.buffer, addr, len).toString());
         }
         if (pieces.length >= n+3 || pieces.join('') !== '0:' + JSON.stringify(items) + '\n')
@@ -412,7 +414,7 @@ def main():
     if inputs(wasmgate.check(LISTING)) != key:
         raise RuntimeError("inputs changed during proof replay")
     receipt = {"cells": {"encode/wasm": wasmgate.identity(module)}, "inputs": key,
-               "scope": ("fresh canonical fixed roots and canonical flat arrays of 0..4089 fixed literals; "
+               "scope": ("fresh canonical fixed roots and canonical flat arrays of 0..4672 fixed literals; "
                          "all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; "
                          "no general encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
