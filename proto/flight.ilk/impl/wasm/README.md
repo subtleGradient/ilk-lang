@@ -23,6 +23,46 @@ Why not through `spec.ilk`, `ilk check` and the ledger: this package is an exper
 calls cells through the C ABI, which a module doesn't have. Wiring a `wasm` tier into `discover` and `cell_hash` would have been code that
 nothing exercises. `ilk checks` printed the same on master and here, so no check version moved.
 
+## Checked leaf: `$lit` (function 6)
+
+[Leaf replay](../../ref/wasm/prove.py) and [Lean statements](../../ref/wasm/Lit.lean), for
+[the Wasm proof task](../../../../.tasks/task-flight-wasm-prove.md). From the repository root:
+
+```sh
+tools/ilk-remote --fetch proto/flight.ilk/ref/results/wasm-lit.json tosh -- bash -ec 'export PATH=$HOME/.elan/bin:$PATH; python3 proto/flight.ilk/ref/wasm/prove.py'
+python3 proto/flight.ilk/ref/wasm/prove.py --status
+```
+
+`--status` compares inputs with [the receipt](../../ref/results/wasm-lit.json). It gives no proof credit.
+Replay always reruns Lean. Its identity includes the entire gated module, the shared ILK library/model,
+subset, toolchain pin and gate, plus the package definitions, leaf proof, driver and extraction code.
+
+- The driver checks the no-import function index, signature and empty locals, requires an exact module
+  round trip, and slices the **original bytes** between the locals and the end of the function, including
+  `end`. Lean decodes the slice. `Lit.install` leaves the six preceding functions, all following functions,
+  types and memory limit arbitrary. No behavior of another body is assumed to prove the leaf.
+- `Lit.run` accounts for eight instructions with arbitrary i32 arguments and machine memory. If both
+  ranges fit, the result is `dst + len` **modulo 2³²**. Bytes in the destination come from the old source
+  even on overlap; other bytes, globals and page count are preserved. The log is exactly that range, or
+  empty at length zero. Either range out of bounds traps before a write. `Lit.internal` resumes an arbitrary
+  caller after eight steps in bounds, starting immediately **after** the call instruction enters the leaf.
+- `Lit.emit` connects memory to the package's `byteAt`. `Lit.table` compares initialized bytes `[288,347)`
+  with four `scalar` tag probes and four `numberText` examples from [the draft definitions](../../laws/_flight.ilk.lean).
+  Neither proves that a caller selects the right slice or that earlier calls kept the table intact.
+- The negative control reassembles the source with the return addition changed to subtraction, requiring
+  exactly that one opcode to differ. Temporary Node probes expose the internal function without changing
+  its body and check the initialized table. `$lit(100,200,3)` returns 103 versus 97; the mutated bytes
+  must fail at `Lit.witness` itself, not merely fail to build.
+
+**Trust and limits.** Beyond the [cross-checked model](../../../../ilk/lean/IlkLean/Wasm/README.md), the link
+to the shipped file trusts the listing gate, module reader/span mapping, data-segment initialization and
+generation of Lean inputs. The reader is not kernel-verified. No new axiom or ledger verdict. This helper
+needs one activation and no growth or arena assumption. The eventual encoder theorem needs `Flight.WellFormed`,
+the module's stricter `nodeCount < 2^27` check (`start`, versus the law's `< 2^31`), non-wrapping Wasm32
+space for arena, alignment, output and slack, successful required growth, enough engine call stack, and the
+64-level traversal invariant. The host must provide the input, preserve module state, and collect each
+piece before reuse. Scheduling and duplex transport lie outside the claim.
+
 ## Design
 
 - **Interface.** `prepare(len)` returns where the host writes the arena (65536). `start(chunk)` reads its header: 0, or 1 for a bad one.

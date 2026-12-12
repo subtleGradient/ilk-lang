@@ -1,0 +1,42 @@
+{
+  "cells": {
+    "encode/wasm": "wasm:ede65051cdc2c112"
+  },
+  "inputs": {
+    "library": "42dae8025cfd7911bfd2733ba18df08bfbd0ac272416f27824c601a659ed5887",
+    "subset": "db9d3a80e70d166f8283e457aea443233a183f3287e2edc6369dd63a5fc9bb21",
+    "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
+    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8",
+    "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
+    "proto/flight.ilk/ref/wasm/prove.py": "e3793f9d20a5947cdb5176a88e16033dce82650a259d1e7bb6299c2140064926",
+    "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
+    "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
+    "ilk/labels.py": "c07ecdc3e6390e1c646a75880eac7b4d0c9ef33c794059d7fea28e0cc588a1c4",
+    "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
+    "ilk/mc/wasmgate.py": "fa58cc2fdea201484725b16c97bcb4959bee31eb0ea882d141027bed530ab9c6",
+    "ilk/mc/wasm.py": "f07dd5741747ea6906e9a8da32f8b8736ddee3ec2be6415b15c7ded480f46072",
+    "ilk/mc/wasm.toml": "8e15410c258b3a5bf06034f75134c219be21ce82839d77bdc7b01adc0614285c"
+  },
+  "scope": "function 6 ($lit) only; no encoder proof",
+  "offset": 1311,
+  "body": "200020012002fc0a0000200020026a0b",
+  "audit": [
+    "'Lit.witness' depends on axioms: [propext, Quot.sound]",
+    "'Lit.copyStep' depends on axioms: [propext, Quot.sound]",
+    "'Lit.run' depends on axioms: [propext, Quot.sound]",
+    "'Lit.emit' depends on axioms: [propext, Quot.sound]",
+    "'Lit.table' depends on axioms: [propext]",
+    "'Lit.pop' depends on axioms: [propext]",
+    "'Lit.returning' depends on axioms: [propext, Quot.sound]",
+    "'Lit.internal' depends on axioms: [propext, Quot.sound]"
+  ],
+  "mutant": {
+    "sha256": "cb8724d1ec8c3adee8a6294db858e714e5d2d4017c9bc359c29801a53bd52fd0",
+    "edit": "i32.add -> i32.sub",
+    "node": [
+      103,
+      97
+    ],
+    "rejected": "Lit.witness"
+  }
+}
