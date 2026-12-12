@@ -83,7 +83,9 @@ def arg_val(a):
         w = {"i8": 8, "i16": 16, "i32": 32, "i64": 64, "f32": 32, "f64": 64}[a["lane_type"]]
         n = sum((int(x) & ((1 << w) - 1)) << (w * i) for i, x in enumerate(v))
         return ["v128", str(n)]
-    return [t, str(v)]
+    if t in ("i32", "f32"):
+        return [t, str(int(v) & 0xFFFFFFFF)]
+    return [t, str(int(v) & 0xFFFFFFFFFFFFFFFF)]       # i64, f64: the spec's JSON writes integers signed
 
 
 def matches(exp, got):
@@ -93,7 +95,7 @@ def matches(exp, got):
     if gt != t:
         return False
     if t in ("i32", "i64"):
-        return int(exp["value"]) == int(gv)
+        return int(exp["value"]) & ((1 << (32 if t == "i32" else 64)) - 1) == int(gv)
     if t in ("f32", "f64"):
         g = int(gv)
         v = exp["value"]
@@ -101,7 +103,7 @@ def matches(exp, got):
             return g & ~(1 << 63) == EXP | QUIET
         if v == "nan:arithmetic":
             return g & EXP == EXP and g & QUIET != 0
-        return int(v) == g
+        return int(v) & ((1 << (32 if t == "f32" else 64)) - 1) == g
     if t == "v128":
         return int(arg_val(exp)[1]) == int(gv)
     return False
@@ -210,6 +212,7 @@ def main():
            "verdict": "SPEC TESTS PASS" if not fails and total["run"] else "SPEC TESTS FAIL"}
     print(json.dumps({k: v for k, v in rep.items() if k != "files"}, indent=1)[:5000])
     if a.json:
+        Path(a.json).parent.mkdir(parents=True, exist_ok=True)
         Path(a.json).write_text(json.dumps(rep, indent=1) + "\n")
     return 0 if not fails and total["run"] else 1
 
