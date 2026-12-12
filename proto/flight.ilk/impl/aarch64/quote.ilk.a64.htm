@@ -9,7 +9,9 @@
 <ilk-note>Returns x0 = the bytes written. Reads only x0 .. x0 + x1. JSON.stringify's escapes, then UTF-8: \" \\ \b \f \n \r \t,</ilk-note>
 <ilk-note>\u00xx below 0x20, \udxxx for a lone surrogate (ED A0..BF xx in WTF-8), lowercase hex; every other byte as it is.</ilk-note>
 <ilk-note>16 bytes at a time (NEON): the bytes are stored, then the first one that needs care (a byte below 0x20, ", \ or ED)</ilk-note>
-<ilk-note>is found and handled alone. Uses x0-x9, v0-v3, v16-v19.</ilk-note>
+<ilk-note>is found and handled alone; fewer than 16 left, one at a time. A byte's escape comes from a 256-entry table of</ilk-note>
+<ilk-note>8 bytes: the escape's text in the low bytes, its length in the top byte (0: no escape; 255: ED, see below).</ilk-note>
+<ilk-note>Uses x0-x10, v0-v3, v16-v19.</ilk-note>
 mov x9, x2
 mov w5, #34
 strb w5, [x2], #1
@@ -18,6 +20,7 @@ mov w5, #36
 strb w5, [x2], #1
 L1:
 add x4, x0, x1
+adr x8, L11
 mov w5, #34
 dup v16.16b, w5
 mov w5, #92
@@ -57,116 +60,590 @@ L3:
 lsr x6, x6, #2
 add x0, x0, x6
 add x2, x2, x6
+ldrb w6, [x0]
+ldr x7, [x8, x6, lsl #3]
 b L5
 L4:
-cbz x5, L11
+cbz x5, L9
 ldrb w6, [x0]
-cmp w6, #32
-b.cc L5
-cmp w6, #34
-b.eq L5
-cmp w6, #92
-b.eq L5
-cmp w6, #237
-b.eq L5
+ldr x7, [x8, x6, lsl #3]
+cbnz x7, L5
 strb w6, [x2], #1
 add x0, x0, #1
-b L2
-<ilk-note>one byte at x0 (x0 &lt; x4) that needs care</ilk-note>
+sub x5, x5, #1
+b L4
+<ilk-note>x7 = the table entry of the byte at x0</ilk-note>
 L5:
-ldrb w6, [x0]
-cmp w6, #237
-b.eq L8
-mov w7, #92
-strb w7, [x2], #1
+lsr x10, x7, #56
+cmp x10, #255
+b.eq L6
+str x7, [x2]
+add x2, x2, x10
 add x0, x0, #1
-cmp w6, #34
-b.eq L6
-cmp w6, #92
-b.eq L6
-<ilk-note>below 0x20: a short escape, or u00xx</ilk-note>
-adr x7, L12
-ldrb w8, [x7, x6]
-cbz w8, L7
-strb w8, [x2], #1
-b L2
-L6:
-strb w6, [x2], #1
-b L2
-L7:
-mov w7, #117
-strb w7, [x2], #1
-mov w7, #48
-strb w7, [x2], #1
-strb w7, [x2], #1
-adr x7, L13
-lsr w8, w6, #4
-ldrb w8, [x7, x8]
-strb w8, [x2], #1
-and w8, w6, #0xf
-ldrb w8, [x7, x8]
-strb w8, [x2], #1
 b L2
 <ilk-note>ED: a lone surrogate if the next byte is A0 or more (WTF-8 has no surrogate pairs), else U+D000..D7FF as it is</ilk-note>
-L8:
+L6:
 sub x5, x4, x0
 cmp x5, #3
-b.cc L10
+b.cc L8
 ldrb w7, [x0, #1]
-ldrb w8, [x0, #2]
+ldrb w10, [x0, #2]
 cmp w7, #160
-b.cc L9
-<ilk-note>\udXYZ: X = (w7 &gt;&gt; 2) &amp; 0xf, Y = ((w7 &amp; 3) &lt;&lt; 2) | (w8 &gt;&gt; 4) &amp; 3, Z = w8 &amp; 0xf</ilk-note>
-mov w5, #92
-strb w5, [x2], #1
-mov w5, #117
-strb w5, [x2], #1
+b.cc L7
+<ilk-note>\udXYZ: X = (w7 &gt;&gt; 2) &amp; 0xf, Y = ((w7 &amp; 3) &lt;&lt; 2) | (w10 &gt;&gt; 4) &amp; 3, Z = w10 &amp; 0xf</ilk-note>
+mov w5, #30044
+strh w5, [x2]
 mov w5, #100
-strb w5, [x2], #1
-adr x5, L13
+strb w5, [x2, #2]
+add x2, x2, #3
+adr x5, L10
 lsr w6, w7, #2
 and w6, w6, #0xf
 ldrb w6, [x5, x6]
 strb w6, [x2], #1
 and w6, w7, #0x3
 lsl w6, w6, #2
-lsr w1, w8, #4
+lsr w1, w10, #4
 and w1, w1, #0x3
 orr w6, w6, w1
 ldrb w6, [x5, x6]
 strb w6, [x2], #1
-and w6, w8, #0xf
+and w6, w10, #0xf
 ldrb w6, [x5, x6]
 strb w6, [x2], #1
 add x0, x0, #3
 b L2
-L9:
+L7:
 strb w6, [x2], #1
 strb w7, [x2], #1
-strb w8, [x2], #1
+strb w10, [x2], #1
 add x0, x0, #3
 b L2
-L10:
+L8:
 strb w6, [x2], #1
 add x0, x0, #1
 b L2
-L11:
+L9:
 mov w5, #34
 strb w5, [x2], #1
 sub x0, x2, x9
 ret
-L12:
-.word 0x00000000
-.word 0x00000000
-.word 0x006e7462
-.word 0x00007266
-.word 0x00000000
-.word 0x00000000
-.word 0x00000000
-.word 0x00000000
-L13:
+L10:
 .word 0x33323130
 .word 0x37363534
 .word 0x62613938
 .word 0x66656463
+L11:
+.word 0x3030755c
+.word 0x06003030
+.word 0x3030755c
+.word 0x06003130
+.word 0x3030755c
+.word 0x06003230
+.word 0x3030755c
+.word 0x06003330
+.word 0x3030755c
+.word 0x06003430
+.word 0x3030755c
+.word 0x06003530
+.word 0x3030755c
+.word 0x06003630
+.word 0x3030755c
+.word 0x06003730
+.word 0x0000625c
+.word 0x02000000
+.word 0x0000745c
+.word 0x02000000
+.word 0x00006e5c
+.word 0x02000000
+.word 0x3030755c
+.word 0x06006230
+.word 0x0000665c
+.word 0x02000000
+.word 0x0000725c
+.word 0x02000000
+.word 0x3030755c
+.word 0x06006530
+.word 0x3030755c
+.word 0x06006630
+.word 0x3030755c
+.word 0x06003031
+.word 0x3030755c
+.word 0x06003131
+.word 0x3030755c
+.word 0x06003231
+.word 0x3030755c
+.word 0x06003331
+.word 0x3030755c
+.word 0x06003431
+.word 0x3030755c
+.word 0x06003531
+.word 0x3030755c
+.word 0x06003631
+.word 0x3030755c
+.word 0x06003731
+.word 0x3030755c
+.word 0x06003831
+.word 0x3030755c
+.word 0x06003931
+.word 0x3030755c
+.word 0x06006131
+.word 0x3030755c
+.word 0x06006231
+.word 0x3030755c
+.word 0x06006331
+.word 0x3030755c
+.word 0x06006431
+.word 0x3030755c
+.word 0x06006531
+.word 0x3030755c
+.word 0x06006631
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x0000225c
+.word 0x02000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00005c5c
+.word 0x02000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0xff000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
 </ilk-mc>

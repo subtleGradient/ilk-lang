@@ -65,14 +65,14 @@ ldrb w3, [x27]
 add x0, x27, #1
 sub x1, x20, #1
 add x2, x26, #4
-bl L56
+bl L57
 add x21, x26, #4
 add x21, x21, x0
 b L12
 L5:
 mov x0, x27
 mov x1, x20
-bl L70
+bl L69
 strb w0, [x26, #4]
 add x21, x26, #5
 b L12
@@ -82,7 +82,7 @@ mov x1, x20
 add x2, x26, #8
 mov x3, #0x2c000000
 sub x3, x3, #8
-bl L84
+bl L83
 add x21, x26, #8
 bl L10
 b L12
@@ -107,7 +107,7 @@ mov x1, x23
 add x2, x26, #16
 mov x3, #0x2c000000
 sub x3, x3, #16
-bl L84
+bl L83
 sub x24, x24, #1
 b L8
 L9:
@@ -209,14 +209,14 @@ lsr x2, x0, #52
 and x2, x2, #0x7ff
 and x3, x0, #0xfffffffffffff
 cmp x2, #2047
-b.eq L45
+b.eq L46
 lsl x4, x0, #1
-cbz x4, L46
+cbz x4, L47
 tbz x0, #63, L23
 mov w4, #45
 strb w4, [x1], #1
 L23:
-adr x16, L48
+adr x16, L49
 sub x5, x2, #1023
 cmp x5, #52
 b.hi L24
@@ -261,7 +261,7 @@ mul x10, x10, x11
 asr x10, x10, #38
 add x10, x10, x2
 add x10, x10, #2
-adr x11, L55
+adr x11, L56
 add x12, x8, #324
 add x11, x11, x12, lsl #4
 ldp x12, x13, [x11]
@@ -338,6 +338,18 @@ L31:
 mov x2, x12
 L32:
 sub sp, sp, #64
+movi v16.16b, #48
+adr x17, L55
+mov x9, #57600
+movk x9, #1525, lsl #16
+cmp x2, x9
+b.cs L33
+st1 {v16.16b}, [sp]
+add x3, sp, #9
+mov x11, x2
+mov x12, #1
+b L34
+L33:
 ldp x9, x10, [x16, #32]
 .inst 0x9bc97c4b
 lsr x11, x11, #53
@@ -350,11 +362,10 @@ movk x9, #1525, lsl #16
 msub x14, x13, x9, x12
 add w11, w11, #48
 strb w11, [sp]
-adr x17, L54
 add x3, sp, #1
 mov x11, x13
 mov x12, #2
-L33:
+L34:
 mov x4, #47291
 movk x4, #1677, lsl #16
 mul x4, x11, x4
@@ -384,8 +395,7 @@ strh w13, [x3, #6]
 add x3, x3, #8
 mov x11, x14
 sub x12, x12, #1
-cbnz x12, L33
-movi v16.16b, #48
+cbnz x12, L34
 add x3, sp, #1
 ld1 {v0.16b}, [x3]
 cmeq v1.16b, v0.16b, v16.16b
@@ -395,29 +405,29 @@ cmeq v1.16b, v1.16b, #0
 ldrb w10, [sp]
 mov x3, #0
 cmp w10, #48
-b.ne L34
+b.ne L35
 .inst 0xdac00123
 .inst 0xdac01063
 lsr x3, x3, #2
 add x3, x3, #1
-L34:
+L35:
 mov x4, #0
-cbz x9, L35
+cbz x9, L36
 .inst 0xdac01124
 mov x10, #63
 sub x4, x10, x4
 lsr x4, x4, #2
 add x4, x4, #1
-L35:
+L36:
 sub x4, x4, x3
 add x4, x4, #1
 add x5, x8, #17
 sub x5, x5, x3
 add x3, sp, x3
 cmp x5, #21
-b.gt L38
+b.gt L39
 cmp x5, x4
-b.lt L36
+b.lt L37
 ld1 {v0.16b}, [x3]
 add x6, x3, #16
 ld1 {v1.16b}, [x6]
@@ -429,10 +439,10 @@ st1 {v16.16b}, [x6]
 add x6, x6, #16
 st1 {v16.16b}, [x6]
 add x1, x1, x5
-b L44
-L36:
+b L45
+L37:
 cmp x5, #0
-b.le L37
+b.le L38
 ld1 {v0.16b}, [x3]
 add x6, x3, #16
 ld1 {v1.16b}, [x6]
@@ -451,11 +461,11 @@ add x6, x6, #16
 st1 {v1.16b}, [x6]
 add x1, x1, x4
 add x1, x1, #1
-b L44
-L37:
+b L45
+L38:
 add x6, x5, #6
 cmp x6, #0
-b.le L38
+b.le L39
 st1 {v16.16b}, [x1]
 mov w9, #46
 strb w9, [x1, #1]
@@ -470,12 +480,12 @@ st1 {v1.16b}, [x6]
 sub x1, x1, x5
 add x1, x1, #2
 add x1, x1, x4
-b L44
-L38:
+b L45
+L39:
 ldrb w9, [x3]
 strb w9, [x1], #1
 cmp x4, #1
-b.eq L39
+b.eq L40
 mov w9, #46
 strb w9, [x1], #1
 add x6, x3, #1
@@ -487,62 +497,62 @@ add x6, x1, #16
 st1 {v1.16b}, [x6]
 add x1, x1, x4
 sub x1, x1, #1
-L39:
+L40:
 mov w9, #101
 strb w9, [x1], #1
 sub x5, x5, #1
 mov w9, #43
-tbz x5, #63, L40
+tbz x5, #63, L41
 mov w9, #45
 neg x5, x5
-L40:
+L41:
 strb w9, [x1], #1
 cmp x5, #100
-b.cc L41
+b.cc L42
 mov x9, #100
 udiv x10, x5, x9
 msub x5, x10, x9, x5
 add w10, w10, #48
 strb w10, [x1], #1
-b L42
-L41:
-cmp x5, #10
-b.cc L43
+b L43
 L42:
+cmp x5, #10
+b.cc L44
+L43:
 add x10, x17, x5, lsl #1
 ldrh w10, [x10]
 strh w10, [x1]
 add x1, x1, #2
-b L44
-L43:
+b L45
+L44:
 add w10, w5, #48
 strb w10, [x1], #1
-L44:
+L45:
 add sp, sp, #64
 sub x0, x1, x15
 ret
-L45:
-adr x9, L49
-mov x10, #6
-cbnz x3, L47
-adr x9, L50
-mov x10, #11
-tbz x0, #63, L47
-adr x9, L51
-mov x10, #12
-b L47
 L46:
+adr x9, L50
+mov x10, #6
+cbnz x3, L48
+adr x9, L51
+mov x10, #11
+tbz x0, #63, L48
 adr x9, L52
-mov x10, #1
-tbz x0, #63, L47
-adr x9, L53
-mov x10, #5
+mov x10, #12
+b L48
 L47:
+adr x9, L53
+mov x10, #1
+tbz x0, #63, L48
+adr x9, L54
+mov x10, #5
+L48:
 ldp x11, x12, [x9]
 stp x11, x12, [x1]
 mov x0, x10
 ret
-L48:
+L49:
 .word 0x209a84fb
 .word 0x0000009a
 .word 0xf7f85779
@@ -559,32 +569,32 @@ L48:
 .word 0x002386f2
 .word 0x00000000
 .word 0x00000000
-L49:
+L50:
 .word 0x614e2422
 .word 0x0000224e
 .word 0x00000000
 .word 0x00000000
-L50:
+L51:
 .word 0x6e492422
 .word 0x696e6966
 .word 0x00227974
 .word 0x00000000
-L51:
+L52:
 .float 709186.1
 .word 0x6e69666e
 .word 0x22797469
 .word 0x00000000
-L52:
+L53:
 .word 0x00000030
 .word 0x00000000
 .word 0x00000000
 .word 0x00000000
-L53:
+L54:
 .word 0x302d2422
 .word 0x00000022
 .word 0x00000000
 .word 0x00000000
-L54:
+L55:
 .word 0x31303030
 .word 0x33303230
 .word 0x35303430
@@ -635,7 +645,7 @@ L54:
 .word 0x35393439
 .word 0x37393639
 .float 0.0001766392
-L55:
+L56:
 .word 0x5a718dd4
 .word 0x4f0cedc9
 .word 0x9aa0d1b5
@@ -3105,16 +3115,17 @@ L55:
 .word 0x04eec3df
 .float 1024930.44
 </ilk-gen>
-L56:
+L57:
 <ilk-gen use="cell" src="../impl/aarch64/quote.ilk.a64.htm">
 mov x9, x2
 mov w5, #34
 strb w5, [x2], #1
-cbz x3, L57
+cbz x3, L58
 mov w5, #36
 strb w5, [x2], #1
-L57:
+L58:
 add x4, x0, x1
+adr x8, L68
 mov w5, #34
 dup v16.16b, w5
 mov w5, #92
@@ -3123,10 +3134,10 @@ mov w5, #237
 dup v18.16b, w5
 mov w5, #224
 dup v19.16b, w5
-L58:
+L59:
 sub x5, x4, x0
 cmp x5, #16
-b.cc L60
+b.cc L61
 ld1 {v0.16b}, [x0]
 st1 {v0.16b}, [x2]
 cmeq v1.16b, v0.16b, v16.16b
@@ -3139,170 +3150,645 @@ cmeq v3.16b, v3.16b, #0
 orr v1.16b, v1.16b, v3.16b
 .inst 0x0f0c8421
 .inst 0x9e660026
-cbnz x6, L59
+cbnz x6, L60
 add x0, x0, #16
 add x2, x2, #16
-b L58
-L59:
+b L59
+L60:
 .inst 0xdac000c6
 .inst 0xdac010c6
 lsr x6, x6, #2
 add x0, x0, x6
 add x2, x2, x6
-b L61
-L60:
-cbz x5, L67
 ldrb w6, [x0]
-cmp w6, #32
-b.cc L61
-cmp w6, #34
-b.eq L61
-cmp w6, #92
-b.eq L61
-cmp w6, #237
-b.eq L61
-strb w6, [x2], #1
-add x0, x0, #1
-b L58
+ldr x7, [x8, x6, lsl #3]
+b L62
 L61:
+cbz x5, L66
 ldrb w6, [x0]
-cmp w6, #237
-b.eq L64
-mov w7, #92
-strb w7, [x2], #1
-add x0, x0, #1
-cmp w6, #34
-b.eq L62
-cmp w6, #92
-b.eq L62
-adr x7, L68
-ldrb w8, [x7, x6]
-cbz w8, L63
-strb w8, [x2], #1
-b L58
-L62:
+ldr x7, [x8, x6, lsl #3]
+cbnz x7, L62
 strb w6, [x2], #1
-b L58
+add x0, x0, #1
+sub x5, x5, #1
+b L61
+L62:
+lsr x10, x7, #56
+cmp x10, #255
+b.eq L63
+str x7, [x2]
+add x2, x2, x10
+add x0, x0, #1
+b L59
 L63:
-mov w7, #117
-strb w7, [x2], #1
-mov w7, #48
-strb w7, [x2], #1
-strb w7, [x2], #1
-adr x7, L69
-lsr w8, w6, #4
-ldrb w8, [x7, x8]
-strb w8, [x2], #1
-and w8, w6, #0xf
-ldrb w8, [x7, x8]
-strb w8, [x2], #1
-b L58
-L64:
 sub x5, x4, x0
 cmp x5, #3
-b.cc L66
-ldrb w7, [x0, #1]
-ldrb w8, [x0, #2]
-cmp w7, #160
 b.cc L65
-mov w5, #92
-strb w5, [x2], #1
-mov w5, #117
-strb w5, [x2], #1
+ldrb w7, [x0, #1]
+ldrb w10, [x0, #2]
+cmp w7, #160
+b.cc L64
+mov w5, #30044
+strh w5, [x2]
 mov w5, #100
-strb w5, [x2], #1
-adr x5, L69
+strb w5, [x2, #2]
+add x2, x2, #3
+adr x5, L67
 lsr w6, w7, #2
 and w6, w6, #0xf
 ldrb w6, [x5, x6]
 strb w6, [x2], #1
 and w6, w7, #0x3
 lsl w6, w6, #2
-lsr w1, w8, #4
+lsr w1, w10, #4
 and w1, w1, #0x3
 orr w6, w6, w1
 ldrb w6, [x5, x6]
 strb w6, [x2], #1
-and w6, w8, #0xf
+and w6, w10, #0xf
 ldrb w6, [x5, x6]
 strb w6, [x2], #1
 add x0, x0, #3
-b L58
-L65:
+b L59
+L64:
 strb w6, [x2], #1
 strb w7, [x2], #1
-strb w8, [x2], #1
+strb w10, [x2], #1
 add x0, x0, #3
-b L58
-L66:
+b L59
+L65:
 strb w6, [x2], #1
 add x0, x0, #1
-b L58
-L67:
+b L59
+L66:
 mov w5, #34
 strb w5, [x2], #1
 sub x0, x2, x9
 ret
-L68:
-.word 0x00000000
-.word 0x00000000
-.word 0x006e7462
-.word 0x00007266
-.word 0x00000000
-.word 0x00000000
-.word 0x00000000
-.word 0x00000000
-L69:
+L67:
 .word 0x33323130
 .word 0x37363534
 .word 0x62613938
 .word 0x66656463
+L68:
+.word 0x3030755c
+.word 0x06003030
+.word 0x3030755c
+.word 0x06003130
+.word 0x3030755c
+.word 0x06003230
+.word 0x3030755c
+.word 0x06003330
+.word 0x3030755c
+.word 0x06003430
+.word 0x3030755c
+.word 0x06003530
+.word 0x3030755c
+.word 0x06003630
+.word 0x3030755c
+.word 0x06003730
+.word 0x0000625c
+.word 0x02000000
+.word 0x0000745c
+.word 0x02000000
+.word 0x00006e5c
+.word 0x02000000
+.word 0x3030755c
+.word 0x06006230
+.word 0x0000665c
+.word 0x02000000
+.word 0x0000725c
+.word 0x02000000
+.word 0x3030755c
+.word 0x06006530
+.word 0x3030755c
+.word 0x06006630
+.word 0x3030755c
+.word 0x06003031
+.word 0x3030755c
+.word 0x06003131
+.word 0x3030755c
+.word 0x06003231
+.word 0x3030755c
+.word 0x06003331
+.word 0x3030755c
+.word 0x06003431
+.word 0x3030755c
+.word 0x06003531
+.word 0x3030755c
+.word 0x06003631
+.word 0x3030755c
+.word 0x06003731
+.word 0x3030755c
+.word 0x06003831
+.word 0x3030755c
+.word 0x06003931
+.word 0x3030755c
+.word 0x06006131
+.word 0x3030755c
+.word 0x06006231
+.word 0x3030755c
+.word 0x06006331
+.word 0x3030755c
+.word 0x06006431
+.word 0x3030755c
+.word 0x06006531
+.word 0x3030755c
+.word 0x06006631
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x0000225c
+.word 0x02000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00005c5c
+.word 0x02000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0xff000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
 </ilk-gen>
-L70:
+L69:
 <ilk-gen use="cell" src="../impl/aarch64/textrow.ilk.a64.htm">
 cmp x1, #1024
-b.cc L83
+b.cc L82
 add x4, x0, x1
 mov x5, x0
 mov w6, #237
 dup v16.16b, w6
-L71:
+L70:
 sub x7, x4, x5
 cmp x7, #16
-b.cc L73
+b.cc L72
 ld1 {v0.16b}, [x5]
 cmeq v1.16b, v0.16b, v16.16b
 .inst 0x0f0c8421
 .inst 0x9e660028
-cbnz x8, L72
+cbnz x8, L71
 add x5, x5, #16
-b L71
-L72:
+b L70
+L71:
 .inst 0xdac00108
 .inst 0xdac01108
 lsr x8, x8, #2
 add x5, x5, x8
-b L74
-L73:
-cbz x7, L75
+b L73
+L72:
+cbz x7, L74
 ldrb w8, [x5]
 cmp w8, #237
-b.eq L74
+b.eq L73
 add x5, x5, #1
-b L71
-L74:
+b L70
+L73:
 add x5, x5, #1
 cmp x5, x4
-b.cs L75
+b.cs L74
 ldrb w8, [x5]
 and w8, w8, #0xe0
 cmp w8, #160
-b.eq L83
-b L71
-L75:
+b.eq L82
+b L70
+L74:
 mov x6, #3072
 cmp x1, x6
-b.cs L82
+b.cs L81
 movi v6.16b, #0
 movi v7.16b, #0
 mov w6, #192
@@ -3313,10 +3799,10 @@ mov w6, #240
 dup v19.16b, w6
 mov x5, x0
 mov x9, #0
-L76:
+L75:
 sub x7, x4, x5
 cmp x7, #16
-b.cc L77
+b.cc L76
 ld1 {v0.16b}, [x5]
 and v1.16b, v0.16b, v17.16b
 cmeq v1.16b, v1.16b, v18.16b
@@ -3325,30 +3811,30 @@ and v2.16b, v0.16b, v19.16b
 cmeq v2.16b, v2.16b, v19.16b
 sub v7.16b, v7.16b, v2.16b
 add x5, x5, #16
-b L76
-L77:
-cbz x7, L80
+b L75
+L76:
+cbz x7, L79
 ldrb w8, [x5]
 and w6, w8, #0xc0
 cmp w6, #128
-b.ne L78
+b.ne L77
 sub x9, x9, #1
-L78:
+L77:
 and w6, w8, #0xf0
 cmp w6, #240
-b.ne L79
+b.ne L78
 add x9, x9, #1
-L79:
+L78:
 add x5, x5, #1
 sub x7, x7, #1
-b L77
-L80:
+b L76
+L79:
 sub sp, sp, #32
 st1 {v6.16b}, [sp]
 mov x5, #0
 add x7, sp, #16
 st1 {v7.16b}, [x7]
-L81:
+L80:
 ldrb w6, [sp, x5]
 sub x9, x9, x6
 add x7, sp, #16
@@ -3356,19 +3842,19 @@ ldrb w6, [x7, x5]
 add x9, x9, x6
 add x5, x5, #1
 cmp x5, #16
-b.cc L81
+b.cc L80
 add sp, sp, #32
 add x9, x9, x1
 cmp x9, #1024
-b.cc L83
-L82:
+b.cc L82
+L81:
 mov x0, #1
 ret
-L83:
+L82:
 mov x0, #0
 ret
 </ilk-gen>
-L84:
+L83:
 <ilk-gen use="cell" src="../impl/aarch64/encode.ilk.a64.htm">
 sub sp, sp, #608
 stp x19, x20, [sp]
@@ -3379,23 +3865,23 @@ stp x27, x28, [sp, #64]
 str x30, [sp, #80]
 add x25, sp, #96
 cmp x1, #16
-b.cc L121
+b.cc L120
 ldr w9, [x0]
 mov w10, #19526
 movk w10, #12628, lsl #16
 cmp w9, w10
-b.ne L121
+b.ne L120
 ldr w9, [x0, #4]
 ldr w28, [x0, #8]
 ldr w10, [x0, #12]
-cbnz w10, L121
-cbz w9, L121
-tbnz w9, #31, L121
-tbnz w28, #31, L121
+cbnz w10, L120
+cbz w9, L120
+tbnz w9, #31, L120
+tbnz w28, #31, L120
 add x10, x28, x9, lsl #4
 add x10, x10, #16
 cmp x10, x1
-b.ne L121
+b.ne L120
 add x20, x0, #16
 add x21, x20, x9, lsl #4
 mov x19, x21
@@ -3404,148 +3890,148 @@ mov x23, x2
 mov x24, #0
 mov x10, #3
 mov x11, x20
-L85:
+L84:
 cmp x11, x21
-b.cs L87
+b.cs L86
 ldrb w12, [x11]
 ldr w13, [x11, #4]
 ldr x14, [x11, #8]
 add x11, x11, #16
 cmp w12, #8
-b.hi L121
+b.hi L120
 cmp w12, #4
-b.eq L86
+b.eq L85
 cmp w12, #8
-b.eq L86
+b.eq L85
 add x10, x10, #32
-b L85
-L86:
+b L84
+L85:
 lsr x15, x14, #32
-cbnz x15, L121
+cbnz x15, L120
 add x15, x14, x13
 cmp x15, x28
-b.hi L121
+b.hi L120
 add x15, x13, x13, lsl #1
 add x10, x10, x15, lsl #1
 add x10, x10, #32
-b L85
-L87:
+b L84
+L86:
 add x10, x10, #64
 cmp x10, x3
-b.hi L122
+b.hi L121
 mov x26, x20
-L88:
+L87:
 cmp x20, x21
-b.cs L94
+b.cs L93
 ldrb w9, [x20]
 ldr w27, [x20, #4]
 ldr x28, [x20, #8]
 add x20, x20, #16
 cmp w9, #4
-b.ne L88
+b.ne L87
 cmp x27, #1024
-b.cc L88
+b.cc L87
 add x0, x19, x28
 mov x1, x27
-adr x30, L89
-b L178
-L89:
-cbz x0, L88
+adr x30, L88
+b L176
+L88:
+cbz x0, L87
 add x24, x24, #1
 mov x0, x24
-adr x30, L90
-b L124
-L90:
+adr x30, L89
+b L123
+L89:
 mov w9, #21562
 strh w9, [x22]
 add x22, x22, #2
 mov x0, x27
-adr x30, L91
-b L124
-L91:
+adr x30, L90
+b L123
+L90:
 mov w9, #44
 strb w9, [x22], #1
 add x9, x19, x28
 mov x10, x27
-L92:
+L91:
 cmp x10, #16
-b.cc L93
+b.cc L92
 ld1 {v0.16b}, [x9], #16
 st1 {v0.16b}, [x22], #16
 sub x10, x10, #16
-b L92
-L93:
-cbz x10, L88
+b L91
+L92:
+cbz x10, L87
 ldrb w11, [x9], #1
 strb w11, [x22], #1
 sub x10, x10, #1
-b L93
-L94:
+b L92
+L93:
 mov x20, x26
 mov w9, #14896
 strh w9, [x22]
 add x22, x22, #2
 mov x24, #0
 mov x26, #0
-L95:
+L94:
 cmp x20, x21
-b.cs L121
+b.cs L120
 ldrb w9, [x20]
 ldr w28, [x20, #4]
 ldr x10, [x20, #8]
 add x20, x20, #16
-cbz x26, L98
+cbz x26, L97
 cmp w9, #8
-b.eq L96
-tbz x27, #33, L98
-L96:
-tbnz x27, #32, L97
+b.eq L95
+tbz x27, #33, L97
+L95:
+tbnz x27, #32, L96
 mov w11, #44
 strb w11, [x22], #1
-b L98
-L97:
+b L97
+L96:
 and x27, x27, #0xfffffffeffffffff
-L98:
-cmp w9, #4
-b.eq L107
-cmp w9, #3
-b.eq L103
+L97:
 cmp w9, #8
-b.eq L105
-cmp w9, #5
-b.eq L113
-cmp w9, #6
-b.eq L114
-cmp w9, #0
-b.eq L99
-cmp w9, #1
-b.eq L101
-cmp w9, #2
-b.eq L100
-cmp w9, #7
+b.eq L104
+cmp w9, #4
+b.eq L106
+cmp w9, #3
 b.eq L102
-b L121
-L99:
+cmp w9, #5
+b.eq L112
+cmp w9, #6
+b.eq L113
+cmp w9, #0
+b.eq L98
+cmp w9, #1
+b.eq L100
+cmp w9, #2
+b.eq L99
+cmp w9, #7
+b.eq L101
+b L120
+L98:
 mov w11, #30062
 movk w11, #27756, lsl #16
 str w11, [x22]
 add x22, x22, #4
-b L118
-L100:
+b L117
+L99:
 mov w11, #29300
 movk w11, #25973, lsl #16
 str w11, [x22]
 add x22, x22, #4
-b L118
-L101:
+b L117
+L100:
 mov w11, #24934
 movk w11, #29548, lsl #16
 str w11, [x22]
 mov w11, #101
 strb w11, [x22, #4]
 add x22, x22, #5
-b L118
-L102:
+b L117
+L101:
 mov x11, #9250
 movk x11, #28277, lsl #16
 movk x11, #25956, lsl #32
@@ -3555,114 +4041,114 @@ mov w11, #25966
 movk w11, #8804, lsl #16
 str w11, [x22, #8]
 add x22, x22, #12
-b L118
-L103:
+b L117
+L102:
 mov x0, x10
 mov x1, x22
-adr x30, L104
-b L130
-L104:
+adr x30, L103
+b L129
+L103:
 add x22, x22, x0
-b L118
-L105:
+b L117
+L104:
 add x0, x19, x10
 mov x1, x28
 mov x2, x22
 mov x3, #0
-adr x30, L106
+adr x30, L105
 b L164
-L106:
+L105:
 add x22, x22, x0
 mov w11, #58
 strb w11, [x22], #1
-b L95
-L107:
+b L94
+L106:
 cmp x28, #1024
-b.cc L110
+b.cc L109
 add x0, x19, x10
 mov x1, x28
 str x10, [sp, #88]
-adr x30, L108
-b L178
-L108:
+adr x30, L107
+b L176
+L107:
 ldr x10, [sp, #88]
-cbz x0, L110
+cbz x0, L109
 add x24, x24, #1
 mov w11, #9250
 strh w11, [x22]
 add x22, x22, #2
 mov x0, x24
-adr x30, L109
-b L124
-L109:
+adr x30, L108
+b L123
+L108:
 mov w11, #34
 strb w11, [x22], #1
-b L118
-L110:
+b L117
+L109:
 add x0, x19, x10
 mov x1, x28
 mov x2, x22
 mov x3, #0
-cbz x28, L111
+cbz x28, L110
 ldrb w11, [x0]
 cmp w11, #36
 cset x3, eq
-L111:
-adr x30, L112
+L110:
+adr x30, L111
 b L164
-L112:
+L111:
 add x22, x22, x0
-b L118
-L113:
+b L117
+L112:
 mov w11, #91
 mov x12, #0x200000000
-b L115
-L114:
+b L114
+L113:
 mov w11, #123
 mov x12, #0
-L115:
-cbz x28, L117
+L114:
+cbz x28, L116
 cmp x26, #64
-b.cs L121
-cbz x26, L116
+b.cs L120
+cbz x26, L115
 str x27, [x25, x26, lsl #3]
-L116:
+L115:
 add x26, x26, #1
 orr x27, x28, x12
 orr x27, x27, #0x100000000
 strb w11, [x22], #1
-b L95
-L117:
+b L94
+L116:
 strb w11, [x22], #1
 add w11, w11, #2
 strb w11, [x22], #1
-L118:
-cbz x26, L120
+L117:
+cbz x26, L119
 sub x27, x27, #1
 tst x27, #0xffffffff
-b.ne L95
+b.ne L94
 mov w11, #125
-tbz x27, #33, L119
+tbz x27, #33, L118
 mov w11, #93
-L119:
+L118:
 strb w11, [x22], #1
 sub x26, x26, #1
-cbz x26, L120
+cbz x26, L119
 ldr x27, [x25, x26, lsl #3]
-b L118
-L120:
+b L117
+L119:
 cmp x20, x21
-b.ne L121
+b.ne L120
 mov w11, #10
 strb w11, [x22], #1
 sub x0, x22, x23
-b L123
-L121:
+b L122
+L120:
 mov x0, #-1
-b L123
-L122:
+b L122
+L121:
 mov x0, #-2
-L123:
+L122:
 ldp x19, x20, [sp]
 ldp x21, x22, [sp, #16]
 ldp x23, x24, [sp, #32]
@@ -3671,32 +4157,32 @@ ldp x27, x28, [sp, #64]
 ldr x30, [sp, #80]
 add sp, sp, #608
 ret
-L124:
+L123:
 mov x9, #60
-L125:
-cbz x9, L126
+L124:
+cbz x9, L125
 lsr x10, x0, x9
-cbnz x10, L126
+cbnz x10, L125
 sub x9, x9, #4
-b L125
+b L124
+L125:
+adr x11, L128
 L126:
-adr x11, L129
-L127:
 lsr x10, x0, x9
 and x10, x10, #0xf
 ldrb w10, [x11, x10]
 strb w10, [x22], #1
-cbz x9, L128
+cbz x9, L127
 sub x9, x9, #4
-b L127
-L128:
+b L126
+L127:
 ret
-L129:
+L128:
 .word 0x33323130
 .word 0x37363534
 .word 0x62613938
 .word 0x66656463
-L130:
+L129:
 mov x15, x1
 lsr x2, x0, #52
 and x2, x2, #0x7ff
@@ -3705,32 +4191,32 @@ cmp x2, #2047
 b.eq L153
 lsl x4, x0, #1
 cbz x4, L154
-tbz x0, #63, L131
+tbz x0, #63, L130
 mov w4, #45
 strb w4, [x1], #1
-L131:
+L130:
 adr x16, L156
 sub x5, x2, #1023
 cmp x5, #52
-b.hi L132
+b.hi L131
 orr x3, x3, #0x10000000000000
 mov x6, #52
 sub x6, x6, x5
 lsr x7, x3, x6
 lsl x8, x7, x6
 cmp x8, x3
-b.ne L132
+b.ne L131
 mov x2, x7
 mov x8, #0
-b L140
-L132:
-cbz x2, L133
+b L139
+L131:
+cbz x2, L132
 orr x3, x3, #0x10000000000000
 sub x2, x2, #1075
-b L134
-L133:
+b L133
+L132:
 mov x2, #-1074
-L134:
+L133:
 and x4, x3, #0x1
 lsl x5, x3, #2
 add x6, x5, #2
@@ -3738,15 +4224,15 @@ ldp x9, x10, [x16]
 mul x8, x2, x9
 mov x11, #0x10000000000000
 cmp x3, x11
-b.ne L135
+b.ne L134
 add x11, x2, #1074
-cbz x11, L135
+cbz x11, L134
 sub x7, x5, #1
 sub x8, x8, x10
-b L136
-L135:
+b L135
+L134:
 sub x7, x5, #2
-L136:
+L135:
 asr x8, x8, #41
 ldr x11, [x16, #16]
 neg x10, x8
@@ -3789,7 +4275,7 @@ lsr x2, x9, #2
 add x7, x7, x4
 sub x6, x6, x4
 cmp x2, #10
-b.cc L137
+b.cc L136
 ldr x10, [x16, #24]
 .inst 0x9bca7c4b
 lsr x11, x11, #3
@@ -3803,11 +4289,11 @@ lsl x14, x12, #2
 cmp x14, x6
 cset x14, ls
 cmp x13, x14
-b.eq L137
+b.eq L136
 cmp x13, #0
 csel x2, x11, x12, ne
-b L140
-L137:
+b L139
+L136:
 add x12, x2, #1
 lsl x13, x2, #2
 cmp x7, x13
@@ -3816,21 +4302,33 @@ lsl x14, x12, #2
 cmp x14, x6
 cset x14, ls
 cmp x13, x14
-b.eq L138
+b.eq L137
 cmp x13, #0
 csel x2, x2, x12, ne
-b L140
-L138:
+b L139
+L137:
 add x13, x2, x12
 sub x13, x9, x13, lsl #1
 cmp x13, #0
-b.lt L140
-b.gt L139
-tbz w2, #0, L140
-L139:
+b.lt L139
+b.gt L138
+tbz w2, #0, L139
+L138:
 mov x2, x12
-L140:
+L139:
 sub sp, sp, #64
+movi v16.16b, #48
+adr x17, L162
+mov x9, #57600
+movk x9, #1525, lsl #16
+cmp x2, x9
+b.cs L140
+st1 {v16.16b}, [sp]
+add x3, sp, #9
+mov x11, x2
+mov x12, #1
+b L141
+L140:
 ldp x9, x10, [x16, #32]
 .inst 0x9bc97c4b
 lsr x11, x11, #53
@@ -3843,7 +4341,6 @@ movk x9, #1525, lsl #16
 msub x14, x13, x9, x12
 add w11, w11, #48
 strb w11, [sp]
-adr x17, L162
 add x3, sp, #1
 mov x11, x13
 mov x12, #2
@@ -3878,7 +4375,6 @@ add x3, x3, #8
 mov x11, x14
 sub x12, x12, #1
 cbnz x12, L141
-movi v16.16b, #48
 add x3, sp, #1
 ld1 {v0.16b}, [x3]
 cmeq v1.16b, v0.16b, v16.16b
@@ -6606,6 +7102,7 @@ mov w5, #36
 strb w5, [x2], #1
 L165:
 add x4, x0, x1
+adr x8, L175
 mov w5, #34
 dup v16.16b, w5
 mov w5, #92
@@ -6640,158 +7137,633 @@ L167:
 lsr x6, x6, #2
 add x0, x0, x6
 add x2, x2, x6
+ldrb w6, [x0]
+ldr x7, [x8, x6, lsl #3]
 b L169
 L168:
-cbz x5, L175
+cbz x5, L173
 ldrb w6, [x0]
-cmp w6, #32
-b.cc L169
-cmp w6, #34
-b.eq L169
-cmp w6, #92
-b.eq L169
-cmp w6, #237
-b.eq L169
+ldr x7, [x8, x6, lsl #3]
+cbnz x7, L169
 strb w6, [x2], #1
 add x0, x0, #1
-b L166
+sub x5, x5, #1
+b L168
 L169:
-ldrb w6, [x0]
-cmp w6, #237
-b.eq L172
-mov w7, #92
-strb w7, [x2], #1
+lsr x10, x7, #56
+cmp x10, #255
+b.eq L170
+str x7, [x2]
+add x2, x2, x10
 add x0, x0, #1
-cmp w6, #34
-b.eq L170
-cmp w6, #92
-b.eq L170
-adr x7, L176
-ldrb w8, [x7, x6]
-cbz w8, L171
-strb w8, [x2], #1
 b L166
 L170:
-strb w6, [x2], #1
-b L166
-L171:
-mov w7, #117
-strb w7, [x2], #1
-mov w7, #48
-strb w7, [x2], #1
-strb w7, [x2], #1
-adr x7, L177
-lsr w8, w6, #4
-ldrb w8, [x7, x8]
-strb w8, [x2], #1
-and w8, w6, #0xf
-ldrb w8, [x7, x8]
-strb w8, [x2], #1
-b L166
-L172:
 sub x5, x4, x0
 cmp x5, #3
-b.cc L174
+b.cc L172
 ldrb w7, [x0, #1]
-ldrb w8, [x0, #2]
+ldrb w10, [x0, #2]
 cmp w7, #160
-b.cc L173
-mov w5, #92
-strb w5, [x2], #1
-mov w5, #117
-strb w5, [x2], #1
+b.cc L171
+mov w5, #30044
+strh w5, [x2]
 mov w5, #100
-strb w5, [x2], #1
-adr x5, L177
+strb w5, [x2, #2]
+add x2, x2, #3
+adr x5, L174
 lsr w6, w7, #2
 and w6, w6, #0xf
 ldrb w6, [x5, x6]
 strb w6, [x2], #1
 and w6, w7, #0x3
 lsl w6, w6, #2
-lsr w1, w8, #4
+lsr w1, w10, #4
 and w1, w1, #0x3
 orr w6, w6, w1
 ldrb w6, [x5, x6]
 strb w6, [x2], #1
-and w6, w8, #0xf
+and w6, w10, #0xf
 ldrb w6, [x5, x6]
 strb w6, [x2], #1
 add x0, x0, #3
 b L166
-L173:
+L171:
 strb w6, [x2], #1
 strb w7, [x2], #1
-strb w8, [x2], #1
+strb w10, [x2], #1
 add x0, x0, #3
 b L166
-L174:
+L172:
 strb w6, [x2], #1
 add x0, x0, #1
 b L166
-L175:
+L173:
 mov w5, #34
 strb w5, [x2], #1
 sub x0, x2, x9
 ret
-L176:
-.word 0x00000000
-.word 0x00000000
-.word 0x006e7462
-.word 0x00007266
-.word 0x00000000
-.word 0x00000000
-.word 0x00000000
-.word 0x00000000
-L177:
+L174:
 .word 0x33323130
 .word 0x37363534
 .word 0x62613938
 .word 0x66656463
-L178:
+L175:
+.word 0x3030755c
+.word 0x06003030
+.word 0x3030755c
+.word 0x06003130
+.word 0x3030755c
+.word 0x06003230
+.word 0x3030755c
+.word 0x06003330
+.word 0x3030755c
+.word 0x06003430
+.word 0x3030755c
+.word 0x06003530
+.word 0x3030755c
+.word 0x06003630
+.word 0x3030755c
+.word 0x06003730
+.word 0x0000625c
+.word 0x02000000
+.word 0x0000745c
+.word 0x02000000
+.word 0x00006e5c
+.word 0x02000000
+.word 0x3030755c
+.word 0x06006230
+.word 0x0000665c
+.word 0x02000000
+.word 0x0000725c
+.word 0x02000000
+.word 0x3030755c
+.word 0x06006530
+.word 0x3030755c
+.word 0x06006630
+.word 0x3030755c
+.word 0x06003031
+.word 0x3030755c
+.word 0x06003131
+.word 0x3030755c
+.word 0x06003231
+.word 0x3030755c
+.word 0x06003331
+.word 0x3030755c
+.word 0x06003431
+.word 0x3030755c
+.word 0x06003531
+.word 0x3030755c
+.word 0x06003631
+.word 0x3030755c
+.word 0x06003731
+.word 0x3030755c
+.word 0x06003831
+.word 0x3030755c
+.word 0x06003931
+.word 0x3030755c
+.word 0x06006131
+.word 0x3030755c
+.word 0x06006231
+.word 0x3030755c
+.word 0x06006331
+.word 0x3030755c
+.word 0x06006431
+.word 0x3030755c
+.word 0x06006531
+.word 0x3030755c
+.word 0x06006631
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x0000225c
+.word 0x02000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00005c5c
+.word 0x02000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0xff000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+L176:
 cmp x1, #1024
-b.cc L191
+b.cc L189
 add x4, x0, x1
 mov x5, x0
 mov w6, #237
 dup v16.16b, w6
-L179:
+L177:
 sub x7, x4, x5
 cmp x7, #16
-b.cc L181
+b.cc L179
 ld1 {v0.16b}, [x5]
 cmeq v1.16b, v0.16b, v16.16b
 .inst 0x0f0c8421
 .inst 0x9e660028
-cbnz x8, L180
+cbnz x8, L178
 add x5, x5, #16
-b L179
-L180:
+b L177
+L178:
 .inst 0xdac00108
 .inst 0xdac01108
 lsr x8, x8, #2
 add x5, x5, x8
-b L182
-L181:
-cbz x7, L183
+b L180
+L179:
+cbz x7, L181
 ldrb w8, [x5]
 cmp w8, #237
-b.eq L182
+b.eq L180
 add x5, x5, #1
-b L179
-L182:
+b L177
+L180:
 add x5, x5, #1
 cmp x5, x4
-b.cs L183
+b.cs L181
 ldrb w8, [x5]
 and w8, w8, #0xe0
 cmp w8, #160
-b.eq L191
-b L179
-L183:
+b.eq L189
+b L177
+L181:
 mov x6, #3072
 cmp x1, x6
-b.cs L190
+b.cs L188
 movi v6.16b, #0
 movi v7.16b, #0
 mov w6, #192
@@ -6802,10 +7774,10 @@ mov w6, #240
 dup v19.16b, w6
 mov x5, x0
 mov x9, #0
-L184:
+L182:
 sub x7, x4, x5
 cmp x7, #16
-b.cc L185
+b.cc L183
 ld1 {v0.16b}, [x5]
 and v1.16b, v0.16b, v17.16b
 cmeq v1.16b, v1.16b, v18.16b
@@ -6814,30 +7786,30 @@ and v2.16b, v0.16b, v19.16b
 cmeq v2.16b, v2.16b, v19.16b
 sub v7.16b, v7.16b, v2.16b
 add x5, x5, #16
-b L184
-L185:
-cbz x7, L188
+b L182
+L183:
+cbz x7, L186
 ldrb w8, [x5]
 and w6, w8, #0xc0
 cmp w6, #128
-b.ne L186
+b.ne L184
 sub x9, x9, #1
-L186:
+L184:
 and w6, w8, #0xf0
 cmp w6, #240
-b.ne L187
+b.ne L185
 add x9, x9, #1
-L187:
+L185:
 add x5, x5, #1
 sub x7, x7, #1
-b L185
-L188:
+b L183
+L186:
 sub sp, sp, #32
 st1 {v6.16b}, [sp]
 mov x5, #0
 add x7, sp, #16
 st1 {v7.16b}, [x7]
-L189:
+L187:
 ldrb w6, [sp, x5]
 sub x9, x9, x6
 add x7, sp, #16
@@ -6845,15 +7817,15 @@ ldrb w6, [x7, x5]
 add x9, x9, x6
 add x5, x5, #1
 cmp x5, #16
-b.cc L189
+b.cc L187
 add sp, sp, #32
 add x9, x9, x1
 cmp x9, #1024
-b.cc L191
-L190:
+b.cc L189
+L188:
 mov x0, #1
 ret
-L191:
+L189:
 mov x0, #0
 ret
 </ilk-gen>
