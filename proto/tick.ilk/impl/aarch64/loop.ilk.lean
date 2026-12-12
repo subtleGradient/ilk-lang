@@ -12,3 +12,419 @@ theorem ex_slow_dropped_proof : ex_slow_dropped := by refine ⟨?_, ?_⟩ <;> de
 theorem ex_not_found_proof : ex_not_found := by refine ⟨?_, ?_⟩ <;> decide +kernel
 theorem ex_no_reason_rejected_proof : ex_no_reason_rejected := by refine ⟨?_, ?_⟩ <;> decide +kernel
 theorem ex_among_proof : ex_among := by refine ⟨?_, ?_⟩ <;> decide +kernel
+
+open IlkLean.A64
+
+theorem loopEnv_allow (a : Access) : loopEnv.allow a = true := rfl
+
+theorem tableFits_proof : tableFits := by
+  refine fun f hf ↦ ?_
+  omega
+
+theorem directEdges_proof : directEdges := by
+  refine ⟨rfl, ?_⟩
+  decide +kernel
+
+theorem arenaBases_proof : arenaBases := by
+  refine fun _ _ _ _ h ↦ ⟨run_keepsX (r := 26) (by omega) ?_ h, run_keepsX (r := 27) (by omega) ?_ h⟩
+  · decide +kernel
+  · decide +kernel
+
+-- As for sub_flags32, keep the kernel from reducing a symbolic subtract by a
+-- literal as a very long sequence of successors. These branches inspect Z only.
+theorem loopFlags (x y : BitVec 64) :
+    (addWithCarry x (~~~y) true).2 =
+      { n := (x - y).msb, z := decide (x = y), c := decide (y.toNat ≤ x.toNat),
+        v := decide ((x - y).toInt ≠ x.toInt + (~~~y).toInt + Int.ofNat true.toNat) } := by
+  have e : BitVec.ofNat 64 (x.toNat + (~~~y).toNat + true.toNat) = x - y := addWithCarry_sub x y
+  have hz : (addWithCarry x (~~~y) true).2.z = decide (x = y) := bool_eq_decide (sub_z64 x y)
+  have hc : (addWithCarry x (~~~y) true).2.c = decide (y.toNat ≤ x.toNat) := bool_eq_decide (sub_c64 x y)
+  refine (congr (congr (congr (congrArg Flags.mk (congrArg BitVec.msb e)) hz) hc)
+    (congrArg (fun r ↦ decide (r.toInt ≠ x.toInt + (~~~y).toInt + Int.ofNat true.toNat)) e) :
+    Flags.mk _ _ _ _ = Flags.mk _ _ _ _)
+
+theorem bridgeSlow (path : chunkPath) : slowDrop := by
+  refine fun s fds watched ↦ ?_
+  have ⟨t, l, hr, hg, args, hm, paths⟩ := path s
+  have ⟨trap, nr, fd, buf, len, flags, z4, z5⟩ := args
+  have call : request t = .sendto (s.getX 16).toNat (payload s (s.getX 27 + 1088).toNat 47) := by
+    simp only [request, nr, fd, buf, len, flags, z4, z5, payload, State.byteAt, hm]
+    refine rfl
+  refine ⟨t, l, hr, hg, call, ?_, ?_⟩
+  · refine ⟨resume t (resultX (.err 11)) t.mem, trap, call.symm, ?_, rfl⟩
+    simp only [kernelReply, call]
+    refine ⟨rfl, by omega, by omega, rfl⟩
+  · refine fun ev u hsvc hs ↦ ?_
+    have ⟨_, _, hk, hu⟩ := hsvc
+    have mem : u.mem = t.mem := by
+      simp only [kernelReply, call] at hk
+      cases er : ev.ret with
+      | err e => simp only [er] at hk; refine hk.2.2.2
+      | _ => simp only [er] at hk; refine hk.2
+    have he : u = resume t (resultX ev.ret) t.mem := hu.trans (congrArg (resume t (resultX ev.ret)) mem)
+    have ⟨v, ll, hv, ge, close, mv⟩ := (paths (resultX ev.ret)).1 hs
+    simp only [he]
+    have ⟨tr, cn, cf⟩ := close
+    refine ⟨v, ll, hv, ge, tr, ?_, mv⟩
+    have n8 : v.getX 8 = 57 := cn
+    have f0 : v.getX 0 = s.getX 16 := cf
+    simp only [request, n8, f0]
+    refine rfl
+
+-- Generated below by laws/loop_blocks.py.
+
+theorem entry137 : pcAt 137 = 0x40030c#64 := rfl
+theorem word137 : instAt loopEnv 0x40030c#64 = some (.orrShift 0x13#5 0x00#6 0x1f#5 0x00#5) := rfl
+theorem word138 : instAt loopEnv 0x400310#64 = some (.orrShift 0x1b#5 0x00#6 0x1f#5 0x01#5) := rfl
+theorem word139 : instAt loopEnv 0x400314#64 = some (.movz true 0x0#2 0x0040#16 0x02#5) := rfl
+theorem word140 : instAt loopEnv 0x400318#64 = some (.movnW 0#2 0#16 3#5) := rfl
+theorem word141 : instAt loopEnv 0x40031c#64 = some (.movz true 0x0#2 0x0000#16 0x04#5) := rfl
+theorem word142 : instAt loopEnv 0x400320#64 = some (.movz true 0x0#2 0x0008#16 0x05#5) := rfl
+theorem word143 : instAt loopEnv 0x400324#64 = some (.movz true 0x0#2 0x0016#16 0x08#5) := rfl
+theorem word144 : fetch loopEnv 0x400328#64 = some 0xd4000001 := rfl
+
+theorem waitArgs_proof : waitArgs := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, BitVec.reduceNot, setW_eq, entry137,
+    exec_orrShift, word137, word138, exec_movz, word139, exec_movnW,
+    word140, word141, word142, word143, word144]
+
+theorem entry167 : pcAt 167 = 0x400384#64 := rfl
+theorem word167 : instAt loopEnv 0x400384#64 = some (.orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) := rfl
+theorem word168 : instAt loopEnv 0x400388#64 = some (.addImm true 0x001#12 0x1b#5 0x01#5) := rfl
+theorem word169 : instAt loopEnv 0x40038c#64 = some (.movz true 0x0#2 0x1000#16 0x02#5) := rfl
+theorem word170 : instAt loopEnv 0x400390#64 = some (.movz true 0x0#2 0x003f#16 0x08#5) := rfl
+theorem word171 : fetch loopEnv 0x400394#64 = some 0xd4000001 := rfl
+
+theorem readArgs_proof : readArgs := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, BitVec.reduceHShiftLeft, entry167, exec_orrShift,
+    word167, exec_addImm, word168, exec_movz, word169, word170,
+    word171]
+
+theorem entry270 : pcAt 270 = 0x400520#64 := rfl
+theorem word270 : instAt loopEnv 0x400520#64 = some (.orrShift 0x14#5 0x00#6 0x1f#5 0x00#5) := rfl
+theorem word271 : instAt loopEnv 0x400524#64 = some (.addImm false 0x400#12 0x1b#5 0x01#5) := rfl
+theorem word272 : instAt loopEnv 0x400528#64 = some (.movz true 0x0#2 0x0008#16 0x02#5) := rfl
+theorem word273 : instAt loopEnv 0x40052c#64 = some (.movz true 0x0#2 0x003f#16 0x08#5) := rfl
+theorem word274 : fetch loopEnv 0x400530#64 = some 0xd4000001 := rfl
+
+theorem timerArgs_proof : timerArgs := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, entry270, exec_orrShift, word270,
+    exec_addImm, word271, exec_movz, word272, word273, word274]
+
+theorem entry277 : pcAt 277 = 0x40053c#64 := rfl
+theorem word277 : instAt loopEnv 0x40053c#64 = some (.movz true 0x0#2 0x0000#16 0x00#5) := rfl
+theorem word278 : instAt loopEnv 0x400540#64 = some (.addImm false 0x410#12 0x1b#5 0x01#5) := rfl
+theorem word279 : instAt loopEnv 0x400544#64 = some (.movz true 0x0#2 0x0071#16 0x08#5) := rfl
+theorem word280 : fetch loopEnv 0x400548#64 = some 0xd4000001 := rfl
+
+theorem clockArgs_proof : clockArgs := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, entry277, exec_movz, word277,
+    exec_addImm, word278, word279, word280]
+
+theorem entry229 : pcAt 229 = 0x40047c#64 := rfl
+theorem word229 : instAt loopEnv 0x40047c#64 = some (.orrShift 0x0f#5 0x00#6 0x1f#5 0x00#5) := rfl
+theorem word230 : instAt loopEnv 0x400480#64 = some (.movz true 0x0#2 0x0000#16 0x01#5) := rfl
+theorem word231 : instAt loopEnv 0x400484#64 = some (.movz true 0x0#2 0x0000#16 0x02#5) := rfl
+theorem word232 : instAt loopEnv 0x400488#64 = some (.movz true 0x0#2 0x0126#16 0x09#5) := rfl
+theorem word233 : instAt loopEnv 0x40048c#64 = some (.ldrW 0x09#5 true 0x1b#5 0x03#5) := rfl
+theorem word234 : instAt loopEnv 0x400490#64 = some (.movz true 0x0#2 0x00f2#16 0x08#5) := rfl
+theorem word235 : fetch loopEnv 0x400494#64 = some 0xd4000001 := rfl
+
+theorem acceptArgs_proof : acceptArgs := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, oneWord, getW_eq, getWSP_eq,
+    setW_eq, BitVec.reduceHShiftLeft, spMisaligned_eq, decide_false, Bool.false_and, loopEnv_allow,
+    true_or, or_true, BitVec.add_zero, addWithCarry_sub32, entry229, exec_orrShift,
+    word229, exec_movz, word230, word231, word232, exec_ldrW,
+    word233, word234, word235]
+
+theorem entry244 : pcAt 244 = 0x4004b8#64 := rfl
+theorem word244 : instAt loopEnv 0x4004b8#64 = some (.orrShift 0x00#5 0x00#6 0x1f#5 0x0e#5) := rfl
+theorem word245 : instAt loopEnv 0x4004bc#64 = some (.movz true 0x0#2 0x0136#16 0x09#5) := rfl
+theorem word246 : instAt loopEnv 0x4004c0#64 = some (.strW 0x09#5 true 0x1b#5 0x0e#5) := rfl
+theorem word247 : instAt loopEnv 0x4004c4#64 = some (.orrShift 0x13#5 0x00#6 0x1f#5 0x00#5) := rfl
+theorem word248 : instAt loopEnv 0x4004c8#64 = some (.movz true 0x0#2 0x0001#16 0x01#5) := rfl
+theorem word249 : instAt loopEnv 0x4004cc#64 = some (.orrShift 0x0e#5 0x00#6 0x1f#5 0x02#5) := rfl
+theorem word250 : instAt loopEnv 0x4004d0#64 = some (.addImm false 0x4d0#12 0x1b#5 0x03#5) := rfl
+theorem word251 : instAt loopEnv 0x4004d4#64 = some (.movz true 0x0#2 0x0015#16 0x08#5) := rfl
+theorem word252 : fetch loopEnv 0x4004d8#64 = some 0xd4000001 := rfl
+
+theorem addArgs_proof : addArgs := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, oneWord, getW_eq, getWSP_eq,
+    setW_eq, BitVec.reduceHShiftLeft, spMisaligned_eq, decide_false, Bool.false_and, loopEnv_allow,
+    true_or, or_true, BitVec.add_zero, addWithCarry_sub32, entry244, exec_orrShift,
+    word244, exec_movz, word245, exec_strW, word246, word247,
+    word248, word249, exec_addImm, word250, word251, word252]
+
+theorem entry267 : pcAt 267 = 0x400514#64 := rfl
+theorem word267 : instAt loopEnv 0x400514#64 = some (.movz true 0x0#2 0x0039#16 0x08#5) := rfl
+theorem word268 : fetch loopEnv 0x400518#64 = some 0xd4000001 := rfl
+theorem word269 : instAt loopEnv 0x40051c#64 = some (.b 0x3ffffd5#26) := rfl
+
+theorem overflowClose_proof : overflowClose := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, resume, closeArgs, entry267,
+    exec_movz, word267, word268, exec_b, word269]
+  refine fun _ ↦ rfl
+
+theorem entry321 : pcAt 321 = 0x4005ec#64 := rfl
+theorem word321 : instAt loopEnv 0x4005ec#64 = some (.strW 0x1f#5 false 0x0c#5 0x1f#5) := rfl
+theorem word322 : instAt loopEnv 0x4005f0#64 = some (.subsImmW false 0x001#12 0x18#5 0x18#5) := rfl
+theorem word323 : instAt loopEnv 0x4005f4#64 = some (.b 0x3ffffe0#26) := rfl
+
+theorem freeTick_proof : freeTick := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, oneWord, getW_eq, getWSP_eq,
+    setW_eq, BitVec.reduceHShiftLeft, spMisaligned_eq, decide_false, Bool.false_and, loopEnv_allow,
+    true_or, or_true, BitVec.add_zero, addWithCarry_sub32, entry321, exec_strW,
+    word321, exec_subsImmW, word322, exec_b, word323]
+  refine rfl
+
+theorem entry220 : pcAt 220 = 0x400458#64 := rfl
+theorem word220 : instAt loopEnv 0x400458#64 = some (.addShift 0x1c#5 0x04#6 0x1a#5 0x0c#5) := rfl
+theorem word221 : instAt loopEnv 0x40045c#64 = some (.strW 0x1f#5 false 0x0c#5 0x1f#5) := rfl
+theorem word222 : instAt loopEnv 0x400460#64 = some (.subsImmW false 0x001#12 0x18#5 0x18#5) := rfl
+theorem word223 : instAt loopEnv 0x400464#64 = some (.b 0x3ffffb6#26) := rfl
+
+theorem freeClient_proof : freeClient := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, oneWord, getW_eq, getWSP_eq,
+    setW_eq, BitVec.reduceHShiftLeft, spMisaligned_eq, decide_false, Bool.false_and, loopEnv_allow,
+    true_or, or_true, BitVec.add_zero, addWithCarry_sub32, entry220, exec_addShift,
+    word220, exec_strW, word221, exec_subsImmW, word222, exec_b,
+    word223]
+  refine rfl
+
+theorem entry253 : pcAt 253 = 0x4004dc#64 := rfl
+theorem word253 : instAt loopEnv 0x4004dc#64 = some (.addShift 0x0e#5 0x04#6 0x1a#5 0x0c#5) := rfl
+theorem word254 : instAt loopEnv 0x4004e0#64 = some (.movz true 0x0#2 0x0001#16 0x09#5) := rfl
+theorem word255 : instAt loopEnv 0x4004e4#64 = some (.strW 0x1f#5 false 0x0c#5 0x09#5) := rfl
+theorem word256 : instAt loopEnv 0x4004e8#64 = some (.strW 0x09#5 true 0x0c#5 0x1f#5) := rfl
+theorem word257 : instAt loopEnv 0x4004ec#64 = some (.movz true 0x0#2 0x0002#16 0x09#5) := rfl
+theorem word258 : instAt loopEnv 0x4004f0#64 = some (.strW 0x09#5 true 0x0c#5 0x1f#5) := rfl
+theorem word259 : instAt loopEnv 0x4004f4#64 = some (.movz true 0x0#2 0x0003#16 0x09#5) := rfl
+theorem word260 : instAt loopEnv 0x4004f8#64 = some (.strW 0x09#5 true 0x0c#5 0x1f#5) := rfl
+theorem word261 : instAt loopEnv 0x4004fc#64 = some (.addImm false 0x001#12 0x18#5 0x18#5) := rfl
+
+theorem allocSlot_proof : allocSlot := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, oneWord, getW_eq, getWSP_eq,
+    setW_eq, BitVec.reduceHShiftLeft, spMisaligned_eq, decide_false, Bool.false_and, loopEnv_allow,
+    true_or, or_true, BitVec.add_zero, addWithCarry_sub32, slotWrites, BitVec.add_assoc,
+    entry253, exec_addShift, word253, exec_movz, word254, exec_strW,
+    word255, word256, word257, word258, word259, word260,
+    exec_addImm, word261]
+  refine rfl
+
+theorem entry281 : pcAt 281 = 0x40054c#64 := rfl
+theorem word281 : instAt loopEnv 0x40054c#64 = some (.orrShift 0x1a#5 0x00#6 0x1f#5 0x00#5) := rfl
+theorem word282 : instAt loopEnv 0x400550#64 = some (.addImm false 0x400#12 0x1b#5 0x01#5) := rfl
+theorem word283 : instAt loopEnv 0x400554#64 = some (.orrShift 0x19#5 0x00#6 0x1f#5 0x02#5) := rfl
+
+theorem countArgs_proof : countArgs := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, entry281, exec_orrShift, word281,
+    exec_addImm, word282, word283]
+  refine rfl
+
+theorem entry238 : pcAt 238 = 0x4004a0#64 := rfl
+theorem word238 : instAt loopEnv 0x4004a0#64 = some (.movz true 0x0#2 0xa7f8#16 0x11#5) := rfl
+theorem word239 : instAt loopEnv 0x4004a4#64 = some (.subsShift 0x11#5 0x00#6 0x18#5 0x1f#5) := rfl
+theorem word240 : instAt loopEnv 0x4004a8#64 = some (.bCond 0x0001b#19 0x2#4) := rfl
+
+theorem capFull_proof : capFull := by
+  refine fun s ↦ ?_
+  refine fun full ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, cond_cs_mk, decide_eq_true_eq, closeArgs,
+    full, entry238, exec_movz, word238, exec_subsShift, word239,
+    exec_bCond, word240, word267, word268]
+
+theorem word241 : instAt loopEnv 0x4004ac#64 = some (.addImm false 0x040#12 0x11#5 0x09#5) := rfl
+theorem word242 : instAt loopEnv 0x4004b0#64 = some (.subsShift 0x09#5 0x00#6 0x00#5 0x1f#5) := rfl
+theorem word243 : instAt loopEnv 0x4004b4#64 = some (.bCond 0x00018#19 0x2#4) := rfl
+
+theorem capSpace_proof : capSpace := by
+  refine fun s ↦ ?_
+  refine fun hc hf ↦ ?_
+  have space : ¬ 43000 ≤ (s.getX 24#5).toNat := by omega
+  have fits : ¬ 43064 ≤ (s.getX 0#5).toNat := by omega
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, cond_cs_mk, decide_eq_true_eq, space,
+    fits, entry238, exec_movz, word238, exec_subsShift, word239,
+    exec_bCond, word240, exec_addImm, word241, word242, word243]
+  refine rfl
+
+theorem entry191 : pcAt 191 = 0x4003e4#64 := rfl
+theorem word191 : instAt loopEnv 0x4003e4#64 = some (.orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) := rfl
+theorem word192 : instAt loopEnv 0x4003e8#64 = some (.adr 0x0#2 0x00107#19 0x01#5) := rfl
+theorem word193 : instAt loopEnv 0x4003ec#64 = some (.movz true 0x0#2 0x01c1#16 0x02#5) := rfl
+theorem word194 : instAt loopEnv 0x4003f0#64 = some (.movz true 0x0#2 0x4040#16 0x03#5) := rfl
+theorem word195 : instAt loopEnv 0x4003f4#64 = some (.movz true 0x0#2 0x0000#16 0x04#5) := rfl
+theorem word196 : instAt loopEnv 0x4003f8#64 = some (.movz true 0x0#2 0x0000#16 0x05#5) := rfl
+theorem word197 : instAt loopEnv 0x4003fc#64 = some (.movz true 0x0#2 0x00ce#16 0x08#5) := rfl
+theorem word198 : fetch loopEnv 0x400400#64 = some 0xd4000001 := rfl
+theorem word199 : instAt loopEnv 0x400404#64 = some (.subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) := rfl
+theorem word200 : instAt loopEnv 0x400408#64 = some (.bCond 0x00011#19 0x1#4) := rfl
+theorem word217 : instAt loopEnv 0x40044c#64 = some (.orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) := rfl
+theorem word218 : instAt loopEnv 0x400450#64 = some (.movz true 0x0#2 0x0039#16 0x08#5) := rfl
+theorem word219 : fetch loopEnv 0x400454#64 = some 0xd4000001 := rfl
+
+theorem headPath_proof : headPath := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, sendArgs, closeArgs, resume,
+    cond_ne_mk, decide_eq_false_iff_not, not_true_eq_false, not_false_eq_true, entry191, exec_orrShift,
+    word191, exec_adr, word192, exec_movz, word193, word194,
+    word195, word196, word197, word198, exec_subsShift, word199,
+    exec_bCond, word200, word217, word218, word219]
+  refine fun r ↦ ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · simp only [h, quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, sendArgs, closeArgs, resume,
+    cond_ne_mk, decide_eq_false_iff_not, not_true_eq_false, not_false_eq_true, entry191, exec_orrShift,
+    word191, exec_adr, word192, exec_movz, word193, word194,
+    word195, word196, word197, word198, exec_subsShift, word199,
+    exec_bCond, word200, word217, word218, word219]
+  · simp only [h, quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, sendArgs, closeArgs, resume,
+    cond_ne_mk, decide_eq_false_iff_not, not_true_eq_false, not_false_eq_true, entry191, exec_orrShift,
+    word191, exec_adr, word192, exec_movz, word193, word194,
+    word195, word196, word197, word198, exec_subsShift, word199,
+    exec_bCond, word200, word217, word218, word219]
+    refine rfl
+
+theorem entry206 : pcAt 206 = 0x400420#64 := rfl
+theorem word206 : instAt loopEnv 0x400420#64 = some (.orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) := rfl
+theorem word207 : instAt loopEnv 0x400424#64 = some (.adr 0x0#2 0x00169#19 0x01#5) := rfl
+theorem word208 : instAt loopEnv 0x400428#64 = some (.movz true 0x0#2 0x0065#16 0x02#5) := rfl
+theorem word209 : instAt loopEnv 0x40042c#64 = some (.movz true 0x0#2 0x4040#16 0x03#5) := rfl
+theorem word210 : instAt loopEnv 0x400430#64 = some (.movz true 0x0#2 0x0000#16 0x04#5) := rfl
+theorem word211 : instAt loopEnv 0x400434#64 = some (.movz true 0x0#2 0x0000#16 0x05#5) := rfl
+theorem word212 : instAt loopEnv 0x400438#64 = some (.movz true 0x0#2 0x00ce#16 0x08#5) := rfl
+theorem word213 : fetch loopEnv 0x40043c#64 = some 0xd4000001 := rfl
+theorem word214 : instAt loopEnv 0x400440#64 = some (.b 0x0000003#26) := rfl
+
+theorem notFoundPath_proof : notFoundPath := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, sendArgs, closeArgs, resume,
+    entry206, exec_orrShift, word206, exec_adr, word207, exec_movz,
+    word208, word209, word210, word211, word212, word213,
+    exec_b, word214, word217, word218, word219]
+  refine fun _ ↦ True.intro
+
+theorem entry308 : pcAt 308 = 0x4005b8#64 := rfl
+theorem word308 : instAt loopEnv 0x4005b8#64 = some (.orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) := rfl
+theorem word309 : instAt loopEnv 0x4005bc#64 = some (.addImm false 0x440#12 0x1b#5 0x01#5) := rfl
+theorem word310 : instAt loopEnv 0x4005c0#64 = some (.movz true 0x0#2 0x002f#16 0x02#5) := rfl
+theorem word311 : instAt loopEnv 0x4005c4#64 = some (.movz true 0x0#2 0x4040#16 0x03#5) := rfl
+theorem word312 : instAt loopEnv 0x4005c8#64 = some (.movz true 0x0#2 0x0000#16 0x04#5) := rfl
+theorem word313 : instAt loopEnv 0x4005cc#64 = some (.movz true 0x0#2 0x0000#16 0x05#5) := rfl
+theorem word314 : instAt loopEnv 0x4005d0#64 = some (.movz true 0x0#2 0x00ce#16 0x08#5) := rfl
+theorem word315 : fetch loopEnv 0x4005d4#64 = some 0xd4000001 := rfl
+theorem word316 : instAt loopEnv 0x4005d8#64 = some (.subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) := rfl
+theorem word317 : instAt loopEnv 0x4005dc#64 = some (.bCond 0x7ffe6#19 0x0#4) := rfl
+theorem word318 : instAt loopEnv 0x4005e0#64 = some (.orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) := rfl
+theorem word319 : instAt loopEnv 0x4005e4#64 = some (.movz true 0x0#2 0x0039#16 0x08#5) := rfl
+theorem word320 : fetch loopEnv 0x4005e8#64 = some 0xd4000001 := rfl
+
+theorem chunkPath_proof : chunkPath := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, sendArgs, closeArgs, resume,
+    cond_eq_mk, decide_eq_true_eq, entry308, exec_orrShift, word308, exec_addImm,
+    word309, exec_movz, word310, word311, word312, word313,
+    word314, word315, exec_subsShift, word316, exec_bCond, word317,
+    word318, word319, word320]
+  refine fun r ↦ ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · simp only [h, quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, sendArgs, closeArgs, resume,
+    cond_eq_mk, decide_eq_true_eq, entry308, exec_orrShift, word308, exec_addImm,
+    word309, exec_movz, word310, word311, word312, word313,
+    word314, word315, exec_subsShift, word316, exec_bCond, word317,
+    word318, word319, word320]
+  · simp only [h, quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, sendArgs, closeArgs, resume,
+    cond_eq_mk, decide_eq_true_eq, entry308, exec_orrShift, word308, exec_addImm,
+    word309, exec_movz, word310, word311, word312, word313,
+    word314, word315, exec_subsShift, word316, exec_bCond, word317,
+    word318, word319, word320]
+    refine rfl
+
+theorem slowDrop_proof : slowDrop := bridgeSlow chunkPath_proof
