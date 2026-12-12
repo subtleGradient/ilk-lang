@@ -2,7 +2,7 @@
 id: task-tick-prove-loop
 level: low
 status: pending
-blocked_by: ["task-tick-prove-cells", "task-tick-loop-trace", "task-tick-loop-productivity", "task-tick-setup-proof", "task-tick-nonreturning-gate"]
+blocked_by: ["task-tick-prove-cells", "task-tick-loop-trace", "task-tick-loop-productivity", "task-tick-setup-proof", "task-tick-nonreturning-gate", "task-tick-nonreturning-admission"]
 ---
 
 # Prove the AArch64 event loop under the system-call contract
@@ -82,8 +82,8 @@ every silent path to a trap and every wake to the next wait under normal returns
 The [setup proof](task-tick-setup-proof.md) derives the loop preconditions and
 initial watches from process entry and checks the failure exit separately.
 
-**Still open:** apply a
-[nonreturning proof gate](task-tick-nonreturning-gate.md) to the composed ELF theorem.
+The [nonreturning gate](task-tick-nonreturning-gate.md) checks a composed theorem for
+the pinned ELF. **Still open:** [verdict admission](task-tick-nonreturning-admission.md).
 Scheduling, peer receipt and wall time are separate. No whole-server label earned.
 
 ## Nonreturning gate review (2026-12-12, `0a20677`)

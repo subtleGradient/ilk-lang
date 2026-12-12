@@ -13,7 +13,8 @@ Each record key is decided on its own:
   2. Two equal records: kept.
   3. Same identity: two records about the same cell (the same `hash`) from the same check versions (the same
      `checks`), or two proof or ratify records with the same `inputs`, are valid or stale together. The one with the
-     newer `checked` is kept. No files are read.
+     newer `checked` is kept. A nonreturning receipt also needs identical program,
+     law and credit metadata for this fast path. No files are read.
   4. Otherwise each record is judged against the files here. Nothing is run. A cell record's hash is recomputed the
      way `ilk status` does it, with the record's own platform (os and arch from its key), its toolchain pin
      (`toolchains`) and, for a device cell, its `driver`. Its `checks` are compared with today's check versions. A
@@ -75,6 +76,9 @@ def same_identity(key: str, a: dict, b: dict) -> bool:
         return bool(a.get("hash")) and a.get("hash") == b.get("hash") and bool(a.get("checks")) and \
             a.get("checks") == b.get("checks")
     if k in ("proof", "ratify"):
+        if "program" in a or "program" in b:
+            if any(a.get(f) != b.get(f) for f in ("status", "program", "laws", "law_label", "earns")):
+                return False
         return a.get("inputs") is not None and a.get("inputs") == b.get("inputs") and a.get("unread") == b.get("unread")
     return False
 
@@ -196,6 +200,9 @@ class Judge:
             cur = self.labels.proof_inputs(pkg, sp[1], sp[2])
             if cur is None:
                 return (0, 0), "the proof can't be assembled from these files"
+            profile = self.labels.program_profile(pkg, sp[1], sp[2])
+            if profile and not self.labels.program_current(profile, cur, rec):
+                return (0, 0), "nonreturning evidence missing, inconsistent or stale"
             return ((2, 0), "current") if cur[0] == rec.get("inputs") else ((0, 0), "for other files than these")
         if k == "ratify":
             pkg_name, col = key.split(":", 1)[0], key.split(":", 1)[1].split("/", 1)[0]

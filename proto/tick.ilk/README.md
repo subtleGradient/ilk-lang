@@ -110,6 +110,44 @@ facts about the law's own definitions, not about any machine code:
 of `LoopLaw 43000 exact`, `Wire` and `AtMostN 43000` together from the executed prefix. This
 leaves a whole-server proof label and `DecidedBy classify` in general open.
 
+### Whole-program gate: `TickLinuxA64V1`
+
+The [checker profile](../../ilk/labels.toml) fixes one binary, one listing and one
+pre-proof Lean environment. [The driver](../../ilk/prove.py) declares the required
+type before reading implementation proofs. The final kernel check has type
+`checkedProgram : TickLinuxA64V1`; both that theorem and `wholeProgram_proof`
+go through the axiom audit. A theorem about a returning BL, or even a proof of
+`postSetupLoop` alone, cannot supply this type.
+
+| Required conjunction | Scope |
+|---|---|
+| `loaderBound`, `setupBound`, `setupWitness` | [Process entry](#from-process-entry-to-l5), checked failures and success reaching a continuing loop |
+| `postSetupLoop`, `loopProgress`, `loopFootprint`, `noExit` | Every reachable cut, nonempty replies, every permitted reply, real internal successors, mapped accesses, outside-arena frame and syscall whitelist |
+| `exactLoop`, `slowDrop` | Contract traces, wire prefixes, live-client count and close on a short chunk send |
+| `trapBound`, `nextWaitBound` | [Bounded progress](#progress-at-the-next-instruction) through internal steps and normal returns |
+
+These are the precise [draft terms](laws/loop.aarch64.ilk.lean), including the
+entry/fd restrictions below, K-regs, the [Linux contract](#trace-and-syscall-assumptions)
+and `kernelReply`. K-block supplies the peer-I/O interpretation of nonblocking
+calls. K-ready, scheduling, successful delivery and time bounds are not conclusions.
+Setup may terminate on an error. Only the successfully initialized service is
+nonreturning.
+
+`ilk status` reads the local proof receipt. `lean pass (draft law)` means that
+Lean checked the conjunction under those assumptions. **No whole-server rung**
+is awarded: a new verdict requires [cross-family admission](../../ilk/lean/ADMISSIONS.md).
+The proposed `proved (draft law)` would apply to this exact Linux AArch64 image
+and contract only. It would neither ratify the law nor grant any cell credit.
+
+The [word extractor](laws/loop_words.py) is the independent check pairing the
+two file hashes with the generated word lists. Run it before reviewing **any**
+pin change. The environment hash includes the full header of the generated
+proof through its last law, including embedded words, callee laws and all
+operation definitions. A model or law change requires review of the pins.
+Proof source edits require replay. `prove`, reuse, merge and `status` compare
+the current identities and recorded obligations. The ledger is trusted local
+checker output, not signed evidence from another party.
+
 ### From process entry to L5
 
 The [setup binding](laws/loop.aarch64.ilk.lean) uses the same word indices as the loop.
@@ -614,7 +652,7 @@ The cap follows from it: a loop meets its period only for `n ≤ (1 s - 50 ms) /
 ```sh
 python3 proto/tick.ilk/laws/loop_words.py                                # check ELF and embedded words
 tools/ilk-remote tosh -- ilk prove proto/tick.ilk                          # cells, examples and loop lemmas
-tools/ilk-remote --no-merge tosh -- python3 proto/tick.ilk/laws/loop_mutant.py
+tools/ilk-remote --no-merge tosh -- python3 proto/tick.ilk/laws/loop_mutant.py  # or post-only, or a word number
 tools/ilk-remote tosh -- proto/tick.ilk/ref/conform_ref.sh                 # reference vs conform (~2.5 min; --skip slow: 1 min)
 tools/ilk-remote tosh -- python3 proto/tick.ilk/ref/xcheck.py              # Lean vs reference, and the loop law on a real trace
 tools/ilk-remote tosh -- python3 proto/tick.ilk/ref/mutants.py             # conform against broken servers (~12 min)

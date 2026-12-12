@@ -130,7 +130,7 @@ PROOF_PARTS = {
     "library": "the ILK Lean library (model, decoder, lemmas)",  # what `import IlkLean` means; Cell/ files are in `text`
     "subset": "the subset (subset.toml, SUBSET.md, ADMISSIONS.md)",
     "toolchain": "the Lean toolchain pin",
-    "gate": "the checker (prove.py, subset_gate.py)",
+    "gate": "the checker (prove.py, subset_gate.py, labels.py)",
 }
 
 def proof_key(pkg, col, tier) -> str:
@@ -145,7 +145,7 @@ def shared_inputs(lean_dir=None) -> dict:
     groups = {"library": [lean / "lakefile.toml"] + [f for f in prove.lib_files(lean) if cells not in f.parents],
               "subset": [lean / n for n in ("subset.toml", "SUBSET.md", "ADMISSIONS.md")],
               "toolchain": [lean / "lean-toolchain"],
-              "gate": [HERE / "prove.py", HERE / "subset_gate.py"]}
+              "gate": [HERE / "prove.py", HERE / "subset_gate.py", HERE / "labels.py"]}
     return {part: sha("".join(f"{f.name if part == 'gate' else f.relative_to(lean)}\0{sha(f.read_bytes())}\n" for f in files))
             for part, files in groups.items()}
 
@@ -169,6 +169,22 @@ def listing_drift(pkg, col, tier) -> str:
     return "" if same else f"{words.name} does not hold the words of {lst.name}: regenerate it with ilk/a64cell.py"
 
 
+def program_profile(pkg, col, tier):
+    return load().get("nonreturning", {}).get(proof_key(pkg, col, tier))
+
+
+def program_inputs(pkg, profile, library):
+    """The statement pins the exact loader/ABI model; the two files are independently pinned too."""
+    if library != profile["library"]:
+        raise ValueError("nonreturning model changed; review the contract")
+    for field, digest in (("executable", "elf"), ("source", "listing")):
+        path = Path(pkg) / profile[field]
+        if sha(path.read_bytes()) != profile[digest]:
+            raise ValueError(f"nonreturning {digest} differs from the checked contract: {path}")
+    return {"profile": sha(PATH.read_bytes()), "contract": profile["contract"],
+            "elf": profile["elf"], "listing": profile["listing"]}
+
+
 def proof_inputs(pkg, col, tier, proof=None):
     """({part: sha256} over PROOF_PARTS, laws mention-map) for the current files, or None when it cannot be built."""
     import prove
@@ -176,17 +192,22 @@ def proof_inputs(pkg, col, tier, proof=None):
     proof = proof or pkg / "impl" / tier / f"{col}{prove.EXT}"
     try:
         text, _segs, laws = prove.generate(pkg, col, tier, proof)
+        inputs = {"text": sha(text), **shared_inputs()}
+        if profile := program_profile(pkg, col, tier):
+            inputs.update(program_inputs(pkg, profile, inputs["library"]))
     except (ValueError, OSError):
         return None
     ns = f"{prove.ident(pkg.name.removesuffix('.ilk'))}.{prove.ident(col)}"
     bodies = proof_bodies(pkg, col, tier)
     words = cell_words(pkg, col, tier)
     about = {law: about_cell(bodies.get(law, ""), prove.law_check(ns, law), words) for law in laws}
-    return {"text": sha(text), **shared_inputs()}, about
+    return inputs, about
 
 
 def statement_kinds(pkg, col, tier, about: dict) -> list:
     """The evidence kinds the current law statements earn once proved (labels.toml, "proof-*" and "law_<tier>")."""
+    if program_profile(pkg, col, tier):
+        return []  # The returning-cell lexical test never classifies a server.
     earns = [k for k, law in (("proof-footprint", FOOTPRINT_LAW), ("proof-functional", FUNCTIONAL_LAW)) if about.get(law)]
     tier_law = f"law_{tier}"
     if about.get(tier_law):
@@ -201,14 +222,35 @@ def proof_record(pkg, col, tier, law_lbl, lean_ok: bool):
         return None
     inputs, about = cur
     earns = statement_kinds(pkg, col, tier, about) if lean_ok else []
-    return {"status": "pass" if lean_ok else "fail", "inputs": inputs, "laws": {n: {"about_cell": a} for n, a in about.items()},
-            "law_label": law_lbl, "earns": earns, "checked": time.strftime("%Y-%m-%d %H:%M")}
+    rec = {"status": "pass" if lean_ok else "fail", "inputs": inputs, "laws": {n: {"about_cell": a} for n, a in about.items()},
+           "law_label": law_lbl, "earns": earns, "checked": time.strftime("%Y-%m-%d %H:%M")}
+    if profile := program_profile(pkg, col, tier):
+        rec["program"] = profile
+    return rec
+
+
+def program_current(profile, cur, rec):
+    """A proof receipt is a local checker output, not a signature. Reject inconsistent copies."""
+    return (cur is not None and isinstance(rec, dict) and rec.get("status") == "pass"
+            and rec.get("inputs") == cur[0] and rec.get("program") == profile
+            and rec.get("earns") == [] and rec.get("law_label") == "draft"
+            and rec.get("laws") == {n: {"about_cell": a} for n, a in cur[1].items()})
+
+
+def program_claim(pkg, col, tier, rec):
+    profile = program_profile(pkg, col, tier)
+    if not program_current(profile, proof_inputs(pkg, col, tier), rec):
+        return "nonreturning: no current evidence (missing, stale, inconsistent or failed); run ilk prove"
+    return (f"nonreturning {profile['statement']}: lean pass (draft law) · ELF {profile['elf']} · "
+            "no whole-server label: verdict admission pending · " + "; ".join(profile["assumptions"]))
 
 
 def proof_earns(pkg, col, tier, rec):
     """(earned kinds, note) from a proof record against the current files."""
     if not rec:
         return set(), "no proof run"
+    if program_profile(pkg, col, tier):
+        return set(), program_claim(pkg, col, tier, rec)
     cur = proof_inputs(pkg, col, tier)
     if cur is None:
         return set(), "the proof cannot be assembled from the current files"
@@ -380,6 +422,9 @@ def run_status(path, out=None) -> int:
         print("proofs:", file=out)
     for col, tier, _f in proofs:
         rec = led["cells"].get(proof_key(pkg, col, tier))
+        if program_profile(pkg, col, tier):
+            print(f"  {col}/{tier:10s} {program_claim(pkg, col, tier, rec)}", file=out)
+            continue
         kinds, note = proof_earns(pkg, col, tier, rec)
         shown = "earns " + ", ".join(sorted(kinds)) if kinds else "earns nothing" + (f" ({note})" if note else "")
         print(f"  {col}/{tier:10s} {'lean ' + rec.get('status', '?') if rec else 'not run'} · {shown}", file=out)
