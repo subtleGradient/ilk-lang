@@ -79,7 +79,7 @@ static void force(void) {
 int main(int argc,char **argv) {
     if (argc!=3) return 1;
     n=atoi(argv[1]); recipe=atoi(argv[2]);
-    if ((n!=96 && n!=128) || recipe<0 || recipe>3) return 1;
+    if ((n!=96 && n!=128) || recipe<0 || recipe>7) return 1;
     rate=n==96 ? 64 : 96;
     double h=(double)L/n, dt=1./rate, U=recipe==3 ? 1.6 : recipe ? 1 : 0;
     m=h*h;
@@ -87,8 +87,15 @@ int main(int argc,char **argv) {
         Parcel *p=&a[i];
         p->x=(i%n+0.5)*h; p->y=(i/n+0.5)*h;
         double X=2*pi*p->x/L;
-        p->u=U*tanh(6*sin(2*pi*p->y/L));
-        if (recipe>=2) p->v=.12*U*(sin(3*X)+.6*sin(5*X+1)+.4*cos(7*X-.3));
+        if (recipe<4) {
+            p->u=U*tanh(6*sin(2*pi*p->y/L));
+            if (recipe>=2) p->v=.12*U*(sin(3*X)+.6*sin(5*X+1)+.4*cos(7*X-.3));
+        } else {
+            double s=recipe%2 ? 2.5 : 0;
+            double sign=p->x<16 ? 1 : -1;
+            if (p->x>=6 && p->x<26 && fabs(p->y-(16-sign*s))<5)
+                p->u=sign*(recipe<6 ? 1.6 : 2.6);
+        }
         prior[i]=*p;
     }
     force();
