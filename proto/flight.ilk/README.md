@@ -1,5 +1,8 @@
 # flight: React Flight's encoder as laws, a reference, and a byte-exact conformance test
 
+**Two-machine demo:** [Bun ↔ Node over authenticated tailcat](demo/README.md) uses the Wasm encoder for both directions,
+with a JS extension for live objects, calls, promises, async iterators, release and disconnect.
+
 React Server Components stream their data to the browser as React Flight rows: `id:payload\n`, where the payload is
 JSON with `$`-prefixed strings that refer to other rows. This package is the first part of
 [task-flight](../../.tasks/task-flight.md): Lean laws for a basic subset of the encoder, a Python reference written
