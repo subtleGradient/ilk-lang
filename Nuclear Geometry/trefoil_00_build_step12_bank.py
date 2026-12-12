@@ -9,17 +9,22 @@ Companion Code (Module 0 of 7) to:
 Derives the 385-float Part II potential & compliance bank strictly from the
 five CODATA constants (HBAR_C, ALPHA, M_P, M_N, M_E) and r_Ep = 0.8195 fm
 (from Module 01's 1080-panel Laplace BEM) with zero reference blobs:
-  (1) Uniform-arc-length unfolded 1D strings (N_s = 48 / 36), continuous GM
-      self-contact (r_t/L)_n = 0.014954337, and T_rot = 81.68 MeV.
+  (1) Uniform-arc-length unfolded 1D strings (N_s = 48 / 36 / 24), continuous
+      GM self-contact (r_t/L)_n = 0.014954337, and T_rot = 81.68 MeV.
   (2) A = 1 50% rest-mass virial equipartition -> (gamma_p, gamma_n, eta_CSB)
       and 5-Gaussian 1N point (csn0, csp0) + 2N string-averaged wakes.
   (3) 16-state Bloch magic-angle cone (theta_m = 54.7356 deg, P_2 = 0) x C_3
       rotor ensemble (Eq. 53) producing the naturally SRG-softened central +
-      gear-mesh bank (G_S = 144.80, C_FB = +41.61, G_M = 15.171 MeV/fm, G_B = 0).
+      gear-mesh bank (G_S = 144.80, C_FB = +41.61, G_M = 15.171 MeV/fm, G_B = 0)
+      and exporting its 78-char RFC-1924 Base85 literal (STEP12_BANK_B85).
   (4) Sturm-Liouville A = 2 calibration & verification of E_d, r_E(2H), Rung-1/2
       bare OPEP tensor (P_D, Q_d, A_S, eta, mu_d, & coupled 3S1-3D1 Stapp bar
       phases at 25/50/100 MeV), 1S0 (a_np, r_0s, E_virt), thermal M1 capture
       sigma_th = 321.4 mb, and (2J+1)-weighted 3P_0,1,2 parity flip.
+  (5) Non-destructive all-3-kernel 5-shear isochoric SL(3,R) deformation
+      verification (det F == 1, zero extra parameters) with f2-dressed Rung-1/2
+      OPEP: Q_d = +0.2825 fm^2 (-1.2%), eta = 0.02577 (+0.7%), 3S1-3D1 Stapp
+      eps_1(50/100 MeV) = +2.22/+2.40 deg, and 3P_0,1,2(50) = +13.6/-8.6/+5.5 deg.
 """
 
 import base64
