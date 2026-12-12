@@ -65,6 +65,7 @@ function wasiRun(bytes, out) {
 }
 """
 FAILS = []
+KNOWN = set()               # limits of a tool, seen and set aside
 
 
 def run(cmd, **kw):
@@ -99,7 +100,7 @@ def tool_bytes(text, td, name="t"):
     out = {}
     r = run(["wasm-tools", "parse", str(p), "-o", str(p.with_suffix(".wt.wasm"))])
     out["wasm-tools"] = no_names(p.with_suffix(".wt.wasm").read_bytes()) if r.returncode == 0 else r.stderr.decode()[:300]
-    r = run(["wat2wasm", "--enable-all", "--enable-annotations", "--no-check", str(p), "-o", str(p.with_suffix(".wabt.wasm"))])
+    r = run(["wat2wasm", "--no-check", str(p), "-o", str(p.with_suffix(".wabt.wasm"))])
     out["wat2wasm"] = p.with_suffix(".wabt.wasm").read_bytes() if r.returncode == 0 else r.stderr.decode()[:300]
     return out
 
@@ -110,7 +111,7 @@ def normalize_print(text):
     for line in text.splitlines():
         line = re.sub(r"\s*\(;[^;]*;\)", "", line)
         line = re.sub(r"\s*;;.*$", "", line).rstrip()
-        line = re.sub(r"\b(f32|f64)\.const (\S+)", lambda m: f"{m[1]}.const {wasm.fnum(wasm._float(m[2], 0, int(m[1][1:])), int(m[1][1:]))}", line)
+        line = re.sub(r"\b(f32|f64)\.const ([^\s)]+)", lambda m: f"{m[1]}.const {wasm.fnum(wasm._float(m[2], 0, int(m[1][1:])), int(m[1][1:]))}", line)
         line = re.sub(r'"(?:[^"\\]|\\.)*"', lambda m: wasm.wstr(wasm.unstring(m[0], 0)), line)
         if line.strip():
             out.append(line)
@@ -133,11 +134,44 @@ def agree_print(part, b, td, name="p"):
     return True
 
 
+def canonical(b: bytes) -> bytes:
+    """The bytes the text tools make from our text: every `(@bytes …)` dropped, and the data count section only where
+    an instruction needs it (wasm-tools and WABT ignore `(@datacount)`)."""
+    m = wasm.decode(b)
+    for x in m.fields:
+        if isinstance(x, wasm.Func):
+            x.type_raw = x.locals_raw = None
+            for ins in x.body:
+                ins.raw = None
+            continue
+        x.raw = None
+        if x.kind in ("global", "elem", "data"):
+            for ins in x.v[2] or []:
+                ins.raw = None
+    dc = wasm.needs_datacount(m)
+    m.fields = [x for x in m.fields if not (isinstance(x, wasm.Field) and x.kind == "datacount") or dc]
+    return wasm.encode(m)
+
+
+def placed_early(b: bytes) -> bool:
+    """A custom section stands before the module's last other section."""
+    m = wasm.decode(b)
+    present = [wasm.SECB["code" if isinstance(f, wasm.Func) else f.kind] for f in m.fields
+               if isinstance(f, wasm.Func) or f.kind != "custom"]
+    last = max(present, key=wasm.ORDER.index) if present else 0
+    return any(f.v[2] != last for f in m.of("custom"))
+
+
 def agree_parse(part, b, td, want=None, name="t"):
     """Our text (canonical, annotations included) through both text tools must give `want` (default b)."""
     want = want if want is not None else b
     ok = True
-    for tool, got in tool_bytes(body_text(b), td, name).items():
+    text = body_text(b)
+    for tool, got in tool_bytes(text, td, name).items():
+        if tool == "wat2wasm" and placed_early(b):
+            KNOWN.add("WABT 1.0.42 puts every custom section last, whatever its place says, and refuses `(before first)` and "
+                      "`(after func)`: its bytes are not compared for a module with a custom section before its last section")
+            continue
         if got != want:
             ok = False
             fail(part, f"{tool}: " + (got if isinstance(got, str) else f"{len(got)} bytes, ours {len(want)}; first difference at "
@@ -165,8 +199,8 @@ def producers(td):
     run(["wasm-tools", "print", str(td / "hn.wasm"), "-o", str(td / "hp.wat")])
     run(["wasm-tools", "parse", str(td / "hp.wat"), "-o", str(td / "hp.wasm")])
     mods["wasm-tools print | parse"] = (td / "hp.wasm").read_bytes()
-    run(["wasm2wat", "--enable-all", str(td / "h.wasm"), "-o", str(td / "hw.wat")])
-    run(["wat2wasm", "--enable-all", "--debug-names", str(td / "hw.wat"), "-o", str(td / "hw.wasm")])
+    run(["wasm2wat", str(td / "h.wasm"), "-o", str(td / "hw.wat")])
+    run(["wat2wasm", "--debug-names", str(td / "hw.wat"), "-o", str(td / "hw.wasm")])
     mods["wasm2wat | wat2wasm --debug-names"] = (td / "hw.wasm").read_bytes()
     for lvl in ("-O0", "-O1", "-O2", "-O3", "-O4", "-Os", "-Oz"):
         r = run(["wasm-opt", lvl, "--all-features", str(td / "hn.wasm"), "-o", str(td / f"ho{lvl}.wasm")])
@@ -205,7 +239,7 @@ def producers(td):
         if ok:
             p = td / "m.wasm"
             p.write_bytes(b)
-            if mclist.from_module(str(p), str(lst_path)) or bytes(mclist.read_file(lst_path, "wasm").words) != b:
+            if mclist.from_module(str(p), str(lst_path), quiet=True) or bytes(mclist.read_file(lst_path, "wasm").words) != b:
                 ok, why = False, "the listing file does not read back"
             n += ok
         print(f"  {'ok  ' if ok else 'FAIL'} {name}: {len(b)} bytes, {valid}" + ("" if ok else f": {why}"))
@@ -243,7 +277,7 @@ def rows(td):
         if op.name in ("memory.init", "data.drop"):
             m.fields.insert(m.fields.index(f), wasm.Field("datacount", len(m.of("data"))))
         b = wasm.encode(m)
-        ok = agree_parse(f"row {op.name}", b, td, name="row") & agree_print(f"row {op.name}", b, td, name="row")
+        ok = agree_parse(f"row {op.name}", b, td, want=canonical(b), name="row") & agree_print(f"row {op.name}", b, td, name="row")
         n += 1
         bad += not ok
     print(f"rows: {n} rows, {bad} disagree")
@@ -266,20 +300,7 @@ def rand(td, count):
                         depth -= x.op.name == "end"
                     f.body += [wasm.Ins(wasm.table()[1]["end"][0])] * depth
         b = wasm.encode(m)
-        canon = wasm.decode(b)
-        for x in canon.fields:
-            if isinstance(x, wasm.Func):
-                x.type_raw = x.locals_raw = None
-                for ins in x.body:
-                    ins.raw = None
-            else:
-                x.raw = None
-            if isinstance(x, wasm.Field) and x.kind in ("global", "elem", "data") and x.v[2 if x.kind == "global" else 2]:
-                for ins in (x.v[2] or []):
-                    ins.raw = None
-        dc = wasm.needs_datacount(canon)
-        canon.fields = [x for x in canon.fields if not (isinstance(x, wasm.Field) and x.kind == "datacount") or dc]
-        want = wasm.encode(canon)
+        want = canonical(b)
         ok = agree_parse(f"random {i}", b, td, want=want)
         if odd == 0:
             ok &= agree_print(f"random {i}", b, td)
@@ -343,6 +364,8 @@ def main(argv):
             rand(td, count)
         if "engines" in parts:
             engines(td)
+    for k in sorted(KNOWN):
+        print(f"known: {k}")
     print(f"wasmcheck: {len(FAILS)} disagreement(s)")
     return 1 if FAILS else 0
 

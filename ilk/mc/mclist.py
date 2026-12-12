@@ -1475,7 +1475,7 @@ def write_cell(path, cell: str, words, kinds, isa_name: str = "a64"):
     return True, msgs
 
 
-def from_module(module, path=None) -> int:
+def from_module(module, path=None, quiet=False) -> int:
     """`ilk fmt --from MODULE.wasm [LISTING]`: write the listing of a module's bytes (beside it, `<stem>.ilk.wasm.htm`, by
     default). A listing already there with notes or annotations is not overwritten: they would be lost."""
     import wasm
@@ -1499,7 +1499,8 @@ def from_module(module, path=None) -> int:
             pass
     cell = re.sub(r"\W", "_", out.name.split(".")[0])
     out.write_text(render_listing(out, cell, b, [], {}, "wasm"), encoding="utf-8", newline="\n")
-    print(f"{out}: written from {src} ({len(b)} bytes)")
+    if not quiet:
+        print(f"{out}: written from {src} ({len(b)} bytes)")
     return 0
 
 

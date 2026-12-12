@@ -172,7 +172,7 @@ class Gen:
         fs += [Field("memory", (1, r.choice([None, 2])))]
         fs += [Field("global", ("i32", 1, [Ins(wasm.table()[1]["i32.const"][0], (r.choice(INTS),))])),
                Field("global", ("f64", 0, [Ins(wasm.table()[1]["f64.const"][0], (r.getrandbits(64),))]))]
-        fs += [Field("export", (b"memory", 2, 0)), Field("export", (bytes(r.choice(b"ab<&\"\\\x00\xff") for _ in range(r.randrange(1, 6))), 0, 1))]
+        fs += [Field("export", (b"memory", 2, 0)), Field("export", ("".join(r.choice("ab<&\"\\\x00é€") for _ in range(r.randrange(1, 6))).encode(), 0, 1))]
         fs += [Field("start", 1)] if r.random() < 0.3 else []
         fs += [Field("elem", (0, 0, [Ins(wasm.table()[1]["i32.const"][0], (0,))], (1, 2))), Field("elem", (1, 0, None, (2,))),
                Field("elem", (3, 0, None, (1,))), Field("elem", (2, 1, [Ins(wasm.table()[1]["i32.const"][0], (1,))], (1,)))]
@@ -193,7 +193,7 @@ class Gen:
             funcs.append(f)
         datas = [Field("data", (0, 0, [Ins(wasm.table()[1]["i32.const"][0], (16,))], bytes(r.getrandbits(8) for _ in range(r.randrange(90))))),
                  Field("data", (1, 0, None, b"text <&> \"q\" \\ \n" * r.randrange(4))),
-                 Field("data", (2, 0, [Ins(wasm.table()[1]["i32.const"][0], (0,))], b"x"))]
+                 Field("data", (0, 0, [Ins(wasm.table()[1]["i32.const"][0], (0,))], b"x"))]
         for f in fs + datas:
             if f.kind in ("export", "data") and odd():
                 f.raw = self.raw_field(f)
@@ -217,7 +217,7 @@ class Gen:
         flag, mem, e, data = f.v
         if flag == 1:
             return pad_u(1, 2) + wasm.uleb(len(data)) + data
-        return None
+        return wasm.uleb(2) + b"\0" + wasm._enc_expr(e) + wasm.uleb(len(data)) + data     # memory 0 written out
 
 
 def roundtrip(b: bytes):

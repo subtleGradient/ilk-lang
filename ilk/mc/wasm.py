@@ -172,7 +172,13 @@ class R:
         raise Bad(f"a signed LEB128 longer than {-(-bits // 7)} bytes", at)
 
     def name(self) -> bytes:
-        return self.take(self.u())
+        at = self.p
+        b = self.take(self.u())
+        try:
+            b.decode("utf-8")
+        except UnicodeDecodeError:
+            raise Bad("a name that is not UTF-8 (malformed, 5.2.4)", at) from None
+        return b
 
 
 # ------------------------------------------------------------------------------------------------ instructions
@@ -446,12 +452,14 @@ def _field(kind, r: R):
     if kind == "data":
         flag = r.u()
         if flag == 0:
-            return (0, 0, _expr(r), r.name())
+            return (0, 0, _expr(r), r.take(r.u()))
         if flag == 1:
-            return (1, 0, None, r.name())
+            return (1, 0, None, r.take(r.u()))
         if flag == 2:
             m = r.u()
-            return (2, m, _expr(r), r.name())
+            if m:
+                raise Bad("a memory index other than 0 is not in the subset", r.p)
+            return (0, 0, _expr(r), r.take(r.u()))      # memory 0 written out: the same segment as form 0, not canonical
         raise Bad(f"data segment form {flag}", r.p)
     raise AssertionError(kind)
 
@@ -812,9 +820,9 @@ def ins_text(ins: Ins, types, lab=lambda d: str(d)) -> str:
     if k == "ht":
         return f"{n} {HT[imm[0]]}"
     if k == "et":
-        return f"{n} {imm[1]} {imm[0]}"
+        return f"{n} {imm[1]} {imm[0]}" if imm[1] else f"{n} {imm[0]}"
     if k == "tt":
-        return f"{n} {imm[0]} {imm[1]}"
+        return f"{n} {imm[0]} {imm[1]}" if imm != (0, 0) else n
     raise AssertionError(k)
 
 
@@ -852,7 +860,11 @@ def render_lines(m: Module, plain=False):
     for f in m.fields:
         if isinstance(f, Func):
             ft = _ft(types[f.type]) if f.type < len(types) else ""
-            out.append((1, f"(func (type {f.type}){ft}{_raw(f.type_raw)}", ("func", f)))
+            head = f"(func (type {f.type}){ft}{_raw(f.type_raw)}"
+            if not (f.locals or f.locals_raw is not None or f.body or f.rest is not None):
+                out.append((1, head + ")", ("func", f)))         # an empty function is one line, as wasm-tools prints it
+                continue
+            out.append((1, head, ("func", f)))
             if f.locals or f.locals_raw is not None:
                 out.append((2, f"(local{''.join(' ' + t for t in f.locals)}{_raw(f.locals_raw)})", ("locals", f)))
             out += _body_lines(f, types, plain)
@@ -890,7 +902,7 @@ def render_lines(m: Module, plain=False):
             out.append((1, f"(elem {pre}func{''.join(f' {x}' for x in fs)}{_raw(raw)})", f))
         elif k == "data":
             flag, mem, e, data = v
-            pre = {0: " " + _offset(e or [], types), 1: "", 2: f" (memory {mem}) " + _offset(e or [], types)}[flag]
+            pre = {0: " " + _offset(e or [], types), 1: ""}[flag]
             long(f"(data{pre}", data, f, raw)
     out.append((0, ")", None))
     return out
@@ -1464,6 +1476,9 @@ class Reader:
                 flag, mem, rest = 2, self.sp["memory"].get(at[0][1], line), rest[1:]
                 if not rest or not isinstance(rest[0], Node):
                     raise Bad("`(memory N)` in a data segment needs an offset after it", line)
+                if mem:
+                    raise Bad("a memory other than 0 is not in the subset", line)
+                flag = 1                                # memory 0 is the default: form 0, as wasm-tools writes it
             if rest and isinstance(rest[0], Node):
                 e, rest = self.offset(rest[0]), rest[1:]
                 flag = 0 if flag == 1 else flag
