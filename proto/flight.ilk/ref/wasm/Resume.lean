@@ -297,4 +297,82 @@ theorem start (m : Module) (d : Func) (mem : Mem) (k : Key) (chunk : Word) :
   simp only [last, selected]
   refine rfl
 
+def scanLocals : List Val := [.i32 65552,.i32 0,.i32 0,.i32 0,.i32 0,.i32 0]
+def scanLabels : List Label := [⟨8,0,0⟩,⟨94,0,0⟩,⟨111,0,0⟩]
+
+def scan (mem : Mem) (chunk : Word) (pc : Nat) (stack : List Val) (labels : List Label) :=
+  { state mem chunk 0 0 with
+    frames := [⟨5,pc,.i32 base :: .i32 1 :: scanLocals,labels,0,1⟩]
+    stack := stack }
+
+theorem scanLoad (m : Module) (d : Func) (mem : Mem) (chunk : Word) (k : Key) :
+    step (code m d) (scan (input mem k) chunk 24 [.i32 65552] scanLabels) =
+      .next (scan (input mem k) chunk 25 [.i32 (pick k).1] scanLabels) [] := by
+  have h : step (code m d) (scan (input mem k) chunk 24 [.i32 65552] scanLabels) =
+      if inBounds (state mem chunk 0 0) 65552 1 then
+        Outcome.next (scan (input mem k) chunk 25 [.i32 (loadedTag (input mem k))] scanLabels) []
+      else .trap "out of bounds load" := rfl
+  have ok : inBounds (state mem chunk 0 0) 65552 1 = true := by
+    have pages : (state mem chunk 0 0).pages = 3 := rfl
+    simp only [inBounds, pages]
+    decide +kernel
+  have tag : loadedTag (input mem k) = (pick k).1 := by
+    cases k with
+    | mk x y => cases x <;> cases y <;> refine rfl
+  simp only [h, ok, ite_true, tag]
+
+theorem scanRoot (m : Module) (d : Func) (mem : Mem) (chunk : Word) (k : Key)
+    (f : Nat) (positive : 0 < chunk.toNat) :
+    invoke (code m d) 5 [] (state (input mem k) chunk 0 0) (f + 39) =
+    runGo (code m d) f (scan (input mem k) chunk 94 [] [⟨111,0,0⟩]) [] := by
+  have a : ∀ n, invoke (code m d) 5 [] (state (input mem k) chunk 0 0) (n + 24) =
+      runGo (code m d) n (scan (input mem k) chunk 24 [.i32 65552] scanLabels) [] := fun _ => rfl
+  have b : ∀ n, runGo (code m d) (n + 8)
+      (scan (input mem k) chunk 25 [.i32 (pick k).1] scanLabels) [] =
+      runGo (code m d) n (scan (input mem k) chunk 85
+        [.i32 (boolI32 (decide (0 < chunk.toNat)))] scanLabels) [] := by
+    refine fun n => ?_
+    cases k with
+    | mk x y => cases x <;> cases y <;> refine rfl
+  refine Eq.trans (a (f + 15)) (Eq.trans (advance _ _ _ (f + 14) [] (scanLoad m d mem chunk k))
+    (Eq.trans (b (f + 6)) ?_))
+  simp only [decide_eq_true positive]
+  refine rfl
+
+def row (mem : Mem) := writeBytes mem base.toNat 2 14896
+def rowLog : List Store := [⟨base.toNat,2⟩]
+
+theorem rowStart (m : Module) (d : Func) (mem : Mem) (chunk : Word) (f : Nat) :
+    runGo (code m d) (f + 36) (scan mem chunk 94 [] [⟨111,0,0⟩]) [] =
+    runGo (code m d) f (atLoop (state (row mem) chunk 1 0) (base + 2) 0 scanLocals) rowLog := by
+  have before : ∀ n, runGo (code m d) (n + 18) (scan mem chunk 94 [] [⟨111,0,0⟩]) [] =
+      runGo (code m d) n (scan mem chunk 99 [.i32 14896,.i32 base] [⟨111,0,0⟩]) [] := fun _ => rfl
+  have store : step (code m d) (scan mem chunk 99 [.i32 14896,.i32 base] [⟨111,0,0⟩]) =
+      if inBounds (state mem chunk 0 0) base.toNat 2 then
+        Outcome.next (scan (row mem) chunk 100 [] [⟨111,0,0⟩]) rowLog
+      else .trap "out of bounds store" := rfl
+  have ok : inBounds (state mem chunk 0 0) base.toNat 2 = true := by
+    have pages : (state mem chunk 0 0).pages = 3 := rfl
+    simp only [inBounds, pages]
+    decide +kernel
+  have write : ∀ n, runGo (code m d) (n + 1)
+      (scan mem chunk 99 [.i32 14896,.i32 base] [⟨111,0,0⟩]) [] =
+      runGo (code m d) n (scan (row mem) chunk 100 [] [⟨111,0,0⟩]) rowLog := by
+    refine fun n => ?_
+    simp only [runGo, store, ok, ite_true, List.nil_append]
+  refine Eq.trans (before (f + 18)) (Eq.trans (write (f + 17)) ?_)
+  refine rfl
+
+theorem positive (chunk : Word) : 0 < (normalized chunk).toNat := by
+  cases Decidable.em (chunk ≠ 0) with
+  | inl h =>
+    simp only [normalized, ite_eq_left h]
+    have nz : chunk.toNat ≠ 0 := by
+      refine fun eq => ?_
+      refine h (BitVec.eq_of_toNat_eq eq)
+    omega
+  | inr h =>
+    simp only [normalized, ite_eq_right h]
+    decide +kernel
+
 end Resume
