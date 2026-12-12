@@ -2733,7 +2733,7 @@
     "library": "c16fdd5a91cbe6c1ee8a4abdb4406fd37c29b134fc136e3ad16bdf526dd19b76",
     "subset": "e1a5f0636fdf00ba84011b7d0817786ea1a05e590501ea605de8e4896c828084",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
+    "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec"
    },
    "laws": {
     "worked_example": {
@@ -2748,7 +2748,7 @@
     "proof-footprint",
     "proof-functional"
    ],
-   "checked": "2026-12-12 16:15"
+   "checked": "2026-12-12 16:51"
   },
   "mayaz:bias/aarch64@proof": {
    "status": "pass",
@@ -2757,7 +2757,7 @@
     "library": "c16fdd5a91cbe6c1ee8a4abdb4406fd37c29b134fc136e3ad16bdf526dd19b76",
     "subset": "e1a5f0636fdf00ba84011b7d0817786ea1a05e590501ea605de8e4896c828084",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
+    "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec"
    },
    "laws": {
     "worked_example": {
@@ -2772,7 +2772,7 @@
     "proof-footprint",
     "proof-functional"
    ],
-   "checked": "2026-12-12 16:16"
+   "checked": "2026-12-12 16:51"
   },
   "hlike:h1s/c99@darwin-arm64": {
    "status": "pass",
@@ -7014,11 +7014,15 @@
   "tick:loop/aarch64@proof": {
    "status": "pass",
    "inputs": {
-    "text": "f71f605572b7afd4d406fe596038ff85fea31037e6fb74b17b41c9903d9a95ee",
+    "text": "f69f539f016b73bd181457af38d3a69159a39d5f402943a60e52406cb03d1f8a",
     "library": "c16fdd5a91cbe6c1ee8a4abdb4406fd37c29b134fc136e3ad16bdf526dd19b76",
     "subset": "e1a5f0636fdf00ba84011b7d0817786ea1a05e590501ea605de8e4896c828084",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
+    "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec",
+    "profile": "6d2a030df39731d038b084a04c8ac9195340e62562385fa8c9b17ce1fa96c51d",
+    "contract": "5563bd71445459e26eb613c476381951221cc2d1337b95df78d80fb6e60d8a94",
+    "elf": "4f4eceb5b313edd67e34a5309abf8f4266e3ff876139be674bb6ffa24844d764",
+    "listing": "a9f8ec7c02b6973cf4acf2e849db3ea4213447314c472bc643810721be87532b"
    },
    "laws": {
     "ex_loop": {
@@ -7315,7 +7319,35 @@
    },
    "law_label": "draft",
    "earns": [],
-   "checked": "2026-12-12 16:41"
+   "checked": "2026-12-12 16:59",
+   "program": {
+    "statement": "TickLinuxA64V1",
+    "obligations": [
+     "loaderBound",
+     "setupBound",
+     "setupWitness",
+     "postSetupLoop",
+     "loopProgress",
+     "loopFootprint",
+     "noExit",
+     "exactLoop",
+     "slowDrop",
+     "trapBound",
+     "nextWaitBound"
+    ],
+    "contract": "5563bd71445459e26eb613c476381951221cc2d1337b95df78d80fb6e60d8a94",
+    "library": "c16fdd5a91cbe6c1ee8a4abdb4406fd37c29b134fc136e3ad16bdf526dd19b76",
+    "executable": "bin/linux-aarch64/tick",
+    "elf": "4f4eceb5b313edd67e34a5309abf8f4266e3ff876139be674bb6ffa24844d764",
+    "source": "demo/tick.linux.ilk.a64.htm",
+    "listing": "a9f8ec7c02b6973cf4acf2e849db3ea4213447314c472bc643810721be87532b",
+    "assumptions": [
+     "Linux AArch64 RX image at 0x400000, entry 0x4000e8, zero RW arena [0x10000000,269496320), SP at or above arena end",
+     "bootPlan: only 0-2 inherited, lowest-free fds, successful realtime sample, checked setup errors terminate via exit_group",
+     "resume, kernelStep and kernelReply: K-regs, K-mem, K-fd, K-nofile (fd < 43064), K-close, K-clock, K-watch and normal returns",
+     "K-block for peer I/O; no scheduling, readiness, peer delivery or elapsed-time guarantee"
+    ]
+   }
   },
   "tick:parse/aarch64@proof": {
    "status": "pass",
@@ -7324,7 +7356,7 @@
     "library": "c16fdd5a91cbe6c1ee8a4abdb4406fd37c29b134fc136e3ad16bdf526dd19b76",
     "subset": "e1a5f0636fdf00ba84011b7d0817786ea1a05e590501ea605de8e4896c828084",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
+    "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec"
    },
    "laws": {
     "feed_small": {
@@ -7387,7 +7419,7 @@
     "proof-footprint",
     "proof-functional"
    ],
-   "checked": "2026-12-12 16:16"
+   "checked": "2026-12-12 16:52"
   },
   "tick:render/aarch64@proof": {
    "status": "pass",
@@ -7396,7 +7428,7 @@
     "library": "c16fdd5a91cbe6c1ee8a4abdb4406fd37c29b134fc136e3ad16bdf526dd19b76",
     "subset": "e1a5f0636fdf00ba84011b7d0817786ea1a05e590501ea605de8e4896c828084",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
+    "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec"
    },
    "laws": {
     "render_length": {
@@ -7429,7 +7461,7 @@
     "proof-footprint",
     "proof-functional"
    ],
-   "checked": "2026-12-12 16:17"
+   "checked": "2026-12-12 16:52"
   },
   "tick:slots/aarch64@proof": {
    "status": "pass",
@@ -7438,7 +7470,7 @@
     "library": "c16fdd5a91cbe6c1ee8a4abdb4406fd37c29b134fc136e3ad16bdf526dd19b76",
     "subset": "e1a5f0636fdf00ba84011b7d0817786ea1a05e590501ea605de8e4896c828084",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
+    "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec"
    },
    "laws": {
     "ex_slots": {
@@ -7453,7 +7485,7 @@
     "proof-footprint",
     "proof-functional"
    ],
-   "checked": "2026-12-12 16:17"
+   "checked": "2026-12-12 16:52"
   },
   "hello:hello/aarch64@proof": {
    "status": "pass",
@@ -7462,7 +7494,7 @@
     "library": "c16fdd5a91cbe6c1ee8a4abdb4406fd37c29b134fc136e3ad16bdf526dd19b76",
     "subset": "e1a5f0636fdf00ba84011b7d0817786ea1a05e590501ea605de8e4896c828084",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
+    "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec"
    },
    "laws": {
     "worked_example": {
@@ -7471,7 +7503,7 @@
    },
    "law_label": "draft",
    "earns": [],
-   "checked": "2026-12-12 16:16"
+   "checked": "2026-12-12 16:51"
   },
   "tick:parse/aarch64@darwin-arm64": {
    "status": "pass",
@@ -7756,7 +7788,7 @@
     "library": "c16fdd5a91cbe6c1ee8a4abdb4406fd37c29b134fc136e3ad16bdf526dd19b76",
     "subset": "e1a5f0636fdf00ba84011b7d0817786ea1a05e590501ea605de8e4896c828084",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
+    "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec"
    },
    "laws": {
     "pieces_join": {
@@ -7774,7 +7806,7 @@
    },
    "law_label": "draft",
    "earns": [],
-   "checked": "2026-12-12 16:16"
+   "checked": "2026-12-12 16:52"
   },
   "flight:number/aarch64@proof": {
    "status": "pass",
@@ -7783,7 +7815,7 @@
     "library": "c16fdd5a91cbe6c1ee8a4abdb4406fd37c29b134fc136e3ad16bdf526dd19b76",
     "subset": "e1a5f0636fdf00ba84011b7d0817786ea1a05e590501ea605de8e4896c828084",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
+    "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec"
    },
    "laws": {
     "ex_numbers": {
@@ -7792,7 +7824,7 @@
    },
    "law_label": "draft",
    "earns": [],
-   "checked": "2026-12-12 16:16"
+   "checked": "2026-12-12 16:52"
   },
   "flight:string/aarch64@proof": {
    "status": "pass",
@@ -7801,7 +7833,7 @@
     "library": "c16fdd5a91cbe6c1ee8a4abdb4406fd37c29b134fc136e3ad16bdf526dd19b76",
     "subset": "e1a5f0636fdf00ba84011b7d0817786ea1a05e590501ea605de8e4896c828084",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
+    "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec"
    },
    "laws": {
     "ex_quote": {
@@ -7813,7 +7845,7 @@
    },
    "law_label": "draft",
    "earns": [],
-   "checked": "2026-12-12 16:16"
+   "checked": "2026-12-12 16:52"
   }
  },
  "history": [
