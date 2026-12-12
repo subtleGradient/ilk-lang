@@ -292,7 +292,9 @@ def proof(words):
     out.append((PKG / "laws/loop_duties.lean").read_text().rstrip())
     out.append((PKG / "laws/loop_wire.lean").read_text().rstrip())
     out.append((PKG / "laws/loop_order.lean").read_text().rstrip())
+    out.append((PKG / "laws/loop_close.lean").read_text().rstrip())
     out.extend(loop_trace.order_rows(words, a64_insts.decode))
+    out.append((PKG / "laws/loop_follow.lean").read_text().rstrip())
     out.append("")
     return "\n".join(out)
 

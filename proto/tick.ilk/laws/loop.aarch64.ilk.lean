@@ -846,3 +846,29 @@ def immediateDuties : Prop :=
     ((justAccepted tr).isSome = true ↔ t.pc = pcAt 252 ∨ t.pc = pcAt 268) ∧
     (t.pc = pcAt 280 ∨ t.pc = pcAt 252 ∨ t.pc = pcAt 268 →
       ∀ r, allowed 43000 exact ls ep tm tr ⟨request t,r⟩ = true)
+
+def closeDuties : Prop :=
+  ∀ ls ep tm s n tr t, traceStart ls ep tm s →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t →
+    t.pc = pcAt 219 ∨ t.pc = pcAt 320 →
+    request t = .close (t.getX 0).toNat ∧ mustClose 43000 ls ep tm tr (t.getX 0).toNat = true
+
+-- The residual check only counts calls and examines wake attendance and
+-- listener selection. It has no access to client verdicts or response bytes.
+def wakeCheck (ls : List Nat) (_ep tm : Nat) (h : Trace) (ev : IlkLean.Linux.Step) : Bool :=
+  if ticking tm h || (justAccepted h).isSome then true else
+    sinceWait h < wakeMax ls.length &&
+      match ev.call with
+      | .epollWait _ _ => attended ls h
+      | .accept4 l => ls.contains l && acceptsSinceWait h < B * ls.length
+      | _ => true
+
+def wakes (ls : List Nat) (ep tm : Nat) (h : Trace) : Trace → Bool
+  | [] => true
+  | ev :: rest => wakeCheck ls ep tm h ev && wakes ls ep tm (h ++ [ev]) rest
+
+def traceReduction : Prop :=
+  ∀ ls ep tm s n tr t, traceStart ls ep tm s →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t →
+    kernelOk (ls ++ [ep,tm]) tr = true ∧ (∀ f, Wire ls ep tm tr f) ∧
+    follows 43000 exact ls ep tm [] tr = wakes ls ep tm [] tr

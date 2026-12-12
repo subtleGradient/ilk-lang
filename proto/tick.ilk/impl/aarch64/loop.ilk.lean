@@ -15326,9 +15326,8 @@ theorem line177 : Line historyAt 177 := by
   have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
   refine hopCPU (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
-  have ⟨_, _, eq, ac⟩ := cmpOnly h
-  cases ac
-  cases eq
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
   refine ⟨178,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
   simp only [claim178,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
@@ -22939,8 +22938,184 @@ theorem overflowNow {ls ep tm tr s} (seen : Past ls ep tm tr s) (pc : s.pc = pcA
   have call : request s = .close (s.getX 0#5).toNat := by simp only [request,nr]; refine rfl
   refine fun _ ↦ ?_
   simp only [allowed,fresh.1,fresh.2,call,hit,selfNat,Bool.and_true,Bool.false_eq_true,↓reduceIte]
+
+theorem stayDropped (n : Nat) : ∀ xs : Bytes, feed (16,5,n) xs = (16,5,n)
+  | [] => rfl
+  | _ :: xs => stayDropped n xs
+
+theorem lateDrop (a : Nat × Nat × Nat) (v : verdict a = serve) (b : UInt8) (bs : Bytes) :
+    verdict (feed a (b :: bs)) = drop := by
+  have ⟨k,h,n⟩ := a
+  have fields : h = 4 ∧ k = 16 := by
+    simp only [verdict,drop,serve,notFound,pending] at v
+    split at v <;> first | omega | (split at v <;> split at v <;> refine ⟨by omega,by omega⟩)
+  simp only [fields.1,fields.2]
+  refine Eq.trans (congrArg verdict (stayDropped n bs)) rfl
+
+theorem readEscape {ls ep tm tr s t ev fs ws}
+    (seen : Past ls ep tm tr s) (pc : s.pc = pcAt 171) (os : svc fs ws s ev t) :
+    let f := (t.getX 28#5).toNat
+    mustClose 43000 ls ep tm (tr ++ [ev]) f ≠ true →
+      (t.getX 0#5 + 11#64).setWidth 32 = 0#32 ∨
+      (((t.getX 13#5).setWidth 32).toNat ≠ 2 ∧ 0 < ((t.getX 0#5).setWidth 32).toInt) := by
+  have ⟨o,n,start,run'⟩ := seen
+  have ⟨call,_,live,_⟩ := (clientDuties_proof ls ep tm o n tr s start run').2.1 pc
+  have ⟨_,_,_,book',hist,_⟩ := recover seen pc (by omega)
+  simp only [book171] at book'
+  have obs := hist _ (book'.1.2.2.1 _ book'.2.2.2)
+  simp only [claim171] at obs
+  have ⟨valid',mode⟩ := obs live
+  have c := os.2.1.trans call
+  have k := os.2.2.1
+  have x0 : t.getX 0#5 = resultX ev.ret := (congrArg (fun u : State => u.getX 0#5) os.2.2.2).trans rfl
+  have old : ev.acceptedAs (s.getX 28#5).toNat = false := by simp only [Step.acceptedAs,c]
+  have next := snocStory live ev old
+  have still : isConn (tr ++ [ev]) (s.getX 28#5).toNat = true := by
+    simp only [snocConn,old,live,Step.closes,c]; refine rfl
+  simp only [svcRegs os 28#5 (by decide +kernel),svcRegs os 13#5 (by decide +kernel),mode True.intro,x0]
+  refine fun escape ↦ ?_
+  have safe : hungUp (tr ++ [ev]) (s.getX 28#5).toNat ≠ true := by
+    refine fun yes ↦ escape ?_
+    simp only [mustClose,still,yes,Bool.true_or,Bool.and_true]
+  have no : verdictOf (tr ++ [ev]) (s.getX 28#5).toNat ≠ drop := by
+    refine fun yes ↦ escape ?_
+    simp only [mustClose,still,yes,selfNat,Bool.or_true,Bool.true_or,Bool.and_true]
+  have end' := congrArg (fun a : History => a.2.1) next
+  have feed' := congrArg (fun a : History => a.1) next
+  simp only [story,evolve,ended,received,c,selfNat,Bool.true_and,↓reduceIte] at end' feed'
+  cases r : ev.ret with
+  | bytes bs =>
+    simp only [kernelReply,call,r,kernelStep] at k
+    refine .inr ?_
+    simp only [r,selfNat,Bool.true_and,↓reduceIte] at end' feed'
+    have le := of_decide_eq_true k.1
+    simp only [RB] at le
+    have pos := toInt_cases32 ((resultX ev.ret).setWidth 32)
+    simp only [r,resultX,BitVec.toNat_setWidth,BitVec.toNat_ofNat] at pos
+    have nz : bs ≠ [] := by
+      refine fun h ↦ safe (end'.trans ?_)
+      simp only [h,List.isEmpty_nil,Bool.or_true]
+    refine ⟨fun two ↦ no ?_,?_⟩
+    · have yes := (validPage valid' live).mp two
+      simp only [served,Bool.and_eq_true,beq_iff_eq] at yes
+      refine Eq.trans (congrArg verdict feed') ?_
+      cases bs with
+      | nil => refine False.elim (nz rfl)
+      | cons b more => refine lateDrop _ yes.1.1.1.2 b more
+    · have positive : 0 < bs.length := by
+        cases bs with
+        | nil => refine False.elim (nz rfl)
+        | cons _ xs => refine Nat.zero_lt_succ _
+      simp only [resultX]
+      omega
+  | err e =>
+    refine .inl ?_
+    simp only [r,selfNat,Bool.true_and] at end'
+    have eq : e = eagain := by
+      refine Decidable.byContradiction fun ne ↦ safe (end'.trans ?_)
+      have bad : (e != eagain) = true := bne_iff_ne.mpr ne
+      simp only [bad,Bool.or_true]
+    cases eq
+    refine rfl
+  | _ => simp only [kernelReply,call,r,kernelStep] at k; cases k.1
+
+theorem sendEscape {ls ep tm tr s t ev fs ws f b}
+    (os : svc fs ws s ev t) (call : request s = .sendto f b)
+    (live : isConn tr f = true) (len : b.length = (s.getX 2#5).toNat) :
+    mustClose 43000 ls ep tm (tr ++ [ev]) f ≠ true → t.getX 0#5 = t.getX 2#5 ∧ verdictOf tr f ≠ notFound := by
+  have c := os.2.1.trans call
+  have ⟨eq,sends,_⟩ := sentFacts live c
+  have still : isConn (tr ++ [ev]) f = true := by
+    simp only [snocConn,live,Step.closes,Step.acceptedAs,c]; refine rfl
+  have same : verdictOf (tr ++ [ev]) f = verdictOf tr f := by
+    simp only [verdictOf,got,eq,(snocIO f ev _).1,received,c,List.append_nil]
+  refine fun no ↦ ⟨?_,fun yes ↦ no ?_⟩
+  · have full : allWhole (tr ++ [ev]) f = true := by
+      cases h : allWhole (tr ++ [ev]) f with
+      | false =>
+        refine False.elim (no ?_)
+        simp only [mustClose,still,h,Bool.not_false,Bool.or_true,Bool.true_or,Bool.and_true]
+      | true => refine rfl
+    have all : (sendsTo f (connSteps (tr ++ [ev]) f)).all whole = true := full
+    simp only [sends,List.all_append,Bool.and_eq_true,List.all_cons,wholeEq] at all
+    have x : t.getX 0#5 = resultX ev.ret := (congrArg (fun u : State ↦ u.getX 0#5) os.2.2.2).trans rfl
+    simp only [x,all.2.1,resultX,len,BitVec.ofNat_toNat,BitVec.setWidth_eq,svcRegs os 2#5 (by decide +kernel)]
+  · have nonempty : (sendsTo f (connSteps tr f) ++ [(b,ev.ret)]).isEmpty = false := by
+      cases sendsTo f (connSteps tr f) <;> refine rfl
+    simp only [mustClose,still,same,yes,sends,nonempty,selfNat,
+      Bool.and_false,Bool.not_false,Bool.and_true,Bool.or_true,Bool.true_or]
+
+theorem dropReason {ls ep tm tr f} (live : isConn tr f = true) (no : verdictOf tr f ≠ pending)
+    (miss : verdictOf tr f ≠ serve) (bad : verdictOf tr f ≠ notFound) :
+    mustClose 43000 ls ep tm tr f = true := by
+  have v : verdictOf tr f = drop := by
+    have bound : verdictOf tr f ≤ 3 := by
+      simp only [verdictOf,classify,verdict,drop,serve,notFound,pending]
+      split <;> first | omega | (split <;> split <;> omega)
+    simp only [pending,serve,notFound] at no miss bad
+    simp only [drop]; omega
+  simp only [mustClose,live,v,selfNat,Bool.or_true,Bool.true_or,Bool.and_true]
+
+theorem ageReason {ls ep tm tr s} (cp : CheckpointAt ls ep tm tr 304 s) :
+    mustClose 43000 ls ep tm tr (s.getX 16#5).toNat ≠ true →
+      ((s.getX 14#5).setWidth 32).toNat < 5 := by
+  have ⟨_,_,_,old,hist,members⟩ := cp
+  simp only [book304] at old
+  have mem := old.2.2.1
+  have live := (members _).mp mem
+  have obs := hist _ (old.1.2.2.1 _ mem)
+  simp only [claim304] at obs
+  have ⟨_,v,one,num⟩ := (obs live).2 True.intro
+  have ⟨_,pending',_,age'⟩ := validWaiting v one
+  refine fun no ↦ Nat.lt_of_not_ge fun ge ↦ no ?_
+  have expired : A ≤ age tr (s.getX 16#5).toNat := by
+    simp only [BitVec.toNat_setWidth] at ge
+    simp only [A]; omega
+  simp only [mustClose,live,pending',selfNat,decide_eq_true expired,Bool.and_true,Bool.or_true]
+
+theorem positiveNotLE {x : BitVec 32} (pos : 0 < x.toInt) :
+    ¬ conditionHolds 13#4 (addWithCarry x 0xffffffff#32 true).2 = true := by
+  have le : ∀ flags : Flags, conditionHolds 13#4 flags = true →
+      conditionHolds 11#4 flags = true ∨ conditionHolds 0#4 flags = true := by
+    refine fun ⟨n,z,c,v⟩ ↦ ?_
+    cases n <;> cases z <;> cases c <;> cases v <;> decide +kernel
+  refine fun h ↦ (le _ h).elim (fun lt ↦ ?_) (fun eq ↦ ?_)
+  · simp only [cmpw0_lt] at lt; omega
+  · have z := Eq.mp (testEQ x 0#32) eq
+    have e := BitVec.eq_of_toNat_eq z
+    cases e
+    refine (show ¬ 0 < (0#32).toInt from by decide +kernel) pos
+
+theorem sentEscapeAt {ls ep tm tr s t ev fs ws f}
+    (os : svc fs ws s ev t) (tag : (s.getX 8).toNat = 206)
+    (shape : osShape (s.getX 1).toNat (request s))
+    (fd : (s.getX 0).toNat = f) (live : isConn tr f = true) :
+    mustClose 43000 ls ep tm (tr ++ [ev]) f ≠ true → t.getX 0#5 = t.getX 2#5 ∧ verdictOf tr f ≠ notFound := by
+  have call : request s = .sendto f (payload s (s.getX 1).toNat (s.getX 2).toNat) := by
+    simp only [request,tag] at shape
+    simp only [request,tag,fd]
+    split at shape <;> first | refine False.elim shape | (simp only [‹_ ∧ _ ∧ _›,and_true,↓reduceIte])
+  refine sendEscape os call live ?_
+  simp only [payload,List.length_map,List.length_range]; refine rfl
 def orderAt137 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr
 def orderAt138 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ s.getX 0#5 = s.getX 19#5
+def orderAt172 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → (s.getX 0#5 + 11#64).setWidth 32 = 0#32 ∨ (((s.getX 13#5).setWidth 32).toNat ≠ 2 ∧ 0 < ((s.getX 0#5).setWidth 32).toInt))
+def orderAt173 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → (s.getX 9#5).setWidth 32 = 0#32 ∨ (((s.getX 13#5).setWidth 32).toNat ≠ 2 ∧ 0 < ((s.getX 0#5).setWidth 32).toInt))
+def orderAt174 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → (s.getX 9#5).setWidth 32 = 0#32 ∨ (¬ conditionHolds 0#4 s.nzcv = true ∧ 0 < ((s.getX 0#5).setWidth 32).toInt))
+def orderAt175 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → (s.getX 9#5).setWidth 32 = 0#32 ∨ 0 < ((s.getX 0#5).setWidth 32).toInt)
+def orderAt176 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → conditionHolds 0#4 s.nzcv = true ∨ 0 < ((s.getX 0#5).setWidth 32).toInt)
+def orderAt177 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → 0 < ((s.getX 0#5).setWidth 32).toInt)
+def orderAt178 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → ¬ conditionHolds 13#4 s.nzcv = true)
+def orderAt188 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (verdictOf tr (s.getX 28#5).toNat = pending → conditionHolds 0#4 s.nzcv = true)
+def orderAt189 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (verdictOf tr (s.getX 28#5).toNat ≠ pending)
+def orderAt190 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (verdictOf tr (s.getX 28#5).toNat ≠ pending ∧ (conditionHolds 1#4 s.nzcv = true → verdictOf tr (s.getX 28#5).toNat ≠ serve))
+def orderAt199 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → s.getX 0#5 = s.getX 2#5)
+def orderAt200 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → ¬ conditionHolds 1#4 s.nzcv = true)
+def orderAt204 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (verdictOf tr (s.getX 28#5).toNat ≠ pending ∧ verdictOf tr (s.getX 28#5).toNat ≠ serve ∧ ((s.getX 13#5).setWidth 32).toNat = verdictOf tr (s.getX 28#5).toNat)
+def orderAt205 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (conditionHolds 1#4 s.nzcv = true → mustClose 43000 ls ep tm tr (s.getX 28#5).toNat = true)
+def orderAt214 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat = true)
+def orderAt215 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → (s.getX 9#5).setWidth 32 = 0#32)
+def orderAt216 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → conditionHolds 0#4 s.nzcv = true)
 def orderAt236 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := acceptedNext tm tr (s.getX 0#5)
 def orderAt238 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := newFd tm tr (s.getX 0#5).toNat
 def orderAt239 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := newFd tm tr (s.getX 0#5).toNat ∧ (s.getX 17#5).toNat = 43000
@@ -22952,20 +23127,25 @@ def orderAt267 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := 
 def orderAt275 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := timerNext tm tr (s.getX 0#5)
 def orderAt276 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := justAccepted tr = none ∧ (ticking tm tr = true ↔ ¬ conditionHolds 1#4 s.nzcv = true)
 def orderAt277 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := ticking tm tr = true ∧ justAccepted tr = none
+def orderAt305 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 16#5).toNat ≠ true → ((s.getX 14#5).setWidth 32).toNat < 5)
+def orderAt306 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 16#5).toNat ≠ true → conditionHolds 3#4 s.nzcv = true)
+def orderAt307 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 16#5).toNat = true)
+def orderAt316 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 16#5).toNat ≠ true → s.getX 0#5 = s.getX 2#5)
+def orderAt317 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 16#5).toNat ≠ true → conditionHolds 0#4 s.nzcv = true)
 def orderInv (ls : List Nat) (ep tm : Nat) (tr : Trace) (i : Nat) (s : State) : Prop :=
   let k := i - 137
   let page := [[orderAt137, orderAt138, orderAt138, orderAt138, orderAt138, orderAt138, orderAt138, orderAt138, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
     [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
-    [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
-    [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
-    [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
-    [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
+    [orderAt137, orderAt137, orderAt137, orderAt172, orderAt173, orderAt174, orderAt175, orderAt176, orderAt177, orderAt178, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
+    [orderAt137, orderAt137, orderAt137, orderAt188, orderAt189, orderAt190, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt199, orderAt200],
+    [orderAt137, orderAt137, orderAt137, orderAt204, orderAt205, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt214, orderAt215, orderAt216],
+    [orderAt214, orderAt214, orderAt214, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
     [orderAt137, orderAt137, orderAt137, orderAt236, orderAt236, orderAt238, orderAt239, orderAt239, orderAt239, orderAt242, orderAt243, orderAt238, orderAt245, orderAt245, orderAt245, orderAt248],
     [orderAt248, orderAt248, orderAt248, orderAt248, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
     [orderAt137, orderAt137, orderAt267, orderAt267, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt275, orderAt276, orderAt277, orderAt277, orderAt277, orderAt277],
     [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
-    [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
-    [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137]].getD (k / 16) []
+    [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt305, orderAt306, orderAt307, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
+    [orderAt137, orderAt137, orderAt137, orderAt316, orderAt317, orderAt307, orderAt307, orderAt307, orderAt137, orderAt137, orderAt137]].getD (k / 16) []
   page.getD (k % 16) (fun _ _ _ _ _ => False) ls ep tm tr s
 theorem order137 (ls ep tm tr s) : orderInv ls ep tm tr 137 s = (freeNext tm tr) := rfl
 theorem order138 (ls ep tm tr s) : orderInv ls ep tm tr 138 s = (freeNext tm tr ∧ s.getX 0#5 = s.getX 19#5) := rfl
@@ -23002,13 +23182,13 @@ theorem order168 (ls ep tm tr s) : orderInv ls ep tm tr 168 s = (freeNext tm tr)
 theorem order169 (ls ep tm tr s) : orderInv ls ep tm tr 169 s = (freeNext tm tr) := rfl
 theorem order170 (ls ep tm tr s) : orderInv ls ep tm tr 170 s = (freeNext tm tr) := rfl
 theorem order171 (ls ep tm tr s) : orderInv ls ep tm tr 171 s = (freeNext tm tr) := rfl
-theorem order172 (ls ep tm tr s) : orderInv ls ep tm tr 172 s = (freeNext tm tr) := rfl
-theorem order173 (ls ep tm tr s) : orderInv ls ep tm tr 173 s = (freeNext tm tr) := rfl
-theorem order174 (ls ep tm tr s) : orderInv ls ep tm tr 174 s = (freeNext tm tr) := rfl
-theorem order175 (ls ep tm tr s) : orderInv ls ep tm tr 175 s = (freeNext tm tr) := rfl
-theorem order176 (ls ep tm tr s) : orderInv ls ep tm tr 176 s = (freeNext tm tr) := rfl
-theorem order177 (ls ep tm tr s) : orderInv ls ep tm tr 177 s = (freeNext tm tr) := rfl
-theorem order178 (ls ep tm tr s) : orderInv ls ep tm tr 178 s = (freeNext tm tr) := rfl
+theorem order172 (ls ep tm tr s) : orderInv ls ep tm tr 172 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → (s.getX 0#5 + 11#64).setWidth 32 = 0#32 ∨ (((s.getX 13#5).setWidth 32).toNat ≠ 2 ∧ 0 < ((s.getX 0#5).setWidth 32).toInt))) := rfl
+theorem order173 (ls ep tm tr s) : orderInv ls ep tm tr 173 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → (s.getX 9#5).setWidth 32 = 0#32 ∨ (((s.getX 13#5).setWidth 32).toNat ≠ 2 ∧ 0 < ((s.getX 0#5).setWidth 32).toInt))) := rfl
+theorem order174 (ls ep tm tr s) : orderInv ls ep tm tr 174 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → (s.getX 9#5).setWidth 32 = 0#32 ∨ (¬ conditionHolds 0#4 s.nzcv = true ∧ 0 < ((s.getX 0#5).setWidth 32).toInt))) := rfl
+theorem order175 (ls ep tm tr s) : orderInv ls ep tm tr 175 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → (s.getX 9#5).setWidth 32 = 0#32 ∨ 0 < ((s.getX 0#5).setWidth 32).toInt)) := rfl
+theorem order176 (ls ep tm tr s) : orderInv ls ep tm tr 176 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → conditionHolds 0#4 s.nzcv = true ∨ 0 < ((s.getX 0#5).setWidth 32).toInt)) := rfl
+theorem order177 (ls ep tm tr s) : orderInv ls ep tm tr 177 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → 0 < ((s.getX 0#5).setWidth 32).toInt)) := rfl
+theorem order178 (ls ep tm tr s) : orderInv ls ep tm tr 178 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → ¬ conditionHolds 13#4 s.nzcv = true)) := rfl
 theorem order179 (ls ep tm tr s) : orderInv ls ep tm tr 179 s = (freeNext tm tr) := rfl
 theorem order180 (ls ep tm tr s) : orderInv ls ep tm tr 180 s = (freeNext tm tr) := rfl
 theorem order181 (ls ep tm tr s) : orderInv ls ep tm tr 181 s = (freeNext tm tr) := rfl
@@ -23018,9 +23198,9 @@ theorem order184 (ls ep tm tr s) : orderInv ls ep tm tr 184 s = (freeNext tm tr)
 theorem order185 (ls ep tm tr s) : orderInv ls ep tm tr 185 s = (freeNext tm tr) := rfl
 theorem order186 (ls ep tm tr s) : orderInv ls ep tm tr 186 s = (freeNext tm tr) := rfl
 theorem order187 (ls ep tm tr s) : orderInv ls ep tm tr 187 s = (freeNext tm tr) := rfl
-theorem order188 (ls ep tm tr s) : orderInv ls ep tm tr 188 s = (freeNext tm tr) := rfl
-theorem order189 (ls ep tm tr s) : orderInv ls ep tm tr 189 s = (freeNext tm tr) := rfl
-theorem order190 (ls ep tm tr s) : orderInv ls ep tm tr 190 s = (freeNext tm tr) := rfl
+theorem order188 (ls ep tm tr s) : orderInv ls ep tm tr 188 s = (freeNext tm tr ∧ (verdictOf tr (s.getX 28#5).toNat = pending → conditionHolds 0#4 s.nzcv = true)) := rfl
+theorem order189 (ls ep tm tr s) : orderInv ls ep tm tr 189 s = (freeNext tm tr ∧ (verdictOf tr (s.getX 28#5).toNat ≠ pending)) := rfl
+theorem order190 (ls ep tm tr s) : orderInv ls ep tm tr 190 s = (freeNext tm tr ∧ (verdictOf tr (s.getX 28#5).toNat ≠ pending ∧ (conditionHolds 1#4 s.nzcv = true → verdictOf tr (s.getX 28#5).toNat ≠ serve))) := rfl
 theorem order191 (ls ep tm tr s) : orderInv ls ep tm tr 191 s = (freeNext tm tr) := rfl
 theorem order192 (ls ep tm tr s) : orderInv ls ep tm tr 192 s = (freeNext tm tr) := rfl
 theorem order193 (ls ep tm tr s) : orderInv ls ep tm tr 193 s = (freeNext tm tr) := rfl
@@ -23029,13 +23209,13 @@ theorem order195 (ls ep tm tr s) : orderInv ls ep tm tr 195 s = (freeNext tm tr)
 theorem order196 (ls ep tm tr s) : orderInv ls ep tm tr 196 s = (freeNext tm tr) := rfl
 theorem order197 (ls ep tm tr s) : orderInv ls ep tm tr 197 s = (freeNext tm tr) := rfl
 theorem order198 (ls ep tm tr s) : orderInv ls ep tm tr 198 s = (freeNext tm tr) := rfl
-theorem order199 (ls ep tm tr s) : orderInv ls ep tm tr 199 s = (freeNext tm tr) := rfl
-theorem order200 (ls ep tm tr s) : orderInv ls ep tm tr 200 s = (freeNext tm tr) := rfl
+theorem order199 (ls ep tm tr s) : orderInv ls ep tm tr 199 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → s.getX 0#5 = s.getX 2#5)) := rfl
+theorem order200 (ls ep tm tr s) : orderInv ls ep tm tr 200 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → ¬ conditionHolds 1#4 s.nzcv = true)) := rfl
 theorem order201 (ls ep tm tr s) : orderInv ls ep tm tr 201 s = (freeNext tm tr) := rfl
 theorem order202 (ls ep tm tr s) : orderInv ls ep tm tr 202 s = (freeNext tm tr) := rfl
 theorem order203 (ls ep tm tr s) : orderInv ls ep tm tr 203 s = (freeNext tm tr) := rfl
-theorem order204 (ls ep tm tr s) : orderInv ls ep tm tr 204 s = (freeNext tm tr) := rfl
-theorem order205 (ls ep tm tr s) : orderInv ls ep tm tr 205 s = (freeNext tm tr) := rfl
+theorem order204 (ls ep tm tr s) : orderInv ls ep tm tr 204 s = (freeNext tm tr ∧ (verdictOf tr (s.getX 28#5).toNat ≠ pending ∧ verdictOf tr (s.getX 28#5).toNat ≠ serve ∧ ((s.getX 13#5).setWidth 32).toNat = verdictOf tr (s.getX 28#5).toNat)) := rfl
+theorem order205 (ls ep tm tr s) : orderInv ls ep tm tr 205 s = (freeNext tm tr ∧ (conditionHolds 1#4 s.nzcv = true → mustClose 43000 ls ep tm tr (s.getX 28#5).toNat = true)) := rfl
 theorem order206 (ls ep tm tr s) : orderInv ls ep tm tr 206 s = (freeNext tm tr) := rfl
 theorem order207 (ls ep tm tr s) : orderInv ls ep tm tr 207 s = (freeNext tm tr) := rfl
 theorem order208 (ls ep tm tr s) : orderInv ls ep tm tr 208 s = (freeNext tm tr) := rfl
@@ -23044,12 +23224,12 @@ theorem order210 (ls ep tm tr s) : orderInv ls ep tm tr 210 s = (freeNext tm tr)
 theorem order211 (ls ep tm tr s) : orderInv ls ep tm tr 211 s = (freeNext tm tr) := rfl
 theorem order212 (ls ep tm tr s) : orderInv ls ep tm tr 212 s = (freeNext tm tr) := rfl
 theorem order213 (ls ep tm tr s) : orderInv ls ep tm tr 213 s = (freeNext tm tr) := rfl
-theorem order214 (ls ep tm tr s) : orderInv ls ep tm tr 214 s = (freeNext tm tr) := rfl
-theorem order215 (ls ep tm tr s) : orderInv ls ep tm tr 215 s = (freeNext tm tr) := rfl
-theorem order216 (ls ep tm tr s) : orderInv ls ep tm tr 216 s = (freeNext tm tr) := rfl
-theorem order217 (ls ep tm tr s) : orderInv ls ep tm tr 217 s = (freeNext tm tr) := rfl
-theorem order218 (ls ep tm tr s) : orderInv ls ep tm tr 218 s = (freeNext tm tr) := rfl
-theorem order219 (ls ep tm tr s) : orderInv ls ep tm tr 219 s = (freeNext tm tr) := rfl
+theorem order214 (ls ep tm tr s) : orderInv ls ep tm tr 214 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat = true)) := rfl
+theorem order215 (ls ep tm tr s) : orderInv ls ep tm tr 215 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → (s.getX 9#5).setWidth 32 = 0#32)) := rfl
+theorem order216 (ls ep tm tr s) : orderInv ls ep tm tr 216 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat ≠ true → conditionHolds 0#4 s.nzcv = true)) := rfl
+theorem order217 (ls ep tm tr s) : orderInv ls ep tm tr 217 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat = true)) := rfl
+theorem order218 (ls ep tm tr s) : orderInv ls ep tm tr 218 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat = true)) := rfl
+theorem order219 (ls ep tm tr s) : orderInv ls ep tm tr 219 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 28#5).toNat = true)) := rfl
 theorem order220 (ls ep tm tr s) : orderInv ls ep tm tr 220 s = (freeNext tm tr) := rfl
 theorem order221 (ls ep tm tr s) : orderInv ls ep tm tr 221 s = (freeNext tm tr) := rfl
 theorem order222 (ls ep tm tr s) : orderInv ls ep tm tr 222 s = (freeNext tm tr) := rfl
@@ -23135,9 +23315,9 @@ theorem order301 (ls ep tm tr s) : orderInv ls ep tm tr 301 s = (freeNext tm tr)
 theorem order302 (ls ep tm tr s) : orderInv ls ep tm tr 302 s = (freeNext tm tr) := rfl
 theorem order303 (ls ep tm tr s) : orderInv ls ep tm tr 303 s = (freeNext tm tr) := rfl
 theorem order304 (ls ep tm tr s) : orderInv ls ep tm tr 304 s = (freeNext tm tr) := rfl
-theorem order305 (ls ep tm tr s) : orderInv ls ep tm tr 305 s = (freeNext tm tr) := rfl
-theorem order306 (ls ep tm tr s) : orderInv ls ep tm tr 306 s = (freeNext tm tr) := rfl
-theorem order307 (ls ep tm tr s) : orderInv ls ep tm tr 307 s = (freeNext tm tr) := rfl
+theorem order305 (ls ep tm tr s) : orderInv ls ep tm tr 305 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 16#5).toNat ≠ true → ((s.getX 14#5).setWidth 32).toNat < 5)) := rfl
+theorem order306 (ls ep tm tr s) : orderInv ls ep tm tr 306 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 16#5).toNat ≠ true → conditionHolds 3#4 s.nzcv = true)) := rfl
+theorem order307 (ls ep tm tr s) : orderInv ls ep tm tr 307 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 16#5).toNat = true)) := rfl
 theorem order308 (ls ep tm tr s) : orderInv ls ep tm tr 308 s = (freeNext tm tr) := rfl
 theorem order309 (ls ep tm tr s) : orderInv ls ep tm tr 309 s = (freeNext tm tr) := rfl
 theorem order310 (ls ep tm tr s) : orderInv ls ep tm tr 310 s = (freeNext tm tr) := rfl
@@ -23146,11 +23326,11 @@ theorem order312 (ls ep tm tr s) : orderInv ls ep tm tr 312 s = (freeNext tm tr)
 theorem order313 (ls ep tm tr s) : orderInv ls ep tm tr 313 s = (freeNext tm tr) := rfl
 theorem order314 (ls ep tm tr s) : orderInv ls ep tm tr 314 s = (freeNext tm tr) := rfl
 theorem order315 (ls ep tm tr s) : orderInv ls ep tm tr 315 s = (freeNext tm tr) := rfl
-theorem order316 (ls ep tm tr s) : orderInv ls ep tm tr 316 s = (freeNext tm tr) := rfl
-theorem order317 (ls ep tm tr s) : orderInv ls ep tm tr 317 s = (freeNext tm tr) := rfl
-theorem order318 (ls ep tm tr s) : orderInv ls ep tm tr 318 s = (freeNext tm tr) := rfl
-theorem order319 (ls ep tm tr s) : orderInv ls ep tm tr 319 s = (freeNext tm tr) := rfl
-theorem order320 (ls ep tm tr s) : orderInv ls ep tm tr 320 s = (freeNext tm tr) := rfl
+theorem order316 (ls ep tm tr s) : orderInv ls ep tm tr 316 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 16#5).toNat ≠ true → s.getX 0#5 = s.getX 2#5)) := rfl
+theorem order317 (ls ep tm tr s) : orderInv ls ep tm tr 317 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 16#5).toNat ≠ true → conditionHolds 0#4 s.nzcv = true)) := rfl
+theorem order318 (ls ep tm tr s) : orderInv ls ep tm tr 318 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 16#5).toNat = true)) := rfl
+theorem order319 (ls ep tm tr s) : orderInv ls ep tm tr 319 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 16#5).toNat = true)) := rfl
+theorem order320 (ls ep tm tr s) : orderInv ls ep tm tr 320 s = (freeNext tm tr ∧ (mustClose 43000 ls ep tm tr (s.getX 16#5).toNat = true)) := rfl
 theorem order321 (ls ep tm tr s) : orderInv ls ep tm tr 321 s = (freeNext tm tr) := rfl
 theorem order322 (ls ep tm tr s) : orderInv ls ep tm tr 322 s = (freeNext tm tr) := rfl
 theorem order323 (ls ep tm tr s) : orderInv ls ep tm tr 323 s = (freeNext tm tr) := rfl
@@ -23587,6 +23767,7 @@ theorem sequence171 : Audit orderInv 171 := by
   · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
   simp only [order172]
   have ⟨o,n,start,run'⟩ := past
+  refine ⟨?_,readEscape past pc os⟩
   have ⟨call,ne,_⟩ := (clientDuties_proof ls ep tm o n tr s start run').2.1 pc
   simp only [freeNext,snocTicking,snocAccepted,os.2.1,call]
   cases ev.ret <;> first | refine ⟨rfl,True.intro⟩ | (simp only [neqBool ne,Bool.false_and]; refine ⟨True.intro,True.intro⟩)
@@ -23600,19 +23781,20 @@ theorem sequence172 : Audit orderInv 172 := by
   cases h
   refine ⟨173,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order173 ls ep tm tr _) prev
+  simp only [order173,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
 theorem sequence173 : Audit orderInv 173 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order173] at prev
   have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
   refine hopCPU (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
-  have ⟨_, _, eq, ac⟩ := cmpOnly h
-  cases ac
-  cases eq
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
   refine ⟨174,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order174 ls ep tm tr _) prev
+  simp only [order174,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.1,fun h ↦ (prev.2 h).elim Or.inl (fun p ↦ .inr ⟨fun eq ↦ p.1 (Eq.mp (testEQ _ 2#32) eq),p.2⟩)⟩
 theorem sequence174 : Audit orderInv 174 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order174] at prev
@@ -23624,23 +23806,27 @@ theorem sequence174 : Audit orderInv 174 := by
   · cases h
     refine ⟨215,by decide +kernel,?_,?_⟩
     · simp only [pc_set,setW_eq,pc]; refine rfl
-    refine Eq.mpr (order215 ls ep tm tr _) prev
+    simp only [order215,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+    refine ⟨prev.1,fun h ↦ (prev.2 h).elim (fun a ↦ a) (fun p ↦ False.elim (p.1 ‹_›))⟩
   cases h
   refine ⟨175,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order175 ls ep tm tr _) prev
+  simp only [order175,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.1,fun h ↦ (prev.2 h).elim Or.inl (fun p ↦ .inr p.2)⟩
 theorem sequence175 : Audit orderInv 175 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order175] at prev
   have f : fetch loopEnv s.pc = some 0x7100013f := by simp only [pc]; decide +kernel
   refine hopCPU (i := .subsImmW false 0x000#12 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
-  have ⟨_, _, eq, ac⟩ := cmpOnly h
-  cases ac
-  cases eq
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
   refine ⟨176,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order176 ls ep tm tr _) prev
+  simp only [order176,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.1,fun h ↦ ?_⟩
+  refine (prev.2 h).elim (fun a ↦ .inl ?_) Or.inr
+  refine Eq.mpr (testEQ _ 0#32) (congrArg BitVec.toNat a)
 theorem sequence176 : Audit orderInv 176 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order176] at prev
@@ -23652,23 +23838,24 @@ theorem sequence176 : Audit orderInv 176 := by
   · cases h
     refine ⟨149,by decide +kernel,?_,?_⟩
     · simp only [pc_set,setW_eq,pc]; refine rfl
-    refine Eq.mpr (order149 ls ep tm tr _) prev
+    refine Eq.mpr (order149 ls ep tm tr _) prev.1
   cases h
   refine ⟨177,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order177 ls ep tm tr _) prev
+  simp only [order177,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.1,fun h ↦ (prev.2 h).elim (fun a ↦ False.elim (‹¬ conditionHolds 0#4 s.nzcv = true› a)) (fun p ↦ p)⟩
 theorem sequence177 : Audit orderInv 177 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order177] at prev
   have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
   refine hopCPU (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
-  have ⟨_, _, eq, ac⟩ := cmpOnly h
-  cases ac
-  cases eq
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
   refine ⟨178,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order178 ls ep tm tr _) prev
+  simp only [order178,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.1,fun h ↦ positiveNotLE (prev.2 h)⟩
 theorem sequence178 : Audit orderInv 178 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order178] at prev
@@ -23680,12 +23867,14 @@ theorem sequence178 : Audit orderInv 178 := by
   · cases h
     refine ⟨217,by decide +kernel,?_,?_⟩
     · simp only [pc_set,setW_eq,pc]; refine rfl
-    refine Eq.mpr (order217 ls ep tm tr _) prev
+    simp only [order217,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+    refine ⟨prev.1,Decidable.byContradiction fun h ↦ ?_⟩
+    refine (prev.2 h) ‹_›
   have untaken : ¬ conditionHolds 13#4 s.nzcv = true := ‹_›
   cases h
   refine ⟨179,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order179 ls ep tm tr _) prev
+  refine Eq.mpr (order179 ls ep tm tr _) prev.1
 theorem sequence179 : Audit orderInv 179 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order179] at prev
@@ -23774,15 +23963,22 @@ theorem sequence186 : Audit orderInv 186 := by
 theorem sequence187 : Audit orderInv 187 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order187] at prev
+  have ⟨past,_,_,old,hist,members⟩ := cp
   have f : fetch loopEnv s.pc = some 0x710001bf := by simp only [pc]; decide +kernel
   refine hopCPU (i := .subsImmW false 0x000#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
-  have ⟨_, _, eq, ac⟩ := cmpOnly h
-  cases ac
-  cases eq
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
   refine ⟨188,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order188 ls ep tm tr _) prev
+  simp only [order188,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  simp only [book187] at old
+  have mem := old.2.2
+  have live := (members _).mp mem
+  have obs := hist _ (old.1.2.2.1 _ mem)
+  simp only [claim187] at obs
+  have v := ((obs live).2 True.intro).2
+  refine ⟨prev,fun a ↦ Eq.mpr (testEQ _ 0#32) (v.trans a)⟩
 theorem sequence188 : Audit orderInv 188 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order188] at prev
@@ -23794,26 +23990,35 @@ theorem sequence188 : Audit orderInv 188 := by
   · cases h
     refine ⟨149,by decide +kernel,?_,?_⟩
     · simp only [pc_set,setW_eq,pc]; refine rfl
-    refine Eq.mpr (order149 ls ep tm tr _) prev
+    refine Eq.mpr (order149 ls ep tm tr _) prev.1
   cases h
   refine ⟨189,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order189 ls ep tm tr _) prev
+  simp only [order189,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.1,fun a ↦ ‹¬ conditionHolds 0#4 s.nzcv = true› (prev.2 a)⟩
 theorem sequence189 : Audit orderInv 189 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order189] at prev
+  have ⟨past,_,_,old,hist,members⟩ := cp
   have f : fetch loopEnv s.pc = some 0x710005bf := by simp only [pc]; decide +kernel
   refine hopCPU (i := .subsImmW false 0x001#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
-  have ⟨_, _, eq, ac⟩ := cmpOnly h
-  cases ac
-  cases eq
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
   refine ⟨190,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order190 ls ep tm tr _) prev
+  simp only [order190,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  simp only [book189] at old
+  have mem := old.2.2
+  have live := (members _).mp mem
+  have obs := hist _ (old.1.2.2.1 _ mem)
+  simp only [claim189] at obs
+  have v := ((obs live).2 True.intro).2
+  refine ⟨prev.1,prev.2,fun h e ↦ (Eq.mp (testNE _ 1#32) h) (v.trans e)⟩
 theorem sequence190 : Audit orderInv 190 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order190] at prev
+  have ⟨past,_,_,old,hist,members⟩ := cp
   have f : fetch loopEnv s.pc = some 0x540001c1 := by simp only [pc]; decide +kernel
   refine hopCPU (i := .bCond 0x0000e#19 0x1#4) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
@@ -23822,11 +24027,19 @@ theorem sequence190 : Audit orderInv 190 := by
   · cases h
     refine ⟨204,by decide +kernel,?_,?_⟩
     · simp only [pc_set,setW_eq,pc]; refine rfl
-    refine Eq.mpr (order204 ls ep tm tr _) prev
+    simp only [order204,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+    simp only [book190] at old
+    have mem := old.2.2
+    have live := (members _).mp mem
+    have obs := hist _ (old.1.2.2.1 _ mem)
+    simp only [claim190] at obs
+    have data := locate (scanFound past) pc (by omega)
+    simp only [scan190] at data
+    refine ⟨prev.1,prev.2.1,prev.2.2 ‹_›,data.2.2⟩
   cases h
   refine ⟨191,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order191 ls ep tm tr _) prev
+  refine Eq.mpr (order191 ls ep tm tr _) prev.1
 theorem sequence191 : Audit orderInv 191 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order191] at prev
@@ -23915,10 +24128,18 @@ theorem sequence198 : Audit orderInv 198 := by
   refine ⟨199,by decide +kernel,?_,?_⟩
   · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
   simp only [order199]
-  have nr : (s.getX 8).toNat = 206 := tag
-  have c := os.2.1
-  simp only [request,nr] at c
-  split at c <;> simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩
+  have live := (members _).mp member
+  have obs := hist _ (b.2.2.1 _ member)
+  simp only [claim198] at obs
+  have fd : (s.getX 0).toNat = (s.getX 28#5).toNat := (obs live).1
+  simp only [svcRegs os 28#5 (by decide +kernel)]
+  refine ⟨?_,?_⟩
+  · have nr : (s.getX 8).toNat = 206 := tag
+    have c := os.2.1
+    simp only [request,nr] at c
+    split at c <;> simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩
+  have h := sentEscapeAt (ls := ls) (ep := ep) (tm := tm) os tag (classifyTrap s trail water arena lit os.1) fd live
+  refine fun no ↦ (h no).1
 theorem sequence199 : Audit orderInv 199 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order199] at prev
@@ -23929,7 +24150,10 @@ theorem sequence199 : Audit orderInv 199 := by
   cases h
   refine ⟨200,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order200 ls ep tm tr _) prev
+  simp only [order200,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.1,fun h ↦ ?_⟩
+  simp only [loopFlags,cond_ne_mk,cond_eq_mk,prev.2 h,BitVec.reduceToNat,BitVec.shiftLeft_zero,decide_true,Bool.false_eq_true]
+  refine fun e ↦ by cases e
 theorem sequence200 : Audit orderInv 200 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order200] at prev
@@ -23941,11 +24165,13 @@ theorem sequence200 : Audit orderInv 200 := by
   · cases h
     refine ⟨217,by decide +kernel,?_,?_⟩
     · simp only [pc_set,setW_eq,pc]; refine rfl
-    refine Eq.mpr (order217 ls ep tm tr _) prev
+    simp only [order217,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+    refine ⟨prev.1,Decidable.byContradiction fun h ↦ ?_⟩
+    refine (prev.2 h) ‹_›
   cases h
   refine ⟨201,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order201 ls ep tm tr _) prev
+  refine Eq.mpr (order201 ls ep tm tr _) prev.1
 theorem sequence201 : Audit orderInv 201 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order201] at prev
@@ -23985,12 +24211,15 @@ theorem sequence204 : Audit orderInv 204 := by
   have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
   refine hopCPU (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
-  have ⟨_, _, eq, ac⟩ := cmpOnly h
-  cases ac
-  cases eq
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
   refine ⟨205,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order205 ls ep tm tr _) prev
+  simp only [order205,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  have ⟨_,_,_,old',_,m⟩ := cp
+  simp only [book204] at old'
+  refine ⟨prev.1,fun h ↦ dropReason ((m _).mp old'.2.2) prev.2.1 prev.2.2.1 ?_⟩
+  refine fun e ↦ (Eq.mp (testNE _ 2#32) h) (prev.2.2.2.trans e)
 theorem sequence205 : Audit orderInv 205 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order205] at prev
@@ -24002,11 +24231,12 @@ theorem sequence205 : Audit orderInv 205 := by
   · cases h
     refine ⟨217,by decide +kernel,?_,?_⟩
     · simp only [pc_set,setW_eq,pc]; refine rfl
-    refine Eq.mpr (order217 ls ep tm tr _) prev
+    simp only [order217,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+    refine ⟨prev.1,prev.2 ‹_›⟩
   cases h
   refine ⟨206,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order206 ls ep tm tr _) prev
+  refine Eq.mpr (order206 ls ep tm tr _) prev.1
 theorem sequence206 : Audit orderInv 206 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order206] at prev
@@ -24095,10 +24325,20 @@ theorem sequence213 : Audit orderInv 213 := by
   refine ⟨214,by decide +kernel,?_,?_⟩
   · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
   simp only [order214]
-  have nr : (s.getX 8).toNat = 206 := tag
-  have c := os.2.1
-  simp only [request,nr] at c
-  split at c <;> simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩
+  have live := (members _).mp member
+  have obs := hist _ (b.2.2.1 _ member)
+  simp only [claim213] at obs
+  have fd : (s.getX 0).toNat = (s.getX 28#5).toNat := (obs live).1
+  simp only [svcRegs os 28#5 (by decide +kernel)]
+  refine ⟨?_,?_⟩
+  · have nr : (s.getX 8).toNat = 206 := tag
+    have c := os.2.1
+    simp only [request,nr] at c
+    split at c <;> simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩
+  have h := sentEscapeAt (ls := ls) (ep := ep) (tm := tm) os tag (classifyTrap s trail water arena lit os.1) fd live
+  have data := locate (scanFound past) pc (by omega)
+  simp only [scan213] at data
+  refine Decidable.byContradiction fun no ↦ (h no).2 data.2.2
 theorem sequence214 : Audit orderInv 214 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order214] at prev
@@ -24109,19 +24349,22 @@ theorem sequence214 : Audit orderInv 214 := by
   cases h
   refine ⟨217,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order217 ls ep tm tr _) prev
+  simp only [order217,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
 theorem sequence215 : Audit orderInv 215 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order215] at prev
   have f : fetch loopEnv s.pc = some 0x7100013f := by simp only [pc]; decide +kernel
   refine hopCPU (i := .subsImmW false 0x000#12 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
-  have ⟨_, _, eq, ac⟩ := cmpOnly h
-  cases ac
-  cases eq
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
   refine ⟨216,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order216 ls ep tm tr _) prev
+  simp only [order216,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.1,fun h ↦ ?_⟩
+  have a := prev.2 h
+  refine Eq.mpr (testEQ _ 0#32) (congrArg BitVec.toNat a)
 theorem sequence216 : Audit orderInv 216 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order216] at prev
@@ -24133,11 +24376,13 @@ theorem sequence216 : Audit orderInv 216 := by
   · cases h
     refine ⟨149,by decide +kernel,?_,?_⟩
     · simp only [pc_set,setW_eq,pc]; refine rfl
-    refine Eq.mpr (order149 ls ep tm tr _) prev
+    refine Eq.mpr (order149 ls ep tm tr _) prev.1
   cases h
   refine ⟨217,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order217 ls ep tm tr _) prev
+  simp only [order217,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.1,Decidable.byContradiction fun h ↦ ?_⟩
+  refine ‹¬ _› (prev.2 h)
 theorem sequence217 : Audit orderInv 217 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order217] at prev
@@ -24148,7 +24393,8 @@ theorem sequence217 : Audit orderInv 217 := by
   cases h
   refine ⟨218,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order218 ls ep tm tr _) prev
+  simp only [order218,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
 theorem sequence218 : Audit orderInv 218 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order218] at prev
@@ -24159,7 +24405,8 @@ theorem sequence218 : Audit orderInv 218 := by
   cases h
   refine ⟨219,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order219 ls ep tm tr _) prev
+  simp only [order219,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
 theorem sequence219 : Audit orderInv 219 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order219] at prev
@@ -25205,19 +25452,20 @@ theorem sequence304 : Audit orderInv 304 := by
   cases h
   refine ⟨305,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order305 ls ep tm tr _) prev
+  simp only [order305,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev,ageReason cp⟩
 theorem sequence305 : Audit orderInv 305 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order305] at prev
   have f : fetch loopEnv s.pc = some 0x710015df := by simp only [pc]; decide +kernel
   refine hopCPU (i := .subsImmW false 0x005#12 0x0e#5 0x1f#5) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
-  have ⟨_, _, eq, ac⟩ := cmpOnly h
-  cases ac
-  cases eq
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
   refine ⟨306,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order306 ls ep tm tr _) prev
+  simp only [order306,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.1,fun h ↦ Eq.mpr (testAge _) (prev.2 h)⟩
 theorem sequence306 : Audit orderInv 306 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order306] at prev
@@ -25229,11 +25477,13 @@ theorem sequence306 : Audit orderInv 306 := by
   · cases h
     refine ⟨291,by decide +kernel,?_,?_⟩
     · simp only [pc_set,setW_eq,pc]; refine rfl
-    refine Eq.mpr (order291 ls ep tm tr _) prev
+    refine Eq.mpr (order291 ls ep tm tr _) prev.1
   cases h
   refine ⟨307,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order307 ls ep tm tr _) prev
+  simp only [order307,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.1,Decidable.byContradiction fun h ↦ ?_⟩
+  refine ‹¬ _› (prev.2 h)
 theorem sequence307 : Audit orderInv 307 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order307] at prev
@@ -25244,7 +25494,8 @@ theorem sequence307 : Audit orderInv 307 := by
   cases h
   refine ⟨318,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order318 ls ep tm tr _) prev
+  simp only [order318,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
 theorem sequence308 : Audit orderInv 308 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order308] at prev
@@ -25333,10 +25584,18 @@ theorem sequence315 : Audit orderInv 315 := by
   refine ⟨316,by decide +kernel,?_,?_⟩
   · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
   simp only [order316]
-  have nr : (s.getX 8).toNat = 206 := tag
-  have c := os.2.1
-  simp only [request,nr] at c
-  split at c <;> simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩
+  have live := (members _).mp member
+  have obs := hist _ (b.2.2.1 _ member)
+  simp only [claim315] at obs
+  have fd : (s.getX 0).toNat = (s.getX 16#5).toNat := (obs live).1
+  simp only [svcRegs os 16#5 (by decide +kernel)]
+  refine ⟨?_,?_⟩
+  · have nr : (s.getX 8).toNat = 206 := tag
+    have c := os.2.1
+    simp only [request,nr] at c
+    split at c <;> simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩
+  have h := sentEscapeAt (ls := ls) (ep := ep) (tm := tm) os tag (classifyTrap s trail water arena lit os.1) fd live
+  refine fun no ↦ (h no).1
 theorem sequence316 : Audit orderInv 316 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order316] at prev
@@ -25347,7 +25606,9 @@ theorem sequence316 : Audit orderInv 316 := by
   cases h
   refine ⟨317,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order317 ls ep tm tr _) prev
+  simp only [order317,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.1,fun h ↦ ?_⟩
+  simp only [loopFlags,cond_ne_mk,cond_eq_mk,prev.2 h,BitVec.reduceToNat,BitVec.shiftLeft_zero,decide_true,Bool.false_eq_true]
 theorem sequence317 : Audit orderInv 317 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order317] at prev
@@ -25359,11 +25620,13 @@ theorem sequence317 : Audit orderInv 317 := by
   · cases h
     refine ⟨291,by decide +kernel,?_,?_⟩
     · simp only [pc_set,setW_eq,pc]; refine rfl
-    refine Eq.mpr (order291 ls ep tm tr _) prev
+    refine Eq.mpr (order291 ls ep tm tr _) prev.1
   cases h
   refine ⟨318,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order318 ls ep tm tr _) prev
+  simp only [order318,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.1,Decidable.byContradiction fun h ↦ ?_⟩
+  refine ‹¬ _› (prev.2 h)
 theorem sequence318 : Audit orderInv 318 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order318] at prev
@@ -25374,7 +25637,8 @@ theorem sequence318 : Audit orderInv 318 := by
   cases h
   refine ⟨319,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order319 ls ep tm tr _) prev
+  simp only [order319,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
 theorem sequence319 : Audit orderInv 319 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order319] at prev
@@ -25385,7 +25649,8 @@ theorem sequence319 : Audit orderInv 319 := by
   cases h
   refine ⟨320,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (order320 ls ep tm tr _) prev
+  simp only [order320,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
 theorem sequence320 : Audit orderInv 320 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [order320] at prev
@@ -25733,7 +25998,7 @@ theorem immediateDuties_proof : immediateDuties := by
     refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
     · have v := locate loc pc (by omega)
       simp only [order219] at v
-      refine v
+      refine v.1
     refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
     · have v := locate loc pc (by omega)
       simp only [order235] at v
@@ -25755,7 +26020,7 @@ theorem immediateDuties_proof : immediateDuties := by
     have pc := atSite
     · have v := locate loc pc (by omega)
       simp only [order320] at v
-      refine v
+      refine v.1
 
   have a : t.pc = pcAt 252 → newFd tm tr (t.getX 14#5).toNat ∧ t.getX 0#5 = t.getX 19#5 :=
     fun pc ↦ locate loc pc (by omega)
@@ -25789,3 +26054,135 @@ theorem immediateDuties_proof : immediateDuties := by
     have call : request t = .clockGettime := by simp only [request,nr,clock]; refine rfl
     refine fun _ ↦ ?_
     simp only [allowed,c pc,call,↓reduceIte]
+
+theorem closeDuties_proof : closeDuties := by
+  refine fun ls ep tm s n tr t start run' sites ↦ ?_
+  have seen : Past ls ep tm tr t := ⟨s,n,start,run'⟩
+  have loc := orderFound seen
+  cases sites with
+    | inl pc =>
+      have old := (recover seen pc (by omega)).2.2.2.1
+      have v := locate loc pc (by omega)
+      simp only [book219] at old
+      simp only [order219] at v
+      have nr : (t.getX 8).toNat = 57 := old.2.2.1
+      have fd : t.getX 0 = t.getX 28#5 := old.2.2.2.1
+      simp only [request,nr,fd]
+      refine ⟨True.intro,v.2⟩
+    | inr pc =>
+      have old := (recover seen pc (by omega)).2.2.2.1
+      have v := locate loc pc (by omega)
+      simp only [book320] at old
+      simp only [order320] at v
+      have nr : (t.getX 8).toNat = 57 := old.2.2.1
+      have fd : t.getX 0 = t.getX 16#5 := old.2.2.2.1
+      simp only [request,nr,fd]
+      refine ⟨True.intro,v.2⟩
+
+theorem firstAllowed {ls ep tm tr f} (yes : owesFirst 43000 ls ep tm tr f = true) :
+    (owesFirst 43000 ls ep tm tr f && firstBytes (verdictOf tr f) == firstBytes (verdictOf tr f)) = true := by
+  simp only [yes,selfBytes,Bool.and_true]
+
+theorem reduceCall {ls ep tm tr s} (seen : Past ls ep tm tr s) (trap : atTrap s)
+    (ev : IlkLean.Linux.Step) (call : ev.call = request s) :
+    allowed 43000 exact ls ep tm tr ev = wakeCheck ls ep tm tr ev := by
+  have ⟨o,n,start,run'⟩ := seen
+  have ⟨wait,timer,tick,fresh,urgent⟩ := immediateDuties_proof ls ep tm o n tr s start run' trap
+  have priority : s.pc = pcAt 280 ∨ s.pc = pcAt 252 ∨ s.pc = pcAt 268 →
+      allowed 43000 exact ls ep tm tr ev = true := by
+    refine fun p ↦ ?_
+    have eq : ev = ⟨request s,ev.ret⟩ := by cases ev; cases call; refine rfl
+    refine Eq.trans (congrArg (allowed 43000 exact ls ep tm tr) eq) (urgent p _)
+  cases clock : ticking tm tr with
+  | true =>
+    simp only [wakeCheck,clock,Bool.true_or,↓reduceIte]
+    refine priority (.inl (tick.mp clock))
+  | false =>
+    cases accepted' : justAccepted tr with
+    | some f =>
+      have hit : (justAccepted tr).isSome = true := by simp only [accepted']; refine rfl
+      simp only [wakeCheck,clock,hit,Bool.false_or,↓reduceIte]
+      refine priority (.inr (fresh.mp hit))
+    | none =>
+      have ordinary : s.pc = pcAt 280 ∨ s.pc = pcAt 252 ∨ s.pc = pcAt 268 → False := by
+        refine fun p ↦ p.elim (fun c ↦ ?_) (fun a ↦ ?_)
+        · cases clock.symm.trans (tick.mpr c)
+        · have h := fresh.mpr a
+          simp only [accepted'] at h; cases h
+      have sites := (checkedFetch trap).1.1
+      simp only [trailCheck,Bool.and_eq_true] at sites
+      have atSite := sites.2
+      have test : ((0xd4000001 : BitVec 32) == 0xd4000001) = true := rfl
+      simp only [test,Bool.not_true,Bool.false_or,trapBlocks,List.any_cons,List.any_nil,
+        Bool.or_false,Bool.or_eq_true,beq_iff_eq] at atSite
+      have duties := clientDuties_proof ls ep tm o n tr s start run'
+      have closes := closeDuties_proof ls ep tm o n tr s start run'
+      simp only [allowed,wakeCheck,clock,accepted',Option.isSome_none,Bool.false_or,Bool.false_eq_true,↓reduceIte,call]
+      refine congrArg (fun y ↦ decide (sinceWait tr < wakeMax ls.length) && y) ?_
+      refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+      · have ⟨c,free⟩ := wait pc
+        simp only [c,selfNat,free,Bool.not_false,Bool.true_and]
+      refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+      · have ⟨c,ne,live,safe⟩ := duties.2.1 pc
+        simp only [c,neqBool ne,Bool.false_eq_true,↓reduceIte,selfNat,live,safe,Bool.not_false,Bool.and_true]
+      refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+      · have ⟨due,c⟩ := duties.2.2 (.inl pc)
+        simp only [c,firstAllowed due,Bool.true_or]
+      refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+      · have ⟨due,c⟩ := duties.2.2 (.inr pc)
+        simp only [c,firstAllowed due,Bool.true_or]
+      refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+      · have ⟨c,why⟩ := closes (.inl pc)
+        simp only [c,why]
+      refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+      · have ⟨_,ctx,_,old,_⟩ := recover seen pc (by omega)
+        have ⟨_,arena,_,lit,water,trail⟩ := ctx
+        simp only [book235] at old
+        have nr : (s.getX 8).toNat = 242 := old.2.2
+        have shape := classifyTrap s trail water arena lit trap
+        simp only [request,nr] at shape
+        simp only [request,nr]
+        split at shape <;> first | refine False.elim shape | (simp only [‹_ ∧ _ ∧ _›,and_true,↓reduceIte])
+      refine atSite.elim (fun pc ↦ False.elim (ordinary (.inr (.inl pc)))) (fun atSite ↦ ?_)
+      refine atSite.elim (fun pc ↦ False.elim (ordinary (.inr (.inr pc)))) (fun atSite ↦ ?_)
+      refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+      · have ⟨c,paid'⟩ := timer pc
+        have noneDue : (clients ls ep tm tr).any (owesChunk tr) = false := by
+          refine List.any_eq_false.mpr fun f _ ↦ ?_
+          simp only [paid' f]; refine fun h ↦ by cases h
+        simp only [c,selfNat,↓reduceIte,noneDue,Bool.not_false,Bool.and_true]
+      refine atSite.elim (fun pc ↦ False.elim (ordinary (.inl pc))) (fun atSite ↦ ?_)
+      refine atSite.elim (fun pc ↦ ?_) (fun pc ↦ ?_)
+      · have ⟨_,c,due,ok⟩ := (exactScan_proof ls ep tm o n tr s start run').1 pc
+        simp only [c,due,ok,Bool.and_true,Bool.or_true]
+      · have ⟨c,why⟩ := closes (.inr pc)
+        simp only [c,why]
+
+theorem followsSnoc (ls ep tm) (ev : IlkLean.Linux.Step) : ∀ tr h,
+    follows 43000 exact ls ep tm h (tr ++ [ev]) =
+      (follows 43000 exact ls ep tm h tr && allowed 43000 exact ls ep tm (h ++ tr) ev)
+  | [], h => by simp only [follows,List.nil_append,List.append_nil,Bool.true_and,Bool.and_true]
+  | e :: tr, h => by
+    simp only [List.cons_append,follows,followsSnoc ls ep tm ev tr,List.append_assoc,List.nil_append,Bool.and_assoc]
+
+theorem wakeSnoc (ls ep tm) (ev : IlkLean.Linux.Step) : ∀ tr h,
+    wakes ls ep tm h (tr ++ [ev]) = (wakes ls ep tm h tr && wakeCheck ls ep tm (h ++ tr) ev)
+  | [], h => by simp only [wakes,List.nil_append,List.append_nil,Bool.true_and,Bool.and_true]
+  | e :: tr, h => by
+    simp only [List.cons_append,wakes,wakeSnoc ls ep tm ev tr,List.append_assoc,List.nil_append,Bool.and_assoc]
+
+theorem traceReduction_proof : traceReduction := by
+  refine fun ls ep tm s n tr t start run' ↦ ?_
+  have wires := generationWire_proof ls ep tm s n tr t start run'
+  refine ⟨wires.1,wires.2,?_⟩
+  refine inductPast (P := fun h _ => follows 43000 exact ls ep tm [] h = wakes ls ep tm [] h)
+    start ?_ n 0 [] s tr t ⟨rfl,rfl⟩ rfl run'
+  refine fun h u seen prev more v one ↦ ?_
+  have ⟨z,move⟩ := one
+  cases move with
+  | inl cpu =>
+    have ⟨_,nil,_⟩ := cpu
+    simp only [nil,List.append_nil,prev]
+  | inr os =>
+    have ⟨ev,tail,e,svc',nil,_⟩ := os
+    simp only [e,nil,followsSnoc,wakeSnoc,List.nil_append,prev,reduceCall seen svc'.1 ev svc'.2.1]

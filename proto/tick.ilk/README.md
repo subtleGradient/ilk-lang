@@ -259,7 +259,16 @@ invariants from the actual run, without a `follows` premise.
   Close preserves the byte prefix; reuse starts an empty history. `delivered` counts only
   bytes accepted by the kernel. Actual receipt uses K-wire; scheduling and latency are separate.
 
-The [trace task](../../.tasks/task-tick-loop-trace.md) tracks the remaining `follows` obligations.
+- [immediateDuties](laws/loop_order.lean) shows that word 144 requests the setup epoll fd and
+  `busy` is false. Exactly an eight-byte timer read requires the clock next. A newly accepted
+  fd requires ADD or overflow close; these three immediate calls satisfy `allowed`.
+- [closeDuties](laws/loop_close.lean) checks the reason at both ordinary close sites. In
+  particular, on the serving path EAGAIN differs from a positive read: another byte changes
+  the verdict to `drop`, while EAGAIN leaves the generation alone.
+
+[traceReduction](laws/loop_follow.lean) proves `follows 43000 exact` **equals** `wakes` on every
+prefix. The [trace task](../../.tasks/task-tick-loop-trace.md) tracks the remaining proof that
+the wake check is true: attendance, listener selection and the call and accept budgets.
 
 ### Trace and syscall assumptions
 

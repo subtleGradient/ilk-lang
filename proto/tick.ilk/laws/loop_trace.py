@@ -222,6 +222,8 @@ theorem exactScan_proof : exactScan := by
 
 
 def order(i):
+    if reason(i):
+        return f"freeNext tm tr ∧ ({reason(i)})"
     if 138 <= i <= 144:
         return "freeNext tm tr ∧ s.getX 0#5 = s.getX 19#5"
     if i in (236,237):
@@ -246,9 +248,122 @@ def order(i):
     return "freeNext tm tr"
 
 
+def reason(i):
+    fd = reg(16 if i >= 300 else 28)
+    close = f"mustClose 43000 ls ep tm tr {fd}"
+    v = f"verdictOf tr {fd}"
+    eq = "conditionHolds 0#4 s.nzcv = true"
+    ne = "conditionHolds 1#4 s.nzcv = true"
+    again = "(s.getX 9#5).setWidth 32 = 0#32"
+    pos = "0 < ((s.getX 0#5).setWidth 32).toInt"
+    escape = f"{close} ≠ true → "
+    if i in (172,173,174):
+        if i == 172:
+            again = "(s.getX 0#5 + 11#64).setWidth 32 = 0#32"
+        wait = f"¬ {eq}" if i == 174 else "((s.getX 13#5).setWidth 32).toNat ≠ 2"
+        return escape + f"{again} ∨ ({wait} ∧ {pos})"
+    if i in (175,176):
+        return escape + f"{again if i == 175 else eq} ∨ {pos}"
+    if i == 177:
+        return escape + pos
+    if i == 178:
+        return escape + "¬ conditionHolds 13#4 s.nzcv = true"
+    if i in (215,216):
+        return escape + (again if i == 215 else eq)
+    if i == 188:
+        return f"{v} = pending → {eq}"
+    if i == 189:
+        return f"{v} ≠ pending"
+    if i == 190:
+        return f"{v} ≠ pending ∧ ({ne} → {v} ≠ serve)"
+    if i == 204:
+        return f"{v} ≠ pending ∧ {v} ≠ serve ∧ ((s.getX 13#5).setWidth 32).toNat = {v}"
+    if i == 205:
+        return f"{ne} → {close} = true"
+    if i in (199,316):
+        return escape + "s.getX 0#5 = s.getX 2#5"
+    if i == 200:
+        return escape + f"¬ {ne}"
+    if i == 317:
+        return escape + eq
+    if i == 305:
+        return escape + "((s.getX 14#5).setWidth 32).toNat < 5"
+    if i == 306:
+        return escape + "conditionHolds 3#4 s.nzcv = true"
+    if i in (214,217,218,219,307,318,319,320):
+        return f"{close} = true"
+
+
+def reason_edge(i, j, jump):
+    if not reason(j):
+        yield f"refine Eq.mpr (order{j} ls ep tm tr _) prev.1"
+        return
+    yield f"simp only [order{j},getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]"
+    if i in (187,189,190):
+        yield f"simp only [book{i}] at old"
+        yield "have mem := old.2.2"
+        yield "have live := (members _).mp mem"
+        yield "have obs := hist _ (old.1.2.2.1 _ mem)"
+        yield f"simp only [claim{i}] at obs"
+        if i != 190:
+            yield "have v := ((obs live).2 True.intro).2"
+    if i == 173:
+        yield "refine ⟨prev.1,fun h ↦ (prev.2 h).elim Or.inl (fun p ↦ .inr ⟨fun eq ↦ p.1 (Eq.mp (testEQ _ 2#32) eq),p.2⟩)⟩"
+    elif i == 174:
+        if jump:
+            yield "refine ⟨prev.1,fun h ↦ (prev.2 h).elim (fun a ↦ a) (fun p ↦ False.elim (p.1 ‹_›))⟩"
+        else:
+            yield "refine ⟨prev.1,fun h ↦ (prev.2 h).elim Or.inl (fun p ↦ .inr p.2)⟩"
+    elif i in (175,215):
+        yield "refine ⟨prev.1,fun h ↦ ?_⟩"
+        if i == 175:
+            yield "refine (prev.2 h).elim (fun a ↦ .inl ?_) Or.inr"
+        else:
+            yield "have a := prev.2 h"
+        yield "refine Eq.mpr (testEQ _ 0#32) (congrArg BitVec.toNat a)"
+    elif i == 176:
+        yield "refine ⟨prev.1,fun h ↦ (prev.2 h).elim (fun a ↦ False.elim (‹¬ conditionHolds 0#4 s.nzcv = true› a)) (fun p ↦ p)⟩"
+    elif i == 177:
+        yield "refine ⟨prev.1,fun h ↦ positiveNotLE (prev.2 h)⟩"
+    elif i in (178,200,216,306,317):
+        yield "refine ⟨prev.1,Decidable.byContradiction fun h ↦ ?_⟩"
+        yield "refine (prev.2 h) ‹_›" if jump else "refine ‹¬ _› (prev.2 h)"
+    elif i == 187:
+        yield "refine ⟨prev,fun a ↦ Eq.mpr (testEQ _ 0#32) (v.trans a)⟩"
+    elif i == 188:
+        yield "refine ⟨prev.1,fun a ↦ ‹¬ conditionHolds 0#4 s.nzcv = true› (prev.2 a)⟩"
+    elif i == 189:
+        yield "refine ⟨prev.1,prev.2,fun h e ↦ (Eq.mp (testNE _ 1#32) h) (v.trans e)⟩"
+    elif i == 190:
+        yield "have data := locate (scanFound past) pc (by omega)"
+        yield "simp only [scan190] at data"
+        yield "refine ⟨prev.1,prev.2.1,prev.2.2 ‹_›,data.2.2⟩"
+    elif i == 204:
+        yield "have ⟨_,_,_,old',_,m⟩ := cp"
+        yield "simp only [book204] at old'"
+        yield "refine ⟨prev.1,fun h ↦ dropReason ((m _).mp old'.2.2) prev.2.1 prev.2.2.1 ?_⟩"
+        yield "refine fun e ↦ (Eq.mp (testNE _ 2#32) h) (prev.2.2.2.trans e)"
+    elif i == 205:
+        yield "refine ⟨prev.1,prev.2 ‹_›⟩"
+    elif i in (199,316):
+        yield "refine ⟨prev.1,fun h ↦ ?_⟩"
+        yield "simp only [loopFlags,cond_ne_mk,cond_eq_mk,prev.2 h,BitVec.reduceToNat,BitVec.shiftLeft_zero,decide_true,Bool.false_eq_true]"
+        if i == 199:
+            yield "refine fun e ↦ by cases e"
+    elif i == 304:
+        yield "refine ⟨prev,ageReason cp⟩"
+    elif i == 305:
+        yield "refine ⟨prev.1,fun h ↦ Eq.mpr (testAge _) (prev.2 h)⟩"
+    else:
+        yield "refine prev"
+
+
 def order_edge(i, j, jump=False):
     yield f"refine ⟨{j},by decide +kernel,?_,?_⟩"
     yield "· simp only [pc_set,setW_eq,pc]; refine rfl"
+    if reason(j) or reason(i):
+        yield from reason_edge(i, j, jump)
+        return
     if order(i) == order(j) and "s." not in order(i):
         yield f"refine Eq.mpr (order{j} ls ep tm tr _) prev"
         return
@@ -284,13 +399,33 @@ def order_svc(i):
     yield f"  refine ⟨{i+1},by decide +kernel,?_,?_⟩"
     yield "  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl"
     yield f"  simp only [order{i+1}]"
-    if i == 235:
+    if i in (198,213,315):
+        fd = 16 if i == 315 else 28
+        yield "  have live := (members _).mp member"
+        yield "  have obs := hist _ (b.2.2.1 _ member)"
+        yield f"  simp only [claim{i}] at obs"
+        yield f"  have fd : (s.getX 0).toNat = {reg(fd)} := (obs live).1"
+        yield f"  simp only [svcRegs os {fd}#5 (by decide +kernel)]"
+        yield "  refine ⟨?_,?_⟩"
+        yield "  · have nr : (s.getX 8).toNat = 206 := tag"
+        yield "    have c := os.2.1"
+        yield "    simp only [request,nr] at c"
+        yield "    split at c <;> simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩"
+        yield "  have h := sentEscapeAt (ls := ls) (ep := ep) (tm := tm) os tag (classifyTrap s trail water arena lit os.1) fd live"
+        if i == 213:
+            yield "  have data := locate (scanFound past) pc (by omega)"
+            yield "  simp only [scan213] at data"
+            yield "  refine Decidable.byContradiction fun no ↦ (h no).2 data.2.2"
+        else:
+            yield "  refine fun no ↦ (h no).1"
+    elif i == 235:
         yield "  refine acceptNext os tag (classifyTrap s trail water arena lit os.1) tm tr"
     elif i in (171,274):
         yield "  have ⟨o,n,start,run'⟩ := past"
         if i == 274:
             yield "  refine timerResult os ((setupSurvives_proof ls ep tm n _ o tr s start.2.1 start.1.1 run').2.2 start.1.2.1 pc).1 tr"
         else:
+            yield "  refine ⟨?_,readEscape past pc os⟩"
             yield "  have ⟨call,ne,_⟩ := (clientDuties_proof ls ep tm o n tr s start run').2.1 pc"
             yield "  simp only [freeNext,snocTicking,snocAccepted,os.2.1,call]"
             yield "  cases ev.ret <;> first | refine ⟨rfl,True.intro⟩ | (simp only [neqBool ne,Bool.false_and]; refine ⟨True.intro,True.intro⟩)"
@@ -310,6 +445,8 @@ def order_rows(words, decode):
         yield f"  simp only [order{i}] at prev"
         if i == 293:
             yield "  have water := cp.2.1.2.2.2.2.1"
+        if i in (187,189,190):
+            yield "  have ⟨past,_,_,old,hist,members⟩ := cp"
         if i in TRAPS or i in (237,240,242):
             yield "  have ⟨past,ctx,inv,old,hist,members⟩ := cp"
             yield "  have ⟨table,arena,sp,lit,water,trail⟩ := ctx"
@@ -330,7 +467,7 @@ def order_rows(words, decode):
                 yield "  refine Eq.trans (bodyPC call) ?_; simp only [pc]; refine rfl"
         else:
             d = ".movnW 0#2 0#16 3#5" if w == 0x12800003 else decode(w)
-            yield from execute(i,w,d,book_edge=order_edge,route=True,history=i == 275)
+            yield from execute(i,w,d,book_edge=order_edge,route=True,history=True)
             if not d.startswith(".b "):
                 yield from ("  " + line for line in order_edge(i,i+1))
     yield from intervals(137,324,"sequences","sequence","Audit orderInv")
@@ -361,7 +498,7 @@ theorem immediateDuties_proof : immediateDuties := by
         else:
             yield "    · have v := locate loc pc (by omega)"
             yield f"      simp only [order{i}] at v"
-            yield "      refine v.1" if i == 144 else "      refine v"
+            yield "      refine v.1" if i in (144,219,320) else "      refine v"
     yield """
   have a : t.pc = pcAt 252 → newFd tm tr (t.getX 14#5).toNat ∧ t.getX 0#5 = t.getX 19#5 :=
     fun pc ↦ locate loc pc (by omega)
@@ -395,3 +532,27 @@ theorem immediateDuties_proof : immediateDuties := by
     have call : request t = .clockGettime := by simp only [request,nr,clock]; refine rfl
     refine fun _ ↦ ?_
     simp only [allowed,c pc,call,↓reduceIte]"""
+    yield """
+theorem closeDuties_proof : closeDuties := by
+  refine fun ls ep tm s n tr t start run' sites ↦ ?_
+  have seen : Past ls ep tm tr t := ⟨s,n,start,run'⟩
+  have loc := orderFound seen
+  cases sites with
+    | inl pc =>
+      have old := (recover seen pc (by omega)).2.2.2.1
+      have v := locate loc pc (by omega)
+      simp only [book219] at old
+      simp only [order219] at v
+      have nr : (t.getX 8).toNat = 57 := old.2.2.1
+      have fd : t.getX 0 = t.getX 28#5 := old.2.2.2.1
+      simp only [request,nr,fd]
+      refine ⟨True.intro,v.2⟩
+    | inr pc =>
+      have old := (recover seen pc (by omega)).2.2.2.1
+      have v := locate loc pc (by omega)
+      simp only [book320] at old
+      simp only [order320] at v
+      have nr : (t.getX 8).toNat = 57 := old.2.2.1
+      have fd : t.getX 0 = t.getX 16#5 := old.2.2.2.1
+      simp only [request,nr,fd]
+      refine ⟨True.intro,v.2⟩"""
