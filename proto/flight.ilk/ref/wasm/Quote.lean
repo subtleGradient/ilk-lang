@@ -153,7 +153,7 @@ def layoutAfter (l : Layout) (goal : Nat) : Layout :=
 
 theorem enterQuote (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail)
     (short : len.toNat < 1024) (node : p.toNat+8+4 ≤ l.1*65536)
-    (head : (source l mem p).toNat+1 ≤ l.1*65536)
+    (before : (source l mem p).toNat ≤ pos.toNat)
     (max : l.1 ≤ 65536) (valid : (cap l).toNat ≤ l.1*65536)
     (fits : pos.toNat + len.toNat*6 + 120 ≤ 2^32) :
     let goal := pos.toNat + len.toNat*6 + 120
@@ -184,8 +184,11 @@ theorem enterQuote (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail
         world v mem saved 0 := eq.1
     simp only [post] at a b c
     have bigger := Nat.mul_le_mul_right 65536 mono
+    have room : pos.toNat + len.toNat*6 + 120 ≤ v.1*65536 := b
+    have head : (source l mem p).toNat+1 ≤ v.1*65536 :=
+      Nat.le_trans (by omega : (source l mem p).toNat+1 ≤ pos.toNat+len.toNat*6+120) room
     have d := dispatch v mem saved pos i p len t short (Nat.le_trans node bigger)
-      (by simp only [eq.2]; refine Nat.le_trans head bigger)
+      (by simp only [eq.2]; refine head)
     simp only [eq.2] at d
     refine ⟨chain a d,b,mono,c⟩
 

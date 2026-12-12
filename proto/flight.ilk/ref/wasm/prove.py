@@ -311,12 +311,14 @@ def string_cases(original):
     cases += [(c, n) for c in ("€", "😀") for n in (511, 512, 1023, 1024)]
     cases += [("ed", n) for n in (15, 1023, 3068, 3069, 11000)]
     cases += [('$"\\\n\x1f', 3), ("3072-edge", 2), ("3072-edge", 3), ("3072-edge", 4)]
+    cases += [("\x00", 1023), ("ascii-cycle", 1023), ("ascii-cycle", 1024)]
     probe = r"""
       const m = new WebAssembly.Module(require('fs').readFileSync(0));
       const results = [];
       for (const [c, n] of JSON.parse(process.argv[1])) {
         const lone = c === 'ed';
         const str = lone ? 'A'.repeat(n) + '\ud800' :
+                    c === 'ascii-cycle' ? Array.from({length:n},(_,i)=>String.fromCharCode(i%128)).join('') :
                     c === '3072-edge' ? '€'.repeat(1023) + 'a'.repeat(n) : c.repeat(n);
         const bytes = lone ? Buffer.concat([Buffer.alloc(n,65),Buffer.from([237,160,128])])
                            : Buffer.from(str);
@@ -566,7 +568,8 @@ def main():
                "scope": ("fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, "
                          "assuming required growth succeeds; "
                           "all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; "
-                          "short root dispatch through quote entry; internal ASCII quote through return, "
+                          "depth-zero ASCII from fetched string through return to next for len < 1024; "
+                          "internal ASCII quote through return, "
                           "all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote "
                           "and confined stores; finite WTF-8 and string/key stream witnesses; "
                          "no general encoder proof"),

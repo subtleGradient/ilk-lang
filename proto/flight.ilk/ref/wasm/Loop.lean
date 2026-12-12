@@ -553,4 +553,97 @@ theorem quoteAscii (s : State) (dst src len : Word) (a : Row) (b : Bool)
         have ⟨a1,a2⟩ := oneStore _ _ store final
         and_intros <;> omega
 
+theorem dollarTest (mem : Mem) (src len : Word) (a : Row)
+    (input : holds mem src.toNat a) (size : len.toNat = a.length) :
+    extra len (headWord mem src) = dollarWord (a.head? == some 36) := by
+  cases a with
+  | nil =>
+    have z : len = 0 := BitVec.eq_of_toNat_eq size
+    cases z
+    refine emptyDollar _
+  | cons x xs =>
+    have nz : len ≠ 0 := by
+      refine fun h => ?_
+      cases h
+      have z : (0 : Word).toNat = 0 := rfl
+      simp only [List.length_cons,z] at size
+      omega
+    have read : (mem src.toNat).toNat = x.toNat := input 0 (Nat.succ_pos _)
+    have head : headWord mem src = byte x.toNat := by
+      simp only [headWord,byte,readBytes,Nat.mul_zero,Nat.add_zero,read]
+    have law : ∀ y : Fin 256, (boolI32 true &&& boolI32 (irel .eq (byte y.val) 36)) =
+        dollarWord (some y.val.toUInt8 == some 36) := by decide +kernel
+    have test : irel .ne len 0 = true := decide_eq_true nz
+    simp only [extra,head,test]
+    have cast : x.toNat.toUInt8 = x := UInt8.toNat_inj.mp (Nat.mod_eq_of_lt x.toBitVec.isLt)
+    have h : (boolI32 true &&& boolI32 (irel .eq (byte x.toNat) 36)) =
+        dollarWord (some x.toNat.toUInt8 == some 36) := law ⟨x.toNat,x.toBitVec.isLt⟩
+    simp only [cast] at h
+    refine h
+
+theorem asciiUnits (a : Row) (valid : Ascii a) : Flight.units a = a.length := by
+  have count : ∀ b : Row, Ascii b → ∀ n : Nat,
+      (Flight.cps b).foldl (fun k c => k + (if c ≥ 65536 then 2 else 1)) n = n+b.length := by
+    refine List.rec (motive := fun b : Row => Ascii b → ∀ n : Nat,
+      (Flight.cps b).foldl (fun k c => k + (if c ≥ 65536 then 2 else 1)) n = n+b.length)
+      (fun _ _ => rfl) ?_
+    refine fun x xs ih ok n => ?_
+    have h : x.toNat < 128 := ok 0 (Nat.succ_pos _)
+    have tail : Ascii xs := by
+      refine fun j hj => ?_
+      refine ok (j+1) (Nat.succ_lt_succ hj)
+    have eq : Flight.cps (x::xs) = x.toNat :: Flight.cps xs := by
+      simp only [Flight.cps,List.length_cons,Flight.points,ite_eq_left h]
+    simp only [eq,List.foldl_cons,ite_eq_right (by omega : ¬ x.toNat ≥ 65536),ih tail,List.length_cons]
+    omega
+  refine Eq.trans (count a valid 0) (Nat.zero_add _)
+
+theorem inlineLaw (a : Row) (id : Nat) (tag : Flight.tagOf a 0 = 4)
+    (valid : Ascii (Flight.strOf a 0)) (short : (Flight.strOf a 0).length < 1024) :
+    let bs := Flight.strOf a 0
+    Flight.scalar a 0 id = (Flight.quote (if bs.head? == some 36 then 36::bs else bs),id) := by
+  have skip : Flight.isTextRow (Flight.strOf a 0) = false := by
+    simp only [Flight.isTextRow,Flight.textMin,asciiUnits _ valid,decide_eq_false (Nat.not_le_of_gt short)]
+    refine rfl
+  simp only [Flight.scalar,tag,skip]
+  cases (Flight.strOf a 0).head? == some 36 <;> refine rfl
+
+def suspended (s : State) (pos i p len src : Word) (t : Tail) : State :=
+  { s with frames := [frame 295 pos 4 (.i32 i) (.i32 p) (.i32 len) (.i32 src)
+    (.i32 t.2.2.2.2.1) (.i32 t.2.2.2.2.2) (⟨297,0,0⟩ :: arms.drop 6)] }
+
+-- From the fetched root through the actual return to next at PC 295.
+theorem inlineAscii (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail) (a : Row)
+    (tag : Flight.tagOf a 0 = 4) (valid : Ascii (Flight.strOf a 0))
+    (input : holds mem (source l mem p).toNat (Flight.strOf a 0))
+    (size : len.toNat = (Flight.strOf a 0).length) (short : len.toNat < 1024)
+    (node : p.toNat+8+4 ≤ l.1*65536) (before : (source l mem p).toNat+len.toNat ≤ pos.toNat)
+    (max : l.1 ≤ 65536) (cache : (cap l).toNat ≤ l.1*65536)
+    (table : tables mem) (base : 512 ≤ pos.toNat) (fits : pos.toNat+len.toNat*6+120 ≤ 2^32) :
+    let v := layoutAfter l (pos.toNat+len.toNat*6+120)
+    Quoted (suspended (world v mem saved 0) pos i p len (source l mem p) t)
+      pos (Flight.scalar a 0 0).1 (atPC (world l mem saved 0) pos i (stringLocals p 4 len t) 137) :=
+  let v := layoutAfter l (pos.toNat+len.toNat*6+120)
+  let s := world v mem saved 0
+  let src := source l mem p
+  let u := suspended s pos i p len src t
+  let bs := Flight.strOf a 0
+  by
+    have ⟨enter,space,_,bound⟩ := enterQuote l mem saved pos i p len t short node
+      (by omega) max cache fits
+    have active : activeQuote s pos i p len src t =
+        entry u pos src len (dollarWord (bs.head? == some 36)) 0 := by
+      have test : extra len (headWord s.mem src) = dollarWord (bs.head? == some 36) :=
+        dollarTest mem src len bs input size
+      simp only [activeQuote,test]
+      refine rfl
+    have call := quoteAscii u pos src len bs (bs.head? == some 36) (List.cons_ne_nil _ _)
+      table base input size valid before space bound
+    have ⟨fuel,log,out,q,path,span,keep,covers⟩ := call
+    have law := inlineLaw a 0 tag valid (by omega)
+    have composed := chain enter (active.symm ▸ path : Steps encoder fuel (activeQuote s pos i p len src t)
+      { u with mem := out,stack := [.i32 q] } log)
+    simp only [law]
+    refine ⟨_,log,out,q,composed,span,keep,covers⟩
+
 end Quote
