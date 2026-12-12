@@ -1174,6 +1174,9 @@ def write_plan(cfg, test_queue=None):
             raise SystemExit(f"plan: {it['run']} not in the campaign grids: {bad}")
     extra = [it for r, it in old.items() if r not in {x["run"] for x in items} and it.get("category") in ("refine", "survivor")
              and it.get("block") == "Q6"]                                       # keep the refinement rules' items only
+    for it in extra:                                    # refinement items are plain-fluid M0 ones too: held like the rest
+        if it["stratum"][0].startswith("M0") and not it.get("hold"):
+            it["hold"] = "held 2026-12-12: plain Navier-Stokes (the user: only the AMT fluid matters); a hold, not an exclusion"
     parked = {r: it for r, it in old.items() if it.get("parked")}
     items = [x for x in items if x["run"] not in parked] + list(parked.values())  # parked runs stay at the end
     atomic_json(st.d / "queue.json", {"generated": now(), "campaign_sha256": cfg["_sha256"], "items": items + extra})
