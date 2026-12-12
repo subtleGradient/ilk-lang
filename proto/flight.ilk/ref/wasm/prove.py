@@ -295,6 +295,50 @@ def array_cases(original):
     return cases
 
 
+def quote_controls(original, quoting, subset):
+    # Replay only the named witness, and prove the changed observation too.
+    source = LISTING.with_name("encode.wat").read_text()
+    cases = [
+        ("shortEscape", "(i32.or (i32.const 92) (i32.shl (local.get $e)", "92", "93",
+         "check [34] false [(0,2),(1,2),(3,1)] 100 [34,93,34,34]"),
+        ("block16", "(i32.ge_s (i32.sub (local.get $end) (local.get $src)) (i32.const 16))",
+         "16", "17", "check (List.replicate 16 65) false "
+         "((0,2) :: (List.range 17).map (fun j => (j+1,1))) 900"),
+    ]
+    results = []
+    for name, old, a, b, observation in cases:
+        if source.count(old) != 1:
+            raise ValueError(old)
+        data = wat(source.replace(old, old.replace(a, b)))
+        off, = (i for i, (x, y) in enumerate(zip(original, data, strict=True)) if x != y)
+        start, code = callers(data)["quote"]
+        if not start <= off < start + len(code):
+            raise ValueError("expected one changed byte in quote")
+        witness, = (line for line in quoting.splitlines() if line.startswith(f"theorem {name} "))
+        src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + (PKG / "laws/_flight.ilk.lean").read_text()
+               + f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
+               + f"def quoteBytes : IlkLean.Wasm.Bytes := {list(code)}\n"
+               + "namespace Lit\nabbrev Word := BitVec 32\nend Lit\n"
+               + quoting.split("theorem empty")[0]
+               + f"theorem changed : {observation} = true := by decide +kernel\n")
+        line = src.count("\n") + 1
+        src += witness + "\nend Quote\n"
+        findings = subset_gate.check_source(src, "pkg", subset)
+        if findings:
+            raise ValueError(str(findings))
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "QuoteCheck.lean"
+            path.write_text(src)
+            p = subprocess.run(["lake", "env", "lean", str(path)], cwd=LEAN,
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        if p.returncode != 1 or p.stdout.count("error:") != 1 or not re.search(
+                rf"QuoteCheck\.lean:{line}:\d+: error: .*decide.*false", p.stdout, re.S):
+            raise RuntimeError(f"expected Quote.{name} rejection: " + p.stdout[:1000])
+        results.append({"sha256": labels.sha(data), "offset": off, "edit": f"{a} -> {b}",
+                        "observed": observation, "rejected": "Quote." + name})
+    return results
+
+
 def wrong_count(original):
     source = LISTING.with_name("encode.wat").read_text()
     old = "(i32.sub (i32.load (local.get $top)) (i32.const 1))"
@@ -375,6 +419,7 @@ def main():
     flat = (HERE / "Flat.lean").read_text() + "\n" + (HERE / "Array.lean").read_text()
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
     quoting = (HERE / "Quote.lean").read_text()
+    quote_mutants = quote_controls(module, quoting, subset)
     quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
     for data in (module, mutant, wrong, cursor, count):
         _, body = leaf(data)
@@ -444,7 +489,8 @@ def main():
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in callers(module).items()},
                "offset": offset, "body": body.hex(),
-               "audit": audit,
+                "audit": audit,
+                "quote_mutants": quote_mutants,
                "array_node_cases": arrays,
                "array_mutant": count_control,
                "resume_mutant": cursor_control,
@@ -456,7 +502,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor and array-counter mutants.")
+    print("Rejected leaf, address, saved-cursor, array-counter, escape and SIMD threshold mutants.")
 
 
 if __name__ == "__main__":

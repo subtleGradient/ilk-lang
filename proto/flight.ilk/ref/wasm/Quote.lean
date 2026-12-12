@@ -11,8 +11,8 @@ def memory (input : Row) : Mem := fun x =>
   if 256 ≤ x ∧ x < 512 then (quoteTable.getD (x-256) 0).toBitVec
   else if 65536 ≤ x ∧ x < 65536+input.length then (input.getD (x-65536) 0).toBitVec else 0
 
-def check (input : Row) (dollar : Bool) (writes : List (Nat × Nat)) (fuel : Nat) : Bool :=
-  let expected := Flight.quote (if dollar then 36 :: input else input)
+def check (input : Row) (dollar : Bool) (writes : List (Nat × Nat)) (fuel : Nat)
+    (expected : Row := Flight.quote (if dollar then 36 :: input else input)) : Bool :=
   match invoke machine 9 [.i32 66048,.i32 65536,.i32 (BitVec.ofNat 32 input.length),
       .i32 (if dollar then 1 else 0)] ⟨[],[],[],memory input,2⟩ fuel with
   | (.done [.i32 result] s, log) =>
@@ -24,7 +24,7 @@ def check (input : Row) (dollar : Bool) (writes : List (Nat × Nat)) (fuel : Nat
 theorem empty : check [] false [(0,2),(1,1)] 40 = true := by decide +kernel
 theorem shortEscape : check [34] false [(0,2),(1,2),(3,1)] 100 = true := by decide +kernel
 theorem control : check [31] false [(0,2),(1,4),(5,1),(6,1),(7,1)] 100 = true := by decide +kernel
-theorem block16 : check (List.replicate 16 65) false [(0,2),(1,16),(17,1)] 100 = true := by decide +kernel
+theorem block16 : check (List.replicate 16 65) false [(0,2),(1,16),(17,1)] 900 = true := by decide +kernel
 
 def singleLog (c : UInt8) : List (Nat × Nat) :=
   match (Flight.escapeCp c.toNat).length with
@@ -45,5 +45,16 @@ theorem lastLane : check (List.replicate 15 65 ++ [34]) false
     [(0,2),(1,16),(16,2),(18,1)] 160 = true := by decide +kernel
 theorem firstLane : check (34 :: List.replicate 16 65) false
     [(0,2),(1,16),(1,2),(3,16),(19,1)] 200 = true := by decide +kernel
+
+-- Every possible first mask bit, including scalar overwrite of a speculative store.
+def laneLog (j : Nat) : List (Nat × Nat) :=
+  [(0,2),(1,16),(1+j,2)] ++ (List.range (16-j)).map (fun k => (3+j+k,1))
+
+theorem lanes : ∀ j : Fin 16,
+    check (List.replicate j.val 65 ++ [92] ++ List.replicate (15-j.val) 65)
+      false (laneLog j.val) 900 = true := by decide +kernel
+
+theorem splitED : check (List.replicate 15 65 ++ [237,191,191]) false
+    [(0,2),(1,16),(16,4),(19,1),(20,1),(21,1),(22,1)] 240 = true := by decide +kernel
 
 end Quote

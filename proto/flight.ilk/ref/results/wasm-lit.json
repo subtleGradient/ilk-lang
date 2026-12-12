@@ -8,13 +8,13 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "34a661194551587827528338cbbf89171c24586e820a7bc2d02442bb30e708e8",
+    "proto/flight.ilk/ref/wasm/prove.py": "f5e9049164b9cefce3b6b657e57133a29c6c45164e10e2e1a62b02173ef98433",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
     "proto/flight.ilk/ref/wasm/Next.lean": "163fcde904873ecd67bbe3ce91c35b14b94ce451de7f7e21b267996e4a13eefa",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
     "proto/flight.ilk/ref/wasm/Flat.lean": "373ba94855963714d5fec97455c0654fa8de5bfe5b8a379ca34d3e76188f2107",
     "proto/flight.ilk/ref/wasm/Array.lean": "7b853109200b0d27d880ece26a8d0b3d6fa3b7c105819c0061782d5454239ba0",
-    "proto/flight.ilk/ref/wasm/Quote.lean": "531ee1071c603ac97b9c25b875d4a15ee4b4c6a286656b694a1f00ba1e4f66bb",
+    "proto/flight.ilk/ref/wasm/Quote.lean": "a5e14632629ae37fe64a92fd37b7ac3b952fdc58e18d6fbb802e11abed7ba863",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "c07ecdc3e6390e1c646a75880eac7b4d0c9ef33c794059d7fea28e0cc588a1c4",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -226,7 +226,25 @@
     "'Quote.tail15' depends on axioms: [propext, Quot.sound]",
     "'Quote.tail17' depends on axioms: [propext, Quot.sound]",
     "'Quote.lastLane' depends on axioms: [propext, Quot.sound]",
-    "'Quote.firstLane' depends on axioms: [propext, Quot.sound]"
+    "'Quote.firstLane' depends on axioms: [propext, Quot.sound]",
+    "'Quote.lanes' depends on axioms: [propext, Quot.sound]",
+    "'Quote.splitED' depends on axioms: [propext, Quot.sound]"
+  ],
+  "quote_mutants": [
+    {
+      "sha256": "883498ecad102d8a2d9e6fc0fe8e1745a53a73d4f6e04dfd6b8d34d702c10ffc",
+      "offset": 2048,
+      "edit": "92 -> 93",
+      "observed": "check [34] false [(0,2),(1,2),(3,1)] 100 [34,93,34,34]",
+      "rejected": "Quote.shortEscape"
+    },
+    {
+      "sha256": "c36e4890c5ec6aea08d0110f0aad51769ee51c41d6822728b865ad3701e5ae07",
+      "offset": 1759,
+      "edit": "16 -> 17",
+      "observed": "check (List.replicate 16 65) false ((0,2) :: (List.range 17).map (fun j => (j+1,1))) 900",
+      "rejected": "Quote.block16"
+    }
   ],
   "array_node_cases": [
     [
