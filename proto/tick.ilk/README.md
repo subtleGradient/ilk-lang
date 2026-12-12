@@ -146,8 +146,11 @@ The tier law's `-- @calls parse render slots` links the three cell proofs into t
 `completes` uses their first-return semantics at the embedded offsets. The local call preconditions are
 the argument layout, bounds on fd/read length or high water, and the loader's parser and renderer literals.
 For the stack check, SP must be at or above the arena end (`269496320`); use that end as the lower limit
-because all three cells are frameless and their buffers are below it. Deriving these conditions at every
-reachable BL is a separate [state induction](../../.tasks/task-tick-loop-state.md).
+because all three cells are frameless and their buffers are below it. `prefixSP` checks SP preservation
+through completed calls as well as the loop. `prefixWater` follows the unsigned fd test and bounds x25 by
+43064 even when ADD fails. `reachableCount` uses these invariants to discharge the count call at word 284.
+It counts mode-2 words below x25. Relating those words to the trace and deriving the parser and renderer
+preconditions at every BL are part of the [state induction](../../.tasks/task-tick-loop-state.md).
 
 `Wire` classifies the request bytes read before the connection's first send. At `e9dfe97` it used the final
 verdict, which forbade an already-sent header after a later byte made the connection `drop`. The checked

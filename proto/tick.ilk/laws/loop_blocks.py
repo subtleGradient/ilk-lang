@@ -75,7 +75,7 @@ def buffers():
             yield "  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)"
         else:
             yield "  have pc := atSite"
-        yield f"  · have ⟨x, bx, {fields}⟩ := blockAt (start := {start}) (n := {stop-start}) trail pc"
+        yield f"  · have ⟨x, bx, _, {fields}⟩ := blockAt (start := {start}) (n := {stop-start}) trail pc"
         yield f"      (by decide +kernel) (by decide +kernel) {name}_proof"
         if "ptr" not in fields:
             yield "    have num : t.getX 8 = 57 := nr"
@@ -158,6 +158,8 @@ def proof(words):
                         f"  · simp only [h, {text}]", f"  · simp only [h, {text}]", "    refine rfl"])
         out.append("")
     out.append("theorem slowDrop_proof : slowDrop := bridgeSlow chunkPath_proof")
+    out.append("theorem reachableCount_proof : reachableCount := countBridge countArgs_proof")
+    out.append("theorem reachableAllocation_proof : reachableAllocation := allocationBridge allocSlot_proof")
     out.append("theorem firstWait_proof : firstWait := entryWait waitArgs_proof\n")
     out.extend(buffers())
     out.extend(["", "theorem fixedAccess_proof : fixedAccess := by",
@@ -168,7 +170,7 @@ def proof(words):
     for name in ("acceptIndex", "addIndex", "renderIndex"):
         start, stop, _ = BLOCKS[name]
         addr = elf.ENTRY + 4 * stop
-        out.extend([f"  · have ⟨_, _, idx⟩ := blockAt (start := {start}) (n := {stop-start}) trail pc",
+        out.extend([f"  · have ⟨_, _, _, idx⟩ := blockAt (start := {start}) (n := {stop-start}) trail pc",
                     f"      (by decide +kernel) (by decide +kernel) {name}_proof",
                     f"    have here : t.pc = {addr:#x}#64 := pc",
                     "    refine ⟨fun i hi ↦ ⟨by omega, by omega⟩, ?_⟩",

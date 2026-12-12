@@ -204,7 +204,7 @@ def allocSlot : Prop :=
 def countArgs : Prop :=
   ∀ s : State, quietTo 3 (s.setPC (pcAt 281)) fun t =>
     t.pc = pcAt 284 ∧ t.getX 0#5 = s.getX 26#5 ∧ t.getX 1#5 = s.getX 27#5 + 1024#64 ∧
-    t.getX 2#5 = s.getX 25#5 ∧ t.mem = s.mem
+    t.getX 2#5 = s.getX 25#5 ∧ t.mem = s.mem ∧ t.getX 25#5 = s.getX 25#5
 
 def tableFits : Prop :=
   ∀ f : Nat, f < 43064 → 8192 + 16 * f + 16 ≤ 1060864
@@ -454,3 +454,32 @@ def fixedAccess : Prop :=
     (t.pc = pcAt 233 → arenaWord t false 268436632) ∧
     (t.pc = pcAt 246 → arenaWord t true 268436696) ∧
     (t.pc = pcAt 288 → arenaWord t false 268436480)
+
+-- Even a malformed accept reply cannot get past the unsigned fd guard.
+def prefixWater : Prop :=
+  ∀ ep n fs ws s tr t, s.pc = pcAt 137 → s.getX 25 = 0 →
+    prefixRun ep n fs ws s tr t →
+    (t.getX 25).toNat ≤ 43064 ∧
+    (t.pc = pcAt 244 → (t.getX 0).toNat < 43064) ∧
+    (t.pc = pcAt 253 → (t.getX 14).toNat < 43064)
+
+def prefixSP : Prop :=
+  ∀ ep n fs ws s tr t, prefixRun ep n fs ws s tr t → t.sp = s.sp
+
+def reachableCount : Prop :=
+  ∀ ep n fs ws s tr t, s.pc = pcAt 137 → s.getX 25 = 0 →
+    s.getX 26 = 268443648 → s.getX 27 = 268435456 → 269496320 ≤ s.sp.toNat →
+    prefixRun ep n fs ws s tr t → t.pc = pcAt 284 →
+    (t.xn 2).toNat = (t.xn 25).toNat ∧ (t.xn 2).toNat ≤ 43064 ∧
+    completes t 284 441 Cell.TickLoopAarch64.slotsBody fun u log =>
+      tick.slots.footprint 268443648 268436480 (t.xn 25).toNat (loaded log) (stored log) t.byteAt u.byteAt ∧
+      tick.slots.functional 268443648 268436480 (t.xn 25).toNat t.wordAt u.wordAt
+
+def reachableAllocation : Prop :=
+  ∀ ep n fs ws s tr t, s.pc = pcAt 137 → s.getX 25 = 0 → s.getX 26 = 268443648 →
+    prefixRun ep n fs ws s tr t → t.pc = pcAt 253 →
+    let p := 268443648 + 16 * (t.getX 14).toNat
+    Runs loopEnv (fun e => ∀ a, e.acc = some a →
+      a.store = true ∧ p ≤ a.addr.toNat ∧ a.addr.toNat + a.bytes ≤ p + 16 ∧
+      ∀ i, i < a.bytes → writable (a.addr.toNat + i)) 9 t fun u =>
+        u.pc = pcAt 262 ∧ u.getX 24 = t.getX 24 + 1
