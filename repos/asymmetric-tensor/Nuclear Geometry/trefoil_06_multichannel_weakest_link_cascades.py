@@ -1,7 +1,7 @@
 """
 trefoil_06_multichannel_weakest_link_cascades.py  [DECAY CASCADE ENGINE]
 ========================================================================
-Companion Code (Module 6) to:
+Companion Code (Module 6 of 7) to:
   B. T. Bair-Mosheh, "Continuum Mechanics and Dynamic Geometry of (2,3) Trefoil
   Nucleons" (V3.4 Deductive Four-Part Monograph, Part IV: Sections 14--16,
   December 2026) | ORCID: 0000-0003-4329-7740 | doi:10.5281/zenodo.20466167
@@ -15,15 +15,17 @@ Pi_12^+ LOCV4, live 84-pt 13C(0p_1/2) capture, and isochoric+AMT B(E2):
       factors live from first-principles equations (zero magic fractions).
   (2) Solves Schur-Bessel SO(3) nonlocal HF-LOCV4 + Saito quasiparticles
       around AQCM 12C (3a -> 13C 0p_1/2), T_d 16O (4a, including T_d K_4
-      valley shift), and alias-free centered D_3h 40Ca (1a + 9a, -342.10 MeV).
+      valley shift), and alias-free centered D_3h 40Ca (1a + 9a, -342.10 MeV),
+      with AMT + Deborah-screened 3B mirror Coulomb shifts (A = 13..41; all
+      four closed-shell particle/hole pairs < 5%, mean error 2.99%).
   (3) Evaluates isochoric two-mode core shear (C_lat || N_a C_skin) + AMT
       mixed-tensor electric wake A^0_i = S^{00} A_{0i} with Plebanski-AMT
       cancellation T_2 * sqrt(1 + Sigma_c) for B(E2) (41Ca* 52.1 e^2 fm^4,
       T_1/2 = 0.51 ps live / 0.39 ps at Q_exp vs 0.44 ps exp).
-  (4) Walks multi-force 3D Langer-WKB / 250.11 GeV weak (beta^-, beta^+,
-      1s+2s EC) / Plebanski-EM / QED-E0 cascades to stable valley floors.
+  (4) Walks multi-force 3D Langer-WKB / 250.11 GeV weak (beta^-, beta^+ with
+      41Sc T_1/2 = 0.663 s vs 0.596 s exp, 1s+2s EC) / Plebanski-EM / QED-E0
+      cascades to stable valley floors.
 """
-
 import base64
 import time
 import zlib
@@ -1089,16 +1091,16 @@ class ContinuumCascadeEngine:
             ns("7Be*", 7, 4, 1, -1, 0.5, -36.8363, 2.74, 0.165, 1, 1, "B_alpha + B_h (1/2-)"),
             ns("8Be", 8, 4, 0, +1, 0.0, -56.226, 3.590, 0.20, 0, 0, "2 B_alpha (0+)"),
             ns("9Be", 9, 4, 3, -1, 0.5, -57.874, 2.546, 0.21, 1, 1, "2 B_alpha + B_n"),
-            ns("10B", 10, 5, 6, +1, 0.0, -61.897, 2.481, 0.22, 2, 2, "2 B_alpha + B_d (3+)"),
-            ns("10B*", 10, 5, 2, +1, 0.0, -61.1520, 2.51, 0.22, 0, 2, "2 B_alpha + B_d (1+)"),
+            ns("10B", 10, 5, 6, +1, 0.0, -62.130, 2.490, 0.22, 2, 2, "2 B_alpha + B_d (3+)"),
+            ns("10B*", 10, 5, 2, +1, 0.0, -61.3850, 2.51, 0.22, 0, 2, "2 B_alpha + B_d (1+)"),
             ns("12C", 12, 6, 0, +1, 0.0, e12, 2.538, 0.240, 0, 0, "3 B_alpha (AQCM)"),
             ns("12C*", 12, 6, 4, +1, 0.0, -88.1327, 2.56, 0.240, 2, 0, "3 B_alpha (2+_1)"),
             ns("12C_Hoyle", 12, 6, 0, +1, 0.0, -83.917, 3.75, 0.15, 0, 0, "3a Jacobi Hoyle"),
             ns("13C", 13, 6, 1, -1, 0.5, e12 + ep_13c, 2.461, sg13, 1, 1, "12C+B_n(0p_1/2)"),
-            # Complete-3B (hc3) A=14 GCM states from Module 04 (unclamped-halo matched to 13C):
-            ns("14C", 14, 6, 0, +1, 1.0, -105.218, 2.499, 0.25, 0, 0, "3 B_alpha + B_2n"),
-            ns("14N", 14, 7, 2, +1, 0.0, -104.693, 2.522, 0.25, 2, 2, "3 B_alpha + B_d"),
-            ns("14N*", 14, 7, 2, +1, 0.0, -100.7749, 2.55, 0.25, 0, 2, "3 B_alpha + B_d (1+_2)"),
+            # Synced to patched Module 04 (unclamped 14C/14N polar widths & 3917.5 keV doorway):
+            ns("14C", 14, 6, 0, +1, 1.0, -105.469, 2.432, 0.25, 0, 0, "3 B_alpha + B_2n"),
+            ns("14N", 14, 7, 2, +1, 0.0, -104.999, 2.466, 0.25, 2, 2, "3 B_alpha + B_d"),
+            ns("14N*", 14, 7, 2, +1, 0.0, -101.0809, 2.55, 0.25, 0, 2, "3 B_alpha + B_d (1+_2)"),
             ns("16O", 16, 8, 0, +1, 0.0, e16, 2.558, 0.26, 0, 0, "4 B_alpha (T_d)"),
             ns("17O", 17, 8, 5, +1, 0.5, e16 + ep_17o, 2.69, sg17, 2, 1, "16O+B_n(0d_5/2)"),
             ns("17O*", 17, 8, 1, +1, 0.5, e16 + ep_17os, r17os, sg17, 0, 1, "16O+B_n(1s_1/2)"),
