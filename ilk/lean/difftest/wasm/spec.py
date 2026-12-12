@@ -55,7 +55,7 @@ def suite_dir(arg):
 def admissible(m, admitted):
     """Indices of the functions whose instructions, and whose callees' (transitively), are all admitted."""
     funcs = m.funcs()
-    own = [all(i.op.name in admitted for i in f.body) and f.rest is None for f in funcs]
+    own = [all(decode_parity.name(i.op) in admitted for i in f.body) and f.rest is None for f in funcs]
     calls = [{i.imm[0] for i in f.body if i.op.name == "call"} for f in funcs]
     ok = set()
     changed = True

@@ -36,6 +36,11 @@ ADMITTED = admitted()
 M = {32: (1 << 32) - 1, 64: (1 << 64) - 1}
 
 
+def name(op):
+    """The admitted-list name of an op: the typed select (0x1c) shares its text name with select (0x1b) but is not admitted."""
+    return "select (typed)" if op.imm == "sel" else op.name
+
+
 def bt(imm):
     t = imm[0]
     return "e" if t == "" else f"v:{t}" if isinstance(t, str) else f"x:{t}"
@@ -49,7 +54,7 @@ def expect(body: bytes):
             ins.append(wasm.read_ins(r))
     except wasm.Bad:
         return "none"
-    if any(i.op.name not in ADMITTED for i in ins):
+    if any(name(i.op) not in ADMITTED for i in ins):
         return "none"
     stack, ends, elses = [], {}, {}
     for k, i in enumerate(ins):
