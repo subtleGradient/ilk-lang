@@ -16,6 +16,19 @@
 
 All three tied controls retained volume within 2.3×10⁻¹⁶. Peak speed .98678c; this is a full-step parcel check, not a signal-speed bound. Time refinement at fixed mesh does not test lattice dependence. The negative pressure reached about −.394; it is **not** a valid nonnegative q input to the preprint.
 
+## Does the opening depend on the release rule?
+
+[Virtual-work comparison](shatter/receipts/meet-work.jsonl), tosh, same four development seeds. One-step separation only. All eight primary starts stayed below c through their respective observation windows. Times below are the first decision, not a lifetime.
+
+| Seed | Virtual work .1 | Virtual work .15 | All-six .15 |
+|---|---:|---:|---:|
+| 12101 | none | .0620 | .0880 |
+| 12102 | .1015 | .0645 | .0830 |
+| 12103 | none | none | not run |
+| 12104 | none | .0715 | .0790 |
+
+At .15 the three positive cases each opened under both criteria, not necessarily at the same location. All matched tied controls retained volume to rounding. At .1 the 12102 hit had no counterpart under the stricter rule. At .15 halving dt for 12101 preserved both trigger times but quartered the one-step gap, as expected for separation from equal velocities. Worst relative energy error across the comparison was 10.72 ppm or less. Seed 12103 reached the **highest** peak rate (44.81) at .15 yet never met the virtual-work gate. Rate alone did not predict opening. Every positive history visited negative pressure, and the virtual-work test asks for outward relative acceleration by construction. This is evidence about the implementation, not an independently predicted fracture threshold.
+
 ## Reverse checks on the same data
 
 On each of the eight moving samples I separately displaced each tip by ±10⁻⁷ along its outward rim normal, holding the others and the memory fixed. The energy derivative agreed with the stored Cauchy stress integrated against the virtual displacement gradient within 1.49×10⁻¹² absolute. The two outward forces at .070 were .00398 and .00335, both still opening the gap. These are **internal forces on the mesh nodes**, not prescribed surface pressures. No restoring equilibrium was observed in this interval.
