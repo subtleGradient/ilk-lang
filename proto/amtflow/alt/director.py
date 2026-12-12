@@ -337,8 +337,17 @@ def relax_knot(N, h, zeta, device, dtype, T=30.0, Q=1):
     import torch
     import spec
     n0 = spec.init(N, h, Q, 0, R=1.0)
-    D = Director(N, h, zeta, device, dtype)
-    n = torch.tensor(n0[None], dtype=dtype, device=D.dev)
+    n = None
+    for z in [z_ for z_ in (0.0, 0.01, 0.02, 0.05) if z_ < zeta] + [zeta]:   # continuation in zeta: the ansatz starts past the wall
+        D = Director(N, h, z, device, dtype)
+        if n is None:
+            n = torch.tensor(n0[None], dtype=dtype, device=D.dev)
+        n, pi, u = _relax(D, n, h, T if z == zeta else T / 3)
+    return D, n, pi, u
+
+
+def _relax(D, n, h, T):
+    import torch
     pi = torch.zeros_like(n); u = torch.zeros_like(n)
     dt, t, undone = 0.2 * h, 0.0, 0
     while t < T:
@@ -351,7 +360,7 @@ def relax_knot(N, h, zeta, device, dtype, T=30.0, Q=1):
             continue
         n, pi, u, t = n2, pi2, u2, t + dt
         dt = min(dt * 1.01, 0.2 * h)
-    return D, n, pi, u
+    return n, pi, u
 
 
 def fixchecks(device):
