@@ -1595,6 +1595,399 @@ def run_stage2c_fe56_architecture_tournament(eng):
               f"  +{el4 - w_l4:5.2f}  | {rev:5.3f} / 3.738", flush=True)
     return rows[0]
     
+SIG_MATS = np.array([
+    [[0.0, 1.0], [1.0, 0.0]],
+    [[0.0, -1.0j], [1.0j, 0.0]],
+    [[1.0, 0.0], [0.0, -1.0]],
+], dtype=complex)
+ISY_KRAMERS = np.array([[0.0, -1.0], [1.0, 0.0]], dtype=complex)
+
+
+def build_kramers_aqcm_packets(pts_raw, s_axes, q_vals):
+    """
+    Constructs 2*N_a Kramers-conjugate complex AQCM packets:
+      z_k^+ = R_k + i*q_k*(s_k x e_{R_k}), |+s_k>
+      z_k^- = R_k - i*q_k*(s_k x e_{R_k}), T|+s_k> = (-i*sigma_y)*conj(|+s_k>)
+    Guarantees det(B_{2N_a}(Omega)) in R and [det(B_{2N_a})]^2 >= 0 (Twistor Thm. 6.3).
+    """
+    pts = np.asarray(pts_raw, float) - np.mean(pts_raw, axis=0, keepdims=True)
+    a_vecs = np.zeros_like(pts)
+    sp_up, sp_dn = [], []
+    for k in range(len(pts)):
+        rn = float(np.linalg.norm(pts[k]))
+        sx = np.asarray(s_axes[k], float)
+        sx /= float(np.linalg.norm(sx))
+        if rn > 1e-8 and abs(q_vals[k]) > 1e-12:
+            a_vecs[k] = q_vals[k] * np.cross(sx, pts[k] / rn)
+        if sx[2] > 1.0 - 1e-10:
+            chi = np.array([1.0 + 0.0j, 0.0])
+        elif sx[2] < -1.0 + 1e-10:
+            chi = np.array([0.0, 1.0 + 0.0j])
+        else:
+            th_s = np.arccos(np.clip(sx[2], -1.0, 1.0))
+            ph_s = np.arctan2(sx[1], sx[0])
+            chi = np.array([np.cos(0.5 * th_s), np.exp(1.0j * ph_s) * np.sin(0.5 * th_s)], complex)
+        sp_up.append(chi)
+        sp_dn.append(ISY_KRAMERS @ chi.conj())
+    z2n = np.vstack([pts + 1.0j * a_vecs, pts - 1.0j * a_vecs])
+    return pts, z2n, np.array(sp_up + sp_dn, complex)
+
+
+def kramers_aqcm_proj_0plus(eng, ie, pts_raw, s_axes, q_vals,
+                            n_a=4, n_b=8, n_g=4, c_sym=1, chunk=4096):
+    """
+    Memory-chunked 2*N_a x 2*N_a Kramers-conjugate complex AQCM 0+ projector with
+    full O(3) x SU(2) integration, exact coordinate-space O_co(r_12), Bernoulli-
+    Magnus two-body V_LS, and bounded degree-4 LOCV4 saturation.
+    """
+    pts, z2n, sp2n = build_kramers_aqcm_packets(pts_raw, s_axes, q_vals)
+    na = len(pts)
+    nq = 2 * na
+    a_tot = 4 * na
+    m_tot = 2.0 * na * (M_P + M_N)
+    b2 = eng.b2
+
+    def sp_ov(za, sa, zb, sb):
+        diff = za[:, None, :].conj() - zb[None, :, :]
+        d2 = np.sum(diff * diff, axis=-1)
+        im_a = np.sum(np.imag(za) ** 2, axis=-1)[:, None]
+        im_b = np.sum(np.imag(zb) ** 2, axis=-1)[None, :]
+        bsp = np.exp(-(d2 + 2.0 * im_a + 2.0 * im_b) / (4.0 * b2))
+        ssp = sa.conj() @ sb.T
+        return bsp * ssp, bsp, ssp, diff, d2
+
+    b0 = sp_ov(z2n, sp2n, z2n, sp2n)[0]
+    eb, vb = eigh(0.5 * (b0 + b0.T.conj()))
+    c_m = vb / np.sqrt(np.maximum(eb, 1e-10))[None, :]
+    g0_t = c_m @ c_m.T.conj()
+
+    r0_m = 0.5 * (z2n[:, None, :].conj() + z2n[None, :, :])
+    dr2_0 = np.sum((r0_m[:, None, :, None, :] - r0_m[None, :, None, :, :]) ** 2, axis=-1)
+    d5 = (1.0 + 2.0 * b2 * eng.al5) ** (-1.5)
+    fac5 = eng.al5 / (1.0 + 2.0 * b2 * eng.al5)
+    gp5 = np.zeros((nq, nq, nq, nq), complex)
+    gn5 = np.zeros((nq, nq, nq, nq), complex)
+    gpn5 = np.zeros((nq, nq, nq, nq), complex)
+    for m in range(5):
+        em = d5[m] * np.exp(-dr2_0 * fac5[m])
+        gp5 += eng.fits["s_pp"][m] * em
+        gn5 += eng.fits["s_nn"][m] * em
+        gpn5 += eng.fits["s_pn"][m] * em
+    sp_pkt = (np.einsum("db,ac,bd,abcd->ac", g0_t, b0, b0, gp5 + gpn5, optimize=True) -
+              np.einsum("db,ad,bc,abdc->ac", g0_t, b0, b0, gp5, optimize=True))
+    sn_pkt = (np.einsum("db,ac,bd,abcd->ac", g0_t, b0, b0, gn5 + gpn5, optimize=True) -
+              np.einsum("db,ad,bc,abdc->ac", g0_t, b0, b0, gn5, optimize=True))
+    sp_orb = 0.5 * (c_m.T.conj() @ sp_pkt @ c_m + (c_m.T.conj() @ sp_pkt @ c_m).T.conj())
+    sn_orb = 0.5 * (c_m.T.conj() @ sn_pkt @ c_m + (c_m.T.conj() @ sn_pkt @ c_m).T.conj())
+    evp, vcp = eigh(sp_orb)
+    evn, vcn = eigh(sn_orb)
+    fp_u = (vcp / (1.0 + np.maximum(0.0, evp))[None, :]) @ vcp.T.conj()
+    fn_u = (vcn / (1.0 + np.maximum(0.0, evn))[None, :]) @ vcn.T.conj()
+    fp_e = (vcp / (1.0 + np.maximum(0.0, evp - eng.sig_a0))[None, :]) @ vcp.T.conj()
+    fn_e = (vcn / (1.0 + np.maximum(0.0, evn - eng.sig_a0))[None, :]) @ vcn.T.conj()
+    df_p = (fp_e - fp_u) if na > 1 else np.zeros_like(fp_u)
+    df_n = (fn_e - fn_u) if na > 1 else np.zeros_like(fn_u)
+    dt_p = (np.eye(nq) - fp_e) if na > 1 else np.zeros_like(fp_u)
+    dt_n = (np.eye(nq) - fn_e) if na > 1 else np.zeros_like(fn_u)
+    f_bar = 0.5 * float(np.real(np.mean(np.diag(fp_u)) + np.mean(np.diag(fn_u))))
+    df_cm = 0.5 * float(np.real(np.mean(np.diag(df_p)) + np.mean(np.diag(df_n)))) if na > 1 else 0.0
+    dt_cm = 0.5 * float(np.real(np.mean(np.diag(dt_p)) + np.mean(np.diag(dt_n)))) if na > 1 else 0.0
+
+    pt_a, _ = isobaric_surface_projector(eng, pts)
+    pt2n = np.concatenate([pt_a, pt_a], axis=0)
+    bp_chk = sp_ov(z2n, sp2n, -z2n, sp2n)[0]
+    has_exact_p = abs(np.linalg.det(c_m.T.conj() @ bp_chk @ c_m) - 1.0) < 1e-6
+
+    xb, wb = leggauss(n_b)
+    bs = np.arccos(xb)
+    als = np.linspace(0.0, 2.0 * np.pi / c_sym, n_a, endpoint=False)
+    gms = np.linspace(0.0, 2.0 * np.pi / c_sym, n_g, endpoint=False)
+    pars = (1.0,) if has_exact_p else (1.0, -1.0)
+    w_norm = float(n_a * n_g * len(pars))
+
+    reps, raw_cands = {}, []
+    max_im = max_wdet = 0.0
+    for ib, bt in enumerate(bs):
+        cb, sb = np.cos(bt), np.sin(bt)
+        cb2, sb2 = np.cos(0.5 * bt), np.sin(0.5 * bt)
+        ry = np.array([[cb, 0.0, sb], [0.0, 1.0, 0.0], [-sb, 0.0, cb]])
+        wt_b = 0.5 * wb[ib] / w_norm
+        for al in als:
+            ca, sa = np.cos(al), np.sin(al)
+            rza = np.array([[ca, -sa, 0.0], [sa, ca, 0.0], [0.0, 0.0, 1.0]])
+            ea = np.exp(-0.5j * al)
+            for gm in gms:
+                cg, sg = np.cos(gm), np.sin(gm)
+                rzg = np.array([[cg, -sg, 0.0], [sg, cg, 0.0], [0.0, 0.0, 1.0]])
+                eg = np.exp(-0.5j * gm)
+                r0 = rza @ ry @ rzg
+                u_sp = np.array([
+                    [ea * cb2 * eg, -ea * sb2 * eg.conj()],
+                    [ea.conj() * sb2 * eg, ea.conj() * cb2 * eg.conj()],
+                ], complex)
+                for pr in pars:
+                    rm = pr * r0
+                    zr, sr = z2n @ rm.T, sp2n @ u_sp.T
+                    braw = sp_ov(z2n, sp2n, zr, sr)[0]
+                    b_orb = c_m.T.conj() @ braw @ c_m
+                    s_v = np.linalg.svd(b_orb, compute_uv=False)
+                    if float(np.min(s_v)) <= 1e-11:
+                        continue
+                    det_v = np.linalg.det(b_orb)
+                    max_im = max(max_im, abs(det_v.imag))
+                    ov = float(det_v.real ** 2)
+                    max_wdet = max(max_wdet, wt_b * ov)
+                    m2 = np.sum(np.abs(0.5 * (z2n[:, None, :].conj() + zr[None, :, :])) ** 2, -1)
+                    b2_a = np.abs(braw) ** 2
+                    key = (
+                        round(float(np.sum(b2_a)), 6),
+                        round(float(np.sum(b2_a * np.abs(braw))), 6),
+                        round(float(np.sum(b2_a * m2)), 6),
+                        round(float(np.sum(s_v)), 6),
+                    )
+                    raw_cands.append((key, wt_b, ov, rm, u_sp, b_orb))
+
+    for key, wt_b, ov, rm, u_sp, b_orb in raw_cands:
+        if wt_b * ov <= 1e-5 * max_wdet:
+            continue
+        if key in reps:
+            reps[key][0] += wt_b
+        else:
+            reps[key] = [wt_b, ov, rm, u_sp, b_orb]
+
+    d28 = (1.0 + 2.0 * b2 * eng.betas) ** (-1.5)
+    fac28 = eng.betas / (1.0 + 2.0 * b2 * eng.betas)
+    d3_5 = (1.0 + 1.5 * b2 * eng.al5) ** (-1.5)
+    fac3_5 = eng.al5 / (1.0 + 1.5 * b2 * eng.al5)
+    c_ev_same = ie["v0_pp"] + ie["v0_nn"]
+    c_od_same = eng.odd_sog["V1_pp_od"] + eng.odd_sog["V1_nn_od"]
+    c_1d = 0.5 * (ie["v0_c1"] + eng.odd_sog["VC_pn_od"])
+    c_1x = 0.5 * (ie["v0_c1"] - eng.odd_sog["VC_pn_od"])
+    c_0d = 0.5 * (ie["v0_c0"] + eng.odd_sog["V0_pn_od"])
+    c_0x = 0.5 * (ie["v0_c0"] - eng.odd_sog["V0_pn_od"])
+    l_same_w = -3.0 * HB2_2M0 * 2.0 * fac5 * (eng.fits["l_pp"] + eng.fits["l_nn"])
+    l_pn_w = -3.0 * HB2_2M0 * 2.0 * fac5 * eng.fits["l_pn"]
+    c_coul_3b = ie["coul_3b"] * eng.sog["VCoul_erf"]
+    r_sig_pn = (eng.s_pp_4 + eng.s_pn_4) / ie["w3_mid"]
+
+    h_c3_acc = h_l4_acc = vls_acc = n_acc = rp2_acc = 0.0
+    for wt, ov, rm, u_sp, b_orb in reps.values():
+        zr, sr = z2n @ rm.T, sp2n @ u_sp.T
+        braw, b_sp, s_sp, diff, d2 = sp_ov(z2n, sp2n, zr, sr)
+        ginv = np.linalg.inv(b_orb)
+        g_m = (c_m @ ginv @ c_m.T.conj()).T
+        pt_r = np.einsum("ab,ibc,dc->iad", rm, pt2n, rm)
+
+        k_orb = c_m.T.conj() @ (braw * (1.5 / b2 - d2 / (4.0 * (b2 ** 2)))) @ c_m
+        t1 = (HBAR_C ** 2) * float(np.real(
+            (0.5 / M_P - 0.5 / m_tot) * np.sum(ginv.T * (0.5 * (fp_u @ k_orb + k_orb @ fp_u))) +
+            (0.5 / M_N - 0.5 / m_tot) * np.sum(ginv.T * (0.5 * (fn_u @ k_orb + k_orb @ fn_u))) +
+            ((0.25 - M_P / m_tot) / (2.0 * M_P)) *
+            np.sum(ginv.T * (0.5 * (df_p @ k_orb + k_orb @ df_p))) +
+            ((0.25 - M_N / m_tot) / (2.0 * M_N)) *
+            np.sum(ginv.T * (0.5 * (df_n @ k_orb + k_orb @ df_n)))
+        ))
+        p_vec = 1.0j * diff / (2.0 * b2)
+        p_b = braw[:, :, None] * p_vec
+        vp1 = np.einsum("ac,acd->d", g_m, p_b)
+        pdot_2b = float(np.real(
+            4.0 * np.dot(vp1, vp1) -
+            2.0 * np.einsum("ad,bc,ace,bde->", g_m, g_m, p_b, p_b, optimize=True)
+        ))
+        t_cm2 = -(f_bar + df_cm) * ((HBAR_C ** 2) / (2.0 * m_tot)) * pdot_2b
+
+        pt_mid = 0.5 * (pt2n[:, None, :, :] + pt_r[None, :, :, :])
+        pp_t = ((np.eye(3)[None, None, :, :] / (2.0 * b2)) -
+                (diff[:, :, :, None] * diff[:, :, None, :]) / (4.0 * (b2 ** 2)))
+        kt_orb = c_m.T.conj() @ (braw * np.einsum("ikab,ikab->ik", pt_mid, pp_t)) @ c_m
+        p_bar = 0.5 * (np.mean(pt2n, axis=0) + np.mean(pt_r, axis=0))
+        dt_tan = 0.0
+        if na > 1:
+            pdot_t = float(np.real(
+                4.0 * np.dot(vp1, vp1 @ p_bar) -
+                2.0 * np.einsum("ad,bc,ace,ef,bdf->", g_m, g_m, p_b, p_bar, p_b, optimize=True)
+            ))
+            dt_tan = ((HBAR_C ** 2) * float(np.real(
+                ((0.25 - M_P / m_tot) / (2.0 * M_P)) *
+                np.sum(ginv.T * (0.5 * (dt_p @ kt_orb + kt_orb @ dt_p))) +
+                ((0.25 - M_N / m_tot) / (2.0 * M_N)) *
+                np.sum(ginv.T * (0.5 * (dt_n @ kt_orb + kt_orb @ dt_n)))
+            )) - dt_cm * ((HBAR_C ** 2) / (2.0 * m_tot)) * pdot_t)
+
+        r_m = 0.5 * (z2n[:, None, :].conj() + zr[None, :, :])
+        sig_ac = np.einsum("ia,dab,kb->ikd", sp2n.conj(), SIG_MATS, sr)
+        n2 = nq * nq
+        gb_flat, b_flat = (g_m * braw).reshape(n2), braw.reshape(n2)
+        sp_idx = np.where((np.abs(gb_flat) > 1e-5) | (np.abs(b_flat) > 1e-4))[0]
+        r_sp = r_m.reshape(n2, 3)[sp_idx]
+        gb_sp, b_sp_f = gb_flat[sp_idx], b_flat[sp_idx][None, :]
+        g_out_sp = (g_m.T[:, None, :, None] * g_m[None, :, None, :]).transpose(
+            1, 0, 2, 3
+        ).reshape(nq, nq, n2)[:, :, sp_idx]
+
+        ov_sp2 = np.abs(b_sp[:, None, :, None] * b_sp[None, :, None, :])
+        ov_spx = np.abs(b_sp[:, None, None, :] * b_sp[None, :, :, None])
+        aa_all, bb_all, cc_all, dd_all = np.where((ov_sp2 > 3e-5) | (ov_spx > 3e-5))
+        tb_r2 = tb_t2 = v2_sum = vls_g = v_same = vc3_pn = vlocv_pn = 0.0
+        for s0 in range(0, len(aa_all), chunk):
+            aa, bb = aa_all[s0:s0 + chunk], bb_all[s0:s0 + chunk]
+            cc, dd = cc_all[s0:s0 + chunk], dd_all[s0:s0 + chunk]
+            gd_a = g_m[aa, cc] * g_m[bb, dd]
+            gx_a = g_m[aa, dd] * g_m[bb, cc]
+            c2_a = gd_a - gx_a
+            ovd_a, ovx_a = b_sp[aa, cc] * b_sp[bb, dd], b_sp[aa, dd] * b_sp[bb, cc]
+            dr_a = r_m[aa, cc] - r_m[bb, dd]
+            dr2_a = np.sum(dr_a * dr_a, axis=-1)
+            drx_a = r_m[aa, dd] - r_m[bb, cc]
+            drx2_a = np.sum(drx_a * drx_a, axis=-1)
+            mcm_a = 0.5 * (r_m[aa, cc] + r_m[bb, dd])
+
+            if na > 1:
+                w_co = (braw[aa, cc] * braw[bb, dd]) * (2.0 ** (-1.5)) * np.exp(-0.25 * dr2_a / b2)
+                rm_a = 0.5 * dr_a
+                rm2_a = np.sum(rm_a * rm_a, axis=-1)
+                ak_s, bl_s = mcm_a - zr[cc], mcm_a - zr[dd]
+                ai_s, bj_s = mcm_a - z2n[aa].conj(), mcm_a - z2n[bb].conj()
+                ket_s = -(1.0 / (b2 ** 2)) * (
+                    np.sum(ak_s * bl_s, -1) + 0.5 * np.sum((bl_s - ak_s) * rm_a, -1) - 0.25 * rm2_a
+                )
+                bra_s = -(1.0 / (b2 ** 2)) * (
+                    np.sum(ai_s * bj_s, -1) + 0.5 * np.sum((bj_s - ai_s) * rm_a, -1) - 0.25 * rm2_a
+                )
+                c_box_a = 4.0 * gd_a - 2.0 * gx_a
+                tb_r2 += 0.25 * HB2_2M0 * df_cm * float(
+                    np.real(np.sum(c_box_a * 0.5 * (ket_s + bra_s) * w_co))
+                )
+                akt, blt = ak_s @ p_bar, bl_s @ p_bar
+                ait, bjt = ai_s @ p_bar, bj_s @ p_bar
+                rmt2_a = np.sum(rm_a * (rm_a @ p_bar), -1)
+                kett = -(1.0 / (b2 ** 2)) * (
+                    np.sum(ak_s * blt, -1) + 0.5 * np.sum((blt - akt) * rm_a, -1) - 0.25 * rmt2_a
+                )
+                brat = -(1.0 / (b2 ** 2)) * (
+                    np.sum(ai_s * bjt, -1) + 0.5 * np.sum((bjt - ait) * rm_a, -1) - 0.25 * rmt2_a
+                )
+                tb_t2 += 0.25 * HB2_2M0 * dt_cm * float(
+                    np.real(np.sum(c_box_a * 0.5 * (kett + brat) * w_co))
+                )
+
+            sac, sbd = s_sp[aa, cc], s_sp[bb, dd]
+            sig1, sig2 = sig_ac[aa, cc], sig_ac[bb, dd]
+            s1s2 = np.sum(sig1 * sig2, axis=-1)
+            sid = sac * sbd
+            ps1, ps0 = 0.75 * sid + 0.25 * s1s2, 0.25 * sid - 0.25 * s1s2
+            s_sum = 0.5 * (sig1 * sbd[:, None] + sac[:, None] * sig2)
+
+            g28_d = d28[None, :] * np.exp(-dr2_a[:, None] * fac28[None, :])
+            g28_x = d28[None, :] * np.exp(-drx2_a[:, None] * fac28[None, :])
+            v2_sum += float(np.real(
+                0.5 * np.sum(c2_a * ovd_a * ((g28_d @ c_ev_same) * ps0 +
+                                             (g28_d @ c_od_same) * ps1)) +
+                np.sum(gd_a * (ovd_a * ((g28_d @ c_1d) * ps1 + (g28_d @ c_0d) * ps0) +
+                               ovx_a * ((g28_x @ c_1x) * ps1 + (g28_x @ c_0x) * ps0)))
+            ))
+
+            p_rel = 0.5 * (p_vec[aa, cc] - p_vec[bb, dd])
+            ls_dot = np.sum(np.cross(dr_a, p_rel) * s_sum, axis=-1)
+            g5_d = d5[None, :] * np.exp(-dr2_a[:, None] * fac5[None, :])
+            vls_g += float(np.real(
+                0.5 * np.sum(c2_a * ovd_a * (g5_d @ l_same_w) * ls_dot) +
+                np.sum(gd_a * ovd_a * (g5_d @ l_pn_w) * ls_dot)
+            ))
+
+            dm2_sp = np.sum((mcm_a[:, None, :] - r_sp[None, :, :]) ** 2, axis=-1)
+            w_pn = np.zeros_like(dm2_sp)
+            w_pp = np.zeros_like(dm2_sp)
+            w_nn = np.zeros_like(dm2_sp)
+            for m in range(5):
+                em = d3_5[m] * np.exp(-dm2_sp * fac3_5[m])
+                w_pn += eng.fits["s_pn"][m] * em
+                w_pp += eng.fits["s_pp"][m] * em
+                w_nn += eng.fits["s_nn"][m] * em
+
+            tr_pn, tr_pp, tr_nn = w_pn @ gb_sp, w_pp @ gb_sp, w_nn @ gb_sp
+            kb_pp, kb_nn = w_pp * b_sp_f, w_nn * b_sp_f
+            g_ac, g_bd = g_out_sp[aa, cc], g_out_sp[bb, dd]
+            g_ad, g_bc = g_out_sp[aa, dd], g_out_sp[bb, cc]
+            epp_ac, epp_bd = np.sum(kb_pp * g_ac, -1), np.sum(kb_pp * g_bd, -1)
+            epp_ad, epp_bc = np.sum(kb_pp * g_ad, -1), np.sum(kb_pp * g_bc, -1)
+            enn_ac, enn_bd = np.sum(kb_nn * g_ac, -1), np.sum(kb_nn * g_bd, -1)
+            enn_ad, enn_bc = np.sum(kb_nn * g_ad, -1), np.sum(kb_nn * g_bc, -1)
+
+            c3_pp = (c2_a * tr_pp - g_m[aa, cc] * epp_bd + g_m[aa, dd] * epp_bc +
+                     g_m[bb, cc] * epp_ad - g_m[bb, dd] * epp_ac)
+            c3_nn = (c2_a * tr_nn - g_m[aa, cc] * enn_bd + g_m[aa, dd] * enn_bc +
+                     g_m[bb, cc] * enn_ad - g_m[bb, dd] * enn_ac)
+
+            coul_g = g28_d @ c_coul_3b
+            v_same += 0.5 * float(np.real(
+                np.sum(ovd_a * coul_g * (sid * c2_a * tr_pn + 0.5 * ps0 * c3_pp)) +
+                np.sum(ovd_a * ps0 * ((g28_d @ ie["dv_pp"]) * (c2_a * tr_pn + c3_pp) +
+                                      (g28_d @ ie["dv_nn"]) * (c2_a * tr_pn + c3_nn)))
+            ))
+
+            wh_p, wh_n = 0.5 * (w_pp + w_pn), 0.5 * (w_nn + w_pn)
+            tr_hp, tr_hn = wh_p @ gb_sp, wh_n @ gb_sp
+            ehp_ac = np.sum((wh_p * b_sp_f) * g_ac, -1)
+            ehn_bd = np.sum((wh_n * b_sp_f) * g_bd, -1)
+            cof3_d = ((g_m[aa, cc] * tr_hp - ehp_ac) * g_m[bb, dd] +
+                      g_m[aa, cc] * (g_m[bb, dd] * tr_hn - ehn_bd))
+            u_sum_d = np.maximum(0.0, 0.5 * np.real(tr_hp + tr_hn))
+            sig_d = np.clip(r_sig_pn * u_sum_d, 0.0, 3.6)
+
+            g28_ev = 0.5 * (g28_d * ovd_a[:, None] + g28_x * ovx_a[:, None])
+            vc3_pn += float(np.real(
+                np.sum(cof3_d * ((g28_ev @ ie["dv_c1"]) * ps1 + (g28_ev @ ie["dv_c0"]) * ps0))
+            ))
+            vl4_pn = np.zeros(len(aa), complex)
+            for deg in (1, 2, 3, 4):
+                vl4_pn += (sig_d ** (deg - 1)) * ((g28_ev @ eng.poly["VC_pn_ev"][deg]) * ps1 +
+                                                  (g28_ev @ eng.poly["V0_pn_ev"][deg]) * ps0)
+            vlocv_pn += float(np.real(np.sum(cof3_d * (r_sig_pn * vl4_pn))))
+
+        h_base = t1 + t_cm2 + tb_r2 + dt_tan + tb_t2 + v2_sum + vls_g + v_same
+        h_c3_acc += wt * ov * (h_base + vc3_pn)
+        h_l4_acc += wt * ov * (h_base + vlocv_pn)
+        vls_acc += wt * ov * vls_g
+        n_acc += wt * ov
+        r2_1b = float(np.real(np.sum(g_m * braw * (np.sum(r_m * r_m, -1) + 1.5 * b2))))
+        rp2_acc += wt * ov * ((r2_1b / float(nq)) - ((1.5 * b2) / float(a_tot)))
+
+    sig_m = 0.5 * float(np.mean(evp) + np.mean(evn))
+    lam_m = (1.0 - ETA_CAV_PKT * (sig_m / (1.0 + sig_m))) ** (-0.5)
+    re_v = float(np.sqrt(max(0.0, rp2_acc / n_acc + lam_m * (R2_EP + RE2_N))))
+    return h_c3_acc / n_acc, h_l4_acc / n_acc, vls_acc / n_acc, re_v, max_im
+
+
+def run_stage2d_kramers_aqcm_spin_orbit(eng, core_out):
+    """Runs alias-free 2N_a x 2N_a Kramers AQCM 0+ pass for open-subshell 24Mg & 28Si."""
+    ie4 = build_ie4_ext(eng)
+    print("\n  2D. Stage 2D: 2N_a x 2N_a Kramers-Conjugate Complex AQCM Spin-Orbit Pass:")
+    print("      Nuclide (2N_a) | Mode / q_AQCM        |  E_C3    E_LOCV4  <V_LS> | "
+          "dE_SO  | rE [fm] | max|Im det|")
+    print("      " + "-" * 94)
+
+    pts_mg = polyhedron_alpha(6, 1.98)
+    ax_mg = [[0.0, 0.0, 1.0]] * 6
+    c3_mg, l4_mg, vls_mg, re_mg, im_mg = kramers_aqcm_proj_0plus(
+        eng, ie4, pts_mg, ax_mg, [0.22] * 4 + [0.0] * 2, n_a=4, n_b=8, n_g=4, c_sym=2
+    )
+    de_mg = l4_mg - core_out["24Mg"][1]
+    print(f"      24Mg (12x12)   | D_2h eq4 q=0.22      | {c3_mg:+7.2f}  {l4_mg:+7.2f}  "
+          f"{vls_mg:+6.2f} | {de_mg:+6.2f} |  {re_mg:5.3f}  |  {im_mg:8.1e}", flush=True)
+
+    pts_si = polyhedron_alpha(7, 2.18)
+    ax_si = [[0.0, 0.0, 1.0] if np.hypot(p[0], p[1]) < 1e-6 else
+             [-np.sin(np.arctan2(p[1], p[0])), np.cos(np.arctan2(p[1], p[0])), 0.0]
+             for p in pts_si]
+    c3_si, l4_si, vls_si, re_si, im_si = kramers_aqcm_proj_0plus(
+        eng, ie4, pts_si, ax_si, [0.0] + [0.12] * 6, n_a=3, n_b=8, n_g=3, c_sym=3
+    )
+    de_si = l4_si - core_out["28Si"][1]
+    print(f"      28Si (14x14)   | D_3d Bloch90 q=0.12  | {c3_si:+7.2f}  {l4_si:+7.2f}  "
+          f"{vls_si:+6.2f} | {de_si:+6.2f} |  {re_si:5.3f}  |  {im_si:8.1e}", flush=True)
+
+
 def run_stage2_macro_cores(eng, use_gcm=False):
     """Runs Alias-Free Pauli-Safe 3D O(3) 0+ Super-Nucleon Tournament (Z = 8..28)."""
     full_scan = "--full-scan" in sys.argv
@@ -1700,6 +2093,7 @@ def run_stage2_macro_cores(eng, use_gcm=False):
 
     run_stage2b_condensate_and_q11_3n_ledger(eng)
     run_stage2c_fe56_architecture_tournament(eng)
+    run_stage2d_kramers_aqcm_spin_orbit(eng, core_out)
     return core_out
 
 def spherical_fold(r_out, r1_g, rho_r1, rf_g, v_rf):
@@ -2004,18 +2398,21 @@ def solve_nonlocal_hf_saito(eng, rc, pts_raw, na_c, e_core, occ_counts,
     vc_rf = eng.gm_f @ eng.sog["VCoul_erf"]
     sg_c3 = ie["coul_3b"] * spherical_fold(
         rc, rc, rd, eng.rf, 2.0 * (g5f @ eng.fits["s_pn"]) +
-        0.5 * (2.0 - px) * (g5f @ eng.fits["s_pp"])
+        pss * 0.5 * (2.0 - px) * (g5f @ eng.fits["s_pp"])
     )
     vcf = spherical_fold(rc, rc, rd, eng.rf, vc_rf) / nc
     zc = 2.0 * na_c
-    spv = (0.5 * (1.0 - 0.5 * px) * (g5f @ eng.fits["s_pp"]) if is_p
+    spv = ((1.0 - 0.5 * px) * (g5f @ eng.fits["s_pp"]) if is_p
            else (g5f @ eng.fits["s_pn"]))
-    npp = 0.5 * (zc - 1) * (zc - 2) if is_p else 0.5 * zc * (zc - 1.5)
+    npp = 0.5 * (zc - 1) * (zc - 2) if (is_p and is_hole) else 0.5 * zc * (zc - 1.5)
     vc3s = ie["coul_3b"] * npp * spherical_fold(rc, rc, (rd / nc) * vcf, eng.rf, spv)
     if is_p:
-        sc12 = 1.0 + 0.5 * (sg_c3[:, None] + sg_c3[None, :])
-        vx3 = vx3 - r1_mu * sc12[:, :, None] * np.interp(d12, eng.rf, vc_rf, right=0.0)
-        vcd = zc * (1.0 + sg_c3) * vcf + vc3s
+        vc_d12 = np.interp(d12, eng.rf, vc_rf, right=0.0)
+        g_deb = (R_E_HORIZON ** 2) / (d12 ** 2 + R_E_HORIZON ** 2)
+        vc_eff = (1.0 + 0.5 * g_deb * np.interp(m12, rc, sg_c3, right=0.0)) * vc_d12
+        w_sph = (4.0 * np.pi * (rc ** 2) * dr * (rd / nc))[None, :, None]
+        vcd = zc * np.sum(w_sph * vc_eff * (0.5 * w_mu)[None, None, :], axis=(1, 2)) + vc3s
+        vx3 = vx3 - r1_mu * vc_eff
     else:
         vcd = vc3s
     w_tau = 0.75 + (1.0 / 3.0) * (0.25 - 1.0 / (4.0 * na_c))
@@ -2221,10 +2618,10 @@ def isochoric_amt_be2_m05(eng, rc, pts_raw, e_core, occ, li, tji, lf, tjf, is_p=
     amt_m = float(np.sum(q2_amt * u_f * u_i))
 
     t2_pleb = 5.0 / (5.0 + 2.0 * sig_c)
+    c_pleb_amt = t2_pleb * np.sqrt(1.0 + sig_c)
     atot = a0 + 1.0
     erec = q_i * ((1.0 - 1.0 / atot) ** 2) + z0 * ((1.0 / atot) ** 2)
-    m_rad = t2_pleb * (erec * r2_mat + amt_m - (z0 * r2p_c) * eff_inv_c * mcoup)
-    return float(ang * (m_rad ** 2)), float(eps_i - eps_f)
+    m_rad = c_pleb_amt * (erec * r2_mat + amt_m - (z0 * r2p_c) * eff_inv_c * mcoup)
 
 
 def run_stage3_particle_hole_and_iron_peak(eng, core_out):
