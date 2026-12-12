@@ -74,6 +74,13 @@ Each gate message also names the strict replacement where one exists: [strictche
 
   A new marker fails the check until someone reads it and lists it.
 
+**After the receipt:** MEET diagnostics committed later by another lane (`109b5ec`, `52d4c06`) were checked statically, with the same closure code:
+- [meet_admission.py](shatter/meet_admission.py), [meet_causal.py](shatter/meet_causal.py) and their checks import only `meet`, `record3` and the material modules. None of them reaches a regularized solver, spawns anything or execs anything.
+- They are not yet in `RUNNER_3D`. Add them there, and run the check again, before relying on them.
+- **Two markers belong to their owner (not edited here):**
+    - **meet_causal.py:273** clips the fastest squared characteristic speed at 0 (`np.sqrt(np.maximum(c2, 0))`) when it forms the lab-frame front speed. That is a silent clip in a measurement. Where c² < 0, hyperbolicity is lost, and that should be reported, not read as zero speed.
+    - **meet_causal.py:240** puts a `max(|b|, 1e-300)` denominator in the receipt-drift comparison. It only feeds a check that raises, but it is an offset all the same.
+
 **MEET's own stops, read for the policy owner (not fudge factors, not edited):**
 - **Every evaluation checks volumes:** a non-positive or nonfinite signed volume raises `ArithmeticError` (material_faces, material_sample). `meet_mesh` records that as `stop = "unresolved"` with the cell and its volume.
 - **Nonfinite energy, speed or rate raises.**
