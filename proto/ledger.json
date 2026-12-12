@@ -7168,7 +7168,7 @@
     "library": "42dae8025cfd7911bfd2733ba18df08bfbd0ac272416f27824c601a659ed5887",
     "subset": "db9d3a80e70d166f8283e457aea443233a183f3287e2edc6369dd63a5fc9bb21",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
    },
    "laws": {
     "feed_small": {
@@ -7231,7 +7231,7 @@
     "proof-footprint",
     "proof-functional"
    ],
-   "checked": "2026-12-12 10:10"
+   "checked": "2026-12-12 10:45"
   },
   "tick:render/aarch64@proof": {
    "status": "pass",
@@ -7240,7 +7240,7 @@
     "library": "42dae8025cfd7911bfd2733ba18df08bfbd0ac272416f27824c601a659ed5887",
     "subset": "db9d3a80e70d166f8283e457aea443233a183f3287e2edc6369dd63a5fc9bb21",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
    },
    "laws": {
     "render_length": {
@@ -7273,7 +7273,7 @@
     "proof-footprint",
     "proof-functional"
    ],
-   "checked": "2026-12-12 10:10"
+   "checked": "2026-12-12 10:46"
   },
   "tick:slots/aarch64@proof": {
    "status": "pass",
@@ -7282,7 +7282,7 @@
     "library": "42dae8025cfd7911bfd2733ba18df08bfbd0ac272416f27824c601a659ed5887",
     "subset": "db9d3a80e70d166f8283e457aea443233a183f3287e2edc6369dd63a5fc9bb21",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
    },
    "laws": {
     "ex_slots": {
@@ -7297,7 +7297,7 @@
     "proof-footprint",
     "proof-functional"
    ],
-   "checked": "2026-12-12 10:10"
+   "checked": "2026-12-12 10:46"
   },
   "hello:hello/aarch64@proof": {
    "status": "pass",
@@ -7306,7 +7306,7 @@
     "library": "42dae8025cfd7911bfd2733ba18df08bfbd0ac272416f27824c601a659ed5887",
     "subset": "db9d3a80e70d166f8283e457aea443233a183f3287e2edc6369dd63a5fc9bb21",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
    },
    "laws": {
     "worked_example": {
@@ -7315,7 +7315,7 @@
    },
    "law_label": "draft",
    "earns": [],
-   "checked": "2026-12-12 10:10"
+   "checked": "2026-12-12 10:41"
   },
   "tick:parse/aarch64@darwin-arm64": {
    "status": "pass",
@@ -7600,7 +7600,7 @@
     "library": "42dae8025cfd7911bfd2733ba18df08bfbd0ac272416f27824c601a659ed5887",
     "subset": "db9d3a80e70d166f8283e457aea443233a183f3287e2edc6369dd63a5fc9bb21",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
    },
    "laws": {
     "pieces_join": {
@@ -7618,7 +7618,7 @@
    },
    "law_label": "draft",
    "earns": [],
-   "checked": "2026-12-12 10:11"
+   "checked": "2026-12-12 10:41"
   },
   "flight:number/aarch64@proof": {
    "status": "pass",
@@ -7627,7 +7627,7 @@
     "library": "42dae8025cfd7911bfd2733ba18df08bfbd0ac272416f27824c601a659ed5887",
     "subset": "db9d3a80e70d166f8283e457aea443233a183f3287e2edc6369dd63a5fc9bb21",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
    },
    "laws": {
     "ex_numbers": {
@@ -7636,7 +7636,7 @@
    },
    "law_label": "draft",
    "earns": [],
-   "checked": "2026-12-12 10:11"
+   "checked": "2026-12-12 10:41"
   },
   "flight:string/aarch64@proof": {
    "status": "pass",
@@ -7645,7 +7645,7 @@
     "library": "42dae8025cfd7911bfd2733ba18df08bfbd0ac272416f27824c601a659ed5887",
     "subset": "db9d3a80e70d166f8283e457aea443233a183f3287e2edc6369dd63a5fc9bb21",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
    },
    "laws": {
     "ex_quote": {
@@ -7657,7 +7657,7 @@
    },
    "law_label": "draft",
    "earns": [],
-   "checked": "2026-12-12 10:11"
+   "checked": "2026-12-12 10:41"
   }
  },
  "history": [
