@@ -443,4 +443,124 @@ theorem closeRoot (m : Module) (a b c d : Func) (s : State) (pos cap : Word)
     | inl h => simp only [ready, ite_eq_right miss, ite_eq_left h] <;> refine rfl
     | inr h => simp only [ready, ite_eq_right miss, ite_eq_right h] <;> refine rfl
 
+-- One-node pass 1, with the root still to consume. The global cursor can
+-- lag the local cursor until next yields. Both loads precede the reservation.
+def root (mem : Mem) (pages : Nat) (alen heap cursor tid out chunk : Word) : State :=
+  ⟨[], [], [.i32 alen, .i32 65552, .i32 1, .i32 heap, .i32 cursor, .i32 1,
+    .i32 tid, .i32 0, .i32 out, .i32 0, .i32 chunk], mem, pages⟩
+
+def readAt (s : State) (pos cap : Word) (v w z : Val) (pc : Nat)
+    (tag : Word) (u : Val) (stack : List Val) :=
+  { env s cap with
+    stack := stack
+    frames := [frame pc pos tag (.i32 1) (.i32 65552) u v w z outer] }
+
+def loadedTag (mem : Mem) := BitVec.ofNat 32 (readBytes mem 65552 1)
+def loadedA (mem : Mem) := BitVec.ofNat 32 (readBytes mem 65556 4)
+
+theorem loadTag (m : Module) (a b c d : Func) (s : State) (pos cap tag : Word)
+    (u v w z : Val) (minPages : 2 ≤ s.pages) :
+    step (program m a b c d) (readAt s pos cap v w z 132 tag u [.i32 65552]) =
+    .next (readAt s pos cap v w z 133 tag u [.i32 (loadedTag s.mem)]) [] := by
+  have h : step (program m a b c d) (readAt s pos cap v w z 132 tag u [.i32 65552]) =
+      if inBounds s 65552 1 then
+        Outcome.next (readAt s pos cap v w z 133 tag u [.i32 (loadedTag s.mem)]) []
+      else .trap "out of bounds load" := rfl
+  have ok : inBounds s 65552 1 = true := decide_eq_true (by omega : 65552 + 1 ≤ s.pages * 65536)
+  refine Eq.trans h (ite_eq_left ok)
+
+theorem loadA (m : Module) (a b c d : Func) (s : State) (pos cap tag : Word)
+    (u v w z : Val) (minPages : 2 ≤ s.pages) :
+    step (program m a b c d) (readAt s pos cap v w z 135 tag u [.i32 65552]) =
+    .next (readAt s pos cap v w z 136 tag u [.i32 (loadedA s.mem)]) [] := by
+  have h : step (program m a b c d) (readAt s pos cap v w z 135 tag u [.i32 65552]) =
+      if inBounds s 65556 4 then
+        Outcome.next (readAt s pos cap v w z 136 tag u [.i32 (loadedA s.mem)]) []
+      else .trap "out of bounds load" := rfl
+  have ok : inBounds s 65556 4 = true := decide_eq_true (by omega : 65556 + 4 ≤ s.pages * 65536)
+  refine Eq.trans h (ite_eq_left ok)
+
+theorem fetch (m : Module) (a b c d : Func) (mem : Mem) (pages : Nat)
+    (alen heap cursor tid out chunk pos cap tag : Word) (p u v w z : Val)
+    (fuel : Nat) (log : List Store) (minPages : 2 ≤ pages) :
+    let s := root mem pages alen heap cursor tid out chunk
+    runGo (program m a b c d) (fuel + 20)
+      { env s cap with frames := [frame 117 pos tag (.i32 0) p u v w z outer] } log =
+    runGo (program m a b c d) fuel
+      (readAt s pos cap v w z 137 (loadedTag mem) (.i32 (loadedA mem)) []) log := by
+  have firstPart : ∀ s : State, s = root mem pages alen heap cursor tid out chunk →
+      runGo (program m a b c d) (fuel + 20)
+        { env s cap with frames := [frame 117 pos tag (.i32 0) p u v w z outer] } log =
+      runGo (program m a b c d) (fuel + 5) (readAt s pos cap v w z 132 tag u [.i32 65552])
+        (pad log 15) := by
+    refine fun s h => ?_
+    cases h
+    refine rfl
+  have middle : ∀ s : State, runGo (program m a b c d) (fuel + 4)
+      (readAt s pos cap v w z 133 tag u [.i32 (loadedTag s.mem)]) log =
+      runGo (program m a b c d) (fuel + 2)
+        (readAt s pos cap v w z 135 (loadedTag s.mem) u [.i32 65552]) (pad log 2) :=
+    fun _ => rfl
+  refine Eq.trans (firstPart _ rfl) ?_
+  simp only [unpad]
+  refine Eq.trans (advance _ _ _ (fuel + 4) log (loadTag m a b c d
+    (root mem pages alen heap cursor tid out chunk) pos cap tag u v w z minPages)) ?_
+  refine Eq.trans (middle _) ?_
+  simp only [unpad]
+  refine Eq.trans (advance _ _ _ (fuel + 1) log (loadA m a b c d
+    (root mem pages alen heap cursor tid out chunk) pos cap (loadedTag mem) u v w z minPages)) ?_
+  refine advance _ _ _ fuel log rfl
+
+theorem arenaTag (mem : Mem) (arena : IlkLean.Linux.Bytes) (k : Bool × Bool)
+    (input : holds mem 65536 arena) (len : 32 ≤ arena.length)
+    (tag : Flight.tagOf arena 0 = (pick k).1.toNat) :
+    loadedTag mem = (pick k).1 := by
+  have h : (mem 65552).toNat = (pick k).1.toNat :=
+    Eq.trans (input 16 (by omega)) tag
+  have read : loadedTag mem = BitVec.ofNat 32 (mem 65552).toNat := rfl
+  simp only [read, h, BitVec.ofNat_toNat, BitVec.setWidth_eq]
+
+def chunkTest (s : State) (pos cap : Word) (v w z : Val) (k : Bool × Bool) :=
+  { joined (ready s pos cap) pos (.i32 1) (.i32 65552) (.i32 (loadedA s.mem)) v w z k with
+    frames := [frame 389 (pos + (pick k).2.2.1) (pick k).1 (.i32 1) (.i32 65552)
+      (.i32 (loadedA s.mem)) v w z outer] }
+
+theorem traverseRoot (m : Module) (a b c d : Func) (mem : Mem) (pages : Nat)
+    (alen heap cursor tid out chunk pos cap oldTag : Word) (p u v w z : Val)
+    (fuel : Nat) (log : List Store) (arena : IlkLean.Linux.Bytes) (k : Bool × Bool)
+    (input : holds mem 65536 arena) (len : 32 ≤ arena.length)
+    (tag : Flight.tagOf arena 0 = (pick k).1.toNat) (tableOk : holds mem 288 litTable)
+    (minPages : 2 ≤ pages) (max : pages ≤ 65536) (valid : cap.toNat ≤ pages * 65536)
+    (afterArena : 65536 + arena.length ≤ pos.toNat) (here : pos.toNat ≤ pages * 65536)
+    (space : pos.toNat + 120 ≤ 2^32) :
+    let s := root mem pages alen heap cursor tid out chunk
+    let t := chunkTest s pos cap v w z k
+    runGo (program m a b c d) (fuel + 32 + cost s pos cap + 48)
+      { env s cap with frames := [frame 117 pos oldTag (.i32 0) p u v w z outer] } log =
+    runGo (program m a b c d) fuel t (log ++ writes pos (pick k).2.2.1) ∧
+    (pos + (pick k).2.2.1).toNat = pos.toNat + (Flight.scalar arena 0 0).1.length ∧
+    holds t.mem pos.toNat (Flight.scalar arena 0 0).1 ∧
+    holds t.mem 288 litTable ∧ holds t.mem 65536 arena := by
+  have lo : 65536 ≤ pos.toNat := by omega
+  have ⟨path,nowrap,copy⟩ := rootLiteral m a b c d (root mem pages alen heap cursor tid out chunk)
+    pos cap (.i32 1) (.i32 65552) v w z (loadedA mem) k (fuel + 5) log max valid lo here space
+  have written : (chunkTest (root mem pages alen heap cursor tid out chunk) pos cap v w z k).mem =
+      moved mem pos (pick k).2.1 (pick k).2.2.1 := copy
+  have ⟨result,keep⟩ := output mem pos k tableOk lo
+  refine ⟨?_, ?_, ?_⟩
+  · refine Eq.trans (fetch m a b c d mem pages alen heap cursor tid out chunk pos cap oldTag p u v w z
+      (fuel + 32 + cost (root mem pages alen heap cursor tid out chunk) pos cap + 28) log minPages) ?_
+    simp only [arenaTag mem arena k input len tag]
+    refine Eq.trans path ?_
+    refine Eq.trans (closeRoot m a b c d (root mem pages alen heap cursor tid out chunk)
+      pos cap (.i32 1) (.i32 65552) (.i32 (loadedA mem)) v w z k fuel (log ++ writes pos (pick k).2.2.1)) ?_
+    simp only [unpad]
+    refine rfl
+  · simp only [scalar arena 0 0 k tag, nowrap, (slice k).1]
+  · simp only [written, scalar arena 0 0 k tag]
+    refine ⟨result, keep, fun j hj => ?_⟩
+    have outside : ¬ (pos.toNat ≤ 65536 + j ∧ 65536 + j < pos.toNat + (pick k).2.2.1.toNat) := by omega
+    simp only [moved, ite_eq_right outside]
+    refine input j hj
+
 end Next
