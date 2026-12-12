@@ -1,0 +1,3344 @@
+{
+ "prereg": "e142224280f0c186",
+ "runs": 994,
+ "not_exact": [],
+ "ideal": {
+  "('K', 0.4, 0.007297, 1.0)": "persists",
+  "('K', 0.4, 0.007297, 10.0)": "persists",
+  "('K', 0.4, 0.007297, 137.04)": "persists",
+  "('K', 0.4, 0.007297, 300.0)": "persists",
+  "('K', 0.5, 0.005, 0.3)": "persists",
+  "('K', 0.5, 0.005, 1.0)": "persists",
+  "('K', 0.5, 0.005, 137.04)": "persists",
+  "('K', 0.5, 0.005, 152.197)": "persists",
+  "('K', 0.5, 0.005, 300.0)": "persists",
+  "('K', 0.5, 0.007297, 0.01)": "persists",
+  "('K', 0.5, 0.007297, 10.0)": "persists",
+  "('K', 0.5, 0.007297, 152.197)": "persists",
+  "('K', 0.5, 0.007297, 300.0)": "persists",
+  "('K', 0.5, 0.01, 0.3)": "persists",
+  "('K', 0.5, 0.01, 1.0)": "persists",
+  "('K', 0.5, 0.01, 30.0)": "persists",
+  "('K', 0.5, 0.01, 137.04)": "persists",
+  "('K', 0.5, 0.01, 300.0)": "persists",
+  "('K', 0.6, 0.007297, 0.3)": "persists",
+  "('K', 0.6, 0.007297, 30.0)": "persists",
+  "('K', 0.6, 0.007297, 137.04)": "persists",
+  "('K', 0.4, 0.007297, 0.0745)": "persists",
+  "('K', 0.5, 0.007297, 0.0745)": "persists",
+  "('K', 0.5, 0.005, 0.0745)": "persists",
+  "('S', 0.5, 0.007297, 0.01)": "persists",
+  "('S', 0.5, 0.007297, 10.0)": "persists",
+  "('S', 0.5, 0.007297, 152.197)": "persists",
+  "('S', 0.5, 0.007297, 0.0745)": "persists",
+  "('Q', 0.5, 0.007297, 0.01)": "persists",
+  "('Q', 0.5, 0.007297, 0.3)": "persists",
+  "('Q', 0.5, 0.007297, 30.0)": "persists",
+  "('Q', 0.5, 0.007297, 152.197)": "persists",
+  "('Q', 0.5, 0.007297, 300.0)": "persists",
+  "('Q', 0.5, 0.007297, 0.0745)": "persists",
+  "('K', 0.6, 0.007297, 0.0745)": "persists",
+  "('K', 0.4, 0.007297, 0.01)": "persists",
+  "('K', 0.4, 0.007297, 0.3)": "persists",
+  "('K', 0.4, 0.007297, 3.0)": "persists",
+  "('K', 0.4, 0.007297, 30.0)": "persists",
+  "('K', 0.5, 0.005, 0.01)": "persists",
+  "('K', 0.5, 0.005, 3.0)": "persists",
+  "('K', 0.5, 0.005, 10.0)": "persists",
+  "('K', 0.5, 0.005, 30.0)": "persists",
+  "('K', 0.5, 0.007297, 0.3)": "persists",
+  "('K', 0.5, 0.007297, 1.0)": "persists",
+  "('K', 0.5, 0.007297, 3.0)": "persists",
+  "('K', 0.5, 0.007297, 30.0)": "persists",
+  "('K', 0.5, 0.007297, 137.04)": "persists",
+  "('K', 0.5, 0.01, 0.01)": "persists",
+  "('K', 0.5, 0.01, 3.0)": "persists",
+  "('K', 0.5, 0.01, 10.0)": "persists",
+  "('S', 0.5, 0.007297, 0.3)": "persists",
+  "('S', 0.5, 0.007297, 1.0)": "persists",
+  "('S', 0.5, 0.007297, 3.0)": "persists",
+  "('S', 0.5, 0.007297, 30.0)": "persists",
+  "('S', 0.5, 0.007297, 137.04)": "persists",
+  "('S', 0.5, 0.007297, 300.0)": "persists",
+  "('Q', 0.5, 0.007297, 1.0)": "persists",
+  "('Q', 0.5, 0.007297, 3.0)": "persists",
+  "('Q', 0.5, 0.007297, 10.0)": "persists",
+  "('Q', 0.5, 0.007297, 137.04)": "persists",
+  "('K', 0.6, 0.007297, 0.01)": "persists",
+  "('K', 0.6, 0.007297, 1.0)": "persists",
+  "('K', 0.6, 0.007297, 3.0)": "persists",
+  "('K', 0.6, 0.007297, 10.0)": "persists",
+  "('K', 0.6, 0.007297, 300.0)": "persists",
+  "('K', 0.4, 0.007297, 152.197)": "persists",
+  "('K', 0.5, 0.01, 152.197)": "persists",
+  "('K', 0.6, 0.007297, 152.197)": "persists",
+  "('K', 0.5, 0.01, 0.0745)": "persists"
+ },
+ "variants": {
+  "B": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "void",
+    "0.3": "slowly dying",
+    "3.0": "slowly dying",
+    "30.0": "slowly dying",
+    "137.04": "slowly dying",
+    "300.0": "persists",
+    "0.0745": "slowly dying",
+    "1.0": "slowly dying",
+    "10.0": "slowly dying",
+    "152.197": "persists"
+   },
+   "off": {
+    "137.04x2.0": "persists",
+    "0.0745x2.0": "slowly dying",
+    "137.04x0.5": "slowly dying",
+    "0.0745x0.5": "slowly dying"
+   },
+   "persists_at": [
+    "152.197",
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.de=0.5": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 0.5,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.3": "slowly dying",
+    "3.0": "slowly dying",
+    "10.0": "slowly dying",
+    "137.04": "slowly dying",
+    "0.01": "void",
+    "1.0": "slowly dying",
+    "30.0": "slowly dying",
+    "152.197": "persists",
+    "300.0": "persists",
+    "0.0745": "slowly dying"
+   },
+   "off": {
+    "137.04x0.5": "slowly dying",
+    "0.0745x0.5": "slowly dying",
+    "137.04x2.0": "persists",
+    "0.0745x2.0": "slowly dying"
+   },
+   "persists_at": [
+    "152.197",
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.de=2.0": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 2.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "void",
+    "0.3": "slowly dying",
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "152.197": "persists",
+    "300.0": "persists",
+    "0.0745": "slowly dying",
+    "10.0": "slowly dying",
+    "30.0": "slowly dying",
+    "137.04": "slowly dying"
+   },
+   "off": {
+    "0.0745x2.0": "slowly dying",
+    "0.0745x0.5": "slowly dying",
+    "137.04x0.5": "slowly dying",
+    "137.04x2.0": "persists"
+   },
+   "persists_at": [
+    "152.197",
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.heal=0.1": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.1,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "slowly dying",
+    "0.3": "slowly dying",
+    "1.0": "slowly dying",
+    "137.04": "slowly dying",
+    "152.197": "persists",
+    "0.0745": "slowly dying",
+    "3.0": "slowly dying",
+    "10.0": "slowly dying",
+    "30.0": "slowly dying",
+    "300.0": "persists"
+   },
+   "off": {
+    "137.04x0.5": "slowly dying",
+    "137.04x2.0": "persists",
+    "0.0745x2.0": "slowly dying",
+    "0.0745x0.5": "slowly dying"
+   },
+   "persists_at": [
+    "152.197",
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.heal=-1.0": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": -1.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.3": "persists",
+    "1.0": "persists",
+    "3.0": "persists",
+    "137.04": "persists",
+    "152.197": "persists",
+    "300.0": "persists",
+    "0.0745": "persists",
+    "0.01": "persists",
+    "10.0": "persists",
+    "30.0": "persists"
+   },
+   "off": {
+    "137.04x0.5": "persists",
+    "0.0745x2.0": "persists",
+    "0.0745x0.5": "persists",
+    "137.04x2.0": "persists"
+   },
+   "persists_at": [
+    "0.01",
+    "0.0745",
+    "0.3",
+    "1.0",
+    "3.0",
+    "10.0",
+    "30.0",
+    "137.04",
+    "152.197",
+    "300.0"
+   ],
+   "two_scales": true,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.tr=0.25": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 0.25,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "slowly dying",
+    "137.04": "persists",
+    "152.197": "persists",
+    "300.0": "persists",
+    "10.0": "persists",
+    "30.0": "slowly dying",
+    "0.3": "slowly dying",
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "0.0745": "slowly dying"
+   },
+   "off": {
+    "137.04x0.5": "persists",
+    "137.04x2.0": "persists",
+    "0.0745x2.0": "slowly dying",
+    "0.0745x0.5": "slowly dying"
+   },
+   "persists_at": [
+    "10.0",
+    "137.04",
+    "152.197",
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.heal=1.0": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 1.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "30.0": "slowly dying",
+    "0.01": "slowly dying",
+    "0.3": "slowly dying",
+    "10.0": "slowly dying",
+    "137.04": "slowly dying",
+    "152.197": "persists",
+    "300.0": "persists",
+    "0.0745": "slowly dying"
+   },
+   "off": {
+    "137.04x2.0": "persists",
+    "0.0745x2.0": "slowly dying",
+    "0.0745x0.5": "slowly dying",
+    "137.04x0.5": "slowly dying"
+   },
+   "persists_at": [
+    "152.197",
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.heal=10.0": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 10.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "3.0": "slowly dying",
+    "10.0": "slowly dying",
+    "137.04": "slowly dying",
+    "300.0": "persists",
+    "0.0745": "slowly dying",
+    "0.01": "slowly dying",
+    "0.3": "slowly dying",
+    "1.0": "slowly dying",
+    "30.0": "slowly dying",
+    "152.197": "persists"
+   },
+   "off": {
+    "0.0745x2.0": "slowly dying",
+    "0.0745x0.5": "slowly dying",
+    "137.04x2.0": "persists",
+    "137.04x0.5": "slowly dying"
+   },
+   "persists_at": [
+    "152.197",
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.tr=2.0": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 2.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "30.0": "slowly dying",
+    "0.3": "slowly dying",
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "10.0": "slowly dying",
+    "0.0745": "slowly dying",
+    "0.01": "void",
+    "137.04": "slowly dying",
+    "300.0": "slowly dying",
+    "152.197": "slowly dying"
+   },
+   "off": {
+    "137.04x2.0": "persists",
+    "0.0745x0.5": "slowly dying",
+    "137.04x0.5": "slowly dying",
+    "0.0745x2.0": "slowly dying"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.tr=4.0": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 4.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.3": "slowly dying",
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "10.0": "slowly dying",
+    "30.0": "slowly dying",
+    "137.04": "slowly dying",
+    "0.01": "void",
+    "300.0": "slowly dying",
+    "152.197": "persists",
+    "0.0745": "void"
+   },
+   "off": {
+    "0.0745x2.0": "slowly dying",
+    "0.0745x0.5": "void",
+    "137.04x0.5": "slowly dying",
+    "137.04x2.0": "persists"
+   },
+   "persists_at": [
+    "152.197"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": true,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.place=1.0": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 1.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "void",
+    "1.0": "slowly dying",
+    "30.0": "slowly dying",
+    "137.04": "slowly dying",
+    "0.0745": "void",
+    "0.3": "slowly dying",
+    "3.0": "slowly dying",
+    "10.0": "slowly dying",
+    "152.197": "persists",
+    "300.0": "persists"
+   },
+   "off": {
+    "137.04x2.0": "persists",
+    "0.0745x0.5": "void",
+    "137.04x0.5": "slowly dying",
+    "0.0745x2.0": "slowly dying"
+   },
+   "persists_at": [
+    "152.197",
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.tr=inf": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": Infinity,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "void",
+    "0.3": "void",
+    "3.0": "void",
+    "30.0": "void",
+    "137.04": "void",
+    "152.197": "void",
+    "300.0": "void",
+    "0.0745": "void",
+    "1.0": "void",
+    "10.0": "void"
+   },
+   "off": {
+    "0.0745x2.0": "void",
+    "137.04x0.5": "void",
+    "137.04x2.0": "void",
+    "0.0745x0.5": "void"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.mu=0.5": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 0.5,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "void",
+    "1.0": "slowly dying",
+    "137.04": "persists",
+    "0.0745": "slowly dying",
+    "0.3": "slowly dying",
+    "3.0": "slowly dying",
+    "10.0": "slowly dying",
+    "30.0": "slowly dying",
+    "152.197": "persists",
+    "300.0": "persists"
+   },
+   "off": {
+    "137.04x0.5": "slowly dying",
+    "137.04x2.0": "persists",
+    "0.0745x2.0": "slowly dying",
+    "0.0745x0.5": "slowly dying"
+   },
+   "persists_at": [
+    "137.04",
+    "152.197",
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.tr=0.5": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 0.5,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "30.0": "slowly dying",
+    "137.04": "persists",
+    "0.3": "slowly dying",
+    "3.0": "slowly dying",
+    "10.0": "slowly dying",
+    "0.01": "persists",
+    "1.0": "slowly dying",
+    "300.0": "persists",
+    "152.197": "persists",
+    "0.0745": "slowly dying"
+   },
+   "off": {
+    "137.04x0.5": "slowly dying",
+    "137.04x2.0": "persists",
+    "0.0745x2.0": "slowly dying",
+    "0.0745x0.5": "slowly dying"
+   },
+   "persists_at": [
+    "0.01",
+    "137.04",
+    "152.197",
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.mu=2.0": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 2.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "void",
+    "152.197": "slowly dying",
+    "300.0": "slowly dying",
+    "0.0745": "slowly dying",
+    "0.3": "slowly dying",
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "10.0": "slowly dying",
+    "30.0": "slowly dying",
+    "137.04": "slowly dying"
+   },
+   "off": {
+    "137.04x2.0": "persists",
+    "137.04x0.5": "slowly dying",
+    "0.0745x2.0": "slowly dying",
+    "0.0745x0.5": "slowly dying"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.pc=0.4": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.4,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "void",
+    "0.3": "slowly dying",
+    "3.0": "slowly dying",
+    "152.197": "persists",
+    "0.0745": "slowly dying",
+    "137.04": "persists",
+    "1.0": "slowly dying",
+    "10.0": "slowly dying",
+    "30.0": "slowly dying",
+    "300.0": "persists"
+   },
+   "off": {
+    "137.04x0.5": "slowly dying",
+    "137.04x2.0": "persists",
+    "0.0745x0.5": "slowly dying",
+    "0.0745x2.0": "slowly dying"
+   },
+   "persists_at": [
+    "137.04",
+    "152.197",
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.test=cav": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "cav",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "void",
+    "0.3": "slowly dying",
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "10.0": "slowly dying",
+    "137.04": "slowly dying",
+    "152.197": "slowly dying",
+    "0.0745": "slowly dying",
+    "30.0": "slowly dying",
+    "300.0": "persists"
+   },
+   "off": {
+    "137.04x0.5": "slowly dying",
+    "137.04x2.0": "persists",
+    "0.0745x2.0": "slowly dying",
+    "0.0745x0.5": "slowly dying"
+   },
+   "persists_at": [
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.pc=0.6": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.6,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "void",
+    "0.3": "slowly dying",
+    "10.0": "slowly dying",
+    "137.04": "slowly dying",
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "30.0": "slowly dying",
+    "300.0": "persists",
+    "152.197": "slowly dying",
+    "0.0745": "slowly dying"
+   },
+   "off": {
+    "137.04x2.0": "persists",
+    "0.0745x0.5": "slowly dying",
+    "137.04x0.5": "persists",
+    "0.0745x2.0": "slowly dying"
+   },
+   "persists_at": [
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.alpha=0.01": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.01,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "void",
+    "10.0": "slowly dying",
+    "300.0": "slowly dying",
+    "0.3": "slowly dying",
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "30.0": "slowly dying",
+    "137.04": "slowly dying",
+    "152.197": "slowly dying",
+    "0.0745": "slowly dying"
+   },
+   "off": {
+    "137.04x2.0": "persists",
+    "137.04x0.5": "slowly dying",
+    "0.0745x2.0": "slowly dying",
+    "0.0745x0.5": "slowly dying"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.alpha=0.005": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.005,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "void",
+    "0.3": "slowly dying",
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "10.0": "slowly dying",
+    "0.0745": "slowly dying",
+    "30.0": "slowly dying",
+    "137.04": "persists",
+    "300.0": "persists",
+    "152.197": "persists"
+   },
+   "off": {
+    "0.0745x2.0": "slowly dying",
+    "137.04x0.5": "persists",
+    "137.04x2.0": "persists",
+    "0.0745x0.5": "slowly dying"
+   },
+   "persists_at": [
+    "137.04",
+    "152.197",
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.test=tresca+tresca_k=1.0": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "tresca",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "10.0": "slowly dying",
+    "137.04": "slowly dying",
+    "300.0": "slowly dying",
+    "0.01": "void",
+    "0.0745": "void",
+    "0.3": "slowly dying",
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "30.0": "slowly dying",
+    "152.197": "slowly dying"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "0.0745x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "slowly dying"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.test=tresca+tresca_k=2.0": {
+   "k": 3,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "tresca",
+    "de": 1.0,
+    "tresca_k": 2.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "void",
+    "1.0": "slowly dying",
+    "137.04": "slowly dying",
+    "152.197": "slowly dying",
+    "300.0": "slowly dying",
+    "0.0745": "slowly dying",
+    "0.3": "slowly dying",
+    "3.0": "slowly dying",
+    "10.0": "slowly dying",
+    "30.0": "slowly dying"
+   },
+   "off": {
+    "0.0745x2.0": "slowly dying",
+    "0.0745x0.5": "dies",
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.test=tresca+tresca_k=0.5": {
+   "k": 3,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "tresca",
+    "de": 1.0,
+    "tresca_k": 0.5,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "30.0": "slowly dying",
+    "137.04": "slowly dying",
+    "300.0": "slowly dying",
+    "0.0745": "void",
+    "0.01": "void",
+    "0.3": "slowly dying",
+    "10.0": "slowly dying",
+    "152.197": "slowly dying"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "slowly dying",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.broken=I": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "I",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.3": "void",
+    "1.0": "void",
+    "3.0": "void",
+    "10.0": "void",
+    "137.04": "void",
+    "0.0745": "void",
+    "0.01": "void",
+    "30.0": "void",
+    "300.0": "void",
+    "152.197": "void"
+   },
+   "off": {
+    "137.04x0.5": "void",
+    "0.0745x2.0": "void",
+    "137.04x2.0": "void",
+    "0.0745x0.5": "void"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.broken=K": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "K",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.3": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "30.0": "dies",
+    "137.04": "dies",
+    "0.01": "dies",
+    "1.0": "dies",
+    "300.0": "slowly dying",
+    "152.197": "dies",
+    "0.0745": "dies"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "0.0745x2.0": "dies",
+    "0.0745x0.5": "dies",
+    "137.04x2.0": "slowly dying"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.press=S": {
+   "k": 2,
+   "law": {
+    "press": "S",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "void",
+    "30.0": "slowly dying",
+    "137.04": "slowly dying",
+    "152.197": "persists",
+    "0.0745": "slowly dying",
+    "0.3": "slowly dying",
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "10.0": "slowly dying",
+    "300.0": "persists"
+   },
+   "off": {
+    "137.04x0.5": "persists",
+    "0.0745x2.0": "slowly dying",
+    "137.04x2.0": "slowly dying",
+    "0.0745x0.5": "slowly dying"
+   },
+   "persists_at": [
+    "152.197",
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.test=rate": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "rate",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.3": "slowly dying",
+    "10.0": "slowly dying",
+    "30.0": "slowly dying",
+    "300.0": "slowly dying",
+    "0.01": "persists",
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "137.04": "slowly dying",
+    "152.197": "slowly dying",
+    "0.0745": "persists"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "persists",
+    "0.0745x0.5": "slowly dying"
+   },
+   "persists_at": [
+    "0.01",
+    "0.0745"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.broken=Y": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "Y",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "void",
+    "0.3": "slowly dying",
+    "10.0": "slowly dying",
+    "30.0": "slowly dying",
+    "300.0": "slowly dying",
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "137.04": "slowly dying",
+    "152.197": "slowly dying",
+    "0.0745": "slowly dying"
+   },
+   "off": {
+    "137.04x0.5": "slowly dying",
+    "137.04x2.0": "persists",
+    "0.0745x2.0": "slowly dying",
+    "0.0745x0.5": "slowly dying"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.press=Q": {
+   "k": 2,
+   "law": {
+    "press": "Q",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "void",
+    "0.3": "slowly dying",
+    "30.0": "persists",
+    "137.04": "slowly dying",
+    "0.0745": "slowly dying",
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "10.0": "slowly dying",
+    "300.0": "persists",
+    "152.197": "slowly dying"
+   },
+   "off": {
+    "0.0745x0.5": "slowly dying",
+    "0.0745x2.0": "slowly dying",
+    "137.04x0.5": "persists",
+    "137.04x2.0": "persists"
+   },
+   "persists_at": [
+    "30.0",
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.broken=H14": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "H14",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.3": "dies",
+    "30.0": "dies",
+    "0.01": "dies",
+    "1.0": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "137.04": "dies",
+    "300.0": "dies",
+    "152.197": "dies",
+    "0.0745": "dies"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "0.0745x0.5": "dies",
+    "137.04x2.0": "dies",
+    "0.0745x2.0": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.broken=N": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "N",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.3": "void",
+    "0.01": "void",
+    "1.0": "void",
+    "3.0": "void",
+    "10.0": "void",
+    "30.0": "slowly dying",
+    "137.04": "persists",
+    "300.0": "persists",
+    "152.197": "persists",
+    "0.0745": "void"
+   },
+   "off": {
+    "137.04x0.5": "persists",
+    "137.04x2.0": "persists",
+    "0.0745x2.0": "void",
+    "0.0745x0.5": "void"
+   },
+   "persists_at": [
+    "137.04",
+    "152.197",
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "B.broken=Q": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "shear",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "Q",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "1.0": "slowly dying",
+    "137.04": "persists",
+    "300.0": "persists",
+    "0.01": "void",
+    "0.3": "slowly dying",
+    "3.0": "slowly dying",
+    "10.0": "slowly dying",
+    "30.0": "persists",
+    "152.197": "persists",
+    "0.0745": "void"
+   },
+   "off": {
+    "137.04x0.5": "persists",
+    "137.04x2.0": "persists",
+    "0.0745x2.0": "slowly dying",
+    "0.0745x0.5": "void"
+   },
+   "persists_at": [
+    "30.0",
+    "137.04",
+    "152.197",
+    "300.0"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.test=tresca+tresca_k=0.5": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "tresca",
+    "de": 1.0,
+    "tresca_k": 0.5,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "300.0": "slowly dying",
+    "10.0": "dies",
+    "137.04": "slowly dying",
+    "152.197": "slowly dying",
+    "0.0745": "void",
+    "0.01": "void",
+    "0.3": "void",
+    "1.0": "void",
+    "3.0": "dies",
+    "30.0": "dies"
+   },
+   "off": {
+    "0.0745x2.0": "void",
+    "137.04x2.0": "slowly dying",
+    "137.04x0.5": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.test=tresca+tresca_k=1.0": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "tresca",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "300.0": "slowly dying",
+    "0.3": "void",
+    "30.0": "dies",
+    "137.04": "slowly dying",
+    "152.197": "slowly dying",
+    "0.01": "void",
+    "1.0": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "0.0745": "void"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x0.5": "dies",
+    "0.0745x2.0": "void"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A": {
+   "k": 0,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "300.0": "slowly dying",
+    "0.01": "dies",
+    "0.3": "dies",
+    "30.0": "dies",
+    "0.0745": "dies",
+    "1.0": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "152.197": "slowly dying",
+    "137.04": "slowly dying"
+   },
+   "off": {
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "137.04x0.5": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.de=0.5": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 0.5,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "1.0": "dies",
+    "10.0": "dies",
+    "137.04": "slowly dying",
+    "0.0745": "dies",
+    "0.01": "dies",
+    "0.3": "dies",
+    "3.0": "dies",
+    "30.0": "dies",
+    "152.197": "slowly dying",
+    "300.0": "slowly dying"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.broken=I": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "I",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "300.0": "void",
+    "0.01": "void",
+    "0.3": "void",
+    "1.0": "void",
+    "3.0": "void",
+    "10.0": "void",
+    "0.0745": "void",
+    "30.0": "void",
+    "152.197": "void",
+    "137.04": "void"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "void",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.test=cav": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "cav",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "300.0": "slowly dying",
+    "0.01": "dies",
+    "1.0": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "30.0": "dies",
+    "137.04": "slowly dying",
+    "152.197": "slowly dying",
+    "0.3": "dies",
+    "0.0745": "dies"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.de=2.0": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 2.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "1.0": "dies",
+    "10.0": "dies",
+    "30.0": "dies",
+    "300.0": "slowly dying",
+    "0.01": "dies",
+    "0.3": "dies",
+    "3.0": "dies",
+    "152.197": "slowly dying",
+    "137.04": "slowly dying",
+    "0.0745": "dies"
+   },
+   "off": {
+    "0.0745x0.5": "dies",
+    "0.0745x2.0": "dies",
+    "137.04x2.0": "slowly dying",
+    "137.04x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.heal=0.1": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.1,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "dies",
+    "1.0": "dies",
+    "10.0": "dies",
+    "30.0": "dies",
+    "152.197": "slowly dying",
+    "300.0": "slowly dying",
+    "0.3": "dies",
+    "3.0": "dies",
+    "137.04": "slowly dying",
+    "0.0745": "dies"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.heal=10.0": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 10.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "30.0": "dies",
+    "0.01": "dies",
+    "0.3": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "1.0": "dies",
+    "152.197": "slowly dying",
+    "137.04": "slowly dying",
+    "300.0": "slowly dying",
+    "0.0745": "dies"
+   },
+   "off": {
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "137.04x0.5": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.heal=-1.0": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": -1.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "dies",
+    "0.3": "dies",
+    "3.0": "dies",
+    "30.0": "dies",
+    "1.0": "dies",
+    "10.0": "dies",
+    "152.197": "slowly dying",
+    "137.04": "slowly dying",
+    "300.0": "slowly dying",
+    "0.0745": "dies"
+   },
+   "off": {
+    "137.04x2.0": "slowly dying",
+    "0.0745x0.5": "dies",
+    "0.0745x2.0": "dies",
+    "137.04x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.tr=0.25": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 0.25,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.3": "dies",
+    "10.0": "dies",
+    "137.04": "slowly dying",
+    "0.0745": "dies",
+    "0.01": "dies",
+    "1.0": "dies",
+    "3.0": "dies",
+    "30.0": "slowly dying",
+    "300.0": "slowly dying",
+    "152.197": "slowly dying"
+   },
+   "off": {
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "137.04x0.5": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.heal=1.0": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 1.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "1.0": "dies",
+    "3.0": "dies",
+    "137.04": "slowly dying",
+    "152.197": "slowly dying",
+    "300.0": "slowly dying",
+    "0.0745": "dies",
+    "0.01": "dies",
+    "0.3": "dies",
+    "10.0": "dies",
+    "30.0": "dies"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.tr=2.0": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 2.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "dies",
+    "0.3": "dies",
+    "1.0": "dies",
+    "30.0": "dies",
+    "137.04": "dies",
+    "152.197": "dies",
+    "300.0": "slowly dying",
+    "0.0745": "dies",
+    "3.0": "dies",
+    "10.0": "dies"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "0.0745x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.tr=4.0": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 4.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "3.0": "dies",
+    "10.0": "dies",
+    "152.197": "dies",
+    "300.0": "dies",
+    "0.0745": "dies",
+    "0.01": "dies",
+    "0.3": "dies",
+    "1.0": "dies",
+    "30.0": "dies",
+    "137.04": "dies"
+   },
+   "off": {
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "137.04x0.5": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.place=1.0": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 1.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "dies",
+    "0.3": "dies",
+    "1.0": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "137.04": "slowly dying",
+    "300.0": "slowly dying",
+    "30.0": "dies",
+    "152.197": "slowly dying",
+    "0.0745": "dies"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.mu=2.0": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 2.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "3.0": "dies",
+    "30.0": "dies",
+    "137.04": "dies",
+    "0.01": "dies",
+    "0.3": "dies",
+    "1.0": "dies",
+    "10.0": "dies",
+    "152.197": "dies",
+    "300.0": "slowly dying",
+    "0.0745": "dies"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "0.0745x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.pc=0.4": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.4,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "dies",
+    "0.3": "dies",
+    "1.0": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "300.0": "slowly dying",
+    "0.0745": "dies",
+    "152.197": "slowly dying",
+    "30.0": "dies",
+    "137.04": "slowly dying"
+   },
+   "off": {
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "137.04x0.5": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.tr=0.5": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 0.5,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "dies",
+    "1.0": "dies",
+    "30.0": "dies",
+    "137.04": "slowly dying",
+    "0.0745": "dies",
+    "0.3": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "300.0": "slowly dying",
+    "152.197": "slowly dying"
+   },
+   "off": {
+    "137.04x2.0": "slowly dying",
+    "137.04x0.5": "dies",
+    "0.0745x0.5": "dies",
+    "0.0745x2.0": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.tr=inf": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": Infinity,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "137.04": "dies",
+    "300.0": "dies",
+    "0.3": "dies",
+    "1.0": "dies",
+    "30.0": "dies",
+    "0.0745": "dies",
+    "152.197": "dies"
+   },
+   "off": {
+    "0.0745x0.5": "dies",
+    "0.0745x2.0": "dies",
+    "137.04x2.0": "dies",
+    "137.04x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.mu=0.5": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 0.5,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "1.0": "dies",
+    "137.04": "slowly dying",
+    "152.197": "slowly dying",
+    "300.0": "slowly dying",
+    "0.0745": "dies",
+    "0.01": "dies",
+    "0.3": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "30.0": "dies"
+   },
+   "off": {
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "137.04x0.5": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.test=tresca+tresca_k=2.0": {
+   "k": 2,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "tresca",
+    "de": 1.0,
+    "tresca_k": 2.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "1.0": "dies",
+    "3.0": "dies",
+    "152.197": "slowly dying",
+    "300.0": "slowly dying",
+    "0.01": "void",
+    "0.3": "dies",
+    "10.0": "dies",
+    "30.0": "dies",
+    "137.04": "slowly dying",
+    "0.0745": "void"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x0.5": "dies",
+    "0.0745x2.0": "void"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.pc=0.6": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.6,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "1.0": "dies",
+    "30.0": "dies",
+    "0.01": "dies",
+    "0.3": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "137.04": "slowly dying",
+    "300.0": "slowly dying",
+    "152.197": "slowly dying",
+    "0.0745": "dies"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x0.5": "dies",
+    "0.0745x2.0": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.alpha=0.01": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.01,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.3": "dies",
+    "1.0": "dies",
+    "30.0": "dies",
+    "152.197": "dies",
+    "300.0": "slowly dying",
+    "0.01": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "137.04": "dies",
+    "0.0745": "dies"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.load=dh": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "dh",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "dies",
+    "0.3": "slowly dying",
+    "1.0": "slowly dying",
+    "3.0": "slowly dying",
+    "30.0": "slowly dying",
+    "152.197": "slowly dying",
+    "300.0": "slowly dying",
+    "10.0": "slowly dying",
+    "137.04": "slowly dying",
+    "0.0745": "dies"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "0.0745x2.0": "dies",
+    "0.0745x0.5": "dies",
+    "137.04x2.0": "slowly dying"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.broken=N": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "N",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "void",
+    "0.3": "void",
+    "3.0": "void",
+    "10.0": "void",
+    "30.0": "void",
+    "137.04": "void",
+    "0.0745": "void",
+    "1.0": "void",
+    "300.0": "void",
+    "152.197": "void"
+   },
+   "off": {
+    "137.04x2.0": "void",
+    "0.0745x0.5": "void",
+    "0.0745x2.0": "void",
+    "137.04x0.5": "void"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.broken=Y": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "Y",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "dies",
+    "0.3": "dies",
+    "1.0": "dies",
+    "30.0": "dies",
+    "137.04": "dies",
+    "152.197": "dies",
+    "0.0745": "dies",
+    "300.0": "slowly dying",
+    "3.0": "dies",
+    "10.0": "dies"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "0.0745x2.0": "dies",
+    "0.0745x0.5": "dies",
+    "137.04x2.0": "slowly dying"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.alpha=0.005": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.005,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "1.0": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "30.0": "dies",
+    "152.197": "slowly dying",
+    "300.0": "slowly dying",
+    "0.01": "dies",
+    "0.3": "dies",
+    "137.04": "slowly dying",
+    "0.0745": "dies"
+   },
+   "off": {
+    "0.0745x0.5": "dies",
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.test=rate": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "rate",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "persists",
+    "1.0": "slowly dying",
+    "3.0": "dies",
+    "30.0": "dies",
+    "152.197": "slowly dying",
+    "0.0745": "persists",
+    "300.0": "slowly dying",
+    "0.3": "slowly dying",
+    "10.0": "dies",
+    "137.04": "slowly dying"
+   },
+   "off": {
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "slowly dying",
+    "0.0745x0.5": "slowly dying",
+    "137.04x0.5": "dies"
+   },
+   "persists_at": [
+    "0.01",
+    "0.0745"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": true,
+    "137.04": false
+   }
+  },
+  "A.broken=K": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "K",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "3.0": "dies",
+    "10.0": "dies",
+    "30.0": "dies",
+    "152.197": "dies",
+    "300.0": "slowly dying",
+    "0.01": "dies",
+    "0.3": "dies",
+    "1.0": "dies",
+    "137.04": "dies",
+    "0.0745": "dies"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.press=S": {
+   "k": 1,
+   "law": {
+    "press": "S",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "dies",
+    "1.0": "dies",
+    "30.0": "dies",
+    "137.04": "slowly dying",
+    "152.197": "slowly dying",
+    "300.0": "slowly dying",
+    "0.3": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "0.0745": "dies"
+   },
+   "off": {
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "137.04x0.5": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.broken=H14": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "H14",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "300.0": "dies",
+    "0.01": "dies",
+    "0.3": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "137.04": "dies",
+    "1.0": "dies",
+    "30.0": "dies",
+    "152.197": "dies",
+    "0.0745": "dies"
+   },
+   "off": {
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "137.04x0.5": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.broken=Q": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "Q",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.01": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "137.04": "slowly dying",
+    "300.0": "slowly dying",
+    "0.0745": "dies",
+    "152.197": "slowly dying",
+    "0.3": "dies",
+    "1.0": "dies",
+    "30.0": "dies"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.load=vort": {
+   "k": 1,
+   "law": {
+    "press": "K",
+    "pc": 0.5,
+    "load": "vort",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.3": "persists",
+    "3.0": "slowly dying",
+    "10.0": "slowly dying",
+    "137.04": "slowly dying",
+    "300.0": "slowly dying",
+    "152.197": "slowly dying",
+    "0.01": "void",
+    "1.0": "slowly dying",
+    "30.0": "slowly dying",
+    "0.0745": "void"
+   },
+   "off": {
+    "137.04x2.0": "persists",
+    "0.0745x2.0": "void",
+    "137.04x0.5": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [
+    "0.3"
+   ],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  },
+  "A.press=Q": {
+   "k": 1,
+   "law": {
+    "press": "Q",
+    "pc": 0.5,
+    "load": "P",
+    "test": "state",
+    "de": 1.0,
+    "tresca_k": 1.0,
+    "broken": "T",
+    "heal": 0.0,
+    "tr": 1.0,
+    "place": 0.0,
+    "mu": 1.0,
+    "alpha": 0.007297352573756914,
+    "cq": 1.0,
+    "cl": 0.1
+   },
+   "at": {
+    "0.3": "dies",
+    "137.04": "dies",
+    "300.0": "slowly dying",
+    "0.01": "dies",
+    "1.0": "dies",
+    "3.0": "dies",
+    "10.0": "dies",
+    "30.0": "dies",
+    "152.197": "dies",
+    "0.0745": "dies"
+   },
+   "off": {
+    "137.04x0.5": "dies",
+    "137.04x2.0": "slowly dying",
+    "0.0745x2.0": "dies",
+    "0.0745x0.5": "dies"
+   },
+   "persists_at": [],
+   "two_scales": false,
+   "size_selects_137": false,
+   "size_selects_planted": false,
+   "gamma_selects": {
+    "0.0745": false,
+    "137.04": false
+   }
+  }
+ },
+ "survivors": [
+  [
+   "A.load=vort",
+   1,
+   [
+    "0.3"
+   ]
+  ],
+  [
+   "A.test=rate",
+   1,
+   [
+    "0.01",
+    "0.0745"
+   ]
+  ],
+  [
+   "B",
+   1,
+   [
+    "152.197",
+    "300.0"
+   ]
+  ],
+  [
+   "B.alpha=0.005",
+   2,
+   [
+    "137.04",
+    "152.197",
+    "300.0"
+   ]
+  ],
+  [
+   "B.broken=N",
+   2,
+   [
+    "137.04",
+    "152.197",
+    "300.0"
+   ]
+  ],
+  [
+   "B.broken=Q",
+   2,
+   [
+    "30.0",
+    "137.04",
+    "152.197",
+    "300.0"
+   ]
+  ],
+  [
+   "B.de=0.5",
+   2,
+   [
+    "152.197",
+    "300.0"
+   ]
+  ],
+  [
+   "B.de=2.0",
+   2,
+   [
+    "152.197",
+    "300.0"
+   ]
+  ],
+  [
+   "B.heal=-1.0",
+   2,
+   [
+    "0.01",
+    "0.0745",
+    "0.3",
+    "1.0",
+    "3.0",
+    "10.0",
+    "30.0",
+    "137.04",
+    "152.197",
+    "300.0"
+   ]
+  ],
+  [
+   "B.heal=0.1",
+   2,
+   [
+    "152.197",
+    "300.0"
+   ]
+  ],
+  [
+   "B.heal=1.0",
+   2,
+   [
+    "152.197",
+    "300.0"
+   ]
+  ],
+  [
+   "B.heal=10.0",
+   2,
+   [
+    "152.197",
+    "300.0"
+   ]
+  ],
+  [
+   "B.mu=0.5",
+   2,
+   [
+    "137.04",
+    "152.197",
+    "300.0"
+   ]
+  ],
+  [
+   "B.pc=0.4",
+   2,
+   [
+    "137.04",
+    "152.197",
+    "300.0"
+   ]
+  ],
+  [
+   "B.pc=0.6",
+   2,
+   [
+    "300.0"
+   ]
+  ],
+  [
+   "B.place=1.0",
+   2,
+   [
+    "152.197",
+    "300.0"
+   ]
+  ],
+  [
+   "B.press=Q",
+   2,
+   [
+    "30.0",
+    "300.0"
+   ]
+  ],
+  [
+   "B.press=S",
+   2,
+   [
+    "152.197",
+    "300.0"
+   ]
+  ],
+  [
+   "B.test=cav",
+   2,
+   [
+    "300.0"
+   ]
+  ],
+  [
+   "B.test=rate",
+   2,
+   [
+    "0.01",
+    "0.0745"
+   ]
+  ],
+  [
+   "B.tr=0.25",
+   2,
+   [
+    "10.0",
+    "137.04",
+    "152.197",
+    "300.0"
+   ]
+  ],
+  [
+   "B.tr=0.5",
+   2,
+   [
+    "0.01",
+    "137.04",
+    "152.197",
+    "300.0"
+   ]
+  ],
+  [
+   "B.tr=4.0",
+   2,
+   [
+    "152.197"
+   ]
+  ]
+ ],
+ "flags": {
+  "two_scales": [
+   "B.heal=-1.0"
+  ],
+  "size_137": [],
+  "size_planted": [
+   "B.tr=4.0"
+  ],
+  "gamma": [
+   "A.test=rate"
+  ]
+ }
+}

@@ -165,6 +165,25 @@ def main():
                         f.write(json.dumps(r, default=float) + "\n")
                 n += len(res)
                 print(f"{n}/{len(J)} {time.time() - t0:.0f} s  last: {res[-1]['id']} {res[-1]['dead'] or ''} exact {all(r['exact'] for r in res)} tier {res[-1]['tier']}", flush=True)
+    if cmd == "confirm":                                                                    # SHATTER-PREREG section 3: persisting variants at 1200 shells and at c_q = 2
+        procs = int(sys.argv[2])
+        T_ = json.loads((REC / "s1.json").read_text()); keep = {v for v, q in T_["variants"].items() if q["persists_at"]}
+        J = [dict(j, id=j["id"] + f".{tag}", **ch) for j in SW.jobs() if j["variant"] in keep for tag, ch in (("N1200", dict(N=1200)), ("cq2", dict(cq=2.0)))]
+        out = REC / "s1n-confirm.jsonl"
+        done = {json.loads(l)["id"] for l in open(out)} if out.exists() else set()
+        J = [j for j in J if j["id"] not in done]
+        groups = {}
+        for j in J:
+            L = j["law"]; groups.setdefault((L["press"], L["load"], L["test"], L["broken"], bool(j.get("ideal")), j["N"]), []).append(j)
+        chunks = [g[i:i + 8] for g in groups.values() for i in range(0, len(g), 8)]
+        chunks.sort(key=lambda c: -c[0]["N"])
+        print(len(J), "jobs in", len(chunks), "chunks", flush=True); t0 = time.time(); n = 0
+        with mp.get_context("spawn").Pool(procs) as p:
+            for res in p.imap_unordered(chunk_work, [(c, data) for c in chunks]):
+                with open(out, "a") as f:
+                    for r in res:
+                        f.write(json.dumps(r, default=float) + "\n")
+                n += len(res); print(f"{n}/{len(J)} {time.time() - t0:.0f} s", flush=True)
     if cmd == "compare":
         nat, num = {}, {}
         for f in REC.glob("s1n-*.jsonl"):
