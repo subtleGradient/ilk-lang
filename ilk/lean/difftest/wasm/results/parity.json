@@ -1,0 +1,9 @@
+{
+ "bodies": 1000014,
+ "encoder_functions": 14,
+ "decoded": 645484,
+ "refused": 354530,
+ "differ": 0,
+ "first": [],
+ "verdict": "DECODE PARITY PASS"
+}

@@ -26,7 +26,10 @@ def admitted : List String := [
   "i64.add", "i64.sub", "i64.mul", "i64.div_u", "i64.and", "i64.or", "i64.shl", "i64.shr_s", "i64.shr_u",
   "i32.eqz", "i32.eq", "i32.ne", "i32.lt_s", "i32.lt_u", "i32.gt_s", "i32.gt_u", "i32.le_s", "i32.ge_s", "i32.ge_u",
   "i64.eqz", "i64.ne", "i64.lt_s", "i64.gt_u", "i64.le_u", "i64.ge_u",
-  "i32.wrap_i64", "i64.extend_i32_s", "i64.extend_i32_u"
+  "i32.wrap_i64", "i64.extend_i32_s", "i64.extend_i32_u",
+  "v128.load", "v128.store", "v128.const", "i8x16.eq", "i8x16.lt_s", "i8x16.lt_u", "i8x16.ge_u",
+  "v128.or", "v128.any_true", "i8x16.bitmask",
+  "f64.const", "f64.reinterpret_i64", "f64.eq", "f64.lt", "f64.trunc", "i64.trunc_f64_u"
 ]
 
 -- An unsigned LEB128 number of at most `n` bits (5.2.2): at most ceil(n/7) bytes, and no bit set at or above bit n.

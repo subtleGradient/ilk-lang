@@ -1,0 +1,356 @@
+{
+ "suite": "WebAssembly/testsuite@5d0c1b450fa8c1adfe2224a045c84f04156b08b2",
+ "phase": "3",
+ "files": {
+  "address": {
+   "modules": 4,
+   "modules run": 4,
+   "assertions": 255,
+   "run": 5,
+   "left out: instructions": 250
+  },
+  "block": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 52,
+   "run": 1,
+   "left out: instructions": 51
+  },
+  "br": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 76,
+   "left out: instructions": 76
+  },
+  "br_if": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 88,
+   "left out: instructions": 88
+  },
+  "br_table": {
+   "modules": 1,
+   "modules left out": 1,
+   "assertions": 161,
+   "left out: module": 161
+  },
+  "call": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 70,
+   "run": 2,
+   "left out: instructions": 68
+  },
+  "endianness": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 68,
+   "left out: instructions": 68
+  },
+  "fac": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 6,
+   "left out: instructions": 6
+  },
+  "forward": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 4,
+   "run": 4
+  },
+  "global": {
+   "modules": 9,
+   "modules left out": 5,
+   "assertions": 67,
+   "left out: module": 67,
+   "modules run": 4
+  },
+  "i32": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 374,
+   "run": 221,
+   "left out: instructions": 153
+  },
+  "i64": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 384,
+   "run": 176,
+   "left out: instructions": 208
+  },
+  "if": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 124,
+   "run": 4,
+   "left out: instructions": 120
+  },
+  "int_exprs": {
+   "modules": 19,
+   "modules run": 19,
+   "assertions": 89,
+   "run": 22,
+   "left out: instructions": 67
+  },
+  "int_literals": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 30,
+   "run": 30
+  },
+  "labels": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 25,
+   "run": 19,
+   "left out: instructions": 6
+  },
+  "left-to-right": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 95,
+   "left out: instructions": 95
+  },
+  "load": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 37,
+   "run": 2,
+   "left out: instructions": 35
+  },
+  "local_get": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 19,
+   "run": 17,
+   "left out: instructions": 2
+  },
+  "local_set": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 19,
+   "run": 15,
+   "left out: instructions": 4
+  },
+  "loop": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 78,
+   "run": 1,
+   "left out: instructions": 77
+  },
+  "memory": {
+   "modules": 11,
+   "modules run": 11,
+   "assertions": 53,
+   "run": 12,
+   "left out: instructions": 41
+  },
+  "memory_copy": {
+   "modules": 33,
+   "modules run": 33,
+   "assertions": 4353,
+   "left out: instructions": 31,
+   "run": 4322
+  },
+  "memory_fill": {
+   "modules": 11,
+   "modules run": 11,
+   "assertions": 25,
+   "run": 25
+  },
+  "memory_grow": {
+   "modules": 3,
+   "modules run": 2,
+   "modules left out": 1,
+   "assertions": 47,
+   "left out: module": 40,
+   "run": 1,
+   "left out: instructions": 6
+  },
+  "memory_size": {
+   "modules": 4,
+   "modules run": 4,
+   "assertions": 36,
+   "run": 4,
+   "left out: instructions": 32
+  },
+  "memory_trap": {
+   "modules": 2,
+   "modules run": 2,
+   "assertions": 180,
+   "run": 21,
+   "left out: instructions": 159
+  },
+  "return": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 63,
+   "left out: instructions": 63
+  },
+  "select": {
+   "modules": 3,
+   "modules run": 3,
+   "assertions": 124,
+   "run": 24,
+   "left out: instructions": 100
+  },
+  "stack": {
+   "modules": 2,
+   "modules run": 2,
+   "assertions": 5,
+   "left out: instructions": 5
+  },
+  "store": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 9,
+   "run": 9
+  },
+  "switch": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 26,
+   "left out: instructions": 16,
+   "run": 10
+  },
+  "traps": {
+   "modules": 4,
+   "modules run": 4,
+   "assertions": 32,
+   "left out: instructions": 32
+  },
+  "unreachable": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 63,
+   "run": 10,
+   "left out: instructions": 53
+  },
+  "unwind": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 49,
+   "run": 16,
+   "left out: instructions": 33
+  },
+  "conversions": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 593,
+   "run": 59,
+   "left out: instructions": 534
+  },
+  "const": {
+   "modules": 402,
+   "modules run": 402,
+   "assertions": 300,
+   "left out: instructions": 144,
+   "run": 156
+  },
+  "bulk": {
+   "modules": 13,
+   "modules run": 8,
+   "modules left out": 5,
+   "assertions": 104,
+   "run": 43,
+   "left out: instructions": 40,
+   "left out: module": 21
+  },
+  "simd_address": {
+   "modules": 3,
+   "modules run": 3,
+   "assertions": 42,
+   "run": 41,
+   "left out: instructions": 1
+  },
+  "simd_load": {
+   "modules": 14,
+   "modules run": 14,
+   "assertions": 17,
+   "run": 5,
+   "left out: instructions": 12
+  },
+  "simd_store": {
+   "modules": 2,
+   "modules run": 2,
+   "assertions": 17,
+   "run": 17
+  },
+  "simd_bitwise": {
+   "modules": 2,
+   "modules run": 2,
+   "assertions": 139,
+   "left out: instructions": 115,
+   "run": 24
+  },
+  "simd_boolean": {
+   "modules": 2,
+   "modules run": 2,
+   "assertions": 259,
+   "run": 42,
+   "left out: instructions": 217
+  },
+  "simd_i8x16_cmp": {
+   "modules": 2,
+   "modules run": 2,
+   "assertions": 413,
+   "run": 160,
+   "left out: instructions": 253
+  },
+  "simd_const": {
+   "modules": 312,
+   "modules run": 311,
+   "assertions": 265,
+   "run": 243,
+   "left out: instructions": 17,
+   "modules left out": 1,
+   "left out: module": 5
+  },
+  "f64_cmp": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 2400,
+   "run": 800,
+   "left out: instructions": 1600
+  },
+  "f64": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 2500,
+   "left out: instructions": 2480,
+   "run": 20
+  },
+  "float_literals": {
+   "modules": 2,
+   "modules run": 1,
+   "assertions": 99,
+   "left out: instructions": 88,
+   "run": 10,
+   "modules left out": 1,
+   "left out: module": 1
+  },
+  "float_misc": {
+   "modules": 1,
+   "modules run": 1,
+   "assertions": 470,
+   "left out: instructions": 468,
+   "run": 2
+  }
+ },
+ "totals": {
+  "modules": 886,
+  "modules run": 872,
+  "assertions": 14804,
+  "run": 6595,
+  "left out: instructions": 7914,
+  "modules left out": 14,
+  "left out: module": 295
+ },
+ "passed": 6595,
+ "failed": 0,
+ "first_failures": [],
+ "verdict": "SPEC TESTS PASS"
+}

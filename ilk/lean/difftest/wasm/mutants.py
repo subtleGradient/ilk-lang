@@ -26,7 +26,7 @@ import compare  # noqa: E402
 SEM, NUM, DEC = "IlkLean/Wasm/Sem.lean", "IlkLean/Wasm/Num.lean", "IlkLean/Wasm/Decode.lean"
 # (name, file, the exact text, its replacement, phase): each a mistake a reader of the spec could make
 MUTANTS = [
-    ("shift count not taken modulo N", NUM, "| .shl => some (x <<< (y.toNat % w))", "| .shl => some (x <<< y.toNat)", 1),
+    ("i32 shift uses a 64-bit mask", NUM, "| .shl => some (x <<< (y.toNat % w))", "| .shl => some (x <<< (y.toNat % 64))", 1),
     ("shr_s shifts in zeros", NUM, "| .shrS => some (x.sshiftRight (y.toNat % w))", "| .shrS => some (x >>> (y.toNat % w))", 1),
     ("div_u by zero gives 0", NUM, "| .divU => if y = 0 then none", "| .divU => if y = 0 then some 0", 1),
     ("lt_s compares unsigned", NUM, "| .ltS => decide (x.toInt < y.toInt)", "| .ltS => decide (x.toNat < y.toNat)", 1),
@@ -69,8 +69,22 @@ MUTANTS = [
     ("negative i32.const read as 0", DEC, "(.i32Const (BitVec.ofInt 32 v))", "(.i32Const (BitVec.ofNat 32 v.toNat))", 1),
     ("LEB128's unused bits not checked", DEC, "if b.toNat < 128 then (if acc' < 2 ^ n then some (acc', bs) else none)",
      "if b.toNat < 128 then some (acc', bs)", 1),
+    ("signed lanes compared unsigned", NUM, "laneS x < laneS y", "x < y", 2),
+    ("true lane is one", NUM, "then 255 * 2 ^ (8 * i)", "then 1 * 2 ^ (8 * i)", 2),
+    ("bitmask reverses lanes", NUM, "then 2 ^ i else 0", "then 2 ^ (15 - i) else 0", 2),
+    ("float equality compares bits", NUM, "decide (f64Key a = f64Key b)", "decide (a = b)", 3),
+    ("trunc loses negative zero", NUM, "if f64Sign b then 2 ^ 63 else 0", "0", 3),
+    ("conversion traps at 2^63", NUM, "e ≥ 1087 then none", "e ≥ 1086 then none", 3),
 ]
 DECODER_ONLY = {"LEB128's unused bits not checked"}     # engines refuse such modules, so only decode parity can see it
+
+# Replay only the affected subjects after checking the entire unmutated corpus.
+SUBJECTS = """i32.shl i64.shr_s i64.div_u i32.lt_s i64.ge_u i32.gt_s i64.le_u
+i32.clz i32.ctz i32.popcnt i64.extend_i32_s i32.wrap_i64 i32.eqz i32.load8_u
+i32.store16 i32.load i32.load memory.copy memory.fill memory.grow memory.grow
+select br_table br_table loop if call i32.const global.set i32.const decoder
+i8x16.lt_s i8x16.eq i8x16.bitmask f64.eq f64.trunc i64.trunc_f64_u""".split()
+TARGET = dict(zip((m[0] for m in MUTANTS), SUBJECTS, strict=True))
 
 
 def lean_env():
@@ -89,22 +103,36 @@ def run_one(name, rel, old, new, out_dir):
         f.write_text(src.replace(old, new))
         b = subprocess.run(["lake", "build", "wasmdiff"], cwd=copy / "difftest", capture_output=True, text=True, env=lean_env())
         if b.returncode:
-            return {"mutant": name, "caught": True, "how": "does not build", "log": b.stdout[-400:]}
+            return {"mutant": name, "error": "does not build", "log": b.stdout[-400:]}
         exe = copy / "difftest/.lake/build/bin/wasmdiff"
         if name in DECODER_ONLY:
-            r = subprocess.run([sys.executable, str(HERE / "decode_parity.py"), "-n", "200000", "--wasmdiff", str(exe)],
-                               capture_output=True, text=True)
-            return {"mutant": name, "caught": r.returncode != 0, "how": "decode parity",
-                    "detail": r.stdout[-300:]}
+            import decode_parity
+            # local.get with a nonzero unused bit in the last byte of a u32.
+            body = "2080808080100b"
+            inp, out = Path(td) / "body", Path(td) / "decoded"
+            inp.write_text(body + "\n")
+            subprocess.run([str(exe), "--decode", str(inp), str(out)], check=True)
+            got = out.read_text().strip()
+            return {"mutant": name, "caught": decode_parity.expect(bytes.fromhex(body)) == "none" and got not in ("", "none"),
+                    "how": "decode parity", "body": body, "decoded": got}
         v = compare.Verdict()
         names = None
         for cp in sorted(Path(out_dir).glob("cases.*")):
             suf = cp.name.split(".", 1)[1]
             mo_path = Path(td) / f"lean.{suf}"
-            subprocess.run([str(exe), str(cp), str(mo_path)], check=True)
+            focused = Path(td) / "focused"
+            with focused.open("w") as out, cp.open() as src:
+                for line in src:
+                    if TARGET[name] in json.loads(line)["subjects"]:
+                        out.write(line)
+            subprocess.run([str(exe), str(focused), str(mo_path)], check=True)
             hs = [open(mo_path)] + [open(Path(out_dir) / f"{e}.{suf}") for e in ("wt", "v8", "sm", "jsc")]
             for line in open(cp):
                 t = json.loads(line)
+                if TARGET[name] not in t["subjects"]:
+                    for h in hs[1:]:
+                        h.readline()
+                    continue
                 got = [json.loads(h.readline()) for h in hs]
                 if names is None:
                     names = [g["engine"] for g in got[1:]]
@@ -114,7 +142,7 @@ def run_one(name, rel, old, new, out_dir):
                 v.module(t, got[0], got[1:], names)
         n = v.verdicts["model disagreement"]
         first = v.bad_model[0] if v.bad_model else None
-        return {"mutant": name, "caught": n > 0, "how": f"{n} cases differ", "first": first and {k: first[k] for k in ("why", "subjects")}}
+        return {"mutant": name, "caught": n > 0, "how": f"{n} cases differ", "first": first and {k: first[k] for k in ("id", "case", "why", "subjects")}}
 
 
 def main():
@@ -126,6 +154,17 @@ def main():
     ap.add_argument("--json")
     a = ap.parse_args()
     ms = [m for m in MUTANTS if not a.only or m[0] in a.only]
+    if not ms or (a.only and set(a.only) - {m[0] for m in ms}):
+        ap.error("unknown mutant")
+    # Run the original as well. Only a real disagreement counts; a broken build or
+    # a missing engine output must never give a mutant credit.
+    with tempfile.TemporaryDirectory() as td:
+        for cp in Path(a.out_dir).glob("cases.*"):
+            subprocess.run([str(LEAN / "difftest/.lake/build/bin/wasmdiff"), str(cp),
+                            str(Path(td) / cp.name.replace("cases.", "lean."))], check=True)
+        subprocess.run([sys.executable, str(HERE / "compare.py"), str(Path(a.out_dir) / "cases.*"),
+                        str(Path(td) / "lean.*"), *(str(Path(a.out_dir) / f"{e}.*") for e in ("wt", "v8", "sm", "jsc")),
+                        "--phase", "all", "--min-random", "1"], check=True)
     with ThreadPoolExecutor(a.jobs) as ex:
         res = list(ex.map(lambda m: run_one(m[0], m[1], m[2], m[3], a.out_dir), ms))
     for r in res:

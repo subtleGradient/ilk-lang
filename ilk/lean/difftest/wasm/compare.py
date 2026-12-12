@@ -113,7 +113,7 @@ def main():
     ap.add_argument("model")
     ap.add_argument("engines", nargs="+")
     ap.add_argument("--min-random", type=int, default=100000)
-    ap.add_argument("--phase", default="1")
+    ap.add_argument("--phase", choices=("1", "2", "3", "all"), default="1")
     ap.add_argument("--json")
     ap.add_argument("--partial", action="store_true")
     ap.add_argument("--wat", action="store_true", help="print the first disagreeing module's text")
@@ -139,16 +139,17 @@ def main():
                     broken = True
             if not broken:
                 v.module(t, mo, outs, names)
-    phases = {"1": gen.PHASE1, "2": gen.PHASE1 + gen.PHASE2, "3": gen.PHASE1 + gen.PHASE2 + gen.PHASE3}
-    want = phases.get(a.phase, gen.PHASE1)
+    phases = {"1": gen.PHASE1, "2": gen.PHASE2, "3": gen.PHASE3,
+              "all": gen.PHASE1 + gen.PHASE2 + gen.PHASE3}
+    want = phases[a.phase]
     short = {s: v.cover[s] for s in want if v.cover[s] < a.min_random}
     ok = (not v.bad_engines and not v.bad_model and not v.errors and not short and not v.verdicts["invalid"]
-          and not v.verdicts["out of fuel"] and shards)
+          and not v.verdicts["out of fuel"] and shards and names and len(set(names)) == 4)
     rep = {"engines": names, "cases": sum(n for k, n in v.verdicts.items() if "disagreement" not in k),
            "engine_comparisons": v.engine_cases, "verdicts": dict(v.verdicts), "errors": v.errors[:20],
            "short_coverage": short, "first_engine_disagreements": v.bad_engines[:10],
            "first_model_disagreements": v.bad_model[:10], "coverage": dict(sorted(v.cover.items())),
-           "verdict": "WASM DIFFTEST PARTIAL" if ok and a.partial else "WASM DIFFTEST PASS" if ok else "WASM DIFFTEST FAIL"}
+           "verdict": "WASM DIFFTEST PARTIAL" if ok and (a.partial or a.min_random < 100000) else "WASM DIFFTEST PASS" if ok else "WASM DIFFTEST FAIL"}
     print(json.dumps({k: x for k, x in rep.items() if k != "coverage"}, indent=1)[:8000])
     print(rep["verdict"])
     if a.json:

@@ -1,0 +1,27 @@
+{
+ "engines": [
+  "wasmtime 51.0.0",
+  "v8 node v26.13.0",
+  "spidermonkey",
+  "javascriptcore"
+ ],
+ "cases": 523554,
+ "engine_comparisons": 1570662,
+ "verdicts": {
+  "returned": 476000,
+  "trapped": 47554
+ },
+ "errors": [],
+ "short_coverage": {},
+ "first_engine_disagreements": [],
+ "first_model_disagreements": [],
+ "coverage": {
+  "f64.const": 100224,
+  "f64.eq": 108450,
+  "f64.lt": 108450,
+  "f64.reinterpret_i64": 517290,
+  "f64.trunc": 100130,
+  "i64.trunc_f64_u": 100130
+ },
+ "verdict": "WASM DIFFTEST PASS"
+}

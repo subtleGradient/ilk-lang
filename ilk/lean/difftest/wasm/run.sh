@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # run.sh: the WebAssembly differential test (README.md). On tosh: tools/ilk-remote tosh --detach -- ilk/lean/difftest/wasm/run.sh
-#   run.sh [--phase 1|2|3] [-n RANDOM] [--seed S] [--only SUBJECT...] [--partial]     WASM_JOBS=P shards (default 4)
+#   run.sh [--phase 1|2|3|all] [-n RANDOM] [--seed S] [--only SUBJECT...] [--partial]     WASM_JOBS=P shards (default 4)
 # Builds the model's runner (wasmdiff), generates the cases in P shards, runs each shard in V8 (node), SpiderMonkey (js),
 # JavaScriptCore (jsc), Wasmtime and the model, then compare.py gives the verdict; results/phase<P>.json keeps it.
 set -euo pipefail
@@ -35,8 +35,12 @@ run_shard() {
   "$WT" wasm/wasmtime_run.py "$OUT/cases.$i" "$OUT/wt.$i"
   .lake/build/bin/wasmdiff "$OUT/cases.$i" "$OUT/lean.$i"
 }
-for i in $(seq 0 $((P - 1))); do run_shard "$i" & done
-wait
+pids=()
+for i in $(seq 0 $((P - 1))); do run_shard "$i" & pids+=("$!"); done
+rc=0
+for pid in "${pids[@]}"; do wait "$pid" || rc=$?; done
+if ((rc)); then exit "$rc"; fi
+if ((N < 100000)); then PARTIAL=(--partial); fi
 python3 wasm/compare.py "$OUT/cases.*" "$OUT/lean.*" "$OUT/wt.*" "$OUT/v8.*" "$OUT/sm.*" "$OUT/jsc.*" \
-  --phase "$PHASE" --min-random "$N" --json "wasm/results/phase$PHASE${ONLY[@]:+-partial}.json" "${PARTIAL[@]}" \
+  --phase "$PHASE" --min-random "$N" --json "wasm/results/phase$PHASE${PARTIAL[@]:+-partial}${ONLY[@]:+-only}.json" "${PARTIAL[@]}" \
   ${ONLY[@]:+--partial}

@@ -48,14 +48,17 @@ verdict kind) enters only with a dated entry in [ADMISSIONS.md](ADMISSIONS.md), 
 trusted base and how it could let a false proof pass), **Cheaper alternative tried** (what, with the result),
 **Removal trigger** (when it comes back out). No person signs an admission. `subset.toml` `[authority]` assigns
 each kind to a procedure tier, defined in [ADMISSIONS.md](ADMISSIONS.md). **single** covers tactics, options,
-commands, and ISA instructions (an instruction also needs a passing diff test against hardware). **cross_review**
+commands, and ISA instructions (an instruction also needs a passing diff test against hardware;
+for WebAssembly, which has no hardware target, [four engines](difftest/wasm/README.md) stand in for it).
+**cross_review**
 covers imports, law helpers, and verdict kinds: the single tier plus a review by another model family and a retro
 check. **cross_review_attack** covers axioms, unforbidding anything, and trusted-base changes: cross_review plus a
 replayable attempt to prove `False` with the addition. `debug.skipKernelTC` is never admissible.
 
 **Trusted base.** A `proof` verdict is believed only as far as these: the Lean v4.34.0 kernel and `Init`'s
 definitions (`Nat`, `BitVec`, `UInt64`); the subset gate (static pass and axiom audit); the AArch64
-semantics in `lib`, diff-tested against hardware; the Linux system-call contract in `lib` (`IlkLean.Linux`, its
+semantics in `lib`, diff-tested against hardware; for WebAssembly, [the model and its assumptions](IlkLean/Wasm/README.md),
+including the assumption that engine consensus represents the spec; the Linux system-call contract in `lib` (`IlkLean.Linux`, its
 named assumptions K-…, and `IlkLean.Linux.Uring`'s U-…), for laws about programs that call the kernel; the decoder from words to instructions, diff-tested
 against an assembler/disassembler; the extractor that takes the cell's bytes from the built object and hashes
 them; the ratified law statements and law helpers (they define what is proved), and so the
