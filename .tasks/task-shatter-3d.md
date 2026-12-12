@@ -2,7 +2,7 @@
 id: task-shatter-3d
 level: low
 status: pending
-blocked_by: ["task-shatter-crosscheck", "task-shatter-record", "task-amtflow-no-fudge", "task-shatter-strict"]
+blocked_by: ["task-shatter-crosscheck", "task-shatter-record", "task-amtflow-no-fudge", "task-shatter-strict", "task-shatter-admission"]
 ---
 
 # The 3D compressible solver

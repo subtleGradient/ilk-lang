@@ -2,7 +2,7 @@
 id: task-shatter-engine
 level: medium
 status: pending
-blocked_by: ["task-shatter-channels", "task-shatter-baseline", "task-shatter-mesh", "task-shatter-contact", "task-shatter-crosscheck", "task-random-fracture", "task-shatter-3d", "task-amtflow-no-fudge"]
+blocked_by: ["task-shatter-channels", "task-shatter-baseline", "task-shatter-mesh", "task-shatter-contact", "task-shatter-crosscheck", "task-random-fracture", "task-shatter-3d", "task-amtflow-no-fudge", "task-shatter-admission"]
 ---
 
 # A medium that can flow, separate and meet again
