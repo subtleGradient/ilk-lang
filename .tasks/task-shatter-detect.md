@@ -1,7 +1,7 @@
 ---
 id: task-shatter-detect
 level: low
-status: in-progress
+status: pending
 blocked_by: ["task-shatter-collider-plan", "task-shatter-zoo"]
 ---
 
@@ -14,3 +14,5 @@ Require a 3D empty-volume witness and enclosure independent of section, threshol
 Done when known answers, random fields, adversarial replacements and two independent trackers give quantified false positives, misses and uncertainty under spatial, cadence and detector refinement. Never infer charge from helicity.
 
 2026-12-12: [D1a freeze](../proto/amtflow/DETECT3-FREEZE.md) and [failed planted panel](../proto/amtflow/DETECT3.md) on tosh. All grids bracketed a seam ball and rejected winding and ambiguous enclosures. Ten of 60 shape readings unresolved; both trackers falsely continued partial and invisible replacements on every grid. Censoring gaps lost all true links at lower cadence. Keep open for independently witnessed lineage, translation-stable topology and material/field integration under a fresh freeze. No physical promotion.
+
+2026-12-12: [D2 preregistration](../proto/amtflow/DETECT3-D2-FREEZE.md) and [scoped affine-column pass](../proto/amtflow/DETECT3-D2.md). At both grids A/B certified 64/80 and 80/80 true continuations, ruled out 64/64 replacements and abstained on all geometry-only or gapped pairs. The shared proof requires complete within-step material motion. Pending for general mesh lineage, D1a topology and outstanding field/event criteria. Planted only.
