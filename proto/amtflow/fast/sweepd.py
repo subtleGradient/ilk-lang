@@ -68,7 +68,7 @@ def run(a):
         n = procs_now(a.reserve, a.max_procs)
         procs_now.mine = n
         t0 = time.time()
-        res = lines.run_parallel(chunk["jobs"], procs=n, chunk=max(4, len(chunk["jobs"]) // n), T=chunk["T"], every=chunk["every"])
+        res = lines.run_parallel(chunk["jobs"], procs=n, chunk=4, T=chunk["T"], every=chunk["every"])
         for r in res:
             for k, v in list(r.items()):
                 if hasattr(v, "tolist"):

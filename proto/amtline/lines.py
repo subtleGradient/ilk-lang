@@ -20,6 +20,7 @@ import math
 import multiprocessing as mp
 import os
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -145,22 +146,31 @@ def run(jobs, T=100.0, every=0.25, tau0=None, maxsteps=1_500_000, tier=None, bat
 
 def _work(a):
     jobs, kw = a
-    return run(jobs, **kw)
+    t0 = time.process_time()
+    res = run(jobs, **kw)
+    cpu = time.process_time() - t0
+    return res, cpu
 
 
-def run_parallel(jobs, procs=None, chunk=16, **kw):
-    """the same over `procs` processes (default: every core, one numeric thread each); jobs are dealt in chunks sorted by grid and mode so
-    that a batch holds runs of one kind and length"""
+def run_parallel(jobs, procs=None, chunk=4, hints=None, return_cpu=False, **kw):
+    """the same over `procs` processes (default: every core, one numeric thread each). Jobs of one mode and grid are cut into groups of `chunk` (four: one SIMD
+    group) with similar expected lengths (`hints`: expected steps per job, e.g. from an earlier sweep; default N x T), and the groups are dealt longest first, so
+    that a run that cannot be shortened (a run is sequential) starts first and the short ones fill in around it"""
     procs = procs or os.cpu_count()
+    T = kw.get("T", 100.0)
+    h = hints or [j["N"] * j.get("T", T) for j in jobs]
     order = sorted(range(len(jobs)), key=lambda i: (jobs[i]["N"], jobs[i]["law"], jobs[i]["hold"], jobs[i].get("convected", ""), jobs[i].get("wall", ""),
-                                                    jobs[i].get("face", ""), bool(jobs[i].get("R"))))
+                                                    jobs[i].get("face", ""), bool(jobs[i].get("R")), -h[i]))
     chunks = [order[i:i + chunk] for i in range(0, len(order), chunk)]
-    out = [None] * len(jobs)
+    # a task is a few groups of one mode, so that lanes refill from runs of the same kind
+    chunks.sort(key=lambda c: -sum(h[i] for i in c))
+    out, cpu = [None] * len(jobs), 0.0
     with mp.get_context("spawn").Pool(procs) as pool:
-        for ids, res in zip(chunks, pool.imap(_work, [([jobs[i] for i in c], kw) for c in chunks])):
+        for ids, (res, c) in zip(chunks, pool.imap(_work, [([jobs[i] for i in c], kw) for c in chunks])):
+            cpu += c
             for i, r in zip(ids, res):
                 out[i] = r
-    return out
+    return (out, cpu) if return_cpu else out
 
 
 # ---- the compressible column (crun)
@@ -181,3 +191,42 @@ def call_crun(arrs, B, N, n0, R, modes, maxsteps, tier=None, state=None):
     _cell_c(tier)(rec.ctypes.data_as(ctypes.POINTER(ctypes.c_int32)), st.ctypes.data_as(ctypes.POINTER(ctypes.c_int32)), _f32(pcv), _f32(law), _f32(alp), _f32(cl), _f32(geo), _f32(ro), _f32(tm),
                   L(B), L(N), L(n0), L(R), *(L(m) for m in modes[:4]), L(modes[4]), L(0 if state is not None else 1), L(maxsteps))
     return rec.view(np.float64).reshape(B, R + 1, 24), st.view(np.float64).reshape(B, S)
+
+
+def s1_jobs(jobs, marks, N=None, maxsteps=10 ** 9, tier=None, batch=32):
+    """sweep1d.py's work() through the native column, rows only: for each S1 job (dicts as sweep1d.jobs() makes them) the records at `marks` (turns; 0 is added),
+    stopping where work() stops. Returns one dict per job: `rows` (list of dicts with the keys of core1d.Run.look() plus E_near, J_near and turn), `dead`
+    (None, 'blow-up', 'the cavity closed', 'spun down', 'books'), `steps`, and `tier`. Profiles and snapshots are not made here; call_crun(state=...) continues a run.
+    Jobs of one mode set are batched together."""
+    sys.path[:0] = [str(PROTO / "amtflow" / "shatter"), str(PROTO / "amtline.ilk")]
+    import hooks
+    core = hooks._core1d()
+    AXN = ("de", "tresca_k", "heal", "tr", "place", "mu")
+    PRIM = ["t", "a", "G", "u_wall", "rho_wall", "r_broken", "n_broken", "voids_inside", "J", "books", "lost", "lostq", "E_radial", "E_swirl", "E_internal", "E_elastic", "E_outer", "E_total", "E_near", "J_near"]
+    groups = {}
+    for i, j in enumerate(jobs):
+        L = j["law"]
+        key = (hooks.PRESS.index(L["press"]), hooks.LOAD.index(L["load"]), hooks.TEST.index(L["test"]), hooks.BROKEN.index(L["broken"]), int(bool(j.get("ideal"))), j.get("N", N or 600))
+        groups.setdefault(key, []).append(i)
+    out = [None] * len(jobs)
+    R = 1 + len(marks)
+    for key, idx in groups.items():
+        modes, n = key[:5], key[5]
+        for s0 in range(0, len(idx), batch):
+            part = idx[s0:s0 + batch]
+            jb = [jobs[i] for i in part]
+            B = len(jb)
+            pcv = np.array([j["law"]["pc"] for j in jb], np.float32)
+            law = np.array([[j["law"][a] for a in AXN] + [j["cq"]] for j in jb], np.float32)
+            alp = np.array([j["law"]["alpha"] for j in jb], np.float32)
+            clv = np.array([j["law"]["cl"] for j in jb], np.float32)
+            geo = np.array([[j["a0"], j["gf"]] for j in jb], np.float32)
+            ro = np.full(B, 1000.0, np.float32)
+            uw = [core.wall_speed(j["law"]["press"], j["law"]["pc"]) for j in jb]
+            tm = np.array([[0.0] + [m * 2 * math.pi * j["a0"] / u for m in marks] for j, u in zip(jb, uw)], np.float32)
+            rec, st = call_crun((pcv, law.ravel(), alp, clv, geo.ravel(), ro, tm.ravel()), B, n, 40 * n // 600, R, modes, maxsteps, tier)
+            for b, i in enumerate(part):
+                k = int(rec[b, R, 2])
+                rows = [dict(zip(PRIM, rec[b, r, :20].tolist()), turn=([0.0] + list(marks))[r]) for r in range(k)]
+                out[i] = dict(rows=rows, dead=[None, "blow-up", "the cavity closed", "spun down", "books", "step limit"][int(rec[b, R, 1])], steps=int(rec[b, R, 0]), tier=tier or bound_tier(), id=jobs[i].get("id"))
+    return out

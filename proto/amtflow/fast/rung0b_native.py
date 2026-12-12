@@ -20,10 +20,11 @@ if __name__ == "__main__":
     J = [j for j in rung0b.jobs() if re.search(rx, j["id"]) and j["id"] in old]
     print(len(J), "jobs of", len(old), "stored; procs", procs, "tier", lines.bound_tier(), flush=True)
     t0 = time.time()
-    res = lines.run_parallel(J, procs=procs, T=100.0, every=0.25, chunk=8)
+    res, cpu = lines.run_parallel(J, procs=procs, T=100.0, every=0.25, chunk=4, hints=[old[j['id']]['steps'] for j in J], return_cpu=True)
     wall = time.time() - t0
     steps = sum(r["steps"] for r in res)
-    print(f"native: {wall:.0f} s wall, {steps} run-steps, {steps / wall:.0f} run-steps/s; numpy spent {sum(old[j['id']]['wall_s'] for j in J) / 3600:.1f} core-hours on these (their wall on {procs} procs unknown)", flush=True)
+    npy = sum(old[j['id']]['wall_s'] for j in J)
+    print(f"native: {wall:.0f} s wall on {procs} processes; {cpu:.0f} CPU-seconds in all for {steps} run-steps ({cpu / steps * 1e6:.1f} us per run-step); numpy spent {npy:.0f} core-seconds ({npy / 3600:.1f} core-hours) on the same 668 runs: x{npy / cpu:.1f} in CPU time", flush=True)
     rows, same = [], 0
     for j, r in zip(J, res):
         o = old[j["id"]]
@@ -45,4 +46,4 @@ if __name__ == "__main__":
     print(f"{len(rows)} jobs: {sum(x['dev'] < 1e-6 for x in rows)} within 1e-6 of the stored series, {sum(x['dev'] < 1e-3 for x in rows)} within 1e-3; same class {same}; "
           f"different death or record count {sum(x['dead'][0] != x['dead'][1] or x['n'][0] != x['n'][1] for x in rows)}")
     (HERE / "receipts").mkdir(exist_ok=True)
-    (HERE / "receipts" / "native-0b.json").write_text(json.dumps(dict(wall_s=wall, procs=procs, run_steps=steps, tier=lines.bound_tier(), lib=lines.library_sha(), jobs=rows), indent=1, default=float) + "\n")
+    (HERE / "receipts" / "native-0b.json").write_text(json.dumps(dict(wall_s=wall, procs=procs, run_steps=steps, tier=lines.bound_tier(), lib=lines.library_sha(), jobs=rows, cpu_s=cpu, numpy_core_s=npy), indent=1, default=float) + "\n")
