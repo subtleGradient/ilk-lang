@@ -2733,7 +2733,7 @@
     "library": "42dae8025cfd7911bfd2733ba18df08bfbd0ac272416f27824c601a659ed5887",
     "subset": "db9d3a80e70d166f8283e457aea443233a183f3287e2edc6369dd63a5fc9bb21",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
    },
    "laws": {
     "worked_example": {
@@ -2748,7 +2748,7 @@
     "proof-footprint",
     "proof-functional"
    ],
-   "checked": "2026-12-12 10:10"
+   "checked": "2026-12-12 10:40"
   },
   "mayaz:bias/aarch64@proof": {
    "status": "pass",
@@ -2757,7 +2757,7 @@
     "library": "42dae8025cfd7911bfd2733ba18df08bfbd0ac272416f27824c601a659ed5887",
     "subset": "db9d3a80e70d166f8283e457aea443233a183f3287e2edc6369dd63a5fc9bb21",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
    },
    "laws": {
     "worked_example": {
@@ -2772,7 +2772,7 @@
     "proof-footprint",
     "proof-functional"
    ],
-   "checked": "2026-12-12 10:10"
+   "checked": "2026-12-12 10:41"
   },
   "hlike:h1s/c99@darwin-arm64": {
    "status": "pass",
@@ -7014,11 +7014,11 @@
   "tick:loop/aarch64@proof": {
    "status": "pass",
    "inputs": {
-    "text": "008a0de0dfeb29dff085b18a9d9d19b57f18f6a213e98f8e47ee0124180420f0",
+    "text": "b70fcc8d2dfd3faf546f4251cadf6116c03c5638c7a691d51841748a273bab33",
     "library": "42dae8025cfd7911bfd2733ba18df08bfbd0ac272416f27824c601a659ed5887",
     "subset": "db9d3a80e70d166f8283e457aea443233a183f3287e2edc6369dd63a5fc9bb21",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
-    "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
+    "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0"
    },
    "laws": {
     "ex_loop": {
@@ -7140,11 +7140,26 @@
     },
     "firstWait": {
      "about_cell": false
+    },
+    "parseProgress": {
+     "about_cell": true
+    },
+    "countProgress": {
+     "about_cell": true
+    },
+    "renderProgress": {
+     "about_cell": true
+    },
+    "prefixBases": {
+     "about_cell": false
+    },
+    "secondsAccess": {
+     "about_cell": false
     }
    },
    "law_label": "draft",
    "earns": [],
-   "checked": "2026-12-12 10:37"
+   "checked": "2026-12-12 10:45"
   },
   "tick:parse/aarch64@proof": {
    "status": "pass",

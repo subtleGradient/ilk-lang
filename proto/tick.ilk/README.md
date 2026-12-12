@@ -137,6 +137,13 @@ ISA bindings. Counting a completed call as one step does **not** prove a return 
 `controlStep` is a coarser projection: it forgets all data on these returns and after traps, retaining only PC+4.
 The data-independent control checks cover both conditional successors.
 
+The tier law's `-- @calls parse render slots` links the three cell proofs into the same Lean check.
+`completes` uses their first-return semantics at the embedded offsets. The local call preconditions are
+the argument layout, bounds on fd/read length or high water, and the loader's parser and renderer literals.
+For the stack check, SP must be at or above the arena end (`269496320`); use that end as the lower limit
+because all three cells are frameless and their buffers are below it. Deriving these conditions at every
+reachable BL is a separate [state induction](../../.tasks/task-tick-loop-state.md).
+
 `Wire` classifies the request bytes read before the connection's first send. At `e9dfe97` it used the final
 verdict, which forbade an already-sent header after a later byte made the connection `drop`. The checked
 `ex_late_byte` in [the trace law](laws/loop.ilk.lean) demonstrates that case. Later reads still affect close.

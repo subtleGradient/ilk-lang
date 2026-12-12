@@ -471,6 +471,156 @@ theorem entryWait (path : waitArgs) : firstWait := by
         simp only [room, idle, same]
         refine rfl
 
+theorem completeCall {s : State} {site target : Nat} {body : List (BitVec 32)}
+    {Q : State → List Access → Prop} {k : Nat} {t : State} {log : List Access}
+    (ret : Returns ⟨pcAt target, body, allowAll⟩ (callEntry s site target) k t log)
+    (move : internalStep (s.setPC (pcAt site)) t)
+    (abi : returnsAapcs64 (callEntry s site target).xn t.xn (callEntry s site target).dn t.dn
+      s.sp.toNat t.sp.toNat t.pc.toNat)
+    (post : Q t log) (ok : mapped log) : completes s site target body Q := by
+  refine ⟨⟨k, t, log, ret, move⟩, fun j u l h ↦ ?_⟩
+  have ⟨_, et, el⟩ := returns_unique ret h
+  cases et
+  cases el
+  refine ⟨ok, ret.2.2.1, BitVec.eq_of_toNat_eq abi.2.1, fun r lo hi ↦ ?_, post⟩
+  have eq := abi.2.2.1 r (by omega) (by omega)
+  have ne : BitVec.ofNat 5 r ≠ 30#5 := by
+    refine fun bad ↦ ?_
+    have e := congrArg BitVec.toNat bad
+    simp only [BitVec.toNat_ofNat, BitVec.reduceToNat] at e
+    omega
+  simp only [callEntry, State.xn, getX_set, ne, ↓reduceIte] at eq ⊢
+  refine eq
+
+theorem countProgress_proof : countProgress := by
+  refine fun s sp table out n ↦ ?_
+  have law : tick.slots.law_aarch64 := tick.slots.Proof.law_aarch64_proof
+  have pre : tick.slots.pre (s.xn 0).toNat (s.xn 1).toNat (s.xn 2).toNat := by
+    refine ⟨by omega, by omega, by omega⟩
+  have ht : (s.xn 0).toNat + 16 * (s.xn 2).toNat ≤ 269496320 := by omega
+  have ho : (s.xn 1).toNat + 4 ≤ 269496320 := by omega
+  have ⟨k, t, log, ret, frame, result, abi, _⟩ :=
+    law (pcAt 441) (callEntry s 284 441) 269496320 pre rfl
+      (by refine (by decide +kernel : 4 * 14 ≤ (pcAt 285 - pcAt 441).toNat))
+      ⟨Nat.zero_le _, sp⟩ (.inl ht) (.inl ho)
+      (Nat.le_trans ht (by decide +kernel)) (Nat.le_trans ho (by decide +kernel))
+  have fp : tick.slots.footprint (s.xn 0).toNat (s.xn 1).toNat (s.xn 2).toNat
+      (loaded log) (stored log) s.byteAt t.byteAt := frame
+  have fx : tick.slots.functional (s.xn 0).toNat (s.xn 1).toNat (s.xn 2).toNat s.wordAt t.wordAt := result
+  simp only [table, out] at fp fx
+  have fetchBL : fetch loopEnv (pcAt 284) = some 0x9400009d := by decide +kernel
+  refine completeCall ret (.inr ⟨0x9400009d, fetchBL, ⟨k, log, ret⟩⟩) abi ⟨fp, fx⟩
+    ⟨fun a h ↦ .inl ?_, fun a h ↦ ?_⟩
+  · have ⟨_, _⟩ := fp.1 a h
+    refine ⟨by omega, by omega⟩
+  · have ⟨_, _⟩ := fp.2.1 a h
+    refine ⟨by omega, by omega⟩
+
+theorem renderProgress_proof : renderProgress := by
+  refine fun s sp image out ↦ ?_
+  have law : tick.render.law_aarch64 := tick.render.Proof.law_aarch64_proof
+  have pre : tick.render.pre (s.xn 0).toNat 0x40079c := by
+    refine ⟨by omega, by omega, .inr (by omega)⟩
+  have ho : (s.xn 0).toNat + 48 ≤ 269496320 := by omega
+  have ⟨k, t, log, ret, frame, result, abi, _⟩ :=
+    law (pcAt 400) (callEntry s 289 400) 269496320 pre image rfl
+      (by refine (by decide +kernel : 4 * 41 ≤ (pcAt 290 - pcAt 400).toNat))
+      ⟨Nat.zero_le _, sp⟩ (.inl ho) (.inl (by decide +kernel))
+      (Nat.le_trans ho (by decide +kernel)) (by simp only [untagged]; decide +kernel)
+  have fp : tick.render.footprint (s.xn 0).toNat 0x40079c
+      (loaded log) (stored log) s.byteAt t.byteAt := frame
+  have fx : tick.render.functional (s.xn 0).toNat (s.xn 1).toNat (s.xn 2).toNat t.byteAt := result
+  simp only [out] at fp fx
+  have fetchBL : fetch loopEnv (pcAt 289) = some 0x9400006f := by decide +kernel
+  refine completeCall ret (.inr ⟨0x9400006f, fetchBL, ⟨k, log, ret⟩⟩) abi ⟨fp, fx⟩
+    ⟨fun a h ↦ .inr ?_, fun a h ↦ ?_⟩
+  · have ⟨_, _⟩ := fp.1 a h
+    refine ⟨by omega, by omega⟩
+  · have ⟨_, _⟩ := fp.2.1 a h
+    refine ⟨by omega, by omega⟩
+
+theorem parseProgress_proof : parseProgress := by
+  refine fun s fd sp image hf st v buf len ↦ ?_
+  have law : tick.parse.law_aarch64 := tick.parse.Proof.law_aarch64_proof
+  have pre : tick.parse.pre (s.xn 0).toNat (s.xn 1).toNat (s.xn 2).toNat (s.xn 3).toNat 0x400718 := by
+    refine ⟨by omega, by omega, by omega, by omega, .inl (by omega)⟩
+  have hs : (s.xn 0).toNat + 4 ≤ 269496320 := by omega
+  have hv : (s.xn 1).toNat + 4 ≤ 269496320 := by omega
+  have hb : (s.xn 2).toNat + (s.xn 3).toNat ≤ 269496320 := by omega
+  have ⟨k, t, log, ret, frame, result, abi, _⟩ :=
+    law (pcAt 327) (callEntry s 183 327) 269496320 pre image rfl
+      (by refine (by decide +kernel : 4 * 73 ≤ (pcAt 184 - pcAt 327).toNat))
+      ⟨Nat.zero_le _, sp⟩ (.inl hs) (.inl hv) (.inl hb) (.inl (by decide +kernel))
+      (Nat.le_trans hs (by decide +kernel)) (Nat.le_trans hv (by decide +kernel))
+      (Nat.le_trans hb (by decide +kernel)) (by simp only [untagged]; decide +kernel)
+  have fp : tick.parse.footprint (s.xn 0).toNat (s.xn 1).toNat (s.xn 2).toNat (s.xn 3).toNat
+      0x400718 (loaded log) (stored log) s.byteAt t.byteAt := frame
+  have fetchBL : fetch loopEnv (pcAt 183) = some 0x94000090 := by decide +kernel
+  refine completeCall ret (.inr ⟨0x94000090, fetchBL, ⟨k, log, ret⟩⟩) abi ⟨fp, result⟩
+    ⟨fun a h ↦ ?_, fun a h ↦ ?_⟩
+  · refine (fp.1 a h).elim (fun ha ↦ .inl ?_) (fun rest ↦ ?_)
+    · refine ⟨by omega, by omega⟩
+    · refine rest.elim (fun ha ↦ .inl ?_) (fun ha ↦ .inr ?_) <;> refine ⟨by omega, by omega⟩
+  · refine (fp.2.1 a h).elim (fun ha ↦ ?_) (fun ha ↦ ?_) <;> refine ⟨by omega, by omega⟩
+
+theorem bodyBases {s t : State} {d : BitVec 64} {body : List (BitVec 32)}
+    (h : bodyRun s t d body)
+    (keep : keepsX (body.map decode) 26 = true ∧ keepsX (body.map decode) 27 = true) :
+    t.getX 26 = s.getX 26 ∧ t.getX 27 = s.getX 27 := by
+  have ⟨_, _, _, hr, _⟩ := h
+  have h26 := run_keepsX (env := ⟨s.pc + d, body, allowAll⟩) (r := 26) (by omega) keep.1 hr
+  have h27 := run_keepsX (env := ⟨s.pc + d, body, allowAll⟩) (r := 27) (by omega) keep.2 hr
+  refine ⟨h26, h27⟩
+
+theorem internalBases {s t : State} (h : internalStep s t) :
+    t.getX 26 = s.getX 26 ∧ t.getX 27 = s.getX 27 := by
+  cases h with
+  | inl cpu =>
+    have ⟨a, ok⟩ := cpu
+    refine arenaBases_proof 1 s t (logOf a []) (run_succ_ok.mpr ⟨t, a, [], ok, rfl, rfl⟩)
+  | inr other =>
+    have ⟨w, _, b⟩ := other
+    simp only [boundary] at b
+    split at b
+    · refine bodyBases b (by decide +kernel)
+    · refine bodyBases b (by decide +kernel)
+    · refine bodyBases b (by decide +kernel)
+    · cases b; refine ⟨rfl, rfl⟩
+    · cases b
+
+theorem keepBases (ep : Nat) : ∀ n fs ws s tr t, prefixRun ep n fs ws s tr t →
+    t.getX 26 = s.getX 26 ∧ t.getX 27 = s.getX 27
+  | 0, _, _, _, _, _, h => by
+    have ⟨_, e⟩ := h
+    cases e
+    refine ⟨rfl, rfl⟩
+  | n + 1, fs, ws, s, tr, t, h => by
+    have ⟨u, move⟩ := h
+    cases move with
+    | inl cpu =>
+      have ⟨a, b⟩ := internalBases cpu.1
+      have ⟨c, d⟩ := keepBases ep n fs ws u tr t cpu.2
+      refine ⟨c.trans a, d.trans b⟩
+    | inr os =>
+      have ⟨ev, rest, _, hs, tail⟩ := os
+      have ⟨_, _, a, b⟩ := trapReturn_proof fs ws s ev u hs
+      have ⟨c, d⟩ := keepBases ep n _ _ u rest t tail
+      refine ⟨c.trans a, d.trans b⟩
+
+theorem prefixBases_proof : prefixBases := keepBases
+
+theorem secondsAccess_proof : secondsAccess := by
+  refine fun ep n fs ws s tr t base h pc ↦ ?_
+  have b := (keepBases ep n fs ws s tr t h).2.trans base
+  refine ⟨fun i hi ↦ ?_, (t.setX 1 (seconds t.mem (t.getX 27 + 1040))).next,
+    .inr ⟨0xf9420b61, ?_, rfl⟩, ?_, rfl, ?_⟩
+  · simp only [b, writable]
+    refine ⟨Nat.le_trans (by decide +kernel) (Nat.le_add_right _ _), ?_⟩
+    refine Nat.lt_of_lt_of_le (Nat.add_lt_add_left hi _) (by decide +kernel)
+  · simp only [pc]; decide +kernel
+  · simp only [pc_next, pc_setX, pc]; refine rfl
+  · simp only [b]; refine rfl
+
 -- Generated below by laws/loop_blocks.py.
 
 theorem entry137 : pcAt 137 = 0x40030c#64 := rfl

@@ -1,7 +1,7 @@
 ---
 id: task-tick-loop-state
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-tick-prove-cells"]
 ---
 
@@ -17,3 +17,17 @@ Handle the transient accepted fd, failed ADD, stale events and fd reuse. Show th
 serving snapshot before each tick, and `AtMostN 43000` for every prefix. Do not assume any of these invariants.
 
 Done when the subset and axiom gates check the induction and progress on the shipped ELF, with ledger evidence.
+
+## Evidence (2026-12-12, from `03014f6`)
+
+- [Proof driver](../ilk/prove.py): `-- @calls` in the tier law links same-tier leaf sources. Their code,
+  laws and proofs enter the generated text hash; Lean rechecks them and audits the caller transitively.
+  The driver hash changes all ten proof identities. Six native check versions match `03014f6`.
+- [Loop binding](../proto/tick.ilk/laws/loop.aarch64.ilk.lean) and [proofs](../proto/tick.ilk/impl/aarch64/loop.ilk.lean):
+  `parseProgress`, `countProgress`, `renderProgress` on cake, subset and axiom gates. BL sites 183, 284 and 289
+  fetch the expected words and enter 327, 441 and 400. Given local ABI arguments, literal contents and SP above
+  the arena, prove a first return exists, and via `returns_unique` every first return has mapped reads and writes,
+  the cell's functional result and frame, PC+4, restored SP and x19–28. No return hypothesis for existence.
+  `prefixBases` proves x26/x27 preserved by induction over `prefixRun` even without the local ABI hypotheses.
+  `secondsAccess` checks the eight bytes of word 286 and exhibits its step. No new ISA or Linux semantics.
+  The loader/stack separation is explicit in the [preconditions](../proto/tick.ilk/README.md#post-setup-proof-boundary-2026-12-12).

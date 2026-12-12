@@ -707,6 +707,33 @@ class ProveGate(unittest.TestCase):
 class ProveFiles(unittest.TestCase):
     """The parts of `ilk prove` that need no Lean."""
 
+    def test_leaf_call_is_checked_and_part_of_caller_identity(self):
+        import prove
+        import labels
+        with tempfile.TemporaryDirectory() as d:
+            pkg = Path(d) / "link.ilk"
+            tier = pkg / "impl/aarch64"
+            tier.mkdir(parents=True)
+            (pkg / "laws").mkdir()
+            for col in ("caller", "leaf"):
+                (pkg / f"laws/{col}.ilk.lean").write_text("def ok : Prop := True\n")
+                (tier / f"{col}.ilk.lean").write_text("theorem ok_proof : ok := True.intro\n")
+            binding = pkg / "laws/leaf.aarch64.ilk.lean"
+            binding.write_text("def input := 1\n")
+            (pkg / "laws/caller.aarch64.ilk.lean").write_text("-- @calls leaf\n")
+            args = pkg, "caller", "aarch64", tier / "caller.ilk.lean"
+            before = labels.proof_inputs(*args)
+            self.assertIsNotNone(before)
+            for src in (tier / "leaf.ilk.lean", binding, pkg / "laws/leaf.ilk.lean"):
+                self.assertIn(src, prove.proof_sources(*args))
+                src.write_text(src.read_text() + "-- changed\n")
+                after = labels.proof_inputs(*args)
+                self.assertNotEqual(before[0]["text"], after[0]["text"])
+                before = after
+            binding.write_text("-- @calls caller\n")
+            with self.assertRaisesRegex(ValueError, "not a leaf"):
+                prove.generate(*args)
+
     def test_proof_discovery_and_col_filter(self):
         import prove
         with tempfile.TemporaryDirectory() as d:
