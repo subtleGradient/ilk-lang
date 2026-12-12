@@ -59,7 +59,7 @@ import tomllib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VAL = {0x7F: "i32", 0x7E: "i64", 0x7D: "f32", 0x7C: "f64", 0x70: "funcref", 0x6F: "externref"}
+VAL = {0x7F: "i32", 0x7E: "i64", 0x7D: "f32", 0x7C: "f64", 0x7B: "v128", 0x70: "funcref", 0x6F: "externref"}
 VALB = {v: k for k, v in VAL.items()}
 NUM = {"i32", "i64", "f32", "f64"}
 SEC = {0: "custom", 1: "type", 2: "import", 3: "func", 4: "table", 5: "memory", 6: "global", 7: "export", 8: "start",
@@ -69,7 +69,8 @@ ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 10, 11]        # the binary order of the
 KIND = {0: "func", 1: "table", 2: "memory", 3: "global"}
 KINDB = {v: k for k, v in KIND.items()}
 HT = {0x70: "func", 0x6F: "extern"}
-NATURAL = {"m0": 0, "m1": 1, "m2": 2, "m3": 3}
+NATURAL = {"m0": 0, "m1": 1, "m2": 2, "m3": 3, "m4": 4}
+PREFIXES = (0xFC, 0xFD)                  # a prefixed opcode is the prefix and an unsigned LEB128 sub-opcode below 0x100
 CHUNK = 80
 MAGIC = b"\0asm\1\0\0\0"
 
@@ -91,12 +92,12 @@ class Op:
         self.code, self.name, self.imm, self.cls = code, name, imm, cls
 
     def prefix(self) -> bytes:
-        return bytes([self.code]) if self.code < 0x100 else b"\xfc" + uleb(self.code & 0xFF)
+        return bytes([self.code]) if self.code < 0x100 else bytes([self.code >> 8]) + uleb(self.code & 0xFF)
 
 
 @functools.cache
 def table():
-    """(by code, by name, the TOML). A code is the byte, or 0xfc00 | sub-opcode."""
+    """(by code, by name, the TOML). A code is the byte, or prefix << 8 | sub-opcode (0xfc0a, 0xfd23)."""
     d = tomllib.loads((HERE / "wasm.toml").read_text(encoding="utf-8"))
     by_code, by_name = {}, {}
     for row in d["ops"].strip().splitlines():
@@ -248,6 +249,8 @@ def read_imm(r: R, op: Op):
         return (struct.unpack("<I", r.take(4))[0],)
     if k == "f64":
         return (struct.unpack("<Q", r.take(8))[0],)
+    if k == "v16":
+        return (bytes(r.take(16)),)
     if k == "ht":
         x = r.byte()
         if x not in HT:
@@ -294,6 +297,8 @@ def enc_imm(op: Op, imm) -> bytes:
         return struct.pack("<I", imm[0])
     if k == "f64":
         return struct.pack("<Q", imm[0])
+    if k == "v16":
+        return imm[0]
     if k == "ht":
         return bytes([imm[0]])
     if k == "dm":
@@ -312,9 +317,9 @@ def read_ins(r: R) -> Ins:
     by_code = table()[0]
     at = r.p
     c = r.byte()
-    if c == 0xFC:
+    if c in PREFIXES:
         sub = r.u()
-        c = 0xFC00 | sub if sub < 0x100 else -1
+        c = c << 8 | sub if sub < 0x100 else -1
     op = by_code.get(c)
     if op is None:
         raise Bad(f"opcode {r.b[at:r.p].hex(' ')} is not in the table (ilk/mc/wasm.toml)", at)
@@ -821,6 +826,8 @@ def ins_text(ins: Ins, types, lab=lambda d: str(d)) -> str:
         return f"{n} {fnum(imm[0], 32)}"
     if k == "f64":
         return f"{n} {fnum(imm[0], 64)}"
+    if k == "v16":
+        return n + " i32x4" + "".join(f" 0x{w:08x}" for w in struct.unpack("<4I", imm[0]))
     if k == "ht":
         return f"{n} {HT[imm[0]]}"
     if k == "et":
@@ -1723,6 +1730,18 @@ class Reader:
             return (_float(atom(), line, 32),)
         if k == "f64":
             return (_float(atom(), line, 64),)
+        if k == "v16":
+            shape = atom()
+            lanes = {"i8x16": (16, 8), "i16x8": (8, 16), "i32x4": (4, 32), "i64x2": (2, 64)}.get(shape)
+            if lanes is None:
+                raise Bad(f"`v128.const {shape}`: write the lanes as i8x16, i16x8, i32x4 or i64x2 integers", line)
+            n_, w = lanes
+            vals = []
+            for _ in range(n_):
+                t = atom()
+                v = _int(t, line, w, signed=t.startswith("-"))
+                vals.append(v & ((1 << w) - 1))
+            return (b"".join(v.to_bytes(w // 8, "little") for v in vals),)
         if k == "ht":
             t = atom()
             if t not in ("func", "extern"):

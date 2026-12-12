@@ -12,6 +12,7 @@
 // Encoders:  react      renderToReadableStream (react-server-dom-webpack/server.edge), the stream read to its end
 //            wasm       js/flight.mjs `chunks(value, 16384)`: the arena built in JS, then the module, 16 KiB pieces
 //            wasm-arena the module alone on a prebuilt arena (`encodeArena`): what the machine code costs by itself
+// FLIGHT_WASM_FILE=PATH runs another module (an A/B of one change: ref/wasm/ab/).
 import {spawnSync} from 'node:child_process';
 import {readFileSync, writeFileSync, statSync} from 'node:fs';
 import {gzipSync, brotliCompressSync} from 'node:zlib';
@@ -102,7 +103,7 @@ function countValues(v) {
 async function encoders() {
   const req = createRequire(new URL('../react/package.json', import.meta.url));
   const server = await import(req.resolve('react-server-dom-webpack/server.edge'));
-  const enc = await load();
+  const enc = await load(process.env.FLIGHT_WASM_FILE ? new URL(process.env.FLIGHT_WASM_FILE, `file://${process.cwd()}/`) : undefined);
   return {
     async react(value, onFirst) {
       const s = server.renderToReadableStream(value, {}, {onError: (e) => { throw e; }});

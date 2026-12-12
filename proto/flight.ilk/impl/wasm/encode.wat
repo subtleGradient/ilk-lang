@@ -238,12 +238,40 @@
       (br_if $d (local.get $v)))
     (local.get $end))
 
-  ;; A text row: at least 1024 UTF-16 units and no lone surrogate (ED A0..BF). Under 1024 bytes it is under 1024 units,
-  ;; and from 3072 bytes on it is at least 1024 units, so the units are counted only in between.
+;; A text row: at least 1024 UTF-16 units and no lone surrogate (ED A0..BF). Under 1024 bytes it is under 1024 units,
+  ;; and from 3072 bytes on it is at least 1024 units, so the units are counted only in between. 16 bytes at a time: a
+  ;; block without ED holds no lone surrogate, and its units are its bytes that do not continue a sequence (as i8, not
+  ;; below -64) plus one more for each 4-byte lead (F0 and up). A block with an ED is looked at byte by byte.
   (func $textrow (param $src i32) (param $len i32) (result i32)
-    (local $i i32) (local $c i32) (local $units i32) (local $count i32)
+    (local $i i32) (local $c i32) (local $units i32) (local $count i32) (local $v v128) (local $j i32)
     (if (i32.lt_u (local.get $len) (i32.const 1024)) (then (return (i32.const 0))))
     (local.set $count (i32.lt_u (local.get $len) (i32.const 3072)))
+    (block $blocks
+      (loop $b16
+        (br_if $blocks (i32.gt_u (i32.add (local.get $i) (i32.const 16)) (local.get $len)))
+        (local.set $v (v128.load (i32.add (local.get $src) (local.get $i))))
+        (if (v128.any_true (i8x16.eq (local.get $v) (v128.const i32x4 0xedededed 0xedededed 0xedededed 0xedededed)))
+          (then
+            (local.set $j (local.get $i))
+            (loop $ed
+              (if (i32.eq (i32.load8_u (i32.add (local.get $src) (local.get $j))) (i32.const 0xed))
+                (then
+                  (if (i32.lt_u (i32.add (local.get $j) (i32.const 1)) (local.get $len))
+                    (then
+                      (if (i32.ge_u (i32.load8_u offset=1 (i32.add (local.get $src) (local.get $j))) (i32.const 0xa0))
+                        (then (return (i32.const 0))))))))
+              (local.set $j (i32.add (local.get $j) (i32.const 1)))
+              (br_if $ed (i32.lt_u (local.get $j) (i32.add (local.get $i) (i32.const 16)))))))
+        (if (local.get $count)
+          (then
+            (local.set $units
+              (i32.add (local.get $units)
+                (i32.add
+                  (i32.sub (i32.const 16)
+                           (i32.popcnt (i8x16.bitmask (i8x16.lt_s (local.get $v) (v128.const i32x4 0xc0c0c0c0 0xc0c0c0c0 0xc0c0c0c0 0xc0c0c0c0)))))
+                  (i32.popcnt (i8x16.bitmask (i8x16.ge_u (local.get $v) (v128.const i32x4 0xf0f0f0f0 0xf0f0f0f0 0xf0f0f0f0 0xf0f0f0f0)))))))))
+        (local.set $i (i32.add (local.get $i) (i32.const 16)))
+        (br $b16)))
     (block $end
       (loop $b
         (br_if $end (i32.ge_u (local.get $i) (local.get $len)))
@@ -261,14 +289,34 @@
         (br $b)))
     (i32.or (i32.eqz (local.get $count)) (i32.ge_u (local.get $units) (i32.const 1024))))
 
-  ;; JSON.stringify's quoting of WTF-8 bytes, with `$` after the opening quote when $dollar is 1
+  ;; JSON.stringify's quoting of WTF-8 bytes, with `$` after the opening quote when $dollar is 1. While 16 bytes are
+  ;; left, they are stored as a block, and the output moves past those that need no escape (all 16, or up to the first
+  ;; that does: below 0x20, ", \, or ED); the room was made for 6 per byte, so the block's extra bytes are overwritten.
   (func $quote (param $pos i32) (param $src i32) (param $len i32) (param $dollar i32) (result i32)
-    (local $end i32) (local $c i32) (local $e i32) (local $cp i32)
+    (local $end i32) (local $c i32) (local $e i32) (local $cp i32) (local $v v128) (local $m i32)
     (i32.store16 (local.get $pos) (i32.const 0x2422))
     (local.set $pos (i32.add (i32.add (local.get $pos) (i32.const 1)) (local.get $dollar)))
     (local.set $end (i32.add (local.get $src) (local.get $len)))
     (block $done
       (loop $b
+        (if (i32.ge_s (i32.sub (local.get $end) (local.get $src)) (i32.const 16))
+          (then
+            (local.set $v (v128.load (local.get $src)))
+            (v128.store (local.get $pos) (local.get $v))
+            (local.set $m (i8x16.bitmask
+                            (v128.or
+                              (v128.or (i8x16.lt_u (local.get $v) (v128.const i32x4 0x20202020 0x20202020 0x20202020 0x20202020))
+                                       (i8x16.eq (local.get $v) (v128.const i32x4 0x22222222 0x22222222 0x22222222 0x22222222)))
+                              (v128.or (i8x16.eq (local.get $v) (v128.const i32x4 0x5c5c5c5c 0x5c5c5c5c 0x5c5c5c5c 0x5c5c5c5c))
+                                       (i8x16.eq (local.get $v) (v128.const i32x4 0xedededed 0xedededed 0xedededed 0xedededed))))))
+            (if (i32.eqz (local.get $m))
+              (then
+                (local.set $pos (i32.add (local.get $pos) (i32.const 16)))
+                (local.set $src (i32.add (local.get $src) (i32.const 16)))
+                (br $b)))
+            (local.set $m (i32.ctz (local.get $m)))
+            (local.set $pos (i32.add (local.get $pos) (local.get $m)))
+            (local.set $src (i32.add (local.get $src) (local.get $m)))))
         (br_if $done (i32.ge_u (local.get $src) (local.get $end)))
         (local.set $c (i32.load8_u (local.get $src)))
         (local.set $e (select (i32.load8_u offset=384 (local.get $c)) (i32.const 0) (i32.lt_u (local.get $c) (i32.const 128))))
