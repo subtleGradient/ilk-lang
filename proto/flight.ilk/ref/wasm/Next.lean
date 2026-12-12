@@ -5,7 +5,7 @@ def ensure : Func :=
   ⟨[.i32, .i64], [], [.i64, .i64], (decodeBody ensureBytes).getD []⟩
 
 -- A positive equality witness avoids relying on an unchecked fast decoder.
--- Only instructions of next and start are needed; unsupported pairs fail closed.
+-- Only instructions of the checked paths are needed; unsupported pairs fail closed.
 def same : (x y : Instr) → Option (PLift (x = y))
   | .block .empty x, .block .empty y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .loop .empty, .loop .empty => some ⟨rfl⟩
@@ -27,6 +27,8 @@ def same : (x y : Instr) → Option (PLift (x = y))
   | .load .i32 x, .load .i32 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .load .i32_8u x, .load .i32_8u y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .load .i64 x, .load .i64 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
+  | .load .v128 x, .load .v128 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
+  | .store .v128 x, .store .v128 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .store .i32 x, .store .i32 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .store .i32_8 x, .store .i32_8 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .store .i32_16 x, .store .i32_16 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
@@ -45,6 +47,7 @@ def same : (x y : Instr) → Option (PLift (x = y))
   | .iRel .w32 .ne, .iRel .w32 .ne => some ⟨rfl⟩
   | .iRel .w64 .ne, .iRel .w64 .ne => some ⟨rfl⟩
   | .iRel .w32 .geU, .iRel .w32 .geU => some ⟨rfl⟩
+  | .iRel .w32 .geS, .iRel .w32 .geS => some ⟨rfl⟩
   | .iRel .w32 .ltU, .iRel .w32 .ltU => some ⟨rfl⟩
   | .i64ExtendI32 false, .i64ExtendI32 false => some ⟨rfl⟩
   | _, _ => none
