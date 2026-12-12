@@ -42,5 +42,3 @@ Blocker ID: `task-needs-attention-2026-12-11`
 - [ ] `task-flight-a64`: **cake is offline** (tailnet: last seen about 22:00 on 2026-12-11; ssh times out). The flight cells' `ilk check`, their bounded
   runs and the cake column of the speed table wait for it; everything else ran (conform under qemu on tosh and natively on renegade, speed on
   renegade). Say "cake is up" and the lane runs `tools/ilk-remote cake -- ilk check proto/flight.ilk`, then writes the bounded harnesses and runs them.
-- [ ] `task-flight-remote-demo` (queued, not started): which "tailcat" did you mean? Read as **Tailscale** (the tailnet the hosts share) unless you
-  say otherwise. The task file has the plan; it waits on promises/async iterables in the encoder and on the WebAssembly build.
