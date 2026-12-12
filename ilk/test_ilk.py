@@ -95,6 +95,14 @@ class Identity(unittest.TestCase):
         self.assertEqual(unit, self.unit0, why)
         self.assertEqual(cells, self.cells0, why)
 
+    def test_wasm_module_beside_native_cell(self):
+        self.pkg.write("wasm/leaf.wat", "(module)")
+        self.pkg.write("wasm/leaf.ilk.wasm.htm", "<ilk-mc></ilk-mc>")
+        prog = self.pkg.prog()
+        self.assertEqual(self.pkg.errors, [])
+        self.assertNotIn("wasm", prog.tiers)
+        self.assertEqual(ilk.cell_hash(prog, prog.col("leaf"), "c99"), self.cells0["leaf"])
+
     def assertUnitChanged(self, why):
         unit, _ = self.identities()
         self.assertNotEqual(unit, self.unit0, why)

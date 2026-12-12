@@ -1,5 +1,6 @@
 /*
- * The native half of the AArch64 differential test (macOS on AArch64; run on cake). See README.md.
+ * The native half of the AArch64 differential test (macOS on AArch64: cake; or Linux on AArch64: renegade, built
+ * static on another AArch64 Linux host, since renegade has no compiler). See README.md.
  *
  * For each admitted encoding (the ids and masks in ../test/encodings.txt) it generates cases: a random
  * instruction word of that encoding plus a random pre-state. It runs the single instruction natively and
@@ -28,8 +29,13 @@
  * raises SIGBUS before it does anything, the handler captures the unchanged state, the record is flagged (mode bit 1).
  */
 #define _DARWIN_C_SOURCE 1
+#define _GNU_SOURCE 1
+#ifdef __APPLE__
 #include <libkern/OSCacheControl.h>
 #include <pthread.h>
+#else
+#include <ucontext.h>
+#endif
 #include <signal.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -83,6 +89,20 @@ static uint64_t g_x18;
 enum { PAGE_WORDS = 4096, SLOT = 2048, BR_K = 1024, LIT = 12 };
 #define BRK 0xD4200000u /* brk #0 */
 
+/* The two hosts differ in three places only: how a page of code is made writable and then run (macOS: MAP_JIT and a
+   per-thread switch; Linux: one read-write-execute mapping), how the instruction cache is flushed, and the layout
+   of the signal context (on_fault). On Linux x18 is an ordinary temporary, so compiled code may change it between
+   two cases: a64_run stores the live x18 in ctx->tp on entry, and that is the case's x18 (exec_native). */
+#ifdef __APPLE__
+#define JIT_FLAGS (MAP_PRIVATE | MAP_ANON | MAP_JIT)
+#define jit_writable(on) pthread_jit_write_protect_np(!(on))
+#define jit_flush(p, n) sys_icache_invalidate((p), (n))
+#else
+#define JIT_FLAGS (MAP_PRIVATE | MAP_ANONYMOUS)
+#define jit_writable(on) ((void)0)
+#define jit_flush(p, n) __builtin___clear_cache((char *)(p), (char *)(p) + (n))
+#endif
+
 /* ------------------------------------------------------------------------------------------ the JIT page */
 
 static uint32_t b_to(uint32_t from, uint32_t to, uint32_t op) { return op | (((uint32_t)(to - from)) & 0x3ffffff); }
@@ -91,18 +111,18 @@ static void jit_init(void) {
   /* The page sits in the middle of an address range reserved for it (PROT_NONE costs nothing), so that a far
      branch target 128 MiB either side lies inside memory this program owns and may map over. */
   uint64_t span = 272ull << 20;
-  char *res = mmap(NULL, span, PROT_NONE, MAP_PRIVATE | MAP_ANON | MAP_NORESERVE, -1, 0);
+  char *res = mmap(NULL, span, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
   if (res == MAP_FAILED) { perror("mmap reserve"); exit(2); }
   void *mid = (void *)(((uint64_t)res + span / 2) & ~16383ull);
   munmap(res, span); /* MAP_JIT cannot be MAP_FIXED: free the range and map at the address as a hint */
-  jit = mmap(mid, PAGE_WORDS * 4, PROT_READ | PROT_WRITE | PROT_EXEC, MAP_PRIVATE | MAP_ANON | MAP_JIT, -1, 0);
+  jit = mmap(mid, PAGE_WORDS * 4, PROT_READ | PROT_WRITE | PROT_EXEC, JIT_FLAGS, -1, 0);
   if (jit != mid) { perror("mmap MAP_JIT"); exit(2); }
-  pthread_jit_write_protect_np(0);
+  jit_writable(1);
   for (int i = 0; i < PAGE_WORDS; i++) jit[i] = BRK;
   jit[0] = 0x58000000 | (LIT << 5);             /* ldr x0, [literal at word LIT]: the case's x0 */
   jit[1] = b_to(1, SLOT, 0x14000000);           /* b slot */
-  pthread_jit_write_protect_np(1);
-  sys_icache_invalidate(jit, PAGE_WORDS * 4);
+  jit_writable(0);
+  jit_flush(jit, PAGE_WORDS * 4);
 }
 
 /* Far branch targets. A taken B or B.cond reaches PC + 4 * offset with offsets up to +-2^25 (B) and +-2^18
@@ -115,12 +135,12 @@ static void far_init(void) {
   for (int k = 0; k < 16; k++) {
     int off = k < 8 ? far19[k] : far26[k - 8];
     uint64_t t = a + 4 * (int64_t)off, page = t & ~16383ull;
-    void *p = mmap((void *)page, 16384, PROT_READ | PROT_WRITE | PROT_EXEC, MAP_PRIVATE | MAP_ANON | MAP_JIT, -1, 0);
+    void *p = mmap((void *)page, 16384, PROT_READ | PROT_WRITE | PROT_EXEC, JIT_FLAGS, -1, 0);
     if (p != (void *)page) { fprintf(stderr, "a64native: no page at %llx for far branch offset %d\n", (unsigned long long)page, off); exit(2); }
-    pthread_jit_write_protect_np(0);
+    jit_writable(1);
     for (int i = 0; i < 4096; i++) ((uint32_t *)p)[i] = BRK;
-    pthread_jit_write_protect_np(1);
-    sys_icache_invalidate(p, 16384);
+    jit_writable(0);
+    jit_flush(p, 16384);
   }
 }
 
@@ -182,7 +202,8 @@ static uint32_t rv32(Rng *r, int edge) {
 enum Kind {
   K_ADDIMM, K_SUBSIMMW, K_UBFM, K_ANDIMM, K_ADDEXT, K_SUBEXT, K_ADDSH, K_SUBSSH, K_ORRSH, K_MOVZ32, K_MOVZ64,
   K_MOVN32, K_MADD, K_CSINVW, K_BCOND, K_B, K_RET, K_LDRW, K_STRW, K_DUP, K_MOVI, K_INS, K_ORRV, K_ANDV, K_BICV,
-  K_LD1, K_ST1, K_CMEQZ, K_CMGEZ, K_CMEQ, K_CMGE, K_SUBV, K_ADDV, K_ABS, K_FMUL, K_LD1X4, K_LD1X4P, K_ST1X4P
+  K_LD1, K_ST1, K_CMEQZ, K_CMGEZ, K_CMEQ, K_CMGE, K_SUBV, K_ADDV, K_ABS, K_FMUL, K_LD1X4, K_LD1X4P, K_ST1X4P,
+  K_ADR, K_UDIV, K_MSUB, K_LDRB, K_STRB
 };
 /* gpr: which of the fields are general-purpose register numbers (so they must avoid x18) */
 enum { D = 1, N = 2, M = 4, A = 8 };
@@ -203,7 +224,23 @@ static const Meta metas[] = {
   {"SUB_asimdsame_only", K_SUBV, 0}, {"ADD_asimdsame_only", K_ADDV, 0}, {"ABS_asimdmisc_R", K_ABS, 0},
   {"FMUL_asimdsame_only", K_FMUL, 0}, {"LD1_asisdlse_R4_4v", K_LD1X4, N}, {"LD1_asisdlsep_I4_i4", K_LD1X4P, N},
   {"ST1_asisdlsep_I4_i4", K_ST1X4P, N},
+  {"ADR_only_pcreladdr", K_ADR, D}, {"UDIV_64_dp_2src", K_UDIV, D | N | M}, {"MSUB_64A_dp_3src", K_MSUB, D | N | M | A},
+  {"LDRB_32BL_ldst_regoff", K_LDRB, D | N | M}, {"STRB_32BL_ldst_regoff", K_STRB, D | N | M},
 };
+
+/* UDIV's edge operands: every ordered pair is run as (dividend, divisor). Zero as a divisor, the largest dividend
+   by one, the sign boundaries (a signed divide differs there), powers of two and their neighbours, and pairs whose
+   quotient is 0, 1 or just under a power of two. */
+static const uint64_t divpool[] = {
+  0, 1, 2, 3, 7, 10, 0xff, 0x100, 0xffffffffull, 0x100000000ull, 0x100000001ull, 0x7fffffffffffffffull,
+  0x8000000000000000ull, 0x8000000000000001ull, 0xfffffffffffffffeull, 0xffffffffffffffffull, 9999999999ull,
+  10000000000ull, 0x123456789abcdef0ull, 0xfedcba9876543210ull,
+};
+enum { NDIV = (int)(sizeof divpool / sizeof divpool[0]) };
+/* ADR's 21-bit immediates for the edge set: both ends, both sides of zero and of the sign bit, single bits. */
+static const int adrlist[32] = {0, 1, 2, 3, 4, -1, -2, -3, -4, 1048575, -1048576, 1048574, -1048575, 524288, -524288,
+                                524287, -524289, 4096, -4096, 4095, -4097, 65536, -65536, 255, 256, -255, -256,
+                                0x55555, -0x55556, 0xaaaab - 0x100000, 0x74, 0x114};
 
 /* ------------------------------------------------------------------------------------------ float32 operands */
 
@@ -306,7 +343,10 @@ static void edge_size(enum Kind k, uint64_t *ne, uint64_t *reps) {
   case K_ADDSH: case K_SUBSSH: case K_ORRSH: *ne = 64; *reps = 16; break;
   case K_MOVZ32: case K_MOVN32: *ne = 32; *reps = 8; break;
   case K_MOVZ64: *ne = 64; *reps = 4; break;
-  case K_MADD: *ne = 1; *reps = 4096; break;
+  case K_MADD: case K_MSUB: *ne = 1; *reps = 4096; break;
+  case K_ADR: *ne = 32; *reps = 64; break;
+  case K_UDIV: *ne = NDIV * NDIV; *reps = 8; break;
+  case K_LDRB: case K_STRB: *ne = 256; *reps = 8; break;
   case K_CSINVW: *ne = 256; *reps = 16; break;
   case K_BCOND: *ne = 16 * 16 * 24; *reps = 1; break;
   case K_B: *ne = 2 * BR_K + 16; *reps = 1; break;
@@ -389,7 +429,7 @@ static int gen_case(const Enc *e, Rng *r, int edge, uint64_t idx, Case *c) {
   if (free_field(e->mask, 0, 5) && below(r, 12) == 0) w = setf(w, 0, 5, 31);
   if (free_field(e->mask, 16, 5) && below(r, 8) == 0) w = setf(w, 16, 5, getf(w, 5, 5));
   if (free_field(e->mask, 16, 5) && below(r, 12) == 0) w = setf(w, 16, 5, 31);
-  if (m->kind == K_MADD) {
+  if (m->kind == K_MADD || m->kind == K_MSUB) {
     if (below(r, 4) == 0) w = setf(w, 10, 5, 31);
     else if (below(r, 6) == 0) w = setf(w, 10, 5, getf(w, 0, 5));
   }
@@ -483,6 +523,39 @@ static int gen_case(const Enc *e, Rng *r, int edge, uint64_t idx, Case *c) {
     }
     break;
   }
+  case K_ADR:
+    /* PC-relative and nothing else: safe wherever it runs. The model is given the slot's real address as PC. */
+    if (edge) { uint32_t imm = (uint32_t)adrlist[combo] & 0x1fffff; w = setf(setf(w, 29, 2, imm & 3), 5, 19, imm >> 2); }
+    break;
+  case K_UDIV:
+    /* The edge set puts every ordered pair of divpool in (Xn, Xm), where the two are different registers and
+       neither is XZR; with XZR as the divisor or Xn = Xm the case is still run (division by zero, x / x). */
+    rn = getf(w, 5, 5); rm = getf(w, 16, 5);
+    if (edge) {
+      if (rn != 31) c->pre.x[rn] = divpool[combo / NDIV];
+      if (rm != 31 && rm != rn) c->pre.x[rm] = divpool[combo % NDIV];
+    } else if (below(r, 4) == 0 && rm != 31) c->pre.x[rm] = below(r, 3) == 0 ? 0 : 1 + below(r, 16);
+    break;
+  case K_LDRB: case K_STRB: {
+    /* The address is Xn|SP + Xm, and it must be T, one byte inside the sandbox; solved as for K_LDRW with no shift. */
+    uint32_t t = edge ? (uint32_t)combo : (uint32_t)below(r, 256);
+    rn = getf(w, 5, 5); rm = getf(w, 16, 5);
+    c->mis = rn == 31 && (edge ? idx % 6 == 0 : below(r, 6) == 0);
+    if (rn == 31 && rm == 31) { t &= ~15u; if (c->mis) t += 1 + (uint32_t)below(r, 15); }
+    if (rm == rn && rn != 31) t &= ~1u;          /* 2 Xn = T needs an even T */
+    uint64_t T = c->buf + t;
+    if (rm == 31) {
+      if (rn == 31) c->pre.sp = T; else c->pre.x[rn] = T;
+    } else if (rm == rn) {
+      c->pre.x[rn] = (T >> 1) | ((rng(r) & 1) << 63);
+    } else {
+      uint64_t xn;
+      if (rn == 31) { xn = (rng(r) & ~15ull) | (c->mis ? 1 + below(r, 15) : 0); c->pre.sp = xn; }
+      else { xn = rv64(r, edge); c->pre.x[rn] = xn; }
+      c->pre.x[rm] = T - xn;
+    }
+    break;
+  }
   case K_LD1: case K_ST1: {
     uint32_t t = edge ? (uint32_t)combo : (uint32_t)below(r, 241);
     rn = getf(w, 5, 5);
@@ -548,10 +621,19 @@ static volatile uint64_t g_nextpc;
    ctx and resume at a64_resume. Anything else is a harness bug: report the word and stop. */
 static void on_fault(int sig, siginfo_t *si, void *uctx) {
   ucontext_t *uc = (ucontext_t *)uctx;
+#ifdef __APPLE__
   uint64_t pc = uc->uc_mcontext->__ss.__pc, slot = (uint64_t)(void *)&jit[SLOT];
+#else
+  uint64_t pc = uc->uc_mcontext.pc, slot = (uint64_t)(void *)&jit[SLOT];
+  /* Linux keeps V0-V31 and FPCR in a record of the context's reserved area, found by its magic number. */
+  struct fpsimd_context *fp = NULL;
+  for (struct _aarch64_ctx *h = (struct _aarch64_ctx *)uc->uc_mcontext.__reserved; h->magic; h = (struct _aarch64_ctx *)((char *)h + h->size))
+    if (h->magic == FPSIMD_MAGIC) { fp = (struct fpsimd_context *)h; break; }
+#endif
   int pad = sig == SIGTRAP && pc != slot && *(uint32_t *)pc == BRK;
   int spf = expect_fault && (sig == SIGBUS || sig == SIGSEGV) && pc == slot;
   if (!captured && (pad || spf)) {
+#ifdef __APPLE__
     for (int i = 0; i < 29; i++) ctx->x[i] = uc->uc_mcontext->__ss.__x[i];
     ctx->x[29] = uc->uc_mcontext->__ss.__fp;
     ctx->x[30] = uc->uc_mcontext->__ss.__lr;
@@ -559,10 +641,22 @@ static void on_fault(int sig, siginfo_t *si, void *uctx) {
     ctx->nzcv = uc->uc_mcontext->__ss.__cpsr & 0xf0000000u;
     memcpy(ctx->v, (const void *)uc->uc_mcontext->__ns.__v, sizeof ctx->v);
     ctx->fpcr = uc->uc_mcontext->__ns.__fpcr;
+#else
+    if (!fp) { static const char m[] = "a64native: no FPSIMD record in the signal context\n"; (void)!write(2, m, sizeof m - 1); _exit(3); }
+    for (int i = 0; i < 31; i++) ctx->x[i] = uc->uc_mcontext.regs[i];
+    ctx->sp = uc->uc_mcontext.sp;
+    ctx->nzcv = uc->uc_mcontext.pstate & 0xf0000000u;
+    memcpy(ctx->v, (const void *)fp->vregs, sizeof ctx->v);
+    ctx->fpcr = fp->fpcr;
+#endif
     g_nextpc = pc;
     faulted = spf;
     captured = 1;
+#ifdef __APPLE__
     uc->uc_mcontext->__ss.__pc = (uint64_t)(void *)a64_resume;
+#else
+    uc->uc_mcontext.pc = (uint64_t)(void *)a64_resume;
+#endif
     return;
   }
   char b[160];
@@ -582,12 +676,12 @@ static void exec_native(Case *c, Rec *rec) {
   ctx->veneer = (uint64_t)(void *)&jit[0];
   cur_word = c->word;
   expect_fault = c->mis; faulted = 0; captured = 0;
-  pthread_jit_write_protect_np(0);
+  jit_writable(1);
   jit[SLOT] = c->word;
   jit[LIT] = (uint32_t)c->pre.x[0];
   jit[LIT + 1] = (uint32_t)(c->pre.x[0] >> 32);
-  pthread_jit_write_protect_np(1);
-  sys_icache_invalidate(&jit[SLOT], 4);
+  jit_writable(0);
+  jit_flush(&jit[SLOT], 4);
   a64_run(ctx);
   expect_fault = 0;
   if (!captured) { fprintf(stderr, "a64native: word %08x returned without a capture\n", c->word); exit(3); }
@@ -607,6 +701,9 @@ static void exec_native(Case *c, Rec *rec) {
   rec->buf = c->buf;
   rec->word = c->word;
   rec->pre = c->pre;
+#ifndef __APPLE__
+  rec->pre.x[18] = ctx->tp;   /* x18 as it was when a64_run was entered (the instruction never names it) */
+#endif
   rec->nextpc = g_nextpc;
 }
 

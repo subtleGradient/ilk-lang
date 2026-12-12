@@ -1,0 +1,335 @@
+{
+ "slots:S1-inclusive-bound": {
+  "why": "Inclusive loop bound",
+  "words": [
+   4
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "step_hit",
+   "step_miss",
+   "finish"
+  ],
+  "rejected": true
+ },
+ "slots:S2-one-based-counter": {
+  "why": "One-based slot counter",
+  "words": [
+   2
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "entry"
+  ],
+  "rejected": true
+ },
+ "slots:S3-stride-twice": {
+  "why": "Stride counted twice",
+  "words": [
+   6
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "step_hit",
+   "step_miss"
+  ],
+  "rejected": true
+ },
+ "slots:S4-byte-load-of-mode": {
+  "why": "Byte load of the mode. Arm has no `ldrb w13, [x0, x10, lsl #2]` (GNU as: invalid shift amount), so this is the author's own stated fallback: `ldrb w13, [x0, x10]` with x10 stepped by 16",
+  "words": [
+   5,
+   6
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "step_hit",
+   "step_miss"
+  ],
+  "rejected": true
+ },
+ "slots:S5-count-connected": {
+  "why": "Counting connected instead of serving",
+  "words": [
+   8,
+   9
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "step_hit",
+   "step_miss"
+  ],
+  "rejected": true
+ },
+ "slots:S6-half-word-store": {
+  "why": "Half-word store of the count. Our table has no STRH (register), so the word GNU as makes for `strh w11, [x1, xzr]` is written as .inst",
+  "words": [
+   12
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "finish"
+  ],
+  "rejected": true
+ },
+ "slots:S7-doubleword-store": {
+  "why": "Doubleword store of the count",
+  "words": [
+   12
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "finish"
+  ],
+  "rejected": true
+ },
+ "slots:S8-bound-on-wrong-index": {
+  "why": "Loop bound tested on the wrong index",
+  "words": [
+   3
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "step_hit",
+   "step_miss",
+   "finish"
+  ],
+  "rejected": true
+ },
+ "render:R1-copy-one-word-short": {
+  "why": "Copy loop stops one word short",
+  "words": [
+   5
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "copy_step",
+   "copy_last"
+  ],
+  "rejected": true
+ },
+ "render:R2-time-digits-late": {
+  "why": "Time digits start one byte too late",
+  "words": [
+   8
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "copy_last"
+  ],
+  "rejected": true
+ },
+ "render:R3-count-one-digit-early": {
+  "why": "Count loop stops one digit early",
+  "words": [
+   24
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "count_step",
+   "count_last"
+  ],
+  "rejected": true
+ },
+ "render:R4-32-bit-divide": {
+  "why": "32-bit divide on the time",
+  "words": [
+   9
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "time_step",
+   "time_last"
+  ],
+  "rejected": true
+ },
+ "render:R5-copy-paste-register": {
+  "why": "Copy-paste register in the count loop",
+  "words": [
+   23
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "count_step"
+  ],
+  "rejected": true
+ },
+ "render:R6-chunk-size-decimal": {
+  "why": "Chunk size written in decimal",
+  "words": [
+   29
+  ],
+  "committed_first": [
+   "tw_ok"
+  ],
+  "repaired_fails": [
+   "tw_ok"
+  ],
+  "rejected": true
+ },
+ "render:R7-float-tidied": {
+  "why": "Float constant tidied (the first copy, after .word 0x7263733c, as the author's diff shows; the copy at byte 40 is left alone)",
+  "words": [
+   31
+  ],
+  "committed_first": [
+   "tw_ok"
+  ],
+  "repaired_fails": [
+   "tw_ok"
+  ],
+  "rejected": true
+ },
+ "render:R8-signed-divide": {
+  "why": "Signed divide for the time",
+  "words": [
+   9
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "time_step",
+   "time_last"
+  ],
+  "rejected": true
+ },
+ "parse:M1-loop-reads-one-past": {
+  "why": "Loop reads one byte past the buffer (brief line 17)",
+  "words": [
+   7
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "head_h4_ne",
+   "head_h4_16",
+   "head_h5",
+   "head_full",
+   "head_act",
+   "exit_block"
+  ],
+  "rejected": true
+ },
+ "parse:M2-step-one-past-R": {
+  "why": "The step processes one byte past R (brief line 31)",
+  "words": [
+   19
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "head_full",
+   "head_act"
+  ],
+  "rejected": true
+ },
+ "parse:M3-verdict-limit-past-R": {
+  "why": "Verdict counts the limit as reached only past R (brief line 91)",
+  "words": [
+   65
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "v_nfR",
+   "v_pend"
+  ],
+  "rejected": true
+ },
+ "parse:M4-n-as-8-bits": {
+  "why": "n is extracted as 8 bits, like its neighbours (brief line 11)",
+  "words": [
+   3
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "entry"
+  ],
+  "rejected": true
+ },
+ "parse:M5-cr-at-h-ge-2": {
+  "why": "A CR at h >= 2 is treated as a CR at the start of a line (brief line 49)",
+  "words": [
+   32
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "h_cr2",
+   "h_cr"
+  ],
+  "rejected": true
+ },
+ "parse:M6-crlf-byte-order": {
+  "why": "CRLF written into the table in the wrong byte order (brief line 101)",
+  "words": [
+   72
+  ],
+  "committed_first": [
+   "rl_ok"
+  ],
+  "repaired_fails": [
+   "rl_ok"
+  ],
+  "rejected": true
+ },
+ "parse:M7-over-limit-dropped": {
+  "why": "An over-limit request is dropped instead of answered with 404 (brief line 89: the mov x8, #2 after L13; anchored with that label because the line occurs twice)",
+  "words": [
+   63
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "v_nfR"
+  ],
+  "rejected": true
+ },
+ "parse:M8-k-ge-16-kept": {
+  "why": "Any k >= 16 is left as it is (brief line 41)",
+  "words": [
+   27
+  ],
+  "committed_first": [
+   "insts_ok"
+  ],
+  "repaired_fails": [
+   "k_gt"
+  ],
+  "rejected": true
+ }
+}

@@ -491,7 +491,7 @@ def mc():
 def discover(prog: Program):
     """Tiers and implementations from the file tree alone. A tier is the union of the package's impl/<tier>/ and
     each shared package's (@uses): an imported column takes the shared package's cell in a tier unless the package
-    has its own file for it there (an override)."""
+    has its own file for it there (an override). Reserve impl/wasm for `ilk wasm`: whole modules have no native cell ABI."""
     impl = prog.path / "impl"
     if not impl.is_dir():
         die(f"{prog.path}: no impl/ folder")
@@ -504,6 +504,8 @@ def discover(prog: Program):
             shared.setdefault(t, []).append(T)
     names = sorted({p.name for p in impl.iterdir() if p.is_dir()} | set(shared))
     for name in names:
+        if name == "wasm":
+            continue
         d = impl / name
         files = sorted(f for f in d.iterdir() if f.is_file() and not f.name.startswith(".")
                        and not f.name.endswith(PROOF_EXT)) if d.is_dir() else []   # proofs are never sources

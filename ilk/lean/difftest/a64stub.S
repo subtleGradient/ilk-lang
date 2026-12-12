@@ -1,4 +1,4 @@
-// The assembly half of the native harness (macOS, AArch64). See a64native.c for the whole design.
+// The assembly half of the native harness (AArch64; macOS or Linux). See a64native.c for the whole design.
 //
 // ctx layout (a64native.c asserts it): x0..x30 at 0, sp at 248, nzcv at 256, entry veneer address at 264,
 // FPCR at 280 (the case's), 288 (the harness's own), 296 (read back before the case), 304 (read after it),
@@ -9,11 +9,22 @@
 // a64native.c copies the post-state out of the signal context and resumes at a64_resume, which restores
 // the harness's registers and returns from a64_run. No register or system register is borrowed on the way
 // out, so nothing can be clobbered by a context switch between the instruction and the capture.
-// x18 is the platform register on macOS: it is not loaded here (and the generator never names it).
+// x18 is the platform register on macOS: it is not loaded here (and the generator never names it). On Linux it is
+// an ordinary temporary, so a64_run records the live value in ctx (offset 272) for the case's pre-state.
+#ifdef __APPLE__
+#define SYM(name) _##name
+#define G_CTX_PAGE _g_ctx@PAGE
+#define G_CTX_OFF _g_ctx@PAGEOFF
+#else
+#define SYM(name) name
+#define G_CTX_PAGE g_ctx
+#define G_CTX_OFF :lo12:g_ctx
+#endif
 	.text
 	.p2align 4
-	.globl _a64_run
-_a64_run:
+	.globl SYM(a64_run)
+SYM(a64_run):
+	str x18, [x0, #272]
 	add x2, x0, #1024
 	stp x19, x20, [x2, #256]
 	stp x21, x22, [x2, #272]
@@ -27,8 +38,8 @@ _a64_run:
 	stp d10, d11, [x2, #384]
 	stp d12, d13, [x2, #400]
 	stp d14, d15, [x2, #416]
-	adrp x1, _g_ctx@PAGE
-	str x0, [x1, _g_ctx@PAGEOFF]
+	adrp x1, G_CTX_PAGE
+	str x0, [x1, G_CTX_OFF]
 	mrs x1, fpcr                    // the harness's own FPCR, restored in a64_resume
 	str x1, [x0, #288]
 	ldr x1, [x0, #280]              // the case's FPCR
@@ -74,10 +85,10 @@ _a64_run:
 	br x0
 
 	.p2align 4
-	.globl _a64_resume
-_a64_resume:
-	adrp x0, _g_ctx@PAGE
-	ldr x0, [x0, _g_ctx@PAGEOFF]
+	.globl SYM(a64_resume)
+SYM(a64_resume):
+	adrp x0, G_CTX_PAGE
+	ldr x0, [x0, G_CTX_OFF]
 	mrs x1, fpcr                    // a second reading of the post-state's FPCR (the first is the signal context's)
 	str x1, [x0, #304]
 	ldr x1, [x0, #288]
@@ -101,8 +112,8 @@ _a64_resume:
 // The bulk product test (a64native --fmul): FMUL .4S on one pair of vectors with FPCR = fpcr.
 // seen[0] is FPCR read back before the multiply, seen[1] FPCR read after it. The caller's FPCR is restored.
 	.p2align 4
-	.globl _a64_fmul4
-_a64_fmul4:
+	.globl SYM(a64_fmul4)
+SYM(a64_fmul4):
 	mrs x9, fpcr
 	msr fpcr, x3
 	mrs x10, fpcr

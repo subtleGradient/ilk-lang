@@ -3,8 +3,8 @@
 A browser that opens `GET /` gets a page whose HTML never ends. Once a second the server sends one more chunk, a
 `<script>` that shows the current time and the number of clients being served. Anything else gets a fixed 404. The
 project is [task-tick](../../.tasks/task-tick.md). This folder holds what comes first: the laws, an executable reference
-that obeys them, and a black-box test that checks any server against them. The machine code is built and proved against
-these laws later.
+that obeys them, and a black-box test that checks any server against them. The three pure AArch64 cells have
+machine-code proofs against draft laws.
 
 Like [hello](../notes/ilk-mc-hello.md), this package is an experiment that is exempt from the C99 and `spec.ilk` rules. It
 holds Lean laws, machine-code listings and binaries, plus a Python reference and test in `ref/`, and C only as test code
@@ -15,8 +15,8 @@ holds Lean laws, machine-code listings and binaries, plus a Python reference and
 |---|---|---|
 | [laws/_tick.ilk.lean](laws/_tick.ilk.lean) | sizes, the pure cells (parse, render) and the loop monitor (`allowed`, `follows`) | `draft` |
 | [laws/parse.ilk.lean](laws/parse.ilk.lean), [render](laws/render.ilk.lean), [slots](laws/slots.ilk.lean), [loop](laws/loop.ilk.lean) | the laws: shapes for the cells and the loop, and closed laws | `draft` (UNRATIFIED) |
-| [impl/aarch64/*.ilk.lean](impl/aarch64/) | proofs of the closed laws, about the definitions only | lean-ok, earns nothing for a cell |
-| [impl/aarch64/{parse,render,slots}.ilk.a64.htm](impl/aarch64/) | the pure cells, machine-code listings | `bounded` (cake), not proved |
+| [impl/aarch64/*.ilk.lean](impl/aarch64/) | closed laws and three `law_aarch64` proofs | lean-ok; the loop has closed examples only |
+| [impl/aarch64/{parse,render,slots}.ilk.a64.htm](impl/aarch64/) | the pure cells, machine-code listings | `proved (draft law)` |
 | [demo/tick.linux.ilk.a64.htm](demo/tick.linux.ilk.a64.htm) | the whole server: setup, the event loop, the cells embedded, the bytes it sends | conform 11/11 under qemu; 10/11 on renegade |
 | `bin/linux-aarch64/tick` | the static ELF, built by `ilk elf` from that listing (no assembler, linker or libc) | built |
 | [spec.ilk](spec.ilk), [hooks.py](hooks.py) | the cells' contract for `ilk check` and `bounded`, with `\law` from the reference | `sampled`, `bounded` |
@@ -45,13 +45,23 @@ holds Lean laws, machine-code listings and binaries, plus a Python reference and
   request bytes: `t` comes from `clock_gettime` and `c` from the slot table. A request decides only which of the three
   it gets.
 
-## Laws, and what backs each one (2026-12-11)
+## Laws, and what backs each one (2026-12-12)
 
-Every law is `draft`: written by one agent (Claude Opus 5.5) and not run through `ilk ratify`, whose agent gates need
+Every law is `draft`: not run through `ilk ratify`, whose agent gates need
 other model families. No rank 1 or 2 anchor exists for a new program. The anchors are the user's words in task-tick
 (rank 3), RFC 9112 (quoted below), and this README's decisions (rank 4, the agents' own).
 
-**Proved** (Lean, `ilk prove proto/tick.ilk` 4/4 lean-ok on tosh; axioms `propext`, `Quot.sound` or none). These are
+**Proved (draft law)** on tosh: each call returns, respects the stack and calling convention, and meets its
+functional and memory footprint clauses. [Parse](laws/parse.aarch64.ilk.lean) writes only the packed state and
+verdict, [slots](laws/slots.aarch64.ilk.lean) only the count of serving slots. [Render](laws/render.aarch64.ilk.lean)
+reads only its template and writes `render t c` plus a zero byte for any two unsigned 64-bit register values.
+Parse and render assume the loader puts their literal tables in data memory at the corresponding code addresses.
+Render requires disjoint output; parse reads its table before the final stores and only requires the two output
+words to be disjoint from one another.
+These clauses rule out copying request data into a response in the cells. The loop still has to supply the right
+arguments and send the right buffer. All [24 blind mutants](laws/proof_mutants.result.json) were rejected.
+
+**Closed laws** (Lean, `ilk prove proto/tick.ilk` 4/4 lean-ok on tosh; axioms `propext`, `Quot.sound` or none). These are
 facts about the law's own definitions, not about any machine code:
 - `split_any_way`: `feed st (a ++ b) = feed (feed st a) b`. The verdict depends on the bytes alone, however reads cut them.
 - `verdict_range`: every state has one of the four verdicts.
@@ -95,8 +105,8 @@ facts about the law's own definitions, not about any machine code:
 **Assumed**: the kernel contract below (K-*), and for the loop proof, the AArch64 model and the machine binding
 (HOOKs in the law files). Time is in no model, so the period and `Timely` can only be tested, never proved.
 
-**Not proved yet**: `LoopLaw` for any implementation (none exists yet); `Wire` and `AtMostN` as consequences of
-`LoopLaw`; `DecidedBy classify` in general; the cells' `Functional` laws.
+**Not proved yet**: `LoopLaw` for the server; `Wire` and `AtMostN` as consequences of
+`LoopLaw`; `DecidedBy classify` in general.
 
 ## The system-call contract
 
@@ -197,7 +207,7 @@ Listings only: three cells under [impl/aarch64/](impl/aarch64/) and one program,
 head, the 404 and the request line as data), a read+execute segment at 0x400000 and a zero-filled read+write segment of
 1 060 864 bytes at 0x10000000 (the arena). The convention is [ilk/mc/elf.py](../../ilk/mc/elf.py)'s docstring: a cell is
 embedded between `<ilk-gen use="cell" src="...">` and `</ilk-gen>`, and `ilk elf` refuses the program unless those words
-are the cell's own listing, so the cell's checks (and later its proof) are about the words the server runs.
+are the cell's own listing, so the cell's checks and proof are about the words the server runs.
 
 - **One loop**, the simplest design the laws allow (`LoopLaw N exact`): level-triggered `epoll_pwait` (arm64 has no
   `epoll_wait`; `epoll_pwait` with a null signal mask is the same call), 8 listeners on consecutive fds (setup checks),
@@ -215,14 +225,12 @@ are the cell's own listing, so the cell's checks (and later its proof) are about
   (waiting) or close the client (serving: any byte after the request is a drop). A served verdict sends `head` in one
   call and marks the slot serving only if all 449 bytes went; a 404 verdict sends the 404 and closes.
 
-Encodings the Lean model does not admit yet (each needs an admission before the proofs; `mclist.outside_model`):
+[Admission A-0013](../../ilk/lean/ADMISSIONS.md) covers the last five encodings the cells needed:
+`adr`, `ldrb` and `strb` with register offset, `udiv` and `msub`. Still outside the model:
 
 | where | encodings |
 |---|---|
-| parse | `adr` (its 16-byte table), `ldrb` register offset |
-| render | `adr` (its 48-byte template), `udiv`, `msub`, `strb` register offset |
-| slots | none: every word is admitted |
-| the loop | `svc`, `bl` (to the cells), `adr` (head, 404), `ldr` x, immediate offset (tv_sec, 64 bits) |
+| the loop | `svc`, `bl` (to the cells), `ldr` x, immediate offset (tv_sec, 64 bits) |
 | setup (outside the loop law) | `str` immediate, `ldr` immediate, `svc`, `cbnz`, `tbnz`, `orr` immediate, `movk`, `sub` register |
 
 Where it was free the loop uses admitted forms instead (`ldr w`/`str w` with a register offset, `subs w`, `mov w3, #-1`,
@@ -300,7 +308,7 @@ The cap follows from it: a loop meets its period only for `n ≤ (1 s - 50 ms) /
 ## Running it
 
 ```sh
-tools/ilk-remote tosh -- ilk prove proto/tick.ilk                          # the laws type-check, closed laws proved
+tools/ilk-remote tosh -- ilk prove proto/tick.ilk                          # three cells and the closed laws
 tools/ilk-remote tosh -- proto/tick.ilk/ref/conform_ref.sh                 # reference vs conform (~2.5 min; --skip slow: 1 min)
 tools/ilk-remote tosh -- python3 proto/tick.ilk/ref/xcheck.py              # Lean vs reference, and the loop law on a real trace
 tools/ilk-remote tosh -- python3 proto/tick.ilk/ref/mutants.py             # conform against broken servers (~12 min)

@@ -361,3 +361,69 @@ first floating-point definitions of the model, [IlkLean/A64/Float.lean](IlkLean/
 - **Removal trigger:** no package uses it.
 - **Axioms reported:** none of its own; the tick examples report `propext` (from the definitions) or nothing.
 - **Supersedes:** none.
+
+## A-0013 2026-12-11 admit isa `tick:parse and tick:render's 5 encodings` (lib)
+
+One entry, because the five share one Need and one hardware run. Admitted, by Arm's encoding id (release 2026-09):
+`ADR_only_pcreladdr`, `UDIV_64_dp_2src`, `MSUB_64A_dp_3src`, `LDRB_32BL_ldst_regoff` and `STRB_32BL_ldst_regoff`
+(the shifted-register forms with an X index, narrowed to `S = 0`, the form written without a shift amount; Arm's
+shift is 0 whatever S is). `tick:slots` needed nothing new.
+
+- **Tier:** single. Admitting agent: Claude Fable 5.2, lane `lane/tick-prove-cells`.
+- **Review:** none (single tier).
+- **Semantics, from Arm's pseudocode** (ISA_A64_xml_A_profile-2026-09; each `exec` case in
+  [Sem.lean](IlkLean/A64/Sem.lean) quotes its lines): `adr.xml` "X{64}(d) = PC64() + SignExtend(immhi::immlo)";
+  `udiv.xml` "if divisor == 0 then result = 0; else result = dividend DIVRM divisor" on `UInt` of both operands;
+  `msub.xml` "result = UInt(operand3) - UInt(operand1) * UInt(operand2)", low 64 bits; `ldrb_reg.xml` and
+  `strb_reg.xml` with "shift = 0", `CheckSPAlignment()` for an SP base, "X{32}(t) = ZeroExtend{32}(Mem{8}(address))"
+  and "Mem{8}(address) = X{8}(t)".
+- **Hardware diff test**, on **renegade** (Firefly RK3328, Arm Cortex-A53 r0p4: implementer 0x41, part 0xd03,
+  revision 4; Linux 6.18.43), 2026-12-11. cake, the M4 every earlier admission ran on, was offline from about 22:00,
+  so this admission rests on the A53 alone; a rerun on cake is cheap when it is back (`run.sh --only ID`).
+  - The harness was ported to Linux ([difftest/README.md](difftest/README.md), "A second machine"): built static
+    on gold (one compile through `tools/gold-slot`; renegade has no compiler), sha256 `f287bc8ea83cfbf6…`, run on
+    renegade over ssh, with the Lean comparator on tosh (x86-64).
+  - `tools/ilk-remote tosh -- ilk/lean/difftest/run-remote.sh HARNESS 10.42.0.184 "ADR_only_pcreladdr UDIV_64_dp_2src
+    MSUB_64A_dp_3src LDRB_32BL_ldst_regoff STRB_32BL_ldst_regoff"`, job `d20261211-232808-e0b8cc`: **5 encodings,
+    513,440 cases, 0 mismatches** (`A64 DIFFTEST PARTIAL`: these five only). Per encoding, edge set + random:
+    ADR 2,048 + 100,000; UDIV 3,200 + 100,000; MSUB 4,096 + 100,000; LDRB 2,048 + 100,000 (2,566 SP-alignment
+    faults, all matched); STRB 2,048 + 100,000 (2,562). The model files were as at commit `068c935` (State, Decode,
+    Float and Sem are unchanged since).
+  - Edge sets: UDIV runs every ordered pair of a 20-value pool as (dividend, divisor), eight states each: zero as
+    the divisor against every dividend, `UINT64_MAX` by 1, both sides of the sign bit (where a signed divide
+    differs), powers of two and their neighbours; in the random cases the divisor is XZR once in twelve and a small
+    number or zero once in four. ADR: 32 immediates (both ends of the 21 bits, both sides of zero and of the sign
+    bit), with the model given the slot's real address as PC. LDRB and STRB: every byte offset of the sandbox, SP as
+    the base aligned and misaligned, XZR as the index. MSUB: the edge-value states MADD uses, Ra = XZR once in four.
+  - Planted bugs: `tick_isa_mutants.py --streams=…` replays the hardware's records (edge set + 2,000 random per
+    encoding, job `d20261211-234338-5437d3`) against 24 one-line bugs in `Sem.lean`: **24 caught**. Among them
+    UDIV by zero giving all ones (881 cases), UDIV signed (870), UDIV on the low halves, ADR zero-extended, LDRB
+    sign-extended or leaving the upper half, the SP check removed (98, the hardware's faults), STRB storing two
+    bytes or none. The table is in the README.
+- **Gate tests:** `python3 ilk/test_ilk.py` passes (the decoder's table equals `[isa]`); the table equals Arm's XML
+  (`a64_encodings.py`, 43 encodings, release 2026-09, on tosh); `ilk/lean/test/run.sh` passes on tosh (the decoder
+  equals `objdump -M no-aliases` on the 2,006 words it accepts of 4,521).
+- **Need:** `tick:render/aarch64` and `tick:parse/aarch64`, law `law_aarch64` of each
+  ([task-tick-prove-cells](../../.tasks/task-tick-prove-cells.md)): render reads its template through `adr`, and
+  makes decimal digits with `udiv` and `msub` and stores them with `strb`; parse reads the request and its table
+  with `ldrb`.
+- **Pain:** cannot be proved without them: the words decode to `unsupported` and the run faults.
+- **Fear:** 25 lines of `exec` and 5 table entries join the trusted base. Where the model and a CPU could still
+  disagree unseen: **one CPU design** for these five (the A53), and for the other 38 only the M4; UDIV and MSUB
+  on the 2^128 operand pairs not sampled (the edge pool is aimed, not exhaustive); ADR at one address per process
+  (the harness's code page; the sum is the same adder B uses); LDRB and STRB with `S = 1`, other extends and
+  W registers as index, which the mask refuses; data aborts and tagged addresses, which the model does not have. A
+  cell that reads its own constant data needs more than `adr`: the model keeps code out of data memory, so each
+  such law has to assume the data memory at the cell's address holds the cell's words
+  ([render's binding](../../proto/tick.ilk/laws/render.aarch64.ilk.lean) says it); that assumption is the law's,
+  not the model's, and no test here covers it.
+- **Cheaper alternative tried:** rewriting the cells to avoid them. `slots` already does (its author chose admitted
+  forms). For render, division by ten without `udiv` is a multiply-high (`umulh`, also not admitted) or a
+  subtraction loop of up to 2^64 steps; a table without `adr` would have to be built from `movz` immediates, 12
+  words at two instructions each, and `movk` is not admitted either. Byte access without `ldrb` is a word load and
+  shifts, which reads up to three bytes past a buffer's end: a footprint the law must not have.
+- **Removal trigger:** the diff test fails at any later revision of the model, on either machine, or no proved or
+  in-progress cell uses the encoding.
+- **Axioms reported:** none of its own; definitions only. `tick:render` and `tick:parse` proved with them report
+  `propext` and `Quot.sound`; `bias` and `gather` re-proved on the new model report the same.
+- **Supersedes:** none (A-0001 and A-0011 stand; the table is now 43).

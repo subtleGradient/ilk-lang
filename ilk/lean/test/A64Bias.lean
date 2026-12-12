@@ -87,6 +87,11 @@ def prRaw (off : Nat) : Inst → String
   | .ld1Four4s rn rt => "ld1 {" ++ s!"{vr rt}.4s-{vr (rt + 3)}.4s}, [{xsp rn}]"
   | .ld1FourPost4s rn rt => "ld1 {" ++ s!"{vr rt}.4s-{vr (rt + 3)}.4s}, [{xsp rn}], #64"
   | .st1FourPost4s rn rt => "st1 {" ++ s!"{vr rt}.4s-{vr (rt + 3)}.4s}, [{xsp rn}], #64"
+  | .adr immlo immhi rd => s!"adr {xr rd}, {target off ((immhi ++ immlo).signExtend 64)}"
+  | .udiv rm rn rd => s!"udiv {xr rd}, {xr rn}, {xr rm}"
+  | .msub rm ra rn rd => s!"msub {xr rd}, {xr rn}, {xr rm}, {xr ra}"
+  | .ldrb rm rn rt => s!"ldrb {wr rt}, [{xsp rn}, {xr rm}]"
+  | .strb rm rn rt => s!"strb {wr rt}, [{xsp rn}, {xr rm}]"
   | .unsupported w => s!"unsupported 0x{hex w.toNat}"
 where
   -- an extended-register operand with option UXTX: objdump writes it as LSL when SP is an operand

@@ -1,0 +1,15 @@
+# objdump -d of ilk_slots__aarch64 in ilk's build (GNU assembler (GNU Binutils) 2.46.0; gcc (GCC) 16.1.1 20260430). offset, word, text; targets are cell offsets.
+0	d280000a	mov x10, #0x0
+4	d280000b	mov x11, #0x0
+8	d280000c	mov x12, #0x0
+c	eb02019f	cmp x12, x2
+10	54000102	b.cs 0x30
+14	b86a780d	ldr w13, [x0, x10, lsl #2]
+18	9100114a	add x10, x10, #0x4
+1c	9100058c	add x12, x12, #0x1
+20	710009bf	cmp w13, #0x2
+24	54ffff41	b.ne 0xc
+28	9100056b	add x11, x11, #0x1
+2c	17fffff8	b 0xc
+30	b83f682b	str w11, [x1, xzr]
+34	d65f03c0	ret

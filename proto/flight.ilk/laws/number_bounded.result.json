@@ -1,0 +1,35 @@
+{
+ "kind": "bounded",
+ "cell": "flight:number/aarch64",
+ "platform": "linux-aarch64",
+ "cell_hash": "e48fdb1f61f40b64",
+ "domain": "A: every subnormal with a fraction below 2^20, both signs; B: every biased exponent 0..2047 x fractions {0..4, 2^51-1..2^51+1, 2^52-5..2^52-1}, both signs; C: every integer 0..2^20, and 2^j+i for j=20..53, i=-1000..1000, as doubles; D: the double nearest 10^e for e=-330..310 and the 20 doubles each side; E: every decimal of 1 to 3 significant digits x 10^e, e=-330..310, read by strtod; F: 4 000 000 splitmix64 bit patterns, seed 2026121101. Each case with its 64-byte output against an unmapped page above, then below; law: _flight_law.h law_number (printf's correctly rounded digits)",
+ "cases": 7870192,
+ "parts": {
+  "A": "2097152",
+  "B": "53248",
+  "C": "1116611",
+  "D": "26281",
+  "E": "576900",
+  "F": "4000000",
+  "seconds": "718.3"
+ },
+ "seconds": 721.1,
+ "port_check_cases": 31,
+ "mutants": {},
+ "built_on": "gold 7.3.0-11-1-ARCH aarch64",
+ "ran_on": "renegade 6.18.43-current-rockchip64 aarch64; CPU part\t: 0xd03",
+ "build": "cc -O2 -static (the harness and the listing's words), copied over",
+ "toolchain": {
+  "gcc": "gcc (GCC) 16.1.1 20260430",
+  "as": "GNU assembler (GNU Binutils) 2.46.0",
+  "glslc": "2026.4",
+  "kernel": "7.3.0-11-1-ARCH",
+  "host": "j313 t8103 arm-platform aarch64",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.32.0",
+  "ilk.py": "cdaf93f6380a3b40"
+ }
+}

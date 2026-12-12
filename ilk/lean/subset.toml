@@ -90,6 +90,11 @@ allowed = [
   "LD1_asisdlse_R4_4v",        # A-0011
   "LD1_asisdlsep_I4_i4",       # A-0011
   "ST1_asisdlsep_I4_i4",       # A-0011
+  "ADR_only_pcreladdr",        # A-0013
+  "UDIV_64_dp_2src",           # A-0013
+  "MSUB_64A_dp_3src",          # A-0013
+  "LDRB_32BL_ldst_regoff",     # A-0013
+  "STRB_32BL_ldst_regoff",     # A-0013
 ]
 
 [law_helpers]                          # definitions law files may use beyond Init

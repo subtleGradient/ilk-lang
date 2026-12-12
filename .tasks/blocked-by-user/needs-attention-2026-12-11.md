@@ -39,6 +39,6 @@ Blocker ID: `task-needs-attention-2026-12-11`
   then `SRC_ARGS="-S 10.42.0.101,8" proto/tick.ilk/baseline/ramp-remote.sh ...`.
   Also done on tosh without root: `~/.ssh/known_hosts` gained renegade's host key (`10.42.0.184`) so tosh can ssh there.
 
-- [ ] `task-flight-a64`: **cake is offline** (tailnet: last seen about 22:00 on 2026-12-11; ssh times out). The flight cells' `ilk check`, their bounded
-  runs and the cake column of the speed table wait for it; everything else ran (conform under qemu on tosh and natively on renegade, speed on
-  renegade). Say "cake is up" and the lane runs `tools/ilk-remote cake -- ilk check proto/flight.ilk`, then writes the bounded harnesses and runs them.
+- [x] `task-flight-a64`: cake reachable again 2026-12-12. `tools/ilk-remote --lane flight-cake cake -- ilk check proto/flight.ilk`
+  recorded all four cells as `sampled` on darwin-arm64 (107 cases). The `bounded` runs were on renegade.
+  The cake speed comparison remains in [the AArch64 task](../task-flight-a64.md).
