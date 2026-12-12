@@ -1,8 +1,8 @@
 ---
 id: task-tick-loop-serving
 level: low
-status: in-progress
-blocked_by: ["task-tick-loop-indexed"]
+status: pending
+blocked_by: ["task-tick-loop-indexed", "task-tick-loop-history-induction"]
 ---
 
 # Relate each live generation's slot to its request, age and sends
@@ -54,7 +54,7 @@ Derive these facts from the run. Leave scheduling and latency separate.
   still open and `served` is false. After the whole header send `served` is already true;
   promotion is a later store. These are checked trace examples, not machine reachability
   witnesses. No counterexample to the stable snapshot follows from them.
-- Tosh checked `freshAllocation` and `setupSurvives` (77 draft laws, subset and axiom
+- `b4ecbeb`, tosh checked `freshAllocation` and `setupSurvives` (77 draft laws, subset and axiom
   gates; [ledger](../proto/ledger.json) text
   `3ce49769fd76dc8523259b602325a74c7f6e0bf95b45bd8bba1908f4c297d58c`). From every
   reachable word 253 the generation is live, with no bytes, sends, hangup or ticks, even
@@ -66,3 +66,11 @@ Derive these facts from the run. Leave scheduling and latency separate.
   semantic assumptions, axiom admissions or ratification. On x86 tosh the native listing
   gate for the three AArch64 callees is skipped; the separate [ELF binding](../proto/tick.ilk/laws/loop_words.py)
   still checks the shipped words.
+
+## Gap
+
+The checked transfers have not yet been joined by [history induction](task-tick-loop-history-induction.md).
+`validWaiting`, `validPage` and `pagesOf` consume the local slot/history relation `valid`.
+No current theorem derives `valid` at the count call. In particular `countClock` identifies
+the pre-clock trace and `countLive` counts physical mode-2 slots, but **neither proves
+the returned number is `tickCount`**. No whole-loop rung earned.
