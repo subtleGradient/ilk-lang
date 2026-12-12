@@ -35,3 +35,20 @@ blocker of [baseline](task-shatter-baseline.md). Keep baseline and
 node takes over or a versioned material coupling passes the
 [channel requirements](../proto/amtflow/AMT-CHANNELS.md#reproduction-and-gate).
 Require a [fresh freeze](task-shatter-freeze.md) before discovery.
+
+### 2026-12-12 · C2 with the full connection
+
+[Connection audit and replay](../proto/amtflow/AMT-CONNECTION.md) ·
+[exact affine solve](../proto/amtflow/shatter/amt_connection.py) ·
+[10/10 checks](../proto/amtflow/shatter/amt_connection_check.py) passed on
+tosh, one thread, lane `amt-connection`. **C2 remains obstructed.**
+
+The crossing packet fails PP's full `□U=0`; its one-way constituent
+satisfies it. Neither is a Lean raw-divergence witness. Even matching
+the matrix and wave signs, PP's implicit covariant torsion and Lean's
+partial wedge torsion leave energy and normal-momentum residuals under
+both metric compatibility and the symmetric-Levi-Civita assumption.
+For the one-way wave the second-order double divergence is `40k > 0`,
+independent of smooth skew corrections. With neither connection rule,
+torsion and conservation leave 36 free entries per tested event (32
+with PP's volume trace). No material coupling or gate promotion.
