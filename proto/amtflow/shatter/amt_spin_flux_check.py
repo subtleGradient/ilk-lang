@@ -65,6 +65,14 @@ def derivs(f, maker):
     return [maker(sf.shift(f, r)) for r in R4]
 
 
+def r_squared(f):
+    """|R|² and ∂_y|R|² at the point, R = -a/(α t_p): the q-relevant Clebsch speed."""
+    k = ALPHA*TP
+    R = [-f.a[i]/k for i in (1, 2, 3)]
+    dR = [-f.da[i][2]/k for i in (1, 2, 3)]
+    return sum(x*x for x in R), 2*sum(a*b for a, b in zip(R, dR))
+
+
 def skew(t):
     return sf.tensor(2, lambda m, n: t[m][n] - t[n][m])
 
@@ -171,7 +179,9 @@ class SpinFluxAudit(unittest.TestCase):
             moved_couple = sf.spatial(sf.flux(X, 0, sf.potential_spin(moved.a)))
             self.assertEqual(moved_couple != couple, law != "PEC", law)
 
-    def test_belinfante_improvement_depends_on_the_clebsch_pair(self):
+    def test_belinfante_improvement_is_not_a_function_of_a(self):
+        # Same-A remaps: they change |R|, hence q (AMT-TOPOLOGY). Same-U and
+        # same-state witnesses are in amt_spin_flux_gauge_check.
         for law, waves in law_states().items():
             f = sf.field(waves, Y)
             tb = sf.belinfante_linear(f.da)
@@ -179,6 +189,7 @@ class SpinFluxAudit(unittest.TestCase):
             self.assertEqual(sf.div(derivs(f, lambda g: sf.belinfante_linear(g.da))), (0, 0, 0, 0))
             for moved in (sf.remap_lambda(f, waves, 1), sf.remap_lambda(f, waves, -3)):
                 self.assertEqual(sf.A_low(moved), sf.A_low(f))
+                self.assertNotEqual(r_squared(moved), r_squared(f))      # q moves: not same U
                 self.assertEqual(sf.div(derivs(moved, lambda g: sf.belinfante_linear(g.da))),
                                  (0, 0, 0, 0))
                 tm = sf.belinfante_linear(moved.da)
@@ -189,6 +200,8 @@ class SpinFluxAudit(unittest.TestCase):
                 self.assertEqual(tm[1][2], tb[1][2], law)      # y traction: χ has no y-dependence here
             # Symplectic shear (λ + c₂β, β): only the trace part moves, by K = 2P_c α t_p c₂.
             sheared = sf.shear_beta(f, Y, Q(1, 7))
+            self.assertEqual(r_squared(sheared)[0], r_squared(f)[0])      # equal at β = 0 ...
+            self.assertNotEqual(r_squared(sheared)[1], r_squared(f)[1])   # ... not nearby
             k = 2*PC*ALPHA*TP*Q(1, 7)
             expect = {0: -k, 1: k, 2: 0, 3: k}
             self.assertEqual(w.add(sf.belinfante_linear(sheared.da), w.times(-1, tb)),
@@ -236,11 +249,12 @@ class SpinFluxAudit(unittest.TestCase):
                                  tuple(KAPPA*(e[i]*gu[j+1]-e[j]*gu[i+1])
                                        for i in range(3) for j in range(3)), name)
                 seen.append((tc, sc))
-            # The skew/spin split moves between Clebsch pairs; κM does not.
+            # The skew/spin split moves between same-A remaps; κM does not.
             self.assertTrue(any(v != seen[0] for v in seen[1:]), name)
             skews[name] = [skew(t) != sf.tensor(2, lambda m, n: 0) for t, _ in seen]
         # One linear polarization in the temporal Clebsch pair: T_c is symmetric.
-        # Another pair, or two polarizations, makes it skew: bookkeeping, not data.
+        # A same-A remap, or two polarizations, makes it skew. Same-U and same-state
+        # versions of this are in amt_spin_flux_gauge_check.
         for name in ("A-traction-free", "no-slip", "PEC", "counter"):
             self.assertFalse(skews[name][0], name)
         self.assertTrue(all(skews[name][1] for name in ("A-traction-free", "no-slip")))

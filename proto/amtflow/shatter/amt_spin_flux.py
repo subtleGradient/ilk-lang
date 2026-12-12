@@ -64,7 +64,8 @@ def gauge(f, c1, c2, c3):
 
 
 def remap_lambda(f, waves, c4):
-    """Clebsch pair (λ, β) → (λ, β + 2c₄λ): same Ω and A, R gains d(c₄λ²).
+    """Same-A remap (λ, β) → (λ, β + 2c₄λ): same Ω and A, R gains d(c₄λ²).
+    It changes |R|, hence q: a different U, not a gauge (AMT-TOPOLOGY).
     Potential change χ = -α t_p c₄ λ²."""
     l0, l1, l2, l3 = lam_jets(waves)
     f1, f2, f3 = -2*ALPHA*TP*c4*l0, -2*ALPHA*TP*c4, 0
@@ -75,7 +76,8 @@ def remap_lambda(f, waves, c4):
 
 
 def shear_beta(f, pol, c2):
-    """Clebsch pair (λ, β) → (λ + c₂β, β): same Ω and A; χ = -α t_p c₂ β²/2 (β = 0 here)."""
+    """Same-A remap (λ, β) → (λ + c₂β, β): same Ω and A, different q away from β = 0
+    (AMT-TOPOLOGY). χ = -α t_p c₂ β²/2 (β = 0 here)."""
     eps = (0, *pol)
     zero1, zero3 = tensor(1, lambda m: 0), tensor(3, lambda m, n, r: 0)
     return gauge(f, zero1, tensor(2, lambda m, n: -ALPHA*TP*c2*eps[m]*eps[n]), zero3)
