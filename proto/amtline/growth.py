@@ -10,7 +10,7 @@ import compare, lines, rung0b, radial as R  # noqa: E402
 jid, T = sys.argv[1], float(sys.argv[2])
 j = next(j for j in rung0b.jobs() if j["id"] == jid)
 rows, s, _ = compare.numpy_run(j, T, 0.25, True)
-nat = lines.run([j], T=T, every=0.25)[0]
+nat = lines.run([j], T=T, every=0.25, regularized=True)[0]
 j2 = dict(j, a=float(np.nextafter(np.float32(j["a"]), np.float32(1))))          # one float32 ulp more (7e-8 relative)
 rows2, _, _ = compare.numpy_run(j2, T, 0.25, True)
 for k in ("a", "L_wall", "lost", "E_swirl"):

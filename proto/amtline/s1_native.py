@@ -11,7 +11,7 @@ MARKS = [0.1 * i for i in range(1, 100)] + list(range(10, 301))
 
 def work(jb):
     t0 = time.process_time()
-    r = lines.s1_jobs(jb, MARKS)
+    r = lines.s1_jobs(jb, MARKS, regularized=True)
     return r, time.process_time() - t0
 
 

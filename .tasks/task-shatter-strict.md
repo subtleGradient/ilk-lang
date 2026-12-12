@@ -32,3 +32,5 @@ Done when:
     - a free-surface numerics that keeps P ≥ 0 at the surface;
     - Tom's call on 2D upwind dissipation;
     - a law for opening interfaces (his texts give none; SHATTER-STRICT §6).
+
+2026-12-12, later: the already open 1D free surface is verified strict against analytic controls, the 2D flux losses are measured under refinement, and the cavity/G1 code and lrun are audited and gated: [task-shatter-surface1d](task-shatter-surface1d.md).

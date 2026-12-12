@@ -124,9 +124,22 @@ def call(arrs, B, N, n0, R, modes, maxsteps, tier=None):
     return rec.view(np.float64).reshape(B, R + 1, NF)
 
 
-def run(jobs, T=100.0, every=0.25, tau0=None, maxsteps=1_500_000, tier=None, batch=64):
+REGULARIZED = ("gated (2026-12-12, Tom's no-fudge rule, proto/amtflow/AGENTS.md): lrun and crun replay paths with regularizations "
+               "(lrun = cavity/radial.py's Line: alpha_s^2 clipped at 0, 1e-12 floors and offsets, a stop at a < 0.01 a0 labelled 'closed'; "
+               "crun = core1d's regularized path: artificial viscosity, floors). Pass regularized=True to run them as a labelled diagnostic; "
+               "audit: proto/amtflow/SHATTER-STRICT.md section 7")
+
+
+def _gate(regularized):
+    if regularized is not True:
+        raise PermissionError(REGULARIZED)
+
+
+def run(jobs, T=100.0, every=0.25, tau0=None, maxsteps=1_500_000, tier=None, batch=64, regularized=None):
     """jobs -> results, same order. T and every in tau0 units (as rung0b's work()); jobs of one mode set and grid are batched together.
+    regularized=True is required: the path is diagnostic only (see REGULARIZED).
     A job may carry its own `T`, `every`, `maxsteps`."""
+    _gate(regularized)
     rad = _radial()
     tau0 = tau0 or rad.TAU0
     groups = {}
@@ -204,11 +217,12 @@ def call_crun(arrs, B, N, n0, R, modes, maxsteps, tier=None, state=None):
     return rec.view(np.float64).reshape(B, R + 1, 24), st.view(np.float64).reshape(B, S)
 
 
-def s1_jobs(jobs, marks, N=None, maxsteps=10 ** 9, tier=None, batch=32):
+def s1_jobs(jobs, marks, N=None, maxsteps=10 ** 9, tier=None, batch=32, regularized=None):
     """sweep1d.py's work() through the native column, rows only: for each S1 job (dicts as sweep1d.jobs() makes them) the records at `marks` (turns; 0 is added),
     stopping where work() stops. Returns one dict per job: `rows` (list of dicts with the keys of core1d.Run.look() plus E_near, J_near and turn), `dead`
     (None, 'blow-up', 'the cavity closed', 'spun down', 'books'), `steps`, and `tier`. Profiles and snapshots are not made here; call_crun(state=...) continues a run.
     Jobs of one mode set are batched together."""
+    _gate(regularized)
     sys.path[:0] = [str(PROTO / "amtflow" / "shatter"), str(PROTO / "amtline.ilk")]
     import hooks
     core = hooks._core1d()

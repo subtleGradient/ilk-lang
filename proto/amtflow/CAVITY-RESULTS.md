@@ -1,5 +1,7 @@
 # His cavity wall, day one: rung 0, G1, and attacks 1 to 3
 
+**Status (2026-12-12): quarantined from new physical conclusions** under Tom's no-fudge rule ([AGENTS.md](AGENTS.md)). The `Line` code reads α_s² < 0 as 0 (D9), uses 1e-12 floors and offsets, never checks that the medium's pressure stays ≥ 0, and stops at a < 0.01 a₀ with the label "closed". Every "closes the cavity" below means that stop, not a closure. Audit and scope: [SHATTER-STRICT.md](SHATTER-STRICT.md) §7. Nothing here is withdrawn.
+
 2026-12-11, UNRATIFIED. Rules: [CAVITY-PREREG.md](CAVITY-PREREG.md) (sha256 `c06efc9c…`, frozen 07:35, before any of this ran) and amendments CA-1 to CA-4 in [CAVITY-LEDGER.md](CAVITY-LEDGER.md), which also numbers his statements (H1–H34). The map of readings is [READINGS.md](READINGS.md). Code and receipts: `proto/amtflow/cavity/`. Streams: `~/amtflow-data/cavity/streams` on tosh and cake.
 
 ## G1

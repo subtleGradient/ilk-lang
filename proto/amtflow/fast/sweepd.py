@@ -68,7 +68,7 @@ def run(a):
         n = procs_now(a.reserve, a.max_procs)
         procs_now.mine = n
         t0 = time.time()
-        res = lines.run_parallel(chunk["jobs"], procs=n, chunk=4, T=chunk["T"], every=chunk["every"])
+        res = lines.run_parallel(chunk["jobs"], procs=n, chunk=4, T=chunk["T"], every=chunk["every"], regularized=True)
         for r in res:
             for k, v in list(r.items()):
                 if hasattr(v, "tolist"):
@@ -96,5 +96,9 @@ if __name__ == "__main__":
     d.add_argument("--every", type=float, default=0.25); d.add_argument("--regex", default="")
     r = sub.add_parser("run"); r.add_argument("queue"); r.add_argument("--reserve", type=int, default=2); r.add_argument("--max-procs", type=int, default=0); r.add_argument("--once", action="store_true")
     s = sub.add_parser("status"); s.add_argument("queue")
+    for sp in (d, r):
+        sp.add_argument("--regularized", action="store_true", help="run lrun's regularized path as a labelled diagnostic")
     a = ap.parse_args()
+    if a.cmd in ("deal", "run") and not a.regularized:     # GATE (2026-12-12, Tom's no-fudge rule): lrun is a regularized path
+        raise SystemExit("gated: lrun replays cavity/radial.py's regularized Line (proto/amtflow/SHATTER-STRICT.md section 7); --regularized for a diagnostic")
     {"deal": deal, "run": run, "status": status}[a.cmd](a)

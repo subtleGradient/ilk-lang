@@ -17,7 +17,7 @@ for tier in tiers:
     for law in (sys.argv[4].split(',') if False else "KTSQIYN"):
         j0 = next(j for j in base.values() if j["law"] == law)
         jobs = [dict(j0, G=j0["G"] * (1 + 0.01 * rng.standard_normal())) for _ in range(B)]
-        lines.run(jobs[:4], T=0.25, tier=tier)                                          # warm
-        t0 = time.perf_counter(); r = lines.run(jobs, T=T, tier=tier); w = time.perf_counter() - t0
+        lines.run(jobs[:4], T=0.25, tier=tier, regularized=True)                                          # warm
+        t0 = time.perf_counter(); r = lines.run(jobs, T=T, tier=tier, regularized=True); w = time.perf_counter() - t0
         st = sum(x["steps"] for x in r)
         print(f"tier {tier or lines.bound_tier():10s} law {law} N{N}: {st} run-steps in {w:6.2f}s = {w / st * 1e6:7.1f} us/run-step  {st / w:9.0f} run-steps/s  (dead {sum(x['dead'] is not None for x in r)})", flush=True)

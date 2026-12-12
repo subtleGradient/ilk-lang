@@ -13,10 +13,10 @@ def burn(a):
     law, N, seconds = a
     j0 = next(j for j in rung0b.jobs() if j["N"] == 800 and j["ext"] == "line" and j["case"] == "hM_rc" and j["law"] == law)
     jobs = [dict(j0, N=N, G=j0["G"] * (1 + 0.01 * i)) for i in range(16)]
-    lines.run(jobs[:4], T=0.2)
+    lines.run(jobs[:4], T=0.2, regularized=True)
     t0 = time.perf_counter(); n = 0
     while time.perf_counter() - t0 < seconds:
-        n += sum(r["steps"] for r in lines.run(jobs, T=1.0))
+        n += sum(r["steps"] for r in lines.run(jobs, T=1.0, regularized=True))
     return n / (time.perf_counter() - t0)
 
 

@@ -1,0 +1,490 @@
+{
+ "A K: steady irrotational hollow vortex, wall swirl 1.1391c: P(r) exact, wall at rest, J and energy, converging": {
+  "ok": true,
+  "orders": {
+   "wall_drift": [
+    1.9764935205199656,
+    1.9949623593495678,
+    1.9973906975844533
+   ],
+   "P_near_wall": [
+    1.8839490490829993,
+    1.9572839778351825,
+    1.9722144508368347
+   ],
+   "energy": [
+    4.464919216589023,
+    4.600635343684512,
+    4.594947819034696
+   ]
+  },
+  "rows": [
+   {
+    "N": 150,
+    "stop": null,
+    "wall_drift": 0.0007358239369934516,
+    "P_err_wall10": 0.0016895982183517955,
+    "P_err_all": 0.0016895982183517955,
+    "P_wall_extrap": 0.010261177153114878,
+    "energy_err_over_kinetic": 3.7178166008226977e-09,
+    "J_err": 0.0
+   },
+   {
+    "N": 300,
+    "stop": null,
+    "wall_drift": 0.00018697781303189664,
+    "P_err_wall10": 0.00045778153263953403,
+    "P_err_all": 0.00045778153263953403,
+    "P_wall_extrap": 0.0027686236086918448,
+    "energy_err_over_kinetic": 1.683500888344232e-10,
+    "J_err": 0.0
+   },
+   {
+    "N": 600,
+    "stop": null,
+    "wall_drift": 4.690796208062231e-05,
+    "P_err_wall10": 0.0001178846019694868,
+    "P_err_all": 0.0001178846019694868,
+    "P_wall_extrap": 0.0007200942856897923,
+    "energy_err_over_kinetic": 6.938795886121826e-12,
+    "J_err": 0.0
+   },
+   {
+    "N": 1200,
+    "stop": null,
+    "wall_drift": 1.17482195061136e-05,
+    "P_err_wall10": 3.0044250467931022e-05,
+    "P_err_all": 3.0044250467931022e-05,
+    "P_wall_extrap": 0.00018360204786868964,
+    "energy_err_over_kinetic": 2.8712234365051273e-13,
+    "J_err": 0.0
+   }
+  ],
+  "finest": {
+   "wall_drift": 1.17482195061136e-05,
+   "P_err_wall10": 3.0044250467931022e-05,
+   "P_err_all": 3.0044250467931022e-05,
+   "P_wall_extrap": 0.00018360204786868964,
+   "energy_err_over_kinetic": 2.8712234365051273e-13,
+   "J_err": 0.0
+  }
+ },
+ "A S: steady irrotational hollow vortex, wall swirl 1.1774c: P(r) exact, wall at rest, J and energy, converging": {
+  "ok": true,
+  "orders": {
+   "wall_drift": [
+    1.9802056367494343,
+    1.9925591075215914,
+    1.996967235319162
+   ],
+   "P_near_wall": [
+    1.943249244443759,
+    1.972312858124841,
+    1.9862859210729022
+   ],
+   "energy": [
+    5.899205679816941,
+    4.930743215503575,
+    null
+   ]
+  },
+  "rows": [
+   {
+    "N": 150,
+    "stop": null,
+    "wall_drift": 0.001222871027439787,
+    "P_err_wall10": 0.0012275579031930661,
+    "P_err_all": 0.0012275579031930661,
+    "P_wall_extrap": 0.008083022386663107,
+    "energy_err_over_kinetic": 3.3012568726267387e-10,
+    "J_err": 0.0
+   },
+   {
+    "N": 300,
+    "stop": null,
+    "wall_drift": 0.0003099412366103227,
+    "P_err_wall10": 0.00031920205237101484,
+    "P_err_all": 0.00031920205237101484,
+    "P_wall_extrap": 0.00208217160308833,
+    "energy_err_over_kinetic": 5.531481422154155e-12,
+    "J_err": 0.0
+   },
+   {
+    "N": 600,
+    "stop": null,
+    "wall_drift": 7.788598236446731e-05,
+    "P_err_wall10": 8.134677574300753e-05,
+    "P_err_all": 8.134677574300753e-05,
+    "P_wall_extrap": 0.0005261771287700771,
+    "energy_err_over_kinetic": 1.8135930771825947e-13,
+    "J_err": 0.0
+   },
+   {
+    "N": 1200,
+    "stop": null,
+    "wall_drift": 1.9512470692983896e-05,
+    "P_err_wall10": 2.0530933756202074e-05,
+    "P_err_all": 2.0530933756202074e-05,
+    "P_wall_extrap": 0.00013208830788143978,
+    "energy_err_over_kinetic": 0.0,
+    "J_err": 0.0
+   }
+  ],
+  "finest": {
+   "wall_drift": 1.9512470692983896e-05,
+   "P_err_wall10": 2.0530933756202074e-05,
+   "P_err_all": 2.0530933756202074e-05,
+   "P_wall_extrap": 0.00013208830788143978,
+   "energy_err_over_kinetic": 0.0,
+   "J_err": 0.0
+  }
+ },
+ "A Q: steady irrotational hollow vortex, wall swirl 1.4142c: P(r) exact, wall at rest, J and energy, converging": {
+  "ok": true,
+  "orders": {
+   "wall_drift": [
+    0.9134155784445972,
+    0.9391215926917756,
+    0.9549685357770776
+   ],
+   "P_near_wall": [
+    1.0183305621107048,
+    1.409047091363651,
+    1.6520018976297626
+   ],
+   "energy": [
+    3.2946387917776003,
+    3.5629931277223252,
+    3.7486019463102593
+   ]
+  },
+  "rows": [
+   {
+    "N": 150,
+    "stop": null,
+    "wall_drift": 0.034014953102198486,
+    "P_err_wall10": 0.0005655997556414175,
+    "P_err_all": 0.001569364101949744,
+    "P_wall_extrap": -0.005238899281527192,
+    "energy_err_over_kinetic": 7.839718487614768e-06,
+    "J_err": 0.0
+   },
+   {
+    "N": 300,
+    "stop": null,
+    "wall_drift": 0.018059444558612858,
+    "P_err_wall10": 0.0002792294162899285,
+    "P_err_all": 0.0007857800697181894,
+    "P_wall_extrap": -0.002207937073277276,
+    "energy_err_over_kinetic": 7.989422106256634e-07,
+    "J_err": 0.0
+   },
+   {
+    "N": 600,
+    "stop": null,
+    "wall_drift": 0.009418909410009002,
+    "P_err_wall10": 0.00010514671976435594,
+    "P_err_all": 0.00041395602328497816,
+    "P_wall_extrap": -0.0007015279536048461,
+    "energy_err_over_kinetic": 6.760013466877134e-08,
+    "J_err": 0.0
+   },
+   {
+    "N": 1200,
+    "stop": null,
+    "wall_drift": 0.004858771168259057,
+    "P_err_wall10": 3.3457509086318594e-05,
+    "P_err_all": 0.00021351292808158284,
+    "P_wall_extrap": -0.00019712305011059867,
+    "energy_err_over_kinetic": 5.029281369720311e-09,
+    "J_err": 0.0
+   }
+  ],
+  "finest": {
+   "wall_drift": 0.004858771168259057,
+   "P_err_wall10": 3.3457509086318594e-05,
+   "P_err_all": 0.00021351292808158284,
+   "P_wall_extrap": -0.00019712305011059867,
+   "energy_err_over_kinetic": 5.029281369720311e-09,
+   "J_err": 0.0
+  }
+ },
+ "B K: steady co-rotating sheath (R/r)^0.771, wall swirl c: P(r) exact from radial balance, converging": {
+  "ok": true,
+  "orders": {
+   "wall_drift": [
+    1.9881839510241244,
+    1.994810416188799,
+    1.9975037568848406
+   ],
+   "P_near_wall": [
+    1.907752172275201,
+    1.9477195303714256,
+    1.9743654859214779
+   ],
+   "energy": [
+    4.401308806637808,
+    4.339844512451986,
+    3.5849617552099566
+   ]
+  },
+  "rows": [
+   {
+    "N": 150,
+    "stop": null,
+    "wall_drift": 0.001211985127124393,
+    "P_err_wall10": 0.0013615671295623688,
+    "P_err_all": 0.0013615671295623688,
+    "P_wall_extrap": 0.00729145696429051,
+    "energy_err_over_kinetic": 2.2333799426207304e-10,
+    "J_err": 0.0
+   },
+   {
+    "N": 300,
+    "stop": null,
+    "wall_drift": 0.00030548809077468597,
+    "P_err_wall10": 0.00036286779871730346,
+    "P_err_all": 0.00036286779871730346,
+    "P_wall_extrap": 0.0019548254747457777,
+    "energy_err_over_kinetic": 1.0569066745638223e-11,
+    "J_err": 0.0
+   },
+   {
+    "N": 600,
+    "stop": null,
+    "wall_drift": 7.664723866196432e-05,
+    "P_err_wall10": 9.406464663685998e-05,
+    "P_err_all": 9.406464663685998e-05,
+    "P_wall_extrap": 0.0005062443027711826,
+    "energy_err_over_kinetic": 5.219312083051129e-13,
+    "J_err": 0.0
+   },
+   {
+    "N": 1200,
+    "stop": null,
+    "wall_drift": 1.9194993352567025e-05,
+    "P_err_wall10": 2.3937742707591525e-05,
+    "P_err_all": 2.3937742707591525e-05,
+    "P_wall_extrap": 0.0001288375882796738,
+    "energy_err_over_kinetic": 4.3494289834383774e-14,
+    "J_err": 0.0
+   }
+  ],
+  "finest": {
+   "wall_drift": 1.9194993352567025e-05,
+   "P_err_wall10": 2.3937742707591525e-05,
+   "P_err_all": 2.3937742707591525e-05,
+   "P_wall_extrap": 0.0001288375882796738,
+   "energy_err_over_kinetic": 4.3494289834383774e-14,
+   "J_err": 0.0
+  }
+ },
+ "C: near-incompressible Rayleigh collapse of an open cylinder, consistent start: t(R0/2) converges in N and, extrapolated to P_c -> 0, meets the incompressible exact value": {
+  "ok": false,
+  "extrapolated_ratio_at_Pc0": 0.9947178963575056,
+  "slope_in_Pc": 0.6288402297888125,
+  "ratio_by_Pc": {
+   "0.02": 1.0070152853823027,
+   "0.01": 1.0018445453683322,
+   "0.005": 0.9973032663644906
+  },
+  "energy_err_finest": [
+   3.2053193345083073e-10,
+   2.521305868412521e-10,
+   1.9220617124636225e-10
+  ],
+  "rows": [
+   {
+    "pc": 0.02,
+    "N": 100,
+    "t_half": 9.124694400533906,
+    "t_inc": 8.973904672939959,
+    "stop": null,
+    "energy_err_over_kinetic": 1.689794605055855e-07
+   },
+   {
+    "pc": 0.02,
+    "N": 200,
+    "t_half": 9.05844389034086,
+    "t_inc": 8.918070697542662,
+    "stop": null,
+    "energy_err_over_kinetic": 2.049259637356996e-08
+   },
+   {
+    "pc": 0.02,
+    "N": 400,
+    "t_half": 9.056805035539504,
+    "t_inc": 8.918070879190534,
+    "stop": null,
+    "energy_err_over_kinetic": 2.580665806575595e-09
+   },
+   {
+    "pc": 0.02,
+    "N": 800,
+    "t_half": 9.041845640295536,
+    "t_inc": 8.904358205906803,
+    "stop": null,
+    "energy_err_over_kinetic": 3.2053193345083073e-10
+   },
+   {
+    "pc": 0.01,
+    "N": 100,
+    "t_half": 12.836661185610938,
+    "t_inc": 12.691017695914983,
+    "stop": null,
+    "energy_err_over_kinetic": 1.3326739243107533e-07
+   },
+   {
+    "pc": 0.01,
+    "N": 200,
+    "t_half": 12.74448221417381,
+    "t_inc": 12.61205653066692,
+    "stop": null,
+    "energy_err_over_kinetic": 1.6047829285985565e-08
+   },
+   {
+    "pc": 0.01,
+    "N": 400,
+    "t_half": 12.742545636576637,
+    "t_inc": 12.612056787555805,
+    "stop": null,
+    "energy_err_over_kinetic": 2.0098988530840634e-09
+   },
+   {
+    "pc": 0.01,
+    "N": 800,
+    "t_half": 12.721456549513213,
+    "t_inc": 12.592664139021563,
+    "stop": null,
+    "energy_err_over_kinetic": 2.521305868412521e-10
+   },
+   {
+    "pc": 0.005,
+    "N": 100,
+    "t_half": 18.067318669718613,
+    "t_inc": 17.947809345879918,
+    "stop": null,
+    "energy_err_over_kinetic": 9.974229732584587e-08
+   },
+   {
+    "pc": 0.005,
+    "N": 200,
+    "t_half": 17.940665172331595,
+    "t_inc": 17.836141395085324,
+    "stop": null,
+    "energy_err_over_kinetic": 1.2028775635457826e-08
+   },
+   {
+    "pc": 0.005,
+    "N": 400,
+    "t_half": 17.938167203528145,
+    "t_inc": 17.836141758381068,
+    "stop": null,
+    "energy_err_over_kinetic": 1.51617063328599e-09
+   },
+   {
+    "pc": 0.005,
+    "N": 800,
+    "t_half": 17.909098464431917,
+    "t_inc": 17.808716411813606,
+    "stop": null,
+    "energy_err_over_kinetic": 1.9220617124636225e-10
+   }
+  ]
+ },
+ "C at his P_c = 1/2 (no closed form): t(R0/2) self-converges, or the run stops where it leaves the domain": {
+  "ok": true,
+  "t_half": [
+   1.5802242800733204,
+   1.5672780351992575,
+   1.5664449016440838,
+   1.5638904030899194
+  ],
+  "differences": [
+   0.012946244874062929,
+   0.0008331335551736707,
+   0.0025544985541643417
+  ],
+  "stops": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "D Q law: release into the open cavity, the exact centred rarefaction to vacuum: density (L1 over the fan) and front speed converge": {
+  "ok": true,
+  "orders": {
+   "rho_L1": [
+    0.8926787573647293,
+    0.8773766880016619,
+    0.8785598229292416
+   ],
+   "front": [
+    0.4351922701151978,
+    0.43640835710107,
+    0.4388021932748819
+   ]
+  },
+  "finest": {
+   "rho_L1": 0.00022593454001993245,
+   "front": 1.8739732881113014,
+   "energy_err_over_kinetic": 2.5076132082455086e-05
+  },
+  "rows": [
+   {
+    "N": 200,
+    "t": 1.0,
+    "stop": null,
+    "rho_L1": 0.001416756689830965,
+    "front": 1.6874401708846563,
+    "front_exact": 2.0,
+    "energy_err_over_kinetic": 0.00020045056845099384
+   },
+   {
+    "N": 400,
+    "t": 1.0,
+    "stop": null,
+    "rho_L1": 0.0007630837224003149,
+    "front": 1.7688322565791168,
+    "front_exact": 2.0,
+    "energy_err_over_kinetic": 0.00010027647945809959
+   },
+   {
+    "N": 800,
+    "t": 1.0,
+    "stop": null,
+    "rho_L1": 0.0004153894756261908,
+    "front": 1.8291735059538041,
+    "front_exact": 2.0,
+    "energy_err_over_kinetic": 5.014737441582485e-05
+   },
+   {
+    "N": 1600,
+    "t": 1.0,
+    "stop": null,
+    "rho_L1": 0.00022593454001993245,
+    "front": 1.8739732881113014,
+    "front_exact": 2.0,
+    "energy_err_over_kinetic": 2.5076132082455086e-05
+   }
+  ]
+ },
+ "E K law: the same release asks for a layer of finite mass at P = 0 (rho = rho_cut): strict stops there, unresolved, at every grid": {
+  "ok": true,
+  "stops": [
+   {
+    "N": 200,
+    "t": 0.018000018024031308,
+    "what": "medium at or below the cut-off density: P <= 0, outside the ",
+    "value": 0.56987567314824
+   },
+   {
+    "N": 400,
+    "t": 0.009000002262473572,
+    "what": "medium at or below the cut-off density: P <= 0, outside the ",
+    "value": 0.5698754275914559
+   }
+  ]
+ }
+}

@@ -59,7 +59,7 @@ def one(a):
     rows32, s32, w32 = numpy_run(j, T, every, True)
     rows64, s64, _ = numpy_run(j, T, every, False)
     t0 = time.time()
-    nat = lines.run([j], T=T, every=every, tier=tier, maxsteps=1_500_000)[0]
+    nat = lines.run([j], T=T, every=every, tier=tier, maxsteps=1_500_000, regularized=True)[0]
     wn = time.time() - t0
     key = lambda rows, k: [r.get(k, 0.0) for r in rows]  # noqa: E731
     err = {k: rel(key(rows32, k), nat[k]) for k in SERIES}

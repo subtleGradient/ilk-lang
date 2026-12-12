@@ -20,7 +20,7 @@ if __name__ == "__main__":
     J = [j for j in rung0b.jobs() if re.search(rx, j["id"]) and j["id"] in old]
     print(len(J), "jobs of", len(old), "stored; procs", procs, "tier", lines.bound_tier(), flush=True)
     t0 = time.time()
-    res, cpu = lines.run_parallel(J, procs=procs, T=100.0, every=0.25, chunk=4, hints=[old[j['id']]['steps'] for j in J], return_cpu=True)
+    res, cpu = lines.run_parallel(J, procs=procs, T=100.0, every=0.25, chunk=4, hints=[old[j['id']]['steps'] for j in J], return_cpu=True, regularized=True)
     wall = time.time() - t0
     steps = sum(r["steps"] for r in res)
     npy = sum(old[j['id']]['wall_s'] for j in J)
