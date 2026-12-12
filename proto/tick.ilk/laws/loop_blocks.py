@@ -6,6 +6,7 @@ from loop_words import PKG, ROOT, elf, extract
 
 sys.path.insert(0, str(ROOT / "ilk/lean/test"))
 import a64_insts
+import loop_history
 import loop_index
 import loop_route
 import loop_state
@@ -281,6 +282,9 @@ def proof(words):
     out.append("theorem headerAtSend_proof : headerAtSend := headerFrom indexedAccess_proof headPath_proof")
     out.append("theorem ageTransition_proof : ageTransition := ageFrom ageBlock_proof")
     out.extend(loop_route.generate(words, a64_insts.decode))
+    out.append("\n-- History rows")
+    out.append((PKG / "laws/loop_history.lean").read_text().rstrip())
+    out.extend(loop_history.generate(words, a64_insts.decode))
     out.append("")
     return "\n".join(out)
 

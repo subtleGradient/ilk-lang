@@ -1,7 +1,7 @@
 ---
 id: task-tick-loop-serving
 level: low
-status: pending
+status: done
 blocked_by: ["task-tick-loop-indexed", "task-tick-loop-history-induction"]
 ---
 
@@ -67,10 +67,9 @@ Derive these facts from the run. Leave scheduling and latency separate.
   gate for the three AArch64 callees is skipped; the separate [ELF binding](../proto/tick.ilk/laws/loop_words.py)
   still checks the shipped words.
 
-## Gap
-
-The checked transfers have not yet been joined by [history induction](task-tick-loop-history-induction.md).
-`validWaiting`, `validPage` and `pagesOf` consume the local slot/history relation `valid`.
-No current theorem derives `valid` at the count call. In particular `countClock` identifies
-the pre-clock trace and `countLive` counts physical mode-2 slots, but **neither proves
-the returned number is `tickCount`**. No whole-loop rung earned.
+- `31e1b52`: the [history induction](task-tick-loop-history-induction.md#evidence)
+  establishes `valid` at 284 from `serviceStart`, distinct setup descriptors and the
+  executed prefix. `parserHistory`, `waitingFrontier` and `servingSnapshot` checked
+  on cake. The last composes `countClock`, `pagesOf` and `countLive` to prove exact
+  pre-clock membership and `tickCount`. This closes the snapshot gap. Full
+  [trace refinement](task-tick-loop-trace.md) remains separate.

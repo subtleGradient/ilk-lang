@@ -760,3 +760,35 @@ def setupSurvives : Prop :=
     (∀ f, f ∈ ls ++ [ep,tm] → f ∈ openAfter (ls ++ [ep,tm]) tr ∧ isConn tr f = false) ∧
     ((s.getX 20#5).toNat = tm → t.pc = pcAt 274 →
       request t = .read tm 8 ∧ ∀ f, f ∈ clients ls ep tm tr → f ≠ tm)
+
+-- History induction
+def parserHistory : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep,tm]).Nodup → serviceStart s tm →
+    prefixRun ep n (ls ++ [ep,tm]) ws s tr t → t.pc = pcAt 183 →
+    let f := (t.xn 28).toNat
+    let bs := payload t 268439552 (t.xn 3).toNat
+    ∃ h, tr = h ++ [⟨.read f 4096,.bytes bs⟩] ∧ isConn h f = true ∧
+      slotMode t.mem f = 1 ∧ waitingAt t.mem h f 0 ∧
+      feed start (got tr f) = feed (tick.parse.stOf (field t.mem f 4)) bs
+
+-- On the pre-clock side age is current. The count call sees the same slots,
+-- one clock later, before the scan has incremented any waiting client's age.
+def servingSnapshot : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → serviceStart s tm →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t → t.pc = pcAt 284 →
+    ∃ before sec, tr = before ++ [⟨.clockGettime, .time sec⟩] ∧
+      clients ls ep tm tr = clients ls ep tm before ∧
+      (∀ f, f ∈ clients ls ep tm before →
+        (slotMode t.mem f = 1 → waitingAt t.mem before f 0 ∧ waitingAt t.mem tr f 1) ∧
+        (slotMode t.mem f = 2 ↔ served before f = true)) ∧
+      modeClients t (clients ls ep tm tr) = (clients ls ep tm before).filter (served before) ∧
+      completes t 284 441 Cell.TickLoopAarch64.slotsBody fun u _ =>
+        (u.wordAt 268436480).toNat = tickCount ls ep tm before
+
+def waitingFrontier : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → serviceStart s tm →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t →
+    ∀ f, f ∈ clients ls ep tm tr → slotMode t.mem f = 1 →
+      ((t.pc = pcAt 137 ∨ t.pc = pcAt 149 ∨ t.pc = pcAt 171 ∨ t.pc = pcAt 280) →
+        waitingAt t.mem tr f 0) ∧
+      (t.pc = pcAt 291 → waitingAt t.mem tr f (if f < (t.getX 15#5).toNat then 0 else 1))

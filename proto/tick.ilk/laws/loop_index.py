@@ -160,8 +160,8 @@ def advance(i, j, jump=False):
             yield "  refine Nat.lt_of_not_ge h"
 
 
-def execute(i, w, d, *, book_edge=None, route=False):
-    """Decode once for both inductions; the caller proves the fall-through edge."""
+def execute(i, w, d, *, book_edge=None, route=False, history=False):
+    """Share the decoded step across inductions; the caller proves the fall-through edge."""
     book = book_edge is not None
     op = d.split()[0][1:]
     yield f"  have f : fetch loopEnv s.pc = some {w:#x} := by simp only [pc]; decide +kernel"
@@ -170,6 +170,8 @@ def execute(i, w, d, *, book_edge=None, route=False):
     yield "  refine fun t a h ↦ ?_"
     rules = [f"exec_{op}"]
     flags = (164, 222, 236, 297, 299, 322) if book else (145, 177)
+    if history:
+        flags += (173, 175, 187, 189, 215, 305)
     if i in flags:
         rules.extend(["getWSP_eq", "getXSP_eq", "BitVec.reduceEq", "Bool.false_eq_true",
                       "↓reduceIte", "BitVec.reduceSetWidth", "BitVec.reduceNot"])
