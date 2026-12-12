@@ -1,7 +1,7 @@
 ---
 id: task-flight-wasm-prove
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-flight-wasm-model", "task-flight-wasm"]
 ---
 
@@ -13,3 +13,11 @@ stack assumptions. Keep host scheduling and the duplex protocol outside the enco
 
 Done when the actual module earns `proved (draft law)` for byte output, termination and memory footprint on
 valid arenas, proof reuse tracks the module and model, and the proof rejects a behaviour-changing mutant.
+
+## Evidence — 2026-12-12
+
+- [Leaf replay](../proto/flight.ilk/ref/wasm/prove.py), tosh: checked module `wasm:ede65051cdc2c112`,
+  function 6 `$lit`, instruction bytes `200020012002fc0a0000200020026a0b` at offset 1311.
+  [Lit.witness](../proto/flight.ilk/ref/wasm/Lit.lean) checks the result of `$lit(100,200,3)` on one
+  page: 103. Reassembling with `i32.sub` at offset 1325 instead of `i32.add` returns 97 in Node
+  and rejects the same Lean witness. This is a leaf example, no encoder label.
