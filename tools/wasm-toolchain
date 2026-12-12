@@ -14,11 +14,13 @@ PINS=(
   "wabt 1.0.42 https://github.com/WebAssembly/wabt/releases/download/1.0.42/wabt-1.0.42-linux-x64.tar.gz 84895407a6bbb80e918f33b16b2fb2206021c150b6bc9ff6f761263a745ab131"
   "binaryen 134.a https://github.com/WebAssembly/binaryen/releases/download/version_134.a/binaryen-version_134.a-x86_64-linux.tar.gz 1d36402f83ccef82f7d53ed5cc4a1f55b73b4e9e141e469397cdcdc33d46f6dd"
   "wasi-sdk 35.0 https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-35/wasi-sdk-35.0-x86_64-linux.tar.gz 92848e3c1e3ba924d88489232ab916af7e7ff143ae9dd5f0e437ee0ba4e88d72"
+  "testsuite 5d0c1b450fa8 https://codeload.github.com/WebAssembly/testsuite/tar.gz/5d0c1b450fa8c1adfe2224a045c84f04156b08b2 95146ce365d81807bbf750f87196fb24c9f4ed18250957f1154fcf8b9098b0a8"
   "jsshell 162.0 https://archive.mozilla.org/pub/firefox/releases/162.0/jsshell/jsshell-linux-x86_64.zip 54b20bfc52a41ef85f4da963c93fdbbed20502be863ede8b92b2b9f12ffddf66"
 )
 WASMTIME_PY="wasmtime==51.0.0 --hash=sha256:cb4a48bae3de3c0ca99a67e05debbe4bfe48bea7f25ac71ee42fb3fd681ef93c"
 # Wasmtime (Cranelift), the engine that is not a browser's: its Python embedding, the PyPI wheel above (manylinux x86-64),
 # in a venv of its own at $ILK_WASM/wasmtime-py-51.0.0 (pip --require-hashes). The WebAssembly model's difftest drives it.
+# testsuite: WebAssembly/testsuite at that commit (2026-12-10), the spec's own core tests: the model runs them (spec.py).
 # The engines besides: Node (V8) and Chromium are the host's; JavaScriptCore is WebKitGTK's shell (/usr/lib/webkit2gtk-4.1/jsc
 # on tosh); SpiderMonkey is Mozilla's jsshell above (the `js` binary of Firefox 162.0, sha256 from that release's SHA256SUMS).
 

@@ -24,7 +24,7 @@ while [ $# -gt 0 ]; do
 done
 lake build wasmdiff 2>&1 | tail -1
 P=${WASM_JOBS:-4}
-OUT=wasm/out; mkdir -p "$OUT" wasm/results; rm -f "$OUT"/*
+OUT=${OUT:-wasm/out}; mkdir -p "$OUT" wasm/results; rm -f "$OUT"/*
 echo "engines: node $(node --version), $(js --version 2>&1 | head -1), jsc $JSC, wasmtime $("$WT" -c 'import importlib.metadata as m; print(m.version("wasmtime"))')"
 run_shard() {
   i=$1

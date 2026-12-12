@@ -12,6 +12,8 @@ holds the two to the same memory.
     wasmdiff CASES OUT [--fuel N]
     wasmdiff --decode BODIES OUT     one body (hex) per line in, its instructions out (`showInstr`), or `none`
                                      (decode_parity.py holds it to ilk/mc/wasm.py)
+    wasmdiff --script SCRIPTS OUT    one module per line with a list of calls, run in order on one instance (the state
+                                     of each call is the last one's): the spec's own tests (spec.py)
 -/
 import Lean.Data.Json
 import IlkLean.Wasm.Sem
@@ -68,7 +70,7 @@ def quote (s : String) : String := "\"" ++ s ++ "\""
 
 -- The module the model runs, and its first state but for the case's window and globals; `none` with the reason if a
 -- body does not decode (an instruction not admitted, a broken structure).
-def loadModule (l : Json) : Except String (IlkLean.Wasm.Module × List Val × Nat × List (Nat × Array (BitVec 8))) := do
+def loadModule (l : Json) (stub : Bool := false) : Except String (IlkLean.Wasm.Module × List Val × Nat × List (Nat × Array (BitVec 8))) := do
   let types := (arr l "types").toList.map fun t =>
     match t.getArr?.toOption with
     | some #[ps, rs] => ((ps.getArr?.toOption.getD #[]).toList.map (valTy ∘ jstr),
@@ -79,7 +81,9 @@ def loadModule (l : Json) : Except String (IlkLean.Wasm.Module × List Val × Na
   for f in arr l "funcs" do
     let (ps, rs) := types[nat f "type"]!
     match decodeBody (hexBytes (str f "body")).toList with
-    | none => throw s!"function {k} does not decode"
+    | none =>
+      if stub then funcs := funcs ++ [{ params := ps, results := rs, locals := [], body := [.unreachable, .end_] }]
+      else throw s!"function {k} does not decode"
     | some body => funcs := funcs ++ [{ params := ps, results := rs, locals := (arr f "locals").toList.map (valTy ∘ jstr), body }]
     k := k + 1
   let globals := (arr l "globals").toList.map typed
@@ -166,8 +170,42 @@ def decodeMode (inp outp : String) : IO UInt32 := do
   h.flush
   return 0
 
+-- A module's first state: its globals, its memory with the active data segments in it, its minimum size.
+def initState (globals : List Val) (pages : Nat) (data : List (Nat × Array (BitVec 8))) : State :=
+  let mem : Mem := fun a => match data.reverse.find? (fun (b, bs) => b ≤ a ∧ a < b + bs.size) with
+    | some (b, bs) => bs[a - b]!
+    | none => 0
+  { stack := [], frames := [], globals, mem, pages }
+
+def scriptMode (inp outp : String) (fuel : Nat) : IO UInt32 := do
+  let h ← IO.FS.Handle.mk outp .write
+  for line in (← IO.FS.lines inp) do
+    if line.isEmpty then continue
+    match Json.parse line with
+    | .error e => throw (IO.userError s!"bad json: {e}")
+    | .ok j =>
+      let id := str j "id"
+      match loadModule (j.getObjValD "lean") true with
+      | .error e => h.putStrLn s!"\{\"id\":{quote id},\"error\":{quote e}}"
+      | .ok (m, g, pages, data) =>
+        let mut s := initState g pages data
+        let mut outs : Array String := #[]
+        for c in arr j "calls" do
+          let (r, _) := invoke m (nat c "f") ((arr c "args").toList.map typed) s fuel
+          let (t, vs, s') := match r with
+            | .done vs s' => (0, vs, s')
+            | .trap _ s' => (1, [], s')
+            | .invalid _ s' => (2, [], s')
+            | .fuel s' => (3, [], s')
+          s := s'
+          outs := outs.push s!"[{t},[{",".intercalate (vs.map (quote ∘ showVal))}]]"
+        h.putStrLn s!"\{\"id\":{quote id},\"out\":[{",".intercalate outs.toList}]}"
+  h.flush
+  return 0
+
 def main (argv : List String) : IO UInt32 := do
   if argv[0]! == "--decode" then return ← decodeMode argv[1]! argv[2]!
+  if argv[0]! == "--script" then return ← scriptMode argv[1]! argv[2]! 2000000
   let inp := argv[0]!
   let outp := argv[1]!
   let fuel := match argv.drop 2 with
