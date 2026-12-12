@@ -210,7 +210,7 @@ def fam_locals(out, r, n, only):
     if only and not ({"local.get", "local.set"} & set(only)):
         return
     per = 64
-    for _ in range(max(1, n // (per * 8))):
+    for _ in range(-(-n // (per * 8))):
         funcs, cases = [], []
         for fi in range(per):
             params = [r.r.choice(("i32", "i64")) for _ in range(r.r.randrange(1, 5))]
@@ -235,7 +235,7 @@ def fam_globals(out, r, n, only):
         return
     gts = ["i32", "i64", "i32", "i64", "i32", "i64"]
     per = 64
-    for _ in range(max(1, n // (per * 8))):
+    for _ in range(-(-n // (per * 8))):
         funcs, cases = [], []
         for fi in range(per):
             body = []
