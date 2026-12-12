@@ -37,7 +37,6 @@ run_shard() {
 }
 for i in $(seq 0 $((P - 1))); do run_shard "$i" & done
 wait
-for k in cases v8 sm jsc wt lean; do cat "$OUT"/$k.* > "$OUT/$k.all"; done
-python3 wasm/compare.py "$OUT/cases.all" "$OUT/lean.all" "$OUT/wt.all" "$OUT/v8.all" "$OUT/sm.all" "$OUT/jsc.all" \
+python3 wasm/compare.py "$OUT/cases.*" "$OUT/lean.*" "$OUT/wt.*" "$OUT/v8.*" "$OUT/sm.*" "$OUT/jsc.*" \
   --phase "$PHASE" --min-random "$N" --json "wasm/results/phase$PHASE${ONLY[@]:+-partial}.json" "${PARTIAL[@]}" \
   ${ONLY[@]:+--partial}

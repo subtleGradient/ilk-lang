@@ -479,8 +479,10 @@ def fam_control(out, r, n, only):
     if only and not (want & set(only)):
         return
     per, calls = 4, 6
-    made = 0
-    while made < n:
+    cnt = {k: 0 for k in want}
+    loops = 0
+    while min(cnt.values()) < n and loops < 50 * n:          # until every control instruction has n cases
+        loops += 1
         funcs, cases, used, nps = [], [], set(), []
         for fi in range(per):
             np_ = r.r.randrange(1, 4)
@@ -493,7 +495,9 @@ def fam_control(out, r, n, only):
         for _ in range(calls):
             fi = r.r.randrange(per)
             cases.append(case(fi, [("i32", r.val(32)) for _ in range(nps[fi])]))
-        made += len(cases)
+        for k in used | {"end"}:
+            if k in cnt:
+                cnt[k] += len(cases)
         out.module("control", sorted(used | {"end", "local.get", "local.set", "i32.const"}), "(module " + "\n".join(funcs) + ")", cases)
     # the ladder: which label br_table takes is visible in the result
     for _ in range(max(1, n // 400)):
