@@ -896,3 +896,33 @@ def loopProgress : Prop :=
     (atTrap s → userBuffers s ∧ (∀ nr, request s ≠ .other nr) ∧ canResume ep f w s) ∧
     (¬ atTrap s → ∃ u, internalStep s u) ∧
     ∃ more u, prefixRun ep 1 f w s more u ∧ prefixRun ep (n+1) fs ws o (tr ++ more) u
+
+-- Data footprint at every cut of the run. BLs are single loop transitions,
+-- but the permission check includes the entire first-return access log.
+def arenaFrame (s t : State) : Prop :=
+  ∀ a : BitVec 64, ¬ writable a.toNat → t.mem a = s.mem a
+
+def bodyFootprint (s : State) (delta : BitVec 64) (body : List (BitVec 32)) : Prop :=
+  let base := s.pc + delta
+  ∀ k t log, Returns ⟨base,body,allowAll⟩ ((s.setX 30 (s.pc+4)).setPC base) k t log → mapped log
+
+def externalFootprint (s : State) (w : BitVec 32) : Prop :=
+  match w with
+  | 0x94000090 => bodyFootprint s (4*144) Cell.TickLoopAarch64.parseBody
+  | 0x9400009d => bodyFootprint s (4*157) Cell.TickLoopAarch64.slotsBody
+  | 0x9400006f => bodyFootprint s (4*111) Cell.TickLoopAarch64.renderBody
+  | 0xf9420b61 => ∀ i, i < 8 → writable ((s.getX 27).toNat + 1040 + i)
+  | _ => False
+
+def localFootprint (s : State) : Prop :=
+  (∀ u a, IlkLean.A64.step loopEnv s = .ok (u,some a) →
+    ∀ i, i < a.bytes → writable (a.addr.toNat+i)) ∧
+  (∀ w, fetch loopEnv s.pc = some w → externalWord w = true → externalFootprint s w) ∧
+  (atTrap s → userBuffers s) ∧
+  (∀ u, internalStep s u → arenaFrame s u) ∧
+  (∀ fs ws ev u, svc fs ws s ev u → arenaFrame s u)
+
+def loopFootprint : Prop :=
+  ∀ ls ep tm o n tr s, traceStart ls ep tm o →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) o tr s →
+    localFootprint s ∧ arenaFrame o s

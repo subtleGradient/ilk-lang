@@ -302,6 +302,7 @@ def proof(words):
     out.append((PKG / "laws/loop_exact.lean").read_text().rstrip())
     out.append("\n-- Total loop")
     out.append((PKG / "laws/loop_progress.lean").read_text().rstrip())
+    out.append((PKG / "laws/loop_frame.lean").read_text().rstrip())
     out.append("")
     return "\n".join(out)
 

@@ -185,6 +185,14 @@ which errors Linux can actually return. To apply the step to a running process, 
 kernel must return normally under the [syscall assumptions](#trace-and-syscall-assumptions).
 In particular a wait for readiness may stay pending indefinitely.
 
+[loopFootprint](laws/loop_frame.lean) checks data permissions at every reachable
+`traceStart` prefix. Ordinary loads and stores and both halves of the seconds load
+stay in the arena. The full first-return logs of the three embedded calls allow
+reads from the arena or image and stores only to the arena. `userBuffers` checks
+the raw syscall arguments, including the two read-only image sends. Every internal
+step and permitted kernel return preserves **every byte outside the arena**, as
+does the whole prefix. Instruction fetch uses the separate immutable code lists.
+
 ### Open clients and occupied slots
 
 `clients` counts open generations, including an fd returned by accept **before** the loop tests the
