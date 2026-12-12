@@ -144,7 +144,7 @@ def main():
     a64_rss = vmhwm(p.p.pid)
     p.close()
     res = {"date": time.strftime("%Y-%m-%d %H:%M:%S %z"), "host": platform.node(), "machine": platform.machine(),
-           "run": a.run, "node": subprocess.run([a.node, "--version"], capture_output=True, text=True).stdout.strip(),
+           "run": a.run, "node": None if a.no_react else subprocess.run([a.node, "--version"], capture_output=True, text=True).stdout.strip(),
            "seconds_per_case": a.seconds, "a64_rss_hwm": a64_rss, "rows": rows}
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)

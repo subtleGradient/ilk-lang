@@ -1,2 +1,4 @@
 hand: 163 values, react==ref 163, impl 163, decoded 163/163, ref failures 0, 3s
 gen: 50163 values, react==ref 50163, impl 50163, decoded 50163/50163, ref failures 0, 110s
+gen: 100163 values, react==ref 100163, impl 100163, decoded 100163/100163, ref failures 0, 217s
+tested: React == reference on 100163/100163 values, React's client decodes 100163/100163; implementation == React on 100163/100163 (python3 impl_flight.py)

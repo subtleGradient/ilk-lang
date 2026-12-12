@@ -273,7 +273,7 @@ typed-array one 13 ms.
 | first working version (Schubfach for every number, byte loops) | 77.5 MB/s | 18.4 MB/s | 101 MB/s (later run) | |
 | integers below 2^53 skip Schubfach; multiply-high for /10, /10^8, /10^16; NEON digit scan and 16-byte copies | 85.6 | 30.5 | 101 | yes |
 | 256-entry escape table; integers below 10^8 take one 8-digit pass; keys tested first in the dispatch | 94.2 | 42.3 | 122 | yes |
-| NEON 16-byte scan in `quote` (A/B against the same build with the scan turned off) | see Evidence | | | |
+| NEON 16-byte scan in `quote`, A/B against the same build with it off (scalar table loop): listing 90.5 vs 72.0, comment thread 218 vs 102, unicode 720 vs 124, **escape-dense 119 vs 136 (scalar 15% faster)**, text rows equal | 90.5 vs 72.0 | n/a | 119 vs 136 | yes: it pays on every realistic shape; the escape-dense loss is recorded ([ab-neon-quote.txt](ref/results/a64/renegade/ab-neon-quote.txt)) |
 
 ### What the proof will need (the cells as they are)
 

@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-12 04:10:56 +0000",
+ "seed": "a64-renegade",
+ "count": 100000,
+ "hand": 163,
+ "server": "node",
+ "react": "19.3.0-canary-b5cdbc46-20261210",
+ "node": "v26.13.0",
+ "values": 100163,
+ "react_equal": 100163,
+ "react_diff": [],
+ "ref_fail": [],
+ "decoded": 100163,
+ "decoded_equal": 100163,
+ "decode_mismatch": [],
+ "impl_equal": 100163,
+ "seconds": 216.9,
+ "verdict": "tested: React == reference on 100163/100163 values, React's client decodes 100163/100163; implementation == React on 100163/100163 (python3 impl_flight.py)"
+}

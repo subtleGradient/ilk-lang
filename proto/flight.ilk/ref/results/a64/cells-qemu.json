@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-11 23:12:30 -0500",
+ "run": "qemu-aarch64-static",
+ "number": {
+  "n": 312394,
+  "differ": 0,
+  "first": []
+ },
+ "quote": {
+  "n": 900784,
+  "differ": 0,
+  "first": []
+ },
+ "textrow": {
+  "n": 450392,
+  "differ": 0,
+  "first": []
+ },
+ "encode": {
+  "n": 300163,
+  "broken_arenas": 75000,
+  "differ": 0,
+  "first": []
+ },
+ "seconds": 136.1
+}
