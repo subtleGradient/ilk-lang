@@ -151,13 +151,13 @@ def quartet(N, drift=0.0, a0=1.0):
 ideal = Law(press="K", test="never", broken="K", mu=0.0)
 Nq = 128 if FULL else 64
 L, rho, U, V_, uw = quartet(Nq, drift=0.3)
-r = P.Run(ideal, Nq, L, rho, U, V_); g = P.Lineage(r, 4); n0 = int(g.m.sum())
+r = P.Run(ideal, Nq, L, rho, U, V_, strict=False); g = P.Lineage(r, 4); n0 = int(g.m.sum())
 r.run(L / 2 / 0.3, L / 2 / 0.3 / 10, each=g.step)                                           # half the box at 0.3 c: two of them cross the edge
 note("solver: four ideal hollow vortices drifting half the box at 0.3 c (two cross the edge) are followed, none lost, none merged", g.alive() and g.mergers == 0,
      N=Nq, cells0=n0, cells_end=int(g.m.sum()), pieces=g.pieces_max)
 lw = Law(press="K", pc=0.5, test="never", broken="K", mu=0.0); Nr = 256 if FULL else 64; a0 = 1.0; Lr = 16 * a0
 x = (np.arange(Nr) + 0.5) * Lr / Nr; X, Y = np.meshgrid(x, x, indexing="ij"); rr2 = (X - Lr / 2) ** 2 + (Y - Lr / 2) ** 2
-r = P.Run(lw, Nr, Lr, np.where(rr2 < a0 ** 2, 1e-6, 1.0), np.zeros((Nr, Nr)), np.zeros((Nr, Nr))); g = P.Lineage(r, 4); back = []
+r = P.Run(lw, Nr, Lr, np.where(rr2 < a0 ** 2, 1e-6, 1.0), np.zeros((Nr, Nr)), np.zeros((Nr, Nr)), strict=False); g = P.Lineage(r, 4); back = []
 r.run(5.0, 0.05, lambda r: back.append((r.t, int(r.void_mask().sum()))), each=g.step)
 note("solver: an empty cylinder that collapses (Rayleigh) is dead; reopening in place after it is recorded", g.dead is not None and g.dead < 2.0,
      died=g.dead, voids_after=[b for b in back if g.dead is not None and b[0] > g.dead and b[1] > 0][:3])
@@ -168,7 +168,7 @@ def rarefy(law, cut, N, U0=0.8, t_end=1.0, L=8.0):
     """u = -U0 left of the middle, +U0 right of it, uniform in y: a symmetric rarefaction at L/2 (and a collision at the edge)"""
     x = (np.arange(N) + 0.5) * L / N
     rho = np.ones((N, N)); u = np.where(np.repeat(x[:, None], N, 1) < L / 2, -U0, U0); v = np.zeros((N, N))
-    r = P.Run(law, N, L, rho, u, v, cut=cut); peak = [0.0]
+    r = P.Run(law, N, L, rho, u, v, cut=cut, strict=False); peak = [0.0]
     r.run(t_end, t_end / 20, lambda r: peak.__setitem__(0, max(peak[0], r.look()["books"])))
     m = r.prim()[0][N // 2 - 1:N // 2 + 1].mean(); p = P._pressure_grid(r.prim()[0], r.kind, law.pc, r.clip)
     return dict(rho_mid=float(m), p_min=float(p.min()), void=float(r.void_mask().mean()), tension=r.look()["tension"], lost=r.lost, books_peak=peak[0],
@@ -193,16 +193,16 @@ vs = math.sqrt(A.alpha)
 B = Law(load="shear"); n = 16
 dr = {}
 for w in (0.95 * vs, 1.05 * vs):
-    r = P.Run(B, n, 1.0, np.ones((n, n)), np.full((n, n), w), np.zeros((n, n)), cut="broken"); dr[f"{w / vs:.2f} v_s"] = float(r.brk.mean())
+    r = P.Run(B, n, 1.0, np.ones((n, n)), np.full((n, n), w), np.zeros((n, n)), cut="broken", strict=False); dr[f"{w / vs:.2f} v_s"] = float(r.brk.mean())
 note("base B: a uniform drift at 1.05 v_s, no strain, breaks every cell; at 0.95 v_s none (B has a preferred frame)", dr["1.05 v_s"] == 1.0 and dr["0.95 v_s"] == 0.0,
      broken_fraction=dr)
 
 # ---------------------------------------------------------------------------------------------------------- 3 the two void readings
-r = P.Run(off, 64, 8.0, np.ones((64, 64)), np.where(np.repeat(((np.arange(64) + 0.5) / 8)[:, None], 64, 1) < 4, -0.8, 0.8), np.zeros((64, 64)), cut="any")
+r = P.Run(off, 64, 8.0, np.ones((64, 64)), np.where(np.repeat(((np.arange(64) + 0.5) / 8)[:, None], 64, 1) < 4, -0.8, 0.8), np.zeros((64, 64)), cut="any", strict=False)
 r.run(0.3, 0.3)
 note("readings: just after a rarefaction lets go, P = 0 holds medium (pressure-free, rho < cut-off) that is not yet vacuum",
      r.void_mask().sum() > 0 and r.vacuum_mask().sum() < r.void_mask().sum(), P0_cells=int(r.void_mask().sum()), vacuum_cells=int(r.vacuum_mask().sum()))
-r = P.Run(lw, 64, 16.0, np.where(rr2[::Nr // 64, ::Nr // 64] < 1, 1e-6, 1.0) if Nr >= 64 else None, np.zeros((64, 64)), np.zeros((64, 64)))
+r = P.Run(lw, 64, 16.0, np.where(rr2[::Nr // 64, ::Nr // 64] < 1, 1e-6, 1.0) if Nr >= 64 else None, np.zeros((64, 64)), np.zeros((64, 64)), strict=False)
 note("readings: an empty cylinder is a void under both", r.void_mask().sum() == r.vacuum_mask().sum() > 0)
 
 if FULL:

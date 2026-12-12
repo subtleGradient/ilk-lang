@@ -137,6 +137,9 @@ def chunk_work(a):
 
 
 def main():
+    if sys.argv[1] in ("run", "confirm") and "--regularized" not in sys.argv:
+        # GATE (2026-12-12, Tom's no-fudge rule, proto/amtflow/AGENTS.md): S1 so far ran the regularized path; its receipts are diagnostic
+        raise SystemExit("gated: the native crun has no strict path (artificial viscosity, floors); strict S1 also needs a dated amendment. --regularized replays the historical path as a diagnostic only")
     cmd = sys.argv[1]; data = sys.argv[sys.argv.index("--data") + 1] if "--data" in sys.argv else os.path.expanduser("~/amtflow-data/shatter")
     REC = SW.REC; REC.mkdir(exist_ok=True)
     if cmd == "run":

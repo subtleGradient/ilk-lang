@@ -43,7 +43,7 @@ if __name__ == "__main__":
     law = Law(press="K", test="never", broken="K", mu=0.0)
     for lim in ("minmod", "mc"):
         for N in (64, 128, 256):
-            L, rho, U, V, cs, uw = quartet(N); r = P.Run(law, N, L, rho, U, V, limiter=lim); T = 2 * math.pi / uw
+            L, rho, U, V, cs, uw = quartet(N); r = P.Run(law, N, L, rho, U, V, limiter=lim, strict=False); T = 2 * math.pi / uw
             G0 = [abs(loop(r, cx, cy, 2.0)) for cx, cy, _ in cs]; R0 = [s["R"] for s in P.structures(r)]
             rows = []
             def on(r):

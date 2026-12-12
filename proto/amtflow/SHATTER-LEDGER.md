@@ -149,3 +149,9 @@ One row per value the 1D code can take. Status as above. "Dead on paper": [SHATT
     - floor work is `floor_mass`.
 - **The audit's open items** (matched refinements of one marginal and one negative case, cadence and limiter; the local energy at stake) are done after this pass on the cases it produces, and **can only make a verdict undecided, never flip it**.
 
+**Status note (2026-12-12 13:19 EST; not an amendment, SA-1 and SA-2 are unchanged).**
+- **SA-1 and SA-2 are diagnostic only.** Under Tom's no-fudge rule ([AGENTS.md](AGENTS.md)), every E1/E3 run under them used the density floor and the pressure cut-off. Their runs are stopped, and the receipts are kept where they were written ([SHATTER-STRICT.md](SHATTER-STRICT.md) §1).
+- **`razors2d.py run` is gated.** Strict E1/E3 need a new amendment (SA-3) with fresh seeds, and with marks that can say "unresolved".
+- **SA-2's "wall speed about 0.62c" is mislabelled.** It is the mean flow speed in the cells next to the P = 0 set: not a wall's swirl speed and not an interface's normal speed ([SHATTER-CLOSURE.md](SHATTER-CLOSURE.md) §1, §4).
+- **SA-1's floor numbers are not purely numerical.** They come from a planted quartet that starts out of radial balance ([SHATTER-CLOSURE.md](SHATTER-CLOSURE.md) §1), so the 4-cell threshold they set is conservative.
+

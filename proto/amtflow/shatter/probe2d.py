@@ -23,7 +23,7 @@ N = int(sys.argv[1]) if len(sys.argv) > 1 else 128
 res = {}
 for vn, law in (("A", Law()), ("B", Law(load="shear"))):
     for cut in ("any", "broken"):
-        rho, u, v, L = E.make("G4", 1.2, 1.0, 0, N, law); r = P.Run(law, N, L, rho, u, v, cut=cut); rows = []; birth = {}
+        rho, u, v, L = E.make("G4", 1.2, 1.0, 0, N, law); r = P.Run(law, N, L, rho, u, v, cut=cut, strict=False); rows = []; birth = {}
 
         def on(r):
             vm = r.void_mask(); rr, uu, vv = r.prim(); rc = r.rc

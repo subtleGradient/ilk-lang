@@ -32,6 +32,14 @@ TEST = {"state": 0, "cav": 1, "rate": 2, "tresca": 3, "never": 4}
 LAWS3 = ("Y", "T", "Q", "N", "I", "H14", "K")
 
 
+class Unresolved(Exception):
+    """strict mode: continuation undefined or unresolved. .info says what, the quantity and value, where, t, step and resolution. The
+    run keeps its last valid state. Never read as a physical disappearance, survival or rejection (proto/amtflow/AGENTS.md)"""
+
+    def __init__(self, what, **info):
+        super().__init__(what); self.info = dict(what=what, **info)
+
+
 class Law:
     """one variant, a value per axis; defaults are his (SHATTER-LEDGER.md section 2)"""
     AXES = ("press", "pc", "load", "test", "de", "tresca_k", "broken", "heal", "tr", "place", "mu", "alpha", "cq", "cl")
@@ -207,7 +215,18 @@ def faces_state(r, v, l, C, m, kind, pc, load, test, de, tk, alpha, tr):
 class Run:
     """state: r, v (faces), m, l (cells), C (faces)"""
 
-    def __init__(self, law: Law, a0, gamma_factor=1.0, N=600, n0=40, rout=1000.0, start="vortex", mu_zero=False):
+    def __init__(self, law: Law, a0, gamma_factor=1.0, N=600, n0=40, rout=1000.0, start="vortex", mu_zero=False, strict=None):
+        """strict (no default; Tom's rule, proto/amtflow/AGENTS.md):
+          True   no artificial viscosity (law.cq = law.cl = 0 required), no floors, offsets or caps. The wall is his free surface (P = 0
+                 inside, traction-free; CM l.217, NG l.651). Every RK stage must keep the shells in order and every cell of the medium
+                 above the cut-off density (P > 0, his DeltaP <= P_c); a medium cell reaching P <= 0 would be a new interface opening,
+                 for which no evolution law is given: the run stops (Unresolved), keeping the state at the start of that step.
+          False  the historical path (artificial viscosity, floors), bit for bit for replay; diagnostic only"""
+        if strict is None:
+            raise TypeError("choose strict=True (no regularization; evidence) or strict=False (the historical regularized path; diagnostic only)")
+        self.strict = bool(strict)
+        if self.strict and (law.cq != 0 or law.cl != 0):
+            raise ValueError("strict: artificial viscosity is an invented dissipation; use Law(cq=0, cl=0)")
         self.law, self.a0, self.mu_zero, self.dtmax = law, a0, mu_zero, 0.25
         self.kind = PRESS[law.press]
         uw = wall_speed(law.press, law.pc)
@@ -219,9 +238,10 @@ class Run:
         self.r = a0 + h * np.expm1(k * np.arange(N + 1)) / math.expm1(k)
         rc = np.sqrt((self.r[1:] ** 2 + self.r[:-1] ** 2) / 2)
         if start == "vortex":
-            rho = np.maximum(equilibrium(law.press, law.pc, self.G0 / rc), 1e-12)
+            rho = equilibrium(law.press, law.pc, self.G0 / rc) if self.strict else np.maximum(equilibrium(law.press, law.pc, self.G0 / rc), 1e-12)
         else:
             rho = np.ones(N)
+        self.rc = {"K": math.exp(-law.pc), "S": 1 - law.pc}.get(law.press, 0.0)               # the cut-off density (Q: none)
         self.m = rho * 0.5 * np.diff(self.r ** 2)
         self.l = np.zeros(N) if start == "still" else np.full(N, self.G0 * gamma_factor)
         self.v = np.zeros(N + 1)
@@ -230,7 +250,12 @@ class Run:
         self.Pout = float(pressure(rho_out, self.kind, law.pc))
         self.last_broken = np.full(N + 1, -1e300); self.brk = np.zeros(N + 1, np.bool_); self.a2 = np.ones(N + 1)
         self.t, self.steps, self.lost, self.lostq, self.wout, self.tout = 0.0, 0, 0.0, 0.0, 0.0, 0.0
-        self.E0 = self.books()["total"]; self.Es0 = max(self.swirl(), 1e-300) if start != "still" else max(self.books()["outer"] * 1e-6, 1e-300)
+        if self.strict:
+            self._check((self.r, self.v, self.l, self.C), "start")
+            sw = self.swirl()                                                                   # books per swirl energy; a still start: per |E0|
+            self.E0 = self.books()["total"]; self.Es0 = sw if sw > 0 else abs(self.E0)
+        else:
+            self.E0 = self.books()["total"]; self.Es0 = max(self.swirl(), 1e-300) if start != "still" else max(self.books()["outer"] * 1e-6, 1e-300)
 
     # ---- laws for broken medium
     def coefficients(self, update=False):
@@ -244,7 +269,6 @@ class Run:
         brk = now | ((self.t - last <= L.heal) if L.heal >= 0 else (last > -1e299))
         if update:
             self.a2, self.brk = a2, brk
-        s = np.sqrt(np.clip(a2, 0, 1))
         mu = np.full(len(a2), 0.0 if (self.mu_zero or L.broken == "N") else L.alpha * L.mu)
         tr = np.full(len(a2), L.tr)
         if L.place > 0:
@@ -252,6 +276,9 @@ class Run:
         inert = np.ones(len(self.m))
         if L.broken in "YT" or L.broken == "Q":
             mu[brk] = 0.0
+        if self.strict:
+            return self._strict_laws(a2, brk, mu, tr, inert)
+        s = np.sqrt(np.clip(a2, 0, 1))
         if L.broken == "T":
             tr = tr * np.maximum(s, 1e-12)
         if L.broken == "Q":
@@ -262,12 +289,58 @@ class Run:
             inert = 0.5 * (s[1:] + s[:-1])
         return mu, tr, inert
 
+    def _strict_laws(self, a2, brk, mu, tr, inert):
+        """alpha_s^2 = a2 exactly: no cap at 1, no floor at 0. Where a law needs alpha_s and a2 < 0 it is not defined: stop.
+        T: t_r alpha_s (broken faces forget their strain, so t_r there is 0, whose exact limit is that reset). Q: mu alpha_s^2 on unbroken
+        faces. H14: t_r / alpha_s (alpha_s = 0: no relaxation, the exact limit). I: inertia alpha_s. N: viscosity alpha_s (in viscous())"""
+        L = self.law; b = L.broken
+        need = {"T": ~brk, "Q": ~brk, "H14": np.ones_like(brk), "I": np.ones_like(brk), "N": np.ones_like(brk)}.get(b)
+        if need is not None and (need & (a2 < 0)).any():
+            j = int(np.argmax(need & (a2 < 0)))
+            raise Unresolved(f"alpha_s^2 < 0 where law {b} needs alpha_s", quantity="alpha_s^2", value=float(a2[j]), face=j, r=float(self.r[j]), t=self.t, step=self.steps)
+        s = np.sqrt(np.where(need if need is not None else False, a2, 0.0))
+        if b == "T":
+            tr = np.where(brk, 0.0, tr * s)
+        if b == "Q":
+            mu = np.where(brk, 0.0, mu * a2)
+        if b == "H14":
+            tr = np.divide(tr, s, out=np.full(tr.shape, np.inf), where=s > 0)
+        if b == "I":
+            inert = 0.5 * (s[1:] + s[:-1])
+        return mu, tr, inert
+
+    def _check(self, y, stage):
+        """strict only: the state y = (r, v, l, C) must be inside the law's domain. Stops (Unresolved); changes nothing"""
+        r, v, l, C = y
+        info = dict(stage=stage, t=self.t, step=self.steps, N=len(self.m), a0=self.a0)
+        for name, x in (("r", r), ("v", v), ("l", l), ("C", C)):
+            if not np.isfinite(x).all():
+                raise Unresolved("non-finite state", quantity=name, **info)
+        if not (r[0] > 0 and (np.diff(r) > 0).all()):
+            j = int(np.argmin(np.r_[r[0], np.diff(r)]))
+            raise Unresolved("shells out of order or the wall at r <= 0 (a shock or a collapse to the axis; no law given here)", quantity="dr", index=j,
+                             value=float(np.r_[r[0], np.diff(r)][j]), **info)
+        rho = self.m / (0.5 * np.diff(r ** 2))
+        bad = rho <= self.rc if self.rc > 0 else rho <= 0
+        if bad.any():
+            j = int(np.argmax(bad))
+            raise Unresolved("medium at or below the cut-off density: P <= 0, outside the law's domain (DeltaP <= P_c, NG l.636); "
+                             "a new interface would open, and no law is given for that", quantity="rho", value=float(rho[j]), rho_cut=self.rc, cell=j,
+                             r=float(r[j]), cells=int(bad.sum()), **info)
+        det = (C[0] * C[2] - C[1] ** 2) * C[3]
+        if (det <= 0).any():
+            raise Unresolved("strain det(C) <= 0", quantity="det C", value=float(det.min()), face=int(np.argmin(det)), **info)
+
     # ---- time
     def dt(self, cfl):
         A = 0.5 * np.diff(self.r ** 2); rho = self.m / A
         cs = np.sqrt(self._sound2(rho))
         dv = np.abs(np.diff(self.v))
-        h = cfl * np.min(np.diff(self.r) / (cs + 4 * self.law.cq * dv + math.sqrt(self.law.alpha * self.law.mu * 3) + 1e-12))
+        if self.strict:                                                                         # no signal anywhere: no CFL bound (exact)
+            den = cs + 4 * self.law.cq * dv + math.sqrt(self.law.alpha * self.law.mu * 3)
+            h = cfl * float(np.min(np.divide(np.diff(self.r), den, out=np.full(den.shape, np.inf), where=den > 0)))
+        else:
+            h = cfl * np.min(np.diff(self.r) / (cs + 4 * self.law.cq * dv + math.sqrt(self.law.alpha * self.law.mu * 3) + 1e-12))
         return min(h, self.dtmax * self.law.tr if math.isfinite(self.law.tr) else h)           # Strang-split relaxation: error ~ (h/t_r)^2/12
 
     def _sound2(self, rho):
@@ -280,7 +353,7 @@ class Run:
 
     def relax(self, tr, h, mu):
         E = self.elastic(mu)
-        f = np.exp(-h / tr)
+        f = np.exp(-np.divide(h, tr, out=np.full(tr.shape, np.inf), where=tr > 0)) if self.strict else np.exp(-h / tr)   # strict: t_r = 0 exactly
         self.C[0] = 1 + (self.C[0] - 1) * f; self.C[2] = 1 + (self.C[2] - 1) * f; self.C[3] = 1 + (self.C[3] - 1) * f; self.C[1] *= f
         if self.law.broken in "YTQ":
             self.C[:, self.brk] = np.array([1.0, 0.0, 1.0, 1.0])[:, None]               # self.brk: the flags of this step                 # broken medium forgets its strain
@@ -291,7 +364,7 @@ class Run:
         A, X, g = geometry(self.r, self.m, self.l)
         N = len(self.m); rho_f = np.empty(N + 1)
         rho = self.m / A; rho_f[1:-1] = 0.5 * (rho[1:] + rho[:-1]); rho_f[0], rho_f[-1] = rho[0], rho[-1]
-        eta = rho_f * np.sqrt(np.clip(self.a2, 0, 1)) * self.law.alpha * self.law.tr
+        eta = rho_f * (np.sqrt(self.a2) if self.strict else np.sqrt(np.clip(self.a2, 0, 1))) * self.law.alpha * self.law.tr   # strict: a2 >= 0 checked
         k = -2 * eta[1:-1] / np.diff(X)
         lo, di, up = np.zeros(N), np.zeros(N), np.zeros(N)
         lo[1:] = -k * X[:-1] / self.m[1:]; up[:-1] = -k * X[1:] / self.m[:-1]
@@ -305,10 +378,23 @@ class Run:
         self.lost += Es - self.swirl()
 
     def step(self, cfl=0.4, t_end=None):
+        if not self.strict:
+            return self._step(cfl, t_end)
+        keep = self.state()
+        try:
+            return self._step(cfl, t_end)
+        except Unresolved as e:
+            self.load(keep)                                                                     # the last valid state, untouched
+            e.info.setdefault("t", self.t); e.info.setdefault("step", self.steps); raise
+
+    def _step(self, cfl=0.4, t_end=None):
         mu, tr, inert = self.coefficients(update=True)
         h = self.dt(cfl)
         if t_end is not None:
             h = min(h, t_end - self.t)
+        if self.strict and not (math.isfinite(h) and self.t + h > self.t):
+            raise Unresolved("the clock does not advance (no finite step, or t + dt == t in float64)", quantity="dt", value=h, t=self.t, step=self.steps)
+        t_hit = t_end is not None and h == t_end - self.t
         self.relax(tr, h / 2, mu)
         if self.law.broken == "N":
             self.viscous(h / 2)
@@ -320,17 +406,28 @@ class Run:
             dr, dv, dl, dC = np.empty_like(y[0]), np.empty_like(y[1]), np.empty_like(y[2]), np.empty_like(y[3])
             p = rhs(y[0], y[1], y[2], y[3], self.m, mu, inert, self.Pout, self.kind, L.pc, L.cq, L.cl, dr, dv, dl, dC)
             return (dr, dv, dl, dC), np.array(p)
+        S = self.strict
+        if S:
+            self._check(y0, "after relaxation")
         k1, p1 = f(y0); y1 = tuple(a + h * b for a, b in zip(y0, k1))
+        if S:
+            self._check(y1, "stage 1")
         k2, p2 = f(y1); y2 = tuple(0.75 * a + 0.25 * (b + h * c) for a, b, c in zip(y0, y1, k2))
+        if S:
+            self._check(y2, "stage 2")
         k3, p3 = f(y2); y3 = tuple(a / 3 + 2 / 3 * (b + h * c) for a, b, c in zip(y0, y2, k3))
+        if S:
+            self._check(y3, "end of step")
         pw = h * (p1 / 6 + p2 / 6 + 2 * p3 / 3)
         self.r, self.v, self.l, self.C = y3
         self.wout += pw[0]; self.tout += pw[1]; self.lostq += pw[2]
         if L.broken == "N":
             self.viscous(h / 2)
-        self.t += h; self.steps += 1
+        self.t = t_end if (S and t_hit) else self.t + h; self.steps += 1
         mu2, tr2, _ = self.coefficients(update=True)
         self.relax(tr2, h / 2, mu2)
+        if S:
+            self._check((self.r, self.v, self.l, self.C), "after relaxation")
         if not (np.isfinite(self.v).all() and np.isfinite(self.l).all() and self.r[0] > 0):
             raise FloatingPointError("blow-up")
 

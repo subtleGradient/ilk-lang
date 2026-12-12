@@ -4,6 +4,10 @@
     python shatter/razors2d.py run PROCS SHARD NSHARDS [--N 128] [--seeds 0] [--variants A,B] [--cuts any,broken] [--data DIR]
     python shatter/razors2d.py table                                   receipts/e13-*.jsonl -> receipts/e13.json and the verdicts
 
+GATE (2026-12-12, Tom's no-fudge rule, proto/amtflow/AGENTS.md): `run` makes evidence only in strict mode, and strict E1/E3 have no frozen
+marks yet (an amendment SA-3 with fresh seeds), so `run` refuses. `run ... --regularized` replays the historical floor-and-cut-off path
+(SA-1/SA-2 recipes) as a labelled diagnostic into receipts/e13diag-*.jsonl; it never feeds a verdict.
+
 E1  does the medium break at all, anywhere in the ensemble, without the run blowing up?
 E3  does any void outlive the flow that made it?
 
@@ -50,7 +54,7 @@ def marks():
     return dict(min_void_cells=4, resolved_cells=4.0, calm_frac=1e-3, calm_margin=2, outlive_tau=10.0, horizon=100.0, everywhere=0.5, samples=200, books_gain=0.01)
 
 
-def jobs(seeds=(0,), N=128, variants=("A", "B"), cuts=("any", "broken")):
+def jobs(seeds=(0,), N=128, variants=("A", "B"), cuts=("any", "broken"), strict=False):
     J = []
     for vn in variants:
         for cut in cuts:
@@ -59,13 +63,13 @@ def jobs(seeds=(0,), N=128, variants=("A", "B"), cuts=("any", "broken")):
                     for s in SCALES:
                         for seed in seeds:
                             tag = fam + "".join(f".{k}={v}" for k, v in kw.items())
-                            J.append(dict(id=f"{vn}|cut={cut}|{tag}|M{M}|s{s}|seed{seed}|N{N}", variant=vn, cut=cut, law=VARIANTS[vn], family=fam, kw=kw, M=M,
-                                          scale=s, seed=seed, N=N))
+                            J.append(dict(id=f"{vn}|cut={cut}|{tag}|M{M}|s{s}|seed{seed}|N{N}" + ("|strict" if strict else ""), variant=vn, cut=cut,
+                                          law=VARIANTS[vn], family=fam, kw=kw, M=M, scale=s, seed=seed, N=N, **({"strict": True} if strict else {})))
     return J
 
 
 def recipe(j):
-    r = dict(kind="evidence", stage="2D", razors=["E1", "E3"], solver="proto/amtflow/shatter/planar2d.py", generator="proto/amtflow/shatter/ensemble2d.py",
+    r = dict(kind="evidence" if j.get("strict") else "diagnostic (regularized: density floor 1e-6, pressure cut-off)", stage="2D", strict=bool(j.get("strict")), razors=["E1", "E3"], solver="proto/amtflow/shatter/planar2d.py", generator="proto/amtflow/shatter/ensemble2d.py",
              commit=os.environ.get("AMTFLOW_COMMIT"), upstream="02617fb", prereg="SHATTER-PREREG.md e142224280f0c186 + SA-1 + SA-2", job={k: j[k] for k in ("id", "variant", "cut", "law", "family", "kw", "M", "scale", "seed", "N")},
              numerics=dict(cfl=0.4, dtmax=0.25, floor=1e-6, reconstruction="MC limiter", flux="HLL", integrator="SSP-RK2 + split relaxation"),
              closure=dict(cut=j["cut"], lineage="overlap, every step, reach 1 cell"),
@@ -87,8 +91,12 @@ def work(a):
     import amtstream as ams
     from scipy import ndimage
     law = Law(**j["law"]); t0 = time.time(); N = j["N"]
-    rho, u, v, L = E.make(j["family"], j["M"], j["scale"], j["seed"], N, law, **j["kw"])
-    run = P.Run(law, N, L, rho, u, v, cut=j["cut"]); rc = recipe(j)
+    strict = bool(j.get("strict")); rc = recipe(j)
+    try:
+        rho, u, v, L = E.make(j["family"], j["M"], j["scale"], j["seed"], N, law, strict=strict, **j["kw"])
+        run = P.Run(law, N, L, rho, u, v, cut=j["cut"], strict=strict)
+    except P.Unresolved as e:                                                                   # a start outside the law's domain
+        return dict(j, recipe_sha=rc["sha256"], generic=None, unresolved=dict(e.info, at="start"))
     if PLANT:                                                                           # audit2d.py only: scripted voids, a planted check run
         PLANT(run); rc["kind"] = "planted"
     sid = "e13-" + rc["sha256"][:16]
@@ -158,6 +166,9 @@ def work(a):
         sample(run); run.run(T, every, sample, each=each)
     except FloatingPointError:
         out["blowup"] = True; w.event("blow-up", {}, t=run.t, step=run.steps)
+    except P.Unresolved as e:                                                                   # strict: stopped, last valid state kept
+        out["unresolved"] = e.info; w.event("unresolved", e.info, t=run.t, step=run.steps)
+        np.savez_compressed(Path(data) / "streams" / sid / "last_valid_state.npz", **{k: np.asarray(v) for k, v in run.state().items()})
     for k in READINGS:
         o = out["E3"][k]
         if o["calm"] is not None and o["outlived"] is None and not out["blowup"]:
@@ -165,7 +176,7 @@ def work(a):
     ks = sorted(snaps)
     if len(ks) >= 2 and not out["blowup"]:                                             # determinism: one sampling interval again
         a_, b_ = ks[len(ks) // 2 - 1], ks[len(ks) // 2]
-        r2 = P.Run(law, N, L, rho, u, v, cut=j["cut"]); r2.load(snaps[a_])
+        r2 = P.Run(law, N, L, rho, u, v, cut=j["cut"], strict=strict); r2.load(snaps[a_])
         r2.run(snaps[b_]["t"], every)
         out["exact"] = all(np.array_equal(snaps[b_][k], r2.state()[k]) if isinstance(snaps[b_][k], np.ndarray) else snaps[b_][k] == r2.state()[k] for k in snaps[b_])
     w.event("determinism", dict(exact=out["exact"]), t=run.t, step=run.steps)
@@ -209,11 +220,16 @@ def main():
     cmd = sys.argv[1]; data = sys.argv[sys.argv.index("--data") + 1] if "--data" in sys.argv else os.path.expanduser("~/amtflow-data/shatter2d")
     REC.mkdir(exist_ok=True)
     if cmd == "run":
+        reg = "--regularized" in sys.argv
+        if not reg and "**SA-3" not in (HERE.parent / "SHATTER-LEDGER.md").read_text():
+            raise SystemExit("gated: E1/E3 evidence needs the strict solver and an amendment SA-3 (strict marks, fresh seeds); none exists. "
+                             "--regularized replays the historical path as a diagnostic only")
         mk = marks(); procs, shard, ns = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
         opt = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d  # noqa: E731
-        J = jobs(tuple(int(x) for x in opt("--seeds", "0").split(",")), int(opt("--N", "128")), tuple(opt("--variants", "A,B").split(",")), tuple(opt("--cuts", "any,broken").split(",")))
+        J = jobs(tuple(int(x) for x in opt("--seeds", "0").split(",")), int(opt("--N", "128")), tuple(opt("--variants", "A,B").split(",")), tuple(opt("--cuts", "any,broken").split(",")),
+                 strict=not reg)
         J = [j for j in J if int(hashlib.sha256(j["id"].encode()).hexdigest(), 16) % ns == shard]
-        out = REC / f"e13-{shard}.jsonl"
+        out = REC / (f"e13diag-{shard}.jsonl" if reg else f"e13-strict-{shard}.jsonl")
         done = {json.loads(l)["id"] for l in open(out)} if out.exists() else set()
         J = [j for j in J if j["id"] not in done]
         J.sort(key=lambda j: -j["scale"])                                               # the long ones first

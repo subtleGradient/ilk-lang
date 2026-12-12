@@ -34,8 +34,9 @@ def _spectral(N, L, k0, rng, kind):
     return ux, uy
 
 
-def make(family, M, s, seed, N, law, offset=0.0, dP=0.3):
-    """-> rho, u, v, L"""
+def make(family, M, s, seed, N, law, offset=0.0, dP=0.3, strict=False):
+    """-> rho, u, v, L. strict: no clamp on a G6 pulse; a start with P <= 0 anywhere is outside the law's domain and raises
+    planar2d.Unresolved (strict=False keeps the historical clamp, P >= 1e-12 P_c, for replay)"""
     l = s; L = 8.0 * l
     rng = np.random.default_rng([2026, 1211, FAMILIES.index(family), int(round(M * 1000)), int(round(math.log10(s) * 1000)) + 10 ** 6, seed])
     x = (np.arange(N) + 0.5) * L / N; X, Y = np.meshgrid(x, x, indexing="ij")
@@ -63,13 +64,18 @@ def make(family, M, s, seed, N, law, offset=0.0, dP=0.3):
     elif family == "G6":
         r2 = (X - L / 2) ** 2 + (Y - L / 2) ** 2
         P = law.pc * (1 + dP * np.exp(-r2 / l ** 2))
-        rho = _rho_of_P(P, law)
+        rho = _rho_of_P(P, law, strict)
     else:
         raise ValueError(family)
     return rho, u, v, L
 
 
-def _rho_of_P(P, law):
+def _rho_of_P(P, law, strict=False):
+    if strict:
+        if (P <= 0).any():
+            import planar2d
+            raise planar2d.Unresolved("start outside the law's domain: the pulse asks for P <= 0", quantity="P", value=float(P.min()), cells=int((P <= 0).sum()))
+        return np.exp(P - law.pc) if law.press == "K" else (P - law.pc + 1.0 if law.press == "S" else (P / law.pc) ** law.pc)
     P = np.maximum(P, 1e-12 * law.pc)
     if law.press == "K":
         return np.exp(P - law.pc)

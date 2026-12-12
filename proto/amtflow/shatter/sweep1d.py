@@ -89,7 +89,7 @@ def near(s, R):
 
 def make(j):
     L = Law(**{k: v for k, v in j["law"].items()}); L.cq = j["cq"]
-    return Run(L, j["a0"], gamma_factor=j["gf"], N=j["N"], n0=40 * j["N"] // 600, rout=1000.0, mu_zero=bool(j.get("ideal")))
+    return Run(L, j["a0"], gamma_factor=j["gf"], N=j["N"], n0=40 * j["N"] // 600, rout=1000.0, mu_zero=bool(j.get("ideal")), strict=False)
 
 
 def work(a):
@@ -184,6 +184,9 @@ def classify(r, ideal=None):
 
 
 def main():
+    if sys.argv[1] in ("run", "confirm") and "--regularized" not in sys.argv:
+        # GATE (2026-12-12, Tom's no-fudge rule, proto/amtflow/AGENTS.md): S1 so far ran the regularized path; its receipts are diagnostic
+        raise SystemExit("gated: strict S1 needs core1d strict=True with Law(cq=0, cl=0) and a dated amendment with fresh seeds; none exists. --regularized replays the historical path as a diagnostic only")
     cmd = sys.argv[1]; data = sys.argv[sys.argv.index("--data") + 1] if "--data" in sys.argv else os.path.expanduser("~/amtflow-data/shatter")
     REC.mkdir(exist_ok=True)
     if cmd in ("run", "confirm"):

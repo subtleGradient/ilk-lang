@@ -15,6 +15,14 @@ Units c = rho_0 = t_r = 1 (lengths in c t_r = r_e). A periodic square of side L 
                    medium (L3: Y, T, Q, K); relaxation exactly, split in two halves; strain of broken medium forgotten, its energy booked
   time             SSP-RK2; dt from the fastest signal (flow, sound, shear wave) and at most dtmax t_r
 
+Two modes, chosen by every caller (strict= has no default; proto/amtflow/AGENTS.md, Tom's rule of 2026-12-12):
+  strict=True   no density floor, no clamps, no caps, no forced steps. The state must stay inside the law's domain: rho above the
+                cut-off (P > 0; his DeltaP <= P_c, NG l.636), strain det > 0, finite, a clock that advances. The first stage or face
+                that leaves it stops the run: the last valid state (the start of that step) is kept and Unresolved says what, where,
+                when, at which step and grid. An opening void is therefore unresolved here: neither his texts nor this code give a law
+                for evolving through a newly opening interface (task-amtflow-no-fudge). Exact limits only: tr -> 0 relaxes at once.
+  strict=False  the regularized path of the historical receipts (floor 1e-6, pressure cut-off, clamps), kept bit for bit for
+                replay. Diagnostic only: it never supports a physical conclusion.
 Laws are core1d.Law, so a variant means the same thing in 1D and 2D. Load "shear" (base B) counts the whole speed against v_s: in a
 plane there is no distinguished swirl, so this is CA-5's reading (i). Load "vort" and relaxation "by place" need a centre: not in 2D."""
 from __future__ import annotations
@@ -27,6 +35,9 @@ from numba import njit
 from core1d import ALPHA0, LOAD, PRESS, TEST, Law, energy, pressure, sound2  # noqa: F401
 
 LAWS2 = {"Y": 0, "T": 1, "Q": 2, "K": 3}
+
+
+from core1d import Unresolved  # noqa: E402,F401  (one exception type for the 1D and 2D strict paths)
 CUTS = {"any": 0, "broken": 1}
 
 
@@ -104,15 +115,16 @@ def hll(rl, ul, vl, rr, ur, vr, kind, pc, axis, kl=True, kr=True):
 
 
 @njit(cache=True)
-def rhs(U, C, mu, inert, dx, kind, pc, floor, dU, dC, lim, clip):
-    """dU (rho, rho u, rho v) and dC; returns the fastest signal speed"""
+def rhs(U, C, mu, inert, dx, kind, pc, floor, dU, dC, lim, clip, fcheck=-1.0):
+    """dU (rho, rho u, rho v) and dC; returns the fastest signal speed and the number of faces whose reconstructed density is at or
+    below fcheck (strict: the cut-off, outside the law's domain; -1: not counted)"""
     N = U.shape[1]
     rho = np.empty((N, N)); u = np.empty((N, N)); v = np.empty((N, N))
     for i in range(N):
         for j in range(N):
             r = max(U[0, i, j], floor); rho[i, j] = r; u[i, j] = U[1, i, j] / r; v[i, j] = U[2, i, j] / r
     dU[:] = 0.0
-    smax = 0.0
+    smax = 0.0; nbad = 0
     for axis in range(2):
         for i in range(N):
             for j in range(N):
@@ -127,6 +139,8 @@ def rhs(U, C, mu, inert, dx, kind, pc, floor, dU, dC, lim, clip):
                 for q in range(3):
                     L[q] = B[q] + 0.5 * slope(B[q] - A[q], Cc[q] - B[q], lim)
                     R[q] = Cc[q] - 0.5 * slope(Cc[q] - B[q], D[q] - Cc[q], lim)
+                if L[0] <= fcheck or R[0] <= fcheck:
+                    nbad += 1
                 L[0] = max(L[0], floor); R[0] = max(R[0], floor)
                 kr = clip[(i + 1) % N, j] if axis == 0 else clip[i, (j + 1) % N]
                 f0, f1, f2, sl, sr = hll(L[0], L[1], L[2], R[0], R[1], R[2], kind, pc, axis, clip[i, j], kr)
@@ -170,7 +184,7 @@ def rhs(U, C, mu, inert, dx, kind, pc, floor, dU, dC, lim, clip):
                 ddx = (c0 - C[q, im, j]) if u[i, j] > 0 else (C[q, ip, j] - c0)
                 ddy = (c0 - C[q, i, jm]) if v[i, j] > 0 else (C[q, i, jp] - c0)
                 dC[q, i, j] -= (u[i, j] * ddx + v[i, j] * ddy) / dx
-    return smax
+    return smax, nbad
 
 
 @njit(cache=True)
@@ -214,9 +228,14 @@ def state_fields(U, C, kind, pc, load, test, de, tk, alpha, tr, dx, floor, clip)
 class Run:
     """state: U (3, N, N) = rho, rho u, rho v; C (4, N, N); last_broken (N, N)"""
 
-    def __init__(self, law: Law, N, L, rho, u, v, floor=1e-6, cfl=0.4, dtmax=0.25, limiter="mc", cut="any"):
+    def __init__(self, law: Law, N, L, rho, u, v, floor=1e-6, cfl=0.4, dtmax=0.25, limiter="mc", cut="any", strict=None):
+        if strict is None:
+            raise TypeError("choose strict=True (no regularization; evidence) or strict=False (the historical regularized path; diagnostic only)")
         if law.load not in ("P", "shear", "dh") or law.broken not in LAWS2 or law.place:
             raise ValueError("not defined in 2D: load vort, relaxation by place, broken laws N, I, H14 (ledger)")
+        self.strict = bool(strict)
+        if self.strict:
+            floor, cut = 0.0, "any"                  # no floor; nothing ever reaches the cut-off (it stops first), so the cut is never used
         self.law, self.N, self.L, self.dx, self.floor, self.cfl, self.dtmax = law, N, float(L), L / N, floor, cfl, dtmax
         self.lim = {"minmod": 0, "mc": 1}[limiter]
         self.kind = PRESS[law.press]
@@ -226,8 +245,31 @@ class Run:
         self.C = np.zeros((4, N, N)); self.C[0] = self.C[2] = self.C[3] = 1.0
         self.last = np.full((N, N), -1e300)
         self.t, self.steps, self.lost, self.floor_mass = 0.0, 0, 0.0, 0.0
+        if self.strict:
+            self._check(self.U, self.C, "start")                                                # a start outside the law's domain: refused
         self.coefficients(update=True)
         self.E0 = self.books()["total"]
+
+    # ---- strict: the law's domain
+    def _check(self, U, C, stage):
+        """strict only: stop (Unresolved) at the first quantity outside the domain; nothing is changed"""
+        def where(m):
+            i, j = np.unravel_index(int(np.argmax(m)), m.shape); return dict(cell=[int(i), int(j)], cells=int(m.sum()), stage=stage, t=self.t, step=self.steps,
+                                                                              N=self.N, L=self.L)
+        bad = ~(np.isfinite(U).all(0) & np.isfinite(C).all(0))
+        if bad.any():
+            raise Unresolved("non-finite state", quantity="U, C", **where(bad))
+        rho = U[0]
+        bad = rho <= self.rc if self.rc > 0 else rho <= 0.0
+        if bad.any():
+            i, j = np.unravel_index(int(np.argmin(rho)), rho.shape)
+            raise Unresolved("density at or below the cut-off: P <= 0, outside the law's domain (DeltaP <= P_c, NG l.636); no law is given for "
+                             "evolving through an opening interface", quantity="rho", value=float(rho[i, j]), rho_cut=self.rc, **where(bad))
+        if (rho < 1e-300).any():                                                              # representability, not physics: stop, never clamp
+            raise Unresolved("density below the float64 range the pressure law is evaluated in", quantity="rho", value=float(rho.min()), **where(rho < 1e-300))
+        det = (C[0] * C[2] - C[1] ** 2) * C[3]
+        if (det <= 0).any():
+            raise Unresolved("strain det(C) <= 0", quantity="det C", value=float(det.min()), **where(det <= 0))
 
     # ---- broken medium
     def coefficients(self, update=False):
@@ -242,12 +284,26 @@ class Run:
                 if new.any():                                                            # tension let go: its energy is lost
                     self.lost += float((r[new] * (_energy_grid(r, self.kind, L.pc, self.clip)[new] - _energy_grid(r, self.kind, L.pc, clip)[new])).sum()) * self.dx ** 2
                 self.clip = clip
-        s = np.sqrt(np.clip(a2, 0, 1))
         mu = np.full(a2.shape, L.alpha * L.mu)
         tr = np.full(a2.shape, L.tr)
         b = LAWS2[L.broken]
         if b in (0, 1, 2):
             mu[brk] = 0.0
+        if self.strict:
+            # alpha_s^2 = a2 exactly, no cap at 1 (compression) and no floor at 0. Law T (t_r alpha_s) and Q (mu alpha_s^2) need it in
+            # unbroken medium; broken medium forgets its strain (C -> 1), so tr there is set to 0, whose exact limit is that same reset
+            if b in (1, 2):
+                neg = ~brk & (a2 < 0)
+                if neg.any():
+                    i, j = np.unravel_index(int(np.argmax(neg)), neg.shape)
+                    raise Unresolved("alpha_s^2 < 0 in unbroken medium: law " + L.broken + " is not defined there", quantity="alpha_s^2",
+                                     value=float(a2[i, j]), cell=[int(i), int(j)], cells=int(neg.sum()), t=self.t, step=self.steps, N=self.N, L=self.L)
+                if b == 1:
+                    tr = np.where(brk, 0.0, tr * np.sqrt(np.where(brk, 0.0, a2)))
+                else:
+                    mu = np.where(brk, 0.0, mu * a2)
+            return mu, tr, np.ones(a2.shape), brk
+        s = np.sqrt(np.clip(a2, 0, 1))
         if b == 1:
             tr = tr * np.maximum(s, 1e-12)
         if b == 2:
@@ -256,7 +312,10 @@ class Run:
 
     def relax(self, tr, h, mu, brk):
         E = self.elastic(mu)
-        f = np.exp(-h / tr)
+        if self.strict:                                                                         # t_r = 0: the exact limit, exp(-inf) = 0
+            f = np.exp(-np.divide(h, tr, out=np.full(tr.shape, np.inf), where=tr > 0))
+        else:
+            f = np.exp(-h / tr)
         for q in (0, 2, 3):
             self.C[q] = 1 + (self.C[q] - 1) * f
         self.C[1] *= f
@@ -265,23 +324,58 @@ class Run:
         self.lost += E - self.elastic(mu)
 
     def step(self, t_end=None):
+        if not self.strict:
+            return self._step(t_end)
+        keep = self.state()
+        try:
+            return self._step(t_end)
+        except Unresolved as e:
+            self.load(keep)                                                                     # the last valid state, untouched
+            e.info.setdefault("t", self.t); e.info.setdefault("step", self.steps); e.info.update(N=self.N, L=self.L, dx=self.dx)
+            raise
+
+    def _faces(self, nbad, stage):
+        if self.strict and nbad:
+            raise Unresolved("reconstructed face density at or below the cut-off", quantity="rho at faces", faces=int(nbad), stage=stage, t=self.t, step=self.steps)
+
+    def _step(self, t_end=None):
+        S = self.strict; fc = self.rc if S else -1.0
         mu, tr, inert, brk = self.coefficients(update=True)
         dU, dC = np.empty_like(self.U), np.empty_like(self.C)
-        smax = rhs(self.U, self.C, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC, self.lim, self.clip)
-        h = self.cfl * self.dx / max(smax, 1e-300)
+        smax, nb = rhs(self.U, self.C, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC, self.lim, self.clip, fc); self._faces(nb, "estimate")
+        if S:                                                                                   # no signal at all: no CFL bound (exact), not 1/1e-300
+            h = self.cfl * self.dx / smax if smax > 0 else math.inf
+        else:
+            h = self.cfl * self.dx / max(smax, 1e-300)
         if math.isfinite(self.law.tr):
             h = min(h, self.dtmax * self.law.tr)
         if t_end is not None:
             h = min(h, t_end - self.t)
+        if S and not (math.isfinite(h) and self.t + h > self.t):
+            raise Unresolved("the clock does not advance (no finite step, or t + dt == t in float64)", quantity="dt", value=h, t=self.t, step=self.steps)
         self.relax(tr, h / 2, mu, brk)
         U0, C0 = self.U.copy(), self.C.copy()
-        rhs(self.U, self.C, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC, self.lim, self.clip)
-        U1 = U0 + h * dU; C1 = C0 + h * dC; self._floor(U1)
-        rhs(U1, C1, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC, self.lim, self.clip)
-        self.U = 0.5 * U0 + 0.5 * (U1 + h * dU); self.C = 0.5 * C0 + 0.5 * (C1 + h * dC); self._floor(self.U)
-        self.t += h; self.steps += 1
+        _, nb = rhs(self.U, self.C, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC, self.lim, self.clip, fc); self._faces(nb, "stage 0")
+        U1 = U0 + h * dU; C1 = C0 + h * dC
+        if S:
+            self._check(U1, C1, "stage 1")
+        else:
+            self._floor(U1)
+        _, nb = rhs(U1, C1, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC, self.lim, self.clip, fc); self._faces(nb, "stage 1")
+        self.U = 0.5 * U0 + 0.5 * (U1 + h * dU); self.C = 0.5 * C0 + 0.5 * (C1 + h * dC)
+        if S:
+            self._check(self.U, self.C, "end of step")
+        else:
+            self._floor(self.U)
+        if S and t_end is not None and h == t_end - self.t:
+            self.t = t_end                                                                      # the step was cut to end there: exactly there
+        else:
+            self.t += h
+        self.steps += 1
         mu2, tr2, _, brk2 = self.coefficients(update=True)
         self.relax(tr2, h / 2, mu2, brk2)
+        if S:
+            self._check(self.U, self.C, "after relaxation")
         if not (np.isfinite(self.U).all() and np.isfinite(self.C).all()):
             raise FloatingPointError("blow-up")
         return h
@@ -293,10 +387,10 @@ class Run:
             U[0][low] = self.floor
 
     def run(self, t_end, every, on=None, max_steps=10 ** 9, each=None):
-        n = int(round(self.t / every))
-        while self.t < t_end - 1e-12 * t_end and self.steps < max_steps:
+        n = int(round(self.t / every)); tol = 0.0 if self.strict else 1e-12            # strict: exact times, nothing skipped
+        while self.t < t_end - tol * t_end and self.steps < max_steps:
             s = min(t_end, (n + 1) * every)
-            while self.t < s - 1e-12 * max(s, 1):
+            while self.t < s - tol * max(s, 1):
                 self.step(t_end=s)
                 if each:
                     each(self)
@@ -333,7 +427,8 @@ class Run:
         cs = np.sqrt(_sound_grid(r, self.kind, self.law.pc, self.clip))
         return dict(t=self.t, steps=self.steps, mass=float(self.U[0].sum() * self.dx ** 2), px=float(self.U[1].sum() * self.dx ** 2), py=float(self.U[2].sum() * self.dx ** 2),
                     broken=float(self.brk.mean()), void=float(self.void_mask().mean()), mach_max=float((np.sqrt(u * u + v * v)).max()),
-                    books=(b["total"] + self.lost - self.E0) / max(abs(self.E0), 1e-300), lost=self.lost, floor_mass=self.floor_mass, **{f"E_{k}": x for k, x in b.items()},
+                    books=((b["total"] + self.lost - self.E0) / abs(self.E0) if self.E0 != 0 else None) if self.strict else
+                    (b["total"] + self.lost - self.E0) / max(abs(self.E0), 1e-300), lost=self.lost, floor_mass=self.floor_mass, **{f"E_{k}": x for k, x in b.items()},
                     cs_min=float(cs.min()), tension=float((~self.clip & (r < self.rc)).mean()))
 
     def vacuum_mask(self, frac=0.01):
@@ -474,5 +569,5 @@ def structures(run, min_cells=4, mask=None):
         ring = ndimage.binary_dilation(np.tile(mm, (3, 3)), iterations=2)[N:2 * N, N:2 * N] | mm
         G = float(w[ring].sum() * run.dx ** 2)
         A = len(cells) * run.dx ** 2
-        out.append(dict(area=A, R=math.sqrt(A / math.pi), x=float((ii.mean() % N) * run.dx), y=float((jj.mean() % N) * run.dx), Gamma=G, hand=int(np.sign(G)) if abs(G) > 1e-12 else 0, cells=len(cells)))
+        out.append(dict(area=A, R=math.sqrt(A / math.pi), x=float((ii.mean() % N) * run.dx), y=float((jj.mean() % N) * run.dx), Gamma=G, hand=int(np.sign(G)) if (getattr(run, "strict", False) or abs(G) > 1e-12) else 0, cells=len(cells)))
     return out

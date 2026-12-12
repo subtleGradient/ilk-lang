@@ -16,7 +16,7 @@ The flow is steady and circular: u = Γ/(2πr), irrotational outside a void of r
 | ambient P_c/ρc² ∈ {0.4, 0.5, 0.6}, first law | | | √(0.8, 1, 1.2) c = 0.894, 1, 1.095 c | 1.118, 1, 0.913 | 1 | 0 |
 
 - **The plan's "linear-K gas law, 1.18c" is the constant-sound-speed law.** P linear in ρ means a constant sound speed, not a constant bulk modulus. His own bulk modulus K = 2P_c = ρ₀c² (CM l.153), held constant, gives **1.139c**. Corrected in the ledger.
-- **Every law puts the wall at or above c.** The wall speed is c × (1 to √2), and the radius is r_c × (0.71 to 1.12). The density at the wall falls to between 0 and ½ρ₀ in the compressible laws. A compressible code is required, as the plan says.
+- **Every law puts the wall at or above c**, for the irrotational, stress-free exterior assumed above. A co-rotating exterior can put it at c ([SHATTER-CLOSURE.md](SHATTER-CLOSURE.md) §1). The wall speed is c × (1 to √2), and the radius is r_c × (0.71 to 1.12). The density at the wall falls to between 0 and ½ρ₀ in the compressible laws. A compressible code is required, as the plan says.
 - **The softening law has no edge.** Pressure and sound speed vanish together at the wall, so the void opens with no density jump at all.
 
 ## 2. The breaking-test table, redone

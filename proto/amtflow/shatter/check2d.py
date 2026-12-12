@@ -72,7 +72,7 @@ for name, (rl, rr, ul, ur) in (("shock and rarefaction", (1.5, 1.0, 0.0, 0.0)), 
         X = x[:, None]
         # one interface in the middle of a periodic box: left state on [-L/2, 0), right on [0, L/2)
         rho = np.where(X < 0, rl, rr); u = np.where(X < 0, ul, ur)
-        r = P.Run(law, N, L, np.tile(rho, (1, N)), np.tile(u, (1, N)), np.zeros((N, N)))
+        r = P.Run(law, N, L, np.tile(rho, (1, N)), np.tile(u, (1, N)), np.zeros((N, N)), strict=False)
         T = 0.3; r.run(T, T)
         got = r.prim()[0][:, 0]
         want = iso_exact(x, T, rl, rr, ul, ur)
@@ -85,7 +85,7 @@ err = []
 for N in G:
     L, eps = 1.0, 1e-4; x = (np.arange(N) + 0.5) * L / N
     rho0 = 1 + eps * np.sin(2 * math.pi * x); u0 = eps * np.sin(2 * math.pi * x)
-    r = P.Run(law, N, L, np.tile(rho0[:, None], (1, N)), np.tile(u0[:, None], (1, N)), np.zeros((N, N))); r.run(1.0, 1.0)
+    r = P.Run(law, N, L, np.tile(rho0[:, None], (1, N)), np.tile(u0[:, None], (1, N)), np.zeros((N, N)), strict=False); r.run(1.0, 1.0)
     got = r.prim()[0][:, 0] - 1
     c = np.vdot(got, np.sin(2 * math.pi * x)) / np.vdot(np.sin(2 * math.pi * x), np.sin(2 * math.pi * x)); s_ = np.vdot(got, np.cos(2 * math.pi * x)) / np.vdot(np.cos(2 * math.pi * x), np.cos(2 * math.pi * x))
     err.append(abs(math.atan2(s_, c)) / (2 * math.pi))                                  # phase error as a fraction of a wavelength
@@ -96,7 +96,7 @@ err = []
 for N in G:
     L, eps, mu = 4.0, 1e-4, 0.25
     lw = Law(press="K", test="never", broken="K", mu=mu / ALPHA0); x = (np.arange(N) + 0.5) * L / N; k = 2 * math.pi / L
-    r = P.Run(lw, N, L, np.ones((N, N)), np.zeros((N, N)), np.tile(eps * np.sin(k * x)[:, None], (1, N)))
+    r = P.Run(lw, N, L, np.ones((N, N)), np.zeros((N, N)), np.tile(eps * np.sin(k * x)[:, None], (1, N)), strict=False)
     Om = math.sqrt(mu * k * k - 0.25); rows = []
     r.run(4.0, 1.0, lambda r: rows.append((r.t, np.vdot(r.prim()[2][:, 0], np.sin(k * x)) / np.vdot(np.sin(k * x), np.sin(k * x)) / eps)))
     err.append(max(abs(a - math.exp(-t / 2) * (math.cos(Om * t) + math.sin(Om * t) / (2 * Om))) for t, a in rows))
@@ -104,7 +104,7 @@ note("shear wave with Maxwell relaxation, against the telegraph solution", falls
 
 # 4 uniform stress relaxes exactly
 lw = Law(press="K", test="never", broken="K"); N = G[0]
-r = P.Run(lw, N, 1.0, np.ones((N, N)), np.zeros((N, N)), np.zeros((N, N))); r.C[1] = 0.1; rows = []
+r = P.Run(lw, N, 1.0, np.ones((N, N)), np.zeros((N, N)), np.zeros((N, N)), strict=False); r.C[1] = 0.1; rows = []
 r.run(3.0, 1.0, lambda r: rows.append((r.t, float(r.C[1].mean()))))
 d = max(abs(c / 0.1 - math.exp(-t)) for t, c in rows)
 note("uniform shear stress relaxes as exp(-t/t_r)", d < 1e-12, max_error=d)
@@ -114,19 +114,19 @@ import ensemble2d as E  # noqa: E402
 err = []
 for N in G:
     lw = Law(press="K", test="never", broken="K"); rho, u, v, L = E.make("G1", 0.1, 1.0, 0, N, lw)
-    r = P.Run(lw, N, L, rho, u, v); r.run(2.0, 2.0); err.append(abs(r.look()["books"]))
+    r = P.Run(lw, N, L, rho, u, v, strict=False); r.run(2.0, 2.0); err.append(abs(r.look()["books"]))
 note("books of a smooth flow (M = 0.1): numerical loss falls with the grid", falls(err), unbooked=err)
 
 # 6 mirror image
 N = G[-1] if not FULL else 128; lw = Law(load="shear"); rho, u, v, L = E.make("G1", 0.6, 1.0, 1, N, lw)
-a = P.Run(lw, N, L, rho, u, v); b = P.Run(lw, N, L, rho[::-1], -u[::-1], v[::-1])
+a = P.Run(lw, N, L, rho, u, v, strict=False); b = P.Run(lw, N, L, rho[::-1], -u[::-1], v[::-1], strict=False)
 a.run(1.0, 1.0); b.run(1.0, 1.0)
 d = max(float(np.abs(a.U[0] - b.U[0][::-1]).max()), float(np.abs(a.U[1] + b.U[1][::-1]).max()), float(np.abs(a.U[2] - b.U[2][::-1]).max()))
 note("mirror-image start gives the mirror image", d < 1e-9 and a.steps == b.steps, largest_difference=d)
 
 # 7 determinism
-a = P.Run(lw, N, L, rho, u, v); a.run(0.5, 0.25); st = a.state(); a.run(1.0, 0.25); end = a.state()
-b = P.Run(lw, N, L, rho, u, v); b.load(st); b.run(1.0, 0.25); e2 = b.state()
+a = P.Run(lw, N, L, rho, u, v, strict=False); a.run(0.5, 0.25); st = a.state(); a.run(1.0, 0.25); end = a.state()
+b = P.Run(lw, N, L, rho, u, v, strict=False); b.load(st); b.run(1.0, 0.25); e2 = b.state()
 same = all(np.array_equal(end[k], e2[k]) if isinstance(end[k], np.ndarray) else end[k] == e2[k] for k in end)
 note("re-run from a stored state is bit for bit", same)
 
@@ -140,7 +140,7 @@ for N in G:
         f = sg * a0 * uw / r2 * np.exp(-r2 / (L / 4) ** 2)                               # each swirl fades before the next: a periodic box holds no net circulation
         U += -dy_ * f; V += dx_ * f
     sp = np.hypot(U, V); rho = np.maximum(equilibrium("K", 0.5, sp), 1e-6)
-    r = P.Run(lw, N, L, rho, U, V); T = 2 * math.pi * a0 / uw; S0 = P.structures(r); rows = []
+    r = P.Run(lw, N, L, rho, U, V, strict=False); T = 2 * math.pi * a0 / uw; S0 = P.structures(r); rows = []
     r.run(5 * T, T, lambda r: rows.append(P.structures(r)))
     R0 = np.mean([q["R"] for q in S0]) if S0 else float("nan"); G0 = np.mean([abs(q["Gamma"]) for q in S0]) if S0 else float("nan")
     R5 = np.mean([q["R"] for q in rows[-1]]) if rows[-1] else 0.0; G5 = np.mean([abs(q["Gamma"]) for q in rows[-1]]) if rows[-1] else 0.0
@@ -152,7 +152,7 @@ note("four hollow vortices, ideal medium: edge where Bernoulli puts it; floor pe
 #   converging, because medium that has let go at zero pressure spills into the void as debris between 0.3 and 0.607 and was counted
 #   differently from the 1D code's Lagrangian wall. Recorded in SHATTER-LEDGER.md, SA-1.)
 lw = Law(press="K", pc=0.5, test="never", broken="K", mu=0.0); a0 = 1.0; rc = math.exp(-0.5)
-s1 = Run1(lw, a0, N=400, n0=40, rout=8.0, start="still", mu_zero=True)
+s1 = Run1(lw, a0, N=400, n0=40, rout=8.0, start="still", mu_zero=True, strict=False)
 while s1.r[0] > 0.5 * a0 and s1.t < 100:
     s1.step()
 t_half1 = s1.t
@@ -160,7 +160,7 @@ res = []
 for N in (G + (512,) if FULL else G):                                                    # a collapse is short: one more grid is cheap
     L = 16 * a0; x = (np.arange(N) + 0.5) * L / N; X, Y = np.meshgrid(x, x, indexing="ij"); r2 = (X - L / 2) ** 2 + (Y - L / 2) ** 2
     rho = np.where(r2 < a0 ** 2, 1e-6, 1.0)
-    r = P.Run(lw, N, L, rho, np.zeros((N, N)), np.zeros((N, N))); hit = []
+    r = P.Run(lw, N, L, rho, np.zeros((N, N)), np.zeros((N, N)), strict=False); hit = []
     def on(r):
         A = float((r.prim()[0] < 0.01 * rc).sum()) * r.dx ** 2
         if A < math.pi * (0.5 * a0) ** 2:

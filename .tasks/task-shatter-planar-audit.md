@@ -1,7 +1,7 @@
 ---
 id: task-shatter-planar-audit
 level: low
-status: in-progress
+status: blocked
 blocked_by: ["task-shatter-prereg"]
 ---
 
@@ -27,3 +27,11 @@ Done when a receipt-linked table records coverage, false passes/kills and conver
     - the receipt-linked audit table;
     - matched refinements of one marginal and one negative case (two grids, cadence, limiter, larger box);
     - the loss decomposition against local energy at stake.
+
+2026-12-12, after Tom's no-fudge rule:
+- **Status:** SA-1 and SA-2 are diagnostic only, and the SA-2 run is paused ([SHATTER-STRICT.md](../proto/amtflow/SHATTER-STRICT.md)). This audit's remaining items apply to the strict path once an amendment SA-3 exists.
+- **Binyamin's variable step**, as a separate diagnostic beside the matched refinements, on the strict path ([dt2d.py](../proto/amtflow/shatter/dt2d.py), `shatter/receipts/dt2d.json`, cake):
+    - **Smooth G1:** space error ≈ 90× time error.
+    - **G4 at M 1.2 and 0.6:** leaves the law's domain at the opening interface, at t = 0.14543 and 0.51562, converged in step and grid.
+    - **Steps:** the smallest accepted step is 1.15e16 t_P. No minimum step is ever forced, and none stalled.
+- **The first, regularized version** forced steps at a floor. It was paused under the rule and rewritten; its partial log is kept on cake.

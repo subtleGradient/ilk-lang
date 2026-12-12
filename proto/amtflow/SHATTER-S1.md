@@ -1,5 +1,7 @@
 # Stage S1: the 1D line probes
 
+**Status (2026-12-12 13:19): diagnostic only.** Every S1 run used artificial viscosity (c_q = 1, c_l = 0.1) and density floors, and the native runs count a wall below 0.01 a₀ as a death. Under Tom's no-fudge rule ([AGENTS.md](AGENTS.md)) none of this supports a physical conclusion; new S1 runs are gated ([SHATTER-STRICT.md](SHATTER-STRICT.md)).
+
 2026-12-12, UNRATIFIED. **Corrected the same day** after an independent review ([REVIEW-ASTRA.md](REVIEW-ASTRA.md)): the selection flags were counted against a looser criterion than the frozen one, and the run count was mis-stated. The corrections are marked. Rules: [SHATTER-PREREG.md](SHATTER-PREREG.md) §3 (frozen before any of this ran). These runs start from a planted hollow vortex, so they are labelled `planted`: they kill nothing and score nothing (COLLIDER-PLAN §1). They are priors for the scheduler.
 
 Receipts: `shatter/receipts/s1.json` (classes per variant and size), `s1n-*.jsonl.gz` (native runs, the ones classified), `s1-*.jsonl.gz` (the 327 numba runs made first, kept as a cross-check). Streams with profiles and states: `tosh:~/amtflow-data/shatter/streams/s1n-*`.
