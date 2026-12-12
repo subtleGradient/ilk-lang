@@ -23,3 +23,4 @@ Added 2026-12-11 ([COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md)): the se
   - A proposed tweak to his theory is labelled PROPOSED, with the derivation, what it changes and what it predicts. It is run as a declared variant beside his version, never in place of it, under the same knob and holdout rules.
 
 - **Posted:** the day-one cavity note is issue [#117](https://github.com/lilalittle/asymmetric-tensor/issues/117), linked to commit `bef8042`.
+- **Objective (2026-12-12):** reality alignment is a hard filter; only then minimise distance to his theory. The wider space of media, the reality razors and the distance metric are in [ALTERNATIVES.md](../proto/amtflow/ALTERNATIVES.md) and [task-alt](task-alt.md).
