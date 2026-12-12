@@ -320,4 +320,151 @@ theorem loopRun (s : State) (dst src stop : Word) (t : Tail) (v : Vec)
         refine ⟨f+6,l,m,e,t',v',chain step path,out⟩
   refine all (rank a true+1) s dst src stop t v a true (Nat.lt_succ_self _) ready
 
+def dollarWord (b : Bool) : Word := if b then 1 else 0
+def lead (b : Bool) : Row := if b then [34,36] else [34]
+def startPos (dst : Word) (b : Bool) := dst+1+dollarWord b
+def opened (s : State) (dst : Word) := put s dst 2 9250
+
+theorem header (s : State) (dst : Word) (b : Bool) (room : dst.toNat+2 < 2^32) :
+    Span (opened s dst).mem dst.toNat (startPos dst b).toNat (lead b) := by
+  have one : (1 : Word).toNat = 1 := rfl
+  have zero : (0 : Word).toNat = 0 := rfl
+  have left : (opened s dst).mem dst.toNat = 34 := by
+    have inside : dst.toNat ≤ dst.toNat ∧ dst.toNat < dst.toNat+2 := by and_intros <;> omega
+    simp only [opened,put,writeBytes,ite_eq_left inside,Nat.sub_self]
+    refine rfl
+  have right : (opened s dst).mem (dst.toNat+1) = 36 := by
+    have inside : dst.toNat ≤ dst.toNat+1 ∧ dst.toNat+1 < dst.toNat+2 := by and_intros <;> omega
+    simp only [opened,put,writeBytes,ite_eq_left inside,Nat.add_sub_cancel_left]
+    refine rfl
+  have firstByte : Span (opened s dst).mem dst.toNat (dst.toNat+1) [34] :=
+    singleton 34 (congrArg BitVec.toNat left)
+  cases b with
+  | false =>
+    have eq : (startPos dst false).toNat = dst.toNat+1 := by
+      simp only [startPos,dollarWord,Bool.false_eq_true,ite_false,BitVec.toNat_add,one,zero]
+      omega
+    simp only [eq]
+    refine firstByte
+  | true =>
+    have eq : (startPos dst true).toNat = dst.toNat+1+1 := by
+      simp only [startPos,dollarWord,ite_true,BitVec.toNat_add,one]
+      omega
+    simp only [eq]
+    refine joinSpan firstByte (singleton 36 (congrArg BitVec.toNat right))
+
+theorem endLoop (s : State) (dst stop : Word) (t : Tail) (v : Vec)
+    (caller : s.frames ≠ []) (room : dst.toNat+1 ≤ s.pages*65536) :
+    Steps encoder 7 (loopState s dst stop stop t v 212 [])
+      { put s dst 1 34 with stack := [.i32 (dst+1)] } [⟨dst.toNat,1⟩] := by
+  have a : Steps scan 2 (loopState s dst stop stop t v 212 [])
+      (loopState s dst stop stop t v 214 [] [.i32 34,.i32 dst]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have b : step scan (loopState s dst stop stop t v 214 [] [.i32 34,.i32 dst]) =
+      if inBounds s dst.toNat 1 then Outcome.next
+        (loopState (put s dst 1 34) dst stop stop t v 215 []) [⟨dst.toNat,1⟩]
+      else .trap "out of bounds store" := rfl
+  have ok : inBounds s dst.toNat 1 = true := decide_eq_true room
+  have c : ∀ u : State, u.frames ≠ [] → Steps scan 4 (loopState u dst stop stop t v 215 [])
+      { u with stack := [.i32 (dst+1)] } := by
+    refine fun u h => ?_
+    cases u with
+    | mk stack frames globals mem pages =>
+      cases frames with
+      | nil => refine False.elim (h rfl)
+      | cons fr fs =>
+        refine quiet _ _ _ _ ?_
+        refine fun f log => ?_
+        refine rfl
+  simp only [scanBinding]
+  have both := chain (chain a (single (Eq.trans b (ite_eq_left ok)))) (c (put s dst 1 34) caller)
+  refine both
+
+def Quoted (s : State) (dst : Word) (expected : Row) (start : State) :=
+  ∃ (fuel : Nat) (log : List Store) (mem : Mem) (q : Word),
+    Steps encoder fuel start { s with mem := mem, stack := [.i32 q] } log ∧
+    Span mem dst.toNat q.toNat expected ∧
+    FrameOK s.mem mem dst.toNat expected.length ∧ Covers dst.toNat expected.length log
+
+theorem quoteSimple (s : State) (dst src len : Word) (a : Row) (b : Bool)
+    (caller : s.frames ≠ []) (table : tables s.mem) (base : 512 ≤ dst.toNat)
+    (input : holds s.mem src.toNat a) (size : len.toNat = a.length) (valid : Simple a)
+    (before : src.toNat+len.toNat ≤ dst.toNat)
+    (reserved : dst.toNat+len.toNat*6+120 ≤ s.pages*65536) (max : s.pages ≤ 65536) :
+    Quoted s dst (Flight.quote (if b then 36::a else a))
+      (entry s dst src len (dollarWord b) 0) :=
+  let d := startPos dst b
+  let u := opened s dst
+  let stop := src+len
+  by
+    have flag : (dollarWord b).toNat ≤ 1 := by cases b <;> decide +kernel
+    have leadSpan : Span u.mem dst.toNat d.toNat (lead b) := header s dst b (by omega)
+    have off : dst.toNat+1 ≤ d.toNat ∧ d.toNat ≤ dst.toNat+2 := by
+      have eq := leadSpan.1
+      have lim : 1 ≤ (lead b).length ∧ (lead b).length ≤ 2 := by cases b <;> decide +kernel
+      and_intros <;> omega
+    have keep : FrameOK s.mem u.mem dst.toNat 2 := storeFrame _ _ _ _
+    have w : Window s.pages d src stop len.toNat := (initialWindow _ _ _ _ _ before flag reserved max).1
+    have ready : Ready u d src stop a := by
+      refine ⟨?_,by omega,?_,?_,valid⟩
+      · simp only [← size]
+        refine w
+      · refine fun j h => ?_
+        have count : quoteTable.length = 256 := by decide +kernel
+        simp only [keep (256+j) (Or.inl (by omega))]
+        refine table j h
+      · refine fun j h => ?_
+        simp only [keep (src.toNat+j) (Or.inl (by omega))]
+        refine input j h
+    have ⟨f,l,m,q,t,v,path,bytes,lo,hi,frame,writes⟩ :=
+      loopRun u d src stop (len,dollarWord b,0,0,0,0) 0 a ready
+    have openStep := beginLoop s dst src len (dollarWord b) (by omega)
+    have closeStep := endLoop { u with mem := m } q stop t v caller
+      (by refine (by omega : q.toNat+1 ≤ s.pages*65536))
+    have steps := chain (chain openStep path) closeStep
+    have finish : (q+1).toNat = q.toNat+1 := by
+      have one : (1 : Word).toNat = 1 := rfl
+      simp only [BitVec.toNat_add,one]
+      omega
+    have last : FrameOK m (writeBytes m q.toNat 1 34) q.toNat 1 := storeFrame _ _ _ _
+    have expected : Flight.quote (if b then 36::a else a) = (lead b ++ body a) ++ [34] := by
+      cases b with
+      | false => refine rfl
+      | true =>
+        have dollar := consBody 36 a (by decide)
+        have eq : Flight.quote (36::a) = [34] ++ body (36::a) ++ [34] := rfl
+        simp only [ite_true,eq,dollar]
+        refine rfl
+    have span : Span (writeBytes m q.toNat 1 34) dst.toNat (q+1).toNat
+        (Flight.quote (if b then 36::a else a)) := by
+      have prefixSpan : Span m dst.toNat d.toNat (lead b) :=
+        transfer leadSpan (by refine fun x _ h => ?_; refine frame x (Or.inl h))
+      have old := transfer (joinSpan prefixSpan bytes)
+        (new := writeBytes m q.toNat 1 34) (by refine fun x _ h => ?_; refine last x (Or.inl h))
+      have endByte : (writeBytes m q.toNat 1 34 q.toNat).toNat = 34 := by
+        have inside : q.toNat ≤ q.toNat ∧ q.toNat < q.toNat+1 := by and_intros <;> omega
+        simp only [writeBytes,ite_eq_left inside,Nat.sub_self]
+        refine rfl
+      simp only [expected,finish]
+      refine joinSpan old (singleton 34 endByte)
+    have length := span.1
+    refine ⟨_,_,_,_,steps,span,?_,?_⟩
+    · refine fun x h => ?_
+      refine Eq.trans (last x (by omega)) (Eq.trans (frame x (by omega)) (keep x (by omega)))
+    · refine fun store h => ?_
+      cases List.mem_append.mp h with
+      | inl left =>
+        cases List.mem_append.mp left with
+        | inl first =>
+          have ⟨a1,a2⟩ := oneStore _ _ store first
+          and_intros <;> omega
+        | inr middle =>
+          have ⟨a1,a2⟩ := writes store middle
+          and_intros <;> omega
+      | inr final =>
+        have ⟨a1,a2⟩ := oneStore _ _ store final
+        and_intros <;> omega
+
 end Quote
