@@ -245,6 +245,11 @@ def noExit : Prop :=
   ∀ n s, reachablePC n s →
     (fetch loopEnv s.pc).isSome = true ∧ (atTrap s → syscallNumber (s.getX 8) = true)
 
+-- Even with arbitrary values returned by the external boundaries there is
+-- no path into a send that bypasses the nonblocking flag setup.
+def nonblockingSend : Prop :=
+  ∀ n s, reachablePC n s → atTrap s → s.getX 8 = 206 → s.getX 3 = 16448
+
 def trapReturn : Prop :=
   ∀ fds watched s ev t, svc fds watched s ev t →
     controlStep s t ∧ kernelStep fds ev = true ∧ t.getX 26 = s.getX 26 ∧ t.getX 27 = s.getX 27

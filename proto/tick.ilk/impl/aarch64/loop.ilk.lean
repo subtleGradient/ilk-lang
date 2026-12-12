@@ -5,6 +5,7 @@ reason and a foreign system call. Nothing here is about machine words. -/
 open IlkLean.Linux Tick
 
 theorem ex_loop_proof : ex_loop := by refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
+theorem ex_late_byte_proof : ex_late_byte := by refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 theorem ex_echo_rejected_proof : ex_echo_rejected := by refine (?_ : _ = _); decide +kernel
 theorem ex_wait_owing_rejected_proof : ex_wait_owing_rejected := by refine (?_ : _ = _); decide +kernel
 theorem ex_count_rejected_proof : ex_count_rejected := by refine (?_ : _ = _); decide +kernel
@@ -74,10 +75,22 @@ theorem bridgeSlow (path : chunkPath) : slowDrop := by
 -- Forward control certificate. Zero means "no known syscall number": in
 -- particular an edge carrying zero cannot enter a trap. Only MOVZ X8 carries
 -- a nonzero number. We test *both* successors at conditional branches.
+def needsFlags (pc : BitVec 64) : Bool :=
+  [195,196,197,198,210,211,212,213,312,313,314,315].any (fun i => pc == pcAt i)
+
 def goodPC (pc nr : BitVec 64) : Bool :=
   match fetch loopEnv pc with
   | none => false
-  | some w => if w == 0xd4000001 then syscallNumber nr else true
+  | some w => if w == 0xd4000001 then syscallNumber nr && (nr != 206 || needsFlags pc) else true
+
+-- Only MOVZ X3 with the right constant can establish this invariant; the
+-- other 64-bit MOVZ instructions can propagate it. All other edges forget it.
+def flagEdges (p : BitVec 64) : Inst → Bool
+  | .b imm => !needsFlags (p + (imm ++ 0#2).signExtend 64)
+  | .bCond imm _ => !needsFlags (p + (imm ++ 0#2).signExtend 64) && !needsFlags (p + 4#64)
+  | .movz true hw imm rd => !needsFlags (p + 4#64) ||
+    (if rd == 3 then (imm.setWidth 64 <<< (16 * hw.toNat)) == 16448 else needsFlags p)
+  | _ => !needsFlags (p + 4#64)
 
 def edges (p : BitVec 64) : Inst → Bool
   | .b imm => goodPC (p + (imm ++ 0#2).signExtend 64) 0
@@ -94,14 +107,16 @@ def checkAt (i : Nat) : Bool :=
   let p := loopEnv.base + BitVec.ofNat 64 (4 * i)
   match fetch loopEnv p with
   | none => false
-  | some w => edges p (decode w) &&
-    (!(w == 0xd4000001 || externalWord w) || goodPC (p + 4) 0)
+  | some w => (edges p (decode w) && flagEdges p (decode w)) &&
+    (!(w == 0xd4000001 || externalWord w) || (goodPC (p + 4) 0 && !needsFlags (p + 4)))
 
 theorem checkedPC : (List.range loopEnv.code.length).all checkAt = true := by
   decide +kernel
 
 theorem atPC {p : BitVec 64} {w : BitVec 32} (hf : fetch loopEnv p = some w) :
-    edges p (decode w) = true ∧ (w = 0xd4000001 ∨ externalWord w = true → goodPC (p + 4) 0 = true) := by
+    (edges p (decode w) = true ∧ flagEdges p (decode w) = true) ∧
+    (w = 0xd4000001 ∨ externalWord w = true →
+      goodPC (p + 4) 0 = true ∧ (!needsFlags (p + 4)) = true) := by
   have h := hf
   simp only [fetch] at h
   split at h
@@ -118,7 +133,7 @@ theorem atPC {p : BitVec 64} {w : BitVec 32} (hf : fetch loopEnv p = some w) :
     have test : (w == 0xd4000001 || externalWord w) = true := by
       simp only [Bool.or_eq_true, beq_iff_eq, e]
     have d := c.2
-    simp only [test, Bool.not_true, Bool.false_or] at d
+    simp only [test, Bool.not_true, Bool.false_or, Bool.and_eq_true] at d
     refine d
   · cases h
 
@@ -179,15 +194,15 @@ theorem controlInv : ∀ n s, reachablePC n s → goodPC s.pc (s.getX 8) = true
     | inl cpu =>
       have ⟨_, stepOk⟩ := cpu
       have ⟨w, f, e⟩ := step_ok stepOk
-      refine execEdges (atPC f).1 e
+      refine execEdges (atPC f).1.1 e
     | inr ext =>
       have ⟨kind, pc⟩ := ext
       simp only [pc]
       cases kind with
-      | inl trap => refine unknownNr ((atPC trap).2 (.inl rfl)) _
+      | inl trap => refine unknownNr ((atPC trap).2 (.inl rfl)).1 _
       | inr other =>
         have ⟨_, f, e⟩ := other
-        refine unknownNr ((atPC f).2 (.inr e)) _
+        refine unknownNr ((atPC f).2 (.inr e)).1 _
 
 theorem noExit_proof : noExit := by
   refine fun n s hs ↦ ?_
@@ -199,7 +214,82 @@ theorem noExit_proof : noExit := by
     | some w => refine rfl
   · simp only [atTrap] at ht
     simp only [ht] at h
-    refine h
+    simp only [beq_iff_eq, eq_self, ↓reduceIte, Bool.and_eq_true] at h
+    refine h.1
+
+def HasFlags (s : State) : Prop := needsFlags s.pc = true → s.getX 3 = 16448
+
+theorem forgetFlags {p : BitVec 64} (h : (!needsFlags p) = true) {s : State} (e : s.pc = p) :
+    HasFlags s := by
+  refine fun bad ↦ ?_
+  simp only [e] at bad
+  simp only [bad] at h
+  cases h
+
+theorem execFlags {s t : State} {a : Option Access} {i : Inst} (before : HasFlags s)
+    (valid : edges s.pc i = true) (hc : flagEdges s.pc i = true) (he : exec i s = .ok (t, a)) : HasFlags t := by
+  cases i with
+  | b imm => simp only [exec_b] at he; cases he; refine forgetFlags hc rfl
+  | bCond imm cond =>
+    simp only [flagEdges, Bool.and_eq_true] at hc
+    simp only [exec_bCond] at he
+    split at he
+    · cases he; refine forgetFlags hc.1 rfl
+    · cases he; refine forgetFlags hc.2 rfl
+  | movz sf hw imm rd =>
+    cases sf with
+    | false =>
+      simp only [exec_movz, Bool.false_eq_true, ↓reduceIte] at he
+      cases he
+      refine forgetFlags hc (by simp only [pc_next, pc_setX, setW_eq])
+    | true =>
+      simp only [exec_movz, ↓reduceIte] at he
+      cases he
+      refine fun need ↦ ?_
+      simp only [pc_next, pc_setX] at need
+      simp only [flagEdges, need, Bool.not_true, Bool.false_or, beq_iff_eq] at hc
+      split at hc
+      · have hd : rd = 3 := ‹rd = 3›
+        cases hd
+        refine eq_of_beq hc
+      · have hd : rd ≠ 3 := ‹¬ rd = 3›
+        have ne : (3 : BitVec 5) ≠ rd := Ne.symm hd
+        simp only [getX_next, getX_setX, ne, ↓reduceIte]
+        refine before hc
+  | addImm | subsImmW | ubfm | addShift | subsShift | orrShift | movnW | ldrW | strW | adr =>
+    have move : t.pc = s.pc + 4#64 := by
+      simp only [exec, pureStep, loadStep, storeStep] at he
+      (repeat (split at he)) <;> first
+        | (cases he; simp only [pc_next, pc_setX, pc_setXSP, setW_eq, pc_setV, pc_setMem])
+        | (cases he; refine rfl)
+        | cases he
+    refine forgetFlags hc move
+  | unsupported => cases he
+  | _ => cases valid
+
+theorem flagsInv : ∀ n s, reachablePC n s → HasFlags s
+  | 0, s, h => forgetFlags (p := pcAt 137) (by decide +kernel) h
+  | n + 1, t, h => by
+    have ⟨s, hs, move⟩ := h
+    cases move with
+    | inl cpu =>
+      have ⟨_, stepOk⟩ := cpu
+      have ⟨_, f, e⟩ := step_ok stepOk
+      refine execFlags (flagsInv n s hs) (atPC f).1.1 (atPC f).1.2 e
+    | inr ext =>
+      have ⟨kind, pc⟩ := ext
+      cases kind with
+      | inl trap => refine forgetFlags ((atPC trap).2 (.inl rfl)).2 pc
+      | inr other =>
+        have ⟨_, f, e⟩ := other
+        refine forgetFlags ((atPC f).2 (.inr e)).2 pc
+
+theorem nonblockingSend_proof : nonblockingSend := by
+  refine fun n s hs ht nr ↦ flagsInv n s hs ?_
+  have h := controlInv n s hs
+  simp only [atTrap] at ht
+  simp only [goodPC, ht, nr, beq_iff_eq, eq_self, ↓reduceIte, Bool.and_eq_true, bne_self_eq_false, Bool.false_or] at h
+  refine h.2
 
 theorem trapReturn_proof : trapReturn := by
   refine fun fds watched s ev t hs ↦ ?_
