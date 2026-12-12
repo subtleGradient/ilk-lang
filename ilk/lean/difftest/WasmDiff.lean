@@ -66,7 +66,7 @@ def quote (s : String) : String := "\"" ++ s ++ "\""
 
 -- The module the model runs, and its first state but for the case's window and globals; `none` with the reason if a
 -- body does not decode (an instruction not admitted, a broken structure).
-def loadModule (l : Json) : Except String (Module × List Val × Nat × List (Nat × Array (BitVec 8))) := do
+def loadModule (l : Json) : Except String (IlkLean.Wasm.Module × List Val × Nat × List (Nat × Array (BitVec 8))) := do
   let types := (arr l "types").toList.map fun t =>
     match t.getArr?.toOption with
     | some #[ps, rs] => ((ps.getArr?.toOption.getD #[]).toList.map (valTy ∘ jstr),
@@ -87,7 +87,7 @@ def loadModule (l : Json) : Except String (Module × List Val × Nat × List (Na
     | _ => (0, #[])
   return ({ types, funcs, maxPages := min (nat l "max") 65536 }, globals, nat l "min", data)
 
-def runCase (m : Module) (globals0 : List Val) (pages : Nat) (data : List (Nat × Array (BitVec 8))) (c : Json)
+def runCase (m : IlkLean.Wasm.Module) (globals0 : List Val) (pages : Nat) (data : List (Nat × Array (BitVec 8))) (c : Json)
     (fuel : Nat) : String :=
   let (wbase, wbytes) := match (c.getObjValD "win").getArr?.toOption with
     | some #[b, h] => (b.getNat?.toOption.getD 0, hexBytes (jstr h))
