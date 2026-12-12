@@ -22,8 +22,7 @@ Each host runs `loopd.sh HOST`, started with `setsid` and detached, with a pid f
 driver finishes normally (STOP, deadline, empty queue). It survives the agent sessions ending and ssh dropping. It
 does not survive a reboot, because tosh has `Linger=no` and no system setting was changed. After a reboot, run
 `launch.sh`. Resumable runs continue from their checkpoints, and finished runs are not repeated. On cake the
-wrapper holds `caffeinate -ims` while it lives; that is a process, not a setting. The deadline (10 h from the first
-start, in `DATA/loop/deadline-HOST.json`) survives restarts.
+wrapper holds `caffeinate -ims` while it lives; that is a process, not a setting. There is no deadline (the budget cap was removed 2026-12-11); `loop.py stop` ends the loop. A deadline exists only if `AMTFLOW_LOOP_DEADLINE_H` is set.
 
 ## How it decides
 

@@ -459,7 +459,11 @@ class Driver:
         self.log_path = self.D / "loop" / f"driver-{host}.log"
         self.t_start = now()
         dl = read_json(self.D / "loop" / f"deadline-{host}.json")
-        self.deadline = float(dl) if dl else self.t_start + 3600 * float(os.environ.get("AMTFLOW_LOOP_DEADLINE_H") or cfg["deadline_hours"])
+        # no deadline unless one is asked for (2026-12-11: the budget cap is gone): `stop` is the way to end the loop
+        h_ = os.environ.get("AMTFLOW_LOOP_DEADLINE_H")
+        self.deadline = (self.t_start + 3600 * float(h_)) if h_ else float("inf")
+        if dl and h_ is None and cfg.get("deadline_hours") and os.environ.get("AMTFLOW_LOOP_HONOUR_DEADLINE_FILE"):
+            self.deadline = float(dl)
         self.skip = set()
         self.alert = None
         self.ext_held = set()
@@ -869,7 +873,7 @@ class Driver:
             self.log("cycle: " + (r.stdout.strip().splitlines() or ["(no output)"])[-1] + (f" ERR {r.stderr[-300:]}" if r.returncode else ""))
 
     def loop(self):
-        self.log(f"driver up (pid {os.getpid()}), caps {self.caps}, deadline {stamp(self.deadline)}")
+        self.log(f"driver up (pid {os.getpid()}), caps {self.caps}, deadline {stamp(self.deadline) if self.deadline < 1e12 else "none"}")
         self.claim_external()
         self.adopt()
         idle_since = None
