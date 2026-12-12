@@ -612,6 +612,19 @@ class SubsetGate(unittest.TestCase):
         for enc in table:
             self.assertIn(f"`{enc}`", admissions, f"{enc} has no ADMISSIONS.md entry")
 
+    def test_setup_decoder_matches_admission_and_hardware_cases(self):
+        import re
+        lean = Path(__file__).resolve().parent / "lean"
+        admitted = self.subset["isa"]["setup_words"]
+        self.assertEqual(len(set(admitted)), len(admitted))
+        for path, start, end in [
+            ("IlkLean/A64/Setup.lean", "def setupExtra", "def setupExec"),
+            ("difftest/a64native.c", "static const uint32_t words[]", "};"),
+        ]:
+            body = (lean / path).read_text().split(start, 1)[1].split(end, 1)[0]
+            self.assertEqual(admitted, [int(w, 16) for w in re.findall(r"0x[0-9a-f]{8}", body)])
+        self.assertIn("## A-0017 ", (lean / "ADMISSIONS.md").read_text())
+
     def test_wasm_decoder_list_is_exactly_the_admitted(self):
         # The WebAssembly model decodes only what `admitted` (IlkLean/Wasm/Decode.lean) names, and that list must equal
         # subset.toml [wasm], each name with an ADMISSIONS.md entry (its evidence: the engines' difftest, lean/difftest/wasm/).
