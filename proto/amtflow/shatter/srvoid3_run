@@ -1,0 +1,13 @@
+#!/bin/bash
+# N rate launch start end; work in an isolated scratch directory
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+dir=$1-$2-$3
+if [[ $4 = 0 ]]; then mkdir "$dir"; fi
+(
+    cd "$dir"
+    ulimit -v 300000
+    nice -n 15 ../sim "$@" >>book
+)
+ulimit -v 800000
+nice -n 15 python srvoid3_score.py "$dir"
