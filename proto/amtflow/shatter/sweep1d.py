@@ -4,7 +4,7 @@ nothing.
 
     python shatter/sweep1d.py run PROCS SHARD NSHARDS [--data DIR]   runs its share of the jobs (deterministic split)
     python shatter/sweep1d.py confirm PROCS                          persisting variants again at 1200 shells and at c_q = 2
-    python shatter/sweep1d.py table                                  merges receipts/s1-*.jsonl -> receipts/s1.json and the report lines
+    python shatter/sweep1d.py table [GLOB]                           merges receipts/s1n-*.jsonl (or GLOB) -> receipts/s1.json and the report lines
 
 Every run: amtstream (recipe + sha256, scalars, events, 16 profiles, full state at two times), and at its end a bit-for-bit re-run of
 five turns (or a twentieth of what ran) from a stored state."""
@@ -208,7 +208,7 @@ def main():
                     print(f"{i + 1}/{len(J)} {time.time() - t0:.0f} s  {r['id']}  {r['dead'] or ''}  G {r['G'][-1]:.3f}  turns {r['turn'][-1]}  exact {r['exact']}", flush=True)
     if cmd == "table":
         R = {}
-        for f in sorted(REC.glob("s1-[0-9]*.jsonl")):
+        for f in sorted(REC.glob(sys.argv[2] if len(sys.argv) > 2 else "s1n-*.jsonl")):          # native runs by default; "s1-[0-9]*.jsonl" for numba
             for l in open(f):
                 q = json.loads(l); R[q["id"]] = q
         ideal = {(q["law"]["press"], q["law"]["pc"], round(q["law"]["alpha"], 6), q["a0"]): q for q in R.values() if q.get("ideal")}
