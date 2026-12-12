@@ -157,6 +157,21 @@ def canonical(b: bytes) -> bytes:
     return wasm.encode(m)
 
 
+def wabt_same(got: bytes, want: bytes) -> bool:
+    """WABT's bytes and ours differ only in WABT's two known choices (see KNOWN)."""
+    try:
+        a, m = wasm.decode(canonical(got)), wasm.decode(want)
+    except wasm.Bad:
+        return False
+    types = [f.v for f in m.of("type")]
+    for f in m.funcs():
+        for ins in f.body:
+            t = ins.imm[0] if ins.op.imm == "bt" else None
+            if isinstance(t, int) and t < len(types) and not types[t][0] and len(types[t][1]) <= 1:
+                ins.imm = (types[t][1][0] if types[t][1] else "",)
+    return wasm.encode(a) == canonical(wasm.encode(m))
+
+
 def placed_early(b: bytes) -> bool:
     """A custom section stands before the module's last other section."""
     m = wasm.decode(b)
@@ -176,8 +191,20 @@ def agree_parse(part, b, td, want=None, name="t"):
             KNOWN.add("WABT 1.0.42 puts every custom section last, whatever its place says, and refuses `(before first)` and "
                       "`(after func)`: its bytes are not compared for a module with a custom section before its last section")
             continue
+        if tool == "wat2wasm" and isinstance(got, bytes) and got != want and wabt_same(got, want):
+            KNOWN.add("WABT 1.0.42 writes a table index of 64 to 127 as a two-byte LEB128, and `block (type N)` as the short block "
+                      "type when type N has no params and at most one result (wasm-tools keeps the index the text names): modules "
+                      "that differ only so are counted as agreeing")
+            continue
         if got != want:
             ok = False
+            if os.environ.get("WASMCHECK_KEEP") and isinstance(got, bytes):
+                k = Path(os.environ["WASMCHECK_KEEP"])
+                k.mkdir(parents=True, exist_ok=True)
+                stem = re.sub(r"\W+", "_", f"{part}_{tool}")
+                (k / f"{stem}.wat").write_text(text)
+                (k / f"{stem}.theirs.wasm").write_bytes(got)
+                (k / f"{stem}.ours.wasm").write_bytes(want)
             fail(part, f"{tool}: " + (got if isinstance(got, str) else f"{len(got)} bytes, ours {len(want)}; first difference at "
                                       f"{next((i for i, (x, y) in enumerate(zip(got, want)) if x != y), min(len(got), len(want)))}"))
     return ok
