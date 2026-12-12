@@ -1,11 +1,26 @@
 ---
 id: task-flight-demo
 level: low
-status: pending
+status: done
 blocked_by: ["task-flight-laws"]
 ---
 
 # Demo: two JavaScript runtimes, one object space, over Flight
+
+## Evidence (2026-12-12, lane/flight-demo)
+
+- `5ba94d2`: [draft laws](../proto/flight.ilk/laws/holes.ilk.lean) first. On tosh, Lean 4.34.0 checked two
+  production React traces and six invalid variants; the inline reply matched Wasm and decoded in React.
+  Terminal and revoked-state theorems concern the definitions only.
+- `65e7d8c`: [run instructions and boundaries](../proto/flight.ilk/demo/README.md). Sampled twice over
+  authenticated tailcat v0.8.0, Bun 1.3.5 on tosh ↔ Node 26.13.0 on renegade. Counter 3 → 7,
+  release left only the root, callback returned 14, promise resolved/rejected, iterator yielded one then 14
+  and closed. Server exit rejected a pending promise, next, call and later call. Stale-handle rejection
+  and accepted-call completion sampled separately in both runtimes. Invalid server peer key refused.
+- Supersedes the plan below: one authenticated duplex exec tunnel, no reverse listener. Each frame
+  uses the existing Wasm module with path metadata instead of adding arena tags. Native React trace
+  conformance is separate from the JS session extension. No implementation proof or ratification.
+  Tailcat satisfies the transport criterion; WebRTC and a browser are outside this run.
 
 The user (2026-12-11, to the Flight agent): "Add a demo using tailcat and/or webrtc and our machine code flight impl to connect two arbitrary JS runtimes
 together to allow referencing remote objects and async stuff with holes like promises and async iterables or whatever to expose anything to anywhere as if
