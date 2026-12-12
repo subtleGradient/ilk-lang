@@ -42718,3 +42718,8 @@ theorem setupBound_proof : setupBound := by
   have ⟨pc,sp,m,mem⟩ := h
   refine build0 m sec ns hi s pc sp mem
 theorem setupWitness_proof : setupWitness := launch setupBound_proof postSetupLoop_proof
+
+theorem wholeProgram_proof : TickLinuxA64V1 :=
+  ⟨loaderBound_proof, setupBound_proof, setupWitness_proof, postSetupLoop_proof,
+   loopProgress_proof, loopFootprint_proof, noExit_proof, exactLoop_proof,
+   slowDrop_proof, trapBound_proof, nextWaitBound_proof⟩

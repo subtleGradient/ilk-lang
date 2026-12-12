@@ -7,6 +7,8 @@ import contextlib
 import io
 import json
 import re
+import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -218,7 +220,7 @@ class ProofRecords(unittest.TestCase):
             to.write_bytes(f.read_bytes())
         self.gate = self.root / "gate"
         self.gate.mkdir()
-        for n in ("prove.py", "subset_gate.py"):
+        for n in ("prove.py", "subset_gate.py", "labels.py"):
             (self.gate / n).write_bytes((labels.HERE / n).read_bytes())
         for obj, attr, val in ((prove, "LEAN_DIR", self.lean), (labels, "HERE", self.gate)):
             p = mock.patch.object(obj, attr, val)
@@ -239,7 +241,7 @@ class ProofRecords(unittest.TestCase):
                  "library": [self.lean / "IlkLean/A64/Sem.lean", self.lean / "IlkLean/A64/Decode.lean", self.lean / "lakefile.toml"],
                  "subset": [self.lean / n for n in ("subset.toml", "SUBSET.md", "ADMISSIONS.md")],
                  "toolchain": [self.lean / "lean-toolchain"],
-                 "gate": [self.gate / "prove.py", self.gate / "subset_gate.py"]}
+                 "gate": [self.gate / "prove.py", self.gate / "subset_gate.py", self.gate / "labels.py"]}
         self.assertEqual(set(edits), set(labels.PROOF_PARTS))
         self.assertTrue(prove.reusable(self.pkg, "f", "aarch64"))
         for part, files in edits.items():
@@ -285,6 +287,129 @@ class ProofRecords(unittest.TestCase):
     def test_an_expired_ratification_is_not_shown_from_the_record(self):
         rec = {**self.rec, "law_label": "ratified v9"}
         self.assertTrue(prove.claim(self.pkg, "f", "aarch64", rec, labels.current_law_label(self.pkg, "f")).endswith("(draft law)"))
+
+
+class Nonreturning(unittest.TestCase):
+    """Offline gate controls. Actual Lean positive and type-negative: tick's loop_mutant.py."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        self.pkg = root / "tick.ilk"
+        self.args = self.pkg, "loop", "aarch64"
+        self.profile = labels.program_profile(*self.args)
+        src = REPO / "proto/tick.ilk"
+        for d in ("laws", "impl/aarch64"):
+            for f in (src / d).glob("*.ilk.lean"):
+                (self.pkg / d).mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(f, self.pkg / d / f.name)
+        for field in ("executable", "source"):
+            path = self.profile[field]
+            (self.pkg / path).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src / path, self.pkg / path)
+        self.ledger = root / "ledger.json"
+        self.rec = labels.proof_record(*self.args, "draft", True)
+        self.save(self.rec)
+        self.assertIn("lean pass", prove.reusable(*self.args))
+
+    def save(self, rec):
+        self.ledger.write_text(json.dumps({"cells": {labels.proof_key(*self.args): rec}}))
+
+    def rejected(self, rec):
+        self.assertFalse(prove.reusable(*self.args))
+        self.assertNotIn("lean pass", labels.program_claim(*self.args, rec))
+        self.assertEqual(labels.proof_earns(*self.args, rec)[0], set())
+
+    def test_program_cannot_earn_returning_cell_credit(self):
+        self.assertEqual(labels.statement_kinds(*self.args, {"functional": True, "footprint": True}), [])
+        self.assertFalse(self.rec["earns"])
+        self.assertNotIn("earns: proved", prove.reusable(*self.args))
+
+    def test_changed_files_and_check_to_record_race(self):
+        for name in (self.profile["executable"], self.profile["source"], "impl/aarch64/loop.ilk.lean"):
+            with self.subTest(path=name):
+                f = self.pkg / name
+                old = f.read_bytes()
+                # The assembler strips trailing blank lines from Lean sources.
+                f.write_bytes(old + b"\n-- changed after checking\n")
+                self.rejected(self.rec)
+                with self.assertRaisesRegex(ValueError, "inputs changed"):
+                    prove.report(*self.args, [], "draft", True, self.rec["inputs"])
+                f.write_bytes(old)
+
+    def test_changed_ledger(self):
+        for change in ({"status": "fail"}, {"laws": {}}, {"earns": ["proof-functional"]},
+                       {"program": {**self.profile, "assumptions": []}}, {"law_label": "ratified v2"},
+                       *({"inputs": {**self.rec["inputs"], k: "0"*64}} for k in self.rec["inputs"])):
+            with self.subTest(change=list(change)):
+                rec = {**self.rec, **change}
+                self.save(rec)
+                self.rejected(rec)
+
+    def test_newer_inconsistent_program_cannot_displace_checked_record(self):
+        import ledgermerge
+        key = labels.proof_key(*self.args)
+        judge = ledgermerge.Judge(labels.HERE, self.pkg.parent, {})
+        for change in ({"program": {**self.profile, "assumptions": []}}, {"status": "fail"}):
+            bad = {**self.rec, "checked": "2099-01-01 00:00", **change}
+            for a, b in ((self.rec, bad), (bad, self.rec)):
+                kept, _, _, ok = ledgermerge.decide(key, a, b, None, judge, False)
+                self.assertTrue(ok)
+                self.assertEqual(kept, self.rec)
+
+    def test_executable_words_and_machine_controls(self):
+        # Reconstruct all executable/data bytes directly, independently of loop_words.
+        f = self.pkg / self.profile["executable"]
+        image = f.read_bytes()
+        self.assertEqual(struct.unpack_from("<Q", image, 24), (0x4000e8,))
+        hook = prove.cell_hook
+        cell = hook(*self.args)
+        blocks = dict(re.findall(r"def (\w+) : List \(BitVec 32\) := \[([^]]+)\]", cell))
+        order = ("entryWords", "words", "failureWords", "parseBody", "renderBody", "slotsBody", "dataWords")
+        words = [int(w, 16) for name in order for w in blocks[name].split(",")]
+        self.assertEqual(image[232:], struct.pack("<594I", *words))
+        for case, site, word in [
+            ("unsupported", 137, 0),
+            ("branch to exit_group", 137, 0x14000000 | (324-137)),
+            ("silent self-branch", 137, 0x14000000),
+            ("arena base outside mapping", 0, 0xd2a4001b),
+            ("corrupt HTTP", 455, 0x50545449),
+        ]:
+            with self.subTest(case=case):
+                changed = bytearray(image)
+                struct.pack_into("<I", changed, 232 + 4*site, word)
+                f.write_bytes(changed)
+                self.rejected(self.rec)
+                # Even replacing the Lean words to agree with the bad image
+                # cannot reissue the original contract under its old name.
+                block = "entryWords" if site == 0 else "words" if site == 137 else "dataWords"
+                body = blocks[block]
+                self.assertTrue(body.strip().startswith(f"{words[site]:#010x}"))
+                altered = cell.replace(body, body.replace(f"{words[site]:#010x}", f"{word:#010x}", 1))
+                with mock.patch.object(prove, "cell_hook", lambda p, c, t: altered if c == "loop" else hook(p, c, t)):
+                    with self.assertRaisesRegex(ValueError, "machine words changed"):
+                        prove.generate(*self.args, self.pkg / "impl/aarch64/loop.ilk.lean")
+
+    def test_weaker_semantics_cannot_be_reissued_even_with_the_same_law_names(self):
+        f = self.pkg / "laws/loop.aarch64.ilk.lean"
+        src = f.read_text()
+        step = src[src.index("def internalStep "):src.index("def watchAfter ")]
+        for case, before, after in [
+            ("empty entry", "s.pc = pcAt 0 ∧ 269496320", "False ∧ 269496320"),
+            ("empty replies", "kernelStep fds ⟨request s, r⟩ = true", "False"),
+            ("stuck", step, "def internalStep (s t : State) : Prop := False\n\n"),
+            ("exit", "[22, 21, 242, 63, 206, 57, 113]", "[94, 22, 21, 242, 63, 206, 57, 113]"),
+            ("spin", "def internalStep (s t : State) : Prop :=", "def internalStep (s t : State) : Prop := t = s ∨"),
+            ("outside arena", "0x10000000 ≤ a ∧ a < 269496320", "a < 269496321"),
+            ("wrong payload", "payload s 0x400804 449 = Tick.head", "payload s 0x400804 449 = []"),
+            ("vacuous trace", "def postSetupLoop : Prop :=", "def postSetupLoop : Prop := True ∨"),
+        ]:
+            with self.subTest(case=case):
+                self.assertIn(before, src)
+                f.write_text(src.replace(before, after))
+                self.rejected(self.rec)
+                self.assertIsNone(labels.proof_record(*self.args, "draft", True))
 
 
 class ListingTie(unittest.TestCase):

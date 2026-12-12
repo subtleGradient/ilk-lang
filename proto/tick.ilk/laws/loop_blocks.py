@@ -312,6 +312,11 @@ def proof(words):
     out.append((PKG / "laws/loop_boot.lean").read_text().rstrip())
     out.append(loop_boot.generate())
     out.append("theorem setupWitness_proof : setupWitness := launch setupBound_proof postSetupLoop_proof")
+    out.append("""
+theorem wholeProgram_proof : TickLinuxA64V1 :=
+  ⟨loaderBound_proof, setupBound_proof, setupWitness_proof, postSetupLoop_proof,
+   loopProgress_proof, loopFootprint_proof, noExit_proof, exactLoop_proof,
+   slowDrop_proof, trapBound_proof, nextWaitBound_proof⟩""")
     out.append("")
     return "\n".join(out)
 

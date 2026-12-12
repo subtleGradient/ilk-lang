@@ -68,6 +68,26 @@ label = "proved"
 standard = "a Lean proof of the functional law (L4) about the cell's words, checked against the current files. Proved against a law that is not ratified prints `proved (draft law)`."
 evidence = "proof-functional"
 
+# Separate, non-awarding proof profile pending verdict admission. Pins are
+# checker policy, never supplied by a package. The pre-proof digest includes
+# the entire generated prefix through the tier law (including all callees'
+# statements and word lists). Revisit the statement before changing a pin.
+[nonreturning."tick:loop/aarch64@proof"]
+statement = "TickLinuxA64V1"
+obligations = ["loaderBound", "setupBound", "setupWitness", "postSetupLoop", "loopProgress", "loopFootprint", "noExit", "exactLoop", "slowDrop", "trapBound", "nextWaitBound"]
+contract = "5563bd71445459e26eb613c476381951221cc2d1337b95df78d80fb6e60d8a94"
+library = "c16fdd5a91cbe6c1ee8a4abdb4406fd37c29b134fc136e3ad16bdf526dd19b76"
+executable = "bin/linux-aarch64/tick"
+elf = "4f4eceb5b313edd67e34a5309abf8f4266e3ff876139be674bb6ffa24844d764"
+source = "demo/tick.linux.ilk.a64.htm"
+listing = "a9f8ec7c02b6973cf4acf2e849db3ea4213447314c472bc643810721be87532b"
+assumptions = [
+  "Linux AArch64 RX image at 0x400000, entry 0x4000e8, zero RW arena [0x10000000,269496320), SP at or above arena end",
+  "bootPlan: only 0-2 inherited, lowest-free fds, successful realtime sample, checked setup errors terminate via exit_group",
+  "resume, kernelStep and kernelReply: K-regs, K-mem, K-fd, K-nofile (fd < 43064), K-close, K-clock, K-watch and normal returns",
+  "K-block for peer I/O; no scheduling, readiness, peer delivery or elapsed-time guarantee",
+]
+
 # Laws: ilk ratify, ilk/lean/RATIFY.md.
 [[law]]
 label = "draft"
