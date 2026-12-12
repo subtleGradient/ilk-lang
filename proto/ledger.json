@@ -7393,6 +7393,73 @@
     "artifact_sha256": "6c0275b4d24bf21e",
     "checked": "2026-12-11 23:44"
    }
+  },
+  "flight:number/aarch64@darwin-arm64": {
+   "status": "pass",
+   "hash": "716db8b1a68b8935",
+   "checks": {
+    "rand": "7389c4957e22",
+    "empty": "e2e425af8122"
+   },
+   "cases": 31,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 400: bits ∈ {0, 1, 2, 4503599627370495, 4503599627370496, 4607182418800017408, 4611686018427387904, 9218868437227405311, 9218868437227405312, 9221120237041090560, -9223372036854775808, -4616189618054758400, -1, 4890909195324358656, 4382569440205035030, 4836887022338228224, 4741671816366391296} · tol abs 0, rel 0  [17 cases]",
+    "rand 400: bits ∈ {123456789, 9007199254740993, 4372995238176751616, 4372995238176751615, 4372995238176751617, 4689628120669306880, 4352806469047721984, 4400866006283698176, 4417451358429708288, 3936052186227064832, 4895412794951729152, 4372377513866715136, 3949242495217500160, 4611686018427387905} · tol abs 0, rel 0  [14 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-12 09:54",
+   "toolchain": "d0778f3aab0b"
+  },
+  "flight:quote/aarch64@darwin-arm64": {
+   "status": "pass",
+   "hash": "adf331774ced115c",
+   "checks": {
+    "rand": "7389c4957e22",
+    "empty": "e2e425af8122"
+   },
+   "cases": 56,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 300: n ∈ {0, 1, 2, 3, 4, 5, 7, 8, 15, 16, 17, 31, 32, 33, 47, 63, 64, 100, 255, 1000}; dollar ∈ {0, 1}; s ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0  [40 cases]",
+    "rand 300: n ∈ {1, 2, 3, 15, 16, 17, 48, 400}; dollar ∈ {0, 1}; s ~ ints(538976288, 2054847098) · tol abs 0, rel 0  [16 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-12 09:54",
+   "toolchain": "d0778f3aab0b"
+  },
+  "flight:textrow/aarch64@darwin-arm64": {
+   "status": "pass",
+   "hash": "9120c17b77befccf",
+   "checks": {
+    "rand": "7389c4957e22",
+    "empty": "e2e425af8122"
+   },
+   "cases": 14,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 200: n ∈ {1, 2, 1023, 1024, 1025, 2047, 3071, 3072, 3073, 4096} ; s ~ ints(538976288, 2054847098) · tol abs 0, rel 0  [10 cases]",
+    "rand 200: n ∈ {1024, 1500, 3071, 3072} ; s ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-12 09:54",
+   "toolchain": "d0778f3aab0b"
+  },
+  "flight:encode/aarch64@darwin-arm64": {
+   "status": "pass",
+   "hash": "0bd4e06dd99bccb3",
+   "checks": {
+    "rand": "7389c4957e22",
+    "empty": "e2e425af8122"
+   },
+   "cases": 6,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 64: len ∈ {0, 4, 16, 32, 48, 64}; cap ∈ {4096}; a ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0  [6 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-12 09:54",
+   "toolchain": "d0778f3aab0b"
   }
  },
  "history": [
@@ -10260,6 +10327,17 @@
    "unit": "5bb95263cc59a552",
    "platform": "linux-aarch64-aarch64",
    "toolchain": "86d9e425224a"
+  },
+  {
+   "at": "2026-12-12 09:54:58",
+   "cmd": "check",
+   "package": "flight",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "27d6da932fe45f73",
+   "platform": "darwin-arm64-aarch64",
+   "toolchain": "d0778f3aab0b"
   }
  ],
  "bud": {
@@ -11132,6 +11210,19 @@
    "scipy": "1.18.1",
    "onnxruntime": "1.32.0",
    "ilk.py": "cdaf93f6380a3b40"
+  },
+  "d0778f3aab0b": {
+   "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+   "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+   "glslc": null,
+   "kernel": "27.0.0",
+   "host": "t8132 aarch64 arm64",
+   "python": "3.14.10",
+   "metal": "macOS 27.0.1 runtime compiler, MSL 3.1, safe math",
+   "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "ilk.py": "bfbc14a9ac6d3ce2"
   }
  },
  "packages": {
