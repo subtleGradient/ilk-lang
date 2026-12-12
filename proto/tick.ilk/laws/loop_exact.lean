@@ -55,10 +55,8 @@ theorem wakeMove {ls ep tm tr s} (seen : Past ls ep tm tr s)
 def wakePrefix (ls : List Nat) (ep tm : Nat) (h : Trace) (s : State) : Prop :=
   Located (wakeInv ls ep tm h) s ∧ watchOK ls ep tm h ∧ wakes ls ep tm [] h = true
 
-theorem exactLoop_proof : exactLoop := by
-  refine fun ls ep tm o n tr t start run' ↦ ?_
-  have ⟨kernel,wire,reduction⟩ := traceReduction_proof ls ep tm o n tr t start run'
-  refine ⟨kernel,reduction.trans ?_,wire,(atBook ls ep tm n _ o tr t start.2.1 start.1.1 run').2⟩
+theorem wakeReached {ls ep tm o n tr t} (start : traceStart ls ep tm o)
+    (run' : prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) o tr t) : wakePrefix ls ep tm tr t := by
   have init : wakePrefix ls ep tm [] o := by
     refine ⟨⟨137,by decide +kernel,start.1.1.1.1,?_⟩,?_,rfl⟩
     · simp only [wake137]; refine ⟨rfl,Nat.zero_le _⟩
@@ -76,7 +74,13 @@ theorem exactLoop_proof : exactLoop := by
       have ⟨ev,tail,e,svc',nil,_⟩ := os
       cases e
       cases nil
-      have ok := wakeReady seen prev.1 svc'.1 svc'.2.1
+      have ok := (wakeReady seen prev.1 svc'.1 svc'.2.1).2
       refine ⟨watchStep prev.2.1 ((reduceCall seen svc'.1 ev svc'.2.1).trans ok),?_⟩
       simp only [wakeSnoc,List.nil_append,prev.2.2,ok,Bool.true_and]
-  refine (inductPast start step' n 0 [] o tr t ⟨rfl,rfl⟩ init run').2.2
+  refine inductPast start step' n 0 [] o tr t ⟨rfl,rfl⟩ init run'
+
+theorem exactLoop_proof : exactLoop := by
+  refine fun ls ep tm o n tr t start run' ↦ ?_
+  have ⟨kernel,wire,reduction⟩ := traceReduction_proof ls ep tm o n tr t start run'
+  refine ⟨kernel,reduction.trans (wakeReached start run').2.2,wire,
+    (atBook ls ep tm n _ o tr t start.2.1 start.1.1 run').2⟩

@@ -29826,6 +29826,7 @@ theorem visits137to324 : interval (WakeRow) 137 324 :=
 
 theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     (loc : Located (wakeInv ls ep tm tr) s) (trap : atTrap s) (call : ev.call = request s) :
+    (s.pc ≠ pcAt 144 → sinceWait tr < 100000 ∧ notWait ev) ∧
     wakeCheck ls ep tm tr ev = true := by
   have sites := (checkedFetch trap).1.1
   simp only [trailCheck,Bool.and_eq_true] at sites
@@ -29834,11 +29835,12 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
   simp only [test,Bool.not_true,Bool.false_or,trapBlocks,List.any_cons,List.any_nil,
     Bool.or_false,Bool.or_eq_true,beq_iff_eq] at atSite
   simp only [wakeCheck]
-  split
-  · refine rfl
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
     simp only [wake144] at v
+    refine ⟨fun ne ↦ False.elim (ne pc),?_⟩
+    split
+    · refine rfl
     have ⟨o,n,start,run'⟩ := seen
     have c := ((immediateDuties_proof ls ep tm o n tr s start run' trap).1 pc).1
     simp only [call,c,wakeLimit v.2,v.1,Bool.true_and]
@@ -29851,6 +29853,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book171] at old
     have nr : (s.getX 8).toNat = 63 := old.2.2.1
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · simp only [call] at eq; cases eq
+    split
+    · refine rfl
     simp only [limit,call,Bool.true_and]
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
@@ -29861,6 +29867,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book198] at old
     have nr : (s.getX 8).toNat = 206 := old.2.2.1
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · split at call <;> simp only [call] at eq <;> cases eq
+    split
+    · refine rfl
     split at call <;> simp only [limit,call,Bool.true_and]
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
@@ -29871,6 +29881,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book213] at old
     have nr : (s.getX 8).toNat = 206 := old.2.2.1
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · split at call <;> simp only [call] at eq <;> cases eq
+    split
+    · refine rfl
     split at call <;> simp only [limit,call,Bool.true_and]
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
@@ -29881,12 +29895,20 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book219] at old
     have nr : (s.getX 8).toNat = 57 := old.2.2.1
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · simp only [call] at eq; cases eq
+    split
+    · refine rfl
     simp only [limit,call,Bool.true_and]
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
     simp only [wake235] at v
     have ⟨q,_,_,_,_,_,cost,quota⟩ := v.1
     have limit := wakeLimit (ls := ls) (tr := tr) (by omega)
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · simp only [call,acceptCall seen pc trap] at eq; cases eq
+    split
+    · refine rfl
     have fd : (s.getX 0).toNat = (s.getX 15#5).toNat := v.2.2.2
     have le := v.2.2.1
     have lt : acceptsSinceWait tr < B * ls.length := by simp only [B]; omega
@@ -29900,6 +29922,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book252] at old
     have nr : (s.getX 8).toNat = 21 := old.2.2.1
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · split at call <;> simp only [call] at eq <;> cases eq
+    split
+    · refine rfl
     split at call <;> simp only [limit,call,Bool.true_and]
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
@@ -29910,6 +29936,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book268] at old
     have nr : (s.getX 8).toNat = 57 := old.2.2
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · simp only [call] at eq; cases eq
+    split
+    · refine rfl
     simp only [limit,call,Bool.true_and]
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
@@ -29920,6 +29950,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book274] at old
     have nr : (s.getX 8).toNat = 63 := old.2.2
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · simp only [call] at eq; cases eq
+    split
+    · refine rfl
     simp only [limit,call,Bool.true_and]
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
@@ -29930,6 +29964,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book280] at old
     have nr : (s.getX 8).toNat = 113 := old.2.2
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · split at call <;> simp only [call] at eq <;> cases eq
+    split
+    · refine rfl
     split at call <;> simp only [limit,call,Bool.true_and]
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
@@ -29940,6 +29978,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book315] at old
     have nr : (s.getX 8).toNat = 206 := old.2.2.1
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · split at call <;> simp only [call] at eq <;> cases eq
+    split
+    · refine rfl
     split at call <;> simp only [limit,call,Bool.true_and]
   have pc := atSite
   · have v := locate loc pc (by omega)
@@ -29950,6 +29992,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book320] at old
     have nr : (s.getX 8).toNat = 57 := old.2.2.1
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · simp only [call] at eq; cases eq
+    split
+    · refine rfl
     simp only [limit,call,Bool.true_and]
 
 -- The wait needs the real watch list. At all other sites the transitions
@@ -30008,10 +30054,8 @@ theorem wakeMove {ls ep tm tr s} (seen : Past ls ep tm tr s)
 def wakePrefix (ls : List Nat) (ep tm : Nat) (h : Trace) (s : State) : Prop :=
   Located (wakeInv ls ep tm h) s ∧ watchOK ls ep tm h ∧ wakes ls ep tm [] h = true
 
-theorem exactLoop_proof : exactLoop := by
-  refine fun ls ep tm o n tr t start run' ↦ ?_
-  have ⟨kernel,wire,reduction⟩ := traceReduction_proof ls ep tm o n tr t start run'
-  refine ⟨kernel,reduction.trans ?_,wire,(atBook ls ep tm n _ o tr t start.2.1 start.1.1 run').2⟩
+theorem wakeReached {ls ep tm o n tr t} (start : traceStart ls ep tm o)
+    (run' : prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) o tr t) : wakePrefix ls ep tm tr t := by
   have init : wakePrefix ls ep tm [] o := by
     refine ⟨⟨137,by decide +kernel,start.1.1.1.1,?_⟩,?_,rfl⟩
     · simp only [wake137]; refine ⟨rfl,Nat.zero_le _⟩
@@ -30029,10 +30073,16 @@ theorem exactLoop_proof : exactLoop := by
       have ⟨ev,tail,e,svc',nil,_⟩ := os
       cases e
       cases nil
-      have ok := wakeReady seen prev.1 svc'.1 svc'.2.1
+      have ok := (wakeReady seen prev.1 svc'.1 svc'.2.1).2
       refine ⟨watchStep prev.2.1 ((reduceCall seen svc'.1 ev svc'.2.1).trans ok),?_⟩
       simp only [wakeSnoc,List.nil_append,prev.2.2,ok,Bool.true_and]
-  refine (inductPast start step' n 0 [] o tr t ⟨rfl,rfl⟩ init run').2.2
+  refine inductPast start step' n 0 [] o tr t ⟨rfl,rfl⟩ init run'
+
+theorem exactLoop_proof : exactLoop := by
+  refine fun ls ep tm o n tr t start run' ↦ ?_
+  have ⟨kernel,wire,reduction⟩ := traceReduction_proof ls ep tm o n tr t start run'
+  refine ⟨kernel,reduction.trans (wakeReached start run').2.2,wire,
+    (atBook ls ep tm n _ o tr t start.2.1 start.1.1 run').2⟩
 
 -- Total loop
 
@@ -30379,3 +30429,2893 @@ theorem postSetupLoop_proof : postSetupLoop := by
   have ⟨_,fetch',trap⟩ := prefixSafety_proof ep n _ _ o tr s setup.1 run'
   have ⟨resume',pure',_⟩ := loopProgress_proof ep n _ _ o tr s setup run'
   refine ⟨k,ok,wire,cap,mapped',frame,fetch',fun h ↦ ⟨trap h,(resume' h).2⟩,pure',extendBy setup run'⟩
+
+def RankRow (i : Nat) : Prop :=
+  ∀ s, s.pc = pcAt i → contextAt s → grid i s →
+    ∀ t, internalStep s t → Located (fun j u => rankAt j u < rankAt i s) t
+
+theorem trapStill {s t} (trap : atTrap s) (move : internalStep s t) : False := by
+  cases move with
+  | inl cpu =>
+    have ⟨_,st⟩ := cpu
+    simp only [IlkLean.A64.step,show fetch loopEnv s.pc = some 0xd4000001 from trap] at st
+    cases st
+  | inr ext =>
+    have ⟨_,hv,b⟩ := ext
+    have e := Option.some.inj (hv.symm.trans trap)
+    cases e
+    cases b
+
+theorem weight137 (s : State) : rankAt 137 s = 7 := rfl
+theorem weight138 (s : State) : rankAt 138 s = 6 := rfl
+theorem weight139 (s : State) : rankAt 139 s = 5 := rfl
+theorem weight140 (s : State) : rankAt 140 s = 4 := rfl
+theorem weight141 (s : State) : rankAt 141 s = 3 := rfl
+theorem weight142 (s : State) : rankAt 142 s = 2 := rfl
+theorem weight143 (s : State) : rankAt 143 s = 1 := rfl
+theorem weight144 (s : State) : rankAt 144 s = 0 := rfl
+theorem weight145 (s : State) : rankAt 145 s = 4855 := rfl
+theorem weight146 (s : State) : rankAt 146 s = 4854 := rfl
+theorem weight147 (s : State) : rankAt 147 s = 4853 := rfl
+theorem weight148 (s : State) : rankAt 148 s = 4852 := rfl
+theorem weight149 (s : State) : rankAt 149 s = 64 * (64 - (s.getX 23#5).toNat) + 21 := rfl
+theorem weight150 (s : State) : rankAt 150 s = 64 * (64 - (s.getX 23#5).toNat) + 20 := rfl
+theorem weight151 (s : State) : rankAt 151 s = 64 * (64 - (s.getX 23#5).toNat) + 19 := rfl
+theorem weight152 (s : State) : rankAt 152 s = 64 * (64 - (s.getX 23#5).toNat) + 18 := rfl
+theorem weight153 (s : State) : rankAt 153 s = 64 * (64 - (s.getX 23#5).toNat) + 17 := rfl
+theorem weight154 (s : State) : rankAt 154 s = 64 * (64 - (s.getX 23#5).toNat) + 16 := rfl
+theorem weight155 (s : State) : rankAt 155 s = 64 * (64 - (s.getX 23#5).toNat) + 65 := rfl
+theorem weight156 (s : State) : rankAt 156 s = 64 * (64 - (s.getX 23#5).toNat) + 64 := rfl
+theorem weight157 (s : State) : rankAt 157 s = 64 * (64 - (s.getX 23#5).toNat) + 63 := rfl
+theorem weight158 (s : State) : rankAt 158 s = 64 * (64 - (s.getX 23#5).toNat) + 62 := rfl
+theorem weight159 (s : State) : rankAt 159 s = 64 * (64 - (s.getX 23#5).toNat) + 61 := rfl
+theorem weight160 (s : State) : rankAt 160 s = 64 * (64 - (s.getX 23#5).toNat) + 60 := rfl
+theorem weight161 (s : State) : rankAt 161 s = 64 * (64 - (s.getX 23#5).toNat) + 59 := rfl
+theorem weight162 (s : State) : rankAt 162 s = 64 * (64 - (s.getX 23#5).toNat) + 58 := rfl
+theorem weight163 (s : State) : rankAt 163 s = 64 * (64 - (s.getX 23#5).toNat) + 57 := rfl
+theorem weight164 (s : State) : rankAt 164 s = 64 * (64 - (s.getX 23#5).toNat) + 56 := rfl
+theorem weight165 (s : State) : rankAt 165 s = 64 * (64 - (s.getX 23#5).toNat) + 55 := rfl
+theorem weight166 (s : State) : rankAt 166 s = 64 * (64 - (s.getX 23#5).toNat) + 54 := rfl
+theorem weight167 (s : State) : rankAt 167 s = 64 * (64 - (s.getX 23#5).toNat) + 53 := rfl
+theorem weight168 (s : State) : rankAt 168 s = 64 * (64 - (s.getX 23#5).toNat) + 52 := rfl
+theorem weight169 (s : State) : rankAt 169 s = 64 * (64 - (s.getX 23#5).toNat) + 51 := rfl
+theorem weight170 (s : State) : rankAt 170 s = 64 * (64 - (s.getX 23#5).toNat) + 50 := rfl
+theorem weight171 (s : State) : rankAt 171 s = 64 * (64 - (s.getX 23#5).toNat) + 49 := rfl
+theorem weight172 (s : State) : rankAt 172 s = 5828 := rfl
+theorem weight173 (s : State) : rankAt 173 s = 5827 := rfl
+theorem weight174 (s : State) : rankAt 174 s = 5826 := rfl
+theorem weight175 (s : State) : rankAt 175 s = 5825 := rfl
+theorem weight176 (s : State) : rankAt 176 s = 5824 := rfl
+theorem weight177 (s : State) : rankAt 177 s = 5823 := rfl
+theorem weight178 (s : State) : rankAt 178 s = 5822 := rfl
+theorem weight179 (s : State) : rankAt 179 s = 5821 := rfl
+theorem weight180 (s : State) : rankAt 180 s = 5820 := rfl
+theorem weight181 (s : State) : rankAt 181 s = 5819 := rfl
+theorem weight182 (s : State) : rankAt 182 s = 5818 := rfl
+theorem weight183 (s : State) : rankAt 183 s = 5817 := rfl
+theorem weight184 (s : State) : rankAt 184 s = 5816 := rfl
+theorem weight185 (s : State) : rankAt 185 s = 5815 := rfl
+theorem weight186 (s : State) : rankAt 186 s = 5814 := rfl
+theorem weight187 (s : State) : rankAt 187 s = 5813 := rfl
+theorem weight188 (s : State) : rankAt 188 s = 5812 := rfl
+theorem weight189 (s : State) : rankAt 189 s = 5811 := rfl
+theorem weight190 (s : State) : rankAt 190 s = 5810 := rfl
+theorem weight191 (s : State) : rankAt 191 s = 5809 := rfl
+theorem weight192 (s : State) : rankAt 192 s = 5808 := rfl
+theorem weight193 (s : State) : rankAt 193 s = 5807 := rfl
+theorem weight194 (s : State) : rankAt 194 s = 5806 := rfl
+theorem weight195 (s : State) : rankAt 195 s = 5805 := rfl
+theorem weight196 (s : State) : rankAt 196 s = 5804 := rfl
+theorem weight197 (s : State) : rankAt 197 s = 5803 := rfl
+theorem weight198 (s : State) : rankAt 198 s = 5802 := rfl
+theorem weight199 (s : State) : rankAt 199 s = 5801 := rfl
+theorem weight200 (s : State) : rankAt 200 s = 5800 := rfl
+theorem weight201 (s : State) : rankAt 201 s = 5799 := rfl
+theorem weight202 (s : State) : rankAt 202 s = 5798 := rfl
+theorem weight203 (s : State) : rankAt 203 s = 5797 := rfl
+theorem weight204 (s : State) : rankAt 204 s = 5796 := rfl
+theorem weight205 (s : State) : rankAt 205 s = 5795 := rfl
+theorem weight206 (s : State) : rankAt 206 s = 5794 := rfl
+theorem weight207 (s : State) : rankAt 207 s = 5793 := rfl
+theorem weight208 (s : State) : rankAt 208 s = 5792 := rfl
+theorem weight209 (s : State) : rankAt 209 s = 5791 := rfl
+theorem weight210 (s : State) : rankAt 210 s = 5790 := rfl
+theorem weight211 (s : State) : rankAt 211 s = 5789 := rfl
+theorem weight212 (s : State) : rankAt 212 s = 5788 := rfl
+theorem weight213 (s : State) : rankAt 213 s = 5787 := rfl
+theorem weight214 (s : State) : rankAt 214 s = 5786 := rfl
+theorem weight215 (s : State) : rankAt 215 s = 5785 := rfl
+theorem weight216 (s : State) : rankAt 216 s = 5784 := rfl
+theorem weight217 (s : State) : rankAt 217 s = 5783 := rfl
+theorem weight218 (s : State) : rankAt 218 s = 5782 := rfl
+theorem weight219 (s : State) : rankAt 219 s = 5781 := rfl
+theorem weight220 (s : State) : rankAt 220 s = 5780 := rfl
+theorem weight221 (s : State) : rankAt 221 s = 5779 := rfl
+theorem weight222 (s : State) : rankAt 222 s = 5778 := rfl
+theorem weight223 (s : State) : rankAt 223 s = 5777 := rfl
+theorem weight224 (s : State) : rankAt 224 s = 64 * (64 - (s.getX 23#5).toNat) + 36 := rfl
+theorem weight225 (s : State) : rankAt 225 s = 64 * (64 - (s.getX 23#5).toNat) + 35 := rfl
+theorem weight226 (s : State) : rankAt 226 s = 64 * (64 - (s.getX 23#5).toNat) + 34 := rfl
+theorem weight227 (s : State) : rankAt 227 s = 64 * (64 - (s.getX 23#5).toNat) + 33 := rfl
+theorem weight228 (s : State) : rankAt 228 s = 64 * (64 - (s.getX 23#5).toNat) + 32 := rfl
+theorem weight229 (s : State) : rankAt 229 s = 64 * (64 - (s.getX 23#5).toNat) + 31 := rfl
+theorem weight230 (s : State) : rankAt 230 s = 64 * (64 - (s.getX 23#5).toNat) + 30 := rfl
+theorem weight231 (s : State) : rankAt 231 s = 64 * (64 - (s.getX 23#5).toNat) + 29 := rfl
+theorem weight232 (s : State) : rankAt 232 s = 64 * (64 - (s.getX 23#5).toNat) + 28 := rfl
+theorem weight233 (s : State) : rankAt 233 s = 64 * (64 - (s.getX 23#5).toNat) + 27 := rfl
+theorem weight234 (s : State) : rankAt 234 s = 64 * (64 - (s.getX 23#5).toNat) + 26 := rfl
+theorem weight235 (s : State) : rankAt 235 s = 64 * (64 - (s.getX 23#5).toNat) + 25 := rfl
+theorem weight236 (s : State) : rankAt 236 s = 5764 := rfl
+theorem weight237 (s : State) : rankAt 237 s = 5763 := rfl
+theorem weight238 (s : State) : rankAt 238 s = 5762 := rfl
+theorem weight239 (s : State) : rankAt 239 s = 5761 := rfl
+theorem weight240 (s : State) : rankAt 240 s = 5760 := rfl
+theorem weight241 (s : State) : rankAt 241 s = 5759 := rfl
+theorem weight242 (s : State) : rankAt 242 s = 5758 := rfl
+theorem weight243 (s : State) : rankAt 243 s = 5757 := rfl
+theorem weight244 (s : State) : rankAt 244 s = 5756 := rfl
+theorem weight245 (s : State) : rankAt 245 s = 5755 := rfl
+theorem weight246 (s : State) : rankAt 246 s = 5754 := rfl
+theorem weight247 (s : State) : rankAt 247 s = 5753 := rfl
+theorem weight248 (s : State) : rankAt 248 s = 5752 := rfl
+theorem weight249 (s : State) : rankAt 249 s = 5751 := rfl
+theorem weight250 (s : State) : rankAt 250 s = 5750 := rfl
+theorem weight251 (s : State) : rankAt 251 s = 5749 := rfl
+theorem weight252 (s : State) : rankAt 252 s = 5748 := rfl
+theorem weight253 (s : State) : rankAt 253 s = 5747 := rfl
+theorem weight254 (s : State) : rankAt 254 s = 5746 := rfl
+theorem weight255 (s : State) : rankAt 255 s = 5745 := rfl
+theorem weight256 (s : State) : rankAt 256 s = 5744 := rfl
+theorem weight257 (s : State) : rankAt 257 s = 5743 := rfl
+theorem weight258 (s : State) : rankAt 258 s = 5742 := rfl
+theorem weight259 (s : State) : rankAt 259 s = 5741 := rfl
+theorem weight260 (s : State) : rankAt 260 s = 5740 := rfl
+theorem weight261 (s : State) : rankAt 261 s = 5739 := rfl
+theorem weight262 (s : State) : rankAt 262 s = 5738 := rfl
+theorem weight263 (s : State) : rankAt 263 s = 5737 := rfl
+theorem weight264 (s : State) : rankAt 264 s = 5736 := rfl
+theorem weight265 (s : State) : rankAt 265 s = 5735 := rfl
+theorem weight266 (s : State) : rankAt 266 s = 5734 := rfl
+theorem weight267 (s : State) : rankAt 267 s = 5733 := rfl
+theorem weight268 (s : State) : rankAt 268 s = 5732 := rfl
+theorem weight269 (s : State) : rankAt 269 s = 5731 := rfl
+theorem weight270 (s : State) : rankAt 270 s = 64 * (64 - (s.getX 23#5).toNat) + 40 := rfl
+theorem weight271 (s : State) : rankAt 271 s = 64 * (64 - (s.getX 23#5).toNat) + 39 := rfl
+theorem weight272 (s : State) : rankAt 272 s = 64 * (64 - (s.getX 23#5).toNat) + 38 := rfl
+theorem weight273 (s : State) : rankAt 273 s = 64 * (64 - (s.getX 23#5).toNat) + 37 := rfl
+theorem weight274 (s : State) : rankAt 274 s = 64 * (64 - (s.getX 23#5).toNat) + 36 := rfl
+theorem weight275 (s : State) : rankAt 275 s = 5725 := rfl
+theorem weight276 (s : State) : rankAt 276 s = 5724 := rfl
+theorem weight277 (s : State) : rankAt 277 s = 5723 := rfl
+theorem weight278 (s : State) : rankAt 278 s = 5722 := rfl
+theorem weight279 (s : State) : rankAt 279 s = 5721 := rfl
+theorem weight280 (s : State) : rankAt 280 s = 5720 := rfl
+theorem weight281 (s : State) : rankAt 281 s = 1999719 := rfl
+theorem weight282 (s : State) : rankAt 282 s = 1999718 := rfl
+theorem weight283 (s : State) : rankAt 283 s = 1999717 := rfl
+theorem weight284 (s : State) : rankAt 284 s = 1999716 := rfl
+theorem weight285 (s : State) : rankAt 285 s = 1999715 := rfl
+theorem weight286 (s : State) : rankAt 286 s = 1999714 := rfl
+theorem weight287 (s : State) : rankAt 287 s = 1999713 := rfl
+theorem weight288 (s : State) : rankAt 288 s = 1999712 := rfl
+theorem weight289 (s : State) : rankAt 289 s = 1999711 := rfl
+theorem weight290 (s : State) : rankAt 290 s = 1999710 := rfl
+theorem weight291 (s : State) : rankAt 291 s = 40 * (43064 - (s.getX 15#5).toNat) + 4809 := rfl
+theorem weight292 (s : State) : rankAt 292 s = 40 * (43064 - (s.getX 15#5).toNat) + 4808 := rfl
+theorem weight293 (s : State) : rankAt 293 s = 40 * (43064 - (s.getX 15#5).toNat) + 4807 := rfl
+theorem weight294 (s : State) : rankAt 294 s = 40 * (43064 - (s.getX 15#5).toNat) + 4806 := rfl
+theorem weight295 (s : State) : rankAt 295 s = 40 * (43064 - (s.getX 15#5).toNat) + 4805 := rfl
+theorem weight296 (s : State) : rankAt 296 s = 40 * (43064 - (s.getX 15#5).toNat) + 4844 := rfl
+theorem weight297 (s : State) : rankAt 297 s = 40 * (43064 - (s.getX 15#5).toNat) + 4843 := rfl
+theorem weight298 (s : State) : rankAt 298 s = 40 * (43064 - (s.getX 15#5).toNat) + 4842 := rfl
+theorem weight299 (s : State) : rankAt 299 s = 40 * (43064 - (s.getX 15#5).toNat) + 4841 := rfl
+theorem weight300 (s : State) : rankAt 300 s = 40 * (43064 - (s.getX 15#5).toNat) + 4840 := rfl
+theorem weight301 (s : State) : rankAt 301 s = 40 * (43064 - (s.getX 15#5).toNat) + 4839 := rfl
+theorem weight302 (s : State) : rankAt 302 s = 40 * (43064 - (s.getX 15#5).toNat) + 4838 := rfl
+theorem weight303 (s : State) : rankAt 303 s = 40 * (43064 - (s.getX 15#5).toNat) + 4837 := rfl
+theorem weight304 (s : State) : rankAt 304 s = 40 * (43064 - (s.getX 15#5).toNat) + 4836 := rfl
+theorem weight305 (s : State) : rankAt 305 s = 40 * (43064 - (s.getX 15#5).toNat) + 4835 := rfl
+theorem weight306 (s : State) : rankAt 306 s = 40 * (43064 - (s.getX 15#5).toNat) + 4834 := rfl
+theorem weight307 (s : State) : rankAt 307 s = 40 * (43064 - (s.getX 15#5).toNat) + 4833 := rfl
+theorem weight308 (s : State) : rankAt 308 s = 40 * (43064 - (s.getX 15#5).toNat) + 4832 := rfl
+theorem weight309 (s : State) : rankAt 309 s = 40 * (43064 - (s.getX 15#5).toNat) + 4831 := rfl
+theorem weight310 (s : State) : rankAt 310 s = 40 * (43064 - (s.getX 15#5).toNat) + 4830 := rfl
+theorem weight311 (s : State) : rankAt 311 s = 40 * (43064 - (s.getX 15#5).toNat) + 4829 := rfl
+theorem weight312 (s : State) : rankAt 312 s = 40 * (43064 - (s.getX 15#5).toNat) + 4828 := rfl
+theorem weight313 (s : State) : rankAt 313 s = 40 * (43064 - (s.getX 15#5).toNat) + 4827 := rfl
+theorem weight314 (s : State) : rankAt 314 s = 40 * (43064 - (s.getX 15#5).toNat) + 4826 := rfl
+theorem weight315 (s : State) : rankAt 315 s = 40 * (43064 - (s.getX 15#5).toNat) + 4825 := rfl
+theorem weight316 (s : State) : rankAt 316 s = 40 * (43064 - (s.getX 15#5).toNat) + 4824 := rfl
+theorem weight317 (s : State) : rankAt 317 s = 40 * (43064 - (s.getX 15#5).toNat) + 4823 := rfl
+theorem weight318 (s : State) : rankAt 318 s = 40 * (43064 - (s.getX 15#5).toNat) + 4822 := rfl
+theorem weight319 (s : State) : rankAt 319 s = 40 * (43064 - (s.getX 15#5).toNat) + 4821 := rfl
+theorem weight320 (s : State) : rankAt 320 s = 40 * (43064 - (s.getX 15#5).toNat) + 4820 := rfl
+theorem weight321 (s : State) : rankAt 321 s = 40 * (43064 - (s.getX 15#5).toNat) + 4819 := rfl
+theorem weight322 (s : State) : rankAt 322 s = 40 * (43064 - (s.getX 15#5).toNat) + 4818 := rfl
+theorem weight323 (s : State) : rankAt 323 s = 40 * (43064 - (s.getX 15#5).toNat) + 4817 := rfl
+theorem descent137 : RankRow 137 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1303e0 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 137 s) (h := [])
+    (i := .orrShift 0x13#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨138,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight137,weight138,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent138 : RankRow 138 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1b03e1 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 138 s) (h := [])
+    (i := .orrShift 0x1b#5 0x00#6 0x1f#5 0x01#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨139,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight138,weight139,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent139 : RankRow 139 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800802 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 139 s) (h := [])
+    (i := .movz true 0x0#2 0x0040#16 0x02#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨140,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight139,weight140,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent140 : RankRow 140 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x12800003 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 140 s) (h := [])
+    (i := .movnW 0#2 0#16 3#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movnW] at h
+  cases h
+  refine ⟨141,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight140,weight141,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent141 : RankRow 141 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 141 s) (h := [])
+    (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨142,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight141,weight142,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent142 : RankRow 142 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800105 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 142 s) (h := [])
+    (i := .movz true 0x0#2 0x0008#16 0x05#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨143,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight142,weight143,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent143 : RankRow 143 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28002c8 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 143 s) (h := [])
+    (i := .movz true 0x0#2 0x0016#16 0x08#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨144,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight143,weight144,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent144 : RankRow 144 := by
+  refine fun s pc ctx inv ↦ ?_
+  refine fun t move ↦ False.elim (trapStill (by simp only [atTrap,pc]; decide +kernel) move)
+theorem descent145 : RankRow 145 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 145 s) (h := [])
+    (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨146,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight145,weight146,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent146 : RankRow 146 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffeed := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 146 s) (h := [])
+    (i := .bCond 0x7fff7#19 0xd#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨137,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight146,weight137,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  have untaken : ¬ conditionHolds 13#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨147,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight146,weight147,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent147 : RankRow 147 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0003f6 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 147 s) (h := [])
+    (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x16#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨148,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight147,weight148,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent148 : RankRow 148 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800017 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 148 s) (h := [])
+    (i := .movz true 0x0#2 0x0000#16 0x17#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨149,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight148,weight149,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent149 : RankRow 149 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb1602ff := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 149 s) (h := [])
+    (i := .subsShift 0x16#5 0x00#6 0x17#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨150,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight149,weight150,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent150 : RankRow 150 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffe60 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 150 s) (h := [])
+    (i := .bCond 0x7fff3#19 0x0#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨137,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight150,weight137,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  have untaken : ¬ conditionHolds 0#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨151,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight150,weight151,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent151 : RankRow 151 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd37ef6eb := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 151 s) (h := [])
+    (i := .ubfm 0x3e#6 0x3d#6 0x17#5 0x0b#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  have masks : decodeBitMasks true 61#6 62#6 false = some (0xfffffffffffffffc#64, 0xffffffffffffffff#64) := rfl
+  simp only [exec_ubfm, masks, BitVec.reduceToNat, lsl2] at h
+  cases h
+  refine ⟨152,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight151,weight152,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent152 : RankRow 152 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x9100096b := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 152 s) (h := [])
+    (i := .addImm false 0x002#12 0x0b#5 0x0b#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨153,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight152,weight153,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent153 : RankRow 153 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb86b7b6a := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 153 s) (h := [])
+    (i := .ldrW 0x0b#5 true 0x1b#5 0x0a#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨154,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight153,weight154,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent154 : RankRow 154 := by
+  refine fun s pc ctx inv ↦ ?_
+  simp only [card154] at inv
+  have f : fetch loopEnv s.pc = some 0x910006f7 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 154 s) (h := [])
+    (i := .addImm false 0x001#12 0x17#5 0x17#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨155,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight154,weight155,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent155 : RankRow 155 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb14015f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 155 s) (h := [])
+    (i := .subsShift 0x14#5 0x00#6 0x0a#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨156,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight155,weight156,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent156 : RankRow 156 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54000e40 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 156 s) (h := [])
+    (i := .bCond 0x00072#19 0x0#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨270,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight156,weight270,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨157,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight156,weight157,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent157 : RankRow 157 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb15014b := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 157 s) (h := [])
+    (i := .subsShift 0x15#5 0x00#6 0x0a#5 0x0b#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨158,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight157,weight158,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent158 : RankRow 158 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x7100217f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 158 s) (h := [])
+    (i := .subsImmW false 0x008#12 0x0b#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨159,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight158,weight159,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent159 : RankRow 159 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54000823 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 159 s) (h := [])
+    (i := .bCond 0x00041#19 0x3#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨224,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight159,weight224,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨160,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight159,weight160,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent160 : RankRow 160 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb19015f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 160 s) (h := [])
+    (i := .subsShift 0x19#5 0x00#6 0x0a#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨161,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight160,weight161,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent161 : RankRow 161 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffe82 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 161 s) (h := [])
+    (i := .bCond 0x7fff4#19 0x2#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight161,weight149,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  have untaken : ¬ conditionHolds 2#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨162,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight161,weight162,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent162 : RankRow 162 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x8b0a134c := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 162 s) (h := [])
+    (i := .addShift 0x0a#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨163,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight162,weight163,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent163 : RankRow 163 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb87f698d := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 163 s) (h := [])
+    (i := .ldrW 0x1f#5 false 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨164,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight163,weight164,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent164 : RankRow 164 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x710001bf := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 164 s) (h := [])
+    (i := .subsImmW false 0x000#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨165,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight164,weight165,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent165 : RankRow 165 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffe00 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 165 s) (h := [])
+    (i := .bCond 0x7fff0#19 0x0#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight165,weight149,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨166,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight165,weight166,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent166 : RankRow 166 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0a03fc := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 166 s) (h := [])
+    (i := .orrShift 0x0a#5 0x00#6 0x1f#5 0x1c#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨167,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight166,weight167,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent167 : RankRow 167 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 167 s) (h := [])
+    (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨168,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight167,weight168,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent168 : RankRow 168 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91400761 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 168 s) (h := [])
+    (i := .addImm true 0x001#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨169,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight168,weight169,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent169 : RankRow 169 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2820002 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 169 s) (h := [])
+    (i := .movz true 0x0#2 0x1000#16 0x02#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨170,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight169,weight170,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent170 : RankRow 170 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28007e8 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 170 s) (h := [])
+    (i := .movz true 0x0#2 0x003f#16 0x08#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨171,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight170,weight171,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent171 : RankRow 171 := by
+  refine fun s pc ctx inv ↦ ?_
+  refine fun t move ↦ False.elim (trapStill (by simp only [atTrap,pc]; decide +kernel) move)
+theorem descent172 : RankRow 172 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91002c09 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 172 s) (h := [])
+    (i := .addImm false 0x00b#12 0x00#5 0x09#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨173,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight172,weight173,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent173 : RankRow 173 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 173 s) (h := [])
+    (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨174,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight173,weight174,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent174 : RankRow 174 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54000520 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 174 s) (h := [])
+    (i := .bCond 0x00029#19 0x0#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨215,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight174,weight215,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨175,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight174,weight175,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent175 : RankRow 175 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x7100013f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 175 s) (h := [])
+    (i := .subsImmW false 0x000#12 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨176,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight175,weight176,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent176 : RankRow 176 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffca0 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 176 s) (h := [])
+    (i := .bCond 0x7ffe5#19 0x0#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight176,weight149,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨177,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight176,weight177,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent177 : RankRow 177 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 177 s) (h := [])
+    (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨178,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight177,weight178,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent178 : RankRow 178 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x540004ed := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 178 s) (h := [])
+    (i := .bCond 0x00027#19 0xd#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨217,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight178,weight217,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  have untaken : ¬ conditionHolds 13#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨179,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight178,weight179,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent179 : RankRow 179 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0003e3 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 179 s) (h := [])
+    (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x03#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨180,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight179,weight180,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent180 : RankRow 180 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91001180 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 180 s) (h := [])
+    (i := .addImm false 0x004#12 0x0c#5 0x00#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨181,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight180,weight181,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent181 : RankRow 181 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91002181 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 181 s) (h := [])
+    (i := .addImm false 0x008#12 0x0c#5 0x01#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨182,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight181,weight182,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent182 : RankRow 182 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91400762 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 182 s) (h := [])
+    (i := .addImm true 0x001#12 0x1b#5 0x02#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨183,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight182,weight183,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent183 : RankRow 183 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x94000090 := by simp only [pc]; decide +kernel
+  refine (hopBL (R := fun _ j u => rankAt j u < rankAt 183 s)
+    (h := []) f rfl (by decide +kernel) ?_).1
+  refine fun t b ↦ ?_
+  refine ⟨184,by decide +kernel,?_,?_⟩
+  · refine (bodyPC b).trans ?_; simp only [pc]; refine rfl
+  simp only [weight183,weight184] <;> omega
+theorem descent184 : RankRow 184 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x8b1c134c := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 184 s) (h := [])
+    (i := .addShift 0x1c#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨185,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight184,weight185,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent185 : RankRow 185 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 185 s) (h := [])
+    (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨186,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight185,weight186,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent186 : RankRow 186 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb869798d := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 186 s) (h := [])
+    (i := .ldrW 0x09#5 true 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨187,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight186,weight187,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent187 : RankRow 187 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x710001bf := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 187 s) (h := [])
+    (i := .subsImmW false 0x000#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨188,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight187,weight188,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent188 : RankRow 188 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffb20 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 188 s) (h := [])
+    (i := .bCond 0x7ffd9#19 0x0#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight188,weight149,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨189,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight188,weight189,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent189 : RankRow 189 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x710005bf := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 189 s) (h := [])
+    (i := .subsImmW false 0x001#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨190,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight189,weight190,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent190 : RankRow 190 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x540001c1 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 190 s) (h := [])
+    (i := .bCond 0x0000e#19 0x1#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨204,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight190,weight204,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨191,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight190,weight191,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent191 : RankRow 191 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 191 s) (h := [])
+    (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨192,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight191,weight192,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent192 : RankRow 192 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x100020e1 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 192 s) (h := [])
+    (i := .adr 0x0#2 0x00107#19 0x01#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_adr] at h
+  cases h
+  refine ⟨193,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight192,weight193,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent193 : RankRow 193 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2803822 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 193 s) (h := [])
+    (i := .movz true 0x0#2 0x01c1#16 0x02#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨194,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight193,weight194,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent194 : RankRow 194 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 194 s) (h := [])
+    (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨195,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight194,weight195,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent195 : RankRow 195 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 195 s) (h := [])
+    (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨196,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight195,weight196,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent196 : RankRow 196 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 196 s) (h := [])
+    (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨197,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight196,weight197,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent197 : RankRow 197 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 197 s) (h := [])
+    (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨198,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight197,weight198,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent198 : RankRow 198 := by
+  refine fun s pc ctx inv ↦ ?_
+  refine fun t move ↦ False.elim (trapStill (by simp only [atTrap,pc]; decide +kernel) move)
+theorem descent199 : RankRow 199 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb02001f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 199 s) (h := [])
+    (i := .subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨200,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight199,weight200,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent200 : RankRow 200 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54000221 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 200 s) (h := [])
+    (i := .bCond 0x00011#19 0x1#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨217,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight200,weight217,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨201,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight200,weight201,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent201 : RankRow 201 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 201 s) (h := [])
+    (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨202,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight201,weight202,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent202 : RankRow 202 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb83f6989 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 202 s) (h := [])
+    (i := .strW 0x1f#5 false 0x0c#5 0x09#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨203,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight202,weight203,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent203 : RankRow 203 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x17ffffca := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 203 s) (h := [])
+    (i := .b 0x3ffffca#26) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨149,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight203,weight149,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent204 : RankRow 204 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 204 s) (h := [])
+    (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨205,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight204,weight205,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent205 : RankRow 205 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54000181 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 205 s) (h := [])
+    (i := .bCond 0x0000c#19 0x1#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨217,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight205,weight217,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨206,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight205,weight206,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent206 : RankRow 206 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 206 s) (h := [])
+    (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨207,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight206,weight207,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent207 : RankRow 207 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x10002d21 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 207 s) (h := [])
+    (i := .adr 0x0#2 0x00169#19 0x01#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_adr] at h
+  cases h
+  refine ⟨208,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight207,weight208,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent208 : RankRow 208 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800ca2 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 208 s) (h := [])
+    (i := .movz true 0x0#2 0x0065#16 0x02#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨209,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight208,weight209,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent209 : RankRow 209 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 209 s) (h := [])
+    (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨210,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight209,weight210,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent210 : RankRow 210 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 210 s) (h := [])
+    (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨211,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight210,weight211,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent211 : RankRow 211 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 211 s) (h := [])
+    (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨212,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight211,weight212,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent212 : RankRow 212 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 212 s) (h := [])
+    (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨213,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight212,weight213,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent213 : RankRow 213 := by
+  refine fun s pc ctx inv ↦ ?_
+  refine fun t move ↦ False.elim (trapStill (by simp only [atTrap,pc]; decide +kernel) move)
+theorem descent214 : RankRow 214 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x14000003 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 214 s) (h := [])
+    (i := .b 0x0000003#26) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨217,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight214,weight217,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent215 : RankRow 215 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x7100013f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 215 s) (h := [])
+    (i := .subsImmW false 0x000#12 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨216,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight215,weight216,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent216 : RankRow 216 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fff7a0 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 216 s) (h := [])
+    (i := .bCond 0x7ffbd#19 0x0#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight216,weight149,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨217,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight216,weight217,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent217 : RankRow 217 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 217 s) (h := [])
+    (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨218,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight217,weight218,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent218 : RankRow 218 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 218 s) (h := [])
+    (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨219,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight218,weight219,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent219 : RankRow 219 := by
+  refine fun s pc ctx inv ↦ ?_
+  refine fun t move ↦ False.elim (trapStill (by simp only [atTrap,pc]; decide +kernel) move)
+theorem descent220 : RankRow 220 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x8b1c134c := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 220 s) (h := [])
+    (i := .addShift 0x1c#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨221,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight220,weight221,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent221 : RankRow 221 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb83f699f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 221 s) (h := [])
+    (i := .strW 0x1f#5 false 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨222,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight221,weight222,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent222 : RankRow 222 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x71000718 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 222 s) (h := [])
+    (i := .subsImmW false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨223,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight222,weight223,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent223 : RankRow 223 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x17ffffb6 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 223 s) (h := [])
+    (i := .b 0x3ffffb6#26) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨149,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight223,weight149,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent224 : RankRow 224 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0a03ef := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 224 s) (h := [])
+    (i := .orrShift 0x0a#5 0x00#6 0x1f#5 0x0f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨225,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight224,weight225,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent225 : RankRow 225 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800010 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 225 s) (h := [])
+    (i := .movz true 0x0#2 0x0000#16 0x10#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨226,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight225,weight226,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent226 : RankRow 226 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x7101021f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 226 s) (h := [])
+    (i := .subsImmW false 0x040#12 0x10#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨227,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight226,weight227,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent227 : RankRow 227 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fff640 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 227 s) (h := [])
+    (i := .bCond 0x7ffb2#19 0x0#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight227,weight149,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨228,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight227,weight228,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent228 : RankRow 228 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91000610 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 228 s) (h := [])
+    (i := .addImm false 0x001#12 0x10#5 0x10#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨229,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight228,weight229,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent229 : RankRow 229 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0f03e0 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 229 s) (h := [])
+    (i := .orrShift 0x0f#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨230,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight229,weight230,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent230 : RankRow 230 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800001 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 230 s) (h := [])
+    (i := .movz true 0x0#2 0x0000#16 0x01#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨231,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight230,weight231,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent231 : RankRow 231 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800002 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 231 s) (h := [])
+    (i := .movz true 0x0#2 0x0000#16 0x02#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨232,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight231,weight232,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent232 : RankRow 232 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28024c9 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 232 s) (h := [])
+    (i := .movz true 0x0#2 0x0126#16 0x09#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨233,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight232,weight233,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent233 : RankRow 233 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb8697b63 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 233 s) (h := [])
+    (i := .ldrW 0x09#5 true 0x1b#5 0x03#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨234,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight233,weight234,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent234 : RankRow 234 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2801e48 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 234 s) (h := [])
+    (i := .movz true 0x0#2 0x00f2#16 0x08#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨235,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight234,weight235,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent235 : RankRow 235 := by
+  refine fun s pc ctx inv ↦ ?_
+  refine fun t move ↦ False.elim (trapStill (by simp only [atTrap,pc]; decide +kernel) move)
+theorem descent236 : RankRow 236 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 236 s) (h := [])
+    (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨237,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight236,weight237,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent237 : RankRow 237 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fff50b := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 237 s) (h := [])
+    (i := .bCond 0x7ffa8#19 0xb#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight237,weight149,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨238,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight237,weight238,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent238 : RankRow 238 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd294ff11 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 238 s) (h := [])
+    (i := .movz true 0x0#2 0xa7f8#16 0x11#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨239,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight238,weight239,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent239 : RankRow 239 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb11031f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 239 s) (h := [])
+    (i := .subsShift 0x11#5 0x00#6 0x18#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨240,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight239,weight240,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent240 : RankRow 240 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54000362 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 240 s) (h := [])
+    (i := .bCond 0x0001b#19 0x2#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨267,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight240,weight267,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨241,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight240,weight241,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent241 : RankRow 241 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91010229 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 241 s) (h := [])
+    (i := .addImm false 0x040#12 0x11#5 0x09#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨242,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight241,weight242,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent242 : RankRow 242 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb09001f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 242 s) (h := [])
+    (i := .subsShift 0x09#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨243,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight242,weight243,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent243 : RankRow 243 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54000302 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 243 s) (h := [])
+    (i := .bCond 0x00018#19 0x2#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨267,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight243,weight267,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨244,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight243,weight244,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent244 : RankRow 244 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0003ee := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 244 s) (h := [])
+    (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x0e#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨245,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight244,weight245,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent245 : RankRow 245 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28026c9 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 245 s) (h := [])
+    (i := .movz true 0x0#2 0x0136#16 0x09#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨246,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight245,weight246,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent246 : RankRow 246 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb8297b6e := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 246 s) (h := [])
+    (i := .strW 0x09#5 true 0x1b#5 0x0e#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨247,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight246,weight247,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent247 : RankRow 247 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1303e0 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 247 s) (h := [])
+    (i := .orrShift 0x13#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨248,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight247,weight248,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent248 : RankRow 248 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800021 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 248 s) (h := [])
+    (i := .movz true 0x0#2 0x0001#16 0x01#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨249,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight248,weight249,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent249 : RankRow 249 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0e03e2 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 249 s) (h := [])
+    (i := .orrShift 0x0e#5 0x00#6 0x1f#5 0x02#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨250,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight249,weight250,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent250 : RankRow 250 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91134363 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 250 s) (h := [])
+    (i := .addImm false 0x4d0#12 0x1b#5 0x03#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨251,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight250,weight251,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent251 : RankRow 251 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28002a8 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 251 s) (h := [])
+    (i := .movz true 0x0#2 0x0015#16 0x08#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨252,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight251,weight252,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent252 : RankRow 252 := by
+  refine fun s pc ctx inv ↦ ?_
+  refine fun t move ↦ False.elim (trapStill (by simp only [atTrap,pc]; decide +kernel) move)
+theorem descent253 : RankRow 253 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x8b0e134c := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 253 s) (h := [])
+    (i := .addShift 0x0e#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨254,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight253,weight254,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent254 : RankRow 254 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800029 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 254 s) (h := [])
+    (i := .movz true 0x0#2 0x0001#16 0x09#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨255,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight254,weight255,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent255 : RankRow 255 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb83f6989 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 255 s) (h := [])
+    (i := .strW 0x1f#5 false 0x0c#5 0x09#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨256,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight255,weight256,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent256 : RankRow 256 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 256 s) (h := [])
+    (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨257,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight256,weight257,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent257 : RankRow 257 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 257 s) (h := [])
+    (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨258,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight257,weight258,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent258 : RankRow 258 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 258 s) (h := [])
+    (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨259,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight258,weight259,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent259 : RankRow 259 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800069 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 259 s) (h := [])
+    (i := .movz true 0x0#2 0x0003#16 0x09#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨260,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight259,weight260,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent260 : RankRow 260 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 260 s) (h := [])
+    (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨261,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight260,weight261,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent261 : RankRow 261 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91000718 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 261 s) (h := [])
+    (i := .addImm false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨262,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight261,weight262,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent262 : RankRow 262 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x910005c9 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 262 s) (h := [])
+    (i := .addImm false 0x001#12 0x0e#5 0x09#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨263,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight262,weight263,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent263 : RankRow 263 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb19013f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 263 s) (h := [])
+    (i := .subsShift 0x19#5 0x00#6 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨264,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight263,weight264,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent264 : RankRow 264 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffb49 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 264 s) (h := [])
+    (i := .bCond 0x7ffda#19 0x9#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨226,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight264,weight226,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨265,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight264,weight265,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent265 : RankRow 265 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0903f9 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 265 s) (h := [])
+    (i := .orrShift 0x09#5 0x00#6 0x1f#5 0x19#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨266,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight265,weight266,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent266 : RankRow 266 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x17ffffd8 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 266 s) (h := [])
+    (i := .b 0x3ffffd8#26) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨226,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight266,weight226,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent267 : RankRow 267 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 267 s) (h := [])
+    (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨268,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight267,weight268,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent268 : RankRow 268 := by
+  refine fun s pc ctx inv ↦ ?_
+  refine fun t move ↦ False.elim (trapStill (by simp only [atTrap,pc]; decide +kernel) move)
+theorem descent269 : RankRow 269 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x17ffffd5 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 269 s) (h := [])
+    (i := .b 0x3ffffd5#26) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨226,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight269,weight226,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent270 : RankRow 270 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1403e0 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 270 s) (h := [])
+    (i := .orrShift 0x14#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨271,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight270,weight271,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent271 : RankRow 271 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91100361 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 271 s) (h := [])
+    (i := .addImm false 0x400#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨272,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight271,weight272,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent272 : RankRow 272 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800102 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 272 s) (h := [])
+    (i := .movz true 0x0#2 0x0008#16 0x02#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨273,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight272,weight273,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent273 : RankRow 273 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28007e8 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 273 s) (h := [])
+    (i := .movz true 0x0#2 0x003f#16 0x08#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨274,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight273,weight274,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent274 : RankRow 274 := by
+  refine fun s pc ctx inv ↦ ?_
+  refine fun t move ↦ False.elim (trapStill (by simp only [atTrap,pc]; decide +kernel) move)
+theorem descent275 : RankRow 275 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x7100201f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 275 s) (h := [])
+    (i := .subsImmW false 0x008#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨276,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight275,weight276,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent276 : RankRow 276 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fff021 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 276 s) (h := [])
+    (i := .bCond 0x7ff81#19 0x1#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight276,weight149,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨277,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight276,weight277,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent277 : RankRow 277 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800000 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 277 s) (h := [])
+    (i := .movz true 0x0#2 0x0000#16 0x00#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨278,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight277,weight278,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent278 : RankRow 278 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91104361 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 278 s) (h := [])
+    (i := .addImm false 0x410#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨279,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight278,weight279,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent279 : RankRow 279 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800e28 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 279 s) (h := [])
+    (i := .movz true 0x0#2 0x0071#16 0x08#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨280,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight279,weight280,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent280 : RankRow 280 := by
+  refine fun s pc ctx inv ↦ ?_
+  refine fun t move ↦ False.elim (trapStill (by simp only [atTrap,pc]; decide +kernel) move)
+theorem descent281 : RankRow 281 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1a03e0 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 281 s) (h := [])
+    (i := .orrShift 0x1a#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨282,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight281,weight282,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent282 : RankRow 282 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91100361 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 282 s) (h := [])
+    (i := .addImm false 0x400#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨283,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight282,weight283,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent283 : RankRow 283 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1903e2 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 283 s) (h := [])
+    (i := .orrShift 0x19#5 0x00#6 0x1f#5 0x02#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨284,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight283,weight284,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent284 : RankRow 284 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x9400009d := by simp only [pc]; decide +kernel
+  refine (hopBL (R := fun _ j u => rankAt j u < rankAt 284 s)
+    (h := []) f rfl (by decide +kernel) ?_).1
+  refine fun t b ↦ ?_
+  refine ⟨285,by decide +kernel,?_,?_⟩
+  · refine (bodyPC b).trans ?_; simp only [pc]; refine rfl
+  simp only [weight284,weight285] <;> omega
+theorem descent285 : RankRow 285 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91110360 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 285 s) (h := [])
+    (i := .addImm false 0x440#12 0x1b#5 0x00#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨286,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight285,weight286,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent286 : RankRow 286 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xf9420b61 := by simp only [pc]; decide +kernel
+  refine (hopBL (R := fun _ j u => rankAt j u < rankAt 286 s)
+    (h := []) f rfl (by decide +kernel) ?_).1
+  refine fun t b ↦ ?_
+  refine ⟨287,by decide +kernel,?_,?_⟩
+  · simp only [boundary] at b; cases b; simp only [pc_set,pc]; refine rfl
+  simp only [weight286,weight287] <;> omega
+theorem descent287 : RankRow 287 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2802009 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 287 s) (h := [])
+    (i := .movz true 0x0#2 0x0100#16 0x09#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨288,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight287,weight288,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent288 : RankRow 288 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb8697b62 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 288 s) (h := [])
+    (i := .ldrW 0x09#5 true 0x1b#5 0x02#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨289,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight288,weight289,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent289 : RankRow 289 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x9400006f := by simp only [pc]; decide +kernel
+  refine (hopBL (R := fun _ j u => rankAt j u < rankAt 289 s)
+    (h := []) f rfl (by decide +kernel) ?_).1
+  refine fun t b ↦ ?_
+  refine ⟨290,by decide +kernel,?_,?_⟩
+  · refine (bodyPC b).trans ?_; simp only [pc]; refine rfl
+  simp only [weight289,weight290] <;> omega
+theorem descent290 : RankRow 290 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd280000f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 290 s) (h := [])
+    (i := .movz true 0x0#2 0x0000#16 0x0f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨291,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight290,weight291,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent291 : RankRow 291 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb1901ff := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 291 s) (h := [])
+    (i := .subsShift 0x19#5 0x00#6 0x0f#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨292,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight291,weight292,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent292 : RankRow 292 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54ffee20 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 292 s) (h := [])
+    (i := .bCond 0x7ff71#19 0x0#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight292,weight149,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  have untaken : ¬ conditionHolds 0#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨293,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight292,weight293,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent293 : RankRow 293 := by
+  refine fun s pc ctx inv ↦ ?_
+  have water := ctx.2.2.2.2.1
+  have hi := water.1
+  have f : fetch loopEnv s.pc = some 0x8b0f134c := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 293 s) (h := [])
+    (i := .addShift 0x0f#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  have bound := water.1
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨294,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight293,weight294,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent294 : RankRow 294 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa0f03f0 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 294 s) (h := [])
+    (i := .orrShift 0x0f#5 0x00#6 0x1f#5 0x10#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨295,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight294,weight295,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent295 : RankRow 295 := by
+  refine fun s pc ctx inv ↦ ?_
+  simp only [card295] at inv
+  have water := ctx.2.2.2.2.1
+  have hi := water.1
+  have f : fetch loopEnv s.pc = some 0x910005ef := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 295 s) (h := [])
+    (i := .addImm false 0x001#12 0x0f#5 0x0f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨296,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight295,weight296,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent296 : RankRow 296 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb87f698d := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 296 s) (h := [])
+    (i := .ldrW 0x1f#5 false 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨297,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight296,weight297,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent297 : RankRow 297 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 297 s) (h := [])
+    (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨298,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight297,weight298,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent298 : RankRow 298 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54000140 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 298 s) (h := [])
+    (i := .bCond 0x0000a#19 0x0#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨308,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight298,weight308,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨299,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight298,weight299,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent299 : RankRow 299 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x710005bf := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 299 s) (h := [])
+    (i := .subsImmW false 0x001#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨300,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight299,weight300,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent300 : RankRow 300 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffee1 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 300 s) (h := [])
+    (i := .bCond 0x7fff7#19 0x1#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨291,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight300,weight291,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨301,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight300,weight301,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent301 : RankRow 301 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800069 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 301 s) (h := [])
+    (i := .movz true 0x0#2 0x0003#16 0x09#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨302,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight301,weight302,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent302 : RankRow 302 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb869798e := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 302 s) (h := [])
+    (i := .ldrW 0x09#5 true 0x0c#5 0x0e#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨303,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight302,weight303,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent303 : RankRow 303 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x910005ce := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 303 s) (h := [])
+    (i := .addImm false 0x001#12 0x0e#5 0x0e#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨304,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight303,weight304,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent304 : RankRow 304 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb829798e := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 304 s) (h := [])
+    (i := .strW 0x09#5 true 0x0c#5 0x0e#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨305,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight304,weight305,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent305 : RankRow 305 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x710015df := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 305 s) (h := [])
+    (i := .subsImmW false 0x005#12 0x0e#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨306,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight305,weight306,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent306 : RankRow 306 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffe23 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 306 s) (h := [])
+    (i := .bCond 0x7fff1#19 0x3#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨291,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight306,weight291,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨307,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight306,weight307,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent307 : RankRow 307 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x1400000b := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 307 s) (h := [])
+    (i := .b 0x000000b#26) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨318,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight307,weight318,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent308 : RankRow 308 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1003e0 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 308 s) (h := [])
+    (i := .orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨309,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight308,weight309,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent309 : RankRow 309 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x91110361 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 309 s) (h := [])
+    (i := .addImm false 0x440#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨310,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight309,weight310,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent310 : RankRow 310 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28005e2 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 310 s) (h := [])
+    (i := .movz true 0x0#2 0x002f#16 0x02#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨311,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight310,weight311,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent311 : RankRow 311 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 311 s) (h := [])
+    (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨312,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight311,weight312,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent312 : RankRow 312 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 312 s) (h := [])
+    (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨313,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight312,weight313,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent313 : RankRow 313 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 313 s) (h := [])
+    (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨314,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight313,weight314,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent314 : RankRow 314 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 314 s) (h := [])
+    (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨315,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight314,weight315,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent315 : RankRow 315 := by
+  refine fun s pc ctx inv ↦ ?_
+  refine fun t move ↦ False.elim (trapStill (by simp only [atTrap,pc]; decide +kernel) move)
+theorem descent316 : RankRow 316 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xeb02001f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 316 s) (h := [])
+    (i := .subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨317,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight316,weight317,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent317 : RankRow 317 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x54fffcc0 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 317 s) (h := [])
+    (i := .bCond 0x7ffe6#19 0x0#4) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨291,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [weight317,weight291,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+      BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+  cases h
+  refine ⟨318,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight317,weight318,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent318 : RankRow 318 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xaa1003e0 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 318 s) (h := [])
+    (i := .orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨319,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight318,weight319,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent319 : RankRow 319 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 319 s) (h := [])
+    (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨320,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight319,weight320,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent320 : RankRow 320 := by
+  refine fun s pc ctx inv ↦ ?_
+  refine fun t move ↦ False.elim (trapStill (by simp only [atTrap,pc]; decide +kernel) move)
+theorem descent321 : RankRow 321 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0xb83f699f := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 321 s) (h := [])
+    (i := .strW 0x1f#5 false 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨322,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight321,weight322,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent322 : RankRow 322 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x71000718 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 322 s) (h := [])
+    (i := .subsImmW false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨323,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight322,weight323,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+theorem descent323 : RankRow 323 := by
+  refine fun s pc ctx inv ↦ ?_
+  have f : fetch loopEnv s.pc = some 0x17ffffe0 := by simp only [pc]; decide +kernel
+  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt 323 s) (h := [])
+    (i := .b 0x3ffffe0#26) f rfl (by decide +kernel) ?_).1
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨291,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [weight323,weight291,setW_eq,getX_set,BitVec.reduceEq,↓reduceIte,
+    BitVec.reduceSetWidth,BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+
+theorem descent137to148 : interval (RankRow) 137 148 :=
+  unionInterval (unitInterval descent137)
+    (unionInterval (unitInterval descent138)
+    (unionInterval (unitInterval descent139)
+    (unionInterval (unitInterval descent140)
+    (unionInterval (unitInterval descent141)
+    (unionInterval (unitInterval descent142)
+    (unionInterval (unitInterval descent143)
+    (unionInterval (unitInterval descent144)
+    (unionInterval (unitInterval descent145)
+    (unionInterval (unitInterval descent146)
+    (unitInterval descent147))))))))))
+
+theorem descent148to160 : interval (RankRow) 148 160 :=
+  unionInterval (unitInterval descent148)
+    (unionInterval (unitInterval descent149)
+    (unionInterval (unitInterval descent150)
+    (unionInterval (unitInterval descent151)
+    (unionInterval (unitInterval descent152)
+    (unionInterval (unitInterval descent153)
+    (unionInterval (unitInterval descent154)
+    (unionInterval (unitInterval descent155)
+    (unionInterval (unitInterval descent156)
+    (unionInterval (unitInterval descent157)
+    (unionInterval (unitInterval descent158)
+    (unitInterval descent159)))))))))))
+
+theorem descent137to160 : interval (RankRow) 137 160 :=
+  unionInterval descent137to148 descent148to160
+
+theorem descent160to171 : interval (RankRow) 160 171 :=
+  unionInterval (unitInterval descent160)
+    (unionInterval (unitInterval descent161)
+    (unionInterval (unitInterval descent162)
+    (unionInterval (unitInterval descent163)
+    (unionInterval (unitInterval descent164)
+    (unionInterval (unitInterval descent165)
+    (unionInterval (unitInterval descent166)
+    (unionInterval (unitInterval descent167)
+    (unionInterval (unitInterval descent168)
+    (unionInterval (unitInterval descent169)
+    (unitInterval descent170))))))))))
+
+theorem descent171to183 : interval (RankRow) 171 183 :=
+  unionInterval (unitInterval descent171)
+    (unionInterval (unitInterval descent172)
+    (unionInterval (unitInterval descent173)
+    (unionInterval (unitInterval descent174)
+    (unionInterval (unitInterval descent175)
+    (unionInterval (unitInterval descent176)
+    (unionInterval (unitInterval descent177)
+    (unionInterval (unitInterval descent178)
+    (unionInterval (unitInterval descent179)
+    (unionInterval (unitInterval descent180)
+    (unionInterval (unitInterval descent181)
+    (unitInterval descent182)))))))))))
+
+theorem descent160to183 : interval (RankRow) 160 183 :=
+  unionInterval descent160to171 descent171to183
+
+theorem descent137to183 : interval (RankRow) 137 183 :=
+  unionInterval descent137to160 descent160to183
+
+theorem descent183to194 : interval (RankRow) 183 194 :=
+  unionInterval (unitInterval descent183)
+    (unionInterval (unitInterval descent184)
+    (unionInterval (unitInterval descent185)
+    (unionInterval (unitInterval descent186)
+    (unionInterval (unitInterval descent187)
+    (unionInterval (unitInterval descent188)
+    (unionInterval (unitInterval descent189)
+    (unionInterval (unitInterval descent190)
+    (unionInterval (unitInterval descent191)
+    (unionInterval (unitInterval descent192)
+    (unitInterval descent193))))))))))
+
+theorem descent194to206 : interval (RankRow) 194 206 :=
+  unionInterval (unitInterval descent194)
+    (unionInterval (unitInterval descent195)
+    (unionInterval (unitInterval descent196)
+    (unionInterval (unitInterval descent197)
+    (unionInterval (unitInterval descent198)
+    (unionInterval (unitInterval descent199)
+    (unionInterval (unitInterval descent200)
+    (unionInterval (unitInterval descent201)
+    (unionInterval (unitInterval descent202)
+    (unionInterval (unitInterval descent203)
+    (unionInterval (unitInterval descent204)
+    (unitInterval descent205)))))))))))
+
+theorem descent183to206 : interval (RankRow) 183 206 :=
+  unionInterval descent183to194 descent194to206
+
+theorem descent206to218 : interval (RankRow) 206 218 :=
+  unionInterval (unitInterval descent206)
+    (unionInterval (unitInterval descent207)
+    (unionInterval (unitInterval descent208)
+    (unionInterval (unitInterval descent209)
+    (unionInterval (unitInterval descent210)
+    (unionInterval (unitInterval descent211)
+    (unionInterval (unitInterval descent212)
+    (unionInterval (unitInterval descent213)
+    (unionInterval (unitInterval descent214)
+    (unionInterval (unitInterval descent215)
+    (unionInterval (unitInterval descent216)
+    (unitInterval descent217)))))))))))
+
+theorem descent218to230 : interval (RankRow) 218 230 :=
+  unionInterval (unitInterval descent218)
+    (unionInterval (unitInterval descent219)
+    (unionInterval (unitInterval descent220)
+    (unionInterval (unitInterval descent221)
+    (unionInterval (unitInterval descent222)
+    (unionInterval (unitInterval descent223)
+    (unionInterval (unitInterval descent224)
+    (unionInterval (unitInterval descent225)
+    (unionInterval (unitInterval descent226)
+    (unionInterval (unitInterval descent227)
+    (unionInterval (unitInterval descent228)
+    (unitInterval descent229)))))))))))
+
+theorem descent206to230 : interval (RankRow) 206 230 :=
+  unionInterval descent206to218 descent218to230
+
+theorem descent183to230 : interval (RankRow) 183 230 :=
+  unionInterval descent183to206 descent206to230
+
+theorem descent137to230 : interval (RankRow) 137 230 :=
+  unionInterval descent137to183 descent183to230
+
+theorem descent230to241 : interval (RankRow) 230 241 :=
+  unionInterval (unitInterval descent230)
+    (unionInterval (unitInterval descent231)
+    (unionInterval (unitInterval descent232)
+    (unionInterval (unitInterval descent233)
+    (unionInterval (unitInterval descent234)
+    (unionInterval (unitInterval descent235)
+    (unionInterval (unitInterval descent236)
+    (unionInterval (unitInterval descent237)
+    (unionInterval (unitInterval descent238)
+    (unionInterval (unitInterval descent239)
+    (unitInterval descent240))))))))))
+
+theorem descent241to253 : interval (RankRow) 241 253 :=
+  unionInterval (unitInterval descent241)
+    (unionInterval (unitInterval descent242)
+    (unionInterval (unitInterval descent243)
+    (unionInterval (unitInterval descent244)
+    (unionInterval (unitInterval descent245)
+    (unionInterval (unitInterval descent246)
+    (unionInterval (unitInterval descent247)
+    (unionInterval (unitInterval descent248)
+    (unionInterval (unitInterval descent249)
+    (unionInterval (unitInterval descent250)
+    (unionInterval (unitInterval descent251)
+    (unitInterval descent252)))))))))))
+
+theorem descent230to253 : interval (RankRow) 230 253 :=
+  unionInterval descent230to241 descent241to253
+
+theorem descent253to265 : interval (RankRow) 253 265 :=
+  unionInterval (unitInterval descent253)
+    (unionInterval (unitInterval descent254)
+    (unionInterval (unitInterval descent255)
+    (unionInterval (unitInterval descent256)
+    (unionInterval (unitInterval descent257)
+    (unionInterval (unitInterval descent258)
+    (unionInterval (unitInterval descent259)
+    (unionInterval (unitInterval descent260)
+    (unionInterval (unitInterval descent261)
+    (unionInterval (unitInterval descent262)
+    (unionInterval (unitInterval descent263)
+    (unitInterval descent264)))))))))))
+
+theorem descent265to277 : interval (RankRow) 265 277 :=
+  unionInterval (unitInterval descent265)
+    (unionInterval (unitInterval descent266)
+    (unionInterval (unitInterval descent267)
+    (unionInterval (unitInterval descent268)
+    (unionInterval (unitInterval descent269)
+    (unionInterval (unitInterval descent270)
+    (unionInterval (unitInterval descent271)
+    (unionInterval (unitInterval descent272)
+    (unionInterval (unitInterval descent273)
+    (unionInterval (unitInterval descent274)
+    (unionInterval (unitInterval descent275)
+    (unitInterval descent276)))))))))))
+
+theorem descent253to277 : interval (RankRow) 253 277 :=
+  unionInterval descent253to265 descent265to277
+
+theorem descent230to277 : interval (RankRow) 230 277 :=
+  unionInterval descent230to253 descent253to277
+
+theorem descent277to288 : interval (RankRow) 277 288 :=
+  unionInterval (unitInterval descent277)
+    (unionInterval (unitInterval descent278)
+    (unionInterval (unitInterval descent279)
+    (unionInterval (unitInterval descent280)
+    (unionInterval (unitInterval descent281)
+    (unionInterval (unitInterval descent282)
+    (unionInterval (unitInterval descent283)
+    (unionInterval (unitInterval descent284)
+    (unionInterval (unitInterval descent285)
+    (unionInterval (unitInterval descent286)
+    (unitInterval descent287))))))))))
+
+theorem descent288to300 : interval (RankRow) 288 300 :=
+  unionInterval (unitInterval descent288)
+    (unionInterval (unitInterval descent289)
+    (unionInterval (unitInterval descent290)
+    (unionInterval (unitInterval descent291)
+    (unionInterval (unitInterval descent292)
+    (unionInterval (unitInterval descent293)
+    (unionInterval (unitInterval descent294)
+    (unionInterval (unitInterval descent295)
+    (unionInterval (unitInterval descent296)
+    (unionInterval (unitInterval descent297)
+    (unionInterval (unitInterval descent298)
+    (unitInterval descent299)))))))))))
+
+theorem descent277to300 : interval (RankRow) 277 300 :=
+  unionInterval descent277to288 descent288to300
+
+theorem descent300to312 : interval (RankRow) 300 312 :=
+  unionInterval (unitInterval descent300)
+    (unionInterval (unitInterval descent301)
+    (unionInterval (unitInterval descent302)
+    (unionInterval (unitInterval descent303)
+    (unionInterval (unitInterval descent304)
+    (unionInterval (unitInterval descent305)
+    (unionInterval (unitInterval descent306)
+    (unionInterval (unitInterval descent307)
+    (unionInterval (unitInterval descent308)
+    (unionInterval (unitInterval descent309)
+    (unionInterval (unitInterval descent310)
+    (unitInterval descent311)))))))))))
+
+theorem descent312to324 : interval (RankRow) 312 324 :=
+  unionInterval (unitInterval descent312)
+    (unionInterval (unitInterval descent313)
+    (unionInterval (unitInterval descent314)
+    (unionInterval (unitInterval descent315)
+    (unionInterval (unitInterval descent316)
+    (unionInterval (unitInterval descent317)
+    (unionInterval (unitInterval descent318)
+    (unionInterval (unitInterval descent319)
+    (unionInterval (unitInterval descent320)
+    (unionInterval (unitInterval descent321)
+    (unionInterval (unitInterval descent322)
+    (unitInterval descent323)))))))))))
+
+theorem descent300to324 : interval (RankRow) 300 324 :=
+  unionInterval descent300to312 descent312to324
+
+theorem descent277to324 : interval (RankRow) 277 324 :=
+  unionInterval descent277to300 descent300to324
+
+theorem descent230to324 : interval (RankRow) 230 324 :=
+  unionInterval descent230to277 descent277to324
+
+theorem descent137to324 : interval (RankRow) 137 324 :=
+  unionInterval descent137to230 descent230to324
+
+theorem fuelAt {s : State} {i} (pc : s.pc = pcAt i) (hi : i < 324) :
+    loopFuel s = rankAt i s := by
+  have e : (s.pc.toNat - 0x4000e8)/4 = i := by
+    simp only [pc,pcAt,BitVec.toNat_ofNat]; omega
+  simp only [loopFuel,e]
+
+theorem fuelDrop {s t} (active : Active grid s) (move : internalStep s t) :
+    loopFuel t < loopFuel s := by
+  have ⟨ctx,i,r,pc,inv⟩ := active
+  have ⟨j,b,q,lt⟩ := descent137to324 i r.1 r.2 s pc ctx inv t move
+  simp only [fuelAt pc r.2,fuelAt q b.2]; refine lt
+
+theorem fuelLimit (s : State) (i : Nat) : rankAt i s ≤ 2000000 := by
+  simp only [rankAt]
+  repeat first | omega | split
+
+theorem advancePure {ep n fs ws o tr s t} (run' : prefixRun ep n fs ws o tr s)
+    (move : internalStep s t) : prefixRun ep (n+1) fs ws o tr t := by
+  have next := extendRun ep n fs ws o tr s run' [] t ⟨t,.inl ⟨move,rfl,rfl⟩⟩
+  simp only [List.append_nil] at next
+  refine next
+
+theorem pureLength {ep fs ws o tr} (setup : ready o) :
+    ∀ k n s t, prefixRun ep n fs ws o tr s →
+      prefixRun ep k (openAfter fs tr) (watchTrace ep ws tr) s [] t →
+      k + loopFuel t ≤ loopFuel s
+  | 0, _, s, t, _, h => by
+    have e : t = s := h.2
+    simp only [e,Nat.zero_add,Nat.le_refl]
+  | k+1, n, s, t, run', h => by
+    have ⟨u,step'⟩ := h
+    cases step' with
+    | inr os =>
+      have ⟨_,_,e,_⟩ := os
+      cases e
+    | inl cpu =>
+      have lt := fuelDrop (startIndex rows137to324 classifyTrap initGrid setup run').2 cpu.1
+      have le := pureLength setup k (n+1) u t (advancePure run' cpu.1) cpu.2
+      omega
+
+theorem findTrap {ep fs ws o tr} (setup : ready o) :
+    ∀ b n s, prefixRun ep n fs ws o tr s → loopFuel s < b →
+      ∃ k t, k ≤ loopFuel s ∧ prefixRun ep k (openAfter fs tr) (watchTrace ep ws tr) s [] t ∧ atTrap t := by
+  refine Nat.rec ?_ ?_
+  · refine fun _ _ _ lt ↦ False.elim (Nat.not_lt_zero _ lt)
+  · refine fun b ih n s run' lt ↦ ?_
+    refine (Decidable.em (fetch loopEnv s.pc = some 0xd4000001)).elim
+      (fun trap ↦ ⟨0,s,Nat.zero_le _,⟨rfl,rfl⟩,trap⟩) (fun ne ↦ ?_)
+    have ⟨u,move⟩ := pureNext setup run' ne
+    have drop := fuelDrop (startIndex rows137to324 classifyTrap initGrid setup run').2 move
+    have ⟨k,t,le,path,trap⟩ := ih (n+1) u (advancePure run' move) (by omega)
+    refine ⟨k+1,t,by omega,⟨u,.inl ⟨move,path⟩⟩,trap⟩
+
+theorem trapBound_proof : trapBound := by
+  refine fun ep n fs ws o tr s setup run' ↦ ⟨fuelLimit s _,
+    fun _ move ↦ fuelDrop (startIndex rows137to324 classifyTrap initGrid setup run').2 move,
+    fun k t ↦ pureLength setup k n s t run',findTrap setup _ n s run' (Nat.lt_succ_self _)⟩
+
+-- A call may spend all the remaining wake credit, but can replenish
+-- at most 2,000,000 internal steps. A pure step spends only internal fuel.
+def waitFuel (h : Trace) (s : State) := (100000 - sinceWait h) * 2000001 + loopFuel s
+
+theorem waitDrop {ls ep tm h s} (seen : Past ls ep tm h s) (ne : s.pc ≠ pcAt 144)
+    {more t} (one : prefixRun ep 1 (openAfter (ls ++ [ep,tm]) h) (watchTrace ep (tm :: ls) h) s more t) :
+    waitFuel (h ++ more) t < waitFuel h s := by
+  have ⟨o,n,start,run'⟩ := seen
+  have ⟨u,move⟩ := one
+  cases move with
+  | inl cpu =>
+    have ⟨inner,nil,e⟩ := cpu
+    cases e
+    have drop := (trapBound_proof ep n _ _ o h s start.1.1.1 run').2.1 _ inner
+    simp only [waitFuel,nil,List.append_nil]
+    refine Nat.add_lt_add_left drop _
+  | inr os =>
+    have ⟨ev,rest,e,svc',nil,_⟩ := os
+    cases e
+    cases nil
+    have loc := (wakeReached start run').1
+    have ⟨lt,other⟩ := (wakeReady seen loc svc'.1 svc'.2.1).1 ne
+    have cap : loopFuel t ≤ 2000000 := fuelLimit t _
+    simp only [waitFuel,(sinceNext other h).1]
+    omega
+
+theorem waitTree {ls ep tm} :
+    ∀ b h s, Past ls ep tm h s → waitFuel h s ≤ b →
+      waitWithin ep b (openAfter (ls ++ [ep,tm]) h) (watchTrace ep (tm :: ls) h) s := by
+  have base : ∀ h s, Past ls ep tm h s → s.pc = pcAt 144 → atWait ep s := by
+    refine fun h s past pc ↦ ?_
+    have ⟨o,n,start,run'⟩ := past
+    have trap : atTrap s := by simp only [atTrap,pc]; decide +kernel
+    refine ⟨trap,((immediateDuties_proof ls ep tm o n h s start run' trap).1 pc).1⟩
+  refine Nat.rec ?_ ?_
+  · refine fun h s seen bound ↦ ?_
+    refine (Decidable.em (s.pc = pcAt 144)).elim (base h s seen) (fun ne ↦ ?_)
+    have ⟨o,n,start,run'⟩ := seen
+    have ⟨_,_,one,_⟩ := (loopProgress_proof ep n _ _ o h s start.1.1.1 run').2.2
+    refine False.elim (Nat.not_lt_zero _ (Nat.lt_of_lt_of_le (waitDrop seen ne one) bound))
+  · refine fun b ih h s seen bound ↦ ?_
+    refine (Decidable.em (s.pc = pcAt 144)).elim (fun pc ↦ .inl (base h s seen pc)) (fun ne ↦ .inr ?_)
+    have ⟨o,n,start,run'⟩ := seen
+    have ⟨events,u,step',_⟩ := (loopProgress_proof ep n _ _ o h s start.1.1.1 run').2.2
+    refine ⟨⟨events,u,step'⟩,fun more t one ↦ ?_⟩
+    have drop := waitDrop seen ne one
+    have next := extendRun ep n _ _ o h s run' more t one
+    have tree := ih (h ++ more) t ⟨o,n+1,start,next⟩ (by omega)
+    simp only [openAppend,watchTrace,List.foldl_append] at tree
+    refine tree
+
+theorem toWait {ls ep tm h s} (seen : Past ls ep tm h s) :
+    waitWithin ep waitCeiling (openAfter (ls ++ [ep,tm]) h) (watchTrace ep (tm :: ls) h) s := by
+  refine waitTree _ h s seen ?_
+  have cap : loopFuel s ≤ 2000000 := fuelLimit s _
+  simp only [waitFuel,waitCeiling]
+  omega
+
+theorem nextWaitBound_proof : nextWaitBound := by
+  refine fun ls ep tm o n h s start run' ↦ ⟨toWait ⟨o,n,start,run'⟩,fun _ ev t os ↦ ?_⟩
+  have next := extendRun ep n _ _ o h s run' [ev] t ⟨t,.inr ⟨ev,[],rfl,os,rfl,rfl⟩⟩
+  have tree := toWait (ls := ls) (ep := ep) (tm := tm) (h := h ++ [ev]) (s := t) ⟨o,n+1,start,next⟩
+  simp only [openAppend,watchTrace,List.foldl_append] at tree
+  refine tree

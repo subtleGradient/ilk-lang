@@ -303,6 +303,7 @@ def generate(words,decode):
     yield """
 theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     (loc : Located (wakeInv ls ep tm tr) s) (trap : atTrap s) (call : ev.call = request s) :
+    (s.pc ≠ pcAt 144 → sinceWait tr < 100000 ∧ notWait ev) ∧
     wakeCheck ls ep tm tr ev = true := by
   have sites := (checkedFetch trap).1.1
   simp only [trailCheck,Bool.and_eq_true] at sites
@@ -310,9 +311,7 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
   have test : ((0xd4000001 : BitVec 32) == 0xd4000001) = true := rfl
   simp only [test,Bool.not_true,Bool.false_or,trapBlocks,List.any_cons,List.any_nil,
     Bool.or_false,Bool.or_eq_true,beq_iff_eq] at atSite
-  simp only [wakeCheck]
-  split
-  · refine rfl"""
+  simp only [wakeCheck]"""
     for i,nr in TRAPS.items():
         if i != 320:
             yield "  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)"
@@ -321,6 +320,9 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
         yield "  · have v := locate loc pc (by omega)"
         yield f"    simp only [wake{i}] at v"
         if i == 144:
+            yield "    refine ⟨fun ne ↦ False.elim (ne pc),?_⟩"
+            yield "    split"
+            yield "    · refine rfl"
             yield "    have ⟨o,n,start,run'⟩ := seen"
             yield "    have c := ((immediateDuties_proof ls ep tm o n tr s start run' trap).1 pc).1"
             yield "    simp only [call,c,wakeLimit v.2,v.1,Bool.true_and]"
@@ -328,6 +330,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
         yield "    have ⟨q,_,_,_,_,_,cost,quota⟩ := v"+(".1" if 224 <= i <= 269 else "")
         yield "    have limit := wakeLimit (ls := ls) (tr := tr) (by omega)"
         if i == 235:
+            yield "    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩"
+            yield "    · simp only [call,acceptCall seen pc trap] at eq; cases eq"
+            yield "    split"
+            yield "    · refine rfl"
             yield "    have fd : (s.getX 0).toNat = (s.getX 15#5).toNat := v.2.2.2"
             yield "    have le := v.2.2.1"
             yield "    have lt : acceptsSinceWait tr < B * ls.length := by simp only [B]; omega"
@@ -337,6 +343,13 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
             yield f"    simp only [book{i}] at old"
             yield f"    have nr : (s.getX 8).toNat = {nr} := old.2.2" + (".1" if i in (171,198,213,219,315,320,252) else "")
             yield "    simp only [request,nr] at call"
+            yield "    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩"
+            if i not in (171,219,268,274,320):
+                yield "    · split at call <;> simp only [call] at eq <;> cases eq"
+            else:
+                yield "    · simp only [call] at eq; cases eq"
+            yield "    split"
+            yield "    · refine rfl"
             if i not in (171,219,268,274,320):
                 yield "    split at call <;> simp only [limit,call,Bool.true_and]"
             else:

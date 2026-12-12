@@ -951,3 +951,55 @@ def postSetupLoop : Prop :=
     (¬ atTrap s → ∃ u, internalStep s u) ∧
     ∀ k, ∃ more u, prefixRun ep (n+k) (ls ++ [ep,tm]) (tm :: ls) o (tr ++ more) u ∧
       prefixRun ep k fs ws s more u
+
+-- Rank in loop transitions, not hardware instructions or elapsed time.
+-- Within each cursor cycle the offsets decrease except at the increment.
+-- A new region entered only after a syscall may start with fresh credit.
+def rankAt (i : Nat) (s : State) : Nat :=
+  let batch := 64 * (64 - (s.getX 23).toNat)
+  let scan := 40 * (43064 - (s.getX 15).toNat)
+  if i < 145 then 144-i
+  else if i < 149 then 5000-i
+  else if i < 155 then batch + (170-i)
+  else if i < 172 then batch + (220-i)
+  else if i < 224 then 6000-i
+  else if i < 236 then batch + (260-i)
+  else if i < 270 then 6000-i
+  else if i < 275 then batch + (310-i)
+  else if i < 281 then 6000-i
+  else if i < 291 then 2000000-i
+  else if i < 296 then scan + (5100-i)
+  else scan + (5140-i)
+
+def loopFuel (s : State) : Nat := rankAt ((s.pc.toNat - 0x4000e8)/4) s
+
+def trapBound : Prop :=
+  ∀ ep n fs ws o tr s, ready o → prefixRun ep n fs ws o tr s →
+    loopFuel s ≤ 2000000 ∧
+    (∀ t, internalStep s t → loopFuel t < loopFuel s) ∧
+    (∀ k t, prefixRun ep k (openAfter fs tr) (tr.foldl (watchAfter ep) ws) s [] t →
+      k + loopFuel t ≤ loopFuel s) ∧
+    ∃ k t, k ≤ loopFuel s ∧ prefixRun ep k (openAfter fs tr) (tr.foldl (watchAfter ep) ws) s [] t ∧ atTrap t
+
+def atWait (ep : Nat) (s : State) : Prop :=
+  atTrap s ∧ request s = .epollWait ep E
+
+-- Bounded universal execution tree. At the wait we need no readiness
+-- assumption. Else a successor must exist and every successor must work.
+def waitWithin (ep : Nat) : Nat → List Nat → List Nat → State → Prop
+  | 0, _, _, s => atWait ep s
+  | b+1, fs, ws, s => atWait ep s ∨
+    ((∃ more t, prefixRun ep 1 fs ws s more t) ∧
+      ∀ more t, prefixRun ep 1 fs ws s more t →
+        waitWithin ep b (openAfter fs more) (more.foldl (watchAfter ep) ws) t)
+
+def waitCeiling : Nat := 100000 * 2000001 + 2000000
+
+def nextWaitBound : Prop :=
+  ∀ ls ep tm o n h s, traceStart ls ep tm o →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) o h s →
+    let fs := openAfter (ls ++ [ep,tm]) h
+    let ws := h.foldl (watchAfter ep) (tm :: ls)
+    waitWithin ep waitCeiling fs ws s ∧
+    (atWait ep s → ∀ ev t, svc fs ws s ev t →
+      waitWithin ep waitCeiling (stepOpen fs ev) (watchAfter ep ws ev) t)

@@ -160,13 +160,17 @@ def advance(i, j, jump=False):
             yield "  refine Nat.lt_of_not_ge h"
 
 
-def execute(i, w, d, *, book_edge=None, route=False, history=False, wake=False):
+def execute(i, w, d, *, book_edge=None, route=False, history=False, wake=False, rank=False):
     """Share the decoded step across inductions; the caller proves the fall-through edge."""
     book = book_edge is not None
     op = d.split()[0][1:]
     yield f"  have f : fetch loopEnv s.pc = some {w:#x} := by simp only [pc]; decide +kernel"
     row = "hopCPU" if route else "bookCPU" if book else "normalRow"
-    yield f"  refine {row} (i := {d}) f rfl (by decide +kernel) ?_"
+    if rank:
+        yield f"  refine (hopCPU (R := fun _ j u => rankAt j u < rankAt {i} s) (h := [])"
+        yield f"    (i := {d}) f rfl (by decide +kernel) ?_).1"
+    else:
+        yield f"  refine {row} (i := {d}) f rfl (by decide +kernel) ?_"
     yield "  refine fun t a h ↦ ?_"
     rules = [f"exec_{op}"]
     flags = (164, 222, 236, 297, 299, 322) if book else (145, 177)
