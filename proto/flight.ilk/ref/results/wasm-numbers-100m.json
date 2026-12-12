@@ -1,0 +1,24 @@
+{
+ "cells": {
+  "encode/wasm": "wasm:ede65051cdc2c112"
+ },
+ "stamped": "2026-12-11 23:16:59 -0500",
+ "count": 100000000,
+ "differ": 0,
+ "per": {
+  "bits": 9090910,
+  "int": 9090909,
+  "int53": 9090909,
+  "short decimal": 9090909,
+  "wide decimal": 9090909,
+  "power of 10": 9090909,
+  "power of 2": 9090909,
+  "subnormal": 9090909,
+  "boundary": 9090909,
+  "uniform": 9090909,
+  "normal bits": 9090909
+ },
+ "first": [],
+ "seconds": 204,
+ "node": "v26.13.0"
+}

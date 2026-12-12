@@ -125,6 +125,9 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
                                       A folder means every listing in it. Start a new one from `<ilk-mc>` and instructions.
                                       The extension names the ISA: .ilk.a64.htm (Arm), .ilk.wasm.htm (WebAssembly text).
                                       `ilk fmt --from MODULE.wasm [LISTING]` writes a WebAssembly module's listing
+  ilk.py wasm    LISTING | --check LISTING... | --accept LISTING | --id LISTING   a WebAssembly cell (impl/wasm/<col>.ilk.wasm.htm):
+                                      the gate (source <col>.wat == listing == bin/wasm32/<col>.wasm, by bytes), its identity
+                                      (`wasm:` + 16 hex of the module's sha256), and the published module. ilk/mc/wasmgate.py
   ilk.py elf     PROGRAM OUT | --check PROGRAM | --sync PROGRAM   a whole program's listing (not a cell; cells it calls are
                                       embedded and checked against their own listings) -> a static AArch64 Linux ELF, no
                                       assembler, linker or libc. The convention is ilk/mc/elf.py's docstring
@@ -3047,6 +3050,10 @@ def main(argv):
         print(__doc__)
         return 2
     cmd, path = argv[1], argv[2]
+    if cmd == "wasm":    # a WebAssembly cell: gate, identity, published module (ilk/mc/wasmgate.py documents the convention)
+        sys.path.insert(0, str(HERE / "mc"))
+        import wasmgate
+        return wasmgate.main(argv[2:])
     if cmd == "elf":     # a program listing -> a static Linux ELF (ilk/mc/elf.py documents the convention)
         sys.path.insert(0, str(HERE / "mc"))
         import elf

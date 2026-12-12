@@ -99,6 +99,8 @@ class Gen:
             return (r.choice([0, 0x3FC00000, 0x7FC00000, 0xFF800000, 0x7F800001, 0x80000000, 1, r.getrandbits(32)]),)
         if k == "f64":
             return (r.choice([0, 0x3FF8000000000000, 0x7FF8000000000000, 0xFFF0000000000000, 1, r.getrandbits(64)]),)
+        if k == "v16":
+            return (bytes(r.getrandbits(8) for _ in range(16)),)
         if k == "ht":
             return (r.choice([0x70, 0x6F]),)
         if k in ("et", "tt"):
@@ -108,7 +110,7 @@ class Gen:
     def raw(self, op, imm):
         """Bytes for (op, imm) with padded LEBs: the same instruction, not canonical. None when it has no LEB."""
         k = op.imm
-        pre = op.prefix() if op.code < 0x100 else b"\xfc" + self.u(op.code & 0xFF)
+        pre = op.prefix() if op.code < 0x100 else bytes([op.code >> 8]) + self.u(op.code & 0xFF)
         if k in ("l", "f", "loc", "glo", "tab", "d", "e"):
             body = self.u(imm[0])
         elif k in ("ci", "et", "tt"):

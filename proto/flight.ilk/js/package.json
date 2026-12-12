@@ -1,0 +1,19 @@
+{
+  "name": "flight-wasm-encoder-unpublished",
+  "version": "0.0.0",
+  "private": true,
+  "description": "React Flight's encoder (a basic subset) in WebAssembly machine code, byte for byte React's own output. Not published: task-flight-npm is paused, and the name, scope and licence are the user's to choose.",
+  "type": "module",
+  "exports": {
+    ".": "./flight.mjs"
+  },
+  "files": [
+    "flight.mjs",
+    "encode.wasm",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false
+}

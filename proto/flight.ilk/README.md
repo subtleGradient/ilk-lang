@@ -366,3 +366,11 @@ dev-mode debug rows, and React's row-size outlining of elements (`MAX_ROW_SIZE`,
 | max depth | 64 | the stack is a fixed-size part of the resumable state; deep enough for real props |
 | piece sizes tested | 1, 2-17, 64, 4096 | 1 cuts inside every token; small primes cut at every offset class |
 | conform client | client.edge, `createFromReadableStream` | the same client every bundler uses; pieces are fed as stream chunks |
+
+## The WebAssembly encoder (2026-12-11, task-flight-wasm)
+
+[impl/wasm/](impl/wasm/README.md): the encoder as one module, `encode.ilk.wasm.htm` (source `encode.wat`, published `bin/wasm32/encode.wasm`,
+gated by `ilk wasm`), and [js/](js/README.md), the JavaScript host an npm package would ship (not published). It writes React's bytes on
+conform's million values in Node and on React-made vectors in headless Chromium. Numbers use Schubfach, as the AArch64 lane does. Its speed
+against React's own encoder, in the same Node, is the table in [impl/wasm/README.md](impl/wasm/README.md).
+

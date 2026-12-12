@@ -1,0 +1,23 @@
+{
+ "cells": {
+  "encode/wasm": "wasm:ede65051cdc2c112"
+ },
+ "stamped": "2026-12-11 23:13:35 -0500",
+ "date": "2026-12-11 23:04:04 -0500",
+ "seed": "flight-1m",
+ "count": 1000000,
+ "hand": 163,
+ "server": "node",
+ "react": "19.3.0-canary-b5cdbc46-20261210",
+ "node": "v26.13.0",
+ "values": 1000163,
+ "react_equal": 1000163,
+ "react_diff": [],
+ "ref_fail": [],
+ "decoded": 1000163,
+ "decoded_equal": 1000163,
+ "decode_mismatch": [],
+ "impl_equal": 1000163,
+ "seconds": 570.7,
+ "verdict": "tested: React == reference on 1000163/1000163 values, React's client decodes 1000163/1000163"
+}

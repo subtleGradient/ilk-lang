@@ -4,13 +4,13 @@
 # with no per-instruction code, and ilk/mc/wasmcheck.py checks every row against wasm-tools and WABT.
 #
 # `ops` is one row per instruction: `CODE NAME IMM CLASS`.
-#   CODE   the opcode in hex: one byte (`6a`), or the 0xfc prefix and the sub-opcode (`fc0a`). The binary writes the
-#          sub-opcode as an unsigned LEB128 number, so `fc0a` is the bytes fc 0a.
+#   CODE   the opcode in hex: one byte (`6a`), or a prefix (0xfc, or 0xfd for SIMD) and the sub-opcode (`fc0a`, `fd23`).
+#          The binary writes the sub-opcode as an unsigned LEB128 number, so `fc0a` is the bytes fc 0a.
 #   NAME   the text format's name, as wasm-tools prints it.
 #   IMM    what follows the opcode, one of [imm] below; `-` for nothing.
-#   CLASS  colouring in the viewer: ctl var mem const cmp alu conv ref.
-# A row is admitted when wasmcheck.py agrees with both tools on it. Not in the table, so not in a listing: SIMD (0xfd),
-# threads (0xfe), exceptions, tail calls, GC, typed function references, memory64, multi-memory beyond index 0 in a
+#   CLASS  colouring in the viewer: ctl var mem const cmp alu conv ref simd.
+# A row is admitted when wasmcheck.py agrees with both tools on it. SIMD is in only as far as the Flight encoder uses it
+# (2026-12-11: loads, stores, constants, byte compares, bitwise ops, bitmask); the rest of 0xfd is not. Not in the table: threads (0xfe), exceptions, tail calls, GC, typed function references, memory64, multi-memory beyond index 0 in a
 # memory argument. A function body that holds one of those is written as one raw `(@bytes ...)` line (wasm.py).
 
 ops = """
@@ -215,6 +215,29 @@ fc0e table.copy tt ref
 fc0f table.grow tab ref
 fc10 table.size tab ref
 fc11 table.fill tab ref
+fd00 v128.load m4 simd
+fd0b v128.store m4 simd
+fd0c v128.const v16 simd
+fd0f i8x16.splat - simd
+fd23 i8x16.eq - simd
+fd24 i8x16.ne - simd
+fd25 i8x16.lt_s - simd
+fd26 i8x16.lt_u - simd
+fd27 i8x16.gt_s - simd
+fd28 i8x16.gt_u - simd
+fd29 i8x16.le_s - simd
+fd2a i8x16.le_u - simd
+fd2b i8x16.ge_s - simd
+fd2c i8x16.ge_u - simd
+fd4d v128.not - simd
+fd4e v128.and - simd
+fd4f v128.andnot - simd
+fd50 v128.or - simd
+fd51 v128.xor - simd
+fd53 v128.any_true - simd
+fd62 i8x16.popcnt - simd
+fd63 i8x16.all_true - simd
+fd64 i8x16.bitmask - simd
 """
 
 # What each IMM is: its bytes, then how wasm-tools prints it (wasm.py's canonical text; the viewer reads the same).
@@ -233,11 +256,13 @@ m0 = "a memory argument, natural alignment 2^0: the alignment's log2 and the off
 m1 = "as m0, natural alignment 2^1"
 m2 = "as m0, natural alignment 2^2"
 m3 = "as m0, natural alignment 2^3"
+m4 = "as m0, natural alignment 2^4 (a v128)"
 mem = "a memory index, unsigned LEB128; only 0 is in the subset, and it is not printed"
 i32 = "a signed LEB128 of at most 5 bytes, printed in signed decimal"
 i64 = "a signed LEB128 of at most 10 bytes, printed in signed decimal"
 f32 = "4 bytes, little-endian: the shortest decimal that reads back as the same float, `inf`, `-inf`, `nan`, `nan:0x...`"
 f64 = "8 bytes, little-endian, printed as f32 is"
+v16 = "16 bytes, the vector's lanes little-endian: printed `i32x4` and four 8-digit hex words, as wasm-tools prints it; read from i8x16, i16x8, i32x4 or i64x2 integers"
 ht = "a heap type byte: 0x70 `func`, 0x6f `extern`"
 dm = "a data index, then a memory index (0, not printed)"
 d = "a data index, unsigned LEB128"

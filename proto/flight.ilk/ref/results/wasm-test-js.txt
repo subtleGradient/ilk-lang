@@ -1,0 +1,25 @@
+ok   withSymbol: 10 bytes, React 10
+ok   withGetter: 16 bytes, React 16
+ok   hidden: 10 bytes, React 10
+ok   holes: 21 bytes, React 21
+ok   keyed: 36 bytes, React 36
+ok   emptyKey: 9 bytes, React 9
+ok   protoKey: 24 bytes, React 24
+ok   negZeroKey: 15 bytes, React 15
+ok   big: 4014 bytes, React 4014
+ok   deep: 130 bytes, React 130
+ok   nullProto: refused (flight: not a plain object)
+ok   date: refused (flight: not a plain object)
+ok   map: refused (flight: not a plain object)
+ok   set: refused (flight: not a plain object)
+ok   bigint: refused (flight: outside the basic subset: bigint)
+ok   symbol: refused (flight: outside the basic subset: symbol)
+ok   fn: refused (flight: outside the basic subset: function)
+ok   cls: refused (flight: not a plain object)
+ok   shared: refused (flight: the same array or object twice (React writes a reference; outside the basic subset))
+ok   cyclic: refused (flight: the same array or object twice (React writes a reference; outside the basic subset))
+ok   tooDeep: refused (flight: nested deeper than 64)
+ok   typed: refused (flight: not a plain object)
+ok   usable after a stream left early
+ok   a second encode while one streams is refused
+all passed

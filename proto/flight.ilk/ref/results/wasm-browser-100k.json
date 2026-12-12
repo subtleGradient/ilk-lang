@@ -1,0 +1,18 @@
+{
+ "cells": {
+  "encode/wasm": "wasm:ede65051cdc2c112"
+ },
+ "stamped": "2026-12-11 23:17:18 -0500",
+ "ok": true,
+ "chromium": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+ "vectors": 100163,
+ "hand": 163,
+ "seed": "flight-browser",
+ "react": "19.3.0-canary-b5cdbc46-20261210 server.edge",
+ "arena_equal": 100163,
+ "value_equal": 100163,
+ "short_pieces": 0,
+ "first_bad": [],
+ "seconds": 6,
+ "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+}
