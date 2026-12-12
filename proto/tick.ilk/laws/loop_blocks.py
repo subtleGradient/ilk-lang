@@ -31,6 +31,9 @@ BLOCKS = {
     "capSpace": (238, 244, ["cond_cs_mk", "decide_eq_true_eq", "space", "fits"]),
     "closeClientArgs": (217, 220, ["closeArgs"]),
     "closeTickArgs": (318, 321, ["closeArgs"]),
+    "acceptIndex": (229, 233, []),
+    "addIndex": (244, 246, []),
+    "renderIndex": (287, 288, []),
     "headPath": (191, 201, ["sendArgs", "closeArgs", "resume", "cond_ne_mk", "decide_eq_false_iff_not", "not_true_eq_false", "not_false_eq_true"]),
     "notFoundPath": (206, 215, ["sendArgs", "closeArgs", "resume"]),
     "chunkPath": (308, 321, ["sendArgs", "closeArgs", "resume", "cond_eq_mk", "decide_eq_true_eq"]),
@@ -90,6 +93,7 @@ def buffers():
 def proof(words):
     out = [MARK, ""]
     emitted = set()
+    entries = set()
     for name, (start, end, extras) in BLOCKS.items():
         rules = ["quietTo", "runs_rules", "stepAt", "stepInst", "getX_set", "pc_set", "nzcv_set",
                  "mem_set", "getXSP_eq", "setXSP_eq", "getX_31", "BitVec.reduceAdd", "BitVec.reduceEq",
@@ -105,8 +109,9 @@ def proof(words):
             w = words[i-137]
             addr = f"0x{elf.ENTRY + 4*i:x}#64"
             if i == start:
-                if i not in emitted:
+                if i not in entries:
                     out.append(f"theorem entry{i} : pcAt {i} = {addr} := rfl")
+                    entries.add(i)
                 rules.append(f"entry{i}")
             if w in (0xd4000001, 0xf9420b61):
                 lemma = f"theorem word{i} : fetch loopEnv {addr} = some {w:#x} := rfl"
@@ -155,6 +160,22 @@ def proof(words):
     out.append("theorem slowDrop_proof : slowDrop := bridgeSlow chunkPath_proof")
     out.append("theorem firstWait_proof : firstWait := entryWait waitArgs_proof\n")
     out.extend(buffers())
+    out.extend(["", "theorem fixedAccess_proof : fixedAccess := by",
+                "  refine fun ep n fs ws s tr t start base h ↦ ?_",
+                "  have trail := trailInv _ t (projectPrefix ep n fs ws s tr t 0 start h).2",
+                "  have arena : t.getX 27#5 = 0x10000000#64 := (prefixBases_proof ep n fs ws s tr t h).2.trans base",
+                "  refine ⟨fun pc ↦ ?_, fun pc ↦ ?_, fun pc ↦ ?_⟩"])
+    for name in ("acceptIndex", "addIndex", "renderIndex"):
+        start, stop, _ = BLOCKS[name]
+        addr = elf.ENTRY + 4 * stop
+        out.extend([f"  · have ⟨_, _, idx⟩ := blockAt (start := {start}) (n := {stop-start}) trail pc",
+                    f"      (by decide +kernel) (by decide +kernel) {name}_proof",
+                    f"    have here : t.pc = {addr:#x}#64 := pc",
+                    "    refine ⟨fun i hi ↦ ⟨by omega, by omega⟩, ?_⟩",
+                    f"    simp only [step_eq, here, word{stop}, stepAt, stepInst, exec_ldrW, exec_strW,",
+                    "      spMisaligned_eq, BitVec.reduceEq, Bool.false_and, Bool.false_eq_true, ↓reduceIte,",
+                    "      getXSP_eq, arena, idx, loopEnv_allow]",
+                    "    refine ⟨_, rfl⟩"])
     out.append("")
     return "\n".join(out)
 

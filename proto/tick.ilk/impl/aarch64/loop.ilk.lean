@@ -111,7 +111,7 @@ def trapBlocks : List (Nat × Nat) :=
 
 def depth (p : BitVec 64) : Nat :=
   let i := (p.toNat - 0x4000e8) / 4
-  trapBlocks.foldl (fun n b => if b.1 < i ∧ i ≤ b.2 then i - b.1 else n) 0
+  ((287,288) :: trapBlocks).foldl (fun n b => if b.1 < i ∧ i ≤ b.2 then i - b.1 else n) 0
 
 def straight (p : BitVec 64) : Inst → Bool
   | .b imm => depth (p + (imm ++ 0#2).signExtend 64) == 0
@@ -1102,6 +1102,36 @@ theorem closeTickArgs_proof : closeTickArgs := by
     Bool.false_eq_true, atTrap, loopFlags, closeArgs, entry318, exec_orrShift,
     word318, exec_movz, word319, word320]
 
+
+theorem acceptIndex_proof : acceptIndex := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, entry229, exec_orrShift, word229,
+    exec_movz, word230, word231, word232]
+
+
+theorem addIndex_proof : addIndex := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, entry244, exec_orrShift, word244,
+    exec_movz, word245]
+
+theorem entry287 : pcAt 287 = 0x400564#64 := rfl
+
+theorem renderIndex_proof : renderIndex := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, entry287, exec_movz, word287]
+
 theorem entry191 : pcAt 191 = 0x4003e4#64 := rfl
 theorem word191 : instAt loopEnv 0x4003e4#64 = some (.orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) := rfl
 theorem word192 : instAt loopEnv 0x4003e8#64 = some (.adr 0x0#2 0x00107#19 0x01#5) := rfl
@@ -1298,3 +1328,33 @@ theorem kernelBuffers_proof : kernelBuffers := by
     have num : t.getX 8 = 57 := nr
     simp only [userBuffers, num]
     refine True.intro
+
+theorem fixedAccess_proof : fixedAccess := by
+  refine fun ep n fs ws s tr t start base h ↦ ?_
+  have trail := trailInv _ t (projectPrefix ep n fs ws s tr t 0 start h).2
+  have arena : t.getX 27#5 = 0x10000000#64 := (prefixBases_proof ep n fs ws s tr t h).2.trans base
+  refine ⟨fun pc ↦ ?_, fun pc ↦ ?_, fun pc ↦ ?_⟩
+  · have ⟨_, _, idx⟩ := blockAt (start := 229) (n := 4) trail pc
+      (by decide +kernel) (by decide +kernel) acceptIndex_proof
+    have here : t.pc = 0x40048c#64 := pc
+    refine ⟨fun i hi ↦ ⟨by omega, by omega⟩, ?_⟩
+    simp only [step_eq, here, word233, stepAt, stepInst, exec_ldrW, exec_strW,
+      spMisaligned_eq, BitVec.reduceEq, Bool.false_and, Bool.false_eq_true, ↓reduceIte,
+      getXSP_eq, arena, idx, loopEnv_allow]
+    refine ⟨_, rfl⟩
+  · have ⟨_, _, idx⟩ := blockAt (start := 244) (n := 2) trail pc
+      (by decide +kernel) (by decide +kernel) addIndex_proof
+    have here : t.pc = 0x4004c0#64 := pc
+    refine ⟨fun i hi ↦ ⟨by omega, by omega⟩, ?_⟩
+    simp only [step_eq, here, word246, stepAt, stepInst, exec_ldrW, exec_strW,
+      spMisaligned_eq, BitVec.reduceEq, Bool.false_and, Bool.false_eq_true, ↓reduceIte,
+      getXSP_eq, arena, idx, loopEnv_allow]
+    refine ⟨_, rfl⟩
+  · have ⟨_, _, idx⟩ := blockAt (start := 287) (n := 1) trail pc
+      (by decide +kernel) (by decide +kernel) renderIndex_proof
+    have here : t.pc = 0x400568#64 := pc
+    refine ⟨fun i hi ↦ ⟨by omega, by omega⟩, ?_⟩
+    simp only [step_eq, here, word288, stepAt, stepInst, exec_ldrW, exec_strW,
+      spMisaligned_eq, BitVec.reduceEq, Bool.false_and, Bool.false_eq_true, ↓reduceIte,
+      getXSP_eq, arena, idx, loopEnv_allow]
+    refine ⟨_, rfl⟩

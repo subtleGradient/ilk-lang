@@ -434,3 +434,23 @@ def closeClientArgs : Prop :=
 
 def closeTickArgs : Prop :=
   ∀ s : State, quietTo 2 (s.setPC (pcAt 318)) fun t => closeArgs t (s.getX 16#5)
+
+def acceptIndex : Prop :=
+  ∀ s : State, quietTo 4 (s.setPC (pcAt 229)) fun t => t.getX 9#5 = 294#64
+
+def addIndex : Prop :=
+  ∀ s : State, quietTo 2 (s.setPC (pcAt 244)) fun t => t.getX 9#5 = 310#64
+
+def renderIndex : Prop :=
+  ∀ s : State, quietTo 1 (s.setPC (pcAt 287)) fun t => t.getX 9#5 = 256#64
+
+def arenaWord (s : State) (store : Bool) (addr : Nat) : Prop :=
+  (∀ i, i < 4 → writable (addr + i)) ∧
+  ∃ u, IlkLean.A64.step loopEnv s = .ok (u, some ⟨store, BitVec.ofNat 64 addr, 4⟩)
+
+def fixedAccess : Prop :=
+  ∀ ep n fs ws s tr t, s.pc = pcAt 137 → s.getX 27 = 0x10000000 →
+    prefixRun ep n fs ws s tr t →
+    (t.pc = pcAt 233 → arenaWord t false 268436632) ∧
+    (t.pc = pcAt 246 → arenaWord t true 268436696) ∧
+    (t.pc = pcAt 288 → arenaWord t false 268436480)

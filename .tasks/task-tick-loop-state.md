@@ -36,3 +36,5 @@ Done when the subset and axiom gates check the induction and progress on the shi
   both branch successors and reconstructs the actual argument run before each trap. This checks raw registers
   even if `request` would classify a call as `other`; proving valid contents is separate. The
   [ELF check](../proto/tick.ilk/laws/loop_words.py) now pins the image end via the 594-word count.
+- `fixedAccess` on cake: every reachable flags load (233), ADD data store (246) and count load (288)
+  steps with the exact four-byte access at arena+1176, +1240 and +1024 respectively, each byte in bounds.
