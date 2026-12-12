@@ -1121,37 +1121,65 @@ def osShape (p : Nat) : Call → Prop
   | .clockGettime => p = 268436496
   | _ => True
 
+def sameModes (m n : Mem) : Prop :=
+  ∀ f, f < 43064 → slotMode n f = slotMode m f
+
+theorem modesByByte {s t : State}
+    (h : ∀ f, f < 43064 → ∀ i, i < 4 →
+      t.byteAt (268443648+16*f+i) = s.byteAt (268443648+16*f+i)) : sameModes s.mem t.mem := by
+  refine fun f hf ↦ ?_
+  have small : 268443648 + 16*f + 4 ≤ 2^64 := by omega
+  have e : t.wordAt (268443648+16*f) = s.wordAt (268443648+16*f) := by
+    have z : t.byteAt (268443648+16*f) = s.byteAt (268443648+16*f) := h f hf 0 (by omega)
+    simp only [State.wordAt, h f hf 3 (by omega), h f hf 2 (by omega), h f hf 1 (by omega), z]
+  simp only [wordAt_eq _ _ small] at e
+  refine congrArg BitVec.toNat e
+
 theorem sameMemory {s t : State} (e : t.mem = s.mem) : unchanged s t := by
   refine fun a _ ↦ ?_
   simp only [State.byteAt, e]
 
+def untouched (s t : State) : Prop := unchanged s t ∧ sameModes s.mem t.mem
+
+theorem idleMemory {s t : State} (e : t.mem = s.mem) : untouched s t := by
+  refine ⟨sameMemory e, fun f _ ↦ ?_⟩
+  simp only [e]
+
 theorem kernelOutside {s t : State} {n : Nat}
     (outside : ∀ i : BitVec 64, i.toNat < (s.getX 1).toNat ∨ (s.getX 1).toNat + n ≤ i.toNat →
       t.mem i = s.mem i)
-    (disjoint : ∀ a, constantByte a → a < (s.getX 1).toNat ∨ (s.getX 1).toNat + n ≤ a) :
-    unchanged s t := by
-  refine fun a ha ↦ ?_
-  have e := disjoint a ha
-  simp only [constantByte] at ha
-  have small : a < 2^64 := by omega
+    (disjoint : ∀ a, constantByte a → a < (s.getX 1).toNat ∨ (s.getX 1).toNat + n ≤ a)
+    (bounded : (s.getX 1).toNat + n ≤ 268443648) : untouched s t := by
+  refine ⟨fun a ha ↦ ?_, modesByByte (fun f hf i hi ↦ ?_)⟩
+  · have e := disjoint a ha
+    simp only [constantByte] at ha
+    have small : a < 2^64 := by omega
+    simp only [State.byteAt, small, ↓reduceIte]
+    refine outside _ ?_
+    simp only [BitVec.toNat_ofNat, Nat.mod_eq_of_lt small, e]
+  have small : 268443648 + 16*f + i < 2^64 := by omega
   simp only [State.byteAt, small, ↓reduceIte]
-  refine outside _ ?_
-  simp only [BitVec.toNat_ofNat, Nat.mod_eq_of_lt small, e]
+  refine outside _ (.inr ?_)
+  simp only [BitVec.toNat_ofNat, Nat.mod_eq_of_lt small]
+  omega
 
-theorem replySafe {s t : State} {fs ws ev} (shape : osShape (s.getX 1).toNat (request s))
-    (h : svc fs ws s ev t) : unchanged s t := by
+theorem replyUntouched {s t : State} {fs ws ev} (shape : osShape (s.getX 1).toNat (request s))
+    (h : svc fs ws s ev t) : untouched s t := by
   have k := h.2.2.1
   cases c : request s <;> cases r : ev.ret <;>
     simp only [kernelReply, c, r, kernelStep, osShape, Bool.and_eq_true, decide_eq_true_eq] at k shape <;> first
     | refine False.elim shape
     | refine False.elim k.2
     | refine False.elim (Bool.false_ne_true k.1)
-    | refine sameMemory k.2
-    | refine sameMemory k.2.2.2
-    | refine sameMemory k.2.2
-    | (refine kernelOutside k.2.2.2.1 ?_; refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
-    | (refine kernelOutside k.2.1 ?_; refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
-    | (refine kernelOutside k.2.2.1 ?_; refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
+    | refine idleMemory k.2
+    | refine idleMemory k.2.2.2
+    | refine idleMemory k.2.2
+    | (refine kernelOutside k.2.2.2.1 ?_ (by omega); refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
+    | (refine kernelOutside k.2.1 ?_ (by omega); refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
+    | (refine kernelOutside k.2.2.1 ?_ (by omega); refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
+
+theorem replySafe {s t : State} {fs ws ev} (shape : osShape (s.getX 1).toNat (request s))
+    (h : svc fs ws s ev t) : unchanged s t := (replyUntouched shape h).1
 
 theorem addData {t x : State} (w : Water t) (pc : t.pc = pcAt 252)
     (fd : t.getX 14 = x.getX 0#5) (arg : t.getX 2 = x.getX 0#5)
@@ -1347,7 +1375,8 @@ theorem externalRow {N : Nat → State → Prop} {s : State} {w : BitVec 32}
 
 def afterBL (s t : State) (j : Nat) : Prop :=
   unchanged s t ∧ t.pc = pcAt j ∧ t.getX 22#5 = s.getX 22#5 ∧
-    t.getX 23#5 = s.getX 23#5 ∧ t.getX 28#5 = s.getX 28#5
+    t.getX 23#5 = s.getX 23#5 ∧ t.getX 28#5 = s.getX 28#5 ∧
+    t.getX 24#5 = s.getX 24#5 ∧ t.getX 25#5 = s.getX 25#5 ∧ sameModes s.mem t.mem
 
 theorem parseReturn {s t : State} (pc : s.pc = pcAt 183) (sp : 269496320 ≤ s.sp.toNat)
     (lit : literals s) (client : (s.xn 28).toNat < 43064) (len : (s.xn 3).toNat ≤ 4096)
@@ -1359,9 +1388,11 @@ theorem parseReturn {s t : State} (pc : s.pc = pcAt 183) (sp : 269496320 ≤ s.s
   have ⟨k, log, ret⟩ := call
   have ⟨_, e, _, regs, fp, _⟩ := c.2 k t log ret
   refine ⟨fun a ha ↦ ?_, e, regs 22 (by omega) (by omega), regs 23 (by omega) (by omega),
-    regs 28 (by omega) (by omega)⟩
-  simp only [constantByte] at ha
-  refine fp.2.2 a (fun h ↦ ?_) (fun h ↦ ?_) <;> simp only [tick.parse.within] at h <;> omega
+    regs 28 (by omega) (by omega), regs 24 (by omega) (by omega), regs 25 (by omega) (by omega),
+    modesByByte (fun f hf i hi ↦ ?_)⟩
+  · simp only [constantByte] at ha
+    refine fp.2.2 a (fun h ↦ ?_) (fun h ↦ ?_) <;> simp only [tick.parse.within] at h <;> omega
+  · refine fp.2.2 _ (fun h ↦ ?_) (fun h ↦ ?_) <;> simp only [tick.parse.within] at h <;> omega
 
 theorem countReturn {s t : State} (pc : s.pc = pcAt 284) (sp : 269496320 ≤ s.sp.toNat)
     (tbl : (s.xn 0).toNat = 268443648) (out : (s.xn 1).toNat = 268436480)
@@ -1371,9 +1402,12 @@ theorem countReturn {s t : State} (pc : s.pc = pcAt 284) (sp : 269496320 ≤ s.s
   have ⟨k, log, ret⟩ := call
   have ⟨_, e, _, regs, fp, _⟩ := c.2 k t log ret
   refine ⟨fun a ha ↦ fp.2.2 a (fun h ↦ ?_), e, regs 22 (by omega) (by omega),
-    regs 23 (by omega) (by omega), regs 28 (by omega) (by omega)⟩
-  simp only [constantByte, tick.slots.within] at ha h
-  omega
+    regs 23 (by omega) (by omega), regs 28 (by omega) (by omega), regs 24 (by omega) (by omega),
+    regs 25 (by omega) (by omega), modesByByte (fun f hf i hi ↦ fp.2.2 _ (fun h ↦ ?_))⟩
+  · simp only [constantByte, tick.slots.within] at ha h
+    omega
+  · simp only [tick.slots.within] at h
+    omega
 
 theorem renderReturn {s t : State} (pc : s.pc = pcAt 289) (sp : 269496320 ≤ s.sp.toNat)
     (lit : literals s) (dest : (s.xn 0).toNat = 268436544) (call : boundary s t 0x9400006f) :
@@ -1383,9 +1417,12 @@ theorem renderReturn {s t : State} (pc : s.pc = pcAt 289) (sp : 269496320 ≤ s.
   have ⟨k, log, ret⟩ := call
   have ⟨_, e, _, regs, fp, _⟩ := c.2 k t log ret
   refine ⟨fun a ha ↦ fp.2.2 a (fun h ↦ ?_), e, regs 22 (by omega) (by omega),
-    regs 23 (by omega) (by omega), regs 28 (by omega) (by omega)⟩
-  simp only [constantByte, tick.render.within] at ha h
-  omega
+    regs 23 (by omega) (by omega), regs 28 (by omega) (by omega), regs 24 (by omega) (by omega),
+    regs 25 (by omega) (by omega), modesByByte (fun f hf i hi ↦ fp.2.2 _ (fun h ↦ ?_))⟩
+  · simp only [constantByte, tick.render.within] at ha h
+    omega
+  · simp only [tick.render.within] at h
+    omega
 
 def covers (N : Nat → State → Prop) (lo hi : Nat) : Prop :=
   ∀ i, lo ≤ i → i < hi → Row N i
@@ -1470,6 +1507,531 @@ theorem startIndex {N : Nat → State → Prop} (rows : covers N 137 324)
   have w : Water s := by simp only [Water, start, z]; refine ⟨by decide +kernel, True.intro⟩
   refine throughPrefix rows shape ep n fs ws s tr t 0 start
     ⟨⟨table, arena, sp, lit, w, trailInv 0 s start⟩, 137, by decide +kernel, start, init s⟩ h
+
+theorem snocOpen (ev : IlkLean.Linux.Step) : ∀ (h : Trace) fs,
+    openAfter fs (h ++ [ev]) = stepOpen (openAfter fs h) ev
+  | [], _ => rfl
+  | _ :: h, _ => snocOpen ev h _
+
+theorem snocHistory (ev : IlkLean.Linux.Step) (f : Nat) : ∀ h : Trace,
+    afterAccept f (h ++ [ev]) =
+      if ev.acceptedAs f then some [] else (afterAccept f h).map (fun xs => xs ++ [ev])
+  | [] => by cases e : ev.acceptedAs f <;> simp only [afterAccept, List.nil_append, e, ↓reduceIte] <;> refine rfl
+  | x :: xs => by
+    have ih := snocHistory ev f xs
+    cases a : afterAccept f xs <;> cases b : ev.acceptedAs f <;> cases c : x.acceptedAs f <;>
+      simp only [List.cons_append, afterAccept, ih, a, b, c, ↓reduceIte, Option.map] <;> refine rfl
+
+theorem snocConn (ev : IlkLean.Linux.Step) (f : Nat) (h : Trace) :
+    isConn (h ++ [ev]) f = (ev.acceptedAs f || (isConn h f && !ev.closes f)) := by
+  cases a : afterAccept f h <;> cases b : ev.acceptedAs f <;>
+    simp only [isConn, snocHistory, a, b, ↓reduceIte, Option.map, List.any_append,
+      List.any_cons, List.any_nil, Bool.or_false, Bool.not_or, Bool.false_or, Bool.true_or, Bool.false_and,
+      Bool.false_eq_true, Bool.not_false]
+
+-- Constructive Nat-specific erase facts: the generic filter/erase bridge
+-- in Lean 4.34 uses classical decidability.
+theorem selfNat (x : Nat) : (x == x) = true := decide_eq_true (Eq.refl x)
+
+theorem neqBool {f g : Nat} (ne : f ≠ g) : (f == g) = false := by
+  cases e : f == g
+  · refine rfl
+  · refine False.elim (ne (eq_of_beq e))
+
+theorem eraseOther {g f : Nat} (ne : g ≠ f) : ∀ xs : List Nat, g ∈ xs.erase f ↔ g ∈ xs
+  | [] => Iff.rfl
+  | x :: xs => by
+    refine (Decidable.em (x = f)).elim (fun e ↦ ?_) (fun h ↦ ?_)
+    · cases e
+      simp only [List.erase_cons, selfNat, ↓reduceIte, List.mem_cons, ne, false_or]
+    · simp only [List.erase_cons, neqBool h, Bool.false_eq_true, ↓reduceIte, List.mem_cons, eraseOther ne xs]
+
+theorem eraseSize (f : Nat) : ∀ xs : List Nat, f ∈ xs → (xs.erase f).length + 1 = xs.length
+  | [], h => nomatch h
+  | x :: xs, mem => by
+    refine (Decidable.em (x = f)).elim (fun e ↦ ?_) (fun h ↦ ?_)
+    · cases e
+      simp only [List.erase_cons, selfNat, ↓reduceIte, List.length_cons]
+    · have tail := (List.mem_cons.mp mem).resolve_left (Ne.symm h)
+      simp only [List.erase_cons, neqBool h, Bool.false_eq_true, ↓reduceIte, List.length_cons, eraseSize f xs tail]
+
+theorem absentErase (f : Nat) : ∀ {fs : List Nat}, fs.Nodup → f ∉ fs.erase f
+  | [], _ => fun h ↦ nomatch h
+  | x :: xs, nd => by
+    have ⟨out, rest⟩ := List.nodup_cons.mp nd
+    refine (Decidable.em (x = f)).elim (fun e ↦ ?_) (fun h ↦ ?_)
+    · cases e
+      simp only [List.erase_cons, selfNat, ↓reduceIte]
+      refine out
+    · simp only [List.erase_cons, neqBool h, Bool.false_eq_true, ↓reduceIte, List.mem_cons]
+      refine fun a ↦ a.elim (Ne.symm h) (absentErase f rest)
+
+theorem filteredErase (p : Nat → Bool) (f : Nat) : ∀ xs : List Nat, xs.Nodup →
+    (xs.filter p).erase f = (xs.erase f).filter p
+  | [], _ => rfl
+  | x :: xs, nd => by
+    have ⟨out, rest⟩ := List.nodup_cons.mp nd
+    refine (Decidable.em (x = f)).elim (fun e ↦ ?_) (fun h ↦ ?_)
+    · cases e
+      cases a : p f <;> simp only [List.erase_cons, selfNat, ↓reduceIte, List.filter_cons, a, Bool.false_eq_true]
+      refine List.erase_of_not_mem (fun mem ↦ out (List.mem_filter.mp mem).1)
+    · cases a : p x <;> simp only [List.erase_cons, neqBool h, Bool.false_eq_true, ↓reduceIte,
+        List.filter_cons, a, filteredErase p f xs rest]
+
+def soundFD (fs : List Nat) (h : Trace) : Prop :=
+  fs.Nodup ∧ ∀ f, isConn h f = true → f ∈ fs
+
+theorem nextFD {fs h} (ok : soundFD fs h) (ev : IlkLean.Linux.Step)
+    (k : kernelStep fs ev = true) :
+    soundFD (stepOpen fs ev) (h ++ [ev]) ∧
+    (stepOpen fs ev).filter (isConn (h ++ [ev])) = stepOpen (fs.filter (isConn h)) ev := by
+  have ⟨nd, sub⟩ := ok
+  have idle : stepOpen fs ev = fs → stepOpen (fs.filter (isConn h)) ev = fs.filter (isConn h) →
+      (∀ f, ev.acceptedAs f = false) → (∀ f, ev.closes f = false) →
+      soundFD (stepOpen fs ev) (h ++ [ev]) ∧
+      (stepOpen fs ev).filter (isConn (h ++ [ev])) = stepOpen (fs.filter (isConn h)) ev := by
+    refine fun a b c d ↦ ?_
+    have eq : isConn (h ++ [ev]) = isConn h := by
+      refine funext fun f ↦ ?_
+      simp only [snocConn, c, d, Bool.not_false, Bool.and_true, Bool.false_or]
+    simp only [soundFD, a, b, eq]
+    refine ⟨⟨nd, sub⟩, True.intro⟩
+  have shut : ∀ f r, ev = ⟨.close f,r⟩ →
+      soundFD (stepOpen fs ev) (h ++ [ev]) ∧
+      (stepOpen fs ev).filter (isConn (h ++ [ev])) = stepOpen (fs.filter (isConn h)) ev := by
+    refine fun f r eq ↦ ?_
+    cases eq
+    simp only [stepOpen, filteredErase _ f fs nd]
+    refine ⟨⟨nd.erase f, fun g live ↦ ?_⟩, List.filter_congr (fun g mem ↦ ?_)⟩
+    · simp only [snocConn, Step.acceptedAs, Step.closes, Bool.false_or, Bool.and_eq_true,
+        Bool.not_eq_true'] at live
+      have ne : g ≠ f := by
+        refine fun e ↦ ?_
+        cases e
+        refine Bool.false_ne_true (live.2.symm.trans (selfNat _))
+      refine (eraseOther ne fs).mpr (sub g live.1)
+    · have ne : f ≠ g := fun e ↦ absentErase f nd (e.symm ▸ mem)
+      simp only [snocConn, Step.acceptedAs, Step.closes, neqBool ne,
+        Bool.not_false, Bool.and_true, Bool.false_or]
+  have fresh : ∀ l f, ev = ⟨.accept4 l,.ok f⟩ →
+      soundFD (stepOpen fs ev) (h ++ [ev]) ∧
+      (stepOpen fs ev).filter (isConn (h ++ [ev])) = stepOpen (fs.filter (isConn h)) ev := by
+    refine fun l f eq ↦ ?_
+    cases eq
+    have new : f ∉ fs := fun mem ↦ Bool.false_ne_true (by
+      simp only [kernelStep, List.contains_iff_mem.mpr mem, Bool.not_true] at k; refine k)
+    simp only [stepOpen, List.filter_cons, snocConn, Step.acceptedAs, Step.closes,
+      selfNat, Bool.true_or, ↓reduceIte]
+    refine ⟨⟨List.nodup_cons.mpr ⟨new, nd⟩, fun g live ↦ ?_⟩, congrArg (List.cons f) (List.filter_congr ?_)⟩
+    · simp only [snocConn, Step.acceptedAs, Step.closes, Bool.or_eq_true, beq_iff_eq,
+        Bool.not_false, Bool.and_true] at live
+      refine List.mem_cons.mpr (live.elim (fun e ↦ .inl e.symm) (fun a ↦ .inr (sub g a)))
+    · refine fun g mem ↦ ?_
+      have ne : f ≠ g := fun e ↦ new (e.symm ▸ mem)
+      simp only [snocConn, Step.acceptedAs, Step.closes, neqBool ne,
+        Bool.not_false, Bool.and_true, Bool.false_or]
+  cases ev with
+  | mk c r =>
+    cases c <;> cases r <;> first
+      | refine idle rfl rfl (fun _ ↦ rfl) (fun _ ↦ rfl)
+      | refine shut _ _ rfl
+      | refine fresh _ _ rfl
+
+theorem runFD : ∀ tr fs h, soundFD fs h → kernelOk fs tr = true →
+    soundFD (openAfter fs tr) (h ++ tr)
+  | [], _, _, ok, _ => by simp only [List.append_nil, openAfter]; refine ok
+  | ev :: rest, fs, h, ok, k => by
+    have ⟨a,b⟩ := Bool.and_eq_true_iff.mp k
+    have next := runFD rest _ _ (nextFD ok ev a).1 b
+    simp only [List.append_assoc, List.singleton_append] at next
+    refine next
+
+theorem generations_proof : generations := by
+  refine fun ls ep tm h f nd k ↦ ?_
+  have ok := runFD h _ [] ⟨nd, fun _ bad ↦ False.elim (Bool.false_ne_true bad)⟩ k
+  have add := nextFD ok
+  refine ⟨ok.1.sublist List.filter_sublist, ⟨fun mem ↦ (List.mem_filter.mp mem).2,
+    fun live ↦ List.mem_filter.mpr ⟨ok.2 f live, live⟩⟩, fun l new ↦ ?_, fun r ↦ ?_⟩
+  · have fresh : kernelStep (openAfter (ls ++ [ep, tm]) h) ⟨.accept4 l,.ok f⟩ = true := by
+      cases e : (openAfter (ls ++ [ep, tm]) h).contains f
+      · simp only [kernelStep, e, Bool.not_false]
+      · refine False.elim (new (List.contains_iff_mem.mp e))
+    simp only [clients, snocOpen, snocHistory, Step.acceptedAs, selfNat, ↓reduceIte]
+    refine ⟨(add _ fresh).2, True.intro⟩
+  · simp only [clients, snocOpen, stepOpen, filteredErase _ f _ ok.1]
+    refine List.filter_congr (fun g mem ↦ ?_)
+    have ne : f ≠ g := fun e ↦ absentErase f ok.1 (e.symm ▸ mem)
+    simp only [snocConn, Step.acceptedAs, Step.closes, neqBool ne,
+      Bool.not_false, Bool.and_true, Bool.false_or]
+
+theorem keepSettled {m n x cs} (b : settled m x cs) (eq : sameModes m n) : settled n x cs := by
+  refine ⟨b.1, b.2.1, b.2.2.1, fun f hf ↦ ?_⟩
+  simp only [eq f hf]
+  refine b.2.2.2 f hf
+
+theorem keepAdmitting {m n x cs f} (b : admitting m x cs f) (eq : sameModes m n) :
+    admitting n x cs f := by
+  have ⟨old, e, h, a⟩ := b
+  refine ⟨old, e, h, keepSettled a eq⟩
+
+theorem offModes {m : Mem} {p : BitVec 64} {w : BitVec 32}
+    (apart : ∀ f, f < 43064 → 268443648 + 16*f + 4 ≤ p.toNat ∨ p.toNat + 4 ≤ 268443648 + 16*f)
+    (small : p.toNat + 4 ≤ 2^64) : sameModes m (write32 m p w) := by
+  refine fun f hf ↦ congrArg BitVec.toNat (read32_write32_off m p w _ small (by omega) (apart f hf))
+
+theorem updateMode {m : Mem} {p : BitVec 64} {w : BitVec 32} {f : Nat}
+    (hf : f < 43064) (addr : p.toNat = 268443648 + 16*f) :
+    slotMode (write32 m p w) f = w.toNat ∧
+    ∀ g, g < 43064 → g ≠ f → slotMode (write32 m p w) g = slotMode m g := by
+  refine ⟨congrArg BitVec.toNat (read32_write32_at m p w _ addr), fun g hg ne ↦
+    congrArg BitVec.toNat (read32_write32_off m p w _ (by omega) (by omega) (by omega))⟩
+
+theorem install {m x cs f} {p : BitVec 64} (b : admitting m x cs f) (room : x < 43000)
+    (addr : p.toNat = 268443648 + 16*f) :
+    settled (write32 m p 1) (x+1) cs := by
+  have ⟨old, e, hf, size, _, bounded, slots⟩ := b
+  cases e
+  have ⟨hit, miss⟩ := updateMode (m := m) (w := 1) hf addr
+  refine ⟨congrArg Nat.succ size, room, fun g mem ↦ ?_, fun g hg ↦ ?_⟩
+  · refine (List.mem_cons.mp mem).elim (fun eq ↦ eq.symm ▸ hf) (bounded g)
+  · refine (Decidable.em (g = f)).elim (fun eq ↦ ?_) (fun ne ↦ ?_)
+    · cases eq
+      refine ⟨fun _ ↦ .inl hit, fun no ↦ False.elim (no List.mem_cons_self)⟩
+    · simp only [miss g hg ne, List.mem_cons, ne, false_or]
+      refine slots g hg
+
+theorem markServing {m x cs f} {p : BitVec 64} (b : settled m x cs) (mem : f ∈ cs)
+    (addr : p.toNat = 268443648 + 16*f) : settled (write32 m p 2) x cs := by
+  have ⟨hit, miss⟩ := updateMode (m := m) (w := 2) (b.2.2.1 _ mem) addr
+  refine ⟨b.1, b.2.1, b.2.2.1, fun g hg ↦ ?_⟩
+  refine (Decidable.em (g = f)).elim (fun eq ↦ ?_) (fun ne ↦ ?_)
+  · cases eq
+    refine ⟨fun _ ↦ .inr hit, fun no ↦ False.elim (no mem)⟩
+  · simp only [miss g hg ne]
+    refine b.2.2.2 g hg
+
+theorem releaseSlot {m x cs f} {p : BitVec 64} (b : retiring m x cs f)
+    (addr : p.toNat = 268443648 + 16*f) :
+    0 < x ∧ x ≤ 43000 ∧ settled (write32 m p 0) (x-1) cs := by
+  have ⟨old, nd, mem, e, size, cap, bounded, slots⟩ := b
+  cases e
+  have ⟨hit, miss⟩ := updateMode (m := m) (w := 0) (bounded _ mem) addr
+  have pos := eraseSize f old mem
+  refine ⟨by omega, cap, by omega, by omega,
+    fun g h ↦ bounded g (List.mem_of_mem_erase h), fun g hg ↦ ?_⟩
+  refine (Decidable.em (g = f)).elim (fun eq ↦ ?_) (fun ne ↦ ?_)
+  · cases eq
+    refine ⟨fun h ↦ False.elim (absentErase _ nd h), fun _ ↦ hit⟩
+  · simp only [miss g hg ne, eraseOther ne]
+    refine slots g hg
+
+theorem modeTransitions_proof : modeTransitions := by
+  refine fun _ _ _ _ _ a ↦ ⟨fun b h ↦ install b h a, fun b h ↦ markServing b h a,
+    fun b ↦ releaseSlot b a⟩
+
+theorem capAt {i s cs} (b : balance i s cs) :
+    (s.getX 24#5).toNat ≤ 43000 ∧ cs.length ≤ 43001 := by
+  have add : ∀ f, admitting s.mem (s.getX 24#5).toNat cs f →
+      (s.getX 24#5).toNat ≤ 43000 ∧ cs.length ≤ 43001 := by
+    refine fun f h ↦ ?_
+    have ⟨old, e, _, size, cap, _⟩ := h
+    simp only [e, List.length_cons]
+    refine ⟨cap, by omega⟩
+  have del : ∀ f, retiring s.mem (s.getX 24#5).toNat cs f →
+      (s.getX 24#5).toNat ≤ 43000 ∧ cs.length ≤ 43001 := by
+    refine fun f h ↦ ?_
+    have ⟨old, _, mem, e, size, cap, _⟩ := h
+    have k := eraseSize f old mem
+    cases e
+    refine ⟨cap, by omega⟩
+  simp only [balance] at b
+  split at b
+  · refine b.elim (fun h ↦ ⟨h.2.2.1, by have a := h.2.1; have c := h.2.2.1; omega⟩) (fun h ↦ add _ h.2)
+  split at b
+  · refine add _ b
+  split at b
+  · refine add _ b
+  split at b
+  · simp only [settled] at b; refine ⟨by omega, by omega⟩
+  split at b
+  · refine del _ b
+  split at b
+  · refine del _ b
+  split at b <;> simp only [settled, clearing] at b <;> refine ⟨by omega, by omega⟩
+
+theorem smallResult (f : Nat) (hf : f < 43064) :
+    0 ≤ ((resultX (.ok f)).setWidth 32).toInt ∧ (resultX (.ok f)).toNat = f := by
+  have sign := toInt_cases32 ((resultX (.ok f)).setWidth 32)
+  have eq : ((resultX (.ok f)).setWidth 32).toNat = f := by
+    simp only [resultX, BitVec.toNat_setWidth, BitVec.toNat_ofNat]; omega
+  refine ⟨by omega, ?_⟩
+  simp only [resultX, BitVec.toNat_ofNat]; omega
+
+theorem acceptLive {s t : State} {fs ws ev cs} (os : svc fs ws s ev t)
+    (tag : (s.getX 8).toNat = 242) (shape : osShape (s.getX 1).toNat (request s))
+    (b : settled s.mem (s.getX 24#5).toNat cs) :
+    accepted t.mem (t.getX 24#5).toNat (stepOpen cs ev) (t.getX 0#5) := by
+  have call : request s = .accept4 (s.getX 0).toNat := by
+    simp only [request, tag] at shape
+    simp only [request, tag]
+    split at shape <;> first | (simp only [‹_ ∧ _ ∧ _›, and_true, ↓reduceIte]) | refine False.elim shape
+  have k := os.2.2.1
+  have x0 : t.getX 0#5 = resultX ev.ret := (congrArg (fun u : State => u.getX 0#5) os.2.2.2).trans rfl
+  have old := keepSettled b (replyUntouched shape os).2
+  simp only [accepted, svcRegs os 24#5 (by decide +kernel), x0, stepOpen, os.2.1, call]
+  cases r : ev.ret <;> simp only [kernelReply, call, r, kernelStep] at k
+  · have ⟨sign,eq⟩ := smallResult _ k.2.1
+    refine .inr ⟨sign, cs, congrArg (fun f ↦ f :: cs) eq.symm, eq.symm ▸ k.2.1, old⟩
+  · cases k.1
+  · cases k.1
+  · cases k.1
+  · refine .inl ⟨?_, old⟩
+    have z := errnoBound _ 0 k.2.1 k.2.2.1
+    refine Int.lt_of_not_ge fun h ↦ ?_
+    have small := z h
+    simp only [resultX, BitVec.toNat_neg, BitVec.toNat_ofNat] at small
+    omega
+
+theorem idleFD {s t : State} {fs ws ev} (os : svc fs ws s ev t)
+    (tag : (s.getX 8).toNat = 22 ∨ (s.getX 8).toNat = 63 ∨ (s.getX 8).toNat = 206 ∨
+      (s.getX 8).toNat = 113 ∨ (s.getX 8).toNat = 21) (cs : List Nat) : stepOpen cs ev = cs := by
+  have c := os.2.1
+  refine tag.elim (fun e ↦ ?_) (fun tag ↦ ?_)
+  · simp only [request,e] at c; split at c <;> simp only [stepOpen,c]
+  refine tag.elim (fun e ↦ ?_) (fun tag ↦ ?_)
+  · simp only [stepOpen,c,request,e]
+  refine tag.elim (fun e ↦ ?_) (fun tag ↦ ?_)
+  · simp only [request,e] at c; split at c <;> simp only [stepOpen,c]
+  refine tag.elim (fun e ↦ ?_) (fun e ↦ ?_) <;> simp only [request,e] at c <;> split at c <;> simp only [stepOpen,c]
+
+theorem decLive (x : BitVec 64) (lo : 0 < x.toNat) (hi : x.toNat ≤ 43000) :
+    (((addWithCarry (x.setWidth 32) 0xfffffffe#32 true).1).setWidth 64).toNat = x.toNat - 1 := by
+  have neg : 0xfffffffe#32 = ~~~1#32 := rfl
+  simp only [neg]
+  simp only [addWithCarry_sub32, BitVec.toNat_setWidth, BitVec.toNat_sub, BitVec.reduceToNat]
+  omega
+
+def BookStep (B : List Nat → Nat → State → Prop) (cs : List Nat) (s : State) : Prop :=
+  (∀ t, internalStep s t → Located (B cs) t) ∧
+  (∀ fs ws ev t, svc fs ws s ev t → Located (B (stepOpen cs ev)) t)
+
+theorem bookCPU {B cs s} {w : BitVec 32} {i : Inst}
+    (f : fetch loopEnv (State.pc s) = some w) (d : decode w = i)
+    (no : (w == 0xd4000001 || externalWord w) = false)
+    (next : ∀ t a, exec i s = .ok (t,a) → Located (B cs) t) : BookStep B cs s := by
+  refine ⟨fun t h ↦ ?_, fun _ _ _ _ os ↦ ?_⟩
+  · cases h with
+    | inl cpu =>
+      have ⟨a, st⟩ := cpu
+      have ⟨v,hv,he⟩ := step_ok st
+      have e := Option.some.inj (hv.symm.trans f)
+      simp only [e,d] at he
+      refine next _ _ he
+    | inr ext =>
+      have ⟨v,hv,b⟩ := ext
+      have e := Option.some.inj (f.symm.trans hv)
+      cases e
+      simp only [boundary] at b
+      split at b <;> first | cases no | cases b
+  · have e := Option.some.inj (f.symm.trans os.1)
+    cases e
+    cases no
+
+theorem bookSvc {B cs s} (f : atTrap s)
+    (next : ∀ fs ws ev t, svc fs ws s ev t → Located (B (stepOpen cs ev)) t) : BookStep B cs s := by
+  refine ⟨fun t h ↦ ?_, next⟩
+  cases h with
+  | inl cpu =>
+    have ⟨_,st⟩ := cpu
+    simp only [IlkLean.A64.step, show fetch loopEnv s.pc = some 0xd4000001 from f] at st
+    cases st
+  | inr ext =>
+    have ⟨_,hv,b⟩ := ext
+    have e := Option.some.inj (hv.symm.trans f)
+    cases e
+    cases b
+
+theorem bookBL {B cs s} {w : BitVec 32} (f : fetch loopEnv (State.pc s) = some w)
+    (d : decode w = .unsupported w) (ne : w ≠ 0xd4000001)
+    (next : ∀ t, boundary s t w → Located (B cs) t) : BookStep B cs s := by
+  refine ⟨fun t h ↦ ?_, fun _ _ _ _ os ↦ absurd (Option.some.inj (f.symm.trans os.1)) ne⟩
+  cases h with
+  | inl cpu =>
+    have ⟨_,st⟩ := cpu
+    simp only [IlkLean.A64.step, f, d, exec] at st
+    cases st
+  | inr ext =>
+    have ⟨_,hv,b⟩ := ext
+    have e := Option.some.inj (hv.symm.trans f)
+    cases e
+    refine next t b
+
+theorem emptyRead {m x cs f} {p : BitVec 64} (b : settled m x cs)
+    (small : f < 43064) (addr : p.toNat = 268443648 + 16*f) (no : f ∉ cs) :
+    ((read32 m p).setWidth 64).setWidth 32 = 0#32 := by
+  have z := (b.2.2.2 f small).2 no
+  simp only [slotMode, ← eq_ofNat_of_toNat addr] at z
+  have e : read32 m p = 0#32 := BitVec.eq_of_toNat_eq z
+  simp only [e]; refine rfl
+
+theorem memberByGuard {f : Nat} {cs : List Nat} {P : Prop}
+    (h : f ∉ cs → P) (no : ¬P) : f ∈ cs :=
+  (Decidable.em (f ∈ cs)).elim (fun a ↦ a) (fun a ↦ False.elim (no (h a)))
+
+theorem admitBranch {m x cs r flags}
+    (b : accepted m x cs r)
+    (eq : (conditionHolds 11#4 flags = true) = ((r.setWidth 32).toInt < 0)) :
+    (conditionHolds 11#4 flags = true → settled m x cs) ∧
+    (¬ conditionHolds 11#4 flags = true → admitting m x cs r.toNat) := by
+  simp only [eq]
+  cases b with
+  | inl h => refine ⟨fun _ ↦ h.2, fun n ↦ False.elim (n h.1)⟩
+  | inr h => refine ⟨fun lt ↦ False.elim (Int.not_lt_of_ge h.1 lt), fun _ ↦ h.2⟩
+
+def Census (N : Nat → State → Prop) (B : List Nat → Nat → State → Prop) (i : Nat) : Prop :=
+  ∀ s cs, s.pc = pcAt i → contextAt s → N i s → cs.Nodup → B cs i s → BookStep B cs s
+
+def interval (P : Nat → Prop) (lo hi : Nat) : Prop := ∀ i, lo ≤ i → i < hi → P i
+
+theorem unitInterval {P : Nat → Prop} {i : Nat} (h : P i) : interval P i (i+1) := by
+  refine fun j a b ↦ ?_
+  have e : j = i := by omega
+  cases e
+  refine h
+
+theorem unionInterval {P : Nat → Prop} {i j k : Nat} (l : interval P i j) (r : interval P j k) :
+    interval P i k := fun m lo hi ↦
+  (Decidable.em (m < j)).elim (fun a ↦ l _ lo a) (fun a ↦ r _ (by omega) hi)
+
+theorem walkBook {N B} (rows : covers N 137 324) (shape : ∀ s, shapeAt s)
+    (steps : interval (Census N B) 137 324)
+    (account : ∀ cs i s, B cs i s → balance i s cs)
+    (ls : List Nat) (ep tm : Nat) :
+    ∀ n ws s tr t j h, reachablePC j s → Active N s →
+      soundFD (openAfter (ls ++ [ep,tm]) h) h → Located (B (clients ls ep tm h)) s →
+      prefixRun ep n (openAfter (ls ++ [ep,tm]) h) ws s tr t →
+      Located (B (clients ls ep tm (h ++ tr))) t ∧
+      ∀ k, (clients ls ep tm (h ++ tr.take k)).length ≤ 43001
+  | 0, _, s, tr, t, _, h, _, _, _, loc, run' => by
+    have ⟨e, r⟩ := run'
+    cases e
+    cases r
+    have ⟨i, _, _, a⟩ := loc
+    simp only [List.take_nil, List.append_nil]
+    refine ⟨loc, fun _ ↦ (capAt (account _ _ _ a)).2⟩
+  | n+1, ws, s, tr, t, j, h, reach, active, sound, loc, run' => by
+    have ⟨i, range, pc, b⟩ := loc
+    have nd : (clients ls ep tm h).Nodup := sound.1.sublist List.filter_sublist
+    have ⟨inner, outer⟩ := steps i range.1 range.2 s _ pc active.1 (locate active.2 pc range.2) nd b
+    have ⟨u, move⟩ := run'
+    have advance : ∀ events, prefixRun ep 1 (openAfter (ls ++ [ep,tm]) h) ws s events u →
+        reachablePC (j+1) u ∧ Active N u := by
+      refine fun events one ↦ ⟨(projectPrefix ep 1 _ _ _ _ _ j reach one).2,
+        (throughPrefix rows shape ep 1 _ _ _ _ _ j reach active one).2⟩
+    cases move with
+    | inl cpu =>
+      have ⟨r,a⟩ := advance [] ⟨u, .inl ⟨cpu.1, rfl, rfl⟩⟩
+      refine walkBook rows shape steps account ls ep tm n ws u tr t _ h r a sound (inner _ cpu.1) cpu.2
+    | inr os =>
+      have ⟨ev, tail, eq, svc', rest⟩ := os
+      cases eq
+      have ⟨r,a⟩ := advance [ev] ⟨u, .inr ⟨ev, [], rfl, svc', rfl, rfl⟩⟩
+      have k := (trapReturn_proof _ _ _ _ _ svc').2.1
+      have ⟨ok,update⟩ := nextFD sound ev k
+      have atNext : Located (B (clients ls ep tm (h ++ [ev]))) u := by
+        simp only [clients, snocOpen, update]
+        refine outer _ _ _ _ svc'
+      have ⟨final, bound⟩ := walkBook rows shape steps account ls ep tm n (watchAfter ep ws ev) u tail t _
+        (h ++ [ev]) r a (by simp only [snocOpen]; refine ok) atNext (by simp only [snocOpen]; refine rest)
+      simp only [List.append_assoc, List.singleton_append] at final bound
+      refine ⟨final, fun k' ↦ ?_⟩
+      cases k' with
+      | zero =>
+        simp only [List.take_zero, List.append_nil]
+        refine (capAt (account _ _ _ b)).2
+      | succ l => refine bound l
+
+def below (cs : List Nat) (n : Nat) : Prop := ∀ f, f ∈ cs → f < n
+
+def exceptFD (cs : List Nat) (n r : Nat) : Prop :=
+  ∀ f, f ∈ cs → f < n ∨ f = r
+
+theorem acceptedUpper {s t : State} {fs ws ev cs} (os : svc fs ws s ev t)
+    (top : below cs (s.getX 25#5).toNat) :
+    exceptFD (stepOpen cs ev) (t.getX 25#5).toNat (t.getX 0#5).toNat := by
+  have x0 : t.getX 0#5 = resultX ev.ret := (congrArg (fun u : State => u.getX 0#5) os.2.2.2).trans rfl
+  have k := os.2.2.1
+  simp only [exceptFD, svcRegs os 25#5 (by decide +kernel), x0, stepOpen, os.2.1]
+  refine fun f ↦ ?_
+  cases c : request s <;> cases r : ev.ret <;> first
+    | refine fun mem ↦ .inl (top _ mem)
+    | refine fun mem ↦ .inl (top _ (List.mem_of_mem_erase mem))
+    | (simp only [kernelReply, c, r] at k
+       refine fun mem ↦ (List.mem_cons.mp mem).elim
+         (fun eq ↦ .inr (eq.trans (smallResult _ k.2.1).2.symm)) (fun m ↦ .inl (top f m)))
+
+theorem refusedUpper {cs n x m} {r : BitVec 64}
+    (top : exceptFD cs n r.toNat) (b : accepted m x cs r)
+    (neg : (r.setWidth 32).toInt < 0) : below cs n := by
+  refine fun f mem ↦ (top f mem).elim (fun lt ↦ lt) (fun e ↦ ?_)
+  have small : r.toNat < 43064 := by
+    cases b with
+    | inl h => refine e ▸ h.2.2.2.1 f mem
+    | inr h => refine False.elim (Int.not_lt_of_ge h.1 neg)
+  have sign := (smallResult _ small).1
+  have eq : resultX (.ok r.toNat) = r := (eq_ofNat_of_toNat (x := r) rfl).symm
+  simp only [eq] at sign
+  omega
+
+theorem raised {cs n r k} (top : exceptFD cs n r) (le : n ≤ k) (lt : r < k) : below cs k := by
+  refine fun f mem ↦ ?_
+  have h := top f mem
+  omega
+
+theorem sizeOfSelected (p : Nat → Bool) : ∀ n (xs : List Nat), xs.Nodup →
+    (∀ f, f ∈ xs ↔ f < n ∧ p f = true) →
+    xs.length = ((List.range n).filter p).length
+  | 0, [], _, _ => rfl
+  | 0, x :: _, _, mem => False.elim (Nat.not_lt_zero x ((mem x).mp List.mem_cons_self).1)
+  | n+1, xs, nd, mem => by
+    simp only [List.range_succ, List.filter_append, List.length_append, List.filter_cons, List.filter_nil]
+    cases e : p n with
+    | false =>
+      have less : ∀ f, f ∈ xs ↔ f < n ∧ p f = true := by
+        refine fun f ↦ ⟨fun h ↦ ?_, fun h ↦ (mem _).mpr ⟨by omega, h.2⟩⟩
+        have ⟨lt, yes⟩ := (mem _).mp h
+        have ne : f ≠ n := fun eq ↦ Bool.false_ne_true (e.symm.trans (eq ▸ yes))
+        refine ⟨by omega, yes⟩
+      simp only [Bool.false_eq_true, ↓reduceIte, List.length_nil, Nat.add_zero]
+      refine sizeOfSelected p n xs nd less
+    | true =>
+      have less : ∀ f, f ∈ xs.erase n ↔ f < n ∧ p f = true := by
+        refine fun f ↦ (Decidable.em (f = n)).elim (fun eq ↦ ?_) (fun ne ↦ ?_)
+        · cases eq
+          refine ⟨fun h ↦ False.elim (absentErase _ nd h), fun h ↦ False.elim (Nat.lt_irrefl _ h.1)⟩
+        · simp only [eraseOther ne, mem]
+          refine ⟨fun h ↦ ⟨by omega, h.2⟩, fun h ↦ ⟨by omega, h.2⟩⟩
+      have size := sizeOfSelected p n _ (nd.erase n) less
+      have del := eraseSize n xs ((mem n).mpr ⟨by omega, e⟩)
+      simp only [↓reduceIte, List.length_cons, List.length_nil]
+      omega
+
+theorem selectedModes {s : State} {cs : List Nat} (nd : cs.Nodup)
+    (en : enrolled s.mem cs) (upper : (s.xn 25).toNat ≤ 43064)
+    (bound : ∀ f, f ∈ cs → f < (s.xn 25).toNat) :
+    ((tick.slots.modes s.wordAt 268443648 (s.xn 25).toNat).filter
+      (fun v => v == tick.slots.serving)).length = (modeClients s cs).length := by
+  simp only [tick.slots.modes, List.filter_map, List.length_map, modeClients]
+  refine (sizeOfSelected _ _ _ (nd.sublist List.filter_sublist) ?_).symm
+  refine fun f ↦ ?_
+  simp only [List.mem_filter, Function.comp_apply, tick.slots.serving]
+  refine ⟨fun h ↦ ⟨bound f h.1,h.2⟩, fun h ↦ ⟨?_,h.2⟩⟩
+  refine (Decidable.em (f ∈ cs)).elim (fun a ↦ a) (fun no ↦ False.elim ?_)
+  have z := (en.2 f (by omega)).2 no
+  have hit := eq_of_beq h.2
+  simp only [wordAt_eq _ _ (show 268443648+16*f+4 ≤ 2^64 by omega)] at hit
+  simp only [slotMode] at z
+  omega
 
 -- Generated below by laws/loop_blocks.py.
 
@@ -3260,7 +3822,7 @@ theorem row183 : Row grid 183 := by
   refine externalRow f rfl (by decide +kernel) (fun t call ↦ ?_)
   have ⟨frame, ret, regs⟩ := parseReturn pc sp lit client len st val buf call
   refine ⟨frame, 184, by decide +kernel, ret, ?_⟩
-  simp only [card184, regs.1, regs.2.1, regs.2.2]
+  simp only [card184, regs.1, regs.2.1, regs.2.2.1]
   refine ⟨batch, cursor, client⟩
 
 theorem row184 : Row grid 184 := by
@@ -5001,7 +5563,7 @@ theorem row284 : Row grid 284 := by
   refine externalRow f rfl (by decide +kernel) (fun t call ↦ ?_)
   have ⟨frame, ret, regs⟩ := countReturn pc sp tbl out count call
   refine ⟨frame, 285, by decide +kernel, ret, ?_⟩
-  simp only [card285, regs.1, regs.2.1, regs.2.2]
+  simp only [card285, regs.1, regs.2.1, regs.2.2.1]
   refine ⟨batch, cursor⟩
 
 theorem row285 : Row grid 285 := by
@@ -5085,7 +5647,7 @@ theorem row289 : Row grid 289 := by
   refine externalRow f rfl (by decide +kernel) (fun t call ↦ ?_)
   have ⟨frame, ret, regs⟩ := renderReturn pc sp lit dest call
   refine ⟨frame, 290, by decide +kernel, ret, ?_⟩
-  simp only [card290, regs.1, regs.2.1, regs.2.2]
+  simp only [card290, regs.1, regs.2.1, regs.2.2.1]
   refine ⟨batch, cursor⟩
 
 theorem row290 : Row grid 290 := by
@@ -5990,3 +6552,3703 @@ theorem reachableRender_proof : reachableRender := by
   have inv := locate loc pc (by omega)
   simp only [card289] at inv
   refine ⟨inv.2.2, renderProgress_proof t sp lit.2.1 inv.2.2⟩
+
+def live137 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat
+
+def live144 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 22
+
+def live164 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ ((s.getX 10#5).toNat ∉ cs → (s.getX 13#5).setWidth 32 = 0#32)
+
+def live165 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ ((s.getX 10#5).toNat ∉ cs → conditionHolds 0#4 s.nzcv = true)
+
+def live166 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ (s.getX 10#5).toNat ∈ cs
+
+def live167 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs
+
+def live171 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 63 ∧ (s.getX 28#5).toNat ∈ cs
+
+def live198 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 206 ∧ (s.getX 28#5).toNat ∈ cs
+
+def live202 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs ∧ s.getW 9#5 = 2#32
+
+def live218 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ s.getX 0#5 = s.getX 28#5 ∧ (s.getX 28#5).toNat ∈ cs
+
+def live219 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 57 ∧ s.getX 0#5 = s.getX 28#5 ∧ (s.getX 28#5).toNat ∈ cs
+
+def live235 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 242
+
+def live236 (cs : List Nat) (s : State) : Prop := exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat
+
+def live237 (cs : List Nat) (s : State) : Prop := exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat ∧ ((conditionHolds 11#4 s.nzcv = true) = (((s.getX 0#5).setWidth 32).toInt < 0))
+
+def live239 (cs : List Nat) (s : State) : Prop := exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat ∧ (s.getX 17#5).toNat = 43000
+
+def live240 (cs : List Nat) (s : State) : Prop := exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat ∧ ((conditionHolds 2#4 s.nzcv = true) = (43000 ≤ (s.getX 24#5).toNat))
+
+def live241 (cs : List Nat) (s : State) : Prop := exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat ∧ (s.getX 24#5).toNat < 43000
+
+def live245 (cs : List Nat) (s : State) : Prop := exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 24#5).toNat < 43000
+
+def live252 (cs : List Nat) (s : State) : Prop := exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 8#5).toNat = 21 ∧ (s.getX 24#5).toNat < 43000
+
+def live254 (cs : List Nat) (s : State) : Prop := exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 24#5).toNat < 43000 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 14#5).toNat
+
+def live255 (cs : List Nat) (s : State) : Prop := exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ s.getW 9#5 = 1#32 ∧ (s.getX 24#5).toNat < 43000 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 14#5).toNat
+
+def live256 (cs : List Nat) (s : State) : Prop := exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 14#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 14#5).toNat
+
+def live261 (cs : List Nat) (s : State) : Prop := exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 14#5).toNat < 43064
+
+def live263 (cs : List Nat) (s : State) : Prop := exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 9#5).toNat = (s.getX 14#5).toNat + 1
+
+def live264 (cs : List Nat) (s : State) : Prop := exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 9#5).toNat = (s.getX 14#5).toNat + 1 ∧ ((conditionHolds 9#4 s.nzcv = true) = ((s.getX 9#5).toNat ≤ (s.getX 25#5).toNat))
+
+def live265 (cs : List Nat) (s : State) : Prop := exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 9#5).toNat = (s.getX 14#5).toNat + 1 ∧ (s.getX 25#5).toNat < (s.getX 9#5).toNat
+
+def live268 (cs : List Nat) (s : State) : Prop := exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat ∧ (s.getX 8#5).toNat = 57
+
+def live274 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 63
+
+def live280 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 113
+
+def live294 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 15#5).toNat ∧ (s.getX 15#5).toNat < 43064
+
+def live295 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat ∧ (s.getX 16#5).toNat < 43064
+
+def live297 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ ((s.getX 16#5).toNat ∉ cs → (s.getX 13#5).setWidth 32 = 0#32) ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat
+
+def live298 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ ((s.getX 16#5).toNat ∉ cs → (s.getX 13#5).setWidth 32 = 0#32) ∧ ((s.getX 16#5).toNat ∉ cs → ¬ conditionHolds 0#4 s.nzcv = true) ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat
+
+def live300 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ ((s.getX 16#5).toNat ∉ cs → conditionHolds 1#4 s.nzcv = true) ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat
+
+def live301 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat
+
+def live315 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 206 ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat
+
+def live319 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ s.getX 0#5 = s.getX 16#5 ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat
+
+def live320 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 57 ∧ s.getX 0#5 = s.getX 16#5 ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat
+
+def live321 (cs : List Nat) (s : State) : Prop := below cs (s.getX 25#5).toNat ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat
+
+def extraLive (cs : List Nat) (i : Nat) (s : State) : Prop :=
+  let k := i - 137
+  let page := [[live137, live137, live137, live137, live137, live137, live137, live144, live137, live137, live137, live137, live137, live137, live137, live137],
+    [live137, live137, live137, live137, live137, live137, live137, live137, live137, live137, live137, live164, live165, live166, live167, live167],
+    [live167, live167, live171, live167, live167, live167, live167, live167, live167, live167, live167, live167, live167, live167, live167, live167],
+    [live167, live167, live167, live167, live167, live167, live167, live167, live167, live167, live167, live167, live167, live198, live167, live167],
+    [live167, live202, live167, live167, live167, live167, live167, live167, live167, live167, live167, live167, live198, live167, live167, live167],
+    [live167, live218, live219, live137, live137, live137, live137, live137, live137, live137, live137, live137, live137, live137, live137, live137],
+    [live137, live137, live235, live236, live237, live236, live239, live240, live241, live241, live241, live241, live245, live245, live245, live245],
+    [live245, live245, live245, live252, live245, live254, live255, live256, live256, live256, live256, live256, live261, live261, live263, live264],
+    [live265, live137, live236, live268, live137, live137, live137, live137, live137, live274, live137, live137, live137, live137, live137, live280],
+    [live137, live137, live137, live137, live137, live137, live137, live137, live137, live137, live137, live137, live137, live294, live295, live295],
+    [live297, live298, live297, live300, live301, live301, live301, live301, live301, live301, live301, live301, live301, live301, live301, live301],
+    [live301, live301, live315, live301, live301, live301, live319, live320, live321, live137, live137]].getD (k / 16) []
+  page.getD (k % 16) (fun _ _ => False) cs s
+def book (cs : List Nat) (i : Nat) (s : State) : Prop := balance i s cs ∧ extraLive cs i s
+theorem book137 (cs : List Nat) (s : State) : book cs 137 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book138 (cs : List Nat) (s : State) : book cs 138 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book139 (cs : List Nat) (s : State) : book cs 139 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book140 (cs : List Nat) (s : State) : book cs 140 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book141 (cs : List Nat) (s : State) : book cs 141 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book142 (cs : List Nat) (s : State) : book cs 142 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book143 (cs : List Nat) (s : State) : book cs 143 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book144 (cs : List Nat) (s : State) : book cs 144 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 22) := rfl
+theorem book145 (cs : List Nat) (s : State) : book cs 145 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book146 (cs : List Nat) (s : State) : book cs 146 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book147 (cs : List Nat) (s : State) : book cs 147 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book148 (cs : List Nat) (s : State) : book cs 148 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book149 (cs : List Nat) (s : State) : book cs 149 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book150 (cs : List Nat) (s : State) : book cs 150 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book151 (cs : List Nat) (s : State) : book cs 151 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book152 (cs : List Nat) (s : State) : book cs 152 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book153 (cs : List Nat) (s : State) : book cs 153 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book154 (cs : List Nat) (s : State) : book cs 154 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book155 (cs : List Nat) (s : State) : book cs 155 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book156 (cs : List Nat) (s : State) : book cs 156 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book157 (cs : List Nat) (s : State) : book cs 157 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book158 (cs : List Nat) (s : State) : book cs 158 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book159 (cs : List Nat) (s : State) : book cs 159 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book160 (cs : List Nat) (s : State) : book cs 160 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book161 (cs : List Nat) (s : State) : book cs 161 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book162 (cs : List Nat) (s : State) : book cs 162 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book163 (cs : List Nat) (s : State) : book cs 163 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book164 (cs : List Nat) (s : State) : book cs 164 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ ((s.getX 10#5).toNat ∉ cs → (s.getX 13#5).setWidth 32 = 0#32)) := rfl
+theorem book165 (cs : List Nat) (s : State) : book cs 165 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ ((s.getX 10#5).toNat ∉ cs → conditionHolds 0#4 s.nzcv = true)) := rfl
+theorem book166 (cs : List Nat) (s : State) : book cs 166 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 10#5).toNat ∈ cs) := rfl
+theorem book167 (cs : List Nat) (s : State) : book cs 167 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book168 (cs : List Nat) (s : State) : book cs 168 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book169 (cs : List Nat) (s : State) : book cs 169 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book170 (cs : List Nat) (s : State) : book cs 170 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book171 (cs : List Nat) (s : State) : book cs 171 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 63 ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book172 (cs : List Nat) (s : State) : book cs 172 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book173 (cs : List Nat) (s : State) : book cs 173 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book174 (cs : List Nat) (s : State) : book cs 174 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book175 (cs : List Nat) (s : State) : book cs 175 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book176 (cs : List Nat) (s : State) : book cs 176 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book177 (cs : List Nat) (s : State) : book cs 177 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book178 (cs : List Nat) (s : State) : book cs 178 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book179 (cs : List Nat) (s : State) : book cs 179 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book180 (cs : List Nat) (s : State) : book cs 180 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book181 (cs : List Nat) (s : State) : book cs 181 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book182 (cs : List Nat) (s : State) : book cs 182 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book183 (cs : List Nat) (s : State) : book cs 183 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book184 (cs : List Nat) (s : State) : book cs 184 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book185 (cs : List Nat) (s : State) : book cs 185 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book186 (cs : List Nat) (s : State) : book cs 186 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book187 (cs : List Nat) (s : State) : book cs 187 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book188 (cs : List Nat) (s : State) : book cs 188 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book189 (cs : List Nat) (s : State) : book cs 189 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book190 (cs : List Nat) (s : State) : book cs 190 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book191 (cs : List Nat) (s : State) : book cs 191 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book192 (cs : List Nat) (s : State) : book cs 192 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book193 (cs : List Nat) (s : State) : book cs 193 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book194 (cs : List Nat) (s : State) : book cs 194 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book195 (cs : List Nat) (s : State) : book cs 195 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book196 (cs : List Nat) (s : State) : book cs 196 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book197 (cs : List Nat) (s : State) : book cs 197 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book198 (cs : List Nat) (s : State) : book cs 198 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 206 ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book199 (cs : List Nat) (s : State) : book cs 199 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book200 (cs : List Nat) (s : State) : book cs 200 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book201 (cs : List Nat) (s : State) : book cs 201 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book202 (cs : List Nat) (s : State) : book cs 202 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs ∧ s.getW 9#5 = 2#32) := rfl
+theorem book203 (cs : List Nat) (s : State) : book cs 203 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book204 (cs : List Nat) (s : State) : book cs 204 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book205 (cs : List Nat) (s : State) : book cs 205 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book206 (cs : List Nat) (s : State) : book cs 206 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book207 (cs : List Nat) (s : State) : book cs 207 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book208 (cs : List Nat) (s : State) : book cs 208 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book209 (cs : List Nat) (s : State) : book cs 209 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book210 (cs : List Nat) (s : State) : book cs 210 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book211 (cs : List Nat) (s : State) : book cs 211 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book212 (cs : List Nat) (s : State) : book cs 212 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book213 (cs : List Nat) (s : State) : book cs 213 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 206 ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book214 (cs : List Nat) (s : State) : book cs 214 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book215 (cs : List Nat) (s : State) : book cs 215 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book216 (cs : List Nat) (s : State) : book cs 216 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book217 (cs : List Nat) (s : State) : book cs 217 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book218 (cs : List Nat) (s : State) : book cs 218 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ s.getX 0#5 = s.getX 28#5 ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book219 (cs : List Nat) (s : State) : book cs 219 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 57 ∧ s.getX 0#5 = s.getX 28#5 ∧ (s.getX 28#5).toNat ∈ cs) := rfl
+theorem book220 (cs : List Nat) (s : State) : book cs 220 s = (retiring s.mem (s.getX 24#5).toNat cs (s.getX 28#5).toNat ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book221 (cs : List Nat) (s : State) : book cs 221 s = (retiring s.mem (s.getX 24#5).toNat cs (s.getX 28#5).toNat ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book222 (cs : List Nat) (s : State) : book cs 222 s = (clearing s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book223 (cs : List Nat) (s : State) : book cs 223 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book224 (cs : List Nat) (s : State) : book cs 224 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book225 (cs : List Nat) (s : State) : book cs 225 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book226 (cs : List Nat) (s : State) : book cs 226 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book227 (cs : List Nat) (s : State) : book cs 227 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book228 (cs : List Nat) (s : State) : book cs 228 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book229 (cs : List Nat) (s : State) : book cs 229 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book230 (cs : List Nat) (s : State) : book cs 230 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book231 (cs : List Nat) (s : State) : book cs 231 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book232 (cs : List Nat) (s : State) : book cs 232 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book233 (cs : List Nat) (s : State) : book cs 233 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book234 (cs : List Nat) (s : State) : book cs 234 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book235 (cs : List Nat) (s : State) : book cs 235 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 242) := rfl
+theorem book236 (cs : List Nat) (s : State) : book cs 236 s = (accepted s.mem (s.getX 24#5).toNat cs (s.getX 0#5) ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat) := rfl
+theorem book237 (cs : List Nat) (s : State) : book cs 237 s = (accepted s.mem (s.getX 24#5).toNat cs (s.getX 0#5) ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat ∧ ((conditionHolds 11#4 s.nzcv = true) = (((s.getX 0#5).setWidth 32).toInt < 0))) := rfl
+theorem book238 (cs : List Nat) (s : State) : book cs 238 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 0#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat) := rfl
+theorem book239 (cs : List Nat) (s : State) : book cs 239 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 0#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat ∧ (s.getX 17#5).toNat = 43000) := rfl
+theorem book240 (cs : List Nat) (s : State) : book cs 240 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 0#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat ∧ ((conditionHolds 2#4 s.nzcv = true) = (43000 ≤ (s.getX 24#5).toNat))) := rfl
+theorem book241 (cs : List Nat) (s : State) : book cs 241 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 0#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat ∧ (s.getX 24#5).toNat < 43000) := rfl
+theorem book242 (cs : List Nat) (s : State) : book cs 242 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 0#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat ∧ (s.getX 24#5).toNat < 43000) := rfl
+theorem book243 (cs : List Nat) (s : State) : book cs 243 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 0#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat ∧ (s.getX 24#5).toNat < 43000) := rfl
+theorem book244 (cs : List Nat) (s : State) : book cs 244 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 0#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat ∧ (s.getX 24#5).toNat < 43000) := rfl
+theorem book245 (cs : List Nat) (s : State) : book cs 245 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 14#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 24#5).toNat < 43000) := rfl
+theorem book246 (cs : List Nat) (s : State) : book cs 246 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 14#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 24#5).toNat < 43000) := rfl
+theorem book247 (cs : List Nat) (s : State) : book cs 247 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 14#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 24#5).toNat < 43000) := rfl
+theorem book248 (cs : List Nat) (s : State) : book cs 248 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 14#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 24#5).toNat < 43000) := rfl
+theorem book249 (cs : List Nat) (s : State) : book cs 249 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 14#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 24#5).toNat < 43000) := rfl
+theorem book250 (cs : List Nat) (s : State) : book cs 250 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 14#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 24#5).toNat < 43000) := rfl
+theorem book251 (cs : List Nat) (s : State) : book cs 251 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 14#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 24#5).toNat < 43000) := rfl
+theorem book252 (cs : List Nat) (s : State) : book cs 252 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 14#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 8#5).toNat = 21 ∧ (s.getX 24#5).toNat < 43000) := rfl
+theorem book253 (cs : List Nat) (s : State) : book cs 253 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 14#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 24#5).toNat < 43000) := rfl
+theorem book254 (cs : List Nat) (s : State) : book cs 254 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 14#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 24#5).toNat < 43000 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 14#5).toNat) := rfl
+theorem book255 (cs : List Nat) (s : State) : book cs 255 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 14#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ s.getW 9#5 = 1#32 ∧ (s.getX 24#5).toNat < 43000 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 14#5).toNat) := rfl
+theorem book256 (cs : List Nat) (s : State) : book cs 256 s = (settled s.mem ((s.getX 24#5).toNat+1) cs ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 14#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 14#5).toNat) := rfl
+theorem book257 (cs : List Nat) (s : State) : book cs 257 s = (settled s.mem ((s.getX 24#5).toNat+1) cs ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 14#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 14#5).toNat) := rfl
+theorem book258 (cs : List Nat) (s : State) : book cs 258 s = (settled s.mem ((s.getX 24#5).toNat+1) cs ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 14#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 14#5).toNat) := rfl
+theorem book259 (cs : List Nat) (s : State) : book cs 259 s = (settled s.mem ((s.getX 24#5).toNat+1) cs ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 14#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 14#5).toNat) := rfl
+theorem book260 (cs : List Nat) (s : State) : book cs 260 s = (settled s.mem ((s.getX 24#5).toNat+1) cs ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 14#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 14#5).toNat) := rfl
+theorem book261 (cs : List Nat) (s : State) : book cs 261 s = (settled s.mem ((s.getX 24#5).toNat+1) cs ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 14#5).toNat < 43064) := rfl
+theorem book262 (cs : List Nat) (s : State) : book cs 262 s = (settled s.mem (s.getX 24#5).toNat cs ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 14#5).toNat < 43064) := rfl
+theorem book263 (cs : List Nat) (s : State) : book cs 263 s = (settled s.mem (s.getX 24#5).toNat cs ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 9#5).toNat = (s.getX 14#5).toNat + 1) := rfl
+theorem book264 (cs : List Nat) (s : State) : book cs 264 s = (settled s.mem (s.getX 24#5).toNat cs ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 9#5).toNat = (s.getX 14#5).toNat + 1 ∧ ((conditionHolds 9#4 s.nzcv = true) = ((s.getX 9#5).toNat ≤ (s.getX 25#5).toNat))) := rfl
+theorem book265 (cs : List Nat) (s : State) : book cs 265 s = (settled s.mem (s.getX 24#5).toNat cs ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 14#5).toNat ∧ (s.getX 9#5).toNat = (s.getX 14#5).toNat + 1 ∧ (s.getX 25#5).toNat < (s.getX 9#5).toNat) := rfl
+theorem book266 (cs : List Nat) (s : State) : book cs 266 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book267 (cs : List Nat) (s : State) : book cs 267 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 0#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat) := rfl
+theorem book268 (cs : List Nat) (s : State) : book cs 268 s = (admitting s.mem (s.getX 24#5).toNat cs (s.getX 0#5).toNat ∧ exceptFD cs (s.getX 25#5).toNat (s.getX 0#5).toNat ∧ (s.getX 8#5).toNat = 57) := rfl
+theorem book269 (cs : List Nat) (s : State) : book cs 269 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book270 (cs : List Nat) (s : State) : book cs 270 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book271 (cs : List Nat) (s : State) : book cs 271 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book272 (cs : List Nat) (s : State) : book cs 272 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book273 (cs : List Nat) (s : State) : book cs 273 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book274 (cs : List Nat) (s : State) : book cs 274 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 63) := rfl
+theorem book275 (cs : List Nat) (s : State) : book cs 275 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book276 (cs : List Nat) (s : State) : book cs 276 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book277 (cs : List Nat) (s : State) : book cs 277 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book278 (cs : List Nat) (s : State) : book cs 278 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book279 (cs : List Nat) (s : State) : book cs 279 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book280 (cs : List Nat) (s : State) : book cs 280 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 113) := rfl
+theorem book281 (cs : List Nat) (s : State) : book cs 281 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book282 (cs : List Nat) (s : State) : book cs 282 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book283 (cs : List Nat) (s : State) : book cs 283 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book284 (cs : List Nat) (s : State) : book cs 284 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book285 (cs : List Nat) (s : State) : book cs 285 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book286 (cs : List Nat) (s : State) : book cs 286 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book287 (cs : List Nat) (s : State) : book cs 287 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book288 (cs : List Nat) (s : State) : book cs 288 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book289 (cs : List Nat) (s : State) : book cs 289 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book290 (cs : List Nat) (s : State) : book cs 290 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book291 (cs : List Nat) (s : State) : book cs 291 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book292 (cs : List Nat) (s : State) : book cs 292 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book293 (cs : List Nat) (s : State) : book cs 293 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book294 (cs : List Nat) (s : State) : book cs 294 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 15#5).toNat ∧ (s.getX 15#5).toNat < 43064) := rfl
+theorem book295 (cs : List Nat) (s : State) : book cs 295 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat ∧ (s.getX 16#5).toNat < 43064) := rfl
+theorem book296 (cs : List Nat) (s : State) : book cs 296 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat ∧ (s.getX 16#5).toNat < 43064) := rfl
+theorem book297 (cs : List Nat) (s : State) : book cs 297 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ ((s.getX 16#5).toNat ∉ cs → (s.getX 13#5).setWidth 32 = 0#32) ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book298 (cs : List Nat) (s : State) : book cs 298 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ ((s.getX 16#5).toNat ∉ cs → (s.getX 13#5).setWidth 32 = 0#32) ∧ ((s.getX 16#5).toNat ∉ cs → ¬ conditionHolds 0#4 s.nzcv = true) ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book299 (cs : List Nat) (s : State) : book cs 299 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ ((s.getX 16#5).toNat ∉ cs → (s.getX 13#5).setWidth 32 = 0#32) ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book300 (cs : List Nat) (s : State) : book cs 300 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ ((s.getX 16#5).toNat ∉ cs → conditionHolds 1#4 s.nzcv = true) ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book301 (cs : List Nat) (s : State) : book cs 301 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book302 (cs : List Nat) (s : State) : book cs 302 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book303 (cs : List Nat) (s : State) : book cs 303 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book304 (cs : List Nat) (s : State) : book cs 304 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book305 (cs : List Nat) (s : State) : book cs 305 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book306 (cs : List Nat) (s : State) : book cs 306 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book307 (cs : List Nat) (s : State) : book cs 307 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book308 (cs : List Nat) (s : State) : book cs 308 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book309 (cs : List Nat) (s : State) : book cs 309 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book310 (cs : List Nat) (s : State) : book cs 310 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book311 (cs : List Nat) (s : State) : book cs 311 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book312 (cs : List Nat) (s : State) : book cs 312 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book313 (cs : List Nat) (s : State) : book cs 313 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book314 (cs : List Nat) (s : State) : book cs 314 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book315 (cs : List Nat) (s : State) : book cs 315 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 206 ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book316 (cs : List Nat) (s : State) : book cs 316 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book317 (cs : List Nat) (s : State) : book cs 317 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book318 (cs : List Nat) (s : State) : book cs 318 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book319 (cs : List Nat) (s : State) : book cs 319 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ s.getX 0#5 = s.getX 16#5 ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book320 (cs : List Nat) (s : State) : book cs 320 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 8#5).toNat = 57 ∧ s.getX 0#5 = s.getX 16#5 ∧ (s.getX 16#5).toNat ∈ cs ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book321 (cs : List Nat) (s : State) : book cs 321 s = (retiring s.mem (s.getX 24#5).toNat cs (s.getX 16#5).toNat ∧ below cs (s.getX 25#5).toNat ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 16#5).toNat) := rfl
+theorem book322 (cs : List Nat) (s : State) : book cs 322 s = (clearing s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+theorem book323 (cs : List Nat) (s : State) : book cs 323 s = (settled s.mem (s.getX 24#5).toNat cs ∧ below cs (s.getX 25#5).toNat) := rfl
+
+theorem census137 : Census grid book 137 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book137, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa1303e0 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x13#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨138, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book138, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census138 : Census grid book 138 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book138, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa1b03e1 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x1b#5 0x00#6 0x1f#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨139, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book139, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census139 : Census grid book 139 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book139, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800802 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0040#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨140, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book140, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census140 : Census grid book 140 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book140, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x12800003 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movnW 0#2 0#16 3#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movnW] at h
+  cases h
+  refine ⟨141, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book141, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census141 : Census grid book 141 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book141, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨142, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book142, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census142 : Census grid book 142 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book142, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800105 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0008#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨143, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book143, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census143 : Census grid book 143 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book143, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd28002c8 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0016#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨144, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book144, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, rfl⟩
+
+theorem census144 : Census grid book 144 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book144, and_true] at old
+  have ⟨b, top, tag⟩ := old
+  refine bookSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  refine ⟨145, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  have frame := (replyUntouched shape os).2
+  simp only [book145, and_true, svcRegs os 24#5 (by decide +kernel), svcRegs os 25#5 (by decide +kernel), svcRegs os 28#5 (by decide +kernel), svcRegs os 16#5 (by decide +kernel), svcRegs os 14#5 (by decide +kernel), svcRegs os 12#5 (by decide +kernel), idleFD os (.inl tag) cs]
+  refine ⟨keepSettled b frame, top⟩
+
+theorem census145 : Census grid book 145 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book145, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨146, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book146, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census146 : Census grid book 146 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book146, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54fffeed := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x7fff7#19 0xd#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨137, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book137, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  have untaken : ¬ conditionHolds 13#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨147, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book147, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census147 : Census grid book 147 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book147, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa0003f6 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x16#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨148, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book148, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census148 : Census grid book 148 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book148, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800017 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0000#16 0x17#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨149, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book149, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census149 : Census grid book 149 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book149, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xeb1602ff := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsShift 0x16#5 0x00#6 0x17#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨150, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book150, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census150 : Census grid book 150 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book150, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54fffe60 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x7fff3#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨137, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book137, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  have untaken : ¬ conditionHolds 0#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨151, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book151, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census151 : Census grid book 151 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book151, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd37ef6eb := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .ubfm 0x3e#6 0x3d#6 0x17#5 0x0b#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have masks : decodeBitMasks true 61#6 62#6 false = some (0xfffffffffffffffc#64, 0xffffffffffffffff#64) := rfl
+  simp only [exec_ubfm, masks, BitVec.reduceToNat, lsl2] at h
+  cases h
+  refine ⟨152, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book152, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census152 : Census grid book 152 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book152, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x9100096b := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x002#12 0x0b#5 0x0b#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨153, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book153, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census153 : Census grid book 153 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book153, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xb86b7b6a := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .ldrW 0x0b#5 true 0x1b#5 0x0a#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨154, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book154, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census154 : Census grid book 154 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book154, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x910006f7 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x001#12 0x17#5 0x17#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨155, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book155, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census155 : Census grid book 155 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book155, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xeb14015f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsShift 0x14#5 0x00#6 0x0a#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨156, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book156, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census156 : Census grid book 156 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book156, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54000e40 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x00072#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨270, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book270, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  cases h
+  refine ⟨157, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book157, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census157 : Census grid book 157 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book157, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xeb15014b := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsShift 0x15#5 0x00#6 0x0a#5 0x0b#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨158, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book158, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census158 : Census grid book 158 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book158, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x7100217f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x008#12 0x0b#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨159, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book159, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census159 : Census grid book 159 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book159, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54000823 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x00041#19 0x3#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨224, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book224, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  cases h
+  refine ⟨160, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book160, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census160 : Census grid book 160 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book160, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xeb19015f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsShift 0x19#5 0x00#6 0x0a#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨161, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book161, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census161 : Census grid book 161 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book161, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54fffe82 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x7fff4#19 0x2#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book149, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  have untaken : ¬ conditionHolds 2#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨162, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book162, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census162 : Census grid book 162 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book162, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x8b0a134c := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addShift 0x0a#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨163, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book163, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census163 : Census grid book 163 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book163, and_true] at old
+  have ⟨b, top⟩ := old
+  simp only [card163] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb87f698d := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .ldrW 0x1f#5 false 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨164, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book164, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, emptyRead b client slot⟩
+
+theorem census164 : Census grid book 164 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book164, and_true] at old
+  have ⟨b, top, zero⟩ := old
+  have f : fetch loopEnv s.pc = some 0x710001bf := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x000#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨165, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book165, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true, nzcv_set]
+  refine ⟨b, top, ?_⟩
+  refine fun miss ↦ ?_
+  simp only [zero miss]; decide +kernel
+
+theorem census165 : Census grid book 165 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book165, and_true] at old
+  have ⟨b, top, test⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54fffe00 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x7fff0#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book149, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  cases h
+  refine ⟨166, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book166, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, memberByGuard test ‹_›⟩
+
+theorem census166 : Census grid book 166 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book166, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa0a03fc := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x0a#5 0x00#6 0x1f#5 0x1c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨167, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book167, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census167 : Census grid book 167 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book167, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨168, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book168, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census168 : Census grid book 168 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book168, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x91400761 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm true 0x001#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨169, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book169, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census169 : Census grid book 169 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book169, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2820002 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x1000#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨170, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book170, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census170 : Census grid book 170 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book170, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd28007e8 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x003f#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨171, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book171, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, rfl, member⟩
+
+theorem census171 : Census grid book 171 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book171, and_true] at old
+  have ⟨b, top, tag, member⟩ := old
+  refine bookSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  refine ⟨172, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  have frame := (replyUntouched shape os).2
+  simp only [book172, and_true, svcRegs os 24#5 (by decide +kernel), svcRegs os 25#5 (by decide +kernel), svcRegs os 28#5 (by decide +kernel), svcRegs os 16#5 (by decide +kernel), svcRegs os 14#5 (by decide +kernel), svcRegs os 12#5 (by decide +kernel), idleFD os (.inr (.inl tag)) cs]
+  refine ⟨keepSettled b frame, top, member⟩
+
+theorem census172 : Census grid book 172 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book172, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x91002c09 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x00b#12 0x00#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨173, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book173, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census173 : Census grid book 173 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book173, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨174, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book174, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census174 : Census grid book 174 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book174, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54000520 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x00029#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨215, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book215, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top, member⟩
+  cases h
+  refine ⟨175, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book175, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census175 : Census grid book 175 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book175, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x7100013f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x000#12 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨176, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book176, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census176 : Census grid book 176 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book176, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54fffca0 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x7ffe5#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book149, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  cases h
+  refine ⟨177, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book177, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census177 : Census grid book 177 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book177, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨178, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book178, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census178 : Census grid book 178 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book178, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x540004ed := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x00027#19 0xd#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨217, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book217, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top, member⟩
+  have untaken : ¬ conditionHolds 13#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨179, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book179, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census179 : Census grid book 179 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book179, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa0003e3 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨180, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book180, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census180 : Census grid book 180 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book180, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x91001180 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x004#12 0x0c#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨181, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book181, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census181 : Census grid book 181 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book181, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x91002181 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x008#12 0x0c#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨182, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book182, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census182 : Census grid book 182 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book182, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x91400762 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm true 0x001#12 0x1b#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨183, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book183, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census183 : Census grid book 183 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book183, and_true] at old
+  have ⟨b, top, member⟩ := old
+  simp only [card183] at inv
+  have ⟨batch, cursor, client, slot, nonempty, len, st, val, buf⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x94000090 := by simp only [pc]; decide +kernel
+  refine bookBL f rfl (by decide +kernel) (fun t call ↦ ?_)
+  have ⟨_, ret, _, _, fd, x, high, frame⟩ := parseReturn pc sp lit client len st val buf call
+  refine ⟨184, by decide +kernel, ret, ?_⟩
+  simp only [book184, x, high, fd, and_true]
+  refine ⟨keepSettled b frame, top, member⟩
+
+theorem census184 : Census grid book 184 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book184, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x8b1c134c := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addShift 0x1c#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨185, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book185, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census185 : Census grid book 185 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book185, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨186, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book186, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census186 : Census grid book 186 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book186, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xb869798d := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .ldrW 0x09#5 true 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨187, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book187, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census187 : Census grid book 187 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book187, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x710001bf := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x000#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨188, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book188, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census188 : Census grid book 188 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book188, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54fffb20 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x7ffd9#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book149, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  cases h
+  refine ⟨189, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book189, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census189 : Census grid book 189 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book189, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x710005bf := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x001#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨190, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book190, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census190 : Census grid book 190 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book190, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x540001c1 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x0000e#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨204, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book204, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top, member⟩
+  cases h
+  refine ⟨191, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book191, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census191 : Census grid book 191 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book191, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨192, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book192, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census192 : Census grid book 192 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book192, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x100020e1 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .adr 0x0#2 0x00107#19 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_adr] at h
+  cases h
+  refine ⟨193, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book193, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census193 : Census grid book 193 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book193, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2803822 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x01c1#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨194, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book194, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census194 : Census grid book 194 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book194, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨195, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book195, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census195 : Census grid book 195 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book195, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨196, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book196, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census196 : Census grid book 196 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book196, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨197, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book197, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census197 : Census grid book 197 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book197, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨198, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book198, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, rfl, member⟩
+
+theorem census198 : Census grid book 198 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book198, and_true] at old
+  have ⟨b, top, tag, member⟩ := old
+  refine bookSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  refine ⟨199, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  have frame := (replyUntouched shape os).2
+  simp only [book199, and_true, svcRegs os 24#5 (by decide +kernel), svcRegs os 25#5 (by decide +kernel), svcRegs os 28#5 (by decide +kernel), svcRegs os 16#5 (by decide +kernel), svcRegs os 14#5 (by decide +kernel), svcRegs os 12#5 (by decide +kernel), idleFD os (.inr (.inr (.inl tag))) cs]
+  refine ⟨keepSettled b frame, top, member⟩
+
+theorem census199 : Census grid book 199 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book199, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xeb02001f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨200, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book200, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census200 : Census grid book 200 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book200, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54000221 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x00011#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨217, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book217, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top, member⟩
+  cases h
+  refine ⟨201, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book201, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census201 : Census grid book 201 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book201, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨202, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book202, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member, rfl⟩
+
+theorem census202 : Census grid book 202 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book202, and_true] at old
+  have ⟨b, top, member, mode⟩ := old
+  simp only [card202] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb83f6989 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .strW 0x1f#5 false 0x0c#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨203, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book203, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true, mode]
+  refine ⟨markServing b member slot, top, member⟩
+
+theorem census203 : Census grid book 203 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book203, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x17ffffca := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .b 0x3ffffca#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨149, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book149, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census204 : Census grid book 204 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book204, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨205, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book205, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census205 : Census grid book 205 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book205, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54000181 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x0000c#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨217, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book217, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top, member⟩
+  cases h
+  refine ⟨206, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book206, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census206 : Census grid book 206 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book206, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨207, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book207, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census207 : Census grid book 207 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book207, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x10002d21 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .adr 0x0#2 0x00169#19 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_adr] at h
+  cases h
+  refine ⟨208, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book208, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census208 : Census grid book 208 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book208, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800ca2 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0065#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨209, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book209, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census209 : Census grid book 209 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book209, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨210, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book210, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census210 : Census grid book 210 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book210, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨211, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book211, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census211 : Census grid book 211 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book211, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨212, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book212, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census212 : Census grid book 212 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book212, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨213, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book213, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, rfl, member⟩
+
+theorem census213 : Census grid book 213 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book213, and_true] at old
+  have ⟨b, top, tag, member⟩ := old
+  refine bookSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  refine ⟨214, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  have frame := (replyUntouched shape os).2
+  simp only [book214, and_true, svcRegs os 24#5 (by decide +kernel), svcRegs os 25#5 (by decide +kernel), svcRegs os 28#5 (by decide +kernel), svcRegs os 16#5 (by decide +kernel), svcRegs os 14#5 (by decide +kernel), svcRegs os 12#5 (by decide +kernel), idleFD os (.inr (.inr (.inl tag))) cs]
+  refine ⟨keepSettled b frame, top, member⟩
+
+theorem census214 : Census grid book 214 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book214, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x14000003 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .b 0x0000003#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨217, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book217, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census215 : Census grid book 215 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book215, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x7100013f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x000#12 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨216, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book216, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census216 : Census grid book 216 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book216, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54fff7a0 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x7ffbd#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book149, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  cases h
+  refine ⟨217, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book217, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member⟩
+
+theorem census217 : Census grid book 217 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book217, and_true] at old
+  have ⟨b, top, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨218, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book218, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, True.intro, member⟩
+
+theorem census218 : Census grid book 218 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book218, and_true] at old
+  have ⟨b, top, arg, member⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨219, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book219, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, rfl, arg, member⟩
+
+theorem census219 : Census grid book 219 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book219, and_true] at old
+  have ⟨b, top, tag, arg, member⟩ := old
+  refine bookSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  refine ⟨220, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  have frame := (replyUntouched shape os).2
+  have close : stepOpen cs ev = cs.erase (s.getX 0#5).toNat := by
+    have nr : (s.getX 8).toNat = 57 := tag
+    simp only [stepOpen, os.2.1, request, nr]; refine rfl
+  simp only [book220, and_true, svcRegs os 24#5 (by decide +kernel), svcRegs os 25#5 (by decide +kernel), svcRegs os 28#5 (by decide +kernel), svcRegs os 16#5 (by decide +kernel), svcRegs os 14#5 (by decide +kernel), svcRegs os 12#5 (by decide +kernel), close, arg]
+  refine ⟨⟨cs, nd, member, rfl, keepSettled b frame⟩, fun g m ↦ top g (List.mem_of_mem_erase m)⟩
+
+theorem census220 : Census grid book 220 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book220, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x8b1c134c := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addShift 0x1c#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨221, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book221, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census221 : Census grid book 221 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book221, and_true] at old
+  have ⟨b, top⟩ := old
+  simp only [card221] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb83f699f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .strW 0x1f#5 false 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨222, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book222, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true, State.getW, getX_31, BitVec.reduceSetWidth]
+  refine ⟨releaseSlot b slot, top⟩
+
+theorem census222 : Census grid book 222 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book222, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x71000718 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  have dec := decLive (s.getX 24#5) b.1 b.2.1
+  refine ⟨223, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book223, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true, dec]
+  refine ⟨b.2.2, top⟩
+
+theorem census223 : Census grid book 223 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book223, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x17ffffb6 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .b 0x3ffffb6#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨149, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book149, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census224 : Census grid book 224 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book224, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa0a03ef := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x0a#5 0x00#6 0x1f#5 0x0f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨225, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book225, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census225 : Census grid book 225 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book225, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800010 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0000#16 0x10#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨226, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book226, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census226 : Census grid book 226 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book226, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x7101021f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x040#12 0x10#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨227, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book227, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census227 : Census grid book 227 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book227, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54fff640 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x7ffb2#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book149, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  cases h
+  refine ⟨228, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book228, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census228 : Census grid book 228 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book228, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x91000610 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x001#12 0x10#5 0x10#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨229, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book229, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census229 : Census grid book 229 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book229, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa0f03e0 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x0f#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨230, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book230, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census230 : Census grid book 230 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book230, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800001 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0000#16 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨231, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book231, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census231 : Census grid book 231 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book231, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800002 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0000#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨232, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book232, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census232 : Census grid book 232 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book232, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd28024c9 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0126#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨233, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book233, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census233 : Census grid book 233 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book233, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xb8697b63 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .ldrW 0x09#5 true 0x1b#5 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨234, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book234, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census234 : Census grid book 234 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book234, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2801e48 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x00f2#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨235, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book235, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, rfl⟩
+
+theorem census235 : Census grid book 235 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book235, and_true] at old
+  have ⟨b, top, tag⟩ := old
+  refine bookSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  refine ⟨236, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  simp only [book236, and_true]
+  refine ⟨acceptLive os tag shape b, acceptedUpper os top⟩
+
+theorem census236 : Census grid book 236 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book236, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨237, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book237, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true, nzcv_set]
+  refine ⟨b, top, cmpw0_lt _⟩
+
+theorem census237 : Census grid book 237 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book237, and_true] at old
+  have ⟨b, top, sign⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54fff50b := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x7ffa8#19 0xb#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book149, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨(admitBranch b sign).1 ‹_›, refusedUpper top b (sign.mp ‹_›)⟩
+  cases h
+  refine ⟨238, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book238, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨(admitBranch b sign).2 ‹_›, top⟩
+
+theorem census238 : Census grid book 238 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book238, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd294ff11 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0xa7f8#16 0x11#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨239, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book239, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, rfl⟩
+
+theorem census239 : Census grid book 239 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book239, and_true] at old
+  have ⟨b, top, cap⟩ := old
+  have f : fetch loopEnv s.pc = some 0xeb11031f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsShift 0x11#5 0x00#6 0x18#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨240, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book240, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true, nzcv_set]
+  refine ⟨b, top, ?_⟩
+  simp only [BitVec.reduceToNat, BitVec.shiftLeft_zero, cmp_cs, cap]
+
+theorem census240 : Census grid book 240 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book240, and_true] at old
+  have ⟨b, top, test⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54000362 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x0001b#19 0x2#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨267, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book267, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  cases h
+  refine ⟨241, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book241, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, Nat.lt_of_not_ge (fun ge ↦ ‹¬ conditionHolds 2#4 s.nzcv = true› (test.mpr ge))⟩
+
+theorem census241 : Census grid book 241 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book241, and_true] at old
+  have ⟨b, top, room⟩ := old
+  have f : fetch loopEnv s.pc = some 0x91010229 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x040#12 0x11#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨242, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book242, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, room⟩
+
+theorem census242 : Census grid book 242 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book242, and_true] at old
+  have ⟨b, top, room⟩ := old
+  have f : fetch loopEnv s.pc = some 0xeb09001f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsShift 0x09#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨243, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book243, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, room⟩
+
+theorem census243 : Census grid book 243 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book243, and_true] at old
+  have ⟨b, top, room⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54000302 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x00018#19 0x2#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨267, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book267, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  cases h
+  refine ⟨244, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book244, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, room⟩
+
+theorem census244 : Census grid book 244 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book244, and_true] at old
+  have ⟨b, top, room⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa0003ee := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨245, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book245, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, room⟩
+
+theorem census245 : Census grid book 245 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book245, and_true] at old
+  have ⟨b, top, room⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd28026c9 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0136#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨246, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book246, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, room⟩
+
+theorem census246 : Census grid book 246 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book246, and_true] at old
+  have ⟨b, top, room⟩ := old
+  simp only [card246] at inv
+  have ⟨batch, cursor, idx⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb8297b6e := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .strW 0x09#5 true 0x1b#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨247, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book247, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨keepAdmitting b (offModes (fun f hf ↦ ?_) ?_), top, room⟩
+  · simp only [arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow, BitVec.reduceToNat]; omega
+  · simp only [arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow, BitVec.reduceToNat]; omega
+
+theorem census247 : Census grid book 247 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book247, and_true] at old
+  have ⟨b, top, room⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa1303e0 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x13#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨248, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book248, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, room⟩
+
+theorem census248 : Census grid book 248 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book248, and_true] at old
+  have ⟨b, top, room⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800021 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0001#16 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨249, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book249, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, room⟩
+
+theorem census249 : Census grid book 249 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book249, and_true] at old
+  have ⟨b, top, room⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa0e03e2 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x0e#5 0x00#6 0x1f#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨250, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book250, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, room⟩
+
+theorem census250 : Census grid book 250 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book250, and_true] at old
+  have ⟨b, top, room⟩ := old
+  have f : fetch loopEnv s.pc = some 0x91134363 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x4d0#12 0x1b#5 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨251, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book251, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, room⟩
+
+theorem census251 : Census grid book 251 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book251, and_true] at old
+  have ⟨b, top, room⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd28002a8 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0015#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨252, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book252, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, rfl, room⟩
+
+theorem census252 : Census grid book 252 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book252, and_true] at old
+  have ⟨b, top, tag, room⟩ := old
+  refine bookSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  refine ⟨253, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  have frame := (replyUntouched shape os).2
+  simp only [book253, and_true, svcRegs os 24#5 (by decide +kernel), svcRegs os 25#5 (by decide +kernel), svcRegs os 28#5 (by decide +kernel), svcRegs os 16#5 (by decide +kernel), svcRegs os 14#5 (by decide +kernel), svcRegs os 12#5 (by decide +kernel), idleFD os (.inr (.inr (.inr (.inr tag)))) cs]
+  refine ⟨keepAdmitting b frame, top, room⟩
+
+theorem census253 : Census grid book 253 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book253, and_true] at old
+  have ⟨b, top, room⟩ := old
+  have f : fetch loopEnv s.pc = some 0x8b0e134c := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addShift 0x0e#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  have small : (s.getX 14#5).toNat < 43064 := by
+    have ⟨_, _, h, _⟩ := b
+    refine h
+  refine ⟨254, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book254, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, room, ?_⟩
+  simp only [table, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow, BitVec.reduceToNat]; omega
+
+theorem census254 : Census grid book 254 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book254, and_true] at old
+  have ⟨b, top, room, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800029 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0001#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨255, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book255, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, rfl, room, ptr⟩
+
+theorem census255 : Census grid book 255 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book255, and_true] at old
+  have ⟨b, top, mode, room, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0xb83f6989 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .strW 0x1f#5 false 0x0c#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  have young : (s.getX 14#5).toNat < 43064 := by
+    have ⟨_, _, h, _⟩ := b
+    refine h
+  refine ⟨256, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book256, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true, mode]
+  refine ⟨install b room ptr, top, young, ptr⟩
+
+theorem census256 : Census grid book 256 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book256, and_true] at old
+  have ⟨b, top, young, ptr⟩ := old
+  simp only [card256] at inv
+  have ⟨batch, cursor, idx, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  have ⟨lo,hi⟩ := alloc
+  refine ⟨257, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book257, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨keepSettled b (offModes (fun f hf ↦ ?_) ?_), top, young, ptr⟩
+  · simp only [arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow, BitVec.reduceToNat]; omega
+  · simp only [arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow, BitVec.reduceToNat]; omega
+
+theorem census257 : Census grid book 257 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book257, and_true] at old
+  have ⟨b, top, young, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨258, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book258, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, young, ptr⟩
+
+theorem census258 : Census grid book 258 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book258, and_true] at old
+  have ⟨b, top, young, ptr⟩ := old
+  simp only [card258] at inv
+  have ⟨batch, cursor, idx, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  have ⟨lo,hi⟩ := alloc
+  refine ⟨259, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book259, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨keepSettled b (offModes (fun f hf ↦ ?_) ?_), top, young, ptr⟩
+  · simp only [arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow, BitVec.reduceToNat]; omega
+  · simp only [arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow, BitVec.reduceToNat]; omega
+
+theorem census259 : Census grid book 259 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book259, and_true] at old
+  have ⟨b, top, young, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800069 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0003#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨260, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book260, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, young, ptr⟩
+
+theorem census260 : Census grid book 260 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book260, and_true] at old
+  have ⟨b, top, young, ptr⟩ := old
+  simp only [card260] at inv
+  have ⟨batch, cursor, idx, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  have ⟨lo,hi⟩ := alloc
+  refine ⟨261, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book261, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨keepSettled b (offModes (fun f hf ↦ ?_) ?_), top, young⟩
+  · simp only [arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow, BitVec.reduceToNat]; omega
+  · simp only [arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow, BitVec.reduceToNat]; omega
+
+theorem census261 : Census grid book 261 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book261, and_true] at old
+  have ⟨b, top, young⟩ := old
+  have f : fetch loopEnv s.pc = some 0x91000718 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  have cap := b.2.1
+  have inc : (s.getX 24#5 + 1#64).toNat = (s.getX 24#5).toNat + 1 := by
+    simp only [BitVec.toNat_add, BitVec.reduceToNat]; omega
+  refine ⟨262, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book262, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true, BitVec.reduceSetWidth, inc]
+  refine ⟨b, top, young⟩
+
+theorem census262 : Census grid book 262 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book262, and_true] at old
+  have ⟨b, top, young⟩ := old
+  have f : fetch loopEnv s.pc = some 0x910005c9 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x001#12 0x0e#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨263, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book263, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, ?_⟩
+  simp only [BitVec.toNat_add, BitVec.reduceSetWidth, BitVec.reduceToNat]; omega
+
+theorem census263 : Census grid book 263 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book263, and_true] at old
+  have ⟨b, top, incfd⟩ := old
+  have f : fetch loopEnv s.pc = some 0xeb19013f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsShift 0x19#5 0x00#6 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨264, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book264, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true, nzcv_set]
+  refine ⟨b, top, incfd, ?_⟩
+  simp only [BitVec.reduceToNat, BitVec.shiftLeft_zero, loopLS]
+
+theorem census264 : Census grid book 264 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book264, and_true] at old
+  have ⟨b, top, incfd, ls⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54fffb49 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x7ffda#19 0x9#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    have le := ls.mp ‹_›
+    refine ⟨226, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book226, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, raised top (Nat.le_refl _) (by omega)⟩
+  cases h
+  refine ⟨265, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book265, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, incfd, Nat.lt_of_not_ge (fun le ↦ ‹¬ conditionHolds 9#4 s.nzcv = true› (ls.mpr le))⟩
+
+theorem census265 : Census grid book 265 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book265, and_true] at old
+  have ⟨b, top, incfd, more⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa0903f9 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x09#5 0x00#6 0x1f#5 0x19#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨266, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book266, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, raised top (Nat.le_of_lt more) (by omega)⟩
+
+theorem census266 : Census grid book 266 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book266, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x17ffffd8 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .b 0x3ffffd8#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨226, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book226, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census267 : Census grid book 267 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book267, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨268, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book268, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, rfl⟩
+
+theorem census268 : Census grid book 268 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book268, and_true] at old
+  have ⟨b, top, tag⟩ := old
+  refine bookSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  refine ⟨269, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  have frame := (replyUntouched shape os).2
+  have close : stepOpen cs ev = cs.erase (s.getX 0#5).toNat := by
+    have nr : (s.getX 8).toNat = 57 := tag
+    simp only [stepOpen, os.2.1, request, nr]; refine rfl
+  have ⟨old, e, _, a⟩ := b
+  have eq : stepOpen cs ev = old := by simp only [close]; simp only [e, List.erase_cons, selfNat, ↓reduceIte]
+  have lt : below old (s.getX 25#5).toNat := by
+    refine fun g mem ↦ ?_
+    have h := List.nodup_cons.mp (show ((s.getX 0#5).toNat :: old).Nodup from e ▸ nd)
+    refine (top g (by simp only [e]; refine List.mem_cons_of_mem _ mem)).resolve_right ?_
+    refine fun same ↦ h.1 (same ▸ mem)
+  simp only [book269, and_true, svcRegs os 24#5 (by decide +kernel), svcRegs os 25#5 (by decide +kernel), svcRegs os 28#5 (by decide +kernel), svcRegs os 16#5 (by decide +kernel), svcRegs os 14#5 (by decide +kernel), svcRegs os 12#5 (by decide +kernel), eq]
+  refine ⟨keepSettled a frame, lt⟩
+
+theorem census269 : Census grid book 269 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book269, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x17ffffd5 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .b 0x3ffffd5#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨226, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book226, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census270 : Census grid book 270 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book270, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa1403e0 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x14#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨271, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book271, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census271 : Census grid book 271 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book271, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x91100361 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x400#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨272, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book272, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census272 : Census grid book 272 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book272, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800102 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0008#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨273, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book273, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census273 : Census grid book 273 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book273, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd28007e8 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x003f#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨274, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book274, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, rfl⟩
+
+theorem census274 : Census grid book 274 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book274, and_true] at old
+  have ⟨b, top, tag⟩ := old
+  refine bookSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  refine ⟨275, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  have frame := (replyUntouched shape os).2
+  simp only [book275, and_true, svcRegs os 24#5 (by decide +kernel), svcRegs os 25#5 (by decide +kernel), svcRegs os 28#5 (by decide +kernel), svcRegs os 16#5 (by decide +kernel), svcRegs os 14#5 (by decide +kernel), svcRegs os 12#5 (by decide +kernel), idleFD os (.inr (.inl tag)) cs]
+  refine ⟨keepSettled b frame, top⟩
+
+theorem census275 : Census grid book 275 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book275, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x7100201f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x008#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨276, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book276, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census276 : Census grid book 276 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book276, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54fff021 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x7ff81#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book149, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  cases h
+  refine ⟨277, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book277, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census277 : Census grid book 277 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book277, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800000 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0000#16 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨278, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book278, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census278 : Census grid book 278 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book278, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x91104361 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x410#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨279, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book279, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census279 : Census grid book 279 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book279, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800e28 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0071#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨280, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book280, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, rfl⟩
+
+theorem census280 : Census grid book 280 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book280, and_true] at old
+  have ⟨b, top, tag⟩ := old
+  refine bookSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  refine ⟨281, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  have frame := (replyUntouched shape os).2
+  simp only [book281, and_true, svcRegs os 24#5 (by decide +kernel), svcRegs os 25#5 (by decide +kernel), svcRegs os 28#5 (by decide +kernel), svcRegs os 16#5 (by decide +kernel), svcRegs os 14#5 (by decide +kernel), svcRegs os 12#5 (by decide +kernel), idleFD os (.inr (.inr (.inr (.inl tag)))) cs]
+  refine ⟨keepSettled b frame, top⟩
+
+theorem census281 : Census grid book 281 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book281, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa1a03e0 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x1a#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨282, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book282, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census282 : Census grid book 282 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book282, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x91100361 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x400#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨283, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book283, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census283 : Census grid book 283 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book283, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa1903e2 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x19#5 0x00#6 0x1f#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨284, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book284, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census284 : Census grid book 284 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book284, and_true] at old
+  have ⟨b, top⟩ := old
+  simp only [card284] at inv
+  have ⟨batch, cursor, tbl, out, count⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x9400009d := by simp only [pc]; decide +kernel
+  refine bookBL f rfl (by decide +kernel) (fun t call ↦ ?_)
+  have ⟨_, ret, _, _, fd, x, high, frame⟩ := countReturn pc sp tbl out count call
+  refine ⟨285, by decide +kernel, ret, ?_⟩
+  simp only [book285, x, high, fd, and_true]
+  refine ⟨keepSettled b frame, top⟩
+
+theorem census285 : Census grid book 285 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book285, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x91110360 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x440#12 0x1b#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨286, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book286, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census286 : Census grid book 286 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book286, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xf9420b61 := by simp only [pc]; decide +kernel
+  refine bookBL f rfl (by decide +kernel) (fun t call ↦ ?_)
+  simp only [boundary] at call
+  cases call
+  refine ⟨287, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book287, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census287 : Census grid book 287 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book287, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2802009 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0100#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨288, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book288, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census288 : Census grid book 288 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book288, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xb8697b62 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .ldrW 0x09#5 true 0x1b#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨289, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book289, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census289 : Census grid book 289 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book289, and_true] at old
+  have ⟨b, top⟩ := old
+  simp only [card289] at inv
+  have ⟨batch, cursor, dest⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x9400006f := by simp only [pc]; decide +kernel
+  refine bookBL f rfl (by decide +kernel) (fun t call ↦ ?_)
+  have ⟨_, ret, _, _, fd, x, high, frame⟩ := renderReturn pc sp lit dest call
+  refine ⟨290, by decide +kernel, ret, ?_⟩
+  simp only [book290, x, high, fd, and_true]
+  refine ⟨keepSettled b frame, top⟩
+
+theorem census290 : Census grid book 290 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book290, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd280000f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0000#16 0x0f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨291, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book291, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census291 : Census grid book 291 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book291, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0xeb1901ff := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsShift 0x19#5 0x00#6 0x0f#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨292, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book292, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census292 : Census grid book 292 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book292, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54ffee20 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x7ff71#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book149, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  have untaken : ¬ conditionHolds 0#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨293, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book293, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem census293 : Census grid book 293 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book293, and_true] at old
+  have ⟨b, top⟩ := old
+  simp only [card293] at inv
+  have ⟨batch, cursor, scan⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x8b0f134c := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addShift 0x0f#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have bound := water.1
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨294, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book294, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, ?_, Nat.lt_of_lt_of_le scan water.1⟩
+  simp only [table, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow, BitVec.reduceToNat]; omega
+
+theorem census294 : Census grid book 294 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book294, and_true] at old
+  have ⟨b, top, ptr, small⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa0f03f0 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x0f#5 0x00#6 0x1f#5 0x10#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨295, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book295, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, ptr, small⟩
+
+theorem census295 : Census grid book 295 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book295, and_true] at old
+  have ⟨b, top, ptr, small⟩ := old
+  have f : fetch loopEnv s.pc = some 0x910005ef := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x001#12 0x0f#5 0x0f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨296, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book296, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, ptr, small⟩
+
+theorem census296 : Census grid book 296 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book296, and_true] at old
+  have ⟨b, top, ptr, small⟩ := old
+  have f : fetch loopEnv s.pc = some 0xb87f698d := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .ldrW 0x1f#5 false 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨297, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book297, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, emptyRead b small ptr, ptr⟩
+
+theorem census297 : Census grid book 297 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book297, and_true] at old
+  have ⟨b, top, zero, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨298, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book298, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true, nzcv_set]
+  refine ⟨b, top, zero, ?_, ptr⟩
+  refine fun miss ↦ ?_
+  simp only [zero miss]; decide +kernel
+
+theorem census298 : Census grid book 298 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book298, and_true] at old
+  have ⟨b, top, zero, test, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54000140 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x0000a#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨308, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book308, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top, memberByGuard test (fun no ↦ no ‹_›), ptr⟩
+  cases h
+  refine ⟨299, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book299, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, zero, ptr⟩
+
+theorem census299 : Census grid book 299 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book299, and_true] at old
+  have ⟨b, top, zero, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0x710005bf := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x001#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨300, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book300, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true, nzcv_set]
+  refine ⟨b, top, ?_, ptr⟩
+  refine fun miss ↦ ?_
+  simp only [zero miss]; decide +kernel
+
+theorem census300 : Census grid book 300 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book300, and_true] at old
+  have ⟨b, top, test, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54fffee1 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x7fff7#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨291, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book291, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  cases h
+  refine ⟨301, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book301, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, memberByGuard test ‹_›, ptr⟩
+
+theorem census301 : Census grid book 301 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book301, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800069 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0003#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨302, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book302, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member, ptr⟩
+
+theorem census302 : Census grid book 302 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book302, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0xb869798e := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .ldrW 0x09#5 true 0x0c#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨303, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book303, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member, ptr⟩
+
+theorem census303 : Census grid book 303 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book303, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0x910005ce := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x001#12 0x0e#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨304, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book304, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member, ptr⟩
+
+theorem census304 : Census grid book 304 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book304, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  simp only [card304] at inv
+  have ⟨batch, cursor, idx, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb829798e := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .strW 0x09#5 true 0x0c#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  have ⟨lo,hi⟩ := tick
+  refine ⟨305, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book305, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨keepSettled b (offModes (fun f hf ↦ ?_) ?_), top, member, ptr⟩
+  · simp only [arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow, BitVec.reduceToNat]; omega
+  · simp only [arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow, BitVec.reduceToNat]; omega
+
+theorem census305 : Census grid book 305 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book305, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0x710015df := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x005#12 0x0e#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨306, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book306, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member, ptr⟩
+
+theorem census306 : Census grid book 306 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book306, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54fffe23 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x7fff1#19 0x3#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨291, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book291, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  cases h
+  refine ⟨307, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book307, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member, ptr⟩
+
+theorem census307 : Census grid book 307 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book307, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0x1400000b := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .b 0x000000b#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨318, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book318, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member, ptr⟩
+
+theorem census308 : Census grid book 308 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book308, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa1003e0 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨309, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book309, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member, ptr⟩
+
+theorem census309 : Census grid book 309 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book309, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0x91110361 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .addImm false 0x440#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨310, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book310, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member, ptr⟩
+
+theorem census310 : Census grid book 310 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book310, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd28005e2 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x002f#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨311, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book311, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member, ptr⟩
+
+theorem census311 : Census grid book 311 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book311, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨312, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book312, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member, ptr⟩
+
+theorem census312 : Census grid book 312 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book312, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨313, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book313, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member, ptr⟩
+
+theorem census313 : Census grid book 313 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book313, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨314, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book314, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member, ptr⟩
+
+theorem census314 : Census grid book 314 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book314, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨315, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book315, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, rfl, member, ptr⟩
+
+theorem census315 : Census grid book 315 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book315, and_true] at old
+  have ⟨b, top, tag, member, ptr⟩ := old
+  refine bookSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  refine ⟨316, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  have frame := (replyUntouched shape os).2
+  simp only [book316, and_true, svcRegs os 24#5 (by decide +kernel), svcRegs os 25#5 (by decide +kernel), svcRegs os 28#5 (by decide +kernel), svcRegs os 16#5 (by decide +kernel), svcRegs os 14#5 (by decide +kernel), svcRegs os 12#5 (by decide +kernel), idleFD os (.inr (.inr (.inl tag))) cs]
+  refine ⟨keepSettled b frame, top, member, ptr⟩
+
+theorem census316 : Census grid book 316 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book316, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0xeb02001f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨317, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book317, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member, ptr⟩
+
+theorem census317 : Census grid book 317 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book317, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54fffcc0 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .bCond 0x7ffe6#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨291, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [book291, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+    refine ⟨b, top⟩
+  cases h
+  refine ⟨318, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book318, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, member, ptr⟩
+
+theorem census318 : Census grid book 318 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book318, and_true] at old
+  have ⟨b, top, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0xaa1003e0 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨319, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book319, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, True.intro, member, ptr⟩
+
+theorem census319 : Census grid book 319 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book319, and_true] at old
+  have ⟨b, top, arg, member, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨320, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book320, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top, rfl, arg, member, ptr⟩
+
+theorem census320 : Census grid book 320 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book320, and_true] at old
+  have ⟨b, top, tag, arg, member, ptr⟩ := old
+  refine bookSvc (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have shape := classifyTrap s trail water arena lit os.1
+  refine ⟨321, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  have frame := (replyUntouched shape os).2
+  have close : stepOpen cs ev = cs.erase (s.getX 0#5).toNat := by
+    have nr : (s.getX 8).toNat = 57 := tag
+    simp only [stepOpen, os.2.1, request, nr]; refine rfl
+  simp only [book321, and_true, svcRegs os 24#5 (by decide +kernel), svcRegs os 25#5 (by decide +kernel), svcRegs os 28#5 (by decide +kernel), svcRegs os 16#5 (by decide +kernel), svcRegs os 14#5 (by decide +kernel), svcRegs os 12#5 (by decide +kernel), close, arg]
+  refine ⟨⟨cs, nd, member, rfl, keepSettled b frame⟩, fun g m ↦ top g (List.mem_of_mem_erase m), ptr⟩
+
+theorem census321 : Census grid book 321 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book321, and_true] at old
+  have ⟨b, top, ptr⟩ := old
+  have f : fetch loopEnv s.pc = some 0xb83f699f := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .strW 0x1f#5 false 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨322, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book322, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true, State.getW, getX_31, BitVec.reduceSetWidth]
+  refine ⟨releaseSlot b ptr, top⟩
+
+theorem census322 : Census grid book 322 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book322, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x71000718 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .subsImmW false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  have dec := decLive (s.getX 24#5) b.1 b.2.1
+  refine ⟨323, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book323, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true, dec]
+  refine ⟨b.2.2, top⟩
+
+theorem census323 : Census grid book 323 := by
+  refine fun s cs pc ctx inv nd old ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [book323, and_true] at old
+  have ⟨b, top⟩ := old
+  have f : fetch loopEnv s.pc = some 0x17ffffe0 := by simp only [pc]; decide +kernel
+  refine bookCPU (i := .b 0x3ffffe0#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨291, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [book291, setW_eq, getX_set, mem_set, BitVec.reduceEq, ↓reduceIte, and_true]
+  refine ⟨b, top⟩
+
+theorem span137to148 : interval (Census grid book) 137 148 :=
+  unionInterval (unitInterval census137)
+    (unionInterval (unitInterval census138)
+    (unionInterval (unitInterval census139)
+    (unionInterval (unitInterval census140)
+    (unionInterval (unitInterval census141)
+    (unionInterval (unitInterval census142)
+    (unionInterval (unitInterval census143)
+    (unionInterval (unitInterval census144)
+    (unionInterval (unitInterval census145)
+    (unionInterval (unitInterval census146)
+    (unitInterval census147))))))))))
+
+theorem span148to160 : interval (Census grid book) 148 160 :=
+  unionInterval (unitInterval census148)
+    (unionInterval (unitInterval census149)
+    (unionInterval (unitInterval census150)
+    (unionInterval (unitInterval census151)
+    (unionInterval (unitInterval census152)
+    (unionInterval (unitInterval census153)
+    (unionInterval (unitInterval census154)
+    (unionInterval (unitInterval census155)
+    (unionInterval (unitInterval census156)
+    (unionInterval (unitInterval census157)
+    (unionInterval (unitInterval census158)
+    (unitInterval census159)))))))))))
+
+theorem span137to160 : interval (Census grid book) 137 160 :=
+  unionInterval span137to148 span148to160
+
+theorem span160to171 : interval (Census grid book) 160 171 :=
+  unionInterval (unitInterval census160)
+    (unionInterval (unitInterval census161)
+    (unionInterval (unitInterval census162)
+    (unionInterval (unitInterval census163)
+    (unionInterval (unitInterval census164)
+    (unionInterval (unitInterval census165)
+    (unionInterval (unitInterval census166)
+    (unionInterval (unitInterval census167)
+    (unionInterval (unitInterval census168)
+    (unionInterval (unitInterval census169)
+    (unitInterval census170))))))))))
+
+theorem span171to183 : interval (Census grid book) 171 183 :=
+  unionInterval (unitInterval census171)
+    (unionInterval (unitInterval census172)
+    (unionInterval (unitInterval census173)
+    (unionInterval (unitInterval census174)
+    (unionInterval (unitInterval census175)
+    (unionInterval (unitInterval census176)
+    (unionInterval (unitInterval census177)
+    (unionInterval (unitInterval census178)
+    (unionInterval (unitInterval census179)
+    (unionInterval (unitInterval census180)
+    (unionInterval (unitInterval census181)
+    (unitInterval census182)))))))))))
+
+theorem span160to183 : interval (Census grid book) 160 183 :=
+  unionInterval span160to171 span171to183
+
+theorem span137to183 : interval (Census grid book) 137 183 :=
+  unionInterval span137to160 span160to183
+
+theorem span183to194 : interval (Census grid book) 183 194 :=
+  unionInterval (unitInterval census183)
+    (unionInterval (unitInterval census184)
+    (unionInterval (unitInterval census185)
+    (unionInterval (unitInterval census186)
+    (unionInterval (unitInterval census187)
+    (unionInterval (unitInterval census188)
+    (unionInterval (unitInterval census189)
+    (unionInterval (unitInterval census190)
+    (unionInterval (unitInterval census191)
+    (unionInterval (unitInterval census192)
+    (unitInterval census193))))))))))
+
+theorem span194to206 : interval (Census grid book) 194 206 :=
+  unionInterval (unitInterval census194)
+    (unionInterval (unitInterval census195)
+    (unionInterval (unitInterval census196)
+    (unionInterval (unitInterval census197)
+    (unionInterval (unitInterval census198)
+    (unionInterval (unitInterval census199)
+    (unionInterval (unitInterval census200)
+    (unionInterval (unitInterval census201)
+    (unionInterval (unitInterval census202)
+    (unionInterval (unitInterval census203)
+    (unionInterval (unitInterval census204)
+    (unitInterval census205)))))))))))
+
+theorem span183to206 : interval (Census grid book) 183 206 :=
+  unionInterval span183to194 span194to206
+
+theorem span206to218 : interval (Census grid book) 206 218 :=
+  unionInterval (unitInterval census206)
+    (unionInterval (unitInterval census207)
+    (unionInterval (unitInterval census208)
+    (unionInterval (unitInterval census209)
+    (unionInterval (unitInterval census210)
+    (unionInterval (unitInterval census211)
+    (unionInterval (unitInterval census212)
+    (unionInterval (unitInterval census213)
+    (unionInterval (unitInterval census214)
+    (unionInterval (unitInterval census215)
+    (unionInterval (unitInterval census216)
+    (unitInterval census217)))))))))))
+
+theorem span218to230 : interval (Census grid book) 218 230 :=
+  unionInterval (unitInterval census218)
+    (unionInterval (unitInterval census219)
+    (unionInterval (unitInterval census220)
+    (unionInterval (unitInterval census221)
+    (unionInterval (unitInterval census222)
+    (unionInterval (unitInterval census223)
+    (unionInterval (unitInterval census224)
+    (unionInterval (unitInterval census225)
+    (unionInterval (unitInterval census226)
+    (unionInterval (unitInterval census227)
+    (unionInterval (unitInterval census228)
+    (unitInterval census229)))))))))))
+
+theorem span206to230 : interval (Census grid book) 206 230 :=
+  unionInterval span206to218 span218to230
+
+theorem span183to230 : interval (Census grid book) 183 230 :=
+  unionInterval span183to206 span206to230
+
+theorem span137to230 : interval (Census grid book) 137 230 :=
+  unionInterval span137to183 span183to230
+
+theorem span230to241 : interval (Census grid book) 230 241 :=
+  unionInterval (unitInterval census230)
+    (unionInterval (unitInterval census231)
+    (unionInterval (unitInterval census232)
+    (unionInterval (unitInterval census233)
+    (unionInterval (unitInterval census234)
+    (unionInterval (unitInterval census235)
+    (unionInterval (unitInterval census236)
+    (unionInterval (unitInterval census237)
+    (unionInterval (unitInterval census238)
+    (unionInterval (unitInterval census239)
+    (unitInterval census240))))))))))
+
+theorem span241to253 : interval (Census grid book) 241 253 :=
+  unionInterval (unitInterval census241)
+    (unionInterval (unitInterval census242)
+    (unionInterval (unitInterval census243)
+    (unionInterval (unitInterval census244)
+    (unionInterval (unitInterval census245)
+    (unionInterval (unitInterval census246)
+    (unionInterval (unitInterval census247)
+    (unionInterval (unitInterval census248)
+    (unionInterval (unitInterval census249)
+    (unionInterval (unitInterval census250)
+    (unionInterval (unitInterval census251)
+    (unitInterval census252)))))))))))
+
+theorem span230to253 : interval (Census grid book) 230 253 :=
+  unionInterval span230to241 span241to253
+
+theorem span253to265 : interval (Census grid book) 253 265 :=
+  unionInterval (unitInterval census253)
+    (unionInterval (unitInterval census254)
+    (unionInterval (unitInterval census255)
+    (unionInterval (unitInterval census256)
+    (unionInterval (unitInterval census257)
+    (unionInterval (unitInterval census258)
+    (unionInterval (unitInterval census259)
+    (unionInterval (unitInterval census260)
+    (unionInterval (unitInterval census261)
+    (unionInterval (unitInterval census262)
+    (unionInterval (unitInterval census263)
+    (unitInterval census264)))))))))))
+
+theorem span265to277 : interval (Census grid book) 265 277 :=
+  unionInterval (unitInterval census265)
+    (unionInterval (unitInterval census266)
+    (unionInterval (unitInterval census267)
+    (unionInterval (unitInterval census268)
+    (unionInterval (unitInterval census269)
+    (unionInterval (unitInterval census270)
+    (unionInterval (unitInterval census271)
+    (unionInterval (unitInterval census272)
+    (unionInterval (unitInterval census273)
+    (unionInterval (unitInterval census274)
+    (unionInterval (unitInterval census275)
+    (unitInterval census276)))))))))))
+
+theorem span253to277 : interval (Census grid book) 253 277 :=
+  unionInterval span253to265 span265to277
+
+theorem span230to277 : interval (Census grid book) 230 277 :=
+  unionInterval span230to253 span253to277
+
+theorem span277to288 : interval (Census grid book) 277 288 :=
+  unionInterval (unitInterval census277)
+    (unionInterval (unitInterval census278)
+    (unionInterval (unitInterval census279)
+    (unionInterval (unitInterval census280)
+    (unionInterval (unitInterval census281)
+    (unionInterval (unitInterval census282)
+    (unionInterval (unitInterval census283)
+    (unionInterval (unitInterval census284)
+    (unionInterval (unitInterval census285)
+    (unionInterval (unitInterval census286)
+    (unitInterval census287))))))))))
+
+theorem span288to300 : interval (Census grid book) 288 300 :=
+  unionInterval (unitInterval census288)
+    (unionInterval (unitInterval census289)
+    (unionInterval (unitInterval census290)
+    (unionInterval (unitInterval census291)
+    (unionInterval (unitInterval census292)
+    (unionInterval (unitInterval census293)
+    (unionInterval (unitInterval census294)
+    (unionInterval (unitInterval census295)
+    (unionInterval (unitInterval census296)
+    (unionInterval (unitInterval census297)
+    (unionInterval (unitInterval census298)
+    (unitInterval census299)))))))))))
+
+theorem span277to300 : interval (Census grid book) 277 300 :=
+  unionInterval span277to288 span288to300
+
+theorem span300to312 : interval (Census grid book) 300 312 :=
+  unionInterval (unitInterval census300)
+    (unionInterval (unitInterval census301)
+    (unionInterval (unitInterval census302)
+    (unionInterval (unitInterval census303)
+    (unionInterval (unitInterval census304)
+    (unionInterval (unitInterval census305)
+    (unionInterval (unitInterval census306)
+    (unionInterval (unitInterval census307)
+    (unionInterval (unitInterval census308)
+    (unionInterval (unitInterval census309)
+    (unionInterval (unitInterval census310)
+    (unitInterval census311)))))))))))
+
+theorem span312to324 : interval (Census grid book) 312 324 :=
+  unionInterval (unitInterval census312)
+    (unionInterval (unitInterval census313)
+    (unionInterval (unitInterval census314)
+    (unionInterval (unitInterval census315)
+    (unionInterval (unitInterval census316)
+    (unionInterval (unitInterval census317)
+    (unionInterval (unitInterval census318)
+    (unionInterval (unitInterval census319)
+    (unionInterval (unitInterval census320)
+    (unionInterval (unitInterval census321)
+    (unionInterval (unitInterval census322)
+    (unitInterval census323)))))))))))
+
+theorem span300to324 : interval (Census grid book) 300 324 :=
+  unionInterval span300to312 span312to324
+
+theorem span277to324 : interval (Census grid book) 277 324 :=
+  unionInterval span277to300 span300to324
+
+theorem span230to324 : interval (Census grid book) 230 324 :=
+  unionInterval span230to277 span277to324
+
+theorem span137to324 : interval (Census grid book) 137 324 :=
+  unionInterval span137to230 span230to324
+
+theorem atBook : ∀ ls ep tm n ws s tr t, (ls ++ [ep,tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep,tm]) ws s tr t →
+    Located (book (clients ls ep tm tr)) t ∧ AtMostN 43000 ls ep tm tr := by
+  refine fun ls ep tm n ws s tr t nd setup h ↦ ?_
+  have ⟨start,zero,empty⟩ := setup
+  have initial := (startIndex rows137to324 classifyTrap initGrid start
+    (show prefixRun ep 0 (ls ++ [ep,tm]) ws s [] s from ⟨rfl,rfl⟩)).2
+  have none : clients ls ep tm [] = [] := by
+    cases e : clients ls ep tm [] with
+    | nil => refine rfl
+    | cons f xs =>
+      have mem : f ∈ clients ls ep tm [] := e.symm ▸ List.mem_cons_self
+      refine False.elim (Bool.false_ne_true (List.mem_filter.mp mem).2)
+  have init : Located (book (clients ls ep tm [])) s := by
+    refine ⟨137, by decide +kernel, start.1, ?_⟩
+    simp only [book137, none, and_true]
+    have z : (s.getX 24#5).toNat = 0 := (congrArg BitVec.toNat zero).trans rfl
+    refine ⟨⟨z, by omega, ⟨fun _ mem ↦ False.elim (List.not_mem_nil mem),
+      fun f hf ↦ ⟨fun mem ↦ False.elim (List.not_mem_nil mem), fun _ ↦ empty f hf⟩⟩⟩,
+      fun _ mem ↦ False.elim (List.not_mem_nil mem)⟩
+  have ⟨last, limit⟩ := walkBook rows137to324 classifyTrap span137to324 (fun _ _ _ a ↦ a.1)
+    ls ep tm n ws s tr t 0 [] start.1 initial ⟨nd, fun _ bad ↦ False.elim (Bool.false_ne_true bad)⟩ init h
+  refine ⟨last, fun j _ ↦ limit j⟩
+
+theorem liveBalance_proof : liveBalance := by
+  refine fun ls ep tm n ws s tr t nd setup h ↦ ?_
+  have ⟨last, limit⟩ := atBook ls ep tm n ws s tr t nd setup h
+  have ⟨i, _, _, inv⟩ := last
+  refine ⟨(capAt inv.1).1, limit, fun j _ hi pc ↦ (locate last pc hi).1⟩
+
+theorem countLive_proof : countLive := by
+  refine fun ls ep tm n ws s tr t nd setup h pc ↦ ?_
+  have here := locate (atBook ls ep tm n ws s tr t nd setup h).1 pc (by omega)
+  simp only [book284] at here
+  have ⟨b, top⟩ := here
+  have ⟨start, zero, table, arena, sp, _⟩ := setup.1
+  have ⟨width, upper, done⟩ := reachableCount_proof ep n _ ws s tr t start zero table arena sp h pc
+  simp only [width] at upper
+  have k := (projectPrefix ep n _ ws s tr t 0 start h).1
+  have uniq := (generations_proof ls ep tm tr 0 nd k).1
+  have selected := selectedModes (s := t) uniq b.2.2 upper top
+  refine ⟨top, Nat.le_trans (List.Sublist.length_le List.filter_sublist) (Nat.le_of_eq b.1.symm),
+    done.1, fun fuel u log ret ↦ ?_⟩
+  have ⟨mapped', next, stack, regs, _, result⟩ := done.2 fuel u log ret
+  refine ⟨mapped', next, stack, regs, Eq.trans result selected⟩
+
+theorem excessClose_proof : excessClose := by
+  refine fun ls ep tm n ws s tr t nd setup h trap over ↦ ?_
+  have loc := (atBook ls ep tm n ws s tr t nd setup h).1
+  have sites := (checkedFetch trap).1.1
+  simp only [trailCheck, Bool.and_eq_true] at sites
+  have atSite := sites.2
+  have test : ((0xd4000001 : BitVec 32) == 0xd4000001) = true := rfl
+  simp only [test, Bool.not_true, Bool.false_or, trapBlocks, List.any_cons,
+    List.any_nil, Bool.or_false, Bool.or_eq_true, beq_iff_eq] at atSite
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have a := locate loc pc (by omega)
+    simp only [book144] at a
+    have ⟨size, cap, _⟩ := a.1
+    refine False.elim (by omega)
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have a := locate loc pc (by omega)
+    simp only [book171] at a
+    have ⟨size, cap, _⟩ := a.1
+    refine False.elim (by omega)
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have a := locate loc pc (by omega)
+    simp only [book198] at a
+    have ⟨size, cap, _⟩ := a.1
+    refine False.elim (by omega)
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have a := locate loc pc (by omega)
+    simp only [book213] at a
+    have ⟨size, cap, _⟩ := a.1
+    refine False.elim (by omega)
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have a := locate loc pc (by omega)
+    simp only [book219] at a
+    have ⟨size, cap, _⟩ := a.1
+    refine False.elim (by omega)
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have a := locate loc pc (by omega)
+    simp only [book235] at a
+    have ⟨size, cap, _⟩ := a.1
+    refine False.elim (by omega)
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have a := locate loc pc (by omega)
+    simp only [book252] at a
+    have ⟨_, _, _, room⟩ := a
+    have ⟨old, e, _, size, _⟩ := a.1
+    simp only [e, List.length_cons] at over
+    refine False.elim (by omega)
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have a := locate loc pc (by omega)
+    simp only [book268] at a
+    have ⟨old, e, small, size, cap, _, modes⟩ := a.1
+    have k := (projectPrefix ep n _ ws s tr t 0 setup.1.1 h).1
+    have uniq := (generations_proof ls ep tm tr 0 nd k).1
+    simp only [e, List.length_cons] at over
+    simp only [e, List.nodup_cons] at uniq
+    have tag : (t.getX 8).toNat = 57 := a.2.2
+    refine ⟨_, old, e, uniq.1, (modes _ small).2 uniq.1, ?_, pc, ?_⟩
+    · have full : (t.getX 24#5).toNat = 43000 := by omega
+      refine full
+    · simp only [request, tag]; refine rfl
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have a := locate loc pc (by omega)
+    simp only [book274] at a
+    have ⟨size, cap, _⟩ := a.1
+    refine False.elim (by omega)
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have a := locate loc pc (by omega)
+    simp only [book280] at a
+    have ⟨size, cap, _⟩ := a.1
+    refine False.elim (by omega)
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have a := locate loc pc (by omega)
+    simp only [book315] at a
+    have ⟨size, cap, _⟩ := a.1
+    refine False.elim (by omega)
+  have pc := atSite
+  · have a := locate loc pc (by omega)
+    simp only [book320] at a
+    have ⟨size, cap, _⟩ := a.1
+    refine False.elim (by omega)

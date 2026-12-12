@@ -529,3 +529,89 @@ def reachableRender : Prop :=
     completes t 289 400 Cell.TickLoopAarch64.renderBody fun u log =>
       tick.render.footprint 268436544 0x40079c (loaded log) (stored log) t.byteAt u.byteAt ∧
       tick.render.functional 268436544 (t.xn 1).toNat (t.xn 2).toNat u.byteAt
+
+-- Open generations are independent of epoll registration. A new accept
+-- replaces all earlier history for that number; close retires even on errno.
+def generations : Prop :=
+  ∀ ls ep tm h f, (ls ++ [ep, tm]).Nodup → kernelOk (ls ++ [ep, tm]) h = true →
+    let fs := openAfter (ls ++ [ep, tm]) h
+    let cs := clients ls ep tm h
+    cs.Nodup ∧ (f ∈ cs ↔ isConn h f = true) ∧
+    (∀ l, f ∉ fs → clients ls ep tm (h ++ [⟨.accept4 l, .ok f⟩]) = f :: cs ∧
+      afterAccept f (h ++ [⟨.accept4 l, .ok f⟩]) = some []) ∧
+    (∀ r, clients ls ep tm (h ++ [⟨.close f, r⟩]) = cs.erase f)
+
+def slotMode (m : Mem) (f : Nat) : Nat :=
+  (read32 m (BitVec.ofNat 64 (268443648 + 16*f))).toNat
+
+def vacantStart (s : State) : Prop :=
+  ready s ∧ s.getX 24 = 0 ∧ ∀ f, f < 43064 → slotMode s.mem f = 0
+
+def enrolled (m : Mem) (cs : List Nat) : Prop :=
+  (∀ f, f ∈ cs → f < 43064) ∧
+  ∀ f, f < 43064 → (f ∈ cs → slotMode m f = 1 ∨ slotMode m f = 2) ∧
+    (f ∉ cs → slotMode m f = 0)
+
+def settled (m : Mem) (x : Nat) (cs : List Nat) : Prop :=
+  x = cs.length ∧ x ≤ 43000 ∧ enrolled m cs
+
+-- Between accept and the mode store, the extra fd has no occupied slot.
+-- After that store it is enrolled but x24 still lags until word 261.
+def admitting (m : Mem) (x : Nat) (cs : List Nat) (f : Nat) : Prop :=
+  ∃ old, cs = f :: old ∧ f < 43064 ∧ settled m x old
+
+def retiring (m : Mem) (x : Nat) (cs : List Nat) (f : Nat) : Prop :=
+  ∃ old, old.Nodup ∧ f ∈ old ∧ cs = old.erase f ∧ settled m x old
+
+def modeTransitions : Prop :=
+  ∀ m x cs f (p : BitVec 64), p.toNat = 268443648 + 16*f →
+    (admitting m x cs f → x < 43000 → settled (write32 m p 1) (x+1) cs) ∧
+    (settled m x cs → f ∈ cs → settled (write32 m p 2) x cs) ∧
+    (retiring m x cs f → 0 < x ∧ x ≤ 43000 ∧ settled (write32 m p 0) (x-1) cs)
+
+def accepted (m : Mem) (x : Nat) (cs : List Nat) (r : BitVec 64) : Prop :=
+  ((r.setWidth 32).toInt < 0 ∧ settled m x cs) ∨
+  (0 ≤ (r.setWidth 32).toInt ∧ admitting m x cs r.toNat)
+
+def clearing (m : Mem) (x : Nat) (cs : List Nat) : Prop :=
+  0 < x ∧ x ≤ 43000 ∧ settled m (x-1) cs
+
+def balance (i : Nat) (s : State) (cs : List Nat) : Prop :=
+  let x := (s.getX 24#5).toNat
+  if i = 236 ∨ i = 237 then accepted s.mem x cs (s.getX 0#5)
+  else if (238 ≤ i ∧ i ≤ 244) ∨ i = 267 ∨ i = 268 then admitting s.mem x cs (s.getX 0#5).toNat
+  else if 245 ≤ i ∧ i ≤ 255 then admitting s.mem x cs (s.getX 14#5).toNat
+  else if 256 ≤ i ∧ i ≤ 261 then settled s.mem (x+1) cs
+  else if i = 220 ∨ i = 221 then retiring s.mem x cs (s.getX 28#5).toNat
+  else if i = 321 then retiring s.mem x cs (s.getX 16#5).toNat
+  else if i = 222 ∨ i = 322 then clearing s.mem x cs
+  else settled s.mem x cs
+
+def liveBalance : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t →
+    (t.getX 24#5).toNat ≤ 43000 ∧ AtMostN 43000 ls ep tm tr ∧
+    ∀ i, 137 ≤ i → i < 324 → t.pc = pcAt i → balance i t (clients ls ep tm tr)
+
+-- This counts mode 2 among the trace's live generations. Identifying those
+-- generations with Tick.served additionally needs the parser/send invariant.
+def modeClients (s : State) (cs : List Nat) : List Nat :=
+  cs.filter (fun f => (s.wordAt (268443648 + 16*f)).toNat == 2)
+
+def countLive : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t → t.pc = pcAt 284 →
+    let cs := clients ls ep tm tr
+    (∀ f, f ∈ cs → f < (t.xn 25).toNat) ∧
+    (modeClients t cs).length ≤ (t.xn 24).toNat ∧
+    completes t 284 441 Cell.TickLoopAarch64.slotsBody fun u _ =>
+      (u.wordAt 268436480).toNat = (modeClients t cs).length
+
+-- The cap+1 allowance is only for the overflow close. An excess client
+-- cannot be enrolled, and no intervening syscall may target another fd.
+def excessClose : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t → atTrap t →
+    43000 < (clients ls ep tm tr).length →
+    ∃ f old, clients ls ep tm tr = f :: old ∧ f ∉ old ∧ slotMode t.mem f = 0 ∧
+      (t.xn 24).toNat = 43000 ∧ t.pc = pcAt 268 ∧ request t = .close f

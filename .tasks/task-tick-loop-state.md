@@ -2,7 +2,7 @@
 id: task-tick-loop-state
 level: low
 status: pending
-blocked_by: ["task-tick-prove-cells", "task-tick-loop-indexed"]
+blocked_by: ["task-tick-prove-cells", "task-tick-loop-indexed", "task-tick-loop-serving"]
 ---
 
 # Prove tick's reachable data invariant and boundary progress
@@ -50,4 +50,34 @@ Done when the subset and axiom gates check the induction and progress on the shi
   x25, x26, x27 and SP alone, every reachable BL at 284 has a first return; every such return counts
   mode-2 slots in `[0,x25)` with mapped accesses. No Linux fd-limit premise needed for the x25 bound.
   This is `lean-ok` against draft laws, no loop rung. Open here: x24/live generations (including ADD
-  failure, transient accepts and stale events), modes, parser state, ages, serving snapshot and `AtMostN`.
+   failure, transient accepts and stale events), modes, parser state, ages, serving snapshot and `AtMostN`.
+
+## Evidence from `5d30462`
+
+- `e78071f` on cake: `generations` and `modeTransitions` in the
+  [loop binding](../proto/tick.ilk/laws/loop.aarch64.ilk.lean) checked through the subset and axiom
+  gates. For distinct initial descriptors and `kernelOk`, clients are duplicate-free and membership
+  is exactly `isConn`. Reaccepting a released number resets its connection history. Even an error
+  close erases the number. The mode-store lemmas handle install, promotion and release; kernel
+  replies and the three checked cell footprints preserve every mode word. These lemmas alone do
+  not establish reachability.
+- `8c2b75d`, cake: `liveBalance` inducts over [all loop words](../proto/tick.ilk/impl/aarch64/loop.ilk.lean)
+  and every `take` of the returned trace. `vacantStart` adds x24 = 0 and zero mode words below
+  43064 to `ready`. Start with distinct `ls ++ [ep,tm]`; arbitrary watches. No live-set, mode,
+  high-water, x24, cap or `kernelOk` premise. x24 ≤ 43000 and `AtMostN 43000` hold. The
+  [entry-PC table](../proto/tick.ilk/README.md#open-clients-and-occupied-slots) lists all temporary
+  discrepancies. The real mode tests reject free slots; membership is re-established for the
+  current generation even on a reused event number. ADD success is unnecessary for allocation.
+- `bf01ada`, `excessClose` at every reachable trap over cap: x24 = 43000, word 268 closes the extra fd,
+  its mode is zero. `countLive` at 284 proves x25 covers every live fd. The first return exists
+  and every such return counts mode-2 entries among `clients`, bounded by x24. Cake checked all
+  65 draft laws through both gates (`lean-ok`, no loop rung); [ledger](../proto/ledger.json)
+  text `60d97499e953adaefda0def3e57350cb564539e983b2b945cd206981ba421865`.
+  No trusted-base changes.
+- [Mutation replay](../proto/tick.ilk/laws/loop_mutant.py) on cake: original `lean-ok`, regenerated
+  word 261 `91000718` → `91000b18` (x24 += 2) rejected in `allocSlot_proof` and `census261`.
+  The skipped close, inverted fd guard and displaced ADD store still fail in exactly the
+  [indexed task's obligations](task-tick-loop-indexed.md). The generator requests an argument
+  proof only when the successor needs it, avoiding a spurious extra field for the skipped close.
+- Remaining: [per-generation parser, age and serving invariant](task-tick-loop-serving.md).
+  Compose that result with `countLive` for the serving snapshot, then close this task.
