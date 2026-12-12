@@ -1,4 +1,4 @@
-# objdump -d -M no-aliases (GNU objdump (GNU Binutils) 2.46.0) on 4117 words: the cells', bit flips of them, random. word, text.
+# objdump -d -M no-aliases (GNU objdump (GNU Binutils) 2.46.0) on 4521 words: the cells', bit flips of them, random. word, text.
 d37ef4cb	ubfm x11, x6, #62, #61
 d37df0a6	ubfm x6, x5, #61, #60
 91003cc6	add x6, x6, #0xf
@@ -4116,3 +4116,407 @@ cc402bfe	.inst 0xcc402bfe ; undefined
 6c4023fe	ldnp d30, d8, [sp]
 54402bfe	bc.al 0x8057c
 4c402b7f	ld1 {v31.4s-v2.4s}, [x27]
+100003a9	adr x9, 0x74
+100003a8	adr x8, 0x74
+100003ab	adr x11, 0x74
+100003ad	adr x13, 0x74
+100003a1	adr x1, 0x74
+100003b9	adr x25, 0x74
+10000389	adr x9, 0x70
+100003e9	adr x9, 0x7c
+10000329	adr x9, 0x64
+100002a9	adr x9, 0x54
+100001a9	adr x9, 0x34
+100007a9	adr x9, 0xf4
+10000ba9	adr x9, 0x174
+100013a9	adr x9, 0x274
+100023a9	adr x9, 0x474
+100043a9	adr x9, 0x874
+100083a9	adr x9, 0x1074
+100103a9	adr x9, 0x2074
+100203a9	adr x9, 0x4074
+100403a9	adr x9, 0x8074
+100803a9	adr x9, 0x10074
+101003a9	adr x9, 0x20074
+102003a9	adr x9, 0x40074
+104003a9	adr x9, 0x80074
+108003a9	adr x9, 0xfffffffffff00074
+110003a9	add w9, w29, #0x0
+120003a9	and w9, w29, #0x1
+140003a9	b 0xea4
+180003a9	ldr w9, 0x74
+000003a9	udf #937
+300003a9	adr x9, 0x75
+500003a9	adr x9, 0x76
+900003a9	adrp x9, 0x73f2c
+180203a9	ldr w9, 0x4074
+102013a9	adr x9, 0x40274
+100003c9	adr x9, 0x78
+100003eb	adr x11, 0x7c
+100103e9	adr x9, 0x207c
+100001a8	adr x8, 0x34
+102003a1	adr x1, 0x40074
+100027a9	adr x9, 0x4f4
+110003b9	add w25, w29, #0x0
+300001a9	adr x9, 0x35
+900002a9	adrp x9, 0x53f00
+100000a9	adr x9, 0x14
+9acc082d	udiv x13, x1, x12
+9acc082c	udiv x12, x1, x12
+9acc082f	udiv x15, x1, x12
+9acc0829	udiv x9, x1, x12
+9acc0825	udiv x5, x1, x12
+9acc083d	udiv x29, x1, x12
+9acc080d	udiv x13, x0, x12
+9acc086d	udiv x13, x3, x12
+9acc08ad	udiv x13, x5, x12
+9acc092d	udiv x13, x9, x12
+9acc0a2d	udiv x13, x17, x12
+9acc0c2d	sdiv x13, x1, x12
+9acc002d	subp x13, x1, x12
+9acc182d	.inst 0x9acc182d ; undefined
+9acc282d	asrv x13, x1, x12
+9acc482d	.inst 0x9acc482d ; undefined
+9acc882d	.inst 0x9acc882d ; undefined
+9acd082d	udiv x13, x1, x13
+9ace082d	udiv x13, x1, x14
+9ac8082d	udiv x13, x1, x8
+9ac4082d	udiv x13, x1, x4
+9adc082d	udiv x13, x1, x28
+9aec082d	.inst 0x9aec082d ; undefined
+9a8c082d	.inst 0x9a8c082d ; undefined
+9a4c082d	.inst 0x9a4c082d ; undefined
+9bcc082d	umulh x13, x1, x12
+98cc082d	ldrsw x13, 0xfffffffffff98104
+9ecc082d	.inst 0x9ecc082d ; undefined
+92cc082d	movn x13, #0x6041, lsl #32
+8acc082d	and x13, x1, x12, ror #2
+bacc082d	.inst 0xbacc082d ; undefined
+dacc082d	.inst 0xdacc082d ; undefined
+1acc082d	udiv w13, w1, w12
+9acc0c3d	sdiv x29, x1, x12
+98cc086d	ldrsw x13, 0xfffffffffff9810c
+9aec083d	.inst 0x9aec083d ; undefined
+9acc08ed	udiv x13, x7, x12
+92cc092d	movn x13, #0x6049, lsl #32
+9ac80c2d	sdiv x13, x1, x8
+9acc1829	.inst 0x9acc1829 ; undefined
+98cc08ad	ldrsw x13, 0xfffffffffff98114
+9aec002d	.inst 0x9aec002d ; undefined
+9a4c0c2d	.inst 0x9a4c0c2d ; undefined
+9bcc082c	umulh x12, x1, x12
+9acc088d	udiv x13, x4, x12
+9b0c85ae	msub x14, x13, x12, x1
+9b0c85af	msub x15, x13, x12, x1
+9b0c85ac	msub x12, x13, x12, x1
+9b0c85aa	msub x10, x13, x12, x1
+9b0c85a6	msub x6, x13, x12, x1
+9b0c85be	msub x30, x13, x12, x1
+9b0c858e	msub x14, x12, x12, x1
+9b0c85ee	msub x14, x15, x12, x1
+9b0c852e	msub x14, x9, x12, x1
+9b0c84ae	msub x14, x5, x12, x1
+9b0c87ae	msub x14, x29, x12, x1
+9b0c81ae	msub x14, x13, x12, x0
+9b0c8dae	msub x14, x13, x12, x3
+9b0c95ae	msub x14, x13, x12, x5
+9b0ca5ae	msub x14, x13, x12, x9
+9b0cc5ae	msub x14, x13, x12, x17
+9b0c05ae	madd x14, x13, x12, x1
+9b0d85ae	msub x14, x13, x13, x1
+9b0e85ae	msub x14, x13, x14, x1
+9b0885ae	msub x14, x13, x8, x1
+9b0485ae	msub x14, x13, x4, x1
+9b1c85ae	msub x14, x13, x28, x1
+9b2c85ae	smsubl x14, w13, w12, x1
+9b4c85ae	.inst 0x9b4c85ae ; undefined
+9b8c85ae	.inst 0x9b8c85ae ; undefined
+9a0c85ae	.inst 0x9a0c85ae ; undefined
+990c85ae	.inst 0x990c85ae ; undefined
+9f0c85ae	.inst 0x9f0c85ae ; undefined
+930c85ae	.inst 0x930c85ae ; undefined
+8b0c85ae	add x14, x13, x12, lsl #33
+bb0c85ae	.inst 0xbb0c85ae ; undefined
+db0c85ae	.inst 0xdb0c85ae ; undefined
+1b0c85ae	msub w14, w13, w12, w1
+0b0c85ae	.inst 0x0b0c85ae ; undefined
+9a0c85a6	.inst 0x9a0c85a6 ; undefined
+bb0c85be	.inst 0xbb0c85be ; undefined
+9b0885aa	msub x10, x13, x8, x1
+9b4c95ae	.inst 0x9b4c95ae ; undefined
+9b9c85ae	.inst 0x9b9c85ae ; undefined
+9b0c85ad	msub x13, x13, x12, x1
+9b1c85a6	msub x6, x13, x28, x1
+9b0c878e	msub x14, x28, x12, x1
+970c85ae	bl 0xfffffffffc3216b8
+9f0485ae	.inst 0x9f0485ae ; undefined
+db0c85ee	.inst 0xdb0c85ee ; undefined
+382a680e	strb w14, [x0, x10]
+382a680f	strb w15, [x0, x10]
+382a680c	strb w12, [x0, x10]
+382a680a	strb w10, [x0, x10]
+382a6806	strb w6, [x0, x10]
+382a681e	strb w30, [x0, x10]
+382a682e	strb w14, [x1, x10]
+382a684e	strb w14, [x2, x10]
+382a688e	strb w14, [x4, x10]
+382a690e	strb w14, [x8, x10]
+382a6a0e	strb w14, [x16, x10]
+382a6c0e	.inst 0x382a6c0e ; undefined
+382a600e	ldumaxb w10, w14, [x0]
+382a780e	strb w14, [x0, x10, lsl #0]
+382a480e	strb w14, [x0, w10, uxtw]
+382a280e	.inst 0x382a280e ; undefined
+382ae80e	strb w14, [x0, x10, sxtx]
+382b680e	strb w14, [x0, x11]
+3828680e	strb w14, [x0, x8]
+382e680e	strb w14, [x0, x14]
+3822680e	strb w14, [x0, x2]
+383a680e	strb w14, [x0, x26]
+380a680e	sttrb w14, [x0, #166]
+386a680e	ldrb w14, [x0, x10]
+38aa680e	ldrsb x14, [x0, x10]
+392a680e	strb w14, [x0, #2714]
+3a2a680e	.inst 0x3a2a680e ; undefined
+3c2a680e	str b14, [x0, x10]
+302a680e	adr x14, 0x54d01
+282a680e	stnp w14, w26, [x0, #-176]
+182a680e	ldr w14, 0x54d00
+782a680e	strh w14, [x0, x10]
+b82a680e	str w14, [x0, x10]
+b822680e	str w14, [x0, x2]
+38aae80e	ldrsb x14, [x0, x10, sxtx]
+3828684e	strb w14, [x2, x8]
+286a680e	ldnp w14, w26, [x0, #-176]
+38aa6c0e	.inst 0x38aa6c0e ; undefined
+3828680a	strb w10, [x0, x8]
+7a2a680e	.inst 0x7a2a680e ; undefined
+382a6802	strb w2, [x0, x10]
+382a6c8e	.inst 0x382a6c8e ; undefined
+28aa680e	stp w14, w26, [x0], #-176
+382a681a	strb w26, [x0, x10]
+386a682e	ldrb w14, [x1, x10]
+386a684b	ldrb w11, [x2, x10]
+386a684a	ldrb w10, [x2, x10]
+386a6849	ldrb w9, [x2, x10]
+386a684f	ldrb w15, [x2, x10]
+386a6843	ldrb w3, [x2, x10]
+386a685b	ldrb w27, [x2, x10]
+386a686b	ldrb w11, [x3, x10]
+386a680b	ldrb w11, [x0, x10]
+386a68cb	ldrb w11, [x6, x10]
+386a694b	ldrb w11, [x10, x10]
+386a6a4b	ldrb w11, [x18, x10]
+386a6c4b	.inst 0x386a6c4b ; undefined
+386a604b	ldumaxlb w10, w11, [x2]
+386a784b	ldrb w11, [x2, x10, lsl #0]
+386a484b	ldrb w11, [x2, w10, uxtw]
+386a284b	.inst 0x386a284b ; undefined
+386ae84b	ldrb w11, [x2, x10, sxtx]
+386b684b	ldrb w11, [x2, x11]
+3868684b	ldrb w11, [x2, x8]
+386e684b	ldrb w11, [x2, x14]
+3862684b	ldrb w11, [x2, x2]
+387a684b	ldrb w11, [x2, x26]
+384a684b	ldtrb w11, [x2, #166]
+382a684b	strb w11, [x2, x10]
+38ea684b	ldrsb w11, [x2, x10]
+396a684b	ldrb w11, [x2, #2714]
+3a6a684b	.inst 0x3a6a684b ; undefined
+3c6a684b	ldr b11, [x2, x10]
+306a684b	adr x11, 0xd4d09
+286a684b	ldnp w11, w26, [x2, #-176]
+186a684b	ldr w11, 0xd4d08
+786a684b	ldrh w11, [x2, x10]
+b86a684b	ldr w11, [x2, x10]
+386a7a4b	ldrb w11, [x18, x10, lsl #0]
+3cea684b	ldr q11, [x2, x10]
+386a204b	ldeorlb w10, w11, [x2]
+386a284a	.inst 0x386a284a ; undefined
+386a704b	lduminlb w10, w11, [x2]
+396a680b	ldrb w11, [x0, #2714]
+386a684d	ldrb w13, [x2, x10]
+386aea4b	ldrb w11, [x18, x10, sxtx]
+3868680b	ldrb w11, [x0, x8]
+786a694b	ldrh w11, [x10, x10]
+386a6853	ldrb w19, [x2, x10]
+386a6beb	ldrb w11, [sp, x10]
+386a6bea	ldrb w10, [sp, x10]
+386a6be9	ldrb w9, [sp, x10]
+386a6bef	ldrb w15, [sp, x10]
+386a6be3	ldrb w3, [sp, x10]
+386a6bfb	ldrb w27, [sp, x10]
+386a6bcb	ldrb w11, [x30, x10]
+386a6bab	ldrb w11, [x29, x10]
+386a6b6b	ldrb w11, [x27, x10]
+386a6aeb	ldrb w11, [x23, x10]
+386a69eb	ldrb w11, [x15, x10]
+386a6feb	.inst 0x386a6feb ; undefined
+386a63eb	ldumaxlb w10, w11, [sp]
+386a7beb	ldrb w11, [sp, x10, lsl #0]
+386a4beb	ldrb w11, [sp, w10, uxtw]
+386a2beb	.inst 0x386a2beb ; undefined
+386aebeb	ldrb w11, [sp, x10, sxtx]
+386b6beb	ldrb w11, [sp, x11]
+38686beb	ldrb w11, [sp, x8]
+386e6beb	ldrb w11, [sp, x14]
+38626beb	ldrb w11, [sp, x2]
+387a6beb	ldrb w11, [sp, x26]
+384a6beb	ldtrb w11, [sp, #166]
+382a6beb	strb w11, [sp, x10]
+38ea6beb	ldrsb w11, [sp, x10]
+396a6beb	ldrb w11, [sp, #2714]
+3a6a6beb	.inst 0x3a6a6beb ; undefined
+3c6a6beb	ldr b11, [sp, x10]
+306a6beb	adr x11, 0xd4d7d
+286a6beb	ldnp w11, w26, [sp, #-176]
+186a6beb	ldr w11, 0xd4d7c
+786a6beb	ldrh w11, [sp, x10]
+b86a6beb	ldr w11, [sp, x10]
+386a6bed	ldrb w13, [sp, x10]
+396a69eb	ldrb w11, [x15, #2714]
+286e6beb	ldnp w11, w26, [sp, #-144]
+38eaebeb	ldrsb w11, [sp, x10, sxtx]
+3a6aebeb	.inst 0x3a6aebeb ; undefined
+382a6feb	.inst 0x382a6feb ; undefined
+386a7feb	.inst 0x386a7feb ; undefined
+386a4bab	ldrb w11, [x29, w10, uxtw]
+386a6b6f	ldrb w15, [x27, x10]
+787a6beb	ldrh w11, [sp, x26]
+386a6bf9	ldrb w25, [sp, x10]
+386a6bdb	ldrb w27, [x30, x10]
+70fffffe	adr x30, 0xffffffffffffffff
+70ffffff	adr xzr, 0xffffffffffffffff
+70fffffc	adr x28, 0xffffffffffffffff
+70fffffa	adr x26, 0xffffffffffffffff
+70fffff6	adr x22, 0xffffffffffffffff
+70ffffee	adr x14, 0xffffffffffffffff
+70ffffde	adr x30, 0xfffffffffffffffb
+70ffffbe	adr x30, 0xfffffffffffffff7
+70ffff7e	adr x30, 0xffffffffffffffef
+70fffefe	adr x30, 0xffffffffffffffdf
+70fffdfe	adr x30, 0xffffffffffffffbf
+70fffbfe	adr x30, 0xffffffffffffff7f
+70fff7fe	adr x30, 0xfffffffffffffeff
+70ffeffe	adr x30, 0xfffffffffffffdff
+70ffdffe	adr x30, 0xfffffffffffffbff
+70ffbffe	adr x30, 0xfffffffffffff7ff
+70ff7ffe	adr x30, 0xffffffffffffefff
+70fefffe	adr x30, 0xffffffffffffdfff
+70fdfffe	adr x30, 0xffffffffffffbfff
+70fbfffe	adr x30, 0xffffffffffff7fff
+70f7fffe	adr x30, 0xfffffffffffeffff
+70effffe	adr x30, 0xfffffffffffdffff
+70dffffe	adr x30, 0xfffffffffffbffff
+70bffffe	adr x30, 0xfffffffffff7ffff
+707ffffe	adr x30, 0xfffff
+71fffffe	.inst 0x71fffffe ; undefined
+72fffffe	.inst 0x72fffffe ; undefined
+74fffffe	cbhne w30, wzr, 0xfffffffffffffffc
+78fffffe	.inst 0x78fffffe ; undefined
+60fffffe	.inst 0x60fffffe ; undefined
+50fffffe	adr x30, 0xfffffffffffffffe
+30fffffe	adr x30, 0xfffffffffffffffd
+f0fffffe	adrp x30, 0xffffffffffffeaf8
+70ebfffe	adr x30, 0xfffffffffffd7fff
+70ff9ffe	adr x30, 0xfffffffffffff3ff
+70dfdffe	adr x30, 0xfffffffffffbfbff
+50fffff6	adr x22, 0xfffffffffffffffe
+70effffa	adr x26, 0xfffffffffffdffff
+70fff7de	adr x30, 0xfffffffffffffefb
+54fffffe	bc.al 0xfffffffffffffffc
+70fffdbe	adr x30, 0xffffffffffffffb7
+74ffbffe	cbbne w30, wzr, 0xfffffffffffffffc
+70f7ffbe	adr x30, 0xfffffffffffefff7
+f0ffeffe	adrp x30, 0xffffffffffdfeacc
+60effffe	.inst 0x60effffe ; undefined
+9adf083f	udiv xzr, x1, xzr
+9adf083e	udiv x30, x1, xzr
+9adf083d	udiv x29, x1, xzr
+9adf083b	udiv x27, x1, xzr
+9adf0837	udiv x23, x1, xzr
+9adf082f	udiv x15, x1, xzr
+9adf081f	udiv xzr, x0, xzr
+9adf087f	udiv xzr, x3, xzr
+9adf08bf	udiv xzr, x5, xzr
+9adf093f	udiv xzr, x9, xzr
+9adf0a3f	udiv xzr, x17, xzr
+9adf0c3f	sdiv xzr, x1, xzr
+9adf003f	subp xzr, x1, sp
+9adf183f	.inst 0x9adf183f ; undefined
+9adf283f	asrv xzr, x1, xzr
+9adf483f	.inst 0x9adf483f ; undefined
+9adf883f	.inst 0x9adf883f ; undefined
+9ade083f	udiv xzr, x1, x30
+9add083f	udiv xzr, x1, x29
+9adb083f	udiv xzr, x1, x27
+9ad7083f	udiv xzr, x1, x23
+9acf083f	udiv xzr, x1, x15
+9aff083f	.inst 0x9aff083f ; undefined
+9a9f083f	.inst 0x9a9f083f ; undefined
+9a5f083f	.inst 0x9a5f083f ; undefined
+9bdf083f	umulh xzr, x1, xzr
+98df083f	ldrsw xzr, 0xfffffffffffbe104
+9edf083f	.inst 0x9edf083f ; undefined
+92df083f	movn xzr, #0xf841, lsl #32
+8adf083f	and xzr, x1, xzr, ror #2
+badf083f	.inst 0xbadf083f ; undefined
+dadf083f	.inst 0xdadf083f ; undefined
+1adf083f	udiv wzr, w1, wzr
+9ad7083e	udiv x30, x1, x23
+badf003f	subps xzr, x1, sp
+9a5f183f	.inst 0x9a5f183f ; undefined
+9adf0a3b	udiv x27, x17, xzr
+1adf0c3f	sdiv wzr, w1, wzr
+9adf082b	udiv x11, x1, xzr
+9adf883e	.inst 0x9adf883e ; undefined
+9bde083f	umulh xzr, x1, x30
+9add483f	.inst 0x9add483f ; undefined
+9ade083d	udiv x29, x1, x30
+98df003f	ldrsw xzr, 0xfffffffffffbe004
+9ade082f	udiv x15, x1, x30
+9b1ffc20	msub x0, x1, xzr, xzr
+9b1ffc21	msub x1, x1, xzr, xzr
+9b1ffc22	msub x2, x1, xzr, xzr
+9b1ffc24	msub x4, x1, xzr, xzr
+9b1ffc28	msub x8, x1, xzr, xzr
+9b1ffc30	msub x16, x1, xzr, xzr
+9b1ffc00	msub x0, x0, xzr, xzr
+9b1ffc60	msub x0, x3, xzr, xzr
+9b1ffca0	msub x0, x5, xzr, xzr
+9b1ffd20	msub x0, x9, xzr, xzr
+9b1ffe20	msub x0, x17, xzr, xzr
+9b1ff820	msub x0, x1, xzr, x30
+9b1ff420	msub x0, x1, xzr, x29
+9b1fec20	msub x0, x1, xzr, x27
+9b1fdc20	msub x0, x1, xzr, x23
+9b1fbc20	msub x0, x1, xzr, x15
+9b1f7c20	madd x0, x1, xzr, xzr
+9b1efc20	msub x0, x1, x30, xzr
+9b1dfc20	msub x0, x1, x29, xzr
+9b1bfc20	msub x0, x1, x27, xzr
+9b17fc20	msub x0, x1, x23, xzr
+9b0ffc20	msub x0, x1, x15, xzr
+9b3ffc20	smsubl x0, w1, wzr, xzr
+9b5ffc20	.inst 0x9b5ffc20 ; undefined
+9b9ffc20	.inst 0x9b9ffc20 ; undefined
+9a1ffc20	.inst 0x9a1ffc20 ; undefined
+991ffc20	.inst 0x991ffc20 ; undefined
+9f1ffc20	.inst 0x9f1ffc20 ; undefined
+931ffc20	.inst 0x931ffc20 ; undefined
+8b1ffc20	add x0, x1, xzr, lsl #63
+bb1ffc20	.inst 0xbb1ffc20 ; undefined
+db1ffc20	.inst 0xdb1ffc20 ; undefined
+1b1ffc20	msub w0, w1, wzr, wzr
+bb1ff820	.inst 0xbb1ff820 ; undefined
+9f1fdc20	.inst 0x9f1fdc20 ; undefined
+db1fbc20	.inst 0xdb1fbc20 ; undefined
+9b37fc20	smsubl x0, w1, w23, xzr
+931ff820	.inst 0x931ff820 ; undefined
+9b1fec28	msub x8, x1, xzr, x27
+9b9ff820	.inst 0x9b9ff820 ; undefined
+9b9ffd20	.inst 0x9b9ffd20 ; undefined
+9b1ffc2c	msub x12, x1, xzr, xzr
+9b5fdc20	.inst 0x9b5fdc20 ; undefined
+9b1ffc70	msub x16, x3, xzr, xzr
+8b9ffc20	add x0, x1, xzr, asr #63

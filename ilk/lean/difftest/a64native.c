@@ -182,7 +182,8 @@ static uint32_t rv32(Rng *r, int edge) {
 enum Kind {
   K_ADDIMM, K_SUBSIMMW, K_UBFM, K_ANDIMM, K_ADDEXT, K_SUBEXT, K_ADDSH, K_SUBSSH, K_ORRSH, K_MOVZ32, K_MOVZ64,
   K_MOVN32, K_MADD, K_CSINVW, K_BCOND, K_B, K_RET, K_LDRW, K_STRW, K_DUP, K_MOVI, K_INS, K_ORRV, K_ANDV, K_BICV,
-  K_LD1, K_ST1, K_CMEQZ, K_CMGEZ, K_CMEQ, K_CMGE, K_SUBV, K_ADDV, K_ABS, K_FMUL, K_LD1X4, K_LD1X4P, K_ST1X4P
+  K_LD1, K_ST1, K_CMEQZ, K_CMGEZ, K_CMEQ, K_CMGE, K_SUBV, K_ADDV, K_ABS, K_FMUL, K_LD1X4, K_LD1X4P, K_ST1X4P,
+  K_ADR, K_UDIV, K_MSUB, K_LDRB, K_STRB
 };
 /* gpr: which of the fields are general-purpose register numbers (so they must avoid x18) */
 enum { D = 1, N = 2, M = 4, A = 8 };
@@ -203,7 +204,23 @@ static const Meta metas[] = {
   {"SUB_asimdsame_only", K_SUBV, 0}, {"ADD_asimdsame_only", K_ADDV, 0}, {"ABS_asimdmisc_R", K_ABS, 0},
   {"FMUL_asimdsame_only", K_FMUL, 0}, {"LD1_asisdlse_R4_4v", K_LD1X4, N}, {"LD1_asisdlsep_I4_i4", K_LD1X4P, N},
   {"ST1_asisdlsep_I4_i4", K_ST1X4P, N},
+  {"ADR_only_pcreladdr", K_ADR, D}, {"UDIV_64_dp_2src", K_UDIV, D | N | M}, {"MSUB_64A_dp_3src", K_MSUB, D | N | M | A},
+  {"LDRB_32BL_ldst_regoff", K_LDRB, D | N | M}, {"STRB_32BL_ldst_regoff", K_STRB, D | N | M},
 };
+
+/* UDIV's edge operands: every ordered pair is run as (dividend, divisor). Zero as a divisor, the largest dividend
+   by one, the sign boundaries (a signed divide differs there), powers of two and their neighbours, and pairs whose
+   quotient is 0, 1 or just under a power of two. */
+static const uint64_t divpool[] = {
+  0, 1, 2, 3, 7, 10, 0xff, 0x100, 0xffffffffull, 0x100000000ull, 0x100000001ull, 0x7fffffffffffffffull,
+  0x8000000000000000ull, 0x8000000000000001ull, 0xfffffffffffffffeull, 0xffffffffffffffffull, 9999999999ull,
+  10000000000ull, 0x123456789abcdef0ull, 0xfedcba9876543210ull,
+};
+enum { NDIV = (int)(sizeof divpool / sizeof divpool[0]) };
+/* ADR's 21-bit immediates for the edge set: both ends, both sides of zero and of the sign bit, single bits. */
+static const int adrlist[32] = {0, 1, 2, 3, 4, -1, -2, -3, -4, 1048575, -1048576, 1048574, -1048575, 524288, -524288,
+                                524287, -524289, 4096, -4096, 4095, -4097, 65536, -65536, 255, 256, -255, -256,
+                                0x55555, -0x55556, 0xaaaab - 0x100000, 0x74, 0x114};
 
 /* ------------------------------------------------------------------------------------------ float32 operands */
 
@@ -306,7 +323,10 @@ static void edge_size(enum Kind k, uint64_t *ne, uint64_t *reps) {
   case K_ADDSH: case K_SUBSSH: case K_ORRSH: *ne = 64; *reps = 16; break;
   case K_MOVZ32: case K_MOVN32: *ne = 32; *reps = 8; break;
   case K_MOVZ64: *ne = 64; *reps = 4; break;
-  case K_MADD: *ne = 1; *reps = 4096; break;
+  case K_MADD: case K_MSUB: *ne = 1; *reps = 4096; break;
+  case K_ADR: *ne = 32; *reps = 64; break;
+  case K_UDIV: *ne = NDIV * NDIV; *reps = 8; break;
+  case K_LDRB: case K_STRB: *ne = 256; *reps = 8; break;
   case K_CSINVW: *ne = 256; *reps = 16; break;
   case K_BCOND: *ne = 16 * 16 * 24; *reps = 1; break;
   case K_B: *ne = 2 * BR_K + 16; *reps = 1; break;
@@ -389,7 +409,7 @@ static int gen_case(const Enc *e, Rng *r, int edge, uint64_t idx, Case *c) {
   if (free_field(e->mask, 0, 5) && below(r, 12) == 0) w = setf(w, 0, 5, 31);
   if (free_field(e->mask, 16, 5) && below(r, 8) == 0) w = setf(w, 16, 5, getf(w, 5, 5));
   if (free_field(e->mask, 16, 5) && below(r, 12) == 0) w = setf(w, 16, 5, 31);
-  if (m->kind == K_MADD) {
+  if (m->kind == K_MADD || m->kind == K_MSUB) {
     if (below(r, 4) == 0) w = setf(w, 10, 5, 31);
     else if (below(r, 6) == 0) w = setf(w, 10, 5, getf(w, 0, 5));
   }
@@ -480,6 +500,39 @@ static int gen_case(const Enc *e, Rng *r, int edge, uint64_t idx, Case *c) {
         xn = (rng(r) & ~15ull) | lo; c->pre.sp = xn;
       } else { xn = (rv64(r, edge) & ~mk) | (T & mk); c->pre.x[rn] = xn; }
       c->pre.x[rm] = ((T - xn) >> sh) | (sh ? ((rng(r) & mk) << (64 - sh)) : 0);
+    }
+    break;
+  }
+  case K_ADR:
+    /* PC-relative and nothing else: safe wherever it runs. The model is given the slot's real address as PC. */
+    if (edge) { uint32_t imm = (uint32_t)adrlist[combo] & 0x1fffff; w = setf(setf(w, 29, 2, imm & 3), 5, 19, imm >> 2); }
+    break;
+  case K_UDIV:
+    /* The edge set puts every ordered pair of divpool in (Xn, Xm), where the two are different registers and
+       neither is XZR; with XZR as the divisor or Xn = Xm the case is still run (division by zero, x / x). */
+    rn = getf(w, 5, 5); rm = getf(w, 16, 5);
+    if (edge) {
+      if (rn != 31) c->pre.x[rn] = divpool[combo / NDIV];
+      if (rm != 31 && rm != rn) c->pre.x[rm] = divpool[combo % NDIV];
+    } else if (below(r, 4) == 0 && rm != 31) c->pre.x[rm] = below(r, 3) == 0 ? 0 : 1 + below(r, 16);
+    break;
+  case K_LDRB: case K_STRB: {
+    /* The address is Xn|SP + Xm, and it must be T, one byte inside the sandbox; solved as for K_LDRW with no shift. */
+    uint32_t t = edge ? (uint32_t)combo : (uint32_t)below(r, 256);
+    rn = getf(w, 5, 5); rm = getf(w, 16, 5);
+    c->mis = rn == 31 && (edge ? idx % 6 == 0 : below(r, 6) == 0);
+    if (rn == 31 && rm == 31) { t &= ~15u; if (c->mis) t += 1 + (uint32_t)below(r, 15); }
+    if (rm == rn && rn != 31) t &= ~1u;          /* 2 Xn = T needs an even T */
+    uint64_t T = c->buf + t;
+    if (rm == 31) {
+      if (rn == 31) c->pre.sp = T; else c->pre.x[rn] = T;
+    } else if (rm == rn) {
+      c->pre.x[rn] = (T >> 1) | ((rng(r) & 1) << 63);
+    } else {
+      uint64_t xn;
+      if (rn == 31) { xn = (rng(r) & ~15ull) | (c->mis ? 1 + below(r, 15) : 0); c->pre.sp = xn; }
+      else { xn = rv64(r, edge); c->pre.x[rn] = xn; }
+      c->pre.x[rm] = T - xn;
     }
     break;
   }

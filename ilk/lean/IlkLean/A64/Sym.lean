@@ -444,6 +444,33 @@ theorem exec_st1FourPost4s (rn rt : BitVec 5) (s : State) :
           (s.getXSP rn + 64)).next,
         some { store := true, addr := s.getXSP rn, bytes := 64 }) := rfl
 
+-- ADR_only_pcreladdr
+theorem exec_adr (immlo : BitVec 2) (immhi : BitVec 19) (rd : BitVec 5) (s : State) :
+    exec (.adr immlo immhi rd) s = .ok ((s.setX rd (s.pc + (immhi ++ immlo).signExtend 64)).next, none) := rfl
+
+-- UDIV_64_dp_2src
+theorem exec_udiv (rm rn rd : BitVec 5) (s : State) :
+    exec (.udiv rm rn rd) s = .ok ((s.setX rd (if s.getX rm = 0 then 0
+      else BitVec.ofNat 64 ((s.getX rn).toNat / (s.getX rm).toNat))).next, none) := rfl
+
+-- MSUB_64A_dp_3src
+theorem exec_msub (rm ra rn rd : BitVec 5) (s : State) :
+    exec (.msub rm ra rn rd) s = .ok ((s.setX rd (s.getX ra - s.getX rn * s.getX rm)).next, none) := rfl
+
+-- LDRB_32BL_ldst_regoff
+theorem exec_ldrb (rm rn rt : BitVec 5) (s : State) :
+    exec (.ldrb rm rn rt) s =
+      if spMisaligned s rn = true then .error (.spAlign s.pc s.sp)
+      else .ok ((s.setW rt ((s.mem (s.getXSP rn + s.getX rm)).setWidth 32)).next,
+        some { store := false, addr := s.getXSP rn + s.getX rm, bytes := 1 }) := rfl
+
+-- STRB_32BL_ldst_regoff
+theorem exec_strb (rm rn rt : BitVec 5) (s : State) :
+    exec (.strb rm rn rt) s =
+      if spMisaligned s rn = true then .error (.spAlign s.pc s.sp)
+      else .ok ((s.setMem (write8 s.mem (s.getXSP rn + s.getX rm) ((s.getX rt).setWidth 8))).next,
+        some { store := true, addr := s.getXSP rn + s.getX rm, bytes := 1 }) := rfl
+
 -- CheckSPAlignment applies only when the base register number is 31.
 theorem spMisaligned_eq (s : State) (rn : BitVec 5) :
     spMisaligned s rn = (decide (rn = 31#5) && decide (s.sp.toNat % 16 ≠ 0)) := rfl

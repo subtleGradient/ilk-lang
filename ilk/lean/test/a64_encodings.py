@@ -58,6 +58,11 @@ RESTRICT = {
     "LD1_asisdlse_R4_4v": ("ld1_advsimd_mult", 0x40000C00, 0x40000800, "Q = 1, size = 10 (.4S)"),
     "LD1_asisdlsep_I4_i4": ("ld1_advsimd_mult", 0x40000C00, 0x40000800, "Q = 1, size = 10 (.4S)"),
     "ST1_asisdlsep_I4_i4": ("st1_advsimd_mult", 0x40000C00, 0x40000800, "Q = 1, size = 10 (.4S)"),
+    "ADR_only_pcreladdr": ("adr", 0, 0, ""),
+    "UDIV_64_dp_2src": ("udiv", 0, 0, ""),
+    "MSUB_64A_dp_3src": ("msub", 0, 0, ""),
+    "LDRB_32BL_ldst_regoff": ("ldrb_reg", 0x00001000, 0, "S = 0 (no shift amount written)"),
+    "STRB_32BL_ldst_regoff": ("strb_reg", 0x00001000, 0, "S = 0 (no shift amount written)"),
 }
 
 
