@@ -10,7 +10,7 @@ import sys
 import wasmtime
 
 M32, M64 = (1 << 32) - 1, (1 << 64) - 1
-ENGINE = "wasmtime " + getattr(wasmtime, "__version__", "?")
+ENGINE = "wasmtime " + __import__("importlib.metadata").metadata.version("wasmtime")
 
 
 def arg(t, v):
