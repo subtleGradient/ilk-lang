@@ -63,7 +63,7 @@ def main():
     subset = subset_gate.load_subset()
     subprocess.run(["lake", "build", "IlkLean.Wasm", "IlkLean.Linux"], cwd=LEAN, check=True)
     proof = (HERE / "Lit.lean").read_text()
-    names = ["Lit.witness"]
+    names = ["Lit.witness", "Lit.copyStep", "Lit.run"]
     for data in (module, mutant):
         body = leaf(data)
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n"
