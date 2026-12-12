@@ -153,7 +153,7 @@ def layoutAfter (l : Layout) (goal : Nat) : Layout :=
 
 theorem enterQuote (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail)
     (short : len.toNat < 1024) (node : p.toNat+8+4 ≤ l.1*65536)
-    (head : (source l mem p).toNat+1 ≤ l.1*65536)
+    (before : (source l mem p).toNat ≤ pos.toNat)
     (max : l.1 ≤ 65536) (valid : (cap l).toNat ≤ l.1*65536)
     (fits : pos.toNat + len.toNat*6 + 120 ≤ 2^32) :
     let goal := pos.toNat + len.toNat*6 + 120
@@ -184,27 +184,27 @@ theorem enterQuote (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail
         world v mem saved 0 := eq.1
     simp only [post] at a b c
     have bigger := Nat.mul_le_mul_right 65536 mono
+    have room : pos.toNat + len.toNat*6 + 120 ≤ v.1*65536 := b
+    have head : (source l mem p).toNat+1 ≤ v.1*65536 :=
+      Nat.le_trans (by omega : (source l mem p).toNat+1 ≤ pos.toNat+len.toNat*6+120) room
     have d := dispatch v mem saved pos i p len t short (Nat.le_trans node bigger)
-      (by simp only [eq.2]; refine Nat.le_trans head bigger)
+      (by simp only [eq.2]; refine head)
     simp only [eq.2] at d
     refine ⟨chain a d,b,mono,c⟩
 
-def opening : List Instr :=
-  [.localGet 0,.i32Const 9250,.store .i32_16 0,.localGet 0,.i32Const 1,.iBin .w32 .add,
-   .localGet 3,.iBin .w32 .add,.localSet 0,.localGet 1,.localGet 2,.iBin .w32 .add,
-   .localSet 4,.block .empty 211,.loop .empty,.localGet 4,.localGet 1,.iBin .w32 .sub,
-   .i32Const 16,.iRel .w32 .geS,.if_ .empty 68 68,.localGet 1,.load .v128 0,.localSet 8,
-   .localGet 0,.localGet 8,.store .v128 0]
-def openingCheck := sameBody (fn.body.take 27) opening
-def scan := Resume.code ⟨[],[unused,text,{ fn with body := opening ++ fn.body.drop 27 }],65536⟩ unused
+abbrev Vec := BitVec 128
+def spaces : Vec := 0x20202020202020202020202020202020
+def quotes : Vec := 0x22222222222222222222222222222222
+def slashes : Vec := 0x5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c
+def eds : Vec := 0xedededededededededededededededed
+
+def bodyCheck := sameBody fn.body quoteBody
+def scan := Resume.code ⟨[],[unused,text,{ fn with body := quoteBody }],65536⟩ unused
 
 theorem scanBinding : encoder = scan := by
-  have h : fn.body.take 27 = opening := (openingCheck.get (by decide +kernel)).down
-  have eq : opening ++ fn.body.drop 27 = fn.body := by
-    simp only [← h,List.take_append_drop]
-  simp only [encoder,Resume.binding,scan,eq,rest]
+  have h : fn.body = quoteBody := (bodyCheck.get (by decide +kernel)).down
+  simp only [encoder,Resume.binding,scan,← h,rest]
 
-abbrev Vec := BitVec 128
 def loopLabels : List Label := [⟨14,0,0⟩,⟨212,0,0⟩]
 def fastLabels : List Label := ⟨69,0,0⟩ :: loopLabels
 def loopState (s : State) (dst src stop : Word) (t : Tail) (v : Vec)

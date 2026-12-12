@@ -92,3 +92,24 @@ then composes these against the package laws and checks freshness and rejection 
 - Next: prove first flagged lane and scalar consumption against the draft laws, then
   induct over the remaining WTF-8 slice with speculative writes and cursor bounds.
   General text rows, nested traversal, hex, numbers and resumption remain open.
+
+### Symbolic SIMD and ASCII quote loop — 2026-12-12
+
+- From `5bdae98`: `bbe385d` proves [mask bits and first flagged lane](../proto/flight.ilk/ref/wasm/Scan.lean)
+  for every vector; `b66a38a` proves the [memory window](../proto/flight.ilk/ref/wasm/Window.lean),
+  including speculative writes, signed length and empty input. `cd1fab2` binds the complete
+  function 9 body and checks the [scalar branches](../proto/flight.ilk/ref/wasm/Scalar.lean).
+- `fed14c0`, `73e3cee`, `7269187`: [Quote.loopRun and Quote.quoteAscii](../proto/flight.ilk/ref/wasm/Loop.lean)
+  cover arbitrary ASCII lengths fitting the reservation, including every JSON control
+  escape, scalar tails and lane-zero overwrites. All stores stay inside the final row
+  fragment; memory outside it is preserved. `7931c8a` composes a fetched short root
+  through return to `next` PC 295 against `Flight.scalar`, deriving safety of the
+  unconditional empty-string read. See [domains](../proto/flight.ilk/impl/wasm/README.md#checked-string-segments-and-examples).
+- [Tosh receipt](../proto/flight.ilk/ref/results/wasm-lit.json), `wasm:ede65051cdc2c112`:
+  231 audited theorems, only `propext` and `Quot.sound`, 54 string and 58 array Node
+  cases, seven Lean mutant rejections including `ctz` → `clz`, plus the Node-only
+  text threshold rejection. No trusted-base change or general encoder verdict.
+- Next: extend scalar handling to non-ASCII bytes and `0xED`, reconcile byte progress
+  with the law's WTF-8 code points across block boundaries, derive heap slices from
+  upload and compose text scanning, keys and resumption. Number formatting and text
+  row hex are separate from the ASCII control escape digits proved here.

@@ -60,6 +60,13 @@ def candidate(module, index, symbol):
             text = ".end_"
         elif op == "br_table":
             text = f".brTable {list(args[0])} {args[1]}"
+        elif op == "v128.const":
+            text = f".v128Const {int.from_bytes(args[0], 'little')}"
+        elif op in ("v128.load", "v128.store"):
+            text = f".{op[5:]} .v128 {args[1]}"
+        elif op in ("v128.or", "i8x16.bitmask", "i8x16.eq", "i8x16.lt_u"):
+            text = {"v128.or": ".vOr", "i8x16.bitmask": ".vBitmask",
+                    "i8x16.eq": ".vRel .eq", "i8x16.lt_u": ".vRel .ltU"}[op]
         elif op.startswith(("i32.", "i64.")):
             ty, name = op.split(".")
             if name == "const":
@@ -72,9 +79,11 @@ def candidate(module, index, symbol):
                 text = ".i64ExtendI32 false"
             elif name == "eqz":
                 text = ".iEqz .w32"
+            elif name == "ctz":
+                text = ".iUn .w32 .ctz"
             else:
-                group = "iRel" if name in ("eq", "ne", "lt_u", "ge_u") else "iBin"
-                text = f".{group} .w{ty[1:]} .{name.replace('_u', 'U')}"
+                group = "iRel" if name in ("eq", "ne", "lt_u", "ge_u", "ge_s") else "iBin"
+                text = f".{group} .w{ty[1:]} .{name.replace('_u', 'U').replace('_s', 'S')}"
         else:
             name = {"return": "ret", "br_if": "brIf", "memory.copy": "memoryCopy"}.get(op, op)
             text = "." + name.replace(".get", "Get").replace(".set", "Set")
@@ -302,12 +311,14 @@ def string_cases(original):
     cases += [(c, n) for c in ("€", "😀") for n in (511, 512, 1023, 1024)]
     cases += [("ed", n) for n in (15, 1023, 3068, 3069, 11000)]
     cases += [('$"\\\n\x1f', 3), ("3072-edge", 2), ("3072-edge", 3), ("3072-edge", 4)]
+    cases += [("\x00", 1023), ("ascii-cycle", 1023), ("ascii-cycle", 1024)]
     probe = r"""
       const m = new WebAssembly.Module(require('fs').readFileSync(0));
       const results = [];
       for (const [c, n] of JSON.parse(process.argv[1])) {
         const lone = c === 'ed';
         const str = lone ? 'A'.repeat(n) + '\ud800' :
+                    c === 'ascii-cycle' ? Array.from({length:n},(_,i)=>String.fromCharCode(i%128)).join('') :
                     c === '3072-edge' ? '€'.repeat(1023) + 'a'.repeat(n) : c.repeat(n);
         const bytes = lone ? Buffer.concat([Buffer.alloc(n,65),Buffer.from([237,160,128])])
                            : Buffer.from(str);
@@ -369,6 +380,9 @@ def quote_controls(original, quoting, subset):
         ("block16", "(i32.ge_s (i32.sub (local.get $end) (local.get $src)) (i32.const 16))",
          "16", "17", "check (List.replicate 16 65) false "
          "((0,2) :: (List.range 17).map (fun j => (j+1,1))) 900"),
+        ("lastLane", "(i32.ctz (local.get $m))", "ctz", "clz",
+         "check (List.replicate 15 65 ++ [34]) false [(0,2),(1,16),(17,1)] 160 "
+         "([34] ++ List.replicate 15 65 ++ [34,34])"),
     ]
     results = []
     for name, old, a, b, observation in cases:
@@ -379,7 +393,8 @@ def quote_controls(original, quoting, subset):
         start, code = callers(data)["quote"]
         if not start <= off < start + len(code):
             raise ValueError("expected one changed byte in quote")
-        witness, = (line for line in quoting.splitlines() if line.startswith(f"theorem {name} "))
+        witness, = re.findall(rf"^theorem {name} .*? := by decide \+kernel$", quoting, re.M | re.S)
+        witness = " ".join(witness.split())
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + (PKG / "laws/_flight.ilk.lean").read_text()
                + f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
                + f"def quoteBytes : IlkLean.Wasm.Bytes := {list(code)}\n"
@@ -444,7 +459,8 @@ def wrong_count(original):
 
 def inputs(module):
     files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", HERE / "Resume.lean",
-              HERE / "Flat.lean", HERE / "Array.lean", HERE / "Quote.lean", PKG / "laws/_flight.ilk.lean",
+             HERE / "Flat.lean", HERE / "Array.lean", HERE / "Quote.lean", HERE / "Scan.lean",
+             HERE / "Window.lean", HERE / "Scalar.lean", HERE / "Loop.lean", PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
             **{str(f.relative_to(ILK.parent)): labels.sha(f.read_bytes()) for f in files}}
@@ -484,7 +500,8 @@ def main():
     resume_names = ["Resume." + name for name in re.findall(r"^theorem (\w+)", resume, re.M)]
     flat = (HERE / "Flat.lean").read_text() + "\n" + (HERE / "Array.lean").read_text()
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
-    quoting = (HERE / "Quote.lean").read_text()
+    quoting = "\n".join((HERE / name).read_text() for name in
+                         ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean", "Loop.lean"))
     quote_mutants = quote_controls(module, quoting, subset)
     quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
     for data in (module, mutant, wrong, cursor, count):
@@ -507,7 +524,7 @@ def main():
                     audited += flat_names
                 if data == module:
                     src += f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
-                    src += quoting
+                    src += candidate(data, 9, "quoteBody") + quoting
                     audited += quote_names
         findings = subset_gate.check_source(src, "pkg", subset)
         if findings:
@@ -551,7 +568,10 @@ def main():
                "scope": ("fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, "
                          "assuming required growth succeeds; "
                           "all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; "
-                          "short root dispatch through quote entry; finite quote and string/key stream witnesses; "
+                          "depth-zero ASCII from fetched string through return to next for len < 1024; "
+                          "internal ASCII quote through return, "
+                          "all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote "
+                          "and confined stores; finite WTF-8 and string/key stream witnesses; "
                          "no general encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in callers(module).items()},
@@ -570,7 +590,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor, array-counter, escape and SIMD threshold mutants.")
+    print("Rejected leaf, address, saved-cursor, array-counter, escape, SIMD threshold and ctz mutants.")
 
 
 if __name__ == "__main__":

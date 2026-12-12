@@ -8,13 +8,17 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "22d650a60cde339f099323fe03814f4ad6387616e9678fa443c732b02e913f64",
+    "proto/flight.ilk/ref/wasm/prove.py": "24c7c515a2152ed45cc17ec703c5ec4001d1338c97894c71e16586dd85d4fc4a",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
-    "proto/flight.ilk/ref/wasm/Next.lean": "b677de6e2a7dd06960cca992b1c8eb409c629f48899222d8aeda3d0b9d45b9ca",
+    "proto/flight.ilk/ref/wasm/Next.lean": "13ea650f3bcf059557c57570b15c9e74d976559ea696c94cec71ddc836b614fc",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
     "proto/flight.ilk/ref/wasm/Flat.lean": "373ba94855963714d5fec97455c0654fa8de5bfe5b8a379ca34d3e76188f2107",
     "proto/flight.ilk/ref/wasm/Array.lean": "7b853109200b0d27d880ece26a8d0b3d6fa3b7c105819c0061782d5454239ba0",
-    "proto/flight.ilk/ref/wasm/Quote.lean": "7bd2f77e501266bb60d8f78663c1d419a2343b777b19429ccbc1c312cc09cff3",
+    "proto/flight.ilk/ref/wasm/Quote.lean": "2acfe85e81d188c56c4d3d6cc5e63f3219e8b81a89bfe2abca2df94552985fb9",
+    "proto/flight.ilk/ref/wasm/Scan.lean": "3fe3fe34e3bb9c89a9169227e8f0b60e8cafddaca919441f5618abfa90c4788f",
+    "proto/flight.ilk/ref/wasm/Window.lean": "284793fe40309791aa4ff80a02cad488a70f908a94513028b16d46b3bdaf617b",
+    "proto/flight.ilk/ref/wasm/Scalar.lean": "4247252ed3ea0efd62474c11adc39f0926c7411936d6d8000555079a0dec9b7c",
+    "proto/flight.ilk/ref/wasm/Loop.lean": "32c0e2f2c7a20e6a844837d16e72e6e811577172c08b6e5bd0b902a52cf33708",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "8372d7cc28b78e7db73fc759f141da2172b6d7c2b85a171bc6b7c34379c6f134",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -22,7 +26,7 @@
     "ilk/mc/wasm.py": "f07dd5741747ea6906e9a8da32f8b8736ddee3ec2be6415b15c7ded480f46072",
     "ilk/mc/wasm.toml": "8e15410c258b3a5bf06034f75134c219be21ce82839d77bdc7b01adc0614285c"
   },
-  "scope": "fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, assuming required growth succeeds; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; short root dispatch through quote entry; finite quote and string/key stream witnesses; no general encoder proof",
+  "scope": "fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, assuming required growth succeeds; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; depth-zero ASCII from fetched string through return to next for len < 1024; internal ASCII quote through return, all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote and confined stores; finite WTF-8 and string/key stream witnesses; no general encoder proof",
   "callers": {
     "prepare": {
       "offset": 214,
@@ -244,7 +248,56 @@
     "'Quote.rootEmpty' depends on axioms: [propext, Quot.sound]",
     "'Quote.rootDollar' depends on axioms: [propext, Quot.sound]",
     "'Quote.rootSIMD' depends on axioms: [propext, Quot.sound]",
-    "'Quote.keyValue' depends on axioms: [propext, Quot.sound]"
+    "'Quote.keyValue' depends on axioms: [propext, Quot.sound]",
+    "'Quote.packing' depends on axioms: [propext, Quot.sound]",
+    "'Quote.compareBit' depends on axioms: [propext, Quot.sound]",
+    "'Quote.byteHigh' depends on axioms: [propext]",
+    "'Quote.highBit' depends on axioms: [propext, Quot.sound]",
+    "'Quote.constants' does not depend on any axioms",
+    "'Quote.flagBit' depends on axioms: [propext, Quot.sound]",
+    "'Quote.maskBits' depends on axioms: [propext, Quot.sound]",
+    "'Quote.trailing' depends on axioms: [propext, Quot.sound]",
+    "'Quote.earliest' depends on axioms: [propext, Quot.sound]",
+    "'Quote.scanPath' depends on axioms: [propext, Quot.sound]",
+    "'Quote.readLimit' depends on axioms: [propext, Quot.sound]",
+    "'Quote.readLane' depends on axioms: [propext, Quot.sound]",
+    "'Quote.loaded' depends on axioms: [propext, Quot.sound]",
+    "'Quote.copyLane' depends on axioms: [propext, Quot.sound]",
+    "'Quote.storeFrame' depends on axioms: [propext, Quot.sound]",
+    "'Quote.initialWindow' depends on axioms: [propext, Quot.sound]",
+    "'Quote.emptyDollar' depends on axioms: [propext, Quot.sound]",
+    "'Quote.slide' depends on axioms: [propext, Quot.sound]",
+    "'Quote.blockProgress' depends on axioms: [propext, Quot.sound]",
+    "'Quote.fetchByte' depends on axioms: [propext, Quot.sound]",
+    "'Quote.plainByte' depends on axioms: [propext, Quot.sound]",
+    "'Quote.escapePair' depends on axioms: [propext, Quot.sound]",
+    "'Quote.digitRead' depends on axioms: [propext, Quot.sound]",
+    "'Quote.hexKeep' depends on axioms: [propext, Quot.sound]",
+    "'Quote.hexPath' depends on axioms: [propext, Quot.sound]",
+    "'Quote.agreement' depends on axioms: [propext, Quot.sound]",
+    "'Quote.consBody' depends on axioms: [propext]",
+    "'Quote.prefixBody' depends on axioms: [propext, Quot.sound]",
+    "'Quote.residual' depends on axioms: [propext, Quot.sound]",
+    "'Quote.prepend' depends on axioms: [propext, Quot.sound]",
+    "'Quote.scalarPath' depends on axioms: [propext, Quot.sound]",
+    "'Quote.scalarSpan' depends on axioms: [propext, Quot.sound]",
+    "'Quote.oneStore' depends on axioms: [propext]",
+    "'Quote.shortMore' depends on axioms: [propext, Quot.sound]",
+    "'Quote.hexAgreement' depends on axioms: [propext, Quot.sound]",
+    "'Quote.hexWritten' depends on axioms: [propext, Quot.sound]",
+    "'Quote.hexCovers' depends on axioms: [propext, Quot.sound]",
+    "'Quote.scalarMore' depends on axioms: [propext, Quot.sound]",
+    "'Quote.scalarDone' depends on axioms: [propext, Quot.sound]",
+    "'Quote.route' depends on axioms: [propext, Quot.sound]",
+    "'Quote.blockMore' depends on axioms: [propext, Quot.sound]",
+    "'Quote.loopRun' depends on axioms: [propext, Quot.sound]",
+    "'Quote.header' depends on axioms: [propext, Quot.sound]",
+    "'Quote.endLoop' depends on axioms: [propext, Quot.sound]",
+    "'Quote.quoteAscii' depends on axioms: [propext, Quot.sound]",
+    "'Quote.dollarTest' depends on axioms: [propext, Quot.sound]",
+    "'Quote.asciiUnits' depends on axioms: [propext, Quot.sound]",
+    "'Quote.inlineLaw' depends on axioms: [propext, Quot.sound]",
+    "'Quote.inlineAscii' depends on axioms: [propext, Quot.sound]"
   ],
   "quote_mutants": [
     {
@@ -260,6 +313,13 @@
       "edit": "16 -> 17",
       "observed": "check (List.replicate 16 65) false ((0,2) :: (List.range 17).map (fun j => (j+1,1))) 900",
       "rejected": "Quote.block16"
+    },
+    {
+      "sha256": "9c8b6e844396eb84665cfbf7d9c3dcb4a508506118b043180f5887429b732897",
+      "offset": 1901,
+      "edit": "ctz -> clz",
+      "observed": "check (List.replicate 15 65 ++ [34]) false [(0,2),(1,16),(17,1)] 160 ([34] ++ List.replicate 15 65 ++ [34,34])",
+      "rejected": "Quote.lastLane"
     }
   ],
   "string_node_cases": {
@@ -359,6 +419,18 @@
       [
         "3072-edge",
         4
+      ],
+      [
+        "\u0000",
+        1023
+      ],
+      [
+        "ascii-cycle",
+        1023
+      ],
+      [
+        "ascii-cycle",
+        1024
       ]
     ],
     "columns": [
@@ -831,6 +903,64 @@
         4294967295,
         [
           3087
+        ],
+        true
+      ],
+      [
+        1023,
+        1023,
+        1,
+        [
+          6142,
+          1
+        ],
+        true
+      ],
+      [
+        1023,
+        1023,
+        4294967295,
+        [
+          6143
+        ],
+        true
+      ],
+      [
+        1023,
+        1023,
+        1,
+        [
+          2163,
+          1
+        ],
+        true
+      ],
+      [
+        1023,
+        1023,
+        4294967295,
+        [
+          2164
+        ],
+        true
+      ],
+      [
+        1024,
+        1024,
+        1,
+        [
+          1031,
+          6,
+          1
+        ],
+        true
+      ],
+      [
+        1024,
+        1024,
+        4294967295,
+        [
+          1038
         ],
         true
       ]
