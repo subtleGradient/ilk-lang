@@ -8,9 +8,10 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "d51ff5dc4b4dfb486e4bf46e59fa94549daec4be634f065b31465864b777ef0c",
+    "proto/flight.ilk/ref/wasm/prove.py": "3d2259eec76927b1dcf949cf321f93de255e232da98030af4e1a0def7e490195",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
-    "proto/flight.ilk/ref/wasm/Next.lean": "384f28546ef4b22bbc99fc53ad3df192a30aa12a1cdd3a20778d3378f4e90fc1",
+    "proto/flight.ilk/ref/wasm/Next.lean": "466ccb4514bb1c55e041228a868613f9179aae33cd2dffda7dbd50ad3bb4b167",
+    "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "c07ecdc3e6390e1c646a75880eac7b4d0c9ef33c794059d7fea28e0cc588a1c4",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -18,8 +19,23 @@
     "ilk/mc/wasm.py": "f07dd5741747ea6906e9a8da32f8b8736ddee3ec2be6415b15c7ded480f46072",
     "ilk/mc/wasm.toml": "8e15410c258b3a5bf06034f75134c219be21ce82839d77bdc7b01adc0614285c"
   },
-  "scope": "$lit and next fixed-literal segments; no encoder proof",
+  "scope": "fresh canonical 32-byte null/false/true/undefined streams; all i32 chunks; no general encoder proof",
   "callers": {
+    "prepare": {
+      "offset": 214,
+      "bytes": 37,
+      "sha256": "e818cccc788f56e456b23d7776191498fd3df5ea6d51dc50b6729a138313f6ad"
+    },
+    "start": {
+      "offset": 256,
+      "bytes": 142,
+      "sha256": "29d7e9c68c60fa765258351f2a5c9002fdd7069d486a483a801c345f1d535766"
+    },
+    "out": {
+      "offset": 400,
+      "bytes": 3,
+      "sha256": "8282ba7f41cc1974c1744b40c53dac4b6c5136b272569063269cb54022807e26"
+    },
     "ensure": {
       "offset": 426,
       "bytes": 71,
@@ -74,8 +90,61 @@
     "'Next.loadA' depends on axioms: [propext, Quot.sound]",
     "'Next.fetch' depends on axioms: [propext, Quot.sound]",
     "'Next.arenaTag' depends on axioms: [propext, Quot.sound]",
-    "'Next.traverseRoot' depends on axioms: [propext, Quot.sound]"
+    "'Next.traverseRoot' depends on axioms: [propext, Quot.sound]",
+    "'Resume.binding' depends on axioms: [propext]",
+    "'Resume.exhausted' depends on axioms: [propext, Quot.sound]",
+    "'Resume.lineStore' depends on axioms: [propext, Quot.sound]",
+    "'Resume.resumed' depends on axioms: [propext, Quot.sound]",
+    "'Resume.yieldPath' depends on axioms: [propext, Quot.sound]",
+    "'Resume.finishPath' depends on axioms: [propext, Quot.sound]",
+    "'Resume.threshold' depends on axioms: [propext, Quot.sound]",
+    "'Resume.canonical' depends on axioms: [propext]",
+    "'Resume.prepareEnter' depends on axioms: [propext, Quot.sound]",
+    "'Resume.prepareMeasure' depends on axioms: [propext, Quot.sound]",
+    "'Resume.prepareGrow' depends on axioms: [propext, Quot.sound]",
+    "'Resume.prepare' depends on axioms: [propext, Quot.sound]",
+    "'Resume.out' depends on axioms: [propext, Quot.sound]",
+    "'Resume.loadHeader' depends on axioms: [propext, Quot.sound]",
+    "'Resume.magic' depends on axioms: [propext]",
+    "'Resume.checkHeader' depends on axioms: [propext, Quot.sound]",
+    "'Resume.start' depends on axioms: [propext, Quot.sound]",
+    "'Resume.scanLoad' depends on axioms: [propext, Quot.sound]",
+    "'Resume.scanRoot' depends on axioms: [propext, Quot.sound]",
+    "'Resume.rowStart' depends on axioms: [propext, Quot.sound]",
+    "'Resume.positive' depends on axioms: [propext, Quot.sound]",
+    "'Resume.arenaBytes' depends on axioms: [propext]",
+    "'Resume.tableBytes' depends on axioms: [propext, Quot.sound]",
+    "'Resume.assembled' does not depend on any axioms",
+    "'Resume.testState' depends on axioms: [propext]",
+    "'Resume.traversal' depends on axioms: [propext, Quot.sound]",
+    "'Resume.firstCall' depends on axioms: [propext, Quot.sound]",
+    "'Resume.headPiece' depends on axioms: [propext, Quot.sound]",
+    "'Resume.lastByte' does not depend on any axioms",
+    "'Resume.tailPiece' depends on axioms: [propext]",
+    "'Resume.fullPiece' depends on axioms: [propext, Quot.sound]",
+    "'Resume.collect' depends on axioms: [propext, Quot.sound]",
+    "'Resume.stream' depends on axioms: [propext, Quot.sound]"
   ],
+  "resume_mutant": {
+    "sha256": "05eb5dd31ef53683e2112a0b62f7495bbdc3484301746e322aed738f927dda7f",
+    "offset": 1269,
+    "edit": "save $a instead of $i",
+    "chunk": 6,
+    "node": [
+      [
+        "0:null",
+        "\n",
+        ""
+      ],
+      [
+        "0:null",
+        "null\n",
+        ""
+      ]
+    ],
+    "rejected": "Resume.yieldPath",
+    "original_node_cases": 28
+  },
   "caller_mutant": {
     "sha256": "1bd5a24941b79674b068b298a53fecc5204769d71cb95dfba4a86bf36278d3e0",
     "offset": 890,

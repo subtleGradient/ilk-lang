@@ -104,6 +104,44 @@ instructions still request four bytes. Node's public `prepare` → `start` → `
 arena returns `0:true\n` instead of `0:null\n`. Replay requires a type mismatch in `Next.enter`
 on the mutated module, so a broken decoder or a failed build alone cannot satisfy the control.
 
+## Checked streams: four canonical fixed roots
+
+[Resume.stream](../../ref/wasm/Resume.lean) composes the exported calls on the checked module.
+Use [the same replay](#checked-leaf-lit-function-6) and [receipt](../../ref/results/wasm-lit.json).
+The domain is four **32-byte** arenas: the header, one null, false, true or undefined node with
+zero padding and fields, and no heap. Lean checks `Flight.WellFormed` and the concatenation against
+`Flight.encode` for each. The argument to `start` ranges over **every i32 bit pattern**, interpreted
+unsigned; zero becomes one. These are canonical instances of the [caller domain](#checked-caller-one-fixed-literal-root).
+The stream proof does not quantify over unused heap bytes, reused instances or other roots.
+
+The entry state has two pages, eleven zero globals and the literal table at `[288,347)`. `prepare(32)`
+grows to three pages and returns 65536. The host writes the arena there, calls `start`, then calls
+`next` until zero. After each positive return it calls `out` and copies that many bytes from 65632
+before the next call reuses the buffer. The proof requires exclusive state between calls, a successful
+one-page grow and enough engine stack for `next` plus one helper. It models neither host scheduling
+nor duplex transport.
+
+Let `H` be the length of `0:` plus the literal (6, 7, 6 or 14 bytes respectively).
+
+| Normalized chunk | Positive lengths | `next` write ranges, relative to `out` |
+|---|---|---|
+| `> H` | `H+1` | `[0,2)`, `[2,H)`, `[H,H+1)` |
+| `≤ H` | `H`, then `1` | `[0,2)`, `[2,H)`; then `[0,1)` |
+
+`Resume.trace` requires the exact post-states and store logs, lengths and byte contents of each
+piece. Its measure is the remaining positive-call list length (initially one or two); the empty
+case requires a zero return with no stores. Fuel bounds are 58 each for `prepare` and `start`,
+184 for the first `next`, 33 for a resumed newline, 17 for the terminal call and 2 per `out`.
+The stream proof uses the draft output definition, not a general streaming or cell verdict.
+
+The Python boundary now checks the four export indices, memory export and global declarations.
+`Resume.binding` checks `start`'s proposed normal form by the same kernel equality as `next`;
+`prepare` and `out` use `decodeBody` directly. The model, subset and allowed axioms are unchanged.
+The replay also compares 28 Node traces (zero, one, threshold neighbors, equality and two large
+unsigned arguments for each tag). At byte 1269 a one-byte control saves field A instead of the
+advanced cursor. For null at chunk 6, the first piece stays `0:null`, but the second becomes
+`null\n` instead of `\n`. The driver requires rejection at `Resume.yieldPath`.
+
 ## Design
 
 - **Interface.** `prepare(len)` returns where the host writes the arena (65536). `start(chunk)` reads its header: 0, or 1 for a bad one.
