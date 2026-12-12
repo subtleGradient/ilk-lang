@@ -54,12 +54,25 @@ def ticksOf (lsts : List Nat) (ep tmr : Nat) (h : Trace) : Trace → List (Nat �
      | .clockGettime, .time t => [(t, tickCount lsts ep tmr h)]
      | _, _ => []) ++ ticksOf lsts ep tmr (h ++ [s]) rest
 
+-- Freeze the request at the first send, before a later read can change serve to drop.
+-- At e9dfe97 Wire used the final verdict, retroactively forbidding bytes already sent
+-- in a legal trace (ex_late_byte below). This uses no response bytes to choose a verdict.
+def beforeFirstSend (f : Nat) : Trace → Trace
+  | [] => []
+  | s :: rest =>
+    match s.call with
+    | .sendto g _ => if g = f then [] else s :: beforeFirstSend f rest
+    | _ => s :: beforeFirstSend f rest
+
+def wireVerdict (tr : Trace) (f : Nat) : Nat :=
+  classify (readFrom f (beforeFirstSend f (connSteps tr f)))
+
 /-- What the client on fd `f` receives (K-wire) is a prefix of what it is owed: nothing, the 404, or `head` and then
 the chunks of consecutive ticks, none skipped. Stated for one loop (`exact` counts); with `k` loops each count may be
 any `among k`. -/
 def Wire (lsts : List Nat) (ep tmr : Nat) (tr : Trace) (f : Nat) : Prop :=
   ∃ ts, List.IsInfix ts (ticksOf lsts ep tmr [] tr) ∧
-    List.IsPrefix (delivered (sendsTo f (connSteps tr f))) (expected (verdictOf tr f) ts)
+    List.IsPrefix (delivered (sendsTo f (connSteps tr f))) (expected (wireVerdict tr f) ts)
 
 /-- At most `cap` clients are open, except for the moment after accepting one too many (it is closed next). With one
 loop `cap = N`; with `k` loops at most `N + k` in all, and `N` once each loop has closed its extra one. -/
@@ -111,6 +124,14 @@ def exTrace : Trace :=
 def ex_loop : Prop :=
   kernelOk [3, 4, 5] exTrace = true ∧ follows N exact [3] 4 5 [] exTrace = true ∧
   delivered (sendsTo 6 exTrace) = head ++ render 1765480000 1
+
+def lateByte : Trace :=
+  exTrace.take 7 ++ [⟨.epollWait 4 64, .events [6]⟩, ⟨.read 6 4096, .bytes [65]⟩, ⟨.close 6, .ok 0⟩]
+
+def ex_late_byte : Prop :=
+  kernelOk [3, 4, 5] lateByte = true ∧ follows 43000 exact [3] 4 5 [] lateByte = true ∧
+  verdictOf lateByte 6 = drop ∧ wireVerdict lateByte 6 = serve ∧
+  delivered (sendsTo 6 (connSteps lateByte 6)) = head
 
 /-- Rejected: sending the request back (an echo). -/
 def ex_echo_rejected : Prop :=

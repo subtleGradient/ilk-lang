@@ -7014,7 +7014,7 @@
   "tick:loop/aarch64@proof": {
    "status": "pass",
    "inputs": {
-    "text": "597742e6021bf0d6b40bc84b1e51fff30a680ba8996743812a1b04ec9ca37f17",
+    "text": "008a0de0dfeb29dff085b18a9d9d19b57f18f6a213e98f8e47ee0124180420f0",
     "library": "42dae8025cfd7911bfd2733ba18df08bfbd0ac272416f27824c601a659ed5887",
     "subset": "db9d3a80e70d166f8283e457aea443233a183f3287e2edc6369dd63a5fc9bb21",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
@@ -7022,6 +7022,9 @@
    },
    "laws": {
     "ex_loop": {
+     "about_cell": false
+    },
+    "ex_late_byte": {
      "about_cell": false
     },
     "ex_echo_rejected": {
@@ -7044,11 +7047,104 @@
     },
     "ex_among": {
      "about_cell": false
+    },
+    "chunkPath": {
+     "about_cell": false
+    },
+    "headPath": {
+     "about_cell": false
+    },
+    "notFoundPath": {
+     "about_cell": false
+    },
+    "waitArgs": {
+     "about_cell": false
+    },
+    "readArgs": {
+     "about_cell": false
+    },
+    "timerArgs": {
+     "about_cell": false
+    },
+    "clockArgs": {
+     "about_cell": false
+    },
+    "directEdges": {
+     "about_cell": true
+    },
+    "arenaBases": {
+     "about_cell": false
+    },
+    "acceptArgs": {
+     "about_cell": false
+    },
+    "addArgs": {
+     "about_cell": false
+    },
+    "overflowClose": {
+     "about_cell": false
+    },
+    "freeTick": {
+     "about_cell": false
+    },
+    "freeClient": {
+     "about_cell": false
+    },
+    "capFull": {
+     "about_cell": false
+    },
+    "capSpace": {
+     "about_cell": false
+    },
+    "allocSlot": {
+     "about_cell": false
+    },
+    "countArgs": {
+     "about_cell": false
+    },
+    "tableFits": {
+     "about_cell": false
+    },
+    "slowDrop": {
+     "about_cell": false
+    },
+    "noExit": {
+     "about_cell": false
+    },
+    "nonblockingSend": {
+     "about_cell": false
+    },
+    "trapReturn": {
+     "about_cell": false
+    },
+    "controlProgress": {
+     "about_cell": false
+    },
+    "prefixSafety": {
+     "about_cell": false
+    },
+    "parseArgs": {
+     "about_cell": false
+    },
+    "promote": {
+     "about_cell": false
+    },
+    "renderArgs": {
+     "about_cell": false
+    },
+    "loadedClock": {
+     "about_cell": false
+    },
+    "highWater": {
+     "about_cell": false
+    },
+    "firstWait": {
+     "about_cell": false
     }
    },
    "law_label": "draft",
    "earns": [],
-   "checked": "2026-12-12 10:10"
+   "checked": "2026-12-12 10:37"
   },
   "tick:parse/aarch64@proof": {
    "status": "pass",

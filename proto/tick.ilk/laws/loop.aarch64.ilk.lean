@@ -1,0 +1,346 @@
+/-! Draft Linux/AArch64 binding. Word numbers are zero-based ELF instruction indices (entry 0x4000e8).
+Only the loop, [137,324), is executable in this environment. A fetch outside it fails, not a successful stop.
+`svc #0` is an OS boundary, not a pure instruction. The pure cell model still faults on it. -/
+open IlkLean.A64 IlkLean.Linux Tick
+
+def pcAt (i : Nat) : BitVec 64 := BitVec.ofNat 64 (0x4000e8 + 4 * i)
+def loopEnv : Env := ⟨pcAt 137, Cell.TickLoopAarch64.words, allowAll⟩
+
+-- K-regs on normal Linux arm64 syscall return. K-mem is separate: new memory must be
+-- justified by the particular call, not by this register update.
+def resume (s : State) (result : BitVec 64) (m : Mem) : State :=
+  ((s.setX 0 result).setMem m).next
+
+def atTrap (s : State) : Prop := fetch loopEnv s.pc = some 0xd4000001
+
+-- Invalid ABI shapes are observable (.other), never filtered out by a successful
+-- execution premise. AArch64 epoll_event has stride 16, data at byte 8.
+def payload (s : State) (p n : Nat) : Bytes :=
+  (List.range n).map fun i => UInt8.ofNat (s.byteAt (p + i)).toNat
+
+def request (s : State) : Call :=
+  let nr := (s.getX 8).toNat
+  let a := (s.getX 0).toNat
+  let b := (s.getX 1).toNat
+  let c := (s.getX 2).toNat
+  let d := (s.getX 3).toNat
+  match nr with
+  | 22 => if d = 4294967295 ∧ s.getX 4 = 0 ∧ s.getX 5 = 8 then .epollWait a c else .other nr
+  | 21 => if b = 1 ∧ s.wordAt d = 8193 ∧ (s.wordAt (d + 8)).toNat = c ∧ s.wordAt (d + 12) = 0
+          then .epollAdd a c else .other nr
+  | 242 => if b = 0 ∧ c = 0 ∧ d = 526336 then .accept4 a else .other nr
+  | 63 => .read a c
+  | 206 => if d = 16448 ∧ s.getX 4 = 0 ∧ s.getX 5 = 0 then .sendto a (payload s b c) else .other nr
+  | 57 => .close a
+  | 113 => if a = 0 then .clockGettime else .other nr
+  | _ => .other nr
+
+def resultX : Ret → BitVec 64
+  | .ok n => BitVec.ofNat 64 n
+  | .err e => -(BitVec.ofNat 64 e)
+  | .events fs => BitVec.ofNat 64 fs.length
+  | .bytes bs => BitVec.ofNat 64 bs.length
+  | .time _ => 0
+
+-- Additional Linux assumptions for this deployment. No constraint here on
+-- when the program may call, what buffers it supplies or how it handles a result.
+def kernelReply (fds watched : List Nat) (s : State) (r : Ret) (m : Mem) : Prop :=
+  let p := (s.getX 1).toNat
+  let sameOutside := fun n => ∀ i : BitVec 64, i.toNat < p ∨ p + n ≤ i.toNat → m i = s.mem i
+  kernelStep fds ⟨request s, r⟩ = true ∧
+  match request s, r with
+  | .other _, _ => True
+  | .accept4 _, .ok f => f < 43064 ∧ m = s.mem
+  | .read _ _, .bytes bs => sameOutside bs.length ∧ payload (s.setMem m) p bs.length = bs
+  | .epollWait _ _, .events fs =>
+    fs.Nodup ∧ (∀ f, f ∈ fs → f ∈ watched) ∧ sameOutside (16 * fs.length) ∧
+    (∀ i f, fs[i]? = some f → (read32 m (BitVec.ofNat 64 (p + 16 * i + 8))).toNat = f)
+  | .clockGettime, .time sec =>
+    sec < 2 ^ 63 ∧ sameOutside 16 ∧
+    (read32 m (BitVec.ofNat 64 p)).toNat + 2 ^ 32 * (read32 m (BitVec.ofNat 64 (p + 4))).toNat = sec
+  | .clockGettime, _ => False
+  | _, .err e => 0 < e ∧ e ≤ 4095 ∧ m = s.mem
+  | _, _ => m = s.mem
+
+def svc (fds watched : List Nat) (s : State) (ev : IlkLean.Linux.Step) (t : State) : Prop :=
+  atTrap s ∧ ev.call = request s ∧ kernelReply fds watched s ev.ret t.mem ∧
+  t = resume s (resultX ev.ret) t.mem
+
+-- The entire send ABI, including MSG_DONTWAIT | MSG_NOSIGNAL. No constraint on the
+-- return register: even an unexpected value must not cause a retry.
+def sendArgs (s : State) (fd buf size : BitVec 64) : Prop :=
+  atTrap s ∧ s.getX 8 = 206 ∧ s.getX 0 = fd ∧ s.getX 1 = buf ∧ s.getX 2 = size ∧
+  s.getX 3 = 16448 ∧ s.getX 4 = 0 ∧ s.getX 5 = 0
+
+def closeArgs (s : State) (fd : BitVec 64) : Prop :=
+  atTrap s ∧ s.getX 8#5 = 57 ∧ s.getX 0#5 = fd
+
+-- No intervening system call, memory access, or fault.
+def quietTo (n : Nat) (s : State) (post : State → Prop) : Prop :=
+  Runs loopEnv (fun e => e.acc = none) n s post
+
+-- The short-send path must reach close of this same fd, not epoll_pwait or another
+-- send, and the whole-send path must advance. The pre-state is arbitrary at entry
+-- to the chunk block; this local law does not assert reachability or chunk contents.
+def chunkPath : Prop :=
+  ∀ s : State, quietTo 7 (s.setPC (pcAt 308)) fun t =>
+    sendArgs t (s.getX 16#5) (s.getX 27#5 + 1088#64) 47#64 ∧ t.mem = s.mem ∧
+    ∀ r : BitVec 64,
+      (r ≠ 47#64 → quietTo 4 (resume t r t.mem) fun u => closeArgs u (s.getX 16#5) ∧ u.mem = s.mem) ∧
+      (r = 47#64 → quietTo 2 (resume t r t.mem) fun u => u.pc = pcAt 291 ∧ u.mem = s.mem)
+
+def headPath : Prop :=
+  ∀ s : State, quietTo 7 (s.setPC (pcAt 191)) fun t =>
+    sendArgs t (s.getX 28#5) 0x400804#64 449#64 ∧ t.mem = s.mem ∧
+    ∀ r : BitVec 64,
+      (r ≠ 449#64 → quietTo 4 (resume t r t.mem) fun u => closeArgs u (s.getX 28#5) ∧ u.mem = s.mem) ∧
+      (r = 449#64 → quietTo 2 (resume t r t.mem) fun u => u.pc = pcAt 201 ∧ u.mem = s.mem)
+
+def notFoundPath : Prop :=
+  ∀ s : State, quietTo 7 (s.setPC (pcAt 206)) fun t =>
+    sendArgs t (s.getX 28#5) 0x4009c8#64 101#64 ∧ t.mem = s.mem ∧
+    ∀ r : BitVec 64, quietTo 3 (resume t r t.mem) fun u => closeArgs u (s.getX 28#5) ∧ u.mem = s.mem
+
+def waitArgs : Prop :=
+  ∀ s : State, quietTo 7 (s.setPC (pcAt 137)) fun t =>
+    atTrap t ∧ t.getX 8 = 22 ∧ t.getX 0 = s.getX 19#5 ∧ t.getX 1 = s.getX 27#5 ∧
+    t.getX 2 = 64 ∧ t.getX 3 = 4294967295 ∧ t.getX 4 = 0 ∧ t.getX 5 = 8 ∧ t.mem = s.mem
+
+def readArgs : Prop :=
+  ∀ s : State, quietTo 4 (s.setPC (pcAt 167)) fun t =>
+    atTrap t ∧ t.getX 8 = 63 ∧ t.getX 0 = s.getX 28#5 ∧ t.getX 1 = s.getX 27#5 + 4096#64 ∧
+    t.getX 2 = 4096 ∧ t.mem = s.mem
+
+def timerArgs : Prop :=
+  ∀ s : State, quietTo 4 (s.setPC (pcAt 270)) fun t =>
+    atTrap t ∧ t.getX 8 = 63 ∧ t.getX 0 = s.getX 20#5 ∧ t.getX 1 = s.getX 27#5 + 1024#64 ∧
+    t.getX 2 = 8 ∧ t.mem = s.mem
+
+def clockArgs : Prop :=
+  ∀ s : State, quietTo 3 (s.setPC (pcAt 277)) fun t =>
+    atTrap t ∧ t.getX 8 = 113 ∧ t.getX 0 = 0 ∧ t.getX 1 = s.getX 27#5 + 1040#64 ∧ t.mem = s.mem
+
+-- Static edge audit. Every possible direct branch stays inside this loop and
+-- lands on a block boundary (never inside a syscall argument sequence).
+-- The four non-SVC holes are explicitly named, not silently treated as NOPs.
+def targetOk (i : Nat) (disp : Int) : Bool :=
+  [137,149,204,215,217,224,226,267,270,291,308,318].contains (Int.ofNat i + disp)
+
+def edgeOk (i : Nat) (w : BitVec 32) : Bool :=
+  let next := decide (i + 1 < 324)
+  match decode w with
+  | .b imm => targetOk i imm.toInt
+  | .bCond imm _ => next && targetOk i imm.toInt
+  | .ret _ => false
+  | .unsupported _ => next &&
+    (if w == 0xd4000001 then [144,171,198,213,219,235,252,268,274,280,315,320].contains i
+     else (i == 183 && w == 0x94000090) || (i == 284 && w == 0x9400009d) ||
+          (i == 286 && w == 0xf9420b61) || (i == 289 && w == 0x9400006f))
+  | _ => next
+
+def directEdges : Prop :=
+  Cell.TickLoopAarch64.words.length = 187 ∧
+  (Cell.TickLoopAarch64.words.zipIdx 137).all (fun p => edgeOk p.2 p.1) = true
+
+-- Any pure instruction stretch preserves both base pointers. Does not infer
+-- the address of a load merely from the value of its base register.
+def arenaBases : Prop :=
+  ∀ n s t log, run loopEnv n s = .ok (t, log) →
+    t.getX 26 = s.getX 26 ∧ t.getX 27 = s.getX 27
+
+def oneWord (store : Bool) (addr : BitVec 64) (e : Event) : Prop :=
+  e.acc = none ∨ e.acc = some ⟨store, addr, 4⟩
+
+def acceptArgs : Prop :=
+  ∀ s : State, Runs loopEnv (oneWord false (s.getX 27#5 + 1176#64)) 6 (s.setPC (pcAt 229)) fun t =>
+    atTrap t ∧ t.getX 8 = 242 ∧ t.getX 0 = s.getX 15#5 ∧ t.getX 1 = 0 ∧ t.getX 2 = 0 ∧
+    t.getX 3 = (read32 s.mem (s.getX 27#5 + 1176#64)).setWidth 64 ∧ t.mem = s.mem
+
+def addArgs : Prop :=
+  ∀ s : State, Runs loopEnv (oneWord true (s.getX 27#5 + 1240#64)) 8 (s.setPC (pcAt 244)) fun t =>
+    atTrap t ∧ t.getX 8 = 21 ∧ t.getX 0 = s.getX 19#5 ∧ t.getX 1 = 1 ∧ t.getX 2 = s.getX 0#5 ∧
+    t.getX 3 = s.getX 27#5 + 1232#64 ∧ t.getX 14 = s.getX 0#5 ∧
+    t.mem = write32 s.mem (s.getX 27#5 + 1240#64) ((s.getX 0#5).setWidth 32)
+
+def overflowClose : Prop :=
+  ∀ s : State, quietTo 1 (s.setPC (pcAt 267)) fun t =>
+    closeArgs t (s.getX 0#5) ∧ t.mem = s.mem ∧
+    ∀ r : BitVec 64, quietTo 1 (resume t r t.mem) fun u => u.pc = pcAt 226 ∧ u.getX 24 = s.getX 24
+
+def freeTick : Prop :=
+  ∀ s : State, Runs loopEnv (oneWord true (s.getX 12#5)) 3 (s.setPC (pcAt 321)) fun u =>
+    u.pc = pcAt 291 ∧ u.mem = write32 s.mem (s.getX 12#5) 0#32 ∧
+    u.getX 24#5 = (s.getW 24#5 - 1#32).setWidth 64
+
+def freeClient : Prop :=
+  ∀ s : State, Runs loopEnv (oneWord true (s.getX 26#5 + (s.getX 28#5 <<< 4))) 4
+    (s.setPC (pcAt 220)) fun u =>
+    u.pc = pcAt 149 ∧ u.mem = write32 s.mem (s.getX 26#5 + (s.getX 28#5 <<< 4)) 0#32 ∧
+    u.getX 24#5 = (s.getW 24#5 - 1#32).setWidth 64
+
+-- Start after the accept error branch. Check the cap independently of K-nofile.
+def capFull : Prop :=
+  ∀ s : State, 43000 ≤ (s.getX 24#5).toNat →
+    quietTo 4 (s.setPC (pcAt 238)) fun t => closeArgs t (s.getX 0#5) ∧ t.getX 24#5 = s.getX 24#5
+
+def capSpace : Prop :=
+  ∀ s : State, (s.getX 24#5).toNat < 43000 → (s.getX 0#5).toNat < 43064 →
+    quietTo 6 (s.setPC (pcAt 238)) fun t =>
+      t.pc = pcAt 244 ∧ t.getX 0#5 = s.getX 0#5 ∧ t.getX 24#5 = s.getX 24#5
+
+def slotWrites (p : BitVec 64) (e : Event) : Prop :=
+  e.acc = none ∨ e.acc = some ⟨true, p, 4⟩ ∨ e.acc = some ⟨true, p + 4#64, 4⟩ ∨
+  e.acc = some ⟨true, p + 8#64, 4⟩ ∨ e.acc = some ⟨true, p + 12#64, 4⟩
+
+def allocSlot : Prop :=
+  ∀ s : State,
+    let p := s.getX 26#5 + (s.getX 14#5 <<< 4)
+    Runs loopEnv (slotWrites p) 9 (s.setPC (pcAt 253)) fun t =>
+      t.pc = pcAt 262 ∧ t.getX 24#5 = s.getX 24#5 + 1#64 ∧
+      t.mem = write32 (write32 (write32 (write32 s.mem p 1#32)
+        (p + 4#64) 0#32) (p + 8#64) 0#32) (p + 12#64) 0#32
+
+def countArgs : Prop :=
+  ∀ s : State, quietTo 3 (s.setPC (pcAt 281)) fun t =>
+    t.pc = pcAt 284 ∧ t.getX 0#5 = s.getX 26#5 ∧ t.getX 1#5 = s.getX 27#5 + 1024#64 ∧
+    t.getX 2#5 = s.getX 25#5 ∧ t.mem = s.mem
+
+def tableFits : Prop :=
+  ∀ f : Nat, f < 43064 → 8192 + 16 * f + 16 ≤ 1060864
+
+-- Lift the register proof through the actual syscall relation. Quantifying
+-- over replies alone would be vacuous if no short reply were possible, so
+-- also construct the EAGAIN transition for every entry state.
+def slowDrop : Prop :=
+  ∀ (s : State) (fds watched : List Nat),
+    quietTo 7 (s.setPC (pcAt 308)) fun t =>
+      let fd := (s.getX 16).toNat
+      let bytes := payload s (s.getX 27 + 1088).toNat 47
+      request t = .sendto fd bytes ∧
+      (∃ u, svc fds watched t ⟨.sendto fd bytes, .err 11⟩ u) ∧
+      ∀ ev u, svc fds watched t ev u → resultX ev.ret ≠ 47#64 →
+        quietTo 4 u fun v => atTrap v ∧ request v = .close fd ∧ v.mem = s.mem
+
+/-! Control projection. The three calls and one LDR X are not admitted by the
+pure ISA model. For this projection only, havoc *every* register and memory at
+each of the four sites on return. Returning to the next word is a boundary
+obligation, not a proof of the call. No assumption about x8 even at those sites.
+Likewise allow arbitrary kernel memory and result on return from a trap. -/
+def externalWord (w : BitVec 32) : Bool :=
+  [0x94000090, 0x9400009d, 0x9400006f, 0xf9420b61].contains w
+
+def controlStep (s t : State) : Prop :=
+  (∃ a, IlkLean.A64.step loopEnv s = .ok (t, a)) ∨
+  ((atTrap s ∨ ∃ w, fetch loopEnv s.pc = some w ∧ externalWord w = true) ∧ t.pc = s.pc + 4)
+
+def reachablePC : Nat → State → Prop
+  | 0, s => s.pc = pcAt 137
+  | n + 1, t => ∃ s, reachablePC n s ∧ controlStep s t
+
+def syscallNumber (x : BitVec 64) : Bool :=
+  [22, 21, 242, 63, 206, 57, 113].contains x
+
+-- Check at the trap, not after a hypothetical return from exit.
+def noExit : Prop :=
+  ∀ n s, reachablePC n s →
+    (fetch loopEnv s.pc).isSome = true ∧ (atTrap s → syscallNumber (s.getX 8) = true)
+
+-- Even with arbitrary values returned by the external boundaries there is
+-- no path into a send that bypasses the nonblocking flag setup.
+def nonblockingSend : Prop :=
+  ∀ n s, reachablePC n s → atTrap s → s.getX 8 = 206 → s.getX 3 = 16448
+
+def trapReturn : Prop :=
+  ∀ fds watched s ev t, svc fds watched s ev t →
+    controlStep s t ∧ kernelStep fds ev = true ∧ t.getX 26 = s.getX 26 ∧ t.getX 27 = s.getX 27
+
+-- No stuck pure instruction in the total-memory model. At an external
+-- boundary we prove that it is identified, not that it returns.
+def controlProgress : Prop :=
+  ∀ n s, reachablePC n s →
+    (∃ t a, IlkLean.A64.step loopEnv s = .ok (t, a)) ∨
+    atTrap s ∨ ∃ w, fetch loopEnv s.pc = some w ∧ externalWord w = true
+
+-- Exact-word extensions, not general BL/LDR decoders. A completed call must
+-- exhibit a first return from the embedded body; existence is a separate goal.
+def bodyRun (s t : State) (delta : BitVec 64) (body : List (BitVec 32)) : Prop :=
+  let base := s.pc + delta
+  ∃ k log, Returns ⟨base, body, allowAll⟩ ((s.setX 30 (s.pc + 4)).setPC base) k t log
+
+def seconds (m : Mem) (p : BitVec 64) : BitVec 64 :=
+  read32 m (p + 4) ++ read32 m p
+
+def boundary (s t : State) (w : BitVec 32) : Prop :=
+  match w with
+  | 0x94000090 => bodyRun s t (4 * 144) Cell.TickLoopAarch64.parseBody
+  | 0x9400009d => bodyRun s t (4 * 157) Cell.TickLoopAarch64.slotsBody
+  | 0x9400006f => bodyRun s t (4 * 111) Cell.TickLoopAarch64.renderBody
+  | 0xf9420b61 => t = (s.setX 1 (seconds s.mem (s.getX 27#5 + 1040#64))).next
+  | _ => False
+
+def internalStep (s t : State) : Prop :=
+  (∃ a, IlkLean.A64.step loopEnv s = .ok (t, a)) ∨
+  ∃ w, fetch loopEnv s.pc = some w ∧ boundary s t w
+
+def watchAfter (ep : Nat) (ws : List Nat) (ev : IlkLean.Linux.Step) : List Nat :=
+  match ev.call, ev.ret with
+  | .epollAdd e f, .ok 0 => if e = ep then f :: ws else ws
+  | .close f, _ => ws.filter (fun g => g != f)
+  | _, _ => ws
+
+-- One unit per loop instruction (one completed BL counts as one). No
+-- obligations on which calls occur, what bytes they send, or client count.
+def prefixRun (ep : Nat) : Nat → List Nat → List Nat → State → Trace → State → Prop
+  | 0, _, _, s, tr, t => tr = [] ∧ t = s
+  | n + 1, fs, ws, s, tr, t =>
+    ∃ u, (internalStep s u ∧ prefixRun ep n fs ws u tr t) ∨
+      ∃ ev rest, tr = ev :: rest ∧ svc fs ws s ev u ∧
+        prefixRun ep n (stepOpen fs ev) (watchAfter ep ws ev) u rest t
+
+def prefixSafety : Prop :=
+  ∀ ep n fs ws s tr t, s.pc = pcAt 137 → prefixRun ep n fs ws s tr t →
+    kernelOk fs tr = true ∧ (fetch loopEnv t.pc).isSome = true ∧
+    (atTrap t → syscallNumber (t.getX 8) = true ∧ (t.getX 8 = 206 → t.getX 3 = 16448))
+
+def parseArgs : Prop :=
+  ∀ s : State, quietTo 4 (s.setPC (pcAt 179)) fun t =>
+    t.pc = pcAt 183 ∧ t.getX 0#5 = s.getX 12#5 + 4#64 ∧ t.getX 1#5 = s.getX 12#5 + 8#64 ∧
+    t.getX 2#5 = s.getX 27#5 + 4096#64 ∧ t.getX 3#5 = s.getX 0#5 ∧ t.mem = s.mem
+
+def promote : Prop :=
+  ∀ s : State, Runs loopEnv (oneWord true (s.getX 12#5)) 3 (s.setPC (pcAt 201)) fun t =>
+    t.pc = pcAt 149 ∧ t.mem = write32 s.mem (s.getX 12#5) 2#32 ∧ t.getX 24#5 = s.getX 24#5
+
+def renderArgs : Prop :=
+  ∀ s : State, quietTo 1 (s.setPC (pcAt 285)) fun u =>
+    fetch loopEnv u.pc = some 0xf9420b61 ∧
+    ∀ v, boundary u v 0xf9420b61 →
+    Runs loopEnv (oneWord false (s.getX 27#5 + 1024#64)) 2 v fun t =>
+      t.pc = pcAt 289 ∧ t.getX 0#5 = s.getX 27#5 + 1088#64 ∧
+      t.getX 1#5 = seconds s.mem (s.getX 27#5 + 1040#64) ∧
+      t.getX 2#5 = (read32 s.mem (s.getX 27#5 + 1024#64)).setWidth 64 ∧ t.mem = s.mem
+
+def loadedClock : Prop :=
+  ∀ fs ws s sec m, request s = .clockGettime → kernelReply fs ws s (.time sec) m →
+    (seconds m (s.getX 1)).toNat = sec ∧ sec < 2 ^ 63
+
+def highWater : Prop :=
+  ∀ s : State, (s.getX 14#5).toNat < 43064 → (s.getX 25#5).toNat ≤ 43064 →
+    ∃ n, quietTo n (s.setPC (pcAt 262)) fun t =>
+      t.pc = pcAt 226 ∧ t.mem = s.mem ∧ t.getX 24#5 = s.getX 24#5 ∧
+      (t.getX 25#5).toNat = max (s.getX 25#5).toNat ((s.getX 14#5).toNat + 1) ∧
+      (t.getX 25#5).toNat ≤ 43064
+
+-- Entry witness and universal first-call check. No premise about correctness
+-- of the request, validity of the trace or the availability of a reply.
+def firstWait : Prop :=
+  ∀ (s : State) (lsts : List Nat) (tmr : Nat),
+    let ep := (s.getX 19).toNat
+    let fs := lsts ++ [ep, tmr]
+    let ws := tmr :: lsts
+    ∃ t, prefixRun ep 7 fs ws (s.setPC (pcAt 137)) [] t ∧ atTrap t ∧
+      request t = .epollWait ep 64 ∧ t.getX 1 = s.getX 27 ∧
+      (∃ u, svc fs ws t ⟨.epollWait ep 64, .err 4⟩ u) ∧
+      ∀ ev u, svc fs ws t ev u →
+        prefixRun ep 8 fs ws (s.setPC (pcAt 137)) [ev] u ∧
+        follows 43000 exact lsts ep tmr [] [ev] = true

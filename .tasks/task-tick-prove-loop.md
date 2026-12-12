@@ -2,7 +2,7 @@
 id: task-tick-prove-loop
 level: low
 status: pending
-blocked_by: ["task-tick-prove-cells"]
+blocked_by: ["task-tick-prove-cells", "task-tick-loop-trace"]
 ---
 
 # Prove the AArch64 event loop under the system-call contract
@@ -11,6 +11,47 @@ Add `svc` to the Lean model as a call to the assumed contract, and prove the loo
 no blocking on one client, never exiting. List the contract in the trusted base.
 
 Done when the whole server is `proved (draft law)` under named assumptions, and a mutant that waits on a slow client is rejected.
+
+## Evidence (2026-12-12, lane/tick-prove-loop)
+
+- `ed60a16`: [word extraction](../proto/tick.ilk/laws/loop_words.py) checked all 594 words against the shipped
+  ELF (SHA-256 `4f4eceb5b313edd67e34a5309abf8f4266e3ff876139be674bb6ffa24844d764`), including all three embedded
+  cells against the Lean terms. At `e9dfe97` the actual L5–L17 span is **[137,324)**, not the older offsets below.
+  The 187 words are the proof input. `ilk checks` on tosh matched `e9dfe97` for all six checks. `ilk align` aligned.
+- `5a1d252`: [draft binding](../proto/tick.ilk/laws/loop.aarch64.ilk.lean), [proofs](../proto/tick.ilk/impl/aarch64/loop.ilk.lean)
+  and [named assumptions](../proto/tick.ilk/README.md#post-setup-proof-boundary-2026-12-12). On cake the subset,
+  Lean and axiom gates accepted the trap argument blocks, cap decisions, slot initialization, both free paths,
+  count arguments and all send continuations. `slowDrop` constructs an EAGAIN transition and proves that every
+  non-47 chunk result reaches close of the same fd in four pure instructions. These are local statements from
+  arbitrary block entries; e.g. `countArgs` does not show that x25 covers all live slots.
+- [Mutant](../proto/tick.ilk/laws/loop_mutant.py) on tosh: unmodified path accepted, word 318 `aa1003e0` →
+  `17ffff4b` (branch back to L5 instead of dropping the slow client) rejected in `chunkPath_proof` with regenerated
+  decode. This is a word mutation, separate from the closed trace example `ex_slow_dropped`.
+- `noExit`, `controlProgress`, `trapReturn` on cake: for every finite reachable control prefix, fetch remains
+  inside the loop, every trap has x8 in `{21,22,57,63,113,206,242}` **before** any reply, and each PC has a
+  pure step or is an identified boundary. Both sides of conditional branches were checked. The control projection
+  allows arbitrary register and memory changes on return from traps, BLs and the one LDR X, with only PC+4 fixed.
+  It proves neither call termination nor absence of Linux data aborts (the model's memory is total).
+- `eebcee6`: `nonblockingSend` establishes x3 = 16448 (MSG_DONTWAIT | MSG_NOSIGNAL) at every reachable send,
+  without assuming send flags in a kernel hypothesis. `ex_late_byte` exhibits why the [draft Wire law](../proto/tick.ilk/laws/loop.ilk.lean)
+  now uses the verdict at the first send, not a later `drop` verdict.
+- `prefixSafety` on cake: completed prefixes with actual `svc` events project to the control proof and satisfy
+  `kernelOk`. `watchAfter` records successful ADDs and removes closed fds. Exact BL and LDR X bindings are
+  additional package-level trusted semantics; no new Lean axioms, subset admissions or shared ISA changes.
+  `loadedClock` reassembles signed-nonnegative seconds; `parseArgs`, `renderArgs`, `promote` and `highWater`
+  check local transitions, including x25 := max(x25, fd+1) on both paths with a 43064 bound.
+- Rechecked the slow-client word mutation on tosh with `prefixSafety` and the embedded bodies present:
+  only `chunkPath_proof` failed. The [generator](../proto/tick.ilk/laws/loop_blocks.py) is not trusted;
+  each instruction lemma and the independent block postconditions go through Lean.
+- `firstWait` on cake: from arbitrary registers and memory at L5, construct the seven-step prefix, witness
+  EINTR, and for every permitted reply construct the eight-step prefix and prove its `follows 43000 exact`.
+  The axiom gate rejected generic Nat BEq reflexivity via `Nat.instLawfulEqOrd`; the proof uses decidable
+  equality directly. The full `ilk prove` reused the three current cell records and refreshed the loop record.
+
+**Still open:** [state and buffer induction](task-tick-loop-state.md), then [trace refinement](task-tick-loop-trace.md).
+After those, check the actual nonreturning theorem at the label gate (the returning-cell `Returns` shape does
+not fit); require an end-to-end statement and negative controls before awarding any rung. Re-run the mutant
+and refresh all affected records. The current loop proof earns no cell rung.
 
 ## Inputs from task-tick-a64 (2026-12-11): contract gaps the loop proof will meet
 
