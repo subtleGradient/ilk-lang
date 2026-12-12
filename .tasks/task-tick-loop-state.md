@@ -1,7 +1,7 @@
 ---
 id: task-tick-loop-state
 level: low
-status: pending
+status: done
 blocked_by: ["task-tick-prove-cells", "task-tick-loop-indexed", "task-tick-loop-serving"]
 ---
 
@@ -79,5 +79,8 @@ Done when the subset and axiom gates check the induction and progress on the shi
   The skipped close, inverted fd guard and displaced ADD store still fail in exactly the
   [indexed task's obligations](task-tick-loop-indexed.md). The generator requests an argument
   proof only when the successor needs it, avoiding a spurious extra field for the skipped close.
-- Remaining: [per-generation parser, age and serving invariant](task-tick-loop-serving.md).
-  Compose that result with `countLive` for the serving snapshot, then close this task.
+- `31e1b52`, cake: the [history induction](task-tick-loop-history-induction.md#evidence)
+  supplies the [per-generation parser, age and serving invariant](task-tick-loop-serving.md).
+  Under `serviceStart` and distinct setup descriptors, `servingSnapshot` composes
+  `countLive` with the pre-clock list equality for exact `tickCount`. The next step
+  is [trace refinement](task-tick-loop-trace.md).
