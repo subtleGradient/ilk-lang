@@ -1101,6 +1101,85 @@ theorem allocationBridge (alloc : allocSlot) : reachableAllocation := by
     simp only [index, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
       BitVec.reduceToNat] <;> omega
 
+theorem carryWord {s t : State} (h : unchanged s t) (p : Nat)
+    (ok : ∀ j, j < 4 → constantByte (p+j)) : t.wordAt p = s.wordAt p := by
+  simp only [State.wordAt, h _ (ok 3 (by omega)), h _ (ok 2 (by omega)),
+    h _ (ok 1 (by omega)), h p (ok 0 (by omega))]
+
+theorem carryLiterals {s t : State} (h : unchanged s t) (b : literals s) : literals t := by
+  have ⟨parse, render, flags, mask, high⟩ := b
+  refine ⟨fun j hj ↦ (h _ (.inl ⟨by omega, by omega⟩)).trans (parse j hj),
+    fun j hj ↦ (carryWord h _ (fun i hi ↦ .inl ⟨by omega, by omega⟩)).trans (render j hj),
+    (carryWord h _ (fun i hi ↦ .inr (.inl ⟨by omega, by omega⟩))).trans flags,
+    (carryWord h _ (fun i hi ↦ .inr (.inr (.inl ⟨by omega, by omega⟩)))).trans mask,
+    (carryWord h _ (fun i hi ↦ .inr (.inr (.inr ⟨by omega, by omega⟩)))).trans high⟩
+
+def osShape (p : Nat) : Call → Prop
+  | .other _ => False
+  | .epollWait _ n => p = 268435456 ∧ n = 64
+  | .read _ n => (p = 268439552 ∧ n = 4096) ∨ (p = 268436480 ∧ n = 8)
+  | .clockGettime => p = 268436496
+  | _ => True
+
+theorem sameMemory {s t : State} (e : t.mem = s.mem) : unchanged s t := by
+  refine fun a _ ↦ ?_
+  simp only [State.byteAt, e]
+
+theorem kernelOutside {s t : State} {n : Nat}
+    (outside : ∀ i : BitVec 64, i.toNat < (s.getX 1).toNat ∨ (s.getX 1).toNat + n ≤ i.toNat →
+      t.mem i = s.mem i)
+    (disjoint : ∀ a, constantByte a → a < (s.getX 1).toNat ∨ (s.getX 1).toNat + n ≤ a) :
+    unchanged s t := by
+  refine fun a ha ↦ ?_
+  have e := disjoint a ha
+  simp only [constantByte] at ha
+  have small : a < 2^64 := by omega
+  simp only [State.byteAt, small, ↓reduceIte]
+  refine outside _ ?_
+  simp only [BitVec.toNat_ofNat, Nat.mod_eq_of_lt small, e]
+
+theorem replySafe {s t : State} {fs ws ev} (shape : osShape (s.getX 1).toNat (request s))
+    (h : svc fs ws s ev t) : unchanged s t := by
+  have k := h.2.2.1
+  cases c : request s <;> cases r : ev.ret <;>
+    simp only [kernelReply, c, r, kernelStep, osShape, Bool.and_eq_true, decide_eq_true_eq] at k shape <;> first
+    | refine False.elim shape
+    | refine False.elim k.2
+    | refine False.elim (Bool.false_ne_true k.1)
+    | refine sameMemory k.2
+    | refine sameMemory k.2.2.2
+    | refine sameMemory k.2.2
+    | (refine kernelOutside k.2.2.2.1 ?_; refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
+    | (refine kernelOutside k.2.1 ?_; refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
+    | (refine kernelOutside k.2.2.1 ?_; refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
+
+theorem addData {t x : State} (w : Water t) (pc : t.pc = pcAt 252)
+    (fd : t.getX 14 = x.getX 0#5) (arg : t.getX 2 = x.getX 0#5)
+    (mem : t.mem = write32 x.mem 268436696#64 ((x.getX 0#5).setWidth 32)) :
+    (t.wordAt 268436696).toNat = (t.getX 2).toNat := by
+  have b := w.2
+  have ph : phase (pcAt 252) = 14 := by decide +kernel
+  have f : t.getX 14#5 = x.getX 0#5 := fd
+  simp only [pc, ph, live, f] at b
+  have word : t.wordAt 268436696 = (x.getX 0#5).setWidth 32 := by
+    simp only [wordAt_eq t 268436696 (by decide +kernel), mem]
+    refine read32_write32_same _ _ _
+  simp only [word, arg, BitVec.toNat_setWidth]
+  omega
+
+def shapeAt (t : State) : Prop :=
+  Trail t → Water t → t.getX 27 = 268435456 → literals t → atTrap t →
+    osShape (t.getX 1).toNat (request t)
+
+theorem frameBridge (classify : ∀ t, shapeAt t) : replyFrame := by
+  refine fun ep n fs ws s tr t start zero base run' lit trap ↦ ?_
+  have z : s.getX 25#5 = 0#64 := zero
+  have w : Water s := by simp only [Water, start, z]; refine ⟨by decide +kernel, True.intro⟩
+  have shape := classify t (trailInv _ _ (projectPrefix ep n fs ws s tr t 0 start run').2)
+    (waterRun ep n fs ws s tr t w run') ((keepBases ep n fs ws s tr t run').2.trans base) lit trap
+  refine ⟨fun nr e ↦ ?_, fun _ _ _ _ h ↦ replySafe shape h⟩
+  simp only [e, osShape] at shape
+
 -- Generated below by laws/loop_blocks.py.
 
 theorem entry137 : pcAt 137 = 0x40030c#64 := rfl
@@ -1690,6 +1769,95 @@ theorem kernelBuffers_proof : kernelBuffers := by
     have num : t.getX 8 = 57 := nr
     simp only [userBuffers, num]
     refine True.intro
+
+theorem classifyTrap : ∀ t, shapeAt t := by
+  refine fun t trail water arena lit trap ↦ ?_
+  have ⟨_, _, flags, mask, high⟩ := lit
+  have sites := (checkedFetch trap).1.1
+  simp only [trailCheck, Bool.and_eq_true] at sites
+  have atSite := sites.2
+  have test : ((0xd4000001 : BitVec 32) == 0xd4000001) = true := rfl
+  simp only [test, Bool.not_true, Bool.false_or, trapBlocks, List.any_cons,
+    List.any_nil, Bool.or_false, Bool.or_eq_true, beq_iff_eq] at atSite
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _, ptr, size, timeout, z4, sig, _⟩ := blockAt (start := 137) (n := 7) trail pc
+      (by decide +kernel) (by decide +kernel) waitArgs_proof
+    have tag : (t.getX 8).toNat = 22 := (congrArg BitVec.toNat nr).trans rfl
+    have d : (t.getX 3).toNat = 4294967295 := (congrArg BitVec.toNat timeout).trans rfl
+    simp only [request, tag, d, z4, sig, and_true, ↓reduceIte, osShape, ptr, size, bx, arena]
+    refine ⟨rfl,rfl⟩
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _, ptr, size, _⟩ := blockAt (start := 167) (n := 4) trail pc
+      (by decide +kernel) (by decide +kernel) readArgs_proof
+    have tag : (t.getX 8).toNat = 63 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [request, tag, ptr, size, bx, arena, osShape]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, ⟨_, nr, _, ptr, size, fl, z4, z5⟩, _⟩ := blockAt (start := 191) (n := 7) trail pc
+      (by decide +kernel) (by decide +kernel) headPath_proof
+    have tag : (t.getX 8).toNat = 206 := (congrArg BitVec.toNat nr).trans rfl
+    have d : (t.getX 3).toNat = 16448 := (congrArg BitVec.toNat fl).trans rfl
+    simp only [request, tag, d, z4, z5, and_true, ↓reduceIte, osShape]
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, ⟨_, nr, _, ptr, size, fl, z4, z5⟩, _⟩ := blockAt (start := 206) (n := 7) trail pc
+      (by decide +kernel) (by decide +kernel) notFoundPath_proof
+    have tag : (t.getX 8).toNat = 206 := (congrArg BitVec.toNat nr).trans rfl
+    have d : (t.getX 3).toNat = 16448 := (congrArg BitVec.toNat fl).trans rfl
+    simp only [request, tag, d, z4, z5, and_true, ↓reduceIte, osShape]
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _⟩ := blockAt (start := 217) (n := 2) trail pc
+      (by decide +kernel) (by decide +kernel) closeClientArgs_proof
+    have tag : (t.getX 8).toNat = 57 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [request, tag, osShape]
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _, ptr, size, mode, mem⟩ := blockAt (start := 229) (n := 6) trail pc
+      (by decide +kernel) (by decide +kernel) acceptArgs_proof
+    have tag : (t.getX 8).toNat = 242 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [bx, arena, ← mem] at mode
+    have f : read32 t.mem (268435456 + 1176) = 526336 := (wordAt_eq t 268436632 (by decide +kernel)).symm.trans flags
+    have m : (t.getX 3).toNat = 526336 := (congrArg BitVec.toNat (mode.trans (congrArg (BitVec.setWidth 64) f))).trans rfl
+    have p : (t.getX 1).toNat = 0 := (congrArg BitVec.toNat ptr).trans rfl
+    have n : (t.getX 2).toNat = 0 := (congrArg BitVec.toNat size).trans rfl
+    simp only [request, tag, p, n, m, and_true, ↓reduceIte, osShape]
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _, op, arg, ptr, fd, mem⟩ := blockAt (start := 244) (n := 8) trail pc
+      (by decide +kernel) (by decide +kernel) addArgs_proof
+    have tag : (t.getX 8).toNat = 21 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [bx, arena] at ptr mem
+    have d : (t.getX 3).toNat = 268436688 := (congrArg BitVec.toNat ptr).trans rfl
+    have data := addData water pc fd arg mem
+    have one : (t.getX 1).toNat = 1 := (congrArg BitVec.toNat op).trans rfl
+    simp only [request, tag, one, d, Nat.reduceAdd, mask, high, data, and_true, ↓reduceIte, osShape]
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, ⟨_, nr, _⟩, _⟩ := blockAt (start := 267) (n := 1) trail pc
+      (by decide +kernel) (by decide +kernel) overflowClose_proof
+    have tag : (t.getX 8).toNat = 57 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [request, tag, osShape]
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _, ptr, size, _⟩ := blockAt (start := 270) (n := 4) trail pc
+      (by decide +kernel) (by decide +kernel) timerArgs_proof
+    have tag : (t.getX 8).toNat = 63 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [request, tag, ptr, size, bx, arena, osShape]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, clock, ptr, _⟩ := blockAt (start := 277) (n := 3) trail pc
+      (by decide +kernel) (by decide +kernel) clockArgs_proof
+    have tag : (t.getX 8).toNat = 113 := (congrArg BitVec.toNat nr).trans rfl
+    have z : (t.getX 0).toNat = 0 := (congrArg BitVec.toNat clock).trans rfl
+    simp only [request, tag, z, ↓reduceIte, osShape, ptr, bx, arena]
+    refine rfl
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, ⟨_, nr, _, ptr, size, fl, z4, z5⟩, _⟩ := blockAt (start := 308) (n := 7) trail pc
+      (by decide +kernel) (by decide +kernel) chunkPath_proof
+    have tag : (t.getX 8).toNat = 206 := (congrArg BitVec.toNat nr).trans rfl
+    have d : (t.getX 3).toNat = 16448 := (congrArg BitVec.toNat fl).trans rfl
+    simp only [request, tag, d, z4, z5, and_true, ↓reduceIte, osShape]
+  have pc := atSite
+  · have ⟨x, bx, _, _, nr, _⟩ := blockAt (start := 318) (n := 2) trail pc
+      (by decide +kernel) (by decide +kernel) closeTickArgs_proof
+    have tag : (t.getX 8).toNat = 57 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [request, tag, osShape]
+theorem replyFrame_proof : replyFrame := frameBridge classifyTrap
 
 theorem fixedAccess_proof : fixedAccess := by
   refine fun ep n fs ws s tr t start base h ↦ ?_

@@ -483,3 +483,25 @@ def reachableAllocation : Prop :=
       a.store = true ∧ p ≤ a.addr.toNat ∧ a.addr.toNat + a.bytes ≤ p + 16 ∧
       ∀ i, i < a.bytes → writable (a.addr.toNat + i)) 9 t fun u =>
         u.pc = pcAt 262 ∧ u.getX 24 = t.getX 24 + 1
+
+def constantByte (a : Nat) : Prop :=
+  (0x4000e8 ≤ a ∧ a < 0x400a30) ∨ (268436632 ≤ a ∧ a < 268436636) ∨
+  (268436688 ≤ a ∧ a < 268436692) ∨ (268436700 ≤ a ∧ a < 268436704)
+
+def unchanged (s t : State) : Prop :=
+  ∀ a, constantByte a → t.byteAt a = s.byteAt a
+
+def literals (s : State) : Prop :=
+  parseImage s ∧ renderImage s ∧ s.wordAt 268436632 = 526336 ∧
+  s.wordAt 268436688 = 8193 ∧ s.wordAt 268436700 = 0
+
+def ready (s : State) : Prop :=
+  s.pc = pcAt 137 ∧ s.getX 25 = 0 ∧ s.getX 26 = 268443648 ∧ s.getX 27 = 268435456 ∧
+  269496320 ≤ s.sp.toNat ∧ literals s
+
+-- No premise about which syscall the loop issues. Even the ADD data word
+-- must match x2 before Linux's reply convention gives a frame.
+def replyFrame : Prop :=
+  ∀ ep n fs ws s tr t, s.pc = pcAt 137 → s.getX 25 = 0 → s.getX 27 = 268435456 →
+    prefixRun ep n fs ws s tr t → literals t → atTrap t →
+    (∀ nr, request t ≠ .other nr) ∧ ∀ ds watches ev u, svc ds watches t ev u → unchanged t u

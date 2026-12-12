@@ -55,13 +55,18 @@ TRAPS = {
 }
 
 
-def buffers():
+def buffers(shape=False):
     # List order is checked against trapBlocks. Lean verifies the actual block
     # depth, PC arithmetic, and that no edge can bypass argument setup.
-    yield "theorem kernelBuffers_proof : kernelBuffers := by"
-    yield "  refine fun ep n fs ws s tr t start base h trap ↦ ?_"
-    yield "  have trail := trailInv _ t (projectPrefix ep n fs ws s tr t 0 start h).2"
-    yield "  have arena := (prefixBases_proof ep n fs ws s tr t h).2.trans base"
+    if shape:
+        yield "theorem classifyTrap : ∀ t, shapeAt t := by"
+        yield "  refine fun t trail water arena lit trap ↦ ?_"
+        yield "  have ⟨_, _, flags, mask, high⟩ := lit"
+    else:
+        yield "theorem kernelBuffers_proof : kernelBuffers := by"
+        yield "  refine fun ep n fs ws s tr t start base h trap ↦ ?_"
+        yield "  have trail := trailInv _ t (projectPrefix ep n fs ws s tr t 0 start h).2"
+        yield "  have arena := (prefixBases_proof ep n fs ws s tr t h).2.trans base"
     yield "  have sites := (checkedFetch trap).1.1"
     yield "  simp only [trailCheck, Bool.and_eq_true] at sites"
     yield "  have atSite := sites.2"
@@ -69,6 +74,11 @@ def buffers():
     yield "  simp only [test, Bool.not_true, Bool.false_or, trapBlocks, List.any_cons,"
     yield "    List.any_nil, Bool.or_false, Bool.or_eq_true, beq_iff_eq] at atSite"
     for i, (name, fields) in enumerate(TRAPS.items()):
+        if shape:
+            fields = {"waitArgs": "_, nr, _, ptr, size, timeout, z4, sig, _",
+                      "acceptArgs": "_, nr, _, ptr, size, mode, mem",
+                      "addArgs": "_, nr, _, op, arg, ptr, fd, mem",
+                      "clockArgs": "_, nr, clock, ptr, _"}.get(name, fields.replace("_, z4", "fl, z4"))
         start, end, _ = BLOCKS[name]
         stop = {"headPath": 198, "chunkPath": 315, "notFoundPath": 213, "overflowClose": 268}.get(name, end-1)
         if i < len(TRAPS)-1:
@@ -77,7 +87,40 @@ def buffers():
             yield "  have pc := atSite"
         yield f"  · have ⟨x, bx, _, {fields}⟩ := blockAt (start := {start}) (n := {stop-start}) trail pc"
         yield f"      (by decide +kernel) (by decide +kernel) {name}_proof"
-        if "ptr" not in fields:
+        if shape:
+            num = {"waitArgs": 22, "readArgs": 63, "timerArgs": 63, "clockArgs": 113,
+                   "acceptArgs": 242, "addArgs": 21}.get(name, 206 if "ptr" in fields else 57)
+            yield f"    have tag : (t.getX 8).toNat = {num} := (congrArg BitVec.toNat nr).trans rfl"
+            if num == 21:
+                yield "    simp only [bx, arena] at ptr mem"
+                yield "    have d : (t.getX 3).toNat = 268436688 := (congrArg BitVec.toNat ptr).trans rfl"
+                yield "    have data := addData water pc fd arg mem"
+                yield "    have one : (t.getX 1).toNat = 1 := (congrArg BitVec.toNat op).trans rfl"
+                yield "    simp only [request, tag, one, d, Nat.reduceAdd, mask, high, data, and_true, ↓reduceIte, osShape]"
+            elif num == 242:
+                yield "    simp only [bx, arena, ← mem] at mode"
+                yield "    have f : read32 t.mem (268435456 + 1176) = 526336 := (wordAt_eq t 268436632 (by decide +kernel)).symm.trans flags"
+                yield "    have m : (t.getX 3).toNat = 526336 := (congrArg BitVec.toNat (mode.trans (congrArg (BitVec.setWidth 64) f))).trans rfl"
+                yield "    have p : (t.getX 1).toNat = 0 := (congrArg BitVec.toNat ptr).trans rfl"
+                yield "    have n : (t.getX 2).toNat = 0 := (congrArg BitVec.toNat size).trans rfl"
+                yield "    simp only [request, tag, p, n, m, and_true, ↓reduceIte, osShape]"
+            elif num == 22:
+                yield "    have d : (t.getX 3).toNat = 4294967295 := (congrArg BitVec.toNat timeout).trans rfl"
+                yield "    simp only [request, tag, d, z4, sig, and_true, ↓reduceIte, osShape, ptr, size, bx, arena]"
+                yield "    refine ⟨rfl,rfl⟩"
+            elif num == 206:
+                yield "    have d : (t.getX 3).toNat = 16448 := (congrArg BitVec.toNat fl).trans rfl"
+                yield "    simp only [request, tag, d, z4, z5, and_true, ↓reduceIte, osShape]"
+            elif num == 113:
+                yield "    have z : (t.getX 0).toNat = 0 := (congrArg BitVec.toNat clock).trans rfl"
+                yield "    simp only [request, tag, z, ↓reduceIte, osShape, ptr, bx, arena]"
+                yield "    refine rfl"
+            elif num == 63:
+                yield "    simp only [request, tag, ptr, size, bx, arena, osShape]"
+                yield "    decide +kernel"
+            else:
+                yield "    simp only [request, tag, osShape]"
+        elif "ptr" not in fields:
             yield "    have num : t.getX 8 = 57 := nr"
             yield "    simp only [userBuffers, num]"
             yield "    refine True.intro"
@@ -162,6 +205,9 @@ def proof(words):
     out.append("theorem reachableAllocation_proof : reachableAllocation := allocationBridge allocSlot_proof")
     out.append("theorem firstWait_proof : firstWait := entryWait waitArgs_proof\n")
     out.extend(buffers())
+    out.append("")
+    out.extend(buffers(True))
+    out.append("theorem replyFrame_proof : replyFrame := frameBridge classifyTrap")
     out.extend(["", "theorem fixedAccess_proof : fixedAccess := by",
                 "  refine fun ep n fs ws s tr t start base h ↦ ?_",
                 "  have trail := trailInv _ t (projectPrefix ep n fs ws s tr t 0 start h).2",
