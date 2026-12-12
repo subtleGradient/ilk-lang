@@ -7,6 +7,7 @@ for polygons, Klenin and Langowski 2000), the knot determinant |Delta(-1)| from 
 and between lines the Gauss linking number. Run as a script it tests itself on known knots and links."""
 from __future__ import annotations
 
+from strict import STRICT
 import numpy as np
 
 _A = np.linspace(0, 2 * np.pi, 8, endpoint=False)
@@ -44,7 +45,7 @@ def _ridge(w, p, d, dx, h, iters=1):
         g = m ** 4 * np.r_[0.5, np.ones(8), 2 * np.ones(8)]           # area weights of the three rings
         c = (g[:, None] * off).sum(0) / g.sum()
         s = np.linalg.norm(c)
-        p = p + c * min(1.0, h / (s + 1e-30))
+        p = p + c * (min(1.0, h / (s + 1e-30)) if not STRICT else (min(1.0, h / s) if s > 0 else 0.0))      # strict: s = 0 means no correction (exact)
         e = (v * m[:, None]).sum(0)
         if e @ d > 0:
             d = e / np.linalg.norm(e)
@@ -182,7 +183,10 @@ def _gauss(A, B, same):
     a0, a1, b0, b1 = A, np.roll(A, -1, 0), B, np.roll(B, -1, 0)
     r13 = b0[None] - a0[:, None]; r14 = b1[None] - a0[:, None]; r23 = b0[None] - a1[:, None]; r24 = b1[None] - a1[:, None]
     def u(x):
-        return x / np.maximum(np.linalg.norm(x, axis=-1, keepdims=True), 1e-300)
+        nr = np.linalg.norm(x, axis=-1, keepdims=True)
+        if STRICT:        # a zero cross product (collinear points) has no direction: its solid-angle term is exactly 0
+            return np.where(nr > 0, x / np.where(nr > 0, nr, 1.0), 0.0)
+        return x / np.maximum(nr, 1e-300)
     n1, n2, n3, n4 = u(np.cross(r13, r14)), u(np.cross(r14, r24)), u(np.cross(r24, r23)), u(np.cross(r23, r13))
     s = lambda x, y: np.arcsin(np.clip((x * y).sum(-1), -1, 1))
     om = s(n1, n2) + s(n2, n3) + s(n3, n4) + s(n4, n1)

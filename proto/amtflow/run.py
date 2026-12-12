@@ -43,6 +43,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "amtstream")]
 import torch  # noqa: E402
 import amtstream as ams  # noqa: E402
+from strict import STRICT, IDENTITY, Unresolved  # noqa: E402
 import cores, measure as M, nucleon as NU, prov, solver as S, terms  # noqa: E402
 
 TAU0 = NU.TAU0
@@ -253,7 +254,7 @@ class Run:
         p.update(ic=d["ic"], level=self.level, nu=self.model.nu, Re_Gamma=self.Gam / self.model.nu, amt_terms=self.model.prov, grid_N=d["N"], box_fm=self.box,
                  dt="adaptive: cfl dx / max(|ux|+|uy|+|uz|)" + self.model.dt_note, cfl=self.cfl, dealias="2/3 sphere" if v["sphere"] else "2/3 cube",
                  precision="float64" if v["f64"] else "float32", perturb_amp=self.amp, perturb_seed=self.pseed, control=control, pair_with=self.a.pair_with,
-                 stage=self.a.stage, tier=self.a.tier, prereg_sha256=PREREG_SHA, amendments=AMENDMENTS, tau0_fm_c=TAU0, t_planck_fm_c=1.6163e-20, alpha=NU.ALPHA,
+                 stage=self.a.stage, tier=self.a.tier, prereg_sha256=PREREG_SHA, solver_identity=IDENTITY, amendments=AMENDMENTS, tau0_fm_c=TAU0, t_planck_fm_c=1.6163e-20, alpha=NU.ALPHA,
                  t_end_tau0=self.a.t_end, cells_per_sigma=self.sig / self.g.dx, smoke_only=bool(self.sig / self.g.dx < 4), slices=self.planes(),
                  units=dict(length="fm", speed="c", time="fm/c", solver="the solver runs in these units directly; box side = box_fm"),
                  numerics=dict(hist_edges="128 log bins over [1e-5, 10] x w_ref, w_ref = Gamma_n/(pi sigma_n^2) of the amplitude, so that all kinds share bins",
@@ -455,14 +456,14 @@ class Run:
             st["E0"] = E
         else:
             lost = st["E0"] - E
-            v["energy_budget_err"] = (lost - st["Eint"]) / max(st["Eint"], 1e-30)
+            v["energy_budget_err"] = (lost - st["Eint"]) / (max(st["Eint"], 1e-30) if not STRICT else st["Eint"]) if (st["Eint"] != 0 or not STRICT) else float("nan")
             if t > TAU0 and abs(v["energy_budget_err"]) > 0.01:
                 self.abort("energy balance dE/dt = -eps not closed to 1 %", err=v["energy_budget_err"], E0=st["E0"], E=E, dissipated=st["Eint"])
         if st["t_core"] is None and v["wmax"] < 0.1 * st["w0"]:
             st["t_core"] = t / TAU0
             st["events"].append(["core_loss", t / TAU0])
             self.w.event("core_loss", dict(t_tau0=t / TAU0, wmax=v["wmax"], w0=st["w0"]), t=t, step=self.flow.steps)
-        st["last_vals"].update(E=v["E"], Z=v["Z"], H=v["H"], wmax=v["wmax"], kmax_eta=self.g.K * self.g.k0 * (self.model.nu ** 3 / max(v["eps"] / self.g.L ** 3, 1e-30)) ** 0.25,
+        st["last_vals"].update(E=v["E"], Z=v["Z"], H=v["H"], wmax=v["wmax"], kmax_eta=self.g.K * self.g.k0 * (self.model.nu ** 3 / (max(v["eps"] / self.g.L ** 3, 1e-30) if not STRICT else v["eps"] / self.g.L ** 3)) ** 0.25 if (v["eps"] > 0 or not STRICT) else float("nan"),
                                budget=v.get("energy_budget_err"), c3=v["c3_err"])
 
     # ---- snapshots
@@ -576,7 +577,7 @@ class Run:
         ring = c + rho.max() * l0 + 2 * self.sig * (np.cos(b)[:, None] * l0 + np.sin(b)[:, None] * ax)
         P = torch.as_tensor(np.concatenate([disc, ring])[None], dtype=g.dt, device=g.dev)
         h = 0.5 * self.sig
-        f = lambda q: (lambda v: v / v.norm(dim=-1, keepdim=True).clamp_min(1e-9))(S.sample(g, u, q))
+        f = lambda q: (lambda v: v / (v.norm(dim=-1, keepdim=True).clamp_min(1e-9) if not STRICT else v.norm(dim=-1, keepdim=True)))(S.sample(g, u, q))   # strict: a stagnation point has no direction: NaN, the line ends there
         out = [P]
         for _ in range(255):
             k1 = f(P); k2 = f(P + h / 2 * k1); k3 = f(P + h / 2 * k2); k4 = f(P + h * k3)
@@ -770,6 +771,16 @@ def main():
         code = e.code
         if code == 3:
             r.w.close("aborted"); r.status("aborted", message=r.reason, exit=3)
+    except Unresolved as e:
+        # no-fudge rule: the model is singular or undefined here. Stop, keep the diagnostic state, never a physical result
+        code = 6
+        t_ = float(r.st.get("t", 0)) / TAU0
+        r.w.event("unresolved", dict(reason=e.what, t_tau0=t_, step=r.st.get("step"), **e.state), t=r.st.get("t", 0), step=r.st.get("step"))
+        r.w.close("unresolved: " + e.what[:80])
+        r.receipt = r.receipts / f"{a.id}.unresolved.json"
+        jdump(r.receipt, dict(run=a.id, state="unresolved", reason=e.what, t_tau0=t_, diagnostic=e.state, last=r.st.get("last_vals"),
+                              solver_identity=IDENTITY, provenance=prov.stamp(r.dev)))
+        r.status("unresolved", message=e.what, exit=6)
     except FloatingPointError:
         code = 4
         msg = f"blow-up (NaN, or the peak vorticity beyond 1e4 of its start) near t = {float(r.st.get('t', 0)) / TAU0:.2f} tau0"

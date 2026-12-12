@@ -9,6 +9,7 @@ ring3 tref_x1 n_bar p_bar t25 ki_ref. One-factor swaps (PREREG 7.3) are suffixes
 `b0300` is the trefoil of pitch b_u = 0.300 (L = L_n), for the b_u sweep."""
 from __future__ import annotations
 
+from strict import STRICT
 import json
 import math
 import sys
@@ -91,7 +92,7 @@ def geometry(X):
     T = x1 / s[:, None]
     kap = cn / s ** 3
     with np.errstate(invalid="ignore", divide="ignore"):
-        tors = np.where(cn > 1e-12, (c * x3).sum(1) / cn ** 2, 0)
+        tors = np.where(cn > 1e-12, (c * x3).sum(1) / cn ** 2, 0) if not STRICT else np.where(cn > 0, (c * x3).sum(1) / np.where(cn > 0, cn, 1.0) ** 2, np.nan)
         B = c / cn[:, None]
     area = 0.5 * np.cross(X, x1).sum(0) * h
     m = min(n, 1440)                                                             # jam ratio: all pairs, then refined

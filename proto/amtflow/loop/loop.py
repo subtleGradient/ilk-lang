@@ -802,6 +802,9 @@ class Driver:
                 self.st.repin(run, it["fallback_host"])
                 self.log(f"{run}: re-pinned to {it['fallback_host']} (fresh start there)")
             self.st.release(run)
+        elif rc == 6:                    # unresolved: the model is singular here (no-fudge rule); not retried, never a result
+            self.st.finish(run, {"state": "unresolved", "host": self.host, "exit": rc, "attempts": attempt,
+                                 "reason": s.get("message"), "receipt": s.get("receipt")})
         elif rc == EXIT_SPEC:
             self.st.finish(run, {"state": "failed", "host": self.host, "exit": rc, "reason": f"spec refused: {s.get('message')}"})
         elif rc == EXIT_INTERRUPTED:
@@ -1104,7 +1107,7 @@ def print_status(cfg):
         inval.append(f"INVALID {sid}: {x.get('reason')} -> {n_drop} queued runs dropped")
     L = inval + [f"amtflow loop {stamp()}  {'ALERT' if d['ALERT'] else 'ok'}{'  STOP requested' if d['stop'] else ''}",
          f"runs: done {c.get('done', 0)}, aborted {c.get('aborted', 0)}, failed {c.get('failed', 0)}, "
-         f"incomplete {c.get('incomplete', 0)} (partial streams, not finished), running {c['running']}, "
+         f"incomplete {c.get('incomplete', 0)} (partial streams, not finished), unresolved {c.get('unresolved', 0)} (singular model, not results), running {c['running']}, "
          f"queued {c['queued']} of {c['total']}" + (f", held by hand-started blocks {c['external']}" if c.get("external") else "")
          + (f", on hold {c['held']} (M0 plain fluid held by direction; not excluded)" if c.get("held") else "")]
     for h, x in sorted(d["hosts"].items()):

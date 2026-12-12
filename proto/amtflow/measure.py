@@ -5,6 +5,7 @@ Strain-rate convention, fixed here and nowhere else: |S| = sqrt(2 S:S) (PREREG s
 test_measure() holds |S| = sqrt2 * that, and |S| = |du/dy| for a plain shear."""
 from __future__ import annotations
 
+from strict import STRICT
 import math
 
 import numpy as np
@@ -33,7 +34,10 @@ def grads(g, uh):
 def compliance(u2, w2, wc):
     """alpha_s^2 in the two readings of GOVERNING section 2 (A-001), clipped at 0: (M2a, M2b)"""
     chi = w2 / (w2 + wc * wc)
-    return (1 - u2 / ALPHA).clamp_min(0), (1 - (1 - chi) * u2 - chi * u2 / ALPHA).clamp_min(0)
+    a, b = 1 - u2 / ALPHA, 1 - (1 - chi) * u2 - chi * u2 / ALPHA
+    if not STRICT:                      # legacy replay only: negative alpha_s^2 flushed to 0
+        a, b = a.clamp_min(0), b.clamp_min(0)
+    return a, b                         # strict: alpha_s^2 < 0 stays negative (beyond his bound, his law undefined there)
 
 
 def sph_harm(lmax, nth, nph):
@@ -88,7 +92,7 @@ class Meter:
 
     def _fine(self, q2, mask=None):
         """fine log histogram of sqrt(q2) (int64 numpy), bins w_ref 10^(-5 + 6 i/NFINE), ends clamped"""
-        i = ((0.5 * torch.log10(q2.clamp_min(1e-30)) - math.log10(self.w_ref) + 5) * (NFINE / 6)).floor().clamp(0, NFINE - 1).long()
+        i = ((0.5 * torch.log10(q2.clamp_min(1e-30) if not STRICT else q2) - math.log10(self.w_ref) + 5) * (NFINE / 6)).floor().clamp(0, NFINE - 1).long()   # zero -> -inf -> first bin: the histogram's end bins are a range convention
         if mask is not None:
             i = i[mask]
         return count(i, NFINE)
@@ -139,7 +143,7 @@ class Meter:
         hw, hs = self._fine(w2, mask), self._fine(S2, mask)
         out.update(E=v[0] / 2 * V, Z=v[1] / 2 * V, H=v[2] * V, wmax=math.sqrt(v[3]), smax=math.sqrt(v[4]), umax=math.sqrt(v[5]),
                    w999=self._pct(hw, 0.999), s999=self._pct(hs, 0.999), eps=eps,
-                   div_rms=v[6] / max(math.sqrt(v[1]), 1e-30), Vcav=v[10] * V, as_min=v[8], Vcav_M2a=v[9] * V, as_min_M2a=v[7],
+                   div_rms=v[6] / (max(math.sqrt(v[1]), 1e-30) if not STRICT else math.sqrt(v[1])) if (v[1] > 0 or not STRICT) else float("nan"), Vcav=v[10] * V, as_min=v[8], Vcav_M2a=v[9] * V, as_min_M2a=v[7],
                    V_superluminal=v[11] * V, V_vortical=float(hw.sum()) * dV, c3_err=v[12], tail=v[13])
         out.update({f"centroid_{a}": self.c[i] for i, a in enumerate("xyz")})
         out.update({f"impulse_{a}": v[14 + i] * dV for i, a in enumerate("xyz")})

@@ -8,6 +8,7 @@ import os
 import numpy as np
 
 import topo
+from strict import STRICT
 
 # TRACKER v1 (default, what every campaign run used): Gc and axial_flux are medians over 16 stations placed from the first
 # point of the traced line; dmin is the nearest pair of the 480 line points. Both depend on where the line starts, which
@@ -54,6 +55,9 @@ def _curv(X, L):
     T = d[0] / np.linalg.norm(d[0], axis=1)[:, None]
     c = np.cross(d[0], d[1])
     cn = np.linalg.norm(c, axis=1)
+    if STRICT:       # curvature 0 (an inflection): torsion is undefined there, not 0 and not floored: NaN
+        with np.errstate(divide="ignore", invalid="ignore"):
+            return T, cn / np.linalg.norm(d[0], axis=1) ** 3, np.where(cn > 0, (c * d[2]).sum(1) / cn ** 2, np.nan)
     return T, cn / np.linalg.norm(d[0], axis=1) ** 3, (c * d[2]).sum(1) / np.maximum(cn, 1e-9) ** 2
 
 
@@ -93,17 +97,21 @@ def core_job(f, L, sig0, Gam, wc, sig_t, n_out=480, frac=0.45):
         else:
             X = l["X"]
             s = float(np.linalg.norm(np.diff(X, axis=0), axis=1).sum())
-            T = np.gradient(X, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-12)[:, None]
+            T = np.gradient(X, axis=0)
+            with np.errstate(divide="ignore", invalid="ignore"):
+                T /= (np.maximum(np.linalg.norm(T, axis=1), 1e-12) if not STRICT else np.linalg.norm(T, axis=1))[:, None]   # strict: a zero tangent stays NaN
             kap = tor = np.zeros(len(X))
             r = dict(closed=bool(l["closed"]), length=s, det=0, writhe=0.0, winding=l["winding"])
         ww = np.linalg.norm(topo._tri(w, X, dx), axis=1)
         uu = topo._tri(u, X, dx)
         u2 = (uu ** 2).sum(1)
         chi = ww ** 2 / (ww ** 2 + wc ** 2)
-        a2 = np.clip(1 - (1 - chi) * u2 - chi * u2 * 137.035999084, 0, None)        # GOVERNING M2b
+        a2 = 1 - (1 - chi) * u2 - chi * u2 * 137.035999084                           # GOVERNING M2b
+        if not STRICT:
+            a2 = np.clip(a2, 0, None)                                                # legacy replay only; strict: negative = beyond his bound, reported
         arc = np.linspace(0, s, len(X), endpoint=not r["closed"])
         r.update(X=X.astype(np.float32), T=T, w_mean=float(ww.mean()), w_min=float(ww.min()),
-                 attrs=np.stack([arc, ww, np.sqrt(Gam / np.pi / np.maximum(ww, 1e-9)), *T.T, kap, tor, a2, (uu * T).sum(1)], 1))
+                 attrs=np.stack([arc, ww, np.sqrt(Gam / np.pi / (np.maximum(ww, 1e-9) if not STRICT else np.where(ww > 0, ww, np.nan))), *T.T, kap, tor, a2, (uu * T).sum(1)], 1))
         recs.append(r)
     # strand gap: on one line, points more than L/6 apart along it; between lines, all pairs (periodic)
     gap = np.inf
@@ -135,6 +143,6 @@ def core_job(f, L, sig0, Gam, wc, sig_t, n_out=480, frac=0.45):
     vals = dict(ncomp=len(recs), n_closed=n_closed, adet=max([r["det"] for r in recs], default=0) if n_closed == len(recs) else 0,
                 Wr=sum(r["writhe"] for r in recs), link=sum(abs(x[2]) for x in link), dmin=gap if np.isfinite(gap) else np.nan,
                 Gc=float(np.median(G)) if G else np.nan, axial_flux=float(np.median(F)) if F else np.nan,
-                sigma_core=float(np.sqrt(Gam / np.pi / max(np.average([r["w_mean"] for r in recs], weights=[r["length"] for r in recs]), 1e-9))) if recs else np.nan,
+                sigma_core=float(np.sqrt(Gam / np.pi / max(np.average([r["w_mean"] for r in recs], weights=[r["length"] for r in recs]), 1e-9 if not STRICT else 0.0))) if recs else np.nan,
                 core_length=sum(r["length"] for r in recs))
     return dict(values=vals, lines=recs, links=[[a, b, round(x, 3)] for a, b, x in link])

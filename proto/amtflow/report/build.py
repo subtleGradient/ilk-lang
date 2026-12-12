@@ -90,7 +90,7 @@ def summarize(run_dir: Path) -> dict:
     events = [{"name": e["name"], "t": None if e.get("t") is None else float(ams.num(e["t"])) / S.TAU0, "data": e.get("data")}
               for e in run.events()]
     end = run.end
-    status = "running" if end is None else ("aborted" if str(end["data"].get("status", "")).startswith(("abort", "error"))
+    status = "running" if end is None else ("unresolved" if str(end["data"].get("status", "")).startswith("unresolved") else "aborted" if str(end["data"].get("status", "")).startswith(("abort", "error"))
                                             or any(e["name"] == "abort" for e in events) else "done")
     excluded = any(e["name"] == "tripwire" and isinstance(e.get("data"), dict) and e["data"].get("pass") is False for e in events)
     # M3e at A1 is a stress test outside his compliance law: void if det C < 0.99 on more than 0.1 % of the volume at any time

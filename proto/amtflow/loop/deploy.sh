@@ -13,6 +13,9 @@ SOLVER=(proto/amtflow/run.py proto/amtflow/solver.py proto/amtflow/terms.py prot
         proto/amtstream/amtstream.py)
 LAST=$(git log -1 --format=%h "$C" -- "${SOLVER[@]}")
 ACCEPT=$(git log --format=%h "$LAST^..$C" | tr '\n' ' ')
+# 2026-12-12 (no-fudge rule): the solver files changed (strict mode, floors gone). Runs made by the earlier solver stay valid for
+# the loop and the report as historical runs (their run.json says solver_identity legacy-floors, or none); the legacy list is frozen:
+ACCEPT="$ACCEPT $(cat "$(dirname "$0")/ACCEPT_LEGACY.txt" | tr '\n' ' ')"
 echo "solver last changed in $LAST; accepted commits: $ACCEPT"
 for H in tom@tosh lila@cake; do
   git archive --format=tar "$C" proto/amtflow proto/amtflow.ilk proto/amtstream ilk \

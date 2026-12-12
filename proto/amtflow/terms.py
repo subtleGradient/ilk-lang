@@ -9,6 +9,7 @@ M3   M2b as solvent (beta = 0.1) + upper-convected Maxwell stress               
 """
 from __future__ import annotations
 
+from strict import STRICT, Unresolved
 import re
 
 import torch
@@ -33,15 +34,25 @@ class Throttle(S.Term):
 
     def __init__(self, nu, reading, share=1.0):
         self.nu0, self.reading, self.share = nu, reading, share
-        self.lo, self.hi = FLOOR * nu * share, nu * share
+        self.lo, self.hi = (FLOOR if not STRICT else 0.0) * nu * share, nu * share      # strict: no floor (his law is nu_eff = alpha_s nu)
         self.ref = self.lo                                                       # the rest is explicit (see Z below)
         self.power = 0.0                                                         # what this term dissipates, per unit volume
         self.wc = None
         self.prov = ("tex CM l.199, l.1031; OURS: u_mat = |u|" if reading == 0 else "tex PP l.155, CM l.1031; OURS: chi = w^2/(w^2 + w_c^2)") + \
-                    f"; numerics: floor {FLOOR} nu_visc, explicit in time"
+                    (f"; numerics: floor {FLOOR} nu_visc, explicit in time" if not STRICT else "; STRICT: nu_eff = alpha_s nu exactly, alpha_s^2 < 0 stops the run as unresolved")
 
     def nu(self, u2, w2):
-        return (M.compliance(u2, w2, self.wc)[self.reading].sqrt() * self.hi).clamp_min(self.lo)
+        c = M.compliance(u2, w2, self.wc)[self.reading]
+        if STRICT:
+            # CM l.199 / PP l.155: nu_eff = alpha_s nu with alpha_s^2 = 1 - Ma^2 - M_s^2. alpha_s^2 = 0 is exact (nu_eff = 0). Where
+            # alpha_s^2 < 0 the law has no real value: unresolved, not a floor.
+            cm = float(c.min())
+            if cm < 0:
+                raise Unresolved("alpha_s^2 < 0: his compliance law has no real value (flow beyond the wall-speed bound)",
+                                 alpha_s2_min=cm, volume_fraction=float((c < 0).float().mean()), reading="M2a" if self.reading == 0 else "M2b",
+                                 source="tex CM l.199, PP l.155")
+            return c.sqrt() * self.hi
+        return (c.sqrt() * self.hi).clamp_min(self.lo)
 
     def spec(self, flow, uh, u, w):
         g, uh = flow.g, uh[:, :3]
@@ -166,7 +177,7 @@ class Model:
         if self.throttle:
             n = self.nu_eff(flow)
             V = flow.g.L ** 3
-            out = dict(nu_eff_mean=float(n.mean()), V_floor=float((n <= self.throttle.lo * 1.0001).float().mean()) * V)
+            out = dict(nu_eff_mean=float(n.mean()), V_floor=float((n <= self.throttle.lo * 1.0001).float().mean()) * V if not STRICT else float((n == 0).float().mean()) * V)
         if self.level == "M3":
             g = flow.g
             T = g.phys(flow.uh[:, 3:])

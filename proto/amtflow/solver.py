@@ -14,6 +14,7 @@ spectrum), Flow(decay=...) replaces nu k^2 by any real linear decay rate, and an
 """
 from __future__ import annotations
 
+from strict import STRICT
 import math
 
 import numpy as np
@@ -226,7 +227,10 @@ class Flow:
 
     def cfl_dt(self, u, cfl):
         """dt = cfl dx / max sum|u_i|. RK4 on the truncated operator is stable to 2.83/(pi 2/3) = 1.35."""
-        return cfl * self.g.dx / u.abs().sum(1).amax((-3, -2, -1)).clamp_min(1e-12).reshape(-1, 1, 1, 1, 1)
+        um = u.abs().sum(1).amax((-3, -2, -1))
+        if not STRICT:
+            um = um.clamp_min(1e-12)    # legacy replay only
+        return cfl * self.g.dx / um.reshape(-1, 1, 1, 1, 1)         # strict: u = 0 gives dt = inf (no advective limit); dt_max or t_end bound it
 
     def step(self, dt=None, cfl=0.8, t_end=None, dt_max=None):
         g, uh = self.g, self.uh
@@ -320,7 +324,7 @@ def hist(g: Grid, uh, M=96, lo=-48, per=4):
     w2 = (g.phys(g.curl(uh)) ** 2).sum(1)
     out = []
     for q in (w2, strain2(g, uh)):
-        i = (per * 0.5 * torch.log2(q.clamp_min(1e-30)) - lo).floor().clamp(0, M - 1).long().flatten(1)
+        i = (per * 0.5 * torch.log2(q.clamp_min(1e-30) if not STRICT else q) - lo).floor().clamp(0, M - 1).long().flatten(1)
         if i.device.type == "mps":                        # Metal's bincount serialises on a crowded bin
             i = i.cpu()
         out.append(torch.stack([torch.bincount(r, minlength=M) for r in i]))

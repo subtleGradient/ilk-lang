@@ -30,6 +30,10 @@ Exact property used as the test of physical stress: det C >= 1 for ucm and alm s
 which is >= 0 whenever det C <= 1). Losing it, like losing positivity, can only come from the numerics."""
 from __future__ import annotations
 
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent.parent))
+from strict import STRICT, Unresolved
 import math
 
 import torch
@@ -170,7 +174,8 @@ def local_rate(law, g, S, G):
                 D[i][i] = 2 * m[i][i] + (torch.exp(-l[i]) - 1) / tr
                 for j in range(i + 1, d):
                     x = l[i] - l[j]                                                     # x/(e^x - 1) and x/(1 - e^-x), 1 at x = 0
-                    y = torch.where(x.abs() < 1e-4, 1 - x / 2, x / torch.expm1(torch.where(x.abs() < 1e-4, torch.ones_like(x), x)))
+                    y = (torch.where(x.abs() < 1e-4, 1 - x / 2, x / torch.expm1(torch.where(x.abs() < 1e-4, torch.ones_like(x), x))) if not STRICT else
+                         torch.where(x == 0, torch.ones_like(x), x / torch.expm1(torch.where(x == 0, torch.ones_like(x), x))))   # strict: x / expm1(x) is exact at every x != 0; only x = 0 is a branch (value 1)
                     D[i][j] = D[j][i] = y * m[i][j] + (y + x) * m[j][i]
             R = rot(Q, D)
         else:
@@ -279,7 +284,14 @@ class Flow:
             u2 = sum(q ** 2 for q in u)
             w2 = sum((G[i][j] - G[j][i]) ** 2 for i, j in g.sy if i < j)
             chi = w2 / (w2 + wc * wc)
-            ne = (1 - (1 - chi) * u2 - chi * u2 / al).clamp_min(0).sqrt().clamp_min(fl) * nu0
+            if STRICT:
+                c = 1 - (1 - chi) * u2 - chi * u2 / al
+                if float(c.min()) < 0:
+                    raise Unresolved("alpha_s^2 < 0: his compliance law has no real value", alpha_s2_min=float(c.min()),
+                                     volume_fraction=float((c < 0).float().mean()), source="tex CM l.199, PP l.155")
+                ne = c.sqrt() * nu0
+            else:
+                ne = (1 - (1 - chi) * u2 - chi * u2 / al).clamp_min(0).sqrt().clamp_min(fl) * nu0
             v = torch.stack([ne * (G[i][j] + G[j][i]) for i, j in g.sy])
         if first:
             self.umax = float(sum(q.abs() for q in u).max())
@@ -303,9 +315,9 @@ class Flow:
     def dt_max(self, cfl):
         """advection plus elastic waves, whose speed is sqrt(mu C_nn) <= sqrt(|s| d + mu); and the local rates"""
         if self.frozen:
-            return 0.5 * cfl * self.g.dx / (self.umax + 1e-30)
+            return 0.5 * cfl * self.g.dx / (self.umax + (1e-30 if not STRICT else 0.0)) if (self.umax > 0 or not STRICT) else math.inf
         lim = 1 / (self.g.d * (self.g.K * self.g.k0) ** 2 * self.throttle[0]) * cfl / 0.5 if self.throttle else 1e30
-        return min(lim, cfl * self.g.dx / (self.umax + 1.8 * math.sqrt(self.smax * self.g.d + self.law.mu) + 1e-30))
+        return min(lim, cfl * self.g.dx / (self.umax + 1.8 * math.sqrt(self.smax * self.g.d + self.law.mu) + (1e-30 if not STRICT else 0.0)))   # strict: the elastic wave speed is > 0 (mu > 0)
 
     def step(self, cfl=0.4, dt=None, t_end=None):
         g = self.g
