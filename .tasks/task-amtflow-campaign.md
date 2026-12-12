@@ -2,7 +2,7 @@
 id: task-amtflow-campaign
 level: medium
 status: pending
-blocked_by: ["task-amtflow-plan", "task-amtflow-fallback-report", "task-amtflow-loop", "task-amtflow-overnight", "task-amtflow-handoff", "task-amtflow-mirror"]
+blocked_by: ["task-amtflow-plan", "task-amtflow-fallback-report", "task-amtflow-loop", "task-amtflow-overnight", "task-amtflow-handoff", "task-amtflow-mirror", "task-amtflow-no-fudge"]
 ---
 
 # Campaign: the plan, the report shape, the loop and the night's run

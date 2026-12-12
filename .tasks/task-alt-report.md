@@ -2,7 +2,7 @@
 id: task-alt-report
 level: low
 status: pending
-blocked_by: ["task-alt-phase", "task-alt-director", "task-alt-shatter-boost", "task-alt-distance", "task-alt-charge-map", "task-alt-rotation", "task-alt-driven"]
+blocked_by: ["task-alt-phase", "task-alt-director", "task-alt-shatter-boost", "task-alt-distance", "task-alt-charge-map", "task-alt-rotation", "task-alt-driven", "task-amtflow-no-fudge"]
 ---
 
 # Report: survivors by distance, walls as proposed tweaks

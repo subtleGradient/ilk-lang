@@ -1,0 +1,10 @@
+# AMT simulation evidence
+
+Tom's rule (2026-12-12): **zero fudge factors to avoid infinities**. Applies to every solver, fallback, accelerator and measurement used for evidence.
+
+- Never change the state or law to get past a singularity. No artificial density or time floors, denominator offsets, caps, invented dissipation, nonfinite substitution or silent clipping. A physical transition needs an explicit law and provenance.
+- Use exact cancellations on their valid domain, justified limiting expressions at the boundary, and adaptive resolution. A smaller step does not supply a missing evolution law. Never force a minimum step or silently skip a stalled clock.
+- If continuation is undefined or numerically unresolved, stop, preserve the last valid state and record the offending quantity, location, time, step, resolution and recipe. Report unresolved, never a physical disappearance, survival or rejection. Resource guards may stop a run, never repair it.
+- Preserve prior receipts and frozen scores. Quarantine paths with artificial regularization from new physical conclusions until verified without it. Check the TeX and Lean before escalating missing laws to Tom.
+
+See the [cross-solver audit](../../.tasks/task-amtflow-no-fudge.md).
