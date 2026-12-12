@@ -1,0 +1,1470 @@
+{
+ "design": "SHATTER-NULL.md sections 1-4 + N-1",
+ "features": [
+  0,
+  3
+ ],
+ "commit": "fc03f8c",
+ "scale": 1.0,
+ "catalogues": 4500,
+ "summary": {
+  "N|0.1|full|greedy|strict": {
+   "catalogues": 1000,
+   "any_false": 0,
+   "false_species": 0,
+   "found_family": 0,
+   "familywise_false": 0.0,
+   "familywise_false_95up": 0.00196,
+   "mean_false_species": 0.0,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "N|0.1|full|greedy|loose": {
+   "catalogues": 1000,
+   "any_false": 15,
+   "false_species": 15,
+   "found_family": 0,
+   "familywise_false": 0.015,
+   "familywise_false_95up": 0.022533899388762768,
+   "mean_false_species": 0.015,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    985,
+    15,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "N|0.1|full|linkage|strict": {
+   "catalogues": 1000,
+   "any_false": 0,
+   "false_species": 0,
+   "found_family": 0,
+   "familywise_false": 0.0,
+   "familywise_false_95up": 0.00196,
+   "mean_false_species": 0.0,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "N|0.1|adaptive|greedy|strict": {
+   "catalogues": 1000,
+   "any_false": 0,
+   "false_species": 0,
+   "found_family": 0,
+   "familywise_false": 0.0,
+   "familywise_false_95up": 0.00196,
+   "mean_false_species": 0.0,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1008.41
+  },
+  "N|0.1|adaptive|greedy|loose": {
+   "catalogues": 1000,
+   "any_false": 4,
+   "false_species": 4,
+   "found_family": 0,
+   "familywise_false": 0.004,
+   "familywise_false_95up": 0.00791215214428069,
+   "mean_false_species": 0.004,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    996,
+    4,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1008.41
+  },
+  "N|0.1|adaptive|linkage|strict": {
+   "catalogues": 1000,
+   "any_false": 0,
+   "false_species": 0,
+   "found_family": 0,
+   "familywise_false": 0.0,
+   "familywise_false_95up": 0.00196,
+   "mean_false_species": 0.0,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1008.41
+  },
+  "N|0.1|random|greedy|strict": {
+   "catalogues": 1000,
+   "any_false": 0,
+   "false_species": 0,
+   "found_family": 0,
+   "familywise_false": 0.0,
+   "familywise_false_95up": 0.00196,
+   "mean_false_species": 0.0,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1008.41
+  },
+  "N|0.1|random|greedy|loose": {
+   "catalogues": 1000,
+   "any_false": 1,
+   "false_species": 1,
+   "found_family": 0,
+   "familywise_false": 0.001,
+   "familywise_false_95up": 0.00296,
+   "mean_false_species": 0.001,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    999,
+    1,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1008.41
+  },
+  "N|0.1|random|linkage|strict": {
+   "catalogues": 1000,
+   "any_false": 0,
+   "false_species": 0,
+   "found_family": 0,
+   "familywise_false": 0.0,
+   "familywise_false_95up": 0.00196,
+   "mean_false_species": 0.0,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1008.41
+  },
+  "N|1.0|full|greedy|strict": {
+   "catalogues": 1000,
+   "any_false": 46,
+   "false_species": 46,
+   "found_family": 0,
+   "familywise_false": 0.046,
+   "familywise_false_95up": 0.058984019963016075,
+   "mean_false_species": 0.046,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    999,
+    1,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    954,
+    46,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "N|1.0|full|greedy|loose": {
+   "catalogues": 1000,
+   "any_false": 806,
+   "false_species": 1605,
+   "found_family": 0,
+   "familywise_false": 0.806,
+   "familywise_false_95up": 0.8305089359703762,
+   "mean_false_species": 1.605,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    988,
+    12,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    194,
+    804,
+    2,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "N|1.0|full|linkage|strict": {
+   "catalogues": 1000,
+   "any_false": 117,
+   "false_species": 126,
+   "found_family": 0,
+   "familywise_false": 0.117,
+   "familywise_false_95up": 0.1369218356985495,
+   "mean_false_species": 0.126,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    998,
+    2,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    883,
+    117,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "N|1.0|adaptive|greedy|strict": {
+   "catalogues": 1000,
+   "any_false": 4,
+   "false_species": 4,
+   "found_family": 0,
+   "familywise_false": 0.004,
+   "familywise_false_95up": 0.00791215214428069,
+   "mean_false_species": 0.004,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    996,
+    4,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1726.274
+  },
+  "N|1.0|adaptive|greedy|loose": {
+   "catalogues": 1000,
+   "any_false": 352,
+   "false_species": 426,
+   "found_family": 0,
+   "familywise_false": 0.352,
+   "familywise_false_95up": 0.38160158093075436,
+   "mean_false_species": 0.426,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    993,
+    7,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    648,
+    351,
+    1,
+    0,
+    0
+   ],
+   "mean_runs": 1726.274
+  },
+  "N|1.0|adaptive|linkage|strict": {
+   "catalogues": 1000,
+   "any_false": 13,
+   "false_species": 13,
+   "found_family": 0,
+   "familywise_false": 0.013,
+   "familywise_false_95up": 0.0200207955104817,
+   "mean_false_species": 0.013,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    987,
+    13,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1726.274
+  },
+  "N|1.0|random|greedy|strict": {
+   "catalogues": 1000,
+   "any_false": 3,
+   "false_species": 3,
+   "found_family": 0,
+   "familywise_false": 0.003,
+   "familywise_false_95up": 0.006389723528549194,
+   "mean_false_species": 0.003,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    997,
+    3,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1726.274
+  },
+  "N|1.0|random|greedy|loose": {
+   "catalogues": 1000,
+   "any_false": 183,
+   "false_species": 208,
+   "found_family": 0,
+   "familywise_false": 0.183,
+   "familywise_false_95up": 0.20696583938859642,
+   "mean_false_species": 0.208,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    999,
+    1,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    817,
+    183,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1726.274
+  },
+  "N|1.0|random|linkage|strict": {
+   "catalogues": 1000,
+   "any_false": 6,
+   "false_species": 6,
+   "found_family": 0,
+   "familywise_false": 0.006,
+   "familywise_false_95up": 0.010786575226610359,
+   "mean_false_species": 0.006,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    1000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    994,
+    6,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1726.274
+  },
+  "N|3.0|full|greedy|strict": {
+   "catalogues": 1000,
+   "any_false": 675,
+   "false_species": 1093,
+   "found_family": 0,
+   "familywise_false": 0.675,
+   "familywise_false_95up": 0.7040301739574534,
+   "mean_false_species": 1.093,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    992,
+    8,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    325,
+    674,
+    1,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "N|3.0|full|greedy|loose": {
+   "catalogues": 1000,
+   "any_false": 1000,
+   "false_species": 13469,
+   "found_family": 0,
+   "familywise_false": 1.0,
+   "familywise_false_95up": 1.0,
+   "mean_false_species": 13.469,
+   "family_recovery": 0.0,
+   "best_p95": 1.0,
+   "best_free_p95": 2.0,
+   "best_hist": [
+    798,
+    194,
+    8,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    0,
+    877,
+    123,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "N|3.0|full|linkage|strict": {
+   "catalogues": 1000,
+   "any_false": 923,
+   "false_species": 2575,
+   "found_family": 0,
+   "familywise_false": 0.923,
+   "familywise_false_95up": 0.9395235091188283,
+   "mean_false_species": 2.575,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    977,
+    23,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    77,
+    919,
+    4,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "N|3.0|adaptive|greedy|strict": {
+   "catalogues": 1000,
+   "any_false": 242,
+   "false_species": 281,
+   "found_family": 0,
+   "familywise_false": 0.242,
+   "familywise_false_95up": 0.26854595520225255,
+   "mean_false_species": 0.281,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    996,
+    4,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    758,
+    241,
+    1,
+    0,
+    0
+   ],
+   "mean_runs": 3073.648
+  },
+  "N|3.0|adaptive|greedy|loose": {
+   "catalogues": 1000,
+   "any_false": 999,
+   "false_species": 5873,
+   "found_family": 0,
+   "familywise_false": 0.999,
+   "familywise_false_95up": 1.0,
+   "mean_false_species": 5.873,
+   "family_recovery": 0.0,
+   "best_p95": 1.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    918,
+    81,
+    1,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    1,
+    960,
+    39,
+    0,
+    0
+   ],
+   "mean_runs": 3073.648
+  },
+  "N|3.0|adaptive|linkage|strict": {
+   "catalogues": 1000,
+   "any_false": 491,
+   "false_species": 662,
+   "found_family": 0,
+   "familywise_false": 0.491,
+   "familywise_false_95up": 0.5219853002309159,
+   "mean_false_species": 0.662,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    989,
+    11,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    509,
+    489,
+    2,
+    0,
+    0
+   ],
+   "mean_runs": 3073.648
+  },
+  "N|3.0|random|greedy|strict": {
+   "catalogues": 1000,
+   "any_false": 304,
+   "false_species": 376,
+   "found_family": 0,
+   "familywise_false": 0.304,
+   "familywise_false_95up": 0.33251001743948955,
+   "mean_false_species": 0.376,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    996,
+    4,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    696,
+    304,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 3073.648
+  },
+  "N|3.0|random|greedy|loose": {
+   "catalogues": 1000,
+   "any_false": 997,
+   "false_species": 5915,
+   "found_family": 0,
+   "familywise_false": 0.997,
+   "familywise_false_95up": 1.0,
+   "mean_false_species": 5.915,
+   "family_recovery": 0.0,
+   "best_p95": 1.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    930,
+    70,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    3,
+    964,
+    33,
+    0,
+    0
+   ],
+   "mean_runs": 3073.648
+  },
+  "N|3.0|random|linkage|strict": {
+   "catalogues": 1000,
+   "any_false": 503,
+   "false_species": 709,
+   "found_family": 0,
+   "familywise_false": 0.503,
+   "familywise_false_95up": 0.5339897632388504,
+   "mean_false_species": 0.709,
+   "family_recovery": 0.0,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    993,
+    7,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    497,
+    503,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 3073.648
+  },
+  "F|0.01|full|greedy|strict": {
+   "catalogues": 500,
+   "any_false": 18,
+   "false_species": 18,
+   "found_family": 13,
+   "familywise_false": 0.036,
+   "familywise_false_95up": 0.05232904690421336,
+   "mean_false_species": 0.036,
+   "family_recovery": 0.026,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    482,
+    18,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "F|0.01|full|greedy|loose": {
+   "catalogues": 500,
+   "any_false": 365,
+   "false_species": 703,
+   "found_family": 28,
+   "familywise_false": 0.73,
+   "familywise_false_95up": 0.7689147622374851,
+   "mean_false_species": 1.406,
+   "family_recovery": 0.056,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    493,
+    7,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    135,
+    363,
+    2,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "F|0.01|full|linkage|strict": {
+   "catalogues": 500,
+   "any_false": 42,
+   "false_species": 45,
+   "found_family": 13,
+   "familywise_false": 0.084,
+   "familywise_false_95up": 0.10831411402457429,
+   "mean_false_species": 0.09,
+   "family_recovery": 0.026,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    458,
+    42,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "F|0.01|adaptive|greedy|strict": {
+   "catalogues": 500,
+   "any_false": 1,
+   "false_species": 1,
+   "found_family": 2,
+   "familywise_false": 0.002,
+   "familywise_false_95up": 0.00592,
+   "mean_false_species": 0.002,
+   "family_recovery": 0.004,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    499,
+    1,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1727.38
+  },
+  "F|0.01|adaptive|greedy|loose": {
+   "catalogues": 500,
+   "any_false": 165,
+   "false_species": 198,
+   "found_family": 7,
+   "familywise_false": 0.33,
+   "familywise_false_95up": 0.3712159619565042,
+   "mean_false_species": 0.396,
+   "family_recovery": 0.014,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    498,
+    2,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    335,
+    165,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1727.38
+  },
+  "F|0.01|adaptive|linkage|strict": {
+   "catalogues": 500,
+   "any_false": 2,
+   "false_species": 2,
+   "found_family": 2,
+   "familywise_false": 0.004,
+   "familywise_false_95up": 0.009532618620508738,
+   "mean_false_species": 0.004,
+   "family_recovery": 0.004,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    498,
+    2,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1727.38
+  },
+  "F|0.01|random|greedy|strict": {
+   "catalogues": 500,
+   "any_false": 1,
+   "false_species": 1,
+   "found_family": 2,
+   "familywise_false": 0.002,
+   "familywise_false_95up": 0.00592,
+   "mean_false_species": 0.002,
+   "family_recovery": 0.004,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    499,
+    1,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1727.38
+  },
+  "F|0.01|random|greedy|loose": {
+   "catalogues": 500,
+   "any_false": 91,
+   "false_species": 99,
+   "found_family": 4,
+   "familywise_false": 0.182,
+   "familywise_false_95up": 0.21582076408362177,
+   "mean_false_species": 0.198,
+   "family_recovery": 0.008,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    499,
+    1,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    409,
+    91,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1727.38
+  },
+  "F|0.01|random|linkage|strict": {
+   "catalogues": 500,
+   "any_false": 1,
+   "false_species": 1,
+   "found_family": 2,
+   "familywise_false": 0.002,
+   "familywise_false_95up": 0.00592,
+   "mean_false_species": 0.002,
+   "family_recovery": 0.004,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    499,
+    1,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1727.38
+  },
+  "F|0.03|full|greedy|strict": {
+   "catalogues": 500,
+   "any_false": 19,
+   "false_species": 19,
+   "found_family": 139,
+   "familywise_false": 0.038,
+   "familywise_false_95up": 0.05475908885351467,
+   "mean_false_species": 0.038,
+   "family_recovery": 0.278,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    481,
+    19,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "F|0.03|full|greedy|loose": {
+   "catalogues": 500,
+   "any_false": 387,
+   "false_species": 779,
+   "found_family": 196,
+   "familywise_false": 0.774,
+   "familywise_false_95up": 0.8106602792788054,
+   "mean_false_species": 1.558,
+   "family_recovery": 0.392,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    497,
+    3,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    113,
+    387,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "F|0.03|full|linkage|strict": {
+   "catalogues": 500,
+   "any_false": 59,
+   "false_species": 60,
+   "found_family": 140,
+   "familywise_false": 0.118,
+   "familywise_false_95up": 0.1462778486310398,
+   "mean_false_species": 0.12,
+   "family_recovery": 0.28,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    441,
+    59,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "F|0.03|adaptive|greedy|strict": {
+   "catalogues": 500,
+   "any_false": 2,
+   "false_species": 2,
+   "found_family": 21,
+   "familywise_false": 0.004,
+   "familywise_false_95up": 0.009532618620508738,
+   "mean_false_species": 0.004,
+   "family_recovery": 0.042,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    498,
+    2,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1735.654
+  },
+  "F|0.03|adaptive|greedy|loose": {
+   "catalogues": 500,
+   "any_false": 167,
+   "false_species": 203,
+   "found_family": 65,
+   "familywise_false": 0.334,
+   "familywise_false_95up": 0.3753410418446367,
+   "mean_false_species": 0.406,
+   "family_recovery": 0.13,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    499,
+    1,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    333,
+    167,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1735.654
+  },
+  "F|0.03|adaptive|linkage|strict": {
+   "catalogues": 500,
+   "any_false": 5,
+   "false_species": 5,
+   "found_family": 22,
+   "familywise_false": 0.01,
+   "familywise_false_95up": 0.0187214494208245,
+   "mean_false_species": 0.01,
+   "family_recovery": 0.044,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    495,
+    5,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1735.654
+  },
+  "F|0.03|random|greedy|strict": {
+   "catalogues": 500,
+   "any_false": 1,
+   "false_species": 1,
+   "found_family": 50,
+   "familywise_false": 0.002,
+   "familywise_false_95up": 0.00592,
+   "mean_false_species": 0.002,
+   "family_recovery": 0.1,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    499,
+    1,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1735.654
+  },
+  "F|0.03|random|greedy|loose": {
+   "catalogues": 500,
+   "any_false": 93,
+   "false_species": 108,
+   "found_family": 77,
+   "familywise_false": 0.186,
+   "familywise_false_95up": 0.22010670334113222,
+   "mean_false_species": 0.216,
+   "family_recovery": 0.154,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    407,
+    93,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1735.654
+  },
+  "F|0.03|random|linkage|strict": {
+   "catalogues": 500,
+   "any_false": 4,
+   "false_species": 4,
+   "found_family": 51,
+   "familywise_false": 0.008,
+   "familywise_false_95up": 0.015808577027858532,
+   "mean_false_species": 0.008,
+   "family_recovery": 0.102,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    496,
+    4,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1735.654
+  },
+  "F|0.1|full|greedy|strict": {
+   "catalogues": 500,
+   "any_false": 20,
+   "false_species": 20,
+   "found_family": 476,
+   "familywise_false": 0.04,
+   "familywise_false_95up": 0.05717657940336201,
+   "mean_false_species": 0.04,
+   "family_recovery": 0.952,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    480,
+    20,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "F|0.1|full|greedy|loose": {
+   "catalogues": 500,
+   "any_false": 389,
+   "false_species": 737,
+   "found_family": 484,
+   "familywise_false": 0.778,
+   "familywise_false_95up": 0.8144281700226624,
+   "mean_false_species": 1.474,
+   "family_recovery": 0.968,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    496,
+    4,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    111,
+    387,
+    2,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "F|0.1|full|linkage|strict": {
+   "catalogues": 500,
+   "any_false": 47,
+   "false_species": 48,
+   "found_family": 476,
+   "familywise_false": 0.094,
+   "familywise_false_95up": 0.11957991487085132,
+   "mean_false_species": 0.096,
+   "family_recovery": 0.952,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    453,
+    47,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 7360.0
+  },
+  "F|0.1|adaptive|greedy|strict": {
+   "catalogues": 500,
+   "any_false": 0,
+   "false_species": 0,
+   "found_family": 233,
+   "familywise_false": 0.0,
+   "familywise_false_95up": 0.00392,
+   "mean_false_species": 0.0,
+   "family_recovery": 0.466,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1751.978
+  },
+  "F|0.1|adaptive|greedy|loose": {
+   "catalogues": 500,
+   "any_false": 178,
+   "false_species": 215,
+   "found_family": 337,
+   "familywise_false": 0.356,
+   "familywise_false_95up": 0.39797000315463416,
+   "mean_false_species": 0.43,
+   "family_recovery": 0.674,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    499,
+    1,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    322,
+    178,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1751.978
+  },
+  "F|0.1|adaptive|linkage|strict": {
+   "catalogues": 500,
+   "any_false": 1,
+   "false_species": 1,
+   "found_family": 235,
+   "familywise_false": 0.002,
+   "familywise_false_95up": 0.00592,
+   "mean_false_species": 0.002,
+   "family_recovery": 0.47,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    499,
+    1,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1751.978
+  },
+  "F|0.1|random|greedy|strict": {
+   "catalogues": 500,
+   "any_false": 2,
+   "false_species": 2,
+   "found_family": 363,
+   "familywise_false": 0.004,
+   "familywise_false_95up": 0.009532618620508738,
+   "mean_false_species": 0.004,
+   "family_recovery": 0.726,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    498,
+    2,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1751.978
+  },
+  "F|0.1|random|greedy|loose": {
+   "catalogues": 500,
+   "any_false": 104,
+   "false_species": 115,
+   "found_family": 377,
+   "familywise_false": 0.208,
+   "familywise_false_95up": 0.24357667262687727,
+   "mean_false_species": 0.23,
+   "family_recovery": 0.754,
+   "best_p95": 0.0,
+   "best_free_p95": 1.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    396,
+    104,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1751.978
+  },
+  "F|0.1|random|linkage|strict": {
+   "catalogues": 500,
+   "any_false": 3,
+   "false_species": 3,
+   "found_family": 367,
+   "familywise_false": 0.006,
+   "familywise_false_95up": 0.01276923960279144,
+   "mean_false_species": 0.006,
+   "family_recovery": 0.734,
+   "best_p95": 0.0,
+   "best_free_p95": 0.0,
+   "best_hist": [
+    500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_free_hist": [
+    497,
+    3,
+    0,
+    0,
+    0
+   ],
+   "mean_runs": 1751.978
+  }
+ }
+}

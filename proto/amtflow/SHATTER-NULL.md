@@ -71,4 +71,45 @@ The frozen design clusters on four features, but a 2D run measures only two of t
 
 ## 6. Results
 
-Not yet written.
+Receipts: [nullmock.json](shatter/receipts/nullmock.json) (§1–§4, four features) and [nullmock-N1.json](shatter/receipts/nullmock-N1.json) (N-1, two features, as 2D measures).
+- **Catalogues:** 1000 N per λ and 500 F per q, each read three ways: full design, adaptive replay, and cost-matched random (about 1730 runs at λ = 1, against 7360 for the full design).
+- **Rates:** fractions of catalogues. With 1000 catalogues, 0/1000 has a one-sided 95 % bound of 0.3 %.
+- **Clustering:** greedy is shown. Single linkage gave the same as greedy-strict to within 0.4 % in every row.
+
+**False species, familywise, null catalogues** (bar: at most 5 % at every λ):
+
+| | features | λ = 0.1 | λ = 1 | λ = 3 |
+|---|---|---|---|---|
+| strict, full design | 4 | 0 | 0 | 0 |
+| loose, full design | 4 | 0 | 1.2 % | **9.6 %** |
+| strict, full design | **2 (2D)** | 0 | 4.6 % | **67.5 %** (1.09 false species a catalogue) |
+| strict, adaptive | 2 | 0 | 0.4 % | **24 %** |
+| strict, random (cost-matched) | 2 | 0 | 0.3 % | **30 %** |
+| loose, full design | 2 | 1.5 % | **81 %** | **100 %** (13.5 a catalogue) |
+
+**Power: the planted family found as a species, F catalogues** (bar: at least 80 % at q = 0.03):
+
+| strict | features | q = 0.01 | q = 0.03 | q = 0.1 |
+|---|---|---|---|---|
+| full design | 4 | 1.4 % | **24 %** | 91 % |
+| adaptive | 4 | 0.2 % | 4.2 % | 43 % |
+| random (cost-matched) | 4 | 0.2 % | 9.0 % | 67 % |
+| full design | 2 | 2.6 % | **28 %** | 95 % |
+
+**Best score against mock targets:** the 95th percentile of the null's best-over-variants score is 0 in every strict row. With one free length factor it reaches 1 of 2 at λ = 3, strict, two features. In the loose reading at λ = 3 it reaches 2 of 2: a null catalogue then matches both mock targets in 5 % of catalogues once a length factor is free.
+
+**Verdict, against the frozen marks:**
+- **The species rule of COLLIDER-PLAN §3 fails calibration for 2D.** With the two features a plane can measure, null catalogues make false species 67 % of the time at three persistent-capable structures a run (λ = 3), and 4.6 % at λ = 1.
+- **The loose reading fails everywhere above λ = 0.1.** It must not be used.
+- **Power fails at q = 0.03 under every reading.** The floor is the bottleneck: a size is resolvable only within about one decade of the flow scale, so few starts can hold any one species.
+- **The adaptive shape is worse than random.** Gating confirmations on one coarse first run finds the planted family less often than cost-matched random runs, at every q (4 % against 9 % at q = 0.03).
+
+**Limit on inference, as things stand:**
+- **No 2D cluster may be called a species** while the catalogue holds more than about one persistent-capable structure a run.
+- **A 2D null** ("no species") excludes only species that form in at least about 10 % of the starts able to hold them (91–95 % recovery at q = 0.1, full design).
+- **This mock assumes** continuous scale-tied features and independent starts. A real catalogue with correlated debris would do worse.
+
+**Smallest changes that might pass (PROPOSED; each needs a dated amendment and a fresh calibration before use):**
+1. **Scale invariance as a criterion.** A species must recur at two flow scales l whose ratio is at least 10, with its size in c t_r unchanged. Scale-tied debris moves with l, and a real species does not. This is the physical meaning of a species in his units.
+2. **Tighter feature tolerance** (2 %) with at least 5 distinct starts.
+3. **Ungated confirmations** (seed and grid repeats chosen uniformly, not gated on the coarse run), and more scales per decade to raise power.
