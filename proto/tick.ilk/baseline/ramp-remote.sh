@@ -29,9 +29,14 @@ for N in $STEPS; do
   if [ -n "${PROF:-}" ]; then   # tickprof.py over the window: user/sys of the server, softirq, cpu frequency, sockstat
     ( sleep $(python3 -c "print($N / $RATE + 3.7)"); $SSH "python3 ~/tickbase/tickprof.py $SPID $((WINDOW - 1))" > $O/$LABEL-$N.prof 2>&1 ) & PROFP=$!
   fi
+  LINKIF=$(ip -o addr | awk -v h="${RHOST%.*}." 'index($4, h) == 1 {print $2; exit}')
+  TX0=$(cat /sys/class/net/$LINKIF/statistics/tx_packets); RX0=$($SSH 'cat /sys/class/net/end0/statistics/rx_packets')
   taskset -c $GEN_CPU $O/loadgen ${GEN_ARGS:-} -H $RHOST -p $PORTS $SRC_ARGS -O $OFFV -n $N -r $RATE -d $WINDOW -w 3 -c $GEN_CPU > $O/$LABEL-$N.out 2>$O/$LABEL-$N.err; rc=$?
   [ -n "${PROF:-}" ] && wait $PROFP
   sleep 1; kill $SAMP 2>/dev/null; wait $SAMP 2>/dev/null
+  # packets this host sent on the link that the server's NIC never counted as received (its driver reports no drop)
+  TX1=$(cat /sys/class/net/$LINKIF/statistics/tx_packets); RX1=$($SSH 'cat /sys/class/net/end0/statistics/rx_packets')
+  echo "{\"link_sent\": $((TX1 - TX0)), \"server_received\": $((RX1 - RX0)), \"lost_inbound\": $((TX1 - TX0 - RX1 + RX0))}" > $O/$LABEL-$N.link
   OFF1=$(python3 $B/clockoff.py $RHOST)
   L1=$(cut -d' ' -f1 /proc/loadavg); RL1=$($SSH 'cut -d" " -f1 /proc/loadavg')
   grep '^RESULT ' $O/$LABEL-$N.out | sed 's/^RESULT //' > $O/$LABEL-$N.raw
