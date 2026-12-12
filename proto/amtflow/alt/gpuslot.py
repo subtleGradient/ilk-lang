@@ -26,8 +26,18 @@ def flag_fresh():
     return FLAG.exists() and time.time() - FLAG.stat().st_mtime < 300
 
 
+class Yield(Exception):
+    """raised inside a batch when an exclusive GPU user is waiting: the batch is dropped and re-run later from its recipe"""
+
+
+def check(slot, turn=False):
+    """raise Yield when an exclusive job waits, or (turn=True, for resumable work) when the turn is over"""
+    if slot is not None and getattr(slot, "f", None) is not None and (flag_fresh() or (turn and time.time() - slot.t0 > slot.turn_s)):
+        raise Yield()
+
+
 class Slot:
-    def __init__(self, turn_s=300, margin_gb=2.5, poll_s=20, log=print):
+    def __init__(self, turn_s=300, margin_gb=2.5, poll_s=2, log=print):
         self.turn_s, self.margin, self.poll, self.log = turn_s, margin_gb, poll_s, log
         self.f, self.t0, self.waited = None, 0.0, 0.0
 
