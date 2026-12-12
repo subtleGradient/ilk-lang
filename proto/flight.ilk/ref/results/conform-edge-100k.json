@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-11 22:09:47 -0500",
+ "seed": "flight-edge",
+ "count": 100000,
+ "hand": 163,
+ "server": "edge",
+ "react": "19.3.0-canary-b5cdbc46-20261210",
+ "node": "v26.13.0",
+ "values": 100163,
+ "react_equal": 100163,
+ "react_diff": [],
+ "ref_fail": [],
+ "decoded": 100163,
+ "decoded_equal": 100163,
+ "decode_mismatch": [],
+ "impl_equal": null,
+ "seconds": 43.9,
+ "verdict": "tested: React == reference on 100163/100163 values, React's client decodes 100163/100163"
+}

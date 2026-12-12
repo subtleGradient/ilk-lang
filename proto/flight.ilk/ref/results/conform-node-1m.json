@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-11 22:00:32 -0500",
+ "seed": "flight-1m",
+ "count": 1000000,
+ "hand": 163,
+ "server": "node",
+ "react": "19.3.0-canary-b5cdbc46-20261210",
+ "node": "v26.13.0",
+ "values": 1000163,
+ "react_equal": 1000163,
+ "react_diff": [],
+ "ref_fail": [],
+ "decoded": 1000163,
+ "decoded_equal": 1000163,
+ "decode_mismatch": [],
+ "impl_equal": null,
+ "seconds": 554.9,
+ "verdict": "tested: React == reference on 1000163/1000163 values, React's client decodes 1000163/1000163"
+}

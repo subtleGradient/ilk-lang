@@ -1,0 +1,10 @@
+{
+  "name": "flight-ilk-react-anchor",
+  "private": true,
+  "description": "React's Flight encoder and client at the pin, from npm. 19.3.0-canary-b5cdbc46-20261210 is built from react@b5cdbc46, whose Flight sources equal the pin bd1b10d8 (see ../../README.md).",
+  "dependencies": {
+    "react": "19.3.0-canary-b5cdbc46-20261210",
+    "react-dom": "19.3.0-canary-b5cdbc46-20261210",
+    "react-server-dom-webpack": "19.3.0-canary-b5cdbc46-20261210"
+  }
+}
