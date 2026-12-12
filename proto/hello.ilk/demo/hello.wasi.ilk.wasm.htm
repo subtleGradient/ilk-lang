@@ -8,7 +8,7 @@
   (type (func (param i32 i32 i32 i32) (result i32)))
   (type (func))
   <ilk-note>a whole WebAssembly program, written as machine code: fd_write(1, [msg], 1, &amp;n), then return from _start.</ilk-note>
-  <ilk-note>It imports one WASI call, so it runs in Node (node:wasi) and in a browser with a small shim (demo/hello.wasi.html).</ilk-note>
+  <ilk-note>It imports one WASI call, so it runs in Node (node:wasi) and in a browser with a small shim (ilk/mc/wasmcheck.py makes the page).</ilk-note>
   (import "wasi_snapshot_preview1" "fd_write" (func (type 0) (param i32 i32 i32 i32) (result i32)))
   (memory 1)
   (export "memory" (memory 0))

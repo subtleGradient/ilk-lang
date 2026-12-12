@@ -822,25 +822,27 @@ def hexstr(b: bytes) -> str:
     return '"' + "".join(f"\\{x:02x}" for x in b) + '"'
 
 
-def _raw(b) -> str:
+def _raw_text(b) -> str:
     return f' (@bytes {hexstr(b)})' if b is not None else ""
 
 
 def _expr_text(ins, types) -> str:
-    return " ".join(ins_text(i, types) + _raw(i.raw) for i in ins)
+    return " ".join(ins_text(i, types) + _raw_text(i.raw) for i in ins)
 
 
 def _offset(e, types) -> str:
     return f"({_expr_text(e, types)})" if len(e) == 1 and e[0].raw is None else f"(offset {_expr_text(e, types)})"
 
 
-def render_lines(m: Module):
-    """[(indent, text, unit)]: unit is the Field, ("func", f), ("locals", f) or an Ins the line owns, else None."""
+def render_lines(m: Module, plain=False):
+    """[(indent, text, unit)]: unit is the Field, ("func", f), ("locals", f) or an Ins the line owns, else None.
+    plain: what wasm-tools print would show, for wasmcheck.py to compare: branch depths, not labels; strings unsplit;
+    no `(@bytes …)` and no `(@datacount)` (the bytes they keep are the module's, not the text's)."""
     types, out = _types(m), [(0, "(module", None)]
-    placed = 0
+    _raw = (lambda b: "") if plain else _raw_text
 
     def long(head, data, unit, raw):
-        cs = chunks(data)
+        cs = [data] if plain else chunks(data)
         if len(cs) == 1:
             out.append((1, f"{head} {wstr(cs[0])}{_raw(raw)})", unit))
         else:
@@ -853,7 +855,7 @@ def render_lines(m: Module):
             out.append((1, f"(func (type {f.type}){ft}{_raw(f.type_raw)}", ("func", f)))
             if f.locals or f.locals_raw is not None:
                 out.append((2, f"(local{''.join(' ' + t for t in f.locals)}{_raw(f.locals_raw)})", ("locals", f)))
-            out += _body_lines(f, types)
+            out += _body_lines(f, types, plain)
             out.append((1, ")", None))
             continue
         k, v, raw = f.kind, f.v, f.raw
@@ -861,7 +863,7 @@ def render_lines(m: Module):
             nm, data, after = v
             long(f"(@custom {wstr(nm)} ({'after ' + SEC[after] if after else 'before first'})", data, f, None)
         elif k == "datacount":
-            if not needs_datacount(m):
+            if not needs_datacount(m) and not plain:
                 out.append((1, "(@datacount)", f))
         elif k == "type":
             out.append((1, f"(type (func{_ft(v)}){_raw(raw)})", f))
@@ -898,8 +900,9 @@ def _lim(lim) -> str:
     return f"{lim[0]}" if lim[1] is None else f"{lim[0]} {lim[1]}"
 
 
-def _body_lines(f: Func, types):
-    """A function's instruction lines; blocks a branch names get $L<n>."""
+def _body_lines(f: Func, types, plain=False):
+    """A function's instruction lines; blocks a branch names get $L<n> (plain: none, the depths stay numbers)."""
+    _raw = (lambda b: "") if plain else _raw_text
     stack, targets = [], set()          # stack: index of each open block's opening instruction
     for i, ins in enumerate(f.body):
         n, k = ins.op.name, ins.op.imm
@@ -912,7 +915,7 @@ def _body_lines(f: Func, types):
             stack.append(i)
         elif n == "end" and stack:
             stack.pop()
-    names = {b: f"$L{j + 1}" for j, b in enumerate(sorted(targets))}
+    names = {} if plain else {b: f"$L{j + 1}" for j, b in enumerate(sorted(targets))}
     out, stack = [], []
     for i, ins in enumerate(f.body):
         n = ins.op.name
