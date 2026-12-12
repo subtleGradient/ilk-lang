@@ -464,36 +464,39 @@ def run(device, level, cell_list, data, prec="f32", variants=("base",), seeds=tu
                   "vend", [x["nvort_end"] for x in outs], "Edrift", f"{max(x['E_drift'] for x in outs):.1e}", flush=True)
 
 
-def checks(device):
-    """planted: (1) Bogoliubov dispersion -> group speeds against c; (2) a sound pulse in a uniform medium moving at v (Galilean):
-    fore and aft speeds; (3) a stored-state boost: core radius along and across the motion is unchanged."""
+def checks(device, N=512):
+    """planted: (1) Bogoliubov dispersion: the frequency of standing waves 1 + eps cos(k x) (zero crossings of the mode amplitude), and
+    the group speed d omega/dk between neighbouring modes, against c; (2) a sound pulse in a medium moving at v (Galilean): fore and aft
+    speeds; (3) a planted vortex in a medium moving at v: core width along and across the motion. Two grids: N = 512 and 256."""
     import torch
     rows = {}
-    xi, N = 0.1, 512
+    xi = 0.1
     use_box(xi)
     dx = LBOX / N
     dt = step_for(N, xi)
     sim = GP(N, xi, dt, 1, device, "f32")
     x = np.arange(N) * dx
     X, Y = np.meshgrid(x, x, indexing="ij")
-    # (1) small packets at carrier k along x: group speed vs theory sqrt(c^2 + (kappa k)^2 / ... )
     disp = []
-    for kk in (2 * np.pi / LBOX * m for m in (4, 16, 64, 128)):
-        env = 1e-3 * np.exp(-((X - LBOX / 2) ** 2) / (2 * 1.0 ** 2))
-        psi = torch.tensor((1 + env * np.cos(kk * X))[None], dtype=sim.cdt, device=sim.dev)
-        cs = []
-        for fr in range(9):
-            if fr:
-                psi = sim.steps(psi, int(round(0.25 / dt)))
-            d = ((psi.abs() ** 2 - 1).cpu().numpy()[0]) ** 2
-            prof = d.sum(1)
-            right = prof * (x > LBOX / 2)
-            cs.append((fr * 0.25, float((right * x).sum() / right.sum())))
-        tt, xx = np.array(cs).T
-        vg = float(np.polyfit(tt[2:], xx[2:], 1)[0])
-        eps = 0.5 * xi * kk ** 2
-        th = (kk + 0.5 * xi ** 2 * kk ** 3) / math.sqrt(kk ** 2 + eps ** 2)       # Bogoliubov: omega^2 = c^2 k^2 + (kappa k^2/2)^2
-        disp.append(dict(k=kk, k_xi=kk * xi, vg=vg, vg_theory=th))
+    for m in (2, 3, 8, 9, 32, 33, 64, 65):
+        kk = 2 * np.pi * m / LBOX
+        cosx = np.cos(kk * X)
+        psi = torch.tensor((1 + 1e-4 * cosx)[None], dtype=sim.cdt, device=sim.dev)
+        om_th = math.sqrt(kk ** 2 + (0.5 * xi * kk ** 2) ** 2)
+        T_run = 6 * math.pi / om_th
+        nst = max(1, int(T_run / dt / 400))
+        amp, ts = [], []
+        for st in range(400):
+            amp.append(float(((psi.abs() ** 2 - 1)[0].cpu().numpy() * cosx).sum())); ts.append(st * nst * dt)
+            psi = sim.steps(psi, nst)
+        amp = np.array(amp); ts = np.array(ts)
+        sc = np.nonzero(np.sign(amp[1:]) != np.sign(amp[:-1]))[0]
+        tc = ts[sc] + (ts[sc + 1] - ts[sc]) * amp[sc] / (amp[sc] - amp[sc + 1])
+        om = math.pi / float(np.mean(np.diff(tc)))
+        disp.append(dict(m=m, k=kk, k_xi=kk * xi, omega=om, omega_theory=om_th, phase_speed=om / kk))
+    for i in range(0, len(disp), 2):
+        a_, b_ = disp[i], disp[i + 1]
+        a_["group_speed"] = (b_["omega"] - a_["omega"]) / (b_["k"] - a_["k"])
     rows["dispersion"] = disp
     # (2) sound pulse in a medium moving at v along x: fore and aft front speeds
     gal = []
@@ -541,7 +544,7 @@ def checks(device):
         cores.append(dict(v=v_, width_along=wx, width_across=wy))
     rows["galilean_cores"] = cores
     REC.mkdir(exist_ok=True)
-    (REC / "p3-checks.json").write_text(json.dumps(dict(label="planted", **rows), indent=1, default=float) + "\n")
+    (REC / f"p3-checks-N{N}.json").write_text(json.dumps(dict(label="planted", N=N, **rows), indent=1, default=float) + "\n")
     print(json.dumps(rows, indent=1, default=float))
 
 
@@ -634,7 +637,7 @@ if __name__ == "__main__":
         run("cpu", 0, cells(), data, prec="f64", seeds=(0,))
     elif a[0] == "checks":
         with slot(dev):
-            checks(dev)
+            checks(dev, int(opt("--N", "512")))
     elif a[0] == "table":
         table()
     elif a[0] == "one":
