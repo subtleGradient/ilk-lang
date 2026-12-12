@@ -65,7 +65,8 @@ def recipe(j):
     r = dict(kind="evidence", stage="2D", razors=["E1", "E3"], solver="proto/amtflow/shatter/planar2d.py", generator="proto/amtflow/shatter/ensemble2d.py",
              commit=os.environ.get("AMTFLOW_COMMIT"), upstream="02617fb", prereg="SHATTER-PREREG.md e142224280f0c186 + SA-1", job={k: j[k] for k in ("id", "variant", "law", "family", "kw", "M", "scale", "seed", "N")},
              numerics=dict(cfl=0.4, dtmax=0.25, floor=1e-6, reconstruction="MC limiter", flux="HLL", integrator="SSP-RK2 + split relaxation"),
-             host=socket.gethostname().split(".")[0], precision="float64", device="cpu")
+             host=socket.gethostname().split(".")[0], precision="float64", device="cpu",
+             ledger_sha256=hashlib.sha256((HERE.parent / "SHATTER-LEDGER.md").read_bytes()).hexdigest()[:16])
     r["sha256"] = hashlib.sha256(json.dumps(r, sort_keys=True, default=str).encode()).hexdigest()
     return r
 
