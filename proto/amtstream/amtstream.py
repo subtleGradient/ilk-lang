@@ -15,13 +15,14 @@ Record line: {seq, kind, name, t, t_units, step, wall, synthetic, units, attrs, 
   {part: {file, bytes, sha256, dtype, shape, enc, gz, quant?}}}. Kinds: field (comp_shape + grid shape; grid is
   {shape, spacing, origin, periodic, units}), slice (2D plane of a field: axis, index, position), polylines (verts
   (V,3), offsets (L+1,), attrs (V,k) + attr_names), particles (ids (N,), pos (N,3), attrs (N,k)), scalars (inline
-  values), hist (counts, edges), event (inline data), end (written by close()).
+  values), mesh (verts, triangle faces once per epoch, optional vertex attributes), hist (counts, edges),
+  event (inline data), end (written by close()).
 Encodings (enc): raw (dtype kept; ints), f32, f16, q16 (int16 = rint((x - offset) / scale) per leading component;
   decoded = q * scale + offset in float64, then float32). quant.max_abs_err is the stated bound, quant.measured the
   chunk's actual worst error against the float input. f32 from float32 input and raw are lossless.
 Non-finite floats in JSON are written as the strings "nan", "inf", "-inf".
 
-Library: Writer(root, ...) .field .slice .polylines .particles .scalars .hist .event .close;
+Library: Writer(root, ...) .field .slice .polylines .mesh .particles .scalars .hist .event .close;
          Stream(root).runs(), open_run(path) -> Run .records(kind, name, t0, t1) .scalars() .events() .verify();
          Record .array(part, stride) .arrays() .grid(stride).
 CLI: amtstream.py {ls,info,verify,cat,events,catalog,locate,reindex,frames} (--help). Only numpy is needed, and the
@@ -46,7 +47,7 @@ from pathlib import Path
 
 SCHEMA = "amtstream/1"
 VERSION = "0.1.0"
-KINDS = ("field", "slice", "polylines", "particles", "scalars", "hist", "event", "end")
+KINDS = ("field", "slice", "polylines", "mesh", "particles", "scalars", "hist", "event", "end")
 Q16 = 32767                       # q16 code range: [-32767, 32767] (the -32768 code is unused, symmetric)
 REPO = Path(__file__).resolve().parents[2]
 UPSTREAM_DIR = "repos/asymmetric-tensor"
@@ -283,6 +284,7 @@ class Writer:
         (self.dir / "chunks").mkdir(parents=True, exist_ok=True)
         self.synthetic, self.compress, self.t_units = bool(synthetic), bool(compress), t_units
         self.seq, self.t0 = 0, time.time()
+        self._meshes = {}
         self.meta = {"schema": SCHEMA, "writer": f"amtstream.py {VERSION}", "run": self.id, "label": label,
                      "series": series, "synthetic": self.synthetic, "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                      "host": host, "path": str(self.dir.resolve()), "pid": os.getpid(), "device": device, "seed": seed,
@@ -320,6 +322,7 @@ class Writer:
         self._log = open(log, "ab")
         self.event("resume", {"from_t": resume_from_t, "host": socket.gethostname(), "pid": os.getpid(), "note": note},
                    t=resume_from_t)
+        self._meshes = {r.name: r.meta for r in Run(self.dir).records("mesh") if "faces" in r.meta["parts"]}
         return self
 
     # -- the one primitive
@@ -399,6 +402,41 @@ class Writer:
             parts["closed"] = (np.asarray(closed, np.uint8), "raw")
         return self.append("polylines", name, parts, t=t, step=step, units=units, attr_names=list(attr_names),
                            n_lines=int(len(offsets) - 1), n_verts=int(len(verts)), **kw)
+
+    def mesh(self, name, verts, faces=None, *, t, step, units, attrs_v=None, attr_names=(), enc="raw", **kw):
+        """Supply indexed triangles at each new epoch; omit to reuse the last topology of this name."""
+        np = _np()
+        v = np.asarray(verts)
+        if v.ndim != 2 or v.shape[1] != 3 or v.dtype.kind not in "fiu" or not np.isfinite(v).all():
+            raise ValueError("mesh: expected finite verts (V,3)")
+        parts = {"verts": (v, enc)}
+        if faces is not None:
+            f = np.asarray(faces)
+            if (f.ndim != 2 or f.shape[1] != 3 or f.dtype.kind not in "iu"
+                    or (f < 0).any() or (f >= len(v)).any() or (f > 2**31-1).any()
+                    or (f == np.roll(f, 1, axis=1)).any()):
+                raise ValueError("mesh: expected triangles of distinct in-range int32 vertex indices")
+            parts["faces"] = (f.astype(np.int32), "raw")
+            epoch = self.seq
+        else:
+            base = self._meshes.get(name)
+            if base is None or base["n_verts"] != len(v):
+                raise ValueError("mesh: supply faces to start a new epoch")
+            epoch = base["seq"]
+        names = list(attr_names)
+        if attrs_v is not None:
+            a = np.asarray(attrs_v)
+            if (a.shape != (len(v), len(names)) or not names or len(set(names)) != len(names)
+                    or a.dtype.kind not in "fiu" or not np.isfinite(a).all()):
+                raise ValueError("mesh: expected finite attrs (V,k) with k distinct names")
+            parts["attrs"] = (a, enc)
+        elif names:
+            raise ValueError("mesh: missing vertex attributes")
+        rec = self.append("mesh", name, parts, t=t, step=step, units=units,
+                          epoch=epoch, n_verts=len(v), attr_names=names, **kw)
+        if faces is not None:
+            self._meshes[name] = rec
+        return rec
 
     def particles(self, name, ids, pos, *, t, step, units, attrs=None, attr_names=(), enc="f32", **kw):
         """Tracers: ids (N,) integers stable over the run (join paths by id), pos (N, 3), attrs (N, k)."""
@@ -503,6 +541,16 @@ class Record:
 
     def arrays(self):
         return {p: self.array(p) for p in self.meta.get("parts", {})}
+
+    def mesh(self):
+        """Read this mesh sample with its shared triangle indices."""
+        base = next((r for r in self.run.records("mesh", self.name) if r.seq == self.meta["epoch"]), None)
+        if not base or base.seq > self.seq or base.meta["n_verts"] != self.meta["n_verts"]:
+            raise ValueError("mesh: missing or incompatible topology")
+        arrays = self.arrays()
+        if base.seq != self.seq:
+            arrays["faces"] = base.array("faces")
+        return arrays
 
     def grid(self, stride=1):
         g = dict(self.meta.get("grid") or {})

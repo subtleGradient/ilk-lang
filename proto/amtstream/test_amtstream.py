@@ -120,6 +120,37 @@ class RoundTrip(unittest.TestCase):
             w2 = writer(self.root / "bad")
             w2.polylines("x", verts, [0, 40], t=0, step=0, units="fm")
 
+    def test_mesh_epochs(self):
+        w = writer(self.root, compress=True)
+        v = RNG.normal(size=(5, 3))
+        a = RNG.normal(size=(5, 2))
+        f = np.array([[0, 2, 1], [2, 3, 4]])
+        for bad in (None, [[0, 1, 5]], [[0, 1, -1]], [[0, 0, 1]], [[0.5, 1, 2]]):
+            with self.assertRaises(ValueError):
+                w.mesh("m", v, bad, t=0, step=0, units="m")
+        with self.assertRaises(ValueError):
+            w.mesh("m", v, f, attrs_v=a, attr_names=["one"], t=0, step=0, units="m")
+        w.mesh("m", v, f, t=0, step=0, units="m")
+        with self.assertRaises(ValueError):
+            w.mesh("m", v[:-1], t=1, step=1, units="m")
+        w.mesh("m", v+1, t=1, step=1, units="m", attrs_v=a, attr_names=["a", "b"])
+        w.mesh("m", v, f[:, ::-1], t=2, step=2, units="m")
+        run = self.reopen(w)
+        first, second, third = run.records("mesh")
+        self.assertEqual(first.meta["epoch"], second.meta["epoch"])
+        self.assertNotIn("faces", second.meta["parts"])
+        self.assertNotIn("attrs", first.mesh())
+        self.assertEqual(third.meta["epoch"], third.seq)
+        np.testing.assert_array_equal(second.mesh()["verts"], v+1)
+        np.testing.assert_array_equal(second.mesh()["attrs"], a)
+        np.testing.assert_array_equal(second.mesh()["faces"], f)
+        np.testing.assert_array_equal(third.mesh()["faces"], f[:, ::-1])
+        w._log.close()
+        with ams.Writer.reopen(w.dir, resume_from_t=1) as resumed:
+            resumed.mesh("m", v+2, t=2, step=2, units="m")
+        np.testing.assert_array_equal(run.refresh().records("mesh")[-1].mesh()["faces"], f)
+        self.assertEqual(run.verify(), [])
+
     def test_particles_join_by_id(self):
         w = writer(self.root)
         ids = RNG.permutation(1000)[:50]

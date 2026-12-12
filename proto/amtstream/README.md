@@ -7,6 +7,7 @@ This folder holds the Python reference, the browser reader, the evidence and a s
 - dense 3D fields (the AMT tensor `U`, velocity, vorticity, strain rate, helicity density, pressure, any scalar)
 - 2D slices
 - vortex-core polylines with per-vertex attributes
+- moving indexed triangle meshes, with shared connectivity per epoch
 - tracer particles with stable ids
 - scalar diagnostics
 - histograms
@@ -51,6 +52,7 @@ Each record line holds `seq`, `kind`, `name`, `t`, `t_units`, `step`, `wall` (se
 | `field` | `data`: `comp_shape + grid.shape` | `grid` `{shape, spacing, origin, periodic, units, axes}`, `comp_shape`, `components` |
 | `slice` | `data`: `comp_shape + [n1, n2]` | the plane's `grid`, `axis`, `index`, `position` |
 | `polylines` | `verts (V,3)`, `offsets (L+1,)`, `attrs (V,k)`, `line_ids (L,)`, `closed (L,)` | `attr_names`, `n_lines`, `n_verts` |
+| `mesh` | `verts (V,3)`, optional `attrs (V,k)`, `faces (F,3)` only on epoch start | `attr_names`, `n_verts`, `epoch` (sequence number of topology record) |
 | `particles` | `ids (N,)`, `pos (N,3)`, `attrs (N,k)` | `attr_names`, `n` |
 | `scalars` | none | `values {name: number}`, `units {name: unit}` |
 | `hist` | `counts`, `edges` (len + 1) | |
@@ -63,6 +65,13 @@ Layout:
 - The AMT tensor is `comp_shape [3, 3]`. `U[a, b]` is row a, column b. The format does not assume `U` is
   symmetric.
 - Non-finite numbers in JSON are the strings `"nan"`, `"inf"` and `"-inf"`.
+- `w.mesh(name, verts, faces, t=t, step=i, units="fm", attrs_v=v, attr_names=["vx","vy","vz"])`
+  starts a mesh epoch. Pass `faces` only when establishing or changing the topology
+  (including vertex order). Omit it on subsequent samples of the same name.
+  Faces are zero-based int32 triples; vertex and attribute values default to raw.
+  Coincident vertices with distinct indices stay distinct. Python `record.mesh()`
+  and JS `await run.mesh(record)` resolve the shared faces; `arrays()` lists
+  only parts physically present. See [STORE3](../amtflow/STORE3.md) for the material application.
 
 ### Encodings and their error
 
@@ -189,7 +198,7 @@ re-reads the whole file.
 ## Evidence
 
 ```sh
-proto/.venv-ref/bin/python proto/amtstream/test_amtstream.py    # 18 tests, < 1 s (gold is fine)
+proto/.venv-ref/bin/python proto/amtstream/test_amtstream.py    # 21 container tests, including mesh epochs
 bun proto/amtstream/test_js.mjs                                  # 15 checks against sample/expect.json
 tools/ilk-remote tosh --no-merge -- bash proto/amtstream/browser_check.sh   # the same 15 in headless Chromium
 tools/ilk-remote tosh -- ilk check proto/amtstream.ilk          # the q16 cells (c99) against the Python codec

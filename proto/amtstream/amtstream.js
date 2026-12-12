@@ -207,6 +207,16 @@ export class Run {
     return { verts, offsets, attrs, attrNames: rec.attr_names ?? [], lineIds, closed, lines, t: num(rec.t), step: rec.step };
   }
 
+  /** Mesh vertex rows share the topology of the first record in this epoch. */
+  async mesh(rec) {
+    const base = this.records.find(r => r.seq === rec.epoch && r.kind === "mesh" && r.name === rec.name);
+    if (!base || base.seq > rec.seq || base.n_verts !== rec.n_verts) throw new Error("mesh: missing or incompatible topology");
+    const [v, f, a] = await Promise.all([this.part(rec, "verts"), this.part(base, "faces"),
+      rec.parts.attrs ? this.part(rec, "attrs") : null]);
+    return { verts: v.data, faces: f.data, attrs: a?.data ?? null, attrNames: rec.attr_names,
+      epoch: rec.epoch, units: rec.units, t: num(rec.t), step: rec.step };
+  }
+
   /** particles record -> { ids, pos: Float32Array (N*3), attrs (N*k) | null, attrNames } */
   async particles(rec) {
     const [ids, pos] = await Promise.all([this.part(rec, "ids"), this.part(rec, "pos")]);
