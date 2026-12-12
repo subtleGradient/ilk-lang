@@ -230,6 +230,9 @@ def textures(n, dens, h, grow=1.0):
     for b in range(n.shape[0]):
         lab, k = ndimage.label(nz[b] < -0.5)
         rows = []
+        if k > 200:                                 # not textures: a field this broken is reported by its count alone
+            out.append([dict(Q=float("nan"), E=float("nan"), c=[0, 0, 0], vol=float("nan"), many=int(k))])
+            continue
         if k:
             masks = []
             for i in range(1, k + 1):
@@ -555,7 +558,8 @@ def evidence_batch(N, zeta, A, seeds, mirror, device, data, sl=None):
                 hm = D.hyperbolic_margin(n, u).cpu().numpy()
                 E_ = E.cpu().numpy(); ld_ = ld.cpu().numpy()
                 bad = ~np.isfinite(E_) | (ld_ >= 1) | (hm <= 0)
-                tex = textures(n, dens, h) if (nstep // fr_every) % 5 == 0 else None
+                bad = ~np.isfinite(E_) | (ld_ >= 1) | (hm <= 0)
+                tex = textures(n, dens, h) if (nstep // fr_every) % 5 == 0 and not (bad | dead).any() else None
                 for b in range(B):
                     fr = dict(t=round(t, 6), stage=stage, E=float(E_[b]), Q=float(Q[b]), load_max=float(ld_[b]), hyp=float(hm[b]))
                     if tex is not None:

@@ -242,6 +242,10 @@ def core_radius(rho, pos, dx, rmax):
 
 # ------------------------------------------------------------------------------------------------------------- one batch
 
+class BlowUp(Exception):
+    """non-finite energy, or more phase windings than 1 in 50 plaquettes: grid-scale noise, not vortices. The batch stops."""
+
+
 def gpuslot_check(slot):
     if slot is not None:
         import gpuslot
@@ -293,6 +297,9 @@ def batch(f, M, xi, seeds, N, device, prec, variant, data, slot=None):
             nrm, E, jx, jy = (v.cpu().numpy() for v in sim.books(psi))
         W = sim.windings(psi).cpu().numpy()
         rho_all = (psi.real ** 2 + psi.imag ** 2).cpu().numpy()
+        nv_now = np.abs(W).reshape(B, -1).sum(1)
+        if not np.isfinite(E).all() or (nv_now > N * N // 50).any():
+            raise BlowUp(f"t = {fr * nsteps * dt:.2f}: E finite {np.isfinite(E).tolist()}, windings {nv_now.tolist()}")
         heavy = fr % 8 == 0
         if heavy:
             gx_all, gy_all = (g.cpu().numpy() for g in sim.grad(psi))
@@ -425,17 +432,30 @@ def run(device, level, cell_list, data, prec="f32", variants=("base",), seeds=tu
             if not ss:
                 continue
             if device == "cpu":
-                outs = batch(f, M, xi, ss, N, device, prec, variant, data)
+                try:
+                    outs = batch(f, M, xi, ss, N, device, prec, variant, data)
+                except BlowUp as e:
+                    outs = str(e)
             else:
                 while True:
                     try:
                         with gpuslot.Slot(turn_s=300) as sl:
                             print(f"slot after {sl.waited:.0f}s wait", flush=True)
-                            outs = batch(f, M, xi, ss, N, device, prec, variant, data, sl)
+                            try:
+                                outs = batch(f, M, xi, ss, N, device, prec, variant, data, sl)
+                            except BlowUp as e:
+                                outs = str(e)
                         break
                     except gpuslot.Yield:
                         print("yielded the GPU to an exclusive job; the batch re-runs later", flush=True)
                         time.sleep(60)
+            if isinstance(outs, str):
+                with path.open("a") as fo:
+                    for s_ in ss:
+                        fo.write(json.dumps(dict(id=f"P3-{cell_id(f, M, xi)}-s{s_}-{variant}-N{N}", blew=outs, family=f, M=M, xi=xi, seed=s_, N=N,
+                                                 variant=variant, precision=prec, device=device)) + "\n")
+                print(cell_id(f, M, xi), variant, "BLOW-UP", outs, flush=True)
+                continue
             with path.open("a") as fo:
                 for o in outs:
                     fo.write(json.dumps(o, default=float) + "\n")
@@ -529,8 +549,10 @@ def table():
     rows = []
     for p in sorted(REC.glob("p3-*.jsonl")):
         rows += [json.loads(l) for l in p.open() if l.strip()]
+    out_blew = [r["id"] for r in rows if r.get("blew")]
+    rows = [r for r in rows if not r.get("blew")]
     base = [r for r in rows if r["variant"] == "base" and r["precision"] == "f32"]
-    out = dict(prereg_sha256=PREREG, n_runs=len(rows), n_base=len(base))
+    out = dict(prereg_sha256=PREREG, n_runs=len(rows), n_base=len(base), blew=out_blew)
     gen_ok = [r for r in base if r["gen"]["vortex_plaquettes"] == 0 and r["gen"]["min_rho"] > 0.5]
     out["generic_at_t0"] = f"{len(gen_ok)}/{len(base)}"
     ev = gen_ok
