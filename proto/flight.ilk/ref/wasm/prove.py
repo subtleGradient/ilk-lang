@@ -90,10 +90,20 @@ def leaf(module):
 
 def callers(module):
     m = wasm.decode(module)
-    if (m.of("memory")[0].v != (2, None) or
-            not any(e.v == (b"next", 0, 5) for e in m.of("export"))):
-        raise ValueError("expected next at index 5 and two initial pages without explicit maximum")
-    return {"ensure": function(module, 4, ("i32", "i64"), (), ("i64",) * 2),
+    exports = {e.v for e in m.of("export")}
+    if (m.of("memory")[0].v != (2, None) or not {
+            (b"memory", 2, 0), (b"prepare", 0, 0), (b"start", 0, 1),
+            (b"out", 0, 2), (b"next", 0, 5)} <= exports):
+        raise ValueError("unexpected Flight exports or memory limits")
+    globals_ = [g.v for g in m.of("global")]
+    if len(globals_) != 11 or any(
+            (ty, mut) != ("i32", 1) or len(expr) != 1 or expr[0].op.name != "i32.const"
+            or expr[0].imm != (0,) for ty, mut, expr in globals_):
+        raise ValueError("expected eleven mutable zero i32 globals")
+    return {"prepare": function(module, 0, ("i32",), ("i32",), ()),
+            "start": function(module, 1, ("i32",), ("i32",), ("i32",)),
+            "out": function(module, 2, (), ("i32",), ()),
+            "ensure": function(module, 4, ("i32", "i64"), (), ("i64",) * 2),
             "next": function(module, 5, (), ("i32",), ("i32",) * 8)}
 
 
@@ -177,7 +187,8 @@ def wrong_address(original):
 
 
 def inputs(module):
-    files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", PKG / "laws/_flight.ilk.lean",
+    files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", HERE / "Resume.lean",
+             PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
             **{str(f.relative_to(ILK.parent)): labels.sha(f.read_bytes()) for f in files}}
@@ -209,6 +220,8 @@ def main():
              "Lit.pop", "Lit.returning", "Lit.internal"]
     extra = (HERE / "Next.lean").read_text()
     caller_names = ["Next." + name for name in re.findall(r"^theorem (\w+)", extra, re.M)]
+    resume = (HERE / "Resume.lean").read_text()
+    resume_names = ["Resume." + name for name in re.findall(r"^theorem (\w+)", resume, re.M)]
     for data in (module, mutant, wrong):
         _, body = leaf(data)
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + laws + "\n"
@@ -221,6 +234,9 @@ def main():
                 src += f"\ndef {name}Bytes : IlkLean.Wasm.Bytes := " + " ++ ".join(chunks) + "\n"
             src += candidate(data) + extra
             audited = names + caller_names
+            if data == module:
+                src += "\n" + resume
+                audited += resume_names
         findings = subset_gate.check_source(src, "pkg", subset)
         if findings:
             raise ValueError(str(findings))
@@ -232,7 +248,7 @@ def main():
         if data == module:
             if p.returncode or subset_gate.audit_axioms(p.stdout, audited, subset):
                 raise RuntimeError(p.stdout[:3000])
-            audit = [line for line in p.stdout.splitlines() if line.startswith(("'Lit.", "'Next."))]
+            audit = [line for line in p.stdout.splitlines() if line.startswith(("'Lit.", "'Next.", "'Resume."))]
             print(p.stdout.strip())
         elif data == mutant:
             # Reject compiler failures, timeouts and unrelated proof errors as evidence.
