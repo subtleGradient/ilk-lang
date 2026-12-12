@@ -98,7 +98,7 @@ def advance_book(i, j, jump=False):
     before, after = [], []
     if j in TRAPS:
         terms["tag"] = "rfl"
-    if i in (217, 318):
+    if i in (217, 318) and "arg" in terms:
         terms["arg"] = "True.intro"
     if i in (163, 296):
         terms["zero"] = "emptyRead b client slot" if i == 163 else "emptyRead b small ptr"

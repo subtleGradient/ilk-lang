@@ -1,4 +1,4 @@
-"""Regress the slow-client close, client guard and ADD event data address.
+"""Regress the slow-client close, client guard, ADD event data address and live count.
 
 Run on a proof host. Regenerate the instruction lemmas too; the expected failure
 must be in the affected obligations, not stale instruction words.
@@ -35,6 +35,8 @@ def check():
         (161, 0x54fffe82, 0x54fffe83, {"row161"}),
         # MOV X9,310 -> 311: overwrite the high data word, not the fd.
         (245, 0xd28026c9, 0xd28026e9, {"addArgs_proof", "addIndex_proof", "row245"}),
+        # ADD X24,X24,1 -> 2: double-count each enrolled fd.
+        (261, 0x91000718, 0x91000b18, {"allocSlot_proof", "census261"}),
     ]
     for site, old, new, expected in cases:
         with tempfile.TemporaryDirectory() as tmp:
