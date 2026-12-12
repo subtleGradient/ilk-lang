@@ -21,3 +21,5 @@ details come last or never.
 
 **Targets in order:** AArch64 (the model, the tools and renegade exist), then WebAssembly, which needs a listing format and, for proof, a model; x86-64
 stays paused (user, 2026-12-11) until it is resumed. Speed is measured against React's own encoder.
+
+**Later, not yet:** publishing to npm ([task-flight-npm](task-flight-npm.md), paused until the user resumes it). Nothing waits on it.
