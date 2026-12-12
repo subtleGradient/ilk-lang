@@ -8,7 +8,7 @@
 - **No subluminal opening is possible next to medium at reference density.** Subluminal opening needs both sides depleted.
 - **For our search:** under this reading, a smooth 1D planar run that opens a vacuum in finite time is an instrument error, not a result.
 
-Units: ρ_τ = c = 1, P_c = ½, q = P/P_c. Planar 1D, normal flow, no shear, no fields, inviscid, barotropic. Multi-D is not treated.
+Units: ρ_τ = c = 1, P_c = ½, q = P/P_c. Planar 1D, normal flow, no shear, no fields, inviscid, barotropic. Multi-D is not treated. §1–§5 use Newtonian inertia ρ; §6 gives the relativistic-inertia version used by SC-1.
 
 ## 1. Three readings of "K_local = qK₀ with reference inertia"
 
@@ -105,6 +105,22 @@ Symmetric release from reference density (ρ = 1, u = ∓U), and unequal-density
 4. **The readings must be named before any opening criterion is used.** "Reference inertia" does not change the momentum equation, only the closure. Every run and note should record which of (i), (ii), (iii) it means. (ii) is out: it has no traction-free state.
 5. **What would let (i) open spontaneously:** a non-barotropic depletion (q falling with |v| at finite density), multi-D focusing of expansion (not analysed), or a law with cohesion. Each is a new constitutive statement for Binyamin to make or reject, not something to tune.
 6. **No solver change follows.** The strict path already stops rather than repairs, and the Q law has no cut-off to reach.
+
+## 6. The same law with relativistic inertia: SC-1
+
+The living solution's intact law, [SC-1](SC1-ENERGY.md), has the same pressure p = P_c s² (s = n/n₀), but relativistic inertia: the enthalpy w = e + p = s(m + s), not the rest density. Then:
+- **Bulk sound speed:** a² = K/w = 2p/w = s/(m + s), which is 0.816c at rest for SC-1a (m = ½) and 0.707c for SC-1b (m = 1). It vanishes at vacuum as √(s/m). Shear (μ = 2αp) is set aside here; this is the shear-unloaded bulk part.
+- **The continuity criterion carries over** with proper time: n = n₀ exp(−∫θ dτ), θ the expansion. Finite-time vacuum again needs a non-integrable expansion.
+- **The invariant-range bound (2) carries over** for classical solutions. The Riemann invariants are rapidity φ ± H, with H(s) = ∫₀ˢ a dn/n = 2 asinh(√(s/m)).
+- **Not established here:** a relativistic analogue of Chen's uniform upper bound on the expansion rate. So for SC-1 the finite-time statement rests on (1) and (2): proven where the invariant ranges do not cross, open otherwise.
+- **Release threshold (3) in rapidity**, φ_R − φ_L ≥ H_L + H_R, with H(1) = 2.292 (SC-1a) or 1.763 (SC-1b):
+
+| Symmetric release, speed per side | from rest density | from s = ¼ | from s = 0.1 |
+|---|---|---|---|
+| SC-1a (m = ½) | 0.980c | 0.866c | 0.700c |
+| SC-1b (m = 1) | 0.943c | 0.745c | 0.553c |
+
+With relativistic inertia an opening is always subluminal in principle, but from rest density it needs 94–98 % of c on each side. The Newtonian (i) values of §3 do not apply to SC-1. m = 0 (the stiff fluid, a = c) never opens.
 
 ## Smallest question for Binyamin
 
