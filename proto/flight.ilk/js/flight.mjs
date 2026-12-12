@@ -15,6 +15,7 @@
 const MAGIC = 0x31544c46;
 const MAX_DEPTH = 64;
 const DEFAULT_CHUNK = 16384;
+const SHORT = 32;                       // below this many UTF-16 units a string is encoded by a JS loop (bench.mjs)
 
 // ------------------------------------------------------------------------------------------------- the arena
 const f64 = new Float64Array(1);
@@ -49,38 +50,42 @@ class ArenaWriter {
     t.set(this.heap.subarray(0, this.h));
     this.heap = t;
   }
-  string(s) {                            // -> [offset, length] of its WTF-8 bytes in the heap
+  string(s) {                            // writes its WTF-8 bytes at the heap's end; returns their length
     const off = this.h;
     const n = s.length;
     this.room(n * 3);
     const heap = this.heap;
-    let i = 0;
     let h = off;
-    for (; i < n; i++) {                 // ASCII: the common case, one byte each
-      const c = s.charCodeAt(i);
-      if (c >= 0x80) break;
-      heap[h++] = c;
+    if (n < SHORT) {                     // short strings: a loop beats encodeInto's call; ASCII is one byte each
+      let i = 0;
+      for (; i < n; i++) {
+        const c = s.charCodeAt(i);
+        if (c >= 0x80) break;
+        heap[h++] = c;
+      }
+      if (i === n) {
+        this.h = h;
+        return n;
+      }
+      h = off;
     }
-    if (i < n) {
-      if (s.isWellFormed()) {
-        h += utf8.encodeInto(i ? s.slice(i) : s, heap.subarray(h)).written;
-      } else {
-        for (; i < n; i++) {             // WTF-8: a lone surrogate keeps its 3-byte form
-          let c = s.charCodeAt(i);
-          if (c >= 0xd800 && c <= 0xdbff && i + 1 < n) {
-            const lo = s.charCodeAt(i + 1);
-            if (lo >= 0xdc00 && lo <= 0xdfff) {
-              c = 0x10000 + ((c - 0xd800) << 10) + (lo - 0xdc00);
-              i++;
-            }
+    if (s.isWellFormed()) h += utf8.encodeInto(s, heap.subarray(h)).written;
+    else {
+      for (let i = 0; i < n; i++) {     // WTF-8: a lone surrogate keeps its 3-byte form
+        let c = s.charCodeAt(i);
+        if (c >= 0xd800 && c <= 0xdbff && i + 1 < n) {
+          const lo = s.charCodeAt(i + 1);
+          if (lo >= 0xdc00 && lo <= 0xdfff) {
+            c = 0x10000 + ((c - 0xd800) << 10) + (lo - 0xdc00);
+            i++;
           }
-          if (c < 0x80) heap[h++] = c;
-          else if (c < 0x800) { heap[h++] = 0xc0 | (c >> 6); heap[h++] = 0x80 | (c & 0x3f); }
-          else if (c < 0x10000) { heap[h++] = 0xe0 | (c >> 12); heap[h++] = 0x80 | ((c >> 6) & 0x3f); heap[h++] = 0x80 | (c & 0x3f); }
-          else {
-            heap[h++] = 0xf0 | (c >> 18); heap[h++] = 0x80 | ((c >> 12) & 0x3f);
-            heap[h++] = 0x80 | ((c >> 6) & 0x3f); heap[h++] = 0x80 | (c & 0x3f);
-          }
+        }
+        if (c < 0x80) heap[h++] = c;
+        else if (c < 0x800) { heap[h++] = 0xc0 | (c >> 6); heap[h++] = 0x80 | (c & 0x3f); }
+        else if (c < 0x10000) { heap[h++] = 0xe0 | (c >> 12); heap[h++] = 0x80 | ((c >> 6) & 0x3f); heap[h++] = 0x80 | (c & 0x3f); }
+        else {
+          heap[h++] = 0xf0 | (c >> 18); heap[h++] = 0x80 | ((c >> 12) & 0x3f);
+          heap[h++] = 0x80 | ((c >> 6) & 0x3f); heap[h++] = 0x80 | (c & 0x3f);
         }
       }
     }

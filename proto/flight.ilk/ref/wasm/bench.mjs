@@ -169,13 +169,13 @@ function sizes() {
   const req = createRequire(new URL('../react/package.json', import.meta.url));
   const wasm = readFileSync(new URL('../../bin/wasm32/encode.wasm', import.meta.url));
   const js = readFileSync(new URL('../../js/flight.mjs', import.meta.url));
-  const rsd = req.resolve('react-server-dom-webpack/server.edge');
-  const reactFiles = [rsd.replace(/server\.edge\.js$/, 'cjs/react-server-dom-webpack-server.edge.production.js'),
-                      req.resolve('react/cjs/react.react-server.production.js')];
+  const nm = fileURLToPath(new URL('../react/node_modules/', import.meta.url));
+  const reactFiles = ['react-server-dom-webpack/cjs/react-server-dom-webpack-server.edge.production.js',
+                      'react/cjs/react.react-server.production.js'].map((f) => nm + f);
   const sz = (b) => ({bytes: b.length, gzip: gzipSync(b, {level: 9}).length, brotli: brotliCompressSync(b).length});
   return {wasm: sz(wasm), 'wasm+js': sz(Buffer.concat([wasm, js])), js: sz(js),
           react: sz(Buffer.concat(reactFiles.map((f) => { try { return readFileSync(f); } catch { return Buffer.alloc(0); } }))),
-          react_files: reactFiles.map((f) => f.split('node_modules/')[1])};
+          react_files: reactFiles.map((f) => f.split('node_modules/')[1] + (statSync(f, {throwIfNoEntry: false}) ? '' : ' (missing)'))};
 }
 
 const [mode, ...rest] = process.argv.slice(2);

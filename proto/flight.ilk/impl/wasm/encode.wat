@@ -311,25 +311,42 @@
     (i32.add (local.get $pos) (i32.const 1)))
 
   ;; ---------------------------------------------------------------------------------------------- numbers
-  ;; The decimal digits of v, written backwards so that they end at $end; returns where they start.
+;; The decimal digits of v (below 10^17), written backwards so that they end at $end; returns where they start. Two
+  ;; digits per step from the DIG table; the divisions by 100 are multiplications (x * 0x51eb851f >> 37 = x / 100 for
+  ;; every 32-bit x), and one 64-bit division splits off the low eight digits when v needs more than eight.
   (func $utoa (param $v i64) (param $end i32) (result i32)
-    (local $q i64)
+    (local $x i32) (local $q i32) (local $j i32) (local $hi i64)
+    (if (i64.ge_u (local.get $v) (i64.const 100000000))
+      (then
+        (local.set $hi (i64.div_u (local.get $v) (i64.const 100000000)))
+        (local.set $x (i32.wrap_i64 (i64.sub (local.get $v) (i64.mul (local.get $hi) (i64.const 100000000)))))
+        (local.set $j (i32.const 4))
+        (loop $eight
+          (local.set $q (i32.wrap_i64 (i64.shr_u (i64.mul (i64.extend_i32_u (local.get $x)) (i64.const 0x51eb851f)) (i64.const 37))))
+          (local.set $end (i32.sub (local.get $end) (i32.const 2)))
+          (i32.store16 (local.get $end)
+            (i32.load16_u (i32.shl (i32.sub (local.get $x) (i32.mul (local.get $q) (i32.const 100))) (i32.const 1))))
+          (local.set $x (local.get $q))
+          (local.set $j (i32.sub (local.get $j) (i32.const 1)))
+          (br_if $eight (local.get $j)))
+        (local.set $x (i32.wrap_i64 (local.get $hi))))
+      (else (local.set $x (i32.wrap_i64 (local.get $v)))))
     (block $two
       (loop $pairs
-        (br_if $two (i64.lt_u (local.get $v) (i64.const 100)))
-        (local.set $q (i64.div_u (local.get $v) (i64.const 100)))
+        (br_if $two (i32.lt_u (local.get $x) (i32.const 100)))
+        (local.set $q (i32.wrap_i64 (i64.shr_u (i64.mul (i64.extend_i32_u (local.get $x)) (i64.const 0x51eb851f)) (i64.const 37))))
         (local.set $end (i32.sub (local.get $end) (i32.const 2)))
         (i32.store16 (local.get $end)
-          (i32.load16_u (i32.shl (i32.wrap_i64 (i64.sub (local.get $v) (i64.mul (local.get $q) (i64.const 100)))) (i32.const 1))))
-        (local.set $v (local.get $q))
+          (i32.load16_u (i32.shl (i32.sub (local.get $x) (i32.mul (local.get $q) (i32.const 100))) (i32.const 1))))
+        (local.set $x (local.get $q))
         (br $pairs)))
-    (if (i64.ge_u (local.get $v) (i64.const 10))
+    (if (i32.ge_u (local.get $x) (i32.const 10))
       (then
         (local.set $end (i32.sub (local.get $end) (i32.const 2)))
-        (i32.store16 (local.get $end) (i32.load16_u (i32.shl (i32.wrap_i64 (local.get $v)) (i32.const 1)))))
+        (i32.store16 (local.get $end) (i32.load16_u (i32.shl (local.get $x) (i32.const 1)))))
       (else
         (local.set $end (i32.sub (local.get $end) (i32.const 1)))
-        (i32.store8 (local.get $end) (i32.add (i32.wrap_i64 (local.get $v)) (i32.const 48)))))
+        (i32.store8 (local.get $end) (i32.add (local.get $x) (i32.const 48)))))
     (local.get $end))
 
   ;; The high 64 bits of the 128-bit product a * b.
@@ -421,7 +438,7 @@
       ;; one digit fewer: a multiple of ten (ECMA-262 wants it from two digits on; the JDK from three)
       (if (i64.ge_u (local.get $s) (i64.const 10))
         (then
-          (local.set $cb (i64.mul (i64.div_u (local.get $s) (i64.const 10)) (i64.const 10)))
+          (local.set $cb (i64.mul (i64.shr_u (call $umulh (local.get $s) (i64.const 0xcccccccccccccccd)) (i64.const 3)) (i64.const 10)))
           (local.set $up (i64.le_u (i64.add (local.get $vbl) (local.get $out)) (i64.shl (local.get $cb) (i64.const 2))))
           (local.set $wp (i64.le_u (i64.add (i64.shl (i64.add (local.get $cb) (i64.const 10)) (i64.const 2)) (local.get $out))
                                    (local.get $vbr)))
@@ -441,15 +458,16 @@
       (if (i32.eqz (i32.or (i64.lt_s (local.get $cbl) (i64.const 0))
                            (i32.and (i64.eqz (local.get $cbl)) (i64.eqz (i64.and (local.get $s) (i64.const 1))))))
         (then (local.set $s (i64.add (local.get $s) (i64.const 1))))))
-    (block $bare
-      (loop $tz
-        (br_if $bare (i64.ne (i64.rem_u (local.get $s) (i64.const 10)) (i64.const 0)))
-        (local.set $s (i64.div_u (local.get $s) (i64.const 10)))
-        (local.set $k (i32.add (local.get $k) (i32.const 1)))
-        (br $tz)))
     ;; x = s 10^k; with len digits, n = k + len is the position of the decimal point
     (local.set $st (call $utoa (local.get $s) (i32.const 11808)))
+    ;; s may end in zeros: drop them from the text, each one a power of ten more in k
     (local.set $len (i32.sub (i32.const 11808) (local.get $st)))
+    (block $bare
+      (loop $tz
+        (br_if $bare (i32.ne (i32.load8_u (i32.add (local.get $st) (i32.sub (local.get $len) (i32.const 1)))) (i32.const 48)))
+        (local.set $len (i32.sub (local.get $len) (i32.const 1)))
+        (local.set $k (i32.add (local.get $k) (i32.const 1)))
+        (br $tz)))
     (local.set $n (i32.add (local.get $k) (local.get $len)))
     (if (i32.and (i32.le_s (local.get $len) (local.get $n)) (i32.le_s (local.get $n) (i32.const 21)))
       (then
