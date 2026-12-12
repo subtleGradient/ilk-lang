@@ -2,10 +2,12 @@
 id: task-random-fracture
 level: low
 status: pending
-blocked_by: ["task-random-load", "task-shatter-baseline", "task-shatter-opening"]
+blocked_by: ["task-random-load", "task-shatter-baseline", "task-shatter-opening", "task-opening-softening"]
 ---
 
 [Moving-face representation checks](../proto/amtflow/MATERIAL-FACES.md) passed for prescribed geometry only. Loaded refinement, sliding contact, fluid rearrangement and fracture dynamics remain open.
+
+The [softening audit](../proto/amtflow/OPENING-SOFTENING.md) distinguishes discontinuous release from smooth rest-start evolution. The SC-1 thresholds are shear-free controls, not launch targets. Test finite-density load depletion separately from multidimensional focusing; neither zero q nor a 1D speed threshold certifies missing material.
 
 [First dynamic separation](../proto/amtflow/MEET-RESULTS.md) passed temporal checks at fixed mesh but [failed spatial checks](../proto/amtflow/MEET-MESH-RESULTS.md) and [causality](../proto/amtflow/MEET-CAUSAL.md). Mechanism probe only. [Finite expansion energy](../proto/amtflow/SC1-ENERGY.md) does not specify work per new area.
 
