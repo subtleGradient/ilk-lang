@@ -2,7 +2,7 @@
 id: task-shatter-axi
 level: low
 status: pending
-blocked_by: ["task-shatter-radial"]
+blocked_by: ["task-shatter-radial", "task-shatter-closure", "task-shatter-planar-audit"]
 ---
 
 # The axisymmetric compressible solver

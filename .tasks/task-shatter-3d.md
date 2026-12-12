@@ -2,7 +2,7 @@
 id: task-shatter-3d
 level: low
 status: pending
-blocked_by: ["task-shatter-axi"]
+blocked_by: ["task-shatter-axi", "task-shatter-collide-axi"]
 ---
 
 # The 3D compressible solver

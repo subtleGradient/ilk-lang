@@ -7,4 +7,4 @@ blocked_by: ["task-shatter-paper", "task-shatter-radial", "task-shatter-sweep1d"
 
 # Breadth first: the latent space in 1D
 
-[SHATTER-PLAN.md](../proto/amtflow/SHATTER-PLAN.md) §4, stages S0 and S1. Done when the first sweep has run with its controls, the kept variants are listed with m and k, and the go/no-go of §7 is written down.
+[SHATTER-PREREG.md](../proto/amtflow/SHATTER-PREREG.md) §3, stages S0 and S1. Done when the first sweep has run with its controls, priors and k are listed, and the advisory go/no-go is written down. No dev matches are earned by planted probes.

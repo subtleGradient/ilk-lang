@@ -2,7 +2,7 @@
 id: task-alt-prereg
 level: low
 status: done
-blocked_by: ["task-alt-plan", "task-alt-distance"]
+blocked_by: ["task-alt-plan"]
 ---
 
 # Freeze the alternatives' preregistration

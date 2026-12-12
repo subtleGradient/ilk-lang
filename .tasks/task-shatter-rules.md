@@ -2,7 +2,7 @@
 id: task-shatter-rules
 level: medium
 status: pending
-blocked_by: ["task-shatter-plan", "task-shatter-ledger", "task-shatter-prereg"]
+blocked_by: ["task-shatter-plan", "task-shatter-ledger", "task-shatter-prereg", "task-shatter-closure"]
 ---
 
 # Rules: axioms, tweak ledger, frozen scorecard

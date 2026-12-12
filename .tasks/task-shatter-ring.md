@@ -1,11 +1,13 @@
 ---
 id: task-shatter-ring
 level: low
-status: pending
+status: stale
 blocked_by: ["task-shatter-axi", "task-shatter-sweep1d"]
 ---
 
 # S2: rings and the electron
+
+Stale 2026-12-12: the planted dev-score scan below is superseded by [generic axial collisions](task-shatter-collide-axi.md). Keep ring checks in the [planted zoo](task-shatter-zoo.md) and [axisymmetric solver](task-shatter-axi.md).
 
 For each kept variant: toroidal voids, plain and with swirl, relaxed to a steady state if one exists; then targets E1, E2, Q1, Z1, S1, C1, G1 and M1 of [SHATTER-PLAN.md](../proto/amtflow/SHATTER-PLAN.md) §3, with reruns at a second seed and grid.
 

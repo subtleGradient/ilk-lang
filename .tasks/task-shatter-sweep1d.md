@@ -2,7 +2,7 @@
 id: task-shatter-sweep1d
 level: low
 status: in-progress
-blocked_by: ["task-shatter-radial", "task-shatter-prereg", "task-shatter-record"]
+blocked_by: ["task-shatter-radial", "task-shatter-prereg"]
 ---
 
 # S1: the first sweep
@@ -14,6 +14,8 @@ Done when the kept list (m, k per variant), the map of what kills where, the pro
 Changed by [COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md): the same 1D sample is cut by razors R1–R6, chosen by information per cost through the razor driver ([task-shatter-razor-map](task-shatter-razor-map.md)), not swept axis by axis. Done as above, with the razor map in place of the sweep table.
 
 Corrected by [COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md) §1: these runs start from planted shapes, so they are labelled `planted`. They check instruments and give the scheduler priors. They kill nothing and score nothing.
+
+Review 2026-12-12: close on [the frozen S1 protocol](../proto/amtflow/SHATTER-PREREG.md) and S1's own replay receipts, independent of the future shared recorder. Reconcile 924 probes + 70 ideal controls. Report strict `dies` on both neighbours/off-balance starts beside the original `!= persists` table: the two flagged rows have `slowly dying` comparators. Done when the confirmation status and corrected prior flags are documented with receipts, preserving the old table; no m, kills or automatic extension to a larger scan.
 
 ## Evidence
 

@@ -2,7 +2,7 @@
 id: task-shatter-debris
 level: low
 status: pending
-blocked_by: ["task-shatter-collide-2d"]
+blocked_by: ["task-shatter-collide-2d", "task-shatter-null"]
 ---
 
 # Species: clustering and the recurrence test

@@ -1,11 +1,13 @@
 ---
 id: task-shatter-knots
 level: low
-status: pending
+status: stale
 blocked_by: ["task-shatter-3d", "task-shatter-ring"]
 ---
 
 # S3: knotted voids
+
+Stale 2026-12-12: the planted dev-score scan below is superseded by [generic 3D collisions](task-shatter-collide-3d.md). Keep trefoil checks in the [planted zoo](task-shatter-zoo.md).
 
 For variants that hold a ring: trefoil voids relaxed from a family in size and pitch (not his L and r_t, which a tube of radius r_c does not fit), with the unknotted and mirror controls. Targets P1 and N1.
 

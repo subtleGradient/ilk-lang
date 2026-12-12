@@ -2,11 +2,11 @@
 id: task-alt-shatter-boost
 level: low
 status: pending
-blocked_by: ["task-alt-bench", "task-shatter-planar"]
+blocked_by: ["task-alt-bench", "task-shatter-planar", "task-shatter-closure", "task-shatter-planar-audit"]
 ---
 
 # Reality razors on the shatter survivors
 
-P2 of [ALTERNATIVES.md](../proto/amtflow/ALTERNATIVES.md): apply the bench's RR5 and RR6 instruments to whatever the shatter model's evidence runs hold in 2D (width, energy and internal period against speed at 0.3c, 0.6c, 0.9c; deceleration; the light-clock test). One result decides the void-fluid family at once.
+P2 of [ALTERNATIVES.md](../proto/amtflow/ALTERNATIVES.md): apply only validated RR5 and RR6 instruments to eligible 2D tracks (width, energy and internal period against speed at 0.3c, 0.6c, 0.9c; deceleration; the light-clock test). State what moves relative to what and trace both legs between moving endpoints. A common boost of the entire bath is a separate control.
 
-Done when RR5 and RR6 are each passed or failed for every surviving shatter variant, at two grids.
+Done when each tested variant has a two-grid decision or a documented undecided reason (including absent species, insufficient independent tracks or unvalidated instrument). No extrapolation to the void-fluid family without a shared derivation.
